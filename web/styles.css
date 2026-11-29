@@ -94,9 +94,68 @@ body {
   color: var(--ink-primary);
   font-family: var(--font-ui);
   direction: rtl;
-  text-align: right;
+  text-align: start;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Explicit Left-to-Right styling for all English-labeled UI elements */
+[dir="ltr"] {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+
+[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+  unicode-bidi: isolate;
+}
+
+button[dir="ltr"].axis-tab,
+button[dir="ltr"].pill-filter,
+button[dir="ltr"].subtab-btn,
+button[dir="ltr"].study-mode-btn,
+button[dir="ltr"].icon-btn,
+button[dir="ltr"].lang-btn,
+.brand-emblem[dir="ltr"],
+.loading-state,
+.loading-state[dir="ltr"],
+.index-hero[dir="ltr"],
+.index-hero h2[dir="ltr"],
+.index-hero p[dir="ltr"],
+.iyunim-box-header[dir="ltr"],
+.sefer-divider-heading[dir="ltr"],
+.kinyan-veil-box[dir="ltr"] {
+  text-align: center;
+}
+
+input[dir="ltr"] {
+  text-align: left;
+}
+
+.card-label-head {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--brand-navy);
+  margin-bottom: 0.22rem;
+}
+
+.bridge-card .card-label-head {
+  color: var(--stream-izhbitz);
+}
+
+.avodah-card .card-label-head {
+  color: var(--accent-emerald);
+}
+
+.chip-meta-en {
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--brand-navy);
+  margin-bottom: 0.14rem;
 }
 
 /* Top Navigation Bar */
@@ -768,6 +827,11 @@ body {
   border-right: 3px solid var(--brand-navy);
 }
 
+.yesod-card[dir="ltr"] {
+  border-right: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--brand-navy);
+}
+
 .bridge-card {
   border-right: 3px solid var(--stream-izhbitz);
   background: color-mix(in srgb, var(--stream-izhbitz) 5%, var(--bg-sheet));
@@ -775,6 +839,11 @@ body {
 
 .avodah-card {
   border-right: 3px solid var(--accent-emerald);
+}
+
+.avodah-card[dir="ltr"] {
+  border-right: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-emerald);
 }
 
 .card-inline-label {
@@ -1029,7 +1098,7 @@ body {
   font-weight: 700;
   font-size: 0.76rem;
   color: var(--brand-navy);
-  margin-left: 0.35rem;
+  margin-inline-end: 0.25rem;
 }
 
 .heara-ref {
@@ -1041,14 +1110,14 @@ body {
   font-family: var(--font-ui);
   font-size: 0.68rem;
   color: var(--accent-emerald);
-  margin-right: 0.35rem;
+  margin-inline-start: 0.25rem;
 }
 
 .badge-unconfirmed {
   font-family: var(--font-ui);
   font-size: 0.72rem;
   color: var(--brand-gold);
-  margin-right: 0.35rem;
+  margin-inline-start: 0.25rem;
 }
 
 /* Part 5: Boxed Iyunim & Chassidic Parallels */

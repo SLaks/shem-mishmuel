@@ -1,6 +1,7 @@
 /**
  * Shem MiShmuel — Interactive Elucidated Sefer Engine
- * Zero-Build Static ES Module with Full Hebrew / English UI Label Localization
+ * Zero-Build Static ES Module with Complete Hebrew / English UI Localization
+ * and Explicit `dir="ltr"` Isolation on All English-Labeled UI Elements
  */
 
 const savedLang = (() => {
@@ -45,7 +46,7 @@ const state = {
 };
 
 /* ==========================================================================
-   HEBREW / ENGLISH UI DICTIONARIES
+   HEBREW / ENGLISH UI DICTIONARIES & COMPLETE TAXONOMY MAPS
    ========================================================================== */
 
 const UI_STRINGS = {
@@ -98,19 +99,19 @@ const UI_STRINGS = {
     printBtn: "🖨 הדפס דף לימוד",
     printBtnTitle: "הדפס מאמר זה עם מקורותיו כדף חבורה",
     loadingCorpus: "טוען את מאגר שם משמואל...",
-    loadingMaamar: (hdr) => `פותח מאמר: ${hdr}...`,
+    loadingMaamarPrefix: "פותח מאמר:",
     loadError: (msg) => `שגיאה בטעינת הנתונים: ${msg}`,
 
     folioCenterTitle: "שם משמואל",
     folioSecYear: (secHe, yrHe) => `${secHe} · שנת ${yrHe}`,
     mavoTitle: "מבוא למאמר ומפת המהלך",
-    mavoOpeningAnchor: (refHe) => `מקור הפתיחה: ${refHe} ↗`,
+    mavoOpeningAnchor: (refUi) => `מקור הפתיחה: ${refUi} ↗`,
     kinyanVeilPrompt: "<strong>מצב קנין פעיל:</strong> קרא תחילה את לשון ה׳שם משמואל׳ בפנים ועיין במקורות, ונסה לעמוד בעצמך על הקושיות והיסוד.",
     kinyanRevealMavo: "גלה את מפת הקושיות והיסוד",
     kushyaCardTitle: "לחץ להדגשת מקום הקושיא והתירוץ בגוף המאמר",
     kushyaJumpHint: (fromG, toG) => `אות ${fromG} ← ${toG}`,
     coreYesodLabel: "היסוד המרכזי:",
-    halachaBridgeLabel: (topic, src) => `גשר הלכה–חסידות (${topic} · ${src}):`,
+    halachaBridgeLabel: "גשר הלכה–חסידות:",
     avodahTakeawayLabel: "נקודה לעבודת ה׳:",
     openSegBiur: "פתח ביאור לקטע זה",
     kinyanSegPromptPrefix: "שאלת התבוננות ליגיעה עצמית:",
@@ -126,15 +127,15 @@ const UI_STRINGS = {
 
     iyunimHeading: "עיונים והשוואות בספרי החסידות והמחשבה",
     guidingQuestionPrefix: "שאלת העיון:",
-    openSeferInSefaria: (seferHe) => `פתח את ה׳${seferHe}׳ בספריא ↗`,
+    openSeferInSefaria: (seferUi) => `פתח את ה׳${seferUi}׳ בספריא ↗`,
     blindReportBtn: (tot) => `✓ דו״ח משגיח עיוור (${tot}/10)`,
     relatedThemesHeading: "חבורות ונושאים משותפים בספר",
-    prevMaamarBtn: (hdr) => `→ המאמר הקודם: ${hdr}`,
-    nextMaamarBtn: (hdr) => `המאמר הבא: ${hdr} ←`,
+    prevMaamarPrefix: "→ המאמר הקודם:",
+    nextMaamarPrefix: "המאמר הבא:",
 
     drawerAria: "עיין בפנים ופרטי אימות",
     closeAria: "סגור",
-    drawerCitTitle: (refHe) => `עיין בפנים: ${refHe}`,
+    drawerCitTitle: (refUi) => `עיין בפנים: ${refUi}`,
     methodDeterministic: "התאמה מדויקת אוטומטית",
     methodBlindAgent: "אומת ע״י סוכן עיוור",
     quoteInSmLabel: (segG) => `לשון הציטוט בשם משמואל (אות ${segG}):`,
@@ -164,10 +165,10 @@ const UI_STRINGS = {
     noTopicsFound: "לא נמצאו מושגים מתאימים.",
     loadingQuestions: "אוסף את כל הקושיות ושאלות העיון מכל המאמרים...",
     kindDiscourseKushya: "קושיא בגוף המאמר",
-    kindParallelIyun: (seferHe) => `עיון והשוואה (${seferHe})`,
+    kindParallelIyun: (seferUi) => `עיון והשוואה (${seferUi})`,
     fromMaamarPrefix: "מתוך:",
     loadingBridges: "טוען גשרי הלכה–חסידות...",
-    bridgeMaamarPrefix: (sec, yrHe, hdr) => `מאמר: ${sec} · שנת ${yrHe} — ${hdr} ←`,
+    bridgeMaamarPrefix: "מאמר:",
 
     sourcesHeroTitle: "מפתח מראי מקומות",
     sourcesHeroSub: "ערוך כסדר הקודש: תנ״ך, ש״ס בבלי, מדרשי חז״ל, זוהר וקבלה, מהר״ל וספרי החסידות — עם קישור ישיר לספריא ולכל מאמר המבאר את המקור",
@@ -183,11 +184,13 @@ const UI_STRINGS = {
     themeCoreQuestion: "שאלת היסוד המשותפת:",
     themeChronoEvolution: "התפתחות לאורך השנים:",
     themePathwayHeading: "מסלול לימוד מומלץ בחבורה:",
-    themeStepLabel: (stepNum, stepG, roleLbl) => `שלב ${stepG} · ${roleLbl}`,
+    themeStepLabel: (_stepNum, stepG, roleLbl) => `שלב ${stepG} · ${roleLbl}`,
 
     modalHeading: "על המהדורה ומנגנון האימות העיוור",
     modalSourceLicense: "מקור הטקסט והרישיון:",
+    modalPrimarySourceVal: "ספר שם משמואל, דפוס ראשון פיוטרקוב תרפ״ז–תרצ״ד (דרך ספריית ספריא — נחלת הכלל)",
     modalNikudEngine: "מנוע ניקוד:",
+    modalNikudVal: "נקדן דיקטה רבני + שער שמירת אותיות קשיח (0 שינויי כתיב)",
     statTotalMaamarim: "סה״כ מאמרים במהדורה:",
     statTotalSegments: "סה״כ קטעי מקור וביאור:",
     statLocalDbSegs: "קטעי ספריא במאגר החיפוש המקומי:",
@@ -230,9 +233,9 @@ const UI_STRINGS = {
     axisOccasions: "Occasions & 4 Parshiyos",
     axisHeaders: "Headers",
     tocAllHeaders: "All Discourse Headers",
-    tocCountMaamarim: (n) => `${n} discourses`,
-    tocYearPrefix: (yrHe, yrNum) => (yrNum ? `${yrHe} (${yrNum})` : `Year ${yrHe}`),
-    tocItemMeta: (mins, cits) => `${mins} min · ${cits} sources`,
+    tocCountMaamarim: (n) => `${n} ${n === 1 ? "discourse" : "discourses"}`,
+    tocYearPrefix: (_yrHe, yrNum) => (yrNum ? `Year ${yrNum}` : "Year"),
+    tocItemMeta: (mins, cits) => `${mins} min · ${cits} ${cits === 1 ? "source" : "sources"}`,
     tocDhPrefix: "Opening:",
     tocNoMatches: "No discourses match your search.",
     tocFutureParshiyos: "Ready for incoming discourses as additional volumes are added",
@@ -247,19 +250,19 @@ const UI_STRINGS = {
     printBtn: "🖨 Print Study Sheet",
     printBtnTitle: "Print this discourse with its sources as a study sheet",
     loadingCorpus: "Loading Shem MiShmuel corpus...",
-    loadingMaamar: (hdr) => `Opening discourse: ${hdr}...`,
+    loadingMaamarPrefix: "Opening discourse:",
     loadError: (msg) => `Error loading dataset: ${msg}`,
 
-    folioCenterTitle: "Shem MiShmuel · שם משמואל",
-    folioSecYear: (secHe, yrHe, secEn, yrNum) => `${secEn || secHe} · ${yrHe}${yrNum ? ` (${yrNum})` : ""}`,
+    folioCenterTitle: "Shem MiShmuel",
+    folioSecYear: (_secHe, _yrHe, secEn, yrNum) => `${secEn}${yrNum ? ` · ${yrNum}` : ""}`,
     mavoTitle: "Discourse Introduction & Route Map (Mavo)",
-    mavoOpeningAnchor: (refHe) => `Opening Source: ${refHe} ↗`,
+    mavoOpeningAnchor: (refUi) => `Opening Source: ${refUi} ↗`,
     kinyanVeilPrompt: "<strong>Kinyan Mode Active:</strong> Read the primary Shem MiShmuel text and Sefaria sources first, and try to identify the questions and core principle on your own.",
     kinyanRevealMavo: "Reveal Questions & Core Yesod",
     kushyaCardTitle: "Click to highlight the question and resolution segments in the text",
     kushyaJumpHint: (_fromG, _toG, fromN, toNums) => `Seg. ${fromN} → ${toNums}`,
     coreYesodLabel: "Core Principle (Yesod):",
-    halachaBridgeLabel: (topic, src) => `Halacha–Chassidus Bridge (${topic} · ${src}):`,
+    halachaBridgeLabel: "Halacha–Chassidus Bridge:",
     avodahTakeawayLabel: "Practical Takeaway (Avodah):",
     openSegBiur: "Show Elucidation",
     kinyanSegPromptPrefix: "Reflection Prompt:",
@@ -269,21 +272,21 @@ const UI_STRINGS = {
 
     hearotHeading: "Citations & Marei Mekomos",
     badgeUnconfirmed: "○ Unconfirmed",
-    badgeUnconfirmedTitle: "Source not fully confirmed in local Sefaria corpus",
+    badgeUnconfirmedTitle: "Source not yet matched to full text in local Sefaria corpus",
     badgeVerifiedTitle: "Verified against Sefaria source text",
     girsaNotePrefix: "Textual Variant:",
 
     iyunimHeading: "Chassidic & Machshava Parallels (Iyunim)",
     guidingQuestionPrefix: "Guiding Question:",
-    openSeferInSefaria: (seferHe) => `Open '${seferHe}' on Sefaria ↗`,
+    openSeferInSefaria: (seferUi) => `Open ${seferUi} on Sefaria ↗`,
     blindReportBtn: (tot) => `✓ Blind Verifier Audit (${tot}/10)`,
     relatedThemesHeading: "Related Thematic Pathways",
-    prevMaamarBtn: (hdr) => `→ Previous: ${hdr}`,
-    nextMaamarBtn: (hdr) => `Next: ${hdr} ←`,
+    prevMaamarPrefix: "← Previous:",
+    nextMaamarPrefix: "Next:",
 
     drawerAria: "Primary source and verification details",
     closeAria: "Close",
-    drawerCitTitle: (refHe) => `Primary Source: ${refHe}`,
+    drawerCitTitle: (refUi) => `Primary Source: ${refUi}`,
     methodDeterministic: "Deterministic Exact Match",
     methodBlindAgent: "Verified by Blind Agent",
     quoteInSmLabel: (_segG, segN) => `Quoted in Shem MiShmuel (Segment ${segN}):`,
@@ -313,10 +316,10 @@ const UI_STRINGS = {
     noTopicsFound: "No matching concepts found.",
     loadingQuestions: "Collecting questions and inquiries across all discourses...",
     kindDiscourseKushya: "Discourse Question (Kushya)",
-    kindParallelIyun: (seferHe) => `Chassidic Parallel (${seferHe})`,
+    kindParallelIyun: (seferUi) => `Chassidic Parallel (${seferUi})`,
     fromMaamarPrefix: "From:",
     loadingBridges: "Loading Halacha–Chassidus bridges...",
-    bridgeMaamarPrefix: (sec, yrHe, hdr) => `Discourse: ${sec} · ${yrHe} — ${hdr} ←`,
+    bridgeMaamarPrefix: "Discourse:",
 
     sourcesHeroTitle: "Canonical Source Index",
     sourcesHeroSub: "Ordered canonically across Tanach, Bavli, Midrash, Zohar, Rishonim, Maharal & Chassidus — with direct Sefaria links and every expounding discourse",
@@ -336,7 +339,9 @@ const UI_STRINGS = {
 
     modalHeading: "Edition Provenance & Blind Verification",
     modalSourceLicense: "Primary Source & License:",
+    modalPrimarySourceVal: "Sefer Shem MiShmuel, First Printing, Piotrków 1927–1934 (via Sefaria Open Library — Public Domain)",
     modalNikudEngine: "Vocalization Pipeline:",
+    modalNikudVal: "Dicta Rabbinic Nakdan + Strict Consonant-Invariance Gate (0 spelling mutations)",
     statTotalMaamarim: "Total Discourses in Edition:",
     statTotalSegments: "Total Source & Biur Segments:",
     statLocalDbSegs: "Local Sefaria SQLite Segments:",
@@ -403,13 +408,168 @@ const STREAM_LABELS_EN = {
 
 const ERA_LABELS_EN = {
   pre_wwi_sochatchov: "Pre-WWI Sochatchov (1910–1914)",
+  wwi_refugee_lodz: "WWI Exile in Łódź (1914–1918)",
   wwi_lodz_warsaw: "WWI Exile in Łódź (1914–1918)",
-  post_wwi_poland: "Post-WWI Poland (1919–1926)",
+  post_wwi_poland_otwock: "Post-WWI Poland & Otwock (1919–1926)",
+  post_wwi_poland: "Post-WWI Poland & Otwock (1919–1926)",
 };
 
+const HISTORICAL_NOTES_EN = {
+  5670: "5670 (1910): Passing of his father the Avnei Nezer and start of his leadership in Sochatchov.",
+  5671: "5671 (1910–1911): First full year leading the court and yeshiva in Sochatchov.",
+  5672: "5672 (1911–1912): Flourishing pre-war Sochatchov yeshiva years.",
+  5673: "5673 (1912–1913): Deepening Kotzk and Sochatchov foundations across Torah and Moadim.",
+  5674: "5674 (1913–1914): Final tranquil year in Sochatchov prior to World War I.",
+  5675: "5675 (1914–1915): Outbreak of WWI; front lines cross Sochatchov and exile to Łódź.",
+  5676: "5676 (1915–1916): Height of WWI in Łódź — strengthening inner faith amid concealment.",
+  5677: "5677 (1916–1917): Wartime hardship in Poland — refining sparks of holiness through adversity.",
+  5678: "5678 (1917–1918): Final year of WWI and awakening of redemptive hope.",
+  5679: "5679 (1918–1919): Post-war reconstruction of Torah life in Poland.",
+  5680: "5680 (1919–1920): Re-establishment of the court and expansion of halachic-Chassidic discourses.",
+  5681: "5681 (1920–1921): Comprehensive cycles built upon Avnei Nezer halachic principles.",
+  5682: "5682 (1921–1922): Luminous elder years — crisp synthesis of exile and redemption.",
+  5683: "5683 (1922–1923): Distilled return to foundational Midrashim of Vayeshev and Shabbos Chanukah.",
+  5684: "5684 (1923–1924): Expansive discourses on the inner dimension of Hallel and Hoda'ah.",
+  5685: "5685 (1924–1925): Among the final years prior to the author's passing in Tevet 5686.",
+  5686: "5686 (1925–1926): Final year of the author's life.",
+};
+
+// Complete 68-section English map for arbitrary Shem MiShmuel ranges
 const SECTION_LABELS_EN = {
+  introduction: "Introduction",
+  bereishis: "Parshas Bereishis",
+  noach: "Parshas Noach",
+  "lech-lecha": "Parshas Lech Lecha",
+  vayera: "Parshas Vayera",
+  "chayei-sara": "Parshas Chayei Sarah",
+  toldos: "Parshas Toldos",
+  vayetzei: "Parshas Vayetzei",
+  vayishlach: "Parshas Vayishlach",
   vayeshev: "Parshas Vayeshev",
+  miketz: "Parshas Miketz",
+  vayigash: "Parshas Vayigash",
+  vayechi: "Parshas Vayechi",
+  shemos: "Parshas Shemos",
+  vaera: "Parshas Va'eira",
+  bo: "Parshas Bo",
+  beshalach: "Parshas Beshalach",
+  yisro: "Parshas Yisro",
+  mishpatim: "Parshas Mishpatim",
+  terumah: "Parshas Terumah",
+  tetzaveh: "Parshas Tetzaveh",
+  "ki-sisa": "Parshas Ki Sisa",
+  vayakhel: "Parshas Vayakhel",
+  pekudei: "Parshas Pekudei",
+  vayikra: "Parshas Vayikra",
+  tzav: "Parshas Tzav",
+  shemini: "Parshas Shemini",
+  tazria: "Parshas Tazria",
+  metzora: "Parshas Metzora",
+  "acharei-mos": "Parshas Acharei Mos",
+  kedoshim: "Parshas Kedoshim",
+  emor: "Parshas Emor",
+  behar: "Parshas Behar",
+  bechukosai: "Parshas Bechukosai",
+  bamidbar: "Parshas Bamidbar",
+  nasso: "Parshas Nasso",
+  behaalotecha: "Parshas Beha'aloscha",
+  shelach: "Parshas Shelach",
+  korach: "Parshas Korach",
+  chukas: "Parshas Chukas",
+  balak: "Parshas Balak",
+  pinchas: "Parshas Pinchas",
+  matos: "Parshas Matos",
+  masei: "Parshas Masei",
+  devarim: "Parshas Devarim",
+  vaeschanan: "Parshas Va'eschanan",
+  eikev: "Parshas Eikev",
+  reeh: "Parshas Re'eh",
+  shoftim: "Parshas Shoftim",
+  "ki-seitzei": "Parshas Ki Seitzei",
+  "ki-savo": "Parshas Ki Savo",
+  nitzavim: "Parshas Nitzavim",
+  vayeilech: "Parshas Vayeilech",
+  haazinu: "Parshas Ha'azinu",
+  "vezos-haberachah": "Parshas V'Zos HaBerachah",
+  likutim: "Likutim (Addenda)",
+  "erev-rosh-hashanah": "Erev Rosh Hashanah (Zechor Bris)",
+  "rosh-hashanah": "Rosh Hashanah",
+  "shabbat-shuvah": "Shabbos Shuvah",
+  "yom-kippur": "Yom Kippur",
+  sukkot: "Sukkos",
+  "shabbat-chol-hamoed-sukkot": "Shabbos Chol HaMoed Sukkos",
+  "hoshana-rabbah": "Hoshana Rabbah",
+  "shemini-atzeret": "Shemini Atzeres & Simchas Torah",
   chanukah: "Chanukah",
+  purim: "Purim",
+  pesach: "Pesach & Haggadah",
+  shavuot: "Shavuos",
+};
+
+const SEFER_LABELS_EN = {
+  "שפת אמת": "Sefat Emet",
+  'חידושי הרי"ם': "Chiddushei HaRim",
+  "קדושת לוי": "Kedushat Levi",
+  "נועם אלימלך": "Noam Elimelech",
+  "מי השילוח": "Mei HaShiloach",
+  "בית יעקב": "Beit Yaakov (Izhbitz)",
+  "פרי צדיק": "Pri Tzadik",
+  "צדקת הצדיק": "Tzidkat HaTzadik",
+  "בני יששכר": "Bnei Yissaschar",
+  "דגל מחנה אפרים": "Degel Machaneh Ephraim",
+  "מאור עינים": "Me'or Einayim",
+  "אוהב ישראל": "Ohev Yisrael",
+  "מאור ושמש": "Maor VaShemesh",
+  "תפארת שלמה": "Tiferet Shlomo",
+  "תורה אור": "Torah Or",
+  "לקוטי תורה": "Likkutei Torah",
+  "ליקוטי תורה": "Likkutei Torah",
+  'לקוטי מוהר"ן': "Likkutei Moharan",
+  'ליקוטי מוהר"ן': "Likkutei Moharan",
+  "נר מצוה": "Ner Mitzvah",
+  "גבורות ה'": "Gevurot Hashem",
+  "תפארת ישראל": "Tiferet Yisrael",
+  "נצח ישראל": "Netzach Yisrael",
+  "גור אריה": "Gur Aryeh",
+  'חידושי אגדות מהר"ל': "Chiddushei Aggadot (Maharal)",
+  "אור חדש": "Or Chadash",
+  "אבני נזר": "Avnei Nezer",
+  "אגלי טל": "Eglei Tal",
+};
+
+const AUTHOR_LABELS_EN = {
+  'מהר"ל מפראג': "Maharal of Prague",
+  "רבי יהודה אריה לייב אלתר מגור": "R' Yehudah Aryeh Leib Alter of Gur",
+  "רבי יהודה אריה לייב מאלתר מגור": "R' Yehudah Aryeh Leib Alter of Gur",
+  "רבי יצחק מאיר אלתר מגור": "R' Yitzchak Meir Alter of Gur",
+  "רבי יצחק מאיר מאלתר מגור": "R' Yitzchak Meir Alter of Gur",
+  "רבי לוי יצחק מברדיטשוב": "R' Levi Yitzchak of Berditchev",
+  "רבי אלימלך מליז'נסק": "R' Elimelech of Lizhensk",
+  "רבי מרדכי יוסף ליינר מאיזביצא": "R' Mordechai Yosef Leiner of Izhbitz",
+  "רבי מרדכי יוסף מאיזביצא": "R' Mordechai Yosef Leiner of Izhbitz",
+  "רבי יעקב ליינר מאיזביצא": "R' Yaakov Leiner of Izhbitz",
+  "רבי צדוק הכהן מלובלין": "R' Tzaddok HaKohen of Lublin",
+  "רבי צבי אלימלך מדינוב": "R' Tzvi Elimelech of Dinov",
+  "רבי משה חיים אפרים מסדילקוב": "R' Moshe Chaim Ephraim of Sudylkov",
+  "רבי מנחם נחום מטשרנוביל": "R' Menachem Nachum of Chernobyl",
+  "רבי אברהם יהושע השיל מאפטא": "R' Avraham Yehoshua Heschel of Apta",
+  "רבי קלונימוס קלמן אפשטיין מקראקא": "R' Kalonymus Kalman Epstein of Cracow",
+  "רבי קלונימוס קלמן הלוי מקראקא": "R' Kalonymus Kalman Epstein of Cracow",
+  "רבי שלמה הכהן מראדומסק": "R' Shlomo HaKohen of Radomsk",
+  "רבי שלמה הכהן מרדומסק": "R' Shlomo HaKohen of Radomsk",
+  "רבי שניאור זלמן מלאדי (בעל התניא)": "R' Shneur Zalman of Liadi",
+  "רבי שניאור זלמן מלאדי": "R' Shneur Zalman of Liadi",
+  "רבי נחמן מברסלב": "R' Nachman of Breslov",
+  "רבי אברהם בורנשטיין מסוכטשוב": "R' Avraham Bornsztain of Sochatchov",
+};
+
+const EXTERNAL_REF_LABELS_EN = {
+  'ספר מצוות גדול (סמ"ג)': "Sefer Mitzvot Gadol (Semag)",
+  "אבני נזר (מסורת בית אבא)": "Avnei Nezer (Sochatchov Tradition)",
+  "אגלי טל (רבי אברהם בורנשטיין מסוכטשוב)": "Eglei Tal (R' Avraham Bornsztain)",
+  "פנים יפות (רבי פנחס הלוי הורוויץ)": "Panim Yafot (R' Pinchas Horowitz)",
+  "רות רבה": "Ruth Rabbah",
+  "ספר אבודרהם": "Sefer Abudraham",
 };
 
 const OCCASION_BUCKET_LABELS_EN = {
@@ -426,12 +586,12 @@ const OCCASION_BUCKET_LABELS_EN = {
     desc: "Discourses for the eighth day of Chanukah and its lasting spiritual seal.",
   },
   erev_motzaei_shabbos: {
-    label: "Erev & Motzaei Shabbos in Chanukah",
-    desc: "Laws and inner meaning of kindling Chanukah lights before Shabbos candles and Havdalah.",
+    label: "Erev & Motzaei Shabbos",
+    desc: "Discourses for Friday afternoon and Saturday night.",
   },
   brit_milah_vayeshev: {
-    label: "Brit Milah & Third Day (Vayeshev)",
-    desc: "Discourses delivered at a Brit Milah and on the third day after circumcision in 5675.",
+    label: "Brit Milah & Third Day",
+    desc: "Discourses delivered at a Brit Milah and on the third day after circumcision.",
   },
   nerot_1_to_8: {
     label: "Chanukah Nights (Nights 1–8)",
@@ -475,13 +635,25 @@ const PATHWAY_ROLE_LABELS_EN = {
 
 const APPEARANCE_ROLE_EN = {
   opening_catalyst: "Opening Source",
+  kushya_target: "Focus of Kushya",
+  diyuk_wording: "Textual Nuance (Diyuk)",
   proof_text: "Proof Text",
+  resolved_contradiction: "Reconciled Verse",
+  supporting_illustration: "Supporting Illustration",
   lineage_root: "Lineage Root",
   parallel_synthesis: "Conceptual Parallel",
   complementary_angle: "Complementary Angle",
   dialectical_contrast: "Dialectical Contrast",
   shared_mashal: "Shared Parable",
 };
+
+const HEB_NIGHT_MAP = {
+  "א": 1, "ב": 2, "ג": 3, "ד": 4, "ה": 5, "ו": 6, "ז": 7, "ח": 8,
+};
+
+/* ==========================================================================
+   DIRECTION & UI FORMATTING HELPERS
+   ========================================================================== */
 
 function t() {
   return UI_STRINGS[state.uiLang] || UI_STRINGS.he;
@@ -491,12 +663,119 @@ function isEn() {
   return state.uiLang === "en";
 }
 
+function uiDir() {
+  return state.uiLang === "en" ? "ltr" : "rtl";
+}
+
+function uiDirAttr() {
+  return `dir="${uiDir()}"`;
+}
+
 function sectionTitleUi(secId, fallbackHe) {
   return isEn() ? SECTION_LABELS_EN[secId] || fallbackHe : fallbackHe;
 }
 
 function eraLabelUi(eraCode, fallbackHe) {
   return isEn() ? ERA_LABELS_EN[eraCode] || fallbackHe : fallbackHe;
+}
+
+function seferTitleUi(seferHe) {
+  return isEn() ? SEFER_LABELS_EN[seferHe] || seferHe : seferHe;
+}
+
+function authorNameUi(authorHe) {
+  return isEn() ? AUTHOR_LABELS_EN[authorHe] || authorHe : authorHe;
+}
+
+function formatRefUi(sefariaRef, displayRefHe) {
+  if (!isEn()) return displayRefHe;
+  if (!sefariaRef) return EXTERNAL_REF_LABELS_EN[displayRefHe] || displayRefHe;
+  if (sefariaRef.startsWith("External:")) {
+    const rawKey = sefariaRef.slice("External:".length);
+    return EXTERNAL_REF_LABELS_EN[rawKey] || EXTERNAL_REF_LABELS_EN[displayRefHe] || rawKey;
+  }
+  // Clean Talmud segment suffix like `Shabbat 21b:11` -> `Shabbat 21b` for concise UI display
+  const bavliClean = sefariaRef.replace(/^([A-Za-z ]+\d+[ab]):\d+(?:-\d+)?$/, "$1");
+  return bavliClean.replace(", Volume ", ", Vol. ");
+}
+
+/**
+ * Translates Hebrew liturgical/year occasion labels (e.g. `שנת תרע"ב. מוצש"ק ליל ב'`,
+ * `יום א' דר"ח טבת`, `זאת חנוכה בסעודה`, `שלישי למילה`) into crisp English UI labels.
+ */
+function formatOccasionUi(labelHe, yearNum) {
+  if (!isEn()) return labelHe;
+  const raw = String(labelHe || "").trim();
+  if (!raw) return yearNum ? `Year ${yearNum}` : "";
+
+  if (raw.includes('לב"מ של בני')) {
+    return yearNum ? `${yearNum} · Brit Milah of the Author's Son` : "Brit Milah of the Author's Son";
+  }
+  if (raw.includes("שלישי למילה")) {
+    return yearNum ? `${yearNum} · 3rd Day After Brit Milah` : "3rd Day After Brit Milah";
+  }
+
+  const parts = [];
+  const hasExplicitYear = raw.includes("שנת");
+  if (hasExplicitYear && yearNum) {
+    parts.push(String(yearNum));
+  }
+
+  if (raw.includes("וישב ושבת חנוכה")) {
+    parts.push("Vayeshev & Shabbos Chanukah");
+  } else if (raw.includes("שבת חנוכה")) {
+    parts.push("Shabbos Chanukah");
+  }
+
+  if (raw.includes("זאת חנוכה בסעודה")) {
+    parts.push("Zot Chanukah (Festive Meal)");
+  } else if (raw.includes("זאת חנוכה")) {
+    parts.push("Zot Chanukah");
+  }
+
+  if (/יום\s*א['׳]\s*דר["״]ח\s*טבת/.test(raw)) {
+    parts.push("1st Day of Rosh Chodesh Tevet");
+  } else if (/יום\s*ב['׳]\s*דר["״]ח\s*טבת/.test(raw)) {
+    parts.push("2nd Day of Rosh Chodesh Tevet");
+  } else if (/ר["״]ח\s*טבת|ראש\s*חודש\s*טבת/.test(raw)) {
+    parts.push("Rosh Chodesh Tevet");
+  }
+
+  if (/מוצש["״]ק|מוצשב["״]ק|מוש["״]ק/.test(raw)) {
+    parts.push("Motzaei Shabbos");
+  } else if (/עש["״]ק|ערב\s*שבת/.test(raw)) {
+    parts.push("Erev Shabbos");
+  }
+
+  const nightMatch = raw.match(/ליל\s*([א-ח])['׳]/);
+  if (nightMatch && HEB_NIGHT_MAP[nightMatch[1]]) {
+    parts.push(`Night ${HEB_NIGHT_MAP[nightMatch[1]]}`);
+  }
+
+  for (const [hebP, engP] of [
+    ["שקלים", "Parshas Shekalim"],
+    ["זכור", "Parshas Zachor"],
+    ["פרה", "Parshas Parah"],
+    ["החודש", "Parshas HaChodesh"],
+    ["שבת הגדול", "Shabbos HaGadol"],
+    ["שבת חזון", "Shabbos Chazon"],
+    ["שבת נחמו", "Shabbos Nachamu"],
+  ]) {
+    if (raw.includes(hebP)) parts.push(engP);
+  }
+
+  if (parts.length === 0 || (parts.length === 1 && hasExplicitYear)) {
+    if (raw.endsWith("חנוכה") && !raw.includes("שבת") && !raw.includes("זאת")) {
+      return yearNum ? `${yearNum} · Chanukah` : "Chanukah";
+    }
+    return yearNum ? `Year ${yearNum}` : raw;
+  }
+
+  return parts.join(" · ");
+}
+
+function yearDisplayUi(yrHe, yrNum) {
+  return isEn() ? (yrNum ? String(yrNum) : yrHe) : yrHe;
 }
 
 function esc(str) {
@@ -534,12 +813,17 @@ async function fetchJson(url) {
 }
 
 /* ==========================================================================
-   STATIC DOM LOCALIZATION & LANGUAGE SWITCHING
+   STATIC DOM LOCALIZATION & EXPLICIT `dir="ltr"` / `dir="rtl"` BINDING
    ========================================================================== */
 
 function updateTrustPillText() {
   const pill = document.getElementById("trust-pill-text");
+  const btn = document.getElementById("btn-audit-modal");
   if (!pill) return;
+  const dir = uiDir();
+  pill.setAttribute("dir", dir);
+  if (btn) btn.setAttribute("dir", dir);
+
   if (!state.manifest) {
     pill.textContent = t().trustDefault;
     return;
@@ -554,6 +838,7 @@ function updateTrustPillText() {
 
 function applyStaticUiLanguage() {
   const dict = t();
+  const dir = uiDir();
   document.title = dict.pageTitle;
   document.documentElement.setAttribute("data-ui-lang", state.uiLang);
 
@@ -561,10 +846,33 @@ function applyStaticUiLanguage() {
     btn.classList.toggle("active", btn.dataset.lang === state.uiLang);
   });
 
+  // Set explicit `dir="ltr"` (when English) or `dir="rtl"` (when Hebrew) on all static UI chrome containers
+  const chromeSelectors = [
+    "#brand-home",
+    ".brand-titles",
+    ".main-tabs",
+    ".main-tab",
+    ".font-controls",
+    ".toc-header",
+    ".toc-axis-tabs",
+    ".study-controls-bar",
+    ".mode-segmented",
+    ".index-hero",
+    ".index-subtabs",
+    "#source-corpus-pills",
+    ".drawer-header",
+    "#drawer-title",
+    ".modal-header",
+  ];
+  document.querySelectorAll(chromeSelectors.join(",")).forEach((el) => {
+    el.setAttribute("dir", dir);
+  });
+
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.dataset.i18n;
     if (typeof dict[key] === "string") {
       el.textContent = dict[key];
+      el.setAttribute("dir", dir);
     }
   });
 
@@ -572,6 +880,7 @@ function applyStaticUiLanguage() {
     const key = el.dataset.i18nPlaceholder;
     if (typeof dict[key] === "string") {
       el.setAttribute("placeholder", dict[key]);
+      el.setAttribute("dir", dir);
     }
   });
 
@@ -579,6 +888,9 @@ function applyStaticUiLanguage() {
     const key = el.dataset.i18nTitle;
     if (typeof dict[key] === "string") {
       el.setAttribute("title", dict[key]);
+      if (!el.classList.contains("lang-btn") && el.id !== "lang-switcher") {
+        el.setAttribute("dir", dir);
+      }
     }
   });
 
@@ -586,6 +898,9 @@ function applyStaticUiLanguage() {
     const key = el.dataset.i18nAria;
     if (typeof dict[key] === "string") {
       el.setAttribute("aria-label", dict[key]);
+      if (!el.classList.contains("lang-btn") && el.id !== "lang-switcher") {
+        el.setAttribute("dir", dir);
+      }
     }
   });
 
@@ -612,7 +927,6 @@ function setUiLanguage(lang) {
   if (state.topics) renderTopicsView();
   if (state.themes) renderThemesView();
 
-  // Re-render open drawer or modal in the newly chosen UI language
   const drawer = document.getElementById("source-drawer");
   if (drawer && !drawer.classList.contains("hidden")) {
     if (state.activeDrawerCit) openCitationDrawer(state.activeDrawerCit);
@@ -692,7 +1006,7 @@ async function init() {
     }
   } catch (err) {
     document.getElementById("sefer-sheet").innerHTML =
-      `<div class="loading-state">${esc(t().loadError(err.message))}</div>`;
+      `<div class="loading-state" ${uiDirAttr()}>${esc(t().loadError(err.message))}</div>`;
   }
 }
 
@@ -711,6 +1025,7 @@ function matchesTocQuery(entry, q) {
     entry.section_title_he,
     SECTION_LABELS_EN[entry.section_id] || "",
     entry.occasion_label_he,
+    formatOccasionUi(entry.occasion_label_he, entry.year_numeric),
   ]
     .join(" ")
     .toLowerCase();
@@ -720,14 +1035,19 @@ function matchesTocQuery(entry, q) {
 function renderMaamarButtonHtml(entry) {
   const isActive = entry.maamar_id === state.currentMaamarId ? "active" : "";
   const dict = t();
+  const dirAttr = uiDirAttr();
+  const occUi = formatOccasionUi(entry.occasion_label_he || entry.year_he, entry.year_numeric);
   return `
     <button class="toc-maamar-btn ${isActive}" data-mid="${esc(entry.maamar_id)}">
-      <div class="toc-maamar-top">
-        <span class="toc-occ-pill">${esc(entry.occasion_label_he || entry.year_he)}</span>
-        <span class="toc-meta-mini">${esc(dict.tocItemMeta(entry.stats.estimated_minutes, entry.stats.citation_count))}</span>
+      <div class="toc-maamar-top" ${dirAttr}>
+        <span class="toc-occ-pill" ${dirAttr}>${esc(occUi)}</span>
+        <span class="toc-meta-mini" ${dirAttr}>${esc(dict.tocItemMeta(entry.stats.estimated_minutes, entry.stats.citation_count))}</span>
       </div>
-      <div class="toc-maamar-header">${esc(entry.header_he)}</div>
-      <div class="toc-maamar-dh">${esc(dict.tocDhPrefix)} ${esc(entry.dibur_hamatchil_he)}</div>
+      <div class="toc-maamar-header" dir="rtl">${esc(entry.header_he)}</div>
+      <div class="toc-maamar-dh" ${dirAttr}>
+        <span ${dirAttr}>${esc(dict.tocDhPrefix)}</span>
+        <bdi dir="rtl">${esc(entry.dibur_hamatchil_he)}</bdi>
+      </div>
     </button>
   `;
 }
@@ -736,6 +1056,7 @@ function renderToc() {
   const container = document.getElementById("toc-tree");
   if (!container || !state.toc) return;
   const dict = t();
+  const dirAttr = uiDirAttr();
   const q = state.tocQuery.trim();
   let html = "";
 
@@ -755,9 +1076,9 @@ function renderToc() {
             : yr.era_label_he.split("–")[0];
           yearsHtml += `
             <div class="toc-year-group">
-              <div class="toc-year-title">
-                <span>${esc(dict.tocYearPrefix(yr.year_he, yr.year_numeric))}</span>
-                <span class="era-tag">${esc(eraShort)}</span>
+              <div class="toc-year-title" ${dirAttr}>
+                <span ${dirAttr}>${esc(dict.tocYearPrefix(yr.year_he, yr.year_numeric))}</span>
+                <span class="era-tag" ${dirAttr}>${esc(eraShort)}</span>
               </div>
               ${matching.map(renderMaamarButtonHtml).join("")}
             </div>
@@ -767,9 +1088,9 @@ function renderToc() {
           const secHeading = sectionTitleUi(sec.section_id, sec.title_he);
           html += `
             <div class="toc-section-block">
-              <div class="toc-section-header">
-                <span>${esc(secHeading)}</span>
-                <span class="toc-count-badge">${esc(dict.tocCountMaamarim(secItemsCount))}</span>
+              <div class="toc-section-header" ${dirAttr}>
+                <span ${dirAttr}>${esc(secHeading)}</span>
+                <span class="toc-count-badge" ${dirAttr}>${esc(dict.tocCountMaamarim(secItemsCount))}</span>
               </div>
               ${yearsHtml}
             </div>
@@ -784,16 +1105,16 @@ function renderToc() {
         .filter((m) => m && matchesTocQuery(m, q));
       if (!matching.length) continue;
       const yearSub = isEn()
-        ? eraLabelUi(cy.historical_era, cy.historical_note_he)
+        ? HISTORICAL_NOTES_EN[cy.year_numeric] || eraLabelUi(cy.historical_era, cy.historical_note_he)
         : cy.historical_note_he;
       html += `
         <div class="toc-section-block">
-          <div class="toc-section-header">
-            <span>${esc(dict.tocYearPrefix(cy.year_he, cy.year_numeric))}</span>
-            <span class="toc-count-badge">${esc(dict.tocCountMaamarim(matching.length))}</span>
+          <div class="toc-section-header" ${dirAttr}>
+            <span ${dirAttr}>${esc(dict.tocYearPrefix(cy.year_he, cy.year_numeric))}</span>
+            <span class="toc-count-badge" ${dirAttr}>${esc(dict.tocCountMaamarim(matching.length))}</span>
           </div>
-          <div class="toc-year-title">
-            <span class="era-tag">${esc(yearSub)}</span>
+          <div class="toc-year-title" ${dirAttr}>
+            <span class="era-tag" ${dirAttr}>${esc(yearSub)}</span>
           </div>
           ${matching.map(renderMaamarButtonHtml).join("")}
         </div>
@@ -810,17 +1131,17 @@ function renderToc() {
       const bDesc = isEn() && enBucket ? enBucket.desc : bucket.description_he;
       html += `
         <div class="toc-section-block">
-          <div class="toc-section-header">
-            <span>${esc(bTitle)}</span>
-            <span class="toc-count-badge">${esc(dict.tocCountMaamarim(matching.length))}</span>
+          <div class="toc-section-header" ${dirAttr}>
+            <span ${dirAttr}>${esc(bTitle)}</span>
+            <span class="toc-count-badge" ${dirAttr}>${esc(dict.tocCountMaamarim(matching.length))}</span>
           </div>
-          <div class="toc-year-title">
-            <span class="era-tag">${esc(bDesc)}</span>
+          <div class="toc-year-title" ${dirAttr}>
+            <span class="era-tag" ${dirAttr}>${esc(bDesc)}</span>
           </div>
           ${
             matching.length
               ? matching.map(renderMaamarButtonHtml).join("")
-              : `<div style="padding:0.65rem 0.85rem;font-size:0.78rem;color:var(--ink-muted);">${esc(dict.tocFutureParshiyos)}</div>`
+              : `<div ${dirAttr} style="padding:0.65rem 0.85rem;font-size:0.78rem;color:var(--ink-muted);">${esc(dict.tocFutureParshiyos)}</div>`
           }
         </div>
       `;
@@ -829,9 +1150,9 @@ function renderToc() {
     const matching = state.flatTocList.filter((m) => matchesTocQuery(m, q));
     html = `
       <div class="toc-section-block">
-        <div class="toc-section-header">
-          <span>${esc(dict.tocAllHeaders)}</span>
-          <span class="toc-count-badge">${matching.length}</span>
+        <div class="toc-section-header" ${dirAttr}>
+          <span ${dirAttr}>${esc(dict.tocAllHeaders)}</span>
+          <span class="toc-count-badge" ${dirAttr}>${matching.length}</span>
         </div>
         ${matching.map(renderMaamarButtonHtml).join("")}
       </div>
@@ -839,7 +1160,7 @@ function renderToc() {
   }
 
   container.innerHTML =
-    html || `<div style="padding:1.5rem;text-align:center;color:var(--ink-muted);">${esc(dict.tocNoMatches)}</div>`;
+    html || `<div ${dirAttr} style="padding:1.5rem;text-align:center;color:var(--ink-muted);">${esc(dict.tocNoMatches)}</div>`;
 
   container.querySelectorAll(".toc-maamar-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -869,7 +1190,7 @@ async function openMaamar(maamarId, scrollToSeg = null) {
 
   if (!state.maamarCache[maamarId]) {
     document.getElementById("sefer-sheet").innerHTML =
-      `<div class="loading-state">${esc(t().loadingMaamar(tocEntry.header_he))}</div>`;
+      `<div class="loading-state" ${uiDirAttr()}>${esc(t().loadingMaamarPrefix)} <bdi dir="rtl">${esc(tocEntry.header_he)}</bdi>...</div>`;
     state.maamarCache[maamarId] = await fetchJson(`/${tocEntry.shard_path}`);
   }
   state.currentMaamar = state.maamarCache[maamarId];
@@ -883,11 +1204,6 @@ async function openMaamar(maamarId, scrollToSeg = null) {
   }
 }
 
-/**
- * Renders the source text of a segment with inline rashei_tevos tooltips AND
- * superscript citation badges mapped cleanly from `source_raw` offsets onto
- * either `source_nikud` or `source_raw`.
- */
 function renderAnnotatedMakorHtml(seg, segCitations) {
   const raw = seg.source_raw;
   const pointed = state.showNikud ? seg.source_nikud : seg.source_raw;
@@ -928,7 +1244,8 @@ function renderAnnotatedMakorHtml(seg, segCitations) {
     for (let i = fromR; i < toR; i++) {
       if (citEndMap.has(i)) {
         for (const c of citEndMap.get(i)) {
-          html += `<button type="button" class="cit-sup" data-cit-id="${esc(c.citation_id)}" title="${esc(c.display_ref_he)}">${c._num}</button>`;
+          const refTip = formatRefUi(c.sefaria_ref, c.display_ref_he);
+          html += `<button type="button" class="cit-sup" dir="ltr" data-cit-id="${esc(c.citation_id)}" title="${esc(refTip)}">${c._num}</button>`;
         }
       }
       const pS = rawToPointedStart[i];
@@ -948,7 +1265,8 @@ function renderAnnotatedMakorHtml(seg, segCitations) {
   emitPlainRange(rCursor, raw.length);
   if (citEndMap.has(raw.length)) {
     for (const c of citEndMap.get(raw.length)) {
-      html += `<button type="button" class="cit-sup" data-cit-id="${esc(c.citation_id)}" title="${esc(c.display_ref_he)}">${c._num}</button>`;
+      const refTip = formatRefUi(c.sefaria_ref, c.display_ref_he);
+      html += `<button type="button" class="cit-sup" dir="ltr" data-cit-id="${esc(c.citation_id)}" title="${esc(refTip)}">${c._num}</button>`;
     }
   }
   return html;
@@ -969,10 +1287,28 @@ function renderBiurHtml(seg) {
   return `<span class="biur-dh-bold">${esc(dh)} כו׳ — </span>${esc(seg.biur_he)}`;
 }
 
+function renderLabeledHebrewCard(cardClass, labelText, hebrewBodyHtml) {
+  if (isEn()) {
+    return `
+      <div class="${cardClass}">
+        <div class="card-label-head" dir="ltr">${esc(labelText)}</div>
+        <div dir="rtl">${hebrewBodyHtml}</div>
+      </div>
+    `;
+  }
+  return `
+    <div class="${cardClass}" dir="rtl">
+      <span class="card-inline-label" dir="rtl">${esc(labelText)}</span>
+      <span>${hebrewBodyHtml}</span>
+    </div>
+  `;
+}
+
 function renderSeferSheet() {
   const m = state.currentMaamar;
   if (!m) return;
   const dict = t();
+  const dirAttr = uiDirAttr();
   const roleMap = ROLE_LABELS[state.uiLang] || ROLE_LABELS.he;
   const relMap = REL_LABELS[state.uiLang] || REL_LABELS.he;
   const tocEntry = state.tocById[m.maamar_id] || {};
@@ -994,27 +1330,29 @@ function renderSeferSheet() {
   const isKinyan = state.studyMode === "kinyan";
   const mavoVeiled = isKinyan && !state.kinyanRevealed.has("mavo");
 
+  const openingRefUi = formatRefUi(m.mavo.opening_anchor.sefaria_ref, m.mavo.opening_anchor.display_ref_he);
   const bridge = m.mavo.core_yesod?.halacha_to_chassidus_bridge;
+
   const mavoHtml = `
     <section class="mavo-box">
-      <div class="mavo-box-header">
-        <span class="mavo-box-title">${esc(dict.mavoTitle)}</span>
-        <a class="mavo-anchor-btn ext-link" href="${esc(m.mavo.opening_anchor.sefaria_url)}" target="_blank" rel="noopener">
-          ${esc(dict.mavoOpeningAnchor(m.mavo.opening_anchor.display_ref_he))}
+      <div class="mavo-box-header" ${dirAttr}>
+        <span class="mavo-box-title" ${dirAttr}>${esc(dict.mavoTitle)}</span>
+        <a class="mavo-anchor-btn ext-link" ${dirAttr} href="${esc(m.mavo.opening_anchor.sefaria_url)}" target="_blank" rel="noopener">
+          ${esc(dict.mavoOpeningAnchor(openingRefUi))}
         </a>
       </div>
       ${
         mavoVeiled
           ? `
-            <div class="kinyan-veil-box">
-              <div style="margin-bottom:0.5rem;font-family:var(--font-biur);">
+            <div class="kinyan-veil-box" ${dirAttr}>
+              <div ${dirAttr} style="margin-bottom:0.5rem;font-family:var(--font-biur);">
                 ${dict.kinyanVeilPrompt}
               </div>
-              <button type="button" class="kinyan-reveal-btn" data-reveal="mavo">${esc(dict.kinyanRevealMavo)}</button>
+              <button type="button" class="kinyan-reveal-btn" ${dirAttr} data-reveal="mavo">${esc(dict.kinyanRevealMavo)}</button>
             </div>
           `
           : `
-            <p class="mavo-summary-text">${esc(m.mavo.summary_he)}</p>
+            <p class="mavo-summary-text" dir="rtl">${esc(m.mavo.summary_he)}</p>
             <div class="mahalach-grid">
               ${
                 (m.mavo.kushyos || []).length
@@ -1031,9 +1369,9 @@ function renderSeferSheet() {
                       );
                       return `
                         <div class="kushya-card" data-kid="${esc(k.kushya_id)}" title="${esc(dict.kushyaCardTitle)}">
-                          <span class="kushya-badge">${esc(badgeLbl)}</span>
-                          <span class="kushya-text">${esc(k.question_he)}</span>
-                          <span class="kushya-jump-hint">${esc(jumpLbl)}</span>
+                          <span class="kushya-badge" ${dirAttr}>${esc(badgeLbl)}</span>
+                          <span class="kushya-text" dir="rtl">${esc(k.question_he)}</span>
+                          <span class="kushya-jump-hint" ${dirAttr}>${esc(jumpLbl)}</span>
                         </div>
                       `;
                     })
@@ -1041,23 +1379,17 @@ function renderSeferSheet() {
                 </div>`
                   : ""
               }
-              <div class="yesod-card">
-                <span class="card-inline-label">${esc(dict.coreYesodLabel)}</span>
-                <span>${esc(m.mavo.core_yesod.statement_he)}</span>
-              </div>
+              ${renderLabeledHebrewCard("yesod-card", dict.coreYesodLabel, esc(m.mavo.core_yesod.statement_he))}
               ${
                 bridge
-                  ? `
-                <div class="bridge-card">
-                  <span class="card-inline-label">${esc(dict.halachaBridgeLabel(bridge.halachic_topic_he, bridge.source_ref_he))}</span>
-                  <span>${esc(bridge.conceptual_translation_he)}</span>
-                </div>`
+                  ? renderLabeledHebrewCard(
+                      "bridge-card",
+                      dict.halachaBridgeLabel,
+                      `<strong>${esc(bridge.halachic_topic_he)} (${esc(bridge.source_ref_he)}):</strong> ${esc(bridge.conceptual_translation_he)}`
+                    )
                   : ""
               }
-              <div class="avodah-card">
-                <span class="card-inline-label">${esc(dict.avodahTakeawayLabel)}</span>
-                <span>${esc(m.mavo.avodah_takeaway_he)}</span>
-              </div>
+              ${renderLabeledHebrewCard("avodah-card", dict.avodahTakeawayLabel, esc(m.mavo.avodah_takeaway_he))}
             </div>
           `
       }
@@ -1082,36 +1414,36 @@ function renderSeferSheet() {
         if (state.studyMode === "elucidated") {
           biurBlock = `
             <div class="biur-passage-wrap">
-              <p class="biur-passage">${renderBiurHtml(seg)}</p>
+              <p class="biur-passage" dir="rtl">${renderBiurHtml(seg)}</p>
             </div>
           `;
         } else if (state.studyMode === "pure") {
           const opened = state.kinyanRevealed.has(`seg-${sIdx}`);
           biurBlock = opened
-            ? `<div class="biur-passage-wrap"><p class="biur-passage">${renderBiurHtml(seg)}</p></div>`
-            : `<div class="no-print" style="margin-top:0.4rem;text-align:left;">
-                 <button type="button" class="subtle-btn" style="font-size:0.72rem;padding:0.2rem 0.55rem;" data-reveal="seg-${sIdx}">${esc(dict.openSegBiur)}</button>
+            ? `<div class="biur-passage-wrap"><p class="biur-passage" dir="rtl">${renderBiurHtml(seg)}</p></div>`
+            : `<div class="no-print" ${dirAttr} style="margin-top:0.4rem;">
+                 <button type="button" class="subtle-btn" ${dirAttr} style="font-size:0.72rem;padding:0.2rem 0.55rem;" data-reveal="seg-${sIdx}">${esc(dict.openSegBiur)}</button>
                </div>`;
         } else if (state.studyMode === "kinyan") {
           const opened = state.kinyanRevealed.has(`seg-${sIdx}`);
           biurBlock = `
             ${
               seg.kinyan_prompt_he
-                ? `<div class="kinyan-prompt-banner"><strong>${esc(dict.kinyanSegPromptPrefix)}</strong> ${esc(seg.kinyan_prompt_he)}</div>`
+                ? renderLabeledHebrewCard("kinyan-prompt-banner", dict.kinyanSegPromptPrefix, esc(seg.kinyan_prompt_he))
                 : ""
             }
             ${
               opened
-                ? `<div class="biur-passage-wrap"><p class="biur-passage">${renderBiurHtml(seg)}</p></div>`
-                : `<div class="no-print" style="margin-top:0.5rem;">
-                     <button type="button" class="subtle-btn" data-reveal="seg-${sIdx}">${esc(dict.revealSegBiur)}</button>
+                ? `<div class="biur-passage-wrap"><p class="biur-passage" dir="rtl">${renderBiurHtml(seg)}</p></div>`
+                : `<div class="no-print" ${dirAttr} style="margin-top:0.5rem;">
+                     <button type="button" class="subtle-btn" ${dirAttr} data-reveal="seg-${sIdx}">${esc(dict.revealSegBiur)}</button>
                    </div>`
             }
           `;
         }
       }
 
-      const segNumDisplay = isEn() ? `${sIdx} (${intToGematria(sIdx)})` : intToGematria(sIdx);
+      const segNumDisplay = isEn() ? `Seg. ${sIdx}` : intToGematria(sIdx);
 
       return `
         <div id="seg-${sIdx}" class="segment-block ${isYearHdr ? "is-year-header" : ""} ${hlClass}">
@@ -1119,16 +1451,16 @@ function renderSeferSheet() {
             isYearHdr
               ? ""
               : `
-            <div class="segment-gutter">
-              <div class="seg-num-pill">
-                <span class="seg-gematria">${esc(segNumDisplay)}</span>
-                <span class="seg-role-tag">${esc(roleMap[seg.discourse_role] || seg.discourse_role)}</span>
+            <div class="segment-gutter" ${dirAttr}>
+              <div class="seg-num-pill" ${dirAttr}>
+                <span class="seg-gematria" ${dirAttr}>${esc(segNumDisplay)}</span>
+                <span class="seg-role-tag" ${dirAttr}>${esc(roleMap[seg.discourse_role] || seg.discourse_role)}</span>
               </div>
-              <a class="ext-link no-print" style="font-size:0.7rem;" href="https://www.sefaria.org/${esc(seg.sefaria_segment_ref.replace(/ /g, "_").replace(/:/g, "."))}" target="_blank" rel="noopener" title="${esc(dict.sefariaSegTitle)}">${esc(dict.sefariaSegLink)}</a>
+              <a class="ext-link no-print" ${dirAttr} style="font-size:0.7rem;" href="https://www.sefaria.org/${esc(seg.sefaria_segment_ref.replace(/ /g, "_").replace(/:/g, "."))}" target="_blank" rel="noopener" title="${esc(dict.sefariaSegTitle)}">${esc(dict.sefariaSegLink)}</a>
             </div>
           `
           }
-          <p class="makor-passage">${makorHtml}</p>
+          <p class="makor-passage" dir="rtl">${makorHtml}</p>
           ${biurBlock}
         </div>
       `;
@@ -1138,26 +1470,32 @@ function renderSeferSheet() {
   const hearotHtml = numberedCits.length
     ? `
       <section class="hearot-section">
-        <div class="sefer-divider-heading">${esc(dict.hearotHeading)}</div>
+        <div class="sefer-divider-heading" ${dirAttr}>${esc(dict.hearotHeading)}</div>
         <div class="hearot-two-col">
           ${numberedCits
             .map((c) => {
               const isUnconf = c.verification.status === "unconfirmed_marked_circle";
+              const refUi = formatRefUi(c.sefaria_ref, c.display_ref_he);
               return `
                 <div class="heara-item" data-cit-id="${esc(c.citation_id)}">
-                  <span class="heara-num">${c._num}.</span>
-                  <span class="heara-ref">${esc(c.display_ref_he)}</span>
-                  ${
-                    isUnconf
-                      ? `<span class="badge-unconfirmed" title="${esc(dict.badgeUnconfirmedTitle)}">${esc(dict.badgeUnconfirmed)}</span>`
-                      : `<span class="badge-verified" title="${esc(dict.badgeVerifiedTitle)}">✓</span>`
-                  }
-                  <div style="color:var(--ink-muted);font-size:0.86rem;margin-top:0.15rem;">
+                  <div ${dirAttr} style="display:flex;align-items:baseline;gap:0.35rem;flex-wrap:wrap;">
+                    <span class="heara-num" dir="ltr">${c._num}.</span>
+                    <span class="heara-ref" ${dirAttr}>${esc(refUi)}</span>
+                    ${
+                      isUnconf
+                        ? `<span class="badge-unconfirmed" ${dirAttr} title="${esc(dict.badgeUnconfirmedTitle)}">${esc(dict.badgeUnconfirmed)}</span>`
+                        : `<span class="badge-verified" dir="ltr" title="${esc(dict.badgeVerifiedTitle)}">✓</span>`
+                    }
+                  </div>
+                  <div dir="rtl" style="color:var(--ink-muted);font-size:0.86rem;margin-top:0.15rem;">
                     ”${esc(c.canonical_excerpt_he.slice(0, 115))}${c.canonical_excerpt_he.length > 115 ? "..." : ""}“
                   </div>
                   ${
                     c.diyuk_check?.girsa_variant_note_he
-                      ? `<div style="color:var(--brand-gold);font-size:0.8rem;margin-top:0.2rem;">${esc(dict.girsaNotePrefix)} ${esc(c.diyuk_check.girsa_variant_note_he)}</div>`
+                      ? `<div style="color:var(--brand-gold);font-size:0.8rem;margin-top:0.25rem;">
+                           <span ${dirAttr} style="font-weight:700;">${esc(dict.girsaNotePrefix)}</span>
+                           <bdi dir="rtl">${esc(c.diyuk_check.girsa_variant_note_he)}</bdi>
+                         </div>`
                       : ""
                   }
                 </div>
@@ -1172,33 +1510,40 @@ function renderSeferSheet() {
   const iyunimHtml = (m.parallels || []).length
     ? `
       <section class="iyunim-box">
-        <div class="iyunim-box-header">${esc(dict.iyunimHeading)}</div>
+        <div class="iyunim-box-header" ${dirAttr}>${esc(dict.iyunimHeading)}</div>
         ${m.parallels
           .map((p) => {
             const streamLbl = isEn()
               ? STREAM_LABELS_EN[p.target_work.intellectual_stream] || p.target_work.stream_label_he
               : p.target_work.stream_label_he;
+            const pRefUi = formatRefUi(p.sefaria_ref, p.display_ref_he);
+            const authorUi = authorNameUi(p.target_work.author_he);
+            const seferUi = seferTitleUi(p.target_work.sefer_he);
             return `
               <div class="iyun-card">
-                <div class="iyun-meta-row">
-                  <div>
-                    <strong style="font-family:var(--font-makor);font-size:1.08rem;">${esc(p.display_ref_he)}</strong>
-                    <span style="color:var(--ink-muted);font-size:0.82rem;margin-right:0.4rem;">(${esc(p.target_work.author_he)})</span>
+                <div class="iyun-meta-row" ${dirAttr}>
+                  <div ${dirAttr}>
+                    <strong ${dirAttr} style="font-family:var(--font-makor);font-size:1.08rem;">${esc(pRefUi)}</strong>
+                    <span ${dirAttr} style="color:var(--ink-muted);font-size:0.82rem;margin-inline-start:0.4rem;">(${esc(authorUi)})</span>
                   </div>
-                  <div style="display:flex;gap:0.4rem;align-items:center;">
-                    <span class="stream-pill stream-${esc(p.target_work.intellectual_stream)}">${esc(streamLbl)}</span>
-                    <span class="seg-role-tag">${esc(relMap[p.relationship_type] || p.relationship_type)}</span>
+                  <div ${dirAttr} style="display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;">
+                    <span class="stream-pill stream-${esc(p.target_work.intellectual_stream)}" ${dirAttr}>${esc(streamLbl)}</span>
+                    <span class="seg-role-tag" ${dirAttr}>${esc(relMap[p.relationship_type] || p.relationship_type)}</span>
                   </div>
                 </div>
-                <div class="iyun-question">${esc(dict.guidingQuestionPrefix)} ${esc(p.guiding_question_he)}</div>
-                <blockquote class="iyun-quote">”${esc(p.target_excerpt_he)}“</blockquote>
-                <p class="iyun-body">
+                ${
+                  isEn()
+                    ? `<div class="iyun-question"><div class="card-label-head" dir="ltr">${esc(dict.guidingQuestionPrefix)}</div><div dir="rtl">${esc(p.guiding_question_he)}</div></div>`
+                    : `<div class="iyun-question" dir="rtl">${esc(dict.guidingQuestionPrefix)} ${esc(p.guiding_question_he)}</div>`
+                }
+                <blockquote class="iyun-quote" dir="rtl">”${esc(p.target_excerpt_he)}“</blockquote>
+                <p class="iyun-body" dir="rtl">
                   <strong class="biur-dh-bold">${esc(p.dibur_hamatchil_he)} — </strong>${esc(p.footnote_he)}
                 </p>
-                <div class="iyun-actions no-print">
-                  <a class="ext-link" href="${esc(p.sefaria_url)}" target="_blank" rel="noopener">${esc(dict.openSeferInSefaria(p.target_work.sefer_he))}</a>
+                <div class="iyun-actions no-print" ${dirAttr}>
+                  <a class="ext-link" ${dirAttr} href="${esc(p.sefaria_url)}" target="_blank" rel="noopener">${esc(dict.openSeferInSefaria(seferUi))}</a>
                   <span>·</span>
-                  <button type="button" class="subtle-btn" style="font-size:0.72rem;padding:0.18rem 0.5rem;" data-par-audit="${esc(p.audit_id || p.verification.audit_id)}">
+                  <button type="button" class="subtle-btn" ${dirAttr} style="font-size:0.72rem;padding:0.18rem 0.5rem;" data-par-audit="${esc(p.audit_id || p.verification.audit_id)}">
                     ${esc(dict.blindReportBtn(p.verification.blind_scores.total))}
                   </button>
                 </div>
@@ -1224,12 +1569,12 @@ function renderSeferSheet() {
   const themesStripHtml = memberThemes.length
     ? `
       <div style="margin-top:1.75rem;">
-        <div class="sefer-divider-heading">${esc(dict.relatedThemesHeading)}</div>
+        <div class="sefer-divider-heading" ${dirAttr}>${esc(dict.relatedThemesHeading)}</div>
         <div class="locus-chips">
           ${memberThemes
             .map(
               ({ fullT, distinctive_contribution_he }) => `
-            <button type="button" class="locus-chip" data-open-theme="${esc(fullT.theme_id)}">
+            <button type="button" class="locus-chip" dir="rtl" data-open-theme="${esc(fullT.theme_id)}">
               <strong>✨ ${esc(fullT.title_he)}</strong>
               <div style="color:var(--ink-muted);font-size:0.76rem;margin-top:0.15rem;">${esc(distinctive_contribution_he)}</div>
             </button>
@@ -1244,25 +1589,26 @@ function renderSeferSheet() {
   const folioRight = dict.folioSecYear(
     tocEntry.section_title_he || "",
     m.year.hebrew,
-    SECTION_LABELS_EN[m.section_id],
+    sectionTitleUi(m.section_id, tocEntry.section_title_he || ""),
     m.year.numeric
   );
+  const occChipText = formatOccasionUi(m.occasion.label_he, m.year.numeric);
   const eraChipText = eraLabelUi(m.year.historical_era, m.year.era_label_he);
 
   sheet.innerHTML = `
-    <div class="running-folio-head">
-      <span>${esc(folioRight)}</span>
-      <span class="folio-center-title">${esc(dict.folioCenterTitle)}</span>
-      <span>${esc(m.occasion.label_he)}</span>
+    <div class="running-folio-head" ${dirAttr}>
+      <span ${dirAttr}>${esc(folioRight)}</span>
+      <span class="folio-center-title" ${dirAttr}>${esc(dict.folioCenterTitle)}</span>
+      <span ${dirAttr}>${esc(occChipText)}</span>
     </div>
 
     <header class="maamar-title-banner">
-      <div class="maamar-occasion-chips">
-        <span class="occ-chip">${esc(m.occasion.label_he)}</span>
-        <span class="occ-chip era">${esc(eraChipText)}</span>
+      <div class="maamar-occasion-chips" ${dirAttr}>
+        <span class="occ-chip" ${dirAttr}>${esc(occChipText)}</span>
+        <span class="occ-chip era" ${dirAttr}>${esc(eraChipText)}</span>
       </div>
-      <h2 class="maamar-display-title">${esc(m.title.header_he)}</h2>
-      ${m.title.subtitle_he ? `<p class="maamar-display-subtitle">${esc(m.title.subtitle_he)}</p>` : ""}
+      <h2 class="maamar-display-title" dir="rtl">${esc(m.title.header_he)}</h2>
+      ${m.title.subtitle_he ? `<p class="maamar-display-subtitle" dir="rtl">${esc(m.title.subtitle_he)}</p>` : ""}
     </header>
 
     ${mavoHtml}
@@ -1275,18 +1621,24 @@ function renderSeferSheet() {
     ${iyunimHtml}
     ${themesStripHtml}
 
-    <footer class="maamar-footer-nav no-print">
+    <footer class="maamar-footer-nav no-print" ${dirAttr}>
       <div>
         ${
           prevM
-            ? `<button type="button" class="subtle-btn" data-nav-mid="${esc(prevM.maamar_id)}">${esc(dict.prevMaamarBtn(prevM.header_he.slice(0, 38)))}</button>`
+            ? `<button type="button" class="subtle-btn" ${dirAttr} data-nav-mid="${esc(prevM.maamar_id)}">
+                 <span ${dirAttr}>${esc(dict.prevMaamarPrefix)}</span>
+                 <bdi dir="rtl">${esc(prevM.header_he.slice(0, 38))}</bdi>
+               </button>`
             : ""
         }
       </div>
       <div>
         ${
           nextM
-            ? `<button type="button" class="subtle-btn" data-nav-mid="${esc(nextM.maamar_id)}">${esc(dict.nextMaamarBtn(nextM.header_he.slice(0, 38)))}</button>`
+            ? `<button type="button" class="subtle-btn" ${dirAttr} data-nav-mid="${esc(nextM.maamar_id)}">
+                 <span ${dirAttr}>${esc(dict.nextMaamarPrefix)}</span>
+                 <bdi dir="rtl">${esc(nextM.header_he.slice(0, 38))}</bdi>${isEn() ? " →" : " ←"}
+               </button>`
             : ""
         }
       </div>
@@ -1350,9 +1702,14 @@ function openCitationDrawer(cit) {
   state.activeDrawerAuditId = null;
 
   const dict = t();
+  const dirAttr = uiDirAttr();
   const drawer = document.getElementById("source-drawer");
   const backdrop = document.getElementById("drawer-backdrop");
-  document.getElementById("drawer-title").textContent = dict.drawerCitTitle(cit.display_ref_he);
+  const refUi = formatRefUi(cit.sefaria_ref, cit.display_ref_he);
+
+  const titleEl = document.getElementById("drawer-title");
+  titleEl.setAttribute("dir", uiDir());
+  titleEl.textContent = dict.drawerCitTitle(refUi);
 
   let snippetHtml = esc(cit.canonical_excerpt_he);
   if (cit.diyuk_check?.diyuk_phrase_he) {
@@ -1376,28 +1733,28 @@ function openCitationDrawer(cit) {
     cit.verification.method === "deterministic_ngram" ? dict.methodDeterministic : dict.methodBlindAgent;
 
   document.getElementById("drawer-body").innerHTML = `
-    <div style="margin-bottom:1rem;">
-      <span class="occ-chip">${esc(cit.display_ref_he)}</span>
-      <span class="seg-role-tag" style="margin-right:0.4rem;">${esc(methodBadge)}</span>
+    <div ${dirAttr} style="margin-bottom:1rem;display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;">
+      <span class="occ-chip" ${dirAttr}>${esc(refUi)}</span>
+      <span class="seg-role-tag" ${dirAttr}>${esc(methodBadge)}</span>
     </div>
 
-    <div class="iyun-quote" style="font-size:1.12rem;line-height:1.85;">
+    <div class="iyun-quote" dir="rtl" style="font-size:1.12rem;line-height:1.85;">
       ${snippetHtml}
     </div>
 
     <div style="margin:0.85rem 0;font-size:0.92rem;color:var(--ink-secondary);">
-      <strong>${esc(dict.quoteInSmLabel(intToGematria(cit.seg_index), cit.seg_index))}</strong>
-      <div>”${esc(cit.source_anchor.exact_text)}“</div>
+      <div ${dirAttr} style="font-weight:700;margin-bottom:0.2rem;">${esc(dict.quoteInSmLabel(intToGematria(cit.seg_index), cit.seg_index))}</div>
+      <div dir="rtl">”${esc(cit.source_anchor.exact_text)}“</div>
     </div>
 
     ${
       cit.diyuk_check?.girsa_variant_note_he
-        ? `<div class="kinyan-prompt-banner"><strong>${esc(dict.girsaBannerPrefix)}</strong> ${esc(cit.diyuk_check.girsa_variant_note_he)}</div>`
+        ? renderLabeledHebrewCard("kinyan-prompt-banner", dict.girsaBannerPrefix, esc(cit.diyuk_check.girsa_variant_note_he))
         : ""
     }
 
-    <div style="margin:1.1rem 0;">
-      <a class="kinyan-reveal-btn ext-link" style="display:inline-block;color:#fff;text-decoration:none;" href="${esc(cit.sefaria_url)}" target="_blank" rel="noopener">
+    <div ${dirAttr} style="margin:1.1rem 0;">
+      <a class="kinyan-reveal-btn ext-link" ${dirAttr} style="display:inline-block;color:#fff;text-decoration:none;" href="${esc(cit.sefaria_url)}" target="_blank" rel="noopener">
         ${esc(dict.openFullChapterSefaria)}
       </a>
     </div>
@@ -1406,16 +1763,20 @@ function openCitationDrawer(cit) {
       otherAppearances.length
         ? `
       <div style="margin-top:1.4rem;border-top:1px solid var(--border-subtle);padding-top:1rem;">
-        <strong>${esc(dict.otherAppearancesLabel(otherAppearances.length))}</strong>
-        <div class="locus-chips" style="margin-top:0.55rem;">
+        <div ${dirAttr} style="font-weight:700;margin-bottom:0.55rem;">${esc(dict.otherAppearancesLabel(otherAppearances.length))}</div>
+        <div class="locus-chips">
           ${otherAppearances
-            .map(
-              (a) => `
-            <button type="button" class="locus-chip" data-jump-mid="${esc(a.maamar_id)}" data-jump-seg="${a.seg_index}">
-              <strong>${esc(a.section_title_he)} · ${esc(a.year_he)}</strong> — ${esc(a.maamar_header_he)}
-            </button>
-          `
-            )
+            .map((a) => {
+              const te = state.tocById[a.maamar_id];
+              const secLbl = te ? sectionTitleUi(te.section_id, a.section_title_he) : a.section_title_he;
+              const yrLbl = yearDisplayUi(a.year_he, te?.year_numeric);
+              return `
+                <button type="button" class="locus-chip" data-jump-mid="${esc(a.maamar_id)}" data-jump-seg="${a.seg_index}">
+                  <div class="chip-meta-en" ${dirAttr}>${esc(secLbl)} · ${esc(yrLbl)}</div>
+                  <div dir="rtl">${esc(a.maamar_header_he)}</div>
+                </button>
+              `;
+            })
             .join("")}
         </div>
       </div>`
@@ -1426,9 +1787,16 @@ function openCitationDrawer(cit) {
       audit
         ? `
       <div style="margin-top:1.4rem;border-top:1px solid var(--border-subtle);padding-top:1rem;font-size:0.84rem;color:var(--ink-muted);">
-        <strong>${esc(dict.auditReceiptHeader(audit.audit_id))}</strong>
-        <div>${esc(dict.auditDetChecks(Math.round((audit.deterministic_checks.ngram_jaccard_overlap || 0) * 100)))}</div>
-        ${audit.blind_agent_evaluation ? `<div style="margin-top:0.35rem;">${esc(dict.auditIndepSummary)} ${esc(audit.blind_agent_evaluation.independent_target_claim_he)}</div>` : ""}
+        <div ${dirAttr} style="font-weight:700;">${esc(dict.auditReceiptHeader(audit.audit_id))}</div>
+        <div ${dirAttr}>${esc(dict.auditDetChecks(Math.round((audit.deterministic_checks.ngram_jaccard_overlap || 0) * 100)))}</div>
+        ${
+          audit.blind_agent_evaluation
+            ? `<div style="margin-top:0.35rem;">
+                 <div ${dirAttr} style="font-weight:600;">${esc(dict.auditIndepSummary)}</div>
+                 <div dir="rtl">${esc(audit.blind_agent_evaluation.independent_target_claim_he)}</div>
+               </div>`
+            : ""
+        }
       </div>`
         : ""
     }
@@ -1450,40 +1818,49 @@ function openAuditDrawer(auditId) {
   state.activeDrawerCit = null;
 
   const dict = t();
+  const dirAttr = uiDirAttr();
   const audit = state.auditsById[auditId];
   const drawer = document.getElementById("source-drawer");
   const backdrop = document.getElementById("drawer-backdrop");
-  document.getElementById("drawer-title").textContent = dict.drawerAuditTitle;
+  const titleEl = document.getElementById("drawer-title");
+  titleEl.setAttribute("dir", uiDir());
+  titleEl.textContent = dict.drawerAuditTitle;
 
   if (!audit) {
-    document.getElementById("drawer-body").innerHTML = `<p>${esc(dict.auditVerifiedFallback(auditId))}</p>`;
+    document.getElementById("drawer-body").innerHTML = `<p ${dirAttr}>${esc(dict.auditVerifiedFallback(auditId))}</p>`;
   } else {
     const ev = audit.blind_agent_evaluation || {};
     const sc = ev.scores || {};
     document.getElementById("drawer-body").innerHTML = `
-      <div class="yesod-card" style="margin-bottom:1rem;">
+      <div class="yesod-card" ${dirAttr} style="margin-bottom:1rem;">
         <strong>${esc(dict.auditIdLabel)}</strong> ${esc(audit.audit_id)}<br/>
         <strong>${esc(dict.auditIsolationTitle)}</strong> ${esc(dict.auditIsolationBody)}
       </div>
       ${
         ev.independent_source_claim_he
-          ? `<p><strong>${esc(dict.auditBlindSourceClaim)}</strong><br/>${esc(ev.independent_source_claim_he)}</p>`
+          ? `<div style="margin-bottom:0.85rem;">
+               <div ${dirAttr} style="font-weight:700;">${esc(dict.auditBlindSourceClaim)}</div>
+               <div dir="rtl">${esc(ev.independent_source_claim_he)}</div>
+             </div>`
           : ""
       }
       ${
         ev.independent_target_claim_he
-          ? `<p><strong>${esc(dict.auditBlindTargetClaim)}</strong><br/>${esc(ev.independent_target_claim_he)}</p>`
+          ? `<div style="margin-bottom:0.85rem;">
+               <div ${dirAttr} style="font-weight:700;">${esc(dict.auditBlindTargetClaim)}</div>
+               <div dir="rtl">${esc(ev.independent_target_claim_he)}</div>
+             </div>`
           : ""
       }
       ${
         sc.total !== undefined
-          ? `<div class="avodah-card">
+          ? `<div class="avodah-card" ${dirAttr}>
                <strong>${esc(dict.auditScoreTitle(sc.total))}</strong><br/>
                ${esc(dict.auditScoreBreakdown(sc.shared_anchor, sc.conceptual_depth, sc.pedagogical_value))}
              </div>`
           : ""
       }
-      ${ev.notes ? `<p style="color:var(--ink-muted);font-size:0.9rem;">${esc(ev.notes)}</p>` : ""}
+      ${ev.notes ? `<p dir="rtl" style="color:var(--ink-muted);font-size:0.9rem;">${esc(ev.notes)}</p>` : ""}
     `;
   }
   backdrop.classList.remove("hidden");
@@ -1514,6 +1891,7 @@ async function renderTopicsView() {
   const area = document.getElementById("topics-content");
   if (!area || !state.topics) return;
   const dict = t();
+  const dirAttr = uiDirAttr();
   const q = state.topicQuery.trim().toLowerCase();
 
   if (state.topicSubtab === "concepts") {
@@ -1535,19 +1913,21 @@ async function renderTopicsView() {
           : facet?.label_he;
         return `
           <div class="index-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;">
-              <h3>${esc(top.term_he)}</h3>
-              ${facetText ? `<span class="occ-chip era">${esc(facetText)}</span>` : ""}
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.35rem;">
+              <h3 dir="rtl">${esc(top.term_he)}</h3>
+              ${facetText ? `<span class="occ-chip era" ${dirAttr}>${esc(facetText)}</span>` : ""}
             </div>
-            <p class="glossary-def">${esc(top.glossary_definition_he)}</p>
+            <p class="glossary-def" dir="rtl">${esc(top.glossary_definition_he)}</p>
             <div class="locus-chips">
               ${top.occurrences
                 .map((occ) => {
                   const te = state.tocById[occ.maamar_id];
                   const secLbl = te ? sectionTitleUi(te.section_id, te.section_title_he) : occ.maamar_id;
+                  const yrLbl = te ? yearDisplayUi(te.year_he, te.year_numeric) : "";
                   return `
                     <button type="button" class="locus-chip" data-jump-mid="${esc(occ.maamar_id)}" data-jump-seg="${occ.seg_indices[0]}">
-                      <strong>${esc(te ? `${secLbl} · ${te.year_he}` : occ.maamar_id)}</strong>: ${esc(occ.angle_summary_he)}
+                      <div class="chip-meta-en" ${dirAttr}>${esc(te ? `${secLbl} · ${yrLbl}` : occ.maamar_id)}</div>
+                      <div dir="rtl">${esc(occ.angle_summary_he)}</div>
                     </button>
                   `;
                 })
@@ -1557,49 +1937,61 @@ async function renderTopicsView() {
         `;
       })
       .join("");
-    area.innerHTML = cards || `<p style="text-align:center;color:var(--ink-muted);">${esc(dict.noTopicsFound)}</p>`;
+    area.innerHTML = cards || `<p ${dirAttr} style="text-align:center;color:var(--ink-muted);">${esc(dict.noTopicsFound)}</p>`;
   } else if (state.topicSubtab === "questions") {
-    area.innerHTML = `<div class="loading-state">${esc(dict.loadingQuestions)}</div>`;
+    area.innerHTML = `<div class="loading-state" ${dirAttr}>${esc(dict.loadingQuestions)}</div>`;
     await ensureAllMaamarimLoadedForQuestions();
     const items = [];
     for (const entry of state.flatTocList) {
       const m = state.maamarCache[entry.maamar_id];
       const secLbl = sectionTitleUi(entry.section_id, entry.section_title_he);
+      const yrLbl = yearDisplayUi(entry.year_he, entry.year_numeric);
       for (const k of m?.mavo?.kushyos || []) {
         items.push({
           kind: dict.kindDiscourseKushya,
           question: k.question_he,
           maamar_id: entry.maamar_id,
           seg: k.raised_in_seg,
-          label: `${secLbl} · ${entry.year_he} — ${entry.header_he}`,
+          metaUi: `${secLbl} · ${yrLbl}`,
+          headerHe: entry.header_he,
         });
       }
       for (const p of m?.parallels || []) {
         items.push({
-          kind: dict.kindParallelIyun(p.target_work.sefer_he),
+          kind: dict.kindParallelIyun(seferTitleUi(p.target_work.sefer_he)),
           question: p.guiding_question_he,
           maamar_id: entry.maamar_id,
           seg: p.seg_index,
-          label: `${secLbl} · ${entry.year_he} — ${entry.header_he}`,
+          metaUi: `${secLbl} · ${yrLbl}`,
+          headerHe: entry.header_he,
         });
       }
     }
     const filtered = items.filter(
-      (it) => !q || it.question.toLowerCase().includes(q) || it.label.toLowerCase().includes(q)
+      (it) =>
+        !q ||
+        it.question.toLowerCase().includes(q) ||
+        it.metaUi.toLowerCase().includes(q) ||
+        it.headerHe.toLowerCase().includes(q)
     );
     area.innerHTML = filtered
       .map(
         (it) => `
         <div class="index-card" style="cursor:pointer;" data-jump-mid="${esc(it.maamar_id)}" data-jump-seg="${it.seg}">
-          <span class="occ-chip" style="margin-bottom:0.4rem;display:inline-block;">${esc(it.kind)}</span>
-          <h3 style="font-size:1.15rem;">${esc(it.question)}</h3>
-          <div style="color:var(--brand-navy);font-size:0.84rem;margin-top:0.35rem;">${esc(dict.fromMaamarPrefix)} ${esc(it.label)} ←</div>
+          <div ${dirAttr} style="margin-bottom:0.4rem;">
+            <span class="occ-chip" ${dirAttr} style="display:inline-block;">${esc(it.kind)}</span>
+          </div>
+          <h3 dir="rtl" style="font-size:1.15rem;">${esc(it.question)}</h3>
+          <div ${dirAttr} style="color:var(--brand-navy);font-size:0.84rem;margin-top:0.35rem;">
+            <span ${dirAttr}>${esc(dict.fromMaamarPrefix)} ${esc(it.metaUi)} — </span>
+            <bdi dir="rtl">${esc(it.headerHe)}</bdi>${isEn() ? " →" : " ←"}
+          </div>
         </div>
       `
       )
       .join("");
   } else {
-    area.innerHTML = `<div class="loading-state">${esc(dict.loadingBridges)}</div>`;
+    area.innerHTML = `<div class="loading-state" ${dirAttr}>${esc(dict.loadingBridges)}</div>`;
     await ensureAllMaamarimLoadedForQuestions();
     const bridges = [];
     for (const entry of state.flatTocList) {
@@ -1617,14 +2009,18 @@ async function renderTopicsView() {
     area.innerHTML = filtered
       .map(({ entry, br }) => {
         const secLbl = sectionTitleUi(entry.section_id, entry.section_title_he);
+        const yrLbl = yearDisplayUi(entry.year_he, entry.year_numeric);
         return `
           <div class="index-card" style="cursor:pointer;" data-jump-mid="${esc(entry.maamar_id)}" data-jump-seg="2">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;">
-              <h3>${esc(br.halachic_topic_he)}</h3>
-              <span class="occ-chip era">${esc(br.source_ref_he)}</span>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.35rem;">
+              <h3 dir="rtl">${esc(br.halachic_topic_he)}</h3>
+              <span class="occ-chip era" dir="rtl">${esc(br.source_ref_he)}</span>
             </div>
-            <p class="glossary-def">${esc(br.conceptual_translation_he)}</p>
-            <div style="color:var(--brand-navy);font-size:0.84rem;">${esc(dict.bridgeMaamarPrefix(secLbl, entry.year_he, entry.header_he))}</div>
+            <p class="glossary-def" dir="rtl">${esc(br.conceptual_translation_he)}</p>
+            <div ${dirAttr} style="color:var(--brand-navy);font-size:0.84rem;">
+              <span ${dirAttr}>${esc(dict.bridgeMaamarPrefix)} ${esc(secLbl)} · ${esc(yrLbl)} — </span>
+              <bdi dir="rtl">${esc(entry.header_he)}</bdi>${isEn() ? " →" : " ←"}
+            </div>
           </div>
         `;
       })
@@ -1646,13 +2042,15 @@ function renderSourceCorpusPills() {
   const wrap = document.getElementById("source-corpus-pills");
   if (!wrap || !state.sources) return;
   const dict = t();
+  const dirAttr = uiDirAttr();
+  wrap.setAttribute("dir", uiDir());
   const corpora = state.sources?.corpora || [];
   wrap.innerHTML = [
-    `<button class="pill-filter ${state.sourceCorpusFilter === "all" ? "active" : ""}" data-corp="all">${esc(dict.allSourcesPill)}</button>`,
+    `<button class="pill-filter ${state.sourceCorpusFilter === "all" ? "active" : ""}" ${dirAttr} data-corp="all">${esc(dict.allSourcesPill)}</button>`,
     ...corpora.map((c) => {
       const lbl = isEn() ? CORPUS_LABELS_EN[c.corpus_id] || c.title_he : c.title_he;
       const act = state.sourceCorpusFilter === c.corpus_id ? "active" : "";
-      return `<button class="pill-filter ${act}" data-corp="${esc(c.corpus_id)}">${esc(lbl)}</button>`;
+      return `<button class="pill-filter ${act}" ${dirAttr} data-corp="${esc(c.corpus_id)}">${esc(lbl)}</button>`;
     }),
   ].join("");
 
@@ -1670,6 +2068,7 @@ function renderSourcesView() {
   const area = document.getElementById("sources-content");
   if (!area || !state.sources) return;
   const dict = t();
+  const dirAttr = uiDirAttr();
   const q = state.sourceQuery.trim().toLowerCase();
   let html = "";
 
@@ -1688,47 +2087,50 @@ function renderSourcesView() {
       if (!loci.length) continue;
 
       booksHtml += loci
-        .map(
-          (loc) => `
-          <div class="index-card">
-            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:0.75rem;flex-wrap:wrap;">
-              <h3>${esc(loc.display_ref_he)}</h3>
-              <a class="ext-link" style="font-size:0.8rem;" href="${esc(loc.sefaria_url)}" target="_blank" rel="noopener">${esc(dict.openInSefaria)}</a>
+        .map((loc) => {
+          const locTitleUi = formatRefUi(loc.sefaria_ref, loc.display_ref_he);
+          return `
+            <div class="index-card">
+              <div ${dirAttr} style="display:flex;justify-content:space-between;align-items:baseline;gap:0.75rem;flex-wrap:wrap;">
+                <h3 ${dirAttr}>${esc(locTitleUi)}</h3>
+                <a class="ext-link" ${dirAttr} style="font-size:0.8rem;" href="${esc(loc.sefaria_url)}" target="_blank" rel="noopener">${esc(dict.openInSefaria)}</a>
+              </div>
+              <blockquote class="iyun-quote" dir="rtl" style="margin:0.45rem 0 0.75rem;">”${esc(loc.canonical_snippet_he)}“</blockquote>
+              <div class="locus-chips">
+                ${loc.appearances
+                  .map((app) => {
+                    const roleLbl = isEn()
+                      ? APPEARANCE_ROLE_EN[app.role_in_maamar] || app.role_label_he
+                      : app.role_label_he;
+                    const te = state.tocById[app.maamar_id];
+                    const secLbl = te ? sectionTitleUi(te.section_id, app.section_title_he) : app.section_title_he;
+                    const yrLbl = yearDisplayUi(app.year_he, te?.year_numeric);
+                    return `
+                      <button type="button" class="locus-chip" data-jump-mid="${esc(app.maamar_id)}" data-jump-seg="${app.seg_index}">
+                        <div class="chip-meta-en" ${dirAttr}>${esc(secLbl)} · ${esc(yrLbl)} (${esc(roleLbl)})</div>
+                        <div dir="rtl">${esc(app.maamar_header_he)}</div>
+                      </button>
+                    `;
+                  })
+                  .join("")}
+              </div>
             </div>
-            <blockquote class="iyun-quote" style="margin:0.45rem 0 0.75rem;">”${esc(loc.canonical_snippet_he)}“</blockquote>
-            <div class="locus-chips">
-              ${loc.appearances
-                .map((app) => {
-                  const roleLbl = isEn()
-                    ? APPEARANCE_ROLE_EN[app.role_in_maamar] || app.role_label_he
-                    : app.role_label_he;
-                  const te = state.tocById[app.maamar_id];
-                  const secLbl = te ? sectionTitleUi(te.section_id, app.section_title_he) : app.section_title_he;
-                  return `
-                    <button type="button" class="locus-chip" data-jump-mid="${esc(app.maamar_id)}" data-jump-seg="${app.seg_index}">
-                      <strong>${esc(secLbl)} · ${esc(app.year_he)}</strong> (${esc(roleLbl)}) — ${esc(app.maamar_header_he)}
-                    </button>
-                  `;
-                })
-                .join("")}
-            </div>
-          </div>
-        `
-        )
+          `;
+        })
         .join("");
     }
     if (booksHtml) {
       const corpHeading = isEn() ? CORPUS_LABELS_EN[corp.corpus_id] || corp.title_he : corp.title_he;
       html += `
         <section style="margin-bottom:2.2rem;">
-          <div class="sefer-divider-heading" style="font-size:1.3rem;">${esc(corpHeading)}</div>
+          <div class="sefer-divider-heading" ${dirAttr} style="font-size:1.3rem;">${esc(corpHeading)}</div>
           ${booksHtml}
         </section>
       `;
     }
   }
 
-  area.innerHTML = html || `<p style="text-align:center;color:var(--ink-muted);">${esc(dict.noSourcesFound)}</p>`;
+  area.innerHTML = html || `<p ${dirAttr} style="text-align:center;color:var(--ink-muted);">${esc(dict.noSourcesFound)}</p>`;
   area.querySelectorAll("[data-jump-mid]").forEach((el) => {
     el.addEventListener("click", () => {
       openMaamar(el.dataset.jumpMid, Number(el.dataset.jumpSeg));
@@ -1744,27 +2146,28 @@ function renderThemesView() {
   const area = document.getElementById("themes-content");
   if (!area || !state.themes) return;
   const dict = t();
+  const dirAttr = uiDirAttr();
   area.innerHTML = (state.themes?.themes || [])
     .map(
       (thm) => `
       <article id="theme-${esc(thm.theme_id)}" class="theme-constellation-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
-          <span class="occ-chip">${esc(dict.themeBadgeCount(thm.study_pathway.length))}</span>
-          <span class="badge-verified">${esc(dict.themeCoherenceBadge(Math.round(thm.verification.coherence_score * 100)))}</span>
+        <div ${dirAttr} style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.5rem;">
+          <span class="occ-chip" ${dirAttr}>${esc(dict.themeBadgeCount(thm.study_pathway.length))}</span>
+          <span class="badge-verified" ${dirAttr}>${esc(dict.themeCoherenceBadge(Math.round(thm.verification.coherence_score * 100)))}</span>
         </div>
-        <h3 style="font-family:var(--font-makor);font-size:1.45rem;margin:0 0 0.5rem;">${esc(thm.title_he)}</h3>
-        <div class="kinyan-prompt-banner" style="margin-bottom:0.8rem;">
-          <strong>${esc(dict.themeCoreQuestion)}</strong> ${esc(thm.core_question_he)}
+        <h3 dir="rtl" style="font-family:var(--font-makor);font-size:1.45rem;margin:0 0 0.5rem;">${esc(thm.title_he)}</h3>
+        <div style="margin-bottom:0.8rem;">
+          ${renderLabeledHebrewCard("kinyan-prompt-banner", dict.themeCoreQuestion, esc(thm.core_question_he))}
         </div>
-        <p class="glossary-def">${esc(thm.executive_synthesis_he)}</p>
+        <p class="glossary-def" dir="rtl">${esc(thm.executive_synthesis_he)}</p>
         ${
           thm.chronological_evolution_note_he
-            ? `<div class="yesod-card" style="margin-bottom:0.9rem;font-size:0.9rem;">
-                 <span class="card-inline-label">${esc(dict.themeChronoEvolution)}</span>${esc(thm.chronological_evolution_note_he)}
+            ? `<div style="margin-bottom:0.9rem;font-size:0.9rem;">
+                 ${renderLabeledHebrewCard("yesod-card", dict.themeChronoEvolution, esc(thm.chronological_evolution_note_he))}
                </div>`
             : ""
         }
-        <div style="font-family:var(--font-ui);font-size:0.78rem;font-weight:700;color:var(--ink-muted);">${esc(dict.themePathwayHeading)}</div>
+        <div ${dirAttr} style="font-family:var(--font-ui);font-size:0.78rem;font-weight:700;color:var(--ink-muted);">${esc(dict.themePathwayHeading)}</div>
         <div class="pathway-steps">
           ${thm.study_pathway
             .map((st) => {
@@ -1773,16 +2176,17 @@ function renderThemesView() {
                 ? PATHWAY_ROLE_LABELS_EN[st.pathway_role] || st.pathway_role_label_he
                 : st.pathway_role_label_he;
               const secLbl = te ? sectionTitleUi(te.section_id, st.section_title_he) : st.section_title_he;
+              const yrLbl = yearDisplayUi(st.year_he, te?.year_numeric);
               return `
                 <div class="pathway-step" data-jump-mid="${esc(st.maamar_id)}">
-                  <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--brand-gold);font-weight:700;">
-                    <span>${esc(dict.themeStepLabel(st.step, intToGematria(st.step), pRole))}</span>
-                    <span>${esc(secLbl)} · ${esc(st.year_he)}</span>
+                  <div ${dirAttr} style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--brand-gold);font-weight:700;gap:0.5rem;flex-wrap:wrap;">
+                    <span ${dirAttr}>${esc(dict.themeStepLabel(st.step, intToGematria(st.step), pRole))}</span>
+                    <span ${dirAttr}>${esc(secLbl)} · ${esc(yrLbl)}</span>
                   </div>
-                  <div style="font-family:var(--font-makor);font-weight:700;font-size:1.02rem;margin:0.2rem 0;">
+                  <div dir="rtl" style="font-family:var(--font-makor);font-weight:700;font-size:1.02rem;margin:0.2rem 0;">
                     ${esc(te ? te.header_he : st.maamar_id)}
                   </div>
-                  <div style="font-family:var(--font-biur);font-size:0.92rem;color:var(--ink-secondary);">
+                  <div dir="rtl" style="font-family:var(--font-biur);font-size:0.92rem;color:var(--ink-secondary);">
                     ${esc(st.distinctive_angle_he)}
                   </div>
                 </div>
@@ -1808,27 +2212,34 @@ function openProvenanceModal() {
   const m = state.manifest;
   if (!m) return;
   const dict = t();
+  const dirAttr = uiDirAttr();
   const vs = m.verification_summary;
   const disclosureText = isEn()
     ? "Digital Study Edition: Synthesized titles, route-map introductions, difficulty maps, segment elucidations, indexes, and Chassidic parallels were authored with AI subagents and verified against a local Sefaria database by an isolated stateless Context-Free Verification Agent (Blind Mashgiach) calibrated with negative Canary Decoys. Any unconfirmed references are explicitly marked with ○."
     : m.provenance.ai_disclosure_he;
 
+  const primarySourceLine = isEn()
+    ? dict.modalPrimarySourceVal
+    : `${m.provenance.primary_source} (${m.provenance.license_note})`;
+  const nikudLine = isEn() ? dict.modalNikudVal : m.provenance.nikud_pipeline;
+
+  document.getElementById("modal-heading").setAttribute("dir", uiDir());
   document.getElementById("modal-body").innerHTML = `
-    <p>${esc(disclosureText)}</p>
-    <div class="yesod-card" style="margin:1rem 0;">
+    <p ${dirAttr}>${esc(disclosureText)}</p>
+    <div class="yesod-card" ${dirAttr} style="margin:1rem 0;">
       <strong>${esc(dict.modalSourceLicense)}</strong><br/>
-      ${esc(m.provenance.primary_source)} (${esc(m.provenance.license_note)})<br/>
-      <strong>${esc(dict.modalNikudEngine)}</strong> ${esc(m.provenance.nikud_pipeline)}
+      ${esc(primarySourceLine)}<br/>
+      <strong>${esc(dict.modalNikudEngine)}</strong> ${esc(nikudLine)}
     </div>
-    <div class="hearot-two-col" style="margin-top:1rem;">
-      <div class="heara-item"><strong>${esc(dict.statTotalMaamarim)}</strong> ${vs.total_maamarim}</div>
-      <div class="heara-item"><strong>${esc(dict.statTotalSegments)}</strong> ${vs.total_segments}</div>
-      <div class="heara-item"><strong>${esc(dict.statLocalDbSegs)}</strong> ${vs.local_db_indexed_segments.toLocaleString()}</div>
-      <div class="heara-item"><strong>${esc(dict.statDetCitations)}</strong> ${vs.citations_verified_deterministic}</div>
-      <div class="heara-item"><strong>${esc(dict.statBlindCitations)}</strong> ${vs.citations_verified_blind_agent}</div>
-      <div class="heara-item"><strong>${esc(dict.statBlindParallels)}</strong> ${vs.parallels_verified_blind_agent}</div>
-      <div class="heara-item"><strong>${esc(dict.statRejectedParallels)}</strong> ${vs.parallels_rejected_by_verifier}</div>
-      <div class="heara-item"><strong>${esc(dict.statVerifiedThemes)}</strong> ${vs.themes_verified_blind_agent}</div>
+    <div class="hearot-two-col" ${dirAttr} style="margin-top:1rem;">
+      <div class="heara-item" ${dirAttr}><strong>${esc(dict.statTotalMaamarim)}</strong> ${vs.total_maamarim}</div>
+      <div class="heara-item" ${dirAttr}><strong>${esc(dict.statTotalSegments)}</strong> ${vs.total_segments}</div>
+      <div class="heara-item" ${dirAttr}><strong>${esc(dict.statLocalDbSegs)}</strong> ${vs.local_db_indexed_segments.toLocaleString()}</div>
+      <div class="heara-item" ${dirAttr}><strong>${esc(dict.statDetCitations)}</strong> ${vs.citations_verified_deterministic}</div>
+      <div class="heara-item" ${dirAttr}><strong>${esc(dict.statBlindCitations)}</strong> ${vs.citations_verified_blind_agent}</div>
+      <div class="heara-item" ${dirAttr}><strong>${esc(dict.statBlindParallels)}</strong> ${vs.parallels_verified_blind_agent}</div>
+      <div class="heara-item" ${dirAttr}><strong>${esc(dict.statRejectedParallels)}</strong> ${vs.parallels_rejected_by_verifier}</div>
+      <div class="heara-item" ${dirAttr}><strong>${esc(dict.statVerifiedThemes)}</strong> ${vs.themes_verified_blind_agent}</div>
     </div>
   `;
   document.getElementById("modal-backdrop").classList.remove("hidden");
