@@ -29,6 +29,12 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[4]
+SCRIPTS_DIR = ROOT / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import nikud_aligner as na  # noqa: E402
+
 RAW_DIR = ROOT / "local_db" / "sefaria_raw"
 NAKDAN_DIR = RAW_DIR / "nakdan"
 DATA_DIR = ROOT / "data"
@@ -134,7 +140,7 @@ def write_summary_markdown() -> None:
         "external_or_unconfirmed_source": "Explicitly named external/print source marked with circle (○) pending full text in local DB.",
         "unmatched_citation_cue": "Segment contains explicit source cue (כתיב/במדרש/בש\"ס/etc.) with no resolved Sefaria citation.",
         "unresolved_vague_cue": "Vague attribution (בספרים/חכמי האמת/האריז\"ל/המפרשים/המקובלים) without a verified source citation.",
-        "low_nikud_segment": "Assembled segment has < 65% vocalized non-abbreviation Hebrew words.",
+        "low_nikud_segment": "Assembled segment has < 95% vocalized non-abbreviation Hebrew words.",
     }
     for itype, cnt in sorted(by_type.items(), key=lambda kv: (-kv[1], kv[0])):
         lines.append(f"| `{itype}` | `{cnt}` | {descriptions.get(itype, 'Logged pipeline anomaly.')} |")
@@ -152,11 +158,11 @@ def nikud_word_ratio(pointed_text: str) -> tuple[int, int, float]:
     plain_words = 0
     vocalized_words = 0
     for w in pointed_text.split():
-        if '"' in w or "'" in w or "״" in w or "׳" in w:
-            continue  # Skip acronyms & Piotrków geresh abbreviations
-        if HEB_WORD_RE.search(NIKUD_ALL_RE.sub("", w)):
+        if na.should_skip_token_nikud(w):
+            continue  # Skip acronyms, folio refs, and non-vocalizable abbreviations
+        if HEB_WORD_RE.search(na.strip_nikud(w)):
             plain_words += 1
-            if VOWEL_RE.search(w):
+            if na.has_vowel(w):
                 vocalized_words += 1
     if plain_words == 0:
         return (0, 0, 1.0)
@@ -205,14 +211,14 @@ def check_ingest_stage(run_dir: Path) -> int:
 
             for s_idx, n_txt in enumerate(nk_segs, 1):
                 voc, tot, ratio = nikud_word_ratio(n_txt)
-                if tot >= 5 and voc == 0:
-                    retry_items.append({"section_id": sec_id, "chapter": ch_num, "seg_index": s_idx, "reason": "unvocalized_fallback"})
+                if tot >= 5 and (voc == 0 or ratio < 0.90):
+                    retry_items.append({"section_id": sec_id, "chapter": ch_num, "seg_index": s_idx, "reason": "unvocalized_or_low_nikud"})
                     issues.append({
                         "stage": "ingest",
                         "severity": "retry_required",
                         "issue_type": "missing_nakdan_or_unvocalized",
                         "target_id": f"{tgt['sefaria_book_ref']} {ch_num}:{s_idx}",
-                        "detail": f"0/{tot} plain Hebrew words vocalized (Dicta API fallback detected).",
+                        "detail": f"Only {voc}/{tot} ({ratio:.0%}) vocalizable Hebrew words pointed (Dicta API fallback or plene drop detected).",
                     })
 
     append_issues(issues)
@@ -606,14 +612,14 @@ def scan_post_merge() -> int:
                     })
 
             voc, tot, ratio = nikud_word_ratio(seg["source_nikud"])
-            if tot >= 12 and ratio < 0.65:
+            if tot >= 12 and ratio < 0.95:
                 issues.append({
                     "stage": "post-merge",
                     "severity": "investigate",
                     "issue_type": "low_nikud_segment",
                     "target_id": f"{mid}:seg{s_i}",
                     "dedup_key": f"low_nikud:{mid}:{s_i}",
-                    "detail": f"Only {voc}/{tot} ({ratio:.0%}) non-abbreviation Hebrew words carry nikud.",
+                    "detail": f"Only {voc}/{tot} ({ratio:.0%}) vocalizable Hebrew words carry nikud.",
                 })
 
     added = append_issues(issues)

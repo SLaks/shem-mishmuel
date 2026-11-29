@@ -37,7 +37,7 @@ python .agents/skills/shem-mishmuel-pipeline/scripts/resolve_range.py --range "<
 
 ### Step 2: Fetch Uncached Sefaria Texts, Co-Citations & Rabbinic *Nikud* (+ Retry Gate)
 
-Run [ingest_range.py](./scripts/ingest_range.py) (re-run this single step with `BypassSandbox: true` if network access is blocked in the sandbox; run Steps 3–7 inside the sandbox):
+Run [ingest_range.py](./scripts/ingest_range.py) (re-run this single step with `BypassSandbox: true` if network access is blocked in the sandbox; run Steps 3–7 inside the sandbox). It sends `"keepktivmale": true` to Dicta's Rabbinic Nakdan API, expands Rabbinic *geresh* stems, consults `local_db/rabbinic_nikud_overrides.json`, and projects vowels via [nikud_aligner.py](../../../scripts/nikud_aligner.py) onto exact consonants (`>= 97%` corpus vocalizable-word coverage):
 
 ```powershell
 python .agents/skills/shem-mishmuel-pipeline/scripts/ingest_range.py --plan local_db/runs/<RUN_SLUG>/range_plan.json
@@ -49,7 +49,7 @@ Immediately run the **Ingest Completeness Gate** ([verify_stage_outputs.py](./sc
 python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage ingest --run-dir local_db/runs/<RUN_SLUG>
 ```
 
-If exit code is `2` (missing cache or unvocalized Dicta Nakdan fallback recorded in `retry_ingest.json`), re-run `ingest_range.py` until `--stage ingest` exits `0`.
+If exit code is `2` (missing cache, `< 90%` segment vocalization ratio, or unvocalized Dicta Nakdan fallback recorded in `retry_ingest.json`), re-run `ingest_range.py` until `--stage ingest` exits `0`. For corpus-wide 4-layer *nikud* and homograph repairs, use [repair_nikud_and_homographs.py](../../../scripts/repair_nikud_and_homographs.py).
 
 ### Step 3: Update Local Hybrid SQLite DB & Build Compact Authoring Batches
 

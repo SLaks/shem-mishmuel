@@ -27,6 +27,12 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[4]
+SCRIPTS_DIR = ROOT / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import nikud_aligner as na  # noqa: E402
+
 RAW_DIR = ROOT / "local_db" / "sefaria_raw"
 COCITE_DIR = RAW_DIR / "cocitations"
 NAKDAN_DIR = RAW_DIR / "nakdan"
@@ -90,7 +96,9 @@ def http_get_json(url: str, retries: int = 3) -> Any:
 def vocalize_segment(seg_raw: str, retries: int = 3) -> tuple[str, bool]:
     if not seg_raw.strip():
         return (seg_raw, True)
-    hinted_text = " ".join(GERESH_HINTS.get(w, w) for w in seg_raw.split(" "))
+    overrides = na.load_overrides(ROOT / "local_db" / "rabbinic_nikud_overrides.json")
+    hinted_text, recs = na.prepare_dicta_hint(seg_raw)
+
     payload = json.dumps(
         {
             "task": "nakdan",
@@ -98,6 +106,7 @@ def vocalize_segment(seg_raw: str, retries: int = 3) -> tuple[str, bool]:
             "data": hinted_text,
             "addmorph": False,
             "keepqq": True,
+            "keepktivmale": True,
             "keepmetagim": False,
         }
     ).encode("utf-8")
@@ -111,20 +120,18 @@ def vocalize_segment(seg_raw: str, retries: int = 3) -> tuple[str, bool]:
         try:
             with urllib.request.urlopen(req, timeout=30) as resp:
                 tokens = json.loads(resp.read().decode("utf-8"))
-            out_parts = [
-                (tok.get("options") or [tok.get("word", "")])[0] if isinstance(tok, dict) else str(tok)
-                for tok in tokens
-            ]
-            aligned = enforce_exact_consonants(seg_raw, "".join(out_parts))
+
+            aligned = na.apply_dicta_response_to_raw(seg_raw, recs, tokens, overrides)
+
             # Verify non-trivial segments actually received nikud vowels
-            heb_words = [w for w in seg_raw.split() if len(re.findall(r"[\u05D0-\u05EA]", w)) >= 2 and '"' not in w and "'" not in w]
-            has_vowels = bool(re.search(r"[\u05B0-\u05BC\u05C1\u05C2\u05C7]", aligned))
-            if len(heb_words) >= 5 and not has_vowels:
+            heb_words = [w for w in seg_raw.split() if not na.should_skip_token_nikud(w)]
+            pointed_cnt = sum(1 for w in aligned.split() if not na.should_skip_token_nikud(w) and na.has_vowel(w))
+            if len(heb_words) >= 5 and pointed_cnt == 0:
                 if attempt + 1 < retries:
                     time.sleep(0.8 * (2 ** attempt))
                     continue
                 return (seg_raw, False)
-            return (aligned, True)
+            return (aligned, na.strip_nikud(aligned) == na.strip_nikud(seg_raw))
         except Exception:
             if attempt + 1 < retries:
                 time.sleep(0.8 * (2 ** attempt))

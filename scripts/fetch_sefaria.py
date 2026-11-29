@@ -34,6 +34,12 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+import nikud_aligner as na  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 LOCAL_DB_DIR = ROOT / "local_db"
 RAW_DIR = LOCAL_DB_DIR / "sefaria_raw"
@@ -143,6 +149,7 @@ def find_working_nakdan() -> str | None:
                     "data": "וישב יעקב בארץ מגורי אביו",
                     "addmorph": False,
                     "keepqq": True,
+                    "keepktivmale": True,
                     "keepmetagim": False,
                 },
                 timeout=12,
@@ -156,46 +163,29 @@ def find_working_nakdan() -> str | None:
 
 
 def vocalize_text_dicta(nakdan_url: str, raw_text: str) -> str:
-    # Preserve HTML tags stripped cleanly first if Sefaria embeds <b> or <small>
+    """Vocalize raw_text via Dicta Rabbinic Nakdan with plene/geresh/override projection."""
+    if not raw_text.strip():
+        return raw_text
+
+    overrides = na.load_overrides(ROOT / "local_db" / "rabbinic_nikud_overrides.json")
+    hint_text, recs = na.prepare_dicta_hint(raw_text)
+
     res = http_post_json(
         nakdan_url,
         {
             "task": "nakdan",
             "genre": "rabbinic",
-            "data": raw_text,
+            "data": hint_text,
             "addmorph": False,
             "keepqq": True,
+            "keepktivmale": True,
             "keepmetagim": False,
         },
         timeout=25,
     )
     if not isinstance(res, list):
         return raw_text
-    out_parts: list[str] = []
-    for item in res:
-        if not isinstance(item, dict):
-            continue
-        word = item.get("word", "")
-        if item.get("sep", False) or not item.get("options"):
-            out_parts.append(word)
-            continue
-        opts = item["options"]
-        best = opts[0]
-        if isinstance(best, list) and best:
-            best = best[0]
-        if isinstance(best, str):
-            # Do not vocalize rashei tevos containing quotes (" or ״)
-            if '"' in word or "״" in word or "'" in word or "׳" in word:
-                out_parts.append(word)
-            else:
-                out_parts.append(preserve_consonants(word, best))
-        else:
-            out_parts.append(word)
-    candidate = "".join(out_parts)
-    # Final hard check: stripped must equal raw_text
-    if strip_nikud(candidate) == strip_nikud(raw_text):
-        return candidate
-    return raw_text
+    return na.apply_dicta_response_to_raw(raw_text, recs, res, overrides)
 
 
 def clean_sefaria_html(s: str) -> str:

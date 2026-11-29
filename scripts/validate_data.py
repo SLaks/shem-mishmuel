@@ -24,10 +24,22 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = ROOT / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import nikud_aligner as na  # noqa: E402
+
 SCHEMA_DIR = ROOT / "schema"
 DATA_DIR = ROOT / "data"
 
 NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
+HOMOGRAPH_TRAP_PATTERNS = [
+    ("שֶׁלָּוָה", "Wrong homograph שֶׁלָּוָה ('who borrowed') instead of שַׁלְוָה"),
+    ("בְּשֶׁלָּוָה", "Wrong homograph בְּשֶׁלָּוָה instead of בְּשַׁלְוָה"),
+    ("הַוֶּרֶד", "Wrong homograph הַוֶּרֶד ('the rose') instead of הוּרַד"),
+    ("מָה עוֹל מָצְאוּ", "Wrong homograph מָה עוֹל מָצְאוּ instead of מֶה עָוֶל מָצְאוּ"),
+]
 
 
 def strip_nikud(text: str) -> str:
@@ -166,6 +178,8 @@ def main() -> int:
     maamarim_by_id: dict[str, dict[str, Any]] = {}
     all_citations_by_id: dict[str, tuple[str, dict[str, Any]]] = {}
     all_parallels_by_id: dict[str, tuple[str, dict[str, Any]]] = {}
+    corpus_voc_tokens = 0
+    corpus_pointed_tokens = 0
 
     for vol in toc.get("volumes", []):
         for sec in vol.get("sections", []):
@@ -210,6 +224,8 @@ def main() -> int:
                             errs.add(f"maamar({mid})", f"Unknown theme_id '{tid}'")
 
                     segs_by_idx: dict[int, dict[str, Any]] = {}
+                    shard_voc_tokens = 0
+                    shard_pointed_tokens = 0
                     kushya_ids = {k["kushya_id"] for k in maamar["mavo"]["kushyos"]}
                     for seg in maamar["segments"]:
                         sidx = seg["seg_index"]
@@ -225,6 +241,26 @@ def main() -> int:
                                 f"maamar({mid}).seg[{sidx}]",
                                 f"Nikud consonant drift!\n  raw:       {raw[:80]}\n  unpointed: {unpointed[:80]}",
                             )
+                        else:
+                            for rtok, ntok in zip(raw.split(), seg["source_nikud"].split()):
+                                if not na.should_skip_token_nikud(rtok):
+                                    shard_voc_tokens += 1
+                                    corpus_voc_tokens += 1
+                                    if na.has_vowel(ntok):
+                                        shard_pointed_tokens += 1
+                                        corpus_pointed_tokens += 1
+                                    if na.strip_nikud(rtok).strip(na.PUNCT_TRIM) == "רוגזו" and not na.has_vowel(ntok):
+                                        errs.add(f"maamar({mid}).seg[{sidx}]", f"Unpointed רוגזו detected: '{ntok}'")
+
+                        for trap_pat, trap_msg in HOMOGRAPH_TRAP_PATTERNS:
+                            if trap_pat in seg["source_nikud"]:
+                                errs.add(f"maamar({mid}).seg[{sidx}]", trap_msg)
+                        if "חוֹשֵׂךְ" in seg["source_nikud"] and ("בְּנוֹ" not in seg["source_nikud"] and "שִׁבְטוֹ" not in seg["source_nikud"]):
+                            errs.add(f"maamar({mid}).seg[{sidx}]", "Wrong homograph חוֹשֵׂךְ ('who withholds') instead of חוֹשֶׁךְ")
+                        new_meta = set(na.CANTILLATION_AND_META_RE.findall(seg["source_nikud"])) - set(na.CANTILLATION_AND_META_RE.findall(raw))
+                        if new_meta:
+                            codes = ", ".join(f"U+{ord(ch):04X}" for ch in sorted(new_meta))
+                            errs.add(f"maamar({mid}).seg[{sidx}]", f"Stray cantillation/meta mark(s) in source_nikud: {codes}")
 
                         for rt in seg["rashei_tevos"]:
                             sliced = raw[rt["char_start"] : rt["char_end"]]
@@ -320,6 +356,12 @@ def main() -> int:
                         elif audits_by_id[aid]["verdict"] != "accepted":
                             errs.add(f"maamar({mid}).par({pid})", f"Audit '{aid}' not accepted")
 
+                    if shard_voc_tokens >= 20 and (shard_pointed_tokens / shard_voc_tokens) < 0.97:
+                        errs.add(
+                            f"maamar({mid}).nikud",
+                            f"Vocalization ratio {shard_pointed_tokens}/{shard_voc_tokens} ({shard_pointed_tokens / shard_voc_tokens:.2%}) < 97.0%",
+                        )
+
     # Validate chronological_years and special_occasions_index foreign keys
     for cy in toc.get("chronological_years", []):
         for mid in cy["maamar_ids"]:
@@ -373,6 +415,12 @@ def main() -> int:
             if step["maamar_id"] not in maamarim_by_id:
                 errs.add(f"themes.{thm['theme_id']}", f"maamar_id '{step['maamar_id']}' missing")
 
+    if corpus_voc_tokens > 0 and (corpus_pointed_tokens / corpus_voc_tokens) < 0.97:
+        errs.add(
+            "corpus.nikud",
+            f"Corpus vocalization ratio {corpus_pointed_tokens}/{corpus_voc_tokens} ({corpus_pointed_tokens / corpus_voc_tokens:.2%}) < 97.0%",
+        )
+
     if errs.errors:
         print(f"VALIDATION FAILED ({len(errs.errors)} error(s)):")
         for e in errs.errors[:40]:
@@ -388,6 +436,7 @@ def main() -> int:
     print(f"  Chassidic parallels:      {len(all_parallels_by_id)}")
     print(f"  Reverse source entries:   {len(indexed_refs)}")
     print(f"  Audit records checked:    {len(audits_by_id)}")
+    print(f"  Vocalizable coverage:     {corpus_pointed_tokens}/{corpus_voc_tokens} ({corpus_pointed_tokens / max(1, corpus_voc_tokens):.2%})")
     return 0
 
 
