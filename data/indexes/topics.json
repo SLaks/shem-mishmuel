@@ -1,0 +1,5992 @@
+{
+  "schema_version": "1.0.0",
+  "facets": [
+    {
+      "facet_id": "yosf_and_shvatim",
+      "label_he": "יוסף הצדיק, יעקב והשבטים",
+      "description_he": "סוד אחדות השבטים, ירידת יוסף למצרים וביקש יעקב לישב בשלוה."
+    },
+    {
+      "facet_id": "ner_chanukah_and_yavan",
+      "label_he": "נס חנוכה, המנורה ומלכות יוון",
+      "description_he": "אור הגנוז, פך השמן החתום, הלל והודאה והמערכה מול חכמת יוון."
+    },
+    {
+      "facet_id": "shabbos_and_zmanim",
+      "label_he": "שבת, ראשי חדשים ומועדים",
+      "description_he": "נר שבת ונר חנוכה, ראש חודש, ארבע פרשיות ומועדי השנה."
+    },
+    {
+      "facet_id": "halacha_and_lomdus",
+      "label_he": "גדרי הלכה ולמדנות בחסידות",
+      "description_he": "גדרי הלכה בסוגיות הש\"ס ומסורת ה'אבני נזר' בתורת החסידות."
+    },
+    {
+      "facet_id": "avodas_hashem_and_nefesh",
+      "label_he": "עבודת ה' וכוחות הנפש",
+      "description_he": "מוחין ולב, מסירות נפש, הוד ותמימות, וחינוך הבנים לתורה."
+    },
+    {
+      "facet_id": "metaphysics_and_briah",
+      "label_he": "סוד הבריאה והנהגת העולמות",
+      "description_he": "טבע ולמעלה מן הטבע, שבע ושמונה, ובירור ניצוצות הקדושה."
+    }
+  ],
+  "topics": [
+    {
+      "topic_id": "top-0176",
+      "facet_id": "yosf_and_shvatim",
+      "term_he": "יוסף הצדיק ואחדות השבטים",
+      "glossary_definition_he": "נקיות הדין של השבטים בלא נגיעת כעס, מסירותו של יהודה לצורך גבוה בלא לחוש לתיקון עצמו, ושורש גזירת הפיזור בקנאה.",
+      "related_topic_ids": [
+        "top-0177",
+        "top-0174",
+        "top-0175",
+        "top-0183"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5672-01",
+          "seg_indices": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "נקיות הדין של השבטים בלא נגיעת כעס, מסירותו של יהודה לצורך גבוה בלא לחוש לתיקון עצמו, ושורש גזירת הפיזור בקנאה.",
+          "audit_id": "aud-top-0217"
+        },
+        {
+          "maamar_id": "vayeshev-5674-01",
+          "seg_indices": [
+            12,
+            13,
+            14,
+            17
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "שורש דיבת יוסף בענווה יתירה שמנעה תוכחה וגרמה להפסקת צינור ההשפעה, שליחותו לשכם לקנות אומץ לב דקדושה בבחינת 'זה', ותיקון המחשבה והדיבור בבית פוטיפר ובבית האסורים.",
+          "audit_id": "aud-top-0218"
+        },
+        {
+          "maamar_id": "vayeshev-5675-01",
+          "seg_indices": [
+            2,
+            4,
+            5,
+            6,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "יחס יוסף לשבטים כיחס המוח ללב המסביר את חילוק פגמיהם מנגיעת שרו של עשו, ואת הכרח ההבדלה ביניהם כדי שיקבלו מכוח ה'ממוצע' של יוסף בקריעת ים סוף.",
+          "audit_id": "aud-top-0219"
+        },
+        {
+          "maamar_id": "vayeshev-5676-01",
+          "seg_indices": [
+            8,
+            9
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "עבודת השבטים בבירור הטוב מתוך הרע כימות החול לעומת מדרגת יוסף כשבת שבה הרע בורח מאליו מפני אור הקדושה בלא מלאכת בורר.",
+          "audit_id": "aud-top-0220"
+        },
+        {
+          "maamar_id": "vayeshev-5680-01",
+          "seg_indices": [
+            2,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "יישוב קושיית מכירת יוסף ודיבתו על פי סילוק שמירת 'רגלי חסידיו ישמור' בגרמא, והאופן שבו תיקן יוסף במצרים את ששת הפרטים כולם.",
+          "audit_id": "aud-top-0221"
+        },
+        {
+          "maamar_id": "vayeshev-5681-01",
+          "seg_indices": [
+            2,
+            7,
+            8,
+            9,
+            11,
+            12,
+            13
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "סיבוב השגגות הדקות ביעקב, ביוסף ובשבטים מאת ההשגחה כדי לאפשר את חלות גלות מצרים לפי מדרגת כל אחד מהם.",
+          "audit_id": "aud-top-0222"
+        },
+        {
+          "maamar_id": "vayeshev-5682-01",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "מכירת יוסף מתוך שלוות יעקב כדוגמת גלות אדום על שנאת חינם, והתקבצות השבטים סביב יעקב כדוגמת הגאולה העתידה.",
+          "audit_id": "aud-top-0223"
+        },
+        {
+          "maamar_id": "vayeshev-5683-01",
+          "seg_indices": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "יוסף כבחינת שבת הדוחה את הרע כליל (נפילת בית עשו), לעומת השבטים המבררים ניצוצות טוב כבימי המעשה, ויעקב כגחלת האש המאחדת את שניהם.",
+          "audit_id": "aud-top-0224"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0042",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "זאת חנוכה וסוד השמיני",
+      "glossary_definition_he": "היום השמיני כבחינת 'זאת' האוספת את כל אורות ימי החנוכה בדוגמת 'זאת חנוכת המזבח' בחנוכת הנשיאים.",
+      "related_topic_ids": [
+        "top-0078",
+        "top-0132",
+        "top-0152",
+        "top-0043"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5673-09",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "היום השמיני כבחינת 'זאת' האוספת את כל אורות ימי החנוכה בדוגמת 'זאת חנוכת המזבח' בחנוכת הנשיאים.",
+          "audit_id": "aud-top-0060"
+        },
+        {
+          "maamar_id": "chanukah-5674-08",
+          "seg_indices": [
+            4,
+            5,
+            6
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "קריאת היום השמיני בשם 'זאת חנוכה' כהוראה על מדרגת השמיני המאחד את כל הימים למעלה משינויי הטבע בנצחיות התורה.",
+          "audit_id": "aud-top-0061"
+        },
+        {
+          "maamar_id": "chanukah-5676-07",
+          "seg_indices": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "מסירות הנפש הכוללת כמתקנת את קטרוג הברית של בית שני ומשחררת משעבוד מלכויות עד חירות היום השמיני ('זאת בריתי').",
+          "audit_id": "aud-top-0062"
+        },
+        {
+          "maamar_id": "chanukah-5677-08",
+          "seg_indices": [
+            3,
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "לשון הנקבה 'זאת' כמורה על ההתכללות המקבלת משבעת הימים שלפניה ונעשית ממוצע להמשכת אורות החג לכל ימות השנה.",
+          "audit_id": "aud-top-0063"
+        },
+        {
+          "maamar_id": "chanukah-5680-07",
+          "seg_indices": [
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "היום השמיני כמידת 'נוצר חסד' השומרת על החסדים מיניקת החיצוניים ומגלה למפרע את מהות כל ימי החנוכה.",
+          "audit_id": "aud-top-0064"
+        },
+        {
+          "maamar_id": "chanukah-5681-09",
+          "seg_indices": [
+            2,
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "היום השמיני של חנוכה כתכלית ימי ההדלקה החותמת בקיום נצחי מעל הטבע כדוגמת \"זאת אות הברית\" שבמילה.",
+          "audit_id": "aud-top-0065"
+        },
+        {
+          "maamar_id": "chanukah-5683-07",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "היום השמיני מגלה שכל שמונת ימי החנוכה מחברים את אור התורה שלמעלה מכל סדר עם עולם הטבע.",
+          "audit_id": "aud-top-0066"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0069",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "חכמת יוון מול קדושת התורה",
+      "glossary_definition_he": "ארבעת חלקי נר המצוה כמייחדים את ד' אותיות הוי\"ה באדם כנגד פילוסופיית יוון שניתקה את השכל מדיבור ומעשה.",
+      "related_topic_ids": [
+        "top-0153",
+        "top-0068",
+        "top-0102",
+        "top-0103"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5676-01",
+          "seg_indices": [
+            2,
+            3,
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "ארבעת חלקי נר המצוה כמייחדים את ד' אותיות הוי\"ה באדם כנגד פילוסופיית יוון שניתקה את השכל מדיבור ומעשה.",
+          "audit_id": "aud-top-0096"
+        },
+        {
+          "maamar_id": "chanukah-5678-04",
+          "seg_indices": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הפיכת התורה לקרדום לתועלת חומרית העבירה את כוח השכל לחכמי יוון שפרצו להיכל בזמן הבית.",
+          "audit_id": "aud-top-0097"
+        },
+        {
+          "maamar_id": "chanukah-5680-02",
+          "seg_indices": [
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "יוון מלשון הונאה עומדת לעומת מידת האמת של יעקב המבריח מן הקצה אל הקצה ומקדש את החול.",
+          "audit_id": "aud-top-0098"
+        },
+        {
+          "maamar_id": "chanukah-5681-04",
+          "seg_indices": [
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "קיבוץ קליפות ישמעאל עשיו ועמלק ושלוש העבירות ביוון כסיבת אריכות מלכותה מאה ושמונים שנה.",
+          "audit_id": "aud-top-0099"
+        },
+        {
+          "maamar_id": "chanukah-5683-04",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "נס המנורה שבדרום מבטא את התגלות מאור התורה וקבלת עול תורה מחדש במקום חושך החכמה החיצונית.",
+          "audit_id": "aud-top-0100"
+        },
+        {
+          "maamar_id": "vayeshev-5679-01",
+          "seg_indices": [
+            5,
+            9,
+            11
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "מהות יוון כשפיכות דמים רוחנית וכנגד יעקב בקדושה, וסגולת אור חנוכה ('פתילות ושמנים') להאיר מראש כל המדרגות לנשמות מגושמות שאין להן עלייה בשבת לבדה.",
+          "audit_id": "aud-top-0101"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0012",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "מחלוקת בית שמאי ובית הלל בנרות",
+      "glossary_definition_he": "הקבלת שיטת בית שמאי לביעור הדרגתי של ארס גסות הרוח ושיטת בית הלל להתגברות אור התורה וגדלות הבורא.",
+      "related_topic_ids": [
+        "top-0168",
+        "top-0013",
+        "top-0014",
+        "top-0044"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5672-05",
+          "seg_indices": [
+            2,
+            3,
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הקבלת שיטת בית שמאי לביעור הדרגתי של ארס גסות הרוח ושיטת בית הלל להתגברות אור התורה וגדלות הבורא.",
+          "audit_id": "aud-top-0016"
+        },
+        {
+          "maamar_id": "chanukah-5674-01",
+          "seg_indices": [
+            2,
+            5,
+            6,
+            7
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הנרות ככלים לשמחת הישועה – האם ההתלהבות מתמתנת מיום ליום כפרי החג (בית שמאי) או מתחדשת מדי יום ממקור ה'קודש' (בית הלל).",
+          "audit_id": "aud-top-0017"
+        },
+        {
+          "maamar_id": "chanukah-5676-02",
+          "seg_indices": [
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "בית הלל מביטים על הכשרת רשות החיצונים לקבל אור גדול יותר מיום ליום, ובית שמאי מביטים על תוקף מסירות הנפש שבראשית המרד.",
+          "audit_id": "aud-top-0018"
+        },
+        {
+          "maamar_id": "chanukah-5677-01",
+          "seg_indices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הבחנה בין תפיסת המצוה ככלי לאהבה המתמעטת מאליה (כפרי החג וכשיטת בית שמאי בהקדש טעות) לבין המשכת חכמה המתגברת מיום ליום.",
+          "audit_id": "aud-top-0019"
+        },
+        {
+          "maamar_id": "chanukah-5679-03",
+          "seg_indices": [
+            2,
+            9,
+            10
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הבחנה אם תכלית נר חנוכה היא סילוק החושך (פוחת והולך כפרי החג) או הוספת גילוי אלוקי בעולם (מוסיף והולך).",
+          "audit_id": "aud-top-0020"
+        },
+        {
+          "maamar_id": "chanukah-5685-01",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "בית שמאי הולכים אחר מתנת כל שמונת האורות בכ\"ה בכסלו, ובית הלל הולכים אחר קניין האדם המוסיף והולך בכוח מעשיו.",
+          "audit_id": "aud-top-0021"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0099",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "הלל והודאה בחנוכה",
+      "glossary_definition_he": "הכרת שפלות המצב אינה מביאה לייאוש אלא להתפרצות של אהבה, הלל והודאה המטהרים את האדם.",
+      "related_topic_ids": [
+        "top-0128",
+        "top-0097",
+        "top-0098",
+        "top-0114"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5678-02",
+          "seg_indices": [
+            3,
+            4,
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הכרת שפלות המצב אינה מביאה לייאוש אלא להתפרצות של אהבה, הלל והודאה המטהרים את האדם.",
+          "audit_id": "aud-top-0133"
+        },
+        {
+          "maamar_id": "chanukah-5679-06",
+          "seg_indices": [
+            2,
+            3,
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "שלוש מצוות חנוכה מתקנות את שלוש גזירות יוון (חודש, מילה ושבת) ומשיבות את הארת דוד, יוסף ומשה.",
+          "audit_id": "aud-top-0134"
+        },
+        {
+          "maamar_id": "chanukah-5680-05",
+          "seg_indices": [
+            2,
+            6
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "שלוש תקנות החשמונאים כמכוונות לקידוש שכל, נפש וגוף בזכות אברהם, יצחק ויעקב.",
+          "audit_id": "aud-top-0135"
+        },
+        {
+          "maamar_id": "chanukah-5681-05",
+          "seg_indices": [
+            5,
+            6
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "תקנת הלל בזכות יוסף (משיח בן יוסף המכניע את האומות) והודאה בזכות יהודה (משיח בן דוד המאיר אלוקות).",
+          "audit_id": "aud-top-0136"
+        },
+        {
+          "maamar_id": "chanukah-5683-06",
+          "seg_indices": [
+            2,
+            4,
+            5,
+            6
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "תקנת נרות, הלל והודאה משיבה לישראל את אורות יעקב, יוסף ודוד שנלחמו בהם היוונים בגזירות שבת, מילה וחודש.",
+          "audit_id": "aud-top-0137"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0034",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "ראש חודש טבת וירחין דעשו",
+      "glossary_definition_he": "הכללת שורשו של עשו בקדושה בימי חנוכה והמלכת שורש הענווה של אות ע' על מידת הרוגז בעולם, בשנה ובנפש.",
+      "related_topic_ids": [
+        "top-0033",
+        "top-0154",
+        "top-0076",
+        "top-0035"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5673-06",
+          "seg_indices": [
+            4,
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הכללת שורשו של עשו בקדושה בימי חנוכה והמלכת שורש הענווה של אות ע' על מידת הרוגז בעולם, בשנה ובנפש.",
+          "audit_id": "aud-top-0045"
+        },
+        {
+          "maamar_id": "chanukah-5674-07",
+          "seg_indices": [
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "נטילת ראשית חודש טבת ושורש ראשו העליון של עשו אל הקדושה מכוח קפיצת החשמונאים בחנוכה.",
+          "audit_id": "aud-top-0046"
+        },
+        {
+          "maamar_id": "chanukah-5679-07",
+          "seg_indices": [
+            2,
+            6,
+            7,
+            8
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "היבלעות ראש חודש טבת בחנוכה שולפת מעשו את ניצוצות הקדושה שבראשו ומכניעה את כוח אדום.",
+          "audit_id": "aud-top-0047"
+        },
+        {
+          "maamar_id": "chanukah-5680-06",
+          "seg_indices": [
+            2,
+            8,
+            9
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "התכללות ראש חודש טבת בימי חנוכה כבחינת 'מחצת ראש מבית רשע' בכל שנה ובכללות גלות אדום.",
+          "audit_id": "aud-top-0048"
+        },
+        {
+          "maamar_id": "chanukah-5681-10",
+          "seg_indices": [
+            5,
+            6
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "התרככות הלב כגדי וכוח הדילוג ממטה למעלה מעל הסדר בהמשך לזריקת החץ של חנוכה.",
+          "audit_id": "aud-top-0049"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0002",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "כבתה אין זקוק לה",
+      "glossary_definition_he": "הדלקת נר חנוכה בגבולין כהסרת המסך בפני אור המנורה העליונה הדולקת תמיד משעת הדלקת אהרן.",
+      "related_topic_ids": [
+        "top-0001",
+        "top-0003",
+        "top-0089",
+        "top-0066"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5671-01",
+          "seg_indices": [
+            9,
+            10
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הדלקת נר חנוכה בגבולין כהסרת המסך בפני אור המנורה העליונה הדולקת תמיד משעת הדלקת אהרן.",
+          "audit_id": "aud-top-0002"
+        },
+        {
+          "maamar_id": "chanukah-5677-06",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "יישוב קושיית הט\"ז על השולחן ערוך: תקנת נר חנוכה נקבעה על עצם מעשה ההדלקה בפועל כנגד כפירת היוונים במצוות המעשיות.",
+          "audit_id": "aud-top-0003"
+        },
+        {
+          "maamar_id": "chanukah-5679-02",
+          "seg_indices": [
+            2,
+            3,
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "בשבת מסתלקת בחינת ריגלא דתרמודאי ונחשב כלאחר זמן ההדלקה שבו הכל מודים שכבתה אין זקוק לה.",
+          "audit_id": "aud-top-0004"
+        },
+        {
+          "maamar_id": "chanukah-5680-04",
+          "seg_indices": [
+            2,
+            4,
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "יישוב קושיית התוספות בשבת כ\"א ע\"ב על פי חוסר השייכות של עבודת נר חנוכה בעיצומה של שבת.",
+          "audit_id": "aud-top-0005"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0036",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "מזוזה בימין ונר חנוכה בשמאל",
+      "glossary_definition_he": "ימין מקרבת במזוזה לעומת שמאל דוחה בנר חנוכה הדוחה את קליפת יוון.",
+      "related_topic_ids": [
+        "top-0037",
+        "top-0038",
+        "top-0012",
+        "top-0133"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5673-07",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "ימין מקרבת במזוזה לעומת שמאל דוחה בנר חנוכה הדוחה את קליפת יוון.",
+          "audit_id": "aud-top-0051"
+        },
+        {
+          "maamar_id": "chanukah-5676-02",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הקבלת מזוזה לאש יעקב השומרת על פנים הבית, ונר חנוכה ללהבת יוסף השולטת למרחוק ודוחה את החיצונים מרשות הרבים.",
+          "audit_id": "aud-top-0052"
+        },
+        {
+          "maamar_id": "chanukah-5681-01",
+          "seg_indices": [
+            2,
+            3,
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הצבת מזוזה בימין כנגד יצר התאווה ('חמור') ונר חנוכה בשמאל כנגד יצר הכפירה והחכמה הכוזבת ('שור').",
+          "audit_id": "aud-top-0053"
+        },
+        {
+          "maamar_id": "chanukah-5683-05",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "קביעת הימין והשמאל בפתח ביחס לעמידת השכינה מבחוץ (ימין מקרבת ושמאל דוחה) והתהפכותם ביחס לבעל הבית שבפנים.",
+          "audit_id": "aud-top-0054"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0025",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "נר שבת ונר חנוכה",
+      "glossary_definition_he": "הניגוד וההשלמה בין אור השבת המשכין שלום ומתיקות לבין אור חנוכה המחפש בתעלומות הלב.",
+      "related_topic_ids": [
+        "top-0026",
+        "top-0027",
+        "top-0144",
+        "top-0145"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5673-03",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הניגוד וההשלמה בין אור השבת המשכין שלום ומתיקות לבין אור חנוכה המחפש בתעלומות הלב.",
+          "audit_id": "aud-top-0034"
+        },
+        {
+          "maamar_id": "chanukah-5680-04",
+          "seg_indices": [
+            2,
+            4,
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הניגוד הפנימי בין נר חנוכה המעורר מלחמה ביצר לנר שבת המשרה שלום בית ומנוחת 'כל מלאכתך עשויה'.",
+          "audit_id": "aud-top-0035"
+        },
+        {
+          "maamar_id": "chanukah-5681-06",
+          "seg_indices": [
+            2,
+            3,
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הסדר ההלכתי בערב שבת חנוכה כהשתקפות סדר הגאולה: ביעור הרע בנר חנוכה קודם השלום בנר שבת.",
+          "audit_id": "aud-top-0036"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0011",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "האור הגנוז בנרות חנוכה",
+      "glossary_definition_he": "המשכת אור היום הראשון בחנוכה על ידי הנרות וההלל במקום קדושת איסור המלאכה שנהגה בשנת חנוכת המזבח.",
+      "related_topic_ids": [
+        "top-0010",
+        "top-0106",
+        "top-0003",
+        "top-0012"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5672-04",
+          "seg_indices": [
+            4,
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "המשכת אור היום הראשון בחנוכה על ידי הנרות וההלל במקום קדושת איסור המלאכה שנהגה בשנת חנוכת המזבח.",
+          "audit_id": "aud-top-0014"
+        },
+        {
+          "maamar_id": "chanukah-5679-01",
+          "seg_indices": [
+            2,
+            3,
+            6
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "חשכת יוון כחושך עב הבולע אורות אינה נדחית אלא בכוח אור היום הראשון המבטלה כמאן דליתא.",
+          "audit_id": "aud-top-0015"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0043",
+      "facet_id": "metaphysics_and_briah",
+      "term_he": "טבע (שבע) ולמעלה מן הטבע (שמונה)",
+      "glossary_definition_he": "המשכת האור העליון שמעל הטבע (שמונה) אל תוך הנהגת הטבע (שבעה) באמצעות שש מידות הרחמים האחרונות.",
+      "related_topic_ids": [
+        "top-0042",
+        "top-0155",
+        "top-0071",
+        "top-0075"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5673-09",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "המשכת האור העליון שמעל הטבע (שמונה) אל תוך הנהגת הטבע (שבעה) באמצעות שש מידות הרחמים האחרונות.",
+          "audit_id": "aud-top-0067"
+        },
+        {
+          "maamar_id": "chanukah-5683-01",
+          "seg_indices": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הבחנה בין ביטול שבע המידות באמונה פשוטה (רועים ומנורת המקדש) לבין ממשלת השכל והגבהת הלב בדרכי ה' (נסיכים ונר חנוכה).",
+          "audit_id": "aud-top-0068"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0106",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "טומאה דחויה והותרה בציבור",
+      "glossary_definition_he": "הוכחה מדין שבירת עצם בפסח הבא בטומאה שטומאה דחויה בציבור אינה מבטלת את הטומאה אלא מרצה אותה בחיבה.",
+      "related_topic_ids": [
+        "top-0011",
+        "top-0069",
+        "top-0123",
+        "top-0047"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5679-01",
+          "seg_indices": [
+            2,
+            4,
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הוכחה מדין שבירת עצם בפסח הבא בטומאה שטומאה דחויה בציבור אינה מבטלת את הטומאה אלא מרצה אותה בחיבה.",
+          "audit_id": "aud-top-0144"
+        },
+        {
+          "maamar_id": "chanukah-5680-02",
+          "seg_indices": [
+            4,
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "נס השמן הטהור מבטא את מעלת ה'טהרה' וזיכוך הגשמיות של יעקב אבינו שאינה מושגת בטומאה דחויה בציבור.",
+          "audit_id": "aud-top-0145"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0071",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "מסירות נפש למעלה מן הטבע",
+      "glossary_definition_he": "מסירות הנפש על קידוש השם כפסגת ההסכמה והאחדות שבין השכל, המידות ואיברי הגוף נגד כוח הפירוד.",
+      "related_topic_ids": [
+        "top-0070",
+        "top-0099",
+        "top-0128",
+        "top-0043"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5676-03",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "מסירות הנפש על קידוש השם כפסגת ההסכמה והאחדות שבין השכל, המידות ואיברי הגוף נגד כוח הפירוד.",
+          "audit_id": "aud-top-0103"
+        },
+        {
+          "maamar_id": "chanukah-5680-05",
+          "seg_indices": [
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "עליית הכהנים החשמונאים מכוח ביטולם אל מעל ההבחנה בין חסד לדין, בסוד מאמר הזוהר על 'וחסידיך ירננו'.",
+          "audit_id": "aud-top-0104"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0144",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "משיח בן יוסף אליהו ומשיח בן דוד",
+      "glossary_definition_he": "הקבלה משולשת בין נר חנוכה (משיח בן יוסף), נר ליל שבת (אליהו הנביא) ואור יום השבת (משיח בן דוד).",
+      "related_topic_ids": [
+        "top-0200",
+        "top-0025",
+        "top-0145",
+        "top-0198"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5681-06",
+          "seg_indices": [
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הקבלה משולשת בין נר חנוכה (משיח בן יוסף), נר ליל שבת (אליהו הנביא) ואור יום השבת (משיח בן דוד).",
+          "audit_id": "aud-top-0184"
+        },
+        {
+          "maamar_id": "vayeshev-5677-01",
+          "seg_indices": [
+            4,
+            5,
+            14
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "משיח בן יוסף (ושאול) מסלק את ענני ההסתר של עמלק כבחינת 'שמור' בשבת, ומשיח בן דוד ממשיך גילוי אור ה' במנוחה כבחינת 'זכור' בשבת.",
+          "audit_id": "aud-top-0185"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0066",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "עד דכליא רגלי דתרמודאי",
+      "glossary_definition_he": "קביעות נר חנוכה בגלות משום שעניינו להאיר ברשות החיצונים ולהכניע בחכמת השמן את קצה החיצוניות של 'רגלי דתרמודאי'.",
+      "related_topic_ids": [
+        "top-0067",
+        "top-0002",
+        "top-0107"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5675-02",
+          "seg_indices": [
+            2,
+            3,
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "קביעות נר חנוכה בגלות משום שעניינו להאיר ברשות החיצונים ולהכניע בחכמת השמן את קצה החיצוניות של 'רגלי דתרמודאי'.",
+          "audit_id": "aud-top-0092"
+        },
+        {
+          "maamar_id": "chanukah-5679-02",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "תפקיד אור חנוכה להאיר מרישא דכל דרגין עד הפחיתות הקיצונית שבחיצוניות ('רגלי יצר הרע').",
+          "audit_id": "aud-top-0093"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0046",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "פך השמן החתום",
+      "glossary_definition_he": "החילוק בין דחיית טומאה בציבור (שבה הקדושה סובלת את הטומאה) לבין בריחת הטומאה מפני אור הקדושה בנס חנוכה.",
+      "related_topic_ids": [
+        "top-0047",
+        "top-0048",
+        "top-0042",
+        "top-0063"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5674-02",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "החילוק בין דחיית טומאה בציבור (שבה הקדושה סובלת את הטומאה) לבין בריחת הטומאה מפני אור הקדושה בנס חנוכה.",
+          "audit_id": "aud-top-0071"
+        },
+        {
+          "maamar_id": "chanukah-5674-08",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "מלכות יוון כמהות של הונאה וחכמה חיצונית לעומת מידת האמת של יעקב ונקודת האמת של הכהן הגדול בקודש הקדשים.",
+          "audit_id": "aud-top-0072"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0080",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "קביעת ימי חנוכה לדורות",
+      "glossary_definition_he": "ביאור חלוקת הסמ\"ג בין קביעות הנרות לתקנת הלל והודאה כנגד תיקון המוח משמני המנורה ותיקון הלב מטהרת ההיכל.",
+      "related_topic_ids": [
+        "top-0081",
+        "top-0069",
+        "top-0141",
+        "top-0010"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5677-02",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "ביאור חלוקת הסמ\"ג בין קביעות הנרות לתקנת הלל והודאה כנגד תיקון המוח משמני המנורה ותיקון הלב מטהרת ההיכל.",
+          "audit_id": "aud-top-0113"
+        },
+        {
+          "maamar_id": "chanukah-5681-04",
+          "seg_indices": [
+            2,
+            4,
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "ייחוד לשון 'קבעום' לנרות חנוכה מחמת התכללותם כמידת יעקב שממנו נמשך הקיום הנצחי בלא שינוי.",
+          "audit_id": "aud-top-0114"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0186",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "קדושת הברית ומצות מילה",
+      "glossary_definition_he": "השבת כממוצע המופקע משינוי (ללא שימוש בעץ הדעת) וכמקור העונג ותשוקת הקדושה המוכרחים להקדים למילת הלב.",
+      "related_topic_ids": [
+        "top-0176",
+        "top-0187",
+        "top-0188",
+        "top-0189"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5675-01",
+          "seg_indices": [
+            7,
+            8,
+            9,
+            10,
+            12,
+            14
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "השבת כממוצע המופקע משינוי (ללא שימוש בעץ הדעת) וכמקור העונג ותשוקת הקדושה המוכרחים להקדים למילת הלב.",
+          "audit_id": "aud-top-0234"
+        },
+        {
+          "maamar_id": "vayeshev-5675-02",
+          "seg_indices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "תיקון הגוף והשכל בחיתוך ובפריעה, והפקעת ישראל מחוקי הטבע ומפסולת הגיהנם במילה בשמיני ובקריעת ים סוף.",
+          "audit_id": "aud-top-0235"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0128",
+      "facet_id": "metaphysics_and_briah",
+      "term_he": "קליפות חמור שור וכלב (חש\"ך)",
+      "glossary_definition_he": "מלכות יוון ככוללת את שלוש הקליפות, והכנעתן בשלושת ימי הבריאה הראשונים ובמידות האבות.",
+      "related_topic_ids": [
+        "top-0099",
+        "top-0071",
+        "top-0163",
+        "top-0133"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5680-05",
+          "seg_indices": [
+            3,
+            4,
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "מלכות יוון ככוללת את שלוש הקליפות, והכנעתן בשלושת ימי הבריאה הראשונים ובמידות האבות.",
+          "audit_id": "aud-top-0167"
+        },
+        {
+          "maamar_id": "chanukah-5683-06",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "חוק ההתכללות של ארבע המלכויות שבו מלכות יוון מאחדת את שור (בבל), חמור (מדי) וכלב (עמלק).",
+          "audit_id": "aud-top-0168"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0079",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "אהבה מתפעלת לעומת חכמה מבקשת ('יהב חכמתא לחכימין')",
+      "glossary_definition_he": "טבע ההתפעלות הרגשית להיות עזה בחידושה הראשון, לעומת אור החכמה שכל הטועם ממנו משתוקק להשגה גבוהה יותר.",
+      "related_topic_ids": [
+        "top-0012",
+        "top-0007",
+        "top-0014",
+        "top-0018"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5677-01",
+          "seg_indices": [
+            2,
+            4,
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "טבע ההתפעלות הרגשית להיות עזה בחידושה הראשון, לעומת אור החכמה שכל הטועם ממנו משתוקק להשגה גבוהה יותר.",
+          "audit_id": "aud-top-0112"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0168",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "אור ורשימו בהתחלת המצוות ויישוב קושיית הבית יוסף",
+      "glossary_definition_he": "התכללות כל האורות ביום הראשון של המילה, התפילין והחנוכה מותירה רשימו לעמל הימים הבאים ומיישבת את נס היום הראשון.",
+      "related_topic_ids": [
+        "top-0012",
+        "top-0131",
+        "top-0169",
+        "top-0009"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5685-01",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "התכללות כל האורות ביום הראשון של המילה, התפילין והחנוכה מותירה רשימו לעמל הימים הבאים ומיישבת את נס היום הראשון.",
+          "audit_id": "aud-top-0209"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0084",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "אור זרוע לצדיק (מראש השנה לכ\"ה בכסלו)",
+      "glossary_definition_he": "זריעת אור הנשמה באחד בתשרי, שמירתו בקדושת הברית והתגלותו כעבור שלושה חודשי 'הכרת העיבור' בנרות חנוכה.",
+      "related_topic_ids": [
+        "top-0085",
+        "top-0086",
+        "top-0004",
+        "top-0010"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5677-04",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "זריעת אור הנשמה באחד בתשרי, שמירתו בקדושת הברית והתגלותו כעבור שלושה חודשי 'הכרת העיבור' בנרות חנוכה.",
+          "audit_id": "aud-top-0118"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0082",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "אחפש את ירושלים בנרות ובדיקת פנימיות הלב",
+      "glossary_definition_he": "אור המנורה ונר חנוכה כמסירים את ההסתר החיצוני כדי לבחון אם הלב בריא ומתלהב לה' או טעון רפואת תשובה.",
+      "related_topic_ids": [
+        "top-0083",
+        "top-0123",
+        "top-0221",
+        "top-0019"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5677-03",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "אור המנורה ונר חנוכה כמסירים את ההסתר החיצוני כדי לבחון אם הלב בריא ומתלהב לה' או טעון רפואת תשובה.",
+          "audit_id": "aud-top-0116"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0220",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "איחוד המוח והלב מול קליפת פרעה ושריו",
+      "glossary_definition_he": "שלושת שרי פרעה כנגד הוורידים, הקנה והוושט המנתקים ראש מגוף, ודחייתם כפועל דמיוני לפסח, מצה וארבע כוסות.",
+      "related_topic_ids": [
+        "top-0221",
+        "top-0176",
+        "top-0129",
+        "top-0001"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5683-01",
+          "seg_indices": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "שלושת שרי פרעה כנגד הוורידים, הקנה והוושט המנתקים ראש מגוף, ודחייתם כפועל דמיוני לפסח, מצה וארבע כוסות.",
+          "audit_id": "aud-top-0269"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0175",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "איסור בורר בשבת ואור נר חנוכה הבוקע בחושך",
+      "glossary_definition_he": "החילוק בין עליית שבת השייכת למי שכבר נטהר לבין אור חנוכה המעלה גם נפשות שחשכת העוונות מבדילה בהן.",
+      "related_topic_ids": [
+        "top-0156",
+        "top-0025",
+        "top-0026",
+        "top-0032"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5672-01",
+          "seg_indices": [
+            6,
+            8
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "החילוק בין עליית שבת השייכת למי שכבר נטהר לבין אור חנוכה המעלה גם נפשות שחשכת העוונות מבדילה בהן.",
+          "audit_id": "aud-top-0216"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0118",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "איסור שימוש לאורה והפרדת תיקון השכל והלב",
+      "glossary_definition_he": "נרות חנוכה מיוחדים לראייה השכלית הטהורה בלא שימוש מעשי לתיקון המוח, במקביל להלל שבפה לתיקון הלב.",
+      "related_topic_ids": [
+        "top-0119",
+        "top-0117",
+        "top-0053",
+        "top-0129"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5679-08",
+          "seg_indices": [
+            2,
+            6
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "נרות חנוכה מיוחדים לראייה השכלית הטהורה בלא שימוש מעשי לתיקון המוח, במקביל להלל שבפה לתיקון הלב.",
+          "audit_id": "aud-top-0157"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0179",
+      "facet_id": "metaphysics_and_briah",
+      "term_he": "ארבע המלכויות וחוק ההשתוות בגלות",
+      "glossary_definition_he": "כללות ארבע המלכויות וארבעת כוחות הטומאה בגלות מצרים, והכלל שאין גלות שולטת בלא שמץ השתוות ואחיזה.",
+      "related_topic_ids": [
+        "top-0178",
+        "top-0180",
+        "top-0181",
+        "top-0182"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5673-01",
+          "seg_indices": [
+            3,
+            4,
+            5,
+            7,
+            10
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "כללות ארבע המלכויות וארבעת כוחות הטומאה בגלות מצרים, והכלל שאין גלות שולטת בלא שמץ השתוות ואחיזה.",
+          "audit_id": "aud-top-0227"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0184",
+      "facet_id": "metaphysics_and_briah",
+      "term_he": "ארבע מלכויות וסוד ההרכבה",
+      "glossary_definition_he": "חוק ההרכבה שלפיו קיבוץ שלושת הכוחות מוליד במלכות אדום כוח רביעי של 'רע מופשט' חסר צורה (שגבולו רק מצד השבת העטרה לבעליה כ'חזיר'), ולעומתו בקדושה מוליד ביעקב קדושה בלתי מוגבלת.",
+      "related_topic_ids": [
+        "top-0176",
+        "top-0183",
+        "top-0185",
+        "top-0128"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5674-01",
+          "seg_indices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "חוק ההרכבה שלפיו קיבוץ שלושת הכוחות מוליד במלכות אדום כוח רביעי של 'רע מופשט' חסר צורה (שגבולו רק מצד השבת העטרה לבעליה כ'חזיר'), ולעומתו בקדושה מוליד ביעקב קדושה בלתי מוגבלת.",
+          "audit_id": "aud-top-0232"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0207",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "ארבעת בגדי לבן בשבת קודש",
+      "glossary_definition_he": "הקבלת ארבעת בגדי הלבן בשבת לכתונת הפסים של יוסף כרחמים פשוטים שאינם טעונים מירוק וניסיון.",
+      "related_topic_ids": [
+        "top-0203",
+        "top-0204",
+        "top-0205",
+        "top-0206"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5678-01",
+          "seg_indices": [
+            24
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הקבלת ארבעת בגדי הלבן בשבת לכתונת הפסים של יוסף כרחמים פשוטים שאינם טעונים מירוק וניסיון.",
+          "audit_id": "aud-top-0256"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0161",
+      "facet_id": "metaphysics_and_briah",
+      "term_he": "ארבעת כלי המשכן כנגד ארבע מלכויות",
+      "glossary_definition_he": "הקבלת הארון, מזבח הזהב, השולחן והמנורה לתיקון שורשי הרע של אדום, בבל, מדי ויוון.",
+      "related_topic_ids": [
+        "top-0069",
+        "top-0128",
+        "top-0184",
+        "top-0179"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5683-04",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הקבלת הארון, מזבח הזהב, השולחן והמנורה לתיקון שורשי הרע של אדום, בבל, מדי ויוון.",
+          "audit_id": "aud-top-0202"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0171",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "בחינת שבת מול עבודת ימי החול וימים טובים",
+      "glossary_definition_he": "השבת כנפש הבריאה המאחדת את הפרטים ומעלה את האדם מעלה אחר מעלה בלא התמרמרות ודין.",
+      "related_topic_ids": [
+        "top-0170",
+        "top-0172",
+        "top-0173",
+        "top-0089"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5671-01",
+          "seg_indices": [
+            2,
+            4,
+            11
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "השבת כנפש הבריאה המאחדת את הפרטים ומעלה את האדם מעלה אחר מעלה בלא התמרמרות ודין.",
+          "audit_id": "aud-top-0212"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0052",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "ביזוי מצווה, הקצאה למצוותו ותשמישי קדושה",
+      "glossary_definition_he": "בניית מערכה למדנית המאחדת את כיסוי הדם, עצי סוכה ומוקצה למצוותו להסברת איסור ההנאה מנר חנוכה.",
+      "related_topic_ids": [
+        "top-0053",
+        "top-0054",
+        "top-0030",
+        "top-0040"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5674-04",
+          "seg_indices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "בניית מערכה למדנית המאחדת את כיסוי הדם, עצי סוכה ומוקצה למצוותו להסברת איסור ההנאה מנר חנוכה.",
+          "audit_id": "aud-top-0078"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0137",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "ביטול המהות הטבעית (לבתר דבלה)",
+      "glossary_definition_he": "התפשטות פך השמן מטבעו כתנאי לחלות הפלא, ולימוד לאדם לבטל את טבעו כדי לזכות לאור על-טבעי.",
+      "related_topic_ids": [
+        "top-0135",
+        "top-0136"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5681-02",
+          "seg_indices": [
+            3,
+            5,
+            6
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "התפשטות פך השמן מטבעו כתנאי לחלות הפלא, ולימוד לאדם לבטל את טבעו כדי לזכות לאור על-טבעי.",
+          "audit_id": "aud-top-0177"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0087",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "בירור ודחיית זוהמת יוון ברתיחת התורה",
+      "glossary_definition_he": "משל הקלחת הרותחת הפולטת את הזוהמא אל שפתה לביאור פליטת פסולת יוון מכלל ישראל מכוח רתיחת התורה של התנאים.",
+      "related_topic_ids": [
+        "top-0088",
+        "top-0001",
+        "top-0030",
+        "top-0038"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5677-05",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "משל הקלחת הרותחת הפולטת את הזוהמא אל שפתה לביאור פליטת פסולת יוון מכלל ישראל מכוח רתיחת התורה של התנאים.",
+          "audit_id": "aud-top-0121"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0038",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "בירור מידת העוז לעבודת ה'",
+      "glossary_definition_he": "הפיכת העזות לאחר טהרתה מפסולת הגאווה לתוספת כוח והתלהבות בקבלת עול מצוות.",
+      "related_topic_ids": [
+        "top-0036",
+        "top-0037",
+        "top-0024",
+        "top-0035"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5673-07",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הפיכת העזות לאחר טהרתה מפסולת הגאווה לתוספת כוח והתלהבות בקבלת עול מצוות.",
+          "audit_id": "aud-top-0056"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0116",
+      "facet_id": "metaphysics_and_briah",
+      "term_he": "בירור ניצוצות הקדושה מבין האומות",
+      "glossary_definition_he": "שאיבת הנשמות וחלקי החכמה המובלעים ביוון ובעשו חזרה אל גבול הקדושה בימי חנוכה.",
+      "related_topic_ids": [
+        "top-0034",
+        "top-0115",
+        "top-0182",
+        "top-0030"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5679-07",
+          "seg_indices": [
+            2,
+            5,
+            6,
+            7
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "שאיבת הנשמות וחלקי החכמה המובלעים ביוון ובעשו חזרה אל גבול הקדושה בימי חנוכה.",
+          "audit_id": "aud-top-0155"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0182",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "בירור ניצוצי הקדושה בשרי פרעה וקדושת הדיבור",
+      "glossary_definition_he": "כוונת יוסף לברר את חלקי הטוב משר הטבחים ושר המשקים, והקפדת השמים על אמירת לשון זכירה הקדושה כלפי הסטרא אחרא.",
+      "related_topic_ids": [
+        "top-0181",
+        "top-0178",
+        "top-0179",
+        "top-0180"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5673-01",
+          "seg_indices": [
+            19,
+            20
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "כוונת יוסף לברר את חלקי הטוב משר הטבחים ושר המשקים, והקפדת השמים על אמירת לשון זכירה הקדושה כלפי הסטרא אחרא.",
+          "audit_id": "aud-top-0230"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0081",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "בית המקדש כלבם של ישראל וטומאת השמנים כטמטום המוח",
+      "glossary_definition_he": "הבחנה בין עצם כניסת היוונים להיכל שפגמה באחדות הלב לבין טומאת השמנים שטמטמה את המוח בחכמות חיצוניות.",
+      "related_topic_ids": [
+        "top-0080",
+        "top-0051",
+        "top-0006",
+        "top-0009"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5677-02",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הבחנה בין עצם כניסת היוונים להיכל שפגמה באחדות הלב לבין טומאת השמנים שטמטמה את המוח בחכמות חיצוניות.",
+          "audit_id": "aud-top-0115"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0195",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "בקשת השלווה של יעקב וזיכוך הגוף",
+      "glossary_definition_he": "יעקב שזיכך את גופו למדרגת נשמה ביקש שלוות עולם הבא בחייו, אך האדם החי מחויב להיות 'הולך ומתנונע אל השלימות' וליעקב נותרה שליחות הירידה למצרים.",
+      "related_topic_ids": [
+        "top-0196",
+        "top-0174",
+        "top-0176",
+        "top-0194"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5676-01",
+          "seg_indices": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "יעקב שזיכך את גופו למדרגת נשמה ביקש שלוות עולם הבא בחייו, אך האדם החי מחויב להיות 'הולך ומתנונע אל השלימות' וליעקב נותרה שליחות הירידה למצרים.",
+          "audit_id": "aud-top-0244"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0174",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "בקשת השלווה של יעקב ועבודת הבירור בעולם הזה",
+      "glossary_definition_he": "העולם הזה כעולם הבירור המחייב גרות ושפלות הנפש גם לצדיק היושב פנוי מטרדות, לעומת עונג העולם הבא.",
+      "related_topic_ids": [
+        "top-0195",
+        "top-0175",
+        "top-0176",
+        "top-0177"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5672-01",
+          "seg_indices": [
+            2,
+            3,
+            4,
+            5,
+            7
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "העולם הזה כעולם הבירור המחייב גרות ושפלות הנפש גם לצדיק היושב פנוי מטרדות, לעומת עונג העולם הבא.",
+          "audit_id": "aud-top-0215"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0075",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "בריחה מן הטומאה ומעלת בעלי תשובה בימי יוון",
+      "glossary_definition_he": "ביאור 'זרח בחושך אור לישרים' בכוח הבריחה במסירות נפש מחושך יוון המקפיצה את האדם ברגע אחד לכלל מעלות הקדושה.",
+      "related_topic_ids": [
+        "top-0074",
+        "top-0047",
+        "top-0020",
+        "top-0030"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5676-05",
+          "seg_indices": [
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "ביאור 'זרח בחושך אור לישרים' בכוח הבריחה במסירות נפש מחושך יוון המקפיצה את האדם ברגע אחד לכלל מעלות הקדושה.",
+          "audit_id": "aud-top-0108"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0029",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "ברכת הרואה ודין כבתה בנר חנוכה",
+      "glossary_definition_he": "הכפילות במנורה ובנר חנוכה בין מעשה שריפת השמן לבין הארת הבית לכבוד הנס כשורש ברכת הרואה ומחלוקת כבתה.",
+      "related_topic_ids": [
+        "top-0028",
+        "top-0152",
+        "top-0002",
+        "top-0003"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5673-04",
+          "seg_indices": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הכפילות במנורה ובנר חנוכה בין מעשה שריפת השמן לבין הארת הבית לכבוד הנס כשורש ברכת הרואה ומחלוקת כבתה.",
+          "audit_id": "aud-top-0040"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0216",
+      "facet_id": "metaphysics_and_briah",
+      "term_he": "גדר הגלות והצורך בהשתוות ('אנוס על פי הדיבור')",
+      "glossary_definition_he": "יסוד ה'אבני נזר' שאין גלות חלה אלא במקום שיש שמץ השתוות, והצורך בפגם כולל בשלושת חלקי האדם כדי שתאחז גלות מצרים הכוללת את כל הגלויות.",
+      "related_topic_ids": [
+        "top-0176",
+        "top-0214",
+        "top-0215",
+        "top-0179"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5680-01",
+          "seg_indices": [
+            3,
+            4,
+            10
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "יסוד ה'אבני נזר' שאין גלות חלה אלא במקום שיש שמץ השתוות, והצורך בפגם כולל בשלושת חלקי האדם כדי שתאחז גלות מצרים הכוללת את כל הגלויות.",
+          "audit_id": "aud-top-0265"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0141",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "גוף נפש ושכל במבנה הנר",
+      "glossary_definition_he": "הכלי, השמן והפתילה, והאור שעל גביהם כמאחדים את שלושת רבדי האדם בעבודת ה' להצילו מייאוש.",
+      "related_topic_ids": [
+        "top-0096",
+        "top-0166",
+        "top-0214",
+        "top-0069"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5681-04",
+          "seg_indices": [
+            4,
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הכלי, השמן והפתילה, והאור שעל גביהם כמאחדים את שלושת רבדי האדם בעבודת ה' להצילו מייאוש.",
+          "audit_id": "aud-top-0181"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0214",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "גוף, נפש ושכל (מוחא ליבא כבדא) בחטא ותיקונו",
+      "glossary_definition_he": "הקבלת שלושת החשדות בשבטים ושלושת מעשי הנערות ביוסף לשלושת משכני האדם (כבד, לב ומוח) כחיסרון דק ב'והייתם נקיים' שאיפשר את אחיזת גלות מצרים.",
+      "related_topic_ids": [
+        "top-0096",
+        "top-0141",
+        "top-0166",
+        "top-0176"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5680-01",
+          "seg_indices": [
+            5,
+            6,
+            7,
+            9,
+            10
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הקבלת שלושת החשדות בשבטים ושלושת מעשי הנערות ביוסף לשלושת משכני האדם (כבד, לב ומוח) כחיסרון דק ב'והייתם נקיים' שאיפשר את אחיזת גלות מצרים.",
+          "audit_id": "aud-top-0263"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0204",
+      "facet_id": "metaphysics_and_briah",
+      "term_he": "גזירות ברית בין הבתרים ותשלומי חוב עשו",
+      "glossary_definition_he": "ארבע הגזירות כמירוק הפכי לבחינות עץ החיים ועץ הדעת, קיומן האישי ביעקב בבית לבן, והטלת 'ועבדום וענו אותם' על זרעו כתשלומין עבור עשו.",
+      "related_topic_ids": [
+        "top-0203",
+        "top-0205",
+        "top-0206",
+        "top-0207"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5678-01",
+          "seg_indices": [
+            6,
+            9,
+            10,
+            11,
+            15,
+            16,
+            18,
+            19
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "ארבע הגזירות כמירוק הפכי לבחינות עץ החיים ועץ הדעת, קיומן האישי ביעקב בבית לבן, והטלת 'ועבדום וענו אותם' על זרעו כתשלומין עבור עשו.",
+          "audit_id": "aud-top-0253"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0092",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "גזירות טומאה במקדש ובבית חוניו (תוספות שבת ומגילה)",
+      "glossary_definition_he": "חילוק למדני בין בית חוניו שניבא עליו ישעיהו (ולכן לא גזרו בו טומאה) לבין המקדש שבו נהגו גזירות טומאה מדרבנן.",
+      "related_topic_ids": [
+        "top-0042",
+        "top-0093",
+        "top-0023",
+        "top-0025"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5677-08",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "חילוק למדני בין בית חוניו שניבא עליו ישעיהו (ולכן לא גזרו בו טומאה) לבין המקדש שבו נהגו גזירות טומאה מדרבנן.",
+          "audit_id": "aud-top-0126"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0124",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "גזירות יוון ושני הדברות",
+      "glossary_definition_he": "הקבלה בין 'להשכיחם תורתך' ו'להעבירם מחוקי רצונך' לבין רשימות הדברות 'אנכי' ו'לא יהיה לך'.",
+      "related_topic_ids": [
+        "top-0125",
+        "top-0126",
+        "top-0030",
+        "top-0047"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5680-03",
+          "seg_indices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הקבלה בין 'להשכיחם תורתך' ו'להעבירם מחוקי רצונך' לבין רשימות הדברות 'אנכי' ו'לא יהיה לך'.",
+          "audit_id": "aud-top-0163"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0055",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "גזירת החודש והתחדשות מתוך דבקות",
+      "glossary_definition_he": "כפיפות הטבע לדיני התורה והתחדשות הלבנה וישראל מדי חודש מכוח דבקותם בה' כמידת דוד המלך.",
+      "related_topic_ids": [
+        "top-0056",
+        "top-0057",
+        "top-0015",
+        "top-0033"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5674-05",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "כפיפות הטבע לדיני התורה והתחדשות הלבנה וישראל מדי חודש מכוח דבקותם בה' כמידת דוד המלך.",
+          "audit_id": "aud-top-0081"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0187",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "גלות כהתגלות הנעלם וירידת הצדיק לניסיון",
+      "glossary_definition_he": "פגם הלשון והברית כהתגלות הנעלם המולידה גלות ('אנוס על פי הדיבור'), העצה להקדים טעם קדושה לעקירת הרע, וסוד הסתלקות המדרגה בשעת הניסיון.",
+      "related_topic_ids": [
+        "top-0176",
+        "top-0186",
+        "top-0188",
+        "top-0084"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5675-01",
+          "seg_indices": [
+            2,
+            3,
+            9,
+            16
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "פגם הלשון והברית כהתגלות הנעלם המולידה גלות ('אנוס על פי הדיבור'), העצה להקדים טעם קדושה לעקירת הרע, וסוד הסתלקות המדרגה בשעת הניסיון.",
+          "audit_id": "aud-top-0236"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0180",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "הגעלה וליבון בנפש ועצתו העמוקה של אברהם אבינו",
+      "glossary_definition_he": "הקבלת שיעבוד מלכויות וגיהנם להגעלה וליבון, ובחירת אברהם במלכויות כדי שמיעוט הרע יעורר את תשוקת ישראל לאש התורה.",
+      "related_topic_ids": [
+        "top-0178",
+        "top-0179",
+        "top-0181",
+        "top-0182"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5673-01",
+          "seg_indices": [
+            8,
+            16,
+            17,
+            18
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הקבלת שיעבוד מלכויות וגיהנם להגעלה וליבון, ובחירת אברהם במלכויות כדי שמיעוט הרע יעורר את תשוקת ישראל לאש התורה.",
+          "audit_id": "aud-top-0228"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0155",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "הוי עז כנמר והיפוך עזות יוון לקדושה",
+      "glossary_definition_he": "ניצחון החשמונאים הפך את חוצפת ה\"נמר\" של מלכות יוון לעזות ותעצומות דקדושה שמעל הטבע המבטלות כל מניעה.",
+      "related_topic_ids": [
+        "top-0030",
+        "top-0043",
+        "top-0015",
+        "top-0040"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5683-01",
+          "seg_indices": [
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "ניצחון החשמונאים הפך את חוצפת ה\"נמר\" של מלכות יוון לעזות ותעצומות דקדושה שמעל הטבע המבטלות כל מניעה.",
+          "audit_id": "aud-top-0196"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0178",
+      "facet_id": "yosf_and_shvatim",
+      "term_he": "הוצאת הדיבה ומעשה נערות כהכנה לגלות מצרים",
+      "glossary_definition_he": "גלגול שמץ מארבעת שורשי החטא בשבטים וביוסף בבחינת האלוקים אינה לידם כדי שלגלות מצרים תהא אחיזה בהם, ותיקונם במצרים.",
+      "related_topic_ids": [
+        "top-0179",
+        "top-0180",
+        "top-0181",
+        "top-0182"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5673-01",
+          "seg_indices": [
+            2,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            13
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "גלגול שמץ מארבעת שורשי החטא בשבטים וביוסף בבחינת האלוקים אינה לידם כדי שלגלות מצרים תהא אחיזה בהם, ותיקונם במצרים.",
+          "audit_id": "aud-top-0226"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0140",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "היתר מלאכה בחנוכה ודבקות בדרך",
+      "glossary_definition_he": "אי-קביעת איסור מלאכה בחנוכה נועד לגלות דבקות בה' שאינה נפסקת גם בתוך טרדת המלאכה והילוך הדרך.",
+      "related_topic_ids": [
+        "top-0138",
+        "top-0126",
+        "top-0139",
+        "top-0003"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5681-03",
+          "seg_indices": [
+            4,
+            6
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "אי-קביעת איסור מלאכה בחנוכה נועד לגלות דבקות בה' שאינה נפסקת גם בתוך טרדת המלאכה והילוך הדרך.",
+          "audit_id": "aud-top-0180"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0126",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "היתר מלאכה בחנוכה ופורים וקביעות האור",
+      "glossary_definition_he": "בשבת ויום טוב האדם עולה למעלה ולכן האור מסתלק בצאתם, ואילו בחנוכה ופורים האור יורד לימי המעשה ונשאר קבוע לעולם.",
+      "related_topic_ids": [
+        "top-0140",
+        "top-0124",
+        "top-0125",
+        "top-0104"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5680-03",
+          "seg_indices": [
+            8,
+            9,
+            10
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "בשבת ויום טוב האדם עולה למעלה ולכן האור מסתלק בצאתם, ואילו בחנוכה ופורים האור יורד לימי המעשה ונשאר קבוע לעולם.",
+          "audit_id": "aud-top-0165"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0197",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "הכנעת עבד נאמן ובריאת אורו של משיח",
+      "glossary_definition_he": "הכנעה אמיתית אינה שפלות מייאשת אלא ידיעת האדם שאינו קניין עצמו אלא עבד ה' בכל מצב, ומתוך מחשבה זו של יהודה והשבטים נברא אור המשיח.",
+      "related_topic_ids": [
+        "top-0176",
+        "top-0194",
+        "top-0195",
+        "top-0196"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5676-01",
+          "seg_indices": [
+            11,
+            12,
+            13
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הכנעה אמיתית אינה שפלות מייאשת אלא ידיעת האדם שאינו קניין עצמו אלא עבד ה' בכל מצב, ומתוך מחשבה זו של יהודה והשבטים נברא אור המשיח.",
+          "audit_id": "aud-top-0246"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0199",
+      "facet_id": "yosf_and_shvatim",
+      "term_he": "הליכת השבטים לשכם ('לרעות את עצמן') ועצת ה'",
+      "glossary_definition_he": "השבטים הלכו לשכם להתפלל שמלכות ישראל ('רעייה') תישאר ביד יהודה ולא תצא מיוסף קודם זמנה, ומתוך מחשבתם עצמה קמה עצת ה' כדברי הרבי רבי בונם מפשיסחא.",
+      "related_topic_ids": [
+        "top-0144",
+        "top-0198",
+        "top-0200",
+        "top-0201"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5677-01",
+          "seg_indices": [
+            2,
+            3,
+            11,
+            12,
+            13
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "השבטים הלכו לשכם להתפלל שמלכות ישראל ('רעייה') תישאר ביד יהודה ולא תצא מיוסף קודם זמנה, ומתוך מחשבתם עצמה קמה עצת ה' כדברי הרבי רבי בונם מפשיסחא.",
+          "audit_id": "aud-top-0248"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0014",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "המתקת החכמה משורשה",
+      "glossary_definition_he": "עצם החכמה טובה ונצרכת לעולם ורק קליפת גסות הרוח של פילוסופי יוון היא הטעונה ביטול מול אור התורה.",
+      "related_topic_ids": [
+        "top-0012",
+        "top-0013",
+        "top-0007",
+        "top-0018"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5672-05",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "עצם החכמה טובה ונצרכת לעולם ורק קליפת גסות הרוח של פילוסופי יוון היא הטעונה ביטול מול אור התורה.",
+          "audit_id": "aud-top-0023"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0045",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "הנחת האהבה בחפץ של מצווה",
+      "glossary_definition_he": "יסוד הרמב\"ן שאת התעוררות האהבה והשמחה לה' יש לצקת לתוך מעשי מצוות המשמשים לה כלים.",
+      "related_topic_ids": [
+        "top-0012",
+        "top-0044",
+        "top-0052",
+        "top-0079"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5674-01",
+          "seg_indices": [
+            4,
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "יסוד הרמב\"ן שאת התעוררות האהבה והשמחה לה' יש לצקת לתוך מעשי מצוות המשמשים לה כלים.",
+          "audit_id": "aud-top-0070"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0096",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "הנקודה הפנימית וגוף נפש ושכל",
+      "glossary_definition_he": "התעוררות הנקודה הפנימית בחנוכה והמשכתה לשלושת כוחות האדם: הגוף, הנפש והשכל.",
+      "related_topic_ids": [
+        "top-0141",
+        "top-0166",
+        "top-0214",
+        "top-0094"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5678-01",
+          "seg_indices": [
+            3,
+            7
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "התעוררות הנקודה הפנימית בחנוכה והמשכתה לשלושת כוחות האדם: הגוף, הנפש והשכל.",
+          "audit_id": "aud-top-0130"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0164",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "הנרות הללו קודש הם ומדרגת נס שמעל הסדר",
+      "glossary_definition_he": "הבחנת הזוהר בין \"קודש\" עצמי ל\"קדוש\" והתעלות נס השמונה אף מעל חוקיות סדר הנסים.",
+      "related_topic_ids": [
+        "top-0042",
+        "top-0090",
+        "top-0016",
+        "top-0039"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5683-07",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הבחנת הזוהר בין \"קודש\" עצמי ל\"קדוש\" והתעלות נס השמונה אף מעל חוקיות סדר הנסים.",
+          "audit_id": "aud-top-0205"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0041",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "הסרת המסך ושמירת הלב והעיניים",
+      "glossary_definition_he": "הכנת העיניים והלב לקראת חודשי טבת ושבט והסרת רוח התרדמה כדי לחזות באור הנרות התמידי.",
+      "related_topic_ids": [
+        "top-0039",
+        "top-0040",
+        "top-0051",
+        "top-0053"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5673-08",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הכנת העיניים והלב לקראת חודשי טבת ושבט והסרת רוח התרדמה כדי לחזות באור הנרות התמידי.",
+          "audit_id": "aud-top-0059"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0196",
+      "facet_id": "metaphysics_and_briah",
+      "term_he": "הפנימיות והחיצוניות – יעקב ועשו",
+      "glossary_definition_he": "ייעודו המקורי של עשו לשמש כגוף טפל לנשמת יעקב, קלקולו בהמשכת זוהמת הנחש, ודחיית כוחו בכלל העולם על ידי זיכוך הגוף בפרט.",
+      "related_topic_ids": [
+        "top-0195",
+        "top-0176",
+        "top-0194",
+        "top-0197"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5676-01",
+          "seg_indices": [
+            5,
+            7,
+            9
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "ייעודו המקורי של עשו לשמש כגוף טפל לנשמת יעקב, קלקולו בהמשכת זוהמת הנחש, ודחיית כוחו בכלל העולם על ידי זיכוך הגוף בפרט.",
+          "audit_id": "aud-top-0245"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0095",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "הקבלה בין עצרת לחנוכה ושלושת העולמות",
+      "glossary_definition_he": "כשם שנדרשים שלושה חודשים מניסן לעצרת למתן תורה, כך מתשרי לכסלו נדרשים שלושה חודשים כנגד שלושה עולמות לקיום התורה.",
+      "related_topic_ids": [
+        "top-0094",
+        "top-0096",
+        "top-0065",
+        "top-0166"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5678-01",
+          "seg_indices": [
+            3,
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "כשם שנדרשים שלושה חודשים מניסן לעצרת למתן תורה, כך מתשרי לכסלו נדרשים שלושה חודשים כנגד שלושה עולמות לקיום התורה.",
+          "audit_id": "aud-top-0129"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0053",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "הקצאת השכל והלב למצוות",
+      "glossary_definition_he": "השכל כתשמישי קדושה והלב כתשמישי מצווה המוגנים משליטת החיצונים כשהאדם מקצה עצמו למצוות.",
+      "related_topic_ids": [
+        "top-0052",
+        "top-0054",
+        "top-0118",
+        "top-0020"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5674-04",
+          "seg_indices": [
+            9
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "השכל כתשמישי קדושה והלב כתשמישי מצווה המוגנים משליטת החיצונים כשהאדם מקצה עצמו למצוות.",
+          "audit_id": "aud-top-0079"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0068",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "הרגיל בנר ובנים תלמידי חכמים",
+      "glossary_definition_he": "חיבור השכל אל מידות הלב והמעשה בנר מצוה כמפתח להורשת סגולת התורה מן האבות לבנים.",
+      "related_topic_ids": [
+        "top-0069",
+        "top-0049",
+        "top-0050",
+        "top-0159"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5676-01",
+          "seg_indices": [
+            2,
+            3,
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "חיבור השכל אל מידות הלב והמעשה בנר מצוה כמפתח להורשת סגולת התורה מן האבות לבנים.",
+          "audit_id": "aud-top-0095"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0159",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "הרגיל בנר והפיכת ההרגל לטבע שני",
+      "glossary_definition_he": "ציור הנר שבו השמן נמשך אחר הפתילה מחנך את הבשר להימשך אחר הנשמה כטבע שני, לעומת הזהירות המתחדשת במזוזה.",
+      "related_topic_ids": [
+        "top-0160",
+        "top-0049",
+        "top-0068",
+        "top-0029"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5683-03",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "ציור הנר שבו השמן נמשך אחר הפתילה מחנך את הבשר להימשך אחר הנשמה כטבע שני, לעומת הזהירות המתחדשת במזוזה.",
+          "audit_id": "aud-top-0200"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0049",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "הרגיל בנר ומידת ההתחדשות",
+      "glossary_definition_he": "הפיכת ההתחדשות וההתלהבות בעבודת ה' להרגל תמידי בניגוד למצוות אנשים מלומדה וטמטום הלב.",
+      "related_topic_ids": [
+        "top-0050",
+        "top-0051",
+        "top-0068",
+        "top-0159"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5674-03",
+          "seg_indices": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הפיכת ההתחדשות וההתלהבות בעבודת ה' להרגל תמידי בניגוד למצוות אנשים מלומדה וטמטום הלב.",
+          "audit_id": "aud-top-0075"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0193",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "התגלות קדושת הברית ביום השלישי למילה",
+      "glossary_definition_he": "התפשטות קדושת המילה מן ההעלם אל הגילוי בכל האיברים ביום השלישי לעומת התפשטות הכאב, והשתקפותה באריכות התורה בסעודת אברהם.",
+      "related_topic_ids": [
+        "top-0190",
+        "top-0191",
+        "top-0192",
+        "top-0172"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5675-03",
+          "seg_indices": [
+            1,
+            10,
+            11
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "התפשטות קדושת המילה מן ההעלם אל הגילוי בכל האיברים ביום השלישי לעומת התפשטות הכאב, והשתקפותה באריכות התורה בסעודת אברהם.",
+          "audit_id": "aud-top-0242"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0105",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "התכללות תרי\"ג מצוות ביראה ואהבה (עיניים ולב)",
+      "glossary_definition_he": "ראיית הנרות כנגד היראה ומצוות לא תעשה, וההלל שבפה ובלב כנגד האהבה ומצוות עשה, לתיקון 'לא תתורו'.",
+      "related_topic_ids": [
+        "top-0104",
+        "top-0045",
+        "top-0078",
+        "top-0079"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5678-05",
+          "seg_indices": [
+            3,
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "ראיית הנרות כנגד היראה ומצוות לא תעשה, וההלל שבפה ובלב כנגד האהבה ומצוות עשה, לתיקון 'לא תתורו'.",
+          "audit_id": "aud-top-0143"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0101",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "התעוררות מתוך ייאוש ומר נפש",
+      "glossary_definition_he": "סגולת ימי חנוכה לעורר את המיצר ומר הנפש מתרדמתו כשם שפעל ה' ב'רבת את ריבם'.",
+      "related_topic_ids": [
+        "top-0100",
+        "top-0005",
+        "top-0013",
+        "top-0024"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5678-03",
+          "seg_indices": [
+            3,
+            6
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "סגולת ימי חנוכה לעורר את המיצר ומר הנפש מתרדמתו כשם שפעל ה' ב'רבת את ריבם'.",
+          "audit_id": "aud-top-0139"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0134",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "התפשטות אור התורה בחוץ ובגלות",
+      "glossary_definition_he": "הארת ספירת ה'הוד' ובקיעת אור המנורה לחצרות ולרשות הרבים לקרב גם את העומדים לגמרי מבחוץ.",
+      "related_topic_ids": [
+        "top-0036",
+        "top-0133",
+        "top-0001",
+        "top-0037"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5681-01",
+          "seg_indices": [
+            4,
+            6
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הארת ספירת ה'הוד' ובקיעת אור המנורה לחצרות ולרשות הרבים לקרב גם את העומדים לגמרי מבחוץ.",
+          "audit_id": "aud-top-0174"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0123",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "והדליקו נרות בחצרות קדשך והתפשטות הפנימיות לחוץ",
+      "glossary_definition_he": "בניצחון על יוון שחדרה לפנימיות בקע אור ההיכל החוצה לחצרות ולרשות הרבים, ועל כך נתקנה ההודאה.",
+      "related_topic_ids": [
+        "top-0069",
+        "top-0106",
+        "top-0082",
+        "top-0019"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5680-02",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "בניצחון על יוון שחדרה לפנימיות בקע אור ההיכל החוצה לחצרות ולרשות הרבים, ועל כך נתקנה ההודאה.",
+          "audit_id": "aud-top-0162"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0215",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "והייתם נקיים, גרמי בלא כוונה ומצוות תוכחה",
+      "glossary_definition_he": "גדר גרמא בלא כוונת היזק (רמב\"ם), חובת 'והייתם נקיים מה' ומישראל', ופגם הקטנת העצמי של יוסף בהימנעות ממצוות 'הוכח תוכיח'.",
+      "related_topic_ids": [
+        "top-0176",
+        "top-0214",
+        "top-0216",
+        "top-0053"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5680-01",
+          "seg_indices": [
+            5,
+            8,
+            10
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "גדר גרמא בלא כוונת היזק (רמב\"ם), חובת 'והייתם נקיים מה' ומישראל', ופגם הקטנת העצמי של יוסף בהימנעות ממצוות 'הוכח תוכיח'.",
+          "audit_id": "aud-top-0264"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0058",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "ולא תתורו אחרי לבבכם ונעשה ונשמע",
+      "glossary_definition_he": "קבלת עול מלכות שמים לעשות מפאת ציווי המלך בלא להתנות את קיום המצוות בהבנה שכלית או בתועלת.",
+      "related_topic_ids": [
+        "top-0059",
+        "top-0060",
+        "top-0149"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5674-06",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "קבלת עול מלכות שמים לעשות מפאת ציווי המלך בלא להתנות את קיום המצוות בהבנה שכלית או בתועלת.",
+          "audit_id": "aud-top-0084"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0201",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "זהירות מ'שוחד' הרחמנות בדין וזריזות במצוות ('אל תחמיצנה')",
+      "glossary_definition_he": "השבטים דנו את יוסף מרחוק ובמהירות פן תטה הרחמנות את דינם כשוחד, ומכאן לימוד להזדרז במצווה בטרם יתפח השאור שבעיסה ויטה את הבחירה.",
+      "related_topic_ids": [
+        "top-0144",
+        "top-0198",
+        "top-0199",
+        "top-0200"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5677-01",
+          "seg_indices": [
+            18,
+            19,
+            20
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "השבטים דנו את יוסף מרחוק ובמהירות פן תטה הרחמנות את דינם כשוחד, ומכאן לימוד להזדרז במצווה בטרם יתפח השאור שבעיסה ויטה את הבחירה.",
+          "audit_id": "aud-top-0250"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0166",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "זיכוך גוף נפש ושכל להכיל הארה שמעל השכל (עצרת וחנוכה)",
+      "glossary_definition_he": "שלושה חודשי טהרה במסירות נפש הכשירו את ישראל לסבול את האור העל-שכלי של חנוכה בלא \"הציץ ונפגע\" שאירע להבל.",
+      "related_topic_ids": [
+        "top-0165",
+        "top-0096",
+        "top-0141",
+        "top-0214"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5684-01",
+          "seg_indices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "שלושה חודשי טהרה במסירות נפש הכשירו את ישראל לסבול את האור העל-שכלי של חנוכה בלא \"הציץ ונפגע\" שאירע להבל.",
+          "audit_id": "aud-top-0207"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0103",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "זיכוך חלקי הרע מהתלהבות הלב",
+      "glossary_definition_he": "הבחנה בין שמירת הלב מכעס ועצבות (מזוזה) לבין גלישת התלהבות הקדושה ההופכת את הרע עצמו לטוב (נר חנוכה).",
+      "related_topic_ids": [
+        "top-0069",
+        "top-0102",
+        "top-0005",
+        "top-0041"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5678-04",
+          "seg_indices": [
+            8
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הבחנה בין שמירת הלב מכעס ועצבות (מזוזה) לבין גלישת התלהבות הקדושה ההופכת את הרע עצמו לטוב (נר חנוכה).",
+          "audit_id": "aud-top-0141"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0005",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "זיכוך נפש רוח ונשמה",
+      "glossary_definition_he": "שלושת חודשי ההבחנה כזמן הנדרש לזיכוך הכבד, הלב והמוח כדי להכשיר את הנשמה לקבלת אור התורה והחכמה.",
+      "related_topic_ids": [
+        "top-0004",
+        "top-0166",
+        "top-0027",
+        "top-0054"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5672-01",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "שלושת חודשי ההבחנה כזמן הנדרש לזיכוך הכבד, הלב והמוח כדי להכשיר את הנשמה לקבלת אור התורה והחכמה.",
+          "audit_id": "aud-top-0008"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0085",
+      "facet_id": "yosf_and_shvatim",
+      "term_he": "זכות הצדיק לכלל העולם ודיוק 'רבות רעות צדיק'",
+      "glossary_definition_he": "השפעת האור לכל העולם בזכות צדיק אחד (לרבות לנשמות כ'פתילות ושמנים'), לעומת ייסורי הצדיק הנישאים על ידו לבדו.",
+      "related_topic_ids": [
+        "top-0084",
+        "top-0086",
+        "top-0060",
+        "top-0078"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5677-04",
+          "seg_indices": [
+            3,
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "השפעת האור לכל העולם בזכות צדיק אחד (לרבות לנשמות כ'פתילות ושמנים'), לעומת ייסורי הצדיק הנישאים על ידו לבדו.",
+          "audit_id": "aud-top-0119"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0076",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "חודש טבת בחנוכה ומחצת ראש מבית רשע",
+      "glossary_definition_he": "הבלעת ראשית ירחין דעשו בתוך ימי החנוכה כהכנעת שורש הפירוד של עשו בראשיתו על ידי אור האחדות של יוסף.",
+      "related_topic_ids": [
+        "top-0034",
+        "top-0077",
+        "top-0015",
+        "top-0033"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5676-06",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הבלעת ראשית ירחין דעשו בתוך ימי החנוכה כהכנעת שורש הפירוד של עשו בראשיתו על ידי אור האחדות של יוסף.",
+          "audit_id": "aud-top-0109"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0015",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "חודש טבת והיפוך מרע לטוב",
+      "glossary_definition_he": "ביאור משנת ספר יצירה בחודש טבת כחודש המתהפך שבו נהפכים העוון, הרוגז, הגדי והכבד מסטרא דעשו לקדושת יעקב.",
+      "related_topic_ids": [
+        "top-0016",
+        "top-0017",
+        "top-0034",
+        "top-0056"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5672-06",
+          "seg_indices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "ביאור משנת ספר יצירה בחודש טבת כחודש המתהפך שבו נהפכים העוון, הרוגז, הגדי והכבד מסטרא דעשו לקדושת יעקב.",
+          "audit_id": "aud-top-0024"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0139",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "חוקי רצונך ובחירת ישראל שמעל הטעם",
+      "glossary_definition_he": "קיום החוקים בחפץ לב מעורר למעלה את רצון ה' העצמי בישראל שאינו תלוי בטעם וזכות.",
+      "related_topic_ids": [
+        "top-0117",
+        "top-0138",
+        "top-0140",
+        "top-0020"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5681-03",
+          "seg_indices": [
+            2,
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "קיום החוקים בחפץ לב מעורר למעלה את רצון ה' העצמי בישראל שאינו תלוי בטעם וזכות.",
+          "audit_id": "aud-top-0179"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0020",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "חוקי רצונך ומעלת הרצון על השכל",
+      "glossary_definition_he": "הרצון שבלב מאיר ממקור השכל העליון ('כך עלה במחשבה', בחינת דוד המלך) וממנו נובעים החוקים ומסירות הנפש.",
+      "related_topic_ids": [
+        "top-0021",
+        "top-0117",
+        "top-0139",
+        "top-0053"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5673-01",
+          "seg_indices": [
+            2,
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הרצון שבלב מאיר ממקור השכל העליון ('כך עלה במחשבה', בחינת דוד המלך) וממנו נובעים החוקים ומסירות הנפש.",
+          "audit_id": "aud-top-0029"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0117",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "חוקי רצונך וקשר התאומים שבלב ישראל",
+      "glossary_definition_he": "ישראל מרגישים בלבם את רצון ה' בחוקים שלמעלה מן הטעם כתאומים המרגישים זה בזה ('עושי רצונו').",
+      "related_topic_ids": [
+        "top-0139",
+        "top-0118",
+        "top-0119",
+        "top-0020"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5679-08",
+          "seg_indices": [
+            3,
+            4,
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "ישראל מרגישים בלבם את רצון ה' בחוקים שלמעלה מן הטעם כתאומים המרגישים זה בזה ('עושי רצונו').",
+          "audit_id": "aud-top-0156"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0156",
+      "facet_id": "metaphysics_and_briah",
+      "term_he": "חושך עצמיי מול העדר אור ואור חנוכה הבוקע מסכים",
+      "glossary_definition_he": "הבחנה בין חושך של העדר אור לחושך שיש בו ממש במלכות יוון, שנגדו נתגלה אור אלוקי הקורע כל מסך.",
+      "related_topic_ids": [
+        "top-0175",
+        "top-0158",
+        "top-0157",
+        "top-0126"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5683-02",
+          "seg_indices": [
+            2,
+            3,
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הבחנה בין חושך של העדר אור לחושך שיש בו ממש במלכות יוון, שנגדו נתגלה אור אלוקי הקורע כל מסך.",
+          "audit_id": "aud-top-0197"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0146",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "חותמו של כהן גדול ונקודת האמת",
+      "glossary_definition_he": "מאמר הרבי מקוצק שנקודת האמת לאמיתה נמצאת בכהן הגדול לפני ולפנים, והארתה בשמן החכמה של חנוכה.",
+      "related_topic_ids": [
+        "top-0148",
+        "top-0147",
+        "top-0006",
+        "top-0113"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5681-07",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "מאמר הרבי מקוצק שנקודת האמת לאמיתה נמצאת בכהן הגדול לפני ולפנים, והארתה בשמן החכמה של חנוכה.",
+          "audit_id": "aud-top-0187"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0072",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "חיבור אמונה והשגה (תכלת ולבן בציצית)",
+      "glossary_definition_he": "החובה לצרף תמיד את מידת האמונה עם השגת השכל כדוגמת תכלת ולבן בציצית המחברת בין מזוזה לנר חנוכה.",
+      "related_topic_ids": [
+        "top-0073",
+        "top-0207"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5676-04",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "החובה לצרף תמיד את מידת האמונה עם השגת השכל כדוגמת תכלת ולבן בציצית המחברת בין מזוזה לנר חנוכה.",
+          "audit_id": "aud-top-0105"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0077",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "חיות הנפש וכוח האחדות מול קטרוגא דערלה",
+      "glossary_definition_he": "פגם הברית כמוליד קרירות ופירוד שנתנו ליוונים כוח להתקבץ ('יוונים נקבצו עלי'), ותיקונו בחיות הנפש של נרות והלל.",
+      "related_topic_ids": [
+        "top-0076",
+        "top-0170",
+        "top-0001",
+        "top-0005"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5676-06",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "פגם הברית כמוליד קרירות ופירוד שנתנו ליוונים כוח להתקבץ ('יוונים נקבצו עלי'), ותיקונו בחיות הנפש של נרות והלל.",
+          "audit_id": "aud-top-0110"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0181",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "חיות הנשמה במעשים וקדושת השבת",
+      "glossary_definition_he": "קיום המעשים הנעשים בכוח הנשמה ובהתלהבות כבחינת יוסף ושבת, וארבע תפילות השבת כנגד ארבעת הכוחות החיצוניים.",
+      "related_topic_ids": [
+        "top-0182",
+        "top-0178",
+        "top-0179",
+        "top-0180"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5673-01",
+          "seg_indices": [
+            12,
+            14,
+            15
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "קיום המעשים הנעשים בכוח הנשמה ובהתלהבות כבחינת יוסף ושבת, וארבע תפילות השבת כנגד ארבעת הכוחות החיצוניים.",
+          "audit_id": "aud-top-0229"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0150",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "חינוך והתחדשות יומיומית בחנוכה",
+      "glossary_definition_he": "תיקון עצלות העבודה וחושך יוון על ידי התחדשות מתמדת של \"מוסיף והולך\" כשמן הכהן הגדול וכחיות שעת החינוך.",
+      "related_topic_ids": [
+        "top-0149",
+        "top-0151",
+        "top-0003",
+        "top-0010"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5681-08",
+          "seg_indices": [
+            4,
+            5,
+            6
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "תיקון עצלות העבודה וחושך יוון על ידי התחדשות מתמדת של \"מוסיף והולך\" כשמן הכהן הגדול וכחיות שעת החינוך.",
+          "audit_id": "aud-top-0191"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0001",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "חכמת התורה העליונה מול הפילוסופיה היוונית",
+      "glossary_definition_he": "כוח התורה מ'חכמה עלאה' לשנות את טבע המידות ולהאיר גם בנשמות שנתגשמו, לעומת קוצר יד השכל האנושי.",
+      "related_topic_ids": [
+        "top-0002",
+        "top-0003",
+        "top-0069",
+        "top-0153"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5671-01",
+          "seg_indices": [
+            2,
+            3,
+            4,
+            7
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "כוח התורה מ'חכמה עלאה' לשנות את טבע המידות ולהאיר גם בנשמות שנתגשמו, לעומת קוצר יד השכל האנושי.",
+          "audit_id": "aud-top-0001"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0153",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "חכמת ישראל המתחדשת כלבנה מול טבע החמה של יוון",
+      "glossary_definition_he": "קידוש החודש מבטא את דבקות ישראל במקור החכמה המתחדש תמיד ומושל על חוקיות הטבע הקבועה שבה אחזה יוון.",
+      "related_topic_ids": [
+        "top-0069",
+        "top-0034",
+        "top-0154",
+        "top-0001"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5681-10",
+          "seg_indices": [
+            2,
+            3,
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "קידוש החודש מבטא את דבקות ישראל במקור החכמה המתחדש תמיד ומושל על חוקיות הטבע הקבועה שבה אחזה יוון.",
+          "audit_id": "aud-top-0194"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0120",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "חנו כ\"ה וקבלת עול מלכות שמים בקריאת שמע",
+      "glossary_definition_he": "כוח כ\"ה תיבות דקריאת שמע (עבודה בלא תנאי שכלי ותועלת) בקע את חושך יוון וכלל את שמונת הימים בכ\"ה בכסלו.",
+      "related_topic_ids": [
+        "top-0070",
+        "top-0149",
+        "top-0121",
+        "top-0122"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5680-01",
+          "seg_indices": [
+            3,
+            4,
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "כוח כ\"ה תיבות דקריאת שמע (עבודה בלא תנאי שכלי ותועלת) בקע את חושך יוון וכלל את שמונת הימים בכ\"ה בכסלו.",
+          "audit_id": "aud-top-0159"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0070",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "חנו כ\"ה וקריאת שמע במלחמת יוון",
+      "glossary_definition_he": "כ\"ה אותיות 'שמע ישראל' ורמ\"ח תיבותיה ככוח המאחד את האדם תחת עול מלכות שמים ומכניע את חופש הדעות הפילוסופי של יוון.",
+      "related_topic_ids": [
+        "top-0120",
+        "top-0071",
+        "top-0100",
+        "top-0004"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5676-03",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "כ\"ה אותיות 'שמע ישראל' ורמ\"ח תיבותיה ככוח המאחד את האדם תחת עול מלכות שמים ומכניע את חופש הדעות הפילוסופי של יוון.",
+          "audit_id": "aud-top-0102"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0028",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "חנוכה בספירת ההוד והכרת הנס למפרע",
+      "glossary_definition_he": "ייחוס חנוכה להוד מחמת עוצם החשכה שמנעה מישראל לתפוס את שיעור הצרה והישועה עד שנתיישבה דעתם לשנה אחרת.",
+      "related_topic_ids": [
+        "top-0029",
+        "top-0003",
+        "top-0008",
+        "top-0010"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5673-04",
+          "seg_indices": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "ייחוס חנוכה להוד מחמת עוצם החשכה שמנעה מישראל לתפוס את שיעור הצרה והישועה עד שנתיישבה דעתם לשנה אחרת.",
+          "audit_id": "aud-top-0039"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0060",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "חסידי אומות העולם לעומת חכמיהם",
+      "glossary_definition_he": "הכרעת הרמב\"ם שקיום מצוות מהכרע הדעת בלא קבלת ציווי ה' אינו נחשב חסידות ועבודת ה'.",
+      "related_topic_ids": [
+        "top-0058",
+        "top-0059",
+        "top-0085",
+        "top-0089"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5674-06",
+          "seg_indices": [
+            2,
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הכרעת הרמב\"ם שקיום מצוות מהכרע הדעת בלא קבלת ציווי ה' אינו נחשב חסידות ועבודת ה'.",
+          "audit_id": "aud-top-0086"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0167",
+      "facet_id": "yosf_and_shvatim",
+      "term_he": "חרב וקשת: שמירה מאיסור וקידוש במותר (בחרבי ובקשתי)",
+      "glossary_definition_he": "אש יעקב כחרב השומרת מאיסורים ולהבת יוסף כקשת השולטת למרחוק מכוח \"קדש עצמך במותר לך\" מול חדירת יוון להיכל.",
+      "related_topic_ids": [
+        "top-0165",
+        "top-0166",
+        "top-0100",
+        "top-0013"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5684-01",
+          "seg_indices": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "אש יעקב כחרב השומרת מאיסורים ולהבת יוסף כקשת השולטת למרחוק מכוח \"קדש עצמך במותר לך\" מול חדירת יוון להיכל.",
+          "audit_id": "aud-top-0208"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0027",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "חשבון הנפש וכל מלאכתך עשויה בשבת",
+      "glossary_definition_he": "הטרחה בחשבון הנפש בערב שבת כתנאי למנוחת הנפש השלמה בענייני שמים בשבת.",
+      "related_topic_ids": [
+        "top-0025",
+        "top-0026",
+        "top-0005",
+        "top-0023"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5673-03",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הטרחה בחשבון הנפש בערב שבת כתנאי למנוחת הנפש השלמה בענייני שמים בשבת.",
+          "audit_id": "aud-top-0038"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0097",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "חשכת יוון ופקיחת העיניים בחינוך מחדש",
+      "glossary_definition_he": "סילוק העיוורון העצמי של יוון לאור הנרות מעורר הכרת האמת והתחלה מחודשת ('חינוך') באהבת ה'.",
+      "related_topic_ids": [
+        "top-0098",
+        "top-0099",
+        "top-0030",
+        "top-0033"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5678-02",
+          "seg_indices": [
+            2,
+            3,
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "סילוק העיוורון העצמי של יוון לאור הנרות מעורר הכרת האמת והתחלה מחודשת ('חינוך') באהבת ה'.",
+          "audit_id": "aud-top-0131"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0048",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "טהרת היחיד בחנוכה לעומת שבת",
+      "glossary_definition_he": "הארת נר חנוכה על פתח הבית מבחוץ המבריחה את החיצונים גם מנפשות שאינן יכולות להתעלות בשבת.",
+      "related_topic_ids": [
+        "top-0046",
+        "top-0047",
+        "top-0023",
+        "top-0025"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5674-02",
+          "seg_indices": [
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הארת נר חנוכה על פתח הבית מבחוץ המבריחה את החיצונים גם מנפשות שאינן יכולות להתעלות בשבת.",
+          "audit_id": "aud-top-0074"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0051",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "טומאת יוון כטמטום הלב ואור השלהבת",
+      "glossary_definition_he": "מלחמת יוון לאטום את השתוקקות הנפש לאלוקות לעומת נס השלהבת המתחדשת בכל רגע.",
+      "related_topic_ids": [
+        "top-0049",
+        "top-0050",
+        "top-0081",
+        "top-0030"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5674-03",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "מלחמת יוון לאטום את השתוקקות הנפש לאלוקות לעומת נס השלהבת המתחדשת בכל רגע.",
+          "audit_id": "aud-top-0077"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0064",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "טומאת שמני ההיכל וכוח החכמה דיוון",
+      "glossary_definition_he": "אחיזת היוונים בפנימיות ההיכל והשמנים מכוח החכמה הנעלמת שהיתה בידם, בשונה משאר האומות שכוחן בחיצוניות בלבד.",
+      "related_topic_ids": [
+        "top-0065",
+        "top-0007",
+        "top-0014",
+        "top-0018"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5675-01",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "אחיזת היוונים בפנימיות ההיכל והשמנים מכוח החכמה הנעלמת שהיתה בידם, בשונה משאר האומות שכוחן בחיצוניות בלבד.",
+          "audit_id": "aud-top-0090"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0205",
+      "facet_id": "yosf_and_shvatim",
+      "term_he": "יוסף הצדיק וכתונת הפסים",
+      "glossary_definition_he": "יוסף כמרכבה למידת היסוד העומד לעומת עשו, עמידתו בניסיון מול כוח המלאך, כתונת הפסים כאות למינויו שגרם לארבע צרותיו, וחשד האחים בשורש גאווה שיצמיח את חטא הבעלים.",
+      "related_topic_ids": [
+        "top-0203",
+        "top-0204",
+        "top-0206",
+        "top-0207"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5678-01",
+          "seg_indices": [
+            12,
+            13,
+            14,
+            17,
+            20,
+            21,
+            22,
+            23,
+            25,
+            26,
+            27
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "יוסף כמרכבה למידת היסוד העומד לעומת עשו, עמידתו בניסיון מול כוח המלאך, כתונת הפסים כאות למינויו שגרם לארבע צרותיו, וחשד האחים בשורש גאווה שיצמיח את חטא הבעלים.",
+          "audit_id": "aud-top-0254"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0114",
+      "facet_id": "yosf_and_shvatim",
+      "term_he": "יוסף הצדיק כבחינת הרוח וגדר הקדושה",
+      "glossary_definition_he": "יוסף כמידת הרוח המחברת עליונים ותחתונים, מעצור לרוח והגבהת הלב בקדושה.",
+      "related_topic_ids": [
+        "top-0099",
+        "top-0205",
+        "top-0005",
+        "top-0030"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5679-06",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "יוסף כמידת הרוח המחברת עליונים ותחתונים, מעצור לרוח והגבהת הלב בקדושה.",
+          "audit_id": "aud-top-0153"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0170",
+      "facet_id": "yosf_and_shvatim",
+      "term_he": "יוסף ואחיו וכוח האחדות שבכלל",
+      "glossary_definition_he": "פירוד השבטים נבע מגודל מעלתם השכלית כצורות שלמות, ויוסף היה הכוח המאחדם בבחינת שבת.",
+      "related_topic_ids": [
+        "top-0172",
+        "top-0171",
+        "top-0173",
+        "top-0077"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5671-01",
+          "seg_indices": [
+            2,
+            3,
+            4,
+            6,
+            7
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "פירוד השבטים נבע מגודל מעלתם השכלית כצורות שלמות, ויוסף היה הכוח המאחדם בבחינת שבת.",
+          "audit_id": "aud-top-0211"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0189",
+      "facet_id": "yosf_and_shvatim",
+      "term_he": "יוסף שומר הברית והכנעת שור וחמור דקליפה",
+      "glossary_definition_he": "כוחו הכפול של יוסף בשמירת הברית להכניע את הפגם השכלי של קליפת עשו ('שור') ואת הפגם החומרי של קליפת ישמעאל ('חמור').",
+      "related_topic_ids": [
+        "top-0186",
+        "top-0128",
+        "top-0133",
+        "top-0172"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5675-02",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "כוחו הכפול של יוסף בשמירת הברית להכניע את הפגם השכלי של קליפת עשו ('שור') ואת הפגם החומרי של קליפת ישמעאל ('חמור').",
+          "audit_id": "aud-top-0238"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0067",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "יחס חנוכה לתשרי כיחס שבועות לניסן",
+      "glossary_definition_he": "השלמת התעוררות הלב של שופר בראש השנה על ידי הארת המוח והשכל בנרות חנוכה בחודש השלישי.",
+      "related_topic_ids": [
+        "top-0066",
+        "top-0003",
+        "top-0010",
+        "top-0011"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5675-02",
+          "seg_indices": [
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "השלמת התעוררות הלב של שופר בראש השנה על ידי הארת המוח והשכל בנרות חנוכה בחודש השלישי.",
+          "audit_id": "aud-top-0094"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0142",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "ימים טובים בלא איסור מלאכה",
+      "glossary_definition_he": "הארת האור הגנוז ('כי טוב') בימי חנוכה בלא צורך בעליית העולמות של איסור מלאכה, מחמת הבריחה של החיצוניים.",
+      "related_topic_ids": [
+        "top-0099",
+        "top-0143",
+        "top-0171",
+        "top-0032"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5681-05",
+          "seg_indices": [
+            2,
+            6
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הארת האור הגנוז ('כי טוב') בימי חנוכה בלא צורך בעליית העולמות של איסור מלאכה, מחמת הבריחה של החיצוניים.",
+          "audit_id": "aud-top-0182"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0007",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "יראת ה' ככלי לקבלת החכמה",
+      "glossary_definition_he": "העמידה מרחוק ביראה ('יראה' אותיות 'ראיה') כתנאי הכרחי להשראת שפע החכמה האלוקי לעומת טמטום העזות.",
+      "related_topic_ids": [
+        "top-0006",
+        "top-0014",
+        "top-0018",
+        "top-0024"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5672-02",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "העמידה מרחוק ביראה ('יראה' אותיות 'ראיה') כתנאי הכרחי להשראת שפע החכמה האלוקי לעומת טמטום העזות.",
+          "audit_id": "aud-top-0010"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0135",
+      "facet_id": "metaphysics_and_briah",
+      "term_he": "ישועות נסים ונפלאות",
+      "glossary_definition_he": "סולם שלוש המדרגות מלבוש הטבע ('ישועות') אל מעל הטבע ('נסים') ועד 'פלא עליון' היוצא מהיקש הטבע ('נפלאות').",
+      "related_topic_ids": [
+        "top-0136",
+        "top-0137"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5681-02",
+          "seg_indices": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "סולם שלוש המדרגות מלבוש הטבע ('ישועות') אל מעל הטבע ('נסים') ועד 'פלא עליון' היוצא מהיקש הטבע ('נפלאות').",
+          "audit_id": "aud-top-0175"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0169",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "כ\"ה בכסלו (יומי דחנוכה)",
+      "glossary_definition_he": "דיוק לשון הגמרא והשולחן ערוך בלא מילת \"מתחילין\" על פי סוד הכתר הכולל את כל שמונת הימים ביום הראשון.",
+      "related_topic_ids": [
+        "top-0012",
+        "top-0168",
+        "top-0004",
+        "top-0122"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5685-01",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "דיוק לשון הגמרא והשולחן ערוך בלא מילת \"מתחילין\" על פי סוד הכתר הכולל את כל שמונת הימים ביום הראשון.",
+          "audit_id": "aud-top-0210"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0122",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "כ\"ה בכסלו והתכללות הזמן",
+      "glossary_definition_he": "יישוב לשון הברייתא 'בכ\"ה בכסלו יומי דחנוכה תמניא אינון' על ידי התכללות כל הימים בשורש היום הראשון.",
+      "related_topic_ids": [
+        "top-0120",
+        "top-0121",
+        "top-0004",
+        "top-0136"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5680-01",
+          "seg_indices": [
+            2,
+            5,
+            7
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "יישוב לשון הברייתא 'בכ\"ה בכסלו יומי דחנוכה תמניא אינון' על ידי התכללות כל הימים בשורש היום הראשון.",
+          "audit_id": "aud-top-0161"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0004",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "כ\"ה בכסלו וכ\"ה באלול",
+      "glossary_definition_he": "מרווח שלושת החודשים מיום בריאת העולם ותחילת הסליחות בכ\"ה באלול ועד התגלות אור חנוכה בכ\"ה בכסלו.",
+      "related_topic_ids": [
+        "top-0005",
+        "top-0122",
+        "top-0136",
+        "top-0169"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5672-01",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "מרווח שלושת החודשים מיום בריאת העולם ותחילת הסליחות בכ\"ה באלול ועד התגלות אור חנוכה בכ\"ה בכסלו.",
+          "audit_id": "aud-top-0007"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0136",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "כ\"ה בכסלו ושביתת הטבע",
+      "glossary_definition_he": "כ\"ה בכסלו כשלושה חודשים מכ\"ה באלול – שיא שביתת הטבע באמצע החורף המסוגל להתחדשות נפלאות.",
+      "related_topic_ids": [
+        "top-0135",
+        "top-0137",
+        "top-0004",
+        "top-0122"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5681-02",
+          "seg_indices": [
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "כ\"ה בכסלו כשלושה חודשים מכ\"ה באלול – שיא שביתת הטבע באמצע החורף המסוגל להתחדשות נפלאות.",
+          "audit_id": "aud-top-0176"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0188",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "כפרת הכתונת וגדר שפיכות דמים כסילוק הממוצע",
+      "glossary_definition_he": "ביאור גדר שפיכות דמים אף בחנק בלא דם כסילוק הממוצע שבין גוף לנפש, שעליו מכפרת הכתונת המשמשת ממוצע בין הגוף לבגדים.",
+      "related_topic_ids": [
+        "top-0176",
+        "top-0186",
+        "top-0187",
+        "top-0138"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5675-01",
+          "seg_indices": [
+            10,
+            11
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "ביאור גדר שפיכות דמים אף בחנק בלא דם כסילוק הממוצע שבין גוף לנפש, שעליו מכפרת הכתונת המשמשת ממוצע בין הגוף לבגדים.",
+          "audit_id": "aud-top-0237"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0021",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "להשכיחם תורתך וטמטום ההיכל",
+      "glossary_definition_he": "ניסיון יוון לטמטם את הארת הרצון בלב ('שמנים שבהיכל') כדי לנתק את קשר הדבקות של ישראל ולהביאם לידי שכחה.",
+      "related_topic_ids": [
+        "top-0020",
+        "top-0047",
+        "top-0064"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5673-01",
+          "seg_indices": [
+            2,
+            3,
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "ניסיון יוון לטמטם את הארת הרצון בלב ('שמנים שבהיכל') כדי לנתק את קשר הדבקות של ישראל ולהביאם לידי שכחה.",
+          "audit_id": "aud-top-0030"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0200",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "מדרגת הנצחיות של יוסף ('בחינת זה') וי\"ב חלות השבת",
+      "glossary_definition_he": "בשורת המלאך 'נסעו מזה' חיזקה את יוסף שהוא במדרגת הנצחיות של התורה ('זה' בגימטריה י\"ב), ומכוחה נתקן מנהג י\"ב החלות בשבת המעמיד את ישראל בגלות.",
+      "related_topic_ids": [
+        "top-0144",
+        "top-0198",
+        "top-0199",
+        "top-0201"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5677-01",
+          "seg_indices": [
+            15,
+            16,
+            17
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "בשורת המלאך 'נסעו מזה' חיזקה את יוסף שהוא במדרגת הנצחיות של התורה ('זה' בגימטריה י\"ב), ומכוחה נתקן מנהג י\"ב החלות בשבת המעמיד את ישראל בגלות.",
+          "audit_id": "aud-top-0249"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0008",
+      "facet_id": "metaphysics_and_briah",
+      "term_he": "מהות הנס ופשיטת צורת הגשם",
+      "glossary_definition_he": "הנס כהגבהה מעל ששת קצוות הגשם המוגבל אל צורה נסית בלתי בעלת גבול, המיישבת את נס שמונת הימים.",
+      "related_topic_ids": [
+        "top-0009",
+        "top-0028",
+        "top-0086"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5672-03",
+          "seg_indices": [
+            2,
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הנס כהגבהה מעל ששת קצוות הגשם המוגבל אל צורה נסית בלתי בעלת גבול, המיישבת את נס שמונת הימים.",
+          "audit_id": "aud-top-0011"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0121",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "מוסיף והולך והפיכת מתנת שמים לקניין עצמי",
+      "glossary_definition_he": "התפעלות היום הראשון היא הכנה לעבודת האדם המוסיפה מיום ליום עד שכל שמונת הימים נעשים בחינת 'קודש'.",
+      "related_topic_ids": [
+        "top-0120",
+        "top-0122",
+        "top-0003",
+        "top-0059"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5680-01",
+          "seg_indices": [
+            2,
+            5,
+            6,
+            7
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "התפעלות היום הראשון היא הכנה לעבודת האדם המוסיפה מיום ליום עד שכל שמונת הימים נעשים בחינת 'קודש'.",
+          "audit_id": "aud-top-0160"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0003",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "מוסיף והולך ונר חנוכה בשמאל",
+      "glossary_definition_he": "המשכת האור מלמעלה למטה כשיטת בית הלל, והנחת הנר בשמאל להורות שהניצחון נבע מעצם המשכת החסד והאור.",
+      "related_topic_ids": [
+        "top-0001",
+        "top-0002",
+        "top-0025",
+        "top-0036"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5671-01",
+          "seg_indices": [
+            4,
+            8
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "המשכת האור מלמעלה למטה כשיטת בית הלל, והנחת הנר בשמאל להורות שהניצחון נבע מעצם המשכת החסד והאור.",
+          "audit_id": "aud-top-0006"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0033",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "מזבח חדש ושעיר ראש חודש",
+      "glossary_definition_he": "הסרת 'חלודת' ההתיישנות והפירוד בין נפשות ישראל בראש חודש לקראת אחדותם העצמית במזבח החדש לעתיד לבוא.",
+      "related_topic_ids": [
+        "top-0034",
+        "top-0035",
+        "top-0076",
+        "top-0015"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5673-06",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הסרת 'חלודת' ההתיישנות והפירוד בין נפשות ישראל בראש חודש לקראת אחדותם העצמית במזבח החדש לעתיד לבוא.",
+          "audit_id": "aud-top-0044"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0163",
+      "facet_id": "yosf_and_shvatim",
+      "term_he": "מידות יעקב, יוסף ודוד",
+      "glossary_definition_he": "יושר האמת של יעקב, הדר השור והגבהת הלב של יוסף, והכנעת ההודאה של דוד מלך המשיח.",
+      "related_topic_ids": [
+        "top-0099",
+        "top-0128",
+        "top-0074",
+        "top-0144"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5683-06",
+          "seg_indices": [
+            4,
+            5,
+            6
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "יושר האמת של יעקב, הדר השור והגבהת הלב של יוסף, והכנעת ההודאה של דוד מלך המשיח.",
+          "audit_id": "aud-top-0204"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0110",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "מידת ההוד וההודאה על נטילה יותר מחלקם",
+      "glossary_definition_he": "ייחודו של חנוכה במידת ההודאה משום שישראל כבשו מגבול החיצונים ונטלו יותר מחלקם כדברי לאה.",
+      "related_topic_ids": [
+        "top-0111",
+        "top-0028"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5679-04",
+          "seg_indices": [
+            2,
+            4,
+            5,
+            6
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "ייחודו של חנוכה במידת ההודאה משום שישראל כבשו מגבול החיצונים ונטלו יותר מחלקם כדברי לאה.",
+          "audit_id": "aud-top-0149"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0202",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "מירוק פגם הלשון והברית בבור והשבת צלם אלקים ('ויקחהו')",
+      "glossary_definition_he": "השלכת יוסף לבור הנחשים והעקרבים (חם וקר כנגד אש ומים שבברית) מירקה את פגם שתיקתו והשיבה את אור צלם אלקים לפניו בבחינת הגבהה ועילוי.",
+      "related_topic_ids": [
+        "top-0144",
+        "top-0198",
+        "top-0199",
+        "top-0200"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5677-01",
+          "seg_indices": [
+            21,
+            22
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "השלכת יוסף לבור הנחשים והעקרבים (חם וקר כנגד אש ומים שבברית) מירקה את פגם שתיקתו והשיבה את אור צלם אלקים לפניו בבחינת הגבהה ועילוי.",
+          "audit_id": "aud-top-0251"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0151",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "מלכות בית חשמונאי בהוראת שעה",
+      "glossary_definition_he": "יישוב קושיית הרמב\"ן על מלכות החשמונאים מכוח היותם מרכבה למלכות שמים לשעתה על פי תשובת הרשב\"א.",
+      "related_topic_ids": [
+        "top-0149",
+        "top-0009",
+        "top-0150",
+        "top-0113"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5681-08",
+          "seg_indices": [
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "יישוב קושיית הרמב\"ן על מלכות החשמונאים מכוח היותם מרכבה למלכות שמים לשעתה על פי תשובת הרשב\"א.",
+          "audit_id": "aud-top-0192"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0009",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "מלכות בית חשמונאי וצוואת יעקב",
+      "glossary_definition_he": "התעלות מתתיהו ובניו במסירות נפשם אל שורש החכמה שלמעלה מהתחלקות השבטים התירה להם למלוך כמשה רבינו.",
+      "related_topic_ids": [
+        "top-0151",
+        "top-0008",
+        "top-0113",
+        "top-0012"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5672-03",
+          "seg_indices": [
+            3,
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "התעלות מתתיהו ובניו במסירות נפשם אל שורש החכמה שלמעלה מהתחלקות השבטים התירה להם למלוך כמשה רבינו.",
+          "audit_id": "aud-top-0012"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0054",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "מסירות הנפש של החשמונאים ונרות והלל",
+      "glossary_definition_he": "מסירות הנפש כשיא ההקצאה למצווה שהביאה לבהירות השכל בנרות ולחופש הלב בהלל והודאה.",
+      "related_topic_ids": [
+        "top-0052",
+        "top-0053",
+        "top-0039",
+        "top-0221"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5674-04",
+          "seg_indices": [
+            9
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "מסירות הנפש כשיא ההקצאה למצווה שהביאה לבהירות השכל בנרות ולחופש הלב בהלל והודאה.",
+          "audit_id": "aud-top-0080"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0131",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "מספר שמונה וקושיית הבית יוסף",
+      "glossary_definition_he": "הנס בשמונה ימים כמוכיח למפרע שכל ההדלקה כולה היתה בכוח על-טבעי שאינו מלובש בטבע כלל.",
+      "related_topic_ids": [
+        "top-0168",
+        "top-0042",
+        "top-0132",
+        "top-0009"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5680-07",
+          "seg_indices": [
+            2,
+            3,
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הנס בשמונה ימים כמוכיח למפרע שכל ההדלקה כולה היתה בכוח על-טבעי שאינו מלובש בטבע כלל.",
+          "audit_id": "aud-top-0171"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0090",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "מפלת יוון למעלה מהטבע ומדרגת השמיני ('קודש')",
+      "glossary_definition_he": "ניצחון החשמונאים מכוח מסירות נפש שלמעלה מסדר הטבע (שבעה) והמשכת אור מדרגת השמיני העצמית ('קודש').",
+      "related_topic_ids": [
+        "top-0091",
+        "top-0164",
+        "top-0172",
+        "top-0030"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5677-07",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "ניצחון החשמונאים מכוח מסירות נפש שלמעלה מסדר הטבע (שבעה) והמשכת אור מדרגת השמיני העצמית ('קודש').",
+          "audit_id": "aud-top-0124"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0078",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "מצוות העין והפה בחנוכה וזכות יפת",
+      "glossary_definition_he": "הדלקת נרות בעין והלל והודאה בפה כנטילת ניצוץ הקדושה של יפת שכיסה את ערוות אביו כנגד פגם חם.",
+      "related_topic_ids": [
+        "top-0042",
+        "top-0039",
+        "top-0119",
+        "top-0158"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5676-07",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הדלקת נרות בעין והלל והודאה בפה כנטילת ניצוץ הקדושה של יפת שכיסה את ערוות אביו כנגד פגם חם.",
+          "audit_id": "aud-top-0111"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0190",
+      "facet_id": "metaphysics_and_briah",
+      "term_he": "מצוות מילה כמשפט העליונים וצמצום הסטרא אחרא",
+      "glossary_definition_he": "תפקיד הקליפה והערלה כשומר לפרי כל עוד יש בהן צורך, ופעולת המילה בזמנה כדיין המעורר משפט בעליונים לדחות את כוח החיצונים.",
+      "related_topic_ids": [
+        "top-0191",
+        "top-0192",
+        "top-0193",
+        "top-0078"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5675-03",
+          "seg_indices": [
+            2,
+            3,
+            5,
+            7
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "תפקיד הקליפה והערלה כשומר לפרי כל עוד יש בהן צורך, ופעולת המילה בזמנה כדיין המעורר משפט בעליונים לדחות את כוח החיצונים.",
+          "audit_id": "aud-top-0239"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0063",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "מצות זקנים וחכם עדיף מנביא",
+      "glossary_definition_he": "כוחם של חכמי הדור ('מצות זקנים') להגיע בשכלם למעלה ממדרגת הנבואה ולקבוע בנר חנוכה קדושה נצחית כדין תשמישי קדושה.",
+      "related_topic_ids": [
+        "top-0042",
+        "top-0046",
+        "top-0115"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5674-08",
+          "seg_indices": [
+            3,
+            4,
+            5,
+            7
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "כוחם של חכמי הדור ('מצות זקנים') להגיע בשכלם למעלה ממדרגת הנבואה ולקבוע בנר חנוכה קדושה נצחית כדין תשמישי קדושה.",
+          "audit_id": "aud-top-0089"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0194",
+      "facet_id": "yosf_and_shvatim",
+      "term_he": "משל הנפח ובנו הזהבי",
+      "glossary_definition_he": "יעקב כגחלת ברזל שכולה אש ללא פסולת הנותנת כוח בלהבת יוסף הצורפת כזהבי ושורפת את קוצי עשו בגבול החיצוניות.",
+      "related_topic_ids": [
+        "top-0176",
+        "top-0195",
+        "top-0196",
+        "top-0197"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5676-01",
+          "seg_indices": [
+            2,
+            3,
+            9,
+            10
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "יעקב כגחלת ברזל שכולה אש ללא פסולת הנותנת כוח בלהבת יוסף הצורפת כזהבי ושורפת את קוצי עשו בגבול החיצוניות.",
+          "audit_id": "aud-top-0243"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0073",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "נוסחת בעל העיטור בטלית מצויצת בפתח",
+      "glossary_definition_he": "ביאור טעם נוסחת בעל העיטור בעמידה בציצית בין מזוזה לנר חנוכה ויישוב המנהג שלא לעשות כן בזמן שאין תכלת.",
+      "related_topic_ids": [
+        "top-0072",
+        "top-0065",
+        "top-0102"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5676-04",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "ביאור טעם נוסחת בעל העיטור בעמידה בציצית בין מזוזה לנר חנוכה ויישוב המנהג שלא לעשות כן בזמן שאין תכלת.",
+          "audit_id": "aud-top-0106"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0147",
+      "facet_id": "metaphysics_and_briah",
+      "term_he": "נחש דקדושה מול נחש דטומאה",
+      "glossary_definition_he": "ביאור ה'אבני נזר' ביעקב הנקרא 'נחושת' – השונא את הרע בעצם לשם שמים בלא תועלת עצמית, לעומת הנחש היווני המזיק בשקר.",
+      "related_topic_ids": [
+        "top-0146",
+        "top-0148",
+        "top-0001",
+        "top-0019"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5681-07",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "ביאור ה'אבני נזר' ביעקב הנקרא 'נחושת' – השונא את הרע בעצם לשם שמים בלא תועלת עצמית, לעומת הנחש היווני המזיק בשקר.",
+          "audit_id": "aud-top-0188"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0030",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "נטילת מידת העזות מיוון לקדושה",
+      "glossary_definition_he": "הפיכת מידת הנמר של קליפת יוון לכוח הגבורה של החשמונאים ('וממכותיך ארפאך') וריקון הקליפה מחיותה.",
+      "related_topic_ids": [
+        "top-0155",
+        "top-0031",
+        "top-0032",
+        "top-0091"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5673-05",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הפיכת מידת הנמר של קליפת יוון לכוח הגבורה של החשמונאים ('וממכותיך ארפאך') וריקון הקליפה מחיותה.",
+          "audit_id": "aud-top-0041"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0115",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "ניצחון התורה שבעל פה, מצוות זקנים וברכת הראייה",
+      "glossary_definition_he": "השבת אור החכמה העניקה לזקנים כוח לחדש מצווה קבועה ולתקן ברכת הראייה המטהרת את פגמי המוח.",
+      "related_topic_ids": [
+        "top-0104",
+        "top-0034",
+        "top-0116",
+        "top-0125"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5679-07",
+          "seg_indices": [
+            2,
+            3,
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "השבת אור החכמה העניקה לזקנים כוח לחדש מצווה קבועה ולתקן ברכת הראייה המטהרת את פגמי המוח.",
+          "audit_id": "aud-top-0154"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0112",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "נס המנורה כתיקון האחדות ('נר לאחד נר למאה')",
+      "glossary_definition_he": "נס השמן נעשה בנרות המאחדים את הרבים ולא בקדשים הנאכלים ביחידות, להורות על השבת כוח הקיבוץ לישראל.",
+      "related_topic_ids": [
+        "top-0113",
+        "top-0016",
+        "top-0025",
+        "top-0026"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5679-05",
+          "seg_indices": [
+            2,
+            3,
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "נס השמן נעשה בנרות המאחדים את הרבים ולא בקדשים הנאכלים ביחידות, להורות על השבת כוח הקיבוץ לישראל.",
+          "audit_id": "aud-top-0151"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0016",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "נס השמן כמקור הברכה",
+      "glossary_definition_he": "שבט אשר בראש חודש טבת ונס השמן בחנוכה כהגעה אל עצם מקור הברכה העליון הפוטרת מצורך בפועל דמיוני של סעודה.",
+      "related_topic_ids": [
+        "top-0015",
+        "top-0017",
+        "top-0019",
+        "top-0040"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5672-06",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "שבט אשר בראש חודש טבת ונס השמן בחנוכה כהגעה אל עצם מקור הברכה העליון הפוטרת מצורך בפועל דמיוני של סעודה.",
+          "audit_id": "aud-top-0025"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0023",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "נפשות שאין להן עלייה בשבת ועולות בחנוכה",
+      "glossary_definition_he": "הבחנה בין שבת הדורשת הסכמה מוקדמת לצאת מכלל 'ארור' לבין חנוכה שבו די במרירות הלב כדי לעורר סיוע עליון.",
+      "related_topic_ids": [
+        "top-0022",
+        "top-0024",
+        "top-0025",
+        "top-0026"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5673-02",
+          "seg_indices": [
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הבחנה בין שבת הדורשת הסכמה מוקדמת לצאת מכלל 'ארור' לבין חנוכה שבו די במרירות הלב כדי לעורר סיוע עליון.",
+          "audit_id": "aud-top-0032"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0086",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "נצחיות התורה ורושם פרסום הנס בחומר הגוף",
+      "glossary_definition_he": "יישוב קושיית אביי ותירוץ רב יוסף בראש השנה: פרסום הנס פועל התפעלות בחומר האדם ולכן אינו משתכח מאיבריו.",
+      "related_topic_ids": [
+        "top-0084",
+        "top-0085",
+        "top-0094",
+        "top-0001"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5677-04",
+          "seg_indices": [
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "יישוב קושיית אביי ותירוץ רב יוסף בראש השנה: פרסום הנס פועל התפעלות בחומר האדם ולכן אינו משתכח מאיבריו.",
+          "audit_id": "aud-top-0120"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0094",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "נצחיות נס חנוכה וקיום התורה",
+      "glossary_definition_he": "חנוכה אינו בטל בחורבן הבית משום שמהותו היא קיום התורה הנצחית ומוחזק כשל תורה.",
+      "related_topic_ids": [
+        "top-0095",
+        "top-0096",
+        "top-0086",
+        "top-0104"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5678-01",
+          "seg_indices": [
+            2,
+            4,
+            5,
+            6
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "חנוכה אינו בטל בחורבן הבית משום שמהותו היא קיום התורה הנצחית ומוחזק כשל תורה.",
+          "audit_id": "aud-top-0128"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0032",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "נר ואבוקה ואיסור ההנאה מנר חנוכה",
+      "glossary_definition_he": "הימשכות השמן אחר הפתילה ואיסור השימוש לאור הנר כביטוי הלכתי לעבודת 'לשמה' מתוך ביטול.",
+      "related_topic_ids": [
+        "top-0175",
+        "top-0030",
+        "top-0031",
+        "top-0025"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5673-05",
+          "seg_indices": [
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הימשכות השמן אחר הפתילה ואיסור השימוש לאור הנר כביטוי הלכתי לעבודת 'לשמה' מתוך ביטול.",
+          "audit_id": "aud-top-0043"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0102",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "נר חנוכה בפתח מבחוץ למטה מעשרה ומשמאל",
+      "glossary_definition_he": "התפשטות אור הקדושה לתוך רשות הרבים וצד שמאל לכבוש את גבול החיצונים למעלה משמירת המזוזה.",
+      "related_topic_ids": [
+        "top-0065",
+        "top-0132",
+        "top-0158",
+        "top-0069"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5678-04",
+          "seg_indices": [
+            6,
+            7
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "התפשטות אור הקדושה לתוך רשות הרבים וצד שמאל לכבוש את גבול החיצונים למעלה משמירת המזוזה.",
+          "audit_id": "aud-top-0140"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0132",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "נר חנוכה מבחוץ ובשמאל",
+      "glossary_definition_he": "אור על-טבעי אינו זקוק להצנע ולשמירת 'בית הסתרים', אלא דוחה ומלהט את כוחות החיצוניים מבחוץ.",
+      "related_topic_ids": [
+        "top-0042",
+        "top-0065",
+        "top-0102",
+        "top-0158"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5680-07",
+          "seg_indices": [
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "אור על-טבעי אינו זקוק להצנע ולשמירת 'בית הסתרים', אלא דוחה ומלהט את כוחות החיצוניים מבחוץ.",
+          "audit_id": "aud-top-0172"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0065",
+      "facet_id": "metaphysics_and_briah",
+      "term_he": "נר חנוכה על פתח הבית מבחוץ ושלושת הייחודים",
+      "glossary_definition_he": "המשכת האור האלוקי בשלוש המדרגות של היכל, בית וחצר (שכל, נפש וגוף) עד לחיצוניות הפתח בשלוש מצוות החג.",
+      "related_topic_ids": [
+        "top-0102",
+        "top-0132",
+        "top-0158",
+        "top-0064"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5675-01",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "המשכת האור האלוקי בשלוש המדרגות של היכל, בית וחצר (שכל, נפש וגוף) עד לחיצוניות הפתח בשלוש מצוות החג.",
+          "audit_id": "aud-top-0091"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0160",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "נר מצווה ומזוזה",
+      "glossary_definition_he": "דקדוק לשון חז\"ל בשבת כ״ג ע״ב בין סגולת הרגילות בנר לסגולת הזהירות במזוזה ובקידוש.",
+      "related_topic_ids": [
+        "top-0159",
+        "top-0025",
+        "top-0026",
+        "top-0032"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5683-03",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "דקדוק לשון חז\"ל בשבת כ״ג ע״ב בין סגולת הרגילות בנר לסגולת הזהירות במזוזה ובקידוש.",
+          "audit_id": "aud-top-0201"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0039",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "נרות והלל כתיקון העין והפה",
+      "glossary_definition_he": "נטילת ניצוץ הקדושה של יפת בפה ובעין לאחר שמעלו בו היוונים, ותיקון 'ולא תתורו אחרי לבבכם ואחרי עיניכם'.",
+      "related_topic_ids": [
+        "top-0221",
+        "top-0040",
+        "top-0041",
+        "top-0054"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5673-08",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "נטילת ניצוץ הקדושה של יפת בפה ובעין לאחר שמעלו בו היוונים, ותיקון 'ולא תתורו אחרי לבבכם ואחרי עיניכם'.",
+          "audit_id": "aud-top-0057"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0221",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "נרות חנוכה והלל כתיקון העיניים והלב",
+      "glossary_definition_he": "נצחון ישראל על בני יפת שפגמו בראיית המוח (מינות) ובהגדת הלב (זנות) זיכה את ישראל בנרות ובהלל לשמירת 'ולא תתורו'.",
+      "related_topic_ids": [
+        "top-0220",
+        "top-0039",
+        "top-0176",
+        "top-0054"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5683-01",
+          "seg_indices": [
+            12,
+            13
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "נצחון ישראל על בני יפת שפגמו בראיית המוח (מינות) ובהגדת הלב (זנות) זיכה את ישראל בנרות ובהלל לשמירת 'ולא תתורו'.",
+          "audit_id": "aud-top-0270"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0050",
+      "facet_id": "yosf_and_shvatim",
+      "term_he": "סגולת בנים תלמידי חכמים והולדת יוסף",
+      "glossary_definition_he": "הכלל שתולדות האדם נמשכות ממדרגתו בשעת ההולדה (כיעקב בן צ\"א שנה כשהוליד את יוסף), ולכן הרגיל בהתחדשות מוליד בנים הנובעים חידושי תורה.",
+      "related_topic_ids": [
+        "top-0049",
+        "top-0051",
+        "top-0068",
+        "top-0074"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5674-03",
+          "seg_indices": [
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הכלל שתולדות האדם נמשכות ממדרגתו בשעת ההולדה (כיעקב בן צ\"א שנה כשהוליד את יוסף), ולכן הרגיל בהתחדשות מוליד בנים הנובעים חידושי תורה.",
+          "audit_id": "aud-top-0076"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0173",
+      "facet_id": "metaphysics_and_briah",
+      "term_he": "סוד מקום שכם לטוב ולמוטב",
+      "glossary_definition_he": "סגולת שכם לעורר ביושביה תחושת מעלה עצמית וחלק נפרד, הגורמת התחלקות כשאין הכנעה למרכז המאחד.",
+      "related_topic_ids": [
+        "top-0170",
+        "top-0171",
+        "top-0172",
+        "top-0015"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5671-01",
+          "seg_indices": [
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "סגולת שכם לעורר ביושביה תחושת מעלה עצמית וחלק נפרד, הגורמת התחלקות כשאין הכנעה למרכז המאחד.",
+          "audit_id": "aud-top-0214"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0109",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "סוכות, שמיני עצרת והיום השמיני",
+      "glossary_definition_he": "העלייה ההדרגתית מריבוי העשייה של סוכות אל הפנימיות של שמיני עצרת ויום השמיני של חנוכה.",
+      "related_topic_ids": [
+        "top-0012",
+        "top-0108",
+        "top-0044",
+        "top-0090"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5679-03",
+          "seg_indices": [
+            6,
+            7,
+            9
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "העלייה ההדרגתית מריבוי העשייה של סוכות אל הפנימיות של שמיני עצרת ויום השמיני של חנוכה.",
+          "audit_id": "aud-top-0148"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0210",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "עבודת ה' בלא ציפיית שכר של יעקב אבינו",
+      "glossary_definition_he": "עמידתו האיתנה של יעקב בבחינת 'ישראל' גם כשסבר שחל עליו דין גיהנם כמירוק העליון של מדרגת 'לי ראש'.",
+      "related_topic_ids": [
+        "top-0069",
+        "top-0209",
+        "top-0211",
+        "top-0212"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5679-01",
+          "seg_indices": [
+            2,
+            12,
+            13
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "עמידתו האיתנה של יעקב בבחינת 'ישראל' גם כשסבר שחל עליו דין גיהנם כמירוק העליון של מדרגת 'לי ראש'.",
+          "audit_id": "aud-top-0259"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0031",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "עבירה לשמה וניקיון מנגיעה אישית",
+      "glossary_definition_he": "התנאי ההכרחי שהמשתמש בעזות לעבודת ה' יהיה בביטול גמור ובלא שמץ יוהרה וניצוח, כלימוד הגמרא ממעשה יעל.",
+      "related_topic_ids": [
+        "top-0030",
+        "top-0032",
+        "top-0208"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5673-05",
+          "seg_indices": [
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "התנאי ההכרחי שהמשתמש בעזות לעבודת ה' יהיה בביטול גמור ובלא שמץ יוהרה וניצוח, כלימוד הגמרא ממעשה יעל.",
+          "audit_id": "aud-top-0042"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0089",
+      "facet_id": "metaphysics_and_briah",
+      "term_he": "עולם שנה ונפש בלבושים החיצוניים (מקום ההנחה וימי החול)",
+      "glossary_definition_he": "ביאור מחלוקת רש\"י ותוספות בשלושת לבושי האדם והיתר המלאכה בחנוכה כהמשכת האור למדרגה הנמוכה ביותר במקום, בזמן ובנפש.",
+      "related_topic_ids": [
+        "top-0002",
+        "top-0171",
+        "top-0005",
+        "top-0010"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5677-06",
+          "seg_indices": [
+            3,
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "ביאור מחלוקת רש\"י ותוספות בשלושת לבושי האדם והיתר המלאכה בחנוכה כהמשכת האור למדרגה הנמוכה ביותר במקום, בזמן ובנפש.",
+          "audit_id": "aud-top-0123"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0130",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "עושי דברו לעומת עושי רצונך",
+      "glossary_definition_he": "מדרגת ישראל היורדים למצפון כוונת התורה ורצון ה' למעלה ממדרגת המלאכים המקיימים ציווי מפורש בלבד.",
+      "related_topic_ids": [
+        "top-0034",
+        "top-0129",
+        "top-0020",
+        "top-0117"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5680-06",
+          "seg_indices": [
+            10,
+            11
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "מדרגת ישראל היורדים למצפון כוונת התורה ורצון ה' למעלה ממדרגת המלאכים המקיימים ציווי מפורש בלבד.",
+          "audit_id": "aud-top-0170"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0017",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "עין טובה והדן את יצרו",
+      "glossary_definition_he": "כתר 'עין טובה' מהפך 'עון' ל'ענו', ושיפוט האדם את יצרו מהפך 'רוגזא דאתלטיא' ל'רוגזא דמתברכא'.",
+      "related_topic_ids": [
+        "top-0015",
+        "top-0016",
+        "top-0056",
+        "top-0039"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5672-06",
+          "seg_indices": [
+            4,
+            5,
+            8,
+            9
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "כתר 'עין טובה' מהפך 'עון' ל'ענו', ושיפוט האדם את יצרו מהפך 'רוגזא דאתלטיא' ל'רוגזא דמתברכא'.",
+          "audit_id": "aud-top-0026"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0056",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "עין טובה מול רוגז הקנאה בחודש טבת",
+      "glossary_definition_he": "קנאת יוון בדבקותם של ישראל והמלכת 'אות ע'' (עין ימין הטובה) על רוגז הקנאה בניצחון חנוכה.",
+      "related_topic_ids": [
+        "top-0154",
+        "top-0055",
+        "top-0057",
+        "top-0015"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5674-05",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "קנאת יוון בדבקותם של ישראל והמלכת 'אות ע'' (עין ימין הטובה) על רוגז הקנאה בניצחון חנוכה.",
+          "audit_id": "aud-top-0082"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0165",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "עיקריות התשועה הרוחנית בחנוכה והעדר חיוב משתה",
+      "glossary_definition_he": "חלוקת נרות, הלל והודאה לשלושה עניינים וקביעת חיזוק האמונה כעיקר מעל הצלת הגוף בדברי הט\"ז.",
+      "related_topic_ids": [
+        "top-0166",
+        "top-0167",
+        "top-0003",
+        "top-0010"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5684-01",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "חלוקת נרות, הלל והודאה לשלושה עניינים וקביעת חיזוק האמונה כעיקר מעל הצלת הגוף בדברי הט\"ז.",
+          "audit_id": "aud-top-0206"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0183",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "עצם קדושה שבקדושה ועבודה בלי תנאי",
+      "glossary_definition_he": "עבודת ה' לשמה כ'צורך גבוה' מתוך ירושת יעקב אבינו, ללא שום תנאי של שכר או גאולה פרטית ואף מתוך תחושת שפלות ואובדן, והתגלותה בקדושת השבת הדוחה כל ייאוש.",
+      "related_topic_ids": [
+        "top-0176",
+        "top-0184",
+        "top-0185",
+        "top-0030"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5674-01",
+          "seg_indices": [
+            2,
+            8,
+            9,
+            10,
+            11
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "עבודת ה' לשמה כ'צורך גבוה' מתוך ירושת יעקב אבינו, ללא שום תנאי של שכר או גאולה פרטית ואף מתוך תחושת שפלות ואובדן, והתגלותה בקדושת השבת הדוחה כל ייאוש.",
+          "audit_id": "aud-top-0231"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0191",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "ערלות שלא בזמנה, קושיית השאגת אריה ומילת אברהם",
+      "glossary_definition_he": "פסק הרמב\"ם בערלות תוך שבעה המיישב את קושיית ה'שאגת אריה' בנולד בין השמשות ואת אי-מילת אברהם קודם הציווי, ושיעור שלוש הסאים כלחם הפנים.",
+      "related_topic_ids": [
+        "top-0190",
+        "top-0192",
+        "top-0193",
+        "top-0131"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5675-03",
+          "seg_indices": [
+            2,
+            4,
+            5,
+            6,
+            10
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "פסק הרמב\"ם בערלות תוך שבעה המיישב את קושיית ה'שאגת אריה' בנולד בין השמשות ואת אי-מילת אברהם קודם הציווי, ושיעור שלוש הסאים כלחם הפנים.",
+          "audit_id": "aud-top-0240"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0203",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "עשה טוב וסור מרע (עץ החיים ועץ הדעת)",
+      "glossary_definition_he": "חלוקת התעודות בין יעקב ('עשה טוב') לעשו ('סור מרע'), העברת תעודת 'סור מרע' ליעקב וליוסף, וביטויה ב'רוגזו של יוסף' כהרגזת יצר טוב על יצר הרע.",
+      "related_topic_ids": [
+        "top-0204",
+        "top-0205",
+        "top-0206",
+        "top-0207"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5678-01",
+          "seg_indices": [
+            7,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14,
+            16,
+            17
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "חלוקת התעודות בין יעקב ('עשה טוב') לעשו ('סור מרע'), העברת תעודת 'סור מרע' ליעקב וליוסף, וביטויה ב'רוגזו של יוסף' כהרגזת יצר טוב על יצר הרע.",
+          "audit_id": "aud-top-0252"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0129",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "פגם ותיקון המוח והלב בחנוכה",
+      "glossary_definition_he": "כניסת היוונים להיכל כפגם בלב וטומאת השמנים כפגם במוח, ותיקונם בנרות חנוכה ובהלל והודאה.",
+      "related_topic_ids": [
+        "top-0034",
+        "top-0130",
+        "top-0118",
+        "top-0152"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5680-06",
+          "seg_indices": [
+            2,
+            3,
+            5,
+            6,
+            7,
+            8
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "כניסת היוונים להיכל כפגם בלב וטומאת השמנים כפגם במוח, ותיקונם בנרות חנוכה ובהלל והודאה.",
+          "audit_id": "aud-top-0169"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0104",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "פורים וחנוכה כחותם תורה שבכתב ותורה שבעל פה",
+      "glossary_definition_he": "אסתר וחנוכה כשני 'סוף כל הנסים' החותמים את קבלת התורה שבכתב והתורה שבעל פה מאהבת הנס.",
+      "related_topic_ids": [
+        "top-0115",
+        "top-0105",
+        "top-0094",
+        "top-0126"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5678-05",
+          "seg_indices": [
+            2,
+            3,
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "אסתר וחנוכה כשני 'סוף כל הנסים' החותמים את קבלת התורה שבכתב והתורה שבעל פה מאהבת הנס.",
+          "audit_id": "aud-top-0142"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0059",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "פילוסופיית יוון מול מלכות שמים ואדנותו",
+      "glossary_definition_he": "הניגוד בין מוסר השכל האנושי של חכמי יוון לבין הימשכות ישראל אחר האדנות ('היכל' = ס\"ה) והשמן הנמשך אחר הפתילה.",
+      "related_topic_ids": [
+        "top-0058",
+        "top-0060",
+        "top-0069",
+        "top-0120"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5674-06",
+          "seg_indices": [
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הניגוד בין מוסר השכל האנושי של חכמי יוון לבין הימשכות ישראל אחר האדנות ('היכל' = ס\"ה) והשמן הנמשך אחר הפתילה.",
+          "audit_id": "aud-top-0085"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0138",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "פירוד לעומת דבקות (שפיכות דמים ויוון)",
+      "glossary_definition_he": "מלכות יוון כשורש הפירוד בין השכינה לישראל – ממטה למעלה בשכחת התורה וממעלה למטה בביטול חוקי הרצון.",
+      "related_topic_ids": [
+        "top-0140",
+        "top-0139",
+        "top-0188",
+        "top-0030"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5681-03",
+          "seg_indices": [
+            3,
+            4,
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "מלכות יוון כשורש הפירוד בין השכינה לישראל – ממטה למעלה בשכחת התורה וממעלה למטה בביטול חוקי הרצון.",
+          "audit_id": "aud-top-0178"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0019",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "פנימיות השמן מול שלוש המלכויות",
+      "glossary_definition_he": "חילוק ה'אבני נזר' בין יין (באתגליא) לשמן (בחשאי), ואחיזת יוון במתנת החכמה הפנימית לעומת הגבורה בבבל והעושר במדי.",
+      "related_topic_ids": [
+        "top-0018",
+        "top-0001",
+        "top-0016",
+        "top-0056"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5672-07",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "חילוק ה'אבני נזר' בין יין (באתגליא) לשמן (בחשאי), ואחיזת יוון במתנת החכמה הפנימית לעומת הגבורה בבבל והעושר במדי.",
+          "audit_id": "aud-top-0028"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0088",
+      "facet_id": "metaphysics_and_briah",
+      "term_he": "פסולת הדעת ('יוסיף דעת יוסיף מכאוב') וביטול תורה בליל ניטל",
+      "glossary_definition_he": "ביאור הקשר שבין פילוסופיית יוון לעונש צואה רותחת וטעם מנהג הפסקת הלימוד כניתוק חיבורו של הפורש מכלל ישראל.",
+      "related_topic_ids": [
+        "top-0087",
+        "top-0001",
+        "top-0086",
+        "top-0094"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5677-05",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "ביאור הקשר שבין פילוסופיית יוון לעונש צואה רותחת וטעם מנהג הפסקת הלימוד כניתוק חיבורו של הפורש מכלל ישראל.",
+          "audit_id": "aud-top-0122"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0044",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "פרי החג ושמחת הקירוב בסוכות",
+      "glossary_definition_he": "ביאור שבעים הפרים ככלים לשמחת ישראל העולה על גדות הלב אחר ריחוק הדין ומתפשטת מאליה להגן על האומות.",
+      "related_topic_ids": [
+        "top-0012",
+        "top-0045",
+        "top-0109"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5674-01",
+          "seg_indices": [
+            3,
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "ביאור שבעים הפרים ככלים לשמחת ישראל העולה על גדות הלב אחר ריחוק הדין ומתפשטת מאליה להגן על האומות.",
+          "audit_id": "aud-top-0069"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0091",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "פרסום הקדושה ברשות הרבים מול מידת הצניעות ('נוצר חסד')",
+      "glossary_definition_he": "הארה עליונה ממדרגת השמיני אינה טעונה הסתר אלא הופעתה בחוץ היא עצמה השמירה המבריחה כוחות רעים ומחשבות זרות.",
+      "related_topic_ids": [
+        "top-0090",
+        "top-0030",
+        "top-0001",
+        "top-0019"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5677-07",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הארה עליונה ממדרגת השמיני אינה טעונה הסתר אלא הופעתה בחוץ היא עצמה השמירה המבריחה כוחות רעים ומחשבות זרות.",
+          "audit_id": "aud-top-0125"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0157",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "פתילות ושמנים בחנוכה ובשבת",
+      "glossary_definition_he": "בשבת מסתלק החושך ולכן נפשות שנאחזו בהן חיצונים אינן עולות, ואילו בחנוכה האור מפלש בתוך החול ומעלה גם אותן.",
+      "related_topic_ids": [
+        "top-0156",
+        "top-0158",
+        "top-0099"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5683-02",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "בשבת מסתלק החושך ולכן נפשות שנאחזו בהן חיצונים אינן עולות, ואילו בחנוכה האור מפלש בתוך החול ומעלה גם אותן.",
+          "audit_id": "aud-top-0198"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0074",
+      "facet_id": "yosf_and_shvatim",
+      "term_he": "צדיקים לאורה וישרים לשמחה (יוסף ויעקב)",
+      "glossary_definition_he": "יישוב מחלוקת רש\"י והרשב\"א על ידי הקבלת ישרים למידת יעקב וצדיקים למידת יוסף שלכל אחד מעלה ייחודית.",
+      "related_topic_ids": [
+        "top-0075",
+        "top-0163",
+        "top-0009",
+        "top-0050"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5676-05",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "יישוב מחלוקת רש\"י והרשב\"א על ידי הקבלת ישרים למידת יעקב וצדיקים למידת יוסף שלכל אחד מעלה ייחודית.",
+          "audit_id": "aud-top-0107"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0143",
+      "facet_id": "yosf_and_shvatim",
+      "term_he": "צלם אלוקים ושמירת הברית",
+      "glossary_definition_he": "שלימות צלם האלוקים ביוסף ובדניאל ובמסירות נפש החשמונאים כמטילה מורא על החיות ועל האומות.",
+      "related_topic_ids": [
+        "top-0099",
+        "top-0142",
+        "top-0041",
+        "top-0172"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5681-05",
+          "seg_indices": [
+            3,
+            4,
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "שלימות צלם האלוקים ביוסף ובדניאל ובמסירות נפש החשמונאים כמטילה מורא על החיות ועל האומות.",
+          "audit_id": "aud-top-0183"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0219",
+      "facet_id": "metaphysics_and_briah",
+      "term_he": "צרות יעקב וארבע המלכויות",
+      "glossary_definition_he": "הקבלת צרות לבן, עשו, שכם ומכירת יוסף לסדר גלויות בבל, פרס ומדי, יוון ואדום ולהפוגות המנוחה שביניהן.",
+      "related_topic_ids": [
+        "top-0176",
+        "top-0179",
+        "top-0009",
+        "top-0019"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5682-01",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הקבלת צרות לבן, עשו, שכם ומכירת יוסף לסדר גלויות בבל, פרס ומדי, יוון ואדום ולהפוגות המנוחה שביניהן.",
+          "audit_id": "aud-top-0268"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0010",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "קביעת חנוכה לשנה אחרת ולשכת הגזית",
+      "glossary_definition_he": "תוקף 'לא תסור' המותנה בישיבת הסנהדרין בלשכת הגזית (בניגוד לפורים בשושן), שנמנעה בשנת הנס מחמת טומאת מתים בחיל.",
+      "related_topic_ids": [
+        "top-0011",
+        "top-0080",
+        "top-0003",
+        "top-0023"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5672-04",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "תוקף 'לא תסור' המותנה בישיבת הסנהדרין בלשכת הגזית (בניגוד לפורים בשושן), שנמנעה בשנת הנס מחמת טומאת מתים בחיל.",
+          "audit_id": "aud-top-0013"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0149",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "קבלת עול מלכות שמים בבחינת נעשה",
+      "glossary_definition_he": "ניצחון החשמונאים על כפירת היוונים בחוקים הוליד עבודה שבה אף מצוות שכליות ועריבות ההלל נעשות אך ורק מחמת הציווי.",
+      "related_topic_ids": [
+        "top-0120",
+        "top-0151",
+        "top-0150",
+        "top-0059"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5681-08",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "ניצחון החשמונאים על כפירת היוונים בחוקים הוליד עבודה שבה אף מצוות שכליות ועריבות ההלל נעשות אך ורק מחמת הציווי.",
+          "audit_id": "aud-top-0190"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0172",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "קדושת הברית ועמידת יוסף בניסיון למעלה מהטבע",
+      "glossary_definition_he": "מיאון יוסף מצד עצם הנפש למעלה מטעם ושכל, המתקת האהבה באהבת התורה, ויציאת זרע אברהם מגדרי הטבע.",
+      "related_topic_ids": [
+        "top-0170",
+        "top-0171",
+        "top-0173",
+        "top-0090"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5671-01",
+          "seg_indices": [
+            5,
+            8,
+            9,
+            10,
+            11
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "מיאון יוסף מצד עצם הנפש למעלה מטעם ושכל, המתקת האהבה באהבת התורה, ויציאת זרע אברהם מגדרי הטבע.",
+          "audit_id": "aud-top-0213"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0217",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "קדושת הדיבור ושורש השעבוד",
+      "glossary_definition_he": "הדיבור כחותם חיבור הנשמה והגוף המקנה לאדם ממשלה, ופגימתו כגורם המשרה על האדם כוח משתעבד כשיעור רוממותו.",
+      "related_topic_ids": [
+        "top-0218",
+        "top-0176",
+        "top-0182",
+        "top-0185"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5681-01",
+          "seg_indices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            10,
+            14
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הדיבור כחותם חיבור הנשמה והגוף המקנה לאדם ממשלה, ופגימתו כגורם המשרה על האדם כוח משתעבד כשיעור רוממותו.",
+          "audit_id": "aud-top-0266"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0185",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "קדושת שבת ותיקון מחשבה ודיבור",
+      "glossary_definition_he": "השבת כבחינת יוסף המייחדת מוח ולב ומתקנת את המחשבה והדיבור (ללא מצוות עשה במעשה אלא בעונג וקידוש) כדי להשפיע כוח לתיקון המעשה בששת ימי החול.",
+      "related_topic_ids": [
+        "top-0218",
+        "top-0176",
+        "top-0183",
+        "top-0184"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5674-01",
+          "seg_indices": [
+            11,
+            13,
+            15,
+            18
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "השבת כבחינת יוסף המייחדת מוח ולב ומתקנת את המחשבה והדיבור (ללא מצוות עשה במעשה אלא בעונג וקידוש) כדי להשפיע כוח לתיקון המעשה בששת ימי החול.",
+          "audit_id": "aud-top-0233"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0026",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "קדימת נר חנוכה בערב שבת והבדלה במוצאי שבת",
+      "glossary_definition_he": "טעם פנימי לדיני הקדימה בערב שבת ובמוצאי שבת ולדין כבתה אין זקוק לה בשבת.",
+      "related_topic_ids": [
+        "top-0025",
+        "top-0027",
+        "top-0175",
+        "top-0023"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5673-03",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "טעם פנימי לדיני הקדימה בערב שבת ובמוצאי שבת ולדין כבתה אין זקוק לה בשבת.",
+          "audit_id": "aud-top-0037"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0040",
+      "facet_id": "metaphysics_and_briah",
+      "term_he": "קודש כמקור הקדושה וצירוף שמונת ימי חנוכה",
+      "glossary_definition_he": "ההבחנה בין 'קודש' (המקור הנצחי שאינו משתנה) ל'קדושים', והתקבצות כל שמונת ימי האור יחדיו במרום.",
+      "related_topic_ids": [
+        "top-0039",
+        "top-0041",
+        "top-0080",
+        "top-0003"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5673-08",
+          "seg_indices": [
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "ההבחנה בין 'קודש' (המקור הנצחי שאינו משתנה) ל'קדושים', והתקבצות כל שמונת ימי האור יחדיו במרום.",
+          "audit_id": "aud-top-0058"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0211",
+      "facet_id": "yosf_and_shvatim",
+      "term_he": "קורות יוסף ואחיו, שחיטת השעיר וכוונת יוסף",
+      "glossary_definition_he": "בירור עונש שחיטת השעיר, 'אנוס על פי הדיבור' בגערת יעקב, שמירת שלושת המלאכים, תערובת הרצון הקדוש במכירה, וכוונת יוסף לשם שמים בסלסול שערו.",
+      "related_topic_ids": [
+        "top-0212",
+        "top-0069",
+        "top-0209",
+        "top-0210"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5679-01",
+          "seg_indices": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            21,
+            22,
+            23,
+            24
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "בירור עונש שחיטת השעיר, 'אנוס על פי הדיבור' בגערת יעקב, שמירת שלושת המלאכים, תערובת הרצון הקדוש במכירה, וכוונת יוסף לשם שמים בסלסול שערו.",
+          "audit_id": "aud-top-0260"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0113",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "קטרוג הערלה, אהרן הכהן ומלכות בית חשמונאי",
+      "glossary_definition_he": "תיקון פירוד הערלה על ידי הכהנים אנשי השלום וביאור טעם נטילת המלוכה בשעתה מול דברי הרמב\"ן.",
+      "related_topic_ids": [
+        "top-0112",
+        "top-0009",
+        "top-0151",
+        "top-0006"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5679-05",
+          "seg_indices": [
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "תיקון פירוד הערלה על ידי הכהנים אנשי השלום וביאור טעם נטילת המלוכה בשעתה מול דברי הרמב\"ן.",
+          "audit_id": "aud-top-0152"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0111",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "קידוש מידת העזות ('וממכותיך ארפאך')",
+      "glossary_definition_he": "הפיכת חוצפת יוון לעזות דקדושה של החשמונאים ושל כל עובד ה' המעז לעלות למעלה ממדרגתו.",
+      "related_topic_ids": [
+        "top-0110",
+        "top-0030",
+        "top-0038",
+        "top-0091"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5679-04",
+          "seg_indices": [
+            3,
+            4,
+            7
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הפיכת חוצפת יוון לעזות דקדושה של החשמונאים ושל כל עובד ה' המעז לעלות למעלה ממדרגתו.",
+          "audit_id": "aud-top-0150"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0192",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "קיום המצווה כתכלית עצמית בבחינת ישיבה",
+      "glossary_definition_he": "ישיבת אברהם במילה וישיבת ישראל בקריאת שמע כהוראה שקיום רצון ה' הוא התכלית והמנוחה עצמה ולא אמצעי להשגת מדרגות.",
+      "related_topic_ids": [
+        "top-0190",
+        "top-0191",
+        "top-0193",
+        "top-0018"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5675-03",
+          "seg_indices": [
+            8,
+            9
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "ישיבת אברהם במילה וישיבת ישראל בקריאת שמע כהוראה שקיום רצון ה' הוא התכלית והמנוחה עצמה ולא אמצעי להשגת מדרגות.",
+          "audit_id": "aud-top-0241"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0125",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "קיום מצוות לשמן וחוקי התורה",
+      "glossary_definition_he": "ההבחנה בין קיום מצוות מחמת הכרעת השכל (שהוא כעובד את עצמו) לבין קבלת עול החוקים בלא טעם.",
+      "related_topic_ids": [
+        "top-0124",
+        "top-0126",
+        "top-0094",
+        "top-0115"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5680-03",
+          "seg_indices": [
+            3,
+            6,
+            7,
+            8
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "ההבחנה בין קיום מצוות מחמת הכרעת השכל (שהוא כעובד את עצמו) לבין קבלת עול החוקים בלא טעם.",
+          "audit_id": "aud-top-0164"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0158",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "קיום מצוות נר חנוכה בגלות ובחוץ",
+      "glossary_definition_he": "נצחיות נר חנוכה בגלות וברשות הרבים ובקיעת האור מבעד לכותלי ההיכל אל החצרות.",
+      "related_topic_ids": [
+        "top-0156",
+        "top-0065",
+        "top-0102",
+        "top-0132"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5683-02",
+          "seg_indices": [
+            2,
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "נצחיות נר חנוכה בגלות וברשות הרבים ובקיעת האור מבעד לכותלי ההיכל אל החצרות.",
+          "audit_id": "aud-top-0199"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0047",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "קליפת יוון והכנסת טומאה להיכל",
+      "glossary_definition_he": "מגמת יוון לסלק את הקדושה על ידי טומאה כעניין מיתה ושפיכות דמים, ובירור שיריי זוהמת יוון בדורות הבאים.",
+      "related_topic_ids": [
+        "top-0046",
+        "top-0048",
+        "top-0075",
+        "top-0021"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5674-02",
+          "seg_indices": [
+            2,
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "מגמת יוון לסלק את הקדושה על ידי טומאה כעניין מיתה ושפיכות דמים, ובירור שיריי זוהמת יוון בדורות הבאים.",
+          "audit_id": "aud-top-0073"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0037",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "קליפת עננין חשוכין המטביעה את האור",
+      "glossary_definition_he": "טבע הגאות והעזות לבלוע הארות קדושה כשבע הפרות הרעות, ושבירת כוחה על ידי קידוש העזות בידי החשמונאים.",
+      "related_topic_ids": [
+        "top-0036",
+        "top-0038",
+        "top-0047",
+        "top-0051"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5673-07",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "טבע הגאות והעזות לבלוע הארות קדושה כשבע הפרות הרעות, ושבירת כוחה על ידי קידוש העזות בידי החשמונאים.",
+          "audit_id": "aud-top-0055"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0061",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "קפיצה ממטה למעלה במזל גדי",
+      "glossary_definition_he": "ההבחנה בין קפיצת הנפילה מראש הגג (קין והבל) לבין קפיצת הכיסופים ומסירות הנפש למעלה ממדרגתו בחנוכה.",
+      "related_topic_ids": [
+        "top-0034",
+        "top-0062",
+        "top-0090",
+        "top-0102"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5674-07",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "ההבחנה בין קפיצת הנפילה מראש הגג (קין והבל) לבין קפיצת הכיסופים ומסירות הנפש למעלה ממדרגתו בחנוכה.",
+          "audit_id": "aud-top-0087"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0100",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "קשת התפילה וחרב החכמה במלחמת יוון",
+      "glossary_definition_he": "התעוררות התפילה מתוך עומק לחץ גזירות יוון כחץ מקשת והעלייה ממנה לחרב חכמת התורה שבמנורה.",
+      "related_topic_ids": [
+        "top-0101",
+        "top-0070",
+        "top-0167",
+        "top-0007"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5678-03",
+          "seg_indices": [
+            2,
+            4,
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "התעוררות התפילה מתוך עומק לחץ גזירות יוון כחץ מקשת והעלייה ממנה לחרב חכמת התורה שבמנורה.",
+          "audit_id": "aud-top-0138"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0127",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "רבת את ריבם והיציאה מייאוש",
+      "glossary_definition_he": "הגבהת רוח האדם משיתוק וייאוש למעמד של 'בעל ריב' שאינו סובל עוד את ממשלת היצר הרע.",
+      "related_topic_ids": [
+        "top-0002",
+        "top-0025",
+        "top-0022",
+        "top-0013"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5680-04",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הגבהת רוח האדם משיתוק וייאוש למעמד של 'בעל ריב' שאינו סובל עוד את ממשלת היצר הרע.",
+          "audit_id": "aud-top-0166"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0022",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "רבת את ריבם והתעוררות מלמעלה",
+      "glossary_definition_he": "ביאור נס התעוררות החשמונאים מתוך הייאוש מכוח 'ועוררתי בניך ציון' והמשכתו לדורות למרי נפש.",
+      "related_topic_ids": [
+        "top-0023",
+        "top-0024",
+        "top-0127",
+        "top-0071"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5673-02",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "ביאור נס התעוררות החשמונאים מתוך הייאוש מכוח 'ועוררתי בניך ציון' והמשכתו לדורות למרי נפש.",
+          "audit_id": "aud-top-0031"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0148",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "רדיפת האמת וסילוק הצביעות והחנופה",
+      "glossary_definition_he": "התעצמות האדם לבער מקרבו שקר, צביעות וחנופה ככלי לזכות להארת האמת של ימי החנוכה.",
+      "related_topic_ids": [
+        "top-0146",
+        "top-0147",
+        "top-0107"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5681-07",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "התעצמות האדם לבער מקרבו שקר, צביעות וחנופה ככלי לזכות להארת האמת של ימי החנוכה.",
+          "audit_id": "aud-top-0189"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0035",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "רוגז דקדושה בעבודת ה'",
+      "glossary_definition_he": "הפיכת כעס הכבד מרוגז של קליפה כלפי הזולת להתרגזות קדושה של יצר הטוב על יצר הרע.",
+      "related_topic_ids": [
+        "top-0033",
+        "top-0034",
+        "top-0024",
+        "top-0038"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5673-06",
+          "seg_indices": [
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הפיכת כעס הכבד מרוגז של קליפה כלפי הזולת להתרגזות קדושה של יצר הטוב על יצר הרע.",
+          "audit_id": "aud-top-0050"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0057",
+      "facet_id": "yosf_and_shvatim",
+      "term_he": "שבט דן ותפילה מעומק תחת לעומק רום",
+      "glossary_definition_he": "ביאור 'דנני וחייבני דנני וזכני' ברחל ובימי החשמונאים – שעומק השבירה ואפיסת המשענת מעלים את התפילה למזל העליון.",
+      "related_topic_ids": [
+        "top-0055",
+        "top-0056",
+        "top-0100"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5674-05",
+          "seg_indices": [
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "ביאור 'דנני וחייבני דנני וזכני' ברחל ובימי החשמונאים – שעומק השבירה ואפיסת המשענת מעלים את התפילה למזל העליון.",
+          "audit_id": "aud-top-0083"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0024",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "שבירת הייאוש בעבודת ה'",
+      "glossary_definition_he": "אמונת האדם בבחירתו החופשית גם לאחר כישלונות חוזרים והפיכת המיצר הפנימי למנוף של תשובה.",
+      "related_topic_ids": [
+        "top-0022",
+        "top-0023",
+        "top-0035",
+        "top-0038"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5673-02",
+          "seg_indices": [
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "אמונת האדם בבחירתו החופשית גם לאחר כישלונות חוזרים והפיכת המיצר הפנימי למנוף של תשובה.",
+          "audit_id": "aud-top-0033"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0213",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "שבת קודש כהתכללות הבריאה",
+      "glossary_definition_he": "שבת כנשמת הבריאה המאחדת ימין ושמאל ('ויכלו' מלשון התכללות) והשלמתה בשבת חנוכה להעלות את הנשמות שהתעוררו מאור חנוכה.",
+      "related_topic_ids": [
+        "top-0069",
+        "top-0209",
+        "top-0210",
+        "top-0211"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5679-01",
+          "seg_indices": [
+            11
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "שבת כנשמת הבריאה המאחדת ימין ושמאל ('ויכלו' מלשון התכללות) והשלמתה בשבת חנוכה להעלות את הנשמות שהתעוררו מאור חנוכה.",
+          "audit_id": "aud-top-0262"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0093",
+      "facet_id": "metaphysics_and_briah",
+      "term_he": "שורש הנשיאים בכתר ואיחודם במעשה השווה",
+      "glossary_definition_he": "המעשה השווה של שנים-עשר הנשיאים ('זאת חנוכת המזבח') כממוצע המאפשר לעם לקבל מהשגותיהם הפרטיות שבכתר.",
+      "related_topic_ids": [
+        "top-0042",
+        "top-0092",
+        "top-0062",
+        "top-0178"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5677-08",
+          "seg_indices": [
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "המעשה השווה של שנים-עשר הנשיאים ('זאת חנוכת המזבח') כממוצע המאפשר לעם לקבל מהשגותיהם הפרטיות שבכתר.",
+          "audit_id": "aud-top-0127"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0062",
+      "facet_id": "metaphysics_and_briah",
+      "term_he": "שורש מידות קין והבל במידה ובמשקל",
+      "glossary_definition_he": "איזון מידת ה'יש' והגבהות דקדושה (קין) עם מידת הענווה וההבלה (הבל) כדי שלא ליפול לגאווה או לייאוש.",
+      "related_topic_ids": [
+        "top-0034",
+        "top-0061",
+        "top-0093",
+        "top-0163"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5674-07",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "איזון מידת ה'יש' והגבהות דקדושה (קין) עם מידת הענווה וההבלה (הבל) כדי שלא ליפול לגאווה או לייאוש.",
+          "audit_id": "aud-top-0088"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0212",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "שחיטת בני נח, פסק בית דין וערי מקלט",
+      "glossary_definition_he": "הכרעת השמים בשחיטת האבות, השפעת חיים חדשים בהצלת ראובן כדוגמת קליטת ערי מקלט של הלויים, וטעמי פדיון הבן ומחצית השקל.",
+      "related_topic_ids": [
+        "top-0211",
+        "top-0069",
+        "top-0209",
+        "top-0210"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5679-01",
+          "seg_indices": [
+            15,
+            19,
+            20,
+            21,
+            22
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הכרעת השמים בשחיטת האבות, השפעת חיים חדשים בהצלת ראובן כדוגמת קליטת ערי מקלט של הלויים, וטעמי פדיון הבן ומחצית השקל.",
+          "audit_id": "aud-top-0261"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0206",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "שכיר יום, תשלומין ודין גרמא",
+      "glossary_definition_he": "יישום גדרי 'מילי דנזיקין', דין פועל כעבד, גדר תשלומין ודין גרמא בנזיקין וברוצח לביאור קורות יעקב, יוסף והשבטים.",
+      "related_topic_ids": [
+        "top-0203",
+        "top-0204",
+        "top-0205",
+        "top-0207"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5678-01",
+          "seg_indices": [
+            8,
+            11,
+            18,
+            27
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "יישום גדרי 'מילי דנזיקין', דין פועל כעבד, גדר תשלומין ודין גרמא בנזיקין וברוצח לביאור קורות יעקב, יוסף והשבטים.",
+          "audit_id": "aud-top-0255"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0145",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "שלום ביתו ומחילת עוונות בשבת",
+      "glossary_definition_he": "השקטת הקטטה הפנימית שבעצמות האדם בין כוחות החטא לכוחות המצווה מכוח אימת השבת ומחילתה.",
+      "related_topic_ids": [
+        "top-0025",
+        "top-0144",
+        "top-0107",
+        "top-0023"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5681-06",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "השקטת הקטטה הפנימית שבעצמות האדם בין כוחות החטא לכוחות המצווה מכוח אימת השבת ומחילתה.",
+          "audit_id": "aud-top-0186"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0107",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "שלום הבית בנר שבת וסילוק הפחיתות",
+      "glossary_definition_he": "נר שבת משכין שלום בין הגוף לנפש ומסלק את פחיתות האדם והעולם ('אם תשיב משבת רגליך').",
+      "related_topic_ids": [
+        "top-0002",
+        "top-0066",
+        "top-0145",
+        "top-0009"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5679-02",
+          "seg_indices": [
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "נר שבת משכין שלום בין הגוף לנפש ומסלק את פחיתות האדם והעולם ('אם תשיב משבת רגליך').",
+          "audit_id": "aud-top-0146"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0162",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "שמאל דוחה וימין מקרבת בעולם הקטן",
+      "glossary_definition_he": "התפשטות האור החוצה (ימין האדם) והעלאת הקניינים לשורשם (שמאל האדם) לתיקון הכוחות החיצוניים שבנפש.",
+      "related_topic_ids": [
+        "top-0036",
+        "top-0003",
+        "top-0060",
+        "top-0085"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5683-05",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "התפשטות האור החוצה (ימין האדם) והעלאת הקניינים לשורשם (שמאל האדם) לתיקון הכוחות החיצוניים שבנפש.",
+          "audit_id": "aud-top-0203"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0208",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "שמירת טהרת הכוונה בעבירה לשמה",
+      "glossary_definition_he": "הבחנת ה'אבני נזר' בין תמר לזמרי וציור גבולות המלכות, הסנהדרין והמשיח בדעתה של תמר לשמירת הכוונה לשם שמים.",
+      "related_topic_ids": [
+        "top-0203",
+        "top-0204",
+        "top-0205",
+        "top-0206"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5678-01",
+          "seg_indices": [
+            28,
+            29,
+            30
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הבחנת ה'אבני נזר' בין תמר לזמרי וציור גבולות המלכות, הסנהדרין והמשיח בדעתה של תמר לשמירת הכוונה לשם שמים.",
+          "audit_id": "aud-top-0257"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0006",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "שמנים שבהיכל וחותם כהן גדול",
+      "glossary_definition_he": "השמן כחכמה אלוקית השוכנת בהיכל היראה, וחותם הכהן הגדול כנקודת היראה הפנימית שלא נטמאה בעזות יוון.",
+      "related_topic_ids": [
+        "top-0007",
+        "top-0146",
+        "top-0081",
+        "top-0113"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5672-02",
+          "seg_indices": [
+            2
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "השמן כחכמה אלוקית השוכנת בהיכל היראה, וחותם הכהן הגדול כנקודת היראה הפנימית שלא נטמאה בעזות יוון.",
+          "audit_id": "aud-top-0009"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0133",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "שני מיני יצר הרע (שור וחמור)",
+      "glossary_definition_he": "הבחנת ה'אבני נזר' בין יצר המתלבש כתלמיד חכם ומעוות את השכל ליצר התוקף כגוי בתאוות החומר.",
+      "related_topic_ids": [
+        "top-0036",
+        "top-0134",
+        "top-0128",
+        "top-0189"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5681-01",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הבחנת ה'אבני נזר' בין יצר המתלבש כתלמיד חכם ומעוות את השכל ליצר התוקף כגוי בתאוות החומר.",
+          "audit_id": "aud-top-0173"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0209",
+      "facet_id": "metaphysics_and_briah",
+      "term_he": "שני צירופי שם ישראל: שיר אל ולי ראש",
+      "glossary_definition_he": "הבחנה בין קריאת המלאך ('שיר אל' – התכללות ימין ושמאל) לקריאת ה' בבית אל ('לי ראש' – הארה מרישא דכל דרגין למעלה מן הקווים לאחר מירוק דינה ויוון).",
+      "related_topic_ids": [
+        "top-0069",
+        "top-0210",
+        "top-0211",
+        "top-0212"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5679-01",
+          "seg_indices": [
+            3,
+            4,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הבחנה בין קריאת המלאך ('שיר אל' – התכללות ימין ושמאל) לקריאת ה' בבית אל ('לי ראש' – הארה מרישא דכל דרגין למעלה מן הקווים לאחר מירוק דינה ויוון).",
+          "audit_id": "aud-top-0258"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0198",
+      "facet_id": "yosf_and_shvatim",
+      "term_he": "שתיקה במקום הראוי לדבר כפגם בשורש המלוכה",
+      "glossary_definition_he": "שתיקת יוסף מלהוכיח את אחיו ושתיקת יהודה במכירת יוסף נחשבו כפגם פירוד בדיבור ('שורש פורה ראש ולענה') שהביא לחלוקת המלוכה בין רחבעם לירבעם.",
+      "related_topic_ids": [
+        "top-0144",
+        "top-0199",
+        "top-0200",
+        "top-0201"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5677-01",
+          "seg_indices": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "שתיקת יוסף מלהוכיח את אחיו ושתיקת יהודה במכירת יוסף נחשבו כפגם פירוד בדיבור ('שורש פורה ראש ולענה') שהביא לחלוקת המלוכה בין רחבעם לירבעם.",
+          "audit_id": "aud-top-0247"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0013",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "תיקון הגאווה ושמירה מייאוש",
+      "glossary_definition_he": "עדיפות ההתבוננות בגדלות ה' (שיטת הרמב\"ם ובית הלל – 'שמן זית זך') על פני חיטוט בשפלות העצמית העלול להביא לייאוש.",
+      "related_topic_ids": [
+        "top-0012",
+        "top-0014",
+        "top-0024",
+        "top-0083"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5672-05",
+          "seg_indices": [
+            3,
+            4
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "עדיפות ההתבוננות בגדלות ה' (שיטת הרמב\"ם ובית הלל – 'שמן זית זך') על פני חיטוט בשפלות העצמית העלול להביא לייאוש.",
+          "audit_id": "aud-top-0022"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0218",
+      "facet_id": "shabbos_and_zmanim",
+      "term_he": "תיקון הדיבור בשבת וגאולה משעבוד",
+      "glossary_definition_he": "חיבור העולמות בשבת ממשיך את קדושת הדיבור ('ודבר דבר') ומתקן את שורש הגלות.",
+      "related_topic_ids": [
+        "top-0217",
+        "top-0185",
+        "top-0176",
+        "top-0013"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5681-01",
+          "seg_indices": [
+            14
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "חיבור העולמות בשבת ממשיך את קדושת הדיבור ('ודבר דבר') ומתקן את שורש הגלות.",
+          "audit_id": "aud-top-0267"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0083",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "תיקון ההתרשלות והקדורניות בעבודת ה'",
+      "glossary_definition_he": "ביאור תוכחת מלאכי 'הלכנו קדורנית' כתלונה על חסרון הרגשת הארה בעבודה, ותיקונה בהתחזקות בתורה ובתפילה בלא תנאי.",
+      "related_topic_ids": [
+        "top-0082",
+        "top-0024",
+        "top-0035",
+        "top-0038"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5677-03",
+          "seg_indices": [
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "ביאור תוכחת מלאכי 'הלכנו קדורנית' כתלונה על חסרון הרגשת הארה בעבודה, ותיקונה בהתחזקות בתורה ובתפילה בלא תנאי.",
+          "audit_id": "aud-top-0117"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0119",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "תיקון העין והלשון של יפת מול חטא חם",
+      "glossary_definition_he": "הפקעת אחיזת יוון בשני האיברים הרוחניים (עין ופה) והעברתם למצוות נר חנוכה והלל.",
+      "related_topic_ids": [
+        "top-0118",
+        "top-0117",
+        "top-0056",
+        "top-0078"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5679-08",
+          "seg_indices": [
+            2,
+            5,
+            6
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "הפקעת אחיזת יוון בשני האיברים הרוחניים (עין ופה) והעברתם למצוות נר חנוכה והלל.",
+          "audit_id": "aud-top-0158"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0098",
+      "facet_id": "halacha_and_lomdus",
+      "term_he": "תיקון הראייה וההגדה ויציאה לחירות בשן ועין",
+      "glossary_definition_he": "מצוות נר חנוכה והלל מתקנות את העין והפה שניטלו מיפת וממרקות עוונות כעבד היוצא בשן ועין.",
+      "related_topic_ids": [
+        "top-0097",
+        "top-0099",
+        "top-0119",
+        "top-0154"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5678-02",
+          "seg_indices": [
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "מצוות נר חנוכה והלל מתקנות את העין והפה שניטלו מיפת וממרקות עוונות כעבד היוצא בשן ועין.",
+          "audit_id": "aud-top-0132"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0154",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "תיקון הרוגז בטובת עין בחודש טבת",
+      "glossary_definition_he": "רוגז קדוש על היצר הרע הנשמר מכעס פסול באמצעות שליטת עין ימין (טובת עין) בחודש טבת.",
+      "related_topic_ids": [
+        "top-0034",
+        "top-0056",
+        "top-0153",
+        "top-0015"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5681-10",
+          "seg_indices": [
+            5
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "רוגז קדוש על היצר הרע הנשמר מכעס פסול באמצעות שליטת עין ימין (טובת עין) בחודש טבת.",
+          "audit_id": "aud-top-0195"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0108",
+      "facet_id": "metaphysics_and_briah",
+      "term_he": "תיקון עולם העשייה ומצוות בטלות לעתיד לבוא",
+      "glossary_definition_he": "מעשה המצוות מזכך את החיצוניות אל הפנימיות, וככל שמתקרבים לפנימיות פוחת הצורך בלבוש המעשי ומתמעט כוח האומות.",
+      "related_topic_ids": [
+        "top-0012",
+        "top-0109",
+        "top-0013",
+        "top-0053"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5679-03",
+          "seg_indices": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "מעשה המצוות מזכך את החיצוניות אל הפנימיות, וככל שמתקרבים לפנימיות פוחת הצורך בלבוש המעשי ומתמעט כוח האומות.",
+          "audit_id": "aud-top-0147"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0152",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "תיקון רמ\"ח איברים ושתי עיניים בנר חנוכה",
+      "glossary_definition_he": "אות הריצוי בנר (גימטריא ר\"נ) כתיקון כולל לפגם הברית וללחץ היוונים בכל חלקי האדם ובעיניים.",
+      "related_topic_ids": [
+        "top-0042",
+        "top-0029",
+        "top-0129",
+        "top-0221"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5681-09",
+          "seg_indices": [
+            2,
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "אות הריצוי בנר (גימטריא ר\"נ) כתיקון כולל לפגם הברית וללחץ היוונים בכל חלקי האדם ובעיניים.",
+          "audit_id": "aud-top-0193"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0177",
+      "facet_id": "ner_chanukah_and_yavan",
+      "term_he": "תמימות הנפש של יוסף לעומת חקירת היוונים",
+      "glossary_definition_he": "המיאון ברע מצד עצם טבע הנשמה שהוריש יוסף לישראל, לעומת הפילוסופיה היוונית שנשענה על חקירה שכלית ונשארה מזוהמת.",
+      "related_topic_ids": [
+        "top-0176",
+        "top-0174",
+        "top-0175",
+        "top-0005"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5672-01",
+          "seg_indices": [
+            8,
+            15
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "המיאון ברע מצד עצם טבע הנשמה שהוריש יוסף לישראל, לעומת הפילוסופיה היוונית שנשענה על חקירה שכלית ונשארה מזוהמת.",
+          "audit_id": "aud-top-0225"
+        }
+      ]
+    },
+    {
+      "topic_id": "top-0018",
+      "facet_id": "avodas_hashem_and_nefesh",
+      "term_he": "תעלומות חכמה ובחינת אין",
+      "glossary_definition_he": "פנימיות שבפנימיות של החכמה ('והחכמה מאין תמצא') הנקנית רק בענוות משה, בית הלל ואהרן הכהן וחסומה בפני עזות יוון.",
+      "related_topic_ids": [
+        "top-0019",
+        "top-0002",
+        "top-0007",
+        "top-0014"
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5672-07",
+          "seg_indices": [
+            3
+          ],
+          "centrality": "primary_axis",
+          "angle_summary_he": "פנימיות שבפנימיות של החכמה ('והחכמה מאין תמצא') הנקנית רק בענוות משה, בית הלל ואהרן הכהן וחסומה בפני עזות יוון.",
+          "audit_id": "aud-top-0027"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_stage": "pilot_sections",
+  "generated_at": "2026-11-29T01:21:43.589071+00:00",
+  "work": {
+    "title_he": "שם משמואל",
+    "author_he": "רבי שמואל בורנשטיין מסוכטשוב (בעל ה'שם משמואל')",
+    "dynasty_he": "פשיסחא – קוצק – סוכטשוב",
+    "years_active_he": "תר\"ע–תרפ\"ו",
+    "description_he": "מהדורת עיון מנוקדת, מבוארת ומקושרת."
+  },
+  "provenance": {
+    "primary_source": "ספר שם משמואל, דפוס ראשון פיוטרקוב תרפ\"ז–תרצ\"ד (מתוך מאגר ספריא הפתוח)",
+    "sefaria_index_title": "Shem MiShmuel",
+    "nikud_pipeline": "דיקטה נקדן רבני + שער בקרת אותיות קשיח (0 שינויי כתיב)",
+    "license_note": "Public Domain (נחלת הכלל)",
+    "ai_disclosure_he": "מהדורת עיון דיגיטלית: הכותרות, המבואות, מפות הקושיות, הביאורים, המפתחות וההשוואות נערכו בסיוע סוכני בינה מלאכותית ונבדקו מול מאגר ספריא מקומי באמצעות סוכן אימות עצמאי חסר-הקשר (Blind Mashgiach) לרבות בדיקת מסיחים שליליים. מקורות שטרם אומתו במלואם מסומנים בעיגול (○)."
+  },
+  "verification_summary": {
+    "total_sections": 2,
+    "total_maamarim": 96,
+    "total_segments": 635,
+    "local_db_indexed_segments": 6022,
+    "citations_verified_deterministic": 173,
+    "citations_verified_blind_agent": 79,
+    "citations_unconfirmed_marked": 1,
+    "parallels_verified_blind_agent": 49,
+    "parallels_rejected_by_verifier": 146,
+    "themes_verified_blind_agent": 15
+  },
+  "entrypoints": {
+    "toc": "data/toc.json",
+    "topic_index": "data/indexes/topics.json",
+    "source_index": "data/indexes/sources.json",
+    "themes": "data/themes.json",
+    "maamar_shard_pattern": "data/maamarim/{section_id}/{maamar_id}.json",
+    "audits": "data/audits/audits.json"
+  }
+}
