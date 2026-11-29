@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shem-mishmuel.app/schema/verification-audit.schema.json",
+  "title": "Context-Free Verification Audit Log",
+  "description": "Immutable receipt proving that a citation, Chassidic footnote, topic assignment, or thematic cluster passed deterministic pre-gates and/or an isolated context-free Verifier Agent with zero generator reasoning leakage.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "audits"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "audits": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/AuditRecord" }
+    }
+  },
+  "$defs": {
+    "AuditRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "audit_id",
+        "connection_class",
+        "target_object_id",
+        "context_isolation_guarantee",
+        "blind_inputs",
+        "deterministic_checks",
+        "verdict"
+      ],
+      "properties": {
+        "audit_id": { "type": "string", "pattern": "^aud-[a-z0-9-]+$" },
+        "connection_class": {
+          "type": "string",
+          "enum": ["citation", "parallel_footnote", "topic_locus", "theme_cluster"]
+        },
+        "target_object_id": { "type": "string" },
+        "context_isolation_guarantee": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "fresh_stateless_session",
+            "generator_cot_excluded",
+            "generator_rationale_excluded_in_stage1",
+            "target_text_fetched_from_local_db"
+          ],
+          "properties": {
+            "fresh_stateless_session": { "type": "boolean", "const": true },
+            "generator_cot_excluded": { "type": "boolean", "const": true },
+            "generator_rationale_excluded_in_stage1": { "type": "boolean", "const": true },
+            "target_text_fetched_from_local_db": { "type": "boolean", "const": true }
+          }
+        },
+        "blind_inputs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["shem_mishmuel_ref", "candidate_sefaria_ref"],
+          "properties": {
+            "shem_mishmuel_ref": { "type": "string" },
+            "candidate_sefaria_ref": { "type": "string" },
+            "input_payload_sha256": { "type": "string" }
+          }
+        },
+        "deterministic_checks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ref_exists_in_local_sefaria_db", "anchor_substring_exact", "ngram_jaccard_overlap"],
+          "properties": {
+            "ref_exists_in_local_sefaria_db": { "type": "boolean" },
+            "anchor_substring_exact": { "type": "boolean" },
+            "ngram_jaccard_overlap": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "blind_agent_evaluation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["verifier_model_tier", "independent_source_claim_he", "independent_target_claim_he", "notes"],
+          "properties": {
+            "verifier_model_tier": { "type": "string" },
+            "independent_source_claim_he": { "type": "string" },
+            "independent_target_claim_he": { "type": "string" },
+            "scores": {
+              "type": "object",
+              "additionalProperties": { "type": "number" }
+            },
+            "notes": { "type": "string" }
+          }
+        },
+        "verdict": {
+          "type": "string",
+          "enum": ["accepted", "accepted_with_girsa_note", "marked_unconfirmed", "rejected"]
+        }
+      }
+    }
+  }
+}

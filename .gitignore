@@ -1,0 +1,20 @@
+# Python & Typechecker caches
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+
+# Large rebuildable local Sefaria SQLite index, raw API caches & transient run workspaces
+local_db/sefaria.sqlite
+local_db/sefaria.sqlite-wal
+local_db/sefaria.sqlite-shm
+local_db/sefaria_raw/
+local_db/packets/
+local_db/blind_packets/
+local_db/runs/

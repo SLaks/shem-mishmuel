@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shem-mishmuel.app/schema/manifest.schema.json",
+  "title": "Shem MiShmuel Corpus Manifest (Hebrew Edition)",
+  "description": "Top-level metadata, provenance, verification accounting, and shard map for the Hebrew Shem MiShmuel interactive web application.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "dataset_stage",
+    "generated_at",
+    "work",
+    "provenance",
+    "verification_summary",
+    "entrypoints"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "dataset_stage": {
+      "type": "string",
+      "enum": ["blueprint_sample", "pilot_sections", "volume_complete", "full_corpus"]
+    },
+    "generated_at": { "type": "string" },
+    "work": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title_he", "author_he", "dynasty_he", "years_active_he"],
+      "properties": {
+        "title_he": { "type": "string", "const": "שם משמואל" },
+        "author_he": { "type": "string" },
+        "dynasty_he": { "type": "string" },
+        "years_active_he": { "type": "string" },
+        "description_he": { "type": "string" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary_source", "sefaria_index_title", "nikud_pipeline", "license_note", "ai_disclosure_he"],
+      "properties": {
+        "primary_source": { "type": "string" },
+        "sefaria_index_title": { "type": "string" },
+        "nikud_pipeline": { "type": "string" },
+        "license_note": { "type": "string" },
+        "ai_disclosure_he": { "type": "string" }
+      }
+    },
+    "verification_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_sections",
+        "total_maamarim",
+        "total_segments",
+        "local_db_indexed_segments",
+        "citations_verified_deterministic",
+        "citations_verified_blind_agent",
+        "citations_unconfirmed_marked",
+        "parallels_verified_blind_agent",
+        "parallels_rejected_by_verifier",
+        "themes_verified_blind_agent"
+      ],
+      "properties": {
+        "total_sections": { "type": "integer", "minimum": 0 },
+        "total_maamarim": { "type": "integer", "minimum": 0 },
+        "total_segments": { "type": "integer", "minimum": 0 },
+        "local_db_indexed_segments": { "type": "integer", "minimum": 0 },
+        "citations_verified_deterministic": { "type": "integer", "minimum": 0 },
+        "citations_verified_blind_agent": { "type": "integer", "minimum": 0 },
+        "citations_unconfirmed_marked": { "type": "integer", "minimum": 0 },
+        "parallels_verified_blind_agent": { "type": "integer", "minimum": 0 },
+        "parallels_rejected_by_verifier": { "type": "integer", "minimum": 0 },
+        "themes_verified_blind_agent": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "entrypoints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["toc", "topic_index", "source_index", "themes", "maamar_shard_pattern", "audits"],
+      "properties": {
+        "toc": { "type": "string" },
+        "topic_index": { "type": "string" },
+        "source_index": { "type": "string" },
+        "themes": { "type": "string" },
+        "maamar_shard_pattern": { "type": "string" },
+        "audits": { "type": "string" }
+      }
+    }
+  }
+}

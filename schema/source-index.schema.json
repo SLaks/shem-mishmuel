@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shem-mishmuel.app/schema/source-index.schema.json",
+  "title": "Shem MiShmuel Canonical Reverse Source Index (Hebrew)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "corpora"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "corpora": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["corpus_id", "title_he", "order", "books"],
+        "properties": {
+          "corpus_id": {
+            "type": "string",
+            "enum": [
+              "tanach",
+              "bavli",
+              "yerushalmi",
+              "mishnah_tosefta",
+              "midrash_aggadah",
+              "midrash_halacha",
+              "zohar_kabbalah",
+              "rishonim",
+              "maharal",
+              "chassidus_acharonim"
+            ]
+          },
+          "title_he": { "type": "string" },
+          "order": { "type": "integer", "minimum": 1 },
+          "books": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["book_slug", "title_he", "canonical_order", "loci"],
+              "properties": {
+                "book_slug": { "type": "string" },
+                "title_he": { "type": "string" },
+                "canonical_order": { "type": "integer", "minimum": 1 },
+                "loci": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "sefaria_ref",
+                      "sefaria_url",
+                      "display_ref_he",
+                      "sort_key",
+                      "canonical_snippet_he",
+                      "appearances"
+                    ],
+                    "properties": {
+                      "sefaria_ref": { "type": "string" },
+                      "sefaria_url": { "type": "string", "pattern": "^https://www\\.sefaria\\.org/" },
+                      "display_ref_he": { "type": "string" },
+                      "sort_key": { "type": "string" },
+                      "canonical_snippet_he": { "type": "string" },
+                      "appearances": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "maamar_id",
+                            "seg_index",
+                            "reference_kind",
+                            "ref_id",
+                            "role_in_maamar",
+                            "role_label_he",
+                            "year_he",
+                            "section_title_he",
+                            "maamar_header_he"
+                          ],
+                          "properties": {
+                            "maamar_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+                            "seg_index": { "type": "integer", "minimum": 1 },
+                            "reference_kind": { "type": "string", "enum": ["citation", "parallel_footnote"] },
+                            "ref_id": { "type": "string" },
+                            "role_in_maamar": { "type": "string" },
+                            "role_label_he": { "type": "string" },
+                            "year_he": { "type": "string" },
+                            "section_title_he": { "type": "string" },
+                            "maamar_header_he": { "type": "string" }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

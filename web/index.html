@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="light" data-ui-lang="he">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>שם משמואל — מהדורת עיון אינטראקטיבית | וישב וחנוכה</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@400;500;700&family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Top App Header -->
+  <header class="top-bar no-print">
+    <div class="top-bar-inner">
+      <div class="brand-group" id="brand-home" role="button" tabindex="0" data-i18n-title="brandHomeTitle" title="חזרה לתחילת הספר">
+        <div class="brand-emblem" data-i18n="brandEmblem">ש״מ</div>
+        <div class="brand-titles">
+          <h1 class="brand-main" data-i18n="brandMain">שם משמואל</h1>
+          <span class="brand-sub" data-i18n="brandSub">רבי שמואל בורנשטיין מסוכטשוב · מהדורת עיון מנוקדת ומקושרת</span>
+        </div>
+      </div>
+
+      <nav class="main-tabs" data-i18n-aria="mainNavAria" aria-label="ניווט ראשי">
+        <button class="main-tab active" data-view="reader">
+          <span class="tab-icon">📖</span>
+          <span data-i18n="tabReader">עיון בספר</span>
+        </button>
+        <button class="main-tab" data-view="topics">
+          <span class="tab-icon">🧭</span>
+          <span data-i18n="tabTopics">מפתח נושאים וקושיות</span>
+        </button>
+        <button class="main-tab" data-view="sources">
+          <span class="tab-icon">📜</span>
+          <span data-i18n="tabSources">מפתח מראי מקומות</span>
+        </button>
+        <button class="main-tab" data-view="themes">
+          <span class="tab-icon">✨</span>
+          <span data-i18n="tabThemes">חבורות ונושאים משותפים</span>
+        </button>
+      </nav>
+
+      <div class="toolbar-actions">
+        <button id="btn-audit-modal" class="trust-pill" data-i18n-title="auditBtnTitle" title="צפה בדו״ח האימות העיוור ומקורות המהדורה">
+          <span class="trust-dot"></span>
+          <span id="trust-pill-text">אימות עיוור פעיל</span>
+        </button>
+
+        <div class="lang-segmented" id="lang-switcher" role="group" data-i18n-title="langSwitchTitle" title="שפת תוויות הממשק: עברית / English (L)">
+          <button type="button" class="lang-btn active" data-lang="he">עב</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <button id="btn-toggle-nikud" class="icon-btn active" data-i18n="nikudBtn" data-i18n-title="nikudBtnTitle" title="הצג / הסתר ניקוד במקור">ניקוד</button>
+        <div class="font-controls" data-i18n-aria="fontSizeAria" aria-label="גודל גופן">
+          <button id="btn-font-dec" class="icon-btn" data-i18n="fontDec" data-i18n-title="fontDecTitle" title="הקטן גופן">א−</button>
+          <button id="btn-font-inc" class="icon-btn" data-i18n="fontInc" data-i18n-title="fontIncTitle" title="הגדל גופן">א+</button>
+        </div>
+        <button id="btn-theme-toggle" class="icon-btn" data-i18n-title="themeBtnTitle" title="מצב בהיר / כהה (T)">☾</button>
+        <button id="btn-mobile-toc" class="icon-btn mobile-only" data-i18n-title="mobileTocTitle" title="תוכן העניינים">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Container -->
+  <div class="workspace">
+    <!-- VIEW 1: SEFER READER + MULTI-AXIS TOC -->
+    <div id="view-reader" class="view-panel active">
+      <aside id="toc-sidebar" class="toc-sidebar no-print">
+        <div class="toc-header">
+          <div class="toc-search-wrap">
+            <input
+              type="search"
+              id="toc-search"
+              class="toc-search-input"
+              data-i18n-placeholder="tocSearchPlaceholder"
+              placeholder="חיפוש בכותרת, ד״ה, שנה או נושא... (/)"
+              autocomplete="off"
+            />
+          </div>
+          <div class="toc-axis-tabs" role="tablist" data-i18n-aria="tocAxisAria" aria-label="סידור תוכן העניינים">
+            <button class="axis-tab active" data-axis="parsha" data-i18n="axisParsha">פרשה ומועד</button>
+            <button class="axis-tab" data-axis="year" data-i18n="axisYear">לפי שנים</button>
+            <button class="axis-tab" data-axis="occasions" data-i18n="axisOccasions">זמנים וד׳ פרשיות</button>
+            <button class="axis-tab" data-axis="headers" data-i18n="axisHeaders">כותרות</button>
+          </div>
+        </div>
+        <div id="toc-tree" class="toc-tree"></div>
+      </aside>
+
+      <main class="reader-stage">
+        <!-- Study Mode Bar -->
+        <div class="study-controls-bar no-print">
+          <div class="mode-segmented" role="group" data-i18n-aria="studyModeAria" aria-label="מצב לימוד">
+            <button class="study-mode-btn active" data-mode="elucidated" data-i18n="modeElucidated" data-i18n-title="modeElucidatedTitle" title="מקור מנוקד וביאור משולב צמוד לכל קטע">
+              מהדורה מבוארת
+            </button>
+            <button class="study-mode-btn" data-mode="pure" data-i18n="modePure" data-i18n-title="modePureTitle" title="צורת הדף הנקייה עם פתיחת ראשי תיבות במעבר עכבר">
+              מקור בלבד
+            </button>
+            <button class="study-mode-btn" data-mode="kinyan" data-i18n="modeKinyan" data-i18n-title="modeKinyanTitle" title="מצב בית מדרש ליגיעה עצמית: חשיפה הדרגתית של הקושיות, היסוד והביאור">
+              מצב קנין (יגיעה)
+            </button>
+          </div>
+          <div class="reader-quick-actions">
+            <button id="btn-print-maamar" class="subtle-btn" data-i18n="printBtn" data-i18n-title="printBtnTitle" title="הדפס מאמר זה עם מקורותיו כדף חבורה">🖨 הדפס דף לימוד</button>
+          </div>
+        </div>
+
+        <!-- Classic Sefer Sheet -->
+        <article id="sefer-sheet" class="sefer-sheet">
+          <div class="loading-state" data-i18n="loadingCorpus">טוען את מאגר שם משמואל...</div>
+        </article>
+      </main>
+    </div>
+
+    <!-- VIEW 2: TOPIC & KUSHYA INDEX -->
+    <div id="view-topics" class="view-panel">
+      <div class="index-page-container">
+        <header class="index-hero">
+          <h2 data-i18n="topicsHeroTitle">מפתח נושאים, מושגי החסידות ומפתח הקושיות</h2>
+          <p data-i18n="topicsHeroSub">מיפוי שיטתי של יסודות המחשבה, לקסיקון מושגי סוכטשוב–קוצק–מהר״ל, ואינדקס השאלות והעיונים בפרשת וישב ובחנוכה</p>
+          <div class="index-subtabs">
+            <button class="subtab-btn active" data-subtab="concepts" data-i18n="subtabConcepts">מושגים ונושאים</button>
+            <button class="subtab-btn" data-subtab="questions" data-i18n="subtabQuestions">מפתח הקושיות והעיונים</button>
+            <button class="subtab-btn" data-subtab="bridges" data-i18n="subtabBridges">גשר הלכה–חסידות (בית אבא)</button>
+          </div>
+          <input type="search" id="topic-search" class="wide-search" data-i18n-placeholder="topicSearchPlaceholder" placeholder="סנן מושגים, הגדרות או קושיות..." />
+        </header>
+        <div id="topics-content" class="index-results-area"></div>
+      </div>
+    </div>
+
+    <!-- VIEW 3: CANONICAL REVERSE SOURCE INDEX -->
+    <div id="view-sources" class="view-panel">
+      <div class="index-page-container">
+        <header class="index-hero">
+          <h2 data-i18n="sourcesHeroTitle">מפתח מראי מקומות</h2>
+          <p data-i18n="sourcesHeroSub">ערוך כסדר הקודש: תנ״ך, ש״ס בבלי, מדרשי חז״ל, זוהר וקבלה, מהר״ל וספרי החסידות — עם קישור ישיר לספריא ולכל מאמר המבאר את המקור</p>
+          <div id="source-corpus-pills" class="filter-pills"></div>
+          <input type="search" id="source-search" class="wide-search" data-i18n-placeholder="sourceSearchPlaceholder" placeholder="חפש פסוק, מסכת, דף, מדרש או ספר חסידות..." />
+        </header>
+        <div id="sources-content" class="index-results-area"></div>
+      </div>
+    </div>
+
+    <!-- VIEW 4: INTRA-SEFER THEMATIC CONSTELLATIONS -->
+    <div id="view-themes" class="view-panel">
+      <div class="index-page-container">
+        <header class="index-hero">
+          <h2 data-i18n="themesHeroTitle">חבורות ונושאים משותפים בספר</h2>
+          <p data-i18n="themesHeroSub">קבוצות מאמרים מפרשת וישב ומחנוכה הסובבים על ציר רעיוני אחד, מסודרים כמסלול לימוד מדורג מהנחת היסוד ועד ההתפתחות לאורך השנים</p>
+        </header>
+        <div id="themes-content" class="themes-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-over "Ayen Bifnim" Source & Verification Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop hidden no-print"></div>
+  <aside id="source-drawer" class="source-drawer hidden no-print" data-i18n-aria="drawerAria" aria-label="עיין בפנים ופרטי אימות">
+    <div class="drawer-header">
+      <h3 id="drawer-title">עיין בפנים</h3>
+      <button id="btn-close-drawer" class="icon-btn" data-i18n-aria="closeAria" aria-label="סגור">✕</button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <!-- Provenance & Blind Verification Modal -->
+  <div id="modal-backdrop" class="modal-backdrop hidden no-print">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+      <div class="modal-header">
+        <h3 id="modal-heading" data-i18n="modalHeading">על המהדורה ומנגנון האימות העיוור</h3>
+        <button id="btn-close-modal" class="icon-btn" data-i18n-aria="closeAria" aria-label="סגור">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

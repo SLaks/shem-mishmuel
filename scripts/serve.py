@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""
+Lightweight Zero-Dependency Local Web Server for the Shem MiShmuel Interactive Sefer App.
+Serves `web/` at `/` and `data/` at `/data/` with UTF-8 JSON MIME headers.
+"""
+
+from __future__ import annotations
+
+import http.server
+import socketserver
+import sys
+from pathlib import Path
+from urllib.parse import unquote
+
+ROOT = Path(__file__).resolve().parent.parent
+WEB_DIR = ROOT / "web"
+DATA_DIR = ROOT / "data"
+
+
+class SeferRequestHandler(http.server.SimpleHTTPRequestHandler):
+    def translate_path(self, path: str) -> str:
+        clean = unquote(path.split("?", 1)[0].split("#", 1)[0])
+        if clean.startswith("/data/"):
+            rel = clean[len("/data/") :].lstrip("/")
+            return str((DATA_DIR / rel).resolve())
+        rel = clean.lstrip("/") or "index.html"
+        target = (WEB_DIR / rel).resolve()
+        if not target.exists() and "." not in Path(rel).name:
+            return str((WEB_DIR / "index.html").resolve())
+        return str(target)
+
+    def end_headers(self) -> None:
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
+    def guess_type(self, path: str) -> str:
+        if path.endswith(".json"):
+            return "application/json; charset=utf-8"
+        if path.endswith(".js"):
+            return "application/javascript; charset=utf-8"
+        if path.endswith(".css"):
+            return "text/css; charset=utf-8"
+        if path.endswith(".html"):
+            return "text/html; charset=utf-8"
+        return super().guess_type(path)
+
+
+def main() -> None:
+    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
+    socketserver.TCPServer.allow_reuse_address = True
+    with socketserver.TCPServer(("127.0.0.1", port), SeferRequestHandler) as httpd:
+        print(f"Shem MiShmuel Web UI serving at http://localhost:{port}")
+        sys.stdout.flush()
+        httpd.serve_forever()
+
+
+if __name__ == "__main__":
+    main()

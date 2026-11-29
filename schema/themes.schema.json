@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shem-mishmuel.app/schema/themes.schema.json",
+  "title": "Shem MiShmuel Intra-Sefer Thematic Constellations (Hebrew)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "themes"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "themes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "theme_id",
+          "title_he",
+          "core_question_he",
+          "executive_synthesis_he",
+          "related_topic_ids",
+          "shared_canonical_anchors",
+          "study_pathway",
+          "verification"
+        ],
+        "properties": {
+          "theme_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "title_he": { "type": "string" },
+          "core_question_he": { "type": "string" },
+          "executive_synthesis_he": { "type": "string" },
+          "chronological_evolution_note_he": { "type": "string" },
+          "related_topic_ids": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+          },
+          "shared_canonical_anchors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["sefaria_ref", "display_ref_he"],
+              "properties": {
+                "sefaria_ref": { "type": "string" },
+                "display_ref_he": { "type": "string" }
+              }
+            }
+          },
+          "study_pathway": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "step",
+                "maamar_id",
+                "section_title_he",
+                "year_he",
+                "pathway_role",
+                "pathway_role_label_he",
+                "distinctive_angle_he"
+              ],
+              "properties": {
+                "step": { "type": "integer", "minimum": 1 },
+                "maamar_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+                "section_title_he": { "type": "string" },
+                "year_he": { "type": "string" },
+                "pathway_role": {
+                  "type": "string",
+                  "enum": [
+                    "foundational_yesod",
+                    "deepening_mechanism",
+                    "dialectical_tension",
+                    "moed_application",
+                    "avodah_culmination"
+                  ]
+                },
+                "pathway_role_label_he": { "type": "string" },
+                "distinctive_angle_he": { "type": "string" }
+              }
+            }
+          },
+          "verification": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["status", "coherence_score", "audit_id"],
+            "properties": {
+              "status": { "type": "string", "const": "verified" },
+              "coherence_score": { "type": "number", "minimum": 0.8, "maximum": 1.0 },
+              "audit_id": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

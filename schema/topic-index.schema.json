@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shem-mishmuel.app/schema/topic-index.schema.json",
+  "title": "Shem MiShmuel Hebrew Topic & Concept Index",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "facets", "topics"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "facets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["facet_id", "label_he", "description_he"],
+        "properties": {
+          "facet_id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+          "label_he": { "type": "string" },
+          "description_he": { "type": "string" }
+        }
+      }
+    },
+    "topics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "topic_id",
+          "facet_id",
+          "term_he",
+          "glossary_definition_he",
+          "related_topic_ids",
+          "occurrences"
+        ],
+        "properties": {
+          "topic_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "facet_id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+          "term_he": { "type": "string" },
+          "aliases_he": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "glossary_definition_he": { "type": "string" },
+          "related_topic_ids": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+          },
+          "occurrences": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["maamar_id", "seg_indices", "centrality", "angle_summary_he", "audit_id"],
+              "properties": {
+                "maamar_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+                "seg_indices": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": { "type": "integer", "minimum": 1 }
+                },
+                "centrality": {
+                  "type": "string",
+                  "enum": ["primary_axis", "core_mechanism", "supporting_motif"]
+                },
+                "angle_summary_he": { "type": "string" },
+                "audit_id": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

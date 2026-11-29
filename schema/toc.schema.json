@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shem-mishmuel.app/schema/toc.schema.json",
+  "title": "Shem MiShmuel Multi-Axis Hebrew Table of Contents",
+  "description": "Supports grouping by Parsha / Moed / Arba Parshiyos / Special Shabbatot -> Year -> Individual Maamar Header, plus Chronological Year index and Special Readings / Occasions index.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "volumes", "chronological_years", "special_occasions_index"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "volumes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/VolumeNode" }
+    },
+    "chronological_years": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/ChronologicalYearSummary" }
+    },
+    "special_occasions_index": {
+      "type": "array",
+      "description": "Dedicated navigation axis for ארבע פרשיות (שקלים, זכור, פרה, החודש), שבתות מיוחדות (שבת חנוכה, שבת שובה, שבת הגדול, שבת מברכים), ראשי חדשים, נרות חנוכה וזאת חנוכה.",
+      "items": { "$ref": "#/$defs/SpecialOccasionBucket" }
+    }
+  },
+  "$defs": {
+    "VolumeNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["volume_id", "category", "title_he", "order", "sections"],
+      "properties": {
+        "volume_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "category": { "type": "string", "enum": ["torah", "moadim", "arba_parshiyos_shabbatot"] },
+        "title_he": { "type": "string" },
+        "order": { "type": "integer", "minimum": 1 },
+        "sections": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/SectionNode" }
+        }
+      }
+    },
+    "SectionNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["section_id", "section_type", "title_he", "sefaria_book_ref", "order", "years"],
+      "properties": {
+        "section_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "section_type": {
+          "type": "string",
+          "enum": [
+            "parsha",
+            "chag",
+            "arba_parshiyos",
+            "shabbos_meyuchad",
+            "rosh_chodesh",
+            "haggadah",
+            "bein_hametzarim",
+            "likutim"
+          ]
+        },
+        "title_he": { "type": "string" },
+        "subtitle_he": { "type": "string" },
+        "sefaria_book_ref": { "type": "string" },
+        "order": { "type": "integer", "minimum": 1 },
+        "years": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/YearGroupNode" }
+        }
+      }
+    },
+    "YearGroupNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["year_he", "year_numeric", "historical_era", "era_label_he", "maamarim"],
+      "properties": {
+        "year_he": { "type": "string" },
+        "year_numeric": { "type": "integer", "minimum": 5665, "maximum": 5687 },
+        "historical_era": {
+          "type": "string",
+          "enum": ["pre_wwi_sochatchov", "wwi_refugee_lodz", "post_wwi_poland_otwock"]
+        },
+        "era_label_he": { "type": "string" },
+        "maamarim": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/MaamarTocEntry" }
+        }
+      }
+    },
+    "MaamarTocEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maamar_id",
+        "sequence_in_year",
+        "occasion_tags",
+        "occasion_label_he",
+        "header_he",
+        "dibur_hamatchil_he",
+        "one_line_summary_he",
+        "sefaria_ref",
+        "shard_path",
+        "stats",
+        "theme_ids"
+      ],
+      "properties": {
+        "maamar_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "sequence_in_year": { "type": "integer", "minimum": 1 },
+        "occasion_tags": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" },
+          "description": "Tags such as shabbos_kodesh, motzaei_shabbos, rosh_chodesh_tevet, shabbos_chanukah, ner_1_chanukah..ner_8_chanukah, zot_chanukah, parshas_shekalim, parshas_zachor, parshas_parah, parshas_hachodesh, shabbos_mevorchim."
+        },
+        "occasion_label_he": { "type": "string" },
+        "header_he": { "type": "string" },
+        "dibur_hamatchil_he": { "type": "string" },
+        "one_line_summary_he": { "type": "string" },
+        "sefaria_ref": { "type": "string" },
+        "shard_path": { "type": "string" },
+        "stats": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["segment_count", "word_count", "estimated_minutes", "citation_count", "parallel_count"],
+          "properties": {
+            "segment_count": { "type": "integer", "minimum": 1 },
+            "word_count": { "type": "integer", "minimum": 1 },
+            "estimated_minutes": { "type": "integer", "minimum": 1 },
+            "citation_count": { "type": "integer", "minimum": 0 },
+            "parallel_count": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "theme_ids": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+        }
+      }
+    },
+    "ChronologicalYearSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["year_he", "year_numeric", "historical_era", "historical_note_he", "maamar_ids"],
+      "properties": {
+        "year_he": { "type": "string" },
+        "year_numeric": { "type": "integer" },
+        "historical_era": {
+          "type": "string",
+          "enum": ["pre_wwi_sochatchov", "wwi_refugee_lodz", "post_wwi_poland_otwock"]
+        },
+        "historical_note_he": { "type": "string" },
+        "maamar_ids": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+        }
+      }
+    },
+    "SpecialOccasionBucket": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bucket_id", "group_category", "label_he", "description_he", "maamar_ids"],
+      "properties": {
+        "bucket_id": { "type": "string", "pattern": "^[a-z0-9_-]+$" },
+        "group_category": {
+          "type": "string",
+          "enum": [
+            "arba_parshiyos",
+            "shabbatot_meyuchadot",
+            "roshei_chadashim",
+            "yemei_chanukah",
+            "zmani_shabbos"
+          ]
+        },
+        "label_he": { "type": "string" },
+        "description_he": { "type": "string" },
+        "maamar_ids": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+        }
+      }
+    }
+  }
+}

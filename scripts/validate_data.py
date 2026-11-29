@@ -1,0 +1,395 @@
+#!/usr/bin/env python3
+"""
+Deterministic Schema & Domain-Invariant Validator for Shem MiShmuel Data (Hebrew Edition).
+
+Enforces:
+  1. JSON Schema conformance across all 7 `.schema.json` specifications.
+  2. Consonant Invariance: `strip_nikud(source_nikud) == source_raw`.
+  3. Lockstep Elucidation Invariant: `source_bold` spans in `elucidation_woven_he`
+     slice `source_raw` via `source_char_range` and reconstruct 100% of `source_raw`
+     in exact order without omission or page-drift.
+  4. Exact Character Offsets for every `rashei_tevos` and `citations` anchor.
+  5. Cross-File Referential Integrity across `toc.json` (including `chronological_years`
+     and `special_occasions_index` for Arba Parshiyos / Shabbatot / Chanukah days),
+     `topics.json`, `sources.json` (canonical ordering), `themes.json`, and
+     context-isolated `audits`.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent
+SCHEMA_DIR = ROOT / "schema"
+DATA_DIR = ROOT / "data"
+
+NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
+
+
+def strip_nikud(text: str) -> str:
+    return NIKUD_RE.sub("", text)
+
+
+class ValidationErrorList:
+    def __init__(self) -> None:
+        self.errors: list[str] = []
+
+    def add(self, loc: str, msg: str) -> None:
+        self.errors.append(f"[{loc}] {msg}")
+
+
+def validate_against_schema(
+    instance: Any,
+    schema: dict[str, Any],
+    root_schema: dict[str, Any],
+    path: str,
+    errs: ValidationErrorList,
+) -> None:
+    if "$ref" in schema:
+        ref = schema["$ref"]
+        if not ref.startswith("#/"):
+            errs.add(path, f"Unsupported external $ref: {ref}")
+            return
+        target: Any = root_schema
+        for part in ref[2:].split("/"):
+            target = target[part]
+        validate_against_schema(instance, target, root_schema, path, errs)
+        return
+
+    expected_type = schema.get("type")
+    if expected_type == "object":
+        if not isinstance(instance, dict):
+            errs.add(path, f"Expected object, got {type(instance).__name__}")
+            return
+        for req in schema.get("required", []):
+            if req not in instance:
+                errs.add(path, f"Missing required property '{req}'")
+        props = schema.get("properties", {})
+        addl = schema.get("additionalProperties", True)
+        for k, v in instance.items():
+            subpath = f"{path}.{k}"
+            if k in props:
+                validate_against_schema(v, props[k], root_schema, subpath, errs)
+            elif addl is False:
+                errs.add(path, f"Unexpected additional property '{k}'")
+            elif isinstance(addl, dict):
+                validate_against_schema(v, addl, root_schema, subpath, errs)
+
+    elif expected_type == "array":
+        if not isinstance(instance, list):
+            errs.add(path, f"Expected array, got {type(instance).__name__}")
+            return
+        if "minItems" in schema and len(instance) < schema["minItems"]:
+            errs.add(path, f"Array length {len(instance)} < minItems {schema['minItems']}")
+        if "maxItems" in schema and len(instance) > schema["maxItems"]:
+            errs.add(path, f"Array length {len(instance)} > maxItems {schema['maxItems']}")
+        item_schema = schema.get("items")
+        if isinstance(item_schema, dict):
+            for idx, item in enumerate(instance):
+                validate_against_schema(item, item_schema, root_schema, f"{path}[{idx}]", errs)
+
+    elif expected_type == "string":
+        if not isinstance(instance, str):
+            errs.add(path, f"Expected string, got {type(instance).__name__}")
+            return
+        if "pattern" in schema and not re.search(schema["pattern"], instance):
+            errs.add(path, f"String '{instance}' does not match pattern {schema['pattern']}")
+
+    elif expected_type == "integer":
+        if isinstance(instance, bool) or not isinstance(instance, int):
+            errs.add(path, f"Expected integer, got {type(instance).__name__}")
+            return
+        if "minimum" in schema and instance < schema["minimum"]:
+            errs.add(path, f"Value {instance} < minimum {schema['minimum']}")
+        if "maximum" in schema and instance > schema["maximum"]:
+            errs.add(path, f"Value {instance} > maximum {schema['maximum']}")
+
+    elif expected_type == "number":
+        if isinstance(instance, bool) or not isinstance(instance, (int, float)):
+            errs.add(path, f"Expected number, got {type(instance).__name__}")
+            return
+        if "minimum" in schema and instance < schema["minimum"]:
+            errs.add(path, f"Value {instance} < minimum {schema['minimum']}")
+        if "maximum" in schema and instance > schema["maximum"]:
+            errs.add(path, f"Value {instance} > maximum {schema['maximum']}")
+
+    elif expected_type == "boolean":
+        if not isinstance(instance, bool):
+            errs.add(path, f"Expected boolean, got {type(instance).__name__}")
+            return
+
+    if "const" in schema and instance != schema["const"]:
+        errs.add(path, f"Expected const {schema['const']!r}, got {instance!r}")
+    if "enum" in schema and instance not in schema["enum"]:
+        errs.add(path, f"Value {instance!r} not in enum {schema['enum']}")
+
+
+def load_json(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def main() -> int:
+    errs = ValidationErrorList()
+
+    schemas = {
+        "manifest": load_json(SCHEMA_DIR / "manifest.schema.json"),
+        "toc": load_json(SCHEMA_DIR / "toc.schema.json"),
+        "maamar": load_json(SCHEMA_DIR / "maamar.schema.json"),
+        "topics": load_json(SCHEMA_DIR / "topic-index.schema.json"),
+        "sources": load_json(SCHEMA_DIR / "source-index.schema.json"),
+        "themes": load_json(SCHEMA_DIR / "themes.schema.json"),
+        "audits": load_json(SCHEMA_DIR / "verification-audit.schema.json"),
+    }
+
+    manifest = load_json(DATA_DIR / "manifest.json")
+    toc = load_json(DATA_DIR / "toc.json")
+    topics = load_json(DATA_DIR / "indexes" / "topics.json")
+    sources = load_json(DATA_DIR / "indexes" / "sources.json")
+    themes = load_json(DATA_DIR / "themes.json")
+    audit_path = ROOT / manifest["entrypoints"]["audits"]
+    audits_doc = load_json(audit_path)
+
+    validate_against_schema(manifest, schemas["manifest"], schemas["manifest"], "manifest", errs)
+    validate_against_schema(toc, schemas["toc"], schemas["toc"], "toc", errs)
+    validate_against_schema(topics, schemas["topics"], schemas["topics"], "topics", errs)
+    validate_against_schema(sources, schemas["sources"], schemas["sources"], "sources", errs)
+    validate_against_schema(themes, schemas["themes"], schemas["themes"], "themes", errs)
+    validate_against_schema(audits_doc, schemas["audits"], schemas["audits"], "audits", errs)
+
+    audits_by_id = {a["audit_id"]: a for a in audits_doc.get("audits", [])}
+    themes_by_id = {t["theme_id"]: t for t in themes.get("themes", [])}
+
+    maamarim_by_id: dict[str, dict[str, Any]] = {}
+    all_citations_by_id: dict[str, tuple[str, dict[str, Any]]] = {}
+    all_parallels_by_id: dict[str, tuple[str, dict[str, Any]]] = {}
+
+    for vol in toc.get("volumes", []):
+        for sec in vol.get("sections", []):
+            for yr in sec.get("years", []):
+                for entry in yr.get("maamarim", []):
+                    mid = entry["maamar_id"]
+                    shard_path = ROOT / entry["shard_path"]
+                    if not shard_path.exists():
+                        errs.add(f"toc:{mid}", f"Shard file missing: {shard_path}")
+                        continue
+                    maamar = load_json(shard_path)
+                    maamarim_by_id[mid] = maamar
+                    validate_against_schema(
+                        maamar, schemas["maamar"], schemas["maamar"], f"maamar({mid})", errs
+                    )
+
+                    if maamar["maamar_id"] != mid:
+                        errs.add(f"maamar({mid})", "maamar_id mismatch with ToC")
+                    if maamar["title"]["header_he"] != entry["header_he"]:
+                        errs.add(f"maamar({mid})", "header_he mismatch with ToC")
+                    if not maamar["title"]["header_he"].strip() or NIKUD_RE.search(maamar["title"]["header_he"]):
+                        errs.add(f"maamar({mid})", "header_he is blank or contains forbidden nikud")
+
+                    # Non-blank Mavo & Opening Anchor book-sync checks
+                    oa = maamar["mavo"]["opening_anchor"]
+                    if not maamar["mavo"]["summary_he"].strip() or not maamar["mavo"]["core_yesod"]["statement_he"].strip() or not maamar["mavo"]["avodah_takeaway_he"].strip():
+                        errs.add(f"maamar({mid}).mavo", "Blank summary_he, core_yesod.statement_he, or avodah_takeaway_he")
+                    oa_disp_norm = oa["display_ref_he"].replace("״", '"')
+                    if oa["sefaria_ref"].startswith("Rashi on ") and 'רש"י' not in oa_disp_norm:
+                        errs.add(f"maamar({mid}).opening_anchor", f"sefaria_ref '{oa['sefaria_ref']}' does not match display_ref_he '{oa['display_ref_he']}'")
+                    if oa["sefaria_ref"].startswith("Ramban on ") and 'רמב"ן' not in oa_disp_norm:
+                        errs.add(f"maamar({mid}).opening_anchor", f"sefaria_ref '{oa['sefaria_ref']}' does not match display_ref_he '{oa['display_ref_he']}'")
+
+                    shard_themes = [tm["theme_id"] for tm in maamar["theme_memberships"]]
+                    if sorted(shard_themes) != sorted(entry["theme_ids"]):
+                        errs.add(
+                            f"maamar({mid})",
+                            f"theme_ids mismatch: shard={shard_themes} vs toc={entry['theme_ids']}",
+                        )
+                    for tid in shard_themes:
+                        if tid not in themes_by_id:
+                            errs.add(f"maamar({mid})", f"Unknown theme_id '{tid}'")
+
+                    segs_by_idx: dict[int, dict[str, Any]] = {}
+                    kushya_ids = {k["kushya_id"] for k in maamar["mavo"]["kushyos"]}
+                    for seg in maamar["segments"]:
+                        sidx = seg["seg_index"]
+                        segs_by_idx[sidx] = seg
+                        raw = seg["source_raw"]
+                        if not raw.strip() or not seg["biur_he"].strip():
+                            errs.add(f"maamar({mid}).seg[{sidx}]", "Blank source_raw or biur_he")
+                        elif seg["discourse_role"] != "year_header" and seg["biur_he"].strip() == raw.strip():
+                            errs.add(f"maamar({mid}).seg[{sidx}]", "biur_he silently copied source_raw without elucidation")
+                        unpointed = strip_nikud(seg["source_nikud"])
+                        if unpointed != strip_nikud(raw):
+                            errs.add(
+                                f"maamar({mid}).seg[{sidx}]",
+                                f"Nikud consonant drift!\n  raw:       {raw[:80]}\n  unpointed: {unpointed[:80]}",
+                            )
+
+                        for rt in seg["rashei_tevos"]:
+                            sliced = raw[rt["char_start"] : rt["char_end"]]
+                            if sliced != rt["abbr"]:
+                                errs.add(
+                                    f"maamar({mid}).seg[{sidx}].rt({rt['abbr']})",
+                                    f"Offset [{rt['char_start']}:{rt['char_end']}] sliced '{sliced}', expected '{rt['abbr']}'",
+                                )
+
+                        if "elucidation_woven_he" in seg:
+                            bold_spans = [
+                                sp for sp in seg["elucidation_woven_he"] if sp["kind"] == "source_bold"
+                            ]
+                            cursor = 0
+                            reconstructed_parts: list[str] = []
+                            for sp in bold_spans:
+                                rng = sp.get("source_char_range")
+                                if not rng:
+                                    errs.add(
+                                        f"maamar({mid}).seg[{sidx}]",
+                                        "source_bold span missing source_char_range",
+                                    )
+                                    continue
+                                start, end = rng
+                                if raw[start:end] != sp["text"]:
+                                    errs.add(
+                                        f"maamar({mid}).seg[{sidx}].woven",
+                                        f"source_char_range [{start}:{end}]='{raw[start:end]}' != '{sp['text']}'",
+                                    )
+                                gap = raw[cursor:start]
+                                if gap.strip() != "":
+                                    errs.add(
+                                        f"maamar({mid}).seg[{sidx}].woven",
+                                        f"Unexplained source words dropped between {cursor} and {start}: '{gap}'",
+                                    )
+                                reconstructed_parts.append(gap + sp["text"])
+                                cursor = end
+                            tail = raw[cursor:]
+                            if tail.strip() != "":
+                                errs.add(
+                                    f"maamar({mid}).seg[{sidx}].woven",
+                                    f"Trailing source words dropped from elucidation: '{tail}'",
+                                )
+                            if "".join(reconstructed_parts) + tail != raw:
+                                errs.add(
+                                    f"maamar({mid}).seg[{sidx}].woven",
+                                    "Bold spans failed to reconstruct exact source_raw",
+                                )
+
+                        for rk in seg.get("resolves_kushya_ids", []):
+                            if rk not in kushya_ids:
+                                errs.add(f"maamar({mid}).seg[{sidx}]", f"Unknown kushya_id '{rk}'")
+
+                    for cit in maamar["citations"]:
+                        cid = cit["citation_id"]
+                        all_citations_by_id[cid] = (mid, cit)
+                        seg = segs_by_idx.get(cit["seg_index"])
+                        if not seg:
+                            errs.add(f"maamar({mid}).cit({cid})", "Invalid seg_index")
+                            continue
+                        anc = cit["source_anchor"]
+                        sliced = seg["source_raw"][anc["char_start"] : anc["char_end"]]
+                        if sliced != anc["exact_text"]:
+                            errs.add(
+                                f"maamar({mid}).cit({cid})",
+                                f"Anchor [{anc['char_start']}:{anc['char_end']}]='{sliced}' != '{anc['exact_text']}'",
+                            )
+                        aid = cit["verification"]["audit_id"]
+                        if aid not in audits_by_id:
+                            errs.add(f"maamar({mid}).cit({cid})", f"Missing audit record '{aid}'")
+                        else:
+                            verdict = audits_by_id[aid]["verdict"]
+                            if cit["verification"]["status"] == "unconfirmed_marked_circle":
+                                if verdict != "marked_unconfirmed":
+                                    errs.add(f"maamar({mid}).cit({cid})", f"Unconfirmed citation has verdict {verdict}")
+                            elif not verdict.startswith("accepted"):
+                                errs.add(f"maamar({mid}).cit({cid})", f"Audit '{aid}' not accepted ({verdict})")
+
+                    for par in maamar["parallels"]:
+                        pid = par["parallel_id"]
+                        all_parallels_by_id[pid] = (mid, par)
+                        if not par["footnote_he"].strip():
+                            errs.add(f"maamar({mid}).par({pid})", "Blank footnote_he")
+                        if "Volume II" in par["sefaria_ref"] and "חלק א׳" in par["display_ref_he"]:
+                            errs.add(f"maamar({mid}).par({pid})", f"Volume II mislabeled as חלק א׳ in '{par['display_ref_he']}'")
+                        seg = segs_by_idx.get(par["seg_index"])
+                        if not seg:
+                            errs.add(f"maamar({mid}).par({pid})", "Invalid seg_index")
+                            continue
+                        aid = par["verification"]["audit_id"]
+                        if aid not in audits_by_id:
+                            errs.add(f"maamar({mid}).par({pid})", f"Missing audit record '{aid}'")
+                        elif audits_by_id[aid]["verdict"] != "accepted":
+                            errs.add(f"maamar({mid}).par({pid})", f"Audit '{aid}' not accepted")
+
+    # Validate chronological_years and special_occasions_index foreign keys
+    for cy in toc.get("chronological_years", []):
+        for mid in cy["maamar_ids"]:
+            if mid not in maamarim_by_id:
+                errs.add(f"toc.chronological_years({cy['year_he']})", f"Unknown maamar_id '{mid}'")
+    for bucket in toc.get("special_occasions_index", []):
+        for mid in bucket["maamar_ids"]:
+            if mid not in maamarim_by_id:
+                errs.add(f"toc.special_occasions({bucket['bucket_id']})", f"Unknown maamar_id '{mid}'")
+
+    # Validate Reverse Source Index ordering & completeness
+    indexed_refs: set[str] = set()
+    prev_corpus_order = 0
+    for corp in sources.get("corpora", []):
+        if corp["order"] <= prev_corpus_order:
+            errs.add(f"sources.{corp['corpus_id']}", "Corpora not in strictly ascending order")
+        prev_corpus_order = corp["order"]
+        prev_book_order = 0
+        for bk in corp["books"]:
+            if bk["canonical_order"] <= prev_book_order:
+                errs.add(f"sources.{bk['book_slug']}", "Books not in strictly ascending canonical_order")
+            prev_book_order = bk["canonical_order"]
+            prev_sort_key = ""
+            for loc in bk["loci"]:
+                if loc["sort_key"] < prev_sort_key:
+                    errs.add(f"sources.{loc['sefaria_ref']}", "Loci not sorted by sort_key")
+                prev_sort_key = loc["sort_key"]
+                for app in loc["appearances"]:
+                    indexed_refs.add(app["ref_id"])
+                    if app["maamar_id"] not in maamarim_by_id:
+                        errs.add(f"sources.{loc['sefaria_ref']}", f"Unknown maamar_id {app['maamar_id']}")
+
+    for cid, (_, cit) in all_citations_by_id.items():
+        if cit["verification"]["status"] != "unconfirmed_marked_circle" and cid not in indexed_refs:
+            errs.add("sources.json", f"Citation '{cid}' missing from reverse source index")
+    for pid in all_parallels_by_id:
+        if pid not in indexed_refs:
+            errs.add("sources.json", f"Parallel '{pid}' missing from reverse source index")
+
+    for top in topics.get("topics", []):
+        for occ in top["occurrences"]:
+            if occ["maamar_id"] not in maamarim_by_id:
+                errs.add(f"topics.{top['topic_id']}", f"Unknown maamar_id {occ['maamar_id']}")
+            if occ["audit_id"] not in audits_by_id:
+                errs.add(f"topics.{top['topic_id']}", f"Missing audit_id {occ['audit_id']}")
+
+    for thm in themes.get("themes", []):
+        if thm["verification"]["audit_id"] not in audits_by_id:
+            errs.add(f"themes.{thm['theme_id']}", "Missing theme audit_id")
+        for step in thm["study_pathway"]:
+            if step["maamar_id"] not in maamarim_by_id:
+                errs.add(f"themes.{thm['theme_id']}", f"maamar_id '{step['maamar_id']}' missing")
+
+    if errs.errors:
+        print(f"VALIDATION FAILED ({len(errs.errors)} error(s)):")
+        for e in errs.errors[:40]:
+            print("  -", e)
+        if len(errs.errors) > 40:
+            print(f"  ... and {len(errs.errors) - 40} more errors.")
+        return 1
+
+    print("ALL CHECKS PASSED!")
+    print(f"  Schemas validated:        {len(schemas)}")
+    print(f"  Maamar shards validated:  {len(maamarim_by_id)}")
+    print(f"  Citations verified:       {len(all_citations_by_id)}")
+    print(f"  Chassidic parallels:      {len(all_parallels_by_id)}")
+    print(f"  Reverse source entries:   {len(indexed_refs)}")
+    print(f"  Audit records checked:    {len(audits_by_id)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

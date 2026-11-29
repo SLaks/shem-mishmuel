@@ -1,0 +1,613 @@
+#!/usr/bin/env python3
+"""
+Stage Completeness Gate, Automatic Retry-Batch Builder, and Persistent Investigation Logger
+for the Shem MiShmuel Assembly Pipeline.
+
+Catches EVERY missing, blank, truncated, unvocalized, or fallback item BEFORE assembly,
+generates targeted retry batches (`retry_ingest.json`, `retry_author_batches/*.json`,
+`retry_blind_batches/*.json`) when retries are needed (exiting with code 2), and records
+all retry events plus non-blocking scholarly anomalies in an append-only deduplicated log:
+  - `local_db/logs/pipeline_issues.jsonl`
+  - `local_db/logs/INVESTIGATION_SUMMARY.md`
+
+Usage:
+  python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage ingest --run-dir local_db/runs/<id>
+  python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage author --run-dir local_db/runs/<id>
+  python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage blind  --run-dir local_db/runs/<id>
+  python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage post-merge [--run-dir local_db/runs/<id>]
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[4]
+RAW_DIR = ROOT / "local_db" / "sefaria_raw"
+NAKDAN_DIR = RAW_DIR / "nakdan"
+DATA_DIR = ROOT / "data"
+LOGS_DIR = ROOT / "local_db" / "logs"
+ISSUES_JSONL = LOGS_DIR / "pipeline_issues.jsonl"
+SUMMARY_MD = LOGS_DIR / "INVESTIGATION_SUMMARY.md"
+
+MAX_AUTHOR_RETRY_BYTES = 38_000
+MAX_BLIND_RETRY_BYTES = 36_000
+
+VOWEL_RE = re.compile(r"[\u05B0-\u05BC\u05C1\u05C2\u05C7]")
+NIKUD_ALL_RE = re.compile(r"[\u0591-\u05C7]")
+HEB_WORD_RE = re.compile(r"[\u05D0-\u05EA]{2,}")
+EXPLICIT_CUE_RE = re.compile(
+    r"\b(כתיב|שנאמר|דכתיב|במדרש|במ\"ר|בש\"ס|בגמרא|ברש\"י|ברמב\"ן|בזוה\"ק|בזוהר|במהר\"ל)\b"
+)
+
+VALID_ROLES = {
+    "year_header", "opening_quote", "kushya", "mashal", "yesod",
+    "diyuk", "development", "tirutz", "avodah_application", "chasima",
+}
+
+
+def safe_slug(s: str) -> str:
+    return re.sub(r"[^a-z0-9_]+", "_", s.lower()).strip("_")
+
+
+def load_existing_issue_keys() -> set[str]:
+    if not ISSUES_JSONL.exists():
+        return set()
+    keys: set[str] = set()
+    with ISSUES_JSONL.open("r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                obj = json.loads(line)
+                keys.add(obj.get("dedup_key", ""))
+            except Exception:
+                pass
+    return keys
+
+
+def append_issues(records: list[dict[str, Any]]) -> int:
+    LOGS_DIR.mkdir(parents=True, exist_ok=True)
+    seen = load_existing_issue_keys()
+    added = 0
+    now_iso = datetime.now(timezone.utc).isoformat()
+    with ISSUES_JSONL.open("a", encoding="utf-8") as f:
+        for rec in records:
+            dk = rec.get("dedup_key") or f"{rec.get('stage')}:{rec.get('issue_type')}:{rec.get('target_id')}"
+            if dk in seen:
+                continue
+            seen.add(dk)
+            payload = {"logged_at": now_iso, "dedup_key": dk, **rec}
+            f.write(json.dumps(payload, ensure_ascii=False) + "\n")
+            added += 1
+    return added
+
+
+def write_summary_markdown() -> None:
+    LOGS_DIR.mkdir(parents=True, exist_ok=True)
+    if not ISSUES_JSONL.exists():
+        SUMMARY_MD.write_text("# Pipeline Investigation Log Summary\n\nNo issues logged.\n", encoding="utf-8")
+        return
+
+    entries = [
+        json.loads(line)
+        for line in ISSUES_JSONL.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    by_type = Counter(e.get("issue_type", "unknown") for e in entries)
+    by_sev = Counter(e.get("severity", "info") for e in entries)
+
+    lines = [
+        "# Pipeline Failure & Investigation Log Summary",
+        "",
+        f"Total unique logged items: `{len(entries)}` (`retry_required`: `{by_sev.get('retry_required', 0)}`, `investigate`: `{by_sev.get('investigate', 0)}`, `info`: `{by_sev.get('info', 0)}`)",
+        "",
+        "## Counts by Issue Category",
+        "",
+        "| Issue Type | Count | Description |",
+        "| :--- | ---: | :--- |",
+    ]
+    descriptions = {
+        "missing_nakdan_or_unvocalized": "Segment returned zero/low nikud vowels from Dicta Nakdan and requires vocalization retry.",
+        "missing_authored_maamar": "Authoring batch omitted an expected maamar_id.",
+        "blank_or_invalid_authored_field": "Authoring output had a blank, too-short, fallback-copy, or misaligned field.",
+        "hallucinated_parallel_ref": "Authoring output proposed a parallel Sefaria ref not in the pre-grounded packet.",
+        "missing_or_invalid_blind_verdict": "Blind verifier omitted a blind_id or returned blank claims / invalid scores.",
+        "rejected_sefaria_autolink": "Blind Mashgiach caught and rejected an inaccurate upstream Sefaria link.",
+        "girsa_variant_detected": "Blind Mashgiach confirmed citation with a textual girsa difference vs. Sefaria.",
+        "external_or_unconfirmed_source": "Explicitly named external/print source marked with circle (○) pending full text in local DB.",
+        "unmatched_citation_cue": "Segment contains explicit source cue (כתיב/במדרש/בש\"ס/etc.) with no resolved Sefaria citation.",
+        "low_nikud_segment": "Assembled segment has < 65% vocalized non-abbreviation Hebrew words.",
+    }
+    for itype, cnt in sorted(by_type.items(), key=lambda kv: (-kv[1], kv[0])):
+        lines.append(f"| `{itype}` | `{cnt}` | {descriptions.get(itype, 'Logged pipeline anomaly.')} |")
+
+    lines.extend(["", "## Sample Recent Items for Investigation", ""])
+    for e in entries[-25:]:
+        lines.append(
+            f"- **[{e.get('severity', 'info').upper()}] `{e.get('issue_type')}`** on `{e.get('target_id')}`: {e.get('detail')}"
+        )
+
+    SUMMARY_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def nikud_word_ratio(pointed_text: str) -> tuple[int, int, float]:
+    plain_words = 0
+    vocalized_words = 0
+    for w in pointed_text.split():
+        if '"' in w or "'" in w or "״" in w or "׳" in w:
+            continue  # Skip acronyms & Piotrków geresh abbreviations
+        if HEB_WORD_RE.search(NIKUD_ALL_RE.sub("", w)):
+            plain_words += 1
+            if VOWEL_RE.search(w):
+                vocalized_words += 1
+    if plain_words == 0:
+        return (0, 0, 1.0)
+    return (vocalized_words, plain_words, vocalized_words / plain_words)
+
+
+def check_ingest_stage(run_dir: Path) -> int:
+    plan = json.loads((run_dir / "range_plan.json").read_text(encoding="utf-8"))
+    retry_items: list[dict[str, Any]] = []
+    issues: list[dict[str, Any]] = []
+
+    for tgt in plan["targets"]:
+        sec_id = tgt["section_id"]
+        sec_slug = safe_slug(sec_id)
+        t_file = RAW_DIR / f"shem_mishmuel_{sec_slug}_text.json"
+        l_file = RAW_DIR / f"shem_mishmuel_{sec_slug}_links.json"
+        if not t_file.exists() or not l_file.exists():
+            retry_items.append({"section_id": sec_id, "sefaria_book_ref": tgt["sefaria_book_ref"], "reason": "missing_text_or_links_cache"})
+            issues.append({
+                "stage": "ingest",
+                "severity": "retry_required",
+                "issue_type": "missing_nakdan_or_unvocalized",
+                "target_id": tgt["sefaria_book_ref"],
+                "detail": "Missing cached Sefaria text or links JSON.",
+            })
+            continue
+
+        he_chs = json.loads(t_file.read_text(encoding="utf-8")).get("he") or []
+        if he_chs and isinstance(he_chs[0], str):
+            he_chs = [he_chs]
+        ch_s = tgt.get("chapter_start") or 1
+        ch_e = min(tgt.get("chapter_end") or len(he_chs), len(he_chs))
+
+        sec_nk_file = NAKDAN_DIR / f"shem_mishmuel_{sec_slug}_nikud.json"
+        sec_nk = json.loads(sec_nk_file.read_text(encoding="utf-8")) if sec_nk_file.exists() else None
+
+        for ch_num in range(ch_s, ch_e + 1):
+            ch_nk_file = NAKDAN_DIR / f"nakdan_{sec_slug}_{ch_num:03d}.json"
+            if ch_nk_file.exists():
+                nk_segs = json.loads(ch_nk_file.read_text(encoding="utf-8")).get("nikud") or []
+            elif sec_nk and ch_num <= len(sec_nk):
+                nk_segs = sec_nk[ch_num - 1]
+            else:
+                retry_items.append({"section_id": sec_id, "chapter": ch_num, "reason": "missing_nakdan_chapter"})
+                continue
+
+            for s_idx, n_txt in enumerate(nk_segs, 1):
+                voc, tot, ratio = nikud_word_ratio(n_txt)
+                if tot >= 5 and voc == 0:
+                    retry_items.append({"section_id": sec_id, "chapter": ch_num, "seg_index": s_idx, "reason": "unvocalized_fallback"})
+                    issues.append({
+                        "stage": "ingest",
+                        "severity": "retry_required",
+                        "issue_type": "missing_nakdan_or_unvocalized",
+                        "target_id": f"{tgt['sefaria_book_ref']} {ch_num}:{s_idx}",
+                        "detail": f"0/{tot} plain Hebrew words vocalized (Dicta API fallback detected).",
+                    })
+
+    append_issues(issues)
+    write_summary_markdown()
+    if retry_items:
+        retry_path = run_dir / "retry_ingest.json"
+        retry_path.write_text(json.dumps(retry_items, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"INGEST CHECK FAILED: {len(retry_items)} item(s) need retry -> {retry_path}")
+        return 2
+
+    print("INGEST CHECK PASSED: All chapters & vocalizations present with zero unvocalized fallbacks.")
+    return 0
+
+
+def verify_clause_weave_aligns(raw: str, weave_pairs: Any) -> bool:
+    if not isinstance(weave_pairs, list) or not weave_pairs:
+        return False
+    prev_pos = -1
+    search_from = 0
+    for idx, pair in enumerate(weave_pairs):
+        if not isinstance(pair, list) or len(pair) < 2 or not str(pair[1]).strip():
+            return False
+        anc = str(pair[0]).strip()
+        if idx == 0:
+            prev_pos = 0
+            search_from = max(1, min(len(raw), len(anc)))
+            continue
+        pos = raw.find(anc, search_from)
+        if pos == -1:
+            short_anc = " ".join(anc.split()[:2])
+            pos = raw.find(short_anc, search_from) if short_anc else -1
+        if pos <= prev_pos:
+            return False
+        prev_pos = pos
+        search_from = pos + 1
+    return True
+
+
+def check_author_stage(run_dir: Path) -> int:
+    pkts = json.loads((run_dir / "deterministic_packets.json").read_text(encoding="utf-8"))
+    authored_by_id: dict[str, dict[str, Any]] = {}
+    auth_dir = run_dir / "authored"
+    if auth_dir.exists():
+        for af in sorted(auth_dir.glob("authored_*.json")):
+            try:
+                arr = json.loads(af.read_text(encoding="utf-8"))
+                for it in arr:
+                    mid = it.get("id") or it.get("maamar_id")
+                    if mid:
+                        authored_by_id[mid] = it
+            except Exception as e:
+                print(f"Malformed JSON in {af}: {e}")
+
+    failed_lean_items: list[dict[str, Any]] = []
+    issues: list[dict[str, Any]] = []
+
+    for pkt in pkts:
+        mid = pkt["maamar_id"]
+        reasons: list[str] = []
+        auth = authored_by_id.get(mid)
+        if not auth:
+            reasons.append("missing_maamar_in_authored_output")
+            issues.append({
+                "stage": "author",
+                "severity": "retry_required",
+                "issue_type": "missing_authored_maamar",
+                "target_id": mid,
+                "detail": "Maamar missing from authored/*.json.",
+            })
+        else:
+            hdr = (auth.get("hdr") or auth.get("header_he") or "").strip()
+            if len(hdr) < 8 or NIKUD_ALL_RE.search(hdr):
+                reasons.append("blank_short_or_vocalized_header")
+
+            mavo = auth.get("mavo") or {}
+            msum = (mavo.get("sum") or mavo.get("summary_he") or "").strip()
+            yesod = mavo.get("yesod") or mavo.get("core_yesod") or {}
+            yst = (yesod.get("st") or yesod.get("statement_he") or "").strip()
+            avd = (mavo.get("avodah") or mavo.get("avodah_takeaway_he") or "").strip()
+            k_list = mavo.get("k") if "k" in mavo else mavo.get("kushyos")
+
+            if len(msum) < 30:
+                reasons.append("blank_or_too_short_mavo_summary")
+            if len(yst) < 20:
+                reasons.append("blank_or_too_short_core_yesod")
+            if len(avd) < 15:
+                reasons.append("blank_or_too_short_avodah_takeaway")
+            if len(pkt["segments"]) >= 2 and not k_list:
+                reasons.append("missing_kushyos_on_multi_segment_maamar")
+
+            segs_in = auth.get("segs") if "segs" in auth else auth.get("segments_biur", [])
+            by_s = {(x.get("s") or x.get("seg_index")): x for x in (segs_in or []) if isinstance(x, dict)}
+
+            for seg in pkt["segments"]:
+                s_i = seg["seg_index"]
+                s_raw = seg["source_raw"].strip()
+                b_obj = by_s.get(s_i)
+                if not b_obj:
+                    reasons.append(f"missing_seg_{s_i}")
+                    continue
+                role = b_obj.get("r") or b_obj.get("discourse_role")
+                if role not in VALID_ROLES:
+                    reasons.append(f"invalid_role_seg_{s_i}")
+                b_txt = (b_obj.get("b") or b_obj.get("biur_he") or "").strip()
+                if not b_txt:
+                    reasons.append(f"blank_biur_seg_{s_i}")
+                elif role != "year_header" and b_txt == s_raw:
+                    reasons.append(f"untranslated_copy_biur_seg_{s_i}")
+                # Require valid clause weave `w` on substantive segments (>180 chars) when using compact format
+                if "w" in b_obj and b_obj["w"] and not verify_clause_weave_aligns(seg["source_raw"], b_obj["w"]):
+                    reasons.append(f"misaligned_clause_weave_seg_{s_i}")
+
+            tops = auth.get("tops") if "tops" in auth else auth.get("topics", [])
+            if not tops:
+                reasons.append("missing_topics")
+            else:
+                for tp in tops:
+                    t_str = (tp.get("term") or tp.get("term_he") or "").strip()
+                    if not t_str or len(t_str.split()) > 6:
+                        reasons.append("blank_or_overlong_topic_term")
+                        break
+
+            # Verify zero hallucinated parallel refs
+            allowed_srefs = {p["sefaria_ref"] for p in pkt["candidate_parallels"]}
+            pars_in = auth.get("pars") if "pars" in auth else auth.get("selected_parallels", [])
+            for sp in pars_in or []:
+                sref = sp.get("sref") or sp.get("sefaria_ref") or ""
+                if sref not in allowed_srefs:
+                    reasons.append(f"hallucinated_parallel_ref:{sref}")
+                    issues.append({
+                        "stage": "author",
+                        "severity": "retry_required",
+                        "issue_type": "hallucinated_parallel_ref",
+                        "target_id": mid,
+                        "detail": f"Selected parallel '{sref}' was not in pre-grounded candidate_parallels.",
+                    })
+                fn_txt = (sp.get("fn") or sp.get("footnote_he") or "").strip()
+                if len(fn_txt) < 20:
+                    reasons.append(f"blank_or_short_footnote:{sref}")
+
+            if reasons:
+                issues.append({
+                    "stage": "author",
+                    "severity": "retry_required",
+                    "issue_type": "blank_or_invalid_authored_field",
+                    "target_id": mid,
+                    "detail": ", ".join(reasons),
+                })
+
+        if reasons:
+            failed_lean_items.append({
+                "id": mid,
+                "retry_reasons": reasons,
+                "sec": pkt["section_title_he"],
+                "yr": pkt["year"]["hebrew"],
+                "occ": pkt["occasion"]["label_he"],
+                "segs": [[s["seg_index"], s["source_raw"]] for s in pkt["segments"]],
+                "c_cits": [
+                    [c["seg_index"], c["display_ref_he"], c["sefaria_ref"], c["source_anchor"]["exact_text"]]
+                    for c in pkt["candidate_citations"]
+                    if not c.get("unconfirmed_external")
+                ],
+                "c_pars": [
+                    {"sref": p["sefaria_ref"], "ref_he": p["display_ref_he"], "txt": p["target_excerpt_he"]}
+                    for p in pkt["candidate_parallels"]
+                ],
+            })
+
+    append_issues(issues)
+    write_summary_markdown()
+
+    retry_dir = run_dir / "retry_author_batches"
+    if retry_dir.exists():
+        for f in retry_dir.glob("*.json"):
+            f.unlink()
+
+    if failed_lean_items:
+        retry_dir.mkdir(parents=True, exist_ok=True)
+        cur: list[dict[str, Any]] = []
+        b_idx = 0
+        for it in failed_lean_items:
+            if cur and len(json.dumps(cur + [it], ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > MAX_AUTHOR_RETRY_BYTES:
+                b_idx += 1
+                (retry_dir / f"retry_batch_{b_idx:02d}.json").write_text(
+                    json.dumps(cur, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+                )
+                cur = [it]
+            else:
+                cur.append(it)
+        if cur:
+            b_idx += 1
+            (retry_dir / f"retry_batch_{b_idx:02d}.json").write_text(
+                json.dumps(cur, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+            )
+        print(f"AUTHOR CHECK FAILED: {len(failed_lean_items)} maamar(im) require retry -> {retry_dir} ({b_idx} batch(es)).")
+        return 2
+
+    print(f"AUTHOR CHECK PASSED: All {len(pkts)} maamar(im) complete with zero blank, missing, or hallucinated fields.")
+    return 0
+
+
+def check_blind_stage(run_dir: Path) -> int:
+    key_doc = json.loads((run_dir / "blind_internal_key.json").read_text(encoding="utf-8"))
+    internal_mapping: dict[str, dict[str, Any]] = key_doc["internal_mapping"]
+
+    # Map bid -> original blind item + sm_he from blind_batches/*.json for targeted retry generation
+    orig_by_bid: dict[str, tuple[str, dict[str, Any]]] = {}
+    for bf in sorted((run_dir / "blind_batches").glob("blind_*.json")):
+        for env in json.loads(bf.read_text(encoding="utf-8")):
+            sm_he = env["sm_he"]
+            for it in env["items"]:
+                orig_by_bid[it["bid"]] = (sm_he, it)
+
+    verdicts_by_bid: dict[str, dict[str, Any]] = {}
+    v_dir = run_dir / "blind_verdicts"
+    if v_dir.exists():
+        for vf in sorted(v_dir.glob("verdicts_*.json")):
+            try:
+                vdata = json.loads(vf.read_text(encoding="utf-8"))
+                vlist = vdata if isinstance(vdata, list) else vdata.get("verdicts", [])
+                for v in vlist:
+                    bid = v.get("bid") or v.get("blind_id")
+                    if bid:
+                        verdicts_by_bid[bid] = v
+            except Exception as e:
+                print(f"Malformed JSON in {vf}: {e}")
+
+    retry_envelopes: dict[str, list[dict[str, Any]]] = {}
+    issues: list[dict[str, Any]] = []
+
+    for bid, meta in internal_mapping.items():
+        v = verdicts_by_bid.get(bid)
+        reasons: list[str] = []
+        if not v:
+            reasons.append("missing_blind_verdict")
+        else:
+            sc_src = (v.get("src_claim") or v.get("independent_source_claim_he") or "").strip()
+            sc_tgt = (v.get("tgt_claim") or v.get("independent_target_claim_he") or "").strip()
+            verdict = v.get("v") or v.get("verdict") or ""
+            if len(sc_src) < 8 or len(sc_tgt) < 8:
+                reasons.append("blank_or_too_short_independent_claims")
+            if meta["connection_class"] == "citation":
+                if verdict not in ("accepted", "accepted_with_girsa_note", "marked_unconfirmed", "rejected"):
+                    reasons.append(f"invalid_citation_verdict:{verdict}")
+            elif meta["connection_class"] == "parallel_footnote":
+                if verdict not in ("accepted", "rejected"):
+                    reasons.append(f"invalid_parallel_verdict:{verdict}")
+                sc_arr = v.get("sc")
+                sc_dict = v.get("scores")
+                if not (isinstance(sc_arr, list) and len(sc_arr) == 3) and not (isinstance(sc_dict, dict) and "total" in sc_dict):
+                    reasons.append("missing_parallel_scores")
+            elif meta["connection_class"] == "theme_cluster":
+                if verdict not in ("accepted", "rejected"):
+                    reasons.append(f"invalid_theme_verdict:{verdict}")
+
+        if reasons:
+            issues.append({
+                "stage": "blind",
+                "severity": "retry_required",
+                "issue_type": "missing_or_invalid_blind_verdict",
+                "target_id": f"{bid} ({meta['object_id']})",
+                "detail": ", ".join(reasons),
+            })
+            if bid in orig_by_bid:
+                sm_he, it_obj = orig_by_bid[bid]
+                retry_envelopes.setdefault(sm_he, []).append(it_obj)
+
+    append_issues(issues)
+    write_summary_markdown()
+
+    retry_dir = run_dir / "retry_blind_batches"
+    if retry_dir.exists():
+        for f in retry_dir.glob("*.json"):
+            f.unlink()
+
+    if retry_envelopes:
+        retry_dir.mkdir(parents=True, exist_ok=True)
+        envs = [{"sm_he": k, "items": val} for k, val in retry_envelopes.items()]
+        cur: list[dict[str, Any]] = []
+        c_idx = 0
+        for env in envs:
+            if cur and len(json.dumps(cur + [env], ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > MAX_BLIND_RETRY_BYTES:
+                c_idx += 1
+                (retry_dir / f"retry_blind_{c_idx:02d}.json").write_text(
+                    json.dumps(cur, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+                )
+                cur = [env]
+            else:
+                cur.append(env)
+        if cur:
+            c_idx += 1
+            (retry_dir / f"retry_blind_{c_idx:02d}.json").write_text(
+                json.dumps(cur, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+            )
+        total_missing = sum(len(x["items"]) for x in envs)
+        print(f"BLIND CHECK FAILED: {total_missing} blind item(s) missing/invalid -> {retry_dir} ({c_idx} chunk(s)).")
+        return 2
+
+    print(f"BLIND CHECK PASSED: All {len(internal_mapping)} blind verdict(s) present and well-formed.")
+    return 0
+
+
+def scan_post_merge() -> int:
+    """
+    Scans assembled `data/` shards and `data/audits/audits.json` to populate
+    `local_db/logs/pipeline_issues.jsonl` and `INVESTIGATION_SUMMARY.md` with
+    scholarly follow-up items (unmatched cues, circle-marked refs, rejected Sefaria
+    auto-links, girsa variants, and low-nikud segments).
+    """
+    issues: list[dict[str, Any]] = []
+
+    audits_file = DATA_DIR / "audits" / "audits.json"
+    if audits_file.exists():
+        audits = json.loads(audits_file.read_text(encoding="utf-8")).get("audits", [])
+        for a in audits:
+            aid = a["audit_id"]
+            c_cls = a["connection_class"]
+            verdict = a["verdict"]
+            ev = a.get("blind_agent_evaluation") or {}
+            bi = a.get("blind_inputs") or {}
+
+            if c_cls == "citation" and verdict == "rejected":
+                issues.append({
+                    "stage": "post-merge",
+                    "severity": "investigate",
+                    "issue_type": "rejected_sefaria_autolink",
+                    "target_id": f"{bi.get('shem_mishmuel_ref')} -> {bi.get('candidate_sefaria_ref')}",
+                    "dedup_key": f"rejected_autolink:{aid}",
+                    "detail": f"Rejected upstream link ({aid}): {ev.get('notes') or ev.get('independent_target_claim_he', '')}",
+                })
+            elif c_cls == "citation" and verdict == "accepted_with_girsa_note":
+                issues.append({
+                    "stage": "post-merge",
+                    "severity": "info",
+                    "issue_type": "girsa_variant_detected",
+                    "target_id": f"{bi.get('shem_mishmuel_ref')} -> {bi.get('candidate_sefaria_ref')}",
+                    "dedup_key": f"girsa_variant:{aid}",
+                    "detail": ev.get("notes", "Girsa variant noted."),
+                })
+
+    for sp in sorted((DATA_DIR / "maamarim").rglob("*.json")):
+        doc = json.loads(sp.read_text(encoding="utf-8"))
+        mid = doc["maamar_id"]
+        cit_segs = {c["seg_index"] for c in doc["citations"]}
+
+        for c in doc["citations"]:
+            if c["verification"]["status"] == "unconfirmed_marked_circle":
+                issues.append({
+                    "stage": "post-merge",
+                    "severity": "investigate",
+                    "issue_type": "external_or_unconfirmed_source",
+                    "target_id": f"{mid}:seg{c['seg_index']} ({c['display_ref_he']})",
+                    "dedup_key": f"unconfirmed_circle:{c['citation_id']}",
+                    "detail": f"Marked with ○ circle: '{c['source_anchor']['exact_text']}' ({c['display_ref_he']}).",
+                })
+
+        for seg in doc["segments"]:
+            s_i = seg["seg_index"]
+            raw = seg["source_raw"]
+            m_cue = EXPLICIT_CUE_RE.search(raw)
+            if m_cue and s_i not in cit_segs:
+                snippet = raw[max(0, m_cue.start() - 15) : min(len(raw), m_cue.end() + 55)]
+                issues.append({
+                    "stage": "post-merge",
+                    "severity": "investigate",
+                    "issue_type": "unmatched_citation_cue",
+                    "target_id": f"{mid}:seg{s_i}",
+                    "dedup_key": f"unmatched_cue:{mid}:{s_i}",
+                    "detail": f"Explicit cue '{m_cue.group(0)}' without linked Sefaria citation: \"{snippet}\"",
+                })
+
+            voc, tot, ratio = nikud_word_ratio(seg["source_nikud"])
+            if tot >= 12 and ratio < 0.65:
+                issues.append({
+                    "stage": "post-merge",
+                    "severity": "investigate",
+                    "issue_type": "low_nikud_segment",
+                    "target_id": f"{mid}:seg{s_i}",
+                    "dedup_key": f"low_nikud:{mid}:{s_i}",
+                    "detail": f"Only {voc}/{tot} ({ratio:.0%}) non-abbreviation Hebrew words carry nikud.",
+                })
+
+    added = append_issues(issues)
+    write_summary_markdown()
+    print(f"POST-MERGE SCAN COMPLETE: {added} new investigation item(s) logged -> {ISSUES_JSONL} & {SUMMARY_MD}")
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Verify stage outputs, build retry batches & log failures")
+    ap.add_argument("--stage", required=True, choices=["ingest", "author", "blind", "post-merge"])
+    ap.add_argument("--run-dir", default=None, help="Path to local_db/runs/<run_id>")
+    args = ap.parse_args()
+
+    if args.stage in ("ingest", "author", "blind") and not args.run_dir:
+        ap.error(f"--run-dir is required for --stage {args.stage}")
+
+    if args.stage == "ingest":
+        return check_ingest_stage(Path(args.run_dir))
+    if args.stage == "author":
+        return check_author_stage(Path(args.run_dir))
+    if args.stage == "blind":
+        return check_blind_stage(Path(args.run_dir))
+    return scan_post_merge()
+
+
+if __name__ == "__main__":
+    sys.exit(main())
