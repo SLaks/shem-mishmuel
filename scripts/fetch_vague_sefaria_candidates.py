@@ -1,0 +1,1004 @@
+#!/usr/bin/env python3
+"""
+Harvest & rank candidate Sefaria primary sources for all 88 vague-reference items
+in `local_db/vague_refs_inventory.json`.
+
+Steps:
+  1. Inspect Sefaria index schemas (/api/v2/raw/index/<book>) for Kabbalah, Kitvei HaArizal,
+     Halacha/Poskim, Rishonim/Commentaries, and Chassidic works to get exact leaf refs.
+  2. Query Sefaria /api/search-wrapper with targeted 3-6 word Hebrew motif queries.
+  3. Fetch & cache /api/texts/<ref>?context=0&pad=0 (with full `heRef` / `heSectionRef`)
+     into `local_db/sefaria_raw/vague_sources/` and ingest into `local_db/sefaria.sqlite`.
+  4. Rank top 1-3 Sefaria candidates per vague-reference item using plene/acronym-normalized
+     overlap + search boost, centering a 320-char excerpt around the matching clause,
+     and write `local_db/vague_candidates_shortlist.json`.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import re
+import sqlite3
+import sys
+import time
+import urllib.parse
+import urllib.request
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent
+INVENTORY_PATH = ROOT / "local_db" / "vague_refs_inventory.json"
+VAGUE_RAW_DIR = ROOT / "local_db" / "sefaria_raw" / "vague_sources"
+IDX_DIR = VAGUE_RAW_DIR / "indexes"
+TXT_DIR = VAGUE_RAW_DIR / "texts"
+SRCH_DIR = VAGUE_RAW_DIR / "searches"
+DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
+SHORTLIST_PATH = ROOT / "local_db" / "vague_candidates_shortlist.json"
+
+HEADERS = {
+    "User-Agent": "ShemMiShmuelStudyApp/1.0 (Local Torah Study; Zero-Commercial)",
+    "Accept": "application/json",
+}
+
+NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
+HTML_RE = re.compile(r"<[^>]+>")
+NON_HEB_RE = re.compile(r"[^\u05D0-\u05EA\s]")
+
+BOOKS_TO_INDEX: list[tuple[str, list[str]]] = [
+    # (Sefaria index title, leaf ref keywords to auto-fetch)
+    ("Sha'ar HaPesukim", ["ecclesiastes", "bereishit", "bereshit", "vayeshev", "miketz", "vayetzei", "toldot", "lech lecha", "chayei sarah", "vaera", "va'era", "shemot", "yitro", "kedoshim", "vayechi", "balak", "judges", "kings i", "psalms"]),
+    ("Sefer HaLikkutim", ["bereishit", "bereshit", "vayeshev", "miketz", "shemot", "vaera", "vayikra", "chukat", "chukat", "kohelet", "ecclesiastes", "shoftim", "judges", "tehillim", "psalms"]),
+    ("Pri Etz Chaim", ["chanukah", "hanukkah", "shabbat", "sabbath", "teffilin", "tefillin", "rosh chodesh", "new month", "shema", "kiddush", "moed", "moadim", "prayer", "afternoon"]),
+    ("Sha'ar HaKavanot", ["chanukah", "hanukkah", "shabbat", "sabbath", "tefillin", "shema", "pesach", "passover", "evening prayers", "afternoon prayers"]),
+    ("Sha'ar HaGilgulim", ["introduction", "1", "2", "11", "22", "29", "32", "36", "37", "38"]),
+    ("Etz Chaim", ["gate 39", "gate 40", "gate 42", "gate 47", "gate 48", "gate 49", "gate 50", "שער"]),
+    ("Sefer Yetzirah", ["5"]),
+    ("Tikkunei Zohar", ["introduction", "tikkun", "13", "21"]),
+    ("Zohar Chadash", ["midrash haneelam", "bereshit", "vayeshev"]),
+    ("Zohar", ["bereshit", "lech lecha", "chayei sarah", "vayetzei", "vayeshev", "miketz", "vayechi", "beshalach", "terumah", "vayakhel", "pekudei", "kedoshim", "emor", "pinchas"]),
+    ("Pardes Rimmonim", ["8", "23"]),
+    ("Beit Yosef", ["orachchaim", "orach chaim", "670", "673", "695", "38", "262"]),
+    ("Tur", ["orach chaim", "670", "695"]),
+    ("Turei Zahav on Shulchan Arukh, Orach Chayim", ["670", "673", "695"]),
+    ("Magen Avraham", ["38", "262", "555", "670", "672", "673", "695"]),
+    ("Levush Malkhut", ["670", "695"]),
+    ("Kli Yakar", ["exodus 3", "genesis 21", "genesis 37", "genesis 38"]),
+    ("Or HaChaim", ["exodus 3", "genesis 21", "genesis 37", "genesis 38", "genesis 26"]),
+    ("Rabbeinu Bahya", ["bereshit 2", "bereshit 21", "bereshit 37", "shemot 3", "genesis 2", "genesis 21", "genesis 37", "exodus 3"]),
+    ("Chizkuni", ["genesis 37", "exodus 3"]),
+    ("Sforno", ["genesis 37", "exodus 3"]),
+    ("Ba'al HaTurim", ["genesis 21", "genesis 37", "exodus 3"]),
+    ("Daat Zekenim", ["genesis 21", "genesis 37"]),
+    ("Tanya", ["iggeret hakodesh", "likkutei amarim"]),
+    ("Torah Or", ["vayeshev", "miketz", "chanukah", "hanukkah"]),
+    ("Likkutei Torah", ["bereshit", "vayikra", "bamidbar", "devarim"]),
+    ("Shenei Luchot HaBrit", ["vayeshev", "chanukah", "torah shebikhtav", "masechet"]),
+    ("Chovot HaLevavot", ["introduction", "gate", "treatise"]),
+    ("Sefer HaIkkarim", ["maamar 4", "book 4"]),
+    ("Chiddushei Agadot", ["shabbat", "yoma", "bava batra"]),
+    ("Maharsha on Shabbat", ["21b"]),
+    ("Maharsha on Yoma", ["22b"]),
+    ("Maharsha on Bava Batra", ["12a"]),
+    ("Ran on Shabbat", ["21b"]),
+    ("Beit HaLevi on the Torah", ["vayeshev", "lech lecha", "miketz"]),
+]
+
+EXPLICIT_TEXT_REFS: list[str] = [
+    "Sha'ar HaPesukim, Book of Ecclesiastes 8",
+    "Sha'ar HaPesukim, Book of Ecclesiastes 9",
+    "Sha'ar HaPesukim, Parashat Lech Lecha",
+    "Sha'ar HaPesukim, Parashat Chayei Sarah",
+    "Sha'ar HaPesukim, Parashat Vayechi",
+    "Sha'ar HaPesukim, Parashat Balak",
+    "Sha'ar HaPesukim, Book of Judges",
+    "Sha'ar HaPesukim, Book of Kings I",
+    "Sha'ar HaPesukim, Book of Psalms",
+    "Sha'ar HaKavanot, Sermons on the Festival of Hanukkah",
+    "Sha'ar HaKavanot, Sermons on the Order of the Sabbath",
+    "Sha'ar HaKavanot, Sermons on Receiving the Sabbath",
+    "Hasagot HaRa'avad on Mishneh Torah, Repentance 3:7",
+    "Mishneh Torah, Repentance 3:7",
+    "Mishneh Torah, Kings and Wars 12:4",
+    "Mishneh Torah, Scroll of Esther and Hanukkah 3",
+    "Mishneh Torah, Scroll of Esther and Hanukkah 4",
+    "Shulchan Arukh, Orach Chayim 670",
+    "Shulchan Arukh, Orach Chayim 672",
+    "Shulchan Arukh, Orach Chayim 673",
+    "Shulchan Arukh, Orach Chayim 695",
+    "Shulchan Arukh, Orach Chayim 38",
+    "Shulchan Arukh, Orach Chayim 262",
+    "Shulchan Arukh, Orach Chayim 263",
+    "Beit Yosef, Orach Chaim 670",
+    "Beit Yosef, Orach Chaim 671",
+    "Beit Yosef, Orach Chaim 672",
+    "Beit Yosef, Orach Chaim 673",
+    "Beit Yosef, Orach Chaim 695",
+    "Beit Yosef, Orach Chaim 38",
+    "Tur, Orach Chaim 670",
+    "Tur, Orach Chaim 673",
+    "Tur, Orach Chaim 695",
+    "Magen Avraham 670",
+    "Magen Avraham 672",
+    "Magen Avraham 673",
+    "Magen Avraham 695",
+    "Magen Avraham 38",
+    "Magen Avraham 262",
+    "Magen Avraham 555",
+    "Tosafot on Shabbat 21b",
+    "Tosafot on Yoma 22b",
+    "Tosafot on Yoma 28b",
+    "Tosafot on Bava Batra 12a",
+    "Rashi on Genesis 18:2",
+    "Rashi on Genesis 21:8",
+    "Rashi on Genesis 37:2",
+    "Rashi on Exodus 3:3",
+    "Rashi on Shabbat 12b",
+    "Rashi on Shabbat 130a",
+    "Rashi on Yoma 28b",
+    "Rashi on Zechariah 9:13",
+    "Rashbam on Pesachim 116b",
+    "Radak on Zechariah 9:13",
+    "Metzudat David on Zechariah 9:13",
+    "Ramban on Genesis 26:5",
+    "Ramban on Genesis 37",
+    "Ramban on Leviticus 18:25",
+    "Ramban on Numbers 8:2",
+    "Ramban on Deuteronomy 4:15",
+    "Torat HaAdam, Sha'ar HaGemul",
+    "Akeidat Yitzchak 30:1",
+    "Or HaChaim on Genesis 21",
+    "Or HaChaim on Genesis 37",
+    "Or HaChaim on Exodus 3",
+    "Kli Yakar on Genesis 21",
+    "Kli Yakar on Genesis 37",
+    "Kli Yakar on Exodus 3",
+    "Sforno on Genesis 37",
+    "Sforno on Exodus 3",
+    "Rabbeinu Bahya, Bereshit 2",
+    "Rabbeinu Bahya, Bereshit 21",
+    "Rabbeinu Bahya, Bereshit 37",
+    "Rabbeinu Bahya, Shemot 3",
+    "Ba'al HaTurim on Genesis 21",
+    "Ba'al HaTurim on Genesis 37",
+    "Ba'al HaTurim on Exodus 3",
+    "Daat Zekenim on Genesis 21",
+    "Daat Zekenim on Genesis 37",
+    "Yalkut Shimoni on Torah 95",
+    "Zohar, Bereshit",
+    "Zohar, Lech Lecha",
+    "Zohar, Chayei Sarah",
+    "Zohar, Vayetzei",
+    "Zohar, Vayeshev",
+    "Zohar, Miketz",
+    "Zohar, Vayechi",
+    "Zohar, Beshalach",
+    "Zohar, Terumah",
+    "Zohar, Vayakhel",
+    "Zohar, Pekudei",
+    "Zohar, Kedoshim",
+    "Zohar, Emor",
+    "Zohar, Pinchas",
+    "Pardes Rimmonim 8",
+    "Pardes Rimmonim 23",
+    "Gevurot Hashem 51",
+    "Gevurot Hashem 52",
+    "Gevurot Hashem 61",
+    "Gevurot Hashem 62",
+    "Chiddushei Agadot on Shabbat 21b",
+    "Chiddushei Agadot on Yoma 22b",
+    "Chiddushei Agadot on Bava Batra 12a",
+    "Tanya, Part I; Likkutei Amarim 2",
+    "Tanya, Part I; Likkutei Amarim 18",
+    "Tanya, Part I; Likkutei Amarim 19",
+    "Tanya, Part IV; Iggeret HaKodesh 27",
+    "Tanya, Part IV; Iggeret HaKodesh 28",
+    "Torah Or, Vayeshev",
+    "Torah Or, Miketz",
+    "Sefer Yetzirah 5",
+    "Sefer Yetzirah 5:2",
+    "Bereishit Rabbah 48",
+    "Bereishit Rabbah 48:9",
+    "Bereshit Rabbah 48:9",
+    "Matnot Kehunah on Bereishit Rabbah 48:9",
+    "Yoma 22b",
+    "Bava Batra 12a",
+    "Bava Kamma 17b",
+    "Eruvin 40b",
+    "Avot 5:20",
+    "Zechariah 9:13",
+    "Exodus 3:3",
+    "Psalms 34:20",
+    "Psalms 18:12",
+    "Isaiah 57:15",
+    "Yerushalmi Yoma 1:5",
+    "Siddur Sefard, Kabbalat Shabbat, Azamer BiShvachin",
+    "Siddur Ashkenaz, Weekday, Shacharit, Pesukei Dezimra",
+]
+
+# Targeted search queries for distinct motifs across the 88 vague items
+MOTIF_SEARCHES: list[tuple[str, str]] = [
+    ("shalt_adam", "שלט האדם באדם לרע לו מוציא חלקי הטוב"),
+    ("yavan_philosophers", "לא העמידו היוונים פילוסופים"),
+    ("shmanim_neshamot_chanukah", "פתילות ושמנים שאין מדליקין בהן בשבת מדליקין בחנוכה נשמות"),
+    ("ner_chanukah_achizat_chitzonim", "נר חנוכה אסור להשתמש לאורה אחיזה לחיצונים"),
+    ("asurah_na_merachok", "אסורה נא ואראה מרחוק"),
+    ("shana_acheret_kushya", "למה המתינו עד לשנה אחרת קבעום חנוכה"),
+    ("mishloach_manot_beracha", "אין מברכין על משלוח מנות"),
+    ("kaved_utechol_esav_yishmael", "כבד וטחול עשו וישמעאל"),
+    ("veorarti_banayich_tzion", "ועוררתי בניך ציון על בניך יון"),
+    ("teshuvah_erev_shabbat", "תענית בערב שבת תשובה"),
+    ("shabbat_kavta_ein_zakuk", "נר שבת כבתה אין זקוק לה"),
+    ("chanukah_behod", "חנוכה בהוד"),
+    ("matzah_lamaror_cherut", "הקדים מצה למרור אחר החירות"),
+    ("yavan_azut_kanamer", "יוונים מדת העזות כנמר"),
+    ("sam_el_yosachat", "שתי אותיות ראשונות ושתי אותיות אחרונות קדושה עשו"),
+    ("tevet_shevat_einayim", "טבת ושבט עינים עין ימין"),
+    ("tumah_dechuyah_nes_shmanim", "טומאה דחויה בציבור למה הוצרך לנס"),
+    ("yavan_shefichut_damim", "יון שפיכות דמים טומאה"),
+    ("mitah_kochot_hatumah_mistaleket", "ענין מיתה כחות הטומאה והנשמה אינה יכולה לסבול ומסתלקת"),
+    ("gilgul_esav", "גלגול עשו"),
+    ("kelev_ugedi_kayin_hevel", "הכלב והגדי שקפצו מראש הגג קין והבל"),
+    ("shloshah_yichudim_ner", "שלשה יחודים נר"),
+    ("arba_devarim_machshava_dibur", "יש באדם ארבעה דברים מחשבה ומהרהר להוציא משפתים"),
+    ("chanu_chaf_hei", "חנו בכף הא חנוכה"),
+    ("shacharit_arvit_katnut_mochin", "שחרית מוחין גדלות ערבית קטנות המוחין"),
+    ("rabot_raot_tzadik", "רבות רעות צדיק"),
+    ("yud_gimel_middot_notzer_chesed_chanukah", "יג מדות נוצר חסד חנוכה שמיני"),
+    ("olam_haba_guf_venefesh", "עולם הבא בגוף ונפש"),
+    ("lulev_sukkah_par_echad", "לא סוכה ולא לולב אלא פר אחד איל אחד"),
+    ("milah_yosef_yesod", "מילה יוסף צדיק יסוד עולם"),
+    ("yochanan_kohen_gadol_tzedoki", "יוחנן כהן גדול שמונים שנה נעשה צדוקי אכילת קדשים בלי כוונה"),
+    ("mitzrayim_klipat_shichechah", "מצרים קליפת שכחה"),
+    ("beer_sheva_vaavraham", "ויקראו אותה שבעה באר שבע"),
+    ("chochmah_koach_mah", "חכמה כח מה ביטול"),
+    ("lehodot_lecha_esek_hatorah", "להודות לך עסק התורה ברכת קריאת שמע"),
+    ("avraham_shleimut_atzmo", "צדיקים שקדמוהו הסתפקו בשלימות עצמם"),
+    ("yahrzeit_olah_bemadregah", "עולה בכל שנה ממדרגה למדרגה היארצייט"),
+    ("tzadikim_gerim_baolam_hazeh", "הצדיקים הם גרים בעולם הזה"),
+    ("danuhu_mechuyav_misha_shvatim", "מכירת יוסף דנוהו שהוא מחויב"),
+    ("ever_min_hachai_kodem_sheteitzei", "אבר מן החי קודם שתצא נפשה"),
+    ("kuf_lamed_shana_dor_hamabul", "דור המבול ק\"ל שנה אדם הראשון מכירת יוסף"),
+    ("shloshah_sarim_kaneh_veshet", "שר המשקים שר האופים שר הטבחים קנה ושט וורידין"),
+    ("yosef_tzadik_lehashiram", "צדיק יסוד עולם להיישירם יוסף"),
+    ("krias_yam_suf_mechirat_yosef", "קריעת ים סוף בזכות מכירת יוסף"),
+    ("avraham_lo_mal_mitzvat_milah", "אברהם קיים כל התורה ולמה לא מל"),
+    ("etimos_mukan", "נצב איטימום"),
+    ("higgamel_gematria_8", "ביום הגמל ה ג שמונה"),
+    ("shaul_beachat_david_beshtayim", "שאול באחת ועלתה לו דוד בשתים מלוכה"),
+    ("chacham_roeh_et_hanolad", "חכם עדיף מנביא רואה את הנולד"),
+    ("etz_hachaim_natuah_bemakom_chaim", "עץ החיים נטוע במקום חיים"),
+    ("yitzchak_nismat_ketz_chai", "נשמת יצחק נתעבר ביוסף קץ חי"),
+    ("arba_bigdei_lavan_shabbat", "ארבעה בגדי לבן שבת האר\"י"),
+    ("yosef_pagam_bayesod_baal_asherah", "בעל ואשירה זכר ונקבה דקליפה"),
+    ("tiferet_pnimiyut_haketer", "תפארת פנימיות הכתר"),
+    ("yemina_usmala_uveinayhu_kalah", "ימינא ושמאלא ובינייהו כלה"),
+    ("raavad_min_gan_eden", "ולמה קרא לזה מין גדולים וטובים ממנו"),
+    ("avel_tefillin_drabeinu_tam", "אבל תפילין דרבינו תם מוחין דאבא"),
+    ("yosef_vav_zeira", "יוסף ואו זעירא"),
+    ("asarah_harugei_malchut_mechirat_yosef", "עשרה הרוגי מלכות מכירת יוסף לא חטאו"),
+]
+
+
+def safe_name(s: str) -> str:
+    h = hashlib.md5(s.encode("utf-8")).hexdigest()[:8]
+    slug = re.sub(r"[^A-Za-z0-9_.-]+", "_", s).strip("_")[:80]
+    return f"{slug}_{h}"
+
+
+def http_get_json(url: str, retries: int = 2, timeout: int = 25) -> Any:
+    last_err: Exception | None = None
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except Exception as e:
+            last_err = e
+            if attempt + 1 < retries:
+                time.sleep(0.5 * (attempt + 1))
+    raise RuntimeError(f"GET {url} failed: {last_err}")
+
+
+def http_post_json(url: str, payload: dict[str, Any], timeout: int = 25) -> Any:
+    data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=data,
+        headers={**HEADERS, "Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def clean_he(text: str) -> str:
+    s = re.sub(r"<br\s*/?>", " ", str(text or ""))
+    s = HTML_RE.sub("", s)
+    s = s.replace("&nbsp;", " ").replace("&thinsp;", " ")
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def strip_nikud(s: str) -> str:
+    return NIKUD_RE.sub("", s)
+
+
+ABBR_NORM = {
+    'הקב"ה': "הקדוש ברוך הוא", 'שהקב"ה': "שהקדוש ברוך הוא",
+    'עוה"ב': "עולם הבא", 'לעוה"ב': "לעולם הבא",
+    'עוה"ז': "עולם הזה", 'בעוה"ז': "בעולם הזה",
+    'נ"ח': "נר חנוכה", 'מ"מ': "מכל מקום", 'י"ל': "יש לומר",
+    'ע"י': "על ידי", 'וע"י': "ועל ידי", 'ע"כ': "על כן", 'וע"כ': "ועל כן",
+    'ק"ש': "קריאת שמע", 'ר"ת': "רבינו תם", 'שפ"ד': "שפיכות דמים",
+    'ע"ז': "עבודה זרה", 'ג"ע': "גילוי עריות", 'יו"ט': "יום טוב",
+    'כמ"ש': "כמו שכתוב", 'א"ר': "אמר רבי", 'חז"ל': "חכמינו זכרונם לברכה",
+    'ז"ל': "זכרונם לברכה", 'ס"ם': "סמאל", 'בהמ"ק': "בית המקדש", 'ביהמ"ק': "בית המקדש",
+    'כה"ג': "כהן גדול", 'אדה"ר': "אדם הראשון", 'ב"ש': "בית שמאי", 'ב"ה': "בית הלל",
+    'ר"ח': "ראש חודש", 'ש"ק': "שבת קודש", 'אמה"ח': "אבר מן החי",
+}
+
+
+def norm_search_tokens(text: str) -> list[str]:
+    s = clean_he(text)
+    s = s.replace("״", '"').replace("׳", "'").replace("־", " ")
+    for k, v in ABBR_NORM.items():
+        if k in s:
+            s = s.replace(k, v)
+    s = strip_nikud(s)
+    s = NON_HEB_RE.sub(" ", s)
+    out = []
+    for w in s.split():
+        if len(w) < 2:
+            continue
+        # Mild plene normalization for scoring overlap against defective classical print
+        nw = re.sub(r"(?<=.)[וי](?=.)", "", w)
+        out.append(nw if len(nw) >= 2 else w)
+    return out
+
+
+def summarize_schema_nodes(node: dict[str, Any], prefix: str = "") -> list[dict[str, str]]:
+    out: list[dict[str, str]] = []
+    titles = node.get("titles", [])
+    en_title = (
+        node.get("title")
+        or node.get("sharedTitle")
+        or next((t["text"] for t in titles if t.get("lang") == "en" and t.get("primary")), "")
+        or node.get("key")
+        or ""
+    )
+    he_title = node.get("heTitle") or next(
+        (t["text"] for t in titles if t.get("lang") == "he" and t.get("primary")), ""
+    )
+    if prefix:
+        full_en = f"{prefix}, {en_title}" if en_title else prefix
+    else:
+        full_en = en_title
+    if "nodes" in node:
+        for child in node["nodes"]:
+            out.extend(summarize_schema_nodes(child, full_en))
+    elif full_en:
+        out.append({
+            "ref_prefix": full_en,
+            "he": he_title,
+            "depth": str(node.get("depth") or 2),
+        })
+    return out
+
+
+def fetch_index_cached(book: str) -> dict[str, Any] | None:
+    IDX_DIR.mkdir(parents=True, exist_ok=True)
+    fpath = IDX_DIR / f"{safe_name(book)}.json"
+    if fpath.exists():
+        try:
+            return json.loads(fpath.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    try:
+        enc = urllib.parse.quote(book.replace(" ", "_"))
+        data = http_get_json(f"https://www.sefaria.org/api/v2/raw/index/{enc}", retries=2, timeout=20)
+        if isinstance(data, dict) and not data.get("error"):
+            fpath.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+            return data
+    except Exception as e:
+        print(f"  [idx skip] {book}: {e}")
+    return None
+
+
+def fetch_text_cached(ref: str) -> dict[str, Any] | None:
+    TXT_DIR.mkdir(parents=True, exist_ok=True)
+    fpath = TXT_DIR / f"{safe_name(ref)}.json"
+    if fpath.exists():
+        try:
+            data = json.loads(fpath.read_text(encoding="utf-8"))
+            if data and not data.get("error"):
+                return data
+            return None
+        except Exception:
+            pass
+    try:
+        enc = urllib.parse.quote(ref.replace(" ", "_"))
+        data = http_get_json(
+            f"https://www.sefaria.org/api/texts/{enc}?commentary=0&context=0&pad=0",
+            retries=2,
+            timeout=25,
+        )
+        if isinstance(data, dict) and not data.get("error"):
+            fpath.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+            return data
+        fpath.write_text(json.dumps({"error": "empty_or_error", "ref": ref}), encoding="utf-8")
+    except Exception as e:
+        print(f"  [txt skip] {ref}: {e}")
+    return None
+
+
+def search_sefaria_cached(key: str, query: str) -> list[dict[str, Any]]:
+    SRCH_DIR.mkdir(parents=True, exist_ok=True)
+    fpath = SRCH_DIR / f"{safe_name(key)}.json"
+    if fpath.exists():
+        try:
+            return json.loads(fpath.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+
+    payloads = [
+        {"query": query, "size": 10, "type": "text", "field": "naive_lemmatizer", "slop": 12},
+        {"query": query, "size": 10, "type": "text", "field": "exact"},
+    ]
+    hits_out: list[dict[str, Any]] = []
+    for pl in payloads:
+        try:
+            res = http_post_json("https://www.sefaria.org/api/search-wrapper", pl, timeout=25)
+            raw_hits = (res.get("hits") or {}).get("hits") or []
+            if raw_hits:
+                for h in raw_hits:
+                    src = h.get("_source") or {}
+                    ref = src.get("ref") or h.get("_id") or ""
+                    he_ref = src.get("heRef") or ""
+                    cats = src.get("categories") or []
+                    hl = ((h.get("highlight") or {}).get("naive_lemmatizer") or (h.get("highlight") or {}).get("exact") or [""])[0]
+                    # Strip Sefaria ID trailing version tag if present
+                    ref_clean = ref.split(" (")[0].strip()
+                    if ref_clean and "Shem MiShmuel" not in ref_clean:
+                        hits_out.append({
+                            "ref": ref_clean,
+                            "heRef": he_ref,
+                            "categories": cats,
+                            "score": h.get("_score") or 0.0,
+                            "highlight": clean_he(hl),
+                        })
+                break
+        except Exception as e:
+            continue
+
+    fpath.write_text(json.dumps(hits_out, ensure_ascii=False, indent=2), encoding="utf-8")
+    return hits_out
+
+
+def flatten_text_with_refs(data: dict[str, Any]) -> list[tuple[str, str, str, str]]:
+    """Flatten Sefaria /api/texts response into [(seg_ref, he_ref, cat, he_text), ...]."""
+    base_ref = data.get("ref") or data.get("sectionRef") or ""
+    base_he = data.get("heRef") or data.get("heSectionRef") or ""
+    cats = data.get("categories") or []
+    cat = cats[0] if cats else (data.get("type") or "")
+    he_data = data.get("he")
+    results: list[tuple[str, str, str, str]] = []
+
+    def int_to_gem(n: int) -> str:
+        vals = [(400,"ת"),(300,"ש"),(200,"ר"),(100,"ק"),(90,"צ"),(80,"פ"),(70,"ע"),(60,"ס"),(50,"נ"),(40,"מ"),(30,"ל"),(20,"כ"),(10,"י"),(9,"ט"),(8,"ח"),(7,"ז"),(6,"ו"),(5,"ה"),(4,"ד"),(3,"ג"),(2,"ב"),(1,"א")]
+        r = n
+        o = ""
+        while r > 0:
+            if r == 15: o += "טו"; break
+            if r == 16: o += "טז"; break
+            for v, c in vals:
+                if r >= v: o += c; r -= v; break
+        return f"{o}׳" if len(o) == 1 else f"{o[:-1]}״{o[-1]}"
+
+    def rec(val: Any, ref: str, href: str) -> None:
+        if isinstance(val, str):
+            c = clean_he(val)
+            if len(c) >= 12:
+                results.append((ref, href, cat, c))
+        elif isinstance(val, list):
+            for idx, sub in enumerate(val, 1):
+                sep = ":" if re.search(r"\d+$", ref) else " "
+                hsep = ":" if re.search(r"[א-ת][׳״]?$", href) else " "
+                rec(sub, f"{ref}{sep}{idx}", f"{href}{hsep}{int_to_gem(idx)}" if href else "")
+
+    rec(he_data, base_ref, base_he)
+    return results
+
+
+def center_excerpt(he_text: str, query_tokens: set[str], max_len: int = 320) -> str:
+    cleaned = clean_he(he_text)
+    if len(cleaned) <= max_len:
+        return cleaned
+    words = [(m.group(0), m.start(), m.end()) for m in re.finditer(r"\S+", cleaned)]
+    best_i = 0
+    best_cnt = -1
+    win = 28
+    for i in range(max(1, len(words) - 6)):
+        sub = " ".join(w[0] for w in words[i : i + win])
+        toks = set(norm_search_tokens(sub))
+        cnt = len(toks & query_tokens)
+        if cnt > best_cnt:
+            best_cnt = cnt
+            best_i = i
+    start_char = words[max(0, best_i - 4)][1]
+    end_char = min(len(cleaned), start_char + max_len)
+    if end_char < len(cleaned):
+        sp = cleaned.rfind(" ", start_char, end_char)
+        if sp > start_char + 80:
+            end_char = sp
+    prefix = "..." if start_char > 0 else ""
+    suffix = "..." if end_char < len(cleaned) else ""
+    return f"{prefix}{cleaned[start_char:end_char]}{suffix}"
+
+
+GENERIC_CUE_WORDS = [
+    "איתא", "ידוע", "מבואר", "והקשו", "הקשו", "קשה", "תמהו", "מקשו", "דחקו",
+    "כתבו", "כתב", "פירשו", "אמרו", "הסכימו", "דברי", "בדברי", "עפי", "עפ",
+    "בספרים", "בספה", "הק", "בספר", "חכמי", "האמת", "בעלי", "המקובלים",
+    "במקובלים", "מקובלים", "בכתבי", "הארי", "והארי", "האריזל", "בלקוטי",
+    "בליקוטי", "התורה", "מהאריזל", "מהארי", "המפרשים", "המפורשים", "במפרשים",
+    "הראשונים", "האחרונים", "קושית", "בקושיית", "כידוע", "כמבואר", "כמש",
+    "עכתד", "זל", "זצל", "זצללהה", "וע", "וצל", "היינו", "שנאמר", "כתיב",
+]
+GENERIC_CUE_TOKENS: set[str] = set()
+for _gw in GENERIC_CUE_WORDS:
+    GENERIC_CUE_TOKENS.update(norm_search_tokens(_gw))
+
+
+def extract_anchor_content_tokens(anchor_text: str, cue: str) -> list[str]:
+    stripped = anchor_text.replace(cue, " ")
+    toks = [w for w in norm_search_tokens(stripped) if len(w) >= 2 and w not in GENERIC_CUE_TOKENS]
+    if not toks:
+        toks = [w for w in norm_search_tokens(anchor_text) if len(w) >= 2]
+    return toks
+
+
+def int_to_gem_simple(n: int) -> str:
+    vals = [
+        (400, "ת"), (300, "ש"), (200, "ר"), (100, "ק"), (90, "צ"), (80, "פ"), (70, "ע"),
+        (60, "ס"), (50, "נ"), (40, "מ"), (30, "ל"), (20, "כ"), (10, "י"), (9, "ט"),
+        (8, "ח"), (7, "ז"), (6, "ו"), (5, "ה"), (4, "ד"), (3, "ג"), (2, "ב"), (1, "א"),
+    ]
+    r = n
+    o = ""
+    while r > 0:
+        if r == 15:
+            o += "טו"
+            break
+        if r == 16:
+            o += "טז"
+            break
+        for v, c in vals:
+            if r >= v:
+                o += c
+                r -= v
+                break
+    return f"{o}׳" if len(o) == 1 else f"{o[:-1]}״{o[-1]}"
+
+
+BOOK_HE_FALLBACKS: list[tuple[str, str]] = sorted([
+    ("Sha'ar HaPesukim", "שער הפסוקים"),
+    ("Sha'ar HaKavanot", "שער הכוונות"),
+    ("Sha'ar HaGilgulim", "שער הגלגולים"),
+    ("Pri Etz Chaim", "פרי עץ חיים"),
+    ("Sefer HaLikkutim", "ספר הליקוטים"),
+    ("Etz Chaim", "עץ חיים"),
+    ("Sefer Yetzirah", "ספר יצירה"),
+    ("Tikkunei Zohar", "תיקוני זוהר"),
+    ("Zohar Chadash", "זוהר חדש"),
+    ("Zohar", "זוהר הקדוש"),
+    ("Pardes Rimmonim", "פרדס רימונים"),
+    ("Beit Yosef", "בית יוסף"),
+    ("Tur", "טור"),
+    ("Turei Zahav on Shulchan Arukh, Orach Chayim", "טורי זהב על שולחן ערוך אורח חיים"),
+    ("Magen Avraham", "מגן אברהם"),
+    ("Shulchan Arukh, Orach Chayim", "שולחן ערוך אורח חיים"),
+    ("Hasagot HaRa'avad on Mishneh Torah", "השגות הראב\"ד על משנה תורה"),
+    ("Mishneh Torah", "רמב\"ם משנה תורה"),
+    ("Or HaChaim", "אור החיים"),
+    ("Kli Yakar", "כלי יקר"),
+    ("Sforno", "ספורנו"),
+    ("Rabbeinu Bahya", "רבינו בחיי"),
+    ("Ba'al HaTurim", "בעל הטורים"),
+    ("Daat Zekenim", "דעת זקנים"),
+    ("Chizkuni", "חזקוני"),
+    ("Torat HaAdam", "תורת האדם"),
+    ("Chovot HaLevavot", "חובות הלבבות"),
+    ("Duties of the Heart", "חובות הלבבות"),
+    ("Sefer HaIkkarim", "ספר העיקרים"),
+    ("Akeidat Yitzchak", "עקידת יצחק"),
+    ("Gevurot Hashem", "גבורות ה'"),
+    ("Chiddushei Agadot", "חידושי אגדות מהר\"ל"),
+    ("Ner Mitzvah", "נר מצוה"),
+    ("Gur Aryeh", "גור אריה"),
+    ("Tiferet Yisrael", "תפארת ישראל"),
+    ("Netzach Yisrael", "נצח ישראל"),
+    ("Avodat Yisrael", "עבודת ישראל"),
+    ("Beit Yaakov", "בית יעקב"),
+    ("Be'er Mayim Chaim", "באר מים חיים"),
+    ("Peri Tzadik", "פרי צדיק"),
+    ("Tiferet Shlomo", "תפארת שלמה"),
+    ("Ohev Yisrael", "אוהב ישראל"),
+    ("Bnei Yissaschar", "בני יששכר"),
+    ("Shenei Luchot HaBerit", "שני לוחות הברית (של\"ה)"),
+    ("Shenei Luchot HaBrit", "שני לוחות הברית (של\"ה)"),
+    ("Resisei Layla", "רסיסי לילה"),
+    ("Derekh Mitzvotekha", "דרך מצותיך"),
+    ("Tanya", "תניא"),
+    ("Torah Or", "תורה אור"),
+    ("Likkutei Torah", "ליקוטי תורה"),
+], key=lambda x: -len(x[0]))
+
+
+def fallback_he_ref(sref: str) -> str:
+    if sref == "Sha'ar HaPesukim, Book of Ecclesiastes 8-9":
+        return "שער הפסוקים, ספר קהלת ח׳–ט׳"
+    for pref, he_name in BOOK_HE_FALLBACKS:
+        if sref.startswith(pref):
+            tail = sref[len(pref):].strip(", ")
+            nums = [int_to_gem_simple(int(n)) for n in re.findall(r"\d+", tail)]
+            if nums:
+                return f"{he_name} {':'.join(nums)}"
+            return he_name
+    return ""
+
+
+def main() -> int:
+    for d in (VAGUE_RAW_DIR, IDX_DIR, TXT_DIR, SRCH_DIR):
+        d.mkdir(parents=True, exist_ok=True)
+
+    inv = json.loads(INVENTORY_PATH.read_text(encoding="utf-8"))
+    items = inv["items"]
+    print(f"Loaded {len(items)} vague-reference items to ground.", flush=True)
+
+    missing_idx = [b for b, _ in BOOKS_TO_INDEX if not (IDX_DIR / f"{safe_name(b)}.json").exists()]
+    missing_explicit = [r for r in EXPLICIT_TEXT_REFS if not (TXT_DIR / f"{safe_name(r)}.json").exists()]
+    if missing_idx or missing_explicit:
+        try:
+            http_get_json("https://www.sefaria.org/api/v2/raw/index/Sha%27ar_HaPesukim", retries=1, timeout=6)
+            print(f"Network check OK ({len(missing_idx)} new indexes, {len(missing_explicit)} explicit refs to fetch).", flush=True)
+        except Exception as e:
+            print(f"NETWORK BLOCKED OR UNREACHABLE: {e}", flush=True)
+            return 3
+
+    print("1. Fetching Sefaria index schemas to resolve exact sub-node refs...", flush=True)
+    discovered_refs: set[str] = set(EXPLICIT_TEXT_REFS)
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        idx_futs = {pool.submit(fetch_index_cached, b): (b, kws) for b, kws in BOOKS_TO_INDEX}
+        for fut in as_completed(idx_futs):
+            b, kws = idx_futs[fut]
+            idx_doc = fut.result()
+            if not idx_doc or "schema" not in idx_doc:
+                continue
+            leaves = summarize_schema_nodes(idx_doc["schema"])
+            matched_leaves = 0
+            for lf in leaves:
+                rp = lf["ref_prefix"]
+                rp_low = rp.lower()
+                if any(kw in rp_low for kw in kws) or len(leaves) <= 3:
+                    discovered_refs.add(rp)
+                    matched_leaves += 1
+            print(f"  {b}: {len(leaves)} leaf nodes ({matched_leaves} matched)")
+
+    print(f"2. Loading {len(MOTIF_SEARCHES)} cached motif search lists...")
+    search_hits_by_motif: dict[str, list[dict[str, Any]]] = {}
+    section_refs_from_search: set[str] = set()
+    for key, q in MOTIF_SEARCHES:
+        sp = SRCH_DIR / f"{safe_name(key)}.json"
+        if sp.exists():
+            try:
+                hits = json.loads(sp.read_text(encoding="utf-8"))
+            except Exception:
+                hits = []
+        else:
+            hits = []
+        search_hits_by_motif[key] = hits
+        for h in hits[:4]:
+            ref = h["ref"]
+            sec_ref = re.sub(r":\d+$", "", ref)
+            section_refs_from_search.add(sec_ref)
+            section_refs_from_search.add(ref)
+
+    all_text_refs = sorted(discovered_refs | section_refs_from_search)
+    print(f"3. Fetching/loading {len(all_text_refs)} Sefaria text sections into local cache...")
+    fetched_texts: list[dict[str, Any]] = []
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        tfuts = {pool.submit(fetch_text_cached, r): r for r in all_text_refs}
+        for fut in as_completed(tfuts):
+            res = fut.result()
+            if res and res.get("he"):
+                fetched_texts.append(res)
+    print(f"   Loaded {len(fetched_texts)} non-empty Sefaria text sections.")
+
+    print("4. Indexing harvested segments into local_db/sefaria.sqlite + seg_he_refs...")
+    conn = sqlite3.connect(str(DB_PATH))
+    cur = conn.cursor()
+    cur.execute(
+        """
+        CREATE TABLE IF NOT EXISTS seg_he_refs (
+            sefaria_ref TEXT PRIMARY KEY,
+            he_ref TEXT NOT NULL
+        )
+        """
+    )
+    existing_refs = {r[0] for r in cur.execute("SELECT sefaria_ref FROM segments")}
+    existing_he_refs = {r[0]: r[1] for r in cur.execute("SELECT sefaria_ref, he_ref FROM seg_he_refs")}
+
+    new_segments: list[tuple[Any, ...]] = []
+    new_fts: list[tuple[str, str, str]] = []
+    new_he_refs: list[tuple[str, str]] = []
+
+    def classify_simple(ref: str, cat_raw: str) -> tuple[str, str, str, str, str]:
+        cl = cat_raw.lower()
+        if any(x in ref for x in (
+            "Sha'ar", "Pri Etz Chaim", "Etz Chaim", "Sefer HaLikkutim", "Sefer HaLikutim",
+            "Zohar", "Tikkunei", "Sefer Yetzirah", "Pardes Rimmonim", "Seder Zemirot", "Siddur"
+        )) or cl == "kabbalah":
+            return (ref.split(",")[0], "מקובלים / האריז\"ל", "zohar_kabbalah", "kabbalah_rishonim", "זוהר וקבלה")
+        if any(x in ref for x in (
+            "Beit Yosef", "Tur", "Turei Zahav", "Magen Avraham", "Shulchan Arukh", "Mishneh Torah",
+            "Hasagot HaRa'avad", "Rashi", "Rashbam", "Radak", "Metzudat", "Ramban", "Torat HaAdam",
+            "Sforno", "Or HaChaim", "Kli Yakar", "Rabbeinu Bahya", "Rabeinu Bahya", "Ba'al HaTurim",
+            "Baal HaTurim", "Daat Zekenim", "Chizkuni", "Maharsha", "Ran", "Ra'avad", "Abudraham",
+            "Akeidat Yitzchak", "Chovot HaLevavot", "Duties of the Heart", "Sefer HaIkkarim", "Levush"
+        )) or cl in ("halakhah", "commentary", "jewish thought"):
+            return (ref.split(",")[0].split(" on ")[0], "ראשונים ופוסקים", "rishonim", "kabbalah_rishonim", "ראשונים ופוסקים")
+        if "maharal" in cl or any(x in ref for x in ("Ner Mitzvah", "Gur Aryeh", "Gevurot Hashem", "Chiddushei Agadot", "Netzach Yisrael", "Tiferet Yisrael")):
+            return (ref.split(",")[0], "מהר\"ל מפראג", "maharal", "maharal", "תורת המהר\"ל מפראג")
+        if cl == "tanakh":
+            return (ref.split()[0], "תנ\"ך", "tanach", "kabbalah_rishonim", "תנ\"ך")
+        if cl == "talmud":
+            return (ref.split()[0], "תלמוד בבלי", "bavli", "kabbalah_rishonim", "תלמוד בבלי")
+        if cl == "midrash":
+            return (ref.split(",")[0], "חז\"ל", "midrash_aggadah", "kabbalah_rishonim", "מדרשי חז\"ל")
+        return (ref.split(",")[0], "ספרי המחשבה והחסידות", "chassidus_acharonim", "classic_chassidus", "ספרי חסידות")
+
+    # Local in-memory store for ranking: ref -> (he_ref, cat, he_text, norm_tok_seq, norm_tok_counter)
+    cand_pool: dict[str, tuple[str, str, str, list[str], Counter[str]]] = {}
+
+    for sref, cat, he_txt in cur.execute("SELECT sefaria_ref, category, he_text FROM segments"):
+        if "Shem MiShmuel" in sref or len(he_txt) < 12:
+            continue
+        href = existing_he_refs.get(sref) or fallback_he_ref(sref)
+        toks = norm_search_tokens(he_txt)
+        if toks:
+            cand_pool[sref] = (href, cat, he_txt, toks, Counter(toks))
+
+    for tdoc in fetched_texts:
+        for sref, href, cat_raw, he_txt in flatten_text_with_refs(tdoc):
+            if not sref or "Shem MiShmuel" in sref:
+                continue
+            final_href = href or fallback_he_ref(sref)
+            if final_href and sref not in existing_he_refs:
+                existing_he_refs[sref] = final_href
+                new_he_refs.append((sref, final_href))
+            cons = re.sub(r"\s+", " ", NON_HEB_RE.sub(" ", strip_nikud(he_txt))).strip()
+            toks = norm_search_tokens(he_txt)
+            if not cons or not toks:
+                continue
+            book_he, author_he, cat, stream, stream_lbl = classify_simple(sref, cat_raw)
+            cand_pool[sref] = (final_href, cat, he_txt, toks, Counter(toks))
+            if sref not in existing_refs:
+                existing_refs.add(sref)
+                url = f"https://www.sefaria.org/{sref.strip().replace(' ', '_').replace(':', '.')}"
+                ws = cons.split()
+                shingles = " ".join("_".join(ws[i : i + 4]) for i in range(max(0, len(ws) - 3)))
+                new_segments.append((sref, url, book_he, author_he, cat, stream, stream_lbl, he_txt, cons, len(ws)))
+                new_fts.append((sref, cons, shingles))
+
+    # Synthesize combined span entry for Sha'ar HaPesukim, Book of Ecclesiastes 8-9
+    k8 = "Sha'ar HaPesukim, Book of Ecclesiastes 8"
+    k9 = "Sha'ar HaPesukim, Book of Ecclesiastes 9"
+    k89 = "Sha'ar HaPesukim, Book of Ecclesiastes 8-9"
+    if k8 in cand_pool and k9 in cand_pool:
+        combined_he = f"{cand_pool[k8][2]} {cand_pool[k9][2]}".strip()
+        combined_toks = norm_search_tokens(combined_he)
+        combined_cons = re.sub(r"\s+", " ", NON_HEB_RE.sub(" ", strip_nikud(combined_he))).strip()
+        combined_href = "שער הפסוקים, ספר קהלת ח׳–ט׳"
+        combined_url = "https://www.sefaria.org/Sha'ar_HaPesukim,_Book_of_Ecclesiastes.8"
+        cand_pool[k89] = (combined_href, "zohar_kabbalah", combined_he, combined_toks, Counter(combined_toks))
+        existing_he_refs[k89] = combined_href
+        cur.execute("INSERT OR REPLACE INTO seg_he_refs VALUES (?, ?)", (k89, combined_href))
+        ws89 = combined_cons.split()
+        sh89 = " ".join("_".join(ws89[i : i + 4]) for i in range(max(0, len(ws89) - 3)))
+        if k89 not in existing_refs:
+            existing_refs.add(k89)
+            cur.execute(
+                "INSERT OR IGNORE INTO segments VALUES (?,?,?,?,?,?,?,?,?,?)",
+                (k89, combined_url, "שער הפסוקים", "רבי חיים ויטאל (מהרח\"ו משם האריז\"ל)", "zohar_kabbalah", "kabbalah_rishonim", "זוהר וקבלה", combined_he, combined_cons, len(ws89)),
+            )
+            cur.execute("INSERT INTO segments_fts VALUES (?,?,?)", (k89, combined_cons, sh89))
+
+    if new_segments:
+        cur.executemany("INSERT OR IGNORE INTO segments VALUES (?,?,?,?,?,?,?,?,?,?)", new_segments)
+        cur.executemany("INSERT INTO segments_fts VALUES (?,?,?)", new_fts)
+    if new_he_refs:
+        cur.executemany("INSERT OR IGNORE INTO seg_he_refs VALUES (?,?)", new_he_refs)
+    conn.commit()
+    conn.close()
+    print(f"   Added {len(new_segments)} new segments and {len(new_he_refs)} he_refs to sefaria.sqlite (cand_pool={len(cand_pool):,}).")
+
+    print("5. Building BM25 inverted index over cand_pool and ranking top 5 candidates per vague item...")
+    postings: dict[str, list[str]] = defaultdict(list)
+    df: Counter[str] = Counter()
+    doc_lens: dict[str, int] = {}
+    doc_bigrams: dict[str, set[tuple[str, str]]] = {}
+    doc_trigrams: dict[str, set[tuple[str, str, str]]] = {}
+    for sref, (_href, _cat, _htxt, toks, cnt) in cand_pool.items():
+        doc_lens[sref] = max(1, len(toks))
+        for w in cnt:
+            df[w] += 1
+            postings[w].append(sref)
+    n_docs = max(1, len(cand_pool))
+    avgdl = sum(doc_lens.values()) / n_docs
+    idf = {w: math.log((n_docs + 1) / (d + 1)) + 1.0 for w, d in df.items()}
+
+    K1 = 1.5
+    B_NORM = 0.75
+
+    def bm25_tf(tf: int, dl: int) -> float:
+        return (tf * (K1 + 1.0)) / (tf + K1 * (1.0 - B_NORM + B_NORM * (dl / avgdl)))
+
+    LURIANIC_BOOKS = ("Sha'ar HaPesukim", "Sefer HaLikkutim", "Sefer HaLikutim", "Pri Etz Chaim", "Sha'ar HaKavanot", "Sha'ar HaGilgulim", "Etz Chaim", "Siddur")
+    KABBALAH_BOOKS = LURIANIC_BOOKS + ("Zohar", "Sefer Yetzirah", "Tikkunei Zohar", "Pardes Rimmonim", "Shenei Luchot")
+    MEFARSHIM_BOOKS = (
+        "Rashi", "Rashbam", "Ramban", "Tosafot", "Ran", "Radak", "Metzudat", "Beit Yosef",
+        "Tur", "Turei Zahav", "Magen Avraham", "Shulchan Arukh", "Mishneh Torah", "Hasagot HaRa'avad",
+        "Torat HaAdam", "Or HaChaim", "Kli Yakar", "Sforno", "Rabbeinu Bahya", "Rabeinu Bahya",
+        "Ba'al HaTurim", "Baal HaTurim", "Daat Zekenim", "Chizkuni", "Akeidat Yitzchak",
+        "Chovot HaLevavot", "Duties of the Heart", "Sefer HaIkkarim", "Maharsha", "Ner Mitzvah",
+        "Gevurot Hashem", "Gur Aryeh", "Chiddushei Agadot", "Netzach Yisrael", "Tiferet Yisrael",
+    )
+    CHASSIDIC_HOMILETIC = ("Beit Yaakov", "Be'er Mayim Chaim", "Peri Tzadik", "Tiferet Shlomo", "Avodat Yisrael", "Ohev Yisrael", "Resisei Layla", "Mei HaShiloach")
+
+    shortlist_items: list[dict[str, Any]] = []
+    for it in items:
+        anc_text = it["source_anchor"]["exact_text"]
+        cue = it["cue"]
+        anc_toks = extract_anchor_content_tokens(anc_text, cue)
+        ctx_toks = [w for w in norm_search_tokens(it["context_he"]) if len(w) >= 2 and w not in GENERIC_CUE_TOKENS]
+
+        # Weight anchor content tokens 4.0 and surrounding context tokens 0.75
+        q_weights: Counter[str] = Counter()
+        for w in anc_toks:
+            q_weights[w] += 4.0
+        for w in ctx_toks:
+            if w not in anc_toks:
+                q_weights[w] += 0.75
+
+        anc_set = set(anc_toks)
+        anc_idf_sum = max(1.0, sum(idf.get(w, 0.5) for w in anc_set))
+        anc_bigrams = {(anc_toks[i], anc_toks[i + 1]) for i in range(len(anc_toks) - 1)}
+        anc_trigrams = {(anc_toks[i], anc_toks[i + 1], anc_toks[i + 2]) for i in range(len(anc_toks) - 2)}
+
+        bm25_scores: Counter[str] = Counter()
+        for w, qw in q_weights.items():
+            if df.get(w, 0) > n_docs * 0.25:
+                continue
+            w_idf = idf.get(w, 0.5)
+            for sref in postings.get(w, ()):
+                dl = doc_lens[sref]
+                tf = cand_pool[sref][4][w]
+                bm25_scores[sref] += qw * w_idf * bm25_tf(tf, dl)
+
+        # Ensure high-prior family hits don't get crowded out of the top shortlist pool
+        fam = it["cue_family"]
+        pool_refs: list[str] = [sref for sref, _ in bm25_scores.most_common(180)]
+        seen_pool = set(pool_refs)
+        if fam == "arizal_lurianic":
+            for sref, _ in bm25_scores.most_common(1500):
+                if sref not in seen_pool and any(b in sref for b in LURIANIC_BOOKS):
+                    pool_refs.append(sref)
+                    seen_pool.add(sref)
+                    if len(pool_refs) >= 240:
+                        break
+        elif fam in ("mefarshim", "rishonim_acharonim"):
+            for sref, _ in bm25_scores.most_common(1500):
+                if sref not in seen_pool and any(b in sref for b in MEFARSHIM_BOOKS):
+                    pool_refs.append(sref)
+                    seen_pool.add(sref)
+                    if len(pool_refs) >= 240:
+                        break
+
+        ranked: list[tuple[float, str]] = []
+        for sref in pool_refs:
+            base_bm25 = bm25_scores[sref]
+            href, cat, he_txt, d_toks, d_cnt = cand_pool[sref]
+
+            # Anchor IDF coverage + bigram / trigram sequence matches
+            shared_anc_idf = sum(idf.get(w, 0.5) for w in anc_set if w in d_cnt)
+            cov_bonus = 25.0 * (shared_anc_idf / anc_idf_sum)
+
+            if sref not in doc_bigrams:
+                doc_bigrams[sref] = {(d_toks[i], d_toks[i + 1]) for i in range(len(d_toks) - 1)}
+                doc_trigrams[sref] = {(d_toks[i], d_toks[i + 1], d_toks[i + 2]) for i in range(len(d_toks) - 2)}
+            bi_hits = len(anc_bigrams & doc_bigrams[sref])
+            tri_hits = len(anc_trigrams & doc_trigrams[sref])
+            seq_bonus = min(40.0, 10.0 * bi_hits) + min(48.0, 16.0 * tri_hits)
+
+            # Cue-family scholarly prior
+            prior = 0.0
+            if fam == "arizal_lurianic":
+                if any(b in sref for b in LURIANIC_BOOKS):
+                    prior += 22.0
+                elif any(m in he_txt for m in ('האר"י', 'האריז"ל', 'מרן זלה"ה', 'בפע"ח')):
+                    prior += 6.0
+                else:
+                    prior -= 10.0
+            elif fam == "kabbalah_chachmei_haemet":
+                if any(b in sref for b in KABBALAH_BOOKS):
+                    prior += 18.0
+                elif cat == "zohar_kabbalah":
+                    prior += 12.0
+            elif fam in ("mefarshim", "rishonim_acharonim"):
+                if any(b in sref for b in MEFARSHIM_BOOKS) or cat in ("rishonim", "maharal", "bavli", "midrash_aggadah", "tanach"):
+                    prior += 18.0
+                elif any(b in sref for b in CHASSIDIC_HOMILETIC):
+                    prior -= 14.0
+            elif fam == "seforim_general":
+                if cat in ("chassidus_acharonim", "maharal", "zohar_kabbalah", "rishonim"):
+                    prior += 4.0
+
+            if len(he_txt) < 28 or any(bad in sref for bad in ("Glick", "Sermons Unto", "Contemporary", "Learning to Read")):
+                prior -= 18.0
+
+            # Avoid recommending standalone Ecclesiastes 8 heading when combined 8-9 is available
+            if sref == "Sha'ar HaPesukim, Book of Ecclesiastes 8" and k89 in cand_pool:
+                prior -= 30.0
+
+            ranked.append((base_bm25 + cov_bonus + seq_bonus + prior, sref))
+
+        ranked.sort(reverse=True)
+        q_all_set = set(anc_toks) | set(ctx_toks)
+        top_cands = []
+        seen_prefixes = set()
+        for sc, sref in ranked:
+            sec_prefix = sref.rsplit(":", 1)[0]
+            if sec_prefix in seen_prefixes and len(top_cands) >= 1:
+                continue
+            seen_prefixes.add(sec_prefix)
+            href, cat, he_txt, _, _ = cand_pool[sref]
+            if sref == k89:
+                surl = "https://www.sefaria.org/Sha'ar_HaPesukim,_Book_of_Ecclesiastes.8"
+            else:
+                surl = f"https://www.sefaria.org/{sref.strip().replace(' ', '_').replace(':', '.')}"
+            top_cands.append({
+                "sefaria_ref": sref,
+                "he_ref": href or fallback_he_ref(sref),
+                "category": cat,
+                "sefaria_url": surl,
+                "score": round(sc, 2),
+                "centered_excerpt_he": center_excerpt(he_txt, q_all_set, 340),
+                "full_he": he_txt[:1200],
+            })
+            if len(top_cands) >= 5:
+                break
+
+        shortlist_items.append({
+            "vague_id": it["vague_id"],
+            "maamar_id": it["maamar_id"],
+            "seg_index": it["seg_index"],
+            "cue": cue,
+            "cue_family": fam,
+            "source_anchor": it["source_anchor"],
+            "context_he": it["context_he"],
+            "candidates": top_cands,
+        })
+
+    SHORTLIST_PATH.write_text(
+        json.dumps({"total_items": len(shortlist_items), "items": shortlist_items}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    print(f"SUCCESS! Wrote {SHORTLIST_PATH} with BM25+n-gram ranked candidates for {len(shortlist_items)} items.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

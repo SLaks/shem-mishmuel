@@ -308,6 +308,10 @@
         "sefaria_ref": { "type": "string" },
         "sefaria_url": { "type": "string", "pattern": "^https://www\\.sefaria\\.org/" },
         "canonical_excerpt_he": { "type": "string" },
+        "attribution_note_he": {
+          "type": "string",
+          "description": "Scholarly identification note when resolving a vague reference such as בספרים, חכמי האמת, or המפרשים."
+        },
         "diyuk_check": {
           "type": "object",
           "additionalProperties": false,

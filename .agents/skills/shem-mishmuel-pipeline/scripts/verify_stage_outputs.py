@@ -45,6 +45,15 @@ HEB_WORD_RE = re.compile(r"[\u05D0-\u05EA]{2,}")
 EXPLICIT_CUE_RE = re.compile(
     r"\b(כתיב|שנאמר|דכתיב|במדרש|במ\"ר|בש\"ס|בגמרא|ברש\"י|ברמב\"ן|בזוה\"ק|בזוהר|במהר\"ל)\b"
 )
+VAGUE_CUE_RE = re.compile(
+    r"(?:"
+    r"חכמי\s+האמת|בעלי\s+האמת|חכמי\s+הקבלה|במקובלים|המקובלים|מקובלים"
+    r"|בכתבי\s+האר[\"״]י|והאר[\"״]י\s+ז[\"״]ל|האריז[\"״]ל"
+    r"|איתא\s+בספרים|ידוע\s+בספרים|והקשו\s+בספרים|מבואר\s+בספרים|בספרים|בספה[\"״]ק"
+    r"|קושית\s+הראשונים|כתבו\s+הראשונים|הסכימו\s+הראשונים|קושית\s+האחרונים"
+    r"|במפרשים|המפרשים|המפורשים"
+    r")"
+)
 
 VALID_ROLES = {
     "year_header", "opening_quote", "kushya", "mashal", "yesod",
@@ -124,6 +133,7 @@ def write_summary_markdown() -> None:
         "girsa_variant_detected": "Blind Mashgiach confirmed citation with a textual girsa difference vs. Sefaria.",
         "external_or_unconfirmed_source": "Explicitly named external/print source marked with circle (○) pending full text in local DB.",
         "unmatched_citation_cue": "Segment contains explicit source cue (כתיב/במדרש/בש\"ס/etc.) with no resolved Sefaria citation.",
+        "unresolved_vague_cue": "Vague attribution (בספרים/חכמי האמת/האריז\"ל/המפרשים/המקובלים) without a verified source citation.",
         "low_nikud_segment": "Assembled segment has < 65% vocalized non-abbreviation Hebrew words.",
     }
     for itype, cnt in sorted(by_type.items(), key=lambda kv: (-kv[1], kv[0])):
@@ -573,6 +583,27 @@ def scan_post_merge() -> int:
                     "dedup_key": f"unmatched_cue:{mid}:{s_i}",
                     "detail": f"Explicit cue '{m_cue.group(0)}' without linked Sefaria citation: \"{snippet}\"",
                 })
+
+            seg_resolved_vague = [
+                c for c in doc["citations"]
+                if c["seg_index"] == s_i and c.get("attribution_note_he")
+            ]
+            for mv in VAGUE_CUE_RE.finditer(raw):
+                vs, ve = mv.start(), mv.end()
+                covered = any(
+                    c["source_anchor"]["char_start"] <= vs and ve <= c["source_anchor"]["char_end"]
+                    for c in seg_resolved_vague
+                )
+                if not covered:
+                    snippet = raw[max(0, vs - 15) : min(len(raw), ve + 55)]
+                    issues.append({
+                        "stage": "post-merge",
+                        "severity": "investigate",
+                        "issue_type": "unresolved_vague_cue",
+                        "target_id": f"{mid}:seg{s_i}@{vs}",
+                        "dedup_key": f"unresolved_vague:{mid}:{s_i}:{vs}",
+                        "detail": f"Vague cue '{mv.group(0)}' pending Sefaria resolution: \"{snippet}\"",
+                    })
 
             voc, tot, ratio = nikud_word_ratio(seg["source_nikud"])
             if tot >= 12 and ratio < 0.65:

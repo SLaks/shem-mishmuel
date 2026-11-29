@@ -104,7 +104,15 @@ python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --s
 Verify:
 - Canary Decoy false-acceptance rate is `<= 3%`.
 - `ALL CHECKS PASSED!` is printed by `scripts/validate_data.py`.
-- Non-blocking scholarly follow-up items (unmatched cues, `○` external sources, rejected upstream Sefaria links, *girsa* variants, low-nikud segments) are logged to `local_db/logs/pipeline_issues.jsonl` and summarized in `local_db/logs/INVESTIGATION_SUMMARY.md`.
+- Non-blocking scholarly follow-up items (unmatched cues, unresolved vague references, `○` external sources, rejected upstream Sefaria links, *girsa* variants, low-nikud segments) are logged to `local_db/logs/pipeline_issues.jsonl` and summarized in `local_db/logs/INVESTIGATION_SUMMARY.md`.
+
+### Step 6B: Resolving Vague Attributions (`בספרים`, `חכמי האמת`, `האריז"ל`, `המקובלים`, `המפרשים`)
+
+Whenever segments contain unspecific attributions (`חכמי האמת`, `המקובלים`, `האריז"ל`, `בספרים`, `בספה"ק`, `המפרשים`, `קושית הראשונים/האחרונים`):
+1. Run `python scripts/extract_vague_refs.py` to locate uncovered vague attributions with clause-bounded anchors.
+2. Run `python scripts/fetch_vague_sefaria_candidates.py` (with `BypassSandbox: true` if network access is needed) to query Sefaria index trees (`/api/v2/raw/index/`) and `/api/search-wrapper` across Kitvei HaArizal, Zohar/Kabbalah, Halacha/Poskim, Rishonim, Maharal, and Chassidus.
+3. Pair each vague cue with its best Sefaria candidate and verify every match through context-isolated `blind-mashgiach` batches (`<= 35 KB` each, `>= 10%` Canary Decoys).
+4. Merge accepted citations (`attribution_note_he` + complete Sefaria Hebrew hierarchy in `display_ref_he`) into `data/` via `python scripts/merge_vague_citations.py` and re-run `validate_data.py` + `verify_stage_outputs.py --stage post-merge`.
 
 ### Step 7: Separate Git Commits (Logic vs. Data)
 

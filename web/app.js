@@ -124,6 +124,7 @@ const UI_STRINGS = {
     badgeUnconfirmedTitle: "מקור זה לא נמצא במלואו במאגר ספריא",
     badgeVerifiedTitle: "מאומת מול לשון המקור בספריא",
     girsaNotePrefix: "הערת נוסח:",
+    identifiedSourcePrefix: "זיהוי המקור:",
 
     iyunimHeading: "עיונים והשוואות בספרי החסידות והמחשבה",
     guidingQuestionPrefix: "שאלת העיון:",
@@ -275,6 +276,7 @@ const UI_STRINGS = {
     badgeUnconfirmedTitle: "Source not yet matched to full text in local Sefaria corpus",
     badgeVerifiedTitle: "Verified against Sefaria source text",
     girsaNotePrefix: "Textual Variant:",
+    identifiedSourcePrefix: "Identified Source:",
 
     iyunimHeading: "Chassidic & Machshava Parallels (Iyunim)",
     guidingQuestionPrefix: "Guiding Question:",
@@ -570,6 +572,9 @@ const EXTERNAL_REF_LABELS_EN = {
   "פנים יפות (רבי פנחס הלוי הורוויץ)": "Panim Yafot (R' Pinchas Horowitz)",
   "רות רבה": "Ruth Rabbah",
   "ספר אבודרהם": "Sefer Abudraham",
+  'ליקוטי תורה להאריז"ל': "Likkutei Torah (Arizal)",
+  "פני יהושע על שבת כ״א ע״ב": "Pnei Yehoshua on Shabbat 21b",
+  'שלחן ערוך האר"י (הלכות תפילין)': "Shulchan Arukh HaAri (Laws of Tefillin)",
 };
 
 const OCCASION_BUCKET_LABELS_EN = {
@@ -1527,6 +1532,14 @@ function renderSeferSheet() {
                     ”${esc(c.canonical_excerpt_he.slice(0, 115))}${c.canonical_excerpt_he.length > 115 ? "..." : ""}“
                   </div>
                   ${
+                    c.attribution_note_he
+                      ? `<div style="color:var(--brand-navy);font-size:0.8rem;margin-top:0.25rem;">
+                           <span ${dirAttr} style="font-weight:700;">${esc(dict.identifiedSourcePrefix)}</span>
+                           <bdi dir="rtl">${esc(c.attribution_note_he)}</bdi>
+                         </div>`
+                      : ""
+                  }
+                  ${
                     c.diyuk_check?.girsa_variant_note_he
                       ? `<div style="color:var(--brand-gold);font-size:0.8rem;margin-top:0.25rem;">
                            <span ${dirAttr} style="font-weight:700;">${esc(dict.girsaNotePrefix)}</span>
@@ -1798,6 +1811,12 @@ function openCitationDrawer(cit) {
       <div ${dirAttr} style="font-weight:700;margin-bottom:0.2rem;">${esc(dict.quoteInSmLabel(intToGematria(cit.seg_index), cit.seg_index))}</div>
       <div dir="rtl">”${esc(cit.source_anchor.exact_text)}“</div>
     </div>
+
+    ${
+      cit.attribution_note_he
+        ? renderLabeledHebrewCard("yesod-card", dict.identifiedSourcePrefix, esc(cit.attribution_note_he))
+        : ""
+    }
 
     ${
       cit.diyuk_check?.girsa_variant_note_he
