@@ -29,6 +29,10 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[4]
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
+import rashei_tevos_resolver as rtr  # noqa: E402
+
 RAW_DIR = ROOT / "local_db" / "sefaria_raw"
 COCITE_DIR = RAW_DIR / "cocitations"
 NAKDAN_DIR = RAW_DIR / "nakdan"
@@ -150,14 +154,11 @@ def format_he_ref(sref: str, sefer_he: str) -> str:
     return f"{sefer_he}{vol_part} {int_to_gematria(nums[0])}:{int_to_gematria(nums[1])}"
 
 
+expand_search_query_acronyms = rtr.expand_unambiguous_acronyms_for_search
+
+
 def extract_rashei_tevos(raw: str) -> list[dict[str, Any]]:
-    out = []
-    for m in re.finditer(r"[א-ת]+\"[א-ת]+", raw):
-        ab = m.group(0)
-        exp = ABBR_LEXICON.get(ab)
-        if exp:
-            out.append({"char_start": m.start(), "char_end": m.end(), "abbr": ab, "expanded_he": exp})
-    return out
+    return rtr.extract_rashei_tevos(raw)
 
 
 def parse_year_and_occasion(seg1: str, active_year: tuple[str, int], section_id: str, section_type: str) -> tuple[tuple[str, int], dict[str, Any]]:
@@ -536,7 +537,11 @@ def main() -> int:
                 s_raw = bseg["source_raw"]
                 for m_q in cue_pat.finditer(s_raw):
                     phrase_raw = m_q.group(1).strip()
-                    q_words = [w for w in norm_cons(phrase_raw).split() if len(w) >= 2 and w not in {"וגו", "וכו"}]
+                    q_words = [
+                        w
+                        for w in norm_cons(expand_search_query_acronyms(phrase_raw)).split()
+                        if len(w) >= 2 and w not in {"וגו", "וכו"}
+                    ]
                     if len(q_words) < 3:
                         continue
                     fts_q = " ".join(f'"{w}"' for w in q_words[:4])

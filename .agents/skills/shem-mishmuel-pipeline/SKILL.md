@@ -17,7 +17,7 @@ This skill executes the verified, token-optimized pipeline to ingest, vocalize, 
 ## Core Invariants & Rules
 
 1. **Zero Paid Cloud APIs**: Use only local Python + `local_db/sefaria.sqlite` (SQLite FTS5 + Inverse-Anchor-Frequency Co-Citation + TF-IDF) + public Sefaria/Dicta endpoints + Antigravity subagents (`shem-author` and `blind-mashgiach`).
-2. **Never Send `source_nikud` or `rashei_tevos` to Subagents**: Unicode vowel/cantillation marks (`U+0591..U+05C7`) inflate LLM BPE token counts by 2.5x–3x. All authoring and blind-verification packets carry unpointed text only; `assemble_and_merge.py` merges vocalized `source_nikud` and `rashei_tevos` deterministically at 0 LLM tokens.
+2. **Never Send `source_nikud` or `rashei_tevos` to Subagents**: Unicode vowel/cantillation marks (`U+0591..U+05C7`) inflate LLM BPE token counts by 2.5x–3x. All authoring and blind-verification packets carry unpointed text only; `assemble_and_merge.py` merges vocalized `source_nikud` and grammar-aware `rashei_tevos` (via [rashei_tevos_resolver.py](../../../scripts/rashei_tevos_resolver.py) and `local_db/rashei_tevos_contextual_overrides.json`) deterministically at 0 LLM tokens. Every non-exempt acronym and mandatory *geresh* abbreviation must have a single-sense expansion with zero lazy slashes or corrupt prefixes (`validate_data.py` + `verify_stage_outputs.py` gate).
 3. **Single-Read Packet Sizing (`<= 38 KB`)**: Keep every authoring batch `<= 38,000` bytes and blind batch `<= 36,000` bytes so each subagent reads its input in **1 single `read_file` call** without 46,080-byte pagination or multi-turn context re-billing.
 4. **Mandatory Completeness Gates & Retry Loops (`verify_stage_outputs.py`)**: Never allow missing `maamar_id`s, blank/short fields, `biur_he == source_raw` copy-paste fallbacks, unvocalized Nakdan fallbacks, or missing `blind_id` verdicts to pass silently. Always run `verify_stage_outputs.py` after `ingest`, `author`, `blind`, and `post-merge`. Whenever exit code is `2`, re-run only the generated `retry_*` batch(es) until exit code is `0`.
 5. **Strict Context Isolation & `< 3%` Canary Decoy Gate**: `blind-mashgiach` is read-only and sees **only** its assigned `blind_XX.json` file. Every run injects `>= 5%` negative Canary Decoys (`max(2, round(0.05 * N))`), and `assemble_and_merge.py` aborts if decoy false-acceptance exceeds `3%`.
@@ -103,8 +103,9 @@ python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --s
 
 Verify:
 - Canary Decoy false-acceptance rate is `<= 3%`.
-- `ALL CHECKS PASSED!` is printed by `scripts/validate_data.py`.
-- Non-blocking scholarly follow-up items (unmatched cues, unresolved vague references, `○` external sources, rejected upstream Sefaria links, *girsa* variants, low-nikud segments) are logged to `local_db/logs/pipeline_issues.jsonl` and summarized in `local_db/logs/INVESTIGATION_SUMMARY.md`.
+- `ALL CHECKS PASSED!` is printed by `scripts/validate_data.py` (including 100% acronym and mandatory *geresh* completeness, `0` lazy slashes, and `>= 97%` vocalizable word coverage).
+- For corpus-wide *rashei tevos* and *geresh* audits or contextual batch disambiguation (`local_db/rashei_tevos_contextual_overrides.json`), use [repair_rashei_tevos.py](../../../scripts/repair_rashei_tevos.py) (`--audit`, `--prepare-batches`, `--apply`).
+- Non-blocking scholarly follow-up items (unmatched cues, unresolved vague references, `○` external sources, rejected upstream Sefaria links, *girsa* variants, low-nikud segments, unexpanded *rashei tevos*) are logged to `local_db/logs/pipeline_issues.jsonl` and summarized in `local_db/logs/INVESTIGATION_SUMMARY.md`.
 
 ### Step 6B: Resolving Vague Attributions (`בספרים`, `חכמי האמת`, `האריז"ל`, `המקובלים`, `המפרשים`)
 

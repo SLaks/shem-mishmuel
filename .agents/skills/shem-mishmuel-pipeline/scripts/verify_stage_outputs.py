@@ -34,6 +34,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import nikud_aligner as na  # noqa: E402
+import rashei_tevos_resolver as rtr  # noqa: E402
 
 RAW_DIR = ROOT / "local_db" / "sefaria_raw"
 NAKDAN_DIR = RAW_DIR / "nakdan"
@@ -141,6 +142,7 @@ def write_summary_markdown() -> None:
         "unmatched_citation_cue": "Segment contains explicit source cue (כתיב/במדרש/בש\"ס/etc.) with no resolved Sefaria citation.",
         "unresolved_vague_cue": "Vague attribution (בספרים/חכמי האמת/האריז\"ל/המפרשים/המקובלים) without a verified source citation.",
         "low_nikud_segment": "Assembled segment has < 95% vocalized non-abbreviation Hebrew words.",
+        "unexpanded_rashei_tevos": "Non-exempt gershayim acronym in source_raw is missing from rashei_tevos[].",
     }
     for itype, cnt in sorted(by_type.items(), key=lambda kv: (-kv[1], kv[0])):
         lines.append(f"| `{itype}` | `{cnt}` | {descriptions.get(itype, 'Logged pipeline anomaly.')} |")
@@ -621,6 +623,21 @@ def scan_post_merge() -> int:
                     "dedup_key": f"low_nikud:{mid}:{s_i}",
                     "detail": f"Only {voc}/{tot} ({ratio:.0%}) vocalizable Hebrew words carry nikud.",
                 })
+
+            rt_spans = {(rt["char_start"], rt["char_end"]) for rt in seg.get("rashei_tevos", [])}
+            for m_rt in rtr.GERSHAYIM_RE.finditer(raw):
+                rs, re_pos = m_rt.start(), m_rt.end()
+                ntok = rtr.normalize_tok(m_rt.group(0))
+                exempt, _ = rtr.is_exempt_gershayim_token(raw, rs, re_pos, ntok)
+                if not exempt and (rs, re_pos) not in rt_spans:
+                    issues.append({
+                        "stage": "post-merge",
+                        "severity": "investigate",
+                        "issue_type": "unexpanded_rashei_tevos",
+                        "target_id": f"{mid}:seg{s_i}@{rs}",
+                        "dedup_key": f"unexpanded_rt:{mid}:{s_i}:{rs}",
+                        "detail": f"Non-exempt gershayim acronym '{m_rt.group(0)}' missing from rashei_tevos[].",
+                    })
 
     added = append_issues(issues)
     write_summary_markdown()

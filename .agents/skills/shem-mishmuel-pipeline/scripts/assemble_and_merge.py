@@ -30,8 +30,11 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
 from resolve_range import NODE_CATALOG  # noqa: E402
 from build_compact_packets import EXTERNAL_PRINT_CUES, asymmetric_quote_overlap, format_he_ref, norm_cons  # noqa: E402
+import rashei_tevos_resolver as rtr  # noqa: E402
 
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 DATA_DIR = ROOT / "data"
@@ -642,6 +645,7 @@ def compile_run_shards(run_dir: Path) -> tuple[list[dict[str, Any]], list[dict[s
         if false_accept_rate > 0.03:
             raise RuntimeError(f"ABORT: Canary Decoy false-accept rate {false_accept_rate:.1%} exceeds 3% threshold!")
 
+    rt_overrides = rtr.load_contextual_overrides()
     built_shards: list[dict[str, Any]] = []
     raw_topics_out: list[tuple[str, dict[str, Any]]] = []
 
@@ -695,7 +699,7 @@ def compile_run_shards(run_dir: Path) -> tuple[list[dict[str, Any]], list[dict[s
                 "resolves_kushya_ids": res_ids,
                 "source_raw": seg["source_raw"],
                 "source_nikud": enforce_exact_consonants(seg["source_raw"], seg["source_nikud"]),
-                "rashei_tevos": seg["rashei_tevos"],
+                "rashei_tevos": rtr.extract_rashei_tevos(seg["source_raw"], maamar_id=mid, seg_index=s_idx, contextual_overrides=rt_overrides),
                 "biur_he": b_info.get("b") or b_info.get("biur_he") or seg["source_raw"],
             }
             if b_info.get("w"):
@@ -916,6 +920,9 @@ def upgrade_and_rebuild_global_indexes(extra_audits: list[dict[str, Any]], extra
         next_c_num = len(doc["citations"]) + 1
         for bseg in doc["segments"]:
             s_idx = bseg["seg_index"]
+            bseg["rashei_tevos"] = rtr.extract_rashei_tevos(
+                bseg["source_raw"], maamar_id=mid, seg_index=s_idx, contextual_overrides=rt_overrides
+            )
             if s_idx in covered_segs:
                 continue
             s_raw = bseg["source_raw"]

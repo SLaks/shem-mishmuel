@@ -29,12 +29,17 @@ import json
 import re
 import shutil
 import sqlite3
+import sys
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
+import rashei_tevos_resolver as rtr  # noqa: E402
+
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 PACKETS_PATH = ROOT / "local_db" / "packets" / "all_96_packets.json"
 AUTHORED_DIR = ROOT / "local_db" / "authored"
@@ -727,7 +732,7 @@ def main() -> int:
                 "resolves_kushya_ids": res_ids,
                 "source_raw": seg["source_raw"],
                 "source_nikud": enforce_exact_consonants(seg["source_raw"], seg["source_nikud"]),
-                "rashei_tevos": seg["rashei_tevos"],
+                "rashei_tevos": rtr.extract_rashei_tevos(seg["source_raw"], maamar_id=mid, seg_index=s_idx),
                 "biur_he": b_info.get("biur_he") or seg["source_raw"],
             }
             if b_info.get("kinyan_prompt_he"):

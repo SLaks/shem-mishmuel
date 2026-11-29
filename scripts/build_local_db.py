@@ -19,6 +19,10 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
+import rashei_tevos_resolver as rtr  # noqa: E402
+
 RAW_DIR = ROOT / "local_db" / "sefaria_raw"
 CORPUS_DIR = RAW_DIR / "corpus"
 COCITE_DIR = RAW_DIR / "cocitations"
@@ -286,27 +290,7 @@ def flatten_jagged(he_data: Any, base_ref: str) -> list[tuple[str, str]]:
 
 
 def extract_rashei_tevos(raw: str) -> list[dict[str, Any]]:
-    found: list[dict[str, Any]] = []
-    for m in re.finditer(r'[\u05D0-\u05EA]+(?:"|\'\'|״)[\u05D0-\u05EA]+|[\u05D0-\u05EA]+\'', raw):
-        token = m.group(0)
-        start, end = m.start(), m.end()
-        norm_tok = token.replace("״", '"').replace("''", '"').replace("׳", "'")
-        # Direct or prefix-1 lookup (e.g. וב"ש -> ב"ש)
-        exp = RASHEI_TEVOS_DICT.get(norm_tok)
-        if not exp and len(norm_tok) > 3 and norm_tok[0] in "ובכלמשה":
-            sub_exp = RASHEI_TEVOS_DICT.get(norm_tok[1:])
-            if sub_exp:
-                exp = f"{norm_tok[0]}{sub_exp}"
-        if exp:
-            found.append(
-                {
-                    "char_start": start,
-                    "char_end": end,
-                    "abbr": token,
-                    "expanded_he": exp,
-                }
-            )
-    return found
+    return rtr.extract_rashei_tevos(raw)
 
 
 def era_for_year(num_year: int) -> tuple[str, str]:

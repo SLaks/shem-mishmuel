@@ -29,11 +29,13 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import nikud_aligner as na  # noqa: E402
+import rashei_tevos_resolver as rtr  # noqa: E402
 
 SCHEMA_DIR = ROOT / "schema"
 DATA_DIR = ROOT / "data"
 
 NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
+CORRUPT_RT_PREFIXES = ("האמר רבי", "לבעולם", "הרבי משה", "ברבי שלמה", "המורנו הרב", "במורנו הרב")
 HOMOGRAPH_TRAP_PATTERNS = [
     ("שֶׁלָּוָה", "Wrong homograph שֶׁלָּוָה ('who borrowed') instead of שַׁלְוָה"),
     ("בְּשֶׁלָּוָה", "Wrong homograph בְּשֶׁלָּוָה instead of בְּשַׁלְוָה"),
@@ -180,6 +182,7 @@ def main() -> int:
     all_parallels_by_id: dict[str, tuple[str, dict[str, Any]]] = {}
     corpus_voc_tokens = 0
     corpus_pointed_tokens = 0
+    total_rt_entries = 0
 
     for vol in toc.get("volumes", []):
         for sec in vol.get("sections", []):
@@ -262,12 +265,67 @@ def main() -> int:
                             codes = ", ".join(f"U+{ord(ch):04X}" for ch in sorted(new_meta))
                             errs.add(f"maamar({mid}).seg[{sidx}]", f"Stray cantillation/meta mark(s) in source_nikud: {codes}")
 
+                        prev_rt_end = 0
+                        rt_span_set: set[tuple[int, int]] = set()
                         for rt in seg["rashei_tevos"]:
-                            sliced = raw[rt["char_start"] : rt["char_end"]]
+                            total_rt_entries += 1
+                            rs, re_pos = rt["char_start"], rt["char_end"]
+                            if rs < prev_rt_end or re_pos <= rs:
+                                errs.add(
+                                    f"maamar({mid}).seg[{sidx}].rt({rt['abbr']})",
+                                    f"Overlapping or unsorted rashei_tevos range [{rs}:{re_pos}] after {prev_rt_end}",
+                                )
+                            prev_rt_end = max(prev_rt_end, re_pos)
+                            rt_span_set.add((rs, re_pos))
+                            sliced = raw[rs:re_pos]
                             if sliced != rt["abbr"]:
                                 errs.add(
                                     f"maamar({mid}).seg[{sidx}].rt({rt['abbr']})",
-                                    f"Offset [{rt['char_start']}:{rt['char_end']}] sliced '{sliced}', expected '{rt['abbr']}'",
+                                    f"Offset [{rs}:{re_pos}] sliced '{sliced}', expected '{rt['abbr']}'",
+                                )
+                            exp_he = (rt.get("expanded_he") or "").strip()
+                            if not exp_he or not any("\u05D0" <= ch <= "\u05EA" for ch in exp_he):
+                                errs.add(
+                                    f"maamar({mid}).seg[{sidx}].rt({rt['abbr']})",
+                                    f"Blank or non-Hebrew expanded_he: '{exp_he}'",
+                                )
+                            if " / " in exp_he:
+                                errs.add(
+                                    f"maamar({mid}).seg[{sidx}].rt({rt['abbr']})",
+                                    f"Unresolved dual-meaning slash in expanded_he: '{exp_he}'",
+                                )
+                            for bad_pf in CORRUPT_RT_PREFIXES:
+                                if bad_pf in exp_he:
+                                    errs.add(
+                                        f"maamar({mid}).seg[{sidx}].rt({rt['abbr']})",
+                                        f"Corrupt prefix expansion '{bad_pf}' in '{exp_he}'",
+                                    )
+                            ntok_rt = rtr.normalize_tok(rt["abbr"])
+                            if '"' in ntok_rt:
+                                ex_flag, ex_reason = rtr.is_exempt_gershayim_token(raw, rs, re_pos, ntok_rt)
+                                if ex_flag:
+                                    errs.add(
+                                        f"maamar({mid}).seg[{sidx}].rt({rt['abbr']})",
+                                        f"Exempt {ex_reason} token wrongly expanded as '{exp_he}'",
+                                    )
+
+                        # 100% acronym & mandatory geresh completeness check
+                        for m_rt in rtr.GERSHAYIM_RE.finditer(raw):
+                            rs, re_pos = m_rt.start(), m_rt.end()
+                            ntok_rt = rtr.normalize_tok(m_rt.group(0))
+                            ex_flag, _ = rtr.is_exempt_gershayim_token(raw, rs, re_pos, ntok_rt)
+                            if not ex_flag and (rs, re_pos) not in rt_span_set:
+                                errs.add(
+                                    f"maamar({mid}).seg[{sidx}].rt({m_rt.group(0)})",
+                                    f"Missing rashei_tevos expansion for non-exempt acronym '{m_rt.group(0)}' at [{rs}:{re_pos}]",
+                                )
+                        for m_gr in rtr.GERESH_RE.finditer(raw):
+                            rs, re_pos = m_gr.start(), m_gr.end()
+                            ntok_rt = rtr.normalize_tok(m_gr.group(0))
+                            if ntok_rt in rtr.GERESH_UNAMBIGUOUS and (rs, re_pos) not in rt_span_set:
+                                errs.add(
+                                    f"maamar({mid}).seg[{sidx}].rt({m_gr.group(0)})",
+                                    f"Missing mandatory geresh expansion '{m_gr.group(0)}' at [{rs}:{re_pos}]",
                                 )
 
                         if "elucidation_woven_he" in seg:
@@ -436,6 +494,7 @@ def main() -> int:
     print(f"  Chassidic parallels:      {len(all_parallels_by_id)}")
     print(f"  Reverse source entries:   {len(indexed_refs)}")
     print(f"  Audit records checked:    {len(audits_by_id)}")
+    print(f"  Rashei Tevos verified:    {total_rt_entries}")
     print(f"  Vocalizable coverage:     {corpus_pointed_tokens}/{corpus_voc_tokens} ({corpus_pointed_tokens / max(1, corpus_voc_tokens):.2%})")
     return 0
 
