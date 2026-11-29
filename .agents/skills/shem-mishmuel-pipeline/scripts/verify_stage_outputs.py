@@ -35,6 +35,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 import nikud_aligner as na  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
+import hebrew_ref_resolver as hrr  # noqa: E402
 
 RAW_DIR = ROOT / "local_db" / "sefaria_raw"
 NAKDAN_DIR = RAW_DIR / "nakdan"
@@ -566,7 +567,29 @@ def scan_post_merge() -> int:
         mid = doc["maamar_id"]
         cit_segs = {c["seg_index"] for c in doc["citations"]}
 
+        oa = doc["mavo"]["opening_anchor"]
+        oa_err = hrr.validate_display_ref_completeness(oa["sefaria_ref"], oa["display_ref_he"])
+        if oa_err:
+            issues.append({
+                "stage": "post-merge",
+                "severity": "investigate",
+                "issue_type": "invalid_or_incomplete_display_ref",
+                "target_id": f"{mid}:opening_anchor ({oa['sefaria_ref']})",
+                "dedup_key": f"bad_disp_ref:{mid}:oa",
+                "detail": oa_err,
+            })
+
         for c in doc["citations"]:
+            c_err = hrr.validate_display_ref_completeness(c["sefaria_ref"], c["display_ref_he"])
+            if c_err:
+                issues.append({
+                    "stage": "post-merge",
+                    "severity": "investigate",
+                    "issue_type": "invalid_or_incomplete_display_ref",
+                    "target_id": f"{mid}:{c['citation_id']} ({c['sefaria_ref']})",
+                    "dedup_key": f"bad_disp_ref:{c['citation_id']}",
+                    "detail": c_err,
+                })
             if c["verification"]["status"] == "unconfirmed_marked_circle":
                 issues.append({
                     "stage": "post-merge",
@@ -575,6 +598,18 @@ def scan_post_merge() -> int:
                     "target_id": f"{mid}:seg{c['seg_index']} ({c['display_ref_he']})",
                     "dedup_key": f"unconfirmed_circle:{c['citation_id']}",
                     "detail": f"Marked with ○ circle: '{c['source_anchor']['exact_text']}' ({c['display_ref_he']}).",
+                })
+
+        for p in doc["parallels"]:
+            p_err = hrr.validate_display_ref_completeness(p["sefaria_ref"], p["display_ref_he"])
+            if p_err:
+                issues.append({
+                    "stage": "post-merge",
+                    "severity": "investigate",
+                    "issue_type": "invalid_or_incomplete_display_ref",
+                    "target_id": f"{mid}:{p['parallel_id']} ({p['sefaria_ref']})",
+                    "dedup_key": f"bad_disp_ref:{p['parallel_id']}",
+                    "detail": p_err,
                 })
 
         for seg in doc["segments"]:
@@ -638,6 +673,32 @@ def scan_post_merge() -> int:
                         "dedup_key": f"unexpanded_rt:{mid}:{s_i}:{rs}",
                         "detail": f"Non-exempt gershayim acronym '{m_rt.group(0)}' missing from rashei_tevos[].",
                     })
+
+    sources_file = DATA_DIR / "indexes" / "sources.json"
+    if sources_file.exists():
+        sources_doc = json.loads(sources_file.read_text(encoding="utf-8"))
+        for corp in sources_doc.get("corpora", []):
+            for bk in corp.get("books", []):
+                if hrr.ASCII_ALPHA_RE.search(bk["title_he"]) or hrr.DOUBLE_SPACE_RE.search(bk["title_he"]):
+                    issues.append({
+                        "stage": "post-merge",
+                        "severity": "investigate",
+                        "issue_type": "invalid_or_incomplete_display_ref",
+                        "target_id": f"sources.json:{bk['book_slug']}",
+                        "dedup_key": f"bad_disp_ref:book:{corp['corpus_id']}:{bk['book_slug']}",
+                        "detail": f"Invalid book title_he '{bk['title_he']}'",
+                    })
+                for loc in bk.get("loci", []):
+                    l_err = hrr.validate_display_ref_completeness(loc["sefaria_ref"], loc["display_ref_he"])
+                    if l_err:
+                        issues.append({
+                            "stage": "post-merge",
+                            "severity": "investigate",
+                            "issue_type": "invalid_or_incomplete_display_ref",
+                            "target_id": f"sources.json:{loc['sefaria_ref']}",
+                            "dedup_key": f"bad_disp_ref:loc:{loc['sefaria_ref']}",
+                            "detail": l_err,
+                        })
 
     added = append_issues(issues)
     write_summary_markdown()

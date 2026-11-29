@@ -14,6 +14,10 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
+import hebrew_ref_resolver as hrr  # noqa: E402
+
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
 TOC_PATH = DATA_DIR / "toc.json"
@@ -59,25 +63,14 @@ def slugify_book(prefix: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", prefix.lower()).strip("-") or "source"
 
 
-def match_canonical_book(sefaria_ref: str) -> tuple[str, str, str, int] | None:
-    """Match a Sefaria ref against CANONICAL_BOOK_ORDER on word/delimiter boundaries."""
-    for pref, (corp_id, bk_he, bk_ord) in SORTED_BOOK_PREFIXES:
-        if sefaria_ref == pref or (
-            sefaria_ref.startswith(pref) and sefaria_ref[len(pref)] in (" ", ",", ":")
-        ):
-            return corp_id, slugify_book(pref), bk_he, bk_ord
-    return None
+def match_canonical_book(sefaria_ref: str, fallback_cat: str = "") -> tuple[str, str, str, int]:
+    """Match a Sefaria ref against canonical book tables on strict word/delimiter boundaries."""
+    return hrr.resolve_book_meta(sefaria_ref, fallback_cat)
 
 
 def citation_category_for_ref(sefaria_ref: str, sqlite_cat: str | None) -> str:
     """Map a Sefaria ref into CitationEntry.category schema enum."""
-    m = match_canonical_book(sefaria_ref)
-    if m:
-        corp_id = m[0]
-        return CORPUS_TO_CITATION_CAT.get(corp_id, corp_id)
-    if sqlite_cat:
-        return CORPUS_TO_CITATION_CAT.get(sqlite_cat, sqlite_cat)
-    return "acharonim_chassidus"
+    return hrr.citation_category_for_ref(sefaria_ref, sqlite_cat or "")
 
 
 EXACT_HE_REF_OVERRIDES: dict[str, str] = {
@@ -97,16 +90,8 @@ EXACT_HE_REF_OVERRIDES: dict[str, str] = {
 
 
 def clean_display_ref_he(raw_he_ref: str | None, sefaria_ref: str) -> str:
-    """Clean Sefaria Hebrew hierarchy colons between words and numerals while preserving verse colons."""
-    if sefaria_ref in EXACT_HE_REF_OVERRIDES:
-        return EXACT_HE_REF_OVERRIDES[sefaria_ref]
-    if not raw_he_ref:
-        raw_he_ref = VAGUE_FETCH.fallback_he_ref(sefaria_ref)
-    # Replace ':' after a non-gematria word (no geresh/gershayim) before a Hebrew numeral, preserving ל״ז:כ׳:ד׳
-    cleaned = re.sub(r"(^|[\s,])([^\s,:׳״]+):(?=[\u05D0-\u05EA])", r"\1\2 ", raw_he_ref)
-    cleaned = re.sub(r"\s{2,}", " ", cleaned).strip()
-    assert len(cleaned) >= 3, f"Blank display_ref_he for {sefaria_ref!r}"
-    return cleaned
+    """Resolve and normalize canonical Hebrew display_ref_he using shared resolver."""
+    return hrr.resolve_hebrew_ref(sefaria_ref, raw_he_ref or "")
 
 
 def load_blind_verdicts() -> dict[str, dict[str, Any]]:
@@ -156,16 +141,17 @@ def rebuild_sources_index(shard_docs: dict[str, dict[str, Any]]) -> dict[str, An
             if cit["verification"]["status"] == "unconfirmed_marked_circle":
                 continue
             s_ref = cit["sefaria_ref"]
-            bk_key = match_canonical_book(s_ref)
-            if not bk_key:
-                fb_pref = re.split(r"\s+\d", s_ref)[0].strip().rstrip(",")
-                fb_he = re.split(r"\s+[א-ת]+(?:׳|״|\.)", cit["display_ref_he"])[0].strip() or cit["display_ref_he"]
-                bk_key = ("rishonim", slugify_book(fb_pref), fb_he, 500)
+            bk_key = match_canonical_book(s_ref, cit.get("category", ""))
+            cit_disp = (
+                cit["display_ref_he"]
+                if hrr.is_curated_composite_ref_he(s_ref, cit.get("display_ref_he", ""))
+                else hrr.resolve_hebrew_ref(s_ref, cit.get("display_ref_he", ""))
+            )
             _add_locus(
                 bk_key,
                 s_ref,
                 cit["sefaria_url"],
-                cit["display_ref_he"],
+                cit_disp,
                 cit["canonical_excerpt_he"],
                 {
                     "maamar_id": mid,
@@ -182,17 +168,12 @@ def rebuild_sources_index(shard_docs: dict[str, dict[str, Any]]) -> dict[str, An
 
         for par in doc.get("parallels", []):
             s_ref = par["sefaria_ref"]
-            bk_key = match_canonical_book(s_ref)
-            if not bk_key:
-                corp_id = "maharal" if par["target_work"]["intellectual_stream"] == "maharal" else "chassidus_acharonim"
-                bk_slug = slugify_book(s_ref.split(",")[0])
-                bk_he = par["target_work"]["sefer_he"]
-                bk_key = (corp_id, bk_slug, bk_he, abs(hash(bk_he)) % 900 + 10)
+            bk_key = match_canonical_book(s_ref, par["target_work"]["intellectual_stream"])
             _add_locus(
                 bk_key,
                 s_ref,
                 par["sefaria_url"],
-                par["display_ref_he"],
+                hrr.resolve_hebrew_ref(s_ref, par.get("display_ref_he", "")),
                 par["target_excerpt_he"],
                 {
                     "maamar_id": mid,
@@ -270,7 +251,7 @@ def main() -> int:
 
     def fetch_seg(sref: str) -> tuple[str, str, str | None, str]:
         row = cur.execute(
-            "SELECT sefaria_url, he_text, category, (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=segments.sefaria_ref) FROM segments WHERE sefaria_ref=?",
+            "SELECT sefaria_url, he_text, category, COALESCE(NULLIF(he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=segments.sefaria_ref)) FROM segments WHERE sefaria_ref=?",
             (sref,),
         ).fetchone()
         assert row is not None, f"Missing SQLite segment: {sref}"

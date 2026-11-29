@@ -59,7 +59,7 @@ Run [build_compact_packets.py](./scripts/build_compact_packets.py) in the sandbo
 python .agents/skills/shem-mishmuel-pipeline/scripts/build_compact_packets.py --plan local_db/runs/<RUN_SLUG>/range_plan.json
 ```
 
-This updates `local_db/sefaria.sqlite`, runs stateful year propagation, grounds citations via 3-tier matching (`Sefaria links` -> `Local FTS5 4-gram` -> `Explicit External Citation Detector` for `○` circle markers), filters Chassidic/Maharal parallels via `IAF * RRF + TF-IDF >= threshold` (`0–3` high-precision candidates), and writes nikud-free batches `author_batches/batch_XX.json` (`<= 38 KB`).
+This updates `local_db/sefaria.sqlite` (populating `segments.he_ref` and `seg_he_refs` via [hebrew_ref_resolver.py](../../../scripts/hebrew_ref_resolver.py) and filtering out blacklisted non-classical/modern works), runs stateful year propagation, grounds citations via 3-tier matching (`Sefaria links` -> `Local FTS5 4-gram` ranked by classical category priority -> `Explicit External Citation Detector` for `○` circle markers), filters Chassidic/Maharal parallels via `IAF * RRF + TF-IDF >= threshold` (`0–3` high-precision candidates), and writes nikud-free batches `author_batches/batch_XX.json` (`<= 38 KB`).
 
 ### Step 4: Parallel Single-Pass Authoring (`shem-author`) + Author Completeness Retry Gate
 
@@ -103,8 +103,9 @@ python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --s
 
 Verify:
 - Canary Decoy false-acceptance rate is `<= 3%`.
-- `ALL CHECKS PASSED!` is printed by `scripts/validate_data.py` (including 100% acronym and mandatory *geresh* completeness, `0` lazy slashes, and `>= 97%` vocalizable word coverage).
+- `ALL CHECKS PASSED!` is printed by `scripts/validate_data.py` (including 100% acronym and mandatory *geresh* completeness, `0` lazy slashes, `>= 97%` vocalizable word coverage, and 100% complete Rabbinic Hebrew `display_ref_he` hierarchy with zero English ASCII letters or blacklisted non-classical FTS leaks).
 - For corpus-wide *rashei tevos* and *geresh* audits or contextual batch disambiguation (`local_db/rashei_tevos_contextual_overrides.json`), use [repair_rashei_tevos.py](../../../scripts/repair_rashei_tevos.py) (`--audit`, `--prepare-batches`, `--apply`).
+- For zero-token `display_ref_he` repair across Sefaria shards, `local_db/sefaria.sqlite`, and `data/indexes/sources.json`, use [repair_citation_labels.py](../../../scripts/repair_citation_labels.py).
 - Non-blocking scholarly follow-up items (unmatched cues, unresolved vague references, `○` external sources, rejected upstream Sefaria links, *girsa* variants, low-nikud segments, unexpanded *rashei tevos*) are logged to `local_db/logs/pipeline_issues.jsonl` and summarized in `local_db/logs/INVESTIGATION_SUMMARY.md`.
 
 ### Step 6B: Resolving Vague Attributions (`בספרים`, `חכמי האמת`, `האריז"ל`, `המקובלים`, `המפרשים`)

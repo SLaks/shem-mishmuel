@@ -39,6 +39,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import nikud_aligner as na  # noqa: E402
+import hebrew_ref_resolver as hrr  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 LOCAL_DB_DIR = ROOT / "local_db"
@@ -447,12 +448,15 @@ def cmd_inspect_and_harvest() -> int:
                 {
                     "ref": lk.get("ref"),
                     "sourceRef": lk.get("sourceRef"),
+                    "sourceHeRef": lk.get("sourceHeRef") or lk.get("heRef") or "",
                     "category": lk.get("category"),
                     "collectiveTitle": lk.get("collectiveTitle"),
                     "he": lk.get("he"),
                 }
                 for lk in lks
-                if lk.get("category") in kept_categories and lk.get("he")
+                if lk.get("category") in kept_categories
+                and lk.get("he")
+                and not hrr.is_non_classical_ref(lk.get("sourceRef") or lk.get("ref") or "")
             ]
             cpath.write_text(json.dumps(filtered, ensure_ascii=False), encoding="utf-8")
             return 1

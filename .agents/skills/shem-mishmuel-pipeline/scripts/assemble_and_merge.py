@@ -33,7 +33,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 from resolve_range import NODE_CATALOG  # noqa: E402
-from build_compact_packets import EXTERNAL_PRINT_CUES, asymmetric_quote_overlap, format_he_ref, norm_cons  # noqa: E402
+from build_compact_packets import CLASSICAL_CAT_PRIORITY, EXTERNAL_PRINT_CUES, asymmetric_quote_overlap, format_he_ref, norm_cons  # noqa: E402
+import hebrew_ref_resolver as hrr  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
@@ -737,16 +738,25 @@ def compile_run_shards(run_dir: Path) -> tuple[list[dict[str, Any]], list[dict[s
             u_role, diyuk_ph = classify_citation_usage(
                 c_i, segs_map[cit["seg_index"]], cit["source_anchor"]["char_start"], cit["source_anchor"]["exact_text"]
             )
+            cit_sref = cit["sefaria_ref"]
+            if hrr.is_non_classical_ref(cit_sref):
+                continue
+            disp_he = (
+                cit["display_ref_he"]
+                if hrr.is_curated_composite_ref_he(cit_sref, cit.get("display_ref_he", ""))
+                else hrr.resolve_hebrew_ref(cit_sref, cit.get("display_ref_he", ""))
+            )
+            cit_cat = hrr.citation_category_for_ref(cit_sref, cit["category"])
             built_citations.append(
                 {
                     "citation_id": cid,
                     "seg_index": cit["seg_index"],
                     "source_anchor": cit["source_anchor"],
-                    "category": cit["category"],
+                    "category": cit_cat,
                     "citation_mode": "explicit_locus" if cit.get("unconfirmed_external") else ("direct_quote" if ov >= 0.85 else "paraphrase"),
                     "usage_role": u_role,
-                    "display_ref_he": cit["display_ref_he"],
-                    "sefaria_ref": cit["sefaria_ref"],
+                    "display_ref_he": disp_he,
+                    "sefaria_ref": cit_sref,
                     "sefaria_url": cit["sefaria_url"],
                     "canonical_excerpt_he": cit["canonical_excerpt_he"],
                     "diyuk_check": {
@@ -798,7 +808,7 @@ def compile_run_shards(run_dir: Path) -> tuple[list[dict[str, Any]], list[dict[s
                         "intellectual_stream": cp["intellectual_stream"],
                         "stream_label_he": cp["stream_label_he"],
                     },
-                    "display_ref_he": cp["display_ref_he"],
+                    "display_ref_he": hrr.resolve_hebrew_ref(sref, cp.get("display_ref_he", "")),
                     "sefaria_ref": sref,
                     "sefaria_url": cp["sefaria_url"],
                     "target_excerpt_he": cp["target_excerpt_he"],
@@ -902,6 +912,7 @@ def upgrade_and_rebuild_global_indexes(extra_audits: list[dict[str, Any]], extra
             for item in json.loads(af.read_text(encoding="utf-8")):
                 legacy_authored[item["maamar_id"]] = item
 
+    rt_overrides = rtr.load_contextual_overrides()
     conn_fts = sqlite3.connect(str(DB_PATH))
     cue_pat = re.compile(
         r"(?:\b(?:כתיב|דכתיב|שנאמר|במדרש|במ\"ר|בש\"ס|בגמרא|ברש\"י)\s+([^.,:;]{12,75})|"
@@ -937,26 +948,30 @@ def upgrade_and_rebuild_global_indexes(extra_audits: list[dict[str, Any]], extra
                 try:
                     rows = conn_fts.execute(
                         """
-                        SELECT s.sefaria_ref, s.book_he, s.category, s.he_text
+                        SELECT s.sefaria_ref, s.he_ref, s.category, s.he_text
                         FROM segments_fts f
                         JOIN segments s ON s.sefaria_ref = f.sefaria_ref
                         WHERE f.he_consonants MATCH ?
                           AND s.category IN ('tanach','bavli','midrash_aggadah','zohar_kabbalah','rishonim')
-                        LIMIT 6
+                        LIMIT 25
                         """,
                         (fts_q,),
                     ).fetchall()
                 except Exception:
                     rows = []
                 best_hit = None
-                best_ov = 0.0
-                for r_sref, r_bk_he, r_cat, r_he in rows:
+                best_key = (0.0, -99)
+                for r_sref, r_he_ref, r_cat, r_he in rows:
+                    if hrr.is_non_classical_ref(r_sref):
+                        continue
                     ov = asymmetric_quote_overlap(phrase_raw, r_he)
-                    if ov > best_ov:
-                        best_ov = ov
-                        best_hit = (r_sref, r_bk_he, r_cat, r_he)
-                if best_hit and best_ov >= 0.85:
-                    r_sref, r_bk_he, r_cat, r_he = best_hit
+                    canon_cat = hrr.citation_category_for_ref(r_sref, r_cat)
+                    score_key = (ov, -CLASSICAL_CAT_PRIORITY.get(canon_cat, 50))
+                    if score_key > best_key:
+                        best_key = score_key
+                        best_hit = (r_sref, r_he_ref, canon_cat, r_he, ov)
+                if best_hit and best_hit[4] >= 0.85:
+                    r_sref, r_he_ref, canon_cat, r_he, best_ov = best_hit
                     cid = f"cit-{mid}-fts{next_c_num:02d}"
                     aid = f"aud-{cid}"
                     next_c_num += 1
@@ -988,10 +1003,10 @@ def upgrade_and_rebuild_global_indexes(extra_audits: list[dict[str, Any]], extra
                         "citation_id": cid,
                         "seg_index": s_idx,
                         "source_anchor": {"char_start": m_q.start(grp), "char_end": m_q.end(grp), "exact_text": phrase_raw},
-                        "category": r_cat if r_cat in ("tanach", "bavli", "midrash_aggadah", "zohar_kabbalah", "rishonim") else "rishonim",
+                        "category": canon_cat,
                         "citation_mode": "direct_quote",
                         "usage_role": "proof_text",
-                        "display_ref_he": format_he_ref(r_sref, r_bk_he),
+                        "display_ref_he": format_he_ref(r_sref, r_he_ref),
                         "sefaria_ref": r_sref,
                         "sefaria_url": f"https://www.sefaria.org/{r_sref.replace(' ', '_').replace(':', '.')}",
                         "canonical_excerpt_he": r_he[:360],
@@ -1046,8 +1061,11 @@ def upgrade_and_rebuild_global_indexes(extra_audits: list[dict[str, Any]], extra
                         })
                         break
 
-        # Upgrade citations (usage_role + pointed diyuk_phrase_he)
+        # Upgrade citations (usage_role + pointed diyuk_phrase_he + canonical Hebrew display_ref_he & category)
         for c_i, cit in enumerate(doc["citations"], 1):
+            cit["category"] = hrr.citation_category_for_ref(cit["sefaria_ref"], cit["category"])
+            if not hrr.is_curated_composite_ref_he(cit["sefaria_ref"], cit.get("display_ref_he", "")):
+                cit["display_ref_he"] = hrr.resolve_hebrew_ref(cit["sefaria_ref"], cit.get("display_ref_he", ""))
             u_role, diyuk_ph = classify_citation_usage(
                 c_i, segs_map[cit["seg_index"]], cit["source_anchor"]["char_start"], cit["source_anchor"]["exact_text"]
             )
@@ -1058,16 +1076,16 @@ def upgrade_and_rebuild_global_indexes(extra_audits: list[dict[str, Any]], extra
                     cit["diyuk_check"]["has_verbal_diyuk"] = True
                     cit["diyuk_check"]["diyuk_phrase_he"] = pt_match
 
-        # Fix Ner Mitzvah Volume II display_ref_he
+        # Canonical Hebrew display_ref_he on parallels
         for par in doc["parallels"]:
-            if "Volume II" in par["sefaria_ref"] and "חלק א׳" in par["display_ref_he"]:
-                par["display_ref_he"] = par["display_ref_he"].replace("חלק א׳", "חלק ב׳")
+            par["display_ref_he"] = hrr.resolve_hebrew_ref(par["sefaria_ref"], par.get("display_ref_he", ""))
 
-        # Fix opening_anchor label/link sync!
+        # Fix opening_anchor label/link sync + preserve curated composite refs!
         leg_oa = legacy_authored.get(mid, {}).get("mavo", {}).get("opening_anchor_he") or doc["mavo"]["opening_anchor"]
-        doc["mavo"]["opening_anchor"] = sync_opening_anchor(
-            leg_oa, doc["citations"], sec_id, doc["title"]["dibur_hamatchil_he"]
-        )
+        synced_oa = sync_opening_anchor(leg_oa, doc["citations"], sec_id, doc["title"]["dibur_hamatchil_he"])
+        if not hrr.is_curated_composite_ref_he(synced_oa["sefaria_ref"], synced_oa.get("display_ref_he", "")):
+            synced_oa["display_ref_he"] = hrr.resolve_hebrew_ref(synced_oa["sefaria_ref"], synced_oa.get("display_ref_he", ""))
+        doc["mavo"]["opening_anchor"] = synced_oa
         all_shards[mid] = (sp, doc)
     conn_fts.close()
 
@@ -1362,22 +1380,19 @@ def upgrade_and_rebuild_global_indexes(extra_audits: list[dict[str, Any]], extra
                 blind_cits += 1
 
             s_ref = cit["sefaria_ref"]
-            matched_bk = None
-            for pref, (corp_id, bk_he, bk_ord) in sorted(CANONICAL_BOOK_ORDER.items(), key=lambda x: len(x[0]), reverse=True):
-                if s_ref.startswith(pref):
-                    matched_bk = (corp_id, pref.lower().replace(" ", "-"), bk_he, bk_ord)
-                    break
-            if not matched_bk:
-                fb_prefix = re.split(r"\s+\d", s_ref)[0].strip().rstrip(",")
-                fb_slug = re.sub(r"[^a-z0-9]+", "-", fb_prefix.lower()).strip("-") or "source"
-                fb_he = re.split(r"\s+[א-ת]+(?:׳|״|\.)", cit["display_ref_he"])[0].strip() or cit["display_ref_he"]
-                matched_bk = ("rishonim", fb_slug, fb_he, 500)
+            corp_id, bk_slug, bk_he, bk_ord = hrr.resolve_book_meta(s_ref, cit.get("category", ""))
+            matched_bk = (corp_id, bk_slug, bk_he, bk_ord)
             loc_dict = reverse_sources[matched_bk]
             if s_ref not in loc_dict:
+                cit_disp = (
+                    cit["display_ref_he"]
+                    if hrr.is_curated_composite_ref_he(s_ref, cit.get("display_ref_he", ""))
+                    else hrr.resolve_hebrew_ref(s_ref, cit.get("display_ref_he", ""))
+                )
                 loc_dict[s_ref] = {
                     "sefaria_ref": s_ref,
                     "sefaria_url": cit["sefaria_url"],
-                    "display_ref_he": cit["display_ref_he"],
+                    "display_ref_he": cit_disp,
                     "sort_key": compute_sort_key(s_ref),
                     "canonical_snippet_he": cit["canonical_excerpt_he"][:180],
                     "appearances": [],
@@ -1400,16 +1415,14 @@ def upgrade_and_rebuild_global_indexes(extra_audits: list[dict[str, Any]], extra
         for par in doc["parallels"]:
             blind_pars += 1
             s_ref = par["sefaria_ref"]
-            corp_id = "maharal" if par["target_work"]["intellectual_stream"] == "maharal" else "chassidus_acharonim"
-            bk_slug = re.sub(r"[^a-z0-9]+", "-", s_ref.split(",")[0].lower()).strip("-")
-            bk_he = par["target_work"]["sefer_he"]
-            bk_key = (corp_id, bk_slug, bk_he, abs(hash(bk_he)) % 900 + 10)
+            corp_id, bk_slug, bk_he, bk_ord = hrr.resolve_book_meta(s_ref, par["target_work"]["intellectual_stream"])
+            bk_key = (corp_id, bk_slug, bk_he, bk_ord)
             loc_dict = reverse_sources[bk_key]
             if s_ref not in loc_dict:
                 loc_dict[s_ref] = {
                     "sefaria_ref": s_ref,
                     "sefaria_url": par["sefaria_url"],
-                    "display_ref_he": par["display_ref_he"],
+                    "display_ref_he": hrr.resolve_hebrew_ref(s_ref, par.get("display_ref_he", "")),
                     "sort_key": compute_sort_key(s_ref),
                     "canonical_snippet_he": par["target_excerpt_he"][:180],
                     "appearances": [],
@@ -1559,18 +1572,29 @@ def upgrade_and_rebuild_global_indexes(extra_audits: list[dict[str, Any]], extra
         encoding="utf-8",
     )
 
-    # Write `sources.json`
-    corpora_groups: dict[str, list[tuple[str, str, int, list[dict[str, Any]]]]] = defaultdict(list)
+    # Write `sources.json` (deduplicating same book_slug within a corpus, e.g. Bereishit vs Bereshit Rabbah)
+    corpora_groups: dict[str, dict[str, tuple[str, int, dict[str, dict[str, Any]]]]] = defaultdict(dict)
     for (corp_id, bk_slug, bk_he, bk_ord), loc_dict in reverse_sources.items():
-        sorted_loci = sorted(loc_dict.values(), key=lambda l: l["sort_key"])
-        corpora_groups[corp_id].append((bk_slug, bk_he, bk_ord, sorted_loci))
+        if bk_slug not in corpora_groups[corp_id]:
+            corpora_groups[corp_id][bk_slug] = (bk_he, bk_ord, dict(loc_dict))
+        else:
+            existing_he, existing_ord, merged_loci = corpora_groups[corp_id][bk_slug]
+            for s_ref, loc in loc_dict.items():
+                if s_ref not in merged_loci:
+                    merged_loci[s_ref] = loc
+                else:
+                    merged_loci[s_ref]["appearances"].extend(loc["appearances"])
+            corpora_groups[corp_id][bk_slug] = (existing_he, min(existing_ord, bk_ord), merged_loci)
 
     built_corpora = []
     for corp_id, (corp_he, corp_ord) in sorted(CORPUS_META.items(), key=lambda kv: kv[1][1]):
-        bks = corpora_groups.get(corp_id)
-        if not bks:
+        slug_map = corpora_groups.get(corp_id)
+        if not slug_map:
             continue
-        bks_sorted = sorted(bks, key=lambda x: (x[2], x[1]))
+        bks_sorted = sorted(
+            [(bk_slug, bk_he, bk_ord, sorted(loci.values(), key=lambda l: l["sort_key"])) for bk_slug, (bk_he, bk_ord, loci) in slug_map.items()],
+            key=lambda x: (x[2], x[1]),
+        )
         built_books = [
             {"book_slug": bk_slug, "title_he": bk_he, "canonical_order": i_b, "loci": sorted_loci}
             for i_b, (bk_slug, bk_he, _, sorted_loci) in enumerate(bks_sorted, 1)

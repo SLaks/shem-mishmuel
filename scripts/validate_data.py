@@ -30,6 +30,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 import nikud_aligner as na  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
+import hebrew_ref_resolver as hrr  # noqa: E402
 
 SCHEMA_DIR = ROOT / "schema"
 DATA_DIR = ROOT / "data"
@@ -215,6 +216,13 @@ def main() -> int:
                         errs.add(f"maamar({mid}).opening_anchor", f"sefaria_ref '{oa['sefaria_ref']}' does not match display_ref_he '{oa['display_ref_he']}'")
                     if oa["sefaria_ref"].startswith("Ramban on ") and 'רמב"ן' not in oa_disp_norm:
                         errs.add(f"maamar({mid}).opening_anchor", f"sefaria_ref '{oa['sefaria_ref']}' does not match display_ref_he '{oa['display_ref_he']}'")
+                    oa_err = hrr.validate_display_ref_completeness(oa["sefaria_ref"], oa["display_ref_he"])
+                    if oa_err:
+                        errs.add(f"maamar({mid}).opening_anchor", oa_err)
+                    br = maamar["mavo"]["core_yesod"].get("halacha_to_chassidus_bridge")
+                    if br and br.get("source_ref_he"):
+                        if hrr.ASCII_ALPHA_RE.search(br["source_ref_he"]) or hrr.DOUBLE_SPACE_RE.search(br["source_ref_he"]):
+                            errs.add(f"maamar({mid}).mavo.bridge", f"Invalid Hebrew characters/spacing in source_ref_he '{br['source_ref_he']}'")
 
                     shard_themes = [tm["theme_id"] for tm in maamar["theme_memberships"]]
                     if sorted(shard_themes) != sorted(entry["theme_ids"]):
@@ -375,6 +383,11 @@ def main() -> int:
                     for cit in maamar["citations"]:
                         cid = cit["citation_id"]
                         all_citations_by_id[cid] = (mid, cit)
+                        cit_err = hrr.validate_display_ref_completeness(cit["sefaria_ref"], cit["display_ref_he"])
+                        if cit_err:
+                            errs.add(f"maamar({mid}).cit({cid})", cit_err)
+                        if "Rabbah" in cit["sefaria_ref"] and cit["category"] == "tanach":
+                            errs.add(f"maamar({mid}).cit({cid})", f"Midrash '{cit['sefaria_ref']}' misclassified as category='tanach'")
                         seg = segs_by_idx.get(cit["seg_index"])
                         if not seg:
                             errs.add(f"maamar({mid}).cit({cid})", "Invalid seg_index")
@@ -402,6 +415,9 @@ def main() -> int:
                         all_parallels_by_id[pid] = (mid, par)
                         if not par["footnote_he"].strip():
                             errs.add(f"maamar({mid}).par({pid})", "Blank footnote_he")
+                        par_err = hrr.validate_display_ref_completeness(par["sefaria_ref"], par["display_ref_he"])
+                        if par_err:
+                            errs.add(f"maamar({mid}).par({pid})", par_err)
                         if "Volume II" in par["sefaria_ref"] and "חלק א׳" in par["display_ref_he"]:
                             errs.add(f"maamar({mid}).par({pid})", f"Volume II mislabeled as חלק א׳ in '{par['display_ref_he']}'")
                         seg = segs_by_idx.get(par["seg_index"])
@@ -436,16 +452,23 @@ def main() -> int:
     for corp in sources.get("corpora", []):
         if corp["order"] <= prev_corpus_order:
             errs.add(f"sources.{corp['corpus_id']}", "Corpora not in strictly ascending order")
+        if hrr.ASCII_ALPHA_RE.search(corp["title_he"]) or hrr.DOUBLE_SPACE_RE.search(corp["title_he"]):
+            errs.add(f"sources.{corp['corpus_id']}", f"Invalid Hebrew corpus title_he '{corp['title_he']}'")
         prev_corpus_order = corp["order"]
         prev_book_order = 0
         for bk in corp["books"]:
             if bk["canonical_order"] <= prev_book_order:
                 errs.add(f"sources.{bk['book_slug']}", "Books not in strictly ascending canonical_order")
+            if hrr.ASCII_ALPHA_RE.search(bk["title_he"]) or hrr.DOUBLE_SPACE_RE.search(bk["title_he"]):
+                errs.add(f"sources.{bk['book_slug']}", f"Invalid Hebrew book title_he '{bk['title_he']}'")
             prev_book_order = bk["canonical_order"]
             prev_sort_key = ""
             for loc in bk["loci"]:
                 if loc["sort_key"] < prev_sort_key:
                     errs.add(f"sources.{loc['sefaria_ref']}", "Loci not sorted by sort_key")
+                loc_err = hrr.validate_display_ref_completeness(loc["sefaria_ref"], loc["display_ref_he"])
+                if loc_err:
+                    errs.add(f"sources.{loc['sefaria_ref']}", loc_err)
                 prev_sort_key = loc["sort_key"]
                 for app in loc["appearances"]:
                     indexed_refs.add(app["ref_id"])

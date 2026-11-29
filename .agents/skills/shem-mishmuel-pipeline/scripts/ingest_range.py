@@ -32,6 +32,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import nikud_aligner as na  # noqa: E402
+import hebrew_ref_resolver as hrr  # noqa: E402
 
 RAW_DIR = ROOT / "local_db" / "sefaria_raw"
 COCITE_DIR = RAW_DIR / "cocitations"
@@ -249,11 +250,15 @@ def ingest_node(target: dict[str, Any]) -> dict[str, int]:
                         "anchor_ref": aref,
                         "ref": x.get("ref"),
                         "index_title": x.get("index_title"),
+                        "sourceHeRef": x.get("sourceHeRef") or x.get("heRef") or "",
+                        "collectiveTitle": x.get("collectiveTitle"),
                         "category": x.get("category"),
                         "he": x.get("he"),
                     }
                     for x in (all_lks if isinstance(all_lks, list) else [])
-                    if x.get("category") in ("Chasidut", "Kabbalah", "Jewish Thought") and x.get("he")
+                    if x.get("category") in ("Chasidut", "Kabbalah", "Jewish Thought")
+                    and x.get("he")
+                    and not hrr.is_non_classical_ref(x.get("ref") or "")
                 ]
                 cpath.write_text(json.dumps(kept, ensure_ascii=False, indent=2), encoding="utf-8")
                 return 1

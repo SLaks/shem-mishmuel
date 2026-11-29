@@ -14,11 +14,15 @@ import json
 import math
 import re
 import sqlite3
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
+import hebrew_ref_resolver as hrr  # noqa: E402
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 PACKETS_DIR = ROOT / "local_db" / "packets"
 
@@ -237,43 +241,7 @@ SUBSECTION_HE: dict[str, str] = {
 
 
 def format_sefaria_ref_he(ref: str) -> str:
-    # Check Chassidic / Maharal first
-    for prefix, (sefer_he, _, _, _) in sorted(CHASSIDIC_MAHARAL_CATALOG.items(), key=lambda x: len(x[0]), reverse=True):
-        if ref.startswith(prefix):
-            rest = ref[len(prefix) :].lstrip(", ").strip()
-            for en_sub, he_sub in SUBSECTION_HE.items():
-                rest = rest.replace(en_sub, he_sub)
-            # Replace numbers with gematria
-            rest = re.sub(r"\b(\d+)\b", lambda m: int_to_gematria(int(m.group(1))), rest)
-            rest = re.sub(r"[A-Za-z;]+", "", rest).strip(" ,:")
-            return f"{sefer_he}, {rest}" if rest else sefer_he
-
-    # Check Canonical books
-    for prefix, bk_he in sorted(CANONICAL_BOOK_HE.items(), key=lambda x: len(x[0]), reverse=True):
-        if ref.startswith(prefix):
-            rest = ref[len(prefix) :].lstrip(", ").strip()
-            for en_sub, he_sub in SUBSECTION_HE.items():
-                rest = rest.replace(en_sub, he_sub)
-            # Check Bavli daf pattern e.g. 21b or 21b:4
-            m_daf = re.match(r"^(\d+)([ab])(?::\d+(?:-\d+)?)?$", rest)
-            if m_daf:
-                daf_he = int_to_gematria(int(m_daf.group(1)))
-                amud_he = "ע״א" if m_daf.group(2) == "a" else "ע״ב"
-                return f"{bk_he} {daf_he} {amud_he}"
-            # Chapter:Verse e.g. 37:2 or 84:6
-            m_cv = re.match(r"^(\d+):(\d+)(?:-(\d+))?$", rest)
-            if m_cv:
-                c_he = int_to_gematria(int(m_cv.group(1)))
-                v_he = int_to_gematria(int(m_cv.group(2)))
-                if m_cv.group(3):
-                    v2_he = int_to_gematria(int(m_cv.group(3)))
-                    return f"{bk_he} {c_he}:{v_he}–{v2_he}"
-                return f"{bk_he} {c_he}:{v_he}"
-            rest = re.sub(r"\b(\d+)\b", lambda m: int_to_gematria(int(m.group(1))), rest)
-            rest = re.sub(r"[A-Za-z]+", "", rest).strip(" ,:")
-            return f"{bk_he} {rest}".strip()
-
-    return ref
+    return hrr.resolve_hebrew_ref(ref, allow_book_fallback=False)
 
 
 # High-frequency canonical phrases in Vayeshev & Chanukah that Sefaria's pre-links sometimes miss
@@ -376,15 +344,15 @@ def main() -> None:
 
         for cit in pkt["candidate_citations"]:
             ref = cit["sefaria_ref"]
-            # Keep Tanach, Bavli, Midrash, Zohar, Rishonim, Maharal
-            disp_he = format_sefaria_ref_he(ref)
-            if re.search(r"[A-Za-z]", disp_he):
+            if hrr.is_non_classical_ref(ref):
                 continue
+            disp_he = format_sefaria_ref_he(ref)
             key = (cit["seg_index"], ref.split(":")[0] if "Shabbat" in ref else ref)
             if key in seen_seg_refs:
                 continue
             seen_seg_refs.add(key)
             cit["display_ref_he"] = disp_he
+            cit["category"] = hrr.citation_category_for_ref(ref, cit.get("category", ""))
             clean_cits.append(cit)
 
         # Signature canonical phrase matcher for segments without links
@@ -399,12 +367,13 @@ def main() -> None:
                         continue
                     seen_seg_refs.add(key)
                     # Ensure s_ref is also in SQLite segments so deterministic DB check passes!
+                    s_he_ref = format_sefaria_ref_he(s_ref)
                     cur.execute(
-                        "INSERT OR IGNORE INTO segments VALUES (?,?,?,?,?,?,?,?,?,?)",
+                        "INSERT OR IGNORE INTO segments (sefaria_ref, sefaria_url, book_he, author_he, category, intellectual_stream, stream_label_he, he_text, he_consonants, word_count, he_ref) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                         (
                             s_ref,
                             f"https://www.sefaria.org/{s_ref.replace(' ', '_').replace(':', '.')}",
-                            format_sefaria_ref_he(s_ref),
+                            hrr.resolve_book_meta(s_ref, cat)[2],
                             "חז\"ל / תנ\"ך",
                             cat,
                             "kabbalah_rishonim",
@@ -412,6 +381,7 @@ def main() -> None:
                             excerpt,
                             norm_cons(excerpt),
                             len(excerpt.split()),
+                            s_he_ref,
                         ),
                     )
                     clean_cits.append(

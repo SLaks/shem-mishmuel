@@ -39,6 +39,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 import rashei_tevos_resolver as rtr  # noqa: E402
+import hebrew_ref_resolver as hrr  # noqa: E402
 
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 PACKETS_PATH = ROOT / "local_db" / "packets" / "all_96_packets.json"
@@ -766,15 +767,20 @@ def main() -> int:
                     v_status = "verified_paraphrase"
 
             usage_role = "opening_catalyst" if c_i == 1 else "proof_text"
+            cit_sref = cit["sefaria_ref"]
+            if hrr.is_non_classical_ref(cit_sref):
+                continue
+            cit_disp_he = hrr.resolve_hebrew_ref(cit_sref, cit.get("display_ref_he", ""))
+            cit_cat = hrr.citation_category_for_ref(cit_sref, cit["category"])
             cit_entry: dict[str, Any] = {
                 "citation_id": cid,
                 "seg_index": cit["seg_index"],
                 "source_anchor": cit["source_anchor"],
-                "category": cit["category"],
+                "category": cit_cat,
                 "citation_mode": "direct_quote" if overlap >= 0.85 else "paraphrase",
                 "usage_role": usage_role,
-                "display_ref_he": cit["display_ref_he"],
-                "sefaria_ref": cit["sefaria_ref"],
+                "display_ref_he": cit_disp_he,
+                "sefaria_ref": cit_sref,
                 "sefaria_url": cit["sefaria_url"],
                 "canonical_excerpt_he": cit["canonical_excerpt_he"],
                 "diyuk_check": {
@@ -793,43 +799,19 @@ def main() -> int:
 
             # Register in Reverse Source Index if confirmed
             if v_status != "unconfirmed_marked_circle":
-                s_ref = cit["sefaria_ref"]
-                matched_bk = None
-                for pref, (corp_id, bk_he, bk_ord) in sorted(
-                    CANONICAL_BOOK_ORDER.items(), key=lambda x: len(x[0]), reverse=True
-                ):
-                    if s_ref.startswith(pref):
-                        matched_bk = (corp_id, pref.lower().replace(" ", "-"), bk_he, bk_ord)
-                        break
-                if not matched_bk:
-                    cat_to_corp = {
-                        "tanach": "tanach",
-                        "bavli": "bavli",
-                        "yerushalmi": "yerushalmi",
-                        "mishnah_tosefta": "mishnah_tosefta",
-                        "midrash": "midrash_aggadah",
-                        "zohar_kabbalah": "zohar_kabbalah",
-                        "rishonim_poskim": "rishonim",
-                        "maharal": "maharal",
-                        "chassidus": "chassidus_acharonim",
-                    }
-                    fb_corp = cat_to_corp.get(cit.get("category", ""), "rishonim")
-                    fb_prefix = re.split(r"\s+\d", s_ref)[0].strip().rstrip(",")
-                    fb_slug = re.sub(r"[^a-z0-9]+", "-", fb_prefix.lower()).strip("-") or "source"
-                    fb_he = re.split(r"\s+[א-ת]+(?:׳|״|\.)", cit["display_ref_he"])[0].strip() or cit["display_ref_he"]
-                    matched_bk = (fb_corp, fb_slug, fb_he, 500)
+                matched_bk = hrr.resolve_book_meta(cit_sref, cit_cat)
                 if matched_bk:
                     loc_dict = reverse_sources[matched_bk]
-                    if s_ref not in loc_dict:
-                        loc_dict[s_ref] = {
-                            "sefaria_ref": s_ref,
+                    if cit_sref not in loc_dict:
+                        loc_dict[cit_sref] = {
+                            "sefaria_ref": cit_sref,
                             "sefaria_url": cit["sefaria_url"],
-                            "display_ref_he": cit["display_ref_he"],
-                            "sort_key": compute_sort_key(s_ref),
+                            "display_ref_he": cit_disp_he,
+                            "sort_key": compute_sort_key(cit_sref),
                             "canonical_snippet_he": cit["canonical_excerpt_he"][:180],
                             "appearances": [],
                         }
-                    loc_dict[s_ref]["appearances"].append(
+                    loc_dict[cit_sref]["appearances"].append(
                         {
                             "maamar_id": mid,
                             "seg_index": cit["seg_index"],
@@ -871,7 +853,7 @@ def main() -> int:
                     "intellectual_stream": cp["intellectual_stream"],
                     "stream_label_he": cp["stream_label_he"],
                 },
-                "display_ref_he": cp["display_ref_he"],
+                "display_ref_he": hrr.resolve_hebrew_ref(s_ref, cp.get("display_ref_he", "")),
                 "sefaria_ref": s_ref,
                 "sefaria_url": cp["sefaria_url"],
                 "target_excerpt_he": cp["target_excerpt_he"],
@@ -888,17 +870,13 @@ def main() -> int:
             built_parallels.append(par_entry)
 
             # Also register in Reverse Source Index under Maharal / Chassidus
-            corp_id = "maharal" if cp["intellectual_stream"] == "maharal" else "chassidus_acharonim"
-            bk_slug = s_ref.split(",")[0].lower().replace(" ", "-").replace("'", "")
-            bk_ord = abs(hash(cp["sefer_he"])) % 900 + 10
-            # Ensure unique deterministic order per book_he later
-            bk_key = (corp_id, bk_slug, cp["sefer_he"], bk_ord)
+            bk_key = hrr.resolve_book_meta(s_ref, cp["intellectual_stream"])
             loc_dict = reverse_sources[bk_key]
             if s_ref not in loc_dict:
                 loc_dict[s_ref] = {
                     "sefaria_ref": s_ref,
                     "sefaria_url": cp["sefaria_url"],
-                    "display_ref_he": cp["display_ref_he"],
+                    "display_ref_he": par_entry["display_ref_he"],
                     "sort_key": compute_sort_key(s_ref),
                     "canonical_snippet_he": cp["target_excerpt_he"][:180],
                     "appearances": [],
@@ -1209,19 +1187,29 @@ def main() -> int:
     }
     (DATA_DIR / "toc.json").write_text(json.dumps(toc_doc, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # Assemble `data/indexes/sources.json` (strictly sorted by corpus order, book order, locus sort_key)
-    corpora_groups: dict[str, list[tuple[str, str, int, list[dict[str, Any]]]]] = defaultdict(list)
+    # Assemble `data/indexes/sources.json` (strictly sorted & deduplicated by book_slug within corpus)
+    corpora_groups: dict[str, dict[str, tuple[str, int, dict[str, dict[str, Any]]]]] = defaultdict(dict)
     for (corp_id, bk_slug, bk_he, bk_ord), loc_dict in reverse_sources.items():
-        sorted_loci = sorted(loc_dict.values(), key=lambda l: l["sort_key"])
-        corpora_groups[corp_id].append((bk_slug, bk_he, bk_ord, sorted_loci))
+        if bk_slug not in corpora_groups[corp_id]:
+            corpora_groups[corp_id][bk_slug] = (bk_he, bk_ord, dict(loc_dict))
+        else:
+            existing_he, existing_ord, merged_loci = corpora_groups[corp_id][bk_slug]
+            for s_ref, loc in loc_dict.items():
+                if s_ref not in merged_loci:
+                    merged_loci[s_ref] = loc
+                else:
+                    merged_loci[s_ref]["appearances"].extend(loc["appearances"])
+            corpora_groups[corp_id][bk_slug] = (existing_he, min(existing_ord, bk_ord), merged_loci)
 
     built_corpora = []
     for corp_id, (corp_he, corp_ord) in sorted(CORPUS_META.items(), key=lambda kv: kv[1][1]):
-        bks = corpora_groups.get(corp_id)
-        if not bks:
+        slug_map = corpora_groups.get(corp_id)
+        if not slug_map:
             continue
-        # Ensure strictly ascending unique canonical_order per book
-        bks_sorted = sorted(bks, key=lambda x: (x[2], x[1]))
+        bks_sorted = sorted(
+            [(bk_slug, bk_he, bk_ord, sorted(loci.values(), key=lambda l: l["sort_key"])) for bk_slug, (bk_he, bk_ord, loci) in slug_map.items()],
+            key=lambda x: (x[2], x[1]),
+        )
         built_books = []
         for idx_b, (bk_slug, bk_he, _, sorted_loci) in enumerate(bks_sorted, 1):
             built_books.append(

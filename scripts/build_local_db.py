@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 import rashei_tevos_resolver as rtr  # noqa: E402
+import hebrew_ref_resolver as hrr  # noqa: E402
 
 RAW_DIR = ROOT / "local_db" / "sefaria_raw"
 CORPUS_DIR = RAW_DIR / "corpus"
@@ -251,27 +252,22 @@ def classify_book(ref: str, s_cat: str = "", coll_title: str = "") -> tuple[str,
     for prefix, meta in BOOK_META.items():
         if ref.startswith(prefix) or coll_title == prefix:
             return meta
-    cat_low = (s_cat or "").lower()
-    if any(ref.startswith(b) for b in [
-        "Genesis", "Exodus", "Leviticus", "Numbers", "Deuteronomy",
-        "Joshua", "Judges", "I Samuel", "II Samuel", "I Kings", "II Kings",
-        "Isaiah", "Jeremiah", "Ezekiel", "Hosea", "Joel", "Amos", "Obadiah",
-        "Jonah", "Micah", "Nahum", "Habakkuk", "Zephaniah", "Haggai", "Zechariah", "Malachi",
-        "Psalms", "Proverbs", "Job", "Song of Songs", "Ruth", "Lamentations",
-        "Ecclesiastes", "Esther", "Daniel", "Ezra", "Nehemiah", "I Chronicles", "II Chronicles"
-    ]) or cat_low == "tanakh":
-        return (ref.split()[0], "תנ\"ך", "tanach", "kabbalah_rishonim", "תנ\"ך")
-    if "Rabbah" in ref or "Tanchuma" in ref or "Pesikta" in ref or "Yalkut" in ref or "Pirkei" in ref or cat_low == "midrash":
-        return (ref.split(",")[0], "חז\"ל", "midrash_aggadah", "kabbalah_rishonim", "מדרשי חז\"ל")
-    if "Zohar" in ref or "Sefer Yetzirah" in ref or cat_low == "kabbalah":
-        return ("זוהר וקבלה", "חז\"ל / מקובלים", "zohar_kabbalah", "kabbalah_rishonim", "זוהר וקבלה")
-    if "Rashi" in ref or "Tosafot" in ref or "Rambam" in ref or "Tur" in ref or "Shulchan Arukh" in ref:
-        return (ref.split(" on ")[0], "ראשונים ופוסקים", "rishonim", "kabbalah_rishonim", "ראשונים ופוסקים")
-    if cat_low == "chasidut":
-        return (coll_title or ref.split(",")[0], "אדמו\"רי החסידות", "chassidus_acharonim", "classic_chassidus", "ספרי חסידות")
-    if cat_low == "talmud" or re.search(r"\s\d+[ab]", ref):
-        return (ref.split()[0], "תלמוד בבלי", "bavli", "kabbalah_rishonim", "תלמוד בבלי")
-    return (coll_title or ref.split(",")[0], "מפרשים", "rishonim", "kabbalah_rishonim", "מפרשים")
+    corp_id, _slug, bk_he, _ord = hrr.resolve_book_meta(ref, s_cat or coll_title)
+    if corp_id == "tanach":
+        return (bk_he, "תנ\"ך", "tanach", "kabbalah_rishonim", "תנ\"ך")
+    if corp_id in ("midrash_aggadah", "midrash_halacha"):
+        return (bk_he, "חז\"ל", corp_id, "kabbalah_rishonim", "מדרשי חז\"ל")
+    if corp_id == "zohar_kabbalah":
+        return (bk_he or "זוהר וקבלה", "חז\"ל / מקובלים", "zohar_kabbalah", "kabbalah_rishonim", "זוהר וקבלה")
+    if corp_id == "bavli":
+        return (bk_he, "תלמוד בבלי", "bavli", "kabbalah_rishonim", "תלמוד בבלי")
+    if corp_id in ("yerushalmi", "mishnah_tosefta"):
+        return (bk_he, "חז\"ל", corp_id, "kabbalah_rishonim", "משנה ותלמוד ירושלמי")
+    if corp_id == "maharal":
+        return (bk_he, "מהר\"ל מפראג", "maharal", "maharal", "תורת המהר\"ל מפראג")
+    if corp_id == "chassidus_acharonim" or (s_cat or "").lower() == "chasidut":
+        return (bk_he, "אדמו\"רי החסידות", "chassidus_acharonim", "classic_chassidus", "ספרי חסידות")
+    return (bk_he, "ראשונים ופוסקים", "rishonim", "kabbalah_rishonim", "ראשונים ופוסקים")
 
 
 def flatten_jagged(he_data: Any, base_ref: str) -> list[tuple[str, str]]:
@@ -396,7 +392,13 @@ def main() -> int:
             stream_label_he TEXT NOT NULL,
             he_text TEXT NOT NULL,
             he_consonants TEXT NOT NULL,
-            word_count INTEGER NOT NULL
+            word_count INTEGER NOT NULL,
+            he_ref TEXT NOT NULL DEFAULT ''
+        );
+
+        CREATE TABLE seg_he_refs (
+            sefaria_ref TEXT PRIMARY KEY,
+            he_ref TEXT NOT NULL
         );
 
         CREATE VIRTUAL TABLE segments_fts USING fts5(
@@ -417,8 +419,8 @@ def main() -> int:
 
     seen_refs: set[str] = set()
 
-    def insert_segment(ref: str, he_str: str, s_cat: str = "", coll_title: str = "") -> None:
-        if not ref or ref in seen_refs or ref.startswith("Shem MiShmuel"):
+    def insert_segment(ref: str, he_str: str, s_cat: str = "", coll_title: str = "", he_ref_hint: str = "") -> None:
+        if not ref or ref in seen_refs or ref.startswith("Shem MiShmuel") or hrr.is_non_classical_ref(ref):
             return
         cleaned = clean_raw_keep_punct(he_str)
         if len(cleaned) < 8:
@@ -431,10 +433,12 @@ def main() -> int:
         url = ref_to_sefaria_url(ref)
         shingles = make_4grams(cons)
         wc = len(cons.split())
+        he_ref = hrr.resolve_hebrew_ref(ref, he_ref_hint, allow_book_fallback=True)
         cur.execute(
-            "INSERT INTO segments VALUES (?,?,?,?,?,?,?,?,?,?)",
-            (ref, url, book_he, author_he, cat, stream, stream_lbl, cleaned, cons, wc),
+            "INSERT INTO segments VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            (ref, url, book_he, author_he, cat, stream, stream_lbl, cleaned, cons, wc, he_ref),
         )
+        cur.execute("INSERT OR IGNORE INTO seg_he_refs VALUES (?,?)", (ref, he_ref))
         cur.execute(
             "INSERT INTO segments_fts VALUES (?,?,?)",
             (ref, cons, shingles),
@@ -447,7 +451,7 @@ def main() -> int:
         s_cat = data.get("type") or (data.get("categories") or [""])[0]
         he_arr = data.get("he", [])
         for seg_ref, seg_he in flatten_jagged(he_arr, base_ref):
-            insert_segment(seg_ref, seg_he, s_cat, data.get("indexTitle", ""))
+            insert_segment(seg_ref, seg_he, s_cat, data.get("indexTitle", ""), data.get("heRef") or "")
 
     print("2. Ingesting co-citation graph and linked passages...")
     for cofile in sorted(COCITE_DIR.glob("*.json")):
@@ -465,7 +469,7 @@ def main() -> int:
                 coll = ct.get("en") or ""
             elif isinstance(ct, str):
                 coll = ct
-            insert_segment(t_ref, he_val, it.get("category") or "", coll)
+            insert_segment(t_ref, he_val, it.get("category") or "", coll, it.get("sourceHeRef") or it.get("heRef") or "")
 
     # Also ingest all pre-linked sources from Vayeshev & Chanukah links files
     section_links_by_seg: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -478,13 +482,15 @@ def main() -> int:
             he_val = lk.get("he")
             if isinstance(he_val, list):
                 he_val = " ".join(str(x) for x in he_val if x)
-            if not ext_ref or ext_ref.startswith("Shem MiShmuel") or not isinstance(he_val, str):
+            if not ext_ref or ext_ref.startswith("Shem MiShmuel") or not isinstance(he_val, str) or hrr.is_non_classical_ref(ext_ref):
                 continue
-            insert_segment(ext_ref, he_val, lk.get("category") or "")
+            he_hint = lk.get("sourceHeRef") or lk.get("heRef") or ""
+            insert_segment(ext_ref, he_val, lk.get("category") or "", "", he_hint)
             section_links_by_seg[anchor_seg].append(
                 {
                     "sefaria_ref": ext_ref,
                     "category_raw": lk.get("category") or "",
+                    "he_ref_hint": he_hint,
                     "he": clean_raw_keep_punct(he_val),
                 }
             )
@@ -603,7 +609,8 @@ def main() -> int:
                             "seg_index": s_idx,
                             "sefaria_ref": ext_ref,
                             "sefaria_url": ref_to_sefaria_url(ext_ref),
-                            "category": cat,
+                            "display_ref_he": hrr.resolve_hebrew_ref(ext_ref, lk.get("he_ref_hint") or ""),
+                            "category": hrr.citation_category_for_ref(ext_ref, lk["category_raw"]),
                             "source_anchor": {
                                 "char_start": cs,
                                 "char_end": ce,

@@ -32,6 +32,20 @@ ROOT = Path(__file__).resolve().parents[4]
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 import rashei_tevos_resolver as rtr  # noqa: E402
+import hebrew_ref_resolver as hrr  # noqa: E402
+
+CLASSICAL_CAT_PRIORITY: dict[str, int] = {
+    "tanach": 0,
+    "bavli": 1,
+    "yerushalmi": 2,
+    "mishnah_tosefta": 3,
+    "midrash_aggadah": 4,
+    "midrash_halacha": 5,
+    "zohar_kabbalah": 6,
+    "rishonim": 7,
+    "maharal": 8,
+    "chassidus_acharonim": 9,
+}
 
 RAW_DIR = ROOT / "local_db" / "sefaria_raw"
 COCITE_DIR = RAW_DIR / "cocitations"
@@ -140,18 +154,8 @@ def int_to_gematria(n: int) -> str:
     return f"{out}׳" if len(out) == 1 else f"{out[:-1]}״{out[-1]}"
 
 
-def format_he_ref(sref: str, sefer_he: str) -> str:
-    vol_part = ""
-    if "Volume II" in sref:
-        vol_part = ", חלק ב׳"
-    elif "Volume I" in sref:
-        vol_part = ", חלק א׳"
-    nums = [int(x) for x in re.findall(r"\d+", sref)]
-    if not nums:
-        return f"{sefer_he}{vol_part}"
-    if len(nums) == 1:
-        return f"{sefer_he}{vol_part} {int_to_gematria(nums[0])}"
-    return f"{sefer_he}{vol_part} {int_to_gematria(nums[0])}:{int_to_gematria(nums[1])}"
+def format_he_ref(sref: str, fallback_he: str = "") -> str:
+    return hrr.resolve_hebrew_ref(sref, fallback_he, allow_book_fallback=False)
 
 
 expand_search_query_acronyms = rtr.expand_unambiguous_acronyms_for_search
@@ -234,7 +238,12 @@ def ensure_sqlite_updated() -> sqlite3.Connection:
             stream_label_he TEXT NOT NULL,
             he_text TEXT NOT NULL,
             he_consonants TEXT NOT NULL,
-            word_count INTEGER NOT NULL
+            word_count INTEGER NOT NULL,
+            he_ref TEXT NOT NULL DEFAULT ''
+        );
+        CREATE TABLE IF NOT EXISTS seg_he_refs (
+            sefaria_ref TEXT PRIMARY KEY,
+            he_ref TEXT NOT NULL
         );
         CREATE VIRTUAL TABLE IF NOT EXISTS segments_fts USING fts5(
             sefaria_ref UNINDEXED,
@@ -250,12 +259,17 @@ def ensure_sqlite_updated() -> sqlite3.Connection:
         """
     )
 
+    seg_cols = {r[1] for r in conn.execute("PRAGMA table_info(segments)").fetchall()}
+    if "he_ref" not in seg_cols:
+        conn.execute("ALTER TABLE segments ADD COLUMN he_ref TEXT NOT NULL DEFAULT ''")
+
     existing_refs = {r[0] for r in conn.execute("SELECT sefaria_ref FROM segments")}
     new_segs: list[tuple[Any, ...]] = []
+    new_he_refs: list[tuple[str, str]] = []
     new_edges: list[tuple[str, str, str]] = []
 
-    def _queue_seg(tref: str, he_txt: str, cat: str, idx_title: str) -> None:
-        if not tref or not he_txt or tref in existing_refs or tref.startswith("Shem MiShmuel"):
+    def _queue_seg(tref: str, he_txt: str, cat: str, idx_title: str, he_ref_hint: str = "") -> None:
+        if not tref or not he_txt or tref in existing_refs or tref.startswith("Shem MiShmuel") or hrr.is_non_classical_ref(tref):
             return
         cons = norm_cons(he_txt)
         if not cons:
@@ -266,9 +280,15 @@ def ensure_sqlite_updated() -> sqlite3.Connection:
             sefer_he, author_he, stream, stream_he = cat_meta
             cat_norm = "maharal" if stream == "maharal" else "chassidus_acharonim"
         else:
-            sefer_he, author_he, cat_norm, stream, stream_he = (idx_title or tref.split(",")[0], "חז\"ל / מפרשים", cat.lower() or "rishonim", "kabbalah_rishonim", "מקורות")
+            corp_id, _slug, sefer_he, _ord = hrr.resolve_book_meta(tref, cat or idx_title)
+            author_he = "חז\"ל / מפרשים"
+            cat_norm = corp_id
+            stream = "kabbalah_rishonim"
+            stream_he = "מקורות"
+        he_ref = hrr.resolve_hebrew_ref(tref, he_ref_hint, allow_book_fallback=True)
         url = f"https://www.sefaria.org/{tref.replace(' ', '_').replace(':', '.')}"
-        new_segs.append((tref, url, sefer_he, author_he, cat_norm, stream, stream_he, he_txt, cons, len(cons.split())))
+        new_segs.append((tref, url, sefer_he, author_he, cat_norm, stream, stream_he, he_txt, cons, len(cons.split()), he_ref))
+        new_he_refs.append((tref, he_ref))
 
     for cf in sorted(COCITE_DIR.glob("cocite_*.json")):
         try:
@@ -284,9 +304,9 @@ def ensure_sqlite_updated() -> sqlite3.Connection:
             aref = it.get("anchor_ref") or aref_top
             he_txt = flatten_he(it.get("he"))
             cat = it.get("category") or "Chasidut"
-            if tref and aref:
+            if tref and aref and not hrr.is_non_classical_ref(tref):
                 new_edges.append((aref, tref, cat))
-            _queue_seg(tref, he_txt, cat, it.get("index_title") or "")
+            _queue_seg(tref, he_txt, cat, it.get("index_title") or "", it.get("sourceHeRef") or it.get("heRef") or "")
 
     for lf in sorted(RAW_DIR.glob("shem_mishmuel_*_links.json")):
         try:
@@ -296,10 +316,20 @@ def ensure_sqlite_updated() -> sqlite3.Connection:
         flat_l = raw_l if isinstance(raw_l, list) else [x for sub in raw_l.values() for x in sub]
         for lk in flat_l:
             if isinstance(lk, dict):
-                _queue_seg(lk.get("ref") or "", flatten_he(lk.get("he")), lk.get("category") or "", lk.get("index_title") or "")
+                _queue_seg(
+                    lk.get("ref") or "",
+                    flatten_he(lk.get("he")),
+                    lk.get("category") or "",
+                    lk.get("index_title") or "",
+                    lk.get("sourceHeRef") or lk.get("heRef") or "",
+                )
 
     if new_segs:
-        conn.executemany("INSERT OR IGNORE INTO segments VALUES (?,?,?,?,?,?,?,?,?,?)", new_segs)
+        conn.executemany(
+            "INSERT OR IGNORE INTO segments (sefaria_ref, sefaria_url, book_he, author_he, category, intellectual_stream, stream_label_he, he_text, he_consonants, word_count, he_ref) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            new_segs,
+        )
+        conn.executemany("INSERT OR IGNORE INTO seg_he_refs VALUES (?,?)", new_he_refs)
         conn.executemany(
             "INSERT INTO segments_fts(sefaria_ref, he_consonants, shingles_4gram) VALUES (?,?,?)",
             [(r[0], r[8], make_4grams(r[8])) for r in new_segs],
@@ -481,7 +511,7 @@ def main() -> int:
             for lk in links_by_ch.get(str(ch_num), []):
                 sref = lk.get("ref") or ""
                 cat_raw = lk.get("category") or ""
-                if not sref or cat_raw not in ("Tanakh", "Talmud", "Midrash", "Kabbalah", "Commentary"):
+                if not sref or hrr.is_non_classical_ref(sref) or cat_raw not in ("Tanakh", "Talmud", "Midrash", "Kabbalah", "Commentary"):
                     continue
                 aref_sm = lk.get("anchorRef") or ""
                 m_seg = re.search(r":(\d+)$", aref_sm)
@@ -513,12 +543,14 @@ def main() -> int:
                     "Kabbalah": "zohar_kabbalah", "Commentary": "rishonim",
                 }
                 cited_anchors_for_iaf.append(sref)
+                cit_cat = hrr.citation_category_for_ref(sref, cat_map.get(cat_raw, "rishonim"))
+                disp_he = hrr.resolve_hebrew_ref(sref, flatten_he(lk.get("sourceHeRef") or lk.get("heRef") or ""))
                 cand_cits.append(
                     {
                         "seg_index": s_idx,
                         "source_anchor": {"char_start": best_span[0], "char_end": best_span[1], "exact_text": best_span[2]},
-                        "category": cat_map.get(cat_raw, "rishonim"),
-                        "display_ref_he": flatten_he(lk.get("collectiveTitle", {}).get("he", "")) or sref,
+                        "category": cit_cat,
+                        "display_ref_he": disp_he,
                         "sefaria_ref": sref,
                         "sefaria_url": f"https://www.sefaria.org/{sref.replace(' ', '_').replace(':', '.')}",
                         "canonical_excerpt_he": he_exc[:360],
@@ -548,26 +580,30 @@ def main() -> int:
                     try:
                         rows = conn.execute(
                             """
-                            SELECT s.sefaria_ref, s.book_he, s.category, s.he_text
+                            SELECT s.sefaria_ref, s.he_ref, s.category, s.he_text
                             FROM segments_fts f
                             JOIN segments s ON s.sefaria_ref = f.sefaria_ref
                             WHERE f.he_consonants MATCH ?
                               AND s.category IN ('tanach','bavli','midrash_aggadah','zohar_kabbalah','rishonim')
-                            LIMIT 6
+                            LIMIT 25
                             """,
                             (fts_q,),
                         ).fetchall()
                     except Exception:
                         rows = []
                     best_hit = None
-                    best_ov2 = 0.0
-                    for r_sref, r_bk_he, r_cat, r_he in rows:
+                    best_key = (0.0, -99)
+                    for r_sref, r_he_ref, r_cat, r_he in rows:
+                        if hrr.is_non_classical_ref(r_sref):
+                            continue
                         ov2 = asymmetric_quote_overlap(phrase_raw, r_he)
-                        if ov2 > best_ov2:
-                            best_ov2 = ov2
-                            best_hit = (r_sref, r_bk_he, r_cat, r_he)
-                    if best_hit and best_ov2 >= 0.65 and (s_idx, best_hit[0]) not in seen_cit_refs:
-                        r_sref, r_bk_he, r_cat, r_he = best_hit
+                        canon_cat = hrr.citation_category_for_ref(r_sref, r_cat)
+                        score_key = (ov2, -CLASSICAL_CAT_PRIORITY.get(canon_cat, 50))
+                        if score_key > best_key:
+                            best_key = score_key
+                            best_hit = (r_sref, r_he_ref, canon_cat, r_he, ov2)
+                    if best_hit and best_hit[4] >= 0.65 and (s_idx, best_hit[0]) not in seen_cit_refs:
+                        r_sref, r_he_ref, canon_cat, r_he, best_ov2 = best_hit
                         seen_cit_refs.add((s_idx, r_sref))
                         segs_with_cit.add(s_idx)
                         cited_anchors_for_iaf.append(r_sref)
@@ -575,8 +611,8 @@ def main() -> int:
                             {
                                 "seg_index": s_idx,
                                 "source_anchor": {"char_start": m_q.start(1), "char_end": m_q.end(1), "exact_text": phrase_raw},
-                                "category": r_cat if r_cat in ("tanach", "bavli", "midrash_aggadah", "zohar_kabbalah", "rishonim") else "rishonim",
-                                "display_ref_he": format_he_ref(r_sref, r_bk_he),
+                                "category": canon_cat,
+                                "display_ref_he": format_he_ref(r_sref, r_he_ref),
                                 "sefaria_ref": r_sref,
                                 "sefaria_url": f"https://www.sefaria.org/{r_sref.replace(' ', '_').replace(':', '.')}",
                                 "canonical_excerpt_he": r_he[:360],
