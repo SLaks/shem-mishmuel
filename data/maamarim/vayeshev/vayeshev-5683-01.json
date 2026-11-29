@@ -623,6 +623,32 @@
   ],
   "citations": [
     {
+      "citation_id": "cit-vayeshev-5683-01-07",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 6,
+        "char_end": 14,
+        "exact_text": "משל לנפח"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה פ״ד:ו׳",
+      "sefaria_ref": "Bereishit Rabbah 84:6",
+      "sefaria_url": "https://www.sefaria.org/Bereishit_Rabbah_84.6",
+      "canonical_excerpt_he": "מָשָׁל לְנַפָּח שֶׁהָיָה פָּתוּחַ בְּאֶמְצַע פְּלַטְיָא וּפָתַח בְּנוֹ זַהֲבִי כְּנֶגְדּוֹ",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.96,
+        "audit_id": "aud-cit-vayeshev-5683-01-07"
+      }
+    },
+    {
       "citation_id": "cit-vayeshev-5683-01-02",
       "seg_index": 2,
       "source_anchor": {
@@ -672,6 +698,32 @@
         "method": "context_free_verifier_agent",
         "confidence": 0.85,
         "audit_id": "aud-cit-vayeshev-5683-01-03"
+      }
+    },
+    {
+      "citation_id": "cit-vayeshev-5683-01-08",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 23,
+        "char_end": 43,
+        "exact_text": "ביקש יעקב לישב בשלוה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה פ״ד:ג׳",
+      "sefaria_ref": "Bereishit Rabbah 84:3",
+      "sefaria_url": "https://www.sefaria.org/Bereishit_Rabbah_84.3",
+      "canonical_excerpt_he": "בִּקֵּשׁ יַעֲקֹב לֵישֵׁב בְּשַׁלְוָה קָפַץ עָלָיו רָגְזוֹ שֶׁל יוֹסֵף",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.96,
+        "audit_id": "aud-cit-vayeshev-5683-01-08"
       }
     },
     {
@@ -728,55 +780,31 @@
       }
     },
     {
-      "citation_id": "cit-vayeshev-5683-01-07",
-      "seg_index": 2,
+      "citation_id": "cit-vag-vayeshev-5683-01-09-088",
+      "seg_index": 9,
       "source_anchor": {
-        "char_start": 6,
-        "char_end": 14,
-        "exact_text": "משל לנפח"
+        "char_start": 11,
+        "char_end": 85,
+        "exact_text": "בלקוטי התורה מהאריז\"ל ששלשה שרים הי' לפרעה שר הטבחים ושר המשקים ושר האופים"
       },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה פ״ד:ו׳",
-      "sefaria_ref": "Bereishit Rabbah 84:6",
-      "sefaria_url": "https://www.sefaria.org/Bereishit_Rabbah_84.6",
-      "canonical_excerpt_he": "מָשָׁל לְנַפָּח שֶׁהָיָה פָּתוּחַ בְּאֶמְצַע פְּלַטְיָא וּפָתַח בְּנוֹ זַהֲבִי כְּנֶגְדּוֹ",
+      "display_ref_he": "שער הפסוקים, פרשת וישב מ״ג",
+      "sefaria_ref": "Sha'ar HaPesukim, Parashat Vayeshev 43",
+      "sefaria_url": "https://www.sefaria.org/Sha'ar_HaPesukim,_Parashat_Vayeshev_43",
+      "canonical_excerpt_he": "והנה פרעה הוא כללות העורף כלו, ויש לו ג' פרטים שהם תחת ידה שהם, שר המשקים כנגד הקנה, שבו מתלבש מוח החכמה כנז\"ל. ושר האופים, כנגד הושט, ששם מתלבש מוח הבינה. ושר הטבחים, כנגד הוורידין והמזרקים של הדם, שבהם מתלבש מוח הדעת:",
+      "attribution_note_he": "דברי האריז\"ל המובאים בשם ליקוטי תורה מופיעים בהקבלה בשער הפסוקים (פרשת וישב, מ\"ג), שם מבואר כי שלושת שרי פרעה — שר המשקים, שר האופים ושר הטבחים — הם כנגד הקנה, הוושט והוורידין.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "המיפוי הזהה של שלשת השרים לקנה, ושט וורידין מובא כאן בחיבור המקביל של כתבי האר\"י (שער הפסוקים במקום ליקוטי התורה), ושם משויכים הפרטים למוחין (חכמה, בינה, דעת) בלי ההסבר הפיזיולוגי על שאיבת הריאה ובליעת המאכל."
       },
       "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.96,
-        "audit_id": "aud-cit-vayeshev-5683-01-07"
-      }
-    },
-    {
-      "citation_id": "cit-vayeshev-5683-01-08",
-      "seg_index": 6,
-      "source_anchor": {
-        "char_start": 23,
-        "char_end": 43,
-        "exact_text": "ביקש יעקב לישב בשלוה"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה פ״ד:ג׳",
-      "sefaria_ref": "Bereishit Rabbah 84:3",
-      "sefaria_url": "https://www.sefaria.org/Bereishit_Rabbah_84.3",
-      "canonical_excerpt_he": "בִּקֵּשׁ יַעֲקֹב לֵישֵׁב בְּשַׁלְוָה קָפַץ עָלָיו רָגְזוֹ שֶׁל יוֹסֵף",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.96,
-        "audit_id": "aud-cit-vayeshev-5683-01-08"
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.88,
+        "audit_id": "aud-cit-vag-vayeshev-5683-01-09-088"
       }
     },
     {

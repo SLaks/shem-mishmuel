@@ -239,30 +239,30 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-chanukah-5674-02-01",
-      "seg_index": 3,
+      "citation_id": "cit-vag-chanukah-5674-02-02-018",
+      "seg_index": 2,
       "source_anchor": {
-        "char_start": 107,
-        "char_end": 121,
-        "exact_text": "פסח הבא בטומאה"
+        "char_start": 8,
+        "char_end": 84,
+        "exact_text": "המפרשים הלוא טומאה דחוי' בציבור ולמה הי' צורך בהנס ולא עביד רחמנא ניסא למגנא"
       },
-      "category": "bavli",
+      "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "פסחים פ״ד ע״א",
-      "sefaria_ref": "Pesachim 84a:16",
-      "sefaria_url": "https://www.sefaria.org/Pesachim_84a.16",
-      "canonical_excerpt_he": "מַאי בֵּינַיְיהוּ? אָמַר רַבִּי יִרְמְיָה: פֶּסַח הַבָּא בְּטוּמְאָה אִיכָּא בֵּינַיְיהוּ. לְמַאן דְּאָמַר כָּשֵׁר —",
+      "display_ref_he": "פני יהושע על שבת כ״א ע״ב",
+      "sefaria_ref": "External:פני יהושע על שבת כ״א ע״ב",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "attribution_note_he": "קושיית הפני יהושע (שבת כ\"א ע\"ב ד\"ה מאי חנוכה) והאחרונים: הלוא טומאה הותרה או דחויה בציבור, ומדוע הוצרכו לנס פך השמן והרי אין הקב\"ה עושה נס בחינם.",
       "diyuk_check": {
-        "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "המראה מקום בפסחים פד ע״א מדויק, אך המקטע בספריא (84a:16) נקטע באמצע המשפט והסיום 'הא פסול הוא' שעליו בנוי הדיוק מופיע במקטע העוקב (84a:17)."
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
       },
       "verification": {
-        "status": "verified_girsa_variant",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.85,
-        "audit_id": "aud-cit-chanukah-5674-02-01"
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-vag-chanukah-5674-02-02-018"
       }
     },
     {
@@ -292,6 +292,33 @@
       }
     },
     {
+      "citation_id": "cit-vag-chanukah-5674-02-02-020",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 225,
+        "char_end": 315,
+        "exact_text": "בהאריז\"ל דענין מיתה שניתן רשות לכחות הטומאה להדבק באיש הזה והנשמה אינה יכולה לסבול ומסתלקת"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "ליקוטי תורה להאריז\"ל",
+      "sefaria_ref": "External:ליקוטי תורה להאריז\"ל",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "attribution_note_he": "בספר ליקוטי תורה להאריז\"ל מבואר שעניין המיתה הוא התגברות כוחות הטומאה באדם עד שהנשמה הקדושה אינה יכולה לסבול ומסתלקת.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-vag-chanukah-5674-02-02-020"
+      }
+    },
+    {
       "citation_id": "cit-chanukah-5674-02-03",
       "seg_index": 3,
       "source_anchor": {
@@ -315,6 +342,33 @@
         "method": "deterministic_ngram",
         "confidence": 0.96,
         "audit_id": "aud-cit-chanukah-5674-02-03"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5674-02-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 107,
+        "char_end": 121,
+        "exact_text": "פסח הבא בטומאה"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "פסחים פ״ד ע״א",
+      "sefaria_ref": "Pesachim 84a:16",
+      "sefaria_url": "https://www.sefaria.org/Pesachim_84a.16",
+      "canonical_excerpt_he": "מַאי בֵּינַיְיהוּ? אָמַר רַבִּי יִרְמְיָה: פֶּסַח הַבָּא בְּטוּמְאָה אִיכָּא בֵּינַיְיהוּ. לְמַאן דְּאָמַר כָּשֵׁר —",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "המראה מקום בפסחים פד ע״א מדויק, אך המקטע בספריא (84a:16) נקטע באמצע המשפט והסיום 'הא פסול הוא' שעליו בנוי הדיוק מופיע במקטע העוקב (84a:17)."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-chanukah-5674-02-01"
       }
     }
   ],

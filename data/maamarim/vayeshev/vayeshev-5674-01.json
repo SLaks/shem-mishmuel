@@ -948,6 +948,33 @@
       }
     },
     {
+      "citation_id": "cit-vag-vayeshev-5674-01-04-063",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 612,
+        "char_end": 713,
+        "exact_text": "בלקוטי התורה מהאריז\"ל שענין מיתה הוא שכחות הטומאה באין באדם עד שהנשמה הקדושה אינה יכולה לסבול ומסתלקת"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "ליקוטי תורה להאריז\"ל",
+      "sefaria_ref": "External:ליקוטי תורה להאריז\"ל",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "attribution_note_he": "הדברים מובאים בספר ליקוטי תורה להאריז\"ל (נוסח מדרושי האריז\"ל מכתבי מהרח\"ו שנדפס בנפרד משמונה שערים), ולפיהם עניין המיתה הוא התגברות כוחות הטומאה באדם עד שאין הנשמה הקדושה יכולה לסבול ומסתלקת.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-vag-vayeshev-5674-01-04-063"
+      }
+    },
+    {
       "citation_id": "cit-vayeshev-5674-01-03",
       "seg_index": 6,
       "source_anchor": {
@@ -1050,6 +1077,34 @@
         "method": "deterministic_ngram",
         "confidence": 0.96,
         "audit_id": "aud-cit-vayeshev-5674-01-07"
+      }
+    },
+    {
+      "citation_id": "cit-vag-vayeshev-5674-01-16-065",
+      "seg_index": 16,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 48,
+        "exact_text": "איתא בלקוטי תורה מהאריז\"ל שפרעה הי' לו שלשה שרים"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "שער הפסוקים, פרשת וישב מ״ג",
+      "sefaria_ref": "Sha'ar HaPesukim, Parashat Vayeshev 43",
+      "sefaria_url": "https://www.sefaria.org/Sha'ar_HaPesukim,_Parashat_Vayeshev_43",
+      "canonical_excerpt_he": "והנה פרעה הוא כללות העורף כלו, ויש לו ג' פרטים שהם תחת ידה שהם, שר המשקים כנגד הקנה, שבו מתלבש מוח החכמה כנז\"ל. ושר האופים, כנגד הושט, ששם מתלבש מוח הבינה. ושר הטבחים, כנגד הוורידין והמזרקים של הדם, שבהם מתלבש מוח הדעת:",
+      "attribution_note_he": "דברי האריז\"ל המובאים מלקוטי תורה מקבילים לדבריו בשער הפסוקים, פרשת וישב מ\"ג, ששלשת שרי פרעה הם כנגד הקנה, הוושט והוורידין שבצוואר האדם.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "הציון הוא ללקוטי תורה מהאריז\"ל, והמובאה היא משער הפסוקים המקביל, שם נזכרת ההקבלה לג' האברים דרך התלבשות חב\"ד ללא הפירוט הפיזיולוגי של יציאת הדם ושאיבת המשקים."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.88,
+        "audit_id": "aud-cit-vag-vayeshev-5674-01-16-065"
       }
     }
   ],

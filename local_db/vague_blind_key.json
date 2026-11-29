@@ -1,0 +1,573 @@
+{
+  "total_items": 56,
+  "real_count": 48,
+  "canary_count": 8,
+  "authored_summary": {
+    "total": 88,
+    "sefaria_match": 48,
+    "external_print": 10,
+    "unresolved": 30
+  },
+  "blind_items_meta": {
+    "vblind-001": {
+      "vague_id": "vag-chanukah-5673-08-02-017",
+      "is_canary": false,
+      "maamar_id": "chanukah-5673-08",
+      "seg_index": 2,
+      "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 16:2",
+      "candidate_sefaria_ref": "Peri Tzadik, Chanukah 16:1",
+      "ngram_overlap": 0.455,
+      "payload_hash": "521c8019d6c358e7591b6e252fe8499345cfd086a3af29c6641c01c49fa7a20f"
+    },
+    "vblind-002": {
+      "vague_id": "vag-vayeshev-5675-03-11-070",
+      "is_canary": false,
+      "maamar_id": "vayeshev-5675-03",
+      "seg_index": 11,
+      "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 7:11",
+      "candidate_sefaria_ref": "Rabbeinu Bahya, Bereshit 21:8:4",
+      "ngram_overlap": 0.438,
+      "payload_hash": "cdd7eaaebdf0a0735449787e8aca15beb4e20a3b382a685fed3be5110a769df1"
+    },
+    "vblind-003": {
+      "vague_id": "canary-vag-02",
+      "is_canary": true,
+      "maamar_id": "chanukah-5680-06",
+      "seg_index": 8,
+      "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 61:8",
+      "candidate_sefaria_ref": "Pri Etz Chaim, Gate of the Recitation of the Shema 13:7",
+      "ngram_overlap": 0.038,
+      "payload_hash": "0659b79afaa103bb5363ed2adc9ee5c88d44abc915b6248a65d9e5b2e376cf7e"
+    },
+    "vblind-004": {
+      "vague_id": "vag-chanukah-5671-01-06-004",
+      "is_canary": false,
+      "maamar_id": "chanukah-5671-01",
+      "seg_index": 6,
+      "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 1:6",
+      "candidate_sefaria_ref": "Bnei Yissaschar, Kislev and Tevet 3:14:1",
+      "ngram_overlap": 0.385,
+      "payload_hash": "b8b1379613323c043a3b2fe3b7e8abf5437b3ec5708bbe158c718c222a72d93b"
+    },
+    "vblind-005": {
+      "vague_id": "vag-chanukah-5683-01-02-045",
+      "is_canary": false,
+      "maamar_id": "chanukah-5683-01",
+      "seg_index": 2,
+      "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 73:2",
+      "candidate_sefaria_ref": "Zohar, Vayetzei 14:9",
+      "ngram_overlap": 0.3,
+      "payload_hash": "938163f417ab57d377cfee3a348b513c86182a03ddac6387dcfd3869a4a82967"
+    },
+    "vblind-006": {
+      "vague_id": "vag-vayeshev-5673-01-08-060",
+      "is_canary": false,
+      "maamar_id": "vayeshev-5673-01",
+      "seg_index": 8,
+      "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:8",
+      "candidate_sefaria_ref": "Parashat Derakhim 1:48",
+      "ngram_overlap": 0.286,
+      "payload_hash": "42c832e2c77f0b679d7e2f63899085c509037e4b489f4f81111df947a07c1b9c"
+    },
+    "vblind-007": {
+      "vague_id": "canary-vag-03",
+      "is_canary": true,
+      "maamar_id": "vayeshev-5678-01",
+      "seg_index": 26,
+      "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 10:26",
+      "candidate_sefaria_ref": "Pri Etz Chaim, Gate of the Sabbath 18:2",
+      "ngram_overlap": 0.036,
+      "payload_hash": "1961b50f823720a76ec12f32414a63b239ae141d1958d7fda064b5b9efa8dd96"
+    },
+    "vblind-008": {
+      "vague_id": "canary-vag-08",
+      "is_canary": true,
+      "maamar_id": "vayeshev-5673-01",
+      "seg_index": 19,
+      "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:19",
+      "candidate_sefaria_ref": "Pri Etz Chaim, Gate of the Recitation of the Shema Before Retiring 10:5",
+      "ngram_overlap": 0.039,
+      "payload_hash": "a1328137cda56b91b6209508e7e48b93b2eaaead7ba4122f23736b3c04e1f30c"
+    },
+    "vblind-009": {
+      "vague_id": "vag-vayeshev-5673-01-19-062",
+      "is_canary": false,
+      "maamar_id": "vayeshev-5673-01",
+      "seg_index": 19,
+      "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:19",
+      "candidate_sefaria_ref": "Sha'ar HaPesukim, Parashat Vayeshev 43",
+      "ngram_overlap": 0.2,
+      "payload_hash": "ab891b7bf842665378d3a2d0f9d60d62f1365fefd05ddb06663eeb0bf8f7a7ea"
+    },
+    "vblind-010": {
+      "vague_id": "canary-vag-05",
+      "is_canary": true,
+      "maamar_id": "vayeshev-5673-01",
+      "seg_index": 8,
+      "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:8",
+      "candidate_sefaria_ref": "Pri Etz Chaim, Gate of Prayer 4:8",
+      "ngram_overlap": 0.036,
+      "payload_hash": "87839dac6ce543c71b0c25e8fa5d74dbab4bb765cdc44003bb918fe5ef88e346"
+    },
+    "vblind-011": {
+      "vague_id": "vag-chanukah-5685-01-02-049",
+      "is_canary": false,
+      "maamar_id": "chanukah-5685-01",
+      "seg_index": 2,
+      "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 81:2",
+      "candidate_sefaria_ref": "Avodat Yisrael, Sefer Bereshit, Teachings on Chanukah 1",
+      "ngram_overlap": 0.235,
+      "payload_hash": "5c49b1ee8fbc91c5c2c42c3688fc40f74b655d2d2b3d297b12decedc622faf70"
+    },
+    "vblind-012": {
+      "vague_id": "vag-vayeshev-5674-01-16-065",
+      "is_canary": false,
+      "maamar_id": "vayeshev-5674-01",
+      "seg_index": 16,
+      "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:16",
+      "candidate_sefaria_ref": "Sha'ar HaPesukim, Parashat Vayeshev 43",
+      "ngram_overlap": 0.111,
+      "payload_hash": "0ba014d2ed7ad91687899a1d581ebb939d621ec12db79ffe04f0e074810c3b38"
+    },
+    "vblind-013": {
+      "vague_id": "vag-chanukah-5674-05-03-022",
+      "is_canary": false,
+      "maamar_id": "chanukah-5674-05",
+      "seg_index": 3,
+      "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 22:3",
+      "candidate_sefaria_ref": "Peri Tzadik, Chanukah 16:1",
+      "ngram_overlap": 0.421,
+      "payload_hash": "2bb255128031bbf86fac021bc7610f29e96b5b9e3369692db5cb8fdb51757ccf"
+    },
+    "vblind-014": {
+      "vague_id": "vag-vayeshev-5679-01-11-082",
+      "is_canary": false,
+      "maamar_id": "vayeshev-5679-01",
+      "seg_index": 11,
+      "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 11:11",
+      "candidate_sefaria_ref": "Sha'ar HaKavanot, Sermons on Sabbath Night Kiddush 1:2:6",
+      "ngram_overlap": 0.8,
+      "payload_hash": "504c715ef116d791e52b598b386a258a5554b70512ac4cfe92d9f30fe86450f6"
+    },
+    "vblind-015": {
+      "vague_id": "vag-vayeshev-5673-01-03-059",
+      "is_canary": false,
+      "maamar_id": "vayeshev-5673-01",
+      "seg_index": 3,
+      "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:3",
+      "candidate_sefaria_ref": "Sha'ar HaPesukim, Parashat Shemot 47",
+      "ngram_overlap": 0.333,
+      "payload_hash": "6bf7a505f2c84808ed4e95b4bcfe9d29201b560e9ac57346d3eb7c7438b59d19"
+    },
+    "vblind-016": {
+      "vague_id": "vag-chanukah-5672-04-02-006",
+      "is_canary": false,
+      "maamar_id": "chanukah-5672-04",
+      "seg_index": 2,
+      "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 5:2",
+      "candidate_sefaria_ref": "Yismach Moshe, Vayeshev 9:5",
+      "ngram_overlap": 0.5,
+      "payload_hash": "2cdf0577362f6d17aa274eea4da0de77c3046693a14072c4acde797cf2d7c082"
+    },
+    "vblind-017": {
+      "vague_id": "vag-chanukah-5673-02-02-009",
+      "is_canary": false,
+      "maamar_id": "chanukah-5673-02",
+      "seg_index": 2,
+      "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 10:2",
+      "candidate_sefaria_ref": "Radak on Zechariah 9:13:3",
+      "ngram_overlap": 0.4,
+      "payload_hash": "725b51f9b9974433c9ee5c428ec6d756448bc9173e0e14433d7b850e9583785e"
+    },
+    "vblind-018": {
+      "vague_id": "vag-chanukah-5675-01-02-024",
+      "is_canary": false,
+      "maamar_id": "chanukah-5675-01",
+      "seg_index": 2,
+      "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 26:2",
+      "candidate_sefaria_ref": "Pri Etz Chaim, Gate of The New Month, Chanukah, and Purim 4:14",
+      "ngram_overlap": 0.2,
+      "payload_hash": "2c40678b2759f98d870684ad50c3cc6f5084a93559b1afd4d6306deaae5b366e"
+    },
+    "vblind-019": {
+      "vague_id": "vag-vayeshev-5672-01-05-054",
+      "is_canary": false,
+      "maamar_id": "vayeshev-5672-01",
+      "seg_index": 5,
+      "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:5",
+      "candidate_sefaria_ref": "Yismach Moshe, Vayeshev 1:2",
+      "ngram_overlap": 0.25,
+      "payload_hash": "53f13946d369956f9beada0099f6bf328d49d5ff60299053e0018624ec69228a"
+    },
+    "vblind-020": {
+      "vague_id": "vag-vayeshev-5675-03-06-068",
+      "is_canary": false,
+      "maamar_id": "vayeshev-5675-03",
+      "seg_index": 6,
+      "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 7:6",
+      "candidate_sefaria_ref": "Shenei Luchot HaBerit, Torah Shebikhtav, Vayera, Derekh Chayim 3",
+      "ngram_overlap": 0.429,
+      "payload_hash": "497567dd3b2126e9d1998b1a362d9d341c72163a4e9d83c8a0a2a59e5843a617"
+    },
+    "vblind-021": {
+      "vague_id": "vag-chanukah-5672-04-02-007",
+      "is_canary": false,
+      "maamar_id": "chanukah-5672-04",
+      "seg_index": 2,
+      "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 5:2",
+      "candidate_sefaria_ref": "Magen Avraham 692:1",
+      "ngram_overlap": 0.375,
+      "payload_hash": "30ab4fd4fd57f5b81c3d6443ba2b36f58ee5292909b42be8d0dbaac1c6957a50"
+    },
+    "vblind-022": {
+      "vague_id": "vag-chanukah-5680-06-08-041",
+      "is_canary": false,
+      "maamar_id": "chanukah-5680-06",
+      "seg_index": 8,
+      "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 61:8",
+      "candidate_sefaria_ref": "Peri Tzadik, Chanukah 16:1",
+      "ngram_overlap": 0.5,
+      "payload_hash": "e088d015a9627abc1a851e1b8b2a47ed6ccdecedbd07f7c8ad5cb93f30b3a782"
+    },
+    "vblind-023": {
+      "vague_id": "vag-chanukah-5680-07-05-042",
+      "is_canary": false,
+      "maamar_id": "chanukah-5680-07",
+      "seg_index": 5,
+      "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 62:5",
+      "candidate_sefaria_ref": "Pri Etz Chaim, Gate of The New Month, Chanukah, and Purim 4:19",
+      "ngram_overlap": 0.278,
+      "payload_hash": "05997a24786603bdc835bac0b2986eee2b96c5d271cc5146eba550b709d0d154"
+    },
+    "vblind-024": {
+      "vague_id": "vag-chanukah-5681-10-05-044",
+      "is_canary": false,
+      "maamar_id": "chanukah-5681-10",
+      "seg_index": 5,
+      "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 72:5",
+      "candidate_sefaria_ref": "Peri Tzadik, Chanukah 16:1",
+      "ngram_overlap": 0.4,
+      "payload_hash": "591bc9b82668e3876a5974105d5ec7c43fc236081eefb0928b06cf522d8c87b7"
+    },
+    "vblind-025": {
+      "vague_id": "vag-chanukah-5673-04-03-012",
+      "is_canary": false,
+      "maamar_id": "chanukah-5673-04",
+      "seg_index": 3,
+      "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 12:3",
+      "candidate_sefaria_ref": "Pri Etz Chaim, Gate of The New Month, Chanukah, and Purim 4:9",
+      "ngram_overlap": 0.8,
+      "payload_hash": "6a5123f0c35d1ea5573bcbbd5aa54e3376170a6662ad6601ae941b404a0b7b13"
+    },
+    "vblind-026": {
+      "vague_id": "vag-chanukah-5677-07-02-032",
+      "is_canary": false,
+      "maamar_id": "chanukah-5677-07",
+      "seg_index": 2,
+      "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 41:2",
+      "candidate_sefaria_ref": "Maor VaShemesh, Miketz 11",
+      "ngram_overlap": 0.55,
+      "payload_hash": "a132f3810089d316338b2da81e8001fa35084e30a113046694d0b67a9865d5cd"
+    },
+    "vblind-027": {
+      "vague_id": "vag-vayeshev-5679-01-15-083",
+      "is_canary": false,
+      "maamar_id": "vayeshev-5679-01",
+      "seg_index": 15,
+      "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 11:15",
+      "candidate_sefaria_ref": "Parashat Derakhim 1:48",
+      "ngram_overlap": 0.167,
+      "payload_hash": "761541e233ad2b64a0a47b95bda1314ff088ee1b1840c014093eee15d7cae89d"
+    },
+    "vblind-028": {
+      "vague_id": "vag-chanukah-5671-01-04-003",
+      "is_canary": false,
+      "maamar_id": "chanukah-5671-01",
+      "seg_index": 4,
+      "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 1:4",
+      "candidate_sefaria_ref": "Sefat Emet, Genesis, For Chanuka 6:6",
+      "ngram_overlap": 0.214,
+      "payload_hash": "6a8e953c5a584992a326a4a260be15757f4963d999ddb663a723a6e7e75e65b3"
+    },
+    "vblind-029": {
+      "vague_id": "vag-vayeshev-5678-01-24-076",
+      "is_canary": false,
+      "maamar_id": "vayeshev-5678-01",
+      "seg_index": 24,
+      "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 10:24",
+      "candidate_sefaria_ref": "Pri Etz Chaim, Gate of the Sabbath 4:6",
+      "ngram_overlap": 0.429,
+      "payload_hash": "9a1a90a7ec620952960773de2b101ce3b6a3961184a6367a5d7fd93150312757"
+    },
+    "vblind-030": {
+      "vague_id": "vag-chanukah-5671-01-04-001",
+      "is_canary": false,
+      "maamar_id": "chanukah-5671-01",
+      "seg_index": 4,
+      "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 1:4",
+      "candidate_sefaria_ref": "Sha'ar HaPesukim, Book of Ecclesiastes 8-9",
+      "ngram_overlap": 0.304,
+      "payload_hash": "d3a7920b1cc1c36027ad6f58e137fb56f49a3e15449428d7a771c4ebadcdc355"
+    },
+    "vblind-031": {
+      "vague_id": "vag-chanukah-5673-05-02-015",
+      "is_canary": false,
+      "maamar_id": "chanukah-5673-05",
+      "seg_index": 2,
+      "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 13:2",
+      "candidate_sefaria_ref": "Ner Mitzvah, Volume I 17",
+      "ngram_overlap": 0.375,
+      "payload_hash": "e33d14154335a5e26740555ce1973134b5eb1d075d4c40e581d3440b33ad25da"
+    },
+    "vblind-032": {
+      "vague_id": "canary-vag-07",
+      "is_canary": true,
+      "maamar_id": "chanukah-5681-01",
+      "seg_index": 4,
+      "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 63:4",
+      "candidate_sefaria_ref": "Mishneh Torah, Scroll of Esther and Hanukkah 3:5",
+      "ngram_overlap": 0.038,
+      "payload_hash": "359c46c690f3909b09368fb2dbdf0b88bcda31ba35b6bb13e3987b2f5908ea53"
+    },
+    "vblind-033": {
+      "vague_id": "vag-vayeshev-5678-01-26-078",
+      "is_canary": false,
+      "maamar_id": "vayeshev-5678-01",
+      "seg_index": 26,
+      "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 10:26",
+      "candidate_sefaria_ref": "Beit Yaakov on Torah, Vayeshev 10:1-10",
+      "ngram_overlap": 0.8,
+      "payload_hash": "b3ee427258f337734148ca9b750ad7ce55ee65dcb77f9d3715231a1e5e6be681"
+    },
+    "vblind-034": {
+      "vague_id": "vag-chanukah-5673-04-04-014",
+      "is_canary": false,
+      "maamar_id": "chanukah-5673-04",
+      "seg_index": 4,
+      "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 12:4",
+      "candidate_sefaria_ref": "Bnei Yissaschar, Kislev and Tevet 4:88:8",
+      "ngram_overlap": 0.7,
+      "payload_hash": "629516b26fd150db103f34dd9c9688a09783257ac170ee55e2ec69a72ee32994"
+    },
+    "vblind-035": {
+      "vague_id": "canary-vag-01",
+      "is_canary": true,
+      "maamar_id": "chanukah-5680-07",
+      "seg_index": 5,
+      "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 62:5",
+      "candidate_sefaria_ref": "Mishneh Torah, Scroll of Esther and Hanukkah 4:6",
+      "ngram_overlap": 0.051,
+      "payload_hash": "a232e225b428a0ade430fceb9286535de48ffe117b0d35ca51f4e4ba39479b57"
+    },
+    "vblind-036": {
+      "vague_id": "vag-chanukah-5679-03-04-034",
+      "is_canary": false,
+      "maamar_id": "chanukah-5679-03",
+      "seg_index": 4,
+      "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 50:4",
+      "candidate_sefaria_ref": "Sefer HaIkkarim, Maamar 4:33:7",
+      "ngram_overlap": 0.35,
+      "payload_hash": "d7d72814059c5c096a2ef61d03b5d7d56b588354bdb299bf04cb7fe24f21a917"
+    },
+    "vblind-037": {
+      "vague_id": "vag-vayeshev-5681-01-02-085",
+      "is_canary": false,
+      "maamar_id": "vayeshev-5681-01",
+      "seg_index": 2,
+      "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 13:2",
+      "candidate_sefaria_ref": "Sha'ar HaPesukim, Parashat Vayeshev 7",
+      "ngram_overlap": 0.167,
+      "payload_hash": "0de7bf635a8cf195c80ef687cb9c39bbde3298010e8acc3020e232ec8a0bb8a8"
+    },
+    "vblind-038": {
+      "vague_id": "vag-vayeshev-5672-01-10-055",
+      "is_canary": false,
+      "maamar_id": "vayeshev-5672-01",
+      "seg_index": 10,
+      "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:10",
+      "candidate_sefaria_ref": "Or HaChaim on Genesis 37:20:4",
+      "ngram_overlap": 0.143,
+      "payload_hash": "6cdffd909fe68338d7343d457e47a9a0605a59aedc08bc7188453c0429979087"
+    },
+    "vblind-039": {
+      "vague_id": "vag-vayeshev-5683-01-09-088",
+      "is_canary": false,
+      "maamar_id": "vayeshev-5683-01",
+      "seg_index": 9,
+      "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 15:9",
+      "candidate_sefaria_ref": "Sha'ar HaPesukim, Parashat Vayeshev 43",
+      "ngram_overlap": 0.417,
+      "payload_hash": "b1d3f6ef3d9350edab8c025be62a0f97c68c684253c32f8ac913655d729180ff"
+    },
+    "vblind-040": {
+      "vague_id": "vag-chanukah-5676-03-02-026",
+      "is_canary": false,
+      "maamar_id": "chanukah-5676-03",
+      "seg_index": 2,
+      "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 30:2",
+      "candidate_sefaria_ref": "Pri Etz Chaim, Gate of The New Month, Chanukah, and Purim 4:16",
+      "ngram_overlap": 0.5,
+      "payload_hash": "68c3834b29ad01a7924118edd84394a6833c9601dff88bfc3aefdd254de863ad"
+    },
+    "vblind-041": {
+      "vague_id": "vag-vayeshev-5681-01-11-087",
+      "is_canary": false,
+      "maamar_id": "vayeshev-5681-01",
+      "seg_index": 11,
+      "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 13:11",
+      "candidate_sefaria_ref": "Shenei Luchot HaBerit, Torah Shebikhtav, Vayeshev, Miketz, Vayigash, Torah Ohr 7",
+      "ngram_overlap": 0.2,
+      "payload_hash": "b5aef6f063c35eae327a1a5da8db6bc50f84a8d8ba738856c7586c0f4e3193cb"
+    },
+    "vblind-042": {
+      "vague_id": "vag-chanukah-5678-01-07-033",
+      "is_canary": false,
+      "maamar_id": "chanukah-5678-01",
+      "seg_index": 7,
+      "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 43:7",
+      "candidate_sefaria_ref": "Derekh Mitzvotekha, The commandment of kindling the Chanukah candle 2",
+      "ngram_overlap": 0.333,
+      "payload_hash": "f05db764b9deb569c7aeae30bb314638d138259595d7879d0e10be5b48aacb18"
+    },
+    "vblind-043": {
+      "vague_id": "vag-chanukah-5683-01-04-046",
+      "is_canary": false,
+      "maamar_id": "chanukah-5683-01",
+      "seg_index": 4,
+      "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 73:4",
+      "candidate_sefaria_ref": "Peri Tzadik, Rosh Chodesh Elul 1:1",
+      "ngram_overlap": 0.111,
+      "payload_hash": "67058ad926f75a2ed6fbf7778eead4a95aae3511be46df95347d71bc08079fff"
+    },
+    "vblind-044": {
+      "vague_id": "vag-chanukah-5672-02-02-005",
+      "is_canary": false,
+      "maamar_id": "chanukah-5672-02",
+      "seg_index": 2,
+      "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 3:2",
+      "candidate_sefaria_ref": "Kli Yakar on Exodus 3:3:1",
+      "ngram_overlap": 0.429,
+      "payload_hash": "e6e2c65840881b37963d9f04ac7a3c0c0e3bf2554091f8f7900b71ac39637ae5"
+    },
+    "vblind-045": {
+      "vague_id": "vag-vayeshev-5675-01-14-067",
+      "is_canary": false,
+      "maamar_id": "vayeshev-5675-01",
+      "seg_index": 14,
+      "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 5:14",
+      "candidate_sefaria_ref": "Kli Yakar on Exodus 3:3:1",
+      "ngram_overlap": 0.5,
+      "payload_hash": "5339a1aa52dbef552b4bc921db73f46a2604c1445dbe8ce1f7d8514ac1a543da"
+    },
+    "vblind-046": {
+      "vague_id": "vag-vayeshev-5678-01-26-077",
+      "is_canary": false,
+      "maamar_id": "vayeshev-5678-01",
+      "seg_index": 26,
+      "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 10:26",
+      "candidate_sefaria_ref": "Or HaChaim on Genesis 37:8:2",
+      "ngram_overlap": 0.143,
+      "payload_hash": "94fee8218a30cee4b40e9a967010b833a87548fec6a90bdf397198cae05f13cc"
+    },
+    "vblind-047": {
+      "vague_id": "vag-vayeshev-5672-01-03-052",
+      "is_canary": false,
+      "maamar_id": "vayeshev-5672-01",
+      "seg_index": 3,
+      "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:3",
+      "candidate_sefaria_ref": "Sha'ar HaPesukim, Book of Ecclesiastes 8-9",
+      "ngram_overlap": 0.353,
+      "payload_hash": "b9e60d25facdd4f4f29d4fb336e1bb84c4c8612140aaf0232344684024e32609"
+    },
+    "vblind-048": {
+      "vague_id": "vag-chanukah-5673-02-04-010",
+      "is_canary": false,
+      "maamar_id": "chanukah-5673-02",
+      "seg_index": 4,
+      "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 10:4",
+      "candidate_sefaria_ref": "Reshit Chokhmah, Gate of Repentance 4:17",
+      "ngram_overlap": 0.357,
+      "payload_hash": "b1c528aef5e37244936dd5a1357e48d8b6a603ee39968dce06c5311d90a61423"
+    },
+    "vblind-049": {
+      "vague_id": "vag-vayeshev-5677-01-08-072",
+      "is_canary": false,
+      "maamar_id": "vayeshev-5677-01",
+      "seg_index": 8,
+      "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 9:8",
+      "candidate_sefaria_ref": "Sefer HaIkkarim, Maamar 4:26:10",
+      "ngram_overlap": 0.308,
+      "payload_hash": "b2024efc8adac154c2fd795b1ebf1f119b65d3f528ec940d98f24c741385b507"
+    },
+    "vblind-050": {
+      "vague_id": "vag-vayeshev-5679-01-19-084",
+      "is_canary": false,
+      "maamar_id": "vayeshev-5679-01",
+      "seg_index": 19,
+      "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 11:19",
+      "candidate_sefaria_ref": "Hasagot HaRa'avad on Mishneh Torah, Repentance 3:7:1",
+      "ngram_overlap": 0.133,
+      "payload_hash": "2af70aeb252c8f12297529e5dc1563e8af7125a134820c0f703b9d2464480535"
+    },
+    "vblind-051": {
+      "vague_id": "canary-vag-06",
+      "is_canary": true,
+      "maamar_id": "vayeshev-5679-01",
+      "seg_index": 19,
+      "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 11:19",
+      "candidate_sefaria_ref": "Pri Etz Chaim, Gate of the Recitation of the Shema 10:5",
+      "ngram_overlap": 0.019,
+      "payload_hash": "e4f299dfa05e73370acc708c51507d2ec4bd4f1a0b323e21318d37037743e989"
+    },
+    "vblind-052": {
+      "vague_id": "vag-chanukah-5677-01-02-029",
+      "is_canary": false,
+      "maamar_id": "chanukah-5677-01",
+      "seg_index": 2,
+      "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 35:2",
+      "candidate_sefaria_ref": "Pri Etz Chaim, Gate of The New Month, Chanukah, and Purim 4:3",
+      "ngram_overlap": 0.333,
+      "payload_hash": "a5a2396bd916158ac8528a89e922de3ee60475b15e8730056f74e3c56018f8fd"
+    },
+    "vblind-053": {
+      "vague_id": "canary-vag-04",
+      "is_canary": true,
+      "maamar_id": "chanukah-5683-01",
+      "seg_index": 4,
+      "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 73:4",
+      "candidate_sefaria_ref": "Pri Etz Chaim, Gate of the Sabbath 21:16",
+      "ngram_overlap": 0.098,
+      "payload_hash": "a9bb5ab2ef7724eb9fba14b8887dbb2b77e6c4c07621ffa226c458b672ae2080"
+    },
+    "vblind-054": {
+      "vague_id": "vag-chanukah-5673-03-02-011",
+      "is_canary": false,
+      "maamar_id": "chanukah-5673-03",
+      "seg_index": 2,
+      "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 11:2",
+      "candidate_sefaria_ref": "Beit Yosef, Orach Chayim 673:2:1",
+      "ngram_overlap": 0.5,
+      "payload_hash": "b0189ca1d8a04ab0a4b3393b0d3309a1b28027b1b850a848efaca00276088c50"
+    },
+    "vblind-055": {
+      "vague_id": "vag-chanukah-5681-01-04-043",
+      "is_canary": false,
+      "maamar_id": "chanukah-5681-01",
+      "seg_index": 4,
+      "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 63:4",
+      "candidate_sefaria_ref": "Pri Etz Chaim, Gate of The New Month, Chanukah, and Purim 4:2",
+      "ngram_overlap": 0.077,
+      "payload_hash": "1f180a64123b1bfa90a534852d1758899c86123d268022e131a98630314f9310"
+    },
+    "vblind-056": {
+      "vague_id": "vag-vayeshev-5679-01-11-081",
+      "is_canary": false,
+      "maamar_id": "vayeshev-5679-01",
+      "seg_index": 11,
+      "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 11:11",
+      "candidate_sefaria_ref": "Sefat Emet, Genesis, For Chanuka 28:9",
+      "ngram_overlap": 0.667,
+      "payload_hash": "b77f47636d85576b29ed6462fbc87662359589f156c064422dde1c4904864134"
+    }
+  }
+}

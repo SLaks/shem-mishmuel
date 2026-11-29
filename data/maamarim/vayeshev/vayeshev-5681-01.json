@@ -666,29 +666,57 @@
       }
     },
     {
-      "citation_id": "cit-vayeshev-5681-01-02",
-      "seg_index": 11,
+      "citation_id": "cit-vag-vayeshev-5681-01-08-086",
+      "seg_index": 8,
       "source_anchor": {
-        "char_start": 1487,
-        "char_end": 1523,
-        "exact_text": "תדיר והוא אקרי אבן טבא ועלמא עלאה לא"
+        "char_start": 82,
+        "char_end": 145,
+        "exact_text": "ובכתבי האריז\"ל שאבל לא יניח תפילין דר\"ת מטעם שחסר לו מוחין דאבא"
       },
       "category": "zohar_kabbalah",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "זוהר הקדוש י״א:צ״ב-י״ג:ק״א",
-      "sefaria_ref": "Zohar, Tetzaveh 11:92-13:101",
-      "sefaria_url": "https://www.sefaria.org/Zohar,_Tetzaveh_11.92-13.101",
-      "canonical_excerpt_he": "וְכַד מִתְּעֲרֵי יִשְׂרָאֵל לְתַתָּא בְּשׁוֹפָר, הַהוּא קַלָּא דְּנָפִיק מִשּׁוֹפָר, בָּטַשׁ בַּאֲוִירָא, וּבָקַע רְקִיעִין, עַד דְּסַלְּקָא לְגַבֵּי הַהוּא טִנָרָא תַּקִּיפָא, (נ\"א סטרא אחרא) דְּחָפֵי לְסִיהֲרָא, אַשְׁגַּח, וְאַשְׁכַּח אִתְעֲרוּתָא דְּרַחֲמֵי",
+      "display_ref_he": "שלחן ערוך האר\"י (הלכות תפילין)",
+      "sefaria_ref": "External:שלחן ערוך האר\"י (הלכות תפילין)",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "attribution_note_he": "בכתבי האריז\"ל ושלחן ערוך האר\"י (הלכות תפילין) מבואר שאבל אינו מניח תפילין דרבינו תם משום שבימי אבלו נסתלקו ממנו מוחין דאבא.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-vag-vayeshev-5681-01-08-086"
+      }
+    },
+    {
+      "citation_id": "cit-vag-vayeshev-5681-01-11-087",
+      "seg_index": 11,
+      "source_anchor": {
+        "char_start": 96,
+        "char_end": 125,
+        "exact_text": "במקובלים שיוסף נקרא ואו זעירא"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "שני לוחות הברית, תורה שבכתב, וישב, מקץ, ויגש, תורה אור ז׳",
+      "sefaria_ref": "Shenei Luchot HaBerit, Torah Shebikhtav, Vayeshev, Miketz, Vayigash, Torah Ohr 7",
+      "sefaria_url": "https://www.sefaria.org/Shenei_Luchot_HaBerit,_Torah_Shebikhtav,_Vayeshev,_Miketz,_Vayigash,_Torah_Ohr_7",
+      "canonical_excerpt_he": "ואמר (שם) שהוא בן י\"ז שנה. דע כי לא לחנם נכתב המספר, והענין כי יעקב מרכבה לשם ידו\"ד שהוא תפארת היא מדת יעקב, כי תפארת דרך כלל כולל כל שם ידו\"ד, ובדרך פרט הוא ו' מן ידו\"ד כנודע ומפורסם למקובלים. כן יוסף ו' זעירא כמו שכתבתי, וגם הוא בבחינת מרכבה לידו\"ד בחשבון זעירא שהוא סוד מספר קטן, והמספר קטן מן ידו\"ד עולה י\"ז וסימנך (תהלים קז, א) הודו לידו\"ד כי טוב. על כן אמר יוסף בן י\"ז שנה היה, ואמר שהוא נער:",
+      "attribution_note_he": "בספר שני לוחות הברית (תורה אור לפרשת וישב, אות ז') מבואר כי כשם שיעקב הוא וא\"ו משם הוי\"ה כנודע למקובלים, כן יוסף הוא וא\"ו זעירא.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 1.0,
-        "audit_id": "aud-cit-vayeshev-5681-01-02"
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vag-vayeshev-5681-01-11-087"
       }
     },
     {
@@ -715,6 +743,32 @@
         "method": "deterministic_ngram",
         "confidence": 0.96,
         "audit_id": "aud-cit-vayeshev-5681-01-03"
+      }
+    },
+    {
+      "citation_id": "cit-vayeshev-5681-01-02",
+      "seg_index": 11,
+      "source_anchor": {
+        "char_start": 1487,
+        "char_end": 1523,
+        "exact_text": "תדיר והוא אקרי אבן טבא ועלמא עלאה לא"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש י״א:צ״ב-י״ג:ק״א",
+      "sefaria_ref": "Zohar, Tetzaveh 11:92-13:101",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Tetzaveh_11.92-13.101",
+      "canonical_excerpt_he": "וְכַד מִתְּעֲרֵי יִשְׂרָאֵל לְתַתָּא בְּשׁוֹפָר, הַהוּא קַלָּא דְּנָפִיק מִשּׁוֹפָר, בָּטַשׁ בַּאֲוִירָא, וּבָקַע רְקִיעִין, עַד דְּסַלְּקָא לְגַבֵּי הַהוּא טִנָרָא תַּקִּיפָא, (נ\"א סטרא אחרא) דְּחָפֵי לְסִיהֲרָא, אַשְׁגַּח, וְאַשְׁכַּח אִתְעֲרוּתָא דְּרַחֲמֵי",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vayeshev-5681-01-02"
       }
     }
   ],

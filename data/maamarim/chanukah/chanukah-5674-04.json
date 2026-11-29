@@ -369,58 +369,6 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-chanukah-5674-04-01",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 579,
-        "char_end": 620,
-        "exact_text": "סוכה אסורין כל שבעה, ע\"כ לא מהני בי' תנאה"
-      },
-      "category": "bavli",
-      "citation_mode": "paraphrase",
-      "usage_role": "kushya_target",
-      "display_ref_he": "ביצה ל׳ ע״ב",
-      "sefaria_ref": "Beitzah 30b:10",
-      "sefaria_url": "https://www.sefaria.org/Beitzah_30b.10",
-      "canonical_excerpt_he": "אָמַר רַב מְנַשְּׁיָא בְּרֵיהּ דְּרָבָא: סֵיפָא אֲתָאן לְסוּכָּה דְעָלְמָא, אֲבָל סוּכָּה דְמִצְוָה — לָא מַהֲנֵי בַּהּ תְּנָאָה.",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.85,
-        "audit_id": "aud-cit-chanukah-5674-04-01"
-      }
-    },
-    {
-      "citation_id": "cit-chanukah-5674-04-03",
-      "seg_index": 7,
-      "source_anchor": {
-        "char_start": 348,
-        "char_end": 369,
-        "exact_text": "שאני היכל דלתוכו עשוי"
-      },
-      "category": "bavli",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "פסחים כ״ו ע״א",
-      "sefaria_ref": "Pesachim 26a:3",
-      "sefaria_url": "https://www.sefaria.org/Pesachim_26a.3",
-      "canonical_excerpt_he": "וְרָבָא אָמַר: שָׁאנֵי הֵיכָל דִּלְתוֹכוֹ עָשׂוּי.",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.85,
-        "audit_id": "aud-cit-chanukah-5674-04-03"
-      }
-    },
-    {
       "citation_id": "cit-chanukah-5674-04-04",
       "seg_index": 2,
       "source_anchor": {
@@ -447,6 +395,32 @@
       }
     },
     {
+      "citation_id": "cit-chanukah-5674-04-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 579,
+        "char_end": 620,
+        "exact_text": "סוכה אסורין כל שבעה, ע\"כ לא מהני בי' תנאה"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "ביצה ל׳ ע״ב",
+      "sefaria_ref": "Beitzah 30b:10",
+      "sefaria_url": "https://www.sefaria.org/Beitzah_30b.10",
+      "canonical_excerpt_he": "אָמַר רַב מְנַשְּׁיָא בְּרֵיהּ דְּרָבָא: סֵיפָא אֲתָאן לְסוּכָּה דְעָלְמָא, אֲבָל סוּכָּה דְמִצְוָה — לָא מַהֲנֵי בַּהּ תְּנָאָה.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-chanukah-5674-04-01"
+      }
+    },
+    {
       "citation_id": "cit-chanukah-5674-04-05",
       "seg_index": 3,
       "source_anchor": {
@@ -470,6 +444,32 @@
         "method": "deterministic_ngram",
         "confidence": 0.96,
         "audit_id": "aud-cit-chanukah-5674-04-05"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5674-04-03",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 348,
+        "char_end": 369,
+        "exact_text": "שאני היכל דלתוכו עשוי"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "פסחים כ״ו ע״א",
+      "sefaria_ref": "Pesachim 26a:3",
+      "sefaria_url": "https://www.sefaria.org/Pesachim_26a.3",
+      "canonical_excerpt_he": "וְרָבָא אָמַר: שָׁאנֵי הֵיכָל דִּלְתוֹכוֹ עָשׂוּי.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-chanukah-5674-04-03"
       }
     }
   ],

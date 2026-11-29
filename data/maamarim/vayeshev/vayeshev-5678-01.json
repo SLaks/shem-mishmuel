@@ -1323,6 +1323,33 @@
       }
     },
     {
+      "citation_id": "cit-vayeshev-5678-01-17",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 25,
+        "char_end": 45,
+        "exact_text": "ביקש יעקב לישב בשלוה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "diyuk_wording",
+      "display_ref_he": "בראשית רבה פ״ד:ג׳",
+      "sefaria_ref": "Bereishit Rabbah 84:3",
+      "sefaria_url": "https://www.sefaria.org/Bereishit_Rabbah_84.3",
+      "canonical_excerpt_he": "בִּקֵּשׁ יַעֲקֹב לֵישֵׁב בְּשַׁלְוָה קָפַץ עָלָיו רָגְזוֹ שֶׁל יוֹסֵף",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "יַעֲקֹב לֵישֵׁב בְּשַׁלְוָה"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.96,
+        "audit_id": "aud-cit-vayeshev-5678-01-17"
+      }
+    },
+    {
       "citation_id": "cit-vayeshev-5678-01-03",
       "seg_index": 6,
       "source_anchor": {
@@ -1454,6 +1481,32 @@
       }
     },
     {
+      "citation_id": "cit-vayeshev-5678-01-18",
+      "seg_index": 15,
+      "source_anchor": {
+        "char_start": 225,
+        "char_end": 250,
+        "exact_text": "וישב יעקב בארץ מגורי אביו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ז:א׳",
+      "sefaria_ref": "Genesis 37:1",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.1",
+      "canonical_excerpt_he": "וַיֵּשֶׁב יַעֲקֹב בְּאֶרֶץ מְגוּרֵי אָבִיו בְּאֶרֶץ כְּנָעַן",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.96,
+        "audit_id": "aud-cit-vayeshev-5678-01-18"
+      }
+    },
+    {
       "citation_id": "cit-vayeshev-5678-01-08",
       "seg_index": 17,
       "source_anchor": {
@@ -1532,6 +1585,33 @@
       }
     },
     {
+      "citation_id": "cit-vag-vayeshev-5678-01-24-076",
+      "seg_index": 24,
+      "source_anchor": {
+        "char_start": 251,
+        "char_end": 292,
+        "exact_text": "שאיתא בדברי האריז\"ל ללבוש שבת ד' בגדי לבן"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "פרי עץ חיים, שער השבת ד׳:ו׳",
+      "sefaria_ref": "Pri Etz Chaim, Gate of the Sabbath 4:6",
+      "sefaria_url": "https://www.sefaria.org/Pri_Etz_Chaim,_Gate_of_the_Sabbath_4.6",
+      "canonical_excerpt_he": "...סוד החלוק של הש\"י, הנזכר בפרקי היכלות, והוא מועיל מאוד אל הקדושה, להמשיכו אל האדם. וכשילבש הלבוש, יכוין בשם אכתרי\"אל, וצריך שילבוש בכל שבת בגדים לבנים. לכן אל יפחת מד' בגדי לבן, כמו - מלבוש עליון ותחתון, ואזור, וחלוק. וקבלתי ממורי ז\"ל, שכפי הגוון המלבושין שאדם לובש בשבת בעה\"ז, כך מלבישין אותו אחר פטירתו בימי השבת תמיד, לכן ראה לחכם א' לבוש שחורים אחר פטירתו בימי השבת, והגיד כי כך היה לבוש בעה\"ז, והוא נענש במדה זו. וד' בגדי לבן אלו, נגד ד' אותיות הוי\"ה, והם בגדי הבריאה. גם ראיתי למורי ז\"ל בחורף בשבת, שהיה לובש מלבוש גיבאני תחת מלבוש הלבן העליון מפני הצינה, ולא היה מקפיד בזה, רק שהיה ד' בגדי לבן נגד ד' אותיות הוי\"ה כנ\"ל, ואלו הבגדים הם א\"מ...",
+      "attribution_note_he": "בפרי עץ חיים (שער השבת ד, ו) מובא בשם האריז\"ל שצריך ללבוש בכל שבת בגדים לבנים ולא יפחת מארבעה בגדי לבן (מלבוש עליון ותחתון, אזור וחלוק), וכן מזהיר על גוון המלבושים בשבת.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vag-vayeshev-5678-01-24-076"
+      }
+    },
+    {
       "citation_id": "cit-vayeshev-5678-01-12",
       "seg_index": 25,
       "source_anchor": {
@@ -1581,6 +1661,88 @@
         "method": "context_free_verifier_agent",
         "confidence": 0.85,
         "audit_id": "aud-cit-vayeshev-5678-01-13"
+      }
+    },
+    {
+      "citation_id": "cit-vag-vayeshev-5678-01-26-077",
+      "seg_index": 26,
+      "source_anchor": {
+        "char_start": 283,
+        "char_end": 328,
+        "exact_text": "איתא בספה\"ק שחשדוהו למתגאה ומתנשא למלוך עליהם"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "אור החיים על בראשית ל״ז:ח׳:ב׳",
+      "sefaria_ref": "Or HaChaim on Genesis 37:8:2",
+      "sefaria_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis_37.8.2",
+      "canonical_excerpt_he": "עוד יכונו לומר בכפל הדברים על זה הדרך: להיות שאתה חושב למלוך, לזה בא החלום שתמלוך וגו׳, וכמו כן המשול וגו׳, והכונה בזה ״רעיונך על משכבך סליקו״ (דניאל ב:כט).",
+      "attribution_note_he": "באור החיים הקדוש (בראשית לז, ח) מבאר שחשדו אחי יוסף שהוא חושב למלוך עליהם, ולכן בא לו חלום המלוכה בבחינת \"רעיונך על משכבך סליקו\".",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vag-vayeshev-5678-01-26-077"
+      }
+    },
+    {
+      "citation_id": "cit-vag-vayeshev-5678-01-26-078",
+      "seg_index": 26,
+      "source_anchor": {
+        "char_start": 695,
+        "char_end": 832,
+        "exact_text": "מהאריז\"ל שחשבו שיוסף פגם ביסוד במה שהביא דבתם רעה היפוך השלום ועוד מפרטי הדיבה שהוציא שהי' אומר שאכלו אבר מן החי ותולין עיניהם בבנות הארץ"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בית יעקב על התורה, פרשת וישב י׳:א׳–י׳",
+      "sefaria_ref": "Beit Yaakov on Torah, Vayeshev 10:1-10",
+      "sefaria_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah,_Vayeshev_10.1-10",
+      "canonical_excerpt_he": "...פגם ביסוד, והטהו לצינור השמאלי ח\"ו, במה שהביא דיבתם רעה, היפוך השלום. ויסוד סוד הלשון, והדיבור פוגם בו. ועוד מפרטי הדיבה שהוציא, שהיה אומר, שאוכלין אבר מן החי, ותולין עיניהם בבנות הארץ, כל זה תלוי ביסוד. וכן זלזול בבני השפחות היפך השלום, לקרותן עבדים, שהוא בן חורין היפך העבדות. ויסוד נקרא כל, כולל כל המידות וחשבו שהם השלימו חסרונו ביניהם. ואז ויתנכלו אותו, חשבו להיות בעלי האות שלו וכו'.. והענין בזה, שכונתו היה בזה שהם אינם מתנהגים בהדרגה וסדר וחסר להם המדה ואתה מחיה את כלם, שהביאור בו, כי כן העמיד השי\"ת בהנהגתו הישרה שכל הברואים יוכלו לשוב למקורם לחזות בנועם ה', והוא דרך התכללות משפל המדרגה עד רום המעלות, היינו שהדומם נכלל בצומח והצומח בהחי...",
+      "attribution_note_he": "בספר בית יעקב (פרשת וישב י׳) מובא לשון ספר ליקוטי תורה להאריז\"ל בביאור פגם היסוד שייחסו השבטים ליוסף בהבאת דיבתם רעה.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "הלשון המצוטטת כמעט זהה ומספקת את התוכן במלואו, אך היא מופיעה כאן בחיבור מקביל (בית יעקב) ולא בליקוטי התורה מהאריז\"ל עצמו, ועם שינויי גרסה קלים כגון והטהו לצינור השמאלי ח\"ו ויסוד סוד הלשון והדיבור פוגם בו."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.88,
+        "audit_id": "aud-cit-vag-vayeshev-5678-01-26-078"
+      }
+    },
+    {
+      "citation_id": "cit-vag-vayeshev-5678-01-27-079",
+      "seg_index": 27,
+      "source_anchor": {
+        "char_start": 5,
+        "char_end": 85,
+        "exact_text": "בלקוטי התורה מהאריז\"ל כי בעל ואשירה הם זו\"נ דקליפה כי בעל הוא דכורא ואשירה נוקבא"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "ליקוטי תורה להאריז\"ל",
+      "sefaria_ref": "External:ליקוטי תורה להאריז\"ל",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "attribution_note_he": "בספר ליקוטי תורה להאריז\"ל (מכתבי האריז\"ל בעריכת רבי חיים ויטאל) מבואר שבעל ואשרה הם זו\"נ דקליפה, כי בעל הוא דכורא ואשרה היא נוקבא.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-vag-vayeshev-5678-01-27-079"
       }
     },
     {
@@ -1659,59 +1821,6 @@
         "method": "context_free_verifier_agent",
         "confidence": 0.85,
         "audit_id": "aud-cit-vayeshev-5678-01-16"
-      }
-    },
-    {
-      "citation_id": "cit-vayeshev-5678-01-17",
-      "seg_index": 4,
-      "source_anchor": {
-        "char_start": 25,
-        "char_end": 45,
-        "exact_text": "ביקש יעקב לישב בשלוה"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "diyuk_wording",
-      "display_ref_he": "בראשית רבה פ״ד:ג׳",
-      "sefaria_ref": "Bereishit Rabbah 84:3",
-      "sefaria_url": "https://www.sefaria.org/Bereishit_Rabbah_84.3",
-      "canonical_excerpt_he": "בִּקֵּשׁ יַעֲקֹב לֵישֵׁב בְּשַׁלְוָה קָפַץ עָלָיו רָגְזוֹ שֶׁל יוֹסֵף",
-      "diyuk_check": {
-        "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "יַעֲקֹב לֵישֵׁב בְּשַׁלְוָה"
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.96,
-        "audit_id": "aud-cit-vayeshev-5678-01-17"
-      }
-    },
-    {
-      "citation_id": "cit-vayeshev-5678-01-18",
-      "seg_index": 15,
-      "source_anchor": {
-        "char_start": 225,
-        "char_end": 250,
-        "exact_text": "וישב יעקב בארץ מגורי אביו"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית ל״ז:א׳",
-      "sefaria_ref": "Genesis 37:1",
-      "sefaria_url": "https://www.sefaria.org/Genesis_37.1",
-      "canonical_excerpt_he": "וַיֵּשֶׁב יַעֲקֹב בְּאֶרֶץ מְגוּרֵי אָבִיו בְּאֶרֶץ כְּנָעַן",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.96,
-        "audit_id": "aud-cit-vayeshev-5678-01-18"
       }
     }
   ],

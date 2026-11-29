@@ -574,6 +574,33 @@
   ],
   "citations": [
     {
+      "citation_id": "cit-vag-chanukah-5671-01-04-001",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 5,
+        "char_end": 150,
+        "exact_text": "בכתבי האר\"י ז\"ל עת אשר שלט האדם באדם לרע לו היינו דזה שהאדם בליעל שולט על האדם דקדושה הוא לרע לו ליקח ולהוציא ממנו חלקי הטוב להתוסף על אדם דקדושה"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "שער הפסוקים, ספר קהלת ח׳–ט׳",
+      "sefaria_ref": "Sha'ar HaPesukim, Book of Ecclesiastes 8-9",
+      "sefaria_url": "https://www.sefaria.org/Sha'ar_HaPesukim,_Book_of_Ecclesiastes.8",
+      "canonical_excerpt_he": "את כל זה ראיתי ונתון אל לבי: האדם 'באדם 'לרע לו, הוא הבל. הנה הבל רובו טוב כנודע. וכאשר האדם הבליעל החיצון של הקליפות, שלט באדם הקדוש, ועשק הנשמות של הבל, והכניסם בקליפות כנודע, אז הוא לרע לו, לאדם הבליעל. לפי שיען שאלו הנשמות הם מסטרא דטוב, ורובם טוב, אעפ\"י שמעוטם רע, אח\"כ מתגברים על הקליפה, ויוצאות משם, ומניחין אותם ריקנין מכל טוב:",
+      "attribution_note_he": "בשער הפסוקים (ספר קהלת ח׳–ט׳) מבאר האר\"י ז\"ל את הפסוק \"עת אשר שלט האדם באדם לרע לו\", שכאשר אדם הבליעל של הקליפות שולט באדם הקדוש הדבר הוא לרע לו, כי חלקי הטוב מתגברים בסופו ויוצאים מן הקליפה ומניחים אותה ריקנית מכל טוב.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vag-chanukah-5671-01-04-001"
+      }
+    },
+    {
       "citation_id": "cit-chanukah-5671-01-01",
       "seg_index": 4,
       "source_anchor": {
@@ -597,6 +624,61 @@
         "method": "deterministic_ngram",
         "confidence": 0.96,
         "audit_id": "aud-cit-chanukah-5671-01-01"
+      }
+    },
+    {
+      "citation_id": "cit-vag-chanukah-5671-01-04-003",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 1617,
+        "char_end": 1704,
+        "exact_text": "ואיתא בספה\"ק שקאי על הנשמות דבשבת א\"א שיהי' להם עלי' ובחנוכה יש להם עלי' ואינו מובן למה"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "שפת אמת, בראשית, לחנוכה ו׳:ו׳",
+      "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 6:6",
+      "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_6.6",
+      "canonical_excerpt_he": "...בשבת מדליקין בהן בחנוכה. דהיינו נפשות מבני ישראל אשר לא טהורים הם כי נפש ר\"ת נר פתילה שמן ואלו שאין להם עלי' בשבת היינו שאור מסכסך בהם ואין נמשכין כו'. מ\"מ יש עלי' להם בחנוכה עכ\"ד ז\"ל. כי יו\"ט האלה חנוכה ופורים הם בחי' תושבע\"פ כי הג' מועדות שנתן לנו הקב\"ה הם תורה שבכתב שמפורשין בתורה והקב\"ה נתן לנו זמני קודש אשר נתקדשו בעת הבריאה שהכל בתורה נברא. והם עדות שהקב\"ה בחר בישראל ויש לו התקרבות אליהם שהרי מסר לנו מעדות שלו וזהו שם מועד מלשון עדות כמ\"ש במ\"א. וחנוכה ופורים הם מועדות שזכו להם בנ\"י במעשיהן נקרא תורה שבע\"פ והם עדות שהם בוחרים בהקב\"ה ומיוחדים אליו ושמעשיהן מעוררין אותו ית' שהרי חידשו במעשיהם זמנים מקודשים. וע\"י שאלה המועדות זכו בנ\"י להם...",
+      "attribution_note_he": "בשפת אמת (בראשית, חנוכה ו׳:ו׳) מצוטט פירוש זה משם קודמיו (\"עכ\"ד ז\"ל\"), שפתילות ושמנים שאין מדליקין בהם בשבת מדליקין בהם בחנוכה רומז לנפשות שאין להן עלייה בשבת ובכל זאת יש להן עלייה בחנוכה.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vag-chanukah-5671-01-04-003"
+      }
+    },
+    {
+      "citation_id": "cit-vag-chanukah-5671-01-06-004",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 39,
+        "char_end": 114,
+        "exact_text": "עפ\"י דברי האריז\"ל שהטעם שנ\"ח אסור להשתמש לאורה כדי שלא יהי' אחיזה להחיצונים"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בני יששכר, מאמרי חדשי כסלו וטבת ג׳:י״ד:א׳",
+      "sefaria_ref": "Bnei Yissaschar, Kislev and Tevet 3:14:1",
+      "sefaria_url": "https://www.sefaria.org/Bnei_Yissaschar,_Kislev_and_Tevet_3.14.1",
+      "canonical_excerpt_he": "איפסק להלכה אסור להשתמש לאורה הנה עפ\"י כתבי מרן זלה\"ה הטעם הוא להיות אנו ממשיכין לה האור העליון למטה למקומ' ושם קרוב ליניקת החיצונים וחיישינן שלא יבוא ח\"ו ליהנות מן האור העליון ע\"כ אסור ליהנות לאורה והנה אבינך הדבר לפי קט שכלי דכיון שהגוף נהנה בכל הנאת הגוף נותר מקום להנאת החיצונ ם (ע\"כ צריך הגוף לחיבוט הקבר להתם פשע אשר נהנה הגוף מן העוה\"ז רק הצדיק ם אשר לא נהנו מן עוה\"ז וכענין רבינו הקדוש א\"צ לחיבוט הקבר) ע\"כ חיישינן כשיהנ' האדם מן האור הזה כן יתן מקום להנאת החיצונים וח\"ו יהנו מן האור העליון ובזה תתבונן דעת בעל המאור וסייעתו דס\"ל דתשמיש מצוה וקדושה מותר כי לאו ליהנות נתנו אין בזה חלק להנאת החיצונים ולדעת הרי\"ף וסייעתו גם תשמיש מצוה וקדושה...",
+      "attribution_note_he": "בבני יששכר (מאמרי כסלו וטבת ג׳:י״ד:א׳) מובא בשם כתבי האריז\"ל שהטעם שאסור להשתמש לאור נר חנוכה הוא מפני שממשיכים האור העליון למטה סמוך ליניקת החיצונים וחוששים שלא יאחזו וייהנו מן האור.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "השם משמואל מציין לכתבי האריז\"ל, והקטע שהובא הוא מחיבור מקביל (בני יששכר) המצטט את יסוד הדברים מ\"כתבי מרן זלה\"ה\" בהרחבה על הנאת החיצונים."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.88,
+        "audit_id": "aud-cit-vag-chanukah-5671-01-06-004"
       }
     },
     {

@@ -845,6 +845,32 @@
   ],
   "citations": [
     {
+      "citation_id": "cit-vayeshev-5676-01-05",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 14,
+        "char_end": 22,
+        "exact_text": "משל לנפח"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה פ״ד:ו׳",
+      "sefaria_ref": "Bereishit Rabbah 84:6",
+      "sefaria_url": "https://www.sefaria.org/Bereishit_Rabbah_84.6",
+      "canonical_excerpt_he": "מָשָׁל לְנַפָּח שֶׁהָיָה פָּתוּחַ בְּאֶמְצַע פְּלַטְיָא וּפָתַח בְּנוֹ זַהֲבִי כְּנֶגְדּוֹ",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.96,
+        "audit_id": "aud-cit-vayeshev-5676-01-05"
+      }
+    },
+    {
       "citation_id": "cit-vayeshev-5676-01-01",
       "seg_index": 2,
       "source_anchor": {
@@ -897,6 +923,32 @@
       }
     },
     {
+      "citation_id": "cit-vayeshev-5676-01-06",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 17,
+        "char_end": 37,
+        "exact_text": "ביקש יעקב לישב בשלוה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה פ״ד:ג׳",
+      "sefaria_ref": "Bereishit Rabbah 84:3",
+      "sefaria_url": "https://www.sefaria.org/Bereishit_Rabbah_84.3",
+      "canonical_excerpt_he": "בִּקֵּשׁ יַעֲקֹב לֵישֵׁב בְּשַׁלְוָה קָפַץ עָלָיו רָגְזוֹ שֶׁל יוֹסֵף",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.96,
+        "audit_id": "aud-cit-vayeshev-5676-01-06"
+      }
+    },
+    {
       "citation_id": "cit-vayeshev-5676-01-03",
       "seg_index": 11,
       "source_anchor": {
@@ -946,58 +998,6 @@
         "method": "deterministic_ngram",
         "confidence": 1.0,
         "audit_id": "aud-cit-vayeshev-5676-01-04"
-      }
-    },
-    {
-      "citation_id": "cit-vayeshev-5676-01-05",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 14,
-        "char_end": 22,
-        "exact_text": "משל לנפח"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה פ״ד:ו׳",
-      "sefaria_ref": "Bereishit Rabbah 84:6",
-      "sefaria_url": "https://www.sefaria.org/Bereishit_Rabbah_84.6",
-      "canonical_excerpt_he": "מָשָׁל לְנַפָּח שֶׁהָיָה פָּתוּחַ בְּאֶמְצַע פְּלַטְיָא וּפָתַח בְּנוֹ זַהֲבִי כְּנֶגְדּוֹ",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.96,
-        "audit_id": "aud-cit-vayeshev-5676-01-05"
-      }
-    },
-    {
-      "citation_id": "cit-vayeshev-5676-01-06",
-      "seg_index": 7,
-      "source_anchor": {
-        "char_start": 17,
-        "char_end": 37,
-        "exact_text": "ביקש יעקב לישב בשלוה"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה פ״ד:ג׳",
-      "sefaria_ref": "Bereishit Rabbah 84:3",
-      "sefaria_url": "https://www.sefaria.org/Bereishit_Rabbah_84.3",
-      "canonical_excerpt_he": "בִּקֵּשׁ יַעֲקֹב לֵישֵׁב בְּשַׁלְוָה קָפַץ עָלָיו רָגְזוֹ שֶׁל יוֹסֵף",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.96,
-        "audit_id": "aud-cit-vayeshev-5676-01-06"
       }
     }
   ],

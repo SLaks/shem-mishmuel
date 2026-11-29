@@ -278,6 +278,59 @@
   ],
   "citations": [
     {
+      "citation_id": "cit-chanukah-5672-04-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 10,
+        "char_end": 33,
+        "exact_text": "קבעום ועשאום ימים טובים"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת כ״א ע״ב",
+      "sefaria_ref": "Shabbat 21b:11",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.11",
+      "canonical_excerpt_he": "לְשָׁנָה אַחֶרֶת קְבָעוּם וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל וּבְהוֹדָאָה",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.96,
+        "audit_id": "aud-cit-chanukah-5672-04-02"
+      }
+    },
+    {
+      "citation_id": "cit-vag-chanukah-5672-04-02-006",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 48,
+        "char_end": 107,
+        "exact_text": "והקשו בספרים למה המתינו עד שנה אחרת ולא קבעו תיכף כשראו הנס"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "diyuk_wording",
+      "display_ref_he": "ישמח משה, פרשת וישב ט׳:ה׳",
+      "sefaria_ref": "Yismach Moshe, Vayeshev 9:5",
+      "sefaria_url": "https://www.sefaria.org/Yismach_Moshe,_Vayeshev_9.5",
+      "canonical_excerpt_he": "...לדקדק בלשון הגמרא דשבת (דף כ\"א:) בכ\"ה בכסליו יומא דחנוכה תמני אינון וכו', לשנה אחרת קבעום ועשאום ימים טובים בהלל והודאה. דלמה המתינו על שנה אחרת, הוה להו לתקן תיכף אחר הנס שיהיה בכל שנה יום טוב כשיגיע זמן זה. וכן בנוסח על הניסים דחנוכה ולעמך ישראל עשית תשועה גדולה ופורקן כהיום הזה, דתיבת כהיום הזה אין לו ביאור. ועוד יש לדקדק דאמר קודם ולך עשית שם גדול וכו' ולעמך ישראל וכו', הלא השם הגדול נסבב מן הישועה, והוה ליה לסדר מן הקודם אל המאוחר. ועוד דכבר אמר לעיל מסרת גבורים וכו' והיינו הישועה והפורקן, ולמה כפל הדברים. ועוד יש לדקדק דקדוק עצום, דלמה בעל הניסים דפורים לא נסדר רק הנס, ולא נאמר כלל מה שקבעו ותקנו אחר כך, וכאן נאמר מה שתקנו אחר כך. וכדי...",
+      "attribution_note_he": "בישמח משה (וישב ט׳:ה׳) מובאת קושיה זו על מאמר הגמרא \"לשנה אחרת קבעום\", מדוע המתינו עד שנה אחרת ולא תיקנו את היום טוב תיכף לאחר הנס.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vag-chanukah-5672-04-02-006"
+      }
+    },
+    {
       "citation_id": "cit-chanukah-5672-04-01",
       "seg_index": 2,
       "source_anchor": {
@@ -302,32 +355,6 @@
         "method": "context_free_verifier_agent",
         "confidence": 0.85,
         "audit_id": "aud-cit-chanukah-5672-04-01"
-      }
-    },
-    {
-      "citation_id": "cit-chanukah-5672-04-02",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 10,
-        "char_end": 33,
-        "exact_text": "קבעום ועשאום ימים טובים"
-      },
-      "category": "bavli",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "שבת כ״א ע״ב",
-      "sefaria_ref": "Shabbat 21b:11",
-      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.11",
-      "canonical_excerpt_he": "לְשָׁנָה אַחֶרֶת קְבָעוּם וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל וּבְהוֹדָאָה",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.96,
-        "audit_id": "aud-cit-chanukah-5672-04-02"
       }
     },
     {

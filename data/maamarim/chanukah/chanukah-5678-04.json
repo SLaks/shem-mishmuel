@@ -365,6 +365,32 @@
   ],
   "citations": [
     {
+      "citation_id": "cit-chanukah-5678-04-fts03",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 203,
+        "char_end": 222,
+        "exact_text": "והאבדתי חכמים מאדום"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "Bereshit Rabbah 89:6 פ״ט:ו׳",
+      "sefaria_ref": "Bereshit Rabbah 89:6",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_89.6",
+      "canonical_excerpt_he": "וַיִּשְׁלַח וַיִּקְרָא וגו' (בראשית מא, ח), רַבִּי יְהוֹשֻׁעַ דְּסִכְנִין בְּשֵׁם רַבִּי לֵוִי פּוֹתְרִין הָיוּ אוֹתוֹ אֶלָּא שֶׁלֹא הָיָה קוֹלָן נִכְנַס בְּאָזְנָיו, שֶׁבַע פָּרוֹת הַטּוֹבוֹת, שֶׁבַּע בָּנוֹת אַתָּה מוֹלִיד. שֶׁבַע פָּרוֹת הָרָעוֹת, שֶׁבַע בָּנוֹת אַתָּה קוֹבֵר. וְכֵן אָמְרוּ שֶׁבַע שִׁבֳּלִים הַטּוֹבוֹת, שֶׁבַע מַלְכֻיּוֹת אַתָּה מְכַבֵּשׁ",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.98,
+        "audit_id": "aud-cit-chanukah-5678-04-fts03"
+      }
+    },
+    {
       "citation_id": "cit-chanukah-5678-04-01",
       "seg_index": 3,
       "source_anchor": {
@@ -414,32 +440,6 @@
         "method": "deterministic_ngram",
         "confidence": 0.96,
         "audit_id": "aud-cit-chanukah-5678-04-03"
-      }
-    },
-    {
-      "citation_id": "cit-chanukah-5678-04-fts03",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 203,
-        "char_end": 222,
-        "exact_text": "והאבדתי חכמים מאדום"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "Bereshit Rabbah 89:6 פ״ט:ו׳",
-      "sefaria_ref": "Bereshit Rabbah 89:6",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_89.6",
-      "canonical_excerpt_he": "וַיִּשְׁלַח וַיִּקְרָא וגו' (בראשית מא, ח), רַבִּי יְהוֹשֻׁעַ דְּסִכְנִין בְּשֵׁם רַבִּי לֵוִי פּוֹתְרִין הָיוּ אוֹתוֹ אֶלָּא שֶׁלֹא הָיָה קוֹלָן נִכְנַס בְּאָזְנָיו, שֶׁבַע פָּרוֹת הַטּוֹבוֹת, שֶׁבַּע בָּנוֹת אַתָּה מוֹלִיד. שֶׁבַע פָּרוֹת הָרָעוֹת, שֶׁבַע בָּנוֹת אַתָּה קוֹבֵר. וְכֵן אָמְרוּ שֶׁבַע שִׁבֳּלִים הַטּוֹבוֹת, שֶׁבַע מַלְכֻיּוֹת אַתָּה מְכַבֵּשׁ",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.98,
-        "audit_id": "aud-cit-chanukah-5678-04-fts03"
       }
     }
   ],

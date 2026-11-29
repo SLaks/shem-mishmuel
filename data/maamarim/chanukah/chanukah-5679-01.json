@@ -206,32 +206,6 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-chanukah-5679-01-01",
-      "seg_index": 4,
-      "source_anchor": {
-        "char_start": 470,
-        "char_end": 501,
-        "exact_text": "בו בכשר ולא בפסול והאי פסול הוא"
-      },
-      "category": "bavli",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "פסחים פ״ד ע״א",
-      "sefaria_ref": "Pesachim 84a:14",
-      "sefaria_url": "https://www.sefaria.org/Pesachim_84a.14",
-      "canonical_excerpt_he": "רַבִּי יַעֲקֹב אוֹמֵר: לֹא מִן הַשֵּׁם הוּא זֶה, אֶלָּא מִשּׁוּם דְּהָוֵה לֵיהּ לָאו שֶׁאֵין בּוֹ מַעֲשֶׂה, וְאֵין לוֹקִין עָלָיו. אֶלָּא שׁוֹבֵר בַּטָּמֵא מְנָלַן? דְּאָמַר קְרָא: ״וְעֶצֶם לֹא תִשְׁבְּרוּ בוֹ״, ״בּוֹ״ בְּכָשֵׁר וְלֹא בְּפָסוּל.",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.85,
-        "audit_id": "aud-cit-chanukah-5679-01-01"
-      }
-    },
-    {
       "citation_id": "cit-chanukah-5679-01-02",
       "seg_index": 2,
       "source_anchor": {
@@ -281,6 +255,32 @@
         "method": "deterministic_ngram",
         "confidence": 0.96,
         "audit_id": "aud-cit-chanukah-5679-01-03"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-01-01",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 470,
+        "char_end": 501,
+        "exact_text": "בו בכשר ולא בפסול והאי פסול הוא"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "פסחים פ״ד ע״א",
+      "sefaria_ref": "Pesachim 84a:14",
+      "sefaria_url": "https://www.sefaria.org/Pesachim_84a.14",
+      "canonical_excerpt_he": "רַבִּי יַעֲקֹב אוֹמֵר: לֹא מִן הַשֵּׁם הוּא זֶה, אֶלָּא מִשּׁוּם דְּהָוֵה לֵיהּ לָאו שֶׁאֵין בּוֹ מַעֲשֶׂה, וְאֵין לוֹקִין עָלָיו. אֶלָּא שׁוֹבֵר בַּטָּמֵא מְנָלַן? דְּאָמַר קְרָא: ״וְעֶצֶם לֹא תִשְׁבְּרוּ בוֹ״, ״בּוֹ״ בְּכָשֵׁר וְלֹא בְּפָסוּל.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-chanukah-5679-01-01"
       }
     },
     {

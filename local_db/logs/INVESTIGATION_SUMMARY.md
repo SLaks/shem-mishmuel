@@ -1,40 +1,41 @@
 # Pipeline Failure & Investigation Log Summary
 
-Total unique logged items: `138` (`retry_required`: `0`, `investigate`: `125`, `info`: `13`)
+Total unique logged items: `220` (`retry_required`: `0`, `investigate`: `191`, `info`: `29`)
 
 ## Counts by Issue Category
 
 | Issue Type | Count | Description |
 | :--- | ---: | :--- |
 | `unmatched_citation_cue` | `101` | Segment contains explicit source cue (כתיב/במדרש/בש"ס/etc.) with no resolved Sefaria citation. |
-| `rejected_sefaria_autolink` | `23` | Blind Mashgiach caught and rejected an inaccurate upstream Sefaria link. |
-| `girsa_variant_detected` | `13` | Blind Mashgiach confirmed citation with a textual girsa difference vs. Sefaria. |
-| `external_or_unconfirmed_source` | `1` | Explicitly named external/print source marked with circle (○) pending full text in local DB. |
+| `unresolved_vague_cue` | `43` | Vague attribution (בספרים/חכמי האמת/האריז"ל/המפרשים/המקובלים) without a verified source citation. |
+| `rejected_sefaria_autolink` | `36` | Blind Mashgiach caught and rejected an inaccurate upstream Sefaria link. |
+| `girsa_variant_detected` | `29` | Blind Mashgiach confirmed citation with a textual girsa difference vs. Sefaria. |
+| `external_or_unconfirmed_source` | `11` | Explicitly named external/print source marked with circle (○) pending full text in local DB. |
 
 ## Sample Recent Items for Investigation
 
-- **[INVESTIGATE] `unmatched_citation_cue`** on `vayeshev-5675-01:seg13`: Explicit cue 'במדרש' without linked Sefaria citation: "טבע, וע"כ איתא במדרש לעיל הים לא נקרע אלא בזכותו של יוסף, אף דמי סני זכות ה"
-- **[INVESTIGATE] `unmatched_citation_cue`** on `vayeshev-5675-02:seg2`: Explicit cue 'במדרש' without linked Sefaria citation: "אע"ה ומ"מ איתא במדרש מה תאנה זו אין בה פסולת אלא העוקץ לבד כך אין בך פסולת "
-- **[INVESTIGATE] `unmatched_citation_cue`** on `vayeshev-5675-02:seg7`: Explicit cue 'בזוה"ק' without linked Sefaria citation: "בזוה"ק כניש כל פמליא דילי' להעביר האי ערלה מקמי ברית דלעילא, "
-- **[INVESTIGATE] `unmatched_citation_cue`** on `vayeshev-5676-01:seg6`: Explicit cue 'כתיב' without linked Sefaria citation: "והנה ביעקב כתיב ויבא יעקב שלם וגו' ובמדרש שהי' שלם בגופו ובממונו ובתלמ"
-- **[INVESTIGATE] `unmatched_citation_cue`** on `vayeshev-5676-01:seg8`: Explicit cue 'כתיב' without linked Sefaria citation: "רש פ' נשא אילו כתיב ואבדיל עמים מכם לא הי' תקנה לאומה"ע אלא ואבדיל אתכם מן"
-- **[INVESTIGATE] `unmatched_citation_cue`** on `vayeshev-5677-01:seg14`: Explicit cue 'כתיב' without linked Sefaria citation: " זרעו מן העולם כתיב ולא יכנף עוד את מוריך, כן בשבת שהוא היפוך עמלק מסלק את"
-- **[INVESTIGATE] `unmatched_citation_cue`** on `vayeshev-5678-01:seg22`: Explicit cue 'ברש"י' without linked Sefaria citation: " אדום, וכן הוא ברש"י שאות מ' רומז למדינים וכבר אמרנו במק"א שמדינים הוא קליפ"
-- **[INVESTIGATE] `unmatched_citation_cue`** on `vayeshev-5678-01:seg24`: Explicit cue 'דכתיב' without linked Sefaria citation: "רכת ה' הוא שבת דכתיב ויברך אלקים את יום השביעי, וזהו צרורא דלעילא דבי' חיי "
-- **[INVESTIGATE] `unmatched_citation_cue`** on `vayeshev-5678-01:seg29`: Explicit cue 'בש"ס' without linked Sefaria citation: "נראה לפרש דהנה בש"ס סוטה תמר זינתה וזימרי זינה, ודקדק כ"ק אבי אדומו"ר זצלל"
-- **[INVESTIGATE] `unmatched_citation_cue`** on `vayeshev-5679-01:seg4`: Explicit cue 'בזוה"ק' without linked Sefaria citation: "ונראה דהנה בזוה"ק שיעק"א ע"ה כלול הוה, היינו שהי' בו גם כח אברהם וכח יצח"
-- **[INVESTIGATE] `unmatched_citation_cue`** on `vayeshev-5679-01:seg6`: Explicit cue 'בזוה"ק' without linked Sefaria citation: "ל אחר הוה כמ"ש בזוה"ק, ובצרת לבן מימינא שהוא כח מושך לג"ע כידוע, ע"כ בהכרח ה"
-- **[INVESTIGATE] `unmatched_citation_cue`** on `vayeshev-5679-01:seg8`: Explicit cue 'בזוה"ק' without linked Sefaria citation: " עוד צירוף אחד בזוה"ק לי ראש, והיינו דצירוף שיר אל הוא מורה רק על התכללות ימ"
-- **[INVESTIGATE] `unmatched_citation_cue`** on `vayeshev-5679-01:seg9`: Explicit cue 'במדרש' without linked Sefaria citation: ""ד, ומצאתי נמי במדרש ויקהל זהב וכסף ונחושת כנגד אברהם יצחק ויעקב, ונחושת כנ"
-- **[INVESTIGATE] `unmatched_citation_cue`** on `vayeshev-5679-01:seg11`: Explicit cue 'דכתיב' without linked Sefaria citation: "ה כבר הגדנו מה דכתיב בשבת ויכלו השמים והארץ וגו' שלשון ויכלו הוא מלשון התכל"
-- **[INVESTIGATE] `unmatched_citation_cue`** on `vayeshev-5679-01:seg14`: Explicit cue 'במדרש' without linked Sefaria citation: "במדרש פלס ומאזני משפט לה' אמר לו הקב"ה אתה אמרת חשודים בניך "
-- **[INVESTIGATE] `unmatched_citation_cue`** on `vayeshev-5679-01:seg21`: Explicit cue 'במדרש' without linked Sefaria citation: "שם במדרש אמר הקב"ה אתם מכרתם בנה של רחל בעשרים כסף מעות שהם חמש"
-- **[INVESTIGATE] `unmatched_citation_cue`** on `vayeshev-5679-01:seg22`: Explicit cue 'כתיב' without linked Sefaria citation: "והנה כתיב וברצונם עקרו שור ופרשנו במקומו שכאן מגלה הכתוב שכל עני"
-- **[INVESTIGATE] `unmatched_citation_cue`** on `vayeshev-5679-01:seg24`: Explicit cue 'ברמב"ן' without linked Sefaria citation: "ים עיי"ש, והנה ברמב"ן בפסוק והזכרתני אל פרעה כי ראה אותו פרעה בבית פוטיפר, ו"
-- **[INVESTIGATE] `unmatched_citation_cue`** on `vayeshev-5680-01:seg6`: Explicit cue 'בש"ס' without linked Sefaria citation: "רחי והוא כענין בש"ס ביצה נטיעה מקצי רגליהן דקצביא ודבועלי נדות, וזה פגם נפ"
-- **[INVESTIGATE] `unmatched_citation_cue`** on `vayeshev-5680-01:seg10`: Explicit cue 'במהר"ל' without linked Sefaria citation: "ם הדיבור וידוע במהר"ל שדיבור הוא כולל גוף ונפש שאי אפשר הדיבור אלא מכח שניהם"
-- **[INVESTIGATE] `unmatched_citation_cue`** on `vayeshev-5680-01:seg12`: Explicit cue 'כתיב' without linked Sefaria citation: "הם בבנות הארץ, כתיב בן פורת יוסף בן פורת עלי עין בנות צעדה עלי שור כברש"י "
-- **[INVESTIGATE] `unmatched_citation_cue`** on `vayeshev-5681-01:seg4`: Explicit cue 'במדרש' without linked Sefaria citation: "בה לגלות, דהנה במדרש לכו ונמכרנו לישמעאלים אמרו נלך ונתפוס דרכי של עולם כנע"
-- **[INVESTIGATE] `unmatched_citation_cue`** on `vayeshev-5683-01:seg4`: Explicit cue 'במדרש' without linked Sefaria citation: "ונראה דהנה במדרש פ' נשא אלו כתיב ואבדיל העמים מכם לא הי' תקנה לאומה"ע א"
-- **[INVESTIGATE] `unmatched_citation_cue`** on `vayeshev-5683-01:seg5`: Explicit cue 'במדרש' without linked Sefaria citation: "יותר דרכם כנ"ל במדרש שלא הי' תקנה לאומה"ע, ודרכו יתכן לעוה"ב שלא יהי' עוד מ"
-- **[INVESTIGATE] `unmatched_citation_cue`** on `vayeshev-5683-01:seg10`: Explicit cue 'במדרש' without linked Sefaria citation: "שר הטבחים איתא במדרש מקץ במלכותו של יוסף נולד רשתו של פוטיפרע ועוד במדרש שנ"
+- **[INVESTIGATE] `unresolved_vague_cue`** on `chanukah-5683-01:seg4@155`: Vague cue 'בספה"ק' pending Sefaria resolution: "רום, והנה איתא בספה"ק כי להחכמה אלקית זוכין לפי מסת בטילו להשי"ת והוא בעיניו"
+- **[INVESTIGATE] `unresolved_vague_cue`** on `chanukah-5683-04:seg2@684`: Vague cue 'האריז"ל' pending Sefaria resolution: "יפוך לה"ר כמ"ש האריז"ל שלהודות לך שאנו אומרים בברכת ק"ש הכוונה על עסק התורה, "
+- **[INVESTIGATE] `unresolved_vague_cue`** on `chanukah-5683-05:seg3@326`: Vague cue 'חכמי האמת' pending Sefaria resolution: "אל כידוע בדברי חכמי האמת והנה ידוע שכמו בכלל כן בכל אדם בפרט כי האדם עולם קטן ו"
+- **[INVESTIGATE] `unresolved_vague_cue`** on `vayeshev-5671-01:seg11@199`: Vague cue 'בספה"ק' pending Sefaria resolution: "נין דהנה מבואר בספה"ק שבאמת נדמה לו שהשבטים חטאו בשלשה דברים האלו והי' נראה "
+- **[INVESTIGATE] `unresolved_vague_cue`** on `vayeshev-5671-01:seg11@760`: Vague cue 'בספה"ק' pending Sefaria resolution: "וכעין מה דאיתא בספה"ק דיא"צ הוא שהבר מינן עולה בכל שנה במעלה יותר גבוה ומה ש"
+- **[INVESTIGATE] `unresolved_vague_cue`** on `vayeshev-5672-01:seg4@0`: Vague cue 'והאר"י ז"ל' pending Sefaria resolution: "והאר"י ז"ל הקשה דא"כ אם לא חטאו ישראל ולא הי' כלל גלות איך הי' על"
+- **[INVESTIGATE] `unresolved_vague_cue`** on `vayeshev-5672-01:seg5@1395`: Vague cue 'איתא בספרים' pending Sefaria resolution: "ל בדוגמא אחת, ואיתא בספרים שכל נשמת הצדיקים הם גרים בעוה"ז, ובמדרש איכה בת גלים ב"
+- **[INVESTIGATE] `unresolved_vague_cue`** on `vayeshev-5672-01:seg11@640`: Vague cue 'איתא בספרים' pending Sefaria resolution: "מפרשיסחא, דהנה איתא בספרים מה בין אברהם אע"ה לבין צדיקים שקדמוהו שצדיקים שקדמוהו "
+- **[INVESTIGATE] `unresolved_vague_cue`** on `vayeshev-5673-01:seg2@393`: Vague cue 'המפורשים' pending Sefaria resolution: "אלו, ואף שכתבו המפורשים שרק ליוסף נדמה לו ככה אבל לא הי' כן באמת, אבל לקדושים "
+- **[INVESTIGATE] `unresolved_vague_cue`** on `vayeshev-5673-01:seg3@522`: Vague cue 'איתא בספרים' pending Sefaria resolution: "ז ושופך דמום, ואיתא בספרים שהוא כמו ע"ז ג"ע שפ"ד רח"ל, ובאמת ענין אחד לשניהם, וכב"
+- **[INVESTIGATE] `unresolved_vague_cue`** on `vayeshev-5673-01:seg18@82`: Vague cue 'המפורשים' pending Sefaria resolution: "שכמה וכמה תתרו המפורשים לפרש מה חטאו בזה, עד שי"א שלא הי' חטא כלל, ועכ"פ חטא כ"
+- **[INVESTIGATE] `external_or_unconfirmed_source`** on `vayeshev-5674-01:seg4 (ליקוטי תורה להאריז"ל)`: Marked with ○ circle: 'בלקוטי התורה מהאריז"ל שענין מיתה הוא שכחות הטומאה באין באדם עד שהנשמה הקדושה אינה יכולה לסבול ומסתלקת' (ליקוטי תורה להאריז"ל).
+- **[INVESTIGATE] `unresolved_vague_cue`** on `vayeshev-5674-01:seg12@295`: Vague cue 'איתא בספרים' pending Sefaria resolution: "לשה דברים כמו שאיתא בספרים ועליו הי' מוטל להיישירם באשר הוא הי' צדיק יסוד עולם, ו"
+- **[INVESTIGATE] `unresolved_vague_cue`** on `vayeshev-5675-01:seg11@136`: Vague cue 'המפרשים' pending Sefaria resolution: "ם פסים פם ים, והמפרשים דחקו לפרש למה תלה קריעת ים סוף בשביל המכירה, כי אפי' א"
+- **[INVESTIGATE] `unresolved_vague_cue`** on `vayeshev-5675-03:seg6@288`: Vague cue 'קושית הראשונים' pending Sefaria resolution: " ובזה יש ליישב קושית הראשונים הלוא אברהם קיים כל התורה עד שלא נתנה ולמה לא קיים מצות"
+- **[INVESTIGATE] `unresolved_vague_cue`** on `vayeshev-5675-03:seg9@475`: Vague cue 'המפרשים' pending Sefaria resolution: "ב איטימום ופי' המפרשים כעומד מוכן להשלים חפצם, והנה זה הענין בעצמו הי' באברהם"
+- **[INVESTIGATE] `unresolved_vague_cue`** on `vayeshev-5676-01:seg13@305`: Vague cue 'בספה"ק' pending Sefaria resolution: "נו עפי"מ דאיתא בספה"ק בהפרש שבין אאע"ה לצדיקים הקודמים שהצדיקים הקודמים הסתפ"
+- **[INVESTIGATE] `unresolved_vague_cue`** on `vayeshev-5677-01:seg11@118`: Vague cue 'במפרשים' pending Sefaria resolution: " עפ"י מה שאיתא במפרשים שחכם יודע את הנעלם ורואה את הנולד, אף שעדיין הוא דבר ש"
+- **[INVESTIGATE] `external_or_unconfirmed_source`** on `vayeshev-5678-01:seg27 (ליקוטי תורה להאריז"ל)`: Marked with ○ circle: 'בלקוטי התורה מהאריז"ל כי בעל ואשירה הם זו"נ דקליפה כי בעל הוא דכורא ואשירה נוקבא' (ליקוטי תורה להאריז"ל).
+- **[INVESTIGATE] `unresolved_vague_cue`** on `vayeshev-5678-01:seg9@188`: Vague cue 'חכמי האמת' pending Sefaria resolution: "ם עפי"מ שפירשו חכמי האמת עץ החיים עץ שנטוע במקום חיים, וידוע דכל מירוק הוא בדבר"
+- **[INVESTIGATE] `unresolved_vague_cue`** on `vayeshev-5678-01:seg13@30`: Vague cue 'חכמי האמת' pending Sefaria resolution: "וד יותר עפימ"ש חכמי האמת שנשמת יצחק נתעבר ביוסף ונוטריקון שם יצחק קץ חי מדתו של"
+- **[INVESTIGATE] `unresolved_vague_cue`** on `vayeshev-5679-01:seg8@310`: Vague cue 'במקובלים' pending Sefaria resolution: "ית הכתר כמבואר במקובלים] ונקרא בריח התיכון המבריח מקצה אל הקצה, אבל עוד לא זכה"
+- **[INVESTIGATE] `unresolved_vague_cue`** on `vayeshev-5679-01:seg19@311`: Vague cue 'איתא בספרים' pending Sefaria resolution: "ר נצחוני בני, ואיתא בספרים גדולה מזה שבשעה שכתב הרמב"ם שהאומר שהקב"ה יש לו ח"ו גו"
+- **[INVESTIGATE] `external_or_unconfirmed_source`** on `vayeshev-5681-01:seg8 (שלחן ערוך האר"י (הלכות תפילין))`: Marked with ○ circle: 'ובכתבי האריז"ל שאבל לא יניח תפילין דר"ת מטעם שחסר לו מוחין דאבא' (שלחן ערוך האר"י (הלכות תפילין)).
+- **[INVESTIGATE] `unresolved_vague_cue`** on `vayeshev-5681-01:seg2@843`: Vague cue 'המפרשים' pending Sefaria resolution: "דברים כבר כתבו המפרשים שלא הי' חטא מ"מ לקדושי עליון אלו גם זה נחשב לפגם שלא ק"

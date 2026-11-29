@@ -431,32 +431,6 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-chanukah-5679-03-01",
-      "seg_index": 5,
-      "source_anchor": {
-        "char_start": 516,
-        "char_end": 547,
-        "exact_text": "הכהן יטול אחר תחיית המתים תרומה"
-      },
-      "category": "bavli",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "סנהדרין צ׳ ע״ב",
-      "sefaria_ref": "Sanhedrin 90b:2",
-      "sefaria_url": "https://www.sefaria.org/Sanhedrin_90b.2",
-      "canonical_excerpt_he": "אָמַר רַבִּי יוֹחָנָן: מִנַּיִין לִתְחִיַּית הַמֵּתִים מִן הַתּוֹרָה? שֶׁנֶּאֱמַר: ״וּנְתַתֶּם מִמֶּנּוּ [אֶת] תְּרוּמַת ה׳ לְאַהֲרֹן הַכֹּהֵן״. וְכִי אַהֲרֹן לְעוֹלָם קַיָּים? וַהֲלֹא לֹא נִכְנַס לְאֶרֶץ יִשְׂרָאֵל שֶׁנּוֹתְנִין לוֹ תְּרוּמָה! אֶלָּא מְלַמֵּד",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.85,
-        "audit_id": "aud-cit-chanukah-5679-03-01"
-      }
-    },
-    {
       "citation_id": "cit-chanukah-5679-03-02",
       "seg_index": 2,
       "source_anchor": {
@@ -480,6 +454,32 @@
         "method": "deterministic_ngram",
         "confidence": 0.96,
         "audit_id": "aud-cit-chanukah-5679-03-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-03-01",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 516,
+        "char_end": 547,
+        "exact_text": "הכהן יטול אחר תחיית המתים תרומה"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "סנהדרין צ׳ ע״ב",
+      "sefaria_ref": "Sanhedrin 90b:2",
+      "sefaria_url": "https://www.sefaria.org/Sanhedrin_90b.2",
+      "canonical_excerpt_he": "אָמַר רַבִּי יוֹחָנָן: מִנַּיִין לִתְחִיַּית הַמֵּתִים מִן הַתּוֹרָה? שֶׁנֶּאֱמַר: ״וּנְתַתֶּם מִמֶּנּוּ [אֶת] תְּרוּמַת ה׳ לְאַהֲרֹן הַכֹּהֵן״. וְכִי אַהֲרֹן לְעוֹלָם קַיָּים? וַהֲלֹא לֹא נִכְנַס לְאֶרֶץ יִשְׂרָאֵל שֶׁנּוֹתְנִין לוֹ תְּרוּמָה! אֶלָּא מְלַמֵּד",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-chanukah-5679-03-01"
       }
     },
     {

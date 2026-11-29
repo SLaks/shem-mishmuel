@@ -242,32 +242,6 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-chanukah-5676-07-01",
-      "seg_index": 3,
-      "source_anchor": {
-        "char_start": 63,
-        "char_end": 119,
-        "exact_text": "פרס ויון אף אחר בנין הבית וכמ\"ש בספר עזרא כי עבדים אנחנו"
-      },
-      "category": "tanach",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "עזרא ט׳:ט׳",
-      "sefaria_ref": "Ezra 9:9",
-      "sefaria_url": "https://www.sefaria.org/Ezra_9.9",
-      "canonical_excerpt_he": "כִּֽי־עֲבָדִ֣ים אֲנַ֔חְנוּ וּ֨בְעַבְדֻתֵ֔נוּ לֹ֥א עֲזָבָ֖נוּ אֱלֹהֵ֑ינוּ וַֽיַּט־עָלֵ֣ינוּ חֶ֡סֶד לִפְנֵי֩ מַלְכֵ֨י פָרַ֜ס לָֽתֶת־לָ֣נוּ מִֽחְיָ֗ה לְרוֹמֵ֞ם אֶת־בֵּ֤ית אֱלֹהֵ֙ינוּ֙ וּלְהַעֲמִ֣יד אֶת־חׇרְבֹתָ֔יו וְלָֽתֶת־לָ֣נוּ גָדֵ֔ר בִּֽיהוּדָ֖ה וּבִירוּשָׁלָ",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.85,
-        "audit_id": "aud-cit-chanukah-5676-07-01"
-      }
-    },
-    {
       "citation_id": "cit-chanukah-5676-07-02",
       "seg_index": 2,
       "source_anchor": {
@@ -291,6 +265,32 @@
         "method": "deterministic_ngram",
         "confidence": 0.96,
         "audit_id": "aud-cit-chanukah-5676-07-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5676-07-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 63,
+        "char_end": 119,
+        "exact_text": "פרס ויון אף אחר בנין הבית וכמ\"ש בספר עזרא כי עבדים אנחנו"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "עזרא ט׳:ט׳",
+      "sefaria_ref": "Ezra 9:9",
+      "sefaria_url": "https://www.sefaria.org/Ezra_9.9",
+      "canonical_excerpt_he": "כִּֽי־עֲבָדִ֣ים אֲנַ֔חְנוּ וּ֨בְעַבְדֻתֵ֔נוּ לֹ֥א עֲזָבָ֖נוּ אֱלֹהֵ֑ינוּ וַֽיַּט־עָלֵ֣ינוּ חֶ֡סֶד לִפְנֵי֩ מַלְכֵ֨י פָרַ֜ס לָֽתֶת־לָ֣נוּ מִֽחְיָ֗ה לְרוֹמֵ֞ם אֶת־בֵּ֤ית אֱלֹהֵ֙ינוּ֙ וּלְהַעֲמִ֣יד אֶת־חׇרְבֹתָ֔יו וְלָֽתֶת־לָ֣נוּ גָדֵ֔ר בִּֽיהוּדָ֖ה וּבִירוּשָׁלָ",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-chanukah-5676-07-01"
       }
     }
   ],

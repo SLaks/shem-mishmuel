@@ -216,6 +216,33 @@
         "confidence": 0.96,
         "audit_id": "aud-cit-chanukah-5677-02-02"
       }
+    },
+    {
+      "citation_id": "cit-vag-chanukah-5677-02-02-030",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 373,
+        "char_end": 466,
+        "exact_text": "ובהאריז\"ל דענין מיתת האדם הוא שנכנסין כחות הטומאה באדם והנשמה הקדושה אינה יכולה לסבול ומסתלקת"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "ליקוטי תורה להאריז\"ל",
+      "sefaria_ref": "External:ליקוטי תורה להאריז\"ל",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "attribution_note_he": "בספר ליקוטי תורה להאריז\"ל מבואר שעניין המיתה הוא התגברות כוחות הטומאה באדם עד שהנשמה הקדושה אינה יכולה לסבול ומסתלקת.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-vag-chanukah-5677-02-02-030"
+      }
     }
   ],
   "parallels": [],

@@ -94,7 +94,36 @@
       "kinyan_prompt_he": "התבונן: אם אומות העולם שולטות רק בנגלה ובחיצוניות, מדוע דווקא היוונים חדרו עד שמני ההיכל, וכיצד הופכת הנחת הנר 'מבחוץ' את עצם פגיעתם לניצחון הקדושה?"
     }
   ],
-  "citations": [],
+  "citations": [
+    {
+      "citation_id": "cit-vag-chanukah-5675-01-02-024",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 507,
+        "char_end": 539,
+        "exact_text": "וכידוע בכתבי האריז\"ל שלשה יחודים"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "פרי עץ חיים, שער ר\"ח חנוכה ופורים ד׳:י״ד",
+      "sefaria_ref": "Pri Etz Chaim, Gate of The New Month, Chanukah, and Purim 4:14",
+      "sefaria_url": "https://www.sefaria.org/Pri_Etz_Chaim,_Gate_of_The_New_Month,_Chanukah,_and_Purim_4.14",
+      "canonical_excerpt_he": "מהחברים - כשיאמר נ\"ר, יכוין ג' יחודים הנ\"ל, גימט' נ\"ר. וכשיאמר חנוכה, יכוין גימטריא ס\"ג כ\"ו. וב' אל יוצא - א' מן ס\"ג, י\"י א\"י. וא' מן כ\"ו, כי כ\"ו ם אותיות ההוי\"ה, ועם כולל, עולה א\"ל. וכשיאמר חנוכה, יכוין ס\"ג כ\"ו, ויאריך בב' אותיות אחרונות כ\"ה, עד שיכוין הג' יחודים העולין נ\"ר. בברכה ב', יכוין הוי\"ה במילוי ס\"ג, והוי\"ה בניקוד אלהים. כשיאמר שעשה, יכוין ב' אותיות ש\"ע, יכוין ב' אל הנ\"ל, שעולין ש\"ע. ובב' אותיות אחרונות ש\"ה, יכוין אלהים ביודי\"ן גי' ש, ועם ה' אותיות אלהים, הרי ש\"ה):",
+      "attribution_note_he": "בפרי עץ חיים (שער ר\"ח חנוכה ופורים ד', י\"ד) מובאת כוונת הג' יחודים העולים בגימטריא נ\"ר בענייני חנוכה ונרותיה.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "המאמר בפרי עץ חיים פותח בלשון \"מהחברים\" ומפנה לג' ייחודים הנ\"ל שגימטרייתם \"נ\"ר\" בכוונת מילת \"נ\"ר\" שבברכה, בלי לקשר זאת לשלוש המצוות נרות, הלל והודאה."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.88,
+        "audit_id": "aud-cit-vag-chanukah-5675-01-02-024"
+      }
+    }
+  ],
   "parallels": [
     {
       "parallel_id": "par-chanukah-5675-01-01",

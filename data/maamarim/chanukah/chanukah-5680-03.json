@@ -449,6 +449,32 @@
   ],
   "citations": [
     {
+      "citation_id": "cit-chanukah-5680-03-02",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 35,
+        "char_end": 57,
+        "exact_text": "קבעום ועשאן ימים טובים"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת כ״א ע״ב",
+      "sefaria_ref": "Shabbat 21b:11",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.11",
+      "canonical_excerpt_he": "לְשָׁנָה אַחֶרֶת קְבָעוּם וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל וּבְהוֹדָאָה",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.96,
+        "audit_id": "aud-cit-chanukah-5680-03-02"
+      }
+    },
+    {
       "citation_id": "cit-chanukah-5680-03-01",
       "seg_index": 8,
       "source_anchor": {
@@ -473,32 +499,6 @@
         "method": "context_free_verifier_agent",
         "confidence": 0.85,
         "audit_id": "aud-cit-chanukah-5680-03-01"
-      }
-    },
-    {
-      "citation_id": "cit-chanukah-5680-03-02",
-      "seg_index": 8,
-      "source_anchor": {
-        "char_start": 35,
-        "char_end": 57,
-        "exact_text": "קבעום ועשאן ימים טובים"
-      },
-      "category": "bavli",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "שבת כ״א ע״ב",
-      "sefaria_ref": "Shabbat 21b:11",
-      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.11",
-      "canonical_excerpt_he": "לְשָׁנָה אַחֶרֶת קְבָעוּם וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל וּבְהוֹדָאָה",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.96,
-        "audit_id": "aud-cit-chanukah-5680-03-02"
       }
     },
     {

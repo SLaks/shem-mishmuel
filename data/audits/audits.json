@@ -18904,6 +18904,1794 @@
         "ngram_jaccard_overlap": 0.75
       },
       "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5671-01-04-001",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5671-01-04-001",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 1:4",
+        "candidate_sefaria_ref": "Sha'ar HaPesukim, Book of Ecclesiastes 8-9",
+        "input_payload_sha256": "d3a7920b1cc1c36027ad6f58e137fb56f49a3e15449428d7a771c4ebadcdc355"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.304
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא מכתבי האר\"י ז\"ל על הפסוק עת אשר שלט האדם באדם לרע לו, ששליטת אדם בליעל על אדם דקדושה היא לרעתו של הבליעל כדי להוציא ממנו את חלקי הטוב ולהוסיפם על אדם דקדושה.",
+        "independent_target_claim_he": "בשער הפסוקים מבואר שעל ידי שאדם הבליעל שלט באדם הקדוש ועשק את נשמות הטוב והכניסן בקליפות, הדבר הוא לרע לאדם הבליעל, כי סוף הנשמות להתגבר על הקליפה ולצאת ולהניחם ריקנים מכל טוב.",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5671-01-04-003",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5671-01-04-003",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 1:4",
+        "candidate_sefaria_ref": "Sefat Emet, Genesis, For Chanuka 6:6",
+        "input_payload_sha256": "6a8e953c5a584992a326a4a260be15757f4963d999ddb663a723a6e7e75e65b3"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.214
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא בשם ספרים קדושים שמאמר חז\"ל שמנים שאמרו חכמים אין מדליקין בהן בשבת מדליקין בהן בחנוכה מוסב על הנשמות, שבשבת אי אפשר שתהיה להן עלייה ובחנוכה יש להן עלייה.",
+        "independent_target_claim_he": "בשפת אמת מפורש שמאמר זה מוסב על נפשות בני ישראל שאינן טהורות, שאין להן עלייה בשבת מפני שהאור מסכסך בהן, ומכל מקום יש להן עלייה בחנוכה, ומסתיים בעכ\"ד ז\"ל.",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5671-01-06-004",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5671-01-06-004",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 1:6",
+        "candidate_sefaria_ref": "Bnei Yissaschar, Kislev and Tevet 3:14:1",
+        "input_payload_sha256": "b8b1379613323c043a3b2fe3b7e8abf5437b3ec5708bbe158c718c222a72d93b"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.385
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא בשם האריז\"ל שהטעם שאסור להשתמש לאור נר חנוכה הוא כדי שלא תהיה אחיזה לחיצונים.",
+        "independent_target_claim_he": "בבני יששכר (כסלו-טבת ג:יד) מובא על פי \"כתבי מרן זלה\"ה\" שהאיסור להשתמש לאור נר חנוכה נובע מכך שהאור העליון נמשך למטה למקום הקרוב ליניקת החיצונים, ואם ייהנה ממנו האדם ייתן מקום להנאת החיצונים ואחיזתם.",
+        "notes": "השם משמואל מציין לכתבי האריז\"ל, והקטע שהובא הוא מחיבור מקביל (בני יששכר) המצטט את יסוד הדברים מ\"כתבי מרן זלה\"ה\" בהרחבה על הנאת החיצונים."
+      },
+      "verdict": "accepted_with_girsa_note"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5672-02-02-005",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5672-02-02-005",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 3:2",
+        "candidate_sefaria_ref": "Kli Yakar on Exodus 3:3:1",
+        "input_payload_sha256": "e6e2c65840881b37963d9f04ac7a3c0c0e3bf2554091f8f7900b71ac39637ae5"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.429
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא בשם המפרשים שתיבת אסורה בפסוק אסורה נא ואראה את המראה משמעה לעמוד מרחוק ולהתרחק עוד יותר כדי לראות.",
+        "independent_target_claim_he": "בכלי יקר על שמות ג, ג מפורש שאסרה נא עניינו להתרחק מן המקום ההוא כדי שתשלוט שם העין כדרך אור השמש וכמאמר מרחוק ה' נראה לי, ורק בהתרחקות יוכל לראות את המראה.",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5672-04-02-006",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5672-04-02-006",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 5:2",
+        "candidate_sefaria_ref": "Yismach Moshe, Vayeshev 9:5",
+        "input_payload_sha256": "2cdf0577362f6d17aa274eea4da0de77c3046693a14072c4acde797cf2d7c082"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.5
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מצטט מהגמרא \"לשנה אחרת קבעום ועשאום ימים טובים בהלל והודאה\", ומביא את קושיית הספרים למה המתינו עד שנה אחרת ולא קבעו תיכף כשראו את הנס.",
+        "independent_target_claim_he": "בישמח משה (וישב ט:ה) מצטט את הגמרא בשבת (כא:) \"לשנה אחרת קבעום ועשאום ימים טובים בהלל והודאה\", ומקשה מדוע המתינו לשנה אחרת ולא תיקנו תיכף אחר הנס שיהיה יום טוב בכל שנה.",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5672-04-02-007",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5672-04-02-007",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 5:2",
+        "candidate_sefaria_ref": "Magen Avraham 692:1",
+        "input_payload_sha256": "30ab4fd4fd57f5b81c3d6443ba2b36f58ee5292909b42be8d0dbaac1c6957a50"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.375
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מבאר על פי הש\"ס (\"והיכן צונו\" ובדין \"לא תסור\") שעל עשייה אין מברכין, ובזה מתורצת קושיית האחרונים מדוע אין מברכין על משלוח מנות.",
+        "independent_target_claim_he": "במגן אברהם (תרצ\"ב:א) נפסק שמי שאין לו מגילה לא יברך שהחיינו על משלוח מנות וסעודה, מפני שזהו דבר הנהוג בכל יום ושבת וי\"ט ולא תיקנו כלל ברכה עליהם; אינו מעלה את קושיית האחרונים מדוע לא תיקנו ברכת המצווה על משלוח מנות.",
+        "notes": "Rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5673-02-02-009",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5673-02-02-009",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 10:2",
+        "candidate_sefaria_ref": "Radak on Zechariah 9:13:3",
+        "input_payload_sha256": "725b51f9b9974433c9ee5c428ec6d756448bc9173e0e14433d7b850e9583785e"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.4
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מציין שהמפרשים עמדו והתקשו בלשון \"ועוררתי\" בפסוק \"ועוררתי את בניך ציון על בניך יון\", ומיישב שהשי\"ת עוררם לבל יישנו כמתייאשים.",
+        "independent_target_claim_he": "הרד\"ק על זכריה (ט:יג) מפרש בקצרה את הפסוק בדרך פשט: \"אעורר אותם עליהם ואתן בהם כח וגבורה\", ואינו מעלה כל קושיה או דיוק בלשון \"ועוררתי\".",
+        "notes": "Rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5673-02-04-010",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5673-02-04-010",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 10:4",
+        "candidate_sefaria_ref": "Reshit Chokhmah, Gate of Repentance 4:17",
+        "input_payload_sha256": "b1c528aef5e37244936dd5a1357e48d8b6a603ee39968dce06c5311d90a61423"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.357
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מציין שיש תשובה המובאת בספרים לעשות בערב שבת (ומביא בצדה את הגמרא בעירובין על בני בי רב שהתענו במעלי שבתא) כדי לצאת מכלל ארור ולהידבק בברוך שהוא השבת.",
+        "independent_target_claim_he": "הראשית חכמה מביא בשם הטור (או\"ח סי' רמט) שאין קובעים סעודה בערב שבת משום כבוד שבת, ושדרך אנשי מעשה ותלמידי חכמים להתענות כל היום בערב שבת כדאיתא בעירובין (מ ע\"ב), ואינו מזכיר כלל עניין תשובה לעשות בערב שבת.",
+        "notes": "Rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5673-03-02-011",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5673-03-02-011",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 11:2",
+        "candidate_sefaria_ref": "Beit Yosef, Orach Chayim 673:2:1",
+        "input_payload_sha256": "b0189ca1d8a04ab0a4b3393b0d3309a1b28027b1b850a848efaca00276088c50"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.5
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא בשם ספרים שבשבת לכולי עלמא 'כבתה אין זקוק לה' בנר חנוכה.",
+        "independent_target_claim_he": "הבית יוסף (או\"ח סי' תרעג) מבאר את דברי הטור שאף בחול כבתה אין זקוק לה לדעת רב ופירש\"י, ומביא את תרומת הדשן שכבתה בערב שבת קודם קבלת שבת אין זקוק לה ואת הר\"ן בשם הרשב\"א בכבתה בשוגג, אך אינו קובע שבשבת לכולי עלמא כבתה אין זקוק לה.",
+        "notes": "Rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5673-04-03-012",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5673-04-03-012",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 12:3",
+        "candidate_sefaria_ref": "Pri Etz Chaim, Gate of The New Month, Chanukah, and Purim 4:9",
+        "input_payload_sha256": "6a5123f0c35d1ea5573bcbbd5aa54e3376170a6662ad6601ae941b404a0b7b13"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.8
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מציין שבתיקוני הזוהר ובמקובלים מבואר שימי החנוכה שייכים לספירת הוד, ושואל מדוע זכו לכך אף שהיו מודעים לצרה ולישועה.",
+        "independent_target_claim_he": "בפרי עץ חיים משמו של האריז\"ל מבואר שבחול הזעיר אנפין בנצח והנוקבא בהוד, ואילו בחנוכה ובפורים שניהם בהוד והנוקבא יונקת מההוד בעצמה.",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5673-04-04-014",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5673-04-04-014",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 12:4",
+        "candidate_sefaria_ref": "Bnei Yissaschar, Kislev and Tevet 4:88:8",
+        "input_payload_sha256": "629516b26fd150db103f34dd9c9688a09783257ac170ee55e2ec69a72ee32994"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.7
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מציין שתמהו המפרשים על דברי הגמרא לשנה אחרת קבעום ועשאום ימים טובים בהלל והודאה, מדוע המתינו עד שנה אחרת ולא קבעום מיד.",
+        "independent_target_claim_he": "בבני יששכר מובאת במפורש הקושיה על מאמר חז\"ל לשנה אחרת קבעום — למה המתינו עד שנה האחרת, ומבארה מצד הספק אם לקבוע לפי תקופת השמש או לפי כ\"ה כסלו.",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5673-05-02-015",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5673-05-02-015",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 13:2",
+        "candidate_sefaria_ref": "Ner Mitzvah, Volume I 17",
+        "input_payload_sha256": "e33d14154335a5e26740555ce1973134b5eb1d075d4c40e581d3440b33ad25da"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.375
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מציין שידוע בספרים שמלכות יוון נראתה לדניאל כנמר שהיא עז שבחיות על פי מאמרם הוי עז כנמר, ולכן היתה בהם מידת העזות ביותר.",
+        "independent_target_claim_he": "בנר מצוה למהר\"ל מבואר שדניאל ראה את מלכות יוון השלישית דומה לנמר משום שזאת החיה עזה ביותר וכמאמר חז\"ל הוי עז כנמר, וממשיך לבאר מידה זו ביחס לעזות שבישראל.",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5673-08-02-017",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5673-08-02-017",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 16:2",
+        "candidate_sefaria_ref": "Peri Tzadik, Chanukah 16:1",
+        "input_payload_sha256": "521c8019d6c358e7591b6e252fe8499345cfd086a3af29c6641c01c49fa7a20f"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.455
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מציין כידוע בכתבי האריז\"ל שחדשי טבת ושבט הם בחינת העיניים.",
+        "independent_target_claim_he": "בפרי צדיק חנוכה (טז:א) מובא כידוע מהאריז\"ל שחדשי החורף הם דמלכא וחדשי טבת ושבט נחשבים \"עיינין מלכא\", ומקשר זאת לתיקון פגם העיניים והברית.",
+        "notes": "הייחוס הוא לכתבי האריז\"ל, והטקסט שהובא הוא מספר פרי צדיק (חיבור חסידי מקביל) המצטט זאת מהאריז\"ל בנוסח \"עיינין מלכא\" ובהקשר לחדשי המלך ותיקון הברית."
+      },
+      "verdict": "accepted_with_girsa_note"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5674-02-02-018",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5674-02-02-018",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 19:2",
+        "candidate_sefaria_ref": "External:פני יהושע על שבת כ״א ע״ב",
+        "input_payload_sha256": "2d754867f77a69d1875991febfcb8e6d28b2282419465feaafb096bd4198371d"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": false,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.0
+      },
+      "verdict": "marked_unconfirmed"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5674-02-02-020",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5674-02-02-020",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 19:2",
+        "candidate_sefaria_ref": "External:ליקוטי תורה להאריז\"ל",
+        "input_payload_sha256": "72cf1a7a94bdd0d8641ae81e48a34d7bda07aef8650bbf3b358dc7cd33bec45b"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": false,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.0
+      },
+      "verdict": "marked_unconfirmed"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5674-05-03-022",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5674-05-03-022",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 22:3",
+        "candidate_sefaria_ref": "Peri Tzadik, Chanukah 16:1",
+        "input_payload_sha256": "2bb255128031bbf86fac021bc7610f29e96b5b9e3369692db5cb8fdb51757ccf"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.421
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא שבכתבי האריז\"ל, המחלק את החדשים לאברי הראש, כתב שחודש טבת הוא בחינת עין ימין (ומצרף לכך את דברי ספר יצירה שהמליך אות ע' ברוגז ובחודש טבת).",
+        "independent_target_claim_he": "בפרי צדיק חנוכה (טז:א) מובא בייחוד הפסוק \"הנה עין ה' אל יראיו למיחלים לחסדו\" שחודש טבת הוא בחינת עין ימין, ומפרש המשך הפסוק על כוח תורה שבעל פה המתנוצץ בחנוכה.",
+        "notes": "המובאה היא מתוך החיבור המקביל פרי צדיק, המאשר במפורש \"שחודש טבת בחי' עין ימין\", אך בקטע זה אינו מביא זאת בשם האריז\"ל, אינו מזכיר את חילוק שאר החדשים לאברי הראש ואינו מביא את ספר יצירה."
+      },
+      "verdict": "accepted_with_girsa_note"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5675-01-02-024",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5675-01-02-024",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 26:2",
+        "candidate_sefaria_ref": "Pri Etz Chaim, Gate of The New Month, Chanukah, and Purim 4:14",
+        "input_payload_sha256": "2c40678b2759f98d870684ad50c3cc6f5084a93559b1afd4d6306deaae5b366e"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.2
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מציין כידוע בכתבי האריז\"ל עניין של \"שלשה יחודים\" בחנוכה (ומסמיך אליו את שלוש מצוות חנוכה: נרות, הלל והודאה).",
+        "independent_target_claim_he": "בפרי עץ חיים (שער ר\"ח חנוכה ופורים ד:יד, מהחברים) מבואר שבכוונת ברכת נר חנוכה כשאומר תיבת \"נ\"ר\" יש לכוון את \"ג' יחודים הנ\"ל\" שגימטרייתם נ\"ר.",
+        "notes": "המאמר בפרי עץ חיים פותח בלשון \"מהחברים\" ומפנה לג' ייחודים הנ\"ל שגימטרייתם \"נ\"ר\" בכוונת מילת \"נ\"ר\" שבברכה, בלי לקשר זאת לשלוש המצוות נרות, הלל והודאה."
+      },
+      "verdict": "accepted_with_girsa_note"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5676-01-02-025",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5676-01-02-025",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 28:2",
+        "candidate_sefaria_ref": "External:ליקוטי תורה להאריז\"ל",
+        "input_payload_sha256": "e63745fd22f26a50e39f10ef11bce4db665beb57bcaeb8bf5c6d26d7837659e1"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": false,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.0
+      },
+      "verdict": "marked_unconfirmed"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5676-03-02-026",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5676-03-02-026",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 30:2",
+        "candidate_sefaria_ref": "Pri Etz Chaim, Gate of The New Month, Chanukah, and Purim 4:16",
+        "input_payload_sha256": "68c3834b29ad01a7924118edd84394a6833c9601dff88bfc3aefdd254de863ad"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.5
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא בשם הספרים ששם חנוכה הוא על שם חנו כ\"ה.",
+        "independent_target_claim_he": "בפרי עץ חיים מובאים שלשה ייחודים של נר חנוכה, ומצוין במפורש במלת חנוכה שארז\"ל חנו כה, תוך קישור כ\"ה לכ\"ה אותיות שבמילת נר.",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5677-01-02-028",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5677-01-02-028",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 35:2",
+        "candidate_sefaria_ref": "External:פני יהושע על שבת כ״א ע״ב",
+        "input_payload_sha256": "0f35c2bd698b3c82cc3dd4da475155e7700ca0a9d884c08c3e029db08dda7beb"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": false,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.0
+      },
+      "verdict": "marked_unconfirmed"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5677-01-02-029",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5677-01-02-029",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 35:2",
+        "candidate_sefaria_ref": "Pri Etz Chaim, Gate of The New Month, Chanukah, and Purim 4:3",
+        "input_payload_sha256": "a5a2396bd916158ac8528a89e922de3ee60475b15e8730056f74e3c56018f8fd"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.333
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא שכידוע במקובלים יש עניין שלושה ייחודים בגימטריא נר, ובנרות חנוכה מעוררים השפעת האורות הללו מרישא דכל דרגין.",
+        "independent_target_claim_he": "פרי עץ חיים בשער חנוכה מפרט שלושה ייחודים (הוי\"ה אדנ\"י, הוי\"ה אלהי\"ם, הוי\"ה אהי\"ה) העולים בגימטריא נר, ומבאר שעיקר כוונת הדלקת נר חנוכה היא להמשיך למטה אור משלושה ייחודים עליונים אלו מן הראש.",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5677-02-02-030",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5677-02-02-030",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 36:2",
+        "candidate_sefaria_ref": "External:ליקוטי תורה להאריז\"ל",
+        "input_payload_sha256": "e05bb656844d5ac3eae862421310ef66fe0dcbcf0b07784846a441e270de151c"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": false,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.0
+      },
+      "verdict": "marked_unconfirmed"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5677-07-02-032",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5677-07-02-032",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 41:2",
+        "candidate_sefaria_ref": "Maor VaShemesh, Miketz 11",
+        "input_payload_sha256": "a132f3810089d316338b2da81e8001fa35084e30a113046694d0b67a9865d5cd"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.55
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא בשם סידור האריז\"ל שבכל לילה בהדלקת נר חנוכה מאירה מידה אחת מי\"ג מידות הרחמים, ובליל שמיני מאירה מידת נוצר חסד עד גמירא.",
+        "independent_target_claim_he": "במאור ושמש מבואר בשם סידור האר\"י ז\"ל ומשנת חסידים שיש לכוון בכל לילה מימי חנוכה בהדלקה למידה אחת משלש עשרה מידות הרחמים, ועד ליל ח' שהיא מידת נוצר חסד שבה נכללים כל שאר המידות.",
+        "notes": "הדברים מובאים כאן בספר מאור ושמש כציטוט משני מסידור האר\"י ז\"ל וממשנת חסידים ולא בסידור האר\"י עצמו, ובניסוח מעט שונה של כוונה והתכללות שאר המידות."
+      },
+      "verdict": "accepted_with_girsa_note"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5678-01-07-033",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5678-01-07-033",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 43:7",
+        "candidate_sefaria_ref": "Derekh Mitzvotekha, The commandment of kindling the Chanukah candle 2",
+        "input_payload_sha256": "f05db764b9deb569c7aeae30bb314638d138259595d7879d0e10be5b48aacb18"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.333
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא מהאריז\"ל שעל ידי השלשה יחודים הידועים בדבריו ממשיכים בחנוכה את ההארה העליונה לעלמא תתאה כנגד גוף, נפש ושכל.",
+        "independent_target_claim_he": "בדרך מצוותיך מדובר שבהדלקת נר חנוכה ממשיכים הארה מיחודים עליונים דפנים בפנים להוד ומזכיר את האריז\"ל בהקשר זה, ולאחר מכן עובר להסביר את ההבדל בין נס פסח לנס חנוכה ופורים (שיעבוד הגוף מול השכחת הדת), בלי אזכור לשלשה יחודים ולמיפויים.",
+        "notes": "Rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5679-03-04-034",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5679-03-04-034",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 50:4",
+        "candidate_sefaria_ref": "Sefer HaIkkarim, Maamar 4:33:7",
+        "input_payload_sha256": "d7d72814059c5c096a2ef61d03b5d7d56b588354bdb299bf04cb7fe24f21a917"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.35
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא שמצוות בטילות לעתיד לבוא ובעולם הבא צדיקים יושבים ונהנים מזיו השכינה אף שלדברי הראשונים עולם הבא הוא בגוף ונפש, ומקשר זאת לדברי חובת הלבבות בענין רעותא דליבא ומצפון המצוה.",
+        "independent_target_claim_he": "בספר העיקרים מובא מאמר חז\"ל שבעולם הבא צדיקים יושבים ונהנים מזיו השכינה ומפרשו על תענוג רוחני שאין לבעל גשם כוח לציירו, ואילו את התענוגים לגוף ולנפש יחד הוא מייחס לימות המשיח ולא לעולם הבא.",
+        "notes": "Rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5680-02-04-037",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5680-02-04-037",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 57:4",
+        "candidate_sefaria_ref": "External:פני יהושע על שבת כ״א ע״ב",
+        "input_payload_sha256": "e2d87d451abd9eb333080548d8baeefcfa43a7156c2274947220b496176e94e4"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": false,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.0
+      },
+      "verdict": "marked_unconfirmed"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5680-06-03-040",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5680-06-03-040",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 61:3",
+        "candidate_sefaria_ref": "External:ליקוטי תורה להאריז\"ל",
+        "input_payload_sha256": "7d8e69ece3ab83b378e670987220237c9633e65e34847445ecf8c55e10ce038d"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": false,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.0
+      },
+      "verdict": "marked_unconfirmed"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5680-06-08-041",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5680-06-08-041",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 61:8",
+        "candidate_sefaria_ref": "Peri Tzadik, Chanukah 16:1",
+        "input_payload_sha256": "e088d015a9627abc1a851e1b8b2a47ed6ccdecedbd07f7c8ad5cb93f30b3a782"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.5
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מציין בסוגריים שכידוע בכתבי האריז\"ל החדשים הללו (טבת ושבט, ירחין דעשו) הם בחינת העיניים (\"בעיינין\").",
+        "independent_target_claim_he": "בקטע זה מפרי צדיק (חנוכה טז:א) מבואר שבחודשי טבת ושבט יש זמן לזכות בתשובה ולהחזיר \"בחי' עיני ה'\" (השגחת ה' על היראים), ומביא בשם האריז\"ל שזמן התיקון לפגם הוא בפרשיות שובבי\"ם עד סוף שבט, אך אינו נאמר בקטע זה שהחדשים עצמם הם בחינת העיניים.",
+        "notes": "Rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5680-07-05-042",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5680-07-05-042",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 62:5",
+        "candidate_sefaria_ref": "Pri Etz Chaim, Gate of The New Month, Chanukah, and Purim 4:19",
+        "input_payload_sha256": "05997a24786603bdc835bac0b2986eee2b96c5d271cc5146eba550b709d0d154"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.278
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא שכתב האריז\"ל שכל יום מימי החנוכה הוא מידה אחת מי\"ג מידות, וביום השמיני היא מידת \"נוצר חסד\" ובה נכללות יתר חמש המידות.",
+        "independent_target_claim_he": "בפרי עץ חיים (שער ר\"ח חנוכה ופורים ד:יט) מבואר שהימים כנגד שמונה המידות הראשונות מן א\"ל עד השמינית שהיא \"נוצר חסד\", ושכל מידה כלולה מי\"ג וביום השמיני שהוא \"נוצר חסד\" מעוררת ביומה את כל שאר המידות.",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5681-01-04-043",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5681-01-04-043",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 63:4",
+        "candidate_sefaria_ref": "Pri Etz Chaim, Gate of The New Month, Chanukah, and Purim 4:2",
+        "input_payload_sha256": "1f180a64123b1bfa90a534852d1758899c86123d268022e131a98630314f9310"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.077
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא מה שמובא בזוהר הקדוש ובמקובלים שחנוכה הוא בספירת הוד.",
+        "independent_target_claim_he": "פרי עץ חיים בשער חנוכה מבאר שסוד שמונת ימי חנוכה הוא תיקון ההוד על ידי מתתיהו בן יוחנן כ\"ג וקבלת אור ההוד עצמו, ולכן אומרים על הניסים בברכת מודים שכנגד ההוד.",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5681-10-05-044",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5681-10-05-044",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 72:5",
+        "candidate_sefaria_ref": "Peri Tzadik, Chanukah 16:1",
+        "input_payload_sha256": "591bc9b82668e3876a5974105d5ec7c43fc236081eefb0928b06cf522d8c87b7"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.4
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא מספר יצירה שהמליך את עין ברוגז ואת טבת בשנה, ומוסיף בשם ספרי המקובלים שחדשי טבת ושבט הם שתי העיניים וטבת הוא עין ימין שעניינה טובת עין המושלת על הרוגז.",
+        "independent_target_claim_he": "בפרי צדיק מבואר שחודש טבת הוא בחינת עין ימין על דרך הכתוב הנה עין ה' אל יראיו למיחלים לחסדו, המרמז על אור תורה שבעל פה המתנוצץ בחנוכה.",
+        "notes": "בפרי צדיק מובאת במפורש ההקבלה שטבת הוא בחינת עין ימין, אולם היא מופיעה בחיבור מקביל מאוחר יותר ולא בספרי המקובלים הקדומים, ובמסגרת שונה ללא אזכור חודש שבט כעין שמאל, מידת טובת עין או הרמז מספר יצירה על הרוגז."
+      },
+      "verdict": "accepted_with_girsa_note"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5683-01-02-045",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5683-01-02-045",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 73:2",
+        "candidate_sefaria_ref": "Zohar, Vayetzei 14:9",
+        "input_payload_sha256": "938163f417ab57d377cfee3a348b513c86182a03ddac6387dcfd3869a4a82967"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.3
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מבאר שמספר שבע הוא כנגד ביטול האמונה להשי\"ת בכל מידותיו שהן שבע, ומוסיף שהדבר ידוע בחכמי האמת כרמז הכתוב \"ויקראו אותה שבעה על כן שם העיר באר שבע\".",
+        "independent_target_claim_he": "בזוהר פרשת ויצא (יד:ט) נמנית שבע פעמים המילה \"באר\" בפרשה כהסבר לשם \"באר שבע\" וכרמז למספר שבע, ללא ביאור עניין שבע המידות, האמונה, או הפסוק \"ויקראו אותה שבעה\".",
+        "notes": "Rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5683-01-04-046",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5683-01-04-046",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 73:4",
+        "candidate_sefaria_ref": "Peri Tzadik, Rosh Chodesh Elul 1:1",
+        "input_payload_sha256": "67058ad926f75a2ed6fbf7778eead4a95aae3511be46df95347d71bc08079fff"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.111
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא בשם ספרים קדושים שלחכמה אלוקית זוכים לפי מידת הביטול להשי\"ת כשהאדם בעיניו כאפס ואין, על דרך נוטריקון חכמה כח מה.",
+        "independent_target_claim_he": "בפרי צדיק לר\"ח אלול מבואר מאמר ספר יצירה המליך אות י' במעשה ואלול בשנה ויד שמאל, שיו\"ד מורה על חכמה ומחשבה ועל מעשה על פי החכמה, ויד שמאל מורה על היפוך הטוב.",
+        "notes": "Rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5685-01-02-049",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5685-01-02-049",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 81:2",
+        "candidate_sefaria_ref": "Avodat Yisrael, Sefer Bereshit, Teachings on Chanukah 1",
+        "input_payload_sha256": "5c49b1ee8fbc91c5c2c42c3688fc40f74b655d2d2b3d297b12decedc622faf70"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.235
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא מהאריז\"ל שביום הראשון של חנוכה מאירה המידה הראשונה מי\"ג מידות רחמים (שבכתר והיא כלל כל המידות), ומפרש בכך את מאמר הש\"ס \"בכ\"ה בכסלו יומי דחנוכה\" שכל שמונת הימים כלולים ביום הראשון.",
+        "independent_target_claim_he": "בעבודת ישראל (בראשית, ליקוטים לחנוכה) מובא שהאריז\"ל סידר בכוונות ללילה ראשון את שם א\"ל המאיר לכל שמונת הלילות בסוד תיקוני דיקנא, ובזה מפרש את דברי חז\"ל \"בכ\"ה בכסלו תמניא יומין אינון\" שכל שמונת הימים כלולים בכ\"ה בכסלו וממנו יוצאת האורה.",
+        "notes": "מופיע בחיבור מקביל (עבודת ישראל) ולא בכתבי האריז\"ל עצמם; כוונת הלילה הראשון מנוסחת שם כ\"שם א\"ל המאיר לתמניא תיקוני דיקנא\" במקום הציון המפורש למידה ראשונה שבכתר, וללא עניין הרשימו."
+      },
+      "verdict": "accepted_with_girsa_note"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5672-01-03-052",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5672-01-03-052",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:3",
+        "candidate_sefaria_ref": "Sha'ar HaPesukim, Book of Ecclesiastes 8-9",
+        "input_payload_sha256": "b9e60d25facdd4f4f29d4fb336e1bb84c4c8612140aaf0232344684024e32609"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.353
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא פירוש בדברי חכמי האמת על הפסוק 'אשר שלט האדם באדם לרע לו', ששלט אדם בליעל על אדם דקדושה לרע לו לאדם בליעל, שבזה מוציא ממנו כל החיות.",
+        "independent_target_claim_he": "בשער הפסוקים מבואר על הפסוק 'אשר שלט האדם באדם לרע לו' שכאשר האדם הבליעל החיצון של הקליפות שולט באדם הקדוש ועושק נשמותיו, הדבר הוא לרע לאדם בליעל כי לבסוף הנשמות מתגברות ויוצאות ומניחות את הקליפות ריקות מכל טוב.",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5672-01-05-054",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5672-01-05-054",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:5",
+        "candidate_sefaria_ref": "Yismach Moshe, Vayeshev 1:2",
+        "input_payload_sha256": "53f13946d369956f9beada0099f6bf328d49d5ff60299053e0018624ec69228a"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.25
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא מספרים שכל נשמות הצדיקים הן גרים בעולם הזה (ומביא ממדרש איכה \"בת גלים ברתהון דגלוואי\" ואת דברי הרמב\"ן שהאבות היו חשובים כמלכי ארץ).",
+        "independent_target_claim_he": "בישמח משה (וישב א:ב) מבחין על פי גמרא בב\"ב בין שלוש מדרגות (\"אורח נטה ללון\", \"יושב\" כיעקב שנהנה מעט ועיקר דירתו למעלה, ו\"תושב גמור\"), ואינו מזכיר שכל נשמות הצדיקים הם גרים בעולם הזה או את המדרש והרמב\"ן.",
+        "notes": "Rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5672-01-10-055",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5672-01-10-055",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:10",
+        "candidate_sefaria_ref": "Or HaChaim on Genesis 37:20:4",
+        "input_payload_sha256": "6cdffd909fe68338d7343d457e47a9a0605a59aedc08bc7188453c0429979087"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.143
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא בשם אביו ובשם המפרשים שלא היתה אצל האחים שנאה חלילה במעשה יוסף, אלא דנוהו שהוא מחויב בכך.",
+        "independent_target_claim_he": "באור החיים מבואר שאם יהרגוהו יחד אין חיוב לכולם בדיני אדם, ואילו בדין שמים האחים פטורים מטעם שידעו נאמנה כי הוא בקש להרגם (דין רודף), ורומז שועתה היינו תשובה.",
+        "notes": "באור החיים כאן מופיע היסוד ההלכתי שהאחים החזיקוהו כרודף (שידעו נאמנה כי הוא בקש להרגם) ולכן הם פטורים בדין שמים, אולם קטע זה עוסק בפטור האחים בדיני אדם (אין חיוב לכלן) ובדין שמים ובתשובה, ואינו נוקט בלשון מפורשת שדנוהו לחובה."
+      },
+      "verdict": "accepted_with_girsa_note"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5673-01-03-059",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5673-01-03-059",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:3",
+        "candidate_sefaria_ref": "Sha'ar HaPesukim, Parashat Shemot 47",
+        "input_payload_sha256": "6bf7a505f2c84808ed4e95b4bcfe9d29201b560e9ac57346d3eb7c7438b59d19"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.333
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא כידוע במקובלים ששעבוד ישראל במצרים בעבודת פרך היה בשביל לתקן חטא דור המבול וק\"ל שנה של אדם הראשון.",
+        "independent_target_claim_he": "בשער הפסוקים (שמות מז) מבואר שדור המדבר קיבלו עונשם בגלות מצרים על עבירות אדם הראשון ועל חטאיהם בגלגול דור המבול, דור הפלגה ואנשי סדום, והוצרכו לתקנם בקום עשה קודם מתן תורה.",
+        "notes": "בשער הפסוקים נאמר בסתם \"עבירות של אדה\"ר\" בצירוף דור המבול, דור הפלגה ואנשי סדום (בלי לפרש כאן ק\"ל שנה), ומוסיף את הצורך בתיקונם בקום עשה קודם הר סיני."
+      },
+      "verdict": "accepted_with_girsa_note"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5673-01-08-060",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5673-01-08-060",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:8",
+        "candidate_sefaria_ref": "Parashat Derakhim 1:48",
+        "input_payload_sha256": "42c832e2c77f0b679d7e2f63899085c509037e4b489f4f81111df947a07c1b9c"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.286
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא בשם המפרשים שחשד יוסף בשבטים באבר מן החי היה משום שאכלו מן השחיטה קודם שיצאה נפשה, שסברו שיצאו מכלל בני נח והשחיטה התירה להם, ויוסף סבר שעדיין לא יצאו לקולא.",
+        "independent_target_claim_he": "בפרשת דרכים (א:מח) מבואר שהשבטים היו חותכים בשר מבית השחיטה בעודה מפרכסת וממתינים עד שתמות ואחר כך אוכלים, ויוסף חשש שיש בזה משום איבר מן החי (ותולה זאת בדין מפרכסת בין בני נח לישראל).",
+        "notes": "בשם משמואל מיוחס הדבר ל\"המפרשים\" ונאמר שאכלו קודם שיצאה נפשה, ואילו בפרשת דרכים מבואר שחתכו בעודה מפרכסת והמתינו עד שתמות קודם האכילה, ומציין גם לדברי הרא\"ם בזה."
+      },
+      "verdict": "accepted_with_girsa_note"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5673-01-19-062",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5673-01-19-062",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:19",
+        "candidate_sefaria_ref": "Sha'ar HaPesukim, Parashat Vayeshev 43",
+        "input_payload_sha256": "ab891b7bf842665378d3a2d0f9d60d62f1365fefd05ddb06663eeb0bf8f7a7ea"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.2
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא בשם האריז\"ל בלקוטי התורה ששלושת שרי פרעה — שר המשקים, שר האופים ושר הטבחים — מקבילים באדם לקנה, לושט ולוורידין (קנה כנגד שר המשקים שהריאה שואבת משקים וכו').",
+        "independent_target_claim_he": "בשער הפסוקים (פרשת וישב מג) מובא בשם האריז\"ל שפרעה הוא כללות העורף, ותחת ידו שלושה פרטים: שר המשקים כנגד הקנה (מוח החכמה), שר האופים כנגד הושט (מוח הבינה), ושר הטבחים כנגד הוורידין ומזרקי הדם (מוח הדעת).",
+        "notes": "המקור צוין ללקוטי תורה מהאריז\"ל, והטקסט שהובא הוא משער הפסוקים (העריכה המקבילה של כתבי האריז\"ל), שבו נאמרת ההקבלה באמצעות התלבשות המוחין ואינו מפורט הטעם שהריאה שואבת משקים."
+      },
+      "verdict": "accepted_with_girsa_note"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5674-01-04-063",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5674-01-04-063",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:4",
+        "candidate_sefaria_ref": "External:ליקוטי תורה להאריז\"ל",
+        "input_payload_sha256": "6067dc827e0a7022ac60c6fda7050120a6dd7273966877e750956c88ab4b4563"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": false,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.0
+      },
+      "verdict": "marked_unconfirmed"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5674-01-16-065",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5674-01-16-065",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:16",
+        "candidate_sefaria_ref": "Sha'ar HaPesukim, Parashat Vayeshev 43",
+        "input_payload_sha256": "0ba014d2ed7ad91687899a1d581ebb939d621ec12db79ffe04f0e074810c3b38"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.111
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא מלקוטי תורה מהאריז\"ל ששלושת שרי פרעה — שר הטבחים, שר המשקים ושר האופים — הם כנגד ורידין, קנה וושט שבצוואר האדם (עם טעם פעולתם בגוף).",
+        "independent_target_claim_he": "בשער הפסוקים (וישב מג) מבואר שפרעה הוא כללות העורף ותחת ידו שר המשקים כנגד הקנה, שר האופים כנגד הושט, ושר הטבחים כנגד הוורידין והמזרקים של הדם (ובהם מתלבשים מוחין דחכמה, בינה ודעת).",
+        "notes": "הציון הוא ללקוטי תורה מהאריז\"ל, והמובאה היא משער הפסוקים המקביל, שם נזכרת ההקבלה לג' האברים דרך התלבשות חב\"ד ללא הפירוט הפיזיולוגי של יציאת הדם ושאיבת המשקים."
+      },
+      "verdict": "accepted_with_girsa_note"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5675-01-14-067",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5675-01-14-067",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 5:14",
+        "candidate_sefaria_ref": "Kli Yakar on Exodus 3:3:1",
+        "input_payload_sha256": "5339a1aa52dbef552b4bc921db73f46a2604c1445dbe8ce1f7d8514ac1a543da"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.5
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא בשם המפרשים על הפסוק 'אסורה נא ואראה' שפירושו שבשביל שאתרחק אראה, בדומה לעניין 'מרחוק ה' נראה לי'.",
+        "independent_target_claim_he": "הכלי יקר מפרש על 'אסורה נא ואראה' שעניין הסרה זו הוא להתרחק מן המקום ההוא כדי שיוכל לראות ולהביט באור הסנה, כדוגמת ההסתכלות באור השמש מרחוק וכפסוק 'מרחוק ה' נראה לי'.",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5675-03-06-068",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5675-03-06-068",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 7:6",
+        "candidate_sefaria_ref": "Shenei Luchot HaBerit, Torah Shebikhtav, Vayera, Derekh Chayim 3",
+        "input_payload_sha256": "497567dd3b2126e9d1998b1a362d9d341c72163a4e9d83c8a0a2a59e5843a617"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.429
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא טעם שקודם הציווי הייתה ערלות שלא בזמנה ולא הוי ערלות, ובזה מיישב את קושיית הראשונים: אם אברהם קיים כל התורה עד שלא ניתנה, למה לא קיים מצות מילה.",
+        "independent_target_claim_he": "השל\"ה (וירא, דרך חיים ג) מבאר שאברהם אבינו שקיים כל התורה כולה הרהר אם למול עצמו או להמתין לציווי, וייעץ לו ממרא להמתין למילה בזמנה שציווה המקום כי כך המצווה יותר מהודרת; אין שם טעם של \"ערלות שלא בזמנה\" ואינו מדברי הראשונים.",
+        "notes": "Rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5675-03-11-070",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5675-03-11-070",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 7:11",
+        "candidate_sefaria_ref": "Rabbeinu Bahya, Bereshit 21:8:4",
+        "input_payload_sha256": "cdd7eaaebdf0a0735449787e8aca15beb4e20a3b382a685fed3be5110a769df1"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.438
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא בשם הראשונים על הפסוק \"ויעש אברהם משתה ביום הגמל את יצחק\", שתיבת \"הגמל\" רומזת ליום השמיני למילה (\"ה\"ג מל\" בגימטריא שמונה), ומכאן רמז לסעודת יום המילה.",
+        "independent_target_claim_he": "רבינו בחיי (בראשית כא:ח) מביא מדרש על הפסוק \"ביום הגמל את יצחק\" — \"ביום ה\"ג מל את יצחק\", כלומר משתה ביום השמיני למילת יצחק, כסמך למנהג סעודת המילה.",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5677-01-08-072",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5677-01-08-072",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 9:8",
+        "candidate_sefaria_ref": "Sefer HaIkkarim, Maamar 4:26:10",
+        "input_payload_sha256": "b2024efc8adac154c2fd795b1ebf1f119b65d3f528ec940d98f24c741385b507"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.308
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא בשם המפרשים בטעם מאמר חז\"ל 'שאול באחת ועלתה לו דוד בשתים ולא עלתה לו', שחטאו של שאול היה בעניין המלוכה ועל כן פגם במלוכה ונסתלקה ממנו, ואילו חטאו של דוד לא היה בעניין המלוכה.",
+        "independent_target_claim_he": "בספר העיקרים מובא בשם 'יש מי שכתב' טעם ההבדל בין שאול לדוד: ששאול חטא באומנות המלכיי (שחמל על אגג) וראוי שיאבד אומנותו, ואילו חטאו של דוד לא היה תלוי באומנות המלכיי ולכן לא איבד מלכותו.",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5678-01-24-076",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5678-01-24-076",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 10:24",
+        "candidate_sefaria_ref": "Pri Etz Chaim, Gate of the Sabbath 4:6",
+        "input_payload_sha256": "9a1a90a7ec620952960773de2b101ce3b6a3961184a6367a5d7fd93150312757"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.429
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא מדברי האריז\"ל שיש ללבוש בשבת ארבעה בגדי לבן.",
+        "independent_target_claim_he": "בפרי עץ חיים מפי האריז\"ל נאמר במפורש שצריך ללבוש בכל שבת בגדים לבנים ולא יפחת מארבעה בגדי לבן כנגד ארבע אותיות הוי\"ה.",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5678-01-26-077",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5678-01-26-077",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 10:26",
+        "candidate_sefaria_ref": "Or HaChaim on Genesis 37:8:2",
+        "input_payload_sha256": "94fee8218a30cee4b40e9a967010b833a87548fec6a90bdf397198cae05f13cc"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.143
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא בשם ספרים הקדושים שאחי יוסף חשדוהו שהוא מתגאה ומתנשא למלוך עליהם, ועל כן חלם חלום של מלכות כעניין שנאמר 'רעיונך על משכבך סליקו'.",
+        "independent_target_claim_he": "האור החיים מפרש על כפל לשון האחים ('המלוך תמלוך... אם משול תמשול') שכוונתם לומר שלפי שיוסף חושב למלוך עליהם לכך בא לו החלום שימלוך, על דרך 'רעיונך על משכבך סליקו'.",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5678-01-26-078",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5678-01-26-078",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 10:26",
+        "candidate_sefaria_ref": "Beit Yaakov on Torah, Vayeshev 10:1-10",
+        "input_payload_sha256": "b3ee427258f337734148ca9b750ad7ce55ee65dcb77f9d3715231a1e5e6be681"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.8
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מצטט מליקוטי התורה מהאריז\"ל ומסיים עכ\"ל שהאחים חשבו שיוסף פגם במידת היסוד בהבאת דיבתם רעה היפוך השלום, ובפרטי הדיבה של אבר מן החי ותליית עיניים בבנות הארץ התלויים ביסוד, וכן בזלזול בני השפחות לקרותם עבדים.",
+        "independent_target_claim_he": "בספר בית יעקב על פרשת וישב מופיעים כמעט אות באות אותם הדברים: שיוסף פגם ביסוד במה שהביא דיבתם רעה היפוך השלום, ושדיבת אבר מן החי ותליית עיניים בבנות הארץ תלויה ביסוד, וכן זלזול בני השפחות לקרותם עבדים.",
+        "notes": "הלשון המצוטטת כמעט זהה ומספקת את התוכן במלואו, אך היא מופיעה כאן בחיבור מקביל (בית יעקב) ולא בליקוטי התורה מהאריז\"ל עצמו, ועם שינויי גרסה קלים כגון והטהו לצינור השמאלי ח\"ו ויסוד סוד הלשון והדיבור פוגם בו."
+      },
+      "verdict": "accepted_with_girsa_note"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5678-01-27-079",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5678-01-27-079",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 10:27",
+        "candidate_sefaria_ref": "External:ליקוטי תורה להאריז\"ל",
+        "input_payload_sha256": "1ef8ab057dfe7ffde9e6142e2b0d8a20be3bf2ac0c6402f5e5d1ba3d9138e461"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": false,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.0
+      },
+      "verdict": "marked_unconfirmed"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5679-01-11-081",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5679-01-11-081",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 11:11",
+        "candidate_sefaria_ref": "Sefat Emet, Genesis, For Chanuka 28:9",
+        "input_payload_sha256": "b77f47636d85576b29ed6462fbc87662359589f156c064422dde1c4904864134"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.667
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא מה שמובא בספרים הקדושים רמז בדברי הש\"ס 'פתילות ושמנים שאין מדליקין בהם בשבת מדליקין בהם בחנוכה', שהוא רמז לנשמות שאין להן תיקון בשבת ויש להן תיקון בחנוכה.",
+        "independent_target_claim_he": "השפת אמת מביא בשם זקנו והקדושים על הגמרא 'פתילות ושמנים שאין מדליקין בהם בשבת מדליקין בחנוכה' שהוא רמז לנפשות שאין יכולות לעלות בשבת קודש ומכל מקום יש להן עלייה בחנוכה.",
+        "notes": "השפת אמת מוסר רמז זה בשם זקנו ובשם הקדושים, ובנוסחו נאמר שהנפשות שאין יכולות לעלות בש\"ק יש להן עלייה בחנוכה, חלף 'נשמות שאין להם תיקון'."
+      },
+      "verdict": "accepted_with_girsa_note"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5679-01-11-082",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5679-01-11-082",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 11:11",
+        "candidate_sefaria_ref": "Sha'ar HaKavanot, Sermons on Sabbath Night Kiddush 1:2:6",
+        "input_payload_sha256": "504c715ef116d791e52b598b386a258a5554b70512ac4cfe92d9f30fe86450f6"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.8
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מצטט מזמירות שיסד האריז\"ל את הלשון \"ימינא ושמאלא ובינייהו כלה\".",
+        "independent_target_claim_he": "בשער הכוונות (דרושי קידוש ליל שבת א:ב:ו) מופיעים דברי הזמר שייסד האריז\"ל: \"ימינא ושמאלא ובינייהו כלה בקישוטין אזלא במאנין ולבושין\".",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5679-01-15-083",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5679-01-15-083",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 11:15",
+        "candidate_sefaria_ref": "Parashat Derakhim 1:48",
+        "input_payload_sha256": "761541e233ad2b64a0a47b95bda1314ff088ee1b1840c014093eee15d7cae89d"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.167
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא בשם המפרשים שיוסף סבר שהאחים אכלו אבר מן החי משום שאכלו מבשר בהמה שחוטה קודם שתצא נפשה, כי לדעתו ישראל לקולא לא יצאו מכלל בני נח שאסורה בהם בפרכוס עד שתמות.",
+        "independent_target_claim_he": "בפרשת דרכים מבואר שהשבטים היו חותכים בשר מבית השחיטה בעודה מפרכסת וממתינים עד שתמות ואז אוכלים, ויוסף חשב שיש בזה איסור אבר מן החי כמו בגוי שלית ליה שחיטה ותליא במיתה, בשונה מישראל שבשחיטה מעולה כבר יצאה מאיסור אבר מן החי.",
+        "notes": "העיקרון ההלכתי של סברת יוסף מדין אבר מן החי במפרכסת והחילוק בין גוי לישראל על פי חולין לג. תואם, אך בפרשת דרכים מתואר שחתכו בעודה מפרכסת והמתינו למיתתה קודם שאכלו ולא שאכלו קודם שתצא נפשה, וכן אינו מנוסח בביטוי שלקולא לא יצאו מכלל ב\"נ."
+      },
+      "verdict": "accepted_with_girsa_note"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5679-01-19-084",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5679-01-19-084",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 11:19",
+        "candidate_sefaria_ref": "Hasagot HaRa'avad on Mishneh Torah, Repentance 3:7:1",
+        "input_payload_sha256": "2af70aeb252c8f12297529e5dc1563e8af7125a134820c0f703b9d2464480535"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.133
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא בשם ספרים שכשהרמב\"ם כתב שהאומר שיש לקב\"ה גוף ותמונה נקרא מין, נתגרשו כמה כתות מגן עדן שהלכו במחשבה זו, עד שכתב הראב\"ד 'ולמה קרא לזה מין וכמה גדולים וטובים ממנו הלכו בזו המחשבה'.",
+        "independent_target_claim_he": "השגות הראב\"ד על הרמב\"ם הלכות תשובה (פ\"ג ה\"ז) מביא את לשון הרמב\"ם על האומר שהוא גוף ובעל תמונה ואת השגת הראב\"ד 'ולמה קרא לזה מין וכמה גדולים וטובים ממנו הלכו בזו המחשבה', אך אינו מזכיר כלל את המעשה המיוחס לספרים על כתות שנתגרשו מגן עדן.",
+        "notes": "Rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5681-01-02-085",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5681-01-02-085",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 13:2",
+        "candidate_sefaria_ref": "Sha'ar HaPesukim, Parashat Vayeshev 7",
+        "input_payload_sha256": "0de7bf635a8cf195c80ef687cb9c39bbde3298010e8acc3020e232ec8a0bb8a8"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.167
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא שכבר כתבו המפרשים שבעיקר שלשת הדברים — אבר מן החי, בני השפחות ובנות הארץ — לא היה חטא מצד האחים, וממשיך שנותר להם עיקר חטא המכירה עד עשרה הרוגי מלכות.",
+        "independent_target_claim_he": "בשער הפסוקים על פרשת וישב מבואר רמז ראשי תיבות אנ\"י אנ\"ה שהוא אל נקמות ה', שראה ראובן ברוח הקודש שעתידים עשרה הרוגי מלכות להיהרג על עוון מכירת יוסף.",
+        "notes": "Rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5681-01-08-086",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5681-01-08-086",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 13:8",
+        "candidate_sefaria_ref": "External:שלחן ערוך האר\"י (הלכות תפילין)",
+        "input_payload_sha256": "5fac1308a0cdf8e8b939dc523c981d12ab02013bfcab17a0d63a06b89c584df7"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": false,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.0
+      },
+      "verdict": "marked_unconfirmed"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5681-01-11-087",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5681-01-11-087",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 13:11",
+        "candidate_sefaria_ref": "Shenei Luchot HaBerit, Torah Shebikhtav, Vayeshev, Miketz, Vayigash, Torah Ohr 7",
+        "input_payload_sha256": "b5aef6f063c35eae327a1a5da8db6bc50f84a8d8ba738856c7586c0f4e3193cb"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.2
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מציין שידוע במקובלים שיוסף נקרא ואו זעירא, ובדומה ליעקב.",
+        "independent_target_claim_he": "בשני לוחות הברית השל\"ה מבואר שיעקב הוא וא\"ו משם הוי\"ה כידוע למקובלים, ויוסף הוא וא\"ו זעירא ומרכבה לשם הוי\"ה במספר קטן העולה י\"ז.",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5683-01-09-088",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5683-01-09-088",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 15:9",
+        "candidate_sefaria_ref": "Sha'ar HaPesukim, Parashat Vayeshev 43",
+        "input_payload_sha256": "b1d3f6ef3d9350edab8c025be62a0f97c68c684253c32f8ac913655d729180ff"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.417
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא מליקוטי התורה מהאריז\"ל ששלשת שרי פרעה הם כנגד קנה, ושט וורידין: שר המשקים כנגד הקנה השואב משקין, שר האופים כנגד הוושט הבולע מאכל, ושר הטבחים כנגד הוורידין.",
+        "independent_target_claim_he": "בשער הפסוקים מבואר שפרעה הוא העורף ותחתיו שלשה פרטים: שר המשקים כנגד הקנה שבו מוח החכמה, שר האופים כנגד הוושט שבו מוח הבינה, ושר הטבחים כנגד הוורידין והמזרקים של הדם שבהם מוח הדעת.",
+        "notes": "המיפוי הזהה של שלשת השרים לקנה, ושט וורידין מובא כאן בחיבור המקביל של כתבי האר\"י (שער הפסוקים במקום ליקוטי התורה), ושם משויכים הפרטים למוחין (חכמה, בינה, דעת) בלי ההסבר הפיזיולוגי על שאיבת הריאה ובליעת המאכל."
+      },
+      "verdict": "accepted_with_girsa_note"
+    },
+    {
+      "audit_id": "aud-canary-vag-02",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-vag-02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 61:8",
+        "candidate_sefaria_ref": "Pri Etz Chaim, Gate of the Recitation of the Shema 13:7",
+        "input_payload_sha256": "0659b79afaa103bb5363ed2adc9ee5c88d44abc915b6248a65d9e5b2e376cf7e"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.038
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא כידוע בכתבי האריז\"ל שהחדשים שלאחר חנוכה (ירחין דעשו) הם בחינת העיניים.",
+        "independent_target_claim_he": "בפרי עץ חיים (שער קריאת שמע יג:ז) מבואר שהמעלה מ\"ן מעלה רחל ולא לאה, ונדון היחס בין ד' דאחד ל\"ברוך שם כבוד מלכותו לעולם ועד\" כבחינת מלכות.",
+        "notes": "Negative Canary Decoy correctly rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-canary-vag-03",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-vag-03",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 10:26",
+        "candidate_sefaria_ref": "Pri Etz Chaim, Gate of the Sabbath 18:2",
+        "input_payload_sha256": "1961b50f823720a76ec12f32414a63b239ae141d1958d7fda064b5b9efa8dd96"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.036
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא בשם ספרים קדושים שהאחים חשדו ביוסף שהוא מתגאה ומתנשא למלוך עליהם, ולכן חלם חלום שכזה.",
+        "independent_target_claim_he": "בפרי עץ חיים (שער השבת יח:ב) מתבארים סודות שלוש סעודות השבת, משמעות אותיות \"שבת\", \"שדה תפוחים\" ובחינת ד' וה' דיהודה.",
+        "notes": "Negative Canary Decoy correctly rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-canary-vag-08",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-vag-08",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:19",
+        "candidate_sefaria_ref": "Pri Etz Chaim, Gate of the Recitation of the Shema Before Retiring 10:5",
+        "input_payload_sha256": "a1328137cda56b91b6209508e7e48b93b2eaaead7ba4122f23736b3c04e1f30c"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.039
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא בשם האריז\"ל בלקוטי התורה ששלושת השרים שתחת יד פרעה — שר המשקים, שר האופים ושר הטבחים — הם כנגד קנה, ושט ורידין שבאדם.",
+        "independent_target_claim_he": "בפרי עץ חיים (שער קריאת שמע שעל המיטה י:ה) מבואר שמתן צדקה בסתר ובאדם הגון מועיל לעליית נשמת האדם בלילה בשעת השינה.",
+        "notes": "Negative Canary Decoy correctly rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-canary-vag-05",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-vag-05",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:8",
+        "candidate_sefaria_ref": "Pri Etz Chaim, Gate of Prayer 4:8",
+        "input_payload_sha256": "87839dac6ce543c71b0c25e8fa5d74dbab4bb765cdc44003bb918fe5ef88e346"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.036
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא בשם המפרשים שהשבטים אכלו מן השחיטה קודם שיצאה נפשה בסברם שהשחיטה התירה להם, ויוסף חשדם באבר מן החי.",
+        "independent_target_claim_he": "בפרי עץ חיים (שער התפלה ד:ח) מבואר כיצד על ידי ארבעת חלקי המעשה, שלושת חלקי הדיבור והעמידה נעשים מוחין פנימיים ומקיפים לעולמות בי\"ע ואצילות.",
+        "notes": "Negative Canary Decoy correctly rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-canary-vag-07",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-vag-07",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 63:4",
+        "candidate_sefaria_ref": "Mishneh Torah, Scroll of Esther and Hanukkah 3:5",
+        "input_payload_sha256": "359c46c690f3909b09368fb2dbdf0b88bcda31ba35b6bb13e3987b2f5908ea53"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.038
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא מהזוהר הקדוש ומהמקובלים שחנוכה שייך לספירת הוד.",
+        "independent_target_claim_he": "במשנה תורה בהלכות חנוכה נפסק שגומרים את ההלל בכל שמונת ימי החנוכה בברכה מפני שכל ודאי של דבריהם מברכים עליו.",
+        "notes": "Negative Canary Decoy correctly rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-canary-vag-01",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-vag-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 62:5",
+        "candidate_sefaria_ref": "Mishneh Torah, Scroll of Esther and Hanukkah 4:6",
+        "input_payload_sha256": "a232e225b428a0ade430fceb9286535de48ffe117b0d35ca51f4e4ba39479b57"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.051
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא מדברי האריז\"ל שכל יום מימי החנוכה הוא מידה אחת מי\"ג מידות וביום השמיני היא מידת נוצר חסד שבה נכללות חמש המידות הנותרות.",
+        "independent_target_claim_he": "במשנה תורה בהלכות חנוכה נפסק שכל השמנים והפתילות כשרים לנר חנוכה אף בלילי שבת, כי אסור להשתמש לאורה.",
+        "notes": "Negative Canary Decoy correctly rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-canary-vag-06",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-vag-06",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 11:19",
+        "candidate_sefaria_ref": "Pri Etz Chaim, Gate of the Recitation of the Shema 10:5",
+        "input_payload_sha256": "e4f299dfa05e73370acc708c51507d2ec4bd4f1a0b323e21318d37037743e989"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.019
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא בשם ספרים שכשהרמב\"ם כתב שהאומר שיש לקב\"ה גוף ותמונה נקרא מין, נתגרשו כמה כתות מגן עדן שהלכו במחשבה זו, עד שכתב הראב\"ד השגתו.",
+        "independent_target_claim_he": "פרי עץ חיים בשער קריאת שמע עוסק בצירופי אותיות שם הוי\"ה והיותם מקיפים דאבא, ואינו נוגע כלל לרמב\"ם, לראב\"ד או לגן עדן.",
+        "notes": "Negative Canary Decoy correctly rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-canary-vag-04",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-vag-04",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 73:4",
+        "candidate_sefaria_ref": "Pri Etz Chaim, Gate of the Sabbath 21:16",
+        "input_payload_sha256": "a9bb5ab2ef7724eb9fba14b8887dbb2b77e6c4c07621ffa226c458b672ae2080"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.098
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "השם משמואל מביא בשם ספרים הקדושים שלחכמה אלוקית זוכים לפי מידת ביטול האדם להשי\"ת ונעשה כאין ואפס, נוטריקון חכמה כח מה.",
+        "independent_target_claim_he": "פרי עץ חיים בשער השבת עוסק במעלת סעודה שלישית של שבת ומדוע אין אומרים בה קידוש ויין, ואינו עוסק כלל במנורה, חכמה כח מה או ביטול.",
+        "notes": "Negative Canary Decoy correctly rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
     }
   ]
 }
