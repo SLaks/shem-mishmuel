@@ -1230,44 +1230,80 @@ function renderAnnotatedMakorHtml(seg, segCitations) {
   rawToPointedStart[raw.length] = pointed.length;
 
   const citEndMap = new Map();
+  const normCits = [];
   for (const c of segCitations) {
-    const endPos = Math.min(raw.length, Math.max(0, c.source_anchor.char_end));
-    if (!citEndMap.has(endPos)) citEndMap.set(endPos, []);
-    citEndMap.get(endPos).push(c);
+    const cs = Math.max(0, Math.min(raw.length, c.source_anchor.char_start));
+    const ce = Math.max(cs, Math.min(raw.length, c.source_anchor.char_end));
+    normCits.push({ cs, ce, cit: c });
+    if (!citEndMap.has(ce)) citEndMap.set(ce, []);
+    citEndMap.get(ce).push(c);
   }
 
-  const rtSpans = [...(seg.rashei_tevos || [])].sort((a, b) => a.char_start - b.char_start);
-  let html = "";
-  let rCursor = 0;
-
-  const emitPlainRange = (fromR, toR) => {
-    for (let i = fromR; i < toR; i++) {
-      if (citEndMap.has(i)) {
-        for (const c of citEndMap.get(i)) {
-          const refTip = formatRefUi(c.sefaria_ref, c.display_ref_he);
-          html += `<button type="button" class="cit-sup" dir="ltr" data-cit-id="${esc(c.citation_id)}" title="${esc(refTip)}">${c._num}</button>`;
-        }
-      }
-      const pS = rawToPointedStart[i];
-      const pE = rawToPointedStart[i + 1];
-      html += esc(pointed.slice(pS, pE));
+  const rawRtSpans = [...(seg.rashei_tevos || [])]
+    .filter((rt) => rt.char_start >= 0 && rt.char_end > rt.char_start && rt.char_end <= raw.length)
+    .sort((a, b) => a.char_start - b.char_start);
+  const rtSpans = [];
+  let lastRtEnd = 0;
+  for (const rt of rawRtSpans) {
+    if (rt.char_start >= lastRtEnd) {
+      rtSpans.push(rt);
+      lastRtEnd = rt.char_end;
     }
-  };
-
-  for (const rt of rtSpans) {
-    if (rt.char_start < rCursor || rt.char_end > raw.length) continue;
-    emitPlainRange(rCursor, rt.char_start);
-    const pS = rawToPointedStart[rt.char_start];
-    const pE = rawToPointedStart[rt.char_end];
-    html += `<span class="rt-abbr" data-expanded="${esc(rt.expanded_he)}">${esc(pointed.slice(pS, pE))}</span>`;
-    rCursor = rt.char_end;
   }
-  emitPlainRange(rCursor, raw.length);
-  if (citEndMap.has(raw.length)) {
-    for (const c of citEndMap.get(raw.length)) {
+
+  const boundSet = new Set([0, raw.length]);
+  for (const nc of normCits) {
+    boundSet.add(nc.cs);
+    boundSet.add(nc.ce);
+  }
+  for (const rt of rtSpans) {
+    boundSet.add(rt.char_start);
+    boundSet.add(rt.char_end);
+  }
+  const bounds = [...boundSet].sort((a, b) => a - b);
+
+  let html = "";
+  const emitSupAt = (pos) => {
+    if (!citEndMap.has(pos)) return;
+    for (const c of citEndMap.get(pos)) {
       const refTip = formatRefUi(c.sefaria_ref, c.display_ref_he);
       html += `<button type="button" class="cit-sup" dir="ltr" data-cit-id="${esc(c.citation_id)}" title="${esc(refTip)}">${c._num}</button>`;
     }
+  };
+
+  emitSupAt(0);
+  for (let k = 0; k < bounds.length - 1; k++) {
+    const bStart = bounds[k];
+    const bEnd = bounds[k + 1];
+    if (bEnd <= bStart) continue;
+
+    const pS = rawToPointedStart[bStart];
+    const pE = rawToPointedStart[bEnd];
+    let innerHtml = esc(pointed.slice(pS, pE));
+
+    const rt = rtSpans.find((r) => r.char_start <= bStart && bEnd <= r.char_end);
+    if (rt) {
+      innerHtml = `<span class="rt-abbr" data-expanded="${esc(rt.expanded_he)}">${innerHtml}</span>`;
+    }
+
+    const activeCits = normCits.filter((nc) => nc.cs <= bStart && bEnd <= nc.ce);
+    if (activeCits.length > 0) {
+      const primaryCit = activeCits
+        .slice()
+        .sort((a, b) => (a.ce - a.cs) - (b.ce - b.cs) || a.cit._num - b.cit._num)[0].cit;
+      const allIds = activeCits.map((nc) => nc.cit.citation_id).join(" ");
+      const tipText = activeCits
+        .map((nc) => `${nc.cit._num}. ${formatRefUi(nc.cit.sefaria_ref, nc.cit.display_ref_he)}`)
+        .join(" · ");
+      const unconfClass =
+        primaryCit.verification?.status === "unconfirmed_marked_circle"
+          ? " cit-phrase-unconfirmed"
+          : "";
+      innerHtml = `<span class="cit-phrase${unconfClass}" data-cit-id="${esc(primaryCit.citation_id)}" data-cit-ids="${esc(allIds)}" title="${esc(tipText)}">${innerHtml}</span>`;
+    }
+
+    html += innerHtml;
+    emitSupAt(bEnd);
   }
   return html;
 }
@@ -1665,11 +1701,27 @@ function renderSeferSheet() {
     });
   });
 
+  const setCitationHover = (cid, active) => {
+    sheet.querySelectorAll(".cit-phrase").forEach((ph) => {
+      const ids = (ph.dataset.citIds || "").split(" ");
+      if (ids.includes(cid)) ph.classList.toggle("cit-hover", active);
+    });
+    sheet.querySelectorAll(".cit-sup").forEach((sup) => {
+      if (sup.dataset.citId === cid) sup.classList.toggle("cit-hover", active);
+    });
+  };
+
   sheet.querySelectorAll("[data-cit-id]").forEach((el) => {
     el.addEventListener("click", (e) => {
       e.stopPropagation();
       const cit = citsById[el.dataset.citId];
       if (cit) openCitationDrawer(cit);
+    });
+    el.addEventListener("mouseenter", () => {
+      setCitationHover(el.dataset.citId, true);
+    });
+    el.addEventListener("mouseleave", () => {
+      setCitationHover(el.dataset.citId, false);
     });
   });
 

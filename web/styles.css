@@ -992,6 +992,41 @@ input[dir="ltr"] {
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
 }
 
+/* Underlined Cited Phrase */
+.cit-phrase {
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-color: color-mix(in srgb, var(--brand-navy) 46%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.32em;
+  text-decoration-skip-ink: none;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background-color 0.14s ease, text-decoration-color 0.14s ease;
+}
+
+.cit-phrase.cit-phrase-unconfirmed {
+  text-decoration-style: dashed;
+  text-decoration-color: color-mix(in srgb, var(--brand-gold) 68%, transparent);
+}
+
+.cit-phrase:hover,
+.cit-phrase.cit-hover {
+  background-color: color-mix(in srgb, var(--brand-navy) 10%, transparent);
+  text-decoration-color: var(--brand-navy);
+  text-decoration-thickness: 2px;
+}
+
+.cit-phrase.cit-phrase-unconfirmed:hover,
+.cit-phrase.cit-phrase-unconfirmed.cit-hover {
+  background-color: color-mix(in srgb, var(--brand-gold) 14%, transparent);
+  text-decoration-color: var(--brand-gold);
+}
+
+.cit-phrase .rt-abbr {
+  text-underline-offset: 0.16em;
+}
+
 /* Inline Citation Superscript */
 .cit-sup {
   font-family: var(--font-ui);
@@ -1008,9 +1043,15 @@ input[dir="ltr"] {
   line-height: 1;
 }
 
-.cit-sup:hover {
+.cit-sup:hover,
+.cit-sup.cit-hover {
   background: var(--brand-navy);
   color: #fff;
+}
+
+[data-theme="dark"] .cit-sup:hover,
+[data-theme="dark"] .cit-sup.cit-hover {
+  color: #111;
 }
 
 /* Biur Section Directly Under Rule (10.5pt David equivalent, full width!) */
