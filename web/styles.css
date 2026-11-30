@@ -1492,6 +1492,52 @@ mark.diyuk-mark {
   border-radius: 3px;
 }
 
+/* Diplomatic-Reversible Paragraph Splits & Lockstep Sub-Segments */
+.sub-segments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.sub-segment-block {
+  padding-top: 0.35rem;
+}
+
+.sub-segment-block + .sub-segment-block {
+  border-top: 1px dashed var(--border-subtle);
+  padding-top: 0.9rem;
+}
+
+.sub-seg-head {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.28rem;
+  padding-inline: 1.35rem;
+}
+
+.sub-seg-pill {
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--brand-gold);
+  background: var(--bg-accent-wash);
+  border: 1px solid color-mix(in srgb, var(--brand-gold) 30%, transparent);
+  border-radius: 4px;
+  padding: 0.04rem 0.42rem;
+}
+
+.makor-passage.sub-makor-para + .makor-passage.sub-makor-para {
+  margin-top: 0.72rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed color-mix(in srgb, var(--border-subtle) 75%, transparent);
+}
+
+@media (max-width: 980px) {
+  .sub-seg-head {
+    padding-inline: 0.25rem;
+  }
+}
+
 /* Responsive & Print */
 @media (max-width: 980px) {
   #view-reader.active {

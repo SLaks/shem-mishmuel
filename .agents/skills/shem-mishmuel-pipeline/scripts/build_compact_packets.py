@@ -33,6 +33,8 @@ if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 import rashei_tevos_resolver as rtr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
+import citation_zone_matcher as czm  # noqa: E402
+import fetch_tanach_and_refs as ftr  # noqa: E402
 
 CLASSICAL_CAT_PRIORITY: dict[str, int] = {
     "tanach": 0,
@@ -337,7 +339,10 @@ def ensure_sqlite_updated() -> sqlite3.Connection:
     if new_edges:
         conn.executemany("INSERT OR IGNORE INTO cocitations VALUES (?,?,?)", new_edges)
     conn.commit()
-    return conn
+    conn.close()
+    ftr.index_cached_tanach()
+    ftr.index_cached_cited_refs()
+    return sqlite3.connect(str(DB_PATH))
 
 
 def match_catalog(tref: str) -> tuple[str, str, str, str] | None:
@@ -525,18 +530,13 @@ def main() -> int:
                     continue
 
                 seg_raw = built_segs[s_idx - 1]["source_raw"]
-                # Locate best 4-8 word window in seg_raw matching he_exc
-                r_words = seg_raw.split()
-                best_span = (0, min(len(seg_raw), 45), " ".join(r_words[:6]))
-                best_ov = 0.0
-                for wi in range(len(r_words)):
-                    cand_phrase = " ".join(r_words[wi : wi + 6])
-                    ov = asymmetric_quote_overlap(cand_phrase, he_exc)
-                    if ov > best_ov:
-                        idx_pos = seg_raw.find(cand_phrase)
-                        if idx_pos >= 0:
-                            best_ov = ov
-                            best_span = (idx_pos, idx_pos + len(cand_phrase), cand_phrase)
+                toks_seg = czm.tokenize_raw(seg_raw)
+                zones_seg = czm.partition_citation_zones(seg_raw, toks_seg)
+                z_res = czm.find_zone_constrained_anchor(seg_raw, he_exc, sref, zones_seg, toks_seg)
+                if z_res is None:
+                    continue
+                best_span = (z_res[0], z_res[1], z_res[2])
+                best_ov = z_res[3]
 
                 cat_map = {
                     "Tanakh": "tanach", "Talmud": "bavli", "Midrash": "midrash_aggadah",
@@ -559,68 +559,33 @@ def main() -> int:
                     }
                 )
 
-            # Tier 2: Local SQLite `segments_fts` fallback on explicit citation cues (`כתיב`, `במדרש`, `בש"ס`, `ברש"י`)
-            cue_pat = re.compile(r"\b(?:כתיב|דכתיב|שנאמר|במדרש|במ\"ר|בש\"ס|בגמרא|ברש\"י)\s+([^.,:;]{12,75})")
-            segs_with_cit = {c["seg_index"] for c in cand_cits}
+            # Tier 2: Cue-partitioned Local SQLite `segments_fts` fallback across ALL segments (finds inlaid verses & Chazal quotes too!)
             for bseg in built_segs:
                 s_idx = bseg["seg_index"]
-                if s_idx in segs_with_cit:
-                    continue
                 s_raw = bseg["source_raw"]
-                for m_q in cue_pat.finditer(s_raw):
-                    phrase_raw = m_q.group(1).strip()
-                    q_words = [
-                        w
-                        for w in norm_cons(expand_search_query_acronyms(phrase_raw)).split()
-                        if len(w) >= 2 and w not in {"וגו", "וכו"}
-                    ]
-                    if len(q_words) < 3:
+                toks_seg = czm.tokenize_raw(s_raw)
+                zones_seg = czm.partition_citation_zones(s_raw, toks_seg)
+                for fh in czm.scan_fts_candidates_in_segment(conn, s_raw, zones_seg, toks_seg):
+                    r_sref = fh["sefaria_ref"]
+                    if (s_idx, r_sref) in seen_cit_refs or fh["overlap"] < 0.72:
                         continue
-                    fts_q = " ".join(f'"{w}"' for w in q_words[:4])
-                    try:
-                        rows = conn.execute(
-                            """
-                            SELECT s.sefaria_ref, s.he_ref, s.category, s.he_text
-                            FROM segments_fts f
-                            JOIN segments s ON s.sefaria_ref = f.sefaria_ref
-                            WHERE f.he_consonants MATCH ?
-                              AND s.category IN ('tanach','bavli','midrash_aggadah','zohar_kabbalah','rishonim')
-                            LIMIT 25
-                            """,
-                            (fts_q,),
-                        ).fetchall()
-                    except Exception:
-                        rows = []
-                    best_hit = None
-                    best_key = (0.0, -99)
-                    for r_sref, r_he_ref, r_cat, r_he in rows:
-                        if hrr.is_non_classical_ref(r_sref):
-                            continue
-                        ov2 = asymmetric_quote_overlap(phrase_raw, r_he)
-                        canon_cat = hrr.citation_category_for_ref(r_sref, r_cat)
-                        score_key = (ov2, -CLASSICAL_CAT_PRIORITY.get(canon_cat, 50))
-                        if score_key > best_key:
-                            best_key = score_key
-                            best_hit = (r_sref, r_he_ref, canon_cat, r_he, ov2)
-                    if best_hit and best_hit[4] >= 0.65 and (s_idx, best_hit[0]) not in seen_cit_refs:
-                        r_sref, r_he_ref, canon_cat, r_he, best_ov2 = best_hit
-                        seen_cit_refs.add((s_idx, r_sref))
-                        segs_with_cit.add(s_idx)
-                        cited_anchors_for_iaf.append(r_sref)
-                        cand_cits.append(
-                            {
-                                "seg_index": s_idx,
-                                "source_anchor": {"char_start": m_q.start(1), "char_end": m_q.end(1), "exact_text": phrase_raw},
-                                "category": canon_cat,
-                                "display_ref_he": format_he_ref(r_sref, r_he_ref),
-                                "sefaria_ref": r_sref,
-                                "sefaria_url": f"https://www.sefaria.org/{r_sref.replace(' ', '_').replace(':', '.')}",
-                                "canonical_excerpt_he": r_he[:360],
-                                "ngram_overlap": best_ov2,
-                                "unconfirmed_external": False,
-                            }
-                        )
-                        break
+                    seen_cit_refs.add((s_idx, r_sref))
+                    cited_anchors_for_iaf.append(r_sref)
+                    row_he_ref = conn.execute("SELECT he_ref FROM segments WHERE sefaria_ref=?", (r_sref,)).fetchone()
+                    r_he_ref = row_he_ref[0] if row_he_ref else ""
+                    cand_cits.append(
+                        {
+                            "seg_index": s_idx,
+                            "source_anchor": {"char_start": fh["cs"], "char_end": fh["ce"], "exact_text": fh["exact_text"]},
+                            "category": fh["category"],
+                            "display_ref_he": format_he_ref(r_sref, r_he_ref),
+                            "sefaria_ref": r_sref,
+                            "sefaria_url": f"https://www.sefaria.org/{r_sref.replace(' ', '_').replace(':', '.')}",
+                            "canonical_excerpt_he": fh["he_excerpt"][:360],
+                            "ngram_overlap": fh["overlap"],
+                            "unconfirmed_external": False,
+                        }
+                    )
 
             # Tier 3: Detect explicit named external works (Avnei Nezer, Panim Yafot, etc.) -> ○ circle marker
             segs_with_cit = {c["seg_index"] for c in cand_cits}

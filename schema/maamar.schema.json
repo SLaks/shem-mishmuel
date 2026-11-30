@@ -242,6 +242,40 @@
         "kinyan_prompt_he": {
           "type": "string",
           "description": "Active contemplation prompt for Kinyan / Beit Midrash Mode."
+        },
+        "editorial": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Non-destructive diplomatic-reversible modern punctuation edits and lockstep sub-segment paragraph splits.",
+          "properties": {
+            "punct_edits": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["raw_pos", "replace_len", "text"],
+                "properties": {
+                  "raw_pos": { "type": "integer", "minimum": 0 },
+                  "replace_len": { "type": "integer", "minimum": 0 },
+                  "text": { "type": "string" }
+                }
+              }
+            },
+            "sub_segments": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["sub_index", "raw_start", "raw_end", "biur_he"],
+                "properties": {
+                  "sub_index": { "type": "integer", "minimum": 1 },
+                  "raw_start": { "type": "integer", "minimum": 0 },
+                  "raw_end": { "type": "integer", "minimum": 1 },
+                  "biur_he": { "type": "string", "minLength": 1 }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -271,7 +305,7 @@
           "properties": {
             "char_start": { "type": "integer", "minimum": 0 },
             "char_end": { "type": "integer", "minimum": 1 },
-            "exact_text": { "type": "string" }
+            "exact_text": { "type": "string", "minLength": 1 }
           }
         },
         "category": {
@@ -304,7 +338,7 @@
             "supporting_illustration"
           ]
         },
-        "display_ref_he": { "type": "string" },
+        "display_ref_he": { "type": "string", "minLength": 1 },
         "sefaria_ref": { "type": "string" },
         "sefaria_url": { "type": "string", "pattern": "^https://www\\.sefaria\\.org/" },
         "canonical_excerpt_he": { "type": "string" },

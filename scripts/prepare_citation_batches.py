@@ -1,0 +1,315 @@
+#!/usr/bin/env python3
+"""
+Builds unified single-read extraction & editorial batches (`<= 39,500` bytes and `< 400` lines each)
+for `shem-author`, plus `segment_tokens_index.json` for deterministic word-to-char offset conversion.
+
+Features:
+  1. Preserves all `cit-vag-*` citations (`attribution_note_he`), recording their word spans in `"vag"`.
+  2. Audits existing non-vag citations using cue-partitioned zone compatibility and checks for
+     trailing dangling truncation (tagging `ok_hint`, `suspect_crosswired`, or `suspect_truncated`).
+  3. Runs SQLite FTS5 zone-constrained 4-word shingle matching against the full ~69k-row DB
+     (including all 23,279 Tanach verses) to surface unlinked verses & Chazal quotes in `"hints"`.
+  4. Emits numbered `b_sents` on long segments (`>= 135` words) for lockstep paragraph splitting,
+     and source-focused `bh` clauses on shorter segments (`< 135` words).
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sqlite3
+import sys
+import time
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = ROOT / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import citation_zone_matcher as czm  # noqa: E402
+import hebrew_ref_resolver as hrr  # noqa: E402
+
+SHARDS_DIR = ROOT / "data" / "maamarim"
+TOC_PATH = ROOT / "data" / "toc.json"
+DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
+RUN_DIR = ROOT / "local_db" / "runs" / "citation_completeness_96"
+BATCHES_DIR = RUN_DIR / "extract_batches"
+TOKENS_INDEX_PATH = RUN_DIR / "segment_tokens_index.json"
+
+MAX_BATCH_BYTES = 39_500
+MAX_BATCH_LINES = 350
+LONG_SEG_MIN_WORDS = 135
+
+DANGLING_END_WORDS = {
+    "אמר", "ואמר", "אמרו", "ואמרו", "של", "על", "אל", "את", "כי", "אלא", "מה", "כדי",
+    "ולא", "הלא", "שלא", "בלא", "הנה", "בו", "בה", "לו", "לה", "לפי",
+}
+
+BIUR_CUE_RE = re.compile(
+    r'\([^)]{2,45}\)|פסוק|כתוב|נאמר|מדרש|גמרא|ש"ס|ירושלמי|משנה|תוספתא|רש"י|רמב"ם|רמב"ן|'
+    r'תוספות|זוהר|מהר"ל|הלכות|פרק|מסכת|דף|שולחן ערוך|טור|סמ"ג|אבני נזר|שפת אמת|אריז"ל|חז"ל|רבי '
+)
+
+
+def split_biur_sentences(biur_he: str) -> list[str]:
+    text = (biur_he or "").strip()
+    if not text:
+        return []
+    sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", text) if s.strip()]
+    if len(sents) < 2:
+        sents = [s.strip() for s in re.split(r"(?<=[.!?;:])\s+", text) if s.strip()]
+    if len(sents) < 2 and ", " in text:
+        # Fallback for single-sentence long biur: split near midpoint after comma
+        commas = [m.start() for m in re.finditer(r",\s+", text)]
+        if commas:
+            mid = len(text) // 2
+            best_c = min(commas, key=lambda c: abs(c - mid))
+            sents = [text[: best_c + 1].strip(), text[best_c + 1 :].strip()]
+    return [s for s in sents if s]
+
+
+def char_span_to_word_range(tokens: list[dict[str, Any]], cs: int, ce: int) -> tuple[int, int]:
+    w_hits = [t["w"] for t in tokens if t["ce"] > cs and t["cs"] < ce]
+    if not w_hits:
+        return (0, 0)
+    return (w_hits[0], w_hits[-1])
+
+
+def is_truncated_trailing(exact_text: str) -> bool:
+    words = czm.strip_nikud(exact_text).strip().split()
+    if not words:
+        return False
+    last_clean = words[-1].strip(".,;:?!()[]\"'")
+    if last_clean in DANGLING_END_WORDS:
+        return True
+    if len(words) >= 2 and f"{words[-2].strip('.,;:')} {last_clean}" in ("לא כדי", "מה שמתוקן"):
+        return True
+    return False
+
+
+def main() -> int:
+    t0 = time.time()
+    RUN_DIR.mkdir(parents=True, exist_ok=True)
+    BATCHES_DIR.mkdir(parents=True, exist_ok=True)
+    for old in BATCHES_DIR.glob("cbatch_*.json"):
+        old.unlink()
+
+    conn = sqlite3.connect(str(DB_PATH))
+    db_texts = dict(conn.execute("SELECT sefaria_ref, he_text FROM segments").fetchall())
+
+    # Iterate shards in canonical ToC order so batches follow book structure
+    toc = json.loads(TOC_PATH.read_text(encoding="utf-8"))
+    ordered_mids: list[tuple[str, Path]] = []
+    for vol in toc.get("volumes", []):
+        for sec in vol.get("sections", []):
+            for yr in sec.get("years", []):
+                for entry in yr.get("maamarim", []):
+                    ordered_mids.append((entry["maamar_id"], ROOT / entry["shard_path"]))
+
+    tokens_index: dict[str, dict[str, Any]] = {}
+    batch_items: list[dict[str, Any]] = []
+
+    stats = {
+        "maamarim": 0,
+        "body_segs": 0,
+        "skipped_headers": 0,
+        "long_segs": 0,
+        "kept_vag": 0,
+        "existing_ok": 0,
+        "existing_suspect": 0,
+        "fts_hints": 0,
+    }
+
+    for idx_m, (mid, spath) in enumerate(ordered_mids, 1):
+        doc = json.loads(spath.read_text(encoding="utf-8"))
+        assert doc["maamar_id"] == mid
+        stats["maamarim"] += 1
+
+        cits_by_seg: dict[int, list[dict[str, Any]]] = {}
+        for cit in doc.get("citations", []):
+            cits_by_seg.setdefault(cit["seg_index"], []).append(cit)
+
+        seg_payloads: list[dict[str, Any]] = []
+        tokens_index[mid] = {"shard_path": str(spath.relative_to(ROOT)).replace("\\", "/"), "segments": {}}
+
+        for seg in doc["segments"]:
+            s_idx = seg["seg_index"]
+            raw = seg["source_raw"]
+            seg_cits = cits_by_seg.get(s_idx, [])
+
+            if seg["discourse_role"] == "year_header" and len(raw) < 40:
+                assert len(seg_cits) == 0, f"Unexpected citation on short year_header {mid}:{s_idx}"
+                stats["skipped_headers"] += 1
+                continue
+
+            stats["body_segs"] += 1
+            tokens = czm.tokenize_raw(raw)
+            zones = czm.partition_citation_zones(raw, tokens)
+            w_cnt = len(tokens)
+            is_long = w_cnt >= LONG_SEG_MIN_WORDS
+            if is_long:
+                stats["long_segs"] += 1
+
+            b_sents_list = split_biur_sentences(seg.get("biur_he", "")) if is_long else []
+            bh_str = " ".join(
+                s.strip()
+                for s in re.split(r"(?<=[.!?])\s+", seg.get("biur_he", ""))
+                if BIUR_CUE_RE.search(s)
+            )
+
+            tokens_index[mid]["segments"][str(s_idx)] = {
+                "tokens": tokens,
+                "b_sents": b_sents_list,
+                "rashei_tevos": [[rt["char_start"], rt["char_end"]] for rt in seg.get("rashei_tevos", [])],
+                "zones": zones,
+            }
+
+            vag_list: list[list[Any]] = []
+            hints_list: list[list[Any]] = []
+            seen_hint_keys: set[tuple[int, int, str]] = set()
+
+            for c in seg_cits:
+                anc = c["source_anchor"]
+                w0, w1 = char_span_to_word_range(tokens, anc["char_start"], anc["char_end"])
+                if c["citation_id"].startswith("cit-vag-"):
+                    vag_list.append([w0, w1, c["sefaria_ref"]])
+                    stats["kept_vag"] += 1
+                    continue
+
+                sref = c["sefaria_ref"]
+                tgt_txt = db_texts.get(sref, c.get("canonical_excerpt_he", ""))
+                ov = czm.asymmetric_word_overlap(anc["exact_text"], tgt_txt) if not sref.startswith("External:") else 1.0
+                # Find overlapping zones
+                z_hits = [z for z in zones if z["end_w"] >= w0 and z["start_w"] <= w1]
+                z_ok = any(czm.compatible_zone_for_ref(z, sref, ov) for z in z_hits) if not sref.startswith("External:") else True
+                trunc = is_truncated_trailing(anc["exact_text"])
+
+                if not z_ok or (not sref.startswith("External:") and ov < 0.35 and c.get("citation_mode") == "direct_quote"):
+                    tag = "suspect_crosswired"
+                    stats["existing_suspect"] += 1
+                elif trunc:
+                    tag = "suspect_truncated"
+                    stats["existing_suspect"] += 1
+                else:
+                    tag = "ok_hint"
+                    stats["existing_ok"] += 1
+
+                hk = (w0, w1, sref)
+                if hk not in seen_hint_keys:
+                    seen_hint_keys.add(hk)
+                    hints_list.append([w0, w1, sref, ov, tag])
+
+            # Add deterministic FTS5 zone-constrained hints (skipping External & already-covered exact refs)
+            existing_srefs = {c["sefaria_ref"] for c in seg_cits}
+            fts_hits = czm.scan_fts_candidates_in_segment(conn, raw, zones, tokens)
+            for fh in fts_hits:
+                if fh["sefaria_ref"] in existing_srefs:
+                    continue
+                fw0, fw1 = fh["w"]
+                hk = (fw0, fw1, fh["sefaria_ref"])
+                if hk in seen_hint_keys:
+                    continue
+                seen_hint_keys.add(hk)
+                hints_list.append([fw0, fw1, fh["sefaria_ref"], fh["overlap"], "fts_tanach_chazal"])
+                stats["fts_hints"] += 1
+
+            hints_list.sort(key=lambda x: (x[0], x[1], x[2]))
+
+            seg_obj: dict[str, Any] = {
+                "s": s_idx,
+                "wc": w_cnt,
+                "w": " ".join(f"{t['w']}:{t['raw']}" for t in tokens),
+                "vag": vag_list,
+                "hints": hints_list,
+            }
+            if is_long:
+                seg_obj["is_long"] = True
+                seg_obj["b_sents"] = [f"{bi}:{bs}" for bi, bs in enumerate(b_sents_list)]
+            else:
+                seg_obj["is_long"] = False
+                seg_obj["bh"] = bh_str
+            seg_payloads.append(seg_obj)
+
+        batch_items.append(
+            {
+                "id": mid,
+                "oa": doc["mavo"]["opening_anchor"]["sefaria_ref"],
+                "segs": seg_payloads,
+            }
+        )
+        if idx_m % 24 == 0 or idx_m == len(ordered_mids):
+            print(f"  Scanned {idx_m}/{len(ordered_mids)} maamarim ({time.time() - t0:.1f}s)...")
+
+    conn.close()
+
+    # Save segment_tokens_index.json
+    TOKENS_INDEX_PATH.write_text(json.dumps(tokens_index, ensure_ascii=False), encoding="utf-8")
+
+    # Pack into single-read batches: <= 39,500 UTF-8 bytes and < 350 lines (1 line per maamar or compact multi-line)
+    # Using separators=(",", ":") per maamar on its own line keeps each batch ~2-8 lines total AND <= 39,500 bytes!
+    def serialize_batch(items: list[dict[str, Any]]) -> str:
+        if not items:
+            return "[]"
+        inner = ",\n".join(json.dumps(it, ensure_ascii=False, separators=(",", ":")) for it in items)
+        return f"[\n{inner}\n]\n"
+
+    # Wait: if any single large maamar exceeds MAX_BATCH_BYTES (let's check!), split that maamar across its segments!
+    expanded_units: list[dict[str, Any]] = []
+    for item in batch_items:
+        one_bytes = len(serialize_batch([item]).encode("utf-8"))
+        if one_bytes <= MAX_BATCH_BYTES - 500:
+            expanded_units.append(item)
+        else:
+            # Split maamar into segment chunks under limit
+            cur_segs: list[dict[str, Any]] = []
+            for s in item["segs"]:
+                cand = {"id": item["id"], "oa": item["oa"], "segs": cur_segs + [s]}
+                if cur_segs and len(serialize_batch([cand]).encode("utf-8")) > MAX_BATCH_BYTES - 500:
+                    expanded_units.append({"id": item["id"], "oa": item["oa"], "segs": cur_segs})
+                    cur_segs = [s]
+                else:
+                    cur_segs.append(s)
+            if cur_segs:
+                expanded_units.append({"id": item["id"], "oa": item["oa"], "segs": cur_segs})
+
+    cur_batch: list[dict[str, Any]] = []
+    batch_num = 0
+    max_b_bytes = 0
+    max_b_lines = 0
+
+    for unit in expanded_units:
+        cand_str = serialize_batch(cur_batch + [unit])
+        cand_bytes = len(cand_str.encode("utf-8"))
+        cand_lines = cand_str.count("\n") + 1
+        if cur_batch and (cand_bytes > MAX_BATCH_BYTES or cand_lines > MAX_BATCH_LINES):
+            batch_num += 1
+            out_str = serialize_batch(cur_batch)
+            b_bytes = len(out_str.encode("utf-8"))
+            b_lines = out_str.count("\n") + 1
+            max_b_bytes = max(max_b_bytes, b_bytes)
+            max_b_lines = max(max_b_lines, b_lines)
+            (BATCHES_DIR / f"cbatch_{batch_num:02d}.json").write_text(out_str, encoding="utf-8")
+            cur_batch = [unit]
+        else:
+            cur_batch.append(unit)
+
+    if cur_batch:
+        batch_num += 1
+        out_str = serialize_batch(cur_batch)
+        b_bytes = len(out_str.encode("utf-8"))
+        b_lines = out_str.count("\n") + 1
+        max_b_bytes = max(max_b_bytes, b_bytes)
+        max_b_lines = max(max_b_lines, b_lines)
+        (BATCHES_DIR / f"cbatch_{batch_num:02d}.json").write_text(out_str, encoding="utf-8")
+
+    print(
+        f"Prepared {batch_num} batches in {time.time() - t0:.1f}s | "
+        f"max_bytes={max_b_bytes:,} | max_lines={max_b_lines} | stats={stats}"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -13,6 +13,15 @@ const savedLang = (() => {
   }
 })();
 
+const savedPunct = (() => {
+  try {
+    const v = localStorage.getItem("sm_show_punct");
+    return v === null ? true : v === "true";
+  } catch {
+    return true;
+  }
+})();
+
 const state = {
   manifest: null,
   toc: null,
@@ -30,6 +39,7 @@ const state = {
   tocQuery: "",
   studyMode: "elucidated", // "elucidated" | "pure" | "kinyan"
   showNikud: true,
+  showPunct: savedPunct,
   fontScale: 1.0,
   currentMaamarId: null,
   currentMaamar: null,
@@ -66,7 +76,10 @@ const UI_STRINGS = {
     trustSummary: (m, links) => `${m} מאמרים · ${links} קישורים מאומתים`,
     langSwitchTitle: "שפת תוויות הממשק: עברית / English (L)",
     nikudBtn: "ניקוד",
-    nikudBtnTitle: "הצג / הסתר ניקוד במקור",
+    nikudBtnTitle: "הצג / הסתר ניקוד במקור (N)",
+    punctBtn: "פיסוק",
+    punctBtnTitle: "הצג / הסתר פיסוק מודרני וחלוקת פסקאות (P)",
+    subSegBadge: (segG, subIdx) => `אות ${segG} · ${subIdx}`,
     fontSizeAria: "גודל גופן",
     fontDec: "א−",
     fontInc: "א+",
@@ -218,7 +231,10 @@ const UI_STRINGS = {
     trustSummary: (m, links) => `${m} Discourses · ${links} Verified Links`,
     langSwitchTitle: "UI Labels Language: Hebrew / English (L)",
     nikudBtn: "Nikud",
-    nikudBtnTitle: "Show / Hide Vowel Points (Nikud) in Source",
+    nikudBtnTitle: "Show / Hide Vowel Points (Nikud) in Source (N)",
+    punctBtn: "Punctuation",
+    punctBtnTitle: "Show / Hide Modern Punctuation & Paragraph Breaks (P)",
+    subSegBadge: (_segG, subIdx, segN) => `Seg. ${segN}.${subIdx}`,
     fontSizeAria: "Font size",
     fontDec: "A−",
     fontInc: "A+",
@@ -575,6 +591,121 @@ const EXTERNAL_REF_LABELS_EN = {
   'ליקוטי תורה להאריז"ל': "Likkutei Torah (Arizal)",
   "פני יהושע על שבת כ״א ע״ב": "Pnei Yehoshua on Shabbat 21b",
   'שלחן ערוך האר"י (הלכות תפילין)': "Shulchan Arukh HaAri (Laws of Tefillin)",
+  'אבני נזר': "Avnei Nezer",
+  'אבני נזר (הגדה של פסח)': "Avnei Nezer (Passover Haggadah)",
+  'אבני נזר על התורה': "Avnei Nezer on the Torah",
+  'אדמו"ר מקוצק': "Kotzker Rebbe (R' Menachem Mendel of Kotzk)",
+  'אוצר מדרשים, חנוכה': "Otzar Midrashim, Chanukah",
+  'אור תורה למגיד ממעזריטש': "Ohr Torah (Maggid of Mezeritch)",
+  'ב"ח, אורח חיים תר״ע': "Bach, Orach Chaim 670",
+  'בוצינא דנהורא': "Butzina DiNehora (R' Baruch of Medzhybizh)",
+  'בעל הטורים על בראשית ל״ז:כ״ג:א׳': "Baal HaTurim on Genesis 37:23:1",
+  'בעל שם טוב': "Baal Shem Tov",
+  'ברכת את צמח דוד (תפילת שמונה עשרה)': "Et Tzemach David Blessing (Amidah)",
+  'ברכת המזון (נוסח אשכנז)': "Grace After Meals (Birkat HaMazon, Ashkenaz)",
+  'ברכת מודים (תפילת שמונה עשרה)': "Modim Blessing (Amidah)",
+  'דברי חז"ל': "Words of the Sages (Chazal)",
+  'דרישה, יורה דעה רס״ה': "Derishah, Yoreh Deah 265",
+  'הגדה של פסח (אנוס על פי הדיבור)': "Passover Haggadah (Compelled by Divine Decree)",
+  'החוזה מלובלין': "The Seer of Lublin (R' Yaakov Yitzchak Horowitz)",
+  'המגיד ממעזריטש': "The Maggid of Mezeritch (R' Dov Ber)",
+  'השגות הרמב"ן על ספר המצוות, שורש א׳': "Ramban's Hasagot on Sefer HaMitzvot, Principle 1",
+  'זוהר הקדוש': "Zohar HaKadosh",
+  'זוהר הקדוש ח״א דף ב׳ ע״ב': "Zohar HaKadosh, Vol. 1, 2b",
+  'זוהר הקדוש ח״א דף נ״ט ע״ב': "Zohar HaKadosh, Vol. 1, 59b",
+  'זוהר הקדוש ח״א דף קכ״ב ע״א': "Zohar HaKadosh, Vol. 1, 122a",
+  'זוהר הקדוש ח״א דף קל״ז ע״ב': "Zohar HaKadosh, Vol. 1, 137b",
+  'זוהר הקדוש ח״א דף קע״א ע״ב': "Zohar HaKadosh, Vol. 1, 171b",
+  'זוהר הקדוש ח״א דף קע״ד ע״ב': "Zohar HaKadosh, Vol. 1, 174b",
+  'זוהר הקדוש ח״א דף ק״פ ע״א': "Zohar HaKadosh, Vol. 1, 180a",
+  'זוהר הקדוש ח״א דף רל״ה ע״ב': "Zohar HaKadosh, Vol. 1, 235b",
+  'זוהר הקדוש ח״ב דף ל״ד ע״א': "Zohar HaKadosh, Vol. 2, 34a",
+  'זוהר הקדוש ח״ב דף פ״ה ע״א': "Zohar HaKadosh, Vol. 2, 85a",
+  'זוהר הקדוש ח״ג דף מ״ו ע״ב': "Zohar HaKadosh, Vol. 3, 46b",
+  'זוהר הקדוש ח״ג דף צ״ה ע״א': "Zohar HaKadosh, Vol. 3, 95a",
+  'זוהר הקדוש, וירא י״ב:א׳': "Zohar HaKadosh, Vayera 12:1",
+  'זוהר הקדוש, וירא י״ב:ב׳': "Zohar HaKadosh, Vayera 12:2",
+  'זוהר הקדוש, וישלח ג׳:א׳': "Zohar HaKadosh, Vayishlach 3:1",
+  'זוהר הקדוש, ויקהל ל״ד:שצ״ז': "Zohar HaKadosh, Vayakhel 34:397",
+  'זוהר הקדוש, שלח לך': "Zohar HaKadosh, Shelach Lekha",
+  'זוהר חדש, פרשת וישב א׳': "Zohar Chadash, Vayeshev 1",
+  'זמירות שבת': "Shabbos Zemirot",
+  'חובות הלבבות, שער יחוד המעשה ה׳': "Chovot HaLevavot, Gate of Unity of Action 5",
+  'חידושי אגדות על נדה ל׳ ע״ב': "Chiddushei Aggadot (Maharal) on Niddah 30b",
+  'חידושי אגדות על שבת כ״ג ע״ב': "Chiddushei Aggadot (Maharsha) on Shabbat 23b",
+  'חידושי אגדות על שבת ל״ג ע״ב': "Chiddushei Aggadot (Maharal) on Shabbat 33b",
+  'חידושי אגדות, שבת כ״א ע״ב': "Chiddushei Aggadot (Maharal) on Shabbat 21b",
+  'חידושי הר"ן על שבת כ״ב ע״ב': "Chiddushei HaRan on Shabbat 22b",
+  'חידושי הרי"ם': "Chiddushei HaRim",
+  'חידושי הרי"ם על התורה, וארא': "Chiddushei HaRim on the Torah, Vaera",
+  'חידושי הרשב"א על תענית ט״ו ע״א': "Chiddushei HaRashba on Taanit 15a",
+  'טעמי המצות להרדב"ז': "Ta'amei HaMitzvot (Radbaz)",
+  'יומא כ״ח ע״ב': "Yoma 28b",
+  'כוונת המקוה להאר"י': "Kavanat HaMikveh (Arizal)",
+  'כתבי האריז"ל': "Writings of the Arizal (Kitvei HaAri)",
+  'כתובות ג׳ ע״ב': "Ketubot 3b",
+  'מאמר חקור דין': "Maamar Chikur Din (Rama MiPano)",
+  'מאמר קדמונים (שאלת חכם חצי תשובה)': "Proverb of the Sages (Asking Wisely Is Half the Answer)",
+  'מגלה עמוקות, וישב': "Megalleh Amukkot, Vayeshev",
+  'מדרש משלי א׳:כ׳': "Midrash Mishlei 1:20",
+  'מדרש תנחומא, האזינו ח׳': "Midrash Tanchuma, Haazinu 8",
+  'מהר"י וייל קכ״ה': "Responsa Mahari Weil 125",
+  'מהר"ל מפראג': "Maharal of Prague",
+  'מחזור ראש השנה': "Rosh Hashanah Machzor",
+  'מכילתא דרבי ישמעאל ט״ו:א׳': "Mekhilta DeRabbi Yishmael 15:1",
+  'מכילתא דרבי ישמעאל כ׳:ב׳': "Mekhilta DeRabbi Yishmael 20:2",
+  'מכילתא דרבי ישמעאל, מסכתא דבחדש ז׳': "Mekhilta DeRabbi Yishmael, Tractate BaChodesh 7",
+  'מכילתא דרבי ישמעאל, מסכתא דפסחא ט׳': "Mekhilta DeRabbi Yishmael, Tractate Pisha 9",
+  'מלחמת השם על שבת ט׳ ע״ב': "Milchemet Hashem (Ramban) on Shabbat 9b (Rif)",
+  'מצודת דוד להרדב"ז': "Metzudat David (Radbaz)",
+  'נוסח הנרות הללו': "HaNerot Halalu Liturgy",
+  'סידור האר"י': "Siddur HaAri",
+  'סידורים': "Traditional Prayerbooks (Siddurim)",
+  'ספר המדות לאריסטו': "Nicomachean Ethics (Aristotle)",
+  'ספר העיטור': "Sefer HaIttur",
+  'ספר חקור דין': "Sefer Chikur Din (Rama MiPano)",
+  'ספר יוסיפון': "Sefer Yosippon",
+  'ספר מצוות גדול (סמ"ג), הלכות חנוכה': "Sefer Mitzvot Gadol (Semag), Laws of Chanukah",
+  'ספרא, בחוקותי ח׳:ז׳': "Sifra, Bechukotai 8:7",
+  'ספרי חסידות (דורשי רשומות)': "Chassidic Works (Dorshei Reshumot)",
+  'ספרי קבלה': "Kabbalistic Works",
+  'ספרי קבלה וחסידות': "Kabbalistic & Chassidic Works",
+  'עבודת ישראל': "Avodat Yisrael (Maggid of Kozhnitz)",
+  'עשרה מאמרות': "Asarah Maamarot (Rama MiPano)",
+  'פיוט יום ליבשה (רבי יהודה הלוי)': "Piyyut Yom LeYabasha (R' Yehuda HaLevi)",
+  'פיוט לכה דודי': "Lekha Dodi (Kabbalat Shabbat Piyyut)",
+  'פיוט מוסף לשבת שקלים': "Piyyut for Musaf, Shabbat Shekalim",
+  'פיוט מעוז צור': "Maoz Tzur Piyyut",
+  'פירוש הרמ"ז': "Commentary of the Ramaz (R' Moshe Zacuto)",
+  'פירוש הרמ"ז על הזוהר': "Ramaz Commentary on the Zohar",
+  'פירוש הרמב"ן על שיר השירים': "Ramban Commentary on Song of Songs",
+  'פירוש רש"י על בראשית רבה': "Commentary on Bereishit Rabbah (Attributed to Rashi)",
+  'פנים יפות': "Panim Yafot (R' Pinchas Horowitz)",
+  'פסיקתא רבתי כ״ב:ו׳': "Pesikta Rabbati 22:6",
+  'פרי עץ חיים': "Peri Etz Chaim",
+  'פרי עץ חיים, שער ראש חודש': "Peri Etz Chaim, Gate of Rosh Chodesh",
+  'קול שמחה': "Kol Simchah (R' Simchah Bunim of Peshischa)",
+  'ריטב"א על שבת כ״א ע״ב': "Ritva on Shabbat 21b",
+  'רמב"ם, הלכות חובל ומזיק ז׳:ז׳': "Mishneh Torah, Wounding and Damaging 7:7",
+  'רמב"ם, הלכות תמורה ד׳:י״ג': "Mishneh Torah, Substituted Offerings 4:13",
+  'רמב"ן על במדבר ל״א:י״ז': "Ramban on Numbers 31:17",
+  'רמב"ן על בראשית א׳:ב׳': "Ramban on Genesis 1:2",
+  'שאגת אריה נ״ג': "Responsa Sha'agat Aryeh 53",
+  'שו"ת הרשב"א ח"ד קפ״ז': "Responsa HaRashba, Part IV, 187",
+  'שער הכוונות, דרושי חנוכה': "Sha'ar HaKavanot, Chanukah Discourses",
+  'שער הכוונות, דרושי ראש חודש': "Sha'ar HaKavanot, Rosh Chodesh Discourses",
+  'שער הפסוקים, וישב': "Sha'ar HaPesukim, Vayeshev",
+  'שער הפסוקים, פרשת שמיני': "Sha'ar HaPesukim, Shemini",
+  'שער הפסוקים, שמות': "Sha'ar HaPesukim, Shemot",
+  'שערי אורה, שער א׳': "Sha'arei Orah, Gate 1",
+  'תוספות על שבת כ״א ע״ב:א׳:א׳': "Tosafot on Shabbat 21b:1:1",
+  'תוספות על שבת כ״ב ע״א:ג׳': "Tosafot on Shabbat 22a:3",
+  'תעלומות חכמה על קהלת ט׳:א׳': "Taalumot Chokhmah on Ecclesiastes 9:1",
+  'תפילת הלל': "Hallel Liturgy",
+  'תפילת מוסף למועדים': "Festival Musaf Liturgy",
+  'תפילת מוסף לשבת': "Shabbos Musaf Liturgy",
+  'תפילת על הנסים': "Al HaNissim Prayer",
+  'תפילת תחנון': "Tachanun Liturgy",
 };
 
 const OCCASION_BUCKET_LABELS_EN = {
@@ -909,6 +1040,9 @@ function applyStaticUiLanguage() {
     }
   });
 
+  document.getElementById("btn-toggle-nikud").classList.toggle("active", state.showNikud);
+  document.getElementById("btn-toggle-punct").classList.toggle("active", state.showPunct);
+
   updateTrustPillText();
 }
 
@@ -1209,9 +1343,11 @@ async function openMaamar(maamarId, scrollToSeg = null) {
   }
 }
 
-function renderAnnotatedMakorHtml(seg, segCitations) {
+function renderAnnotatedMakorHtml(seg, segCitations, rangeStart = 0, rangeEnd = seg.source_raw.length) {
   const raw = seg.source_raw;
   const pointed = state.showNikud ? seg.source_nikud : seg.source_raw;
+  const rStart = Math.max(0, Math.min(raw.length, rangeStart));
+  const rEnd = Math.max(rStart, Math.min(raw.length, rangeEnd));
 
   const rawToPointedStart = new Array(raw.length + 1);
   let pIdx = 0;
@@ -1237,18 +1373,19 @@ function renderAnnotatedMakorHtml(seg, segCitations) {
   const citEndMap = new Map();
   const normCits = [];
   for (const c of segCitations) {
-    const cs = Math.max(0, Math.min(raw.length, c.source_anchor.char_start));
-    const ce = Math.max(cs, Math.min(raw.length, c.source_anchor.char_end));
+    const cs = Math.max(rStart, Math.min(rEnd, c.source_anchor.char_start));
+    const ce = Math.max(cs, Math.min(rEnd, c.source_anchor.char_end));
+    if (ce <= cs) continue;
     normCits.push({ cs, ce, cit: c });
     if (!citEndMap.has(ce)) citEndMap.set(ce, []);
     citEndMap.get(ce).push(c);
   }
 
   const rawRtSpans = [...(seg.rashei_tevos || [])]
-    .filter((rt) => rt.char_start >= 0 && rt.char_end > rt.char_start && rt.char_end <= raw.length)
+    .filter((rt) => rt.char_start >= rStart && rt.char_end > rt.char_start && rt.char_end <= rEnd)
     .sort((a, b) => a.char_start - b.char_start);
   const rtSpans = [];
-  let lastRtEnd = 0;
+  let lastRtEnd = rStart;
   for (const rt of rawRtSpans) {
     if (rt.char_start >= lastRtEnd) {
       rtSpans.push(rt);
@@ -1256,7 +1393,31 @@ function renderAnnotatedMakorHtml(seg, segCitations) {
     }
   }
 
-  const boundSet = new Set([0, raw.length]);
+  const replaceAtStart = new Map();
+  const closeInsertsMap = new Map();
+  const afterSupInsertsMap = new Map();
+  const activePunct = state.showPunct && Array.isArray(seg.editorial?.punct_edits) ? seg.editorial.punct_edits : [];
+  for (const ed of activePunct) {
+    const pos = ed.raw_pos;
+    const repLen = ed.replace_len || 0;
+    if (pos < rStart || pos + repLen > rEnd) continue;
+    if (repLen > 0) {
+      replaceAtStart.set(pos, { end: pos + repLen, text: ed.text });
+    } else {
+      const txt = ed.text || "";
+      const isOpening = pos === rStart || /[\s,;:(]/.test(raw[pos - 1] || "");
+      const isQuoteChar = /^[”’“‘׳]+$/.test(txt);
+      if (!isOpening && isQuoteChar) {
+        if (!closeInsertsMap.has(pos)) closeInsertsMap.set(pos, []);
+        closeInsertsMap.get(pos).push(txt);
+      } else {
+        if (!afterSupInsertsMap.has(pos)) afterSupInsertsMap.set(pos, []);
+        afterSupInsertsMap.get(pos).push(txt);
+      }
+    }
+  }
+
+  const boundSet = new Set([rStart, rEnd]);
   for (const nc of normCits) {
     boundSet.add(nc.cs);
     boundSet.add(nc.ce);
@@ -1265,9 +1426,23 @@ function renderAnnotatedMakorHtml(seg, segCitations) {
     boundSet.add(rt.char_start);
     boundSet.add(rt.char_end);
   }
+  for (const [rp, obj] of replaceAtStart.entries()) {
+    boundSet.add(rp);
+    boundSet.add(obj.end);
+  }
+  for (const pos of closeInsertsMap.keys()) boundSet.add(pos);
+  for (const pos of afterSupInsertsMap.keys()) boundSet.add(pos);
   const bounds = [...boundSet].sort((a, b) => a - b);
 
   let html = "";
+  const emitCloseInsertsAt = (pos) => {
+    const arr = closeInsertsMap.get(pos);
+    if (arr) html += esc(arr.join(""));
+  };
+  const emitAfterSupInsertsAt = (pos) => {
+    const arr = afterSupInsertsMap.get(pos);
+    if (arr) html += esc(arr.join(""));
+  };
   const emitSupAt = (pos) => {
     if (!citEndMap.has(pos)) return;
     for (const c of citEndMap.get(pos)) {
@@ -1276,15 +1451,24 @@ function renderAnnotatedMakorHtml(seg, segCitations) {
     }
   };
 
-  emitSupAt(0);
+  emitCloseInsertsAt(rStart);
+  emitSupAt(rStart);
+  emitAfterSupInsertsAt(rStart);
+
   for (let k = 0; k < bounds.length - 1; k++) {
     const bStart = bounds[k];
     const bEnd = bounds[k + 1];
     if (bEnd <= bStart) continue;
 
-    const pS = rawToPointedStart[bStart];
-    const pE = rawToPointedStart[bEnd];
-    let innerHtml = esc(pointed.slice(pS, pE));
+    const rep = replaceAtStart.get(bStart);
+    let innerHtml;
+    if (rep && rep.end === bEnd) {
+      innerHtml = esc(rep.text);
+    } else {
+      const pS = rawToPointedStart[bStart];
+      const pE = rawToPointedStart[bEnd];
+      innerHtml = esc(pointed.slice(pS, pE));
+    }
 
     const rt = rtSpans.find((r) => r.char_start <= bStart && bEnd <= r.char_end);
     if (rt) {
@@ -1308,9 +1492,17 @@ function renderAnnotatedMakorHtml(seg, segCitations) {
     }
 
     html += innerHtml;
+    emitCloseInsertsAt(bEnd);
     emitSupAt(bEnd);
+    emitAfterSupInsertsAt(bEnd);
   }
   return html;
+}
+
+function renderSubBiurHtml(rawSlice, biurText) {
+  const words = (rawSlice || "").trim().split(/\s+/);
+  const dh = words.slice(0, Math.min(5, words.length)).join(" ").replace(/[.,:;]+$/, "");
+  return `<span class="biur-dh-bold">${esc(dh)} כו׳ — </span>${esc(biurText)}`;
 }
 
 function renderBiurHtml(seg) {
@@ -1448,43 +1640,98 @@ function renderSeferSheet() {
           ? "highlighted-tirutz"
           : "";
       const segCits = citsBySeg[sIdx] || [];
-      const makorHtml = renderAnnotatedMakorHtml(seg, segCits);
-
-      let biurBlock = "";
-      if (!isYearHdr) {
-        if (state.studyMode === "elucidated") {
-          biurBlock = `
-            <div class="biur-passage-wrap">
-              <p class="biur-passage" dir="rtl">${renderBiurHtml(seg)}</p>
-            </div>
-          `;
-        } else if (state.studyMode === "pure") {
-          const opened = state.kinyanRevealed.has(`seg-${sIdx}`);
-          biurBlock = opened
-            ? `<div class="biur-passage-wrap"><p class="biur-passage" dir="rtl">${renderBiurHtml(seg)}</p></div>`
-            : `<div class="no-print" ${dirAttr} style="margin-top:0.4rem;">
-                 <button type="button" class="subtle-btn" ${dirAttr} style="font-size:0.72rem;padding:0.2rem 0.55rem;" data-reveal="seg-${sIdx}">${esc(dict.openSegBiur)}</button>
-               </div>`;
-        } else if (state.studyMode === "kinyan") {
-          const opened = state.kinyanRevealed.has(`seg-${sIdx}`);
-          biurBlock = `
-            ${
-              seg.kinyan_prompt_he
-                ? renderLabeledHebrewCard("kinyan-prompt-banner", dict.kinyanSegPromptPrefix, esc(seg.kinyan_prompt_he))
-                : ""
-            }
-            ${
-              opened
-                ? `<div class="biur-passage-wrap"><p class="biur-passage" dir="rtl">${renderBiurHtml(seg)}</p></div>`
-                : `<div class="no-print" ${dirAttr} style="margin-top:0.5rem;">
-                     <button type="button" class="subtle-btn" ${dirAttr} data-reveal="seg-${sIdx}">${esc(dict.revealSegBiur)}</button>
-                   </div>`
-            }
-          `;
-        }
-      }
-
+      const subSegs =
+        !isYearHdr && state.showPunct && Array.isArray(seg.editorial?.sub_segments) && seg.editorial.sub_segments.length >= 2
+          ? seg.editorial.sub_segments
+          : null;
       const segNumDisplay = isEn() ? `Seg. ${sIdx}` : intToGematria(sIdx);
+      const segGematriaDisplay = intToGematria(sIdx);
+
+      let bodyHtml = "";
+      if (subSegs) {
+        const opened = state.studyMode === "elucidated" || state.kinyanRevealed.has(`seg-${sIdx}`);
+        if (opened) {
+          bodyHtml = `<div class="sub-segments-list">${subSegs
+            .map((sub) => {
+              const subCits = segCits.filter(
+                (c) => c.source_anchor.char_start >= sub.raw_start && c.source_anchor.char_end <= sub.raw_end
+              );
+              const subMakorHtml = renderAnnotatedMakorHtml(seg, subCits, sub.raw_start, sub.raw_end);
+              const subBadge = dict.subSegBadge(segGematriaDisplay, sub.sub_index, sIdx);
+              const subBiur = renderSubBiurHtml(seg.source_raw.slice(sub.raw_start, sub.raw_end), sub.biur_he);
+              return `
+                <div class="sub-segment-block">
+                  <div class="sub-seg-head" ${dirAttr}>
+                    <span class="sub-seg-pill" ${dirAttr}>${esc(subBadge)}</span>
+                  </div>
+                  <p class="makor-passage" dir="rtl">${subMakorHtml}</p>
+                  <div class="biur-passage-wrap">
+                    <p class="biur-passage" dir="rtl">${subBiur}</p>
+                  </div>
+                </div>
+              `;
+            })
+            .join("")}</div>`;
+          if (state.studyMode === "kinyan" && seg.kinyan_prompt_he) {
+            bodyHtml =
+              renderLabeledHebrewCard("kinyan-prompt-banner", dict.kinyanSegPromptPrefix, esc(seg.kinyan_prompt_he)) +
+              bodyHtml;
+          }
+        } else {
+          const parasHtml = subSegs
+            .map((sub) => {
+              const subCits = segCits.filter(
+                (c) => c.source_anchor.char_start >= sub.raw_start && c.source_anchor.char_end <= sub.raw_end
+              );
+              return `<p class="makor-passage sub-makor-para" dir="rtl">${renderAnnotatedMakorHtml(seg, subCits, sub.raw_start, sub.raw_end)}</p>`;
+            })
+            .join("");
+          const kinyanPrompt =
+            state.studyMode === "kinyan" && seg.kinyan_prompt_he
+              ? renderLabeledHebrewCard("kinyan-prompt-banner", dict.kinyanSegPromptPrefix, esc(seg.kinyan_prompt_he))
+              : "";
+          const revealBtnLbl = state.studyMode === "kinyan" ? dict.revealSegBiur : dict.openSegBiur;
+          const revealBtnStyle = state.studyMode === "kinyan" ? "" : ' style="font-size:0.72rem;padding:0.2rem 0.55rem;"';
+          const revealBlock = `<div class="no-print" ${dirAttr} style="margin-top:0.45rem;"><button type="button" class="subtle-btn" ${dirAttr}${revealBtnStyle} data-reveal="seg-${sIdx}">${esc(revealBtnLbl)}</button></div>`;
+          bodyHtml = `${parasHtml}${kinyanPrompt}${revealBlock}`;
+        }
+      } else {
+        const makorHtml = renderAnnotatedMakorHtml(seg, segCits);
+        let biurBlock = "";
+        if (!isYearHdr) {
+          if (state.studyMode === "elucidated") {
+            biurBlock = `
+              <div class="biur-passage-wrap">
+                <p class="biur-passage" dir="rtl">${renderBiurHtml(seg)}</p>
+              </div>
+            `;
+          } else if (state.studyMode === "pure") {
+            const opened = state.kinyanRevealed.has(`seg-${sIdx}`);
+            biurBlock = opened
+              ? `<div class="biur-passage-wrap"><p class="biur-passage" dir="rtl">${renderBiurHtml(seg)}</p></div>`
+              : `<div class="no-print" ${dirAttr} style="margin-top:0.4rem;">
+                   <button type="button" class="subtle-btn" ${dirAttr} style="font-size:0.72rem;padding:0.2rem 0.55rem;" data-reveal="seg-${sIdx}">${esc(dict.openSegBiur)}</button>
+                 </div>`;
+          } else if (state.studyMode === "kinyan") {
+            const opened = state.kinyanRevealed.has(`seg-${sIdx}`);
+            biurBlock = `
+              ${
+                seg.kinyan_prompt_he
+                  ? renderLabeledHebrewCard("kinyan-prompt-banner", dict.kinyanSegPromptPrefix, esc(seg.kinyan_prompt_he))
+                  : ""
+              }
+              ${
+                opened
+                  ? `<div class="biur-passage-wrap"><p class="biur-passage" dir="rtl">${renderBiurHtml(seg)}</p></div>`
+                  : `<div class="no-print" ${dirAttr} style="margin-top:0.5rem;">
+                       <button type="button" class="subtle-btn" ${dirAttr} data-reveal="seg-${sIdx}">${esc(dict.revealSegBiur)}</button>
+                     </div>`
+              }
+            `;
+          }
+        }
+        bodyHtml = `<p class="makor-passage" dir="rtl">${makorHtml}</p>${biurBlock}`;
+      }
 
       return `
         <div id="seg-${sIdx}" class="segment-block ${isYearHdr ? "is-year-header" : ""} ${hlClass}">
@@ -1501,8 +1748,7 @@ function renderSeferSheet() {
             </div>
           `
           }
-          <p class="makor-passage" dir="rtl">${makorHtml}</p>
-          ${biurBlock}
+          ${bodyHtml}
         </div>
       `;
     })
@@ -2364,11 +2610,25 @@ function bindGlobalEvents() {
     });
   });
 
-  document.getElementById("btn-toggle-nikud").addEventListener("click", (e) => {
+  const toggleNikud = () => {
     state.showNikud = !state.showNikud;
-    e.currentTarget.classList.toggle("active", state.showNikud);
-    renderSeferSheet();
-  });
+    document.getElementById("btn-toggle-nikud").classList.toggle("active", state.showNikud);
+    if (state.currentMaamar) renderSeferSheet();
+  };
+
+  const togglePunct = () => {
+    state.showPunct = !state.showPunct;
+    try {
+      localStorage.setItem("sm_show_punct", String(state.showPunct));
+    } catch {
+      // ignore storage errors
+    }
+    document.getElementById("btn-toggle-punct").classList.toggle("active", state.showPunct);
+    if (state.currentMaamar) renderSeferSheet();
+  };
+
+  document.getElementById("btn-toggle-nikud").addEventListener("click", toggleNikud);
+  document.getElementById("btn-toggle-punct").addEventListener("click", togglePunct);
 
   document.getElementById("btn-font-inc").addEventListener("click", () => {
     state.fontScale = Math.min(1.35, +(state.fontScale + 0.08).toFixed(2));
@@ -2430,6 +2690,10 @@ function bindGlobalEvents() {
     if (e.key === "/") {
       e.preventDefault();
       document.getElementById("toc-search").focus();
+    } else if (e.key.toLowerCase() === "n" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      toggleNikud();
+    } else if (e.key.toLowerCase() === "p" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      togglePunct();
     } else if (e.key.toLowerCase() === "t" && !e.ctrlKey && !e.metaKey && !e.altKey) {
       toggleTheme();
     } else if (e.key.toLowerCase() === "l" && !e.ctrlKey && !e.metaKey && !e.altKey) {

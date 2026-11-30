@@ -23,6 +23,8 @@ if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 import rashei_tevos_resolver as rtr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
+import citation_zone_matcher as czm  # noqa: E402
+import fetch_tanach_and_refs as ftr  # noqa: E402
 
 RAW_DIR = ROOT / "local_db" / "sefaria_raw"
 CORPUS_DIR = RAW_DIR / "corpus"
@@ -31,7 +33,7 @@ NAKDAN_DIR = RAW_DIR / "nakdan"
 PACKETS_DIR = ROOT / "local_db" / "packets"
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 
-NIKUD_CANT_RE = re.compile(r"[\u0591-\u05C7]")
+NIKUD_CANT_RE = re.compile(r"[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4-\u05C7]")
 NON_HEB_WORDS_RE = re.compile(r"[^\u05D0-\u05EA\s]")
 
 
@@ -53,8 +55,8 @@ def clean_raw_keep_punct(text: str) -> str:
 
 
 def norm_consonants(text: str) -> str:
-    s = strip_nikud(text)
-    s = s.replace("\u05be", " ").replace("־", " ")
+    s = (text or "").replace("\u05be", " ").replace("־", " ").replace("\u05c0", " ").replace("\u05c3", " ").replace("\u05c6", " ")
+    s = strip_nikud(s)
     s = s.replace("אלקים", "אלהים").replace("ה'", "יהוה").replace("ה׳", "יהוה")
     s = NON_HEB_WORDS_RE.sub(" ", s)
     return re.sub(r"\s+", " ", s).strip()
@@ -334,37 +336,40 @@ def parse_occasion_and_year(header_seg: str, current_year_he: str, section_id: s
     return yr_he, list(dict.fromkeys(tags)), label
 
 
-def find_best_anchor_in_segment(seg_raw: str, target_he: str) -> tuple[int, int, str, float]:
+def find_best_anchor_in_segment(seg_raw: str, target_he: str, sref: str = "") -> tuple[int, int, str, float]:
     """
-    Find the best matching span in `seg_raw` for `target_he` using consonant word overlap,
-    falling back to explicit citation lead-in or opening clause.
+    Find the best matching span in `seg_raw` for `target_he` inside cue-compatible zones,
+    expanding across the full matching clause instead of stopping at short windows.
     Returns (char_start, char_end, exact_text, jaccard_score).
     """
-    target_words = set(w for w in norm_consonants(target_he).split() if len(w) >= 2)
-    # Tokenize seg_raw with exact char spans
-    tokens = [(m.group(0), m.start(), m.end(), norm_consonants(m.group(0)).strip()) for m in re.finditer(r"\S+", seg_raw)]
+    tokens = czm.tokenize_raw(seg_raw)
     if not tokens:
         return (0, len(seg_raw), seg_raw, 0.0)
+    if sref:
+        zones = czm.partition_citation_zones(seg_raw, tokens)
+        res = czm.find_zone_constrained_anchor(seg_raw, target_he, sref, zones, tokens)
+        if res:
+            return res
 
+    target_words = set(w for w in norm_consonants(target_he).split() if len(w) >= 2)
     best_score = 0.0
-    best_span = (tokens[0][1], min(len(seg_raw), tokens[min(len(tokens) - 1, 7)][2]))
+    best_span = (tokens[0]["cs"], min(len(seg_raw), tokens[min(len(tokens) - 1, 7)]["ce"]))
 
     if target_words:
-        for win in range(3, min(18, len(tokens) + 1)):
+        for win in range(3, min(28, len(tokens) + 1)):
             for i in range(len(tokens) - win + 1):
-                w_set = set(t[3] for t in tokens[i : i + win] if len(t[3]) >= 2)
+                w_set = set(w for t in tokens[i : i + win] if len(t["cons"]) >= 2 for w in t["cons"].split())
                 if not w_set:
                     continue
                 inter = len(w_set & target_words)
                 if inter < 2:
                     continue
-                score = inter / max(len(w_set), min(len(target_words), 8))
+                score = inter / len(w_set)
                 if score > best_score:
                     best_score = score
-                    best_span = (tokens[i][1], tokens[i + win - 1][2])
+                    best_span = (tokens[i]["cs"], tokens[i + win - 1]["ce"])
 
     cs, ce = best_span
-    # Trim trailing punctuation cleanly if outside word
     while ce > cs and seg_raw[ce - 1] in ",.;:":
         ce -= 1
     return (cs, ce, seg_raw[cs:ce], round(min(1.0, best_score), 3))
@@ -506,6 +511,12 @@ def main() -> int:
                         )
 
     conn.commit()
+    conn.close()
+    # Also ingest full 39-book Tanach & on-demand cited_refs caches into SQLite
+    ftr.index_cached_tanach()
+    ftr.index_cached_cited_refs()
+    conn = sqlite3.connect(str(DB_PATH))
+    cur = conn.cursor()
     total_db_segs = cur.execute("SELECT COUNT(*) FROM segments").fetchone()[0]
     total_cocites = cur.execute("SELECT COUNT(*) FROM cocitations").fetchone()[0]
     print(f"   Indexed {total_db_segs:,} Sefaria segments and {total_cocites:,} co-citation edges in local SQLite!")
@@ -602,7 +613,7 @@ def main() -> int:
                         continue
                     seen_cit_pairs.add((s_idx, ext_ref))
                     maamar_cited_anchors.append(ext_ref)
-                    cs, ce, exact_slice, overlap = find_best_anchor_in_segment(s_raw, lk["he"])
+                    cs, ce, exact_slice, overlap = find_best_anchor_in_segment(s_raw, lk["he"], ext_ref)
                     _, _, cat, _, _ = classify_book(ext_ref, lk["category_raw"])
                     candidate_citations.append(
                         {

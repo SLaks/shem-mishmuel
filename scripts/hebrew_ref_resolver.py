@@ -351,6 +351,20 @@ SHARED_TITLES_HE: dict[str, str] = {
     "Sermons on Receiving the Sabbath": "דרושי קבלת שבת",
     "Torah Shebikhtav": "תורה שבכתב",
     "Torah Ohr": "תורה אור",
+    "Petichta": "פתיחתא",
+    "Proem": "פתיחתא",
+    "Principle": "שורש",
+    "Tractate BaChodesh": "מסכתא דבחדש",
+    "Tractate Pisha": "מסכתא דפסחא",
+    "Baraita DeRabbi Yishmael": "ברייתא דרבי ישמעאל",
+    "Baraita d'Rabbi Yishmael": "ברייתא דרבי ישמעאל",
+    "Inyan Rosh Chodesh": "דרושי ראש חודש",
+    "Sermons on Chanukah": "דרושי חנוכה",
+    "Netiv Haanava": "נתיב הענוה",
+    "Gate of Rosh Chodesh": "שער ראש חודש",
+    "Parashat Shemini": "פרשת שמיני",
+    "Gate": "שער",
+    **BAVLI_TRACTATES_HE,
 }
 
 # Complete mapping of all 83 Hilchot of Rambam's Mishneh Torah + Introduction
@@ -385,6 +399,12 @@ MISHNEH_TORAH_HILCHOT_HE: dict[str, str] = {
     "Virgin Maiden": "רמב\"ם, הלכות נערה בתולה",
     "Woman Suspected of Infidelity": "רמב\"ם, הלכות סוטה",
     "Forbidden Intercourse": "רמב\"ם, הלכות איסורי ביאה",
+    "Substitution": "רמב\"ם, הלכות תמורה",
+    "Substituted Offerings": "רמב\"ם, הלכות תמורה",
+    "One Who Injures a Person or Property": "רמב\"ם, הלכות חובל ומזיק",
+    "Wounding and Damaging": "רמב\"ם, הלכות חובל ומזיק",
+    "Vessels of the Sanctuary and Those Who Serve Therein": "רמב\"ם, הלכות כלי המקדש והעובדין בו",
+    "Vessels of the Sanctuary": "רמב\"ם, הלכות כלי המקדש והעובדין בו",
     "Forbidden Foods": "רמב\"ם, הלכות מאכלות אסורות",
     "Ritual Slaughter": "רמב\"ם, הלכות שחיטה",
     "Oaths": "רמב\"ם, הלכות שבועות",
@@ -452,8 +472,10 @@ COMMENTATOR_PREFIXES_HE: dict[str, str] = {
     "Or HaChaim": "אור החיים",
     "Kli Yakar": "כלי יקר",
     "Ba'al HaTurim": "בעל הטורים",
+    "Baal HaTurim": "בעל הטורים",
     "Daat Zekenim": "דעת זקנים",
     "Chizkuni": "חזקוני",
+    "Mizrachi": "מזרחי",
     "Radak": "רד\"ק",
     "Metzudat David": "מצודת דוד",
     "Metzudat Tzion": "מצודת ציון",
@@ -462,13 +484,24 @@ COMMENTATOR_PREFIXES_HE: dict[str, str] = {
     "Tosafot": "תוספות",
     "Maharsha": "מהרש\"א",
     "Ran": "ר\"ן",
+    "Chiddushei HaRan": "חידושי הר\"ן",
+    "Chiddushei HaRashba": "חידושי הרשב\"א",
     "Ritva": "ריטב\"א",
+    "Meiri": "מאירי",
+    "Pnei Yehoshua": "פני יהושע",
+    "Rambam": "רמב\"ם",
+    "Matnot Kehunah": "מתנות כהונה",
+    "Milchemet Hashem": "מלחמת השם",
+    "Milchamot Hashem": "מלחמת השם",
     "Chiddushei Agadot": "חידושי אגדות",
     "Chidushei Agadot": "חידושי אגדות",
+    "Chiddushei Aggadot": "חידושי אגדות",
     "Gur Aryeh": "גור אריה",
     "Rabbeinu Bahya": "רבנו בחיי",
     "Hasagot HaRa'avad": "השגות הראב\"ד",
     "Turei Zahav": "ט\"ז",
+    "Targum Jonathan": "תרגום יונתן",
+    "Taalumot Chokhmah": "תעלומות חכמה",
 }
 
 # Canonical prefix table: Sefaria English work/node prefix -> Hebrew prefix
@@ -484,16 +517,38 @@ CANONICAL_PREFIX_HE: dict[str, str] = {
     **{f"Tosefta {k}": f"תוספתא {v}" for k, v in BAVLI_TRACTATES_HE.items()},
     **{f"Jerusalem Talmud {k}": f"ירושלמי {v}" for k, v in BAVLI_TRACTATES_HE.items()},
     "Jerusalem Talmud Peah": "ירושלמי פאה",
+    "Jerusalem Talmud Demai": "ירושלמי דמאי",
+    "Jerusalem Talmud Kilayim": "ירושלמי כלאים",
     "Jerusalem Talmud Sheviit": "ירושלמי שביעית",
+    "Jerusalem Talmud Terumot": "ירושלמי תרומות",
     "Jerusalem Talmud Maasrot": "ירושלמי מעשרות",
+    "Jerusalem Talmud Maaser Sheni": "ירושלמי מעשר שני",
+    "Jerusalem Talmud Challah": "ירושלמי חלה",
+    "Jerusalem Talmud Orlah": "ירושלמי ערלה",
+    "Jerusalem Talmud Bikkurim": "ירושלמי בכורים",
+    "Mishnah Middot": "משנה מדות",
+    "Mishnah Terumot": "משנה תרומות",
+    "Mishnah Kilayim": "משנה כלאים",
+    "Mishnah Sheviit": "משנה שביעית",
+    "Mishnah Maasrot": "משנה מעשרות",
+    "Mishnah Challah": "משנה חלה",
+    "Mishnah Orlah": "משנה ערלה",
+    "Mishnah Bikkurim": "משנה בכורים",
+    "Mishnah Zevachim": "משנה זבחים",
     "Pirkei Avot": "פרקי אבות",
+    "Avot": "פרקי אבות",
+    "Berachot": "ברכות",
+    "Ta'anit": "תענית",
     "Avot DeRabbi Natan": "אבות דרבי נתן",
     "Avot D'Rabbi Natan": "אבות דרבי נתן",
+    "Avot d'Rabbi Natan": "אבות דרבי נתן",
     "Tractate Derekh Eretz Zuta": "מסכת דרך ארץ זוטא",
     "Tractate Derekh Eretz Rabbah": "מסכת דרך ארץ רבה",
     "Tractate Kallah": "מסכת כלה",
     "Tractate Kallah Rabbati": "מסכת כלה רבתי",
     "Tractate Soferim": "מסכת סופרים",
+    "Masekhet Soferim": "מסכת סופרים",
+    "Megillat Antiochus": "מגילת אנטיוכוס",
     # Midrash
     "Bereishit Rabbah": "בראשית רבה",
     "Bereshit Rabbah": "בראשית רבה",
@@ -511,6 +566,7 @@ CANONICAL_PREFIX_HE: dict[str, str] = {
     "Midrash Tanchuma Buber": "מדרש תנחומא (בובר)",
     "Pesikta Rabbati": "פסיקתא רבתי",
     "Pesikta DeRav Kahana": "פסיקתא דרב כהנא",
+    "Pesikta d'Rav Kahana": "פסיקתא דרב כהנא",
     "Pirkei DeRabbi Eliezer": "פרקי דרבי אליעזר",
     "Midrash Tehillim": "מדרש תהלים",
     "Midrash Mishlei": "מדרש משלי",
@@ -530,6 +586,8 @@ CANONICAL_PREFIX_HE: dict[str, str] = {
     "Otzar Midrashim": "אוצר מדרשים",
     "Batei Midrashot": "בתי מדרשות",
     "Sefer HaYashar (midrash)": "ספר הישר",
+    "Sefer HaYashar": "ספר הישר",
+    **{f"Onkelos {k}": f"תרגום אונקלוס על {v[0]}" for k, v in TANACH_BOOKS_HE.items()},
     "Mekhilta d'Rabbi Yishmael": "מכילתא דרבי ישמעאל",
     "Mekhilta DeRabbi Yishmael": "מכילתא דרבי ישמעאל",
     "Mekhilta DeRabbi Shimon Ben Yochai": "מכילתא דרבי שמעון בר יוחאי",
@@ -555,6 +613,9 @@ CANONICAL_PREFIX_HE: dict[str, str] = {
     "Sha'ar HaKavanot": "שער הכוונות",
     "Sha'ar HaPesukim": "שער הפסוקים",
     "Sha'ar HaGilgulim": "שער הגלגולים",
+    "Sha'ar HaMitzvot": "שער המצוות",
+    "Megalleh Amukkot": "מגלה עמוקות",
+    "Megalleh Amukkot on Torah": "מגלה עמוקות על התורה",
     "Etz Chaim": "עץ חיים",
     "Sefer Etz Chaim": "ספר עץ חיים",
     "Sefer HaLikkutim": "ספר הליקוטים",
@@ -618,6 +679,21 @@ CANONICAL_PREFIX_HE: dict[str, str] = {
     "Minchat Kenaot": "מנחת קנאות",
     "Midbar Shur": "מדבר שור",
     "Panekha Avakesh": "פניך אבקש",
+    "Mivchar HaPeninim": "מבחר הפנינים",
+    "Mizrachi": "מזרחי",
+    "Bach": "ב\"ח",
+    "Bach, Orach Chaim": "ב\"ח, אורח חיים",
+    "Bach, Orach Chayim": "ב\"ח, אורח חיים",
+    "Bayit Chadash": "ב\"ח",
+    "Bayit Chadash, Orach Chaim": "ב\"ח, אורח חיים",
+    "Derishah": "דרישה",
+    "Derishah, Yoreh Deah": "דרישה, יורה דעה",
+    "Mahari Weil": "מהר\"י וייל",
+    "Teshuvot HaRashba": "שו\"ת הרשב\"א",
+    "Teshuvot HaRashba Part IV": "שו\"ת הרשב\"א ח\"ד",
+    "Chiddushei Aggadot": "חידושי אגדות",
+    "Sha'agat Aryeh": "שאגת אריה",
+    "Hasagot HaRamban on Sefer HaMitzvot": "השגות הרמב\"ן על ספר המצוות",
     # Maharal
     "Netzach Yisrael": "נצח ישראל",
     "Gevurot Hashem": "גבורות ה'",
@@ -632,8 +708,10 @@ CANONICAL_PREFIX_HE: dict[str, str] = {
     "Be'er HaGolah": "באר הגולה",
     "Derech Chaim": "דרך חיים",
     "Derekh Chaim": "דרך חיים",
+    "Derekh Chayyim": "דרך חיים",
     "Netivot Olam": "נתיבות עולם",
     "Or Chadash": "אור חדש",
+    "Ohr Chadash": "אור חדש",
     # Chassidus & Shelah
     "Shenei Luchot HaBerit": "שני לוחות הברית",
     "Shenei Luchot HaBrit": "שני לוחות הברית",
@@ -806,16 +884,39 @@ BOOK_ORDER_META: dict[str, tuple[str, str | None, str, int]] = {
     "Sha'ar HaKavanot": ("zohar_kabbalah", "sha-ar-hakavanot", "שער הכוונות", 5),
     "Sha'ar HaPesukim": ("zohar_kabbalah", "sha-ar-hapesukim", "שער הפסוקים", 6),
     "Sha'ar HaGilgulim": ("zohar_kabbalah", "sha-ar-hagilgulim", "שער הגלגולים", 7),
-    "Etz Chaim": ("zohar_kabbalah", "etz-chaim", "עץ חיים", 8),
-    "Sefer Etz Chaim": ("zohar_kabbalah", "etz-chaim", "ספר עץ חיים", 8),
-    "Reshit Chokhmah": ("zohar_kabbalah", "reshit-chokhmah", "ראשית חכמה", 9),
+    "Sha'ar HaMitzvot": ("zohar_kabbalah", "sha-ar-hamitzvot", "שער המצוות", 8),
+    "Megalleh Amukkot": ("zohar_kabbalah", "megalleh-amukkot", "מגלה עמוקות", 9),
+    "Etz Chaim": ("zohar_kabbalah", "etz-chaim", "עץ חיים", 10),
+    "Sefer Etz Chaim": ("zohar_kabbalah", "etz-chaim", "ספר עץ חיים", 10),
+    "Reshit Chokhmah": ("zohar_kabbalah", "reshit-chokhmah", "ראשית חכמה", 11),
     # Rishonim & Poskim
+    **{f"Onkelos {k}": ("rishonim", f"onkelos-{k.lower()}", f"תרגום אונקלוס על {v[0]}", 1) for k, v in TANACH_BOOKS_HE.items() if v[1] <= 5},
+    "Targum Jonathan": ("rishonim", "targum-jonathan", "תרגום יונתן", 1),
     "Rashi on Genesis": ("rishonim", "rashi-on-genesis", "רש\"י על בראשית", 1),
     "Rashi on Shabbat": ("rishonim", "rashi-on-shabbat", "רש\"י על שבת", 2),
     "Tosafot on Shabbat": ("rishonim", "tosafot-on-shabbat", "תוספות על שבת", 3),
     "Ramban on Genesis": ("rishonim", "ramban-on-genesis", "רמב\"ן על בראשית", 4),
     "Radak": ("rishonim", "radak", "רד\"ק", 5),
     "Rabbeinu Bahya": ("rishonim", "rabbeinu-bahya", "רבנו בחיי", 6),
+    "Ba'al HaTurim": ("rishonim", "baal-haturim", "בעל הטורים", 6),
+    "Baal HaTurim": ("rishonim", "baal-haturim", "בעל הטורים", 6),
+    "Mizrachi": ("rishonim", "mizrachi", "מזרחי", 6),
+    "Meiri": ("rishonim", "meiri", "מאירי", 6),
+    "Ritva": ("rishonim", "ritva", "ריטב\"א", 6),
+    "Ran": ("rishonim", "ran", "ר\"ן", 6),
+    "Chiddushei HaRan": ("rishonim", "chiddushei-haran", "חידושי הר\"ן", 6),
+    "Chiddushei HaRashba": ("rishonim", "chiddushei-harashba", "חידושי הרשב\"א", 6),
+    "Milchemet Hashem": ("rishonim", "milchemet-hashem", "מלחמת השם", 6),
+    "Milchamot Hashem": ("rishonim", "milchemet-hashem", "מלחמת השם", 6),
+    "Rambam on Mishnah": ("rishonim", "rambam-on-mishnah", "רמב\"ם על המשנה", 7),
+    "Matnot Kehunah": ("rishonim", "matnot-kehunah", "מתנות כהונה", 8),
+    "Mivchar HaPeninim": ("rishonim", "mivchar-hapeninim", "מבחר הפנינים", 9),
+    "Bach": ("rishonim", "bach", "ב\"ח", 12),
+    "Bayit Chadash": ("rishonim", "bach", "ב\"ח", 12),
+    "Derishah": ("rishonim", "derishah", "דרישה", 13),
+    "Mahari Weil": ("rishonim", "mahari-weil", "מהר\"י וייל", 14),
+    "Teshuvot HaRashba": ("rishonim", "teshuvot-harashba", "שו\"ת הרשב\"א", 14),
+    "Hasagot HaRamban on Sefer HaMitzvot": ("rishonim", "hasagot-haramban-sefer-hamitzvot", "השגות הרמב\"ן על ספר המצוות", 8),
     "Mishneh Torah": ("rishonim", "mishneh-torah", "רמב\"ם משנה תורה", 7),
     "Hasagot HaRa'avad on Mishneh Torah": ("rishonim", "hasagot-haraavad", "השגות הראב\"ד על משנה תורה", 8),
     "Sefer HaIkkarim": ("rishonim", "sefer-haikkarim", "ספר העקרים", 9),
@@ -838,9 +939,16 @@ BOOK_ORDER_META: dict[str, tuple[str, str | None, str, int]] = {
     "Tiferet Yisrael": ("maharal", "tiferet-yisrael", "תפארת ישראל", 5),
     "Derech Chaim": ("maharal", "derech-chaim", "דרך חיים", 6),
     "Derekh Chaim": ("maharal", "derech-chaim", "דרך חיים", 6),
+    "Derekh Chayyim": ("maharal", "derech-chaim", "דרך חיים", 6),
     "Chidushei Agadot": ("maharal", "chidushei-agadot", "חידושי אגדות מהר\"ל", 7),
     "Chiddushei Agadot": ("maharal", "chidushei-agadot", "חידושי אגדות מהר\"ל", 7),
+    "Chiddushei Aggadot": ("maharal", "chidushei-agadot", "חידושי אגדות מהר\"ל", 7),
     "Or Chadash": ("maharal", "or-chadash", "אור חדש", 8),
+    "Ohr Chadash": ("maharal", "or-chadash", "אור חדש", 8),
+    "Pnei Yehoshua": ("chassidus_acharonim", "pnei-yehoshua", "פני יהושע", 21),
+    "Sha'agat Aryeh": ("chassidus_acharonim", "shaagat-aryeh", "שאגת אריה", 22),
+    "Megillat Antiochus": ("midrash_aggadah", "megillat-antiochus", "מגילת אנטיוכוס", 25),
+    "Sefer HaYashar": ("rishonim", "sefer-hayashar", "ספר הישר", 19),
     # Chassidus & Acharonim
     "Shenei Luchot HaBerit": ("chassidus_acharonim", "shenei-luchot-haberit", "שני לוחות הברית (של\"ה)", 1),
     "Shenei Luchot HaBrit": ("chassidus_acharonim", "shenei-luchot-haberit", "שני לוחות הברית (של\"ה)", 1),
@@ -1093,8 +1201,8 @@ def _normalize_hebrew_ref(raw_he: str, sefaria_ref: str = "") -> str:
 def _split_prefix_and_locator(sefaria_ref: str) -> tuple[str, str]:
     """Split a Sefaria ref into (text_prefix, trailing_numeric_or_range_locator)."""
     s = sefaria_ref.strip()
-    # Special case: Gevurot Hashem intro or numbered section at tail, e.g. '... 9:2' or '... 1:20-2:28' or '... 33'
-    m = re.match(r"^(.*?)[\s,]+(\d+(?:[ab])?(?::\d+)*(?:\s*[-–]\s*\d+(?:[ab])?(?::\d+)*)?)$", s)
+    # Special case: Gevurot Hashem intro or numbered section at tail, e.g. '... 9:2' or '... 1:20-2:28' or 'Zohar 1:122a'
+    m = re.match(r"^(.*?)[\s,]+(\d+(?:[ab])?(?::\d+[ab]?)*(?:\s*[-–]\s*\d+(?:[ab])?(?::\d+[ab]?)*)?)$", s)
     if m and m.group(1).strip():
         return m.group(1).strip().rstrip(","), m.group(2).strip()
     return s, ""
@@ -1148,6 +1256,16 @@ def _resolve_prefix_he(en_prefix: str) -> str | None:
                 elif re.match(r"^Volume\s+(I+|II+|III+)$", rp):
                     vol_map = {"I": "א׳", "II": "ב׳", "III": "ג׳"}
                     rem_he.append(f"חלק {vol_map.get(rp.split()[-1], rp)}")
+                elif re.match(r"^(?:Petichta|Proem)\s+(\d+)$", rp):
+                    rem_he.append(f"פתיחתא {int_to_hebrew_gematria(int(rp.split()[-1]))}")
+                elif re.match(r"^Principle\s+(\d+)$", rp):
+                    rem_he.append(f"שורש {int_to_hebrew_gematria(int(rp.split()[-1]))}")
+                elif re.match(r"^Fifth Treatise\b", rp):
+                    m_n = re.search(r"(\d+)$", rp)
+                    suf = f" {int_to_hebrew_gematria(int(m_n.group(1)))}" if m_n else ""
+                    rem_he.append(f"שער יחוד המעשה{suf}")
+                elif re.match(r"^(?:Part\s+IV|Volume\s+Two)\b", rp):
+                    rem_he.append("חלק ד׳" if "IV" in rp else "חלק ב׳")
                 else:
                     all_ok = False
                     break

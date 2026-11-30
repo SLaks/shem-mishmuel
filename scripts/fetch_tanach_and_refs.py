@@ -1,0 +1,612 @@
+#!/usr/bin/env python3
+"""
+Fetches and indexes the complete 39-book Sefaria Tanach corpus and any on-demand
+canonical references into `local_db/sefaria_raw/` and `local_db/sefaria.sqlite`.
+
+Supports split network/local execution for strict sandboxing:
+  1. Fetch phase (requires network):
+     python scripts/fetch_tanach_and_refs.py --tanach --fetch-only
+     python scripts/fetch_tanach_and_refs.py --refs-file <path.json> --fetch-only
+  2. Local SQLite indexing phase (runs offline in sandbox):
+     python scripts/fetch_tanach_and_refs.py --tanach --index-only
+     python scripts/fetch_tanach_and_refs.py --refs-file <path.json> --index-only --out-map <map.json>
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sqlite3
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = ROOT / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import hebrew_ref_resolver as hrr  # noqa: E402
+
+RAW_DIR = ROOT / "local_db" / "sefaria_raw"
+TANACH_DIR = RAW_DIR / "tanach"
+CITED_REFS_DIR = RAW_DIR / "cited_refs"
+DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
+
+SEFARIA_API = "https://www.sefaria.org/api"
+HEADERS = {
+    "User-Agent": "ShemMiShmuelStudyApp/1.0 (Local Torah Study; Zero-Commercial)",
+    "Accept": "application/json",
+}
+
+NIKUD_CANT_RE = re.compile(r"[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4-\u05C7]")
+HTML_RE = re.compile(r"<[^>]+>")
+NON_HEB_WORDS_RE = re.compile(r"[^\u05D0-\u05EA\s]")
+
+TANACH_BOOKS: list[str] = [
+    "Genesis", "Exodus", "Leviticus", "Numbers", "Deuteronomy",
+    "Joshua", "Judges", "I Samuel", "II Samuel", "I Kings", "II Kings",
+    "Isaiah", "Jeremiah", "Ezekiel", "Hosea", "Joel", "Amos", "Obadiah",
+    "Jonah", "Micah", "Nahum", "Habakkuk", "Zephaniah", "Haggai", "Zechariah", "Malachi",
+    "Psalms", "Proverbs", "Job", "Song of Songs", "Ruth", "Lamentations",
+    "Ecclesiastes", "Esther", "Daniel", "Ezra", "Nehemiah",
+    "I Chronicles", "II Chronicles",
+]
+
+
+def safe_slug(name: str) -> str:
+    h = hashlib.sha1(name.encode("utf-8")).hexdigest()[:8]
+    stem = re.sub(r"[^A-Za-z0-9_.-]+", "_", name).strip("_")[:90]
+    return f"{stem}_{h}"
+
+
+def tanach_cache_path(book: str) -> Path:
+    stem = re.sub(r"[^A-Za-z0-9_.-]+", "_", book).strip("_")
+    return TANACH_DIR / f"{stem}.json"
+
+
+def clean_raw_keep_punct(text: str) -> str:
+    s = re.sub(r"<br\s*/?>", " ", text)
+    s = HTML_RE.sub("", s)
+    s = s.replace("&nbsp;", " ").replace("&thinsp;", " ").replace("\u200d", "").replace("\u200c", "")
+    # Normalize Ketiv/Qere markers like "(כתיב) ... (קרי)" or Sefaria pilcrow/parasha markers minimally
+    s = s.replace("\u05be", "\u05be")
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def norm_consonants(text: str) -> str:
+    s = (text or "").replace("\u05be", " ").replace("־", " ").replace("\u05c0", " ").replace("\u05c3", " ").replace("\u05c6", " ")
+    s = NIKUD_CANT_RE.sub("", s)
+    s = s.replace("אלקים", "אלהים").replace("ה'", "יהוה").replace("ה׳", "יהוה")
+    s = NON_HEB_WORDS_RE.sub(" ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def make_4grams(cons_text: str) -> str:
+    words = [w for w in cons_text.split() if len(w) >= 2]
+    if len(words) < 4:
+        return "_".join(words) if words else ""
+    return " ".join("_".join(words[i : i + 4]) for i in range(len(words) - 3))
+
+
+def ref_to_sefaria_url(ref: str) -> str:
+    r = ref.strip().replace(" ", "_").replace(":", ".")
+    return f"https://www.sefaria.org/{r}"
+
+
+def http_get_json(url: str, retries: int = 3, timeout: int = 30) -> tuple[int, Any]:
+    last_err: Exception | None = None
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                if isinstance(data, dict) and data.get("error"):
+                    return 404, data
+                return 200, data
+        except urllib.error.HTTPError as he:
+            if he.code in (400, 404):
+                try:
+                    err_body = json.loads(he.read().decode("utf-8"))
+                except Exception:
+                    err_body = {"error": f"HTTP {he.code}"}
+                return he.code, err_body
+            last_err = he
+        except Exception as e:
+            last_err = e
+        if attempt + 1 < retries:
+            time.sleep(0.8 * (2 ** attempt))
+    raise RuntimeError(f"HTTP GET failed after {retries} attempts for {url}: {last_err}")
+
+
+def fetch_single_tanach_book(book: str) -> tuple[str, int, str]:
+    cpath = tanach_cache_path(book)
+    if cpath.exists():
+        try:
+            cached = json.loads(cpath.read_text(encoding="utf-8"))
+            if cached.get("book") == book and cached.get("chapters"):
+                v_cnt = sum(len(v) for v in cached["chapters"].values())
+                return book, v_cnt, "cached"
+        except Exception:
+            pass
+
+    enc_book = urllib.parse.quote(book)
+    st, ch1_data = http_get_json(f"{SEFARIA_API}/texts/{enc_book}.1?commentary=0&context=0&pad=0")
+    if st != 200 or not isinstance(ch1_data, dict):
+        raise RuntimeError(f"Failed fetching Tanach book metadata for {book}: status={st}")
+
+    lengths = ch1_data.get("lengths") or []
+    n_chapters = int(lengths[0]) if lengths else int(ch1_data.get("length") or 1)
+    he_index_title = ch1_data.get("heIndexTitle") or ""
+
+    chapters: dict[str, list[str]] = {}
+    if n_chapters == 1:
+        he_val = ch1_data.get("he") or []
+        if isinstance(he_val, str):
+            he_val = [he_val]
+        chapters["1"] = [s if isinstance(s, str) else " ".join(str(x) for x in s) for s in he_val]
+    else:
+        # Fetch in spans of up to 35 chapters so 39 books take only ~52 calls total
+        chunk_size = 35
+        for c_start in range(1, n_chapters + 1, chunk_size):
+            c_end = min(n_chapters, c_start + chunk_size - 1)
+            span_ref = f"{book}.{c_start}-{c_end}" if c_start < c_end else f"{book}.{c_start}"
+            enc_span = urllib.parse.quote(span_ref)
+            st_s, s_data = http_get_json(f"{SEFARIA_API}/texts/{enc_span}?commentary=0&context=0&pad=0", timeout=45)
+            ok_span = False
+            if st_s == 200 and isinstance(s_data, dict):
+                he_block = s_data.get("he") or []
+                if c_start == c_end and isinstance(he_block, list) and (not he_block or isinstance(he_block[0], str)):
+                    chapters[str(c_start)] = [str(x or "") for x in he_block]
+                    ok_span = True
+                elif isinstance(he_block, list) and len(he_block) == (c_end - c_start + 1):
+                    for offset, ch_verses in enumerate(he_block):
+                        ch_num = c_start + offset
+                        if isinstance(ch_verses, str):
+                            chapters[str(ch_num)] = [ch_verses]
+                        elif isinstance(ch_verses, list):
+                            chapters[str(ch_num)] = [
+                                s if isinstance(s, str) else " ".join(str(x) for x in (s or []))
+                                for s in ch_verses
+                            ]
+                    ok_span = True
+            if not ok_span:
+                # Fallback to per-chapter fetch
+                for ch_num in range(c_start, c_end + 1):
+                    st_c, c_data = http_get_json(
+                        f"{SEFARIA_API}/texts/{urllib.parse.quote(f'{book}.{ch_num}')}?commentary=0&context=0&pad=0"
+                    )
+                    if st_c == 200 and isinstance(c_data, dict):
+                        hv = c_data.get("he") or []
+                        chapters[str(ch_num)] = [hv] if isinstance(hv, str) else [str(x or "") for x in hv]
+
+    payload = {
+        "book": book,
+        "heIndexTitle": he_index_title,
+        "n_chapters": n_chapters,
+        "chapters": chapters,
+    }
+    TANACH_DIR.mkdir(parents=True, exist_ok=True)
+    cpath.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+    v_cnt = sum(len(v) for v in chapters.values())
+    return book, v_cnt, "fetched"
+
+
+def ensure_db_schema(conn: sqlite3.Connection) -> None:
+    conn.executescript(
+        """
+        PRAGMA journal_mode = WAL;
+        PRAGMA synchronous = NORMAL;
+        CREATE TABLE IF NOT EXISTS segments (
+            sefaria_ref TEXT PRIMARY KEY,
+            sefaria_url TEXT NOT NULL,
+            book_he TEXT NOT NULL,
+            author_he TEXT NOT NULL,
+            category TEXT NOT NULL,
+            intellectual_stream TEXT NOT NULL,
+            stream_label_he TEXT NOT NULL,
+            he_text TEXT NOT NULL,
+            he_consonants TEXT NOT NULL,
+            word_count INTEGER NOT NULL,
+            he_ref TEXT NOT NULL DEFAULT ''
+        );
+        CREATE TABLE IF NOT EXISTS seg_he_refs (
+            sefaria_ref TEXT PRIMARY KEY,
+            he_ref TEXT NOT NULL
+        );
+        CREATE VIRTUAL TABLE IF NOT EXISTS segments_fts USING fts5(
+            sefaria_ref UNINDEXED,
+            he_consonants,
+            shingles_4gram
+        );
+        CREATE TABLE IF NOT EXISTS cocitations (
+            anchor_ref TEXT NOT NULL,
+            target_ref TEXT NOT NULL,
+            category TEXT NOT NULL,
+            PRIMARY KEY (anchor_ref, target_ref)
+        );
+        """
+    )
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(segments)").fetchall()}
+    if "he_ref" not in cols:
+        conn.execute("ALTER TABLE segments ADD COLUMN he_ref TEXT NOT NULL DEFAULT ''")
+
+
+def upsert_sqlite_segments(conn: sqlite3.Connection, rows: list[tuple[str, str, str, str, str, str]]) -> int:
+    """
+    Bulk upsert segments into `segments`, `seg_he_refs`, and `segments_fts` (without duplicating FTS5 rows).
+    Each input tuple: (sefaria_ref, he_text, category, book_he, author_he, he_ref_hint)
+    """
+    if not rows:
+        return 0
+    existing_fts = {r[0] for r in conn.execute("SELECT sefaria_ref FROM segments_fts").fetchall()}
+    seg_batch: list[tuple[Any, ...]] = []
+    shr_batch: list[tuple[str, str]] = []
+    fts_batch: list[tuple[str, str, str]] = []
+    seen_local: set[str] = set()
+
+    for sref, he_raw, cat, bk_he, auth_he, he_hint in rows:
+        if not sref or sref in seen_local or hrr.is_non_classical_ref(sref):
+            continue
+        cleaned = clean_raw_keep_punct(he_raw)
+        if not cleaned:
+            continue
+        cons = norm_consonants(cleaned)
+        if not cons:
+            continue
+        seen_local.add(sref)
+        shingles = make_4grams(cons)
+        wc = len(cons.split())
+        url = ref_to_sefaria_url(sref)
+        he_ref = hrr.resolve_hebrew_ref(sref, he_hint, allow_book_fallback=True)
+        seg_batch.append(
+            (sref, url, bk_he, auth_he, cat, "kabbalah_rishonim", "מקרא וחז\"ל", cleaned, cons, wc, he_ref)
+        )
+        shr_batch.append((sref, he_ref))
+        if sref not in existing_fts:
+            fts_batch.append((sref, cons, shingles))
+            existing_fts.add(sref)
+
+    if seg_batch:
+        conn.executemany(
+            "INSERT OR REPLACE INTO segments (sefaria_ref, sefaria_url, book_he, author_he, category, intellectual_stream, stream_label_he, he_text, he_consonants, word_count, he_ref) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            seg_batch,
+        )
+        conn.executemany("INSERT OR REPLACE INTO seg_he_refs (sefaria_ref, he_ref) VALUES (?,?)", shr_batch)
+    if fts_batch:
+        conn.executemany(
+            "INSERT INTO segments_fts (sefaria_ref, he_consonants, shingles_4gram) VALUES (?,?,?)",
+            fts_batch,
+        )
+    conn.commit()
+    return len(seg_batch)
+
+
+def index_cached_tanach() -> int:
+    if not TANACH_DIR.exists():
+        print("No cached Tanach directory found.")
+        return 0
+    hrr._load_local_cache(force=True)
+    conn = sqlite3.connect(str(DB_PATH))
+    ensure_db_schema(conn)
+
+    to_insert: list[tuple[str, str, str, str, str, str]] = []
+    books_count = 0
+    for fpath in sorted(TANACH_DIR.glob("*.json")):
+        doc = json.loads(fpath.read_text(encoding="utf-8"))
+        book = doc.get("book") or ""
+        if not book:
+            continue
+        books_count += 1
+        bk_he = hrr.TANACH_BOOKS_HE.get(book, (book, 0))[0]
+        chapters = doc.get("chapters") or {}
+        for ch_str, verses in chapters.items():
+            ch_num = int(ch_str)
+            for v_idx, v_txt in enumerate(verses, 1):
+                if not isinstance(v_txt, str) or not v_txt.strip():
+                    continue
+                sref = f"{book} {ch_num}:{v_idx}"
+                to_insert.append((sref, v_txt, "tanach", bk_he, "תנ\"ך", ""))
+
+    upserted = upsert_sqlite_segments(conn, to_insert)
+    tanach_total = conn.execute("SELECT COUNT(*) FROM segments WHERE category='tanach'").fetchone()[0]
+    fts_dups = conn.execute(
+        "SELECT COUNT(*) FROM (SELECT sefaria_ref FROM segments_fts GROUP BY sefaria_ref HAVING COUNT(*) > 1)"
+    ).fetchone()[0]
+    conn.close()
+    hrr._CACHE_LOADED = False
+    print(f"Indexed {books_count} Tanach books ({upserted:,} verses upserted). Total tanach rows={tanach_total:,}, FTS dups={fts_dups}.")
+    assert fts_dups == 0, f"Detected {fts_dups} duplicate FTS refs!"
+    return 0
+
+
+def flatten_jagged_text(he_data: Any, base_ref: str, start_idx: int = 1) -> list[tuple[str, str]]:
+    out: list[tuple[str, str]] = []
+    if isinstance(he_data, str):
+        cleaned = clean_raw_keep_punct(he_data)
+        if cleaned:
+            out.append((base_ref, cleaned))
+    elif isinstance(he_data, list):
+        for idx, item in enumerate(he_data, start_idx):
+            sep = ":" if re.search(r"(?:\d+|\d+[ab])$", base_ref) else " "
+            out.extend(flatten_jagged_text(item, f"{base_ref}{sep}{idx}", start_idx=1))
+    return out
+
+
+def join_jagged_text(he_data: Any) -> str:
+    if isinstance(he_data, str):
+        return clean_raw_keep_punct(he_data)
+    if isinstance(he_data, list):
+        parts = [join_jagged_text(x) for x in he_data]
+        return " ".join(p for p in parts if p).strip()
+    return ""
+
+
+def ref_aliases(sref: str) -> list[str]:
+    cands = [sref]
+    if sref.startswith("Bereshit Rabbah "):
+        cands.append("Bereishit Rabbah " + sref[len("Bereshit Rabbah "):])
+    elif sref.startswith("Bereishit Rabbah "):
+        cands.append("Bereshit Rabbah " + sref[len("Bereishit Rabbah "):])
+    if sref.startswith("Pri Tzadik"):
+        cands.append("Peri Tzadik" + sref[len("Pri Tzadik"):])
+    elif sref.startswith("Peri Tzadik"):
+        cands.append("Pri Tzadik" + sref[len("Peri Tzadik"):])
+    return list(dict.fromkeys(cands))
+
+
+def fetch_refs_list(refs_file: Path) -> int:
+    req_refs = json.loads(refs_file.read_text(encoding="utf-8"))
+    conn = sqlite3.connect(str(DB_PATH))
+    ensure_db_schema(conn)
+    existing_segs = {r[0] for r in conn.execute("SELECT sefaria_ref FROM segments").fetchall()}
+    conn.close()
+
+    CITED_REFS_DIR.mkdir(parents=True, exist_ok=True)
+    to_fetch: list[str] = []
+    cached_hits = 0
+    db_hits = 0
+
+    for raw_ref in req_refs:
+        sref = str(raw_ref or "").strip()
+        if not sref or sref.startswith("External:") or hrr.is_non_classical_ref(sref):
+            continue
+        aliases = ref_aliases(sref)
+        if any(a in existing_segs or any(es.startswith(a + ":") for es in existing_segs) for a in aliases):
+            db_hits += 1
+            continue
+        cfile = CITED_REFS_DIR / f"{safe_slug(sref)}.json"
+        if cfile.exists():
+            cached_hits += 1
+            continue
+        to_fetch.append(sref)
+
+    to_fetch = list(dict.fromkeys(to_fetch))
+    print(f"Refs requested={len(req_refs)} | in_db={db_hits} | cached={cached_hits} | to_fetch={len(to_fetch)}")
+    if not to_fetch:
+        return 0
+
+    fetched_ok = 0
+    not_found = 0
+    errors: list[tuple[str, str]] = []
+
+    def _fetch_one(sref: str) -> tuple[str, int, Any]:
+        # Try requested ref, falling back to underscore normalization if needed
+        enc = urllib.parse.quote(sref)
+        st, data = http_get_json(f"{SEFARIA_API}/texts/{enc}?commentary=0&context=0&pad=0")
+        return sref, st, data
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        futs = {pool.submit(_fetch_one, r): r for r in to_fetch}
+        for idx, fut in enumerate(as_completed(futs), 1):
+            orig = futs[fut]
+            try:
+                sref, st, data = fut.result()
+                cfile = CITED_REFS_DIR / f"{safe_slug(orig)}.json"
+                if st == 200 and isinstance(data, dict):
+                    payload = {"requested_ref": orig, "http_status": 200, "data": data}
+                    cfile.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+                    fetched_ok += 1
+                else:
+                    payload = {"requested_ref": orig, "http_status": st, "data": data}
+                    cfile.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+                    not_found += 1
+            except Exception as e:
+                errors.append((orig, str(e)))
+            if idx % 50 == 0 or idx == len(to_fetch):
+                print(f"  Progress: {idx}/{len(to_fetch)} (ok={fetched_ok}, 404={not_found}, err={len(errors)})")
+
+    if errors:
+        print(f"WARNING: {len(errors)} transient network errors: {errors[:5]}")
+        return 1 if fetched_ok == 0 and errors else 0
+    return 0
+
+
+def index_cached_cited_refs(refs_file: Path | None = None, out_map_path: Path | None = None) -> int:
+    hrr._load_local_cache(force=True)
+    conn = sqlite3.connect(str(DB_PATH))
+    ensure_db_schema(conn)
+
+    to_insert: list[tuple[str, str, str, str, str, str]] = []
+    req_to_canon: dict[str, Any] = {}
+
+    if CITED_REFS_DIR.exists():
+        for cf in sorted(CITED_REFS_DIR.glob("*.json")):
+            obj = json.loads(cf.read_text(encoding="utf-8"))
+            orig_ref = obj.get("requested_ref") or ""
+            if obj.get("http_status") != 200:
+                if orig_ref:
+                    req_to_canon[orig_ref] = {"status": "not_found", "http_status": obj.get("http_status")}
+                continue
+            data = obj.get("data") or {}
+            canon_ref = data.get("ref") or orig_ref
+            sec_ref = data.get("sectionRef") or canon_ref
+            he_ref_hint = data.get("heRef") or ""
+            he_sec_hint = data.get("heSectionRef") or ""
+            s_cat = data.get("type") or (data.get("categories") or [""])[0]
+            he_val = data.get("he")
+            if not canon_ref or hrr.is_non_classical_ref(canon_ref):
+                continue
+
+            corp_id, _slug, bk_he, _ord = hrr.resolve_book_meta(canon_ref, s_cat)
+            cat_code = hrr.citation_category_for_ref(canon_ref, s_cat)
+            auth_he = bk_he
+
+            # Handle spanning vs single vs jagged list cleanly
+            if isinstance(he_val, str) and he_val.strip():
+                to_insert.append((canon_ref, he_val, cat_code, bk_he, auth_he, he_ref_hint))
+                if orig_ref and orig_ref != canon_ref:
+                    to_insert.append((orig_ref, he_val, cat_code, bk_he, auth_he, he_ref_hint))
+            elif isinstance(he_val, list):
+                joined = join_jagged_text(he_val)
+                if joined:
+                    to_insert.append((canon_ref, joined, cat_code, bk_he, auth_he, he_ref_hint))
+                    if orig_ref and orig_ref != canon_ref:
+                        to_insert.append((orig_ref, joined, cat_code, bk_he, auth_he, he_ref_hint))
+                # Never overwrite canonical single-verse Tanach rows from cited_refs ranges;
+                # for non-Tanach lists, flatten safely respecting range start_idx.
+                if cat_code != "tanach":
+                    flat_items: list[tuple[str, str]] = []
+                    if "-" not in canon_ref:
+                        flat_items = flatten_jagged_text(he_val, canon_ref, start_idx=1)
+                    else:
+                        m_rng = re.match(r"^(.+?)([: ])(\d+)-(\d+)$", canon_ref)
+                        if m_rng and len(he_val) == int(m_rng.group(4)) - int(m_rng.group(3)) + 1:
+                            flat_items = flatten_jagged_text(he_val, m_rng.group(1), start_idx=int(m_rng.group(3)))
+                    for sub_ref, sub_txt in flat_items:
+                        if not hrr.is_non_classical_ref(sub_ref):
+                            to_insert.append((sub_ref, sub_txt, cat_code, bk_he, auth_he, ""))
+
+            if orig_ref:
+                req_to_canon[orig_ref] = {
+                    "status": "ok",
+                    "canon_ref": canon_ref,
+                    "he_ref_hint": he_ref_hint,
+                    "he_sec_hint": he_sec_hint,
+                }
+
+    # Resolve Hebrew refs carefully: register Sefaria hints into seg_he_refs first so hrr can use them
+    # even for brand-new commentary/poskim books!
+    temp_hints: list[tuple[str, str]] = []
+    for sref, _he_txt, _cat, _bk_he, _auth_he, he_hint in to_insert:
+        if he_hint and not hrr.ASCII_ALPHA_RE.search(he_hint):
+            temp_hints.append((sref, hrr._normalize_hebrew_ref(he_hint, sref)))
+    if temp_hints:
+        conn.executemany("INSERT OR IGNORE INTO seg_he_refs (sefaria_ref, he_ref) VALUES (?,?)", temp_hints)
+        conn.commit()
+        hrr._load_local_cache(force=True)
+
+    # Filter out any refs where hrr still lacks prefix mapping? NO - catch errors gracefully with allow_book_fallback=True
+    safe_rows: list[tuple[str, str, str, str, str, str]] = []
+    unresolved_labels: list[str] = []
+    for row in to_insert:
+        sref = row[0]
+        try:
+            _ = hrr.resolve_hebrew_ref(sref, row[5], allow_book_fallback=True)
+            safe_rows.append(row)
+        except Exception as e:
+            unresolved_labels.append(f"{sref}: {e}")
+
+    upserted = upsert_sqlite_segments(conn, safe_rows)
+    if out_map_path:
+        # Also include already-present refs from refs_file
+        if refs_file and refs_file.exists():
+            db_existing = {r[0]: r[1] for r in conn.execute("SELECT sefaria_ref, he_ref FROM segments").fetchall()}
+            for r in json.loads(refs_file.read_text(encoding="utf-8")):
+                rs = str(r or "").strip()
+                if rs not in req_to_canon:
+                    matched = next((a for a in ref_aliases(rs) if a in db_existing), None)
+                    if not matched:
+                        matched = next((k for k in db_existing if k.startswith(rs + ":")), None)
+                    if matched:
+                        req_to_canon[rs] = {"status": "ok", "canon_ref": matched, "he_ref_hint": db_existing[matched]}
+                    else:
+                        req_to_canon[rs] = {"status": "not_found"}
+        out_map_path.parent.mkdir(parents=True, exist_ok=True)
+        out_map_path.write_text(
+            json.dumps({"resolved": req_to_canon, "unresolved_labels": unresolved_labels}, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+
+    total_rows = conn.execute("SELECT COUNT(*) FROM segments").fetchone()[0]
+    fts_dups = conn.execute(
+        "SELECT COUNT(*) FROM (SELECT sefaria_ref FROM segments_fts GROUP BY sefaria_ref HAVING COUNT(*) > 1)"
+    ).fetchone()[0]
+    conn.close()
+    hrr._CACHE_LOADED = False
+    print(f"Indexed cited_refs ({upserted:,} segments upserted). Total SQLite={total_rows:,}, FTS dups={fts_dups}, unresolved_he_labels={len(unresolved_labels)}.")
+    if unresolved_labels:
+        print("  Sample unresolved Hebrew labels:", unresolved_labels[:10])
+    assert fts_dups == 0, f"Detected {fts_dups} duplicate FTS refs!"
+    return 0
+
+
+def run_fetch_tanach() -> int:
+    TANACH_DIR.mkdir(parents=True, exist_ok=True)
+    results: list[tuple[str, int, str]] = []
+    errors: list[tuple[str, str]] = []
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        futs = {pool.submit(fetch_single_tanach_book, bk): bk for bk in TANACH_BOOKS}
+        for fut in as_completed(futs):
+            bk = futs[fut]
+            try:
+                results.append(fut.result())
+            except Exception as e:
+                errors.append((bk, str(e)))
+    total_verses = sum(r[1] for r in results)
+    fetched_cnt = sum(1 for r in results if r[2] == "fetched")
+    cached_cnt = sum(1 for r in results if r[2] == "cached")
+    print(f"Tanach fetch complete: {len(results)}/39 books ({fetched_cnt} fetched, {cached_cnt} cached), {total_verses:,} verses.")
+    if errors:
+        print("Tanach fetch errors:", errors)
+        return 1
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Fetch & index complete Tanach and on-demand Sefaria refs.")
+    ap.add_argument("--tanach", action="store_true", help="Fetch and/or index all 39 Tanach books")
+    ap.add_argument("--refs-file", type=Path, help="JSON array of Sefaria refs to fetch and/or index")
+    ap.add_argument("--out-map", type=Path, help="Optional output resolution map JSON for --refs-file")
+    ap.add_argument("--fetch-only", action="store_true", help="Perform HTTP fetches into local_db/sefaria_raw without SQLite writes")
+    ap.add_argument("--index-only", action="store_true", help="Index local_db/sefaria_raw caches into SQLite with zero network calls")
+    args = ap.parse_args()
+
+    if not args.tanach and not args.refs_file:
+        ap.error("Specify --tanach and/or --refs-file")
+
+    do_fetch = not args.index_only
+    do_index = not args.fetch_only
+
+    if args.refs_file:
+        if do_fetch:
+            rc = fetch_refs_list(args.refs_file)
+            if rc != 0:
+                return rc
+        if do_index:
+            rc = index_cached_cited_refs(args.refs_file, args.out_map)
+            if rc != 0:
+                return rc
+
+    if args.tanach:
+        if do_fetch:
+            rc = run_fetch_tanach()
+            if rc != 0:
+                return rc
+        if do_index:
+            rc = index_cached_tanach()
+            if rc != 0:
+                return rc
+
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

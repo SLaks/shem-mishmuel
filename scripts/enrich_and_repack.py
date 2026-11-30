@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 import hebrew_ref_resolver as hrr  # noqa: E402
+import citation_zone_matcher as czm  # noqa: E402
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 PACKETS_DIR = ROOT / "local_db" / "packets"
 
@@ -355,17 +356,27 @@ def main() -> None:
             cit["category"] = hrr.citation_category_for_ref(ref, cit.get("category", ""))
             clean_cits.append(cit)
 
-        # Signature canonical phrase matcher for segments without links
+        # Signature canonical phrase matcher constrained by cue-partitioned zones
         for seg in pkt["segments"]:
             s_idx = seg["seg_index"]
             s_raw = seg["source_raw"]
+            toks_z = czm.tokenize_raw(s_raw)
+            zones_z = czm.partition_citation_zones(s_raw, toks_z)
             for phrase, s_ref, cat, excerpt in SIGNATURE_LOCI:
                 pos = s_raw.find(phrase)
                 if pos != -1:
+                    hit_zones = [z for z in zones_z if z["cs"] <= pos <= z["ce"]]
+                    if hit_zones and not any(czm.compatible_zone_for_ref(z, s_ref, 0.96) for z in hit_zones):
+                        continue
                     key = (s_idx, s_ref.split(":")[0] if "Shabbat" in s_ref else s_ref)
                     if key in seen_seg_refs:
                         continue
                     seen_seg_refs.add(key)
+                    z_anc = czm.find_zone_constrained_anchor(s_raw, excerpt, s_ref, zones_z, toks_z)
+                    if z_anc and z_anc[3] >= 0.72:
+                        anc_cs, anc_ce, anc_txt, anc_ov = z_anc
+                    else:
+                        anc_cs, anc_ce, anc_txt, anc_ov = pos, pos + len(phrase), s_raw[pos : pos + len(phrase)], 0.96
                     # Ensure s_ref is also in SQLite segments so deterministic DB check passes!
                     s_he_ref = format_sefaria_ref_he(s_ref)
                     cur.execute(
@@ -392,12 +403,12 @@ def main() -> None:
                             "display_ref_he": format_sefaria_ref_he(s_ref),
                             "category": cat,
                             "source_anchor": {
-                                "char_start": pos,
-                                "char_end": pos + len(phrase),
-                                "exact_text": s_raw[pos : pos + len(phrase)],
+                                "char_start": anc_cs,
+                                "char_end": anc_ce,
+                                "exact_text": anc_txt,
                             },
                             "canonical_excerpt_he": excerpt,
-                            "ngram_overlap": 0.96,
+                            "ngram_overlap": anc_ov,
                         }
                     )
 

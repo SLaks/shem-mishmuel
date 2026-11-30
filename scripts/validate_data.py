@@ -111,6 +111,8 @@ def validate_against_schema(
         if not isinstance(instance, str):
             errs.add(path, f"Expected string, got {type(instance).__name__}")
             return
+        if "minLength" in schema and len(instance) < schema["minLength"]:
+            errs.add(path, f"String length {len(instance)} < minLength {schema['minLength']}")
         if "pattern" in schema and not re.search(schema["pattern"], instance):
             errs.add(path, f"String '{instance}' does not match pattern {schema['pattern']}")
 
@@ -380,6 +382,39 @@ def main() -> int:
                             if rk not in kushya_ids:
                                 errs.add(f"maamar({mid}).seg[{sidx}]", f"Unknown kushya_id '{rk}'")
 
+                        editorial = seg.get("editorial")
+                        if editorial:
+                            prev_ed_end = -1
+                            for pe in editorial.get("punct_edits", []):
+                                rp = pe["raw_pos"]
+                                rlen = pe["replace_len"]
+                                ptxt = pe["text"]
+                                if rp < 0 or rp + rlen > len(raw):
+                                    errs.add(f"maamar({mid}).seg[{sidx}].editorial", f"Out-of-bounds punct_edit [{rp}+{rlen}]")
+                                if rp < prev_ed_end:
+                                    errs.add(f"maamar({mid}).seg[{sidx}].editorial", f"Unsorted/overlapping punct_edit at {rp} < {prev_ed_end}")
+                                prev_ed_end = rp + rlen
+                                if re.search(r"[\u05D0-\u05EA\u0591-\u05C7\"']", ptxt):
+                                    errs.add(f"maamar({mid}).seg[{sidx}].editorial", f"Forbidden Hebrew letter/nikud/ASCII quote in punct_edit {ptxt!r}")
+                                for rs, re_pos in rt_span_set:
+                                    if not (rp + rlen <= rs or rp >= re_pos):
+                                        errs.add(f"maamar({mid}).seg[{sidx}].editorial", f"punct_edit [{rp}:{rp+rlen}] collides with rt span [{rs}:{re_pos}]")
+                            subs = editorial.get("sub_segments", [])
+                            if subs:
+                                prev_end = 0
+                                for sb_i, sub in enumerate(subs, 1):
+                                    if sub["sub_index"] != sb_i:
+                                        errs.add(f"maamar({mid}).seg[{sidx}].editorial", f"Non-sequential sub_index {sub['sub_index']}")
+                                    rs_b, re_b = sub["raw_start"], sub["raw_end"]
+                                    if rs_b < prev_end or re_b <= rs_b or re_b > len(raw):
+                                        errs.add(f"maamar({mid}).seg[{sidx}].editorial", f"Invalid sub_segment range [{rs_b}:{re_b}]")
+                                    gap = raw[prev_end:rs_b]
+                                    if gap.strip() != "":
+                                        errs.add(f"maamar({mid}).seg[{sidx}].editorial", f"Non-whitespace text dropped between sub_segments at {prev_end}:{rs_b}: {gap!r}")
+                                    prev_end = re_b
+                                if raw[prev_end:].strip() != "":
+                                    errs.add(f"maamar({mid}).seg[{sidx}].editorial", f"Trailing text outside last sub_segment: {raw[prev_end:]!r}")
+
                     for cit in maamar["citations"]:
                         cid = cit["citation_id"]
                         all_citations_by_id[cid] = (mid, cit)
@@ -399,6 +434,14 @@ def main() -> int:
                                 f"maamar({mid}).cit({cid})",
                                 f"Anchor [{anc['char_start']}:{anc['char_end']}]='{sliced}' != '{anc['exact_text']}'",
                             )
+                        seg_subs = (seg.get("editorial") or {}).get("sub_segments", [])
+                        if seg_subs:
+                            cs_a, ce_a = anc["char_start"], anc["char_end"]
+                            if not any(sb["raw_start"] <= cs_a and ce_a <= sb["raw_end"] for sb in seg_subs):
+                                errs.add(
+                                    f"maamar({mid}).cit({cid})",
+                                    f"Citation anchor [{cs_a}:{ce_a}] crosses sub_segment boundary!",
+                                )
                         aid = cit["verification"]["audit_id"]
                         if aid not in audits_by_id:
                             errs.add(f"maamar({mid}).cit({cid})", f"Missing audit record '{aid}'")

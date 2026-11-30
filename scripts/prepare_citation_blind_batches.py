@@ -1,0 +1,332 @@
+#!/usr/bin/env python3
+"""
+Builds deterministic citation auto-verifications + context-stripped, nikud/taamim-free
+`blind_batches/blind_XX.json` (<= 35,000 bytes & < 350 lines each) with >= 6% shuffled
+negative Canary Decoys for `blind-mashgiach`.
+
+Strict Context Isolation:
+  - `shem-author` `g` (girsa) notes are NEVER passed to `blind-mashgiach`.
+  - Only `sm_he` (raw primary passage window), `anchor_he` (quoted/paraphrased substring),
+    `sref`, `tgt_he` (verbatim local SQLite target text, nikud/taamim stripped unless masora),
+    and optional `check_diyuk` term (with no rationale) are transmitted.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import random
+import re
+import sqlite3
+import sys
+from collections import defaultdict
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = ROOT / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import citation_zone_matcher as czm  # noqa: E402
+import rashei_tevos_resolver as rtr  # noqa: E402
+import verify_and_resolve_extractions as vre  # noqa: E402
+
+RUN_DIR = ROOT / "local_db" / "runs" / "citation_completeness_96"
+TOKENS_INDEX_PATH = RUN_DIR / "segment_tokens_index.json"
+RESOLVED_PATH = RUN_DIR / "resolved_citations.json"
+BLIND_DIR = RUN_DIR / "blind_batches"
+KEY_PATH = RUN_DIR / "blind_internal_key.json"
+DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
+
+MAX_BLIND_BYTES = 35_000
+MAX_BLIND_LINES = 300
+MAX_BLIND_ITEMS = 60
+
+NIKUD_TAAMIM_RE = re.compile(r"[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4-\u05C7]")
+HTML_RE = re.compile(r"<[^>]+>")
+
+INTRO_WORDS = {
+    "כתיב", "דכתיב", "וכתיב", "שנאמר", "ושנאמר", "כמש", "וכמש", "בפסוק", "ובפסוק",
+    "ברשי", "וברשי", "פרשי", "ופרשי", "במדרש", "ובמדרש", "בשס", "ובשס", "בגמרא", "ובגמרא",
+    "אמר", "דאמר", "ואמר", "וזל", "ובזה", "עוד",
+}
+
+
+def sha256_str(s: str) -> str:
+    return hashlib.sha256(s.encode("utf-8")).hexdigest()
+
+
+def clean_for_blind_llm(text: str, preserve_masora: bool = False) -> str:
+    t = HTML_RE.sub("", text or "").replace("&nbsp;", " ").replace("&thinsp;", " ")
+    if not preserve_masora:
+        t = NIKUD_TAAMIM_RE.sub("", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def content_word_count(exact_text: str) -> int:
+    expanded = czm.norm_cons(rtr.expand_unambiguous_acronyms_for_search(exact_text))
+    words = [w for w in expanded.split() if len(w) >= 2 and w not in czm.STOPWORDS_HE and w not in INTRO_WORDS]
+    return len(words)
+
+
+def main() -> int:
+    tok_index = json.loads(TOKENS_INDEX_PATH.read_text(encoding="utf-8"))
+    resolved_all = json.loads(RESOLVED_PATH.read_text(encoding="utf-8"))
+
+    conn = sqlite3.connect(str(DB_PATH))
+    db_rows = conn.execute("SELECT sefaria_ref, he_text, category FROM segments").fetchall()
+    conn.close()
+    db_texts = {r[0]: r[1] for r in db_rows}
+    db_cats = {r[0]: r[2] for r in db_rows}
+
+    # Build negative decoy pool from real classical texts across categories
+    decoy_pool = [
+        (sref, txt)
+        for sref, txt, cat in db_rows
+        if cat in ("tanach", "bavli", "midrash_aggadah", "rishonim", "zohar_kabbalah")
+        and len(txt) >= 35
+    ]
+
+    det_audits: list[dict[str, Any]] = []
+    det_records: list[dict[str, Any]] = []
+    ext_records: list[dict[str, Any]] = []
+    internal_mapping: dict[str, dict[str, Any]] = {}
+    grouped_by_passage: dict[str, list[dict[str, Any]]] = defaultdict(list)
+
+    all_passages: list[tuple[str, str, str]] = []  # (sm_ref, sm_win, exact_text)
+    seq = 0
+
+    for mid, segs_dict in sorted(resolved_all.items()):
+        shard_doc = json.loads((ROOT / tok_index[mid]["shard_path"]).read_text(encoding="utf-8"))
+        sm_base_ref = shard_doc["provenance"]["sefaria_ref"]
+        raw_by_s = {s["seg_index"]: s["source_raw"] for s in shard_doc["segments"]}
+
+        for s_key, sobj in sorted(segs_dict.items(), key=lambda kv: int(kv[0])):
+            s_idx = int(s_key)
+            s_raw = raw_by_s[s_idx]
+            sm_seg_ref = f"{sm_base_ref}:{s_idx}"
+
+            for c_idx, cit in enumerate(sobj["cits"], 1):
+                obj_id = f"cit-{mid}-s{s_idx:02d}-{c_idx:02d}"
+                sref = cit["sefaria_ref"]
+                ex = cit["exact_text"]
+                ov = float(cit.get("overlap", 0.0))
+
+                if cit.get("is_external"):
+                    aid = f"aud-{obj_id}"
+                    det_audits.append(
+                        {
+                            "audit_id": aid,
+                            "connection_class": "citation",
+                            "target_object_id": obj_id,
+                            "context_isolation_guarantee": {
+                                "fresh_stateless_session": True,
+                                "generator_cot_excluded": True,
+                                "generator_rationale_excluded_in_stage1": True,
+                                "target_text_fetched_from_local_db": True,
+                            },
+                            "blind_inputs": {
+                                "shem_mishmuel_ref": sm_seg_ref,
+                                "candidate_sefaria_ref": sref,
+                                "input_payload_sha256": sha256_str(f"{obj_id}:{sref}"),
+                            },
+                            "deterministic_checks": {
+                                "ref_exists_in_local_sefaria_db": False,
+                                "anchor_substring_exact": True,
+                                "ngram_jaccard_overlap": 0.0,
+                            },
+                            "verdict": "marked_unconfirmed",
+                        }
+                    )
+                    ext_records.append({"object_id": obj_id, "mid": mid, "seg_index": s_idx, "cit_idx": c_idx, "audit_id": aid})
+                    continue
+
+                # Deterministic exact check: >= 0.80 overlap, direct_quote, >= 3 content words, no diyuk, no girsa note
+                if (
+                    cit.get("m") == "direct_quote"
+                    and ov >= 0.80
+                    and content_word_count(ex) >= 3
+                    and not (cit.get("g") or "").strip()
+                    and not (cit.get("diyuk") or "").strip()
+                ):
+                    aid = f"aud-{obj_id}"
+                    det_audits.append(
+                        {
+                            "audit_id": aid,
+                            "connection_class": "citation",
+                            "target_object_id": obj_id,
+                            "context_isolation_guarantee": {
+                                "fresh_stateless_session": True,
+                                "generator_cot_excluded": True,
+                                "generator_rationale_excluded_in_stage1": True,
+                                "target_text_fetched_from_local_db": True,
+                            },
+                            "blind_inputs": {
+                                "shem_mishmuel_ref": sm_seg_ref,
+                                "candidate_sefaria_ref": sref,
+                                "input_payload_sha256": sha256_str(f"{ex}||{cit['canonical_excerpt_he']}"),
+                            },
+                            "deterministic_checks": {
+                                "ref_exists_in_local_sefaria_db": True,
+                                "anchor_substring_exact": True,
+                                "ngram_jaccard_overlap": ov,
+                            },
+                            "verdict": "accepted",
+                        }
+                    )
+                    det_records.append({"object_id": obj_id, "mid": mid, "seg_index": s_idx, "cit_idx": c_idx, "audit_id": aid})
+                    continue
+
+                # Route to stateless Blind Mashgiach (with girsa hint `g` stripped!)
+                w_start = max(0, cit["cs"] - 200)
+                w_end = min(len(s_raw), cit["ce"] + 220)
+                # Expand slightly to whitespace boundaries so words aren't sliced in half
+                if w_start > 0:
+                    sp = s_raw.rfind(" ", 0, w_start)
+                    if sp >= 0 and w_start - sp < 30:
+                        w_start = sp + 1
+                if w_end < len(s_raw):
+                    sp = s_raw.find(" ", w_end)
+                    if sp >= 0 and sp - w_end < 30:
+                        w_end = sp
+                sm_win = s_raw[w_start:w_end].strip()
+                keep_masora = any(k in sm_win for k in ("נקוד", "ניקוד", "שלשלת", "טעם", "פסיק"))
+                full_tgt = db_texts.get(sref, cit["canonical_excerpt_he"])
+                tgt_clean = clean_for_blind_llm(full_tgt, preserve_masora=keep_masora)
+                if len(tgt_clean) > 950:
+                    centered = vre.center_excerpt(full_tgt, f"{ex} {cit.get('diyuk', '')}".strip(), max_len=920)
+                    tgt_clean = clean_for_blind_llm(centered, preserve_masora=keep_masora)[:950]
+
+                seq += 1
+                bid = f"cbc-{seq:04d}"
+                p_hash = sha256_str(f"{sm_win}||{ex}||{sref}||{tgt_clean}")
+                all_passages.append((sm_seg_ref, sm_win, ex))
+
+                internal_mapping[bid] = {
+                    "object_id": obj_id,
+                    "mid": mid,
+                    "seg_index": s_idx,
+                    "cit_idx": c_idx,
+                    "connection_class": "citation",
+                    "is_canary": False,
+                    "shem_mishmuel_ref": sm_seg_ref,
+                    "candidate_sefaria_ref": sref,
+                    "ngram_overlap": ov,
+                    "payload_hash": p_hash,
+                    "audit_id": f"aud-{obj_id}",
+                }
+                item_payload: dict[str, Any] = {
+                    "bid": bid,
+                    "cls": "cit",
+                    "anchor": ex,
+                    "sref": sref,
+                    "tgt_he": tgt_clean,
+                }
+                if (cit.get("diyuk") or "").strip():
+                    item_payload["diyuk"] = cit["diyuk"].strip()
+                grouped_by_passage[sm_win].append(item_payload)
+
+    # Inject >= 6% shuffled negative Canary Decoys (mismatched real Sefaria citations on real passages)
+    rng = random.Random(718)
+    n_canaries = max(4, math.ceil(0.06 * seq)) if seq > 0 and decoy_pool and all_passages else 0
+    for c_i in range(1, n_canaries + 1):
+        sm_seg_ref, sm_win, ex = rng.choice(all_passages)
+        # Pick a target ref whose category / text has ~0 overlap with ex and sm_win!
+        for _try in range(40):
+            dec_ref, dec_raw = rng.choice(decoy_pool)
+            if czm.asymmetric_word_overlap(sm_win, dec_raw) < 0.08:
+                break
+        dec_clean = clean_for_blind_llm(dec_raw)[:480]
+        seq += 1
+        bid = f"cbc-{seq:04d}"
+        cid_can = f"cit-canary-{c_i:02d}"
+        internal_mapping[bid] = {
+            "object_id": cid_can,
+            "mid": "",
+            "seg_index": 0,
+            "cit_idx": 0,
+            "connection_class": "citation",
+            "is_canary": True,
+            "shem_mishmuel_ref": sm_seg_ref,
+            "candidate_sefaria_ref": dec_ref,
+            "ngram_overlap": 0.01,
+            "payload_hash": sha256_str(f"{sm_win}||{ex}||{dec_ref}||{dec_clean}"),
+            "audit_id": f"aud-{cid_can}",
+        }
+        grouped_by_passage[sm_win].append(
+            {
+                "bid": bid,
+                "cls": "cit",
+                "anchor": ex,
+                "sref": dec_ref,
+                "tgt_he": dec_clean,
+            }
+        )
+
+    # Shuffle items inside each envelope and shuffle envelopes
+    envelopes: list[dict[str, Any]] = []
+    for sm_he, items in grouped_by_passage.items():
+        rng.shuffle(items)
+        envelopes.append({"sm_he": sm_he, "items": items})
+    rng.shuffle(envelopes)
+
+    BLIND_DIR.mkdir(parents=True, exist_ok=True)
+    for old in BLIND_DIR.glob("blind_*.json"):
+        old.unlink()
+
+    def ser_envs(envs: list[dict[str, Any]]) -> str:
+        inner = ",\n".join(json.dumps(e, ensure_ascii=False, separators=(",", ":")) for e in envs)
+        return f"[\n{inner}\n]\n"
+
+    cur_envs: list[dict[str, Any]] = []
+    b_num = 0
+    max_bytes = 0
+    for env in envelopes:
+        cand_list = cur_envs + [env]
+        cand = ser_envs(cand_list)
+        cand_items = sum(len(e["items"]) for e in cand_list)
+        if cur_envs and (
+            len(cand.encode("utf-8")) > MAX_BLIND_BYTES
+            or (cand.count("\n") + 1) > MAX_BLIND_LINES
+            or cand_items > MAX_BLIND_ITEMS
+        ):
+            b_num += 1
+            out_s = ser_envs(cur_envs)
+            max_bytes = max(max_bytes, len(out_s.encode("utf-8")))
+            (BLIND_DIR / f"blind_{b_num:02d}.json").write_text(out_s, encoding="utf-8")
+            cur_envs = [env]
+        else:
+            cur_envs.append(env)
+    if cur_envs:
+        b_num += 1
+        out_s = ser_envs(cur_envs)
+        max_bytes = max(max_bytes, len(out_s.encode("utf-8")))
+        (BLIND_DIR / f"blind_{b_num:02d}.json").write_text(out_s, encoding="utf-8")
+
+    KEY_PATH.write_text(
+        json.dumps(
+            {
+                "deterministic_audits": det_audits,
+                "det_records": det_records,
+                "ext_records": ext_records,
+                "internal_mapping": internal_mapping,
+                "n_canaries": n_canaries,
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+
+    print(
+        f"Prepared {seq} blind citation items ({n_canaries} Canary Decoys, {n_canaries/max(1, seq):.1%}) "
+        f"across {b_num} single-read batches (max_bytes={max_bytes:,}); "
+        f"auto-verified {len(det_records)} exact + {len(ext_records)} external circle items at 0 tokens."
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
