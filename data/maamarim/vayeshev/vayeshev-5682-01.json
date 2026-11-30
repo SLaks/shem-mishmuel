@@ -144,10 +144,374 @@
         }
       ],
       "biur_he": "כוונתי להראות כיצד סדר הצרות והמנוחות שעברו על יעקב אבינו מקביל בכל פרטיו לסדר ארבע המלכויות שהשתעבדו בישראל: ראשית, גלות בבל וגלות פרס ומדי היו רצופות זו לזו בלא הפסק של עצמאות ביניהן, וכנגדן עברו על יעקב צרת לבן ומיד לאחריה צרת עשו בלא רווח ביניהן – צרת לבן הארמי דומה לגלות בבל (כמאמר חז\"ל 'להיכן משגרן – לבית אמם'), וצרת עשו ('פן יבוא והכני אם על בנים') דומה לגזירת המן בפרס ומדי ('להשמיד להרוג ולאבד'). ואף הכפילות שבצרת עשו – שיעקב התפלל 'הצילני נא מיד אחי מיד עשו' ופחד מקירוב האחווה המזויפת שלו יותר מאשר מחרבו – חזרה ונשנתה בגלות פרס ומדי: תחילה סעודת אחשוורוש שנועדה להכשילם בזנות ובקירוב ('מיד אחי'), ואחר כך גזירת הכליה של המן ('מיד עשו'). שנית, כשם שלאחר גלות פרס ומדי נבנה הבית השני וזכו ישראל למנוחה ולקרבת אלוקים, ובאמצע ימי מנוחתם קמה עליהם מלכות יוון עד שניצחום החשמונאים מועטים מול מרובים ושבו למנוחתם – כך בדיוק אצל יעקב אבינו: לאחר שננצל מעשו נאמר 'ויבא יעקב שלם' ובנה מזבח מתוך מנוחה ושלמות, ובאמצע מנוחתו בא מעשה דינה בשכם (כנגד גזירת היוונים 'תיבעל לטפסר תחילה'), עד שניצחום בני יעקב מועטים את המרובים כניצחון החשמונאים וחזרו למנוחתם בפרשתנו: 'וישב יעקב בארץ מגורי אביו'. ושלישית, כשם שלאחר מנוחת בית שני בא חורבן וגלות אדום בעוון שנאת חינם, כך מתוך שלוות 'וישב' נמכר יוסף מחמת שנאת חינם – עד שלבסוף חזרו ונתקבצו כל השבטים יחד ויעקב אבינו בראשם, כדוגמת קיבוץ הגלויות והגאולה העתידה במהרה בימינו אמן.",
-      "kinyan_prompt_he": "התבונן ברצף המאורעות מפרשת ויצא ועד פרשת וישב: מדוע הופיעו מעשה דינה ומכירת יוסף דווקא לאחר שכבר הגיע יעקב אל השלמות והמנוחה?"
+      "kinyan_prompt_he": "התבונן ברצף המאורעות מפרשת ויצא ועד פרשת וישב: מדוע הופיעו מעשה דינה ומכירת יוסף דווקא לאחר שכבר הגיע יעקב אל השלמות והמנוחה?",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 26,
+            "replace_len": 1,
+            "text": ":"
+          },
+          {
+            "raw_pos": 118,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 196,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 220,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 247,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 265,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 265,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 349,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 375,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 441,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 448,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 456,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 474,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 481,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 488,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 488,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 638,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 662,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 675,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 691,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 717,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 717,
+            "replace_len": 0,
+            "text": "."
+          },
+          {
+            "raw_pos": 849,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 872,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 892,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1020,
+            "replace_len": 1,
+            "text": "."
+          }
+        ],
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 266,
+            "biur_he": "כוונתי להראות כיצד סדר הצרות והמנוחות שעברו על יעקב אבינו מקביל בכל פרטיו לסדר ארבע המלכויות שהשתעבדו בישראל: ראשית, גלות בבל וגלות פרס ומדי היו רצופות זו לזו בלא הפסק של עצמאות ביניהן, וכנגדן עברו על יעקב צרת לבן ומיד לאחריה צרת עשו בלא רווח ביניהן – צרת לבן הארמי דומה לגלות בבל (כמאמר חז\"ל 'להיכן משגרן – לבית אמם'), וצרת עשו ('פן יבוא והכני אם על בנים') דומה לגזירת המן בפרס ומדי ('להשמיד להרוג ולאבד')."
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 267,
+            "raw_end": 489,
+            "biur_he": "ואף הכפילות שבצרת עשו – שיעקב התפלל 'הצילני נא מיד אחי מיד עשו' ופחד מקירוב האחווה המזויפת שלו יותר מאשר מחרבו – חזרה ונשנתה בגלות פרס ומדי: תחילה סעודת אחשוורוש שנועדה להכשילם בזנות ובקירוב ('מיד אחי'), ואחר כך גזירת הכליה של המן ('מיד עשו')."
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 490,
+            "raw_end": 1021,
+            "biur_he": "שנית, כשם שלאחר גלות פרס ומדי נבנה הבית השני וזכו ישראל למנוחה ולקרבת אלוקים, ובאמצע ימי מנוחתם קמה עליהם מלכות יוון עד שניצחום החשמונאים מועטים מול מרובים ושבו למנוחתם – כך בדיוק אצל יעקב אבינו: לאחר שננצל מעשו נאמר 'ויבא יעקב שלם' ובנה מזבח מתוך מנוחה ושלמות, ובאמצע מנוחתו בא מעשה דינה בשכם (כנגד גזירת היוונים 'תיבעל לטפסר תחילה'), עד שניצחום בני יעקב מועטים את המרובים כניצחון החשמונאים וחזרו למנוחתם בפרשתנו: 'וישב יעקב בארץ מגורי אביו'. ושלישית, כשם שלאחר מנוחת בית שני בא חורבן וגלות אדום בעוון שנאת חינם, כך מתוך שלוות 'וישב' נמכר יוסף מחמת שנאת חינם – עד שלבסוף חזרו ונתקבצו כל השבטים יחד ויעקב אבינו בראשם, כדוגמת קיבוץ הגלויות והגאולה העתידה במהרה בימינו אמן."
+          }
+        ]
+      }
     }
   ],
-  "citations": [],
+  "citations": [
+    {
+      "citation_id": "cit-vayeshev-5682-01-s02-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 196,
+        "char_end": 220,
+        "exact_text": "פן יבוא והכני אם על בנים"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית ל״ב:י״ב",
+      "sefaria_ref": "Genesis 32:12",
+      "sefaria_url": "https://www.sefaria.org/Genesis_32.12",
+      "canonical_excerpt_he": "הַצִּילֵ֥נִי נָ֛א מִיַּ֥ד אָחִ֖י מִיַּ֣ד עֵשָׂ֑ו כִּֽי־יָרֵ֤א אָנֹכִי֙ אֹת֔וֹ פֶּן־יָב֣וֹא וְהִכַּ֔נִי אֵ֖ם עַל־בָּנִֽים׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5682-01-s02-02"
+      }
+    },
+    {
+      "citation_id": "cit-vayeshev-5682-01-s02-03",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 247,
+        "char_end": 265,
+        "exact_text": "להשמיד להרוג ולאבד"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "אסתר ג׳:י״ג",
+      "sefaria_ref": "Esther 3:13",
+      "sefaria_url": "https://www.sefaria.org/Esther_3.13",
+      "canonical_excerpt_he": "וְנִשְׁל֨וֹחַ סְפָרִ֜ים בְּיַ֣ד הָרָצִים֮ אֶל־כׇּל־מְדִינ֣וֹת הַמֶּ֒לֶךְ֒ לְהַשְׁמִ֡יד לַהֲרֹ֣ג וּלְאַבֵּ֣ד אֶת־כׇּל־הַ֠יְּהוּדִ֠ים מִנַּ֨עַר וְעַד־זָקֵ֜ן טַ֤ף וְנָשִׁים֙ בְּי֣וֹם אֶחָ֔ד בִּשְׁלוֹשָׁ֥ה עָשָׂ֛ר לְחֹ֥דֶשׁ שְׁנֵים־עָשָׂ֖ר הוּא־חֹ֣דֶשׁ אֲדָ֑ר וּשְׁלָלָ֖ם לָבֽוֹז׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5682-01-s02-03"
+      }
+    },
+    {
+      "citation_id": "cit-vayeshev-5682-01-s02-05",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 456,
+        "char_end": 474,
+        "exact_text": "להשמיד להרוג ולאבד"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "אסתר ג׳:י״ג",
+      "sefaria_ref": "Esther 3:13",
+      "sefaria_url": "https://www.sefaria.org/Esther_3.13",
+      "canonical_excerpt_he": "וְנִשְׁל֨וֹחַ סְפָרִ֜ים בְּיַ֣ד הָרָצִים֮ אֶל־כׇּל־מְדִינ֣וֹת הַמֶּ֒לֶךְ֒ לְהַשְׁמִ֡יד לַהֲרֹ֣ג וּלְאַבֵּ֣ד אֶת־כׇּל־הַ֠יְּהוּדִ֠ים מִנַּ֨עַר וְעַד־זָקֵ֜ן טַ֤ף וְנָשִׁים֙ בְּי֣וֹם אֶחָ֔ד בִּשְׁלוֹשָׁ֥ה עָשָׂ֛ר לְחֹ֥דֶשׁ שְׁנֵים־עָשָׂ֖ר הוּא־חֹ֣דֶשׁ אֲדָ֑ר וּשְׁלָלָ֖ם לָבֽוֹז׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5682-01-s02-05"
+      }
+    },
+    {
+      "citation_id": "cit-vayeshev-5682-01-s02-06",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 662,
+        "char_end": 675,
+        "exact_text": "ויבא יעקב שלם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ג:י״ח",
+      "sefaria_ref": "Genesis 33:18",
+      "sefaria_url": "https://www.sefaria.org/Genesis_33.18",
+      "canonical_excerpt_he": "וַיָּבֹא֩ יַעֲקֹ֨ב שָׁלֵ֜ם עִ֣יר שְׁכֶ֗ם אֲשֶׁר֙ בְּאֶ֣רֶץ כְּנַ֔עַן בְּבֹא֖וֹ מִפַּדַּ֣ן אֲרָ֑ם וַיִּ֖חַן אֶת־פְּנֵ֥י הָעִֽיר׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5682-01-s02-06"
+      }
+    },
+    {
+      "citation_id": "cit-vayeshev-5682-01-s02-07",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 691,
+        "char_end": 717,
+        "exact_text": "ויבן שם מזבח ויקרא לו וגו'"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ג:כ׳",
+      "sefaria_ref": "Genesis 33:20",
+      "sefaria_url": "https://www.sefaria.org/Genesis_33.20",
+      "canonical_excerpt_he": "וַיַּצֶּב־שָׁ֖ם מִזְבֵּ֑חַ וַיִּ֨קְרָא־ל֔וֹ אֵ֖ל אֱלֹהֵ֥י יִשְׂרָאֵֽל׃ {ס}",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "ויצב שם מזבח"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-vayeshev-5682-01-s02-07"
+      }
+    },
+    {
+      "citation_id": "cit-vayeshev-5682-01-s02-08",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 763,
+        "char_end": 779,
+        "exact_text": "תבעל לטפסר תחילה"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "כתובות ג׳ ע״ב",
+      "sefaria_ref": "Ketubot 3b 4",
+      "sefaria_url": "https://www.sefaria.org/Ketubot_3b_4",
+      "canonical_excerpt_he": "אָמַר רַבָּה, דְּאָמְרִי: בְּתוּלָה הַנִּשֵּׂאת בְּיוֹם הָרְבִיעִי תִּיבָּעֵל לַהֶגְמוֹן תְּחִלָּה. הַאי סַכָּנָה? אוֹנֶס הוּא! מִשּׁוּם דְּאִיכָּא צְנוּעוֹת דְּמָסְרָן נַפְשַׁיְיהוּ לִקְטָלָא, וְאָתְיָין לִידֵי סַכָּנָה.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5682-01-s02-08"
+      }
+    },
+    {
+      "citation_id": "cit-vayeshev-5682-01-s02-09",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 851,
+        "char_end": 871,
+        "exact_text": "וישב בארץ מגורי אביו"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ז:א׳",
+      "sefaria_ref": "Genesis 37:1",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.1",
+      "canonical_excerpt_he": "וַיֵּ֣שֶׁב יַעֲקֹ֔ב בְּאֶ֖רֶץ מְגוּרֵ֣י אָבִ֑יו בְּאֶ֖רֶץ כְּנָֽעַן׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5682-01-s02-09"
+      }
+    },
+    {
+      "citation_id": "cit-vayeshev-5682-01-s02-10",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 872,
+        "char_end": 892,
+        "exact_text": "וצדיקים יושבים בשלוה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה פ״ד:ג׳",
+      "sefaria_ref": "Bereshit Rabbah 84:3",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.3",
+      "canonical_excerpt_he": "...נְקִיִּם יִלְעָג, אָמַר רַב אַחָא בְּשָׁעָה שֶׁהַצַּדִּיקִים יוֹשְׁבִים בְּשַׁלְוָה וּמְבַקְּשִׁים לֵישֵׁב בְּשַׁלְוָה בָּעוֹלָם הַזֶּה הַשָּׂטָן בָּא וּמְקַטְרֵג, אָמַר, לֹא דַיָין שֶׁהוּא מְתֻקָּן לָהֶם לָעוֹלָם הַבָּא אֶלָּא שֶׁהֵם מְבַקְּשִׁים לֵישֵׁב בְּשַׁלְוָה בָּעוֹלָם הַזֶּה. תֵּדַע לָךְ שֶׁהוּא כֵּן, יַעֲקֹב אָבִינוּ עַל יְדֵי שֶׁבִּקֵּשׁ לֵישֵׁב בְּשַׁלְוָה בָּעוֹלָם הַזֶּה נִזְדַּוֵּוג לוֹ שִׂטְנוֹ שֶׁל יוֹסֵף. וַיֵּשֶׁב יַעֲקֹב (איוב ג, כו): לֹא שָׁלַוְתִּי וְלֹא שָׁקַטְתִּי, לֹא שָׁלַוְתִּי מֵעֵשָׂו, וְלֹא שָׁקַטְתִּי מִלָּבָן, וְלֹא...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5682-01-s02-10"
+      }
+    }
+  ],
   "parallels": [],
   "theme_memberships": [
     {

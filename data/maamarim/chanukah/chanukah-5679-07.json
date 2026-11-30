@@ -203,7 +203,118 @@
         }
       ],
       "biur_he": "בנבואת חבקוק (ג', י\"ג) נאמר: 'מחצת ראש מבית רשע', ופירש כבוד קדושת אבי אדוני מורי ורבי זצוקלל\"ה שזהו סוד ראש חודש טבת: חודש טבת הוא מחודשיו של עשו הרשע ('ירחין דעשו'), אלא שראשו של החודש מובלע תמיד בתוך ימי הנסים של חנוכה, ובכך נכרת ונפרד ראשו מבית רשע ומתווסף על חלק הקדושה. ונראה להרחיב ולהעמיק בדברי קודשו: בעניין החטא שבגללו שלטו היוונים על ישראל יש לומר טעם נוסף – שבאותה תקופה צצה האפיקורסות בישראל וקמו כת צדוק ובייתוס שכפרו בתורה שבעל פה. והנה התורה שבכתב חתומה וסתומה על גבי קלף גשמי, ואילו התורה שבעל פה היא החכמה והפנימיות של התורה שבכתב; וכשפגמו בחכמת התורה שבעל פה, נטלו היוונים את אור החכמה מישראל לחכמות חיצוניות (ככלל שאמר אבי מורי במדרש אסתר 'תנו ימים כנגד ימים' – שכשפוגמים ישראל בדבר שבקדושה נוטלות האומות את אורו לחיצוניות), ובכוח החכמה הזו שלטו על ישראל. משגברו בית חשמונאי וניצחום, הוציאו את בילעם מפיהם – ומאז פסקו ולא קמו עוד ביוון פילוסופים וחכמים כבראשונה, וכל החכמות והנשמות הקדושות שהיו מובלעות ביוונים שבו אל ישראל! לכן מאז ואילך התרבו והתפשטו הישיבות ולימוד התורה שבעל פה בישראל, ובימי בית דינם של חשמונאים ויוסי בן יועזר החלו גזירות חכמים ושמונה עשר דבר מכוח התגברות התורה שבעל פה שהשיגו אז.",
-      "kinyan_prompt_he": "חודש טבת מכונה בקבלה כחודש שליטתו של עשו – מה מתרחש בעולמות העליונים בכך שראש חודש טבת נופל תמיד בעיצומם של ימי חנוכה?"
+      "kinyan_prompt_he": "חודש טבת מכונה בקבלה כחודש שליטתו של עשו – מה מתרחש בעולמות העליונים בכך שראש חודש טבת נופל תמיד בעיצומם של ימי חנוכה?",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 4,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 5,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 22,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 183,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 358,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 463,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 480,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 486,
+            "replace_len": 0,
+            "text": "."
+          },
+          {
+            "raw_pos": 593,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 609,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 628,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 628,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 742,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 953,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1157,
+            "replace_len": 1,
+            "text": "."
+          }
+        ],
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 184,
+            "biur_he": "בנבואת חבקוק (ג', י\"ג) נאמר: 'מחצת ראש מבית רשע', ופירש כבוד קדושת אבי אדוני מורי ורבי זצוקלל\"ה שזהו סוד ראש חודש טבת: חודש טבת הוא מחודשיו של עשו הרשע ('ירחין דעשו'), אלא שראשו של החודש מובלע תמיד בתוך ימי הנסים של חנוכה, ובכך נכרת ונפרד ראשו מבית רשע ומתווסף על חלק הקדושה."
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 185,
+            "raw_end": 359,
+            "biur_he": "ונראה להרחיב ולהעמיק בדברי קודשו: בעניין החטא שבגללו שלטו היוונים על ישראל יש לומר טעם נוסף – שבאותה תקופה צצה האפיקורסות בישראל וקמו כת צדוק ובייתוס שכפרו בתורה שבעל פה."
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 360,
+            "raw_end": 743,
+            "biur_he": "והנה התורה שבכתב חתומה וסתומה על גבי קלף גשמי, ואילו התורה שבעל פה היא החכמה והפנימיות של התורה שבכתב; וכשפגמו בחכמת התורה שבעל פה, נטלו היוונים את אור החכמה מישראל לחכמות חיצוניות (ככלל שאמר אבי מורי במדרש אסתר 'תנו ימים כנגד ימים' – שכשפוגמים ישראל בדבר שבקדושה נוטלות האומות את אורו לחיצוניות), ובכוח החכמה הזו שלטו על ישראל."
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 744,
+            "raw_end": 954,
+            "biur_he": "משגברו בית חשמונאי וניצחום, הוציאו את בילעם מפיהם – ומאז פסקו ולא קמו עוד ביוון פילוסופים וחכמים כבראשונה, וכל החכמות והנשמות הקדושות שהיו מובלעות ביוונים שבו אל ישראל!"
+          },
+          {
+            "sub_index": 5,
+            "raw_start": 955,
+            "raw_end": 1158,
+            "biur_he": "לכן מאז ואילך התרבו והתפשטו הישיבות ולימוד התורה שבעל פה בישראל, ובימי בית דינם של חשמונאים ויוסי בן יועזר החלו גזירות חכמים ושמונה עשר דבר מכוח התגברות התורה שבעל פה שהשיגו אז."
+          }
+        ]
+      }
     },
     {
       "seg_index": 3,
@@ -288,7 +399,76 @@
           "expanded_he": "על כן"
         }
       ],
-      "biur_he": "ובזה מתבאר עומק הגדרתה של מצוות נר חנוכה כ'מצוות זקנים' שאין לה שום עיקר מפורש בתורה שבכתב – להבדיל ממגילת אסתר שאמרו בירושלמי שניתנה למשה מסיני ונכתבה על ידי נביאים בכתובים: מאחר שבנס חנוכה זכו ישראל למעלת החכמה ולהתגברות כוח התורה שבעל פה, ניתן הכוח בידי הזקנים לחדש מדעתם מצווה קבועה לדורות! ומטעם זה עצמו תיקנו בנר חנוכה דין ייחודי שלא מצינו בשום מצווה אחרת ואף לא בשמיעת מגילה: 'הרואה נר חנוכה צריך לברך' (שבת כ\"ג ע\"א) – שכן ידוע בזוהר הקדוש שכוח הראייה מתייחס לספירת החכמה, ומאחר שבבחינת החכמה תיקנו הזקנים את מצוות נר חנוכה, קבעו בה גם ברכה מיוחדת על הראייה עצמה."
+      "biur_he": "ובזה מתבאר עומק הגדרתה של מצוות נר חנוכה כ'מצוות זקנים' שאין לה שום עיקר מפורש בתורה שבכתב – להבדיל ממגילת אסתר שאמרו בירושלמי שניתנה למשה מסיני ונכתבה על ידי נביאים בכתובים: מאחר שבנס חנוכה זכו ישראל למעלת החכמה ולהתגברות כוח התורה שבעל פה, ניתן הכוח בידי הזקנים לחדש מדעתם מצווה קבועה לדורות! ומטעם זה עצמו תיקנו בנר חנוכה דין ייחודי שלא מצינו בשום מצווה אחרת ואף לא בשמיעת מגילה: 'הרואה נר חנוכה צריך לברך' (שבת כ\"ג ע\"א) – שכן ידוע בזוהר הקדוש שכוח הראייה מתייחס לספירת החכמה, ומאחר שבבחינת החכמה תיקנו הזקנים את מצוות נר חנוכה, קבעו בה גם ברכה מיוחדת על הראייה עצמה.",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 47,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 57,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 99,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 101,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 116,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 165,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 241,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 334,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 351,
+            "replace_len": 1,
+            "text": ":"
+          },
+          {
+            "raw_pos": 353,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 372,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 441,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 559,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      }
     },
     {
       "seg_index": 4,
@@ -331,7 +511,36 @@
           "expanded_he": "נר חנוכה"
         }
       ],
-      "biur_he": "וממוצא הדברים עולה סגולה נפלאה במצוות נר חנוכה: באותם עוונות הפוגמים במוח שכתב הזוהר הקדוש במקצת מקומות שאין תשובה מועילה להם – הטעם הוא משום שעיקר עבודת התשובה הוא בלב, ככתוב 'ולבבו יבין ושב ורפא לו', ואין כוח הלב מגיע לתקן את פגם המוח; אבל אור נר חנוכה, שמקורו במוח החכמה עצמו, בכוחו לתקן ולטהר גם את פגמי המוח!"
+      "biur_he": "וממוצא הדברים עולה סגולה נפלאה במצוות נר חנוכה: באותם עוונות הפוגמים במוח שכתב הזוהר הקדוש במקצת מקומות שאין תשובה מועילה להם – הטעם הוא משום שעיקר עבודת התשובה הוא בלב, ככתוב 'ולבבו יבין ושב ורפא לו', ואין כוח הלב מגיע לתקן את פגם המוח; אבל אור נר חנוכה, שמקורו במוח החכמה עצמו, בכוחו לתקן ולטהר גם את פגמי המוח!",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 115,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 116,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 138,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 165,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 213,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      }
     },
     {
       "seg_index": 5,
@@ -350,7 +559,21 @@
           "expanded_he": "אפילו"
         }
       ],
-      "biur_he": "ויש להוסיף עוד, שלא את החכמה והנשמות שהיו מובלעות ביוון לבדה שאבו אז ישראל, אלא גם את הנשמות שהיו מובלעות ביתר האומות – שכן העולם כולו היה משועבד אז למלכות יוון, וכשנמשך חלק הקדושה מיוון נמשך ממילא מן האומות כולן; וכשם שהיה אז, כן מתעורר הדבר בכל שנה ושנה בזמן הזה – שנשמות וניצוצות קדושים הטבועים בין האומות נמשכים מהן ושבים אל הקדושה."
+      "biur_he": "ויש להוסיף עוד, שלא את החכמה והנשמות שהיו מובלעות ביוון לבדה שאבו אז ישראל, אלא גם את הנשמות שהיו מובלעות ביתר האומות – שכן העולם כולו היה משועבד אז למלכות יוון, וכשנמשך חלק הקדושה מיוון נמשך ממילא מן האומות כולן; וכשם שהיה אז, כן מתעורר הדבר בכל שנה ושנה בזמן הזה – שנשמות וניצוצות קדושים הטבועים בין האומות נמשכים מהן ושבים אל הקדושה.",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 192,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 289,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      }
     },
     {
       "seg_index": 6,
@@ -393,7 +616,86 @@
           "expanded_he": "תלמידי חכמים"
         }
       ],
-      "biur_he": "והנה בעשו הרשע היו טבועות נשמות גבוהות מאוד (שיצאו ממנו ברבות הדורות כגרי צדק), ועד קץ הימים עדיין נותרו בעשו חלקי קדושה; וכאשר יושלם בירורם ויצאו כולם מתוכו יגיע גמר התיקון ויתקיים הכתוב (עובדיה א', י\"ח) 'ולא יהיה שריד לבית עשו' – שכבר פירשנו על פי מאמר חז\"ל 'אין שריד אלא תלמידי חכמים' שחלקי הקדושה נקראים 'שריד', היינו שלא ייוותר עוד בעשו שום ניצוץ קדושה שטרם נתברר."
+      "biur_he": "והנה בעשו הרשע היו טבועות נשמות גבוהות מאוד (שיצאו ממנו ברבות הדורות כגרי צדק), ועד קץ הימים עדיין נותרו בעשו חלקי קדושה; וכאשר יושלם בירורם ויצאו כולם מתוכו יגיע גמר התיקון ויתקיים הכתוב (עובדיה א', י\"ח) 'ולא יהיה שריד לבית עשו' – שכבר פירשנו על פי מאמר חז\"ל 'אין שריד אלא תלמידי חכמים' שחלקי הקדושה נקראים 'שריד', היינו שלא ייוותר עוד בעשו שום ניצוץ קדושה שטרם נתברר.",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 156,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 178,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 178,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 202,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 217,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 234,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 240,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 241,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 261,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 261,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 279,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 301,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 322,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 326,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 393,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      }
     },
     {
       "seg_index": 7,
@@ -448,7 +750,61 @@
           "expanded_he": "זכר צדיק וקדוש לברכה לחיי העולם הבא"
         }
       ],
-      "biur_he": "והנה המגיד הקדוש הרבי רבי בער ממעזריטש זצוקלל\"ה פירש את הכתוב בעשו 'כי ציד בפיו': שכל הנשמות וחלקי הקדושה שניצודו אצל עשו הוחזקו ב'פיו' – דהיינו בראשו בלבד – ולא נכנס מהם מאומה אל לבו, שכן שמר עשו על לבו לבל ייכנס אליו ניצוץ קדוש שיעוררהו להטיב את מעשיו (ומשום כך רק ראשו של עשו נטמן במערת המכפלה בעיטפו של יצחק). ולפי זה מאירים דברי אבי מורי בתכלית העומק: כאשר מגיע חודש טבת – שהוא מ'ירחין דעשו' – מתעורר עשו להתחזק ולהרים ראש מכוח אותם חלקי קדושה המובלעים בראשו; אולם מאחר שראש החודש חל בעיצומם של ימי חנוכה – שהם עת שאיבת ניצוצות הקדושה המפוזרים בין האומות – מיד נשלפים ויוצאים מראשו של עשו אותם חלקי קדושה עצמם שעליהם ביקש להישען, ושבים אל הקדושה! וכך נוהג הדבר בכל שנה ושנה בראש חודש טבת לקיים 'מחצת ראש מבית רשע' – וכל הדברים הללו גנוזים בדברי קודשו של אבי אדוני מורי ורבי זצוקלל\"ה."
+      "biur_he": "והנה המגיד הקדוש הרבי רבי בער ממעזריטש זצוקלל\"ה פירש את הכתוב בעשו 'כי ציד בפיו': שכל הנשמות וחלקי הקדושה שניצודו אצל עשו הוחזקו ב'פיו' – דהיינו בראשו בלבד – ולא נכנס מהם מאומה אל לבו, שכן שמר עשו על לבו לבל ייכנס אליו ניצוץ קדוש שיעוררהו להטיב את מעשיו (ומשום כך רק ראשו של עשו נטמן במערת המכפלה בעיטפו של יצחק). ולפי זה מאירים דברי אבי מורי בתכלית העומק: כאשר מגיע חודש טבת – שהוא מ'ירחין דעשו' – מתעורר עשו להתחזק ולהרים ראש מכוח אותם חלקי קדושה המובלעים בראשו; אולם מאחר שראש החודש חל בעיצומם של ימי חנוכה – שהם עת שאיבת ניצוצות הקדושה המפוזרים בין האומות – מיד נשלפים ויוצאים מראשו של עשו אותם חלקי קדושה עצמם שעליהם ביקש להישען, ושבים אל הקדושה! וכך נוהג הדבר בכל שנה ושנה בראש חודש טבת לקיים 'מחצת ראש מבית רשע' – וכל הדברים הללו גנוזים בדברי קודשו של אבי אדוני מורי ורבי זצוקלל\"ה.",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 47,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 48,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 59,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 278,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 520,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 628,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 629,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 646,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 646,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 708,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      }
     },
     {
       "seg_index": 8,
@@ -503,10 +859,583 @@
           "expanded_he": "במהרה בימינו"
         }
       ],
-      "biur_he": "ונראה שמחיצת ראשו של עשו בחנוכה הייתה הכנה נפלאה שהקדים הקדוש ברוך הוא לקראת גלות אדום ורומי: שאלמלא נמחץ כבר עם מפלת היוונים כוח 'המוח שבראש' של עשו, הייתה מלכות רומי תקיפה כל כך גם בבחינת המוח עד שלא היו ישראל יכולים לעמוד חלילה בגזירותיה; אך מאחר שכבר נמחץ ראשו בחנוכה ונתקיים בישראל 'הוא ישופך ראש', נכנסו ישראל לגלות בשלום ועתידים לצאת ממנה בשלום במהרה בימינו אמן."
+      "biur_he": "ונראה שמחיצת ראשו של עשו בחנוכה הייתה הכנה נפלאה שהקדים הקדוש ברוך הוא לקראת גלות אדום ורומי: שאלמלא נמחץ כבר עם מפלת היוונים כוח 'המוח שבראש' של עשו, הייתה מלכות רומי תקיפה כל כך גם בבחינת המוח עד שלא היו ישראל יכולים לעמוד חלילה בגזירותיה; אך מאחר שכבר נמחץ ראשו בחנוכה ונתקיים בישראל 'הוא ישופך ראש', נכנסו ישראל לגלות בשלום ועתידים לצאת ממנה בשלום במהרה בימינו אמן.",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 183,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 225,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 238,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 284,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      }
     }
   ],
-  "citations": [],
+  "citations": [
+    {
+      "citation_id": "cit-chanukah-5679-07-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 22,
+        "exact_text": "כתיב מחצת ראש מבית רשע"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "חבקוק ג׳:י״ג",
+      "sefaria_ref": "Habakkuk 3:13",
+      "sefaria_url": "https://www.sefaria.org/Habakkuk_3.13",
+      "canonical_excerpt_he": "יָצָ֙אתָ֙ לְיֵ֣שַׁע עַמֶּ֔ךָ לְיֵ֖שַׁע אֶת־מְשִׁיחֶ֑ךָ מָחַ֤צְתָּ רֹּאשׁ֙ מִבֵּ֣ית רָשָׁ֔ע עָר֛וֹת יְס֥וֹד עַד־צַוָּ֖אר סֶֽלָה׃ {פ}",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5679-07-s02-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-07-s02-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 23,
+        "char_end": 183,
+        "exact_text": "והגיד כ\"ק אבי אדומו\"ר זצללה\"ה דכך הוא ענין ר\"ח טבת שהוא מירחין דעשו, וראשו של חודש זה מובלע בחנוכה ימי נסים, ונעשה ראשו נפרד מבית רשע וניתוסף על חלק הקדושה עכ\"ד"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "אבני נזר",
+      "sefaria_ref": "External:אבני נזר",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5679-07-s02-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-07-s02-03",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 325,
+        "char_end": 358,
+        "exact_text": "כח צדוק ובייתוס שכפרו בתורה שבע\"פ"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "אבות דרבי נתן ה׳:ב׳",
+      "sefaria_ref": "Avot DeRabbi Natan 5:2",
+      "sefaria_url": "https://www.sefaria.org/Avot_DeRabbi_Natan_5.2",
+      "canonical_excerpt_he": "אנטיגנוס איש סוכו היו לו שני תלמידים שהיו שונין בדבריו והיו שונים לתלמידים ותלמידים לתלמידיהם עמדו ודקדקו אחריהן ואמרו מה ראו אבותינו לומר [דבר זה] אפשר שיעשה פועל מלאכה כל היום ולא יטול שכרו ערבית אלא אילו היו יודעין אבותינו שיש עולם [אחר] ויש תחיית המתים לא היו אומרים כך. עמדו ופירשו מן התורה ונפרצו מהם שתי פרצות צדוקין וביתוסין צדוקים על שום צדוק ביתוסין על שום ביתוס. והיו משתמשין בכלי כסף וכלי זהב כל ימיהם שלא היתה דעתן גסה עליהם אלא צדוקים אומרים מסורת הוא ביד פרושים שהן מצערין עצמן בעוה״ז ובעוה״ב אין להם כלום:",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "צ\"ל 'כת' (בדפוס 'כח')"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5679-07-s02-03"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-07-s02-04",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 463,
+        "char_end": 480,
+        "exact_text": "שה' בחכמה יסד ארץ"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "משלי ג׳:י״ט",
+      "sefaria_ref": "Proverbs 3:19",
+      "sefaria_url": "https://www.sefaria.org/Proverbs_3.19",
+      "canonical_excerpt_he": "יְֽהֹוָ֗ה בְּחׇכְמָ֥ה יָסַד־אָ֑רֶץ כּוֹנֵ֥ן שָׁ֝מַ֗יִם בִּתְבוּנָֽה׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-07-s02-04"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-07-s02-05",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 569,
+        "char_end": 592,
+        "exact_text": "כ\"ק אבי אדומו\"ר זצללה\"ה"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "explicit_locus",
+      "usage_role": "proof_text",
+      "display_ref_he": "אבני נזר",
+      "sefaria_ref": "External:אבני נזר",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5679-07-s02-05"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-07-s02-06",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 593,
+        "char_end": 628,
+        "exact_text": "בדברי המדרש אסתר תנו ימים כנגד ימים"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "אסתר רבה א׳:י׳",
+      "sefaria_ref": "Esther Rabbah 1:10",
+      "sefaria_url": "https://www.sefaria.org/Esther_Rabbah_1.10",
+      "canonical_excerpt_he": "בַּיָּמִים הָהֵם (אסתר א, ב), זֶה הוּא אֶחָד מִן הַמְּקוֹמוֹת שֶׁהָיוּ מַלְאֲכֵי הַשָּׁרֵת מְדַדִּין פִּיתְקִין לִפְנֵי הַקָּדוֹשׁ בָּרוּךְ הוּא, שֶׁהָיוּ אוֹמְרִים לְפָנָיו רִבּוֹנוֹ שֶׁל עוֹלָם, בֵּית הַמִּקְדָּשׁ חָרֵב וְרָשָׁע זֶה יוֹשֵׁב וְעוֹשֶׂה מַרְזֵיחִין. אָמַר לָהֶם תְּנוּ יָמִים כְּנֶגֶד יָמִים, הֲדָא הוּא דִכְתִיב (נחמיה יג, טו): בַּיָּמִים הָהֵמָּה רָאִיתִי בִיהוּדָה דֹּרְכִים גִּתּוֹת בַּשַּׁבָּת וגו'. רַבִּי חֶלְבּוֹ אָמַר אַלְּלָא וַוי הָיוּ אוֹתָן הַיָּמִים. אָמַר רַב בֵּיבַי הָהֵם, הָהּ לְאוֹתָן הַיָּמִים. הָאֵיךְ מָה דְאַתְּ אָמַר...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-07-s02-06"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-07-s02-07",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 780,
+        "char_end": 804,
+        "exact_text": "הוציאו את בלעם מתוך פיהם"
+      },
+      "category": "tanach",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "ירמיהו נ״א:מ״ד",
+      "sefaria_ref": "Jeremiah 51:44",
+      "sefaria_url": "https://www.sefaria.org/Jeremiah_51.44",
+      "canonical_excerpt_he": "וּפָקַדְתִּ֨י עַל־בֵּ֜ל בְּבָבֶ֗ל וְהֹצֵאתִ֤י אֶת־בִּלְעוֹ֙ מִפִּ֔יו וְלֹא־יִנְהֲר֥וּ אֵלָ֛יו ע֖וֹד גּוֹיִ֑ם גַּם־חוֹמַ֥ת בָּבֶ֖ל נָפָֽלָה׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-07-s02-07"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-07-s02-08",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 926,
+        "char_end": 953,
+        "exact_text": "לנובלות חכמה שלמעלה זו תורה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה י״ז:ה׳",
+      "sefaria_ref": "Bereshit Rabbah 17:5",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_17.5",
+      "canonical_excerpt_he": "...וְתַרְדֵּמָה נָפְלָה עַל אַבְרָם. תַּרְדֵּמַת מַרְמִיטָה (שמואל א כו, יב): אֵין רֹאֶה וְאֵין יוֹדֵעַ וְאֵין מֵקִיץ כִּי כֻלָּם יְשֵׁנִים כִּי תַּרְדֵּמַת ה' נָפְלָה עֲלֵיהֶם. רַבָּנָן אָמְרֵי אַף תַּרְדֵּמָה שֶׁל שְׁטוּת, דִּכְתִיב (ישעיה כט, י): כִּי נָסַךְ עֲלֵיכֶם ה' רוּחַ תַּרְדֵּמָה. רַבִּי חֲנִינָא בַּר יִצְחָק אָמַר שָׁלשׁ נוֹבְלוֹת הֵן, נוֹבֶלֶת מִיתָה, שֵׁנָה. נוֹבֶלֶת נְבוּאָה, חֲלוֹם. נוֹבֶלֶת הָעוֹלָם הַבָּא, שַׁבָּת. רַבִּי אָבִין מוֹסִיף עוֹד תַּרְתֵּין, נוֹבֶלֶת אוֹרָה שֶׁל מַעְלָה, גַּלְגַּל חַמָּה. נוֹבֶלֶת חָכְמָה שֶׁל מַעְלָה, תּוֹרָה.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-07-s02-08"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-07-s02-10",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1038,
+        "char_end": 1075,
+        "exact_text": "וי\"ח דבר התחילו אז בימי יוסי בן יועזר"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת י״ג ע״ב",
+      "sefaria_ref": "Shabbat 13b",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_13b",
+      "canonical_excerpt_he": "...וְהָיְתָה מְסִיחָה כׇּל אוֹתוֹ מְאוֹרָע. וְאָמַרְתִּי לָהּ: בִּתִּי, בִּימֵי נִדּוּתֵךְ מַה הוּא אֶצְלֵךְ? אָמְרָה לִי: חַס וְשָׁלוֹם, אֲפִילּוּ בְּאֶצְבַּע קְטַנָּה לֹא נָגַע [בִּי]. בִּימֵי לִבּוּנִיךָ מַהוּ אֶצְלֵךְ? אָכַל עִמִּי וְשָׁתָה עִמִּי וְיָשַׁן עִמִּי בְּקֵירוּב בָּשָׂר, וְלֹא עָלְתָה דַּעְתּוֹ עַל דָּבָר אַחֵר. וְאָמַרְתִּי לָהּ: בָּרוּךְ הַמָּקוֹם שֶׁהֲרָגוֹ, שֶׁלֹּא נָשָׂא פָּנִים לַתּוֹרָה. שֶׁהֲרֵי אָמְרָה תּוֹרָה: ״וְאֶל אִשָּׁה בְּנִדַּת טוּמְאָתָהּ לֹא תִקְרַב״. כִּי אֲתָא רַב דִּימִי, אָמַר: מִטָּה חֲדָא הֲוַאי. בְּמַעְרְבָא...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-07-s02-10"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-07-s03-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 101,
+        "char_end": 165,
+        "exact_text": "שבירושלמי מגילה זאת ניתנה למשה מסיני אלא שאין מוקדם ומאוחר בתורה"
+      },
+      "category": "yerushalmi",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ירושלמי מגילה א׳:ה׳",
+      "sefaria_ref": "Jerusalem Talmud Megillah 1:5",
+      "sefaria_url": "https://www.sefaria.org/Jerusalem_Talmud_Megillah_1.5",
+      "canonical_excerpt_he": "...דִכְתִיב וַיֹּאמֶר יי אֶל מֹשֶׁה כְּתוֹב זֹאת זִכָּרוֹן בַּסֵּפֶר. זֹאת תּוֹרָה. כְּמַה דְתֵימַר וְזֹאת הַתּוֹרָה אֲשֶׁר שָׂם מֹשֶׁה לִפְנֵי בְּנֵי יִשְׂרָאֵל. זִכָּרוֹן אֵילוּ הַנְּבִיאִים. וַיִּכָּתֵב סֵפֶר זִכָּרוֹן לְפָנָיו לְיִרְאֵי יי וגו׳. בַּסֵּפֶר אֵילּוּ הַכְּתוּבִים. וּמַאֲמַר אֶסְתֵּר קִיַים אֶת דִּבְרֵי הַפּוּרִים הָאֵלֶּה וְנִכְתָּב בַּסֵּפֶר. רַב וְרִבִּי חֲנִינָה וְרִבִּי יוֹנָתָן וּבַר קַפָּרָא וְרִבִּי יְהוּשֻׁעַ בֶּן לֵוִי אָמְרוּ. הַמְגִילָּה הַזֹּאת נֶאֶמְרָה לָמֹשֶׁה מִסִּינַי. אֶלָּא שֶׁאֵין מוּקְדָּם וּמְאוּחָר בַּתּוֹרָה. רִבִּי...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-07-s03-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-07-s03-02",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 353,
+        "char_end": 372,
+        "exact_text": "הרואה נ\"ח צריך לברך"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת כ״ג ע״א",
+      "sefaria_ref": "Shabbat 23a 6",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_23a_6",
+      "canonical_excerpt_he": "אָמַר רַב חִיָּיא בַּר אָשֵׁי אָמַר רַב: הַמַּדְלִיק נֵר שֶׁל חֲנוּכָּה צָרִיךְ לְבָרֵךְ. וְרַב יִרְמְיָה אָמַר: הָרוֹאֶה נֵר שֶׁל חֲנוּכָּה צָרִיךְ לְבָרֵךְ. אָמַר רַב יְהוּדָה: יוֹם רִאשׁוֹן, הָרוֹאֶה מְבָרֵךְ שְׁתַּיִם, וּמַדְלִיק מְבָרֵךְ שָׁלֹשׁ. מִכָּאן וְאֵילָךְ, מַדְלִיק מְבָרֵךְ שְׁתַּיִם, וְרוֹאֶה מְבָרֵךְ אַחַת. מַאי מְמַעֵט? מְמַעֵט זְמַן: וְנִימְעוֹט נֵס! — נֵס כׇּל יוֹמֵי אִיתֵיהּ.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5679-07-s03-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-07-s04-02",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 111,
+        "char_end": 138,
+        "exact_text": "כמ\"ש ולבבו יבין ושב ורפא לו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ישעיהו ו׳:י׳",
+      "sefaria_ref": "Isaiah 6:10",
+      "sefaria_url": "https://www.sefaria.org/Isaiah_6.10",
+      "canonical_excerpt_he": "הַשְׁמֵן֙ לֵב־הָעָ֣ם הַזֶּ֔ה וְאׇזְנָ֥יו הַכְבֵּ֖ד וְעֵינָ֣יו הָשַׁ֑ע פֶּן־יִרְאֶ֨ה בְעֵינָ֜יו וּבְאׇזְנָ֣יו יִשְׁמָ֗ע וּלְבָב֥וֹ יָבִ֛ין וָשָׁ֖ב וְרָ֥פָא לֽוֹ׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-07-s04-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-07-s06-01",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 156,
+        "char_end": 178,
+        "exact_text": "ולא יהי' שריד לבית עשו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "עובדיה א׳:י״ח",
+      "sefaria_ref": "Obadiah 1:18",
+      "sefaria_url": "https://www.sefaria.org/Obadiah_1.18",
+      "canonical_excerpt_he": "וְהָיָה֩ בֵית־יַעֲקֹ֨ב אֵ֜שׁ וּבֵ֧ית יוֹסֵ֣ף לֶהָבָ֗ה וּבֵ֤ית עֵשָׂו֙ לְקַ֔שׁ וְדָלְק֥וּ בָהֶ֖ם וַאֲכָל֑וּם וְלֹֽא־יִֽהְיֶ֤ה שָׂרִיד֙ לְבֵ֣ית עֵשָׂ֔ו כִּ֥י יְהֹוָ֖ה דִּבֵּֽר׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-07-s06-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-07-s06-02",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 202,
+        "char_end": 234,
+        "exact_text": "עפ\"י דבריהם ז\"ל אין שריד אלא ת\"ח"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "סנהדרין צ״ב ע״א",
+      "sefaria_ref": "Sanhedrin 92a 15",
+      "sefaria_url": "https://www.sefaria.org/Sanhedrin_92a_15",
+      "canonical_excerpt_he": "וְאָמַר רַבִּי אֶלְעָזָר: כׇּל בַּיִת שֶׁאֵין דִּבְרֵי תוֹרָה נִשְׁמָעִים בּוֹ בַּלַּיְלָה, אֵשׁ אוֹכַלְתּוֹ, שֶׁנֶּאֱמַר: ״כׇּל חֹשֶׁךְ טָמוּן לִצְפּוּנָיו תְּאׇכְלֵהוּ אֵשׁ לֹא נֻפָּח יֵרַע שָׂרִיד בְּאׇהֳלוֹ״. אֵין שָׂרִיד אֶלָּא תַּלְמִיד חָכָם, שֶׁנֶּאֱמַר: ״וּבַשְּׂרִידִים אֲשֶׁר ה׳ קֹרֵא״.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-07-s06-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-07-s06-03",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 235,
+        "char_end": 261,
+        "exact_text": "שנאמר ובשרידים אשר ה' קורא"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "יואל ג׳:ה׳",
+      "sefaria_ref": "Joel 3:5",
+      "sefaria_url": "https://www.sefaria.org/Joel_3.5",
+      "canonical_excerpt_he": "וְהָיָ֗ה כֹּ֧ל אֲשֶׁר־יִקְרָ֛א בְּשֵׁ֥ם יְהֹוָ֖ה יִמָּלֵ֑ט כִּ֠י בְּהַר־צִיּ֨וֹן וּבִירוּשָׁלַ֜͏ִם תִּהְיֶ֣ה פְלֵיטָ֗ה כַּֽאֲשֶׁר֙ אָמַ֣ר יְהֹוָ֔ה וּבַ֨שְּׂרִידִ֔ים אֲשֶׁ֥ר יְהֹוָ֖ה קֹרֵֽא׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5679-07-s06-03"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-07-s06-04",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 279,
+        "char_end": 301,
+        "exact_text": "ולא יהי' שריד לבית עשו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "עובדיה א׳:י״ח",
+      "sefaria_ref": "Obadiah 1:18",
+      "sefaria_url": "https://www.sefaria.org/Obadiah_1.18",
+      "canonical_excerpt_he": "וְהָיָה֩ בֵית־יַעֲקֹ֨ב אֵ֜שׁ וּבֵ֧ית יוֹסֵ֣ף לֶהָבָ֗ה וּבֵ֤ית עֵשָׂו֙ לְקַ֔שׁ וְדָלְק֥וּ בָהֶ֖ם וַאֲכָל֑וּם וְלֹֽא־יִֽהְיֶ֤ה שָׂרִיד֙ לְבֵ֣ית עֵשָׂ֔ו כִּ֥י יְהֹוָ֖ה דִּבֵּֽר׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-07-s06-04"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-07-s07-02",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 42,
+        "char_end": 59,
+        "exact_text": "בפסוק כי ציד בפיו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית כ״ה:כ״ח",
+      "sefaria_ref": "Genesis 25:28",
+      "sefaria_url": "https://www.sefaria.org/Genesis_25.28",
+      "canonical_excerpt_he": "וַיֶּאֱהַ֥ב יִצְחָ֛ק אֶת־עֵשָׂ֖ו כִּי־צַ֣יִד בְּפִ֑יו וְרִבְקָ֖ה אֹהֶ֥בֶת אֶֽת־יַעֲקֹֽב׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-07-s07-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-07-s07-01",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 5,
+        "char_end": 278,
+        "exact_text": "הגיד המגיד הקדוש הרבי ר' בער זצללה\"ה בפסוק כי ציד בפיו, דהיינו שכל הנשמות וחלקי הקדושה שהיו ניצודים אצלו הכל הי' בפיו לבד והיינו בראשו ולא נכנס ללבו כלום, וע\"כ ראשו מונח במערת המכפלה בעיטפי' דיצחק, והוסיף לומר שהי' משמר את לבו שלא יכנוס בו מאחת מאלה שלא יעוררהו להטיב מעשיו"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "מגיד דבריו ליעקב צ׳:א׳",
+      "sefaria_ref": "Maggid Devarav leYaakov 90:1",
+      "sefaria_url": "https://www.sefaria.org/Maggid_Devarav_leYaakov_90.1",
+      "canonical_excerpt_he": "כי ציד בפיו. זה ידוע שגם בעשו היו כמה ניצוצות קדושות שיצאו מהם אח\"כ ר\"מ ור\"ע ושמעיה ואבטליון ושאר גרים. אך עשו היה כובש כל ניצוצות קדושות בפיו וירא להורידם לגופו פן תכפנו ותשיבנו לטובה וזהו כי ציד בפיו ר\"ל כיון שהיו בו בשביה ממש היו רק בפיו לא בפנימיות הגוף ובשביל זה היה יצחק טעה בו כי בשעה שהיה מדבר עמו היה מדבר בניצוצת הקדושות שהיה בפיו וזהו ג\"כ פי' יחרוך דמיה צידו. אל הוא המשכה מאלופי של עולם לג' קוים ואל בפתח הוא נמשך מהם בחכמה והחכמה מאין תמצא לכן אל פי' לא ודו\"ק.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "עיקר הדרוש מופיע במגיד דבריו ליעקב צ׳ א׳, אך שם נאמר 'לא בפנימיות הגוף' ו'להורידם לגופו' (ולא 'בראשו' ו'ללבו'), וכן אין שם הזכרת קבורת ראשו במערת המכפלה."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5679-07-s07-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-07-s07-04",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 623,
+        "char_end": 646,
+        "exact_text": "שנאמר מחצת ראש מבית רשע"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "חבקוק ג׳:י״ג",
+      "sefaria_ref": "Habakkuk 3:13",
+      "sefaria_url": "https://www.sefaria.org/Habakkuk_3.13",
+      "canonical_excerpt_he": "יָצָ֙אתָ֙ לְיֵ֣שַׁע עַמֶּ֔ךָ לְיֵ֖שַׁע אֶת־מְשִׁיחֶ֑ךָ מָחַ֤צְתָּ רֹּאשׁ֙ מִבֵּ֣ית רָשָׁ֔ע עָר֛וֹת יְס֥וֹד עַד־צַוָּ֖אר סֶֽלָה׃ {פ}",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5679-07-s07-04"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-07-s07-05",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 671,
+        "char_end": 708,
+        "exact_text": "בדברי קודש של כ\"ק אבי אדומו\"ר זצללה\"ה"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "explicit_locus",
+      "usage_role": "proof_text",
+      "display_ref_he": "אבני נזר",
+      "sefaria_ref": "External:אבני נזר",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5679-07-s07-05"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-07-s08-01",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 225,
+        "char_end": 238,
+        "exact_text": "הוא ישופך ראש"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ג׳:ט״ו",
+      "sefaria_ref": "Genesis 3:15",
+      "sefaria_url": "https://www.sefaria.org/Genesis_3.15",
+      "canonical_excerpt_he": "וְאֵיבָ֣ה ׀ אָשִׁ֗ית בֵּֽינְךָ֙ וּבֵ֣ין הָֽאִשָּׁ֔ה וּבֵ֥ין זַרְעֲךָ֖ וּבֵ֣ין זַרְעָ֑הּ ה֚וּא יְשׁוּפְךָ֣ רֹ֔אשׁ וְאַתָּ֖ה תְּשׁוּפֶ֥נּוּ עָקֵֽב׃ {ס}",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-07-s08-01"
+      }
+    }
+  ],
   "parallels": [
     {
       "parallel_id": "par-chanukah-5679-07-01",

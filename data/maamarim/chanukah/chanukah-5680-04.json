@@ -182,7 +182,101 @@
         }
       ],
       "biur_he": "יש לבאר את העניין ההלכתי שבערב שבת מקדימים הדלקת נר חנוכה להדלקת נר של שבת, ואילו במוצאי שבת מנהגנו להקדים את ההבדלה להדלקת נר חנוכה. תחילה נתבונן בלשון 'על הנסים': \"רבת את ריבם\" – לשון 'ריב' ומריבה אינו מורה עדיין על ניצחון ועשיית דין ברשעים, אלא כעניין הכתוב \"כי יהיה ריב בין אנשים\", היינו טוען ונטען זה מול זה כשעדיין יכול הניצחון להיות לזה כמו לזה! וכבר ביארנו שמאחר שהיוונים החשיכו את עיניהם של ישראל ודיכאו לארץ את חיותם, נעשתה נפשם שפלה ונכנעת לסבול את עול גזירותיהם, עד שלא הרהיבו עוז בנפשם כלל לחשוב שיש להם 'ריב' ומאבק עמהם, וכל תקוותם היתה רק ליהרג על קדושת שמו יתברך. אולם השם יתברך אימץ את רוחם והגביה את נפשם עד שהחלו להחשיב את עצמם ל'בעלי ריב' העומדים במערכה מול היוונים! והדבר דומה למה שהגיד כבוד קדושת אדמו\"ר בעל 'חידושי הרי\"ם' זצ\"ל מגור על הפסוק \"והוצאתי אתכם מתחת סבלות מצרים\" – שהוציאם מן ה'סבלנות', שלא יוכלו עוד לסבול בשוויון נפש את גזירות המצרים וממילא צעקו אל ה'. ובאופן זה מתפרש הסדר המדויק ב'על הנסים': תחילה \"רבת את ריבם\" – שעשית אותם לבעלי ריב ולא כמתייאשים; ואחר כך \"דנת את דינם\" – כמו משפט המברר בין שני בעלי הריב מי יוצא רשע בדינו; ואחר כך \"נקמת את נקמתם\".",
-      "kinyan_prompt_he": "לפני הניצחון במלחמה עם הרע יש שלב מוקדם והכרחי יותר הנקרא 'ריב' – בדוק בעצמך: מה גורם לאדם להפסיק להשלים בייאוש עם חולשותיו ולהפוך ל'בעל ריב' מול יצרו, ומדוע דווקא בשבת עבודה זו שובתת?"
+      "kinyan_prompt_he": "לפני הניצחון במלחמה עם הרע יש שלב מוקדם והכרחי יותר הנקרא 'ריב' – בדוק בעצמך: מה גורם לאדם להפסיק להשלים בייאוש עם חולשותיו ולהפוך ל'בעל ריב' מול יצרו, ומדוע דווקא בשבת עבודה זו שובתת?",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 56,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 68,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 148,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 149,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 170,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 229,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 430,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 506,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 557,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 586,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 651,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 812,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 825,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 830,
+            "replace_len": 1,
+            "text": "."
+          }
+        ],
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 230,
+            "biur_he": "יש לבאר את העניין ההלכתי שבערב שבת מקדימים הדלקת נר חנוכה להדלקת נר של שבת, ואילו במוצאי שבת מנהגנו להקדים את ההבדלה להדלקת נר חנוכה. תחילה נתבונן בלשון 'על הנסים': \"רבת את ריבם\" – לשון 'ריב' ומריבה אינו מורה עדיין על ניצחון ועשיית דין ברשעים, אלא כעניין הכתוב \"כי יהיה ריב בין אנשים\", היינו טוען ונטען זה מול זה כשעדיין יכול הניצחון להיות לזה כמו לזה!"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 231,
+            "raw_end": 652,
+            "biur_he": "וכבר ביארנו שמאחר שהיוונים החשיכו את עיניהם של ישראל ודיכאו לארץ את חיותם, נעשתה נפשם שפלה ונכנעת לסבול את עול גזירותיהם, עד שלא הרהיבו עוז בנפשם כלל לחשוב שיש להם 'ריב' ומאבק עמהם, וכל תקוותם היתה רק ליהרג על קדושת שמו יתברך. אולם השם יתברך אימץ את רוחם והגביה את נפשם עד שהחלו להחשיב את עצמם ל'בעלי ריב' העומדים במערכה מול היוונים! והדבר דומה למה שהגיד כבוד קדושת אדמו\"ר בעל 'חידושי הרי\"ם' זצ\"ל מגור על הפסוק \"והוצאתי אתכם מתחת סבלות מצרים\" – שהוציאם מן ה'סבלנות', שלא יוכלו עוד לסבול בשוויון נפש את גזירות המצרים וממילא צעקו אל ה'."
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 653,
+            "raw_end": 831,
+            "biur_he": "ובאופן זה מתפרש הסדר המדויק ב'על הנסים': תחילה \"רבת את ריבם\" – שעשית אותם לבעלי ריב ולא כמתייאשים; ואחר כך \"דנת את דינם\" – כמו משפט המברר בין שני בעלי הריב מי יוצא רשע בדינו; ואחר כך \"נקמת את נקמתם\"."
+          }
+        ]
+      }
     },
     {
       "seg_index": 3,
@@ -237,7 +331,86 @@
           "expanded_he": "שאפילו"
         }
       ],
-      "biur_he": "ויש לומר שהארה זו נשארה לדורות בימי חנוכה: מתעורר בלב האיש הישראלי עוז להחשיב את עצמו ל'בעל ריב' מול צד הרע, ולא להיות כמתייאש הסובל ורובץ בהשלמה תחת משא היצר הרע ('מלך זקן וכסיל'), אלא לדקדק על עצמו במעשיו הבלתי טובים. וזהו הרמז בנרות חנוכה על פי הכתוב \"אחפש את ירושלים בנרות\", שכמו שאמרו בגמרא בפסחים (ז' ע\"ב) על בדיקת חמץ לאור הנר שאפילו עוון קטן ('עוון זוטא') נמצא ומתגלה, ולכן מביאה הפסיקתא מקרא זה על נרות חנוכה להורות שעניין אחד להם. ומובן שככל שהאדם מחשיב יותר את היצר הרע לאויב ולגזלן המבקש לגזול את נפשו – ככתוב \"מציל עני מחזק ממנו ועני ואביון מגוזלו\" וכדברי המדרש \"יש לך גזלן גדול מזה?\" – באותה מידה אפילו עוון קטן נחשב בעיניו כהר גבוה! וזהו סוד ההידור של 'מוסיף והולך' בנרות חנוכה: שבכל יום מתגבר האור ומתגלה לפניו אפילו עוון זוטא יותר ויותר."
+      "biur_he": "ויש לומר שהארה זו נשארה לדורות בימי חנוכה: מתעורר בלב האיש הישראלי עוז להחשיב את עצמו ל'בעל ריב' מול צד הרע, ולא להיות כמתייאש הסובל ורובץ בהשלמה תחת משא היצר הרע ('מלך זקן וכסיל'), אלא לדקדק על עצמו במעשיו הבלתי טובים. וזהו הרמז בנרות חנוכה על פי הכתוב \"אחפש את ירושלים בנרות\", שכמו שאמרו בגמרא בפסחים (ז' ע\"ב) על בדיקת חמץ לאור הנר שאפילו עוון קטן ('עוון זוטא') נמצא ומתגלה, ולכן מביאה הפסיקתא מקרא זה על נרות חנוכה להורות שעניין אחד להם. ומובן שככל שהאדם מחשיב יותר את היצר הרע לאויב ולגזלן המבקש לגזול את נפשו – ככתוב \"מציל עני מחזק ממנו ועני ואביון מגוזלו\" וכדברי המדרש \"יש לך גזלן גדול מזה?\" – באותה מידה אפילו עוון קטן נחשב בעיניו כהר גבוה! וזהו סוד ההידור של 'מוסיף והולך' בנרות חנוכה: שבכל יום מתגבר האור ומתגלה לפניו אפילו עוון זוטא יותר ויותר.",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 119,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 132,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 169,
+            "replace_len": 0,
+            "text": "."
+          },
+          {
+            "raw_pos": 203,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 204,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 225,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 321,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 381,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 382,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 419,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 421,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 428,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 448,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 483,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 540,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      }
     },
     {
       "seg_index": 4,
@@ -370,7 +543,81 @@
           "expanded_he": "וכל כך"
         }
       ],
-      "biur_he": "אולם נר של שבת מידה אחרת לגמרי יש בו, שהרי נר שבת תוקן משום \"שלום ביתו\" (שבת כ\"ג ע\"ב). ופירש אבי אדמו\"ר בעל ה'אבני נזר' זצ\"ל, שבימי החול הגוף והנפש נלחמים זה בזה – הנפש מושכת למעלה והגוף למטה – אך בשבת הגוף נכנע לנפש, ואפילו עם הארץ אימת שבת עליו (שבת קי\"ט ע\"ב) ונעשה שלום ביניהם; וזהו \"שלום ביתו\" – שלום בתוך האדם עצמו, שגופו נקרא 'ביתה' של הנשמה שהיא עיקר האדם. ויש להוסיף שבששת ימי החול העוונות שבאדם הם המפריעים את שלומו הפנימי, ככתוב \"אין שלום בעצמי מפני חטאתי\", שכוחות החטא גורמים לעצמות האדם לריב זו עם זו; אך בשבת נאמר \"כאילו כל מלאכתך עשויה\", והגיד החידושי הרי\"ם זצ\"ל מגור שאפילו בענייני שמים צריך אדם להרגיש בשבת כאילו כל מלאכתו עשויה – שלא יזכור כלל מפחיתות מצבו ומחטאיו, אלא יגביה את לבו בדרכי ה'! נמצא שנר שבת הוא ההיפך הגמור מנר חנוכה: נר חנוכה נועד לעורר את הריב הפנימי עד שיימצא אפילו עוון קטן, ואילו נר שבת הוא 'שלום ביתו' שבו אין מזכירים אפילו עוון גדול אלא שרויים בשלוות 'כל מלאכתך עשויה'. על כן בערב שבת, משעה שהודלק נר שבת ונעשה 'שלום ביתו', שוב אין מקום להדלקת נר חנוכה ולכן מקדימים נר חנוכה לנר שבת; וכן במוצאי שבת, כל עוד לא הבדיל ועדיין מוטל עליו להיות בבחינת 'כל מלאכתו עשויה', אין עניין לנר חנוכה ולכן מקדימים הבדלה לנר חנוכה!"
+      "biur_he": "אולם נר של שבת מידה אחרת לגמרי יש בו, שהרי נר שבת תוקן משום \"שלום ביתו\" (שבת כ\"ג ע\"ב). ופירש אבי אדמו\"ר בעל ה'אבני נזר' זצ\"ל, שבימי החול הגוף והנפש נלחמים זה בזה – הנפש מושכת למעלה והגוף למטה – אך בשבת הגוף נכנע לנפש, ואפילו עם הארץ אימת שבת עליו (שבת קי\"ט ע\"ב) ונעשה שלום ביניהם; וזהו \"שלום ביתו\" – שלום בתוך האדם עצמו, שגופו נקרא 'ביתה' של הנשמה שהיא עיקר האדם. ויש להוסיף שבששת ימי החול העוונות שבאדם הם המפריעים את שלומו הפנימי, ככתוב \"אין שלום בעצמי מפני חטאתי\", שכוחות החטא גורמים לעצמות האדם לריב זו עם זו; אך בשבת נאמר \"כאילו כל מלאכתך עשויה\", והגיד החידושי הרי\"ם זצ\"ל מגור שאפילו בענייני שמים צריך אדם להרגיש בשבת כאילו כל מלאכתו עשויה – שלא יזכור כלל מפחיתות מצבו ומחטאיו, אלא יגביה את לבו בדרכי ה'! נמצא שנר שבת הוא ההיפך הגמור מנר חנוכה: נר חנוכה נועד לעורר את הריב הפנימי עד שיימצא אפילו עוון קטן, ואילו נר שבת הוא 'שלום ביתו' שבו אין מזכירים אפילו עוון גדול אלא שרויים בשלוות 'כל מלאכתך עשויה'. על כן בערב שבת, משעה שהודלק נר שבת ונעשה 'שלום ביתו', שוב אין מקום להדלקת נר חנוכה ולכן מקדימים נר חנוכה לנר שבת; וכן במוצאי שבת, כל עוד לא הבדיל ועדיין מוטל עליו להיות בבחינת 'כל מלאכתו עשויה', אין עניין לנר חנוכה ולכן מקדימים הבדלה לנר חנוכה!",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 54,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 208,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 294,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 361,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 362,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 387,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 433,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 604,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 788,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 903,
+            "replace_len": 1,
+            "text": "."
+          }
+        ],
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 295,
+            "biur_he": "אולם נר של שבת מידה אחרת לגמרי יש בו, שהרי נר שבת תוקן משום \"שלום ביתו\" (שבת כ\"ג ע\"ב). ופירש אבי אדמו\"ר בעל ה'אבני נזר' זצ\"ל, שבימי החול הגוף והנפש נלחמים זה בזה – הנפש מושכת למעלה והגוף למטה – אך בשבת הגוף נכנע לנפש, ואפילו עם הארץ אימת שבת עליו (שבת קי\"ט ע\"ב) ונעשה שלום ביניהם; וזהו \"שלום ביתו\" – שלום בתוך האדם עצמו, שגופו נקרא 'ביתה' של הנשמה שהיא עיקר האדם."
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 296,
+            "raw_end": 605,
+            "biur_he": "ויש להוסיף שבששת ימי החול העוונות שבאדם הם המפריעים את שלומו הפנימי, ככתוב \"אין שלום בעצמי מפני חטאתי\", שכוחות החטא גורמים לעצמות האדם לריב זו עם זו; אך בשבת נאמר \"כאילו כל מלאכתך עשויה\", והגיד החידושי הרי\"ם זצ\"ל מגור שאפילו בענייני שמים צריך אדם להרגיש בשבת כאילו כל מלאכתו עשויה – שלא יזכור כלל מפחיתות מצבו ומחטאיו, אלא יגביה את לבו בדרכי ה'!"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 606,
+            "raw_end": 904,
+            "biur_he": "נמצא שנר שבת הוא ההיפך הגמור מנר חנוכה: נר חנוכה נועד לעורר את הריב הפנימי עד שיימצא אפילו עוון קטן, ואילו נר שבת הוא 'שלום ביתו' שבו אין מזכירים אפילו עוון גדול אלא שרויים בשלוות 'כל מלאכתך עשויה'. על כן בערב שבת, משעה שהודלק נר שבת ונעשה 'שלום ביתו', שוב אין מקום להדלקת נר חנוכה ולכן מקדימים נר חנוכה לנר שבת; וכן במוצאי שבת, כל עוד לא הבדיל ועדיין מוטל עליו להיות בבחינת 'כל מלאכתו עשויה', אין עניין לנר חנוכה ולכן מקדימים הבדלה לנר חנוכה!"
+          }
+        ]
+      }
     },
     {
       "seg_index": 5,
@@ -407,17 +654,372 @@
           "expanded_he": "לכולי עלמא"
         }
       ],
-      "biur_he": "ולפי המבואר מתיישבת להפליא גם קושיית התוספות בראש סוגיית חנוכה (שבת כ\"א ע\"ב ד\"ה כבתה), שהקשו מדוע דנה הגמרא בדין 'כבתה אין זקוק לה' דווקא לגבי הדלקת ערב שבת: מאותו טעם עצמו – מאחר שבעצם יום השבת אין שייכות לעבודת הריב של נר חנוכה, לכן בשבת לכל הדעות אם כבתה אין זקוק לה כלל!"
+      "biur_he": "ולפי המבואר מתיישבת להפליא גם קושיית התוספות בראש סוגיית חנוכה (שבת כ\"א ע\"ב ד\"ה כבתה), שהקשו מדוע דנה הגמרא בדין 'כבתה אין זקוק לה' דווקא לגבי הדלקת ערב שבת: מאותו טעם עצמו – מאחר שבעצם יום השבת אין שייכות לעבודת הריב של נר חנוכה, לכן בשבת לכל הדעות אם כבתה אין זקוק לה כלל!",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 45,
+            "replace_len": 1,
+            "text": ":"
+          },
+          {
+            "raw_pos": 98,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      }
     }
   ],
   "citations": [
     {
-      "citation_id": "cit-chanukah-5680-04-01",
+      "citation_id": "cit-chanukah-5680-04-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 6,
+        "char_end": 26,
+        "exact_text": "דנ\"ח קודם לנר של שבת"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "שולחן ערוך, אורח חיים תער״ט:א׳",
+      "sefaria_ref": "Shulchan Aruch, Orach Chayim 679:1",
+      "sefaria_url": "https://www.sefaria.org/Shulchan_Aruch,_Orach_Chayim_679.1",
+      "canonical_excerpt_he": "בערב שבת מדליקין נר חנוכה תחלה ואח\"כ נר שבת: הגה ומברך עליהם כמו בחול אע\"פ שמדליקין בעוד היום גדול [ת\"ה סי' ק\"ב] :",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5680-04-s02-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5680-04-s02-03",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 69,
+        "char_end": 80,
+        "exact_text": "רבת את ריבם"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "סידור אשכנז, ימי חול, תפילת שחרית, עמידה, מודים",
+      "sefaria_ref": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving, Al HaNissim",
+      "sefaria_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Weekday,_Shacharit,_Amidah,_Thanksgiving,_Al_HaNissim",
+      "canonical_excerpt_he": "...וְאַתָּה בְּרַחֲמֶֽיךָ הָרַבִּים עָמַֽדְתָּ לָהֶם בְּעֵת צָרָתָם רַֽבְתָּ אֶת־רִיבָם דַּֽנְתָּ אֶת־דִּינָם נָקַֽמְתָּ אֶת־נִקְמָתָם מָסַֽרְתָּ גִבּוֹרִים בְּיַד חַלָּשִׁים וְרַבִּים בְּיַד מְעַטִּים וּטְמֵאִים בְּיַד טְהוֹרִים וּרְשָׁעִים בְּיַד צַדִּיקִים וְזֵדִים בְּיַד עוֹסְ֒קֵי תוֹרָתֶֽךָ וּלְךָ עָשִֽׂיתָ שֵׁם גָּדוֹל וְקָדוֹשׁ בְּעוֹלָמֶֽךָ וּלְעַמְּ֒ךָ יִשְׂרָאֵל עָשִֽׂיתָ תְּשׁוּעָה גְדוֹלָה וּפֻרְקָן כְּהַיּוֹם הַזֶּה וְאַחַר־כֵּן בָּֽאוּ בָנֶֽיךָ לִדְבִיר בֵּיתֶֽךָ וּפִנּוּ אֶת־הֵיכָלֶֽךָ וְטִהֲרוּ אֶת־מִקְדָּשֶֽׁךָ וְהִדְלִֽיקוּ נֵרוֹת...",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "ריב אינו ניצחון"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5680-04-s02-03"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5680-04-s02-04",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 149,
+        "char_end": 170,
+        "exact_text": "כי יהי' ריב בין אנשים"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "דברים כ״ה:א׳",
+      "sefaria_ref": "Deuteronomy 25:1",
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_25.1",
+      "canonical_excerpt_he": "כִּֽי־יִהְיֶ֥ה רִיב֙ בֵּ֣ין אֲנָשִׁ֔ים וְנִגְּשׁ֥וּ אֶל־הַמִּשְׁפָּ֖ט וּשְׁפָט֑וּם וְהִצְדִּ֙יקוּ֙ אֶת־הַצַּדִּ֔יק וְהִרְשִׁ֖יעוּ אֶת־הָרָשָֽׁע׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5680-04-s02-04"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5680-04-s02-06",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 557,
+        "char_end": 586,
+        "exact_text": "והוצאתי אתכם מתחת סבלות מצרים"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "שמות ו׳:ו׳",
+      "sefaria_ref": "Exodus 6:6",
+      "sefaria_url": "https://www.sefaria.org/Exodus_6.6",
+      "canonical_excerpt_he": "לָכֵ֞ן אֱמֹ֥ר לִבְנֵֽי־יִשְׂרָאֵל֮ אֲנִ֣י יְהֹוָה֒ וְהוֹצֵאתִ֣י אֶתְכֶ֗ם מִתַּ֙חַת֙ סִבְלֹ֣ת מִצְרַ֔יִם וְהִצַּלְתִּ֥י אֶתְכֶ֖ם מֵעֲבֹדָתָ֑ם וְגָאַלְתִּ֤י אֶתְכֶם֙ בִּזְר֣וֹעַ נְטוּיָ֔ה וּבִשְׁפָטִ֖ים גְּדֹלִֽים׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "מתחת סבלות מלשון סבלנות"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5680-04-s02-06"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5680-04-s02-05",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 508,
+        "char_end": 651,
+        "exact_text": "וכענין שהגיד כ\"ק אדמו\"ר הרי\"ם זצללה\"ה מגור בפסוק והוצאתי אתכם מתחת סבלות מצרים, היינו שלא יוכלו עוד לסבול את גזירות המצריים עד שצעקו אל ה' עכ\"ד"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "חידושי הרי\"ם על התורה, וארא",
+      "sefaria_ref": "External:חידושי הרי\"ם על התורה, וארא",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5680-04-s02-05"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5680-04-s02-08",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 737,
+        "char_end": 748,
+        "exact_text": "דנת את דינם"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "סידור אשכנז, ימי חול, תפילת שחרית, עמידה, מודים",
+      "sefaria_ref": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving, Al HaNissim",
+      "sefaria_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Weekday,_Shacharit,_Amidah,_Thanksgiving,_Al_HaNissim",
+      "canonical_excerpt_he": "...הָרַבִּים עָמַֽדְתָּ לָהֶם בְּעֵת צָרָתָם רַֽבְתָּ אֶת־רִיבָם דַּֽנְתָּ אֶת־דִּינָם נָקַֽמְתָּ אֶת־נִקְמָתָם מָסַֽרְתָּ גִבּוֹרִים בְּיַד חַלָּשִׁים וְרַבִּים בְּיַד מְעַטִּים וּטְמֵאִים בְּיַד טְהוֹרִים וּרְשָׁעִים בְּיַד צַדִּיקִים וְזֵדִים בְּיַד עוֹסְ֒קֵי תוֹרָתֶֽךָ וּלְךָ עָשִֽׂיתָ שֵׁם גָּדוֹל וְקָדוֹשׁ בְּעוֹלָמֶֽךָ וּלְעַמְּ֒ךָ יִשְׂרָאֵל עָשִֽׂיתָ תְּשׁוּעָה גְדוֹלָה וּפֻרְקָן כְּהַיּוֹם הַזֶּה וְאַחַר־כֵּן בָּֽאוּ בָנֶֽיךָ לִדְבִיר בֵּיתֶֽךָ וּפִנּוּ אֶת־הֵיכָלֶֽךָ וְטִהֲרוּ אֶת־מִקְדָּשֶֽׁךָ וְהִדְלִֽיקוּ נֵרוֹת בְּחַצְרוֹת קָדְשֶֽׁךָ...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5680-04-s02-08"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5680-04-s02-09",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 789,
+        "char_end": 804,
+        "exact_text": "שיצא רשע בהשפטו"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "תהלים ק״ט:ז׳",
+      "sefaria_ref": "Psalms 109:7",
+      "sefaria_url": "https://www.sefaria.org/Psalms_109.7",
+      "canonical_excerpt_he": "בְּ֭הִשָּׁ֣פְטוֹ יֵצֵ֣א רָשָׁ֑ע וּ֝תְפִלָּת֗וֹ תִּֽהְיֶ֥ה לַחֲטָאָֽה׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5680-04-s02-09"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5680-04-s02-10",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 812,
+        "char_end": 825,
+        "exact_text": "נקמת את נקמתם"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "סידור אשכנז, ימי חול, תפילת שחרית, עמידה, מודים",
+      "sefaria_ref": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving, Al HaNissim",
+      "sefaria_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Weekday,_Shacharit,_Amidah,_Thanksgiving,_Al_HaNissim",
+      "canonical_excerpt_he": "...לָהֶם בְּעֵת צָרָתָם רַֽבְתָּ אֶת־רִיבָם דַּֽנְתָּ אֶת־דִּינָם נָקַֽמְתָּ אֶת־נִקְמָתָם מָסַֽרְתָּ גִבּוֹרִים בְּיַד חַלָּשִׁים וְרַבִּים בְּיַד מְעַטִּים וּטְמֵאִים בְּיַד טְהוֹרִים וּרְשָׁעִים בְּיַד צַדִּיקִים וְזֵדִים בְּיַד עוֹסְ֒קֵי תוֹרָתֶֽךָ וּלְךָ עָשִֽׂיתָ שֵׁם גָּדוֹל וְקָדוֹשׁ בְּעוֹלָמֶֽךָ וּלְעַמְּ֒ךָ יִשְׂרָאֵל עָשִֽׂיתָ תְּשׁוּעָה גְדוֹלָה וּפֻרְקָן כְּהַיּוֹם הַזֶּה וְאַחַר־כֵּן בָּֽאוּ בָנֶֽיךָ לִדְבִיר בֵּיתֶֽךָ וּפִנּוּ אֶת־הֵיכָלֶֽךָ וְטִהֲרוּ אֶת־מִקְדָּשֶֽׁךָ וְהִדְלִֽיקוּ נֵרוֹת בְּחַצְרוֹת קָדְשֶֽׁךָ וְקָבְ֒עוּ שְׁמוֹנַת יְמֵי...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5680-04-s02-10"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5680-04-s03-01",
       "seg_index": 3,
       "source_anchor": {
-        "char_start": 371,
-        "char_end": 412,
-        "exact_text": "עליו וכמ\"ש מציל עני מחזק ממנו ועני ואביון"
+        "char_start": 119,
+        "char_end": 132,
+        "exact_text": "מלך זקן וכסיל"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "diyuk_wording",
+      "display_ref_he": "קהלת ד׳:י״ג",
+      "sefaria_ref": "Ecclesiastes 4:13",
+      "sefaria_url": "https://www.sefaria.org/Ecclesiastes_4.13",
+      "canonical_excerpt_he": "ט֛וֹב יֶ֥לֶד מִסְכֵּ֖ן וְחָכָ֑ם מִמֶּ֤לֶךְ זָקֵן֙ וּכְסִ֔יל אֲשֶׁ֛ר לֹא־יָדַ֥ע לְהִזָּהֵ֖ר עֽוֹד׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5680-04-s03-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5680-04-s03-02",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 204,
+        "char_end": 225,
+        "exact_text": "אחפש את ירושלים בנרות"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "צפניה א׳:י״ב",
+      "sefaria_ref": "Zephaniah 1:12",
+      "sefaria_url": "https://www.sefaria.org/Zephaniah_1.12",
+      "canonical_excerpt_he": "וְהָיָה֙ בָּעֵ֣ת הַהִ֔יא אֲחַפֵּ֥שׂ אֶת־יְרוּשָׁלַ֖͏ִם בַּנֵּר֑וֹת וּפָקַדְתִּ֣י עַל־הָאֲנָשִׁ֗ים הַקֹּֽפְאִים֙ עַל־שִׁמְרֵיהֶ֔ם הָאֹֽמְרִים֙ בִּלְבָבָ֔ם לֹא־יֵיטִ֥יב יְהֹוָ֖ה וְלֹ֥א יָרֵֽעַ׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5680-04-s03-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5680-04-s03-03",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 226,
+        "char_end": 259,
+        "exact_text": "כבש\"ס פסחים דאפי' עון זוטרא משתכח"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "פסחים ז׳ ע״ב",
+      "sefaria_ref": "Pesachim 7b 18",
+      "sefaria_url": "https://www.sefaria.org/Pesachim_7b_18",
+      "canonical_excerpt_he": "וְכִי תֵּימָא: הַאי ״בָּעֵת הָהִיא״ — קוּלָּא הוּא דְּקָאָמַר רַחֲמָנָא: לָא בָּדֵיקְנָא לַהּ בִּירוּשָׁלַיִם בִּנְהוֹרָא דַאֲבוּקָה — דִּנְפִישׁ נְהוֹרָא טוּבָא, אֶלָּא בִּנְהוֹרָא דִשְׁרָגָא — דְּזוּטַר נְהוֹרָא טְפֵי, דְּעָוֹן רַבָּה מִשְׁתְּכַח וְעָוֹן זוּטַר לָא מִשְׁתְּכַח, תָּא שְׁמַע: ״נֵר ה׳ נִשְׁמַת אָדָם״.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "טעות דפוס 'זוטרא' וצ\"ל 'זוּטָא'"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5680-04-s03-03"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5680-04-s03-04",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 261,
+        "char_end": 300,
+        "exact_text": "וזה שבפסיקתא מביא מקרא זה על נרות חנוכה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "explicit_locus",
+      "usage_role": "proof_text",
+      "display_ref_he": "פסיקתא רבתי ח׳:א׳",
+      "sefaria_ref": "Pesikta Rabbati 8:1",
+      "sefaria_url": "https://www.sefaria.org/Pesikta_Rabbati_8.1",
+      "canonical_excerpt_he": "...א' י\"ב). ילמדנו רבינו מהו שידליק אדם נר שישתמש בו מן הנר של חנוכה תלמוד למדונו רבותינו א\"ר אחא בשם רב (אמר) אסור להדליק נר שישתמש בו מנר של חנוכה אבל נר של חנוכה מותר להדליק מנר של חנוכה ומהיכן למדו שמותר להדליק מנר של חנוכה א\"ר יעקב בן אבא מן המנורה שהיתה בבית קדשי הקדשים למדו ששנו רבותינו מצאם שכבו מדשנם ומדליקן מן הדולקין (תמיד פ\"ג) מה אם המנורה שהיתה לפניי ולפנים אם מצאו נר שכבה היה מדליקין מן חבירו כ\"ש נר של חנוכה מותר להדליק מנר של חנוכה אמר הקדוש ברוך הוא כשם שבעולם הזה היו הנרות דולקות בבית קדשי הקדשים כך עתיד אני לעשות כשאבנה את ירושלים מניין...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5680-04-s03-04"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5680-04-s03-05",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 382,
+        "char_end": 419,
+        "exact_text": "מציל עני מחזק ממנו ועני ואביון מגוזלו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים ל״ה:י׳",
+      "sefaria_ref": "Psalms 35:10",
+      "sefaria_url": "https://www.sefaria.org/Psalms_35.10",
+      "canonical_excerpt_he": "כׇּ֥ל־עַצְמוֹתַ֨י ׀ תֹּאמַרְנָה֮ יְהֹוָ֗ה מִ֥י־כָ֫מ֥וֹךָ מַצִּ֣יל עָ֭נִי מֵחָזָ֣ק מִמֶּ֑נּוּ וְעָנִ֥י וְ֝אֶבְי֗וֹן מִגֹּֽזְלֽוֹ׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5680-04-s03-05"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5680-04-s03-06",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 421,
+        "char_end": 448,
+        "exact_text": "וכבמדרש יש לך גזלן גדול מזה"
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
@@ -425,7 +1027,86 @@
       "display_ref_he": "פסיקתא דרב כהנא י״א:א׳",
       "sefaria_ref": "Pesikta DeRav Kahana 11:1",
       "sefaria_url": "https://www.sefaria.org/Pesikta_DeRav_Kahana_11.1",
-      "canonical_excerpt_he": "ויהי בשלח. [א] ברצות י\"י דרכי איש גם אויביו ישלים אתו (משלי טז:ז). ר' מאיר או' זה הכלב. ר' יהוש' בן לוי או' זה הנחש. ר' מאיר או' זה הכלב, רעייה חלבון חלב, אתא חיויא ואכל מינה, חמתיה כלבא, יתבון למיכול שרי נבח בהון ולא אתבוננון, לסופא קם ואכל מינה ומית, וקברוני",
+      "canonical_excerpt_he": "...ששים שנה מפילו, בתוך שמונים שנה מפילו. אמרו עליו על יוחנן כהן גדול ששימש בכהונה גדולה שמונים שנה ובסוף נעשה צדוקי. הוא שדוד אמ' כל עצמותי תאמרנה י\"י מי כמוך מציל עני מחזק ממנו (תהלים לה:י), זה יצר טוב מיצר רע, ועני ואביון מגזלו (שם), וכי יש גזלן גדול מזה. ר' ברכיה הוה קרי עלוי, אם רעב שנאך האכילהו לחם וג' (משלי כה:כא), אם רעב שנאך האכילהו מלחמה של תורה, ואם צמא השקהו מים (שם), מיינה של תורה. מפני מה, כי גחלים אתה חותה על ראשו וי\"י ישלם לך (שם כב), וי\"י ישלמינו לך. וא\"ר ברכיה אויביו, גם אויביו, לרבות זבובין וצירעין יתושין ופרעושין. ורבנין אמרין ברצות י\"י...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בפסיקתא שם הגירסא: וכי יש גזלן גדול מזה (ולא יש לך גזלן גדול מזה)."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5680-04-s03-06"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5680-04-s04-01",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 29,
+        "char_end": 54,
+        "exact_text": "שנר של שבת משום שלום ביתו"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת כ״ג ע״ב",
+      "sefaria_ref": "Shabbat 23b 3",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_23b_3",
+      "canonical_excerpt_he": "אָמַר רָבָא: פְּשִׁיטָא לִי, נֵר בֵּיתוֹ וְנֵר חֲנוּכָּה — נֵר בֵּיתוֹ עָדִיף, מִשּׁוּם שְׁלוֹם בֵּיתוֹ. נֵר בֵּיתוֹ וְקִידּוּשׁ הַיּוֹם — נֵר בֵּיתוֹ עָדִיף, מִשּׁוּם שְׁלוֹם בֵּיתוֹ. בָּעֵי רָבָא: נֵר חֲנוּכָּה וְקִידּוּשׁ הַיּוֹם מַהוּ? קִידּוּשׁ הַיּוֹם עֲדִיף — דִּתְדִיר, אוֹ דִילְמָא נֵר חֲנוּכָּה עֲדִיף — מִשּׁוּם פַּרְסוֹמֵי נִיסָּא? בָּתַר דְּבַעְיַהּ, הֲדַר פַּשְׁטַהּ: נֵר חֲנוּכָּה עֲדִיף, מִשּׁוּם פַּרְסוֹמֵי נִיסָּא.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5680-04-s04-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5680-04-s04-02",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 56,
+        "char_end": 294,
+        "exact_text": "ופירש כ\"ק אבי אדמו\"ר זצללה\"ה שבימי החול גוף ונפש נלחמים זה בזה זה מושך למעלה וזה למטה, אך בשבת הגוף נכנע להנפש ואפי' ע\"ה אימת שבת עליו ונעשה שלום ביניהם, וזה שלום ביתו הוא האדם בעצמו שנקרא ביתו של הנשמה שהיא האדם, והגוף נקרא בשר האדם עכ\"ד"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "אבני נזר",
+      "sefaria_ref": "External:אבני נזר",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5680-04-s04-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5680-04-s04-04",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 362,
+        "char_end": 387,
+        "exact_text": "אין שלום בעצמי מפני חטאתי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים ל״ח:ד׳",
+      "sefaria_ref": "Psalms 38:4",
+      "sefaria_url": "https://www.sefaria.org/Psalms_38.4",
+      "canonical_excerpt_he": "אֵין־מְתֹ֣ם בִּ֭בְשָׂרִי מִפְּנֵ֣י זַעְמֶ֑ךָ אֵין־שָׁל֥וֹם בַּ֝עֲצָמַ֗י מִפְּנֵ֥י חַטָּאתִֽי׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
@@ -433,34 +1114,112 @@
       "verification": {
         "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.88,
-        "audit_id": "aud-cit-chanukah-5680-04-01"
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5680-04-s04-04"
       }
     },
     {
-      "citation_id": "cit-chanukah-5680-04-02",
-      "seg_index": 5,
+      "citation_id": "cit-chanukah-5680-04-s04-05",
+      "seg_index": 4,
       "source_anchor": {
-        "char_start": 82,
-        "char_end": 98,
-        "exact_text": "כבתה אין זקוק לה"
+        "char_start": 454,
+        "char_end": 469,
+        "exact_text": "כל מלאכתך עשוי'"
+      },
+      "category": "midrash_halacha",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "מכילתא דרבי ישמעאל, מסכתא דבחדש ז׳",
+      "sefaria_ref": "External:מכילתא דרבי ישמעאל, מסכתא דבחדש ז׳",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5680-04-s04-05"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5680-04-s04-08",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 709,
+        "char_end": 718,
+        "exact_text": "שלום ביתו"
       },
       "category": "bavli",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "שבת כ״א ע״ב",
-      "sefaria_ref": "Shabbat 21b:1",
-      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.1",
-      "canonical_excerpt_he": "כָּבְתָה אֵין זָקוּק לָהּ",
+      "display_ref_he": "שבת כ״ג ע״ב",
+      "sefaria_ref": "Shabbat 23b 3",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_23b_3",
+      "canonical_excerpt_he": "אָמַר רָבָא: פְּשִׁיטָא לִי, נֵר בֵּיתוֹ וְנֵר חֲנוּכָּה — נֵר בֵּיתוֹ עָדִיף, מִשּׁוּם שְׁלוֹם בֵּיתוֹ. נֵר בֵּיתוֹ וְקִידּוּשׁ הַיּוֹם — נֵר בֵּיתוֹ עָדִיף, מִשּׁוּם שְׁלוֹם בֵּיתוֹ. בָּעֵי רָבָא: נֵר חֲנוּכָּה וְקִידּוּשׁ הַיּוֹם מַהוּ? קִידּוּשׁ הַיּוֹם עֲדִיף — דִּתְדִיר, אוֹ דִילְמָא נֵר חֲנוּכָּה עֲדִיף — מִשּׁוּם פַּרְסוֹמֵי נִיסָּא? בָּתַר דְּבַעְיַהּ, הֲדַר פַּשְׁטַהּ: נֵר חֲנוּכָּה עֲדִיף, מִשּׁוּם פַּרְסוֹמֵי נִיסָּא.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
         "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5680-04-s04-08"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5680-04-s04-10",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 864,
+        "char_end": 884,
+        "exact_text": "כאלו כל מלאכתו עשוי'"
+      },
+      "category": "midrash_halacha",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "מכילתא דרבי ישמעאל, מסכתא דבחדש ז׳",
+      "sefaria_ref": "External:מכילתא דרבי ישמעאל, מסכתא דבחדש ז׳",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
-        "confidence": 0.96,
-        "audit_id": "aud-cit-chanukah-5680-04-02"
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5680-04-s04-10"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5680-04-s05-01",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 22,
+        "char_end": 45,
+        "exact_text": "קושיית התוס' ריש הסוגיא"
+      },
+      "category": "rishonim",
+      "citation_mode": "explicit_locus",
+      "usage_role": "proof_text",
+      "display_ref_he": "תוספות על שבת כ״א ע״ב:א׳:א׳",
+      "sefaria_ref": "External:תוספות על שבת כ״א ע״ב:א׳:א׳",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5680-04-s05-01"
       }
     }
   ],

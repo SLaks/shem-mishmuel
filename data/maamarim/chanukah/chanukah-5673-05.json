@@ -108,7 +108,117 @@
         }
       ],
       "biur_he": "אנו אומרים אחר ההדלקה: 'הנרות הללו קודש הם ואין לנו רשות להשתמש בהם'. כדי להבין את שורש הדבר נתבונן במלכות יוון הרשעה, שדניאל ראה אותה בחזונו בדמות נמר – העז שבחיות, כמאמר המשנה 'הוי עז כנמר' – ולכן שלטה בהם מידת העזות בתוקף רב. אולם דרכו של הקדוש ברוך הוא לברוא מן המכה עצמה את הרפואה, ככתוב 'וממכותיך ארפאך': מתוך מידת העזות עצמה צמחה הישועה! שכן בדרך הטבע לא ייתכן שמתתיהו החשמונאי ובניו לבדם ירהיבו עוז בנפשם לשלוף חרב מול מחנה יוון הכבד כחול אשר על שפת הים שכבש את העולם כולו; ולכאורה היה להם למסור נפשם להריגה על קידוש השם כשם שעשו אלפים ורבבות קדושים לפניהם שלא העזו לצאת למלחמה. אלא שמחמת התפשטותה ושליטתה של מידת העזות בעולם מכוח קליפת יוון, נטלו החשמונאים את כוח המידה הזו עצמה אל צד הקדושה והרהיבו עוז לצאת לקרב; וברגע ששאבו את שורש כוח העזות אל הקדושה – ממילא ניטל כוחם של היוונים מהם, נותרו ריקים מחיותם ו'סר צילם מעליהם'!",
-      "kinyan_prompt_he": "אם מידת העזות היא שורש קליפת יוון ('עז פנים לגיהנם'), כיצד נהפכה דווקא היא לכלי הישועה בידי החשמונאים, ואיזו סכנה רוחנית אורבת למי שמשתמש בה?"
+      "kinyan_prompt_he": "אם מידת העזות היא שורש קליפת יוון ('עז פנים לגיהנם'), כיצד נהפכה דווקא היא לכלי הישועה בידי החשמונאים, ואיזו סכנה רוחנית אורבת למי שמשתמש בה?",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 48,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 48,
+            "replace_len": 0,
+            "text": "."
+          },
+          {
+            "raw_pos": 113,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 168,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 207,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 221,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 266,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 371,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 395,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 423,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 539,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 688,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 763,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 777,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 790,
+            "replace_len": 1,
+            "text": "."
+          }
+        ],
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 169,
+            "biur_he": "אנו אומרים אחר ההדלקה: 'הנרות הללו קודש הם ואין לנו רשות להשתמש בהם'. כדי להבין את שורש הדבר נתבונן במלכות יוון הרשעה, שדניאל ראה אותה בחזונו בדמות נמר – העז שבחיות, כמאמר המשנה 'הוי עז כנמר' – ולכן שלטה בהם מידת העזות בתוקף רב."
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 170,
+            "raw_end": 267,
+            "biur_he": "אולם דרכו של הקדוש ברוך הוא לברוא מן המכה עצמה את הרפואה, ככתוב 'וממכותיך ארפאך': מתוך מידת העזות עצמה צמחה הישועה!"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 268,
+            "raw_end": 540,
+            "biur_he": "שכן בדרך הטבע לא ייתכן שמתתיהו החשמונאי ובניו לבדם ירהיבו עוז בנפשם לשלוף חרב מול מחנה יוון הכבד כחול אשר על שפת הים שכבש את העולם כולו; ולכאורה היה להם למסור נפשם להריגה על קידוש השם כשם שעשו אלפים ורבבות קדושים לפניהם שלא העזו לצאת למלחמה."
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 541,
+            "raw_end": 791,
+            "biur_he": "אלא שמחמת התפשטותה ושליטתה של מידת העזות בעולם מכוח קליפת יוון, נטלו החשמונאים את כוח המידה הזו עצמה אל צד הקדושה והרהיבו עוז לצאת לקרב; וברגע ששאבו את שורש כוח העזות אל הקדושה – ממילא ניטל כוחם של היוונים מהם, נותרו ריקים מחיותם ו'סר צילם מעליהם'!"
+          }
+        ]
+      }
     },
     {
       "seg_index": 3,
@@ -223,10 +333,210 @@
           "expanded_he": "דמכל מקום"
         }
       ],
-      "biur_he": "אלא שמידת העזות בעצם טבעה היא מידה רעה מאוד, כמאמר חכמים 'עז פנים לגיהנם'; וכאשר אדם משתמש בה בקדושה לעבודת השם יתברך כהנהגת החשמונאים, הרי זה בבחינת 'גדולה עבירה לשמה ממצווה שלא לשמה'. ובגמרא (נזיר כ\"ג ע\"ב) הקשו על יעל אשת חבר הקיני היאך הותר לה המעשה והלא נהנתה מן העבירה – ומכאן הוכחה ברורה ש'עבירה לשמה' מועילה רק כשהיא לשם שמים בטהרה גמורה, בלי שום תערובת של הנאה אישית ונגיעה שלא לשמה! זהו לימוד נוקב לכל המשתמשים במידת העזות לעבודת ה', שיישמרו מאוד בנפשם פן יתערב במעשיהם שמץ של רצון לניצוח, יוהרה או הפגנת כוח שלא לשוב מפני איש – שבלא טהרת כוונה מוחלטת לא יצאו מכלל 'עז פנים לגיהנם'. על יסוד זה מרמזת ההלכה בנרות חנוכה ש'אין לנו רשות להשתמש בהם' ואסור ליהנות מאורם, להורות שהכל חייב להיות 'לשמה' בלבד בלא שום הנאת עצמו כמו בשעת הנס (ואפשר שמטעם זה גם לא תיקנו בחנוכה סעודת מצווה שיש בה הנאת הגוף). ובכך מתבאר גם טעם פסול אבוקה ומדורה בנר חנוכה על פי דברי המהר\"ל בספר 'נר מצוה': בנר, השמן נמשך אחר הפתילה – והוא רמז לביטול פנימי שבו נמשך האדם להתכלל בלהב הקדושה; ואילו באבוקה ובמדורה אין השמן נמשך אחר הפתילה אלא האש שולטת ומלהטת את השמן מבחוץ (ולכן החמיר המהר\"ל אפילו בנר שעווה וחלב, ואילו המתירים סוברים שכל טיפה הניתכת מן השעווה נמשכת אחר הפתילה ואינה כאבוקה). הרי שגם ההתלהבות והעזות בעבודת ה' מוכרחות לנבוע אך ורק מתוך ביטול פנימי ('לשמה'), שאז מובטח שיהיו בקדושה. ואולי זהו גם שורש הדעה הפוסלת בחנוכה שמנים ופתילות הפסולים בשבת מחמת שאינם נמשכים יפה אחר הפתילה, ואילו להלכה אנו מתירים משום שמכל מקום נמשכים הם אחר הפתילה במקצת (שאלמלא נמשכו כלל לא היו דולקים)."
+      "biur_he": "אלא שמידת העזות בעצם טבעה היא מידה רעה מאוד, כמאמר חכמים 'עז פנים לגיהנם'; וכאשר אדם משתמש בה בקדושה לעבודת השם יתברך כהנהגת החשמונאים, הרי זה בבחינת 'גדולה עבירה לשמה ממצווה שלא לשמה'. ובגמרא (נזיר כ\"ג ע\"ב) הקשו על יעל אשת חבר הקיני היאך הותר לה המעשה והלא נהנתה מן העבירה – ומכאן הוכחה ברורה ש'עבירה לשמה' מועילה רק כשהיא לשם שמים בטהרה גמורה, בלי שום תערובת של הנאה אישית ונגיעה שלא לשמה! זהו לימוד נוקב לכל המשתמשים במידת העזות לעבודת ה', שיישמרו מאוד בנפשם פן יתערב במעשיהם שמץ של רצון לניצוח, יוהרה או הפגנת כוח שלא לשוב מפני איש – שבלא טהרת כוונה מוחלטת לא יצאו מכלל 'עז פנים לגיהנם'. על יסוד זה מרמזת ההלכה בנרות חנוכה ש'אין לנו רשות להשתמש בהם' ואסור ליהנות מאורם, להורות שהכל חייב להיות 'לשמה' בלבד בלא שום הנאת עצמו כמו בשעת הנס (ואפשר שמטעם זה גם לא תיקנו בחנוכה סעודת מצווה שיש בה הנאת הגוף). ובכך מתבאר גם טעם פסול אבוקה ומדורה בנר חנוכה על פי דברי המהר\"ל בספר 'נר מצוה': בנר, השמן נמשך אחר הפתילה – והוא רמז לביטול פנימי שבו נמשך האדם להתכלל בלהב הקדושה; ואילו באבוקה ובמדורה אין השמן נמשך אחר הפתילה אלא האש שולטת ומלהטת את השמן מבחוץ (ולכן החמיר המהר\"ל אפילו בנר שעווה וחלב, ואילו המתירים סוברים שכל טיפה הניתכת מן השעווה נמשכת אחר הפתילה ואינה כאבוקה). הרי שגם ההתלהבות והעזות בעבודת ה' מוכרחות לנבוע אך ורק מתוך ביטול פנימי ('לשמה'), שאז מובטח שיהיו בקדושה. ואולי זהו גם שורש הדעה הפוסלת בחנוכה שמנים ופתילות הפסולים בשבת מחמת שאינם נמשכים יפה אחר הפתילה, ואילו להלכה אנו מתירים משום שמכל מקום נמשכים הם אחר הפתילה במקצת (שאלמלא נמשכו כלל לא היו דולקים).",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 40,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 55,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 137,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 138,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 169,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 169,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 190,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 278,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 447,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 461,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 461,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 546,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 594,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 776,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 936,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1086,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1315,
+            "replace_len": 1,
+            "text": "."
+          }
+        ],
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 279,
+            "biur_he": "אלא שמידת העזות בעצם טבעה היא מידה רעה מאוד, כמאמר חכמים 'עז פנים לגיהנם'; וכאשר אדם משתמש בה בקדושה לעבודת השם יתברך כהנהגת החשמונאים, הרי זה בבחינת 'גדולה עבירה לשמה ממצווה שלא לשמה'. ובגמרא (נזיר כ\"ג ע\"ב) הקשו על יעל אשת חבר הקיני היאך הותר לה המעשה והלא נהנתה מן העבירה – ומכאן הוכחה ברורה ש'עבירה לשמה' מועילה רק כשהיא לשם שמים בטהרה גמורה, בלי שום תערובת של הנאה אישית ונגיעה שלא לשמה!"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 280,
+            "raw_end": 595,
+            "biur_he": "זהו לימוד נוקב לכל המשתמשים במידת העזות לעבודת ה', שיישמרו מאוד בנפשם פן יתערב במעשיהם שמץ של רצון לניצוח, יוהרה או הפגנת כוח שלא לשוב מפני איש – שבלא טהרת כוונה מוחלטת לא יצאו מכלל 'עז פנים לגיהנם'. על יסוד זה מרמזת ההלכה בנרות חנוכה ש'אין לנו רשות להשתמש בהם' ואסור ליהנות מאורם, להורות שהכל חייב להיות 'לשמה' בלבד בלא שום הנאת עצמו כמו בשעת הנס (ואפשר שמטעם זה גם לא תיקנו בחנוכה סעודת מצווה שיש בה הנאת הגוף)."
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 596,
+            "raw_end": 937,
+            "biur_he": "ובכך מתבאר גם טעם פסול אבוקה ומדורה בנר חנוכה על פי דברי המהר\"ל בספר 'נר מצוה': בנר, השמן נמשך אחר הפתילה – והוא רמז לביטול פנימי שבו נמשך האדם להתכלל בלהב הקדושה; ואילו באבוקה ובמדורה אין השמן נמשך אחר הפתילה אלא האש שולטת ומלהטת את השמן מבחוץ (ולכן החמיר המהר\"ל אפילו בנר שעווה וחלב, ואילו המתירים סוברים שכל טיפה הניתכת מן השעווה נמשכת אחר הפתילה ואינה כאבוקה)."
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 938,
+            "raw_end": 1087,
+            "biur_he": "הרי שגם ההתלהבות והעזות בעבודת ה' מוכרחות לנבוע אך ורק מתוך ביטול פנימי ('לשמה'), שאז מובטח שיהיו בקדושה."
+          },
+          {
+            "sub_index": 5,
+            "raw_start": 1088,
+            "raw_end": 1316,
+            "biur_he": "ואולי זהו גם שורש הדעה הפוסלת בחנוכה שמנים ופתילות הפסולים בשבת מחמת שאינם נמשכים יפה אחר הפתילה, ואילו להלכה אנו מתירים משום שמכל מקום נמשכים הם אחר הפתילה במקצת (שאלמלא נמשכו כלל לא היו דולקים)."
+          }
+        ]
+      }
     }
   ],
   "citations": [
+    {
+      "citation_id": "cit-chanukah-5673-05-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 48,
+        "exact_text": "הנרות הללו קודש הם ואין לנו רשות להשתמש בהם וכו'"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "מסכת סופרים כ׳:ו׳",
+      "sefaria_ref": "Tractate Soferim 20:6",
+      "sefaria_url": "https://www.sefaria.org/Tractate_Soferim_20.6",
+      "canonical_excerpt_he": "וכיצד מברכין ביום ראשון המדליק מברך שלש והרואה מברך שתים בא\"י אשר קדשנו במצותיו וצונו להדליק נר ואומר הנרות האלו אנו מדליקין על הישועות ועל הניסים ועל הנפלאות אשר עשית לאבותינו ע\"י כהניך הקדושים וכל (מצות) שמונת ימי חנוכה הנרות האלו קודש ואין לנו רשות להשתמש בהן אלא לראותן בלבד כדי להודות לשמך על נפלאותיך ועל נסיך ועל ישועתך בא\"י שהחיינו ואומר שעשה נסים לאבותינו אלו למדליק אבל לרואה אינו אומר ביום ראשון אלא שתים שהחיינו ושעשה מכאן ואילך [המדליק] מברך להדליק ושעשה והרואה אומר (אשר עשה) [שעשה] נסים:",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "במסכת סופרים הנוסח הוא 'הנרות האלו קודש ואין לנו רשות להשתמש בהן' בלא תיבת 'הם', בשונה מנוסח התפילה 'הנרות הללו קודש הם... בהם'"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5673-05-s02-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5673-05-s02-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 69,
+        "char_end": 93,
+        "exact_text": "ראה אותה דניאל בדמות נמר"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "דניאל ז׳:ו׳",
+      "sefaria_ref": "Daniel 7:6",
+      "sefaria_url": "https://www.sefaria.org/Daniel_7.6",
+      "canonical_excerpt_he": "בָּאתַ֨ר דְּנָ֜ה חָזֵ֣ה הֲוֵ֗ית וַאֲר֤וּ אׇֽחֳרִי֙ כִּנְמַ֔ר וְלַ֨הּ גַּפִּ֥ין אַרְבַּ֛ע דִּי־ע֖וֹף עַל־[גַּבַּ֑הּ] (גביה) וְאַרְבְּעָ֤ה רֵאשִׁין֙ לְחֵ֣יוְתָ֔א וְשׇׁלְטָ֖ן יְהִ֥יב לַֽהּ׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5673-05-s02-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5673-05-s02-03",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 114,
+        "char_end": 125,
+        "exact_text": "הוי עז כנמר"
+      },
+      "category": "mishnah_tosefta",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "פרקי אבות ה׳:כ׳",
+      "sefaria_ref": "Pirkei Avot 5:20",
+      "sefaria_url": "https://www.sefaria.org/Pirkei_Avot_5.20",
+      "canonical_excerpt_he": "יְהוּדָה בֶן תֵּימָא אוֹמֵר, הֱוֵי עַז כַּנָּמֵר, וְקַל כַּנֶּשֶׁר, וְרָץ כַּצְּבִי, וְגִבּוֹר כָּאֲרִי, לַעֲשׂוֹת רְצוֹן אָבִיךָ שֶׁבַּשָּׁמָיִם. הוּא הָיָה אוֹמֵר, עַז פָּנִים לְגֵיהִנֹּם, וּבֹשֶׁת פָּנִים לְגַן עֵדֶן. יְהִי רָצוֹן מִלְּפָנֶיךָ יְיָ אֱלֹהֵינוּ שֶׁתִּבְנֶה עִירְךָ בִּמְהֵרָה בְיָמֵינוּ וְתֵן חֶלְקֵנוּ בְתוֹרָתֶךָ:",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5673-05-s02-03"
+      }
+    },
     {
       "citation_id": "cit-vag-chanukah-5673-05-02-015",
       "seg_index": 2,
@@ -252,6 +562,318 @@
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
         "audit_id": "aud-cit-vag-chanukah-5673-05-02-015"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5673-05-s02-04",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 207,
+        "char_end": 221,
+        "exact_text": "וממכותיך ארפאך"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ירמיהו ל׳:י״ז",
+      "sefaria_ref": "Jeremiah 30:17",
+      "sefaria_url": "https://www.sefaria.org/Jeremiah_30.17",
+      "canonical_excerpt_he": "כִּי֩ אַעֲלֶ֨ה אֲרֻכָ֥ה לָ֛ךְ וּמִמַּכּוֹתַ֥יִךְ אֶרְפָּאֵ֖ךְ נְאֻם־יְהֹוָ֑ה כִּ֤י נִדָּחָה֙ קָ֣רְאוּ לָ֔ךְ צִיּ֣וֹן הִ֔יא דֹּרֵ֖שׁ אֵ֥ין לָֽהּ׃ {ס}",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5673-05-s02-04"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5673-05-s02-05",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 371,
+        "char_end": 395,
+        "exact_text": "כחול אשר על שפת הים לרוב"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "יהושע י״א:ד׳",
+      "sefaria_ref": "Joshua 11:4",
+      "sefaria_url": "https://www.sefaria.org/Joshua_11.4",
+      "canonical_excerpt_he": "וַיֵּצְא֣וּ הֵ֗ם וְכׇל־מַֽחֲנֵיהֶם֙ עִמָּ֔ם עַם־רָ֕ב כַּח֛וֹל אֲשֶׁ֥ר עַל־שְׂפַֽת־הַיָּ֖ם לָרֹ֑ב וְס֥וּס וָרֶ֖כֶב רַב־מְאֹֽד׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5673-05-s02-05"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5673-05-s02-06",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 763,
+        "char_end": 777,
+        "exact_text": "וסר צלם מעליהם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "במדבר י״ד:ט׳",
+      "sefaria_ref": "Numbers 14:9",
+      "sefaria_url": "https://www.sefaria.org/Numbers_14.9",
+      "canonical_excerpt_he": "אַ֣ךְ בַּיהֹוָה֮ אַל־תִּמְרֹ֒דוּ֒ וְאַתֶּ֗ם אַל־תִּֽירְאוּ֙ אֶת־עַ֣ם הָאָ֔רֶץ כִּ֥י לַחְמֵ֖נוּ הֵ֑ם סָ֣ר צִלָּ֧ם מֵעֲלֵיהֶ֛ם וַֽיהֹוָ֥ה אִתָּ֖נוּ אַל־תִּירָאֻֽם׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5673-05-s02-06"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5673-05-s03-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 40,
+        "char_end": 55,
+        "exact_text": "ועז פנים לגיהנם"
+      },
+      "category": "mishnah_tosefta",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "פרקי אבות ה׳:כ׳",
+      "sefaria_ref": "Pirkei Avot 5:20",
+      "sefaria_url": "https://www.sefaria.org/Pirkei_Avot_5.20",
+      "canonical_excerpt_he": "יְהוּדָה בֶן תֵּימָא אוֹמֵר, הֱוֵי עַז כַּנָּמֵר, וְקַל כַּנֶּשֶׁר, וְרָץ כַּצְּבִי, וְגִבּוֹר כָּאֲרִי, לַעֲשׂוֹת רְצוֹן אָבִיךָ שֶׁבַּשָּׁמָיִם. הוּא הָיָה אוֹמֵר, עַז פָּנִים לְגֵיהִנֹּם, וּבֹשֶׁת פָּנִים לְגַן עֵדֶן. יְהִי רָצוֹן מִלְּפָנֶיךָ יְיָ אֱלֹהֵינוּ שֶׁתִּבְנֶה עִירְךָ בִּמְהֵרָה בְיָמֵינוּ וְתֵן חֶלְקֵנוּ בְתוֹרָתֶךָ:",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5673-05-s03-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5673-05-s03-02",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 138,
+        "char_end": 169,
+        "exact_text": "גדולה עבירה לשמה ממצוה שלא לשמה"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "נזיר כ״ג ע״ב",
+      "sefaria_ref": "Nazir 23b 5",
+      "sefaria_url": "https://www.sefaria.org/Nazir_23b_5",
+      "canonical_excerpt_he": "אָמַר רַב נַחְמָן בַּר יִצְחָק: גְּדוֹלָה עֲבֵירָה לִשְׁמָהּ מִמִּצְוָה שֶׁלֹּא לִשְׁמָהּ. וְהָאָמַר רַב יְהוּדָה אָמַר רַב: לְעוֹלָם יַעֲסוֹק אָדָם בְּתוֹרָה וּבְמִצְוֹת אֲפִילּוּ שֶׁלֹּא לִשְׁמָן, שֶׁמִּתּוֹךְ שֶׁלֹּא לִשְׁמָן בָּא לִשְׁמָן?",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5673-05-s03-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5673-05-s03-03",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 171,
+        "char_end": 208,
+        "exact_text": "ובש\"ס הקשה על יָעֵל הלא מתהניא מעבירה"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "נזיר כ״ג ע״ב",
+      "sefaria_ref": "Nazir 23b",
+      "sefaria_url": "https://www.sefaria.org/Nazir_23b",
+      "canonical_excerpt_he": "...כְּמִצְוָה שֶׁלֹּא לִשְׁמָהּ. דִּכְתִיב: ״תְּבֹרַךְ מִנָּשִׁים יָעֵל אֵשֶׁת חֶבֶר הַקֵּינִי מִנָּשִׁים בָּאֹהֶל תְּבֹרָךְ״. מַאן נָשִׁים שֶׁבָּאֹהֶל — שָׂרָה רִבְקָה רָחֵל וְלֵאָה. אָמַר רַבִּי יוֹחָנָן: שֶׁבַע בְּעִילוֹת בָּעַל אוֹתוֹ רָשָׁע בְּאוֹתָהּ שָׁעָה, שֶׁנֶּאֱמַר: ״בֵּין רַגְלֶיהָ כָּרַע נָפַל שָׁכָב וְגוֹ׳״. וְהָא קָא מִתְהַנְיָא מִבְּעִילָה דִילֵיהּ? אָמַר רַבִּי יוֹחָנָן: כׇּל טוֹבָתָן שֶׁל רְשָׁעִים — אֵינָהּ אֶלָּא רָעָה אֵצֶל צַדִּיקִים, שֶׁנֶּאֱמַר: ״הִשָּׁמֶר לְךָ מִדַּבֵּר עִם יַעֲקֹב מִטּוֹב וְעַד רָע״. בִּשְׁלָמָא רַע — שַׁפִּיר,...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5673-05-s03-03"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5673-05-s03-04",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 447,
+        "char_end": 461,
+        "exact_text": "עז פנים לגיהנם"
+      },
+      "category": "mishnah_tosefta",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "פרקי אבות ה׳:כ׳",
+      "sefaria_ref": "Pirkei Avot 5:20",
+      "sefaria_url": "https://www.sefaria.org/Pirkei_Avot_5.20",
+      "canonical_excerpt_he": "יְהוּדָה בֶן תֵּימָא אוֹמֵר, הֱוֵי עַז כַּנָּמֵר, וְקַל כַּנֶּשֶׁר, וְרָץ כַּצְּבִי, וְגִבּוֹר כָּאֲרִי, לַעֲשׂוֹת רְצוֹן אָבִיךָ שֶׁבַּשָּׁמָיִם. הוּא הָיָה אוֹמֵר, עַז פָּנִים לְגֵיהִנֹּם, וּבֹשֶׁת פָּנִים לְגַן עֵדֶן. יְהִי רָצוֹן מִלְּפָנֶיךָ יְיָ אֱלֹהֵינוּ שֶׁתִּבְנֶה עִירְךָ בִּמְהֵרָה בְיָמֵינוּ וְתֵן חֶלְקֵנוּ בְתוֹרָתֶךָ:",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5673-05-s03-04"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5673-05-s03-05",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 495,
+        "char_end": 513,
+        "exact_text": "שאסור להשתמש לאורה"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "שולחן ערוך, אורח חיים תער״ג:א׳",
+      "sefaria_ref": "Shulchan Aruch, Orach Chayim 673:1",
+      "sefaria_url": "https://www.sefaria.org/Shulchan_Aruch,_Orach_Chayim_673.1",
+      "canonical_excerpt_he": "...בליל שבת שבתוך ימי חנוכה מותר להדליק בנר חנוכה השמנים והפתילות שאסור להדליק בהם נר שבת: הגה אם אינו נותן בנר רק כדי שיעור מצותו [תשובת הרשב\"א סי' ק\"ע] לפי שאסור להשתמש בנר חנוכ' בין בשב' בין בחול ואפי' לבדוק מעות או למנותן לאורה אסור ואפי' תשמיש של קדושה כגון ללמוד לאורה אסור ויש מי שמתיר בתשמיש של קדושה ונוהגים להדליק נר נוסף כדי שאם ישתמש לאורה יהיה לאור הנוסף שהוא אותו שהודלק אחרון ויניחנו מרחוק קצת משאר נרות מצוה: הגה ובמדינות אלו אין נוהגים להוסיף רק מניח אצלן השמש שבהן מדליק הנרות והוא עדיף טפי ויש לעשותו יותר ארוך משאר נרות שאם בא להשתמש ישתמש...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5673-05-s03-05"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5673-05-s03-06",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 636,
+        "char_end": 776,
+        "exact_text": "כי ענין שמן הנמשך אחר הפתילה מורה על ביטול להתכלל בלהב האש ומדורה ואבוקה אין השמן נמשך אחר האש אלא האש מלהט את השמן כמ\"ש המהר\"ל בספר נר מצוה"
+      },
+      "category": "maharal",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "נר מצוה, חלק ב׳ כ״ג",
+      "sefaria_ref": "Ner Mitzvah, Volume II 23",
+      "sefaria_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_23",
+      "canonical_excerpt_he": "אבל לענין נר חנוכה, נראה שאין בזה מחלוקת, כי אין מדליקין בו. כי מה שכורכין השעוה על הפתילה, לא נקרא זה 'נר', רק 'אבוקה', והרי אבוקה פסול. אפילו דבר דומה לאבוקה פסול, כשמילא הקערה פתילות (שבת כג:), וכל שכן דבר זה, שהוא אבוקה גמורה. ועתה שבבית הכנסת הכל נוהגים להדליק בנר של שעוה, ויותר היה ראוי לדקדק בבית הכנסת, שבבית הכנסת* הוא מקדש מעט, והיה בבית המקדש הנס בשמן. והרי כיון שכתב הרא\"ש בשם הגאונים 'ואבוקה של שעוה', אם כן אבוקה הוא, ואבוקה פסולה לנר חנוכה. ולפיכך נראה פשוט דאסור להדליק בו. וכן לנר שבת אין להדליק בו, ולא בנר של חלב.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5673-05-s03-06"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5673-05-s03-07",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 778,
+        "char_end": 824,
+        "exact_text": "וע\"כ פוסל אפי' נר של שעוה, או של חלב לנר חנוכה"
+      },
+      "category": "maharal",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "נר מצוה, חלק ב׳ י״ח",
+      "sefaria_ref": "Ner Mitzvah, Volume II 18",
+      "sefaria_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_18",
+      "canonical_excerpt_he": "האחד, מה שרוב עולם נוהגין לעשות נרות של שעוה להדליק בו, חוץ מן אותם המדקדקים להדליק בשמן זית, מפני שהוא זכר לנס שנעשה בבית המקדש. כי לפי הנראה שהוא פסול לנר חנוכה לגמרי, דלא נקרא 'נר' כלל. רק זה נקרא 'נר', שנותנין השמן בכלי, ומניחים שם הפתילה, שזה נקרא 'נר', לא כאשר כורכין השעוה* על הפתילה. וכן חלב שכורכין על הפתילה, לאו נר הוא, רק אבוקה, ואבוקה נראה דפסול לנר חנוכה, מדאמר שם (שבת כג:) מילא* קערה שמן והקיפה פתילות, כפה עליה כלי, עולה לכמה בני אדם*. לא כפה עליה כלי, עשאה כמין מדורה, ואפילו לאחד נמי אינה עולה*. ועל כרחך היינו טעמא, מפני שהנס נעשה בנר, וזה...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5673-05-s03-07"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5673-05-s03-08",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 1111,
+        "char_end": 1152,
+        "exact_text": "פסולי שמנים ופתילות שאין מדליקין בהם בשבת"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת כ״א ע״ב",
+      "sefaria_ref": "Shabbat 21b:1",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.1",
+      "canonical_excerpt_he": "פְּתִילוֹת וּשְׁמָנִים שֶׁאָמְרוּ חֲכָמִים אֵין מַדְלִיקִין בָּהֶן בְּשַׁבָּת מַדְלִיקִין בָּהֶן בַּחֲנֻכָּה",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5673-05-s03-08"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5673-05-s03-09",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 1205,
+        "char_end": 1227,
+        "exact_text": "ולדידן דקיי\"ל דמדליקין"
+      },
+      "category": "rishonim",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "שולחן ערוך, אורח חיים תער״ג:א׳",
+      "sefaria_ref": "Shulchan Aruch, Orach Chayim 673:1",
+      "sefaria_url": "https://www.sefaria.org/Shulchan_Aruch,_Orach_Chayim_673.1",
+      "canonical_excerpt_he": "שמנים ופתילות הכשרות לחנוכה. ובו ד סעיפים: כל השמנים והפתילות כשרים לנר חנוכה ואע\"פ שאין השמנים נמשכין אחר הפתילה ואין האור נתלה יפה באותן הפתילות: הגה ומיהו שמן זית מצוה מן המובחר [מרדכי וכל בו ומהרי\"ל] ואם אין שמן זית מצוי מצוה בשמנים שאורם זך ונקי. ונוהגים במדינות אלו להדליק בנרות של שעוה כי אורו צלול כמו שמן: ואפי' בליל שבת שבתוך ימי חנוכה מותר להדליק בנר חנוכה השמנים והפתילות שאסור להדליק בהם נר שבת: הגה אם אינו נותן בנר רק כדי שיעור מצותו [תשובת הרשב\"א סי' ק\"ע] לפי שאסור להשתמש בנר חנוכ' בין בשב' בין בחול ואפי' לבדוק מעות או למנותן לאורה אסור...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5673-05-s03-09"
       }
     }
   ],

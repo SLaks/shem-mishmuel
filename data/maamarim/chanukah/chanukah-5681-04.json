@@ -93,7 +93,51 @@
         }
       ],
       "biur_he": "בגמרא (שבת כ\"א ע\"ב) נאמר: \"קבעום ועשאום ימים טובים בהלל והודאה\". תיבת \"קבעום\" פירושה בוודאי שקבעו להדליק את נרות החנוכה, שהרי לולי זאת לא נזכרה כאן מצוות הנרות כלל; ויש להבין מדוע ייחדו חז\"ל את לשון ה'קביעות' (\"קבעום\") למצוות הנרות יותר מלמצוות הלל והודאה?",
-      "kinyan_prompt_he": "התבונן במבנה הפשוט של נר דולק – כלי, שמן ופתילה, ושלהבת אור: כיצד איחוד שלושת המרכיבים הללו מגלה את סוד ה'קביעות' והקיום הנצחי של עם ישראל?"
+      "kinyan_prompt_he": "התבונן במבנה הפשוט של נר דולק – כלי, שמן ופתילה, ושלהבת אור: כיצד איחוד שלושת המרכיבים הללו מגלה את סוד ה'קביעות' והקיום הנצחי של עם ישראל?",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 29,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 40,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 45,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 107,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 134,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 139,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 169,
+            "replace_len": 1,
+            "text": "?"
+          }
+        ]
+      }
     },
     {
       "seg_index": 3,
@@ -274,7 +318,93 @@
           "expanded_he": "ועל כן"
         }
       ],
-      "biur_he": "במדרש דרשו את הפסוק \"וחושך על פני תהום\" וכן \"חשיכה גדולה נופלת עליו\" על מלכות יוון שהחשיכה עיניהם של ישראל בגזירותיה; וברמ\"ז מובא ש'חשך' הוא נוטריקון: חמור, שור, כלב. וידוע בקבלה ש'חמור' הוא קליפת ישמעאל, 'שור' הוא קליפת עשיו, ו'כלב' הוא קליפת עמלק; והדבר יובן עם דברי אבי אדמו\"ר ה'אבני נזר' זצ\"ל שעמלק הוא ההיפך הגמור מיעקב אבינו – שיעקב נקרא 'ישורון' מלשון יושר, ואילו עמלק נקרא על שם עיקול ועקלקלות. נמצא ששלוש הקליפות הללו עומדות כנגד שלושת האבות: חמור לעומת אברהם, שור לעומת יצחק, וכלב לעומת יעקב. וכמו ששלוש המלכויות הראשונות (בבל, מדי, יוון) עומדות כנגד שלושת האבות ויעקב כנגד יוון – הרי כשם שיעקב בקדושה 'כלול הוה' ונכללו בו גם מידות אברהם ויצחק, כך מלכות יוון בטומאה היתה כלולה מכולן! לכן נמצאו במלכות יוון כל שלוש העבירות החמורות יחד: עבודה זרה (כמפורש ביוסיפון במעשה חנה ושבעת בניה שהכריחו לזבוח לעבודה זרה), גילוי עריות (בגזירת 'תיבעל להגמון תחילה'), ושפיכות דמים שהיתה מידתם בעצם ומושכת לפגם הברית היפך יעקב אבינו. ומשום כללות זו האריכה מלכות יוון מאה ושמונים שנה – יותר מבבל (שבעים שנה) ומדי (חמישים ושתיים שנה) ששתיהן יחד אינן אלא מאה ועשרים ושתיים שנה – ועל כן אנו אומרים \"יוונים נקבצו עלי\", שנקבצו בהם כוחות הרע משלהם ומשל שאר המלכויות."
+      "biur_he": "במדרש דרשו את הפסוק \"וחושך על פני תהום\" וכן \"חשיכה גדולה נופלת עליו\" על מלכות יוון שהחשיכה עיניהם של ישראל בגזירותיה; וברמ\"ז מובא ש'חשך' הוא נוטריקון: חמור, שור, כלב. וידוע בקבלה ש'חמור' הוא קליפת ישמעאל, 'שור' הוא קליפת עשיו, ו'כלב' הוא קליפת עמלק; והדבר יובן עם דברי אבי אדמו\"ר ה'אבני נזר' זצ\"ל שעמלק הוא ההיפך הגמור מיעקב אבינו – שיעקב נקרא 'ישורון' מלשון יושר, ואילו עמלק נקרא על שם עיקול ועקלקלות. נמצא ששלוש הקליפות הללו עומדות כנגד שלושת האבות: חמור לעומת אברהם, שור לעומת יצחק, וכלב לעומת יעקב. וכמו ששלוש המלכויות הראשונות (בבל, מדי, יוון) עומדות כנגד שלושת האבות ויעקב כנגד יוון – הרי כשם שיעקב בקדושה 'כלול הוה' ונכללו בו גם מידות אברהם ויצחק, כך מלכות יוון בטומאה היתה כלולה מכולן! לכן נמצאו במלכות יוון כל שלוש העבירות החמורות יחד: עבודה זרה (כמפורש ביוסיפון במעשה חנה ושבעת בניה שהכריחו לזבוח לעבודה זרה), גילוי עריות (בגזירת 'תיבעל להגמון תחילה'), ושפיכות דמים שהיתה מידתם בעצם ומושכת לפגם הברית היפך יעקב אבינו. ומשום כללות זו האריכה מלכות יוון מאה ושמונים שנה – יותר מבבל (שבעים שנה) ומדי (חמישים ושתיים שנה) ששתיהן יחד אינן אלא מאה ועשרים ושתיים שנה – ועל כן אנו אומרים \"יוונים נקבצו עלי\", שנקבצו בהם כוחות הרע משלהם ומשל שאר המלכויות.",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 145,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 335,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 442,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 599,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 689,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 858,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 992,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1013,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1013,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1208,
+            "replace_len": 1,
+            "text": "."
+          }
+        ],
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 146,
+            "biur_he": "במדרש דרשו את הפסוק \"וחושך על פני תהום\" וכן \"חשיכה גדולה נופלת עליו\" על מלכות יוון שהחשיכה עיניהם של ישראל בגזירותיה; וברמ\"ז מובא ש'חשך' הוא נוטריקון: חמור, שור, כלב."
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 147,
+            "raw_end": 443,
+            "biur_he": "וידוע בקבלה ש'חמור' הוא קליפת ישמעאל, 'שור' הוא קליפת עשיו, ו'כלב' הוא קליפת עמלק; והדבר יובן עם דברי אבי אדמו\"ר ה'אבני נזר' זצ\"ל שעמלק הוא ההיפך הגמור מיעקב אבינו – שיעקב נקרא 'ישורון' מלשון יושר, ואילו עמלק נקרא על שם עיקול ועקלקלות. נמצא ששלוש הקליפות הללו עומדות כנגד שלושת האבות: חמור לעומת אברהם, שור לעומת יצחק, וכלב לעומת יעקב."
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 444,
+            "raw_end": 690,
+            "biur_he": "וכמו ששלוש המלכויות הראשונות (בבל, מדי, יוון) עומדות כנגד שלושת האבות ויעקב כנגד יוון – הרי כשם שיעקב בקדושה 'כלול הוה' ונכללו בו גם מידות אברהם ויצחק, כך מלכות יוון בטומאה היתה כלולה מכולן!"
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 691,
+            "raw_end": 1014,
+            "biur_he": "לכן נמצאו במלכות יוון כל שלוש העבירות החמורות יחד: עבודה זרה (כמפורש ביוסיפון במעשה חנה ושבעת בניה שהכריחו לזבוח לעבודה זרה), גילוי עריות (בגזירת 'תיבעל להגמון תחילה'), ושפיכות דמים שהיתה מידתם בעצם ומושכת לפגם הברית היפך יעקב אבינו."
+          },
+          {
+            "sub_index": 5,
+            "raw_start": 1015,
+            "raw_end": 1209,
+            "biur_he": "ומשום כללות זו האריכה מלכות יוון מאה ושמונים שנה – יותר מבבל (שבעים שנה) ומדי (חמישים ושתיים שנה) ששתיהן יחד אינן אלא מאה ועשרים ושתיים שנה – ועל כן אנו אומרים \"יוונים נקבצו עלי\", שנקבצו בהם כוחות הרע משלהם ומשל שאר המלכויות."
+          }
+        ]
+      }
     },
     {
       "seg_index": 4,
@@ -311,7 +441,31 @@
           "expanded_he": "כמו שנתבאר לעיל"
         }
       ],
-      "biur_he": "וכשגברו מלכות בית חשמונאי וניצחום, נטלו ישראל מן היוונים את מעלת ההתכללות אל הקדושה. וזהו עומק טעמה של מצוות נרות חנוכה: כי בנר אחד מתאחדים ונכללים שלושה עניינים – הנר שהוא ה'כלי', ה'שמן והפתילה' שבתוכו, וה'אור' שעל גביהם; ושלושה אלו רומזים על פי המהר\"ל לגוף, נפש ושכל (הכלי לגוף, השמן והפתילה לנפש, והאור לשכל). נמצא שמצוות הנר מבטאת את התכללות כל חלקי האדם יחד להימשך אחר אבינו שבשמים כנגד שלושת האבות ולעומת כוח הכללות של יוון, ואילו מצוות 'הלל והודאה' תוקנו כנגד יוסף ויהודה שהם שני המשיחים – משיח בן יוסף ומשיח בן דוד."
+      "biur_he": "וכשגברו מלכות בית חשמונאי וניצחום, נטלו ישראל מן היוונים את מעלת ההתכללות אל הקדושה. וזהו עומק טעמה של מצוות נרות חנוכה: כי בנר אחד מתאחדים ונכללים שלושה עניינים – הנר שהוא ה'כלי', ה'שמן והפתילה' שבתוכו, וה'אור' שעל גביהם; ושלושה אלו רומזים על פי המהר\"ל לגוף, נפש ושכל (הכלי לגוף, השמן והפתילה לנפש, והאור לשכל). נמצא שמצוות הנר מבטאת את התכללות כל חלקי האדם יחד להימשך אחר אבינו שבשמים כנגד שלושת האבות ולעומת כוח הכללות של יוון, ואילו מצוות 'הלל והודאה' תוקנו כנגד יוסף ויהודה שהם שני המשיחים – משיח בן יוסף ומשיח בן דוד.",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 98,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 255,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 392,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 479,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      }
     },
     {
       "seg_index": 5,
@@ -378,17 +532,61 @@
           "expanded_he": "על שם"
         }
       ],
-      "biur_he": "והנה כוח ה'קיום' הנצחי שיש לישראל נמשך מיעקב אבינו עליו השלום, כדברי המדרש בפרשת ויצא שהראהו הקב\"ה כיסא של שלוש רגליים ('תרכיסא של שלושה רגלים'), כי כיסא של שתי רגליים אינו יכול לעמוד וכל קיומו ויציבותו נעשים על ידי הרגל השלישית שהיא יעקב. וטעם הדבר, שכל שינוי ותמורה הנוהגים בעולם באים מצד תערובת חלקי הרע הנמשכת מעץ הדעת טוב ורע, היפך עץ החיים שנאמר בו \"ואכל וחי לעולם\"; ומאחר שיעקב בחיר האבות היתה מיטתו שלמה ולא היתה בו פסולת כלל, ממנו נובע כוח הקיום הנצחי! מעתה מאיר להפליא מדוע נקראת מצוות הנרות – שהיא במהות ההתכללות של יעקב אבינו – בלשון \"קבעום\" על שם הקביעות והקיום הנצחי, ומכוח קיום זה שבנרות קיימים ישראל לעולם וזוכים לשני המשיחים הרמוזים ב\"הלל והודאה\"; וזהו לימוד עצום לכל אדם להינצל ממחלת הייאוש."
+      "biur_he": "והנה כוח ה'קיום' הנצחי שיש לישראל נמשך מיעקב אבינו עליו השלום, כדברי המדרש בפרשת ויצא שהראהו הקב\"ה כיסא של שלוש רגליים ('תרכיסא של שלושה רגלים'), כי כיסא של שתי רגליים אינו יכול לעמוד וכל קיומו ויציבותו נעשים על ידי הרגל השלישית שהיא יעקב. וטעם הדבר, שכל שינוי ותמורה הנוהגים בעולם באים מצד תערובת חלקי הרע הנמשכת מעץ הדעת טוב ורע, היפך עץ החיים שנאמר בו \"ואכל וחי לעולם\"; ומאחר שיעקב בחיר האבות היתה מיטתו שלמה ולא היתה בו פסולת כלל, ממנו נובע כוח הקיום הנצחי! מעתה מאיר להפליא מדוע נקראת מצוות הנרות – שהיא במהות ההתכללות של יעקב אבינו – בלשון \"קבעום\" על שם הקביעות והקיום הנצחי, ומכוח קיום זה שבנרות קיימים ישראל לעולם וזוכים לשני המשיחים הרמוזים ב\"הלל והודאה\"; וזהו לימוד עצום לכל אדם להינצל ממחלת הייאוש.",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 168,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 290,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 304,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 362,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 492,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 511,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 546,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 580,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      }
     }
   ],
   "citations": [
     {
-      "citation_id": "cit-chanukah-5681-04-01",
+      "citation_id": "cit-chanukah-5681-04-s02-01",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 0,
-        "char_end": 17,
-        "exact_text": "קבעום ועשאום יו\"ט"
+        "char_end": 29,
+        "exact_text": "קבעום ועשאום יו\"ט בהלל והודאה"
       },
       "category": "bavli",
       "citation_mode": "direct_quote",
@@ -399,22 +597,286 @@
       "canonical_excerpt_he": "לְשָׁנָה אַחֶרֶת קְבָעוּם וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל וּבְהוֹדָאָה",
       "diyuk_check": {
         "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "יו\"ט / ימים טובים"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5681-04-s02-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5681-04-s03-02",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 36,
+        "char_end": 52,
+        "exact_text": "חשיכה נופלת עליו"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה מ״ד:י״ז",
+      "sefaria_ref": "Bereshit Rabbah 44:17",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_44.17",
+      "canonical_excerpt_he": "...חָכְמָה שֶׁל מַעְלָה, תּוֹרָה. (בראשית טו, יב): וְהִנֵּה אֵימָה חֲשֵׁכָה גְדֹלָה נֹפֶלֶת עָלָיו. אֵימָה, זוֹ בָּבֶל, דִּכְתִיב (דניאל ג, יט): בֵּאדַיִן נְבוּכַדְנֶצַּר הִתְמְלִי חֱמָא. חֲשֵׁכָה, זוֹ מָדַי, שֶׁהֶחֱשִׁיכָה עֵינֵיהֶם שֶׁל יִשְׂרָאֵל בְּצוֹם וּבְתַעֲנִית. גְּדֹלָה, זוֹ יָוָן. רַבִּי סִימוֹן וְרַבָּנָן, רַבִּי סִימוֹן אָמַר מֵאָה וְעֶשְׂרִים דּוּכָסִים, מֵאָה וְעֶשְׂרִים אִפַּרְכוּן, מֵאָה וְעֶשְׂרִים אִסְטְרַטְלִיטִין. וְרַבָּנָן אָמְרֵי מִשִּׁשִׁים שִׁשִּׁים, דִּכְתִיב (דברים ח, טו): נָחָשׁ שָׂרָף וְעַקְרָב. נָחָשׁ, זוֹ בָּבֶל. שָׂרָף, זוֹ...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "במדרש 'חשכה, זו יון' בלבד (כתיב חסר), ואילו 'נופלת עליו' נדרש על אדום או בבל, והמשך הדרשה נקטע לאחר 'זו יון'."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5681-04-s03-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5681-04-s03-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 11,
+        "char_end": 100,
+        "exact_text": "במדרש וחושך ע\"פ תהום וכן חשיכה נופלת עליו זה מלכות יון שהחשיכה עיניהם של ישראל בגזירותיהם"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "composite_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה ב׳:ד׳",
+      "sefaria_ref": "Bereishit Rabbah 2:4",
+      "sefaria_url": "https://www.sefaria.org/Bereishit_Rabbah_2.4",
+      "canonical_excerpt_he": "וְחֹשֶׁךְ זֶה מַלְכוּת יָוָן שֶׁהֶחְשִׁיכָה עֵינֵיהֶם שֶׁל יִשְׂרָאֵל בִּגְזֵרוֹתֵיהֶן",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "בשמ״ש 'בגזירותיהם' ובמדרש בספריא 'בגזרותיהן', וכן הדרשה על 'חשיכה נופלת עליו' אינה מופיעה בקטע זה של בראשית רבה ב, ד."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5681-04-s03-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5681-04-s03-03",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 101,
+        "char_end": 145,
+        "exact_text": "ובהרמ\"ז דלשון חשך נוטריקון חמור שור כלב עכ\"ד"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "פירוש הרמ\"ז",
+      "sefaria_ref": "External:פירוש הרמ\"ז",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5681-04-s03-03"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5681-04-s03-04",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 225,
+        "char_end": 335,
+        "exact_text": "מה שהגיד כ\"ק אבי אדמו\"ר זצללה\"ה דעמלק היפוך מיעקאע\"ה שיעק\"א נקרא ישרון מלשון ישר ועמלק נקרא ע\"ש עיקול ועקלקלות"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "אבני נזר",
+      "sefaria_ref": "External:אבני נזר",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5681-04-s03-04"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5681-04-s03-05",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 765,
+        "char_end": 858,
+        "exact_text": "כמפורש ביוסיפון שהיו מכריחים לע\"ז ומעשה חנה ושבעה בני' והיו מכריחים לזבוח לע\"ז ולאכול מזבחיהם"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "ספר יוסיפון",
+      "sefaria_ref": "External:ספר יוסיפון",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5681-04-s03-05"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5681-04-s03-06",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 882,
+        "char_end": 898,
+        "exact_text": "תבעל לטפסר תחילה"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "כתובות ג׳ ע״ב",
+      "sefaria_ref": "Ketubot 3b 4",
+      "sefaria_url": "https://www.sefaria.org/Ketubot_3b_4",
+      "canonical_excerpt_he": "אָמַר רַבָּה, דְּאָמְרִי: בְּתוּלָה הַנִּשֵּׂאת בְּיוֹם הָרְבִיעִי תִּיבָּעֵל לַהֶגְמוֹן תְּחִלָּה. הַאי סַכָּנָה? אוֹנֶס הוּא! מִשּׁוּם דְּאִיכָּא צְנוּעוֹת דְּמָסְרָן נַפְשַׁיְיהוּ לִקְטָלָא, וְאָתְיָין לִידֵי סַכָּנָה.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "לטפסר / להגמון"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5681-04-s03-06"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5681-04-s03-07",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 992,
+        "char_end": 1013,
+        "exact_text": "שלא ראה טפת קרי מימיו"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה ע״ט:א׳",
+      "sefaria_ref": "Bereshit Rabbah 79:1",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_79.1",
+      "canonical_excerpt_he": "...וְלֹא תֶחֱטָא, אָבִינוּ יַעֲקֹב בֶּן אַרְבָּעָה וּשְׁמוֹנִים שָׁנָה הָיָה וְלֹא רָאָה טִפַּת קֶרִי מִיָּמָיו, (איוב ה, כה): וְיָדַעְתָּ כִּי רַב זַרְעֶךָ וְצֶאֱצָאֶיךָ כְּעֵשֶׂב הַשָּׂדֶה, אָמַר רַבִּי יוּדָן לֹא נִפְטַר אָבִינוּ יַעֲקֹב מִן הָעוֹלָם עַד שֶׁרָאָה שִׁשִּׁים רִבּוֹא מִבְּנֵי בָנָיו, (איוב ה, כו): תָּבוֹא בְכֶלַח אֱלֵי קָבֶר כַּעֲלוֹת גָּדִישׁ בְּעִתּוֹ, רַבִּי יִצְחָק וְרַבָּנָן, רַבִּי יִצְחָק אָמַר תָּבוֹא לַח אֱלֵי קָבֶר. וְרַבָּנָן אָמְרֵי תָּבוֹא בְּכֹלָא אֱלֵי קָבֶר, מָלֵא שֶׁאֵינוֹ חָסֵר כְּלוּם, שֶׁנֶּאֱמַר: וַיָּבֹא יַעֲקֹב...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5681-04-s03-07"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5681-04-s03-08",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 1149,
+        "char_end": 1165,
+        "exact_text": "יוונים נקבצו עלי"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "פיוט מעוז צור",
+      "sefaria_ref": "External:פיוט מעוז צור",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5681-04-s03-08"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5681-04-s04-01",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 103,
+        "char_end": 255,
+        "exact_text": "בנר נכלל שלשה ענינים, הנר שהוא הכלי ושמן ופתילה שבתוכה והאור שעל גביהם ושלשה אלו רומזים לגוף ונפש ושכל כמ\"ש מהר\"ל, הנר לגוף ושמן ופתילה לנפש והאור להשכל"
+      },
+      "category": "maharal",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "חידושי אגדות, שבת כ״א ע״ב",
+      "sefaria_ref": "External:חידושי אגדות, שבת כ״א ע״ב",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5681-04-s04-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5681-04-s05-02",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 290,
+        "char_end": 304,
+        "exact_text": "ואכל וחי לעולם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ג׳:כ״ב",
+      "sefaria_ref": "Genesis 3:22",
+      "sefaria_url": "https://www.sefaria.org/Genesis_3.22",
+      "canonical_excerpt_he": "וַיֹּ֣אמֶר ׀ יְהֹוָ֣ה אֱלֹהִ֗ים הֵ֤ן הָֽאָדָם֙ הָיָה֙ כְּאַחַ֣ד מִמֶּ֔נּוּ לָדַ֖עַת ט֣וֹב וָרָ֑ע וְעַתָּ֣ה ׀ פֶּן־יִשְׁלַ֣ח יָד֗וֹ וְלָקַח֙ גַּ֚ם מֵעֵ֣ץ הַֽחַיִּ֔ים וְאָכַ֖ל וָחַ֥י לְעֹלָֽם׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
         "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.96,
-        "audit_id": "aud-cit-chanukah-5681-04-01"
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5681-04-s05-02"
       }
     },
     {
-      "citation_id": "cit-chanukah-5681-04-02",
+      "citation_id": "cit-chanukah-5681-04-s05-03",
       "seg_index": 5,
       "source_anchor": {
         "char_start": 511,
-        "char_end": 534,
-        "exact_text": "קבעום ועשאום ימים טובים"
+        "char_end": 546,
+        "exact_text": "קבעום ועשאום ימים טובים בהלל והודאה"
       },
       "category": "bavli",
       "citation_mode": "direct_quote",
@@ -425,13 +887,14 @@
       "canonical_excerpt_he": "לְשָׁנָה אַחֶרֶת קְבָעוּם וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל וּבְהוֹדָאָה",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "בשם משמואל נכתב 'בהלל והודאה', ובנוסח הגמרא שבספאריא 'בהלל ובהודאה'."
       },
       "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.96,
-        "audit_id": "aud-cit-chanukah-5681-04-02"
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5681-04-s05-03"
       }
     }
   ],

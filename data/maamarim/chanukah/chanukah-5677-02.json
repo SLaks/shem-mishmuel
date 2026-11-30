@@ -253,34 +253,424 @@
         }
       ],
       "biur_he": "בגמרא (שבת כ\"א ע\"ב) נאמר: 'לשנה אחרת קבעום ועשאום ימים טובים בהלל והודאה', וכתב הסמ\"ג (ספר מצוות גדול) שתיבת 'קבעום' מוסבת על מצות ההדלקה, ואילו 'ועשאום ימים טובים' מוסב על הלל והודאה – ומשמע ששתי תקנות נפרדות הן. ונראה לפרש זאת מתוך דקדוק בלשון הגמרא שלפני כן: 'כשנכנסו יוונים להיכל טמאו כל השמנים שבהיכל' – שלכאורה המילים 'כשנכנסו יוונים להיכל' נראות מיותרות (שהרי די היה לומר שטימאו היוונים את השמנים שבהיכל), אלא מוכח מכאן שהיתה שם צרה כפולה: עצם כניסת היוונים להיכל היתה צרה ראשונה בפני עצמה, וטומאת השמנים היתה צרה שנייה! שכן כמבואר בזוהר הקדוש ובכתבי האריז\"ל בעניין מיתת האדם, כשנכנסים כוחות הטומאה לגוף אין הנשמה הקדושה יכולה לסבול את נוכחותם ומסתלקת; וכן ממש אירע בכניסת היוונים להיכל שגרמה סילוק הקדושה והשכינה מן הבית – כשיטת הרמב\"ן בספר המלחמות (עבודה זרה נ\"ב ע\"ב) שהפסוק 'ובאו פריצים וחללוה' מוסב על בניין בית המקדש עצמו שנתחלל בכניסתם. ושתי צרות אלו – חילול ההיכל וטומאת השמנים – מכוונות כנגד הלב והמוח של ישראל: בית המקדש נקרא 'לבם של ישראל', כדברי מדרש איכה רבה (פתיחתא ט\"ז) על 'זאת רעתך כי מר כי נגע עד לבך – זה בית המקדש, כמה דאת אמר והיו עיני ולבי שם כל הימים'; שכשם שהלב מאחד את כל איברי הגוף, כך המקדש מאחד את כל ישראל ללב אחד לאביהם שבשמים, ו'היכל' עולה בגימטריא ס\"ה כשם אדנ\"י המורה על כנסת ישראל (ומלשון הכלה – 'אלפים בת יכיל'). כשלא היתה עבודת ישראל בהתלהבות ובהתאספות הכוחות (כדברי הב\"ח), נטלו היוונים מישראל את כוח הקיבוץ – על פי כלל אבי אדמו\"ר ה'אבני נזר' זצ\"ל במדרש אסתר רבה (א', י') 'תנו ימים כנגד ימים' שבפגם השבת נטלו האומות את המנוחה – וזהו 'יוונים נקבצו עלי... ופרצו חומות מגדלי': 'חומת' אותיות 'חותם', שפרצו את חותם הלב והכניסו בלב ישראל השתוקקות לאהבות חיצוניות ('ולהעבירם מחוקי רצונך'). ועל צרה זו הוסיפו צרה שנייה שפגמו במוחם של ישראל כשטימאו את כל השמנים שבהיכל: שמן רומז לחכמה, וטומאה היא מלשון טמטום – שטמטמו את מוחם של ישראל בחכמות חיצוניות מלהאיר באור חכמת התורה ('להשכיחם תורתך'). וכאשר גברה מלכות בית חשמונאי נהפך הכול לטובה ('ולך עשית שם גדול וקדוש בעולמך'): תחילה 'באו בניך לדביר ביתך ופינו את היכלך וטיהרו את מקדשך' – ובזה נסתלק פגם הלב וחזר עניין כנסת ישראל לטהרתו; ולא עוד אלא 'והדליקו נרות בחצרות קדשך' – ובזה שב להופיע אור החכמה האלוקית במוחם של ישראל. וכנגד שני תיקונים אלו תיקנו חכמים לדורות את שתי התקנות שפירש הסמ\"ג: 'קבעום' להדליק נרות – כנגד הארת השכל האלוקי ושלימות המוח בנס המנורה; 'ועשאום ימים טובים בהלל והודאה' – שתיבת 'הלל' עולה בגימטריא ס\"ה בדיוק כמניין 'היכל', לעורר את רגש והתפעלות הלב כנגד טהרת ההיכל והמקדש!",
-      "kinyan_prompt_he": "התבונן: מדוע נקרא בית המקדש 'לבם של ישראל' על סמך הפסוק 'והיו עיני ולבי שם' המדבר כביכול בלבו של הקב\"ה, וכיצד מרפאת אמירת ההלל ('הלל' = 'היכל') את פריצת חומת הלב?"
+      "kinyan_prompt_he": "התבונן: מדוע נקרא בית המקדש 'לבם של ישראל' על סמך הפסוק 'והיו עיני ולבי שם' המדבר כביכול בלבו של הקב\"ה, וכיצד מרפאת אמירת ההלל ('הלל' = 'היכל') את פריצת חומת הלב?",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 35,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 44,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 49,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 62,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 79,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 117,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 141,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 182,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 192,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 199,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 267,
+            "replace_len": 1,
+            "text": ":"
+          },
+          {
+            "raw_pos": 310,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 517,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 561,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 579,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 629,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 651,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 651,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 730,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 757,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 814,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 831,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 857,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 857,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1009,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1119,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1136,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1175,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1249,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 1253,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 1260,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1273,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1273,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1461,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1685,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1890,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 2024,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 2052,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 2056,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 2064,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 2068,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 2143,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 2177,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 2196,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 2207,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 2295,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 2326,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 2361,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 2380,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 2434,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 2592,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 2615,
+            "replace_len": 1,
+            "text": ":"
+          },
+          {
+            "raw_pos": 2707,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 2736,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 2738,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 2741,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 2759,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 2763,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 2810,
+            "replace_len": 1,
+            "text": "."
+          }
+        ],
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 311,
+            "biur_he": "בגמרא (שבת כ\"א ע\"ב) נאמר: 'לשנה אחרת קבעום ועשאום ימים טובים בהלל והודאה', וכתב הסמ\"ג (ספר מצוות גדול) שתיבת 'קבעום' מוסבת על מצות ההדלקה, ואילו 'ועשאום ימים טובים' מוסב על הלל והודאה – ומשמע ששתי תקנות נפרדות הן. ונראה לפרש זאת מתוך דקדוק בלשון הגמרא שלפני כן: 'כשנכנסו יוונים להיכל טמאו כל השמנים שבהיכל' – שלכאורה המילים 'כשנכנסו יוונים להיכל' נראות מיותרות (שהרי די היה לומר שטימאו היוונים את השמנים שבהיכל), אלא מוכח מכאן שהיתה שם צרה כפולה: עצם כניסת היוונים להיכל היתה צרה ראשונה בפני עצמה, וטומאת השמנים היתה צרה שנייה!"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 312,
+            "raw_end": 652,
+            "biur_he": "שכן כמבואר בזוהר הקדוש ובכתבי האריז\"ל בעניין מיתת האדם, כשנכנסים כוחות הטומאה לגוף אין הנשמה הקדושה יכולה לסבול את נוכחותם ומסתלקת; וכן ממש אירע בכניסת היוונים להיכל שגרמה סילוק הקדושה והשכינה מן הבית – כשיטת הרמב\"ן בספר המלחמות (עבודה זרה נ\"ב ע\"ב) שהפסוק 'ובאו פריצים וחללוה' מוסב על בניין בית המקדש עצמו שנתחלל בכניסתם."
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 653,
+            "raw_end": 1274,
+            "biur_he": "ושתי צרות אלו – חילול ההיכל וטומאת השמנים – מכוונות כנגד הלב והמוח של ישראל: בית המקדש נקרא 'לבם של ישראל', כדברי מדרש איכה רבה (פתיחתא ט\"ז) על 'זאת רעתך כי מר כי נגע עד לבך – זה בית המקדש, כמה דאת אמר והיו עיני ולבי שם כל הימים'; שכשם שהלב מאחד את כל איברי הגוף, כך המקדש מאחד את כל ישראל ללב אחד לאביהם שבשמים, ו'היכל' עולה בגימטריא ס\"ה כשם אדנ\"י המורה על כנסת ישראל (ומלשון הכלה – 'אלפים בת יכיל')."
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 1275,
+            "raw_end": 2208,
+            "biur_he": "כשלא היתה עבודת ישראל בהתלהבות ובהתאספות הכוחות (כדברי הב\"ח), נטלו היוונים מישראל את כוח הקיבוץ – על פי כלל אבי אדמו\"ר ה'אבני נזר' זצ\"ל במדרש אסתר רבה (א', י') 'תנו ימים כנגד ימים' שבפגם השבת נטלו האומות את המנוחה – וזהו 'יוונים נקבצו עלי... ופרצו חומות מגדלי': 'חומת' אותיות 'חותם', שפרצו את חותם הלב והכניסו בלב ישראל השתוקקות לאהבות חיצוניות ('ולהעבירם מחוקי רצונך'). ועל צרה זו הוסיפו צרה שנייה שפגמו במוחם של ישראל כשטימאו את כל השמנים שבהיכל: שמן רומז לחכמה, וטומאה היא מלשון טמטום – שטמטמו את מוחם של ישראל בחכמות חיצוניות מלהאיר באור חכמת התורה ('להשכיחם תורתך')."
+          },
+          {
+            "sub_index": 5,
+            "raw_start": 2209,
+            "raw_end": 2811,
+            "biur_he": "וכאשר גברה מלכות בית חשמונאי נהפך הכול לטובה ('ולך עשית שם גדול וקדוש בעולמך'): תחילה 'באו בניך לדביר ביתך ופינו את היכלך וטיהרו את מקדשך' – ובזה נסתלק פגם הלב וחזר עניין כנסת ישראל לטהרתו; ולא עוד אלא 'והדליקו נרות בחצרות קדשך' – ובזה שב להופיע אור החכמה האלוקית במוחם של ישראל. וכנגד שני תיקונים אלו תיקנו חכמים לדורות את שתי התקנות שפירש הסמ\"ג: 'קבעום' להדליק נרות – כנגד הארת השכל האלוקי ושלימות המוח בנס המנורה; 'ועשאום ימים טובים בהלל והודאה' – שתיבת 'הלל' עולה בגימטריא ס\"ה בדיוק כמניין 'היכל', לעורר את רגש והתפעלות הלב כנגד טהרת ההיכל והמקדש!"
+          }
+        ]
+      }
     }
   ],
   "citations": [
     {
-      "citation_id": "cit-chanukah-5677-02-02",
+      "citation_id": "cit-chanukah-5677-02-s02-01",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 0,
-        "char_end": 23,
-        "exact_text": "קבעום ועשאום ימים טובים"
+        "char_end": 35,
+        "exact_text": "קבעום ועשאום ימים טובים בהלל והודאה"
       },
       "category": "bavli",
       "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
+      "usage_role": "proof_text",
       "display_ref_he": "שבת כ״א ע״ב",
       "sefaria_ref": "Shabbat 21b:11",
       "sefaria_url": "https://www.sefaria.org/Shabbat_21b.11",
       "canonical_excerpt_he": "לְשָׁנָה אַחֶרֶת קְבָעוּם וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל וּבְהוֹדָאָה",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בגמרא שלפנינו הגרסה 'בהלל ובהודאה' (בתוספת אות ב')"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5677-02-s02-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5677-02-s02-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 37,
+        "char_end": 95,
+        "exact_text": "ובסמ\"ג קבעום קאי אהדלקה, ועשאום ימים טובים קאי אהלל והודאה"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "ספר מצוות גדול (סמ\"ג), הלכות חנוכה",
+      "sefaria_ref": "External:ספר מצוות גדול (סמ\"ג), הלכות חנוכה",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5677-02-s02-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5677-02-s02-03",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 135,
+        "char_end": 182,
+        "exact_text": "בגמרא כשנכנסו יונים להיכל טמאו כל השמנים שבהיכל"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת כ״א ע״ב",
+      "sefaria_ref": "Shabbat 21b:10",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.10",
+      "canonical_excerpt_he": "...חֲנוּכָּה? דְּתָנוּ רַבָּנַן: בְּכ״ה בְּכִסְלֵיו יוֹמֵי דַחֲנוּכָּה תְּמָנְיָא אִינּוּן דְּלָא לְמִסְפַּד בְּהוֹן וּדְלָא לְהִתְעַנּוֹת בְּהוֹן. שֶׁכְּשֶׁנִּכְנְסוּ יְוָוֽנִים לַהֵיכָל טִמְּאוּ כׇּל הַשְּׁמָנִים שֶׁבַּהֵיכָל. וּכְשֶׁגָּבְרָה מַלְכוּת בֵּית חַשְׁמוֹנַאי וְנִצְּחוּם, בָּדְקוּ וְלֹא מָצְאוּ אֶלָּא פַּךְ אֶחָד שֶׁל שֶׁמֶן שֶׁהָיָה מוּנָּח בְּחוֹתָמוֹ שֶׁל כֹּהֵן גָּדוֹל, וְלֹא הָיָה בּוֹ אֶלָּא לְהַדְלִיק יוֹם אֶחָד. נַעֲשָׂה בּוֹ נֵס וְהִדְלִיקוּ מִמֶּנּוּ שְׁמוֹנָה יָמִים. לְשָׁנָה אַחֶרֶת קְבָעוּם וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל...",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "כשנכנסו מיותר"
       },
       "verification": {
         "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.96,
-        "audit_id": "aud-cit-chanukah-5677-02-02"
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5677-02-s02-03"
       }
     },
     {
@@ -308,6 +698,554 @@
         "method": "deterministic_ngram",
         "confidence": 0.5,
         "audit_id": "aud-cit-vag-chanukah-5677-02-02-030"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5677-02-s02-05",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 561,
+        "char_end": 579,
+        "exact_text": "ובאו פריצים וחללוה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "יחזקאל ז׳:כ״ב",
+      "sefaria_ref": "Ezekiel 7:22",
+      "sefaria_url": "https://www.sefaria.org/Ezekiel_7.22",
+      "canonical_excerpt_he": "וַהֲסִבּוֹתִ֤י פָנַי֙ מֵהֶ֔ם וְחִלְּל֖וּ אֶת־צְפוּנִ֑י וּבָאוּ־בָ֥הּ פָּרִיצִ֖ים וְחִלְּלֽוּהָ׃ {פ}",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בפסוק כתיב \"ובאו־בה פריצים וחללוה\" בתוספת תיבת \"בה\", ובשם משמואל הושמטה תיבת \"בה\"."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5677-02-s02-05"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5677-02-s02-04",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 519,
+        "char_end": 612,
+        "exact_text": "וכדעת הרמב\"ן בספר המלחמות בש\"ס ע\"ז שהכתוב ובאו פריצים וחללוה קאי אבית המקדש גופא שהבנין נתחלל"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "מלחמת השם על עבודה זרה כ״ד ע״א:א׳",
+      "sefaria_ref": "Milchemet Hashem on Avodah Zarah 24a 1",
+      "sefaria_url": "https://www.sefaria.org/Milchemet_Hashem_on_Avodah_Zarah_24a_1",
+      "canonical_excerpt_he": "...קדושת הגוף הן וכ\"ש אבני מזבח דהיינו כלי שרת ממש ועוד שהרי בית המקדש עצמו יצא מקדושתו על ידם ונעשה חול דהא בבית דכתיב ובאו בה פריצים וחללוה והתם אין בו מעילה אלא ודאי על ידי עובדי כוכבים יצאו לחולין דקרא בעובדי כוכבים כתיב שהרי נביא מתנבא על המקדש שיחרב ואמר שיצא לחולין על ידם וגזירת הכתוב היה הכל אע\"פ שאין מעילה בקרקעות ואע\"פ שאינם בני מעילה והיינו דכתיב נמי ונתתיו ביד הזרים לבז ולרשעי הארץ לשלל וחללוהו וכלים דאחז לא יצאו לחולין דלא בישראל כתיב קרא ותנן חוץ מבהמה וכלי שרת תדע שהרי מתחלה בקשו לגנוז כספם וזהבם של ירושלים ואילו מעלו בו פריצי ישראל פשיטא...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5677-02-s02-04"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5677-02-s02-06",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 629,
+        "char_end": 651,
+        "exact_text": "שטמאו כל השמנים שבהיכל"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת כ״א ע״ב",
+      "sefaria_ref": "Shabbat 21b:10",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.10",
+      "canonical_excerpt_he": "...חֲנוּכָּה? דְּתָנוּ רַבָּנַן: בְּכ״ה בְּכִסְלֵיו יוֹמֵי דַחֲנוּכָּה תְּמָנְיָא אִינּוּן דְּלָא לְמִסְפַּד בְּהוֹן וּדְלָא לְהִתְעַנּוֹת בְּהוֹן. שֶׁכְּשֶׁנִּכְנְסוּ יְוָוֽנִים לַהֵיכָל טִמְּאוּ כׇּל הַשְּׁמָנִים שֶׁבַּהֵיכָל. וּכְשֶׁגָּבְרָה מַלְכוּת בֵּית חַשְׁמוֹנַאי וְנִצְּחוּם, בָּדְקוּ וְלֹא מָצְאוּ אֶלָּא פַּךְ אֶחָד שֶׁל שֶׁמֶן שֶׁהָיָה מוּנָּח בְּחוֹתָמוֹ שֶׁל כֹּהֵן גָּדוֹל, וְלֹא הָיָה בּוֹ אֶלָּא לְהַדְלִיק יוֹם אֶחָד. נַעֲשָׂה בּוֹ נֵס וְהִדְלִיקוּ מִמֶּנּוּ שְׁמוֹנָה יָמִים. לְשָׁנָה אַחֶרֶת קְבָעוּם וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5677-02-s02-06"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5677-02-s02-07",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 757,
+        "char_end": 814,
+        "exact_text": "כבמדרש איכה בהפתיחתא סי' ט\"ז זאת רעתך כי מר כי נגע עד לבך"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "איכה רבה, פתיחתא ט״ז",
+      "sefaria_ref": "Eichah Rabbah, Petichta 16",
+      "sefaria_url": "https://www.sefaria.org/Eichah_Rabbah,_Petichta_16",
+      "canonical_excerpt_he": "...הִנְנִי מַמְטִיר לָכֶם לֶחֶם מִן הַשָּׁמָיִם, וְהָכָא כְּתִיב (איכה ד, ד): עוֹלָלִים שָׁאֲלוּ לֶחֶם וגו', בַּמִּדְבָּר כְּתִיב (תהלים עח, כ): הֵן הִכָּה צוּר וַיָּזוּבוּ מַיִם, וְהָכָא כְּתִיב (איכה ד, ד): דָּבַק לְשׁוֹן יוֹנֵק אֶל חִכּוֹ בַּצָּמָא. בַּמִּדְבָּר כְּתִיב (תהלים קה, לט): פָּרַשׂ עָנָן לְמָסָךְ, וְהָכָא כְּתִיב (איכה ד ח ט): צָפַד עוֹרָם עַל עַצְמָם. וּמִי עָשָׂה לָךְ, דַּרְכֵּךְ וּמַעֲלָלַיִךְ, אוֹרְחָתֵיךְ בִּישָׁאתָא וְעוֹבָדַיִךְ מְרִידָאתָא. (ירמיה ד, יח): זֹאת רָעָתֵךְ כִּי מָר כִּי נָגַע עַד לִבֵּךְ, זוֹ סַנְהֶדְּרֵי גְדוֹלָה שֶׁהֵן...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5677-02-s02-07"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5677-02-s02-08",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 786,
+        "char_end": 814,
+        "exact_text": "זאת רעתך כי מר כי נגע עד לבך"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "ירמיהו ד׳:י״ח",
+      "sefaria_ref": "Jeremiah 4:18",
+      "sefaria_url": "https://www.sefaria.org/Jeremiah_4.18",
+      "canonical_excerpt_he": "דַּרְכֵּךְ֙ וּמַ֣עֲלָלַ֔יִךְ עָשׂ֥וֹ אֵ֖לֶּה לָ֑ךְ זֹ֤את רָעָתֵךְ֙ כִּ֣י מָ֔ר כִּ֥י נָגַ֖ע עַד־לִבֵּֽךְ׃ {פ}",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5677-02-s02-08"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5677-02-s02-09",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 831,
+        "char_end": 857,
+        "exact_text": "והיו עיני ולבי שם כל הימים"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "מלכים א ט׳:ג׳",
+      "sefaria_ref": "I Kings 9:3",
+      "sefaria_url": "https://www.sefaria.org/I_Kings_9.3",
+      "canonical_excerpt_he": "וַיֹּ֨אמֶר יְהֹוָ֜ה אֵלָ֗יו שָׁ֠מַ֠עְתִּי אֶת־תְּפִלָּתְךָ֣ וְאֶת־תְּחִנָּתְךָ֮ אֲשֶׁ֣ר הִתְחַנַּ֣נְתָּה לְפָנַי֒ הִקְדַּ֗שְׁתִּי אֶת־הַבַּ֤יִת הַזֶּה֙ אֲשֶׁ֣ר בָּנִ֔תָה לָשׂוּם־שְׁמִ֥י שָׁ֖ם עַד־עוֹלָ֑ם וְהָי֨וּ עֵינַ֧י וְלִבִּ֛י שָׁ֖ם כׇּל־הַיָּמִֽים׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5677-02-s02-09"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5677-02-s02-10",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1119,
+        "char_end": 1136,
+        "exact_text": "והיו עיני ולבי שם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "מלכים א ט׳:ג׳",
+      "sefaria_ref": "I Kings 9:3",
+      "sefaria_url": "https://www.sefaria.org/I_Kings_9.3",
+      "canonical_excerpt_he": "וַיֹּ֨אמֶר יְהֹוָ֜ה אֵלָ֗יו שָׁ֠מַ֠עְתִּי אֶת־תְּפִלָּתְךָ֣ וְאֶת־תְּחִנָּתְךָ֮ אֲשֶׁ֣ר הִתְחַנַּ֣נְתָּה לְפָנַי֒ הִקְדַּ֗שְׁתִּי אֶת־הַבַּ֤יִת הַזֶּה֙ אֲשֶׁ֣ר בָּנִ֔תָה לָשׂוּם־שְׁמִ֥י שָׁ֖ם עַד־עוֹלָ֑ם וְהָי֨וּ עֵינַ֧י וְלִבִּ֛י שָׁ֖ם כׇּל־הַיָּמִֽים׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5677-02-s02-10"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5677-02-s02-11",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1260,
+        "char_end": 1273,
+        "exact_text": "אלפים בת יכיל"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "מלכים א ז׳:כ״ו",
+      "sefaria_ref": "I Kings 7:26",
+      "sefaria_url": "https://www.sefaria.org/I_Kings_7.26",
+      "canonical_excerpt_he": "וְעׇבְי֣וֹ טֶ֔פַח וּשְׂפָת֛וֹ כְּמַעֲשֵׂ֥ה שְׂפַת־כּ֖וֹס פֶּ֣רַח שׁוֹשָׁ֑ן אַלְפַּ֥יִם בַּ֖ת יָכִֽיל׃ {פ}",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5677-02-s02-11"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5677-02-s02-12",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1513,
+        "char_end": 1535,
+        "exact_text": "וטמאו את השמנים שבהיכל"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת כ״א ע״ב",
+      "sefaria_ref": "Shabbat 21b:10",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.10",
+      "canonical_excerpt_he": "...חֲנוּכָּה? דְּתָנוּ רַבָּנַן: בְּכ״ה בְּכִסְלֵיו יוֹמֵי דַחֲנוּכָּה תְּמָנְיָא אִינּוּן דְּלָא לְמִסְפַּד בְּהוֹן וּדְלָא לְהִתְעַנּוֹת בְּהוֹן. שֶׁכְּשֶׁנִּכְנְסוּ יְוָוֽנִים לַהֵיכָל טִמְּאוּ כׇּל הַשְּׁמָנִים שֶׁבַּהֵיכָל. וּכְשֶׁגָּבְרָה מַלְכוּת בֵּית חַשְׁמוֹנַאי וְנִצְּחוּם, בָּדְקוּ וְלֹא מָצְאוּ אֶלָּא פַּךְ אֶחָד שֶׁל שֶׁמֶן שֶׁהָיָה מוּנָּח בְּחוֹתָמוֹ שֶׁל כֹּהֵן גָּדוֹל, וְלֹא הָיָה בּוֹ אֶלָּא לְהַדְלִיק יוֹם אֶחָד. נַעֲשָׂה בּוֹ נֵס וְהִדְלִיקוּ מִמֶּנּוּ שְׁמוֹנָה יָמִים. לְשָׁנָה אַחֶרֶת קְבָעוּם וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5677-02-s02-12"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5677-02-s02-13",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1692,
+        "char_end": 1739,
+        "exact_text": "שבזמר מעוז צור, יונים נקבצו עלי אזי בימי חשמנים"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "פיוט מעוז צור",
+      "sefaria_ref": "External:פיוט מעוז צור",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5677-02-s02-13"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5677-02-s02-16",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1940,
+        "char_end": 1974,
+        "exact_text": "מדרש מגילת אסתר תנו ימים כנגד ימים"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "אסתר רבה א׳:י׳",
+      "sefaria_ref": "Esther Rabbah 1:10",
+      "sefaria_url": "https://www.sefaria.org/Esther_Rabbah_1.10",
+      "canonical_excerpt_he": "בַּיָּמִים הָהֵם (אסתר א, ב), זֶה הוּא אֶחָד מִן הַמְּקוֹמוֹת שֶׁהָיוּ מַלְאֲכֵי הַשָּׁרֵת מְדַדִּין פִּיתְקִין לִפְנֵי הַקָּדוֹשׁ בָּרוּךְ הוּא, שֶׁהָיוּ אוֹמְרִים לְפָנָיו רִבּוֹנוֹ שֶׁל עוֹלָם, בֵּית הַמִּקְדָּשׁ חָרֵב וְרָשָׁע זֶה יוֹשֵׁב וְעוֹשֶׂה מַרְזֵיחִין. אָמַר לָהֶם תְּנוּ יָמִים כְּנֶגֶד יָמִים, הֲדָא הוּא דִכְתִיב (נחמיה יג, טו): בַּיָּמִים הָהֵמָּה רָאִיתִי בִיהוּדָה דֹּרְכִים גִּתּוֹת בַּשַּׁבָּת וגו'. רַבִּי חֶלְבּוֹ אָמַר אַלְּלָא וַוי הָיוּ אוֹתָן הַיָּמִים. אָמַר רַב בֵּיבַי הָהֵם, הָהּ לְאוֹתָן הַיָּמִים. הָאֵיךְ מָה דְאַתְּ אָמַר...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5677-02-s02-16"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5677-02-s02-15",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1908,
+        "char_end": 2024,
+        "exact_text": "בשם כ\"ק אבי אדומו\"ר זצללה\"ה פי' מדרש מגילת אסתר תנו ימים כנגד ימים, ששבת הוא מנוחה ובפגם שבת נטלו האומות המנוחה עכ\"ד"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "אבני נזר",
+      "sefaria_ref": "External:אבני נזר",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5677-02-s02-15"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5677-02-s02-17",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 2031,
+        "char_end": 2050,
+        "exact_text": "\"ופרצו חומות מגדלי\""
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "פיוט מעוז צור",
+      "sefaria_ref": "External:פיוט מעוז צור",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5677-02-s02-17"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5677-02-s02-18",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 2126,
+        "char_end": 2143,
+        "exact_text": "\"שטמאו כל השמנים\""
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת כ״א ע״ב",
+      "sefaria_ref": "Shabbat 21b:10",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.10",
+      "canonical_excerpt_he": "...חֲנוּכָּה? דְּתָנוּ רַבָּנַן: בְּכ״ה בְּכִסְלֵיו יוֹמֵי דַחֲנוּכָּה תְּמָנְיָא אִינּוּן דְּלָא לְמִסְפַּד בְּהוֹן וּדְלָא לְהִתְעַנּוֹת בְּהוֹן. שֶׁכְּשֶׁנִּכְנְסוּ יְוָוֽנִים לַהֵיכָל טִמְּאוּ כׇּל הַשְּׁמָנִים שֶׁבַּהֵיכָל. וּכְשֶׁגָּבְרָה מַלְכוּת בֵּית חַשְׁמוֹנַאי וְנִצְּחוּם, בָּדְקוּ וְלֹא מָצְאוּ אֶלָּא פַּךְ אֶחָד שֶׁל שֶׁמֶן שֶׁהָיָה מוּנָּח בְּחוֹתָמוֹ שֶׁל כֹּהֵן גָּדוֹל, וְלֹא הָיָה בּוֹ אֶלָּא לְהַדְלִיק יוֹם אֶחָד. נַעֲשָׂה בּוֹ נֵס וְהִדְלִיקוּ מִמֶּנּוּ שְׁמוֹנָה יָמִים. לְשָׁנָה אַחֶרֶת קְבָעוּם וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5677-02-s02-18"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5677-02-s02-19",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 2177,
+        "char_end": 2196,
+        "exact_text": "ולהעבירם מחקי רצונך"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "סידור ספרד, מוסף של שבת",
+      "sefaria_ref": "Siddur Sefard, Musaf for Rosh Chodesh",
+      "sefaria_url": "https://www.sefaria.org/Siddur_Sefard,_Musaf_for_Rosh_Chodesh",
+      "canonical_excerpt_he": "...הָרְשָׁעָה עַל עַמְּךָ יִשְׂרָאֵל לְהַשְׁכִּיחָם תּוֹרָתֶךָ וּלְהַעֲבִירָם מֵחֻקֵּי רְצוֹנָךָ וְאַתָּה בְּרַחֲמֶיךָ הָרַבִּים עָמַדְתָּ לָהֶם בְּעֵת צָרָתָם רַבְתָּ אֶת רִיבָם דַּנְתָּ אֶת דִּינָם נָקַמְתָּ אֶת נִקְמָתָם מָסַרְתָּ גִבּוֹרִים בְּיַד חַלָּשִׁים וְרַבִּים בְּיַד מְעַטִּים וּטְמֵאִים בְּיַד טְהוֹרִים וּרְשָׁעִים בְּיַד צַדִּיקִים וְזֵדִים בְּיַד עוֹסְקֵי תוֹרָתֶךָ וּלְךָ עָשִׂיתָ שֵׁם גָּדוֹל וְקָדוֹשׁ בְּעוֹלָמָךְ וּלְעַמְּךָ יִשְׂרָאֵל עָשִׂיתָ תְּשׁוּעָה גְדוֹלָה וּפֻרְקָן כְּהַיּוֹם הַזֶּה וְאַחַר כָּךְ בָּאוּ בָנֶיךָ לִדְבִיר בֵּיתֶךָ...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5677-02-s02-19"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5677-02-s02-20",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 2295,
+        "char_end": 2326,
+        "exact_text": "ולך עשית \"שם\" גדול וקדוש בעולמך"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "סידור ספרד, מוסף של שבת",
+      "sefaria_ref": "Siddur Sefard, Musaf for Rosh Chodesh",
+      "sefaria_url": "https://www.sefaria.org/Siddur_Sefard,_Musaf_for_Rosh_Chodesh",
+      "canonical_excerpt_he": "...הַזֶּה. בחנוכה אומרים: בִּימֵי מַתִּתְיָהוּ בֶן יוֹחָנָן כֹּהֵן גָּדוֹל חַשְׁמוֹנָאִי וּבָנָיו כְּשֶׁעָמְדָה מַלְכוּת יָוָן הָרְשָׁעָה עַל עַמְּךָ יִשְׂרָאֵל לְהַשְׁכִּיחָם תּוֹרָתֶךָ וּלְהַעֲבִירָם מֵחֻקֵּי רְצוֹנָךָ וְאַתָּה בְּרַחֲמֶיךָ הָרַבִּים עָמַדְתָּ לָהֶם בְּעֵת צָרָתָם רַבְתָּ אֶת רִיבָם דַּנְתָּ אֶת דִּינָם נָקַמְתָּ אֶת נִקְמָתָם מָסַרְתָּ גִבּוֹרִים בְּיַד חַלָּשִׁים וְרַבִּים בְּיַד מְעַטִּים וּטְמֵאִים בְּיַד טְהוֹרִים וּרְשָׁעִים בְּיַד צַדִּיקִים וְזֵדִים בְּיַד עוֹסְקֵי תוֹרָתֶךָ וּלְךָ עָשִׂיתָ שֵׁם גָּדוֹל וְקָדוֹשׁ בְּעוֹלָמָךְ...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5677-02-s02-20"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5677-02-s02-21",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 2333,
+        "char_end": 2346,
+        "exact_text": "ויעש דוד \"שם\""
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שמואל ב ח׳:י״ג",
+      "sefaria_ref": "II Samuel 8:13",
+      "sefaria_url": "https://www.sefaria.org/II_Samuel_8.13",
+      "canonical_excerpt_he": "וַיַּ֤עַשׂ דָּוִד֙ שֵׁ֔ם בְּשֻׁב֕וֹ מֵהַכּוֹת֥וֹ אֶת־אֲרָ֖ם בְּגֵיא־מֶ֑לַח שְׁמוֹנָ֥ה עָשָׂ֖ר אָֽלֶף׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5677-02-s02-21"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5677-02-s02-22",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 2361,
+        "char_end": 2380,
+        "exact_text": "ומה תעשה לשמך הגדול"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "יהושע ז׳:ט׳",
+      "sefaria_ref": "Joshua 7:9",
+      "sefaria_url": "https://www.sefaria.org/Joshua_7.9",
+      "canonical_excerpt_he": "וְיִשְׁמְע֣וּ הַֽכְּנַעֲנִ֗י וְכֹל֙ יֹשְׁבֵ֣י הָאָ֔רֶץ וְנָסַ֣בּוּ עָלֵ֔ינוּ וְהִכְרִ֥יתוּ אֶת־שְׁמֵ֖נוּ מִן־הָאָ֑רֶץ וּמַֽה־תַּעֲשֵׂ֖ה לְשִׁמְךָ֥ הַגָּדֽוֹל׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5677-02-s02-22"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5677-02-s02-23",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 2441,
+        "char_end": 2495,
+        "exact_text": "ואח\"כ באו בניך לדביר ביתך ופנו את היכלך וטהרו את מקדשך"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תפילת על הנסים",
+      "sefaria_ref": "External:תפילת על הנסים",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5677-02-s02-23"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5677-02-s02-24",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 2525,
+        "char_end": 2550,
+        "exact_text": "והדליקו נרות בחצרות קדשיך"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תפילת על הנסים",
+      "sefaria_ref": "External:תפילת על הנסים",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5677-02-s02-24"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5677-02-s02-25",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 2707,
+        "char_end": 2736,
+        "exact_text": "ועשאום ימים טובים בהלל והודאה"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת כ״א ע״ב",
+      "sefaria_ref": "Shabbat 21b:11",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.11",
+      "canonical_excerpt_he": "לְשָׁנָה אַחֶרֶת קְבָעוּם וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל וּבְהוֹדָאָה",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בגמרא איתא 'בהלל ובהודאה' בתוספת ב' השימוש בתיבת 'ובהודאה'."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5677-02-s02-25"
       }
     }
   ],

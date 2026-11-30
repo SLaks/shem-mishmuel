@@ -119,7 +119,41 @@
         }
       ],
       "biur_he": "יש להתבונן: מדוע נעשה נס חנוכה בשמן לנרות המנורה דווקא, ולא בשמן למנחות ובשאר קדשים הנאכלים לכהנים? הלא קדשים הנאכלים זקוקים לטהרה בחומרה יתרה – שגם כאשר הקרבנות קרבים בטומאת ציבור, אינם נאכלים בטומאה כלל – ונמצא שהצורך בנס של טהרה עבורם היה גדול פי כמה משמן למנורה שבה טומאה דחויה בציבור! ובפשיטות יש ליישב שמידה כנגד מידה הייתה כאן: מאחר שעיקר עניינם של היוונים היה חכמות חיצוניות, וישראל ברחו מהסתפח בחכמתם ומסרו נפשם על התורה והמצוות, זכו לעומת זאת לחכמה אלוקית (שכל דבר שאדם בורח ממנו בצד הטומאה, משפיעים לו לעומתו בצד הקדושה); והחכמה נרמזת במנורה, כמאמר חז\"ל 'הרוצה להחכים ידרים וסימנך מנורה בדרום', ולכן נעשה הנס בנרות המנורה.",
-      "kinyan_prompt_he": "מבחינה הלכתית הדלקת המנורה מותרת בטומאת ציבור ואילו אכילת מנחות וקדשים אסורה בטומאה לחלוטין – מדוע אפוא בחרה ההשגחה לחולל את נס השמן הטהור במנורה ולא במנחות?"
+      "kinyan_prompt_he": "מבחינה הלכתית הדלקת המנורה מותרת בטומאת ציבור ואילו אכילת מנחות וקדשים אסורה בטומאה לחלוטין – מדוע אפוא בחרה ההשגחה לחולל את נס השמן הטהור במנורה ולא במנחות?",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 193,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 387,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 405,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 414,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 452,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 479,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      }
     },
     {
       "seg_index": 3,
@@ -480,7 +514,253 @@
           "expanded_he": "בעוונותינו הרבים"
         }
       ],
-      "biur_he": "ויש לבאר זאת בעומק נוסף: בעניין החטא שבגללו התפשטו היוונים על ישראל כתב הב\"ח שהתרשלו בעבודה, אך הדבר אומר דרשני – כיצד נפלה התרשלות בעבודה מיד אחר דורו העליון של שמעון הצדיק שבו היו הנסים תדירים במקדש, והלא אדרבה בראותם שפסקו הנסים היה עליהם להתחזק עוד יותר! וכבר ביארנו על פי דברי הזוהר הקדוש (חלק ב' רנ\"ח ע\"א) שבבית שני לא הייתה שלימות כבבית ראשון 'בגין דערלה קטרוגא ביה תדיר, ועל דא הוו כהני זמינין בגויה לקטרגא בהאי ערלה' – היינו הרושם שנשאר מחטא הנשים הנכריות בבבל ('הבא על הגויה נמשכה ערלתו'), ואין לך דבר הכופף את הקומה ומרפה ידי העובד כפגם הברית (ובזה מתיישבים גם דברי הב\"ח). והנה בית שני עמד בזכות אחדות כנסת ישראל ('אום אני חומה' – שלא ייכנס זר ביניהם), ואילו הערלה גורמת פירוד בין הדבקים – כפי שאמר כבוד קדושת אבי אדוני מורי ורבי זצוקלל\"ה שדבר זר בתוך האגודה מקלקל ומפרק את האגודה כולה (ולכן עיכבה הערלה את ירושת ארץ ישראל המאחדת את ישראל בערבות). מחמת פגם הערלה נוצר סדק בחומת כנסת ישראל, ועל פי הכלל של אבי מורי במדרש אסתר ('תנו ימים כנגד ימים'), כשפגמו ישראל בכוח הקיבוץ והאחדות נטלו היוונים מהם את כוח הקיבוץ! זהו שאנו אומרים 'יוונים נקבצו עלי – פרצו חומות מגדלי': שאף שהאומות הן מצד עצמן 'ענפין מתפרדין', שאבו היוונים את כוח הקיבוץ מפגם ישראל וזרעו פירוד ושנאת חינם בישראל. אולם הכהנים בני אהרן – שעליו אומר הזוהר (חלק ג' פ\"ח ע\"א) שכל ימיו השתדל להרבות שלום בעולם – עומדים במהותם בהיפך גמור לקטרוג הערלה המפריד; לכן גברו הכהנים החשמונאים על היוונים, נטלו מהם חזרה את כוח הקיבוץ ואיחדו מחדש את ישראל! ומכאן יובן גם טעמם בנטילת המלוכה (שהרמב\"ן בפרשת ויחי כתב שעברו בזה על 'לא יסור שבט מיהודה', אך מאחר שצדיקים גמורים היו והסנהדרין היו עמם בוודאי נשענו על טעם הגון): שכן תפקיד המלך הוא לקבץ ולאחד את ישראל ('זה יעצור בעמי'), ומאחר שכל כוח הקיבוץ בישראל בא אז על ידם – נטלו את המלוכה לשעתם. אלא שמשהחזיקו בני בניהם במלוכה דור אחר דור שלא על פי דין התורה, נהפך הדבר שוב לפגם בכנסת ישראל ולשנאת חינם עד שנמסרה המלוכה לרומיים וחרב הבית בעוונותינו."
+      "biur_he": "ויש לבאר זאת בעומק נוסף: בעניין החטא שבגללו התפשטו היוונים על ישראל כתב הב\"ח שהתרשלו בעבודה, אך הדבר אומר דרשני – כיצד נפלה התרשלות בעבודה מיד אחר דורו העליון של שמעון הצדיק שבו היו הנסים תדירים במקדש, והלא אדרבה בראותם שפסקו הנסים היה עליהם להתחזק עוד יותר! וכבר ביארנו על פי דברי הזוהר הקדוש (חלק ב' רנ\"ח ע\"א) שבבית שני לא הייתה שלימות כבבית ראשון 'בגין דערלה קטרוגא ביה תדיר, ועל דא הוו כהני זמינין בגויה לקטרגא בהאי ערלה' – היינו הרושם שנשאר מחטא הנשים הנכריות בבבל ('הבא על הגויה נמשכה ערלתו'), ואין לך דבר הכופף את הקומה ומרפה ידי העובד כפגם הברית (ובזה מתיישבים גם דברי הב\"ח). והנה בית שני עמד בזכות אחדות כנסת ישראל ('אום אני חומה' – שלא ייכנס זר ביניהם), ואילו הערלה גורמת פירוד בין הדבקים – כפי שאמר כבוד קדושת אבי אדוני מורי ורבי זצוקלל\"ה שדבר זר בתוך האגודה מקלקל ומפרק את האגודה כולה (ולכן עיכבה הערלה את ירושת ארץ ישראל המאחדת את ישראל בערבות). מחמת פגם הערלה נוצר סדק בחומת כנסת ישראל, ועל פי הכלל של אבי מורי במדרש אסתר ('תנו ימים כנגד ימים'), כשפגמו ישראל בכוח הקיבוץ והאחדות נטלו היוונים מהם את כוח הקיבוץ! זהו שאנו אומרים 'יוונים נקבצו עלי – פרצו חומות מגדלי': שאף שהאומות הן מצד עצמן 'ענפין מתפרדין', שאבו היוונים את כוח הקיבוץ מפגם ישראל וזרעו פירוד ושנאת חינם בישראל. אולם הכהנים בני אהרן – שעליו אומר הזוהר (חלק ג' פ\"ח ע\"א) שכל ימיו השתדל להרבות שלום בעולם – עומדים במהותם בהיפך גמור לקטרוג הערלה המפריד; לכן גברו הכהנים החשמונאים על היוונים, נטלו מהם חזרה את כוח הקיבוץ ואיחדו מחדש את ישראל! ומכאן יובן גם טעמם בנטילת המלוכה (שהרמב\"ן בפרשת ויחי כתב שעברו בזה על 'לא יסור שבט מיהודה', אך מאחר שצדיקים גמורים היו והסנהדרין היו עמם בוודאי נשענו על טעם הגון): שכן תפקיד המלך הוא לקבץ ולאחד את ישראל ('זה יעצור בעמי'), ומאחר שכל כוח הקיבוץ בישראל בא אז על ידם – נטלו את המלוכה לשעתם. אלא שמשהחזיקו בני בניהם במלוכה דור אחר דור שלא על פי דין התורה, נהפך הדבר שוב לפגם בכנסת ישראל ולשנאת חינם עד שנמסרה המלוכה לרומיים וחרב הבית בעוונותינו.",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 89,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 225,
+            "replace_len": 1,
+            "text": "?"
+          },
+          {
+            "raw_pos": 349,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 367,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 390,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 493,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 493,
+            "replace_len": 0,
+            "text": "."
+          },
+          {
+            "raw_pos": 672,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 704,
+            "replace_len": 1,
+            "text": ":"
+          },
+          {
+            "raw_pos": 706,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 718,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 788,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 830,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 948,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1081,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1222,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1258,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1321,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 1375,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 1400,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 1445,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1445,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1500,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1512,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1674,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1792,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1935,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1996,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 1997,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 2120,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 2120,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 2243,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 2311,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 2312,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 2325,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 2391,
+            "replace_len": 0,
+            "text": "."
+          },
+          {
+            "raw_pos": 2433,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 2434,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 2452,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 2547,
+            "replace_len": 0,
+            "text": "."
+          },
+          {
+            "raw_pos": 2720,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 2787,
+            "replace_len": 1,
+            "text": "."
+          }
+        ],
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 350,
+            "biur_he": "ויש לבאר זאת בעומק נוסף: בעניין החטא שבגללו התפשטו היוונים על ישראל כתב הב\"ח שהתרשלו בעבודה, אך הדבר אומר דרשני – כיצד נפלה התרשלות בעבודה מיד אחר דורו העליון של שמעון הצדיק שבו היו הנסים תדירים במקדש, והלא אדרבה בראותם שפסקו הנסים היה עליהם להתחזק עוד יותר!"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 351,
+            "raw_end": 1082,
+            "biur_he": "וכבר ביארנו על פי דברי הזוהר הקדוש (חלק ב' רנ\"ח ע\"א) שבבית שני לא הייתה שלימות כבבית ראשון 'בגין דערלה קטרוגא ביה תדיר, ועל דא הוו כהני זמינין בגויה לקטרגא בהאי ערלה' – היינו הרושם שנשאר מחטא הנשים הנכריות בבבל ('הבא על הגויה נמשכה ערלתו'), ואין לך דבר הכופף את הקומה ומרפה ידי העובד כפגם הברית (ובזה מתיישבים גם דברי הב\"ח). והנה בית שני עמד בזכות אחדות כנסת ישראל ('אום אני חומה' – שלא ייכנס זר ביניהם), ואילו הערלה גורמת פירוד בין הדבקים – כפי שאמר כבוד קדושת אבי אדוני מורי ורבי זצוקלל\"ה שדבר זר בתוך האגודה מקלקל ומפרק את האגודה כולה (ולכן עיכבה הערלה את ירושת ארץ ישראל המאחדת את ישראל בערבות)."
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 1083,
+            "raw_end": 1936,
+            "biur_he": "מחמת פגם הערלה נוצר סדק בחומת כנסת ישראל, ועל פי הכלל של אבי מורי במדרש אסתר ('תנו ימים כנגד ימים'), כשפגמו ישראל בכוח הקיבוץ והאחדות נטלו היוונים מהם את כוח הקיבוץ! זהו שאנו אומרים 'יוונים נקבצו עלי – פרצו חומות מגדלי': שאף שהאומות הן מצד עצמן 'ענפין מתפרדין', שאבו היוונים את כוח הקיבוץ מפגם ישראל וזרעו פירוד ושנאת חינם בישראל."
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 1937,
+            "raw_end": 2244,
+            "biur_he": "אולם הכהנים בני אהרן – שעליו אומר הזוהר (חלק ג' פ\"ח ע\"א) שכל ימיו השתדל להרבות שלום בעולם – עומדים במהותם בהיפך גמור לקטרוג הערלה המפריד; לכן גברו הכהנים החשמונאים על היוונים, נטלו מהם חזרה את כוח הקיבוץ ואיחדו מחדש את ישראל!"
+          },
+          {
+            "sub_index": 5,
+            "raw_start": 2245,
+            "raw_end": 2788,
+            "biur_he": "ומכאן יובן גם טעמם בנטילת המלוכה (שהרמב\"ן בפרשת ויחי כתב שעברו בזה על 'לא יסור שבט מיהודה', אך מאחר שצדיקים גמורים היו והסנהדרין היו עמם בוודאי נשענו על טעם הגון): שכן תפקיד המלך הוא לקבץ ולאחד את ישראל ('זה יעצור בעמי'), ומאחר שכל כוח הקיבוץ בישראל בא אז על ידם – נטלו את המלוכה לשעתם. אלא שמשהחזיקו בני בניהם במלוכה דור אחר דור שלא על פי דין התורה, נהפך הדבר שוב לפגם בכנסת ישראל ולשנאת חינם עד שנמסרה המלוכה לרומיים וחרב הבית בעוונותינו."
+          }
+        ]
+      }
     },
     {
       "seg_index": 4,
@@ -511,43 +791,291 @@
           "expanded_he": "על כן"
         }
       ],
-      "biur_he": "ולפי כל המבואר – שעיקר ניצחון החשמונאים היה שהשיבו מיד היוונים את כוח הקיבוץ וההתאחדות עד שנעשו ישראל כאיש אחד חברים – מאיר להפליא מדוע נעשה להם הנס דווקא בנרות המנורה: להורות שנרצתה אחדותם בשמים, כמאמר חז\"ל (שבת קכ\"ב ע\"א) 'נר לאחד – נר למאה', שאור הנר מאחד את הכל יחד בלא חיסרון; מה שאין כן באכילת מנחות וקדשים שבה כל יחיד אוכל את חלקו לעצמו בפירוד, ולכן לא נעשה הנס בהם כי אם בנרות!"
+      "biur_he": "ולפי כל המבואר – שעיקר ניצחון החשמונאים היה שהשיבו מיד היוונים את כוח הקיבוץ וההתאחדות עד שנעשו ישראל כאיש אחד חברים – מאיר להפליא מדוע נעשה להם הנס דווקא בנרות המנורה: להורות שנרצתה אחדותם בשמים, כמאמר חז\"ל (שבת קכ\"ב ע\"א) 'נר לאחד – נר למאה', שאור הנר מאחד את הכל יחד בלא חיסרון; מה שאין כן באכילת מנחות וקדשים שבה כל יחיד אוכל את חלקו לעצמו בפירוד, ולכן לא נעשה הנס בהם כי אם בנרות!",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 96,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 110,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 138,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 170,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 184,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 200,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 272,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      }
     }
   ],
   "citations": [
     {
-      "citation_id": "cit-chanukah-5679-05-01",
-      "seg_index": 3,
+      "citation_id": "cit-chanukah-5679-05-s02-02",
+      "seg_index": 2,
       "source_anchor": {
-        "char_start": 391,
-        "char_end": 444,
-        "exact_text": "בית שני לא הוה בי' שלם הכי בגין דערלה קטרוגא בי' תדיר"
+        "char_start": 405,
+        "char_end": 452,
+        "exact_text": "כאמרם ז\"ל הרוצה להחכים ידרים וסימנך מנורה בדרום"
       },
-      "category": "zohar_kabbalah",
+      "category": "bavli",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "זוהר הקדוש, פקודי נ״א:תשל״ד–תשמ״ג",
-      "sefaria_ref": "Zohar, Pekudei 51:734-743",
-      "sefaria_url": "https://www.sefaria.org/Zohar,_Pekudei_51.734-743",
-      "canonical_excerpt_he": "בַּיִת רִאשׁוֹן קַיְּימָא בִּימֵי שְׁלֹמֹה, לָקֳבֵל עָלְמָא עִלָּאָה, וְאִיהוּ אִקְרֵי בַּיִת רִאשׁוֹן, וְאִשְׁתָּמַשׁ כֹּלָּא בְּבֵית קֹדֶשׁ הַקָּדָשִׁים, אֲתָר דְּאִשְׁתַּמֵּשׁ בֵּיהּ שִׁמְשָׁא בְּסִיהֲרָא. וְרָזִין עִלָּאִין כֻּלְּהוּ בִּשְׁלִימוּ, וְקַיְּי",
+      "usage_role": "kushya_target",
+      "display_ref_he": "בבא בתרא כ״ה ע״ב",
+      "sefaria_ref": "Bava Batra 25b 8",
+      "sefaria_url": "https://www.sefaria.org/Bava_Batra_25b_8",
+      "canonical_excerpt_he": "אָמַר רַבִּי יִצְחָק: הָרוֹצֶה שֶׁיַּחְכִּים – יַדְרִים, וְשֶׁיַּעֲשִׁיר – יַצְפִּין, וְסִימָנָיךְ: שֻׁלְחָן בַּצָּפוֹן וּמְנוֹרָה בַּדָּרוֹם. וְרַבִּי יְהוֹשֻׁעַ בֶּן לֵוִי אָמַר: לְעוֹלָם יַדְרִים, שֶׁמִּתּוֹךְ שֶׁמִּתְחַכֵּם מִתְעַשֵּׁר – שֶׁנֶּאֱמַר: אֹרֶךְ יָמִים בִּימִינָהּ, בִּשְׂמֹאלָהּ עֹשֶׁר וְכָבוֹד״.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
         "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.91,
-        "audit_id": "aud-cit-chanukah-5679-05-01"
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-05-s02-02"
       }
     },
     {
-      "citation_id": "cit-chanukah-5679-05-03",
+      "citation_id": "cit-chanukah-5679-05-s03-01",
       "seg_index": 3,
       "source_anchor": {
-        "char_start": 1376,
-        "char_end": 1423,
-        "exact_text": "תנו ימים כנגד ימים דכתיב בימים ההם ראיתי ביהודה"
+        "char_start": 58,
+        "char_end": 89,
+        "exact_text": "הב\"ח כתב שהי' אז מתרשלים בעבודה"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "ב\"ח, אורח חיים תר״ע",
+      "sefaria_ref": "External:ב\"ח, אורח חיים תר״ע",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5679-05-s03-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-05-s03-03",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 367,
+        "char_end": 493,
+        "exact_text": "דברי הזוה\"ק ח\"ב (רנ\"ח.) בית שני לא הוה בי' שלם הכי בגין דערלה קטרוגא בי' תדיר, וע\"ד הוו כהני זמינן בגוי' לקטרגא בהאי ערלה וכו'"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש, פקודי נ״א:תשל״ו",
+      "sefaria_ref": "Zohar, Pekudei 51:736",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Pekudei_51.736",
+      "canonical_excerpt_he": "...בָתַר כַּד גָּרְמוּ חוֹבִין, אִתְעָדֵי שׁוּלְטָנוּתָא דְּהַאי בַּיִת שֵׁנִי, (ואף על גב) דְּשׁוּלְטָנָא דִּילֵיהּ לָא הֲוָה כְּבַיִת רִאשׁוֹן, דְּהֲוָה בֵּיהּ שְׁלָמָא תָּדִיר, בְּגִין דְּמַלְכָּא דִּשְׁלָמָא דִּילֵיהּ תָּדִיר הֲוָה בְּגַוֵּויהּ, וְעַל דָּא הֲוָה בִּשְׁלָם. בַּיִת שֵׁנִי לָא הֲוָה בֵּיהּ שְׁלָם הָכִי, בְּגִין דְּעָרְלָה קִטְרוּגָא בֵּיהּ תָּדִיר, וְעַל דָּא הֲווֹ כַּהֲנֵי זְמִינִין בְּגַוֵּיהּ, לְקַטְרְגָא בְּהַאי עָרְלָה, וּלְהוּ אִצְטְרִיךְ מִלָּה, לְקַטְרְגָא בַּהֲדָהּ, וּלְאַגָּנָא עַל בַּיִת שֵׁנִי. וְכֹלָּא בְּרָזָא כַּדְקָא חֲזֵי.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-05-s03-03"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-05-s03-04",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 563,
+        "char_end": 588,
+        "exact_text": "דהבא על הגוי' נמשכה ערלתו"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "עירובין י״ט ע״א",
+      "sefaria_ref": "Eruvin 19a 10",
+      "sefaria_url": "https://www.sefaria.org/Eruvin_19a_10",
+      "canonical_excerpt_he": "אֶלָּא הָא דִּכְתִיב: ״עוֹבְרֵי בְּעֵמֶק הַבָּכָא״, הָהוּא דִּמְחַיְּיבִי הָהִיא שַׁעְתָּא בְּגֵיהִנָּם, וְאָתֵי אַבְרָהָם אָבִינוּ וּמַסֵּיק לְהוּ וּמְקַבֵּל לְהוּ. בַּר מִיִּשְׂרָאֵל שֶׁבָּא עַל הַגּוֹיָה, דְּמָשְׁכָה עׇרְלָתוֹ וְלָא מְבַשְׁקַר לֵיהּ.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-05-s03-04"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-05-s03-05",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 606,
+        "char_end": 616,
+        "exact_text": "לדברי הב\"ח"
+      },
+      "category": "rishonim",
+      "citation_mode": "explicit_locus",
+      "usage_role": "proof_text",
+      "display_ref_he": "ב\"ח, אורח חיים תר״ע",
+      "sefaria_ref": "External:ב\"ח, אורח חיים תר״ע",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5679-05-s03-05"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-05-s03-06",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 706,
+        "char_end": 718,
+        "exact_text": "אום אני חומה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שיר השירים ח׳:י׳",
+      "sefaria_ref": "Song of Songs 8:10",
+      "sefaria_url": "https://www.sefaria.org/Song_of_Songs_8.10",
+      "canonical_excerpt_he": "אֲנִ֣י חוֹמָ֔ה וְשָׁדַ֖י כַּמִּגְדָּל֑וֹת אָ֛ז הָיִ֥יתִי בְעֵינָ֖יו כְּמוֹצְאֵ֥ת שָׁלֽוֹם׃ {פ}",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "בשם משמואל הוקדמה תיבת 'אום' (על פי פיוט ההושענות 'אום אני חומה'), ובפסוק שבספאריא נאמר 'אני חומה' בלבד."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5679-05-s03-06"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-05-s03-08",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 914,
+        "char_end": 948,
+        "exact_text": "ולא נתערבו ישראל עד שעברו את הירדן"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "סנהדרין מ״ג ע״ב",
+      "sefaria_ref": "Sanhedrin 43b",
+      "sefaria_url": "https://www.sefaria.org/Sanhedrin_43b",
+      "canonical_excerpt_he": "...בְּרַבִּי שִׁמְעוֹן: לְפִי שֶׁלֹּא עָנַשׁ עַל הַנִּסְתָּרוֹת עַד שֶׁעָבְרוּ יִשְׂרָאֵל אֶת הַיַּרְדֵּן. כְּתַנָּאֵי: ״הַנִּסְתָּרֹת לַה׳ אֱלֹהֵינוּ וְהַנִּגְלֹת לָנוּ וּלְבָנֵינוּ עַד עוֹלָם״. לָמָּה נָקוּד עַל ״לָנוּ וּלְבָנֵינוּ״ וְעַל עַיִן שֶׁבְּ״עַד״? מְלַמֵּד שֶׁלֹּא עָנַשׁ עַל הַנִּסְתָּרוֹת עַד שֶׁעָבְרוּ יִשְׂרָאֵל אֶת הַיַּרְדֵּן, דִּבְרֵי רַבִּי יְהוּדָה. אָמַר לוֹ רַבִּי נְחֶמְיָה: וְכִי עָנַשׁ עַל הַנִּסְתָּרוֹת לְעוֹלָם? וַהֲלֹא כְּבָר נֶאֱמַר ״עַד עוֹלָם״! אֶלָּא, כְּשֵׁם שֶׁלֹּא עָנַשׁ עַל הַנִּסְתָּרוֹת, כָּךְ לֹא עָנַשׁ עַל עוֹנָשִׁין...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-05-s03-08"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-05-s03-09",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 983,
+        "char_end": 1043,
+        "exact_text": "כ\"ק אבי אדומו\"ר זצללה\"ה כי דבר זר בהאגודה מקלקל את כל האגודה"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "אבני נזר",
+      "sefaria_ref": "External:אבני נזר",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5679-05-s03-09"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-05-s03-10",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 1235,
+        "char_end": 1257,
+        "exact_text": "כ\"ק אבי אדומו\"ר זצלה\"ה"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "explicit_locus",
+      "usage_role": "proof_text",
+      "display_ref_he": "אבני נזר",
+      "sefaria_ref": "External:אבני נזר",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5679-05-s03-10"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-05-s03-11",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 1258,
+        "char_end": 1445,
+        "exact_text": "בדברי המדרש אסתר שהי' מלאכי השרת מדדין פתקין לפני הקב\"ה ואומרים בהמ\"ק חרוב והרשע הזה יושב ועושה מרזיחין אמר להם הקב\"ה תנו ימים כנגד ימים דכתיב בימים ההם ראיתי ביהודה דורכים גתות בשבת וגו'"
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
@@ -555,25 +1083,156 @@
       "display_ref_he": "אסתר רבה א׳:י׳",
       "sefaria_ref": "Esther Rabbah 1:10",
       "sefaria_url": "https://www.sefaria.org/Esther_Rabbah_1.10",
-      "canonical_excerpt_he": "בַּיָּמִים הָהֵם (אסתר א, ב), זֶה הוּא אֶחָד מִן הַמְּקוֹמוֹת שֶׁהָיוּ מַלְאֲכֵי הַשָּׁרֵת מְדַדִּין פִּיתְקִין לִפְנֵי הַקָּדוֹשׁ בָּרוּךְ הוּא, שֶׁהָיוּ אוֹמְרִים לְפָנָיו רִבּוֹנוֹ שֶׁל עוֹלָם, בֵּית הַמִּקְדָּשׁ חָרֵב וְרָשָׁע זֶה יוֹשֵׁב וְעוֹשֶׂה מַרְזֵי",
+      "canonical_excerpt_he": "בַּיָּמִים הָהֵם (אסתר א, ב), זֶה הוּא אֶחָד מִן הַמְּקוֹמוֹת שֶׁהָיוּ מַלְאֲכֵי הַשָּׁרֵת מְדַדִּין פִּיתְקִין לִפְנֵי הַקָּדוֹשׁ בָּרוּךְ הוּא, שֶׁהָיוּ אוֹמְרִים לְפָנָיו רִבּוֹנוֹ שֶׁל עוֹלָם, בֵּית הַמִּקְדָּשׁ חָרֵב וְרָשָׁע זֶה יוֹשֵׁב וְעוֹשֶׂה מַרְזֵיחִין. אָמַר לָהֶם תְּנוּ יָמִים כְּנֶגֶד יָמִים, הֲדָא הוּא דִכְתִיב (נחמיה יג, טו): בַּיָּמִים הָהֵמָּה רָאִיתִי בִיהוּדָה דֹּרְכִים גִּתּוֹת בַּשַּׁבָּת וגו'. רַבִּי חֶלְבּוֹ אָמַר אַלְּלָא וַוי הָיוּ אוֹתָן הַיָּמִים. אָמַר רַב בֵּיבַי הָהֵם, הָהּ לְאוֹתָן הַיָּמִים. הָאֵיךְ מָה דְאַתְּ אָמַר...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": false
       },
       "verification": {
         "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 1.0,
-        "audit_id": "aud-cit-chanukah-5679-05-03"
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-05-s03-11"
       }
     },
     {
-      "citation_id": "cit-chanukah-5679-05-02",
+      "citation_id": "cit-chanukah-5679-05-s03-12",
       "seg_index": 3,
       "source_anchor": {
-        "char_start": 2073,
-        "char_end": 2115,
-        "exact_text": "דכל יומו דאהרן הוה משתדל לאסגאה שלמא בעלמא"
+        "char_start": 1395,
+        "char_end": 1445,
+        "exact_text": "דכתיב בימים ההם ראיתי ביהודה דורכים גתות בשבת וגו'"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "נחמיה י״ג:ט״ו",
+      "sefaria_ref": "Nehemiah 13:15",
+      "sefaria_url": "https://www.sefaria.org/Nehemiah_13.15",
+      "canonical_excerpt_he": "בַּיָּמִ֣ים הָהֵ֡מָּה רָאִ֣יתִי בִֽיהוּדָ֣ה ׀ דֹּֽרְכִֽים־גִּתּ֣וֹת ׀ בַּשַּׁבָּ֡ת וּמְבִיאִ֣ים הָעֲרֵמ֣וֹת וְֽעֹמְסִ֪ים עַל־הַחֲמֹרִ֟ים וְאַף־יַ֜יִן עֲנָבִ֤ים וּתְאֵנִים֙ וְכׇל־מַשָּׂ֔א וּמְבִיאִ֥ים יְרוּשָׁלַ֖͏ִם בְּי֣וֹם הַשַּׁבָּ֑ת וָאָעִ֕יד בְּי֖וֹם מִכְרָ֥ם צָֽיִד׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בספריא הנוסח בפסוק הוא 'בימים ההמה ... דרכים' במקום 'בימים ההם ... דורכים'."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5679-05-s03-12"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-05-s03-14",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 1500,
+        "char_end": 1512,
+        "exact_text": "משוש כל הארץ"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים מ״ח:ג׳",
+      "sefaria_ref": "Psalms 48:3",
+      "sefaria_url": "https://www.sefaria.org/Psalms_48.3",
+      "canonical_excerpt_he": "יְפֵ֥ה נוֹף֮ מְשׂ֢וֹשׂ כׇּל־הָ֫אָ֥רֶץ הַר־צִ֭יּוֹן יַרְכְּתֵ֣י צָפ֑וֹן קִ֝רְיַ֗ת מֶ֣לֶךְ רָֽב׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-05-s03-14"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-05-s03-13",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 1447,
+        "char_end": 1674,
+        "exact_text": "ופירש הוא זצללה\"ה דטענת המלאכים הי' מאחר שבהמ\"ק שהוא משוש כל הארץ חרוב מאין נמצא מנוחה ושלוה בעולם עד שהרשע יהי' יושב ועושה מרזיחין, והשיב להם הקב\"ה שהוא בשביל חילול שבת שהוא מנוחה ושלוה לקחו האומות את המנוחה והשלוה מישראל עכ\"ד"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "אבני נזר",
+      "sefaria_ref": "External:אבני נזר",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5679-05-s03-13"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-05-s03-15",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 1774,
+        "char_end": 1792,
+        "exact_text": "\"יוונים נקבצו עלי\""
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "פיוט מעוז צור",
+      "sefaria_ref": "External:פיוט מעוז צור",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5679-05-s03-15"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-05-s03-17",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 1885,
+        "char_end": 1901,
+        "exact_text": "חומות מגדלי וכו'"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "פיוט מעוז צור",
+      "sefaria_ref": "External:פיוט מעוז צור",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5679-05-s03-17"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-05-s03-18",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 1979,
+        "char_end": 2120,
+        "exact_text": "בזוה\"ק ח\"ג (פ\"ח.) דאהרן דאיהו שרותא דכל כהני דעלמא דבי אתרעי קב\"ה מכלא למיעבד שלמא בעלמא וכו' דכל יומו דאהרן הוה משתדל לאסגאה שלמא בעלמא וכו'"
       },
       "category": "zohar_kabbalah",
       "citation_mode": "direct_quote",
@@ -581,7 +1240,139 @@
       "display_ref_he": "זוהר הקדוש, אמור א׳:ב׳",
       "sefaria_ref": "Zohar, Emor 1:2",
       "sefaria_url": "https://www.sefaria.org/Zohar,_Emor_1.2",
-      "canonical_excerpt_he": "אֱמוֹר אֶל הַכֹּהֲנִים בְּנֵי אַהֲרֹן, מַאי טַעְמָא הָכָא בְּנֵי אַהֲרֹן, וְכִי לָא יְדַעְנָא דִּבְנֵי אַהֲרֹן נִינְהוּ. אֶלָּא בְּנֵי אַהֲרֹן, וְלָא בְּנֵי לֵוִי, דְּאַהֲרֹן דְּהוּא שֵׁירוּתָא דְּכָל כַּהֲנֵי דְּעָלְמָא, דְּבֵיהּ אִתְרְעֵי קוּדְשָׁא בְּרִיךְ ",
+      "canonical_excerpt_he": "...בְּנֵי אַהֲרֹן, וְכִי לָא יְדַעְנָא דִּבְנֵי אַהֲרֹן נִינְהוּ. אֶלָּא בְּנֵי אַהֲרֹן, וְלָא בְּנֵי לֵוִי, דְּאַהֲרֹן דְּהוּא שֵׁירוּתָא דְּכָל כַּהֲנֵי דְּעָלְמָא, דְּבֵיהּ אִתְרְעֵי קוּדְשָׁא בְּרִיךְ הוּא מִכֹּלָּא, בְּגִין לְמֶעְבַּד שְׁלָמָא בְּעָלְמָא, וּבְגִין דְּאַהֲרֹן אָרְחוֹי סַלִיקוּ לֵיהּ לְהַאי, דְּכָל יוֹמוֹי דְּאַהֲרֹן הֲוָה מִשְׁתָּדַּל לְאַסְגָּאָה שְׁלָמָא בְּעָלְמָא. וּבְגִין דְּאוֹרְחוֹי כַּךְ, סָלִיק לֵיהּ קוּדְשָׁא בְּרִיךְ הוּא לְהַאי, לְמֵיעַל שְׁלָמָא בְּפָמַלְיָא דִּלְעֵילָּא, וּבְגִין כַּךְ אֱמוֹר אֶל הַכֹּהֲנִים בְּנֵי...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-05-s03-18"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-05-s03-19",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 2307,
+        "char_end": 2325,
+        "exact_text": "כמ\"ש זה יעצור בעמי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שמואל א ט׳:י״ז",
+      "sefaria_ref": "I Samuel 9:17",
+      "sefaria_url": "https://www.sefaria.org/I_Samuel_9.17",
+      "canonical_excerpt_he": "וּשְׁמוּאֵ֖ל רָאָ֣ה אֶת־שָׁא֑וּל וַיהֹוָ֣ה עָנָ֔הוּ הִנֵּ֤ה הָאִישׁ֙ אֲשֶׁ֣ר אָמַ֣רְתִּי אֵלֶ֔יךָ זֶ֖ה יַעְצֹ֥ר בְּעַמִּֽי׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-05-s03-19"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-05-s03-20",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 2392,
+        "char_end": 2452,
+        "exact_text": "[והרמב\"ן פי' ויחי כתב שעברו על צוואת הזקן לא יסיר שבט מיהודה"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רמב\"ן על בראשית מ״ט:י׳:א׳",
+      "sefaria_ref": "Ramban on Genesis 49:10:1",
+      "sefaria_url": "https://www.sefaria.org/Ramban_on_Genesis_49.10.1",
+      "canonical_excerpt_he": "...כֹּהֲנִים. אָמַר רַבִּי יְהוּדָה עַנְתּוֹרְיָא עַל שֵׁם \"לֹא יָסוּר שֵׁבֶט מִיהוּדָה\". אָמַר רַבִּי חִיָּא בֵּר' אַבָּא \"לְמַעַן יַאֲרִיךְ יָמִים עַל מַמְלַכְתּוֹ הוּא וּבָנָיו בְּקֶרֶב יִשְׂרָאֵל\", מָה כְּתִיב בָּתְרֵהּ \"לֹא יִהְיֶה לַכֹּהֲנִים הַלְוִיִּם\". הִנֵּה שָׁנוּ בְּכָאן שֶׁאֵין מוֹשְׁחִין מְלָכִים מִן הַכֹּהֲנִים בְּנֵי אַהֲרֹן. וּפֵרֵשׁ תְּחִלָּה שֶׁהוּא לִכְבוֹד יְהוּדָה, שֶׁאֵין הַשְּׂרָרָה סָרָה מִן הַשֵּׁבֶט הַהוּא. וּלְפִיכָךְ אַף עַל פִּי שֶׁיִּשְׂרָאֵל מְקִימִים עֲלֵיהֶם מֶלֶךְ מִשְּׁאָר הַשְּׁבָטִים כְּפִי צֹרֶךְ הַשָּׁעָה, אֵין...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בש\"מ נכתב 'לא יסיר' (ביו\"ד), ואילו הפסוק ברמב\"ן הוא 'לא יסור' (בו\"ו)."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5679-05-s03-20"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-05-s03-21",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 2434,
+        "char_end": 2452,
+        "exact_text": "לא יסיר שבט מיהודה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית מ״ט:י׳",
+      "sefaria_ref": "Genesis 49:10",
+      "sefaria_url": "https://www.sefaria.org/Genesis_49.10",
+      "canonical_excerpt_he": "לֹֽא־יָס֥וּר שֵׁ֙בֶט֙ מִֽיהוּדָ֔ה וּמְחֹקֵ֖ק מִבֵּ֣ין רַגְלָ֑יו עַ֚ד כִּֽי־יָבֹ֣א שִׁילֹ֔ה וְל֖וֹ יִקְּהַ֥ת עַמִּֽים׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בפסוק כתיב: לא יסור שבט מיהודה (ולא יסיר)."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5679-05-s03-21"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-05-s03-22",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 2678,
+        "char_end": 2720,
+        "exact_text": "וכטעם הזוה\"ק בטומאת מת ונגף ששולט ע\"י מנין"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש, כי תשא",
+      "sefaria_ref": "Zohar, Ki Tisa",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Ki_Tisa",
+      "canonical_excerpt_he": "...לְחוּשְׁבָּנָא. וּבְקַדְמֵיתָא מְבָרְכִין לְהוּ לְיִשְׂרָאֵל, וּלְבָתַר מָנִין הַהוּא כּוּפְרָא, וּלְבָתַר אָהַדְרָן וּמְבָרְכִין לוֹן לְיִשְׂרָאֵל. אִשְׁתְּכָחוּ יִשְׂרָאֵל מִתְבָּרְכָאן בְּקַדְמִיתָא וּבְסוֹפָא, וְלָא סָלִיק בְּהוֹן מוֹתָנָא. מוֹתָנָא אֲמַאי סָלִיק בְּמִנְיָינָא. אֶלָּא בְּגִין דְּבִרְכָתָא לָא שַׁרְיָא בְּמִנְיָינָא, כֵּיוָן דְּאִסְתָּלַּק בִּרְכָתָא, סִטְרָא אַחֲרָא שַׁרְיָא עָלֵיהּ, וְיָכִיל לְאַנְזְקָא, בְּגִין כַּךְ נַטְלִין כּוּפְרָא וּפִדְיוֹנָא לְסַלְּקָא (ס\"א מעלייהו) עָלֵיהּ מִנְיָינָא, וְהָא אוּקְמוּהָ, וְאִתְּמַר. רעיא...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-05-s03-22"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-05-s04-01",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 96,
+        "char_end": 110,
+        "exact_text": "כאיש אחד חברים"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שופטים כ׳:י״א",
+      "sefaria_ref": "Judges 20:11",
+      "sefaria_url": "https://www.sefaria.org/Judges_20.11",
+      "canonical_excerpt_he": "וַיֵּאָסֵ֞ף כׇּל־אִ֤ישׁ יִשְׂרָאֵל֙ אֶל־הָעִ֔יר כְּאִ֥ישׁ אֶחָ֖ד חֲבֵרִֽים׃ {פ}",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
@@ -589,8 +1380,34 @@
       "verification": {
         "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.88,
-        "audit_id": "aud-cit-chanukah-5679-05-02"
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5679-05-s04-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-05-s04-02",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 170,
+        "char_end": 200,
+        "exact_text": "כענין אמרם ז\"ל נר לאחד נר למאה"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת קכ״ב ע״א",
+      "sefaria_ref": "Shabbat 122a 8",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_122a_8",
+      "canonical_excerpt_he": "אָמַר מָר: בַּמֶּה דְּבָרִים אֲמוּרִים — שֶׁאֵין מַכִּירוֹ, אֲבָל מַכִּירוֹ — אָסוּר. הָא רַבָּן גַּמְלִיאֵל מַכִּירוֹ הֲוָה! אָמַר אַבָּיֵי: שֶׁלֹּא בְּפָנָיו הֲוָה. רָבָא אָמַר: אֲפִילּוּ תֵּימָא בְּפָנָיו, נֵר לְאֶחָד נֵר לְמֵאָה.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-05-s04-02"
       }
     }
   ],

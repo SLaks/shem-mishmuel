@@ -219,7 +219,138 @@
         }
       ],
       "biur_he": "בגמרא נחלקו בית שמאי ובית הלל בסדר הדלקת נרות חנוכה: בית שמאי אומרים 'פוחת והולך' כנגד פרי החג, ובית הלל אומרים 'מוסיף והולך' משום שמעלין בקודש. ויש להבין: בפרי החג מקריבים שבעים פרים כנגד שבעים אומות העולם כדי לקיימם והם מתמעטים והולכים, אבל בנרות חנוכה שאיננו מדליקים עבור האומות כלל – מה שייך לדמותם לפרי החג? ונראה לבאר על פי דברי המהר\"ל שכוחה של מלכות יוון הוא החכמה. והנה עצם החכמה כשלעצמה היא דבר טוב ונצרך ליישובו של עולם ואפילו לשימושה של תורה ('לרקחות ולטבחות', כפי שלמד הרמב\"ם ז\"ל את החכמות החיצוניות); כל עיקר החיסרון והארס שביוונים היה מידת גסות הרוח והחוצפה שלהם (כדברי הרמב\"ן על אריסטו ותלמידיו שהתיימרו לקבוע שכל מה שאין שכלם משיג אינו אמת). ממילא אין צורך לאבד את עצם החכמה אלא רק לבער מתוכה את קליפת גסות הרוח, וכאשר מאיר אור התורה לאמיתתה נמתק הכול בשורשו וניכר לעין כול שהחכמות החיצוניות אינן אלא כקוף בפני אדם מול חכמת התורה. משום כך סוברים בית שמאי שביום הראשון – כשארס הנחש של גסות הרוח היוונית עדיין עומד בתוקפו בלב מקצת ישראל – יש להדליק שמונה נרות ולהמשיך אור רב לבטלו, וככל שקליפת הגסות מתמעטת והולכת מיום ליום שוב די בפחות אור לבטלה, ממש כפרי החג המתמעטים עם התמעטות כוח האומות; ואילו בית הלל סוברים שככל שמתמעטת קליפת יוון הולך ומתגלה אור ה' ביתר שאת ('ועליך יזרח ה''), ולכן עושים לכך פועל דמיוני בהוספת הנרות.",
-      "kinyan_prompt_he": "מה ההבדל בנפש האדם בין ענווה הנולדת מהסתכלות בשפלות עצמו לבין ענווה הנולדת מהתבוננות בגדלות הבורא?"
+      "kinyan_prompt_he": "מה ההבדל בנפש האדם בין ענווה הנולדת מהסתכלות בשפלות עצמו לבין ענווה הנולדת מהתבוננות בגדלות הבורא?",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 119,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 282,
+            "replace_len": 1,
+            "text": "?"
+          },
+          {
+            "raw_pos": 482,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 608,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 751,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 805,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 818,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 833,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 840,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 874,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 955,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1117,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1244,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1246,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1263,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1326,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 1327,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1392,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1434,
+            "replace_len": 1,
+            "text": "."
+          }
+        ],
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 120,
+            "biur_he": "בגמרא נחלקו בית שמאי ובית הלל בסדר הדלקת נרות חנוכה: בית שמאי אומרים 'פוחת והולך' כנגד פרי החג, ובית הלל אומרים 'מוסיף והולך' משום שמעלין בקודש."
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 121,
+            "raw_end": 283,
+            "biur_he": "ויש להבין: בפרי החג מקריבים שבעים פרים כנגד שבעים אומות העולם כדי לקיימם והם מתמעטים והולכים, אבל בנרות חנוכה שאיננו מדליקים עבור האומות כלל – מה שייך לדמותם לפרי החג?"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 284,
+            "raw_end": 609,
+            "biur_he": "ונראה לבאר על פי דברי המהר\"ל שכוחה של מלכות יוון הוא החכמה. והנה עצם החכמה כשלעצמה היא דבר טוב ונצרך ליישובו של עולם ואפילו לשימושה של תורה ('לרקחות ולטבחות', כפי שלמד הרמב\"ם ז\"ל את החכמות החיצוניות); כל עיקר החיסרון והארס שביוונים היה מידת גסות הרוח והחוצפה שלהם (כדברי הרמב\"ן על אריסטו ותלמידיו שהתיימרו לקבוע שכל מה שאין שכלם משיג אינו אמת)."
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 610,
+            "raw_end": 834,
+            "biur_he": "ממילא אין צורך לאבד את עצם החכמה אלא רק לבער מתוכה את קליפת גסות הרוח, וכאשר מאיר אור התורה לאמיתתה נמתק הכול בשורשו וניכר לעין כול שהחכמות החיצוניות אינן אלא כקוף בפני אדם מול חכמת התורה."
+          },
+          {
+            "sub_index": 5,
+            "raw_start": 835,
+            "raw_end": 1435,
+            "biur_he": "משום כך סוברים בית שמאי שביום הראשון – כשארס הנחש של גסות הרוח היוונית עדיין עומד בתוקפו בלב מקצת ישראל – יש להדליק שמונה נרות ולהמשיך אור רב לבטלו, וככל שקליפת הגסות מתמעטת והולכת מיום ליום שוב די בפחות אור לבטלה, ממש כפרי החג המתמעטים עם התמעטות כוח האומות; ואילו בית הלל סוברים שככל שמתמעטת קליפת יוון הולך ומתגלה אור ה' ביתר שאת ('ועליך יזרח ה''), ולכן עושים לכך פועל דמיוני בהוספת הנרות."
+          }
+        ]
+      }
     },
     {
       "seg_index": 3,
@@ -370,7 +501,138 @@
           "expanded_he": "השם יתברך"
         }
       ],
-      "biur_he": "ברובד פנימי נוסף בעבודת ה' יש לומר שכדי להסיר את מידת גסות הרוח קיימות שתי עצות: העצה הראשונה היא להתבונן בשפלות עצמו ('מאין באת') ובחולשת שכלו המלא טעויות ומכשולים, שככל שיפשפש האדם בעצמו ימצא יותר ויותר מומים. והעצה השנייה היא להתבונן בגדלות ה' יתברך ובנפלאות מעשיו – כמאמר דוד המלך 'כי אראה שמיך מעשה אצבעותיך... מה אנוש כי תזכרנו', וכלשון הזהב של הרמב\"ם בפרק שני מהלכות יסודי התורה, שכשמתבונן האדם בחכמת הבורא שאין לה קץ מיד הוא נרתע לאחוריו ומכיר שהוא בריה קטנה שפלה ואפלה. והנה בעצה הראשונה טמונה סכנה גדולה המחייבת שמירה יתירה – פן מרוב הסתכלות בחסרונותיו יתבטל האדם לגמרי וייפול לייאוש מלהשיג שלמות (כחטא המרגלים שלמד הזוהר הקדוש על דרך הרמז, ואין לך דבר גרוע מן הייאוש); מה שאין כן בעצה השנייה של הרמב\"ם אין שום חשש ייאוש, אלא אדרבה – מתוך הכרת גדלות הבורא 'מיד הוא אוהב ומשבח ומפאר ומתאווה תאווה גדולה לידע את השם הגדול' ומתמלא חשק והשתדלות! מעתה מתבארת מחלוקתם: בית שמאי שמידתם דין ו'שמאל דוחה' אחזו בעצה הראשונה – להשתמש באור הנרות כדי לחפש את מומי הנפש ושפלותה ('אחפש את ירושלים בנרות'), ובדרך זו אסור להוסיף אלא מוכרחים לפחות והולך לבל ייפול האדם לייאוש; ואילו בית הלל אחזו בעצה השנייה – להסתכל באור הנרות בגדלות ה' ובנפלאותיו העצומים, ובדרך זו אדרבה יש להוסיף והולך בלא גבול."
+      "biur_he": "ברובד פנימי נוסף בעבודת ה' יש לומר שכדי להסיר את מידת גסות הרוח קיימות שתי עצות: העצה הראשונה היא להתבונן בשפלות עצמו ('מאין באת') ובחולשת שכלו המלא טעויות ומכשולים, שככל שיפשפש האדם בעצמו ימצא יותר ויותר מומים. והעצה השנייה היא להתבונן בגדלות ה' יתברך ובנפלאות מעשיו – כמאמר דוד המלך 'כי אראה שמיך מעשה אצבעותיך... מה אנוש כי תזכרנו', וכלשון הזהב של הרמב\"ם בפרק שני מהלכות יסודי התורה, שכשמתבונן האדם בחכמת הבורא שאין לה קץ מיד הוא נרתע לאחוריו ומכיר שהוא בריה קטנה שפלה ואפלה. והנה בעצה הראשונה טמונה סכנה גדולה המחייבת שמירה יתירה – פן מרוב הסתכלות בחסרונותיו יתבטל האדם לגמרי וייפול לייאוש מלהשיג שלמות (כחטא המרגלים שלמד הזוהר הקדוש על דרך הרמז, ואין לך דבר גרוע מן הייאוש); מה שאין כן בעצה השנייה של הרמב\"ם אין שום חשש ייאוש, אלא אדרבה – מתוך הכרת גדלות הבורא 'מיד הוא אוהב ומשבח ומפאר ומתאווה תאווה גדולה לידע את השם הגדול' ומתמלא חשק והשתדלות! מעתה מתבארת מחלוקתם: בית שמאי שמידתם דין ו'שמאל דוחה' אחזו בעצה הראשונה – להשתמש באור הנרות כדי לחפש את מומי הנפש ושפלותה ('אחפש את ירושלים בנרות'), ובדרך זו אסור להוסיף אלא מוכרחים לפחות והולך לבל ייפול האדם לייאוש; ואילו בית הלל אחזו בעצה השנייה – להסתכל באור הנרות בגדלות ה' ובנפלאותיו העצומים, ובדרך זו אדרבה יש להוסיף והולך בלא גבול.",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 73,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 86,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 156,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 169,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 200,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 281,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 346,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 411,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 411,
+            "replace_len": 0,
+            "text": "."
+          },
+          {
+            "raw_pos": 571,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 718,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 765,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 767,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 914,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 942,
+            "replace_len": 0,
+            "text": "."
+          },
+          {
+            "raw_pos": 1115,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1136,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1202,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1287,
+            "replace_len": 1,
+            "text": "."
+          }
+        ],
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 282,
+            "biur_he": "ברובד פנימי נוסף בעבודת ה' יש לומר שכדי להסיר את מידת גסות הרוח קיימות שתי עצות: העצה הראשונה היא להתבונן בשפלות עצמו ('מאין באת') ובחולשת שכלו המלא טעויות ומכשולים, שככל שיפשפש האדם בעצמו ימצא יותר ויותר מומים."
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 283,
+            "raw_end": 411,
+            "biur_he": "והעצה השנייה היא להתבונן בגדלות ה' יתברך ובנפלאות מעשיו – כמאמר דוד המלך 'כי אראה שמיך מעשה אצבעותיך..."
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 412,
+            "raw_end": 572,
+            "biur_he": "מה אנוש כי תזכרנו', וכלשון הזהב של הרמב\"ם בפרק שני מהלכות יסודי התורה, שכשמתבונן האדם בחכמת הבורא שאין לה קץ מיד הוא נרתע לאחוריו ומכיר שהוא בריה קטנה שפלה ואפלה."
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 573,
+            "raw_end": 942,
+            "biur_he": "והנה בעצה הראשונה טמונה סכנה גדולה המחייבת שמירה יתירה – פן מרוב הסתכלות בחסרונותיו יתבטל האדם לגמרי וייפול לייאוש מלהשיג שלמות (כחטא המרגלים שלמד הזוהר הקדוש על דרך הרמז, ואין לך דבר גרוע מן הייאוש); מה שאין כן בעצה השנייה של הרמב\"ם אין שום חשש ייאוש, אלא אדרבה – מתוך הכרת גדלות הבורא 'מיד הוא אוהב ומשבח ומפאר ומתאווה תאווה גדולה לידע את השם הגדול' ומתמלא חשק והשתדלות!"
+          },
+          {
+            "sub_index": 5,
+            "raw_start": 943,
+            "raw_end": 1288,
+            "biur_he": "מעתה מתבארת מחלוקתם: בית שמאי שמידתם דין ו'שמאל דוחה' אחזו בעצה הראשונה – להשתמש באור הנרות כדי לחפש את מומי הנפש ושפלותה ('אחפש את ירושלים בנרות'), ובדרך זו אסור להוסיף אלא מוכרחים לפחות והולך לבל ייפול האדם לייאוש; ואילו בית הלל אחזו בעצה השנייה – להסתכל באור הנרות בגדלות ה' ובנפלאותיו העצומים, ובדרך זו אדרבה יש להוסיף והולך בלא גבול."
+          }
+        ]
+      }
     },
     {
       "seg_index": 4,
@@ -419,17 +681,208 @@
           "expanded_he": "בית שמאי"
         }
       ],
-      "biur_he": "ולפי שיטת בית הלל שהלכה כמותם מאיר היטב הכתוב 'שמן זית זך כתית למאור': הדרך והעצה של בית הלל – להכניע את הגאווה על ידי הסתכלות בגדלות ה' יתברך – היא בחינת 'שמן זית זך' שאין בו שום שמרים ופסולת, כי ככל שמוסיף האדם להסתכל בגדלות ה' הוא משתוקק ומתעלה יותר; ואילו בדרך הראשונה של בית שמאי מעורבת פסולת מסוכנת של שמרי הייאוש."
+      "biur_he": "ולפי שיטת בית הלל שהלכה כמותם מאיר היטב הכתוב 'שמן זית זך כתית למאור': הדרך והעצה של בית הלל – להכניע את הגאווה על ידי הסתכלות בגדלות ה' יתברך – היא בחינת 'שמן זית זך' שאין בו שום שמרים ופסולת, כי ככל שמוסיף האדם להסתכל בגדלות ה' הוא משתוקק ומתעלה יותר; ואילו בדרך הראשונה של בית שמאי מעורבת פסולת מסוכנת של שמרי הייאוש.",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 22,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 43,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 147,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 154,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 156,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 210,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      }
     }
   ],
   "citations": [
     {
-      "citation_id": "cit-chanukah-5672-05-03",
+      "citation_id": "cit-chanukah-5672-05-s02-01",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 24,
-        "char_end": 34,
-        "exact_text": "פוחת והולך"
+        "char_start": 0,
+        "char_end": 119,
+        "exact_text": "בפלוגתא דב\"ש וב\"ה דבש\"א פוחת והולך ובה\"א מוסיף והולך דטעמא דב\"ש כנגד פרי החג, וטעמא דב\"ה משום דמעלין בקודש ואין מורידין"
+      },
+      "category": "bavli",
+      "citation_mode": "composite_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "שבת כ״א ע״ב",
+      "sefaria_ref": "Shabbat 21b:5-6",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.5-6",
+      "canonical_excerpt_he": "...הַמְהַדְּרִין, בֵּית שַׁמַּאי אוֹמְרִים: יוֹם רִאשׁוֹן מַדְלִיק שְׁמֹנָה, מִכָּאן וְאֵילָךְ פּוֹחֵת וְהוֹלֵךְ. וּבֵית הִלֵּל אוֹמְרִים: יוֹם רִאשׁוֹן מַדְלִיק אַחַת, מִכָּאן וְאֵילָךְ מוֹסִיף וְהוֹלֵךְ. אָמַר עוּלָּא: פְּלִיגִי בַּהּ תְּרֵי אָמוֹרָאֵי בְּמַעְרְבָא, רַבִּי יוֹסֵי בַּר אָבִין וְרַבִּי יוֹסֵי בַּר זְבִידָא. חַד אָמַר טַעְמָא דְּבֵית שַׁמַּאי כְּנֶגֶד יָמִים הַנִּכְנָסִין, וְטַעְמָא דְּבֵית הִלֵּל כְּנֶגֶד יָמִים הַיּוֹצְאִין. וְחַד אָמַר טַעְמָא דְּבֵית שַׁמַּאי כְּנֶגֶד פָּרֵי הַחַג, וְטַעְמָא דְּבֵית הִלֵּל דְּמַעֲלִין בַּקֹּדֶשׁ וְאֵין...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5672-05-s02-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-05-s02-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 150,
+        "char_end": 199,
+        "exact_text": "מקריבין שבעים כנגד שבעים אומות שלא יצדה העולם מהם"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "סוכה נ״ה ע״ב",
+      "sefaria_ref": "Sukkah 55b",
+      "sefaria_url": "https://www.sefaria.org/Sukkah_55b",
+      "canonical_excerpt_he": "...לְמָחָר, אֶלָּא חוֹזְרִין חֲלִילָה. אָמַר רַבִּי (אֶלְעָזָר): הָנֵי שִׁבְעִים פָּרִים כְּנֶגֶד מִי — כְּנֶגֶד שִׁבְעִים אוּמּוֹת. פַּר יְחִידִי לָמָּה — כְּנֶגֶד אוּמָּה יְחִידָה. מָשָׁל לְמֶלֶךְ בָּשָׂר וָדָם שֶׁאָמַר לַעֲבָדָיו: עֲשׂוּ לִי סְעוּדָה גְּדוֹלָה. לְיוֹם אַחֲרוֹן אָמַר לְאוֹהֲבוֹ: עֲשֵׂה לִי סְעוּדָה קְטַנָּה כְּדֵי שֶׁאֵהָנֶה מִמְּךָ. אָמַר רַבִּי יוֹחָנָן: אוֹי לָהֶם לַגּוֹיִים, שֶׁאִבְּדוּ — וְאֵין יוֹדְעִין מַה שֶּׁאִבְּדוּ. בִּזְמַן שֶׁבֵּית הַמִּקְדָּשׁ קַיָּים, מִזְבֵּחַ מְכַפֵּר עֲלֵיהֶן. וְעַכְשָׁיו, מִי מְכַפֵּר עֲלֵיהֶן?!...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5672-05-s02-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-05-s02-03",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 290,
+        "char_end": 326,
+        "exact_text": "דהנה כח היוונים הוא חכמה כמ\"ש המהר\"ל"
+      },
+      "category": "maharal",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "נר מצוה, חלק ב׳ ב׳",
+      "sefaria_ref": "Ner Mitzvah, Volume II 2",
+      "sefaria_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_2",
+      "canonical_excerpt_he": "והתבאר כי מלכות יון הוא מוכן להתנגד לישראל במה שיש להם תורה ומצות אלקיות. כי אל מלכות זו שייך לה החכמה שהיא שכל האדם בלבד, לא השכל האלקי הנבדל, אשר היא התורה האלקית, שהיא השכל הנבדל האלקי לגמרי. וכן אל בית המקדש, שיש לו מעלה אלקית קדושה, הם מתנגדים ביותר לה, המלכות הזאת. כי התורה ובית המקדש הם שתי מדרגות זו על זו, כמו שאמרו בכל מקום שנים אלו יחד (אבות פ\"ה מ\"כ); 'יהי רצון מלפניך ה' אלקינו שיבנה בית המקדש במהרה בימינו*, ותן חלקינו בתורתך', כמו שהוא מבואר במקום אחר. ולכך היו מתנגדים אל המצות התורה ולבית המקדש בפרט.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5672-05-s02-03"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-05-s02-04",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 456,
+        "char_end": 470,
+        "exact_text": "לרקחות ולטבחות"
+      },
+      "category": "tanach",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "שמואל א ח׳:י״ג",
+      "sefaria_ref": "I Samuel 8:13",
+      "sefaria_url": "https://www.sefaria.org/I_Samuel_8.13",
+      "canonical_excerpt_he": "וְאֶת־בְּנוֹתֵיכֶ֖ם יִקָּ֑ח לְרַקָּח֥וֹת וּלְטַבָּח֖וֹת וּלְאֹפֽוֹת׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "בפסוק: לְרַקָּחוֹת וּלְטַבָּחוֹת"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5672-05-s02-04"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-05-s02-05",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 529,
+        "char_end": 608,
+        "exact_text": "כמ\"ש הרמב\"ן שחשב הוא [אריסטו] ותלמידיו הרשעים שכל מה שאינו משיג בשכלו איננו אמת"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רמב\"ן על ויקרא ט״ז:ח׳:א׳",
+      "sefaria_ref": "Ramban on Leviticus 16:8:1",
+      "sefaria_url": "https://www.sefaria.org/Ramban_on_Leviticus_16.8.1",
+      "canonical_excerpt_he": "...וַחֲבֵרֶיהָ רַבִּים. וְהִנֵּה הָעִנְיָן מְבֹאָר, זוּלָתִי אִם תַּחְקֹר מַה עִנְיָן לַשְּׂכָלִים הַנִּבְדָּלִים וְלָרוּחוֹת בְּקָרְבָּן, וְזֶה יִוָּדַע בָּרוּחוֹת בְּחָכְמַת נגרומנסי\"א, וְיִוָּדַע גַּם בַּשְּׂכָלִים בְּרִמְזֵי הַתּוֹרָה לַמֵּבִין סוֹדָם. וְלֹא אוּכַל לְפָרֵשׁ כִּי הָיִינוּ צְרִיכִים לַחְסֹם פִּי הַמִּתְחַכְּמִים בַּטֶּבַע, הַנִּמְשָׁכִים אַחֲרֵי הַיְּוָנִי אֲשֶׁר הִכְחִישׁ כָּל דָּבָר זוּלָתִי הַמֻּרְגָּשׁ לוֹ, וְהֵגִיס דַּעְתּוֹ לַחְשֹׁב הוּא וְתַלְמִידָיו הָרְשָׁעִים כִּי כָּל עִנְיָן שֶׁלֹּא הִשִּׂיג אֵלָיו הוּא בִּסְבָרָתוֹ אֵינֶנּוּ...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5672-05-s02-05"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-05-s02-06",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 805,
+        "char_end": 818,
+        "exact_text": "כקוף בפני אדם"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בבא בתרא נ״ח ע״א",
+      "sefaria_ref": "Bava Batra 58a 6",
+      "sefaria_url": "https://www.sefaria.org/Bava_Batra_58a_6",
+      "canonical_excerpt_he": "אָמַר רַבִּי בְּנָאָה: נִסְתַּכַּלְתִּי בִּשְׁנֵי עֲקֵיבָיו, וְדוֹמִים לִשְׁנֵי גַּלְגַּלֵּי חַמָּה. הַכֹּל בִּפְנֵי שָׂרָה – כְּקוֹף בִּפְנֵי אָדָם. שָׂרָה בִּפְנֵי חַוָּה – כְּקוֹף בִּפְנֵי אָדָם. חַוָּה בִּפְנֵי אָדָם – כְּקוֹף בִּפְנֵי אָדָם. אָדָם בִּפְנֵי שְׁכִינָה – כְּקוֹף בִּפְנֵי אָדָם.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5672-05-s02-06"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-05-s02-07",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 840,
+        "char_end": 874,
+        "exact_text": "אומרים ב\"ש ביום הראשון מדליק שמונה"
       },
       "category": "bavli",
       "citation_mode": "direct_quote",
@@ -437,25 +890,212 @@
       "display_ref_he": "שבת כ״א ע״ב",
       "sefaria_ref": "Shabbat 21b:5",
       "sefaria_url": "https://www.sefaria.org/Shabbat_21b.5",
-      "canonical_excerpt_he": "בֵּית שַׁמַּאי אוֹמְרִים יוֹם רִאשׁוֹן מַדְלִיק שְׁמֹנָה מִכָּאן וָאֵילָךְ פּוֹחֵת וְהוֹלֵךְ וּבֵית הִלֵּל אוֹמְרִים מוֹסִיף וְהוֹלֵךְ",
+      "canonical_excerpt_he": "תָּנוּ רַבָּנַן: מִצְוַת חֲנוּכָּה, נֵר אִישׁ וּבֵיתוֹ. וְהַמְהַדְּרִין, נֵר לְכׇל אֶחָד וְאֶחָד. וְהַמְהַדְּרִין מִן הַמְהַדְּרִין, בֵּית שַׁמַּאי אוֹמְרִים: יוֹם רִאשׁוֹן מַדְלִיק שְׁמֹנָה, מִכָּאן וְאֵילָךְ פּוֹחֵת וְהוֹלֵךְ. וּבֵית הִלֵּל אוֹמְרִים: יוֹם רִאשׁוֹן מַדְלִיק אַחַת, מִכָּאן וְאֵילָךְ מוֹסִיף וְהוֹלֵךְ.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בש\"ס: מַדְלִיק שְׁמֹנָה"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5672-05-s02-07"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-05-s02-08",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1246,
+        "char_end": 1263,
+        "exact_text": "ובה\"א מוסיף והולך"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת כ״א ע״ב",
+      "sefaria_ref": "Shabbat 21b:5",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.5",
+      "canonical_excerpt_he": "תָּנוּ רַבָּנַן: מִצְוַת חֲנוּכָּה, נֵר אִישׁ וּבֵיתוֹ. וְהַמְהַדְּרִין, נֵר לְכׇל אֶחָד וְאֶחָד. וְהַמְהַדְּרִין מִן הַמְהַדְּרִין, בֵּית שַׁמַּאי אוֹמְרִים: יוֹם רִאשׁוֹן מַדְלִיק שְׁמֹנָה, מִכָּאן וְאֵילָךְ פּוֹחֵת וְהוֹלֵךְ. וּבֵית הִלֵּל אוֹמְרִים: יוֹם רִאשׁוֹן מַדְלִיק אַחַת, מִכָּאן וְאֵילָךְ מוֹסִיף וְהוֹלֵךְ.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
         "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.96,
-        "audit_id": "aud-cit-chanukah-5672-05-03"
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5672-05-s02-08"
       }
     },
     {
-      "citation_id": "cit-chanukah-5672-05-02",
+      "citation_id": "cit-chanukah-5672-05-s02-09",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1327,
+        "char_end": 1392,
+        "exact_text": "כי הנה החושך יכסה ארץ וערפל לאומים ועליך יזרח ה' וכבודו עליך יראה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ישעיהו ס׳:ב׳",
+      "sefaria_ref": "Isaiah 60:2",
+      "sefaria_url": "https://www.sefaria.org/Isaiah_60.2",
+      "canonical_excerpt_he": "כִּֽי־הִנֵּ֤ה הַחֹ֙שֶׁךְ֙ יְכַסֶּה־אֶ֔רֶץ וַעֲרָפֶ֖ל לְאֻמִּ֑ים וְעָלַ֙יִךְ֙ יִזְרַ֣ח יְהֹוָ֔ה וּכְבוֹד֖וֹ עָלַ֥יִךְ יֵרָאֶֽה׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בפסוק: הַחֹשֶׁךְ יְכַסֶּה־אֶרֶץ ... לְאֻמִּים"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5672-05-s02-09"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-05-s03-01",
       "seg_index": 3,
       "source_anchor": {
-        "char_start": 461,
-        "char_end": 503,
-        "exact_text": "עצמן מיד הוא נרתע לאחוריו ויפחד ויודע שהוא"
+        "char_start": 73,
+        "char_end": 86,
+        "exact_text": "מאין באת וגו'"
+      },
+      "category": "mishnah_tosefta",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "פרקי אבות ג׳:א׳",
+      "sefaria_ref": "Pirkei Avot 3:1",
+      "sefaria_url": "https://www.sefaria.org/Pirkei_Avot_3.1",
+      "canonical_excerpt_he": "עֲקַבְיָא בֶן מַהֲלַלְאֵל אוֹמֵר, הִסְתַּכֵּל בִּשְׁלשָׁה דְבָרִים וְאִי אַתָּה בָא לִידֵי עֲבֵרָה. דַּע מֵאַיִן בָּאתָ, וּלְאָן אַתָּה הוֹלֵךְ, וְלִפְנֵי מִי אַתָּה עָתִיד לִתֵּן דִּין וְחֶשְׁבּוֹן. מֵאַיִן בָּאתָ, מִטִּפָּה סְרוּחָה, וּלְאָן אַתָּה הוֹלֵךְ, לִמְקוֹם עָפָר רִמָּה וְתוֹלֵעָה. וְלִפְנֵי מִי אַתָּה עָתִיד לִתֵּן דִּין וְחֶשְׁבּוֹן, לִפְנֵי מֶלֶךְ מַלְכֵי הַמְּלָכִים הַקָּדוֹשׁ בָּרוּךְ הוּא:",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5672-05-s03-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-05-s03-02",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 156,
+        "char_end": 169,
+        "exact_text": "בא רעהו וחקרו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "משלי י״ח:י״ז",
+      "sefaria_ref": "Proverbs 18:17",
+      "sefaria_url": "https://www.sefaria.org/Proverbs_18.17",
+      "canonical_excerpt_he": "צַדִּ֣יק הָרִאשׁ֣וֹן בְּרִיב֑וֹ (יבא) [וּבָֽא־]רֵ֝עֵ֗הוּ וַחֲקָרֽוֹ׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "בפסוק: וּבָא־רֵעֵהוּ וַחֲקָרוֹ"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5672-05-s03-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-05-s03-03",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 346,
+        "char_end": 411,
+        "exact_text": "כי אראה שמיך מעשה אצבעותיך ירח וכוכבים אשר כננת מה אנוש כי תזכרנו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים ח׳:ד׳–ה׳",
+      "sefaria_ref": "Psalms 8:4-5",
+      "sefaria_url": "https://www.sefaria.org/Psalms_8.4",
+      "canonical_excerpt_he": "כִּֽי־אֶרְאֶ֣ה שָׁ֭מֶיךָ מַעֲשֵׂ֣ה אֶצְבְּעֹתֶ֑יךָ יָרֵ֥חַ וְ֝כוֹכָבִ֗ים אֲשֶׁ֣ר כּוֹנָֽנְתָּה׃ מָה־אֱנ֥וֹשׁ כִּֽי־תִזְכְּרֶ֑נּוּ וּבֶן־אָ֝דָ֗ם כִּ֣י תִפְקְדֶֽנּוּ׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בשם משמואל נכתב 'אצבעותיך... כננת' ובנוסח המסורה בספריא: 'אצבעתיך... כוננתה'."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5672-05-s03-03"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-05-s03-04",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 418,
+        "char_end": 571,
+        "exact_text": "הרמב\"ם בפ\"ב מה' יסוה\"ת, וכשמחשב בדברים אלו עצמן מיד הוא נרתע לאחוריו ויפחד ויודע שהוא ברי' קטנה שפלה אפילה עומדת בדעת מעוטה וקלה לפני תמים דעות עכ\"ל הזהב"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רמב\"ם, הלכות יסודי התורה ב׳:ב׳",
+      "sefaria_ref": "Mishneh Torah, Foundations of the Torah 2:2",
+      "sefaria_url": "https://www.sefaria.org/Mishneh_Torah,_Foundations_of_the_Torah_2.2",
+      "canonical_excerpt_he": "...הַגְּדוֹלִים וְיִרְאֶה מֵהֶן חָכְמָתוֹ שֶׁאֵין לָהּ עֵרֶךְ וְלֹא קֵץ מִיָּד הוּא אוֹהֵב וּמְשַׁבֵּחַ וּמְפָאֵר וּמִתְאַוֶּה תַּאֲוָה גְּדוֹלָה לֵידַע הַשֵּׁם הַגָּדוֹל. כְּמוֹ שֶׁאָמַר דָּוִד (תהילים מב ג) \"צָמְאָה נַפְשִׁי לֵאלֹהִים לְאֵל חָי\". וּכְשֶׁמְּחַשֵּׁב בַּדְּבָרִים הָאֵלּוּ עַצְמָן מִיָּד הוּא נִרְתָּע לַאֲחוֹרָיו וִיפַחֵד וְיוֹדֵעַ שֶׁהוּא בְּרִיָּה קְטַנָּה שְׁפָלָה אֲפֵלָה עוֹמֶדֶת בְּדַעַת קַלָּה מְעוּטָה לִפְנֵי תְּמִים דֵּעוֹת. כְּמוֹ שֶׁאָמַר דָּוִד (תהילים ח ד) \"כִּי אֶרְאֶה שָׁמֶיךָ מַעֲשֵׂי אֶצְבְּעֹתֶיךָ\" (תהילים ח ה) \"מָה אֱנוֹשׁ...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "ברמב\"ם \"בדברים האלו\" ו\"האדם\" מול \"בדברים אלו\" ו\"אדם\" בשם משמואל, והציטוט בקטע המסופק נקטע בתיבת \"שפלה\"."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5672-05-s03-04"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-05-s03-05",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 648,
+        "char_end": 703,
+        "exact_text": "וכמו שהאריך הזוה\"ק לפרש בפרשת שלח דברי המרגלים ע\"ד הרמז"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש, שלח לך",
+      "sefaria_ref": "External:זוהר הקדוש, שלח לך",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5672-05-s03-05"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-05-s03-06",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 753,
+        "char_end": 914,
+        "exact_text": "כמ\"ש הרמב\"ם שם בשעה שיתבונן אדם במעשיו וברואיו הנפלאים הגדולים ויראה מהן חכמתו שאין לה ערך ולא קץ מיד הוא אוהב ומשבח ומפאר ומתאוה תאוה גדולה לידע השם הגדול, עכ\"ל"
       },
       "category": "rishonim",
       "citation_mode": "direct_quote",
@@ -463,16 +1103,96 @@
       "display_ref_he": "רמב\"ם, הלכות יסודי התורה ב׳:ב׳",
       "sefaria_ref": "Mishneh Torah, Foundations of the Torah 2:2",
       "sefaria_url": "https://www.sefaria.org/Mishneh_Torah,_Foundations_of_the_Torah_2.2",
-      "canonical_excerpt_he": "וְהֵיאַךְ הִיא הַדֶּרֶךְ לְאַהֲבָתוֹ וְיִרְאָתוֹ. בְּשָׁעָה שֶׁיִּתְבּוֹנֵן הָאָדָם בְּמַעֲשָׂיו וּבְרוּאָיו הַנִּפְלָאִים הַגְּדוֹלִים וְיִרְאֶה מֵהֶן חָכְמָתוֹ שֶׁאֵין לָהּ עֵרֶךְ וְלֹא קֵץ מִיָּד הוּא אוֹהֵב וּמְשַׁבֵּחַ וּמְפָאֵר וּמִתְאַוֶּה תַּאֲוָה גְּד",
+      "canonical_excerpt_he": "וְהֵיאַךְ הִיא הַדֶּרֶךְ לְאַהֲבָתוֹ וְיִרְאָתוֹ. בְּשָׁעָה שֶׁיִּתְבּוֹנֵן הָאָדָם בְּמַעֲשָׂיו וּבְרוּאָיו הַנִּפְלָאִים הַגְּדוֹלִים וְיִרְאֶה מֵהֶן חָכְמָתוֹ שֶׁאֵין לָהּ עֵרֶךְ וְלֹא קֵץ מִיָּד הוּא אוֹהֵב וּמְשַׁבֵּחַ וּמְפָאֵר וּמִתְאַוֶּה תַּאֲוָה גְּדוֹלָה לֵידַע הַשֵּׁם הַגָּדוֹל. כְּמוֹ שֶׁאָמַר דָּוִד (תהילים מב ג) \"צָמְאָה נַפְשִׁי לֵאלֹהִים לְאֵל חָי\". וּכְשֶׁמְּחַשֵּׁב בַּדְּבָרִים הָאֵלּוּ עַצְמָן מִיָּד הוּא נִרְתָּע לַאֲחוֹרָיו וִיפַחֵד וְיוֹדֵעַ שֶׁהוּא בְּרִיָּה קְטַנָּה שְׁפָלָה אֲפֵלָה עוֹמֶדֶת בְּדַעַת קַלָּה מְעוּטָה לִפְנֵי...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "ברמב\"ם: בְּמַעֲשָׂיו וּבְרוּאָיו הַנִּפְלָאִים הַגְּדוֹלִים"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5672-05-s03-06"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-05-s03-07",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 982,
+        "char_end": 1022,
+        "exact_text": "ונרמז בדבריהם ז\"ל דוחפו באמת הבנין שבידו"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת ל״א ע״א",
+      "sefaria_ref": "Shabbat 31a 6",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_31a_6",
+      "canonical_excerpt_he": "שׁוּב מַעֲשֶׂה בְּגוֹי אֶחָד שֶׁבָּא לִפְנֵי שַׁמַּאי. אָמַר לוֹ: גַּיְּירֵנִי עַל מְנָת שֶׁתְּלַמְּדֵנִי כׇּל הַתּוֹרָה כּוּלָּהּ כְּשֶׁאֲנִי עוֹמֵד עַל רֶגֶל אַחַת! דְּחָפוֹ בְּאַמַּת הַבִּנְיָן שֶׁבְּיָדוֹ. בָּא לִפְנֵי הִלֵּל, גַּיְירֵיהּ. אָמַר לוֹ: דַּעֲלָךְ סְנֵי לְחַבְרָךְ לָא תַּעֲבֵיד — זוֹ הִיא כׇּל הַתּוֹרָה כּוּלָּהּ, וְאִידַּךְ פֵּירוּשָׁהּ הוּא, זִיל גְּמוֹר.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5672-05-s03-07"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-05-s03-08",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 1115,
+        "char_end": 1136,
+        "exact_text": "אחפש את ירושלים בנרות"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "צפניה א׳:י״ב",
+      "sefaria_ref": "Zephaniah 1:12",
+      "sefaria_url": "https://www.sefaria.org/Zephaniah_1.12",
+      "canonical_excerpt_he": "וְהָיָה֙ בָּעֵ֣ת הַהִ֔יא אֲחַפֵּ֥שׂ אֶת־יְרוּשָׁלַ֖͏ִם בַּנֵּר֑וֹת וּפָקַדְתִּ֣י עַל־הָאֲנָשִׁ֗ים הַקֹּֽפְאִים֙ עַל־שִׁמְרֵיהֶ֔ם הָאֹֽמְרִים֙ בִּלְבָבָ֔ם לֹא־יֵיטִ֥יב יְהֹוָ֖ה וְלֹ֥א יָרֵֽעַ׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
         "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 1.0,
-        "audit_id": "aud-cit-chanukah-5672-05-02"
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5672-05-s03-08"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-05-s04-01",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 22,
+        "char_end": 43,
+        "exact_text": "שמן זית זך כתית למאור"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שמות כ״ז:כ׳",
+      "sefaria_ref": "Exodus 27:20",
+      "sefaria_url": "https://www.sefaria.org/Exodus_27.20",
+      "canonical_excerpt_he": "וְאַתָּ֞ה תְּצַוֶּ֣ה ׀ אֶת־בְּנֵ֣י יִשְׂרָאֵ֗ל וְיִקְח֨וּ אֵלֶ֜יךָ שֶׁ֣מֶן זַ֥יִת זָ֛ךְ כָּתִ֖ית לַמָּא֑וֹר לְהַעֲלֹ֥ת נֵ֖ר תָּמִֽיד׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": false,
+        "diyuk_phrase_he": "זך בלי שמרים"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5672-05-s04-01"
       }
     }
   ],

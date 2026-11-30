@@ -143,38 +143,129 @@
         }
       ],
       "biur_he": "בגמרא (שבת כ\"ב ע\"א) נפסק: 'מזוזה בימין ונר חנוכה בשמאל'. טעם הדבר מובן בראשיתו על פי כלל חז\"ל 'שמאל דוחה וימין מקרבת': המזוזה הקבועה בימין הפתח מורה על 'ימין מקרבת', שכן כתובות בה פרשיות קריאת שמע ('שמע' ו'והיה אם שמוע') של קירוב וייחוד ה'; ואילו נר חנוכה המונח בשמאל הפתח מורה על 'שמאל דוחה', כמאמר החכמים ש'מעט אור ידחה הרבה חושך'. אולם כאן מתעוררת קושיא עמוקה מדברי הזוהר הקדוש: בזוהר מבואר שיש קליפות קשות הנקראות 'עננין חשוכין' שהאור הבא לתוכן נטבע ונבלע בהן בלא להשאיר רושם – כרמז שבע הפרות הרעות שבחלום פרעה שבלעו את הטובות 'ולא נודע כי באו אל קרבנה'. וכבר ביארנו במקום אחר שקליפה זו היא קליפת הגאות והעזות, שככל שמאירה באדם בעל גאווה הארה אלוקית הוא שואב ממנה עוד יותר גאות ועוד יותר עזות! ואם כן, כלפי קליפת יוון שכל מהותה היתה גאות ועזות, לא היה האור יכול מצד הדין לדחות את החושך! אלא שהתירוץ הוא, שאלמלא שלטה אז בעולם מידת העזות והגאות של יוון, לא היו מעט אנשים מסוגלים בטבעם להרהיב עוז בנפשם לצאת למלחמה נגד חיל עצום כזה; ודווקא מתוך שלקחו החשמונאים את אותו כוח של גאות ועזות והשתמשו בו לשם קדושה – נתקנה ונתעלתה המידה בשורשה וניטל תוקפה הקשה של קליפת הגאות, עד ששוב אין בכוחה להטביע את האור ושוב יכול האור לדחות את החושך! על כן נקבע גם לדורות שאור נר חנוכה בשמאל נעשה 'שמאל דוחה' הדוחה את קליפת הגאות והעזות, ויתר על כן – מטהר אותה מן הפסולת שבה ומקרבה אל הקדושה, לדרוך את נפש האדם עוז לקבל על עצמו עבודת ה' בתוספת כוח ובהתלהבות יתירה.",
-      "kinyan_prompt_he": "הכלל הידוע אומר ש'מעט אור ידחה הרבה חושך', אך בזוהר הקדוש מבואר שיש 'עננים חשוכים' (קליפת הגאווה והעזות) הבולעים ומטביעים כל אור שנכנס לתוכם. כיצד אפוא הצליח אור נר חנוכה לדחות את חושך יוון?"
+      "kinyan_prompt_he": "הכלל הידוע אומר ש'מעט אור ידחה הרבה חושך', אך בזוהר הקדוש מבואר שיש 'עננים חשוכים' (קליפת הגאווה והעזות) הבולעים ומטביעים כל אור שנכנס לתוכם. כיצד אפוא הצליח אור נר חנוכה לדחות את חושך יוון?",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 49,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 70,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 70,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 177,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 198,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 333,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 464,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 528,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 687,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 828,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1001,
+            "replace_len": 1,
+            "text": "."
+          }
+        ],
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 199,
+            "biur_he": "בגמרא (שבת כ\"ב ע\"א) נפסק: 'מזוזה בימין ונר חנוכה בשמאל'. טעם הדבר מובן בראשיתו על פי כלל חז\"ל 'שמאל דוחה וימין מקרבת': המזוזה הקבועה בימין הפתח מורה על 'ימין מקרבת', שכן כתובות בה פרשיות קריאת שמע ('שמע' ו'והיה אם שמוע') של קירוב וייחוד ה'; ואילו נר חנוכה המונח בשמאל הפתח מורה על 'שמאל דוחה', כמאמר החכמים ש'מעט אור ידחה הרבה חושך'."
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 200,
+            "raw_end": 334,
+            "biur_he": "אולם כאן מתעוררת קושיא עמוקה מדברי הזוהר הקדוש: בזוהר מבואר שיש קליפות קשות הנקראות 'עננין חשוכין' שהאור הבא לתוכן נטבע ונבלע בהן בלא להשאיר רושם – כרמז שבע הפרות הרעות שבחלום פרעה שבלעו את הטובות 'ולא נודע כי באו אל קרבנה'."
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 335,
+            "raw_end": 529,
+            "biur_he": "וכבר ביארנו במקום אחר שקליפה זו היא קליפת הגאות והעזות, שככל שמאירה באדם בעל גאווה הארה אלוקית הוא שואב ממנה עוד יותר גאות ועוד יותר עזות! ואם כן, כלפי קליפת יוון שכל מהותה היתה גאות ועזות, לא היה האור יכול מצד הדין לדחות את החושך!"
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 530,
+            "raw_end": 829,
+            "biur_he": "אלא שהתירוץ הוא, שאלמלא שלטה אז בעולם מידת העזות והגאות של יוון, לא היו מעט אנשים מסוגלים בטבעם להרהיב עוז בנפשם לצאת למלחמה נגד חיל עצום כזה; ודווקא מתוך שלקחו החשמונאים את אותו כוח של גאות ועזות והשתמשו בו לשם קדושה – נתקנה ונתעלתה המידה בשורשה וניטל תוקפה הקשה של קליפת הגאות, עד ששוב אין בכוחה להטביע את האור ושוב יכול האור לדחות את החושך!"
+          },
+          {
+            "sub_index": 5,
+            "raw_start": 830,
+            "raw_end": 1002,
+            "biur_he": "על כן נקבע גם לדורות שאור נר חנוכה בשמאל נעשה 'שמאל דוחה' הדוחה את קליפת הגאות והעזות, ויתר על כן – מטהר אותה מן הפסולת שבה ומקרבה אל הקדושה, לדרוך את נפש האדם עוז לקבל על עצמו עבודת ה' בתוספת כוח ובהתלהבות יתירה."
+          }
+        ]
+      }
     }
   ],
   "citations": [
     {
-      "citation_id": "cit-chanukah-5673-07-01",
+      "citation_id": "cit-chanukah-5673-07-s02-01",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 0,
-        "char_end": 11,
-        "exact_text": "מזוזה בימין"
+        "char_end": 27,
+        "exact_text": "מזוזה בימין ונר חנוכה בשמאל"
       },
       "category": "bavli",
-      "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
       "display_ref_he": "שבת כ״ב ע״א",
-      "sefaria_ref": "Shabbat 22a:4",
-      "sefaria_url": "https://www.sefaria.org/Shabbat_22a.4",
-      "canonical_excerpt_he": "נֵר חֲנֻכָּה מִשְּׂמֹאל וּמְזוּזָה מִיָּמִין",
+      "sefaria_ref": "Shabbat 22a:2",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_22a.2",
+      "canonical_excerpt_he": "אָמַר רַבָּה: נֵר חֲנוּכָּה מִצְוָה לְהַנִּיחָהּ בְּטֶפַח הַסָּמוּךְ לַפֶּתַח. וְהֵיכָא מַנַּח לֵיהּ? רַב אַחָא בְּרֵיהּ דְּרָבָא אָמַר: מִיָּמִין רַב שְׁמוּאֵל מִדִּפְתִּי אָמַר: מִשְּׂמֹאל. וְהִילְכְתָא מִשְּׂמֹאל, כְּדֵי שֶׁתְּהֵא נֵר חֲנוּכָּה מִשְּׂמֹאל וּמְזוּזָה מִיָּמִין.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.96,
-        "audit_id": "aud-cit-chanukah-5673-07-01"
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5673-07-s02-01"
       }
     },
     {
-      "citation_id": "cit-chanukah-5673-07-02",
+      "citation_id": "cit-chanukah-5673-07-s02-02",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 49,
@@ -183,7 +274,7 @@
       },
       "category": "bavli",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "סוטה מ״ז ע״א",
       "sefaria_ref": "Sotah 47a:6",
       "sefaria_url": "https://www.sefaria.org/Sotah_47a.6",
@@ -195,8 +286,87 @@
       "verification": {
         "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.96,
-        "audit_id": "aud-cit-chanukah-5673-07-02"
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5673-07-s02-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5673-07-s02-03",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 108,
+        "char_end": 133,
+        "exact_text": "פרשת ק\"ש שמע והי' אם שמוע"
+      },
+      "category": "mishnah_tosefta",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "משנה ברכות ב׳:ב׳",
+      "sefaria_ref": "Mishnah Berakhot 2:2",
+      "sefaria_url": "https://www.sefaria.org/Mishnah_Berakhot_2.2",
+      "canonical_excerpt_he": "...בְּרָכָה רִאשׁוֹנָה לִשְׁנִיָּה, בֵּין שְׁנִיָּה לִשְׁמַע, וּבֵין שְׁמַע לִוְהָיָה אִם שָׁמֹעַ, בֵּין וְהָיָה אִם שָׁמֹעַ לְוַיֹּאמֶר, בֵּין וַיֹּאמֶר לֶאֱמֶת וְיַצִּיב. רַבִּי יְהוּדָה אוֹמֵר, בֵּין וַיֹּאמֶר לֶאֱמֶת וְיַצִּיב לֹא יַפְסִיק. אָמַר רַבִּי יְהוֹשֻׁעַ בֶּן קָרְחָה, לָמָּה קָדְמָה שְׁמַע לִוְהָיָה אִם שָׁמֹעַ, אֶלָּא כְדֵי שֶׁיְּקַבֵּל עָלָיו עֹל מַלְכוּת שָׁמַיִם תְּחִלָּה, וְאַחַר כָּךְ יְקַבֵּל עָלָיו עֹל מִצְוֹת. וְהָיָה אִם שָׁמֹעַ לְוַיֹּאמֶר, שֶׁוְהָיָה אִם שָׁמֹעַ נוֹהֵג בַּיּוֹם וּבַלַּיְלָה, וַיֹּאמֶר אֵינוֹ נוֹהֵג אֶלָּא בַּיּוֹם:",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5673-07-s02-03"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5673-07-s02-04",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 178,
+        "char_end": 198,
+        "exact_text": "מעט אור ידחה רב חושך"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "חובות הלבבות, שער חמישי - שער ייחוד המעשה ה׳:י״ג",
+      "sefaria_ref": "Duties of the Heart, Fifth Treatise on Devotion 5:13",
+      "sefaria_url": "https://www.sefaria.org/Duties_of_the_Heart,_Fifth_Treatise_on_Devotion_5.13",
+      "canonical_excerpt_he": "וְעִם חֻלְשָׁתוֹ כְּבָר סִפֵּר מְהִירַת תְּשׁוּקַת הַיֵּצֶר אֵלָיו בְּהִלָּחֲמוֹ בּוֹ וְשֶׁהַזָּקָתוֹ מִסְתַּלֶּקֶת מֵעַל הָאָדָם בִּנְקַלָּה, כִּי הַמְּעַט מִן הָאֱמֶת יְנַצַּח הַרְבֵּה מִן הַשֶּׁקֶר כַּאֲשֶׁר הַמְּעַט מִן הָאוֹר דּוֹחֶה הַרְבֵּה מִן הַחֹשֶׁךְ.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5673-07-s02-04"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5673-07-s02-06",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 309,
+        "char_end": 333,
+        "exact_text": "שלא נודע כי באו אל קרבנה"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית מ״א:כ״א",
+      "sefaria_ref": "Genesis 41:21",
+      "sefaria_url": "https://www.sefaria.org/Genesis_41.21",
+      "canonical_excerpt_he": "וַתָּבֹ֣אנָה אֶל־קִרְבֶּ֗נָה וְלֹ֤א נוֹדַע֙ כִּי־בָ֣אוּ אֶל־קִרְבֶּ֔נָה וּמַרְאֵיהֶ֣ן רַ֔ע כַּאֲשֶׁ֖ר בַּתְּחִלָּ֑ה וָאִיקָֽץ׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "שלא נודע (בפסוק ולא נודע)"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5673-07-s02-06"
       }
     }
   ],

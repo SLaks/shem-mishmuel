@@ -142,7 +142,108 @@
         }
       ],
       "biur_he": "בגמרא נאמר: 'ולא היה בו להדליק אלא יום אחד ונעשה בו נס והדליקו ממנו שמונה ימים', ומפורסמת קושיית ה'בית יוסף' מדוע קבעו שמונה ימי חנוכה והרי ליום אחד היה שמן בדרך הטבע ונמצא שלא היה הנס אלא שבעה ימים. ונראה לבאר זאת בעומק מהות הנס: כל דבר גשמי מוגדר ומוגבל בשישה קצוות (ארבע רוחות, מעלה ומטה) ואינו יכול לחרוג מגבולו. אולם כאשר נעשה בו נס – ו'נס' לשונו הגבהה והתנשאות, ככתוב 'שאו נס' ו'ארים נסי' – מתרומם הדבר מעל גבולות הגשם, פושט את צורת הגשם המוגבלת ולובש צורה נסית בלתי מוגבלת. משום כך לא היה בשיעור בעירתו של אותו שמן שום גבול כלל, ואילולא הגיע לידם שמן טהור חדש אחר שמונה ימים היה מוסיף ודולק הלאה בלא קץ (כפי שמשמע בדברי הר\"ן לגבי נר המערבי שבמקדש, שאלמלא היו מכבים אותו כדי להטיבו היה דולק והולך לעולם, ורק משום שלא רצו להשתמש בנס שלא לצורך פסקו לאחר שמונה ימים). ומעתה מובן מאליו שגם ביום הראשון כבר פשט השמן את צורתו הטבעית ולבש צורה נסית – ונמצא שכל שמונת הימים דלק שמן נסי ולא שמן טבעי כלל!",
-      "kinyan_prompt_he": "האם הנס בפך השמן התחיל רק לאחר שכלה השיעור הטבעי של היום הראשון, או שמא עצם חלות הנס שינתה את מהות השמן מתחילתו?"
+      "kinyan_prompt_he": "האם הנס בפך השמן התחיל רק לאחר שכלה השיעור הטבעי של היום הראשון, או שמא עצם חלות הנס שינתה את מהות השמן מתחילתו?",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 65,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 65,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 162,
+            "replace_len": 1,
+            "text": "?"
+          },
+          {
+            "raw_pos": 245,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 264,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 267,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 295,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 312,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 417,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 587,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 671,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 824,
+            "replace_len": 1,
+            "text": "."
+          }
+        ],
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 163,
+            "biur_he": "בגמרא נאמר: 'ולא היה בו להדליק אלא יום אחד ונעשה בו נס והדליקו ממנו שמונה ימים', ומפורסמת קושיית ה'בית יוסף' מדוע קבעו שמונה ימי חנוכה והרי ליום אחד היה שמן בדרך הטבע ונמצא שלא היה הנס אלא שבעה ימים."
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 164,
+            "raw_end": 246,
+            "biur_he": "ונראה לבאר זאת בעומק מהות הנס: כל דבר גשמי מוגדר ומוגבל בשישה קצוות (ארבע רוחות, מעלה ומטה) ואינו יכול לחרוג מגבולו."
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 247,
+            "raw_end": 418,
+            "biur_he": "אולם כאשר נעשה בו נס – ו'נס' לשונו הגבהה והתנשאות, ככתוב 'שאו נס' ו'ארים נסי' – מתרומם הדבר מעל גבולות הגשם, פושט את צורת הגשם המוגבלת ולובש צורה נסית בלתי מוגבלת."
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 419,
+            "raw_end": 672,
+            "biur_he": "משום כך לא היה בשיעור בעירתו של אותו שמן שום גבול כלל, ואילולא הגיע לידם שמן טהור חדש אחר שמונה ימים היה מוסיף ודולק הלאה בלא קץ (כפי שמשמע בדברי הר\"ן לגבי נר המערבי שבמקדש, שאלמלא היו מכבים אותו כדי להטיבו היה דולק והולך לעולם, ורק משום שלא רצו להשתמש בנס שלא לצורך פסקו לאחר שמונה ימים)."
+          },
+          {
+            "sub_index": 5,
+            "raw_start": 673,
+            "raw_end": 825,
+            "biur_he": "ומעתה מובן מאליו שגם ביום הראשון כבר פשט השמן את צורתו הטבעית ולבש צורה נסית – ונמצא שכל שמונת הימים דלק שמן נסי ולא שמן טבעי כלל!"
+          }
+        ]
+      }
     },
     {
       "seg_index": 3,
@@ -189,7 +290,66 @@
           "expanded_he": "הששה סדרים (התלמוד)"
         }
       ],
-      "biur_he": "על פי יסוד זה נוכל ליישב קושיא עצומה בדברי הרמב\"ן בפרשת ויחי על הפסוק 'לא יסור שבט מיהודה': הרמב\"ן כתב שהחשמונאים שמלכו בישראל עברו בכך על צוואת יעקב אבינו שמסר את המלכות לשבט יהודה לבדו, ומשום כך בא עליהם עונש כבד שנכרת כל זרעם רחמנא ליצלן. והדבר תמוה עד מאוד: כיצד ייתכן שאותם צדיקי עליון שהעמידו את התורה וקיימו את כל ישראל במסירות נפשם עברו על מקרא מפורש בתורה – אם בזדון ואם בשגגה – וכל חכמי ישראל והסנהדרין הסכימו עמהם ולא העירו להם על כך? ואף אי אפשר לדחוק שהחשמונאים הראשונים עצמם לא מלכו ורק צאצאיהם בדורות המאוחרים (שלא היו צדיקים כמותם) תפסו מלוכה בזרוע, שהרי הגמרא עצמה אומרת על מנצחי היוונים בנס חנוכה: 'וכשגברה מלכות בית חשמונאי ונצחום' – הרי שגם הראשונים נקראו בשם מלכות!"
+      "biur_he": "על פי יסוד זה נוכל ליישב קושיא עצומה בדברי הרמב\"ן בפרשת ויחי על הפסוק 'לא יסור שבט מיהודה': הרמב\"ן כתב שהחשמונאים שמלכו בישראל עברו בכך על צוואת יעקב אבינו שמסר את המלכות לשבט יהודה לבדו, ומשום כך בא עליהם עונש כבד שנכרת כל זרעם רחמנא ליצלן. והדבר תמוה עד מאוד: כיצד ייתכן שאותם צדיקי עליון שהעמידו את התורה וקיימו את כל ישראל במסירות נפשם עברו על מקרא מפורש בתורה – אם בזדון ואם בשגגה – וכל חכמי ישראל והסנהדרין הסכימו עמהם ולא העירו להם על כך? ואף אי אפשר לדחוק שהחשמונאים הראשונים עצמם לא מלכו ורק צאצאיהם בדורות המאוחרים (שלא היו צדיקים כמותם) תפסו מלוכה בזרוע, שהרי הגמרא עצמה אומרת על מנצחי היוונים בנס חנוכה: 'וכשגברה מלכות בית חשמונאי ונצחום' – הרי שגם הראשונים נקראו בשם מלכות!",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 59,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 77,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 121,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 139,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 175,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 370,
+            "replace_len": 1,
+            "text": "?"
+          },
+          {
+            "raw_pos": 460,
+            "replace_len": 0,
+            "text": "."
+          },
+          {
+            "raw_pos": 480,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 481,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 513,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 548,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      }
     },
     {
       "seg_index": 4,
@@ -280,10 +440,432 @@
           "expanded_he": "ואף על פי כן"
         }
       ],
-      "biur_he": "אכן לדרכנו הדבר מתיישב להפליא: ניצחונם העל-טבעי של החשמונאים – מעטים מול מרובים – היה ממש מעין נס פך השמן, שעל ידי מסירות נפשם למות על קדושת ה' ותורתו יצאו מגדר בעלי גשם מוגבלים ונתעלה אף גופם למדרגת שכלים נבדלים ומלאכים (וכדרך שמלאך אחד של ה' הכה את כל חיל סנחרב). והנה מצינו בחז\"ל שמשה רבינו שימש ככהן גדול בשבעת ימי המילואים אף שהיה משבט לוי, וכן נאמר עליו 'ויהי בישורון מלך' ולא נחשב כעובר על 'לא יסור שבט מיהודה' – והטעם לכך הוא שצוואת יעקב אבינו חילקה את התפקידים לפי המידה הפרטית המוגבלת של כל שבט (ומידת המלכות בפרטותה שייכת רק ליהודה), אולם משה רבינו לא היה מוגבל בקו פרטי אלא עמד למעלה מכל ההפכים, ולכן יכול היה לכלול יחד לוויה, כהונה ומלכות. הוא הדין ממש בצדיקים הראשונים מתתיהו ובניו: כשם שנעשה הנס על ידם בשמן הרומז לחכמה ('כולם בחכמה עשית'), כך הם עצמם נתעלו אל שורש החכמה שממנו מסתעפים כל ההפכים ושם הכול אחד למעלה מכל גבול, ולכן היו רשאים למלוך כדין כמשה רבינו; ורק זרעם בדורות שאחריהם, שכבר לא עמדו במעלה נבדלת זו ובכל זאת החזיקו במלכות, עברו על צוואת הזקן ועליהם בא העונש."
+      "biur_he": "אכן לדרכנו הדבר מתיישב להפליא: ניצחונם העל-טבעי של החשמונאים – מעטים מול מרובים – היה ממש מעין נס פך השמן, שעל ידי מסירות נפשם למות על קדושת ה' ותורתו יצאו מגדר בעלי גשם מוגבלים ונתעלה אף גופם למדרגת שכלים נבדלים ומלאכים (וכדרך שמלאך אחד של ה' הכה את כל חיל סנחרב). והנה מצינו בחז\"ל שמשה רבינו שימש ככהן גדול בשבעת ימי המילואים אף שהיה משבט לוי, וכן נאמר עליו 'ויהי בישורון מלך' ולא נחשב כעובר על 'לא יסור שבט מיהודה' – והטעם לכך הוא שצוואת יעקב אבינו חילקה את התפקידים לפי המידה הפרטית המוגבלת של כל שבט (ומידת המלכות בפרטותה שייכת רק ליהודה), אולם משה רבינו לא היה מוגבל בקו פרטי אלא עמד למעלה מכל ההפכים, ולכן יכול היה לכלול יחד לוויה, כהונה ומלכות. הוא הדין ממש בצדיקים הראשונים מתתיהו ובניו: כשם שנעשה הנס על ידם בשמן הרומז לחכמה ('כולם בחכמה עשית'), כך הם עצמם נתעלו אל שורש החכמה שממנו מסתעפים כל ההפכים ושם הכול אחד למעלה מכל גבול, ולכן היו רשאים למלוך כדין כמשה רבינו; ורק זרעם בדורות שאחריהם, שכבר לא עמדו במעלה נבדלת זו ובכל זאת החזיקו במלכות, עברו על צוואת הזקן ועליהם בא העונש.",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 173,
+            "replace_len": 0,
+            "text": "."
+          },
+          {
+            "raw_pos": 290,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 448,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 460,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 475,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 513,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 682,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 793,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 808,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 861,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1078,
+            "replace_len": 1,
+            "text": "."
+          }
+        ],
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 291,
+            "biur_he": "אכן לדרכנו הדבר מתיישב להפליא: ניצחונם העל-טבעי של החשמונאים – מעטים מול מרובים – היה ממש מעין נס פך השמן, שעל ידי מסירות נפשם למות על קדושת ה' ותורתו יצאו מגדר בעלי גשם מוגבלים ונתעלה אף גופם למדרגת שכלים נבדלים ומלאכים (וכדרך שמלאך אחד של ה' הכה את כל חיל סנחרב)."
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 292,
+            "raw_end": 683,
+            "biur_he": "והנה מצינו בחז\"ל שמשה רבינו שימש ככהן גדול בשבעת ימי המילואים אף שהיה משבט לוי, וכן נאמר עליו 'ויהי בישורון מלך' ולא נחשב כעובר על 'לא יסור שבט מיהודה' – והטעם לכך הוא שצוואת יעקב אבינו חילקה את התפקידים לפי המידה הפרטית המוגבלת של כל שבט (ומידת המלכות בפרטותה שייכת רק ליהודה), אולם משה רבינו לא היה מוגבל בקו פרטי אלא עמד למעלה מכל ההפכים, ולכן יכול היה לכלול יחד לוויה, כהונה ומלכות."
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 684,
+            "raw_end": 1079,
+            "biur_he": "הוא הדין ממש בצדיקים הראשונים מתתיהו ובניו: כשם שנעשה הנס על ידם בשמן הרומז לחכמה ('כולם בחכמה עשית'), כך הם עצמם נתעלו אל שורש החכמה שממנו מסתעפים כל ההפכים ושם הכול אחד למעלה מכל גבול, ולכן היו רשאים למלוך כדין כמשה רבינו; ורק זרעם בדורות שאחריהם, שכבר לא עמדו במעלה נבדלת זו ובכל זאת החזיקו במלכות, עברו על צוואת הזקן ועליהם בא העונש."
+          }
+        ]
+      }
     }
   ],
-  "citations": [],
+  "citations": [
+    {
+      "citation_id": "cit-chanukah-5672-03-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 65,
+        "exact_text": "ולא הי' בו להדליק אלא יום אחד ונעשה בו נס והדליקו ממנו שמונה ימים"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "שבת כ״א ע״ב",
+      "sefaria_ref": "Shabbat 21b:10",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.10",
+      "canonical_excerpt_he": "...חֲנוּכָּה? דְּתָנוּ רַבָּנַן: בְּכ״ה בְּכִסְלֵיו יוֹמֵי דַחֲנוּכָּה תְּמָנְיָא אִינּוּן דְּלָא לְמִסְפַּד בְּהוֹן וּדְלָא לְהִתְעַנּוֹת בְּהוֹן. שֶׁכְּשֶׁנִּכְנְסוּ יְוָוֽנִים לַהֵיכָל טִמְּאוּ כׇּל הַשְּׁמָנִים שֶׁבַּהֵיכָל. וּכְשֶׁגָּבְרָה מַלְכוּת בֵּית חַשְׁמוֹנַאי וְנִצְּחוּם, בָּדְקוּ וְלֹא מָצְאוּ אֶלָּא פַּךְ אֶחָד שֶׁל שֶׁמֶן שֶׁהָיָה מוּנָּח בְּחוֹתָמוֹ שֶׁל כֹּהֵן גָּדוֹל, וְלֹא הָיָה בּוֹ אֶלָּא לְהַדְלִיק יוֹם אֶחָד. נַעֲשָׂה בּוֹ נֵס וְהִדְלִיקוּ מִמֶּנּוּ שְׁמוֹנָה יָמִים. לְשָׁנָה אַחֶרֶת קְבָעוּם וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5672-03-s02-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-03-s02-03",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 288,
+        "char_end": 294,
+        "exact_text": "שאו נס"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ישעיהו י״ג:ב׳",
+      "sefaria_ref": "Isaiah 13:2",
+      "sefaria_url": "https://www.sefaria.org/Isaiah_13.2",
+      "canonical_excerpt_he": "עַ֤ל הַר־נִשְׁפֶּה֙ שְֽׂאוּ־נֵ֔ס הָרִ֥ימוּ ק֖וֹל לָהֶ֑ם הָנִ֣יפוּ יָ֔ד וְיָבֹ֖אוּ פִּתְחֵ֥י נְדִיבִֽים׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "נס לשון הגבהה"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5672-03-s02-03"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-03-s02-04",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 295,
+        "char_end": 312,
+        "exact_text": "אלא עמים ארים נסי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ישעיהו מ״ט:כ״ב",
+      "sefaria_ref": "Isaiah 49:22",
+      "sefaria_url": "https://www.sefaria.org/Isaiah_49.22",
+      "canonical_excerpt_he": "כֹּה־אָמַ֞ר אֲדֹנָ֣י יֱהֹוִ֗ה הִנֵּ֨ה אֶשָּׂ֤א אֶל־גּוֹיִם֙ יָדִ֔י וְאֶל־עַמִּ֖ים אָרִ֣ים נִסִּ֑י וְהֵבִ֤יאוּ בָנַ֙יִךְ֙ בְּחֹ֔צֶן וּבְנֹתַ֖יִךְ עַל־כָּתֵ֥ף תִּנָּשֶֽׂאנָה׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "נס לשון הגבהה",
+        "girsa_variant_note_he": "בשם משמואל נדפס 'אלא עמים ארים נסי', ובמקרא: 'ואל־עמים ארים נסי'."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5672-03-s02-04"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-03-s02-05",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 495,
+        "char_end": 587,
+        "exact_text": "מדברי הר\"ן שגם בנר המערבי בזמן עדות קבועה אלמלא כיבו אותו והטיבוהו מחדש הי' דולק והולך לעולם"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "חידושי הר\"ן על שבת כ״ב ע״ב",
+      "sefaria_ref": "External:חידושי הר\"ן על שבת כ״ב ע״ב",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5672-03-s02-05"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-03-s03-02",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 59,
+        "char_end": 77,
+        "exact_text": "לא יסור שבט מיהודה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "בראשית מ״ט:י׳",
+      "sefaria_ref": "Genesis 49:10",
+      "sefaria_url": "https://www.sefaria.org/Genesis_49.10",
+      "canonical_excerpt_he": "לֹֽא־יָס֥וּר שֵׁ֙בֶט֙ מִֽיהוּדָ֔ה וּמְחֹקֵ֖ק מִבֵּ֣ין רַגְלָ֑יו עַ֚ד כִּֽי־יָבֹ֣א שִׁילֹ֔ה וְל֖וֹ יִקְּהַ֥ת עַמִּֽים׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5672-03-s03-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-03-s03-03",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 121,
+        "char_end": 139,
+        "exact_text": "לא יסור שבט מיהודה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "בראשית מ״ט:י׳",
+      "sefaria_ref": "Genesis 49:10",
+      "sefaria_url": "https://www.sefaria.org/Genesis_49.10",
+      "canonical_excerpt_he": "לֹֽא־יָס֥וּר שֵׁ֙בֶט֙ מִֽיהוּדָ֔ה וּמְחֹקֵ֖ק מִבֵּ֣ין רַגְלָ֑יו עַ֚ד כִּֽי־יָבֹ֣א שִׁילֹ֔ה וְל֖וֹ יִקְּהַ֥ת עַמִּֽים׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5672-03-s03-03"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-03-s03-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 32,
+        "char_end": 175,
+        "exact_text": "שהרמב\"ן כתב בפ' ויחי בפסוק לא יסור שבט מיהודה שהחשמונאים שמלכו בישראל עברו על צוואת הזקן לא יסור שבט מיהודה ובא עליהם עונש נמרץ שנכרת זרעם רח\"ל"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "רמב\"ן על בראשית מ״ט:י׳:א׳",
+      "sefaria_ref": "Ramban on Genesis 49:10:1",
+      "sefaria_url": "https://www.sefaria.org/Ramban_on_Genesis_49.10.1",
+      "canonical_excerpt_he": "לֹא יָסוּר שֵׁבֶט מִיהוּדָה אֵין עִנְיָנוֹ שֶׁלֹּא יָסוּר לְעוֹלָם, כִּי כָּתוּב: \"יוֹלֵךְ ה' אֹתְךָ וְאֶת מַלְכְּךָ אֲשֶׁר תָּקִים עָלֶיךָ אֶל גּוֹי אֲשֶׁר לֹא יָדַעְתָּ אַתָּה וַאֲבֹתֶיךָ\" (דברים כח לו), וְהִנֵּה הֵם וּמַלְכָּם בַּגּוֹלָה, אֵין לָהֶם עוֹד מֶלֶךְ וְשָׂרִים, וְיָמִים רַבִּים אֵין מֶלֶךְ בְּיִשְׂרָאֵל, וְהַנָּבִיא לֹא יַבְטִיחַ אֶת יִשְׂרָאֵל שֶׁלֹּא יֵלְכוּ בַּשְּׁבִי בְּשׁוּם עִנְיָן בַּעֲבוּר שֶׁיִּמְלֹךְ עֲלֵיהֶם יְהוּדָה. אֲבָל עִנְיָנוֹ, שֶׁלֹּא יָסוּר שֵׁבֶט מִיהוּדָה אֶל אֶחָד מֵאֶחָיו, כִּי מַלְכוּת יִשְׂרָאֵל הַמּוֹשֵׁל...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5672-03-s03-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-03-s03-04",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 481,
+        "char_end": 513,
+        "exact_text": "וכשגברו מלכות בית חשמונאי ונצחום"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "שבת כ״א ע״ב",
+      "sefaria_ref": "Shabbat 21b:10",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.10",
+      "canonical_excerpt_he": "...חֲנוּכָּה? דְּתָנוּ רַבָּנַן: בְּכ״ה בְּכִסְלֵיו יוֹמֵי דַחֲנוּכָּה תְּמָנְיָא אִינּוּן דְּלָא לְמִסְפַּד בְּהוֹן וּדְלָא לְהִתְעַנּוֹת בְּהוֹן. שֶׁכְּשֶׁנִּכְנְסוּ יְוָוֽנִים לַהֵיכָל טִמְּאוּ כׇּל הַשְּׁמָנִים שֶׁבַּהֵיכָל. וּכְשֶׁגָּבְרָה מַלְכוּת בֵּית חַשְׁמוֹנַאי וְנִצְּחוּם, בָּדְקוּ וְלֹא מָצְאוּ אֶלָּא פַּךְ אֶחָד שֶׁל שֶׁמֶן שֶׁהָיָה מוּנָּח בְּחוֹתָמוֹ שֶׁל כֹּהֵן גָּדוֹל, וְלֹא הָיָה בּוֹ אֶלָּא לְהַדְלִיק יוֹם אֶחָד. נַעֲשָׂה בּוֹ נֵס וְהִדְלִיקוּ מִמֶּנּוּ שְׁמוֹנָה יָמִים. לְשָׁנָה אַחֶרֶת קְבָעוּם וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "בשבת כא ע\"ב הנוסח הוא 'וכשגברה מלכות בית חשמונאי' (לשון נקבה) ולא 'וכשגברו'."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5672-03-s03-04"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-03-s04-01",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 218,
+        "char_end": 263,
+        "exact_text": "שתמצא שמלאך אחד הרג את כל אוכלסין שבחיל סנחרב"
+      },
+      "category": "tanach",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "מלכים ב י״ט:ל״ה",
+      "sefaria_ref": "II Kings 19:35",
+      "sefaria_url": "https://www.sefaria.org/II_Kings_19.35",
+      "canonical_excerpt_he": "וַיְהִי֮ בַּלַּ֣יְלָה הַהוּא֒ וַיֵּצֵ֣א ׀ מַלְאַ֣ךְ יְהֹוָ֗ה וַיַּךְ֙ בְּמַחֲנֵ֣ה אַשּׁ֔וּר מֵאָ֛ה שְׁמוֹנִ֥ים וַחֲמִשָּׁ֖ה אָ֑לֶף וַיַּשְׁכִּ֣ימוּ בַבֹּ֔קֶר וְהִנֵּ֥ה כֻלָּ֖ם פְּגָרִ֥ים מֵתִֽים׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5672-03-s04-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-03-s04-02",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 297,
+        "char_end": 357,
+        "exact_text": "אמרו ז\"ל משה רבינו כה\"ג הי' וחולק בקדשי שמים הי' אף שהי' לוי"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זבחים ק״ב ע״א",
+      "sefaria_ref": "Zevachim 102a",
+      "sefaria_url": "https://www.sefaria.org/Zevachim_102a",
+      "canonical_excerpt_he": "...מִיהַת: יְבָמָהּ מֶלֶךְ – מֶלֶךְ אִין, כֹּהֵן גָּדוֹל לָא! אֵימָא: אַף מֶלֶךְ. כְּתַנָּאֵי: ״וַיִּחַר אַף ה׳ בְּמֹשֶׁה״ – רַבִּי יְהוֹשֻׁעַ בֶּן קׇרְחָה אוֹמֵר: כׇּל חֲרוֹן אַף שֶׁבַּתּוֹרָה נֶאֱמַר בּוֹ רוֹשֶׁם, וְזֶה לֹא נֶאֱמַר בּוֹ רוֹשֶׁם. רַבִּי שִׁמְעוֹן בֶּן יוֹחַי אוֹמֵר: אַף זֶה נֶאֱמַר בּוֹ רוֹשֶׁם, שֶׁנֶּאֱמַר: ״הֲלֹא אַהֲרֹן אָחִיךָ הַלֵּוִי״ – וַהֲלֹא כֹּהֵן הוּא! הָכִי קָאָמַר: אֲנִי אָמַרְתִּי אַתָּה כֹּהֵן וְהוּא לֵוִי, עַכְשָׁיו הוּא כֹּהֵן וְאַתָּה לֵוִי. וַחֲכָמִים אוֹמְרִים: לֹא נִתְכַּהֵן מֹשֶׁה, אֶלָּא שִׁבְעַת יְמֵי הַמִּלּוּאִים...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5672-03-s04-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-03-s04-03",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 460,
+        "char_end": 475,
+        "exact_text": "ויהי בישרון מלך"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "דברים ל״ג:ה׳",
+      "sefaria_ref": "Deuteronomy 33:5",
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_33.5",
+      "canonical_excerpt_he": "וַיְהִ֥י בִישֻׁר֖וּן מֶ֑לֶךְ בְּהִתְאַסֵּף֙ רָ֣אשֵׁי עָ֔ם יַ֖חַד שִׁבְטֵ֥י יִשְׂרָאֵֽל׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5672-03-s04-03"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-03-s04-04",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 793,
+        "char_end": 808,
+        "exact_text": "כולם בחכמה עשית"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים ק״ד:כ״ד",
+      "sefaria_ref": "Psalms 104:24",
+      "sefaria_url": "https://www.sefaria.org/Psalms_104.24",
+      "canonical_excerpt_he": "מָה־רַבּ֬וּ מַעֲשֶׂ֨יךָ ׀ יְֽהֹוָ֗ה כֻּ֭לָּם בְּחׇכְמָ֣ה עָשִׂ֑יתָ מָלְאָ֥ה הָ֝אָ֗רֶץ קִנְיָנֶֽךָ׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5672-03-s04-04"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-03-s04-05",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 1062,
+        "char_end": 1078,
+        "exact_text": "לראות את צמח דוד"
+      },
+      "category": "rishonim",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "ברכת את צמח דוד (תפילת שמונה עשרה)",
+      "sefaria_ref": "External:ברכת את צמח דוד (תפילת שמונה עשרה)",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5672-03-s04-05"
+      }
+    }
+  ],
   "parallels": [
     {
       "parallel_id": "par-chanukah-5672-03-01",

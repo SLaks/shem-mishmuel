@@ -126,10 +126,251 @@
         }
       ],
       "biur_he": "בטעם המנהג לקרוא את היום השמיני של חנוכה בשם 'זאת חנוכה', נראה תחילה לפי הפירוש הפשוט על פי סדר פרשת הנשיאים: לאחר שפירטה התורה את קרבנו של כל נשיא ונשיא בפני עצמו בשנים עשר הימים, חזרה וכללה את כולם יחד בכתוב 'זאת חנוכת המזבח'; וידוע בחכמת האמת שמידת 'זאת' עניינה 'כנישו דכל נהורין' – איסוף וכינוס כל האורות יחדיו (ומטעם זה נדפס בסידורים לקרוא בשנים עשר הימים הראשונים של חודש ניסן נשיא ליום וביום שלושה עשר את פרשת 'זאת חנוכת המזבח'). בדומה לכך בחנוכה, היום השמיני אוסף וכולל את הארות כל הימים שלפניו; ובפרט על פי המובא בסידור האריז\"ל, שבשבעת הימים הראשונים מאירה בכל יום מידה אחת משלוש עשרה מידות הרחמים, ואילו ביום השמיני כלולות יחד שש המידות האחרונות – מן המידה השמינית ('נוצר חסד') ועד המידה השלוש עשרה ('ונקה'), ואפשר שעצם התקבצות שש מידות הרחמים הללו בו מצדיקה את הכינוי הכולל 'זאת'. ועוד יש להוסיף בעומק הדבר: מספר שבעה מתייחס להנהגת הטבע (כשבעת ימי הבריאה), ואילו כל מקום שבו מופיע מספר שמונה עניינו הארה שלמעלה מן הטבע. אף בשמונת ימי חנוכה מאירה הארה עליונה ממקום נשגב מאוד שמעל הטבע, אלא שסגולתו המיוחדת של היום השמיני היא שבו מאיר מה שלמעלה מן השבעה אל תוך השבעה – להמשיך ולהחדיר את הארת הנס אל תוך הנהגת הטבע עצמה! ולפי זה מובן היטב מדוע דווקא ביום השמיני כלולות שש מידות הרחמים האחרונות – כנגד ששת ימי המעשה, להמשיך את האור העליון לתוך מערכת הטבע, והבן הדברים.",
-      "kinyan_prompt_he": "מדוע נתקבע בפי ישראל השם 'זאת חנוכה' ליום השמיני דווקא, וכיצד מתקשר מספר שמונה (שלמעלה מן הטבע) להמשכת האור אל תוך חיי הטבע וששת ימי המעשה?"
+      "kinyan_prompt_he": "מדוע נתקבע בפי ישראל השם 'זאת חנוכה' ליום השמיני דווקא, וכיצד מתקשר מספר שמונה (שלמעלה מן הטבע) להמשכת האור אל תוך חיי הטבע וששת ימי המעשה?",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 39,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 48,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 138,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 242,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 257,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 279,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 441,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 502,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 505,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 510,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 590,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 731,
+            "replace_len": 1,
+            "text": "."
+          }
+        ],
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 280,
+            "biur_he": "בטעם המנהג לקרוא את היום השמיני של חנוכה בשם 'זאת חנוכה', נראה תחילה לפי הפירוש הפשוט על פי סדר פרשת הנשיאים: לאחר שפירטה התורה את קרבנו של כל נשיא ונשיא בפני עצמו בשנים עשר הימים, חזרה וכללה את כולם יחד בכתוב 'זאת חנוכת המזבח'; וידוע בחכמת האמת שמידת 'זאת' עניינה 'כנישו דכל נהורין' – איסוף וכינוס כל האורות יחדיו (ומטעם זה נדפס בסידורים לקרוא בשנים עשר הימים הראשונים של חודש ניסן נשיא ליום וביום שלושה עשר את פרשת 'זאת חנוכת המזבח')."
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 281,
+            "raw_end": 511,
+            "biur_he": "בדומה לכך בחנוכה, היום השמיני אוסף וכולל את הארות כל הימים שלפניו; ובפרט על פי המובא בסידור האריז\"ל, שבשבעת הימים הראשונים מאירה בכל יום מידה אחת משלוש עשרה מידות הרחמים, ואילו ביום השמיני כלולות יחד שש המידות האחרונות – מן המידה השמינית ('נוצר חסד') ועד המידה השלוש עשרה ('ונקה'), ואפשר שעצם התקבצות שש מידות הרחמים הללו בו מצדיקה את הכינוי הכולל 'זאת'."
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 512,
+            "raw_end": 807,
+            "biur_he": "ועוד יש להוסיף בעומק הדבר: מספר שבעה מתייחס להנהגת הטבע (כשבעת ימי הבריאה), ואילו כל מקום שבו מופיע מספר שמונה עניינו הארה שלמעלה מן הטבע. אף בשמונת ימי חנוכה מאירה הארה עליונה ממקום נשגב מאוד שמעל הטבע, אלא שסגולתו המיוחדת של היום השמיני היא שבו מאיר מה שלמעלה מן השבעה אל תוך השבעה – להמשיך ולהחדיר את הארת הנס אל תוך הנהגת הטבע עצמה! ולפי זה מובן היטב מדוע דווקא ביום השמיני כלולות שש מידות הרחמים האחרונות – כנגד ששת ימי המעשה, להמשיך את האור העליון לתוך מערכת הטבע, והבן הדברים."
+          }
+        ]
+      }
     }
   ],
-  "citations": [],
+  "citations": [
+    {
+      "citation_id": "cit-chanukah-5673-09-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 140,
+        "char_end": 177,
+        "exact_text": "וידוע מדת זאת כי הוא כנישו דכל נהורין"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "ספרי קבלה",
+      "sefaria_ref": "External:ספרי קבלה",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5673-09-s02-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5673-09-s02-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 178,
+        "char_end": 257,
+        "exact_text": "ואיתא בסידורין לאמור בכל יום מימי ניסן נשיא ליום וביום י\"ג פרשת זאת חנוכת המזבח"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "סידורים",
+      "sefaria_ref": "External:סידורים",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5673-09-s02-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5673-09-s02-03",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 242,
+        "char_end": 257,
+        "exact_text": "זאת חנוכת המזבח"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "במדבר ז׳:פ״ד",
+      "sefaria_ref": "Numbers 7:84",
+      "sefaria_url": "https://www.sefaria.org/Numbers_7.84",
+      "canonical_excerpt_he": "זֹ֣את ׀ חֲנֻכַּ֣ת הַמִּזְבֵּ֗חַ בְּיוֹם֙ הִמָּשַׁ֣ח אֹת֔וֹ מֵאֵ֖ת נְשִׂיאֵ֣י יִשְׂרָאֵ֑ל קַעֲרֹ֨ת כֶּ֜סֶף שְׁתֵּ֣ים עֶשְׂרֵ֗ה מִֽזְרְקֵי־כֶ֙סֶף֙ שְׁנֵ֣ים עָשָׂ֔ר כַּפּ֥וֹת זָהָ֖ב שְׁתֵּ֥ים עֶשְׂרֵֽה׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5673-09-s02-03"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5673-09-s02-05",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 412,
+        "char_end": 420,
+        "exact_text": "נוצר חסד"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שמות ל״ד:ז׳",
+      "sefaria_ref": "Exodus 34:7",
+      "sefaria_url": "https://www.sefaria.org/Exodus_34.7",
+      "canonical_excerpt_he": "נֹצֵ֥ר*(בספרי תימן נֹצֵ֥ר בנו״ן רגילה) חֶ֙סֶד֙ לָאֲלָפִ֔ים נֹשֵׂ֥א עָוֺ֛ן וָפֶ֖שַׁע וְחַטָּאָ֑ה וְנַקֵּה֙ לֹ֣א יְנַקֶּ֔ה פֹּקֵ֣ד ׀ עֲוֺ֣ן אָב֗וֹת עַל־בָּנִים֙ וְעַל־בְּנֵ֣י בָנִ֔ים עַל־שִׁלֵּשִׁ֖ים וְעַל־רִבֵּעִֽים׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5673-09-s02-05"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5673-09-s02-04",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 320,
+        "char_end": 441,
+        "exact_text": "ובסידור האר\"י שחושב והולך הי\"ג מדות של רחמים מדה ליום עד יום השמיני שבו כלול מן מדה השמינית נוצר חסד עד מדה י\"ג שהוא ונקה"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "סידור האר\"י",
+      "sefaria_ref": "External:סידור האר\"י",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5673-09-s02-04"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5673-09-s02-06",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 437,
+        "char_end": 441,
+        "exact_text": "ונקה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שמות ל״ד:ז׳",
+      "sefaria_ref": "Exodus 34:7",
+      "sefaria_url": "https://www.sefaria.org/Exodus_34.7",
+      "canonical_excerpt_he": "נֹצֵ֥ר*(בספרי תימן נֹצֵ֥ר בנו״ן רגילה) חֶ֙סֶד֙ לָאֲלָפִ֔ים נֹשֵׂ֥א עָוֺ֛ן וָפֶ֖שַׁע וְחַטָּאָ֑ה וְנַקֵּה֙ לֹ֣א יְנַקֶּ֔ה פֹּקֵ֣ד ׀ עֲוֺ֣ן אָב֗וֹת עַל־בָּנִים֙ וְעַל־בְּנֵ֣י בָנִ֔ים עַל־שִׁלֵּשִׁ֖ים וְעַל־רִבֵּעִֽים׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5673-09-s02-06"
+      }
+    }
+  ],
   "parallels": [
     {
       "parallel_id": "par-chanukah-5673-09-01",

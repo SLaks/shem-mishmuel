@@ -139,7 +139,26 @@
         }
       ],
       "biur_he": "בזוהר הקדוש (ובתיקוני זוהר תיקון י\"ג) מבואר שחנוכה מיוסד בספירת ה'הוד' מלשון הודאה, ומשום כך תיקנו בו 'להודות ולהלל'. ויש להתבונן בדבר: הלא ישראל מלומדים בנסים תדיר – עשרה נסים נעשו לאבותינו במקדש בכל יום, ואפילו בגבולין ההולך למדוד את גורנו ונתברכה תבואתו מברך בשם ומלכות 'ברוך שעשה לי נס בכרי הזה' (כמבואר בריטב\"א) – ומה החידוש העצום כל כך בכך שמפך שמן אחד הדליקו שמונה ימים? ועוד, הלא כל הימים הטובים נתקנו על הנסים שנעשו לישראל, ומדוע אינם מתייחסים לספירת ה'הוד' אלא חנוכה בלבד?",
-      "kinyan_prompt_he": "כל מועדי ישראל נתקנו לזכר נסים גדולים כיציאת מצרים וקריעת ים סוף – מה ייחודו של נס חנוכה שבגללו דווקא הוא מוגדר בקבלה כחג ה'הוד' וההודאה?"
+      "kinyan_prompt_he": "כל מועדי ישראל נתקנו לזכר נסים גדולים כיציאת מצרים וקריעת ים סוף – מה ייחודו של נס חנוכה שבגללו דווקא הוא מוגדר בקבלה כחג ה'הוד' וההודאה?",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 58,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 241,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 374,
+            "replace_len": 1,
+            "text": "?"
+          }
+        ]
+      }
     },
     {
       "seg_index": 3,
@@ -176,7 +195,51 @@
           "expanded_he": "זכרונם לברכה"
         }
       ],
-      "biur_he": "ונראה לבאר תחילה: בתקופת התגברות היוונים עמדו ישראל במעלה עליונה, תיכף אחר דורו של שמעון הצדיק – וכיצד הרהיבו היוונים עוז בנפשם לדרוש לבטל את מעלת ישראל שבנו האבות הקדושים, משה רבינו וכל קדושי הדורות, ולגזור עליהם לכתוב על קרן השור שאין להם חלק באלוקי ישראל מבלי ללמוד מוסר ממפלת בלק, בלעם והמן? אלא שכל זאת נבע ממידתם המיוחדת – מידת העזות והחוצפה! כדוגמת הכלבים העזים ('כלבין דחציפין'), שאף שהכלב הוא החלש שבחיות, עזותו וחוצפתו משיאות אותו לנבוח על העובר לפניו אף שהוא גיבור ממנו ובידו להכותו במקל חובלים. ובאמת מידת החוצפה היא רעה מאוד ויוצאת מגדר האנושיות – שהאדם נברא בעל שכל ודעת לשקול מחשבות, ואילו החצוף פורץ למעלה מכל חשבון, וכמאמר חז\"ל (סנהדרין ק\"ה ע\"א) 'חוצפא מלכותא בלא תגא'."
+      "biur_he": "ונראה לבאר תחילה: בתקופת התגברות היוונים עמדו ישראל במעלה עליונה, תיכף אחר דורו של שמעון הצדיק – וכיצד הרהיבו היוונים עוז בנפשם לדרוש לבטל את מעלת ישראל שבנו האבות הקדושים, משה רבינו וכל קדושי הדורות, ולגזור עליהם לכתוב על קרן השור שאין להם חלק באלוקי ישראל מבלי ללמוד מוסר ממפלת בלק, בלעם והמן? אלא שכל זאת נבע ממידתם המיוחדת – מידת העזות והחוצפה! כדוגמת הכלבים העזים ('כלבין דחציפין'), שאף שהכלב הוא החלש שבחיות, עזותו וחוצפתו משיאות אותו לנבוח על העובר לפניו אף שהוא גיבור ממנו ובידו להכותו במקל חובלים. ובאמת מידת החוצפה היא רעה מאוד ויוצאת מגדר האנושיות – שהאדם נברא בעל שכל ודעת לשקול מחשבות, ואילו החצוף פורץ למעלה מכל חשבון, וכמאמר חז\"ל (סנהדרין ק\"ה ע\"א) 'חוצפא מלכותא בלא תגא'.",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 74,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 207,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 249,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 311,
+            "replace_len": 1,
+            "text": "?"
+          },
+          {
+            "raw_pos": 510,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 623,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 653,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 653,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      }
     },
     {
       "seg_index": 4,
@@ -250,7 +313,108 @@
           "expanded_he": "בחוץ לארץ"
         }
       ],
-      "biur_he": "אולם כלל גדול בבריאה שאין שום מידה רעה בעולם שהיא רעה עד הקצה מבלי שיוכל להסתעף ממנה צד טובה, בסוד הכתוב (איוב י\"ד, ד') 'מי יתן טהור מטמא'. וכך גם ממידת העזות של היוונים נסתעפה טובה גדולה לישראל: שהרי יש לתמוה כיצד העזו מתי מעט כחשמונאי ובניו לקרוא מלחמה בחרב שלופה מול מחנות היוונים שמנו אלפי אלפים גיבורי חיל מזוינים ומלומדי מלחמה?! אלא מאחר ששליטת היוונים השליטה אז באוויר העולם מידת עזות וחוצפה הפורצת כל גבול ('ירהבו הנער בזקן והנקלה בנכבד') עד שחלשים מעזים פנים נגד גיבורים ככלבים החצופים, לקחו החשמונאים את המידה הזו עצמה שרחפה בעולם והכניסוה אל הקדושה – לקרוא מלחמת מצווה של חלשים נגד גיבורים ומעטים נגד רבים! נמצא שמאותה מכה עצמה של קליפת העזות צמחה הישועה לישראל, ככתוב (ירמיהו ל', י\"ז) 'וממכותיך ארפאך', ועל ידי ששימשה מידת העזות את הקדושה היא נכבשה ונתווספה על גבול הקדושה! משום כך שונה נס ניצחון היוונים מכל שאר הנסים שנעשו לישראל מאז ומעולם: כל הנסים היו בתוך גבול הקדושה בלבד, ואילו נס חנוכה היה התפשטות הקדושה לתוך גבול החיצונים עצמם – ולכן תיקנו להדליק נר חנוכה בפתח מבחוץ ברשות הרבים (ונוהג אף בחוץ לארץ ובגלות), להורות שאף החושך שבגבול החיצונים נהפך לאור."
+      "biur_he": "אולם כלל גדול בבריאה שאין שום מידה רעה בעולם שהיא רעה עד הקצה מבלי שיוכל להסתעף ממנה צד טובה, בסוד הכתוב (איוב י\"ד, ד') 'מי יתן טהור מטמא'. וכך גם ממידת העזות של היוונים נסתעפה טובה גדולה לישראל: שהרי יש לתמוה כיצד העזו מתי מעט כחשמונאי ובניו לקרוא מלחמה בחרב שלופה מול מחנות היוונים שמנו אלפי אלפים גיבורי חיל מזוינים ומלומדי מלחמה?! אלא מאחר ששליטת היוונים השליטה אז באוויר העולם מידת עזות וחוצפה הפורצת כל גבול ('ירהבו הנער בזקן והנקלה בנכבד') עד שחלשים מעזים פנים נגד גיבורים ככלבים החצופים, לקחו החשמונאים את המידה הזו עצמה שרחפה בעולם והכניסוה אל הקדושה – לקרוא מלחמת מצווה של חלשים נגד גיבורים ומעטים נגד רבים! נמצא שמאותה מכה עצמה של קליפת העזות צמחה הישועה לישראל, ככתוב (ירמיהו ל', י\"ז) 'וממכותיך ארפאך', ועל ידי ששימשה מידת העזות את הקדושה היא נכבשה ונתווספה על גבול הקדושה! משום כך שונה נס ניצחון היוונים מכל שאר הנסים שנעשו לישראל מאז ומעולם: כל הנסים היו בתוך גבול הקדושה בלבד, ואילו נס חנוכה היה התפשטות הקדושה לתוך גבול החיצונים עצמם – ולכן תיקנו להדליק נר חנוכה בפתח מבחוץ ברשות הרבים (ונוהג אף בחוץ לארץ ובגלות), להורות שאף החושך שבגבול החיצונים נהפך לאור.",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 112,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 135,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 135,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 188,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 412,
+            "replace_len": 1,
+            "text": "?"
+          },
+          {
+            "raw_pos": 551,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 751,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 835,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 849,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 878,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 953,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1087,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1280,
+            "replace_len": 1,
+            "text": "."
+          }
+        ],
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 136,
+            "biur_he": "אולם כלל גדול בבריאה שאין שום מידה רעה בעולם שהיא רעה עד הקצה מבלי שיוכל להסתעף ממנה צד טובה, בסוד הכתוב (איוב י\"ד, ד') 'מי יתן טהור מטמא'."
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 137,
+            "raw_end": 413,
+            "biur_he": "וכך גם ממידת העזות של היוונים נסתעפה טובה גדולה לישראל: שהרי יש לתמוה כיצד העזו מתי מעט כחשמונאי ובניו לקרוא מלחמה בחרב שלופה מול מחנות היוונים שמנו אלפי אלפים גיבורי חיל מזוינים ומלומדי מלחמה?!"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 414,
+            "raw_end": 752,
+            "biur_he": "אלא מאחר ששליטת היוונים השליטה אז באוויר העולם מידת עזות וחוצפה הפורצת כל גבול ('ירהבו הנער בזקן והנקלה בנכבד') עד שחלשים מעזים פנים נגד גיבורים ככלבים החצופים, לקחו החשמונאים את המידה הזו עצמה שרחפה בעולם והכניסוה אל הקדושה – לקרוא מלחמת מצווה של חלשים נגד גיבורים ומעטים נגד רבים!"
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 753,
+            "raw_end": 954,
+            "biur_he": "נמצא שמאותה מכה עצמה של קליפת העזות צמחה הישועה לישראל, ככתוב (ירמיהו ל', י\"ז) 'וממכותיך ארפאך', ועל ידי ששימשה מידת העזות את הקדושה היא נכבשה ונתווספה על גבול הקדושה!"
+          },
+          {
+            "sub_index": 5,
+            "raw_start": 955,
+            "raw_end": 1281,
+            "biur_he": "משום כך שונה נס ניצחון היוונים מכל שאר הנסים שנעשו לישראל מאז ומעולם: כל הנסים היו בתוך גבול הקדושה בלבד, ואילו נס חנוכה היה התפשטות הקדושה לתוך גבול החיצונים עצמם – ולכן תיקנו להדליק נר חנוכה בפתח מבחוץ ברשות הרבים (ונוהג אף בחוץ לארץ ובגלות), להורות שאף החושך שבגבול החיצונים נהפך לאור."
+          }
+        ]
+      }
     },
     {
       "seg_index": 5,
@@ -305,7 +469,101 @@
           "expanded_he": "מכל שכן"
         }
       ],
-      "biur_he": "ובזה מתבארים שני דקדוקים בנוסח 'על הנסים': ראשית, איך אנו אומרים 'והדליקו נרות בחצרות קדשך', והלא הדלקת המנורה הייתה בפנים בהיכל ולא בחצר (וכידוע בזוהר ששלוש מדרגות נבדלות הן: חצר, בית, היכל)? ושנית, מדוע לא נזכר כלל בנוסח 'על הנסים' נס פך השמן? ולפי דרכנו הדבר מאיר: מה שאמרו בגמרא 'קבעום ועשאום ימים טובים בהלל ובהודאה' מתחלק לשניים – 'קבעום' היינו תקנת הדלקת הנרות זכר לנס השמן, ואילו 'בהלל ובהודאה' היינו השבח שנתקן על ניצחון המלחמה ביוונים (וממילא בנוסח ההודאה שעל המלחמה אין מקום להזכיר את נס השמן, שעליו נתקן זכר מיוחד בנרות). ופירוש 'והדליקו נרות בחצרות קדשך' אינו מוסב על פך השמן, אלא על התפשטות הקדושה מעבר לגבולה: כשם שנפרץ הגבול ויצא האור אף לרשות הרבים בחוץ, קל וחומר שנסתלק הגבול החוצץ בין ההיכל לחצר עד שהנרות שהודלקו בהיכל האירו בחוזקה גם אל החצרות שבחוץ (ככתוב 'והחצר מלאה את נוגה כבוד ה'')."
+      "biur_he": "ובזה מתבארים שני דקדוקים בנוסח 'על הנסים': ראשית, איך אנו אומרים 'והדליקו נרות בחצרות קדשך', והלא הדלקת המנורה הייתה בפנים בהיכל ולא בחצר (וכידוע בזוהר ששלוש מדרגות נבדלות הן: חצר, בית, היכל)? ושנית, מדוע לא נזכר כלל בנוסח 'על הנסים' נס פך השמן? ולפי דרכנו הדבר מאיר: מה שאמרו בגמרא 'קבעום ועשאום ימים טובים בהלל ובהודאה' מתחלק לשניים – 'קבעום' היינו תקנת הדלקת הנרות זכר לנס השמן, ואילו 'בהלל ובהודאה' היינו השבח שנתקן על ניצחון המלחמה ביוונים (וממילא בנוסח ההודאה שעל המלחמה אין מקום להזכיר את נס השמן, שעליו נתקן זכר מיוחד בנרות). ופירוש 'והדליקו נרות בחצרות קדשך' אינו מוסב על פך השמן, אלא על התפשטות הקדושה מעבר לגבולה: כשם שנפרץ הגבול ויצא האור אף לרשות הרבים בחוץ, קל וחומר שנסתלק הגבול החוצץ בין ההיכל לחצר עד שהנרות שהודלקו בהיכל האירו בחוזקה גם אל החצרות שבחוץ (ככתוב 'והחצר מלאה את נוגה כבוד ה'').",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 28,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 52,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 134,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 200,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 218,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 257,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 265,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 270,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 302,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 313,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 334,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 444,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 454,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 478,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 568,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 594,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 640,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 741,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      }
     },
     {
       "seg_index": 6,
@@ -336,7 +594,21 @@
           "expanded_he": "על זה"
         }
       ],
-      "biur_he": "ומכאן מתיישבת בשלימות הקושיא הפותחת מדוע מיוחד חנוכה בספירת ה'הוד' ובהודאה יותר מכל המועדים: על פי פירוש רש\"י בדברי לאה בלידת יהודה – '\"הפעם אודה את ה'\" – לפי שנטלתי יותר מחלקי, מעתה יש לי להודות'! אף בנס חנוכה נטלו ישראל יותר מחלקם: לא את חלק הקדושה בלבד, אלא כבשו ונטלו גם מגבול החיצונים וממידתם שהתהפכה לקדושה – ועל נטילה יתרה זו בא הלשון המיוחד של 'הודאה'."
+      "biur_he": "ומכאן מתיישבת בשלימות הקושיא הפותחת מדוע מיוחד חנוכה בספירת ה'הוד' ובהודאה יותר מכל המועדים: על פי פירוש רש\"י בדברי לאה בלידת יהודה – '\"הפעם אודה את ה'\" – לפי שנטלתי יותר מחלקי, מעתה יש לי להודות'! אף בנס חנוכה נטלו ישראל יותר מחלקם: לא את חלק הקדושה בלבד, אלא כבשו ונטלו גם מגבול החיצונים וממידתם שהתהפכה לקדושה – ועל נטילה יתרה זו בא הלשון המיוחד של 'הודאה'.",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 145,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 262,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      }
     },
     {
       "seg_index": 7,
@@ -353,10 +625,452 @@
           "expanded_he": "השם יתברך"
         }
       ],
-      "biur_he": "וממוצא הדברים עולה הוראה נשגבה לעבודת ה': בימי חנוכה ניתן הכוח לכל אדם מישראל להרהיב עוז דקדושה בנפשו לגשת אל הקודש, ולקבל על עצמו מכאן ולהבא סדרי קדושה והבדלה למעלה מכפי מצבו הרגיל ויותר מן הראוי לו, ונפשו תדרוך עוז ברגש קודש כאחד מבני עלייה; והשם יתברך ייטע בלבנו אהבת תורה ויראת שמים, אמן."
+      "biur_he": "וממוצא הדברים עולה הוראה נשגבה לעבודת ה': בימי חנוכה ניתן הכוח לכל אדם מישראל להרהיב עוז דקדושה בנפשו לגשת אל הקודש, ולקבל על עצמו מכאן ולהבא סדרי קדושה והבדלה למעלה מכפי מצבו הרגיל ויותר מן הראוי לו, ונפשו תדרוך עוז ברגש קודש כאחד מבני עלייה; והשם יתברך ייטע בלבנו אהבת תורה ויראת שמים, אמן.",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 137,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 223,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      }
     }
   ],
-  "citations": [],
+  "citations": [
+    {
+      "citation_id": "cit-chanukah-5679-04-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 34,
+        "exact_text": "בזוה\"ק דחנוכה הוא בהוד מלשון הודאה"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "תיקוני זוהר נ״ז:ב׳",
+      "sefaria_ref": "Tikkunei Zohar 57:2",
+      "sefaria_url": "https://www.sefaria.org/Tikkunei_Zohar_57.2",
+      "canonical_excerpt_he": "ואיהו הוד תמניא יומי דחנוכה לארבעה ועשרין יומין דאינון בשכמל\"ו.",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": false,
+        "diyuk_phrase_he": "לשון הודאה",
+        "girsa_variant_note_he": "בתיקוני זוהר מפורש שחנוכה הוא 'הוד', אך הפירוש 'מלשון הודאה' אינו כתוב בקטע זה"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5679-04-s02-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-04-s02-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 96,
+        "char_end": 125,
+        "exact_text": "ועשרה נסים נעשו בכל יום במקדש"
+      },
+      "category": "mishnah_tosefta",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "פרקי אבות ה׳:ה׳",
+      "sefaria_ref": "Pirkei Avot 5:5",
+      "sefaria_url": "https://www.sefaria.org/Pirkei_Avot_5.5",
+      "canonical_excerpt_he": "עֲשָׂרָה נִסִּים נַעֲשׂוּ לַאֲבוֹתֵינוּ בְּבֵית הַמִּקְדָּשׁ. לֹא הִפִּילָה אִשָּׁה מֵרֵיחַ בְּשַׂר הַקֹּדֶשׁ, וְלֹא הִסְרִיחַ בְּשַׂר הַקֹּדֶשׁ מֵעוֹלָם, וְלֹא נִרְאָה זְבוּב בְּבֵית הַמִּטְבָּחַיִם, וְלֹא אֵרַע קֶרִי לְכֹהֵן גָּדוֹל בְּיוֹם הַכִּפּוּרִים, וְלֹא כִבּוּ גְשָׁמִים אֵשׁ שֶׁל עֲצֵי הַמַּעֲרָכָה, וְלֹא נָצְחָה הָרוּחַ אֶת עַמּוּד הֶעָשָׁן, וְלֹא נִמְצָא פְסוּל בָּעֹמֶר וּבִשְׁתֵּי הַלֶּחֶם וּבְלֶחֶם הַפָּנִים, עוֹמְדִים צְפוּפִים וּמִשְׁתַּחֲוִים רְוָחִים, וְלֹא הִזִּיק נָחָשׁ וְעַקְרָב בִּירוּשָׁלַיִם מֵעוֹלָם, וְלֹא אָמַר אָדָם לַחֲבֵרוֹ...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "במשנה הנוסח 'עשרה נסים נעשו לאבותינו בבית המקדש' ולא 'בכל יום'"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5679-04-s02-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-04-s02-04",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 229,
+        "char_end": 241,
+        "exact_text": "כמ\"ש הריטב\"א"
+      },
+      "category": "rishonim",
+      "citation_mode": "explicit_locus",
+      "usage_role": "kushya_target",
+      "display_ref_he": "ריטב\"א על שבת כ״א ע״ב",
+      "sefaria_ref": "External:ריטב\"א על שבת כ״א ע״ב",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5679-04-s02-04"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-04-s03-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 207,
+        "char_end": 249,
+        "exact_text": "לכתוב על קרן השור שאין להם חלק באלקי ישראל"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה ב׳:ד׳",
+      "sefaria_ref": "Bereshit Rabbah 2:4",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
+      "canonical_excerpt_he": "...הָמָן. וְחשֶׁךְ, זֶה גָּלוּת יָוָן, שֶׁהֶחֱשִׁיכָה עֵינֵיהֶם שֶׁל יִשְׂרָאֵל בִּגְזֵרוֹתֵיהֶן, שֶׁהָיְתָה אוֹמֶרֶת לָהֶם, כִּתְבוּ עַל קֶרֶן הַשּׁוֹר שֶׁאֵין לָכֶם חֵלֶק בֵּאלֹהֵי יִשְׂרָאֵל. עַל פְּנֵי תְהוֹם, זֶה גָּלוּת מַמְלֶכֶת הָרְשָׁעָה, שֶׁאֵין לָהֶם חֵקֶר כְּמוֹ הַתְּהוֹם, מַה הַתְּהוֹם הַזֶּה אֵין לוֹ חֵקֶר, אַף הָרְשָׁעִים כֵּן. וְרוּחַ אֱלֹהִים מְרַחֶפֶת, זֶה רוּחוֹ שֶׁל מֶלֶךְ הַמָּשִׁיחַ, הֵיאַךְ מָה דְאַתְּ אָמַר (ישעיה יא, ב): וְנָחָה עָלָיו רוּחַ ה', בְּאֵיזוֹ זְכוּת מְמַשְׁמֶשֶׁת וּבָאָה, הַמְרַחֶפֶת עַל פְּנֵי הַמָּיִם, בִּזְכוּת...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "במדרש: \"כתבו... שאין לכם חלק\" (וכאן: \"לכתוב... שאין להם חלק\")"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5679-04-s03-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-04-s03-02",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 623,
+        "char_end": 653,
+        "exact_text": "ואמרו ז\"ל חוצפא מלכותא בלי תגא"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "סנהדרין ק״ה ע״א",
+      "sefaria_ref": "Sanhedrin 105a 15",
+      "sefaria_url": "https://www.sefaria.org/Sanhedrin_105a_15",
+      "canonical_excerpt_he": "אָמַר רַב נַחְמָן: חוּצְפָּא אֲפִילּוּ כְּלַפֵּי שְׁמַיָּא מַהֲנֵי. מֵעִיקָּרָא כְּתִיב: ״לֹא תֵלֵךְ עִמָּהֶם״, וּלְבַסּוֹף כְּתִיב: ״קוּם לֵךְ אִתָּם״. אָמַר רַב שֵׁשֶׁת: חוּצְפָּא מַלְכוּתָא בְּלָא תָּאגָא הִיא, דִּכְתִיב: ״וְאָנֹכִי הַיּוֹם רַךְ וּמָשׁוּחַ מֶלֶךְ וְהָאֲנָשִׁים הָאֵלֶּה בְּנֵי צְרוּיָה קָשִׁים מִמֶּנִּי וְגוֹ׳״.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בגמרא (סנהדרין ק\"ה ע\"א): \"בלא תגא\" (וכאן: \"בלי תגא\")"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5679-04-s03-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-04-s04-01",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 112,
+        "char_end": 135,
+        "exact_text": "מי יתן טהור מטמא לא אחד"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "איוב י״ד:ד׳",
+      "sefaria_ref": "Job 14:4",
+      "sefaria_url": "https://www.sefaria.org/Job_14.4",
+      "canonical_excerpt_he": "מִֽי־יִתֵּ֣ן טָ֭הוֹר מִטָּמֵ֗א לֹ֣א אֶחָֽד׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5679-04-s04-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-04-s04-02",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 531,
+        "char_end": 551,
+        "exact_text": "נער בזקן, נקלה בנכבד"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "ישעיהו ג׳:ה׳",
+      "sefaria_ref": "Isaiah 3:5",
+      "sefaria_url": "https://www.sefaria.org/Isaiah_3.5",
+      "canonical_excerpt_he": "וְנִגַּ֣שׂ הָעָ֔ם אִ֥ישׁ בְּאִ֖ישׁ וְאִ֣ישׁ בְּרֵעֵ֑הוּ יִרְהֲב֗וּ הַנַּ֙עַר֙ בַּזָּקֵ֔ן וְהַנִּקְלֶ֖ה בַּנִּכְבָּֽד׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בפסוק (ישעיהו ג':ה'): \"הנער בזקן והנקלה בנכבד\" (וכאן ללא ה\"א הידיעה)"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5679-04-s04-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-04-s04-03",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 718,
+        "char_end": 751,
+        "exact_text": "חלשים נגד גבורים מעטים נגד מרובים"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "סידור אשכנז ז׳",
+      "sefaria_ref": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving 7",
+      "sefaria_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Weekday,_Shacharit,_Amidah,_Thanksgiving_7",
+      "canonical_excerpt_he": "...אֶת־רִיבָם דַּֽנְתָּ אֶת־דִּינָם נָקַֽמְתָּ אֶת־נִקְמָתָם מָסַֽרְתָּ גִבּוֹרִים בְּיַד חַלָּשִׁים וְרַבִּים בְּיַד מְעַטִּים וּטְמֵאִים בְּיַד טְהוֹרִים וּרְשָׁעִים בְּיַד צַדִּיקִים וְזֵדִים בְּיַד עוֹסְ֒קֵי תוֹרָתֶֽךָ וּלְךָ עָשִֽׂיתָ שֵׁם גָּדוֹל וְקָדוֹשׁ בְּעוֹלָמֶֽךָ וּלְעַמְּ֒ךָ יִשְׂרָאֵל עָשִֽׂיתָ תְּשׁוּעָה גְדוֹלָה וּפֻרְקָן כְּהַיּוֹם הַזֶּה וְאַחַר־כֵּן בָּֽאוּ בָנֶֽיךָ לִדְבִיר בֵּיתֶֽךָ וּפִנּוּ אֶת־הֵיכָלֶֽךָ וְטִהֲרוּ אֶת־מִקְדָּשֶֽׁךָ וְהִדְלִֽיקוּ נֵרוֹת בְּחַצְרוֹת קָדְשֶֽׁךָ וְקָבְ֒עוּ שְׁמוֹנַת יְמֵי חֲנֻכָּה אֵֽלּוּ לְהוֹדוֹת...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-04-s04-03"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-04-s04-04",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 835,
+        "char_end": 849,
+        "exact_text": "וממכותיך ארפאך"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ירמיהו ל׳:י״ז",
+      "sefaria_ref": "Jeremiah 30:17",
+      "sefaria_url": "https://www.sefaria.org/Jeremiah_30.17",
+      "canonical_excerpt_he": "כִּי֩ אַעֲלֶ֨ה אֲרֻכָ֥ה לָ֛ךְ וּמִמַּכּוֹתַ֥יִךְ אֶרְפָּאֵ֖ךְ נְאֻם־יְהֹוָ֑ה כִּ֤י נִדָּחָה֙ קָ֣רְאוּ לָ֔ךְ צִיּ֣וֹן הִ֔יא דֹּרֵ֖שׁ אֵ֥ין לָֽהּ׃ {ס}",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "בפסוק (ירמיהו ל':י\"ז): \"וּמִמַּכּוֹתַיִךְ אֶרְפָּאֵךְ\""
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5679-04-s04-04"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-04-s04-05",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 1108,
+        "char_end": 1129,
+        "exact_text": "נ\"ח על פתח ביתו מבחוץ"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת כ״א ע״ב",
+      "sefaria_ref": "Shabbat 21b:8",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.8",
+      "canonical_excerpt_he": "תָּנוּ רַבָּנַן: נֵר חֲנוּכָּה מִצְוָה לְהַנִּיחָהּ עַל פֶּתַח בֵּיתוֹ מִבַּחוּץ. אִם הָיָה דָּר בַּעֲלִיָּיה — מַנִּיחָהּ בַּחַלּוֹן הַסְּמוּכָה לִרְשׁוּת הָרַבִּים. וּבִשְׁעַת הַסַּכָּנָה — מַנִּיחָהּ עַל שֻׁלְחָנוֹ וְדַיּוֹ.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-04-s04-05"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-04-s05-01",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 28,
+        "char_end": 52,
+        "exact_text": "והדליקו נרות בחצרות קדשך"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "סידור אשכנז ז׳",
+      "sefaria_ref": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving 7",
+      "sefaria_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Weekday,_Shacharit,_Amidah,_Thanksgiving_7",
+      "canonical_excerpt_he": "...אֶת־דִּינָם נָקַֽמְתָּ אֶת־נִקְמָתָם מָסַֽרְתָּ גִבּוֹרִים בְּיַד חַלָּשִׁים וְרַבִּים בְּיַד מְעַטִּים וּטְמֵאִים בְּיַד טְהוֹרִים וּרְשָׁעִים בְּיַד צַדִּיקִים וְזֵדִים בְּיַד עוֹסְ֒קֵי תוֹרָתֶֽךָ וּלְךָ עָשִֽׂיתָ שֵׁם גָּדוֹל וְקָדוֹשׁ בְּעוֹלָמֶֽךָ וּלְעַמְּ֒ךָ יִשְׂרָאֵל עָשִֽׂיתָ תְּשׁוּעָה גְדוֹלָה וּפֻרְקָן כְּהַיּוֹם הַזֶּה וְאַחַר־כֵּן בָּֽאוּ בָנֶֽיךָ לִדְבִיר בֵּיתֶֽךָ וּפִנּוּ אֶת־הֵיכָלֶֽךָ וְטִהֲרוּ אֶת־מִקְדָּשֶֽׁךָ וְהִדְלִֽיקוּ נֵרוֹת בְּחַצְרוֹת קָדְשֶֽׁךָ וְקָבְ֒עוּ שְׁמוֹנַת יְמֵי חֲנֻכָּה אֵֽלּוּ לְהוֹדוֹת וּלְהַלֵּל לְשִׁמְךָ...",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "בחצרות קדשך"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-04-s05-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-04-s05-02",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 94,
+        "char_end": 134,
+        "exact_text": "וידוע בזוה\"ק שג' דרגין הם חצר, בית, היכל"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש, לך לך ל״ה:ל״ח",
+      "sefaria_ref": "Zohar, Lech Lecha 35:38",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Lech_Lecha_35.38",
+      "canonical_excerpt_he": "פָּתַח חַד וְאָמַר (תהילים ס״ה:ה׳) אַשְׁרֵי תִּבְחַר וּתְקָרֵב יִשְׁכֹּן חֲצֵרֶיךָ וְגו'. בְּקַדְמִיתָא חֲצֵרֶיךָ לְבָתַר בֵּיתֶךָ וּלְבָתַר הֵיכָלֶךָ. דָּא פְּנִימָאָה מִן דָּא, וְדָא לְעֵילָא (נ\"א לגו) מִן דָּא. יִשְׁכֹּן חֲצֵרֶיךָ בְּקַדְמִיתָא, כְּמָא דְאַתְּ אָמֵר (ישעיהו ד׳:ג׳) וְהָיָה הַנִּשְׁאָר בְּצִיּוֹן וְהַנּוֹתָר בִּיְרוּשָׁלַ ם קָדוֹשׁ יֵאָמֶר לוֹ.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-04-s05-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-04-s05-03",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 218,
+        "char_end": 257,
+        "exact_text": "דהא דקבעום ועשאן ימום טובים בהלל והודאה"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת כ״א ע״ב",
+      "sefaria_ref": "Shabbat 21b:11",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.11",
+      "canonical_excerpt_he": "לְשָׁנָה אַחֶרֶת קְבָעוּם וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל וּבְהוֹדָאָה",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": false,
+        "diyuk_phrase_he": "קבעום בהלל והודאה",
+        "girsa_variant_note_he": "בגמרא הלשון \"קבעום ועשאום ימים טובים בהלל ובהודאה\", ובשם משמואל נכתב \"ועשאן ימום טובים בהלל והודאה\", וכן \"קבעום\" ו\"בהלל ובהודאה\" מופרדים בגמרא."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5679-04-s05-03"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-04-s05-04",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 454,
+        "char_end": 478,
+        "exact_text": "והדליקו נרות בחצרות קדשך"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "סידור אשכנז ז׳",
+      "sefaria_ref": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving 7",
+      "sefaria_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Weekday,_Shacharit,_Amidah,_Thanksgiving_7",
+      "canonical_excerpt_he": "...אֶת־דִּינָם נָקַֽמְתָּ אֶת־נִקְמָתָם מָסַֽרְתָּ גִבּוֹרִים בְּיַד חַלָּשִׁים וְרַבִּים בְּיַד מְעַטִּים וּטְמֵאִים בְּיַד טְהוֹרִים וּרְשָׁעִים בְּיַד צַדִּיקִים וְזֵדִים בְּיַד עוֹסְ֒קֵי תוֹרָתֶֽךָ וּלְךָ עָשִֽׂיתָ שֵׁם גָּדוֹל וְקָדוֹשׁ בְּעוֹלָמֶֽךָ וּלְעַמְּ֒ךָ יִשְׂרָאֵל עָשִֽׂיתָ תְּשׁוּעָה גְדוֹלָה וּפֻרְקָן כְּהַיּוֹם הַזֶּה וְאַחַר־כֵּן בָּֽאוּ בָנֶֽיךָ לִדְבִיר בֵּיתֶֽךָ וּפִנּוּ אֶת־הֵיכָלֶֽךָ וְטִהֲרוּ אֶת־מִקְדָּשֶֽׁךָ וְהִדְלִֽיקוּ נֵרוֹת בְּחַצְרוֹת קָדְשֶֽׁךָ וְקָבְ֒עוּ שְׁמוֹנַת יְמֵי חֲנֻכָּה אֵֽלּוּ לְהוֹדוֹת וּלְהַלֵּל לְשִׁמְךָ...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5679-04-s05-04"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-04-s05-05",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 568,
+        "char_end": 594,
+        "exact_text": "והחצר מלאה את נוגה כבוד ה'"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "יחזקאל י׳:ד׳",
+      "sefaria_ref": "Ezekiel 10:4",
+      "sefaria_url": "https://www.sefaria.org/Ezekiel_10.4",
+      "canonical_excerpt_he": "וַיָּ֤רׇם כְּבוֹד־יְהֹוָה֙ מֵעַ֣ל הַכְּר֔וּב עַ֖ל מִפְתַּ֣ן הַבָּ֑יִת וַיִּמָּלֵ֤א הַבַּ֙יִת֙ אֶת־הֶ֣עָנָ֔ן וְהֶֽחָצֵר֙ מָֽלְאָ֔ה אֶת־נֹ֖גַהּ כְּב֥וֹד יְהֹוָֽה׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5679-04-s05-05"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-04-s06-01",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 80,
+        "char_end": 145,
+        "exact_text": "עפ\"י פירש\"י בהא שאמרה לאה הפעם אודה את ה' בשביל שנטלתי יותר מחלקי"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י על בראשית כ״ט:ל״ה:א׳",
+      "sefaria_ref": "Rashi on Genesis 29:35:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_29.35.1",
+      "canonical_excerpt_he": "הפעם אודה. שֶׁנָּטַלְתִּי יוֹתֵר מֵחֶלְקִי, מֵעַתָּה יֵשׁ לִי לְהוֹדוֹת:",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "יותר מחלקי"
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-04-s06-01"
+      }
+    }
+  ],
   "parallels": [],
   "theme_memberships": [
     {

@@ -241,7 +241,138 @@
         }
       ],
       "biur_he": "בדברי התוספות במסכת שבת (כ\"א ע\"ב ד\"ה ה\"ג) הקשו: מניין הוכיחה הגמרא שרב הונא (האוסר להדליק בנר חנוכה לשבת בשמנים ופתילות שאין מדליקים בהם בשבת) סובר שמותר להשתמש לאורה של נר חנוכה – שמא טעמו שאין מדליקים בהם לשבת הוא משום שסובר 'כבתה זקוק לה' (וחוששים שמא תכבה בשמנים הרעים ולא יוכל לחזור ולהדליקה בשבת)? ונראה ליישב זאת מתוך העמקה בטעם הדין שמדליקים בערב שבת נר חנוכה תחילה ורק אחר כך נר של שבת. הנה בגמרא שם אמרו ששיעור זמן מצוות נר חנוכה הוא 'עד שתכלה רגל מן השוק – ועד כמה? עד דכליא ריגלא דתרמודאי', ופירש רש\"י שהם אומה של מלקטי עצים דקים המתעכבים בשוק משחשכה עד שיזדקקו בני הבתים לעצים להסקה. ויש לדקדק: מה הוסיפו חז\"ל בסימן 'ריגלא דתרמודאי' מעבר למה שכבר אמרו 'עד שתכלה רגל מן השוק', והלא גם הם בכלל יושבי השוק? ונראה שהצפינו חכמים בלשונם סוד פנימי עמוק: התרמודים הם אומה חיצונית בתכלית הריחוק מישראל, כמאמר המדרש (בראשית רבה נ\"ו, י\"א) על הפסוק 'ויירש זרעך את שער אויביו' – זו תרמוד שהייתה שותפה בשני החורבנות. ותיבת 'רגל' מורה על החלק הפחות והשפל ביותר, כפירוש רש\"י בישעיהו (ל\"ב, כ') 'משלחי רגל השור והחמור' – 'רגלי יצר הרע': מדדייק לומר 'רגלי' יצר הרע, משמע שעצם היצר הרע איננו רע מוחלט, שהרי הוא נצרך לבניין העולם ולחדוותא דשמעתתא (כמאמר המדרש בראשית רבה ט', ז' '\"והנה טוב מאוד\" – זה יצר הרע, שאלמלא יצר הרע לא בנה אדם בית ולא נשא אשה'); אבל 'רגלי יצר הרע' – הפחיתות הגסה שבו – הוא רע מוחלט. אם כן, 'ריגלא דתרמודאי' פירושו הפחיתות שבתכלית החיצוניות! ובכאן גילו חז\"ל את סוד מצוות נר חנוכה: מאחר שהמשכת אור חנוכה היא מ'רישא דכל דרגין' (עומק רום), הרי כוחה להאיר עד קצה הפחיתות שבחיצוניות (עומק תחת); ומשכלה זמן זה ונסתלקה פחיתות החיצוניות מן העולם ('כליא ריגלא דתרמודאי'), תם ונשלם תפקידו של נר חנוכה ושוב אין זמן להדלקתו.",
-      "kinyan_prompt_he": "קושיית התוספות: מדוע לא חששה הגמרא שרב הונא פוסל שמנים גרועים בנר חנוכה של ערב שבת משום שסובר 'כבתה זקוק לה' – מדוע ברור לגמרא שבעיצומו של יום השבת אין שום חיוב להיזקק לנר שכבה?"
+      "kinyan_prompt_he": "קושיית התוספות: מדוע לא חששה הגמרא שרב הונא פוסל שמנים גרועים בנר חנוכה של ערב שבת משום שסובר 'כבתה זקוק לה' – מדוע ברור לגמרא שבעיצומו של יום השבת אין שום חיוב להיזקק לנר שכבה?",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 119,
+            "replace_len": 1,
+            "text": "?"
+          },
+          {
+            "raw_pos": 170,
+            "replace_len": 0,
+            "text": "."
+          },
+          {
+            "raw_pos": 352,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 397,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 417,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 434,
+            "replace_len": 1,
+            "text": "?"
+          },
+          {
+            "raw_pos": 520,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 644,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 644,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 682,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 701,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 736,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 740,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 793,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 802,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 925,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 925,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1178,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1327,
+            "replace_len": 1,
+            "text": "."
+          }
+        ],
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 120,
+            "biur_he": "בדברי התוספות במסכת שבת (כ\"א ע\"ב ד\"ה ה\"ג) הקשו: מניין הוכיחה הגמרא שרב הונא (האוסר להדליק בנר חנוכה לשבת בשמנים ופתילות שאין מדליקים בהם בשבת) סובר שמותר להשתמש לאורה של נר חנוכה – שמא טעמו שאין מדליקים בהם לשבת הוא משום שסובר 'כבתה זקוק לה' (וחוששים שמא תכבה בשמנים הרעים ולא יוכל לחזור ולהדליקה בשבת)?"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 121,
+            "raw_end": 435,
+            "biur_he": "ונראה ליישב זאת מתוך העמקה בטעם הדין שמדליקים בערב שבת נר חנוכה תחילה ורק אחר כך נר של שבת. הנה בגמרא שם אמרו ששיעור זמן מצוות נר חנוכה הוא 'עד שתכלה רגל מן השוק – ועד כמה? עד דכליא ריגלא דתרמודאי', ופירש רש\"י שהם אומה של מלקטי עצים דקים המתעכבים בשוק משחשכה עד שיזדקקו בני הבתים לעצים להסקה. ויש לדקדק: מה הוסיפו חז\"ל בסימן 'ריגלא דתרמודאי' מעבר למה שכבר אמרו 'עד שתכלה רגל מן השוק', והלא גם הם בכלל יושבי השוק?"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 436,
+            "raw_end": 645,
+            "biur_he": "ונראה שהצפינו חכמים בלשונם סוד פנימי עמוק: התרמודים הם אומה חיצונית בתכלית הריחוק מישראל, כמאמר המדרש (בראשית רבה נ\"ו, י\"א) על הפסוק 'ויירש זרעך את שער אויביו' – זו תרמוד שהייתה שותפה בשני החורבנות."
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 646,
+            "raw_end": 1179,
+            "biur_he": "ותיבת 'רגל' מורה על החלק הפחות והשפל ביותר, כפירוש רש\"י בישעיהו (ל\"ב, כ') 'משלחי רגל השור והחמור' – 'רגלי יצר הרע': מדדייק לומר 'רגלי' יצר הרע, משמע שעצם היצר הרע איננו רע מוחלט, שהרי הוא נצרך לבניין העולם ולחדוותא דשמעתתא (כמאמר המדרש בראשית רבה ט', ז' '\"והנה טוב מאוד\" – זה יצר הרע, שאלמלא יצר הרע לא בנה אדם בית ולא נשא אשה'); אבל 'רגלי יצר הרע' – הפחיתות הגסה שבו – הוא רע מוחלט. אם כן, 'ריגלא דתרמודאי' פירושו הפחיתות שבתכלית החיצוניות!"
+          },
+          {
+            "sub_index": 5,
+            "raw_start": 1180,
+            "raw_end": 1328,
+            "biur_he": "ובכאן גילו חז\"ל את סוד מצוות נר חנוכה: מאחר שהמשכת אור חנוכה היא מ'רישא דכל דרגין' (עומק רום), הרי כוחה להאיר עד קצה הפחיתות שבחיצוניות (עומק תחת); ומשכלה זמן זה ונסתלקה פחיתות החיצוניות מן העולם ('כליא ריגלא דתרמודאי'), תם ונשלם תפקידו של נר חנוכה ושוב אין זמן להדלקתו."
+          }
+        ]
+      }
     },
     {
       "seg_index": 3,
@@ -345,7 +476,66 @@
           "expanded_he": "ועל כן"
         }
       ],
-      "biur_he": "והנה בישעיהו (נ\"ח, י\"ג) נאמר: 'אם תשיב משבת רגליך', ויש לפרש ש'רגליך' היינו בחינת הפחיתות שבך. הדבר יובן על פי מה שביאר כבוד קדושת אבי אדוני מורי ורבי זצוקלל\"ה בטעם מצוות נר של שבת שהוא משום 'שלום ביתו' – דהיינו השלום שבתוך האדם עצמו: בימות החול הנפש מושכת למעלה והגוף מושך למטה, ואילו בשבת קודש – שאפילו עם הארץ אימת שבת עליו – שוב אין הגוף מתנגד לנפש ונעשה שלום גמור ביניהם. ממילא בשבת שבה הפחיתות שבאדם ומסתלקת מאליה, וזהו 'אם תשיב משבת רגליך'. ומכאן קל וחומר ברור: ומה אם הפחיתות שבאדם מישראל – שבוודאי אינה שפלה כ'ריגלא דתרמודאי' – מסתלקת בכניסת השבת, כל שכן וכל שכן ש'ריגלא דתרמודאי' שבחוץ מסתלקים בכניסת השבת, וכדברי הזוהר הקדוש שכולם בורחים עם כניסת השבת לנקב התהום הגדול ('נוקבא דתהומא רבא')! נמצא אפוא שברגע שנכנסת השבת נחשב הזמן בדיוק כלאחר ש'כליא ריגלא דתרמודאי', ושוב אין זה זמן ראוי להדלקת נרות חנוכה – ולכן מוכרחים להדליק נר חנוכה תחילה בעוד חול ורק אחר כך להדליק נר שבת."
+      "biur_he": "והנה בישעיהו (נ\"ח, י\"ג) נאמר: 'אם תשיב משבת רגליך', ויש לפרש ש'רגליך' היינו בחינת הפחיתות שבך. הדבר יובן על פי מה שביאר כבוד קדושת אבי אדוני מורי ורבי זצוקלל\"ה בטעם מצוות נר של שבת שהוא משום 'שלום ביתו' – דהיינו השלום שבתוך האדם עצמו: בימות החול הנפש מושכת למעלה והגוף מושך למטה, ואילו בשבת קודש – שאפילו עם הארץ אימת שבת עליו – שוב אין הגוף מתנגד לנפש ונעשה שלום גמור ביניהם. ממילא בשבת שבה הפחיתות שבאדם ומסתלקת מאליה, וזהו 'אם תשיב משבת רגליך'. ומכאן קל וחומר ברור: ומה אם הפחיתות שבאדם מישראל – שבוודאי אינה שפלה כ'ריגלא דתרמודאי' – מסתלקת בכניסת השבת, כל שכן וכל שכן ש'ריגלא דתרמודאי' שבחוץ מסתלקים בכניסת השבת, וכדברי הזוהר הקדוש שכולם בורחים עם כניסת השבת לנקב התהום הגדול ('נוקבא דתהומא רבא')! נמצא אפוא שברגע שנכנסת השבת נחשב הזמן בדיוק כלאחר ש'כליא ריגלא דתרמודאי', ושוב אין זה זמן ראוי להדלקת נרות חנוכה – ולכן מוכרחים להדליק נר חנוכה תחילה בעוד חול ורק אחר כך להדליק נר שבת.",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 10,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 28,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 45,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 50,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 68,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 283,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 331,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 349,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 349,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 504,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 634,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      }
     },
     {
       "seg_index": 4,
@@ -400,25 +590,143 @@
           "expanded_he": "כולי עלמא"
         }
       ],
-      "biur_he": "ומעתה מתיישבת קושיית התוספות מאליה ובטוב טעם: שהרי אפילו למאן דאמר 'כבתה זקוק לה', אין חיוב לחזור ולהדליקה אלא כל עוד עומד זמן מצוות הדלקת נרות חנוכה – דהיינו עד דכליא ריגלא דתרמודאי; אבל לאחר שעבר זמן ההדלקה, הכל מודים (אפילו האוסרים מותר השמן שבנר) שאם כבתה אין זקוק לה! ומאחר שביארנו שעם כניסת השבת נחשב הזמן כאילו כבר כליא ריגלא דתרמודאי, הרי בשבת לכולי עלמא 'כבתה אין זקוק לה' – וממילא בדין הוכיחה הגמרא שטעמו של רב הונא בשבת אינו משום 'כבתה זקוק לה' אלא משום שמותר להשתמש לאורה!"
+      "biur_he": "ומעתה מתיישבת קושיית התוספות מאליה ובטוב טעם: שהרי אפילו למאן דאמר 'כבתה זקוק לה', אין חיוב לחזור ולהדליקה אלא כל עוד עומד זמן מצוות הדלקת נרות חנוכה – דהיינו עד דכליא ריגלא דתרמודאי; אבל לאחר שעבר זמן ההדלקה, הכל מודים (אפילו האוסרים מותר השמן שבנר) שאם כבתה אין זקוק לה! ומאחר שביארנו שעם כניסת השבת נחשב הזמן כאילו כבר כליא ריגלא דתרמודאי, הרי בשבת לכולי עלמא 'כבתה אין זקוק לה' – וממילא בדין הוכיחה הגמרא שטעמו של רב הונא בשבת אינו משום 'כבתה זקוק לה' אלא משום שמותר להשתמש לאורה!",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 83,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 106,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 106,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 177,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 208,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 228,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 250,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      }
     }
   ],
   "citations": [
     {
-      "citation_id": "cit-chanukah-5679-02-01",
-      "seg_index": 4,
+      "citation_id": "cit-chanukah-5679-02-s02-01",
+      "seg_index": 2,
       "source_anchor": {
-        "char_start": 132,
-        "char_end": 148,
-        "exact_text": "כבתה אין זקוק לה"
+        "char_start": 0,
+        "char_end": 119,
+        "exact_text": "בתוס' הקשו מנ\"ל דר\"ה סבר מותר להשתמש לאורה, דילמא הא דאמר אין מדליקין בשבת משום דסבר כבתה זקוק לה ואין יכול להדליק בשבת"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "תוספות על שבת כ״א ע״ב:א׳:א׳",
+      "sefaria_ref": "External:תוספות על שבת כ״א ע״ב:א׳:א׳",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5679-02-s02-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-02-s02-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 181,
+        "char_end": 217,
+        "exact_text": "בגמרא דמצותה עד דכליא ריגלא דתרמודאי"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "שבת כ״א ע״ב",
+      "sefaria_ref": "Shabbat 21b:4",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.4",
+      "canonical_excerpt_he": "עַד שֶׁתִּכְלֶה רֶגֶל מִן הַשּׁוּק. וְעַד כַּמָּה? אָמַר רַבָּה בַּר בַּר חָנָה אָמַר רַבִּי יוֹחָנָן: עַד דְּכָלְיָא רִיגְלָא דְתַרְמוֹדָאֵי.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-02-s02-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-02-s02-03",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 219,
+        "char_end": 352,
+        "exact_text": "וברש\"י שם אומה מלקטי עצים דקום ומתעכבין בשוק עד שהולכין בני השוק לבתיהן משחשיכה ומבעירים בבתיהם אור וכשצריכין לעצים יוצאים וקונין מהם"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "diyuk_wording",
+      "display_ref_he": "רש\"י על שבת כ״א ע״ב:ד׳:א׳",
+      "sefaria_ref": "Rashi on Shabbat 21b 4:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Shabbat_21b_4.1",
+      "canonical_excerpt_he": "רגלא דתרמודאי - שם אומה מלקטי עצים דקים ומתעכבין בשוק עד שהולכים בני השוק לבתיהם משחשכה ומבעירים בבתיהם אור וכשצריכין לעצים יוצאים וקונין מהן:",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בש\"מ טעות דפוס 'דקום' ובספריא 'דקים', וכן הבדלי כתיב קלים"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5679-02-s02-03"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-02-s02-04",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 397,
+        "char_end": 417,
+        "exact_text": "עד שתכלה רגל מן השוק"
       },
       "category": "bavli",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "diyuk_wording",
       "display_ref_he": "שבת כ״א ע״ב",
-      "sefaria_ref": "Shabbat 21b:1",
-      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.1",
-      "canonical_excerpt_he": "כָּבְתָה אֵין זָקוּק לָהּ",
+      "sefaria_ref": "Shabbat 21b:4",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.4",
+      "canonical_excerpt_he": "עַד שֶׁתִּכְלֶה רֶגֶל מִן הַשּׁוּק. וְעַד כַּמָּה? אָמַר רַבָּה בַּר בַּר חָנָה אָמַר רַבִּי יוֹחָנָן: עַד דְּכָלְיָא רִיגְלָא דְתַרְמוֹדָאֵי.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
@@ -426,8 +734,298 @@
       "verification": {
         "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.96,
-        "audit_id": "aud-cit-chanukah-5679-02-01"
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5679-02-s02-04"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-02-s02-05",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 520,
+        "char_end": 644,
+        "exact_text": "ובמ\"ר פרשה נ\"ו ויירש זרעך את שער שונאיו, רבי אומר זו תרמוד, אשוריו כל מי שרואה במפלתה של תרמוד שהיתה שותפת בשתי חורבנות וכו'"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "בראשית רבה נ״ו:י״א",
+      "sefaria_ref": "Bereshit Rabbah 56:11",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_56.11",
+      "canonical_excerpt_he": "...וְהַרְבָּה אַרְבֶּה, רַבּוֹת לָאָב, רַבּוֹת לַבֵּן. (בראשית כב, יז): וְיִרַשׁ זַרְעֲךָ אֵת שַׁעַר אֹיְבָיו, רַבִּי אוֹמֵר זוֹ תַּרְמוֹד, אַשְׁרָיו כָּל מִי שֶׁהוּא רוֹאֶה בְּמַפַּלְתָּהּ שֶׁל תַּרְמוֹד, שֶׁהָיְתָה שֻׁתֶּפֶת בִּשְׁנֵי חֻרְבָּנוֹת. רַבִּי יוּדָן וְרַבִּי חֲנִינָא, חַד מִנְּהוֹן אָמַר בְּחֻרְבַּן בַּיִת רִאשׁוֹן הֶעֱמִידָה שְׁמוֹנִים אֶלֶף קַשָּׁתִים [נסח אחר: קשטים], וּבְחֻרְבַּן בַּיִת שֵׁנִי הֶעֱמִידָה שְׁמוֹנַת אֲלָפִים קַשָּׁתִים. (בראשית כב, יט): וַיָּשָׁב אַבְרָהָם אֶל נְעָרָיו, וְיִצְחָק הֵיכָן הוּא, רַבִּי בֶּרֶכְיָה בְּשֵׁם...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "בשם משמואל מובא \"שונאיו\" (במדרש ובפסוק: \"איביו\"), \"אשוריו\" (ט\"ס של \"אשריו\") ו\"בשתי חורבנות\" (במדרש: \"בשני חרבנות\")."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5679-02-s02-05"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-02-s02-06",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 682,
+        "char_end": 701,
+        "exact_text": "משלחי רגל שור וחמור"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "ישעיהו ל״ב:כ׳",
+      "sefaria_ref": "Isaiah 32:20",
+      "sefaria_url": "https://www.sefaria.org/Isaiah_32.20",
+      "canonical_excerpt_he": "אַשְׁרֵיכֶ֕ם זֹרְעֵ֖י עַל־כׇּל־מָ֑יִם מְשַׁלְּחֵ֥י רֶגֶל־הַשּׁ֖וֹר וְהַחֲמֽוֹר׃ {ס}",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-02-s02-06"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-02-s02-08",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 795,
+        "char_end": 925,
+        "exact_text": "ובמדרש פרשה ט' כי טוב מאד זה יצה\"ר וכי יצה\"ר טוב מאד אתמהה אלא שאלולי יצה\"ר לא בנה אדם בית ולא נשא אשה ולא הוליד ולא נשא ונתן וכו'"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "בראשית רבה ט׳:ז׳",
+      "sefaria_ref": "Bereshit Rabbah 9:7",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_9.7",
+      "canonical_excerpt_he": "רַבִּי נַחְמָן בַּר שְׁמוּאֵל בַּר נַחְמָן בְּשֵׁם רַב שְׁמוּאֵל בַּר נַחְמָן אָמַר, הִנֵּה טוֹב מְאֹד, זֶה יֵצֶר טוֹב. וְהִנֵּה טוֹב מְאֹד, זֶה יֵצֶר רָע. וְכִי יֵצֶר הָרָע טוֹב מְאֹד, אֶתְמְהָא. אֶלָּא שֶׁאִלּוּלֵי יֵצֶר הָרָע לֹא בָּנָה אָדָם בַּיִת, וְלֹא נָשָׂא אִשָּׁה, וְלֹא הוֹלִיד, וְלֹא נָשָׂא וְנָתַן. וְכֵן שְׁלֹמֹה אוֹמֵר (קהלת ד, ד): כִּי הִיא קִנְאַת אִישׁ מֵרֵעֵהוּ.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בפסוק ובמדרש (בראשית רבה ט':ז'): \"והנה טוב מאד\" (וכאן: \"כי טוב מאד\")"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5679-02-s02-08"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-02-s02-09",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1152,
+        "char_end": 1178,
+        "exact_text": "עומק תחת, הוא לפי עומק רום"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "kushya_target",
+      "display_ref_he": "ספר יצירה א׳:ה׳",
+      "sefaria_ref": "Sefer Yetzirah 1:5",
+      "sefaria_url": "https://www.sefaria.org/Sefer_Yetzirah_1.5",
+      "canonical_excerpt_he": "עשר ספירות בלי מה מדתן עשר שאין להם סוף עומק ראשית ועומק אחרית עומק טוב ועומק רע עומק רום ועומק תחת עומק מזרח ועומק מערב עומק צפון ועומק דרום אדון יחיד אל מלך נאמן מושל בכולם ממעון קדשו ועד עדי עד:",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-02-s02-09"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-02-s03-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 10,
+        "char_end": 28,
+        "exact_text": "אם תשוב משבת רגליך"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ישעיהו נ״ח:י״ג",
+      "sefaria_ref": "Isaiah 58:13",
+      "sefaria_url": "https://www.sefaria.org/Isaiah_58.13",
+      "canonical_excerpt_he": "אִם־תָּשִׁ֤יב מִשַּׁבָּת֙ רַגְלֶ֔ךָ עֲשׂ֥וֹת חֲפָצֶ֖ךָ בְּי֣וֹם קׇדְשִׁ֑י וְקָרָ֨אתָ לַשַּׁבָּ֜ת עֹ֗נֶג לִקְד֤וֹשׁ יְהֹוָה֙ מְכֻבָּ֔ד וְכִבַּדְתּוֹ֙ מֵעֲשׂ֣וֹת דְּרָכֶ֔יךָ מִמְּצ֥וֹא חֶפְצְךָ֖ וְדַבֵּ֥ר דָּבָֽר׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": false,
+        "diyuk_phrase_he": "לשון רגליך",
+        "girsa_variant_note_he": "בנוסח הפסוק בספריא: 'אם־תשיב משבת רגלך' (תשיב ולא תשוב, ורגלך ביחיד ללא יו״ד ולא רגליך)."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5679-02-s03-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-02-s03-02",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 120,
+        "char_end": 144,
+        "exact_text": "נר של שבת מפני שלום ביתו"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת כ״ג ע״ב",
+      "sefaria_ref": "Shabbat 23b 3",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_23b_3",
+      "canonical_excerpt_he": "אָמַר רָבָא: פְּשִׁיטָא לִי, נֵר בֵּיתוֹ וְנֵר חֲנוּכָּה — נֵר בֵּיתוֹ עָדִיף, מִשּׁוּם שְׁלוֹם בֵּיתוֹ. נֵר בֵּיתוֹ וְקִידּוּשׁ הַיּוֹם — נֵר בֵּיתוֹ עָדִיף, מִשּׁוּם שְׁלוֹם בֵּיתוֹ. בָּעֵי רָבָא: נֵר חֲנוּכָּה וְקִידּוּשׁ הַיּוֹם מַהוּ? קִידּוּשׁ הַיּוֹם עֲדִיף — דִּתְדִיר, אוֹ דִילְמָא נֵר חֲנוּכָּה עֲדִיף — מִשּׁוּם פַּרְסוֹמֵי נִיסָּא? בָּתַר דְּבַעְיַהּ, הֲדַר פַּשְׁטַהּ: נֵר חֲנוּכָּה עֲדִיף, מִשּׁוּם פַּרְסוֹמֵי נִיסָּא.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-02-s03-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-02-s03-03",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 331,
+        "char_end": 349,
+        "exact_text": "אם תשיב משבת רגליך"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ישעיהו נ״ח:י״ג",
+      "sefaria_ref": "Isaiah 58:13",
+      "sefaria_url": "https://www.sefaria.org/Isaiah_58.13",
+      "canonical_excerpt_he": "אִם־תָּשִׁ֤יב מִשַּׁבָּת֙ רַגְלֶ֔ךָ עֲשׂ֥וֹת חֲפָצֶ֖ךָ בְּי֣וֹם קׇדְשִׁ֑י וְקָרָ֨אתָ לַשַּׁבָּ֜ת עֹ֗נֶג לִקְד֤וֹשׁ יְהֹוָה֙ מְכֻבָּ֔ד וְכִבַּדְתּוֹ֙ מֵעֲשׂ֣וֹת דְּרָכֶ֔יךָ מִמְּצ֥וֹא חֶפְצְךָ֖ וְדַבֵּ֥ר דָּבָֽר׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5679-02-s03-03"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-02-s03-04",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 475,
+        "char_end": 504,
+        "exact_text": "וכלהו ערקין לנוקבא דתהומא רבא"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש, בראשית ע״ח:א׳",
+      "sefaria_ref": "Zohar, Bereshit 78:1",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Bereshit_78.1",
+      "canonical_excerpt_he": "תָּא חֲזֵי, כַּד אִתְקַדַּשׁ יוֹמָא בְּמַעֲלֵי שַׁבַּתָּא סוּכַּת שָׁלוֹם שַׁרְיָא וְאִתְפְּרִיסַת בְּעָלְמָא. מָאן סוּכַּת שָׁלוֹם, דָּא שַׁבַּתָּא, וְכָל רוּחִין וְעִלְעוּלִין וְשֵׁדִין וְכָל סִטְרָא דִּמְסָאֲבֵי כֻּלְהוּ טְמִירִין וְעָאלִין בְּעֵינָא דְּרֵיחַיָּיא דְנוּקְבָא דִתְהוֹמָא רַבָּא. דְּהָא כֵּיוָן דְּאִתְעַר קְדוּשָׁתָא עַל עָלְמָא, רוּחַ מְסָאֲבָא לָא אִתְעַר בַּהֲדֵיהּ. וְדָא עָרִיק מִקַּמֵּיהּ דְּדָא.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5679-02-s03-04"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-02-s04-01",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 12,
+        "char_end": 21,
+        "exact_text": "קו' התוס'"
+      },
+      "category": "rishonim",
+      "citation_mode": "explicit_locus",
+      "usage_role": "proof_text",
+      "display_ref_he": "תוספות על שבת כ״א ע״ב:א׳:א׳",
+      "sefaria_ref": "External:תוספות על שבת כ״א ע״ב:א׳:א׳",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5679-02-s04-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-02-s04-03",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 83,
+        "char_end": 106,
+        "exact_text": "עד דכליא ריגלא דתרמודאי"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת כ״א ע״ב",
+      "sefaria_ref": "Shabbat 21b:4",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.4",
+      "canonical_excerpt_he": "עַד שֶׁתִּכְלֶה רֶגֶל מִן הַשּׁוּק. וְעַד כַּמָּה? אָמַר רַבָּה בַּר בַּר חָנָה אָמַר רַבִּי יוֹחָנָן: עַד דְּכָלְיָא רִיגְלָא דְתַרְמוֹדָאֵי.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5679-02-s04-03"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5679-02-s04-06",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 208,
+        "char_end": 228,
+        "exact_text": "דכליא ריגלא דתרמודאי"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת כ״א ע״ב",
+      "sefaria_ref": "Shabbat 21b:4",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.4",
+      "canonical_excerpt_he": "עַד שֶׁתִּכְלֶה רֶגֶל מִן הַשּׁוּק. וְעַד כַּמָּה? אָמַר רַבָּה בַּר בַּר חָנָה אָמַר רַבִּי יוֹחָנָן: עַד דְּכָלְיָא רִיגְלָא דְתַרְמוֹדָאֵי.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5679-02-s04-06"
       }
     }
   ],

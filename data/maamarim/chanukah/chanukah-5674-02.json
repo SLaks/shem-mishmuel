@@ -166,7 +166,106 @@
         }
       ],
       "biur_he": "נודעה קושיית המפרשים בנס חנוכה: הלא 'טומאה דחויה בציבור' ויכלו להדליק בשמן טמא, ולשם מה היה צורך בנס והרי אין הקב\"ה עושה נס לחינם ('לא עביד רחמנא ניסא למגנא')? ויש לבאר תחילה את שורש מלחמתם של היוונים, שכל מגמתם היתה להכניס טומאה אל תוך מקום הקדושה. בכתבי האריז\"ל מבואר שטבע הבריאה הוא שהטומאה בורחת תמיד מפני הקדושה (ככתוב בהגר 'מפני שרי גברתי אנכי בורחת'); ומהות עונש המיתה היא שניתנת רשות לכוחות הטומאה להידבק באדם עד שהנשמה הקדושה אינה יכולה לסבול ומסתלקת מפניהם. משום כך מובא בספרים שקליפת יוון מושכת לשפיכות דמים – כי בחוצפתם התכוונו היוונים להכניס טומאה במקום הקדושה כדי שתסתלק הקדושה מפניה: לכך טימאו את כל השמנים שבהיכל, גזרו על בנות ישראל שתיבעל לטפסר תחילה, ופרצו שלוש עשרה פרצות בסורג המבדיל מפני גויים וטמאי מתים; וזהו עומק רמז חז\"ל ביומא (כ\"ג ע\"א) 'קשה עליהם טהרת כלים יותר משפיכות דמים' – כי סילוק הקדושה על ידי טומאה ושפיכות דמים הם עניין אחד ממש! על כן, כשגברו מלכות בית חשמונאי וניצחום התהפך הגלגל וחזר הסדר האמיתי שהטומאה בורחת מפני הקדושה – כפי שנרמז בלשון חכמים שמשחתכו את ראשו של ההגמון 'וברחו כולם' מפחד היהודים אף שהיו מרובים לאין ערוך, ולשם גילוי עניין זה נעשה הנס בנרות להראות שנתגלה אור קדושה גבוה מאוד שחושך יוון וטומאתם בורחים ונדחים מפניו בהכרח כדרך ש'מעט אור ידחה הרבה חושך'.",
-      "kinyan_prompt_he": "התבונן בקושיית המפרשים: גם אם ההלכה מתירה לציבור להדליק בשמן טמא מדין 'טומאה דחויה בציבור', איזה פגם רוחני היה נשאר בניצחון החשמונאים אילו נזקקו להיתר זה?"
+      "kinyan_prompt_he": "התבונן בקושיית המפרשים: גם אם ההלכה מתירה לציבור להדליק בשמן טמא מדין 'טומאה דחויה בציבור', איזה פגם רוחני היה נשאר בניצחון החשמונאים אילו נזקקו להיתר זה?",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 156,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 358,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 359,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 384,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 384,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 528,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 675,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 732,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 771,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 811,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 902,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1033,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1189,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1253,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1274,
+            "replace_len": 1,
+            "text": "."
+          }
+        ],
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 157,
+            "biur_he": "נודעה קושיית המפרשים בנס חנוכה: הלא 'טומאה דחויה בציבור' ויכלו להדליק בשמן טמא, ולשם מה היה צורך בנס והרי אין הקב\"ה עושה נס לחינם ('לא עביד רחמנא ניסא למגנא')? ויש לבאר תחילה את שורש מלחמתם של היוונים, שכל מגמתם היתה להכניס טומאה אל תוך מקום הקדושה."
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 158,
+            "raw_end": 733,
+            "biur_he": "בכתבי האריז\"ל מבואר שטבע הבריאה הוא שהטומאה בורחת תמיד מפני הקדושה (ככתוב בהגר 'מפני שרי גברתי אנכי בורחת'); ומהות עונש המיתה היא שניתנת רשות לכוחות הטומאה להידבק באדם עד שהנשמה הקדושה אינה יכולה לסבול ומסתלקת מפניהם. משום כך מובא בספרים שקליפת יוון מושכת לשפיכות דמים – כי בחוצפתם התכוונו היוונים להכניס טומאה במקום הקדושה כדי שתסתלק הקדושה מפניה: לכך טימאו את כל השמנים שבהיכל, גזרו על בנות ישראל שתיבעל לטפסר תחילה, ופרצו שלוש עשרה פרצות בסורג המבדיל מפני גויים וטמאי מתים; וזהו עומק רמז חז\"ל ביומא (כ\"ג ע\"א) 'קשה עליהם טהרת כלים יותר משפיכות דמים' – כי סילוק הקדושה על ידי טומאה ושפיכות דמים הם עניין אחד ממש!"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 734,
+            "raw_end": 1275,
+            "biur_he": "על כן, כשגברו מלכות בית חשמונאי וניצחום התהפך הגלגל וחזר הסדר האמיתי שהטומאה בורחת מפני הקדושה – כפי שנרמז בלשון חכמים שמשחתכו את ראשו של ההגמון 'וברחו כולם' מפחד היהודים אף שהיו מרובים לאין ערוך, ולשם גילוי עניין זה נעשה הנס בנרות להראות שנתגלה אור קדושה גבוה מאוד שחושך יוון וטומאתם בורחים ונדחים מפניו בהכרח כדרך ש'מעט אור ידחה הרבה חושך'."
+          }
+        ]
+      }
     },
     {
       "seg_index": 3,
@@ -233,7 +332,126 @@
           "expanded_he": "רחמנא ליצלן"
         }
       ],
-      "biur_he": "מעתה מתיישבת הקושיא בתכלית הדיוק: מהות הדין של 'טומאה דחויה בציבור' היא שמחמת חיבתם של ציבור ישראל סובלת הקדושה בדיעבד גם את הטומאה שנדבקה בהם; ולכן אמרו בגמרא בפסחים (פ\"ד ע\"א) לגבי קרבן פסח הבא בטומאה, שלמאן דאמר שבפסח פסול אין איסור שבירת עצם ('בו' – בכשר ולא בפסול), אף בפסח הבא בטומאה אין איסור שבירת עצם כי 'האי נמי פסול הוא' – הרי שאף שהורצה ונתקבל בציבור, עדיין שם 'פסול' עליו והטומאה לא בטלה! אילו אפוא היו החשמונאים מדליקים בשמן טמא מדין 'טומאה דחויה בציבור', היה מתפרש הדבר שאין הטומאה בורחת מפני הקדושה אלא שהקדושה נאלצת לסבול אותה מחמת חיבת הציבור – והיה בכך היפך גמור של מהות ניצחונם על היוונים! לכן נעשה להם הנס בפך השמן הטהור כדי שלא יזדקקו כלל לדין 'טומאה דחויה בציבור'. וכוח זה נקבע לדורות ב'ימים ההם בזמן הזה' לכל אדם פרטי הבא ליטהר, שתיכף כשרצונו ליטהר שורה עליו קדושה עליונה והטומאה בורחת מאליה: לכן מדליקים נר חנוכה על פתח ביתו מבחוץ – להבריח את הכוחות החיצונים שמשכנם ברשות הרבים ('עלמא דפירודא'); ולכן דרשו דורשי רשומות על 'פתילות ושמנים שאין מדליקין בהם בשבת מדליקין בהם בחנוכה' שנפשות שאין להן עלייה בשבת עולות בחנוכה – כי בשבת (שהיא 'ברוך') מי שעודנו בכלל 'ארור' רחמנא ליצלן נשאר בחוץ משום ש'אין ארור מתדבק בברוך', ואילו בחנוכה שמהותו היא בריחת הטומאה מפני הקדושה, כל החפץ ליטהר נטהר בהכרח!"
+      "biur_he": "מעתה מתיישבת הקושיא בתכלית הדיוק: מהות הדין של 'טומאה דחויה בציבור' היא שמחמת חיבתם של ציבור ישראל סובלת הקדושה בדיעבד גם את הטומאה שנדבקה בהם; ולכן אמרו בגמרא בפסחים (פ\"ד ע\"א) לגבי קרבן פסח הבא בטומאה, שלמאן דאמר שבפסח פסול אין איסור שבירת עצם ('בו' – בכשר ולא בפסול), אף בפסח הבא בטומאה אין איסור שבירת עצם כי 'האי נמי פסול הוא' – הרי שאף שהורצה ונתקבל בציבור, עדיין שם 'פסול' עליו והטומאה לא בטלה! אילו אפוא היו החשמונאים מדליקים בשמן טמא מדין 'טומאה דחויה בציבור', היה מתפרש הדבר שאין הטומאה בורחת מפני הקדושה אלא שהקדושה נאלצת לסבול אותה מחמת חיבת הציבור – והיה בכך היפך גמור של מהות ניצחונם על היוונים! לכן נעשה להם הנס בפך השמן הטהור כדי שלא יזדקקו כלל לדין 'טומאה דחויה בציבור'. וכוח זה נקבע לדורות ב'ימים ההם בזמן הזה' לכל אדם פרטי הבא ליטהר, שתיכף כשרצונו ליטהר שורה עליו קדושה עליונה והטומאה בורחת מאליה: לכן מדליקים נר חנוכה על פתח ביתו מבחוץ – להבריח את הכוחות החיצונים שמשכנם ברשות הרבים ('עלמא דפירודא'); ולכן דרשו דורשי רשומות על 'פתילות ושמנים שאין מדליקין בהם בשבת מדליקין בהם בחנוכה' שנפשות שאין להן עלייה בשבת עולות בחנוכה – כי בשבת (שהיא 'ברוך') מי שעודנו בכלל 'ארור' רחמנא ליצלן נשאר בחוץ משום ש'אין ארור מתדבק בברוך', ואילו בחנוכה שמהותו היא בריחת הטומאה מפני הקדושה, כל החפץ ליטהר נטהר בהכרח!",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 106,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 241,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 454,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 472,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 490,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 598,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 704,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 759,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 759,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 937,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 960,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 960,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 975,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 978,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 994,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 998,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 1009,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1028,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1131,
+            "replace_len": 1,
+            "text": "."
+          }
+        ],
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 242,
+            "biur_he": "מעתה מתיישבת הקושיא בתכלית הדיוק: מהות הדין של 'טומאה דחויה בציבור' היא שמחמת חיבתם של ציבור ישראל סובלת הקדושה בדיעבד גם את הטומאה שנדבקה בהם; ולכן אמרו בגמרא בפסחים (פ\"ד ע\"א) לגבי קרבן פסח הבא בטומאה, שלמאן דאמר שבפסח פסול אין איסור שבירת עצם ('בו' – בכשר ולא בפסול), אף בפסח הבא בטומאה אין איסור שבירת עצם כי 'האי נמי פסול הוא' – הרי שאף שהורצה ונתקבל בציבור, עדיין שם 'פסול' עליו והטומאה לא בטלה!"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 243,
+            "raw_end": 455,
+            "biur_he": "אילו אפוא היו החשמונאים מדליקים בשמן טמא מדין 'טומאה דחויה בציבור', היה מתפרש הדבר שאין הטומאה בורחת מפני הקדושה אלא שהקדושה נאלצת לסבול אותה מחמת חיבת הציבור – והיה בכך היפך גמור של מהות ניצחונם על היוונים! לכן נעשה להם הנס בפך השמן הטהור כדי שלא יזדקקו כלל לדין 'טומאה דחויה בציבור'."
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 456,
+            "raw_end": 1132,
+            "biur_he": "וכוח זה נקבע לדורות ב'ימים ההם בזמן הזה' לכל אדם פרטי הבא ליטהר, שתיכף כשרצונו ליטהר שורה עליו קדושה עליונה והטומאה בורחת מאליה: לכן מדליקים נר חנוכה על פתח ביתו מבחוץ – להבריח את הכוחות החיצונים שמשכנם ברשות הרבים ('עלמא דפירודא'); ולכן דרשו דורשי רשומות על 'פתילות ושמנים שאין מדליקין בהם בשבת מדליקין בהם בחנוכה' שנפשות שאין להן עלייה בשבת עולות בחנוכה – כי בשבת (שהיא 'ברוך') מי שעודנו בכלל 'ארור' רחמנא ליצלן נשאר בחוץ משום ש'אין ארור מתדבק בברוך', ואילו בחנוכה שמהותו היא בריחת הטומאה מפני הקדושה, כל החפץ ליטהר נטהר בהכרח!"
+          }
+        ]
+      }
     },
     {
       "seg_index": 4,
@@ -306,10 +524,127 @@
           "expanded_he": "ועל כן"
         }
       ],
-      "biur_he": "עוד נראה להוסיף, שכשם שלאחר חטא אדם הראשון אף שנדחה הנחש נותרה עדיין זוהמתו שהצריכה ניקיון עד מתן תורה, כך ביוונים שכל מגמתם היתה להטיל זוהמא בישראל – גם לאחר שניגפו ובטלה מלכותם נשתיירו רשימות דקות מזוהמתם שהצריכו בירור ממושך. ובכך יתבאר מעשה תמוה שהובא ביוסיפון ובאבן עזרא, שהורקנוס הזקן כפה את האדומים לקבל מילה והציבם שומרים בשערי ירושלים, למרות שבאותו דור ישבו הסנהדרין ופעלו ברוח הקודש! על פי כתבי האריז\"ל ש'אותו האיש' היה גלגול עשו ולכן נדבקו בו תחילה האדומים ואחר כך נמשכו אחריו מקצת יהודים, נראה שאותם שנספחו אליו נשאו בקרבם את שיריי זוהמת היוונים. והרי זה ממש כמשל הצורף המבקש לזקק כסף מסיגיו ומוסיף לתוך הכור בדיל וסיגים מבחוץ, כדי ש'ימצא מין את מינו' ויידבקו סיגי הכסף הדקים בבדיל עד שתשאבם האש ותפרידם יחד מעל הכסף הצרוף: כך סיפוח האדומים לישראל פעל שיידבקו בהם שיריי זוהמת יוון ויתנקזו כולם יחד אל 'אותו האיש' (שנידון בצואה רותחת כמשל הזוהמא הנדחית שנדבקה בו), וישראל נותרו ככסף צרוף. ואולי יש ליתן בכך טעם למנהג ביטול התורה של כל ישראל בכל שנה בעת לידתו: כי דברי תורה משולים לאש המרחיקה ושורפת את החיצונים ואינה מניחה לקליפה ההיא להתפשט, ובמכוון נמנעים באותה שעה מתורה כדי ליתן לה מקום לשאוב אליה את סיגי הזוהמא מתוך ישראל, עד שייטהרו ישראל בשלמות בביאת המשיח במהרה."
+      "biur_he": "עוד נראה להוסיף, שכשם שלאחר חטא אדם הראשון אף שנדחה הנחש נותרה עדיין זוהמתו שהצריכה ניקיון עד מתן תורה, כך ביוונים שכל מגמתם היתה להטיל זוהמא בישראל – גם לאחר שניגפו ובטלה מלכותם נשתיירו רשימות דקות מזוהמתם שהצריכו בירור ממושך. ובכך יתבאר מעשה תמוה שהובא ביוסיפון ובאבן עזרא, שהורקנוס הזקן כפה את האדומים לקבל מילה והציבם שומרים בשערי ירושלים, למרות שבאותו דור ישבו הסנהדרין ופעלו ברוח הקודש! על פי כתבי האריז\"ל ש'אותו האיש' היה גלגול עשו ולכן נדבקו בו תחילה האדומים ואחר כך נמשכו אחריו מקצת יהודים, נראה שאותם שנספחו אליו נשאו בקרבם את שיריי זוהמת היוונים. והרי זה ממש כמשל הצורף המבקש לזקק כסף מסיגיו ומוסיף לתוך הכור בדיל וסיגים מבחוץ, כדי ש'ימצא מין את מינו' ויידבקו סיגי הכסף הדקים בבדיל עד שתשאבם האש ותפרידם יחד מעל הכסף הצרוף: כך סיפוח האדומים לישראל פעל שיידבקו בהם שיריי זוהמת יוון ויתנקזו כולם יחד אל 'אותו האיש' (שנידון בצואה רותחת כמשל הזוהמא הנדחית שנדבקה בו), וישראל נותרו ככסף צרוף. ואולי יש ליתן בכך טעם למנהג ביטול התורה של כל ישראל בכל שנה בעת לידתו: כי דברי תורה משולים לאש המרחיקה ושורפת את החיצונים ואינה מניחה לקליפה ההיא להתפשט, ובמכוון נמנעים באותה שעה מתורה כדי ליתן לה מקום לשאוב אליה את סיגי הזוהמא מתוך ישראל, עד שייטהרו ישראל בשלמות בביאת המשיח במהרה.",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 129,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 272,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 475,
+            "replace_len": 1,
+            "text": "?"
+          },
+          {
+            "raw_pos": 692,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 859,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1080,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1146,
+            "replace_len": 1,
+            "text": ":"
+          },
+          {
+            "raw_pos": 1178,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1198,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1234,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1395,
+            "replace_len": 1,
+            "text": "."
+          }
+        ],
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 273,
+            "biur_he": "עוד נראה להוסיף, שכשם שלאחר חטא אדם הראשון אף שנדחה הנחש נותרה עדיין זוהמתו שהצריכה ניקיון עד מתן תורה, כך ביוונים שכל מגמתם היתה להטיל זוהמא בישראל – גם לאחר שניגפו ובטלה מלכותם נשתיירו רשימות דקות מזוהמתם שהצריכו בירור ממושך."
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 274,
+            "raw_end": 476,
+            "biur_he": "ובכך יתבאר מעשה תמוה שהובא ביוסיפון ובאבן עזרא, שהורקנוס הזקן כפה את האדומים לקבל מילה והציבם שומרים בשערי ירושלים, למרות שבאותו דור ישבו הסנהדרין ופעלו ברוח הקודש!"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 477,
+            "raw_end": 693,
+            "biur_he": "על פי כתבי האריז\"ל ש'אותו האיש' היה גלגול עשו ולכן נדבקו בו תחילה האדומים ואחר כך נמשכו אחריו מקצת יהודים, נראה שאותם שנספחו אליו נשאו בקרבם את שיריי זוהמת היוונים."
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 694,
+            "raw_end": 1081,
+            "biur_he": "והרי זה ממש כמשל הצורף המבקש לזקק כסף מסיגיו ומוסיף לתוך הכור בדיל וסיגים מבחוץ, כדי ש'ימצא מין את מינו' ויידבקו סיגי הכסף הדקים בבדיל עד שתשאבם האש ותפרידם יחד מעל הכסף הצרוף: כך סיפוח האדומים לישראל פעל שיידבקו בהם שיריי זוהמת יוון ויתנקזו כולם יחד אל 'אותו האיש' (שנידון בצואה רותחת כמשל הזוהמא הנדחית שנדבקה בו), וישראל נותרו ככסף צרוף."
+          },
+          {
+            "sub_index": 5,
+            "raw_start": 1082,
+            "raw_end": 1396,
+            "biur_he": "ואולי יש ליתן בכך טעם למנהג ביטול התורה של כל ישראל בכל שנה בעת לידתו: כי דברי תורה משולים לאש המרחיקה ושורפת את החיצונים ואינה מניחה לקליפה ההיא להתפשט, ובמכוון נמנעים באותה שעה מתורה כדי ליתן לה מקום לשאוב אליה את סיגי הזוהמא מתוך ישראל, עד שייטהרו ישראל בשלמות בביאת המשיח במהרה."
+          }
+        ]
+      }
     }
   ],
   "citations": [
+    {
+      "citation_id": "cit-chanukah-5674-02-s02-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 21,
+        "char_end": 39,
+        "exact_text": "טומאה דחוי' בציבור"
+      },
+      "category": "bavli",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "יומא ו׳ ע״ב",
+      "sefaria_ref": "Yoma 6b:5",
+      "sefaria_url": "https://www.sefaria.org/Yoma_6b.5",
+      "canonical_excerpt_he": "טֻמְאָה דְּחוּיָה הִיא בְּצִבּוּר אוֹ הֻתְּרָה הִיא בְּצִבּוּר",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5674-02-s02-02"
+      }
+    },
     {
       "citation_id": "cit-vag-chanukah-5674-02-02-018",
       "seg_index": 2,
@@ -338,29 +673,29 @@
       }
     },
     {
-      "citation_id": "cit-chanukah-5674-02-02",
+      "citation_id": "cit-chanukah-5674-02-s02-03",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 21,
-        "char_end": 39,
-        "exact_text": "טומאה דחוי' בציבור"
+        "char_start": 185,
+        "char_end": 220,
+        "exact_text": "שאיתא בספרים דקליפת יון מושכת לשפ\"ד"
       },
-      "category": "bavli",
-      "citation_mode": "direct_quote",
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "יומא ו׳ ע״ב",
-      "sefaria_ref": "Yoma 6b:5",
-      "sefaria_url": "https://www.sefaria.org/Yoma_6b.5",
-      "canonical_excerpt_he": "טֻמְאָה דְּחוּיָה הִיא בְּצִבּוּר אוֹ הֻתְּרָה הִיא בְּצִבּוּר",
+      "display_ref_he": "ספרי קבלה וחסידות",
+      "sefaria_ref": "External:ספרי קבלה וחסידות",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": false
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
-        "confidence": 0.96,
-        "audit_id": "aud-cit-chanukah-5674-02-02"
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5674-02-s02-03"
       }
     },
     {
@@ -391,7 +726,241 @@
       }
     },
     {
-      "citation_id": "cit-chanukah-5674-02-03",
+      "citation_id": "cit-chanukah-5674-02-s02-05",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 359,
+        "char_end": 384,
+        "exact_text": "מפני שרי גברתי אנכי בורחת"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית ט״ז:ח׳",
+      "sefaria_ref": "Genesis 16:8",
+      "sefaria_url": "https://www.sefaria.org/Genesis_16.8",
+      "canonical_excerpt_he": "וַיֹּאמַ֗ר הָגָ֞ר שִׁפְחַ֥ת שָׂרַ֛י אֵֽי־מִזֶּ֥ה בָ֖את וְאָ֣נָה תֵלֵ֑כִי וַתֹּ֕אמֶר מִפְּנֵי֙ שָׂרַ֣י גְּבִרְתִּ֔י אָנֹכִ֖י בֹּרַֽחַת׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5674-02-s02-05"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5674-02-s02-06",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 535,
+        "char_end": 557,
+        "exact_text": "שטמאו כל השמנים שבהיכל"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת כ״א ע״ב",
+      "sefaria_ref": "Shabbat 21b:10",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.10",
+      "canonical_excerpt_he": "...חֲנוּכָּה? דְּתָנוּ רַבָּנַן: בְּכ״ה בְּכִסְלֵיו יוֹמֵי דַחֲנוּכָּה תְּמָנְיָא אִינּוּן דְּלָא לְמִסְפַּד בְּהוֹן וּדְלָא לְהִתְעַנּוֹת בְּהוֹן. שֶׁכְּשֶׁנִּכְנְסוּ יְוָוֽנִים לַהֵיכָל טִמְּאוּ כׇּל הַשְּׁמָנִים שֶׁבַּהֵיכָל. וּכְשֶׁגָּבְרָה מַלְכוּת בֵּית חַשְׁמוֹנַאי וְנִצְּחוּם, בָּדְקוּ וְלֹא מָצְאוּ אֶלָּא פַּךְ אֶחָד שֶׁל שֶׁמֶן שֶׁהָיָה מוּנָּח בְּחוֹתָמוֹ שֶׁל כֹּהֵן גָּדוֹל, וְלֹא הָיָה בּוֹ אֶלָּא לְהַדְלִיק יוֹם אֶחָד. נַעֲשָׂה בּוֹ נֵס וְהִדְלִיקוּ מִמֶּנּוּ שְׁמוֹנָה יָמִים. לְשָׁנָה אַחֶרֶת קְבָעוּם וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5674-02-s02-06"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5674-02-s02-08",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 583,
+        "char_end": 605,
+        "exact_text": "ופרצו י\"ג פרצות בהסורג"
+      },
+      "category": "mishnah_tosefta",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "משנה מדות ב׳:ג׳",
+      "sefaria_ref": "Mishnah Middot 2:3",
+      "sefaria_url": "https://www.sefaria.org/Mishnah_Middot_2.3",
+      "canonical_excerpt_he": "...מִמֶּנּוּ, סוֹרֵג, גָּבוֹהַּ עֲשָׂרָה טְפָחִים. וּשְׁלשׁ עֶשְׂרֵה פְרָצוֹת הָיוּ שָׁם, שֶׁפְּרָצוּם מַלְכֵי יָוָן. חָזְרוּ וּגְדָרוּם, וְגָזְרוּ כְנֶגְדָּם שְׁלשׁ עֶשְׂרֵה הִשְׁתַּחֲוָיוֹת. לִפְנִים מִמֶּנּוּ, הַחֵיל, עֶשֶׂר אַמּוֹת. וּשְׁתֵּים עֶשְׂרֵה מַעֲלוֹת הָיוּ שָׁם. רוּם הַמַּעֲלָה חֲצִי אַמָּה, וְשִׁלְחָהּ חֲצִי אַמָּה. כָּל הַמַּעֲלוֹת שֶׁהָיוּ שָׁם, רוּם מַעֲלָה חֲצִי אַמָּה, וְשִׁלְחָהּ חֲצִי אַמָּה, חוּץ מִשֶּׁל אוּלָם. כָּל הַפְּתָחִים וְהַשְּׁעָרִים שֶׁהָיוּ שָׁם, גָּבְהָן עֶשְׂרִים אַמָּה, וְרָחְבָּן עֶשֶׂר אַמּוֹת, חוּץ מִשֶּׁל אוּלָם....",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5674-02-s02-08"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5674-02-s02-09",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 606,
+        "char_end": 649,
+        "exact_text": "מקום המבדיל שאין גוים וטמאי מתים נכנסים לשם"
+      },
+      "category": "mishnah_tosefta",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "kushya_target",
+      "display_ref_he": "משנה כלים א׳:ח׳",
+      "sefaria_ref": "Mishnah Kelim 1:8",
+      "sefaria_url": "https://www.sefaria.org/Mishnah_Kelim_1.8",
+      "canonical_excerpt_he": "...קַלִּים וּמַעֲשֵׂר שֵׁנִי. הַר הַבַּיִת מְקֻדָּשׁ מִמֶּנּוּ, שֶׁאֵין זָבִים וְזָבוֹת, נִדּוֹת וְיוֹלְדוֹת נִכְנָסִים לְשָׁם. הַחֵיל מְקֻדָּשׁ מִמֶּנּוּ, שֶׁאֵין גּוֹיִם וּטְמֵא מֵת נִכְנָסִים לְשָׁם. עֶזְרַת נָשִׁים מְקֻדֶּשֶׁת מִמֶּנּוּ, שֶׁאֵין טְבוּל יוֹם נִכְנָס לְשָׁם, וְאֵין חַיָּבִים עָלֶיהָ חַטָּאת. עֶזְרַת יִשְׂרָאֵל מְקֻדֶּשֶׁת מִמֶּנָּה, שֶׁאֵין מְחֻסַּר כִּפּוּרִים נִכְנָס לְשָׁם, וְחַיָּבִין עָלֶיהָ חַטָּאת. עֶזְרַת הַכֹּהֲנִים מְקֻדֶּשֶׁת מִמֶּנָּה, שֶׁאֵין יִשְׂרָאֵל נִכְנָסִים לְשָׁם אֶלָּא בִשְׁעַת צָרְכֵיהֶם, לִסְמִיכָה לִשְׁחִיטָה...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5674-02-s02-09"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5674-02-s02-11",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 771,
+        "char_end": 811,
+        "exact_text": "נהפוך הוא אשר ישלטו היהודים המה בשונאיהם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "אסתר ט׳:א׳",
+      "sefaria_ref": "Esther 9:1",
+      "sefaria_url": "https://www.sefaria.org/Esther_9.1",
+      "canonical_excerpt_he": "וּבִשְׁנֵים֩ עָשָׂ֨ר חֹ֜דֶשׁ הוּא־חֹ֣דֶשׁ אֲדָ֗ר בִּשְׁלוֹשָׁ֨ה עָשָׂ֥ר יוֹם֙ בּ֔וֹ אֲשֶׁ֨ר הִגִּ֧יעַ דְּבַר־הַמֶּ֛לֶךְ וְדָת֖וֹ לְהֵעָשׂ֑וֹת בַּיּ֗וֹם אֲשֶׁ֨ר שִׂבְּר֜וּ אֹיְבֵ֤י הַיְּהוּדִים֙ לִשְׁל֣וֹט בָּהֶ֔ם וְנַהֲפ֣וֹךְ ה֔וּא אֲשֶׁ֨ר יִשְׁלְט֧וּ הַיְּהוּדִ֛ים הֵ֖מָּה בְּשֹׂנְאֵיהֶֽם׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5674-02-s02-11"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5674-02-s02-12",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 858,
+        "char_end": 902,
+        "exact_text": "בדברי חכז\"ל שחתכו ראשו של הגמון \"וברחו\" כולם"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "אוצר מדרשים, חנוכה",
+      "sefaria_ref": "External:אוצר מדרשים, חנוכה",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5674-02-s02-12"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5674-02-s02-13",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 960,
+        "char_end": 982,
+        "exact_text": "שנפל פחד היהודים עליהם"
+      },
+      "category": "tanach",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "אסתר ח׳:י״ז",
+      "sefaria_ref": "Esther 8:17",
+      "sefaria_url": "https://www.sefaria.org/Esther_8.17",
+      "canonical_excerpt_he": "וּבְכׇל־מְדִינָ֨ה וּמְדִינָ֜ה וּבְכׇל־עִ֣יר וָעִ֗יר מְקוֹם֙ אֲשֶׁ֨ר דְּבַר־הַמֶּ֤לֶךְ וְדָתוֹ֙ מַגִּ֔יעַ שִׂמְחָ֤ה וְשָׂשׂוֹן֙ לַיְּהוּדִ֔ים מִשְׁתֶּ֖ה וְי֣וֹם ט֑וֹב וְרַבִּ֞ים מֵֽעַמֵּ֤י הָאָ֙רֶץ֙ מִֽתְיַהֲדִ֔ים כִּֽי־נָפַ֥ל פַּֽחַד־הַיְּהוּדִ֖ים עֲלֵיהֶֽם׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5674-02-s02-13"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5674-02-s02-14",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1135,
+        "char_end": 1156,
+        "exact_text": "שמעט אור ידחה רב חושך"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "חובות הלבבות, שער חמישי - שער ייחוד המעשה ה׳:י״ג",
+      "sefaria_ref": "Duties of the Heart, Fifth Treatise on Devotion 5:13",
+      "sefaria_url": "https://www.sefaria.org/Duties_of_the_Heart,_Fifth_Treatise_on_Devotion_5.13",
+      "canonical_excerpt_he": "וְעִם חֻלְשָׁתוֹ כְּבָר סִפֵּר מְהִירַת תְּשׁוּקַת הַיֵּצֶר אֵלָיו בְּהִלָּחֲמוֹ בּוֹ וְשֶׁהַזָּקָתוֹ מִסְתַּלֶּקֶת מֵעַל הָאָדָם בִּנְקַלָּה, כִּי הַמְּעַט מִן הָאֱמֶת יְנַצַּח הַרְבֵּה מִן הַשֶּׁקֶר כַּאֲשֶׁר הַמְּעַט מִן הָאוֹר דּוֹחֶה הַרְבֵּה מִן הַחֹשֶׁךְ.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5674-02-s02-14"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5674-02-s02-15",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1189,
+        "char_end": 1253,
+        "exact_text": "שאמרו ז\"ל וחושך זה מלכות יון שהחשיכה עיניהם של ישראל בגזירותיהם]"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה ב׳:ד׳",
+      "sefaria_ref": "Bereishit Rabbah 2:4",
+      "sefaria_url": "https://www.sefaria.org/Bereishit_Rabbah_2.4",
+      "canonical_excerpt_he": "וְחֹשֶׁךְ זֶה מַלְכוּת יָוָן שֶׁהֶחְשִׁיכָה עֵינֵיהֶם שֶׁל יִשְׂרָאֵל בִּגְזֵרוֹתֵיהֶן",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5674-02-s02-15"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5674-02-s03-01",
       "seg_index": 3,
       "source_anchor": {
         "char_start": 10,
@@ -399,7 +968,33 @@
         "exact_text": "טומאה דחוי' בציבור"
       },
       "category": "bavli",
-      "citation_mode": "direct_quote",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "יומא ו׳ ע״ב",
+      "sefaria_ref": "Yoma 6b:5",
+      "sefaria_url": "https://www.sefaria.org/Yoma_6b.5",
+      "canonical_excerpt_he": "טֻמְאָה דְּחוּיָה הִיא בְּצִבּוּר אוֹ הֻתְּרָה הִיא בְּצִבּוּר",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5674-02-s03-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5674-02-s03-03",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 279,
+        "char_end": 298,
+        "exact_text": "שטומאה דחוי' בציבור"
+      },
+      "category": "bavli",
+      "citation_mode": "implicit_allusion",
       "usage_role": "proof_text",
       "display_ref_he": "יומא ו׳ ע״ב",
       "sefaria_ref": "Yoma 6b:5",
@@ -410,37 +1005,325 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.96,
-        "audit_id": "aud-cit-chanukah-5674-02-03"
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5674-02-s03-03"
       }
     },
     {
-      "citation_id": "cit-chanukah-5674-02-01",
+      "citation_id": "cit-chanukah-5674-02-s03-04",
       "seg_index": 3,
       "source_anchor": {
-        "char_start": 107,
-        "char_end": 121,
-        "exact_text": "פסח הבא בטומאה"
+        "char_start": 436,
+        "char_end": 454,
+        "exact_text": "טומאה דחוי' בציבור"
       },
       "category": "bavli",
-      "citation_mode": "paraphrase",
+      "citation_mode": "implicit_allusion",
       "usage_role": "proof_text",
-      "display_ref_he": "פסחים פ״ד ע״א",
-      "sefaria_ref": "Pesachim 84a:16",
-      "sefaria_url": "https://www.sefaria.org/Pesachim_84a.16",
-      "canonical_excerpt_he": "מַאי בֵּינַיְיהוּ? אָמַר רַבִּי יִרְמְיָה: פֶּסַח הַבָּא בְּטוּמְאָה אִיכָּא בֵּינַיְיהוּ. לְמַאן דְּאָמַר כָּשֵׁר —",
+      "display_ref_he": "יומא ו׳ ע״ב",
+      "sefaria_ref": "Yoma 6b:5",
+      "sefaria_url": "https://www.sefaria.org/Yoma_6b.5",
+      "canonical_excerpt_he": "טֻמְאָה דְּחוּיָה הִיא בְּצִבּוּר אוֹ הֻתְּרָה הִיא בְּצִבּוּר",
       "diyuk_check": {
-        "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "המראה מקום בפסחים פד ע״א מדויק, אך המקטע בספריא (84a:16) נקטע באמצע המשפט והסיום 'הא פסול הוא' שעליו בנוי הדיוק מופיע במקטע העוקב (84a:17)."
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5674-02-s03-04"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5674-02-s03-05",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 472,
+        "char_end": 490,
+        "exact_text": "בימים ההם בזמן הזה"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ט\"ז על שולחן ערוך, אורח חיים תרפ״ב:ה׳",
+      "sefaria_ref": "Turei Zahav on Shulchan Arukh, Orach Chayim 682:5",
+      "sefaria_url": "https://www.sefaria.org/Turei_Zahav_on_Shulchan_Arukh,_Orach_Chayim_682.5",
+      "canonical_excerpt_he": "...תעשה לנו ניסים כשם שעשית כו'. ובנוסח על הניסים כתוב בלבוש שי\"ל בימים ההם ובזמן הזה בוי\"ו כדי לכלול כל הניסים שעשה לאבותינו ולפרוט אותו הנס דעכשיו מעין המאורע שבכל יום עושה לנו ניסים גלוים ונסתרים כמו שעשה לאבותינו ג\"כ גלוים ונסתרים עכ\"ד ולא נ\"ל כן דא\"כ ק' ל\"ל בימים ההם ודאי היה בימים ההם שהיו אבותינו חיים בשלמא להנוסחא בזמן בזה בלא וי\"ו הוכרח לומר כן דאל\"כ הוה המשמעות שבזמן הזה שאנו קיימי' בו נעש' נס לאבותינו ע\"כ צ\"ל בימים ההם בזמן הזה כאלו אומר בימים ההם בכ\"ה לחדש ותו דהא בעובר במקום שנעשה לו נס אומר ברוך שעשה לי נס במקום הזה כדאי' סי' רי\"ח ולא אמר...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5674-02-s03-05"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5674-02-s03-06",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 704,
+        "char_end": 759,
+        "exact_text": "דפתילות ושמנים שאין מדליקין בהם בשבת מדליקין בהם בחנוכה"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת כ״א ע״ב",
+      "sefaria_ref": "Shabbat 21b:1",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.1",
+      "canonical_excerpt_he": "פְּתִילוֹת וּשְׁמָנִים שֶׁאָמְרוּ חֲכָמִים אֵין מַדְלִיקִין בָּהֶן בְּשַׁבָּת מַדְלִיקִין בָּהֶן בַּחֲנֻכָּה",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "במשנה: פתילות ושמנים שאמרו חכמים אין מדליקין בהן בשבת מדליקין בהן בחנוכה"
       },
       "verification": {
         "status": "verified_girsa_variant",
         "method": "context_free_verifier_agent",
-        "confidence": 0.85,
-        "audit_id": "aud-cit-chanukah-5674-02-01"
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5674-02-s03-06"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5674-02-s03-07",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 761,
+        "char_end": 836,
+        "exact_text": "ודורשי רשימות אמרו שזה רומז על הנפשות שאין להם עלי' בשבת יש להם עלי' בחנוכה"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "ספרי חסידות (דורשי רשומות)",
+      "sefaria_ref": "External:ספרי חסידות (דורשי רשומות)",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5674-02-s03-07"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5674-02-s03-08",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 937,
+        "char_end": 960,
+        "exact_text": "כלהו ערקין ואתעברו מינה"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש, תרומה י״ד:ג׳",
+      "sefaria_ref": "Zohar, Terumah 14:3",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Terumah_14.3",
+      "canonical_excerpt_he": "כַּד עַיֵיל שַׁבְּתָא, אִיהִי אִתְיַחֲדַת וְאִתְפַּרְשַׁת מִסִּטְרָא אַחֲרָא, וְכָל דִּינִין מִתְעַבְּרִין מִינָהּ, וְאִיהִי אִשְׁתְּאָרַת בְּיִחוּדָא דִּנְהִירוּ קַדִּישָׁא, וְאִתְעַטְּרַת בְּכַמָּה עִטְרִין לְגַבֵּי מַלְכָּא קַדִּישָׁא, וְכָל שׁוּלְטָנִי רוּגְזִין וּמָארֵי דְּדִינָא כֻּלְּהוּ עַרְקִין, (נ\"א ואתעברו מינה) וְלֵית שׁוּלְטָנוּ אַחֲרָא בְּכֻלְּהוּ עָלְמִין.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בזוהר שלפנינו: וכל דינין מתעברין מינה (ובכגוונא שבסידור: כלהו ערקין ואתעברו מינה)"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5674-02-s03-08"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5674-02-s03-09",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 1009,
+        "char_end": 1028,
+        "exact_text": "אין ארור מדבק בברוך"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י על בראשית כ״ד:ל״ט:א׳",
+      "sefaria_ref": "Rashi on Genesis 24:39:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_24.39.1",
+      "canonical_excerpt_he": "אלי לא תלך האשה. אלי כְּתִיב, בַּת הָיְתָה לוֹ לֶאֱלִיעֶזֶר, וְהָיָה מְחַזֵּר לִמְצֹא עִלָּה שֶׁיֹּאמַר לוֹ אַבְרָהָם לִפְנוֹת אֵלָיו לְהַשִּׂיאוֹ בִּתּוֹ, אָמַר לוֹ אַבְרָהָם בְּנִי בָרוּךְ וְאַתָּה אָרוּר וְאֵין אָרוּר מִדַּבֵּק בְּבָרוּךְ:",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5674-02-s03-09"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5674-02-s04-01",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 11,
+        "char_end": 129,
+        "exact_text": "שאמרו כשבא נחש על חוה הטיל בה זוהמא, ואף שנדחה הנחש מ\"מ צריך לנקות מן הזוהמא ועד שעמדו ישראל על הר סיני לא פסקו זוהמתן"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת קמ״ו ע״א",
+      "sefaria_ref": "Shabbat 146a 1",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_146a_1",
+      "canonical_excerpt_he": "שֶׁבָּא נָחָשׁ עַל חַוָּה הֵטִיל בָּהּ זוּהֲמָא, יִשְׂרָאֵל שֶׁעָמְדוּ עַל הַר סִינַי — פָּסְקָה זוּהֲמָתָן, גּוֹיִם שֶׁלֹּא עָמְדוּ עַל הַר סִינַי — לֹא פָּסְקָה זוּהֲמָתָן. אֲמַר לֵיהּ רַב אַחָא בְּרֵיהּ דְּרָבָא לְרַב אָשֵׁי: גֵּרִים מַאי? אֲמַר לֵיהּ: אַף עַל גַּב דְּאִינְהוּ לָא הֲווֹ, מַזָּלַיְיהוּ הֲווֹ. דִּכְתִיב: ״אֶת אֲשֶׁר יֶשְׁנוֹ פֹּה עִמָּנוּ עוֹמֵד הַיּוֹם לִפְנֵי ה׳ אֱלֹהֵינוּ וְאֵת אֲשֶׁר אֵינֶנּוּ פֹּה וְגוֹ׳״.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5674-02-s04-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5674-02-s04-03",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 384,
+        "char_end": 392,
+        "exact_text": "ביוסיפון"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "explicit_locus",
+      "usage_role": "proof_text",
+      "display_ref_he": "ספר יוסיפון",
+      "sefaria_ref": "External:ספר יוסיפון",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5674-02-s04-03"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5674-02-s04-02",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 295,
+        "char_end": 398,
+        "exact_text": "שהורקנוס הזקן הכריח את האדומים לקבל עליהם מילה ושם אותם שומרים על שערי ירושלים כמו שהובא ביוסיפון ובא\"ע"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "אבן עזרא על בראשית כ״ז:מ׳:ב׳",
+      "sefaria_ref": "Ibn Ezra on Genesis 27:40:2",
+      "sefaria_url": "https://www.sefaria.org/Ibn_Ezra_on_Genesis_27.40.2",
+      "canonical_excerpt_he": "...בה\" (תהלים קלז ז), ויותר היה קשה על ישראל החרפה שהיה אדום מחרף אותם מרעתם, וכן טעם שישי ושמחי בת אדום\" (איכה ד כא), ג\"כ \"אל תשמח לבני יהודה\" (עובדיה א, יב), גם בימי הורקנס הזקן שמם שומרי ירושלים, והכניסם בברית מילה, גם בימי אגריפס כאשר נלכדה ירושלים באו גדודי אדום לעזור ליהודה, ואומה שהגלתנו היא מזרע כתים וכן אמר המתרגם \"וצים מיד כתים\" (במדבר כד כד), והיא מלכות יון בעצמה כאשר פי' בס' דניאל והי' אנשים מתי מספר שהאמינו באמונה חדשה, וכאשר האמינו בימי קוסטנטין שחדש כל הדת ולא הי' בעולם שישמרו התורה החדשה חוץ מאדומיים, ג\"כ יקראו היום אנשי מצרים ושבא וארץ...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5674-02-s04-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5674-02-s04-04",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 490,
+        "char_end": 568,
+        "exact_text": "המבואר בכתבי האריז\"ל שאותו האיש הי' גלגול עשו וע\"כ נדבקו אליו בראשונה האדומיים"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "כתבי האריז\"ל",
+      "sefaria_ref": "External:כתבי האריז\"ל",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5674-02-s04-04"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5674-02-s04-07",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 1029,
+        "char_end": 1046,
+        "exact_text": "נידון בצואה רותחת"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "גיטין נ״ז ע״א",
+      "sefaria_ref": "Gittin 57a 4",
+      "sefaria_url": "https://www.sefaria.org/Gittin_57a_4",
+      "canonical_excerpt_he": "אֲמַר לֵיהּ: דִּינֵיהּ דְּהָהוּא גַּבְרָא בְּמַאי? אֲמַר לֵיהּ: בְּצוֹאָה רוֹתַחַת. דְּאָמַר מָר: כׇּל הַמַּלְעִיג עַל דִּבְרֵי חֲכָמִים נִידּוֹן בְּצוֹאָה רוֹתַחַת. תָּא חֲזִי מָה בֵּין פּוֹשְׁעֵי יִשְׂרָאֵל לִנְבִיאֵי אוּמּוֹת הָעוֹלָם.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5674-02-s04-07"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5674-02-s04-08",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 1178,
+        "char_end": 1198,
+        "exact_text": "וכה דברי כאש נאום ה'"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ירמיהו כ״ג:כ״ט",
+      "sefaria_ref": "Jeremiah 23:29",
+      "sefaria_url": "https://www.sefaria.org/Jeremiah_23.29",
+      "canonical_excerpt_he": "הֲל֨וֹא כֹ֧ה דְבָרִ֛י כָּאֵ֖שׁ נְאֻם־יְהֹוָ֑ה וּכְפַטִּ֖ישׁ יְפֹ֥צֵֽץ סָֽלַע׃ {ס}",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בפסוק: הלוא כה דברי כאש נאם ה'"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5674-02-s04-08"
       }
     }
   ],

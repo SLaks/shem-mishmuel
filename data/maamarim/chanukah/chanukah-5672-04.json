@@ -240,7 +240,168 @@
         }
       ],
       "biur_he": "בגמרא שנינו: 'לשנה אחרת קבעום ועשאום ימים טובים בהלל ובהודאה', והקשו בספרים מדוע המתינו עד השנה הבאה ולא קבעום מיד כשראו את הנס. כדי ליישב זאת אקדים דקדוק נוסף: מדוע בפורים הוצרכו מרדכי ואסתר לכתוב איגרות כדי שיקבלו ישראל את החג על עצמם ('קיימו וקבלו היהודים'), ואילו בחנוכה קבעו בית דין של חשמונאים את המצווה מעצמם בלא קבלת הציבור? הביאור הוא שעל נר חנוכה מברכים 'וציוונו' מכוח הלאו של 'לא תסור' (שבת כ\"ג ע\"א). והנה פרשת 'לא תסור' נאמרה בזקן ממרא, ושם כתיב 'וקמת ועלית אל המקום... ועשית על פי הדבר אשר יגידו לך מן המקום ההוא' – מלמד שהמקום גורם, ורק תקנה שתיקנו בית הדין הגדול בשבתם בלשכת הגזית יש בה חיוב 'לא תסור' מדאורייתא (ואף מה שמברכים 'וציוונו' על נטילת לולב כל שבעה שתיקן רבן יוחנן בן זכאי אחר החורבן, היינו משום שקדושה ראשונה קידשה לעתיד לבוא, וקודם שגלתה סנהדרין ליבנה ישבו עדיין בירושלים במקום לשכת הגזית לחזק את תקנתם, כמשמעות המשנה בראש השנה ודברי הריטב\"א שם). ממילא מובן החילוק: בפורים שהיו בשושן הבירה חוץ ללשכת הגזית, לא היה ביד בית דין כוח 'לא תסור' ולכן הוצרכו לקבלת ישראל מעצמם – ועל מקרא מגילה מברכים 'וציוונו' משום שחובת ה'זכירה' יסודה מדאורייתא בזכירת מחיית עמלק וניתנה מסיני, וקבלת הציבור נצרכה רק למצוות ה'עשייה' כמשלוח מנות, שעליהן באמת אין מברכים (ובכך מיושבת קושיית האחרונים מדוע אין מברכים על משלוח מנות!). מה שאין כן בחנוכה שישבו בית דין של חשמונאי בלשכת הגזית, היה כוחם יפה לתקן מעצמם מדין 'לא תסור' בלא קבלת הציבור.",
-      "kinyan_prompt_he": "מה ההבדל ההלכתי שבין סמכות בית דין בשושן בפורים לבין סמכות בית דין בירושלים בחנוכה, וכיצד קשור הדבר לטומאת המתים שבמלחמת החשמונאים?"
+      "kinyan_prompt_he": "מה ההבדל ההלכתי שבין סמכות בית דין בשושן בפורים לבין סמכות בית דין בירושלים בחנוכה, וכיצד קשור הדבר לטומאת המתים שבמלחמת החשמונאים?",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 46,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 107,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 191,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 203,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 278,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 298,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 361,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 373,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 389,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 389,
+            "replace_len": 0,
+            "text": "."
+          },
+          {
+            "raw_pos": 548,
+            "replace_len": 0,
+            "text": "."
+          },
+          {
+            "raw_pos": 707,
+            "replace_len": 0,
+            "text": "."
+          },
+          {
+            "raw_pos": 900,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1015,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1161,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1225,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1244,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 1280,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1299,
+            "replace_len": 0,
+            "text": "."
+          },
+          {
+            "raw_pos": 1430,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1631,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1844,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1921,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 2132,
+            "replace_len": 1,
+            "text": "."
+          }
+        ],
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 108,
+            "biur_he": "בגמרא שנינו: 'לשנה אחרת קבעום ועשאום ימים טובים בהלל ובהודאה', והקשו בספרים מדוע המתינו עד השנה הבאה ולא קבעום מיד כשראו את הנס."
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 109,
+            "raw_end": 279,
+            "biur_he": "כדי ליישב זאת אקדים דקדוק נוסף: מדוע בפורים הוצרכו מרדכי ואסתר לכתוב איגרות כדי שיקבלו ישראל את החג על עצמם ('קיימו וקבלו היהודים'), ואילו בחנוכה קבעו בית דין של חשמונאים את המצווה מעצמם בלא קבלת הציבור?"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 280,
+            "raw_end": 1299,
+            "biur_he": "הביאור הוא שעל נר חנוכה מברכים 'וציוונו' מכוח הלאו של 'לא תסור' (שבת כ\"ג ע\"א). והנה פרשת 'לא תסור' נאמרה בזקן ממרא, ושם כתיב 'וקמת ועלית אל המקום... ועשית על פי הדבר אשר יגידו לך מן המקום ההוא' – מלמד שהמקום גורם, ורק תקנה שתיקנו בית הדין הגדול בשבתם בלשכת הגזית יש בה חיוב 'לא תסור' מדאורייתא (ואף מה שמברכים 'וציוונו' על נטילת לולב כל שבעה שתיקן רבן יוחנן בן זכאי אחר החורבן, היינו משום שקדושה ראשונה קידשה לעתיד לבוא, וקודם שגלתה סנהדרין ליבנה ישבו עדיין בירושלים במקום לשכת הגזית לחזק את תקנתם, כמשמעות המשנה בראש השנה ודברי הריטב\"א שם)."
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 1300,
+            "raw_end": 1845,
+            "biur_he": "ממילא מובן החילוק: בפורים שהיו בשושן הבירה חוץ ללשכת הגזית, לא היה ביד בית דין כוח 'לא תסור' ולכן הוצרכו לקבלת ישראל מעצמם – ועל מקרא מגילה מברכים 'וציוונו' משום שחובת ה'זכירה' יסודה מדאורייתא בזכירת מחיית עמלק וניתנה מסיני, וקבלת הציבור נצרכה רק למצוות ה'עשייה' כמשלוח מנות, שעליהן באמת אין מברכים (ובכך מיושבת קושיית האחרונים מדוע אין מברכים על משלוח מנות!)."
+          },
+          {
+            "sub_index": 5,
+            "raw_start": 1846,
+            "raw_end": 2133,
+            "biur_he": "מה שאין כן בחנוכה שישבו בית דין של חשמונאי בלשכת הגזית, היה כוחם יפה לתקן מעצמם מדין 'לא תסור' בלא קבלת הציבור."
+          }
+        ]
+      }
     },
     {
       "seg_index": 3,
@@ -289,7 +450,36 @@
           "expanded_he": "ועל כן"
         }
       ],
-      "biur_he": "ומעתה מתיישב מאליו מדוע המתינו בחנוכה ורק 'לשנה אחרת קבעום': בשנה הראשונה בעת הנס היו כולם טמאי מתים מן המלחמה (כמבואר בסוגיית טומאה הותרה בציבור), וטמא מת אסור מדרבנן להיכנס אפילו לחיל שהוא מחנה לוויה – כגזירת יהושפט ב'חצר החדשה' המבוארת במסכת יבמות (ז' ע\"ב) שטמא מת אל ייכנס למחנה לוויה. ומאחר שאפילו החלק של לשכת הגזית שהיה בנוי בחול עמד בתחומי החיל (כמבואר במסכת מידות), לא יכלו חכמי הסנהדרין באותה שנה להיכנס ללשכת הגזית ולתקן תקנה בתוקף של 'לא תסור', והוכרחו להמתין עד 'לשנה אחרת' כשנטהרו מטומאתם וחזרה סנהדרין למקומה בלשכת הגזית!"
+      "biur_he": "ומעתה מתיישב מאליו מדוע המתינו בחנוכה ורק 'לשנה אחרת קבעום': בשנה הראשונה בעת הנס היו כולם טמאי מתים מן המלחמה (כמבואר בסוגיית טומאה הותרה בציבור), וטמא מת אסור מדרבנן להיכנס אפילו לחיל שהוא מחנה לוויה – כגזירת יהושפט ב'חצר החדשה' המבוארת במסכת יבמות (ז' ע\"ב) שטמא מת אל ייכנס למחנה לוויה. ומאחר שאפילו החלק של לשכת הגזית שהיה בנוי בחול עמד בתחומי החיל (כמבואר במסכת מידות), לא יכלו חכמי הסנהדרין באותה שנה להיכנס ללשכת הגזית ולתקן תקנה בתוקף של 'לא תסור', והוכרחו להמתין עד 'לשנה אחרת' כשנטהרו מטומאתם וחזרה סנהדרין למקומה בלשכת הגזית!",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 15,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 36,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 230,
+            "replace_len": 0,
+            "text": "."
+          },
+          {
+            "raw_pos": 295,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 366,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      }
     },
     {
       "seg_index": 4,
@@ -374,7 +564,56 @@
           "expanded_he": "הפירוש"
         }
       ],
-      "biur_he": "עוד יש ליישב זאת בדרך שנייה על פי החסידות: שמעתי בשם האדמו\"ר בעל ה'חידושי הרי\"ם' מגור זצ\"ל (וכן משמע בזוהר הקדוש בפרשת אמור ובסוף כי תצא), שבכל הימים הטובים שבשנה מאירה הארה מן האור הגנוז שנברא ביום הראשון למעשה בראשית, שעליו נאמר 'וירא אלוקים את האור כי טוב' (ומכאן שמם 'ימים טובים'). בכל מועדי התורה ממשיכים הארה זו על ידי עצם קדושת היום האסור במלאכה או על ידי מצוות הרגל; ואילו בחנוכה – שאין בו איסור עשיית מלאכה כפירוש רש\"י – מתפרש מאמר הגמרא 'קבעום ועשאום ימים טובים בהלל ובהודאה' כחוזר לפניו ולאחריו: 'עשאום ימים טובים' להמשיך בהם את האור הגנוז – או מכוח 'קבעום' במצוות הדלקת הנרות, או מכוח 'בהלל ובהודאה', שכפי עוצמת רגש ההלל וההודאה שבלב האדם כן ממשיך הוא על עצמו מהארת האור שנברא ביום הראשון."
+      "biur_he": "עוד יש ליישב זאת בדרך שנייה על פי החסידות: שמעתי בשם האדמו\"ר בעל ה'חידושי הרי\"ם' מגור זצ\"ל (וכן משמע בזוהר הקדוש בפרשת אמור ובסוף כי תצא), שבכל הימים הטובים שבשנה מאירה הארה מן האור הגנוז שנברא ביום הראשון למעשה בראשית, שעליו נאמר 'וירא אלוקים את האור כי טוב' (ומכאן שמם 'ימים טובים'). בכל מועדי התורה ממשיכים הארה זו על ידי עצם קדושת היום האסור במלאכה או על ידי מצוות הרגל; ואילו בחנוכה – שאין בו איסור עשיית מלאכה כפירוש רש\"י – מתפרש מאמר הגמרא 'קבעום ועשאום ימים טובים בהלל ובהודאה' כחוזר לפניו ולאחריו: 'עשאום ימים טובים' להמשיך בהם את האור הגנוז – או מכוח 'קבעום' במצוות הדלקת הנרות, או מכוח 'בהלל ובהודאה', שכפי עוצמת רגש ההלל וההודאה שבלב האדם כן ממשיך הוא על עצמו מהארת האור שנברא ביום הראשון.",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 144,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 159,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 187,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 322,
+            "replace_len": 0,
+            "text": "."
+          },
+          {
+            "raw_pos": 403,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 404,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 439,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 534,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 624,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      }
     },
     {
       "seg_index": 5,
@@ -447,34 +686,64 @@
           "expanded_he": "ואם כן"
         }
       ],
-      "biur_he": "והנה בירושלמי (פסחים פ\"ד ה\"א) הקשו: מאחר שיום שאדם מקריב בו קרבן הוא יום טוב שלו ואסור בעשיית מלאכה, היאך מותרים ישראל בעשיית מלאכה בכל ימות השנה והרי מקריבים בכל יום קרבן תמיד עבור כל ישראל? ותירץ הירושלמי שמאחר שכתוב 'ואספת דגנך' התירה התורה מלאכה בקרבן תמיד שמצוי בכל יום. נמצא שבדבר שאינו מצוי בכל יום – כגון חנוכת המזבח והמקדש (כדוגמת חנוכת הבית בימי שלמה המלך) – ודאי אסורים בעשיית מלאכה מעיקר הדין! ממילא, בשנה הראשונה של נס חנוכה שבה חנכו החשמונאים את המזבח (כמובא בפסיקתא), היו שמונת הימים ההם ימים טובים גמורים האסורים בעשיית מלאכה, וקיבלו ישראל את הארת האור הגנוז מצד עצם קדושת היום; ורק 'לשנה אחרת', כששוב לא היתה חנוכת המזבח ומלאכה היתה מותרת, הוצרכו החכמים לתקן קביעות חדשה להמשכת האור הגנוז על ידי מצוות הנרות וההלל וההודאה."
+      "biur_he": "והנה בירושלמי (פסחים פ\"ד ה\"א) הקשו: מאחר שיום שאדם מקריב בו קרבן הוא יום טוב שלו ואסור בעשיית מלאכה, היאך מותרים ישראל בעשיית מלאכה בכל ימות השנה והרי מקריבים בכל יום קרבן תמיד עבור כל ישראל? ותירץ הירושלמי שמאחר שכתוב 'ואספת דגנך' התירה התורה מלאכה בקרבן תמיד שמצוי בכל יום. נמצא שבדבר שאינו מצוי בכל יום – כגון חנוכת המזבח והמקדש (כדוגמת חנוכת הבית בימי שלמה המלך) – ודאי אסורים בעשיית מלאכה מעיקר הדין! ממילא, בשנה הראשונה של נס חנוכה שבה חנכו החשמונאים את המזבח (כמובא בפסיקתא), היו שמונת הימים ההם ימים טובים גמורים האסורים בעשיית מלאכה, וקיבלו ישראל את הארת האור הגנוז מצד עצם קדושת היום; ורק 'לשנה אחרת', כששוב לא היתה חנוכת המזבח ומלאכה היתה מותרת, הוצרכו החכמים לתקן קביעות חדשה להמשכת האור הגנוז על ידי מצוות הנרות וההלל וההודאה.",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 18,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 144,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 315,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 408,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 523,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      }
     }
   ],
   "citations": [
     {
-      "citation_id": "cit-chanukah-5672-04-02",
+      "citation_id": "cit-chanukah-5672-04-s02-01",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 10,
-        "char_end": 33,
-        "exact_text": "קבעום ועשאום ימים טובים"
+        "char_start": 0,
+        "char_end": 46,
+        "exact_text": "לשנה אחרת קבעום ועשאום ימים טובים בהלל ובהודאה"
       },
       "category": "bavli",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "שבת כ״א ע״ב",
-      "sefaria_ref": "Shabbat 21b:11",
-      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.11",
-      "canonical_excerpt_he": "לְשָׁנָה אַחֶרֶת קְבָעוּם וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל וּבְהוֹדָאָה",
+      "sefaria_ref": "Shabbat 21b:10",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.10",
+      "canonical_excerpt_he": "...חֲנוּכָּה? דְּתָנוּ רַבָּנַן: בְּכ״ה בְּכִסְלֵיו יוֹמֵי דַחֲנוּכָּה תְּמָנְיָא אִינּוּן דְּלָא לְמִסְפַּד בְּהוֹן וּדְלָא לְהִתְעַנּוֹת בְּהוֹן. שֶׁכְּשֶׁנִּכְנְסוּ יְוָוֽנִים לַהֵיכָל טִמְּאוּ כׇּל הַשְּׁמָנִים שֶׁבַּהֵיכָל. וּכְשֶׁגָּבְרָה מַלְכוּת בֵּית חַשְׁמוֹנַאי וְנִצְּחוּם, בָּדְקוּ וְלֹא מָצְאוּ אֶלָּא פַּךְ אֶחָד שֶׁל שֶׁמֶן שֶׁהָיָה מוּנָּח בְּחוֹתָמוֹ שֶׁל כֹּהֵן גָּדוֹל, וְלֹא הָיָה בּוֹ אֶלָּא לְהַדְלִיק יוֹם אֶחָד. נַעֲשָׂה בּוֹ נֵס וְהִדְלִיקוּ מִמֶּנּוּ שְׁמוֹנָה יָמִים. לְשָׁנָה אַחֶרֶת קְבָעוּם וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "בגמרא שלפנינו נאמר 'בהלל והודאה' ללא בי\"ת בתיבת 'והודאה'"
       },
       "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.96,
-        "audit_id": "aud-cit-chanukah-5672-04-02"
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5672-04-s02-01"
       }
     },
     {
@@ -505,47 +774,153 @@
       }
     },
     {
-      "citation_id": "cit-chanukah-5672-04-01",
+      "citation_id": "cit-chanukah-5672-04-s02-02",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 851,
-        "char_end": 881,
-        "exact_text": "לא תסור מדאורייתא כמו נר חנוכה"
+        "char_start": 178,
+        "char_end": 189,
+        "exact_text": "קיימו וקבלו"
       },
-      "category": "bavli",
-      "citation_mode": "paraphrase",
-      "usage_role": "opening_catalyst",
-      "display_ref_he": "סוכה מ״ו ע״א",
-      "sefaria_ref": "Sukkah 46a:9",
-      "sefaria_url": "https://www.sefaria.org/Sukkah_46a.9",
-      "canonical_excerpt_he": "וּמַאי מְבָרֵךְ: ״בָּרוּךְ ... אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ לְהַדְלִיק נֵר (שֶׁל) חֲנוּכָּה״. וְהֵיכָן צִוָּנוּ? מִ״לֹּא תָּסוּר״. וְרַב נַחְמָן בַּר יִצְחָק אָמַר: ״שְׁאַל אָבִיךָ וְיַגֵּדְךָ״.",
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "diyuk_wording",
+      "display_ref_he": "אסתר ט׳:כ״ז",
+      "sefaria_ref": "Esther 9:27",
+      "sefaria_url": "https://www.sefaria.org/Esther_9.27",
+      "canonical_excerpt_he": "קִיְּמ֣וּ (וקבל) [וְקִבְּל֣וּ] הַיְּהוּדִים֩ ׀ עֲלֵיהֶ֨ם ׀ וְעַל־זַרְעָ֜ם וְעַ֨ל כׇּל־הַנִּלְוִ֤ים עֲלֵיהֶם֙ וְלֹ֣א יַעֲב֔וֹר לִהְי֣וֹת עֹשִׂ֗ים אֵ֣ת שְׁנֵ֤י הַיָּמִים֙ הָאֵ֔לֶּה כִּכְתָבָ֖ם וְכִזְמַנָּ֑ם בְּכׇל־שָׁנָ֖ה וְשָׁנָֽה׃",
       "diyuk_check": {
-        "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בנוסח ספריא (וכן במקבילה בשבת כג ע״א): 'והיכן צונו? מ״לא תסור״' (במקום 'והיכן צוני ולא תסור')."
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "באסתר ט, כז: קִיְּמוּ וְקִבְּלוּ"
       },
       "verification": {
         "status": "verified_girsa_variant",
         "method": "context_free_verifier_agent",
-        "confidence": 0.85,
-        "audit_id": "aud-cit-chanukah-5672-04-01"
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5672-04-s02-02"
       }
     },
     {
-      "citation_id": "cit-chanukah-5672-04-03",
-      "seg_index": 4,
+      "citation_id": "cit-chanukah-5672-04-s02-03",
+      "seg_index": 2,
       "source_anchor": {
-        "char_start": 404,
-        "char_end": 427,
-        "exact_text": "קבעום ועשאום ימים טובים"
+        "char_start": 191,
+        "char_end": 203,
+        "exact_text": "וקבל היהודים"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "אסתר ט׳:כ״ג",
+      "sefaria_ref": "Esther 9:23",
+      "sefaria_url": "https://www.sefaria.org/Esther_9.23",
+      "canonical_excerpt_he": "וְקִבֵּל֙ הַיְּהוּדִ֔ים אֵ֥ת אֲשֶׁר־הֵחֵ֖לּוּ לַעֲשׂ֑וֹת וְאֵ֛ת אֲשֶׁר־כָּתַ֥ב מׇרְדֳּכַ֖י אֲלֵיהֶֽם׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "באסתר ט, כג: וְקִבֵּל הַיְּהוּדִים"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5672-04-s02-03"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-04-s02-04",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 294,
+        "char_end": 318,
+        "exact_text": "בש\"ס והיכן צוני ולא תסור"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת כ״ג ע״א",
+      "sefaria_ref": "Shabbat 23a",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_23a",
+      "canonical_excerpt_he": "...קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ לְהַדְלִיק נֵר שֶׁל חֲנוּכָּה״. וְהֵיכָן צִוָּנוּ? רַב אַוְיָא אָמַר: מִ״לֹּא תָסוּר״. רַב נְחֶמְיָה אָמַר: ״שְׁאַל אָבִיךָ וְיַגֵּדְךָ זְקֵנֶיךָ וְיֹאמְרוּ לָךְ״. מֵתִיב רַב עַמְרָם: הַדְּמַאי, מְעָרְבִין בּוֹ וּמִשְׁתַּתְּפִין בּוֹ וּמְבָרְכִין עָלָיו וּמְזַמְּנִין עָלָיו וּמַפְרִישִׁין אוֹתוֹ עָרוֹם וּבֵין הַשְּׁמָשׁוֹת. וְאִי אָמְרַתְּ כׇּל מִדְּרַבָּנַן בָּעֵי בְּרָכָה, הָכָא כִּי קָאֵי עָרוֹם הֵיכִי מְבָרֵךְ? וְהָא בָּעֵינַן וְהָיָה מַחֲנֶיךָ קָדוֹשׁ — וְלֵיכָּא! אָמַר אַבָּיֵי: וַדַּאי דְּדִבְרֵיהֶם בָּעֵי...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בגמרא: \"והיכן צונו\", ובשם משמואל: \"והיכן צוני\"."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5672-04-s02-04"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-04-s02-05",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 325,
+        "char_end": 352,
+        "exact_text": "לא תסור נאמר בפרשת זקן ממרא"
+      },
+      "category": "tanach",
+      "citation_mode": "explicit_locus",
+      "usage_role": "proof_text",
+      "display_ref_he": "דברים י״ז:ח׳–י״א",
+      "sefaria_ref": "Deuteronomy 17:8-11",
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_17.8",
+      "canonical_excerpt_he": "...בִּשְׁעָרֶ֑יךָ וְקַמְתָּ֣ וְעָלִ֔יתָ אֶ֨ל־הַמָּק֔וֹם אֲשֶׁ֥ר יִבְחַ֛ר יְהֹוָ֥ה אֱלֹהֶ֖יךָ בּֽוֹ׃ וּבָאתָ֗ אֶל־הַכֹּהֲנִים֙ הַלְוִיִּ֔ם וְאֶ֨ל־הַשֹּׁפֵ֔ט אֲשֶׁ֥ר יִהְיֶ֖ה בַּיָּמִ֣ים הָהֵ֑ם וְדָרַשְׁתָּ֙ וְהִגִּ֣ידוּ לְךָ֔ אֵ֖ת דְּבַ֥ר הַמִּשְׁפָּֽט׃ וְעָשִׂ֗יתָ עַל־פִּ֤י הַדָּבָר֙ אֲשֶׁ֣ר יַגִּ֣ידֽוּ לְךָ֔ מִן־הַמָּק֣וֹם הַה֔וּא אֲשֶׁ֖ר יִבְחַ֣ר יְהֹוָ֑ה וְשָׁמַרְתָּ֣ לַעֲשׂ֔וֹת כְּכֹ֖ל אֲשֶׁ֥ר יוֹרֽוּךָ׃ עַל־פִּ֨י הַתּוֹרָ֜ה אֲשֶׁ֣ר יוֹר֗וּךָ וְעַל־הַמִּשְׁפָּ֛ט אֲשֶׁר־יֹאמְר֥וּ לְךָ֖ תַּעֲשֶׂ֑ה לֹ֣א תָס֗וּר מִן־הַדָּבָ֛ר אֲשֶׁר־יַגִּ֥ידֽוּ לְךָ֖...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5672-04-s02-05"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-04-s02-06",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 362,
+        "char_end": 372,
+        "exact_text": "וקמת ועלית"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "דברים י״ז:ח׳",
+      "sefaria_ref": "Deuteronomy 17:8",
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_17.8",
+      "canonical_excerpt_he": "כִּ֣י יִפָּלֵא֩ מִמְּךָ֨ דָבָ֜ר לַמִּשְׁפָּ֗ט בֵּֽין־דָּ֨ם ׀ לְדָ֜ם בֵּֽין־דִּ֣ין לְדִ֗ין וּבֵ֥ין נֶ֙גַע֙ לָנֶ֔גַע דִּבְרֵ֥י רִיבֹ֖ת בִּשְׁעָרֶ֑יךָ וְקַמְתָּ֣ וְעָלִ֔יתָ אֶ֨ל־הַמָּק֔וֹם אֲשֶׁ֥ר יִבְחַ֛ר יְהֹוָ֥ה אֱלֹהֶ֖יךָ בּֽוֹ׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5672-04-s02-06"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-04-s02-07",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 373,
+        "char_end": 389,
+        "exact_text": "מלמד שהמקום גורם"
       },
       "category": "bavli",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "שבת כ״א ע״ב",
-      "sefaria_ref": "Shabbat 21b:11",
-      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.11",
-      "canonical_excerpt_he": "לְשָׁנָה אַחֶרֶת קְבָעוּם וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל וּבְהוֹדָאָה",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "סנהדרין י״ד ע״ב",
+      "sefaria_ref": "Sanhedrin 14b 4",
+      "sefaria_url": "https://www.sefaria.org/Sanhedrin_14b_4",
+      "canonical_excerpt_he": "אָמַר רַב יוֹסֵף: תָּא שְׁמַע, מְצָאָן אַבֵּית פַּגֵּי וְהִמְרָה עֲלֵיהֶן, יָכוֹל תְּהֵא הַמְרָאָתוֹ הַמְרָאָה? תַּלְמוּד לוֹמַר: ״וְקַמְתָּ וְעָלִיתָ אֶל הַמָּקוֹם״, מְלַמֵּד שֶׁהַמָּקוֹם גּוֹרֵם.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
@@ -553,8 +928,427 @@
       "verification": {
         "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.96,
-        "audit_id": "aud-cit-chanukah-5672-04-03"
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5672-04-s02-07"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-04-s02-09",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 457,
+        "char_end": 548,
+        "exact_text": "ועשית על פי הדבר אשר יגידו לך מן המקום ההוא וגו' עד לא תסור מן הדבר אשר יגידו לך ימין ושמאל"
+      },
+      "category": "tanach",
+      "citation_mode": "composite_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "דברים י״ז:י׳–י״א",
+      "sefaria_ref": "Deuteronomy 17:10-11",
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_17.10",
+      "canonical_excerpt_he": "וְעָשִׂ֗יתָ עַל־פִּ֤י הַדָּבָר֙ אֲשֶׁ֣ר יַגִּ֣ידֽוּ לְךָ֔ מִן־הַמָּק֣וֹם הַה֔וּא אֲשֶׁ֖ר יִבְחַ֣ר יְהֹוָ֑ה וְשָׁמַרְתָּ֣ לַעֲשׂ֔וֹת כְּכֹ֖ל אֲשֶׁ֥ר יוֹרֽוּךָ׃ עַל־פִּ֨י הַתּוֹרָ֜ה אֲשֶׁ֣ר יוֹר֗וּךָ וְעַל־הַמִּשְׁפָּ֛ט אֲשֶׁר־יֹאמְר֥וּ לְךָ֖ תַּעֲשֶׂ֑ה לֹ֣א תָס֗וּר מִן־הַדָּבָ֛ר אֲשֶׁר־יַגִּ֥ידֽוּ לְךָ֖ יָמִ֥ין וּשְׂמֹֽאל׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בדברים יז, יא: יָמִין וּשְׂמֹאל"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5672-04-s02-09"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-04-s02-10",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 748,
+        "char_end": 801,
+        "exact_text": "ובסוכה מייתי עלה הא דמברכין אנר חנוכה והיכן צוני וכו'"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "סוכה מ״ו ע״א",
+      "sefaria_ref": "Sukkah 46a:9",
+      "sefaria_url": "https://www.sefaria.org/Sukkah_46a.9",
+      "canonical_excerpt_he": "וּמַאי מְבָרֵךְ: ״בָּרוּךְ ... אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ לְהַדְלִיק נֵר (שֶׁל) חֲנוּכָּה״. וְהֵיכָן צִוָּנוּ? מִ״לֹּא תָּסוּר״. וְרַב נַחְמָן בַּר יִצְחָק אָמַר: ״שְׁאַל אָבִיךָ וְיַגֵּדְךָ״.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5672-04-s02-10"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-04-s02-11",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 905,
+        "char_end": 966,
+        "exact_text": "דמשחרב בהמ\"ק התקין ריב\"ז שיהא לולב ניטל במדינה שבעה זכר למקדש"
+      },
+      "category": "mishnah_tosefta",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "משנה סוכה ג׳:י״ב",
+      "sefaria_ref": "Mishnah Sukkah 3:12",
+      "sefaria_url": "https://www.sefaria.org/Mishnah_Sukkah_3.12",
+      "canonical_excerpt_he": "בָּרִאשׁוֹנָה הָיָה לוּלָב נִטָּל בַּמִּקְדָּשׁ שִׁבְעָה, וּבַמְּדִינָה יוֹם אֶחָד. מִשֶּׁחָרַב בֵּית הַמִּקְדָּשׁ, הִתְקִין רַבָּן יוֹחָנָן בֶּן זַכַּאי שֶׁיְּהֵא לוּלָב נִטָּל בַּמְּדִינָה שִׁבְעָה, זֵכֶר לַמִּקְדָשׁ. וְשֶׁיְּהֵא יוֹם הָנֵף כֻּלּוֹ אָסוּר:",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5672-04-s02-11"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-04-s02-13",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1225,
+        "char_end": 1280,
+        "exact_text": "כבמשנה ריש פ\"ד דר\"ה ועוד זאת היתה ירושלים יתירה על יבנה"
+      },
+      "category": "mishnah_tosefta",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "משנה ראש השנה ד׳:ב׳",
+      "sefaria_ref": "Mishnah Rosh Hashanah 4:2",
+      "sefaria_url": "https://www.sefaria.org/Mishnah_Rosh_Hashanah_4.2",
+      "canonical_excerpt_he": "וְעוֹד זֹאת הָיְתָה יְרוּשָׁלַיִם יְתֵרָה עַל יַבְנֶה, שֶׁכָּל עִיר שֶׁהִיא רוֹאָה וְשׁוֹמַעַת וּקְרוֹבָה וִיכוֹלָה לָבֹא, תּוֹקְעִין. וּבְיַבְנֶה לֹא הָיוּ תוֹקְעִין אֶלָּא בְּבֵית דִּין בִּלְבָד:",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5672-04-s02-13"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-04-s02-15",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1551,
+        "char_end": 1566,
+        "exact_text": "זכירת מחית עמלק"
+      },
+      "category": "tanach",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "דברים כ״ה:י״ז–י״ט",
+      "sefaria_ref": "Deuteronomy 25:17-19",
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_25.17",
+      "canonical_excerpt_he": "זָכ֕וֹר אֵ֛ת אֲשֶׁר־עָשָׂ֥ה לְךָ֖ עֲמָלֵ֑ק בַּדֶּ֖רֶךְ בְּצֵאתְכֶ֥ם מִמִּצְרָֽיִם׃ אֲשֶׁ֨ר קָֽרְךָ֜ בַּדֶּ֗רֶךְ וַיְזַנֵּ֤ב בְּךָ֙ כׇּל־הַנֶּחֱשָׁלִ֣ים אַֽחֲרֶ֔יךָ וְאַתָּ֖ה עָיֵ֣ף וְיָגֵ֑עַ וְלֹ֥א יָרֵ֖א אֱלֹהִֽים׃ וְהָיָ֡ה בְּהָנִ֣יחַ יְהֹוָ֣ה אֱלֹהֶ֣יךָ ׀ לְ֠ךָ֠ מִכׇּל־אֹ֨יְבֶ֜יךָ מִסָּבִ֗יב בָּאָ֙רֶץ֙ אֲשֶׁ֣ר יְהֹוָה־אֱ֠לֹהֶ֠יךָ נֹתֵ֨ן לְךָ֤ נַחֲלָה֙ לְרִשְׁתָּ֔הּ תִּמְחֶה֙ אֶת־זֵ֣כֶר עֲמָלֵ֔ק מִתַּ֖חַת הַשָּׁמָ֑יִם לֹ֖א תִּשְׁכָּֽח׃ {פ}",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5672-04-s02-15"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-04-s02-16",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1567,
+        "char_end": 1595,
+        "exact_text": "ובירושלמי שהמגילה נתנה מסיני"
+      },
+      "category": "yerushalmi",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "ירושלמי מגילה א׳:ה׳:ד׳",
+      "sefaria_ref": "Jerusalem Talmud Megillah 1:5:4",
+      "sefaria_url": "https://www.sefaria.org/Jerusalem_Talmud_Megillah_1.5.4",
+      "canonical_excerpt_he": "...יְהוּשֻׁעַ בֶּן לֵוִי אָמְרוּ. הַמְגִילָּה הַזֹּאת נֶאֶמְרָה לָמֹשֶׁה מִסִּינַי. אֶלָּא שֶׁאֵין מוּקְדָּם וּמְאוּחָר בַּתּוֹרָה. רִבִּי יוֹחָנָן וְרִבִּי שִׁמְעוֹן בֶּן לָקִישׁ. רִבִּי יוֹחָנָן אָמַר. הַנְּבִיאִים וְהַכְּתוּבִּים עֲתִידֵין לִיבָּטֵל. וַחֲמֵשֶׁת סִיפְרֵי תוֹרָה אֵינָן עֲתִידֵין לִיבָּטֵל. מַה טַעֶמָא. קוֹל גָּדוֹל וְלֹא יָסָף. רִבִּי שִׁמְעוֹן בֶּן לָקִישׁ אָמַר. אַף מְגִילַּת אֶסְתֵּר וַהֲלָכוֹת אֵינָן עֲתִידֵין לִיבָּטֵל. נְאֱמַר כָּאן קוֹל גָּדוֹל וְלֹא יָסָף. וְנֶאֱמַר לְהַלָּן וְזִכְרָם לֹא יָסוּף מִזַּרְעָם. הֲלָכוֹת. הֲלִיכוֹת...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5672-04-s02-16"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-04-s02-18",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1646,
+        "char_end": 1674,
+        "exact_text": "בגמ' מנלן שמברכין והיכן צוני"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת כ״ג ע״א",
+      "sefaria_ref": "Shabbat 23a 7",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_23a_7",
+      "canonical_excerpt_he": "מַאי מְבָרֵךְ? — מְבָרֵךְ: ״אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ לְהַדְלִיק נֵר שֶׁל חֲנוּכָּה״. וְהֵיכָן צִוָּנוּ? רַב אַוְיָא אָמַר: מִ״לֹּא תָסוּר״. רַב נְחֶמְיָה אָמַר: ״שְׁאַל אָבִיךָ וְיַגֵּדְךָ זְקֵנֶיךָ וְיֹאמְרוּ לָךְ״.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5672-04-s02-18"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-04-s03-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 15,
+        "char_end": 36,
+        "exact_text": "דלשנה אחרת קבעום וכו'"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת כ״א ע״ב",
+      "sefaria_ref": "Shabbat 21b:10",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.10",
+      "canonical_excerpt_he": "...חֲנוּכָּה? דְּתָנוּ רַבָּנַן: בְּכ״ה בְּכִסְלֵיו יוֹמֵי דַחֲנוּכָּה תְּמָנְיָא אִינּוּן דְּלָא לְמִסְפַּד בְּהוֹן וּדְלָא לְהִתְעַנּוֹת בְּהוֹן. שֶׁכְּשֶׁנִּכְנְסוּ יְוָוֽנִים לַהֵיכָל טִמְּאוּ כׇּל הַשְּׁמָנִים שֶׁבַּהֵיכָל. וּכְשֶׁגָּבְרָה מַלְכוּת בֵּית חַשְׁמוֹנַאי וְנִצְּחוּם, בָּדְקוּ וְלֹא מָצְאוּ אֶלָּא פַּךְ אֶחָד שֶׁל שֶׁמֶן שֶׁהָיָה מוּנָּח בְּחוֹתָמוֹ שֶׁל כֹּהֵן גָּדוֹל, וְלֹא הָיָה בּוֹ אֶלָּא לְהַדְלִיק יוֹם אֶחָד. נַעֲשָׂה בּוֹ נֵס וְהִדְלִיקוּ מִמֶּנּוּ שְׁמוֹנָה יָמִים. לְשָׁנָה אַחֶרֶת קְבָעוּם וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5672-04-s03-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-04-s03-03",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 254,
+        "char_end": 321,
+        "exact_text": "כבש\"ס יבמות חצר החדשה שחידשו בה דבר ואמרו טמא מת אל יכנס למחנה לוי'"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "יבמות ז׳ ע״ב",
+      "sefaria_ref": "Yevamot 7b 7",
+      "sefaria_url": "https://www.sefaria.org/Yevamot_7b_7",
+      "canonical_excerpt_he": "שֶׁנֶּאֱמַר: ״וַיַּעֲמוֹד יְהוֹשָׁפָט בִּקְהַל יְהוּדָה לִפְנֵי הֶחָצֵר הַחֲדָשָׁה״. מַאי ״חָצֵר הַחֲדָשָׁה״? אָמַר (רַבִּי יוֹחָנָן): שֶׁחִדְּשׁוּ בָּהּ דְּבָרִים, וְאָמְרוּ: טְבוּל יוֹם לֹא יִכָּנֵס לְמַחֲנֵה לְוִיָּה.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5672-04-s03-03"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-04-s04-02",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 75,
+        "char_end": 81,
+        "exact_text": "כי טוב"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית א׳:ד׳",
+      "sefaria_ref": "Genesis 1:4",
+      "sefaria_url": "https://www.sefaria.org/Genesis_1.4",
+      "canonical_excerpt_he": "וַיַּ֧רְא אֱלֹהִ֛ים אֶת־הָא֖וֹר כִּי־ט֑וֹב וַיַּבְדֵּ֣ל אֱלֹהִ֔ים בֵּ֥ין הָא֖וֹר וּבֵ֥ין הַחֹֽשֶׁךְ׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5672-04-s04-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-04-s04-01",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 12,
+        "char_end": 122,
+        "exact_text": "דהנה בכל ימים טובים יש בהם הארה מאור שנברא ביום ראשון שנאמר בו כי טוב, כן שמעתי בשם אדומו\"ר הרי\"ם זצללה\"ה מגור"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "חידושי הרי\"ם",
+      "sefaria_ref": "External:חידושי הרי\"ם",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5672-04-s04-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-04-s04-04",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 159,
+        "char_end": 187,
+        "exact_text": "עשאום ימים טובים בהלל והודאה"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת כ״א ע״ב",
+      "sefaria_ref": "Shabbat 21b:10",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.10",
+      "canonical_excerpt_he": "...חֲנוּכָּה? דְּתָנוּ רַבָּנַן: בְּכ״ה בְּכִסְלֵיו יוֹמֵי דַחֲנוּכָּה תְּמָנְיָא אִינּוּן דְּלָא לְמִסְפַּד בְּהוֹן וּדְלָא לְהִתְעַנּוֹת בְּהוֹן. שֶׁכְּשֶׁנִּכְנְסוּ יְוָוֽנִים לַהֵיכָל טִמְּאוּ כׇּל הַשְּׁמָנִים שֶׁבַּהֵיכָל. וּכְשֶׁגָּבְרָה מַלְכוּת בֵּית חַשְׁמוֹנַאי וְנִצְּחוּם, בָּדְקוּ וְלֹא מָצְאוּ אֶלָּא פַּךְ אֶחָד שֶׁל שֶׁמֶן שֶׁהָיָה מוּנָּח בְּחוֹתָמוֹ שֶׁל כֹּהֵן גָּדוֹל, וְלֹא הָיָה בּוֹ אֶלָּא לְהַדְלִיק יוֹם אֶחָד. נַעֲשָׂה בּוֹ נֵס וְהִדְלִיקוּ מִמֶּנּוּ שְׁמוֹנָה יָמִים. לְשָׁנָה אַחֶרֶת קְבָעוּם וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בש\"ס: וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל וְהוֹדָאָה"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5672-04-s04-04"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-04-s04-07",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 404,
+        "char_end": 439,
+        "exact_text": "קבעום ועשאום ימים טובים בהלל והודאה"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת כ״א ע״ב",
+      "sefaria_ref": "Shabbat 21b:10",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.10",
+      "canonical_excerpt_he": "...חֲנוּכָּה? דְּתָנוּ רַבָּנַן: בְּכ״ה בְּכִסְלֵיו יוֹמֵי דַחֲנוּכָּה תְּמָנְיָא אִינּוּן דְּלָא לְמִסְפַּד בְּהוֹן וּדְלָא לְהִתְעַנּוֹת בְּהוֹן. שֶׁכְּשֶׁנִּכְנְסוּ יְוָוֽנִים לַהֵיכָל טִמְּאוּ כׇּל הַשְּׁמָנִים שֶׁבַּהֵיכָל. וּכְשֶׁגָּבְרָה מַלְכוּת בֵּית חַשְׁמוֹנַאי וְנִצְּחוּם, בָּדְקוּ וְלֹא מָצְאוּ אֶלָּא פַּךְ אֶחָד שֶׁל שֶׁמֶן שֶׁהָיָה מוּנָּח בְּחוֹתָמוֹ שֶׁל כֹּהֵן גָּדוֹל, וְלֹא הָיָה בּוֹ אֶלָּא לְהַדְלִיק יוֹם אֶחָד. נַעֲשָׂה בּוֹ נֵס וְהִדְלִיקוּ מִמֶּנּוּ שְׁמוֹנָה יָמִים. לְשָׁנָה אַחֶרֶת קְבָעוּם וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בש\"ס: קְבָעוּם וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל וְהוֹדָאָה"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5672-04-s04-07"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-04-s05-01",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 144,
+        "exact_text": "והנה בירושלמי הקשה היאך מותרין תמיד בעשיית מלאכה הלא ביום שאדם מקריב קרבן אסור בעשיית מלאכה ובכל יום מקריבין תמידין, ותירץ משום דכתיב ואספת דגנך"
+      },
+      "category": "yerushalmi",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "ירושלמי פסחים ד׳:א׳",
+      "sefaria_ref": "Jerusalem Talmud Pesachim 4:1",
+      "sefaria_url": "https://www.sefaria.org/Jerusalem_Talmud_Pesachim_4.1",
+      "canonical_excerpt_he": "...הָאוֹמֵר. הֲרֵי עָלַי עֵצִים לַמִּזְבֵּחַ וְגִיזִירִים לַמַּעֲרָכָה. אָסוּר בְהֶסְפֵּד וְתַעֲנִית וּמִלַּעֲשׂוֹת מְלָאכָה בוֹ בַיּוֹם. אָמַר רִבִּי יוֹנָה. אִילֵּין תְּמִידִין קָרְבְּנוֹתֵיהֶן שֶׁלְכָּל יִשְׂרָאֵל אִינּוּן. אִם יִהְיוּ כָל יִשְׂרָאֵל עוֹלִין לִירוּשָׁלִַם. לֵית כְּתִיב אֶלָּא שָׁלוֹשׁ פְּעָמִים בַּשָּׁנָה יֵרָאֶה כָל זְכוּרְךָ. אִם יִהְיוּ כָל יִשְׂרָאֵל יוֹשְׁבִין וּבְטֵילִין. וְהָכְתִיב וְאָסַפְתָּ דְגָנֶךָ. מִי אוֹסֵף לָהֶן אֶת הַדָּגָן. אֶלָּא שֶׁהִתְקִינוּ הַנְּבִיאִים הָרִאשׁוֹנִים עֶשְׂרִים וְאַרְבַּע מִשְׁמָרוֹת. עַל כָּל...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5672-04-s05-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-04-s05-02",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 134,
+        "char_end": 144,
+        "exact_text": "ואספת דגנך"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "דברים י״א:י״ד",
+      "sefaria_ref": "Deuteronomy 11:14",
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_11.14",
+      "canonical_excerpt_he": "וְנָתַתִּ֧י מְטַֽר־אַרְצְכֶ֛ם בְּעִתּ֖וֹ יוֹרֶ֣ה וּמַלְק֑וֹשׁ וְאָסַפְתָּ֣ דְגָנֶ֔ךָ וְתִירֹֽשְׁךָ֖ וְיִצְהָרֶֽךָ׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5672-04-s05-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5672-04-s05-03",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 259,
+        "char_end": 315,
+        "exact_text": "שמצינו בימי שלמה שעשאוהו חג שבעת ימים ושבעת ימים י\"ד יום"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "מלכים א ח׳:ס״ה",
+      "sefaria_ref": "I Kings 8:65",
+      "sefaria_url": "https://www.sefaria.org/I_Kings_8.65",
+      "canonical_excerpt_he": "וַיַּ֣עַשׂ שְׁלֹמֹ֣ה בָעֵת־הַהִ֣יא ׀ אֶת־הֶחָ֡ג וְכׇל־יִשְׂרָאֵ֣ל עִמּוֹ֩ קָהָ֨ל גָּד֜וֹל מִלְּב֥וֹא חֲמָ֣ת ׀ עַד־נַ֣חַל מִצְרַ֗יִם לִפְנֵי֙ יְהֹוָ֣ה אֱלֹהֵ֔ינוּ שִׁבְעַ֥ת יָמִ֖ים וְשִׁבְעַ֣ת יָמִ֑ים אַרְבָּעָ֥ה עָשָׂ֖ר יֽוֹם׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5672-04-s05-03"
       }
     }
   ],

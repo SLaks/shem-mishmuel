@@ -134,7 +134,126 @@
         }
       ],
       "biur_he": "בגמרא נאמר: \"קבעום ועשאום ימים טובים בהלל והודאה\" – הרי שתיקנו חכמים בימי החנוכה שלוש מצוות: הדלקת נרות, קריאת ההלל ואמירת הודאה. וכבר דיברנו בעבר במהותן, ועתה נוסיף לבאר על פי מדרש בראשית רבה \"וחושך על פני תהום – זו מלכות יוון\", בצירוף דברי הרמ\"ז (רבי משה זכות) שתיבת \"חשך\" היא ראשי תיבות: חמור, שור, כלב! מכאן שבמלכות יוון שלטו שלוש קליפות אלו: \"חמור\" הוא קליפת ישמעאל שנאמר בו \"והוא יהיה פרא אדם\" (ומתרגם יונתן בן עוזיאל שהוא דומה ל\"ערוד\", חמור הבר), שעניינו הימשכות פרועה אחר תאוות מטונפות חוץ לגדר היישוב (\"אשר בשר חמורים בשרם\"); \"שור\" הוא קליפת עשיו כ\"שור המזיק\" שהוא ראש לאבות נזיקין בריש בבא קמא, שעניינו השחתה ורציחה (\"וכל קרני רשעים אגדע\"); ו\"כלב\" הוא היוצא מתוך הזדווגות שור וחמור כדברי הזוהר הקדוש, והוא קליפת עמלק – ושלושתם יחד נכללו בחושך מלכות יוון.",
-      "kinyan_prompt_he": "התבונן: כיצד חוברות יחד תאוות החומר (\"חמור\"), תוקפנות ההשחתה (\"שור\") וחוצפת השקר והליצנות (\"כלב\") ליצור את החושך המיוחד של תרבות יוון?"
+      "kinyan_prompt_he": "התבונן: כיצד חוברות יחד תאוות החומר (\"חמור\"), תוקפנות ההשחתה (\"שור\") וחוצפת השקר והליצנות (\"כלב\") ליצור את החושך המיוחד של תרבות יוון?",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 35,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 99,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 127,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 154,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 232,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 234,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 238,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 256,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 282,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 284,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 329,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 412,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 437,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 479,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 481,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 484,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 520,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 539,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 590,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 592,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 595,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 698,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      }
     },
     {
       "seg_index": 3,
@@ -175,7 +294,91 @@
           "expanded_he": "ראשי תיבות"
         }
       ],
-      "biur_he": "וכדי להבין כיצד התקבצו שלושתן במלכות יוון, יש להכיר חוק רוחני בארבע המלכויות: כל מלכות ומלכות כוללת בתוכה גם את הקליפה של המלכות שקדמה לה (ומשום כך המלכות הרביעית שקולה כנגד שלושתן ואף יתירה עליהן!). מלכות בבל הראשונה שורשה קליפת \"שור המזיק\", ולכן נקרא נבוכדנצר בכתוב \"משחית גוים\" כקרן השור שכוונתה להזיק, ובעונשו נאמר \"ועשבא כתורין יאכל\" (עשב כשורים יאכל). מלכות מדי השנייה שורשה העצמי הוא קליפת \"חמור\" שעניינה תאוות מטונפות כפי שהתגלה בסעודת אחשוורוש ובמעשה ושתי – אך מאחר שכללה גם את קליפת בבל שקדמה לה (\"שור המזיק\"), נספח אליה המן הרשע שביקש להשמיד להרוג ולאבד. ומלכות יוון השלישית שורשה העצמי הוא קליפת \"כלב\" – \"כלבין דחציפין\", קליפת עמלק הנמשל לכלב ברש\"י פרשת כי תצא (\"בא כלב ונשכו\") – והיא כללה בתוכה גם את שתי הקליפות של בבל ומדי שקדמו לה (שור וחמור), ונשלמו בה שלוש אותיות \"חשך\"!"
+      "biur_he": "וכדי להבין כיצד התקבצו שלושתן במלכות יוון, יש להכיר חוק רוחני בארבע המלכויות: כל מלכות ומלכות כוללת בתוכה גם את הקליפה של המלכות שקדמה לה (ומשום כך המלכות הרביעית שקולה כנגד שלושתן ואף יתירה עליהן!). מלכות בבל הראשונה שורשה קליפת \"שור המזיק\", ולכן נקרא נבוכדנצר בכתוב \"משחית גוים\" כקרן השור שכוונתה להזיק, ובעונשו נאמר \"ועשבא כתורין יאכל\" (עשב כשורים יאכל). מלכות מדי השנייה שורשה העצמי הוא קליפת \"חמור\" שעניינה תאוות מטונפות כפי שהתגלה בסעודת אחשוורוש ובמעשה ושתי – אך מאחר שכללה גם את קליפת בבל שקדמה לה (\"שור המזיק\"), נספח אליה המן הרשע שביקש להשמיד להרוג ולאבד. ומלכות יוון השלישית שורשה העצמי הוא קליפת \"כלב\" – \"כלבין דחציפין\", קליפת עמלק הנמשל לכלב ברש\"י פרשת כי תצא (\"בא כלב ונשכו\") – והיא כללה בתוכה גם את שתי הקליפות של בבל ומדי שקדמו לה (שור וחמור), ונשלמו בה שלוש אותיות \"חשך\"!",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 113,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 143,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 152,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 263,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 285,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 289,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 367,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 480,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 498,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 498,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 520,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 523,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 524,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 537,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 668,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 726,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      }
     },
     {
       "seg_index": 4,
@@ -320,7 +523,181 @@
           "expanded_he": "פרשת"
         }
       ],
-      "biur_he": "והנה לעומת שלוש קליפות אלו שבמלכות יוון ניצבים בקדושה שלושה עמודי עולם – דוד המלך, יוסף הצדיק ויעקב אבינו: א) לעומת קליפת \"חמור\" (תאווה גסה) עומד דוד המלך עליו השלום, שכל צימאונו ותשוקתו היו להידבק בקדושה עליונה (\"צמאה לך נפשי כמה לך בשרי\") ולהרוות כביכול להקב\"ה בשירות ותשבחות, והוא תיקון בחינת \"חמור\" בקדושה בהכנעתו העצומה לשאת עול שמים (\"יששכר חמור גרם... ויט שכמו לסבול\"), שעליו דרשו במדרש וישלח \"וחמור – זה מלך המשיח\". ב) לעומת קליפת \"שור\" המזיק עומד יוסף הצדיק שנאמר בו \"בכור שורו הדר לו\" (ובגמרא בבא קמא י״ז ע״ב ובמדרש: \"שור זה יוסף\" ומשוח מלחמה), שלבו היה תמיד מוגבה בדרכי ה' ובמאור פנים (\"נהירו דאנפין\"), ותחת להשחית כנבוכדנצר היה זן ומפרנס ומחיה את כל העולם בשנות הרעבון בבחינת \"ורב תבואות בכוח שור\". ג) ולעומת קליפת \"כלב\" שהיא עמלק עומד יעקב אבינו עליו השלום – כדברי אבי אדמו\"ר זצ\"ל שעמלק (מלשון עקלקלות) הוא ההיפך הגמור מיעקב הנקרא \"ישורון\" מלשון יושר, ומידתו של יעקב היא אמת מוחלטת (\"תתן אמת ליעקב\") לעומת עמלק שהוא שיא השקר והתרמית (ומכאן דברי רש\"י בפרשת זכור שאם שיקרת במידות ובמשקולות הוי דואג מגירוי האויב עמלק)."
+      "biur_he": "והנה לעומת שלוש קליפות אלו שבמלכות יוון ניצבים בקדושה שלושה עמודי עולם – דוד המלך, יוסף הצדיק ויעקב אבינו: א) לעומת קליפת \"חמור\" (תאווה גסה) עומד דוד המלך עליו השלום, שכל צימאונו ותשוקתו היו להידבק בקדושה עליונה (\"צמאה לך נפשי כמה לך בשרי\") ולהרוות כביכול להקב\"ה בשירות ותשבחות, והוא תיקון בחינת \"חמור\" בקדושה בהכנעתו העצומה לשאת עול שמים (\"יששכר חמור גרם... ויט שכמו לסבול\"), שעליו דרשו במדרש וישלח \"וחמור – זה מלך המשיח\". ב) לעומת קליפת \"שור\" המזיק עומד יוסף הצדיק שנאמר בו \"בכור שורו הדר לו\" (ובגמרא בבא קמא י״ז ע״ב ובמדרש: \"שור זה יוסף\" ומשוח מלחמה), שלבו היה תמיד מוגבה בדרכי ה' ובמאור פנים (\"נהירו דאנפין\"), ותחת להשחית כנבוכדנצר היה זן ומפרנס ומחיה את כל העולם בשנות הרעבון בבחינת \"ורב תבואות בכוח שור\". ג) ולעומת קליפת \"כלב\" שהיא עמלק עומד יעקב אבינו עליו השלום – כדברי אבי אדמו\"ר זצ\"ל שעמלק (מלשון עקלקלות) הוא ההיפך הגמור מיעקב הנקרא \"ישורון\" מלשון יושר, ומידתו של יעקב היא אמת מוחלטת (\"תתן אמת ליעקב\") לעומת עמלק שהוא שיא השקר והתרמית (ומכאן דברי רש\"י בפרשת זכור שאם שיקרת במידות ובמשקולות הוי דואג מגירוי האויב עמלק).",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 89,
+            "replace_len": 0,
+            "text": "."
+          },
+          {
+            "raw_pos": 158,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 182,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 236,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 288,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 322,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 334,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 362,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 362,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 396,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 422,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 482,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 516,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 516,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 522,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 556,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 630,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 696,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 720,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 753,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 861,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 866,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 873,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 876,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 892,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 899,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 904,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 943,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 956,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1072,
+            "replace_len": 1,
+            "text": "."
+          }
+        ],
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 363,
+            "biur_he": "והנה לעומת שלוש קליפות אלו שבמלכות יוון ניצבים בקדושה שלושה עמודי עולם – דוד המלך, יוסף הצדיק ויעקב אבינו: א) לעומת קליפת \"חמור\" (תאווה גסה) עומד דוד המלך עליו השלום, שכל צימאונו ותשוקתו היו להידבק בקדושה עליונה (\"צמאה לך נפשי כמה לך בשרי\") ולהרוות כביכול להקב\"ה בשירות ותשבחות, והוא תיקון בחינת \"חמור\" בקדושה בהכנעתו העצומה לשאת עול שמים (\"יששכר חמור גרם... ויט שכמו לסבול\"), שעליו דרשו במדרש וישלח \"וחמור – זה מלך המשיח\"."
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 364,
+            "raw_end": 754,
+            "biur_he": "ב) לעומת קליפת \"שור\" המזיק עומד יוסף הצדיק שנאמר בו \"בכור שורו הדר לו\" (ובגמרא בבא קמא י״ז ע״ב ובמדרש: \"שור זה יוסף\" ומשוח מלחמה), שלבו היה תמיד מוגבה בדרכי ה' ובמאור פנים (\"נהירו דאנפין\"), ותחת להשחית כנבוכדנצר היה זן ומפרנס ומחיה את כל העולם בשנות הרעבון בבחינת \"ורב תבואות בכוח שור\"."
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 755,
+            "raw_end": 1073,
+            "biur_he": "ג) ולעומת קליפת \"כלב\" שהיא עמלק עומד יעקב אבינו עליו השלום – כדברי אבי אדמו\"ר זצ\"ל שעמלק (מלשון עקלקלות) הוא ההיפך הגמור מיעקב הנקרא \"ישורון\" מלשון יושר, ומידתו של יעקב היא אמת מוחלטת (\"תתן אמת ליעקב\") לעומת עמלק שהוא שיא השקר והתרמית (ומכאן דברי רש\"י בפרשת זכור שאם שיקרת במידות ובמשקולות הוי דואג מגירוי האויב עמלק)."
+          }
+        ]
+      }
     },
     {
       "seg_index": 5,
@@ -369,7 +746,46 @@
           "expanded_he": "הנזכר לעיל"
         }
       ],
-      "biur_he": "על פי הקבלה זו מתבאר היטב מדוע גזרו היוונים על ישראל דווקא את שלוש הגזירות הידועות – לבטל מהם קידוש החודש, מילה ושבת: מצוות החודש מתייחסת לדוד המלך שנמשלה מלכותו ללבנה, כסימן ששלח רבי יהודה הנשיא \"דוד מלך ישראל חי וקיים\"; מצוות מילה מתייחסת ליוסף הצדיק שומר הברית, שאף כפה את המצרים להימול בשנות הרעב באומרו שאלוקיו אינו זן ערלים; ומצוות שבת מתייחסת ליעקב אבינו (\"נחלת יעקב\") ששמר שבת להדיא כמבואר במדרש. ומאחר שהתקבצו ביוונים שלוש הקליפות ההפוכות ממידותיהם של יעקב, יוסף ודוד, ניתן להם הכוח לגזור על שלוש מצוות אלו."
+      "biur_he": "על פי הקבלה זו מתבאר היטב מדוע גזרו היוונים על ישראל דווקא את שלוש הגזירות הידועות – לבטל מהם קידוש החודש, מילה ושבת: מצוות החודש מתייחסת לדוד המלך שנמשלה מלכותו ללבנה, כסימן ששלח רבי יהודה הנשיא \"דוד מלך ישראל חי וקיים\"; מצוות מילה מתייחסת ליוסף הצדיק שומר הברית, שאף כפה את המצרים להימול בשנות הרעב באומרו שאלוקיו אינו זן ערלים; ומצוות שבת מתייחסת ליעקב אבינו (\"נחלת יעקב\") ששמר שבת להדיא כמבואר במדרש. ומאחר שהתקבצו ביוונים שלוש הקליפות ההפוכות ממידותיהם של יעקב, יוסף ודוד, ניתן להם הכוח לגזור על שלוש מצוות אלו.",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 80,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 101,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 146,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 146,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 235,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 297,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 403,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      }
     },
     {
       "seg_index": 6,
@@ -460,25 +876,69 @@
           "expanded_he": "כמו שכתוב"
         }
       ],
-      "biur_he": "ובזה מאיר במלוא יופיו טעם תקנת חכמים בשלוש מצוות החנוכה – נרות, הלל והודאה: כאשר גברו ישראל וניצחו את היוונים ושיברו את שלוש קליפות החושך שבהם, חזרו להאיר בישראל אורותיהם של שלושת הצדיקים יעקב, יוסף ודוד! א) לעומת יעקב אבינו – שאמרו במדרש ריש ויצא ששמו \"שמש\" המאיר לארץ ולדרים עליה, ועליו נאמר \"והיה אור ישראל לאש\" – תיקנו נרות חנוכה להאיר אפילו החוצה לרשות הרבים. ב) לעומת יוסף הצדיק – שמידתו הגבהת הלב בדרכי ה' ומאור פנים תמידי – תיקנו לקרוא את ההלל, שעניינו הגבהת הנפש ורוממותה בהתגלות מלכות ה' כפי שביאר הרמב\"ן בפרשת אמור. ג) ולעומת דוד המלך – שמידתו הכנעה והודאה כצאצא שבט יהודה הנקרא על שם ההודאה (\"הפעם אודה את ה'\", שמאז שתפסה לאה פלך הודאה עמדו בניה בעלי הודאה) – תיקנו מצוות הודאה בתפילה."
+      "biur_he": "ובזה מאיר במלוא יופיו טעם תקנת חכמים בשלוש מצוות החנוכה – נרות, הלל והודאה: כאשר גברו ישראל וניצחו את היוונים ושיברו את שלוש קליפות החושך שבהם, חזרו להאיר בישראל אורותיהם של שלושת הצדיקים יעקב, יוסף ודוד! א) לעומת יעקב אבינו – שאמרו במדרש ריש ויצא ששמו \"שמש\" המאיר לארץ ולדרים עליה, ועליו נאמר \"והיה אור ישראל לאש\" – תיקנו נרות חנוכה להאיר אפילו החוצה לרשות הרבים. ב) לעומת יוסף הצדיק – שמידתו הגבהת הלב בדרכי ה' ומאור פנים תמידי – תיקנו לקרוא את ההלל, שעניינו הגבהת הנפש ורוממותה בהתגלות מלכות ה' כפי שביאר הרמב\"ן בפרשת אמור. ג) ולעומת דוד המלך – שמידתו הכנעה והודאה כצאצא שבט יהודה הנקרא על שם ההודאה (\"הפעם אודה את ה'\", שמאז שתפסה לאה פלך הודאה עמדו בניה בעלי הודאה) – תיקנו מצוות הודאה בתפילה.",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 188,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 311,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 337,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 337,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 505,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 576,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 591,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 643,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      }
     }
   ],
   "citations": [
     {
-      "citation_id": "cit-chanukah-5683-06-02",
+      "citation_id": "cit-chanukah-5683-06-s02-01",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 0,
-        "char_end": 23,
-        "exact_text": "קבעום ועשאום ימים טובים"
+        "char_end": 35,
+        "exact_text": "קבעום ועשאום ימים טובים בהלל והודאה"
       },
       "category": "bavli",
       "citation_mode": "direct_quote",
       "usage_role": "opening_catalyst",
       "display_ref_he": "שבת כ״א ע״ב",
-      "sefaria_ref": "Shabbat 21b:11",
-      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.11",
-      "canonical_excerpt_he": "לְשָׁנָה אַחֶרֶת קְבָעוּם וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל וּבְהוֹדָאָה",
+      "sefaria_ref": "Shabbat 21b:10",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.10",
+      "canonical_excerpt_he": "...חֲנוּכָּה? דְּתָנוּ רַבָּנַן: בְּכ״ה בְּכִסְלֵיו יוֹמֵי דַחֲנוּכָּה תְּמָנְיָא אִינּוּן דְּלָא לְמִסְפַּד בְּהוֹן וּדְלָא לְהִתְעַנּוֹת בְּהוֹן. שֶׁכְּשֶׁנִּכְנְסוּ יְוָוֽנִים לַהֵיכָל טִמְּאוּ כׇּל הַשְּׁמָנִים שֶׁבַּהֵיכָל. וּכְשֶׁגָּבְרָה מַלְכוּת בֵּית חַשְׁמוֹנַאי וְנִצְּחוּם, בָּדְקוּ וְלֹא מָצְאוּ אֶלָּא פַּךְ אֶחָד שֶׁל שֶׁמֶן שֶׁהָיָה מוּנָּח בְּחוֹתָמוֹ שֶׁל כֹּהֵן גָּדוֹל, וְלֹא הָיָה בּוֹ אֶלָּא לְהַדְלִיק יוֹם אֶחָד. נַעֲשָׂה בּוֹ נֵס וְהִדְלִיקוּ מִמֶּנּוּ שְׁמוֹנָה יָמִים. לְשָׁנָה אַחֶרֶת קְבָעוּם וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
@@ -486,8 +946,714 @@
       "verification": {
         "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.96,
-        "audit_id": "aud-cit-chanukah-5683-06-02"
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5683-06-s02-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5683-06-s02-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 121,
+        "char_end": 154,
+        "exact_text": "במדרש וחושך ע\"פ תהום זו מלכות יון"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה ב׳:ד׳",
+      "sefaria_ref": "Bereshit Rabbah 2:4",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
+      "canonical_excerpt_he": "...גָּלוּת מָדַי (אסתר ו, יד): וַיַּבְהִלוּ לְהָבִיא אֶת הָמָן. וְחשֶׁךְ, זֶה גָּלוּת יָוָן, שֶׁהֶחֱשִׁיכָה עֵינֵיהֶם שֶׁל יִשְׂרָאֵל בִּגְזֵרוֹתֵיהֶן, שֶׁהָיְתָה אוֹמֶרֶת לָהֶם, כִּתְבוּ עַל קֶרֶן הַשּׁוֹר שֶׁאֵין לָכֶם חֵלֶק בֵּאלֹהֵי יִשְׂרָאֵל. עַל פְּנֵי תְהוֹם, זֶה גָּלוּת מַמְלֶכֶת הָרְשָׁעָה, שֶׁאֵין לָהֶם חֵקֶר כְּמוֹ הַתְּהוֹם, מַה הַתְּהוֹם הַזֶּה אֵין לוֹ חֵקֶר, אַף הָרְשָׁעִים כֵּן. וְרוּחַ אֱלֹהִים מְרַחֶפֶת, זֶה רוּחוֹ שֶׁל מֶלֶךְ הַמָּשִׁיחַ, הֵיאַךְ מָה דְאַתְּ אָמַר (ישעיה יא, ב): וְנָחָה עָלָיו רוּחַ ה', בְּאֵיזוֹ זְכוּת מְמַשְׁמֶשֶׁת...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "בבראשית רבה (ב, ד) הגרסה: 'זה גלות יון', ולא 'זו מלכות יון'."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5683-06-s02-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5683-06-s02-03",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 161,
+        "char_end": 188,
+        "exact_text": "ברמ\"ז דחשך ר\"ת חמור שור כלב"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "פירוש הרמ\"ז על הזוהר",
+      "sefaria_ref": "External:פירוש הרמ\"ז על הזוהר",
+      "sefaria_url": "https://www.sefaria.org/texts",
+      "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5683-06-s02-03"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5683-06-s02-04",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 256,
+        "char_end": 282,
+        "exact_text": "שכתוב בו והוא יהי' פרא אדם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ט״ז:י״ב",
+      "sefaria_ref": "Genesis 16:12",
+      "sefaria_url": "https://www.sefaria.org/Genesis_16.12",
+      "canonical_excerpt_he": "וְה֤וּא יִהְיֶה֙ פֶּ֣רֶא אָדָ֔ם יָד֣וֹ בַכֹּ֔ל וְיַ֥ד כֹּ֖ל בּ֑וֹ וְעַל־פְּנֵ֥י כׇל־אֶחָ֖יו יִשְׁכֹּֽן׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5683-06-s02-04"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5683-06-s02-05",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 284,
+        "char_end": 329,
+        "exact_text": "ובתרגום יונתן ואיהו יהוי מדמא לערוד בבני אנשא"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תרגום יונתן על בראשית ט״ז:י״ב",
+      "sefaria_ref": "Targum Jonathan on Genesis 16:12",
+      "sefaria_url": "https://www.sefaria.org/Targum_Jonathan_on_Genesis_16.12",
+      "canonical_excerpt_he": "וְאִיהוּ יֶהֱוֵי מְדַמֵי לַעֲרוֹד בִּבְנֵי נְשָׁא יְדוֹי יִתְפַּרְעוּן מִן בַּעֲלֵי דְבָבוֹי וִידֵי דְבַּעֲלֵי דְבָבוֹי יְתוֹשְׁטוּן לְאַבְאָשָׁא בֵּיהּ וְעַל אַנְפֵּי כָּל אָחוֹי יִתְעַרְבֵּב וְיִשְׁרֵי",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "בשם משמואל 'מדמא... בבני אנשא', ובנוסח ספאריא 'מדמי... בבני נשא'."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5683-06-s02-05"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5683-06-s02-06",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 331,
+        "char_end": 364,
+        "exact_text": "וערוד הוא חמור הבר כברש\"י ריש ר\"ה"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י על ראש השנה ג׳ ע״א:ג׳:ב׳",
+      "sefaria_ref": "Rashi on Rosh Hashanah 3a 3:2",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Rosh_Hashanah_3a_3.2",
+      "canonical_excerpt_he": "ערוד - חמור הבר:",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5683-06-s02-06"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5683-06-s02-07",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 412,
+        "char_end": 437,
+        "exact_text": "שכתוב אשר בשר חמורים בשרם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "יחזקאל כ״ג:כ׳",
+      "sefaria_ref": "Ezekiel 23:20",
+      "sefaria_url": "https://www.sefaria.org/Ezekiel_23.20",
+      "canonical_excerpt_he": "וַֽתַּעְגְּבָ֔ה עַ֖ל פִּֽלַגְשֵׁיהֶ֑ם אֲשֶׁ֤ר בְּשַׂר־חֲמוֹרִים֙ בְּשָׂרָ֔ם וְזִרְמַ֥ת סוּסִ֖ים זִרְמָתָֽם׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5683-06-s02-07"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5683-06-s02-08",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 515,
+        "char_end": 539,
+        "exact_text": "כתיב וכל קרני רשעים אגדע"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים ע״ה:י״א",
+      "sefaria_ref": "Psalms 75:11",
+      "sefaria_url": "https://www.sefaria.org/Psalms_75.11",
+      "canonical_excerpt_he": "וְכׇל־קַרְנֵ֣י רְשָׁעִ֣ים אֲגַדֵּ֑עַ תְּ֝רוֹמַ֗מְנָה קַֽרְנ֥וֹת צַדִּֽיק׃ {פ}",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5683-06-s02-08"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5683-06-s02-09",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 547,
+        "char_end": 590,
+        "exact_text": "נרמז בש\"ס ריש ב\"ק דשור הוא ראש לאבות נזיקין"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בבא קמא ב׳ ע״א",
+      "sefaria_ref": "Bava Kamma 2a:1",
+      "sefaria_url": "https://www.sefaria.org/Bava_Kamma_2a.1",
+      "canonical_excerpt_he": "מַתְנִי׳ אַרְבָּעָה אֲבוֹת נְזִיקִין: הַשּׁוֹר, וְהַבּוֹר, וְהַמַּבְעֶה, וְהַהֶבְעֵר.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5683-06-s02-09"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5683-06-s02-10",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 617,
+        "char_end": 653,
+        "exact_text": "כבזוה\"ק דמהזדווגת שור וחמור יוצא כלב"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש, בשלח ל״ב:ה׳",
+      "sefaria_ref": "Zohar, Beshalach 32:5",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Beshalach_32.5",
+      "canonical_excerpt_he": "...יָהִיב אִינִישׁ דּוּכְתָּא לְזִינִין בִּישִׁין, דְּהָא בְּעוֹבָדָא דְּבַּר נָשׁ (לתתא), אִתְּעַר מַה דְּלָא אִצְטְרִיךְ. וְכַד מִזְדַּוְּוגֵי כַּחֲדָא, (לא יכלין למיקם בהו. מבין סטרא דלהון נפיק) מִתְּקִיפוּתָא דִּלְהוֹן דְּאִקְרֵי כֶּלֶב, וְדָא חֲצִיפָא מִכֻּלְּהוּ, הֲדָא הוּא דִכְתִיב, (שמות י״א:ז׳) וּלְכָל בְּנֵי יִשְׂרָאֵל לא יֶחרַץ כֶּלֶב לְשׁוֹנוֹ. (נ\"א מתקיפותא דלהון אפיק ההוא דאקרי כלב, ודא חציפא מכלהו) אָמַר קוּדְשָׁא בְּרִיךְ הוּא, אַתּוּן אֲמַרְתּוּן, הֲיֵשׁ יְיָ' בְּקִרְבֵּנוּ אִם אָיִן, הֲרֵי אֲנִי מוֹסֵר אֶתְכֶם לַכֶּלֶב. מִיָּד וַיָּבֹא...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5683-06-s02-10"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5683-06-s03-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 164,
+        "char_end": 182,
+        "exact_text": "בכתוב \"משחית גוים\""
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ירמיהו ד׳:ז׳",
+      "sefaria_ref": "Jeremiah 4:7",
+      "sefaria_url": "https://www.sefaria.org/Jeremiah_4.7",
+      "canonical_excerpt_he": "עָלָ֤ה אַרְיֵה֙ מִֽסֻּבְּכ֔וֹ וּמַשְׁחִ֣ית גּוֹיִ֔ם נָסַ֖ע יָצָ֣א מִמְּקֹמ֑וֹ לָשׂ֤וּם אַרְצֵךְ֙ לְשַׁמָּ֔ה עָרַ֥יִךְ תִּצֶּ֖ינָה מֵאֵ֥ין יוֹשֵֽׁב׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5683-06-s03-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5683-06-s03-04",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 480,
+        "char_end": 498,
+        "exact_text": "להשמיד להרוג ולאבד"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "אסתר ג׳:י״ג",
+      "sefaria_ref": "Esther 3:13",
+      "sefaria_url": "https://www.sefaria.org/Esther_3.13",
+      "canonical_excerpt_he": "וְנִשְׁל֨וֹחַ סְפָרִ֜ים בְּיַ֣ד הָרָצִים֮ אֶל־כׇּל־מְדִינ֣וֹת הַמֶּ֒לֶךְ֒ לְהַשְׁמִ֡יד לַהֲרֹ֣ג וּלְאַבֵּ֣ד אֶת־כׇּל־הַ֠יְּהוּדִ֠ים מִנַּ֨עַר וְעַד־זָקֵ֜ן טַ֤ף וְנָשִׁים֙ בְּי֣וֹם אֶחָ֔ד בִּשְׁלוֹשָׁ֥ה עָשָׂ֛ר לְחֹ֥דֶשׁ שְׁנֵים־עָשָׂ֖ר הוּא־חֹ֣דֶשׁ אֲדָ֑ר וּשְׁלָלָ֖ם לָבֽוֹז׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5683-06-s03-04"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5683-06-s03-06",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 688,
+        "char_end": 726,
+        "exact_text": "מפורש במדרש שהיא שקולה או יתירה משלשתן"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "ויקרא רבה י״ג:ה׳",
+      "sefaria_ref": "Vayikra Rabbah 13:5",
+      "sefaria_url": "https://www.sefaria.org/Vayikra_Rabbah_13.5",
+      "canonical_excerpt_he": "...שְׁלָשְׁתָּן, רַבִּי שִׁמְעוֹן בֶּן לָקִישׁ אָמַר (דניאל ז, ז): יַתִּירָה. מָתִיב רַבִּי יוֹחָנָן לְרַבִּי שִׁמְעוֹן בֶּן לָקִישׁ בֶּן אָדָם הִנָּבֵא וְהַךְ כַּף אֶל כָּף, דָּא מָה עָבַד לֵיהּ רַבִּי שִׁמְעוֹן בֶּן לָקִישׁ וְתִכָּפֵל. רַבִּי פִּנְחָס וְרַבִּי חִלְקִיָּה בְּשֵׁם רַבִּי סִימוֹן מִכָּל הַנְּבִיאִים לֹא פִּרְסְמוּהָ אֶלָּא שְׁנַיִם אָסָף וּמשֶׁה, אָסָף אָמַר (תהלים פ, יד): יְכַרְסְמֶנָּה חֲזִיר מִיָּעַר. משֶׁה אָמַר (ויקרא יא, ז): וְאֶת הַחֲזִיר כִּי מַפְרִיס פַּרְסָה, לָמָּה נִמְשְׁלָה לַחֲזִיר, לוֹמַר לָךְ מָה חֲזִיר בְּשָׁעָה שֶׁהוּא...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5683-06-s03-06"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5683-06-s04-01",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 153,
+        "char_end": 182,
+        "exact_text": "כמ\"ש צמאה לך נפשי כמה לך בשרי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים ס״ג:ב׳",
+      "sefaria_ref": "Psalms 63:2",
+      "sefaria_url": "https://www.sefaria.org/Psalms_63.2",
+      "canonical_excerpt_he": "אֱלֹהִ֤ים ׀ אֵלִ֥י אַתָּ֗ה אֲֽשַׁ֫חֲרֶ֥ךָּ צָמְאָ֬ה לְךָ֨ ׀ נַפְשִׁ֗י כָּמַ֣הּ לְךָ֣ בְשָׂרִ֑י בְּאֶרֶץ־צִיָּ֖ה וְעָיֵ֣ף בְּלִי־מָֽיִם׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5683-06-s04-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5683-06-s04-02",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 288,
+        "char_end": 322,
+        "exact_text": "שכתוב חמור גרם וגו' ויט שכמו לסבול"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית מ״ט:י״ד–ט״ו",
+      "sefaria_ref": "Genesis 49:14-15",
+      "sefaria_url": "https://www.sefaria.org/Genesis_49.14",
+      "canonical_excerpt_he": "יִשָּׂשכָ֖ר חֲמֹ֣ר גָּ֑רֶם רֹבֵ֖ץ בֵּ֥ין הַֽמִּשְׁפְּתָֽיִם׃ וַיַּ֤רְא מְנֻחָה֙ כִּ֣י ט֔וֹב וְאֶת־הָאָ֖רֶץ כִּ֣י נָעֵ֑מָה וַיֵּ֤ט שִׁכְמוֹ֙ לִסְבֹּ֔ל וַיְהִ֖י לְמַס־עֹבֵֽד׃ {ס}",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5683-06-s04-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5683-06-s04-03",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 328,
+        "char_end": 362,
+        "exact_text": "במדרש ריש וישלח וחמור זה מלך המשיח"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה ע״ה:ו׳",
+      "sefaria_ref": "Bereshit Rabbah 75:6",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_75.6",
+      "canonical_excerpt_he": "וַיְהִי לִי שׁוֹר וַחֲמוֹר וגו' (בראשית לב, ו), רַבִּי יְהוּדָה וְרַבִּי נְחֶמְיָה וְרַבָּנָן, רַבִּי יְהוּדָה אוֹמֵר מִשּׁוֹר אֶחָד יָצְאוּ שְׁוָרִים הַרְבֵּה, וּמֵחֲמוֹר אֶחָד יָצְאוּ חֲמוֹרִים הַרְבֵּה. רַבִּי נְחֶמְיָה אָמַר לִשָּׁנְהוֹן דִּבְרִיָּתָא הִיא חֲמוֹרְתָא גְּמַלְתָא. רַבָּנָן אָמְרֵי שׁוֹר זֶה מְשׁוּחַ מִלְחָמָה, שֶׁנֶּאֱמַר (דברים לג, יז): בְּכוֹר שׁוֹרוֹ הָדָר לוֹ. חֲמוֹר, זֶה מֶלֶךְ הַמָּשִׁיחַ, שֶׁנֶּאֱמַר (זכריה ט, ט): עָנִי וְרֹכֵב עַל חֲמוֹר וגו'. צֹאן, אֵלּוּ יִשְׂרָאֵל, שֶׁנֶּאֱמַר (יחזקאל לד, לא): וְאַתֵּנָה צֹאנִי צֹאן...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5683-06-s04-03"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5683-06-s04-04",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 396,
+        "char_end": 422,
+        "exact_text": "שכתוב בי' בכור שורו הדר לו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "דברים ל״ג:י״ז",
+      "sefaria_ref": "Deuteronomy 33:17",
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_33.17",
+      "canonical_excerpt_he": "בְּכ֨וֹר שׁוֹר֜וֹ הָדָ֣ר ל֗וֹ וְקַרְנֵ֤י רְאֵם֙ קַרְנָ֔יו בָּהֶ֗ם עַמִּ֛ים יְנַגַּ֥ח יַחְדָּ֖ו אַפְסֵי־אָ֑רֶץ וְהֵם֙ רִבְב֣וֹת אֶפְרַ֔יִם וְהֵ֖ם אַלְפֵ֥י מְנַשֶּֽׁה׃ {ס}",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5683-06-s04-04"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5683-06-s04-05",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 482,
+        "char_end": 516,
+        "exact_text": "קרני רשעים אגדע תרוממנה קרנות צדיק"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים ע״ה:י״א",
+      "sefaria_ref": "Psalms 75:11",
+      "sefaria_url": "https://www.sefaria.org/Psalms_75.11",
+      "canonical_excerpt_he": "וְכׇל־קַרְנֵ֣י רְשָׁעִ֣ים אֲגַדֵּ֑עַ תְּ֝רוֹמַ֗מְנָה קַֽרְנ֥וֹת צַדִּֽיק׃ {פ}",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5683-06-s04-05"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5683-06-s04-06",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 522,
+        "char_end": 556,
+        "exact_text": "שבמדרש ריש וישלח שור זה משוח מלחמה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה ע״ה:ו׳",
+      "sefaria_ref": "Bereshit Rabbah 75:6",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_75.6",
+      "canonical_excerpt_he": "וַיְהִי לִי שׁוֹר וַחֲמוֹר וגו' (בראשית לב, ו), רַבִּי יְהוּדָה וְרַבִּי נְחֶמְיָה וְרַבָּנָן, רַבִּי יְהוּדָה אוֹמֵר מִשּׁוֹר אֶחָד יָצְאוּ שְׁוָרִים הַרְבֵּה, וּמֵחֲמוֹר אֶחָד יָצְאוּ חֲמוֹרִים הַרְבֵּה. רַבִּי נְחֶמְיָה אָמַר לִשָּׁנְהוֹן דִּבְרִיָּתָא הִיא חֲמוֹרְתָא גְּמַלְתָא. רַבָּנָן אָמְרֵי שׁוֹר זֶה מְשׁוּחַ מִלְחָמָה, שֶׁנֶּאֱמַר (דברים לג, יז): בְּכוֹר שׁוֹרוֹ הָדָר לוֹ. חֲמוֹר, זֶה מֶלֶךְ הַמָּשִׁיחַ, שֶׁנֶּאֱמַר (זכריה ט, ט): עָנִי וְרֹכֵב עַל חֲמוֹר וגו'. צֹאן, אֵלּוּ יִשְׂרָאֵל, שֶׁנֶּאֱמַר (יחזקאל לד, לא): וְאַתֵּנָה צֹאנִי צֹאן...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5683-06-s04-06"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5683-06-s04-08",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 696,
+        "char_end": 720,
+        "exact_text": "הכתוב ורב תבואות בכח שור"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "משלי י״ד:ד׳",
+      "sefaria_ref": "Proverbs 14:4",
+      "sefaria_url": "https://www.sefaria.org/Proverbs_14.4",
+      "canonical_excerpt_he": "בְּאֵ֣ין אֲ֭לָפִים אֵב֣וּס בָּ֑ר וְרׇב־תְּ֝בוּא֗וֹת בְּכֹ֣חַ שֽׁוֹר׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5683-06-s04-08"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5683-06-s04-09",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 938,
+        "char_end": 956,
+        "exact_text": "כמ\"ש תתן אמת ליעקב"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "מיכה ז׳:כ׳",
+      "sefaria_ref": "Micah 7:20",
+      "sefaria_url": "https://www.sefaria.org/Micah_7.20",
+      "canonical_excerpt_he": "תִּתֵּ֤ן אֱמֶת֙ לְיַֽעֲקֹ֔ב חֶ֖סֶד לְאַבְרָהָ֑ם אֲשֶׁר־נִשְׁבַּ֥עְתָּ לַאֲבֹתֵ֖ינוּ מִ֥ימֵי קֶֽדֶם׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5683-06-s04-09"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5683-06-s04-10",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 1005,
+        "char_end": 1072,
+        "exact_text": "אם שקרת במדות ומשקולות הוי דואג מגירוי האויב זה עמלק כברש\"י פ' זכור"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י על דברים כ״ה:י״ז:א׳",
+      "sefaria_ref": "Rashi on Deuteronomy 25:17:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Deuteronomy_25.17.1",
+      "canonical_excerpt_he": "זכור את אשר עשה לך. אִם שִׁקַּרְתָּ בְמִדּוֹת וּבְמִשְׁקָלוֹת הֱוֵי דוֹאֵג מִגֵּרוּי הָאוֹיֵב, שֶׁנֶּאֱמַר (משלי י\"א) \"מֹאזְנֵי מִרְמָה תּוֹעֲבַת ה'\", וּכְתִיב בַּתְרֵיהּ \"בָּא זָדוֹן וַיָּבֹא קָלוֹן\" (תנחומא):",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "ברש״י כתיב במדות ובמשקלות לעומת ומשקולות בש״מ, והתיבות זה עמלק הן פירוש הש״מ להקשר הפסוק בפרשת עמלק."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5683-06-s04-10"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5683-06-s05-01",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 101,
+        "char_end": 146,
+        "exact_text": "כאמרם ז\"ל ושלח לי סימנא דוד מלך ישראל חי וקים"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ראש השנה כ״ה ע״א",
+      "sefaria_ref": "Rosh Hashanah 25a 9",
+      "sefaria_url": "https://www.sefaria.org/Rosh_Hashanah_25a_9",
+      "canonical_excerpt_he": "רַבִּי חִיָּיא חַזְיֵיא לְסֵיהֲרָא דַּהֲוָה קָאֵי בְּצַפְרָא דְּעֶשְׂרִים וְתִשְׁעָה. שְׁקַל קָלָא פְּתַק בֵּיהּ, אֲמַר: לְאוּרְתָּא בָּעֵינַן לְקַדּוֹשֵׁי בָּךְ, וְאַתְּ קָיְימַתְּ הָכָא?! זִיל אִיכַּסִּי. אֲמַר לֵיהּ רַבִּי לְרַבִּי חִיָּיא: זִיל לְעֵין טָב וְקַדְּשֵׁיהּ לְיַרְחָא, וּשְׁלַח לִי סִימָנָא: ״דָּוִד מֶלֶךְ יִשְׂרָאֵל חַי וְקַיָּם״.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5683-06-s05-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5683-06-s05-02",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 208,
+        "char_end": 235,
+        "exact_text": "באמרו אלקי אינו זן את ערלים"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "מדרש תנחומא, מקץ ז׳:ב׳",
+      "sefaria_ref": "Midrash Tanchuma, Miketz 7:2",
+      "sefaria_url": "https://www.sefaria.org/Midrash_Tanchuma,_Miketz_7.2",
+      "canonical_excerpt_he": "...אֵצֶל יוֹסֵף, אָמְרוּ לוֹ תֵּן לָנוּ לֶחֶם. אָמַר לָהֶם: אֱלֹהַי אֵינוֹ זָן אֶת הָעֲרֵלִים, לְכוּ וּמוֹלוּ עַצְמְכֶם וְאֶתֵּן לָכֶם לֶחֶם. הָלְכוּ לָהֶם אֵצֶל פַּרְעֹה וְהָיוּ צוֹעֲקִין וּבוֹכִין לְפָנָיו, שֶׁנֶּאֱמַר: וַתִּרְעַב כָּל אֶרֶץ מִצְרַיִם וַיִּצְעַק הָעָם אֶל פַּרְעֹה לַלָּחֶם וַיֹּאמֶר פַּרְעֹה לְכָל מִצְרַיִם לְכוּ אֶל יוֹסֵף. אָמְרוּ לוֹ: הָלַכְנוּ אֵצְלוֹ וּמְדַבֵּר לָנוּ דְבָרִים רֵיקִים, שֶׁאוֹמֵר מוֹלוּ עַצְמְכֶם. אָמַר לָהֶם שׁוֹטִים, לֹא כָךְ אָמַרְתִּי לָכֶם מִתְּחִלָּה, עִבְדוּהוּ וּקְנוּ לְעַצְמְכֶם תְּבוּאָה. וְכִי לֹא הָיָה...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5683-06-s05-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5683-06-s06-01",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 205,
+        "char_end": 261,
+        "exact_text": "שבמדרש ריש ויצא שיעקב שמו שמש שהוא מאיר לארץ ולדרים עלי'"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה ס״ח:י׳",
+      "sefaria_ref": "Bereshit Rabbah 68:10",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_68.10",
+      "canonical_excerpt_he": "...הַשֶּׁמֶשׁ וְהַיָּרֵחַ, אָמַר יַעֲקֹב מִי גִּלָּה לוֹ שֶׁשְּׁמִי שֶׁמֶשׁ. אוֹתָן שְׁתֵּי שָׁעוֹת שֶׁהִשְׁקִיעַ לוֹ הַקָּדוֹשׁ בָּרוּךְ הוּא חַמָּה בְּצֵאתוֹ מִבֵּית אָבִיו אֵימָתַי הֶחֱזִירָן, בַּחֲזִירָתוֹ לְבֵית אָבִיו, הֲדָא הוּא דִכְתִיב (בראשית לב, לב): וַיִּזְרַח לוֹ הַשֶּׁמֶשׁ, אָמַר לוֹ הַקָּדוֹשׁ בָּרוּךְ הוּא אַתְּ סִימָן לְבָנֶיךָ, מָה אַתָּה בְּצֵאתְךָ הִשְׁקַעְתִּי חַמָּה וּבַחֲזִירָתְךָ הֶחֱזַרְתִּי לְךָ גַּלְגַּל חַמָּה, כָּךְ בָּנֶיךָ בְּצֵאתָם (ירמיה טו, ט): אֻמְלְלָה יֹלֶדֶת הַשִּׁבְעָה, וּבַחֲזִירָתָן (מלאכי ג, כ): וְזָרְחָה לָכֶם...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5683-06-s06-01"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5683-06-s06-02",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 301,
+        "char_end": 337,
+        "exact_text": "כתיב והי' אור ישראל לאש וקדושו ללהבה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ישעיהו י׳:י״ז",
+      "sefaria_ref": "Isaiah 10:17",
+      "sefaria_url": "https://www.sefaria.org/Isaiah_10.17",
+      "canonical_excerpt_he": "וְהָיָ֤ה אֽוֹר־יִשְׂרָאֵל֙ לְאֵ֔שׁ וּקְדוֹשׁ֖וֹ לְלֶהָבָ֑ה וּבָעֲרָ֗ה וְאָכְלָ֛ה שִׁית֥וֹ וּשְׁמִיר֖וֹ בְּי֥וֹם אֶחָֽד׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5683-06-s06-02"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5683-06-s06-04",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 571,
+        "char_end": 591,
+        "exact_text": "כמ\"ש הפעם אודה את ה'"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית כ״ט:ל״ה",
+      "sefaria_ref": "Genesis 29:35",
+      "sefaria_url": "https://www.sefaria.org/Genesis_29.35",
+      "canonical_excerpt_he": "וַתַּ֨הַר ע֜וֹד וַתֵּ֣לֶד בֵּ֗ן וַתֹּ֙אמֶר֙ הַפַּ֙עַם֙ אוֹדֶ֣ה אֶת־יְהֹוָ֔ה עַל־כֵּ֛ן קָרְאָ֥ה שְׁמ֖וֹ יְהוּדָ֑ה וַֽתַּעֲמֹ֖ד מִלֶּֽדֶת׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5683-06-s06-04"
+      }
+    },
+    {
+      "citation_id": "cit-chanukah-5683-06-s06-05",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 592,
+        "char_end": 643,
+        "exact_text": "ובמדרש לפי שתפסה לאה פלך הודאה עמדו בני' בעלי הודאה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה ע״א:ה׳",
+      "sefaria_ref": "Bereshit Rabbah 71:5",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_71.5",
+      "canonical_excerpt_he": "...עֵינוֹהִי דְּפוּרְיָה. (איוב לו, ז): וְאֶת מְלָכִים לַכִּסֵּא, לֵאָה תָּפְסָה פֶּלֶךְ הוֹדָיָה, וְעָמְדוּ הֵימֶנָּה בַּעֲלֵי הוֹדָיָה, יְהוּדָה (בראשית לח, כו): וַיַּכֶּר יְהוּדָה וַיֹּאמֶר צָדְקָה מִמֶּנִּי. דָּוִד אָמַר (תהלים קלו, א): הוֹדוּ לַה' כִּי טוֹב. דָּנִיֵּאל אָמַר (דניאל ב, כג): לָךְ אֱלָהּ אֲבָהָתִי מְהוֹדֵא וּמְשַׁבַּח אֲנָה, רָחֵל תָּפְסָה פֶּלֶךְ שְׁתִיקָה, וְעָמְדוּ כָּל בָּנֶיהָ בַּעֲלֵי מִסְטִירִין. בִּנְיָמִין (שמות כח, כ): יָשְׁפֵה, יֵשׁ פֶּה, יוֹדֵעַ בִּמְכִירָתוֹ שֶׁל יוֹסֵף וְאֵינוֹ מַגִּיד. שָׁאוּל (שמואל א י, טז): וְאֶת דְּבַר...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "בשמ״ש הנוסח 'לפי שתפסה לאה פלך הודאה עמדו בניה בעלי הודאה', ובספריא 'לאה תפסה פלך הודיה ועמדו הימנה בעלי הודיה'."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5683-06-s06-05"
       }
     }
   ],
