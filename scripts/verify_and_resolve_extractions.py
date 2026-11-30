@@ -187,11 +187,26 @@ def center_excerpt(target_he: str, query_text: str, max_len: int = 560) -> str:
     return f"{prefix}{slice_t.strip()}{suffix}".strip()
 
 
+def configure_run_dir(run_dir: Path) -> None:
+    global RUN_DIR, BATCHES_DIR, RETRY_DIR, EXTRACTED_DIR, TOKENS_INDEX_PATH, NORMALIZED_PATH, MISSING_SREFS_PATH, REF_MAP_PATH, RESOLVED_PATH
+    RUN_DIR = run_dir
+    BATCHES_DIR = RUN_DIR / "extract_batches"
+    RETRY_DIR = RUN_DIR / "retry_extract_batches"
+    EXTRACTED_DIR = RUN_DIR / "extracted"
+    TOKENS_INDEX_PATH = RUN_DIR / "segment_tokens_index.json"
+    NORMALIZED_PATH = RUN_DIR / "normalized_extractions.json"
+    MISSING_SREFS_PATH = RUN_DIR / "missing_srefs.json"
+    REF_MAP_PATH = RUN_DIR / "ref_resolution_map.json"
+    RESOLVED_PATH = RUN_DIR / "resolved_citations.json"
+
+
 def load_all_extracted() -> dict[tuple[str, int], dict[str, Any]]:
     by_seg: dict[tuple[str, int], dict[str, Any]] = {}
     if not EXTRACTED_DIR.exists():
         return by_seg
-    for ef in sorted(EXTRACTED_DIR.glob("cextracted_*.json")):
+    files = sorted(f for f in EXTRACTED_DIR.glob("cextracted_*.json") if not f.name.startswith("cextracted_retry_"))
+    files.extend(sorted(EXTRACTED_DIR.glob("cextracted_retry_*.json")))
+    for ef in files:
         try:
             arr = json.loads(ef.read_text(encoding="utf-8"))
         except Exception as e:
@@ -761,7 +776,9 @@ def run_resolve_refs() -> int:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", required=True, choices=["check-extract", "resolve-refs"])
+    ap.add_argument("--run-dir", default=str(RUN_DIR), help="Run directory containing extract_batches/ and extracted/")
     args = ap.parse_args()
+    configure_run_dir(Path(args.run_dir))
     if args.stage == "check-extract":
         return run_check_extract()
     return run_resolve_refs()

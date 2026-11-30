@@ -241,25 +241,39 @@ def ingest_node(target: dict[str, Any]) -> dict[str, int]:
 
     expanded = 0
     if uncached_anchors:
+        curated_classical_prefixes = (
+            "Or HaChaim", "Kli Yakar", "Ramban", "Sforno", "Rabbeinu Bahya", "Rabeinu Bahya",
+            "Panim Yafot", "Meshech Chokhmah", "Haamek Davar", "Akeidat Yitzchak", "Maharsha",
+            "Chiddushei Agadot", "Chiddushei Aggadot", "Beit Yosef", "Mishneh Torah",
+            "Hasagot HaRa'avad", "Magen Avraham", "Turei Zahav", "Sefer HaChinukh",
+        )
+
         def _fetch_one(pair: tuple[str, Path]) -> int:
             aref, cpath = pair
             try:
                 all_lks = http_get_json(f"{SEFARIA_API}/links/{urllib.parse.quote(aref)}?with_text=1")
-                kept = [
-                    {
-                        "anchor_ref": aref,
-                        "ref": x.get("ref"),
-                        "index_title": x.get("index_title"),
-                        "sourceHeRef": x.get("sourceHeRef") or x.get("heRef") or "",
-                        "collectiveTitle": x.get("collectiveTitle"),
-                        "category": x.get("category"),
-                        "he": x.get("he"),
-                    }
-                    for x in (all_lks if isinstance(all_lks, list) else [])
-                    if x.get("category") in ("Chasidut", "Kabbalah", "Jewish Thought")
-                    and x.get("he")
-                    and not hrr.is_non_classical_ref(x.get("ref") or "")
-                ]
+                kept = []
+                for x in (all_lks if isinstance(all_lks, list) else []):
+                    if not isinstance(x, dict) or not x.get("he"):
+                        continue
+                    tref = x.get("ref") or ""
+                    if not tref or hrr.is_non_classical_ref(tref):
+                        continue
+                    cat = x.get("category") or ""
+                    if cat in ("Chasidut", "Kabbalah", "Jewish Thought", "Musar", "Maharal") or (
+                        cat in ("Commentary", "Halakhah") and tref.startswith(curated_classical_prefixes)
+                    ):
+                        kept.append(
+                            {
+                                "anchor_ref": aref,
+                                "ref": tref,
+                                "index_title": x.get("index_title"),
+                                "sourceHeRef": x.get("sourceHeRef") or x.get("heRef") or "",
+                                "collectiveTitle": x.get("collectiveTitle"),
+                                "category": cat,
+                                "he": x.get("he"),
+                            }
+                        )
                 cpath.write_text(json.dumps(kept, ensure_ascii=False, indent=2), encoding="utf-8")
                 return 1
             except Exception:

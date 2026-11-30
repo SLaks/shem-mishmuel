@@ -134,9 +134,47 @@ def pack_json_batches(items: list[dict[str, Any]], max_bytes: int, wrapper_key: 
     return batches
 
 
-def cmd_prepare_author_batches() -> int:
-    shortlist_doc = json.loads(SHORTLIST_PATH.read_text(encoding="utf-8"))
-    items = shortlist_doc["items"]
+def safe_slug_name(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", (s or "").lower()).strip("-") or "run"
+
+
+def load_vague_authored(authored_dir: Path) -> dict[str, dict[str, Any]]:
+    """Load vauthored decisions, applying retry files last so retries override cleanly."""
+    authored: dict[str, dict[str, Any]] = {}
+    if not authored_dir.exists():
+        return authored
+    cons_p = authored_dir / "vauthored_consolidated.json"
+    if cons_p.exists():
+        for row in json.loads(cons_p.read_text(encoding="utf-8")):
+            if row.get("vague_id"):
+                authored[row["vague_id"]] = row
+    non_retry = [
+        af for af in sorted(authored_dir.glob("vauthored_*.json"))
+        if af.name != "vauthored_consolidated.json" and not af.name.startswith("vauthored_retry_")
+    ]
+    retry_files = sorted(authored_dir.glob("vauthored_retry_*.json"))
+    for af in non_retry + retry_files:
+        for row in json.loads(af.read_text(encoding="utf-8")):
+            if row.get("vague_id"):
+                authored[row["vague_id"]] = row
+    return authored
+
+
+def cmd_prepare_author_batches(run_dir: Path | None = None) -> int:
+    base_dir = run_dir if run_dir else (ROOT / "local_db")
+    shortlist_path = base_dir / "vague_candidates_shortlist.json"
+    author_batch_dir = base_dir / "vague_author_batches"
+
+    shortlist_doc = json.loads(shortlist_path.read_text(encoding="utf-8"))
+    items = shortlist_doc.get("items", [])
+
+    author_batch_dir.mkdir(parents=True, exist_ok=True)
+    for old_f in author_batch_dir.glob("*.json"):
+        old_f.unlink()
+
+    if not items:
+        print(f"Prepared 0 author batch(es) (0 unresolved items in {shortlist_path}).")
+        return 0
 
     conn = sqlite3.connect(str(DB_PATH))
     cur = conn.cursor()
@@ -149,10 +187,6 @@ def cmd_prepare_author_batches() -> int:
         if row:
             pin_cache[pref] = (row[0], row[1] or "שער הפסוקים, ספר קהלת ח׳–ט׳")
     conn.close()
-
-    AUTHOR_BATCH_DIR.mkdir(parents=True, exist_ok=True)
-    for old_f in AUTHOR_BATCH_DIR.glob("*.json"):
-        old_f.unlink()
 
     compact_items: list[dict[str, Any]] = []
     for it in items:
@@ -205,14 +239,14 @@ def cmd_prepare_author_batches() -> int:
 
     batches = pack_json_batches(compact_items, MAX_AUTHOR_BATCH_BYTES)
     for idx, batch in enumerate(batches, 1):
-        out_p = AUTHOR_BATCH_DIR / f"vbatch_{idx:02d}.json"
+        out_p = author_batch_dir / f"vbatch_{idx:02d}.json"
         txt = json.dumps(batch, ensure_ascii=False, separators=(",", ":"))
         b_len = len(txt.encode("utf-8"))
         assert b_len <= MAX_AUTHOR_BATCH_BYTES, f"{out_p} exceeded {MAX_AUTHOR_BATCH_BYTES} bytes ({b_len})"
         out_p.write_text(txt, encoding="utf-8")
         print(f"  Wrote {out_p.name}: {len(batch)} items, {b_len:,} bytes")
 
-    print(f"Prepared {len(batches)} author batch(es) covering {len(compact_items)} items.")
+    print(f"Prepared {len(batches)} author batch(es) covering {len(compact_items)} items -> {author_batch_dir}.")
     return 0
 
 
@@ -235,21 +269,34 @@ def compute_overlap(a_txt: str, b_txt: str) -> float:
     return round(len(sa & sb) / len(sa), 3)
 
 
-def cmd_build_blind_batches() -> int:
-    shortlist_doc = json.loads(SHORTLIST_PATH.read_text(encoding="utf-8"))
-    shortlist_by_id = {x["vague_id"]: x for x in shortlist_doc["items"]}
-    valid_cands_by_id: dict[str, set[str]] = {}
-    for vid, x in shortlist_by_id.items():
-        cs = {c["sefaria_ref"] for c in x["candidates"]}
-        if vid in PINNED_REFS:
-            cs.add(PINNED_REFS[vid])
-        valid_cands_by_id[vid] = cs
+def cmd_build_blind_batches(run_dir: Path | None = None) -> int:
+    base_dir = run_dir if run_dir else (ROOT / "local_db")
+    shortlist_path = base_dir / "vague_candidates_shortlist.json"
+    authored_dir = base_dir / "vague_authored"
+    blind_batch_dir = base_dir / "vague_blind_batches"
+    blind_key_path = base_dir / "vague_blind_key.json"
+    run_slug = safe_slug_name(run_dir.name) if run_dir else ""
 
-    authored: dict[str, dict[str, Any]] = {}
-    for af in sorted(AUTHORED_DIR.glob("vauthored_*.json")):
-        arr = json.loads(af.read_text(encoding="utf-8"))
-        for row in arr:
-            authored[row["vague_id"]] = row
+    shortlist_doc = json.loads(shortlist_path.read_text(encoding="utf-8"))
+    shortlist_by_id = {x["vague_id"]: x for x in shortlist_doc.get("items", [])}
+
+    blind_batch_dir.mkdir(parents=True, exist_ok=True)
+    for old_f in blind_batch_dir.glob("*.json"):
+        old_f.unlink()
+
+    if not shortlist_by_id:
+        key_doc = {
+            "total_items": 0,
+            "real_count": 0,
+            "canary_count": 0,
+            "authored_summary": {"total": 0, "sefaria_match": 0, "external_print": 0, "unresolved": 0},
+            "blind_items_meta": {},
+        }
+        blind_key_path.write_text(json.dumps(key_doc, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"Built 0 blind batch(es) (0 unresolved items) -> {blind_key_path}.")
+        return 0
+
+    authored = load_vague_authored(authored_dir)
 
     missing = [vid for vid in shortlist_by_id if vid not in authored]
     if missing:
@@ -323,20 +370,17 @@ def cmd_build_blind_batches() -> int:
         }
         real_entries.append((blind_payload, meta))
 
-    # Build >= 12% of total items as topical negative Canary Decoys (never matching target claim)
-    n_canaries = max(7, math.ceil(0.15 * len(real_entries))) if real_entries else 0
+    # Build >= 12% of total items as topical negative Canary Decoys sampled across all classical DB categories
+    n_canaries = max(4, math.ceil(0.15 * len(real_entries))) if real_entries else 0
     canary_pool = cur.execute(
         """
         SELECT sefaria_ref, he_text FROM segments
         WHERE sefaria_ref NOT LIKE 'Shem MiShmuel%'
+          AND sefaria_ref NOT LIKE 'External:%'
+          AND category IN ('tanach', 'bavli', 'midrash_aggadah', 'rishonim', 'zohar_kabbalah', 'maharal', 'chassidus_acharonim')
           AND word_count BETWEEN 25 AND 120
-          AND (sefaria_ref LIKE 'Peri Tzadik, Chanukah%'
-               OR sefaria_ref LIKE 'Peri Tzadik, Vayeshev%'
-               OR sefaria_ref LIKE 'Ohev Yisrael%'
-               OR sefaria_ref LIKE 'Pri Etz Chaim%'
-               OR sefaria_ref LIKE 'Rashi on%'
-               OR sefaria_ref LIKE 'Mishneh Torah%')
         ORDER BY sefaria_ref
+        LIMIT 2500
         """
     ).fetchall()
     conn.close()
@@ -367,6 +411,7 @@ def cmd_build_blind_batches() -> int:
             decoy_verb = center_excerpt(ctxt, set(), 420)
             phash = hashlib.sha256(f"{src_payload['shem_mishmuel_passage_he']}||{cref}||{decoy_verb}".encode("utf-8")).hexdigest()
             c_idx = len(canary_entries) + 1
+            c_vid = f"canary-vag-{run_slug}-{c_idx:02d}" if run_slug else f"canary-vag-{c_idx:02d}"
             d_payload = {
                 "blind_id": "",
                 "connection_class": "citation",
@@ -375,7 +420,7 @@ def cmd_build_blind_batches() -> int:
                 "target_verbatim_he": decoy_verb,
             }
             d_meta = {
-                "vague_id": f"canary-vag-{c_idx:02d}",
+                "vague_id": c_vid,
                 "is_canary": True,
                 "maamar_id": src_meta["maamar_id"],
                 "seg_index": src_meta["seg_index"],
@@ -391,21 +436,17 @@ def cmd_build_blind_batches() -> int:
     combined = real_entries + canary_entries
     rng.shuffle(combined)
 
-    BLIND_BATCH_DIR.mkdir(parents=True, exist_ok=True)
-    for old_f in BLIND_BATCH_DIR.glob("*.json"):
-        old_f.unlink()
-
     final_packets: list[dict[str, Any]] = []
     blind_key_map: dict[str, dict[str, Any]] = {}
     for idx, (pl, meta) in enumerate(combined, 1):
-        bid = f"vblind-{idx:03d}"
+        bid = f"vblind-{run_slug}-{idx:03d}" if run_slug else f"vblind-{idx:03d}"
         pl["blind_id"] = bid
         final_packets.append(pl)
         blind_key_map[bid] = meta
 
     batches = pack_json_batches(final_packets, MAX_BLIND_BATCH_BYTES)
     for idx, batch in enumerate(batches, 1):
-        out_p = BLIND_BATCH_DIR / f"blind_{idx:02d}.json"
+        out_p = blind_batch_dir / f"blind_{idx:02d}.json"
         txt = json.dumps(batch, ensure_ascii=False, separators=(",", ":"))
         b_len = len(txt.encode("utf-8"))
         assert b_len <= MAX_BLIND_BATCH_BYTES, f"{out_p} exceeded {MAX_BLIND_BATCH_BYTES} bytes ({b_len})"
@@ -424,20 +465,22 @@ def cmd_build_blind_batches() -> int:
         },
         "blind_items_meta": blind_key_map,
     }
-    BLIND_KEY_PATH.write_text(json.dumps(key_doc, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Built {len(batches)} blind batch(es): {len(real_entries)} real + {len(canary_entries)} canary decoys ({len(canary_entries)/max(1,len(final_packets)):.1%}).")
+    blind_key_path.write_text(json.dumps(key_doc, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Built {len(batches)} blind batch(es): {len(real_entries)} real + {len(canary_entries)} canary decoys ({len(canary_entries)/max(1,len(final_packets)):.1%}) -> {blind_batch_dir}.")
     return 0
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Prepare vague-reference authoring & blind-verification batches")
+    ap.add_argument("--run-dir", default=None, help="Run directory containing vague_candidates_shortlist.json")
     ap.add_argument("--prepare-author-batches", action="store_true")
     ap.add_argument("--build-blind-batches", action="store_true")
     args = ap.parse_args()
+    run_dir = Path(args.run_dir) if args.run_dir else None
     if args.prepare_author_batches:
-        return cmd_prepare_author_batches()
+        return cmd_prepare_author_batches(run_dir)
     if args.build_blind_batches:
-        return cmd_build_blind_batches()
+        return cmd_build_blind_batches(run_dir)
     ap.error("Specify --prepare-author-batches or --build-blind-batches")
     return 1
 

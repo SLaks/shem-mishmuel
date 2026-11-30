@@ -15,6 +15,7 @@ Features:
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import sqlite3
@@ -90,11 +91,29 @@ def is_truncated_trailing(exact_text: str) -> bool:
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser(description="Build extraction & editorial batches for shem-author.")
+    ap.add_argument("--run-dir", default=str(RUN_DIR), help="Run directory (defaults to local_db/runs/citation_completeness_96)")
+    ap.add_argument("--sections", default=None, help="Optional comma-separated section_id filter")
+    args = ap.parse_args()
+
+    run_dir = Path(args.run_dir)
+    batches_dir = run_dir / "extract_batches"
+    tokens_index_path = run_dir / "segment_tokens_index.json"
+
     t0 = time.time()
-    RUN_DIR.mkdir(parents=True, exist_ok=True)
-    BATCHES_DIR.mkdir(parents=True, exist_ok=True)
-    for old in BATCHES_DIR.glob("cbatch_*.json"):
+    run_dir.mkdir(parents=True, exist_ok=True)
+    batches_dir.mkdir(parents=True, exist_ok=True)
+    for old in batches_dir.glob("cbatch_*.json"):
         old.unlink()
+
+    target_mids: set[str] | None = None
+    target_secs: set[str] | None = None
+    if args.sections:
+        target_secs = {s.strip().lower() for s in args.sections.split(",") if s.strip()}
+    elif (run_dir / "deterministic_packets.json").exists():
+        target_mids = {p["maamar_id"] for p in json.loads((run_dir / "deterministic_packets.json").read_text(encoding="utf-8")) if p.get("maamar_id")}
+    elif (run_dir / "range_plan.json").exists():
+        target_secs = {t["section_id"].lower() for t in json.loads((run_dir / "range_plan.json").read_text(encoding="utf-8")).get("targets", []) if t.get("section_id")}
 
     conn = sqlite3.connect(str(DB_PATH))
     db_texts = dict(conn.execute("SELECT sefaria_ref, he_text FROM segments").fetchall())
@@ -104,8 +123,13 @@ def main() -> int:
     ordered_mids: list[tuple[str, Path]] = []
     for vol in toc.get("volumes", []):
         for sec in vol.get("sections", []):
+            sec_id = (sec.get("section_id") or "").lower()
+            if target_secs is not None and sec_id not in target_secs:
+                continue
             for yr in sec.get("years", []):
                 for entry in yr.get("maamarim", []):
+                    if target_mids is not None and entry["maamar_id"] not in target_mids:
+                        continue
                     ordered_mids.append((entry["maamar_id"], ROOT / entry["shard_path"]))
 
     tokens_index: dict[str, dict[str, Any]] = {}
@@ -245,7 +269,7 @@ def main() -> int:
     conn.close()
 
     # Save segment_tokens_index.json
-    TOKENS_INDEX_PATH.write_text(json.dumps(tokens_index, ensure_ascii=False), encoding="utf-8")
+    tokens_index_path.write_text(json.dumps(tokens_index, ensure_ascii=False), encoding="utf-8")
 
     # Pack into single-read batches: <= 39,500 UTF-8 bytes and < 350 lines (1 line per maamar or compact multi-line)
     # Using separators=(",", ":") per maamar on its own line keeps each batch ~2-8 lines total AND <= 39,500 bytes!
@@ -290,7 +314,7 @@ def main() -> int:
             b_lines = out_str.count("\n") + 1
             max_b_bytes = max(max_b_bytes, b_bytes)
             max_b_lines = max(max_b_lines, b_lines)
-            (BATCHES_DIR / f"cbatch_{batch_num:02d}.json").write_text(out_str, encoding="utf-8")
+            (batches_dir / f"cbatch_{batch_num:02d}.json").write_text(out_str, encoding="utf-8")
             cur_batch = [unit]
         else:
             cur_batch.append(unit)
@@ -302,7 +326,7 @@ def main() -> int:
         b_lines = out_str.count("\n") + 1
         max_b_bytes = max(max_b_bytes, b_bytes)
         max_b_lines = max(max_b_lines, b_lines)
-        (BATCHES_DIR / f"cbatch_{batch_num:02d}.json").write_text(out_str, encoding="utf-8")
+        (batches_dir / f"cbatch_{batch_num:02d}.json").write_text(out_str, encoding="utf-8")
 
     print(
         f"Prepared {batch_num} batches in {time.time() - t0:.1f}s | "

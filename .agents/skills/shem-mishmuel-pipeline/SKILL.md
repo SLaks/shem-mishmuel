@@ -19,7 +19,7 @@ This skill executes the verified, token-optimized pipeline to ingest, vocalize, 
 1. **Zero Paid Cloud APIs**: Use only local Python + `local_db/sefaria.sqlite` (SQLite FTS5 + Inverse-Anchor-Frequency Co-Citation + TF-IDF) + public Sefaria/Dicta endpoints + Antigravity subagents (`shem-author` and `blind-mashgiach`).
 2. **Never Send `source_nikud` or `rashei_tevos` to Subagents**: Unicode vowel/cantillation marks (`U+0591..U+05C7`) inflate LLM BPE token counts by 2.5x–3x. All authoring and blind-verification packets carry unpointed text only; `assemble_and_merge.py` merges vocalized `source_nikud` and grammar-aware `rashei_tevos` (via [rashei_tevos_resolver.py](../../../scripts/rashei_tevos_resolver.py) and `local_db/rashei_tevos_contextual_overrides.json`) deterministically at 0 LLM tokens. Every non-exempt acronym and mandatory *geresh* abbreviation must have a single-sense expansion with zero lazy slashes or corrupt prefixes (`validate_data.py` + `verify_stage_outputs.py` gate).
 3. **Single-Read Packet Sizing (`<= 38 KB`)**: Keep every authoring batch `<= 38,000` bytes and blind batch `<= 36,000` bytes so each subagent reads its input in **1 single `read_file` call** without 46,080-byte pagination or multi-turn context re-billing.
-4. **Mandatory Completeness Gates & Retry Loops (`verify_stage_outputs.py`)**: Never allow missing `maamar_id`s, blank/short fields, `biur_he == source_raw` copy-paste fallbacks, unvocalized Nakdan fallbacks, or missing `blind_id` verdicts to pass silently. Always run `verify_stage_outputs.py` after `ingest`, `author`, `blind`, and `post-merge`. Whenever exit code is `2`, re-run only the generated `retry_*` batch(es) until exit code is `0`.
+4. **Mandatory Completeness Gates & Retry Loops (`verify_stage_outputs.py`)**: Never allow missing `maamar_id`s, blank/short fields, `biur_he == source_raw` copy-paste fallbacks, unvocalized Nakdan fallbacks, missing `blind_id` verdicts, or skipped Step 6B vague-attribution passes to pass silently. Always run `verify_stage_outputs.py` after `ingest`, `author`, `blind`, `vague-author`, `vague-blind`, and `post-merge` (`--require-vague-pass`). Whenever exit code is `2`, re-run only the generated `retry_*` batch(es) until exit code is `0`.
 5. **Strict Context Isolation & `< 3%` Canary Decoy Gate**: `blind-mashgiach` is read-only and sees **only** its assigned `blind_XX.json` file. Every run injects `>= 5%` negative Canary Decoys (`max(2, round(0.05 * N))`), and `assemble_and_merge.py` aborts if decoy false-acceptance exceeds `3%`.
 6. **Incremental Non-Destructive Merging & Separate Git Commits**: Never delete existing `data/maamarim/<other_section>/` shards. Commit any code/script/skill/doc changes and `data/` + `local_db/logs/` changes in **separate Git commits** with detailed commit messages. Keep all documentation in plain English text.
 
@@ -108,13 +108,41 @@ Verify:
 - For zero-token `display_ref_he` repair across Sefaria shards, `local_db/sefaria.sqlite`, and `data/indexes/sources.json`, use [repair_citation_labels.py](../../../scripts/repair_citation_labels.py).
 - Non-blocking scholarly follow-up items (unmatched cues, unresolved vague references, `○` external sources, rejected upstream Sefaria links, *girsa* variants, low-nikud segments, unexpanded *rashei tevos*) are logged to `local_db/logs/pipeline_issues.jsonl` and summarized in `local_db/logs/INVESTIGATION_SUMMARY.md`.
 
-### Step 6B: Resolving Vague Attributions (`בספרים`, `חכמי האמת`, `האריז"ל`, `המקובלים`, `המפרשים`)
+### Step 6B: Mandatory Vague-Attribution Grounding (`בספרים`, `חכמי האמת`, `האריז"ל`, `המקובלים`, `המפרשים`)
 
-Whenever segments contain unspecific attributions (`חכמי האמת`, `המקובלים`, `האריז"ל`, `בספרים`, `בספה"ק`, `המפרשים`, `קושית הראשונים/האחרונים`):
-1. Run `python scripts/extract_vague_refs.py` to locate uncovered vague attributions with clause-bounded anchors.
-2. Run `python scripts/fetch_vague_sefaria_candidates.py` (with `BypassSandbox: true` if network access is needed) to query Sefaria index trees (`/api/v2/raw/index/`) and `/api/search-wrapper` across Kitvei HaArizal, Zohar/Kabbalah, Halacha/Poskim, Rishonim, Maharal, and Chassidus.
-3. Pair each vague cue with its best Sefaria candidate and verify every match through context-isolated `blind-mashgiach` batches (`<= 35 KB` each, `>= 10%` Canary Decoys).
-4. Merge accepted citations (`attribution_note_he` + complete Sefaria Hebrew hierarchy in `display_ref_he`) into `data/` via `python scripts/merge_vague_citations.py` and re-run `validate_data.py` + `verify_stage_outputs.py --stage post-merge`.
+Run this stage on **every** future range so unspecific attributions are dynamically searched across Sefaria and grounded non-destructively inside `local_db/runs/<RUN_SLUG>`:
+
+1. Extract uncovered vague cues scoped to the run:
+   `python scripts/extract_vague_refs.py --run-dir local_db/runs/<RUN_SLUG>`
+2. Harvest & rank dynamic Sefaria candidates (re-run with `BypassSandbox: true` if exit code is `3` due to network fetch):
+   `python scripts/fetch_vague_sefaria_candidates.py --run-dir local_db/runs/<RUN_SLUG>`
+   (Runs dynamic `/api/search-wrapper` motif queries + section leaf discovery across Kitvei HaArizal, Zohar/Kabbalah, Ramban, Or HaChaim, Kli Yakar, Meshech Chokhmah, Haamek Davar, Panim Yafot, Ramchal, Kuzari, Derashot HaRan, Nefesh HaChayim, Maharal, and Chassidus, updating `local_db/sefaria.sqlite` 11-col `segments` + duplicate-free `segments_fts`.)
+3. Build compact authoring batches (`<= 32 KB`), run `shem-author` (`vague_authored/vauthored_*.json`), and gate completeness:
+   `python scripts/select_and_prepare_vague_blind.py --run-dir local_db/runs/<RUN_SLUG> --prepare-author-batches`
+   `python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage vague-author --run-dir local_db/runs/<RUN_SLUG>`
+4. Build context-isolated blind batches (`<= 35 KB`, `>= 12%` negative Canaries), run `blind-mashgiach` (`vague_blind_verdicts/verdicts_*.json`), and gate completeness:
+   `python scripts/select_and_prepare_vague_blind.py --run-dir local_db/runs/<RUN_SLUG> --build-blind-batches`
+   `python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage vague-blind --run-dir local_db/runs/<RUN_SLUG>`
+5. Merge accepted `cit-vag-*` citations non-destructively (`merge_vague_citations.py --run-dir`) and verify:
+   ```powershell
+   python scripts/merge_vague_citations.py --run-dir local_db/runs/<RUN_SLUG>
+   python scripts/validate_data.py
+   python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage post-merge --run-dir local_db/runs/<RUN_SLUG> --require-vague-pass
+   ```
+
+### Step 6C: Deep Citation Completeness & Diplomatic Punctuation Overlay (`--run-dir`)
+
+When enriching a new range with full-phrase citation underlines (`prepare_citation_batches.py`), reversible `punct_edits`, and lockstep `sub_segments` splits, pass `--run-dir local_db/runs/<RUN_SLUG>` end-to-end:
+
+```powershell
+python scripts/prepare_citation_batches.py --run-dir local_db/runs/<RUN_SLUG>
+python scripts/verify_and_resolve_extractions.py --stage check-extract --run-dir local_db/runs/<RUN_SLUG>
+python scripts/verify_and_resolve_extractions.py --stage resolve-refs --run-dir local_db/runs/<RUN_SLUG>
+python scripts/prepare_citation_blind_batches.py --run-dir local_db/runs/<RUN_SLUG>
+python scripts/merge_extracted_citations.py --run-dir local_db/runs/<RUN_SLUG>
+```
+
+Re-run `python scripts/validate_data.py` and `verify_stage_outputs.py --stage post-merge --run-dir local_db/runs/<RUN_SLUG> --require-vague-pass` after Step 6C.
 
 ### Step 7: Separate Git Commits (Logic vs. Data)
 

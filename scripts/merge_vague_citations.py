@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import importlib.util
 import json
@@ -94,15 +95,31 @@ def clean_display_ref_he(raw_he_ref: str | None, sefaria_ref: str) -> str:
     return hrr.resolve_hebrew_ref(sefaria_ref, raw_he_ref or "")
 
 
-def load_blind_verdicts() -> dict[str, dict[str, Any]]:
+def load_blind_verdicts(verdicts_dir: Path = VERDICTS_DIR) -> dict[str, dict[str, Any]]:
     verdicts: dict[str, dict[str, Any]] = {}
-    for vf in sorted(VERDICTS_DIR.glob("verdicts_*.json")):
-        for row in json.loads(vf.read_text(encoding="utf-8")):
-            bid = row["blind_id"]
-            src_c = (row.get("independent_source_claim_he") or "").strip()
-            tgt_c = (row.get("independent_target_claim_he") or "").strip()
+    if not verdicts_dir.exists():
+        return verdicts
+    for vf in sorted(verdicts_dir.glob("verdicts_*.json")):
+        raw = json.loads(vf.read_text(encoding="utf-8"))
+        rows = raw if isinstance(raw, list) else raw.get("verdicts", [])
+        for row in rows:
+            bid = row.get("blind_id") or row.get("bid")
+            if not bid:
+                continue
+            src_c = (row.get("independent_source_claim_he") or row.get("src_claim") or "").strip()
+            tgt_c = (row.get("independent_target_claim_he") or row.get("tgt_claim") or "").strip()
+            verd = row.get("verdict") or row.get("v") or ""
+            g_note = (row.get("girsa_note_he") or row.get("girsa") or "").strip()
+            diyuk_ok = bool(row.get("diyuk_phrase_in_sefaria", row.get("diyuk_ok", True)))
             assert len(src_c) >= 8 and len(tgt_c) >= 8, f"Blank claims on {bid}"
-            verdicts[bid] = row
+            verdicts[bid] = {
+                "blind_id": bid,
+                "independent_source_claim_he": src_c,
+                "independent_target_claim_he": tgt_c,
+                "verdict": verd,
+                "girsa_note_he": g_note,
+                "diyuk_phrase_in_sefaria": diyuk_ok,
+            }
     return verdicts
 
 
@@ -232,12 +249,27 @@ def rebuild_sources_index(shard_docs: dict[str, dict[str, Any]]) -> dict[str, An
 
 
 def main() -> int:
-    inv_raw = json.loads(INVENTORY_PATH.read_text(encoding="utf-8"))
-    inv_by_id = {x["vague_id"]: x for x in inv_raw["items"]}
-    authored_by_id = {x["vague_id"]: x for x in json.loads(AUTHORED_PATH.read_text(encoding="utf-8"))}
-    blind_key = json.loads(BLIND_KEY_PATH.read_text(encoding="utf-8"))
+    ap = argparse.ArgumentParser(description="Merge blind-verified vague-reference citations non-destructively and rebuild indexes.")
+    ap.add_argument("--run-dir", default=None, help="Run directory containing vague_refs_inventory.json, vague_authored/, and vague_blind_verdicts/")
+    args = ap.parse_args()
+
+    run_dir = Path(args.run_dir) if args.run_dir else None
+    base_dir = run_dir if run_dir else LOCAL_DB
+    inv_path = base_dir / "vague_refs_inventory.json"
+    authored_dir = base_dir / "vague_authored"
+    blind_key_path = base_dir / "vague_blind_key.json"
+    verdicts_dir = base_dir / "vague_blind_verdicts"
+
+    inv_raw = json.loads(inv_path.read_text(encoding="utf-8"))
+    inv_by_id = {x["vague_id"]: x for x in inv_raw.get("items", [])}
+    if not inv_by_id:
+        print(f"No unresolved vague items in {inv_path}; skipping merge without modifying shards.")
+        return 0
+
+    authored_by_id = BLIND_PREP.load_vague_authored(authored_dir)
+    blind_key = json.loads(blind_key_path.read_text(encoding="utf-8"))
     blind_meta = blind_key["blind_items_meta"]
-    verdicts = load_blind_verdicts()
+    verdicts = load_blind_verdicts(verdicts_dir)
 
     assert set(verdicts) == set(blind_meta), "Mismatch between blind key and verdicts"
     real_bid_by_vid = {m["vague_id"]: bid for bid, m in blind_meta.items() if not m["is_canary"]}
@@ -257,21 +289,33 @@ def main() -> int:
         assert row is not None, f"Missing SQLite segment: {sref}"
         return row[0], row[1], row[2], clean_display_ref_he(row[3], sref)
 
-    # Load all shards and strip prior vague citations idempotently
+    # Load all shards; strip prior cit-vag-* idempotently ONLY within this run's scope!
+    scoped_mids = (
+        set(inv_raw.get("target_maamar_ids") or [x["maamar_id"] for x in inv_raw["items"]])
+        if run_dir
+        else None
+    )
     shard_paths: dict[str, Path] = {}
     shard_docs: dict[str, dict[str, Any]] = {}
     for sp in sorted(SHARDS_DIR.rglob("*.json")):
         doc = json.loads(sp.read_text(encoding="utf-8"))
         mid = doc["maamar_id"]
-        doc["citations"] = [c for c in doc.get("citations", []) if not c["citation_id"].startswith("cit-vag-")]
+        if scoped_mids is None or mid in scoped_mids:
+            doc["citations"] = [c for c in doc.get("citations", []) if not c["citation_id"].startswith("cit-vag-")]
         shard_paths[mid] = sp
         shard_docs[mid] = doc
 
+    def _is_in_run_audit_scope(aid: str) -> bool:
+        if scoped_mids is None:
+            return aid.startswith("aud-cit-vag-") or aid.startswith("aud-canary-vag-")
+        if aid in {f"aud-cit-{vid}" for vid in inv_by_id} or aid in {f"aud-{blind_meta[bid]['vague_id']}" for bid in canary_bids}:
+            return True
+        if aid.startswith("aud-cit-vag-"):
+            return any(aid.startswith(f"aud-cit-vag-{m}-") for m in scoped_mids)
+        return False
+
     audits_doc = json.loads(AUDITS_PATH.read_text(encoding="utf-8"))
-    base_audits = [
-        a for a in audits_doc["audits"]
-        if not a["audit_id"].startswith("aud-cit-vag-") and not a["audit_id"].startswith("aud-canary-vag-")
-    ]
+    base_audits = [a for a in audits_doc["audits"] if not _is_in_run_audit_scope(a["audit_id"])]
 
     new_audits: list[dict[str, Any]] = []
     counts = {"accepted_sefaria": 0, "accepted_girsa": 0, "rejected_blind": 0, "external_circle": 0, "canary_rejected": 0}
@@ -484,12 +528,16 @@ def main() -> int:
     cit_count_by_mid: dict[str, int] = {}
 
     for mid, doc in sorted(shard_docs.items()):
-        doc["citations"].sort(key=lambda c: (c["seg_index"], c["source_anchor"]["char_start"], c["source_anchor"]["char_end"]))
-        seen_anchors: set[tuple[int, int, int]] = set()
+        if scoped_mids is None or mid in scoped_mids:
+            doc["citations"].sort(
+                key=lambda c: (c["seg_index"], c["source_anchor"]["char_end"], c["source_anchor"]["char_start"], c["sefaria_ref"])
+            )
+            seen_anchors: set[tuple[int, int, int]] = set()
+            for c in doc["citations"]:
+                key = (c["seg_index"], c["source_anchor"]["char_start"], c["source_anchor"]["char_end"])
+                assert key not in seen_anchors, f"Duplicate anchor {key} in {mid}"
+                seen_anchors.add(key)
         for c in doc["citations"]:
-            key = (c["seg_index"], c["source_anchor"]["char_start"], c["source_anchor"]["char_end"])
-            assert key not in seen_anchors, f"Duplicate anchor {key} in {mid}"
-            seen_anchors.add(key)
             st = c["verification"]["status"]
             if st == "unconfirmed_marked_circle":
                 unconf_total += 1
@@ -498,7 +546,8 @@ def main() -> int:
             else:
                 blind_total += 1
         cit_count_by_mid[mid] = len(doc["citations"])
-        shard_paths[mid].write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+        if scoped_mids is None or mid in scoped_mids:
+            shard_paths[mid].write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # Update toc.json citation_count
     toc_doc = json.loads(TOC_PATH.read_text(encoding="utf-8"))
@@ -513,14 +562,16 @@ def main() -> int:
     sources_doc = rebuild_sources_index(shard_docs)
     SOURCES_PATH.write_text(json.dumps(sources_doc, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # Write audits.json
-    audits_doc["audits"] = base_audits + new_audits
+    # Write audits.json (dedup by audit_id)
+    by_aid = {a["audit_id"]: a for a in base_audits + new_audits}
+    audits_doc["audits"] = sorted(by_aid.values(), key=lambda x: x["audit_id"])
     AUDITS_PATH.write_text(json.dumps(audits_doc, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # Update manifest.json
     manifest_doc = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     manifest_doc["generated_at"] = datetime.now(timezone.utc).isoformat()
     vs = manifest_doc["verification_summary"]
+    vs.pop("total_citations", None)
     vs["citations_verified_deterministic"] = det_total
     vs["citations_verified_blind_agent"] = blind_total
     vs["citations_unconfirmed_marked"] = unconf_total

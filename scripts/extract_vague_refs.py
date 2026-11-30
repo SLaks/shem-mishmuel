@@ -7,6 +7,7 @@ Extract all vague/unspecific source attributions across the Shem MiShmuel corpus
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 from collections import Counter
@@ -179,7 +180,30 @@ def compute_clause_anchor(raw: str, cue_start: int, cue_end: int) -> tuple[int, 
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser(description="Extract vague source attributions across Shem MiShmuel shards.")
+    ap.add_argument("--run-dir", default=None, help="Run directory (writes <run-dir>/vague_refs_inventory.json and scopes via deterministic_packets.json / range_plan.json)")
+    ap.add_argument("--sections", default=None, help="Optional comma-separated section_id filter (e.g. vayeshev,chanukah)")
+    ap.add_argument("--out", default=None, help="Explicit output JSON path override")
+    args = ap.parse_args()
+
+    run_dir = Path(args.run_dir) if args.run_dir else None
+    out_path = Path(args.out) if args.out else (run_dir / "vague_refs_inventory.json" if run_dir else OUT_PATH)
+
+    target_mids: set[str] | None = None
+    target_secs: set[str] | None = None
+    if args.sections:
+        target_secs = {s.strip().lower() for s in args.sections.split(",") if s.strip()}
+    elif run_dir:
+        det_p = run_dir / "deterministic_packets.json"
+        plan_p = run_dir / "range_plan.json"
+        if det_p.exists():
+            target_mids = {p["maamar_id"] for p in json.loads(det_p.read_text(encoding="utf-8")) if p.get("maamar_id")}
+        elif plan_p.exists():
+            target_secs = {t["section_id"].lower() for t in json.loads(plan_p.read_text(encoding="utf-8")).get("targets", []) if t.get("section_id")}
+
     shards = sorted(DATA_DIR.rglob("*.json"))
+    scanned_shards = 0
+    scanned_mids: list[str] = []
     raw_hits = 0
     already_resolved = []
     items: list[dict[str, Any]] = []
@@ -189,6 +213,12 @@ def main() -> int:
         doc = json.loads(sf.read_text(encoding="utf-8"))
         mid = doc["maamar_id"]
         sec_id = doc["section_id"]
+        if target_mids is not None and mid not in target_mids:
+            continue
+        if target_secs is not None and sec_id.lower() not in target_secs:
+            continue
+        scanned_shards += 1
+        scanned_mids.append(mid)
         resolved_cits = [c for c in doc.get("citations", []) if c.get("attribution_note_he")]
         cits_by_seg: dict[int, list[dict[str, Any]]] = {}
         for c in resolved_cits:
@@ -244,9 +274,10 @@ def main() -> int:
                     "biur_he": seg.get("biur_he", ""),
                 })
 
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
-        "total_shards_scanned": len(shards),
+        "total_shards_scanned": scanned_shards,
+        "target_maamar_ids": sorted(scanned_mids),
         "raw_cue_matches": raw_hits,
         "already_resolved_count": len(already_resolved),
         "already_resolved": already_resolved,
@@ -254,8 +285,8 @@ def main() -> int:
         "counts_by_family": dict(family_counts),
         "items": items,
     }
-    OUT_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Scanned {len(shards)} shards: {raw_hits} vague cues -> {len(already_resolved)} already resolved, {len(items)} to resolve.")
+    out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Scanned {scanned_shards} shards: {raw_hits} vague cues -> {len(already_resolved)} already resolved, {len(items)} to resolve -> {out_path}")
     print("By family:", dict(family_counts))
     return 0
 

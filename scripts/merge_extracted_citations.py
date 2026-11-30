@@ -12,6 +12,7 @@ Preserves:
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import importlib.util
 import json
@@ -72,9 +73,11 @@ INTRO_CUE_TOKENS = {
 }
 
 
-def load_blind_verdicts() -> dict[str, dict[str, Any]]:
+def load_blind_verdicts(verdicts_dir: Path = VERDICTS_DIR) -> dict[str, dict[str, Any]]:
     verdicts: dict[str, dict[str, Any]] = {}
-    for vf in sorted(VERDICTS_DIR.glob("verdicts_*.json")):
+    if not verdicts_dir.exists():
+        return verdicts
+    for vf in sorted(verdicts_dir.glob("verdicts_*.json")):
         vdata = json.loads(vf.read_text(encoding="utf-8"))
         rows = vdata if isinstance(vdata, list) else vdata.get("verdicts", [])
         for r in rows:
@@ -350,10 +353,23 @@ def build_editorial_for_segment(
 
 
 def main() -> int:
-    tok_index = json.loads(TOKENS_INDEX_PATH.read_text(encoding="utf-8"))
-    resolved_all = json.loads(RESOLVED_PATH.read_text(encoding="utf-8"))
-    key_doc = json.loads(KEY_PATH.read_text(encoding="utf-8"))
-    verdicts = load_blind_verdicts()
+    ap = argparse.ArgumentParser(description="Merge blind-verified citations and editorial overlays non-destructively.")
+    ap.add_argument("--run-dir", default=str(RUN_DIR), help="Run directory containing resolved_citations.json, blind_internal_key.json, and blind_verdicts/")
+    args = ap.parse_args()
+
+    run_dir = Path(args.run_dir)
+    is_legacy_run = run_dir.resolve() == RUN_DIR.resolve()
+    run_slug = re.sub(r"[^a-z0-9]+", "-", run_dir.name.lower()).strip("-") or "run"
+    tokens_index_path = run_dir / "segment_tokens_index.json"
+    resolved_path = run_dir / "resolved_citations.json"
+    key_path = run_dir / "blind_internal_key.json"
+    verdicts_dir = run_dir / "blind_verdicts"
+
+    tok_index = json.loads(tokens_index_path.read_text(encoding="utf-8"))
+    resolved_all = json.loads(resolved_path.read_text(encoding="utf-8"))
+    key_doc = json.loads(key_path.read_text(encoding="utf-8"))
+    verdicts = load_blind_verdicts(verdicts_dir)
+    scoped_mids = set(tok_index.keys())
 
     internal_mapping: dict[str, dict[str, Any]] = key_doc["internal_mapping"]
     assert set(verdicts) == set(internal_mapping), (
@@ -588,7 +604,7 @@ def main() -> int:
             }
         )
 
-    # 4. Merge into all 96 shards + compile editorial overlays
+    # 4. Merge into scoped shards + compile editorial overlays (preserving out-of-scope shards!)
     det_total = 0
     blind_total = 0
     unconf_total = 0
@@ -596,63 +612,64 @@ def main() -> int:
     ed_counts = {"segs_with_punct": 0, "total_punct_edits": 0, "segs_split": 0, "total_subs": 0}
 
     for mid, doc in sorted(shard_docs.items()):
-        kept_vag = [c for c in doc.get("citations", []) if c["citation_id"].startswith("cit-vag-")]
-        vag_by_seg: dict[int, list[dict[str, Any]]] = {}
-        for vc in kept_vag:
-            vag_by_seg.setdefault(vc["seg_index"], []).append(vc)
+        if mid in scoped_mids:
+            kept_vag = [c for c in doc.get("citations", []) if c["citation_id"].startswith("cit-vag-")]
+            vag_by_seg: dict[int, list[dict[str, Any]]] = {}
+            for vc in kept_vag:
+                vag_by_seg.setdefault(vc["seg_index"], []).append(vc)
 
-        final_maamar_cits: list[dict[str, Any]] = []
-        for seg in doc["segments"]:
-            s_idx = seg["seg_index"]
-            raw = seg["source_raw"]
-            seg_vag = vag_by_seg.get(s_idx, [])
-            seg_new = merged_new_by_mid_seg.get((mid, s_idx), [])
+            final_maamar_cits: list[dict[str, Any]] = []
+            for seg in doc["segments"]:
+                s_idx = seg["seg_index"]
+                raw = seg["source_raw"]
+                seg_vag = vag_by_seg.get(s_idx, [])
+                seg_new = merged_new_by_mid_seg.get((mid, s_idx), [])
 
-            # Deduplicate new vs kept_vag and exact anchor duplicates
-            seg_final = list(seg_vag)
-            seen_spans = {(c["source_anchor"]["char_start"], c["source_anchor"]["char_end"], c["sefaria_ref"]) for c in seg_final}
-            seen_coords = {(c["source_anchor"]["char_start"], c["source_anchor"]["char_end"]): c for c in seg_final}
+                # Deduplicate new vs kept_vag and exact anchor duplicates
+                seg_final = list(seg_vag)
+                seen_spans = {(c["source_anchor"]["char_start"], c["source_anchor"]["char_end"], c["sefaria_ref"]) for c in seg_final}
+                seen_coords = {(c["source_anchor"]["char_start"], c["source_anchor"]["char_end"]): c for c in seg_final}
 
-            for nc in seg_new:
-                cs, ce = nc["source_anchor"]["char_start"], nc["source_anchor"]["char_end"]
-                sr = nc["sefaria_ref"]
-                if (cs, ce, sr) in seen_spans:
-                    continue
-                # Skip if a vag citation already covers the exact same ref on an overlapping span
-                if any(vc["sefaria_ref"] == sr and vc["source_anchor"]["char_end"] >= cs and vc["source_anchor"]["char_start"] <= ce for vc in seg_vag):
-                    continue
-                # Skip exact same (cs, ce) duplicate unless different verified ref? Actually never stack two superscripts if same ref; allow only if distinct coords!
-                if (cs, ce) in seen_coords:
-                    continue
-                seen_spans.add((cs, ce, sr))
-                seen_coords[(cs, ce)] = nc
-                seg_final.append(nc)
+                for nc in seg_new:
+                    cs, ce = nc["source_anchor"]["char_start"], nc["source_anchor"]["char_end"]
+                    sr = nc["sefaria_ref"]
+                    if (cs, ce, sr) in seen_spans:
+                        continue
+                    # Skip if a vag citation already covers the exact same ref on an overlapping span
+                    if any(vc["sefaria_ref"] == sr and vc["source_anchor"]["char_end"] >= cs and vc["source_anchor"]["char_start"] <= ce for vc in seg_vag):
+                        continue
+                    if (cs, ce) in seen_coords:
+                        continue
+                    seen_spans.add((cs, ce, sr))
+                    seen_coords[(cs, ce)] = nc
+                    seg_final.append(nc)
 
-            # Build editorial overlay using final verified citations for this segment
-            if str(s_idx) in tok_index.get(mid, {}).get("segments", {}):
-                smeta = tok_index[mid]["segments"][str(s_idx)]
-                sobj = resolved_all[mid][str(s_idx)]
-                ed_obj = build_editorial_for_segment(raw, seg, smeta, sobj, seg_final)
-                if ed_obj:
-                    seg["editorial"] = ed_obj
-                    ed_counts["segs_with_punct"] += 1
-                    ed_counts["total_punct_edits"] += len(ed_obj.get("punct_edits", []))
-                    if ed_obj.get("sub_segments"):
-                        ed_counts["segs_split"] += 1
-                        ed_counts["total_subs"] += len(ed_obj["sub_segments"])
-                elif "editorial" in seg:
-                    del seg["editorial"]
+                # Build editorial overlay using final verified citations for this segment
+                if str(s_idx) in tok_index.get(mid, {}).get("segments", {}):
+                    smeta = tok_index[mid]["segments"][str(s_idx)]
+                    sobj = resolved_all[mid][str(s_idx)]
+                    ed_obj = build_editorial_for_segment(raw, seg, smeta, sobj, seg_final)
+                    if ed_obj:
+                        seg["editorial"] = ed_obj
+                        ed_counts["segs_with_punct"] += 1
+                        ed_counts["total_punct_edits"] += len(ed_obj.get("punct_edits", []))
+                        if ed_obj.get("sub_segments"):
+                            ed_counts["segs_split"] += 1
+                            ed_counts["total_subs"] += len(ed_obj["sub_segments"])
+                    elif "editorial" in seg:
+                        del seg["editorial"]
 
-            final_maamar_cits.extend(seg_final)
+                final_maamar_cits.extend(seg_final)
 
-        # Sort monotonically by reading order `(seg_index, char_end, char_start, sefaria_ref)` so _num matches DOM sup_ids!
-        final_maamar_cits.sort(
-            key=lambda c: (c["seg_index"], c["source_anchor"]["char_end"], c["source_anchor"]["char_start"], c["sefaria_ref"])
-        )
-        doc["citations"] = final_maamar_cits
-        cit_count_by_mid[mid] = len(final_maamar_cits)
+            # Sort monotonically by reading order `(seg_index, char_end, char_start, sefaria_ref)` so _num matches DOM sup_ids!
+            final_maamar_cits.sort(
+                key=lambda c: (c["seg_index"], c["source_anchor"]["char_end"], c["source_anchor"]["char_start"], c["sefaria_ref"])
+            )
+            doc["citations"] = final_maamar_cits
+            shard_paths[mid].write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
 
-        for c in final_maamar_cits:
+        cit_count_by_mid[mid] = len(doc.get("citations", []))
+        for c in doc.get("citations", []):
             st = c["verification"]["status"]
             if st == "unconfirmed_marked_circle":
                 unconf_total += 1
@@ -660,8 +677,6 @@ def main() -> int:
                 det_total += 1
             else:
                 blind_total += 1
-
-        shard_paths[mid].write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # 5. Update toc.json
     toc_doc = json.loads(TOC_PATH.read_text(encoding="utf-8"))
@@ -676,11 +691,24 @@ def main() -> int:
     sources_doc = MERGE_VAG.rebuild_sources_index(shard_docs)
     SOURCES_PATH.write_text(json.dumps(sources_doc, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # 7. Update audits.json (preserve parallels, topics, themes, and vag citation audits)
+    # 7. Update audits.json (preserve parallels, topics, themes, vag audits, AND out-of-scope shards' citation audits)
     audits_doc = json.loads(AUDITS_PATH.read_text(encoding="utf-8"))
+    outside_used_cit_aids = {
+        c["verification"]["audit_id"]
+        for m_id, d in shard_docs.items()
+        if m_id not in scoped_mids
+        for c in d.get("citations", [])
+    }
+    new_audit_ids = {a["audit_id"] for a in new_audits}
     preserved_audits = [
         a for a in audits_doc["audits"]
-        if a["connection_class"] != "citation" or a["audit_id"].startswith("aud-cit-vag-") or a["audit_id"].startswith("aud-canary-vag-")
+        if (
+            a["connection_class"] != "citation"
+            or a["audit_id"].startswith("aud-cit-vag-")
+            or a["audit_id"].startswith("aud-canary-vag-")
+            or a["audit_id"] in outside_used_cit_aids
+            or (not is_legacy_run and a["audit_id"].startswith("aud-cit-canary-") and a["audit_id"] not in new_audit_ids)
+        )
     ]
     used_cit_aids = {
         c["verification"]["audit_id"]
@@ -706,12 +734,14 @@ def main() -> int:
     MANIFEST_PATH.write_text(json.dumps(manifest_doc, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # 9. Persist audit artifacts in local_db/
-    shutil.copy2(KEY_PATH, PERSIST_KEY_PATH)
+    persist_key_path = PERSIST_KEY_PATH if is_legacy_run else (ROOT / "local_db" / f"cit_comp_{run_slug}_key.json")
+    verdict_prefix = "cit_comp_" if is_legacy_run else f"cit_comp_{run_slug}_"
+    shutil.copy2(key_path, persist_key_path)
     PERSIST_VERDICTS_DIR.mkdir(parents=True, exist_ok=True)
-    for old_pv in PERSIST_VERDICTS_DIR.glob("cit_comp_verdicts_*.json"):
+    for old_pv in PERSIST_VERDICTS_DIR.glob(f"{verdict_prefix}verdicts_*.json"):
         old_pv.unlink()
-    for vf in sorted(VERDICTS_DIR.glob("verdicts_*.json")):
-        shutil.copy2(vf, PERSIST_VERDICTS_DIR / f"cit_comp_{vf.name}")
+    for vf in sorted(verdicts_dir.glob("verdicts_*.json")):
+        shutil.copy2(vf, PERSIST_VERDICTS_DIR / f"{verdict_prefix}{vf.name}")
 
     print("Merged citations & editorial overlays successfully!")
     print("  Blind stats:", stats)

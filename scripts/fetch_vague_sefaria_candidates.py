@@ -16,6 +16,7 @@ Steps:
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import math
@@ -31,6 +32,11 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
+import hebrew_ref_resolver as hrr  # noqa: E402
+import rashei_tevos_resolver as rtr  # noqa: E402
+
 INVENTORY_PATH = ROOT / "local_db" / "vague_refs_inventory.json"
 VAGUE_RAW_DIR = ROOT / "local_db" / "sefaria_raw" / "vague_sources"
 IDX_DIR = VAGUE_RAW_DIR / "indexes"
@@ -38,6 +44,7 @@ TXT_DIR = VAGUE_RAW_DIR / "texts"
 SRCH_DIR = VAGUE_RAW_DIR / "searches"
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 SHORTLIST_PATH = ROOT / "local_db" / "vague_candidates_shortlist.json"
+DATA_DIR = ROOT / "data" / "maamarim"
 
 HEADERS = {
     "User-Agent": "ShemMiShmuelStudyApp/1.0 (Local Torah Study; Zero-Commercial)",
@@ -85,6 +92,35 @@ BOOKS_TO_INDEX: list[tuple[str, list[str]]] = [
     ("Maharsha on Bava Batra", ["12a"]),
     ("Ran on Shabbat", ["21b"]),
     ("Beit HaLevi on the Torah", ["vayeshev", "lech lecha", "miketz"]),
+    ("Ramban on Genesis", ["genesis"]),
+    ("Ramban on Exodus", ["exodus"]),
+    ("Ramban on Leviticus", ["leviticus"]),
+    ("Ramban on Numbers", ["numbers"]),
+    ("Ramban on Deuteronomy", ["deuteronomy"]),
+    ("Meshech Chokhmah", ["bereshit", "shemot", "vayikra", "bamidbar", "devarim"]),
+    ("Haamek Davar on Genesis", ["genesis"]),
+    ("Haamek Davar on Exodus", ["exodus"]),
+    ("Haamek Davar on Leviticus", ["leviticus"]),
+    ("Haamek Davar on Numbers", ["numbers"]),
+    ("Haamek Davar on Deuteronomy", ["devarim", "deuteronomy"]),
+    ("Panim Yafot", ["bereshit", "shemot", "vayikra", "bamidbar", "devarim"]),
+    ("Kuzari", ["1", "2", "3", "4", "5"]),
+    ("Derashot HaRan", ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]),
+    ("Mesillat Yesharim", ["1", "11", "13", "19", "26"]),
+    ("Derekh Hashem", ["part", "1", "2", "3", "4"]),
+    ("Da'at Tevunot", ["1", "18", "34", "126"]),
+    ("Nefesh HaChayim", ["gate 1", "gate 2", "gate 3", "gate 4", "1", "2", "3", "4"]),
+    ("Tomer Devorah", ["1", "2", "3"]),
+    ("Derekh Chayim", ["1", "2", "3", "4", "5", "6"]),
+    ("Tiferet Yisrael", ["1", "2", "15", "25", "40"]),
+    ("Netivot Olam", ["torah", "avodah", "emuna", "ahavat", "anava"]),
+    ("Sefer HaChinukh", ["1", "16", "21", "419"]),
+    ("Sefat Emet", ["bereshit", "shemot", "vayikra", "bamidbar", "devarim", "chanuka", "purim", "pesach", "shavuot", "sukkot", "rosh hashanah"]),
+    ("Mei HaShiloach", ["bereshit", "shemot", "vayikra", "bamidbar", "devarim", "chanukah", "purim", "pesach"]),
+    ("Pri Tzadik", ["bereshit", "shemot", "vayikra", "bamidbar", "devarim", "chanukah", "purim", "pesach", "shavuot", "sukkot"]),
+    ("Kedushat Levi", ["bereshit", "shemot", "vayikra", "bamidbar", "devarim", "chanukah", "purim", "pesach"]),
+    ("Bnei Yissaschar", ["shabbat", "rosh chodesh", "kislev", "adar", "nisan", "sivan", "tishrei"]),
+    ("Tiferet Shlomo", ["bereshit", "shemot", "vayikra", "bamidbar", "devarim", "moadim"]),
 ]
 
 EXPLICIT_TEXT_REFS: list[str] = [
@@ -388,7 +424,7 @@ def summarize_schema_nodes(node: dict[str, Any], prefix: str = "") -> list[dict[
     return out
 
 
-def fetch_index_cached(book: str) -> dict[str, Any] | None:
+def fetch_index_cached(book: str, offline_only: bool = False) -> dict[str, Any] | None:
     IDX_DIR.mkdir(parents=True, exist_ok=True)
     fpath = IDX_DIR / f"{safe_name(book)}.json"
     if fpath.exists():
@@ -396,6 +432,8 @@ def fetch_index_cached(book: str) -> dict[str, Any] | None:
             return json.loads(fpath.read_text(encoding="utf-8"))
         except Exception:
             pass
+    if offline_only:
+        return None
     try:
         enc = urllib.parse.quote(book.replace(" ", "_"))
         data = http_get_json(f"https://www.sefaria.org/api/v2/raw/index/{enc}", retries=2, timeout=20)
@@ -407,7 +445,7 @@ def fetch_index_cached(book: str) -> dict[str, Any] | None:
     return None
 
 
-def fetch_text_cached(ref: str) -> dict[str, Any] | None:
+def fetch_text_cached(ref: str, offline_only: bool = False) -> dict[str, Any] | None:
     TXT_DIR.mkdir(parents=True, exist_ok=True)
     fpath = TXT_DIR / f"{safe_name(ref)}.json"
     if fpath.exists():
@@ -418,6 +456,8 @@ def fetch_text_cached(ref: str) -> dict[str, Any] | None:
             return None
         except Exception:
             pass
+    if offline_only:
+        return None
     try:
         enc = urllib.parse.quote(ref.replace(" ", "_"))
         data = http_get_json(
@@ -434,7 +474,7 @@ def fetch_text_cached(ref: str) -> dict[str, Any] | None:
     return None
 
 
-def search_sefaria_cached(key: str, query: str) -> list[dict[str, Any]]:
+def search_sefaria_cached(key: str, query: str, offline_only: bool = False) -> list[dict[str, Any]]:
     SRCH_DIR.mkdir(parents=True, exist_ok=True)
     fpath = SRCH_DIR / f"{safe_name(key)}.json"
     if fpath.exists():
@@ -442,6 +482,8 @@ def search_sefaria_cached(key: str, query: str) -> list[dict[str, Any]]:
             return json.loads(fpath.read_text(encoding="utf-8"))
         except Exception:
             pass
+    if offline_only or not query.strip():
+        return []
 
     payloads = [
         {"query": query, "size": 10, "type": "text", "field": "naive_lemmatizer", "slop": 12},
@@ -461,7 +503,7 @@ def search_sefaria_cached(key: str, query: str) -> list[dict[str, Any]]:
                     hl = ((h.get("highlight") or {}).get("naive_lemmatizer") or (h.get("highlight") or {}).get("exact") or [""])[0]
                     # Strip Sefaria ID trailing version tag if present
                     ref_clean = ref.split(" (")[0].strip()
-                    if ref_clean and "Shem MiShmuel" not in ref_clean:
+                    if ref_clean and "Shem MiShmuel" not in ref_clean and not hrr.is_non_classical_ref(ref_clean):
                         hits_out.append({
                             "ref": ref_clean,
                             "heRef": he_ref,
@@ -470,7 +512,7 @@ def search_sefaria_cached(key: str, query: str) -> list[dict[str, Any]]:
                             "highlight": clean_he(hl),
                         })
                 break
-        except Exception as e:
+        except Exception:
             continue
 
     fpath.write_text(json.dumps(hits_out, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -634,6 +676,25 @@ BOOK_HE_FALLBACKS: list[tuple[str, str]] = sorted([
     ("Tanya", "תניא"),
     ("Torah Or", "תורה אור"),
     ("Likkutei Torah", "ליקוטי תורה"),
+    ("Ramban", "רמב\"ן"),
+    ("Meshech Chokhmah", "משך חכמה"),
+    ("Haamek Davar", "העמק דבר"),
+    ("Panim Yafot", "פנים יפות"),
+    ("Kuzari", "ספר הכוזרי"),
+    ("Derashot HaRan", "דרשות הר\"ן"),
+    ("Mesillat Yesharim", "מסילת ישרים"),
+    ("Derekh Hashem", "דרך ה'"),
+    ("Da'at Tevunot", "דעת תבונות"),
+    ("Nefesh HaChayim", "נפש החיים"),
+    ("Tomer Devorah", "תומר דבורה"),
+    ("Derekh Chayim", "דרך חיים"),
+    ("Netivot Olam", "נתיבות עולם"),
+    ("Sefer HaChinukh", "ספר החינוך"),
+    ("Sefat Emet", "שפת אמת"),
+    ("Mei HaShiloach", "מי השילוח"),
+    ("Pri Tzadik", "פרי צדיק"),
+    ("Kedushat Levi", "קדושת לוי"),
+    ("Sod Yesharim", "סוד ישרים"),
 ], key=lambda x: -len(x[0]))
 
 
@@ -650,67 +711,212 @@ def fallback_he_ref(sref: str) -> str:
     return ""
 
 
+SECTION_KEYWORD_ALIASES: dict[str, list[str]] = {
+    "bereshit": ["bereshit", "bereishit", "genesis"],
+    "noach": ["noach", "genesis"],
+    "lech-lecha": ["lech lecha", "lekh lekha", "genesis"],
+    "vayera": ["vayera", "vaera", "genesis"],
+    "chayei-sarah": ["chayei sarah", "chayei sara", "genesis"],
+    "toldot": ["toldot", "toledot", "genesis"],
+    "vayetzei": ["vayetzei", "vayetze", "genesis"],
+    "vayishlach": ["vayishlach", "genesis"],
+    "vayeshev": ["vayeshev", "genesis 37", "genesis 38", "genesis 39", "genesis 40"],
+    "miketz": ["miketz", "mikeitz", "genesis 41", "genesis 42", "genesis 43", "genesis 44"],
+    "vayigash": ["vayigash", "genesis 44", "genesis 45", "genesis 46", "genesis 47"],
+    "vayechi": ["vayechi", "genesis 47", "genesis 48", "genesis 49", "genesis 50"],
+    "chanukah": ["chanukah", "hanukkah", "chanuka", "kislev", "shabbat 21"],
+    "purim": ["purim", "megillah", "esther", "adar"],
+    "pesach": ["pesach", "passover", "nisan", "haggadah", "bo", "exodus 12"],
+    "passover": ["pesach", "passover", "nisan", "haggadah", "bo", "exodus 12"],
+    "shavuot": ["shavuot", "yitro", "sivan"],
+    "rosh-hashanah": ["rosh hashanah", "tishrei"],
+    "yom-kippur": ["yom kippur", "kippur", "tishrei"],
+    "sukkot": ["sukkot", "sukkah", "tishrei"],
+    "shemini-atzeret": ["shemini atzeret", "simchat torah"],
+}
+
+
+def derive_dynamic_leaf_keywords(items: list[dict[str, Any]]) -> set[str]:
+    """Derive section and cited-book/chapter leaf keywords from active vague items & shards."""
+    kws: set[str] = set()
+    shard_paths: set[Path] = set()
+    for it in items:
+        sec_id = (it.get("section_id") or "").lower().strip()
+        if sec_id:
+            kws.add(sec_id)
+            kws.add(sec_id.replace("-", " "))
+            for alias in SECTION_KEYWORD_ALIASES.get(sec_id, []):
+                kws.add(alias)
+        sp_rel = it.get("shard_path")
+        if sp_rel:
+            shard_paths.add(ROOT / sp_rel)
+        elif sec_id and it.get("maamar_id"):
+            shard_paths.add(DATA_DIR / sec_id / f"{it['maamar_id']}.json")
+
+    for sp in shard_paths:
+        if not sp.exists():
+            continue
+        try:
+            doc = json.loads(sp.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        for c in doc.get("citations", []):
+            sref = c.get("sefaria_ref") or ""
+            if sref.startswith("External:") or ":" not in sref:
+                continue
+            m = re.match(r"^([A-Za-z' ]+\s+\d+[ab]?)", sref)
+            if m:
+                kws.add(m.group(1).lower().strip())
+    return {k for k in kws if len(k) >= 2}
+
+
+def build_dynamic_item_queries(it: dict[str, Any]) -> list[tuple[str, str]]:
+    """Build 1-2 acronym-expanded, cue-stripped Hebrew search queries for an arbitrary vague item."""
+    vid = it["vague_id"]
+    cue = it.get("cue") or ""
+    anc_raw = (it.get("source_anchor") or {}).get("exact_text") or ""
+    ctx_raw = it.get("context_he") or ""
+
+    def _clean_words(txt: str) -> list[str]:
+        s = clean_he(txt.replace(cue, " "))
+        s = rtr.expand_unambiguous_acronyms_for_search(s)
+        s = strip_nikud(s).replace("־", " ")
+        s = NON_HEB_RE.sub(" ", s)
+        out: list[str] = []
+        seen: set[str] = set()
+        for w in s.split():
+            if len(w) < 2 or w in GENERIC_CUE_TOKENS:
+                continue
+            # Also drop pure unexpanded cue skeletons
+            sk = re.sub(r"(?<=.)[וי](?=.)", "", w)
+            if sk in GENERIC_CUE_TOKENS:
+                continue
+            if w not in seen:
+                seen.add(w)
+                out.append(w)
+        return out
+
+    anc_words = _clean_words(anc_raw)
+    ctx_words = _clean_words(ctx_raw)
+    queries: list[tuple[str, str]] = []
+    if len(anc_words) >= 2:
+        q1 = " ".join(anc_words[:6])
+        queries.append((f"dyn_{vid}_anc", q1))
+
+    combined = anc_words + [w for w in ctx_words if w not in set(anc_words)]
+    rarest = sorted(combined, key=lambda w: (-len(w), w))[:6]
+    if len(rarest) >= 2:
+        q2 = " ".join(rarest)
+        if not queries or q2 != queries[0][1]:
+            queries.append((f"dyn_{vid}_ctx", q2))
+    return queries
+
+
 def main() -> int:
+    ap = argparse.ArgumentParser(description="Harvest & rank Sefaria candidates for vague-attribution items.")
+    ap.add_argument("--run-dir", default=None, help="Run directory containing vague_refs_inventory.json")
+    ap.add_argument("--inventory", default=None, help="Explicit inventory JSON path override")
+    ap.add_argument("--shortlist", default=None, help="Explicit shortlist JSON path override")
+    ap.add_argument("--offline-only", action="store_true", help="Never perform network requests; rank from local cache & SQLite only")
+    args = ap.parse_args()
+
+    run_dir = Path(args.run_dir) if args.run_dir else None
+    inv_path = Path(args.inventory) if args.inventory else (run_dir / "vague_refs_inventory.json" if run_dir else INVENTORY_PATH)
+    shortlist_path = Path(args.shortlist) if args.shortlist else (run_dir / "vague_candidates_shortlist.json" if run_dir else SHORTLIST_PATH)
+
     for d in (VAGUE_RAW_DIR, IDX_DIR, TXT_DIR, SRCH_DIR):
         d.mkdir(parents=True, exist_ok=True)
+    shortlist_path.parent.mkdir(parents=True, exist_ok=True)
 
-    inv = json.loads(INVENTORY_PATH.read_text(encoding="utf-8"))
-    items = inv["items"]
-    print(f"Loaded {len(items)} vague-reference items to ground.", flush=True)
+    inv = json.loads(inv_path.read_text(encoding="utf-8"))
+    items = inv.get("items", [])
+    print(f"Loaded {len(items)} vague-reference items to ground from {inv_path}.", flush=True)
+    if not items:
+        shortlist_path.write_text(json.dumps({"total_items": 0, "items": []}, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"No unresolved vague items -> wrote empty shortlist {shortlist_path}.", flush=True)
+        return 0
 
-    missing_idx = [b for b, _ in BOOKS_TO_INDEX if not (IDX_DIR / f"{safe_name(b)}.json").exists()]
-    missing_explicit = [r for r in EXPLICIT_TEXT_REFS if not (TXT_DIR / f"{safe_name(r)}.json").exists()]
-    if missing_idx or missing_explicit:
-        try:
-            http_get_json("https://www.sefaria.org/api/v2/raw/index/Sha%27ar_HaPesukim", retries=1, timeout=6)
-            print(f"Network check OK ({len(missing_idx)} new indexes, {len(missing_explicit)} explicit refs to fetch).", flush=True)
-        except Exception as e:
-            print(f"NETWORK BLOCKED OR UNREACHABLE: {e}", flush=True)
-            return 3
+    dynamic_kws = derive_dynamic_leaf_keywords(items)
+    dynamic_queries: list[tuple[str, str]] = []
+    query_keys_by_vid: dict[str, list[str]] = defaultdict(list)
+    for it in items:
+        for qk, qtxt in build_dynamic_item_queries(it):
+            dynamic_queries.append((qk, qtxt))
+            query_keys_by_vid[it["vague_id"]].append(qk)
 
-    print("1. Fetching Sefaria index schemas to resolve exact sub-node refs...", flush=True)
+    all_motif_pairs: list[tuple[str, str]] = []
+    seen_q_keys: set[str] = set()
+    for qk, qtxt in MOTIF_SEARCHES + dynamic_queries:
+        if qk not in seen_q_keys:
+            seen_q_keys.add(qk)
+            all_motif_pairs.append((qk, qtxt))
+
+    if not args.offline_only:
+        missing_idx = [b for b, _ in BOOKS_TO_INDEX if not (IDX_DIR / f"{safe_name(b)}.json").exists()]
+        missing_explicit = [r for r in EXPLICIT_TEXT_REFS if not (TXT_DIR / f"{safe_name(r)}.json").exists()]
+        missing_search = [qk for qk, _ in dynamic_queries if not (SRCH_DIR / f"{safe_name(qk)}.json").exists()]
+        if missing_idx or missing_explicit or missing_search:
+            try:
+                http_get_json("https://www.sefaria.org/api/v2/raw/index/Sha%27ar_HaPesukim", retries=1, timeout=6)
+                print(
+                    f"Network check OK ({len(missing_idx)} new indexes, {len(missing_explicit)} explicit refs, "
+                    f"{len(missing_search)} new motif searches).",
+                    flush=True,
+                )
+            except Exception as e:
+                print(f"NETWORK BLOCKED OR UNREACHABLE: {e}", flush=True)
+                return 3
+    else:
+        print("Running in --offline-only mode (cached indexes/texts/searches + SQLite only).", flush=True)
+
+    print("1. Fetching/loading Sefaria index schemas to resolve exact sub-node refs...", flush=True)
     discovered_refs: set[str] = set(EXPLICIT_TEXT_REFS)
     with ThreadPoolExecutor(max_workers=6) as pool:
-        idx_futs = {pool.submit(fetch_index_cached, b): (b, kws) for b, kws in BOOKS_TO_INDEX}
+        idx_futs = {pool.submit(fetch_index_cached, b, args.offline_only): (b, kws) for b, kws in BOOKS_TO_INDEX}
         for fut in as_completed(idx_futs):
             b, kws = idx_futs[fut]
             idx_doc = fut.result()
             if not idx_doc or "schema" not in idx_doc:
                 continue
             leaves = summarize_schema_nodes(idx_doc["schema"])
+            combined_kws = set(kws) | dynamic_kws
             matched_leaves = 0
             for lf in leaves:
                 rp = lf["ref_prefix"]
                 rp_low = rp.lower()
-                if any(kw in rp_low for kw in kws) or len(leaves) <= 3:
+                if any(kw in rp_low for kw in combined_kws) or len(leaves) <= 3:
                     discovered_refs.add(rp)
                     matched_leaves += 1
             print(f"  {b}: {len(leaves)} leaf nodes ({matched_leaves} matched)")
 
-    print(f"2. Loading {len(MOTIF_SEARCHES)} cached motif search lists...")
+    print(f"2. Fetching/loading {len(all_motif_pairs)} motif search lists ({len(dynamic_queries)} dynamic item queries)...")
     search_hits_by_motif: dict[str, list[dict[str, Any]]] = {}
     section_refs_from_search: set[str] = set()
-    for key, q in MOTIF_SEARCHES:
-        sp = SRCH_DIR / f"{safe_name(key)}.json"
-        if sp.exists():
-            try:
-                hits = json.loads(sp.read_text(encoding="utf-8"))
-            except Exception:
-                hits = []
-        else:
-            hits = []
-        search_hits_by_motif[key] = hits
-        for h in hits[:4]:
-            ref = h["ref"]
-            sec_ref = re.sub(r":\d+$", "", ref)
-            section_refs_from_search.add(sec_ref)
-            section_refs_from_search.add(ref)
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        sfuts = {pool.submit(search_sefaria_cached, qk, qtxt, args.offline_only): qk for qk, qtxt in all_motif_pairs}
+        for fut in as_completed(sfuts):
+            qk = sfuts[fut]
+            hits = fut.result() or []
+            search_hits_by_motif[qk] = hits
+            for h in hits[:4]:
+                ref = h["ref"]
+                sec_ref = re.sub(r":\d+$", "", ref)
+                section_refs_from_search.add(sec_ref)
+                section_refs_from_search.add(ref)
+
+    direct_hits_by_vid: dict[str, set[str]] = defaultdict(set)
+    for vid, qks in query_keys_by_vid.items():
+        for qk in qks:
+            for h in search_hits_by_motif.get(qk, [])[:6]:
+                r = h["ref"]
+                direct_hits_by_vid[vid].add(r)
+                direct_hits_by_vid[vid].add(re.sub(r":\d+$", "", r))
 
     all_text_refs = sorted(discovered_refs | section_refs_from_search)
     print(f"3. Fetching/loading {len(all_text_refs)} Sefaria text sections into local cache...")
     fetched_texts: list[dict[str, Any]] = []
     with ThreadPoolExecutor(max_workers=8) as pool:
-        tfuts = {pool.submit(fetch_text_cached, r): r for r in all_text_refs}
+        tfuts = {pool.submit(fetch_text_cached, r, args.offline_only): r for r in all_text_refs}
         for fut in as_completed(tfuts):
             res = fut.result()
             if res and res.get("he"):
@@ -728,7 +934,11 @@ def main() -> int:
         )
         """
     )
+    seg_cols = {r[1] for r in cur.execute("PRAGMA table_info(segments)").fetchall()}
+    if "he_ref" not in seg_cols:
+        cur.execute("ALTER TABLE segments ADD COLUMN he_ref TEXT NOT NULL DEFAULT ''")
     existing_refs = {r[0] for r in cur.execute("SELECT sefaria_ref FROM segments")}
+    existing_fts_refs = {r[0] for r in cur.execute("SELECT sefaria_ref FROM segments_fts")}
     existing_he_refs = {r[0]: r[1] for r in cur.execute("SELECT sefaria_ref, he_ref FROM seg_he_refs")}
 
     new_segments: list[tuple[Any, ...]] = []
@@ -739,18 +949,20 @@ def main() -> int:
         cl = cat_raw.lower()
         if any(x in ref for x in (
             "Sha'ar", "Pri Etz Chaim", "Etz Chaim", "Sefer HaLikkutim", "Sefer HaLikutim",
-            "Zohar", "Tikkunei", "Sefer Yetzirah", "Pardes Rimmonim", "Seder Zemirot", "Siddur"
+            "Zohar", "Tikkunei", "Sefer Yetzirah", "Pardes Rimmonim", "Tomer Devorah", "Seder Zemirot", "Siddur"
         )) or cl == "kabbalah":
             return (ref.split(",")[0], "מקובלים / האריז\"ל", "zohar_kabbalah", "kabbalah_rishonim", "זוהר וקבלה")
         if any(x in ref for x in (
             "Beit Yosef", "Tur", "Turei Zahav", "Magen Avraham", "Shulchan Arukh", "Mishneh Torah",
             "Hasagot HaRa'avad", "Rashi", "Rashbam", "Radak", "Metzudat", "Ramban", "Torat HaAdam",
-            "Sforno", "Or HaChaim", "Kli Yakar", "Rabbeinu Bahya", "Rabeinu Bahya", "Ba'al HaTurim",
-            "Baal HaTurim", "Daat Zekenim", "Chizkuni", "Maharsha", "Ran", "Ra'avad", "Abudraham",
-            "Akeidat Yitzchak", "Chovot HaLevavot", "Duties of the Heart", "Sefer HaIkkarim", "Levush"
-        )) or cl in ("halakhah", "commentary", "jewish thought"):
+            "Sforno", "Or HaChaim", "Kli Yakar", "Meshech Chokhmah", "Haamek Davar", "Panim Yafot",
+            "Rabbeinu Bahya", "Rabeinu Bahya", "Ba'al HaTurim", "Baal HaTurim", "Daat Zekenim",
+            "Chizkuni", "Maharsha", "Ran", "Ra'avad", "Abudraham", "Akeidat Yitzchak",
+            "Chovot HaLevavot", "Duties of the Heart", "Sefer HaIkkarim", "Kuzari", "Derashot HaRan",
+            "Sefer HaChinukh", "Mesillat Yesharim", "Derekh Hashem", "Da'at Tevunot", "Nefesh HaChayim", "Levush"
+        )) or cl in ("halakhah", "commentary", "jewish thought", "musar"):
             return (ref.split(",")[0].split(" on ")[0], "ראשונים ופוסקים", "rishonim", "kabbalah_rishonim", "ראשונים ופוסקים")
-        if "maharal" in cl or any(x in ref for x in ("Ner Mitzvah", "Gur Aryeh", "Gevurot Hashem", "Chiddushei Agadot", "Netzach Yisrael", "Tiferet Yisrael")):
+        if "maharal" in cl or any(x in ref for x in ("Ner Mitzvah", "Gur Aryeh", "Gevurot Hashem", "Chiddushei Agadot", "Netzach Yisrael", "Tiferet Yisrael", "Derekh Chayim", "Netivot Olam")):
             return (ref.split(",")[0], "מהר\"ל מפראג", "maharal", "maharal", "תורת המהר\"ל מפראג")
         if cl == "tanakh":
             return (ref.split()[0], "תנ\"ך", "tanach", "kabbalah_rishonim", "תנ\"ך")
@@ -764,7 +976,7 @@ def main() -> int:
     cand_pool: dict[str, tuple[str, str, str, list[str], Counter[str]]] = {}
 
     for sref, cat, he_txt in cur.execute("SELECT sefaria_ref, category, he_text FROM segments"):
-        if "Shem MiShmuel" in sref or len(he_txt) < 12:
+        if "Shem MiShmuel" in sref or len(he_txt) < 12 or hrr.is_non_classical_ref(sref):
             continue
         href = existing_he_refs.get(sref) or fallback_he_ref(sref)
         toks = norm_search_tokens(he_txt)
@@ -773,24 +985,28 @@ def main() -> int:
 
     for tdoc in fetched_texts:
         for sref, href, cat_raw, he_txt in flatten_text_with_refs(tdoc):
-            if not sref or "Shem MiShmuel" in sref:
+            if not sref or "Shem MiShmuel" in sref or hrr.is_non_classical_ref(sref):
                 continue
             final_href = href or fallback_he_ref(sref)
-            if final_href and sref not in existing_he_refs:
-                existing_he_refs[sref] = final_href
-                new_he_refs.append((sref, final_href))
-            cons = re.sub(r"\s+", " ", NON_HEB_RE.sub(" ", strip_nikud(he_txt))).strip()
+            resolved_href = hrr.resolve_hebrew_ref(sref, final_href, allow_book_fallback=True)
+            if resolved_href and sref not in existing_he_refs:
+                existing_he_refs[sref] = resolved_href
+                new_he_refs.append((sref, resolved_href))
+            cons = re.sub(r"\s+", " ", NON_HEB_RE.sub(" ", strip_nikud(he_txt).replace("־", " "))).strip()
             toks = norm_search_tokens(he_txt)
             if not cons or not toks:
                 continue
             book_he, author_he, cat, stream, stream_lbl = classify_simple(sref, cat_raw)
-            cand_pool[sref] = (final_href, cat, he_txt, toks, Counter(toks))
+            cand_pool[sref] = (resolved_href or final_href, cat, he_txt, toks, Counter(toks))
             if sref not in existing_refs:
                 existing_refs.add(sref)
                 url = f"https://www.sefaria.org/{sref.strip().replace(' ', '_').replace(':', '.')}"
                 ws = cons.split()
+                new_segments.append((sref, url, book_he, author_he, cat, stream, stream_lbl, he_txt, cons, len(ws), resolved_href))
+            if sref not in existing_fts_refs:
+                existing_fts_refs.add(sref)
+                ws = cons.split()
                 shingles = " ".join("_".join(ws[i : i + 4]) for i in range(max(0, len(ws) - 3)))
-                new_segments.append((sref, url, book_he, author_he, cat, stream, stream_lbl, he_txt, cons, len(ws)))
                 new_fts.append((sref, cons, shingles))
 
     # Synthesize combined span entry for Sha'ar HaPesukim, Book of Ecclesiastes 8-9
@@ -800,7 +1016,7 @@ def main() -> int:
     if k8 in cand_pool and k9 in cand_pool:
         combined_he = f"{cand_pool[k8][2]} {cand_pool[k9][2]}".strip()
         combined_toks = norm_search_tokens(combined_he)
-        combined_cons = re.sub(r"\s+", " ", NON_HEB_RE.sub(" ", strip_nikud(combined_he))).strip()
+        combined_cons = re.sub(r"\s+", " ", NON_HEB_RE.sub(" ", strip_nikud(combined_he).replace("־", " "))).strip()
         combined_href = "שער הפסוקים, ספר קהלת ח׳–ט׳"
         combined_url = "https://www.sefaria.org/Sha'ar_HaPesukim,_Book_of_Ecclesiastes.8"
         cand_pool[k89] = (combined_href, "zohar_kabbalah", combined_he, combined_toks, Counter(combined_toks))
@@ -811,34 +1027,53 @@ def main() -> int:
         if k89 not in existing_refs:
             existing_refs.add(k89)
             cur.execute(
-                "INSERT OR IGNORE INTO segments VALUES (?,?,?,?,?,?,?,?,?,?)",
-                (k89, combined_url, "שער הפסוקים", "רבי חיים ויטאל (מהרח\"ו משם האריז\"ל)", "zohar_kabbalah", "kabbalah_rishonim", "זוהר וקבלה", combined_he, combined_cons, len(ws89)),
+                "INSERT OR IGNORE INTO segments (sefaria_ref, sefaria_url, book_he, author_he, category, intellectual_stream, stream_label_he, he_text, he_consonants, word_count, he_ref) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                (k89, combined_url, "שער הפסוקים", "רבי חיים ויטאל (מהרח\"ו משם האריז\"ל)", "zohar_kabbalah", "kabbalah_rishonim", "זוהר וקבלה", combined_he, combined_cons, len(ws89), combined_href),
             )
+        if k89 not in existing_fts_refs:
+            existing_fts_refs.add(k89)
             cur.execute("INSERT INTO segments_fts VALUES (?,?,?)", (k89, combined_cons, sh89))
 
     if new_segments:
-        cur.executemany("INSERT OR IGNORE INTO segments VALUES (?,?,?,?,?,?,?,?,?,?)", new_segments)
+        cur.executemany(
+            "INSERT OR IGNORE INTO segments (sefaria_ref, sefaria_url, book_he, author_he, category, intellectual_stream, stream_label_he, he_text, he_consonants, word_count, he_ref) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            new_segments,
+        )
+    if new_fts:
         cur.executemany("INSERT INTO segments_fts VALUES (?,?,?)", new_fts)
     if new_he_refs:
         cur.executemany("INSERT OR IGNORE INTO seg_he_refs VALUES (?,?)", new_he_refs)
     conn.commit()
     conn.close()
-    print(f"   Added {len(new_segments)} new segments and {len(new_he_refs)} he_refs to sefaria.sqlite (cand_pool={len(cand_pool):,}).")
+    print(f"   Added {len(new_segments)} new segments, {len(new_fts)} FTS rows, and {len(new_he_refs)} he_refs to sefaria.sqlite (cand_pool={len(cand_pool):,}).")
 
     print("5. Building BM25 inverted index over cand_pool and ranking top 5 candidates per vague item...")
     postings: dict[str, list[str]] = defaultdict(list)
+    stem_postings: dict[str, set[str]] = defaultdict(set)
     df: Counter[str] = Counter()
+    stem_df: Counter[str] = Counter()
     doc_lens: dict[str, int] = {}
     doc_bigrams: dict[str, set[tuple[str, str]]] = {}
     doc_trigrams: dict[str, set[tuple[str, str, str]]] = {}
+
+    def _proclitic_stem(w: str) -> str:
+        return w[1:] if len(w) >= 4 and w[0] in "בהוכלמשד" else w
+
     for sref, (_href, _cat, _htxt, toks, cnt) in cand_pool.items():
         doc_lens[sref] = max(1, len(toks))
+        seen_stems_doc: set[str] = set()
         for w in cnt:
             df[w] += 1
             postings[w].append(sref)
+            st = _proclitic_stem(w)
+            if st != w and st not in seen_stems_doc:
+                seen_stems_doc.add(st)
+                stem_df[st] += 1
+                stem_postings[st].add(sref)
     n_docs = max(1, len(cand_pool))
     avgdl = sum(doc_lens.values()) / n_docs
     idf = {w: math.log((n_docs + 1) / (d + 1)) + 1.0 for w, d in df.items()}
+    s_idf = {w: math.log((n_docs + 1) / (d + 1)) + 1.0 for w, d in stem_df.items()}
 
     K1 = 1.5
     B_NORM = 0.75
@@ -847,19 +1082,27 @@ def main() -> int:
         return (tf * (K1 + 1.0)) / (tf + K1 * (1.0 - B_NORM + B_NORM * (dl / avgdl)))
 
     LURIANIC_BOOKS = ("Sha'ar HaPesukim", "Sefer HaLikkutim", "Sefer HaLikutim", "Pri Etz Chaim", "Sha'ar HaKavanot", "Sha'ar HaGilgulim", "Etz Chaim", "Siddur")
-    KABBALAH_BOOKS = LURIANIC_BOOKS + ("Zohar", "Sefer Yetzirah", "Tikkunei Zohar", "Pardes Rimmonim", "Shenei Luchot")
+    KABBALAH_BOOKS = LURIANIC_BOOKS + ("Zohar", "Sefer Yetzirah", "Tikkunei Zohar", "Pardes Rimmonim", "Tomer Devorah", "Shenei Luchot")
     MEFARSHIM_BOOKS = (
         "Rashi", "Rashbam", "Ramban", "Tosafot", "Ran", "Radak", "Metzudat", "Beit Yosef",
         "Tur", "Turei Zahav", "Magen Avraham", "Shulchan Arukh", "Mishneh Torah", "Hasagot HaRa'avad",
         "Torat HaAdam", "Or HaChaim", "Kli Yakar", "Sforno", "Rabbeinu Bahya", "Rabeinu Bahya",
         "Ba'al HaTurim", "Baal HaTurim", "Daat Zekenim", "Chizkuni", "Akeidat Yitzchak",
+        "Meshech Chokhmah", "Haamek Davar", "Panim Yafot", "Kuzari", "Derashot HaRan",
+        "Sefer HaChinukh", "Mesillat Yesharim", "Derekh Hashem", "Da'at Tevunot", "Nefesh HaChayim",
         "Chovot HaLevavot", "Duties of the Heart", "Sefer HaIkkarim", "Maharsha", "Ner Mitzvah",
         "Gevurot Hashem", "Gur Aryeh", "Chiddushei Agadot", "Netzach Yisrael", "Tiferet Yisrael",
+        "Derekh Chayim", "Netivot Olam",
     )
-    CHASSIDIC_HOMILETIC = ("Beit Yaakov", "Be'er Mayim Chaim", "Peri Tzadik", "Tiferet Shlomo", "Avodat Yisrael", "Ohev Yisrael", "Resisei Layla", "Mei HaShiloach")
+    CHASSIDIC_HOMILETIC = (
+        "Beit Yaakov", "Be'er Mayim Chaim", "Peri Tzadik", "Pri Tzadik", "Tiferet Shlomo",
+        "Avodat Yisrael", "Ohev Yisrael", "Resisei Layla", "Mei HaShiloach", "Sefat Emet",
+        "Kedushat Levi", "Bnei Yissaschar", "Sod Yesharim",
+    )
 
     shortlist_items: list[dict[str, Any]] = []
     for it in items:
+        vid = it["vague_id"]
         anc_text = it["source_anchor"]["exact_text"]
         cue = it["cue"]
         anc_toks = extract_anchor_content_tokens(anc_text, cue)
@@ -887,14 +1130,33 @@ def main() -> int:
                 dl = doc_lens[sref]
                 tf = cand_pool[sref][4][w]
                 bm25_scores[sref] += qw * w_idf * bm25_tf(tf, dl)
+            # Also match proclitic-stripped stems (e.g. בליעל <-> הבליעל, ששלט <-> שלט)
+            for cand_stem in (w, _proclitic_stem(w)):
+                if len(cand_stem) >= 3 and cand_stem in stem_postings and stem_df.get(cand_stem, 0) <= n_docs * 0.15:
+                    st_idf = s_idf.get(cand_stem, 0.5) * 0.65
+                    for sref in stem_postings[cand_stem]:
+                        dl = doc_lens[sref]
+                        bm25_scores[sref] += qw * st_idf * bm25_tf(1, dl)
 
-        # Ensure high-prior family hits don't get crowded out of the top shortlist pool
+        # Ensure high-prior family hits & direct search wrapper hits don't get crowded out
         fam = it["cue_family"]
         pool_refs: list[str] = [sref for sref, _ in bm25_scores.most_common(180)]
         seen_pool = set(pool_refs)
+        vid_direct_hits = direct_hits_by_vid.get(vid, set())
+        for dref in vid_direct_hits:
+            if dref in cand_pool and dref not in seen_pool:
+                pool_refs.append(dref)
+                seen_pool.add(dref)
         if fam == "arizal_lurianic":
             for sref, _ in bm25_scores.most_common(1500):
                 if sref not in seen_pool and any(b in sref for b in LURIANIC_BOOKS):
+                    pool_refs.append(sref)
+                    seen_pool.add(sref)
+                    if len(pool_refs) >= 240:
+                        break
+        elif fam == "kabbalah_chachmei_haemet":
+            for sref, _ in bm25_scores.most_common(1500):
+                if sref not in seen_pool and (any(b in sref for b in KABBALAH_BOOKS) or cand_pool[sref][1] == "zohar_kabbalah"):
                     pool_refs.append(sref)
                     seen_pool.add(sref)
                     if len(pool_refs) >= 240:
@@ -907,13 +1169,19 @@ def main() -> int:
                     if len(pool_refs) >= 240:
                         break
 
+        anc_stem_bigrams = {(_proclitic_stem(anc_toks[i]), _proclitic_stem(anc_toks[i + 1])) for i in range(len(anc_toks) - 1)}
+
         ranked: list[tuple[float, str]] = []
         for sref in pool_refs:
             base_bm25 = bm25_scores[sref]
             href, cat, he_txt, d_toks, d_cnt = cand_pool[sref]
 
-            # Anchor IDF coverage + bigram / trigram sequence matches
-            shared_anc_idf = sum(idf.get(w, 0.5) for w in anc_set if w in d_cnt)
+            # Anchor IDF coverage (with proclitic-stem credit) + exact/stem bigram & trigram matches
+            d_stem_set = set(d_cnt.keys()) | {_proclitic_stem(x) for x in d_cnt}
+            shared_anc_idf = sum(
+                idf.get(w, 0.5) if w in d_cnt else (0.7 * idf.get(w, 0.5) if (w in d_stem_set or _proclitic_stem(w) in d_stem_set) else 0.0)
+                for w in anc_set
+            )
             cov_bonus = 25.0 * (shared_anc_idf / anc_idf_sum)
 
             if sref not in doc_bigrams:
@@ -921,10 +1189,15 @@ def main() -> int:
                 doc_trigrams[sref] = {(d_toks[i], d_toks[i + 1], d_toks[i + 2]) for i in range(len(d_toks) - 2)}
             bi_hits = len(anc_bigrams & doc_bigrams[sref])
             tri_hits = len(anc_trigrams & doc_trigrams[sref])
-            seq_bonus = min(40.0, 10.0 * bi_hits) + min(48.0, 16.0 * tri_hits)
+            d_stem_bis = {(_proclitic_stem(d_toks[i]), _proclitic_stem(d_toks[i + 1])) for i in range(len(d_toks) - 1)}
+            s_bi_hits = max(0, len(anc_stem_bigrams & d_stem_bis) - bi_hits)
+            seq_bonus = min(40.0, 10.0 * bi_hits + 6.0 * s_bi_hits) + min(48.0, 16.0 * tri_hits)
 
-            # Cue-family scholarly prior
+            # Cue-family scholarly prior + direct Sefaria search-wrapper motif hit bonus
             prior = 0.0
+            sref_sec = re.sub(r":\d+$", "", sref)
+            if sref in vid_direct_hits or sref_sec in vid_direct_hits:
+                prior += 14.0
             if fam == "arizal_lurianic":
                 if any(b in sref for b in LURIANIC_BOOKS):
                     prior += 22.0
@@ -971,7 +1244,7 @@ def main() -> int:
                 surl = f"https://www.sefaria.org/{sref.strip().replace(' ', '_').replace(':', '.')}"
             top_cands.append({
                 "sefaria_ref": sref,
-                "he_ref": href or fallback_he_ref(sref),
+                "he_ref": hrr.resolve_hebrew_ref(sref, href or fallback_he_ref(sref), allow_book_fallback=True) or href or fallback_he_ref(sref),
                 "category": cat,
                 "sefaria_url": surl,
                 "score": round(sc, 2),
@@ -982,7 +1255,7 @@ def main() -> int:
                 break
 
         shortlist_items.append({
-            "vague_id": it["vague_id"],
+            "vague_id": vid,
             "maamar_id": it["maamar_id"],
             "seg_index": it["seg_index"],
             "cue": cue,
@@ -992,11 +1265,11 @@ def main() -> int:
             "candidates": top_cands,
         })
 
-    SHORTLIST_PATH.write_text(
+    shortlist_path.write_text(
         json.dumps({"total_items": len(shortlist_items), "items": shortlist_items}, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-    print(f"SUCCESS! Wrote {SHORTLIST_PATH} with BM25+n-gram ranked candidates for {len(shortlist_items)} items.")
+    print(f"SUCCESS! Wrote {shortlist_path} with BM25+n-gram ranked candidates for {len(shortlist_items)} items.")
     return 0
 
 

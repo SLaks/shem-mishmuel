@@ -85,6 +85,9 @@ CHASSIDIC_MAHARAL_CATALOG: list[tuple[str, str, str, str, str]] = [
     ("Kedushat Levi", "קדושת לוי", "רבי לוי יצחק מברדיטשוב", "classic_chassidus", "חסידות ראשונים"),
     ("Noam Elimelech", "נועם אלימלך", "רבי אלימלך מליז'נסק", "classic_chassidus", "חסידות ראשונים"),
     ("Mei HaShiloach", "מי השילוח", "רבי מרדכי יוסף מאיזביצא", "izhbitz_radzin_lublin", "איזביצא – רדזין – לובלין"),
+    ("Beit Yaakov", "בית יעקב", "רבי יעקב ליינר מאיזביצא", "izhbitz_radzin_lublin", "איזביצא – רדזין – לובלין"),
+    ("Sod Yesharim", "סוד ישרים", "רבי גרשון חנוך הניך ליינר מרדזין", "izhbitz_radzin_lublin", "איזביצא – רדזין – לובלין"),
+    ("Resisei Layla", "רסיסי לילה", "רבי צדוק הכהן מלובלין", "izhbitz_radzin_lublin", "איזביצא – רדזין – לובלין"),
     ("Pri Tzadik", "פרי צדיק", "רבי צדוק הכהן מלובלין", "izhbitz_radzin_lublin", "איזביצא – רדזין – לובלין"),
     ("Peri Tzadik", "פרי צדיק", "רבי צדוק הכהן מלובלין", "izhbitz_radzin_lublin", "איזביצא – רדזין – לובלין"),
     ("Tzidkat HaTzadik", "צדקת הצדיק", "רבי צדוק הכהן מלובלין", "izhbitz_radzin_lublin", "איזביצא – רדזין – לובלין"),
@@ -92,19 +95,61 @@ CHASSIDIC_MAHARAL_CATALOG: list[tuple[str, str, str, str, str]] = [
     ("Degel Machaneh Ephraim", "דגל מחנה אפרים", "רבי משה חיים אפרים מסדילקוב", "classic_chassidus", "חסידות ראשונים"),
     ("Me'or Einayim", "מאור עינים", "רבי מנחם נחום מטשרנוביל", "classic_chassidus", "חסידות ראשונים"),
     ("Ohev Yisrael", "אוהב ישראל", "רבי אברהם יהושע השיל מאפטא", "classic_chassidus", "חסידות ראשונים"),
+    ("Avodat Yisrael", "עבודת ישראל", "רבי ישראל הופשטיין מקוז'ניץ", "classic_chassidus", "חסידות ראשונים"),
     ("Maor VaShemesh", "מאור ושמש", "רבי קלונימוס קלמן הלוי מקראקא", "classic_chassidus", "חסידות ראשונים"),
+    ("Be'er Mayim Chaim", "באר מים חיים", "רבי חיים טירר מטשרנוביץ", "classic_chassidus", "חסידות ראשונים"),
+    ("Yismach Moshe", "ישמח משה", "רבי משה טייטלבוים מאוהעל", "classic_chassidus", "חסידות פולין והונגריה"),
+    ("Toldot Yaakov Yosef", "תולדות יעקב יוסף", "רבי יעקב יוסף מפולנאה", "classic_chassidus", "חסידות ראשונים"),
     ("Tiferet Shlomo", "תפארת שלמה", "רבי שלמה הכהן מרדומסק", "classic_chassidus", "חסידות פולין"),
+    ("Tanya", "תניא", "רבי שניאור זלמן מלאדי", "classic_chassidus", "חב\"ד"),
     ("Torah Or", "תורה אור", "רבי שניאור זלמן מלאדי", "classic_chassidus", "חב\"ד"),
     ("Likkutei Torah", "ליקוטי תורה", "רבי שניאור זלמן מלאדי", "classic_chassidus", "חב\"ד"),
+    ("Derekh Mitzvotekha", "דרך מצותיך", "רבי מנחם מנדל שניאורסון מליובאוויטש (צמח צדק)", "classic_chassidus", "חב\"ד"),
     ("Likutei Moharan", "ליקוטי מוהר\"ן", "רבי נחמן מברסלב", "classic_chassidus", "ברסלב"),
+    ("Likkutei Moharan", "ליקוטי מוהר\"ן", "רבי נחמן מברסלב", "classic_chassidus", "ברסלב"),
+    ("Shenei Luchot HaBrit", "שני לוחות הברית (של\"ה)", "רבי ישעיה הורוויץ (השל\"ה הקדוש)", "classic_chassidus", "חסידות ומחשבה"),
+    ("Shenei Luchot HaBerit", "שני לוחות הברית (של\"ה)", "רבי ישעיה הורוויץ (השל\"ה הקדוש)", "classic_chassidus", "חסידות ומחשבה"),
     ("Ner Mitzvah", "נר מצוה", "מהר\"ל מפראג", "maharal", "תורת המהר\"ל מפראג"),
     ("Gevurot Hashem", "גבורות ה'", "מהר\"ל מפראג", "maharal", "תורת המהר\"ל מפראג"),
     ("Tiferet Yisrael", "תפארת ישראל", "מהר\"ל מפראג", "maharal", "תורת המהר\"ל מפראג"),
     ("Netzach Yisrael", "נצח ישראל", "מהר\"ל מפראג", "maharal", "תורת המהר\"ל מפראג"),
     ("Gur Aryeh", "גור אריה", "מהר\"ל מפראג", "maharal", "תורת המהר\"ל מפראג"),
     ("Chiddushei Aggadot", "חידושי אגדות מהר\"ל", "מהר\"ל מפראג", "maharal", "תורת המהר\"ל מפראג"),
+    ("Chiddushei Agadot", "חידושי אגדות מהר\"ל", "מהר\"ל מפראג", "maharal", "תורת המהר\"ל מפראג"),
     ("Or Chadash", "אור חדש", "מהר\"ל מפראג", "maharal", "תורת המהר\"ל מפראג"),
+    ("Derekh Chayim", "דרך חיים", "מהר\"ל מפראג", "maharal", "תורת המהר\"ל מפראג"),
+    ("Derech Chaim", "דרך חיים", "מהר\"ל מפראג", "maharal", "תורת המהר\"ל מפראג"),
+    ("Netivot Olam", "נתיבות עולם", "מהר\"ל מפראג", "maharal", "תורת המהר\"ל מפראג"),
+    ("Sha'ar HaPesukim", "שער הפסוקים", "רבי חיים ויטאל (מהרח\"ו משם האריז\"ל)", "kabbalah_rishonim", "זוהר, קבלה וראשונים"),
+    ("Pri Etz Chaim", "פרי עץ חיים", "רבי חיים ויטאל (מהרח\"ו משם האריז\"ל)", "kabbalah_rishonim", "זוהר, קבלה וראשונים"),
+    ("Sha'ar HaKavanot", "שער הכוונות", "רבי חיים ויטאל (מהרח\"ו משם האריז\"ל)", "kabbalah_rishonim", "זוהר, קבלה וראשונים"),
+    ("Sha'ar HaGilgulim", "שער הגלגולים", "רבי חיים ויטאל (מהרח\"ו משם האריז\"ל)", "kabbalah_rishonim", "זוהר, קבלה וראשונים"),
+    ("Sefer HaLikkutim", "ספר הליקוטים", "רבי חיים ויטאל (מהרח\"ו משם האריז\"ל)", "kabbalah_rishonim", "זוהר, קבלה וראשונים"),
+    ("Etz Chaim", "עץ חיים", "רבי חיים ויטאל (מהרח\"ו משם האריז\"ל)", "kabbalah_rishonim", "זוהר, קבלה וראשונים"),
+    ("Pardes Rimmonim", "פרדס רימונים", "רבי משה קורדובירו (הרמ\"ק)", "kabbalah_rishonim", "זוהר, קבלה וראשונים"),
+    ("Tomer Devorah", "תומר דבורה", "רבי משה קורדובירו (הרמ\"ק)", "kabbalah_rishonim", "זוהר, קבלה וראשונים"),
+    ("Zohar Chadash", "זוהר חדש", "תורת הסוד והזוהר", "kabbalah_rishonim", "זוהר, קבלה וראשונים"),
+    ("Tikkunei Zohar", "תיקוני זוהר", "תורת הסוד והזוהר", "kabbalah_rishonim", "זוהר, קבלה וראשונים"),
+    ("Or HaChaim", "אור החיים", "רבי חיים בן עטר", "kabbalah_rishonim", "פרשנות, קבלה וראשונים"),
+    ("Kli Yakar", "כלי יקר", "רבי שלמה אפרים מלונטשיץ", "kabbalah_rishonim", "פרשנות, קבלה וראשונים"),
+    ("Sforno", "ספורנו", "רבי עובדיה ספורנו", "kabbalah_rishonim", "פרשנות, קבלה וראשונים"),
+    ("Rabbeinu Bahya", "רבנו בחיי", "רבנו בחיי בן אשר", "kabbalah_rishonim", "פרשנות, קבלה וראשונים"),
+    ("Ramban", "רמב\"ן", "רבי משה בן נחמן (הרמב\"ן)", "kabbalah_rishonim", "פרשנות, קבלה וראשונים"),
+    ("Meshech Chokhmah", "משך חכמה", "רבי מאיר שמחה הכהן מדווינסק", "kabbalah_rishonim", "פרשנות, קבלה וראשונים"),
+    ("Haamek Davar", "העמק דבר", "הנצי\"ב מוולוז'ין", "kabbalah_rishonim", "פרשנות, קבלה וראשונים"),
+    ("Panim Yafot", "פנים יפות", "רבי פנחס הלוי הורוויץ (בעל ההפלאה)", "kabbalah_rishonim", "פרשנות, קבלה וראשונים"),
+    ("Akeidat Yitzchak", "עקידת יצחק", "רבי יצחק עראמה", "kabbalah_rishonim", "פרשנות, קבלה וראשונים"),
+    ("Chovot HaLevavot", "חובות הלבבות", "רבנו בחיי אבן פקודה", "kabbalah_rishonim", "מחשבה וראשונים"),
+    ("Sefer HaIkkarim", "ספר העיקרים", "רבי יוסף אלבו", "kabbalah_rishonim", "מחשבה וראשונים"),
+    ("Kuzari", "ספר הכוזרי", "רבי יהודה הלוי", "kabbalah_rishonim", "מחשבה וראשונים"),
+    ("Derashot HaRan", "דרשות הר\"ן", "רבנו נסים בן ראובן (הר\"ן)", "kabbalah_rishonim", "מחשבה וראשונים"),
+    ("Mesillat Yesharim", "מסילת ישרים", "רבי משה חיים לוצאטו (הרמח\"ל)", "kabbalah_rishonim", "קבלה ומחשבה"),
+    ("Derekh Hashem", "דרך ה'", "רבי משה חיים לוצאטו (הרמח\"ל)", "kabbalah_rishonim", "קבלה ומחשבה"),
+    ("Da'at Tevunot", "דעת תבונות", "רבי משה חיים לוצאטו (הרמח\"ל)", "kabbalah_rishonim", "קבלה ומחשבה"),
+    ("Nefesh HaChayim", "נפש החיים", "רבי חיים מוולוז'ין", "kabbalah_rishonim", "קבלה ומחשבה"),
 ]
+
+SORTED_CATALOG_PREFIXES = sorted(CHASSIDIC_MAHARAL_CATALOG, key=lambda x: len(x[0]), reverse=True)
 
 # Named external/print works frequently quoted in Shem MiShmuel that may be absent from Sefaria's link table
 EXTERNAL_PRINT_CUES: list[tuple[re.Pattern[str], str, str, str]] = [
@@ -266,6 +311,7 @@ def ensure_sqlite_updated() -> sqlite3.Connection:
         conn.execute("ALTER TABLE segments ADD COLUMN he_ref TEXT NOT NULL DEFAULT ''")
 
     existing_refs = {r[0] for r in conn.execute("SELECT sefaria_ref FROM segments")}
+    existing_fts_refs = {r[0] for r in conn.execute("SELECT sefaria_ref FROM segments_fts")}
     new_segs: list[tuple[Any, ...]] = []
     new_he_refs: list[tuple[str, str]] = []
     new_edges: list[tuple[str, str, str]] = []
@@ -276,18 +322,26 @@ def ensure_sqlite_updated() -> sqlite3.Connection:
         cons = norm_cons(he_txt)
         if not cons:
             return
+        try:
+            he_ref = hrr.resolve_hebrew_ref(tref, he_ref_hint, allow_book_fallback=True)
+        except Exception:
+            return
         existing_refs.add(tref)
         cat_meta = match_catalog(tref)
         if cat_meta:
             sefer_he, author_he, stream, stream_he = cat_meta
-            cat_norm = "maharal" if stream == "maharal" else "chassidus_acharonim"
+            if stream == "maharal":
+                cat_norm = "maharal"
+            elif stream == "kabbalah_rishonim":
+                cat_norm = hrr.resolve_book_meta(tref, cat or idx_title)[0]
+            else:
+                cat_norm = "chassidus_acharonim"
         else:
             corp_id, _slug, sefer_he, _ord = hrr.resolve_book_meta(tref, cat or idx_title)
             author_he = "חז\"ל / מפרשים"
             cat_norm = corp_id
             stream = "kabbalah_rishonim"
             stream_he = "מקורות"
-        he_ref = hrr.resolve_hebrew_ref(tref, he_ref_hint, allow_book_fallback=True)
         url = f"https://www.sefaria.org/{tref.replace(' ', '_').replace(':', '.')}"
         new_segs.append((tref, url, sefer_he, author_he, cat_norm, stream, stream_he, he_txt, cons, len(cons.split()), he_ref))
         new_he_refs.append((tref, he_ref))
@@ -326,16 +380,56 @@ def ensure_sqlite_updated() -> sqlite3.Connection:
                     lk.get("sourceHeRef") or lk.get("heRef") or "",
                 )
 
+    vague_texts_dir = RAW_DIR / "vague_sources" / "texts"
+    if vague_texts_dir.exists():
+        def _flatten_vague_doc(val: Any, ref: str, href: str, cat: str, idx_title: str) -> None:
+            if isinstance(val, str):
+                txt_clean = HTML_RE.sub("", val).replace("&nbsp;", " ").replace("&thinsp;", " ").strip()
+                if len(txt_clean) >= 12:
+                    _queue_seg(ref, txt_clean, cat, idx_title, href)
+            elif isinstance(val, list):
+                for idx_v, sub_v in enumerate(val, 1):
+                    sep = ":" if re.search(r"\d+$", ref) else " "
+                    hsep = ":" if re.search(r"[א-ת][׳״]?$", href) else " "
+                    _flatten_vague_doc(
+                        sub_v,
+                        f"{ref}{sep}{idx_v}",
+                        f"{href}{hsep}{int_to_gematria(idx_v)}" if href else "",
+                        cat,
+                        idx_title,
+                    )
+
+        for tf in sorted(vague_texts_dir.glob("*.json")):
+            try:
+                tdoc = json.loads(tf.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            if not isinstance(tdoc, dict) or tdoc.get("error") or not tdoc.get("he"):
+                continue
+            base_ref = (tdoc.get("ref") or tdoc.get("sectionRef") or "").strip()
+            if not base_ref or base_ref.startswith("Shem MiShmuel") or hrr.is_non_classical_ref(base_ref):
+                continue
+            base_he = (tdoc.get("heRef") or tdoc.get("heSectionRef") or "").strip()
+            cats = tdoc.get("categories") or []
+            cat = cats[0] if cats else (tdoc.get("type") or "")
+            _flatten_vague_doc(tdoc.get("he"), base_ref, base_he, cat, tdoc.get("indexTitle") or "")
+
     if new_segs:
         conn.executemany(
             "INSERT OR IGNORE INTO segments (sefaria_ref, sefaria_url, book_he, author_he, category, intellectual_stream, stream_label_he, he_text, he_consonants, word_count, he_ref) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
             new_segs,
         )
         conn.executemany("INSERT OR IGNORE INTO seg_he_refs VALUES (?,?)", new_he_refs)
-        conn.executemany(
-            "INSERT INTO segments_fts(sefaria_ref, he_consonants, shingles_4gram) VALUES (?,?,?)",
-            [(r[0], r[8], make_4grams(r[8])) for r in new_segs],
-        )
+        new_fts_rows = [
+            (r[0], r[8], make_4grams(r[8]))
+            for r in new_segs
+            if r[0] not in existing_fts_refs
+        ]
+        if new_fts_rows:
+            conn.executemany(
+                "INSERT INTO segments_fts(sefaria_ref, he_consonants, shingles_4gram) VALUES (?,?,?)",
+                new_fts_rows,
+            )
     if new_edges:
         conn.executemany("INSERT OR IGNORE INTO cocitations VALUES (?,?,?)", new_edges)
     conn.commit()
@@ -346,8 +440,8 @@ def ensure_sqlite_updated() -> sqlite3.Connection:
 
 
 def match_catalog(tref: str) -> tuple[str, str, str, str] | None:
-    for pref, sefer_he, author_he, stream, stream_he in CHASSIDIC_MAHARAL_CATALOG:
-        if tref.startswith(pref):
+    for pref, sefer_he, author_he, stream, stream_he in SORTED_CATALOG_PREFIXES:
+        if tref == pref or (len(tref) > len(pref) and tref.startswith(pref) and tref[len(pref)] in (" ", ",", ":")):
             return (sefer_he, author_he, stream, stream_he)
     return None
 
@@ -644,11 +738,22 @@ def main() -> int:
             scored_pars.sort(reverse=True)
             cand_pars = []
             seen_books: set[str] = set()
-            for sc_val, tref in scored_pars:
+            seen_streams: set[str] = set()
+            selected_trefs: set[str] = set()
+
+            def _try_add_parallel(sc_val: float, tref: str, require_new_stream: bool) -> bool:
                 he_raw_t, (sefer_he, author_he, stream, stream_he), _ = classical_docs[tref]
-                if sefer_he in seen_books and len(cand_pars) >= 1:
-                    continue
+                if tref in selected_trefs or sefer_he in seen_books:
+                    return False
+                if require_new_stream and stream in seen_streams:
+                    return False
+                try:
+                    disp_he = format_he_ref(tref, sefer_he)
+                except ValueError:
+                    return False
+                selected_trefs.add(tref)
                 seen_books.add(sefer_he)
+                seen_streams.add(stream)
                 cand_pars.append(
                     {
                         "sefaria_ref": tref,
@@ -657,14 +762,25 @@ def main() -> int:
                         "author_he": author_he,
                         "intellectual_stream": stream,
                         "stream_label_he": stream_he,
-                        "display_ref_he": format_he_ref(tref, sefer_he),
+                        "display_ref_he": disp_he,
                         "default_seg_index": 2 if len(built_segs) > 1 else 1,
                         "target_excerpt_he": he_raw_t[:340],
                         "hybrid_score": round(sc_val, 4),
                     }
                 )
-                if len(cand_pars) >= 3:
+                return True
+
+            # Pass 1: maximize stream diversity across distinct intellectual streams (<= 1 per book)
+            for sc_val, tref in scored_pars:
+                _try_add_parallel(sc_val, tref, require_new_stream=True)
+                if len(cand_pars) >= 4:
                     break
+            # Pass 2: fill remaining slots up to 4 from highest-scoring unseen books
+            if len(cand_pars) < 4:
+                for sc_val, tref in scored_pars:
+                    _try_add_parallel(sc_val, tref, require_new_stream=False)
+                    if len(cand_pars) >= 4:
+                        break
 
             full_packets.append(
                 {

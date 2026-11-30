@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sqlite3
 import sys
 from collections import Counter
 from datetime import datetime, timezone
@@ -137,6 +138,8 @@ def write_summary_markdown() -> None:
         "blank_or_invalid_authored_field": "Authoring output had a blank, too-short, fallback-copy, or misaligned field.",
         "hallucinated_parallel_ref": "Authoring output proposed a parallel Sefaria ref not in the pre-grounded packet.",
         "missing_or_invalid_blind_verdict": "Blind verifier omitted a blind_id or returned blank claims / invalid scores.",
+        "missing_or_invalid_vague_author": "Vague-attribution authoring output missed an item, returned invalid resolution/ref, or had blank attribution note.",
+        "missing_or_invalid_vague_blind": "Vague-attribution blind verifier omitted a blind_id or returned blank claims / invalid verdict.",
         "rejected_sefaria_autolink": "Blind Mashgiach caught and rejected an inaccurate upstream Sefaria link.",
         "girsa_variant_detected": "Blind Mashgiach confirmed citation with a textual girsa difference vs. Sefaria.",
         "external_or_unconfirmed_source": "Explicitly named external/print source marked with circle (○) pending full text in local DB.",
@@ -524,7 +527,225 @@ def check_blind_stage(run_dir: Path) -> int:
     return 0
 
 
-def scan_post_merge() -> int:
+def check_vague_author_stage(run_dir: Path, log_issues: bool = True) -> int:
+    shortlist_path = run_dir / "vague_candidates_shortlist.json"
+    if not shortlist_path.exists():
+        print(f"VAGUE-AUTHOR CHECK FAILED: Missing {shortlist_path} (run fetch_vague_sefaria_candidates.py --run-dir {run_dir} first).")
+        return 2
+    shortlist_doc = json.loads(shortlist_path.read_text(encoding="utf-8"))
+    items = shortlist_doc.get("items", [])
+    retry_dir = run_dir / "retry_vague_author_batches"
+    if retry_dir.exists():
+        for f in retry_dir.glob("*.json"):
+            f.unlink()
+    if not items:
+        print("VAGUE-AUTHOR CHECK PASSED: 0 unresolved vague-attribution items to author.")
+        return 0
+
+    authored_dir = run_dir / "vague_authored"
+    authored: dict[str, dict[str, Any]] = {}
+    if authored_dir.exists():
+        cons_p = authored_dir / "vauthored_consolidated.json"
+        if cons_p.exists():
+            for r in json.loads(cons_p.read_text(encoding="utf-8")):
+                if r.get("vague_id"):
+                    authored[r["vague_id"]] = r
+        non_retry = [f for f in sorted(authored_dir.glob("vauthored_*.json")) if f.name != "vauthored_consolidated.json" and not f.name.startswith("vauthored_retry_")]
+        retry_files = sorted(authored_dir.glob("vauthored_retry_*.json"))
+        for af in non_retry + retry_files:
+            try:
+                for r in json.loads(af.read_text(encoding="utf-8")):
+                    if r.get("vague_id"):
+                        authored[r["vague_id"]] = r
+            except Exception as e:
+                print(f"Malformed JSON in {af}: {e}")
+
+    db_path = ROOT / "local_db" / "sefaria.sqlite"
+    conn = sqlite3.connect(str(db_path))
+    sqlite_refs = {r[0] for r in conn.execute("SELECT sefaria_ref FROM segments")}
+    conn.close()
+
+    failed_items: list[dict[str, Any]] = []
+    issues: list[dict[str, Any]] = []
+    for it in items:
+        vid = it["vague_id"]
+        dec = authored.get(vid)
+        reasons: list[str] = []
+        if not dec:
+            reasons.append("missing_vague_id")
+        else:
+            res = dec.get("resolution")
+            if res not in ("sefaria_match", "external_print", "unresolved"):
+                reasons.append(f"invalid_resolution:{res}")
+            elif res == "sefaria_match":
+                sel = (dec.get("selected_sefaria_ref") or "").strip()
+                note = (dec.get("attribution_note_he") or "").strip()
+                if not sel:
+                    reasons.append("missing_selected_sefaria_ref")
+                elif sel not in sqlite_refs:
+                    reasons.append(f"selected_ref_not_in_sqlite:{sel}")
+                if len(note) < 8:
+                    reasons.append("blank_or_short_attribution_note")
+            elif res == "external_print":
+                ext_t = (dec.get("external_title_he") or "").strip()
+                note = (dec.get("attribution_note_he") or "").strip()
+                if len(ext_t) < 3:
+                    reasons.append("blank_external_title_he")
+                if len(note) < 8:
+                    reasons.append("blank_or_short_attribution_note")
+
+        if reasons:
+            issues.append({
+                "stage": "vague-author",
+                "severity": "retry_required",
+                "issue_type": "missing_or_invalid_vague_author",
+                "target_id": vid,
+                "detail": ", ".join(reasons),
+            })
+            cands_trim = [
+                {
+                    "sefaria_ref": c["sefaria_ref"],
+                    "he_ref": NIKUD_ALL_RE.sub("", c.get("he_ref") or ""),
+                    "centered_excerpt_he": NIKUD_ALL_RE.sub("", c.get("centered_excerpt_he") or "")[:340],
+                }
+                for c in it.get("candidates", [])[:5]
+            ]
+            failed_items.append({
+                "vague_id": vid,
+                "maamar_id": it["maamar_id"],
+                "seg_index": it["seg_index"],
+                "retry_reasons": reasons,
+                "cue": NIKUD_ALL_RE.sub("", it.get("cue") or ""),
+                "cue_family": it.get("cue_family") or "",
+                "source_anchor_he": NIKUD_ALL_RE.sub("", (it.get("source_anchor") or {}).get("exact_text") or ""),
+                "context_he": NIKUD_ALL_RE.sub("", it.get("context_he") or "")[:220],
+                "candidates": cands_trim,
+            })
+
+    if log_issues and issues:
+        append_issues(issues)
+        write_summary_markdown()
+
+    if failed_items:
+        retry_dir.mkdir(parents=True, exist_ok=True)
+        cur: list[dict[str, Any]] = []
+        b_idx = 0
+        for fit in failed_items:
+            if cur and len(json.dumps(cur + [fit], ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > 32_000:
+                b_idx += 1
+                (retry_dir / f"retry_vbatch_{b_idx:02d}.json").write_text(
+                    json.dumps(cur, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+                )
+                cur = [fit]
+            else:
+                cur.append(fit)
+        if cur:
+            b_idx += 1
+            (retry_dir / f"retry_vbatch_{b_idx:02d}.json").write_text(
+                json.dumps(cur, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+            )
+        print(f"VAGUE-AUTHOR CHECK FAILED: {len(failed_items)} item(s) need retry -> {retry_dir} ({b_idx} batch(es)).")
+        return 2
+
+    print(f"VAGUE-AUTHOR CHECK PASSED: All {len(items)} vague-attribution item(s) authored and SQLite-grounded.")
+    return 0
+
+
+def check_vague_blind_stage(run_dir: Path, log_issues: bool = True) -> int:
+    key_path = run_dir / "vague_blind_key.json"
+    if not key_path.exists():
+        print(f"VAGUE-BLIND CHECK FAILED: Missing {key_path} (run select_and_prepare_vague_blind.py --build-blind-batches --run-dir {run_dir} first).")
+        return 2
+    key_doc = json.loads(key_path.read_text(encoding="utf-8"))
+    blind_meta: dict[str, dict[str, Any]] = key_doc.get("blind_items_meta", {})
+
+    retry_dir = run_dir / "retry_vague_blind_batches"
+    if retry_dir.exists():
+        for f in retry_dir.glob("*.json"):
+            f.unlink()
+    if not blind_meta:
+        print("VAGUE-BLIND CHECK PASSED: 0 vague blind item(s) to verify.")
+        return 0
+
+    orig_by_bid: dict[str, dict[str, Any]] = {}
+    for bf in sorted((run_dir / "vague_blind_batches").glob("blind_*.json")):
+        for item in json.loads(bf.read_text(encoding="utf-8")):
+            if item.get("blind_id"):
+                orig_by_bid[item["blind_id"]] = item
+
+    verdicts_by_bid: dict[str, dict[str, Any]] = {}
+    v_dir = run_dir / "vague_blind_verdicts"
+    if v_dir.exists():
+        non_retry = [f for f in sorted(v_dir.glob("verdicts_*.json")) if not f.name.startswith("verdicts_retry_")]
+        retry_v = sorted(v_dir.glob("verdicts_retry_*.json"))
+        for vf in non_retry + retry_v:
+            try:
+                vdata = json.loads(vf.read_text(encoding="utf-8"))
+                vlist = vdata if isinstance(vdata, list) else vdata.get("verdicts", [])
+                for v in vlist:
+                    bid = v.get("blind_id") or v.get("bid")
+                    if bid:
+                        verdicts_by_bid[bid] = v
+            except Exception as e:
+                print(f"Malformed JSON in {vf}: {e}")
+
+    failed_items: list[dict[str, Any]] = []
+    issues: list[dict[str, Any]] = []
+    for bid, meta in sorted(blind_meta.items()):
+        v = verdicts_by_bid.get(bid)
+        reasons: list[str] = []
+        if not v:
+            reasons.append("missing_vague_blind_verdict")
+        else:
+            src_c = (v.get("independent_source_claim_he") or v.get("src_claim") or "").strip()
+            tgt_c = (v.get("independent_target_claim_he") or v.get("tgt_claim") or "").strip()
+            verd = v.get("verdict") or v.get("v") or ""
+            if len(src_c) < 8 or len(tgt_c) < 8:
+                reasons.append("blank_or_short_independent_claims")
+            if verd not in ("accepted", "accepted_with_girsa_note", "marked_unconfirmed", "rejected"):
+                reasons.append(f"invalid_verdict:{verd}")
+
+        if reasons:
+            issues.append({
+                "stage": "vague-blind",
+                "severity": "retry_required",
+                "issue_type": "missing_or_invalid_vague_blind",
+                "target_id": f"{bid} ({meta['vague_id']})",
+                "detail": ", ".join(reasons),
+            })
+            if bid in orig_by_bid:
+                failed_items.append(orig_by_bid[bid])
+
+    if log_issues and issues:
+        append_issues(issues)
+        write_summary_markdown()
+
+    if failed_items:
+        retry_dir.mkdir(parents=True, exist_ok=True)
+        cur: list[dict[str, Any]] = []
+        b_idx = 0
+        for fit in failed_items:
+            if cur and len(json.dumps(cur + [fit], ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > 35_000:
+                b_idx += 1
+                (retry_dir / f"retry_vblind_{b_idx:02d}.json").write_text(
+                    json.dumps(cur, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+                )
+                cur = [fit]
+            else:
+                cur.append(fit)
+        if cur:
+            b_idx += 1
+            (retry_dir / f"retry_vblind_{b_idx:02d}.json").write_text(
+                json.dumps(cur, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+            )
+        print(f"VAGUE-BLIND CHECK FAILED: {len(failed_items)} verdict(s) missing/invalid -> {retry_dir} ({b_idx} batch(es)).")
+        return 2
+
+    print(f"VAGUE-BLIND CHECK PASSED: All {len(blind_meta)} vague blind verdict(s) present and well-formed.")
+    return 0
+
+
+def scan_post_merge(run_dir: Path | None = None, require_vague_pass: bool = False) -> int:
     """
     Scans assembled `data/` shards and `data/audits/audits.json` to populate
     `local_db/logs/pipeline_issues.jsonl` and `INVESTIGATION_SUMMARY.md` with
@@ -532,6 +753,16 @@ def scan_post_merge() -> int:
     auto-links, girsa variants, and low-nikud segments).
     """
     issues: list[dict[str, Any]] = []
+    run_mids: set[str] | None = None
+    run_secs: set[str] | None = None
+    if run_dir:
+        det_p = run_dir / "deterministic_packets.json"
+        plan_p = run_dir / "range_plan.json"
+        if det_p.exists():
+            run_mids = {p["maamar_id"] for p in json.loads(det_p.read_text(encoding="utf-8")) if p.get("maamar_id")}
+        elif plan_p.exists():
+            run_secs = {t["section_id"].lower() for t in json.loads(plan_p.read_text(encoding="utf-8")).get("targets", []) if t.get("section_id")}
+    uncovered_vague_in_run: list[str] = []
 
     audits_file = DATA_DIR / "audits" / "audits.json"
     if audits_file.exists():
@@ -638,6 +869,8 @@ def scan_post_merge() -> int:
                     for c in seg_resolved_vague
                 )
                 if not covered:
+                    if (run_mids is not None and mid in run_mids) or (run_secs is not None and doc["section_id"].lower() in run_secs):
+                        uncovered_vague_in_run.append(f"{mid}:seg{s_i}@{vs}")
                     snippet = raw[max(0, vs - 15) : min(len(raw), ve + 55)]
                     issues.append({
                         "stage": "post-merge",
@@ -703,16 +936,40 @@ def scan_post_merge() -> int:
     added = append_issues(issues)
     write_summary_markdown()
     print(f"POST-MERGE SCAN COMPLETE: {added} new investigation item(s) logged -> {ISSUES_JSONL} & {SUMMARY_MD}")
+
+    if require_vague_pass and run_dir:
+        inv_p = run_dir / "vague_refs_inventory.json"
+        if not inv_p.exists() and uncovered_vague_in_run:
+            print(
+                f"POST-MERGE GATE FAILED: {len(uncovered_vague_in_run)} uncovered vague cue(s) in run ({uncovered_vague_in_run[:5]}) "
+                f"and Step 6B inventory {inv_p} is missing!\n"
+                f"Run:\n"
+                f"  python scripts/extract_vague_refs.py --run-dir {run_dir}\n"
+                f"  python scripts/fetch_vague_sefaria_candidates.py --run-dir {run_dir}\n"
+                f"  python scripts/select_and_prepare_vague_blind.py --run-dir {run_dir} --prepare-author-batches\n"
+                f"  python scripts/select_and_prepare_vague_blind.py --run-dir {run_dir} --build-blind-batches\n"
+                f"  python scripts/merge_vague_citations.py --run-dir {run_dir}"
+            )
+            return 2
+        if inv_p.exists():
+            inv_items = json.loads(inv_p.read_text(encoding="utf-8")).get("items", [])
+            if inv_items and not ((run_dir / "vague_candidates_shortlist.json").exists() and (run_dir / "vague_blind_key.json").exists()):
+                print(
+                    f"POST-MERGE GATE FAILED: {inv_p} has {len(inv_items)} vague items, but Step 6B shortlist/blind artifacts are incomplete in {run_dir}!"
+                )
+                return 2
     return 0
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Verify stage outputs, build retry batches & log failures")
-    ap.add_argument("--stage", required=True, choices=["ingest", "author", "blind", "post-merge"])
+    ap.add_argument("--stage", required=True, choices=["ingest", "author", "blind", "vague-author", "vague-blind", "post-merge"])
     ap.add_argument("--run-dir", default=None, help="Path to local_db/runs/<run_id>")
+    ap.add_argument("--require-vague-pass", action="store_true", help="In post-merge, fail (exit 2) if run has uncovered vague cues without Step 6B artifacts")
+    ap.add_argument("--no-log", action="store_true", help="Skip appending to local_db/logs/pipeline_issues.jsonl (useful for dry smoke tests)")
     args = ap.parse_args()
 
-    if args.stage in ("ingest", "author", "blind") and not args.run_dir:
+    if args.stage in ("ingest", "author", "blind", "vague-author", "vague-blind") and not args.run_dir:
         ap.error(f"--run-dir is required for --stage {args.stage}")
 
     if args.stage == "ingest":
@@ -721,7 +978,11 @@ def main() -> int:
         return check_author_stage(Path(args.run_dir))
     if args.stage == "blind":
         return check_blind_stage(Path(args.run_dir))
-    return scan_post_merge()
+    if args.stage == "vague-author":
+        return check_vague_author_stage(Path(args.run_dir), log_issues=not args.no_log)
+    if args.stage == "vague-blind":
+        return check_vague_blind_stage(Path(args.run_dir), log_issues=not args.no_log)
+    return scan_post_merge(Path(args.run_dir) if args.run_dir else None, require_vague_pass=args.require_vague_pass)
 
 
 if __name__ == "__main__":

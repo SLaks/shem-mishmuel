@@ -13,6 +13,7 @@ Strict Context Isolation:
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import math
@@ -72,8 +73,20 @@ def content_word_count(exact_text: str) -> int:
 
 
 def main() -> int:
-    tok_index = json.loads(TOKENS_INDEX_PATH.read_text(encoding="utf-8"))
-    resolved_all = json.loads(RESOLVED_PATH.read_text(encoding="utf-8"))
+    ap = argparse.ArgumentParser(description="Prepare deterministic + Blind Mashgiach verification batches.")
+    ap.add_argument("--run-dir", default=str(RUN_DIR), help="Run directory containing resolved_citations.json and segment_tokens_index.json")
+    args = ap.parse_args()
+
+    run_dir = Path(args.run_dir)
+    tokens_index_path = run_dir / "segment_tokens_index.json"
+    resolved_path = run_dir / "resolved_citations.json"
+    blind_dir = run_dir / "blind_batches"
+    key_path = run_dir / "blind_internal_key.json"
+    run_slug = re.sub(r"[^a-z0-9]+", "-", run_dir.name.lower()).strip("-") or "run"
+    is_legacy_run = run_dir.resolve() == RUN_DIR.resolve()
+
+    tok_index = json.loads(tokens_index_path.read_text(encoding="utf-8"))
+    resolved_all = json.loads(resolved_path.read_text(encoding="utf-8"))
 
     conn = sqlite3.connect(str(DB_PATH))
     db_rows = conn.execute("SELECT sefaria_ref, he_text, category FROM segments").fetchall()
@@ -241,7 +254,7 @@ def main() -> int:
         dec_clean = clean_for_blind_llm(dec_raw)[:480]
         seq += 1
         bid = f"cbc-{seq:04d}"
-        cid_can = f"cit-canary-{c_i:02d}"
+        cid_can = f"cit-canary-{c_i:02d}" if is_legacy_run else f"cit-canary-{run_slug}-{c_i:02d}"
         internal_mapping[bid] = {
             "object_id": cid_can,
             "mid": "",
@@ -272,8 +285,8 @@ def main() -> int:
         envelopes.append({"sm_he": sm_he, "items": items})
     rng.shuffle(envelopes)
 
-    BLIND_DIR.mkdir(parents=True, exist_ok=True)
-    for old in BLIND_DIR.glob("blind_*.json"):
+    blind_dir.mkdir(parents=True, exist_ok=True)
+    for old in blind_dir.glob("blind_*.json"):
         old.unlink()
 
     def ser_envs(envs: list[dict[str, Any]]) -> str:
@@ -295,7 +308,7 @@ def main() -> int:
             b_num += 1
             out_s = ser_envs(cur_envs)
             max_bytes = max(max_bytes, len(out_s.encode("utf-8")))
-            (BLIND_DIR / f"blind_{b_num:02d}.json").write_text(out_s, encoding="utf-8")
+            (blind_dir / f"blind_{b_num:02d}.json").write_text(out_s, encoding="utf-8")
             cur_envs = [env]
         else:
             cur_envs.append(env)
@@ -303,9 +316,9 @@ def main() -> int:
         b_num += 1
         out_s = ser_envs(cur_envs)
         max_bytes = max(max_bytes, len(out_s.encode("utf-8")))
-        (BLIND_DIR / f"blind_{b_num:02d}.json").write_text(out_s, encoding="utf-8")
+        (blind_dir / f"blind_{b_num:02d}.json").write_text(out_s, encoding="utf-8")
 
-    KEY_PATH.write_text(
+    key_path.write_text(
         json.dumps(
             {
                 "deterministic_audits": det_audits,
