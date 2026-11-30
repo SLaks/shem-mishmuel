@@ -24,7 +24,7 @@ Then open **http://localhost:8765** in your browser.
 python scripts/validate_data.py
 ```
 
-Validates all 7 Draft 2020-12 JSON Schemas, strict *nikud* consonant invariance across all 635 segments (`strip_nikud(source_nikud) == strip_nikud(source_raw)`), exact character offsets for *rashei tevos* and citation anchors, canonical ordering of `sources.json`, and cross-file referential integrity across all 713 verification audit records.
+Validates all 7 Draft 2020-12 JSON Schemas, strict *nikud* consonant invariance across all 635 segments (`strip_nikud(source_nikud) == strip_nikud(source_raw)`), exact character offsets for all 5,737 *rashei tevos* and 2,796 citation anchors, canonical ordering of `sources.json` (2,605 reverse entries), and cross-file referential integrity across all 3,820 verification audit records. Also run `python scripts/verify_docs.py` whenever editing documentation or engineering fix notes.
 
 ---
 
@@ -34,13 +34,13 @@ Validates all 7 Draft 2020-12 JSON Schemas, strict *nikud* consonant invariance 
 | :--- | ---: | :--- |
 | **Sections Assembled** | `2` | *Parshas Vayeshev* (`15`) + *Chanukah* (`81`) |
 | **Total Discourses (*Maamarim*)** | `96` | Years `תרע"א`–`תרפ"ה` (`5671–5685`) |
-| **Vocalized & Elucidated Segments** | `635` | `82,314` words; 0 consonant mutations |
-| **Local Sefaria SQLite Index** | `6,022` | FTS5 + `4,050` co-citation edges + `2,592` Chassidic/Maharal vectors |
-| **Verified Canonical Citations** | `237` | `158` deterministic exact + `79` blind-agent verified |
-| **Verified Chassidic & Maharal Parallels** | `49` | Accepted at `conceptual_depth >= 3` and `total >= 7/10` |
-| **Weak Parallels & Decoys Rejected** | `146` | Including **8/8 (100%)** negative Canary Decoys |
-| **Indexed Hebrew Topics & Concepts** | `270` | Across 6 conceptual facets + Questions & Halacha Bridges |
-| **Intra-Sefer Thematic Pathways** | `8` | Curated multi-year constellations across *Vayeshev* & *Chanukah* |
+| **Vocalized & Elucidated Segments** | `635` | `82,314` words; `76,231/76,231` (`100.00%`) vocalizable coverage; `0` consonant mutations |
+| **Local Sefaria SQLite Index** | `95,311` | Complete 39-book Tanach + cited Chazal/Rishonim/Zohar/Chassidus in FTS5 + `4,050` co-citation edges |
+| **Grounded & Audited Citations** | `2,796` | `579` deterministic exact + `1,977` blind-verified (`503` *girsa*-noted) + `240` circle-marked (`○`) external |
+| **Verified Chassidic & Maharal Parallels** | `49` | Accepted at `conceptual_depth >= 3` and `total >= 7/10` (`146` rejected incl. `8/8` Canaries) |
+| **Reversible Punctuation & Splits** | `7,327` / `955` | `7,327` modern `punct_edits` across `539` body segments; `955` lockstep `sub_segments` across `228` segments |
+| **Indexed Hebrew Topics & Concepts** | `221` | Canonical concept clusters across 6 facets + Questions & Halacha Bridges |
+| **Intra-Sefer Thematic Pathways** | `15` | Multi-year thematic constellations across *Vayeshev* & *Chanukah* |
 
 ---
 
@@ -50,11 +50,11 @@ Validates all 7 Draft 2020-12 JSON Schemas, strict *nikud* consonant invariance 
 - **Lockstep 5-Part Sefer Anatomy (`data/maamarim/{section}/{maamar_id}.json`)**:
   1. Synthesized unpointed Hebrew title & occasion metadata.
   2. *Mavo* route-map with interactive *Kushya → Tirutz* jump cards, *Core Yesod*, *Halacha-to-Chassidus* bridge (e.g., *Avnei Nezer* lomdus), and *Avodah* takeaway.
-  3. Vocalized Piotrków source text (`source_nikud`) with hover *rashei tevos* expansion paired paragraph-by-paragraph with clear first-person Hebrew elucidation (`biur_he`).
+  3. Vocalized Piotrków source text (`source_nikud`) with hover *rashei tevos* expansion (`5,737` acronyms), full-phrase citation underlines with bidirectional footnote sync, and a non-destructive `פיסוק` / `Punctuation` toggle activating modern punctuation and lockstep sub-segment paragraphs paired with clear first-person Hebrew elucidation (`biur_he`).
   4. Two-column *He'arot u'Marei Mekomos* with deep Sefaria links and textual *girsa* notes.
   5. Boxed *Iyunim veHashva'ot* connecting each *yesod* to *Sefat Emet*, *Kedushat Levi*, *Chiddushei HaRim*, *Noam Elimelech*, *Pri Tzaddik*, *Mei HaShiloach*, *Bnei Yissaschar*, and *Maharal*.
 - **Active *Kinyan* Study Mode**: Toggle between full elucidation (`מבואר`), pure vocalized source (`לשון הקודש בלבד`), and *Kinyan* mode (`מצב קנין`), which veils the *Mavo* and *Biur* behind reflection prompts to preserve independent *ameilus*.
-- **Bilingual UI Labels (`עב | EN`)**: Switch all UI chrome, navigation tabs, study controls, ToC groupings, role/stream badges, filter pills, drawers, and modals between Hebrew and English (persisted in `localStorage`, shortcut `L`) while keeping the *sefer* text in authentic Rabbinic Hebrew.
+- **Bilingual UI Labels (`עב | EN`)**: Switch all UI chrome, navigation tabs, study controls, ToC groupings, role/stream badges, external source labels, filter pills, drawers, and modals between Hebrew and English (persisted in `localStorage`, shortcut `L`) while keeping the *sefer* text in authentic Rabbinic Hebrew.
 - **Dual Indexes & Thematic Constellations**:
   - **Topics, Questions & Halacha Bridges** (`data/indexes/topics.json`)
   - **Canonical Reverse Source Index** (`data/indexes/sources.json`)
@@ -64,5 +64,8 @@ Validates all 7 Draft 2020-12 JSON Schemas, strict *nikud* consonant invariance 
 
 ## Documentation
 
+- Categorized engineering fixes, root causes & safeguards knowledge base: [docs/engineering-fixes/INDEX.md](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/docs/engineering-fixes/INDEX.md)
 - Architecture, schemas, token-efficiency design, and blind verification protocol: [docs/DESIGN.md](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/docs/DESIGN.md)
+- Initial compliance audit, token optimization benchmarks & completeness gates: [docs/PIPELINE_REVIEW.md](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/docs/PIPELINE_REVIEW.md)
+- Workspace engineering & documentation rules: [AGENTS.md](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/AGENTS.md)
 - Subagent authoring packet specification: [local_db/AUTHOR_SPEC.md](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/local_db/AUTHOR_SPEC.md)

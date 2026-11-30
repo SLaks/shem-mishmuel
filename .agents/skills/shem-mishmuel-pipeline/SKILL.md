@@ -119,5 +119,5 @@ Whenever segments contain unspecific attributions (`חכמי האמת`, `המק�
 ### Step 7: Separate Git Commits (Logic vs. Data)
 
 Always commit changes in separate, well-documented Git commits:
-1. If any scripts, schemas, web UI files, skills, or docs changed: stage and commit **only** code/logic/doc paths first with a detailed commit message.
+1. If any scripts, schemas, web UI files, skills, or docs changed: update the relevant notes in `docs/engineering-fixes/` and `docs/engineering-fixes/INDEX.md` whenever you add or refine a fix, safeguard, or resolver behavior, run `python scripts/verify_docs.py`, and stage/commit **only** code/logic/doc paths first with a detailed commit message.
 2. Stage `data/` and `local_db/logs/` (plus any persisted `local_db/authored/` or `blind_verdicts/`) in a **separate data commit** with a detailed commit message summarizing the newly assembled range, discourse/segment counts, and verification metrics.

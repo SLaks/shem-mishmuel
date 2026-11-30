@@ -1,0 +1,66 @@
+# Shem MiShmuel Engineering Fixes & Architecture Techniques Index
+
+This directory maintains concise, structured engineering notes documenting the non-obvious bugs discovered, root causes isolated, algorithms designed, and regression gates added while building the *Shem MiShmuel* digital corpus and study platform.
+
+Every topic document follows a uniform two-tier structure:
+1. **`## Summary`** at the top — a crisp executive overview of the challenge, the core engineering idea, and measured outcomes.
+2. **`## Details`** below — concrete real-world failures from *Parshas Vayeshev* and *Chanukah*, root-cause diagnostics, implementation specifics, links to scripts/data artifacts, and automated verification checks.
+
+---
+
+## Categorized Index
+
+### 1. Rabbinic Orthography, Vocalization & Abbreviations
+
+- **[01 — Consonant-Locked Rabbinic Nikud & 4-Layer Homograph Defense](./01-consonant-locked-nikud-and-homograph-defense.md)**  
+  Protects the 1927–1934 Piotrków first-printing consonantal text while achieving `100.00%` vocalizable Hebrew coverage (`76,231/76,231` words across `635` segments). Combines modern *biur*-assisted `ktiv malei` hinting (`MODERN_DOUBLED_PAIRS`, solving homographs like `שַׁלְוָה` vs. `שֶׁלָּוָה`), temporary Piotrkow *geresh* expansion (`הי'`, `בחי'`), Sefaria vocalized quote transfer, `difflib` consonant-locked vowel projection, and persistent manual overrides (`scripts/nikud_aligner.py`, `scripts/repair_nikud_and_homographs.py`, `local_db/rabbinic_nikud_overrides.json`).
+
+- **[02 — Shared Rashei Tevos Proclitic & Contextual Disambiguation](./02-rashei-tevos-proclitic-and-contextual-disambiguation.md)**  
+  Replaces duplicated regex dictionaries with a single morphology-aware resolver (`scripts/rashei_tevos_resolver.py`) plus `504` contextual overrides (`local_db/rashei_tevos_contextual_overrides.json`) across `5,737` accordion/tooltip spans. Eliminates proclitic mangling (`האר"י` != `האמר רבי יוחנן`; `לעוה"ז` != `לבעולם הזה`), ungrammatical `"A / B"` slash guesses, and false expansions on Hebrew years or folio numerals (`scripts/repair_rashei_tevos.py`).
+
+### 2. Local Sefaria Retrieval, Indexing & Reference Resolution
+
+- **[03 — Masoretic Maqaf Unicode Normalization & Vav/Yod Skeleton Matching](./03-masoretic-maqaf-and-plene-skeleton-matching.md)**  
+  Fixes a subtle Unicode range bug where `[\u0591-\u05C7]` deleted Masoretic *maqaf* (`U+05BE`), *paseq* (`U+05C0`), and *sof pasuq* (`U+05C3`) before word-separator normalization—gluing hyphenated Tanach words together (`יָשֶׁת־חֹשֶׁךְ` -> `ישתחשך`) across `23,204` verses. Rebuilt `95,311` FTS5 rows with separator-first spacing and added internal *vav*/*yod* skeleton scoring (`skeleton_vav_yod`), raising `Psalms 18:12` overlap from `0.233` to `0.95` and increasing zero-token exact verifications by `+184` (`395` -> `579`).
+
+- **[04 — Range-Safe SQLite Tanach Indexing & FTS5 Chassidic Hijack Guards](./04-range-safe-tanach-indexing-and-fts-category-guards.md)**  
+  Stops Sefaria range fetches (`Genesis 37:4-11`, `Genesis 1:3-11`, `Shabbat 21b:5-6`) from enumerating from `:1` and overwriting canonical `:1` rows (`Genesis 37:1` clobbered by `37:4`) or dropping `a`/`b` colons on Talmud *dapim*. Raises FTS5 rescue `LIMIT` from `20` to `250` (eliminating low-rowid bias toward Chassidic works) and blocks Chassidic works (*Mei HaShiloach*, *Peri Tzadik*) from hijacking Tanach and Chazal citations (`scripts/fetch_tanach_and_refs.py`, `scripts/verify_and_resolve_extractions.py`).
+
+- **[05 — Zero-Token Hebrew Reference Resolver, Non-Classical Blacklist & Canonical Hierarchy](./05-zero-token-hebrew-ref-resolver-and-source-hierarchy.md)**  
+  Deterministically formats any English Sefaria locator into complete Rabbinic Hebrew (`Volume II` -> `חלק ב׳`, gematria chapters/verses/*dapim*, en-dash spans) at zero LLM tokens via `scripts/hebrew_ref_resolver.py`, blocks modern/English commentary leaks (`is_non_classical_ref`), enforces `mavo.opening_anchor` book agreement across `96/96` discourses (`sync_opening_anchor`), and maintains canonical reverse-source sorting across `2,605` entries in `data/indexes/sources.json`.
+
+### 3. Citation Extraction, Vague Attribution & Stateless Blind Verification
+
+- **[06 — Cue-Partitioned Citation Zones & Bigram-Centered Excerpt Retrieval](./06-cue-partitioned-zones-and-bigram-excerpt-centering.md)**  
+  Segments paragraphs at explicit commentator cues (`ברש"י`, `וברמב"ם`, `ובמדרש`, `בש"ס`) and handles Piotrkow typos (`ה' מלאכים` -> *Kings and Wars*) so *Bereishit Rabbah* never hijacks an embedded quote inside *Rashi* (`scripts/citation_zone_matcher.py`). Replaces raw LLM character offsets with word-token indexes (`snap_word_span`) and fixes `center_excerpt()`'s exact-slice bigram window scoring so long Rashi and Midrash excerpts (`up to 950 chars`) retain their exact target wording (`scripts/verify_and_resolve_extractions.py`).
+
+- **[07 — Vague-Attribution Grounding Pipeline (`בספרים`, `חכמי האמת`, `האריז"ל`)](./07-vague-attribution-grounding-pipeline.md)**  
+  Locates and verifies unspecific collective attributions (`חכמי האמת`, `בכתבי האר"י`, `בספרים`, `המקובלים`, `המפרשים`) missing from Sefaria's link graph—for example grounding `ששלט אדם בליעל על אדם דקדושה` to `Sha'ar HaPesukim, Book of Ecclesiastes 8-9`—via motif search across `35` Kabbalistic/Chassidic/Halachic works (`scripts/extract_vague_refs.py`, `scripts/fetch_vague_sefaria_candidates.py`), `blind-mashgiach` verification, idempotent `cit-vag-*` merging, and `○` badges for print-only books.
+
+- **[08 — Stateless `blind-mashgiach`, Negative Canary Decoys & Verdict Delta Reuse](./08-stateless-blind-mashgiach-canary-and-delta-reuse.md)**  
+  Eliminates verification confirmation bias by stripping `shem-author` rationales and *girsa* notes before sending pairs to an isolated read-only `blind-mashgiach` agent audited with `5.7%`–`12%` shuffled negative Canary Decoys (`0/141` = `0.00%` false accepts on citations; `8/8` = `100%` rejected on parallels; `< 3%` hard abort gate). Adds payload-quad/triple verdict snapshotting (`1,680` reused at `0` tokens), wave-throttled `10`-worker execution, and non-greedy multi-message transcript collection.
+
+### 4. Non-Destructive Editorial Layer & Bidirectional Sefer UI
+
+- **[09 — Reversible Punctuation Overlay, Sub-Segment Splits & 4-Mode DOM Projection](./09-diplomatic-reversible-punctuation-and-four-mode-dom.md)**  
+  Layers `7,327` modern punctuation/quote edits (`segments[].editorial.punct_edits`) and `955` lockstep `sub_segments` splits (`228` long segments) over immutable `source_raw`/`source_nikud` text with a live `פיסוק` / `Punctuation` toggle. Renders `renderAnnotatedMakorHtml()` across `4` `Nikud x Punctuation` modes via a 5-layer atomic boundary sweep (eliminating crossed tags on nested citations), bidirectional footnote hover sync, `149` explicit `dir` BiDi bindings, `141` `UI_STRINGS` keys, and `124` `EXTERNAL_REF_LABELS_EN` translations (`web/app.js`, verified across `2,540` renders).
+
+### 5. Token Economics, Pipeline Safeguards & Engineering Workflow
+
+- **[10 — Token Economics, Completeness Gates & Pipeline Hygiene](./10-token-efficiency-completeness-gates-and-pipeline-hygiene.md)**  
+  Cuts authoring packet size by `71.0%` (`3.40 MB` -> `0.99 MB`, `~78%` fewer BPE tokens), caps subagent inputs below `read_file`'s `46,080`-byte single-read boundary, filters co-citations with Inverse Anchor Frequency (`log(1 + N / df_anchor)`) * TF-IDF gating, compiles clause weaves at `0` offset tokens, and enforces 4-stage completeness/retry gates (`verify_stage_outputs.py` + `validate_data.py`), strict `additionalProperties: false` schema hygiene, separated logic-vs-data Git commits, and Windows PowerShell 5.1 safety.
+
+---
+
+## How to Maintain This Directory
+
+Per Rule 4 of [AGENTS.md](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/AGENTS.md), this knowledge base must stay current as new fixes, range assemblies, scripts, or UI improvements are developed:
+
+1. **Extend an Existing Topic vs. Create a New Note**:
+   - If you refine or extend an existing mechanism (e.g., adding new homograph rules in `nikud_aligner.py`, new reference mappings in `hebrew_ref_resolver.py`, or UI rendering improvements in `web/app.js`), update the relevant numbered file `01`–`10` **and** refresh its summary line in `INDEX.md`.
+   - If you introduce a genuinely new subsystem bug fix, algorithm, schema capability, or pipeline safeguard, add the next sequential file `NN-<kebab-case-slug>.md` (starting with `11-...`) using the required top layout (`## Summary` first, `## Details` below) and add its summary and link under the matching category in `INDEX.md`.
+2. **Enforce Documentation Standards Automatically**:
+   - Write clear **English** plain text/Markdown with zero `$...$` or `$$...$$` LaTeX math delimiters (use Hebrew only inside backticks/blockquotes for illustrative corpus examples).
+   - Run `python scripts/verify_docs.py` before every commit to confirm all numbered files have `## Summary` before `## Details`, appear in `INDEX.md`, have valid local links, and contain zero LaTeX math delimiters.
+3. **Commit Discipline (`AGENTS.md` Rule 2)**:
+   - Include `docs/engineering-fixes/` updates in dedicated **code/docs** commits alongside script/UI changes—never mixed with `data/` diffs.
