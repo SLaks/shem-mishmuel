@@ -1526,6 +1526,106 @@ function setActiveMainViewDom(viewName) {
   });
 }
 
+function syncStaticLinkHrefs() {
+  const readerHref = state.lastReaderRoute
+    ? router.buildUrl(state.lastReaderRoute)
+    : "/";
+  const topicsHref = state.lastTopicsRoute
+    ? router.buildUrl(state.lastTopicsRoute)
+    : "/topics";
+  const sourcesHref = state.lastSourcesRoute
+    ? router.buildUrl(state.lastSourcesRoute)
+    : "/sources";
+  const themesHref = state.lastThemesRoute
+    ? router.buildUrl(state.lastThemesRoute)
+    : "/themes";
+
+  document.querySelectorAll(".main-tab").forEach((tab) => {
+    const v = tab.dataset.view;
+    if (v === "reader") tab.setAttribute("href", readerHref);
+    else if (v === "topics") tab.setAttribute("href", topicsHref);
+    else if (v === "sources") tab.setAttribute("href", sourcesHref);
+    else if (v === "themes") tab.setAttribute("href", themesHref);
+  });
+
+  const auditBtn = document.getElementById("btn-audit-modal");
+  if (auditBtn) {
+    auditBtn.setAttribute(
+      "href",
+      router.buildUrl(getCurrentStateRoute({ modal: "provenance" }))
+    );
+  }
+
+  const readerCurId = state.currentMaamarId || getDefaultMaamarId();
+  const baseReaderArgs = {
+    maamarId: readerCurId,
+    seg: state.currentSegIndex,
+    sub: state.currentSubSegIndex,
+    footnote: state.activeDrawerFootnoteNum ? String(state.activeDrawerFootnoteNum) : null,
+    audit: state.activeDrawerAuditId,
+    kushya: state.highlightedKushyaId,
+    modal: state.isProvenanceModalOpen ? "provenance" : null,
+  };
+
+  document.querySelectorAll(".axis-tab").forEach((tab) => {
+    const axis = tab.dataset.axis;
+    const active = axis === state.tocAxis;
+    tab.setAttribute(
+      "href",
+      router.buildUrl(
+        getReaderBaseRoute({
+          ...baseReaderArgs,
+          revealed: serializeRevealedSet(state.kinyanRevealed),
+          axis,
+        })
+      )
+    );
+    if (active) tab.setAttribute("aria-current", "true");
+    else tab.removeAttribute("aria-current");
+  });
+
+  document.querySelectorAll(".study-mode-btn").forEach((tab) => {
+    const mode = tab.dataset.mode;
+    const active = mode === state.studyMode;
+    tab.setAttribute(
+      "href",
+      router.buildUrl(
+        getReaderBaseRoute({
+          ...baseReaderArgs,
+          mode,
+          revealed: [],
+        })
+      )
+    );
+    if (active) tab.setAttribute("aria-current", "true");
+    else tab.removeAttribute("aria-current");
+  });
+
+  document.querySelectorAll(".subtab-btn").forEach((tab) => {
+    const subtab = tab.dataset.subtab;
+    const active = subtab === state.topicSubtab;
+    tab.setAttribute("href", buildTopicsUrl(subtab, state.topicQuery));
+    if (active) tab.setAttribute("aria-current", "page");
+    else tab.removeAttribute("aria-current");
+  });
+
+  document.querySelectorAll(".toc-maamar-btn[data-mid]").forEach((el) => {
+    el.setAttribute("href", buildMaamarUrl(el.dataset.mid));
+  });
+  document.querySelectorAll(".maamar-footer-nav [data-nav-mid]").forEach((el) => {
+    el.setAttribute("href", buildMaamarUrl(el.dataset.navMid));
+  });
+  document.querySelectorAll("[data-par-audit]").forEach((el) => {
+    el.setAttribute(
+      "href",
+      router.buildUrl(getCurrentStateRoute({ audit: el.dataset.parAudit, footnote: null }))
+    );
+  });
+  document.querySelectorAll("#source-corpus-pills .pill-filter[data-corp]").forEach((el) => {
+    el.setAttribute("href", buildSourcesUrl(el.dataset.corp, state.sourceQuery));
+  });
+}
+
 function applyRoute(route, navCtx = {}) {
   const info = navCtx.info || null;
 
@@ -1534,17 +1634,19 @@ function applyRoute(route, navCtx = {}) {
     state.currentSegIndex = route.seg;
     state.currentSubSegIndex = route.sub;
     syncActiveSegmentHighlight(route.seg, route.sub);
-    state.lastReaderRoute = { ...route, view: "reader" };
+    state.lastReaderRoute = { ...route, view: "reader", modal: null };
+    syncStaticLinkHrefs();
     return;
   }
   if (info?.source === "search-input") {
     if (route.view === "reader") {
-      state.lastReaderRoute = { ...route, view: "reader" };
+      state.lastReaderRoute = { ...route, view: "reader", modal: null };
     } else if (route.view === "topics") {
-      state.lastTopicsRoute = { ...route, view: "topics" };
+      state.lastTopicsRoute = { ...route, view: "topics", modal: null };
     } else if (route.view === "sources") {
-      state.lastSourcesRoute = { ...route, view: "sources" };
+      state.lastSourcesRoute = { ...route, view: "sources", modal: null };
     }
+    syncStaticLinkHrefs();
     return;
   }
 
@@ -1641,6 +1743,7 @@ function applyRoute(route, navCtx = {}) {
         ...route,
         view: "reader",
         maamarId,
+        modal: null,
       };
 
       const overlayChanged =
@@ -1653,12 +1756,14 @@ function applyRoute(route, navCtx = {}) {
         prevView === "reader" &&
         overlayChanged &&
         !info?.forceScroll;
+      const kushyaActivated = Boolean(route.kushya && route.kushya !== prevKushya);
       const kushyaToggledOff = !maamarChanged && prevKushya && !route.kushya;
       const isPrefOnly =
         !maamarChanged &&
         prevView === "reader" &&
         !info?.forceScroll &&
         info?.source !== "kushya" &&
+        !kushyaActivated &&
         (route.axis !== prevAxis ||
           route.q !== prevQuery ||
           info?.source === "reveal" ||
@@ -1680,6 +1785,7 @@ function applyRoute(route, navCtx = {}) {
           (segChanged ||
             info?.forceScroll ||
             info?.source === "kushya" ||
+            kushyaActivated ||
             (!maamarChanged &&
               route.kushya === prevKushya &&
               route.mode === prevMode &&
@@ -1723,7 +1829,7 @@ function applyRoute(route, navCtx = {}) {
       closeDrawerDom();
       state.topicSubtab = route.subtab;
       state.topicQuery = route.q;
-      state.lastTopicsRoute = { ...route, view: "topics" };
+      state.lastTopicsRoute = { ...route, view: "topics", modal: null };
 
       document.querySelectorAll(".subtab-btn").forEach((b) => {
         b.classList.toggle("active", b.dataset.subtab === state.topicSubtab);
@@ -1747,7 +1853,7 @@ function applyRoute(route, navCtx = {}) {
           : "all";
       state.sourceCorpusFilter = validCorpus;
       state.sourceQuery = route.q;
-      state.lastSourcesRoute = { ...route, view: "sources", corpus: validCorpus };
+      state.lastSourcesRoute = { ...route, view: "sources", corpus: validCorpus, modal: null };
 
       const sourceSearchEl = document.getElementById("source-search");
       if (sourceSearchEl && sourceSearchEl.value !== state.sourceQuery && document.activeElement !== sourceSearchEl) {
@@ -1762,7 +1868,7 @@ function applyRoute(route, navCtx = {}) {
     } else if (targetView === "themes") {
       closeDrawerDom();
       state.focusedThemeId = route.themeId;
-      state.lastThemesRoute = { ...route, view: "themes" };
+      state.lastThemesRoute = { ...route, view: "themes", modal: null };
       renderThemesView();
 
       if (route.themeId) {
@@ -1784,6 +1890,7 @@ function applyRoute(route, navCtx = {}) {
       closeProvenanceModalDom();
     }
 
+    syncStaticLinkHrefs();
     updateDocumentTitle();
   })();
 }
@@ -1912,13 +2019,14 @@ function matchesTocQuery(entry, q) {
   return hay.includes(q.toLowerCase());
 }
 
-function renderMaamarButtonHtml(entry) {
+function renderMaamarLinkHtml(entry) {
   const isActive = entry.maamar_id === state.currentMaamarId ? "active" : "";
   const dict = t();
   const dirAttr = uiDirAttr();
   const occUi = formatOccasionUi(entry.occasion_label_he || entry.year_he, entry.year_numeric);
+  const href = buildMaamarUrl(entry.maamar_id);
   return `
-    <button class="toc-maamar-btn ${isActive}" data-mid="${esc(entry.maamar_id)}">
+    <a class="toc-maamar-btn ${isActive}" href="${esc(href)}" data-mid="${esc(entry.maamar_id)}"${isActive ? ' aria-current="page"' : ""}>
       <div class="toc-maamar-top" ${dirAttr}>
         <span class="toc-occ-pill" ${dirAttr}>${esc(occUi)}</span>
         <span class="toc-meta-mini" ${dirAttr}>${esc(dict.tocItemMeta(entry.stats.estimated_minutes, entry.stats.citation_count))}</span>
@@ -1928,7 +2036,7 @@ function renderMaamarButtonHtml(entry) {
         <span ${dirAttr}>${esc(dict.tocDhPrefix)}</span>
         <bdi dir="rtl">${esc(entry.dibur_hamatchil_he)}</bdi>
       </div>
-    </button>
+    </a>
   `;
 }
 
@@ -1960,7 +2068,7 @@ function renderToc() {
                 <span ${dirAttr}>${esc(dict.tocYearPrefix(yr.year_he, yr.year_numeric))}</span>
                 <span class="era-tag" ${dirAttr}>${esc(eraShort)}</span>
               </div>
-              ${matching.map(renderMaamarButtonHtml).join("")}
+              ${matching.map(renderMaamarLinkHtml).join("")}
             </div>
           `;
         }
@@ -1996,7 +2104,7 @@ function renderToc() {
           <div class="toc-year-title" ${dirAttr}>
             <span class="era-tag" ${dirAttr}>${esc(yearSub)}</span>
           </div>
-          ${matching.map(renderMaamarButtonHtml).join("")}
+          ${matching.map(renderMaamarLinkHtml).join("")}
         </div>
       `;
     }
@@ -2020,7 +2128,7 @@ function renderToc() {
           </div>
           ${
             matching.length
-              ? matching.map(renderMaamarButtonHtml).join("")
+              ? matching.map(renderMaamarLinkHtml).join("")
               : `<div ${dirAttr} style="padding:0.65rem 0.85rem;font-size:0.78rem;color:var(--ink-muted);">${esc(dict.tocFutureParshiyos)}</div>`
           }
         </div>
@@ -2034,26 +2142,26 @@ function renderToc() {
           <span ${dirAttr}>${esc(dict.tocAllHeaders)}</span>
           <span class="toc-count-badge" ${dirAttr}>${matching.length}</span>
         </div>
-        ${matching.map(renderMaamarButtonHtml).join("")}
+        ${matching.map(renderMaamarLinkHtml).join("")}
       </div>
     `;
   }
 
   container.innerHTML =
     html || `<div ${dirAttr} style="padding:1.5rem;text-align:center;color:var(--ink-muted);">${esc(dict.tocNoMatches)}</div>`;
-
-  container.querySelectorAll(".toc-maamar-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      router.navigate(buildMaamarUrl(btn.dataset.mid));
-    });
-  });
 }
 
 /* ==========================================================================
    SEFER READER & ANNOTATED SEGMENT RENDERING
    ========================================================================== */
 
-function renderAnnotatedMakorHtml(seg, segCitations, rangeStart = 0, rangeEnd = seg.source_raw.length) {
+function renderAnnotatedMakorHtml(
+  seg,
+  segCitations,
+  rangeStart = 0,
+  rangeEnd = seg.source_raw.length,
+  buildCitHref = null
+) {
   const raw = seg.source_raw;
   const pointed = state.showNikud ? seg.source_nikud : seg.source_raw;
   const rStart = Math.max(0, Math.min(raw.length, rangeStart));
@@ -2144,6 +2252,11 @@ function renderAnnotatedMakorHtml(seg, segCitations, rangeStart = 0, rangeEnd = 
   for (const pos of afterSupInsertsMap.keys()) boundSet.add(pos);
   const bounds = [...boundSet].sort((a, b) => a - b);
 
+  const resolveCitHref =
+    typeof buildCitHref === "function"
+      ? buildCitHref
+      : (c) => `?footnote=${encodeURIComponent(c._num)}`;
+
   let html = "";
   const emitCloseInsertsAt = (pos) => {
     const arr = closeInsertsMap.get(pos);
@@ -2157,7 +2270,7 @@ function renderAnnotatedMakorHtml(seg, segCitations, rangeStart = 0, rangeEnd = 
     if (!citEndMap.has(pos)) return;
     for (const c of citEndMap.get(pos)) {
       const refTip = formatRefUi(c.sefaria_ref, c.display_ref_he);
-      html += `<button type="button" class="cit-sup" dir="ltr" data-cit-id="${esc(c.citation_id)}" title="${esc(refTip)}">${c._num}</button>`;
+      html += `<a class="cit-sup" dir="ltr" href="${esc(resolveCitHref(c))}" data-cit-id="${esc(c.citation_id)}" title="${esc(refTip)}">${c._num}</a>`;
     }
   };
 
@@ -2198,7 +2311,7 @@ function renderAnnotatedMakorHtml(seg, segCitations, rangeStart = 0, rangeEnd = 
         primaryCit.verification?.status === "unconfirmed_marked_circle"
           ? " cit-phrase-unconfirmed"
           : "";
-      innerHtml = `<span class="cit-phrase${unconfClass}" data-cit-id="${esc(primaryCit.citation_id)}" data-cit-ids="${esc(allIds)}" title="${esc(tipText)}">${innerHtml}</span>`;
+      innerHtml = `<a class="cit-phrase${unconfClass}" href="${esc(resolveCitHref(primaryCit))}" data-cit-id="${esc(primaryCit.citation_id)}" data-cit-ids="${esc(allIds)}" title="${esc(tipText)}">${innerHtml}</a>`;
     }
 
     html += innerHtml;
@@ -2259,12 +2372,23 @@ function renderSeferSheet() {
 
   const numberedCits = getNumberedCitations(m);
   const citsBySeg = {};
-  const citsById = {};
   for (const c of numberedCits) {
     if (!citsBySeg[c.seg_index]) citsBySeg[c.seg_index] = [];
     citsBySeg[c.seg_index].push(c);
-    citsById[c.citation_id] = c;
   }
+
+  const buildCitHref = (c, explicitSubIdx = null) =>
+    router.buildUrl(
+      getReaderBaseRoute({
+        maamarId: m.maamar_id,
+        seg: c.seg_index,
+        sub: explicitSubIdx ?? findSubSegForCitation(m, c),
+        footnote: String(c._num),
+        audit: null,
+        kushya: state.highlightedKushyaId,
+        revealed: serializeRevealedSet(state.kinyanRevealed),
+      })
+    );
 
   const activeKushya = (m.mavo.kushyos || []).find((k) => k.kushya_id === state.highlightedKushyaId);
   const kushyaSeg = activeKushya ? activeKushya.raised_in_seg : null;
@@ -2311,12 +2435,22 @@ function renderSeferSheet() {
                         k.resolved_in_segs.join(", ")
                       );
                       const isActiveKushya = k.kushya_id === state.highlightedKushyaId;
+                      const targetSeg = k.resolved_in_segs?.[0] || k.raised_in_seg || state.currentSegIndex;
+                      const kushyaHref = router.buildUrl(
+                        getReaderBaseRoute({
+                          maamarId: m.maamar_id,
+                          seg: isActiveKushya ? state.currentSegIndex : targetSeg,
+                          sub: isActiveKushya ? state.currentSubSegIndex : null,
+                          kushya: isActiveKushya ? null : k.kushya_id,
+                          revealed: serializeRevealedSet(state.kinyanRevealed),
+                        })
+                      );
                       return `
-                        <div class="kushya-card${isActiveKushya ? " active" : ""}" data-kid="${esc(k.kushya_id)}" title="${esc(dict.kushyaCardTitle)}">
+                        <a class="kushya-card${isActiveKushya ? " active" : ""}" href="${esc(kushyaHref)}" data-kid="${esc(k.kushya_id)}" title="${esc(dict.kushyaCardTitle)}">
                           <span class="kushya-badge" ${dirAttr}>${esc(badgeLbl)}</span>
                           <span class="kushya-text" dir="rtl">${esc(k.question_he)}</span>
                           <span class="kushya-jump-hint" ${dirAttr}>${esc(jumpLbl)}</span>
-                        </div>
+                        </a>
                       `;
                     })
                     .join("")}
@@ -2367,14 +2501,29 @@ function renderSeferSheet() {
               const subCits = segCits.filter(
                 (c) => c.source_anchor.char_start >= sub.raw_start && c.source_anchor.char_end <= sub.raw_end
               );
-              const subMakorHtml = renderAnnotatedMakorHtml(seg, subCits, sub.raw_start, sub.raw_end);
+              const subMakorHtml = renderAnnotatedMakorHtml(
+                seg,
+                subCits,
+                sub.raw_start,
+                sub.raw_end,
+                (c) => buildCitHref(c, sub.sub_index)
+              );
               const subBadge = dict.subSegBadge(segGematriaDisplay, sub.sub_index, sIdx);
               const subBiur = renderSubBiurHtml(seg.source_raw.slice(sub.raw_start, sub.raw_end), sub.biur_he);
               const isActiveSub = state.currentSegIndex === sIdx && state.currentSubSegIndex === sub.sub_index;
+              const subHref = router.buildUrl(
+                getReaderBaseRoute({
+                  maamarId: m.maamar_id,
+                  seg: sIdx,
+                  sub: sub.sub_index,
+                  kushya: state.highlightedKushyaId,
+                  revealed: serializeRevealedSet(state.kinyanRevealed),
+                })
+              );
               return `
                 <div id="seg-${sIdx}-${sub.sub_index}" class="sub-segment-block${isActiveSub ? " is-active-seg" : ""}" data-seg="${sIdx}" data-sub="${sub.sub_index}">
                   <div class="sub-seg-head" ${dirAttr}>
-                    <button type="button" class="sub-seg-pill" ${dirAttr} data-seg-nav="${sIdx}" data-sub-nav="${sub.sub_index}" title="${esc(dict.subSegPermalinkTitle(segGematriaDisplay, sub.sub_index, sIdx))}">${esc(subBadge)}</button>
+                    <a class="sub-seg-pill" ${dirAttr} href="${esc(subHref)}" title="${esc(dict.subSegPermalinkTitle(segGematriaDisplay, sub.sub_index, sIdx))}">${esc(subBadge)}</a>
                   </div>
                   <p class="makor-passage" dir="rtl">${subMakorHtml}</p>
                   <div class="biur-passage-wrap">
@@ -2395,7 +2544,7 @@ function renderSeferSheet() {
               const subCits = segCits.filter(
                 (c) => c.source_anchor.char_start >= sub.raw_start && c.source_anchor.char_end <= sub.raw_end
               );
-              return `<p class="makor-passage sub-makor-para" dir="rtl">${renderAnnotatedMakorHtml(seg, subCits, sub.raw_start, sub.raw_end)}</p>`;
+              return `<p class="makor-passage sub-makor-para" dir="rtl">${renderAnnotatedMakorHtml(seg, subCits, sub.raw_start, sub.raw_end, (c) => buildCitHref(c, sub.sub_index))}</p>`;
             })
             .join("");
           const kinyanPrompt =
@@ -2408,7 +2557,13 @@ function renderSeferSheet() {
           bodyHtml = `${parasHtml}${kinyanPrompt}${revealBlock}`;
         }
       } else {
-        const makorHtml = renderAnnotatedMakorHtml(seg, segCits);
+        const makorHtml = renderAnnotatedMakorHtml(
+          seg,
+          segCits,
+          0,
+          seg.source_raw.length,
+          (c) => buildCitHref(c)
+        );
         let biurBlock = "";
         if (!isYearHdr) {
           if (state.studyMode === "elucidated") {
@@ -2446,6 +2601,15 @@ function renderSeferSheet() {
       }
 
       const isActiveSeg = state.currentSegIndex === sIdx && !state.currentSubSegIndex;
+      const segHref = router.buildUrl(
+        getReaderBaseRoute({
+          maamarId: m.maamar_id,
+          seg: sIdx,
+          sub: null,
+          kushya: state.highlightedKushyaId,
+          revealed: serializeRevealedSet(state.kinyanRevealed),
+        })
+      );
       return `
         <div id="seg-${sIdx}" data-seg="${sIdx}" class="segment-block ${isYearHdr ? "is-year-header" : ""} ${hlClass}${isActiveSeg ? " is-active-seg" : ""}">
           ${
@@ -2453,10 +2617,10 @@ function renderSeferSheet() {
               ? ""
               : `
             <div class="segment-gutter" ${dirAttr}>
-              <button type="button" class="seg-num-pill" ${dirAttr} data-seg-nav="${sIdx}" title="${esc(dict.segPermalinkTitle(segGematriaDisplay, sIdx))}">
+              <a class="seg-num-pill" ${dirAttr} href="${esc(segHref)}" title="${esc(dict.segPermalinkTitle(segGematriaDisplay, sIdx))}">
                 <span class="seg-gematria" ${dirAttr}>${esc(segNumDisplay)}</span>
                 <span class="seg-role-tag" ${dirAttr}>${esc(roleMap[seg.discourse_role] || seg.discourse_role)}</span>
-              </button>
+              </a>
               <a class="ext-link no-print" ${dirAttr} style="font-size:0.7rem;" href="https://www.sefaria.org/${esc(seg.sefaria_segment_ref.replace(/ /g, "_").replace(/:/g, "."))}" target="_blank" rel="noopener" title="${esc(dict.sefariaSegTitle)}">${esc(dict.sefariaSegLink)}</a>
             </div>
           `
@@ -2477,7 +2641,7 @@ function renderSeferSheet() {
               const isUnconf = c.verification.status === "unconfirmed_marked_circle";
               const refUi = formatRefUi(c.sefaria_ref, c.display_ref_he);
               return `
-                <div class="heara-item" data-cit-id="${esc(c.citation_id)}">
+                <a class="heara-item" href="${esc(buildCitHref(c))}" data-cit-id="${esc(c.citation_id)}">
                   <div ${dirAttr} style="display:flex;align-items:baseline;gap:0.35rem;flex-wrap:wrap;">
                     <span class="heara-num" dir="ltr">${c._num}.</span>
                     <span class="heara-ref" ${dirAttr}>${esc(refUi)}</span>
@@ -2506,7 +2670,7 @@ function renderSeferSheet() {
                          </div>`
                       : ""
                   }
-                </div>
+                </a>
               `;
             })
             .join("")}
@@ -2527,6 +2691,18 @@ function renderSeferSheet() {
             const pRefUi = formatRefUi(p.sefaria_ref, p.display_ref_he);
             const authorUi = authorNameUi(p.target_work.author_he);
             const seferUi = seferTitleUi(p.target_work.sefer_he);
+            const auditId = p.audit_id || p.verification.audit_id;
+            const auditHref = router.buildUrl(
+              getReaderBaseRoute({
+                maamarId: m.maamar_id,
+                seg: state.currentSegIndex,
+                sub: state.currentSubSegIndex,
+                audit: auditId,
+                footnote: null,
+                kushya: state.highlightedKushyaId,
+                revealed: serializeRevealedSet(state.kinyanRevealed),
+              })
+            );
             return `
               <div class="iyun-card">
                 <div class="iyun-meta-row" ${dirAttr}>
@@ -2551,9 +2727,9 @@ function renderSeferSheet() {
                 <div class="iyun-actions no-print" ${dirAttr}>
                   <a class="ext-link" ${dirAttr} href="${esc(p.sefaria_url)}" target="_blank" rel="noopener">${esc(dict.openSeferInSefaria(seferUi))}</a>
                   <span>·</span>
-                  <button type="button" class="subtle-btn" ${dirAttr} style="font-size:0.72rem;padding:0.18rem 0.5rem;" data-par-audit="${esc(p.audit_id || p.verification.audit_id)}">
+                  <a class="subtle-btn" ${dirAttr} style="font-size:0.72rem;padding:0.18rem 0.5rem;" href="${esc(auditHref)}" data-par-audit="${esc(auditId)}">
                     ${esc(dict.blindReportBtn(p.verification.blind_scores.total))}
-                  </button>
+                  </a>
                 </div>
               </div>
             `;
@@ -2582,10 +2758,10 @@ function renderSeferSheet() {
           ${memberThemes
             .map(
               ({ fullT, distinctive_contribution_he }) => `
-            <button type="button" class="locus-chip" dir="rtl" data-open-theme="${esc(fullT.theme_id)}">
+            <a class="locus-chip" dir="rtl" href="${esc(buildThemesUrl(fullT.theme_id))}" data-open-theme="${esc(fullT.theme_id)}">
               <strong>✨ ${esc(fullT.title_he)}</strong>
               <div style="color:var(--ink-muted);font-size:0.76rem;margin-top:0.15rem;">${esc(distinctive_contribution_he)}</div>
-            </button>
+            </a>
           `
             )
             .join("")}
@@ -2633,20 +2809,20 @@ function renderSeferSheet() {
       <div>
         ${
           prevM
-            ? `<button type="button" class="subtle-btn" ${dirAttr} data-nav-mid="${esc(prevM.maamar_id)}">
+            ? `<a class="subtle-btn" ${dirAttr} href="${esc(buildMaamarUrl(prevM.maamar_id))}" rel="prev" data-nav-mid="${esc(prevM.maamar_id)}">
                  <span ${dirAttr}>${esc(dict.prevMaamarPrefix)}</span>
                  <bdi dir="rtl">${esc(prevM.header_he.slice(0, 38))}</bdi>
-               </button>`
+               </a>`
             : ""
         }
       </div>
       <div>
         ${
           nextM
-            ? `<button type="button" class="subtle-btn" ${dirAttr} data-nav-mid="${esc(nextM.maamar_id)}">
+            ? `<a class="subtle-btn" ${dirAttr} href="${esc(buildMaamarUrl(nextM.maamar_id))}" rel="next" data-nav-mid="${esc(nextM.maamar_id)}">
                  <span ${dirAttr}>${esc(dict.nextMaamarPrefix)}</span>
                  <bdi dir="rtl">${esc(nextM.header_he.slice(0, 38))}</bdi>${isEn() ? " →" : " ←"}
-               </button>`
+               </a>`
             : ""
         }
       </div>
@@ -2660,34 +2836,6 @@ function renderSeferSheet() {
       router.navigate(
         getCurrentStateRoute({ revealed: serializeRevealedSet(nextSet) }),
         { replace: true, info: { source: "reveal", preserveFocus: true } }
-      );
-    });
-  });
-
-  sheet.querySelectorAll("[data-seg-nav]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const seg = Number(btn.dataset.segNav) || null;
-      const sub = btn.dataset.subNav ? Number(btn.dataset.subNav) || null : null;
-      router.navigate(
-        getCurrentStateRoute({ seg, sub }),
-        { info: { forceScroll: true } }
-      );
-    });
-  });
-
-  sheet.querySelectorAll(".kushya-card").forEach((card) => {
-    card.addEventListener("click", () => {
-      const kid = card.dataset.kid;
-      const nextKid = state.highlightedKushyaId === kid ? null : kid;
-      const kObj = (m.mavo.kushyos || []).find((k) => k.kushya_id === kid);
-      const targetSeg = nextKid ? (kObj?.resolved_in_segs?.[0] || kObj?.raised_in_seg || state.currentSegIndex) : state.currentSegIndex;
-      router.navigate(
-        getCurrentStateRoute({
-          kushya: nextKid,
-          seg: targetSeg,
-          sub: nextKid ? null : state.currentSubSegIndex,
-        }),
-        { info: nextKid ? { source: "kushya" } : null }
       );
     });
   });
@@ -2718,48 +2866,11 @@ function renderSeferSheet() {
   });
 
   sheet.querySelectorAll("[data-cit-id]").forEach((el) => {
-    el.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const cit = citsById[el.dataset.citId];
-      if (!cit) return;
-      const subIdx = findSubSegForCitation(m, cit);
-      router.navigate(
-        getCurrentStateRoute({
-          seg: cit.seg_index,
-          sub: subIdx,
-          footnote: String(cit._num),
-          audit: null,
-        })
-      );
-    });
     el.addEventListener("mouseenter", () => {
       setCitationHover(el.dataset.citId, true);
     });
     el.addEventListener("mouseleave", () => {
       setCitationHover(el.dataset.citId, false);
-    });
-  });
-
-  sheet.querySelectorAll("[data-par-audit]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      router.navigate(
-        getCurrentStateRoute({
-          audit: btn.dataset.parAudit,
-          footnote: null,
-        })
-      );
-    });
-  });
-
-  sheet.querySelectorAll("[data-open-theme]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      router.navigate(buildThemesUrl(btn.dataset.openTheme));
-    });
-  });
-
-  sheet.querySelectorAll("[data-nav-mid]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      router.navigate(buildMaamarUrl(btn.dataset.navMid));
     });
   });
 }
@@ -2850,10 +2961,10 @@ function renderCitationDrawer(cit) {
               const secLbl = te ? sectionTitleUi(te.section_id, a.section_title_he) : a.section_title_he;
               const yrLbl = yearDisplayUi(a.year_he, te?.year_numeric);
               return `
-                <button type="button" class="locus-chip" data-jump-mid="${esc(a.maamar_id)}" data-jump-seg="${a.seg_index}">
+                <a class="locus-chip" href="${esc(buildMaamarUrl(a.maamar_id, { seg: a.seg_index }))}">
                   <div class="chip-meta-en" ${dirAttr}>${esc(secLbl)} · ${esc(yrLbl)}</div>
                   <div dir="rtl">${esc(a.maamar_header_he)}</div>
-                </button>
+                </a>
               `;
             })
             .join("")}
@@ -2880,14 +2991,6 @@ function renderCitationDrawer(cit) {
         : ""
     }
   `;
-
-  document.getElementById("drawer-body").querySelectorAll("[data-jump-mid]").forEach((b) => {
-    b.addEventListener("click", () => {
-      router.navigate(
-        buildMaamarUrl(b.dataset.jumpMid, { seg: Number(b.dataset.jumpSeg) || null })
-      );
-    });
-  });
 
   backdrop.classList.remove("hidden");
   drawer.classList.remove("hidden");
@@ -3017,10 +3120,10 @@ async function renderTopicsView(signal = null) {
                   const secLbl = te ? sectionTitleUi(te.section_id, te.section_title_he) : occ.maamar_id;
                   const yrLbl = te ? yearDisplayUi(te.year_he, te.year_numeric) : "";
                   return `
-                    <button type="button" class="locus-chip" data-jump-mid="${esc(occ.maamar_id)}" data-jump-seg="${occ.seg_indices[0]}">
+                    <a class="locus-chip" href="${esc(buildMaamarUrl(occ.maamar_id, { seg: occ.seg_indices[0] }))}">
                       <div class="chip-meta-en" ${dirAttr}>${esc(te ? `${secLbl} · ${yrLbl}` : occ.maamar_id)}</div>
                       <div dir="rtl">${esc(occ.angle_summary_he)}</div>
-                    </button>
+                    </a>
                   `;
                 })
                 .join("")}
@@ -3078,7 +3181,7 @@ async function renderTopicsView(signal = null) {
     area.innerHTML = filtered
       .map(
         (it) => `
-        <div class="index-card" style="cursor:pointer;" data-jump-mid="${esc(it.maamar_id)}" data-jump-seg="${it.seg}"${it.kushyaId ? ` data-jump-kushya="${esc(it.kushyaId)}"` : ""}>
+        <a class="index-card index-card-link" href="${esc(buildMaamarUrl(it.maamar_id, { seg: it.seg, kushya: it.kushyaId }))}">
           <div ${dirAttr} style="margin-bottom:0.4rem;">
             <span class="occ-chip" ${dirAttr} style="display:inline-block;">${esc(it.kind)}</span>
           </div>
@@ -3087,7 +3190,7 @@ async function renderTopicsView(signal = null) {
             <span ${dirAttr}>${esc(dict.fromMaamarPrefix)} ${esc(it.metaUi)} — </span>
             <bdi dir="rtl">${esc(it.headerHe)}</bdi>${isEn() ? " →" : " ←"}
           </div>
-        </div>
+        </a>
       `
       )
       .join("");
@@ -3119,7 +3222,7 @@ async function renderTopicsView(signal = null) {
         const secLbl = sectionTitleUi(entry.section_id, entry.section_title_he);
         const yrLbl = yearDisplayUi(entry.year_he, entry.year_numeric);
         return `
-          <div class="index-card" style="cursor:pointer;" data-jump-mid="${esc(entry.maamar_id)}" data-jump-seg="2">
+          <a class="index-card index-card-link" href="${esc(buildMaamarUrl(entry.maamar_id, { seg: 2 }))}">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.35rem;">
               <h3 dir="rtl">${esc(br.halachic_topic_he)}</h3>
               <span class="occ-chip era" dir="rtl">${esc(br.source_ref_he)}</span>
@@ -3129,22 +3232,11 @@ async function renderTopicsView(signal = null) {
               <span ${dirAttr}>${esc(dict.bridgeMaamarPrefix)} ${esc(secLbl)} · ${esc(yrLbl)} — </span>
               <bdi dir="rtl">${esc(entry.header_he)}</bdi>${isEn() ? " →" : " ←"}
             </div>
-          </div>
+          </a>
         `;
       })
       .join("");
   }
-
-  area.querySelectorAll("[data-jump-mid]").forEach((el) => {
-    el.addEventListener("click", () => {
-      router.navigate(
-        buildMaamarUrl(el.dataset.jumpMid, {
-          seg: Number(el.dataset.jumpSeg) || null,
-          kushya: el.dataset.jumpKushya || null,
-        })
-      );
-    });
-  });
 }
 
 /* ==========================================================================
@@ -3158,20 +3250,15 @@ function renderSourceCorpusPills() {
   const dirAttr = uiDirAttr();
   wrap.setAttribute("dir", uiDir());
   const corpora = state.sources?.corpora || [];
+  const allActive = state.sourceCorpusFilter === "all";
   wrap.innerHTML = [
-    `<button class="pill-filter ${state.sourceCorpusFilter === "all" ? "active" : ""}" ${dirAttr} data-corp="all">${esc(dict.allSourcesPill)}</button>`,
+    `<a class="pill-filter ${allActive ? "active" : ""}" ${dirAttr} href="${esc(buildSourcesUrl("all", state.sourceQuery))}" data-corp="all"${allActive ? ' aria-current="page"' : ""}>${esc(dict.allSourcesPill)}</a>`,
     ...corpora.map((c) => {
       const lbl = isEn() ? CORPUS_LABELS_EN[c.corpus_id] || c.title_he : c.title_he;
-      const act = state.sourceCorpusFilter === c.corpus_id ? "active" : "";
-      return `<button class="pill-filter ${act}" ${dirAttr} data-corp="${esc(c.corpus_id)}">${esc(lbl)}</button>`;
+      const isAct = state.sourceCorpusFilter === c.corpus_id;
+      return `<a class="pill-filter ${isAct ? "active" : ""}" ${dirAttr} href="${esc(buildSourcesUrl(c.corpus_id, state.sourceQuery))}" data-corp="${esc(c.corpus_id)}"${isAct ? ' aria-current="page"' : ""}>${esc(lbl)}</a>`;
     }),
   ].join("");
-
-  wrap.querySelectorAll(".pill-filter").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      router.navigate(buildSourcesUrl(btn.dataset.corp, state.sourceQuery));
-    });
-  });
 }
 
 function renderSourcesView() {
@@ -3216,10 +3303,10 @@ function renderSourcesView() {
                     const secLbl = te ? sectionTitleUi(te.section_id, app.section_title_he) : app.section_title_he;
                     const yrLbl = yearDisplayUi(app.year_he, te?.year_numeric);
                     return `
-                      <button type="button" class="locus-chip" data-jump-mid="${esc(app.maamar_id)}" data-jump-seg="${app.seg_index}">
+                      <a class="locus-chip" href="${esc(buildMaamarUrl(app.maamar_id, { seg: app.seg_index }))}">
                         <div class="chip-meta-en" ${dirAttr}>${esc(secLbl)} · ${esc(yrLbl)} (${esc(roleLbl)})</div>
                         <div dir="rtl">${esc(app.maamar_header_he)}</div>
-                      </button>
+                      </a>
                     `;
                   })
                   .join("")}
@@ -3241,13 +3328,6 @@ function renderSourcesView() {
   }
 
   area.innerHTML = html || `<p ${dirAttr} style="text-align:center;color:var(--ink-muted);">${esc(dict.noSourcesFound)}</p>`;
-  area.querySelectorAll("[data-jump-mid]").forEach((el) => {
-    el.addEventListener("click", () => {
-      router.navigate(
-        buildMaamarUrl(el.dataset.jumpMid, { seg: Number(el.dataset.jumpSeg) || null })
-      );
-    });
-  });
 }
 
 /* ==========================================================================
@@ -3267,7 +3347,7 @@ function renderThemesView() {
           <span class="occ-chip" ${dirAttr}>${esc(dict.themeBadgeCount(thm.study_pathway.length))}</span>
           <span class="badge-verified" ${dirAttr}>${esc(dict.themeCoherenceBadge(Math.round(thm.verification.coherence_score * 100)))}</span>
         </div>
-        <h3 dir="rtl" style="font-family:var(--font-makor);font-size:1.45rem;margin:0 0 0.5rem;">${esc(thm.title_he)}</h3>
+        <h3 dir="rtl" style="font-family:var(--font-makor);font-size:1.45rem;margin:0 0 0.5rem;"><a class="theme-title-link" href="${esc(buildThemesUrl(thm.theme_id))}">${esc(thm.title_he)}</a></h3>
         <div style="margin-bottom:0.8rem;">
           ${renderLabeledHebrewCard("kinyan-prompt-banner", dict.themeCoreQuestion, esc(thm.core_question_he))}
         </div>
@@ -3290,7 +3370,7 @@ function renderThemesView() {
               const secLbl = te ? sectionTitleUi(te.section_id, st.section_title_he) : st.section_title_he;
               const yrLbl = yearDisplayUi(st.year_he, te?.year_numeric);
               return `
-                <div class="pathway-step" data-jump-mid="${esc(st.maamar_id)}">
+                <a class="pathway-step" href="${esc(buildMaamarUrl(st.maamar_id))}">
                   <div ${dirAttr} style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--brand-gold);font-weight:700;gap:0.5rem;flex-wrap:wrap;">
                     <span ${dirAttr}>${esc(dict.themeStepLabel(st.step, intToGematria(st.step), pRole))}</span>
                     <span ${dirAttr}>${esc(secLbl)} · ${esc(yrLbl)}</span>
@@ -3301,7 +3381,7 @@ function renderThemesView() {
                   <div dir="rtl" style="font-family:var(--font-biur);font-size:0.92rem;color:var(--ink-secondary);">
                     ${esc(st.distinctive_angle_he)}
                   </div>
-                </div>
+                </a>
               `;
             })
             .join("")}
@@ -3310,12 +3390,6 @@ function renderThemesView() {
     `
     )
     .join("");
-
-  area.querySelectorAll("[data-jump-mid]").forEach((el) => {
-    el.addEventListener("click", () => {
-      router.navigate(buildMaamarUrl(el.dataset.jumpMid));
-    });
-  });
 }
 
 /* ==========================================================================
@@ -3385,46 +3459,8 @@ function bindGlobalEvents() {
     });
   };
 
-  document.querySelectorAll(".main-tab").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const targetView = btn.dataset.view;
-      if (targetView === "reader") {
-        router.navigate(state.lastReaderRoute || getReaderBaseRoute());
-      } else if (targetView === "topics") {
-        router.navigate(state.lastTopicsRoute || { view: "topics", subtab: state.topicSubtab, q: state.topicQuery });
-      } else if (targetView === "sources") {
-        router.navigate(state.lastSourcesRoute || { view: "sources", corpus: state.sourceCorpusFilter, q: state.sourceQuery });
-      } else if (targetView === "themes") {
-        router.navigate(state.lastThemesRoute || { view: "themes", themeId: state.focusedThemeId });
-      }
-    });
-  });
-
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => setUiLanguage(btn.dataset.lang));
-  });
-
-  const brandEl = document.getElementById("brand-home");
-  brandEl.addEventListener("click", () => {
-    router.navigate("/");
-  });
-  brandEl.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      router.navigate("/");
-    }
-  });
-
-  document.querySelectorAll(".axis-tab").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      router.navigate(
-        getCurrentStateRoute({
-          view: "reader",
-          maamarId: state.currentMaamarId || getDefaultMaamarId(),
-          axis: btn.dataset.axis,
-        })
-      );
-    });
   });
 
   const tocSearchEl = document.getElementById("toc-search");
@@ -3435,19 +3471,6 @@ function bindGlobalEvents() {
   });
   tocSearchEl.addEventListener("change", () => {
     if (state.activeView === "reader") flushSearchUrlSync();
-  });
-
-  document.querySelectorAll(".study-mode-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      router.navigate(
-        getCurrentStateRoute({
-          view: "reader",
-          maamarId: state.currentMaamarId || getDefaultMaamarId(),
-          mode: btn.dataset.mode,
-          revealed: [],
-        })
-      );
-    });
   });
 
   const toggleNikud = () => {
@@ -3526,9 +3549,6 @@ function bindGlobalEvents() {
   document.getElementById("btn-close-drawer").addEventListener("click", closeDrawerByNav);
   document.getElementById("drawer-backdrop").addEventListener("click", closeDrawerByNav);
 
-  document.getElementById("btn-audit-modal").addEventListener("click", () => {
-    router.navigate(getCurrentStateRoute({ modal: "provenance" }));
-  });
   const closeModalByNav = () => {
     router.navigate(
       getCurrentStateRoute({ modal: null }),
@@ -3538,12 +3558,6 @@ function bindGlobalEvents() {
   document.getElementById("btn-close-modal").addEventListener("click", closeModalByNav);
   document.getElementById("modal-backdrop").addEventListener("click", (e) => {
     if (e.target.id === "modal-backdrop") closeModalByNav();
-  });
-
-  document.querySelectorAll(".subtab-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      router.navigate(buildTopicsUrl(btn.dataset.subtab, state.topicQuery));
-    });
   });
 
   const topicSearchEl = document.getElementById("topic-search");

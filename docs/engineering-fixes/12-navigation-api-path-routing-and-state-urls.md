@@ -36,9 +36,18 @@ Replaces fragment-only (`#maamar_id`) URLs with a full path-and-query client-sid
 - Updated `SeferRequestHandler.translate_path()` in [serve.py](../../scripts/serve.py) with path-containment validation and extension-based static asset detection (`STATIC_ASSET_EXTS`) so any non-asset deep link falls back to `web/index.html` while missing `.js`/`.css`/`.json`/icon files still return HTTP `404`.
 - Updated [deploy-pages.yml](../../.github/workflows/deploy-pages.yml) to mirror `_site/index.html` as `_site/404.html` and verify both `404.html` and `router.js` in the deployment stage.
 
-### 4. Verification
+### 4. Semantic Hyperlink Conversion ([index.html](../../web/index.html), [app.js](../../web/app.js), [styles.css](../../web/styles.css))
+
+- Converted all static navigation buttons and brand triggers (`#brand-home`, `.main-tab`, `#btn-audit-modal`, `.axis-tab`, `.study-mode-btn`, `.subtab-btn`) and all dynamic navigation links/cards (`.toc-maamar-btn`, `.seg-num-pill`, `.sub-seg-pill`, `.kushya-card`, `.cit-sup`, `.cit-phrase`, `.heara-item`, `[data-par-audit]`, `.locus-chip`, `.index-card-link` in Questions/Bridges, `.pill-filter`, `.pathway-step`, and `.theme-title-link`) to semantic `<a href="...">` hyperlinks intercepted natively by `window.navigation` (or delegated click fallback) while keeping right-click, open-in-new-tab, and browser link previews intact.
+- Preserved `<button type="button">` strictly for non-navigation preference toggles (`עב`/`EN`, Nikud, Punctuation, Font +/-, Light/Dark theme), actions (Print), mobile ToC open/close, dialog/drawer `✕` dismiss controls, and in-place Kinyan/Pure disclosure (`[data-reveal]`).
+- Added `syncStaticLinkHrefs()` so static navigation chrome, ToC links, footer prev/next links, audit buttons, and source corpus pills continuously reflect active reading position, search queries, and study preferences.
+- Added `e.preventDefault(); e.stopPropagation();` on `.rt-abbr` click handlers so tapping an abbreviation nested inside `<a class="cit-phrase">` expands the acronym popover without triggering the outer citation hyperlink.
+- Replaced `button[dir="ltr"].*` rules in [styles.css](../../web/styles.css) with class-based `[dir="ltr"]` selectors and explicit link resets (`text-decoration: none;`, explicit `color` inheritance) to prevent browser default link styling or `:visited` color bleed.
+
+### 5. Verification
 
 - Verified JavaScript syntax with `node --check web/router.js` and `node --check web/app.js`.
-- Verified `URLPattern` and RegExp fallback route parsing, lossless `buildUrl` -> `parse` round-trips, `window.navigation` interception (`scroll: "manual"`, `focusReset: "manual"`, `AbortError` handling), and History API fallback via an automated Node v24 test suite.
+- Verified `URLPattern` and RegExp fallback route parsing, lossless `buildUrl` -> `parse` round-trips, `window.navigation` interception (`scroll: "manual"`, `focusReset: "manual"`, `AbortError` handling), and History API `<a>` click interception via an automated Node v24 test suite.
+- Verified `renderAnnotatedMakorHtml()` across all `96` maamarim (`635` segments, all `4` `Nikud x Punctuation` modes) confirms zero nested `<a>` tags and valid citation `href` attributes.
 - Verified `scripts/serve.py` HTTP `200` responses for `/`, `/router.js`, `/app.js`, `/data/manifest.json`, and deep links (`/maamar/...`, `/topics/...`, `/sources/...`, `/themes/...`) alongside `404` on missing static assets.
 - Verified `python scripts/validate_data.py` (`ALL CHECKS PASSED!`) and `python scripts/verify_docs.py` (`DOCS CHECK PASSED!`).
