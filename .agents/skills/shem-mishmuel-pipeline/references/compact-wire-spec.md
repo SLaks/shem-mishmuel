@@ -101,6 +101,7 @@ For every item in `author_batches/batch_XX.json` (preserving exact order and `id
 - **`rel` (`relationship_type`)**: `"lineage_root"`, `"parallel_synthesis"`, `"complementary_angle"`, `"dialectical_contrast"`, `"shared_mashal"`.
 - **`facet` (`facet_id`)**: `"yosf_and_shvatim"`, `"ner_chanukah_and_yavan"`, `"shabbos_and_zmanim"`, `"avodas_hashem_and_nefesh"`, `"metaphysics_and_briah"`, `"halacha_and_lomdus"`.
 - **`pars` Selection Rule**: Pick 0–2 candidates **strictly** from the packet's `c_pars` list (`sref` copied verbatim). Emit `[]` whenever no candidate shares a genuine conceptual mechanism (`conceptual_depth >= 3`).
+- **Zero-Placeholder & Attribution Fidelity Rule (Author + Vague Agents)**: Never invent missing primary texts, never emit synthetic placeholder explanations in place of an excerpt, and never emit generic fallback URLs such as `/texts`. When citing a source outside Sefaria or omitted from local SQLite, record the exact quoted/paraphrased Hebrew anchor from *Shem MiShmuel*, preserve full rabbinic attribution and locus cues in the reference label (work title, section, tractate/parsha/chapter/daf/siman/se'if), and leave resolution/unavailable cataloging to the deterministic pipeline (`external_source_resolver.py` + `unresolved_sources_store.py`).
 
 ---
 

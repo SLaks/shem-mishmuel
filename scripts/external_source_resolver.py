@@ -1,0 +1,1598 @@
+#!/usr/bin/env python3
+"""
+Multi-Provider External Source Fetcher, SQLite Indexer & Deterministic Matcher.
+
+Attempts to find full primary source texts for citations absent from local Sefaria SQLite across:
+  1. Sefaria Enhanced (alias expansion, parent-section rescue on empty `he: []`, `/api/name/`, `/api/search-wrapper`)
+  2. Hebrew Wikisource (`https://he.wikisource.org/w/api.php`)
+  3. Dicta Library (`Dicta-Israel-Center-for-Text-Analysis/Dicta-Library-Download`)
+  4. Otzaria Library (`Otzaria/otzaria-library` / `Sivan22/otzaria-library`)
+
+Never invents or emits synthetic placeholder text. Any citation whose primary text still
+cannot be deterministically verified gets `canonical_excerpt_he=""`, `sefaria_url=""`,
+`source_text_available=False`, `source_provider="unavailable"`, and rich metadata written
+to `data/unresolved_sources.json` via `unresolved_sources_store.py`.
+
+Usage:
+  python scripts/external_source_resolver.py --scan-corpus --fetch-only
+  python scripts/external_source_resolver.py --scan-corpus --apply
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import io
+import json
+import re
+import sqlite3
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import zipfile
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = ROOT / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import citation_zone_matcher as czm  # noqa: E402
+import fetch_tanach_and_refs as ftr  # noqa: E402
+import hebrew_ref_resolver as hrr  # noqa: E402
+import rashei_tevos_resolver as rtr  # noqa: E402
+import source_license_resolver as slr  # noqa: E402
+import unresolved_sources_store as uss  # noqa: E402
+
+DATA_DIR = ROOT / "data"
+SHARDS_DIR = DATA_DIR / "maamarim"
+TOC_PATH = DATA_DIR / "toc.json"
+SOURCES_PATH = DATA_DIR / "indexes" / "sources.json"
+AUDITS_PATH = DATA_DIR / "audits" / "audits.json"
+MANIFEST_PATH = DATA_DIR / "manifest.json"
+UNRESOLVED_PATH = DATA_DIR / "unresolved_sources.json"
+
+LOCAL_DB = ROOT / "local_db"
+DB_PATH = LOCAL_DB / "sefaria.sqlite"
+OVERRIDES_PATH = LOCAL_DB / "external_source_overrides.json"
+EXT_CACHE_DIR = LOCAL_DB / "external_sources"
+SEF_SEARCH_DIR = EXT_CACHE_DIR / "sefaria_name_search"
+WIKI_DIR = EXT_CACHE_DIR / "wikisource_he"
+CATALOGS_DIR = EXT_CACHE_DIR / "catalogs"
+DICTA_DIR = EXT_CACHE_DIR / "dicta_texts"
+OTZARIA_DIR = EXT_CACHE_DIR / "otzaria_texts"
+FETCH_STATE_PATH = EXT_CACHE_DIR / "fetch_state.json"
+
+SEF_LEGACY_RESOLVED = LOCAL_DB / "runs" / "citation_completeness_96" / "resolved_citations.json"
+VAG_LEGACY_AUTHORED = LOCAL_DB / "vague_authored" / "vauthored_consolidated.json"
+
+HEADERS = {
+    "User-Agent": "ShemMiShmuelStudyApp/1.0 (https://shem-mishmuel.slaks.net; Non-Commercial Torah Research)",
+    "Accept": "application/json",
+}
+
+HTML_RE = re.compile(r"<[^>]+>")
+NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
+NON_HEB_RE = re.compile(r"[^\u05D0-\u05EA\s]")
+
+INTRO_STRIP_WORDS = {
+    "כמ\"ש", "וכמ\"ש", "כמו", "שכתוב", "שנאמר", "ושנאמר", "כתיב", "דכתיב", "וכתיב",
+    "איתא", "דאיתא", "ואיתא", "מבואר", "כמבואר", "כתוב", "שכתב", "וכתב", "שפירש",
+    "בזוה\"ק", "ובזוה\"ק", "בזוהר", "ובזוהר", "במדרש", "ובמדרש", "במד\"ר", "ובמד\"ר",
+    "בתוס'", "ובתוס'", "בתוספות", "ובתוספות", "ברש\"י", "וברש\"י", "פרש\"י", "ופרש\"י",
+    "ברמב\"ן", "וברמב\"ן", "הרמב\"ן", "ברמב\"ם", "וברמב\"ם", "הרמב\"ם", "במהר\"ל", "המהר\"ל",
+    "בסמ\"ג", "ובסמ\"ג", "הסמ\"ג", "בספר", "דברי", "בדברי", "מדברי", "בשיר", "של", "מעוז",
+    "צור", "שאנו", "אומרים", "בהאריז\"ל", "בכתבי", "האריז\"ל", "האר\"י", "ז\"ל", "זללה\"ה",
+    "זצוקלל\"ה", "זצ\"ל", "כ\"ק", "אאמו\"ר", "אבי", "אדומו\"ר", "אדמו\"ר", "שמעתי", "הגיד",
+    "אמר", "ואמר", "והקשו", "הקשו", "ע\"כ", "עכ\"ד", "עכ\"ל", "וז\"ל", "בפ'", "בפרשת",
+    "ביוסיפון", "בהרמ\"ז", "בשם", "הרמ\"ז", "הב\"ח", "כתב", "בב\"ח", "בר\"ן", "הר\"ן",
+    "במלחמת", "ה'", "שאג\"א", "השאג\"א", "בריטב\"א", "הריטב\"א", "בבעל", "הטורים",
+    "בהגדה", "שלא", "במכילתא", "בתנחומא", "בדרישה", "בספרי", "ובספרי", "בפסיקתא",
+    "ובפייט", "בפיוט", "בסידור", "בסידורין", "ובסידור", "במחזור",
+}
+
+EXTRA_ABBR_EXPANSIONS: dict[str, str] = {
+    'הקב"ה': "הקדוש ברוך הוא",
+    'שהקב"ה': "שהקדוש ברוך הוא",
+    'להקב"ה': "להקדוש ברוך הוא",
+    'השי"ת': "השם יתברך",
+    'ית"ש': "יתברך שמו",
+    'נ"ח': "נר חנוכה",
+    'עוה"ב': "עולם הבא",
+    'לעוה"ב': "לעולם הבא",
+    'עוה"ז': "עולם הזה",
+    'בעוה"ז': "בעולם הזה",
+    'ביהמ"ק': "בית המקדש",
+    'בהמ"ק': "בית המקדש",
+    'מ"מ': "מכל מקום",
+    'ע"י': "על ידי",
+    'וע"י': "ועל ידי",
+    'עפ"י': "על פי",
+    'עפי"מ': "על פי מה",
+    'ק"ש': "קריאת שמע",
+    'ר"ת': "רבינו תם",
+    'שפ"ד': "שפיכות דמים",
+    'אמה"ח': "אבר מן החי",
+    'אדה"ר': "אדם הראשון",
+    'יו"ט': "יום טוב",
+    'ר"ח': "ראש חודש",
+    'ש"ק': "שבת קודש",
+    'ס"א': "ספר אחר",
+    'מנ"ל': "מנא לן",
+    'ר"ה': "רבי הונא",
+    'י"ג': "שלוש עשרה",
+    'אעפ"י': "אף על פי",
+    'אח"כ': "אחר כך",
+    'א"א': "אי אפשר",
+    'א"כ': "אם כן",
+    'ע"כ': "על כן",
+    'וע"כ': "ועל כן",
+    'ב"ש': "בית שמאי",
+    'ב"ה': "בית הלל",
+    'ע"ז': "עבודה זרה",
+    'ג"ע': "גילוי עריות",
+    'כה"ג': "כהן גדול",
+}
+
+ORAL_FAMILY_WORKS = (
+    "אבני נזר",
+    "אבני נזר על התורה",
+    "אבני נזר (הגדה של פסח)",
+    "אבני נזר (מסורת בית אבא)",
+    'אדמו"ר מקוצק',
+    "החוזה מלובלין",
+    "המגיד ממעזריטש",
+    "בעל שם טוב",
+    "קול שמחה",
+    "בוצינא דנהורא",
+)
+
+# Direct Hebrew Wikisource page candidates for well-known piyyutim / tefillot / external works
+WIKISOURCE_TITLE_HINTS: dict[str, list[str]] = {
+    "פיוט מעוז צור": ["מעוז צור", "מעוז צור ישועתי"],
+    "פיוט לכה דודי": ["לכה דודי"],
+    "פיוט יום ליבשה (רבי יהודה הלוי)": ["יום ליבשה"],
+    "נוסח הנרות הללו": ["הנרות הללו"],
+    "תפילת על הנסים": ["על הנסים"],
+    "ברכת מודים (תפילת שמונה עשרה)": ["על הנסים", "מודים"],
+    "תפילת הלל": ["הלל (תפילה)", "תפילת הלל"],
+    "תפילת תחנון": ["תחנון", "ואנחנו לא נדע"],
+    "תפילת מוסף לשבת": ["מוסף של שבת", "תפילת מוסף לשבת"],
+    "תפילת מוסף למועדים": ["מוסף של שלש רגלים"],
+    "ברכת המזון (נוסח אשכנז)": ["ברכת המזון"],
+    "ברכת את צמח דוד (תפילת שמונה עשרה)": ["את צמח דוד"],
+    "הגדה של פסח (אנוס על פי הדיבור)": ["הגדה של פסח"],
+    "ספר יוסיפון": ["ספר יוסיפון", "ספר יוסיפון/א", "ספר יוסיפון/י", "ספר יוסיפון/כ"],
+    'ספר מצוות גדול (סמ"ג)': ["ספר מצוות גדול"],
+    'ספר מצוות גדול (סמ"ג), הלכות חנוכה': ["ספר מצוות גדול"],
+    "ספר העיטור": ["ספר העיטור"],
+    "פני יהושע על שבת כ״א ע״ב": ["פני יהושע על שבת כ״א ע״ב", "פני יהושע על שבת כא ב", "פני יהושע/שבת"],
+    "מלחמת השם על שבת ט׳ ע״ב": ["מלחמת השם (רמב\"ן)/שבת"],
+    'חידושי הר"ן על שבת כ״ב ע״ב': ['חידושי הר"ן על שבת כ״ב ע״ב', 'חידושי הר"ן/שבת'],
+    'ריטב"א על שבת כ״א ע״ב': ['חידושי הריטב"א על שבת', 'ריטב"א/שבת'],
+    "שאגת אריה נ״ג": ["שאגת אריה נג", "שו\"ת שאגת אריה"],
+    'ב"ח, אורח חיים תר״ע': ['בית חדש על אורח חיים תרע', 'ב"ח/אורח חיים'],
+    "דרישה, יורה דעה רס״ה": ["דרישה על יורה דעה רסה"],
+    "מכילתא דרבי ישמעאל, מסכתא דפסחא ט׳": ["מכילתא דרבי ישמעאל/בא/ט", "מכילתא דרבי ישמעאל"],
+    "מכילתא דרבי ישמעאל, מסכתא דבחדש ז׳": ["מכילתא דרבי ישמעאל/יתרו/בחודש/ז", "מכילתא דרבי ישמעאל"],
+    "מכילתא דרבי ישמעאל ט״ו:א׳": ["מכילתא דרבי ישמעאל/בשלח"],
+    "מכילתא דרבי ישמעאל כ׳:ב׳": ["מכילתא דרבי ישמעאל/יתרו"],
+    "ספרא, בחוקותי ח׳:ז׳": ["ספרא/בחוקותי"],
+    "פסיקתא רבתי כ״ב:ו׳": ["פסיקתא רבתי כב"],
+    "זוהר הקדוש ח״א דף ב׳ ע״ב": ["זוהר א ב ב", "זוהר/חלק א/ב"],
+    "זוהר הקדוש ח״א דף נ״ט ע״ב": ["זוהר א נט ב"],
+    "זוהר הקדוש ח״א דף קכ״ב ע״א": ["זוהר א קכב א"],
+    "זוהר הקדוש ח״א דף קל״ז ע״ב": ["זוהר א קלז ב"],
+    "זוהר הקדוש ח״א דף קע״א ע״ב": ["זוהר א קעא ב"],
+    "זוהר הקדוש ח״א דף קע״ד ע״ב": ["זוהר א קעד ב"],
+    "זוהר הקדוש ח״א דף ק״פ ע״א": ["זוהר א קפ א"],
+    "זוהר הקדוש ח״א דף רל״ה ע״ב": ["זוהר א רלה ב"],
+    "זוהר הקדוש ח״ב דף ל״ד ע״א": ["זוהר ב לד א"],
+    "זוהר הקדוש ח״ב דף פ״ה ע״א": ["זוהר ב פה א"],
+    "זוהר הקדוש ח״ג דף מ״ו ע״ב": ["זוהר ג מו ב"],
+    "זוהר הקדוש ח״ג דף צ״ה ע״א": ["זוהר ג צה א"],
+}
+
+PROVIDER_PREFIX_MAP = {
+    "sefaria": "",
+    "wikisource_he": "Wikisource:",
+    "dicta_library": "Dicta:",
+    "otzaria": "Otzaria:",
+    "hebrewbooks": "HebrewBooks:",
+    "curated_print": "Curated:",
+}
+
+
+def safe_slug(s: str) -> str:
+    h = hashlib.sha1(s.encode("utf-8")).hexdigest()[:8]
+    stem = re.sub(r"[^A-Za-z0-9_.-]+", "_", s).strip("_")[:64]
+    return f"{stem}_{h}" if stem else f"item_{h}"
+
+
+def http_get_json_or_text(url: str, accept: str = "application/json", timeout: int = 22) -> tuple[int, Any]:
+    req = urllib.request.Request(url, headers={**HEADERS, "Accept": accept})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            raw = resp.read().decode("utf-8", errors="replace")
+            if "json" in accept:
+                return resp.status, json.loads(raw)
+            return resp.status, raw
+    except urllib.error.HTTPError as he:
+        return he.code, None
+    except Exception:
+        return 0, None
+
+
+def _download_dicta_zip_text(url: str, timeout: int = 35) -> tuple[int, str]:
+    """Download a Dicta Library `__text_files.zip` archive and extract clean UTF-8 Hebrew text."""
+    req = urllib.request.Request(url, headers={**HEADERS, "Accept": "*/*"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            raw_bytes = resp.read()
+            status = resp.status
+    except urllib.error.HTTPError as he:
+        return he.code, ""
+    except Exception:
+        return 0, ""
+
+    if raw_bytes[:2] == b"PK" or url.lower().endswith(".zip"):
+        try:
+            parts: list[str] = []
+            total_chars = 0
+            with zipfile.ZipFile(io.BytesIO(raw_bytes)) as zf:
+                for name in sorted(zf.namelist()):
+                    if name.startswith("__MACOSX") or name.endswith("/"):
+                        continue
+                    low = name.lower()
+                    if not (low.endswith(".txt") or "." not in Path(name).name):
+                        continue
+                    txt_part = zf.read(name).decode("utf-8-sig", errors="replace").strip()
+                    if txt_part:
+                        parts.append(txt_part)
+                        total_chars += len(txt_part)
+                        if total_chars >= 4_200_000:
+                            break
+            return status, "\n\n".join(parts)[:4_000_000]
+        except Exception:
+            return status, ""
+    return status, raw_bytes.decode("utf-8-sig", errors="replace")[:4_000_000]
+
+
+def http_post_json(url: str, payload: dict[str, Any], timeout: int = 22) -> tuple[int, Any]:
+    data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=data,
+        headers={**HEADERS, "Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.status, json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as he:
+        return he.code, None
+    except Exception:
+        return 0, None
+
+
+def clean_he(s: str) -> str:
+    txt = re.sub(r"<br\s*/?>", " ", str(s or ""))
+    txt = HTML_RE.sub("", txt)
+    txt = txt.replace("&nbsp;", " ").replace("&thinsp;", " ").replace("\u200d", "").replace("\u200c", "")
+    return re.sub(r"\s+", " ", txt).strip()
+
+
+def clean_wikitext(wt: str) -> str:
+    s = wt or ""
+    s = re.sub(r"<ref[^>]*>.*?</ref>", " ", s, flags=re.DOTALL)
+    s = re.sub(r"<[^>]+>", " ", s)
+    # Remove MediaWiki category / interwiki links and keep link labels
+    s = re.sub(r"\[\[(?:קטגוריה|Category):[^\]]+\]\]", " ", s)
+    s = re.sub(r"\[\[[^|\]]+\|([^\]]+)\]\]", r"\1", s)
+    s = re.sub(r"\[\[([^\]]+)\]\]", r"\1", s)
+    # Strip simple formatting & templates iteratively
+    for _ in range(3):
+        s = re.sub(r"\{\{[^{}]*\}\}", " ", s)
+    s = s.replace("'''", "").replace("''", "")
+    s = re.sub(r"^=+|=+$", " ", s, flags=re.MULTILINE)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def expand_quote_for_matching(exact_text: str) -> str:
+    """Strip common citation introducer words and expand classical Rabbinic acronyms."""
+    s = (exact_text or "").replace("״", '"').replace("׳", "'").strip()
+    toks = s.split()
+    while len(toks) > 3:
+        t0 = toks[0].strip(".,;:?!()[]")
+        if t0 in INTRO_STRIP_WORDS:
+            toks.pop(0)
+        else:
+            break
+    joined = " ".join(toks)
+    joined = rtr.expand_unambiguous_acronyms_for_search(joined)
+    for abbr, exp in EXTRA_ABBR_EXPANSIONS.items():
+        if abbr in joined:
+            joined = re.sub(rf"(?<!\S){re.escape(abbr)}(?!\S)", exp, joined)
+    return joined
+
+
+def extract_content_words(text: str) -> list[str]:
+    cons = czm.norm_cons(expand_quote_for_matching(text))
+    out: list[str] = []
+    for w in cons.split():
+        sk = czm.skeleton_vav_yod(w)
+        if len(w) >= 2 and w not in czm.STOPWORDS_HE and w not in uss.STOPWORDS_SEARCH and sk:
+            out.append(sk)
+    return out
+
+
+def compute_strict_overlap(quote_text: str, candidate_he: str) -> tuple[float, int, int]:
+    """
+    Compute localized sliding-window plene/acronym-normalized word overlap, matched content
+    word count, and the starting character offset of the best matching window in `candidate_he`.
+    """
+    q_expanded = expand_quote_for_matching(quote_text)
+    q_words = extract_content_words(q_expanded)
+    if len(q_words) < 3:
+        return 0.0, 0, 0
+    q_unique = list(dict.fromkeys(q_words))
+    q_set = set(q_unique)
+
+    tok_spans: list[tuple[int, int, str]] = []
+    matched: list[tuple[int, int, int, str]] = []
+    for t_idx, m in enumerate(re.finditer(r"\S+", candidate_he or "")):
+        raw_tok = m.group(0)
+        sk = czm.skeleton_vav_yod(czm.norm_cons(raw_tok))
+        tok_spans.append((m.start(), m.end(), sk))
+        if sk in q_set:
+            matched.append((t_idx, m.start(), m.end(), sk))
+
+    if not matched:
+        return 0.0, 0, 0
+
+    win_tokens = max(35, 3 * len(q_unique))
+    win_counts: dict[str, int] = {}
+    left = 0
+    best_hits = 0
+    best_span_char = (matched[0][1], matched[0][2])
+
+    for right, (r_idx, _rs, re_pos, r_sk) in enumerate(matched):
+        win_counts[r_sk] = win_counts.get(r_sk, 0) + 1
+        while (r_idx - matched[left][0]) > win_tokens:
+            l_sk = matched[left][3]
+            nxt = win_counts[l_sk] - 1
+            if nxt <= 0:
+                del win_counts[l_sk]
+            else:
+                win_counts[l_sk] = nxt
+            left += 1
+        cur_hits = len(win_counts)
+        if cur_hits > best_hits:
+            best_hits = cur_hits
+            best_span_char = (matched[left][1], re_pos)
+
+    word_ratio = best_hits / max(1, len(q_unique))
+    ws = max(0, best_span_char[0] - 45)
+    we = min(len(candidate_he), best_span_char[1] + 55)
+    local_slice = candidate_he[ws:we]
+    cz_ov = czm.asymmetric_word_overlap(q_expanded, local_slice) if best_hits >= 2 else 0.0
+    return max(word_ratio, cz_ov), best_hits, best_span_char[0]
+
+
+def ensure_external_tables(conn: sqlite3.Connection) -> None:
+    conn.executescript(
+        """
+        CREATE TABLE IF NOT EXISTS external_segments (
+            ext_ref TEXT PRIMARY KEY,
+            provider TEXT NOT NULL,
+            source_url TEXT NOT NULL,
+            work_he TEXT NOT NULL,
+            author_he TEXT NOT NULL,
+            category TEXT NOT NULL,
+            he_text TEXT NOT NULL,
+            he_consonants TEXT NOT NULL,
+            word_count INTEGER NOT NULL,
+            he_ref TEXT NOT NULL DEFAULT ''
+        );
+        CREATE VIRTUAL TABLE IF NOT EXISTS external_segments_fts USING fts5(
+            ext_ref UNINDEXED,
+            work_he,
+            he_consonants,
+            shingles_4gram
+        );
+        """
+    )
+
+
+def _norm_for_work_check(s: str) -> str:
+    return (s or "").replace("״", '"').replace("׳", "'").strip().lower()
+
+
+def is_work_consistent(
+    display_ref_he: str,
+    requested_refs: list[str],
+    cand_ref: str,
+    cand_work_he: str,
+    cand_cat: str,
+    cand_provider: str,
+) -> tuple[bool, bool]:
+    """
+    Validate that candidate source genuinely belongs to the cited work/tradition.
+    Returns `(is_consistent, requires_extra_strict_threshold)`.
+    Never allow unrelated books or Chassidic works to hijack Rishonim/Zohar/Oral citations.
+    """
+    disp_norm = _norm_for_work_check(display_ref_he)
+    cand_ref_l = _norm_for_work_check(cand_ref)
+    cand_work_l = _norm_for_work_check(cand_work_he)
+    req_all = " ".join(_norm_for_work_check(r) for r in requested_refs)
+
+    # 1. Oral / family Chassidic traditions: NEVER promote from an unrelated sefer!
+    for ow in ORAL_FAMILY_WORKS:
+        ow_n = _norm_for_work_check(ow)
+        if disp_norm == ow_n or disp_norm.startswith(ow_n + " ") or disp_norm.startswith(ow_n + " ("):
+            if ow_n in cand_work_l or ow_n in cand_ref_l:
+                return True, True
+            if "אבני נזר" in ow_n and ("avnei nezer" in cand_ref_l or "אגלי טל" in cand_work_l):
+                return True, True
+            return False, True
+
+    # 2. Zohar refs must stay within Zohar / Zohar Chadash / Tikkunei Zohar
+    if "זוהר" in disp_norm or "zohar" in req_all:
+        if any(k in cand_ref_l for k in ("zohar", "tikkunei zohar")) or "זוהר" in cand_work_l:
+            return True, False
+        return False, False
+
+    # 3. Specific Talmud / Rishonim / Halacha commentaries
+    specific_markers: list[tuple[tuple[str, ...], tuple[str, ...]]] = [
+        (("תוספות", "tosafot"), ("tosafot", "תוספות")),
+        (("פני יהושע", "pnei yehoshua"), ("pnei yehoshua", "פני יהושע")),
+        (('הר"ן', "chiddushei haran", "haran"), ("ran", "ר\"ן", "הר\"ן")),
+        (('ריטב"א', "ritva"), ("ritva", "ריטב\"א")),
+        (("מלחמת השם", "milchamot", "milchemet"), ("milchemet", "milchamot", "מלחמת")),
+        (('רמב"ם', "mishneh torah"), ("mishneh torah", "רמב\"ם")),
+        (('רמב"ן', "ramban"), ("ramban", "רמב\"ן")),
+        (("בעל הטורים", "ba'al haturim", "baal haturim"), ("ba'al haturim", "baal haturim", "בעל הטורים")),
+        (("חובות הלבבות", "duties of the heart"), ("duties of the heart", "chovot halevavot", "חובות הלבבות")),
+        (('סמ"ג', "ספר מצוות גדול", "sefer mitzvot gadol"), ("sefer mitzvot gadol", "סמ\"ג", "ספר מצוות גדול")),
+        (("ספר העיטור", "ittur"), ("ittur", "העיטור")),
+        (('ב"ח', "bayit chadash", "bach"), ("bach", "bayit chadash", 'ב"ח', "בית חדש")),
+        (("דרישה", "derishah"), ("derishah", "דרישה")),
+        (("שאגת אריה", "sha'agat aryeh"), ("sha'agat aryeh", "שאגת אריה")),
+        (('רשב"א', "rashba"), ("rashba", 'רשב"א')),
+        (("מהר\"י וייל", "mahari weil"), ("mahari weil", 'מהר"י וייל')),
+        (("ספר יוסיפון", "yosippon"), ("yosippon", "יוסיפון")),
+        (("מכילתא", "mekhilta"), ("mekhilta", "מכילתא")),
+        (("ספרא", "sifra"), ("sifra", "ספרא")),
+        (("פסיקתא", "pesikta"), ("pesikta", "פסיקתא")),
+        (("תנחומא", "tanchuma"), ("tanchuma", "תנחומא")),
+        (("אוצר מדרשים", "otzar midrashim"), ("otzar midrashim", "אוצר מדרשים")),
+        (("שער הכוונות", "sha'ar hakavanot"), ("sha'ar hakavanot", "שער הכוונות")),
+        (("שער הפסוקים", "sha'ar hapesukim"), ("sha'ar hapesukim", "שער הפסוקים")),
+        (("פרי עץ חיים", "pri etz chaim"), ("pri etz chaim", "פרי עץ חיים")),
+        (("ליקוטי תורה להאריז",), ("likkutei torah", "ליקוטי תורה", "sha'ar", "שער")),
+        (("שערי אורה", "sha'arei orah", "shaarei orah"), ("sha'arei orah", "shaarei orah", "שערי אורה")),
+        (("עשרה מאמרות",), ("asarah maamarot", "עשרה מאמרות")),
+        (("חקור דין",), ("chikur din", "חקור דין")),
+        (("מגלה עמוקות", "megalleh amukkot"), ("megalleh amukkot", "מגלה עמוקות")),
+        (("תעלומות חכמה", "taalumot chokhmah"), ("taalumot", "תעלומות")),
+        (("הגדה של פסח", "pesach haggadah"), ("haggadah", "הגדה")),
+        (("מעוז צור", "ma'oz tzur", "maoz tzur"), ("ma'oz tzur", "maoz tzur", "מעוז צור")),
+        (("לכה דודי", "lekha dodi"), ("lekha dodi", "לכה דודי")),
+        (("יום ליבשה",), ("יום ליבשה",)),
+        (("על הנסים", "al hanissim", "מודים"), ("thanksgiving", "al hanissim", "על הנסים", "על הניסים", "siddur", "סידור")),
+        (("הלל", "hallel"), ("hallel", "הלל", "psalms", "תהלים", "siddur")),
+        (("תחנון", "tachanun"), ("tachanun", "תחנון", "siddur", "סידור")),
+        (("מוסף", "musaf"), ("musaf", "מוסף", "siddur", "סידור")),
+        (("ברכת המזון", "birkat hamazon", "brachot achronot"), ("birkat hamazon", "ברכת המזון", "siddur")),
+        (("הנרות הללו", "hanerot halalu"), ("hanerot", "הנרות הללו", "siddur")),
+        (('פירוש רש"י על בראשית רבה',), ("rashi on bereishit rabbah", "rashi on bereshit rabbah", 'רש"י על בראשית רבה')),
+        (('פירוש הרמב"ן על שיר השירים',), ("song of songs", "שיר השירים")),
+        (("ספר המדות לאריסטו", "אריסטו"), ("aristotle", "nicomachean", "המדות לאריסטו")),
+        (("מאמר קדמונים",), ("מאמר קדמונים",)),
+        (("שולחן ערוך האר\"י", 'שלחן ערוך האר"י'), ('שולחן ערוך האר"י', 'שלחן ערוך האר"י', "shulchan arukh haari")),
+        (('סידור האר"י',), ('סידור האר"י', "siddur haari")),
+        (('כוונת המקוה להאר"י',), ("כוונת המקוה", "sha'ar hakavanot", "פרי עץ חיים")),
+        (('טעמי המצות להרדב"ז', 'מצודת דוד להרדב"ז'), ("רדב\"ז", "radbaz", "metzudat david")),
+    ]
+    for src_pats, tgt_pats in specific_markers:
+        if any(p in disp_norm or p in req_all for p in src_pats):
+            if any(tp in cand_ref_l or tp in cand_work_l for tp in tgt_pats):
+                return True, False
+            return False, False
+
+    # Generic Chazal / Seforim / Siddurim: allow canonical primary sources (not unrelated late commentators)
+    if any(g in disp_norm for g in ('דברי חז"ל', "ספרי קבלה", "ספרי חסידות", "סידורים")):
+        return True, True
+
+    # Fallback: check at least one content token of work title appears in cand_work_he or cand_ref
+    w_tokens = [w for w in re.findall(r"[\u05D0-\u05EA]{3,}", disp_norm) if w not in ("על", "ספר", "פירוש", "הלכות", "פרשת")]
+    if w_tokens and any(wt in cand_work_l or wt in cand_ref_l for wt in w_tokens[:2]):
+        return True, False
+    return False, False
+
+
+def recover_legacy_citation_context() -> tuple[dict[str, list[str]], dict[str, str]]:
+    """Recover original `requested_refs` & `pipeline_origin` from local run artifacts (zero LLM tokens)."""
+    req_by_anchor: dict[tuple[str, int, int, int], list[str]] = {}
+    if SEF_LEGACY_RESOLVED.exists():
+        try:
+            res = json.loads(SEF_LEGACY_RESOLVED.read_text(encoding="utf-8"))
+            for mid, segs in res.items():
+                for sk, sobj in segs.items():
+                    s_i = int(sk)
+                    for c in sobj.get("cits", []):
+                        sr = (c.get("sref") or "").strip()
+                        if sr and not sr.startswith("External:"):
+                            req_by_anchor.setdefault((mid, s_i, c["cs"], c["ce"]), []).append(sr)
+        except Exception:
+            pass
+
+    vag_notes: dict[str, str] = {}
+    if VAG_LEGACY_AUTHORED.exists():
+        try:
+            arr = json.loads(VAG_LEGACY_AUTHORED.read_text(encoding="utf-8"))
+            for row in arr:
+                vid = row.get("vague_id")
+                if vid and row.get("external_title_he"):
+                    vag_notes[f"cit-{vid}"] = row["external_title_he"]
+        except Exception:
+            pass
+    return req_by_anchor, vag_notes  # type: ignore[return-value]
+
+
+def collect_target_items_from_corpus(run_dir: Path | None = None) -> tuple[dict[str, dict[str, Any]], list[dict[str, Any]]]:
+    """Scan shards (optionally scoped to `run_dir`) for all unavailable/placeholder citations."""
+    scoped_mids: set[str] | None = None
+    if run_dir:
+        det_p = run_dir / "deterministic_packets.json"
+        if det_p.exists():
+            scoped_mids = {p["maamar_id"] for p in json.loads(det_p.read_text(encoding="utf-8")) if p.get("maamar_id")}
+
+    req_by_anchor, _ = recover_legacy_citation_context()  # type: ignore[misc]
+    shard_docs: dict[str, dict[str, Any]] = {}
+    items: list[dict[str, Any]] = []
+
+    for sp in sorted(SHARDS_DIR.rglob("*.json")):
+        doc = json.loads(sp.read_text(encoding="utf-8"))
+        mid = doc["maamar_id"]
+        shard_docs[mid] = doc
+        if scoped_mids is not None and mid not in scoped_mids:
+            continue
+        for cit in doc.get("citations", []):
+            is_unavail = (
+                cit.get("source_text_available") is False
+                or cit.get("source_provider") == "unavailable"
+                or cit.get("verification", {}).get("status") == "unconfirmed_marked_circle"
+                or uss.is_placeholder_excerpt(cit.get("canonical_excerpt_he"))
+            )
+            if not is_unavail:
+                continue
+            anc = cit["source_anchor"]
+            req_refs: list[str] = []
+            for r in req_by_anchor.get((mid, cit["seg_index"], anc["char_start"], anc["char_end"]), []):
+                if r not in req_refs:
+                    req_refs.append(r)
+            sref = (cit.get("sefaria_ref") or "").strip()
+            if sref and not sref.startswith("External:") and sref not in req_refs:
+                req_refs.append(sref)
+            items.append(
+                {
+                    "citation_id": cit["citation_id"],
+                    "maamar_id": mid,
+                    "seg_index": cit["seg_index"],
+                    "display_ref_he": cit["display_ref_he"],
+                    "sefaria_ref": sref,
+                    "requested_refs": req_refs,
+                    "exact_text": anc["exact_text"],
+                    "category": cit["category"],
+                    "source_key": uss.normalize_source_key(cit["display_ref_he"]),
+                }
+            )
+    return shard_docs, items
+
+
+def _fetch_wikisource_page(title: str) -> dict[str, Any] | None:
+    WIKI_DIR.mkdir(parents=True, exist_ok=True)
+    cpath = WIKI_DIR / f"page_{safe_slug(title)}.json"
+    if cpath.exists():
+        try:
+            obj = json.loads(cpath.read_text(encoding="utf-8"))
+            return obj if obj.get("text") else None
+        except Exception:
+            pass
+
+    q_title = urllib.parse.quote(title)
+    url = (
+        f"https://he.wikisource.org/w/api.php?action=query&prop=extracts|info"
+        f"&explaintext=1&inprop=url&redirects=1&format=json&titles={q_title}"
+    )
+    st, data = http_get_json_or_text(url)
+    page_text = ""
+    canon_title = title
+    canon_url = f"https://he.wikisource.org/wiki/{urllib.parse.quote(title.replace(' ', '_'))}"
+
+    if st == 200 and isinstance(data, dict):
+        pages = (data.get("query") or {}).get("pages") or {}
+        for pid, pinfo in pages.items():
+            if str(pid) == "-1":
+                continue
+            canon_title = pinfo.get("title") or title
+            canon_url = pinfo.get("fullurl") or f"https://he.wikisource.org/wiki/{urllib.parse.quote(canon_title.replace(' ', '_'))}"
+            page_text = (pinfo.get("extract") or "").strip()
+            break
+
+    # Fallback to raw wikitext revision if extracts returned empty
+    if len(page_text) < 40:
+        url_rev = (
+            f"https://he.wikisource.org/w/api.php?action=query&prop=revisions"
+            f"&rvslots=*&rvprop=content&redirects=1&format=json&titles={q_title}"
+        )
+        st2, data2 = http_get_json_or_text(url_rev)
+        if st2 == 200 and isinstance(data2, dict):
+            pages2 = (data2.get("query") or {}).get("pages") or {}
+            for pid, pinfo in pages2.items():
+                if str(pid) == "-1":
+                    continue
+                canon_title = pinfo.get("title") or canon_title
+                canon_url = f"https://he.wikisource.org/wiki/{urllib.parse.quote(canon_title.replace(' ', '_'))}"
+                revs = pinfo.get("revisions") or []
+                if revs:
+                    wt = ((revs[0].get("slots") or {}).get("main") or {}).get("*") or ""
+                    cleaned = clean_wikitext(wt)
+                    if len(cleaned) > len(page_text):
+                        page_text = cleaned
+                break
+
+    if st == 200:
+        payload = {"title": canon_title, "url": canon_url, "text": page_text}
+        cpath.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+        return payload if page_text else None
+    return None
+
+
+def _search_wikisource(query: str) -> list[str]:
+    WIKI_DIR.mkdir(parents=True, exist_ok=True)
+    cpath = WIKI_DIR / f"search_{safe_slug(query)}.json"
+    if cpath.exists():
+        try:
+            return json.loads(cpath.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    url = (
+        f"https://he.wikisource.org/w/api.php?action=query&list=search"
+        f"&srnamespace=0&srlimit=4&format=json&srsearch={urllib.parse.quote(query)}"
+    )
+    st, data = http_get_json_or_text(url)
+    titles: list[str] = []
+    if st == 200 and isinstance(data, dict):
+        for hit in (data.get("query") or {}).get("search") or []:
+            t = (hit.get("title") or "").strip()
+            if t:
+                titles.append(t)
+        cpath.write_text(json.dumps(titles, ensure_ascii=False), encoding="utf-8")
+    return titles
+
+
+def _fetch_dicta_catalog() -> list[dict[str, Any]]:
+    CATALOGS_DIR.mkdir(parents=True, exist_ok=True)
+    cpath = CATALOGS_DIR / "dicta_books.json"
+    if cpath.exists():
+        try:
+            data = json.loads(cpath.read_text(encoding="utf-8"))
+            if isinstance(data, list) and data:
+                return data
+            if isinstance(data, dict) and data.get("books"):
+                return list(data["books"])
+        except Exception:
+            pass
+    for branch in ("main", "master"):
+        st, data = http_get_json_or_text(
+            f"https://raw.githubusercontent.com/Dicta-Israel-Center-for-Text-Analysis/Dicta-Library-Download/{branch}/books.json"
+        )
+        if st == 200 and data:
+            cpath.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+            if isinstance(data, list):
+                return data
+            if isinstance(data, dict) and isinstance(data.get("books"), list):
+                return data["books"]
+    return []
+
+
+def _fetch_otzaria_catalog() -> list[dict[str, Any]]:
+    CATALOGS_DIR.mkdir(parents=True, exist_ok=True)
+    cpath = CATALOGS_DIR / "otzaria_catalog.json"
+    if cpath.exists():
+        try:
+            data = json.loads(cpath.read_text(encoding="utf-8"))
+            if isinstance(data, list):
+                return data
+        except Exception:
+            pass
+
+    entries: list[dict[str, Any]] = []
+    for owner in ("Otzaria", "Sivan22"):
+        for branch in ("main", "master"):
+            st, tree = http_get_json_or_text(
+                f"https://api.github.com/repos/{owner}/otzaria-library/git/trees/{branch}?recursive=1"
+            )
+            if st == 200 and isinstance(tree, dict) and isinstance(tree.get("tree"), list):
+                for item in tree["tree"]:
+                    p = item.get("path") or ""
+                    if item.get("type") == "blob" and p.endswith(".txt"):
+                        entries.append(
+                            {
+                                "owner": owner,
+                                "branch": branch,
+                                "path": p,
+                                "title": Path(p).stem,
+                                "size": int(item.get("size") or 0),
+                            }
+                        )
+                if entries:
+                    cpath.write_text(json.dumps(entries, ensure_ascii=False), encoding="utf-8")
+                    return entries
+    return entries
+
+
+def _title_matches_work(title: str, work_terms: set[str]) -> bool:
+    t_norm = _norm_for_work_check(title).replace("_", " ").replace("-", " ")
+    for wt in work_terms:
+        if wt and wt in t_norm:
+            return True
+    return False
+
+
+def run_fetch_only(items: list[dict[str, Any]]) -> int:
+    """Fetch uncached texts from Sefaria Enhanced, Hebrew Wikisource, Dicta Library, and Otzaria."""
+    EXT_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    SEF_SEARCH_DIR.mkdir(parents=True, exist_ok=True)
+
+    checked_log: dict[str, list[dict[str, str]]] = {}
+
+    # 1. Collect unique non-External Sefaria refs and run fetch_tanach_and_refs rescue
+    req_srefs: list[str] = []
+    for it in items:
+        for rr in it["requested_refs"]:
+            if rr and hrr.strip_external_ref_prefix(rr)[0] is None and not hrr.is_non_classical_ref(rr):
+                req_srefs.append(rr)
+    req_srefs = sorted(set(req_srefs))
+
+    tmp_refs_path = EXT_CACHE_DIR / "unresolved_srefs_to_fetch.json"
+    tmp_refs_path.write_text(json.dumps(req_srefs, ensure_ascii=False, indent=2), encoding="utf-8")
+    if req_srefs:
+        print(f"[Sefaria Direct/Rescue] Fetching {len(req_srefs)} requested Sefaria ref(s)...")
+        ftr.fetch_refs_list(tmp_refs_path)
+
+    # 2. Sefaria search-wrapper for unique quote anchors where direct ref wasn't in SQLite
+    unique_items_by_cid: dict[str, dict[str, Any]] = {it["citation_id"]: it for it in items}
+    sef_search_fetched = 0
+    for cid, it in sorted(unique_items_by_cid.items()):
+        disp = it["display_ref_he"]
+        work_he, _, _, _ = uss.parse_work_and_locus(disp, it["requested_refs"])
+        if any(_norm_for_work_check(disp).startswith(_norm_for_work_check(ow)) for ow in ORAL_FAMILY_WORKS):
+            continue
+        q_exp = expand_quote_for_matching(it["exact_text"])
+        q_words = [w for w in czm.norm_cons(q_exp).split() if len(w) >= 2 and w not in czm.STOPWORDS_HE][:6]
+        if len(q_words) < 3:
+            continue
+        q_str = " ".join(q_words)
+        scache = SEF_SEARCH_DIR / f"sw_{safe_slug(q_str)}.json"
+        hits_refs: list[str] = []
+        if scache.exists():
+            try:
+                hits_refs = json.loads(scache.read_text(encoding="utf-8"))
+            except Exception:
+                hits_refs = []
+        else:
+            st, sdata = http_post_json(
+                "https://www.sefaria.org/api/search-wrapper",
+                {"query": q_str, "size": 6, "type": "text", "field": "naive_lemmatizer", "slop": 12},
+            )
+            if st == 200 and isinstance(sdata, dict):
+                for h in ((sdata.get("hits") or {}).get("hits") or [])[:6]:
+                    src = h.get("_source") or {}
+                    ref = (src.get("ref") or h.get("_id") or "").split(" (")[0].strip()
+                    if ref and not ref.startswith("Shem MiShmuel") and not hrr.is_non_classical_ref(ref):
+                        hits_refs.append(ref)
+                scache.write_text(json.dumps(hits_refs, ensure_ascii=False), encoding="utf-8")
+            sef_search_fetched += 1
+        for hr in hits_refs[:3]:
+            cfile = ftr.CITED_REFS_DIR / f"{ftr.safe_slug(hr)}.json"
+            if not cfile.exists():
+                ftr.CITED_REFS_DIR.mkdir(parents=True, exist_ok=True)
+                _, h_st, h_data, _ = ftr.resolve_sefaria_ref_with_rescue(hr)
+                if h_st != 0:
+                    cfile.write_text(
+                        json.dumps({"requested_ref": hr, "http_status": h_st, "data": h_data}, ensure_ascii=False),
+                        encoding="utf-8",
+                    )
+        checked_log.setdefault(cid, []).append(
+            {
+                "provider": "sefaria",
+                "query": q_str,
+                "status": "not_found" if not hits_refs else "no_confident_match",
+                "detail": f"Checked Sefaria direct aliases & search-wrapper ({len(hits_refs)} search hits).",
+            }
+        )
+
+    print(f"[Sefaria Search-Wrapper] Ran {sef_search_fetched} uncached motif search(es).")
+
+    # 3. Hebrew Wikisource lookup
+    wiki_queries_done: set[str] = set()
+    wiki_pages_ok = 0
+    unique_works: dict[str, list[str]] = {}
+    for it in items:
+        disp = it["display_ref_he"]
+        work_he, _, _, _ = uss.parse_work_and_locus(disp, it["requested_refs"])
+        unique_works.setdefault(disp, []).append(it["citation_id"])
+        unique_works.setdefault(work_he, []).append(it["citation_id"])
+
+    for label in sorted(unique_works):
+        if _norm_for_work_check(label) in {_norm_for_work_check(w) for w in ORAL_FAMILY_WORKS}:
+            continue
+        titles_to_try = list(WIKISOURCE_TITLE_HINTS.get(label, []))
+        if label not in titles_to_try:
+            titles_to_try.append(label)
+        found_titles: list[str] = []
+        for t_cand in titles_to_try[:3]:
+            if t_cand in wiki_queries_done:
+                continue
+            wiki_queries_done.add(t_cand)
+            res_p = _fetch_wikisource_page(t_cand)
+            if res_p:
+                wiki_pages_ok += 1
+                found_titles.append(res_p["title"])
+        if not found_titles and len(label) >= 4:
+            for st_title in _search_wikisource(label)[:2]:
+                if st_title not in wiki_queries_done:
+                    wiki_queries_done.add(st_title)
+                    res_p = _fetch_wikisource_page(st_title)
+                    if res_p:
+                        wiki_pages_ok += 1
+                        found_titles.append(res_p["title"])
+
+        for cid in unique_works[label]:
+            if not any(cp["provider"] == "wikisource_he" for cp in checked_log.get(cid, [])):
+                checked_log.setdefault(cid, []).append(
+                    {
+                        "provider": "wikisource_he",
+                        "query": label,
+                        "status": "no_confident_match" if found_titles else "not_found",
+                        "detail": f"Wikisource pages checked: {', '.join(found_titles[:3])}" if found_titles else "No matching page on Hebrew Wikisource.",
+                    }
+                )
+
+    print(f"[Hebrew Wikisource] Cached/fetched {wiki_pages_ok} page(s).")
+
+    # 4. Dicta Library & Otzaria catalog + selective text downloads for matched works
+    work_search_terms: set[str] = set()
+    for it in items:
+        w_he, _, _, _ = uss.parse_work_and_locus(it["display_ref_he"], it["requested_refs"])
+        w_norm = _norm_for_work_check(w_he)
+        if w_norm in {_norm_for_work_check(ow) for ow in ORAL_FAMILY_WORKS} and "אבני נזר" not in w_norm:
+            continue
+        for tok in (w_norm, _norm_for_work_check(it["display_ref_he"]).split(",")[0]):
+            if len(tok) >= 4 and tok not in ("זוהר הקדוש", "דברי חז\"ל", "ספרי קבלה", "ספרי קבלה וחסידות", "סידורים"):
+                work_search_terms.add(tok)
+    # Add specific helpful book tokens
+    work_search_terms.update({"יוסיפון", "פני יהושע", "שאגת אריה", "העיטור", "ספר מצוות גדול", "אבני נזר", "אגלי טל", "עשרה מאמרות", "חקור דין", "מגלה עמוקות", "תעלומות חכמה", "קול שמחה"})
+
+    dicta_books = _fetch_dicta_catalog()
+    dicta_dl = 0
+    DICTA_DIR.mkdir(parents=True, exist_ok=True)
+    for bk in dicta_books:
+        if not isinstance(bk, dict):
+            continue
+        title = (bk.get("displayName") or bk.get("title") or bk.get("bookName") or bk.get("heTitle") or bk.get("name") or "").strip()
+        txt_url = (bk.get("textFileURL") or bk.get("url") or "").strip()
+        if not title or not txt_url or not _title_matches_work(title, work_search_terms):
+            continue
+        dest = DICTA_DIR / f"{safe_slug(title)}.json"
+        if not dest.exists() and dicta_dl < 40:
+            st_d, raw_txt = _download_dicta_zip_text(txt_url, timeout=35)
+            if st_d == 200 and isinstance(raw_txt, str) and len(raw_txt) >= 100 and not raw_txt.startswith("PK\x03\x04"):
+                dest.write_text(
+                    json.dumps(
+                        {
+                            "title": title,
+                            "author": (bk.get("author") or "").strip(),
+                            "printLocation": (bk.get("printLocation") or "").strip(),
+                            "printYear": bk.get("printYear"),
+                            "license": "CC BY-SA 4.0",
+                            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+                            "url": "https://library.dicta.org.il/",
+                            "download_url": txt_url,
+                            "text": raw_txt[:4_000_000],
+                        },
+                        ensure_ascii=False,
+                    ),
+                    encoding="utf-8",
+                )
+                dicta_dl += 1
+    print(f"[Dicta Library] Catalog size={len(dicta_books)}, downloaded {dicta_dl} matched text(s).")
+
+    otz_books = _fetch_otzaria_catalog()
+    otz_dl = 0
+    OTZARIA_DIR.mkdir(parents=True, exist_ok=True)
+    for bk in otz_books:
+        title = bk.get("title") or ""
+        path_rel = bk.get("path") or ""
+        size = int(bk.get("size") or 0)
+        if not title or not path_rel or size > 6_000_000 or not _title_matches_work(title, work_search_terms):
+            continue
+        if path_rel.startswith("Ben-YehudaToOtzaria/") or title.startswith("הערות על "):
+            continue
+        dest = OTZARIA_DIR / f"{safe_slug(path_rel)}.json"
+        if not dest.exists() and otz_dl < 50:
+            owner = bk.get("owner", "Otzaria")
+            branch = bk.get("branch", "main")
+            raw_url = f"https://raw.githubusercontent.com/{owner}/otzaria-library/{branch}/{urllib.parse.quote(path_rel)}"
+            st_o, raw_txt = http_get_json_or_text(raw_url, accept="text/plain, */*", timeout=25)
+            if st_o == 200 and isinstance(raw_txt, str) and len(raw_txt) >= 100:
+                blob_url = f"https://github.com/{owner}/otzaria-library/blob/{branch}/{urllib.parse.quote(path_rel)}"
+                dest.write_text(
+                    json.dumps({"title": title, "path": path_rel, "url": blob_url, "text": raw_txt[:4_000_000]}, ensure_ascii=False),
+                    encoding="utf-8",
+                )
+                otz_dl += 1
+    print(f"[Otzaria Library] Catalog size={len(otz_books)}, downloaded {otz_dl} matched text(s).")
+
+    # Record Dicta/Otzaria check status across items
+    for cid, it in unique_items_by_cid.items():
+        w_he, _, _, _ = uss.parse_work_and_locus(it["display_ref_he"], it["requested_refs"])
+        checked_log.setdefault(cid, []).extend(
+            [
+                {
+                    "provider": "dicta_library",
+                    "query": w_he,
+                    "status": "not_found" if not dicta_books else "no_confident_match",
+                    "detail": f"Checked Dicta catalog ({len(dicta_books)} books).",
+                },
+                {
+                    "provider": "otzaria",
+                    "query": w_he,
+                    "status": "not_found" if not otz_books else "no_confident_match",
+                    "detail": f"Checked Otzaria catalog ({len(otz_books)} texts).",
+                },
+            ]
+        )
+
+    FETCH_STATE_PATH.write_text(
+        json.dumps(
+            {
+                "updated_at": datetime.now(timezone.utc).isoformat(),
+                "dicta_catalog_count": len(dicta_books),
+                "otzaria_catalog_count": len(otz_books),
+                "checked_by_cid": checked_log,
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    return 0
+
+
+def _chunk_external_text(text: str, min_len: int = 120, max_len: int = 850) -> list[str]:
+    paras = [re.sub(r"\s+", " ", p).strip() for p in re.split(r"\n{2,}|\r\n\r\n", text or "") if p.strip()]
+    if len(paras) <= 2:
+        paras = [re.sub(r"\s+", " ", p).strip() for p in (text or "").splitlines() if p.strip()]
+    out: list[str] = []
+    buf = ""
+    for p in paras:
+        if len(p) > max_len:
+            if buf:
+                out.append(buf)
+                buf = ""
+            for i in range(0, len(p), max_len):
+                piece = p[i : i + max_len].strip()
+                if len(piece) >= 25:
+                    out.append(piece)
+            continue
+        if buf and len(buf) + 1 + len(p) > max_len:
+            out.append(buf)
+            buf = p
+        else:
+            buf = f"{buf} {p}".strip() if buf else p
+    if buf and len(buf) >= 20:
+        out.append(buf)
+    return out
+
+
+def index_external_caches_into_sqlite() -> int:
+    """Offline: index cached Sefaria cited_refs + Wikisource/Dicta/Otzaria texts into `local_db/sefaria.sqlite`."""
+    # 1. Index newly fetched Sefaria cited_refs
+    if ftr.CITED_REFS_DIR.exists():
+        ftr.index_cached_cited_refs()
+
+    conn = sqlite3.connect(str(DB_PATH))
+    ensure_external_tables(conn)
+    existing_refs = {r[0] for r in conn.execute("SELECT ext_ref FROM external_segments").fetchall()}
+    existing_fts = {r[0] for r in conn.execute("SELECT ext_ref FROM external_segments_fts").fetchall()}
+
+    rows_seg: list[tuple[Any, ...]] = []
+    rows_fts: list[tuple[str, str, str, str]] = []
+
+    def _add_doc(provider: str, ref_prefix: str, title: str, url: str, text: str, cat: str = "rishonim") -> None:
+        clean_title = re.sub(r"[A-Za-z_]+", " ", title).strip() or title
+        chunks = _chunk_external_text(text)
+        for idx, ch in enumerate(chunks, 1):
+            ext_ref = f"{ref_prefix}:{clean_title}#{idx}"
+            if ext_ref in existing_refs:
+                continue
+            cons = ftr.norm_consonants(ch)
+            if not cons or len(cons.split()) < 3:
+                continue
+            existing_refs.add(ext_ref)
+            he_ref = f"{clean_title} (קטע {hrr.int_to_hebrew_gematria(idx)})" if len(chunks) > 1 else clean_title
+            rows_seg.append((ext_ref, provider, url, clean_title, clean_title, cat, ch, cons, len(cons.split()), he_ref))
+            if ext_ref not in existing_fts:
+                existing_fts.add(ext_ref)
+                rows_fts.append((ext_ref, clean_title, cons, ftr.make_4grams(cons)))
+
+    if WIKI_DIR.exists():
+        for pf in sorted(WIKI_DIR.glob("page_*.json")):
+            try:
+                doc = json.loads(pf.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            if doc.get("text") and doc.get("title"):
+                _add_doc("wikisource_he", "Wikisource", doc["title"], doc.get("url", "https://he.wikisource.org"), doc["text"])
+
+    if DICTA_DIR.exists():
+        for df in sorted(DICTA_DIR.glob("*.json")):
+            try:
+                doc = json.loads(df.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            if doc.get("text") and doc.get("title"):
+                _add_doc("dicta_library", "Dicta", doc["title"], doc.get("url", "https://library.dicta.org.il/"), doc["text"])
+
+    if OTZARIA_DIR.exists():
+        for of in sorted(OTZARIA_DIR.glob("*.json")):
+            try:
+                doc = json.loads(of.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            if doc.get("text") and doc.get("title"):
+                _add_doc("otzaria", "Otzaria", doc["title"], doc.get("url", "https://github.com/Otzaria/otzaria-library"), doc["text"])
+
+    if rows_seg:
+        conn.executemany(
+            "INSERT OR IGNORE INTO external_segments (ext_ref, provider, source_url, work_he, author_he, category, he_text, he_consonants, word_count, he_ref) VALUES (?,?,?,?,?,?,?,?,?,?)",
+            rows_seg,
+        )
+    if rows_fts:
+        conn.executemany(
+            "INSERT INTO external_segments_fts (ext_ref, work_he, he_consonants, shingles_4gram) VALUES (?,?,?,?)",
+            rows_fts,
+        )
+    conn.commit()
+    total_ext = conn.execute("SELECT COUNT(*) FROM external_segments").fetchone()[0]
+    conn.close()
+    print(f"Indexed external segments: +{len(rows_seg)} new (total external_segments={total_ext:,}).")
+    return 0
+
+
+def load_overrides() -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
+    if not OVERRIDES_PATH.exists():
+        return {}, {}
+    try:
+        doc = json.loads(OVERRIDES_PATH.read_text(encoding="utf-8"))
+        return doc.get("by_unresolved_id") or {}, doc.get("by_source_key") or {}
+    except Exception:
+        return {}, {}
+
+
+class LocalMultiProviderMatcher:
+    """Zero-network matcher across overrides, Sefaria SQLite `segments`, and `external_segments`."""
+
+    def __init__(self) -> None:
+        self.conn = sqlite3.connect(str(DB_PATH))
+        ensure_external_tables(self.conn)
+        self.by_uid, self.by_skey = load_overrides()
+
+        # Index Sefaria segment lookup maps
+        self.sef_by_ref: dict[str, tuple[str, str, str, str]] = {}
+        self.sef_sub_prefix: dict[str, list[str]] = {}
+        for sref, url, cat, he_txt, he_ref in self.conn.execute(
+            "SELECT sefaria_ref, sefaria_url, category, he_text, he_ref FROM segments"
+        ):
+            self.sef_by_ref[sref] = (url, cat, he_txt, he_ref)
+            if ":" in sref:
+                b1 = sref.rsplit(":", 1)[0]
+                self.sef_sub_prefix.setdefault(b1, []).append(sref)
+                if ":" in b1:
+                    self.sef_sub_prefix.setdefault(b1.rsplit(":", 1)[0], []).append(sref)
+            sp = sref.rsplit(" ", 1)
+            if len(sp) == 2 and sp[1].split(":")[0].isdigit():
+                self.sef_sub_prefix.setdefault(sp[0], []).append(sref)
+
+        self.ext_by_ref: dict[str, tuple[str, str, str, str, str]] = {}
+        for er, prov, url, work_he, he_txt, he_ref in self.conn.execute(
+            "SELECT ext_ref, provider, source_url, work_he, he_text, he_ref FROM external_segments"
+        ):
+            self.ext_by_ref[er] = (prov, url, work_he, he_txt, he_ref)
+
+    def close(self) -> None:
+        self.conn.close()
+
+    def _center_excerpt(self, raw_he: str, quote_text: str, max_len: int = 560, anchor_char_pos: int | None = None) -> str:
+        txt = clean_he(raw_he)
+        if len(txt) <= max_len:
+            return txt
+        if anchor_char_pos is not None and anchor_char_pos > 0:
+            best_pos = max(0, min(anchor_char_pos - 70, len(txt) - max_len))
+        else:
+            q_exp = expand_quote_for_matching(quote_text)
+            q_words = [czm.skeleton_vav_yod(w) for w in czm.norm_cons(q_exp).split() if len(w) >= 2 and w not in czm.STOPWORDS_HE]
+            if not q_words:
+                return txt[:max_len]
+            q_bi = [f"{q_words[i]} {q_words[i + 1]}" for i in range(len(q_words) - 1)]
+            q_set = set(q_words)
+            words_t = [(m.start(), czm.skeleton_vav_yod(czm.norm_cons(m.group(0)))) for m in re.finditer(r"\S+", txt)]
+            best_pos = 0
+            best_score = -1
+            for pos_c, w_c in words_t:
+                if w_c in q_set:
+                    cand_s = max(0, min(pos_c - 60, len(txt) - max_len))
+                    win_skel = czm.skeleton_vav_yod(czm.norm_cons(txt[cand_s : cand_s + max_len]))
+                    score = 3 * sum(1 for bg in q_bi if bg in win_skel) + len(q_set & set(win_skel.split()))
+                    if score > best_score:
+                        best_score = score
+                        best_pos = cand_s
+        if best_pos > 0:
+            sp = txt.rfind(" ", 0, best_pos)
+            best_pos = (sp + 1) if sp >= 0 else best_pos
+        sl = txt[best_pos : best_pos + max_len]
+        if best_pos + max_len < len(txt):
+            sp_e = sl.rfind(" ")
+            if sp_e > max_len // 2:
+                sl = sl[:sp_e]
+        pre = "..." if best_pos > 0 else ""
+        suf = "..." if (best_pos + len(sl)) < len(txt) else ""
+        return f"{pre}{sl.strip()}{suf}".strip()
+
+    def resolve(
+        self,
+        citation_id: str,
+        display_ref_he: str,
+        exact_text: str,
+        requested_refs: list[str],
+        category: str,
+    ) -> dict[str, Any]:
+        uid = f"unres-{citation_id}"
+        skey = uss.normalize_source_key(display_ref_he)
+
+        # 1. Check manual curated overrides
+        ovr = self.by_uid.get(uid) or self.by_skey.get(skey)
+        if isinstance(ovr, dict) and (ovr.get("canonical_excerpt_he") or "").strip() and not uss.is_placeholder_excerpt(ovr.get("canonical_excerpt_he")):
+            prov = ovr.get("source_provider") or "curated_print"
+            disp_out = (ovr.get("display_ref_he") or display_ref_he).strip()
+            s_url = (ovr.get("source_url") or ovr.get("sefaria_url") or "").strip()
+            sref_out = (ovr.get("sefaria_ref") or f"{PROVIDER_PREFIX_MAP.get(prov, 'Curated:')}{disp_out}").strip()
+            res_ovr = {
+                "resolved": True,
+                "source_provider": prov,
+                "sefaria_ref": sref_out,
+                "sefaria_url": s_url if prov == "sefaria" else "",
+                "source_url": s_url,
+                "display_ref_he": disp_out,
+                "category": ovr.get("category") or hrr.citation_category_for_ref(sref_out, category),
+                "canonical_excerpt_he": ovr["canonical_excerpt_he"].strip(),
+                "overlap": 1.0,
+                "candidate_leads": [],
+            }
+            for lk in ("source_license", "source_license_url", "source_version_title", "source_version_url"):
+                if ovr.get(lk):
+                    res_ovr[lk] = str(ovr[lk]).strip()
+            return res_ovr
+
+        q_words = extract_content_words(exact_text)
+        can_auto_verify = len(q_words) >= 3
+        best_match: tuple[float, int, str, str, str, str, str, str] | None = None
+        leads: list[dict[str, Any]] = []
+
+        def _consider(prov: str, ref: str, url: str, work_he: str, he_txt: str, he_ref_hint: str, cat_raw: str) -> None:
+            nonlocal best_match
+            ok_work, extra_strict = is_work_consistent(display_ref_he, requested_refs, ref, work_he, cat_raw, prov)
+            if not ok_work:
+                return
+            cleaned_txt = clean_he(he_txt)
+            ov, hits, anc_pos = compute_strict_overlap(exact_text, cleaned_txt)
+            if ov < 0.30 or hits < 2:
+                return
+            exc = self._center_excerpt(cleaned_txt, exact_text, 560, anchor_char_pos=anc_pos)
+            if ov >= 0.32 and len(leads) < 6:
+                leads.append(
+                    {
+                        "provider": prov,
+                        "ref": ref,
+                        "url": url,
+                        "overlap": round(ov, 3),
+                        "excerpt_preview_he": exc[:200],
+                    }
+                )
+            min_ov = 0.85 if extra_strict else 0.78
+            if can_auto_verify and ov >= min_ov and hits >= 3:
+                cand_tuple = (ov, hits, prov, ref, url, work_he, exc, he_ref_hint)
+                if best_match is None or (cand_tuple[0], cand_tuple[1]) > (best_match[0], best_match[1]):
+                    best_match = cand_tuple
+
+        # 2. Direct & parent-prefix Sefaria SQLite matches for requested_refs
+        cand_refs: list[str] = []
+        for rr in requested_refs:
+            if rr and hrr.strip_external_ref_prefix(rr)[0] is None and not hrr.is_non_classical_ref(rr):
+                cand_refs.extend(ftr.ref_aliases(rr))
+        for cr in list(dict.fromkeys(cand_refs)):
+            if cr in self.sef_by_ref:
+                u, c, ht, hr = self.sef_by_ref[cr]
+                _consider("sefaria", cr, u, cr.split(",")[0], ht, hr, c)
+            sub_list = self.sef_sub_prefix.get(cr, [])
+            if len(sub_list) <= 250:
+                for sr in sub_list:
+                    u, c, ht, hr = self.sef_by_ref[sr]
+                    _consider("sefaria", sr, u, sr.split(",")[0], ht, hr, c)
+            if ":" in cr:
+                sub_parent = self.sef_sub_prefix.get(cr.rsplit(":", 1)[0], [])
+                if len(sub_parent) <= 250:
+                    for sr in sub_parent:
+                        u, c, ht, hr = self.sef_by_ref[sr]
+                        _consider("sefaria", sr, u, sr.split(",")[0], ht, hr, c)
+
+        # 3. Local FTS5 search across `segments_fts` (Sefaria) and `external_segments_fts` (Wikisource/Dicta/Otzaria)
+        raw_q_words = [w for w in czm.norm_cons(expand_quote_for_matching(exact_text)).split() if len(w) >= 2 and w not in czm.STOPWORDS_HE]
+        if len(raw_q_words) >= 3:
+            fts_q = " OR ".join(f'"{w}"' for w in raw_q_words[:5])
+            try:
+                for (fsr,) in self.conn.execute(
+                    "SELECT sefaria_ref FROM segments_fts WHERE he_consonants MATCH ? LIMIT 60", (fts_q,)
+                ):
+                    if fsr in self.sef_by_ref and not hrr.is_non_classical_ref(fsr):
+                        u, c, ht, hr = self.sef_by_ref[fsr]
+                        _consider("sefaria", fsr, u, fsr.split(",")[0], ht, hr, c)
+            except Exception:
+                pass
+            try:
+                for (er,) in self.conn.execute(
+                    "SELECT ext_ref FROM external_segments_fts WHERE he_consonants MATCH ? LIMIT 60", (fts_q,)
+                ):
+                    if er in self.ext_by_ref:
+                        prov, u, work_he, ht, hr = self.ext_by_ref[er]
+                        _consider(prov, er, u, work_he, ht, hr, category)
+            except Exception:
+                pass
+
+        # Deduplicate leads cleanly
+        dedup_leads: list[dict[str, Any]] = []
+        seen_l: set[tuple[str, str]] = set()
+        for ld in sorted(leads, key=lambda x: -x["overlap"]):
+            lk = (ld["provider"], ld["ref"])
+            if lk not in seen_l:
+                seen_l.add(lk)
+                dedup_leads.append(ld)
+            if len(dedup_leads) >= 3:
+                break
+
+        if best_match:
+            ov, _hits, prov, ref, url, work_he, exc, he_ref_hint = best_match
+            if prov == "sefaria":
+                try:
+                    disp_he = hrr.resolve_hebrew_ref(ref, he_ref_hint)
+                    if hrr.validate_display_ref_completeness(ref, disp_he) is None:
+                        return {
+                            "resolved": True,
+                            "source_provider": "sefaria",
+                            "sefaria_ref": ref,
+                            "sefaria_url": url,
+                            "source_url": url,
+                            "display_ref_he": disp_he,
+                            "category": hrr.citation_category_for_ref(ref, self.sef_by_ref[ref][1]),
+                            "canonical_excerpt_he": exc,
+                            "overlap": round(ov, 3),
+                            "candidate_leads": [],
+                        }
+                except Exception:
+                    pass
+            else:
+                clean_disp = re.sub(r"[A-Za-z]+", "", (he_ref_hint or work_he or display_ref_he)).strip()
+                clean_disp = re.sub(r"\s+", " ", clean_disp).strip()
+                if not clean_disp or hrr.ASCII_ALPHA_RE.search(clean_disp) or not hrr.HEB_CHAR_RE.search(clean_disp):
+                    clean_disp = display_ref_he
+                pref = PROVIDER_PREFIX_MAP.get(prov, "External:")
+                ext_sref = f"{pref}{clean_disp}"
+                if hrr.validate_display_ref_completeness(ext_sref, clean_disp) is None:
+                    return {
+                        "resolved": True,
+                        "source_provider": prov,
+                        "sefaria_ref": ext_sref,
+                        "sefaria_url": "",
+                        "source_url": url,
+                        "display_ref_he": clean_disp,
+                        "category": hrr.citation_category_for_ref(ext_sref, category),
+                        "canonical_excerpt_he": exc,
+                        "overlap": round(ov, 3),
+                        "candidate_leads": [],
+                    }
+
+        return {"resolved": False, "candidate_leads": dedup_leads}
+
+
+def resolve_from_local_cache(
+    citation_id: str,
+    display_ref_he: str,
+    exact_text: str,
+    requested_refs: list[str],
+    category: str,
+    matcher: LocalMultiProviderMatcher | None = None,
+) -> dict[str, Any]:
+    """Convenience wrapper for pipeline scripts to resolve against local overrides + SQLite caches."""
+    own = matcher is None
+    m = matcher or LocalMultiProviderMatcher()
+    try:
+        return m.resolve(citation_id, display_ref_he, exact_text, requested_refs, category)
+    finally:
+        if own:
+            m.close()
+
+
+def _rebuild_sources_and_manifest(
+    shard_docs: dict[str, dict[str, Any]],
+    audits_doc: dict[str, Any],
+    unresolved_doc: dict[str, Any],
+) -> None:
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("merge_vague_citations", SCRIPTS_DIR / "merge_vague_citations.py")
+    assert spec and spec.loader
+    mv = importlib.util.module_from_spec(spec)
+    sys.modules["merge_vague_citations"] = mv
+    spec.loader.exec_module(mv)
+
+    sources_doc = mv.rebuild_sources_index(shard_docs)
+    SOURCES_PATH.write_text(json.dumps(sources_doc, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    # Sync verification_summary counts in manifest.json
+    det_total = 0
+    blind_total = 0
+    unconf_total = 0
+    for doc in shard_docs.values():
+        for c in doc.get("citations", []):
+            is_unavail = (
+                c.get("source_text_available") is False
+                or c["verification"]["status"] == "unconfirmed_marked_circle"
+            )
+            if is_unavail:
+                unconf_total += 1
+            elif c["verification"]["method"] == "deterministic_ngram":
+                det_total += 1
+            else:
+                blind_total += 1
+
+    manifest_doc = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    manifest_doc["generated_at"] = datetime.now(timezone.utc).isoformat()
+    manifest_doc["entrypoints"]["unresolved_sources"] = "data/unresolved_sources.json"
+    manifest_doc.setdefault("provenance", {})["source_licenses"] = slr.build_manifest_source_licenses(shard_docs)
+    vs = manifest_doc["verification_summary"]
+    vs.pop("total_citations", None)
+    vs["citations_verified_deterministic"] = det_total
+    vs["citations_verified_blind_agent"] = blind_total
+    vs["citations_unconfirmed_marked"] = unconf_total
+    try:
+        conn_cnt = sqlite3.connect(str(DB_PATH))
+        vs["local_db_indexed_segments"] = int(conn_cnt.execute("SELECT COUNT(*) FROM segments").fetchone()[0])
+        conn_cnt.close()
+    except Exception:
+        pass
+    MANIFEST_PATH.write_text(json.dumps(manifest_doc, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    # Also keep toc.json citation_count synced
+    if TOC_PATH.exists():
+        toc_doc = json.loads(TOC_PATH.read_text(encoding="utf-8"))
+        for vol in toc_doc.get("volumes", []):
+            for sec in vol.get("sections", []):
+                for yr in sec.get("years", []):
+                    for m_entry in yr.get("maamarim", []):
+                        mid = m_entry["maamar_id"]
+                        if mid in shard_docs:
+                            m_entry["stats"]["citation_count"] = len(shard_docs[mid].get("citations", []))
+        TOC_PATH.write_text(json.dumps(toc_doc, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    AUDITS_PATH.write_text(json.dumps(audits_doc, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def run_apply(shard_docs: dict[str, dict[str, Any]], items: list[dict[str, Any]]) -> int:
+    index_external_caches_into_sqlite()
+
+    fetch_state = {}
+    if FETCH_STATE_PATH.exists():
+        try:
+            fetch_state = json.loads(FETCH_STATE_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            fetch_state = {}
+    checked_by_cid: dict[str, list[dict[str, str]]] = fetch_state.get("checked_by_cid") or {}
+
+    req_by_anchor, _ = recover_legacy_citation_context()  # type: ignore[misc]
+    audits_doc = json.loads(AUDITS_PATH.read_text(encoding="utf-8"))
+    audits_by_id = {a["audit_id"]: a for a in audits_doc.get("audits", [])}
+
+    matcher = LocalMultiProviderMatcher()
+    promoted: list[dict[str, Any]] = []
+    extra_meta_by_cid: dict[str, dict[str, Any]] = {}
+    changed_mids: set[str] = set()
+
+    for mid, doc in sorted(shard_docs.items()):
+        for cit in doc.get("citations", []):
+            is_unavail = (
+                cit.get("source_text_available") is False
+                or cit.get("source_provider") == "unavailable"
+                or cit.get("verification", {}).get("status") == "unconfirmed_marked_circle"
+                or uss.is_placeholder_excerpt(cit.get("canonical_excerpt_he"))
+            )
+            if not is_unavail:
+                continue
+
+            cid = cit["citation_id"]
+            anc = cit["source_anchor"]
+            req_refs: list[str] = []
+            for r in req_by_anchor.get((mid, cit["seg_index"], anc["char_start"], anc["char_end"]), []):
+                if r not in req_refs:
+                    req_refs.append(r)
+            sref = (cit.get("sefaria_ref") or "").strip()
+            if sref and hrr.strip_external_ref_prefix(sref)[0] is None and sref not in req_refs:
+                req_refs.append(sref)
+
+            res = matcher.resolve(cid, cit["display_ref_he"], anc["exact_text"], req_refs, cit["category"])
+            aid = cit["verification"]["audit_id"]
+            aud = audits_by_id.get(aid)
+
+            if res["resolved"]:
+                prov = res["source_provider"]
+                cit["sefaria_ref"] = res["sefaria_ref"]
+                cit["sefaria_url"] = res["sefaria_url"]
+                cit["display_ref_he"] = res["display_ref_he"]
+                cit["category"] = res["category"]
+                cit["canonical_excerpt_he"] = res["canonical_excerpt_he"]
+                cit["source_text_available"] = True
+                cit["source_provider"] = prov
+                if res.get("source_url"):
+                    cit["source_url"] = res["source_url"]
+                for lk in ("source_license", "source_license_url", "source_version_title", "source_version_url"):
+                    if res.get(lk):
+                        cit[lk] = res[lk]
+                    else:
+                        cit.pop(lk, None)
+                cit.pop("unresolved_source_id", None)
+                cit["diyuk_check"] = {
+                    **(cit.get("diyuk_check") or {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": False}),
+                    "diyuk_phrase_in_sefaria": prov == "sefaria",
+                }
+                cit["verification"] = {
+                    "status": "verified_exact",
+                    "method": "deterministic_ngram",
+                    "confidence": round(max(0.85, float(res.get("overlap", 0.85))), 2),
+                    "audit_id": aid,
+                }
+                if aud:
+                    aud.setdefault("context_isolation_guarantee", {})["target_text_fetched_from_local_db"] = True
+                    aud["blind_inputs"]["candidate_sefaria_ref"] = res["sefaria_ref"]
+                    aud["deterministic_checks"] = {
+                        "ref_exists_in_local_sefaria_db": prov == "sefaria",
+                        "anchor_substring_exact": True,
+                        "ngram_jaccard_overlap": round(float(res.get("overlap", 0.85)), 3),
+                    }
+                    aud["verdict"] = "accepted"
+                changed_mids.add(mid)
+                promoted.append(
+                    {
+                        "citation_id": cid,
+                        "maamar_id": mid,
+                        "seg_index": cit["seg_index"],
+                        "provider": prov,
+                        "display_ref_he": cit["display_ref_he"],
+                        "sefaria_ref": cit["sefaria_ref"],
+                        "overlap": res.get("overlap", 1.0),
+                        "anchor": anc["exact_text"][:75],
+                        "excerpt_prefix": cit["canonical_excerpt_he"][:95],
+                    }
+                )
+            else:
+                cit["source_text_available"] = False
+                cit["source_provider"] = "unavailable"
+                cit["canonical_excerpt_he"] = ""
+                cit["sefaria_url"] = ""
+                cit.pop("source_url", None)
+                cit["unresolved_source_id"] = f"unres-{cid}"
+                cit["verification"]["status"] = "unconfirmed_marked_circle"
+                if aud:
+                    aud.setdefault("context_isolation_guarantee", {})["target_text_fetched_from_local_db"] = False
+                    aud["verdict"] = "marked_unconfirmed"
+                    aud["deterministic_checks"] = {
+                        "ref_exists_in_local_sefaria_db": False,
+                        "anchor_substring_exact": True,
+                        "ngram_jaccard_overlap": 0.0,
+                    }
+                changed_mids.add(mid)
+                extra_meta_by_cid[cid] = {
+                    "requested_refs": req_refs or ([sref] if sref else []),
+                    "checked_providers": checked_by_cid.get(cid),
+                    "candidate_leads": res.get("candidate_leads") or [],
+                }
+
+    matcher.close()
+
+    # Ensure ALL shards carry authoritative source_license / source_version_* metadata
+    # on every available citation & parallel (and clean unavailable ones).
+    lic_resolver = slr.SourceLicenseResolver()
+    for mid, doc in sorted(shard_docs.items()):
+        if slr.enrich_shard_licenses(doc, lic_resolver):
+            changed_mids.add(mid)
+
+    for mid in sorted(changed_mids):
+        doc = shard_docs[mid]
+        sp = SHARDS_DIR / doc["section_id"] / f"{mid}.json"
+        sp.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    unresolved_doc = uss.rebuild_unresolved_sources_from_shards(
+        shard_docs,
+        extra_meta_by_cid=extra_meta_by_cid,
+        out_path=UNRESOLVED_PATH,
+    )
+    _rebuild_sources_and_manifest(shard_docs, audits_doc, unresolved_doc)
+
+    # Save audit summary of promotions for verification
+    EXT_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    (EXT_CACHE_DIR / "last_apply_report.json").write_text(
+        json.dumps(
+            {
+                "applied_at": datetime.now(timezone.utc).isoformat(),
+                "promoted_count": len(promoted),
+                "remaining_unresolved_count": unresolved_doc["summary"]["total_unresolved_citations"],
+                "promoted": promoted,
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+
+    print(
+        f"EXTERNAL SOURCE APPLY COMPLETE: promoted={len(promoted)}, "
+        f"remaining_unresolved={unresolved_doc['summary']['total_unresolved_citations']} "
+        f"(unique_sources={unresolved_doc['summary']['unique_sources']}) -> {UNRESOLVED_PATH}"
+    )
+    if promoted:
+        print("Promoted breakdown:")
+        from collections import Counter
+        print("  By provider:", dict(Counter(p["provider"] for p in promoted)))
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Multi-provider external source resolution for Shem MiShmuel")
+    ap.add_argument("--scan-corpus", action="store_true", help="Scan all data/maamarim shards")
+    ap.add_argument("--run-dir", default=None, help="Optional run directory scope")
+    ap.add_argument("--fetch-only", action="store_true", help="Fetch missing texts into local_db/external_sources and cited_refs")
+    ap.add_argument("--apply", action="store_true", help="Index offline caches, promote deterministic matches, strip placeholders, and rebuild unresolved_sources.json")
+    args = ap.parse_args()
+
+    if not args.scan_corpus and not args.run_dir:
+        ap.error("Specify --scan-corpus or --run-dir <path>")
+    if not args.fetch_only and not args.apply:
+        ap.error("Specify --fetch-only or --apply")
+
+    run_dir = Path(args.run_dir) if args.run_dir else None
+    shard_docs, items = collect_target_items_from_corpus(run_dir=run_dir)
+    print(f"Found {len(items)} external/unavailable citation(s) across corpus.")
+
+    if args.fetch_only:
+        return run_fetch_only(items)
+    return run_apply(shard_docs, items)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

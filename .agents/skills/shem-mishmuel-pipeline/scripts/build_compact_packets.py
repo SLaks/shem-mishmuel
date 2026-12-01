@@ -153,12 +153,12 @@ SORTED_CATALOG_PREFIXES = sorted(CHASSIDIC_MAHARAL_CATALOG, key=lambda x: len(x[
 
 # Named external/print works frequently quoted in Shem MiShmuel that may be absent from Sefaria's link table
 EXTERNAL_PRINT_CUES: list[tuple[re.Pattern[str], str, str, str]] = [
-    (re.compile(r"כ\"ק\s+א(?:א)?מו\"ר|אבני\s+נזר"), "אבני נזר (מסורת בית אבא)", "acharonim_chassidus", "https://www.sefaria.org/Shem_MiShmuel"),
-    (re.compile(r"אגלי\s+טל"), "אגלי טל (רבי אברהם בורנשטיין מסוכטשוב)", "acharonim_chassidus", "https://www.sefaria.org/Shem_MiShmuel"),
-    (re.compile(r"בס['׳]\s+פנים\s+יפות|בפנים\s+יפות"), "פנים יפות (רבי פנחס הלוי הורוויץ)", "acharonim_chassidus", "https://www.sefaria.org/Panim_Yafot"),
-    (re.compile(r"במדרש\s+רות"), "רות רבה", "midrash_aggadah", "https://www.sefaria.org/Ruth_Rabbah"),
-    (re.compile(r"באבודרהם"), "ספר אבודרהם", "rishonim", "https://www.sefaria.org/Sefer_Abudraham"),
-    (re.compile(r"בסמ\"ג|הסמ\"ג"), "ספר מצוות גדול (סמ\"ג)", "rishonim", "https://www.sefaria.org/Sefer_Mitzvot_Gadol"),
+    (re.compile(r"כ\"ק\s+א(?:א)?מו\"ר|אבני\s+נזר"), "אבני נזר (מסורת בית אבא)", "acharonim_chassidus", ""),
+    (re.compile(r"אגלי\s+טל"), "אגלי טל (רבי אברהם בורנשטיין מסוכטשוב)", "acharonim_chassidus", ""),
+    (re.compile(r"בס['׳]\s+פנים\s+יפות|בפנים\s+יפות"), "פנים יפות (רבי פנחס הלוי הורוויץ)", "acharonim_chassidus", ""),
+    (re.compile(r"במדרש\s+רות"), "רות רבה", "midrash_aggadah", ""),
+    (re.compile(r"באבודרהם"), "ספר אבודרהם", "rishonim", ""),
+    (re.compile(r"בסמ\"ג|הסמ\"ג"), "ספר מצוות גדול (סמ\"ג)", "rishonim", ""),
 ]
 
 STOPWORDS = {
@@ -697,10 +697,12 @@ def main() -> int:
                                 "category": cat_code,
                                 "display_ref_he": disp_he,
                                 "sefaria_ref": f"External:{disp_he}",
-                                "sefaria_url": fallback_url,
-                                "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+                                "sefaria_url": "",
+                                "canonical_excerpt_he": "",
                                 "ngram_overlap": 0.0,
                                 "unconfirmed_external": True,
+                                "source_text_available": False,
+                                "source_provider": "unavailable",
                             }
                         )
 

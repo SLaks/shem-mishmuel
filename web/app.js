@@ -63,6 +63,10 @@ const state = {
   themes: null,
   auditsById: {},
   auditsReady: Promise.resolve(),
+  unresolvedById: {},
+  unresolvedByCitId: {},
+  unresolvedBySourceKey: {},
+  unresolvedReady: Promise.resolve(),
   maamarCache: {},
   flatTocList: [],
   tocById: {},
@@ -192,9 +196,10 @@ const UI_STRINGS = {
     subSegPermalinkTitle: (segG, subIdx) => `קישור ישיר לקטע ${segG} · ${subIdx}`,
 
     hearotHeading: "הערות ומראי מקומות",
-    badgeUnconfirmed: "○ טעון בדיקה",
-    badgeUnconfirmedTitle: "מקור זה לא נמצא במלואו במאגר ספריא",
-    badgeVerifiedTitle: "מאומת מול לשון המקור בספריא",
+    badgeUnconfirmed: "○ טקסט אינו זמין",
+    badgeUnconfirmedTitle: "טקסט המקור המלא אינו זמין כעת בספריא או במאגרים העבריים הפתוחים",
+    badgeVerifiedTitle: "מאומת מול לשון המקור",
+    hearaUnavailableHint: "טקסט המקור המלא אינו זמין כעת במאגר — לחצו להקשר מלא, פרטי חיפוש ולינקים לבדיקה ידנית",
     girsaNotePrefix: "הערת נוסח:",
     identifiedSourcePrefix: "זיהוי המקור:",
 
@@ -209,15 +214,44 @@ const UI_STRINGS = {
     drawerAria: "עיין בפנים ופרטי אימות",
     closeAria: "סגור",
     drawerCitTitle: (refUi) => `עיין בפנים: ${refUi}`,
+    drawerUnavailTitle: (refUi) => `מקור חסר טקסט מלא: ${refUi}`,
+    unavailBannerHeading: "טקסט המקור המלא אינו זמין כעת",
+    unavailFallbackDetail: "המקור מובא בגוף מאמר 'שם משמואל', אך טקסט המקור המלא טרם נמצא במאגר ספריא המקומי או במאגרים העבריים הפתוחים המחוברים.",
+    unavailContextLabel: (segN) => `ההקשר בשם משמואל (פסקה ${segN}):`,
+    unavailMetaHeading: "פרטי זיהוי וקיטלוג של המקור החסר",
+    unavailMetaWork: "החיבור המצוין:",
+    unavailMetaLocus: "מראה מקום משוער:",
+    unavailMetaAuthor: "מחבר / מסורת:",
+    unavailMetaCategory: "קטגוריה:",
+    unavailMetaMode: "אופן ההבאה:",
+    unavailMetaRole: "תפקיד במאמר:",
+    unavailMetaRequestedRefs: "מפתחות חיפוש:",
+    unavailMetaCatalogId: "מזהה לתיקון (Catalog ID):",
+    unavailBiurLabel: "ביאור הסוגיה בהקשר זה:",
+    unavailNotesLabel: "הערות מחקר ונוסח:",
+    unavailProvidersLabel: "מאגרים שנבדקו אוטומטית:",
+    unavailLeadsToggle: (n) => `מועמדים חלקיים לבדיקה ידנית (${n} הצעות לא מאומתות)`,
+    unavailLeadsDisclaimer: "אלו תוצאות קרובות שלא עברו את סף ההתאמה הדטרמיניסטי — יש לאמת ידנית לפני אימוץ.",
+    unavailSearchLabel: "קישורי חיפוש ישירים לאיתור המקור:",
+    unavailOtherAppearances: (n) => `מאמרים נוספים במהדורה זו המביאים מקור זה (${n}):`,
     methodDeterministic: "התאמה מדויקת אוטומטית",
     methodBlindAgent: "אומת ע״י סוכן עיוור",
     quoteInSmLabel: (segG) => `לשון הציטוט בשם משמואל (אות ${segG}):`,
     girsaBannerPrefix: "הערת נוסח ודיוק:",
     openFullChapterSefaria: "פתח את הפרק המלא בספריא ↗",
+    openSourceOnProvider: (prov) => `פתח את המקור ב-${prov} ↗`,
+    openInProvider: (prov) => `פתח ב-${prov} ↗`,
     otherAppearancesLabel: (n) => `מאמרים נוספים במהדורה זו המביאים מקור זה (${n}):`,
     auditReceiptHeader: (aid) => `קבלה מאת סוכן האימות חסר-ההקשר (${aid}):`,
     auditDetChecks: (pct) => `בדיקת קיום במאגר ספריא מקומי: ✓ | חפיפת תווים: ${pct}%`,
+    auditDetChecksExternal: (prov, pct) => `בדיקת אימות מול מאגר ${prov}: ✓ | חפיפת תווים: ${pct}%`,
+    auditDetChecksUnavailable: "בדיקת טקסט מלא במאגרים המחוברים: ✗ (טקסט המקור אינו זמין כעת)",
     auditIndepSummary: "סיכום בלתי-תלוי:",
+    sourceLicensePrefix: "מקור ורישיון:",
+    editionPrefix: "מהדורה:",
+    licensePrefix: "רישיון:",
+    modalSourceLicensesHeading: "רישיונות וזכויות מאגרי המקורות:",
+    modalSourceItemsCount: (n) => `${n.toLocaleString()} מובאות`,
 
     drawerAuditTitle: "דו״ח אימות עיוור (Context-Free Mashgiach)",
     auditVerifiedFallback: (aid) => `פרטי הביקורת (${aid}) אומתו בהצלחה.`,
@@ -269,6 +303,7 @@ const UI_STRINGS = {
     statLocalDbSegs: "קטעי ספריא במאגר החיפוש המקומי:",
     statDetCitations: "מראי מקומות מאומתים דטרמיניסטית:",
     statBlindCitations: "מראי מקומות מאומתים ע״י סוכן עיוור:",
+    statUnavailableCitations: "מקורות שטקסטם המלא חסר כעת (בקטלוג התיקון):",
     statBlindParallels: "השוואות חסידות שאושרו עיוורת:",
     statRejectedParallels: "השוואות שטחיות/מסיחים שנפסלו:",
     statVerifiedThemes: "חבורות נושאיות מאומתות:",
@@ -358,9 +393,10 @@ const UI_STRINGS = {
     subSegPermalinkTitle: (_segG, subIdx, segN) => `Direct link to Segment ${segN}.${subIdx}`,
 
     hearotHeading: "Citations & Marei Mekomos",
-    badgeUnconfirmed: "○ Unconfirmed",
-    badgeUnconfirmedTitle: "Source not yet matched to full text in local Sefaria corpus",
-    badgeVerifiedTitle: "Verified against Sefaria source text",
+    badgeUnconfirmed: "○ Source Text Unavailable",
+    badgeUnconfirmedTitle: "Full primary source text is not currently available in Sefaria or connected open Hebrew corpora",
+    badgeVerifiedTitle: "Verified against primary source text",
+    hearaUnavailableHint: "Primary source text not currently available — click for full discourse context, attribution details, and search links",
     girsaNotePrefix: "Textual Variant:",
     identifiedSourcePrefix: "Identified Source:",
 
@@ -375,15 +411,44 @@ const UI_STRINGS = {
     drawerAria: "Primary source and verification details",
     closeAria: "Close",
     drawerCitTitle: (refUi) => `Primary Source: ${refUi}`,
+    drawerUnavailTitle: (refUi) => `Source Text Unavailable: ${refUi}`,
+    unavailBannerHeading: "Primary Source Text Not Currently Available",
+    unavailFallbackDetail: "Cited inside this Shem MiShmuel discourse, but the full underlying source text was not found in Sefaria or connected open Hebrew corpora.",
+    unavailContextLabel: (segN) => `Context in Shem MiShmuel (Segment ${segN}):`,
+    unavailMetaHeading: "Captured Attribution & Catalog Details",
+    unavailMetaWork: "Cited Work:",
+    unavailMetaLocus: "Cited / Inferred Locus:",
+    unavailMetaAuthor: "Author / Tradition:",
+    unavailMetaCategory: "Category:",
+    unavailMetaMode: "Citation Mode:",
+    unavailMetaRole: "Role in Discourse:",
+    unavailMetaRequestedRefs: "Requested Keys:",
+    unavailMetaCatalogId: "Resolution Catalog ID:",
+    unavailBiurLabel: "Elucidation (Biur) Excerpt:",
+    unavailNotesLabel: "Scholarly & Variant Notes:",
+    unavailProvidersLabel: "Corpora Checked Automatically:",
+    unavailLeadsToggle: (n) => `Unverified Partial Leads for Manual Inspection (${n})`,
+    unavailLeadsDisclaimer: "These partial textual leads did not meet deterministic verification thresholds — verify manually before adopting.",
+    unavailSearchLabel: "Direct Search Links to Locate Source Text:",
+    unavailOtherAppearances: (n) => `Other Discourses in This Edition Citing This Source (${n}):`,
     methodDeterministic: "Deterministic Exact Match",
     methodBlindAgent: "Verified by Blind Agent",
     quoteInSmLabel: (_segG, segN) => `Quoted in Shem MiShmuel (Segment ${segN}):`,
     girsaBannerPrefix: "Textual Variant & Diyuk Note:",
     openFullChapterSefaria: "Open Full Chapter on Sefaria ↗",
+    openSourceOnProvider: (prov) => `Open Source on ${prov} ↗`,
+    openInProvider: (prov) => `Open in ${prov} ↗`,
     otherAppearancesLabel: (n) => `Other Discourses Citing This Source (${n}):`,
     auditReceiptHeader: (aid) => `Context-Free Verifier Receipt (${aid}):`,
     auditDetChecks: (pct) => `Local Sefaria DB Check: ✓ | Character Overlap: ${pct}%`,
+    auditDetChecksExternal: (prov, pct) => `${prov} Corpus Verification: ✓ | Character Overlap: ${pct}%`,
+    auditDetChecksUnavailable: "Connected Open Corpora Check: ✗ (Full source text unavailable)",
     auditIndepSummary: "Independent Target Summary:",
+    sourceLicensePrefix: "Source & License:",
+    editionPrefix: "Edition:",
+    licensePrefix: "License:",
+    modalSourceLicensesHeading: "Source Corpus Licenses & Attribution:",
+    modalSourceItemsCount: (n) => `${n.toLocaleString()} items`,
 
     drawerAuditTitle: "Context-Free Blind Verification Audit",
     auditVerifiedFallback: (aid) => `Audit record (${aid}) verified.`,
@@ -435,6 +500,7 @@ const UI_STRINGS = {
     statLocalDbSegs: "Local Sefaria SQLite Segments:",
     statDetCitations: "Deterministically Verified Citations:",
     statBlindCitations: "Blind-Agent Verified Citations:",
+    statUnavailableCitations: "Unavailable-Text Citations (in Catalog):",
     statBlindParallels: "Blind-Verified Chassidic Parallels:",
     statRejectedParallels: "Weak Parallels & Decoys Rejected:",
     statVerifiedThemes: "Verified Thematic Pathways:",
@@ -956,12 +1022,98 @@ function authorNameUi(authorHe) {
   return isEn() ? AUTHOR_LABELS_EN[authorHe] || authorHe : authorHe;
 }
 
+const EXTERNAL_REF_PREFIXES = ["External:", "Wikisource:", "Dicta:", "Otzaria:", "HebrewBooks:", "Curated:"];
+
+const PROVIDER_LABELS = {
+  sefaria: { he: "ספריא", en: "Sefaria" },
+  wikisource_he: { he: "ויקיטקסט העברי", en: "Hebrew Wikisource" },
+  dicta_library: { he: "ספריית דיקטה", en: "Dicta Library" },
+  otzaria: { he: "אוצריא", en: "Otzaria" },
+  alhatorah: { he: "על התורה", en: "AlHaTorah" },
+  hebrewbooks: { he: "היברובוקס", en: "HebrewBooks" },
+  curated_print: { he: "מהדורה מודפסת", en: "Curated Print" },
+  unavailable: { he: "לא זמין", en: "Unavailable" },
+};
+
+const CATEGORY_LABELS = {
+  tanach: { he: "תנ\"ך", en: "Tanach" },
+  bavli: { he: "תלמוד בבלי", en: "Talmud Bavli" },
+  yerushalmi: { he: "תלמוד ירושלמי", en: "Talmud Yerushalmi" },
+  mishnah_tosefta: { he: "משנה ותוספתא", en: "Mishnah & Tosefta" },
+  midrash_aggadah: { he: "מדרש ואגדה", en: "Midrash Aggadah" },
+  midrash_halacha: { he: "מדרש הלכה", en: "Midrash Halacha" },
+  zohar_kabbalah: { he: "זוהר וקבלה", en: "Zohar & Kabbalah" },
+  rishonim: { he: "ראשונים", en: "Rishonim" },
+  maharal: { he: "ספרי מהר\"ל", en: "Maharal" },
+  acharonim_chassidus: { he: "אחרונים וחסידות", en: "Acharonim & Chassidus" },
+};
+
+const CITATION_MODE_LABELS = {
+  direct_quote: { he: "ציטוט מפורש", en: "Direct Quote" },
+  paraphrase: { he: "פרפרזה / תוכן הדברים", en: "Paraphrase" },
+  explicit_locus: { he: "ציון מקום מפורש", en: "Explicit Locus" },
+  implicit_allusion: { he: "רמז ענייני", en: "Implicit Allusion" },
+  composite_quote: { he: "ציטוט משולב", en: "Composite Quote" },
+};
+
+const USAGE_ROLE_LABELS = {
+  opening_catalyst: { he: "פתיחת המאמר והיסוד", en: "Opening Catalyst" },
+  kushya_target: { he: "יסוד לקושיה", en: "Kushya Target" },
+  diyuk_wording: { he: "דיוק בלשון", en: "Verbal Diyuk" },
+  proof_text: { he: "ראיה למהלך", en: "Proof Text" },
+  resolved_contradiction: { he: "יישוב סתירה", en: "Resolved Contradiction" },
+  supporting_illustration: { he: "סיוע והמחשה", en: "Supporting Illustration" },
+};
+
+const PROVIDER_CHECK_STATUS_LABELS = {
+  not_found: { he: "לא נמצא במאגר", en: "Not Found" },
+  no_confident_match: { he: "ללא התאמה מובהקת", en: "No Confident Match" },
+  skipped_offline: { he: "לא נבדק ברשת", en: "Skipped (Offline)" },
+  error: { he: "שגיאת חיבור", en: "Fetch Error" },
+};
+
+function providerLabelUi(provider) {
+  const row = PROVIDER_LABELS[provider];
+  if (!row) return provider || "";
+  return isEn() ? row.en : row.he;
+}
+
+function enumLabelUi(map, key) {
+  const row = map?.[key];
+  if (!row) return key || "";
+  return isEn() ? row.en : row.he;
+}
+
+function isSourceTextUnavailable(cit) {
+  if (!cit) return false;
+  return Boolean(
+    cit.source_text_available === false ||
+      cit.source_provider === "unavailable" ||
+      cit.verification?.status === "unconfirmed_marked_circle" ||
+      !(cit.canonical_excerpt_he || "").trim()
+  );
+}
+
+function safeHttpUrl(url) {
+  if (!url || typeof url !== "string") return "";
+  const trimmed = url.trim();
+  return /^https?:\/\//i.test(trimmed) ? trimmed : "";
+}
+
+function stripExtPrefix(sref) {
+  if (!sref) return "";
+  for (const pref of EXTERNAL_REF_PREFIXES) {
+    if (sref.startsWith(pref)) return sref.slice(pref.length);
+  }
+  return null;
+}
+
 function formatRefUi(sefariaRef, displayRefHe) {
   if (!isEn()) return displayRefHe;
-  if (!sefariaRef) return EXTERNAL_REF_LABELS_EN[displayRefHe] || displayRefHe;
-  if (sefariaRef.startsWith("External:")) {
-    const rawKey = sefariaRef.slice("External:".length);
-    return EXTERNAL_REF_LABELS_EN[rawKey] || EXTERNAL_REF_LABELS_EN[displayRefHe] || rawKey;
+  if (!sefariaRef) return EXTERNAL_REF_PREFIXES.reduce((acc, p) => (acc.startsWith(p) ? acc.slice(p.length) : acc), EXTERNAL_REF_LABELS_EN[displayRefHe] || displayRefHe);
+  const rawKey = stripExtPrefix(sefariaRef);
+  if (rawKey !== null) {
+    return EXTERNAL_REF_LABELS_EN[rawKey] || EXTERNAL_REF_LABELS_EN[displayRefHe] || rawKey || displayRefHe;
   }
   // Clean Talmud segment suffix like `Shabbat 21b:11` -> `Shabbat 21b` for concise UI display
   const bavliClean = sefariaRef.replace(/^([A-Za-z ]+\d+[ab]):\d+(?:-\d+)?$/, "$1");
@@ -1973,7 +2125,7 @@ function applyRoute(route, navCtx = {}) {
       }
 
       if (route.footnote) {
-        await state.auditsReady;
+        await Promise.all([state.auditsReady, state.unresolvedReady]);
         if (navCtx.signal?.aborted) return;
         const numberedCits = getNumberedCitations(state.currentMaamar);
         const cit = resolveCitationParam(numberedCits, route.footnote);
@@ -2112,6 +2264,25 @@ async function init() {
       .then((audDoc) => {
         for (const a of audDoc.audits || []) {
           state.auditsById[a.audit_id] = a;
+        }
+      })
+      .catch(() => {});
+
+    const unresPath = manifest.entrypoints?.unresolved_sources || "data/unresolved_sources.json";
+    state.unresolvedReady = fetchJson(dataUrl(unresPath))
+      .then((unresDoc) => {
+        state.unresolvedById = {};
+        state.unresolvedByCitId = {};
+        state.unresolvedBySourceKey = {};
+        for (const entry of unresDoc.entries || []) {
+          if (entry.unresolved_id) state.unresolvedById[entry.unresolved_id] = entry;
+          if (entry.citation_id) state.unresolvedByCitId[entry.citation_id] = entry;
+          if (entry.source_key) {
+            if (!state.unresolvedBySourceKey[entry.source_key]) {
+              state.unresolvedBySourceKey[entry.source_key] = [];
+            }
+            state.unresolvedBySourceKey[entry.source_key].push(entry);
+          }
         }
       })
       .catch(() => {});
@@ -2808,8 +2979,24 @@ function renderSeferSheet() {
         <div class="hearot-two-col">
           ${numberedCits
             .map((c) => {
-              const isUnconf = c.verification.status === "unconfirmed_marked_circle";
+              const isUnconf = isSourceTextUnavailable(c);
               const refUi = formatRefUi(c.sefaria_ref, c.display_ref_he);
+              const prov = c.source_provider || "sefaria";
+              const provTag =
+                !isUnconf && prov !== "sefaria"
+                  ? `<span class="heara-provider-tag" ${dirAttr}>${esc(providerLabelUi(prov))}</span>`
+                  : "";
+              const snipText = isUnconf ? (c.source_anchor?.exact_text || "").trim() : (c.canonical_excerpt_he || "").trim();
+              const snipRow = isUnconf
+                ? `
+                  <div class="heara-unavail-hint" ${dirAttr}>${esc(dict.hearaUnavailableHint)}</div>
+                  ${snipText ? `<div dir="rtl" style="color:var(--ink-muted);font-size:0.84rem;margin-top:0.15rem;">”${esc(snipText.slice(0, 115))}${snipText.length > 115 ? "..." : ""}“</div>` : ""}
+                `
+                : `
+                  <div dir="rtl" style="color:var(--ink-muted);font-size:0.86rem;margin-top:0.15rem;">
+                    ”${esc(snipText.slice(0, 115))}${snipText.length > 115 ? "..." : ""}“
+                  </div>
+                `;
               return `
                 <a class="heara-item" href="${esc(buildCitHref(c))}" data-cit-id="${esc(c.citation_id)}">
                   <div ${dirAttr} style="display:flex;align-items:baseline;gap:0.35rem;flex-wrap:wrap;">
@@ -2818,12 +3005,10 @@ function renderSeferSheet() {
                     ${
                       isUnconf
                         ? `<span class="badge-unconfirmed" ${dirAttr} title="${esc(dict.badgeUnconfirmedTitle)}">${esc(dict.badgeUnconfirmed)}</span>`
-                        : `<span class="badge-verified" dir="ltr" title="${esc(dict.badgeVerifiedTitle)}">✓</span>`
+                        : `<span class="badge-verified" dir="ltr" title="${esc(dict.badgeVerifiedTitle)}">✓</span>${provTag}`
                     }
                   </div>
-                  <div dir="rtl" style="color:var(--ink-muted);font-size:0.86rem;margin-top:0.15rem;">
-                    ”${esc(c.canonical_excerpt_he.slice(0, 115))}${c.canonical_excerpt_he.length > 115 ? "..." : ""}“
-                  </div>
+                  ${snipRow}
                   ${
                     c.attribution_note_he
                       ? `<div style="color:var(--brand-navy);font-size:0.8rem;margin-top:0.25rem;">
@@ -2891,6 +3076,7 @@ function renderSeferSheet() {
                     : `<div class="iyun-question" dir="rtl">${esc(dict.guidingQuestionPrefix)} ${esc(p.guiding_question_he)}</div>`
                 }
                 <blockquote class="iyun-quote" dir="rtl">”${esc(p.target_excerpt_he)}“</blockquote>
+                ${renderSourceLicenseBar(p, true)}
                 <p class="iyun-body" dir="rtl">
                   <strong class="biur-dh-bold">${esc(p.dibur_hamatchil_he)} — </strong>${esc(p.footnote_he)}
                 </p>
@@ -3049,7 +3235,101 @@ function renderSeferSheet() {
    "AYEN BIFNIM" SOURCE & BLIND AUDIT DRAWER
    ========================================================================== */
 
-function renderCitationDrawer(cit) {
+function renderSourceLicenseBar(item, compact = false) {
+  if (!item) return "";
+  const prov = item.source_provider || "sefaria";
+  if (prov === "unavailable") return "";
+  const dict = t();
+  const dirAttr = uiDirAttr();
+  const lic = (item.source_license || "").trim();
+  const licUrl = safeHttpUrl(item.source_license_url);
+  const verTitle = (item.source_version_title || "").trim();
+  const verUrl = safeHttpUrl(item.source_version_url);
+  if (!lic && !verTitle) return "";
+
+  const provLbl = providerLabelUi(prov);
+  const verHtml = verTitle
+    ? verUrl
+      ? `<a class="source-license-link" dir="auto" href="${esc(verUrl)}" target="_blank" rel="noopener">${esc(verTitle)}</a>`
+      : `<span dir="auto">${esc(verTitle)}</span>`
+    : "";
+  const licBadge = lic
+    ? licUrl
+      ? `<a class="source-license-chip" dir="ltr" href="${esc(licUrl)}" target="_blank" rel="noopener">${esc(lic)}</a>`
+      : `<span class="source-license-chip" dir="ltr">${esc(lic)}</span>`
+    : "";
+
+  if (compact) {
+    return `
+      <div class="parallel-license-line" ${dirAttr}>
+        <span class="source-license-prefix">${esc(dict.sourceLicensePrefix)}</span>
+        <span class="heara-provider-tag" ${dirAttr}>${esc(provLbl)}</span>
+        ${verHtml ? `<span class="source-license-sep">·</span><span class="source-license-edition">${verHtml}</span>` : ""}
+        ${licBadge ? `<span class="source-license-sep">·</span>${licBadge}` : ""}
+      </div>
+    `;
+  }
+
+  return `
+    <div class="source-license-bar" ${dirAttr}>
+      <div class="source-license-row">
+        <span class="source-license-prefix">${esc(dict.sourceLicensePrefix)}</span>
+        <span class="heara-provider-tag" ${dirAttr}>${esc(provLbl)}</span>
+        ${licBadge}
+      </div>
+      ${
+        verHtml
+          ? `<div class="source-license-row"><span class="source-license-prefix">${esc(dict.editionPrefix)}</span> <span class="source-license-edition">${verHtml}</span></div>`
+          : ""
+      }
+    </div>
+  `;
+}
+
+function buildUnavailableContextHtml(contextHe, anchorHe) {
+  const ctx = String(contextHe || "").trim();
+  const anc = String(anchorHe || "").trim();
+  if (!ctx) return "";
+  if (anc) {
+    const idx = ctx.indexOf(anc);
+    if (idx >= 0) {
+      return (
+        esc(ctx.slice(0, idx)) +
+        `<mark class="unavailable-anchor-hl">${esc(ctx.slice(idx, idx + anc.length))}</mark>` +
+        esc(ctx.slice(idx + anc.length))
+      );
+    }
+  }
+  return esc(ctx);
+}
+
+function fallbackSearchLinksForCit(cit) {
+  const q = String(cit?.display_ref_he || "").trim();
+  if (!q) return [];
+  const enc = encodeURIComponent(q);
+  return [
+    {
+      provider: "sefaria",
+      label_he: "חפש בספריא",
+      label_en: "Search Sefaria",
+      url: `https://www.sefaria.org/search?q=${enc}`,
+    },
+    {
+      provider: "wikisource_he",
+      label_he: "חפש בויקיטקסט",
+      label_en: "Search Hebrew Wikisource",
+      url: `https://he.wikisource.org/w/index.php?search=${enc}`,
+    },
+    {
+      provider: "web_search",
+      label_he: "חיפוש בגוגל",
+      label_en: "Google Search",
+      url: `https://www.google.com/search?q=${encodeURIComponent('"' + q + '"')}`,
+    },
+  ];
+}
+
+function renderUnavailableCitationDrawer(cit, unres) {
   hideRtPopover();
   state.activeDrawerCit = cit;
   state.activeDrawerFootnoteNum = cit._num || null;
@@ -3058,6 +3338,271 @@ function renderCitationDrawer(cit) {
   const dict = t();
   const dirAttr = uiDirAttr();
   const drawer = document.getElementById("source-drawer");
+  const backdrop = document.getElementById("drawer-backdrop");
+  const refUi = formatRefUi(cit.sefaria_ref, cit.display_ref_he);
+
+  drawer.classList.add("is-unavailable");
+  const titleEl = document.getElementById("drawer-title");
+  titleEl.setAttribute("dir", uiDir());
+  titleEl.textContent = dict.drawerUnavailTitle(refUi);
+
+  const detailText = isEn()
+    ? unres?.unavailability_detail_en || dict.unavailFallbackDetail
+    : unres?.unavailability_detail_he || dict.unavailFallbackDetail;
+
+  const anchorText = (cit.source_anchor?.exact_text || "").trim();
+  const contextHe = (unres?.surrounding_context_he || anchorText || "").trim();
+  const contextHtml = buildUnavailableContextHtml(contextHe, anchorText);
+
+  const workLabel = unres?.work_title_he || cit.display_ref_he || "";
+  const locusLabel = unres?.locator_he || "";
+  const authorLabel = unres?.author_or_tradition_he || "";
+  const catLabel = enumLabelUi(CATEGORY_LABELS, unres?.category || cit.category);
+  const modeLabel = enumLabelUi(CITATION_MODE_LABELS, unres?.citation_mode || cit.citation_mode);
+  const roleLabel = enumLabelUi(USAGE_ROLE_LABELS, unres?.usage_role || cit.usage_role);
+  const reqRefs = (
+    unres?.requested_refs?.length
+      ? unres.requested_refs
+      : cit.sefaria_ref
+        ? [cit.sefaria_ref]
+        : []
+  ).filter(Boolean);
+  const catalogId = unres?.unresolved_id || cit.unresolved_source_id || `unres-${cit.citation_id}`;
+
+  const metaRows = [
+    [dict.unavailMetaWork, workLabel, "rtl"],
+    [dict.unavailMetaLocus, locusLabel, "rtl"],
+    [dict.unavailMetaAuthor, authorLabel, "rtl"],
+    [dict.unavailMetaCategory, catLabel, uiDir()],
+    [dict.unavailMetaMode, modeLabel, uiDir()],
+    [dict.unavailMetaRole, roleLabel, uiDir()],
+    [dict.unavailMetaRequestedRefs, reqRefs.join(" · "), "ltr", true],
+    [dict.unavailMetaCatalogId, catalogId, "ltr", true],
+  ].filter(([, val]) => Boolean(val && String(val).trim()));
+
+  const notesList = [
+    unres?.attribution_note_he,
+    unres?.girsa_variant_note_he || cit.diyuk_check?.girsa_variant_note_he,
+    unres?.diyuk_phrase_he ? `${dict.girsaBannerPrefix} ${unres.diyuk_phrase_he}` : "",
+  ].filter((x) => Boolean(x && String(x).trim()));
+
+  const checkedProviders = unres?.checked_providers || [];
+  const leads = unres?.candidate_leads || [];
+  const searchLinks = unres?.search_links?.length ? unres.search_links : fallbackSearchLinksForCit(cit);
+
+  const otherEntriesMap = new Map();
+  if (unres?.source_key && state.unresolvedBySourceKey[unres.source_key]) {
+    for (const o of state.unresolvedBySourceKey[unres.source_key]) {
+      if (o.maamar_id && o.maamar_id !== state.currentMaamarId && !otherEntriesMap.has(o.maamar_id)) {
+        otherEntriesMap.set(o.maamar_id, o);
+      }
+    }
+  }
+  const otherEntries = Array.from(otherEntriesMap.values());
+  const audit = cit.verification?.audit_id ? state.auditsById[cit.verification.audit_id] : null;
+
+  document.getElementById("drawer-body").innerHTML = `
+    <div class="unavailable-source-banner" ${dirAttr}>
+      <div class="unavailable-source-banner-title">
+        <span aria-hidden="true">○</span>
+        <span>${esc(dict.unavailBannerHeading)}</span>
+      </div>
+      <p class="unavailable-source-banner-desc">${esc(detailText)}</p>
+    </div>
+
+    ${
+      contextHtml
+        ? `
+      <div class="drawer-box">
+        <h4 ${dirAttr}>${esc(dict.unavailContextLabel(cit.seg_index))}</h4>
+        <div class="unavailable-context-box" dir="rtl">${contextHtml}</div>
+      </div>
+    `
+        : ""
+    }
+
+    <div class="drawer-box">
+      <h4 ${dirAttr}>${esc(dict.unavailMetaHeading)}</h4>
+      <div class="unavailable-meta-grid">
+        ${metaRows
+          .map(
+            ([label, val, valDir, isCode]) => `
+          <div class="unavailable-meta-row" ${dirAttr}>
+            <span class="unavailable-meta-k">${esc(label)}</span>
+            <span class="unavailable-meta-v" dir="${esc(valDir)}">${
+              isCode ? `<code class="unavailable-code">${esc(val)}</code>` : esc(val)
+            }</span>
+          </div>
+        `
+          )
+          .join("")}
+      </div>
+    </div>
+
+    ${
+      unres?.biur_excerpt_he
+        ? `
+      <div class="drawer-box">
+        <h4 ${dirAttr}>${esc(dict.unavailBiurLabel)}</h4>
+        <div dir="rtl" style="font-family:var(--font-biur);font-size:0.98rem;line-height:1.68;color:var(--ink-secondary);">
+          ${esc(unres.biur_excerpt_he)}
+        </div>
+      </div>
+    `
+        : ""
+    }
+
+    ${
+      notesList.length
+        ? `
+      <div class="drawer-box">
+        <h4 ${dirAttr}>${esc(dict.unavailNotesLabel)}</h4>
+        ${notesList
+          .map((n) => `<div dir="rtl" style="margin-top:0.3rem;color:var(--ink-secondary);">${esc(n)}</div>`)
+          .join("")}
+      </div>
+    `
+        : ""
+    }
+
+    ${
+      checkedProviders.length
+        ? `
+      <div class="drawer-box">
+        <h4 ${dirAttr}>${esc(dict.unavailProvidersLabel)}</h4>
+        <div class="unavailable-providers-list">
+          ${checkedProviders
+            .map(
+              (cp) => `
+            <div class="provider-pill" ${dirAttr}>
+              <strong>${esc(providerLabelUi(cp.provider))}</strong>
+              <span class="provider-pill-status">· ${esc(enumLabelUi(PROVIDER_CHECK_STATUS_LABELS, cp.status))}</span>
+              ${cp.query ? `<span class="provider-pill-query">· <bdi dir="auto">${esc(cp.query)}</bdi></span>` : ""}
+              ${cp.detail ? `<span class="provider-pill-detail"> (${esc(cp.detail)})</span>` : ""}
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      </div>
+    `
+        : ""
+    }
+
+    ${
+      leads.length
+        ? `
+      <details class="unavailable-leads-details">
+        <summary ${dirAttr}>${esc(dict.unavailLeadsToggle(leads.length))}</summary>
+        <p class="unavailable-leads-disclaimer" ${dirAttr}>${esc(dict.unavailLeadsDisclaimer)}</p>
+        <div class="unavailable-leads-list">
+          ${leads
+            .map((ld) => {
+              const lUrl = safeHttpUrl(ld.url);
+              const pct = Math.round((ld.overlap || 0) * 100);
+              return `
+                <div class="unavailable-lead-item">
+                  <div ${dirAttr} style="display:flex;justify-content:space-between;align-items:baseline;gap:0.5rem;flex-wrap:wrap;">
+                    <span class="provider-pill">${esc(providerLabelUi(ld.provider))} · ${pct}%</span>
+                    ${
+                      lUrl
+                        ? `<a class="ext-link" dir="ltr" href="${esc(lUrl)}" target="_blank" rel="noopener">${esc(ld.ref)} ↗</a>`
+                        : `<span dir="ltr">${esc(ld.ref)}</span>`
+                    }
+                  </div>
+                  ${
+                    ld.excerpt_preview_he
+                      ? `<div dir="rtl" style="margin-top:0.35rem;font-size:0.86rem;color:var(--ink-muted);">${esc(ld.excerpt_preview_he)}</div>`
+                      : ""
+                  }
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      </details>
+    `
+        : ""
+    }
+
+    ${
+      searchLinks.length
+        ? `
+      <div class="drawer-box">
+        <h4 ${dirAttr}>${esc(dict.unavailSearchLabel)}</h4>
+        <div class="unavailable-search-links">
+          ${searchLinks
+            .map((sl) => {
+              const sUrl = safeHttpUrl(sl.url);
+              if (!sUrl) return "";
+              const lbl = isEn() ? sl.label_en || sl.label_he : sl.label_he || sl.label_en;
+              return `<a class="unavailable-search-link ext-link" ${dirAttr} href="${esc(sUrl)}" target="_blank" rel="noopener">${esc(lbl)} ↗</a>`;
+            })
+            .join("")}
+        </div>
+      </div>
+    `
+        : ""
+    }
+
+    ${
+      otherEntries.length
+        ? `
+      <div class="drawer-box">
+        <h4 ${dirAttr}>${esc(dict.unavailOtherAppearances(otherEntries.length))}</h4>
+        <div style="display:flex;flex-direction:column;gap:0.4rem;margin-top:0.4rem;">
+          ${otherEntries
+            .map(
+              (o) => `
+            <a class="heara-item" href="${esc(buildMaamarUrl(o.maamar_id, { seg: o.seg_index }))}">
+              <div dir="rtl" style="font-weight:600;">${esc(o.maamar_header_he)}</div>
+              <div dir="rtl" style="font-size:0.82rem;color:var(--ink-muted);">${esc(o.section_title_he)} · ${esc(o.year_he)}</div>
+            </a>
+          `
+            )
+            .join("")}
+        </div>
+      </div>
+    `
+        : ""
+    }
+
+    ${
+      audit
+        ? `
+      <div class="drawer-box" style="margin-top:0.75rem;border-color:var(--unavail-border);">
+        <h4 ${dirAttr}>${esc(dict.auditReceiptHeader(audit.audit_id))}</h4>
+        <div ${dirAttr}>${esc(dict.auditDetChecksUnavailable)}</div>
+      </div>
+    `
+        : ""
+    }
+  `;
+
+  backdrop.classList.remove("hidden");
+  drawer.classList.remove("hidden");
+  syncBodyScrollLock();
+}
+
+function renderCitationDrawer(cit) {
+  if (isSourceTextUnavailable(cit)) {
+    const unres =
+      (cit?.unresolved_source_id && state.unresolvedById[cit.unresolved_source_id]) ||
+      (cit?.citation_id && state.unresolvedByCitId[cit.citation_id]) ||
+      null;
+    renderUnavailableCitationDrawer(cit, unres);
+    return;
+  }
+
+  hideRtPopover();
+  state.activeDrawerCit = cit;
+  state.activeDrawerFootnoteNum = cit._num || null;
+  state.activeDrawerAuditId = null;
+
+  const dict = t();
+  const dirAttr = uiDirAttr();
+  const drawer = document.getElementById("source-drawer");
+  drawer.classList.remove("is-unavailable");
   const backdrop = document.getElementById("drawer-backdrop");
   const refUi = formatRefUi(cit.sefaria_ref, cit.display_ref_he);
 
@@ -3113,11 +3658,29 @@ function renderCitationDrawer(cit) {
         : ""
     }
 
-    <div ${dirAttr} style="margin:1.1rem 0;">
-      <a class="kinyan-reveal-btn ext-link" ${dirAttr} href="${esc(cit.sefaria_url)}" target="_blank" rel="noopener">
-        ${esc(dict.openFullChapterSefaria)}
-      </a>
-    </div>
+    ${(() => {
+      const primaryUrl = safeHttpUrl(cit.source_url || cit.sefaria_url);
+      const prov = cit.source_provider || "sefaria";
+      const provBadge =
+        prov !== "sefaria"
+          ? `<span class="heara-provider-tag" ${dirAttr} style="margin-inline-end:0.5rem;">${esc(providerLabelUi(prov))}</span>`
+          : "";
+      if (!primaryUrl) {
+        return provBadge ? `<div ${dirAttr} style="margin:1.1rem 0;">${provBadge}</div>` : "";
+      }
+      const btnLabel =
+        prov === "sefaria" ? dict.openFullChapterSefaria : dict.openSourceOnProvider(providerLabelUi(prov));
+      return `
+        <div ${dirAttr} style="margin:1.1rem 0;display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap;">
+          ${provBadge}
+          <a class="kinyan-reveal-btn ext-link" ${dirAttr} href="${esc(primaryUrl)}" target="_blank" rel="noopener">
+            ${esc(btnLabel)}
+          </a>
+        </div>
+      `;
+    })()}
+
+    ${renderSourceLicenseBar(cit)}
 
     ${
       otherAppearances.length
@@ -3148,7 +3711,14 @@ function renderCitationDrawer(cit) {
         ? `
       <div style="margin-top:1.4rem;border-top:1px solid var(--border-subtle);padding-top:1rem;font-size:0.84rem;color:var(--ink-muted);">
         <div ${dirAttr} style="font-weight:700;">${esc(dict.auditReceiptHeader(audit.audit_id))}</div>
-        <div ${dirAttr}>${esc(dict.auditDetChecks(Math.round((audit.deterministic_checks.ngram_jaccard_overlap || 0) * 100)))}</div>
+        <div ${dirAttr}>${esc(
+          cit.source_provider && cit.source_provider !== "sefaria"
+            ? dict.auditDetChecksExternal(
+                providerLabelUi(cit.source_provider),
+                Math.round((audit.deterministic_checks.ngram_jaccard_overlap || 0) * 100)
+              )
+            : dict.auditDetChecks(Math.round((audit.deterministic_checks.ngram_jaccard_overlap || 0) * 100))
+        )}</div>
         ${
           audit.blind_agent_evaluation
             ? `<div style="margin-top:0.35rem;">
@@ -3168,6 +3738,7 @@ function renderCitationDrawer(cit) {
 }
 
 function renderAuditDrawer(auditId) {
+  document.getElementById("source-drawer")?.classList.remove("is-unavailable");
   hideRtPopover();
   state.activeDrawerAuditId = auditId;
   state.activeDrawerCit = null;
@@ -3228,7 +3799,9 @@ function closeDrawerDom() {
   state.activeDrawerCit = null;
   state.activeDrawerFootnoteNum = null;
   state.activeDrawerAuditId = null;
-  document.getElementById("source-drawer").classList.add("hidden");
+  const drawer = document.getElementById("source-drawer");
+  drawer.classList.add("hidden");
+  drawer.classList.remove("is-unavailable");
   document.getElementById("drawer-backdrop").classList.add("hidden");
   syncBodyScrollLock();
 }
@@ -3459,11 +4032,28 @@ function renderSourcesView() {
       booksHtml += loci
         .map((loc) => {
           const locTitleUi = formatRefUi(loc.sefaria_ref, loc.display_ref_he);
+          const locUrl = safeHttpUrl(loc.source_url || loc.sefaria_url);
+          const locProv = loc.source_provider || "sefaria";
+          const locLinkLabel = locProv === "sefaria" ? dict.openInSefaria : dict.openInProvider(providerLabelUi(locProv));
+          const locLic = (loc.source_license || "").trim();
+          const locLicUrl = safeHttpUrl(loc.source_license_url);
+          const locLicChip = locLic
+            ? locLicUrl
+              ? `<a class="source-license-chip" dir="ltr" href="${esc(locLicUrl)}" target="_blank" rel="noopener" title="${esc(loc.source_version_title || locLic)}">${esc(locLic)}</a>`
+              : `<span class="source-license-chip" dir="ltr">${esc(locLic)}</span>`
+            : "";
           return `
             <div class="index-card">
               <div ${dirAttr} style="display:flex;justify-content:space-between;align-items:baseline;gap:0.75rem;flex-wrap:wrap;">
                 <h3 ${dirAttr}>${esc(locTitleUi)}</h3>
-                <a class="ext-link" ${dirAttr} style="font-size:0.8rem;" href="${esc(loc.sefaria_url)}" target="_blank" rel="noopener">${esc(dict.openInSefaria)}</a>
+                <div ${dirAttr} style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+                  ${locLicChip}
+                  ${
+                    locUrl
+                      ? `<a class="ext-link" ${dirAttr} style="font-size:0.8rem;" href="${esc(locUrl)}" target="_blank" rel="noopener">${esc(locLinkLabel)}</a>`
+                      : ""
+                  }
+                </div>
               </div>
               <blockquote class="iyun-quote" dir="rtl" style="margin:0.45rem 0 0.75rem;">”${esc(loc.canonical_snippet_he)}“</blockquote>
               <div class="locus-chips">
@@ -3586,6 +4176,45 @@ function renderProvenanceModal() {
     : `${m.provenance.primary_source} (${m.provenance.license_note})`;
   const nikudLine = isEn() ? dict.modalNikudVal : m.provenance.nikud_pipeline;
 
+  const sourceLicenses = Array.isArray(m.provenance.source_licenses) ? m.provenance.source_licenses : [];
+  const sourceLicensesHtml = sourceLicenses.length
+    ? `
+      <div style="margin:1rem 0;">
+        <div ${dirAttr} style="font-weight:700;margin-bottom:0.45rem;">${esc(dict.modalSourceLicensesHeading)}</div>
+        <div class="license-attribution-list">
+          ${sourceLicenses
+            .map((sl) => {
+              const nm = isEn() ? sl.name_en || sl.name_he : sl.name_he || sl.name_en;
+              const sum = isEn() ? sl.license_summary_en || sl.license_summary_he : sl.license_summary_he || sl.license_summary_en;
+              const lUrl = safeHttpUrl(sl.license_url);
+              const aUrl = safeHttpUrl(sl.attribution_url);
+              const bkEntries = Object.entries(sl.license_breakdown || {});
+              const bkHtml = bkEntries.length
+                ? `<div class="license-breakdown-row" dir="ltr">${bkEntries
+                    .map(([k, v]) => `<span class="source-license-chip">${esc(k)}: ${v.toLocaleString()}</span>`)
+                    .join("")}</div>`
+                : "";
+              return `
+                <div class="license-attribution-card" ${dirAttr}>
+                  <div class="license-attribution-head">
+                    <strong>${esc(nm)}</strong>
+                    <span class="seg-role-tag">${esc(dict.modalSourceItemsCount(sl.item_count || 0))}</span>
+                  </div>
+                  <div class="license-attribution-summary">${esc(sum)}</div>
+                  ${bkHtml}
+                  <div class="license-attribution-links">
+                    ${lUrl ? `<a class="ext-link" href="${esc(lUrl)}" target="_blank" rel="noopener">${esc(dict.licensePrefix)} ↗</a>` : ""}
+                    ${aUrl ? `<a class="ext-link" href="${esc(aUrl)}" target="_blank" rel="noopener">${esc(nm)} ↗</a>` : ""}
+                  </div>
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      </div>
+    `
+    : "";
+
   document.getElementById("modal-heading").setAttribute("dir", uiDir());
   document.getElementById("modal-body").innerHTML = `
     <p ${dirAttr}>${esc(disclosureText)}</p>
@@ -3594,12 +4223,14 @@ function renderProvenanceModal() {
       ${esc(primarySourceLine)}<br/>
       <strong>${esc(dict.modalNikudEngine)}</strong> ${esc(nikudLine)}
     </div>
+    ${sourceLicensesHtml}
     <div class="hearot-two-col" ${dirAttr} style="margin-top:1rem;">
       <div class="heara-item" ${dirAttr}><strong>${esc(dict.statTotalMaamarim)}</strong> ${vs.total_maamarim}</div>
       <div class="heara-item" ${dirAttr}><strong>${esc(dict.statTotalSegments)}</strong> ${vs.total_segments}</div>
       <div class="heara-item" ${dirAttr}><strong>${esc(dict.statLocalDbSegs)}</strong> ${vs.local_db_indexed_segments.toLocaleString()}</div>
       <div class="heara-item" ${dirAttr}><strong>${esc(dict.statDetCitations)}</strong> ${vs.citations_verified_deterministic}</div>
       <div class="heara-item" ${dirAttr}><strong>${esc(dict.statBlindCitations)}</strong> ${vs.citations_verified_blind_agent}</div>
+      <div class="heara-item" ${dirAttr}><strong>${esc(dict.statUnavailableCitations)}</strong> ${vs.citations_unconfirmed_marked ?? 0}</div>
       <div class="heara-item" ${dirAttr}><strong>${esc(dict.statBlindParallels)}</strong> ${vs.parallels_verified_blind_agent}</div>
       <div class="heara-item" ${dirAttr}><strong>${esc(dict.statRejectedParallels)}</strong> ${vs.parallels_rejected_by_verifier}</div>
       <div class="heara-item" ${dirAttr}><strong>${esc(dict.statVerifiedThemes)}</strong> ${vs.themes_verified_blind_agent}</div>

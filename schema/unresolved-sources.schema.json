@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shem-mishmuel.app/schema/unresolved-sources.schema.json",
+  "title": "Shem MiShmuel Unresolved External Sources Catalog",
+  "description": "Structured registry of citations whose primary source text is not currently available in Sefaria or connected open Hebrew corpora, capturing full contextual, provider-check, lead, and search metadata for easy future resolution and dedicated UI display.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "description",
+    "summary",
+    "entries"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "generated_at": { "type": "string" },
+    "description": { "type": "string" },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_unresolved_citations",
+        "unique_sources",
+        "by_category",
+        "by_reason",
+        "by_resolution_status"
+      ],
+      "properties": {
+        "total_unresolved_citations": { "type": "integer", "minimum": 0 },
+        "unique_sources": { "type": "integer", "minimum": 0 },
+        "by_category": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "by_reason": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "by_resolution_status": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/UnresolvedSourceEntry" }
+    }
+  },
+  "$defs": {
+    "UnresolvedSourceEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unresolved_id",
+        "citation_id",
+        "maamar_id",
+        "section_id",
+        "section_title_he",
+        "year_he",
+        "maamar_header_he",
+        "shard_path",
+        "seg_index",
+        "sefaria_segment_ref",
+        "source_anchor",
+        "surrounding_context_he",
+        "display_ref_he",
+        "source_key",
+        "requested_refs",
+        "work_title_he",
+        "category",
+        "citation_mode",
+        "usage_role",
+        "unavailability_reason",
+        "unavailability_detail_he",
+        "unavailability_detail_en",
+        "checked_providers",
+        "candidate_leads",
+        "search_links",
+        "pipeline_origin",
+        "audit_id",
+        "resolution_status"
+      ],
+      "properties": {
+        "unresolved_id": { "type": "string", "pattern": "^unres-[a-z0-9-]+$" },
+        "citation_id": { "type": "string", "pattern": "^cit-[a-z0-9-]+$" },
+        "maamar_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "section_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "section_title_he": { "type": "string" },
+        "year_he": { "type": "string" },
+        "maamar_header_he": { "type": "string" },
+        "shard_path": { "type": "string" },
+        "seg_index": { "type": "integer", "minimum": 1 },
+        "sefaria_segment_ref": { "type": "string" },
+        "source_anchor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["char_start", "char_end", "exact_text"],
+          "properties": {
+            "char_start": { "type": "integer", "minimum": 0 },
+            "char_end": { "type": "integer", "minimum": 1 },
+            "exact_text": { "type": "string", "minLength": 1 }
+          }
+        },
+        "surrounding_context_he": { "type": "string" },
+        "display_ref_he": { "type": "string", "minLength": 1 },
+        "display_ref_en": { "type": "string" },
+        "source_key": { "type": "string", "minLength": 1 },
+        "requested_refs": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "work_title_he": { "type": "string", "minLength": 1 },
+        "locator_he": { "type": "string" },
+        "author_or_tradition_he": { "type": "string" },
+        "category": {
+          "type": "string",
+          "enum": [
+            "tanach",
+            "bavli",
+            "yerushalmi",
+            "mishnah_tosefta",
+            "midrash_aggadah",
+            "midrash_halacha",
+            "zohar_kabbalah",
+            "rishonim",
+            "maharal",
+            "acharonim_chassidus"
+          ]
+        },
+        "citation_mode": {
+          "type": "string",
+          "enum": ["direct_quote", "paraphrase", "explicit_locus", "implicit_allusion", "composite_quote"]
+        },
+        "usage_role": {
+          "type": "string",
+          "enum": [
+            "opening_catalyst",
+            "kushya_target",
+            "diyuk_wording",
+            "proof_text",
+            "resolved_contradiction",
+            "supporting_illustration"
+          ]
+        },
+        "biur_excerpt_he": { "type": "string" },
+        "attribution_note_he": { "type": "string" },
+        "girsa_variant_note_he": { "type": "string" },
+        "diyuk_phrase_he": { "type": "string" },
+        "unavailability_reason": {
+          "type": "string",
+          "enum": [
+            "not_in_sefaria_or_open_corpora",
+            "oral_or_family_tradition",
+            "general_unspecified_reference",
+            "locus_not_matched_in_available_text",
+            "fetch_or_index_miss"
+          ]
+        },
+        "unavailability_detail_he": { "type": "string", "minLength": 1 },
+        "unavailability_detail_en": { "type": "string", "minLength": 1 },
+        "checked_providers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["provider", "query", "status"],
+            "properties": {
+              "provider": { "type": "string" },
+              "query": { "type": "string" },
+              "status": {
+                "type": "string",
+                "enum": ["not_found", "no_confident_match", "skipped_offline", "error"]
+              },
+              "detail": { "type": "string" }
+            }
+          }
+        },
+        "candidate_leads": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["provider", "ref", "url", "overlap"],
+            "properties": {
+              "provider": { "type": "string" },
+              "ref": { "type": "string" },
+              "url": { "type": "string" },
+              "overlap": { "type": "number", "minimum": 0, "maximum": 1 },
+              "excerpt_preview_he": { "type": "string" }
+            }
+          }
+        },
+        "search_links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["provider", "label_he", "label_en", "url"],
+            "properties": {
+              "provider": { "type": "string" },
+              "label_he": { "type": "string" },
+              "label_en": { "type": "string" },
+              "url": { "type": "string", "pattern": "^https?://" }
+            }
+          }
+        },
+        "pipeline_origin": {
+          "type": "string",
+          "enum": ["extraction_pipeline", "vague_pipeline", "compact_packet_cue", "legacy_migration"]
+        },
+        "audit_id": { "type": "string" },
+        "resolution_status": {
+          "type": "string",
+          "enum": ["open", "needs_manual_text", "needs_blind_verification"]
+        }
+      }
+    }
+  }
+}

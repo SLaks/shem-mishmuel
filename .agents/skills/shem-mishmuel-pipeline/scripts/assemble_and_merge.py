@@ -36,6 +36,8 @@ from resolve_range import NODE_CATALOG  # noqa: E402
 from build_compact_packets import CLASSICAL_CAT_PRIORITY, EXTERNAL_PRINT_CUES, asymmetric_quote_overlap, format_he_ref, norm_cons  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
+import source_license_resolver as slr  # noqa: E402
+import unresolved_sources_store as uss  # noqa: E402
 
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 DATA_DIR = ROOT / "data"
@@ -794,32 +796,39 @@ def compile_run_shards(run_dir: Path) -> tuple[list[dict[str, Any]], list[dict[s
                 else hrr.resolve_hebrew_ref(cit_sref, cit.get("display_ref_he", ""))
             )
             cit_cat = hrr.citation_category_for_ref(cit_sref, cit["category"])
-            built_citations.append(
-                {
-                    "citation_id": cid,
-                    "seg_index": cit["seg_index"],
-                    "source_anchor": cit["source_anchor"],
-                    "category": cit_cat,
-                    "citation_mode": "explicit_locus" if cit.get("unconfirmed_external") else ("direct_quote" if ov >= 0.85 else "paraphrase"),
-                    "usage_role": u_role,
-                    "display_ref_he": disp_he,
-                    "sefaria_ref": cit_sref,
-                    "sefaria_url": cit["sefaria_url"],
-                    "canonical_excerpt_he": cit["canonical_excerpt_he"],
-                    "diyuk_check": {
-                        "has_verbal_diyuk": bool(g_note or diyuk_ph),
-                        "diyuk_phrase_in_sefaria": diyuk_ok,
-                        **({"diyuk_phrase_he": diyuk_ph} if (diyuk_ph and diyuk_ph in cit["canonical_excerpt_he"]) else {}),
-                        **({"girsa_variant_note_he": g_note} if g_note else {}),
-                    },
-                    "verification": {
-                        "status": v_status,
-                        "method": v_method,
-                        "confidence": 0.5 if v_status == "unconfirmed_marked_circle" else round(max(0.85, ov), 2),
-                        "audit_id": aid,
-                    },
-                }
-            )
+            is_unavail = bool(cit.get("unconfirmed_external")) or v_status == "unconfirmed_marked_circle" or cit.get("source_text_available") is False
+            prov = "unavailable" if is_unavail else (cit.get("source_provider") or "sefaria")
+            cit_obj: dict[str, Any] = {
+                "citation_id": cid,
+                "seg_index": cit["seg_index"],
+                "source_anchor": cit["source_anchor"],
+                "category": cit_cat,
+                "citation_mode": "explicit_locus" if cit.get("unconfirmed_external") else ("direct_quote" if ov >= 0.85 else "paraphrase"),
+                "usage_role": u_role,
+                "display_ref_he": disp_he,
+                "sefaria_ref": cit_sref,
+                "sefaria_url": "" if (is_unavail or prov != "sefaria") else cit["sefaria_url"],
+                "canonical_excerpt_he": "" if is_unavail else cit["canonical_excerpt_he"],
+                "source_text_available": not is_unavail,
+                "source_provider": prov,
+                "diyuk_check": {
+                    "has_verbal_diyuk": bool(g_note or diyuk_ph),
+                    "diyuk_phrase_in_sefaria": diyuk_ok if not is_unavail else False,
+                    **({"diyuk_phrase_he": diyuk_ph} if (diyuk_ph and not is_unavail and diyuk_ph in cit["canonical_excerpt_he"]) else {}),
+                    **({"girsa_variant_note_he": g_note} if g_note else {}),
+                },
+                "verification": {
+                    "status": v_status,
+                    "method": v_method,
+                    "confidence": 0.5 if v_status == "unconfirmed_marked_circle" else round(max(0.85, ov), 2),
+                    "audit_id": aid,
+                },
+            }
+            if is_unavail:
+                cit_obj["unresolved_source_id"] = f"unres-{cid}"
+            elif cit.get("source_url"):
+                cit_obj["source_url"] = cit["source_url"]
+            built_citations.append(cit_obj)
 
         cand_par_by_ref = {cp["sefaria_ref"]: cp for cp in pkt["candidate_parallels"]}
         raw_pars = auth.get("pars") if "pars" in auth else auth.get("selected_parallels", [])
@@ -1101,8 +1110,11 @@ def upgrade_and_rebuild_global_indexes(extra_audits: list[dict[str, Any]], extra
                             "usage_role": "proof_text",
                             "display_ref_he": disp_he,
                             "sefaria_ref": f"External:{disp_he}",
-                            "sefaria_url": fb_url,
-                            "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+                            "sefaria_url": "",
+                            "canonical_excerpt_he": "",
+                            "source_text_available": False,
+                            "source_provider": "unavailable",
+                            "unresolved_source_id": f"unres-{cid}",
                             "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": False},
                             "verification": {"status": "unconfirmed_marked_circle", "method": "deterministic_ngram", "confidence": 0.5, "audit_id": aid},
                         })
@@ -1113,11 +1125,22 @@ def upgrade_and_rebuild_global_indexes(extra_audits: list[dict[str, Any]], extra
             cit["category"] = hrr.citation_category_for_ref(cit["sefaria_ref"], cit["category"])
             if not hrr.is_curated_composite_ref_he(cit["sefaria_ref"], cit.get("display_ref_he", "")):
                 cit["display_ref_he"] = hrr.resolve_hebrew_ref(cit["sefaria_ref"], cit.get("display_ref_he", ""))
+            is_unavail_c = (
+                cit.get("source_text_available") is False
+                or cit["verification"]["status"] == "unconfirmed_marked_circle"
+                or uss.is_placeholder_excerpt(cit.get("canonical_excerpt_he"))
+            )
+            if is_unavail_c:
+                cit["source_text_available"] = False
+                cit["source_provider"] = "unavailable"
+                cit["canonical_excerpt_he"] = ""
+                cit["sefaria_url"] = ""
+                cit["unresolved_source_id"] = cit.get("unresolved_source_id") or f"unres-{cit['citation_id']}"
             u_role, diyuk_ph = classify_citation_usage(
                 c_i, segs_map[cit["seg_index"]], cit["source_anchor"]["char_start"], cit["source_anchor"]["exact_text"]
             )
             cit["usage_role"] = u_role
-            if u_role == "diyuk_wording":
+            if u_role == "diyuk_wording" and not is_unavail_c and cit.get("canonical_excerpt_he"):
                 pt_match = find_pointed_diyuk_substring(cit["source_anchor"]["exact_text"], cit["canonical_excerpt_he"])
                 if pt_match:
                     cit["diyuk_check"]["has_verbal_diyuk"] = True
@@ -1376,9 +1399,11 @@ def upgrade_and_rebuild_global_indexes(extra_audits: list[dict[str, Any]], extra
     blind_cits = 0
     unconf_cits = 0
     blind_pars = 0
+    lic_resolver = slr.SourceLicenseResolver()
 
     for mid, (sp, doc) in sorted(all_shards.items()):
         doc["theme_memberships"] = maamar_theme_map.get(mid, [])
+        slr.enrich_shard_licenses(doc, lic_resolver)
         sp.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
 
         sec_id = doc["section_id"]
@@ -1418,7 +1443,7 @@ def upgrade_and_rebuild_global_indexes(extra_audits: list[dict[str, Any]], extra
         # Reverse sources from citations
         for cit in doc["citations"]:
             st = cit["verification"]["status"]
-            if st == "unconfirmed_marked_circle":
+            if st == "unconfirmed_marked_circle" or cit.get("source_text_available") is False:
                 unconf_cits += 1
                 continue
             if cit["verification"]["method"] == "deterministic_ngram":
@@ -1436,7 +1461,7 @@ def upgrade_and_rebuild_global_indexes(extra_audits: list[dict[str, Any]], extra
                     if hrr.is_curated_composite_ref_he(s_ref, cit.get("display_ref_he", ""))
                     else hrr.resolve_hebrew_ref(s_ref, cit.get("display_ref_he", ""))
                 )
-                loc_dict[s_ref] = {
+                loc_obj: dict[str, Any] = {
                     "sefaria_ref": s_ref,
                     "sefaria_url": cit["sefaria_url"],
                     "display_ref_he": cit_disp,
@@ -1444,6 +1469,14 @@ def upgrade_and_rebuild_global_indexes(extra_audits: list[dict[str, Any]], extra
                     "canonical_snippet_he": cit["canonical_excerpt_he"][:180],
                     "appearances": [],
                 }
+                if cit.get("source_provider") and cit["source_provider"] != "unavailable":
+                    loc_obj["source_provider"] = cit["source_provider"]
+                if cit.get("source_url"):
+                    loc_obj["source_url"] = cit["source_url"]
+                for lk in ("source_license", "source_license_url", "source_version_title"):
+                    if cit.get(lk):
+                        loc_obj[lk] = cit[lk]
+                loc_dict[s_ref] = loc_obj
             loc_dict[s_ref]["appearances"].append(
                 {
                     "maamar_id": mid,
@@ -1466,7 +1499,7 @@ def upgrade_and_rebuild_global_indexes(extra_audits: list[dict[str, Any]], extra
             bk_key = (corp_id, bk_slug, bk_he, bk_ord)
             loc_dict = reverse_sources[bk_key]
             if s_ref not in loc_dict:
-                loc_dict[s_ref] = {
+                par_loc: dict[str, Any] = {
                     "sefaria_ref": s_ref,
                     "sefaria_url": par["sefaria_url"],
                     "display_ref_he": hrr.resolve_hebrew_ref(s_ref, par.get("display_ref_he", "")),
@@ -1474,6 +1507,12 @@ def upgrade_and_rebuild_global_indexes(extra_audits: list[dict[str, Any]], extra
                     "canonical_snippet_he": par["target_excerpt_he"][:180],
                     "appearances": [],
                 }
+                if par.get("source_provider"):
+                    par_loc["source_provider"] = par["source_provider"]
+                for lk in ("source_license", "source_license_url", "source_version_title"):
+                    if par.get(lk):
+                        par_loc[lk] = par[lk]
+                loc_dict[s_ref] = par_loc
             loc_dict[s_ref]["appearances"].append(
                 {
                     "maamar_id": mid,
@@ -1697,6 +1736,12 @@ def upgrade_and_rebuild_global_indexes(extra_audits: list[dict[str, Any]], extra
     rejected_cnt = sum(1 for a in existing_audits.values() if a["verdict"] == "rejected")
     distinct_sections = {d["section_id"] for _, d in all_shards.values()}
 
+    # Rebuild `unresolved_sources.json` from all shards
+    uss.rebuild_unresolved_sources_from_shards(
+        {mid: doc for mid, (_, doc) in all_shards.items()},
+        out_path=DATA_DIR / "unresolved_sources.json",
+    )
+
     manifest_doc = {
         "schema_version": "1.0.0",
         "dataset_stage": "pilot_sections",
@@ -1714,6 +1759,7 @@ def upgrade_and_rebuild_global_indexes(extra_audits: list[dict[str, Any]], extra
             "nikud_pipeline": "דיקטה נקדן רבני + שער בקרת אותיות קשיח (0 שינויי כתיב)",
             "license_note": "Public Domain (נחלת הכלל)",
             "ai_disclosure_he": "מהדורת עיון דיגיטלית: הכותרות, המבואות, מפות הקושיות, הביאורים, המפתחות וההשוואות נערכו בסיוע סוכני בינה מלאכותית ונבדקו מול מאגר ספריא מקומי באמצעות סוכן אימות עצמאי חסר-הקשר (Blind Mashgiach) לרבות בדיקת מסיחים שליליים. מקורות שטרם אומתו במלואם מסומנים בעיגול (○).",
+            "source_licenses": slr.build_manifest_source_licenses([doc for _, doc in all_shards.values()]),
         },
         "verification_summary": {
             "total_sections": len(distinct_sections),
@@ -1734,6 +1780,7 @@ def upgrade_and_rebuild_global_indexes(extra_audits: list[dict[str, Any]], extra
             "themes": "data/themes.json",
             "maamar_shard_pattern": "data/maamarim/{section_id}/{maamar_id}.json",
             "audits": "data/audits/audits.json",
+            "unresolved_sources": "data/unresolved_sources.json",
         },
     }
     (DATA_DIR / "manifest.json").write_text(json.dumps(manifest_doc, ensure_ascii=False, indent=2), encoding="utf-8")

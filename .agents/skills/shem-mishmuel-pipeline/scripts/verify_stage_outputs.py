@@ -37,6 +37,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 import nikud_aligner as na  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
+import unresolved_sources_store as uss  # noqa: E402
 
 RAW_DIR = ROOT / "local_db" / "sefaria_raw"
 NAKDAN_DIR = RAW_DIR / "nakdan"
@@ -753,6 +754,21 @@ def scan_post_merge(run_dir: Path | None = None, require_vague_pass: bool = Fals
     auto-links, girsa variants, and low-nikud segments).
     """
     issues: list[dict[str, Any]] = []
+    placeholder_errors: list[str] = []
+    untracked_unavail_errors: list[str] = []
+
+    unres_path = DATA_DIR / "unresolved_sources.json"
+    unres_by_id: dict[str, dict[str, Any]] = {}
+    if unres_path.exists():
+        try:
+            unres_by_id = {
+                e["unresolved_id"]: e
+                for e in json.loads(unres_path.read_text(encoding="utf-8")).get("entries", [])
+                if isinstance(e, dict) and e.get("unresolved_id")
+            }
+        except Exception:
+            unres_by_id = {}
+
     run_mids: set[str] | None = None
     run_secs: set[str] | None = None
     if run_dir:
@@ -811,24 +827,32 @@ def scan_post_merge(run_dir: Path | None = None, require_vague_pass: bool = Fals
             })
 
         for c in doc["citations"]:
+            cid = c["citation_id"]
+            if uss.is_placeholder_excerpt(c.get("canonical_excerpt_he")):
+                placeholder_errors.append(f"{mid}:{cid} has forbidden placeholder canonical_excerpt_he")
+            if uss.is_forbidden_url(c.get("sefaria_url")):
+                placeholder_errors.append(f"{mid}:{cid} has forbidden generic URL {c.get('sefaria_url')!r}")
             c_err = hrr.validate_display_ref_completeness(c["sefaria_ref"], c["display_ref_he"])
             if c_err:
                 issues.append({
                     "stage": "post-merge",
                     "severity": "investigate",
                     "issue_type": "invalid_or_incomplete_display_ref",
-                    "target_id": f"{mid}:{c['citation_id']} ({c['sefaria_ref']})",
-                    "dedup_key": f"bad_disp_ref:{c['citation_id']}",
+                    "target_id": f"{mid}:{cid} ({c['sefaria_ref']})",
+                    "dedup_key": f"bad_disp_ref:{cid}",
                     "detail": c_err,
                 })
-            if c["verification"]["status"] == "unconfirmed_marked_circle":
+            if c["verification"]["status"] == "unconfirmed_marked_circle" or c.get("source_text_available") is False:
+                uid = c.get("unresolved_source_id") or f"unres-{cid}"
+                if not unres_path.exists() or uid not in unres_by_id:
+                    untracked_unavail_errors.append(f"{mid}:{cid} missing entry '{uid}' in data/unresolved_sources.json")
                 issues.append({
                     "stage": "post-merge",
                     "severity": "investigate",
                     "issue_type": "external_or_unconfirmed_source",
                     "target_id": f"{mid}:seg{c['seg_index']} ({c['display_ref_he']})",
-                    "dedup_key": f"unconfirmed_circle:{c['citation_id']}",
-                    "detail": f"Marked with ○ circle: '{c['source_anchor']['exact_text']}' ({c['display_ref_he']}).",
+                    "dedup_key": f"unconfirmed_circle:{cid}",
+                    "detail": f"Unavailable primary source ({uid}): '{c['source_anchor']['exact_text']}' ({c['display_ref_he']}).",
                 })
 
         for p in doc["parallels"]:
@@ -936,6 +960,17 @@ def scan_post_merge(run_dir: Path | None = None, require_vague_pass: bool = Fals
     added = append_issues(issues)
     write_summary_markdown()
     print(f"POST-MERGE SCAN COMPLETE: {added} new investigation item(s) logged -> {ISSUES_JSONL} & {SUMMARY_MD}")
+
+    if placeholder_errors:
+        print(f"POST-MERGE GATE FAILED: {len(placeholder_errors)} citation(s) contain forbidden placeholder text/URLs:")
+        for pe in placeholder_errors[:15]:
+            print(f"  - {pe}")
+        return 2
+    if untracked_unavail_errors:
+        print(f"POST-MERGE GATE FAILED: {len(untracked_unavail_errors)} unavailable citation(s) missing from data/unresolved_sources.json:")
+        for ue in untracked_unavail_errors[:15]:
+            print(f"  - {ue}")
+        return 2
 
     if require_vague_pass and run_dir:
         inv_p = run_dir / "vague_refs_inventory.json"

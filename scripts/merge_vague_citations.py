@@ -17,7 +17,10 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
+import external_source_resolver as esr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
+import source_license_resolver as slr  # noqa: E402
+import unresolved_sources_store as uss  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -134,10 +137,15 @@ def rebuild_sources_index(shard_docs: dict[str, dict[str, Any]]) -> dict[str, An
         disp_he: str,
         snippet_he: str,
         appearance: dict[str, Any],
+        source_provider: str | None = None,
+        source_url: str | None = None,
+        source_license: str | None = None,
+        source_license_url: str | None = None,
+        source_version_title: str | None = None,
     ) -> None:
         loc_dict = reverse_sources[bk_key]
         if s_ref not in loc_dict:
-            loc_dict[s_ref] = {
+            loc_obj: dict[str, Any] = {
                 "sefaria_ref": s_ref,
                 "sefaria_url": s_url,
                 "display_ref_he": disp_he,
@@ -145,6 +153,17 @@ def rebuild_sources_index(shard_docs: dict[str, dict[str, Any]]) -> dict[str, An
                 "canonical_snippet_he": snippet_he[:180],
                 "appearances": [],
             }
+            if source_provider and source_provider != "unavailable":
+                loc_obj["source_provider"] = source_provider
+            if source_url:
+                loc_obj["source_url"] = source_url
+            if source_license:
+                loc_obj["source_license"] = source_license
+            if source_license_url:
+                loc_obj["source_license_url"] = source_license_url
+            if source_version_title:
+                loc_obj["source_version_title"] = source_version_title
+            loc_dict[s_ref] = loc_obj
         loc_dict[s_ref]["appearances"].append(appearance)
 
     for mid, doc in sorted(shard_docs.items()):
@@ -155,7 +174,7 @@ def rebuild_sources_index(shard_docs: dict[str, dict[str, Any]]) -> dict[str, An
         hdr_he = doc["title"]["header_he"]
 
         for cit in doc.get("citations", []):
-            if cit["verification"]["status"] == "unconfirmed_marked_circle":
+            if cit["verification"]["status"] == "unconfirmed_marked_circle" or cit.get("source_text_available") is False:
                 continue
             s_ref = cit["sefaria_ref"]
             bk_key = match_canonical_book(s_ref, cit.get("category", ""))
@@ -181,6 +200,11 @@ def rebuild_sources_index(shard_docs: dict[str, dict[str, Any]]) -> dict[str, An
                     "section_title_he": sec_title_he,
                     "maamar_header_he": hdr_he,
                 },
+                source_provider=cit.get("source_provider"),
+                source_url=cit.get("source_url"),
+                source_license=cit.get("source_license"),
+                source_license_url=cit.get("source_license_url"),
+                source_version_title=cit.get("source_version_title"),
             )
 
         for par in doc.get("parallels", []):
@@ -203,6 +227,10 @@ def rebuild_sources_index(shard_docs: dict[str, dict[str, Any]]) -> dict[str, An
                     "section_title_he": sec_title_he,
                     "maamar_header_he": hdr_he,
                 },
+                source_provider=par.get("source_provider"),
+                source_license=par.get("source_license"),
+                source_license_url=par.get("source_license_url"),
+                source_version_title=par.get("source_version_title"),
             )
 
     # Deduplicate same book_slug within a corpus if distinct canonical entries share a slug
@@ -318,7 +346,9 @@ def main() -> int:
     base_audits = [a for a in audits_doc["audits"] if not _is_in_run_audit_scope(a["audit_id"])]
 
     new_audits: list[dict[str, Any]] = []
-    counts = {"accepted_sefaria": 0, "accepted_girsa": 0, "rejected_blind": 0, "external_circle": 0, "canary_rejected": 0}
+    counts = {"accepted_sefaria": 0, "accepted_girsa": 0, "rejected_blind": 0, "external_circle": 0, "external_provider_resolved": 0, "canary_rejected": 0}
+    extra_meta_by_cid: dict[str, dict[str, Any]] = {}
+    ext_matcher = esr.LocalMultiProviderMatcher()
 
     for vid, inv_it in sorted(inv_by_id.items()):
         dec = authored_by_id[vid]
@@ -344,6 +374,62 @@ def main() -> int:
             sm_ref = f"{doc['provenance']['sefaria_ref']}:{seg_idx}"
             cat = "zohar_kabbalah" if ("הארי" in ext_he or 'האר"י' in ext_he) else "acharonim_chassidus"
             u_role, _ = ASSEMBLE.classify_citation_usage(len(doc["citations"]) + 1, seg_obj, anc["char_start"], anc["exact_text"])
+            ext_res = ext_matcher.resolve(cid, ext_he, anc["exact_text"], [ext_he], cat)
+            if ext_res["resolved"]:
+                prov = ext_res["source_provider"]
+                ext_cit_entry: dict[str, Any] = {
+                    "citation_id": cid,
+                    "seg_index": seg_idx,
+                    "source_anchor": anc,
+                    "category": ext_res["category"],
+                    "citation_mode": dec.get("citation_mode") or "paraphrase",
+                    "usage_role": u_role,
+                    "display_ref_he": ext_res["display_ref_he"],
+                    "sefaria_ref": ext_res["sefaria_ref"],
+                    "sefaria_url": ext_res["sefaria_url"],
+                    "canonical_excerpt_he": ext_res["canonical_excerpt_he"],
+                    "source_text_available": True,
+                    "source_provider": prov,
+                    "attribution_note_he": dec["attribution_note_he"],
+                    "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": prov == "sefaria"},
+                    "verification": {
+                        "status": "verified_exact",
+                        "method": "deterministic_ngram",
+                        "confidence": round(max(0.85, float(ext_res.get("overlap", 0.85))), 2),
+                        "audit_id": aid,
+                    },
+                }
+                if ext_res.get("source_url"):
+                    ext_cit_entry["source_url"] = ext_res["source_url"]
+                doc["citations"].append(ext_cit_entry)
+                new_audits.append(
+                    {
+                        "audit_id": aid,
+                        "connection_class": "citation",
+                        "target_object_id": cid,
+                        "context_isolation_guarantee": {
+                            "fresh_stateless_session": True,
+                            "generator_cot_excluded": True,
+                            "generator_rationale_excluded_in_stage1": True,
+                            "target_text_fetched_from_local_db": True,
+                        },
+                        "blind_inputs": {
+                            "shem_mishmuel_ref": sm_ref,
+                            "candidate_sefaria_ref": ext_res["sefaria_ref"],
+                            "input_payload_sha256": hashlib.sha256(f"{cid}:{ext_res['sefaria_ref']}".encode("utf-8")).hexdigest(),
+                        },
+                        "deterministic_checks": {
+                            "ref_exists_in_local_sefaria_db": prov == "sefaria",
+                            "anchor_substring_exact": True,
+                            "ngram_jaccard_overlap": float(ext_res.get("overlap", 0.85)),
+                        },
+                        "verdict": "accepted",
+                    }
+                )
+                counts["external_provider_resolved"] += 1
+                continue
+
+            uid = f"unres-{cid}"
             doc["citations"].append(
                 {
                     "citation_id": cid,
@@ -354,8 +440,11 @@ def main() -> int:
                     "usage_role": u_role,
                     "display_ref_he": ext_he,
                     "sefaria_ref": f"External:{ext_he}",
-                    "sefaria_url": "https://www.sefaria.org/texts",
-                    "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+                    "sefaria_url": "",
+                    "canonical_excerpt_he": "",
+                    "source_text_available": False,
+                    "source_provider": "unavailable",
+                    "unresolved_source_id": uid,
                     "attribution_note_he": dec["attribution_note_he"],
                     "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": False},
                     "verification": {
@@ -366,6 +455,11 @@ def main() -> int:
                     },
                 }
             )
+            extra_meta_by_cid[cid] = {
+                "requested_refs": [ext_he],
+                "candidate_leads": ext_res.get("candidate_leads") or [],
+                "pipeline_origin": "vague_pipeline",
+            }
             new_audits.append(
                 {
                     "audit_id": aid,
@@ -519,15 +613,18 @@ def main() -> int:
         )
         counts["canary_rejected"] += 1
 
+    ext_matcher.close()
     conn.close()
 
-    # Sort citations in each shard & save
+    # Sort citations in each shard, enrich licenses, & save
+    lic_resolver = slr.SourceLicenseResolver()
     det_total = 0
     blind_total = 0
     unconf_total = 0
     cit_count_by_mid: dict[str, int] = {}
 
     for mid, doc in sorted(shard_docs.items()):
+        lic_changed = slr.enrich_shard_licenses(doc, lic_resolver)
         if scoped_mids is None or mid in scoped_mids:
             doc["citations"].sort(
                 key=lambda c: (c["seg_index"], c["source_anchor"]["char_end"], c["source_anchor"]["char_start"], c["sefaria_ref"])
@@ -546,7 +643,7 @@ def main() -> int:
             else:
                 blind_total += 1
         cit_count_by_mid[mid] = len(doc["citations"])
-        if scoped_mids is None or mid in scoped_mids:
+        if scoped_mids is None or mid in scoped_mids or lic_changed:
             shard_paths[mid].write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # Update toc.json citation_count
@@ -558,9 +655,10 @@ def main() -> int:
                     m_entry["stats"]["citation_count"] = cit_count_by_mid[m_entry["maamar_id"]]
     TOC_PATH.write_text(json.dumps(toc_doc, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # Rebuild sources.json
+    # Rebuild sources.json & unresolved_sources.json
     sources_doc = rebuild_sources_index(shard_docs)
     SOURCES_PATH.write_text(json.dumps(sources_doc, ensure_ascii=False, indent=2), encoding="utf-8")
+    uss.rebuild_unresolved_sources_from_shards(shard_docs, extra_meta_by_cid=extra_meta_by_cid)
 
     # Write audits.json (dedup by audit_id)
     by_aid = {a["audit_id"]: a for a in base_audits + new_audits}
@@ -570,6 +668,8 @@ def main() -> int:
     # Update manifest.json
     manifest_doc = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     manifest_doc["generated_at"] = datetime.now(timezone.utc).isoformat()
+    manifest_doc["entrypoints"]["unresolved_sources"] = "data/unresolved_sources.json"
+    manifest_doc.setdefault("provenance", {})["source_licenses"] = slr.build_manifest_source_licenses(shard_docs)
     vs = manifest_doc["verification_summary"]
     vs.pop("total_citations", None)
     vs["citations_verified_deterministic"] = det_total

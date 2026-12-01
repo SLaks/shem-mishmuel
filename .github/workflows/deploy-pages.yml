@@ -37,7 +37,7 @@ jobs:
           cp _site/index.html _site/404.html
 
           # Copy only runtime corpus data files needed by the static app
-          cp data/manifest.json data/toc.json data/themes.json _site/data/
+          cp data/manifest.json data/toc.json data/themes.json data/unresolved_sources.json _site/data/
           cp -R data/indexes data/audits data/maamarim _site/data/
 
           # Configure custom domain and disable Jekyll processing
@@ -63,6 +63,7 @@ jobs:
             _site/data/manifest.json \
             _site/data/toc.json \
             _site/data/themes.json \
+            _site/data/unresolved_sources.json \
             _site/data/indexes/topics.json \
             _site/data/indexes/sources.json \
             _site/data/audits/audits.json; do

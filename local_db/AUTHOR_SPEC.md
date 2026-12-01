@@ -15,6 +15,7 @@ Read your assigned input batch file `local_db/packets/batch_XX.json`, and for **
    - Select **strictly from the pre-grounded `candidate_parallels`** provided in that *maamar*'s packet (copy `sefaria_ref` verbatim; never invent refs from memory).
    - Select 1–2 candidates **only** when there is a genuine, substantive conceptual connection. If none of the candidates share a real conceptual mechanism with the *maamar*, emit `[]` rather than forcing a weak association that the blind verifier will reject.
 5. **Safe JSON Serialization**: Write the output via Python `json.dumps(..., ensure_ascii=False, indent=2)` and verify with `json.loads` so Hebrew abbreviations containing double quotes (e.g., `תרע"א`, `רש"י`, `הקב"ה`) are properly escaped.
+6. **Zero Synthetic Placeholders & Rich Attribution for Unavailable Sources**: Never write placeholder sentences or bogus generic `/texts` fallback URLs for unverified/external citations. When an external or oral rabbinic work is not in local Sefaria, supply the exact anchor substring, clear scholarly `display_ref_he` with full work/locus clues, and accurate `biur_he`; `external_source_resolver.py` checks alternative open Hebrew corpora (Hebrew Wikisource, Dicta Library, Otzaria) and `unresolved_sources_store.py` indexes any still-unavailable item into `data/unresolved_sources.json`.
 
 ## Required JSON Structure Per *Maamar*
 

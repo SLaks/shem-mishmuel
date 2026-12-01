@@ -31,6 +31,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 import nikud_aligner as na  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
+import unresolved_sources_store as uss  # noqa: E402
 
 SCHEMA_DIR = ROOT / "schema"
 DATA_DIR = ROOT / "data"
@@ -160,6 +161,7 @@ def main() -> int:
         "sources": load_json(SCHEMA_DIR / "source-index.schema.json"),
         "themes": load_json(SCHEMA_DIR / "themes.schema.json"),
         "audits": load_json(SCHEMA_DIR / "verification-audit.schema.json"),
+        "unresolved_sources": load_json(SCHEMA_DIR / "unresolved-sources.schema.json"),
     }
 
     manifest = load_json(DATA_DIR / "manifest.json")
@@ -169,8 +171,21 @@ def main() -> int:
     themes = load_json(DATA_DIR / "themes.json")
     audit_path = ROOT / manifest["entrypoints"]["audits"]
     audits_doc = load_json(audit_path)
+    unres_rel = manifest.get("entrypoints", {}).get("unresolved_sources", "data/unresolved_sources.json")
+    unres_path = ROOT / unres_rel
+    unresolved_doc: dict[str, Any] = {"entries": [], "summary": {}}
+    if not unres_path.exists():
+        errs.add("manifest.entrypoints", f"Missing unresolved_sources file: {unres_path}")
+    else:
+        unresolved_doc = load_json(unres_path)
+        validate_against_schema(
+            unresolved_doc, schemas["unresolved_sources"], schemas["unresolved_sources"], "unresolved_sources", errs
+        )
 
     validate_against_schema(manifest, schemas["manifest"], schemas["manifest"], "manifest", errs)
+    src_licenses = manifest.get("provenance", {}).get("source_licenses")
+    if not isinstance(src_licenses, list) or not src_licenses:
+        errs.add("manifest.provenance", "Missing non-empty provenance.source_licenses array")
     validate_against_schema(toc, schemas["toc"], schemas["toc"], "toc", errs)
     validate_against_schema(topics, schemas["topics"], schemas["topics"], "topics", errs)
     validate_against_schema(sources, schemas["sources"], schemas["sources"], "sources", errs)
@@ -179,6 +194,12 @@ def main() -> int:
 
     audits_by_id = {a["audit_id"]: a for a in audits_doc.get("audits", [])}
     themes_by_id = {t["theme_id"]: t for t in themes.get("themes", [])}
+    unresolved_by_id = {
+        e["unresolved_id"]: e
+        for e in unresolved_doc.get("entries", [])
+        if isinstance(e, dict) and e.get("unresolved_id")
+    }
+    expected_unresolved_ids: set[str] = set()
 
     maamarim_by_id: dict[str, dict[str, Any]] = {}
     all_citations_by_id: dict[str, tuple[str, dict[str, Any]]] = {}
@@ -418,6 +439,53 @@ def main() -> int:
                     for cit in maamar["citations"]:
                         cid = cit["citation_id"]
                         all_citations_by_id[cid] = (mid, cit)
+                        if uss.is_placeholder_excerpt(cit.get("canonical_excerpt_he")):
+                            errs.add(f"maamar({mid}).cit({cid})", "Forbidden placeholder text in canonical_excerpt_he")
+                        if uss.is_forbidden_url(cit.get("sefaria_url")):
+                            errs.add(f"maamar({mid}).cit({cid})", f"Forbidden generic Sefaria URL '{cit.get('sefaria_url')}'")
+
+                        is_unavail = (
+                            cit.get("source_text_available") is False
+                            or cit["verification"]["status"] == "unconfirmed_marked_circle"
+                            or cit.get("source_provider") == "unavailable"
+                        )
+                        if is_unavail:
+                            if cit.get("source_text_available") is not False:
+                                errs.add(f"maamar({mid}).cit({cid})", "Unavailable citation must set source_text_available=false")
+                            if cit.get("source_provider") != "unavailable":
+                                errs.add(f"maamar({mid}).cit({cid})", "Unavailable citation must set source_provider='unavailable'")
+                            if (cit.get("canonical_excerpt_he") or "") != "":
+                                errs.add(f"maamar({mid}).cit({cid})", "Unavailable citation must leave canonical_excerpt_he empty")
+                            if (cit.get("sefaria_url") or "") != "":
+                                errs.add(f"maamar({mid}).cit({cid})", "Unavailable citation must leave sefaria_url empty")
+                            uid = cit.get("unresolved_source_id") or ""
+                            if not uid:
+                                errs.add(f"maamar({mid}).cit({cid})", "Unavailable citation missing unresolved_source_id")
+                            elif uid not in unresolved_by_id:
+                                errs.add(f"maamar({mid}).cit({cid})", f"unresolved_source_id '{uid}' missing from unresolved_sources.json")
+                            else:
+                                expected_unresolved_ids.add(uid)
+                                u_ent = unresolved_by_id[uid]
+                                if (
+                                    u_ent["citation_id"] != cid
+                                    or u_ent["maamar_id"] != mid
+                                    or u_ent["seg_index"] != cit["seg_index"]
+                                    or u_ent["source_anchor"] != cit["source_anchor"]
+                                ):
+                                    errs.add(f"maamar({mid}).cit({cid})", f"Unresolved entry '{uid}' metadata mismatch with citation")
+                        else:
+                            if not (cit.get("canonical_excerpt_he") or "").strip():
+                                errs.add(f"maamar({mid}).cit({cid})", "Available citation has empty canonical_excerpt_he")
+                            if "unresolved_source_id" in cit:
+                                errs.add(f"maamar({mid}).cit({cid})", "Available citation must not carry unresolved_source_id")
+                            prov = cit.get("source_provider", "sefaria")
+                            if prov == "sefaria" and not (cit.get("sefaria_url") or "").startswith("https://www.sefaria.org/"):
+                                errs.add(f"maamar({mid}).cit({cid})", "Sefaria citation missing valid sefaria_url")
+                            if prov != "sefaria" and not (cit.get("source_url") or cit.get("sefaria_url")):
+                                errs.add(f"maamar({mid}).cit({cid})", f"Non-Sefaria citation ({prov}) missing source_url")
+                            if not (cit.get("source_license") or "").strip():
+                                errs.add(f"maamar({mid}).cit({cid})", "Available citation missing non-empty source_license")
+
                         cit_err = hrr.validate_display_ref_completeness(cit["sefaria_ref"], cit["display_ref_he"])
                         if cit_err:
                             errs.add(f"maamar({mid}).cit({cid})", cit_err)
@@ -452,12 +520,16 @@ def main() -> int:
                                     errs.add(f"maamar({mid}).cit({cid})", f"Unconfirmed citation has verdict {verdict}")
                             elif not verdict.startswith("accepted"):
                                 errs.add(f"maamar({mid}).cit({cid})", f"Audit '{aid}' not accepted ({verdict})")
+                            elif not audits_by_id[aid].get("context_isolation_guarantee", {}).get("target_text_fetched_from_local_db"):
+                                errs.add(f"maamar({mid}).cit({cid})", f"Accepted audit '{aid}' has target_text_fetched_from_local_db=false")
 
                     for par in maamar["parallels"]:
                         pid = par["parallel_id"]
                         all_parallels_by_id[pid] = (mid, par)
                         if not par["footnote_he"].strip():
                             errs.add(f"maamar({mid}).par({pid})", "Blank footnote_he")
+                        if not (par.get("source_license") or "").strip():
+                            errs.add(f"maamar({mid}).par({pid})", "Parallel footnote missing non-empty source_license")
                         par_err = hrr.validate_display_ref_completeness(par["sefaria_ref"], par["display_ref_he"])
                         if par_err:
                             errs.add(f"maamar({mid}).par({pid})", par_err)
@@ -524,6 +596,12 @@ def main() -> int:
     for pid in all_parallels_by_id:
         if pid not in indexed_refs:
             errs.add("sources.json", f"Parallel '{pid}' missing from reverse source index")
+
+    orphan_unres = sorted(set(unresolved_by_id) - expected_unresolved_ids)
+    if orphan_unres:
+        errs.add("unresolved_sources.json", f"Orphan unresolved_sources entries not referenced by any shard: {orphan_unres[:10]}")
+    if unresolved_doc.get("summary", {}).get("total_unresolved_citations") != len(unresolved_doc.get("entries", [])):
+        errs.add("unresolved_sources.json", "summary.total_unresolved_citations does not match len(entries)")
 
     for top in topics.get("topics", []):
         for occ in top["occurrences"]:

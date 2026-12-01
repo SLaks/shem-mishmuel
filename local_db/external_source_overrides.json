@@ -1,0 +1,6 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Manual verified source text overrides for citations absent from Sefaria/open corpora. Key entries under 'by_unresolved_id' (e.g. 'unres-cit-...') or 'by_source_key' with source_provider, display_ref_he, canonical_excerpt_he, source_url/sefaria_ref, and optional source_license/source_license_url/source_version_title/source_version_url, then run: python scripts/apply_external_source_fixes.py",
+  "by_unresolved_id": {},
+  "by_source_key": {}
+}

@@ -127,7 +127,8 @@ def main() -> int:
                 ex = cit["exact_text"]
                 ov = float(cit.get("overlap", 0.0))
 
-                if cit.get("is_external"):
+                is_unavailable = bool(cit.get("is_external")) or (cit.get("source_text_available") is False)
+                if is_unavailable:
                     aid = f"aud-{obj_id}"
                     det_audits.append(
                         {
@@ -138,7 +139,7 @@ def main() -> int:
                                 "fresh_stateless_session": True,
                                 "generator_cot_excluded": True,
                                 "generator_rationale_excluded_in_stage1": True,
-                                "target_text_fetched_from_local_db": True,
+                                "target_text_fetched_from_local_db": False,
                             },
                             "blind_inputs": {
                                 "shem_mishmuel_ref": sm_seg_ref,
@@ -165,6 +166,7 @@ def main() -> int:
                     and not (cit.get("diyuk") or "").strip()
                 ):
                     aid = f"aud-{obj_id}"
+                    provider = str(cit.get("source_provider") or "sefaria")
                     det_audits.append(
                         {
                             "audit_id": aid,
@@ -179,10 +181,10 @@ def main() -> int:
                             "blind_inputs": {
                                 "shem_mishmuel_ref": sm_seg_ref,
                                 "candidate_sefaria_ref": sref,
-                                "input_payload_sha256": sha256_str(f"{ex}||{cit['canonical_excerpt_he']}"),
+                                "input_payload_sha256": sha256_str(f"{ex}||{cit.get('canonical_excerpt_he', '')}"),
                             },
                             "deterministic_checks": {
-                                "ref_exists_in_local_sefaria_db": True,
+                                "ref_exists_in_local_sefaria_db": provider == "sefaria",
                                 "anchor_substring_exact": True,
                                 "ngram_jaccard_overlap": ov,
                             },

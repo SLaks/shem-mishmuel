@@ -42,7 +42,38 @@
         "sefaria_index_title": { "type": "string" },
         "nikud_pipeline": { "type": "string" },
         "license_note": { "type": "string" },
-        "ai_disclosure_he": { "type": "string" }
+        "ai_disclosure_he": { "type": "string" },
+        "source_licenses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "provider_id",
+              "name_he",
+              "name_en",
+              "license_summary_he",
+              "license_summary_en",
+              "license_url",
+              "attribution_url",
+              "item_count"
+            ],
+            "properties": {
+              "provider_id": { "type": "string" },
+              "name_he": { "type": "string" },
+              "name_en": { "type": "string" },
+              "license_summary_he": { "type": "string" },
+              "license_summary_en": { "type": "string" },
+              "license_url": { "type": "string", "pattern": "^https?://" },
+              "attribution_url": { "type": "string", "pattern": "^https?://" },
+              "item_count": { "type": "integer", "minimum": 0 },
+              "license_breakdown": {
+                "type": "object",
+                "additionalProperties": { "type": "integer", "minimum": 0 }
+              }
+            }
+          }
+        }
       }
     },
     "verification_summary": {
@@ -76,14 +107,15 @@
     "entrypoints": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["toc", "topic_index", "source_index", "themes", "maamar_shard_pattern", "audits"],
+      "required": ["toc", "topic_index", "source_index", "themes", "maamar_shard_pattern", "audits", "unresolved_sources"],
       "properties": {
         "toc": { "type": "string" },
         "topic_index": { "type": "string" },
         "source_index": { "type": "string" },
         "themes": { "type": "string" },
         "maamar_shard_pattern": { "type": "string" },
-        "audits": { "type": "string" }
+        "audits": { "type": "string" },
+        "unresolved_sources": { "type": "string" }
       }
     }
   }

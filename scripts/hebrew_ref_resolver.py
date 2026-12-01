@@ -18,6 +18,7 @@ validation mode) if any reference cannot be resolved completely into Hebrew.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sqlite3
@@ -33,6 +34,24 @@ ASCII_ALPHA_RE = re.compile(r"[A-Za-z]")
 DOUBLE_SPACE_RE = re.compile(r"\s{2,}")
 HEB_CHAR_RE = re.compile(r"[\u05D0-\u05EA]")
 HTML_RE = re.compile(r"<[^>]+>")
+
+EXTERNAL_REF_PREFIXES: tuple[str, ...] = (
+    "External:",
+    "Wikisource:",
+    "Dicta:",
+    "Otzaria:",
+    "HebrewBooks:",
+    "Curated:",
+)
+
+
+def strip_external_ref_prefix(sefaria_ref: str) -> tuple[str | None, str]:
+    """Return `(provider_prefix, inner_hebrew_ref)` if `sefaria_ref` uses an external provider tag."""
+    s = (sefaria_ref or "").strip()
+    for pref in EXTERNAL_REF_PREFIXES:
+        if s.startswith(pref):
+            return pref[:-1], s[len(pref):].strip()
+    return None, s
 
 # Modern / academic / duplicate English editions excluded from classical citation grounding
 NON_CLASSICAL_BLACKLIST: tuple[str, ...] = (
@@ -71,6 +90,13 @@ CORPUS_META: dict[str, tuple[str, int]] = {
 
 EXACT_REF_OVERRIDES: dict[str, str] = {
     "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving": "תפילת על הנסים לחנוכה",
+    "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving, Al HaNissim": "תפילת על הנסים לחנוכה (נוסח אשכנז)",
+    "Siddur Ashkenaz, Festivals, Chanukah, Candle Lighting, Ma'oz Tzur": "סידור אשכנז, חנוכה, פיוט מעוז צור",
+    "Siddur Ashkenaz, Festivals, Chanukah, Candle Lighting, Hanerot Halalu": "סידור אשכנז, חנוכה, הנרות הללו",
+    "Siddur Ashkenaz, Festivals, Hallel": "סידור אשכנז, הלל",
+    "Siddur Sefard, Chanukah, Ma'oz Tzur": "סידור ספרד, חנוכה, מעוז צור",
+    "Siddur Sefard, Chanukah, Hanerot Halalu": "סידור ספרד, חנוכה, הנרות הללו",
+    "Maoz Tzur": "פיוט מעוז צור",
     "Avodat Yisrael, Sefer Bereshit, Teachings on Chanukah 1": "עבודת ישראל, ספר בראשית, דרושים לחנוכה א׳",
     "Beit Yaakov on Torah, Vayeshev 10:1-10": "בית יעקב על התורה, פרשת וישב י׳:א׳–י׳",
     "Bnei Yissaschar, Kislev and Tevet 3:14:1": "בני יששכר, מאמרי חדשי כסלו וטבת ג׳:י״ד:א׳",
@@ -805,6 +831,23 @@ CANONICAL_PREFIX_HE: dict[str, str] = {
     "Sichat Malakhei HaSharet": "שיחת מלאכי השרת",
     "Siddur Sefard": "סידור ספרד",
     "Siddur Ashkenaz": "סידור אשכנז",
+    "Maoz Tzur": "פיוט מעוז צור",
+    "Ma'oz Tzur": "פיוט מעוז צור",
+    "Taalumot Chokhmah on Ecclesiastes": "תעלומות חכמה על קהלת",
+    "Taalumot Chokhmah": "תעלומות חכמה",
+    "Pesach Haggadah": "הגדה של פסח",
+    "Pesach Haggadah, Maggid": "הגדה של פסח, מגיד",
+    "Machzor Rosh Hashanah Ashkenaz": "מחזור ראש השנה (אשכנז)",
+    "Machzor Rosh Hashanah": "מחזור ראש השנה",
+    "Sefer Mitzvot Gadol": 'ספר מצוות גדול (סמ"ג)',
+    "Sefer Mitzvot Gadol, Positive Commandments": 'ספר מצוות גדול (סמ"ג), מצוות עשה',
+    "Sefer Mitzvot Gadol, Negative Commandments": 'ספר מצוות גדול (סמ"ג), מצוות לא תעשה',
+    "Sefer Mitzvot Gadol, Rabbinic Commandments": 'ספר מצוות גדול (סמ"ג), מצוות דרבנן',
+    "Duties of the Heart, Fifth Treatise on Devotion of All Deeds": "חובות הלבבות, שער יחוד המעשה",
+    "Duties of the Heart, Fifth Treatise on Devotion": "חובות הלבבות, שער יחוד המעשה",
+    "Pnei Yehoshua": "פני יהושע",
+    "Chiddushei HaRan": 'חידושי הר"ן',
+    "Ritva": 'ריטב"א',
     "Zakhor VeShamor": "זכור ושמור",
 }
 
@@ -981,7 +1024,19 @@ BOOK_ORDER_META: dict[str, tuple[str, str | None, str, int]] = {
     "Sha'agat Aryeh": ("chassidus_acharonim", "shaagat-aryeh", "שאגת אריה", 22),
     "Panim Yafot": ("chassidus_acharonim", "panim-yafot", "פנים יפות", 23),
     "Megillat Antiochus": ("midrash_aggadah", "megillat-antiochus", "מגילת אנטיוכוס", 25),
+    "Otzar Midrashim": ("midrash_aggadah", "otzar-midrashim", "אוצר מדרשים", 26),
     "Sefer HaYashar": ("rishonim", "sefer-hayashar", "ספר הישר", 19),
+    "Sefer Mitzvot Gadol": ("rishonim", "sefer-mitzvot-gadol", 'ספר מצוות גדול (סמ"ג)', 8),
+    "Sefer HaIttur": ("rishonim", "sefer-haittur", "ספר העיטור", 10),
+    "Siddur Ashkenaz": ("rishonim", "siddur-ashkenaz", "סידור ותפילה", 21),
+    "Siddur Sefard": ("rishonim", "siddur-sefard", "סידור ותפילה", 21),
+    "Maoz Tzur": ("rishonim", "piyut-maoz-tzur", "פיוט מעוז צור", 21),
+    "Ma'oz Tzur": ("rishonim", "piyut-maoz-tzur", "פיוט מעוז צור", 21),
+    "Taalumot Chokhmah": ("chassidus_acharonim", "taalumot-chokhmah", "תעלומות חכמה", 24),
+    "Pesach Haggadah": ("rishonim", "pesach-haggadah", "הגדה של פסח", 22),
+    "Machzor Rosh Hashanah": ("rishonim", "machzor-rosh-hashanah", "מחזור ראש השנה", 23),
+    "Sha'arei Orah": ("zohar_kabbalah", "shaarei-orah", "שערי אורה", 15),
+    "Shaarei Orah": ("zohar_kabbalah", "shaarei-orah", "שערי אורה", 15),
     # Chassidus & Acharonim
     "Shenei Luchot HaBerit": ("chassidus_acharonim", "shenei-luchot-haberit", "שני לוחות הברית (של\"ה)", 1),
     "Shenei Luchot HaBrit": ("chassidus_acharonim", "shenei-luchot-haberit", "שני לוחות הברית (של\"ה)", 1),
@@ -1022,8 +1077,11 @@ _PREFIX_HE_MAP: dict[str, str] = {}
 
 def is_non_classical_ref(sefaria_ref: str) -> bool:
     """Return True if a Sefaria ref belongs to a blacklisted modern/duplicate work."""
+    ext_prov, _ = strip_external_ref_prefix(sefaria_ref)
+    if ext_prov is not None:
+        return False
     low = (sefaria_ref or "").strip().lower()
-    if not low or low.startswith("external:"):
+    if not low:
         return False
     return any(tok in low for tok in NON_CLASSICAL_BLACKLIST)
 
@@ -1387,7 +1445,7 @@ def validate_display_ref_completeness(sefaria_ref: str, display_ref_he: str) -> 
         return f"English ASCII letters remain in display_ref_he '{disp}' for '{sref}'"
     if DOUBLE_SPACE_RE.search(disp):
         return f"Double spaces in display_ref_he '{disp}' for '{sref}'"
-    if sref.startswith("External:") or sref.startswith("Siddur Ashkenaz,"):
+    if strip_external_ref_prefix(sref)[0] is not None or sref.startswith(("Siddur Ashkenaz,", "Siddur Sefard,", "Machzor ", "Pesach Haggadah")):
         return None
     if is_non_classical_ref(sref):
         return f"Blacklisted non-classical work in sefaria_ref '{sref}'"
@@ -1428,11 +1486,11 @@ def resolve_hebrew_ref(sefaria_ref: str, fallback_he: str = "", allow_book_fallb
     if not sref:
         raise ValueError("Empty sefaria_ref")
 
-    if sref.startswith("External:"):
-        ext = sref[len("External:"):].strip()
-        if not ext or ASCII_ALPHA_RE.search(ext):
-            raise ValueError(f"Invalid External ref '{sref}'")
-        return DOUBLE_SPACE_RE.sub(" ", ext)
+    ext_prov, ext_body = strip_external_ref_prefix(sref)
+    if ext_prov is not None:
+        if not ext_body or ASCII_ALPHA_RE.search(ext_body):
+            raise ValueError(f"Invalid {ext_prov} ref '{sref}'")
+        return DOUBLE_SPACE_RE.sub(" ", ext_body)
 
     if sref in EXACT_REF_OVERRIDES:
         return EXACT_REF_OVERRIDES[sref]
@@ -1455,10 +1513,11 @@ def resolve_hebrew_ref(sefaria_ref: str, fallback_he: str = "", allow_book_fallb
         if validate_display_ref_completeness(sref, cand) is None:
             return cand
 
-    # Check exact local Sefaria cache match next
+    # Check exact local Sefaria cache match next (unless cache stripped numeric sec_tail!)
     if sref in _EXACT_HE_REFS:
         cand = _normalize_hebrew_ref(_EXACT_HE_REFS[sref], sref)
-        if validate_display_ref_completeness(sref, cand) is None:
+        cache_tail_has_locus = bool(re.search(r"[׳״]", cand.split(",")[-1]))
+        if (not sec_tail or cache_tail_has_locus) and validate_display_ref_completeness(sref, cand) is None:
             return cand
 
     # Resolve hierarchically via tables, commentator rule, comma-composition & cached index schemas
@@ -1502,6 +1561,53 @@ def slugify_book(prefix: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", prefix.lower()).strip("-") or "source"
 
 
+EXTERNAL_HE_BOOK_META: list[tuple[str, tuple[str, str, str, int]]] = [
+    ("פיוט מעוז צור", ("rishonim", "piyut-maoz-tzur", "פיוט מעוז צור", 24)),
+    ("מעוז צור", ("rishonim", "piyut-maoz-tzur", "פיוט מעוז צור", 24)),
+    ("פיוט לכה דודי", ("rishonim", "piyut-lekha-dodi", "פיוט לכה דודי", 25)),
+    ("פיוט יום ליבשה", ("rishonim", "piyut-yom-leyabasha", "פיוט יום ליבשה", 26)),
+    ("נוסח הנרות הללו", ("rishonim", "hanerot-halalu", "נוסח הנרות הללו", 27)),
+    ("הגדה של פסח", ("rishonim", "pesach-haggadah", "הגדה של פסח", 22)),
+    ("זמירות שבת", ("rishonim", "zemirot-shabbat", "זמירות שבת", 28)),
+    ("תפילת", ("rishonim", "tefillah-siddur", "סידור ותפילה", 21)),
+    ("ברכת", ("rishonim", "tefillah-siddur", "סידור ותפילה", 21)),
+    ("מחזור", ("rishonim", "machzor-rosh-hashanah", "מחזור ראש השנה", 23)),
+    ("סידור", ("rishonim", "tefillah-siddur", "סידור ותפילה", 21)),
+    ("פני יהושע", ("chassidus_acharonim", "pnei-yehoshua", "פני יהושע", 21)),
+    ('חידושי הר"ן', ("rishonim", "chiddushei-haran", 'חידושי הר"ן', 6)),
+    ('ריטב"א', ("rishonim", "ritva", 'ריטב"א', 6)),
+    ("מלחמת השם", ("rishonim", "milchemet-hashem", "מלחמת השם", 6)),
+    ('ספר מצוות גדול', ("rishonim", "sefer-mitzvot-gadol", 'ספר מצוות גדול (סמ"ג)', 8)),
+    ("ספר העיטור", ("rishonim", "sefer-haittur", "ספר העיטור", 10)),
+    ('ב"ח', ("rishonim", "bach", 'ב"ח', 12)),
+    ("דרישה", ("rishonim", "derishah", "דרישה", 13)),
+    ("שאגת אריה", ("chassidus_acharonim", "shaagat-aryeh", "שאגת אריה", 22)),
+    ("ספר יוסיפון", ("acharonim_chassidus", "sefer-yosippon", "ספר יוסיפון", 30)),
+    ("פירוש הרמ\"ז", ("zohar_kabbalah", "perush-haramaz", 'פירוש הרמ"ז', 16)),
+    ("עשרה מאמרות", ("zohar_kabbalah", "asarah-maamarot", "עשרה מאמרות", 17)),
+    ("מאמר חקור דין", ("zohar_kabbalah", "chikur-din", "ספר חקור דין", 18)),
+    ("ספר חקור דין", ("zohar_kabbalah", "chikur-din", "ספר חקור דין", 18)),
+    ("זוהר הקדוש", ("zohar_kabbalah", "zohar", "זוהר הקדוש", 1)),
+    ("פרי עץ חיים", ("zohar_kabbalah", "pri-etz-chaim", "פרי עץ חיים", 4)),
+    ("שער הכוונות", ("zohar_kabbalah", "sha-ar-hakavanot", "שער הכוונות", 5)),
+    ("שער הפסוקים", ("zohar_kabbalah", "sha-ar-hapesukim", "שער הפסוקים", 6)),
+    ("ליקוטי תורה להאריז\"ל", ("zohar_kabbalah", "likkutei-torah-arizal", 'ליקוטי תורה להאריז"ל', 19)),
+    ("תעלומות חכמה", ("rishonim", "taalumot-chokhmah", "תעלומות חכמה", 29)),
+    ("אוצר מדרשים", ("midrash_aggadah", "otzar-midrashim", "אוצר מדרשים", 26)),
+    ("מדרש תנחומא", ("midrash_aggadah", "midrash-tanchuma", "מדרש תנחומא", 11)),
+    ("פסיקתא רבתי", ("midrash_aggadah", "pesikta-rabbati", "פסיקתא רבתי", 13)),
+    ("מכילתא דרבי ישמעאל", ("midrash_halacha", "mekhilta-derabbi-yishmael", "מכילתא דרבי ישמעאל", 1)),
+    ("ספרא", ("midrash_halacha", "sifra", "ספרא", 3)),
+    ("רמב\"ם", ("rishonim", "mishneh-torah", 'רמב"ם משנה תורה', 7)),
+    ("רמב\"ן", ("rishonim", "ramban-on-torah", 'רמב"ן על התורה', 4)),
+    ("תוספות", ("rishonim", "tosafot-on-shabbat", "תוספות", 3)),
+    ("אבני נזר", ("chassidus_acharonim", "avnei-nezer", "אבני נזר", 31)),
+    ("חידושי הרי\"ם", ("chassidus_acharonim", "chiddushei-harim", 'חידושי הרי"ם', 7)),
+    ("עבודת ישראל", ("chassidus_acharonim", "avodat-yisrael", "עבודת ישראל", 2)),
+    ("קול שמחה", ("chassidus_acharonim", "kol-simchah", "קול שמחה", 32)),
+]
+
+
 def resolve_book_meta(sefaria_ref: str, fallback_category: str = "") -> tuple[str, str, str, int]:
     """
     Map a Sefaria ref onto canonical `(corpus_id, book_slug, book_title_he, canonical_order)`
@@ -1510,6 +1616,23 @@ def resolve_book_meta(sefaria_ref: str, fallback_category: str = "") -> tuple[st
     """
     _load_local_cache()
     sref = (sefaria_ref or "").strip()
+    ext_prov, ext_body = strip_external_ref_prefix(sref)
+    if ext_prov is not None:
+        for pref_he, meta_t in sorted(EXTERNAL_HE_BOOK_META, key=lambda kv: len(kv[0]), reverse=True):
+            if ext_body == pref_he or ext_body.startswith(pref_he + " ") or ext_body.startswith(pref_he + ","):
+                corp_m, slug_m, bk_m, ord_m = meta_t
+                if corp_m == "acharonim_chassidus":
+                    corp_m = "chassidus_acharonim"
+                return corp_m, slug_m, bk_m, ord_m
+        bk_clean = re.split(r",|\s+[א-ת]+(?:׳|״)|\s+\d", ext_body)[0].strip() or ext_body
+        if ASCII_ALPHA_RE.search(bk_clean):
+            bk_clean = "מקור תורני"
+        fb = (fallback_category or "").strip()
+        corp_fb = "chassidus_acharonim" if fb in ("acharonim_chassidus", "chassidus_acharonim", "") else fb
+        if corp_fb not in CORPUS_META:
+            corp_fb = "chassidus_acharonim"
+        h_slug = "ext-" + hashlib.sha1(bk_clean.encode("utf-8")).hexdigest()[:8]
+        return corp_fb, h_slug, bk_clean, 550
     for pref, (corp_id, slug_ovr, bk_he, bk_ord) in SORTED_BOOK_META_PREFIXES:
         if sref == pref or (
             sref.startswith(pref) and (pref.endswith(" ") or (len(sref) > len(pref) and sref[len(pref)] in (" ", ",", ":")))
@@ -1567,7 +1690,8 @@ def resolve_book_meta(sefaria_ref: str, fallback_category: str = "") -> tuple[st
 def citation_category_for_ref(sefaria_ref: str, fallback_cat: str = "") -> str:
     """Map a Sefaria ref into the CitationEntry.category schema enum."""
     sref = (sefaria_ref or "").strip()
-    if sref.startswith("External:"):
+    ext_prov, _ = strip_external_ref_prefix(sref)
+    if ext_prov is not None:
         fb = (fallback_cat or "").strip()
         return "acharonim_chassidus" if fb == "chassidus_acharonim" else (fb or "acharonim_chassidus")
     corp_id, _, _, _ = resolve_book_meta(sref, fallback_cat)
@@ -1608,7 +1732,15 @@ def _run_self_test() -> int:
         ("Proverbs 10:25", "משלי י׳:כ״ה"),
         ("I Samuel 2:9", "שמואל א ב׳:ט׳"),
         ("Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving", "תפילת על הנסים לחנוכה"),
+        ("Siddur Sefard, Chanukah, Ma'oz Tzur", "סידור ספרד, חנוכה, מעוז צור"),
+        ("Maoz Tzur", "פיוט מעוז צור"),
+        ("Ma'oz Tzur 4", "פיוט מעוז צור ד׳"),
+        ("Taalumot Chokhmah on Ecclesiastes 9:1", "תעלומות חכמה על קהלת ט׳:א׳"),
+        ("Zohar, Vayera 12:1", "זוהר הקדוש, וירא י״ב:א׳"),
         ("External:ספר מצוות גדול (סמ\"ג)", "ספר מצוות גדול (סמ\"ג)"),
+        ("Wikisource:פיוט מעוז צור", "פיוט מעוז צור"),
+        ("Dicta:פני יהושע על שבת כ״א ע״ב", "פני יהושע על שבת כ״א ע״ב"),
+        ("Duties of the Heart, Fifth Treatise on Devotion of All Deeds 5", "חובות הלבבות, שער יחוד המעשה ה׳"),
     ]
     failures: list[str] = []
     for sref, expected in tests:
@@ -1620,6 +1752,8 @@ def _run_self_test() -> int:
     assert citation_category_for_ref("Esther Rabbah 1:10", "tanach") == "midrash_aggadah"
     assert resolve_book_meta("Bereishit Rabbah 84:3")[1] == "bereshit-rabbah"
     assert resolve_book_meta("Bereshit Rabbah 89:6")[1] == "bereshit-rabbah"
+    assert resolve_book_meta("Wikisource:פיוט מעוז צור", "rishonim")[1] == "piyut-maoz-tzur"
+    assert resolve_book_meta("Dicta:ספר אלמוני פלמוני", "rishonim")[1].startswith("ext-")
     assert is_non_classical_ref("Sermons Unto My People, Chanuka, Purim, and Special Shabbatot 2:1")
     assert is_non_classical_ref("Moreh Nevukhei HaZeman, Gate 11; Inquiry of the Ancestors 7:25")
     assert is_non_classical_ref("Ein Yaakov (Glick Edition), Yoma 3:20")

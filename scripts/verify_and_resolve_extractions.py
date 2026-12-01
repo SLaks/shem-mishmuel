@@ -26,8 +26,11 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import citation_zone_matcher as czm  # noqa: E402
+import external_source_resolver as esr  # noqa: E402
+import fetch_tanach_and_refs as ftr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
+import unresolved_sources_store as uss  # noqa: E402
 
 RUN_DIR = ROOT / "local_db" / "runs" / "citation_completeness_96"
 BATCHES_DIR = RUN_DIR / "extract_batches"
@@ -49,68 +52,7 @@ STRICT_EXPLICIT_KINDS = {"rashi", "ramban", "tosafot", "rambam", "yerushalmi", "
 
 
 def ref_aliases(sref: str) -> list[str]:
-    s = (sref or "").strip().rstrip(".,;: ")
-    out = [s]
-    prefix_repls = [
-        ("Bereshit Rabbah ", "Bereishit Rabbah "),
-        ("Bereishit Rabbah ", "Bereshit Rabbah "),
-        ("Pri Tzadik", "Peri Tzadik"),
-        ("Peri Tzadik", "Pri Tzadik"),
-        ("Berakhot ", "Berachot "),
-        ("Berachot ", "Berakhot "),
-        ("Ta'anit ", "Taanit "),
-        ("Taanit ", "Ta'anit "),
-        ("Avot ", "Pirkei Avot "),
-        ("Avot ", "Mishnah Avot "),
-        ("Tamid ", "Mishnah Tamid "),
-        ("Chagigah", "Chagiga"),
-        ("1 Samuel", "I Samuel"),
-        ("2 Samuel", "II Samuel"),
-        ("1 Kings", "I Kings"),
-        ("2 Kings", "II Kings"),
-        ("1 Chronicles", "I Chronicles"),
-        ("2 Chronicles", "II Chronicles"),
-        ("Kohelet", "Ecclesiastes"),
-        ("Tehillim", "Psalms"),
-        ("Mishlei", "Proverbs"),
-        ("Shir HaShirim", "Song of Songs"),
-        ("Shulchan Aruch, ", "Shulchan Arukh, "),
-        ("Shulchan Arukh, ", "Shulchan Aruch, "),
-        ("Pesikta d'Rav Kahana", "Pesikta DeRav Kahana"),
-        ("Mekhilta d'Rabbi Yishmael", "Mekhilta DeRabbi Yishmael"),
-        ("Avot d'Rabbi Natan", "Avot DeRabbi Natan"),
-        ("Avot D'Rabbi Natan", "Avot DeRabbi Natan"),
-        ("Masekhet Soferim", "Tractate Soferim"),
-        ("Baal HaTurim", "Ba'al HaTurim"),
-        ("Zohar, Naso", "Zohar, Nasso"),
-        ("Zohar, Ki Tetzei", "Zohar, Ki Teitzei"),
-        ("Sifra, Baraita d'Rabbi Yishmael", "Sifra, Baraita DeRabbi Yishmael"),
-        ("Gur Aryeh on Numbers", "Gur Aryeh on Bamidbar"),
-        ("Mishneh Torah, Substituted Offerings ", "Mishneh Torah, Substitution "),
-        ("Mishneh Torah, Wounding and Damaging ", "Mishneh Torah, One Who Injures a Person or Property "),
-        ("Mishneh Torah, Vessels of the Sanctuary ", "Mishneh Torah, Vessels of the Sanctuary and Those Who Serve Therein "),
-        ("Chiddushei Aggadot, ", "Chiddushei Agadot on "),
-        ("Chiddushei Aggadot on ", "Chiddushei Agadot on "),
-        ("Chiddushei Aggadot on ", "Chidushei Agadot on "),
-    ]
-    for a, b in prefix_repls:
-        if s.startswith(a):
-            out.append(b + s[len(a):])
-    # Internal replacements (e.g. Orach Chaim <-> Orach Chayim, Yoreh Deah <-> Yoreh De'ah)
-    extra: list[str] = []
-    for cand in list(out):
-        if "Orach Chaim" in cand:
-            extra.append(cand.replace("Orach Chaim", "Orach Chayim"))
-        if "Orach Chayim" in cand:
-            extra.append(cand.replace("Orach Chayim", "Orach Chaim"))
-        if "Yoreh Deah" in cand:
-            extra.append(cand.replace("Yoreh Deah", "Yoreh De'ah"))
-        if "d'Rabbi" in cand:
-            extra.append(cand.replace("d'Rabbi", "DeRabbi"))
-        if "d'Rav" in cand:
-            extra.append(cand.replace("d'Rav", "DeRav"))
-    out.extend(extra)
-    return list(dict.fromkeys(x for x in out if x))
+    return ftr.ref_aliases(sref)
 
 
 def snap_word_span(tokens: list[dict[str, Any]], w0: int, w1: int, sw: str = "", ew: str = "") -> tuple[int, int] | None:
@@ -661,9 +603,10 @@ def run_resolve_refs() -> int:
         return None
 
     resolved_all: dict[str, dict[str, Any]] = {}
-    stats = {"total": 0, "sqlite_resolved": 0, "external": 0, "rescued_or_sub": 0, "dropped_missing": 0}
+    stats = {"total": 0, "sqlite_resolved": 0, "external": 0, "ext_provider_resolved": 0, "rescued_or_sub": 0, "dropped_missing": 0}
     label_errors: list[str] = []
     missing_report: list[dict[str, str]] = []
+    ext_matcher = esr.LocalMultiProviderMatcher()
 
     for mid, segs_dict in sorted(norm_data.items()):
         resolved_all[mid] = {}
@@ -686,16 +629,41 @@ def run_resolve_refs() -> int:
                         cat = "rishonim"
                     elif "פסיקתא" in ext_title or "ילקוט" in ext_title or "מדרש" in ext_title:
                         cat = "midrash_aggadah"
+
+                    ext_res = ext_matcher.resolve(f"ext-{mid}-s{s_key}", ext_title, ex, [sref], cat)
+                    if ext_res["resolved"]:
+                        new_cits.append(
+                            {
+                                **cit,
+                                "sefaria_ref": ext_res["sefaria_ref"],
+                                "sefaria_url": ext_res["sefaria_url"],
+                                "source_url": ext_res.get("source_url", ""),
+                                "display_ref_he": ext_res["display_ref_he"],
+                                "category": ext_res["category"],
+                                "canonical_excerpt_he": ext_res["canonical_excerpt_he"],
+                                "overlap": ext_res["overlap"],
+                                "is_external": False,
+                                "source_text_available": True,
+                                "source_provider": ext_res["source_provider"],
+                            }
+                        )
+                        stats["ext_provider_resolved"] += 1
+                        continue
+
                     new_cits.append(
                         {
                             **cit,
                             "sefaria_ref": f"External:{ext_title}",
-                            "sefaria_url": "https://www.sefaria.org/texts",
+                            "sefaria_url": "",
                             "display_ref_he": ext_title,
                             "category": cat,
-                            "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+                            "canonical_excerpt_he": "",
                             "overlap": 0.0,
                             "is_external": True,
+                            "source_text_available": False,
+                            "source_provider": "unavailable",
+                            "requested_sref": sref,
+                            "candidate_leads": ext_res.get("candidate_leads", []),
                         }
                     )
                     stats["external"] += 1
@@ -706,16 +674,39 @@ def run_resolve_refs() -> int:
                     ext_fb = map_to_external_fallback(sref)
                     if ext_fb:
                         ext_title, ext_cat = ext_fb
+                        ext_res = ext_matcher.resolve(f"ext-{mid}-s{s_key}", ext_title, ex, [sref], ext_cat)
+                        if ext_res["resolved"]:
+                            new_cits.append(
+                                {
+                                    **cit,
+                                    "sefaria_ref": ext_res["sefaria_ref"],
+                                    "sefaria_url": ext_res["sefaria_url"],
+                                    "source_url": ext_res.get("source_url", ""),
+                                    "display_ref_he": ext_res["display_ref_he"],
+                                    "category": ext_res["category"],
+                                    "canonical_excerpt_he": ext_res["canonical_excerpt_he"],
+                                    "overlap": ext_res["overlap"],
+                                    "is_external": False,
+                                    "source_text_available": True,
+                                    "source_provider": ext_res["source_provider"],
+                                }
+                            )
+                            stats["ext_provider_resolved"] += 1
+                            continue
                         new_cits.append(
                             {
                                 **cit,
                                 "sefaria_ref": f"External:{ext_title}",
-                                "sefaria_url": "https://www.sefaria.org/texts",
+                                "sefaria_url": "",
                                 "display_ref_he": ext_title,
                                 "category": ext_cat,
-                                "canonical_excerpt_he": "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
+                                "canonical_excerpt_he": "",
                                 "overlap": 0.0,
                                 "is_external": True,
+                                "source_text_available": False,
+                                "source_provider": "unavailable",
+                                "requested_sref": sref,
+                                "candidate_leads": ext_res.get("candidate_leads", []),
                             }
                         )
                         stats["external"] += 1
@@ -745,17 +736,21 @@ def run_resolve_refs() -> int:
                         **cit,
                         "sefaria_ref": fin_sref,
                         "sefaria_url": s_url,
+                        "source_url": s_url,
                         "display_ref_he": disp_he,
                         "category": canon_cat,
                         "canonical_excerpt_he": excerpt,
                         "overlap": round(ov, 3),
                         "is_external": False,
+                        "source_text_available": True,
+                        "source_provider": "sefaria",
                     }
                 )
                 stats["sqlite_resolved"] += 1
 
             resolved_all[mid][s_key] = {**sobj, "cits": new_cits}
 
+    ext_matcher.close()
     conn.close()
     RESOLVED_PATH.write_text(json.dumps(resolved_all, ensure_ascii=False), encoding="utf-8")
     (RUN_DIR / "resolve_refs_report.json").write_text(

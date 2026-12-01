@@ -350,16 +350,137 @@ def join_jagged_text(he_data: Any) -> str:
 
 
 def ref_aliases(sref: str) -> list[str]:
-    cands = [sref]
-    if sref.startswith("Bereshit Rabbah "):
-        cands.append("Bereishit Rabbah " + sref[len("Bereshit Rabbah "):])
-    elif sref.startswith("Bereishit Rabbah "):
-        cands.append("Bereshit Rabbah " + sref[len("Bereishit Rabbah "):])
-    if sref.startswith("Pri Tzadik"):
-        cands.append("Peri Tzadik" + sref[len("Pri Tzadik"):])
-    elif sref.startswith("Peri Tzadik"):
-        cands.append("Pri Tzadik" + sref[len("Peri Tzadik"):])
-    return list(dict.fromkeys(cands))
+    s = (sref or "").strip().rstrip(".,;: ")
+    cands = [s]
+    prefix_repls = [
+        ("Bereshit Rabbah ", "Bereishit Rabbah "),
+        ("Bereishit Rabbah ", "Bereshit Rabbah "),
+        ("Pri Tzadik", "Peri Tzadik"),
+        ("Peri Tzadik", "Pri Tzadik"),
+        ("Berakhot ", "Berachot "),
+        ("Berachot ", "Berakhot "),
+        ("Ta'anit ", "Taanit "),
+        ("Taanit ", "Ta'anit "),
+        ("Avot ", "Pirkei Avot "),
+        ("Avot ", "Mishnah Avot "),
+        ("Tamid ", "Mishnah Tamid "),
+        ("Chagigah", "Chagiga"),
+        ("1 Samuel", "I Samuel"),
+        ("2 Samuel", "II Samuel"),
+        ("1 Kings", "I Kings"),
+        ("2 Kings", "II Kings"),
+        ("1 Chronicles", "I Chronicles"),
+        ("2 Chronicles", "II Chronicles"),
+        ("Kohelet", "Ecclesiastes"),
+        ("Tehillim", "Psalms"),
+        ("Mishlei", "Proverbs"),
+        ("Shir HaShirim", "Song of Songs"),
+        ("Shulchan Aruch, ", "Shulchan Arukh, "),
+        ("Shulchan Arukh, ", "Shulchan Aruch, "),
+        ("Pesikta d'Rav Kahana", "Pesikta DeRav Kahana"),
+        ("Mekhilta d'Rabbi Yishmael", "Mekhilta DeRabbi Yishmael"),
+        ("Avot d'Rabbi Natan", "Avot DeRabbi Natan"),
+        ("Avot D'Rabbi Natan", "Avot DeRabbi Natan"),
+        ("Masekhet Soferim", "Tractate Soferim"),
+        ("Baal HaTurim", "Ba'al HaTurim"),
+        ("Zohar, Naso", "Zohar, Nasso"),
+        ("Zohar, Shelach", "Zohar, Sh'lach"),
+        ("Zohar, Ki Tetzei", "Zohar, Ki Teitzei"),
+        ("Midrash Tanchuma, Ha'azinu", "Midrash Tanchuma, Haazinu"),
+        ("Sha'arei Orah", "Shaarei Orah"),
+        ("Sifra, Baraita d'Rabbi Yishmael", "Sifra, Baraita DeRabbi Yishmael"),
+        ("Gur Aryeh on Numbers", "Gur Aryeh on Bamidbar"),
+        ("Milchamot Hashem on ", "Milchemet Hashem on "),
+        ("Milchemet Hashem on ", "Milchamot Hashem on "),
+        ("Bayit Chadash, ", "Bach, "),
+        ("Pesach Haggadah, Magid,", "Pesach Haggadah, Maggid,"),
+        ("Duties of the Heart, Fifth Treatise", "Duties of the Heart, Fifth Treatise on Devotion of All Deeds"),
+        ("Mishneh Torah, Substituted Offerings ", "Mishneh Torah, Substitution "),
+        ("Mishneh Torah, Wounding and Damaging ", "Mishneh Torah, One Who Injures a Person or Property "),
+        ("Mishneh Torah, Vessels of the Sanctuary ", "Mishneh Torah, Vessels of the Sanctuary and Those Who Serve Therein "),
+        ("Chiddushei Aggadot, ", "Chiddushei Agadot on "),
+        ("Chiddushei Aggadot on ", "Chiddushei Agadot on "),
+        ("Siddur Ashkenaz, Weekday, Shacharit, Amidah, Modim", "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving"),
+    ]
+    for a, b in prefix_repls:
+        if s.startswith(a):
+            cands.append(b + s[len(a):])
+    extra: list[str] = []
+    for cand in list(cands):
+        if "Orach Chaim" in cand:
+            extra.append(cand.replace("Orach Chaim", "Orach Chayim"))
+        if "Orach Chayim" in cand:
+            extra.append(cand.replace("Orach Chayim", "Orach Chaim"))
+        if "Yoreh Deah" in cand:
+            extra.append(cand.replace("Yoreh Deah", "Yoreh De'ah"))
+        if "d'Rabbi" in cand:
+            extra.append(cand.replace("d'Rabbi", "DeRabbi"))
+        if "d'Rav" in cand:
+            extra.append(cand.replace("d'Rav", "DeRav"))
+    cands.extend(extra)
+    return list(dict.fromkeys(x for x in cands if x))
+
+
+def _has_nonempty_he(data: Any) -> bool:
+    return isinstance(data, dict) and bool(join_jagged_text(data.get("he")))
+
+
+def resolve_sefaria_ref_with_rescue(sref: str) -> tuple[str, int, Any, list[tuple[str, Any]]]:
+    """
+    Fetch a Sefaria ref trying:
+      1. Canonical ref_aliases()
+      2. Parent-section rescue when HTTP 200 returns empty `he: []`
+      3. Sefaria `/api/name/<query>?limit=5&type=ref` autocomplete fallback
+    Returns `(resolved_ref, http_status, primary_data, extra_cached_sections)`.
+    """
+    extras: list[tuple[str, Any]] = []
+    last_st = 404
+    last_data: Any = {"error": "Not found"}
+    aliases = ref_aliases(sref)
+
+    for cand in aliases:
+        enc = urllib.parse.quote(cand)
+        st, data = http_get_json(f"{SEFARIA_API}/texts/{enc}?commentary=0&context=0&pad=0")
+        last_st, last_data = st, data
+        if st == 200 and _has_nonempty_he(data):
+            return cand, st, data, extras
+        if st == 200 and isinstance(data, dict):
+            # Parent-section rescue (e.g. `Tosafot on Shabbat 22a:3` -> `Tosafot on Shabbat 22a`)
+            parent_cands: list[str] = []
+            if ":" in cand:
+                parent_cands.append(cand.rsplit(":", 1)[0])
+            for key_hint in ("firstAvailableSectionRef", "prev", "next"):
+                val = (data.get(key_hint) or "").strip()
+                if val and not hrr.is_non_classical_ref(val):
+                    parent_cands.append(val)
+            for p_ref in dict.fromkeys(parent_cands):
+                p_st, p_data = http_get_json(f"{SEFARIA_API}/texts/{urllib.parse.quote(p_ref)}?commentary=0&context=0&pad=0")
+                if p_st == 200 and _has_nonempty_he(p_data):
+                    extras.append((p_ref, p_data))
+                    return p_ref, 200, p_data, extras
+
+    # Fallback: query /api/name/ for canonical Sefaria title normalization
+    try:
+        st_n, n_data = http_get_json(f"{SEFARIA_API}/name/{urllib.parse.quote(sref)}?limit=5&type=ref")
+        if st_n == 200 and isinstance(n_data, dict):
+            name_cands: list[str] = []
+            for comp in n_data.get("completions") or []:
+                if isinstance(comp, str):
+                    name_cands.append(comp)
+            for obj in n_data.get("completion_objects") or []:
+                if isinstance(obj, dict) and obj.get("title"):
+                    name_cands.append(str(obj["title"]))
+            for nc in dict.fromkeys(name_cands):
+                if nc == sref or hrr.is_non_classical_ref(nc):
+                    continue
+                st_c, c_data = http_get_json(f"{SEFARIA_API}/texts/{urllib.parse.quote(nc)}?commentary=0&context=0&pad=0")
+                if st_c == 200 and _has_nonempty_he(c_data):
+                    extras.append((nc, c_data))
+                    return nc, 200, c_data, extras
+    except Exception:
+        pass
+
+    return sref, last_st, last_data, extras
 
 
 def fetch_refs_list(refs_file: Path) -> int:
@@ -376,7 +497,7 @@ def fetch_refs_list(refs_file: Path) -> int:
 
     for raw_ref in req_refs:
         sref = str(raw_ref or "").strip()
-        if not sref or sref.startswith("External:") or hrr.is_non_classical_ref(sref):
+        if not sref or hrr.strip_external_ref_prefix(sref)[0] is not None or hrr.is_non_classical_ref(sref):
             continue
         aliases = ref_aliases(sref)
         if any(a in existing_segs or any(es.startswith(a + ":") for es in existing_segs) for a in aliases):
@@ -384,8 +505,13 @@ def fetch_refs_list(refs_file: Path) -> int:
             continue
         cfile = CITED_REFS_DIR / f"{safe_slug(sref)}.json"
         if cfile.exists():
-            cached_hits += 1
-            continue
+            try:
+                cached_obj = json.loads(cfile.read_text(encoding="utf-8"))
+                if cached_obj.get("http_status") == 200 and _has_nonempty_he(cached_obj.get("data")):
+                    cached_hits += 1
+                    continue
+            except Exception:
+                pass
         to_fetch.append(sref)
 
     to_fetch = list(dict.fromkeys(to_fetch))
@@ -397,22 +523,26 @@ def fetch_refs_list(refs_file: Path) -> int:
     not_found = 0
     errors: list[tuple[str, str]] = []
 
-    def _fetch_one(sref: str) -> tuple[str, int, Any]:
-        # Try requested ref, falling back to underscore normalization if needed
-        enc = urllib.parse.quote(sref)
-        st, data = http_get_json(f"{SEFARIA_API}/texts/{enc}?commentary=0&context=0&pad=0")
-        return sref, st, data
+    def _fetch_one(sref: str) -> tuple[str, int, Any, list[tuple[str, Any]]]:
+        return resolve_sefaria_ref_with_rescue(sref)
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         futs = {pool.submit(_fetch_one, r): r for r in to_fetch}
         for idx, fut in enumerate(as_completed(futs), 1):
             orig = futs[fut]
             try:
-                sref, st, data = fut.result()
+                resolved_ref, st, data, extras = fut.result()
                 cfile = CITED_REFS_DIR / f"{safe_slug(orig)}.json"
                 if st == 200 and isinstance(data, dict):
-                    payload = {"requested_ref": orig, "http_status": 200, "data": data}
+                    payload = {"requested_ref": orig, "resolved_ref": resolved_ref, "http_status": 200, "data": data}
                     cfile.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+                    for ex_ref, ex_data in extras:
+                        ex_file = CITED_REFS_DIR / f"{safe_slug(ex_ref)}.json"
+                        if not ex_file.exists():
+                            ex_file.write_text(
+                                json.dumps({"requested_ref": ex_ref, "http_status": 200, "data": ex_data}, ensure_ascii=False),
+                                encoding="utf-8",
+                            )
                     fetched_ok += 1
                 else:
                     payload = {"requested_ref": orig, "http_status": st, "data": data}
@@ -459,16 +589,17 @@ def index_cached_cited_refs(refs_file: Path | None = None, out_map_path: Path | 
             cat_code = hrr.citation_category_for_ref(canon_ref, s_cat)
             auth_he = bk_he
 
+            is_parent_rescue = bool(orig_ref and canon_ref and orig_ref != canon_ref and orig_ref.startswith(canon_ref + ":"))
             # Handle spanning vs single vs jagged list cleanly
             if isinstance(he_val, str) and he_val.strip():
                 to_insert.append((canon_ref, he_val, cat_code, bk_he, auth_he, he_ref_hint))
-                if orig_ref and orig_ref != canon_ref:
+                if orig_ref and orig_ref != canon_ref and not is_parent_rescue:
                     to_insert.append((orig_ref, he_val, cat_code, bk_he, auth_he, he_ref_hint))
             elif isinstance(he_val, list):
                 joined = join_jagged_text(he_val)
                 if joined:
                     to_insert.append((canon_ref, joined, cat_code, bk_he, auth_he, he_ref_hint))
-                    if orig_ref and orig_ref != canon_ref:
+                    if orig_ref and orig_ref != canon_ref and not is_parent_rescue:
                         to_insert.append((orig_ref, joined, cat_code, bk_he, auth_he, he_ref_hint))
                 # Never overwrite canonical single-verse Tanach rows from cited_refs ranges;
                 # for non-Tanach lists, flatten safely respecting range start_idx.

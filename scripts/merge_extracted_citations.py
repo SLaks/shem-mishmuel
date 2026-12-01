@@ -30,6 +30,8 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 import citation_zone_matcher as czm  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
+import source_license_resolver as slr  # noqa: E402
+import unresolved_sources_store as uss  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -405,6 +407,7 @@ def main() -> int:
     # Group verified new citations by (mid, s_idx)
     merged_new_by_mid_seg: dict[tuple[str, int], list[dict[str, Any]]] = {}
     new_audits: list[dict[str, Any]] = list(key_doc["deterministic_audits"])
+    extra_meta_by_cid: dict[str, dict[str, Any]] = {}
 
     stats = {"det": len(key_doc["det_records"]), "ext": len(key_doc["ext_records"]), "blind_acc": 0, "blind_girsa": 0, "blind_rej": 0, "canary_rej": len(canary_bids)}
 
@@ -415,36 +418,8 @@ def main() -> int:
         doc = shard_docs[mid]
         seg_obj = next(s for s in doc["segments"] if s["seg_index"] == s_idx)
         u_role, _ = ASSEMBLE.classify_citation_usage(len(merged_new_by_mid_seg.get((mid, s_idx), [])) + 1, seg_obj, cit["cs"], cit["exact_text"])
-        merged_new_by_mid_seg.setdefault((mid, s_idx), []).append(
-            {
-                "citation_id": rec["object_id"],
-                "seg_index": s_idx,
-                "source_anchor": {"char_start": cit["cs"], "char_end": cit["ce"], "exact_text": cit["exact_text"]},
-                "category": cit["category"],
-                "citation_mode": cit["m"],
-                "usage_role": u_role,
-                "display_ref_he": cit["display_ref_he"],
-                "sefaria_ref": cit["sefaria_ref"],
-                "sefaria_url": cit["sefaria_url"],
-                "canonical_excerpt_he": cit["canonical_excerpt_he"],
-                "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": True},
-                "verification": {
-                    "status": "verified_exact",
-                    "method": "deterministic_ngram",
-                    "confidence": 0.97,
-                    "audit_id": rec["audit_id"],
-                },
-            }
-        )
-
-    # 2. External circle records
-    for rec in key_doc["ext_records"]:
-        mid, s_idx, c_idx = rec["mid"], rec["seg_index"], rec["cit_idx"]
-        cit = cit_lookup[(mid, s_idx, c_idx)]
-        doc = shard_docs[mid]
-        seg_obj = next(s for s in doc["segments"] if s["seg_index"] == s_idx)
-        u_role, _ = ASSEMBLE.classify_citation_usage(len(merged_new_by_mid_seg.get((mid, s_idx), [])) + 1, seg_obj, cit["cs"], cit["exact_text"])
-        entry: dict[str, Any] = {
+        prov = cit.get("source_provider") or ("sefaria" if not hrr.strip_external_ref_prefix(cit["sefaria_ref"])[0] else "curated_print")
+        det_entry: dict[str, Any] = {
             "citation_id": rec["object_id"],
             "seg_index": s_idx,
             "source_anchor": {"char_start": cit["cs"], "char_end": cit["ce"], "exact_text": cit["exact_text"]},
@@ -453,8 +428,45 @@ def main() -> int:
             "usage_role": u_role,
             "display_ref_he": cit["display_ref_he"],
             "sefaria_ref": cit["sefaria_ref"],
-            "sefaria_url": cit["sefaria_url"],
+            "sefaria_url": cit["sefaria_url"] if prov == "sefaria" else "",
             "canonical_excerpt_he": cit["canonical_excerpt_he"],
+            "source_text_available": True,
+            "source_provider": prov,
+            "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": prov == "sefaria"},
+            "verification": {
+                "status": "verified_exact",
+                "method": "deterministic_ngram",
+                "confidence": 0.97,
+                "audit_id": rec["audit_id"],
+            },
+        }
+        if cit.get("source_url"):
+            det_entry["source_url"] = cit["source_url"]
+        merged_new_by_mid_seg.setdefault((mid, s_idx), []).append(det_entry)
+
+    # 2. External unavailable records (never write placeholder excerpt or bogus sefaria.org/texts URL)
+    for rec in key_doc["ext_records"]:
+        mid, s_idx, c_idx = rec["mid"], rec["seg_index"], rec["cit_idx"]
+        cit = cit_lookup[(mid, s_idx, c_idx)]
+        doc = shard_docs[mid]
+        seg_obj = next(s for s in doc["segments"] if s["seg_index"] == s_idx)
+        u_role, _ = ASSEMBLE.classify_citation_usage(len(merged_new_by_mid_seg.get((mid, s_idx), [])) + 1, seg_obj, cit["cs"], cit["exact_text"])
+        cid = rec["object_id"]
+        uid = f"unres-{cid}"
+        entry: dict[str, Any] = {
+            "citation_id": cid,
+            "seg_index": s_idx,
+            "source_anchor": {"char_start": cit["cs"], "char_end": cit["ce"], "exact_text": cit["exact_text"]},
+            "category": cit["category"],
+            "citation_mode": cit["m"],
+            "usage_role": u_role,
+            "display_ref_he": cit["display_ref_he"],
+            "sefaria_ref": cit["sefaria_ref"],
+            "sefaria_url": "",
+            "canonical_excerpt_he": "",
+            "source_text_available": False,
+            "source_provider": "unavailable",
+            "unresolved_source_id": uid,
             "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": False},
             "verification": {
                 "status": "unconfirmed_marked_circle",
@@ -465,6 +477,11 @@ def main() -> int:
         }
         if cit.get("g"):
             entry["diyuk_check"]["girsa_variant_note_he"] = cit["g"]
+        extra_meta_by_cid[cid] = {
+            "requested_refs": [r for r in (cit.get("requested_sref"), cit.get("sref"), cit["sefaria_ref"]) if r],
+            "candidate_leads": cit.get("candidate_leads") or [],
+            "pipeline_origin": "extraction_pipeline",
+        }
         merged_new_by_mid_seg.setdefault((mid, s_idx), []).append(entry)
 
     # 3. Blind Mashgiach verdicts
@@ -572,6 +589,39 @@ def main() -> int:
         if diyuk_phrase:
             diyuk_obj["diyuk_phrase_he"] = diyuk_phrase
 
+        if eff_verd == "marked_unconfirmed":
+            cid_u = meta["object_id"]
+            extra_meta_by_cid[cid_u] = {
+                "requested_refs": [r for r in (cit.get("requested_sref"), cit.get("sref"), cit["sefaria_ref"]) if r],
+                "candidate_leads": cit.get("candidate_leads") or [],
+                "pipeline_origin": "extraction_pipeline",
+            }
+            merged_new_by_mid_seg.setdefault((mid, s_idx), []).append(
+                {
+                    "citation_id": cid_u,
+                    "seg_index": s_idx,
+                    "source_anchor": {"char_start": cit["cs"], "char_end": cit["ce"], "exact_text": cit["exact_text"]},
+                    "category": cit["category"],
+                    "citation_mode": cit["m"],
+                    "usage_role": u_role,
+                    "display_ref_he": cit["display_ref_he"],
+                    "sefaria_ref": cit["sefaria_ref"],
+                    "sefaria_url": "",
+                    "canonical_excerpt_he": "",
+                    "source_text_available": False,
+                    "source_provider": "unavailable",
+                    "unresolved_source_id": f"unres-{cid_u}",
+                    "diyuk_check": diyuk_obj,
+                    "verification": {
+                        "status": "unconfirmed_marked_circle",
+                        "method": "context_free_verifier_agent",
+                        "confidence": 0.5,
+                        "audit_id": meta["audit_id"],
+                    },
+                }
+            )
+            continue
+
         if eff_verd == "accepted_with_girsa_note" and girsa_note:
             diyuk_obj["girsa_variant_note_he"] = girsa_note
             ver_status = "verified_girsa_variant"
@@ -582,27 +632,31 @@ def main() -> int:
             conf = 0.92
             stats["blind_acc"] += 1
 
-        merged_new_by_mid_seg.setdefault((mid, s_idx), []).append(
-            {
-                "citation_id": meta["object_id"],
-                "seg_index": s_idx,
-                "source_anchor": {"char_start": cit["cs"], "char_end": cit["ce"], "exact_text": cit["exact_text"]},
-                "category": cit["category"],
-                "citation_mode": cit["m"],
-                "usage_role": u_role,
-                "display_ref_he": cit["display_ref_he"],
-                "sefaria_ref": cit["sefaria_ref"],
-                "sefaria_url": cit["sefaria_url"],
-                "canonical_excerpt_he": cit["canonical_excerpt_he"],
-                "diyuk_check": diyuk_obj,
-                "verification": {
-                    "status": ver_status,
-                    "method": "context_free_verifier_agent",
-                    "confidence": conf,
-                    "audit_id": meta["audit_id"],
-                },
-            }
-        )
+        prov = cit.get("source_provider") or "sefaria"
+        blind_entry: dict[str, Any] = {
+            "citation_id": meta["object_id"],
+            "seg_index": s_idx,
+            "source_anchor": {"char_start": cit["cs"], "char_end": cit["ce"], "exact_text": cit["exact_text"]},
+            "category": cit["category"],
+            "citation_mode": cit["m"],
+            "usage_role": u_role,
+            "display_ref_he": cit["display_ref_he"],
+            "sefaria_ref": cit["sefaria_ref"],
+            "sefaria_url": cit["sefaria_url"] if prov == "sefaria" else "",
+            "canonical_excerpt_he": cit["canonical_excerpt_he"],
+            "source_text_available": True,
+            "source_provider": prov,
+            "diyuk_check": diyuk_obj,
+            "verification": {
+                "status": ver_status,
+                "method": "context_free_verifier_agent",
+                "confidence": conf,
+                "audit_id": meta["audit_id"],
+            },
+        }
+        if cit.get("source_url"):
+            blind_entry["source_url"] = cit["source_url"]
+        merged_new_by_mid_seg.setdefault((mid, s_idx), []).append(blind_entry)
 
     # 4. Merge into scoped shards + compile editorial overlays (preserving out-of-scope shards!)
     det_total = 0
@@ -666,12 +720,15 @@ def main() -> int:
                 key=lambda c: (c["seg_index"], c["source_anchor"]["char_end"], c["source_anchor"]["char_start"], c["sefaria_ref"])
             )
             doc["citations"] = final_maamar_cits
+            slr.enrich_shard_licenses(doc)
+            shard_paths[mid].write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+        elif slr.enrich_shard_licenses(doc):
             shard_paths[mid].write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
 
         cit_count_by_mid[mid] = len(doc.get("citations", []))
         for c in doc.get("citations", []):
             st = c["verification"]["status"]
-            if st == "unconfirmed_marked_circle":
+            if st == "unconfirmed_marked_circle" or c.get("source_text_available") is False:
                 unconf_total += 1
             elif c["verification"]["method"] == "deterministic_ngram":
                 det_total += 1
@@ -687,9 +744,10 @@ def main() -> int:
                     m_entry["stats"]["citation_count"] = cit_count_by_mid[m_entry["maamar_id"]]
     TOC_PATH.write_text(json.dumps(toc_doc, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # 6. Rebuild sources.json
+    # 6. Rebuild sources.json & unresolved_sources.json
     sources_doc = MERGE_VAG.rebuild_sources_index(shard_docs)
     SOURCES_PATH.write_text(json.dumps(sources_doc, ensure_ascii=False, indent=2), encoding="utf-8")
+    uss.rebuild_unresolved_sources_from_shards(shard_docs, extra_meta_by_cid=extra_meta_by_cid)
 
     # 7. Update audits.json (preserve parallels, topics, themes, vag audits, AND out-of-scope shards' citation audits)
     audits_doc = json.loads(AUDITS_PATH.read_text(encoding="utf-8"))
@@ -726,6 +784,8 @@ def main() -> int:
     # 8. Update manifest.json
     manifest_doc = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     manifest_doc["generated_at"] = datetime.now(timezone.utc).isoformat()
+    manifest_doc["entrypoints"]["unresolved_sources"] = "data/unresolved_sources.json"
+    manifest_doc.setdefault("provenance", {})["source_licenses"] = slr.build_manifest_source_licenses(shard_docs)
     vs = manifest_doc["verification_summary"]
     vs.pop("total_citations", None)
     vs["citations_verified_deterministic"] = det_total

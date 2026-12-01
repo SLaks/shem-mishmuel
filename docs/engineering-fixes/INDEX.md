@@ -54,6 +54,9 @@ Every topic document follows a uniform two-tier structure:
 - **[13 — Mobile-Accessible Table of Contents, Expandable Display Sheet & Responsive Sefer UI](./13-mobile-responsive-toc-and-controls-accessibility.md)**  
   Resolves RTL flexbox scroll clipping that hid `#btn-mobile-toc` on phones (`<= 640px`), promotes `#toc-sidebar` to a workspace sibling accessible across all 4 routes (`/` reader, `/topics`, `/sources`, `/themes`) even on cold deep-link loads, keeps the mobile ToC open across axis/search changes, replaces the clipped phone toolbar with `#btn-mobile-controls` + `#toolbar-actions.mobile-open` and a 4-column short-labeled `.main-tabs` grid, converts `#source-drawer` into a phone bottom sheet, enforces `16px` mobile search inputs against iOS zoom, and coordinates `inert` focus trapping, `aria-pressed`, `ResizeObserver` `--topbar-h` sync, and `body.overlay-open` scroll locking.
 
+- **[14 — Multi-Provider External Source Resolution, License Attribution & Unavailable-Source UX](./14-multi-provider-external-sources-and-unavailable-source-ux.md)**  
+  Removes synthetic placeholder excerpts and generic Sefaria fallback URLs (`0` remaining), adds multi-provider resolution across enhanced Sefaria rescue, Hebrew Wikisource, unzipped Dicta Library `.zip` archives (`displayName` catalog), and Otzaria (`114,190` Sefaria SQLite segments + `115,555` external passages, promoting `14` citations deterministically under localized sliding-window matching), indexes `226` still-unavailable citations (`115` unique sources) in `data/unresolved_sources.json` with `local_db/external_source_overrides.json` + `scripts/apply_external_source_fixes.py`, resolves per-item & manifest source licenses (`scripts/source_license_resolver.py`, `2,619` sourced items), and renders a dedicated "Source Text Unavailable" drawer and license attribution UI.
+
 ### 5. Token Economics, Pipeline Safeguards & Engineering Workflow
 
 - **[10 — Token Economics, Completeness Gates & Pipeline Hygiene](./10-token-efficiency-completeness-gates-and-pipeline-hygiene.md)**  
@@ -66,8 +69,8 @@ Every topic document follows a uniform two-tier structure:
 Per Rule 4 of [AGENTS.md](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/AGENTS.md), this knowledge base must stay current as new fixes, range assemblies, scripts, or UI improvements are developed:
 
 1. **Extend an Existing Topic vs. Create a New Note**:
-   - If you refine or extend an existing mechanism (e.g., adding new homograph rules in `nikud_aligner.py`, new reference mappings in `hebrew_ref_resolver.py`, or UI rendering improvements in `web/app.js`), update the relevant numbered file `01`–`10` **and** refresh its summary line in `INDEX.md`.
-   - If you introduce a genuinely new subsystem bug fix, algorithm, schema capability, or pipeline safeguard, add the next sequential file `NN-<kebab-case-slug>.md` (starting with `11-...`) using the required top layout (`## Summary` first, `## Details` below) and add its summary and link under the matching category in `INDEX.md`.
+   - If you refine or extend an existing mechanism (e.g., adding new homograph rules in `nikud_aligner.py`, new reference mappings in `hebrew_ref_resolver.py`, or UI rendering improvements in `web/app.js`), update the relevant numbered file `01`–`14` **and** refresh its summary line in `INDEX.md`.
+   - If you introduce a genuinely new subsystem bug fix, algorithm, schema capability, or pipeline safeguard, add the next sequential file `NN-<kebab-case-slug>.md` using the required top layout (`## Summary` first, `## Details` below) and add its summary and link under the matching category in `INDEX.md`.
 2. **Enforce Documentation Standards Automatically**:
    - Write clear **English** plain text/Markdown with zero `$...$` or `$$...$$` LaTeX math delimiters (use Hebrew only inside backticks/blockquotes for illustrative corpus examples).
    - Run `python scripts/verify_docs.py` before every commit to confirm all numbered files have `## Summary` before `## Details`, appear in `INDEX.md`, have valid local links, and contain zero LaTeX math delimiters.

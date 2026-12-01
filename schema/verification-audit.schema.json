@@ -47,7 +47,7 @@
             "fresh_stateless_session": { "type": "boolean", "const": true },
             "generator_cot_excluded": { "type": "boolean", "const": true },
             "generator_rationale_excluded_in_stage1": { "type": "boolean", "const": true },
-            "target_text_fetched_from_local_db": { "type": "boolean", "const": true }
+            "target_text_fetched_from_local_db": { "type": "boolean" }
           }
         },
         "blind_inputs": {

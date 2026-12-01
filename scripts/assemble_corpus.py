@@ -40,6 +40,8 @@ if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 import rashei_tevos_resolver as rtr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
+import source_license_resolver as slr  # noqa: E402
+import unresolved_sources_store as uss  # noqa: E402
 
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 PACKETS_PATH = ROOT / "local_db" / "packets" / "all_96_packets.json"
@@ -679,6 +681,8 @@ def main() -> int:
     topic_clusters: dict[str, dict[str, Any]] = {}
     topic_audit_seq = 0
     total_segments_built = 0
+    built_maamar_docs: list[dict[str, Any]] = []
+    lic_resolver = slr.SourceLicenseResolver()
 
     for pkt in packets_list:
         mid = pkt["maamar_id"]
@@ -772,6 +776,12 @@ def main() -> int:
                 continue
             cit_disp_he = hrr.resolve_hebrew_ref(cit_sref, cit.get("display_ref_he", ""))
             cit_cat = hrr.citation_category_for_ref(cit_sref, cit["category"])
+            is_unavail = v_status == "unconfirmed_marked_circle"
+            raw_url = str(cit.get("sefaria_url") or "")
+            raw_excerpt = str(cit.get("canonical_excerpt_he") or "")
+            cit_url = "" if (is_unavail or uss.is_forbidden_url(raw_url)) else raw_url
+            cit_excerpt = "" if (is_unavail or uss.is_placeholder_excerpt(raw_excerpt)) else raw_excerpt
+            provider = "unavailable" if is_unavail else str(cit.get("source_provider") or "sefaria")
             cit_entry: dict[str, Any] = {
                 "citation_id": cid,
                 "seg_index": cit["seg_index"],
@@ -781,8 +791,10 @@ def main() -> int:
                 "usage_role": usage_role,
                 "display_ref_he": cit_disp_he,
                 "sefaria_ref": cit_sref,
-                "sefaria_url": cit["sefaria_url"],
-                "canonical_excerpt_he": cit["canonical_excerpt_he"],
+                "sefaria_url": cit_url,
+                "canonical_excerpt_he": cit_excerpt,
+                "source_text_available": not is_unavail,
+                "source_provider": provider,
                 "diyuk_check": {
                     "has_verbal_diyuk": bool(g_note),
                     "diyuk_phrase_in_sefaria": diyuk_ok,
@@ -795,20 +807,26 @@ def main() -> int:
                     "audit_id": aid,
                 },
             }
+            if is_unavail:
+                cit_entry["unresolved_source_id"] = f"unres-{cid}"
+            elif cit.get("source_url"):
+                cit_entry["source_url"] = str(cit["source_url"])
             built_citations.append(cit_entry)
 
             # Register in Reverse Source Index if confirmed
-            if v_status != "unconfirmed_marked_circle":
+            if not is_unavail and v_status != "unconfirmed_marked_circle":
                 matched_bk = hrr.resolve_book_meta(cit_sref, cit_cat)
                 if matched_bk:
                     loc_dict = reverse_sources[matched_bk]
                     if cit_sref not in loc_dict:
                         loc_dict[cit_sref] = {
                             "sefaria_ref": cit_sref,
-                            "sefaria_url": cit["sefaria_url"],
+                            "sefaria_url": cit_url,
+                            **({"source_provider": provider} if provider != "unavailable" else {}),
+                            **({"source_url": str(cit["source_url"])} if cit.get("source_url") else {}),
                             "display_ref_he": cit_disp_he,
                             "sort_key": compute_sort_key(cit_sref),
-                            "canonical_snippet_he": cit["canonical_excerpt_he"][:180],
+                            "canonical_snippet_he": cit_excerpt[:180],
                             "appearances": [],
                         }
                     loc_dict[cit_sref]["appearances"].append(
@@ -962,6 +980,8 @@ def main() -> int:
             "theme_memberships": t_memberships,
         }
 
+        slr.enrich_shard_licenses(maamar_doc, lic_resolver)
+        built_maamar_docs.append(maamar_doc)
         (ROOT / shard_rel).write_text(
             json.dumps(maamar_doc, ensure_ascii=False, indent=2), encoding="utf-8"
         )
@@ -1263,6 +1283,12 @@ def main() -> int:
         json.dumps(audits_doc, ensure_ascii=False, indent=2), encoding="utf-8"
     )
 
+    # Assemble `data/unresolved_sources.json`
+    uss.rebuild_unresolved_sources_from_shards(
+        built_maamar_docs,
+        out_path=DATA_DIR / "unresolved_sources.json",
+    )
+
     # Assemble `data/manifest.json`
     manifest_doc = {
         "schema_version": "1.0.0",
@@ -1281,6 +1307,7 @@ def main() -> int:
             "nikud_pipeline": "דיקטה נקדן רבני + שער בקרת אותיות קשיח (0 שינויי כתיב)",
             "license_note": "Public Domain (נחלת הכלל)",
             "ai_disclosure_he": "מהדורת עיון דיגיטלית: הכותרות, המבואות, מפות הקושיות, הביאורים, המפתחות וההשוואות נערכו בסיוע סוכני בינה מלאכותית ונבדקו מול מאגר ספריא מקומי באמצעות סוכן אימות עצמאי חסר-הקשר (Blind Mashgiach) לרבות בדיקת מסיחים שליליים. מקורות שטרם אומתו במלואם מסומנים בעיגול (○).",
+            "source_licenses": slr.build_manifest_source_licenses(built_maamar_docs),
         },
         "verification_summary": {
             "total_sections": 2,
@@ -1301,6 +1328,7 @@ def main() -> int:
             "themes": "data/themes.json",
             "maamar_shard_pattern": "data/maamarim/{section_id}/{maamar_id}.json",
             "audits": "data/audits/audits.json",
+            "unresolved_sources": "data/unresolved_sources.json",
         },
     }
     (DATA_DIR / "manifest.json").write_text(

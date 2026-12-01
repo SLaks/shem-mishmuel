@@ -59,7 +59,23 @@
                     ],
                     "properties": {
                       "sefaria_ref": { "type": "string" },
-                      "sefaria_url": { "type": "string", "pattern": "^https://www\\.sefaria\\.org/" },
+                      "sefaria_url": { "type": "string", "pattern": "^(|https://www\\.sefaria\\.org/.*)$" },
+                      "source_provider": {
+                        "type": "string",
+                        "enum": [
+                          "sefaria",
+                          "wikisource_he",
+                          "dicta_library",
+                          "otzaria",
+                          "alhatorah",
+                          "hebrewbooks",
+                          "curated_print"
+                        ]
+                      },
+                      "source_url": { "type": "string", "pattern": "^https?://" },
+                      "source_license": { "type": "string", "minLength": 1 },
+                      "source_license_url": { "type": "string", "pattern": "^https?://" },
+                      "source_version_title": { "type": "string", "minLength": 1 },
                       "display_ref_he": { "type": "string" },
                       "sort_key": { "type": "string" },
                       "canonical_snippet_he": { "type": "string" },
