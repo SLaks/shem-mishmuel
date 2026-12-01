@@ -36,6 +36,14 @@ class SeferRequestHandler(http.server.SimpleHTTPRequestHandler):
     def guess_type(self, path: str) -> str:
         if path.endswith(".json"):
             return "application/json; charset=utf-8"
+        if path.endswith(".webmanifest"):
+            return "application/manifest+json; charset=utf-8"
+        if path.endswith(".svg"):
+            return "image/svg+xml"
+        if path.endswith(".ico"):
+            return "image/x-icon"
+        if path.endswith(".png"):
+            return "image/png"
         if path.endswith(".js"):
             return "application/javascript; charset=utf-8"
         if path.endswith(".css"):

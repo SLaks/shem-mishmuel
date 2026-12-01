@@ -1,0 +1,96 @@
+name: Deploy Static Site to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate static corpus & schemas
+        run: python3 scripts/validate_data.py
+
+      - name: Stage static site files (web + runtime data only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site/data
+
+          # Copy static web application assets (HTML, JS, CSS, manifest, icons)
+          cp -R web/. _site/
+
+          # Copy only runtime corpus data files needed by the static app
+          cp data/manifest.json data/toc.json data/themes.json _site/data/
+          cp -R data/indexes data/audits data/maamarim _site/data/
+
+          # Configure custom domain and disable Jekyll processing
+          printf 'shem-mishmuel.slaks.net\n' > _site/CNAME
+          touch _site/.nojekyll
+
+          # Verify required entrypoints exist
+          for required in \
+            _site/index.html \
+            _site/app.js \
+            _site/styles.css \
+            _site/favicon.svg \
+            _site/favicon.ico \
+            _site/site.webmanifest \
+            _site/icons/icon-192.png \
+            _site/icons/icon-512.png \
+            _site/icons/icon-maskable-512.png \
+            _site/icons/apple-touch-icon.png \
+            _site/CNAME \
+            _site/.nojekyll \
+            _site/data/manifest.json \
+            _site/data/toc.json \
+            _site/data/themes.json \
+            _site/data/indexes/topics.json \
+            _site/data/indexes/sources.json \
+            _site/data/audits/audits.json; do
+            test -f "$required" || { echo "Missing required staged file: $required" >&2; exit 1; }
+          done
+
+          # Ensure non-site directories are excluded from the published bundle
+          for forbidden in scripts local_db schema docs .agents .git; do
+            if [ -e "_site/$forbidden" ]; then
+              echo "Forbidden non-site path present in _site: $forbidden" >&2
+              exit 1
+            fi
+          done
+
+          echo "Staged file count: $(find _site -type f | wc -l)"
+          du -sh _site
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

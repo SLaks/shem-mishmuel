@@ -26,6 +26,12 @@ python scripts/validate_data.py
 
 Validates all 7 Draft 2020-12 JSON Schemas, strict *nikud* consonant invariance across all 635 segments (`strip_nikud(source_nikud) == strip_nikud(source_raw)`), exact character offsets for all 5,737 *rashei tevos* and 2,796 citation anchors, canonical ordering of `sources.json` (2,605 reverse entries), and cross-file referential integrity across all 3,820 verification audit records. Also run `python scripts/verify_docs.py` whenever editing documentation or engineering fix notes.
 
+### 3. Static Deployment (GitHub Pages)
+
+The interactive web edition requires **no runtime Python backend**: `scripts/serve.py` only serves static files locally. On every push to `main` (and manual dispatch), [`.github/workflows/deploy-pages.yml`](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/.github/workflows/deploy-pages.yml) runs `python3 scripts/validate_data.py`, stages only `web/` and runtime `data/` JSON files (`manifest.json`, `toc.json`, `themes.json`, `indexes/`, `audits/`, and `maamarim/`) alongside `CNAME` (`shem-mishmuel.slaks.net`) and `.nojekyll`, and publishes the clean bundle via GitHub Pages.
+
+The static web app uses relative `./` paths, includes vector SVG/ICO favicons and PWA icons (`web/favicon.svg`, `web/favicon.ico`, `web/site.webmanifest`, `web/icons/`), adapts the browser `theme-color` dynamically between warm parchment (`#f6f1e7`) and dark mode (`#1b1916`), persists reading preferences in `localStorage`, and provides mobile-friendly navigation and tap popovers for *rashei tevos*.
+
 ---
 
 ## Current Corpus Metrics (*Vayeshev* & *Chanukah*)

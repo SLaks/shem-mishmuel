@@ -2,8 +2,40 @@
 <html lang="he" dir="rtl" data-theme="light" data-ui-lang="he">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>שם משמואל — מהדורת עיון אינטראקטיבית | וישב וחנוכה</title>
+  <meta name="description" content="מהדורת עיון מנוקדת, מבוארת ומקושרת לספר שם משמואל — רבי שמואל בורנשטיין מסוכטשוב." />
+  <meta name="theme-color" id="meta-theme-color" content="#f6f1e7" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="שם משמואל" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="שם משמואל — מהדורת עיון אינטראקטיבית" />
+  <meta property="og:description" content="מהדורת עיון מנוקדת, מבוארת ומקושרת לספר שם משמואל (רבי שמואל בורנשטיין מסוכטשוב)." />
+  <meta property="og:url" content="https://shem-mishmuel.slaks.net/" />
+  <meta property="og:image" content="https://shem-mishmuel.slaks.net/icons/icon-512.png" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="./favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="manifest" href="./site.webmanifest" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("sm_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.getElementById("meta-theme-color");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#1b1916" : "#f6f1e7");
+        var scale = parseFloat(localStorage.getItem("sm_font_scale"));
+        if (!isNaN(scale) && scale >= 0.82 && scale <= 1.35) {
+          document.documentElement.style.setProperty("--scale", String(scale));
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@400;500;700&family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -41,6 +73,7 @@
       </nav>
 
       <div class="toolbar-actions">
+        <button type="button" id="btn-mobile-toc" class="icon-btn mobile-only" aria-controls="toc-sidebar" aria-expanded="false" data-i18n-title="mobileTocTitle" title="תוכן העניינים">☰</button>
         <button id="btn-audit-modal" class="trust-pill" data-i18n-title="auditBtnTitle" title="צפה בדו״ח האימות העיוור ומקורות המהדורה">
           <span class="trust-dot"></span>
           <span id="trust-pill-text">אימות עיוור פעיל</span>
@@ -58,7 +91,6 @@
           <button id="btn-font-inc" class="icon-btn" data-i18n="fontInc" data-i18n-title="fontIncTitle" title="הגדל גופן">א+</button>
         </div>
         <button id="btn-theme-toggle" class="icon-btn" data-i18n-title="themeBtnTitle" title="מצב בהיר / כהה (T)">☾</button>
-        <button id="btn-mobile-toc" class="icon-btn mobile-only" data-i18n-title="mobileTocTitle" title="תוכן העניינים">☰</button>
       </div>
     </div>
   </header>
@@ -67,8 +99,13 @@
   <div class="workspace">
     <!-- VIEW 1: SEFER READER + MULTI-AXIS TOC -->
     <div id="view-reader" class="view-panel active">
+      <div id="toc-backdrop" class="toc-backdrop hidden no-print"></div>
       <aside id="toc-sidebar" class="toc-sidebar no-print">
         <div class="toc-header">
+          <div class="toc-mobile-bar mobile-only">
+            <span class="toc-mobile-title" data-i18n="mobileTocTitle">תוכן העניינים</span>
+            <button type="button" id="btn-close-toc" class="icon-btn" data-i18n-aria="closeAria" aria-label="סגור">✕</button>
+          </div>
           <div class="toc-search-wrap">
             <input
               type="search"
@@ -178,6 +215,7 @@
     </div>
   </div>
 
+  <div id="rt-popover" class="rt-popover hidden no-print" role="tooltip" dir="rtl"></div>
   <script type="module" src="./app.js"></script>
 </body>
 </html>

@@ -45,6 +45,9 @@ Every topic document follows a uniform two-tier structure:
 - **[09 — Reversible Punctuation Overlay, Sub-Segment Splits & 4-Mode DOM Projection](./09-diplomatic-reversible-punctuation-and-four-mode-dom.md)**  
   Layers `7,327` modern punctuation/quote edits (`segments[].editorial.punct_edits`) and `955` lockstep `sub_segments` splits (`228` long segments) over immutable `source_raw`/`source_nikud` text with a live `פיסוק` / `Punctuation` toggle. Renders `renderAnnotatedMakorHtml()` across `4` `Nikud x Punctuation` modes via a 5-layer atomic boundary sweep (eliminating crossed tags on nested citations), bidirectional footnote hover sync, `149` explicit `dir` BiDi bindings, `141` `UI_STRINGS` keys, and `124` `EXTERNAL_REF_LABELS_EN` translations (`web/app.js`, verified across `2,540` renders).
 
+- **[11 — Static GitHub Pages Deployment, Vector Sefer Icons & Mobile PWA UI](./11-static-github-pages-deployment-and-mobile-pwa-ui.md)**  
+  Isolates and deploys only `web/` plus runtime `data/` files to `shem-mishmuel.slaks.net` via GitHub Actions (`.github/workflows/deploy-pages.yml`) using relative `./` fetches and `12`-way bounded shard loading. Adds embedded-contour `FrankRuehl` `ש״מ` SVG/ICO/PWA icons (`web/favicon.svg`, `web/favicon.ico`, `web/site.webmanifest`, `web/icons/`), dynamic Chrome `theme-color` syncing, `localStorage` preference persistence, a full-height mobile ToC drawer overlay, and viewport-clamped touch popovers for *rashei tevos*.
+
 ### 5. Token Economics, Pipeline Safeguards & Engineering Workflow
 
 - **[10 — Token Economics, Completeness Gates & Pipeline Hygiene](./10-token-efficiency-completeness-gates-and-pipeline-hygiene.md)**  
