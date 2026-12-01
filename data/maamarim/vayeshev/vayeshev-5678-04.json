@@ -1,0 +1,734 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "vayeshev-5678-04",
+  "volume_id": "bereishis",
+  "section_id": "vayeshev",
+  "sequence_in_year": 4,
+  "year": {
+    "hebrew": "תרע\"ח",
+    "numeric": 5678,
+    "historical_era": "wwi_refugee_lodz",
+    "era_label_he": "שנות המלחמה והגלות ללודז׳ (תרע\"ה–תרע\"ח)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_vayeshev",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תרע\"ח"
+  },
+  "title": {
+    "header_he": "שמירת טהרת הכוונה אצל תמר על ידי ציור המלכות והתכלת",
+    "dibur_hamatchil_he": "ויאמר מה הערבון אשר אתן לך ותאמר חותמך ופתילך ומטך",
+    "subtitle_he": "תורת האבני נזר על סכנת עבירה לשמה וכיצד ציירה תמר את מלכות ישראל ככוח מעצור"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Vayeshev 10:28-30",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.10.28-30",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Vayeshev 10",
+    "maamar_index_in_chapter": 4,
+    "chapter_maamar_count": 4
+  },
+  "mavo": {
+    "summary_he": "המאמר עוסק בערבונות שביקשה תמר מיהודה ובדרשת חז״ל שראתה בהם ברוח הקודש את המלכות, הסנהדרין ומלך המשיח. על פי דקדוק האבני נזר בהשוואת חז״ל בין תמר לזמרי, גם זמרי החל בכוונה לשם שמים אך נכשל מפני שעבירה לשמה תובעת טהרה מוחלטת עד הקצה האחרון בלא שמץ פנייה עצמית. תמר חששה פן תתערב בה מחשבה זרה, ולכן ציירה בדעתה את מלכות ישראל ככוח מעצור, את הסנהדרין ופתיל התכלת כגבול של יראת שמים, ואת מלך המשיח, וכך הגנה על טהרת כוונתה.",
+    "opening_anchor": {
+      "display_ref_he": "בראשית ל״ח:י״ח",
+      "sefaria_ref": "Genesis 38:18",
+      "sefaria_url": "https://www.sefaria.org/Genesis_38.18",
+      "focus_quote_he": "ויאמר מה הערבון אשר אתן לך ותאמר חותמך ופתילך ומטך אשר בידך"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "מדוע ביקשה תמר דווקא חותם פתיל ומטה ומה הקשר בין מעשיה לבין המלכות הסנהדרין והמשיח שראתה בהם ברוח הקודש",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          3
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "מעשה של עבירה לשמה מועד לסכנת עירוב כוונה זרה, ושמירתו האפשרית היא על ידי ציור כוח המעצור של מלכות ישראל, יראת שמים וגבולות התורה בלב.",
+      "intellectual_roots": [
+        "תורת האבני נזר",
+        "חסידות סוכוטשוב"
+      ]
+    },
+    "avodah_takeaway_he": "בכל מעשה והנהגה על האדם להציב לעצמו גדרות ברורים של יראת שמים ותודעת מלכות התורה, כדי שלא תתפשט המחשבה אל מחוץ לגבול הכוונה הטהורה."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayeshev 10:28",
+      "discourse_role": "opening_quote",
+      "source_raw": "ויאמר מה הערבון אשר אתן לך ותאמר חותמך ופתילך ומטך אשר בידך, ובמדרש א\"ר חוניא נצנצה בה רוה\"ק חותמך זו מלכות המד\"א שימני כחותם על לבך וכו' ופתילך זו סנהדרין שהם מצויינין בפתיל המד\"א פתיל תכלת, ומטך זו מלך המשיח המד\"א ויצא חוטר מגזע ישי, מטה עזך ישלח ה' מציון:",
+      "source_nikud": "וַיֹּאמֶר מָה הָעֵרָבוֹן אֲשֶׁר אֶתֶּן לָּךְ וַתֹּאמֶר חוֹתָמְךָ וּפְתִילֶךָ וּמַטְּךָ אֲשֶׁר בְּיָדֶךָ, וּבַמִּדְרָשׁ א\"ר חוּנְיָא נִצְנְצָה בָּהּ רוה\"ק חוֹתְמֶךָ זוֹ מַלְכוּת המד\"א שִׂימֵנִי כַחוֹתָם עַל לִבֶּךָ וכו' וּפְתִילֶךָ זוֹ סַנְהֶדְרִין שֶׁהֵם מְצוּיָּינִין בִּפְתִיל המד\"א פְּתִיל תְּכֵלֶת, וּמַטְּךָ זוֹ מֶלֶךְ הַמָּשִׁיחַ המד\"א וְיָצָא חוֹטֶר מִגֵּזַע יִשָׁי, מַטֵּה עֻזְּךָ יִשְׁלַח ה' מִצִּיּוֹן:",
+      "rashei_tevos": [
+        {
+          "char_start": 68,
+          "char_end": 71,
+          "abbr": "א\"ר",
+          "expanded_he": "אמר רבי"
+        },
+        {
+          "char_start": 87,
+          "char_end": 92,
+          "abbr": "רוה\"ק",
+          "expanded_he": "רוח הקודש"
+        },
+        {
+          "char_start": 108,
+          "char_end": 113,
+          "abbr": "המד\"א",
+          "expanded_he": "המדרש אומר (מה דכתיב)"
+        },
+        {
+          "char_start": 133,
+          "char_end": 137,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        },
+        {
+          "char_start": 175,
+          "char_end": 180,
+          "abbr": "המד\"א",
+          "expanded_he": "המדרש אומר (מה דכתיב)"
+        },
+        {
+          "char_start": 210,
+          "char_end": 215,
+          "abbr": "המד\"א",
+          "expanded_he": "המדרש אומר (מה דכתיב)"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 59,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 59,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 67,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 92,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 257,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      },
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "step_he": "בקשת תמר לערבון והתנצצות רוח הקודש בה על המלכות והסנהדרין"
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayeshev 10:29",
+      "discourse_role": "yesod",
+      "source_raw": "נראה לפרש דהנה בש\"ס סוטה תמר זינתה וזימרי זינה, ודקדק כ\"ק אבי אדומו\"ר זצללה\"ה מדהשוו חכמז\"ל זה לזו ש\"מ שגם זימרי הי' תחילת כוונתו לשם שמים והי' עבירה לשמה, אך באשר הוא עבירה צריך שיהי' לשמה עד קצה אחרון, והנה אמרו ז\"ל אפי' חסיד שבחסידים א\"א שלא יהי' בו צד אחד מעון, והוא לא הי' נזהר ע\"כ נלכד בפח, והוא כענין שאמר אבא שאול הכונס את יבמתו לשם נוי וכו' הרי זה כאלו פוגע בערוה עכת\"ד:",
+      "source_nikud": "נִרְאֶה לְפָרֵשׁ דְּהִנֵּה בש\"ס סוֹטָה תָּמָר זִינְּתָה וְזִימְרִי זִינָּה, וְדִקְדֵּק כ\"ק אָבִי אדומו\"ר זצללה\"ה מִדְּהִשְׁווּ חכמז\"ל זֶה לְזוֹ ש\"מ שֶׁגַּם זִימְרֵי הָיָ' תְּחִילַּת כַּוָּונָתוֹ לְשֵׁם שָׁמַיִם וְהָיָ' עֲבֵירָה לִשְׁמָהּ, אַךְ בַּאֲשֶׁר הוּא עֲבֵירָה צָרִיךְ שֶׁיִּהְיֶ' לִשְׁמָהּ עַד קָצָה אַחֲרוֹן, וְהִנֵּה אָמְרוּ ז\"ל אֲפִי' חָסִיד שֶׁבַּחֲסִידִים א\"א שֶׁלֹּא יִהְיֶ' בּוֹ צַד אֶחָד מֵעָוֹן, וְהוּא לֹא הָיָ' נִזְהָר ע\"כ נִלְכַּד בַּפַּח, וְהוּא כָּעִנְיָן שֶׁאָמַר אַבָּא שָׁאוּל הַכּוֹנֵס אֶת יְבִמְתּוֹ לְשֵׁם נוֹי וכו' הֲרֵי זֶה כְּאִלּוּ פּוֹגֵעַ בְּעֶרְוָה עכת\"ד:",
+      "rashei_tevos": [
+        {
+          "char_start": 15,
+          "char_end": 19,
+          "abbr": "בש\"ס",
+          "expanded_he": "בששה סדרים (בתלמוד)"
+        },
+        {
+          "char_start": 54,
+          "char_end": 57,
+          "abbr": "כ\"ק",
+          "expanded_he": "כבוד קדושת"
+        },
+        {
+          "char_start": 62,
+          "char_end": 69,
+          "abbr": "אדומו\"ר",
+          "expanded_he": "אדוני מורי ורבי"
+        },
+        {
+          "char_start": 70,
+          "char_end": 77,
+          "abbr": "זצללה\"ה",
+          "expanded_he": "זכר צדיק וקדוש לברכה לחיי העולם הבא"
+        },
+        {
+          "char_start": 85,
+          "char_end": 91,
+          "abbr": "חכמז\"ל",
+          "expanded_he": "חכמינו זכרונם לברכה"
+        },
+        {
+          "char_start": 99,
+          "char_end": 102,
+          "abbr": "ש\"מ",
+          "expanded_he": "שמע מינה"
+        },
+        {
+          "char_start": 214,
+          "char_end": 217,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 218,
+          "char_end": 222,
+          "abbr": "אפי'",
+          "expanded_he": "אפילו"
+        },
+        {
+          "char_start": 237,
+          "char_end": 240,
+          "abbr": "א\"א",
+          "expanded_he": "אי אפשר"
+        },
+        {
+          "char_start": 283,
+          "char_end": 286,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 345,
+          "char_end": 349,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        },
+        {
+          "char_start": 373,
+          "char_end": 378,
+          "abbr": "עכת\"ד",
+          "expanded_he": "עד כאן תוכן דבריו"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 20,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 24,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 46,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 154,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 295,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 378,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      },
+      "resolves_kushya_ids": [],
+      "step_he": "יסוד האבני נזר שעבירה לשמה מחייבת טהרת כוונה עד הקצה האחרון",
+      "glosses_he": [
+        {
+          "char_start": 144,
+          "char_end": 154,
+          "phrase_he": "עבירה לשמה",
+          "gloss_he": "מעשה האסור מצד עצמו הנעשה מתוך כוונה טהורה ומוחלטת לשם שמים"
+        }
+      ]
+    },
+    {
+      "seg_index": 3,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayeshev 10:30",
+      "discourse_role": "tirutz",
+      "source_raw": "וי\"ל שתמר היתה יודעת והיתה מתפחדת שמא ח\"ו יהי' עירוב הכוונה, ע\"כ ציירה בדעתה ענין מלכות ישראל שהוא כח המעכב שלא יתפשט חוץ מגבול, ומש\"ה נקרא המלכות עוצר כמ\"ש זה יעצור בעמי וכמו שפירש\"י שם, וכמו בגשמיות שלא יתפשטו העם לצאת מחוץ לגבול המרכז, כן ברוחניות שכחות האדם והמחשבה לא יתפשטו חוץ מגבול התורה, וזה ענין מלכות ישראל באמת, וכן סנהדרין המורים דרכי התורה, וזה הענין שהי' מצויינים בפתיל תכלת, תכלת היא מורה על יראת שמים, ובש\"ס מנחות באו ארבע ציציותיו וטפחו על פניו, ובמדרש ריש משפטים משל למטרונה שהיתה מהלכת והזיין לפני' ומלאחרי' כך התורה דינים מלפני' ומלאחרי' עיי\"ש, וכן ענין מלך המשיח תכלית מלכות ישראל ונצנצה בה רוה\"ק והיתה מציירת בדעתה אלו הענינים, וזה הציל מהתפשטות כח המחשבה מחוץ לגבול הלשמה, וזה לימוד לאדם בכל ענינים איך לשמור הכוונה:",
+      "source_nikud": "וי\"ל שֶׁתָּמָר הָיְתָה יוֹדַעַת וְהָיְתָה מִתְפַּחֶדֶת שֶׁמָּא ח\"ו יִהְיֶ' עֵירוּב הַכַּוָּונָה, ע\"כ צִיְּירָה בְּדַעְתָּהּ עִנְיַן מַלְכוּת יִשְׂרָאֵל שֶׁהוּא כֹּחַ הַמְעַכֵּב שֶׁלֹּא יִתְפַּשֵּׁט חוּץ מִגְּבוּל, ומש\"ה נִקְרָא הַמַּלְכוּת עוֹצֵר כמ\"ש זֶה יַעְצוֹר בְּעַמִּי וּכְמוֹ שפירש\"י שָׁם, וּכְמוֹ בַּגַּשְׁמִיּוּת שֶׁלֹּא יִתְפַּשְּׁטוּ הָעָם לָצֵאת מִחוּץ לִגְבוּל הַמֶּרְכָּז, כֵּן בְּרוּחָנִיּוּת שֶׁכֹּחוֹת הָאָדָם וְהַמַּחֲשָׁבָה לֹא יִתְפַּשְּׁטוּ חוּץ מִגְּבוּל הַתּוֹרָה, וְזֶה עִנְיַן מַלְכוּת יִשְׂרָאֵל בֶּאֱמֶת, וְכֵן סַנְהֶדְרִין הַמּוֹרִים דַּרְכֵי הַתּוֹרָה, וְזֶה הָעִנְיָן שֶׁהָיָ' מְצוּיָּינִים בִּפְתִיל תְּכֵלֶת, תְּכֵלֶת הִיא מוֹרָה עַל יִרְאַת שָׁמַיִם, ובש\"ס מְנָחוֹת בָּאוּ אַרְבַּע צִיצִיּוֹתָיו וְטָפְחוּ עַל פָּנָיו, וּבַמִּדְרָשׁ רֵישׁ מִשְׁפָּטִים מָשָׁל לְמַטְרוֹנָה שֶׁהָיְתָה מְהַלֶּכֶת וְהַזָּיֵין לְפָנֶי' וּמִלְּאַחֲרֶי' כָּךְ הַתּוֹרָה דִּינִים מִלְּפָנֶי' וּמִלְּאַחֲרֶי' עיי\"ש, וְכֵן עִנְיַן מֶלֶךְ הַמָּשִׁיחַ תַּכְלִית מַלְכוּת יִשְׂרָאֵל וְנִצְנְצָה בָּהּ רוה\"ק וְהָיְתָה מְצַיֶּירֶת בְּדַעְתָּהּ אֵלּוּ הָעִנְיָנִים, וְזֶה הִצִּיל מֵהִתְפַּשְּׁטוּת כֹּחַ הַמַּחֲשָׁבָה מִחוּץ לִגְבוּל הַלִּשְׁמֵהּ, וְזֶה לִימּוּד לָאָדָם בְּכׇל עִנְיָנִים אֵיךְ לִשְׁמוֹר הַכַּוָּונָה:",
+      "rashei_tevos": [
+        {
+          "char_start": 0,
+          "char_end": 4,
+          "abbr": "וי\"ל",
+          "expanded_he": "ויש לומר"
+        },
+        {
+          "char_start": 38,
+          "char_end": 41,
+          "abbr": "ח\"ו",
+          "expanded_he": "חס ושלום"
+        },
+        {
+          "char_start": 61,
+          "char_end": 64,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 129,
+          "char_end": 134,
+          "abbr": "ומש\"ה",
+          "expanded_he": "ומשום הכי"
+        },
+        {
+          "char_start": 152,
+          "char_end": 156,
+          "abbr": "כמ\"ש",
+          "expanded_he": "כמו שכתוב"
+        },
+        {
+          "char_start": 176,
+          "char_end": 183,
+          "abbr": "שפירש\"י",
+          "expanded_he": "שפירש רש\"י (רבי שלמה יצחקי)"
+        },
+        {
+          "char_start": 419,
+          "char_end": 424,
+          "abbr": "ובש\"ס",
+          "expanded_he": "ובששה סדרים (ובתלמוד)"
+        },
+        {
+          "char_start": 559,
+          "char_end": 564,
+          "abbr": "עיי\"ש",
+          "expanded_he": "עיין שם"
+        },
+        {
+          "char_start": 613,
+          "char_end": 618,
+          "abbr": "רוה\"ק",
+          "expanded_he": "רוח הקודש"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 147,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 151,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 157,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 170,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 186,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 322,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 417,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 425,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 430,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 462,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 481,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 564,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 739,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      },
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "step_he": "שמירת כוונת תמר באמצעות ציור המלכות והתכלת כלימוד לשמירת הטהרה",
+      "glosses_he": [
+        {
+          "char_start": 47,
+          "char_end": 59,
+          "phrase_he": "עירוב הכוונה",
+          "gloss_he": "התערבות פנייה אישית זרה בתוך הכוונה הטהורה לשם שמים"
+        }
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-vayeshev-5678-01-s28-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 59,
+        "exact_text": "ויאמר מה הערבון אשר אתן לך ותאמר חותמך ופתילך ומטך אשר בידך"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית ל״ח:י״ח",
+      "sefaria_ref": "Genesis 38:18",
+      "sefaria_url": "https://www.sefaria.org/Genesis_38.18",
+      "canonical_excerpt_he": "וַיֹּ֗אמֶר מָ֣ה הָעֵֽרָבוֹן֮ אֲשֶׁ֣ר אֶתֶּן־לָךְ֒ וַתֹּ֗אמֶר חֹתָֽמְךָ֙ וּפְתִילֶ֔ךָ וּמַטְּךָ֖ אֲשֶׁ֣ר בְּיָדֶ֑ךָ וַיִּתֶּן־לָ֛הּ וַיָּבֹ֥א אֵלֶ֖יהָ וַתַּ֥הַר לֽוֹ׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5678-01-s28-01"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5678-01-s28-02",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 61,
+        "char_end": 257,
+        "exact_text": "ובמדרש א\"ר חוניא נצנצה בה רוה\"ק חותמך זו מלכות המד\"א שימני כחותם על לבך וכו' ופתילך זו סנהדרין שהם מצויינין בפתיל המד\"א פתיל תכלת, ומטך זו מלך המשיח המד\"א ויצא חוטר מגזע ישי, מטה עזך ישלח ה' מציון"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "composite_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה פ״ה:ט׳",
+      "sefaria_ref": "Bereshit Rabbah 85:9",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_85.9",
+      "canonical_excerpt_he": "...יח), אָמַר רַבִּי חוּנְיָא נִצְנְצָה בָּהּ רוּחַ הַקֹּדֶשׁ, חוֹתָמְךָ, זוֹ מַלְכוּת, הֵיאךְ מָה דְאַתְּ אָמַר (שיר השירים ח, ו): שִׂימֵנִי כַחוֹתָם עַל לִבֶּךָ, (ירמיה כב, כד): כִּי אִם יִהְיֶה כָּנְיָהוּ בֶן יְהוֹיָקִים מֶלֶךְ יְהוּדָה חוֹתָם עַל יַד יְמִינִי. וּפְתִילֶךָ, זוֹ סַנְהֶדְרִין, שֶׁהֵן מְצֻיָּנִין בִּפְתִיל, הֵיךְ מָה דְאַתְּ אָמַר (שמות לט, לא): פְּתִיל תְּכֵלֶת. וּמַטְּךָ, זֶה מֶלֶךְ הַמָּשִׁיחַ, הֵיאךְ מָה דְאַתְּ אָמַר (ישעיה יא, א): וְיָצָא חֹטֶר מִגֶּזַע יִשָּׁי, (תהלים קי, ב): מַטֵּה עֻזְךָ יִשְׁלַח ה' מִצִּיּוֹן. וַיִּתֶּן לָהּ וגו'...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5678-01-s28-02"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+    },
+    {
+      "citation_id": "cit-vayeshev-5678-01-s29-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 15,
+        "char_end": 46,
+        "exact_text": "בש\"ס סוטה תמר זינתה וזימרי זינה"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "diyuk_wording",
+      "display_ref_he": "הוריות י׳ ע״ב",
+      "sefaria_ref": "Horayot 10b 15",
+      "sefaria_url": "https://www.sefaria.org/Horayot_10b_15",
+      "canonical_excerpt_he": "וְאָמַר עוּלָּא: תָּמָר זִנְּתָה וְזִימְרִי זִינָּה. תָּמָר זִנְּתָה – יָצְאוּ מִמֶּנָּה מְלָכִים וּנְבִיאִים, זִימְרִי זִינָּה – נָפְלוּ כַּמָּה רְבָבוֹת מִיִּשְׂרָאֵל. אָמַר רַב נַחְמָן בַּר יִצְחָק: גְּדוֹלָה עֲבֵירָה לִשְׁמָהּ מִמִּצְוָה שֶׁלֹּא לִשְׁמָהּ, שֶׁנֶּאֱמַר: ״תְּבֹרַךְ מִנָּשִׁים יָעֵל אֵשֶׁת חֶבֶר הַקֵּינִי מִנָּשִׁים בָּאֹהֶל תְּבֹרָךְ״, מַאן נִינְהוּ ״נָשִׁים בָּאֹהֶל״? שָׂרָה, רִבְקָה, רָחֵל וְלֵאָה.",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בש\"ס הוריות (י:) ונזיר (כג:) איתא תמר זנתה וזמרי זנה, ובסוטה (י:) איירי בתמר לבד",
+        "diyuk_phrase_he": "וְזִימְרִי זִינָּה."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-vayeshev-5678-01-s29-01"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+    },
+    {
+      "citation_id": "cit-vayeshev-5678-01-s29-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 48,
+        "char_end": 202,
+        "exact_text": "ודקדק כ\"ק אבי אדומו\"ר זצללה\"ה מדהשוו חכמז\"ל זה לזו ש\"מ שגם זימרי הי' תחילת כוונתו לשם שמים והי' עבירה לשמה, אך באשר הוא עבירה צריך שיהי' לשמה עד קצה אחרון"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "diyuk_wording",
+      "display_ref_he": "אבני נזר",
+      "sefaria_ref": "External:אבני נזר",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-vayeshev-5678-01-s29-02"
+      },
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-vayeshev-5678-01-s29-02"
+    },
+    {
+      "citation_id": "cit-vayeshev-5678-01-s29-04",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 302,
+        "char_end": 378,
+        "exact_text": "כענין שאמר אבא שאול הכונס את יבמתו לשם נוי וכו' הרי זה כאלו פוגע בערוה עכת\"ד"
+      },
+      "category": "bavli",
+      "citation_mode": "composite_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "יבמות ל״ט ע״ב",
+      "sefaria_ref": "Yevamot 39b 17",
+      "sefaria_url": "https://www.sefaria.org/Yevamot_39b_17",
+      "canonical_excerpt_he": "דְּתַנְיָא, אַבָּא שָׁאוּל אוֹמֵר: הַכּוֹנֵס אֶת יְבִמְתּוֹ לְשֵׁם נוֹי, וּלְשׁוּם אִישׁוּת, וּלְשׁוּם דָּבָר אַחֵר — כְּאִילּוּ פּוֹגֵעַ בְּעֶרְוָה. וְקָרוֹב אֲנִי בְּעֵינַי לִהְיוֹת הַוָּלָד מַמְזֵר. וַחֲכָמִים אוֹמְרִים: ״יְבָמָהּ יָבֹא עָלֶיהָ״, מִכׇּל מָקוֹם.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5678-01-s29-04"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+    },
+    {
+      "citation_id": "cit-vayeshev-5678-01-s30-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 152,
+        "char_end": 170,
+        "exact_text": "כמ\"ש זה יעצור בעמי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שמואל א ט׳:י״ז",
+      "sefaria_ref": "I Samuel 9:17",
+      "sefaria_url": "https://www.sefaria.org/I_Samuel_9.17",
+      "canonical_excerpt_he": "וּשְׁמוּאֵ֖ל רָאָ֣ה אֶת־שָׁא֑וּל וַיהֹוָ֣ה עָנָ֔הוּ הִנֵּ֤ה הָאִישׁ֙ אֲשֶׁ֣ר אָמַ֣רְתִּי אֵלֶ֔יךָ זֶ֖ה יַעְצֹ֥ר בְּעַמִּֽי׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5678-01-s30-01"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5678-01-s30-02",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 171,
+        "char_end": 186,
+        "exact_text": "וכמו שפירש\"י שם"
+      },
+      "category": "rishonim",
+      "citation_mode": "explicit_locus",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י על שמואל א ט׳:י״ז:א׳",
+      "sefaria_ref": "Rashi on I Samuel 9:17:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_I_Samuel_9.17.1",
+      "canonical_excerpt_he": "יַעְצֹר בְּעַמִּי. יִמְשׁוֹל, כְּמוֹ ״עָצוּר וְעָזוּב״ (דברים לב:לו). כָּךְ דֶּרֶךְ הַמּוֹשֵׁל, לַעֲצֹר הָעָם בַּמִּלְחָמָה, שֶׁלֹּא יִתְפַּזְּרוּ וְלֹא יִתְפַּשְּׁטוּ זֶה מִזֶּה, וְלַעֲצֹר בְּכָל אֶחָד מֵעֲשׂוֹת רָעָה. בִּלְשׁוֹנֵנוּ קוֹרִין ׳מַעֲצוֹר׳, קירשטני״ר בלע״ז:",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5678-01-s30-02"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC0",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/"
+    },
+    {
+      "citation_id": "cit-vayeshev-5678-01-s30-03",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 419,
+        "char_end": 462,
+        "exact_text": "ובש\"ס מנחות באו ארבע ציציותיו וטפחו על פניו"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "מנחות מ״ד ע״א",
+      "sefaria_ref": "Menachot 44a:6",
+      "sefaria_url": "https://www.sefaria.org/Menachot_44a.6",
+      "canonical_excerpt_he": "עָלְתָה וְיָשְׁבָה עַל גַּבֵּי עֶלְיוֹנָה כְּשֶׁהִיא עֲרוּמָּה, וְאַף הוּא עָלָה לֵישֵׁב עָרוֹם כְּנֶגְדָּהּ, בָּאוּ אַרְבַּע צִיצִיּוֹתָיו וְטָפְחוּ לוֹ עַל פָּנָיו, נִשְׁמַט וְיָשַׁב לוֹ עַל גַּבֵּי קַרְקַע, וְאַף הִיא נִשְׁמְטָה וְיָשְׁבָה עַל גַּבֵּי קַרְקַע. אָמְרָה לוֹ: גַּפָּהּ שֶׁל רוֹמִי, שֶׁאֵינִי מַנִּיחָתְךָ עַד שֶׁתֹּאמַר לִי מָה מוּם רָאִיתָ בִּי.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5678-01-s30-03"
+      },
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+    },
+    {
+      "citation_id": "cit-vayeshev-5678-01-s30-04",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 464,
+        "char_end": 564,
+        "exact_text": "ובמדרש ריש משפטים משל למטרונה שהיתה מהלכת והזיין לפני' ומלאחרי' כך התורה דינים מלפני' ומלאחרי' עיי\"ש"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "composite_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שמות רבה ל׳:ג׳",
+      "sefaria_ref": "Shemot Rabbah 30:3",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_30.3",
+      "canonical_excerpt_he": "...וְאָמַר כָּאן וְאֵלֶּה הַמִּשְׁפָּטִים, וְהַדִּבְּרוֹת בָּאֶמְצַע, מָשָׁל לְמַטְרוֹנָה שֶׁהָיְתָה מְהַלֶּכֶת, הַזַּיִּן מִכָּאן וְהַזַּיִּן מִכָּאן, וְהִיא בָּאֶמְצַע. כָּךְ הַתּוֹרָה, דִּינִין מִלְּפָנֶיהָ וְדִינִין מֵאַחֲרֶיהָ, וְהִיא בָּאֶמְצַע. וְכֵן הוּא אוֹמֵר (משלי ח, כ): בְּאֹרַח צְדָקָה אֲהַלֵּךְ, הַתּוֹרָה אוֹמֶרֶת בְּאֵיזֶה נָתִיב אֲנִי מְהַלֶּכֶת, אֲהַלֵּךְ בְּדַרְכָּן שֶׁל עוֹשֵׂי צְדָקָה (משלי ח, כ): בְּתוֹךְ נְתִיבוֹת מִשְׁפָּט, הַתּוֹרָה בָּאֶמְצַע וְדִינִין מִלְּפָנֶיהָ וְדִינִין מֵאַחֲרֶיהָ, מִלְּפָנֶיהָ, שֶׁנֶּאֱמַר: שָׁם שָׂם לוֹ חֹק...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5678-01-s30-04"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-vayeshev-5678-04-01",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "תמר זינתה וזימרי זינה",
+      "target_work": {
+        "sefer_he": "חידושי אגדות מהר\"ל",
+        "author_he": "מהר\"ל מפראג",
+        "intellectual_stream": "maharal",
+        "stream_label_he": "תורת המהר\"ל מפראג"
+      },
+      "display_ref_he": "חידושי אגדות על הוריות י׳ ע״ב:ט״ז",
+      "sefaria_ref": "Chidushei Agadot on Horayot 10b:16",
+      "sefaria_url": "https://www.sefaria.org/Chidushei_Agadot_on_Horayot_10b.16",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "תמר זינתה כו'. שלשם שמים נתכוונה להעמיד תולדות מזרע של יעקב מ\"מ דרך זנות היה זה שעשתה עצמה מופקרת לחמיה שהרי ידעה אבל יהודה לאו דרך זנות בא עליה לפי מה שהיה סבור שאין זו כלתו כמ\"ש הרמב\"ם פ\"א דהלכות אישות דקודם מתן תורה היה אדם פוגע אשה בשוק כו' ובועל אותה על אם הדרך כו' עכ\"ל והוא בעצמו מעשה יהודה ועוד שאמרו בסוטה שנתנה עיניה לדבריה ואמרה גיורת אני פנויה אני יתומה אני טהורה אני ומיהו לש\"ש נתכוונה אבל זמרי ודאי זינה שבא על בת אל נכר שהוזהר על כך לאחר מ\"ת דקנאין פוגעין בו וע\"כ נקט זמרי זינה ולא נקט כזבי בת צור זינתה כדנקט תמר שהיא ודאי...",
+      "relationship_type": "dialectical_contrast",
+      "footnote_he": "המהר״ל בחידושי אגדות להוריות מבאר שהשוואת הלשון תמר זינתה וזימרי זינה באה משום שבמעשה תמר לא עשה יהודה בדרך זנות ותמר עצמה נכנסה לגדר זה אף שלשם שמים כוונה, ואילו במעשה זמרי פעל זמרי עצמו בזנות גמורה. בניגוד חד לזה, בעל האבני נזר המובא בשם משמואל מדייק מן השוויון הלשוני שגם תחילת כוונת זמרי הייתה עבירה לשמה, אלא שבעבירה לשמה נדרשת טהרה עד קצה אחרון ומשלא נשמר נלכד בפח.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayeshev-5678-04-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 3,
+          "total": 8
+        },
+        "blind_target_thesis_he": "תמר התכוונה לשם שמים וקודם מתן תורה לא נחשב מעשה יהודה כזנות בעוד זמרי לאחר מתן תורה בעל בת אל נכר בדרך זנות גמורה ולא לשם שמים"
+      },
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Chidushei_Agadot_on_Horayot_10b.16",
+      "guiding_question_he": "מדוע השוו חז״ל בין תמר זינתה לזמרי זינה: לפי המהר״ל כניגוד מוחלט בכוונתם, או לפי האבני נזר שגם זמרי החל לשם שמים?"
+    }
+  ],
+  "theme_memberships": []
+}

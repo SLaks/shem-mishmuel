@@ -1,0 +1,946 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "chanukah-5681-11",
+  "volume_id": "moadim",
+  "section_id": "chanukah",
+  "sequence_in_year": 11,
+  "year": {
+    "hebrew": "תרפ\"א",
+    "numeric": 5681,
+    "historical_era": "post_wwi_poland_otwock",
+    "era_label_he": "לאחר המלחמה – פולין ואוטבוצק (תרע\"ט–תרפ\"ו)"
+  },
+  "occasion": {
+    "tags": [
+      "yemei_chanukah",
+      "rosh_chodesh_tevet"
+    ],
+    "label_he": "שנת תרפ\"א. ר\"ח טבת"
+  },
+  "title": {
+    "header_he": "חכמת החידוש שבקידוש החודש ושליטת ישראל על חוקי הטבע מול יוון",
+    "dibur_hamatchil_he": "היוונים גזרו על חודש מילה שבת, וכ\"ק אבי אדמו\"ר זצללה\"ה",
+    "subtitle_he": "מדוע גזרו היוונים על החודש והפיכת טבע החמה הקבוע לברה כחמה בידי החשמונאים"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Chanukah 72:1-4",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.72.1-4",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Chanukah 72",
+    "maamar_index_in_chapter": 1,
+    "chapter_maamar_count": 3
+  },
+  "mavo": {
+    "summary_he": "המאמר פותח בדקדוק ה'אבני נזר' מדוע גזרו היוונים על קידוש החודש אף שחידוש הירח הוא לכאורה מהלך טבעי, ומביא את תירוצו מן הירושלמי שהטבע עצמו נמסר להכרעת בית דין של ישראל. בהמשך מרחיב הרבי על פי מדרש שמות רבה המדמה את מלכות יוון לשמש ואת ישראל לשבח ברה כחמה: בעוד החמה הולכת במסלול קבוע בלא חידוש המשקף את חכמת יוון הטבעית, הרי הלבנה וחכמת ישראל הדבוקה במקור העליון מתחדשות תמיד למעלה מסדר הטבע. בניצחון החשמונאים גברה התחדשות ישראל עד שמשלו גם בסדר החמה והטבע והאירו ברבים בבחינת ברה כחמה.",
+    "opening_anchor": {
+      "display_ref_he": "ירושלמי כתובות א׳:ב׳:ז׳",
+      "sefaria_ref": "Jerusalem Talmud Ketubot 1:2:7",
+      "sefaria_url": "https://www.sefaria.org/Jerusalem_Talmud_Ketubot_1.2.7",
+      "focus_quote_he": "עפ\"י הירושלמי קטנה בת שלשה אין בתולי' חוזרים עיברו ב\"ד את החודש בתולי' חוזרין"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "גזירת היוונים על החודש",
+        "question_he": "מדוע גזרו היוונים לבטל דווקא את מצוות קידוש החודש אף שהתחדשות הלבנה נראית כעניין טבעי שאינו ייחודי לתורה?",
+        "raised_in_seg": 2,
+        "resolved_in_segs": [
+          2,
+          4
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "חכמת יוון משועבדת לסדר הטבע הקבוע בלא התחדשות כמסלול החמה, ואילו ישראל דבוקים במקור החכמה ולכן בכוח קידוש החודש והתחדשותם אף סדר הטבע נמסר לשליטתם.",
+      "intellectual_roots": [
+        "תורת ה'אבני נזר' בעניין קידוש החודש",
+        "תלמוד ירושלמי (מסכת כתובות)",
+        "מדרש שמות רבה (פרשה ט\"ו)"
+      ]
+    },
+    "avodah_takeaway_he": "לשמור על רוח התחדשות מתמדת בלימוד התורה ובדבקות בבורא, מתוך אמונה שדבקות ישראל במקור החכמה מרוממת את האדם מעל שעבוד לחוקיות הטבע וההרגל."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Chanukah 72:1",
+      "discourse_role": "year_header",
+      "source_raw": "שנת תרפ\"א. ר\"ח טבת",
+      "source_nikud": "שְׁנַת תרפ\"א. ר\"ח טֵבֵת",
+      "rashei_tevos": [
+        {
+          "char_start": 11,
+          "char_end": 14,
+          "abbr": "ר\"ח",
+          "expanded_he": "ראש חודש"
+        }
+      ],
+      "resolves_kushya_ids": []
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Chanukah 72:2",
+      "discourse_role": "yesod",
+      "source_raw": "היוונים גזרו על חודש מילה שבת, וכ\"ק אבי אדמו\"ר זצללה\"ה דקדק למה גזרו על חודש הלא הוא ענין טבעי שהירח מתחדש, ותירץ עפ\"י הירושלמי קטנה בת שלשה אין בתולי' חוזרים עיברו ב\"ד את החודש בתולי' חוזרין, והיינו דהטבע נמי נמסר לישראל ע\"כ הם בקנאתם על מעלת ישראל גזרו על זה עכ\"ד:",
+      "source_nikud": "הַיְוָונִים גָּזְרוּ עַל חוֹדֶשׁ מִילָה שַׁבָּת, וכ\"ק אָבִי אדמו\"ר זצללה\"ה דִּקְדֵּק לָמָּה גָּזְרוּ עַל חוֹדֶשׁ הֲלֹא הוּא עִנְיָן טִבְעִי שֶׁהַיָּרֵחַ מִתְחַדֵּשׁ, וְתֵירֵץ עפ\"י הַיְרוּשַׁלְמִי קְטַנָּה בַּת שְׁלֹשָׁה אֵין בְּתוּלֶי' חוֹזְרִים עִיבְּרוּ ב\"ד אֶת הַחוֹדֶשׁ בְּתוּלֶי' חוֹזְרִין, וְהַיְינוּ דְּהַטֶּבַע נָמֵי נִמְסַר לְיִשְׂרָאֵל ע\"כ הֵם בְּקִנְאָתָם עַל מַעֲלַת יִשְׂרָאֵל גָּזְרוּ עַל זֶה עכ\"ד:",
+      "rashei_tevos": [
+        {
+          "char_start": 31,
+          "char_end": 35,
+          "abbr": "וכ\"ק",
+          "expanded_he": "וכבוד קדושת"
+        },
+        {
+          "char_start": 40,
+          "char_end": 46,
+          "abbr": "אדמו\"ר",
+          "expanded_he": "אדוני מורי ורבי"
+        },
+        {
+          "char_start": 47,
+          "char_end": 54,
+          "abbr": "זצללה\"ה",
+          "expanded_he": "זכר צדיק וקדוש לברכה לחיי העולם הבא"
+        },
+        {
+          "char_start": 114,
+          "char_end": 118,
+          "abbr": "עפ\"י",
+          "expanded_he": "על פי"
+        },
+        {
+          "char_start": 165,
+          "char_end": 168,
+          "abbr": "ב\"ד",
+          "expanded_he": "בית דין"
+        },
+        {
+          "char_start": 222,
+          "char_end": 225,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 261,
+          "char_end": 265,
+          "abbr": "עכ\"ד",
+          "expanded_he": "עד כאן דבריו"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 29,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 106,
+            "replace_len": 1,
+            "text": "?"
+          },
+          {
+            "raw_pos": 127,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 191,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 265,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      },
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "step_he": "תמיהת האבני נזר בגזירת יוון על החודש ושליטת ישראל בטבע",
+      "glosses_he": [
+        {
+          "char_start": 159,
+          "char_end": 177,
+          "phrase_he": "עיברו ב\"ד את החודש",
+          "gloss_he": "הוסיפו בית דין יום אחד לחודש אדר בקידוש החודש והשתנה הטבע לפיו"
+        }
+      ]
+    },
+    {
+      "seg_index": 3,
+      "sefaria_segment_ref": "Shem MiShmuel, Chanukah 72:3",
+      "discourse_role": "development",
+      "source_raw": "ונראה עוד לומר דהנה בשמות רבה פרשה ט\"ו מי זאת הנשקפה כמו שחר יפה כלבנה ברה כחמה איומה כנדגלות דורש ארבעה דברים של שבח יש כאן לישראל כנגד ארבע מלכיות שבארבע מלכיות שעמדו על ישראל לא כפרו בהקב\"ה וכו' הנשקפה כמו שחר במלכות בבל, יפה כלבנה במלכות מדי, ברה כחמה במלכות יון, סנדריאות אם אוליאוס חמה שמה והשמש גבור נקרא שנאמר ישוש כגבור לרוץ אורח, בתקופת תמוז מי יכול לעמוד כנגד השמש הכל בורחין ממנו שנא' ואין נסתר מחמתו, כך במלכות יון הכל ברחו ממנה ומתתי' הכהן ובניו עמדו באמונתו של הקב\"ה וכו':",
+      "source_nikud": "וְנִרְאֶה עוֹד לוֹמַר דְּהִנֵּה בִּשְׁמוֹת רַבָּה פָּרָשָׁה ט\"ו מִי זֹאת הַנִּשְׁקָפָה כְּמוֹ שָׁחַר יָפָה כַלְּבָנָה בָּרָה כַּחַמָּה אֲיוּמָּה כַּנִּדְגָּלוֹת דּוֹרֵשׁ אַרְבָּעָה דְּבָרִים שֶׁל שֶׁבַח יֵשׁ כָּאן לְיִשְׂרָאֵל כְּנֶגֶד אַרְבַּע מַלְכֻיּוֹת שֶׁבְּאַרְבַּע מַלְכֻיוֹת שֶׁעָמְדוּ עַל יִשְׂרָאֵל לֹא כָּפְרוּ בהקב\"ה וכו' הַנִּשְׁקָפָה כְּמוֹ שַׁחַר בְּמַלְכוּת בָּבֶל, יָפָה כַּלְּבָנָה בְּמַלְכוּת מָדַי, בָּרָה כַּחַמָּה בְּמַלְכוּת יָוָן, סְנַדְרִיָּאוֹת אִם אוֹלְיָאוֹס חַמָּה שְׁמָהּ וְהַשֶּׁמֶשׁ גִּבּוֹר נִקְרָא שֶׁנֶּאֱמַר יָשׂוּשׂ כְּגִבּוֹר לָרוּץ אוֹרַח, בִּתְקוּפַת תַּמּוּז מִי יָכוֹל לַעֲמוֹד כְּנֶגֶד הַשֶּׁמֶשׁ הַכֹּל בּוֹרְחִין מִמֶּנּוּ שנא' וְאֵין נִסְתָּר מֵחֲמָתוֹ, כָּךְ בְּמַלְכוּת יָוָן הַכֹּל בָּרְחוּ מִמֶּנָּה וּמַתִּתְיָ' הַכֹּהֵן וּבָנָיו עָמְדוּ בֶּאֱמוּנָתוֹ שֶׁל הקב\"ה וכו':",
+      "rashei_tevos": [
+        {
+          "char_start": 186,
+          "char_end": 192,
+          "abbr": "בהקב\"ה",
+          "expanded_he": "בהקדוש ברוך הוא"
+        },
+        {
+          "char_start": 193,
+          "char_end": 197,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        },
+        {
+          "char_start": 392,
+          "char_end": 396,
+          "abbr": "שנא'",
+          "expanded_he": "שנאמר"
+        },
+        {
+          "char_start": 476,
+          "char_end": 481,
+          "abbr": "הקב\"ה",
+          "expanded_he": "הקדוש ברוך הוא"
+        },
+        {
+          "char_start": 482,
+          "char_end": 486,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 197,
+            "replace_len": 0,
+            "text": "."
+          },
+          {
+            "raw_pos": 486,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      },
+      "resolves_kushya_ids": [],
+      "step_he": "מדרש ברה כחמה במלכות יון ועמידת מתתיהו ובניו באמונה",
+      "glosses_he": [
+        {
+          "char_start": 268,
+          "char_end": 295,
+          "phrase_he": "סנדריאות אם אוליאוס חמה שמה",
+          "gloss_he": "אגדת המדרש על אם אנטיוכוס ששמה כשם השמש ביוונית הליוס"
+        },
+        {
+          "char_start": 341,
+          "char_end": 351,
+          "phrase_he": "תקופת תמוז",
+          "gloss_he": "עצם ימי הקיץ שבהם תוקף חום השמש גובר ביותר"
+        }
+      ]
+    },
+    {
+      "seg_index": 4,
+      "sefaria_segment_ref": "Shem MiShmuel, Chanukah 72:4",
+      "discourse_role": "tirutz",
+      "source_raw": "ונראה דהנה חמה אין לה חידוש והיא הולכת תמיד על מסלול אחד בלי שינוי וכל שינוי העתים הוא רק מחמת חילוף המקומות המקבלים את מאור השמש, אבל הלבנה יש בה חידוש, דוגמא זו היא ההפרש בין חכמת ישראל לחכמת יוונים שחכמת ישראל מגיע עד למעלה כמ\"ש כי ה' יתן חכמה מפיו דעת ותבונה, ומאחר שהם דבוקים במקור החכמה ע\"כ חכמתם כמעיין היוצא ממקור מוצא מים הניתוסף ומתחדש בכל עת וע\"כ יש בהם חידוש וכמ\"ש דדי' ירווך בכל עת מה דד כל זמן שהתינוק ממשמש בו מוצא בו טעם כך ד\"ת, ועל זה מורה מצות קידוש החודש שכל ענין ישראל הוא למעלה מהטבע, וע\"כ יש בהם ענין חידוש, ובפסיקתא שבת קול הי' מופיע בב\"ד שקידשו בו את החודש, הכל מורה שענינם למעלה מסדר הטבע שאין סדר הטבע מתנהג עפ\"י בת קול, אבל חכמת יונים שהוא בטבע והטבע אין לה חידוש וכמו שבריש קהלת וזרח השמש ובא השמש וגו', וזהו הרמז סנדריאות אם אוליאוס חמה שמה שאמה של מלכות זו דהיינו מהותה חמה שמה שמתדמית לחמה שאין בה שינוי, וע\"כ מהות מלכות יון להתנגד לקה\"ח שמורה על כח החידוש שבישראל מפני שהם דבקים בהשי\"ת מקור החכמה, היפוך מהיוונים שגזרו כתבו לכם על קרן השור שאין לכם חלקי באלקי ישראל, וע\"כ כשגברו מלכות בית חשמונאי ונצחום נעשו ישראל ברה כחמה כלומר שאף החמה שהיא סדר הטבע שמהותו בלי שינוי נמסר לישראל והם בכח חידושם מושלים על סדר הטבע וכבירושלמי הנ\"ל עד שזה נגלה ומפורסם לכל בהיר הוא בשחקים וזה ברה כחמה:",
+      "source_nikud": "וְנִרְאֶה דְּהִנֵּה חַמָּה אֵין לָהּ חִידּוּשׁ וְהִיא הוֹלֶכֶת תָּמִיד עַל מַסְלוּל אֶחָד בְּלִי שִׁינּוּי וְכׇל שִׁינּוּי הָעִתִּים הוּא רַק מֵחֲמַת חִילּוּף הַמְּקוֹמוֹת הַמְקַבְּלִים אֶת מְאוֹר הַשֶּׁמֶשׁ, אֲבָל הַלְּבָנָה יֵשׁ בָּהּ חִידּוּשׁ, דּוּגְמָא זוֹ הִיא הַהֶפְרֵשׁ בֵּין חׇכְמַת יִשְׂרָאֵל לְחָכְמַת יְוָונִים שֶׁחָכְמַת יִשְׂרָאֵל מַגִּיעַ עַד לְמַעְלָה כמ\"ש כִּי ה' יִתֵּן חׇכְמָה מִפִּיו דַּעַת וּתְבוּנָה, וּמֵאַחַר שֶׁהֵם דְּבוּקִים בִּמְקוֹר הַחׇכְמָה ע\"כ חׇכְמָתָם כְּמַעְיָין הַיּוֹצֵא מִמְּקוֹר מוֹצָא מַיִם הֲנִיתְוַסֵּף וּמִתְחַדֵּשׁ בְּכׇל עֵת וע\"כ יֵשׁ בָּהֶם חִידּוּשׁ וכמ\"ש דַּדֶּי' יְרַוֻּוךָ בְכׇל עֵת מַה דַּד כׇּל זְמַן שֶׁהַתִּינוֹק מְמַשְׁמֵשׁ בּוֹ מוֹצֵא בּוֹ טַעַם כָּךְ ד\"ת, וְעַל זֶה מוֹרֶה מִצְוַת קִידּוּשׁ הַחוֹדֶשׁ שֶׁכׇּל עִנְיַן יִשְׂרָאֵל הוּא לְמַעְלָה מֵהַטֶּבַע, וע\"כ יֵשׁ בָּהֶם עִנְיַן חִידּוּשׁ, וּבִפְסִיקְתָּא שַׁבָּת קוֹל הָיָ' מוֹפִיעַ בב\"ד שֶׁקִּידְּשׁוּ בּוֹ אֶת הַחוֹדֶשׁ, הַכֹּל מוֹרֶה שֶׁעִנְיָנָם לְמַעְלָה מִסֵּדֶר הַטֶּבַע שֶׁאֵין סֵדֶר הַטֶּבַע מִתְנַהֵג עפ\"י בַּת קוֹל, אֲבָל חָכְמַת יְוָנִים שֶׁהוּא בְּטֶבַע וְהַטֶּבַע אֵין לָהּ חִידּוּשׁ וּכְמוֹ שֶׁבְּרֵישׁ קֹהֶלֶת וְזָרַח הַשֶּׁמֶשׁ וּבָא הַשָּׁמֶשׁ וגו', וְזֶהוּ הָרֶמֶז סְנַדַּרְיָאוֹת אִם אוֹלְיַאוּס חַמָּה שְׁמָהּ שֶׁאִמָּהּ שֶׁל מַלְכוּת זוֹ דְּהַיְינוּ מַהוּתָהּ חַמָּה שְׁמָהּ שֶׁמִּתַּדְמִית לַחַמָּה שֶׁאֵין בָּהּ שִׁינּוּי, וע\"כ מַהוּת מַלְכוּת יָוָן לְהִתְנַגֵּד לקה\"ח שֶׁמּוֹרֶה עַל כֹּחַ הַחִידּוּשׁ שֶׁבְּיִשְׂרָאֵל מִפְּנֵי שֶׁהֵם דְּבֵקִים בהשי\"ת מְקוֹר הַחׇכְמָה, הִיפּוּךְ מֵהַיְּוָונִים שֶׁגָּזְרוּ כִּתְבוּ לָכֶם עַל קֶרֶן הַשּׁוֹר שֶׁאֵין לָכֶם חֶלְקִי בֶּאֱלֹקֵי יִשְׂרָאֵל, וע\"כ כְּשֶׁגָּבְרוּ מַלְכוּת בֵּית חַשְׁמוֹנַאי וְנִצְּחוּם נַעֲשׂוּ יִשְׂרָאֵל בָּרָה כַּחַמָּה כְּלוֹמַר שֶׁאַף הַחַמָּה שֶׁהִיא סֵדֶר הַטֶּבַע שֶׁמַּהוּתוֹ בְּלִי שִׁינּוּי נִמְסַר לְיִשְׂרָאֵל וְהֵם בְּכֹחַ חִידּוּשָׁם מוֹשְׁלִים עַל סֵדֶר הַטֶּבַע וּכְבִירוּשַׁלְמִי הנ\"ל עַד שֶׁזֶּה נִגְלֶה וּמְפוּרְסָם לְכׇל בָּהִיר הוּא בַּשְּׁחָקִים וְזֶה בָּרָה כַּחַמָּה:",
+      "rashei_tevos": [
+        {
+          "char_start": 227,
+          "char_end": 231,
+          "abbr": "כמ\"ש",
+          "expanded_he": "כמו שכתוב"
+        },
+        {
+          "char_start": 293,
+          "char_end": 296,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 353,
+          "char_end": 357,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 371,
+          "char_end": 376,
+          "abbr": "וכמ\"ש",
+          "expanded_he": "וכמו שכתוב"
+        },
+        {
+          "char_start": 440,
+          "char_end": 443,
+          "abbr": "ד\"ת",
+          "expanded_he": "דברי תורה"
+        },
+        {
+          "char_start": 506,
+          "char_end": 510,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 557,
+          "char_end": 561,
+          "abbr": "בב\"ד",
+          "expanded_he": "בבית דין"
+        },
+        {
+          "char_start": 634,
+          "char_end": 638,
+          "abbr": "עפ\"י",
+          "expanded_he": "על פי"
+        },
+        {
+          "char_start": 726,
+          "char_end": 730,
+          "abbr": "וגו'",
+          "expanded_he": "וגומר"
+        },
+        {
+          "char_start": 836,
+          "char_end": 840,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 863,
+          "char_end": 868,
+          "abbr": "לקה\"ח",
+          "expanded_he": "לקידוש החודש"
+        },
+        {
+          "char_start": 911,
+          "char_end": 917,
+          "abbr": "בהשי\"ת",
+          "expanded_he": "בהשם יתברך"
+        },
+        {
+          "char_start": 999,
+          "char_end": 1003,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 1159,
+          "char_end": 1163,
+          "abbr": "הנ\"ל",
+          "expanded_he": "הנזכר לעיל"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 152,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 232,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 262,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 262,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 382,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 394,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 394,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 443,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 645,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 691,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 730,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 742,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 769,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 800,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 807,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 834,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 945,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 997,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 997,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1047,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 1055,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 1066,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 1070,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 1208,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 1216,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 1216,
+            "replace_len": 1,
+            "text": "."
+          }
+        ],
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 153,
+            "step_he": "הבחנה בין מסלול החמה הקבוע בלא חידוש לבין התחדשות הלבנה"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 154,
+            "raw_end": 444,
+            "step_he": "חכמת ישראל המתחדשת בכל עת מדבקותה במקור החכמה העליונה"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 445,
+            "raw_end": 646,
+            "step_he": "מצוות קידוש החודש וגילוי בת קול כהנהגה שמעל הטבע"
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 647,
+            "raw_end": 998,
+            "step_he": "מהות יוון כחמה ללא התחדשות והתנגדותה לקידוש החודש ואלוקי ישראל"
+          },
+          {
+            "sub_index": 5,
+            "raw_start": 999,
+            "raw_end": 1217,
+            "step_he": "שליטת ישראל בהתחדשותם על סדר הטבע כביאור השבח ברה כחמה"
+          }
+        ]
+      },
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "step_he": "התחדשות חכמת ישראל כנגד טבע יון וביאור ברה כחמה",
+      "glosses_he": [
+        {
+          "char_start": 1188,
+          "char_end": 1203,
+          "phrase_he": "בהיר הוא בשחקים",
+          "gloss_he": "מבריק וגלוי לעין כל ברקיע השמים בלא שום הסתר"
+        }
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-chanukah-5681-10-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 114,
+        "char_end": 191,
+        "exact_text": "עפ\"י הירושלמי קטנה בת שלשה אין בתולי' חוזרים עיברו ב\"ד את החודש בתולי' חוזרין"
+      },
+      "category": "yerushalmi",
+      "citation_mode": "paraphrase",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "ירושלמי כתובות א׳:ב׳:ז׳",
+      "sefaria_ref": "Jerusalem Talmud Ketubot 1:2:7",
+      "sefaria_url": "https://www.sefaria.org/Jerusalem_Talmud_Ketubot_1.2.7",
+      "canonical_excerpt_he": "...מִבְּנוֹת שָׁלֹשׁ שָׁנִים וְיוֹם אֶחָד. רִבִּי יוֹסֵי בְשֵׁם רִבִּי חִיָיה בַּר אַשִּׁי רִבִּי יוֹנָה רַב חִיָיה בַּר אַשִּׁי בְשֵׁם רַב. לְמַה זֶו דוֹמֶה. לְעוֹשֶׂה גוּמָא בַבָּשָׂר וְחוֹזֵר וּמִתְמָלֵא. תַּנֵּי רִבִּי חִיָיה. לְעוֹכֵר אֶת הָעַיִן וְחוֹזֶרֶת וְצוֹלֶלֶת. אָמַר רִבִּי יוֹסֵי. מַתְנִיתָא אָמְרָה כֵן. פְּחוּתוֹת מִיכָּן כְּנוֹתֵן אֶצְבַּע בָּעַיִן. אָמַר רִבִּי אָבוּן. אֶקְרָא לֵאלֹהִים עֶלְיוֹן לָאֵל גּוֹמֵר עָלַי. בַּת שָׁלֹשׁ שָׁנִים וְיוֹם אֶחָד וְנִמְלָכִין בֵּית דִּין לְעוֹבְרוֹ הַבְּתוּלִין חוֹזְרִין. וְאִם לָאו אֵין הַבְּתוּלִין...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5681-10-s02-01"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_version_title": "The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001901012/NLI"
+    },
+    {
+      "citation_id": "cit-chanukah-5681-10-s03-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 20,
+        "char_end": 197,
+        "exact_text": "בשמות רבה פרשה ט\"ו מי זאת הנשקפה כמו שחר יפה כלבנה ברה כחמה איומה כנדגלות דורש ארבעה דברים של שבח יש כאן לישראל כנגד ארבע מלכיות שבארבע מלכיות שעמדו על ישראל לא כפרו בהקב\"ה וכו'"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "שמות רבה ט״ו:ו׳",
+      "sefaria_ref": "Shemot Rabbah 15:6",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_15.6",
+      "canonical_excerpt_he": "...הַחֹדֶשׁ הַזֶּה לָכֶם, הֲדָא הוּא דִּכְתִיב (שיר השירים ו, י): מִי זֹאת הַנִּשְׁקָפָה כְּמוֹ שָׁחַר, אַרְבָּעָה דְבָרִים שֶׁל שֶׁבַח יֵשׁ כָּאן לְיִשְׂרָאֵל, כְּנֶגֶד אַרְבַּע גָּלֻיּוֹת, שֶׁבְּאַרְבַּע גָּלֻיּוֹת שֶׁעָמְדוּ עַל יִשְׂרָאֵל לֹא כָּפְרוּ בְּהַקָּדוֹשׁ בָּרוּךְ הוּא, בְּגָלוּת בָּבֶל מִנַיִן, שֶׁנֶּאֱמַר: מִי זֹאת הַנִּשְׁקָפָה כְּמוֹ שָׁחַר. נְבוּכַדְנֶצַּר הָיָה מִשְׁתַּחֲוֶה לַשֶּׁמֶשׁ, שֶׁנֶּאֱמַר (ישעיה יד, יב): אֵיךְ נָפַלְתָּ מִשָּׁמַיִם הֵילֵל בֶּן שָׁחַר. וְדָנִיֵּאל הָיָה שׁוֹחֵר וּמִתְפַּלֵּל לַמָּקוֹם, שֶׁנֶּאֱמַר (דניאל ו,...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בשם משמואל: 'ארבע מלכיות', ובשמות רבה: 'ארבע גליות'"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5681-10-s03-01"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html"
+    },
+    {
+      "citation_id": "cit-chanukah-5681-10-s03-02",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 198,
+        "char_end": 486,
+        "exact_text": "הנשקפה כמו שחר במלכות בבל, יפה כלבנה במלכות מדי, ברה כחמה במלכות יון, סנדריאות אם אוליאוס חמה שמה והשמש גבור נקרא שנאמר ישוש כגבור לרוץ אורח, בתקופת תמוז מי יכול לעמוד כנגד השמש הכל בורחין ממנו שנא' ואין נסתר מחמתו, כך במלכות יון הכל ברחו ממנה ומתתי' הכהן ובניו עמדו באמונתו של הקב\"ה וכו'"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "composite_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שמות רבה ט״ו:ו׳",
+      "sefaria_ref": "Shemot Rabbah 15:6",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_15.6",
+      "canonical_excerpt_he": "...נִקְרֵאתִי לָבוֹא אֶל הַמֶּלֶךְ זֶה שְׁלוֹשִׁים יוֹם, לְפִיכָךְ יָפָה כַלְּבָנָה, בְּגָלוּת מָדַי. בָּרָה כַּחַמָּה בְּמַלְכוּת יָוָן, סַנֶּדְרִיאוּס אֵם אוּלִיאוּס חַמָּה שְׁמָהּ, וְהַשֶּׁמֶשׁ גִּבּוֹר נִקְרָא, שֶׁנֶּאֱמַר (תהלים יט, ו): יָשִׂישׂ כְּגִבּוֹר לָרוּץ אֹרַח, בִּתְקוּפַת תַּמּוּז מִי יוּכַל לַעֲמֹד כְּנֶגֶד הַשֶּׁמֶשׁ הַכֹּל בּוֹרְחִים מִמֶּנּוּ, שֶׁנֶּאֱמַר (תהלים יט, ז): וְאֵין נִסְתָּר מֵחַמָּתוֹ. כָּךְ בְּמַלְכוּת יָוָן הַכֹּל בָּרְחוּ מִמֶּנּוּ וּמַתִּתְיָה הַכֹּהֵן וּבָנָיו עָמְדוּ בֶּאֱמוּנָתוֹ שֶׁל הַקָּדוֹשׁ בָּרוּךְ הוּא וּבָרְחוּ...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "סנדריאות - בשמות רבה ט\"ו, ו': סנדריאוס"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5681-10-s03-02"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html"
+    },
+    {
+      "citation_id": "cit-chanukah-5681-10-s04-01",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 227,
+        "char_end": 262,
+        "exact_text": "כמ\"ש כי ה' יתן חכמה מפיו דעת ותבונה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "משלי ב׳:ו׳",
+      "sefaria_ref": "Proverbs 2:6",
+      "sefaria_url": "https://www.sefaria.org/Proverbs_2.6",
+      "canonical_excerpt_he": "כִּֽי־יְ֭הֹוָה יִתֵּ֣ן חׇכְמָ֑ה מִ֝פִּ֗יו דַּ֣עַת וּתְבוּנָֽה׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5681-10-s04-01"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-chanukah-5681-10-s04-02",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 371,
+        "char_end": 394,
+        "exact_text": "וכמ\"ש דדי' ירווך בכל עת"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "משלי ה׳:י״ט",
+      "sefaria_ref": "Proverbs 5:19",
+      "sefaria_url": "https://www.sefaria.org/Proverbs_5.19",
+      "canonical_excerpt_he": "אַיֶּ֥לֶת אֲהָבִ֗ים וְֽיַ֫עֲלַת־חֵ֥ן דַּ֭דֶּיהָ יְרַוֻּ֣ךָ בְכׇל־עֵ֑ת בְּ֝אַהֲבָתָ֗הּ תִּשְׁגֶּ֥ה תָמִֽיד׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5681-10-s04-02"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-chanukah-5681-10-s04-03",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 395,
+        "char_end": 443,
+        "exact_text": "מה דד כל זמן שהתינוק ממשמש בו מוצא בו טעם כך ד\"ת"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "עירובין נ״ד ע״ב",
+      "sefaria_ref": "Eruvin 54b:3",
+      "sefaria_url": "https://www.sefaria.org/Eruvin_54b.3",
+      "canonical_excerpt_he": "״וְיַעֲלַת חֵן״ — שֶׁמַּעֲלָת חֵן עַל לוֹמְדֶיהָ. ״דַּדֶּיהָ יְרַוֻּךָ בְכׇל עֵת״ — לָמָּה נִמְשְׁלוּ דִּבְרֵי תוֹרָה כְּדַד? מָה דַּד זֶה כׇּל זְמַן שֶׁהַתִּינוֹק מְמַשְׁמֵשׁ בּוֹ — מוֹצֵא בּוֹ חָלָב, אַף דִּבְרֵי תוֹרָה, כׇּל זְמַן שֶׁאָדָם הוֹגֶה בָּהֶן — מוֹצֵא בָּהֶן טַעַם.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בשם משמואל קיצר המשל ל'מוצא בו טעם כך ד\"ת', ובגמרא בדד נאמר 'מוצא בו חלב' ובדברי תורה 'מוצא בהן טעם'"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5681-10-s04-03"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org"
+    },
+    {
+      "citation_id": "cit-chanukah-5681-10-s04-05",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 691,
+        "char_end": 730,
+        "exact_text": "וכמו שבריש קהלת וזרח השמש ובא השמש וגו'"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "קהלת א׳:ה׳",
+      "sefaria_ref": "Ecclesiastes 1:5",
+      "sefaria_url": "https://www.sefaria.org/Ecclesiastes_1.5",
+      "canonical_excerpt_he": "וְזָרַ֥ח הַשֶּׁ֖מֶשׁ וּבָ֣א הַשָּׁ֑מֶשׁ וְאֶ֨ל־מְקוֹמ֔וֹ שׁוֹאֵ֛ף זוֹרֵ֥חַֽ ה֖וּא שָֽׁם׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5681-10-s04-05"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-chanukah-5681-10-s04-06",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 742,
+        "char_end": 769,
+        "exact_text": "סנדריאות אם אוליאוס חמה שמה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שמות רבה ט״ו:ו׳",
+      "sefaria_ref": "Shemot Rabbah 15:6",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_15.6",
+      "canonical_excerpt_he": "...מָדַי. בָּרָה כַּחַמָּה בְּמַלְכוּת יָוָן, סַנֶּדְרִיאוּס אֵם אוּלִיאוּס חַמָּה שְׁמָהּ, וְהַשֶּׁמֶשׁ גִּבּוֹר נִקְרָא, שֶׁנֶּאֱמַר (תהלים יט, ו): יָשִׂישׂ כְּגִבּוֹר לָרוּץ אֹרַח, בִּתְקוּפַת תַּמּוּז מִי יוּכַל לַעֲמֹד כְּנֶגֶד הַשֶּׁמֶשׁ הַכֹּל בּוֹרְחִים מִמֶּנּוּ, שֶׁנֶּאֱמַר (תהלים יט, ז): וְאֵין נִסְתָּר מֵחַמָּתוֹ. כָּךְ בְּמַלְכוּת יָוָן הַכֹּל בָּרְחוּ מִמֶּנּוּ וּמַתִּתְיָה הַכֹּהֵן וּבָנָיו עָמְדוּ בֶּאֱמוּנָתוֹ שֶׁל הַקָּדוֹשׁ בָּרוּךְ הוּא וּבָרְחוּ מִפְּנֵיהֶם הָאֻכְלוּסִין שֶׁל יָוָן וְנֶהֶרְגוּ כֻּלָּן. וְכֵן הַקָּדוֹשׁ בָּרוּךְ הוּא...",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": false,
+        "diyuk_phrase_he": "שאמה של מלכות זו",
+        "girsa_variant_note_he": "בספריא הנוסח הוא 'סנדריאוס אם אוליאוס' (ולא 'סנדריאות'), והצירוף 'שאמה של מלכות זו' הוא פירוש השם משמואל לתיבת 'אם' שבמדרש."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5681-10-s04-06"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html"
+    },
+    {
+      "citation_id": "cit-chanukah-5681-10-s04-07",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 945,
+        "char_end": 997,
+        "exact_text": "שגזרו כתבו לכם על קרן השור שאין לכם חלקי באלקי ישראל"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה ב׳:ד׳",
+      "sefaria_ref": "Bereshit Rabbah 2:4",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
+      "canonical_excerpt_he": "...הָמָן. וְחשֶׁךְ, זֶה גָּלוּת יָוָן, שֶׁהֶחֱשִׁיכָה עֵינֵיהֶם שֶׁל יִשְׂרָאֵל בִּגְזֵרוֹתֵיהֶן, שֶׁהָיְתָה אוֹמֶרֶת לָהֶם, כִּתְבוּ עַל קֶרֶן הַשּׁוֹר שֶׁאֵין לָכֶם חֵלֶק בֵּאלֹהֵי יִשְׂרָאֵל. עַל פְּנֵי תְהוֹם, זֶה גָּלוּת מַמְלֶכֶת הָרְשָׁעָה, שֶׁאֵין לָהֶם חֵקֶר כְּמוֹ הַתְּהוֹם, מַה הַתְּהוֹם הַזֶּה אֵין לוֹ חֵקֶר, אַף הָרְשָׁעִים כֵּן. וְרוּחַ אֱלֹהִים מְרַחֶפֶת, זֶה רוּחוֹ שֶׁל מֶלֶךְ הַמָּשִׁיחַ, הֵיאַךְ מָה דְאַתְּ אָמַר (ישעיה יא, ב): וְנָחָה עָלָיו רוּחַ ה', בְּאֵיזוֹ זְכוּת מְמַשְׁמֶשֶׁת וּבָאָה, הַמְרַחֶפֶת עַל פְּנֵי הַמָּיִם, בִּזְכוּת...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "בבראשית רבה ב׳:ד׳ הלשון הוא 'כתבו על קרן השור שאין לכם חלק באלהי ישראל' (ללא תיבת 'לכם', וב'חלק' ולא 'חלקי')."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5681-10-s04-07"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+    },
+    {
+      "citation_id": "cit-chanukah-5681-10-s04-09",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 1188,
+        "char_end": 1203,
+        "exact_text": "בהיר הוא בשחקים"
+      },
+      "category": "tanach",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "איוב ל״ז:כ״א",
+      "sefaria_ref": "Job 37:21",
+      "sefaria_url": "https://www.sefaria.org/Job_37.21",
+      "canonical_excerpt_he": "וְעַתָּ֤ה ׀ לֹ֘א־רָ֤אוּ א֗וֹר בָּהִ֣יר ה֭וּא בַּשְּׁחָקִ֑ים וְר֥וּחַ עָ֝בְרָ֗ה וַֽתְּטַהֲרֵֽם׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5681-10-s04-09"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-chanukah-5681-11-01",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "היוונים גזרו על חודש מילה שבת",
+      "target_work": {
+        "sefer_he": "חנוכה",
+        "author_he": "רבי שמואל בורנשטיין מסוכטשוב",
+        "intellectual_stream": "intra_shem_mishmuel",
+        "stream_label_he": "שם משמואל במקומות אחרים"
+      },
+      "display_ref_he": "שם משמואל, חנוכה כ״ב",
+      "sefaria_ref": "Shem MiShmuel, Chanukah 22",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_22",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "יום א' דר\"ח טבת הנה היוונים גזרו על ישראל גזירות רעות, וביחוד על חודש שבת ומילה, וכ\"ק אבי אדומו\"ר זצללה\"ה דקדק בשלמא על שבת ומילה שזה ענין מיוחד לישראל במה שהם למעלה מהטבע, וע\"ז הי' התנגדות היוונים שהיו חושבים א\"ע בחוצפתם במעלה יתירה מישראל, אבל חודש שהוא סדר הטבע שהירח מתחדש אחר דביקו להשמש, למה היו מתנגדים לזה, ותירץ מפני שהטבע תלוי בדיני תורה כמו שאיתא בירושלמי קטנה בת שלש אין בתולי' חוזרין נמלכו ב\"ד ועיברו את החודש בתולי' חוזרין, וע\"ז הי' התנגדות שלהם, ודפח\"ח, ונראה עוד לומר דהנה חודש הוא מלשון התחדשות והיינו שיש לישראל התחדשות...",
+      "relationship_type": "self_cross_reference",
+      "footnote_he": "שני המאמרים מביאים את דקדוק האבני נזר מדוע גזרו יוון על החודש הנראה כסדר טבעי של חידוש הלבנה, ואת תירוצו מהירושלמי שהטבע עצמו תלוי בדיני התורה ובקביעת בית דין. בעוד שבחנוכה כב רומז המחבר לכלל עניין ההתחדשות, במאמרנו הוא מפתח את ההנגדה בין מהלך החמה הקבוע כחכמת יון לבין התחדשות הלבנה כחכמת ישראל.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-chanukah-5681-11-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "אבי המחבר מבאר שגזירת היוונים על החודש שלכאורה הוא טבעי נבעה מכך שהטבע תלוי בדיני ישראל כבירושלמי ומוסיף ענין התחדשות."
+      },
+      "target_maamar_id": "chanukah-5674-05",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL01",
+      "guiding_question_he": "כיצד מתפתח ביאור ההתחדשות שבמאמרנו מעבר לתירוץ האבני נזר המובא בשני המאמרים על מסירת הטבע לישראל?"
+    },
+    {
+      "parallel_id": "par-chanukah-5681-11-02",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "דקדק למה גזרו על חודש",
+      "target_work": {
+        "sefer_he": "פרי צדיק",
+        "author_he": "רבי צדוק הכהן מלובלין",
+        "intellectual_stream": "izhbitz_radzin_lublin",
+        "stream_label_he": "איזביצה, ראדזין ולובלין"
+      },
+      "display_ref_he": "פרי צדיק, מקץ י׳:א׳",
+      "sefaria_ref": "Peri Tzadik, Miketz 10:1",
+      "sefaria_url": "https://www.sefaria.org/Peri_Tzadik,_Miketz_10.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "...לעין טב וקדשיה וכו' דהיו יראים לקדש במקומו ואמר ושלח לי סימנא דוד מלך ישראל חי וקים שיראו לומר בפירוש קידוש החודש וא\"ל שישלח לו ברמיזא וכמו כן (סנהדרין יב.) בקשו לקבוע נציב אחד ולא הניחן וכו' ור' עקיבא ירד לבבל לקדש את החודש (כמ\"ש ברכות סג.) ג\"כ מצד שהיה ירא בא\"י מהגזירה. אבל על חודש עצמו לא שייך גזירה שאין שום היכר מיוחד למשונה לישראל ביום ר\"ח משאר אומות דמותרים בכל מלאכות וליכא בו שום מעשה יד שיעשו בו ישראל שיגזרו ע\"ז לבטל דעל תוס' תפלת מוסף מאי נ\"מ להו בין זה לתפלת שחרית. והנה הגזירות על שבת ומילה היה מצד שבשני קדושות הללו ישראל...",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "האבני נזר מתקשה בגזירת יון על החודש מפני שמראהו טבעי ביסודו ומתרץ שאף סדרי הטבע נמסרים לכח התורה של בית דין. רבי צדוק הכהן בפרי צדיק עומד אף הוא על ההבדל בין שבת ומילה לבין ראש חודש שאין בו מלאכה אסורה או מעשה ניכר, ומדגיש שגזירת היוונים נסבה דווקא על עצם סמכות בית דין לקדש את החודש בפרסום.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-chanukah-5681-11-02",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "הבאת גזירות על קידוש החודש בשס והקשיה על גזירת חודש עצמו לעומת שבת ומילה, שהרי ביום ראש חודש אין שום מלאכה או היכר מיוחד לישראל משאר אומות."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pri Tzaddik, Lublin, 1901",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001986677",
+      "guiding_question_he": "מדוע מייחס הפרי צדיק את גזירת החודש דווקא למעשה הקידוש של בית דין בשונה משבת ומילה, לעומת תמיהת האבני נזר?"
+    },
+    {
+      "parallel_id": "par-chanukah-5681-11-03",
+      "tier": "ayen_od",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "עיברו ב\"ד את החודש בתולי' חוזרין",
+      "target_work": {
+        "sefer_he": "ש\"ך על שולחן ערוך",
+        "author_he": "רבי שבתי כהן (הש\"ך)",
+        "intellectual_stream": "lomdus_halacha",
+        "stream_label_he": "למדנות והלכה"
+      },
+      "display_ref_he": "שפתי כהן על שולחן ערוך, יורה דעה קפ״ט:י״ג:א׳",
+      "sefaria_ref": "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 189:13:1",
+      "sefaria_url": "https://www.sefaria.org/Siftei_Kohen_on_Shulchan_Arukh%2C_Yoreh_De%27ah_189.13.1",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "כך קובעת בימי החודש. כתב הרא\"ה בספר ב\"ה שם לא לקידוש החודש ולתקיעת שופר שלנו אלא למולד הלבנה לשעה שנראה שראוי לקבוע חודש על פי הראיה אבל הרשב\"א במ\"ה כתב דודאי שיפורא גרים והכל לימות החודש מלא וחסר לחדשים ולשנים מעוברות לפי תיקוני ב\"ד שכל מה שב\"ד שלמטה עושים ב\"ד שלמעלה מסכימי' עמהם דכתיב אשר תקראו אותם אשר תקראו אתם במועדם ואף בחידושי הגוף כן וכמו שדרשו ז\"ל בלאל גומר עלי קטנה בת ג' שנים ויום א' שנבעלה אין בתוליה חוזרים נמנו ב\"ד ועברו השנה בתולי' חוזרים הוי לאל גומר עלי עכ\"ל והוא בירושלמי פרק הנודר מן המבושל הלכה י\"ג בשם ר' אבין וכ\"כ...",
+      "relationship_type": "halachic_bridge",
+      "footnote_he": "השך בדיני וסתות מביא את דברי הרשבא ואת סוגיית הירושלמי על חזרת הבתולים בעיבור השנה כדוגמה מוחשית להלכה שכל מה שבית דין שלמטה קובעים מסכימים עמם מן השמים ואף סדרי הגוף והטבע משתנים על פיהם.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-chanukah-5681-11-03",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "מחלוקת הרא״ה והרשב״א אם קביעת ימי החודש תלויה במולד הטבעי או בתיקוני בית דין המכריעים אף בחידושי הגוף על פי הירושלמי בבתולין"
+      },
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Siftei_Kohen_on_Shulchan_Arukh%2C_Yoreh_De%27ah_189.13.1",
+      "one_line_note_he": "ראו בשך על יורה דעה המבסס הלכתית את חידושי הגוף על פי עיבור בית דין בהסתמך על ירושלמי זה."
+    }
+  ],
+  "theme_memberships": [
+    {
+      "theme_id": "rosh-chodesh-tevet-avnei-nezer",
+      "centrality": "core",
+      "distinctive_contribution_he": "דקדוק ה'אבני נזר' בשלוש הגזירות – חודש, מילה ושבת – והארת ר\"ח טבת."
+    }
+  ]
+}

@@ -1,0 +1,1626 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "vayeshev-5675-08",
+  "volume_id": "bereishis",
+  "section_id": "vayeshev",
+  "sequence_in_year": 8,
+  "year": {
+    "hebrew": "תרע\"ה",
+    "numeric": 5675,
+    "historical_era": "wwi_refugee_lodz",
+    "era_label_he": "שנות המלחמה והגלות ללודז׳ (תרע\"ה–תרע\"ח)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_vayeshev",
+      "brit_milah"
+    ],
+    "label_he": "שלישי למילה"
+  },
+  "title": {
+    "header_he": "זיקת מצוות המילה למשפט הדיינים ולגבולות הקליפה",
+    "dibur_hamatchil_he": "ברש\"י ישב כתיב ביקש לעמוד א\"ל הקב\"ה שב ואני אעמוד",
+    "subtitle_he": "ביאור הקשר בין מילת אברהם לעמידת ה׳ בעדת הדיינים וגדר ערלות שלא בזמנה"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Vayeshev 7:1-7",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.7.1-7",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Vayeshev 7",
+    "maamar_index_in_chapter": 1,
+    "chapter_maamar_count": 4
+  },
+  "mavo": {
+    "summary_he": "רש״י על פרשת המילה של אברהם קושר בין ישיבתו של אברהם למעמד הדיינים שבישראל. מבאר הרבי שכל דיין הדן דין אמת קוצב מלמטה את גבול הצורך בכוחות החיצוניים שנועדו לשמור על העולם כקליפה לפרי, ומונע מהם להחריב את המציאות. בדומה לכך, הערלה בתוך שבעת הימים הראשונים משמשת צורך לבנין האבר ואינה נחשבת ערלה, ומיישב בכך את קושיית השאגת אריה בנולד בין השמשות ואת קושיית הראשונים מדוע לא מל אברהם קודם שנצטווה. משום שהמילה מסלקת את כוח החיצונים דווקא כשכלה הצורך בהם, מילת אברהם שקבעה משפט זה בעצמה היא מעשה דין אמת.",
+    "opening_anchor": {
+      "display_ref_he": "תהלים פ״ב:א׳",
+      "sefaria_ref": "Psalms 82:1",
+      "sefaria_url": "https://www.sefaria.org/Psalms_82.1",
+      "focus_quote_he": "אלקים נצב בעדת אל"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "מה השייכות שבין מעמד מצוות המילה של אברהם אבינו לבין הבטחת ה׳ לעמוד בעדת הדיינים?",
+        "raised_in_seg": 2,
+        "resolved_in_segs": [
+          2,
+          3,
+          7
+        ]
+      },
+      {
+        "kushya_id": "k2",
+        "label_he": "קושיא ב׳",
+        "question_he": "מדוע ממתינים בנולד בין השמשות עד יום תשיעי ואינם מלים בשמיני מספק למאן דאמר שמילה בזמן מוקדם כשרה בדיעבד?",
+        "raised_in_seg": 5,
+        "resolved_in_segs": [
+          5
+        ]
+      },
+      {
+        "kushya_id": "k3",
+        "label_he": "קושיא ג׳",
+        "question_he": "כיצד לא קיים אברהם אבינו את מצוות המילה קודם שנצטווה עליה, והלא קיים את כל התורה כולה?",
+        "raised_in_seg": 6,
+        "resolved_in_segs": [
+          6
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "כוחות הדין והחיצוניות נבראו לשמירת המציאות כקליפה לפרי, ותפקיד המשפט והמילה כאחד לעורר למעלה את סילוקם ברגע שהסתיימה נחיצותם.",
+      "intellectual_roots": [
+        "זוהר הקדוש",
+        "אבני נזר",
+        "טור ושאגת אריה"
+      ]
+    },
+    "avodah_takeaway_he": "בדבר שנראה כקליפה ומכשול יבחין האדם בין השלב שבו יש בו צורך לשמירה וגידול לבין העת שבה הוא פסולת שיש לסלקה, וישפוט את מעשיו במידת האמת."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayeshev 7:1",
+      "discourse_role": "year_header",
+      "source_raw": "שלישי למילה.",
+      "source_nikud": "שְׁלִישִׁי לְמִילָה.",
+      "rashei_tevos": [],
+      "resolves_kushya_ids": []
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayeshev 7:2",
+      "discourse_role": "opening_quote",
+      "source_raw": "ברש\"י ישב כתיב ביקש לעמוד א\"ל הקב\"ה שב ואני אעמוד ואתה סימן לבניך שעתיד אני להתיצב בעדת הדיינים והם יושבין שנאמר אלקים נצב בעדת אל, ויש להבין השייכות מילה לדיינים, ונראה דהנה אמרו ז\"ל כל דיין שדן דין אמת לאמיתו כאלו נעשה שיתוף להקב\"ה במעשה בראשית, ובטור שהטעם משום שקיום העולם תלוי במשפט, ויש להוסיף בה דברים ולומר דקיומו של דבר חשוב כממציאו וכמו המקיים בכלאים חשוב כזורע, ובעומד ליחרב והוא מקיימו במעשה שלא יחרב בודאי הכל מודים, ומאחר שכתוב מלך במשפט יעמיד ארץ חשוב כממציאו והו\"ל כשותף עמו ית\"ש בבריאתו של עולם:",
+      "source_nikud": "ברש\"י יָשַׁב כְּתִיב בִּיקֵּשׁ לַעֲמוֹד א\"ל הקב\"ה שֵׁב וַאֲנִי אֶעֱמוֹד וְאַתָּה סִימָן לְבָנֶיךָ שֶׁעָתִיד אֲנִי לְהִתְיַצֵּב בַּעֲדַת הַדַּיָּינִים וְהֵם יוֹשְׁבִין שֶׁנֶּאֱמַר אֱלֹקִים נִצָּב בַּעֲדַת אֵל, וְיֵשׁ לְהָבִין הַשַּׁיָּיכוֹת מִילָה לַדַּיָּינִים, וְנִרְאֶה דְּהִנֵּה אָמְרוּ ז\"ל כׇּל דַּיָּין שֶׁדָּן דִּין אֱמֶת לַאֲמִיתּוֹ כְּאִלּוּ נַעֲשָׂה שִׁיתּוּף להקב\"ה בְּמַעֲשֵׂה בְּרֵאשִׁית, וּבַטּוּר שֶׁהַטַּעַם מִשּׁוּם שֶׁקִּיּוּם הָעוֹלָם תָּלוּי בַּמִּשְׁפָּט, וְיֵשׁ לְהוֹסִיף בָּהּ דְּבָרִים וְלוֹמַר דְּקִיּוּמוֹ שֶׁל דָּבָר חָשׁוּב כְּמַמְצִיאוֹ וּכְמוֹ הַמְקַיֵּים בְּכִלְאַיִם חָשׁוּב כְּזוֹרֵעַ, וּבְעוֹמֵד לֵיחָרֵב וְהוּא מְקַיְּימוֹ בְּמַעֲשֶׂה שֶׁלֹּא יֶחֱרַב בְּוַדַּאי הַכֹּל מוֹדִים, וּמֵאַחַר שֶׁכָּתוּב מֶלֶךְ בְּמִשְׁפָּט יַעֲמִיד אָרֶץ חָשׁוּב כְּמַמְצִיאוֹ והו\"ל כְּשׁוּתָּף עִמּוֹ ית\"ש בִּבְרִיאָתוֹ שֶׁל עוֹלָם:",
+      "rashei_tevos": [
+        {
+          "char_start": 0,
+          "char_end": 5,
+          "abbr": "ברש\"י",
+          "expanded_he": "בפירוש רש\"י (רבי שלמה יצחקי)"
+        },
+        {
+          "char_start": 26,
+          "char_end": 29,
+          "abbr": "א\"ל",
+          "expanded_he": "אמר לו"
+        },
+        {
+          "char_start": 30,
+          "char_end": 35,
+          "abbr": "הקב\"ה",
+          "expanded_he": "הקדוש ברוך הוא"
+        },
+        {
+          "char_start": 180,
+          "char_end": 183,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 227,
+          "char_end": 233,
+          "abbr": "להקב\"ה",
+          "expanded_he": "להקדוש ברוך הוא"
+        },
+        {
+          "char_start": 475,
+          "char_end": 480,
+          "abbr": "והו\"ל",
+          "expanded_he": "והוה ליה"
+        },
+        {
+          "char_start": 491,
+          "char_end": 495,
+          "abbr": "ית\"ש",
+          "expanded_he": "יתברך שמו"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 5,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 6,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 9,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 113,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 130,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 130,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 175,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 183,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 246,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 287,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 442,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 461,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 511,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      },
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "step_he": "שאלת הקשר בין מילה לדיינים המקיימים את העולם במשפט"
+    },
+    {
+      "seg_index": 3,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayeshev 7:3",
+      "discourse_role": "yesod",
+      "source_raw": "אך עוד לאלוק מילין דהנה ידוע דאת זלע\"ז עשה אלקים, ולעומת שהשי\"ת המציא את העולם עשה אלקים כחות חיצוניות שכל ענינם להשחית ולהחריב את העולם, וידועין דברי הזוה\"ק ח\"א (קצ\"ג.) בפסוק ולכל תכלית הוא חוקר דקאי על סט\"א דהא כל עובדוי לאו אינון לטב אלא לשיצאה תדיר ולמעבד כלי' בעלמא, ומ\"מ גם בהן צורך לעולם וכענין שאמרו ז\"ל והנה טוב מאד זה יצה\"ר או מלאך המות, כי באשר גם זה בריאה מהש\"י אי אפשר שיהי' בלתי לטובה, ודוגמתן נמצא בעולם קליפה שהיא שומר לפרי, אך מגמת הסט\"א להחריב את המציאות, וע\"ז יש משפט בשמים באיזה דברים יש צורך בהן הן לענוש החוטאים לנקותם, או שהנשארים ישמעו ויראו, או שיתגלגל על ידו דבר טוב בעולם, והנה ידוע שכל הנעשה בעליונים נצרך להתעוררת התחתונים, ובמה שדיין דן דין אמת לאמיתו מעורר בשמים מדת המשפט, שלא יתפשט כח הסט\"א אלא לפי הצורך, ולא יעשה כלי' וחרבן ח\"ו בעולם, וע\"כ הוא כאלו נעשה שותף להקב\"ה במעשה בראשית, והפשט והסוד מותאמים:",
+      "source_nikud": "אַךְ עוֹד לֶאֱלוֹק מִילִין דְּהִנֵּה יָדוּעַ דְּאַתְּ זלע\"ז עָשָׂה אֱלֹקִים, וּלְעוּמַּת שהשי\"ת הִמְצִיא אֶת הָעוֹלָם עָשָׂה אֱלֹקִים כֹּחוֹת חִיצוֹנִיּוֹת שֶׁכׇּל עִנְיָנָם לְהַשְׁחִית וּלְהַחֲרִיב אֶת הָעוֹלָם, וִידּוּעִין דִּבְרֵי הזוה\"ק ח\"א (קצ\"ג.) בַּפָּסוּק וּלְכׇל תַּכְלִית הוּא חוֹקֵר דְּקָאֵי עַל סט\"א דְּהָא כׇּל עוּבְדוֹי לָאו אִינּוּן לְטָב אֶלָּא לְשֶׁיָּצְאָה תָּדִיר וּלְמֶעְבַּד כְּלָיָ' בְּעָלְמָא, ומ\"מ גַּם בָּהֶן צוֹרֶךְ לָעוֹלָם וּכְעִנְיָן שֶׁאָמְרוּ ז\"ל וְהִנֵּה טוֹב מְאֹד זֶה יצה\"ר אוֹ מַלְאַךְ הַמָּוֶת, כִּי בַּאֲשֶׁר גַּם זֶה בְּרִיאָה מהש\"י אִי אֶפְשָׁר שֶׁיִּהְיֶ' בִּלְתִּי לְטוֹבָה, וְדוּגְמָתָן נִמְצָא בָּעוֹלָם קְלִיפָּה שֶׁהִיא שׁוֹמֵר לַפְּרִי, אַךְ מְגַמַּת הסט\"א לְהַחֲרִיב אֶת הַמְּצִיאוּת, וע\"ז יֵשׁ מִשְׁפָּט בַּשָּׁמַיִם בְּאֵיזֶה דְּבָרִים יֵשׁ צוֹרֶךְ בָּהֶן הֵן לַעֲנוֹשׁ הַחוֹטְאִים לְנַקּוֹתָם, אוֹ שֶׁהַנִּשְׁאָרִים יִשְׁמְעוּ וְיִרְאוּ, אוֹ שֶׁיִּתְגַּלְגֵּל עַל יָדוֹ דָּבָר טוֹב בָּעוֹלָם, וְהִנֵּה יָדוּעַ שֶׁכׇּל הַנַּעֲשֶׂה בָּעֶלְיוֹנִים נִצְרָךְ לְהִתְעוֹרַרַת הַתַּחְתּוֹנִים, וּבְמַה שֶׁדַּיָּין דָּן דִּין אֱמֶת לַאֲמִיתּוֹ מְעוֹרֵר בַּשָּׁמַיִם מִדַּת הַמִּשְׁפָּט, שֶׁלֹּא יִתְפַּשֵּׁט כֹּחַ הסט\"א אֶלָּא לְפִי הַצּוֹרֶךְ, וְלֹא יַעֲשֶׂה כְּלָיָ' וְחֻרְבָּן ח\"ו בָּעוֹלָם, וע\"כ הוּא כְּאִלּוּ נַעֲשֶׂה שׁוּתָּף להקב\"ה בְּמַעֲשֵׂה בְרֵאשִׁית, וְהֶפְשֵׁט וְהַסּוֹד מוּתְאָמִים:",
+      "rashei_tevos": [
+        {
+          "char_start": 33,
+          "char_end": 38,
+          "abbr": "זלע\"ז",
+          "expanded_he": "זה לעומת זה"
+        },
+        {
+          "char_start": 57,
+          "char_end": 63,
+          "abbr": "שהשי\"ת",
+          "expanded_he": "שהשם יתברך"
+        },
+        {
+          "char_start": 151,
+          "char_end": 157,
+          "abbr": "הזוה\"ק",
+          "expanded_he": "הזוהר הקדוש"
+        },
+        {
+          "char_start": 158,
+          "char_end": 161,
+          "abbr": "ח\"א",
+          "expanded_he": "חלק א׳"
+        },
+        {
+          "char_start": 204,
+          "char_end": 208,
+          "abbr": "סט\"א",
+          "expanded_he": "סטרא אחרא"
+        },
+        {
+          "char_start": 272,
+          "char_end": 276,
+          "abbr": "ומ\"מ",
+          "expanded_he": "ומכל מקום"
+        },
+        {
+          "char_start": 308,
+          "char_end": 311,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 328,
+          "char_end": 333,
+          "abbr": "יצה\"ר",
+          "expanded_he": "יצר הרע"
+        },
+        {
+          "char_start": 368,
+          "char_end": 373,
+          "abbr": "מהש\"י",
+          "expanded_he": "מהשם יתברך"
+        },
+        {
+          "char_start": 449,
+          "char_end": 454,
+          "abbr": "הסט\"א",
+          "expanded_he": "הסטרא אחרא"
+        },
+        {
+          "char_start": 474,
+          "char_end": 478,
+          "abbr": "וע\"ז",
+          "expanded_he": "ועל זה"
+        },
+        {
+          "char_start": 718,
+          "char_end": 723,
+          "abbr": "הסט\"א",
+          "expanded_he": "הסטרא אחרא"
+        },
+        {
+          "char_start": 759,
+          "char_end": 762,
+          "abbr": "ח\"ו",
+          "expanded_he": "חס ושלום"
+        },
+        {
+          "char_start": 770,
+          "char_end": 774,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 794,
+          "char_end": 800,
+          "abbr": "להקב\"ה",
+          "expanded_he": "להקדוש ברוך הוא"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 18,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 29,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 48,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 136,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 146,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 176,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 195,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 270,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 270,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 311,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 312,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 324,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 439,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 598,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 779,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 813,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 834,
+            "replace_len": 1,
+            "text": "."
+          }
+        ],
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 271,
+            "step_he": "לעומת הבריאה נבראו כוחות חיצוניים שמגמתם להשחית את העולם"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 272,
+            "raw_end": 440,
+            "step_he": "אף לכוחות החיצוניים יש צורך בעולמות כשומר החופף לפרי"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 441,
+            "raw_end": 599,
+            "step_he": "משפט השמים מגביל את פעולת החיצונים אך לצורך שלם ומתוקן"
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 600,
+            "raw_end": 835,
+            "step_he": "משפט אמת של הדיין מעורר למעלה להגביל את כוח הסטרא אחרא"
+          }
+        ]
+      },
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "step_he": "תפקיד הדיין להגביל מלמטה את כוח החיצונים לצורך העולם בלבד",
+      "glosses_he": [
+        {
+          "char_start": 241,
+          "char_end": 270,
+          "phrase_he": "לשיצאה תדיר ולמעבד כלי' בעלמא",
+          "gloss_he": "לכלות תמיד ולעשות הרס וכליה בעולם"
+        },
+        {
+          "char_start": 450,
+          "char_end": 454,
+          "phrase_he": "סט\"א",
+          "gloss_he": "סטרא אחרא, הצד החיצוני והכוחות השליליים בבריאה"
+        }
+      ]
+    },
+    {
+      "seg_index": 4,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayeshev 7:4",
+      "discourse_role": "avodah_application",
+      "source_raw": "והנה קיי\"ל ערלות שלא בזמנה היינו קטן תוך ז' לא הוי ערלות ומותר לסוכו בשמן של תרומה, ובליל ח' הוי ערלות, כן פסק הרמב\"ם עפ\"י הירושלמי, ונראה מזה דהערלה להאבר הוא כמו קליפה לפרי ובתוך ז' טרם אתישב בי' חילא דהאי עלמא יש להאבר צורך בו, וכיון שעבר ז' נשלם גידול האבר ונחשב הערלה למותרות ומום בגוף כבמדרש, וע\"כ גם בליל ח' אף שלא הגיע זמן מילה עד בוקר ע\"מ באשר אין צורך בהערלה הוי ערלות:",
+      "source_nikud": "וְהִנֵּה קיי\"ל עֲרֵלוּת שֶׁלֹּא בִּזְמַנָּהּ הַיְינוּ קָטָן תּוֹךְ ז' לָא הָוֵי עֲרֵלוּת וּמוּתָּר לְסוּכוֹ בְּשֶׁמֶן שֶׁל תְּרוּמָה, וּבְלֵיל ח' הָוֵי עֲרֵלוּת, כֵּן פָּסַק הרמב\"ם עפ\"י הַיְּרוּשַׁלְמִי, וְנִרְאֶה מִזֶּה דְּהֶעָרְלָה לְהָאֲבָר הוּא כְּמוֹ קְלִיפָּה לַפְּרִי וּבְתוֹךְ ז' טֶרֶם אֶתְיַשֵּׁב בֵּי' חֵילָא דְּהַאי עָלְמָא יֵשׁ לְהָאֲבָר צוֹרֶךְ בּוֹ, וְכֵיוָן שֶׁעָבַר ז' נִשְׁלַם גִּידּוּל הָאֵבֶר וְנֶחְשָׁב הָעׇרְלָה לְמוֹתָרוֹת וּמוּם בַּגּוּף כְּבַמִּדְרָשׁ, וע\"כ גַּם בְּלֵיל ח' אַף שֶׁלֹּא הִגִּיעַ זְמַן מִילָה עַד בּוֹקֶר ע\"מ בַּאֲשֶׁר אֵין צוֹרֶךְ בְּהָעׇרְלָה הָוֵי עֲרֵלוּת:",
+      "rashei_tevos": [
+        {
+          "char_start": 5,
+          "char_end": 10,
+          "abbr": "קיי\"ל",
+          "expanded_he": "קיימא לן"
+        },
+        {
+          "char_start": 111,
+          "char_end": 117,
+          "abbr": "הרמב\"ם",
+          "expanded_he": "הרמב\"ם (רבי משה בן מימון)"
+        },
+        {
+          "char_start": 118,
+          "char_end": 122,
+          "abbr": "עפ\"י",
+          "expanded_he": "על פי"
+        },
+        {
+          "char_start": 299,
+          "char_end": 303,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 344,
+          "char_end": 347,
+          "abbr": "ע\"מ",
+          "expanded_he": "מכל מקום"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 131,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 297,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 378,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      },
+      "resolves_kushya_ids": [],
+      "step_he": "עד שבעה ימים הערלה נחוצה לאבר כקליפה ואחר כך היא מום",
+      "glosses_he": [
+        {
+          "char_start": 11,
+          "char_end": 26,
+          "phrase_he": "ערלות שלא בזמנה",
+          "gloss_he": "עורלה קודם זמן חיוב המילה שאינה נחשבת כערלת עץ האסורה"
+        },
+        {
+          "char_start": 184,
+          "char_end": 212,
+          "phrase_he": "טרם אתישב בי' חילא דהאי עלמא",
+          "gloss_he": "בטרם נתיישב בגוף התינוק כוח החיים של העולם הזה"
+        }
+      ]
+    },
+    {
+      "seg_index": 5,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayeshev 7:5",
+      "discourse_role": "tirutz",
+      "source_raw": "והנה בזוה\"ק ח\"ג (מ\"ד.) דהא בההוא זימנא דמתכנשי עמא קדישא לאעברא ההוא ערלה מקמי ברית קב\"ה כניש כל פמליא דילי' ואתגלי ודאי לאעברא לההיא ערלה לעילא מקמי ברית קיימא קדישא דהא כל עובדין דישראל עבדין לתתא מתערי עובדא לעילא ובההוא זימנא אתדחייא ההוא ערלה מכל עמא קדישא לעילא, ומובן דכ\"ז הוא בערלות בזמנה דהוי ערלות אבל קודם הזמן בעוד צורך בו אם הי' מעברין אותו הי' מעורר ג\"כ לעילא כדוגמתו לדחות הערלה בעוד שהצורך בו היפוך כוונת הבריאה, וזה לא יתכן, ובזה מיושב קושית השאג\"א דלמ\"ד מל תוך זמנו אין צריך להטיף דם ברית א\"כ בנולד ביה\"ש לימהלי' ממ\"נ אי שמיני הוא יאות ואי לאו שמיני הוא הרי בדיעבד נמי יצא ולמה נמתין עד ט' דבודאי נדחה מצות שמיני, ולהנ\"ל אתי שפיר הגם דנימא דבדיעבד יצא מ\"מ מעורר לעילא לדחות הערלה מקמי זמני' בעוד שהצורך בו היפוך כוונת הבריאה:",
+      "source_nikud": "וְהִנֵּה בזוה\"ק ח\"ג (מ\"ד.) דְּהָא בְּהַהוּא זִימְנָא דְּמִתְכַּנְּשֵׁי עַמָּא קַדִּישָׁא לְאַעְבְּרָא הַהוּא עָרְלָה מִקַּמֵּי בְּרִית קב\"ה כְּנִישׁ כׇּל פָּמַלְיָא דִּילֵי' וְאִתְגַּלִּי וַדַּאי לְאִעַבַּרָא לְהַהִיא עָרְלָה לְעֵילָּא מִקַּמֵּי בְּרִית קַיְימָא קַדִּישָׁא דְּהָא כׇּל עוֹבָדִין דְּיִשְׂרָאֵל עָבְדִין לְתַתָּא מְתַעֲרִי עוּבְדָּא לְעֵילָּא וּבְהַהוּא זִימְנָא אִתְדַּחְיָיא הַהוּא עָרְלָה מִכׇּל עַמָּא קַדִּישָׁא לְעֵילָּא, וּמוּבָן דכ\"ז הוּא בַּעֲרֵלוּת בִּזְמַנָּהּ דְּהָוֵי עֲרֵלוּת אֲבָל קוֹדֶם הַזְּמַן בְּעוֹד צוֹרֶךְ בּוֹ אִם הָיָ' מְעַבְּרִין אוֹתוֹ הָיָ' מְעוֹרֵר ג\"כ לְעֵילָּא כְּדוּגְמָתוֹ לִדְחוֹת הָעׇרְלָה בְּעוֹד שֶׁהַצּוֹרֶךְ בּוֹ הִיפּוּךְ כַּוָּונַת הַבְּרִיאָה, וְזֶה לֹא יִתָּכֵן, וּבָזֶה מְיוּשָּׁב קוּשְׁיַת השאג\"א דלמ\"ד מָל תּוֹךְ זְמַנּוֹ אֵין צָרִיךְ לְהַטִּיף דַּם בְּרִית א\"כ בְּנוֹלַד ביה\"ש לִימְהֲלֵי' ממ\"נ אִי שְׁמִינִי הוּא יָאוּת וְאִי לָאו שְׁמִינִי הוּא הֲרֵי בְּדִיעֲבַד נָמֵי יָצָא וְלָמָּה נַמְתִּין עַד ט' דִּבְוַדַּאי נִדְחֶה מִצְוַת שְׁמִינִי, ולהנ\"ל אָתֵי שַׁפִּיר הֲגַם דְּנֵימָא דִּבְדִיעֲבַד יָצָא מ\"מ מְעוֹרֵר לְעֵילָּא לִדְחוֹת הָעׇרְלָה מִקַּמֵּי זִמְנֵי' בְּעוֹד שֶׁהַצּוֹרֶךְ בּוֹ הִיפּוּךְ כַּוָּונַת הַבְּרִיאָה:",
+      "rashei_tevos": [
+        {
+          "char_start": 5,
+          "char_end": 11,
+          "abbr": "בזוה\"ק",
+          "expanded_he": "בזוהר הקדוש"
+        },
+        {
+          "char_start": 12,
+          "char_end": 15,
+          "abbr": "ח\"ג",
+          "expanded_he": "חלק ג׳"
+        },
+        {
+          "char_start": 84,
+          "char_end": 88,
+          "abbr": "קב\"ה",
+          "expanded_he": "הקדוש ברוך הוא"
+        },
+        {
+          "char_start": 275,
+          "char_end": 279,
+          "abbr": "דכ\"ז",
+          "expanded_he": "דכל זה"
+        },
+        {
+          "char_start": 364,
+          "char_end": 367,
+          "abbr": "ג\"כ",
+          "expanded_he": "גם כן"
+        },
+        {
+          "char_start": 459,
+          "char_end": 465,
+          "abbr": "השאג\"א",
+          "expanded_he": "השאגת אריה"
+        },
+        {
+          "char_start": 466,
+          "char_end": 471,
+          "abbr": "דלמ\"ד",
+          "expanded_he": "דלמאן דאמר"
+        },
+        {
+          "char_start": 507,
+          "char_end": 510,
+          "abbr": "א\"כ",
+          "expanded_he": "אם כן"
+        },
+        {
+          "char_start": 517,
+          "char_end": 522,
+          "abbr": "ביה\"ש",
+          "expanded_he": "בין השמשות"
+        },
+        {
+          "char_start": 531,
+          "char_end": 535,
+          "abbr": "ממ\"נ",
+          "expanded_he": "ממה נפשך"
+        },
+        {
+          "char_start": 632,
+          "char_end": 638,
+          "abbr": "ולהנ\"ל",
+          "expanded_he": "ולהנזכר לעיל"
+        },
+        {
+          "char_start": 670,
+          "char_end": 673,
+          "abbr": "מ\"מ",
+          "expanded_he": "מכל מקום"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 22,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 23,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 267,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 267,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 440,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 465,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 630,
+            "replace_len": 1,
+            "text": "?"
+          },
+          {
+            "raw_pos": 742,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      },
+      "resolves_kushya_ids": [
+        "k2"
+      ],
+      "step_he": "יישוב קושיית השאגת אריה שאין לדחות ערלה קודם זמנה למעלה",
+      "glosses_he": [
+        {
+          "char_start": 453,
+          "char_end": 465,
+          "phrase_he": "קושית השאג\"א",
+          "gloss_he": "קושיית בעל שו״ת שאגת אריה בעניין מילת נולד בין השמשות"
+        },
+        {
+          "char_start": 512,
+          "char_end": 535,
+          "phrase_he": "נולד ביה\"ש לימהלי' ממ\"נ",
+          "gloss_he": "נולד בין השמשות, שמא נימול אותו כבר היום ממה נפשך"
+        }
+      ]
+    },
+    {
+      "seg_index": 6,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayeshev 7:6",
+      "discourse_role": "tirutz",
+      "source_raw": "והנה זה פשוט שאאע\"ה קודם שנצטוה על המילה הי' דינו כערלות שלא בזמנו דלא הוי ערלות, וכמו שהגיד כ\"ק אבי אדומו\"ר זצללה\"ה הטעם הא דאברהם לא נפל על פניו בנביאות הקודמות, ואמר הטעם משום דהוי ערלות שלא בזמנה ולא הוי ערלות, ודווקא בעת שנצטוה על המילה נחשב ערלה ולא קודם לכן, ודפח\"ח, ובזה יש ליישב קושית הראשונים הלוא אברהם קיים כל התורה עד שלא נתנה ולמה לא קיים מצות מילה, ולהנ\"ל אתי שפיר שה\" מעורר לעילא להדחות הערלה בעוד שהצורך בו:",
+      "source_nikud": "וְהִנֵּה זֶה פָּשׁוּט שאאע\"ה קוֹדֶם שֶׁנִּצְטַוָּה עַל הַמִּילָה הָיָ' דִּינוֹ כַּעֲרֵלוּת שֶׁלֹּא בִּזְמַנּוֹ דְּלָא הָוֵי עֲרֵלוּת, וּכְמוֹ שֶׁהִגִּיד כ\"ק אָבִי אדומו\"ר זצללה\"ה הַטַּעַם הָא דְּאַבְרָהָם לֹא נָפַל עַל פָּנָיו בִּנְבִיאוּת הַקּוֹדְמוֹת, וְאָמַר הַטַּעַם מִשּׁוּם דְּהָוֵי עֲרֵלוּת שֶׁלֹּא בִּזְמַנָּהּ וְלָא הָוֵי עֲרֵלוּת, וְדַוְוקָא בְּעֵת שֶׁנִּצְטַוָּה עַל הַמִּילָה נֶחְשָׁב עָרְלָה וְלֹא קוֹדֶם לָכֵן, ודפח\"ח, וּבָזֶה יֵשׁ לְיַישֵּׁב קוּשְׁיַת הָרִאשׁוֹנִים הֲלוֹא אַבְרָהָם קִיֵּים כׇּל הַתּוֹרָה עַד שֶׁלֹּא נִתְּנָה וְלָמָּה לֹא קִיֵּים מִצְוַת מִילָה, ולהנ\"ל אָתֵי שַׁפִּיר שֶׂה\" מְעוֹרֵר לְעֵילָּא לְהִדָּחוֹת הָעׇרְלָה בְּעוֹד שֶׁהַצּוֹרֶךְ בּוֹ:",
+      "rashei_tevos": [
+        {
+          "char_start": 13,
+          "char_end": 19,
+          "abbr": "שאאע\"ה",
+          "expanded_he": "שאברהם אבינו עליו השלום"
+        },
+        {
+          "char_start": 93,
+          "char_end": 96,
+          "abbr": "כ\"ק",
+          "expanded_he": "כבוד קדושת"
+        },
+        {
+          "char_start": 101,
+          "char_end": 108,
+          "abbr": "אדומו\"ר",
+          "expanded_he": "אדוני מורי ורבי"
+        },
+        {
+          "char_start": 109,
+          "char_end": 116,
+          "abbr": "זצללה\"ה",
+          "expanded_he": "זכר צדיק וקדוש לברכה לחיי העולם הבא"
+        },
+        {
+          "char_start": 266,
+          "char_end": 272,
+          "abbr": "ודפח\"ח",
+          "expanded_he": "ודברי פי חכם חן"
+        },
+        {
+          "char_start": 364,
+          "char_end": 370,
+          "abbr": "ולהנ\"ל",
+          "expanded_he": "ולהנזכר לעיל"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 80,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 272,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 302,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 362,
+            "replace_len": 1,
+            "text": "?"
+          },
+          {
+            "raw_pos": 423,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      },
+      "resolves_kushya_ids": [
+        "k3"
+      ],
+      "step_he": "האבני נזר מתרץ מדוע לא מל אברהם קודם שעת הציווי",
+      "glosses_he": [
+        {
+          "char_start": 93,
+          "char_end": 108,
+          "phrase_he": "כ\"ק אבי אדומו\"ר",
+          "gloss_he": "רבי אברהם בורנשטיין מסוכטשוב בעל האבני נזר, אבי המחבר"
+        },
+        {
+          "char_start": 266,
+          "char_end": 272,
+          "phrase_he": "ודפח\"ח",
+          "gloss_he": "ודברי פי חכם חן, שבח והתפעלות מעומק הדברים"
+        }
+      ]
+    },
+    {
+      "seg_index": 7,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayeshev 7:7",
+      "discourse_role": "chasima",
+      "source_raw": "ולפי האמור מובן אשר מצות מילה וביותר מילת אברהם שלא הי' זמנה קבוע מקודם לכן הי' ממש כענין דיין שדן דין אמת לאמיתו שעורר מדת משפט למעלה להדחוח כח החיצונים אחר שאין צורך בהם, ובאברהם הי' מילתו משפט ממש כמו דיין שדן שזה אין שייך לזולתו אחרי שמקודם לא הי' נודע, כן נמי עדיין לא הי' נודע שאין לו עוד צורך להערלה ומקריא ערלה וראוי לדחות ממנו, ובזה יובן דברי המדרש אם אמאס משפט עבדי דקאי על מילת עבדיו של אאע\"ה דזה היינו ממש כמו משפט:",
+      "source_nikud": "וּלְפִי הָאָמוּר מוּבָן אֲשֶׁר מִצְוַת מִילָה וּבְיוֹתֵר מִילַת אַבְרָהָם שֶׁלֹּא הָיָ' זְמַנָּהּ קָבוּעַ מִקּוֹדֶם לָכֵן הָיָ' מַמָּשׁ כְּעִנְיַן דַּיָּין שֶׁדָּן דִּין אֱמֶת לַאֲמִיתּוֹ שֶׁעוֹרֵר מִדַּת מִשְׁפָּט לְמַעְלָה לְהַדָּחוּחַ כֹּחַ הַחִיצוֹנִים אַחֵר שֶׁאֵין צוֹרֶךְ בָּהֶם, וּבְאַבְרָהָם הָיָ' מִילָתוֹ מִשְׁפָּט מַמָּשׁ כְּמוֹ דַּיָּין שֶׁדָּן שֶׁזֶּה אֵין שַׁיָּיךְ לְזוּלָתוֹ אַחֲרֵי שֶׁמִּקּוֹדֶם לֹא הָיָ' נוֹדַע, כֵּן נָמֵי עֲדַיִין לֹא הָיָ' נוֹדַע שֶׁאֵין לוֹ עוֹד צוֹרֶךְ לְהָעׇרְלָה וּמִקַּרְיָא עָרְלָה וְרָאוּי לִדְחוֹת מִמֶּנּוּ, וּבָזֶה יוּבָן דִּבְרֵי הַמִּדְרָשׁ אִם אֶמְאַס מִשְׁפַּט עַבְדִּי דְּקָאֵי עַל מִילַת עֲבָדָיו שֶׁל אאע\"ה דְּזֶה הַיְינוּ מַמָּשׁ כְּמוֹ מִשְׁפָּט:",
+      "rashei_tevos": [
+        {
+          "char_start": 398,
+          "char_end": 403,
+          "abbr": "אאע\"ה",
+          "expanded_he": "אברהם אבינו עליו השלום"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 171,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 335,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 358,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 375,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 426,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      },
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "step_he": "מילת אברהם הייתה הכרעת משפט לקבוע שכלה הצורך בחיצונים"
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-vayeshev-5675-03-s02-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 113,
+        "char_end": 130,
+        "exact_text": "אלקים נצב בעדת אל"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "תהלים פ״ב:א׳",
+      "sefaria_ref": "Psalms 82:1",
+      "sefaria_url": "https://www.sefaria.org/Psalms_82.1",
+      "canonical_excerpt_he": "מִזְמ֗וֹר לְאָ֫סָ֥ף אֱֽלֹהִ֗ים נִצָּ֥ב בַּעֲדַת־אֵ֑ל בְּקֶ֖רֶב אֱלֹהִ֣ים יִשְׁפֹּֽט׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5675-03-s02-02"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-03-s02-03",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 175,
+        "char_end": 246,
+        "exact_text": "אמרו ז\"ל כל דיין שדן דין אמת לאמיתו כאלו נעשה שיתוף להקב\"ה במעשה בראשית"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "שבת י׳ ע״א",
+      "sefaria_ref": "Shabbat 10a 5",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_10a_5",
+      "canonical_excerpt_he": "...הֲוָה קָא חָלֵישׁ לִבַּיְיהוּ. תְּנָא לְהוּ רַב חִיָּיא בַּר רַב מִדִּפְתִּי: ״וַיַּעֲמֹד הָעָם עַל מֹשֶׁה מִן הַבֹּקֶר עַד הָעָרֶב״, וְכִי תַּעֲלֶה עַל דַּעְתְּךָ שֶׁמּשֶׁה יוֹשֵׁב וְדָן כׇּל הַיּוֹם כּוּלּוֹ? תּוֹרָתוֹ מָתַי נַעֲשֵׂית? אֶלָּא לוֹמַר לָךְ כׇּל דַּיָּין שֶׁדָּן דִּין אֱמֶת לַאֲמִיתּוֹ, אֲפִילּוּ שָׁעָה אַחַת, מַעֲלֶה עָלָיו הַכָּתוּב כְּאִילּוּ נַעֲשָׂה שׁוּתָּף לְהַקָּדוֹשׁ בָּרוּךְ הוּא בְּמַעֲשֵׂה בְרֵאשִׁית. כְּתִיב הָכָא: ״וַיַּעֲמֹד הָעָם עַל מֹשֶׁה מִן הַבֹּקֶר עַד הָעָרֶב״, וּכְתִיב הָתָם: ״וַיְהִי עֶרֶב וַיְהִי בֹקֶר יוֹם...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "צ\"ל 'שותף' (כאן 'שיתוף' בדפוס)"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-vayeshev-5675-03-s02-03"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-03-s02-04",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 248,
+        "char_end": 287,
+        "exact_text": "ובטור שהטעם משום שקיום העולם תלוי במשפט"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "טור, חושן משפט א׳:א׳",
+      "sefaria_ref": "Tur, Choshen Mishpat 1:1",
+      "sefaria_url": "https://www.sefaria.org/Tur,_Choshen_Mishpat_1.1",
+      "canonical_excerpt_he": "הלכות דיינים רבן שמעון בן גמליאל אומר על ג' דברים העולם קיים על הדין ועל האמת ועל השלום פי' ה\"ר יונה ז\"ל אין פירושו שבשביל ג' דברים אלו נברא העולם שהרי בתחילת הפרק אומר על ג' דברים העולם עומד ואינם אלו שזוכר כאן אלא מתחלה אמר שבשביל ג' דברים נברא העולם ואלו הן התורה והעבודה וגמילות חסדים תורה דכתיב ה' קנני ראשית דרכו אמרה תורה אני נבראתי לפני כל הנבראים ובעבורי נבראו כל הנבראים וכן בשביל העבודה שבחר הקב\"ה בישראל מכל האומות ובחר בבית המקדש מבכל המקומות שיעבדוהו בו ובשבילו נברא העולם וכן גמילות חסדים שהיא מדת חסד שגורמת להיות לרצון לפני הש\"י וכאן אמר...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5675-03-s02-04"
+      },
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Choshen Mishpat, Vilna, 1923",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001935970"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-03-s02-05",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 347,
+        "char_end": 371,
+        "exact_text": "המקיים בכלאים חשוב כזורע"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "מכות כ״א ע״ב",
+      "sefaria_ref": "Makkot 21b 6",
+      "sefaria_url": "https://www.sefaria.org/Makkot_21b_6",
+      "canonical_excerpt_he": "מַאי רַבִּי עֲקִיבָא? דְּתַנְיָא: הַמְנַכֵּשׁ וְהַמְחַפֶּה בְּכִלְאַיִם – לוֹקֶה. רַבִּי עֲקִיבָא אוֹמֵר: אַף הַמְקַיֵּים.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5675-03-s02-05"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-03-s02-06",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 442,
+        "char_end": 461,
+        "exact_text": "מלך במשפט יעמיד ארץ"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "משלי כ״ט:ד׳",
+      "sefaria_ref": "Proverbs 29:4",
+      "sefaria_url": "https://www.sefaria.org/Proverbs_29.4",
+      "canonical_excerpt_he": "מֶ֗לֶךְ בְּ֭מִשְׁפָּט יַעֲמִ֣יד אָ֑רֶץ וְאִ֖ישׁ תְּרוּמ֣וֹת יֶהֶרְסֶֽנָּה׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5675-03-s02-06"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-03-s03-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 3,
+        "char_end": 18,
+        "exact_text": "עוד לאלוק מילין"
+      },
+      "category": "tanach",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "איוב ל״ו:ב׳",
+      "sefaria_ref": "Job 36:2",
+      "sefaria_url": "https://www.sefaria.org/Job_36.2",
+      "canonical_excerpt_he": "כַּתַּר־לִ֣י זְ֭עֵיר וַאֲחַוֶּ֑ךָּ כִּ֤י ע֖וֹד לֶאֱל֣וֹהַּ מִלִּֽים׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5675-03-s03-01"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-03-s03-02",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 29,
+        "char_end": 48,
+        "exact_text": "דאת זלע\"ז עשה אלקים"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "קהלת ז׳:י״ד",
+      "sefaria_ref": "Ecclesiastes 7:14",
+      "sefaria_url": "https://www.sefaria.org/Ecclesiastes_7.14",
+      "canonical_excerpt_he": "בְּי֤וֹם טוֹבָה֙ הֱיֵ֣ה בְט֔וֹב וּבְי֥וֹם רָעָ֖ה רְאֵ֑ה גַּ֣ם אֶת־זֶ֤ה לְעֻמַּת־זֶה֙ עָשָׂ֣ה הָֽאֱלֹהִ֔ים עַל־דִּבְרַ֗ת שֶׁלֹּ֨א יִמְצָ֧א הָֽאָדָ֛ם אַחֲרָ֖יו מְאֽוּמָה׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5675-03-s03-02"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-03-s03-04",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 176,
+        "char_end": 195,
+        "exact_text": "ולכל תכלית הוא חוקר"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "איוב כ״ח:ג׳",
+      "sefaria_ref": "Job 28:3",
+      "sefaria_url": "https://www.sefaria.org/Job_28.3",
+      "canonical_excerpt_he": "קֵ֤ץ ׀ שָׂ֤ם לַחֹ֗שֶׁךְ וּֽלְכׇל־תַּ֭כְלִית ה֣וּא חוֹקֵ֑ר אֶ֖בֶן אֹ֣פֶל וְצַלְמָֽוֶת׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5675-03-s03-04"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-03-s03-03",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 146,
+        "char_end": 270,
+        "exact_text": "דברי הזוה\"ק ח\"א (קצ\"ג.) בפסוק ולכל תכלית הוא חוקר דקאי על סט\"א דהא כל עובדוי לאו אינון לטב אלא לשיצאה תדיר ולמעבד כלי' בעלמא"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש, מקץ א׳:א׳",
+      "sefaria_ref": "Zohar, Miketz 1:1",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Miketz_1.1",
+      "canonical_excerpt_he": "וַיְהִי מִקֵּץ, רִבִּי חִיָּיא פָּתַח וְאֲמַר, (איוב כ״ח:ג׳) קֵץ שָׂם לַחשֶׁךְ וּלְכָל תַּכְלִית הוּא חוֹקֵר אֶבֶן אֹפֶל וְצַלְמָוְת, הַאי קְרָא אִתְּמָר. קֵץ שָׂם לַחשֶׁךְ, דָּא אִיהוּ קֵץ דִּשְׂמָאלָא, דְּאִיהוּ שָׁאט בְּעַלְמָא, וְשָׁאט לְעֵילָא, וְקָיְימָא קַמֵּי קוּדְשָׁא בְּרִיךְ הוּא, וְאַסְטֵי, וְקַטְרִיג עַל עַלְמָא, וְהָא אִתְּמָר. וּלְכָל תַּכְלִית הוּא חוֹקֵר, דְּהָא כָּל עוֹבָדוֹי לָאו אִינוּן לְטַב, אֶלָּא לְשֵׁיצָאָה תָּדִיר וּלְמֶעְבַּד כְּלָיָה בְּעָלְמָא.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5675-03-s03-03"
+      },
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-03-s03-06",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 312,
+        "char_end": 324,
+        "exact_text": "והנה טוב מאד"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית א׳:ל״א",
+      "sefaria_ref": "Genesis 1:31",
+      "sefaria_url": "https://www.sefaria.org/Genesis_1.31",
+      "canonical_excerpt_he": "וַיַּ֤רְא אֱלֹהִים֙ אֶת־כׇּל־אֲשֶׁ֣ר עָשָׂ֔ה וְהִנֵּה־ט֖וֹב מְאֹ֑ד וַֽיְהִי־עֶ֥רֶב וַֽיְהִי־בֹ֖קֶר י֥וֹם הַשִּׁשִּֽׁי׃ {פ}",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5675-03-s03-06"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-03-s03-05",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 302,
+        "char_end": 346,
+        "exact_text": "שאמרו ז\"ל והנה טוב מאד זה יצה\"ר או מלאך המות"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "composite_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה ט׳:ז׳",
+      "sefaria_ref": "Bereshit Rabbah 9:7",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_9.7",
+      "canonical_excerpt_he": "רַבִּי נַחְמָן בַּר שְׁמוּאֵל בַּר נַחְמָן בְּשֵׁם רַב שְׁמוּאֵל בַּר נַחְמָן אָמַר, הִנֵּה טוֹב מְאֹד, זֶה יֵצֶר טוֹב. וְהִנֵּה טוֹב מְאֹד, זֶה יֵצֶר רָע. וְכִי יֵצֶר הָרָע טוֹב מְאֹד, אֶתְמְהָא. אֶלָּא שֶׁאִלּוּלֵי יֵצֶר הָרָע לֹא בָּנָה אָדָם בַּיִת, וְלֹא נָשָׂא אִשָּׁה, וְלֹא הוֹלִיד, וְלֹא נָשָׂא וְנָתַן. וְכֵן שְׁלֹמֹה אוֹמֵר (קהלת ד, ד): כִּי הִיא קִנְאַת אִישׁ מֵרֵעֵהוּ.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5675-03-s03-05"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-03-s03-07",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 545,
+        "char_end": 565,
+        "exact_text": "שהנשארים ישמעו ויראו"
+      },
+      "category": "tanach",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "דברים י״ט:כ׳",
+      "sefaria_ref": "Deuteronomy 19:20",
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_19.20",
+      "canonical_excerpt_he": "וְהַנִּשְׁאָרִ֖ים יִשְׁמְע֣וּ וְיִרָ֑אוּ וְלֹֽא־יֹסִ֨פוּ לַעֲשׂ֜וֹת ע֗וֹד כַּדָּבָ֥ר הָרָ֛ע הַזֶּ֖ה בְּקִרְבֶּֽךָ׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5675-03-s03-07"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-03-s03-08",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 658,
+        "char_end": 681,
+        "exact_text": "שדיין דן דין אמת לאמיתו"
+      },
+      "category": "bavli",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת י׳ ע״א",
+      "sefaria_ref": "Shabbat 10a 5",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_10a_5",
+      "canonical_excerpt_he": "...הֲוָה קָא חָלֵישׁ לִבַּיְיהוּ. תְּנָא לְהוּ רַב חִיָּיא בַּר רַב מִדִּפְתִּי: ״וַיַּעֲמֹד הָעָם עַל מֹשֶׁה מִן הַבֹּקֶר עַד הָעָרֶב״, וְכִי תַּעֲלֶה עַל דַּעְתְּךָ שֶׁמּשֶׁה יוֹשֵׁב וְדָן כׇּל הַיּוֹם כּוּלּוֹ? תּוֹרָתוֹ מָתַי נַעֲשֵׂית? אֶלָּא לוֹמַר לָךְ כׇּל דַּיָּין שֶׁדָּן דִּין אֱמֶת לַאֲמִיתּוֹ, אֲפִילּוּ שָׁעָה אַחַת, מַעֲלֶה עָלָיו הַכָּתוּב כְּאִילּוּ נַעֲשָׂה שׁוּתָּף לְהַקָּדוֹשׁ בָּרוּךְ הוּא בְּמַעֲשֵׂה בְרֵאשִׁית. כְּתִיב הָכָא: ״וַיַּעֲמֹד הָעָם עַל מֹשֶׁה מִן הַבֹּקֶר עַד הָעָרֶב״, וּכְתִיב הָתָם: ״וַיְהִי עֶרֶב וַיְהִי בֹקֶר יוֹם...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5675-03-s03-08"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-03-s03-09",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 779,
+        "char_end": 813,
+        "exact_text": "כאלו נעשה שותף להקב\"ה במעשה בראשית"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת י׳ ע״א",
+      "sefaria_ref": "Shabbat 10a 5",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_10a_5",
+      "canonical_excerpt_he": "...הֲוָה קָא חָלֵישׁ לִבַּיְיהוּ. תְּנָא לְהוּ רַב חִיָּיא בַּר רַב מִדִּפְתִּי: ״וַיַּעֲמֹד הָעָם עַל מֹשֶׁה מִן הַבֹּקֶר עַד הָעָרֶב״, וְכִי תַּעֲלֶה עַל דַּעְתְּךָ שֶׁמּשֶׁה יוֹשֵׁב וְדָן כׇּל הַיּוֹם כּוּלּוֹ? תּוֹרָתוֹ מָתַי נַעֲשֵׂית? אֶלָּא לוֹמַר לָךְ כׇּל דַּיָּין שֶׁדָּן דִּין אֱמֶת לַאֲמִיתּוֹ, אֲפִילּוּ שָׁעָה אַחַת, מַעֲלֶה עָלָיו הַכָּתוּב כְּאִילּוּ נַעֲשָׂה שׁוּתָּף לְהַקָּדוֹשׁ בָּרוּךְ הוּא בְּמַעֲשֵׂה בְרֵאשִׁית. כְּתִיב הָכָא: ״וַיַּעֲמֹד הָעָם עַל מֹשֶׁה מִן הַבֹּקֶר עַד הָעָרֶב״, וּכְתִיב הָתָם: ״וַיְהִי עֶרֶב וַיְהִי בֹקֶר יוֹם...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5675-03-s03-09"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-03-s04-03",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 184,
+        "char_end": 212,
+        "exact_text": "טרם אתישב בי' חילא דהאי עלמא"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש, אמור ט״ז:ג׳",
+      "sefaria_ref": "Zohar, Emor 16:3",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Emor_16.3",
+      "canonical_excerpt_he": "וְהָיָה שִׁבְעַת יָמִים תַּחַת אִמּוֹ, בְּגִין לְאִתְיַשְּׁבָא בֵּיהּ הַהוּא חֵילָא וְאִתְקַיָּים בֵּיהּ. וּבְמַּה יִתְקַיָּים בֵּיהּ. כַּד יִשְׁרֵי עָלֵיהּ שַׁבָּת חַד, וְאִי לָא, לָא יִתְקְיָּים. (ועוד דאתייבש מזוהמא דאמיה) וּלְבָתַר דְּיִתְקְיָּים בֵּיהּ הַהוּא חֵילָא, כְּתִיב יֵרָצֶה לְקָרְבַּן אִשֶּׁה לַיְיָ', בְּקִיּוּמָא דְּשַׁבָּת חַד, דְּאַעְבָּר עָלֵיהּ.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5675-03-s04-03"
+      },
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-03-s04-04",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 267,
+        "char_end": 297,
+        "exact_text": "הערלה למותרות ומום בגוף כבמדרש"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה מ״ו:ד׳",
+      "sefaria_ref": "Bereshit Rabbah 46:4",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_46.4",
+      "canonical_excerpt_he": "...בָּרוּךְ הוּא לְאַבְרָהָם אָבִינוּ אֵין בְּךָ פְּסֹלֶת אֶלָּא הָעָרְלָה הַזֹּאת, הַעֲבֵר אוֹתָהּ וּבָטֵל הַמּוּם. (בראשית יז, א ב): הִתְהַלֵּךְ לְפָנַי וֶהְיֵה תָמִים, וְאֶתְּנָה בְרִיתִי בֵּינִי וּבֵינֶךָ וגו', אָמַר רַב הוּנָא בְּשֵׁם בַּר קַפָּרָא יָשַׁב אַבְרָהָם וְדָן גְּזֵרָה שָׁוָה, נֶאֶמְרָה עָרְלָה בָּאִילָן וְנֶאֶמְרָה עָרְלָה בָּאָדָם מָה עָרְלָה שֶׁנֶּאֶמְרָה בָּאִילָן מָקוֹם שֶׁהוּא עוֹשֶׂה פֵּרוֹת, אַף עָרְלָה שֶׁנֶּאֱמַר בָּאָדָם מָקוֹם שֶׁהוּא עוֹשֶׂה פֵּרוֹת. אֲמַר לֵיהּ רַבִּי חֲנִינָא בַּר פָּזִי וְכִי נִתְּנוּ גְּזֵרוֹת שָׁווֹת...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5675-03-s04-04"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-03-s05-01",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 5,
+        "char_end": 267,
+        "exact_text": "בזוה\"ק ח\"ג (מ\"ד.) דהא בההוא זימנא דמתכנשי עמא קדישא לאעברא ההוא ערלה מקמי ברית קב\"ה כניש כל פמליא דילי' ואתגלי ודאי לאעברא לההיא ערלה לעילא מקמי ברית קיימא קדישא דהא כל עובדין דישראל עבדין לתתא מתערי עובדא לעילא ובההוא זימנא אתדחייא ההוא ערלה מכל עמא קדישא לעילא"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש, תזריע ז׳:כ״ט–י״א:מ׳",
+      "sefaria_ref": "Zohar, Tazria 7:29-11:40",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Tazria_7.29-11.40",
+      "canonical_excerpt_he": "...וְאִיהוּ תְּמִינָאָה לְכָל דַּרְגִּין. וּגְזִירוּ דְּהַהוּא קַיָּימָא, לְאַעְבְּרָא הַהוּא עָרְלָה. מִקַּמֵּי בְּרִית. דְּהָא בְּהַהוּא זִמְנָא דְּמִתְכַּנְשֵׁי עַמָּא קַדִּישָׁא לְאַעְבְּרָא הַהוּא עָרְלָה מִקַּמֵּי בְּרִית, קוּדְשָׁא בְּרִיךְ הוּא כָּנִישׁ כָּל פָּמַלְיָא דִּילֵיהּ, וְאִתְגְּלֵי וַדַּאי לְאַעְבְּרָא לְהַהוּא עָרְלָה לְעֵילָּא, מִקַּמֵּי בְּרִית קַיָּימָא קַדִּישָׁא. דְּהָא כָּל עוֹבָדִין דְּיִשְׂרָאֵל עַבְדִּין לְתַתָּא, מִתְעָרֵי עוֹבָדָא לְעֵילָּא. וּבְהַהוּא זִמְנָא אִתְדַּחְיָיא הַהוּא עָרְלָה, מִכָּל עַמָּא קַדִּישָׁא לְעֵילָּא....",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5675-03-s05-01"
+      },
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-03-s05-02",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 453,
+        "char_end": 630,
+        "exact_text": "קושית השאג\"א דלמ\"ד מל תוך זמנו אין צריך להטיף דם ברית א\"כ בנולד ביה\"ש לימהלי' ממ\"נ אי שמיני הוא יאות ואי לאו שמיני הוא הרי בדיעבד נמי יצא ולמה נמתין עד ט' דבודאי נדחה מצות שמיני"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "שאגת אריה נ״ג",
+      "sefaria_ref": "External:שאגת אריה נ״ג",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-vayeshev-5675-03-s05-02"
+      },
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-vayeshev-5675-03-s05-02"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-03-s06-02",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 87,
+        "char_end": 264,
+        "exact_text": "שהגיד כ\"ק אבי אדומו\"ר זצללה\"ה הטעם הא דאברהם לא נפל על פניו בנביאות הקודמות, ואמר הטעם משום דהוי ערלות שלא בזמנה ולא הוי ערלות, ודווקא בעת שנצטוה על המילה נחשב ערלה ולא קודם לכן"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "resolved_contradiction",
+      "display_ref_he": "אבני נזר",
+      "sefaria_ref": "External:אבני נזר",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-vayeshev-5675-03-s06-02"
+      },
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-vayeshev-5675-03-s06-02"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-03-s06-05",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 303,
+        "char_end": 339,
+        "exact_text": "הלוא אברהם קיים כל התורה עד שלא נתנה"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "resolved_contradiction",
+      "display_ref_he": "יומא כ״ח ע״ב",
+      "sefaria_ref": "Yoma 28b",
+      "sefaria_url": "https://www.sefaria.org/Yoma_28b",
+      "canonical_excerpt_he": "...שֶׁנֶּאֱמַר: ״וְעֵינֵי יִשְׂרָאֵל כָּבְדוּ מִזּוֹקֶן״. אֱלִיעֶזֶר עֶבֶד אַבְרָהָם, זָקֵן וְיוֹשֵׁב בִּישִׁיבָה הָיָה, שֶׁנֶּאֱמַר: ״וַיֹּאמֶר אַבְרָהָם אֶל עַבְדּוֹ זְקַן בֵּיתוֹ הַמֹּשֵׁל בְּכׇל אֲשֶׁר לוֹ״, אָמַר רַבִּי אֶלְעָזָר: שֶׁמּוֹשֵׁל בְּתוֹרַת רַבּוֹ. ״הוּא דַּמֶּשֶׂק אֱלִיעֶזֶר״ — אָמַר רַבִּי אֶלְעָזָר: שֶׁדּוֹלֶה וּמַשְׁקֶה מִתּוֹרָתוֹ שֶׁל רַבּוֹ לַאֲחֵרִים. אָמַר רַב: קִיֵּים אַבְרָהָם אָבִינוּ כָּל הַתּוֹרָה כּוּלָּהּ, שֶׁנֶּאֱמַר: ״עֵקֶב אֲשֶׁר שָׁמַע אַבְרָהָם בְּקוֹלִי וְגוֹ׳״. אֲמַר לֵיהּ רַב שִׁימִי בַּר חִיָּיא לְרַב: וְאֵימָא...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5675-03-s06-05"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-03-s07-01",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 90,
+        "char_end": 113,
+        "exact_text": "דיין שדן דין אמת לאמיתו"
+      },
+      "category": "bavli",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת י׳ ע״א",
+      "sefaria_ref": "Shabbat 10a 5",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_10a_5",
+      "canonical_excerpt_he": "...הֲוָה קָא חָלֵישׁ לִבַּיְיהוּ. תְּנָא לְהוּ רַב חִיָּיא בַּר רַב מִדִּפְתִּי: ״וַיַּעֲמֹד הָעָם עַל מֹשֶׁה מִן הַבֹּקֶר עַד הָעָרֶב״, וְכִי תַּעֲלֶה עַל דַּעְתְּךָ שֶׁמּשֶׁה יוֹשֵׁב וְדָן כׇּל הַיּוֹם כּוּלּוֹ? תּוֹרָתוֹ מָתַי נַעֲשֵׂית? אֶלָּא לוֹמַר לָךְ כׇּל דַּיָּין שֶׁדָּן דִּין אֱמֶת לַאֲמִיתּוֹ, אֲפִילּוּ שָׁעָה אַחַת, מַעֲלֶה עָלָיו הַכָּתוּב כְּאִילּוּ נַעֲשָׂה שׁוּתָּף לְהַקָּדוֹשׁ בָּרוּךְ הוּא בְּמַעֲשֵׂה בְרֵאשִׁית. כְּתִיב הָכָא: ״וַיַּעֲמֹד הָעָם עַל מֹשֶׁה מִן הַבֹּקֶר עַד הָעָרֶב״, וּכְתִיב הָתָם: ״וַיְהִי עֶרֶב וַיְהִי בֹקֶר יוֹם...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5675-03-s07-01"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-03-s07-03",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 358,
+        "char_end": 375,
+        "exact_text": "אם אמאס משפט עבדי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "איוב ל״א:י״ג",
+      "sefaria_ref": "Job 31:13",
+      "sefaria_url": "https://www.sefaria.org/Job_31.13",
+      "canonical_excerpt_he": "אִם־אֶמְאַ֗ס מִשְׁפַּ֣ט עַ֭בְדִּי וַאֲמָתִ֑י בְּ֝רִבָ֗ם עִמָּדִֽי׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5675-03-s07-03"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-03-s07-02",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 347,
+        "char_end": 403,
+        "exact_text": "דברי המדרש אם אמאס משפט עבדי דקאי על מילת עבדיו של אאע\"ה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה מ״ח:ג׳",
+      "sefaria_ref": "Bereshit Rabbah 48:3",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_48.3",
+      "canonical_excerpt_he": "רַבִּי אִיסֵי פָּתַח (איוב לא, יג יד): אִם אֶמְאַס מִשְׁפַּט עַבְדִּי וַאֲמָתִי בְּרִבָם עִמָּדִי, וּמָה אֶעֱשֶׂה כִּי יָקוּם אֵל וְכִי יִפְקֹד מָה אֲשִׁיבֶנּוּ, אִתְּתֵיהּ דְּרַבִּי יוֹסֵי הֲוָה מִכַּתְּשָׁא עִם אַמְתֵיהּ, אַכְּחָשָׁהּ קֳדָמָא. אָמְרָה לוֹ מִפְּנֵי מָה אַתָּה מַכְּחִישֵׁנִי לִפְנֵי שִׁפְחָתִי, אָמַר לָהּ לֹא כָךְ אָמַר אִיּוֹב: אִם אֶמְאַס מִשְׁפַּט עַבְדִּי. דָּבָר אַחֵר, אִם אֶמְאַס מִשְׁפַּט, זֶה אַבְרָהָם, (בראשית יז, כג): וַיִּקַּח אַבְרָם אֶת יִשְׁמָעֵאל בְּנוֹ וגו', אָמַר אִלּוּלֵי שֶׁעָשִׂיתִי כֵּן מֵהֵיכָן הָיָה הַקָּדוֹשׁ...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5675-03-s07-02"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-vayeshev-5675-08-01",
+      "tier": "iyun",
+      "seg_index": 5,
+      "dibur_hamatchil_he": "לאעברא לההיא ערלה לעילא מקמי ברית",
+      "target_work": {
+        "sefer_he": "פרשת יתרו",
+        "author_he": "רבי שמואל בורנשטיין מסוכטשוב",
+        "intellectual_stream": "intra_shem_mishmuel",
+        "stream_label_he": "שם משמואל במקומות אחרים"
+      },
+      "display_ref_he": "שם משמואל, יתרו ט׳:י״ד",
+      "sefaria_ref": "Shem MiShmuel, Yitro 9:14",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Yitro_9.14",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "...מונעים בפני', וע\"ז יש משפט אם יש להם עוד שליטה עלי', וזהו שגר צריך שלשה והם ב\"ד שפוסקין שמעתה אין להם עלי' עוד שליטה, ויוצא הגרות לפועל וכחות החיצונים מסתלקין, וכן היא ענין מילה דבמדרש ריש וירא דרשו הא דכתיב אם אמאס משפט עבדי ואמתי בריבם עמדי, על מילת העבדים כי הערלה יש לה שליטה וחפיא על ברית קודש, וכמו למטה כן כביכול למעלה כבזוה\"ק (ח\"ג מ\"ד.) דהא בההיא זימנא דמתכנשא עמא קדישא לאעברא ההוא ערלה מקמי ברית קב\"ה כניש כל פמליא דילי' ואתגלי ודאי לאעברא לההיא ערלה לעילא מקמי ברית קיימא קדישא דהא כל עובדין דישראל עבדין לתתא מתערא עובדא לעילא...",
+      "relationship_type": "self_cross_reference",
+      "footnote_he": "בסוגייתנו מקשר השם משמואל את דברי הזוהר על התעוררות המילה למעלה אל מלאכת הדיין המכריע מתי פסק הצורך בכוחות החיצונים. במאמר יתרו מפתח המחבר את אותה זיקה עצמה על דרך המשפט בגרות שבית דין פוסק בו שאין לחיצונים עוד שליטה, ומשווה זאת אל דרשת המדרש אם אמאס משפט עבדי על מילת העבדים של אברהם ואל אותו מאמר הזוהר.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayeshev-5675-08-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "מבאר ענין הגרות ושליטת החיצונים על ידי דין בית דין ומדמה זאת למילת עבדים שבה הערלה חופה ושולטת על ברית קודש כפי שמבואר באותו מאמר בזוהר הקדוש"
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL01",
+      "guiding_question_he": "כיצד מחבר השם משמואל במאמר יתרו את הכרעת בית הדין בגירות למדרש על מילת העבדים של אברהם ולסילוק החיצונים שבזוהר?"
+    },
+    {
+      "parallel_id": "par-vayeshev-5675-08-02",
+      "tier": "ayen_od",
+      "seg_index": 7,
+      "dibur_hamatchil_he": "ובאברהם הי' מילתו משפט ממש",
+      "target_work": {
+        "sefer_he": "יפה תואר על בראשית רבה",
+        "author_he": "ראשונים / קבלה",
+        "intellectual_stream": "kabbalah_rishonim",
+        "stream_label_he": "קבלה, ראשונים ומחשבה"
+      },
+      "display_ref_he": "יפה תואר על בראשית רבה מ״ח:ג׳:א׳",
+      "sefaria_ref": "Yefeh To'ar on Bereshit Rabbah 48:3:1",
+      "sefaria_url": "https://www.sefaria.org/Yefeh_To%27ar_on_Bereshit_Rabbah_48.3.1",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "ד\"א אם אמאס משפט זה אברהם שמל בעצמו את עבדיו לזכותם במצוה (וע' ביאור הרי\"פ) ועיקר הכתוב לפי פשוטו ע\"כ באיוב מדבר ורק המדרש באשר מצא כי אברהם אהב משפט עבדיו לכן תלה את מעשיו בהמקרא הזה:",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "בפירוש יפה תואר על בראשית רבה מתבארת הדרשה התולה את מילת עבדי אברהם בכתוב אם אמאס משפט עבדי בכך שאברהם אהב משפט ועשה דין זכות לעבדיו. פירוש זה מציע נקודת מפגש פרשנית מובהקת ליסודו של השם משמואל שמילת אברהם שלא בזמן קבוע הייתה בגדר הכרעת משפט ממש.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayeshev-5675-08-02",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "פירוש יפה תואר על המדרש אם אמאס משפט עבדי שעיקר הפסוק באיוב אלא שנתלה באברהם שמל עבדיו בעצמו לזכותם במצוה משום שאהב משפטם"
+      },
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Yefeh_To%27ar_on_Bereshit_Rabbah_48.3.1",
+      "one_line_note_he": "ראו ביפה תואר המפרש את פסוק אם אמאס משפט עבדי על אהבת המשפט של אברהם במילת עבדיו."
+    },
+    {
+      "parallel_id": "par-vayeshev-5675-08-03",
+      "tier": "ayen_od",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "ויש להבין השייכות מילה לדיינים",
+      "target_work": {
+        "sefer_he": "עקידת יצחק",
+        "author_he": "רבי יצחק עראמה",
+        "intellectual_stream": "parshanut_aggadah",
+        "stream_label_he": "פרשנות המקרא ואגדתא"
+      },
+      "display_ref_he": "עקידת יצחק מ״ג:א׳:י״ד",
+      "sefaria_ref": "Akeidat Yitzchak 43:1:14",
+      "sefaria_url": "https://www.sefaria.org/Akeidat_Yitzchak_43.1.14",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "...בצורתו ועליכם אמר לא ידעו ולא יבינו בחשכה יתהלכו ימוטו כל מוסדי ארץ כי יש מהם שלא ידעו שרש הדין ועקרו ואם ידעו זה לא יבינו להוציא דבר מתוך דבר ואפילו בדברים אשר בהם ילמדו ענין מענין בחשכה יתהלכו. ימוטו כל מוסדי ארץ הפך מה שאמר (שבת י'.) כל הדן דין אמת לאמתו נעשה שותף להקב\"ה במעשה שמים וארץ כי באמת על הדין העולם עומד (אבות פ\"א) וכתיב (משלי כ״ט:ד׳) מלך במשפט יעמיד ארץ. ולזה אמר אני אמרתי אלהים אתם ושותפין לי להעמיד העולם ביושר ההנהנה עד שתהיו כלכם בני עליון כענין שנאמר ואתם תהיו לי ממלכת כהנים וגוי קדוש ונאמר על כלל האומה (דברים...",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "העקידת יצחק מציג את שותפות הדיין במעשה בראשית כהעמדת העולם ביושר ההנהגה מול סכנת ימוטו כל מוסדי ארץ. תפיסה זו משלימה את הגדרת תפקיד הדיינים בסוגייתנו כהגבלת הכוחות החיצוניים שכל עניינם להשחית ולהחריב את העולם.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayeshev-5675-08-03",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 3,
+          "total": 9
+        },
+        "blind_target_thesis_he": "הדיינים הפועלים ביושר נחשבים שותפים לקב\"ה להעמיד ארץ במשפט ועליהם נאמר אלקים ניצב בעדת אל לעומת מוט מוסדי ארץ בחסרון הדין."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Akeidat Yitzchak, Pressburg 1849",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002034858",
+      "one_line_note_he": "ראו בעקידת יצחק המבאר שהשותפות במעשה בראשית היא קיום והעמדת העולם מפני חורבן."
+    }
+  ],
+  "theme_memberships": []
+}

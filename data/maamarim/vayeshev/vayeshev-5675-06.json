@@ -1,0 +1,963 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "vayeshev-5675-06",
+  "volume_id": "bereishis",
+  "section_id": "vayeshev",
+  "sequence_in_year": 6,
+  "year": {
+    "hebrew": "תרע\"ה",
+    "numeric": 5675,
+    "historical_era": "wwi_refugee_lodz",
+    "era_label_he": "שנות המלחמה והגלות ללודז׳ (תרע\"ה–תרע\"ח)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_vayeshev",
+      "brit_milah"
+    ],
+    "label_he": "לב\"מ של בני נפתלי צבי הירש נ\"י"
+  },
+  "title": {
+    "header_he": "מילה וקריעת ים סוף מגביהים את ישראל מעל הטבע",
+    "dibur_hamatchil_he": "בפייט יום ליבשה לר' יהודה הלוי חורז כאחת קריעת ים",
+    "subtitle_he": "ביאור הקשר הפנימי בין קריעת ים סוף למצוות מילה כרוממות קיומם של ישראל מעל גדר הטבע"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Vayeshev 6:3-6",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.6.3-6",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Vayeshev 6",
+    "maamar_index_in_chapter": 2,
+    "chapter_maamar_count": 3
+  },
+  "mavo": {
+    "summary_he": "הפייטן רבי יהודה הלוי מקשר בפיוטו יום ליבשה בין קריעת ים סוף למצוות מילה. מבאר הרבי שבמעבר בתוך הים אבדו ישראל את חיותם הטבעית וקנו קיום שמעל לטבע, ובזכותו יכלו לקבל את התורה והמצוות. באופן דומה מצוות המילה היא סכנה על פי הטבע, אלא שישראל מתרוממים בה מעל הטבע לדרגת השמיני, ולכן היא מצילה גם מגיהנם שהוא פסולת הטבע. משום ששתי המצוות מרוממות את ישראל אל מציאות על טבעית, חרז אותן הפייטן כאחת.",
+    "opening_anchor": {
+      "display_ref_he": "תהלים קי״ד:ג׳",
+      "sefaria_ref": "Psalms 114:3",
+      "sefaria_url": "https://www.sefaria.org/Psalms_114.3",
+      "focus_quote_he": "הים ראה וינס"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "מדוע חיבר רבי יהודה הלוי בפיוט יום ליבשה את קריעת ים סוף עם מצוות המילה?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          1,
+          2,
+          4
+        ]
+      },
+      {
+        "kushya_id": "k2",
+        "label_he": "קושיא ב׳",
+        "question_he": "כיצד נאמר על המילה כי עליך הרגנו כל היום בעוד שאין התינוקות ניזוקים ממנה, ומדוע היא מצילה מגיהנם?",
+        "raised_in_seg": 2,
+        "resolved_in_segs": [
+          2,
+          3
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "חיי ישראל ומצוותיהם אינם נמדדים בחוקי הטבע אלא בקיום אלוקי עליון שמעל הטבע, המוקנה בקריעת ים סוף ובמילה שבשמיני.",
+      "intellectual_roots": [
+        "מהר״ל מפראג",
+        "נצח ישראל",
+        "קריעת ים סוף"
+      ]
+    },
+    "avodah_takeaway_he": "אל לאדם למדוד את כוחותיו בקיום התורה והמצוות על פי השגות הטבע בלבד, אלא יבטח בחיות העל טבעית שנטבעה בישראל ויתעלה מעל מגבלות החומר."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayeshev 6:3",
+      "discourse_role": "opening_quote",
+      "source_raw": "בפייט יום ליבשה לר' יהודה הלוי חורז כאחת קריעת ים סוף ומצות מילה, ובפשיטות יש לומר עפ\"י דברי המדרש הים ראה וינס מה ראה ארונו של יוסף ראה, ובכלל מצות מילה הוא שמירת הברית מדתו של יוסף, אך עוד לאלוק מילין, דהנה ישראל נקראו עברים ע\"ש עברו ים, והיינו כי מקום הים אין מקום בטבע לבע\"ח שביבשה, ובע\"ח שביבשה שיורדים לתוכו אין להם חיים, וע\"כ ישראל שירדו לתוכו ויצאו חיים אבדו חיים שבטבע וקנו חיים ממדריגה גבוה מהטבע, ובכן כל חיים שבישראל הוא למעלה מהטבע כי בדרך הטבע אין להם חיים כלל, וע\"כ נעשו ישראל ראוים לקבלת התורה רמ\"ח ושס\"ה מצות שאנשי הטבע אינם מבינים איך אפשר לקיים כל אלה, והאומות באמת לא רצו לקבל וכמ\"ש מהר\"ל שבחנו את טבעם והבינו שכבד מהם הדבר, אבל ישראל שכל חיותם למעלה מהטבע אמרו נעשה ונשמע, וכבר פרשנו הא דמטרונה שאלה את ר\"י על היתר יחיד הנדה אפשר אש בנעורת ואינה מבערת והשיב לה התורה העידה עלינו סוגה בשושנים, היינו אף שבאמת צדקה בדברי' לפי הטבע אבל אנחנו התורה העידה עלינו ובהכרח לומר שטבענו משתנה שאנחנו למעלה מן הטבע, וכל זה נצמח מקריעת ים סוף:",
+      "source_nikud": "בַּפַּיִיט יוֹם לְיַבָּשָׁה לר' יְהוּדָה הַלֵּוִי חוֹרֵז כְּאַחַת קְרִיעַת יַם סוּף וּמִצְוַת מִילָה, וּבִפְשִׁיטוּת יֵשׁ לוֹמַר עפ\"י דִּבְרֵי הַמִּדְרָשׁ הַיָּם רָאָה וַיָּנֹס מֶה רָאָה אֲרוֹנוֹ שֶׁל יוֹסֵף רָאָה, וּבִכְלַל מִצְוַת מִילָה הוּא שְׁמִירַת הַבְּרִית מִדָּתוֹ שֶׁל יוֹסֵף, אַךְ עוֹד לֵאלוֹק מִילִין, דְּהִנֵּה יִשְׂרָאֵל נִקְרְאוּ עִבְרִים ע\"ש עָבְרוּ יָם, וְהַיְינוּ כִּי מְקוֹם הַיָּם אֵין מָקוֹם בְּטֶבַע לבע\"ח שֶׁבְּיַבָּשָׁה, ובע\"ח שֶׁבְּיַבָּשָׁה שֶׁיּוֹרְדִים לְתוֹכוֹ אֵין לָהֶם חַיִּים, וע\"כ יִשְׂרָאֵל שֶׁיָּרְדוּ לְתוֹכוֹ וְיָצְאוּ חַיִּים אָבְדוּ חַיִּים שֶׁבְּטֶבַע וְקָנוּ חַיִּים מִמַּדְרֵיגָה גָּבוֹהַּ מֵהַטֶּבַע, וּבְכֵן כׇּל חַיִּים שֶׁבְּיִשְׂרָאֵל הוּא לְמַעְלָה מֵהַטֶּבַע כִּי בְּדֶרֶךְ הַטֶּבַע אֵין לָהֶם חַיִּים כְּלָל, וע\"כ נַעֲשׂוּ יִשְׂרָאֵל רְאוּיִם לְקַבָּלַת הַתּוֹרָה רמ\"ח ושס\"ה מִצְוֹת שֶׁאַנְשֵׁי הַטֶּבַע אֵינָם מְבִינִים אֵיךְ אֶפְשָׁר לְקַיֵּים כׇּל אֵלֶּה, וְהָאוּמּוֹת בֶּאֱמֶת לֹא רָצוּ לְקַבֵּל וכמ\"ש מהר\"ל שֶׁבָּחֲנוּ אֶת טִבְעָם וְהֵבִינוּ שֶׁכָּבֵד מֵהֶם הַדָּבָר, אֲבָל יִשְׂרָאֵל שֶׁכׇּל חַיּוּתָם לְמַעְלָה מֵהַטֶּבַע אָמְרוּ נַעֲשֶׂה וְנִשְׁמָע, וּכְבָר פֵּרַשְׁנוּ הָא דְּמַטְרוֹנָה שְׁאֵלָה אֶת ר\"י עַל הֶיתֵּר יָחִיד הַנִּדָּה אֶפְשָׁר אֵשׁ בִּנְעוֹרֶת וְאֵינָהּ מְבַעֶרֶת וְהֵשִׁיב לֵהּ הַתּוֹרָה הֵעִידָה עָלֵינוּ סוּגָה בַּשּׁוֹשַׁנִּים, הַיְינוּ אַף שֶׁבֶּאֱמֶת צָדְקָה בִּדְבָרֶי' לְפִי הַטֶּבַע אֲבָל אֲנַחְנוּ הַתּוֹרָה הֵעִידָה עָלֵינוּ וּבְהֶכְרֵחַ לוֹמַר שֶׁטִּבְעֵנוּ מִשְׁתַּנֶּה שֶׁאֲנַחְנוּ לְמַעְלָה מִן הַטֶּבַע, וְכׇל זֶה נִצְמַח מִקְּרִיעַת יַם סוּף:",
+      "rashei_tevos": [
+        {
+          "char_start": 16,
+          "char_end": 19,
+          "abbr": "לר'",
+          "expanded_he": "לרבי"
+        },
+        {
+          "char_start": 83,
+          "char_end": 87,
+          "abbr": "עפ\"י",
+          "expanded_he": "על פי"
+        },
+        {
+          "char_start": 227,
+          "char_end": 230,
+          "abbr": "ע\"ש",
+          "expanded_he": "על שם"
+        },
+        {
+          "char_start": 273,
+          "char_end": 278,
+          "abbr": "לבע\"ח",
+          "expanded_he": "לבעלי חיים"
+        },
+        {
+          "char_start": 287,
+          "char_end": 292,
+          "abbr": "ובע\"ח",
+          "expanded_he": "ובעלי חיים"
+        },
+        {
+          "char_start": 328,
+          "char_end": 332,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 476,
+          "char_end": 480,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 510,
+          "char_end": 514,
+          "abbr": "רמ\"ח",
+          "expanded_he": "מאתיים וארבעים ושמונה"
+        },
+        {
+          "char_start": 515,
+          "char_end": 520,
+          "abbr": "ושס\"ה",
+          "expanded_he": "ושלוש מאות וששים וחמשה"
+        },
+        {
+          "char_start": 597,
+          "char_end": 602,
+          "abbr": "וכמ\"ש",
+          "expanded_he": "וכמו שכתב"
+        },
+        {
+          "char_start": 603,
+          "char_end": 608,
+          "abbr": "מהר\"ל",
+          "expanded_he": "המהר\"ל מפראג (מורנו הרב ליווא)"
+        },
+        {
+          "char_start": 724,
+          "char_end": 727,
+          "abbr": "ר\"י",
+          "expanded_he": "רבי יהושע"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 64,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 98,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 99,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 111,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 112,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 118,
+            "replace_len": 0,
+            "text": "?"
+          },
+          {
+            "raw_pos": 136,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 182,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 202,
+            "replace_len": 1,
+            "text": ":"
+          },
+          {
+            "raw_pos": 221,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 226,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 406,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 474,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 570,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 692,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 745,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 772,
+            "replace_len": 0,
+            "text": "?"
+          },
+          {
+            "raw_pos": 781,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 800,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 812,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 812,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 950,
+            "replace_len": 1,
+            "text": "."
+          }
+        ],
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 183,
+            "step_he": "חריזת המילה וים סוף מתפרשת בפשטות משום זכות ארון יוסף"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 184,
+            "raw_end": 475,
+            "step_he": "הירידה לים הקנתה לישראל קיום על טבעי במקום אבדן החיים"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 476,
+            "raw_end": 951,
+            "step_he": "חיותם העל טבעית של ישראל הכשירה אותם לקבלת התורה ולגדר הצניעות"
+          }
+        ]
+      },
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "step_he": "חריזת מילה וקריעת ים סוף כרכישת חיים שמעל הטבע",
+      "glosses_he": [
+        {
+          "char_start": 187,
+          "char_end": 202,
+          "phrase_he": "עוד לאלוק מילין",
+          "gloss_he": "עדיין יש דברי תורה ועומק נוסף לבאר בעניין זה"
+        },
+        {
+          "char_start": 751,
+          "char_end": 760,
+          "phrase_he": "אש בנעורת",
+          "gloss_he": "משל לכוח התאווה הבוער כבאש בקש דק וקל להתלקח"
+        }
+      ]
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayeshev 6:4",
+      "discourse_role": "development",
+      "source_raw": "וכן במילה כתיב כי עליך הרגנו כל היום ואמרו ז\"ל שהוא מילה, אף שת\"ל אנחנו אלה פה חיים כולנו חיים, ולא שמענו מי שהזיק לו המילה עצמה בלתי סיבה צדדית מחלודת הסכין וכדומה, ואף גם זאת אחד מאלף לא מצאתי, אך הדברים ברורים שבאמת עפ\"י הטבע היא סכנה עצומה, ואלו הי' עושים כן זולתנו בודאי הי' מסתכנים מאד והי' הנזק מורגש, אבל ישראל מצות מילה מגביה אותם למעלה מהטבע ואינם נזוקים, ומ\"מ יוצדק לומר כי עליך הרגנו כל היום מאחר שהשקפה חיצונית קרוב להפסד וצריכין לאמונה, וע\"כ מובן שמצות מילה הוא בשמיני להורות על ענינה שהיא למעלה מהטבע, כי כל מספר שבעה הוא בטבע ושמיני הוא למעלה מהטבע כמ\"ש מהר\"ל כמה פעמים:",
+      "source_nikud": "וְכֵן בְּמִילָה כְּתִיב כִּי עָלֶיךָ הֹרַגְנוּ כׇל הַיּוֹם וְאָמְרוּ ז\"ל שֶׁהוּא מִילָה, אַף שת\"ל אֲנַחְנוּ אֵלֶּה פֹּה חַיִּים כּוּלָּנוּ חַיִּים, וְלֹא שָׁמַעְנוּ מִי שֶׁהִזִּיק לוֹ הַמִּילָה עַצְמָהּ בִּלְתִּי סִיבָּה צְדָדִית מֵחֲלוּדַּת הַסַּכִּין וְכַדּוֹמֶה, וְאַף גַּם זֹאת אֶחָד מֵאֶלֶף לֹא מָצָאתִי, אַךְ הַדְּבָרִים בְּרוּרִים שֶׁבֶּאֱמֶת עפ\"י הַטֶּבַע הִיא סַכָּנָה עֲצוּמָה, וְאִלּוּ הָיָ' עוֹשִׂים כֵּן זוּלָתֵנוּ בְּוַדַּאי הָיָ' מִסְתַּכְּנִים מְאֹד וְהָיָ' הַנֶּזֶק מוּרְגָּשׁ, אֲבָל יִשְׂרָאֵל מִצְוַת מִילָה מַגְבִּיהַּ אוֹתָם לְמַעְלָה מֵהַטֶּבַע וְאֵינָם נִזּוֹקִים, ומ\"מ יוּצְדַּק לוֹמַר כִּי עָלֶיךָ הֹרַגְנוּ כׇל הַיּוֹם מֵאַחַר שֶׁהַשְׁקָפָה חִיצוֹנִית קָרוֹב לְהֶפְסֵד וּצְרִיכִין לֶאֱמוּנָה, וע\"כ מוּבָן שֶׁמִּצְוַת מִילָה הוּא בַּשְּׁמִינִי לְהוֹרוֹת עַל עִנְיָנָהּ שֶׁהִיא לְמַעְלָה מֵהַטֶּבַע, כִּי כׇּל מִסְפַּר שִׁבְעָה הוּא בְּטֶבַע וּשְׁמִינִי הוּא לְמַעְלָה מֵהַטֶּבַע כמ\"ש מהר\"ל כַּמָּה פְּעָמִים:",
+      "rashei_tevos": [
+        {
+          "char_start": 43,
+          "char_end": 46,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 61,
+          "char_end": 65,
+          "abbr": "שת\"ל",
+          "expanded_he": "שתלמוד לומר"
+        },
+        {
+          "char_start": 219,
+          "char_end": 223,
+          "abbr": "עפ\"י",
+          "expanded_he": "על פי"
+        },
+        {
+          "char_start": 366,
+          "char_end": 370,
+          "abbr": "ומ\"מ",
+          "expanded_he": "ומכל מקום"
+        },
+        {
+          "char_start": 451,
+          "char_end": 455,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 565,
+          "char_end": 569,
+          "abbr": "כמ\"ש",
+          "expanded_he": "כמו שכתב"
+        },
+        {
+          "char_start": 570,
+          "char_end": 575,
+          "abbr": "מהר\"ל",
+          "expanded_he": "המהר\"ל מפראג (מורנו הרב ליווא)"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 15,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 36,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 194,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 364,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 382,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 403,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 585,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      },
+      "resolves_kushya_ids": [
+        "k1",
+        "k2"
+      ],
+      "step_he": "מצוות המילה בשמיני מסוכנת בטבע אך מגביהה מעליו באמונה"
+    },
+    {
+      "seg_index": 3,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayeshev 6:5",
+      "discourse_role": "tirutz",
+      "source_raw": "ובזה יובן מה שמצות מילה מציל מגיהנם כי גיהנם הוא פסולת עולם הטבע והוא נמשל לצואה שהוא פסולת המאכל כמ\"ש מהר\"ל בספר הנצח, וע\"כ ע\"י מצות מילה שישראל נעשים למעלה מהטבע אין להם שייכות לגיהנם:",
+      "source_nikud": "וּבָזֶה יוּבָן מַה שֶׁמִּצְוַת מִילָה מַצִּיל מִגֵּיהִנָּם כִּי גֵּיהִנָּם הוּא פְּסוֹלֶת עוֹלָם הַטֶּבַע וְהוּא נִמְשָׁל לַצּוֹאָה שֶׁהוּא פְּסוֹלֶת הַמַּאֲכָל כמ\"ש מהר\"ל בְּסֵפֶר הַנֶּצַח, וע\"כ ע\"י מִצְוַת מִילָה שֶׁיִּשְׂרָאֵל נַעֲשִׂים לְמַעְלָה מֵהַטֶּבַע אֵין לָהֶם שַׁיָּיכוּת לְגֵיהִנָּם:",
+      "rashei_tevos": [
+        {
+          "char_start": 98,
+          "char_end": 102,
+          "abbr": "כמ\"ש",
+          "expanded_he": "כמו שכתב"
+        },
+        {
+          "char_start": 103,
+          "char_end": 108,
+          "abbr": "מהר\"ל",
+          "expanded_he": "המהר\"ל מפראג (מורנו הרב ליווא)"
+        },
+        {
+          "char_start": 120,
+          "char_end": 124,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 125,
+          "char_end": 128,
+          "abbr": "ע\"י",
+          "expanded_he": "על ידי"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 185,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      },
+      "resolves_kushya_ids": [
+        "k2"
+      ],
+      "step_he": "המילה מצילה מגיהנם משום שגיהנם הוא פסולת הטבע בלבד"
+    },
+    {
+      "seg_index": 4,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayeshev 6:6",
+      "discourse_role": "chasima",
+      "source_raw": "ולפי האמור מובן שמצות מילה וקריעת י\"ס שניהם ענין אחד להם שעושין את ישראל למעלה מהטבע, ע\"כ חורז אותם הפייטן יחד:",
+      "source_nikud": "וּלְפִי הָאָמוּר מוּבָן שֶׁמִּצְוַת מִילָה וּקְרִיעַת י\"ס שְׁנֵיהֶם עִנְיָן אֶחָד לָהֶם שֶׁעוֹשִׂין אֶת יִשְׂרָאֵל לְמַעְלָה מֵהַטֶּבַע, ע\"כ חוֹרֵז אוֹתָם הַפַּיְּיטָן יַחַד:",
+      "rashei_tevos": [
+        {
+          "char_start": 34,
+          "char_end": 37,
+          "abbr": "י\"ס",
+          "expanded_he": "ים סוף"
+        },
+        {
+          "char_start": 86,
+          "char_end": 89,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 110,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      },
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "step_he": "שתי המצוות מרוממות את ישראל מעל הטבע ולכן נחרזו יחד"
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-vayeshev-5675-02-s03-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 6,
+        "char_end": 30,
+        "exact_text": "יום ליבשה לר' יהודה הלוי"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "explicit_locus",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "פיוט יום ליבשה (רבי יהודה הלוי)",
+      "sefaria_ref": "External:פיוט יום ליבשה (רבי יהודה הלוי)",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-vayeshev-5675-02-s03-01"
+      },
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-vayeshev-5675-02-s03-01"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-02-s03-02",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 99,
+        "char_end": 111,
+        "exact_text": "הים ראה וינס"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים קי״ד:ג׳",
+      "sefaria_ref": "Psalms 114:3",
+      "sefaria_url": "https://www.sefaria.org/Psalms_114.3",
+      "canonical_excerpt_he": "הַיָּ֣ם רָ֭אָה וַיָּנֹ֑ס הַ֝יַּרְדֵּ֗ן יִסֹּ֥ב לְאָחֽוֹר׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5675-02-s03-02"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-02-s03-03",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 112,
+        "char_end": 136,
+        "exact_text": "מה ראה ארונו של יוסף ראה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "מדרש תהלים קי״ד:ד׳",
+      "sefaria_ref": "Midrash Tehillim 114:4",
+      "sefaria_url": "https://www.sefaria.org/Midrash_Tehillim_114.4",
+      "canonical_excerpt_he": "...מושל על אחיך. הוי היתה יהודה לקדשו ישראל ממשלותיו של יהודה. ראה הים ישראל עושין מלחמה זה עם זה על קדושת שמו. אמר הים מה אני עומד מיד ברח שנאמר הים ראה וינס. דבר אחר ראה ארונו של יוסף יורד לים. אמר הקב\"ה ינוס מפני הנס שנאמר (בראשית לט יב) וינס ויצא החוצה. אף הים יהיה נס מפניו. הוי הים ראה וינס. דבר אחר לא היה רוצה הים ליקרע למה שהיו ממרים. אמר הם ממרים ואני אקרע לפניהם הדא הוא דכתיב (תהלים קו ז) וימרו על ים בים סוף. ומהו בים סוף שאף בים היו ממרים והתחילו המים לטבען שנאמר (שם סט ב) הושיעני אלקים כי באו מים עד נפש. מיד גער בו הקב\"ה שנאמר (שם קו ט) ויגער...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5675-02-s03-03"
+      },
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "OYW",
+      "source_version_url": "http://mobile.tora.ws/"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-02-s03-04",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 572,
+        "char_end": 596,
+        "exact_text": "והאומות באמת לא רצו לקבל"
+      },
+      "category": "maharal",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "נצח ישראל",
+      "sefaria_ref": "Netzach Yisrael",
+      "sefaria_url": "https://www.sefaria.org/Netzach_Yisrael",
+      "canonical_excerpt_he": "...מסיני בא וגו'\", מלמד שהחזיר הקב\"ה את התורה על כל האומות ולא רצו לקבלה רק ישראל. וכמו שבארנו בחבור גבורות ה', ובחבור התפארת, שאין מוכן לתורה הזאת רק ישראל בלבד. ואין ספק בדבר הזה, כי כל מעשי השם יתברך אשר ברא בעולמו, אי אפשר לומר שיהיה בהם חילוף ותמורה. ומכל שכן כי נתינת התורה שהוא על הכל, איך אפשר לומר שיהיה אפשר בזה חילוף לתת לעם אחר, דבר זה לא יתכן כלל: ומעתה התבאר כי בחירת ישראל הוא הכרחי לפי סדר המציאות בשביל התורה; שאי אפשר לעולם בלא תורה, ואי אפשר שתהיה התורה זולת לישראל. ומכיון שהוא הכרחי, וכי שייך לומר שיהיה הסרה ובטול לדבר שהוא הכרחי, שאם היה...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5675-02-s03-04"
+      },
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Netzach Yisrael, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 1997",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001741131/NLI"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-02-s03-06",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 682,
+        "char_end": 692,
+        "exact_text": "נעשה ונשמע"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שמות כ״ד:ז׳",
+      "sefaria_ref": "Exodus 24:7",
+      "sefaria_url": "https://www.sefaria.org/Exodus_24.7",
+      "canonical_excerpt_he": "וַיִּקַּח֙ סֵ֣פֶר הַבְּרִ֔ית וַיִּקְרָ֖א בְּאׇזְנֵ֣י הָעָ֑ם וַיֹּ֣אמְר֔וּ כֹּ֛ל אֲשֶׁר־דִּבֶּ֥ר יְהֹוָ֖ה נַעֲשֶׂ֥ה וְנִשְׁמָֽע׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5675-02-s03-06"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-02-s03-07",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 708,
+        "char_end": 799,
+        "exact_text": "דמטרונה שאלה את ר\"י על היתר יחיד הנדה אפשר אש בנעורת ואינה מבערת והשיב לה התורה העידה עלינו"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "סנהדרין ל״ז ע״א",
+      "sefaria_ref": "Sanhedrin 37a 6",
+      "sefaria_url": "https://www.sefaria.org/Sanhedrin_37a_6",
+      "canonical_excerpt_he": "וְהַיְינוּ דַּאֲמַר לֵיהּ הָהוּא מִינָא לְרַב כָּהֲנָא: אָמְרִיתוּ נִדָּה שְׁרֵי לְיַיחוֹדֵי בַּהֲדֵי גַּבְרָא. אֶפְשָׁר אֵשׁ בִּנְעוֹרֶת וְאֵינָהּ מְהַבְהֶבֶת? אֲמַר לֵיהּ: הַתּוֹרָה הֵעִידָה עָלֵינוּ ״סוּגָה בַּשּׁוֹשַׁנִּים״, שֶׁאֲפִילּוּ כְּסוּגָה בַּשּׁוֹשַׁנִּים לֹא יִפְרְצוּ בָּהֶן פְּרָצוֹת.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בגמרא סנהדרין לז.: מין שאל את רב כהנא (כאן: מטרונה את ר\"י); יחוד (כאן: יחיד); מהבהבת (כאן: מבערת)"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-vayeshev-5675-02-s03-07"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-02-s03-08",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 800,
+        "char_end": 812,
+        "exact_text": "סוגה בשושנים"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שיר השירים ז׳:ג׳",
+      "sefaria_ref": "Song of Songs 7:3",
+      "sefaria_url": "https://www.sefaria.org/Song_of_Songs_7.3",
+      "canonical_excerpt_he": "שׇׁרְרֵךְ֙ אַגַּ֣ן הַסַּ֔הַר אַל־יֶחְסַ֖ר הַמָּ֑זֶג בִּטְנֵךְ֙ עֲרֵמַ֣ת חִטִּ֔ים סוּגָ֖ה בַּשּׁוֹשַׁנִּֽים׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5675-02-s03-08"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-02-s04-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 15,
+        "char_end": 36,
+        "exact_text": "כי עליך הרגנו כל היום"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים מ״ד:כ״ג",
+      "sefaria_ref": "Psalms 44:23",
+      "sefaria_url": "https://www.sefaria.org/Psalms_44.23",
+      "canonical_excerpt_he": "כִּֽי־עָ֭לֶיךָ הֹרַ֣גְנוּ כׇל־הַיּ֑וֹם נֶ֝חְשַׁ֗בְנוּ כְּצֹ֣אן טִבְחָֽה׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5675-02-s04-01"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-02-s04-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 47,
+        "char_end": 56,
+        "exact_text": "שהוא מילה"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "גיטין נ״ז ע״ב",
+      "sefaria_ref": "Gittin 57b:21",
+      "sefaria_url": "https://www.sefaria.org/Gittin_57b.21",
+      "canonical_excerpt_he": "רַבִּי יְהוֹשֻׁעַ בֶּן לֵוִי אָמַר: זוֹ מִילָה שֶׁנִּיתְּנָה בַּשְּׁמִינִי. רַבִּי שִׁמְעוֹן בֶּן לָקִישׁ אָמַר: אֵלּוּ תַּלְמִידֵי חֲכָמִים שֶׁמַּרְאִין הִלְכוֹת שְׁחִיטָה בְּעַצְמָן, דְּאָמַר רָבָא: כֹּל מִילֵּי לִיחְזֵי אִינִישׁ בְּנַפְשֵׁיהּ, בַּר מִשְּׁחִיטָה וְדָבָר אַחֵר.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5675-02-s04-02"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-02-s04-03",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 66,
+        "char_end": 94,
+        "exact_text": "אנחנו אלה פה חיים כולנו חיים"
+      },
+      "category": "tanach",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "דברים ה׳:ג׳",
+      "sefaria_ref": "Deuteronomy 5:3",
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_5.3",
+      "canonical_excerpt_he": "לֹ֣א אֶת־אֲבֹתֵ֔ינוּ כָּרַ֥ת יְהֹוָ֖ה אֶת־הַבְּרִ֣ית הַזֹּ֑את כִּ֣י אִתָּ֔נוּ אֲנַ֨חְנוּ אֵ֥לֶּה פֹ֛ה הַיּ֖וֹם כֻּלָּ֥נוּ חַיִּֽים׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בפסוק כתיב \"אנחנו אלה פה היום כלנו חיים\", ובשם משמואל נדפס \"פה חיים כולנו חיים\" (תיבת \"חיים\" במקום \"היום\")."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-vayeshev-5675-02-s04-03"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-02-s04-04",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 177,
+        "char_end": 194,
+        "exact_text": "אחד מאלף לא מצאתי"
+      },
+      "category": "tanach",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "קהלת ז׳:כ״ח",
+      "sefaria_ref": "Ecclesiastes 7:28",
+      "sefaria_url": "https://www.sefaria.org/Ecclesiastes_7.28",
+      "canonical_excerpt_he": "אֲשֶׁ֛ר עוֹד־בִּקְשָׁ֥ה נַפְשִׁ֖י וְלֹ֣א מָצָ֑אתִי אָדָ֞ם אֶחָ֤ד מֵאֶ֙לֶף֙ מָצָ֔אתִי וְאִשָּׁ֥ה בְכׇל־אֵ֖לֶּה לֹ֥א מָצָֽאתִי׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בפסוק: אדם אחד מאלף מצאתי"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-vayeshev-5675-02-s04-04"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-02-s04-05",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 382,
+        "char_end": 403,
+        "exact_text": "כי עליך הרגנו כל היום"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים מ״ד:כ״ג",
+      "sefaria_ref": "Psalms 44:23",
+      "sefaria_url": "https://www.sefaria.org/Psalms_44.23",
+      "canonical_excerpt_he": "כִּֽי־עָ֭לֶיךָ הֹרַ֣גְנוּ כׇל־הַיּ֑וֹם נֶ֝חְשַׁ֗בְנוּ כְּצֹ֣אן טִבְחָֽה׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5675-02-s04-05"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-02-s04-06",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 520,
+        "char_end": 585,
+        "exact_text": "כל מספר שבעה הוא בטבע ושמיני הוא למעלה מהטבע כמ\"ש מהר\"ל כמה פעמים"
+      },
+      "category": "maharal",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "נר מצוה, חלק ב׳ י״ב",
+      "sefaria_ref": "Ner Mitzvah, Volume II 12",
+      "sefaria_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_12",
+      "canonical_excerpt_he": "...קודש הקדשים, ששם לא שלטו היונים במעלתו שיש לו, והוא הצנע של כהן גדול. ולכך הדליקו בו ח' ימים, כי קודש קדשים הוא אחר שבעה, וזהו השמיני. ולמה קודש הקדשים אחר שבעה, כי הנהגת עולם הטבע הוא תחת מספר ז', כי בז' ימים נברא העולם הזה הטבעי. ולפיכך מה שאחר הטבע הוא תחת מספר שמונה, כי* שמונה הוא אחר ז' ימי הטבע. ולכך המילה שהיא על הטבע, שהרי לפי הטבע האדם נולד ערל, וזה מפני כי הטבע נותן שיהיה ערל, והמילה הוא על הטבע, ולכך המילה ביום הח' (ויקרא יב, ג). ומפני שכל דבר שהוא קדוש, הוא* נבדל מן הטבע, שהיא גשמית חמרית, ולכך קודש הקדשים שהוא נבדל לגמרי, הוא גם כן אחר הטבע.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5675-02-s04-06"
+      },
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Ner Mitzvah, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2012",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002302983/NLI"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-vayeshev-5675-06-01",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "לא שמענו מי שהזיק לו המילה עצמה",
+      "target_work": {
+        "sefer_he": "תפארת ישראל",
+        "author_he": "מהר\"ל מפראג",
+        "intellectual_stream": "maharal",
+        "stream_label_he": "תורת המהר\"ל מפראג"
+      },
+      "display_ref_he": "תפארת ישראל ב׳:ח׳",
+      "sefaria_ref": "Tiferet Yisrael 2:8",
+      "sefaria_url": "https://www.sefaria.org/Tiferet_Yisrael_2.8",
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "target_excerpt_he": "...לאדם עד שיהיה בלתי טבעי. שכאשר עושה המצוה, הוא צירוף אל אדם מן הטבע, וזה אשר חפץ השם יתברך במילה. ואם היה נברא מהול, לא היה צירוף אל האדם. כי היו כל בני אדם כך, שהטבע היא אחת לכל בני אדם, ולא היה זה צירוף, שאין הצירוף רק בדבר שאינו טבעי, שהצירוף הוא הוצאה מן הטבע. וזהו הצירוף כמו שיתבאר. וכן כל המצות שנתן השם יתברך הם צירוף לאדם, שיהיה האדם פעולותיו ומעשיו הוצאה מן הטבעי, ולא יהיו המעשים* של אדם שוים עם הבעלי חיים הטבעיים. כי מצד הטבע נחשב ונראה האדם כבהמה שהיא טבעית. ואין כל אדם ראוי למעלה זאת, כי אם העם אשר בחר בהם השם יתברך. ודבר...",
+      "relationship_type": "lineage_root",
+      "footnote_he": "המהר\"ל בספר תפארת ישראל מגדיר את מצוות המילה ואת המצוות כולן כצירוף והוצאה של האדם מן הטבע הגופני, ומסביר מדוע לא נברא האדם מהול כדי שהמצווה תפעל יציאה ממשית מחוקי הטבע. השם משמואל ממשיך קו זה ומביא ראיה מן המציאות שאף שהמילה מסוכנת לכאורה בדרך הטבע כמאמר כי עליך הורגנו כל היום, מכל מקום המילה אינה מזיקה מפני שישראל עולים על ידה למדרגה שלמעלה מן הטבע.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayeshev-5675-06-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 3,
+          "total": 9
+        },
+        "blind_target_thesis_he": "דברי המהרל בתפארת ישראל שמצות מילה ושאר מצוות נועדו להיות צירוף והוצאה של האדם מן הטבעי שלא יהיה כבעלי חיים, ומעלה זו ייחודית לעם אשר בחר בהם השם יתברך."
+      },
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Tiferet Yisrael, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2010",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002042478/NLI",
+      "guiding_question_he": "כיצד מתקשר יסוד המהר\"ל שמצוות המילה היא הוצאת האדם מן הטבע להנהגה שלמעלה ממנו עם ההוכחה כאן מפלא הקיום של הנמולים?"
+    },
+    {
+      "parallel_id": "par-vayeshev-5675-06-02",
+      "tier": "ayen_od",
+      "seg_index": 3,
+      "dibur_hamatchil_he": "ע\"י מצות מילה שישראל נעשים למעלה מהטבע",
+      "target_work": {
+        "sefer_he": "פרשת וארא",
+        "author_he": "רבי שמואל בורנשטיין מסוכטשוב",
+        "intellectual_stream": "intra_shem_mishmuel",
+        "stream_label_he": "שם משמואל במקומות אחרים"
+      },
+      "display_ref_he": "שם משמואל, וארא ד׳:ז׳",
+      "sefaria_ref": "Shem MiShmuel, Vaera 4:7",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vaera_4.7",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "יש להתבונן שמצות מילה ניתן לאברהם אבינו ע\"ה בשם אל ש', וי\"ל הטעם בפשיטות לפי מה דאיתא בספה\"ק בטעם מצות מילה, שביום השמיני אחר דאיתישב בי' חילא דהאי עלמא שורה קדושה עליונה על כל נפש מישראל, ושמיני רומז למה שעל הטבע, כי הטבע היא שבעה, ובכל מה שבטבע אין צורך לסלק הערלה, אך למה שלמעלה מהטבע צריך לסלק הערלה לבל יהי' לה אחיזה במה שלמעלה מהטבע ותתחזק ותתקף עוד יותר, והנה שם אל ש' פרשו בו שאמר לעולמו די, והיינו שלא אז לבד בפעם אחת רק בכל עת הוא אומר די לבל תתפשט הקדושה יותר לבל יאחזו בה החיצונים, ועיין בספר עבודת ישראל פ' וארא, וע\"כ בשם הזה...",
+      "relationship_type": "self_cross_reference",
+      "footnote_he": "במאמר פרשת וארא מפרש המחבר גם את זמן המילה ביום השמיני בהנגדה אל שבעת ימי הטבע, שבענייני הטבע אין צורך בהסרת הערלה ורק לצורך השראת הקדושה העליונה שמעל הטבע נדרש סילוקה. ביאור זה משלים את דברינו כאן שמכוח עלייתם של ישראל למעלה מן הטבע באמצעות המילה אין להם שייכות לפסולת הטבע של הגיהנם.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayeshev-5675-06-02",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "ניתנה מצות מילה בשם אל שדי ביום השמיני שהוא מעל שבעת ימי הטבע כדי לסלק את הערלה לבל תהא לחיצונים אחיזה בקדושה שלמעלה מן הטבע"
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL01",
+      "one_line_note_he": "ראו בשם משמואל פרשת וארא המבאר את סוד היום השמיני במילה כמדרגה שמעל שבעת ימי הטבע."
+    }
+  ],
+  "theme_memberships": []
+}

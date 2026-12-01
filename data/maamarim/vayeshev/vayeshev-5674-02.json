@@ -1,0 +1,1080 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "vayeshev-5674-02",
+  "volume_id": "bereishis",
+  "section_id": "vayeshev",
+  "sequence_in_year": 2,
+  "year": {
+    "hebrew": "תרע\"ד",
+    "numeric": 5674,
+    "historical_era": "pre_wwi_sochatchov",
+    "era_label_he": "לפני מלה\"ע א׳ – סוכטשוב (תר\"ע–תרע\"ד)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_vayeshev",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תרע\"ד"
+  },
+  "title": {
+    "header_he": "ענותנותו של יוסף, הפסקת חבל הכסף ותיקון הברית באשת פוטיפר",
+    "dibur_hamatchil_he": "ויבא יוסף את דבתם רעה אל אביהם, ויש לתמוה צדיק",
+    "subtitle_he": "מחיסרון התוכחה אל פגם הדיבור והשנאה וההקבלה לענוות רבי זכריה בן אבקילוס"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Vayeshev 4:12",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.4.12",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Vayeshev 4",
+    "maamar_index_in_chapter": 2,
+    "chapter_maamar_count": 5
+  },
+  "mavo": {
+    "summary_he": "המאמר פותח בשתי תמיהות: כיצד יתכן שיוסף הצדיק יספר לשון הרע, ואיך שנאו אותו השבטים בעוד שהוא מרכבם ומשפיע להם כראש לגוף. הרבי מבאר כי כשסבר יוסף שאחיו פגמו היה עליו להוכיחם תחילה כראש לכלל, ורק מחמת ענותנותו היתירה שראה עצמו קטן מאחיו נמנע מהתוכחה וסיפר לאביו. על פי הזוהר שהימנעות מתוכחה נחשבת לפגם הדיבור כנגד ברית המעור, נפסק כוח ההשפעה שחיבר את האחים אליו וכך נוצרו הקנאה והשנאה. לשם תיקון מדתו נגזר עליו נסיון אשת פוטיפר ומירוק עשר שנות המאסר, כהקבלה מובהקת לחורבן בית שני שנמשך מענותנותו של רבי זכריה בן אבקילוס.",
+    "opening_anchor": {
+      "display_ref_he": "בראשית ל״ז:ב׳",
+      "sefaria_ref": "Genesis 37:2",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.2",
+      "focus_quote_he": "ויבא יוסף את דבתם רעה אל אביהם"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "כיצד יתכן שיוסף הצדיק יחטא בלשון הרע ויוציא דיבה רעה על אחיו לפני אביהם?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          1
+        ]
+      },
+      {
+        "kushya_id": "k2",
+        "label_he": "קושיא ב׳",
+        "question_he": "מאחר שיוסף היה צדיק יסוד עולם המשפיע לכולם כראש לגוף, כיצד יתכן שהשבטים הצדיקים ישנאו אותו?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          1
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "ענותנותו היתירה של יוסף שמנעה אותו מלהוכיח את אחיו פנים אל פנים גרמה לפגם ברית הלשון ולהפסקת צינור ההשפעה, מה שהוליד את השנאה והצריך תיקון מחדש בנסיון אשת פוטיפר.",
+      "intellectual_roots": [
+        "תורת הזוהר הקדוש (פרשת תזריע)",
+        "ספר יצירה (ברית המעור וברית הלשון)",
+        "פירוש הספורנו על התורה"
+      ]
+    },
+    "avodah_takeaway_he": "לדעת שיש שעה שהענווה היתירה והשתמטות מתוכחה ראויה מזיקות לאחדות ולשלום, ועל האדם ליישר את הזולת באחריות ובשיח ישיר במקום להניח לדברים להידרדר."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayeshev 4:12",
+      "discourse_role": "tirutz",
+      "source_raw": "ויבא יוסף את דבתם רעה אל אביהם, ויש לתמוה צדיק כביר כזה יחטא בלה\"ר ח\"ו, ועוד יש לתמוה מאחר שיוסף הי' צדיק יסוד עולם וממשיך השפעה לכולם כמו הראש להגוף, איך יתכן שישנאו אותו כמו שלא יתכן שהגוף ישנא את הראש, וגם לא יתכן לומר שהשבטים לא ידעו מה הוא, ונראה דבודאי נדמה לו שאחיו פגמו בשלשה דברים כמו שאיתא בספרים ועליו הי' מוטל להיישירם באשר הוא הי' צדיק יסוד עולם, וכבש\"ס יומא אחיו הכהנים אי איכא דאית בי' מלתא מידע ידע בי' ומהדר לי' בתשובה, ואם הי' מוכיחם כדין בודאי הי' משיבין אליו דברים להראותו שטעה שבודאי הי' מקיימים והייתם נקיים וגו', ואולי להיפוך הי' חוזרין בהם, אך באשר הי' קטנם של שבטים לא הרהיב עוז בנפשו להוכיח את אחיו הגדולים ממנו, והנה בזוה\"ק פ' תזריע דמי שיש לו להוכיח ואינו מוכיח היה פגם הדיבור ונגעים באין עליו כמו על לה\"ר, ובאשר ענותנותו של יוסף הביאו להעדר התוכחה שנחשב פגם הדיבור, זה גרם לפגם הדיבור עוד יותר, היינו שסיפר לאביו כדי שהוא יישירם, ואף שכוונתו טובה מ\"מ הי' נחשב לפי מעלתו לפגם הדיבור ולה\"ר, והנה ברית המעור וברית הלשון מכוונים, וע\"כ נפגם מדתו מדת צדיק יסוד עולם שמירת הברית, וע\"כ נפסק חבל הכסף שהי' ממשיך השפעה ברוחניות ובגשמיות ונעשה פירוד בין הדבקים, ומזה נמשך ויקנאו בו וישנאו אותו כי בעוד הי' מקבלים על ידו והיו נהנים ממנו הי' דבקים בו, ולא הי' אפשר לצדיקים כמותם שבודאי הרגישו בצדקתו שיהי' נעשים לו שונאים, אך באשר נפסק כל אלה נתהוה השנאה, ובשביל שיתקן יוסף מעלתו ויחזור להיות צדיק יסוד עולם משפיע לכל כלל ישראל הוצרך שוב לנסיון באשת פוטיפר וקנה שוב מדתו מדת צדיק יסוד עולם, ובזה יובן דברי המדרש פ' פ\"ו ואהי' להם כמרימי עול שרוממתי צריו עליו ואיזו זו אשת פוטיפר כ\"כ למה על לחייהם בשביל דבר שהוציא מלחייו ויבא יוסף את דבתם רעה, והיינו כנ\"ל דלולא שפגם במה שהביא את דבתם רעה לא הי' צריך לבוא לכלל נסיון, והנסיון הי' תיקון כדי שיחזור למדריגתו, ואחר ששב למעלתו הוצרך שוב למירוק הוא העונש על לשעבר הישיבה בבית הסוהר עשרה שנים על שהוציא דבה על עשרה אחיו, וכל אלה נמשך מראשית הפגם מחמת ענותנותו היתירה שלא הרהיב עוז בנפשו להוכיח את אחיו הגדולים ממנו, והוא כעין מה שאמרו ז\"ל בחרבן בית שני ענותנותו של ר' זכרי' בן אבקילוס החריבה את ביתינו והגלינו מארצנו, כן הי' הענין מכירת יוסף דוגמא לחרבן בית שני כמ\"ש הספורנו:",
+      "source_nikud": "וַיָּבֵא יוֹסֵף אֶת דִּבָּתָם רֹעֶה אֶל אֲבִיהֶם, וְיֵשׁ לִתְמוֹהַּ צַדִּיק כַּבִּיר כָּזֶה יֶחֱטָא בלה\"ר ח\"ו, וְעוֹד יֵשׁ לִתְמוֹהַּ מֵאַחַר שֶׁיּוֹסֵף הָיָ' צַדִּיק יְסוֹד עוֹלָם וּמַמְשִׁיךְ הַשְׁפָּעָה לְכוּלָּם כְּמוֹ הָרֹאשׁ לְהַגּוּף, אֵיךְ יִתָּכֵן שֶׁיִּשְׂנְאוּ אוֹתוֹ כְּמוֹ שֶׁלֹּא יִתָּכֵן שֶׁהַגּוּף יִשְׂנָא אֶת הָרֹאשׁ, וְגַם לֹא יִתָּכֵן לוֹמַר שֶׁהַשְּׁבָטִים לֹא יָדְעוּ מַה הוּא, וְנִרְאֶה דִּבְוַדַּאי נִדְמֶה לוֹ שֶׁאֶחָיו פְּגָמוֹ בִּשְׁלֹשָׁה דְּבָרִים כְּמוֹ שְׁאֵיתָא בַּסְּפָרִים וְעָלָיו הָיָ' מוּטָל לְהַיְישִׁירָם בַּאֲשֶׁר הוּא הָיָ' צַדִּיק יְסוֹד עוֹלָם, וכבש\"ס יוֹמָא אֶחָיו הַכֹּהֲנִים אִי אִיכָּא דְּאִית בֵּי' מִלְּתָא מִידָּע יָדַע בֵּי' וּמַהְדַּר לֵי' בִּתְשׁוּבָה, וְאִם הָיָ' מוֹכִיחָם כַּדִּין בְּוַדַּאי הָיָ' מְשִׁיבִין אֵלָיו דְּבָרִים לְהַרְאוֹתוֹ שֶׁטָּעָה שֶׁבְּוַדַּאי הָיָ' מְקַיְּימִים וִהְיִיתֶם נְקִיִּים וגו', וְאוּלַי לְהִיפּוּךְ הָיָ' חוֹזְרִין בָּהֶם, אַךְ בַּאֲשֶׁר הָיָ' קׇטְנָם שֶׁל שְׁבָטִים לֹא הִרְהִיב עוֹז בְּנַפְשׁוֹ לְהוֹכִיחַ אֶת אֶחָיו הַגְּדוֹלִים מִמֶּנּוּ, וְהִנֵּה בזוה\"ק פ' תַּזְרִיעַ דָּמֵי שֶׁיֵּשׁ לוֹ לְהוֹכִיחַ וְאֵינוֹ מוֹכִיחַ הָיָה פְּגָם הַדִּיבּוּר וּנְגָעִים בָּאִין עָלָיו כְּמוֹ עַל לה\"ר, וּבַאֲשֶׁר עַנְוְתָנוּתוֹ שֶׁל יוֹסֵף הֱבִיאוֹ לַהֶעְדֵּר הַתּוֹכָחָה שֶׁנֶּחְשָׁב פְּגָם הַדִּיבּוּר, זֶה גָּרַם לִפְגָם הַדִּיבּוּר עוֹד יוֹתֵר, הַיְינוּ שֶׁסִּיפֵּר לְאָבִיו כְּדֵי שֶׁהוּא יַיְשִׁירֵם, וְאַף שֶׁכַּוָּונָתוֹ טוֹבָה מ\"מ הָיָ' נֶחְשָׁב לְפִי מַעֲלָתוֹ לִפְגָם הַדִּיבּוּר ולה\"ר, וְהִנֵּה בְּרִית הַמְעֻוָּר וּבְרִית הַלָּשׁוֹן מְכֻוָּונִים, וע\"כ נִפְגַּם מִדָּתוֹ מִדַּת צַדִּיק יְסוֹד עוֹלָם שְׁמִירַת הַבְּרִית, וע\"כ נִפְסַק חֶבֶל הַכֶּסֶף שֶׁהָיָ' מַמְשִׁיךְ הַשְׁפָּעָה בְּרוּחָנִיּוּת וּבְגַשְׁמִיּוּת וְנַעֲשָׂה פֵּירוּד בֵּין הַדְּבֵקִים, וּמִזֶּה נִמְשַׁךְ וַיְקַנְאוּ בּוֹ וְיִשְׂנְאוּ אוֹתוֹ כִּי בְּעוֹד הָיָ' מְקַבְּלִים עַל יָדוֹ וְהָיוּ נֶהֱנִים מִמֶּנּוּ הָיָ' דְּבֵקִים בּוֹ, וְלֹא הָיָ' אֶפְשָׁר לַצַּדִּיקִים כְּמוֹתָם שֶׁבְּוַדַּאי הִרְגִּישׁוּ בְּצִדְקָתוֹ שֶׁיִּהְיֶ' נַעֲשִׂים לוֹ שׂוֹנְאִים, אַךְ בַּאֲשֶׁר נִפְסַק כׇּל אֵלֶּה נִתְהַוֶּה הַשִּׂנְאָה, וּבִשְׁבִיל שֶׁיְּתַקֵּן יוֹסֵף מַעֲלָתוֹ וְיַחֲזוֹר לִהְיוֹת צַדִּיק יְסוֹד עוֹלָם מַשְׁפִּיעַ לְכׇל כְּלַל יִשְׂרָאֵל הוּצְרַךְ שׁוּב לְנִסָּיוֹן בְּאֵשֶׁת פּוֹטִיפַר וְקָנָה שׁוּב מִדָּתוֹ מִדַּת צַדִּיק יְסוֹד עוֹלָם, וּבָזֶה יוּבָן דִּבְרֵי הַמִּדְרָשׁ פ' פ\"ו ואהי' לָהֶם כִּמְרִימֵי עוֹל שֶׁרוֹמַמְתִּי צָרָיו עָלָיו וְאֵיזוֹ זוֹ אֵשֶׁת פּוֹטִיפַר כ\"כ לָמָּה עַל לְחַיֵּיהֶם בִּשְׁבִיל דָּבָר שֶׁהוֹצִיא מִלְּחָיָיו וַיָּבֵא יוֹסֵף אֶת דִּבָּתָם רָעָה, וְהַיְינוּ כנ\"ל דְּלוּלֵא שֶׁפָּגַם בְּמַה שֶׁהֵבִיא אֶת דִּבְתָם רָעָה לֹא הָיָ' צָרִיךְ לָבוֹא לִכְלַל נִסָּיוֹן, וְהַנִּסָּיוֹן הָיָ' תִּיקּוּן כְּדֵי שֶׁיַּחֲזוֹר לְמַדְרֵיגָתוֹ, וְאַחַר שֶׁשָּׁב לְמַעֲלָתוֹ הוּצְרַךְ שׁוּב לְמֵירוּק הוּא הָעוֹנֶשׁ עַל לְשֶׁעָבַר הַיְּשִׁיבָה בְּבֵית הַסּוֹהַר עֶשְׂרֵה שָׁנִים עַל שֶׁהוֹצִיא דִּבָּה עַל עֲשָׂרָה אָחִיו, וְכׇל אֵלֶּה נִמְשַׁךְ מֵרֵאשִׁית הַפְּגָם מֵחֲמַת עַנְוְתָנוּתוֹ הַיְּתֵירָה שֶׁלֹּא הִרְהִיב עוֹז בְּנַפְשׁוֹ לְהוֹכִיחַ אֶת אֶחָיו הַגְּדוֹלִים מִמֶּנּוּ, וְהוּא כְּעֵין מַה שֶׁאָמְרוּ ז\"ל בְּחֻרְבָּן בַּיִת שֵׁנִי עַנְוְתָנוּתוֹ שֶׁל ר' זְכַרְיָ' בֶּן אַבְּקִילוֹס הֶחֱרִיבָהּ אֶת בֵּיתֵינוּ וְהַגְלֵינוּ מֵאַרְצֵנוּ, כֵּן הָיָ' הָעִנְיָן מְכִירַת יוֹסֵף דּוּגְמָא לְחֻרְבַּן בַּיִת שֵׁנִי כמ\"ש הַסְפוֹרְנוֹ:",
+      "rashei_tevos": [
+        {
+          "char_start": 61,
+          "char_end": 66,
+          "abbr": "בלה\"ר",
+          "expanded_he": "בלשון הרע"
+        },
+        {
+          "char_start": 67,
+          "char_end": 70,
+          "abbr": "ח\"ו",
+          "expanded_he": "חס ושלום"
+        },
+        {
+          "char_start": 360,
+          "char_end": 366,
+          "abbr": "וכבש\"ס",
+          "expanded_he": "וכמו שבששה סדרים (בתלמוד)"
+        },
+        {
+          "char_start": 530,
+          "char_end": 534,
+          "abbr": "וגו'",
+          "expanded_he": "וגומר"
+        },
+        {
+          "char_start": 644,
+          "char_end": 650,
+          "abbr": "בזוה\"ק",
+          "expanded_he": "בזוהר הקדוש"
+        },
+        {
+          "char_start": 651,
+          "char_end": 653,
+          "abbr": "פ'",
+          "expanded_he": "פרשת"
+        },
+        {
+          "char_start": 729,
+          "char_end": 733,
+          "abbr": "לה\"ר",
+          "expanded_he": "לשון הרע"
+        },
+        {
+          "char_start": 876,
+          "char_end": 879,
+          "abbr": "מ\"מ",
+          "expanded_he": "מכל מקום"
+        },
+        {
+          "char_start": 911,
+          "char_end": 916,
+          "abbr": "ולה\"ר",
+          "expanded_he": "ולשון הרע"
+        },
+        {
+          "char_start": 955,
+          "char_end": 959,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 1002,
+          "char_end": 1006,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 1428,
+          "char_end": 1430,
+          "abbr": "פ'",
+          "expanded_he": "פרשה"
+        },
+        {
+          "char_start": 1494,
+          "char_end": 1497,
+          "abbr": "כ\"כ",
+          "expanded_he": "כל כך"
+        },
+        {
+          "char_start": 1566,
+          "char_end": 1570,
+          "abbr": "כנ\"ל",
+          "expanded_he": "כמו שנתבאר לעיל"
+        },
+        {
+          "char_start": 1894,
+          "char_end": 1897,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 1924,
+          "char_end": 1926,
+          "abbr": "ר'",
+          "expanded_he": "רבי"
+        },
+        {
+          "char_start": 2021,
+          "char_end": 2025,
+          "abbr": "כמ\"ש",
+          "expanded_he": "כמו שכתב"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 30,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 70,
+            "replace_len": 1,
+            "text": "?"
+          },
+          {
+            "raw_pos": 203,
+            "replace_len": 1,
+            "text": "?"
+          },
+          {
+            "raw_pos": 244,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 358,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 371,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 517,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 534,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 563,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 637,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 733,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 916,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1078,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1270,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1405,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1434,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 1435,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1557,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1557,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1670,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1873,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1911,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 1912,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1975,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 2033,
+            "replace_len": 1,
+            "text": "."
+          }
+        ],
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 245,
+            "step_he": "תמיהה כיצד סיפר יוסף לשון הרע ואיך שנאו השבטים ראשם"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 246,
+            "raw_end": 638,
+            "step_he": "חובת התוכחה המוטלת על יוסף והמנעותו ממנה מחמת קטנותו וענוותנותו"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 639,
+            "raw_end": 917,
+            "step_he": "דברי הזוהר שהמנעות מתוכחה היא פגם הדיבור המוביל לדיבת יוסף"
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 918,
+            "raw_end": 1271,
+            "step_he": "פגם ברית הלשון שניתק חבל ההשפעה מיוסף והוליד את השנאה"
+          },
+          {
+            "sub_index": 5,
+            "raw_start": 1272,
+            "raw_end": 2034,
+            "step_he": "תיקון המדרגה באשת פוטיפר והשוואת ענוות יוסף לרבי זכריה בחורבן"
+          }
+        ]
+      },
+      "resolves_kushya_ids": [
+        "k1",
+        "k2"
+      ],
+      "step_he": "שורש דיבת יוסף בענווה יתירה הפסקת ההשפעה ותיקונו בנסיון אשת פוטיפר",
+      "glosses_he": [
+        {
+          "char_start": 384,
+          "char_end": 405,
+          "phrase_he": "אי איכא דאית בי' מלתא",
+          "gloss_he": "לשון הגמרא ביומא: אם יש במישהו דבר עבירה יודע בו ומחזירו בתשובה"
+        },
+        {
+          "char_start": 1012,
+          "char_end": 1020,
+          "phrase_he": "חבל הכסף",
+          "gloss_he": "צינור ההשפעה והחיבור הרוחני בין צדיק יסוד עולם לשבטים"
+        }
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-vayeshev-5674-01-s12-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 30,
+        "exact_text": "ויבא יוסף את דבתם רעה אל אביהם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית ל״ז:ב׳",
+      "sefaria_ref": "Genesis 37:2",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.2",
+      "canonical_excerpt_he": "אֵ֣לֶּה ׀ תֹּלְד֣וֹת יַעֲקֹ֗ב יוֹסֵ֞ף בֶּן־שְׁבַֽע־עֶשְׂרֵ֤ה שָׁנָה֙ הָיָ֨ה רֹעֶ֤ה אֶת־אֶחָיו֙ בַּצֹּ֔אן וְה֣וּא נַ֗עַר אֶת־בְּנֵ֥י בִלְהָ֛ה וְאֶת־בְּנֵ֥י זִלְפָּ֖ה נְשֵׁ֣י אָבִ֑יו וַיָּבֵ֥א יוֹסֵ֛ף אֶת־דִּבָּתָ֥ם רָעָ֖ה אֶל־אֲבִיהֶֽם׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5674-01-s12-01"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5674-01-s12-02",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 101,
+        "char_end": 115,
+        "exact_text": "צדיק יסוד עולם"
+      },
+      "category": "tanach",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "משלי י׳:כ״ה",
+      "sefaria_ref": "Proverbs 10:25",
+      "sefaria_url": "https://www.sefaria.org/Proverbs_10.25",
+      "canonical_excerpt_he": "כַּעֲב֣וֹר ס֭וּפָה וְאֵ֣ין רָשָׁ֑ע וְ֝צַדִּ֗יק יְס֣וֹד עוֹלָֽם׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5674-01-s12-02"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5674-01-s12-03",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 273,
+        "char_end": 289,
+        "exact_text": "פגמו בשלשה דברים"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה פ״ד:ז׳",
+      "sefaria_ref": "Bereshit Rabbah 84:7",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.7",
+      "canonical_excerpt_he": "יוֹסֵף בֶּן שְׁבַע עֶשְׂרֵה שָׁנָה וגו' (בראשית לז, ב), וְאַתְּ אָמַר וְהוּא נַעַר, אֶלָּא שֶׁהָיָה עוֹשֶׂה מַעֲשֵׂה נַעֲרוּת, מְמַשְׁמֵשׁ בְּעֵינָיו, מְתַלֶּה בַּעֲקֵבוֹ, מְתַקֵּן בְּשַׂעֲרוֹ. הָיָה רוֹעֶה, וַיָּבֵא יוֹסֵף אֶת דִּבָּתָם רָעָה, מָה אָמַר, רַבִּי מֵאִיר וְרַבִּי יְהוּדָה וְרַבִּי שִׁמְעוֹן, רַבִּי מֵאִיר אוֹמֵר חֲשׁוּדִים הֵן בָּנֶיךָ עַל אֵבָר מִן הֶחָי. רַבִּי שִׁמְעוֹן אוֹמֵר תּוֹלִין הֵן עֵינֵיהֶן בִּבְנוֹת הָאָרֶץ. רַבִּי יְהוּדָה אוֹמֵר מְזַלְזְלִין בִּבְנֵי הַשְּׁפָחוֹת וְקוֹרִין לָהֶם עֲבָדִים. רַבִּי יְהוּדָה בַּר סִימוֹן אָמַר...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5674-01-s12-03"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+    },
+    {
+      "citation_id": "cit-vayeshev-5674-01-s12-04",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 344,
+        "char_end": 358,
+        "exact_text": "צדיק יסוד עולם"
+      },
+      "category": "tanach",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "משלי י׳:כ״ה",
+      "sefaria_ref": "Proverbs 10:25",
+      "sefaria_url": "https://www.sefaria.org/Proverbs_10.25",
+      "canonical_excerpt_he": "כַּעֲב֣וֹר ס֭וּפָה וְאֵ֣ין רָשָׁ֑ע וְ֝צַדִּ֗יק יְס֣וֹד עוֹלָֽם׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5674-01-s12-04"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5674-01-s12-05",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 372,
+        "char_end": 435,
+        "exact_text": "אחיו הכהנים אי איכא דאית בי' מלתא מידע ידע בי' ומהדר לי' בתשובה"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "יומא י״ח ע״א",
+      "sefaria_ref": "Yoma 18a:12",
+      "sefaria_url": "https://www.sefaria.org/Yoma_18a.12",
+      "canonical_excerpt_he": "אִי הָכִי, פַּר נָמֵי עַל חֵטְא הוּא דְּאָתֵי! פַּר, כֵּיוָן דְּעָלָיו וְעַל אֶחָיו הַכֹּהֲנִים הוּא דְּאָתֵי, בְּאֶחָיו הַכֹּהֲנִים, אִי אִיכָּא אִינִישׁ דְּאִית בֵּיהּ מִילְּתָא — מִידָּע יָדַע לֵיהּ וּמַהְדַּר לֵיהּ בִּתְשׁוּבָה. בְּכוּלְּהוּ יִשְׂרָאֵל — לָא יָדַע.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "בנוסח הגמרא בספריא כתוב \"אי איכא איניש... מידע ידע ליה\" (לעומת השמטת \"איניש\" וכתיבת \"ידע בי'\" בשם משמואל)."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-vayeshev-5674-01-s12-05"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+    },
+    {
+      "citation_id": "cit-vayeshev-5674-01-s12-06",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 517,
+        "char_end": 534,
+        "exact_text": "והייתם נקיים וגו'"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "במדבר ל״ב:כ״ב",
+      "sefaria_ref": "Numbers 32:22",
+      "sefaria_url": "https://www.sefaria.org/Numbers_32.22",
+      "canonical_excerpt_he": "וְנִכְבְּשָׁ֨ה הָאָ֜רֶץ לִפְנֵ֤י יְהֹוָה֙ וְאַחַ֣ר תָּשֻׁ֔בוּ וִהְיִיתֶ֧ם נְקִיִּ֛ם מֵיְהֹוָ֖ה וּמִיִּשְׂרָאֵ֑ל וְ֠הָיְתָ֠ה הָאָ֨רֶץ הַזֹּ֥את לָכֶ֛ם לַאֲחֻזָּ֖ה לִפְנֵ֥י יְהֹוָֽה׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5674-01-s12-06"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5674-01-s12-07",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 660,
+        "char_end": 733,
+        "exact_text": "דמי שיש לו להוכיח ואינו מוכיח היה פגם הדיבור ונגעים באין עליו כמו על לה\"ר"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש ח״ג דף מ״ו ע״ב",
+      "sefaria_ref": "External:זוהר הקדוש ח״ג דף מ״ו ע״ב",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-vayeshev-5674-01-s12-07"
+      },
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-vayeshev-5674-01-s12-07"
+    },
+    {
+      "citation_id": "cit-vayeshev-5674-01-s12-08",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 923,
+        "char_end": 953,
+        "exact_text": "ברית המעור וברית הלשון מכוונים"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "ספר יצירה א׳:ג׳",
+      "sefaria_ref": "Sefer Yetzirah 1:3",
+      "sefaria_url": "https://www.sefaria.org/Sefer_Yetzirah_1.3",
+      "canonical_excerpt_he": "עשר ספירות בלימה מספר עשר אצבעות חמש כנגד חמש וברית יחיד מכוונת באמצע כמלת הלשון וכמילת מעור:",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בספר יצירה: 'וברית יחיד מכוונת באמצע כמלת הלשון וכמילת מעור'"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-vayeshev-5674-01-s12-08"
+      },
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Yetzirah, Warsaw 1884",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001310968"
+    },
+    {
+      "citation_id": "cit-vayeshev-5674-01-s12-09",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 974,
+        "char_end": 988,
+        "exact_text": "צדיק יסוד עולם"
+      },
+      "category": "tanach",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "משלי י׳:כ״ה",
+      "sefaria_ref": "Proverbs 10:25",
+      "sefaria_url": "https://www.sefaria.org/Proverbs_10.25",
+      "canonical_excerpt_he": "כַּעֲב֣וֹר ס֭וּפָה וְאֵ֣ין רָשָׁ֑ע וְ֝צַדִּ֗יק יְס֣וֹד עוֹלָֽם׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5674-01-s12-09"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5674-01-s12-10",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 1090,
+        "char_end": 1111,
+        "exact_text": "ויקנאו בו וישנאו אותו"
+      },
+      "category": "tanach",
+      "citation_mode": "composite_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ז:ד׳–י״א",
+      "sefaria_ref": "Genesis 37:4-11",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.4",
+      "canonical_excerpt_he": "...רְא֣וּ אֶחָ֗יו כִּֽי־אֹת֞וֹ אָהַ֤ב אֲבִיהֶם֙ מִכׇּל־אֶחָ֔יו וַֽיִּשְׂנְא֖וּ אֹת֑וֹ וְלֹ֥א יָכְל֖וּ דַּבְּר֥וֹ לְשָׁלֹֽם׃ וַיַּחֲלֹ֤ם יוֹסֵף֙ חֲל֔וֹם וַיַּגֵּ֖ד לְאֶחָ֑יו וַיּוֹסִ֥פוּ ע֖וֹד שְׂנֹ֥א אֹתֽוֹ׃ וַיֹּ֖אמֶר אֲלֵיהֶ֑ם שִׁמְעוּ־נָ֕א הַחֲל֥וֹם הַזֶּ֖ה אֲשֶׁ֥ר חָלָֽמְתִּי׃ וְ֠הִנֵּ֠ה אֲנַ֜חְנוּ מְאַלְּמִ֤ים אֲלֻמִּים֙ בְּת֣וֹךְ הַשָּׂדֶ֔ה וְהִנֵּ֛ה קָ֥מָה אֲלֻמָּתִ֖י וְגַם־נִצָּ֑בָה וְהִנֵּ֤ה תְסֻבֶּ֙ינָה֙ אֲלֻמֹּ֣תֵיכֶ֔ם וַתִּֽשְׁתַּחֲוֶ֖יןָ לַאֲלֻמָּתִֽי׃ וַיֹּ֤אמְרוּ לוֹ֙ אֶחָ֔יו הֲמָלֹ֤ךְ תִּמְלֹךְ֙ עָלֵ֔ינוּ אִם־מָשׁ֥וֹל תִּמְשֹׁ֖ל בָּ֑נוּ...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5674-01-s12-10"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5674-01-s12-11",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 1309,
+        "char_end": 1323,
+        "exact_text": "צדיק יסוד עולם"
+      },
+      "category": "tanach",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "משלי י׳:כ״ה",
+      "sefaria_ref": "Proverbs 10:25",
+      "sefaria_url": "https://www.sefaria.org/Proverbs_10.25",
+      "canonical_excerpt_he": "כַּעֲב֣וֹר ס֭וּפָה וְאֵ֣ין רָשָׁ֑ע וְ֝צַדִּ֗יק יְס֣וֹד עוֹלָֽם׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5674-01-s12-11"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5674-01-s12-12",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 1391,
+        "char_end": 1405,
+        "exact_text": "צדיק יסוד עולם"
+      },
+      "category": "tanach",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "משלי י׳:כ״ה",
+      "sefaria_ref": "Proverbs 10:25",
+      "sefaria_url": "https://www.sefaria.org/Proverbs_10.25",
+      "canonical_excerpt_he": "כַּעֲב֣וֹר ס֭וּפָה וְאֵ֣ין רָשָׁ֑ע וְ֝צַדִּ֗יק יְס֣וֹד עוֹלָֽם׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5674-01-s12-12"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5674-01-s12-13",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 1435,
+        "char_end": 1455,
+        "exact_text": "ואהי' להם כמרימי עול"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "הושע י״א:ד׳",
+      "sefaria_ref": "Hosea 11:4",
+      "sefaria_url": "https://www.sefaria.org/Hosea_11.4",
+      "canonical_excerpt_he": "בְּחַבְלֵ֨י אָדָ֤ם אֶמְשְׁכֵם֙ בַּעֲבֹת֣וֹת אַהֲבָ֔ה וָאֶהְיֶ֥ה לָהֶ֛ם כִּמְרִ֥ימֵי עֹ֖ל עַ֣ל לְחֵיהֶ֑ם וְאַ֥ט אֵלָ֖יו אוֹכִֽיל׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5674-01-s12-13"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5674-01-s12-14",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 1435,
+        "char_end": 1557,
+        "exact_text": "ואהי' להם כמרימי עול שרוממתי צריו עליו ואיזו זו אשת פוטיפר כ\"כ למה על לחייהם בשביל דבר שהוציא מלחייו ויבא יוסף את דבתם רעה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה פ״ו:א׳",
+      "sefaria_ref": "Bereshit Rabbah 86:1",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_86.1",
+      "canonical_excerpt_he": "...עֲלֵיהֶם אֲכִילוֹת הַרְבֵּה, (תהלים עב, טז): יְהִי פִסַּת בַּר בָּאָרֶץ. דָּבָר אַחֵר, בְּחַבְלֵי אָדָם אֶמְשְׁכֵם, זֶה יוֹסֵף, (בראשית לז, כח): וַיִּמְשְׁכוּ וַיַּעֲלוּ אֶת יוֹסֵף מִן הַבּוֹר. בַּעֲבוֹתוֹת אַהֲבָה, (בראשית לז, ג): וְיִשְׂרָאֵל אָהַב אֶת יוֹסֵף מִכָּל בָּנָיו. וְאֶהְיֶה כִּמְרִימֵי עֹל, שֶׁרוֹמַמְתִּי צָרָיו עָלָיו, וְאֵיזוֹ זוֹ, זוֹ אֵשֶׁת פּוֹטִיפַר, כָּל כָּךְ לָמָּה עַל לְחֵיהֶם, בִּשְׁבִיל דָּבָר שֶׁהוֹצִיא מִלְּחָיָיו, (בראשית לז, ב): וַיָּבֵא יוֹסֵף אֶת דִּבָּתָם רָעָה אֶל אֲבִיהֶם. וְסוֹף וְאַט אֵלָיו אוֹכִיל, אֲכִילוֹת הַרְבֵּה.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "במדרש: 'ואהיה כמרימי עול... ויבא יוסף את דבתם רעה אל אביהם'"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-vayeshev-5674-01-s12-14"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+    },
+    {
+      "citation_id": "cit-vayeshev-5674-01-s12-15",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 1536,
+        "char_end": 1557,
+        "exact_text": "ויבא יוסף את דבתם רעה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ז:ב׳",
+      "sefaria_ref": "Genesis 37:2",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.2",
+      "canonical_excerpt_he": "אֵ֣לֶּה ׀ תֹּלְד֣וֹת יַעֲקֹ֗ב יוֹסֵ֞ף בֶּן־שְׁבַֽע־עֶשְׂרֵ֤ה שָׁנָה֙ הָיָ֨ה רֹעֶ֤ה אֶת־אֶחָיו֙ בַּצֹּ֔אן וְה֣וּא נַ֗עַר אֶת־בְּנֵ֥י בִלְהָ֛ה וְאֶת־בְּנֵ֥י זִלְפָּ֖ה נְשֵׁ֣י אָבִ֑יו וַיָּבֵ֥א יוֹסֵ֛ף אֶת־דִּבָּתָ֥ם רָעָ֖ה אֶל־אֲבִיהֶֽם׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5674-01-s12-15"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5674-01-s12-16",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 1724,
+        "char_end": 1778,
+        "exact_text": "הישיבה בבית הסוהר עשרה שנים על שהוציא דבה על עשרה אחיו"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "שמות רבה ז׳:א׳",
+      "sefaria_ref": "Shemot Rabbah 7:1",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_7.1",
+      "canonical_excerpt_he": "...אַךְ לְמַחְסוֹר, אַתָּה מוֹצֵא לֹא הָיָה יוֹסֵף רָאוּי לִנָּתֵן בְּבֵית הָאֲסוּרִין אֶלָּא עֶשֶׂר שָׁנִים מִפְּנֵי שֶׁהוֹצִיא דִבָּה עַל עֲשֶׂרֶת אֶחָיו, וְעַל יְדֵי שֶׁאָמַר לְשַׂר הַמַּשְׁקִים (בראשית מ, יד): כִּי אִם זְכַרְתַּנִי אִתְּךָ וְהִזְכַּרְתַּנִי אֶל פַּרְעֹה, נִתּוֹסַף לוֹ עוֹד שְׁתֵּי שָׁנִים, שֶׁנֶּאֱמַר (בראשית מא, א): וַיְהִי מִקֵּץ שְׁנָתַיִם יָמִים. וְכֵן אַתָּה מוֹצֵא בְּמשֶׁה בַּתְּחִלָּה הָיָה רָאוּי הַדִּבּוּר לְהִתְיַחֵד עָלָיו בִּפְנֵי עַצְמוֹ, וְעַל יְדֵי שֶׁאָמַר (שמות ד, יג): שְׁלַח נָא בְּיַד תִּשְׁלָח, נֶאֱמַר לוֹ (שמות ד,...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5674-01-s12-16"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html"
+    },
+    {
+      "citation_id": "cit-vayeshev-5674-01-s12-17",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 1912,
+        "char_end": 1975,
+        "exact_text": "ענותנותו של ר' זכרי' בן אבקילוס החריבה את ביתינו והגלינו מארצנו"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "גיטין נ״ו ע״א",
+      "sefaria_ref": "Gittin 56a 5",
+      "sefaria_url": "https://www.sefaria.org/Gittin_56a_5",
+      "canonical_excerpt_he": "אָמַר רַבִּי יוֹחָנָן: עִנְוְותָנוּתוֹ שֶׁל רַבִּי זְכַרְיָה בֶּן אַבְקוּלָס, הֶחְרִיבָה אֶת בֵּיתֵנוּ, וְשָׂרְפָה אֶת הֵיכָלֵנוּ, וְהִגְלְתָנוּ מֵאַרְצֵנוּ.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בגמרא: 'בן אבקולס... החריבה את ביתנו ושרפה את היכלנו והגליתנו מארצנו'"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-vayeshev-5674-01-s12-17"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+    },
+    {
+      "citation_id": "cit-vayeshev-5674-01-s12-18",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 2021,
+        "char_end": 2033,
+        "exact_text": "כמ\"ש הספורנו"
+      },
+      "category": "rishonim",
+      "citation_mode": "explicit_locus",
+      "usage_role": "proof_text",
+      "display_ref_he": "ספורנו על בראשית ל״ז:כ״ח:ב׳",
+      "sefaria_ref": "Sforno on Genesis 37:28:2",
+      "sefaria_url": "https://www.sefaria.org/Sforno_on_Genesis_37.28.2",
+      "canonical_excerpt_he": "וַיִּמְכְּרוּ אֶת יוֹסֵף לַיִּשְׁמְעֵאלִים. לַיִּשְׁמְעֵאלִים עָשׂוּ אֶת הַמֶּכֶר בְּעַד הַמִּדְיָנִים הַסּוֹחֲרִים, וְלֹא רָצוּ לְדַבֵּר עִם הַסּוֹחֲרִים פֶּן יַכִּירוּם בְּשִׁבְתָּם לִפְעָמִים בָּעֲיָרוֹת לִמְכּוֹר, אֲבָל דִּבְּרוּ עִם בַּעֲלֵי הַגְּמַלִּים שֶׁאֵינָם מִתְעַכְּבִים בָּעֲיָרוֹת אֲבָל עוֹבְרִים בָּהֶם דֶּרֶךְ הַעֲבָרָה בִּלְבַד, וְעַל יָדָם עָשׂוּ הַמֶּכֶר. אֲבָל הַקּוֹנִים הָיוּ הַמִּדְיָנִים סוֹחֲרִים כְּאָמְרוֹ וְהַמְּדָנִים מָכְרוּ אוֹתוֹ אֶל מִצְרָיִם. וְכֵן קָרָה לַאֲבוֹתֵינוּ בְּבַיִת שֵׁנִי שֶׁמָּכְרוּ קְצָתָם אֶת קְצָתָם בְּיַד...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5674-01-s12-18"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC0",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-vayeshev-5674-02-01",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "צדיק כביר כזה יחטא בלה\"ר ח\"ו",
+      "target_work": {
+        "sefer_he": "שפת אמת",
+        "author_he": "רבי יהודה אריה לייב אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק, פשיסחא וגור"
+      },
+      "display_ref_he": "שפת אמת, בראשית, וישב ו׳:ה׳",
+      "sefaria_ref": "Sefat Emet, Genesis, Vayeshev 6:5",
+      "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_6.5",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "ויבא יוסף כו' דבתם רעה כו'. בודאי לא הי' יוסף הצדיק מבעלי לה\"ר. אך כי הצדיק באמת אין יכול לסבול שמץ דבר. וכענין שנא' באליהו קנא קנאתי כו'. ולכן הבינו השבטים דכך האמת כי לא הי' באפשרי להתקיים אם הי' יוסף אצל אביו היו הם נדחים ח\"ו כי יוסף הצדיק הי' נבדל מכל עוה\"ז. כענין שכתוב נזיר אחיו. וגם נקרא בן זקונים. פי' שנולד בקדושה שלא ידע משמץ רע בעולם. לכן לא הי' יכול לסבול מעשה אחיו. אף כי היו צדיקים ג\"כ. והי' מוכרח שיהי' במצרים ואח\"כ ידע והבין שגם אחיו הם צדיקים:",
+      "relationship_type": "dialectical_contrast",
+      "footnote_he": "גם השפת אמת שולל בתוקף כל שמץ לשון הרע מיוסף, אך מסביר כי מדרגתו כנזיר אחיו הנבדל מן העולם הזה לא איפשרה לו לשאת שמץ פגם באחיו והכריחה את הפירוד. בניגוד לכך מסיט השם משמואל את הדגש לענווה: יוסף נמנע מלהוכיח את אחיו הגדולים פנים אל פנים, ומניעת התוכחה היא שנחשבה לו לפגם ברית הלשון שהפסיקה את ההשפעה.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayeshev-5674-02-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 3,
+          "total": 9
+        },
+        "blind_target_thesis_he": "קנאת האמת של יוסף המובדל מכל שמץ רע הכריחה ירידתו למצרים עד שיכיר בצדקת אחיו."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213",
+      "guiding_question_he": "מה בין תפיסת השפת אמת המייחסת את דיבת יוסף לפרישותו הגמורה מן העולם לבין ביאור השם משמואל התולה זאת בענוותנותו היתירה?"
+    },
+    {
+      "parallel_id": "par-vayeshev-5674-02-02",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "איך יתכן שישנאו אותו כמו שלא יתכן",
+      "target_work": {
+        "sefer_he": "מי השילוח",
+        "author_he": "רבי מרדכי יוסף ליינר מאיזביצא",
+        "intellectual_stream": "izhbitz_radzin_lublin",
+        "stream_label_he": "איזביצה, ראדזין ולובלין"
+      },
+      "display_ref_he": "מי השלוח, חלק א, ספר בראשית, וישב ה׳",
+      "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayeshev 5",
+      "sefaria_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayeshev_5",
+      "source_provider": "sefaria",
+      "source_license": "CC0",
+      "target_excerpt_he": "לְכוּ וְנִמְכְּרֶנּוּ לַיִּשְׁמְעֵאלִים. לֶהֱיוֹת כִּי הַשְּׁבָטִים דָּנוּ אוֹתוֹ תְּחִילָּה לְמִיתָה מֵחֲמַת שֶׁהֵבִיא אֶת דִּבָּתָם רָעָה אֶל אֲבִיהֶם וְהַחֵטְא הַזֶּה הָיָה נֶחְשָׁב בְּעֵינֵיהֶם לְחֵטְא בְּשׁוֹרֶשׁ חַיָּיו חָלִילָה, כִּי הָיָה מַפְרִיד בֵּינָם לְבֵין אֲבִיהֶם וְהָיָה נִרְאֶה בְּעֵינָם כְּמַפְרִיד הַיִּחוּד שֶׁל הקב\"ה עִם כְּנֶסֶת יִשְׂרָאֵל, כִּי יַעֲקֹב הָיָה אָז הַצַּדִּיק יְסוֹד עוֹלָם שֶׁהָעוֹלָם נִשְׁעָן עָלָיו, וְהָיָה בִּמְקוֹם הַש\"י בָּעוה\"ז וְהֵם הָיוּ כָּל יִשְׂרָאֵל, כִּי בְּתֵיבַת אֶחָד שֶׁבִּשְׁמַע...",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "בעל מי השילוח מבאר כי השבטים ראו בהבאת הדיבה אל אביהם חטא בשורש חייו של יוסף, המפריד כביכול בין יעקב הצדיק יסוד עולם לבין כנסת ישראל. הדבר משלים להפליא את תמיהת השם משמואל על שנאת הגוף את הראש: דווקא משום שיוסף הוא צינור ההשפעה של אחיו, הפסקת הצינור בדיבור פגום הצטיירה אצלם כפירוד שורשי והולידה את השנאה.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayeshev-5674-02-02",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "השבטים דנו את יוסף למיתה משום שהביא דיבתם רעה אל יעקב שהיה אז הצדיק יסוד עולם ונראה בעיניהם כמפריד הייחוד בין השם לישראל"
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/",
+      "guiding_question_he": "כיצד תיאור חטא יוסף בעיני השבטים במי השילוח כמפריד הייחוד עם אביהם מאיר את דימוי הראש והגוף בסוגייתנו?"
+    },
+    {
+      "parallel_id": "par-vayeshev-5674-02-03",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "ויבא יוסף את דבתם רעה אל אביהם",
+      "target_work": {
+        "sefer_he": "פרשת מקץ",
+        "author_he": "רבי שמואל בורנשטיין מסוכטשוב",
+        "intellectual_stream": "intra_shem_mishmuel",
+        "stream_label_he": "שם משמואל במקומות אחרים"
+      },
+      "display_ref_he": "שם משמואל, מקץ ח׳:א׳–י״ג",
+      "sefaria_ref": "Shem MiShmuel, Miketz 8:1-13",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_8.1-13",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "...והוא עפי\"מ שפירשנו כבר דבאמת נדמה לו ליוסף שאחיו עברו על השלשה דברים, והי' מצוה עליו להוכיחם באשר הוא צדיק הדור וכבש\"ס יומא בכ\"ג אי איכא דאית בי' מילתא מידע ידע ומהדר לי' בתשובה, אבל לא הרהיב עוז בנפשו להוכיח את אתיו הגדולים, קדושי עליון כמותם, ובאם הי' מוכיחם הי' אחת משתי אלה, או שהיו מראין לו שאין הדבר כמו שחשב הוא לקיים והייתם נקיים מה' ומישראל, או באם הי' הצדק אתו והי' פגם קצת היו חוזרים בהם שצדיקים לבם ברשותם, א\"כ במה שלא הוכיחם במקום שראוי להוכיח ולדבר נחשב השתיקה כפגם הדיבור כבזוה\"ק פ' תזריע, ומזה בא להא דויבא יוסף את דבתם רעה...",
+      "relationship_type": "self_cross_reference",
+      "footnote_he": "במאמר מקץ מרחיב השם משמואל יסוד זה ממש ומבאר על פי הגמרא ביומא והזוהר בפרשת תזריע כי בהיות יוסף צדיק הדור היה מצווה להוכיח את אחיו, ואם לא הרהיב עוז מחמת גדולתם נחשבה שתיקתו לפגם הדיבור. שם גם מבואר כי תוכחה הדדית היתה מבררת את האמת או מביאה לתשובתם ומונעת את הדיבה ואת המשך הנפילה.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayeshev-5674-02-03",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "יוסף חשב שאחיו טעו בשלשה דברים והיה מצווה להוכיחם מדין צדיק הדור, אך מענותנותו שתק ונחשבה שתיקתו לפגם הדיבור כדברי הזוהר הקדוש, ומזה הגיע להוצאת דיבתם רעה"
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL01",
+      "one_line_note_he": "במאמר מקץ מרחיב השם משמואל יסוד זה ממש ומבאר על פי הגמרא ביומא והזוהר בפרשת תזריע כי בהיות יוסף צדיק הדור היה מצווה להוכ"
+    },
+    {
+      "parallel_id": "par-vayeshev-5674-02-04",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "ויבא יוסף את דבתם רעה",
+      "target_work": {
+        "sefer_he": "מדרש תנחומא",
+        "author_he": "חז\"ל",
+        "intellectual_stream": "parshanut_aggadah",
+        "stream_label_he": "פרשנות המקרא ואגדתא"
+      },
+      "display_ref_he": "מדרש תנחומא (בובר), וישב ו׳:א׳",
+      "sefaria_ref": "Midrash Tanchuma Buber, Vayeshev 6:1",
+      "sefaria_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Vayeshev_6.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "ויבא יוסף את דבתם רעה, מהו את דבתם רעה, שאמר לשון הרע על אחיו, ומה לשון הרע אמר עליהם, אמר ר' יהודה אמר עליהם שחותכין אבר מן החי ואוכלין, א\"ל הקב\"ה אתה אמרת לשון הרע על השבטים, חייך למחר אתה יורד למצרים ואת קורא להם שיאכלו עמך, והם חושדים אותך שם על השחיטה, שנאמר וישימו לו לבדו וגו' (בראשית מג לב), ר' מאיר אומר א\"ל אחיי נותנין עיניהן בכנעניות, א\"ל הקב\"ה אמרת אתה לשון הרע על אחיך, חייך למחר אתה יורד למצרים, והיא אומרת בא אלי העבד העברי (שם לט יז), הוי ויבא יוסף וגו'.",
+      "relationship_type": "lineage_root",
+      "footnote_he": "מדרש תנחומא מביא את דברי רבי מאיר על שיוסף חשד באחיו שנותנים עיניהם בכנעניות, ומקביל במידה כנגד מידה בין דיבתו על אחיו לבין העלילה בא אלי העבד העברי במצרים. קשר מדרשי זה משמש תשתית לדברי הרבי כי פגם ברית הלשון של יוסף הצריך תיקון מקביל דווקא בעמידה בניסיון אשת פוטיפר.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayeshev-5674-02-04",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "תוכן לשון הרע שאמר יוסף על אחיו באבר מן החי ובבנות כנעניות וגזירת מידה כנגד מידה שתרד אשת פוטיפר להעליל עליו"
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Midrash Tanchuma -- Torat Emet",
+      "source_version_url": "http://www.toratemetfreeware.com/online/a_root.html",
+      "one_line_note_he": "המקור במדרש תנחומא הקושר במידה כנגד מידה בין דיבת יוסף על אחיו לניסיון אשת פוטיפר."
+    }
+  ],
+  "theme_memberships": [
+    {
+      "theme_id": "auto-theme-top-0295",
+      "centrality": "flagship",
+      "distinctive_contribution_he": "הזיקה בין פגם הדיבור של יוסף להפסקת צינור ההשפעה ולנסיון אשת פוטיפר"
+    }
+  ]
+}

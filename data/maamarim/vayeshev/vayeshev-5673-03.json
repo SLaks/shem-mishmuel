@@ -1,0 +1,900 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "vayeshev-5673-03",
+  "volume_id": "bereishis",
+  "section_id": "vayeshev",
+  "sequence_in_year": 3,
+  "year": {
+    "hebrew": "תרע\"ג",
+    "numeric": 5673,
+    "historical_era": "pre_wwi_sochatchov",
+    "era_label_he": "לפני מלה\"ע א׳ – סוכטשוב (תר\"ע–תרע\"ד)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_vayeshev",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תרע\"ג"
+  },
+  "title": {
+    "header_he": "עמידה וקיום למעשי האדם בכח הנשמה",
+    "dibur_hamatchil_he": "והנה קמה אלומתי וגם נצבה, נראה לפרש עפ\"י מה שאמר",
+    "subtitle_he": "ביאור מדרגת יוסף ומידת חי הנותנת קיום למעשים והמשכתה מהארת השבת"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Vayeshev 3:14-15",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.3.14-15",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Vayeshev 3",
+    "maamar_index_in_chapter": 3,
+    "chapter_maamar_count": 5
+  },
+  "mavo": {
+    "summary_he": "המאמר מפרש את החלום על האלומה שקמה וגם נצבה על פי יסודו של המגיד מקוזניץ, שהזוכה לעלות בהר השם צריך עדיין לזכות לעמידה וקיום בלי ליפול ממדרגתו. החומר הגופני מטבעו משתנה וחולף, ורק מעשה הנעשה בהתלהבות ובכוח הנשמה זוכה לנצחיות של העליונים, כפי שנרמז במשל הבשר בלא מלח של אנטונינוס. מדרגת יוסף היא מידת חי שכל מעשיו בחיות נפלאה ולכן יש להם קיום, וכל זמן שבטלו אליו האחים נתקיימו פירותיהם ומשמכרוהו נרקבו. בסיום מתבאר שהשבת היא יומא דנשמתא המעניק עמידה וקיום, וזכירת השבת בימות החול ממשיכה חיות נשמתית לכל מעשי השבוע.",
+    "opening_anchor": {
+      "display_ref_he": "בראשית ל״ז:ז׳",
+      "sefaria_ref": "Genesis 37:7",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.7",
+      "focus_quote_he": "והנה קמה אלומתי וגם נצבה"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "כיצד זוכה האדם לעמידה וקיום במדרגתו הרוחנית ובמעשיו שלא ישתנו ויירקבו כטבע החומר החולף?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          1
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "מעשה גופני מטבעו חולף ומשתנה, ורק עשייה מתוך חיות והתלהבות המעוררת את כוח הנשמה זוכה לקיום נצחי. יוסף היה מרכבה למידת חי ולכן אלומתו עמדה וקיימה גם את מעשי אחיו.",
+      "intellectual_roots": [
+        "המגיד מקוזניץ",
+        "זוהר הקדוש",
+        "מדרש רבה"
+      ]
+    },
+    "avodah_takeaway_he": "העובד את השם צריך לעשות את מצוותיו בחיות והתלהבות מתוך כוח הנשמה כדי שמעשיו יתקיימו לעד. כמו כן עליו לזכור את התעוררות השבת כל ימות החול ולהכין מעשיו לקראתה, ובכך להשפיע חיות נצחית לימי המעשה."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayeshev 3:14",
+      "discourse_role": "opening_quote",
+      "source_raw": "והנה קמה אלומתי וגם נצבה, נראה לפרש עפ\"י מה שאמר המגיד הקדוש מקאזניץ בפסוק מי יעלה בהר ה' ומי יקום במקום קדשו, שהם שני דברים שאפי' שכבר עלה בהר ה' מי הוא אשר יהי' לו שמה עמידה וקיום שלא יפול ממעלתו עכ\"ד, ונראה דמאחר שהחומר והגוף הוא בעל שינוי ותמורה ע\"כ תמיד חליפית וצבא עמו, אבל איש שכל מעשיו הוא בכח נשמתו כדאיתא בזוה\"ק כל מה שתמצא לעשות בכוחך עשה בכוחך דא נשמתא דבר נש, וכבר אמרנו שהפי' הוא שעושה בחיות והתלהבות עם כל כחו וכוונתו מעורר כח הנשמה שבו ומתייחס המעשה להנשמה, וכמו שהנשמה איננה בעלת שינוי ותמורה שהרי הוא מהעליונים, כן למעשי' יש קיום ועמידה, ויש רמז לזה במדרש פרשה ל\"ד ששאל אנטונינוס את רבינו מאימתי נשמה נתנה באדם משיצא ממעי אמו או עד שלא יצא אמר לו משיצא ממעי אמו אמר לו לאו משל אם תנוח בשר ג' ימים בלא מלח מיד הוא מסריח, והוא רמז ופלא על מעשי אדם שאם אין בו כח הנשמה אין לו קיום, והנה מדריגת יוסף הוא חי כידוע, והיינו שכל מעשיו הי' תמיד בחיות נפלא, ע\"כ הי' מרכבה למדה ההוא, וע\"כ הי' למעשיו עמידה וקיום, וזה קמה אלומתי וגם נצבה שנשארת על עמדה, וזהו שפירש\"י שמות ויוסף הי' במצרים להודיעך צדקתו של יוסף הוא יוסף הרועה את צאן אביו הוא יוסף שהי' במצרים ונעשה מלך ועומד בצדקו, וזה שאיתא במדרש אתם כונסים פירות ואני כונס פירות שלכם רקוביו ושלי עומדין, והיינו שכל מה שהי' עבודתם בחיות הוא רק מפאת יוסף שהוא הי' משפיע מדה זו לכולם, אך כ\"ז הוא כאשר הי' בטלין אליו, וזהו והנה תסובנה אלומותיכם ותשתחוין לאלומתי, ואז הי' גם בהם מדה זו, אבל כשמכרוהו נחסר להם מדה זו, וע\"כ כשאצרו פירות קודם הרעב נרקבו והוצרכו לרדת למצרים לשבור אוכל:",
+      "source_nikud": "וְהִנֵּה קָמָה אֲלוּמָּתִי וְגַם נִצָּבָה, נִרְאֶה לְפָרֵשׁ עפ\"י מַה שֶׁאָמַר הַמַּגִּיד הַקָּדוֹשׁ מִקַּאזְנִיץ בַּפָּסוּק מִי יַעֲלֶה בְהַר ה' וּמִי יָקוּם בִּמְקוֹם קׇדְשׁוֹ, שֶׁהֵם שְׁנֵי דְּבָרִים שֶׁאֲפִי' שֶׁכְּבָר עָלָה בְּהַר ה' מִי הוּא אֲשֶׁר יִהְיֶ' לוֹ שָׁמָּה עֲמִידָה וְקִיּוּם שֶׁלֹּא יִפּוֹל מִמַּעֲלָתוֹ עכ\"ד, וְנִרְאֶה דְּמֵאַחַר שֶׁהַחוֹמֶר וְהַגּוּף הוּא בַּעַל שִׁינּוּי וּתְמוּרָה ע\"כ תָּמִיד חֲלִיפִית וּצְבָא עִמּוֹ, אֲבָל אִישׁ שֵׂכֶל מַעֲשָׂיו הוּא בְּכֹחַ נִשְׁמָתוֹ כִּדְאִיתָא בזוה\"ק כׇּל מַה שֶׁתִּמְצָא לַעֲשׂוֹת בְּכוֹחֲךָ עֲשֵׂה בְּכוֹחֲךָ דָּא נִשְׁמְתָא דְּבַר נָשׁ, וּכְבָר אָמַרְנוּ שהפי' הוּא שֶׁעוֹשֶׂה בַּחַיּוֹת וְהִתְלַהֲבוּת עִם כׇּל כֹּחוֹ וְכַוָּונָתוֹ מְעוֹרֵר כֹּחַ הַנְּשָׁמָה שֶׁבּוֹ וּמִתְיַיחֵס הַמַּעֲשֶׂה לְהַנְּשָׁמָה, וּכְמוֹ שֶׁהַנְּשָׁמָה אֵינֶנָּה בַּעֲלַת שִׁינּוּי וּתְמוּרָה שֶׁהֲרֵי הוּא מֵהָעֶלְיוֹנִים, כֵּן לְמַעֲשֶׂי' יֵשׁ קִיּוּם וַעֲמִידָה, וְיֵשׁ רֶמֶז לָזֶה בַּמִּדְרָשׁ פָּרָשָׁה ל\"ד שֶׁשָּׁאַל אַנְטוֹנִינוּס אֶת רַבֵּינוּ מֵאֵימָתַי נְשָׁמָה נָתְנָה בָּאָדָם מִשֶּׁיָּצָא מִמְּעֵי אִמּוֹ אוֹ עַד שֶׁלֹּא יָצָא אָמַר לוֹ מִשֶּׁיָּצָא מִמְּעֵי אִמּוֹ אָמַר לוֹ לָאו מָשָׁל אִם תָּנוּחַ בָּשָׂר ג' יָמִים בְּלֹא מֶלַח מִיָּד הוּא מַסְרִיחַ, וְהוּא רֶמֶז וּפֶלֶא עַל מַעֲשֵׂי אָדָם שֶׁאִם אֵין בּוֹ כֹּחַ הַנְּשָׁמָה אֵין לוֹ קִיּוּם, וְהִנֵּה מַדְרִיגַת יוֹסֵף הוּא חַי כַּיָּדוּעַ, וְהַיְינוּ שֶׁכׇּל מַעֲשָׂיו הָיָ' תָּמִיד בַּחַיּוֹת נִפְלָא, ע\"כ הָיָ' מֶרְכָּבָה לַמִּדָּה הַהוּא, וע\"כ הָיָ' לְמַעֲשָׂיו עֲמִידָה וְקִיּוּם, וְזֶה קָמָה אֲלוּמָּתִי וְגַם נִצָּבָה שֶׁנִּשְׁאֶרֶת עַל עָמְדָה, וְזֶהוּ שפירש\"י שְׁמוֹת וְיוֹסֵף הָיָ' בְּמִצְרַיִם לְהוֹדִיעֲךָ צִדְקָתוֹ שֶׁל יוֹסֵף הוּא יוֹסֵף הָרוֹעֶה אֶת צֹאן אָבִיו הוּא יוֹסֵף שֶׁהָיָ' בְּמִצְרַיִם וְנַעֲשָׂה מֶלֶךְ וְעוֹמֵד בְּצִדְקוֹ, וְזֶה שְׁאֵיתָא בַּמִּדְרָשׁ אַתֶּם כּוֹנְסִים פֵּירוֹת וַאֲנִי כּוֹנֵס פֵּירוֹת שֶׁלָּכֶם רְקוּבָיו וְשֶׁלִּי עוֹמְדִין, וְהַיְינוּ שֶׁכׇּל מַה שֶׁהָיָ' עֲבוֹדָתָם בַּחַיּוּת הוּא רַק מִפְּאַת יוֹסֵף שֶׁהוּא הָיָ' מַשְׁפִּיעַ מִדָּה זוֹ לְכוּלָּם, אַךְ כ\"ז הוּא כַּאֲשֶׁר הָיָ' בְּטֵלִין אֵלָיו, וְזֶהוּ וְהִנֵּה תָּסוֹבְנָה אֲלוּמּוֹתֵיכֶם וַתִּשְׁתַּחֲוֶיןָ לַאֲלוּמָּתִי, וְאָז הָיָ' גַּם בָּהֶם מִדָּה זוֹ, אֲבָל כְּשֶׁמְּכָרוּהוּ נֶחְסַר לָהֶם מִדָּה זוֹ, וע\"כ כְּשֶׁאָצְרוּ פֵּירוֹת קוֹדֶם הָרָעָב נִרְקְבוּ וְהוּצְרְכוּ לָרֶדֶת לְמִצְרַיִם לִשְׁבּוֹר אוֹכֶל:",
+      "rashei_tevos": [
+        {
+          "char_start": 36,
+          "char_end": 40,
+          "abbr": "עפ\"י",
+          "expanded_he": "על פי"
+        },
+        {
+          "char_start": 125,
+          "char_end": 130,
+          "abbr": "שאפי'",
+          "expanded_he": "שאפילו"
+        },
+        {
+          "char_start": 198,
+          "char_end": 202,
+          "abbr": "עכ\"ד",
+          "expanded_he": "עד כאן דבריו"
+        },
+        {
+          "char_start": 250,
+          "char_end": 253,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 315,
+          "char_end": 321,
+          "abbr": "בזוה\"ק",
+          "expanded_he": "בזוהר הקדוש"
+        },
+        {
+          "char_start": 384,
+          "char_end": 389,
+          "abbr": "שהפי'",
+          "expanded_he": "שהפירוש"
+        },
+        {
+          "char_start": 866,
+          "char_end": 869,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 891,
+          "char_end": 895,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 965,
+          "char_end": 972,
+          "abbr": "שפירש\"י",
+          "expanded_he": "שפירש רש\"י (רבי שלמה יצחקי)"
+        },
+        {
+          "char_start": 1243,
+          "char_end": 1246,
+          "abbr": "כ\"ז",
+          "expanded_he": "כל זה"
+        },
+        {
+          "char_start": 1370,
+          "char_end": 1374,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 24,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 75,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 109,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 202,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 321,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 322,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 349,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 350,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 355,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 371,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 554,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 736,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 795,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 818,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 820,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 924,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 943,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 958,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 973,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 977,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 978,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 994,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 1086,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1086,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1103,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 1104,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1160,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1238,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1277,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1315,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1434,
+            "replace_len": 1,
+            "text": "."
+          }
+        ],
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 203,
+            "step_he": "הצגת דברי המגיד מקוזניץ על ההבדל בין עלייה לעמידה וקיום"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 204,
+            "raw_end": 555,
+            "step_he": "הגוף משתנה תמיד ורק מעשה בכוח הנשמה זוכה לקיום תמידי"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 556,
+            "raw_end": 796,
+            "step_he": "רמז ממשל אנטונינוס שללא מלח הנשמה מעשי האדם מסריחים וכלים"
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 797,
+            "raw_end": 1087,
+            "step_he": "יוסף הוא מידת חי שפעל בחיות ולכן אלומתו נצבה וקיימת"
+          },
+          {
+            "sub_index": 5,
+            "raw_start": 1088,
+            "raw_end": 1435,
+            "step_he": "כשהאחים בטלו ליוסף עמדו פירותיהם ומשמכרוהו נרקבו פירות עמלם"
+          }
+        ]
+      },
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "step_he": "קיום מעשי האדם תלוי בכוח הנשמה ובביטול למידת יוסף החיה",
+      "glosses_he": [
+        {
+          "char_start": 259,
+          "char_end": 274,
+          "phrase_he": "חליפית וצבא עמו",
+          "gloss_he": "ביטוי מאיוב המבטא שינויים ותמורות תמידיים במציאות החומרית"
+        },
+        {
+          "char_start": 350,
+          "char_end": 371,
+          "phrase_he": "בכוחך דא נשמתא דבר נש",
+          "gloss_he": "לשון הזוהר הקדוש שכוח המעשה האמיתי נובע מכוח הנשמה"
+        }
+      ]
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayeshev 3:15",
+      "discourse_role": "avodah_application",
+      "source_raw": "והנה כן נאמר שבשבת שהוא יומא דנשמתא שאיש הזוכה לקבל שבת כראוי יש לו עמידה וקיום, וכמו שזוכר את השבת כל ימי החול ובטלין כל ימי החול לשבת היינו לזכור תמיד את ההתעוררות שהי' לו בשבת, והי' מתגעגע לבוא עוד לזה בשבת הבא ומכשיר את מעשיו שיהי' ראוי לזה זה הוא מעין והנה תסובנה אלומותיכם ותשתחוין לאלומתי, היינו שכל ימי החול בטלין לשבת, ומקבלים כל ימי החול הארה משבת שיהי' גם בחול כל מעשיו בכח הנשמה ויהי' לו עמידה ולא יפול בנופלים ח\"ו:",
+      "source_nikud": "וְהִנֵּה כֵּן נֹאמַר שֶׁבְּשַׁבָּת שֶׁהוּא יוֹמָא דְּנִשְׁמְתָא שֶׁאִישׁ הַזּוֹכֶה לְקַבֵּל שַׁבָּת כָּרָאוּי יֵשׁ לוֹ עֲמִידָה וְקִיּוּם, וּכְמוֹ שֶׁזּוֹכֵר אֶת הַשַּׁבָּת כׇּל יְמֵי הַחוֹל וּבָטְלִין כׇּל יְמֵי הַחוֹל לְשַׁבָּת הַיְינוּ לִזְכּוֹר תָּמִיד אֶת הַהִתְעוֹרְרוּת שֶׁהָיָ' לוֹ בְּשַׁבָּת, וְהָיָ' מִתְגַּעְגֵּעַ לָבוֹא עוֹד לָזֶה בְּשַׁבָּת הַבָּא וּמַכְשִׁיר אֶת מַעֲשָׂיו שֶׁיִּהְיֶ' רָאוּי לָזֶה זֶה הוּא מֵעֵין וְהִנֵּה תָּסוֹבְנָה אֲלוּמּוֹתֵיכֶם וַתִּשְׁתַּחֲוֶיןָ לַאֲלוּמָּתִי, הַיְינוּ שֶׁכׇּל יְמֵי הַחוֹל בְּטֵלִין לְשַׁבָּת, וּמְקַבְּלִים כׇּל יְמֵי הַחוֹל הֶאָרָה מִשַּׁבָּת שֶׁיִּהְיֶ' גַּם בְּחוֹל כׇּל מַעֲשָׂיו בְּכֹחַ הַנְּשָׁמָה וְיִהְיֶ' לוֹ עֲמִידָה וְלֹא יִפּוֹל בְּנוֹפְלִים ח\"ו:",
+      "rashei_tevos": [
+        {
+          "char_start": 423,
+          "char_end": 426,
+          "abbr": "ח\"ו",
+          "expanded_he": "חס ושלום"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 24,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 35,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 79,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 257,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 295,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 295,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 426,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      },
+      "resolves_kushya_ids": [],
+      "step_he": "ביטול ימות החול להארת שבת ממשיך קיום ונשמה לכל המעשים",
+      "glosses_he": [
+        {
+          "char_start": 24,
+          "char_end": 35,
+          "phrase_he": "יומא דנשמתא",
+          "gloss_he": "כינוי ארמי מהזוהר ליום השבת שהוא יום הארת הנשמה"
+        }
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-vayeshev-5673-01-s14-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 24,
+        "exact_text": "והנה קמה אלומתי וגם נצבה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית ל״ז:ז׳",
+      "sefaria_ref": "Genesis 37:7",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.7",
+      "canonical_excerpt_he": "וְ֠הִנֵּ֠ה אֲנַ֜חְנוּ מְאַלְּמִ֤ים אֲלֻמִּים֙ בְּת֣וֹךְ הַשָּׂדֶ֔ה וְהִנֵּ֛ה קָ֥מָה אֲלֻמָּתִ֖י וְגַם־נִצָּ֑בָה וְהִנֵּ֤ה תְסֻבֶּ֙ינָה֙ אֲלֻמֹּ֣תֵיכֶ֔ם וַתִּֽשְׁתַּחֲוֶ֖יןָ לַאֲלֻמָּתִֽי׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "כפל קמה וגם נצבה"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5673-01-s14-01"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5673-01-s14-03",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 75,
+        "char_end": 109,
+        "exact_text": "מי יעלה בהר ה' ומי יקום במקום קדשו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים כ״ד:ג׳",
+      "sefaria_ref": "Psalms 24:3",
+      "sefaria_url": "https://www.sefaria.org/Psalms_24.3",
+      "canonical_excerpt_he": "מִֽי־יַעֲלֶ֥ה בְהַר־יְהֹוָ֑ה וּמִי־יָ֝ק֗וּם בִּמְק֥וֹם קׇדְשֽׁוֹ׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "כפל יעלה ומי יקום"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5673-01-s14-03"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5673-01-s14-02",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 49,
+        "char_end": 202,
+        "exact_text": "המגיד הקדוש מקאזניץ בפסוק מי יעלה בהר ה' ומי יקום במקום קדשו, שהם שני דברים שאפי' שכבר עלה בהר ה' מי הוא אשר יהי' לו שמה עמידה וקיום שלא יפול ממעלתו עכ\"ד"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "עבודת ישראל",
+      "sefaria_ref": "External:עבודת ישראל",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-vayeshev-5673-01-s14-02"
+      },
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-vayeshev-5673-01-s14-02"
+    },
+    {
+      "citation_id": "cit-vayeshev-5673-01-s14-04",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 259,
+        "char_end": 274,
+        "exact_text": "חליפית וצבא עמו"
+      },
+      "category": "tanach",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "איוב י׳:י״ז",
+      "sefaria_ref": "Job 10:17",
+      "sefaria_url": "https://www.sefaria.org/Job_10.17",
+      "canonical_excerpt_he": "תְּחַדֵּ֬שׁ עֵדֶ֨יךָ ׀ נֶגְדִּ֗י וְתֶ֣רֶב כַּ֭עַשְׂךָ עִמָּדִ֑י חֲלִיפ֖וֹת וְצָבָ֣א עִמִּֽי׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בשם משמואל נדפס 'חליפית וצבא עמו' (טעות דפוס במקום 'חליפות' והתאמה ללשון נסתר), ובמקרא הנוסח הוא 'חליפות וצבא עמי'."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-vayeshev-5673-01-s14-04"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5673-01-s14-06",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 322,
+        "char_end": 349,
+        "exact_text": "כל מה שתמצא לעשות בכוחך עשה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "קהלת ט׳:י׳",
+      "sefaria_ref": "Ecclesiastes 9:10",
+      "sefaria_url": "https://www.sefaria.org/Ecclesiastes_9.10",
+      "canonical_excerpt_he": "כֹּ֠ל אֲשֶׁ֨ר תִּמְצָ֧א יָֽדְךָ֛ לַעֲשׂ֥וֹת בְּכֹחֲךָ֖ עֲשֵׂ֑ה כִּי֩ אֵ֨ין מַעֲשֶׂ֤ה וְחֶשְׁבּוֹן֙ וְדַ֣עַת וְחׇכְמָ֔ה בִּשְׁא֕וֹל אֲשֶׁ֥ר אַתָּ֖ה הֹלֵ֥ךְ שָֽׁמָּה׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "הלשון המדויקת בקהלת היא 'כל אשר תמצא ידך לעשות בכחך עשה' ולא 'כל מה שתמצא לעשות'; כמו כן הדרשה 'בכוחך דא נשמתא דבר נש' שבשם משמואל היא מהזוה\"ק ואינה בכתוב עצמו."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-vayeshev-5673-01-s14-06"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5673-01-s14-05",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 315,
+        "char_end": 371,
+        "exact_text": "בזוה\"ק כל מה שתמצא לעשות בכוחך עשה בכוחך דא נשמתא דבר נש"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש, מקץ ה׳:י״ז",
+      "sefaria_ref": "Zohar, Miketz 5:17",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Miketz_5.17",
+      "canonical_excerpt_he": "מַה כְּתִיב בַּתְרֵיהּ, (קהלת ט׳:י׳) כָּל אֲשֶׁר תִּמְצָא יָדְךָ לַעֲשׂוֹת בְּכֹחֲךָ עֲשֵׂה כִּי אֵין מַעֲשֶׂה וְחֶשְׁבּוֹן וְדַעַת וְחָכְמָה בַּשְׁאוֹל אֲשֶׁר אַתָּה הוֹלֵךְ שָׁמָּה. הַאי קְרָא אִית לְאִסְתַּכָּלָא בֵּיהּ. כָּל אֲשֶׁר תִּמְצָא יָדְךָ לַעֲשׂוֹת, וְכִי הוּתְּרָה רְצוּעָה לְמֶעְבַּד בַּר נָשׁ כָּל מַה דְּיָכִיל. אֶלָּא, לַעֲשׂוֹת בְּכֹחֲךָ כְּתִיב, מַאי בְּכֹחֲךָ. דָּא נִשְׁמָתֵיהּ דְּבַר נָשׁ, דְּאִיהִי חֵילָא דְּבַר נָשׁ, לְמִזְכֵּי בָהּ לְעַלְמָא דֵין וּלְעַלְמָא דְאָתֵי.",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "דיוק תיבת בכוחך",
+        "girsa_variant_note_he": "לשון הפסוק והזוהר בספריא: 'כל אשר תמצא ידך לעשות בכחך עשה... דא נשמתיה דבר נש' (במקום 'כל מה שתמצא... נשמתא')"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-vayeshev-5673-01-s14-05"
+      },
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
+    },
+    {
+      "citation_id": "cit-vayeshev-5673-01-s14-07",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 568,
+        "char_end": 736,
+        "exact_text": "במדרש פרשה ל\"ד ששאל אנטונינוס את רבינו מאימתי נשמה נתנה באדם משיצא ממעי אמו או עד שלא יצא אמר לו משיצא ממעי אמו אמר לו לאו משל אם תנוח בשר ג' ימים בלא מלח מיד הוא מסריח"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה ל״ד:י׳",
+      "sefaria_ref": "Bereshit Rabbah 34:10",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_34.10",
+      "canonical_excerpt_he": "...אָמַר מִנְּעֻרָיו כְּתִיב, מִשָּׁעָה שֶׁהוּא נִנְעָר לָצֵאת מִמְּעֵי אִמּוֹ. וְעוֹד שָׁאַל אַנְטוֹנִינוֹס אֶת רַבֵּנוּ, אָמַר לוֹ מֵאֵימָתַי נְשָׁמָה נִתְּנָה בָּאָדָם מִשֶּׁיָּצָא מִמְּעֵי אִמּוֹ אוֹ עַד שֶׁלֹא יָצָא מִמְּעֵי אִמּוֹ, אָמַר לוֹ מִשֶּׁיָּצָא מִמְּעֵי אִמּוֹ, אָמַר לוֹ לָאו, מָשָׁל אִם תַּנִּיחַ בָּשָׂר שְׁלשָׁה יָמִים בְּלֹא מֶלַח מִיָּד הוּא מַסְרִיחַ. וְהוֹדָה לוֹ רַבִּי, שֶׁהִשְׁוָה דַּעְתּוֹ לְדַעַת הַמִּקְרָא, שֶׁנֶּאֱמַר (איוב י, יב): חַיִּים וָחֶסֶד עָשִׂיתָ עִמָּדִי וּפְקֻדָּתְךָ שָׁמְרָה רוּחִי, מֵאֵימָתַי נָתַתָּ בִּי אֶת...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "במדרש הנוסח הוא 'אם תניח בשר' ולא 'תנוח', וכן 'עד שלא יצא ממעי אמו'"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-vayeshev-5673-01-s14-07"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+    },
+    {
+      "citation_id": "cit-vayeshev-5673-01-s14-08",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 924,
+        "char_end": 943,
+        "exact_text": "קמה אלומתי וגם נצבה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ז:ז׳",
+      "sefaria_ref": "Genesis 37:7",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.7",
+      "canonical_excerpt_he": "וְ֠הִנֵּ֠ה אֲנַ֜חְנוּ מְאַלְּמִ֤ים אֲלֻמִּים֙ בְּת֣וֹךְ הַשָּׂדֶ֔ה וְהִנֵּ֛ה קָ֥מָה אֲלֻמָּתִ֖י וְגַם־נִצָּ֑בָה וְהִנֵּ֤ה תְסֻבֶּ֙ינָה֙ אֲלֻמֹּ֣תֵיכֶ֔ם וַתִּֽשְׁתַּחֲוֶ֖יןָ לַאֲלֻמָּתִֽי׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "וגם נצבה שנשארת עומדת"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5673-01-s14-08"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5673-01-s14-10",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 978,
+        "char_end": 994,
+        "exact_text": "ויוסף הי' במצרים"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שמות א׳:ה׳",
+      "sefaria_ref": "Exodus 1:5",
+      "sefaria_url": "https://www.sefaria.org/Exodus_1.5",
+      "canonical_excerpt_he": "וַֽיְהִ֗י כׇּל־נֶ֛פֶשׁ יֹצְאֵ֥י יֶֽרֶךְ־יַעֲקֹ֖ב שִׁבְעִ֣ים נָ֑פֶשׁ וְיוֹסֵ֖ף הָיָ֥ה בְמִצְרָֽיִם׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5673-01-s14-10"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5673-01-s14-09",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 965,
+        "char_end": 1086,
+        "exact_text": "שפירש\"י שמות ויוסף הי' במצרים להודיעך צדקתו של יוסף הוא יוסף הרועה את צאן אביו הוא יוסף שהי' במצרים ונעשה מלך ועומד בצדקו"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י על שמות א׳:ה׳:א׳",
+      "sefaria_ref": "Rashi on Exodus 1:5:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Exodus_1.5.1",
+      "canonical_excerpt_he": "ויוסף היה במצרים. וַהֲלֹא הוּא וּבָנָיו הָיוּ בִּכְלַל שִׁבְעִים, וּמַה בָּא לְלַמְּדֵנוּ? וְכִי לֹא הָיִינוּ יוֹדְעִים שֶׁהוּא הָיָה בְּמִצְרַיִם? אֶלָּא לְהוֹדִיעֲךָ צִדְקָתוֹ שֶׁל יוֹסֵף, הוּא יוֹסֵף הָרוֹעֶה אֶת צֹאן אָבִיו, הוּא יוֹסֵף שֶׁהָיָה בְּמִצְרַיִם, וְנַעֲשָׂה מֶלֶךְ, וְעוֹמֵד בְּצִדְקוֹ (שמות רבה):",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5673-01-s14-09"
+      },
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "citation_id": "cit-vayeshev-5673-01-s14-11",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 1098,
+        "char_end": 1160,
+        "exact_text": "במדרש אתם כונסים פירות ואני כונס פירות שלכם רקוביו ושלי עומדין"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה פ״ד:י׳",
+      "sefaria_ref": "Bereshit Rabbah 84:10",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.10",
+      "canonical_excerpt_he": "...אֹמֵר. (בראשית לז, ז): וְהִנֵּה אֲנַחְנוּ מְאַלְּמִים אֲלֻמִּים, אַתֶּם כּוֹנְסִין פֵּרוֹת, וַאֲנִי כּוֹנֵס פֵּרוֹת, שֶׁלָּכֶם רְקֵיבִים וְשֶׁלִּי עוֹמְדִין. (בראשית לז, ז): וְהִנֵּה קָמָה אֲלֻמָּתִי וְגַם נִצָּבָה, רַבִּי לֵוִי וְרַבִּי אַחָא, רַבִּי לֵוִי אָמַר עֲתִידִין אַתֶּם לַעֲשׂוֹת אֱלִילִים אִלְמִים לִפְנֵי עֲגָלָיו שֶׁל יָרָבְעָם וְלֵאמֹר (שמות לב, ד): אֵלֶּה אֱלֹהֶיךָ יִשְׂרָאֵל. אָמַר רַב אַחָא עֲתִידִים אַתֶּם לְהַעֲלִים עָלַי דְבָרִים לִפְנֵי אַבָּא לוֹמַר (בראשית לז, לג): חַיָּה רָעָה אֲכָלָתְהוּ, וּמַאן קָאֵים לֵיהּ מִשְׁתִּיקוּתָא...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בדברי השם משמואל נדפס 'רקוביו' (ט\"ס במקום 'רקובים'), ובמדרש רבה הגרסה 'רקיבים'"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-vayeshev-5673-01-s14-11"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+    },
+    {
+      "citation_id": "cit-vayeshev-5673-01-s14-12",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 1277,
+        "char_end": 1315,
+        "exact_text": "והנה תסובנה אלומותיכם ותשתחוין לאלומתי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ז:ז׳",
+      "sefaria_ref": "Genesis 37:7",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.7",
+      "canonical_excerpt_he": "וְ֠הִנֵּ֠ה אֲנַ֜חְנוּ מְאַלְּמִ֤ים אֲלֻמִּים֙ בְּת֣וֹךְ הַשָּׂדֶ֔ה וְהִנֵּ֛ה קָ֥מָה אֲלֻמָּתִ֖י וְגַם־נִצָּ֑בָה וְהִנֵּ֤ה תְסֻבֶּ֙ינָה֙ אֲלֻמֹּ֣תֵיכֶ֔ם וַתִּֽשְׁתַּחֲוֶ֖יןָ לַאֲלֻמָּתִֽי׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5673-01-s14-12"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5673-01-s15-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 257,
+        "char_end": 295,
+        "exact_text": "והנה תסובנה אלומותיכם ותשתחוין לאלומתי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ז:ז׳",
+      "sefaria_ref": "Genesis 37:7",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.7",
+      "canonical_excerpt_he": "וְ֠הִנֵּ֠ה אֲנַ֜חְנוּ מְאַלְּמִ֤ים אֲלֻמִּים֙ בְּת֣וֹךְ הַשָּׂדֶ֔ה וְהִנֵּ֛ה קָ֥מָה אֲלֻמָּתִ֖י וְגַם־נִצָּ֑בָה וְהִנֵּ֤ה תְסֻבֶּ֙ינָה֙ אֲלֻמֹּ֣תֵיכֶ֔ם וַתִּֽשְׁתַּחֲוֶ֖יןָ לַאֲלֻמָּתִֽי׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5673-01-s15-01"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-vayeshev-5673-03-01",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "שמה עמידה וקיום שלא יפול ממעלתו",
+      "target_work": {
+        "sefer_he": "פסח והגדה",
+        "author_he": "רבי שמואל בורנשטיין מסוכטשוב",
+        "intellectual_stream": "intra_shem_mishmuel",
+        "stream_label_he": "שם משמואל במקומות אחרים"
+      },
+      "display_ref_he": "שם משמואל, פסח והגדה ט״ו:א׳–ד׳",
+      "sefaria_ref": "Shem MiShmuel, Passover 15:1-4",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Passover_15.1-4",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "...וממילא ההפרש נמי בדבר הקיום, כי מעשה האלקים הוא יהי' לעולם, אבל מעשה בו\"ד כשם שהוא עובר כך מעשיו עוברים, וע\"כ אף שכל מעשה השבטים לקשר כל הכחות להש\"י, אבל הי' רק מעשה בו\"ד שאין לו קיום, אך יוסף בנסיונו הגדול שהי' יצרו מתגבר עליו ונמתחה הקשת וחזרה וישב ולא עבר עבירה כשיצרו מתגבר עליו נותנים לו שכר כעושה מצוה והי' נחשב מעשה מצוה ממש, ובאשר ב\"נ נצטוו על עריות, הנה מעשיו שוב היו נחשבים מעשה שמים לפי הנחה הנ\"ל, ע\"כ שוב הי' למדתו קיום, וזהו קמה אלומתי וגם נצבה והנה תסובנה אלומותיכם ותשתחוין לאלומתי היינו שכל קיומם הוא באמצעות יוסף: ויש לומר...",
+      "relationship_type": "self_cross_reference",
+      "footnote_he": "בשני המקומות מפרש השם משמואל את חלום יוסף קמה אלומתי וגם נצבה והשתחווית אלומות האחים כתלות מעשיהם הזמניים של השבטים בכוח הקיום הנצחי של יוסף. כאן מתבאר שקיום זה נובע ממידת חי ומעשייה מתוך התלהבות המעוררת את כוח הנשמה על פני החומר החולף, ואילו בהגדה של פסח מבאר המחבר שמעשיו של יוסף זכו לקיום נצחי כמעשה אלוקים בזכות כבישת יצרו בניסיונו הגדול שנחשבה לו כמעשה מצווה ממש.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayeshev-5673-03-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 3,
+          "total": 9
+        },
+        "blind_target_thesis_he": "מעשה בשר ודם עובר כמותו ואילו יוסף בעמידתו בנסיון העריות נחשב כעושה מצוה ומעשה שמים הקיים לעד ודרכו קיום השבטים"
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL01",
+      "guiding_question_he": "מה בין ביסוס הקיום הנצחי של אלומת יוסף כאן על כוח הנשמה ומידת חי לבין ביסוסו במאמר פסח והגדה על עמידתו בניסיון?"
+    },
+    {
+      "parallel_id": "par-vayeshev-5673-03-02",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "והנה קמה אלומתי וגם נצבה",
+      "target_work": {
+        "sefer_he": "באר מים חיים",
+        "author_he": "אדמו\"רי החסידות",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית וחב\"ד"
+      },
+      "display_ref_he": "באר מים חיים, בראשית ל״ז:ז׳:ב׳",
+      "sefaria_ref": "Be'er Mayim Chaim, Genesis 37:7:2",
+      "sefaria_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_37.7.2",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "וזה אומרו והנה אנחנו מאלמים אלומים בתוך השדה פירוש שאנחנו מקשרים קשרים ומיחדין יחודים וזיווגים בתוך השדה שדה חקל תפוחין, ואמנם כי קמה אלומתי וגם נצבה כי בחינת יוסף היה בחינת צדיק יסוד עולם כנודע שעל כן (בראשית מ\"ט, כ\"ג) ותשב באיתן קשתו, והוא המקים לכל בחינת הקשר והזיווג להעמיד המלכות על תלה להיותה עטרת תפארת ביד ה'. וכפל הדברים לומר קמה אלומתי וגם נצבה כי הנה סובר שהמלכות לא יעדי מניה לעלמין עבור בחינת ברית קיימא שהיה בו והוא המקים לבחינת המלכות וקמה אלומתי עתה וגם נצבה לעלמי עלמיא והנה תסובינה אלומותיכם ותשתחוין וגו' כי כללות כל...",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "השם משמואל מפרש שהעמידה והקיום שבפסוק קמה אלומתי וגם נצבה מצביעים על שיוסף משמש מרכבה למידת חי המחייה ומקיימת גם את עבודת השבטים. הבאר מים חיים פונה לאותו כפל לשון ומבאר כי בחינת הצדיק יסוד עולם וברית קיימא שביוסף היא המקיימת את כל הקשרים והייחודים של האחים ומעמידה את בחינת המלכות בקביעות לעולמי עולמים.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayeshev-5673-03-02",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "בחינת יוסף צדיק יסוד עולם המקיים זיווג המלכות בברית קיימא ועל כן כפל קמה אלומתי עתה וגם נצבה לעלמי עלמיא וכל האלומות סובבות אליה"
+      },
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_37.7.2",
+      "guiding_question_he": "כיצד משלימה דרשת הבאר מים חיים על בחינת צדיק יסוד עולם המקים את המלכות את הסבר השם משמואל על קיום מעשי האדם בכוח יוסף?"
+    }
+  ],
+  "theme_memberships": []
+}

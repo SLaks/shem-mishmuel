@@ -1,0 +1,656 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "vayeshev-5672-03",
+  "volume_id": "bereishis",
+  "section_id": "vayeshev",
+  "sequence_in_year": 3,
+  "year": {
+    "hebrew": "תרע\"ב",
+    "numeric": 5672,
+    "historical_era": "pre_wwi_sochatchov",
+    "era_label_he": "לפני מלה\"ע א׳ – סוכטשוב (תר\"ע–תרע\"ד)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_vayeshev",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תרע\"ב"
+  },
+  "title": {
+    "header_he": "עזיבת השנאה כפסק דין של רצון טהור",
+    "dibur_hamatchil_he": "ועתה לכו ונהרגהו, יש לדקדק בלשון לכו כי לשון זירוז",
+    "subtitle_he": "משמעות הלשון ועתה לכו ונהרגהו והחובה שהדיין יעמוד מבחוץ לנגיעה האישית"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Vayeshev 2:10",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.2.10",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Vayeshev 2",
+    "maamar_index_in_chapter": 3,
+    "chapter_maamar_count": 6
+  },
+  "mavo": {
+    "summary_he": "המאמר מדייק מדוע אמרו האחים לכו ונהרגהו בלשון הליכה, בעוד שלשון זירוז למעשה היא עמידה או ביאה. בהסתמך על האבני נזר, האחים לא פעלו מתוך כעס ושנאה כלל אלא מתוך שיקול הדעת ורצון טהור שכן חייב יוסף בדין. לכן ציווה שמעון שיילכו ויתנתקו מבחינת השנאה שפסולה לדון, ויעמדו במידת הרצון וההצלה כדי לדון כדין. בסיום מביא הרבי מאלכסנדר שאפילו אי יכולת לסבול עוולה נחשבת נגיעה הפוסלת דיין.",
+    "opening_anchor": {
+      "display_ref_he": "בראשית ל״ז:כ׳",
+      "sefaria_ref": "Genesis 37:20",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.20",
+      "focus_quote_he": "ועתה לכו ונהרגהו"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "מדוע בעצת הריגת יוסף נאמר בלשון לכו, בעוד שלשון זירוז והתעוררות למעשה במקרא ובמשנה היא עמידה או ביאה?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          1
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "דיין אינו רשאי לפעול מתוך כעס, שנאה או פגיעה רגשית מן העוול, אלא לעמוד מבחוץ ברצון נקי לשם שמים. אפילו קנאה לתיקון עוול שבין אדם לחברו עלולה להיחשב נגיעה הפוסלת מן הדין.",
+      "intellectual_roots": [
+        "האבני נזר מסוכטשוב",
+        "האדמו\"ר הזקן מאלכסנדר",
+        "הרמב\"ן והאור החיים"
+      ]
+    },
+    "avodah_takeaway_he": "בעת שמתעוררת בלבו של האדם ביקורת או דחף להוכיח ולשפוט את הזולת, עליו לבדוק תחילה אם אינו פועל מתוך כעס או נגיעה אישית, ולהרחיק את עצמו מכל איבה קודם שיכריע."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayeshev 2:10",
+      "discourse_role": "opening_quote",
+      "source_raw": "ועתה לכו ונהרגהו, יש לדקדק בלשון לכו כי לשון זירוז והתעוררות לעשות דבר מצינו רק לשון עמידה כמו ועמד ואמר ובלשון חכמים בא לו לגרה בא לו לדופן השמאלית בא לו לעוקץ ועיין רמב\"ן ריש פ' חיי, ונראה עפ\"י מה שדקדק כ\"ק אבי אדומו\"ר זצללה\"ה בפסוק כי באפם הרגו איש וברצונם עקרו שור שפירש\"י רצו לעקור יוסף שנקרא שור, ודקדק הוא שלא הי' שם שום כעס ואיבה ושנאה ח\"ו רק כל מה שעשו הי' ברצון רק שדנוהו שהוא מחויב בכך כמו שכתבו המפרשים ז\"ל עכת\"ד, ובזה יש לפרש שאמר להם שמעון לכו היינו שילכו מהבחי' שהי' עד עתה שונאים אותו כי אוהב ושונא פסול לדון וילבשו רק רצון ויקיימו ושפטו העדה והצילו העדה ואז רק אז נוכל להרגהו, אבל כל זמן שאנחנו בכעס עליו אפי' עבור דבר שעשה עולה גדולה מאד מ\"מ אנו חשובים נוגעין בדבר, וכמו ששמעתי מכ\"ק אדמו\"ר הכהן הגדול זצללה\"ה מאלכסנדר שאמר שנוגע פסול לדין אפי' מחמת שאינו יכול לסבול העולה שעשה האחד לחבירו ג\"כ קרוי נוגע, רק צריך הדיין לעמוד לגמרי מבחוץ ודפח\"ח:",
+      "source_nikud": "וְעַתָּה לְכוּ וְנַהַרְגֵהוּ, יֵשׁ לְדַקְדֵּק בִּלְשׁוֹן לְכוּ כִּי לְשׁוֹן זֵירוּז וְהִתְעוֹרְרוּת לַעֲשׂוֹת דָּבָר מָצִינוּ רַק לְשׁוֹן עֲמִידָה כְּמוֹ וְעָמַד וְאָמַר וּבִלְשׁוֹן חֲכָמִים בָּא לוֹ לַגֵּרָה בָּא לוֹ לַדּוֹפֶן הַשְּׂמָאלִית בָּא לוֹ לְעוֹקֶץ וְעַיֵּין רמב\"ן רֵישׁ פ' חַיֵּי, וְנִרְאֶה עפ\"י מַה שֶׁדִּקְדֵּק כ\"ק אָבִי אדומו\"ר זצללה\"ה בַּפָּסוּק כִּי בְאַפָּם הָרְגוּ אִישׁ וּבִרְצוֹנָם עִקְּרוּ שׁוֹר שפירש\"י רָצוּ לַעֲקוֹר יוֹסֵף שֶׁנִּקְרָא שׁוֹר, וְדִקְדֵּק הוּא שֶׁלֹּא הָיָ' שָׁם שׁוּם כַּעַס וְאֵיבָה וְשִׂנְאָה ח\"ו רַק כׇּל מַה שֶׁעָשׂוּ הָיָ' בְּרָצוֹן רַק שֶׁדָּנוּהוּ שֶׁהוּא מְחוּיָּב בְּכָךְ כְּמוֹ שֶׁכָּתְבוּ הַמְפָרְשִׁים ז\"ל עכת\"ד, וּבָזֶה יֵשׁ לְפָרֵשׁ שֶׁאָמַר לָהֶם שִׁמְעוֹן לְכוּ הַיְינוּ שֶׁיֵּלְכוּ מֵהַבְּחִי' שֶׁהָיָ' עַד עַתָּה שׂוֹנְאִים אוֹתוֹ כִּי אוֹהֵב וְשׂוֹנֵא פָּסוּל לָדוּן וְיִלְבְּשׁוּ רַק רָצוֹן וִיקַיְּימוּ וְשָׁפְטוּ הָעֵדָה וְהִצִּילוּ הָעֵדָה וְאָז רַק אָז נוּכַל לַהֲרָגָהוּ, אֲבָל כׇּל זְמַן שֶׁאֲנַחְנוּ בְּכַעַס עָלָיו אֲפִי' עֲבוּר דָּבָר שֶׁעָשָׂה עַוְלָה גְּדוֹלָה מְאֹד מ\"מ אָנוּ חֲשׁוּבִים נוֹגְעִין בַּדָּבָר, וּכְמוֹ שֶׁשָּׁמַעְתִּי מכ\"ק אדמו\"ר הַכֹּהֵן הַגָּדוֹל זצללה\"ה מֵאֲלֶכְּסַנְדֶּר שֶׁאָמַר שֶׁנּוֹגֵעַ פָּסוּל לַדִּין אֲפִי' מֵחֲמַת שֶׁאֵינוֹ יָכוֹל לִסְבּוֹל הָעוֹלָה שֶׁעָשָׂה הָאֶחָד לַחֲבֵירוֹ ג\"כ קָרוּי נוֹגֵעַ, רַק צָרִיךְ הַדַּיָּין לַעֲמוֹד לְגַמְרֵי מִבַּחוּץ ודפח\"ח:",
+      "rashei_tevos": [
+        {
+          "char_start": 167,
+          "char_end": 172,
+          "abbr": "רמב\"ן",
+          "expanded_he": "רבי משה בן נחמן (הרמב\"ן)"
+        },
+        {
+          "char_start": 177,
+          "char_end": 179,
+          "abbr": "פ'",
+          "expanded_he": "פרשת"
+        },
+        {
+          "char_start": 191,
+          "char_end": 195,
+          "abbr": "עפ\"י",
+          "expanded_he": "על פי"
+        },
+        {
+          "char_start": 205,
+          "char_end": 208,
+          "abbr": "כ\"ק",
+          "expanded_he": "כבוד קדושת"
+        },
+        {
+          "char_start": 213,
+          "char_end": 220,
+          "abbr": "אדומו\"ר",
+          "expanded_he": "אדוני מורי ורבי"
+        },
+        {
+          "char_start": 221,
+          "char_end": 228,
+          "abbr": "זצללה\"ה",
+          "expanded_he": "זכר צדיק וקדוש לברכה לחיי העולם הבא"
+        },
+        {
+          "char_start": 269,
+          "char_end": 276,
+          "abbr": "שפירש\"י",
+          "expanded_he": "שפירש רש\"י (רבי שלמה יצחקי)"
+        },
+        {
+          "char_start": 344,
+          "char_end": 347,
+          "abbr": "ח\"ו",
+          "expanded_he": "חס ושלום"
+        },
+        {
+          "char_start": 415,
+          "char_end": 418,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 419,
+          "char_end": 424,
+          "abbr": "עכת\"ד",
+          "expanded_he": "עד כאן תוכן דבריו"
+        },
+        {
+          "char_start": 470,
+          "char_end": 476,
+          "abbr": "מהבחי'",
+          "expanded_he": "מהבחינת"
+        },
+        {
+          "char_start": 622,
+          "char_end": 626,
+          "abbr": "אפי'",
+          "expanded_he": "אפילו"
+        },
+        {
+          "char_start": 656,
+          "char_end": 659,
+          "abbr": "מ\"מ",
+          "expanded_he": "מכל מקום"
+        },
+        {
+          "char_start": 696,
+          "char_end": 700,
+          "abbr": "מכ\"ק",
+          "expanded_he": "מכבוד קדושת"
+        },
+        {
+          "char_start": 701,
+          "char_end": 707,
+          "abbr": "אדמו\"ר",
+          "expanded_he": "אדוני מורי ורבי"
+        },
+        {
+          "char_start": 719,
+          "char_end": 726,
+          "abbr": "זצללה\"ה",
+          "expanded_he": "זכר צדיק וקדוש לברכה לחיי העולם הבא"
+        },
+        {
+          "char_start": 757,
+          "char_end": 761,
+          "abbr": "אפי'",
+          "expanded_he": "אפילו"
+        },
+        {
+          "char_start": 807,
+          "char_end": 810,
+          "abbr": "ג\"כ",
+          "expanded_he": "גם כן"
+        },
+        {
+          "char_start": 854,
+          "char_end": 860,
+          "abbr": "ודפח\"ח",
+          "expanded_he": "ודברי פי חכם חן"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 16,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 33,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 36,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 36,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 183,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 235,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 268,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 301,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 424,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 454,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 457,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 592,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 682,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 816,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 820,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 860,
+            "replace_len": 1,
+            "text": "."
+          }
+        ],
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 184,
+            "step_he": "דיוק בלשון לכו ונהרגהו שבמקום אחר משמש לזירוז לשון עמידה"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 185,
+            "raw_end": 425,
+            "step_he": "הבאת דברי האבני נזר שהשבטים לא פעלו בכעס אלא ברצון ושיקול"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 426,
+            "raw_end": 593,
+            "step_he": "פירוש לכו היינו לכו מבחינת השנאה הפסולה לדון ותלבשו רצון טהור"
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 594,
+            "raw_end": 861,
+            "step_he": "דברי הרבי מאלכסנדר שאף חוסר סובלנות לעוולה נחשב נגיעה הפוסלת לדין"
+          }
+        ]
+      },
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "step_he": "ביאור לשון לכו שעיקרו הסתלקות מהשנאה ולבישת רצון נקי לדון",
+      "glosses_he": [
+        {
+          "char_start": 671,
+          "char_end": 682,
+          "phrase_he": "נוגעין בדבר",
+          "gloss_he": "בעלי עניין אישי או רגשי בתוצאות הדין הפסולים מלשפוט"
+        },
+        {
+          "char_start": 854,
+          "char_end": 860,
+          "phrase_he": "ודפח\"ח",
+          "gloss_he": "ראשי תיבות: ודברי פי חכם חן"
+        }
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-vayeshev-5672-01-s10-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 16,
+        "exact_text": "ועתה לכו ונהרגהו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "diyuk_wording",
+      "display_ref_he": "בראשית ל״ז:כ׳",
+      "sefaria_ref": "Genesis 37:20",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.20",
+      "canonical_excerpt_he": "וְעַתָּ֣ה ׀ לְכ֣וּ וְנַֽהַרְגֵ֗הוּ וְנַשְׁלִכֵ֙הוּ֙ בְּאַחַ֣ד הַבֹּר֔וֹת וְאָמַ֕רְנוּ חַיָּ֥ה רָעָ֖ה אֲכָלָ֑תְהוּ וְנִרְאֶ֕ה מַה־יִּהְי֖וּ חֲלֹמֹתָֽיו׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "לְכ֣וּ וְנַֽהַרְגֵ֗הוּ"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5672-01-s10-01"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5672-01-s10-02",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 95,
+        "char_end": 104,
+        "exact_text": "ועמד ואמר"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "דברים כ״ה:ח׳",
+      "sefaria_ref": "Deuteronomy 25:8",
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_25.8",
+      "canonical_excerpt_he": "וְקָֽרְאוּ־ל֥וֹ זִקְנֵי־עִיר֖וֹ וְדִבְּר֣וּ אֵלָ֑יו וְעָמַ֣ד וְאָמַ֔ר לֹ֥א חָפַ֖צְתִּי לְקַחְתָּֽהּ׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5672-01-s10-02"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5672-01-s10-03",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 118,
+        "char_end": 160,
+        "exact_text": "בא לו לגרה בא לו לדופן השמאלית בא לו לעוקץ"
+      },
+      "category": "mishnah_tosefta",
+      "citation_mode": "composite_quote",
+      "usage_role": "diyuk_wording",
+      "display_ref_he": "משנה תמיד ד׳:ג׳",
+      "sefaria_ref": "Mishnah Tamid 4:3",
+      "sefaria_url": "https://www.sefaria.org/Mishnah_Tamid_4.3",
+      "canonical_excerpt_he": "...מִמְּקוֹמָהּ. נָקַב אֶת הֶחָזֶה וּנְתָנוֹ לְמִי שֶׁזָּכָה בוֹ. עָלָה לַדֹּפֶן הַיְמָנִית, הָיָה חוֹתֵךְ וְיוֹרֵד עַד הַשִּׁדְרָה, וְלֹא הָיָה נוֹגֵעַ בַּשִּׁדְרָה, עַד שֶׁהוּא מַגִּיעַ לִשְׁתֵּי צְלָעוֹת רַכּוֹת. חֲתָכָהּ וּנְתָנָהּ לְמִי שֶׁזָּכָה בָהּ, וְהַכָּבֵד תְּלוּיָה בָהּ. בָּא לוֹ לַגֵּרָה, וְהִנִּיחַ בָּהּ שְׁתֵּי צְלָעוֹת מִכָּאן וּשְׁתֵּי צְלָעוֹת מִכָּאן. חֲתָכָהּ וּנְתָנָהּ לְמִי שֶׁזָּכָה בָהּ, וְהַקָּנֶה וְהַלֵּב וְהָרֵאָה תְּלוּיִם בָּהּ. בָּא לוֹ לַדֹּפֶן הַשְּׂמָאלִית, וְהִנִּיחַ בָּהּ שְׁתֵּי צְלָעוֹת רַכּוֹת מִלְמַעְלָן וּשְׁתֵּי...",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "במקור מופיעות שתי הדוגמאות הראשונות ('בא לו לגרה' ו'בא לו לדפן השמאלית' בכתיב חסר לעומת 'לדופן'), והקטע נקטע ב'וכך...' לפני 'בא לו לעוקץ' בהמשך המשנה.",
+        "diyuk_phrase_he": "בָּא לוֹ לַגֵּרָה,"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-vayeshev-5672-01-s10-03"
+      },
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Torat Emet 357",
+      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads"
+    },
+    {
+      "citation_id": "cit-vayeshev-5672-01-s10-04",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 167,
+        "char_end": 183,
+        "exact_text": "רמב\"ן ריש פ' חיי"
+      },
+      "category": "rishonim",
+      "citation_mode": "explicit_locus",
+      "usage_role": "diyuk_wording",
+      "display_ref_he": "רמב\"ן על בראשית כ״ג:ב׳:א׳",
+      "sefaria_ref": "Ramban on Genesis 23:2:1",
+      "sefaria_url": "https://www.sefaria.org/Ramban_on_Genesis_23.2.1",
+      "canonical_excerpt_he": "וַיָּבֹא אַבְרָהָם לְשׁוֹן רַשִׁ\"י (רש\"י על בראשית כ\"ג:ב') מִבְּאֵר שֶׁבַע, וְאֵין זֶה לוֹמַר שֶׁהָיָה עוֹמֵד שָׁם מִמָּה שֶׁכָּתוּב (בראשית כ\"ב:י\"ט) \"וַיֵּשֶׁב אַבְרָהָם בִּבְאֵר שָׁבַע\", כִּי אֵיךְ תִּהְיֶה שָׂרָה בְּחֶבְרוֹן. אֲבָל הַכַּוָּנָה לוֹמַר שֶׁהָלַךְ שָׁם בַּיּוֹם לְצָרְכּוֹ, וְשָׁמַע בְּמִיתַת שָׂרָה, וּבָא מִשָּׁם לִסְפֹּד לָהּ וְלִבְכּוֹתָהּ. וּלְשׁוֹן רַבּוֹתֵינוּ (ב\"ר נח ה) מֵהַר הַמֹּרִיָּה בָּא. וְכֵן הוּא לְפִי הַמִּדְרָשׁ שֶׁכְּתָבוֹ הָרַב (רש\"י כאן), כִּי שָׁמְעָה בָּעֲקֵדָה וּפָרְחָה נִשְׁמָתָהּ. וְהַנִּרְאֶה בָּעֲקֵדָה...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5672-01-s10-04"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC0",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/"
+    },
+    {
+      "citation_id": "cit-vayeshev-5672-01-s10-05",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 235,
+        "char_end": 268,
+        "exact_text": "כי באפם הרגו איש וברצונם עקרו שור"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "diyuk_wording",
+      "display_ref_he": "בראשית מ״ט:ו׳",
+      "sefaria_ref": "Genesis 49:6",
+      "sefaria_url": "https://www.sefaria.org/Genesis_49.6",
+      "canonical_excerpt_he": "בְּסֹדָם֙ אַל־תָּבֹ֣א נַפְשִׁ֔י בִּקְהָלָ֖ם אַל־תֵּחַ֣ד כְּבֹדִ֑י כִּ֤י בְאַפָּם֙ הָ֣רְגוּ אִ֔ישׁ וּבִרְצֹנָ֖ם עִקְּרוּ־שֽׁוֹר׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "כִּ֤י בְאַפָּם֙ הָ֣רְגוּ אִ֔ישׁ"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5672-01-s10-05"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5672-01-s10-06",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 277,
+        "char_end": 301,
+        "exact_text": "רצו לעקור יוסף שנקרא שור"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "diyuk_wording",
+      "display_ref_he": "רש\"י על בראשית מ״ט:ו׳:ו׳",
+      "sefaria_ref": "Rashi on Genesis 49:6:6",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_49.6.6",
+      "canonical_excerpt_he": "וברצנם עקרו שור. רָצוּ לַעֲקֹר אֶת יוֹסֵף שֶׁנִּקְרָא שׁוֹר, שֶׁנֶּאֱמַר בְּכוֹר שׁוֹרוֹ הָדָר לוֹ (דברים ל\"ג). עִקְּרוּ אשרי\"טיר בְּלַעַז, לְשׁוֹן אֶת סוּסֵיהֶם תְּעַקֵּר (יהושע י\"א):",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": false,
+        "diyuk_phrase_he": "יוֹסֵף שֶׁנִּקְרָא שׁוֹר,"
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5672-01-s10-06"
+      },
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+    },
+    {
+      "citation_id": "cit-vag-vayeshev-5672-01-10-055",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 303,
+        "char_end": 424,
+        "exact_text": "ודקדק הוא שלא הי' שם שום כעס ואיבה ושנאה ח\"ו רק כל מה שעשו הי' ברצון רק שדנוהו שהוא מחויב בכך כמו שכתבו המפרשים ז\"ל עכת\"ד"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "diyuk_wording",
+      "display_ref_he": "אור החיים על בראשית ל״ז:כ׳:ד׳",
+      "sefaria_ref": "Or HaChaim on Genesis 37:20:4",
+      "sefaria_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis_37.20.4",
+      "canonical_excerpt_he": "...יחד שבזה אין חיוב לכלן כמו שכתבנו, אבל לדין השמים הם פטורים מטעם שידעו נאמנה כי הוא בקש להרגם. וכל זה הוא סבת הסבות לעשות ה׳ אשר זמם. ואולי שרמזו בדבריהם שיעשו תשובה לבסוף ואין לך דבר שעומד בפני התשובה, והוא אמרו ועתה, ואמרו זכרונם לברכה (בראשית רבה פרק כא) ואין ועתה אלא תשובה, וזה דרך דרש.",
+      "attribution_note_he": "באור החיים הקדוש (בראשית ל\"ז:כ׳:ד׳, וכן בספורנו ל\"ז:י\"ח) מבואר שהשבטים דנו את יוסף על פי דין כמחויב מיתה ולא מתוך שנאה גרידא.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "באור החיים כאן מופיע היסוד ההלכתי שהאחים החזיקוהו כרודף (שידעו נאמנה כי הוא בקש להרגם) ולכן הם פטורים בדין שמים, אולם קטע זה עוסק בפטור האחים בדיני אדם (אין חיוב לכלן) ובדין שמים ובתשובה, ואינו נוקט בלשון מפורשת שדנוהו לחובה."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.88,
+        "audit_id": "aud-cit-vag-vayeshev-5672-01-10-055"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC0",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/"
+    },
+    {
+      "citation_id": "cit-vayeshev-5672-01-s10-08",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 548,
+        "char_end": 570,
+        "exact_text": "ושפטו העדה והצילו העדה"
+      },
+      "category": "tanach",
+      "citation_mode": "composite_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "במדבר ל״ה:כ״ד–כ״ה",
+      "sefaria_ref": "Numbers 35:24-25",
+      "sefaria_url": "https://www.sefaria.org/Numbers_35.24",
+      "canonical_excerpt_he": "וְשָֽׁפְטוּ֙ הָֽעֵדָ֔ה בֵּ֚ין הַמַּכֶּ֔ה וּבֵ֖ין גֹּאֵ֣ל הַדָּ֑ם עַ֥ל הַמִּשְׁפָּטִ֖ים הָאֵֽלֶּה׃ וְהִצִּ֨ילוּ הָעֵדָ֜ה אֶת־הָרֹצֵ֗חַ מִיַּד֮ גֹּאֵ֣ל הַדָּם֒ וְהֵשִׁ֤יבוּ אֹתוֹ֙ הָֽעֵדָ֔ה אֶל־עִ֥יר מִקְלָט֖וֹ אֲשֶׁר־נָ֣ס שָׁ֑מָּה וְיָ֣שַׁב בָּ֗הּ עַד־מוֹת֙ הַכֹּהֵ֣ן הַגָּדֹ֔ל אֲשֶׁר־מָשַׁ֥ח אֹת֖וֹ בְּשֶׁ֥מֶן הַקֹּֽדֶשׁ׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5672-01-s10-08"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-vayeshev-5672-03-01",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "יש לדקדק בלשון לכו",
+      "target_work": {
+        "sefer_he": "ישמח משה",
+        "author_he": "אדמו\"רי החסידות",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית וחב\"ד"
+      },
+      "display_ref_he": "ישמח משה, וישב ט״ז:א׳",
+      "sefaria_ref": "Yismach Moshe, Vayeshev 16:1",
+      "sefaria_url": "https://www.sefaria.org/Yismach_Moshe,_Vayeshev_16.1",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "ויראו אותו מרחוק וגו' ויתנכלו אותו להמיתו (בראשית לז יח), ויאמרו איש אל אחיו הנה בעל החלומות הלזה בא (בראשית לז יט), ועתה לכו ונהרגהו (בראשית לז כ). הנה הדקדוקים רבו. ונראה לפרש הכתובים ולהתנצל בעד שבטי יה, וגם בעד יוסף הצדיק, כי כבר כתבתי שיוסף לפי דעתו בצדקו והם בדעתם בצדקתם, כי היו מחולקים בדין אם יצאו מכלל בני נח או לא וכמ\"ש לעיל, ולפי דעתם הוציא יוסף דבה בחנם, ולכך התירו לשנוא אותו, כדין הרואה בחבירו שעבר עבירת לאו, ובפרט אם שינה ושילש בה. והנה אמרו רז\"ל במסכת ברכות (דף נ\"ה ע\"ב) לאדם טוב אין מראין לו חלום טוב, ולאדם רע אין מראין...",
+      "relationship_type": "dialectical_contrast",
+      "footnote_he": "במאמרנו נדרש הדיוק בלשון לכו ונהרגהו שדרשו מן האחים להתרחק ולצאת מרגש השנאה, כי דיין הפועל מתוך כעס או פגיעה רגשית פסול מן הדין ועליו לעמוד ברצון טהור לשם שמים. לעומת זאת, הישמח משה מפרש שלפי דעת האחים בדין בני נח הוציא יוסף דיבה בחינם ולכן התירו לעצמם לשנוא אותו כדין הרואה בחברו שעבר עבירה.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayeshev-5672-03-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "יישוב הפסוקים ועתה לכו ונהרגהו מלמד שהשבטים נחלקו עם יוסף בדין וחשבו שהוציא דיבה ולכן התירו לעצמם לשנאו כעובר עבירה"
+      },
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Yismach_Moshe,_Vayeshev_16.1",
+      "guiding_question_he": "מה בין לימוד הזכות של הישמח משה שהאחים התירו לעצמם לשנוא את יוסף כדין חוטא לבין דרישת השם משמואל לעזוב את השנאה קודם הדין?"
+    },
+    {
+      "parallel_id": "par-vayeshev-5672-03-02",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "לשון זירוז והתעוררות לעשות דבר",
+      "target_work": {
+        "sefer_he": "כלי יקר",
+        "author_he": "ראשונים ופוסקים",
+        "intellectual_stream": "parshanut_aggadah",
+        "stream_label_he": "פרשנות המקרא ואגדתא"
+      },
+      "display_ref_he": "כלי יקר על בראשית ל״ז:כ״ו:ב׳",
+      "sefaria_ref": "Kli Yakar on Genesis 37:26:2",
+      "sefaria_url": "https://www.sefaria.org/Kli_Yakar_on_Genesis_37.26.2",
+      "source_provider": "sefaria",
+      "source_license": "CC0",
+      "target_excerpt_he": "...עַל כֵּן נֶאֱמַר ״וּבְטֶרֶם יִקְרַב אֲלֵיהֶם וַיִּתְנַכְּלוּ אֹתוֹ לַהֲמִיתוֹ״ (בראשית לז יח), לְפִי שֶׁהַבָּא לְהָרְגְךָ הַשְׁכֵּם לְהָרְגוֹ, זֶהוּ שֶׁאָמַר: וּבְטֶרֶם יִקְרַב הוּא אֲלֵיהֶם לְהָרְגָם, הִתְנַכְּלוּ לַהֲמִיתוֹ קֹדֶם, וּבְטֶרֶם יִקְרַב הוּא אֲלֵיהֶם. זֶהוּ שֶׁאָמַר ״וְעַתָּה לְכוּ וְנַהַרְגֵהוּ״ (בראשית לז כ), מַהוּ ״וְעַתָּה״? אֶלָּא עַתָּה תֵּכֶף וּמִיָּד, בְּטֶרֶם יִקְרַב הוּא אֵלֵינוּ, וְזֶה פֵּרוּשׁ יָקָר. וּלְמַעְלָה בֵּאַרְנוּ פָּסוּק זֶה בְּדֶרֶךְ אַחֵר בְּפָסוּק ״וַיָּבֵא יוֹסֵף אֶת דִּבָּתָם״ (בראשית לז ב)....",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "השם משמואל מדקדק בלשון לכו שלא נאמרה כזירוז חיצוני אלא כעקירת עצמם מתוך השנאה קודם שישפטו את יוסף. הכלי יקר פונה אל המילה הסמוכה ועתה ומבאר כי לפי שיטתם חששו שיוסף בא להורגם ולכן אמרו לנהוג בו מיד מדין הבא להורגך השכם להורגו, בטרם יקרב אליהם.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayeshev-5672-03-02",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "פירוש ובטרם יקרב אליהם ועתה לכו ונהרגהו על פי הדין של הבא להרגך השכם להרגו, שתיבת ועתה מלמדת למהר ולהרוג את יוסף תכף ומיד קודם שיקרב אליהם."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/",
+      "one_line_note_he": "השם משמואל מדקדק בלשון לכו שלא נאמרה כזירוז חיצוני אלא כעקירת עצמם מתוך השנאה קודם שישפטו את יוסף"
+    }
+  ],
+  "theme_memberships": [
+    {
+      "theme_id": "auto-theme-top-0222",
+      "centrality": "core",
+      "distinctive_contribution_he": "עזיבת השנאה כפסק דין של רצון טהור"
+    }
+  ]
+}

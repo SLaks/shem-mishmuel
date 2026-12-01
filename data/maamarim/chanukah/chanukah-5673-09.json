@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0",
   "maamar_id": "chanukah-5673-09",
   "volume_id": "moadim",
   "section_id": "chanukah",
@@ -13,33 +13,36 @@
   "occasion": {
     "tags": [
       "yemei_chanukah",
-      "zot_chanukah"
+      "ner_7_chanukah"
     ],
-    "label_he": "זאת חנוכה"
+    "label_he": "ליל ז'"
   },
   "title": {
-    "header_he": "זאת חנוכה: כינוס כל האורות והמשכת הנס אל תוך הטבע",
-    "subtitle_he": "טעם קריאת היום השמיני בשם זאת חנוכה והכללת שש מידות הרחמים האחרונות",
-    "dibur_hamatchil_he": "במה שרגילין לקרוא את יום השמיני דחנוכה זאת חנוכה, נראה כי פירוש ה"
+    "header_he": "נר חנוכה בשמאל: דחיית קליפת הגאות שבולעת את האור",
+    "subtitle_he": "כיצד שב אור נר חנוכה לדחות את חושך יוון לאחר שנטלו החשמונאים את העזות לקדושה",
+    "dibur_hamatchil_he": "מזוזה בימין ונר חנוכה בשמאל, ונראה דהנה אמרו ז\"ל שמאל דוחה וימין "
   },
   "provenance": {
-    "sefaria_ref": "Shem MiShmuel, Chanukah 17",
-    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_17",
-    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934"
+    "sefaria_ref": "Shem MiShmuel, Chanukah 15",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.15",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Chanukah 15",
+    "maamar_index_in_chapter": 1,
+    "chapter_maamar_count": 1
   },
   "mavo": {
-    "summary_he": "המאמר הקצר עומד על המנהג לקרוא ליום השמיני של חנוכה בשם 'זאת חנוכה'. ברובד הראשון מבאר הרבי על פי חנוכת הנשיאים ('זאת חנוכת המזבח') ועל פי סידור האריז\"ל שמידת 'זאת' היא בחינת 'כנישו דכל נהורין' האוספת וכוללת את כל ההארות הקודמות כאחת, ושביום השמיני נכללות יחד שש מידות הרחמים האחרונות (מ'נוצר חסד' עד 'ונקה'). ברובד העמוק יותר מוסיף הרבי כי בעוד שמספר שבעה מורה על הנהגת הטבע ומספר שמונה על מה שלמעלה מן הטבע, הרי ייחודו של היום השמיני בחנוכה הוא להמשיך את הארת הנס שמעל השבעה אל תוך שבעת ימי הטבע (ולכן כלולות בו דווקא שש מידות הרחמים כנגד ששת ימי המעשה).",
+    "summary_he": "המאמר פותח בהלכה 'מזוזה בימין ונר חנוכה בשמאל' ומבאר שמזוזה בימין היא בחינת 'ימין מקרבת' ונר חנוכה בשמאל הוא בחינת 'שמאל דוחה' ('מעט אור ידחה הרבה חושך'). על כך מקשה הרבי מתוך דברי הזוהר הקדוש שיש קליפות הנקראות 'עננין חשוכין' (כשבע הפרות הרעות שבחלום פרעה) שהאור הנכנס בהן נטבע ונבלע – וזוהי קליפת הגאות והעזות של יוון המתגאה עוד יותר מכל הארה אלוקית, ואם כן כיצד ניתן לדחותה באור? התירוץ הוא שמשנטלו החשמונאים את כוח העזות והגאות אל הקדושה כדי להרהיב עוז להילחם במעטים מול רבים, נשבר תוקפה של הקליפה ושוב אינה מסוגלת להטביע את האור, ומאז לדורות פועל נר חנוכה בשמאל לדחות את הגאות ואף לטהרה לעוז דקדושה.",
     "opening_anchor": {
-      "display_ref_he": "במדבר ז׳:פ״ד",
-      "sefaria_ref": "Numbers 7:84",
-      "sefaria_url": "https://www.sefaria.org/Numbers_7.84",
-      "focus_quote_he": "זאת חנוכת המזבח"
+      "display_ref_he": "שבת כ״ב ע״א",
+      "sefaria_ref": "Shabbat 22a:4",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_22a.4",
+      "focus_quote_he": "נר חנוכה משמאל ומזוזה מימין"
     },
     "kushyos": [
       {
         "kushya_id": "k1",
         "label_he": "קושיא א׳",
-        "question_he": "מהו הטעם הפנימי לשם השגור בפי ישראל לכנות את היום השמיני דחנוכה בשם 'זאת חנוכה', ומדוע לפי סידור האריז\"ל נכללות ביום השמיני שש מידות הרחמים האחרונות בבת אחת?",
+        "question_he": "אם עניין נר חנוכה בשמאל הוא 'שמאל דוחה' לדחות את החושך באור, כיצד הועיל האור לדחות את קליפת הגאות והעזות של יוון – והלא בזוהר הקדוש מבואר שקליפה זו ('עננין חשוכין', כשבע הפרות הרעות) בולעת ומטביעה את האור הבא לתוכה ומתגאה ממנו עוד יותר?",
         "raised_in_seg": 2,
         "resolved_in_segs": [
           2
@@ -47,145 +50,155 @@
       }
     ],
     "core_yesod": {
-      "statement_he": "מידת 'זאת' (מלכות) אוספת את כל אורות ימי החנוכה ומורידה את האור האלוקי שמעל הטבע (בחינת שמונה) להאיר בתוך הנהגת הטבע וששת ימי המעשה (בחינת שבעה ושש המידות האחרונות).",
+      "statement_he": "קליפת הגאות והעזות בולעת כל הארה רוחנית כל עוד כוח העזות נמצא ברשותה בשלמות; אך משעה ששאבו החשמונאים את שורש העזות אל מסירות הנפש דקדושה, ניטל ארסה של הקליפה ושב הכלל 'מעט אור ידחה הרבה חושך' לפעול בעוז גם כלפיה.",
       "intellectual_roots": [
-        "קבלה (זוהר הקדוש וסידור האריז\"ל)",
-        "מהר\"ל מפראג",
+        "קבלה (זוהר הקדוש)",
         "תורת סוכטשוב"
       ],
       "halacha_to_chassidus_bridge": {
-        "halachic_topic_he": "קריאת 'זאת חנוכת המזבח' ביום השמיני דחנוכה (וכן בי\"ג בניסן בסידורים)",
-        "source_ref_he": "מגילה ל״א ע״א; סידור האריז\"ל",
-        "conceptual_translation_he": "כשם שלאחר פירוט קרבנות י\"ב הנשיאים בא הכלל 'זאת חנוכת המזבח' המאחד את כולם, כך היום השמיני דחנוכה אוסף את כל אורות הימים ומוריד את ההארה הניסית לתוך מערכת הטבע."
+        "halachic_topic_he": "קביעת מזוזה בימין הפתח והנחת נר חנוכה בשמאל הפתח",
+        "source_ref_he": "שבת כ״ב ע״א; סוטה מ״ז ע״א",
+        "conceptual_translation_he": "מזוזה בימין (קבלת עול מלכות שמים בקריאת שמע) היא 'ימין מקרבת', ונר חנוכה בשמאל הוא 'שמאל דוחה' הדוחה ומברר את קליפת הגאות והעזות לאחר שהוכנעה בשורשה בידי החשמונאים."
       }
     },
-    "avodah_takeaway_he": "תכלית האורות העליונים שזוכה להם האדם בימי חנוכה אינה שיישארו מופשטים מעל החיים, אלא שביום החותם ('זאת חנוכה') ימשיך ויקבע את הארת הקדושה בתוך שגרת הטבע וימי המעשה."
+    "avodah_takeaway_he": "כדי שאור התורה והמצוות לא ייבלע חלילה בגבהות הלב של האדם, עליו להקדים ולהפנות את כל תוקף עזות נפשו למסירות ולקבלת עול הקדושה, ואז יאיר בו נר המצווה לדחות כל גאווה ופסולת."
   },
   "segments": [
     {
       "seg_index": 1,
-      "sefaria_segment_ref": "Shem MiShmuel, Chanukah 17:1",
+      "sefaria_segment_ref": "Shem MiShmuel, Chanukah 15:1",
       "discourse_role": "year_header",
-      "resolves_kushya_ids": [],
-      "source_raw": "זאת חנוכה",
-      "source_nikud": "זֹאת חֲנוּכָּה",
+      "source_raw": "ליל ז'",
+      "source_nikud": "לֵיל ז'",
       "rashei_tevos": [],
-      "biur_he": "מאמר ליום השמיני דחנוכה – 'זאת חנוכה', שנת תרע\"ג."
+      "resolves_kushya_ids": []
     },
     {
       "seg_index": 2,
-      "sefaria_segment_ref": "Shem MiShmuel, Chanukah 17:2",
+      "sefaria_segment_ref": "Shem MiShmuel, Chanukah 15:2",
       "discourse_role": "tirutz",
+      "source_raw": "מזוזה בימין ונר חנוכה בשמאל, ונראה דהנה אמרו ז\"ל שמאל דוחה וימין מקרבת, ומזוזה בימין מורה על ימין מקרבת שבה פרשת ק\"ש שמע והי' אם שמוע, נר חנוכה בשמאל מורה על שמאל דוחה כאמרם ז\"ל מעט אור ידחה רב חושך, אך הנה איתא בזוה\"ק כי יש קליפות הנקראין עננין חשוכין שהאור שבא בהן נטבע ורומז לזה שבע פרות הרעות שבחלום פרעה שלא נודע כי באו אל קרבנה, וכתבנו במק\"א שהיא קליפת הגיאות והעזות שכל מה שבא בו הארה אלקית משיג יותר גיאות ויותר עזות, וא\"כ לנגד קליפה זו לא נוכל לדחותה באור, וע\"כ ביוונים שכל ענינם הי' גיאות ועזות לא הי' בדין לדחותם באור, אך באשר לולא שהי' שולטת בעולם קליפת העזות והגיאות לא הי' באפשר שירהבו איזה אנשים להלחם נגד חיל כבד כזה, ורק קליפת הגיאות והעזות עמד אז לימינם לרהוב עוז בנפשם, א\"כ נתקן ונתעלה מדת הגיאות והעזות שהשתמשו בו לקדושה, ושוב אין קליפת הגיאות כ\"כ קשה ושוב אין זה מטביע את האור ושוב יכול האור להדחות את החושך, וע\"כ גם לדורות בחנוכה אור הנר חנוכה נעשה לשמאל דוחה את קליפת הגיאות והעזות, ועוד מטהרתו מהפסולת ומקרבתו לקדושה לדרוך נפשו עוז לקבל על עצמו להלאה בתוספות כח ובהתלהבות יתירה:",
+      "source_nikud": "מְזוּזָה בְּיָמִין וְנֵר חֲנוּכָּה בִּשְׂמֹאל, וְנִרְאֶה דְּהִנֵּה אָמְרוּ ז\"ל שְׂמֹאל דּוֹחָה וְיָמִין מְקָרֶבֶת, וּמְזוּזָה בְּיָמִין מוֹרֶה עַל יָמִין מְקָרֶבֶת שֶׁבָּהּ פָּרָשַׁת ק\"ש שְׁמַע וְהָיָ' אִם שָׁמוֹעַ, נֵר חֲנוּכָּה בִּשְׂמֹאל מוֹרֶה עַל שְׂמֹאל דּוֹחֶה כְּאׇמְרָם ז\"ל מְעַט אוֹר יִדְחֶה רַב חוֹשֶׁךְ, אַךְ הִנֵּה אִיתָא בזוה\"ק כִּי יֵשׁ קְלִיפּוֹת הַנִּקְרָאִין עֲנָנִין חֲשׁוּכִין שֶׁהָאוֹר שֶׁבָּא בָּהֶן נִטְבַּע וְרוֹמֵז לָזֶה שֶׁבַע פֵּרוֹת הָרָעוֹת שֶׁבַּחֲלוֹם פַּרְעֹה שֶׁלֹּא נוֹדַע כִּי בָאוּ אֶל קִרְבֶּנָה, וְכָתַבְנוּ במק\"א שֶׁהִיא קְלִיפַּת הַגֵּיאוּת וְהָעַזּוּת שֶׁכׇּל מַה שֶׁבָּא בּוֹ הֶאָרָה אֱלֹקִית מַשִּׂיג יוֹתֵר גֵּיאוּת וְיוֹתֵר עַזּוּת, וא\"כ לְנֶגֶד קְלִיפָּה זוֹ לֹא נוּכַל לִדְחוֹתָהּ בְּאוֹר, וע\"כ בַּיְּוָונִים שֶׁכׇּל עִנְיָנָם הָיָ' גֵּיאוּת וְעַזּוּת לֹא הָיָ' בַּדִּין לִדְחוֹתָם בְּאוֹר, אַךְ בַּאֲשֶׁר לוּלֵא שֶׁהָיָ' שׁוֹלֶטֶת בָּעוֹלָם קְלִיפַּת הָעַזּוּת וְהַגֵּיאוּת לֹא הָיָ' בְּאֶפְשָׁר שֶׁיִּרְהֲבוּ אֵיזֶה אֲנָשִׁים לְהִלָּחֵם נֶגֶד חַיִל כָּבֵד כָּזֶה, וְרַק קְלִיפַּת הַגֵּיאוּת וְהָעַזּוּת עָמַד אָז לִימִינָם לִרְהוֹב עוֹז בְּנַפְשָׁם, א\"כ נִתְקַן וְנִתְעַלָּה מִדַּת הַגֵּיאוּת וְהָעַזּוּת שֶׁהִשְׁתַּמְּשׁוּ בּוֹ לִקְדוּשָּׁה, וְשׁוּב אֵין קְלִיפַּת הַגֵּיאוּת כ\"כ קָשֶׁה וְשׁוּב אֵין זֶה מַטְבִּיעַ אֶת הָאוֹר וְשׁוּב יָכוֹל הָאוֹר לְהִדָּחוֹת אֶת הַחוֹשֶׁךְ, וע\"כ גַּם לְדוֹרוֹת בַּחֲנוּכָּה אוֹר הַנֵּר חֲנוּכָּה נַעֲשֶׂה לִשְׂמֹאל דּוֹחֶה אֶת קְלִיפַּת הַגֵּיאוּת וְהָעַזּוּת, וְעוֹד מְטַהַרְתּוֹ מֵהַפְּסוֹלֶת וּמְקָרַבְתּוֹ לִקְדוּשָּׁה לִדְרוֹךְ נַפְשׁוֹ עוֹז לְקַבֵּל עַל עַצְמוֹ לְהַלֵּאָה בְּתוֹסְפוֹת כֹּחַ וּבְהִתְלַהֲבוּת יְתֵירָה:",
+      "rashei_tevos": [
+        {
+          "char_start": 45,
+          "char_end": 48,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 113,
+          "char_end": 116,
+          "abbr": "ק\"ש",
+          "expanded_he": "קריאת שמע"
+        },
+        {
+          "char_start": 174,
+          "char_end": 177,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 212,
+          "char_end": 218,
+          "abbr": "בזוה\"ק",
+          "expanded_he": "בזוהר הקדוש"
+        },
+        {
+          "char_start": 342,
+          "char_end": 347,
+          "abbr": "במק\"א",
+          "expanded_he": "במקום אחר"
+        },
+        {
+          "char_start": 426,
+          "char_end": 430,
+          "abbr": "וא\"כ",
+          "expanded_he": "ואם כן"
+        },
+        {
+          "char_start": 466,
+          "char_end": 470,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 689,
+          "char_end": 692,
+          "abbr": "א\"כ",
+          "expanded_he": "אם כן"
+        },
+        {
+          "char_start": 764,
+          "char_end": 767,
+          "abbr": "כ\"כ",
+          "expanded_he": "כל כך"
+        },
+        {
+          "char_start": 830,
+          "char_end": 834,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        }
+      ],
       "resolves_kushya_ids": [
         "k1"
       ],
-      "source_raw": "במה שרגילין לקרוא את יום השמיני דחנוכה זאת חנוכה, נראה כי פירוש הפשוט, כמו בחנוכת הנשיאים שאחר שפרט כל אחד ואחד לבדו חזר וכלל את כולם כאחד, וידוע מדת זאת כי הוא כנישו דכל נהורין ואיתא בסידורין לאמור בכל יום מימי ניסן נשיא ליום וביום י\"ג פרשת זאת חנוכת המזבח, ובודאי הוא מטעם הנ\"ל, כן יש לומר בחנוכה שיום השמיני כולל הכל ובסידור האר\"י שחושב והולך הי\"ג מדות של רחמים מדה ליום עד יום השמיני שבו כלול מן מדה השמינית נוצר חסד עד מדה י\"ג שהוא ונקה, ואולי משום זה לבד שכלול מן ששה מדות של רחמים יוצדק בו לשון זאת כנ\"ל, ויש לומר עוד דכל שמונה הוא למעלה מהטבע שלהטבע מתיחס מספר שבעה כשבעת ימי הבריאה, וכן הוא השמונת ימי חנוכה שיש בהם הארה גדולה ממקום גבוה מאד, וביום השמיני מאיר מה שלמעלה מהשבעה אל תוך השבעה וממשיך את הארת הנס גם לתוך הטבע, ולפי\"ז יובן מה שביום השמיני יש בו הששה מדות של רחמים האחרונות והבן הדברים.",
-      "source_nikud": "בְּמַה שֶׁרְגִילִין לִקְרוֹא אֶת יוֹם הַשְּׁמִינִי דַּחֲנוּכָּה זֹאת חֲנוּכָּה, נִרְאֶה כִּי פֵּירוּשׁ הַפָּשׁוּט, כְּמוֹ בַּחֲנוּכַּת הַנְּשִׂיאִים שֶׁאַחַר שֶׁפֵּרֵט כׇּל אֶחָד וְאֶחָד לְבַדּוֹ חָזַר וְכָלַל אֶת כּוּלָּם כְּאֶחָד, וְיָדוּעַ מִדַּת זֹאת כִּי הוּא כַּנִּישׁוּ דְּכׇל נְהוֹרִין וְאִיתָא בְּסִידּוּרִין לֵאמוֹר בְּכׇל יוֹם מִימֵי נִיסָן נָשִׂיא לְיוֹם וּבְיוֹם י\"ג פָּרָשַׁת זֹאת חֲנוּכַּת הַמִּזְבֵּחַ, וּבְוַדַּאי הוּא מִטַּעַם הנ\"ל, כֵּן יֵשׁ לוֹמַר בַּחֲנוּכָּה שֶׁיּוֹם הַשְּׁמִינִי כּוֹלֵל הַכֹּל וּבְסִידּוּר האר\"י שֶׁחוֹשֵׁב וְהוֹלֵךְ הי\"ג מִדּוֹת שֶׁל רַחֲמִים מִדָּה לְיוֹם עַד יוֹם הַשְּׁמִינִי שֶׁבּוֹ כָּלוּל מִן מִדָּה הַשְּׁמִינִית נוֹצֵר חֶסֶד עַד מִדָּה י\"ג שֶׁהוּא וְנִקָּה, וְאוּלַי מִשּׁוּם זֶה לְבַד שֶׁכָּלוּל מִן שִׁשָּׁה מִדּוֹת שֶׁל רַחֲמִים יוּצְדַּק בּוֹ לָשׁוֹן זֹאת כנ\"ל, וְיֵשׁ לוֹמַר עוֹד דְּכׇל שְׁמוֹנָה הוּא לְמַעְלָה מֵהַטֶּבַע שֶׁלְּהֻטְבַּע מִתְיַחֵס מִסְפַּר שִׁבְעָה כְּשִׁבְעַת יְמֵי הַבְּרִיאָה, וְכֵן הוּא הַשְׁמוֹנַת יְמֵי חֲנוּכָּה שֶׁיֵּשׁ בָּהֶם הֶאָרָה גְּדוֹלָה מִמָּקוֹם גָּבוֹהַּ מְאֹד, וּבַיּוֹם הַשְּׁמִינִי מֵאִיר מַה שֶׁלְּמַעְלָה מֵהַשִּׁבְעָה אֶל תּוֹךְ הַשִּׁבְעָה וּמַמְשִׁיךְ אֶת הֶאָרַת הַנֵּס גַּם לְתוֹךְ הַטֶּבַע, ולפי\"ז יוּבָן מַה שֶׁבְּיוֹם הַשְּׁמִינִי יֵשׁ בּוֹ הַשִּׁשָּׁה מִדּוֹת שֶׁל רַחֲמִים הָאַחֲרוֹנוֹת וְהָבֵן הַדְּבָרִים.",
-      "rashei_tevos": [
-        {
-          "char_start": 233,
-          "char_end": 236,
-          "abbr": "י\"ג",
-          "expanded_he": "שלושה עשר"
-        },
-        {
-          "char_start": 275,
-          "char_end": 279,
-          "abbr": "הנ\"ל",
-          "expanded_he": "הנזכר לעיל"
-        },
-        {
-          "char_start": 328,
-          "char_end": 333,
-          "abbr": "האר\"י",
-          "expanded_he": "האר\"י הקדוש (רבי יצחק לוריא)"
-        },
-        {
-          "char_start": 346,
-          "char_end": 350,
-          "abbr": "הי\"ג",
-          "expanded_he": "השלושה עשר"
-        },
-        {
-          "char_start": 428,
-          "char_end": 431,
-          "abbr": "י\"ג",
-          "expanded_he": "שלושה עשר"
-        },
-        {
-          "char_start": 506,
-          "char_end": 510,
-          "abbr": "כנ\"ל",
-          "expanded_he": "כמו שנתבאר לעיל"
-        },
-        {
-          "char_start": 733,
-          "char_end": 739,
-          "abbr": "ולפי\"ז",
-          "expanded_he": "ולפי זה"
-        }
-      ],
-      "biur_he": "בטעם המנהג לקרוא את היום השמיני של חנוכה בשם 'זאת חנוכה', נראה תחילה לפי הפירוש הפשוט על פי סדר פרשת הנשיאים: לאחר שפירטה התורה את קרבנו של כל נשיא ונשיא בפני עצמו בשנים עשר הימים, חזרה וכללה את כולם יחד בכתוב 'זאת חנוכת המזבח'; וידוע בחכמת האמת שמידת 'זאת' עניינה 'כנישו דכל נהורין' – איסוף וכינוס כל האורות יחדיו (ומטעם זה נדפס בסידורים לקרוא בשנים עשר הימים הראשונים של חודש ניסן נשיא ליום וביום שלושה עשר את פרשת 'זאת חנוכת המזבח'). בדומה לכך בחנוכה, היום השמיני אוסף וכולל את הארות כל הימים שלפניו; ובפרט על פי המובא בסידור האריז\"ל, שבשבעת הימים הראשונים מאירה בכל יום מידה אחת משלוש עשרה מידות הרחמים, ואילו ביום השמיני כלולות יחד שש המידות האחרונות – מן המידה השמינית ('נוצר חסד') ועד המידה השלוש עשרה ('ונקה'), ואפשר שעצם התקבצות שש מידות הרחמים הללו בו מצדיקה את הכינוי הכולל 'זאת'. ועוד יש להוסיף בעומק הדבר: מספר שבעה מתייחס להנהגת הטבע (כשבעת ימי הבריאה), ואילו כל מקום שבו מופיע מספר שמונה עניינו הארה שלמעלה מן הטבע. אף בשמונת ימי חנוכה מאירה הארה עליונה ממקום נשגב מאוד שמעל הטבע, אלא שסגולתו המיוחדת של היום השמיני היא שבו מאיר מה שלמעלה מן השבעה אל תוך השבעה – להמשיך ולהחדיר את הארת הנס אל תוך הנהגת הטבע עצמה! ולפי זה מובן היטב מדוע דווקא ביום השמיני כלולות שש מידות הרחמים האחרונות – כנגד ששת ימי המעשה, להמשיך את האור העליון לתוך מערכת הטבע, והבן הדברים.",
-      "kinyan_prompt_he": "מדוע נתקבע בפי ישראל השם 'זאת חנוכה' ליום השמיני דווקא, וכיצד מתקשר מספר שמונה (שלמעלה מן הטבע) להמשכת האור אל תוך חיי הטבע וששת ימי המעשה?",
+      "kinyan_prompt_he": "הכלל הידוע אומר ש'מעט אור ידחה הרבה חושך', אך בזוהר הקדוש מבואר שיש 'עננים חשוכים' (קליפת הגאווה והעזות) הבולעים ומטביעים כל אור שנכנס לתוכם. כיצד אפוא הצליח אור נר חנוכה לדחות את חושך יוון?",
       "editorial": {
         "punct_edits": [
           {
-            "raw_pos": 39,
-            "replace_len": 0,
-            "text": "’"
-          },
-          {
-            "raw_pos": 48,
-            "replace_len": 0,
-            "text": "‘"
-          },
-          {
-            "raw_pos": 138,
-            "replace_len": 1,
-            "text": "."
-          },
-          {
-            "raw_pos": 242,
+            "raw_pos": 49,
             "replace_len": 0,
             "text": "”"
           },
           {
-            "raw_pos": 257,
+            "raw_pos": 70,
             "replace_len": 0,
             "text": "“"
           },
           {
-            "raw_pos": 279,
+            "raw_pos": 70,
             "replace_len": 1,
             "text": "."
           },
           {
-            "raw_pos": 441,
-            "replace_len": 1,
-            "text": "."
-          },
-          {
-            "raw_pos": 502,
+            "raw_pos": 177,
             "replace_len": 0,
-            "text": "’"
+            "text": ":"
           },
           {
-            "raw_pos": 505,
-            "replace_len": 0,
-            "text": "‘"
-          },
-          {
-            "raw_pos": 510,
+            "raw_pos": 198,
             "replace_len": 1,
             "text": "."
           },
           {
-            "raw_pos": 590,
+            "raw_pos": 333,
             "replace_len": 1,
             "text": "."
           },
           {
-            "raw_pos": 731,
+            "raw_pos": 464,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 528,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 687,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 828,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1001,
             "replace_len": 1,
             "text": "."
           }
@@ -194,99 +207,93 @@
           {
             "sub_index": 1,
             "raw_start": 0,
-            "raw_end": 280,
-            "biur_he": "בטעם המנהג לקרוא את היום השמיני של חנוכה בשם 'זאת חנוכה', נראה תחילה לפי הפירוש הפשוט על פי סדר פרשת הנשיאים: לאחר שפירטה התורה את קרבנו של כל נשיא ונשיא בפני עצמו בשנים עשר הימים, חזרה וכללה את כולם יחד בכתוב 'זאת חנוכת המזבח'; וידוע בחכמת האמת שמידת 'זאת' עניינה 'כנישו דכל נהורין' – איסוף וכינוס כל האורות יחדיו (ומטעם זה נדפס בסידורים לקרוא בשנים עשר הימים הראשונים של חודש ניסן נשיא ליום וביום שלושה עשר את פרשת 'זאת חנוכת המזבח')."
+            "raw_end": 199,
+            "step_he": "הקבלת מזוזה בימין ונר חנוכה בשמאל לימין מקרבת ושמאל דוחה"
           },
           {
             "sub_index": 2,
-            "raw_start": 281,
-            "raw_end": 511,
-            "biur_he": "בדומה לכך בחנוכה, היום השמיני אוסף וכולל את הארות כל הימים שלפניו; ובפרט על פי המובא בסידור האריז\"ל, שבשבעת הימים הראשונים מאירה בכל יום מידה אחת משלוש עשרה מידות הרחמים, ואילו ביום השמיני כלולות יחד שש המידות האחרונות – מן המידה השמינית ('נוצר חסד') ועד המידה השלוש עשרה ('ונקה'), ואפשר שעצם התקבצות שש מידות הרחמים הללו בו מצדיקה את הכינוי הכולל 'זאת'."
+            "raw_start": 200,
+            "raw_end": 334,
+            "step_he": "קליפת עננים חשוכים הבולעת את האור כפרות הרעות בחלום פרעה"
           },
           {
             "sub_index": 3,
-            "raw_start": 512,
-            "raw_end": 807,
-            "biur_he": "ועוד יש להוסיף בעומק הדבר: מספר שבעה מתייחס להנהגת הטבע (כשבעת ימי הבריאה), ואילו כל מקום שבו מופיע מספר שמונה עניינו הארה שלמעלה מן הטבע. אף בשמונת ימי חנוכה מאירה הארה עליונה ממקום נשגב מאוד שמעל הטבע, אלא שסגולתו המיוחדת של היום השמיני היא שבו מאיר מה שלמעלה מן השבעה אל תוך השבעה – להמשיך ולהחדיר את הארת הנס אל תוך הנהגת הטבע עצמה! ולפי זה מובן היטב מדוע דווקא ביום השמיני כלולות שש מידות הרחמים האחרונות – כנגד ששת ימי המעשה, להמשיך את האור העליון לתוך מערכת הטבע, והבן הדברים."
+            "raw_start": 335,
+            "raw_end": 529,
+            "step_he": "קושי דחיית קליפת הגאוה והעזות של יוון באמצעות האור לבדו"
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 530,
+            "raw_end": 829,
+            "step_he": "תיקון מידת העזות בשימוש הקדושה שביטל את בליעת האור"
+          },
+          {
+            "sub_index": 5,
+            "raw_start": 830,
+            "raw_end": 1002,
+            "step_he": "כוח הנר לדורות לדחות גאוה פסולה ולקרב עוז לקדושה"
           }
         ]
-      }
+      },
+      "step_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה",
+      "glosses_he": [
+        {
+          "char_start": 240,
+          "char_end": 252,
+          "phrase_he": "עננין חשוכין",
+          "gloss_he": "ארמית זוהרית: קליפות סתומות הבולעות ומונעות התגלות האור"
+        }
+      ]
     }
   ],
   "citations": [
     {
-      "citation_id": "cit-chanukah-5673-09-s02-01",
+      "citation_id": "cit-chanukah-5673-07-s02-01",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 140,
-        "char_end": 177,
-        "exact_text": "וידוע מדת זאת כי הוא כנישו דכל נהורין"
+        "char_start": 0,
+        "char_end": 27,
+        "exact_text": "מזוזה בימין ונר חנוכה בשמאל"
       },
-      "category": "acharonim_chassidus",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "ספרי קבלה",
-      "sefaria_ref": "External:ספרי קבלה",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
-      },
-      "verification": {
-        "status": "unconfirmed_marked_circle",
-        "method": "deterministic_ngram",
-        "confidence": 0.5,
-        "audit_id": "aud-cit-chanukah-5673-09-s02-01"
-      },
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5673-09-s02-01"
-    },
-    {
-      "citation_id": "cit-chanukah-5673-09-s02-02",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 178,
-        "char_end": 257,
-        "exact_text": "ואיתא בסידורין לאמור בכל יום מימי ניסן נשיא ליום וביום י\"ג פרשת זאת חנוכת המזבח"
-      },
-      "category": "acharonim_chassidus",
+      "category": "bavli",
       "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "סידורים",
-      "sefaria_ref": "External:סידורים",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "שבת כ״ב ע״א",
+      "sefaria_ref": "Shabbat 22a:2",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_22a.2",
+      "canonical_excerpt_he": "אָמַר רַבָּה: נֵר חֲנוּכָּה מִצְוָה לְהַנִּיחָהּ בְּטֶפַח הַסָּמוּךְ לַפֶּתַח. וְהֵיכָא מַנַּח לֵיהּ? רַב אַחָא בְּרֵיהּ דְּרָבָא אָמַר: מִיָּמִין רַב שְׁמוּאֵל מִדִּפְתִּי אָמַר: מִשְּׂמֹאל. וְהִילְכְתָא מִשְּׂמֹאל, כְּדֵי שֶׁתְּהֵא נֵר חֲנוּכָּה מִשְּׂמֹאל וּמְזוּזָה מִיָּמִין.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
-        "method": "deterministic_ngram",
-        "confidence": 0.5,
-        "audit_id": "aud-cit-chanukah-5673-09-s02-02"
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5673-07-s02-01"
       },
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5673-09-s02-02"
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org"
     },
     {
-      "citation_id": "cit-chanukah-5673-09-s02-03",
+      "citation_id": "cit-chanukah-5673-07-s02-02",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 242,
-        "char_end": 257,
-        "exact_text": "זאת חנוכת המזבח"
+        "char_start": 49,
+        "char_end": 70,
+        "exact_text": "שמאל דוחה וימין מקרבת"
       },
-      "category": "tanach",
+      "category": "bavli",
       "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
-      "display_ref_he": "במדבר ז׳:פ״ד",
-      "sefaria_ref": "Numbers 7:84",
-      "sefaria_url": "https://www.sefaria.org/Numbers_7.84",
-      "canonical_excerpt_he": "זֹ֣את ׀ חֲנֻכַּ֣ת הַמִּזְבֵּ֗חַ בְּיוֹם֙ הִמָּשַׁ֣ח אֹת֔וֹ מֵאֵ֖ת נְשִׂיאֵ֣י יִשְׂרָאֵ֑ל קַעֲרֹ֨ת כֶּ֜סֶף שְׁתֵּ֣ים עֶשְׂרֵ֗ה מִֽזְרְקֵי־כֶ֙סֶף֙ שְׁנֵ֣ים עָשָׂ֔ר כַּפּ֥וֹת זָהָ֖ב שְׁתֵּ֥ים עֶשְׂרֵֽה׃",
+      "usage_role": "proof_text",
+      "display_ref_he": "סוטה מ״ז ע״א",
+      "sefaria_ref": "Sotah 47a:6",
+      "sefaria_url": "https://www.sefaria.org/Sotah_47a.6",
+      "canonical_excerpt_he": "לְעוֹלָם תְּהֵא שְׂמֹאל דּוֹחָה וְיָמִין מְקָרֶבֶת",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
@@ -295,98 +302,101 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.97,
-        "audit_id": "aud-cit-chanukah-5673-09-s02-03"
+        "audit_id": "aud-cit-chanukah-5673-07-s02-02"
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
     },
     {
-      "citation_id": "cit-chanukah-5673-09-s02-05",
+      "citation_id": "cit-chanukah-5673-07-s02-03",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 412,
-        "char_end": 420,
-        "exact_text": "נוצר חסד"
+        "char_start": 108,
+        "char_end": 133,
+        "exact_text": "פרשת ק\"ש שמע והי' אם שמוע"
       },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "שמות ל״ד:ז׳",
-      "sefaria_ref": "Exodus 34:7",
-      "sefaria_url": "https://www.sefaria.org/Exodus_34.7",
-      "canonical_excerpt_he": "נֹצֵ֥ר*(בספרי תימן נֹצֵ֥ר בנו״ן רגילה) חֶ֙סֶד֙ לָאֲלָפִ֔ים נֹשֵׂ֥א עָוֺ֛ן וָפֶ֖שַׁע וְחַטָּאָ֑ה וְנַקֵּה֙ לֹ֣א יְנַקֶּ֔ה פֹּקֵ֣ד ׀ עֲוֺ֣ן אָב֗וֹת עַל־בָּנִים֙ וְעַל־בְּנֵ֣י בָנִ֔ים עַל־שִׁלֵּשִׁ֖ים וְעַל־רִבֵּעִֽים׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5673-09-s02-05"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
-      "citation_id": "cit-chanukah-5673-09-s02-04",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 320,
-        "char_end": 441,
-        "exact_text": "ובסידור האר\"י שחושב והולך הי\"ג מדות של רחמים מדה ליום עד יום השמיני שבו כלול מן מדה השמינית נוצר חסד עד מדה י\"ג שהוא ונקה"
-      },
-      "category": "zohar_kabbalah",
+      "category": "mishnah_tosefta",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "סידור האר\"י",
-      "sefaria_ref": "External:סידור האר\"י",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
-      },
-      "verification": {
-        "status": "unconfirmed_marked_circle",
-        "method": "deterministic_ngram",
-        "confidence": 0.5,
-        "audit_id": "aud-cit-chanukah-5673-09-s02-04"
-      },
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5673-09-s02-04"
-    },
-    {
-      "citation_id": "cit-chanukah-5673-09-s02-06",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 437,
-        "char_end": 441,
-        "exact_text": "ונקה"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "שמות ל״ד:ז׳",
-      "sefaria_ref": "Exodus 34:7",
-      "sefaria_url": "https://www.sefaria.org/Exodus_34.7",
-      "canonical_excerpt_he": "נֹצֵ֥ר*(בספרי תימן נֹצֵ֥ר בנו״ן רגילה) חֶ֙סֶד֙ לָאֲלָפִ֔ים נֹשֵׂ֥א עָוֺ֛ן וָפֶ֖שַׁע וְחַטָּאָ֑ה וְנַקֵּה֙ לֹ֣א יְנַקֶּ֔ה פֹּקֵ֣ד ׀ עֲוֺ֣ן אָב֗וֹת עַל־בָּנִים֙ וְעַל־בְּנֵ֣י בָנִ֔ים עַל־שִׁלֵּשִׁ֖ים וְעַל־רִבֵּעִֽים׃",
+      "display_ref_he": "משנה ברכות ב׳:ב׳",
+      "sefaria_ref": "Mishnah Berakhot 2:2",
+      "sefaria_url": "https://www.sefaria.org/Mishnah_Berakhot_2.2",
+      "canonical_excerpt_he": "...בְּרָכָה רִאשׁוֹנָה לִשְׁנִיָּה, בֵּין שְׁנִיָּה לִשְׁמַע, וּבֵין שְׁמַע לִוְהָיָה אִם שָׁמֹעַ, בֵּין וְהָיָה אִם שָׁמֹעַ לְוַיֹּאמֶר, בֵּין וַיֹּאמֶר לֶאֱמֶת וְיַצִּיב. רַבִּי יְהוּדָה אוֹמֵר, בֵּין וַיֹּאמֶר לֶאֱמֶת וְיַצִּיב לֹא יַפְסִיק. אָמַר רַבִּי יְהוֹשֻׁעַ בֶּן קָרְחָה, לָמָּה קָדְמָה שְׁמַע לִוְהָיָה אִם שָׁמֹעַ, אֶלָּא כְדֵי שֶׁיְּקַבֵּל עָלָיו עֹל מַלְכוּת שָׁמַיִם תְּחִלָּה, וְאַחַר כָּךְ יְקַבֵּל עָלָיו עֹל מִצְוֹת. וְהָיָה אִם שָׁמֹעַ לְוַיֹּאמֶר, שֶׁוְהָיָה אִם שָׁמֹעַ נוֹהֵג בַּיּוֹם וּבַלַּיְלָה, וַיֹּאמֶר אֵינוֹ נוֹהֵג אֶלָּא בַּיּוֹם:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5673-09-s02-06"
+        "audit_id": "aud-cit-chanukah-5673-07-s02-03"
+      },
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Torat Emet 357",
+      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads"
+    },
+    {
+      "citation_id": "cit-chanukah-5673-07-s02-04",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 178,
+        "char_end": 198,
+        "exact_text": "מעט אור ידחה רב חושך"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "חובות הלבבות, שער יחוד המעשה ה׳:י״ג",
+      "sefaria_ref": "Duties of the Heart, Fifth Treatise on Devotion 5:13",
+      "sefaria_url": "https://www.sefaria.org/Duties_of_the_Heart,_Fifth_Treatise_on_Devotion_5.13",
+      "canonical_excerpt_he": "וְעִם חֻלְשָׁתוֹ כְּבָר סִפֵּר מְהִירַת תְּשׁוּקַת הַיֵּצֶר אֵלָיו בְּהִלָּחֲמוֹ בּוֹ וְשֶׁהַזָּקָתוֹ מִסְתַּלֶּקֶת מֵעַל הָאָדָם בִּנְקַלָּה, כִּי הַמְּעַט מִן הָאֱמֶת יְנַצַּח הַרְבֵּה מִן הַשֶּׁקֶר כַּאֲשֶׁר הַמְּעַט מִן הָאוֹר דּוֹחֶה הַרְבֵּה מִן הַחֹשֶׁךְ.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5673-07-s02-04"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC0",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/"
+    },
+    {
+      "citation_id": "cit-chanukah-5673-07-s02-06",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 309,
+        "char_end": 333,
+        "exact_text": "שלא נודע כי באו אל קרבנה"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית מ״א:כ״א",
+      "sefaria_ref": "Genesis 41:21",
+      "sefaria_url": "https://www.sefaria.org/Genesis_41.21",
+      "canonical_excerpt_he": "וַתָּבֹ֣אנָה אֶל־קִרְבֶּ֗נָה וְלֹ֤א נוֹדַע֙ כִּי־בָ֣אוּ אֶל־קִרְבֶּ֔נָה וּמַרְאֵיהֶ֣ן רַ֔ע כַּאֲשֶׁ֖ר בַּתְּחִלָּ֑ה וָאִיקָֽץ׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "שלא נודע (בפסוק ולא נודע)"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5673-07-s02-06"
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -397,84 +407,116 @@
   ],
   "parallels": [
     {
-      "parallel_id": "par-chanukah-5673-09-01",
+      "parallel_id": "par-chanukah-5673-07-01",
       "seg_index": 2,
-      "dibur_hamatchil_he": "ויש לומר עוד דכל שמונה הוא למעלה מהטבע שלהטבע מתיחס מספר שבעה",
-      "target_work": {
-        "sefer_he": "נר מצוה",
-        "author_he": "מהר\"ל מפראג",
-        "intellectual_stream": "maharal",
-        "stream_label_he": "תורת המהר\"ל מפראג"
-      },
-      "display_ref_he": "נר מצוה, חלק ב׳ י״ב",
-      "sefaria_ref": "Ner Mitzvah, Volume II 12",
-      "sefaria_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_12",
-      "target_excerpt_he": "ולא היה בו להדליק אלא יום אחד, ונעשה נס להדליק בו ח' ימים (שבת כא:). כי אלו ח' ימים שנעשה נס באור, דבר זה בא ממעלת קודש הקדשים, ששם לא שלטו היונים במעלתו שיש לו, והוא הצנע של כהן גדול. ולכך הדליקו בו ח' ימים, כי קודש קדשים הוא אחר שבעה, וזהו השמיני. ולמה קודש הקדשים אחר שבעה, כי הנהגת עולם הטבע הוא תחת מספר ז', כי בז' ",
-      "relationship_type": "lineage_root",
-      "guiding_question_he": "מהו היסוד שמניח המהר\"ל מפראג ב'נר מצוה' על היחס בין מספר שבעה למספר שמונה בנס חנוכה, ובמה מפתח אותו ה'שם משמואל'?",
-      "footnote_he": "המהר\"ל ב'נר מצוה' מייסד שהנהגת עולם הטבע עומדת תחת מספר שבעה (כשבעת ימי בראשית), ואילו נס שמונת ימי חנוכה נמשך ממעלת קודש הקדשים ומספר שמונה שהוא נבדל ולמעלה מן הטבע (כמילה ביום השמיני). ה'שם משמואל' בונה על יסוד זה ומחדש שתכלית היום השמיני ('זאת חנוכה') אינה להישאר נבדלת מעל הטבע, אלא להמשיך ולהאיר את בחינת השמונה אל תוך השבעה (הטבע).",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-chanukah-5673-09-01",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 3,
-          "total": 9
-        },
-        "blind_target_thesis_he": "המהר״ל בנר מצוה מבאר שנס ח' ימי חנוכה נמשך ממעלת קודש הקדשים שהוא אחר שבעה, כי הנהגת הטבע תחת מספר ז' כז' ימי בראשית ומה שמעל הטבע הוא במספר שמונה."
-      },
-      "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Ner Mitzvah, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2012",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002302983/NLI"
-    },
-    {
-      "parallel_id": "par-chanukah-5673-09-02",
-      "seg_index": 2,
-      "dibur_hamatchil_he": "הי\"ג מדות של רחמים מדה ליום עד יום השמיני שבו כלול מן מדה השמינית נוצר חסד",
+      "dibur_hamatchil_he": "מזוזה בימין ונר חנוכה בשמאל",
       "target_work": {
         "sefer_he": "שפת אמת",
         "author_he": "רבי יהודה אריה לייב אלתר מגור",
         "intellectual_stream": "kotzk_gur_peshischa",
         "stream_label_he": "קוצק – גור – פשיסחא"
       },
-      "display_ref_he": "שפת אמת, בראשית, לחנוכה כ״ט:ז׳",
-      "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 29:7",
-      "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_29.7",
-      "target_excerpt_he": "בחנוכה קורין פ' הנשיאים דאיתא שניחם הקב\"ה את אהרן שלא הי' לשבטו חלק בחנוכת הנשיאים וא\"ל שלך לעולם קיימת. דהנה הנשיאים המשיכו דרך חדש מעולם העליון. דכל התחדשות בא משורש העליון כדכ' אין כל חדש תחת (השמים) [השמש] ומן י\"ג מדות נמשך התחדשות. ולכן בתשרי שמתחדש השנה נפתחין י\"ג מדות הרחמים. וזה היה חנוכת י\"ב הנשיאים ומדת אהרן ",
-      "relationship_type": "complementary_angle",
-      "guiding_question_he": "כיצד מקשר ה'שפת אמת' בין קריאת פרשת הנשיאים בחנוכה לבין הארת י\"ג מידות הרחמים ומידת 'נוצר חסד'?",
-      "footnote_he": "ה'שפת אמת' מבאר שכשם שבחנוכת י\"ב הנשיאים נפתחו י\"ג שערי רחמים להמשיך התחדשות מעולם העליון, כך בשמונת ימי חנוכה נפתחות המידות עד המידה השמינית 'נוצר חסד לאלפים' (בחינת כהן גדול, המרומזת בראשי התיבות 'להדליק נר חנוכה'); וה'שם משמואל' מוסיף על פי סידור האריז\"ל שביום השמיני נכללות יחד כל שש המידות מ'נוצר חסד' ועד 'ונקה' להמשיך את הנס לתוך הטבע.",
+      "display_ref_he": "שפת אמת, בראשית, לחנוכה א׳:ו׳",
+      "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 1:6",
+      "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_1.6",
+      "target_excerpt_he": "(ליל ג) נר חנוכה משמאל מזוזה מימין. דכתיב אורך ימים בימינה בשמאלה עושר וכבוד. פירוש שמאל מה שאיננו עיקר רק טפל להימין שהוא עיקר. ולכך עוה\"ז נקרא שמאל ועוה\"ב ימין. כי עיקר בריאת עוה\"ז והבליו הוא רק כדי לדחותם ולהכניעם להיות טפלים להימין שהוא חיות הקדושה. [שיש גם בעוה\"ז מעין עוה\"ב רק שנסתר ובשבת נתגלה] ולאשר כי העיקר הרצ",
+      "relationship_type": "parallel_synthesis",
+      "guiding_question_he": "כיצד מבאר ה'שפת אמת' את הצבת נר חנוכה בשמאל הפתח ככוח הדוחה את ההסתר והופך את השמאל עצמו לימין?",
+      "footnote_he": "ה'שפת אמת' מבאר שמזוזה בימין מכוונת לעיקר חיות הקדושה ('אורך ימים בימינה'), ואילו נר חנוכה בשמאל תפקידו להאיר בתוך החושך ולדחות ולהכניע את ההסתר של צד השמאל – ועל ידי דחיית החיצונים מתהפך השמאל עצמו לימין ומתווסף ממנו 'עושר וכבוד' לקדושה, ממש כסיום ה'שם משמואל' שלאחר הדחייה בשמאל נטהר כוח העוז ומתקרב לקדושה.",
       "verification": {
         "status": "verified",
-        "audit_id": "aud-par-chanukah-5673-09-02",
+        "audit_id": "aud-par-chanukah-5673-07-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "השפת אמת מבאר 'נר חנוכה משמאל מזוזה מימין' בכך שימין הוא עיקר חיות הקדושה, ואילו שמאל מורה על דחיית הבלי עולם הזה והכנעתם, שזהו עניין נר חנוכה."
+      },
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213",
+      "tier": "iyun"
+    },
+    {
+      "parallel_id": "par-chanukah-5673-09-03",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "מזוזה בימין ונר חנוכה בשמאל",
+      "target_work": {
+        "sefer_he": "שפת אמת",
+        "author_he": "רבי יהודה אריה לייב אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק, פשיסחא וגור"
+      },
+      "display_ref_he": "שפת אמת, בראשית, לחנוכה כ״ו:ז׳",
+      "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 26:7",
+      "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_26.7",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "עוד יובן מזוזה בימין נ\"ח משמאל. שהם שמירה אצל הפתח ומזוזה מציל האדם כמ\"ש בזוה\"ק מזוזת זז מות. אבל נר חנוכה משמאל הוא חיבה יתירה להנקם מאויב דכ' עזה כמות אהבה זה בחי' מזוזה מימין. קשה כשאול קנאה להנקם. כמ\"ש רשפי' רשפי אש וכמ\"ש נקמת את נקמתם. ועל ב' אלו כתיב להצילך. ולתת אויביך לפניך. [ויתכן לומר כי מ\"ד נ\"ח בימין הוא ע\"פ מ\"ש כשישראל זכאין גם השמאל נעשה ימין כדכ' ימינך ה' נאדרי כו' ימינך ה' תרעץ אויב. אבל אין כל הדורות זוכין לזה לכן הלכה נ\"ח משמאל והבן] וע\"ז תיקנו הלל והודאה:",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "השפת אמת מפרש את הזוג מזוזה בימין ונר חנוכה בשמאל על פי הפסוק עזה כמות אהבה וקשה כשאול קנאה, שמזוזה היא אהבה המצילה מבפנים ונר חנוכה בשמאל הוא מידת הקנאה להיפרע מן האויבים, ואילו כשהדורות זכאים נעשה השמאל עצמו לימין. לעומתו מדגיש השם משמואל שהדחייה שבשמאל מתאפשרת רק לאחר שנטלו החשמונאים את שורש העזות מן הקליפה.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-chanukah-5673-09-03",
         "blind_scores": {
           "shared_anchor": 2,
           "conceptual_depth": 4,
           "pedagogical_value": 2,
           "total": 8
         },
-        "blind_target_thesis_he": "מבאר שקריאת פרשת הנשיאים בחנוכה יסודה בכך שכמו שבחנוכת המשכן נפתחו י״ג שערים מי״ג מידות הרחמים, כך בחנוכה נפתחות שמונה מידות עד המידה השמינית 'נוצר חסד' שהיא בחינת אהרן כהן גדול"
+        "blind_target_thesis_he": "מזוזה בימין מורה על אהבה והצלה ונר חנוכה משמאל מורה על קנאה להנקם מן האויב, וכשישראל זכאים נעשה גם השמאל ימין."
       },
-      "source_provider": "sefaria",
-      "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Sefat emet, Piotrków, 1905-1908",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213",
+      "guiding_question_he": "במה שונה ביאורו של השפת אמת לנר חנוכה בשמאל מצד מידת הקנאה לנקום מן האויב, מהסבר השם משמואל מצד שמאל הדוחה את קליפת הגאווה?"
+    },
+    {
+      "parallel_id": "par-chanukah-5673-09-04",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "נר חנוכה בשמאל מורה על שמאל דוחה",
+      "target_work": {
+        "sefer_he": "פרשת מקץ",
+        "author_he": "רבי שמואל בורנשטיין מסוכטשוב",
+        "intellectual_stream": "intra_shem_mishmuel",
+        "stream_label_he": "שם משמואל במקומות אחרים"
+      },
+      "display_ref_he": "שם משמואל, מקץ ה׳:א׳–י״א",
+      "sefaria_ref": "Shem MiShmuel, Miketz 5:1-11",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_5.1-11",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "...שאמרו ז\"ל ביתך דרך ביאתך, כי היא שמירת הכניסה ולא היציאה, אך נר חנוכה שהענין פרסומי ניסא והוא התפשטות קדושה אף לרה\"ר עלמא דפרודא, וע\"כ חשבינן מפנים לחוץ, היינו שהקדושה שהיא ברה\"י מתפשטת לרה\"ר, וע\"כ אף נר חנוכה המצוה בימין כי כל פנות שאתה פונה לא יהא אלא לימין, אלא שבמזוזה חשבינן ימין הכניסה ונר חנוכה ימין היציאה שהוא שמאל הכניסה, אך יש להבין א\"כ אף בבית שאין שם מזוזה הי' צריך ליתן נר חנוכה בשמאל שהוא ימין היציאה והרי הדין בבית שאין שם מזוזה נותנין נר חנוכה בימין הכניסה כמבואר בפוסקים: ונראה דהנה בזוה\"ק ח\"א (רל\"ח:) בפסוק לא תירא לביתה...",
+      "relationship_type": "self_cross_reference",
+      "footnote_he": "בפרשת מקץ מבאר השם משמואל שמצוות נר חנוכה היא פרסום הנס והתפשטות הקדושה מרשות היחיד אל רשות הרבים, ולכן מודד הוא מצד היציאה מפנים לחוץ שבה שמאל הכניסה היא ימין היציאה. בעוד שמקץ מדגיש את היציאה להאיר עלמא דפרודא, כאן מתמקדת בחינת שמאל דוחה בדחיית חושך הגאווה הבולע את האור.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-chanukah-5673-09-04",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "ביאור הלכת מזוזה בימין ונר חנוכה בשמאל לפי כיוון הכניסה והיציאה שהנר מאיר החוצה לרשות הרבים והקושי מבית שאין בו מזוזה."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL01",
+      "guiding_question_he": "איזה פירוש נוסף מציע השם משמואל בפרשת מקץ למיקומו של נר חנוכה בשמאל הכניסה, וכיצד שני ההסברים מאירים זה את זה?"
     }
   ],
   "theme_memberships": [
     {
-      "theme_id": "zot-chanukah-sheva-ushmoneh",
-      "centrality": "core",
-      "distinctive_contribution_he": "טעם קריאת היום השמיני בשם 'זאת חנוכה' כחותם קבוע הנשאר לדורות."
-    },
-    {
-      "theme_id": "auto-theme-top-0042",
+      "theme_id": "auto-theme-top-0036",
       "centrality": "flagship",
-      "distinctive_contribution_he": "היום השמיני כבחינת 'זאת' האוספת את כל אורות ימי החנוכה בדוגמת 'זאת חנוכת המזבח' בחנוכת הנשיאים."
+      "distinctive_contribution_he": "ימין מקרבת במזוזה לעומת שמאל דוחה בנר חנוכה הדוחה את קליפת יוון."
     }
   ]
 }

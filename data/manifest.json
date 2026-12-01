@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "dataset_stage": "pilot_sections",
-  "generated_at": "2026-12-01T15:53:36.075647+00:00",
+  "generated_at": "2026-12-01T20:44:45.735355+00:00",
   "work": {
     "title_he": "שם משמואל",
     "author_he": "רבי שמואל בורנשטיין מסוכטשוב (בעל ה'שם משמואל')",
@@ -24,29 +24,44 @@
         "license_summary_en": "Base corpus (Shem MiShmuel first Piotrkow print, Public Domain) and cited texts retain each Sefaria source edition's open license (Public Domain, CC0, CC-BY, CC-BY-SA, CC-BY-NC).",
         "license_url": "https://www.sefaria.org/terms",
         "attribution_url": "https://www.sefaria.org/",
-        "item_count": 2619,
+        "item_count": 3001,
         "license_breakdown": {
-          "CC-BY": 60,
-          "CC-BY-NC": 841,
+          "CC-BY": 62,
+          "CC-BY-NC": 856,
           "CC-BY-SA": 1070,
-          "CC0": 69,
-          "Public Domain": 438,
-          "See Sefaria Source Edition": 141
+          "CC0": 83,
+          "Public Domain": 714,
+          "See Sefaria Source Edition": 216
+        }
+      },
+      {
+        "provider_id": "otzaria",
+        "name_he": "מאגר אוצריא (Otzaria Library)",
+        "name_en": "Otzaria Open Jewish Library",
+        "license_summary_he": "טקסטים ממאגר אוצריא (otzaria-library) משמרים את רישיון המקור הממיר (Dicta CC BY-SA 4.0, הספרייה הלאומית Public Domain, או CC BY-NC-SA 4.0).",
+        "license_summary_en": "Texts sourced via Otzaria preserve their upstream origin license (Dicta CC BY-SA 4.0, National Library of Israel Public Domain, Wikisource CC BY-SA 4.0, or CC BY-NC-SA 4.0).",
+        "license_url": "https://github.com/Otzaria/otzaria-library",
+        "attribution_url": "https://github.com/Otzaria/otzaria-library",
+        "item_count": 3,
+        "license_breakdown": {
+          "See Source Edition": 3
         }
       }
     ]
   },
   "verification_summary": {
     "total_sections": 2,
-    "total_maamarim": 96,
+    "total_maamarim": 159,
     "total_segments": 635,
-    "local_db_indexed_segments": 114190,
+    "local_db_indexed_segments": 204546,
     "citations_verified_deterministic": 593,
     "citations_verified_blind_agent": 1977,
     "citations_unconfirmed_marked": 226,
-    "parallels_verified_blind_agent": 49,
-    "parallels_rejected_by_verifier": 146,
-    "themes_verified_blind_agent": 15
+    "parallels_verified_blind_agent": 434,
+    "parallels_tier1_iyun": 264,
+    "parallels_tier2_ayen_od": 170,
+    "parallels_rejected_by_verifier": 769,
+    "themes_verified_blind_agent": 24
   },
   "entrypoints": {
     "toc": "data/toc.json",

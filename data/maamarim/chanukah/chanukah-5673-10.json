@@ -1,0 +1,682 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "chanukah-5673-10",
+  "volume_id": "moadim",
+  "section_id": "chanukah",
+  "sequence_in_year": 10,
+  "year": {
+    "hebrew": "תרע\"ג",
+    "numeric": 5673,
+    "historical_era": "pre_wwi_sochatchov",
+    "era_label_he": "לפני מלה\"ע א׳ – סוכטשוב (תר\"ע–תרע\"ד)"
+  },
+  "occasion": {
+    "tags": [
+      "yemei_chanukah",
+      "ner_8_chanukah"
+    ],
+    "label_he": "ליל ח'"
+  },
+  "title": {
+    "header_he": "נרות והלל כנגד עין ופה: נטילת מעלת יפת מיוון",
+    "dibur_hamatchil_he": "בחנוכה יש שתי מצות, נרות, הלל והודאה, והגיד כ\"ק אבי",
+    "subtitle_he": "מתורת האבני נזר על תיקון חם ושם ויפת ועבודת לא תתורו בחודשי טבת ושבט"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Chanukah 16:1-2",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.16.1-2",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Chanukah 16",
+    "maamar_index_in_chapter": 1,
+    "chapter_maamar_count": 2
+  },
+  "mavo": {
+    "summary_he": "המאמר מבאר על פי דברי האבני נזר את שתי מצוות חנוכה, נרות בעין והלל והודאה בפה, כתיקון פגם חם שראה והגיד בחוץ לעומת שם ויפת שכיסו ולא ראו. מאחר שיוונים בני יפת השתמשו בכוח הקדושה שניתן להם בעין ובפה כדי למרוד, ניטל מהם כוח זה וניתן לישראל כעין דין אחטא ואשוב. שתי מצוות אלו מחזקות את ישראל בשמירת העיניים והלב במצות ולא תתורו, כהכנה לחודשי טבת ושבט המכוונים בקבלה כנגד העיניים.",
+    "opening_anchor": {
+      "display_ref_he": "בראשית ט׳:כ״ב",
+      "sefaria_ref": "Genesis 9:22",
+      "sefaria_url": "https://www.sefaria.org/Genesis_9.22",
+      "focus_quote_he": "וירא ויגד"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "שתי מצוות חנוכה בעין ובפה",
+        "question_he": "מדוע נתייחד חנוכה דווקא בשתי מצוות של נרות והלל וכיצד ניטל כוחן ממלכות יוון",
+        "raised_in_seg": 2,
+        "resolved_in_segs": [
+          2
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "קדושה שניתנה לאדם או לאומה והפכה בעצמה למשענת למרוד, ניטלת מהם ונמסרת לצדיקים; ועל כן בנצחון יוון נטלו ישראל את מעלות העין והפה והפכו אותן לנרות חנוכה ולהלל והודאה.",
+      "intellectual_roots": [
+        "תורת האבני נזר על שם ויפת וחנוכה",
+        "ספר עשרה מאמרות וכתבי האריז\"ל בעין ופה"
+      ]
+    },
+    "avodah_takeaway_he": "להפוך את ראיית העיניים ואת דיבור הפה לכלים של קדושה השומרים על הלב מפיתויי ולא תתורו."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Chanukah 16:1",
+      "discourse_role": "year_header",
+      "source_raw": "ליל ח'",
+      "source_nikud": "לֵיל ח'",
+      "rashei_tevos": [],
+      "resolves_kushya_ids": []
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Chanukah 16:2",
+      "discourse_role": "yesod",
+      "source_raw": "בחנוכה יש שתי מצות, נרות, הלל והודאה, והגיד כ\"ק אבי אדומו\"ר זצללה\"ה כי אור הנר הוא בעין, והלל והודאה הם בפה, והוא לעומת חם שפגם בעין ובפה, וירא ויגד ושם ויפת שתקנו שתיהן ויכסו את ערות אביהם שלא יתפרסם הוא היפוך ויגד, וערות אביהם לא ראו הוא היפוך וירא, ובשביל זה הי' להיוונים הבאין מיפת כח בפה ועין שהי' בהם מעט קדושה, וכשגברו בית חשמונאי ונצחום ולקחו מהם מעלתם זה, תקנו כנגדם נר חנוכה לעומת העין, והלל והודאה לעומת הפה ודפח\"ח, ויש להסביר הדברים עפי\"מ דאיתא בספר עשרה מאמרות ויגד לשני אחיו בחוץ, חוץ הוא מקום החיצונים חוץ מגבול הקדושה והיינו שהמשיך קדושה להחיצונים עכ\"ד, ונראה דזה כוונת המדרש ואמר להון ואגיד להון, היינו שלשון הגדה הוא המשכה כבש\"ס שבת דברים שמושכין לבו של אדם כאגדה, וע\"כ כשתקנו שם ויפת נמשך הקדושה אליהם ולא לחוץ, אך היוונים שהשתמשו בזה לרע זה עצמו הי' מפלתם וכעין שאמרו אחטא ואשוב אין מספיקין וכו' ומשום דהתשובה הביאתו לחטא שאלמלא התשובה לא הי' סמך לבו לחטא ע\"כ שוב אין התשובה מועיל לו, כן הדבר בנ\"ד שמאחר שהקדושה שנמשך אליהם הוא הביאתם למרוד ע\"כ ניטל מהם וניתן לישראל וגברו עלוהם ונצחום, ונתוסף הקדושה על ישראל ע\"כ תקנו בתוספות קדושה זו שתי מצות אלה בפה ועין כנ\"ל, ויש לומר ששתי מצות אלה נותנים עוז לישראל להתגבר במצות ולא תתורו אחרי לבבכם ואחרי עיניכם, כי לישנא הוא קולמסא דליבא, וע\"כ במצות הלל והודאה מתקנין אחרי לבבכם ובמצות הנרות שהם להאיר את העינים מתקנין אחרי עיניכם, וע\"כ מתחילין תיכף חדשי טבת ושבט שהן העיינין כידוע בכתבי האריז\"ל:",
+      "source_nikud": "בַּחֲנוּכָּה יֵשׁ שְׁתֵּי מִצְוֹת, נֵרוֹת, הַלֵּל וְהוֹדָאָה, וְהִגִּיד כ\"ק אָבִי אדומו\"ר זצללה\"ה כִּי אוֹר הַנֵּר הוּא בְּעַיִן, וְהַלֵּל וְהוֹדָאָה הֵם בַּפֶּה, וְהוּא לְעוּמַּת חָם שֶׁפָּגַם בְּעַיִן וּבַפֶּה, וַיַּרְא וַיַּגֵּד וְשֵׁם וָיֶפֶת שֶׁתִּקְּנוּ שְׁתֵּיהֶן וַיְכַסּוּ אֵת עֶרְוַת אֲבִיהֶם שֶׁלֹּא יִתְפַּרְסֵם הוּא הִיפּוּךְ וַיַּגֵּד, וְעֶרְוַת אֲבִיהֶם לֹא רָאוּ הוּא הִיפּוּךְ וַיַּרְא, וּבִשְׁבִיל זֶה הָיָ' לְהַיְּוָונִים הַבָּאִין מִיֶּפֶת כֹּחַ בְּפֶה וָעַיִן שֶׁהָיָ' בָּהֶם מְעַט קְדוּשָּׁה, וּכְשֶׁגָּבְרוּ בֵּית חַשְׁמוֹנַאי וְנִצְּחוּם וְלָקְחוּ מֵהֶם מַעֲלָתָם זֶה, תִּקְּנוּ כְּנֶגְדָּם נֵר חֲנוּכָּה לְעוּמַּת הָעַיִן, וְהַלֵּל וְהוֹדָאָה לְעוּמַּת הַפֶּה ודפח\"ח, וְיֵשׁ לְהַסְבִּיר הַדְּבָרִים עפי\"מ דְּאִיתָא בְּסֵפֶר עֲשָׂרָה מַאֲמָרוֹת וַיַּגֵּד לִשְׁנֵי אֶחָיו בַּחוּץ, חוּץ הוּא מְקוֹם הַחִיצוֹנִים חוּץ מִגְּבוּל הַקְּדוּשָּׁה וְהַיְינוּ שֶׁהִמְשִׁיךְ קְדוּשָּׁה לְהַחִיצוֹנִים עכ\"ד, וְנִרְאֶה דְּזֶה כַּוָּונַת הַמִּדְרָשׁ וַאֲמַר לְהוֹן וְאַגִּיד לְהוֹן, הַיְינוּ שֶׁלְּשׁוֹן הַגָּדָה הוּא הַמְשָׁכָה כבש\"ס שַׁבָּת דְּבָרִים שֶׁמּוֹשְׁכִין לִבּוֹ שֶׁל אָדָם כְּאַגָּדָה, וע\"כ כְּשֶׁתִּקְּנוּ שֵׁם וָיָפֶת נִמְשַׁךְ הַקְּדוּשָּׁה אֲלֵיהֶם וְלֹא לַחוּץ, אַךְ הַיְוָונִים שֶׁהִשְׁתַּמְּשׁוּ בָּזֶה לְרַע זֶה עַצְמוֹ הָיָ' מַפָּלָתָם וּכְעֵין שֶׁאָמְרוּ אֶחֱטָא וְאָשׁוּב אֵין מַסְפִּיקִין וכו' וּמִשּׁוּם דְּהַתְּשׁוּבָה הֱבִיאַתּוּ לַחֲטֹא שֶׁאִלְמָלֵא הַתְּשׁוּבָה לֹא הָיָ' סָמַךְ לִבּוֹ לְחֵטְא ע\"כ שׁוּב אֵין הַתְּשׁוּבָה מוֹעִיל לוֹ, כֵּן הַדָּבָר בנ\"ד שֶׁמֵּאַחַר שֶׁהַקְּדוּשָּׁה שֶׁנִּמְשַׁךְ אֲלֵיהֶם הוּא הֱבִיאָתַם לִמְרוֹד ע\"כ נִיטַּל מֵהֶם וְנִיתַּן לְיִשְׂרָאֵל וְגָבְרוּ עֲלוּהֵם וְנִצְּחוּם, וְנִתּוֹסַף הַקְּדוּשָּׁה עַל יִשְׂרָאֵל ע\"כ תִּקְּנוּ בְּתוֹסָפוֹת קְדוּשָּׁה זוֹ שְׁתֵּי מִצְוֹת אֵלֶּה בַּפֶּה וָעַיִן כנ\"ל, וְיֵשׁ לוֹמַר שֶׁשְּׁתֵּי מִצְוֹת אֵלֶּה נוֹתְנִים עוֹז לְיִשְׂרָאֵל לְהִתְגַּבֵּר בְּמִצְוֹת וְלֹא תָתוּרוּ אַחֲרֵי לְבַבְכֶם וְאַחֲרֵי עֵינֵיכֶם, כִּי לִישָּׁנָא הוּא קוּלְמְסָא דְּלִיבָּא, וע\"כ בְּמִצְוַת הַלֵּל וְהוֹדָאָה מְתַקְּנִין אַחֲרֵי לְבַבְכֶם וּבְמִצְוַת הַנֵּרוֹת שֶׁהֵם לְהָאִיר אֶת הָעֵינַיִם מְתַקְּנִין אַחֲרֵי עֵינֵיכֶם, וע\"כ מַתְחִילִין תֵּיכֶף חׇדְשֵׁי טֵבֵת וְשֵׁבֶט שֶׁהֵן הָעַיְינִין כַּיָּדוּעַ בְּכִתְבֵי האריז\"ל:",
+      "rashei_tevos": [
+        {
+          "char_start": 44,
+          "char_end": 47,
+          "abbr": "כ\"ק",
+          "expanded_he": "כבוד קדושת"
+        },
+        {
+          "char_start": 52,
+          "char_end": 59,
+          "abbr": "אדומו\"ר",
+          "expanded_he": "אדוני מורי ורבי"
+        },
+        {
+          "char_start": 60,
+          "char_end": 67,
+          "abbr": "זצללה\"ה",
+          "expanded_he": "זכר צדיק וקדוש לברכה לחיי העולם הבא"
+        },
+        {
+          "char_start": 419,
+          "char_end": 425,
+          "abbr": "ודפח\"ח",
+          "expanded_he": "ודברי פי חכם חן"
+        },
+        {
+          "char_start": 445,
+          "char_end": 450,
+          "abbr": "עפי\"מ",
+          "expanded_he": "על פי מה"
+        },
+        {
+          "char_start": 564,
+          "char_end": 568,
+          "abbr": "עכ\"ד",
+          "expanded_he": "עד כאן דבריו"
+        },
+        {
+          "char_start": 641,
+          "char_end": 646,
+          "abbr": "כבש\"ס",
+          "expanded_he": "כמו שבששה סדרים (בתלמוד)"
+        },
+        {
+          "char_start": 683,
+          "char_end": 687,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 811,
+          "char_end": 815,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        },
+        {
+          "char_start": 876,
+          "char_end": 879,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 913,
+          "char_end": 917,
+          "abbr": "בנ\"ד",
+          "expanded_he": "בנדון דידן"
+        },
+        {
+          "char_start": 961,
+          "char_end": 964,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 1030,
+          "char_end": 1033,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 1078,
+          "char_end": 1082,
+          "abbr": "כנ\"ל",
+          "expanded_he": "כמו שנתבאר לעיל"
+        },
+        {
+          "char_start": 1200,
+          "char_end": 1204,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 1293,
+          "char_end": 1297,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 1349,
+          "char_end": 1356,
+          "abbr": "האריז\"ל",
+          "expanded_he": "האריז\"ל (רבי יצחק לוריא ז\"ל)"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 36,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 170,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 189,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 211,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 215,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 217,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 235,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 246,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 250,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 250,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 425,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 473,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 568,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 591,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 650,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 729,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 788,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 815,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 903,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1082,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1138,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1171,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1198,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1356,
+            "replace_len": 1,
+            "text": "."
+          }
+        ],
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 251,
+            "step_he": "דברי האבני נזר על שתי מצוות חנוכה כתיקון עין ופה"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 252,
+            "raw_end": 426,
+            "step_he": "מעבר מעלות העין והפה של יוון בני יפת לישראל"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 427,
+            "raw_end": 730,
+            "step_he": "משמעות לשון הגדה כהמשכת קדושה פנימה במקום אל החיצונים"
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 731,
+            "raw_end": 1083,
+            "step_he": "נטילת הקדושה מיוון משום שסמכו עליה למרוד כאחטא ואשוב"
+          },
+          {
+            "sub_index": 5,
+            "raw_start": 1084,
+            "raw_end": 1357,
+            "step_he": "חיזוק שמירת הלב והעיניים בחנוכה כהכנה לחודשי טבת ושבט"
+          }
+        ]
+      },
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "step_he": "תיקון העין והפה בנרות והלל על ידי נטילת מעלת יפת מיוון",
+      "glosses_he": [
+        {
+          "char_start": 1186,
+          "char_end": 1198,
+          "phrase_he": "קולמסא דליבא",
+          "gloss_he": "ארמית: עט הכתיבה של הלב המבטא את מחשבותיו"
+        },
+        {
+          "char_start": 1329,
+          "char_end": 1336,
+          "phrase_he": "העיינין",
+          "gloss_he": "בחינת שתי העיניים בכתבי האר\"י המכוונות בחודשי טבת ושבט"
+        }
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-chanukah-5673-08-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 139,
+        "char_end": 148,
+        "exact_text": "וירא ויגד"
+      },
+      "category": "tanach",
+      "citation_mode": "composite_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית ט׳:כ״ב",
+      "sefaria_ref": "Genesis 9:22",
+      "sefaria_url": "https://www.sefaria.org/Genesis_9.22",
+      "canonical_excerpt_he": "וַיַּ֗רְא חָ֚ם אֲבִ֣י כְנַ֔עַן אֵ֖ת עֶרְוַ֣ת אָבִ֑יו וַיַּגֵּ֥ד לִשְׁנֵֽי־אֶחָ֖יו בַּחֽוּץ׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5673-08-s02-01"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-chanukah-5673-08-s02-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 170,
+        "char_end": 189,
+        "exact_text": "ויכסו את ערות אביהם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ט׳:כ״ג",
+      "sefaria_ref": "Genesis 9:23",
+      "sefaria_url": "https://www.sefaria.org/Genesis_9.23",
+      "canonical_excerpt_he": "וַיִּקַּח֩ שֵׁ֨ם וָיֶ֜פֶת אֶת־הַשִּׂמְלָ֗ה וַיָּשִׂ֙ימוּ֙ עַל־שְׁכֶ֣ם שְׁנֵיהֶ֔ם וַיֵּֽלְכוּ֙ אֲחֹ֣רַנִּ֔ית וַיְכַסּ֕וּ אֵ֖ת עֶרְוַ֣ת אֲבִיהֶ֑ם וּפְנֵיהֶם֙ אֲחֹ֣רַנִּ֔ית וְעֶרְוַ֥ת אֲבִיהֶ֖ם לֹ֥א רָאֽוּ׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5673-08-s02-02"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-chanukah-5673-08-s02-03",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 217,
+        "char_end": 235,
+        "exact_text": "וערות אביהם לא ראו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ט׳:כ״ג",
+      "sefaria_ref": "Genesis 9:23",
+      "sefaria_url": "https://www.sefaria.org/Genesis_9.23",
+      "canonical_excerpt_he": "וַיִּקַּח֩ שֵׁ֨ם וָיֶ֜פֶת אֶת־הַשִּׂמְלָ֗ה וַיָּשִׂ֙ימוּ֙ עַל־שְׁכֶ֣ם שְׁנֵיהֶ֔ם וַיֵּֽלְכוּ֙ אֲחֹ֣רַנִּ֔ית וַיְכַסּ֕וּ אֵ֖ת עֶרְוַ֣ת אֲבִיהֶ֑ם וּפְנֵיהֶם֙ אֲחֹ֣רַנִּ֔ית וְעֶרְוַ֥ת אֲבִיהֶ֖ם לֹ֥א רָאֽוּ׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5673-08-s02-03"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-chanukah-5673-08-s02-04",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 451,
+        "char_end": 568,
+        "exact_text": "דאיתא בספר עשרה מאמרות ויגד לשני אחיו בחוץ, חוץ הוא מקום החיצונים חוץ מגבול הקדושה והיינו שהמשיך קדושה להחיצונים עכ\"ד"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "עשרה מאמרות",
+      "sefaria_ref": "External:עשרה מאמרות",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-chanukah-5673-08-s02-04"
+      },
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-chanukah-5673-08-s02-04"
+    },
+    {
+      "citation_id": "cit-chanukah-5673-08-s02-06",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 641,
+        "char_end": 681,
+        "exact_text": "כבש\"ס שבת דברים שמושכין לבו של אדם כאגדה"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת פ״ז ע״א",
+      "sefaria_ref": "Shabbat 87a 8",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_87a_8",
+      "canonical_excerpt_he": "...מִצְוַת הַגְבָּלָה, דִּבְרֵי רַבִּי יוֹסֵי בַּר יְהוּדָה. רַבִּי אוֹמֵר: בַּתְּחִילָּה פֵּירֵשׁ עוֹנְשָׁהּ, דִּכְתִיב: ״וַיָּשֶׁב מֹשֶׁה״ — דְּבָרִים שֶׁמְּשַׁבְּבִין דַּעְתּוֹ שֶׁל אָדָם, וּלְבַסּוֹף פֵּירֵשׁ מַתַּן שְׂכָרָהּ, דִּכְתִיב: ״וַיַּגֵּד מֹשֶׁה״ — דְּבָרִים שֶׁמּוֹשְׁכִין לִבּוֹ שֶׁל אָדָם כְּאַגָּדָה. וְאִיכָּא דְאָמְרִי: בַּתְּחִילָּה פֵּירֵשׁ מַתַּן שְׂכָרָהּ, דִּכְתִיב: ״וַיָּשֶׁב מֹשֶׁה״ — דְּבָרִים שֶׁמְּשִׁיבִין דַּעְתּוֹ שֶׁל אָדָם, וּלְבַסּוֹף פֵּירֵשׁ עוֹנְשָׁהּ, דִּכְתִיב: ״וַיַּגֵּד מֹשֶׁה״ — דְּבָרִים שֶׁקָּשִׁין לָאָדָם...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5673-08-s02-06"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org"
+    },
+    {
+      "citation_id": "cit-chanukah-5673-08-s02-07",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 788,
+        "char_end": 815,
+        "exact_text": "אחטא ואשוב אין מספיקין וכו'"
+      },
+      "category": "mishnah_tosefta",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "משנה יומא ח׳:ט׳",
+      "sefaria_ref": "Mishnah Yoma 8:9",
+      "sefaria_url": "https://www.sefaria.org/Mishnah_Yoma_8.9",
+      "canonical_excerpt_he": "הָאוֹמֵר, אֶחֱטָא וְאָשׁוּב, אֶחֱטָא וְאָשׁוּב, אֵין מַסְפִּיקִין בְּיָדוֹ לַעֲשׂוֹת תְּשׁוּבָה. אֶחֱטָא וְיוֹם הַכִּפּוּרִים מְכַפֵּר, אֵין יוֹם הַכִּפּוּרִים מְכַפֵּר. עֲבֵרוֹת שֶׁבֵּין אָדָם לַמָּקוֹם, יוֹם הַכִּפּוּרִים מְכַפֵּר. עֲבֵרוֹת שֶׁבֵּין אָדָם לַחֲבֵרוֹ, אֵין יוֹם הַכִּפּוּרִים מְכַפֵּר, עַד שֶׁיְּרַצֶּה אֶת חֲבֵרוֹ. אֶת זוֹ דָּרַשׁ רַבִּי אֶלְעָזָר בֶּן עֲזַרְיָה, מִכֹּל חַטֹּאתֵיכֶם לִפְנֵי יְיָ תִּטְהָרוּ (ויקרא טז), עֲבֵרוֹת שֶׁבֵּין אָדָם לַמָּקוֹם, יוֹם הַכִּפּוּרִים מְכַפֵּר. עֲבֵרוֹת שֶׁבֵּין אָדָם לַחֲבֵרוֹ, אֵין יוֹם...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5673-08-s02-07"
+      },
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Torat Emet 357",
+      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads"
+    },
+    {
+      "citation_id": "cit-chanukah-5673-08-s02-08",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1138,
+        "char_end": 1171,
+        "exact_text": "ולא תתורו אחרי לבבכם ואחרי עיניכם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "במדבר ט״ו:ל״ט",
+      "sefaria_ref": "Numbers 15:39",
+      "sefaria_url": "https://www.sefaria.org/Numbers_15.39",
+      "canonical_excerpt_he": "וְהָיָ֣ה לָכֶם֮ לְצִיצִת֒ וּרְאִיתֶ֣ם אֹת֗וֹ וּזְכַרְתֶּם֙ אֶת־כׇּל־מִצְוֺ֣ת יְהֹוָ֔ה וַעֲשִׂיתֶ֖ם אֹתָ֑ם וְלֹֽא־תָת֜וּרוּ אַחֲרֵ֤י לְבַבְכֶם֙ וְאַחֲרֵ֣י עֵֽינֵיכֶ֔ם אֲשֶׁר־אַתֶּ֥ם זֹנִ֖ים אַחֲרֵיהֶֽם׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-chanukah-5673-08-s02-08"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vag-chanukah-5673-08-02-017",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1293,
+        "char_end": 1356,
+        "exact_text": "וע\"כ מתחילין תיכף חדשי טבת ושבט שהן העיינין כידוע בכתבי האריז\"ל"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "פרי צדיק, חנוכה ט״ז:א׳",
+      "sefaria_ref": "Peri Tzadik, Chanukah 16:1",
+      "sefaria_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_16.1",
+      "canonical_excerpt_he": "חדשי הקיץ הם דמטרוניתא וחדשי החורף דמלכא ונחשבו חדשי טבת ושבט עיינין מלכא כידוע מהאריז\"ל. וכתיב עיני ה' אל צדיקים וצדיק נקרא מאן דנטיר ברית ובהיפך נאמר רע בעיני ה'. וכן בדהמע\"ה שנכתב עליו מפגם זה אמר והרע בעיניך עשיתי. ועז\"נ תמותת רשע רעה אולם אח\"ז נא' ושונאי צדיק יאשמו היינו דייקא מי ששונא בחי' צדיק שאינו נותן על לבו להנחם ע\"ז. אבל מי שלבו נשבר בקרבו מזה ורוצה להשמר מעתה הגם שאין לבו מזוכך עוד. ע\"ז נא' הנה עין ה' אל יראיו למיחלים לחסדו היינו מי שירא וחרד מזה ומיחל לחסדו ית' שיסיעוהו מן השמים להטיב מעשיו מעתה עין ה' אליו ויזכה לתקן העבר. ועדמש\"נ בדניאל מן היום הראשון אשר נתת את לבך להבין ולהתענות לפני אלהיך נשמעו דבריך. וע\"ז נא' פודה ה' נפש...",
+      "attribution_note_he": "בספר פרי צדיק (חנוכה ט\"ז:א') מובא במפורש בשם האריז\"ל שחודשי טבת ושבט הם בחינת \"עיינין מלכא\".",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "הייחוס הוא לכתבי האריז\"ל, והטקסט שהובא הוא מספר פרי צדיק (חיבור חסידי מקביל) המצטט זאת מהאריז\"ל בנוסח \"עיינין מלכא\" ובהקשר לחדשי המלך ותיקון הברית."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.88,
+        "audit_id": "aud-cit-vag-chanukah-5673-08-02-017"
+      },
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pri Tzaddik, Lublin, 1901",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001986677"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-chanukah-5673-10-01",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "אור הנר הוא בעין, והלל והודאה הם בפה",
+      "target_work": {
+        "sefer_he": "פרשת וישב",
+        "author_he": "רבי שמואל בורנשטיין מסוכטשוב",
+        "intellectual_stream": "intra_shem_mishmuel",
+        "stream_label_he": "שם משמואל במקומות אחרים"
+      },
+      "display_ref_he": "שם משמואל, וישב ט״ו:י״ב–י״ג",
+      "sefaria_ref": "Shem MiShmuel, Vayeshev 15:12-13",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayeshev_15.12-13",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "קבעום ועשאן ימים טובים בהלל והודאה, פירוש קבעום במצות הנרות, והנה שני סוגי מצות בחנוכה נרות, והלל והודאה, והגיד כ\"ק אבי אדומו\"ר זצללה\"ה דהנה כתיב בחם וירא ויגד, והוא פגם בראי' שבמוח ובהגדה שבפה, ויפת שהי' עם שם אחיו וכיסו את ערות אביהם, הי' לו ליפת אחיזה בשתי אלה, ומחמת זה הי' ליוונים בני יפת ממשלה בעולם היפוך חם שנתקלל לעבד עולם, וכשגברו ישראל ונצחום זכו לשני סוגי מצות נ\"ח בראי' והלל והודאה בפה עכ\"ד: ונראה להוסיף בה דברים, דהנה לישנא הוא קולמסא דליבא, וע\"כ הי' ליפת אחיזה במוח ולב, אך היוונים משכו כח זה לרעה, וע\"כ בחי' הראי' שבמוח...",
+      "relationship_type": "self_cross_reference",
+      "footnote_he": "בפרשת וישב חוזר המחבר על אותו רעיון של אביו האבני נזר ומוסיף כי הראייה שבחם היא במוח וההגדה היא בפה שהוא קולמוס הלב, ומכוח כיסוי ערות אביהם הייתה ליפת אחיזה במוח ובלב שהיוונים משכו לרעה. בהקבלת שני המאמרים מתברר שלקיחת מעלות העין והפה מהיוונים היא השבת כוחות המוח והלב לשורשם הקדוש.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-chanukah-5673-10-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 5,
+          "pedagogical_value": 3,
+          "total": 10
+        },
+        "blind_target_thesis_he": "הבאת אותם דברי האבני נזר על שתי מצוות חנוכה כנגד פגם חם והמשכת אחיזת יון משם ויפת בתוספת שהראיה היא במוח והלב בפה"
+      },
+      "target_maamar_id": "vayeshev-5683-03",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL01",
+      "guiding_question_he": "איזו הרחבה פנימית מוסיף השם משמואל בפרשת וישב על אחיזת יפת במוח ובלב, בהמשך לדברי האבני נזר על שייכות עין ופה לנרות והלל?"
+    },
+    {
+      "parallel_id": "par-chanukah-5673-10-02",
+      "tier": "ayen_od",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "בחנוכה יש שתי מצות, נרות, הלל והודאה",
+      "target_work": {
+        "sefer_he": "חנוכה",
+        "author_he": "רבי שמואל בורנשטיין מסוכטשוב",
+        "intellectual_stream": "intra_shem_mishmuel",
+        "stream_label_he": "שם משמואל במקומות אחרים"
+      },
+      "display_ref_he": "שם משמואל, חנוכה ל״ד",
+      "sefaria_ref": "Shem MiShmuel, Chanukah 34",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_34",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "...והודאה, קבעום הוא הנרות והוא מצות שבעין שהרואה נמי מברך, והלל והודאה הם מצות שבפה, והנה מבואר שמצות חנוכה הוא בעין ובפה, וכ\"ק אבי אדמו\"ר זצללה\"ה הגיד היות דחם פגם בעין ובפה דכתיב וירא ויגד, ושם ויפת תקנו מעט פגם זה דבמה שכסו את ערות אביהם תקנו מ\"ש בחם ויגד לשני אחיו בחוץ לפרסם הדבר, ובמה דכתיב וערות אביהם לא ראו תקנו מ\"ש בחם וירא, וע\"כ הי' ליפת נמי שייכות מעט בקדושת עין ופה, ובכח זה גברו היוונים שהם בני יפת על ישראל, וכאשר גברו ישראל ונצחום לקחו מהיוונים את מעלה זו, וע\"כ נתוסף בישראל מצות חנוכה בעין ופה, עכת\"ד ודפח\"ח, ויש להוסיף בה...",
+      "relationship_type": "self_cross_reference",
+      "footnote_he": "במאמר חנוכה לד מסכם המחבר את דברי אביו ומוסיף סמך לכך שמצות הנרות היא בעין מן ההלכה שהרואה נר חנוכה מברך, וכן שמעלת יפת ניטלה מיוון ונמסרה לישראל.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-chanukah-5673-10-02",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "נרות חנוכה הם מצוה שבעין שהרואה מברך והלל והודאה שבפה ותיקון שם ויפת בפגם העין והפה של חם עבר מבני יפת היוונים לישראל בנצחונם"
+      },
+      "target_maamar_id": "chanukah-5676-07",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL01",
+      "one_line_note_he": "עיין שם משמואל חנוכה לד המביא תורת האבני נזר זו ומדייק שגם הרואה מברך."
+    }
+  ],
+  "theme_memberships": []
+}

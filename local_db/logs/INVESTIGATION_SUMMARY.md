@@ -1,6 +1,6 @@
 # Pipeline Failure & Investigation Log Summary
 
-Total unique logged items: `1760` (`retry_required`: `0`, `investigate`: `1185`, `info`: `575`)
+Total unique logged items: `1820` (`retry_required`: `45`, `investigate`: `1200`, `info`: `575`)
 
 ## Counts by Issue Category
 
@@ -10,32 +10,33 @@ Total unique logged items: `1760` (`retry_required`: `0`, `investigate`: `1185`,
 | `girsa_variant_detected` | `575` | Blind Mashgiach confirmed citation with a textual girsa difference vs. Sefaria. |
 | `external_or_unconfirmed_source` | `244` | Explicitly named external/print source marked with circle (○) pending full text in local DB. |
 | `unmatched_citation_cue` | `101` | Segment contains explicit source cue (כתיב/במדרש/בש"ס/etc.) with no resolved Sefaria citation. |
-| `unresolved_vague_cue` | `43` | Vague attribution (בספרים/חכמי האמת/האריז"ל/המפרשים/המקובלים) without a verified source citation. |
+| `unresolved_vague_cue` | `58` | Vague attribution (בספרים/חכמי האמת/האריז"ל/המפרשים/המקובלים) without a verified source citation. |
+| `blank_or_invalid_authored_field` | `45` | Authoring output had a blank, too-short, fallback-copy, or misaligned field. |
 
 ## Sample Recent Items for Investigation
 
-- **[INFO] `girsa_variant_detected`** on `Shem MiShmuel, Vayeshev 4:13 -> Genesis 37:7`: טעות דפוס 'אנתנו', וצ"ל 'אנחנו'
-- **[INFO] `girsa_variant_detected`** on `Shem MiShmuel, Vayeshev 4:13 -> Bereshit Rabbah 84:5`: במדרש: 'כיון שנולד שטנו של אותו רשע' (שינוי צנזורה בדפוס)
-- **[INFO] `girsa_variant_detected`** on `Shem MiShmuel, Vayeshev 4:14 -> Bereshit Rabbah 84:13`: במדרש: 'אמר רב אחא... שהיה קבור בחברון'
-- **[INFO] `girsa_variant_detected`** on `Shem MiShmuel, Vayeshev 5:3 -> Shemot Rabbah 1:30`: ראוון: טעות דפוס, צ"ל ראויין
-- **[INFO] `girsa_variant_detected`** on `Shem MiShmuel, Vayeshev 5:11 -> Bereshit Rabbah 84:8`: פם ים: טעות דפוס, צ"ל פס ים (ובספריא: פסים פסים)
-- **[INFO] `girsa_variant_detected`** on `Shem MiShmuel, Vayeshev 5:13 -> Bereshit Rabbah 84:8`: בספריא: פסים פסים
-- **[INFO] `girsa_variant_detected`** on `Shem MiShmuel, Vayeshev 7:9 -> Bereshit Rabbah 48:7`: במדרש: 'רבי חגי... אטימוס' (בדפוס 'רבי... איטימום')
-- **[INFO] `girsa_variant_detected`** on `Shem MiShmuel, Vayeshev 8:3 -> Midrash Tanchuma, Vayeshev 1:2`: בספריא: גץ שלך יכלה אותם וזה יוסף
-- **[INFO] `girsa_variant_detected`** on `Shem MiShmuel, Vayeshev 8:10 -> Midrash Tanchuma, Vayeshev 1:2`: בתנחומא שלפנינו: 'גץ שלך יכלה אותם וזה יוסף'
-- **[INFO] `girsa_variant_detected`** on `Shem MiShmuel, Vayeshev 8:12 -> Zechariah 9:9`: בפסוק: 'עני ורכב על חמור'
-- **[INFO] `girsa_variant_detected`** on `Shem MiShmuel, Vayeshev 9:11 -> Genesis 37:2`: בתנ"ך: וַיָּבֵא יוֹסֵף אֶת דִּבָּתָם רָעָה אֶל אֲבִיהֶם
-- **[INFO] `girsa_variant_detected`** on `Shem MiShmuel, Vayeshev 9:18 -> Ramban on Deuteronomy 19:13:1`: ברמב"ן: כִּי הָרַחֲמָנוּת עַל הָרוֹצְחִים שְׁפִיכוּת דָּמִים
-- **[INFO] `girsa_variant_detected`** on `Shem MiShmuel, Vayeshev 9:21 -> Genesis 37:2`: בפסוק: אל אביהם
-- **[INVESTIGATE] `rejected_sefaria_autolink`** on `Shem MiShmuel, Vayeshev 11:5 -> Ketubot 3b 2`: Rejected upstream link (aud-cit-vayeshev-5679-01-s05-10): Rejected by stateless context-free verifier.
-- **[INFO] `girsa_variant_detected`** on `Shem MiShmuel, Vayeshev 13:12 -> Shemot Rabbah 1:1`: צדיקים
-- **[INFO] `girsa_variant_detected`** on `Shem MiShmuel, Vayeshev 14:2 -> Genesis 33:20`: ויצב שם מזבח
-- **[INFO] `girsa_variant_detected`** on `Shem MiShmuel, Vayeshev 15:3 -> Bereshit Rabbah 84:3`: בשלוה
-- **[INVESTIGATE] `external_or_unconfirmed_source`** on `chanukah-5671-01:seg5 (תפילת תחנון)`: Marked with ○ circle: 'שאין לנו שיור רק התורה הזאת' (תפילת תחנון).
-- **[INVESTIGATE] `external_or_unconfirmed_source`** on `chanukah-5676-01:seg2 (זוהר הקדוש, ויקהל ל״ד:שצ״ז)`: Marked with ○ circle: 'הנקראים תרין רעין דלא מתפרשין' (זוהר הקדוש, ויקהל ל״ד:שצ״ז).
-- **[INVESTIGATE] `external_or_unconfirmed_source`** on `chanukah-5676-01:seg4 (תפילת על הנסים)`: Marked with ○ circle: 'וכמ"ש להשכיחם תורתך' (תפילת על הנסים).
-- **[INVESTIGATE] `external_or_unconfirmed_source`** on `chanukah-5677-02:seg2 (פיוט מעוז צור)`: Marked with ○ circle: '"ופרצו חומות מגדלי"' (פיוט מעוז צור).
-- **[INVESTIGATE] `external_or_unconfirmed_source`** on `chanukah-5677-02:seg2 (תפילת על הנסים)`: Marked with ○ circle: 'ואח"כ באו בניך לדביר ביתך ופנו את היכלך וטהרו את מקדשך' (תפילת על הנסים).
-- **[INVESTIGATE] `external_or_unconfirmed_source`** on `chanukah-5680-06:seg10 (תפילת הלל)`: Marked with ○ circle: 'וחסידיך צדיקים עושי רצונך' (תפילת הלל).
-- **[INVESTIGATE] `external_or_unconfirmed_source`** on `vayeshev-5672-01:seg13 (זוהר חדש, פרשת וישב א׳)`: Marked with ○ circle: 'בזוהר חדש דגלות מצרים הי' מחמת חטא מכירת יוסף' (זוהר חדש, פרשת וישב א׳).
-- **[INVESTIGATE] `external_or_unconfirmed_source`** on `vayeshev-5676-01:seg8 (זוהר הקדוש ח״א דף קכ״ב ע״א)`: Marked with ○ circle: 'אית שדה ואית שדה' (זוהר הקדוש ח״א דף קכ״ב ע״א).
+- **[RETRY_REQUIRED] `blank_or_invalid_authored_field`** on `vayeshev-5678-04`: invalid_role_seg_1, missing_topics
+- **[RETRY_REQUIRED] `blank_or_invalid_authored_field`** on `vayeshev-5679-01`: invalid_role_seg_2, invalid_role_seg_13, missing_topics
+- **[RETRY_REQUIRED] `blank_or_invalid_authored_field`** on `vayeshev-5679-02`: invalid_role_seg_1, missing_topics
+- **[RETRY_REQUIRED] `blank_or_invalid_authored_field`** on `vayeshev-5679-03`: invalid_role_seg_1, missing_topics
+- **[RETRY_REQUIRED] `blank_or_invalid_authored_field`** on `vayeshev-5679-04`: invalid_role_seg_1, missing_topics
+- **[RETRY_REQUIRED] `blank_or_invalid_authored_field`** on `vayeshev-5679-05`: invalid_role_seg_1
+- **[RETRY_REQUIRED] `blank_or_invalid_authored_field`** on `vayeshev-5679-06`: invalid_role_seg_1
+- **[RETRY_REQUIRED] `blank_or_invalid_authored_field`** on `vayeshev-5679-07`: invalid_role_seg_1
+- **[RETRY_REQUIRED] `blank_or_invalid_authored_field`** on `vayeshev-5683-01`: invalid_role_seg_2, invalid_role_seg_7
+- **[RETRY_REQUIRED] `blank_or_invalid_authored_field`** on `vayeshev-5683-03`: invalid_role_seg_1, invalid_role_seg_2
+- **[INVESTIGATE] `unresolved_vague_cue`** on `chanukah-5672-07:seg4@73`: Vague cue 'ידוע בספרים' pending Sefaria resolution: "קו של עשו [וזה ידוע בספרים דכבד וטחול הם עשו וישמעאל] אך הוא נברא לשמש להלב והיינ"
+- **[INVESTIGATE] `unresolved_vague_cue`** on `chanukah-5673-08:seg1@162`: Vague cue 'איתא בספרים' pending Sefaria resolution: "ף בה דברים, כי איתא בספרים שלעתיד ישחט הקב"ה את שר של עשו שהוא ס"ם, ושני אותיות ה"
+- **[INVESTIGATE] `unresolved_vague_cue`** on `chanukah-5680-03:seg1@850`: Vague cue 'האריז"ל' pending Sefaria resolution: "תירה כידוע מ"ש האריז"ל ביוחנן כה"ג ששימש בכהונה גדולה שמונים שנה ואח"כ נעשה צ"
+- **[INVESTIGATE] `unresolved_vague_cue`** on `chanukah-5680-04:seg4@1117`: Vague cue 'האריז"ל' pending Sefaria resolution: "נין מצרים שכתב האריז"ל שהי' בהם קליפת שכחה שבעוד המכה משמשת בהם נכנעו ותיכף כ"
+- **[INVESTIGATE] `unresolved_vague_cue`** on `chanukah-5680-08:seg8@701`: Vague cue 'האריז"ל' pending Sefaria resolution: "[וידועין בכתבי האריז"ל שחדשים אלו הם בעיינין] ופוגמין את המוח ואת הלב, אך באש"
+- **[INVESTIGATE] `unresolved_vague_cue`** on `vayeshev-5671-08:seg1@199`: Vague cue 'בספה"ק' pending Sefaria resolution: "נין דהנה מבואר בספה"ק שבאמת נדמה לו שהשבטים חטאו בשלשה דברים האלו והי' נראה "
+- **[INVESTIGATE] `unresolved_vague_cue`** on `vayeshev-5671-08:seg1@760`: Vague cue 'בספה"ק' pending Sefaria resolution: "וכעין מה דאיתא בספה"ק דיא"צ הוא שהבר מינן עולה בכל שנה במעלה יותר גבוה ומה ש"
+- **[INVESTIGATE] `unresolved_vague_cue`** on `vayeshev-5672-04:seg1@640`: Vague cue 'איתא בספרים' pending Sefaria resolution: "מפרשיסחא, דהנה איתא בספרים מה בין אברהם אע"ה לבין צדיקים שקדמוהו שצדיקים שקדמוהו "
+- **[INVESTIGATE] `unresolved_vague_cue`** on `vayeshev-5673-04:seg3@82`: Vague cue 'המפורשים' pending Sefaria resolution: "שכמה וכמה תתרו המפורשים לפרש מה חטאו בזה, עד שי"א שלא הי' חטא כלל, ועכ"פ חטא כ"
+- **[INVESTIGATE] `unresolved_vague_cue`** on `vayeshev-5674-02:seg1@295`: Vague cue 'איתא בספרים' pending Sefaria resolution: "לשה דברים כמו שאיתא בספרים ועליו הי' מוטל להיישירם באשר הוא הי' צדיק יסוד עולם, ו"
+- **[INVESTIGATE] `unresolved_vague_cue`** on `vayeshev-5675-03:seg1@136`: Vague cue 'המפרשים' pending Sefaria resolution: "ם פסים פם ים, והמפרשים דחקו לפרש למה תלה קריעת ים סוף בשביל המכירה, כי אפי' א"
+- **[INVESTIGATE] `unresolved_vague_cue`** on `vayeshev-5675-08:seg6@288`: Vague cue 'קושית הראשונים' pending Sefaria resolution: " ובזה יש ליישב קושית הראשונים הלוא אברהם קיים כל התורה עד שלא נתנה ולמה לא קיים מצות"
+- **[INVESTIGATE] `unresolved_vague_cue`** on `vayeshev-5675-09:seg2@475`: Vague cue 'המפרשים' pending Sefaria resolution: "ב איטימום ופי' המפרשים כעומד מוכן להשלים חפצם, והנה זה הענין בעצמו הי' באברהם"
+- **[INVESTIGATE] `unresolved_vague_cue`** on `vayeshev-5676-02:seg3@305`: Vague cue 'בספה"ק' pending Sefaria resolution: "נו עפי"מ דאיתא בספה"ק בהפרש שבין אאע"ה לצדיקים הקודמים שהצדיקים הקודמים הסתפ"
+- **[INVESTIGATE] `unresolved_vague_cue`** on `vayeshev-5679-05:seg1@311`: Vague cue 'איתא בספרים' pending Sefaria resolution: "ר נצחוני בני, ואיתא בספרים גדולה מזה שבשעה שכתב הרמב"ם שהאומר שהקב"ה יש לו ח"ו גו"

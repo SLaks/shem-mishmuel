@@ -1,0 +1,1526 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "vayeshev-5672-05",
+  "volume_id": "bereishis",
+  "section_id": "vayeshev",
+  "sequence_in_year": 5,
+  "year": {
+    "hebrew": "תרע\"ב",
+    "numeric": 5672,
+    "historical_era": "pre_wwi_sochatchov",
+    "era_label_he": "לפני מלה\"ע א׳ – סוכטשוב (תר\"ע–תרע\"ד)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_vayeshev",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תרע\"ב"
+  },
+  "title": {
+    "header_he": "סדר הירידות בחטא השבטים ושורש גלות מצרים",
+    "dibur_hamatchil_he": "במד\"ר ויהי בעת ההוא ולא הי' צריך קריי' למימר אלא",
+    "subtitle_he": "מדוע הקדימה התורה את ירידת יהודה לירידת יוסף והעונש על הקנאה הראשונה"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Vayeshev 2:12-14",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.2.12-14",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Vayeshev 2",
+    "maamar_index_in_chapter": 5,
+    "chapter_maamar_count": 6
+  },
+  "mavo": {
+    "summary_he": "המאמר שואל מדוע הפסיקה התורה וסמכה את וירד יהודה קודם שספרה ויוסף הורד מצרימה שהיה מוקדם בזמן. על יסוד דברי האבני נזר שעבירה גוררת עבירה ולכן העונש עיקרו על העבירה הראשונה, מבאר המאמר שעיקר אשמת השבטים היתה על הקנאה שקדמה לשנאה ולמכירה. אמנם גלות מצרים היתה גזירה מוקדמת, אך היא לא היתה יוצאת לפועל ללא חטא הקנאה והשנאה. כיון שירידת יהודה היא תחילת פיזור הגלות והסיבה לירידת כולם אחרי יוסף, הקדימה התורה לספר את ירידת יהודה כסדר הסיבה והתוצאה.",
+    "opening_anchor": {
+      "display_ref_he": "בראשית רבה פ״ה:ב׳",
+      "sefaria_ref": "Bereshit Rabbah 85:2",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_85.2",
+      "focus_quote_he": "ויהי בעת ההוא ולא הי' צריך קריי' למימר אלא ויוסף הורד מצרימה וכו' ר\"א אמר כדי לסמוך ירידה"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "מדוע נכתבה פרשת וירד יהודה לפני ויוסף הורד מצרימה, אף שמכירת יוסף וירידתו למצרים קדמו בזמן לירידת יהודה מגדולתו?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          3
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "בשרשרת של עבירה הגוררת עבירה, עיקר האחריות והעונש חלים על החטא הראשון שפתח את הפתח לכל ההתדרדרות. הגלות היא עניין של פיזור, ולכן ירידת יהודה שהיה מאחדם קדמה במחשבה ובסיבתיות לירידת יוסף למצרים.",
+      "intellectual_roots": [
+        "האבני נזר מסוכטשוב",
+        "השל\"ה הקדוש",
+        "מהר\"ל בספר הגבורות"
+      ]
+    },
+    "avodah_takeaway_he": "על האדם לשרש מיד את ראשית מידת הקנאה והשנאה שבלבו עוד בראשית צמיחתן, קודם שיגררו אותו בעל כורחו למעשים חמורים ולפירוד לבבות."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayeshev 2:12",
+      "discourse_role": "opening_quote",
+      "source_raw": "במד\"ר ויהי בעת ההוא ולא הי' צריך קריי' למימר אלא ויוסף הורד מצרימה וכו' ר\"א אמר כדי לסמוך ירידה לירידה, ולכאורה הי' צריך לכתוב ויוסף הורד מצרימה קודם שהרי זה מוקדם כבמד\"ר לקמן שאמרו לשעבר הי' זקוק להשיאנו נשים ועכשיו הוא עסוק בשקו ובתעניתו אינו בדין שיהא עסוק להשיאנו נשים אמרו ליהודה וכו' מיד וירד יהודה וכן הוא בפירש\"י שהורידוהו אחיו מגדולתו כשראו בצרת אביהם, ונראה עפ\"י מה ששמעתי מכ\"ק אבי אדמו\"ר זצללה\"ה שמחמת שעבירה גוררת עבירה לא הי' בדין להעניש את החוטא על עבירה מאוחרת שהרי עבירה שקדמה לה גורר אותה וכמעט שהוא מוכרח לעשותה אלא העונש הוא על עבירה ראשונה שהיא הביאה אותו לכל אלה עכת\"ד, והנה כתב השל\"ה ובית עשו לקש רמז שקש הוא ראשי תיבות קנאה שנאה שזה מעשה עשו ובטבע ישראל אינו כן, וא\"כ השבטים שנענשו על מכירת יוסף הי' עיקר העונש על הקנאה והשנאה שקדום, כי המכירה כמעט היתה בהכרח, מה גם לפי דברי המדרש כשרצית נתת בלבם לשנוא וכשרצית נתת בלבם לאהוב, וא\"כ ו\"ל שגם בהשנאה לא הי' להם אשמה שהי' מוכרחים והעונש הוא על הקנאה המקודמת לכל:",
+      "source_nikud": "במד\"ר וַיְהִי בָּעֵת הַהוּא וְלֹא הָיָ' צָרִיךְ קַרְיֵי' לְמֵימַר אֶלָּא וְיוֹסֵף הוּרַד מִצְרַיְמָה וכו' ר\"א אָמַר כְּדֵי לִסְמוֹךְ יְרִידָה לִירִידָה, וְלִכְאוֹרָה הָיָ' צָרִיךְ לִכְתּוֹב וְיוֹסֵף הוּרַד מִצְרַיְמָה קוֹדֶם שֶׁהֲרֵי זֶה מוּקְדָּם כבמד\"ר לְקַמָּן שֶׁאָמְרוּ לְשֶׁעָבַר הָיָ' זָקוּק לְהַשִּׂיאֵנוּ נָשִׁים וְעַכְשָׁיו הוּא עָסוּק בְּשַׂקּוֹ וּבְתַעֲנִיתוֹ אֵינוֹ בְּדִין שֶׁיְּהֵא עָסוּק לְהֶשֵּׂיאֵנוּ נָשִׁים אָמְרוּ לִיהוּדָה וכו' מִיָּד וַיֵּרֶד יְהוּדָה וְכֵן הוּא בפירש\"י שֶׁהוֹרִידוּהוּ אֶחָיו מִגְּדוּלָּתוֹ כְּשֶׁרָאוּ בְצָרַת אֲבִיהֶם, וְנִרְאֶה עפ\"י מַה שֶׁשָּׁמַעְתִּי מכ\"ק אָבִי אדמו\"ר זצללה\"ה שֶׁמֵּחֲמַת שֶׁעֲבֵירָה גּוֹרֶרֶת עֲבֵירָה לֹא הָיָ' בְּדִין לְהַעֲנִישׁ אֶת הַחוֹטֵא עַל עֲבֵירָה מְאוּחֶרֶת שֶׁהֲרֵי עֲבֵירָה שֶׁקָּדְמָה לָהּ גּוֹרֵר אוֹתָהּ וְכִמְעַט שֶׁהוּא מוּכְרָח לַעֲשׂוֹתָהּ אֶלָּא הָעוֹנֶשׁ הוּא עַל עֲבֵירָה רִאשׁוֹנָה שֶׁהִיא הֵבִיאָה אוֹתוֹ לְכׇל אֵלֶּה עכת\"ד, וְהִנֵּה כָּתַב השל\"ה וּבֵית עֵשָׂו לְקַשׁ רֶמֶז שֶׁקַּשׁ הוּא רָאשֵׁי תֵּיבוֹת קִנְאָה שִׂנְאָה שֶׁזֶּה מַעֲשֵׂה עֵשָׂו וּבְטֶבַע יִשְׂרָאֵל אֵינוֹ כֵּן, וא\"כ הַשְּׁבָטִים שֶׁנֶּעֶנְשׁוּ עַל מְכִירַת יוֹסֵף הָיָ' עִיקַּר הָעוֹנֶשׁ עַל הַקִּנְאָה וְהַשִּׂנְאָה שֶׁקָּדוּם, כִּי הַמְּכִירָה כִּמְעַט הָיְתָה בְּהֶכְרֵחַ, מַה גַּם לְפִי דִּבְרֵי הַמִּדְרָשׁ כְּשֶׁרָצִיתָ נָתַתָּ בְּלִבָּם לִשְׂנוֹא וּכְשֶׁרָצִיתָ נָתַתָּ בְּלִבָּם לֶאֱהוֹב, וא\"כ ו\"ל שֶׁגַּם בְּהַשִּׂנְאָה לֹא הָיָ' לָהֶם אַשְׁמָה שֶׁהָיָ' מוּכְרָחִים וְהָעוֹנֶשׁ הוּא עַל הַקִּנְאָה הַמְקוּדֶּמֶת לַכֹּל:",
+      "rashei_tevos": [
+        {
+          "char_start": 0,
+          "char_end": 5,
+          "abbr": "במד\"ר",
+          "expanded_he": "במדרש רבה"
+        },
+        {
+          "char_start": 67,
+          "char_end": 71,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        },
+        {
+          "char_start": 72,
+          "char_end": 75,
+          "abbr": "ר\"א",
+          "expanded_he": "רבי אלעזר"
+        },
+        {
+          "char_start": 164,
+          "char_end": 170,
+          "abbr": "כבמד\"ר",
+          "expanded_he": "כמו שבמדרש רבה"
+        },
+        {
+          "char_start": 285,
+          "char_end": 289,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        },
+        {
+          "char_start": 313,
+          "char_end": 320,
+          "abbr": "בפירש\"י",
+          "expanded_he": "בפירוש רש\"י (רבי שלמה יצחקי)"
+        },
+        {
+          "char_start": 368,
+          "char_end": 372,
+          "abbr": "עפ\"י",
+          "expanded_he": "על פי"
+        },
+        {
+          "char_start": 383,
+          "char_end": 387,
+          "abbr": "מכ\"ק",
+          "expanded_he": "מכבוד קדושת"
+        },
+        {
+          "char_start": 392,
+          "char_end": 398,
+          "abbr": "אדמו\"ר",
+          "expanded_he": "אדוני מורי ורבי"
+        },
+        {
+          "char_start": 399,
+          "char_end": 406,
+          "abbr": "זצללה\"ה",
+          "expanded_he": "זכר צדיק וקדוש לברכה לחיי העולם הבא"
+        },
+        {
+          "char_start": 584,
+          "char_end": 589,
+          "abbr": "עכת\"ד",
+          "expanded_he": "עד כאן תוכן דבריו"
+        },
+        {
+          "char_start": 600,
+          "char_end": 605,
+          "abbr": "השל\"ה",
+          "expanded_he": "השל\"ה הקדוש (שני לוחות הברית)"
+        },
+        {
+          "char_start": 686,
+          "char_end": 690,
+          "abbr": "וא\"כ",
+          "expanded_he": "ואם כן"
+        },
+        {
+          "char_start": 851,
+          "char_end": 855,
+          "abbr": "וא\"כ",
+          "expanded_he": "ואם כן"
+        },
+        {
+          "char_start": 856,
+          "char_end": 859,
+          "abbr": "ו\"ל",
+          "expanded_he": "יש לומר (דפוס: ו\"ל)"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 6,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 79,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 102,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 102,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 127,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 144,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 181,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 360,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 413,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 431,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 589,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 605,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 606,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 618,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 684,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 782,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 799,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 849,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 931,
+            "replace_len": 1,
+            "text": "."
+          }
+        ],
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 103,
+            "step_he": "מדרש הסומך את וירד יהודה לפרשת ויוסף הורד מצרימה"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 104,
+            "raw_end": 361,
+            "step_he": "תמיהה שמכירת יוסף קדמה בזמן להורדת יהודה בידי אחיו"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 362,
+            "raw_end": 590,
+            "step_he": "יסוד האבני נזר שעיקר העונש הוא על העבירה הראשונה הגוררת"
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 591,
+            "raw_end": 685,
+            "step_he": "רמז השל\"ה שראשי תיבות קש הם קנאה ושנאה של עשו"
+          },
+          {
+            "sub_index": 5,
+            "raw_start": 686,
+            "raw_end": 932,
+            "step_he": "עונש השבטים היה בעיקר על הקנאה שקדמה לשנאה ולמכירה"
+          }
+        ]
+      },
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "step_he": "הקושי בסמיכות וירד יהודה ועונש החטא הנגרר אחר הקנאה הראשונה",
+      "glosses_he": [
+        {
+          "char_start": 84,
+          "char_end": 102,
+          "phrase_he": "לסמוך ירידה לירידה",
+          "gloss_he": "להצמיד בכתוב את ירידת יהודה לירידת יוסף למצרים"
+        }
+      ]
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayeshev 2:13",
+      "discourse_role": "development",
+      "source_raw": "והנה בזוהר חדש דגלות מצרים הי' מחמת חטא מכירת יוסף, ואף דגלות מצרים הי' סיבה להמכירה כבמדרש משל לפרה שמושכין אותה למקולין ולא היתה נמשכת משכו את בנה לפני' וכו', ולא שהמכירה הי' סיבה להגלות וכבר הקשה המהר\"ל כן, וע\"כ לומר דעיקר הגלות הי' גזירה מוקדמת, אבל מ\"מ אם לא הי' אצלם חטא לא הי' ראוי הגזירה לצאת לידי פועל כי אין יסורין בלא חטא, וכעין מה שכתב המהר\"ל פ\"ט בס' הגבורות, ולפי דברנו הנ\"ל יצא הגזירה לפועל מעת שנאמר ויקנאו בו אחיו, או מוישנאו אותו:",
+      "source_nikud": "וְהִנֵּה בַּזּוֹהַר חָדָשׁ דְּגָלוּת מִצְרַיִם הָיָ' מֵחֲמַת חֵטְא מְכִירַת יוֹסֵף, וְאַף דְּגָלוּת מִצְרַיִם הָיָ' סִיבָּה לְהַמְּכִירָה כִּבְמִדְרַשׁ מָשָׁל לְפָרָה שֶׁמּוֹשְׁכִין אוֹתָהּ לְמָקוֹלִין וְלֹא הָיְתָה נִמְשֶׁכֶת מָשְׁכוּ אֶת בְּנָהּ לְפָנֶי' וכו', וְלֹא שֶׁהַמְּכִירָה הָיָ' סִיבָּה לְהִגָּלוֹת וּכְבָר הִקְשָׁה המהר\"ל כֵּן, וע\"כ לוֹמַר דְּעִיקַּר הַגָּלוּת הָיָ' גְּזֵירָה מוּקְדֶּמֶת, אֲבָל מ\"מ אִם לֹא הָיָ' אֶצְלָם חֵטְא לֹא הָיָ' רָאוּי הַגְּזֵירָה לָצֵאת לִידֵי פּוֹעֵל כִּי אֵין יִסּוּרִין בְּלֹא חֵטְא, וּכְעֵין מַה שֶׁכָּתַב המהר\"ל פ\"ט בס' הַגְּבוּרוֹת, וּלְפִי דִּבַּרְנוּ הנ\"ל יָצָא הַגְּזֵירָה לַפּוֹעֵל מֵעֵת שֶׁנֶּאֱמַר וַיְקַנְאוּ בוֹ אֶחָיו, אוֹ מִוְּיִשָּׁנְאוּ אוֹתוֹ:",
+      "rashei_tevos": [
+        {
+          "char_start": 155,
+          "char_end": 159,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        },
+        {
+          "char_start": 199,
+          "char_end": 205,
+          "abbr": "המהר\"ל",
+          "expanded_he": "המהר\"ל מפראג (מורנו הרב ליווא)"
+        },
+        {
+          "char_start": 210,
+          "char_end": 214,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 254,
+          "char_end": 257,
+          "abbr": "מ\"מ",
+          "expanded_he": "מכל מקום"
+        },
+        {
+          "char_start": 348,
+          "char_end": 354,
+          "abbr": "המהר\"ל",
+          "expanded_he": "המהר\"ל מפראג (מורנו הרב ליווא)"
+        },
+        {
+          "char_start": 359,
+          "char_end": 362,
+          "abbr": "בס'",
+          "expanded_he": "בספר"
+        },
+        {
+          "char_start": 383,
+          "char_end": 387,
+          "abbr": "הנ\"ל",
+          "expanded_he": "הנזכר לעיל"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 91,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 92,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 159,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 208,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 314,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 332,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 370,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 415,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 429,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 434,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 446,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 446,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      },
+      "resolves_kushya_ids": [],
+      "step_he": "גזירת הגלות הקדומה יצאה לפועל רק מכוח חטא הקנאה והשנאה",
+      "glosses_he": [
+        {
+          "char_start": 114,
+          "char_end": 121,
+          "phrase_he": "למקולין",
+          "gloss_he": "לבית המטבחיים, מקום שחיטת הבהמות"
+        }
+      ]
+    },
+    {
+      "seg_index": 3,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayeshev 2:14",
+      "discourse_role": "tirutz",
+      "source_raw": "והנה במד\"ר ידוע תדע ידוע שאני מפזרן תדע שאני מכנסן, הרי שהגלות היא פיזור ומבואר הדברים במהר\"ל שנרמז במלת גלה, והדברים עתיקים, והנה במדרש וירד יהודה אמר בואו ונפזר עצמינו ובאמת כן הוא בפשיטות שמלך הוא המאחד את העם וכתיב זה יעצור בעמי כפירש\"י שם, וע\"כ יהודה שהי' מלך עליהם שנאמר וירד יהודה מאת אחיו נשארו כולם מפוזרים, ולפי דברנו הנ\"ל נשלם גזירה ההוא היינו גזירת הפיזור שהוא יירד יהודה מאז למפרע כשאח\"כ מכרו אותו, וא\"כ הא דויוסף הורד מצרימה שזה הי' סיבה שירדו כולם למצרים שיושלם בהם הגלות, הסיבה לזה הי' הא דוירד יהודה שהותחל הגלות כנ\"ל, וא\"כ, הכל נכתב כסדר, שהא דוירד יהודה אף שהי' מאוחר בזמן הי' מוקדם בגזירה ובמחשבה, ואחר שנאמר שמכרו אותו להמדינים שבזה חל העונש למפרע ויצא הגזירה לפועל הא דוירד יהודה ובשביל להשלים הגזירה שיהי' פיזור ביותר במצרים נכתב הא דויוסף הורד מצרימה:",
+      "source_nikud": "וְהִנֵּה במד\"ר יָדוּעַ תֵּדַע יָדוּעַ שֶׁאֲנִי מְפַזְּרָן תֵּדַע שֶׁאֲנִי מְכַנְּסָן, הֲרֵי שֶׁהַגָּלוּת הִיא פִּיזּוּר וּמְבוֹאָר הַדְּבָרִים במהר\"ל שֶׁנִּרְמַז בְּמִלַּת גָּלָה, וְהַדְּבָרִים עַתִּיקִים, וְהִנֵּה בַּמִּדְרָשׁ וַיֵּרֶד יְהוּדָה אָמַר בּוֹאוּ וְנִפְזֹר עַצְמֵינוּ וּבֶאֱמֶת כֵּן הוּא בִּפְשִׁיטוּת שֶׁמָּלַךְ הוּא הַמְאַחֵד אֶת הָעָם וּכְתִיב זֶה יַעְצוֹר בְּעַמִּי כפירש\"י שָׁם, וע\"כ יְהוּדָה שֶׁהָיָ' מֶלֶךְ עֲלֵיהֶם שֶׁנֶּאֱמַר וַיֵּרֶד יְהוּדָה מֵאֵת אֶחָיו נִשְׁאֲרוּ כּוּלָּם מְפוּזָּרִים, וּלְפִי דִּבַּרְנוּ הנ\"ל נִשְׁלַם גְּזֵירָה הַהוּא הַיְינוּ גְּזֵירַת הַפִּיזּוּר שֶׁהוּא יֵירֵד יְהוּדָה מֵאָז לְמַפְרֵעַ כשאח\"כ מָכְרוּ אוֹתוֹ, וא\"כ הָא דְּוַיּוֹסַף הוּרַד מִצְרַיְמָה שֶׁזֶּה הָיָ' סִיבָּה שֶׁיָּרְדוּ כּוּלָּם לְמִצְרַיִם שֶׁיּוּשְׁלַם בָּהֶם הַגָּלוּת, הַסִּיבָּה לָזֶה הָיָ' הָא דְּוַיֶּרַד יְהוּדָה שֶׁהוּתְחַל הַגָּלוּת כנ\"ל, וא\"כ, הַכֹּל נִכְתַּב כַּסֵּדֶר, שֶׁהָא דְּוַיֶּרַד יְהוּדָה אַף שֶׁהָיָ' מְאוּחָר בַּזְּמַן הָיָ' מוּקְדָּם בִּגְזֵירָה וּבְמַחֲשָׁבָה, וְאַחַר שֶׁנֶּאֱמַר שֶׁמָּכְרוּ אוֹתוֹ לְהַמִּדְיָנִים שֶׁבָּזֶה חָל הָעוֹנֶשׁ לְמַפְרֵעַ וְיָצָא הַגְּזֵירָה לַפּוֹעֵל הָא דְּוַיֶּרַד יְהוּדָה וּבִשְׁבִיל לְהַשְׁלִים הַגְּזֵירָה שֶׁיִּהְיֶ' פִּיזּוּר בְּיוֹתֵר בְּמִצְרַיִם נִכְתַּב הָא דְּוַיּוֹסַף הוּרַד מִצְרַיְמָה:",
+      "rashei_tevos": [
+        {
+          "char_start": 5,
+          "char_end": 10,
+          "abbr": "במד\"ר",
+          "expanded_he": "במדרש רבה"
+        },
+        {
+          "char_start": 87,
+          "char_end": 93,
+          "abbr": "במהר\"ל",
+          "expanded_he": "בדברי המהר\"ל מפראג (מורנו הרב ליווא)"
+        },
+        {
+          "char_start": 233,
+          "char_end": 240,
+          "abbr": "כפירש\"י",
+          "expanded_he": "כפירוש רש\"י (רבי שלמה יצחקי)"
+        },
+        {
+          "char_start": 245,
+          "char_end": 249,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 328,
+          "char_end": 332,
+          "abbr": "הנ\"ל",
+          "expanded_he": "הנזכר לעיל"
+        },
+        {
+          "char_start": 394,
+          "char_end": 400,
+          "abbr": "כשאח\"כ",
+          "expanded_he": "כשאחר כך"
+        },
+        {
+          "char_start": 412,
+          "char_end": 416,
+          "abbr": "וא\"כ",
+          "expanded_he": "ואם כן"
+        },
+        {
+          "char_start": 530,
+          "char_end": 534,
+          "abbr": "כנ\"ל",
+          "expanded_he": "כמו שנתבאר לעיל"
+        },
+        {
+          "char_start": 536,
+          "char_end": 540,
+          "abbr": "וא\"כ",
+          "expanded_he": "ואם כן"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 10,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 11,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 50,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 105,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 108,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 124,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 136,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 219,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 232,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 277,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 296,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 315,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 410,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 420,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 438,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 534,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 756,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 774,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 774,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      },
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "step_he": "ירידת יהודה פתחה את פיזור הגלות ולכן קדמה בסיבה לירידת יוסף",
+      "glosses_he": [
+        {
+          "char_start": 111,
+          "char_end": 124,
+          "phrase_he": "הדברים עתיקים",
+          "gloss_he": "עניינים עמוקים הידועים כבר ממקומות אחרים"
+        }
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-vayeshev-5672-01-s12-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 6,
+        "char_end": 102,
+        "exact_text": "ויהי בעת ההוא ולא הי' צריך קריי' למימר אלא ויוסף הורד מצרימה וכו' ר\"א אמר כדי לסמוך ירידה לירידה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית רבה פ״ה:ב׳",
+      "sefaria_ref": "Bereshit Rabbah 85:2",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_85.2",
+      "canonical_excerpt_he": "וַיְהִי בָּעֵת הַהִוא, וְלֹא הָיָה צָרִיךְ קְרָיָה לְמֵימַר אֶלָּא (בראשית לט, א): וְיוֹסֵף הוּרַד מִצְרָיְמָה, וּמִפְּנֵי מָה הִסְמִיךְ פָּרָשָׁה זוֹ לָזוֹ, רַבִּי אֶלְעָזָר וְרַבִּי יוֹחָנָן, רַבִּי אֶלְעָזָר אָמַר כְּדֵי לִסְמֹךְ יְרִידָה לִירִידָה. רַבִּי יוֹחָנָן אָמַר כְּדֵי לִסְמֹךְ הַכֶּר לְהַכֶּר. רַבִּי שְׁמוּאֵל בַּר נַחְמָן אָמַר כְּדֵי לִסְמֹךְ מַעֲשֵׂה תָּמָר לְמַעֲשֵׂה אִשְׁתּוֹ שֶׁל פּוֹטִיפַר, מַה זּוֹ לְשֵׁם שָׁמַיִם אַף זוֹ לְשֵׁם שָׁמַיִם, דְּאָמַר רַבִּי יְהוֹשֻׁעַ בֶּן לֵוִי רוֹאָה הָיְתָה בְּאַסְטְרוֹלוֹגִין שֶׁלָּהּ שֶׁהִיא...",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": false,
+        "diyuk_phrase_he": "מדוע הקדים וירד יהודה"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5672-01-s12-01"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+    },
+    {
+      "citation_id": "cit-vayeshev-5672-01-s12-02",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 127,
+        "char_end": 144,
+        "exact_text": "ויוסף הורד מצרימה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ט:א׳",
+      "sefaria_ref": "Genesis 39:1",
+      "sefaria_url": "https://www.sefaria.org/Genesis_39.1",
+      "canonical_excerpt_he": "וְיוֹסֵ֖ף הוּרַ֣ד מִצְרָ֑יְמָה וַיִּקְנֵ֡הוּ פּוֹטִיפַר֩ סְרִ֨יס פַּרְעֹ֜ה שַׂ֤ר הַטַּבָּחִים֙ אִ֣ישׁ מִצְרִ֔י מִיַּד֙ הַיִּשְׁמְעֵאלִ֔ים אֲשֶׁ֥ר הוֹרִדֻ֖הוּ שָֽׁמָּה׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5672-01-s12-02"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5672-01-s12-03",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 164,
+        "char_end": 304,
+        "exact_text": "כבמד\"ר לקמן שאמרו לשעבר הי' זקוק להשיאנו נשים ועכשיו הוא עסוק בשקו ובתעניתו אינו בדין שיהא עסוק להשיאנו נשים אמרו ליהודה וכו' מיד וירד יהודה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה פ״ה:ב׳",
+      "sefaria_ref": "Bereshit Rabbah 85:2",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_85.2",
+      "canonical_excerpt_he": "...יִצְחָק מָצָא בַּעַל חוֹב מָקוֹם לִגְבּוֹת שְׁטַר חוֹבוֹ. אָמַר רַבִּי לֵוִי כָּזֶה שֶׁהוּא מְמַצֶּה אֶת הֶחָבִית וּמַעֲמִיד אוֹתָהּ עַל שְׁמָרֶיהָ. רַבָּנָן אָמְרֵי בּוֹאוּ וּנְפַרְנֵס עַצְמֵנוּ, לְשֶׁעָבַר הָיָה זָקוּק לְהַשִּׂיאֵנוּ נָשִׁים, וְעַכְשָׁיו הוּא עָסוּק בְּשַׂקּוֹ וּבְתַעֲנִיתוֹ, אֵינוֹ בְּדִין שֶׁיְהֵא עָסוּק לְהַשִּׂיאֵנוּ נָשִׁים. אָמְרוּ לוֹ לִיהוּדָה וְלֹא אַתְּ הוּא הָרֹאשׁ שֶׁל כֻּלָּנוּ, עֲמֹד אַתָּה וּפַרְנֵס אֶת עַצְמֶךָ, מִיָּד וַיֵּרֶד יְהוּדָה, יְרִידָה הִיא לוֹ שֶׁנָּשָׂא לְגוֹיָה, יְרִידָה הִיא לוֹ שֶׁקָּבַר אֶת אִשְׁתּוֹ...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5672-01-s12-03"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+    },
+    {
+      "citation_id": "cit-vayeshev-5672-01-s12-04",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 313,
+        "char_end": 360,
+        "exact_text": "בפירש\"י שהורידוהו אחיו מגדולתו כשראו בצרת אביהם"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י על בראשית ל״ח:א׳:א׳",
+      "sefaria_ref": "Rashi on Genesis 38:1:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_38.1.1",
+      "canonical_excerpt_he": "ויהי בעת ההוא. לָמָּה נִסְמְכָה פָרָשָׁה זוֹ לְכָאן, וְהִפְסִיק בְּפָרָשָׁתוֹ שֶׁל יוֹסֵף? לְלַמֵּד שֶׁהוֹרִידוּהוּ אֶחָיו מִגְּדֻלָּתוֹ כְּשֶׁרָאוּ בְצָרַת אֲבִיהֶם, אָמְרוּ: אַתָּה אָמַרְתָּ לְמָכְרוֹ, אִלּוּ אָמַרְתָּ לַהֲשִׁיבוֹ הָיִינוּ שׁוֹמְעִים לְךָ:",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5672-01-s12-04"
+      },
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+    },
+    {
+      "citation_id": "cit-vayeshev-5672-01-s12-05",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 413,
+        "char_end": 431,
+        "exact_text": "שעבירה גוררת עבירה"
+      },
+      "category": "mishnah_tosefta",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "פרקי אבות ד׳:ב׳",
+      "sefaria_ref": "Pirkei Avot 4:2",
+      "sefaria_url": "https://www.sefaria.org/Pirkei_Avot_4.2",
+      "canonical_excerpt_he": "בֶּן עַזַּאי אוֹמֵר, הֱוֵי רָץ לְמִצְוָה קַלָּה כְבַחֲמוּרָה, וּבוֹרֵחַ מִן הָעֲבֵרָה. שֶׁמִּצְוָה גּוֹרֶרֶת מִצְוָה, וַעֲבֵרָה גוֹרֶרֶת עֲבֵרָה. שֶׁשְּׂכַר מִצְוָה, מִצְוָה. וּשְׂכַר עֲבֵרָה, עֲבֵרָה:",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5672-01-s12-05"
+      },
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Torat Emet 357",
+      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads"
+    },
+    {
+      "citation_id": "cit-vayeshev-5672-01-s12-06",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 606,
+        "char_end": 618,
+        "exact_text": "ובית עשו לקש"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "עובדיה א׳:י״ח",
+      "sefaria_ref": "Obadiah 1:18",
+      "sefaria_url": "https://www.sefaria.org/Obadiah_1.18",
+      "canonical_excerpt_he": "וְהָיָה֩ בֵית־יַעֲקֹ֨ב אֵ֜שׁ וּבֵ֧ית יוֹסֵ֣ף לֶהָבָ֗ה וּבֵ֤ית עֵשָׂו֙ לְקַ֔שׁ וְדָלְק֥וּ בָהֶ֖ם וַאֲכָל֑וּם וְלֹֽא־יִֽהְיֶ֤ה שָׂרִיד֙ לְבֵ֣ית עֵשָׂ֔ו כִּ֥י יְהֹוָ֖ה דִּבֵּֽר׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5672-01-s12-06"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5672-01-s12-07",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 619,
+        "char_end": 651,
+        "exact_text": "רמז שקש הוא ראשי תיבות קנאה שנאה"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "שני לוחות הברית, תורה שבכתב, וישב, מקץ, ויגש, תורה אור י׳",
+      "sefaria_ref": "Shenei Luchot HaBerit, Torah Shebikhtav, Vayeshev, Miketz, Vayigash, Torah Ohr 10",
+      "sefaria_url": "https://www.sefaria.org/Shenei_Luchot_HaBerit,_Torah_Shebikhtav,_Vayeshev,_Miketz,_Vayigash,_Torah_Ohr_10",
+      "canonical_excerpt_he": "ועשו הוא להיפך *קנאה *שנאה, כי הקנאה הוא היפך האמת, כי מדת אמת מורה על האמת ואינו מקנא על מה שאינו באמיתיות שלו, זהו (שם) בית עשו לקש. ק\"ש ראשי תיבות *קנאה *שנאה. ועתה שחטאו השבטים בזה כמו שכתוב (בראשית לז, יא) ויקנאו בו אחיו, וישנאו אותו כו' (שם ד), גרמו שנפלו בעו\"ה בידי עשו, והם עשרה הרוגי מלכות שהם גלגול עשרה שבטים כדאיתא בספר היכלות (טו) אמר ר' ישמעאל אותו היום חמשי בשבת היה כשבאה שמועה מכרך גדול של רומי לומר יתפשו ארבעה אנשים מאבירי ישראל, רבן שמעון בן גמליאל, ור' ישמעאל בן אלישע כהן גדול, ור' יהודה בן בבא, ור\"א בן דמא, וה' אלפים ת\"ח מירושלים פדיון...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5672-01-s12-07"
+      },
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Shenei Luchot HaBrit, based on Amsterdam, 1698 ed. Part III",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001881900"
+    },
+    {
+      "citation_id": "cit-vayeshev-5672-01-s12-08",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 799,
+        "char_end": 849,
+        "exact_text": "המדרש כשרצית נתת בלבם לשנוא וכשרצית נתת בלבם לאהוב"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה פ״ד:י״ח",
+      "sefaria_ref": "Bereshit Rabbah 84:18",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.18",
+      "canonical_excerpt_he": "...סִימוֹן כְּתִיב (ישעיה סג, יז): לָמָּה תַתְעֵנוּ ה' מִדְּרָכֶיךָ, כְּשֶׁרָצִיתָ נָתַתָּ בְּלִבָּם לֶאֱהֹב וּכְשֶׁרָצִיתָ נָתַתָּ בְּלִבָּם לִשְׂנֹא, אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא אַתֶּם מְכַרְתֶּם בְּנָהּ שֶׁל רָחֵל בְּעֶשְׂרִים כֶּסֶף מָעוֹת שֶׁהֵן חָמֵשׁ סְלָעִים, לְפִיכָךְ יִהְיֶה כָּל אֶחָד וְאֶחָד מַפְרִישׁ עֵרֶךְ בְּנוֹ חָמֵשׁ סְלָעִים בְּמָנֶה צוֹרִי. אָמַר רַבִּי יְהוּדָה בַּר סִימוֹן אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא לַשְּׁבָטִים אַתֶּם מְכַרְתֶּם בְּנָהּ שֶׁל רָחֵל בְּעֶשְׂרִים כָּסֶף, לְפִיכָךְ יִהְיֶה כָּל אֶחָד וְאֶחָד מַגִּיעוֹ בֶּקַע...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "במדרש סדר הדברים הפוך (\"כשרצית נתת בלבם לאהב וכשרצית נתת בלבם לשנא\") ובכתיב חסר."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-vayeshev-5672-01-s12-08"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+    },
+    {
+      "citation_id": "cit-vayeshev-5672-01-s13-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 5,
+        "char_end": 50,
+        "exact_text": "בזוהר חדש דגלות מצרים הי' מחמת חטא מכירת יוסף"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר חדש, פרשת וישב א׳",
+      "sefaria_ref": "External:זוהר חדש, פרשת וישב א׳",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-vayeshev-5672-01-s13-01"
+      },
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-vayeshev-5672-01-s13-01"
+    },
+    {
+      "citation_id": "cit-vayeshev-5672-01-s13-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 92,
+        "char_end": 159,
+        "exact_text": "משל לפרה שמושכין אותה למקולין ולא היתה נמשכת משכו את בנה לפני' וכו'"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "בראשית רבה פ״ו:ב׳",
+      "sefaria_ref": "Bereshit Rabbah 86:2",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_86.2",
+      "canonical_excerpt_he": "...רַבִּי בֶּרֶכְיָה בְּשֵׁם רַבִּי יְהוּדָה בַּר סִימוֹן אָמַר, לְפָרָה שֶׁהָיוּ מוֹשְׁכִין אוֹתָהּ לְמַקּוּלִין וְלֹא הָיְתָה נִמְשֶׁכֶת, מֶה עָשׂוּ לָהּ, מָשְׁכוּ אֶת בְּנָהּ לְפָנֶיהָ וְהָיְתָה מְהַלֶּכֶת אַחֲרָיו עַל כָּרְחָהּ שֶׁלֹא בְטוֹבָתָהּ. כָּךְ הָיָה יַעֲקֹב אָבִינוּ רָאוּי לֵירֵד לְמִצְרַיִם בְּשַׁלְשְׁלָאוֹת וּבְקוֹלָרִין, אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא בְּנִי בְּכוֹרִי וַאֲנִי מוֹרִידוֹ בְּבִזָּיוֹן, וְאִם לִתֵּן בְּלִבּוֹ שֶׁל פַּרְעֹה אֵינִי מוֹרִידוֹ פּוּמְבִּי, אֶלָּא הֲרֵינִי מוֹשֵׁךְ אֶת בְּנוֹ לְפָנָיו, וְהוּא יוֹרֵד אַחֲרָיו עַל...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5672-01-s13-02"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+    },
+    {
+      "citation_id": "cit-vayeshev-5672-01-s13-03",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 199,
+        "char_end": 205,
+        "exact_text": "המהר\"ל"
+      },
+      "category": "maharal",
+      "citation_mode": "explicit_locus",
+      "usage_role": "kushya_target",
+      "display_ref_he": "גבורות ה' ט׳:ד׳",
+      "sefaria_ref": "Gevurot Hashem 9:4",
+      "sefaria_url": "https://www.sefaria.org/Gevurot_Hashem_9.4",
+      "canonical_excerpt_he": "ודברים אלו הם דומים לצורה המצוירת על הכותל, אשר המצייר מיפה אותה, ובשרד יתאר אותה (עפ\"י ישעיה מד, יג), עד שכאשר יראה הרואה מרחוק יאמר שיש בה רוח חיים, וכשקרב אליה הנה הוא דבר צבוע, וכל רוח אין בו (עפ\"י חבקוק ב, יט), כך הם אלו הפירושים. כי כאשר האדם ידקדק בזה לומר שישראל באו בגלות בשביל מכירת יוסף, ימצא שזה הפך משמעות הכתוב, שהקב\"ה אמר לו לאברהם קודם לידת השבטים (בראשית טו, יג) \"ידוע תדע כי גר יהיה זרעך ועבדום וענו אותם ארבע מאות שנה\". וכל מי שיש לו עינים לראות יראה כי סבת המכירה כדי שיבא לירידת מצרים, שכן דרשו במקומות הרבה \"וישלחהו מעמק חברון\" (בראשית...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5672-01-s13-03"
+      },
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Gevurot Hashem, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2015-2020",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH003874699/NLI"
+    },
+    {
+      "citation_id": "cit-vayeshev-5672-01-s13-04",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 314,
+        "char_end": 332,
+        "exact_text": "אין יסורין בלא חטא"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת נ״ה ע״א",
+      "sefaria_ref": "Shabbat 55a 17",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_55a_17",
+      "canonical_excerpt_he": "אָמַר רַב אַמֵּי: אֵין מִיתָה בְּלֹא חֵטְא, וְאֵין יִסּוּרִין בְּלֹא עָוֹן.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בש\"ס: אין יסורין בלא עון"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-vayeshev-5672-01-s13-04"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org"
+    },
+    {
+      "citation_id": "cit-vayeshev-5672-01-s13-06",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 415,
+        "char_end": 429,
+        "exact_text": "ויקנאו בו אחיו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ז:י״א",
+      "sefaria_ref": "Genesis 37:11",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.11",
+      "canonical_excerpt_he": "וַיְקַנְאוּ־ב֖וֹ אֶחָ֑יו וְאָבִ֖יו שָׁמַ֥ר אֶת־הַדָּבָֽר׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5672-01-s13-06"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5672-01-s13-07",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 434,
+        "char_end": 446,
+        "exact_text": "מוישנאו אותו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ז:ד׳",
+      "sefaria_ref": "Genesis 37:4",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.4",
+      "canonical_excerpt_he": "וַיִּרְא֣וּ אֶחָ֗יו כִּֽי־אֹת֞וֹ אָהַ֤ב אֲבִיהֶם֙ מִכׇּל־אֶחָ֔יו וַֽיִּשְׂנְא֖וּ אֹת֑וֹ וְלֹ֥א יָכְל֖וּ דַּבְּר֥וֹ לְשָׁלֹֽם׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5672-01-s13-07"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5672-01-s14-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 11,
+        "char_end": 50,
+        "exact_text": "ידוע תדע ידוע שאני מפזרן תדע שאני מכנסן"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה מ״ד:י״ח",
+      "sefaria_ref": "Bereshit Rabbah 44:18",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_44.18",
+      "canonical_excerpt_he": "וַיֹּאמֶר לְאַבְרָם יָדֹעַ תֵּדַע כִּי גֵר יִהְיֶה זַרְעֲךָ (בראשית טו, יג), יָדֹעַ שֶׁאֲנִי מְפַזְּרָן, תֵּדַע שֶׁאֲנִי מְכַנְסָן. יָדֹעַ שֶׁאֲנִי מְמַשְׁכְּנָן, תֵּדַע שֶׁאֲנִי פּוֹרְקָן. יָדֹעַ שֶׁאֲנִי מְשַׁעְבְּדָן, תֵּדַע שֶׁאֲנִי גּוֹאֲלָן. כִּי גֵר יִהְיֶה זַרְעֲךָ בְּאֶרֶץ לֹא לָהֶם, מִשֶּׁיֵּרָאֶה לְךָ זָרַע. אָמַר רַבִּי יוּדָן גֵּרוּת בְּאֶרֶץ לֹא לָהֶם, עַבְדּוּת עִנּוּי לְאַסְפַּטְיָא שֶׁלָּהֶם.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5672-01-s14-01"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+    },
+    {
+      "citation_id": "cit-vayeshev-5672-01-s14-02",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 87,
+        "char_end": 108,
+        "exact_text": "במהר\"ל שנרמז במלת גלה"
+      },
+      "category": "maharal",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "נצח ישראל א׳:ז׳",
+      "sefaria_ref": "Netzach Yisrael 1:7",
+      "sefaria_url": "https://www.sefaria.org/Netzach_Yisrael_1.7",
+      "canonical_excerpt_he": "...הפיזור ולהיות ישראל אחד. לכך אותיות 'גלה' הם אותיות 'גאל', רק שנעשה הפיזור לאחדות, שהוא נרמז באל\"ף של 'גאל'. ובמה שיש ה\"א במלת 'גלה', אשר הה\"א מורה על שישראל הם פזורים בכל ד' קצוות ובאמצע, בשביל זה נשאר בהם אחדות אף בגלותן, שהרי האחד שהוא באמצע בתוך הארבע, הוא מאחד ומקשר פיזור הארבע אליו. כי לעולם האמצעי מאחד ומקשר הכל. ודבר זה מורה כי עדיין יש כח אחדות בישראל בגלותן, ולא נחלקו לגמרי, ובשביל כח אחדות זה שנשאר אצלם יתאחדו עוד. שאם כבר חס ושלום לא נשאר בהם כח אחדות, כבר נתחלקו, ולא היה להם כח להיות חוזרים להתאחד. אבל עתה יתאחדו מכח אחדות שהוא נשאר אצל...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5672-01-s14-02"
+      },
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Netzach Yisrael, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 1997",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001741131/NLI"
+    },
+    {
+      "citation_id": "cit-vayeshev-5672-01-s14-03",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 137,
+        "char_end": 169,
+        "exact_text": "וירד יהודה אמר בואו ונפזר עצמינו"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה פ״ה:ב׳",
+      "sefaria_ref": "Bereshit Rabbah 85:2",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_85.2",
+      "canonical_excerpt_he": "...נָמֵי מִתְבָּעֵי מֵימַר וְיוֹסֵף הוּרַד מִצְרַיְמָה, וּכְתִיב וַיֵּרֶד יְהוּדָה מֵאֵת אֶחָיו, אָמַר בּוֹאוּ וּנְפַזֵּר עַצְמֵנוּ, שֶׁכָּל זְמַן שֶׁאָנוּ מְכֻנָּסִין הַשְּׁטָר מָצוּי לְהִגָּבוֹת, אָמַר לָהֶם הַקָּדוֹשׁ בָּרוּךְ הוּא עֲשָׂרָה בְּנֵי אָדָם שֶׁנִּמְצְאוּ בִּגְנֵבָה אֵין אֶחָד נִתְּפַס עַל יְדֵי כֻלָּם, וְכֵיוָן שֶׁנִּמְצְאוּ בַּגָּבִיעַ, אָמְרוּ (בראשית מד, טז): הָאֱלֹהִים מָצָא אֶת עֲוֹן עֲבָדֶיךָ, אָמַר רַבִּי יִצְחָק מָצָא בַּעַל חוֹב מָקוֹם לִגְבּוֹת שְׁטַר חוֹבוֹ. אָמַר רַבִּי לֵוִי כָּזֶה שֶׁהוּא מְמַצֶּה אֶת הֶחָבִית וּמַעֲמִיד...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5672-01-s14-03"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+    },
+    {
+      "citation_id": "cit-vayeshev-5672-01-s14-04",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 219,
+        "char_end": 232,
+        "exact_text": "זה יעצור בעמי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שמואל א ט׳:י״ז",
+      "sefaria_ref": "I Samuel 9:17",
+      "sefaria_url": "https://www.sefaria.org/I_Samuel_9.17",
+      "canonical_excerpt_he": "וּשְׁמוּאֵ֖ל רָאָ֣ה אֶת־שָׁא֑וּל וַיהֹוָ֣ה עָנָ֔הוּ הִנֵּ֤ה הָאִישׁ֙ אֲשֶׁ֣ר אָמַ֣רְתִּי אֵלֶ֔יךָ זֶ֖ה יַעְצֹ֥ר בְּעַמִּֽי׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5672-01-s14-04"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5672-01-s14-05",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 233,
+        "char_end": 243,
+        "exact_text": "כפירש\"י שם"
+      },
+      "category": "rishonim",
+      "citation_mode": "explicit_locus",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י על שמואל א ט׳:י״ז:א׳",
+      "sefaria_ref": "Rashi on I Samuel 9:17:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_I_Samuel_9.17.1",
+      "canonical_excerpt_he": "יַעְצֹר בְּעַמִּי. יִמְשׁוֹל, כְּמוֹ ״עָצוּר וְעָזוּב״ (דברים לב:לו). כָּךְ דֶּרֶךְ הַמּוֹשֵׁל, לַעֲצֹר הָעָם בַּמִּלְחָמָה, שֶׁלֹּא יִתְפַּזְּרוּ וְלֹא יִתְפַּשְּׁטוּ זֶה מִזֶּה, וְלַעֲצֹר בְּכָל אֶחָד מֵעֲשׂוֹת רָעָה. בִּלְשׁוֹנֵנוּ קוֹרִין ׳מַעֲצוֹר׳, קירשטני״ר בלע״ז:",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5672-01-s14-05"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC0",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/"
+    },
+    {
+      "citation_id": "cit-vayeshev-5672-01-s14-06",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 277,
+        "char_end": 296,
+        "exact_text": "וירד יהודה מאת אחיו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ח:א׳",
+      "sefaria_ref": "Genesis 38:1",
+      "sefaria_url": "https://www.sefaria.org/Genesis_38.1",
+      "canonical_excerpt_he": "וַֽיְהִי֙ בָּעֵ֣ת הַהִ֔וא וַיֵּ֥רֶד יְהוּדָ֖ה מֵאֵ֣ת אֶחָ֑יו וַיֵּ֛ט עַד־אִ֥ישׁ עֲדֻלָּמִ֖י וּשְׁמ֥וֹ חִירָֽה׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5672-01-s14-06"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5672-01-s14-07",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 420,
+        "char_end": 438,
+        "exact_text": "דויוסף הורד מצרימה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ט:א׳",
+      "sefaria_ref": "Genesis 39:1",
+      "sefaria_url": "https://www.sefaria.org/Genesis_39.1",
+      "canonical_excerpt_he": "וְיוֹסֵ֖ף הוּרַ֣ד מִצְרָ֑יְמָה וַיִּקְנֵ֡הוּ פּוֹטִיפַר֩ סְרִ֨יס פַּרְעֹ֜ה שַׂ֤ר הַטַּבָּחִים֙ אִ֣ישׁ מִצְרִ֔י מִיַּד֙ הַיִּשְׁמְעֵאלִ֔ים אֲשֶׁ֥ר הוֹרִדֻ֖הוּ שָֽׁמָּה׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5672-01-s14-07"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5672-01-s14-08",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 505,
+        "char_end": 516,
+        "exact_text": "דוירד יהודה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ח:א׳",
+      "sefaria_ref": "Genesis 38:1",
+      "sefaria_url": "https://www.sefaria.org/Genesis_38.1",
+      "canonical_excerpt_he": "וַֽיְהִי֙ בָּעֵ֣ת הַהִ֔וא וַיֵּ֥רֶד יְהוּדָ֖ה מֵאֵ֣ת אֶחָ֑יו וַיֵּ֛ט עַד־אִ֥ישׁ עֲדֻלָּמִ֖י וּשְׁמ֥וֹ חִירָֽה׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5672-01-s14-08"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5672-01-s14-09",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 561,
+        "char_end": 572,
+        "exact_text": "דוירד יהודה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ח:א׳",
+      "sefaria_ref": "Genesis 38:1",
+      "sefaria_url": "https://www.sefaria.org/Genesis_38.1",
+      "canonical_excerpt_he": "וַֽיְהִי֙ בָּעֵ֣ת הַהִ֔וא וַיֵּ֥רֶד יְהוּדָ֖ה מֵאֵ֣ת אֶחָ֑יו וַיֵּ֛ט עַד־אִ֥ישׁ עֲדֻלָּמִ֖י וּשְׁמ֥וֹ חִירָֽה׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5672-01-s14-09"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5672-01-s14-10",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 690,
+        "char_end": 701,
+        "exact_text": "דוירד יהודה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ח:א׳",
+      "sefaria_ref": "Genesis 38:1",
+      "sefaria_url": "https://www.sefaria.org/Genesis_38.1",
+      "canonical_excerpt_he": "וַֽיְהִי֙ בָּעֵ֣ת הַהִ֔וא וַיֵּ֥רֶד יְהוּדָ֖ה מֵאֵ֣ת אֶחָ֑יו וַיֵּ֛ט עַד־אִ֥ישׁ עֲדֻלָּמִ֖י וּשְׁמ֥וֹ חִירָֽה׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5672-01-s14-10"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5672-01-s14-11",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 756,
+        "char_end": 774,
+        "exact_text": "דויוסף הורד מצרימה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ט:א׳",
+      "sefaria_ref": "Genesis 39:1",
+      "sefaria_url": "https://www.sefaria.org/Genesis_39.1",
+      "canonical_excerpt_he": "וְיוֹסֵ֖ף הוּרַ֣ד מִצְרָ֑יְמָה וַיִּקְנֵ֡הוּ פּוֹטִיפַר֩ סְרִ֨יס פַּרְעֹ֜ה שַׂ֤ר הַטַּבָּחִים֙ אִ֣ישׁ מִצְרִ֔י מִיַּד֙ הַיִּשְׁמְעֵאלִ֔ים אֲשֶׁ֥ר הוֹרִדֻ֖הוּ שָֽׁמָּה׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5672-01-s14-11"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-vayeshev-5672-05-01",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "ולכאורה הי' צריך לכתוב ויוסף הורד מצרימה",
+      "target_work": {
+        "sefer_he": "באר מים חיים",
+        "author_he": "אדמו\"רי החסידות",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית וחב\"ד"
+      },
+      "display_ref_he": "באר מים חיים, בראשית ל״ח:א׳:א׳",
+      "sefaria_ref": "Be'er Mayim Chaim, Genesis 38:1:1",
+      "sefaria_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_38.1.1",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "...נשיא להם לעולם. ועל כן בתחילת צמיחת מלוכת יוסף בעת בואו למצרים שהוא תחילת מלכותו שנאמר עליו מבית הסורים יצא למלוך. גילגל הקב\"ה גם כן התחלת צמיחת קרן מלכות בית דוד והוא שירד יהודה מאת אחיו וגו' עד שנולד בן פרצי שמשם המלך פורץ גדר לעשות לו דרך בית המלכות. ולזה אמר הכתוב ויהי בעת ההוא בעת שיוסף יצא למלוך התחיל להשתלשל מלכות דוד ושלמה. ועל כן כתיב וירד יהודה כי כשם שצמיחת מלוכת יוסף התחיל להיות מהשפלה רבה בבחינת (תהלים קי\"ז, ז'-ח') מקימי מעפר דל מאשפות ירים אביון להושיבי עם נדיבים כן מלכות בית דוד וירד יהודה תחילה שהורידוהו אחיו מגדולתו...",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "השם משמואל מבאר שסמיכות וירד יהודה קודם ירידת יוסף נובעת מכך שירידת יהודה שהיה מלך המאחד את אחיו פתחה את הפיזור שהוא שורש הגלות. הבאר מים חיים מאיר את הפן הנגדי והמשלים של אותה סמיכות ממש: כשם שירידת יוסף למצרים פתחה את צמיחת מלכותו מתוך שפלות, כך גלגל הקדוש ברוך הוא באותה עת את ירידת יהודה כדי שמעמקי השפלה תצמח מלכות בית דוד.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayeshev-5672-05-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "השגחת השם בצמיחת מלכות בית דוד מירידת יהודה שהורידוהו אחיו מגדולתו במקביל לתחילת צמיחת מלכות יוסף מהשפלתו במצרים"
+      },
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_38.1.1",
+      "one_line_note_he": "השם משמואל מבאר שסמיכות וירד יהודה קודם ירידת יוסף נובעת מכך שירידת יהודה שהיה מלך המאחד את אחיו פתחה את הפיזור שהוא שור"
+    },
+    {
+      "parallel_id": "par-vayeshev-5672-05-02",
+      "tier": "ayen_od",
+      "seg_index": 3,
+      "dibur_hamatchil_he": "וירד יהודה אמר בואו ונפזר עצמינו",
+      "target_work": {
+        "sefer_he": "מזרחי",
+        "author_he": "ראשונים / קבלה",
+        "intellectual_stream": "kabbalah_rishonim",
+        "stream_label_he": "קבלה, ראשונים ומחשבה"
+      },
+      "display_ref_he": "מזרחי, בראשית ל״ח:א׳:א׳",
+      "sefaria_ref": "Mizrachi, Genesis 38:1:1",
+      "sefaria_url": "https://www.sefaria.org/Mizrachi%2C_Genesis_38.1.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "והפסיק בפרשתו של יוסף. אבל לא מפני שהמעשה הזה קדם למכירתו של יוסף קרוב לעשר שנים שהרי משנמכר יוסף עד שירדו למצרים לא עברו אלא כ\"ב שנה בן י\"ז כשנמכר ובן ל\"ט ברדתם למצרים בן ל' בעמדו לפני פרעה ושבע של שובע ושנתי' של רעב ואלו מנשואי יהודה עם בת שוע עד שירדו למצרי' הם יותר מל' שנה שהרי מנשואי יהודה עד שהיה חונן בנו ראוי לתת זרע לאחיו עברו לפחות ט\"ו שנה ואחר כך וירבו הימים עד שנולד פרץ וזרח ואין פחות מב' שנה הרי י\"ז ועד שנולדו לו לפרץ חצרון וחמול עברו לפחו' עוד ט\"ו שנה הרי ל\"ב שנה דמאן לימ' לן שהיו בני י\"ג שנים כשהולידו דילמא בהיותם בני...",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "בפרקנו מסביר השם משמואל שירידת יהודה נכתבה קודם ירידת יוסף מצרימה מפני שהפיזור שפתח יהודה היה הסיבה הרוחנית שאפשרה את הגלות. פירוש המזרחי מעמיד דיון כרונולוגי משלים ומחשב לפי מניין שנות בני יהודה ופרץ כי מעשה נישואי יהודה אכן קדם בפועל למכירת יוסף בקרוב לעשר שנים, ועל כן נכתב קודם לכן לפי סדר ההתרחשות ההיסטורי.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayeshev-5672-05-02",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "חישוב השנים המוכיח שנשואי יהודה קדמו למכירת יוסף אף שהפרשה נסמכה כאן והפסיקה בעניינו"
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Four commentaries on Rashi. Warsaw, 1862",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001276251",
+      "one_line_note_he": "בפרקנו מסביר השם משמואל שירידת יהודה נכתבה קודם ירידת יוסף מצרימה מפני שהפיזור שפתח יהודה היה הסיבה הרוחנית שאפשרה את הג"
+    },
+    {
+      "parallel_id": "par-vayeshev-5672-05-03",
+      "tier": "ayen_od",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "משל לפרה שמושכין אותה למקולין",
+      "target_work": {
+        "sefer_he": "מדרש תנחומא",
+        "author_he": "חז\"ל",
+        "intellectual_stream": "parshanut_aggadah",
+        "stream_label_he": "פרשנות המקרא ואגדתא"
+      },
+      "display_ref_he": "מדרש תנחומא (בובר), וישב ט״ו:ג׳",
+      "sefaria_ref": "Midrash Tanchuma Buber, Vayeshev 15:3",
+      "sefaria_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Vayeshev_15.3",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "ויוסף הורד מצרימה. הורד השבט למצרים, למה הדבר דומה, לפרה שהיו מבקשים להכניסה למקולין, ולא היתה מבקשת ליכנס, מה עשו, נטלו בנה (לבית המזבח) והכניסוהו למקולין, והתחיל בנה גועה, ונכנסה אמו אחריו שלא בטובתה, כך יעקב אבינו ובניו היו הפרה, שנאמר כי כפרה סוררה (הושע ד טז), ויוסף ירד תחלה למצרים, לקיים גזירה שנגזרה על הזקן שנאמר ועבדום וענו אותם וגו' (בראשית טו יג), והיה יעקב מתירא לירד, מה עשה הקב\"ה הוריד יוסף למצרים, ומשך לאביו שלא בטובתו, לכך נאמר ויוסף הורד מצרימה.",
+      "relationship_type": "lineage_root",
+      "footnote_he": "במאמר מצוטט משל הפרה שלא רצתה להיכנס למקולין ומשכו את בנה לפניה, וממנו עולה קושיה אם הגלות סיבבה את מכירת יוסף או שמכירת יוסף הביאה את הגלות. מדרש תנחומא בפרשת וישב הוא המקור המפורש למשל זה, ומלמד בו שהקדוש ברוך הוא הוריד את יוסף תחילה כדי למשוך אחריו את יעקב אבינו לקיום גזירת ברית בין הבתרים.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayeshev-5672-05-03",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "משל הפרה והעגל המובא למקולין לבאר ירידת יוסף תחילה למצרים כדי למשוך את יעקב אביו אחריו ולקיים את גזירת ועבדום וענו אותם שנגזרה על אברהם."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Midrash Tanchuma -- Torat Emet",
+      "source_version_url": "http://www.toratemetfreeware.com/online/a_root.html",
+      "one_line_note_he": "ראו במדרש תנחומא את משל הפרה ובנה המקורי שממנו מקשה השם משמואל על סדר הסיבתיות שבין המכירה לגלות."
+    },
+    {
+      "parallel_id": "par-vayeshev-5672-05-04",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "אמר כדי לסמוך ירידה לירידה",
+      "target_work": {
+        "sefer_he": "גור אריה",
+        "author_he": "מהר\"ל מפראג",
+        "intellectual_stream": "maharal",
+        "stream_label_he": "תורת המהר\"ל מפראג"
+      },
+      "display_ref_he": "גור אריה על בראשית ל״ט:א׳:ב׳",
+      "sefaria_ref": "Gur Aryeh on Bereishit 39:1:2",
+      "sefaria_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_39.1.2",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "...להפסיק רק עד \"וירבו הימים\" (לעיל לח, יב), אבל \"וירבו הימים\" הוא מעשה אחר, והיה לו להשלים שם מעשה יוסף, אלא 'כדי לסמוך וגו\". ובהך טעמא לא סגי, דאם לא כן לא הוי ליה להפסיק ב\"וירד יהודה\" (לעיל לח, א), רק \"וירבו הימים\" דהוא מעשה תמר, לכך צריך לשני הטעמים; דהשתא סמך \"ויהי בעת ההיא\" (שם) לפרשה של למעלה – מפני מכירת יוסף הורידו אותו מגדולתו. וסמך אחריו \"וירבו הימים\" כדי לסמוך אליו מעשה אשת פוטיפר. ולפיכך לא פירש למעלה (רש\"י לח, א) רק טעם אחד לסמוך למכירת יוסף \"וירד יהודה וגו'\" כדלעיל, מפני שלא בא ליתן טעם רק על \"וירד\" בלבד, ולא הוי טעמא רק...",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "כאן עומד השם משמואל על דברי המדרש מדוע הפסיקה התורה בפרשת וירד יהודה כדי לסמוך ירידה לירידה קודם פרשת יוסף במצרים. המהר\"ל בגור אריה מנתח מדוע הוצרך רש\"י לשני טעמי סמיכות נפרדים: את הפסוק וירד יהודה הסמיך למכירת יוסף שהורידוהו מגדולתו, ואת המשך הפרשה במעשה תמר הסמיך למעשה אשת פוטיפר.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayeshev-5672-05-04",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "ביאור שיקולי רש\"י והמדרש בסמיכות פרשת יהודה ותמר לירידת יוסף מצרימה להצמדת ירידה לירידה ותמר לאשת פוטיפר"
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Gur Aryeh, Machon Yerushalyim, 1989-1995",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001106286/NLI",
+      "one_line_note_he": "ראו בגור אריה המפרק את שני הטעמים שנתן רש\"י להפסקת פרשת יוסף בפרשת יהודה ותמר."
+    }
+  ],
+  "theme_memberships": []
+}

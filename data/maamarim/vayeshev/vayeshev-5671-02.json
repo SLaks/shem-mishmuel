@@ -1,0 +1,609 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "vayeshev-5671-02",
+  "volume_id": "bereishis",
+  "section_id": "vayeshev",
+  "sequence_in_year": 2,
+  "year": {
+    "hebrew": "תרע\"א",
+    "numeric": 5671,
+    "historical_era": "pre_wwi_sochatchov",
+    "era_label_he": "לפני מלה\"ע א׳ – סוכטשוב (תר\"ע–תרע\"ד)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_vayeshev",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תרע\"א"
+  },
+  "title": {
+    "header_he": "קמה אלומתי וגם נצבה וסוד העליה בשבת",
+    "dibur_hamatchil_he": "קמה אלומתי וגם נצבה, הענין ידוע דא\"א להיות עלי' לאדם,",
+    "subtitle_he": "ההבדל בין הכנעה חוזרת לעליה מתמדת בחינת שבת של יוסף"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Vayeshev 1:4",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.1.4",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Vayeshev 1",
+    "maamar_index_in_chapter": 2,
+    "chapter_maamar_count": 8
+  },
+  "mavo": {
+    "summary_he": "המאמר מפרש את חלום האלומות של יוסף ואת ההבדל בין תנועת אלומות האחים לתנועת אלומת יוסף. בדרך העבודה הרגילה כל עליה רוחנית מחייבת הקדמה של שפלות והכנעה, כפי שנרמז באלומות האחים המשתחוות בכל שלב. לעומת זאת, יוסף הוא בחינת שבת, שלאחר ההכנעה הנדרשת בכניסה אליה, העליה בתוכה נמשכת ברצף ובשמחה עד סעודה שלישית בלא צורך במרירות והשתחויה נוספת.",
+    "opening_anchor": {
+      "display_ref_he": "בראשית ל״ז:ז׳",
+      "sefaria_ref": "Genesis 37:7",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.7",
+      "focus_quote_he": "קמה אלומתי וגם נצבה"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "מדוע נאמר באלומות האחים לשון השתחוויה ואילו באלומת יוסף נאמר קמה וגם נצבה ברצף?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          1
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "עליה מדורגת מחייבת שבירה והכנעה לפני כל שלב, ואילו הכניסה לבחינת שבת מאפשרת המשך התעלות רציפה מתוך מנוחת הנפש.",
+      "intellectual_roots": [
+        "תלמוד בבלי",
+        "קבלת האר\"י",
+        "תורת החסידות"
+      ]
+    },
+    "avodah_takeaway_he": "יש להקדים הכנעה ובדיקת הלב קודם כניסת השבת והקדושה, אך משזוכים להכנס בשער הקדושה יש לעבוד מתוך הרחבת הדעת ושמחה של עליה."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayeshev 1:4",
+      "discourse_role": "opening_quote",
+      "source_raw": "קמה אלומתי וגם נצבה, הענין ידוע דא\"א להיות עלי' לאדם, אם לא שיכניע א\"ע מקודם ולבטל ולהשפיל א\"ע בתכלית הביטול, וכן בין כל עלי' ועלי', וכענין שאז\"ל אימת קגביל לבתר דבלי, ובכן אצל השבטים כתיב מאלמים אלומים ותשתחוין לאלומתי, דא\"א להתקשר א\"ע לעלות מעלה אחר מעלה רק ע\"י הכנעה והשתחוי' קודם כל עלי', משא\"כ יוסף שהי' בחי' שבת כתיב בי' קמה אלומתי וגם נצבה דבשבת צווחין אף עקתין בטלין ושביתין, וא\"צ שוב שום התמרמרות הנפש רק דלכנוס בשבת צריכין הכנעה והתמרמרות, וכענין שאמרו שובתין מתוך מריעין, אבל אחר שזוכין ובאין לשבת שוב עולין מעלה אחר מעלה עד סעודה השלישית, וא\"צ עוד שום השתחוי' וביטול ואחר שקמה שוב גם נצבה:",
+      "source_nikud": "קָמָה אֲלוּמָּתִי וְגַם נִצָּבָה, הָעִנְיָן יָדוּעַ דא\"א לִהְיוֹת עֲלִיָּ' לְאָדָם, אִם לֹא שֶׁיַּכְנִיעַ א\"ע מִקּוֹדֶם וּלְבַטֵּל וּלְהַשְׁפִּיל א\"ע בְּתַכְלִית הַבִּיטּוּל, וְכֵן בֵּין כׇּל עֲלִיָּ' וַעֲלִיָּ', וּכְעִנְיָן שאז\"ל אֵימַת קָגְבִיל לְבָתַר דִּבְלִי, וּבְכֵן אֵצֶל הַשְּׁבָטִים כְּתִיב מְאַלְּמִים אֲלוּמִּים וַתִּשְׁתַּחֲוֶיןָ לַאֲלוּמָּתִי, דא\"א לְהִתְקַשֵּׁר א\"ע לַעֲלוֹת מַעֲלֶה אַחַר מַעֲלֶה רַק ע\"י הַכְנָעָה וְהִשְׁתַּחֲוָיָ' קוֹדֶם כֹּל עֲלִיָּ', משא\"כ יוֹסֵף שֶׁהָיָ' בְּחִי' שַׁבָּת כְּתִיב בֵּי' קָמָה אֲלוּמָּתִי וְגַם נִצָּבָה דִּבְשַׁבָּת צוֹוְחִין אַף עָקְתִין בְּטֵלִין וְשֶׁבֵּיתִין, וא\"צ שׁוּב שׁוּם הִתְמַרְמְרוּת הַנֶּפֶשׁ רַק דְּלִכְנוֹס בְּשַׁבָּת צְרִיכִין הַכְנָעָה וְהִתְמַרְמְרוּת, וּכְעִנְיָן שֶׁאָמְרוּ שׁוֹבְתִין מִתּוֹךְ מְרִיעִין, אֲבָל אַחַר שֶׁזּוֹכִין וּבָאִין לְשַׁבָּת שׁוּב עוֹלִין מַעֲלֶה אַחַר מַעֲלֶה עַד סְעוּדָה הַשְּׁלִישִׁית, וא\"צ עוֹד שׁוּם הִשְׁתַּחֲוָיָ' וּבִיטּוּל וְאַחַר שִׁקְמָה שׁוּב גַּם נִצָּבָה:",
+      "rashei_tevos": [
+        {
+          "char_start": 32,
+          "char_end": 36,
+          "abbr": "דא\"א",
+          "expanded_he": "דאי אפשר"
+        },
+        {
+          "char_start": 67,
+          "char_end": 70,
+          "abbr": "א\"ע",
+          "expanded_he": "את עצמו"
+        },
+        {
+          "char_start": 91,
+          "char_end": 94,
+          "abbr": "א\"ע",
+          "expanded_he": "את עצמו"
+        },
+        {
+          "char_start": 140,
+          "char_end": 145,
+          "abbr": "שאז\"ל",
+          "expanded_he": "שאמרו זכרונם לברכה"
+        },
+        {
+          "char_start": 221,
+          "char_end": 225,
+          "abbr": "דא\"א",
+          "expanded_he": "דאי אפשר"
+        },
+        {
+          "char_start": 233,
+          "char_end": 236,
+          "abbr": "א\"ע",
+          "expanded_he": "את עצמו"
+        },
+        {
+          "char_start": 260,
+          "char_end": 263,
+          "abbr": "ע\"י",
+          "expanded_he": "על ידי"
+        },
+        {
+          "char_start": 293,
+          "char_end": 298,
+          "abbr": "משא\"כ",
+          "expanded_he": "מה שאין כן"
+        },
+        {
+          "char_start": 309,
+          "char_end": 313,
+          "abbr": "בחי'",
+          "expanded_he": "בחינת"
+        },
+        {
+          "char_start": 384,
+          "char_end": 388,
+          "abbr": "וא\"צ",
+          "expanded_he": "ואין צריך"
+        },
+        {
+          "char_start": 551,
+          "char_end": 555,
+          "abbr": "וא\"צ",
+          "expanded_he": "ואין צריך"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 19,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 145,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 166,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 188,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 291,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 326,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 327,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 346,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 353,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 382,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 462,
+            "replace_len": 0,
+            "text": ":"
+          },
+          {
+            "raw_pos": 463,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 481,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 481,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 600,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      },
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "step_he": "הבדל ההכנעה בין עליה רגילה לבין העליה הרציפה של בחינת שבת",
+      "glosses_he": [
+        {
+          "char_start": 146,
+          "char_end": 166,
+          "phrase_he": "אימת קגביל לבתר דבלי",
+          "gloss_he": "מתי הצמיחה מתרחשת רק לאחר שהגרעין נרקב ומתבטל באדמה"
+        },
+        {
+          "char_start": 353,
+          "char_end": 382,
+          "phrase_he": "צווחין אף עקתין בטלין ושביתין",
+          "gloss_he": "מכריזים בשבת שכל הצרות והדחקים בטלים ושובתים בה"
+        }
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-vayeshev-5671-01-s04-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 19,
+        "exact_text": "קמה אלומתי וגם נצבה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית ל״ז:ז׳",
+      "sefaria_ref": "Genesis 37:7",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.7",
+      "canonical_excerpt_he": "וְ֠הִנֵּ֠ה אֲנַ֜חְנוּ מְאַלְּמִ֤ים אֲלֻמִּים֙ בְּת֣וֹךְ הַשָּׂדֶ֔ה וְהִנֵּ֛ה קָ֥מָה אֲלֻמָּתִ֖י וְגַם־נִצָּ֑בָה וְהִנֵּ֤ה תְסֻבֶּ֙ינָה֙ אֲלֻמֹּ֣תֵיכֶ֔ם וַתִּֽשְׁתַּחֲוֶ֖יןָ לַאֲלֻמָּתִֽי׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5671-01-s04-01"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5671-01-s04-02",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 146,
+        "char_end": 166,
+        "exact_text": "אימת קגביל לבתר דבלי"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "תמורה ל״א ע״א",
+      "sefaria_ref": "Temurah 31a 7",
+      "sefaria_url": "https://www.sefaria.org/Temurah_31a_7",
+      "canonical_excerpt_he": "אֲבָל גַּבֵּי בֵּיצָה, אֵימַת גָּדְלָה? לְכִי מַסְרְחָא, וְכִי אַסְרַחָא — עַפְרָא בְּעָלְמָא הוּא, אֲפִילּוּ רַבִּי אֱלִיעֶזֶר מוֹדֶה! וְעוֹד, תַּנְיָא בְּהֶדְיָא: מוֹדֶה רַבִּי אֱלִיעֶזֶר לַחֲכָמִים בְּאֶפְרוֹחַ בֵּיצַת טְרֵפָה שֶׁמּוּתָּר! אֲמַר לֵיהּ: אִי תַּנְיָא — תַּנְיָא.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בגמ' תמורה ל\"א ע\"א: לכי מסרחא"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-vayeshev-5671-01-s04-02"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+    },
+    {
+      "citation_id": "cit-vayeshev-5671-01-s04-03",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 189,
+        "char_end": 219,
+        "exact_text": "מאלמים אלומים ותשתחוין לאלומתי"
+      },
+      "category": "tanach",
+      "citation_mode": "composite_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ז:ז׳",
+      "sefaria_ref": "Genesis 37:7",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.7",
+      "canonical_excerpt_he": "וְ֠הִנֵּ֠ה אֲנַ֜חְנוּ מְאַלְּמִ֤ים אֲלֻמִּים֙ בְּת֣וֹךְ הַשָּׂדֶ֔ה וְהִנֵּ֛ה קָ֥מָה אֲלֻמָּתִ֖י וְגַם־נִצָּ֑בָה וְהִנֵּ֤ה תְסֻבֶּ֙ינָה֙ אֲלֻמֹּ֣תֵיכֶ֔ם וַתִּֽשְׁתַּחֲוֶ֖יןָ לַאֲלֻמָּתִֽי׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5671-01-s04-03"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5671-01-s04-04",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 327,
+        "char_end": 346,
+        "exact_text": "קמה אלומתי וגם נצבה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ז:ז׳",
+      "sefaria_ref": "Genesis 37:7",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.7",
+      "canonical_excerpt_he": "וְ֠הִנֵּ֠ה אֲנַ֜חְנוּ מְאַלְּמִ֤ים אֲלֻמִּים֙ בְּת֣וֹךְ הַשָּׂדֶ֔ה וְהִנֵּ֛ה קָ֥מָה אֲלֻמָּתִ֖י וְגַם־נִצָּ֑בָה וְהִנֵּ֤ה תְסֻבֶּ֙ינָה֙ אֲלֻמֹּ֣תֵיכֶ֔ם וַתִּֽשְׁתַּחֲוֶ֖יןָ לַאֲלֻמָּתִֽי׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "אחר שקמה מיד נצבה"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5671-01-s04-04"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayeshev-5671-01-s04-05",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 353,
+        "char_end": 382,
+        "exact_text": "צווחין אף עקתין בטלין ושביתין"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שער הכוונות, דרושי קידוש ליל שבת א׳:ב׳:ח׳",
+      "sefaria_ref": "Sha'ar HaKavanot, Sermons on Sabbath Night Kiddush 1:2:8",
+      "sefaria_url": "https://www.sefaria.org/Sha'ar_HaKavanot,_Sermons_on_Sabbath_Night_Kiddush_1.2.8",
+      "canonical_excerpt_he": "צוחין אף עקתין בטלין ושביתין ברם אנפין חדתין ורוחין עם נפשין:",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5671-01-s04-05"
+      },
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Shaar HaKavanot",
+      "source_version_url": "http://www.hebrew.grimoar.cz/vital/saar_ha-kavanot.htm"
+    },
+    {
+      "citation_id": "cit-vayeshev-5671-01-s04-06",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 463,
+        "char_end": 481,
+        "exact_text": "שובתין מתוך מריעין"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת ל״ה ע״ב",
+      "sefaria_ref": "Shabbat 35b 5",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_35b_5",
+      "canonical_excerpt_he": "אָמַר רַבָּן שִׁמְעוֹן בֶּן גַּמְלִיאֵל: מַה נַּעֲשֶׂה לָהֶם לַבַּבְלִיִּים, שֶׁתּוֹקְעִין וּמְרִיעִין וְשׁוֹבְתִין מִתּוֹךְ מְרִיעִין. תּוֹקְעִין וּמְרִיעִין? הָווּ לְהוּ חֲמִשָּׁה! אֶלָּא: שֶׁתּוֹקְעִין וְחוֹזְרִין וְתוֹקְעִין וּמְרִיעִין, וְשׁוֹבְתִין מִתּוֹךְ מְרִיעִין. מִנְהַג אֲבוֹתֵיהֶן בִּידֵיהֶן.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5671-01-s04-06"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-vayeshev-5671-01-02",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "משא\"כ יוסף שהי' בחי' שבת כתיב בי' קמה אלומתי וגם נצבה",
+      "target_work": {
+        "sefer_he": "שפת אמת",
+        "author_he": "רבי יהודה אריה לייב אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "קוצק – גור – פשיסחא"
+      },
+      "display_ref_he": "שפת אמת, בראשית, וישב כ׳:ג׳",
+      "sefaria_ref": "Sefat Emet, Genesis, Vayeshev 20:3",
+      "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_20.3",
+      "target_excerpt_he": "בפסוק והנה אנחנו מאלמים אלומים בתוך השדה. כי כל עבודת השבטים הי' לברר תערובות טוב ורע. והוא עבודת השדה להוציא החיות שנמצא גנוז. וצריך חרישה וזריעה. וקצירה וברירה להוציא התבואה מפסולת וקש. וכמו כן הוא בפנימיות כמ\"ש נירו לכם ניר. ובאמת הי' זה שורש הגלות במצרים בחומר ובלבנים כ\"ע בשדה. ובשבטים הי' באופן קל יותר מאלמים אלומ",
+      "relationship_type": "complementary_angle",
+      "guiding_question_he": "כיצד מבאר ה'שפת אמת' את החילוק שבין 'מאלמים אלומים בתוך השדה' אצל השבטים לבין 'קמה אלומתי וגם נצבה' אצל יוסף?",
+      "footnote_he": "ה'שפת אמת' מבאר אף הוא שעבודת השבטים ב'מאלמים אלומים בתוך השדה' מכוונת כנגד ימי המעשה, שבהם נדרשת יגיעה ומלחמה לברר ניצוצי קדושה מתוך תערובת טוב ורע, ואילו יוסף בבחינת שבת זוכה ל'קמה אלומתי וגם נצבה' – תכלית העלייה שבה השפע יורד באחדות בלא צורך בבירור. ה'שם משמואל' מוסיף לכך את הממד הנפשי בסדר העבודה: בימי החול מוכרחת לבוא הכנעה ושבירה ('ותשתחוינה') קודם כל עלייה חדשה, ואילו משנכנס האדם לקדושת השבת שוב עולה הוא מעלה אחר מעלה בלא שום התמרמרות וביטול נוספים.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayeshev-5671-01-02",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "מבחין בין עבודת השבטים ('מאלמים אלומים בתוך השדה') שהיא עבודת הבירור של ימי המעשה לבין מדרגת יוסף ('קמה אלומתי וגם נצבה') שהיא התכלית והגאולה הבאה מן העבודה כנגד ימי המעשה."
+      },
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213",
+      "tier": "iyun"
+    },
+    {
+      "parallel_id": "par-vayeshev-5671-02-02",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "אצל השבטים כתיב מאלמים אלומים ותשתחוין לאלומתי",
+      "target_work": {
+        "sefer_he": "פסח והגדה",
+        "author_he": "רבי שמואל בורנשטיין מסוכטשוב",
+        "intellectual_stream": "intra_shem_mishmuel",
+        "stream_label_he": "שם משמואל במקומות אחרים"
+      },
+      "display_ref_he": "שם משמואל, פסח והגדה ט״ו:א׳–ד׳",
+      "sefaria_ref": "Shem MiShmuel, Passover 15:1-4",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Passover_15.1-4",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "...יהי' לעולם, אבל מעשה בו\"ד כשם שהוא עובר כך מעשיו עוברים, וע\"כ אף שכל מעשה השבטים לקשר כל הכחות להש\"י, אבל הי' רק מעשה בו\"ד שאין לו קיום, אך יוסף בנסיונו הגדול שהי' יצרו מתגבר עליו ונמתחה הקשת וחזרה וישב ולא עבר עבירה כשיצרו מתגבר עליו נותנים לו שכר כעושה מצוה והי' נחשב מעשה מצוה ממש, ובאשר ב\"נ נצטוו על עריות, הנה מעשיו שוב היו נחשבים מעשה שמים לפי הנחה הנ\"ל, ע\"כ שוב הי' למדתו קיום, וזהו קמה אלומתי וגם נצבה והנה תסובנה אלומותיכם ותשתחוין לאלומתי היינו שכל קיומם הוא באמצעות יוסף: ויש לומר עוד דהנה ידוע דצלם אלקים שבאדם הוא לעומת שמירת...",
+      "relationship_type": "self_cross_reference",
+      "footnote_he": "במאמר שלפנינו מבחין השם משמואל בין התעלות רגילה הדורשת שבירה והתבטלות לפני כל מדרגה לבין בחינת השבת שבה העליה נמשכת ברצף ובמנוחה. בשם משמואל לפסח והגדה מבוארת אותה זקיפה עצמה מצד חילופיות המעשה האנושי לעומת קיומו הנצחי של מעשה שמים שזכה לו יוסף בעמידתו בנסיון, ושני המהלכים יחד חושפים מדוע השתחוות האלומות מעניקה קיום לשבטים.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayeshev-5671-02-02",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "מעשה השבטים לקשר כל הכוחות להשם יתברך הוא מעשה בשר ודם שאין לו קיום, ואילו יוסף שכבש יצרו בניסיון העריות נחשב לו הדבר כמעשה מצווה ומעשה שמים שיש לו קיום, ובזכותו מתקיימת גם עבודת השבטים."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL01",
+      "one_line_note_he": "במאמר שלפנינו מבחין השם משמואל בין התעלות רגילה הדורשת שבירה והתבטלות לפני כל מדרגה לבין בחינת השבת שבה העליה נמשכת ברצף"
+    },
+    {
+      "parallel_id": "par-vayeshev-5671-02-03",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "אם לא שיכניע א\"ע מקודם ולבטל ולהשפיל",
+      "target_work": {
+        "sefer_he": "שפת אמת",
+        "author_he": "רבי יהודה אריה לייב אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק, פשיסחא וגור"
+      },
+      "display_ref_he": "שפת אמת, בראשית, וישב א׳:ה׳",
+      "sefaria_ref": "Sefat Emet, Genesis, Vayeshev 1:5",
+      "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_1.5",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "מאלמים אלומים בתוך השדה בתרגום מאסרין איסרין. וי\"ל כי שדה פי' הפקר כמו עשו איש שדה. וזה הי' עבודת השבטים לחבר הכל להשורש חיות השי\"ת שיש בכל דבר. ושיתברר זה שיהי' הכל מחובר ומקושר ומדובק לשרשו. אף דברי העוה\"ז שנראין נפרדים והפקר כשדה. [והוא בחי' ספירת העומר] וקמה אלומתי כתב במדרש שתיקותי' דאימי' כו' כי זה בחי' רחל ובני' שתפסו בחי' שתיקה כמ\"ש במדרש. כי זה פי' שתיקה כמ\"ש גוף טוב כו'. זה שהאדם יודע שאינו יכול לעשות עפ\"י שכלו ורצונו כלל רק להיות בטל להשגחה עליונה. ולכך לא אמרה שהיא לאה. ע\"י שראתה שכן רצון עליון:",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "השם משמואל רואה את הצורך בהכנעה וביטול כתנאי קודם לכל עליה חדשה של השבטים, בעוד שאצל יוסף נמשכת העליה בבחינת שבת מתוך יציבות. השפת אמת משלים נקודה זו בקשרו את קמה אלומתי למידת השתיקה של רחל ובניה, כביטול מוחלט של השכל והרצון להשגחה העליונה המוליד דווקא את קיום הקימה המתמדת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayeshev-5671-02-03",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "עבודת השבטים במאלמים אלומים היא חיבור ענייני העולם שבשדה לשורשם האלוקי, ואילו קמה אלומתי מורה על מידת השתיקה של רחל ובניה וביטול גמור להשגחה עליונה."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213",
+      "guiding_question_he": "כיצד מתקשר הביטול שבבחינת שתיקה אצל השפת אמת להכנעה שלפני העליה בדברי השם משמואל?"
+    },
+    {
+      "parallel_id": "par-vayeshev-5671-02-04",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "מאלמים אלומים ותשתחוין לאלומתי",
+      "target_work": {
+        "sefer_he": "באר מים חיים",
+        "author_he": "אדמו\"רי החסידות",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית וחב\"ד"
+      },
+      "display_ref_he": "באר מים חיים, בראשית ל״ז:ז׳:ב׳",
+      "sefaria_ref": "Be'er Mayim Chaim, Genesis 37:7:2",
+      "sefaria_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_37.7.2",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "וזה אומרו והנה אנחנו מאלמים אלומים בתוך השדה פירוש שאנחנו מקשרים קשרים ומיחדין יחודים וזיווגים בתוך השדה שדה חקל תפוחין, ואמנם כי קמה אלומתי וגם נצבה כי בחינת יוסף היה בחינת צדיק יסוד עולם כנודע שעל כן (בראשית מ\"ט, כ\"ג) ותשב באיתן קשתו, והוא המקים לכל בחינת הקשר והזיווג להעמיד המלכות על תלה להיותה עטרת תפארת ביד ה'. וכפל הדברים לומר קמה אלומתי וגם נצבה כי הנה סובר שהמלכות לא יעדי מניה לעלמין עבור בחינת ברית קיימא שהיה בו והוא המקים לבחינת המלכות וקמה אלומתי עתה וגם נצבה לעלמי עלמיא והנה תסובינה אלומותיכם ותשתחוין וגו' כי כללות כל...",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "במאמר מבואר עניין האלומות כתהליך של עליית מדריגות שבראשו עומדת מדרגת הקיום הרציפה של יוסף. בבאר מים חיים נדרש אותו מקרא בלשון הקבלה והחסידות כפעולת קשירת הייחודים של השבטים בשדה וכמעמדו של יוסף כצדיק יסוד עולם המקים את המלכות לעלמי עלמיא.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayeshev-5671-02-04",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "מאלמים כקשירת יחודים וקמה וגם נצבה כעמידת המלכות לנצח על ידי צדיק יסוד עולם"
+      },
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_37.7.2",
+      "one_line_note_he": "עיינו בבאר מים חיים המבאר את קמה אלומתי וגם נצבה ככח ההקמה של צדיק יסוד עולם."
+    },
+    {
+      "parallel_id": "par-vayeshev-5671-02-05",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "הענין ידוע דא\"א להיות עלי' לאדם",
+      "target_work": {
+        "sefer_he": "צרור המור",
+        "author_he": "ראשונים / קבלה",
+        "intellectual_stream": "kabbalah_rishonim",
+        "stream_label_he": "קבלה, ראשונים ומחשבה"
+      },
+      "display_ref_he": "צרור המור על התורה, בראשית ל״ז:ז׳:א׳",
+      "sefaria_ref": "Tzror HaMor on Torah, Genesis 37:7:1",
+      "sefaria_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah%2C_Genesis_37.7.1",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "...וזהו סולם מוצב ארצה וראשו מגיע השמימה לקשר הדברים כולם. וזהו מאלמים אלומים. והנה קמה אלומתי שהיתה נפולה בארץ. וגם נצבה בזקיפה עד לשמים. וזהו סולם מוצב ארצה מצרים זה יוסף. וראשו מגיע השמימה. ויוסף הוא השליט. וזהו וגם נצבה. והנה תסובינה אלומותיכם ותשתחוינה לאלומתי. זהו והנה מלאכי אלהים עולים ויורדים בו להשתחוות לי. ומלאכי אלהים הם השבטים דכתיב ברכו ה' מלאכיו גבורי כח עושי דברו. ופתרון חלום יעקב היה והיה זרעך כעפר הארץ רמוס בין הרגלים שזהו מוצב ארצה כמו יוסף. ואח\"כ ופרצת ימה וקדמה שזהו ראשו מגיע השמימה. וזהו קמה אלומתי וגם נצבה. וכן...",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "הדימוי של עליה מתוך שפלות קודמת מקבל הד מובהק בדברי צרור המור, המפרש את קמה אלומתי על קימתה של האלומה מנפילתה בארץ עד זקיפתה לשמים. בכך הוא קושר את חלום האלומות של יוסף לחלום סולם יעקב המסמל את העליות והירידות שבסדר ההנהגה.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayeshev-5671-02-05",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "חלום האלומות מקביל לחלום סולם יעקב, שקמה מורה על קימה משפלות הגלות וגם נצבה מורה על זקיפת הקומה עד לשמים"
+      },
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah%2C_Genesis_37.7.1",
+      "one_line_note_he": "ראו בצרור המור המקשר בין קמה אלומתי לסולם יעקב המוצב ארצה ועולה עד השמימה."
+    }
+  ],
+  "theme_memberships": []
+}

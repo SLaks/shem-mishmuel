@@ -1,0 +1,752 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "chanukah-5677-09",
+  "volume_id": "moadim",
+  "section_id": "chanukah",
+  "sequence_in_year": 9,
+  "year": {
+    "hebrew": "תרע\"ז",
+    "numeric": 5677,
+    "historical_era": "wwi_refugee_lodz",
+    "era_label_he": "שנות המלחמה והגלות ללודז׳ (תרע\"ה–תרע\"ח)"
+  },
+  "occasion": {
+    "tags": [
+      "yemei_chanukah",
+      "zot_chanukah"
+    ],
+    "label_he": "זאת חנוכה בסעודה"
+  },
+  "title": {
+    "header_he": "חילוק בדיני גזירות דרבנן במקדש בין שמן חנוכה לבית חוניו",
+    "dibur_hamatchil_he": "בתוס' מונח בחותמו של כ\"ג, אם כבר גזרו על העכו\"ם",
+    "subtitle_he": "יישוב סתירה בדברי התוספות מדוע לא ביטלו חכמים גזירת טומאה לגבי שמן המנורה כשם שהקילו בבית חוניו"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Chanukah 42:1-2",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.42.1-2",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Chanukah 42",
+    "maamar_index_in_chapter": 1,
+    "chapter_maamar_count": 2
+  },
+  "mavo": {
+    "summary_he": "המאמר מיישב קושיה בין תוספות בשבת לתוספות במגילה: מדוע לא אמרו חכמים שגזירת טומאת עכו״ם אינה נוהגת בהדלקת המנורה כשם שגזירת ארץ העמים לא נגזרה בבית חוניו. הביאור הוא שבית חוניו נתבשר מפורשות בנבואת ישעיהו הנחשבת כדברי תורה, ובהיתר מפורש או בנבואה אין כוח לגזור, מה שאין כן בשאר גזירות טומאה במקדש.",
+    "opening_anchor": {
+      "display_ref_he": "תוספות על שבת כ״א ע״ב:י׳:א׳",
+      "sefaria_ref": "Tosafot on Shabbat 21b 10:1",
+      "sefaria_url": "https://www.sefaria.org/Tosafot_on_Shabbat_21b_10.1",
+      "focus_quote_he": "בתוס' מונח בחותמו של כ\"ג, אם כבר גזרו על העכו\"ם שיהיו כזבין, צריך לומר שהי' מונח בחותם בקר"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "סתירה בין תוספות שבת לתוספות מגילה בגזירת טומאה",
+        "question_he": "אם גזירת טומאת ארץ העמים לא חלה על בית חוניו הואיל ומן התורה מותר להקריב שם, מדוע נדחקו התוספות בשבת שלגבי שמן המנורה היה מונח בקרקע ולא אמרו שגזירת זיבת עכו״ם לא נגזרה לעניין הדלקה?",
+        "raised_in_seg": 2,
+        "resolved_in_segs": [
+          2
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "במקום שבו ההיתר או המעשה נתבשר מפורשות בדברי נביא הנחשבים כדברי תורה אין חכמים גוזרים איסור, אך בשאר הלכות עבודה גזרו חכמים טומאה אפילו במקדש ובקרבנות.",
+      "intellectual_roots": [
+        "תורת סוכטשוב",
+        "תוספות על הש״ס",
+        "פסקי הטורי זהב"
+      ]
+    },
+    "avodah_takeaway_he": "לעמוד על עומק היחס שבין כוח גזירות חכמים לבין נבואה ודבר המפורש בתורה מתוך שקלא וטריא בהלכה."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Chanukah 42:1",
+      "discourse_role": "year_header",
+      "source_raw": "זאת חנוכה בסעודה",
+      "source_nikud": "זֹאת חֲנוּכָּה בִּסְעוּדָה",
+      "rashei_tevos": [],
+      "resolves_kushya_ids": []
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Chanukah 42:2",
+      "discourse_role": "tirutz",
+      "source_raw": "בתוס' מונח בחותמו של כ\"ג, אם כבר גזרו על העכו\"ם שיהיו כזבין, צריך לומר שהי' מונח בחותם בקרקע שלא הסיטו הכלי עכ\"ל, ונשאלתי מדברי התוס' מגילה (יוד.) שמעתי שמקריבין בבית חוניו, קשיא האיך מקריבין שם בטומאה דהא גזרו טומאה על ארץ העמים, ויש לומר דשמא גבי הא לא גזרו חכמים כיון שמן התורה יכול להקריב עכ\"ל, וא\"כ ה\"נ נימא דלגבי הדלקה לא גזרו שיהיו כזבין, ונראה לתרץ דטעמא דתוס' מגילה הוא עפ\"י מה דאיתא בש\"ס שלהי מנחות שעל בית חוניו נתנבא ישעי', והי' ביום ההוא יהי' מזבח לה' בארץ מצרים, והנה איתא בט\"ז שבדבר המפורש בתורה להיתר אין כח ביד חכמים לגזור עליו, והרי זה מפורש בתורה דדברי קבלה כדברי תורה דמיין, ועוד מאחר דישעי' נתנבא ובישר מקודם שכך יהי' אין שייך שחכמים יגזרו עליו, כי איך יראה בנבואה ויבשר על דבר איסור [ועוד רחש לבי לומר שחכמים אם הי' גוזרין טומאה על מקום זה, הי' נחשב קצת כמוותר על דברי הנביא, אף כי זה לא שייך אלא במצוה ולא בבשורה, מ\"מ הוא מתנגד לדברי הנביא וכבש\"ס ב\"מ (צ\"ו:) נמעלו ב\"ד ועיי\"ש היטב] וע\"כ כתבו התוס' מגילה דלגבי הא לא גזרו, אבל לגבי מילי אחרנייתא גזרו טומאה אפי' לגבי הקרבה, וכמו שאמרו ז\"ל בש\"ס פ\"ק דפסחים (י\"ט.) זכינו שאין טומאת ידים במקדש, ומכלל שיש טומאות שגזרו עליהם במקדש, ובש\"ס חגיגה (כ\"ד.) גבי צירוף כלי לקודש קטורת ולבונה כגון שצברן ע\"ג קרטבלא דאורייתא יש לו תוך מצרף אין לו תוך אינו מצרף ואתו רבנן ותקנו דאע\"ג דאין לו תוך מצרף, ואם נגע טבול יום במקצתן, פסל את כולם, הרי מפורש שגזרו טומאה על קטורת ולבונה לפסול להקרבה, והא דמגילה ע\"כ כדכתיבנא:",
+      "source_nikud": "בתוס' מוּנָּח בְּחוֹתָמוֹ שֶׁל כ\"ג, אִם כְּבָר גָּזְרוּ עַל העכו\"ם שֶׁיִּהְיוּ כְּזָבִין, צָרִיךְ לוֹמַר שֶׁהָיָ' מוּנָּח בְּחוֹתָם בַּקַּרְקַע שֶׁלֹּא הֵסִיטוּ הַכְּלִי עכ\"ל, וְנִשְׁאַלְתִּי מִדִּבְרֵי התוס' מְגִילָּה (יוד.) שָׁמַעְתִּי שֶׁמַּקְרִיבִין בְּבֵית חוֹנְיוֹ, קַשְׁיָא הַאֵיךְ מַקְרִיבִין שָׁם בְּטוּמְאָה דְּהָא גָּזְרוּ טוּמְאָה עַל אֶרֶץ הָעַמִּים, וְיֵשׁ לוֹמַר דְּשֶׁמָּא גַּבֵּי הָא לֹא גָּזְרוּ חֲכָמִים כֵּיוָן שֶׁמִּן הַתּוֹרָה יָכוֹל לְהַקְרִיב עכ\"ל, וא\"כ ה\"נ נֵימָא דִּלְגַבֵּי הַדְלָקָה לֹא גָּזְרוּ שֶׁיִּהְיוּ כְּזָבִין, וְנִרְאֶה לְתָרֵץ דְּטַעֲמָא דתוס' מְגִילָּה הוּא עפ\"י מַה דְּאִיתָא בש\"ס שִׁלְהֵי מְנָחוֹת שֶׁעַל בֵּית חוֹנְיוֹ נִתְנַבֵּא יְשַׁעְיָ', וְהָיָ' בַּיּוֹם הַהוּא יִהְיֶ' מִזְבֵּחַ לה' בְּאֶרֶץ מִצְרַיִם, וְהִנֵּה אִיתָא בט\"ז שֶׁבְּדָבָר הַמְפוֹרָשׁ בַּתּוֹרָה לְהֶיתֵּר אֵין כֹּחַ בְּיַד חֲכָמִים לִגְזוֹר עָלָיו, וַהֲרֵי זֶה מְפוֹרָשׁ בַּתּוֹרָה דְּדִבְרֵי קַבָּלָה כְּדִבְרֵי תּוֹרָה דׇּמְיָין, וְעוֹד מֵאַחַר דִּישַׁעְיָ' נִתְנַבֵּא וּבִישֵּׂר מִקּוֹדֶם שֶׁכָּךְ יִהְיֶ' אֵין שַׁיָּיךְ שֶׁחֲכָמִים יִגְזְרוּ עָלָיו, כִּי אֵיךְ יֵרָאֶה בִּנְבוּאָה וִיבַשֵּׂר עַל דְּבַר אִיסּוּר [וְעוֹד רָחַשׁ לִבִּי לוֹמַר שֶׁחֲכָמִים אִם הָיָ' גּוֹזְרִין טוּמְאָה עַל מָקוֹם זֶה, הָיָ' נֶחְשָׁב קְצָת כִּמְוַותֵּר עַל דִּבְרֵי הַנָּבִיא, אַף כִּי זֶה לֹא שַׁיָּיךְ אֶלָּא בְּמִצְוָה וְלֹא בִּבְשׂוֹרָה, מ\"מ הוּא מִתְנַגֵּד לְדִבְרֵי הַנָּבִיא וכבש\"ס ב\"מ (צ\"ו:) נִמְעֲלוּ ב\"ד ועיי\"ש הֵיטֵב] וע\"כ כָּתְבוּ התוס' מְגִילָּה דִּלְגַבֵּי הָא לֹא גָּזְרוּ, אֲבָל לְגַבֵּי מִילֵּי אַחֲרָנְיָיתָא גָּזְרוּ טוּמְאָה אֲפִי' לְגַבֵּי הַקְרָבָה, וּכְמוֹ שֶׁאָמְרוּ ז\"ל בש\"ס פ\"ק דִּפְסָחִים (י\"ט.) זָכִינוּ שֶׁאֵין טוּמְאַת יָדַיִם בַּמִּקְדָּשׁ, וּמִכְּלַל שֶׁיֵּשׁ טוּמְאוֹת שֶׁגָּזְרוּ עֲלֵיהֶם בַּמִּקְדָּשׁ, ובש\"ס חֲגִיגָה (כ\"ד.) גַּבֵּי צֵירוּף כְּלִי לַקּוֹדֶשׁ קְטוֹרֶת וּלְבוֹנָה כְּגוֹן שֶׁצִּבְרָן ע\"ג קַרְטְבֻלָא דְּאוֹרָיְיתָא יֵשׁ לוֹ תּוֹךְ מְצָרֵף אֵין לוֹ תּוֹךְ אֵינוֹ מְצָרֵף וַאֲתוֹ רַבָּנַן וְתִקְּנוּ דאע\"ג דְּאֵין לוֹ תּוֹךְ מְצָרֵף, וְאִם נָגַע טְבוּל יוֹם בְּמִקְצָתָן, פָּסַל אֶת כּוּלָּם, הֲרֵי מְפוֹרָשׁ שֶׁגָּזְרוּ טוּמְאָה עַל קְטוֹרֶת וּלְבוֹנָה לִפְסוֹל לְהַקְרָבָה, וְהָא דִּמְגִילָּה ע\"כ כְּדִכְתִיבְנָא:",
+      "rashei_tevos": [
+        {
+          "char_start": 0,
+          "char_end": 5,
+          "abbr": "בתוס'",
+          "expanded_he": "בתוספות"
+        },
+        {
+          "char_start": 21,
+          "char_end": 24,
+          "abbr": "כ\"ג",
+          "expanded_he": "כהן גדול"
+        },
+        {
+          "char_start": 41,
+          "char_end": 47,
+          "abbr": "העכו\"ם",
+          "expanded_he": "העובדי כוכבים ומזלות"
+        },
+        {
+          "char_start": 108,
+          "char_end": 112,
+          "abbr": "עכ\"ל",
+          "expanded_he": "עד כאן לשונו"
+        },
+        {
+          "char_start": 128,
+          "char_end": 133,
+          "abbr": "התוס'",
+          "expanded_he": "התוספות"
+        },
+        {
+          "char_start": 293,
+          "char_end": 297,
+          "abbr": "עכ\"ל",
+          "expanded_he": "עד כאן לשונו"
+        },
+        {
+          "char_start": 299,
+          "char_end": 303,
+          "abbr": "וא\"כ",
+          "expanded_he": "ואם כן"
+        },
+        {
+          "char_start": 304,
+          "char_end": 307,
+          "abbr": "ה\"נ",
+          "expanded_he": "הכי נמי"
+        },
+        {
+          "char_start": 363,
+          "char_end": 368,
+          "abbr": "דתוס'",
+          "expanded_he": "דתוספות"
+        },
+        {
+          "char_start": 379,
+          "char_end": 383,
+          "abbr": "עפ\"י",
+          "expanded_he": "על פי"
+        },
+        {
+          "char_start": 393,
+          "char_end": 397,
+          "abbr": "בש\"ס",
+          "expanded_he": "בששה סדרים (בתלמוד)"
+        },
+        {
+          "char_start": 487,
+          "char_end": 491,
+          "abbr": "בט\"ז",
+          "expanded_he": "בטורי זהב (בט\"ז)"
+        },
+        {
+          "char_start": 837,
+          "char_end": 840,
+          "abbr": "מ\"מ",
+          "expanded_he": "מכל מקום"
+        },
+        {
+          "char_start": 863,
+          "char_end": 869,
+          "abbr": "וכבש\"ס",
+          "expanded_he": "וכמו שבששה סדרים (בתלמוד)"
+        },
+        {
+          "char_start": 870,
+          "char_end": 873,
+          "abbr": "ב\"מ",
+          "expanded_he": "בבא מציעא"
+        },
+        {
+          "char_start": 887,
+          "char_end": 890,
+          "abbr": "ב\"ד",
+          "expanded_he": "בית דין"
+        },
+        {
+          "char_start": 891,
+          "char_end": 897,
+          "abbr": "ועיי\"ש",
+          "expanded_he": "ועיין שם"
+        },
+        {
+          "char_start": 904,
+          "char_end": 908,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 914,
+          "char_end": 919,
+          "abbr": "התוס'",
+          "expanded_he": "התוספות"
+        },
+        {
+          "char_start": 978,
+          "char_end": 982,
+          "abbr": "אפי'",
+          "expanded_he": "אפילו"
+        },
+        {
+          "char_start": 1006,
+          "char_end": 1009,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 1010,
+          "char_end": 1014,
+          "abbr": "בש\"ס",
+          "expanded_he": "בששה סדרים (בתלמוד)"
+        },
+        {
+          "char_start": 1015,
+          "char_end": 1018,
+          "abbr": "פ\"ק",
+          "expanded_he": "פרק קמא"
+        },
+        {
+          "char_start": 1098,
+          "char_end": 1103,
+          "abbr": "ובש\"ס",
+          "expanded_he": "ובששה סדרים (ובתלמוד)"
+        },
+        {
+          "char_start": 1161,
+          "char_end": 1164,
+          "abbr": "ע\"ג",
+          "expanded_he": "על גבי"
+        },
+        {
+          "char_start": 1233,
+          "char_end": 1238,
+          "abbr": "דאע\"ג",
+          "expanded_he": "דאף על גב"
+        },
+        {
+          "char_start": 1358,
+          "char_end": 1361,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 6,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 112,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 112,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 122,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 297,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 344,
+            "replace_len": 1,
+            "text": "?"
+          },
+          {
+            "raw_pos": 434,
+            "replace_len": 1,
+            "text": ":"
+          },
+          {
+            "raw_pos": 436,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 475,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 475,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 566,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 593,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 593,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 704,
+            "replace_len": 0,
+            "text": "?"
+          },
+          {
+            "raw_pos": 903,
+            "replace_len": 0,
+            "text": "."
+          },
+          {
+            "raw_pos": 993,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1019,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1060,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1096,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1293,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1370,
+            "replace_len": 1,
+            "text": "."
+          }
+        ],
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 113,
+            "step_he": "דברי התוספות בשבת שפך השמן היה מונח בקרקע בלי היסט"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 114,
+            "raw_end": 345,
+            "step_he": "קושיה מתוספות במגילה מדוע לא הקילו חכמים גם בהדלקת המנורה"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 346,
+            "raw_end": 476,
+            "step_he": "הקישור למנחות שבית חוניו נאמר בנבואת ישעיהו בארץ מצרים"
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 477,
+            "raw_end": 994,
+            "step_he": "היתר מפורש מדברי נביא מונע גזירת חכמים מכוח סברת הטורי זהב"
+          },
+          {
+            "sub_index": 5,
+            "raw_start": 995,
+            "raw_end": 1371,
+            "step_he": "ראיות מגמרא פסחים וחגיגה שגזרו טומאה דרבנן גם לעניין מקדש"
+          }
+        ]
+      },
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "step_he": "קושיה מתוספות במגילה ותירוצה מכוח נבואת ישעיהו וגזירות המקדש",
+      "glosses_he": [
+        {
+          "char_start": 1165,
+          "char_end": 1171,
+          "phrase_he": "קרטבלא",
+          "gloss_he": "יריעה שטוחה שאין לה תוך ובית קיבול"
+        },
+        {
+          "char_start": 1265,
+          "char_end": 1273,
+          "phrase_he": "טבול יום",
+          "gloss_he": "מי שטבל מטומאתו וממתין להערב שמש לטהרה גמורה"
+        }
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-chanukah-5677-08-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 112,
+        "exact_text": "בתוס' מונח בחותמו של כ\"ג, אם כבר גזרו על העכו\"ם שיהיו כזבין, צריך לומר שהי' מונח בחותם בקרקע שלא הסיטו הכלי עכ\"ל"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "תוספות על שבת כ״א ע״ב:י׳:א׳",
+      "sefaria_ref": "Tosafot on Shabbat 21b 10:1",
+      "sefaria_url": "https://www.sefaria.org/Tosafot_on_Shabbat_21b_10.1",
+      "canonical_excerpt_he": "שהיה מונח בחותמו של כ\"ג - אם כבר גזרו על הנכרים להיות כזבים (נדה פ\"ד דף לד.) צ\"ל שהיה מונח בחותם בקרקע שלא הסיטו הכלי:",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בשם משמואל: 'העכו\"ם שיהיו כזבין', ובספריא: 'הנכרים להיות כזבים (נדה פ\"ד דף לד.)' וכן 'שהיה מונח'."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5677-08-s02-01"
+      },
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Vilna Edition",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957"
+    },
+    {
+      "citation_id": "cit-chanukah-5677-08-s02-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 122,
+        "char_end": 297,
+        "exact_text": "מדברי התוס' מגילה (יוד.) שמעתי שמקריבין בבית חוניו, קשיא האיך מקריבין שם בטומאה דהא גזרו טומאה על ארץ העמים, ויש לומר דשמא גבי הא לא גזרו חכמים כיון שמן התורה יכול להקריב עכ\"ל"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תוספות על מגילה י׳ ע״א:ב׳:א׳",
+      "sefaria_ref": "Tosafot on Megillah 10a:2:1",
+      "sefaria_url": "https://www.sefaria.org/Tosafot_on_Megillah_10a.2.1",
+      "canonical_excerpt_he": "שמעתי שמקריבין בבית חוניו. קשיא היאך מקריבין שם בטומאה דהא גזרו טומאה על ארץ העמים ויש לומר דשמא לגבי הא לא גזרו חכמים טומאה כיון שמן התורה יכול להקריב:",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בשם משמואל: האיך, גבי הא לא גזרו חכמים; בספריא: היאך, לגבי הא לא גזרו חכמים טומאה."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5677-08-s02-02"
+      },
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Vilna Edition",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957"
+    },
+    {
+      "citation_id": "cit-chanukah-5677-08-s02-03",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 363,
+        "char_end": 374,
+        "exact_text": "דתוס' מגילה"
+      },
+      "category": "rishonim",
+      "citation_mode": "explicit_locus",
+      "usage_role": "proof_text",
+      "display_ref_he": "תוספות על מגילה י׳ ע״א:ב׳:א׳",
+      "sefaria_ref": "Tosafot on Megillah 10a:2:1",
+      "sefaria_url": "https://www.sefaria.org/Tosafot_on_Megillah_10a.2.1",
+      "canonical_excerpt_he": "שמעתי שמקריבין בבית חוניו. קשיא היאך מקריבין שם בטומאה דהא גזרו טומאה על ארץ העמים ויש לומר דשמא לגבי הא לא גזרו חכמים טומאה כיון שמן התורה יכול להקריב:",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "בשם משמואל נכתב 'גבי הא' והושמטה תיבת 'טומאה', ואילו בתוספות שבספאריא 'לגבי הא לא גזרו חכמים טומאה'."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5677-08-s02-03"
+      },
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Vilna Edition",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957"
+    },
+    {
+      "citation_id": "cit-chanukah-5677-08-s02-05",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 436,
+        "char_end": 475,
+        "exact_text": "והי' ביום ההוא יהי' מזבח לה' בארץ מצרים"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ישעיהו י״ט:י״ט",
+      "sefaria_ref": "Isaiah 19:19",
+      "sefaria_url": "https://www.sefaria.org/Isaiah_19.19",
+      "canonical_excerpt_he": "בַּיּ֣וֹם הַה֗וּא יִֽהְיֶ֤ה מִזְבֵּ֙חַ֙ לַֽיהֹוָ֔ה בְּת֖וֹךְ אֶ֣רֶץ מִצְרָ֑יִם וּמַצֵּבָ֥ה אֵצֶל־גְּבוּלָ֖הּ לַֽיהֹוָֽה׃",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "במקור: בתוך ארץ מצרים (ללא 'והי')"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.89,
+        "audit_id": "aud-cit-chanukah-5677-08-s02-05"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-chanukah-5677-08-s02-06",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 487,
+        "char_end": 544,
+        "exact_text": "בט\"ז שבדבר המפורש בתורה להיתר אין כח ביד חכמים לגזור עליו"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "טורי זהב על שולחן ערוך יורה דעה קי״ז:א׳",
+      "sefaria_ref": "Turei Zahav on Shulchan Arukh, Yoreh De'ah 117:1",
+      "sefaria_url": "https://www.sefaria.org/Turei_Zahav_on_Shulchan_Arukh,_Yoreh_De'ah_117.1",
+      "canonical_excerpt_he": "...אלא דרבנן אסרוה ומתני' קאמר דמדרבנן הם שוים ונראה לתרץ דאין כח ביד חכמים לאסור דבר שפירשה התורה בפירוש להיתר דאין כח ביד חכמים להחמיר אלא במקום שאין בו לא איסור ולא היתר מפורש מן התורה משא\"כ במקום שיש היתר מפורש מן התורה וזהו בכלל מאמרם שמעתי שב\"ד היו מכין ועונשין שלא מן הדין ולא לעבור על ד\"ת אלא לעשות סייג לתורה דקשה פשיטא שאין כח בשום אדם לעבור על ד\"ת ובח\"מ סי' ב' כתבנו מזה ולפי הנחה שזכרתי אתי שפיר טפי דכאן נתכוין שאף להחמיר אין להם כח במקום שהם עוברים על ד\"ת. ע\"כ מוכיחים התוספות שפיר מדמצינו היתר בתורה ודאי חכמים לא אסרוהו כלל למכירה אלא ע\"כ דגם...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5677-08-s02-06"
+      },
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Ashlei Ravrevei: Shulchan Aruch Yoreh Deah, Lemberg, 1888",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002097765"
+    },
+    {
+      "citation_id": "cit-chanukah-5677-08-s02-07",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 566,
+        "char_end": 593,
+        "exact_text": "דדברי קבלה כדברי תורה דמיין"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ראש השנה י״ט ע״א",
+      "sefaria_ref": "Rosh Hashanah 19a 4",
+      "sefaria_url": "https://www.sefaria.org/Rosh_Hashanah_19a_4",
+      "canonical_excerpt_he": "וְתִיפּוֹק לֵיהּ דְּהָוֵה לֵיהּ יוֹם שֶׁלִּפְנֵי יוֹם שֶׁנֶּהֱרַג בּוֹ גְּדַלְיָה בֶּן אֲחִיקָם! אָמַר רַב אָשֵׁי: גְּדַלְיָה בֶּן אֲחִיקָם דִּבְרֵי קַבָּלָה הוּא, וְדִבְרֵי קַבָּלָה כְּדִבְרֵי תוֹרָה דָּמוּ.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5677-08-s02-07"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org"
+    },
+    {
+      "citation_id": "cit-chanukah-5677-08-s02-08",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 863,
+        "char_end": 897,
+        "exact_text": "וכבש\"ס ב\"מ (צ\"ו:) נמעלו ב\"ד ועיי\"ש"
+      },
+      "category": "bavli",
+      "citation_mode": "explicit_locus",
+      "usage_role": "proof_text",
+      "display_ref_he": "בבא מציעא צ״ו ע״ב",
+      "sefaria_ref": "Bava Metzia 96b 13",
+      "sefaria_url": "https://www.sefaria.org/Bava_Metzia_96b_13",
+      "canonical_excerpt_he": "נִימְעֲלוּ בֵּית דִּין, כִּי עֲבַדוּ רַבָּנַן תַּקַּנְתָּא וַאֲמַרוּ: בַּעַל לוֹקֵחַ הָוֵי – לְהֶיתֵּרָא, לְאִיסּוּרָא לָא עֲבֻיד רַבָּנַן תַּקַּנְתָּא.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5677-08-s02-08"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org"
+    },
+    {
+      "citation_id": "cit-chanukah-5677-08-s02-09",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 914,
+        "char_end": 925,
+        "exact_text": "התוס' מגילה"
+      },
+      "category": "rishonim",
+      "citation_mode": "explicit_locus",
+      "usage_role": "proof_text",
+      "display_ref_he": "תוספות על מגילה י׳ ע״א:ב׳:א׳",
+      "sefaria_ref": "Tosafot on Megillah 10a:2:1",
+      "sefaria_url": "https://www.sefaria.org/Tosafot_on_Megillah_10a.2.1",
+      "canonical_excerpt_he": "שמעתי שמקריבין בבית חוניו. קשיא היאך מקריבין שם בטומאה דהא גזרו טומאה על ארץ העמים ויש לומר דשמא לגבי הא לא גזרו חכמים טומאה כיון שמן התורה יכול להקריב:",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5677-08-s02-09"
+      },
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Vilna Edition",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957"
+    },
+    {
+      "citation_id": "cit-chanukah-5677-08-s02-10",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1010,
+        "char_end": 1060,
+        "exact_text": "בש\"ס פ\"ק דפסחים (י\"ט.) זכינו שאין טומאת ידים במקדש"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "פסחים י״ט ע״א",
+      "sefaria_ref": "Pesachim 19a:9",
+      "sefaria_url": "https://www.sefaria.org/Pesachim_19a.9",
+      "canonical_excerpt_he": "תְּנַן הָתָם: עַל מַחַט שֶׁנִּמְצֵאת בַּבָּשָׂר, שֶׁהַסַּכִּין וְהַיָּדַיִם — טְהוֹרוֹת, וְהַבָּשָׂר טָמֵא. נִמְצֵאת בַּפֶּרֶשׁ — הַכֹּל טָהוֹר. אָמַר רַבִּי עֲקִיבָא: זָכִינוּ שֶׁאֵין טוּמְאַת יָדַיִם בַּמִּקְדָּשׁ.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5677-08-s02-10"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org"
+    },
+    {
+      "citation_id": "cit-chanukah-5677-08-s02-11",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1098,
+        "char_end": 1216,
+        "exact_text": "ובש\"ס חגיגה (כ\"ד.) גבי צירוף כלי לקודש קטורת ולבונה כגון שצברן ע\"ג קרטבלא דאורייתא יש לו תוך מצרף אין לו תוך אינו מצרף"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "חגיגה כ״ד ע״א",
+      "sefaria_ref": "Chagigah 24a:3",
+      "sefaria_url": "https://www.sefaria.org/Chagigah_24a.3",
+      "canonical_excerpt_he": "תִּינַח סֹלֶת, קְטוֹרֶת וּלְבוֹנָה מַאי אִיכָּא לְמֵימַר? אָמַר רַב נַחְמָן אָמַר רַבָּה בַּר אֲבוּהּ: כְּגוֹן שֶׁצְּבָרָן עַל גַּבֵּי קַרְטְבֻלָא. דְּאוֹרָיְיתָא, יֵשׁ לוֹ תּוֹךְ — מְצָרֵף, אֵין לוֹ תּוֹךְ — אֵינוֹ מְצָרֵף, וַאֲתוֹ רַבָּנַן וְתַקִּינוּ דְּאַף עַל גַּב דְּאֵין לוֹ תּוֹךְ — מְצָרֵף.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5677-08-s02-11"
+      },
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org"
+    },
+    {
+      "citation_id": "cit-chanukah-5677-08-s02-12",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1347,
+        "char_end": 1357,
+        "exact_text": "והא דמגילה"
+      },
+      "category": "rishonim",
+      "citation_mode": "explicit_locus",
+      "usage_role": "proof_text",
+      "display_ref_he": "תוספות על מגילה י׳ ע״א:ב׳:א׳",
+      "sefaria_ref": "Tosafot on Megillah 10a:2:1",
+      "sefaria_url": "https://www.sefaria.org/Tosafot_on_Megillah_10a.2.1",
+      "canonical_excerpt_he": "שמעתי שמקריבין בבית חוניו. קשיא היאך מקריבין שם בטומאה דהא גזרו טומאה על ארץ העמים ויש לומר דשמא לגבי הא לא גזרו חכמים טומאה כיון שמן התורה יכול להקריב:",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5677-08-s02-12"
+      },
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Vilna Edition",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957"
+    }
+  ],
+  "parallels": [],
+  "theme_memberships": []
+}
