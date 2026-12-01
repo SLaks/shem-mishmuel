@@ -40,7 +40,7 @@ DICTA_ENDPOINTS = [
 MAX_CHUNK_CHARS = 2400
 MAX_BATCH_BYTES = 28000
 
-# Modern doubled-letter spellings present in biur_he that disambiguate classical single-letter raw spellings
+# Modern doubled-letter spellings present in mavo/step_he context that disambiguate classical single-letter raw spellings
 MODERN_DOUBLED_PAIRS: dict[str, list[str]] = {
     "שלוה": ["שלווה"],
     "בשלוה": ["בשלווה"],
@@ -77,12 +77,13 @@ def strip_outer_punct(tok: str) -> tuple[str, str, str]:
     return m.group(1), m.group(2), m.group(3)
 
 
-def build_segment_hint(raw_text: str, biur_he: str) -> tuple[str, list[dict[str, Any]]]:
+def build_segment_hint(raw_text: str, context_hint_he: str) -> tuple[str, list[dict[str, Any]]]:
     """
-    Tokenize raw_text into whitespace tokens and construct Layer 2 + geresh hint text.
+    Tokenize raw_text into whitespace tokens and construct Layer 2 + geresh hint text
+    using Option C mavo/step/gloss context and static Rabbinic homograph rules.
     Returns (hint_text, token_records) preserving exact 1-to-1 correspondence.
     """
-    biur_words = {na.strip_nikud(w).strip(na.PUNCT_TRIM) for w in biur_he.split()}
+    hint_words = {na.strip_nikud(w).strip(na.PUNCT_TRIM) for w in context_hint_he.split()}
     raw_spans = [(m.start(), m.end(), m.group(0)) for m in re.finditer(r"\S+", raw_text)]
     raw_stripped = [na.strip_nikud(t[2]).strip(na.PUNCT_TRIM) for t in raw_spans]
 
@@ -109,17 +110,20 @@ def build_segment_hint(raw_text: str, biur_he: str) -> tuple[str, list[dict[str,
             hint_tok = g_hint
             is_geresh_exp = True
             hint_reason = "geresh"
-        elif clean_core == "עול" and "עוול" in biur_words:
+        elif clean_core == "עול" and "עוול" in hint_words:
             # Exclude unambiguous yoke idioms
             nbrs = " ".join(raw_stripped[max(0, idx - 2) : min(len(raw_stripped), idx + 4)])
             if not any(y in nbrs for y in ("מלכות", "תורה", "יחוד", "גזירות", "הרשעים", "שיעבוד", "כשור", "מרימי")):
                 hint_tok = f"{lead}עוול{trail}"
-                hint_reason = "biur_avel"
+                hint_reason = "ctx_avel"
+        elif clean_core in ("שלוה", "בשלוה") and any(k in raw_stripped[max(0, idx - 4) : idx + 4] for k in ("לישב", "בשלוה", "ואין", "והם")):
+            hint_tok = f"{lead}{'בשלווה' if clean_core == 'בשלוה' else 'שלווה'}{trail}"
+            hint_reason = "static_shalvah"
         elif clean_core in MODERN_DOUBLED_PAIRS:
             for mod_cand in MODERN_DOUBLED_PAIRS[clean_core]:
-                if mod_cand in biur_words or any(mod_cand == bw for bw in biur_words):
+                if mod_cand in hint_words or any(mod_cand == bw for bw in hint_words):
                     hint_tok = f"{lead}{mod_cand}{trail}"
-                    hint_reason = "biur_doubled"
+                    hint_reason = "ctx_doubled"
                     break
 
         hs = hint_cursor
@@ -318,8 +322,17 @@ def cmd_fetch_dicta(limit: int = 0) -> int:
         cpath, doc = item
         mid = doc["maamar_id"]
         seg_payloads: list[tuple[int, str, list[dict[str, Any]]]] = []
+        mavo_txt = " ".join([
+            doc.get("mavo", {}).get("summary_he", ""),
+            doc.get("mavo", {}).get("core_yesod", {}).get("statement_he", ""),
+            doc.get("mavo", {}).get("avodah_takeaway_he", ""),
+            " ".join(k.get("question_he", "") for k in doc.get("mavo", {}).get("kushyos", [])),
+        ])
         for seg in doc["segments"]:
-            htxt, recs = build_segment_hint(seg["source_raw"], seg.get("biur_he", ""))
+            sub_steps = " ".join(sb.get("step_he", "") for sb in (seg.get("editorial") or {}).get("sub_segments", []))
+            gl_txt = " ".join(g.get("gloss_he", "") for g in seg.get("glosses_he", []))
+            ctx_h = " ".join(x for x in (seg.get("step_he", ""), sub_steps, gl_txt, mavo_txt) if x)
+            htxt, recs = build_segment_hint(seg["source_raw"], ctx_h)
             seg_payloads.append((seg["seg_index"], htxt, recs))
 
         # Batch segments up to MAX_CHUNK_CHARS cleanly with "\n\n"
@@ -769,7 +782,7 @@ def run_layers_1_to_3(sqlite_conn: sqlite3.Connection) -> tuple[dict[str, dict[i
                 "choices": choices,
                 "layer_tags": layer_tags,
                 "oov_indices": oov_indices,
-                "biur_he": seg.get("biur_he", ""),
+                "step_he": seg.get("step_he") or doc.get("mavo", {}).get("summary_he", ""),
             }
 
     return shard_state, stats
@@ -798,7 +811,7 @@ def cmd_prepare_homograph_batches() -> int:
             all_opts = st["all_opts"]
             choices = st["choices"]
             layer_tags = st["layer_tags"]
-            biur = st["biur_he"]
+            step_hint = st["step_he"]
 
             for idx in range(len(raw_words)):
                 rtok = raw_words[idx]
@@ -821,7 +834,7 @@ def cmd_prepare_homograph_batches() -> int:
                             "raw_tok": rtok,
                             "core": core,
                             "context_he": ctx,
-                            "biur_hint_he": biur[:220],
+                            "step_hint_he": step_hint[:220],
                             "targets": [[mid, s_idx, idx, rtok]],
                         }
                         seen_oov_ctx[key] = entry

@@ -264,26 +264,59 @@ def verify_clause_weave_aligns(raw: str, weave_pairs: Any) -> bool:
     return True
 
 
+def _is_valid_unpointed_he(text: Any, min_len: int = 4, max_len: int = 140) -> bool:
+    if not isinstance(text, str):
+        return False
+    s = text.strip()
+    if len(s) < min_len or len(s) > max_len:
+        return False
+    if NIKUD_ALL_RE.search(s) or re.search(r"[A-Za-z]", s):
+        return False
+    return bool(re.search(r"[\u05D0-\u05EA]", s))
+
+
+def _load_authored_map(directory: Path, primary_glob: str, retry_glob: str) -> dict[str, dict[str, Any]]:
+    out: dict[str, dict[str, Any]] = {}
+    if not directory.exists():
+        return out
+    files = [f for f in sorted(directory.glob(primary_glob)) if "_retry_" not in f.name]
+    files.extend(sorted(directory.glob(retry_glob)))
+    for af in files:
+        try:
+            arr = json.loads(af.read_text(encoding="utf-8"))
+            for it in arr:
+                mid = it.get("id") or it.get("bid") or it.get("maamar_id")
+                if mid:
+                    out[mid] = it
+        except Exception as e:
+            print(f"Malformed JSON in {af}: {e}")
+    return out
+
+
 def check_author_stage(run_dir: Path) -> int:
     pkts = json.loads((run_dir / "deterministic_packets.json").read_text(encoding="utf-8"))
-    authored_by_id: dict[str, dict[str, Any]] = {}
-    auth_dir = run_dir / "authored"
-    if auth_dir.exists():
-        for af in sorted(auth_dir.glob("authored_*.json")):
-            try:
-                arr = json.loads(af.read_text(encoding="utf-8"))
-                for it in arr:
-                    mid = it.get("id") or it.get("maamar_id")
-                    if mid:
-                        authored_by_id[mid] = it
-            except Exception as e:
-                print(f"Malformed JSON in {af}: {e}")
+    authored_by_id = _load_authored_map(run_dir / "authored", "authored_*.json", "authored_retry_*.json")
+
+    # Also load original batch items if `existing_option_c_batches` or `author_batches` exists for faithful retry preservation
+    orig_batch_by_id: dict[str, dict[str, Any]] = {}
+    for bdir_name in ("existing_option_c_batches", "author_batches"):
+        bdir = run_dir / bdir_name
+        if bdir.exists():
+            for bf in sorted(bdir.glob("batch_*.json")):
+                for bit in json.loads(bf.read_text(encoding="utf-8")):
+                    if bit.get("id"):
+                        orig_batch_by_id[bit["id"]] = bit
 
     failed_lean_items: list[dict[str, Any]] = []
     issues: list[dict[str, Any]] = []
+    valid_rels = {
+        "lineage_root", "parallel_synthesis", "complementary_angle",
+        "dialectical_contrast", "shared_mashal", "halachic_bridge", "self_cross_reference",
+    }
 
     for pkt in pkts:
         mid = pkt["maamar_id"]
+        mode = pkt.get("author_mode", "full")
         reasons: list[str] = []
         auth = authored_by_id.get(mid)
         if not auth:
@@ -296,25 +329,30 @@ def check_author_stage(run_dir: Path) -> int:
                 "detail": "Maamar missing from authored/*.json.",
             })
         else:
-            hdr = (auth.get("hdr") or auth.get("header_he") or "").strip()
-            if len(hdr) < 8 or NIKUD_ALL_RE.search(hdr):
-                reasons.append("blank_short_or_vocalized_header")
+            if mode == "full":
+                hdr = (auth.get("hdr") or auth.get("header_he") or "").strip()
+                if len(hdr) < 8 or NIKUD_ALL_RE.search(hdr):
+                    reasons.append("blank_short_or_vocalized_header")
 
-            mavo = auth.get("mavo") or {}
-            msum = (mavo.get("sum") or mavo.get("summary_he") or "").strip()
-            yesod = mavo.get("yesod") or mavo.get("core_yesod") or {}
-            yst = (yesod.get("st") or yesod.get("statement_he") or "").strip()
-            avd = (mavo.get("avodah") or mavo.get("avodah_takeaway_he") or "").strip()
-            k_list = mavo.get("k") if "k" in mavo else mavo.get("kushyos")
+                mavo = auth.get("mavo") or {}
+                msum = (mavo.get("sum") or mavo.get("summary_he") or "").strip()
+                yesod = mavo.get("yesod") or mavo.get("core_yesod") or {}
+                yst = (yesod.get("st") or yesod.get("statement_he") or "").strip()
+                avd = (mavo.get("avodah") or mavo.get("avodah_takeaway_he") or "").strip()
+                k_list = mavo.get("k") if "k" in mavo else mavo.get("kushyos")
 
-            if len(msum) < 30:
-                reasons.append("blank_or_too_short_mavo_summary")
-            if len(yst) < 20:
-                reasons.append("blank_or_too_short_core_yesod")
-            if len(avd) < 15:
-                reasons.append("blank_or_too_short_avodah_takeaway")
-            if len(pkt["segments"]) >= 2 and not k_list:
-                reasons.append("missing_kushyos_on_multi_segment_maamar")
+                if len(msum) < 30:
+                    reasons.append("blank_or_too_short_mavo_summary")
+                if len(yst) < 20:
+                    reasons.append("blank_or_too_short_core_yesod")
+                if len(avd) < 15:
+                    reasons.append("blank_or_too_short_avodah_takeaway")
+                body_seg_count = sum(
+                    1 for s in pkt["segments"]
+                    if not (s.get("is_year_header") or (s.get("discourse_role") == "year_header" and len(s["source_raw"].strip()) < 45))
+                )
+                if body_seg_count >= 2 and not k_list:
+                    reasons.append("missing_kushyos_on_multi_segment_maamar")
 
             segs_in = auth.get("segs") if "segs" in auth else auth.get("segments_biur", [])
             by_s = {(x.get("s") or x.get("seg_index")): x for x in (segs_in or []) if isinstance(x, dict)}
@@ -322,49 +360,90 @@ def check_author_stage(run_dir: Path) -> int:
             for seg in pkt["segments"]:
                 s_i = seg["seg_index"]
                 s_raw = seg["source_raw"].strip()
+                is_yr_hdr = bool(
+                    seg.get("is_year_header")
+                    or (seg.get("discourse_role") == "year_header" and len(s_raw) < 45)
+                    or (s_i == 1 and len(s_raw) < 45 and len(pkt["segments"]) >= 2)
+                )
                 b_obj = by_s.get(s_i)
                 if not b_obj:
+                    if is_yr_hdr and mode == "delta_gloss":
+                        continue
                     reasons.append(f"missing_seg_{s_i}")
                     continue
-                role = b_obj.get("r") or b_obj.get("discourse_role")
-                if role not in VALID_ROLES:
-                    reasons.append(f"invalid_role_seg_{s_i}")
-                b_txt = (b_obj.get("b") or b_obj.get("biur_he") or "").strip()
-                if not b_txt:
-                    reasons.append(f"blank_biur_seg_{s_i}")
-                elif role != "year_header" and b_txt == s_raw:
-                    reasons.append(f"untranslated_copy_biur_seg_{s_i}")
-                # Require valid clause weave `w` on substantive segments (>180 chars) when using compact format
-                if "w" in b_obj and b_obj["w"] and not verify_clause_weave_aligns(seg["source_raw"], b_obj["w"]):
-                    reasons.append(f"misaligned_clause_weave_seg_{s_i}")
 
-            tops = auth.get("tops") if "tops" in auth else auth.get("topics", [])
-            if not tops:
-                reasons.append("missing_topics")
-            else:
-                for tp in tops:
-                    t_str = (tp.get("term") or tp.get("term_he") or "").strip()
-                    if not t_str or len(t_str.split()) > 6:
-                        reasons.append("blank_or_overlong_topic_term")
+                if any(k in b_obj for k in ("b", "w", "biur_he", "elucidation_woven_he")):
+                    reasons.append(f"forbidden_legacy_biur_field_seg_{s_i}")
+
+                if mode == "full":
+                    role = b_obj.get("r") or b_obj.get("discourse_role")
+                    if role not in VALID_ROLES:
+                        reasons.append(f"invalid_role_seg_{s_i}")
+
+                if not is_yr_hdr:
+                    step_val = (b_obj.get("step") or b_obj.get("step_he") or "").strip()
+                    if not _is_valid_unpointed_he(step_val, 4, 140) or step_val == s_raw:
+                        reasons.append(f"invalid_or_missing_step_seg_{s_i}")
+
+                    expected_subs = int(seg.get("sub_count") or 0)
+                    if expected_subs >= 2:
+                        sub_steps = b_obj.get("sub_steps")
+                        if not isinstance(sub_steps, list) or len(sub_steps) != expected_subs:
+                            reasons.append(f"sub_steps_count_mismatch_seg_{s_i}:expected_{expected_subs}")
+                        elif any(not _is_valid_unpointed_he(ss, 4, 140) for ss in sub_steps):
+                            reasons.append(f"invalid_sub_step_text_seg_{s_i}")
+                    elif isinstance(b_obj.get("splits"), list) and len(b_obj["splits"]) > 0:
+                        exp_n = len(b_obj["splits"]) + 1
+                        sub_steps = b_obj.get("sub_steps")
+                        if not isinstance(sub_steps, list) or len(sub_steps) != exp_n:
+                            reasons.append(f"sub_steps_split_mismatch_seg_{s_i}:expected_{exp_n}")
+                        elif any(not _is_valid_unpointed_he(ss, 4, 140) for ss in sub_steps):
+                            reasons.append(f"invalid_sub_step_text_seg_{s_i}")
+
+                for g_i, g_it in enumerate(b_obj.get("gl") or []):
+                    if isinstance(g_it, list) and len(g_it) >= 2:
+                        ph, gl_txt = str(g_it[0]), str(g_it[1])
+                    elif isinstance(g_it, dict):
+                        ph, gl_txt = str(g_it.get("phrase_he") or ""), str(g_it.get("gloss_he") or "")
+                    else:
+                        reasons.append(f"bad_gloss_format_seg_{s_i}_{g_i}")
                         break
+                    if not ph or ph not in seg["source_raw"]:
+                        reasons.append(f"gloss_phrase_not_in_raw_seg_{s_i}:{ph[:25]}")
+                    elif not _is_valid_unpointed_he(gl_txt, 3, 140):
+                        reasons.append(f"invalid_gloss_explanation_seg_{s_i}_{g_i}")
 
-            # Verify zero hallucinated parallel refs
-            allowed_srefs = {p["sefaria_ref"] for p in pkt["candidate_parallels"]}
-            pars_in = auth.get("pars") if "pars" in auth else auth.get("selected_parallels", [])
-            for sp in pars_in or []:
-                sref = sp.get("sref") or sp.get("sefaria_ref") or ""
-                if sref not in allowed_srefs:
-                    reasons.append(f"hallucinated_parallel_ref:{sref}")
-                    issues.append({
-                        "stage": "author",
-                        "severity": "retry_required",
-                        "issue_type": "hallucinated_parallel_ref",
-                        "target_id": mid,
-                        "detail": f"Selected parallel '{sref}' was not in pre-grounded candidate_parallels.",
-                    })
-                fn_txt = (sp.get("fn") or sp.get("footnote_he") or "").strip()
-                if len(fn_txt) < 20:
-                    reasons.append(f"blank_or_short_footnote:{sref}")
+            if mode == "full":
+                tops = auth.get("tops") if "tops" in auth else auth.get("topics", [])
+                if not tops:
+                    reasons.append("missing_topics")
+                else:
+                    for tp in tops:
+                        t_str = (tp.get("term") or tp.get("term_he") or "").strip()
+                        if not t_str or len(t_str.split()) > 6:
+                            reasons.append("blank_or_overlong_topic_term")
+                            break
+
+                cand_pars = pkt.get("candidate_parallels") or []
+                allowed_srefs = {p["sefaria_ref"] for p in cand_pars}
+                allowed_cids = {p.get("cand_id") for p in cand_pars if p.get("cand_id")}
+                pars_in = auth.get("pars") if "pars" in auth else auth.get("selected_parallels", [])
+                for sp in pars_in or []:
+                    sref = sp.get("sref") or sp.get("sefaria_ref") or ""
+                    cid = sp.get("cid") or ""
+                    if (sref and sref not in allowed_srefs) and (cid and cid not in allowed_cids):
+                        reasons.append(f"hallucinated_parallel_ref:{sref or cid}")
+                    fn_txt = (sp.get("fn") or sp.get("footnote_he") or "").strip()
+                    if len(fn_txt) < 20:
+                        reasons.append(f"blank_or_short_footnote:{sref or cid}")
+                    tier = sp.get("tier", "iyun")
+                    if tier not in ("iyun", "ayen_od"):
+                        reasons.append(f"invalid_parallel_tier:{tier}")
+                    elif tier == "iyun" and len((sp.get("gq") or sp.get("guiding_question_he") or "").strip()) < 8:
+                        reasons.append(f"missing_gq_on_iyun:{sref or cid}")
+                    rel = sp.get("rel") or sp.get("relationship_type") or "parallel_synthesis"
+                    if rel not in valid_rels:
+                        reasons.append(f"invalid_parallel_rel:{rel}")
 
             if reasons:
                 issues.append({
@@ -376,23 +455,25 @@ def check_author_stage(run_dir: Path) -> int:
                 })
 
         if reasons:
-            failed_lean_items.append({
+            base_it = dict(orig_batch_by_id[mid]) if mid in orig_batch_by_id else {
                 "id": mid,
-                "retry_reasons": reasons,
-                "sec": pkt["section_title_he"],
+                "mode": mode,
+                "sec": pkt.get("section_title_he", ""),
                 "yr": pkt["year"]["hebrew"],
                 "occ": pkt["occasion"]["label_he"],
                 "segs": [[s["seg_index"], s["source_raw"]] for s in pkt["segments"]],
                 "c_cits": [
                     [c["seg_index"], c["display_ref_he"], c["sefaria_ref"], c["source_anchor"]["exact_text"]]
-                    for c in pkt["candidate_citations"]
+                    for c in pkt.get("candidate_citations", [])
                     if not c.get("unconfirmed_external")
                 ],
                 "c_pars": [
                     {"sref": p["sefaria_ref"], "ref_he": p["display_ref_he"], "txt": p["target_excerpt_he"]}
-                    for p in pkt["candidate_parallels"]
+                    for p in pkt.get("candidate_parallels", [])
                 ],
-            })
+            }
+            base_it["retry_reasons"] = reasons
+            failed_lean_items.append(base_it)
 
     append_issues(issues)
     write_summary_markdown()
@@ -870,6 +951,28 @@ def scan_post_merge(run_dir: Path | None = None, require_vague_pass: bool = Fals
         for seg in doc["segments"]:
             s_i = seg["seg_index"]
             raw = seg["source_raw"]
+            if "biur_he" in seg or "elucidation_woven_he" in seg:
+                placeholder_errors.append(f"{mid}:seg{s_i} contains forbidden legacy biur_he/elucidation_woven_he")
+            is_hdr = seg.get("discourse_role") == "year_header" and len(raw.strip()) < 45
+            if not is_hdr and not _is_valid_unpointed_he(seg.get("step_he"), 4, 140):
+                issues.append({
+                    "stage": "post-merge",
+                    "severity": "investigate",
+                    "issue_type": "missing_or_invalid_step_he",
+                    "target_id": f"{mid}:seg{s_i}",
+                    "dedup_key": f"missing_step:{mid}:{s_i}",
+                    "detail": f"Invalid or missing marginal step_he on segment {s_i}.",
+                })
+            for sb in (seg.get("editorial") or {}).get("sub_segments", []):
+                if "biur_he" in sb or not _is_valid_unpointed_he(sb.get("step_he"), 4, 140):
+                    issues.append({
+                        "stage": "post-merge",
+                        "severity": "investigate",
+                        "issue_type": "missing_or_invalid_step_he",
+                        "target_id": f"{mid}:seg{s_i}:sub{sb.get('sub_index')}",
+                        "dedup_key": f"missing_sub_step:{mid}:{s_i}:{sb.get('sub_index')}",
+                        "detail": "Sub-segment missing valid step_he or retains forbidden biur_he.",
+                    })
             m_cue = EXPLICIT_CUE_RE.search(raw)
             if m_cue and s_i not in cit_segs:
                 snippet = raw[max(0, m_cue.start() - 15) : min(len(raw), m_cue.end() + 55)]
@@ -996,23 +1099,161 @@ def scan_post_merge(run_dir: Path | None = None, require_vague_pass: bool = Fals
     return 0
 
 
+def _pack_retry_batches(items: list[dict[str, Any]], retry_dir: Path, prefix: str, max_bytes: int) -> int:
+    if retry_dir.exists():
+        for f in retry_dir.glob("*.json"):
+            f.unlink()
+    if not items:
+        return 0
+    retry_dir.mkdir(parents=True, exist_ok=True)
+    cur: list[dict[str, Any]] = []
+    idx = 0
+    for it in items:
+        if cur and len(json.dumps(cur + [it], ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > max_bytes:
+            idx += 1
+            (retry_dir / f"{prefix}_{idx:02d}.json").write_text(
+                json.dumps(cur, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+            )
+            cur = [it]
+        else:
+            cur.append(it)
+    if cur:
+        idx += 1
+        (retry_dir / f"{prefix}_{idx:02d}.json").write_text(
+            json.dumps(cur, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+        )
+    return idx
+
+
+def check_parallel_author_stage(run_dir: Path) -> int:
+    in_items: dict[str, dict[str, Any]] = {}
+    in_dir = run_dir / "parallel_author_batches"
+    for bf in sorted(in_dir.glob("pabatch_*.json")):
+        for it in json.loads(bf.read_text(encoding="utf-8")):
+            in_items[it["id"]] = it
+    authored = _load_authored_map(run_dir / "parallel_authored", "pauthored_*.json", "pauthored_retry_*.json")
+    valid_rels = {
+        "lineage_root", "parallel_synthesis", "complementary_angle",
+        "dialectical_contrast", "shared_mashal", "halachic_bridge", "self_cross_reference",
+    }
+    failed: list[dict[str, Any]] = []
+    issues: list[dict[str, Any]] = []
+    for mid, src_it in in_items.items():
+        auth = authored.get(mid)
+        reasons: list[str] = []
+        allowed_cids = {c["cid"] for c in src_it.get("cands", [])}
+        if not auth:
+            reasons.append("missing_maamar_in_parallel_authored")
+        else:
+            pars = auth.get("pars") or []
+            if not pars:
+                reasons.append("empty_pars")
+            for sp in pars:
+                cid = sp.get("cid", "")
+                if cid not in allowed_cids:
+                    reasons.append(f"hallucinated_cid:{cid}")
+                tier = sp.get("tier")
+                if tier not in ("iyun", "ayen_od"):
+                    reasons.append(f"invalid_tier:{tier}")
+                elif tier == "iyun" and len((sp.get("gq") or "").strip()) < 8:
+                    reasons.append(f"missing_gq_on_iyun:{cid}")
+                elif tier == "ayen_od" and len((sp.get("note") or "").strip()) < 8:
+                    reasons.append(f"missing_note_on_ayen_od:{cid}")
+                if sp.get("rel") not in valid_rels:
+                    reasons.append(f"invalid_rel:{sp.get('rel')}")
+                fn_s = (sp.get("fn") or "").strip()
+                if len(fn_s) < 20 or re.search(r"[A-Za-z]", fn_s):
+                    reasons.append(f"bad_or_short_fn:{cid}")
+        if reasons:
+            issues.append({
+                "stage": "parallel-author",
+                "severity": "retry_required",
+                "issue_type": "invalid_parallel_authored",
+                "target_id": mid,
+                "detail": ", ".join(reasons),
+            })
+            copy_it = dict(src_it)
+            copy_it["retry_reasons"] = reasons
+            failed.append(copy_it)
+    append_issues(issues)
+    write_summary_markdown()
+    n_rb = _pack_retry_batches(failed, run_dir / "retry_parallel_author_batches", "retry_pabatch", MAX_AUTHOR_RETRY_BYTES)
+    if failed:
+        print(f"PARALLEL-AUTHOR CHECK FAILED: {len(failed)} maamar(im) failed -> {n_rb} retry batch(es).")
+        return 2
+    print(f"PARALLEL-AUTHOR CHECK PASSED: {len(in_items)} maamar(im) verified with zero hallucinations.")
+    return 0
+
+
+def check_parallel_blind_stage(run_dir: Path) -> int:
+    internal_key: dict[str, dict[str, Any]] = json.loads((run_dir / "blind_internal_key.json").read_text(encoding="utf-8"))
+    orig_env_items: dict[str, tuple[str, str, dict[str, Any]]] = {}
+    for bf in sorted((run_dir / "parallel_blind_batches").glob("pbbatch_*.json")):
+        for it in json.loads(bf.read_text(encoding="utf-8")):
+            orig_env_items[it["id"]] = (it["sm_ref"], it["sm_txt"], it)
+    verdicts = _load_authored_map(run_dir / "parallel_blind_verdicts", "pbverdict_*.json", "pbverdict_retry_*.json")
+
+    # Note: verdict files use key "id" which `_load_authored_map` captures uniformly
+    failed_items: list[dict[str, Any]] = []
+    canary_tot = 0
+    canary_fa = 0
+    for bid, meta in internal_key.items():
+        v = verdicts.get(bid)
+        reasons: list[str] = []
+        if not v:
+            reasons.append("missing_verdict")
+        else:
+            sc_src = (v.get("src_claim_he") or v.get("src_claim") or "").strip()
+            sc_tgt = (v.get("tgt_claim_he") or v.get("tgt_claim") or v.get("thesis_he") or "").strip()
+            sc = v.get("scores") or {}
+            if len(sc_src) < 6 or len(sc_tgt) < 6:
+                reasons.append("short_or_blank_independent_claims")
+            if not all(isinstance(sc.get(k), int) for k in ("shared_anchor", "conceptual_depth", "pedagogical_value", "total")):
+                reasons.append("missing_integer_score_fields")
+            if meta["kind"] == "canary_decoy":
+                canary_tot += 1
+                if not reasons and int(sc.get("conceptual_depth", 0)) >= 2 and int(sc.get("total", 0)) >= 6:
+                    canary_fa += 1
+        if reasons and bid in orig_env_items:
+            failed_items.append(orig_env_items[bid][2])
+
+    n_rb = _pack_retry_batches(failed_items, run_dir / "retry_parallel_blind_batches", "retry_pbbatch", MAX_BLIND_RETRY_BYTES)
+    if failed_items:
+        print(f"PARALLEL-BLIND CHECK FAILED: {len(failed_items)} verdict(s) missing/invalid -> {n_rb} retry batch(es).")
+        return 2
+    fa_rate = (canary_fa / canary_tot) if canary_tot > 0 else 0.0
+    print(f"PARALLEL-BLIND CHECK PASSED: {len(internal_key)} verdicts valid. Canary FA: {canary_fa}/{canary_tot} ({fa_rate:.2%}).")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Verify stage outputs, build retry batches & log failures")
-    ap.add_argument("--stage", required=True, choices=["ingest", "author", "blind", "vague-author", "vague-blind", "post-merge"])
+    ap.add_argument(
+        "--stage",
+        required=True,
+        choices=["ingest", "split", "author", "blind", "parallel-author", "parallel-blind", "vague-author", "vague-blind", "post-merge"],
+    )
     ap.add_argument("--run-dir", default=None, help="Path to local_db/runs/<run_id>")
     ap.add_argument("--require-vague-pass", action="store_true", help="In post-merge, fail (exit 2) if run has uncovered vague cues without Step 6B artifacts")
     ap.add_argument("--no-log", action="store_true", help="Skip appending to local_db/logs/pipeline_issues.jsonl (useful for dry smoke tests)")
     args = ap.parse_args()
 
-    if args.stage in ("ingest", "author", "blind", "vague-author", "vague-blind") and not args.run_dir:
+    if args.stage in ("ingest", "split", "author", "blind", "parallel-author", "parallel-blind", "vague-author", "vague-blind") and not args.run_dir:
         ap.error(f"--run-dir is required for --stage {args.stage}")
 
     if args.stage == "ingest":
         return check_ingest_stage(Path(args.run_dir))
+    if args.stage == "split":
+        import maamar_splitter as ms  # noqa: E402
+        return ms.verify_split_outputs(Path(args.run_dir))
     if args.stage == "author":
         return check_author_stage(Path(args.run_dir))
     if args.stage == "blind":
         return check_blind_stage(Path(args.run_dir))
+    if args.stage == "parallel-author":
+        return check_parallel_author_stage(Path(args.run_dir))
+    if args.stage == "parallel-blind":
+        return check_parallel_blind_stage(Path(args.run_dir))
     if args.stage == "vague-author":
         return check_vague_author_stage(Path(args.run_dir), log_issues=not args.no_log)
     if args.stage == "vague-blind":

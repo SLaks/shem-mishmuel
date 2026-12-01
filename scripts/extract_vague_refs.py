@@ -271,7 +271,7 @@ def main() -> int:
                         "exact_text": exact,
                     },
                     "context_he": raw[ctx_s:ctx_e],
-                    "biur_he": seg.get("biur_he", ""),
+                    "step_he": seg.get("step_he", ""),
                 })
 
     out_path.parent.mkdir(parents=True, exist_ok=True)

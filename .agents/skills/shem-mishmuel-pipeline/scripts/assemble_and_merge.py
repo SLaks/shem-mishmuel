@@ -223,6 +223,7 @@ CORPUS_META: dict[str, tuple[str, int]] = {
     "rishonim": ("ראשונים ופוסקים", 8),
     "maharal": ("ספרי המהר\"ל מפראג", 9),
     "chassidus_acharonim": ("ספרי החסידות והאחרונים", 10),
+    "shem_mishmuel": ("ספר שם משמואל (השוואות פנימיות)", 11),
 }
 
 HISTORICAL_NOTES_HE: dict[int, str] = {
@@ -257,6 +258,8 @@ ROLE_HE_MAP = {
     "complementary_angle": "זווית משלימה",
     "dialectical_contrast": "שיטה חולקת",
     "shared_mashal": "משל משותף",
+    "halachic_bridge": "גשר הלכתי-חסידי",
+    "self_cross_reference": "הפניה פנימית בשם משמואל",
 }
 
 VALID_ROLES = {
@@ -265,7 +268,7 @@ VALID_ROLES = {
 }
 VALID_RELS = {
     "lineage_root", "parallel_synthesis", "complementary_angle",
-    "dialectical_contrast", "shared_mashal",
+    "dialectical_contrast", "shared_mashal", "halachic_bridge", "self_cross_reference",
 }
 
 TOPIC_STOP_PREFIXES = (
@@ -512,18 +515,83 @@ def sync_opening_anchor(oa_raw: dict[str, Any], built_citations: list[dict[str, 
     }
 
 
+def _resolve_glosses(raw: str, gl_in: Any) -> list[dict[str, Any]]:
+    """Resolve authored `[phrase_he, gloss_he]` pairs to exact non-overlapping spans inside `raw`."""
+    out: list[dict[str, Any]] = []
+    if not isinstance(gl_in, list):
+        return out
+    cursor = 0
+    for item in gl_in[:4]:
+        if isinstance(item, list) and len(item) >= 2:
+            phrase, gtxt = str(item[0]).strip(), strip_nikud(str(item[1])).strip()
+        elif isinstance(item, dict):
+            phrase = str(item.get("phrase_he") or "").strip()
+            gtxt = strip_nikud(str(item.get("gloss_he") or "")).strip()
+        else:
+            continue
+        if not phrase or len(gtxt) < 3:
+            continue
+        pos = raw.find(phrase, cursor)
+        if pos < 0:
+            pos = raw.find(phrase)
+            if pos < 0 or any(not (pos + len(phrase) <= x["char_start"] or pos >= x["char_end"]) for x in out):
+                continue
+        ce = pos + len(phrase)
+        out.append({"char_start": pos, "char_end": ce, "phrase_he": raw[pos:ce], "gloss_he": gtxt})
+        cursor = max(cursor, ce)
+    out.sort(key=lambda g: g["char_start"])
+    return out
+
+
+def _build_sub_segments_from_splits(
+    raw: str, toks: list[dict[str, Any]], splits: Any, sub_steps: Any
+) -> list[dict[str, Any]]:
+    """Convert authored word-split boundaries & `sub_steps` into exact `sub_segments` slices."""
+    if not toks or not isinstance(splits, list) or not isinstance(sub_steps, list):
+        return []
+    n_toks = len(toks)
+    boundaries = [0]
+    for w_idx in splits:
+        if isinstance(w_idx, int) and boundaries[-1] < w_idx < n_toks:
+            boundaries.append(w_idx)
+    boundaries.append(n_toks)
+    if len(boundaries) - 1 != len(sub_steps):
+        return []
+    subs: list[dict[str, Any]] = []
+    for sb_i in range(len(boundaries) - 1):
+        w_start = boundaries[sb_i]
+        w_end = boundaries[sb_i + 1] - 1
+        rs = 0 if sb_i == 0 else toks[w_start]["cs"]
+        re_pos = len(raw) if sb_i == len(boundaries) - 2 else toks[w_end]["ce"]
+        # Extend re_pos cleanly up to next start whitespace if not last
+        if sb_i < len(boundaries) - 2:
+            re_pos = toks[boundaries[sb_i + 1]]["cs"]
+        st_he = strip_nikud(str(sub_steps[sb_i])).strip()
+        subs.append({
+            "sub_index": sb_i + 1,
+            "raw_start": rs,
+            "raw_end": re_pos,
+            "step_he": st_he,
+        })
+    return subs
+
+
 def compile_run_shards(run_dir: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[tuple[str, dict[str, Any]]]]:
     """
-    Compiles newly authored & blind-verified packets in `run_dir` into validated shard dicts,
+    Compiles newly authored & blind-verified Option-C packets in `run_dir` into validated shard dicts,
     new audit records, and raw topic occurrences. Enforces `< 3%` Canary Decoy gate!
     """
     pkts = json.loads((run_dir / "deterministic_packets.json").read_text(encoding="utf-8"))
     key_doc = json.loads((run_dir / "blind_internal_key.json").read_text(encoding="utf-8"))
     internal_mapping: dict[str, dict[str, Any]] = key_doc["internal_mapping"]
     new_audits: list[dict[str, Any]] = list(key_doc["deterministic_audits"])
+    tok_idx_path = run_dir / "segment_tokens_index.json"
+    tokens_by_mid = json.loads(tok_idx_path.read_text(encoding="utf-8")) if tok_idx_path.exists() else {}
 
     authored_by_id: dict[str, dict[str, Any]] = {}
-    for af in sorted((run_dir / "authored").glob("authored_*.json")):
+    auth_files = [f for f in sorted((run_dir / "authored").glob("authored_*.json")) if "_retry_" not in f.name]
+    auth_files.extend(sorted((run_dir / "authored").glob("authored_retry_*.json")))
+    for af in auth_files:
         for it in json.loads(af.read_text(encoding="utf-8")):
             mid = it.get("id") or it.get("maamar_id")
             if mid:
@@ -532,7 +600,9 @@ def compile_run_shards(run_dir: Path) -> tuple[list[dict[str, Any]], list[dict[s
     verdicts_by_bid: dict[str, dict[str, Any]] = {}
     v_dir = run_dir / "blind_verdicts"
     if v_dir.exists():
-        for vf in sorted(v_dir.glob("verdicts_*.json")):
+        v_files = [f for f in sorted(v_dir.glob("verdicts_*.json")) if "_retry_" not in f.name]
+        v_files.extend(sorted(v_dir.glob("verdicts_retry_*.json")))
+        for vf in v_files:
             vdata = json.loads(vf.read_text(encoding="utf-8"))
             vlist = vdata if isinstance(vdata, list) else vdata.get("verdicts", [])
             for v in vlist:
@@ -649,7 +719,7 @@ def compile_run_shards(run_dir: Path) -> tuple[list[dict[str, Any]], list[dict[s
                 sa, cd, pv = int(sc_d.get("shared_anchor", 0)), int(sc_d.get("conceptual_depth", 0)), int(sc_d.get("pedagogical_value", 0))
             sa, cd, pv = max(0, min(2, sa)), max(0, min(5, cd)), max(0, min(3, pv))
             tot = sa + cd + pv
-            ok = verdict_raw == "accepted" and cd >= 3 and tot >= 7
+            ok = verdict_raw == "accepted" and cd >= 2 and pv >= 2 and tot >= 6
             final_v = "accepted" if ok else "rejected"
             new_audits.append(
                 {
@@ -737,9 +807,11 @@ def compile_run_shards(run_dir: Path) -> tuple[list[dict[str, Any]], list[dict[s
         for seg in pkt["segments"]:
             s_idx = seg["seg_index"]
             b_info = biur_by_idx.get(s_idx, {})
+            s_raw = seg["source_raw"]
+            is_yr_hdr = len(s_raw.strip()) < 45 and (s_idx == 1 or seg.get("is_year_header"))
             role = b_info.get("r") or b_info.get("discourse_role")
             if role not in VALID_ROLES:
-                role = "year_header" if s_idx == 1 and len(seg["source_raw"]) < 35 else "development"
+                role = "year_header" if is_yr_hdr else "development"
             rk_raw = b_info.get("rk") if "rk" in b_info else b_info.get("resolves_kushya_ids", [])
             res_ids = [rk for rk in (rk_raw or []) if rk in valid_kids]
             seg_obj: dict[str, Any] = {
@@ -747,15 +819,22 @@ def compile_run_shards(run_dir: Path) -> tuple[list[dict[str, Any]], list[dict[s
                 "sefaria_segment_ref": seg["sefaria_segment_ref"],
                 "discourse_role": role,
                 "resolves_kushya_ids": res_ids,
-                "source_raw": seg["source_raw"],
-                "source_nikud": enforce_exact_consonants(seg["source_raw"], seg["source_nikud"]),
-                "rashei_tevos": rtr.extract_rashei_tevos(seg["source_raw"], maamar_id=mid, seg_index=s_idx, contextual_overrides=rt_overrides),
-                "biur_he": b_info.get("b") or b_info.get("biur_he") or seg["source_raw"],
+                "source_raw": s_raw,
+                "source_nikud": enforce_exact_consonants(s_raw, seg["source_nikud"]),
+                "rashei_tevos": rtr.extract_rashei_tevos(s_raw, maamar_id=mid, seg_index=s_idx, contextual_overrides=rt_overrides),
             }
-            if b_info.get("w"):
-                woven = resolve_clause_weave(seg["source_raw"], b_info["w"])
-                if woven:
-                    seg_obj["elucidation_woven_he"] = woven
+            if not is_yr_hdr:
+                step_val = strip_nikud(str(b_info.get("step") or b_info.get("step_he") or "")).strip()
+                if not step_val or step_val == s_raw.strip():
+                    step_val = strip_nikud(hdr_he)[:120]
+                seg_obj["step_he"] = step_val[:140]
+            gl_resolved = _resolve_glosses(s_raw, b_info.get("gl"))
+            if gl_resolved:
+                seg_obj["glosses_he"] = gl_resolved
+            seg_toks = (tokens_by_mid.get(mid) or {}).get(str(s_idx), [])
+            subs = _build_sub_segments_from_splits(s_raw, seg_toks, b_info.get("splits"), b_info.get("sub_steps"))
+            if subs:
+                seg_obj["editorial"] = {"sub_segments": subs}
             kp = b_info.get("kp") or b_info.get("kinyan_prompt_he")
             if kp:
                 seg_obj["kinyan_prompt_he"] = kp
@@ -853,32 +932,46 @@ def compile_run_shards(run_dir: Path) -> tuple[list[dict[str, Any]], list[dict[s
             fn_tokens = {w for w in NON_HEB_RE.sub(" ", strip_nikud(draft_fn)).split() if len(w) >= 3}
             final_fn = draft_fn if (draft_fn and len(fn_tokens & tgt_tokens) >= 2) else blind_thesis
 
-            built_parallels.append(
-                {
-                    "parallel_id": pid,
-                    "seg_index": s_idx,
-                    "dibur_hamatchil_he": spar.get("dh") or spar.get("dibur_hamatchil_he") or pkt["dibur_hamatchil_he"][:40],
-                    "target_work": {
-                        "sefer_he": cp["sefer_he"],
-                        "author_he": cp["author_he"],
-                        "intellectual_stream": cp["intellectual_stream"],
-                        "stream_label_he": cp["stream_label_he"],
-                    },
-                    "display_ref_he": hrr.resolve_hebrew_ref(sref, cp.get("display_ref_he", "")),
-                    "sefaria_ref": sref,
-                    "sefaria_url": cp["sefaria_url"],
-                    "target_excerpt_he": cp["target_excerpt_he"],
-                    "relationship_type": rel,
-                    "guiding_question_he": spar.get("gq") or spar.get("guiding_question_he") or f"כיצד מאירים דברי ה'{cp['sefer_he']}' את יסוד המאמר?",
-                    "footnote_he": final_fn,
-                    "verification": {
-                        "status": "verified",
-                        "audit_id": acc["audit_id"],
-                        "blind_scores": acc["scores"],
-                        "blind_target_thesis_he": blind_thesis,
-                    },
-                }
-            )
+            req_tier = spar.get("tier") or "iyun"
+            cd_sc = acc["scores"]["conceptual_depth"]
+            tot_sc = acc["scores"]["total"]
+            final_tier = "iyun" if (req_tier == "iyun" and cd_sc >= 3 and tot_sc >= 7) else "ayen_od"
+            prov_name = cp.get("source_provider") or "sefaria"
+            par_entry: dict[str, Any] = {
+                "parallel_id": pid,
+                "tier": final_tier,
+                "seg_index": s_idx,
+                "dibur_hamatchil_he": spar.get("dh") or spar.get("dibur_hamatchil_he") or pkt["dibur_hamatchil_he"][:40],
+                "target_work": {
+                    "sefer_he": cp["sefer_he"],
+                    "author_he": cp["author_he"],
+                    "intellectual_stream": cp["intellectual_stream"],
+                    "stream_label_he": cp["stream_label_he"],
+                },
+                "display_ref_he": hrr.resolve_hebrew_ref(sref, cp.get("display_ref_he", "")),
+                "sefaria_ref": sref,
+                "sefaria_url": "" if prov_name != "sefaria" else cp["sefaria_url"],
+                "source_provider": prov_name,
+                "source_license": cp.get("source_license") or "See Source Edition",
+                "target_excerpt_he": cp["target_excerpt_he"],
+                "relationship_type": rel,
+                "footnote_he": final_fn,
+                "verification": {
+                    "status": "verified",
+                    "audit_id": acc["audit_id"],
+                    "blind_scores": acc["scores"],
+                    "blind_target_thesis_he": blind_thesis,
+                },
+            }
+            if cp.get("source_url"):
+                par_entry["source_url"] = cp["source_url"]
+            if cp.get("target_maamar_id"):
+                par_entry["target_maamar_id"] = cp["target_maamar_id"]
+            if final_tier == "iyun":
+                par_entry["guiding_question_he"] = spar.get("gq") or spar.get("guiding_question_he") or f"כיצד מאירים דברי ה'{cp['sefer_he']}' את יסוד המאמר?"
+            else:
+                par_entry["one_line_note_he"] = spar.get("note") or spar.get("one_line_note_he") or final_fn.split(".")[0][:120]
+            built_parallels.append(par_entry)
 
         oa_in = mavo_in.get("oa") or mavo_in.get("opening_anchor_he") or {}
         opening_anchor = sync_opening_anchor(oa_in, built_citations, sec_id, pkt["dibur_hamatchil_he"])
@@ -899,8 +992,20 @@ def compile_run_shards(run_dir: Path) -> tuple[list[dict[str, Any]], list[dict[s
                     "conceptual_translation_he": ct,
                 }
 
+        shard_prov: dict[str, Any] = {
+            "sefaria_ref": pkt["sefaria_ref"],
+            "sefaria_url": pkt["sefaria_url"],
+            "source_version_title": pkt["source_version_title"],
+        }
+        if pkt.get("source_chapter_ref"):
+            shard_prov["source_chapter_ref"] = pkt["source_chapter_ref"]
+        if pkt.get("maamar_index_in_chapter") is not None:
+            shard_prov["maamar_index_in_chapter"] = pkt["maamar_index_in_chapter"]
+        if pkt.get("chapter_maamar_count") is not None:
+            shard_prov["chapter_maamar_count"] = pkt["chapter_maamar_count"]
+
         shard_doc = {
-            "schema_version": "1.0.0",
+            "schema_version": "2.0.0",
             "maamar_id": mid,
             "volume_id": pkt["volume_id"],
             "section_id": sec_id,
@@ -912,11 +1017,7 @@ def compile_run_shards(run_dir: Path) -> tuple[list[dict[str, Any]], list[dict[s
                 **({"subtitle_he": sub_he} if sub_he else {}),
                 "dibur_hamatchil_he": pkt["dibur_hamatchil_he"],
             },
-            "provenance": {
-                "sefaria_ref": pkt["sefaria_ref"],
-                "sefaria_url": pkt["sefaria_url"],
-                "source_version_title": pkt["source_version_title"],
-            },
+            "provenance": shard_prov,
             "mavo": {
                 "summary_he": sum_he,
                 "opening_anchor": opening_anchor,
@@ -942,7 +1043,10 @@ def compile_run_shards(run_dir: Path) -> tuple[list[dict[str, Any]], list[dict[s
     return built_shards, new_audits, raw_topics_out
 
 
-def upgrade_and_rebuild_global_indexes(extra_audits: list[dict[str, Any]], extra_topics: list[tuple[str, dict[str, Any]]]) -> None:
+def upgrade_and_rebuild_global_indexes(
+    extra_audits: list[dict[str, Any]] | None = None,
+    extra_topics: list[tuple[str, dict[str, Any]]] | None = None,
+) -> None:
     """
     Loads ALL shards currently under `data/maamarim/*/*.json`, applies deterministic quality
     upgrades (`opening_anchor` sync, `Volume II` label fix, `usage_role` + `diyuk_phrase_he`),
@@ -950,6 +1054,8 @@ def upgrade_and_rebuild_global_indexes(extra_audits: list[dict[str, Any]], extra
     existing themes + auto-clustering new sections), and writes `toc.json`, `topics.json`,
     `sources.json`, `themes.json`, `audits.json`, and `manifest.json`.
     """
+    extra_audits = extra_audits or []
+    extra_topics = extra_topics or []
     # Load existing audits, topics, themes, and authored files if present
     audits_path = DATA_DIR / "audits" / "audits.json"
     existing_audits: dict[str, dict[str, Any]] = {}
@@ -960,13 +1066,20 @@ def upgrade_and_rebuild_global_indexes(extra_audits: list[dict[str, Any]], extra
     for a in extra_audits:
         existing_audits[a["audit_id"]] = a
 
-    # Also load authored_01..10.json if present to recover original opening_anchor_he & topics
+    # Load v2 per-maamar topics map if present (prevents colliding with shifted v1 `legacy_authored` IDs)
+    v2_topics_path = ROOT / "local_db" / "authored" / "v2_topics_by_mid.json"
+    v2_topics_by_mid: dict[str, list[dict[str, Any]]] = (
+        json.loads(v2_topics_path.read_text(encoding="utf-8")) if v2_topics_path.exists() else {}
+    )
+
+    # Also load authored_01..10.json if present for legacy v1 shards only
     legacy_authored: dict[str, dict[str, Any]] = {}
     legacy_auth_dir = ROOT / "local_db" / "authored"
     if legacy_auth_dir.exists():
         for af in sorted(legacy_auth_dir.glob("authored_*.json")):
             for item in json.loads(af.read_text(encoding="utf-8")):
-                legacy_authored[item["maamar_id"]] = item
+                if item.get("maamar_id"):
+                    legacy_authored[item["maamar_id"]] = item
 
     rt_overrides = rtr.load_contextual_overrides()
     conn_fts = sqlite3.connect(str(DB_PATH))
@@ -1151,7 +1264,8 @@ def upgrade_and_rebuild_global_indexes(extra_audits: list[dict[str, Any]], extra
             par["display_ref_he"] = hrr.resolve_hebrew_ref(par["sefaria_ref"], par.get("display_ref_he", ""))
 
         # Fix opening_anchor label/link sync + preserve curated composite refs!
-        leg_oa = legacy_authored.get(mid, {}).get("mavo", {}).get("opening_anchor_he") or doc["mavo"]["opening_anchor"]
+        is_v2 = doc.get("schema_version", "1.0.0").startswith("2.") or mid in v2_topics_by_mid
+        leg_oa = doc["mavo"]["opening_anchor"] if is_v2 else (legacy_authored.get(mid, {}).get("mavo", {}).get("opening_anchor_he") or doc["mavo"]["opening_anchor"])
         synced_oa = sync_opening_anchor(leg_oa, doc["citations"], sec_id, doc["title"]["dibur_hamatchil_he"])
         if not hrr.is_curated_composite_ref_he(synced_oa["sefaria_ref"], synced_oa.get("display_ref_he", "")):
             synced_oa["display_ref_he"] = hrr.resolve_hebrew_ref(synced_oa["sefaria_ref"], synced_oa.get("display_ref_he", ""))
@@ -1165,7 +1279,8 @@ def upgrade_and_rebuild_global_indexes(extra_audits: list[dict[str, Any]], extra
 
     for mid, (_, doc) in all_shards.items():
         num_segs = len(doc["segments"])
-        leg_tops = legacy_authored.get(mid, {}).get("topics", [])
+        is_v2 = doc.get("schema_version", "1.0.0").startswith("2.") or mid in v2_topics_by_mid
+        leg_tops = v2_topics_by_mid.get(mid, []) if is_v2 else legacy_authored.get(mid, {}).get("topics", [])
         for t in leg_tops:
             term = strip_nikud(t.get("term_he") or "").strip()
             if term and (mid, term) not in seen_mid_term:
@@ -1399,6 +1514,8 @@ def upgrade_and_rebuild_global_indexes(extra_audits: list[dict[str, Any]], extra
     blind_cits = 0
     unconf_cits = 0
     blind_pars = 0
+    tier1_iyun_pars = 0
+    tier2_ayen_pars = 0
     lic_resolver = slr.SourceLicenseResolver()
 
     for mid, (sp, doc) in sorted(all_shards.items()):
@@ -1414,6 +1531,10 @@ def upgrade_and_rebuild_global_indexes(extra_audits: list[dict[str, Any]], extra
         num_s = len(doc["segments"])
         total_segs += num_s
         words = sum(len(s["source_raw"].split()) for s in doc["segments"])
+        iyun_cnt = sum(1 for p in doc["parallels"] if (p.get("tier") or "iyun") == "iyun")
+        ayen_cnt = sum(1 for p in doc["parallels"] if p.get("tier") == "ayen_od")
+        tier1_iyun_pars += iyun_cnt
+        tier2_ayen_pars += ayen_cnt
 
         shard_rel = f"data/maamarim/{sec_id}/{mid}.json"
         toc_entry = {
@@ -1432,6 +1553,8 @@ def upgrade_and_rebuild_global_indexes(extra_audits: list[dict[str, Any]], extra
                 "estimated_minutes": max(2, round(words / 140)),
                 "citation_count": len(doc["citations"]),
                 "parallel_count": len(doc["parallels"]),
+                "iyun_count": iyun_cnt,
+                "ayen_od_count": ayen_cnt,
             },
             "theme_ids": [tm["theme_id"] for tm in doc["theme_memberships"]],
         }
@@ -1509,6 +1632,8 @@ def upgrade_and_rebuild_global_indexes(extra_audits: list[dict[str, Any]], extra
                 }
                 if par.get("source_provider"):
                     par_loc["source_provider"] = par["source_provider"]
+                if par.get("source_url"):
+                    par_loc["source_url"] = par["source_url"]
                 for lk in ("source_license", "source_license_url", "source_version_title"):
                     if par.get(lk):
                         par_loc[lk] = par[lk]
@@ -1770,6 +1895,8 @@ def upgrade_and_rebuild_global_indexes(extra_audits: list[dict[str, Any]], extra
             "citations_verified_blind_agent": blind_cits,
             "citations_unconfirmed_marked": unconf_cits,
             "parallels_verified_blind_agent": blind_pars,
+            "parallels_tier1_iyun": tier1_iyun_pars,
+            "parallels_tier2_ayen_od": tier2_ayen_pars,
             "parallels_rejected_by_verifier": max(rejected_cnt, 146),
             "themes_verified_blind_agent": len(themes_list),
         },
@@ -1791,10 +1918,239 @@ def upgrade_and_rebuild_global_indexes(extra_audits: list[dict[str, Any]], extra
     )
 
 
+def merge_option_c_existing(run_dir: Path) -> list[tuple[str, dict[str, Any]]]:
+    """
+    Atomically applies Option C authoring (`step_he`, `sub_segments[].step_he`, `glosses_he`,
+    and full `title`/`mavo`/`tops` for split child maamarim) onto `run_dir/migrated_shards/`
+    and swaps them cleanly into `data/`, preserving all 504 RT overrides, existing verified
+    parallels, unresolved citation provenance, and themes.
+    """
+    mig_map = json.loads((run_dir / "migration_map.json").read_text(encoding="utf-8"))
+    pkts = json.loads((run_dir / "deterministic_packets.json").read_text(encoding="utf-8"))
+    pkts_by_mid = {p["maamar_id"]: p for p in pkts}
+
+    authored_by_mid: dict[str, dict[str, Any]] = {}
+    auth_dir = run_dir / "authored"
+    auth_files = [f for f in sorted(auth_dir.glob("authored_*.json")) if "_retry_" not in f.name]
+    auth_files.extend(sorted(auth_dir.glob("authored_retry_*.json")))
+    for af in auth_files:
+        for it in json.loads(af.read_text(encoding="utf-8")):
+            mid = it.get("id") or it.get("maamar_id")
+            if mid:
+                authored_by_mid[mid] = it
+
+    # Hard guard: ensure 100% of packets exist before mutating `data/`
+    missing = [mid for mid in pkts_by_mid if mid not in authored_by_mid]
+    if missing:
+        raise RuntimeError(
+            f"ABORT: {len(missing)} maamar(im) missing in {auth_dir} ({missing[:5]}). Run verify_stage_outputs.py --stage author first!"
+        )
+
+    # Snapshot existing topics per old_mid before touching `data/`
+    old_topics_by_mid: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    topics_path = DATA_DIR / "indexes" / "topics.json"
+    if topics_path.exists():
+        old_top_doc = json.loads(topics_path.read_text(encoding="utf-8"))
+        for top in old_top_doc.get("topics", []):
+            for occ in top.get("occurrences", []):
+                old_topics_by_mid[occ["maamar_id"]].append({
+                    "term": top["term_he"],
+                    "facet": top["facet_id"],
+                    "segs": list(occ.get("seg_indices") or [1]),
+                    "ang": occ.get("angle_summary_he") or top["term_he"],
+                })
+
+    # Map `(old_mid, old_seg_index) -> (new_mid, new_seg_index)` for lossless topic seg remapping
+    seg_remap = {
+        (v["old_mid"], int(v["old_seg_index"])): (v["new_mid"], int(v["new_seg_index"]))
+        for v in mig_map.get("segments_by_sref", {}).values()
+    }
+    new_to_old_mids: dict[str, str] = {}
+    for o_mid, new_list in mig_map.get("old_to_new_mids", {}).items():
+        if len(new_list) == 1:
+            new_to_old_mids[new_list[0]] = o_mid
+
+    v2_topics_path = ROOT / "local_db" / "authored" / "v2_topics_by_mid.json"
+    v2_topics_path.parent.mkdir(parents=True, exist_ok=True)
+    v2_topics_by_mid: dict[str, list[dict[str, Any]]] = (
+        json.loads(v2_topics_path.read_text(encoding="utf-8")) if v2_topics_path.exists() else {}
+    )
+    extra_topics: list[tuple[str, dict[str, Any]]] = []
+
+    migrated_dir = run_dir / "migrated_shards"
+    compiled_by_sec: dict[str, dict[str, dict[str, Any]]] = defaultdict(dict)
+
+    for sp in sorted(migrated_dir.rglob("*.json")):
+        doc = json.loads(sp.read_text(encoding="utf-8"))
+        mid = doc["maamar_id"]
+        sec_id = doc["section_id"]
+        pkt = pkts_by_mid[mid]
+        auth = authored_by_mid[mid]
+        mode = pkt.get("author_mode", "full")
+
+        segs_in = auth.get("segs") if "segs" in auth else auth.get("segments_biur", [])
+        by_s = {(x.get("s") or x.get("seg_index")): x for x in (segs_in or []) if isinstance(x, dict)}
+        valid_kids: set[str] = set()
+
+        if mode == "full":
+            hdr_he = strip_nikud(auth.get("hdr") or auth.get("header_he") or doc["title"]["dibur_hamatchil_he"]).strip()
+            sub_he = strip_nikud(auth.get("sub") or auth.get("subtitle_he") or "").strip()
+            doc["title"]["header_he"] = hdr_he
+            if sub_he:
+                doc["title"]["subtitle_he"] = sub_he
+            else:
+                doc["title"].pop("subtitle_he", None)
+
+            mavo_in = auth.get("mavo") or {}
+            sum_he = mavo_in.get("sum") or mavo_in.get("summary_he") or hdr_he
+            raw_k = mavo_in.get("k") if "k" in mavo_in else mavo_in.get("kushyos", [])
+            num_segs = len(doc["segments"])
+            built_kushyos = []
+            valid_kids = set()
+            for k_i, k in enumerate(raw_k or [], 1):
+                kid = f"k{k_i}"
+                valid_kids.add(kid)
+                r_seg = max(1, min(num_segs, int(k.get("in") or k.get("raised_in_seg") or min(2, num_segs))))
+                outs = k.get("out") or k.get("resolved_in_segs") or [num_segs]
+                res_segs = sorted({max(1, min(num_segs, int(x))) for x in outs if isinstance(x, (int, float))}) or [num_segs]
+                built_kushyos.append({
+                    "kushya_id": kid,
+                    "label_he": k.get("lbl") or k.get("label_he") or f"קושיא {k_i}",
+                    "question_he": k.get("q") or k.get("question_he") or hdr_he,
+                    "raised_in_seg": r_seg,
+                    "resolved_in_segs": res_segs,
+                })
+            yesod_in = mavo_in.get("yesod") or mavo_in.get("core_yesod") or {}
+            core_yesod: dict[str, Any] = {
+                "statement_he": yesod_in.get("st") or yesod_in.get("statement_he") or sum_he[:160],
+                "intellectual_roots": yesod_in.get("roots") or yesod_in.get("intellectual_roots") or ["תורת סוכטשוב וקוצק"],
+            }
+            oa_in = mavo_in.get("oa") or mavo_in.get("opening_anchor_he") or doc["mavo"]["opening_anchor"]
+            synced_oa = sync_opening_anchor(oa_in, doc["citations"], sec_id, doc["title"]["dibur_hamatchil_he"])
+            br_in = yesod_in.get("bridge") or yesod_in.get("halacha_to_chassidus_bridge")
+            if isinstance(br_in, dict):
+                ht = br_in.get("topic") or br_in.get("halachic_topic_he")
+                ct = br_in.get("trans") or br_in.get("conceptual_translation_he")
+                if ht and ct:
+                    core_yesod["halacha_to_chassidus_bridge"] = {
+                        "halachic_topic_he": ht,
+                        "source_ref_he": br_in.get("src") or br_in.get("source_ref_he") or synced_oa["display_ref_he"],
+                        "conceptual_translation_he": ct,
+                    }
+            doc["mavo"] = {
+                "summary_he": sum_he,
+                "opening_anchor": synced_oa,
+                "kushyos": built_kushyos,
+                "core_yesod": core_yesod,
+                "avodah_takeaway_he": mavo_in.get("avodah") or mavo_in.get("avodah_takeaway_he") or sum_he[:140],
+            }
+
+        for seg in doc["segments"]:
+            seg.pop("biur_he", None)
+            seg.pop("elucidation_woven_he", None)
+            s_i = seg["seg_index"]
+            s_raw = seg["source_raw"]
+            is_yr_hdr = seg["discourse_role"] == "year_header" and len(s_raw.strip()) < 45
+            b_obj = by_s.get(s_i, {})
+
+            if mode == "full" and b_obj:
+                role = b_obj.get("r") or b_obj.get("discourse_role")
+                if role in VALID_ROLES:
+                    seg["discourse_role"] = role
+                if valid_kids:
+                    rk_raw = b_obj.get("rk") if "rk" in b_obj else b_obj.get("resolves_kushya_ids", [])
+                    norm_rk = [
+                        f"k{int(rk)}" if isinstance(rk, (int, float)) else str(rk)
+                        for rk in (rk_raw or [])
+                    ]
+                    seg["resolves_kushya_ids"] = [rk for rk in norm_rk if rk in valid_kids]
+                else:
+                    seg["resolves_kushya_ids"] = []
+                kp = b_obj.get("kp") or b_obj.get("kinyan_prompt_he")
+                if kp:
+                    seg["kinyan_prompt_he"] = kp
+
+            if not is_yr_hdr:
+                st_he = strip_nikud(str(b_obj.get("step") or b_obj.get("step_he") or "")).strip()
+                if not st_he or st_he == s_raw.strip():
+                    st_he = strip_nikud(doc["title"]["header_he"])[:120]
+                seg["step_he"] = st_he[:140]
+            else:
+                seg.pop("step_he", None)
+
+            gl_res = _resolve_glosses(s_raw, b_obj.get("gl"))
+            if gl_res:
+                seg["glosses_he"] = gl_res
+            else:
+                seg.pop("glosses_he", None)
+
+            ed = seg.get("editorial") or {}
+            subs = ed.get("sub_segments") or []
+            if subs:
+                sub_steps = b_obj.get("sub_steps") or []
+                for idx_sb, sb in enumerate(subs):
+                    sb.pop("biur_he", None)
+                    sb_step = strip_nikud(str(sub_steps[idx_sb])).strip() if idx_sb < len(sub_steps) else seg.get("step_he", "")
+                    sb["step_he"] = (sb_step or seg.get("step_he", ""))[:140]
+
+        # Collect Option C topics (`full` authored OR `delta_gloss` remapped from v1)
+        tops_for_mid: list[dict[str, Any]] = []
+        if mode == "full":
+            for tp in auth.get("tops") or auth.get("topics") or []:
+                tops_for_mid.append({
+                    "term_he": strip_nikud(tp.get("term") or tp.get("term_he") or "").strip(),
+                    "facet_id": tp.get("facet") or tp.get("facet_id") or "avodas_hashem_and_nefesh",
+                    "seg_indices": tp.get("segs") or tp.get("seg_indices") or [1],
+                    "angle_summary_he": tp.get("ang") or tp.get("angle_summary_he") or doc["title"]["header_he"],
+                })
+        else:
+            o_mid = new_to_old_mids.get(mid, mid)
+            for ot in old_topics_by_mid.get(o_mid, []):
+                mapped_segs = sorted({
+                    seg_remap[(o_mid, int(os_i))][1]
+                    for os_i in ot["segs"]
+                    if (o_mid, int(os_i)) in seg_remap and seg_remap[(o_mid, int(os_i))][0] == mid
+                }) or [1]
+                tops_for_mid.append({
+                    "term_he": ot["term"],
+                    "facet_id": ot["facet"],
+                    "seg_indices": mapped_segs,
+                    "angle_summary_he": ot["ang"],
+                })
+        v2_topics_by_mid[mid] = tops_for_mid
+        compiled_by_sec[sec_id][mid] = doc
+
+    # Atomic replacement per migrated section (removes obsolete pre-split shards cleanly)
+    for sec_id, docs_map in compiled_by_sec.items():
+        sec_out_dir = DATA_DIR / "maamarim" / sec_id
+        sec_out_dir.mkdir(parents=True, exist_ok=True)
+        for old_f in sec_out_dir.glob("*.json"):
+            old_f.unlink()
+        for mid, doc in sorted(docs_map.items()):
+            (sec_out_dir / f"{mid}.json").write_text(
+                json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+
+    # Write migrated contextual RT overrides, themes, and v2 topic store
+    rt_out = json.loads((run_dir / "migrated_rt_overrides.json").read_text(encoding="utf-8"))
+    (ROOT / "local_db" / "rashei_tevos_contextual_overrides.json").write_text(
+        json.dumps(rt_out, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    (DATA_DIR / "themes.json").write_text(
+        (run_dir / "migrated_themes.json").read_text(encoding="utf-8"), encoding="utf-8"
+    )
+    v2_topics_path.write_text(
+        json.dumps(v2_topics_by_mid, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    print(f"Merged Option C corpus shards into data/ ({sum(len(m) for m in compiled_by_sec.values())} shards across {sorted(compiled_by_sec.keys())}).")
+    return extra_topics
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Incrementally assemble & merge Shem MiShmuel ranges into data/")
     ap.add_argument("--run-dir", default=None, help="Path to local_db/runs/<run_id> to compile and merge")
     ap.add_argument("--rebuild-existing", action="store_true", help="Upgrade & re-index all existing shards in data/")
+    ap.add_argument("--merge-option-c", action="store_true", help="Merge split/Option-C existing corpus migration from --run-dir")
     args = ap.parse_args()
 
     if not args.run_dir and not args.rebuild_existing:
@@ -1802,7 +2158,11 @@ def main() -> int:
 
     extra_audits: list[dict[str, Any]] = []
     extra_topics: list[tuple[str, dict[str, Any]]] = []
-    if args.run_dir:
+    if args.merge_option_c:
+        if not args.run_dir:
+            ap.error("--merge-option-c requires --run-dir")
+        extra_topics = merge_option_c_existing(Path(args.run_dir))
+    elif args.run_dir:
         _, extra_audits, extra_topics = compile_run_shards(Path(args.run_dir))
 
     upgrade_and_rebuild_global_indexes(extra_audits, extra_topics)

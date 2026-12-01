@@ -192,7 +192,6 @@ def run_check_extract() -> int:
             s_idx = int(s_key)
             tokens = smeta["tokens"]
             W = len(tokens)
-            b_sents = smeta["b_sents"]
             zones = smeta["zones"]
             raw = raw_by_s[s_idx]
 
@@ -299,41 +298,30 @@ def run_check_extract() -> int:
                 reasons.append("no_sentence_punctuation_on_substantive_segment")
 
             raw_splits = ext.get("splits") or []
-            clean_splits: list[list[int]] = []
-            if len(b_sents) >= 2 and W >= 150:
-                if not isinstance(raw_splits, list) or len(raw_splits) == 0:
-                    reasons.append("missing_paragraph_splits_on_long_segment")
-                else:
-                    prev_sw = 0
-                    prev_sb = 0
-                    for sp_idx, pair in enumerate(raw_splits):
-                        if not isinstance(pair, list) or len(pair) != 2:
-                            reasons.append(f"bad_split_pair_{sp_idx}")
-                            break
-                        sw, sb = pair[0], pair[1]
-                        if not isinstance(sw, int) or not isinstance(sb, int):
-                            reasons.append(f"non_int_split_{sp_idx}")
-                            break
-                        if not (prev_sw < sw < W) or not (prev_sb < sb < len(b_sents)):
-                            reasons.append(f"non_monotonic_or_oob_split_{sp_idx}:{pair}")
-                            break
-                        # Snap split token out of any citation interior if it accidentally lands inside a cit!
-                        for c in norm_cits:
-                            cw0, cw1 = c["w"]
-                            if cw0 < sw <= cw1:
-                                # Snap to cw0 if closer or cw1+1 if within bounds
-                                if (sw - cw0) <= (cw1 + 1 - sw) and cw0 > prev_sw + 12:
-                                    sw = cw0
-                                elif cw1 + 1 < W:
-                                    sw = cw1 + 1
-                                else:
-                                    reasons.append(f"split_inside_citation:{sw}_in_{cw0}..{cw1}")
-                        if (sw - prev_sw) < 12 or (W - sw) < 12:
-                            reasons.append(f"split_too_close_to_edge:{sw}")
-                            break
-                        clean_splits.append([sw, sb])
-                        prev_sw = sw
-                        prev_sb = sb
+            clean_splits: list[int] = []
+            if W >= 150 and raw_splits:
+                prev_sw = 0
+                for sp_idx, item_sp in enumerate(raw_splits):
+                    sw = item_sp[0] if isinstance(item_sp, list) and item_sp else item_sp
+                    if not isinstance(sw, int) or not (prev_sw < sw < W):
+                        reasons.append(f"non_monotonic_or_oob_split_{sp_idx}:{item_sp}")
+                        break
+                    for c in norm_cits:
+                        cw0, cw1 = c["w"]
+                        if cw0 < sw <= cw1:
+                            if (sw - cw0) <= (cw1 + 1 - sw) and cw0 > prev_sw + 12:
+                                sw = cw0
+                            elif cw1 + 1 < W:
+                                sw = cw1 + 1
+                            else:
+                                reasons.append(f"split_inside_citation:{sw}_in_{cw0}..{cw1}")
+                    if (sw - prev_sw) < 12 or (W - sw) < 12:
+                        reasons.append(f"split_too_close_to_edge:{sw}")
+                        break
+                    clean_splits.append(sw)
+                    prev_sw = sw
+
+            raw_sub_steps = [str(x).strip() for x in (ext.get("sub_steps") or []) if str(x).strip()]
 
             if reasons:
                 failed_segs.append((mid, s_idx, reasons))
@@ -345,6 +333,7 @@ def run_check_extract() -> int:
                     "colons": sorted(set(colons)),
                     "quotes": quotes_clean,
                     "splits": clean_splits,
+                    **({"sub_steps": raw_sub_steps} if raw_sub_steps else {}),
                 }
 
     if RETRY_DIR.exists():

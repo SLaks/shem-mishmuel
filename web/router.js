@@ -214,6 +214,7 @@ export function createRouter({ basePath = "" } = {}) {
       sub: null,
       footnote: null,
       audit: null,
+      parallel: null,
       kushya: null,
       mode: "elucidated",
       revealed: [],
@@ -293,8 +294,10 @@ export function createRouter({ basePath = "" } = {}) {
 
     const rawFootnote = params.get("footnote")?.trim() || "";
     const rawAudit = params.get("audit")?.trim() || "";
+    const rawParallel = params.get("parallel")?.trim() || "";
     const footnote = rawFootnote || null;
     const audit = footnote ? null : rawAudit || null;
+    const parallel = footnote || audit ? null : rawParallel || null;
     const kushya = params.get("kushya")?.trim() || null;
 
     const rawMode = params.get("mode")?.trim() || "elucidated";
@@ -313,6 +316,7 @@ export function createRouter({ basePath = "" } = {}) {
       sub,
       footnote,
       audit,
+      parallel,
       kushya,
       mode,
       revealed,
@@ -363,6 +367,8 @@ export function createRouter({ basePath = "" } = {}) {
         params.set("footnote", String(route.footnote));
       } else if (route.audit) {
         params.set("audit", String(route.audit));
+      } else if (route.parallel) {
+        params.set("parallel", String(route.parallel));
       }
       if (route.kushya) {
         params.set("kushya", String(route.kushya));

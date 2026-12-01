@@ -6,7 +6,7 @@ Provides:
   1. `FORBIDDEN_PLACEHOLDER_SUBSTRINGS` and `is_placeholder_excerpt()` so no script or
      validation pass ever permits synthetic placeholder source excerpts.
   2. Rich metadata enrichment (`KNOWN_WORK_METADATA`, `parse_work_and_locus`,
-     `extract_surrounding_context`, `extract_biur_excerpt`, `classify_unavailability`,
+     `extract_surrounding_context`, `extract_step_summary`, `classify_unavailability`,
      `build_search_links`) for sources not yet resolved in Sefaria or open corpora.
   3. Idempotent `rebuild_unresolved_sources_from_shards()` producing `data/unresolved_sources.json`.
 """
@@ -259,16 +259,16 @@ def extract_surrounding_context(source_raw: str, char_start: int, char_end: int,
     return f"{prefix}{raw[start:end].strip()}{suffix}".strip()
 
 
-def extract_biur_excerpt(seg_obj: dict[str, Any], char_start: int, char_end: int, max_len: int = 280) -> str:
-    """Return the relevant sub-segment or segment `biur_he` excerpt explaining this citation."""
+def extract_step_summary(seg_obj: dict[str, Any], char_start: int, char_end: int, max_len: int = 220) -> str:
+    """Return the relevant sub-segment or segment marginal `step_he` summary explaining this citation's context."""
     subs = (seg_obj.get("editorial") or {}).get("sub_segments") or []
     txt = ""
     for sub in subs:
         if sub.get("raw_start", 0) <= char_start and char_end <= sub.get("raw_end", 0):
-            txt = (sub.get("biur_he") or "").strip()
+            txt = (sub.get("step_he") or "").strip()
             break
     if not txt:
-        txt = (seg_obj.get("biur_he") or "").strip()
+        txt = (seg_obj.get("step_he") or "").strip()
     if len(txt) <= max_len:
         return txt
     cut = txt[:max_len]
@@ -519,7 +519,7 @@ def rebuild_unresolved_sources_from_shards(
             else:
                 res_status = "open"
 
-            biur_ex = extract_biur_excerpt(seg_obj, anc["char_start"], anc["char_end"])
+            step_sum = extract_step_summary(seg_obj, anc["char_start"], anc["char_end"])
             ctx_he = extract_surrounding_context(seg_obj["source_raw"], anc["char_start"], anc["char_end"])
             g_note = ((cit.get("diyuk_check") or {}).get("girsa_variant_note_he") or "").strip()
             d_phrase = ((cit.get("diyuk_check") or {}).get("diyuk_phrase_he") or "").strip()
@@ -548,7 +548,7 @@ def rebuild_unresolved_sources_from_shards(
                 "category": cit["category"],
                 "citation_mode": cit["citation_mode"],
                 "usage_role": cit["usage_role"],
-                **({"biur_excerpt_he": biur_ex} if biur_ex else {}),
+                **({"step_summary_he": step_sum} if step_sum else {}),
                 **({"attribution_note_he": attr_note} if attr_note else {}),
                 **({"girsa_variant_note_he": g_note} if g_note else {}),
                 **({"diyuk_phrase_he": d_phrase} if d_phrase else {}),

@@ -4,8 +4,8 @@ Compiles verified citations, Context-Free Blind Mashgiach audits, and diplomatic
 editorial layers (`punct_edits[]` + lockstep `sub_segments[]`) across all 96 shards.
 
 Preserves:
-  - 100% of `source_raw`, `source_nikud`, `rashei_tevos`, `biur_he`, `mavo` prose, `parallels`,
-    and `theme_memberships`.
+  - 100% of `source_raw`, `source_nikud`, `rashei_tevos`, `step_he`, `glosses_he`, `mavo` prose,
+    `parallels`, and `theme_memberships`.
   - All blind-verified vague-attribution citations (`cit-vag-*`) and their audits.
   - Strictly monotonic citation footnote numbering (`_num`) by `(seg_index, char_end, char_start)`.
 """
@@ -123,7 +123,6 @@ def build_editorial_for_segment(
     final_seg_cits: list[dict[str, Any]],
 ) -> dict[str, Any] | None:
     tokens: list[dict[str, Any]] = smeta["tokens"]
-    b_sents: list[str] = smeta["b_sents"]
     rt_spans = [(int(r[0]), int(r[1])) for r in smeta.get("rashei_tevos", [])]
     W = len(tokens)
     if W < 5:
@@ -134,17 +133,17 @@ def build_editorial_for_segment(
     dot_set = set(sobj.get("sent_dots") or [])
     colon_set = set(sobj.get("colons") or [])
 
-    valid_splits: list[tuple[int, int]] = []
+    valid_splits: list[int] = []
     raw_splits = sobj.get("splits") or []
-    if len(b_sents) >= 2 and raw_splits:
+    if raw_splits:
         forbidden_char_spans = [
             (c["source_anchor"]["char_start"], c["source_anchor"]["char_end"])
             for c in final_seg_cits
         ] + rt_spans
         prev_sw = 0
-        prev_sb = 0
-        for sw, sb in raw_splits:
-            if not (prev_sw < sw < W) or not (prev_sb < sb < len(b_sents)):
+        for item_sp in raw_splits:
+            sw = item_sp[0] if isinstance(item_sp, list) and item_sp else item_sp
+            if not isinstance(sw, int) or not (prev_sw < sw < W):
                 continue
             ok_sw = True
             for _snap in range(5):
@@ -176,12 +175,11 @@ def build_editorial_for_segment(
                 continue
             if (sw - prev_sw) < 12 or (W - sw) < 12:
                 continue
-            valid_splits.append((sw, sb))
+            valid_splits.append(sw)
             prev_sw = sw
-            prev_sb = sb
 
     # Guarantee every split end has `.` or `?` (never dangling Piotrkow `,`)
-    for sw, _sb in valid_splits:
+    for sw in valid_splits:
         end_w = sw - 1
         if end_w not in q_set and end_w not in colon_set:
             dot_set.add(end_w)
@@ -310,24 +308,33 @@ def build_editorial_for_segment(
         clean_edits.append(pe)
         prev_end = rp + rl
 
-    # 3. Compile sub_segments cleanly using finalized valid_splits
+    # 3. Compile sub_segments cleanly using finalized valid_splits + per-paragraph marginal step_he
     sub_segments: list[dict[str, Any]] = []
     if valid_splits:
-        boundaries_w = [0] + [sw for sw, _ in valid_splits] + [W]
-        boundaries_b = [0] + [sb for _, sb in valid_splits] + [len(b_sents)]
+        boundaries_w = [0] + valid_splits + [W]
+        provided_steps = [str(x).strip() for x in (sobj.get("sub_steps") or []) if str(x).strip()]
+        existing_subs = (seg.get("editorial") or {}).get("sub_segments") or []
+        seg_step_fb = (seg.get("step_he") or "").strip()
         for idx_s in range(len(boundaries_w) - 1):
             w_a, w_b = boundaries_w[idx_s], boundaries_w[idx_s + 1]
-            b_a, b_b = boundaries_b[idx_s], boundaries_b[idx_s + 1]
             r_a = 0 if idx_s == 0 else tokens[w_a]["cs"]
             r_b = len(raw) if idx_s == len(boundaries_w) - 2 else tokens[w_b - 1]["ce"]
-            biur_slice = " ".join(b_sents[b_a:b_b]).strip()
-            if r_b > r_a and biur_slice:
+            if r_b > r_a:
+                step_p = ""
+                if idx_s < len(provided_steps):
+                    step_p = provided_steps[idx_s]
+                elif idx_s < len(existing_subs) and existing_subs[idx_s].get("step_he"):
+                    step_p = str(existing_subs[idx_s]["step_he"]).strip()
+                elif seg_step_fb:
+                    step_p = seg_step_fb
+                if not step_p or len(step_p) < 4:
+                    step_p = f"המשך העניין בקטע זה ({idx_s + 1})"
                 sub_segments.append(
                     {
                         "sub_index": idx_s + 1,
                         "raw_start": r_a,
                         "raw_end": r_b,
-                        "biur_he": biur_slice,
+                        "step_he": step_p,
                     }
                 )
         ok_subs = len(sub_segments) >= 2 and sub_segments[-1]["raw_end"] <= len(raw) and raw[sub_segments[-1]["raw_end"]:].strip() == ""

@@ -129,7 +129,9 @@
             "word_count": { "type": "integer", "minimum": 1 },
             "estimated_minutes": { "type": "integer", "minimum": 1 },
             "citation_count": { "type": "integer", "minimum": 0 },
-            "parallel_count": { "type": "integer", "minimum": 0 }
+            "parallel_count": { "type": "integer", "minimum": 0 },
+            "iyun_count": { "type": "integer", "minimum": 0 },
+            "ayen_od_count": { "type": "integer", "minimum": 0 }
           }
         },
         "theme_ids": {

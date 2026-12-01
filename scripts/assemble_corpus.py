@@ -696,8 +696,8 @@ def main() -> int:
         subtitle_he = strip_nikud(auth.get("subtitle_he") or "").strip()
         one_line_he = auth.get("one_line_summary_he") or auth.get("mavo", {}).get("summary_he", header_he)[:140]
 
-        # Build segments with biur_he
-        biur_by_idx = {b["seg_index"]: b for b in auth.get("segments_biur", []) if isinstance(b, dict)}
+        # Build segments with Option C marginal step_he (legacy biur_he dropped)
+        step_by_idx = {b["seg_index"]: b for b in auth.get("segments_biur", []) if isinstance(b, dict)}
         built_segments: list[dict[str, Any]] = []
 
         # Sanitize kushyos first so resolves_kushya_ids only references valid kushya_ids
@@ -725,7 +725,7 @@ def main() -> int:
 
         for seg in pkt["segments"]:
             s_idx = seg["seg_index"]
-            b_info = biur_by_idx.get(s_idx, {})
+            b_info = step_by_idx.get(s_idx, {})
             role = b_info.get("discourse_role")
             if role not in VALID_ROLES:
                 role = "year_header" if s_idx == 1 and len(seg["source_raw"]) < 35 else "development"
@@ -738,7 +738,7 @@ def main() -> int:
                 "source_raw": seg["source_raw"],
                 "source_nikud": enforce_exact_consonants(seg["source_raw"], seg["source_nikud"]),
                 "rashei_tevos": rtr.extract_rashei_tevos(seg["source_raw"], maamar_id=mid, seg_index=s_idx),
-                "biur_he": b_info.get("biur_he") or seg["source_raw"],
+                **({"step_he": b_info.get("step_he")} if b_info.get("step_he") else {}),
             }
             if b_info.get("kinyan_prompt_he"):
                 seg_obj["kinyan_prompt_he"] = b_info["kinyan_prompt_he"]

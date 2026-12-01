@@ -213,7 +213,7 @@ def rebuild_sources_index(shard_docs: dict[str, dict[str, Any]]) -> dict[str, An
             _add_locus(
                 bk_key,
                 s_ref,
-                par["sefaria_url"],
+                par.get("sefaria_url", ""),
                 hrr.resolve_hebrew_ref(s_ref, par.get("display_ref_he", "")),
                 par["target_excerpt_he"],
                 {
@@ -228,6 +228,7 @@ def rebuild_sources_index(shard_docs: dict[str, dict[str, Any]]) -> dict[str, An
                     "maamar_header_he": hdr_he,
                 },
                 source_provider=par.get("source_provider"),
+                source_url=par.get("source_url"),
                 source_license=par.get("source_license"),
                 source_license_url=par.get("source_license_url"),
                 source_version_title=par.get("source_version_title"),

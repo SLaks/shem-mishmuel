@@ -356,8 +356,15 @@ class SourceLicenseResolver:
             return res
 
         if prov == "dicta_library":
-            raw_title = (sefaria_ref or "").split(":", 1)[-1].split(",")[0].strip()
-            meta = self.dicta_by_title.get(raw_title) or self.dicta_by_slug.get(raw_title) or {}
+            raw_after = (sefaria_ref or "").split(":", 1)[-1].strip()
+            raw_title = raw_after.split(",")[0].strip()
+            meta = self.dicta_by_title.get(raw_title) or self.dicta_by_slug.get(raw_title)
+            if not meta:
+                for cand_t in sorted(set(self.dicta_by_title) | set(self.dicta_by_slug), key=len, reverse=True):
+                    if raw_after == cand_t or raw_after.startswith(cand_t + " ") or raw_after.startswith(cand_t + ","):
+                        meta = self.dicta_by_title.get(cand_t) or self.dicta_by_slug.get(cand_t)
+                        break
+            meta = meta or {}
             parts = ["Dicta Library (ספריית דיקטה)"]
             if meta.get("displayName"):
                 parts = [str(meta["displayName"]).strip()]
@@ -366,17 +373,26 @@ class SourceLicenseResolver:
                 if meta.get("printYear"):
                     parts.append(str(meta["printYear"]).strip())
                 parts.append("Dicta Library (ספריית דיקטה)")
+            elif meta.get("title"):
+                parts = [str(meta["title"]).strip(), "Dicta Library (ספריית דיקטה)"]
             res = {
                 "source_license": "CC BY-SA 4.0",
                 "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
                 "source_version_title": " · ".join(parts),
-                "source_version_url": _clean_url(source_url) or "https://library.dicta.org.il/",
+                "source_version_url": _clean_url(source_url) or _clean_url(meta.get("url")) or "https://library.dicta.org.il/",
             }
             return res
 
         if prov == "otzaria":
-            raw_title = (sefaria_ref or "").split(":", 1)[-1].split(",")[0].strip()
-            ometa = self.otzaria_by_title.get(raw_title) or {}
+            raw_after = (sefaria_ref or "").split(":", 1)[-1].strip()
+            raw_title = raw_after.split(",")[0].strip()
+            ometa = self.otzaria_by_title.get(raw_title)
+            if not ometa:
+                for cand_t in sorted(self.otzaria_by_title, key=len, reverse=True):
+                    if raw_after == cand_t or raw_after.startswith(cand_t + " ") or raw_after.startswith(cand_t + ","):
+                        ometa = self.otzaria_by_title[cand_t]
+                        break
+            ometa = ometa or {}
             opath = ometa.get("path", "")
             if opath.startswith("DictaToOtzaria/"):
                 lic = "CC BY-SA 4.0"

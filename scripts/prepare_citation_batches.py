@@ -9,8 +9,8 @@ Features:
      trailing dangling truncation (tagging `ok_hint`, `suspect_crosswired`, or `suspect_truncated`).
   3. Runs SQLite FTS5 zone-constrained 4-word shingle matching against the full ~69k-row DB
      (including all 23,279 Tanach verses) to surface unlinked verses & Chazal quotes in `"hints"`.
-  4. Emits numbered `b_sents` on long segments (`>= 135` words) for lockstep paragraph splitting,
-     and source-focused `bh` clauses on shorter segments (`< 135` words).
+  4. Emits deterministic rhetoric-cue `split_hints` on long segments (`>= 135` words) and
+     preserves marginal `step_hint` phrases without duplicating `biur_he`.
 """
 
 from __future__ import annotations
@@ -54,21 +54,33 @@ BIUR_CUE_RE = re.compile(
 )
 
 
-def split_biur_sentences(biur_he: str) -> list[str]:
-    text = (biur_he or "").strip()
-    if not text:
+RHETORIC_SPLIT_CUES = (
+    "והנה", "אמנם", "אך", "ולפי האמור", "ונראה לפרש", "ונראה לומר", "ובזה יובן",
+    "והענין הוא", "ומעתה", "ויש לומר", "ולפ\"ז", "ולפי\"ז", "ובאמת", "וממוצא",
+)
+
+
+def propose_paragraph_splits(raw: str, tokens: list[dict[str, Any]], zones: list[dict[str, Any]], min_words: int = 135) -> list[int]:
+    """Deterministically propose clean source word split indices at Rabbinic transition cues outside citation zones."""
+    w_cnt = len(tokens)
+    if w_cnt < min_words:
         return []
-    sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", text) if s.strip()]
-    if len(sents) < 2:
-        sents = [s.strip() for s in re.split(r"(?<=[.!?;:])\s+", text) if s.strip()]
-    if len(sents) < 2 and ", " in text:
-        # Fallback for single-sentence long biur: split near midpoint after comma
-        commas = [m.start() for m in re.finditer(r",\s+", text)]
-        if commas:
-            mid = len(text) // 2
-            best_c = min(commas, key=lambda c: abs(c - mid))
-            sents = [text[: best_c + 1].strip(), text[best_c + 1 :].strip()]
-    return [s for s in sents if s]
+    zone_spans = [(z["start_w"], z["end_w"]) for z in zones if z.get("cue_kind") in ("rashi", "ramban", "rambam", "midrash", "bavli", "zohar", "tanach")]
+    cands: list[int] = []
+    prev_w = 0
+    for idx in range(24, w_cnt - 24):
+        tok_clean = czm.strip_nikud(tokens[idx]["raw"]).replace("״", '"').replace("׳", "'")
+        prev_raw = tokens[idx - 1]["raw"]
+        if not prev_raw.endswith((",", ".", ":", ";")):
+            continue
+        window = " ".join(czm.strip_nikud(tokens[j]["raw"]).replace("״", '"').replace("׳", "'").strip(",.;:") for j in range(idx, min(w_cnt, idx + 3)))
+        if any(window == c or window.startswith(c + " ") for c in RHETORIC_SPLIT_CUES):
+            if idx - prev_w >= 28:
+                in_zone = any(zs < idx <= ze for zs, ze in zone_spans)
+                if not in_zone:
+                    cands.append(idx)
+                    prev_w = idx
+    return cands[:4]
 
 
 def char_span_to_word_range(tokens: list[dict[str, Any]], cs: int, ce: int) -> tuple[int, int]:
@@ -176,16 +188,12 @@ def main() -> int:
             if is_long:
                 stats["long_segs"] += 1
 
-            b_sents_list = split_biur_sentences(seg.get("biur_he", "")) if is_long else []
-            bh_str = " ".join(
-                s.strip()
-                for s in re.split(r"(?<=[.!?])\s+", seg.get("biur_he", ""))
-                if BIUR_CUE_RE.search(s)
-            )
+            split_hints = propose_paragraph_splits(raw, tokens, zones, LONG_SEG_MIN_WORDS) if is_long else []
+            step_str = (seg.get("step_he") or "").strip()
 
             tokens_index[mid]["segments"][str(s_idx)] = {
                 "tokens": tokens,
-                "b_sents": b_sents_list,
+                "split_hints": split_hints,
                 "rashei_tevos": [[rt["char_start"], rt["char_end"]] for rt in seg.get("rashei_tevos", [])],
                 "zones": zones,
             }
@@ -247,13 +255,12 @@ def main() -> int:
                 "w": " ".join(f"{t['w']}:{t['raw']}" for t in tokens),
                 "vag": vag_list,
                 "hints": hints_list,
+                "is_long": is_long,
             }
-            if is_long:
-                seg_obj["is_long"] = True
-                seg_obj["b_sents"] = [f"{bi}:{bs}" for bi, bs in enumerate(b_sents_list)]
-            else:
-                seg_obj["is_long"] = False
-                seg_obj["bh"] = bh_str
+            if split_hints:
+                seg_obj["split_hints"] = split_hints
+            if step_str:
+                seg_obj["step_hint"] = step_str
             seg_payloads.append(seg_obj)
 
         batch_items.append(

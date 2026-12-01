@@ -72,7 +72,10 @@
       "properties": {
         "sefaria_ref": { "type": "string" },
         "sefaria_url": { "type": "string", "pattern": "^https://www\\.sefaria\\.org/" },
-        "source_version_title": { "type": "string" }
+        "source_version_title": { "type": "string" },
+        "source_chapter_ref": { "type": "string" },
+        "maamar_index_in_chapter": { "type": "integer", "minimum": 1 },
+        "chapter_maamar_count": { "type": "integer", "minimum": 1 }
       }
     },
     "mavo": {
@@ -174,8 +177,7 @@
         "discourse_role",
         "source_raw",
         "source_nikud",
-        "rashei_tevos",
-        "biur_he"
+        "rashei_tevos"
       ],
       "properties": {
         "seg_index": { "type": "integer", "minimum": 1 },
@@ -215,27 +217,24 @@
             }
           }
         },
-        "biur_he": {
+        "step_he": {
           "type": "string",
-          "description": "Clear, patient first-person Rabbinic Hebrew elucidation of this segment, paired 1:1 with source_nikud so source and biur never drift."
+          "minLength": 4,
+          "description": "Brief marginal gloss phrase summarizing the main point of this segment/paragraph."
         },
-        "elucidation_woven_he": {
+        "glosses_he": {
           "type": "array",
-          "minItems": 1,
-          "description": "Optional full word-by-word bold/plain weave; when present, must reconstruct 100% of source_raw.",
+          "maxItems": 4,
+          "description": "Surgical Rashi-style phrase glosses for genuinely cryptic Kabbalistic, lomdic, or Aramaic terms.",
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["kind", "text"],
+            "required": ["char_start", "char_end", "phrase_he", "gloss_he"],
             "properties": {
-              "kind": { "type": "string", "enum": ["source_bold", "biur_plain"] },
-              "text": { "type": "string" },
-              "source_char_range": {
-                "type": "array",
-                "minItems": 2,
-                "maxItems": 2,
-                "items": { "type": "integer", "minimum": 0 }
-              }
+              "char_start": { "type": "integer", "minimum": 0 },
+              "char_end": { "type": "integer", "minimum": 1 },
+              "phrase_he": { "type": "string", "minLength": 1 },
+              "gloss_he": { "type": "string", "minLength": 3 }
             }
           }
         },
@@ -246,7 +245,7 @@
         "editorial": {
           "type": "object",
           "additionalProperties": false,
-          "description": "Non-destructive diplomatic-reversible modern punctuation edits and lockstep sub-segment paragraph splits.",
+          "description": "Non-destructive diplomatic-reversible modern punctuation edits and paragraph splits with per-paragraph marginal glosses.",
           "properties": {
             "punct_edits": {
               "type": "array",
@@ -266,12 +265,12 @@
               "items": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["sub_index", "raw_start", "raw_end", "biur_he"],
+                "required": ["sub_index", "raw_start", "raw_end", "step_he"],
                 "properties": {
                   "sub_index": { "type": "integer", "minimum": 1 },
                   "raw_start": { "type": "integer", "minimum": 0 },
                   "raw_end": { "type": "integer", "minimum": 1 },
-                  "biur_he": { "type": "string", "minLength": 1 }
+                  "step_he": { "type": "string", "minLength": 4 }
                 }
               }
             }
@@ -406,6 +405,7 @@
       "additionalProperties": false,
       "required": [
         "parallel_id",
+        "tier",
         "seg_index",
         "dibur_hamatchil_he",
         "target_work",
@@ -414,12 +414,12 @@
         "sefaria_url",
         "target_excerpt_he",
         "relationship_type",
-        "guiding_question_he",
         "footnote_he",
         "verification"
       ],
       "properties": {
         "parallel_id": { "type": "string", "pattern": "^par-[a-z0-9-]+$" },
+        "tier": { "type": "string", "enum": ["iyun", "ayen_od"] },
         "seg_index": { "type": "integer", "minimum": 1 },
         "dibur_hamatchil_he": { "type": "string" },
         "target_work": {
@@ -437,7 +437,10 @@
                 "izhbitz_radzin_lublin",
                 "classic_chassidus",
                 "maharal",
-                "kabbalah_rishonim"
+                "kabbalah_rishonim",
+                "parshanut_aggadah",
+                "lomdus_halacha",
+                "intra_shem_mishmuel"
               ]
             },
             "stream_label_he": { "type": "string" }
@@ -445,7 +448,9 @@
         },
         "display_ref_he": { "type": "string" },
         "sefaria_ref": { "type": "string" },
-        "sefaria_url": { "type": "string", "pattern": "^https://www\\.sefaria\\.org/" },
+        "sefaria_url": { "type": "string", "pattern": "^(|https://www\\.sefaria\\.org/.*)$" },
+        "source_url": { "type": "string", "pattern": "^https?://" },
+        "target_maamar_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
         "source_provider": {
           "type": "string",
           "enum": [
@@ -470,10 +475,13 @@
             "parallel_synthesis",
             "complementary_angle",
             "dialectical_contrast",
-            "shared_mashal"
+            "shared_mashal",
+            "halachic_bridge",
+            "self_cross_reference"
           ]
         },
         "guiding_question_he": { "type": "string" },
+        "one_line_note_he": { "type": "string", "minLength": 6 },
         "footnote_he": { "type": "string" },
         "verification": {
           "type": "object",
@@ -488,9 +496,9 @@
               "required": ["shared_anchor", "conceptual_depth", "pedagogical_value", "total"],
               "properties": {
                 "shared_anchor": { "type": "integer", "minimum": 0, "maximum": 2 },
-                "conceptual_depth": { "type": "integer", "minimum": 3, "maximum": 5 },
+                "conceptual_depth": { "type": "integer", "minimum": 2, "maximum": 5 },
                 "pedagogical_value": { "type": "integer", "minimum": 2, "maximum": 3 },
-                "total": { "type": "integer", "minimum": 7, "maximum": 10 }
+                "total": { "type": "integer", "minimum": 6, "maximum": 10 }
               }
             },
             "blind_target_thesis_he": { "type": "string" }

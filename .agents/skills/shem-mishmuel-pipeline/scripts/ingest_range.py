@@ -33,6 +33,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 import nikud_aligner as na  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
+import expand_parallel_corpus as epc  # noqa: E402
 
 RAW_DIR = ROOT / "local_db" / "sefaria_raw"
 COCITE_DIR = RAW_DIR / "cocitations"
@@ -241,12 +242,7 @@ def ingest_node(target: dict[str, Any]) -> dict[str, int]:
 
     expanded = 0
     if uncached_anchors:
-        curated_classical_prefixes = (
-            "Or HaChaim", "Kli Yakar", "Ramban", "Sforno", "Rabbeinu Bahya", "Rabeinu Bahya",
-            "Panim Yafot", "Meshech Chokhmah", "Haamek Davar", "Akeidat Yitzchak", "Maharsha",
-            "Chiddushei Agadot", "Chiddushei Aggadot", "Beit Yosef", "Mishneh Torah",
-            "Hasagot HaRa'avad", "Magen Avraham", "Turei Zahav", "Sefer HaChinukh",
-        )
+        curated_classical_prefixes = epc.CURATED_PREFIXES
 
         def _fetch_one(pair: tuple[str, Path]) -> int:
             aref, cpath = pair

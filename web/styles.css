@@ -45,6 +45,9 @@
   --stream-maharal: #8c5319;
   --stream-classic: #2f5d3a;
   --stream-kabbalah: #7a2e4d;
+  --stream-parshanut: #8b4c20;
+  --stream-lomdus: #1f4f6f;
+  --stream-intra: #5b4b2a;
 
   /* Unavailable external source drawer & indicators */
   --unavail-accent: #9b3d20;
@@ -88,6 +91,9 @@
   --stream-maharal: #f6ad55;
   --stream-classic: #68d391;
   --stream-kabbalah: #f687b3;
+  --stream-parshanut: #f0a875;
+  --stream-lomdus: #73c2fb;
+  --stream-intra: #dfc48d;
 
   --unavail-accent: #e59373;
   --unavail-wash: #2c1c17;
@@ -1461,6 +1467,9 @@ input[dir="ltr"] {
 .stream-maharal { color: var(--stream-maharal); }
 .stream-classic_chassidus { color: var(--stream-classic); }
 .stream-kabbalah_rishonim { color: var(--stream-kabbalah); }
+.stream-parshanut_aggadah { color: var(--stream-parshanut); }
+.stream-lomdus_halacha { color: var(--stream-lomdus); }
+.stream-intra_shem_mishmuel { color: var(--stream-intra); }
 
 .iyun-question {
   font-family: var(--font-makor);
@@ -2790,5 +2799,208 @@ a.source-license-chip:hover {
     box-shadow: none;
     border: none;
     padding: 0.5cm;
+  }
+  .para-with-margin {
+    grid-template-columns: minmax(0, 1fr) 170px;
+    gap: 0.8rem;
+  }
+}
+
+/* ==========================================================================
+   OPTION C: PER-PARAGRAPH MARGINAL GLOSSES, SURGICAL TERM GLOSSES & TWO-TIER PARALLELS
+   ========================================================================== */
+
+.occ-chip.sibling {
+  background: var(--bg-navy-wash);
+  color: var(--brand-navy);
+  border-color: color-mix(in srgb, var(--brand-navy) 28%, var(--border-subtle));
+}
+
+.para-with-margin {
+  display: grid;
+  grid-template-areas: "main margin";
+  grid-template-columns: minmax(0, 1fr) 210px;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.para-with-margin.margin-hidden {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.para-with-margin.margin-hidden .para-margin-gloss {
+  display: none;
+}
+
+.para-main-col {
+  grid-area: main;
+  min-width: 0;
+}
+
+.para-margin-gloss {
+  grid-area: margin;
+  margin: 0.15rem 0 0;
+  padding-inline-start: 0.8rem;
+  border-inline-start: 2px solid color-mix(in srgb, var(--brand-gold) 45%, var(--border-subtle));
+  font-family: var(--font-biur);
+  font-size: calc(0.87rem * var(--scale));
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.margin-step-text {
+  display: block;
+}
+
+.seg-glosses-strip {
+  margin-top: 0.65rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--bg-accent-wash) 75%, var(--bg-raised));
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.85rem;
+  align-items: baseline;
+  font-family: var(--font-biur);
+  font-size: calc(0.9rem * var(--scale));
+  line-height: 1.5;
+}
+
+.seg-glosses-label {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-emerald);
+}
+
+.seg-gloss-chip {
+  color: var(--ink-secondary);
+  border-radius: 4px;
+  padding: 0.06rem 0.3rem;
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+.seg-gloss-chip:hover,
+.seg-gloss-chip.gloss-hover,
+.seg-gloss-chip.gloss-active {
+  background: color-mix(in srgb, var(--accent-emerald) 14%, transparent);
+}
+
+.seg-gloss-chip.gloss-pulse {
+  background: color-mix(in srgb, var(--accent-emerald) 24%, transparent);
+}
+
+.seg-gloss-chip strong {
+  font-family: var(--font-makor);
+  color: var(--ink-primary);
+}
+
+.ayen-od-strip {
+  margin-top: 0.65rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+}
+
+.ayen-od-label {
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.ayen-od-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.ayen-od-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  background: var(--bg-raised);
+  border: 1px solid color-mix(in srgb, currentColor 35%, var(--border-subtle));
+  text-decoration: none;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.ayen-od-pill:hover {
+  background: var(--bg-sunken);
+  transform: translateY(-1px);
+}
+
+.ayen-od-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.iyunim-box-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.iyun-stream-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.iyun-filter-btn {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-sheet);
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.iyun-filter-btn.active {
+  background: var(--brand-navy);
+  border-color: var(--brand-navy);
+  color: #fff;
+}
+
+[data-theme="dark"] .iyun-filter-btn.active {
+  color: #111;
+}
+
+.iyun-card.hidden {
+  display: none;
+}
+
+@media (max-width: 959px) {
+  .para-with-margin {
+    grid-template-areas:
+      "margin"
+      "main";
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.32rem;
+  }
+
+  .para-margin-gloss {
+    border-inline-start: none;
+    padding: 0.2rem 0.6rem;
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--bg-raised) 85%, transparent);
+    border-inline-start: 3px solid var(--brand-gold);
+    font-size: calc(0.84rem * var(--scale));
   }
 }

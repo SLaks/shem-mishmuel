@@ -35,6 +35,7 @@ import rashei_tevos_resolver as rtr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import citation_zone_matcher as czm  # noqa: E402
 import fetch_tanach_and_refs as ftr  # noqa: E402
+import prepare_citation_batches as pcb  # noqa: E402
 
 CLASSICAL_CAT_PRIORITY: dict[str, int] = {
     "tanach": 0,
@@ -508,22 +509,254 @@ def main() -> int:
             cocite_targets_by_anchor[aref].append(tref)
 
     full_packets: list[dict[str, Any]] = []
+    split_units_path = run_dir / "split_units.json"
+    split_units = (
+        json.loads(split_units_path.read_text(encoding="utf-8")).get("units", [])
+        if split_units_path.exists()
+        else []
+    )
 
-    for tgt in plan["targets"]:
-        sec_id = tgt["section_id"]
-        sec_slug = safe_slug(sec_id)
-        links_file = RAW_DIR / f"shem_mishmuel_{sec_slug}_links.json"
-        links_by_ch: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    # Helper to load cached links by chapter for a section
+    def _load_section_links(sec_slug_val: str) -> dict[str, list[dict[str, Any]]]:
+        links_file = RAW_DIR / f"shem_mishmuel_{sec_slug_val}_links.json"
+        l_by_ch: dict[str, list[dict[str, Any]]] = defaultdict(list)
         if links_file.exists():
             raw_l = json.loads(links_file.read_text(encoding="utf-8"))
             if isinstance(raw_l, dict):
                 for ck, cv in raw_l.items():
-                    links_by_ch[str(ck)].extend(cv)
+                    l_by_ch[str(ck)].extend(cv)
             elif isinstance(raw_l, list):
                 for lk in raw_l:
                     m_ch = re.search(r"\s(\d+)(?::\d+)?$", lk.get("anchorRef") or "")
                     ch_k = m_ch.group(1) if m_ch else "1"
-                    links_by_ch[ch_k].append(lk)
+                    l_by_ch[ch_k].append(lk)
+        return l_by_ch
+
+    # Helper to extract 3-tier candidate citations for one unit's `built_segs`
+    def _extract_unit_citations(
+        built_segs: list[dict[str, Any]],
+        links_list: list[dict[str, Any]],
+        orig_seg_to_new: dict[int, int] | None = None,
+    ) -> tuple[list[dict[str, Any]], list[str]]:
+        cand_cits: list[dict[str, Any]] = []
+        cited_anchors_for_iaf: list[str] = []
+        seen_cit_refs: set[tuple[int, str]] = set()
+        for lk in links_list:
+            sref = lk.get("ref") or ""
+            cat_raw = lk.get("category") or ""
+            if not sref or hrr.is_non_classical_ref(sref) or cat_raw not in ("Tanakh", "Talmud", "Midrash", "Kabbalah", "Commentary"):
+                continue
+            aref_sm = lk.get("anchorRef") or ""
+            m_seg = re.search(r":(\d+)$", aref_sm)
+            orig_i = int(m_seg.group(1)) if m_seg else (2 if len(built_segs) > 1 else 1)
+            if orig_seg_to_new is not None:
+                if orig_i not in orig_seg_to_new:
+                    continue
+                s_idx = orig_seg_to_new[orig_i]
+            else:
+                s_idx = max(1, min(len(built_segs), orig_i))
+            if (s_idx, sref) in seen_cit_refs:
+                continue
+            seen_cit_refs.add((s_idx, sref))
+            he_exc = flatten_he(lk.get("he"))
+            if not he_exc:
+                continue
+            seg_raw = built_segs[s_idx - 1]["source_raw"]
+            toks_seg = czm.tokenize_raw(seg_raw)
+            zones_seg = czm.partition_citation_zones(seg_raw, toks_seg)
+            z_res = czm.find_zone_constrained_anchor(seg_raw, he_exc, sref, zones_seg, toks_seg)
+            if z_res is None:
+                continue
+            cat_map = {
+                "Tanakh": "tanach", "Talmud": "bavli", "Midrash": "midrash_aggadah",
+                "Kabbalah": "zohar_kabbalah", "Commentary": "rishonim",
+            }
+            cited_anchors_for_iaf.append(sref)
+            cit_cat = hrr.citation_category_for_ref(sref, cat_map.get(cat_raw, "rishonim"))
+            disp_he = hrr.resolve_hebrew_ref(sref, flatten_he(lk.get("sourceHeRef") or lk.get("heRef") or ""))
+            cand_cits.append({
+                "seg_index": s_idx,
+                "source_anchor": {"char_start": z_res[0], "char_end": z_res[1], "exact_text": z_res[2]},
+                "category": cit_cat,
+                "display_ref_he": disp_he,
+                "sefaria_ref": sref,
+                "sefaria_url": f"https://www.sefaria.org/{sref.replace(' ', '_').replace(':', '.')}",
+                "canonical_excerpt_he": he_exc[:360],
+                "ngram_overlap": z_res[3],
+                "unconfirmed_external": False,
+            })
+
+        for bseg in built_segs:
+            s_idx = bseg["seg_index"]
+            s_raw = bseg["source_raw"]
+            toks_seg = czm.tokenize_raw(s_raw)
+            zones_seg = czm.partition_citation_zones(s_raw, toks_seg)
+            for fh in czm.scan_fts_candidates_in_segment(conn, s_raw, zones_seg, toks_seg):
+                r_sref = fh["sefaria_ref"]
+                if (s_idx, r_sref) in seen_cit_refs or fh["overlap"] < 0.72:
+                    continue
+                seen_cit_refs.add((s_idx, r_sref))
+                cited_anchors_for_iaf.append(r_sref)
+                row_he_ref = conn.execute("SELECT he_ref FROM segments WHERE sefaria_ref=?", (r_sref,)).fetchone()
+                r_he_ref = row_he_ref[0] if row_he_ref else ""
+                cand_cits.append({
+                    "seg_index": s_idx,
+                    "source_anchor": {"char_start": fh["cs"], "char_end": fh["ce"], "exact_text": fh["exact_text"]},
+                    "category": fh["category"],
+                    "display_ref_he": format_he_ref(r_sref, r_he_ref),
+                    "sefaria_ref": r_sref,
+                    "sefaria_url": f"https://www.sefaria.org/{r_sref.replace(' ', '_').replace(':', '.')}",
+                    "canonical_excerpt_he": fh["he_excerpt"][:360],
+                    "ngram_overlap": fh["overlap"],
+                    "unconfirmed_external": False,
+                })
+
+        segs_with_cit = {c["seg_index"] for c in cand_cits}
+        for bseg in built_segs:
+            s_idx = bseg["seg_index"]
+            s_raw = bseg["source_raw"]
+            for pat, disp_he, cat_code, _fallback_url in EXTERNAL_PRINT_CUES:
+                m_ext = pat.search(s_raw)
+                if m_ext and (s_idx, disp_he) not in seen_cit_refs and s_idx not in segs_with_cit:
+                    seen_cit_refs.add((s_idx, disp_he))
+                    cand_cits.append({
+                        "seg_index": s_idx,
+                        "source_anchor": {"char_start": m_ext.start(), "char_end": m_ext.end(), "exact_text": m_ext.group(0)},
+                        "category": cat_code,
+                        "display_ref_he": disp_he,
+                        "sefaria_ref": f"External:{disp_he}",
+                        "sefaria_url": "",
+                        "canonical_excerpt_he": "",
+                        "ngram_overlap": 0.0,
+                        "unconfirmed_external": True,
+                        "source_text_available": False,
+                        "source_provider": "unavailable",
+                    })
+        return cand_cits, cited_anchors_for_iaf
+
+    def _fallback_tfidf_parallels(
+        raw_segs: list[str], cited_anchors_for_iaf: list[str], built_segs: list[dict[str, Any]]
+    ) -> list[dict[str, Any]]:
+        maamar_cons = norm_cons(" ".join(raw_segs))
+        m_toks = [w for w in maamar_cons.split() if len(w) >= 3 and w not in STOPWORDS]
+        m_tf = Counter(m_toks)
+        m_vec = {w: (1.0 + math.log(c)) * idf.get(w, 1.0) for w, c in m_tf.items()}
+        m_norm = math.sqrt(sum(v * v for v in m_vec.values())) or 1.0
+        cocite_scores: Counter[str] = Counter()
+        for aref in cited_anchors_for_iaf:
+            targets_for_a = cocite_targets_by_anchor.get(aref, [])
+            if targets_for_a:
+                iaf = math.log(1.0 + (n_docs / (len(targets_for_a) + 1.0)))
+                for tref in targets_for_a:
+                    cocite_scores[tref] += iaf
+        dot_accum: Counter[str] = Counter()
+        for w, m_wt in m_vec.items():
+            for tref, t_wt in postings.get(w, ()):
+                dot_accum[tref] += m_wt * t_wt
+        scored_pars: list[tuple[float, str]] = []
+        for tref in set(dot_accum.keys()) | set(cocite_scores.keys()):
+            if tref not in classical_docs:
+                continue
+            cos = dot_accum.get(tref, 0.0) / (m_norm * doc_norms[tref])
+            hybrid = cos + 0.045 * cocite_scores.get(tref, 0.0)
+            if cos >= 0.085 or (cocite_scores.get(tref, 0.0) >= 3.0 and cos >= 0.055):
+                scored_pars.append((hybrid, tref))
+        scored_pars.sort(reverse=True)
+        cand_pars, seen_books, seen_streams, selected_trefs = [], set(), set(), set()
+
+        def _try_add(sc_val: float, tref: str, require_new_stream: bool) -> bool:
+            he_raw_t, (sefer_he, author_he, stream, stream_he), _ = classical_docs[tref]
+            if tref in selected_trefs or sefer_he in seen_books:
+                return False
+            if require_new_stream and stream in seen_streams:
+                return False
+            try:
+                disp_he = format_he_ref(tref, sefer_he)
+            except ValueError:
+                return False
+            selected_trefs.add(tref)
+            seen_books.add(sefer_he)
+            seen_streams.add(stream)
+            cand_pars.append({
+                "cand_id": f"tf-{len(cand_pars) + 1:02d}",
+                "sefaria_ref": tref,
+                "sefaria_url": f"https://www.sefaria.org/{tref.replace(' ', '_').replace(':', '.')}",
+                "sefer_he": sefer_he,
+                "author_he": author_he,
+                "intellectual_stream": stream,
+                "stream_label_he": stream_he,
+                "display_ref_he": disp_he,
+                "seg_index": 2 if len(built_segs) > 1 else 1,
+                "target_excerpt_he": he_raw_t[:420],
+                "hybrid_score": round(sc_val, 4),
+            })
+            return True
+
+        for sc_val, tref in scored_pars:
+            _try_add(sc_val, tref, True)
+            if len(cand_pars) >= 6:
+                break
+        if len(cand_pars) < 6:
+            for sc_val, tref in scored_pars:
+                _try_add(sc_val, tref, False)
+                if len(cand_pars) >= 6:
+                    break
+        return cand_pars
+
+    if split_units:
+        sec_links_cache: dict[str, dict[str, list[dict[str, Any]]]] = {}
+        for u in split_units:
+            sec_id = u["section_id"]
+            if sec_id not in sec_links_cache:
+                sec_links_cache[sec_id] = _load_section_links(safe_slug(sec_id))
+            ch_num = int(u["chapter"])
+            orig_map = {int(s["orig_seg_index"]): int(s["seg_index"]) for s in u["segments"]}
+            built_segs = [
+                {
+                    "seg_index": s["seg_index"],
+                    "sefaria_segment_ref": s["sefaria_segment_ref"],
+                    "source_raw": s["raw"],
+                    "source_nikud": s["nikud"],
+                    "is_year_header": bool(s.get("is_year_header")),
+                    "rashei_tevos": extract_rashei_tevos(s["raw"]),
+                }
+                for s in u["segments"]
+            ]
+            cand_cits, cited_iaf = _extract_unit_citations(
+                built_segs, sec_links_cache[sec_id].get(str(ch_num), []), orig_seg_to_new=orig_map
+            )
+            first_body = next((s for s in u["segments"] if not s.get("is_year_header")), u["segments"][0])
+            dh_he = " ".join(first_body["raw"].split()[:10])[:68]
+            raw_list = [s["raw"] for s in u["segments"]]
+            maamar_cons = norm_cons(" ".join(raw_list))
+            full_packets.append({
+                "maamar_id": u["maamar_id"],
+                "volume_id": u["volume_id"],
+                "section_id": sec_id,
+                "section_type": u["section_type"],
+                "section_title_he": u["section_title_he"],
+                "section_order": u["section_order"],
+                "sefaria_book_ref": u["sefaria_book_ref"],
+                "sequence_in_year": u["sequence_in_year"],
+                "year": u["year"],
+                "occasion": u["occasion"],
+                "dibur_hamatchil_he": dh_he,
+                "sefaria_ref": u["sefaria_ref"],
+                "sefaria_url": u["sefaria_url"],
+                "source_chapter_ref": u["source_chapter_ref"],
+                "maamar_index_in_chapter": u["maamar_index_in_chapter"],
+                "chapter_maamar_count": u["chapter_maamar_count"],
+                "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+                "word_count": len(maamar_cons.split()),
+                "segments": built_segs,
+                "candidate_citations": cand_cits,
+                "candidate_parallels": _fallback_tfidf_parallels(raw_list, cited_iaf, built_segs),
+            })
+    else:
+      for tgt in plan["targets"]:
+        sec_id = tgt["section_id"]
+        sec_slug = safe_slug(sec_id)
+        links_by_ch = _load_section_links(sec_slug)
 
         # Load chapters from either section-level cache (`shem_mishmuel_<sec>_text.json` + `_nikud.json`)
         # or per-chapter `nakdan_<sec>_<ch>.json` files!
@@ -809,10 +1042,52 @@ def main() -> int:
 
     conn.close()
 
-    det_out = run_dir / "deterministic_packets.json"
-    det_out.write_text(json.dumps(full_packets, ensure_ascii=False, indent=2), encoding="utf-8")
+    # Try enriching candidate_parallels with the 6-channel Dense+Hybrid retriever across all 9 streams
+    try:
+        import parallel_retriever as pr  # noqa: E402
 
-    # Emit compact, token-lean (`<= 38 KB`) authoring batches (NO nikud, NO rashei_tevos, NO URLs!)
+        rich_cands, _ = pr.retrieve_candidates_for_units(full_packets, run_dir=run_dir, require_embeddings=False)
+        for pkt in full_packets:
+            rich = rich_cands.get(pkt["maamar_id"])
+            if rich:
+                pkt["candidate_parallels"] = rich
+    except Exception as e:
+        print(f"[build_compact_packets] Note: using built-in TF-IDF parallel candidates ({e})")
+
+    # Build word-token index & split hints for Option C unified single-pass authoring
+    segment_tokens_index: dict[str, dict[str, list[dict[str, Any]]]] = {}
+    for pkt in full_packets:
+        mid = pkt["maamar_id"]
+        segment_tokens_index[mid] = {}
+        for seg in pkt["segments"]:
+            s_i = seg["seg_index"]
+            toks_full = czm.tokenize_raw(seg["source_raw"])
+            segment_tokens_index[mid][str(s_i)] = toks_full
+            zones = czm.partition_citation_zones(seg["source_raw"], toks_full)
+            seg["_split_hints"] = pcb.propose_paragraph_splits(seg["source_raw"], toks_full, zones, min_words=90)
+            seg["_toks_compact"] = " ".join(f"{t['w']}:{t['raw']}" for t in toks_full)
+
+    (run_dir / "segment_tokens_index.json").write_text(
+        json.dumps(segment_tokens_index, ensure_ascii=False), encoding="utf-8"
+    )
+
+    det_out = run_dir / "deterministic_packets.json"
+    det_out.write_text(
+        json.dumps(
+            [
+                {
+                    **pkt,
+                    "segments": [{k: v for k, v in s.items() if not k.startswith("_")} for s in pkt["segments"]],
+                }
+                for pkt in full_packets
+            ],
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+
+    # Emit compact, token-lean (`<= 38 KB`) Option C single-pass authoring batches (NO biur_he / NO nikud!)
     batches_dir = run_dir / "author_batches"
     batches_dir.mkdir(parents=True, exist_ok=True)
     for old_b in batches_dir.glob("batch_*.json"):
@@ -826,12 +1101,27 @@ def main() -> int:
         out_f.write_text(json.dumps(items, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     for pkt in full_packets:
+        segs_payload = []
+        for s in pkt["segments"]:
+            is_hdr = s.get("is_year_header") or (s["seg_index"] == 1 and len(s["source_raw"].strip()) < 45)
+            if is_hdr:
+                segs_payload.append({"s": s["seg_index"], "hdr_only": True, "txt": s["source_raw"]})
+            else:
+                entry_s: dict[str, Any] = {
+                    "s": s["seg_index"],
+                    "toks": s["_toks_compact"],
+                }
+                if s["_split_hints"]:
+                    entry_s["split_hints"] = s["_split_hints"]
+                segs_payload.append(entry_s)
+
         lean_item = {
             "id": pkt["maamar_id"],
+            "mode": "full",
             "sec": pkt["section_title_he"],
             "yr": pkt["year"]["hebrew"],
             "occ": pkt["occasion"]["label_he"],
-            "segs": [[s["seg_index"], s["source_raw"]] for s in pkt["segments"]],
+            "segs": segs_payload,
             "c_cits": [
                 [c["seg_index"], c["display_ref_he"], c["sefaria_ref"], c["source_anchor"]["exact_text"]]
                 for c in pkt["candidate_citations"]
@@ -839,7 +1129,11 @@ def main() -> int:
             ],
             "c_pars": [
                 {
+                    "cid": p.get("cand_id") or p["sefaria_ref"],
                     "sref": p["sefaria_ref"],
+                    "seg": p.get("seg_index") or p.get("default_seg_index", 1),
+                    "sefer": p["sefer_he"],
+                    "stream": p["intellectual_stream"],
                     "ref_he": p["display_ref_he"],
                     "txt": p["target_excerpt_he"],
                 }
@@ -860,7 +1154,7 @@ def main() -> int:
 
     total_lean_bytes = sum(p.stat().st_size for p in batches_dir.glob("batch_*.json"))
     print(
-        f"Built {len(full_packets)} maamar packets -> {batch_idx} compact author batch(es) "
+        f"Built {len(full_packets)} Option-C maamar packets -> {batch_idx} compact author batch(es) "
         f"({total_lean_bytes:,} total bytes, max <= {MAX_BATCH_BYTES:,} B/batch)."
     )
     return 0

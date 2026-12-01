@@ -68,6 +68,15 @@ def main() -> int:
 
     conn = sqlite3.connect(str(DB_PATH))
     db_texts = dict(conn.execute("SELECT sefaria_ref, he_text FROM segments").fetchall())
+    if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments'").fetchone():
+        db_texts.update(dict(conn.execute("SELECT ext_ref, he_text FROM external_segments").fetchall()))
+    if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='shem_mishmuel_corpus'").fetchone():
+        db_texts.update(dict(conn.execute("SELECT unit_ref, he_text FROM shem_mishmuel_corpus").fetchall()))
+    decoy_stream_rows = conn.execute(
+        """SELECT sefaria_ref, he_text FROM segments
+           WHERE word_count BETWEEN 30 AND 140 AND category NOT IN ('tanach', 'bavli')
+             AND intellectual_stream IN ('parshanut_aggadah', 'lomdus_halacha', 'maharal', 'kabbalah_rishonim', 'kotzk_gur_peshischa', 'izhbitz_radzin_lublin', 'classic_chassidus')"""
+    ).fetchall()
     conn.close()
 
     det_audits: list[dict[str, Any]] = []
@@ -194,14 +203,19 @@ def main() -> int:
                 {"bid": bid, "cls": "par", "sref": sref, "tgt_he": tgt_clean}
             )
 
-    # 3. Inject 5% Negative Canary Decoys (min 2 when blind items > 0)
+    # 3. Inject >= 12% Multi-Stream Negative Canary Decoys (min 2 when blind items > 0)
     rng = random.Random(613)
     all_par_targets = [
         (sref, clean_for_blind_llm(txt)[:480])
-        for sref, txt in db_texts.items()
-        if any(sref.startswith(p) for p in ("Sefat Emet", "Kedushat Levi", "Bnei Yissaschar", "Pri Tzadik", "Mei HaShiloach"))
+        for sref, txt in decoy_stream_rows
     ]
-    n_canaries = max(2, round(0.05 * seq)) if seq > 0 and all_par_targets else 0
+    if not all_par_targets:
+        all_par_targets = [
+            (sref, clean_for_blind_llm(txt)[:480])
+            for sref, txt in db_texts.items()
+            if any(sref.startswith(p) for p in ("Sefat Emet", "Kedushat Levi", "Bnei Yissaschar", "Pri Tzadik", "Mei HaShiloach", "Or HaChaim", "Ramban", "Derashot HaRan"))
+        ]
+    n_canaries = max(2, round(0.12 * seq)) if seq > 0 and all_par_targets else 0
     for c_idx in range(1, n_canaries + 1):
         pkt = rng.choice(pkts)
         sm_trim = clean_for_blind_llm(pkt["segments"][-1]["source_raw"])[:550]

@@ -5,9 +5,8 @@ Deterministic Schema & Domain-Invariant Validator for Shem MiShmuel Data (Hebrew
 Enforces:
   1. JSON Schema conformance across all 7 `.schema.json` specifications.
   2. Consonant Invariance: `strip_nikud(source_nikud) == source_raw`.
-  3. Lockstep Elucidation Invariant: `source_bold` spans in `elucidation_woven_he`
-     slice `source_raw` via `source_char_range` and reconstruct 100% of `source_raw`
-     in exact order without omission or page-drift.
+  3. Per-Paragraph Marginal Glosses & Surgical Phrase Glosses (`step_he`,
+     `editorial.sub_segments[].step_he`, `glosses_he[]`), forbidding legacy `biur_he`.
   4. Exact Character Offsets for every `rashei_tevos` and `citations` anchor.
   5. Cross-File Referential Integrity across `toc.json` (including `chronological_years`
      and `special_occasions_index` for Arba Parshiyos / Shabbatot / Chanukah days),
@@ -265,10 +264,30 @@ def main() -> int:
                         sidx = seg["seg_index"]
                         segs_by_idx[sidx] = seg
                         raw = seg["source_raw"]
-                        if not raw.strip() or not seg["biur_he"].strip():
-                            errs.add(f"maamar({mid}).seg[{sidx}]", "Blank source_raw or biur_he")
-                        elif seg["discourse_role"] != "year_header" and seg["biur_he"].strip() == raw.strip():
-                            errs.add(f"maamar({mid}).seg[{sidx}]", "biur_he silently copied source_raw without elucidation")
+                        if not raw.strip():
+                            errs.add(f"maamar({mid}).seg[{sidx}]", "Blank source_raw")
+                        if "biur_he" in seg or "elucidation_woven_he" in seg:
+                            errs.add(f"maamar({mid}).seg[{sidx}]", "Forbidden legacy biur_he or elucidation_woven_he present")
+                        is_yr_hdr = seg["discourse_role"] == "year_header" and len(raw.strip()) < 45
+                        if not is_yr_hdr:
+                            step_he = (seg.get("step_he") or "").strip()
+                            if len(step_he) < 4 or len(step_he) > 140 or not any("\u05D0" <= ch <= "\u05EA" for ch in step_he):
+                                errs.add(f"maamar({mid}).seg[{sidx}]", f"Missing or invalid marginal step_he ({step_he!r})")
+                            elif NIKUD_RE.search(step_he) or hrr.ASCII_ALPHA_RE.search(step_he):
+                                errs.add(f"maamar({mid}).seg[{sidx}]", f"step_he must be unpointed Hebrew ({step_he!r})")
+                            elif step_he == raw.strip():
+                                errs.add(f"maamar({mid}).seg[{sidx}]", "step_he silently copied source_raw")
+                        prev_gl_end = 0
+                        for gl_i, gl in enumerate(seg.get("glosses_he", [])):
+                            gs, ge = gl["char_start"], gl["char_end"]
+                            if gs < prev_gl_end or ge <= gs or ge > len(raw):
+                                errs.add(f"maamar({mid}).seg[{sidx}].gloss[{gl_i}]", f"Invalid/overlapping gloss range [{gs}:{ge}]")
+                            prev_gl_end = max(prev_gl_end, ge)
+                            if raw[gs:ge] != gl["phrase_he"]:
+                                errs.add(f"maamar({mid}).seg[{sidx}].gloss[{gl_i}]", f"Gloss slice [{gs}:{ge}]='{raw[gs:ge]}' != '{gl['phrase_he']}'")
+                            g_txt = (gl.get("gloss_he") or "").strip()
+                            if len(g_txt) < 3 or not any("\u05D0" <= ch <= "\u05EA" for ch in g_txt) or hrr.ASCII_ALPHA_RE.search(g_txt):
+                                errs.add(f"maamar({mid}).seg[{sidx}].gloss[{gl_i}]", f"Invalid Hebrew gloss_he '{g_txt}'")
                         unpointed = strip_nikud(seg["source_nikud"])
                         if unpointed != strip_nikud(raw):
                             errs.add(
@@ -359,46 +378,7 @@ def main() -> int:
                                     f"Missing mandatory geresh expansion '{m_gr.group(0)}' at [{rs}:{re_pos}]",
                                 )
 
-                        if "elucidation_woven_he" in seg:
-                            bold_spans = [
-                                sp for sp in seg["elucidation_woven_he"] if sp["kind"] == "source_bold"
-                            ]
-                            cursor = 0
-                            reconstructed_parts: list[str] = []
-                            for sp in bold_spans:
-                                rng = sp.get("source_char_range")
-                                if not rng:
-                                    errs.add(
-                                        f"maamar({mid}).seg[{sidx}]",
-                                        "source_bold span missing source_char_range",
-                                    )
-                                    continue
-                                start, end = rng
-                                if raw[start:end] != sp["text"]:
-                                    errs.add(
-                                        f"maamar({mid}).seg[{sidx}].woven",
-                                        f"source_char_range [{start}:{end}]='{raw[start:end]}' != '{sp['text']}'",
-                                    )
-                                gap = raw[cursor:start]
-                                if gap.strip() != "":
-                                    errs.add(
-                                        f"maamar({mid}).seg[{sidx}].woven",
-                                        f"Unexplained source words dropped between {cursor} and {start}: '{gap}'",
-                                    )
-                                reconstructed_parts.append(gap + sp["text"])
-                                cursor = end
-                            tail = raw[cursor:]
-                            if tail.strip() != "":
-                                errs.add(
-                                    f"maamar({mid}).seg[{sidx}].woven",
-                                    f"Trailing source words dropped from elucidation: '{tail}'",
-                                )
-                            if "".join(reconstructed_parts) + tail != raw:
-                                errs.add(
-                                    f"maamar({mid}).seg[{sidx}].woven",
-                                    "Bold spans failed to reconstruct exact source_raw",
-                                )
-
+                        # Editorial sub-segment splits and glosses (no legacy woven biur)
                         for rk in seg.get("resolves_kushya_ids", []):
                             if rk not in kushya_ids:
                                 errs.add(f"maamar({mid}).seg[{sidx}]", f"Unknown kushya_id '{rk}'")
@@ -426,9 +406,18 @@ def main() -> int:
                                 for sb_i, sub in enumerate(subs, 1):
                                     if sub["sub_index"] != sb_i:
                                         errs.add(f"maamar({mid}).seg[{sidx}].editorial", f"Non-sequential sub_index {sub['sub_index']}")
+                                    if "biur_he" in sub:
+                                        errs.add(f"maamar({mid}).seg[{sidx}].editorial", f"Forbidden legacy biur_he in sub_segment {sb_i}")
                                     rs_b, re_b = sub["raw_start"], sub["raw_end"]
                                     if rs_b < prev_end or re_b <= rs_b or re_b > len(raw):
                                         errs.add(f"maamar({mid}).seg[{sidx}].editorial", f"Invalid sub_segment range [{rs_b}:{re_b}]")
+                                    sub_step = (sub.get("step_he") or "").strip()
+                                    if len(sub_step) < 4 or len(sub_step) > 140 or not any("\u05D0" <= ch <= "\u05EA" for ch in sub_step):
+                                        errs.add(f"maamar({mid}).seg[{sidx}].editorial", f"Missing or invalid sub_segment {sb_i} step_he ({sub_step!r})")
+                                    elif NIKUD_RE.search(sub_step) or hrr.ASCII_ALPHA_RE.search(sub_step):
+                                        errs.add(f"maamar({mid}).seg[{sidx}].editorial", f"sub_segment {sb_i} step_he must be unpointed Hebrew ({sub_step!r})")
+                                    elif sub_step == raw[rs_b:re_b].strip():
+                                        errs.add(f"maamar({mid}).seg[{sidx}].editorial", f"sub_segment {sb_i} step_he copied raw slice")
                                     gap = raw[prev_end:rs_b]
                                     if gap.strip() != "":
                                         errs.add(f"maamar({mid}).seg[{sidx}].editorial", f"Non-whitespace text dropped between sub_segments at {prev_end}:{rs_b}: {gap!r}")
@@ -526,8 +515,27 @@ def main() -> int:
                     for par in maamar["parallels"]:
                         pid = par["parallel_id"]
                         all_parallels_by_id[pid] = (mid, par)
+                        tier = par.get("tier")
+                        if tier not in ("iyun", "ayen_od"):
+                            errs.add(f"maamar({mid}).par({pid})", f"Invalid or missing parallel tier {tier!r}")
                         if not par["footnote_he"].strip():
                             errs.add(f"maamar({mid}).par({pid})", "Blank footnote_he")
+                        if tier == "iyun" and not (par.get("guiding_question_he") or "").strip():
+                            errs.add(f"maamar({mid}).par({pid})", "Tier 1 (iyun) parallel missing guiding_question_he")
+                        if tier == "ayen_od" and not ((par.get("one_line_note_he") or "").strip() or par["footnote_he"].strip()):
+                            errs.add(f"maamar({mid}).par({pid})", "Tier 2 (ayen_od) parallel missing one_line_note_he")
+                        bs = par.get("verification", {}).get("blind_scores", {})
+                        cd_sc = bs.get("conceptual_depth", 0)
+                        tot_sc = bs.get("total", 0)
+                        if tier == "iyun" and (cd_sc < 3 or tot_sc < 7):
+                            errs.add(f"maamar({mid}).par({pid})", f"Tier 1 scores ({cd_sc}/5, {tot_sc}/10) below >=3 & >=7 gate")
+                        elif tier == "ayen_od" and (cd_sc < 2 or tot_sc < 6):
+                            errs.add(f"maamar({mid}).par({pid})", f"Tier 2 scores ({cd_sc}/5, {tot_sc}/10) below >=2 & >=6 gate")
+                        p_prov = par.get("source_provider", "sefaria")
+                        if p_prov == "sefaria" and not (par.get("sefaria_url") or "").startswith("https://www.sefaria.org/"):
+                            errs.add(f"maamar({mid}).par({pid})", "Sefaria parallel missing valid sefaria_url")
+                        if p_prov != "sefaria" and not (par.get("source_url") or "").startswith(("http://", "https://")):
+                            errs.add(f"maamar({mid}).par({pid})", f"External parallel ({p_prov}) missing valid source_url")
                         if not (par.get("source_license") or "").strip():
                             errs.add(f"maamar({mid}).par({pid})", "Parallel footnote missing non-empty source_license")
                         par_err = hrr.validate_display_ref_completeness(par["sefaria_ref"], par["display_ref_he"])
@@ -593,7 +601,10 @@ def main() -> int:
     for cid, (_, cit) in all_citations_by_id.items():
         if cit["verification"]["status"] != "unconfirmed_marked_circle" and cid not in indexed_refs:
             errs.add("sources.json", f"Citation '{cid}' missing from reverse source index")
-    for pid in all_parallels_by_id:
+    for pid, (mid, par) in all_parallels_by_id.items():
+        t_mid = par.get("target_maamar_id")
+        if t_mid and t_mid not in maamarim_by_id:
+            errs.add(f"maamar({mid}).par({pid})", f"Unknown target_maamar_id '{t_mid}'")
         if pid not in indexed_refs:
             errs.add("sources.json", f"Parallel '{pid}' missing from reverse source index")
 

@@ -1,151 +1,169 @@
-# Compact Subagent Wire Formats & Definitions
+# Compact Wire Format Specification (v2.0 Option C)
 
-To minimize input and output token consumption without losing any fidelity in the final schema-validated `data/` JSON shards, `shem-author` and `blind-mashgiach` exchange **compact wire JSON** with deterministic Python expansion in `assemble_and_merge.py`.
-
----
-
-## 1. Subagent Definitions (If Not Yet Defined in Session)
-
-If `shem-author` or `blind-mashgiach` are not yet defined in the current conversation, call `define_subagent`:
-
-- **`shem-author`** (`EnableWriteTools: true`): Rabbinic Hebrew scholar & editor that reads `author_batches/batch_XX.json` (unpointed `Shem MiShmuel` segments + pre-grounded local Sefaria citations & candidate parallels) and writes `authored/authored_XX.json` using the compact authoring wire schema below.
-- **`blind-mashgiach`** (`EnableWriteTools: false`): Stateless, isolated Context-Free Verification Agent that reads **only** `blind_batches/blind_XX.json` and returns a JSON array of verdicts using the compact verdict wire schema below.
+Every batch file sent to `shem-author` or `blind-mashgiach` MUST stay `<= 38,000` bytes (`<= 35,000` bytes for split batches; `<= 36,000` bytes for blind batches) so each worker reads its entire file in a single `read_file` call. No nikud, no `rashei_tevos`, and no URLs are transmitted in author batches.
 
 ---
 
-## 2. Compact Authoring Output Schema (`authored/authored_XX.json`)
+## 1. Multi-Maamar Chapter Split Wire (`split_batches/sbatch_XX.json` -> `split_authored/sauthored_XX.json`)
 
-For every item in `author_batches/batch_XX.json` (preserving exact order and `id`), output an object in a JSON array serialized via Python `json.dumps(..., ensure_ascii=False, separators=(",", ":"))` (or `indent=2` when debugging):
+**Input Item (`sbatch_XX.json` array element):**
+```json
+{
+  "k": "vayeshev:3",
+  "ref": "Shem MiShmuel, Vayeshev 3",
+  "occ": "שנת תרע\"ב",
+  "body_start": 2,
+  "last_seg": 7,
+  "proposed": [[2, 4], [5, 7]],
+  "segs": [
+    [2, "וישב יעקב", "וישב יעקב בארץ מגורי אביו..."],
+    [3, "ולהבין ענין", "ולהבין ענין זה..."]
+  ]
+}
+```
+- `segs` lists `[seg_index, bold_prefix, compact_preview]` for body segments `body_start..last_seg`.
 
+**Required Output (`sauthored_XX.json` array element):**
+```json
+{
+  "k": "vayeshev:3",
+  "groups": [[2, 4], [5, 7]]
+}
+```
+- Groups MUST strictly partition `body_start..last_seg` with zero gaps and zero overlaps (`groups[0][0] == body_start`, `groups[i][0] == groups[i-1][1] + 1`, `groups[-1][1] == last_seg`).
+
+---
+
+## 2. Option C Single-Pass Authoring Wire (`author_batches/` -> `authored/authored_XX.json`)
+
+### Mode A: `"mode": "full"` (Future Pipeline Runs & Newly Split Child Maamarim)
+
+**Input Item:**
+- `id`: maamar ID
+- `mode`: `"full"`
+- `sec`, `yr`, `occ`: Hebrew section, year, occasion labels
+- `segs`: array of:
+  - Header-only short seg: `{"s": 1, "hdr_only": true, "txt": "..."}`
+  - Existing pre-split paragraphs (migration): `{"s": 2, "subs": [[1, "..."], [2, "..."]]}`
+  - Unified future run segment: `{"s": 2, "toks": "0:וישב 1:יעקב ...", "split_hints": [145, 290]}`
+- `c_cits` or `cits_hint`: pre-grounded candidate citations `[seg, display_ref_he, sefaria_ref, exact_text]`
+- `c_pars`: pre-grounded multi-stratum candidate parallels `[{"cid", "sref", "seg", "sefer", "stream", "ref_he", "txt"}]`
+
+**Required Output (`authored/authored_XX.json` array element):**
+```json
+{
+  "id": "vayeshev-5672-02",
+  "hdr": "כותרת תמציתית בעברית ללא ניקוד",
+  "sub": "כותרת משנה קצרה (אופציונלי)",
+  "mavo": {
+    "oa": {"label_he": "בראשית ל״ז:א׳", "sref": "Genesis 37:1"},
+    "sum": "מבוא תמציתי המתאר את מהלך המאמר בעברית רבנית ללא ניקוד (לפחות 30 תווים).",
+    "k": [
+      {"lbl": "תווית", "q": "הקושיא העיקרית במאמר", "in": 2, "out": [3, 4]}
+    ],
+    "yesod": {
+      "st": "משפט היסוד המרכזי שמיישב את הקושיות",
+      "roots": ["תורת סוכטשוב", "תורת מהר\"ל"],
+      "bridge": {"topic": "סוגיא הלכתית (אם רלוונטי)", "src": "שולחן ערוך...", "trans": "היסוד הרוחני המקביל"}
+    },
+    "avodah": "יישום מעשי לעבודת ה'"
+  },
+  "segs": [
+    {"s": 1, "r": "year_header", "rk": []},
+    {
+      "s": 2,
+      "r": "kushya",
+      "rk": [],
+      "step": "משפט צד קצר (4-12 מילים, ללא ניקוד) המסכם את הקטע",
+      "sub_steps": ["כותרת צד לפסקה א׳", "כותרת צד לפסקה ב׳"],
+      "splits": [145],
+      "gl": [["דאיתא בזוה\"ק", "ביאור קצר בסגנון רש\"י למונח סתום (0-2 לקטע)"]],
+      "kp": "שאלת התבוננות למצב קנין (אופציונלי)"
+    }
+  ],
+  "tops": [
+    {"term": "שם הנושא", "facet": "yosf_and_shvatim", "segs": [2, 3], "ang": "זווית המאמר בנושא זה"}
+  ],
+  "pars": [
+    {
+      "cid": "cand-001-01",
+      "sref": "Or HaChaim on Genesis 37:1:1",
+      "tier": "iyun",
+      "rel": "complementary_angle",
+      "dh": "וישב יעקב",
+      "gq": "מהי נקודת ההבדל בין ישיבת יעקב לשלווה?",
+      "fn": "השוואה עניינית מעמיקה המראה כיצד דברי המקור מאירים את מהלך השם משמואל..."
+    },
+    {
+      "cid": "cand-001-04",
+      "sref": "Otzaria:אבני נזר אורח חיים#412",
+      "tier": "ayen_od",
+      "rel": "halachic_bridge",
+      "dh": "דין איסור הנאה",
+      "note": "הגדר ההלכתי באבני נזר המאיר את הבחנת השם משמואל בקדושת הזמן",
+      "fn": "השוואה הלכתית-למדנית מתוך אבני נזר המבארת את ההבחנה בסוגיית המאמר..."
+    }
+  ]
+}
+```
+- **Strictly Forbidden**: `b`, `w`, `biur_he`, `elucidation_woven_he` MUST NOT appear anywhere.
+- **Unpointed Constraints**: `hdr`, `step`, `sub_steps[]`, and `gl[][1]` must contain plain Hebrew text with NO nikud, NO ASCII English letters, and NO verbatim copying of `source_raw`.
+
+### Mode B: `"mode": "delta_gloss"` (Unsplit Existing Corpus Shards)
+
+**Input Item:** `{"id": "...", "mode": "delta_gloss", "hdr": "...", "segs": [...]}`
+**Required Output:** `{"id": "...", "segs": [{"s": 2, "step": "...", "sub_steps": ["..."], "gl": [...]}]}`
+
+---
+
+## 3. Standalone Parallel Authoring (`parallel_author_batches/pabatch_XX.json` -> `parallel_authored/pauthored_XX.json`)
+
+**Output Schema:**
 ```json
 [
   {
-    "id": "miketz-5671-01",
-    "hdr": "חלומות פרעה ופתרון יוסף: חיבור שני העולמות על ידי הצדיק",
-    "sub": "מדוע נכפל חלום פרעה בשני ציורים של פרות ושיבולים ומה חידש יוסף בפתרונו",
-    "sum1": "מבאר ששני חלומות פרעה רומזים לעולם הפירוד ולעולם החיבור ורק יוסף הצדיק בכוח השבת מאחדם.",
-    "mavo": {
-      "sum": "סיכום בהיר ב-3–4 משפטים של פתיחת המאמר, הקושיות, היסוד המרכזי והתירוץ.",
-      "oa": {
-        "ref_he": "בראשית מ״א:א׳",
-        "sref": "Genesis 41:1",
-        "q": "ויהי מקץ שנתים ימים ופרעה חלם"
-      },
-      "k": [
-        {
-          "id": "k1",
-          "lbl": "קושיא א׳",
-          "q": "מדוע הוצרך פרעה לשני חלומות נפרדים של פרות ושיבולים אם שניהם חלום אחד הם?",
-          "in": 2,
-          "out": [2, 3]
-        }
-      ],
-      "yesod": {
-        "st": "היסוד החסידי/מחשבתי המרכזי של המאמר.",
-        "roots": ["תורת סוכטשוב", "מהר\"ל מפראג"],
-        "bridge": {
-          "topic": "אופציונלי: הגדר ההלכתי או דברי האבני נזר שעליהם בנוי המאמר",
-          "src": "שבת כ״א ע״ב / אבני נזר",
-          "trans": "תרגום הגדר ההלכתי ליסוד הפנימי בעבודת ה'."
-        }
-      },
-      "avodah": "הוראה למעשה בעבודת ה' העולה מן המאמר."
-    },
-    "segs": [
-      {
-        "s": 1,
-        "r": "year_header",
-        "rk": [],
-        "b": "מאמר לפרשת מקץ שנת תרע\"א."
-      },
-      {
-        "s": 2,
-        "r": "yesod",
-        "rk": ["k1"],
-        "b": "ביאור בהיר ומדויק בגוף ראשון המבאר כל שלב בסברא ופותח ראשי תיבות.",
-        "w": [
-          ["ויהי מקץ שנתים ימים", "כאשר חלפו שנתיים תמימות למאסרו של יוסף..."],
-          ["ופרעה חלם והנה עומד על היאור", "ראה פרעה בחלומו שהוא ניצב על מקור השפע הטבעי של מצרים..."]
-        ],
-        "kp": "אופציונלי (רק בקטע הקושיא המרכזי): שאלת התבוננות קצרה ללומד."
-      }
-    ],
+    "id": "chanukah-5671-01",
     "pars": [
       {
-        "sref": "Sefat Emet, Genesis, Miketz 5631:1",
-        "s": 2,
-        "dh": "ויהי מקץ שנתים ימים",
-        "rel": "parallel_synthesis",
-        "gq": "כיצד מבאר ה'שפת אמת' את יציאת יוסף מן הבור לאחר שנתיים דווקא?",
-        "fn": "ביאור תמציתי ומדויק של נקודת ההקבלה או המחלוקת מול לשון המקור שבחבילה."
-      }
-    ],
-    "tops": [
-      {
-        "term": "חלומות פרעה ופתרון יוסף",
-        "facet": "yosf_and_shvatim",
-        "cent": "primary_axis",
-        "segs": [2, 3],
-        "ang": "איחוד כוחות הטבע תחת הנהגת הצדיק."
+        "cid": "cand-000-01",
+        "tier": "iyun",
+        "rel": "parshanut_bridge_or_valid_enum",
+        "seg": 2,
+        "dh": "ז' קני המנורה",
+        "gq": "כיצד פותר האור החיים את הקושיא הראשונה?",
+        "fn": "ביאור השוואתי מלא בין מהלך המקור למהלך השם משמואל..."
       }
     ]
   }
 ]
 ```
-
-### Field & Enum Rules for `shem-author`:
-- **Hebrew Only, Unpointed Headers**: `hdr` (`>= 8` chars) and `sub` must contain **zero *nikud*** and zero English words.
-- **Zero Blank / Copy-Paste Fields**: `mavo.sum` (`>= 30` chars), `yesod.st` (`>= 20` chars), `avodah` (`>= 15` chars), `k` (`>= 1` item on multi-segment discourses), `tops` (`>= 1` concise 2–4 word canonical concept term), and every segment's `b` (`biur_he`, strictly distinct from `source_raw` on non-`year_header` segments) are mandatory and enforced by `verify_stage_outputs.py --stage author`.
-- **Clause-Anchored Weave (`w`)**: On substantive segments (`> 180` chars), provide `w: [["anchor_prefix", "biur_clause"], ...]` where each `anchor_prefix` quotes the exact opening 3–6 words of that clause in `source_raw` in strictly ascending order. Do **not** calculate integer character offsets—`assemble_and_merge.py` locates each `anchor_prefix` monotonically in `source_raw` and computes exact `[char_start, char_end]` slices at 0 tokens!
-- **`r` (`discourse_role`)**: `"year_header"`, `"opening_quote"`, `"kushya"`, `"mashal"`, `"yesod"`, `"diyuk"`, `"development"`, `"tirutz"`, `"avodah_application"`, `"chasima"`.
-- **`rel` (`relationship_type`)**: `"lineage_root"`, `"parallel_synthesis"`, `"complementary_angle"`, `"dialectical_contrast"`, `"shared_mashal"`.
-- **`facet` (`facet_id`)**: `"yosf_and_shvatim"`, `"ner_chanukah_and_yavan"`, `"shabbos_and_zmanim"`, `"avodas_hashem_and_nefesh"`, `"metaphysics_and_briah"`, `"halacha_and_lomdus"`.
-- **`pars` Selection Rule**: Pick 0–2 candidates **strictly** from the packet's `c_pars` list (`sref` copied verbatim). Emit `[]` whenever no candidate shares a genuine conceptual mechanism (`conceptual_depth >= 3`).
-- **Zero-Placeholder & Attribution Fidelity Rule (Author + Vague Agents)**: Never invent missing primary texts, never emit synthetic placeholder explanations in place of an excerpt, and never emit generic fallback URLs such as `/texts`. When citing a source outside Sefaria or omitted from local SQLite, record the exact quoted/paraphrased Hebrew anchor from *Shem MiShmuel*, preserve full rabbinic attribution and locus cues in the reference label (work title, section, tractate/parsha/chapter/daf/siman/se'if), and leave resolution/unavailable cataloging to the deterministic pipeline (`external_source_resolver.py` + `unresolved_sources_store.py`).
+- Valid `rel` values: `lineage_root`, `parallel_synthesis`, `complementary_angle`, `dialectical_contrast`, `shared_mashal`, `halachic_bridge`, `self_cross_reference`.
+- Select `1-4` Tier 1 `iyun` cards (`gq` required) and `1-6` Tier 2 `ayen_od` pills (`note` required) per maamar, prioritizing multi-stream variety (Parshanut, Maharsha, Beit Abba/Lomdus, Chassidus, Maharal, Kabbalah/Machshavah, Intra-Shem MiShmuel). Never invent `cid` or `sref`.
 
 ---
 
-## 3. Compact Blind Verifier Schema (`blind_verdicts/verdicts_XX.json`)
+## 4. Two-Tier Blind Verification (`parallel_blind_batches/pbbatch_XX.json` -> `parallel_blind_verdicts/pbverdict_XX.json`)
 
-Input `blind_batches/blind_XX.json` groups items by shared *Shem MiShmuel* passage (`sm_he`) so repeated context is never transmitted twice:
+Each input envelope gives strictly nikud-stripped `sm_ref`, `sm_txt`, `tgt_ref`, `tgt_txt` (with `>= 12%` shuffled Canary Decoys) and NO generator rationale or tier hint.
 
+**Required Output (`pbverdict_XX.json` array element):**
 ```json
-[
-  {
-    "sm_he": "לשון השם משמואל ללא ניקוד...",
-    "items": [
-      { "bid": "bp-0001", "cls": "cit", "sref": "Genesis 41:1", "tgt_he": "ויהי מקץ שנתים ימים..." },
-      { "bid": "bp-0002", "cls": "par", "sref": "Sefat Emet...", "tgt_he": "לשון השפת אמת..." }
-    ]
-  }
-]
+{
+  "id": "pb-0001",
+  "src_claim_he": "תיאור עצמאי של עיקר טענת השם משמואל בקטע",
+  "tgt_claim_he": "תיאור עצמאי של עיקר טענת המקור המוצע",
+  "scores": {
+    "shared_anchor": 2,
+    "conceptual_depth": 4,
+    "pedagogical_value": 2,
+    "total": 8
+  },
+  "notes": "נימוק תמציתי להקבלה או לפסילה"
+}
 ```
-
-`blind-mashgiach` returns a flat JSON array with one object per `bid`:
-
-- **For `cls == "cit"`**:
-  ```json
-  {
-    "bid": "bp-0001",
-    "src_claim": "מה מייחס השם משמואל למקור",
-    "tgt_claim": "מה כתוב בפועל במקור בספריא",
-    "diyuk_ok": true,
-    "girsa": "",
-    "v": "accepted"
-  }
-  ```
-  (`"v"` in `["accepted", "accepted_with_girsa_note", "marked_unconfirmed", "rejected"]`).
-
-- **For `cls == "par"`**:
-  ```json
-  {
-    "bid": "bp-0002",
-    "src_claim": "עצם הסברא והמנגנון בשם משמואל",
-    "tgt_claim": "עצם הסברא והמנגנון במקור היעד",
-    "sc": [2, 4, 2],
-    "note": "נימוק תמציתי בשורה אחת",
-    "v": "accepted"
-  }
-  ```
-  where `"sc"` is `[shared_anchor (0..2), conceptual_depth (0..5), pedagogical_value (0..3)]`.
-  **Hard Gate**: `"v": "accepted"` is permitted **only** when `sc[1] >= 3` AND `sum(sc) >= 7`; otherwise `"v": "rejected"`.
+- **Scoring Rubric**:
+  - `shared_anchor` (`0-2`): `2` = shares specific textual/conceptual anchor or halachic distinction; `1` = general topic overlap; `0` = unrelated.
+  - `conceptual_depth` (`0-5`): `3-5` = illuminates underlying mechanism/kushya (required for Tier 1 `iyun` with `total >= 7`); `2` = helpful supplementary nuance or self-reference (accepted for Tier 2 `ayen_od` with `total >= 6`); `0-1` = superficial keyword match only -> REJECT.
+  - `pedagogical_value` (`0-3`): value to a learner studying this passage.
+  - `total` = sum (`0-10`).
+- **Hard Gate**: Canary false-accept rate `>= 3%` aborts merge automatically.

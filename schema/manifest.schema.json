@@ -100,6 +100,8 @@
         "citations_verified_blind_agent": { "type": "integer", "minimum": 0 },
         "citations_unconfirmed_marked": { "type": "integer", "minimum": 0 },
         "parallels_verified_blind_agent": { "type": "integer", "minimum": 0 },
+        "parallels_tier1_iyun": { "type": "integer", "minimum": 0 },
+        "parallels_tier2_ayen_od": { "type": "integer", "minimum": 0 },
         "parallels_rejected_by_verifier": { "type": "integer", "minimum": 0 },
         "themes_verified_blind_agent": { "type": "integer", "minimum": 0 }
       }

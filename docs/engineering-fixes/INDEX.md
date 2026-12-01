@@ -29,6 +29,9 @@ Every topic document follows a uniform two-tier structure:
 - **[05 — Zero-Token Hebrew Reference Resolver, Non-Classical Blacklist & Canonical Hierarchy](./05-zero-token-hebrew-ref-resolver-and-source-hierarchy.md)**  
   Deterministically formats any English Sefaria locator into complete Rabbinic Hebrew (`Volume II` -> `חלק ב׳`, gematria chapters/verses/*dapim*, en-dash spans) at zero LLM tokens via `scripts/hebrew_ref_resolver.py`, blocks modern/English commentary leaks (`is_non_classical_ref`), enforces `mavo.opening_anchor` book agreement across `96/96` discourses (`sync_opening_anchor`), and maintains canonical reverse-source sorting across `2,605` entries in `data/indexes/sources.json`.
 
+- **[16 — Seven-Strata Parallel Retrieval, Local CPU Dense E5 Embeddings & Two-Tier UI](./16-seven-strata-parallel-retrieval-dense-embeddings-and-two-tier-ui.md)**  
+  Expands `local_db/sefaria.sqlite` across `7` Classical/Chassidic/Lomdus strata and all `68` *Shem MiShmuel* volumes (`204,546` Sefaria segments, `117,940` co-citations, `115,555` external passages, `2,722` intra-sefer units, and `28,932` balanced float16 `intfloat/multilingual-e5-small` embeddings at `32.4 pass/s`), runs 6-channel hybrid retrieval with B-tree range seeks and MMR diversity (`scripts/parallel_retriever.py`), passes stateless `blind-mashgiach` verification (`710/710` verdicts, `0/88 = 0.00%` Canary false-accepts), and merges `434` verified Two-Tier parallels (`264` Tier 1 `iyun` + `170` Tier 2 `ayen_od`) across all `9` streams with stream filters, `?parallel=<pid>` drawers, and in-app cross-sefer navigation.
+
 ### 3. Citation Extraction, Vague Attribution & Stateless Blind Verification
 
 - **[06 — Cue-Partitioned Citation Zones & Bigram-Centered Excerpt Retrieval](./06-cue-partitioned-zones-and-bigram-excerpt-centering.md)**  
@@ -56,6 +59,8 @@ Every topic document follows a uniform two-tier structure:
 
 - **[14 — Multi-Provider External Source Resolution, License Attribution & Unavailable-Source UX](./14-multi-provider-external-sources-and-unavailable-source-ux.md)**  
   Removes synthetic placeholder excerpts and generic Sefaria fallback URLs (`0` remaining), adds multi-provider resolution across enhanced Sefaria rescue, Hebrew Wikisource, unzipped Dicta Library `.zip` archives (`displayName` catalog), and Otzaria (`114,190` Sefaria SQLite segments + `115,555` external passages, promoting `14` citations deterministically under localized sliding-window matching), indexes `226` still-unavailable citations (`115` unique sources) in `data/unresolved_sources.json` with `local_db/external_source_overrides.json` + `scripts/apply_external_source_fixes.py`, resolves per-item & manifest source licenses (`scripts/source_license_resolver.py`, `2,619` sourced items), and renders a dedicated "Source Text Unavailable" drawer and license attribution UI.
+- **[15 — Multi-Maamar Chapter Splitting & Option C Single-Pass Marginal Glosses](./15-multi-maamar-splitting-and-option-c-single-pass.md)**  
+  Splits bundled Sefaria year/date chapters into standalone individual discourses via `scripts/maamar_splitter.py` (expanding *Vayeshev* and *Chanukah* from `96` raw chapters to `159` standalone shards with `0` consonant mutations across `76,231/76,231` vocalizable tokens, `0` orphans, and chapter sibling links in `data/toc.json`), removes redundant `biur_he` / `elucidation_woven_he` / `b_sents` prose (`0` remaining), and introduces concise unpointed Hebrew marginal glosses (`step_he` on `539/539` body segments + `955/955` split sub-paragraphs) and `658` surgical inline phrase glosses (`glosses_he`) rendered in the responsive RTL margin/eyebrow UI with Pure and *Kinyan* mode gating.
 
 ### 5. Token Economics, Pipeline Safeguards & Engineering Workflow
 
@@ -69,7 +74,7 @@ Every topic document follows a uniform two-tier structure:
 Per Rule 4 of [AGENTS.md](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/AGENTS.md), this knowledge base must stay current as new fixes, range assemblies, scripts, or UI improvements are developed:
 
 1. **Extend an Existing Topic vs. Create a New Note**:
-   - If you refine or extend an existing mechanism (e.g., adding new homograph rules in `nikud_aligner.py`, new reference mappings in `hebrew_ref_resolver.py`, or UI rendering improvements in `web/app.js`), update the relevant numbered file `01`–`14` **and** refresh its summary line in `INDEX.md`.
+   - If you refine or extend an existing mechanism (e.g., adding new homograph rules in `nikud_aligner.py`, new reference mappings in `hebrew_ref_resolver.py`, or UI rendering improvements in `web/app.js`), update the relevant numbered file `01`–`16` **and** refresh its summary line in `INDEX.md`.
    - If you introduce a genuinely new subsystem bug fix, algorithm, schema capability, or pipeline safeguard, add the next sequential file `NN-<kebab-case-slug>.md` using the required top layout (`## Summary` first, `## Details` below) and add its summary and link under the matching category in `INDEX.md`.
 2. **Enforce Documentation Standards Automatically**:
    - Write clear **English** plain text/Markdown with zero `$...$` or `$$...$$` LaTeX math delimiters (use Hebrew only inside backticks/blockquotes for illustrative corpus examples).

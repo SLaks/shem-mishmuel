@@ -1,8 +1,8 @@
 # Shem MiShmuel (*שם משמואל*) — Interactive Elucidated Sefer & Verified Dataset
 
-An interactive Hebrew web edition and blind-verified structured JSON dataset of **Shem MiShmuel** (R' Shmuel Bornsztain of Sochatchov, 1910–1926 / תר״ע–תרפ״ו), currently covering all **96 discourses** of **Parshas Vayeshev** (15 discourses) and **Chanukah** (81 discourses).
+An interactive Hebrew web edition and blind-verified structured JSON dataset of **Shem MiShmuel** (R' Shmuel Bornsztain of Sochatchov, 1910–1926 / תר״ע–תרפ״ו), currently covering all **159 discourses** of **Parshas Vayeshev** (57 discourses) and **Chanukah** (102 discourses) split from 96 multi-discourse Sefaria year chapters.
 
-Inspired by the [Gallop Systems study (*Can an AI Reverse-Engineer a Sefer?*)](https://gallopsystems.com/articles/can-ai-reverse-engineer-a-sefer), this project pairs an authentic five-part elucidated *sefer* presentation with a local hybrid Sefaria search engine (`SQLite FTS5 + Co-Citation Graph + TF-IDF`) and a stateless **Context-Free Verification Agent** (`blind-mashgiach`).
+Inspired by the [Gallop Systems study (*Can an AI Reverse-Engineer a Sefer?*)](https://gallopsystems.com/articles/can-ai-reverse-engineer-a-sefer), this project pairs an authentic elucidated *sefer* presentation (featuring non-destructive modern punctuation and concise per-paragraph marginal glosses) with a 7-strata local Sefaria + Open-Library search engine (`SQLite FTS5 + Co-Citation Graph + Local CPU Dense E5 Embeddings`) and a stateless **Context-Free Verification Agent** (`blind-mashgiach`).
 
 ---
 
@@ -38,28 +38,28 @@ The static web app uses root-absolute `/` asset paths, pairs a `web/router.js` c
 
 | Metric | Count | Notes |
 | :--- | ---: | :--- |
-| **Sections Assembled** | `2` | *Parshas Vayeshev* (`15`) + *Chanukah* (`81`) |
-| **Total Discourses (*Maamarim*)** | `96` | Years `תרע"א`–`תרפ"ה` (`5671–5685`) |
-| **Vocalized & Elucidated Segments** | `635` | `82,314` words; `76,231/76,231` (`100.00%`) vocalizable coverage; `0` consonant mutations |
-| **Local Multi-Provider Index** | `114,190` | Sefaria SQLite (`114,190` segments: complete 39-book Tanach + cited/rescued works) + `115,555` Wikisource / Dicta / Otzaria passages |
-| **Grounded & Audited Citations** | `2,796` | `593` deterministic exact + `1,977` blind-verified (`503` *girsa*-noted) + `226` unavailable (`data/unresolved_sources.json`) |
-| **Verified Chassidic & Maharal Parallels** | `49` | Accepted at `conceptual_depth >= 3` and `total >= 7/10` (`146` rejected incl. `8/8` Canaries) |
-| **Reversible Punctuation & Splits** | `7,327` / `955` | `7,327` modern `punct_edits` across `539` body segments; `955` lockstep `sub_segments` across `228` segments |
-| **Indexed Hebrew Topics & Concepts** | `221` | Canonical concept clusters across 6 facets + Questions & Halacha Bridges |
-| **Intra-Sefer Thematic Pathways** | `15` | Multi-year thematic constellations across *Vayeshev* & *Chanukah* |
+| **Sections Assembled** | `2` | *Parshas Vayeshev* (`57`) + *Chanukah* (`102`) |
+| **Total Discourses (*Maamarim*)** | `159` | Years `תרע"א`–`תרפ"ה` (`5671–5685`), split per individual discourse |
+| **Vocalized & Glossed Segments** | `635` | `82,314` words; `76,231/76,231` (`100.00%`) vocalizable coverage; `539` body `step_he` + `658` `glosses_he` (`0` `biur_he`) |
+| **Local Multi-Provider & E5 Index** | `204,546` | Sefaria SQLite (`204,546` segments across 7 strata) + `115,555` Wikisource / Dicta / Otzaria passages + `2,722` SM units + `28,932` E5 embeddings |
+| **Grounded & Audited Citations** | `2,796` | `593` deterministic exact + `1,977` blind-verified + `226` unavailable (`data/unresolved_sources.json`); `3,004` reverse source entries |
+| **Verified Chassidic & Maharal Parallels** | `434` | Two-Tier across 9 streams (`264` Tier 1 *Iyunim* + `170` Tier 2 *Ayen Od*); `0/88` (`0.00%`) Canary false-accepts |
+| **Reversible Punctuation & Splits** | `7,327` / `955` | `7,327` modern `punct_edits` across `539` body segments; `955` lockstep `sub_segments` (`955` `step_he`) across `228` segments |
+| **Indexed Hebrew Topics & Concepts** | `415` | Canonical concept clusters across 6 facets + Questions & Halacha Bridges |
+| **Intra-Sefer Thematic Pathways** | `24` | Multi-year thematic constellations across *Vayeshev* & *Chanukah* |
 
 ---
 
 ## Key Features
 
-- **Multi-Axis Table of Contents (`data/toc.json`)**: Browse and filter by **Parsha / Moed**, **Hebrew Year (`תרע"א`–`תרפ"ה`)** with historical context, **Special Occasions & Arba Parshiyos** (*Shabbos Chanukah*, *Rosh Chodesh Tevet*, *Zot Chanukah*, *Erev/Motzaei Shabbos*, *Brit Milah*, *Nights 1–8*, and *Arba Parshiyos*), or **Synthesized Maamar Headers**.
+- **Multi-Axis Table of Contents (`data/toc.json`)**: Browse and filter by **Parsha / Moed**, **Hebrew Year (`תרע"א`–`תרפ"ה`)** with historical context, **Special Occasions & Arba Parshiyos** (*Shabbos Chanukah*, *Rosh Chodesh Tevet*, *Zot Chanukah*, *Erev/Motzaei Shabbos*, *Brit Milah*, *Nights 1–8*, and *Arba Parshiyos*), or **Synthesized Maamar Headers** across individually split discourses with sibling navigation.
 - **Lockstep 5-Part Sefer Anatomy (`data/maamarim/{section}/{maamar_id}.json`)**:
-  1. Synthesized unpointed Hebrew title & occasion metadata.
-  2. *Mavo* route-map with interactive *Kushya → Tirutz* jump cards, *Core Yesod*, *Halacha-to-Chassidus* bridge (e.g., *Avnei Nezer* lomdus), and *Avodah* takeaway.
-  3. Vocalized Piotrków source text (`source_nikud`) with hover *rashei tevos* expansion (`5,737` acronyms), full-phrase citation underlines with bidirectional footnote sync, and a non-destructive `פיסוק` / `Punctuation` toggle activating modern punctuation and lockstep sub-segment paragraphs paired with clear first-person Hebrew elucidation (`biur_he`).
-  4. Two-column *He'arot u'Marei Mekomos* with deep Sefaria / external provider links, textual *girsa* notes, source license & edition attribution bars, and a dedicated "Source Text Unavailable" drawer displaying highlighted discourse context, captured attribution/catalog details, checked repositories, unverified partial leads, and direct search links (`data/unresolved_sources.json`, manually fixable via `local_db/external_source_overrides.json` + `scripts/apply_external_source_fixes.py`).
-  5. Boxed *Iyunim veHashva'ot* connecting each *yesod* to *Sefat Emet*, *Kedushat Levi*, *Chiddushei HaRim*, *Noam Elimelech*, *Pri Tzaddik*, *Mei HaShiloach*, *Bnei Yissaschar*, and *Maharal* with source edition and license attribution.
-- **Active *Kinyan* Study Mode**: Toggle between full elucidation (`מבואר`), pure vocalized source (`לשון הקודש בלבד`), and *Kinyan* mode (`מצב קנין`), which veils the *Mavo* and *Biur* behind reflection prompts to preserve independent *ameilus*.
+  1. Synthesized unpointed Hebrew title, discourse metadata, and split-sibling switcher.
+  2. *Mavo* route-map with interactive *Kushya → Tirutz* jump cards, *Core Yesod*, *Halacha-to-Chassidus* bridge (*Avnei Nezer* / *Sefat Emet* / *Maharal* lomdus), and *Avodah* takeaway.
+  3. Vocalized Piotrków source text (`source_nikud`) with hover *rashei tevos* expansion (`5,737` acronyms), full-phrase citation underlines with bidirectional footnote sync, non-destructive `פיסוק` / `Punctuation` toggle activating modern punctuation and lockstep `sub_segments`, concise unpointed marginal paragraph glosses (`step_he`: `539` body + `955` split sub-paragraphs), and surgical inline phrase gloss strips (`glosses_he`: `658` entries, zero `biur_he` paraphrase prose).
+  4. Two-column *He'arot u'Marei Mekomos* with deep Sefaria / external provider links, textual *girsa* notes, source license & edition attribution bars, Tier 2 inline *Ayen Od* pills (`?parallel=<pid>`), and a dedicated "Source Text Unavailable" drawer displaying highlighted discourse context, captured attribution/catalog details, checked repositories, unverified partial leads, and direct search links (`data/unresolved_sources.json`, manually fixable via `local_db/external_source_overrides.json` + `scripts/apply_external_source_fixes.py`).
+  5. Boxed Two-Tier *Iyunim veHashva'ot* (`264` Tier 1 cards + `170` Tier 2 pills = `434` verified parallels) with conceptual stream filters spanning *Kotzk / Gur / Peshischa*, *Izhbitz / Radzin / Lublin*, *Sochatchov / Avnei Nezer*, *Maharal*, *Classic Chassidus*, *Lomdus & Halacha*, *Kabbalah & Rishonim*, *Parshanut & Aggadah*, and *Intra-Sefer Shem MiShmuel* cross-links with source edition and license attribution (`4,538` total audit records).
+- **Active *Kinyan* Study Mode**: Toggle between glossed reading (`מבואר`), pure vocalized source (`לשון הקודש בלבד`, hiding marginal/phrase glosses), and *Kinyan* mode (`מצב קנין`), which veils the *Mavo*, marginal/phrase glosses, and *Iyunim* synthesis behind reflection prompts to preserve independent *ameilus*.
 - **Bilingual UI Labels (`עב | EN`)**: Switch all UI chrome, navigation tabs, study controls, ToC groupings, role/stream badges, external source labels, filter pills, drawers, and modals between Hebrew and English (persisted in `localStorage`, shortcut `L`) while keeping the *sefer* text in authentic Rabbinic Hebrew.
 - **Dual Indexes & Thematic Constellations**:
   - **Topics, Questions & Halacha Bridges** (`data/indexes/topics.json`)

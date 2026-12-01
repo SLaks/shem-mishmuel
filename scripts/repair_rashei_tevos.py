@@ -40,24 +40,14 @@ CORRUPT_SUBSTRINGS = (
 )
 
 
-def _biur_window(raw: str, start: int, biur: str) -> str:
-    if len(biur) <= 150:
-        return biur
-    ratio = start / max(1, len(raw))
-    center = int(ratio * len(biur))
-    lo = max(0, center - 75)
-    hi = min(len(biur), lo + 150)
-    if lo > 0:
-        sp = biur.find(" ", lo)
-        if sp != -1 and sp < lo + 25:
-            lo = sp + 1
-    if hi < len(biur):
-        sp = biur.rfind(" ", lo, hi)
-        if sp != -1 and sp > hi - 25:
-            hi = sp
-    prefix = "..." if lo > 0 else ""
-    suffix = "..." if hi < len(biur) else ""
-    return f"{prefix}{biur[lo:hi]}{suffix}"
+def _context_hint(seg: dict[str, Any], mavo: dict[str, Any]) -> str:
+    parts = [seg.get("step_he") or ""]
+    for sb in (seg.get("editorial") or {}).get("sub_segments", []):
+        if sb.get("step_he"):
+            parts.append(sb["step_he"])
+    if mavo.get("summary_he"):
+        parts.append(mavo["summary_he"])
+    return " | ".join(p for p in parts if p)[:220]
 
 
 def _marked_raw_window(raw: str, start: int, end: int) -> str:
@@ -81,10 +71,11 @@ def collect_corpus_inventory() -> dict[str, Any]:
     for p in shards:
         doc = json.loads(p.read_text(encoding="utf-8"))
         mid = doc["maamar_id"]
+        mavo = doc.get("mavo") or {}
         for seg in doc["segments"]:
             sidx = seg["seg_index"]
             raw = seg["source_raw"]
-            biur = seg.get("biur_he", "")
+            ctx_h = _context_hint(seg, mavo)
 
             for m in rtr.GERSHAYIM_RE.finditer(raw):
                 start, end = m.start(), m.end()
@@ -115,7 +106,7 @@ def collect_corpus_inventory() -> dict[str, Any]:
                         "norm_abbr": ntok,
                         "allowed_options": poly_opts,
                         "raw_context": _marked_raw_window(raw, start, end),
-                        "biur_hint": _biur_window(raw, start, biur),
+                        "context_hint": ctx_h,
                     })
                 else:
                     unknown_g2.append((ntok, mid, sidx, start, _marked_raw_window(raw, start, end)))
@@ -139,7 +130,7 @@ def collect_corpus_inventory() -> dict[str, Any]:
                         "norm_abbr": ntok,
                         "allowed_options": poly_opts,
                         "raw_context": _marked_raw_window(raw, start, end),
-                        "biur_hint": _biur_window(raw, start, biur),
+                        "context_hint": ctx_h,
                     })
                 else:
                     geresh_skip_counts[ntok] += 1
@@ -228,7 +219,7 @@ def run_prepare_batches() -> int:
             "abbr": it["abbr"],
             "allowed_options": it["allowed_options"],
             "raw_context": it["raw_context"],
-            "biur_hint": it["biur_hint"],
+            "context_hint": it["context_hint"],
         })
 
     (BATCHES_DIR / "rtbatch_meta.json").write_text(
