@@ -167,7 +167,7 @@ const UI_STRINGS = {
     modeElucidated: "מהדורה מבוארת",
     modeElucidatedTitle: "מקור מנוקד וביאור משולב צמוד לכל קטע",
     modePure: "מקור בלבד",
-    modePureTitle: "צורת הדף הנקייה עם פתיחת ראשי תיבות במעבר עכבר",
+    modePureTitle: "צורת הדף הנקייה עם פתיחת ראשי תיבות וביאור מונחים במעבר עכבר",
     modeKinyan: "מצב קנין (יגיעה)",
     modeKinyanTitle: "מצב בית מדרש ליגיעה עצמית: חשיפה הדרגתית של הקושיות, היסוד והביאור",
     printBtn: "🖨 הדפס דף לימוד",
@@ -190,6 +190,7 @@ const UI_STRINGS = {
     openSegBiur: "פתח ביאור לקטע זה",
     kinyanSegPromptPrefix: "שאלת התבוננות ליגיעה עצמית:",
     revealSegBiur: "חשוף ביאור הקטע",
+    popoverAbbrTag: "ר״ת:",
     sefariaSegLink: "ספריא ↗",
     sefariaSegTitle: "פתח קטע זה בספריא",
     segPermalinkTitle: (segG) => `קישור ישיר לקטע ${segG}`,
@@ -364,7 +365,7 @@ const UI_STRINGS = {
     modeElucidated: "Elucidated Edition",
     modeElucidatedTitle: "Vocalized source text paired lockstep with paragraph-by-paragraph elucidation",
     modePure: "Source Text Only",
-    modePureTitle: "Clean sefer page with hover abbreviation expansion and on-demand elucidation",
+    modePureTitle: "Clean sefer page with hover abbreviation & term-gloss popovers and on-demand elucidation",
     modeKinyan: "Kinyan Mode (Active)",
     modeKinyanTitle: "Beit Midrash active study mode: progressively reveal questions, core principle, and elucidation",
     printBtn: "🖨 Print Study Sheet",
@@ -387,6 +388,7 @@ const UI_STRINGS = {
     openSegBiur: "Show Elucidation",
     kinyanSegPromptPrefix: "Reflection Prompt:",
     revealSegBiur: "Reveal Segment Elucidation",
+    popoverAbbrTag: "Abbr:",
     sefariaSegLink: "Sefaria ↗",
     sefariaSegTitle: "Open this segment on Sefaria.org",
     segPermalinkTitle: (_segG, segN) => `Direct link to Segment ${segN}`,
@@ -1269,38 +1271,184 @@ function applyTheme(theme, persist = false) {
   }
 }
 
-let activeRtEl = null;
+let activePopoverTrigger = null;
+let activePopoverKey = null;
+let activePopoverPinned = false;
+let activeRtId = null;
+let activeGlossId = null;
+let glossPulseTimer = null;
+let glossPulseId = null;
 
-function hideRtPopover() {
-  if (activeRtEl) {
-    activeRtEl.classList.remove("rt-active");
-    activeRtEl = null;
+function cssEscapeId(id) {
+  if (typeof CSS !== "undefined" && typeof CSS.escape === "function") {
+    return CSS.escape(id);
   }
-  const pop = document.getElementById("rt-popover");
-  if (pop) pop.classList.add("hidden");
+  return String(id).replace(/["\\]/g, "\\$&");
 }
 
-function showRtPopover(el) {
-  const pop = document.getElementById("rt-popover");
-  if (!pop || !el) return;
-  const text = el.dataset.expanded;
-  if (!text) return;
+function getInlineAnnotationTarget(el) {
+  if (!el || typeof el.closest !== "function") return null;
+  const rtEl = el.closest(".rt-abbr");
+  const glossEl = el.closest(".term-gloss");
+  if (!rtEl && !glossEl) return null;
 
-  if (activeRtEl === el && !pop.classList.contains("hidden")) {
+  const rtId = rtEl?.dataset.rtId || null;
+  const rtText = rtEl?.dataset.expanded || "";
+  const glossId = glossEl?.dataset.glossId || null;
+  const glossPhrase = glossEl?.dataset.glossPhrase || "";
+  const glossText = glossEl?.dataset.gloss || "";
+  if (!rtText && !glossText) return null;
+
+  return {
+    rtEl,
+    glossEl,
+    anchorEl: rtEl || glossEl,
+    rtId,
+    rtText,
+    glossId,
+    glossPhrase,
+    glossText,
+    key: `${rtId || ""}|${glossId || ""}`,
+  };
+}
+
+function setGroupHighlight(rtId, glossId, { active = false, hover = false } = {}) {
+  const sheet = document.getElementById("sefer-sheet");
+  if (!sheet) return;
+  if (rtId) {
+    sheet.querySelectorAll(`.rt-abbr[data-rt-id="${cssEscapeId(rtId)}"]`).forEach((node) => {
+      node.classList.toggle("rt-active", active);
+      node.classList.toggle("rt-hover", hover);
+    });
+  }
+  if (glossId) {
+    sheet.querySelectorAll(`[data-gloss-id="${cssEscapeId(glossId)}"]`).forEach((node) => {
+      node.classList.toggle("gloss-active", active);
+      node.classList.toggle("gloss-hover", hover);
+    });
+  }
+}
+
+function getAnchorRect(el, point = null) {
+  const rects =
+    typeof el.getClientRects === "function"
+      ? Array.from(el.getClientRects()).filter((r) => r.width > 0 || r.height > 0)
+      : [];
+  if (!rects.length) {
+    return el.getBoundingClientRect();
+  }
+  if (point && Number.isFinite(point.x) && Number.isFinite(point.y)) {
+    const hit = rects.find(
+      (r) => point.x >= r.left - 2 && point.x <= r.right + 2 && point.y >= r.top - 4 && point.y <= r.bottom + 4
+    );
+    if (hit) return hit;
+    let best = rects[0];
+    let bestDist = Infinity;
+    for (const r of rects) {
+      const dy = point.y < r.top ? r.top - point.y : point.y > r.bottom ? point.y - r.bottom : 0;
+      const dx = point.x < r.left ? r.left - point.x : point.x > r.right ? point.x - r.right : 0;
+      const dist = dy * 1000 + dx;
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = r;
+      }
+    }
+    return best;
+  }
+  return rects[0];
+}
+
+function hideRtPopover() {
+  if (activePopoverTrigger) {
+    activePopoverTrigger.removeAttribute("aria-describedby");
+  }
+  if (activeRtId || activeGlossId) {
+    setGroupHighlight(activeRtId, activeGlossId, { active: false, hover: false });
+  }
+  activePopoverTrigger = null;
+  activePopoverKey = null;
+  activePopoverPinned = false;
+  activeRtId = null;
+  activeGlossId = null;
+
+  const pop = document.getElementById("rt-popover");
+  if (pop) {
+    pop.classList.add("hidden");
+    pop.classList.remove("is-gloss", "is-combined");
+  }
+}
+
+function showInlinePopover(el, { pin = false, point = null } = {}) {
+  const pop = document.getElementById("rt-popover");
+  const target = getInlineAnnotationTarget(el);
+  if (!pop || !target) return;
+
+  if (pin && activePopoverPinned && activePopoverKey === target.key && !pop.classList.contains("hidden")) {
     hideRtPopover();
     return;
   }
+  if (
+    !pin &&
+    !activePopoverPinned &&
+    activePopoverKey === target.key &&
+    activePopoverTrigger === target.anchorEl &&
+    !pop.classList.contains("hidden")
+  ) {
+    return;
+  }
 
-  if (activeRtEl) activeRtEl.classList.remove("rt-active");
-  activeRtEl = el;
-  el.classList.add("rt-active");
+  if (activePopoverTrigger && activePopoverTrigger !== target.anchorEl) {
+    activePopoverTrigger.removeAttribute("aria-describedby");
+  }
+  if (activeRtId || activeGlossId) {
+    setGroupHighlight(activeRtId, activeGlossId, { active: false, hover: false });
+  }
 
-  pop.textContent = text;
+  activePopoverTrigger = target.anchorEl;
+  activePopoverKey = target.key;
+  activePopoverPinned = Boolean(pin);
+  activeRtId = target.rtId;
+  activeGlossId = target.glossId;
+
+  target.anchorEl.setAttribute("aria-describedby", "rt-popover");
+  setGroupHighlight(activeRtId, activeGlossId, {
+    active: activePopoverPinned,
+    hover: !activePopoverPinned,
+  });
+
+  const hasRt = Boolean(target.rtText);
+  const hasGloss = Boolean(target.glossText);
+  pop.classList.toggle("is-gloss", hasGloss);
+  pop.classList.toggle("is-combined", hasRt && hasGloss);
+
+  if (hasRt && hasGloss) {
+    const dict = t();
+    pop.innerHTML = `
+      <div class="rt-popover-row rt-popover-rt-row" dir="rtl">
+        <span class="rt-popover-tag" ${uiDirAttr()}>${esc(dict.popoverAbbrTag)}</span>
+        <span class="rt-popover-rt-text">${esc(target.rtText)}</span>
+      </div>
+      <div class="rt-popover-row rt-popover-gloss-row" dir="rtl">
+        ${target.glossPhrase ? `<span class="rt-popover-gloss-phrase">${esc(target.glossPhrase)}</span>` : ""}
+        <span class="rt-popover-gloss-text">${esc(target.glossText)}</span>
+      </div>
+    `;
+  } else if (hasGloss) {
+    pop.innerHTML = `
+      <div class="rt-popover-row rt-popover-gloss-row" dir="rtl">
+        ${target.glossPhrase ? `<span class="rt-popover-gloss-phrase">${esc(target.glossPhrase)}</span>` : ""}
+        <span class="rt-popover-gloss-text">${esc(target.glossText)}</span>
+      </div>
+    `;
+  } else {
+    pop.textContent = target.rtText;
+  }
+
   pop.style.left = "-9999px";
   pop.style.top = "-9999px";
   pop.classList.remove("hidden");
 
-  const elRect = el.getBoundingClientRect();
+  const elRect = getAnchorRect(target.anchorEl, point);
   const popRect = pop.getBoundingClientRect();
   const pad = 12;
   const gap = 8;
@@ -1317,6 +1465,34 @@ function showRtPopover(el) {
 
   pop.style.left = `${Math.round(left)}px`;
   pop.style.top = `${Math.round(top)}px`;
+}
+
+function pulseGlossGroup(glossId) {
+  const sheet = document.getElementById("sefer-sheet");
+  if (!sheet || !glossId) return;
+  if (glossPulseTimer) {
+    clearTimeout(glossPulseTimer);
+    glossPulseTimer = null;
+  }
+  if (glossPulseId) {
+    sheet.querySelectorAll(`[data-gloss-id="${cssEscapeId(glossPulseId)}"]`).forEach((node) => {
+      node.classList.remove("gloss-pulse");
+    });
+  }
+  glossPulseId = glossId;
+  sheet.querySelectorAll(`[data-gloss-id="${cssEscapeId(glossId)}"]`).forEach((node) => {
+    node.classList.add("gloss-pulse");
+  });
+  glossPulseTimer = setTimeout(() => {
+    if (glossPulseId) {
+      document
+        .getElementById("sefer-sheet")
+        ?.querySelectorAll(`[data-gloss-id="${cssEscapeId(glossPulseId)}"]`)
+        .forEach((node) => node.classList.remove("gloss-pulse"));
+    }
+    glossPulseId = null;
+    glossPulseTimer = null;
+  }, 1400);
 }
 
 function syncTopBarHeight() {
@@ -2540,7 +2716,8 @@ function renderAnnotatedMakorHtml(
     citEndMap.get(ce).push(c);
   }
 
-  const rawRtSpans = [...(seg.rashei_tevos || [])]
+  const rawRtSpans = (seg.rashei_tevos || [])
+    .map((rt, idx) => ({ ...rt, _rtId: `s${seg.seg_index}-rt${idx}` }))
     .filter((rt) => rt.char_start >= rStart && rt.char_end > rt.char_start && rt.char_end <= rEnd)
     .sort((a, b) => a.char_start - b.char_start);
   const rtSpans = [];
@@ -2549,6 +2726,24 @@ function renderAnnotatedMakorHtml(
     if (rt.char_start >= lastRtEnd) {
       rtSpans.push(rt);
       lastRtEnd = rt.char_end;
+    }
+  }
+
+  const rawGlossSpans = (seg.glosses_he || [])
+    .map((g, idx) => ({
+      ...g,
+      _glossId: `s${seg.seg_index}-g${idx}`,
+      gs: Math.max(rStart, Math.min(rEnd, g.char_start)),
+      ge: Math.max(rStart, Math.min(rEnd, g.char_end)),
+    }))
+    .filter((g) => g.ge > g.gs)
+    .sort((a, b) => a.gs - b.gs);
+  const glossSpans = [];
+  let lastGlossEnd = rStart;
+  for (const g of rawGlossSpans) {
+    if (g.gs >= lastGlossEnd) {
+      glossSpans.push(g);
+      lastGlossEnd = g.ge;
     }
   }
 
@@ -2585,6 +2780,10 @@ function renderAnnotatedMakorHtml(
     boundSet.add(rt.char_start);
     boundSet.add(rt.char_end);
   }
+  for (const g of glossSpans) {
+    boundSet.add(g.gs);
+    boundSet.add(g.ge);
+  }
   for (const [rp, obj] of replaceAtStart.entries()) {
     boundSet.add(rp);
     boundSet.add(obj.end);
@@ -2619,6 +2818,9 @@ function renderAnnotatedMakorHtml(
   emitSupAt(rStart);
   emitAfterSupInsertsAt(rStart);
 
+  const seenRtTab = new Set();
+  const seenGlossTab = new Set();
+
   for (let k = 0; k < bounds.length - 1; k++) {
     const bStart = bounds[k];
     const bEnd = bounds[k + 1];
@@ -2635,8 +2837,19 @@ function renderAnnotatedMakorHtml(
     }
 
     const rt = rtSpans.find((r) => r.char_start <= bStart && bEnd <= r.char_end);
+    let addRtTab = false;
     if (rt) {
-      innerHtml = `<span class="rt-abbr" tabindex="0" data-expanded="${esc(rt.expanded_he)}">${innerHtml}</span>`;
+      addRtTab = !seenRtTab.has(rt._rtId);
+      if (addRtTab) seenRtTab.add(rt._rtId);
+      innerHtml = `<span class="rt-abbr"${addRtTab ? ' tabindex="0"' : ""} title="" data-rt-id="${esc(rt._rtId)}" data-expanded="${esc(rt.expanded_he)}">${innerHtml}</span>`;
+    }
+
+    const gloss = glossSpans.find((g) => g.gs <= bStart && bEnd <= g.ge);
+    if (gloss) {
+      const addGlossTab = !seenGlossTab.has(gloss._glossId) && (!rt || (!addRtTab && gloss.ge <= rt.char_end));
+      if (addRtTab || addGlossTab) seenGlossTab.add(gloss._glossId);
+      const rtOverlapClass = rt ? " term-gloss-has-rt" : "";
+      innerHtml = `<span class="term-gloss${rtOverlapClass}"${addGlossTab ? ' tabindex="0"' : ""} title="" data-gloss-id="${esc(gloss._glossId)}" data-gloss-phrase="${esc(gloss.phrase_he)}" data-gloss="${esc(gloss.gloss_he)}">${innerHtml}</span>`;
     }
 
     const activeCits = normCits.filter((nc) => nc.cs <= bStart && bEnd <= nc.ce);
@@ -2704,6 +2917,7 @@ function renderLabeledHebrewCard(cardClass, labelText, hebrewBodyHtml) {
 function renderSeferSheet() {
   const m = state.currentMaamar;
   if (!m) return;
+  hideRtPopover();
   const dict = t();
   const dirAttr = uiDirAttr();
   const roleMap = ROLE_LABELS[state.uiLang] || ROLE_LABELS.he;
@@ -3205,21 +3419,6 @@ function renderSeferSheet() {
       if (sup.dataset.citId === cid) sup.classList.toggle("cit-hover", active);
     });
   };
-
-  sheet.querySelectorAll(".rt-abbr").forEach((rtEl) => {
-    rtEl.addEventListener("click", (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      showRtPopover(rtEl);
-    });
-    rtEl.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        e.stopPropagation();
-        showRtPopover(rtEl);
-      }
-    });
-  });
 
   sheet.querySelectorAll("[data-cit-id]").forEach((el) => {
     el.addEventListener("mouseenter", () => {
@@ -4478,8 +4677,121 @@ function bindGlobalEvents() {
     }
   });
 
+  const sheetEl = document.getElementById("sefer-sheet");
+  if (sheetEl) {
+    sheetEl.addEventListener("pointerover", (e) => {
+      if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+      const trigger = e.target.closest?.(".rt-abbr, .term-gloss");
+      if (trigger) {
+        if (!activePopoverPinned) {
+          showInlinePopover(trigger, { pin: false, point: { x: e.clientX, y: e.clientY } });
+        }
+        return;
+      }
+      const chip = e.target.closest?.(".seg-gloss-chip[data-gloss-id]");
+      if (chip) {
+        const chipId = chip.dataset.glossId;
+        sheetEl.querySelectorAll(`[data-gloss-id="${cssEscapeId(chipId)}"]`).forEach((node) => {
+          node.classList.add("gloss-hover");
+        });
+      }
+    });
+
+    sheetEl.addEventListener("pointerout", (e) => {
+      if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+      const fromTrigger = e.target.closest?.(".rt-abbr, .term-gloss");
+      if (fromTrigger) {
+        if (!activePopoverPinned) {
+          const toTrigger = e.relatedTarget?.closest?.(".rt-abbr, .term-gloss");
+          if (!toTrigger) {
+            hideRtPopover();
+          }
+        }
+        return;
+      }
+      const fromChip = e.target.closest?.(".seg-gloss-chip[data-gloss-id]");
+      if (fromChip) {
+        const toChip = e.relatedTarget?.closest?.(".seg-gloss-chip[data-gloss-id]");
+        if (toChip !== fromChip) {
+          const chipId = fromChip.dataset.glossId;
+          sheetEl.querySelectorAll(`[data-gloss-id="${cssEscapeId(chipId)}"]`).forEach((node) => {
+            node.classList.remove("gloss-hover");
+          });
+        }
+      }
+    });
+
+    sheetEl.addEventListener("focusin", (e) => {
+      if (activePopoverPinned) return;
+      const trigger = e.target.closest?.(".rt-abbr, .term-gloss");
+      if (trigger && trigger.matches(":focus-visible")) {
+        showInlinePopover(trigger, { pin: false });
+      }
+    });
+
+    sheetEl.addEventListener("focusout", (e) => {
+      if (activePopoverPinned) return;
+      const fromTrigger = e.target.closest?.(".rt-abbr, .term-gloss");
+      if (!fromTrigger) return;
+      const toTrigger = e.relatedTarget?.closest?.(".rt-abbr, .term-gloss");
+      if (!toTrigger) {
+        hideRtPopover();
+      }
+    });
+
+    sheetEl.addEventListener("click", (e) => {
+      const trigger = e.target.closest?.(".rt-abbr, .term-gloss");
+      if (trigger) {
+        if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) {
+          return;
+        }
+        e.preventDefault();
+        e.stopPropagation();
+        showInlinePopover(trigger, { pin: true, point: { x: e.clientX, y: e.clientY } });
+        return;
+      }
+      const chip = e.target.closest?.(".seg-gloss-chip[data-gloss-id]");
+      if (chip) {
+        const chipId = chip.dataset.glossId;
+        const inlineEl = sheetEl.querySelector(`.term-gloss[data-gloss-id="${cssEscapeId(chipId)}"]`);
+        if (!inlineEl) return;
+        const rect = getAnchorRect(inlineEl);
+        const topSafe = (document.querySelector(".top-bar")?.getBoundingClientRect().bottom || 0) + 6;
+        const isVisible = rect.bottom > topSafe && rect.top < window.innerHeight - 12;
+        if (isVisible) {
+          e.stopPropagation();
+          showInlinePopover(inlineEl, {
+            pin: true,
+            point: { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 },
+          });
+        } else {
+          hideRtPopover();
+          inlineEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          pulseGlossGroup(chipId);
+        }
+      }
+    });
+
+    sheetEl.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const trigger = e.target.closest?.(".rt-abbr, .term-gloss");
+      if (trigger) {
+        e.preventDefault();
+        e.stopPropagation();
+        showInlinePopover(trigger, { pin: true });
+        return;
+      }
+      const chip = e.target.closest?.(".seg-gloss-chip[data-gloss-id]");
+      if (chip) {
+        e.preventDefault();
+        e.stopPropagation();
+        chip.click();
+      }
+    });
+  }
+
   document.addEventListener("click", (e) => {
-    if (!e.target.closest?.(".rt-abbr")) {
+    if (!e.target.closest?.(".rt-abbr, .term-gloss, .seg-gloss-chip")) {
       hideRtPopover();
     }
     const panel = document.getElementById("toolbar-actions");
