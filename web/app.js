@@ -116,9 +116,13 @@ const UI_STRINGS = {
     brandHomeTitle: "חזרה לתחילת הספר",
     mainNavAria: "ניווט ראשי",
     tabReader: "עיון בספר",
+    tabReaderShort: "עיון",
     tabTopics: "מפתח נושאים וקושיות",
+    tabTopicsShort: "נושאים",
     tabSources: "מפתח מראי מקומות",
+    tabSourcesShort: "מקורות",
     tabThemes: "חבורות ונושאים משותפים",
+    tabThemesShort: "חבורות",
     auditBtnTitle: "צפה בדו״ח האימות העיוור ומקורות המהדורה",
     trustDefault: "אימות עיוור פעיל",
     trustSummary: (m, links) => `${m} מאמרים · ${links} קישורים מאומתים`,
@@ -134,7 +138,12 @@ const UI_STRINGS = {
     fontDecTitle: "הקטן גופן",
     fontIncTitle: "הגדל גופן",
     themeBtnTitle: "מצב בהיר / כהה (T)",
+    themeLightShort: "מצב בהיר",
+    themeDarkShort: "מצב כהה",
     mobileTocTitle: "תוכן העניינים",
+    mobileTocShort: "תוכן",
+    mobileDisplayShort: "תצוגה",
+    mobileDisplayTitle: "אפשרויות תצוגה, שפה ואימות",
 
     tocSearchPlaceholder: "חיפוש בכותרת, ד״ה, שנה או נושא... (/)",
     tocAxisAria: "סידור תוכן העניינים",
@@ -273,9 +282,13 @@ const UI_STRINGS = {
     brandHomeTitle: "Return to first discourse",
     mainNavAria: "Primary navigation",
     tabReader: "Sefer Reader",
+    tabReaderShort: "Reader",
     tabTopics: "Topics & Questions",
+    tabTopicsShort: "Topics",
     tabSources: "Source Index",
+    tabSourcesShort: "Sources",
     tabThemes: "Thematic Pathways",
+    tabThemesShort: "Pathways",
     auditBtnTitle: "View Blind Verification Report & Edition Provenance",
     trustDefault: "Blind Verification Active",
     trustSummary: (m, links) => `${m} Discourses · ${links} Verified Links`,
@@ -291,7 +304,12 @@ const UI_STRINGS = {
     fontDecTitle: "Decrease font size",
     fontIncTitle: "Increase font size",
     themeBtnTitle: "Light / Dark Theme (T)",
+    themeLightShort: "Light Mode",
+    themeDarkShort: "Dark Mode",
     mobileTocTitle: "Table of Contents",
+    mobileTocShort: "Contents",
+    mobileDisplayShort: "Display",
+    mobileDisplayTitle: "Display, Language & Verification Options",
 
     tocSearchPlaceholder: "Search header, opening words, year, or topic... (/)",
     tocAxisAria: "Table of Contents grouping",
@@ -1067,6 +1085,8 @@ async function fetchJson(url) {
   return res.json();
 }
 
+const MOBILE_BREAKPOINT = 980;
+
 function applyTheme(theme, persist = false) {
   const normalized = theme === "dark" ? "dark" : "light";
   document.documentElement.setAttribute("data-theme", normalized);
@@ -1074,9 +1094,19 @@ function applyTheme(theme, persist = false) {
   if (metaTheme) {
     metaTheme.setAttribute("content", THEME_COLORS[normalized]);
   }
-  const btn = document.getElementById("btn-theme-toggle");
-  if (btn) {
-    btn.textContent = normalized === "dark" ? "☀" : "☾";
+  const dict = t();
+  const iconEl = document.getElementById("theme-toggle-icon");
+  const labelEl = document.getElementById("theme-toggle-label");
+  if (iconEl) {
+    iconEl.textContent = normalized === "dark" ? "☀" : "☾";
+  }
+  if (labelEl) {
+    labelEl.textContent = normalized === "dark" ? dict.themeLightShort : dict.themeDarkShort;
+    labelEl.setAttribute("dir", uiDir());
+  }
+  if (!iconEl && !labelEl) {
+    const btn = document.getElementById("btn-theme-toggle");
+    if (btn) btn.textContent = normalized === "dark" ? "☀" : "☾";
   }
   if (persist) {
     try {
@@ -1122,39 +1152,136 @@ function showRtPopover(el) {
   const popRect = pop.getBoundingClientRect();
   const pad = 12;
   const gap = 8;
+  const topBarBottom = document.querySelector(".top-bar")?.getBoundingClientRect().bottom || 0;
+  const topSafe = Math.max(pad, topBarBottom + 6);
 
   let left = elRect.left + elRect.width / 2 - popRect.width / 2;
   left = Math.max(pad, Math.min(window.innerWidth - popRect.width - pad, left));
 
   let top = elRect.top - popRect.height - gap;
-  if (top < pad) {
-    top = Math.min(window.innerHeight - popRect.height - pad, elRect.bottom + gap);
+  if (top < topSafe) {
+    top = Math.min(window.innerHeight - popRect.height - pad, Math.max(topSafe, elRect.bottom + gap));
   }
 
   pop.style.left = `${Math.round(left)}px`;
   pop.style.top = `${Math.round(top)}px`;
 }
 
-function openMobileToc() {
+function syncTopBarHeight() {
+  const h = Math.round(document.querySelector(".top-bar")?.getBoundingClientRect().height || 60);
+  document.documentElement.style.setProperty("--topbar-h", `${h}px`);
+}
+
+function syncBodyScrollLock() {
+  const tocOpen =
+    window.innerWidth <= MOBILE_BREAKPOINT &&
+    Boolean(document.getElementById("toc-sidebar")?.classList.contains("open"));
+  const drawerOpen = Boolean(
+    document.getElementById("source-drawer") &&
+      !document.getElementById("source-drawer").classList.contains("hidden")
+  );
+  const modalOpen = Boolean(
+    document.getElementById("modal-backdrop") &&
+      !document.getElementById("modal-backdrop").classList.contains("hidden")
+  );
+  document.body.classList.toggle("overlay-open", tocOpen || drawerOpen || modalOpen);
+}
+
+function syncMobileTocA11y() {
   const sidebar = document.getElementById("toc-sidebar");
-  const backdrop = document.getElementById("toc-backdrop");
-  const btn = document.getElementById("btn-mobile-toc");
-  if (sidebar) sidebar.classList.add("open");
-  if (backdrop) backdrop.classList.remove("hidden");
-  if (btn) btn.setAttribute("aria-expanded", "true");
-  if (window.innerWidth <= 980) {
-    document.body.style.overflow = "hidden";
+  if (!sidebar) return;
+  const isMobile = window.innerWidth <= MOBILE_BREAKPOINT;
+  const isOpen = sidebar.classList.contains("open");
+  if (isMobile) {
+    sidebar.inert = !isOpen;
+    sidebar.setAttribute("aria-hidden", String(!isOpen));
+    if (isOpen) {
+      sidebar.setAttribute("role", "dialog");
+      sidebar.setAttribute("aria-modal", "true");
+    } else {
+      sidebar.removeAttribute("role");
+      sidebar.removeAttribute("aria-modal");
+    }
+  } else {
+    sidebar.inert = false;
+    sidebar.removeAttribute("aria-hidden");
+    sidebar.removeAttribute("role");
+    sidebar.removeAttribute("aria-modal");
   }
 }
 
-function closeMobileToc() {
+function openMobileControls() {
+  closeMobileToc();
+  const panel = document.getElementById("toolbar-actions");
+  const btn = document.getElementById("btn-mobile-controls");
+  if (panel) panel.classList.add("mobile-open");
+  if (btn) {
+    btn.classList.add("active");
+    btn.setAttribute("aria-expanded", "true");
+  }
+}
+
+function closeMobileControls({ restoreFocus = false } = {}) {
+  const panel = document.getElementById("toolbar-actions");
+  const btn = document.getElementById("btn-mobile-controls");
+  const wasOpen = Boolean(panel?.classList.contains("mobile-open"));
+  if (panel) panel.classList.remove("mobile-open");
+  if (btn) {
+    btn.classList.remove("active");
+    btn.setAttribute("aria-expanded", "false");
+    if (restoreFocus && wasOpen && btn.offsetParent !== null) {
+      btn.focus();
+    }
+  }
+}
+
+function openMobileToc({ focusTarget = "close" } = {}) {
+  closeMobileControls();
   const sidebar = document.getElementById("toc-sidebar");
   const backdrop = document.getElementById("toc-backdrop");
   const btn = document.getElementById("btn-mobile-toc");
+
+  document.querySelectorAll(".axis-tab").forEach((b) => {
+    const active = b.dataset.axis === state.tocAxis;
+    b.classList.toggle("active", active);
+    if (active) b.setAttribute("aria-current", "true");
+    else b.removeAttribute("aria-current");
+  });
+  const tocSearchEl = document.getElementById("toc-search");
+  if (tocSearchEl && tocSearchEl.value !== state.tocQuery && document.activeElement !== tocSearchEl) {
+    tocSearchEl.value = state.tocQuery;
+  }
+  if (state.toc && !document.getElementById("toc-tree")?.children.length) {
+    renderToc();
+  }
+
+  if (sidebar) sidebar.classList.add("open");
+  if (backdrop) backdrop.classList.remove("hidden");
+  if (btn) btn.setAttribute("aria-expanded", "true");
+  syncMobileTocA11y();
+  syncBodyScrollLock();
+
+  sidebar?.querySelector(".toc-maamar-btn.active")?.scrollIntoView({ block: "nearest" });
+  if (focusTarget === "search") {
+    document.getElementById("toc-search")?.focus();
+  } else {
+    document.getElementById("btn-close-toc")?.focus();
+  }
+}
+
+function closeMobileToc({ restoreFocus = false } = {}) {
+  const sidebar = document.getElementById("toc-sidebar");
+  const backdrop = document.getElementById("toc-backdrop");
+  const btn = document.getElementById("btn-mobile-toc");
+  const wasOpen = Boolean(sidebar?.classList.contains("open"));
   if (sidebar) sidebar.classList.remove("open");
   if (backdrop) backdrop.classList.add("hidden");
   if (btn) btn.setAttribute("aria-expanded", "false");
-  document.body.style.overflow = "";
+  syncMobileTocA11y();
+  syncBodyScrollLock();
+  if (restoreFocus && wasOpen && btn && btn.offsetParent !== null) {
+    btn.focus();
+  }
 }
 
 /* ==========================================================================
@@ -1188,7 +1315,9 @@ function applyStaticUiLanguage() {
   document.documentElement.setAttribute("data-ui-lang", state.uiLang);
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.lang === state.uiLang);
+    const active = btn.dataset.lang === state.uiLang;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
   });
 
   // Set explicit `dir="ltr"` (when English) or `dir="rtl"` (when Hebrew) on all static UI chrome containers
@@ -1197,6 +1326,7 @@ function applyStaticUiLanguage() {
     ".brand-titles",
     ".main-tabs",
     ".main-tab",
+    "#toolbar-actions",
     ".font-controls",
     ".toc-mobile-bar",
     ".toc-header",
@@ -1250,10 +1380,20 @@ function applyStaticUiLanguage() {
     }
   });
 
-  document.getElementById("btn-toggle-nikud").classList.toggle("active", state.showNikud);
-  document.getElementById("btn-toggle-punct").classList.toggle("active", state.showPunct);
+  const nikudBtn = document.getElementById("btn-toggle-nikud");
+  const punctBtn = document.getElementById("btn-toggle-punct");
+  if (nikudBtn) {
+    nikudBtn.classList.toggle("active", state.showNikud);
+    nikudBtn.setAttribute("aria-pressed", String(state.showNikud));
+  }
+  if (punctBtn) {
+    punctBtn.classList.toggle("active", state.showPunct);
+    punctBtn.setAttribute("aria-pressed", String(state.showPunct));
+  }
 
+  applyTheme(document.documentElement.getAttribute("data-theme") || "light", false);
   updateTrustPillText();
+  syncTopBarHeight();
 }
 
 function setUiLanguage(lang) {
@@ -1475,7 +1615,7 @@ function detectVisibleReaderPosition() {
   const segBlocks = Array.from(document.querySelectorAll("#sefer-sheet .segment-block[data-seg]"));
   if (!segBlocks.length) return { seg: null, sub: null };
 
-  const readingLine = 130;
+  const readingLine = Math.round((document.querySelector(".top-bar")?.getBoundingClientRect().height || 60) + 48);
   let activeBlock = null;
   for (const block of segBlocks) {
     if (block.getBoundingClientRect().top <= readingLine) {
@@ -1515,6 +1655,7 @@ function setsEqual(a, b) {
 
 function setActiveMainViewDom(viewName) {
   state.activeView = viewName;
+  document.getElementById("workspace")?.setAttribute("data-active-view", viewName);
   document.querySelectorAll(".main-tab").forEach((tab) => {
     const active = tab.dataset.view === viewName;
     tab.classList.toggle("active", active);
@@ -1652,7 +1793,7 @@ function applyRoute(route, navCtx = {}) {
 
   return (async () => {
     hideRtPopover();
-    closeMobileToc();
+    closeMobileControls();
 
     const prevView = state.activeView;
     const prevMaamarId = state.currentMaamarId;
@@ -1671,12 +1812,35 @@ function applyRoute(route, navCtx = {}) {
         ? route.view
         : "reader";
 
+    const fallbackId = targetView === "reader" ? getDefaultMaamarId() : null;
+    const resolvedMaamarId =
+      targetView === "reader"
+        ? route.maamarId && state.tocById[route.maamarId]
+          ? route.maamarId
+          : fallbackId
+        : null;
+
+    const keepMobileTocOpen =
+      targetView === "reader" &&
+      prevView === "reader" &&
+      resolvedMaamarId === prevMaamarId &&
+      route.seg === prevSeg &&
+      route.sub === prevSub &&
+      route.footnote === prevFootnote &&
+      route.audit === prevAudit &&
+      route.modal === prevModal &&
+      route.kushya === prevKushya &&
+      route.mode === prevMode &&
+      (route.axis !== prevAxis || route.q !== prevQuery);
+
+    if (!keepMobileTocOpen) {
+      closeMobileToc();
+    }
+
     setActiveMainViewDom(targetView);
 
     if (targetView === "reader") {
-      const fallbackId = getDefaultMaamarId();
-      const maamarId =
-        route.maamarId && state.tocById[route.maamarId] ? route.maamarId : fallbackId;
+      const maamarId = resolvedMaamarId;
       const tocEntry = maamarId ? state.tocById[maamarId] : null;
 
       if (route.isUnknownPath || (route.maamarId && !state.tocById[route.maamarId])) {
@@ -1923,7 +2087,13 @@ async function init() {
   }
 
   applyStaticUiLanguage();
+  syncTopBarHeight();
+  syncMobileTocA11y();
   bindGlobalEvents();
+  const topBarEl = document.querySelector(".top-bar");
+  if (topBarEl && typeof ResizeObserver === "function") {
+    new ResizeObserver(() => syncTopBarHeight()).observe(topBarEl);
+  }
   try {
     const [manifest, toc, topics, sources, themes] = await Promise.all([
       fetchJson(dataUrl("data/manifest.json")),
@@ -2944,7 +3114,7 @@ function renderCitationDrawer(cit) {
     }
 
     <div ${dirAttr} style="margin:1.1rem 0;">
-      <a class="kinyan-reveal-btn ext-link" ${dirAttr} style="display:inline-block;color:#fff;text-decoration:none;" href="${esc(cit.sefaria_url)}" target="_blank" rel="noopener">
+      <a class="kinyan-reveal-btn ext-link" ${dirAttr} href="${esc(cit.sefaria_url)}" target="_blank" rel="noopener">
         ${esc(dict.openFullChapterSefaria)}
       </a>
     </div>
@@ -2994,6 +3164,7 @@ function renderCitationDrawer(cit) {
 
   backdrop.classList.remove("hidden");
   drawer.classList.remove("hidden");
+  syncBodyScrollLock();
 }
 
 function renderAuditDrawer(auditId) {
@@ -3050,6 +3221,7 @@ function renderAuditDrawer(auditId) {
   }
   backdrop.classList.remove("hidden");
   drawer.classList.remove("hidden");
+  syncBodyScrollLock();
 }
 
 function closeDrawerDom() {
@@ -3058,6 +3230,7 @@ function closeDrawerDom() {
   state.activeDrawerAuditId = null;
   document.getElementById("source-drawer").classList.add("hidden");
   document.getElementById("drawer-backdrop").classList.add("hidden");
+  syncBodyScrollLock();
 }
 
 /* ==========================================================================
@@ -3433,11 +3606,13 @@ function renderProvenanceModal() {
     </div>
   `;
   document.getElementById("modal-backdrop").classList.remove("hidden");
+  syncBodyScrollLock();
 }
 
 function closeProvenanceModalDom() {
   state.isProvenanceModalOpen = false;
   document.getElementById("modal-backdrop").classList.add("hidden");
+  syncBodyScrollLock();
 }
 
 function bindGlobalEvents() {
@@ -3480,7 +3655,11 @@ function bindGlobalEvents() {
     } catch {
       // ignore storage errors
     }
-    document.getElementById("btn-toggle-nikud").classList.toggle("active", state.showNikud);
+    const nikudBtn = document.getElementById("btn-toggle-nikud");
+    if (nikudBtn) {
+      nikudBtn.classList.toggle("active", state.showNikud);
+      nikudBtn.setAttribute("aria-pressed", String(state.showNikud));
+    }
     if (state.currentMaamar) renderSeferSheet();
   };
 
@@ -3491,7 +3670,11 @@ function bindGlobalEvents() {
     } catch {
       // ignore storage errors
     }
-    document.getElementById("btn-toggle-punct").classList.toggle("active", state.showPunct);
+    const punctBtn = document.getElementById("btn-toggle-punct");
+    if (punctBtn) {
+      punctBtn.classList.toggle("active", state.showPunct);
+      punctBtn.setAttribute("aria-pressed", String(state.showPunct));
+    }
     if (state.currentMaamar) renderSeferSheet();
   };
 
@@ -3526,6 +3709,15 @@ function bindGlobalEvents() {
 
   document.getElementById("btn-theme-toggle").addEventListener("click", toggleTheme);
 
+  document.getElementById("btn-mobile-controls")?.addEventListener("click", () => {
+    const panel = document.getElementById("toolbar-actions");
+    if (panel?.classList.contains("mobile-open")) {
+      closeMobileControls();
+    } else {
+      openMobileControls();
+    }
+  });
+
   document.getElementById("btn-mobile-toc").addEventListener("click", () => {
     const sidebar = document.getElementById("toc-sidebar");
     if (sidebar?.classList.contains("open")) {
@@ -3534,8 +3726,48 @@ function bindGlobalEvents() {
       openMobileToc();
     }
   });
-  document.getElementById("btn-close-toc")?.addEventListener("click", closeMobileToc);
-  document.getElementById("toc-backdrop")?.addEventListener("click", closeMobileToc);
+  document.getElementById("btn-close-toc")?.addEventListener("click", () => closeMobileToc({ restoreFocus: true }));
+  document.getElementById("toc-backdrop")?.addEventListener("click", () => closeMobileToc({ restoreFocus: true }));
+
+  document.getElementById("toc-tree")?.addEventListener("click", (e) => {
+    if (
+      e.defaultPrevented ||
+      e.button !== 0 ||
+      e.ctrlKey ||
+      e.metaKey ||
+      e.shiftKey ||
+      e.altKey
+    ) {
+      return;
+    }
+    if (e.target.closest?.(".toc-maamar-btn") && window.innerWidth <= MOBILE_BREAKPOINT) {
+      closeMobileToc();
+    }
+  });
+
+  document.querySelectorAll(".axis-tab").forEach((tab) => {
+    tab.addEventListener("click", (e) => {
+      if (
+        state.activeView !== "reader" &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.shiftKey &&
+        !e.altKey &&
+        e.button === 0
+      ) {
+        e.preventDefault();
+        state.tocAxis = tab.dataset.axis;
+        document.querySelectorAll(".axis-tab").forEach((b) => {
+          const active = b.dataset.axis === state.tocAxis;
+          b.classList.toggle("active", active);
+          if (active) b.setAttribute("aria-current", "true");
+          else b.removeAttribute("aria-current");
+        });
+        renderToc();
+        syncStaticLinkHrefs();
+      }
+    });
+  });
 
   document.getElementById("btn-print-maamar").addEventListener("click", () => window.print());
 
@@ -3581,10 +3813,20 @@ function bindGlobalEvents() {
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.target.matches("input, textarea")) return;
+    if (e.target.matches("input, textarea")) {
+      if (e.key === "Escape") {
+        closeMobileToc({ restoreFocus: true });
+        closeMobileControls({ restoreFocus: true });
+      }
+      return;
+    }
     if (e.key === "/") {
       e.preventDefault();
-      document.getElementById("toc-search").focus();
+      if (window.innerWidth <= MOBILE_BREAKPOINT) {
+        openMobileToc({ focusTarget: "search" });
+      } else {
+        document.getElementById("toc-search")?.focus();
+      }
     } else if (e.key.toLowerCase() === "n" && !e.ctrlKey && !e.metaKey && !e.altKey) {
       toggleNikud();
     } else if (e.key.toLowerCase() === "p" && !e.ctrlKey && !e.metaKey && !e.altKey) {
@@ -3595,7 +3837,8 @@ function bindGlobalEvents() {
       setUiLanguage(state.uiLang === "he" ? "en" : "he");
     } else if (e.key === "Escape") {
       hideRtPopover();
-      closeMobileToc();
+      closeMobileToc({ restoreFocus: true });
+      closeMobileControls({ restoreFocus: true });
       if (state.isProvenanceModalOpen) {
         closeModalByNav();
       } else if (state.activeDrawerCit || state.activeDrawerAuditId) {
@@ -3607,6 +3850,14 @@ function bindGlobalEvents() {
   document.addEventListener("click", (e) => {
     if (!e.target.closest?.(".rt-abbr")) {
       hideRtPopover();
+    }
+    const panel = document.getElementById("toolbar-actions");
+    if (
+      panel?.classList.contains("mobile-open") &&
+      !e.target.closest?.("#toolbar-actions") &&
+      !e.target.closest?.("#btn-mobile-controls")
+    ) {
+      closeMobileControls();
     }
   });
 
@@ -3645,7 +3896,14 @@ function bindGlobalEvents() {
     "resize",
     () => {
       hideRtPopover();
-      if (window.innerWidth > 980) closeMobileToc();
+      syncTopBarHeight();
+      if (window.innerWidth > MOBILE_BREAKPOINT) {
+        closeMobileToc();
+        closeMobileControls();
+      } else {
+        syncMobileTocA11y();
+        syncBodyScrollLock();
+      }
     },
     { passive: true }
   );

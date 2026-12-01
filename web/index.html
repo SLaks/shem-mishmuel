@@ -45,87 +45,121 @@
   <!-- Top App Header -->
   <header class="top-bar no-print">
     <div class="top-bar-inner">
-      <a class="brand-group" id="brand-home" href="/" data-i18n-title="brandHomeTitle" title="חזרה לתחילת הספר">
-        <div class="brand-emblem" data-i18n="brandEmblem">ש״מ</div>
-        <div class="brand-titles">
-          <h1 class="brand-main" data-i18n="brandMain">שם משמואל</h1>
-          <span class="brand-sub" data-i18n="brandSub">רבי שמואל בורנשטיין מסוכטשוב · מהדורת עיון מנוקדת ומקושרת</span>
-        </div>
-      </a>
+      <div class="header-start">
+        <button type="button" id="btn-mobile-toc" class="mobile-bar-btn mobile-only" aria-controls="toc-sidebar" aria-expanded="false" data-i18n-title="mobileTocTitle" data-i18n-aria="mobileTocTitle" title="תוכן העניינים" aria-label="תוכן העניינים">
+          <svg class="btn-svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+          <span class="mobile-btn-label" data-i18n="mobileTocShort">תוכן</span>
+        </button>
+
+        <a class="brand-group" id="brand-home" href="/" data-i18n-title="brandHomeTitle" title="חזרה לתחילת הספר">
+          <div class="brand-emblem" data-i18n="brandEmblem">ש״מ</div>
+          <div class="brand-titles">
+            <h1 class="brand-main" data-i18n="brandMain">שם משמואל</h1>
+            <span class="brand-sub" data-i18n="brandSub">רבי שמואל בורנשטיין מסוכטשוב · מהדורת עיון מנוקדת ומקושרת</span>
+          </div>
+        </a>
+      </div>
+
+      <button type="button" id="btn-mobile-controls" class="mobile-bar-btn mobile-only" aria-controls="toolbar-actions" aria-expanded="false" data-i18n-title="mobileDisplayTitle" data-i18n-aria="mobileDisplayTitle" title="אפשרויות תצוגה, שפה ואימות" aria-label="אפשרויות תצוגה, שפה ואימות">
+        <svg class="btn-svg-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="21" x2="4" y2="14" />
+          <line x1="4" y1="10" x2="4" y2="3" />
+          <line x1="12" y1="21" x2="12" y2="12" />
+          <line x1="12" y1="8" x2="12" y2="3" />
+          <line x1="20" y1="21" x2="20" y2="16" />
+          <line x1="20" y1="12" x2="20" y2="3" />
+          <line x1="1" y1="14" x2="7" y2="14" />
+          <line x1="9" y1="8" x2="15" y2="8" />
+          <line x1="17" y1="16" x2="23" y2="16" />
+        </svg>
+        <span class="mobile-btn-label" data-i18n="mobileDisplayShort">תצוגה</span>
+      </button>
 
       <nav class="main-tabs" data-i18n-aria="mainNavAria" aria-label="ניווט ראשי">
-        <a class="main-tab active" data-view="reader" href="/" aria-current="page">
-          <span class="tab-icon">📖</span>
-          <span data-i18n="tabReader">עיון בספר</span>
+        <a class="main-tab active" data-view="reader" href="/" aria-current="page" data-i18n-title="tabReader" title="עיון בספר">
+          <span class="tab-icon" aria-hidden="true">📖</span>
+          <span class="tab-label-full" data-i18n="tabReader">עיון בספר</span>
+          <span class="tab-label-short" data-i18n="tabReaderShort">עיון</span>
         </a>
-        <a class="main-tab" data-view="topics" href="/topics">
-          <span class="tab-icon">🧭</span>
-          <span data-i18n="tabTopics">מפתח נושאים וקושיות</span>
+        <a class="main-tab" data-view="topics" href="/topics" data-i18n-title="tabTopics" title="מפתח נושאים וקושיות">
+          <span class="tab-icon" aria-hidden="true">🧭</span>
+          <span class="tab-label-full" data-i18n="tabTopics">מפתח נושאים וקושיות</span>
+          <span class="tab-label-short" data-i18n="tabTopicsShort">נושאים</span>
         </a>
-        <a class="main-tab" data-view="sources" href="/sources">
-          <span class="tab-icon">📜</span>
-          <span data-i18n="tabSources">מפתח מראי מקומות</span>
+        <a class="main-tab" data-view="sources" href="/sources" data-i18n-title="tabSources" title="מפתח מראי מקומות">
+          <span class="tab-icon" aria-hidden="true">📜</span>
+          <span class="tab-label-full" data-i18n="tabSources">מפתח מראי מקומות</span>
+          <span class="tab-label-short" data-i18n="tabSourcesShort">מקורות</span>
         </a>
-        <a class="main-tab" data-view="themes" href="/themes">
-          <span class="tab-icon">✨</span>
-          <span data-i18n="tabThemes">חבורות ונושאים משותפים</span>
+        <a class="main-tab" data-view="themes" href="/themes" data-i18n-title="tabThemes" title="חבורות ונושאים משותפים">
+          <span class="tab-icon" aria-hidden="true">✨</span>
+          <span class="tab-label-full" data-i18n="tabThemes">חבורות ונושאים משותפים</span>
+          <span class="tab-label-short" data-i18n="tabThemesShort">חבורות</span>
         </a>
       </nav>
 
-      <div class="toolbar-actions">
-        <button type="button" id="btn-mobile-toc" class="icon-btn mobile-only" aria-controls="toc-sidebar" aria-expanded="false" data-i18n-title="mobileTocTitle" title="תוכן העניינים">☰</button>
+      <div id="toolbar-actions" class="toolbar-actions">
         <a id="btn-audit-modal" class="trust-pill" href="/?modal=provenance" data-i18n-title="auditBtnTitle" title="צפה בדו״ח האימות העיוור ומקורות המהדורה">
-          <span class="trust-dot"></span>
+          <span class="trust-dot" aria-hidden="true"></span>
           <span id="trust-pill-text">אימות עיוור פעיל</span>
         </a>
 
         <div class="lang-segmented" id="lang-switcher" role="group" data-i18n-aria="langSwitchTitle" aria-label="שפת תוויות הממשק: עברית / English (L)">
-          <button type="button" class="lang-btn active" data-lang="he" dir="rtl" title="תוויות ממשק בעברית (L)">עב</button>
-          <button type="button" class="lang-btn" data-lang="en" dir="ltr" title="English UI Labels (L)">EN</button>
+          <button type="button" class="lang-btn active" data-lang="he" dir="rtl" aria-pressed="true" title="תוויות ממשק בעברית (L)">עב</button>
+          <button type="button" class="lang-btn" data-lang="en" dir="ltr" aria-pressed="false" title="English UI Labels (L)">EN</button>
         </div>
 
-        <button id="btn-toggle-nikud" class="icon-btn active" data-i18n="nikudBtn" data-i18n-title="nikudBtnTitle" title="הצג / הסתר ניקוד במקור">ניקוד</button>
-        <button id="btn-toggle-punct" class="icon-btn active" data-i18n="punctBtn" data-i18n-title="punctBtnTitle" title="הצג / הסתר פיסוק מודרני וחלוקת פסקאות (P)">פיסוק</button>
-        <div class="font-controls" data-i18n-aria="fontSizeAria" aria-label="גודל גופן">
-          <button id="btn-font-dec" class="icon-btn" data-i18n="fontDec" data-i18n-title="fontDecTitle" title="הקטן גופן">א−</button>
-          <button id="btn-font-inc" class="icon-btn" data-i18n="fontInc" data-i18n-title="fontIncTitle" title="הגדל גופן">א+</button>
+        <button type="button" id="btn-toggle-nikud" class="icon-btn active" aria-pressed="true" data-i18n="nikudBtn" data-i18n-title="nikudBtnTitle" title="הצג / הסתר ניקוד במקור">ניקוד</button>
+        <button type="button" id="btn-toggle-punct" class="icon-btn active" aria-pressed="true" data-i18n="punctBtn" data-i18n-title="punctBtnTitle" title="הצג / הסתר פיסוק מודרני וחלוקת פסקאות (P)">פיסוק</button>
+        <div class="font-controls" role="group" data-i18n-aria="fontSizeAria" aria-label="גודל גופן">
+          <button type="button" id="btn-font-dec" class="icon-btn" data-i18n="fontDec" data-i18n-title="fontDecTitle" data-i18n-aria="fontDecTitle" title="הקטן גופן" aria-label="הקטן גופן">א−</button>
+          <button type="button" id="btn-font-inc" class="icon-btn" data-i18n="fontInc" data-i18n-title="fontIncTitle" data-i18n-aria="fontIncTitle" title="הגדל גופן" aria-label="הגדל גופן">א+</button>
         </div>
-        <button id="btn-theme-toggle" class="icon-btn" data-i18n-title="themeBtnTitle" title="מצב בהיר / כהה (T)">☾</button>
+        <button type="button" id="btn-theme-toggle" class="icon-btn" data-i18n-title="themeBtnTitle" data-i18n-aria="themeBtnTitle" title="מצב בהיר / כהה (T)" aria-label="מצב בהיר / כהה (T)">
+          <span id="theme-toggle-icon" aria-hidden="true">☾</span>
+          <span id="theme-toggle-label" class="mobile-only-label">מצב כהה</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Workspace Container -->
-  <div class="workspace">
-    <!-- VIEW 1: SEFER READER + MULTI-AXIS TOC -->
-    <div id="view-reader" class="view-panel active">
-      <div id="toc-backdrop" class="toc-backdrop hidden no-print"></div>
-      <aside id="toc-sidebar" class="toc-sidebar no-print">
-        <div class="toc-header">
-          <div class="toc-mobile-bar mobile-only">
-            <span class="toc-mobile-title" data-i18n="mobileTocTitle">תוכן העניינים</span>
-            <button type="button" id="btn-close-toc" class="icon-btn" data-i18n-aria="closeAria" aria-label="סגור">✕</button>
-          </div>
-          <div class="toc-search-wrap">
-            <input
-              type="search"
-              id="toc-search"
-              class="toc-search-input"
-              data-i18n-placeholder="tocSearchPlaceholder"
-              placeholder="חיפוש בכותרת, ד״ה, שנה או נושא... (/)"
-              autocomplete="off"
-            />
-          </div>
-          <nav class="toc-axis-tabs" data-i18n-aria="tocAxisAria" aria-label="סידור תוכן העניינים">
-            <a class="axis-tab active" data-axis="parsha" href="/" aria-current="true" data-i18n="axisParsha">פרשה ומועד</a>
-            <a class="axis-tab" data-axis="year" href="/?axis=year" data-i18n="axisYear">לפי שנים</a>
-            <a class="axis-tab" data-axis="occasions" href="/?axis=occasions" data-i18n="axisOccasions">זמנים וד׳ פרשיות</a>
-            <a class="axis-tab" data-axis="headers" href="/?axis=headers" data-i18n="axisHeaders">כותרות</a>
-          </nav>
-        </div>
-        <div id="toc-tree" class="toc-tree"></div>
-      </aside>
+  <div id="toc-backdrop" class="toc-backdrop hidden no-print"></div>
 
+  <!-- Main Workspace Container -->
+  <div class="workspace" id="workspace" data-active-view="reader">
+    <!-- Multi-Axis ToC Sidebar (docked on desktop Reader, slide-over drawer across all views on mobile) -->
+    <aside id="toc-sidebar" class="toc-sidebar no-print" data-i18n-aria="mobileTocTitle" aria-label="תוכן העניינים">
+      <div class="toc-header">
+        <div class="toc-mobile-bar mobile-only">
+          <span class="toc-mobile-title" data-i18n="mobileTocTitle">תוכן העניינים</span>
+          <button type="button" id="btn-close-toc" class="icon-btn" data-i18n-aria="closeAria" aria-label="סגור">✕</button>
+        </div>
+        <div class="toc-search-wrap">
+          <input
+            type="search"
+            id="toc-search"
+            class="toc-search-input"
+            data-i18n-placeholder="tocSearchPlaceholder"
+            placeholder="חיפוש בכותרת, ד״ה, שנה או נושא... (/)"
+            autocomplete="off"
+          />
+        </div>
+        <nav class="toc-axis-tabs" data-i18n-aria="tocAxisAria" aria-label="סידור תוכן העניינים">
+          <a class="axis-tab active" data-axis="parsha" href="/" aria-current="true" data-i18n="axisParsha">פרשה ומועד</a>
+          <a class="axis-tab" data-axis="year" href="/?axis=year" data-i18n="axisYear">לפי שנים</a>
+          <a class="axis-tab" data-axis="occasions" href="/?axis=occasions" data-i18n="axisOccasions">זמנים וד׳ פרשיות</a>
+          <a class="axis-tab" data-axis="headers" href="/?axis=headers" data-i18n="axisHeaders">כותרות</a>
+        </nav>
+      </div>
+      <div id="toc-tree" class="toc-tree"></div>
+    </aside>
+
+    <!-- VIEW 1: SEFER READER -->
+    <div id="view-reader" class="view-panel active">
       <main class="reader-stage">
         <!-- Study Mode Bar -->
         <div class="study-controls-bar no-print">
@@ -141,7 +175,7 @@
             </a>
           </div>
           <div class="reader-quick-actions">
-            <button id="btn-print-maamar" class="subtle-btn" data-i18n="printBtn" data-i18n-title="printBtnTitle" title="הדפס מאמר זה עם מקורותיו כדף חבורה">🖨 הדפס דף לימוד</button>
+            <button type="button" id="btn-print-maamar" class="subtle-btn" data-i18n="printBtn" data-i18n-title="printBtnTitle" title="הדפס מאמר זה עם מקורותיו כדף חבורה">🖨 הדפס דף לימוד</button>
           </div>
         </div>
 
@@ -196,10 +230,10 @@
 
   <!-- Slide-over "Ayen Bifnim" Source & Verification Drawer -->
   <div id="drawer-backdrop" class="drawer-backdrop hidden no-print"></div>
-  <aside id="source-drawer" class="source-drawer hidden no-print" data-i18n-aria="drawerAria" aria-label="עיין בפנים ופרטי אימות">
+  <aside id="source-drawer" class="source-drawer hidden no-print" role="dialog" aria-modal="true" aria-labelledby="drawer-title" data-i18n-aria="drawerAria" aria-label="עיין בפנים ופרטי אימות">
     <div class="drawer-header">
       <h3 id="drawer-title">עיין בפנים</h3>
-      <button id="btn-close-drawer" class="icon-btn" data-i18n-aria="closeAria" aria-label="סגור">✕</button>
+      <button type="button" id="btn-close-drawer" class="icon-btn" data-i18n-aria="closeAria" aria-label="סגור">✕</button>
     </div>
     <div id="drawer-body" class="drawer-body"></div>
   </aside>
@@ -209,7 +243,7 @@
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
       <div class="modal-header">
         <h3 id="modal-heading" data-i18n="modalHeading">על המהדורה ומנגנון האימות העיוור</h3>
-        <button id="btn-close-modal" class="icon-btn" data-i18n-aria="closeAria" aria-label="סגור">✕</button>
+        <button type="button" id="btn-close-modal" class="icon-btn" data-i18n-aria="closeAria" aria-label="סגור">✕</button>
       </div>
       <div id="modal-body" class="modal-body"></div>
     </div>
