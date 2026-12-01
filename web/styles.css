@@ -809,8 +809,13 @@ input[dir="ltr"] {
   transition: border-color 0.15s ease, transform 0.1s ease;
 }
 
-.kushya-card:hover {
+.kushya-card:hover,
+.kushya-card.active {
   border-color: var(--brand-gold);
+}
+
+.kushya-card.active {
+  background: var(--bg-accent-wash);
 }
 
 .kushya-badge {
@@ -924,6 +929,7 @@ input[dir="ltr"] {
   padding: 0.85rem 0 1.15rem;
   border-bottom: 1px solid var(--border-subtle);
   transition: background 0.25s ease;
+  scroll-margin-top: 84px;
 }
 
 .segment-block.highlighted-kushya {
@@ -949,9 +955,20 @@ input[dir="ltr"] {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
+  border: none;
+  background: transparent;
+  padding: 0.1rem 0.28rem;
+  border-radius: 4px;
+  cursor: pointer;
   font-family: var(--font-ui);
   font-size: 0.72rem;
   color: var(--ink-muted);
+  transition: background 0.15s ease;
+}
+
+.seg-num-pill:hover,
+.segment-block.is-active-seg > .segment-gutter .seg-num-pill {
+  background: var(--bg-navy-wash);
 }
 
 .seg-gematria {
@@ -1441,6 +1458,12 @@ input[dir="ltr"] {
   border-radius: 8px;
   padding: 1.5rem;
   box-shadow: var(--shadow-sheet);
+  scroll-margin-top: 84px;
+}
+
+.theme-constellation-card.is-focused-theme {
+  border-color: var(--brand-navy);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-navy) 18%, transparent), var(--shadow-sheet);
 }
 
 .pathway-steps {
@@ -1553,6 +1576,7 @@ mark.diyuk-mark {
 
 .sub-segment-block {
   padding-top: 0.35rem;
+  scroll-margin-top: 84px;
 }
 
 .sub-segment-block + .sub-segment-block {
@@ -1576,6 +1600,13 @@ mark.diyuk-mark {
   border: 1px solid color-mix(in srgb, var(--brand-gold) 30%, transparent);
   border-radius: 4px;
   padding: 0.04rem 0.42rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.sub-seg-pill:hover,
+.sub-segment-block.is-active-seg .sub-seg-pill {
+  border-color: var(--brand-gold);
 }
 
 .makor-passage.sub-makor-para + .makor-passage.sub-makor-para {

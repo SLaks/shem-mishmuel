@@ -33,6 +33,8 @@ jobs:
 
           # Copy static web application assets (HTML, JS, CSS, manifest, icons)
           cp -R web/. _site/
+          # Mirror index.html as 404.html so direct GitHub Pages deep-link refreshes boot the SPA router
+          cp _site/index.html _site/404.html
 
           # Copy only runtime corpus data files needed by the static app
           cp data/manifest.json data/toc.json data/themes.json _site/data/
@@ -45,7 +47,9 @@ jobs:
           # Verify required entrypoints exist
           for required in \
             _site/index.html \
+            _site/404.html \
             _site/app.js \
+            _site/router.js \
             _site/styles.css \
             _site/favicon.svg \
             _site/favicon.ico \

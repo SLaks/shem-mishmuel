@@ -15,17 +15,42 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parent.parent
 WEB_DIR = ROOT / "web"
 DATA_DIR = ROOT / "data"
+STATIC_ASSET_EXTS = {
+    ".js",
+    ".mjs",
+    ".css",
+    ".json",
+    ".svg",
+    ".ico",
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".webp",
+    ".webmanifest",
+    ".html",
+    ".htm",
+    ".txt",
+    ".xml",
+    ".map",
+    ".woff",
+    ".woff2",
+}
 
 
 class SeferRequestHandler(http.server.SimpleHTTPRequestHandler):
     def translate_path(self, path: str) -> str:
         clean = unquote(path.split("?", 1)[0].split("#", 1)[0])
-        if clean.startswith("/data/"):
-            rel = clean[len("/data/") :].lstrip("/")
-            return str((DATA_DIR / rel).resolve())
+        if clean == "/data" or clean.startswith("/data/"):
+            rel = clean[len("/data") :].lstrip("/")
+            target = (DATA_DIR / rel).resolve()
+            if not target.is_relative_to(DATA_DIR.resolve()):
+                return str((DATA_DIR / "__forbidden__").resolve())
+            return str(target)
         rel = clean.lstrip("/") or "index.html"
         target = (WEB_DIR / rel).resolve()
-        if not target.exists() and "." not in Path(rel).name:
+        if not target.is_relative_to(WEB_DIR.resolve()):
+            return str((WEB_DIR / "__forbidden__").resolve())
+        if not target.exists() and Path(rel).suffix.lower() not in STATIC_ASSET_EXTS:
             return str((WEB_DIR / "index.html").resolve())
         return str(target)
 

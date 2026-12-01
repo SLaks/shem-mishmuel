@@ -48,6 +48,9 @@ Every topic document follows a uniform two-tier structure:
 - **[11 — Static GitHub Pages Deployment, Vector Sefer Icons & Mobile PWA UI](./11-static-github-pages-deployment-and-mobile-pwa-ui.md)**  
   Isolates and deploys only `web/` plus runtime `data/` files to `shem-mishmuel.slaks.net` via GitHub Actions (`.github/workflows/deploy-pages.yml`) using relative `./` fetches and `12`-way bounded shard loading. Adds embedded-contour `FrankRuehl` `ש״מ` SVG/ICO/PWA icons (`web/favicon.svg`, `web/favicon.ico`, `web/site.webmanifest`, `web/icons/`), dynamic Chrome `theme-color` syncing, `localStorage` preference persistence, a full-height mobile ToC drawer overlay, and viewport-clamped touch popovers for *rashei tevos*.
 
+- **[12 — Navigation API Path Routing, Full Refresh State Persistence & Hyperlink Navigation](./12-navigation-api-path-routing-and-state-urls.md)**  
+  Replaces `#maamar_id` fragments with a path-and-query router (`web/router.js`) using the modern Navigation API (`window.navigation`) and `URLPattern` (with History API + RegExp fallback). Encodes view, discourse, paragraph/sub-paragraph scroll position, open footnote/audit drawer, provenance modal, highlighted *kushya*, study mode, revealed *Kinyan* state, ToC axis, search query, Topics subtab, Sources corpus filter, and focused Theme so page refresh and Back/Forward restore full state, backed by root-absolute assets and `404.html` SPA fallback.
+
 ### 5. Token Economics, Pipeline Safeguards & Engineering Workflow
 
 - **[10 — Token Economics, Completeness Gates & Pipeline Hygiene](./10-token-efficiency-completeness-gates-and-pipeline-hygiene.md)**  

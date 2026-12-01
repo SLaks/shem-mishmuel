@@ -4,6 +4,16 @@
  * and Explicit `dir="ltr"` Isolation on All English-Labeled UI Elements
  */
 
+import {
+  createRouter,
+  parseRevealedParam,
+  serializeRevealedSet,
+} from "./router.js";
+
+const APP_BASE_URL = new URL("./", import.meta.url);
+const BASE_PATH = APP_BASE_URL.pathname.replace(/\/+$/, "");
+const router = createRouter({ basePath: BASE_PATH });
+
 const savedLang = (() => {
   try {
     const v = localStorage.getItem("sm_ui_lang");
@@ -52,6 +62,7 @@ const state = {
   sources: null,
   themes: null,
   auditsById: {},
+  auditsReady: Promise.resolve(),
   maamarCache: {},
   flatTocList: [],
   tocById: {},
@@ -66,17 +77,31 @@ const state = {
   fontScale: savedFontScale,
   currentMaamarId: null,
   currentMaamar: null,
+  currentSegIndex: null,
+  currentSubSegIndex: null,
   highlightedKushyaId: null,
   kinyanRevealed: new Set(),
 
   activeDrawerCit: null,
+  activeDrawerFootnoteNum: null,
   activeDrawerAuditId: null,
+  isProvenanceModalOpen: false,
 
   topicSubtab: "concepts",
   topicQuery: "",
   sourceCorpusFilter: "all",
   sourceQuery: "",
+  focusedThemeId: null,
+
+  lastReaderRoute: null,
+  lastTopicsRoute: null,
+  lastSourcesRoute: null,
+  lastThemesRoute: null,
 };
+
+let scrollSpyTimer = null;
+let suppressScrollSpyUntil = 0;
+let searchNavTimer = null;
 
 /* ==========================================================================
    HEBREW / ENGLISH UI DICTIONARIES & COMPLETE TAXONOMY MAPS
@@ -154,6 +179,8 @@ const UI_STRINGS = {
     revealSegBiur: "חשוף ביאור הקטע",
     sefariaSegLink: "ספריא ↗",
     sefariaSegTitle: "פתח קטע זה בספריא",
+    segPermalinkTitle: (segG) => `קישור ישיר לקטע ${segG}`,
+    subSegPermalinkTitle: (segG, subIdx) => `קישור ישיר לקטע ${segG} · ${subIdx}`,
 
     hearotHeading: "הערות ומראי מקומות",
     badgeUnconfirmed: "○ טעון בדיקה",
@@ -309,6 +336,8 @@ const UI_STRINGS = {
     revealSegBiur: "Reveal Segment Elucidation",
     sefariaSegLink: "Sefaria ↗",
     sefariaSegTitle: "Open this segment on Sefaria.org",
+    segPermalinkTitle: (_segG, segN) => `Direct link to Segment ${segN}`,
+    subSegPermalinkTitle: (_segG, subIdx, segN) => `Direct link to Segment ${segN}.${subIdx}`,
 
     hearotHeading: "Citations & Marei Mekomos",
     badgeUnconfirmed: "○ Unconfirmed",
@@ -1029,7 +1058,7 @@ function intToGematria(n) {
 }
 
 function dataUrl(relPath) {
-  return `./${String(relPath).replace(/^\/+/, "")}`;
+  return new URL(String(relPath).replace(/^\/+/, ""), APP_BASE_URL).pathname;
 }
 
 async function fetchJson(url) {
@@ -1237,6 +1266,7 @@ function setUiLanguage(lang) {
   }
 
   applyStaticUiLanguage();
+  updateDocumentTitle();
 
   if (state.toc) renderToc();
   if (state.currentMaamar) renderSeferSheet();
@@ -1249,13 +1279,513 @@ function setUiLanguage(lang) {
 
   const drawer = document.getElementById("source-drawer");
   if (drawer && !drawer.classList.contains("hidden")) {
-    if (state.activeDrawerCit) openCitationDrawer(state.activeDrawerCit);
-    else if (state.activeDrawerAuditId) openAuditDrawer(state.activeDrawerAuditId);
+    if (state.activeDrawerCit) renderCitationDrawer(state.activeDrawerCit);
+    else if (state.activeDrawerAuditId) renderAuditDrawer(state.activeDrawerAuditId);
   }
   const modal = document.getElementById("modal-backdrop");
   if (modal && !modal.classList.contains("hidden")) {
-    openProvenanceModal();
+    renderProvenanceModal();
   }
+}
+
+/* ==========================================================================
+   ROUTE HELPERS, SCROLL-SPY & DECLARATIVE ROUTE SYNCHRONIZATION
+   ========================================================================== */
+
+function getDefaultMaamarId() {
+  return state.flatTocList[0]?.maamar_id || null;
+}
+
+function getReaderBaseRoute(overrides = {}) {
+  return {
+    view: "reader",
+    maamarId: state.currentMaamarId || getDefaultMaamarId(),
+    seg: null,
+    sub: null,
+    footnote: null,
+    audit: null,
+    kushya: null,
+    mode: state.studyMode,
+    revealed: [],
+    axis: state.tocAxis,
+    q: state.tocQuery,
+    modal: null,
+    ...overrides,
+  };
+}
+
+function getCurrentStateRoute(overrides = {}) {
+  const modal = state.isProvenanceModalOpen ? "provenance" : null;
+  if (state.activeView === "topics") {
+    return {
+      view: "topics",
+      subtab: state.topicSubtab,
+      q: state.topicQuery,
+      modal,
+      ...overrides,
+    };
+  }
+  if (state.activeView === "sources") {
+    return {
+      view: "sources",
+      corpus: state.sourceCorpusFilter,
+      q: state.sourceQuery,
+      modal,
+      ...overrides,
+    };
+  }
+  if (state.activeView === "themes") {
+    return {
+      view: "themes",
+      themeId: state.focusedThemeId,
+      modal,
+      ...overrides,
+    };
+  }
+  return getReaderBaseRoute({
+    seg: state.currentSegIndex,
+    sub: state.currentSubSegIndex,
+    footnote: state.activeDrawerFootnoteNum ? String(state.activeDrawerFootnoteNum) : null,
+    audit: state.activeDrawerAuditId,
+    kushya: state.highlightedKushyaId,
+    revealed: serializeRevealedSet(state.kinyanRevealed),
+    modal,
+    ...overrides,
+  });
+}
+
+function buildMaamarUrl(
+  maamarId,
+  {
+    seg = null,
+    sub = null,
+    kushya = null,
+    footnote = null,
+    audit = null,
+    preserveReaderPrefs = true,
+  } = {}
+) {
+  return router.buildUrl({
+    view: "reader",
+    maamarId,
+    seg,
+    sub,
+    kushya,
+    footnote,
+    audit,
+    mode: preserveReaderPrefs ? state.studyMode : "elucidated",
+    revealed: [],
+    axis: preserveReaderPrefs ? state.tocAxis : "parsha",
+    q: preserveReaderPrefs ? state.tocQuery : "",
+    modal: null,
+  });
+}
+
+function buildTopicsUrl(subtab = state.topicSubtab, q = state.topicQuery) {
+  return router.buildUrl({
+    view: "topics",
+    subtab,
+    q,
+  });
+}
+
+function buildSourcesUrl(corpus = state.sourceCorpusFilter, q = state.sourceQuery) {
+  return router.buildUrl({
+    view: "sources",
+    corpus,
+    q,
+  });
+}
+
+function buildThemesUrl(themeId = null) {
+  return router.buildUrl({
+    view: "themes",
+    themeId,
+  });
+}
+
+function getNumberedCitations(maamar) {
+  return (maamar?.citations || []).map((c, idx) => ({ ...c, _num: idx + 1 }));
+}
+
+function resolveCitationParam(numberedCits, param) {
+  if (!param) return null;
+  const s = String(param).trim();
+  if (/^[1-9]\d*$/.test(s)) {
+    const num = Number(s);
+    return numberedCits.find((c) => c._num === num) || null;
+  }
+  return numberedCits.find((c) => c.citation_id === s) || null;
+}
+
+function findSubSegForCitation(maamar, cit) {
+  if (!maamar || !cit || !state.showPunct) return null;
+  const seg = (maamar.segments || []).find((s) => s.seg_index === cit.seg_index);
+  if (!seg || (seg.discourse_role === "year_header" && seg.source_raw.length < 40)) return null;
+  const subs = seg.editorial?.sub_segments;
+  if (!Array.isArray(subs) || subs.length < 2) return null;
+  const pos = cit.source_anchor?.char_start ?? 0;
+  const match = subs.find((sub) => pos >= sub.raw_start && pos <= sub.raw_end);
+  return match ? match.sub_index : subs[0].sub_index;
+}
+
+function findSegmentTargetEl(seg, sub = null) {
+  if (seg && sub) {
+    const subEl = document.getElementById(`seg-${seg}-${sub}`);
+    if (subEl) return subEl;
+  }
+  if (seg) {
+    return document.getElementById(`seg-${seg}`);
+  }
+  return null;
+}
+
+function syncActiveSegmentHighlight(seg, sub) {
+  const sheet = document.getElementById("sefer-sheet");
+  if (!sheet) return;
+  sheet.querySelectorAll(".is-active-seg").forEach((el) => el.classList.remove("is-active-seg"));
+  if (!seg) return;
+  const target = findSegmentTargetEl(seg, sub);
+  if (target) target.classList.add("is-active-seg");
+}
+
+function updateDocumentTitle() {
+  const dict = t();
+  if (state.activeView === "topics") {
+    document.title = `${dict.tabTopics} | ${dict.brandMain}`;
+  } else if (state.activeView === "sources") {
+    document.title = `${dict.tabSources} | ${dict.brandMain}`;
+  } else if (state.activeView === "themes") {
+    const thm = state.focusedThemeId
+      ? (state.themes?.themes || []).find((x) => x.theme_id === state.focusedThemeId)
+      : null;
+    document.title = thm
+      ? `${thm.title_he} | ${dict.brandMain}`
+      : `${dict.tabThemes} | ${dict.brandMain}`;
+  } else {
+    const tocEntry = state.currentMaamarId ? state.tocById[state.currentMaamarId] : null;
+    document.title = tocEntry ? `${tocEntry.header_he} | ${dict.brandMain}` : dict.pageTitle;
+  }
+}
+
+function detectVisibleReaderPosition() {
+  if (window.scrollY < 90) {
+    return { seg: null, sub: null };
+  }
+  const segBlocks = Array.from(document.querySelectorAll("#sefer-sheet .segment-block[data-seg]"));
+  if (!segBlocks.length) return { seg: null, sub: null };
+
+  const readingLine = 130;
+  let activeBlock = null;
+  for (const block of segBlocks) {
+    if (block.getBoundingClientRect().top <= readingLine) {
+      activeBlock = block;
+    } else {
+      break;
+    }
+  }
+  if (!activeBlock) return { seg: null, sub: null };
+
+  const segNum = Number(activeBlock.dataset.seg) || null;
+  if (!segNum) return { seg: null, sub: null };
+
+  const subBlocks = Array.from(activeBlock.querySelectorAll(".sub-segment-block[data-sub]"));
+  let subNum = null;
+  if (subBlocks.length > 0) {
+    let activeSub = subBlocks[0];
+    for (const sb of subBlocks) {
+      if (sb.getBoundingClientRect().top <= readingLine) {
+        activeSub = sb;
+      } else {
+        break;
+      }
+    }
+    subNum = Number(activeSub.dataset.sub) || null;
+  }
+  return { seg: segNum, sub: subNum };
+}
+
+function setsEqual(a, b) {
+  if (a.size !== b.size) return false;
+  for (const item of a) {
+    if (!b.has(item)) return false;
+  }
+  return true;
+}
+
+function setActiveMainViewDom(viewName) {
+  state.activeView = viewName;
+  document.querySelectorAll(".main-tab").forEach((tab) => {
+    const active = tab.dataset.view === viewName;
+    tab.classList.toggle("active", active);
+    if (active) tab.setAttribute("aria-current", "page");
+    else tab.removeAttribute("aria-current");
+  });
+  document.querySelectorAll(".view-panel").forEach((p) => {
+    p.classList.toggle("active", p.id === `view-${viewName}`);
+  });
+}
+
+function applyRoute(route, navCtx = {}) {
+  const info = navCtx.info || null;
+
+  // Synchronous fast paths so silent scroll/search URL replacements commit immediately
+  if (info?.source === "scroll-sync") {
+    state.currentSegIndex = route.seg;
+    state.currentSubSegIndex = route.sub;
+    syncActiveSegmentHighlight(route.seg, route.sub);
+    state.lastReaderRoute = { ...route, view: "reader" };
+    return;
+  }
+  if (info?.source === "search-input") {
+    if (route.view === "reader") {
+      state.lastReaderRoute = { ...route, view: "reader" };
+    } else if (route.view === "topics") {
+      state.lastTopicsRoute = { ...route, view: "topics" };
+    } else if (route.view === "sources") {
+      state.lastSourcesRoute = { ...route, view: "sources" };
+    }
+    return;
+  }
+
+  return (async () => {
+    hideRtPopover();
+    closeMobileToc();
+
+    const prevView = state.activeView;
+    const prevMaamarId = state.currentMaamarId;
+    const prevSeg = state.currentSegIndex;
+    const prevSub = state.currentSubSegIndex;
+    const prevFootnote = state.activeDrawerFootnoteNum ? String(state.activeDrawerFootnoteNum) : null;
+    const prevAudit = state.activeDrawerAuditId;
+    const prevModal = state.isProvenanceModalOpen ? "provenance" : null;
+    const prevKushya = state.highlightedKushyaId;
+    const prevMode = state.studyMode;
+    const prevAxis = state.tocAxis;
+    const prevQuery = state.tocQuery;
+
+    const targetView =
+      route.view === "topics" || route.view === "sources" || route.view === "themes"
+        ? route.view
+        : "reader";
+
+    setActiveMainViewDom(targetView);
+
+    if (targetView === "reader") {
+      const fallbackId = getDefaultMaamarId();
+      const maamarId =
+        route.maamarId && state.tocById[route.maamarId] ? route.maamarId : fallbackId;
+      const tocEntry = maamarId ? state.tocById[maamarId] : null;
+
+      if (route.isUnknownPath || (route.maamarId && !state.tocById[route.maamarId])) {
+        if (window.history?.replaceState && maamarId) {
+          window.history.replaceState(null, "", router.buildUrl({ view: "reader", maamarId }));
+        }
+      }
+
+      const nextRevealed = parseRevealedParam(route.revealed);
+      const maamarChanged = maamarId !== prevMaamarId;
+      const tocChanged = maamarChanged || route.axis !== state.tocAxis || route.q !== state.tocQuery;
+      const sheetChanged =
+        maamarChanged ||
+        route.mode !== state.studyMode ||
+        route.kushya !== state.highlightedKushyaId ||
+        !setsEqual(nextRevealed, state.kinyanRevealed);
+      const segChanged = route.seg !== prevSeg || route.sub !== prevSub;
+
+      state.currentMaamarId = maamarId;
+      state.currentSegIndex = route.seg;
+      state.currentSubSegIndex = route.sub;
+      state.tocAxis = route.axis;
+      state.tocQuery = route.q;
+      state.studyMode = route.mode;
+      state.highlightedKushyaId = route.kushya;
+      state.kinyanRevealed = nextRevealed;
+
+      document.querySelectorAll(".axis-tab").forEach((b) => {
+        const active = b.dataset.axis === state.tocAxis;
+        b.classList.toggle("active", active);
+      });
+      document.querySelectorAll(".study-mode-btn").forEach((b) => {
+        const active = b.dataset.mode === state.studyMode;
+        b.classList.toggle("active", active);
+      });
+      const tocSearchEl = document.getElementById("toc-search");
+      if (tocSearchEl && tocSearchEl.value !== state.tocQuery && document.activeElement !== tocSearchEl) {
+        tocSearchEl.value = state.tocQuery;
+      }
+
+      if (tocChanged || !document.getElementById("toc-tree")?.children.length) {
+        renderToc();
+      }
+
+      if (tocEntry && !state.maamarCache[maamarId]) {
+        document.getElementById("sefer-sheet").innerHTML =
+          `<div class="loading-state" ${uiDirAttr()}>${esc(t().loadingMaamarPrefix)} <bdi dir="rtl">${esc(tocEntry.header_he)}</bdi>...</div>`;
+        const loaded = await fetchJson(dataUrl(tocEntry.shard_path));
+        if (navCtx.signal?.aborted) return;
+        state.maamarCache[maamarId] = loaded;
+      }
+
+      if (maamarId && state.maamarCache[maamarId]) {
+        state.currentMaamar = state.maamarCache[maamarId];
+      }
+
+      if (sheetChanged || maamarChanged || !document.getElementById("sefer-sheet")?.querySelector(".running-folio-head")) {
+        suppressScrollSpyUntil = performance.now() + 350;
+        renderSeferSheet();
+      }
+      syncActiveSegmentHighlight(route.seg, route.sub);
+
+      state.lastReaderRoute = {
+        ...route,
+        view: "reader",
+        maamarId,
+      };
+
+      const overlayChanged =
+        route.footnote !== prevFootnote ||
+        route.audit !== prevAudit ||
+        route.modal !== prevModal;
+      const overlayOnly =
+        !maamarChanged &&
+        !info?.isInitial &&
+        prevView === "reader" &&
+        overlayChanged &&
+        !info?.forceScroll;
+      const kushyaToggledOff = !maamarChanged && prevKushya && !route.kushya;
+      const isPrefOnly =
+        !maamarChanged &&
+        prevView === "reader" &&
+        !info?.forceScroll &&
+        info?.source !== "kushya" &&
+        (route.axis !== prevAxis ||
+          route.q !== prevQuery ||
+          info?.source === "reveal" ||
+          route.mode !== prevMode ||
+          kushyaToggledOff);
+
+      if (info?.isInitial) {
+        if (route.seg) {
+          clearTimeout(scrollSpyTimer);
+          suppressScrollSpyUntil = performance.now() + 900;
+          findSegmentTargetEl(route.seg, route.sub)?.scrollIntoView({
+            behavior: "auto",
+            block: route.kushya ? "center" : "start",
+          });
+        }
+      } else if (!overlayOnly && !isPrefOnly) {
+        if (
+          route.seg &&
+          (segChanged ||
+            info?.forceScroll ||
+            info?.source === "kushya" ||
+            (!maamarChanged &&
+              route.kushya === prevKushya &&
+              route.mode === prevMode &&
+              route.axis === prevAxis &&
+              route.q === prevQuery))
+        ) {
+          clearTimeout(scrollSpyTimer);
+          suppressScrollSpyUntil = performance.now() + 900;
+          findSegmentTargetEl(route.seg, route.sub)?.scrollIntoView({
+            behavior: navCtx.navigationType === "traverse" ? "auto" : "smooth",
+            block: route.kushya ? "center" : "start",
+          });
+        } else if (maamarChanged || prevView !== "reader") {
+          clearTimeout(scrollSpyTimer);
+          suppressScrollSpyUntil = performance.now() + 900;
+          window.scrollTo({
+            top: 0,
+            behavior: navCtx.navigationType === "traverse" ? "auto" : "smooth",
+          });
+        }
+      }
+
+      if (route.footnote) {
+        await state.auditsReady;
+        if (navCtx.signal?.aborted) return;
+        const numberedCits = getNumberedCitations(state.currentMaamar);
+        const cit = resolveCitationParam(numberedCits, route.footnote);
+        if (cit) {
+          renderCitationDrawer(cit);
+        } else {
+          closeDrawerDom();
+        }
+      } else if (route.audit) {
+        await state.auditsReady;
+        if (navCtx.signal?.aborted) return;
+        renderAuditDrawer(route.audit);
+      } else {
+        closeDrawerDom();
+      }
+    } else if (targetView === "topics") {
+      closeDrawerDom();
+      state.topicSubtab = route.subtab;
+      state.topicQuery = route.q;
+      state.lastTopicsRoute = { ...route, view: "topics" };
+
+      document.querySelectorAll(".subtab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.subtab === state.topicSubtab);
+      });
+      const topicSearchEl = document.getElementById("topic-search");
+      if (topicSearchEl && topicSearchEl.value !== state.topicQuery && document.activeElement !== topicSearchEl) {
+        topicSearchEl.value = state.topicQuery;
+      }
+
+      await renderTopicsView(navCtx.signal);
+      if (navCtx.signal?.aborted) return;
+      if (prevView !== "topics" && !info?.isInitial) {
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+    } else if (targetView === "sources") {
+      closeDrawerDom();
+      const validCorpus =
+        route.corpus === "all" ||
+        (state.sources?.corpora || []).some((c) => c.corpus_id === route.corpus)
+          ? route.corpus
+          : "all";
+      state.sourceCorpusFilter = validCorpus;
+      state.sourceQuery = route.q;
+      state.lastSourcesRoute = { ...route, view: "sources", corpus: validCorpus };
+
+      const sourceSearchEl = document.getElementById("source-search");
+      if (sourceSearchEl && sourceSearchEl.value !== state.sourceQuery && document.activeElement !== sourceSearchEl) {
+        sourceSearchEl.value = state.sourceQuery;
+      }
+
+      renderSourceCorpusPills();
+      renderSourcesView();
+      if (prevView !== "sources" && !info?.isInitial) {
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+    } else if (targetView === "themes") {
+      closeDrawerDom();
+      state.focusedThemeId = route.themeId;
+      state.lastThemesRoute = { ...route, view: "themes" };
+      renderThemesView();
+
+      if (route.themeId) {
+        const thmEl = document.getElementById(`theme-${route.themeId}`);
+        if (thmEl) {
+          thmEl.scrollIntoView({
+            behavior: info?.isInitial || navCtx.navigationType === "traverse" ? "auto" : "smooth",
+            block: "start",
+          });
+        }
+      } else if (prevView !== "themes" && !info?.isInitial) {
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+    }
+
+    if (route.modal === "provenance") {
+      renderProvenanceModal();
+    } else {
+      closeProvenanceModalDom();
+    }
+
+    updateDocumentTitle();
+  })();
 }
 
 /* ==========================================================================
@@ -1301,7 +1831,7 @@ async function init() {
     state.sources = sources;
     state.themes = themes;
 
-    fetchJson(dataUrl(manifest.entrypoints.audits))
+    state.auditsReady = fetchJson(dataUrl(manifest.entrypoints.audits))
       .then((audDoc) => {
         for (const a of audDoc.audits || []) {
           state.auditsById[a.audit_id] = a;
@@ -1333,19 +1863,27 @@ async function init() {
     }
 
     updateTrustPillText();
-    renderToc();
-    renderSourceCorpusPills();
-    renderTopicsView();
-    renderSourcesView();
-    renderThemesView();
 
-    const hashId = window.location.hash.replace(/^#/, "");
-    const initialId = state.tocById[hashId]
-      ? hashId
-      : state.flatTocList[0]?.maamar_id;
-    if (initialId) {
-      await openMaamar(initialId);
+    // Canonicalize legacy hash URLs (e.g., `/#vayeshev-5673-01` -> `/maamar/vayeshev-5673-01`)
+    const initialParsed = router.getCurrentRoute();
+    const legacyHash = window.location.hash.replace(/^#/, "");
+    if (
+      initialParsed.view === "reader" &&
+      !initialParsed.maamarId &&
+      !initialParsed.isUnknownPath &&
+      legacyHash &&
+      state.tocById[legacyHash]
+    ) {
+      const canonical = router.buildUrl({ view: "reader", maamarId: legacyHash });
+      window.history.replaceState(null, "", canonical);
     }
+
+    router.start((route, ctx) => applyRoute(route, ctx));
+    await applyRoute(router.getCurrentRoute(), {
+      navigationType: "initial",
+      info: { isInitial: true },
+      signal: null,
+    });
   } catch (err) {
     document.getElementById("sefer-sheet").innerHTML =
       `<div class="loading-state" ${uiDirAttr()}>${esc(t().loadError(err.message))}</div>`;
@@ -1506,8 +2044,7 @@ function renderToc() {
 
   container.querySelectorAll(".toc-maamar-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      openMaamar(btn.dataset.mid);
-      closeMobileToc();
+      router.navigate(buildMaamarUrl(btn.dataset.mid));
     });
   });
 }
@@ -1515,37 +2052,6 @@ function renderToc() {
 /* ==========================================================================
    SEFER READER & ANNOTATED SEGMENT RENDERING
    ========================================================================== */
-
-async function openMaamar(maamarId, scrollToSeg = null) {
-  const tocEntry = state.tocById[maamarId];
-  if (!tocEntry) return;
-
-  hideRtPopover();
-  state.currentMaamarId = maamarId;
-  state.highlightedKushyaId = null;
-  state.kinyanRevealed = new Set();
-  window.history.replaceState(null, "", `#${maamarId}`);
-
-  if (state.activeView !== "reader") {
-    switchMainView("reader");
-  }
-  renderToc();
-
-  if (!state.maamarCache[maamarId]) {
-    document.getElementById("sefer-sheet").innerHTML =
-      `<div class="loading-state" ${uiDirAttr()}>${esc(t().loadingMaamarPrefix)} <bdi dir="rtl">${esc(tocEntry.header_he)}</bdi>...</div>`;
-    state.maamarCache[maamarId] = await fetchJson(dataUrl(tocEntry.shard_path));
-  }
-  state.currentMaamar = state.maamarCache[maamarId];
-  renderSeferSheet();
-
-  if (scrollToSeg) {
-    const el = document.getElementById(`seg-${scrollToSeg}`);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
-  } else {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-}
 
 function renderAnnotatedMakorHtml(seg, segCitations, rangeStart = 0, rangeEnd = seg.source_raw.length) {
   const raw = seg.source_raw;
@@ -1751,7 +2257,7 @@ function renderSeferSheet() {
   const tocEntry = state.tocById[m.maamar_id] || {};
   const sheet = document.getElementById("sefer-sheet");
 
-  const numberedCits = (m.citations || []).map((c, idx) => ({ ...c, _num: idx + 1 }));
+  const numberedCits = getNumberedCitations(m);
   const citsBySeg = {};
   const citsById = {};
   for (const c of numberedCits) {
@@ -1804,8 +2310,9 @@ function renderSeferSheet() {
                         k.raised_in_seg,
                         k.resolved_in_segs.join(", ")
                       );
+                      const isActiveKushya = k.kushya_id === state.highlightedKushyaId;
                       return `
-                        <div class="kushya-card" data-kid="${esc(k.kushya_id)}" title="${esc(dict.kushyaCardTitle)}">
+                        <div class="kushya-card${isActiveKushya ? " active" : ""}" data-kid="${esc(k.kushya_id)}" title="${esc(dict.kushyaCardTitle)}">
                           <span class="kushya-badge" ${dirAttr}>${esc(badgeLbl)}</span>
                           <span class="kushya-text" dir="rtl">${esc(k.question_he)}</span>
                           <span class="kushya-jump-hint" ${dirAttr}>${esc(jumpLbl)}</span>
@@ -1863,10 +2370,11 @@ function renderSeferSheet() {
               const subMakorHtml = renderAnnotatedMakorHtml(seg, subCits, sub.raw_start, sub.raw_end);
               const subBadge = dict.subSegBadge(segGematriaDisplay, sub.sub_index, sIdx);
               const subBiur = renderSubBiurHtml(seg.source_raw.slice(sub.raw_start, sub.raw_end), sub.biur_he);
+              const isActiveSub = state.currentSegIndex === sIdx && state.currentSubSegIndex === sub.sub_index;
               return `
-                <div class="sub-segment-block">
+                <div id="seg-${sIdx}-${sub.sub_index}" class="sub-segment-block${isActiveSub ? " is-active-seg" : ""}" data-seg="${sIdx}" data-sub="${sub.sub_index}">
                   <div class="sub-seg-head" ${dirAttr}>
-                    <span class="sub-seg-pill" ${dirAttr}>${esc(subBadge)}</span>
+                    <button type="button" class="sub-seg-pill" ${dirAttr} data-seg-nav="${sIdx}" data-sub-nav="${sub.sub_index}" title="${esc(dict.subSegPermalinkTitle(segGematriaDisplay, sub.sub_index, sIdx))}">${esc(subBadge)}</button>
                   </div>
                   <p class="makor-passage" dir="rtl">${subMakorHtml}</p>
                   <div class="biur-passage-wrap">
@@ -1937,17 +2445,18 @@ function renderSeferSheet() {
         bodyHtml = `<p class="makor-passage" dir="rtl">${makorHtml}</p>${biurBlock}`;
       }
 
+      const isActiveSeg = state.currentSegIndex === sIdx && !state.currentSubSegIndex;
       return `
-        <div id="seg-${sIdx}" class="segment-block ${isYearHdr ? "is-year-header" : ""} ${hlClass}">
+        <div id="seg-${sIdx}" data-seg="${sIdx}" class="segment-block ${isYearHdr ? "is-year-header" : ""} ${hlClass}${isActiveSeg ? " is-active-seg" : ""}">
           ${
             isYearHdr
               ? ""
               : `
             <div class="segment-gutter" ${dirAttr}>
-              <div class="seg-num-pill" ${dirAttr}>
+              <button type="button" class="seg-num-pill" ${dirAttr} data-seg-nav="${sIdx}" title="${esc(dict.segPermalinkTitle(segGematriaDisplay, sIdx))}">
                 <span class="seg-gematria" ${dirAttr}>${esc(segNumDisplay)}</span>
                 <span class="seg-role-tag" ${dirAttr}>${esc(roleMap[seg.discourse_role] || seg.discourse_role)}</span>
-              </div>
+              </button>
               <a class="ext-link no-print" ${dirAttr} style="font-size:0.7rem;" href="https://www.sefaria.org/${esc(seg.sefaria_segment_ref.replace(/ /g, "_").replace(/:/g, "."))}" target="_blank" rel="noopener" title="${esc(dict.sefariaSegTitle)}">${esc(dict.sefariaSegLink)}</a>
             </div>
           `
@@ -2146,21 +2655,40 @@ function renderSeferSheet() {
 
   sheet.querySelectorAll("[data-reveal]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      state.kinyanRevealed.add(btn.dataset.reveal);
-      renderSeferSheet();
+      const nextSet = new Set(state.kinyanRevealed);
+      nextSet.add(btn.dataset.reveal);
+      router.navigate(
+        getCurrentStateRoute({ revealed: serializeRevealedSet(nextSet) }),
+        { replace: true, info: { source: "reveal", preserveFocus: true } }
+      );
+    });
+  });
+
+  sheet.querySelectorAll("[data-seg-nav]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const seg = Number(btn.dataset.segNav) || null;
+      const sub = btn.dataset.subNav ? Number(btn.dataset.subNav) || null : null;
+      router.navigate(
+        getCurrentStateRoute({ seg, sub }),
+        { info: { forceScroll: true } }
+      );
     });
   });
 
   sheet.querySelectorAll(".kushya-card").forEach((card) => {
     card.addEventListener("click", () => {
       const kid = card.dataset.kid;
-      state.highlightedKushyaId = state.highlightedKushyaId === kid ? null : kid;
-      renderSeferSheet();
+      const nextKid = state.highlightedKushyaId === kid ? null : kid;
       const kObj = (m.mavo.kushyos || []).find((k) => k.kushya_id === kid);
-      if (kObj && state.highlightedKushyaId) {
-        const targetSeg = kObj.resolved_in_segs?.[0] || kObj.raised_in_seg;
-        document.getElementById(`seg-${targetSeg}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
+      const targetSeg = nextKid ? (kObj?.resolved_in_segs?.[0] || kObj?.raised_in_seg || state.currentSegIndex) : state.currentSegIndex;
+      router.navigate(
+        getCurrentStateRoute({
+          kushya: nextKid,
+          seg: targetSeg,
+          sub: nextKid ? null : state.currentSubSegIndex,
+        }),
+        { info: nextKid ? { source: "kushya" } : null }
+      );
     });
   });
 
@@ -2176,6 +2704,7 @@ function renderSeferSheet() {
 
   sheet.querySelectorAll(".rt-abbr").forEach((rtEl) => {
     rtEl.addEventListener("click", (e) => {
+      e.preventDefault();
       e.stopPropagation();
       showRtPopover(rtEl);
     });
@@ -2192,7 +2721,16 @@ function renderSeferSheet() {
     el.addEventListener("click", (e) => {
       e.stopPropagation();
       const cit = citsById[el.dataset.citId];
-      if (cit) openCitationDrawer(cit);
+      if (!cit) return;
+      const subIdx = findSubSegForCitation(m, cit);
+      router.navigate(
+        getCurrentStateRoute({
+          seg: cit.seg_index,
+          sub: subIdx,
+          footnote: String(cit._num),
+          audit: null,
+        })
+      );
     });
     el.addEventListener("mouseenter", () => {
       setCitationHover(el.dataset.citId, true);
@@ -2204,21 +2742,25 @@ function renderSeferSheet() {
 
   sheet.querySelectorAll("[data-par-audit]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      openAuditDrawer(btn.dataset.parAudit);
+      router.navigate(
+        getCurrentStateRoute({
+          audit: btn.dataset.parAudit,
+          footnote: null,
+        })
+      );
     });
   });
 
   sheet.querySelectorAll("[data-open-theme]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      switchMainView("themes");
-      setTimeout(() => {
-        document.getElementById(`theme-${btn.dataset.openTheme}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
-      }, 60);
+      router.navigate(buildThemesUrl(btn.dataset.openTheme));
     });
   });
 
   sheet.querySelectorAll("[data-nav-mid]").forEach((btn) => {
-    btn.addEventListener("click", () => openMaamar(btn.dataset.navMid));
+    btn.addEventListener("click", () => {
+      router.navigate(buildMaamarUrl(btn.dataset.navMid));
+    });
   });
 }
 
@@ -2226,9 +2768,10 @@ function renderSeferSheet() {
    "AYEN BIFNIM" SOURCE & BLIND AUDIT DRAWER
    ========================================================================== */
 
-function openCitationDrawer(cit) {
+function renderCitationDrawer(cit) {
   hideRtPopover();
   state.activeDrawerCit = cit;
+  state.activeDrawerFootnoteNum = cit._num || null;
   state.activeDrawerAuditId = null;
 
   const dict = t();
@@ -2340,8 +2883,9 @@ function openCitationDrawer(cit) {
 
   document.getElementById("drawer-body").querySelectorAll("[data-jump-mid]").forEach((b) => {
     b.addEventListener("click", () => {
-      closeDrawer();
-      openMaamar(b.dataset.jumpMid, Number(b.dataset.jumpSeg));
+      router.navigate(
+        buildMaamarUrl(b.dataset.jumpMid, { seg: Number(b.dataset.jumpSeg) || null })
+      );
     });
   });
 
@@ -2349,10 +2893,11 @@ function openCitationDrawer(cit) {
   drawer.classList.remove("hidden");
 }
 
-function openAuditDrawer(auditId) {
+function renderAuditDrawer(auditId) {
   hideRtPopover();
   state.activeDrawerAuditId = auditId;
   state.activeDrawerCit = null;
+  state.activeDrawerFootnoteNum = null;
 
   const dict = t();
   const dirAttr = uiDirAttr();
@@ -2404,8 +2949,9 @@ function openAuditDrawer(auditId) {
   drawer.classList.remove("hidden");
 }
 
-function closeDrawer() {
+function closeDrawerDom() {
   state.activeDrawerCit = null;
+  state.activeDrawerFootnoteNum = null;
   state.activeDrawerAuditId = null;
   document.getElementById("source-drawer").classList.add("hidden");
   document.getElementById("drawer-backdrop").classList.add("hidden");
@@ -2431,14 +2977,16 @@ async function ensureAllMaamarimLoadedForQuestions() {
   );
 }
 
-async function renderTopicsView() {
+async function renderTopicsView(signal = null) {
   const area = document.getElementById("topics-content");
   if (!area || !state.topics) return;
   const dict = t();
   const dirAttr = uiDirAttr();
-  const q = state.topicQuery.trim().toLowerCase();
+  const targetSubtab = state.topicSubtab;
+  const targetQuery = state.topicQuery;
+  const q = targetQuery.trim().toLowerCase();
 
-  if (state.topicSubtab === "concepts") {
+  if (targetSubtab === "concepts") {
     const facetsById = {};
     for (const f of state.topics?.facets || []) facetsById[f.facet_id] = f;
 
@@ -2482,9 +3030,16 @@ async function renderTopicsView() {
       })
       .join("");
     area.innerHTML = cards || `<p ${dirAttr} style="text-align:center;color:var(--ink-muted);">${esc(dict.noTopicsFound)}</p>`;
-  } else if (state.topicSubtab === "questions") {
+  } else if (targetSubtab === "questions") {
     area.innerHTML = `<div class="loading-state" ${dirAttr}>${esc(dict.loadingQuestions)}</div>`;
     await ensureAllMaamarimLoadedForQuestions();
+    if (
+      signal?.aborted ||
+      state.topicSubtab !== targetSubtab ||
+      state.topicQuery !== targetQuery
+    ) {
+      return;
+    }
     const items = [];
     for (const entry of state.flatTocList) {
       const m = state.maamarCache[entry.maamar_id];
@@ -2496,6 +3051,7 @@ async function renderTopicsView() {
           question: k.question_he,
           maamar_id: entry.maamar_id,
           seg: k.raised_in_seg,
+          kushyaId: k.kushya_id,
           metaUi: `${secLbl} · ${yrLbl}`,
           headerHe: entry.header_he,
         });
@@ -2506,6 +3062,7 @@ async function renderTopicsView() {
           question: p.guiding_question_he,
           maamar_id: entry.maamar_id,
           seg: p.seg_index,
+          kushyaId: null,
           metaUi: `${secLbl} · ${yrLbl}`,
           headerHe: entry.header_he,
         });
@@ -2521,7 +3078,7 @@ async function renderTopicsView() {
     area.innerHTML = filtered
       .map(
         (it) => `
-        <div class="index-card" style="cursor:pointer;" data-jump-mid="${esc(it.maamar_id)}" data-jump-seg="${it.seg}">
+        <div class="index-card" style="cursor:pointer;" data-jump-mid="${esc(it.maamar_id)}" data-jump-seg="${it.seg}"${it.kushyaId ? ` data-jump-kushya="${esc(it.kushyaId)}"` : ""}>
           <div ${dirAttr} style="margin-bottom:0.4rem;">
             <span class="occ-chip" ${dirAttr} style="display:inline-block;">${esc(it.kind)}</span>
           </div>
@@ -2537,6 +3094,13 @@ async function renderTopicsView() {
   } else {
     area.innerHTML = `<div class="loading-state" ${dirAttr}>${esc(dict.loadingBridges)}</div>`;
     await ensureAllMaamarimLoadedForQuestions();
+    if (
+      signal?.aborted ||
+      state.topicSubtab !== targetSubtab ||
+      state.topicQuery !== targetQuery
+    ) {
+      return;
+    }
     const bridges = [];
     for (const entry of state.flatTocList) {
       const m = state.maamarCache[entry.maamar_id];
@@ -2573,7 +3137,12 @@ async function renderTopicsView() {
 
   area.querySelectorAll("[data-jump-mid]").forEach((el) => {
     el.addEventListener("click", () => {
-      openMaamar(el.dataset.jumpMid, Number(el.dataset.jumpSeg));
+      router.navigate(
+        buildMaamarUrl(el.dataset.jumpMid, {
+          seg: Number(el.dataset.jumpSeg) || null,
+          kushya: el.dataset.jumpKushya || null,
+        })
+      );
     });
   });
 }
@@ -2600,10 +3169,7 @@ function renderSourceCorpusPills() {
 
   wrap.querySelectorAll(".pill-filter").forEach((btn) => {
     btn.addEventListener("click", () => {
-      wrap.querySelectorAll(".pill-filter").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      state.sourceCorpusFilter = btn.dataset.corp;
-      renderSourcesView();
+      router.navigate(buildSourcesUrl(btn.dataset.corp, state.sourceQuery));
     });
   });
 }
@@ -2677,7 +3243,9 @@ function renderSourcesView() {
   area.innerHTML = html || `<p ${dirAttr} style="text-align:center;color:var(--ink-muted);">${esc(dict.noSourcesFound)}</p>`;
   area.querySelectorAll("[data-jump-mid]").forEach((el) => {
     el.addEventListener("click", () => {
-      openMaamar(el.dataset.jumpMid, Number(el.dataset.jumpSeg));
+      router.navigate(
+        buildMaamarUrl(el.dataset.jumpMid, { seg: Number(el.dataset.jumpSeg) || null })
+      );
     });
   });
 }
@@ -2694,7 +3262,7 @@ function renderThemesView() {
   area.innerHTML = (state.themes?.themes || [])
     .map(
       (thm) => `
-      <article id="theme-${esc(thm.theme_id)}" class="theme-constellation-card">
+      <article id="theme-${esc(thm.theme_id)}" class="theme-constellation-card${thm.theme_id === state.focusedThemeId ? " is-focused-theme" : ""}">
         <div ${dirAttr} style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.5rem;">
           <span class="occ-chip" ${dirAttr}>${esc(dict.themeBadgeCount(thm.study_pathway.length))}</span>
           <span class="badge-verified" ${dirAttr}>${esc(dict.themeCoherenceBadge(Math.round(thm.verification.coherence_score * 100)))}</span>
@@ -2744,7 +3312,9 @@ function renderThemesView() {
     .join("");
 
   area.querySelectorAll("[data-jump-mid]").forEach((el) => {
-    el.addEventListener("click", () => openMaamar(el.dataset.jumpMid));
+    el.addEventListener("click", () => {
+      router.navigate(buildMaamarUrl(el.dataset.jumpMid));
+    });
   });
 }
 
@@ -2752,10 +3322,11 @@ function renderThemesView() {
    MODAL & EVENT BINDINGS
    ========================================================================== */
 
-function openProvenanceModal() {
+function renderProvenanceModal() {
   hideRtPopover();
   const m = state.manifest;
   if (!m) return;
+  state.isProvenanceModalOpen = true;
   const dict = t();
   const dirAttr = uiDirAttr();
   const vs = m.verification_summary;
@@ -2790,53 +3361,92 @@ function openProvenanceModal() {
   document.getElementById("modal-backdrop").classList.remove("hidden");
 }
 
-function switchMainView(viewName) {
-  hideRtPopover();
-  closeMobileToc();
-  state.activeView = viewName;
-  document.querySelectorAll(".main-tab").forEach((tab) => {
-    tab.classList.toggle("active", tab.dataset.view === viewName);
-  });
-  document.querySelectorAll(".view-panel").forEach((p) => {
-    p.classList.toggle("active", p.id === `view-${viewName}`);
-  });
+function closeProvenanceModalDom() {
+  state.isProvenanceModalOpen = false;
+  document.getElementById("modal-backdrop").classList.add("hidden");
 }
 
 function bindGlobalEvents() {
+  const scheduleSearchUrlSync = () => {
+    clearTimeout(searchNavTimer);
+    searchNavTimer = setTimeout(() => {
+      router.navigate(getCurrentStateRoute(), {
+        replace: true,
+        info: { source: "search-input", preserveFocus: true },
+      });
+    }, 150);
+  };
+
+  const flushSearchUrlSync = () => {
+    clearTimeout(searchNavTimer);
+    router.navigate(getCurrentStateRoute(), {
+      replace: true,
+      info: { source: "search-input", preserveFocus: true },
+    });
+  };
+
   document.querySelectorAll(".main-tab").forEach((btn) => {
-    btn.addEventListener("click", () => switchMainView(btn.dataset.view));
+    btn.addEventListener("click", () => {
+      const targetView = btn.dataset.view;
+      if (targetView === "reader") {
+        router.navigate(state.lastReaderRoute || getReaderBaseRoute());
+      } else if (targetView === "topics") {
+        router.navigate(state.lastTopicsRoute || { view: "topics", subtab: state.topicSubtab, q: state.topicQuery });
+      } else if (targetView === "sources") {
+        router.navigate(state.lastSourcesRoute || { view: "sources", corpus: state.sourceCorpusFilter, q: state.sourceQuery });
+      } else if (targetView === "themes") {
+        router.navigate(state.lastThemesRoute || { view: "themes", themeId: state.focusedThemeId });
+      }
+    });
   });
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => setUiLanguage(btn.dataset.lang));
   });
 
-  document.getElementById("brand-home").addEventListener("click", () => {
-    switchMainView("reader");
-    if (state.flatTocList[0]) openMaamar(state.flatTocList[0].maamar_id);
+  const brandEl = document.getElementById("brand-home");
+  brandEl.addEventListener("click", () => {
+    router.navigate("/");
+  });
+  brandEl.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      router.navigate("/");
+    }
   });
 
   document.querySelectorAll(".axis-tab").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".axis-tab").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      state.tocAxis = btn.dataset.axis;
-      renderToc();
+      router.navigate(
+        getCurrentStateRoute({
+          view: "reader",
+          maamarId: state.currentMaamarId || getDefaultMaamarId(),
+          axis: btn.dataset.axis,
+        })
+      );
     });
   });
 
-  document.getElementById("toc-search").addEventListener("input", (e) => {
+  const tocSearchEl = document.getElementById("toc-search");
+  tocSearchEl.addEventListener("input", (e) => {
     state.tocQuery = e.target.value;
     renderToc();
+    if (state.activeView === "reader") scheduleSearchUrlSync();
+  });
+  tocSearchEl.addEventListener("change", () => {
+    if (state.activeView === "reader") flushSearchUrlSync();
   });
 
   document.querySelectorAll(".study-mode-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".study-mode-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      state.studyMode = btn.dataset.mode;
-      state.kinyanRevealed = new Set();
-      renderSeferSheet();
+      router.navigate(
+        getCurrentStateRoute({
+          view: "reader",
+          maamarId: state.currentMaamarId || getDefaultMaamarId(),
+          mode: btn.dataset.mode,
+          revealed: [],
+        })
+      );
     });
   });
 
@@ -2906,34 +3516,54 @@ function bindGlobalEvents() {
 
   document.getElementById("btn-print-maamar").addEventListener("click", () => window.print());
 
-  document.getElementById("btn-close-drawer").addEventListener("click", closeDrawer);
-  document.getElementById("drawer-backdrop").addEventListener("click", closeDrawer);
+  const closeDrawerByNav = () => {
+    router.navigate(
+      getCurrentStateRoute({ footnote: null, audit: null }),
+      { info: { preserveFocus: true } }
+    );
+  };
 
-  document.getElementById("btn-audit-modal").addEventListener("click", openProvenanceModal);
-  document.getElementById("btn-close-modal").addEventListener("click", () => {
-    document.getElementById("modal-backdrop").classList.add("hidden");
+  document.getElementById("btn-close-drawer").addEventListener("click", closeDrawerByNav);
+  document.getElementById("drawer-backdrop").addEventListener("click", closeDrawerByNav);
+
+  document.getElementById("btn-audit-modal").addEventListener("click", () => {
+    router.navigate(getCurrentStateRoute({ modal: "provenance" }));
   });
+  const closeModalByNav = () => {
+    router.navigate(
+      getCurrentStateRoute({ modal: null }),
+      { info: { preserveFocus: true } }
+    );
+  };
+  document.getElementById("btn-close-modal").addEventListener("click", closeModalByNav);
   document.getElementById("modal-backdrop").addEventListener("click", (e) => {
-    if (e.target.id === "modal-backdrop") e.currentTarget.classList.add("hidden");
+    if (e.target.id === "modal-backdrop") closeModalByNav();
   });
 
   document.querySelectorAll(".subtab-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".subtab-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      state.topicSubtab = btn.dataset.subtab;
-      renderTopicsView();
+      router.navigate(buildTopicsUrl(btn.dataset.subtab, state.topicQuery));
     });
   });
 
-  document.getElementById("topic-search").addEventListener("input", (e) => {
+  const topicSearchEl = document.getElementById("topic-search");
+  topicSearchEl.addEventListener("input", (e) => {
     state.topicQuery = e.target.value;
     renderTopicsView();
+    if (state.activeView === "topics") scheduleSearchUrlSync();
+  });
+  topicSearchEl.addEventListener("change", () => {
+    if (state.activeView === "topics") flushSearchUrlSync();
   });
 
-  document.getElementById("source-search").addEventListener("input", (e) => {
+  const sourceSearchEl = document.getElementById("source-search");
+  sourceSearchEl.addEventListener("input", (e) => {
     state.sourceQuery = e.target.value;
     renderSourcesView();
+    if (state.activeView === "sources") scheduleSearchUrlSync();
+  });
+  sourceSearchEl.addEventListener("change", () => {
+    if (state.activeView === "sources") flushSearchUrlSync();
   });
 
   document.addEventListener("keydown", (e) => {
@@ -2952,8 +3582,11 @@ function bindGlobalEvents() {
     } else if (e.key === "Escape") {
       hideRtPopover();
       closeMobileToc();
-      closeDrawer();
-      document.getElementById("modal-backdrop").classList.add("hidden");
+      if (state.isProvenanceModalOpen) {
+        closeModalByNav();
+      } else if (state.activeDrawerCit || state.activeDrawerAuditId) {
+        closeDrawerByNav();
+      }
     }
   });
 
@@ -2963,7 +3596,37 @@ function bindGlobalEvents() {
     }
   });
 
-  window.addEventListener("scroll", hideRtPopover, { passive: true });
+  window.addEventListener(
+    "scroll",
+    () => {
+      hideRtPopover();
+      if (
+        state.activeView !== "reader" ||
+        !state.currentMaamar ||
+        performance.now() < suppressScrollSpyUntil
+      ) {
+        return;
+      }
+      clearTimeout(scrollSpyTimer);
+      scrollSpyTimer = setTimeout(() => {
+        if (
+          state.activeView !== "reader" ||
+          !state.currentMaamar ||
+          performance.now() < suppressScrollSpyUntil
+        ) {
+          return;
+        }
+        const { seg, sub } = detectVisibleReaderPosition();
+        if (seg !== state.currentSegIndex || sub !== state.currentSubSegIndex) {
+          router.navigate(getCurrentStateRoute({ seg, sub }), {
+            replace: true,
+            info: { source: "scroll-sync", preserveFocus: true },
+          });
+        }
+      }, 180);
+    },
+    { passive: true }
+  );
   window.addEventListener(
     "resize",
     () => {
@@ -2972,12 +3635,6 @@ function bindGlobalEvents() {
     },
     { passive: true }
   );
-  window.addEventListener("hashchange", () => {
-    const hashId = window.location.hash.replace(/^#/, "");
-    if (hashId && state.tocById[hashId] && hashId !== state.currentMaamarId) {
-      openMaamar(hashId);
-    }
-  });
 }
 
 init();
