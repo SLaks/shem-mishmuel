@@ -81,7 +81,7 @@ No nikud, no `rashei_tevos`, and no URLs are transmitted in author batches. Ever
       "step": "משפט צד קצר (4-12 מילים, ללא ניקוד) המסכם את הקטע",
       "sub_steps": ["כותרת צד לפסקה א׳", "כותרת צד לפסקה ב׳"],
       "splits": [145],
-      "gl": [["דאיתא בזוה\"ק", "ביאור קצר בסגנון רש\"י למונח סתום (0-2 לקטע)"]],
+      "gl": [["קולמסא דליבא", "עט הלב — הדיבור המוציא אל הפועל את ציורי הלב"]],
       "kp": "שאלת התבוננות למצב קנין (אופציונלי)"
     }
   ],
@@ -112,6 +112,7 @@ No nikud, no `rashei_tevos`, and no URLs are transmitted in author batches. Ever
 ```
 - **Strictly Forbidden**: `b`, `w`, `biur_he`, `elucidation_woven_he` MUST NOT appear anywhere.
 - **Unpointed Constraints**: `hdr`, `step`, `sub_steps[]`, and `gl[][1]` must contain plain Hebrew text with NO nikud, NO ASCII English letters, and NO verbatim copying of `source_raw`.
+- **Anti-RT-Mirror & Non-Obvious-Only Gloss Rules**: `gl` must explain ONLY genuinely non-obvious Aramaic, Kabbalistic, rare loanword, or cryptic lomdic terms (`0` glosses is default on clear segments), NEVER mirror/overlap `rashei_tevos` abbreviations or explain plain/self-defined Hebrew, and NEVER repeat the same phrase within a maamar (enforced deterministically by `scripts/gloss_filter.py` and `scripts/validate_batch.py`).
 
 ### Mode B: `"mode": "delta_gloss"` (Unsplit Existing Corpus Shards -> `batch_delta_XX.json` on `flash`)
 

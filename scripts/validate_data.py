@@ -27,6 +27,7 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import gloss_filter as gf  # noqa: E402
 import nikud_aligner as na  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
@@ -276,6 +277,7 @@ def main() -> int:
                     shard_voc_tokens = 0
                     shard_pointed_tokens = 0
                     kushya_ids = {k["kushya_id"] for k in maamar["mavo"]["kushyos"]}
+                    seen_gl_keys: set[str] = set()
                     for seg in maamar["segments"]:
                         sidx = seg["seg_index"]
                         segs_by_idx[sidx] = seg
@@ -304,6 +306,23 @@ def main() -> int:
                             g_txt = (gl.get("gloss_he") or "").strip()
                             if len(g_txt) < 3 or not any("\u05D0" <= ch <= "\u05EA" for ch in g_txt) or hrr.ASCII_ALPHA_RE.search(g_txt):
                                 errs.add(f"maamar({mid}).seg[{sidx}].gloss[{gl_i}]", f"Invalid Hebrew gloss_he '{g_txt}'")
+                            else:
+                                gl_reasons = gf.check_gloss_quality(
+                                    raw, gs, ge, gl["phrase_he"], g_txt, seg.get("rashei_tevos", [])
+                                )
+                                if gl_reasons:
+                                    errs.add(
+                                        f"maamar({mid}).seg[{sidx}].gloss[{gl_i}]",
+                                        f"Gloss violates anti-RT-mirror guardrail ({', '.join(gl_reasons)}): {gl['phrase_he']!r}",
+                                    )
+                            pkey = gf.normalize_gloss_phrase_key(gl["phrase_he"])
+                            if pkey and pkey in seen_gl_keys:
+                                errs.add(
+                                    f"maamar({mid}).seg[{sidx}].gloss[{gl_i}]",
+                                    f"Duplicate gloss phrase in maamar: {gl['phrase_he']!r}",
+                                )
+                            elif pkey:
+                                seen_gl_keys.add(pkey)
                         unpointed = strip_nikud(seg["source_nikud"])
                         if unpointed != strip_nikud(raw):
                             errs.add(

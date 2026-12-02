@@ -44,7 +44,7 @@ Rules:
 - `hdr`, `sub`, `mavo`, `tops`, `step`, `sub_steps[]`, and `gl[][1]` MUST be completely UNPOINTED (zero nikud U+0591-U+05C7).
 - NEVER emit `b`, `w`, `biur_he`, or `elucidation_woven_he`.
 - Header-only seg (`hdr_only: true`): emit `{"s": 1, "r": "year_header", "rk": []}`.
-- Body seg: emit `step` (4-12 unpointed words, distinct from source), `r` (`opening_quote|kushya|mashal|yesod|diyuk|development|tirutz|avodah_application|chasima`), `rk` (kushya labels resolved), and 0-2 surgical `gl` (`[verbatim_phrase_from_raw, 3-15_word_unpointed_gloss]`).
+- Body seg: emit `step` (4-12 unpointed words, distinct from source), `r` (`opening_quote|kushya|mashal|yesod|diyuk|development|tirutz|avodah_application|chasima`), `rk` (kushya labels resolved), and 0-2 surgical `gl` (`[verbatim_phrase_from_raw, 3-15_word_unpointed_gloss]`) ONLY for genuinely non-obvious Aramaic, Kabbalistic, rare loanword, or cryptic lomdic terms (`0` glosses is expected on straightforward segments). NEVER gloss `rashei_tevos` abbreviations (already expanded automatically!), NEVER start/end `gl` with a gershayim acronym, NEVER gloss plain Hebrew, famous verses/Avot, text-self-explained phrases, or duplicate phrases in the same maamar.
 - If input seg has `subs` (`N >= 2`), emit `sub_steps` with exact length `N`. If input seg has `toks` and you emit `splits` (strictly ascending int word indexes), `sub_steps` MUST have length `len(splits) + 1`.
 - If `c_pars` is present, select 1-4 `iyun` (`gq` required) and 1-6 `ayen_od` (`note` required) using ONLY `cid`/`sref` from `c_pars`.
 
@@ -63,7 +63,7 @@ Golden 1-item output format:
     },
     "segs": [
       {"s": 1, "r": "year_header", "rk": []},
-      {"s": 2, "r": "kushya", "rk": [], "step": "פתיחת הקושיא בישיבת יעקב בשלווה וטעם קפיצת רוגזו של יוסף", "sub_steps": ["הצגת שאלת רש״י על בקשת השלווה", "הקשר בין רצון השלווה לצער יוסף"], "gl": [["דאיתא בזוה\"ק", "מובא בזוהר הקדוש לפרשתנו"]]}
+      {"s": 2, "r": "kushya", "rk": [], "step": "פתיחת הקושיא בישיבת יעקב בשלווה וטעם קפיצת רוגזו של יוסף", "sub_steps": ["הצגת שאלת רש״י על בקשת השלווה", "הקשר בין רצון השלווה לצער יוסף"], "gl": [["לנוקבא דתהומא רבה", "כינוי בזוהר לעומק התהום שבו נדחים כוחות הטומאה"]]}
     ],
     "tops": [{"term": "ביקש יעקב לישב בשלוה", "facet": "yosf_and_shvatim", "segs": [2], "ang": "הבירור מתוך המניעות"}]
   }
@@ -79,7 +79,7 @@ If exit != 0, fix `<OUT_FILE>` and re-run once. Then `send_message` `"Wrote <OUT
 ## 3. Option C `delta_gloss` Author (`Model: "flash"`, `--kind option_c`)
 
 ```text
-Author concise unpointed marginal `step` / `sub_steps` summaries and 0-2 surgical `gl` glosses for `delta_gloss` segments in `<IN_FILE>`, writing the JSON array to `<OUT_FILE>`.
+Author concise unpointed marginal `step` / `sub_steps` summaries and 0-2 surgical `gl` glosses ONLY for genuinely non-obvious terms in `delta_gloss` segments in `<IN_FILE>`, writing the JSON array to `<OUT_FILE>`.
 Do NOT read any files in `scripts/`, `schema/`, `data/`, or `local_db/` other than `<IN_FILE>`.
 
 Rules:
@@ -87,7 +87,7 @@ Rules:
 - NEVER emit `b`, `w`, `biur_he`, `elucidation_woven_he`, `mavo`, `hdr`, or `tops`.
 - Every `step`, `sub_steps[]`, and `gl[][1]` MUST be 4-12 words (3-15 for gloss), completely UNPOINTED Hebrew (zero nikud, zero ASCII), and distinct from source text.
 - If input seg has `subs` (`N >= 2`), `sub_steps` MUST have exact length `N`, each summarizing its specific sub-paragraph.
-- `gl` phrase `gl[i][0]` MUST be an exact verbatim substring of that segment's text. Skip ordinary words.
+- `gl` phrase `gl[i][0]` MUST be an exact verbatim substring of that segment's text (`0` glosses is default when nothing is genuinely non-obvious). NEVER mirror `rashei_tevos` abbreviations, NEVER start/end `gl` with a gershayim acronym, and NEVER gloss plain Hebrew, famous verses/Avot, text-self-explained phrases, or duplicate phrases in the same maamar.
 
 Golden 1-item output format:
 [

@@ -47,3 +47,4 @@ Early abbreviation expansion duplicated brittle regex dictionaries across four s
 ### Verification & Regression Gates
 
 - [scripts/validate_data.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/validate_data.py) enforces `CORRUPT_RT_PREFIXES` (`האמר רבי`, `לבעולם`, `הרבי משה`, `ברבי שלמה`, `המורנו הרב`, `במורנו הרב`), bans lazy `"A / B"` slash strings in `expanded_he`, verifies exact character slicing (`source_raw[char_start:char_end] == abbr`) on all `5,737` entries, and checks `100%` coverage of mandatory acronyms and *geresh* stems.
+- Deterministic local-context refinements (detailed in [19-non-obvious-term-gloss-guardrail-and-anti-rt-mirroring.md](./19-non-obvious-term-gloss-guardrail-and-anti-rt-mirroring.md)) also distinguish `מלכות ב"ד` (`בית דוד`), `אין ב"ד בא` (`בן דוד`), `המד"א` (`הדא מה דאת אמר`), `ר"ב` (`רבי שמחה בונם מפרשיסחא`), and `בנפש זו"נ` (`זכר ונקבה`) across `10` corpus spans without adding unresolved polysemous prompts.

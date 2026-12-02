@@ -18,6 +18,13 @@ import sys
 from pathlib import Path
 from typing import Any
 
+SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import gloss_filter as gf  # noqa: E402
+import rashei_tevos_resolver as rtr  # noqa: E402
+
 NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
 ASCII_ALPHA_RE = re.compile(r"[A-Za-z]")
 HEB_CHAR_RE = re.compile(r"[\u05D0-\u05EA]")
@@ -278,6 +285,7 @@ def validate_option_c(in_items: list[Any], out_items: list[Any]) -> tuple[int, l
             if isinstance(x, dict) and (x.get("s") is not None or x.get("seg_index") is not None):
                 s_key = int(x.get("s") if x.get("s") is not None else x.get("seg_index"))
                 by_s[s_key] = x
+        seen_gl_keys: set[str] = set()
 
         for seg_in in src.get("segs", []):
             s_i = int(seg_in["s"])
@@ -352,6 +360,24 @@ def validate_option_c(in_items: list[Any], out_items: list[Any]) -> tuple[int, l
                             errors.append(f"[{mid}:seg{s_i}] gl[{gi}] phrase not found verbatim in segment: {ph[:30]!r}")
                         elif not _is_valid_unpointed_he(gtxt, min_len=3, max_len=140):
                             errors.append(f"[{mid}:seg{s_i}] gl[{gi}] gloss explanation must be 3..140 unpointed Hebrew chars")
+                        else:
+                            rf_match = next((rf for rf in raw_forms if ph in rf), None)
+                            if rf_match is not None:
+                                gs_pos = rf_match.find(ph)
+                                ge_pos = gs_pos + len(ph)
+                                rt_spans = rtr.extract_rashei_tevos(rf_match, contextual_overrides={})
+                                gl_reasons = gf.check_gloss_quality(rf_match, gs_pos, ge_pos, ph, gtxt, rt_spans)
+                                if gl_reasons:
+                                    errors.append(
+                                        f"[{mid}:seg{s_i}] gl[{gi}] mirrors/overlaps rashei_tevos ({', '.join(gl_reasons)}): {ph!r}"
+                                    )
+                            pkey = gf.normalize_gloss_phrase_key(ph)
+                            if pkey and pkey in seen_gl_keys:
+                                errors.append(
+                                    f"[{mid}:seg{s_i}] gl[{gi}] duplicate gloss phrase in maamar: {ph!r}"
+                                )
+                            elif pkey:
+                                seen_gl_keys.add(pkey)
 
     return len(exp_by_id), errors, warnings
 

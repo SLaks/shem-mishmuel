@@ -13,10 +13,12 @@ Every substantive body segment (`discourse_role != "year_header"`) and every spl
 - **Role**: Captures the structural move or core point of that specific paragraph (e.g., `"פתיחת הקושיא מדוע נכתבה פרשת יהודה באמצע מכירת יוסף"`, `"חילוק בין שלימות פרטית להשפעה לכלל"`, `"משל הנפח המראה שבנו כבר השיג את שורש האומנות"`).
 - **Distinctness across paragraphs**: Within a multi-paragraph segment, each paragraph's `step_he` must reflect that paragraph's specific turn in the argument rather than repeating the parent segment summary verbatim.
 
-## 3. Surgical Phrase Glosses (`glosses_he[]`)
-For genuinely cryptic Aramaic terms, Kabbalistic termini technici, or compressed lomdic concepts (0 to 2 items per segment; max 4 by schema):
-- Format: compact Rashi-style phrase (`phrase_he` = exact verbatim slice of `source_raw`; `gloss_he` = concise 3-15 word unpointed Hebrew explanation).
-- Skip ordinary Rabbinic Hebrew words that do not need translation. Leave `glosses_he` omitted or empty on straightforward narrative segments.
+## 3. Surgical Non-Obvious Phrase Glosses (`glosses_he[]`)
+For genuinely non-obvious Aramaic/Zohar/Talmud idioms, rare loanwords, technical Kabbalistic/philosophical/lomdic terms, false-friend Hebrew words, or unexplained gematrios/allusions (`0` glosses is the default on straightforward segments; max 2 per segment, 4 by schema):
+- **Format**: compact Rashi-style phrase (`phrase_he` = exact verbatim slice of `source_raw`; `gloss_he` = concise 3–15 word unpointed Hebrew explanation).
+- **Never Mirror `rashei_tevos` Annotations**: Every acronym/abbreviation (`"`, `״`, and Rabbinic geresh `'`) already receives an automatic `rashei_tevos[]` hover/tap tooltip. NEVER emit a gloss whose phrase is a single or multi-acronym (`עכתדה"ק`, `מאה"כ`, `א"ש`, `ודפח"ח`, `ע"ז ג"ע שפ"ד`, `בחב"ד`, `השט"ח`, `אמה"ח`), NEVER explain an abbreviation using `"ראשי תיבות ..."`, NEVER slice mid-word into a prefixed abbreviation (`סט"א` inside `הסט"א`), and NEVER include a leading/trailing gershayim abbreviation around an Aramaic/Kabbalistic phrase (e.g., gloss `אנן דישראל בהדן`, NOT `כ"ש אנן דישראל בהדן`; gloss `גבולי אלכסון`, NOT `י"ב גבולי אלכסון`).
+- **Non-Obvious Terms Only**: Keep `glosses_he` strictly for genuinely opaque terms (`קולמסא דליבא`, `לנוקבא דתהומא רבה`, `מיפקד פקיד`, `קרטבלא`, `פרוזביון`, `פרייזיניג`, `טפסר`, `שרתוע`, `רשימו`, `אור החוזר`, `בגבולין` = outside the Temple, `מצפון` = hidden intent, `תפיסה` = critique).
+- **Strictly Skip**: plain or transparent Rabbinic Hebrew phrases, well-known Tanach/Tefillah/Avot/Chazal sayings (`הוי עז כנמר`, `מעלין בקודש`, `להעבירם מחקי רצונך`, `שלך לעולם קיימת`), basic halachic terms, any phrase that *Shem MiShmuel* immediately defines in context (`היינו`, `שהוא`, `כלומר`), and phrases already glossed earlier in the same maamar. Never pad straightforward segments with filler glosses.
 
 ## 4. Structural Architecture (`mavo`, `discourse_role`, `kushyos`)
 - **`header_he` & `subtitle_he`**: Synthesize the discourse's unifying thesis (never just echo the Torah verse).

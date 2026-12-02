@@ -36,6 +36,7 @@ from resolve_range import NODE_CATALOG  # noqa: E402
 from build_compact_packets import CLASSICAL_CAT_PRIORITY, EXTERNAL_PRINT_CUES, asymmetric_quote_overlap, format_he_ref, norm_cons  # noqa: E402
 import build_beit_midrash_graph as bbmg  # noqa: E402
 import citation_chain_builder as ccb  # noqa: E402
+import gloss_filter as gf  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
@@ -517,32 +518,16 @@ def sync_opening_anchor(oa_raw: dict[str, Any], built_citations: list[dict[str, 
     }
 
 
-def _resolve_glosses(raw: str, gl_in: Any) -> list[dict[str, Any]]:
-    """Resolve authored `[phrase_he, gloss_he]` pairs to exact non-overlapping spans inside `raw`."""
-    out: list[dict[str, Any]] = []
-    if not isinstance(gl_in, list):
-        return out
-    cursor = 0
-    for item in gl_in[:4]:
-        if isinstance(item, list) and len(item) >= 2:
-            phrase, gtxt = str(item[0]).strip(), strip_nikud(str(item[1])).strip()
-        elif isinstance(item, dict):
-            phrase = str(item.get("phrase_he") or "").strip()
-            gtxt = strip_nikud(str(item.get("gloss_he") or "")).strip()
-        else:
-            continue
-        if not phrase or len(gtxt) < 3:
-            continue
-        pos = raw.find(phrase, cursor)
-        if pos < 0:
-            pos = raw.find(phrase)
-            if pos < 0 or any(not (pos + len(phrase) <= x["char_start"] or pos >= x["char_end"]) for x in out):
-                continue
-        ce = pos + len(phrase)
-        out.append({"char_start": pos, "char_end": ce, "phrase_he": raw[pos:ce], "gloss_he": gtxt})
-        cursor = max(cursor, ce)
-    out.sort(key=lambda g: g["char_start"])
-    return out
+def _resolve_glosses(
+    raw: str,
+    gl_in: Any,
+    rt_spans: list[dict[str, Any]] | None = None,
+    seen_keys: set[str] | None = None,
+) -> list[dict[str, Any]]:
+    """Resolve and guardrail-filter `[phrase_he, gloss_he]` pairs inside `raw`."""
+    rts = rt_spans if rt_spans is not None else rtr.extract_rashei_tevos(raw, contextual_overrides={})
+    kept, _dropped = gf.resolve_and_filter_glosses(raw, gl_in, rts, seen_keys=seen_keys)
+    return kept
 
 
 def _build_sub_segments_from_splits(
@@ -806,6 +791,7 @@ def compile_run_shards(run_dir: Path) -> tuple[list[dict[str, Any]], list[dict[s
         biur_by_idx = {(b.get("s") or b.get("seg_index")): b for b in (segs_in or []) if isinstance(b, dict)}
 
         built_segments = []
+        seen_gl_keys: set[str] = set()
         for seg in pkt["segments"]:
             s_idx = seg["seg_index"]
             b_info = biur_by_idx.get(s_idx, {})
@@ -830,7 +816,9 @@ def compile_run_shards(run_dir: Path) -> tuple[list[dict[str, Any]], list[dict[s
                 if not step_val or step_val == s_raw.strip():
                     step_val = strip_nikud(hdr_he)[:120]
                 seg_obj["step_he"] = step_val[:140]
-            gl_resolved = _resolve_glosses(s_raw, b_info.get("gl"))
+            gl_resolved = _resolve_glosses(
+                s_raw, b_info.get("gl"), rt_spans=seg_obj["rashei_tevos"], seen_keys=seen_gl_keys
+            )
             if gl_resolved:
                 seg_obj["glosses_he"] = gl_resolved
             seg_toks = (tokens_by_mid.get(mid) or {}).get(str(s_idx), [])
@@ -2056,6 +2044,7 @@ def merge_option_c_existing(run_dir: Path) -> list[tuple[str, dict[str, Any]]]:
                 "avodah_takeaway_he": mavo_in.get("avodah") or mavo_in.get("avodah_takeaway_he") or sum_he[:140],
             }
 
+        seen_gl_keys_merge: set[str] = set()
         for seg in doc["segments"]:
             seg.pop("biur_he", None)
             seg.pop("elucidation_woven_he", None)
@@ -2089,7 +2078,9 @@ def merge_option_c_existing(run_dir: Path) -> list[tuple[str, dict[str, Any]]]:
             else:
                 seg.pop("step_he", None)
 
-            gl_res = _resolve_glosses(s_raw, b_obj.get("gl"))
+            gl_res = _resolve_glosses(
+                s_raw, b_obj.get("gl"), rt_spans=seg.get("rashei_tevos", []), seen_keys=seen_gl_keys_merge
+            )
             if gl_res:
                 seg["glosses_he"] = gl_res
             else:

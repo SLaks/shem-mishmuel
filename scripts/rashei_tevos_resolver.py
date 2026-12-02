@@ -248,7 +248,7 @@ NOUN_ENTRIES: dict[str, str] = {
     'מדה"נ': 'מדרש הנעלם',
     'במ"ר': 'במדרש רבה',
     'המ"ר': 'המדרש רבה',
-    'המד"א': 'המדרש אומר (מה דכתיב)',
+    'המד"א': 'הדא מה דאת אמר (זהו שנאמר בפסוק)',
     'הה"ד': 'הדא הוא דכתיב',
     'ספה"ק': 'ספרים הקדושים',
     'מעש"ט': 'מעשים טובים',
@@ -515,7 +515,7 @@ CLAUSE_BASE: dict[str, str] = {
     'הב"י': 'הבית יוסף',
     'טו"ת': 'תביעות וטענות (טו"ת)',
     'נ"א': 'נוסחא אחרת',
-    'ר"ב': 'רבי בונם מפרשיסחא',
+    'ר"ב': 'רבי שמחה בונם מפרשיסחא',
     'ר"מ': 'רבי מאיר',
     'דכ"ה': 'דפרק עשרים וחמשה (דפוס: דכ"ה)',
     'בכ"ה': 'בעשרים וחמשה',
@@ -1080,6 +1080,20 @@ def resolve_gershayim_token(raw: str, start: int, end: int, norm_tok: str) -> tu
     if norm_tok in YEAR_SET:
         return None, None, "exempt_year"
 
+    if norm_tok == 'ב"ד':
+        left_ctx = raw[max(0, start - 24) : start]
+        right_ctx = raw[end : min(len(raw), end + 24)].lstrip()
+        if re.search(r"מלכות\s+$", left_ctx):
+            return "בית דוד", None, "deterministic_context"
+        if re.search(r"אין\s+$", left_ctx) and right_ctx.startswith("בא"):
+            return "בן דוד", None, "deterministic_context"
+
+    if norm_tok == 'זו"נ':
+        left_ctx = raw[max(0, start - 20) : start]
+        right_ctx = raw[end : min(len(raw), end + 20)].lstrip()
+        if re.search(r"בנפש\s+$", left_ctx) and not right_ctx.startswith("דקליפה"):
+            return "זכר ונקבה", None, "deterministic_context"
+
     if norm_tok in CLAUSE_BASE and norm_tok not in POLYSEMOUS_OPTIONS:
         return CLAUSE_BASE[norm_tok], None, "deterministic_direct"
 
@@ -1340,6 +1354,20 @@ def _run_self_test() -> None:
         assert " / " not in ex, f"Unexpected slash in {it}"
         assert "לבעולם" not in ex and "האמר רבי" not in ex and "הרבי משה" not in ex, it
         assert sample[it["char_start"]:it["char_end"]] == it["abbr"], it
+
+    extra_cases = (
+        ('התחלקות מלכות ב"ד ובנין ביהמ"ק, אין ב"ד בא עד שיתיאשו, עיברו ב"ד את החודש, '
+         'המד"א ויצא חוטר, בספר יצירה וכבד בנפש זו"נ, בעל ואשירה הם זו"נ דקליפה, ר"ב מפרשיסחא.')
+    )
+    extra_items = extract_rashei_tevos(extra_cases, maamar_id="self-test", seg_index=2, contextual_overrides={})
+    extra_map = [(it["abbr"], it["expanded_he"]) for it in extra_items]
+    bd_exps = [exp for abbr, exp in extra_map if abbr == 'ב"ד']
+    assert bd_exps == ['בית דוד', 'בן דוד', 'בית דין'], bd_exps
+    zun_exps = [exp for abbr, exp in extra_map if abbr == 'זו"נ']
+    assert zun_exps == ['זכר ונקבה', 'זעיר אנפין ונוקבא'], zun_exps
+    assert ('המד"א', 'הדא מה דאת אמר (זהו שנאמר בפסוק)') in extra_map, extra_map
+    assert ('ר"ב', 'רבי שמחה בונם מפרשיסחא') in extra_map, extra_map
+
     print("rashei_tevos_resolver self-test PASSED (all assertions green).")
 
 

@@ -34,6 +34,7 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import gloss_filter as gf  # noqa: E402
 import nikud_aligner as na  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
@@ -356,6 +357,7 @@ def check_author_stage(run_dir: Path) -> int:
 
             segs_in = auth.get("segs") if "segs" in auth else auth.get("segments_biur", [])
             by_s = {(x.get("s") or x.get("seg_index")): x for x in (segs_in or []) if isinstance(x, dict)}
+            seen_gl_keys: set[str] = set()
 
             for seg in pkt["segments"]:
                 s_i = seg["seg_index"]
@@ -400,6 +402,7 @@ def check_author_stage(run_dir: Path) -> int:
                         elif any(not _is_valid_unpointed_he(ss, 4, 140) for ss in sub_steps):
                             reasons.append(f"invalid_sub_step_text_seg_{s_i}")
 
+                rt_spans = rtr.extract_rashei_tevos(seg["source_raw"])
                 for g_i, g_it in enumerate(b_obj.get("gl") or []):
                     if isinstance(g_it, list) and len(g_it) >= 2:
                         ph, gl_txt = str(g_it[0]), str(g_it[1])
@@ -412,6 +415,17 @@ def check_author_stage(run_dir: Path) -> int:
                         reasons.append(f"gloss_phrase_not_in_raw_seg_{s_i}:{ph[:25]}")
                     elif not _is_valid_unpointed_he(gl_txt, 3, 140):
                         reasons.append(f"invalid_gloss_explanation_seg_{s_i}_{g_i}")
+                    else:
+                        gs_pos = seg["source_raw"].find(ph)
+                        ge_pos = gs_pos + len(ph)
+                        gl_reasons = gf.check_gloss_quality(seg["source_raw"], gs_pos, ge_pos, ph, gl_txt, rt_spans)
+                        if gl_reasons:
+                            reasons.append(f"gloss_rt_mirror_seg_{s_i}_{g_i}:{','.join(gl_reasons)}")
+                        pkey = gf.normalize_gloss_phrase_key(ph)
+                        if pkey and pkey in seen_gl_keys:
+                            reasons.append(f"duplicate_gloss_seg_{s_i}_{g_i}")
+                        elif pkey:
+                            seen_gl_keys.add(pkey)
 
             if mode == "full":
                 tops = auth.get("tops") if "tops" in auth else auth.get("topics", [])
@@ -821,7 +835,7 @@ def check_vague_blind_stage(run_dir: Path, log_issues: bool = True) -> int:
     return 0
 
 
-def scan_post_merge(run_dir: Path | None = None, require_vague_pass: bool = False) -> int:
+def scan_post_merge(run_dir: Path | None = None, require_vague_pass: bool = False, log_issues: bool = True) -> int:
     """
     Scans assembled `data/` shards and `data/audits/audits.json` to populate
     `local_db/logs/pipeline_issues.jsonl` and `INVESTIGATION_SUMMARY.md` with
@@ -830,6 +844,7 @@ def scan_post_merge(run_dir: Path | None = None, require_vague_pass: bool = Fals
     """
     issues: list[dict[str, Any]] = []
     placeholder_errors: list[str] = []
+    gloss_errors: list[str] = []
     untracked_unavail_errors: list[str] = []
 
     unres_path = DATA_DIR / "unresolved_sources.json"
@@ -941,6 +956,9 @@ def scan_post_merge(run_dir: Path | None = None, require_vague_pass: bool = Fals
                     "dedup_key": f"bad_disp_ref:{p['parallel_id']}",
                     "detail": p_err,
                 })
+
+        for gs_i, gl_i, ph, gl_reasons in gf.check_maamar_glosses(doc["segments"]):
+            gloss_errors.append(f"{mid}:seg{gs_i}.gloss[{gl_i}] ({', '.join(gl_reasons)}): {ph!r}")
 
         for seg in doc["segments"]:
             s_i = seg["seg_index"]
@@ -1054,14 +1072,22 @@ def scan_post_merge(run_dir: Path | None = None, require_vague_pass: bool = Fals
                             "detail": l_err,
                         })
 
-    added = append_issues(issues)
-    write_summary_markdown()
-    print(f"POST-MERGE SCAN COMPLETE: {added} new investigation item(s) logged -> {ISSUES_JSONL} & {SUMMARY_MD}")
+    if log_issues:
+        added = append_issues(issues)
+        write_summary_markdown()
+        print(f"POST-MERGE SCAN COMPLETE: {added} new investigation item(s) logged -> {ISSUES_JSONL} & {SUMMARY_MD}")
+    else:
+        print(f"POST-MERGE SCAN COMPLETE (--no-log): {len(issues)} issue(s) inspected.")
 
     if placeholder_errors:
         print(f"POST-MERGE GATE FAILED: {len(placeholder_errors)} citation(s) contain forbidden placeholder text/URLs:")
         for pe in placeholder_errors[:15]:
             print(f"  - {pe}")
+        return 2
+    if gloss_errors:
+        print(f"POST-MERGE GATE FAILED: {len(gloss_errors)} gloss(es) mirror rashei_tevos or duplicate within maamar:")
+        for ge in gloss_errors[:15]:
+            print(f"  - {ge}")
         return 2
     if untracked_unavail_errors:
         print(f"POST-MERGE GATE FAILED: {len(untracked_unavail_errors)} unavailable citation(s) missing from data/unresolved_sources.json:")
@@ -1507,7 +1533,11 @@ def main() -> int:
         return check_vague_author_stage(Path(args.run_dir), log_issues=not args.no_log)
     if args.stage == "vague-blind":
         return check_vague_blind_stage(Path(args.run_dir), log_issues=not args.no_log)
-    return scan_post_merge(Path(args.run_dir) if args.run_dir else None, require_vague_pass=args.require_vague_pass)
+    return scan_post_merge(
+        Path(args.run_dir) if args.run_dir else None,
+        require_vague_pass=args.require_vague_pass,
+        log_issues=not args.no_log,
+    )
 
 
 if __name__ == "__main__":

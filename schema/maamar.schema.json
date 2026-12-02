@@ -225,7 +225,7 @@
         "glosses_he": {
           "type": "array",
           "maxItems": 4,
-          "description": "Surgical Rashi-style phrase glosses for genuinely cryptic Kabbalistic, lomdic, or Aramaic terms.",
+          "description": "Surgical Rashi-style phrase glosses strictly for genuinely non-obvious Aramaic, Kabbalistic, rare loanword, or lomdic terms — never mirroring rashei_tevos annotations or explaining plain Hebrew.",
           "items": {
             "type": "object",
             "additionalProperties": false,

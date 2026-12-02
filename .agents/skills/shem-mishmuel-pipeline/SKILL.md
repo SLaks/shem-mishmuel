@@ -75,6 +75,7 @@ python .agents/skills/shem-mishmuel-pipeline/scripts/build_compact_packets.py --
 ### Step 4: Unified Option C Single-Pass Authoring (`shem-author`) + Author Gate
 Use the prompt templates in [subagent-prompts.md](./references/subagent-prompts.md) (referencing [compact-wire-spec.md](./references/compact-wire-spec.md) and `local_db/AUTHOR_SPEC.md`). Dispatch `shem-author` waves (`10–15` workers per wave; max 1 batch per worker; `Model: "inherit"` for `mode: "full"` / `batch_full_*.json`; `Model: "flash"` for `delta_gloss` / `batch_delta_*.json`):
 - Every worker runs `python scripts/validate_batch.py --kind option_c --in <batch> --out <authored>` before sending its 1-line confirmation.
+- `gl` (`glosses_he`) must strictly explain genuinely non-obvious terms and never mirror `rashei_tevos` or repeat within a maamar (enforced by `scripts/gloss_filter.py` in `validate_batch.py`, `verify_stage_outputs.py`, and `assemble_and_merge.py`).
 - ZERO `b` (`biur_he`) or `w` (`elucidation_woven_he`) fields.
 - Verify completeness before proceeding:
 ```powershell
@@ -135,7 +136,7 @@ python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --s
 ```
 
 ### Step 7: End-to-End Validation
-Run the deterministic schema, consonant, nikud (`>= 97%`), per-paragraph `step_he`, Two-Tier parallel, and cross-index gates plus docs check:
+Run the deterministic schema, consonant, nikud (`>= 97%`), per-paragraph `step_he`, anti-RT-mirror `glosses_he` (`scripts/gloss_filter.py`), Two-Tier parallel, and cross-index gates plus docs check:
 ```powershell
 python scripts/validate_data.py
 python scripts/verify_docs.py
