@@ -1,6 +1,10 @@
 # Compact Wire Format Specification (v2.0 Option C)
 
-Every batch file sent to `shem-author` or `blind-mashgiach` MUST stay `<= 38,000` bytes (`<= 35,000` bytes for split batches; `<= 36,000` bytes for blind batches) so each worker reads its entire file in a single `read_file` call. No nikud, no `rashei_tevos`, and no URLs are transmitted in author batches.
+Every batch file sent to `shem-author` or `blind-mashgiach` MUST stay strictly below `read_file`'s `46,080`-byte single-read limit:
+- Split batches: `<= 35,000` bytes (tail-merged `<= 44,000` bytes).
+- Option C & parallel author batches: `<= 38,000` bytes (tail-merged `<= 44,000` bytes).
+- Blind batches: grouped `24–30` pairs at `<= 42,000` bytes (tail-merged `<= 44,800` bytes so 1-item tail orphans are eliminated).
+No nikud, no `rashei_tevos`, and no URLs are transmitted in author batches. Every worker validates its output via `python scripts/validate_batch.py --kind <kind> --in <batch> --out <authored>`.
 
 ---
 
@@ -109,10 +113,14 @@ Every batch file sent to `shem-author` or `blind-mashgiach` MUST stay `<= 38,000
 - **Strictly Forbidden**: `b`, `w`, `biur_he`, `elucidation_woven_he` MUST NOT appear anywhere.
 - **Unpointed Constraints**: `hdr`, `step`, `sub_steps[]`, and `gl[][1]` must contain plain Hebrew text with NO nikud, NO ASCII English letters, and NO verbatim copying of `source_raw`.
 
-### Mode B: `"mode": "delta_gloss"` (Unsplit Existing Corpus Shards)
+### Mode B: `"mode": "delta_gloss"` (Unsplit Existing Corpus Shards -> `batch_delta_XX.json` on `flash`)
+
+When running `maamar_splitter.py --apply-existing`, unsplit single-maamar chapters are emitted separately into `existing_option_c_batches/batch_delta_XX.json` (executed on `Model: "flash"`) while newly split discourses go into `batch_full_XX.json` (`Model: "inherit"`).
 
 **Input Item:** `{"id": "...", "mode": "delta_gloss", "hdr": "...", "segs": [...]}`
 **Required Output:** `{"id": "...", "segs": [{"s": 2, "step": "...", "sub_steps": ["..."], "gl": [...]}]}`
+
+- Validate both Mode A and Mode B with: `python scripts/validate_batch.py --kind option_c --in <batch> --out <authored>`
 
 ---
 
@@ -139,31 +147,53 @@ Every batch file sent to `shem-author` or `blind-mashgiach` MUST stay `<= 38,000
 ```
 - Valid `rel` values: `lineage_root`, `parallel_synthesis`, `complementary_angle`, `dialectical_contrast`, `shared_mashal`, `halachic_bridge`, `self_cross_reference`.
 - Select `1-4` Tier 1 `iyun` cards (`gq` required) and `1-6` Tier 2 `ayen_od` pills (`note` required) per maamar, prioritizing multi-stream variety (Parshanut, Maharsha, Beit Abba/Lomdus, Chassidus, Maharal, Kabbalah/Machshavah, Intra-Shem MiShmuel). Never invent `cid` or `sref`.
+- Validate with: `python scripts/validate_batch.py --kind parallel --in <pabatch> --out <pauthored>`
 
 ---
 
-## 4. Two-Tier Blind Verification (`parallel_blind_batches/pbbatch_XX.json` -> `parallel_blind_verdicts/pbverdict_XX.json`)
+## 4. Two-Tier Two-Stage Blind Verification (`parallel_blind_batches/` -> `parallel_blind_verdicts/`)
 
-Each input envelope gives strictly nikud-stripped `sm_ref`, `sm_txt`, `tgt_ref`, `tgt_txt` (with `>= 12%` shuffled Canary Decoys) and NO generator rationale or tier hint.
+### Directory Layout & Stage Flow
+1. **Stage 1 Triage (`Model: "flash"`, `24–30` pairs/batch, `<= 42 KB` / tail-merged `<= 44.8 KB`)**:
+   - Input: `parallel_blind_batches/pbbatch_XX.json` -> Output: `parallel_blind_verdicts_s1/pbverdict_s1_XX.json` (`--stage parallel-blind-s1`).
+   - Clear mismatches (`conceptual_depth <= 1` or `total <= 3`) plus Stage 1 Canaries settle into `parallel_blind_verdicts/pbverdict_s1_autoreject.json` via `parallel_retriever.py --prepare-blind-stage2`.
+2. **Stage 2 Deep Judge (`Model: "inherit"`, surviving candidates `total >= 4` & `conceptual_depth >= 2` + fresh `>= 12%` Stage 2 Canaries)**:
+   - Input: `parallel_blind_batches_s2/pbbatch_s2_XX.json` -> Output: `parallel_blind_verdicts/pbverdict_s2_XX.json` (`--stage parallel-blind`).
+   - Legacy flat single-stage `pbbatch_XX.json` -> `pbverdict_XX.json` remains supported for backward compatibility.
 
-**Required Output (`pbverdict_XX.json` array element):**
+### Grouped Input Envelope (`pbbatch_XX.json` & `pbbatch_s2_XX.json`)
+```json
+[
+  {
+    "sm_ref": "Shem MiShmuel, Vayeshev 2:9 (קטע 1)",
+    "sm_txt": "וישראל אהב את יוסף...",
+    "items": [
+      {"id": "pb-0001", "tgt_ref": "Or HaChaim on Genesis 37:1:1", "tgt_txt": "וישב יעקב..."}
+    ]
+  }
+]
+```
+Each passage envelope gives strictly nikud-stripped `sm_ref`, `sm_txt` (`<= 650` chars), and `items[]` (`tgt_ref`, `tgt_txt <= 460` chars) with `>= 12%` shuffled Canary Decoys injected into existing passage groups and NO generator rationale or tier hint.
+
+**Required Output (`pbverdict_s1_XX.json` / `pbverdict_s2_XX.json` flat array element, one per `id`):**
 ```json
 {
   "id": "pb-0001",
-  "src_claim_he": "תיאור עצמאי של עיקר טענת השם משמואל בקטע",
-  "tgt_claim_he": "תיאור עצמאי של עיקר טענת המקור המוצע",
+  "src_claim_he": "תיאור תמציתי של טענת השם משמואל בקטע (8-18 מילים ללא ניקוד)",
+  "tgt_claim_he": "תיאור תמציתי של טענת המקור המוצע (8-18 מילים ללא ניקוד)",
   "scores": {
     "shared_anchor": 2,
     "conceptual_depth": 4,
     "pedagogical_value": 2,
     "total": 8
   },
-  "notes": "נימוק תמציתי להקבלה או לפסילה"
+  "notes": "נימוק תמציתי להקבלה או לפסילה (עד 10 מילים בדחייה)"
 }
 ```
+- **Conciseness Caps**: `src_claim_he` and `tgt_claim_he` MUST stay `8-18` unpointed Hebrew words; rejected-item `notes` MUST stay `<= 10` words.
 - **Scoring Rubric**:
   - `shared_anchor` (`0-2`): `2` = shares specific textual/conceptual anchor or halachic distinction; `1` = general topic overlap; `0` = unrelated.
   - `conceptual_depth` (`0-5`): `3-5` = illuminates underlying mechanism/kushya (required for Tier 1 `iyun` with `total >= 7`); `2` = helpful supplementary nuance or self-reference (accepted for Tier 2 `ayen_od` with `total >= 6`); `0-1` = superficial keyword match only -> REJECT.
   - `pedagogical_value` (`0-3`): value to a learner studying this passage.
   - `total` = sum (`0-10`).
-- **Hard Gate**: Canary false-accept rate `>= 3%` aborts merge automatically.
+- **Validation & Hard Gate**: Validate with `python scripts/validate_batch.py --kind parallel_blind --in <pbbatch> --out <pbverdict>`. Canary false-accept rate `>= 3%` on either Stage 1 or Stage 2 aborts merge automatically.

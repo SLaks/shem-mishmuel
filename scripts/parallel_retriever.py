@@ -58,8 +58,13 @@ AUDITS_PATH = DATA_DIR / "audits" / "audits.json"
 LOGS_DIR = ROOT / "local_db" / "logs"
 
 MAX_AUTHOR_BATCH_BYTES = 38_000
-MAX_BLIND_BATCH_BYTES = 36_000
+MAX_BLIND_BATCH_BYTES = 42_000
+MAX_BLIND_TAIL_MERGE_BYTES = 44_800
+MAX_BLIND_ITEMS_PER_BATCH = 30
+MIN_TAIL_BATCH_ITEMS = 6
 MAX_PROPOSE_BATCH_BYTES = 35_000
+
+ANCHOR_CHANNELS = {"cocite_iaf", "kushya_parshanut", "intra_sm_selfref"}
 
 VALID_STREAMS = set(epc.STREAM_LABELS_HE.keys())
 VALID_RELS = {
@@ -93,6 +98,56 @@ STOPWORDS = czm.STOPWORDS_HE | {
 
 def strip_nikud(text: str) -> str:
     return epc.NIKUD_RE.sub("", text or "")
+
+
+def _trim_at_word_boundary(text: str, max_chars: int) -> str:
+    s = re.sub(r"\s+", " ", (text or "")).strip()
+    if len(s) <= max_chars:
+        return s
+    cut = s.rfind(" ", 0, max_chars)
+    base = s[:cut] if cut > max_chars // 2 else s[:max_chars]
+    return base.rstrip() + "..."
+
+
+def _iter_pbbatch_items(batch_data: Any) -> list[tuple[str, str, dict[str, Any]]]:
+    """Yield `(sm_ref, sm_txt, item_dict)` for both grouped envelopes and legacy flat arrays."""
+    out: list[tuple[str, str, dict[str, Any]]] = []
+    if not isinstance(batch_data, list):
+        return out
+    for entry in batch_data:
+        if not isinstance(entry, dict):
+            continue
+        if isinstance(entry.get("items"), list):
+            sm_ref = str(entry.get("sm_ref") or "")
+            sm_txt = str(entry.get("sm_txt") or "")
+            for sub in entry["items"]:
+                if isinstance(sub, dict) and sub.get("id"):
+                    out.append((sm_ref, sm_txt, sub))
+        elif entry.get("id"):
+            out.append((str(entry.get("sm_ref") or ""), str(entry.get("sm_txt") or ""), entry))
+    return out
+
+
+def _build_corpus_stem_idf(
+    con: sqlite3.Connection, units: list[dict[str, Any]], has_sm_table: bool
+) -> dict[str, float]:
+    """Build length/corpus-invariant stem IDF weights normalized to canonical log(160) scale."""
+    df: Counter[str] = Counter()
+    n_docs = 0
+    if has_sm_table:
+        for (he_txt,) in con.execute("SELECT he_text FROM shem_mishmuel_corpus"):
+            n_docs += 1
+            for tok in he_stem_tokens(he_txt):
+                df[tok] += 1
+    if n_docs == 0:
+        for u in units:
+            n_docs += 1
+            raw_all = " ".join((s.get("source_raw") or s.get("raw") or "") for s in u.get("segments", []))
+            for tok in he_stem_tokens(raw_all):
+                df[tok] += 1
+    n_docs = max(1, n_docs)
+    scale = math.log(160.0) / math.log(n_docs + 2.0)
+    return {t: (math.log((n_docs + 1.0) / (c + 1.0)) + 1.0) * scale for t, c in df.items()}
 
 
 PROVIDER_NORM_MAP: dict[str, str] = {
@@ -322,6 +377,7 @@ def build_unit_profile(unit: dict[str, Any], max_toks: int = 16) -> dict[str, An
     prov = unit.get("provenance", {})
     own_ch_ref = prov.get("source_chapter_ref") or (prov.get("sefaria_ref") or "").split(":")[0]
 
+    full_raw_txt = " ".join((s.get("source_raw") or s.get("raw") or "") for s in segs)
     return {
         "maamar_id": mid,
         "section_id": unit.get("section_id", ""),
@@ -329,6 +385,7 @@ def build_unit_profile(unit: dict[str, Any], max_toks: int = 16) -> dict[str, An
         "q_global": q_global,
         "q_kushya": q_kushya or q_global,
         "global_tokens": he_stem_tokens(q_global),
+        "full_tokens": he_stem_tokens(full_raw_txt) | he_stem_tokens(q_global),
         "kushya_tokens": he_stem_tokens(q_kushya or q_global),
         "top_terms": top_terms,
         "seg_queries": seg_queries,
@@ -370,10 +427,11 @@ def retrieve_candidates_for_units(
     run_dir: Path | None = None,
     require_embeddings: bool = False,
     target_k: int = 8,
+    strict_prefilter: bool = True,
 ) -> tuple[dict[str, list[dict[str, Any]]], list[dict[str, Any]]]:
     """
-    Run all 6 retrieval channels + MMR stream-quota selection for `units`.
-    Returns `(candidates_by_maamar_id, sparse_maamar_propose_items)`.
+    Run all 6 retrieval channels + empirically calibrated pre-filter + MMR stream-quota
+    selection for `units`. Returns `(candidates_by_maamar_id, sparse_maamar_propose_items)`.
     """
     if not DB_PATH.exists():
         raise FileNotFoundError(f"Missing SQLite database at {DB_PATH}")
@@ -381,11 +439,12 @@ def retrieve_candidates_for_units(
     con.row_factory = None
     has_sm_table = bool(con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='shem_mishmuel_corpus'").fetchone())
 
-    # Preload rare-anchor document frequencies in cocitations
+    # Preload rare-anchor document frequencies in cocitations + length-invariant stem IDF
     cocite_anchor_df: dict[str, int] = dict(
         con.execute("SELECT anchor_ref, COUNT(*) FROM cocitations GROUP BY anchor_ref").fetchall()
     )
     total_cocite_anchors = max(1, len(cocite_anchor_df))
+    stem_idf = _build_corpus_stem_idf(con, units, has_sm_table)
 
     assembled_by_ch, _ = load_assembled_shard_index()
     lic_resolver = slr.SourceLicenseResolver()
@@ -401,9 +460,13 @@ def retrieve_candidates_for_units(
         con.close()
         raise RuntimeError("--require-embeddings set, but `passage_embeddings` is empty. Run `python scripts/semantic_embeddings.py --build` first.")
 
+    embedded_keys: set[tuple[str, str]] = set()
     dense_ext_results: list[list[tuple[float, str, str, str, str]]] = [[] for _ in profiles]
     dense_sm_results: list[list[tuple[float, str, str, str, str]]] = [[] for _ in profiles]
     if emb_ready and profiles:
+        embedded_keys = {
+            (r[0], r[1]) for r in con.execute("SELECT source_table, ref_key FROM passage_embeddings")
+        }
         q_vecs = se.encode_queries([p["q_global"] for p in profiles])
         excl_per_q = [p["cited_refs"] | p["existing_par_refs"] for p in profiles]
         dense_ext_results = se.search_dense_batch(
@@ -416,6 +479,8 @@ def retrieve_candidates_for_units(
 
     candidates_by_mid: dict[str, list[dict[str, Any]]] = {}
     sparse_propose_items: list[dict[str, Any]] = []
+    prefilter_kept_cnt = 0
+    prefilter_dropped_cnt = 0
 
     for idx, prof in enumerate(profiles):
         if idx > 0 and idx % 25 == 0:
@@ -427,16 +492,18 @@ def retrieve_candidates_for_units(
         # Map `(source_table, ref_key)` -> feature dict
         pool: dict[tuple[str, str], dict[str, Any]] = {}
 
-        def _add_score(stbl: str, rkey: str, chan: str, pts: float) -> None:
+        def _add_score(stbl: str, rkey: str, chan: str, pts: float, dense_cos: float | None = None) -> None:
             if not rkey or rkey in excluded_refs or hrr.is_non_classical_ref(rkey):
                 return
             if stbl == "shem_mishmuel_corpus" and prof["own_ch_ref"] and (
                 rkey.startswith(prof["own_ch_ref"] + ":") or rkey == prof["own_ch_ref"]
             ):
                 return
-            ent = pool.setdefault((stbl, rkey), {"score": 0.0, "channels": set()})
+            ent = pool.setdefault((stbl, rkey), {"score": 0.0, "channels": set(), "dense_cos": 0.0})
             ent["score"] += pts
             ent["channels"].add(chan)
+            if dense_cos is not None and float(dense_cos) > ent["dense_cos"]:
+                ent["dense_cos"] = float(dense_cos)
 
         # ---- Channel 1: Rare-Anchor IAF Co-Citations + 2-Tuple Boost ----
         if prof["cited_refs"]:
@@ -534,12 +601,12 @@ def retrieve_candidates_for_units(
         # ---- Channel 4: Dense E5 Vectors + RRF Fusion ----
         for r_i, (cos_sc, stbl, rkey, _strm, _wk) in enumerate(dense_ext_results[idx], 1):
             rrf_pts = (1.6 / (45 + r_i)) * 55.0 + max(0.0, cos_sc - 0.72) * 8.0
-            _add_score(stbl, rkey, "dense_e5", rrf_pts)
+            _add_score(stbl, rkey, "dense_e5", rrf_pts, dense_cos=cos_sc)
 
         # ---- Channel 5: Full 9-Volume Intra-Shem MiShmuel Graph ----
         if has_sm_table:
             for r_i, (cos_sc, _stbl, uref, _strm, _wk) in enumerate(dense_sm_results[idx], 1):
-                _add_score("shem_mishmuel_corpus", uref, "intra_sm_dense", (1.2 / (25 + r_i)) * 35.0 + max(0.0, cos_sc - 0.72) * 6.0)
+                _add_score("shem_mishmuel_corpus", uref, "intra_sm_dense", (1.2 / (25 + r_i)) * 35.0 + max(0.0, cos_sc - 0.72) * 6.0, dense_cos=cos_sc)
             if fts_q:
                 try:
                     sm_fts = con.execute(
@@ -614,8 +681,6 @@ def retrieve_candidates_for_units(
             if not disp_he or hrr.validate_display_ref_completeness(rkey, disp_he) is not None:
                 continue
 
-            lic_info = lic_resolver.resolve(prov, sefaria_ref=rkey, source_url=ext_url, sefaria_url=s_url)
-
             # Match to highest-overlap body segment in the maamar
             c_toks = he_stem_tokens(clean_txt)
             best_seg = 1
@@ -634,6 +699,34 @@ def retrieve_candidates_for_units(
             excerpt = vae.center_excerpt(clean_txt, seg_q, max_len=540)
             if len(excerpt.split()) < 10:
                 continue
+
+            # Empirically calibrated deterministic pre-filter (cuts ~25-35% weak non-anchor tail before LLM authoring/blind)
+            chans = meta["channels"]
+            c_exc_toks = he_stem_tokens(excerpt)
+            inter = prof["full_tokens"] & c_exc_toks
+            idf_ov = sum(stem_idf.get(t, 2.0) for t in inter)
+            c_idf_tot = sum(stem_idf.get(t, 2.0) for t in c_exc_toks) or 1.0
+            idf_ratio = idf_ov / c_idf_tot
+            d_cos = float(meta["dense_cos"])
+
+            keep_cand = True
+            if strict_prefilter:
+                if chans & ANCHOR_CHANNELS:
+                    if chans == {"cocite_iaf"} and meta["score"] < 7.0 and (idf_ov < 18.0 or idf_ratio < 0.07):
+                        keep_cand = False
+                elif {"intra_sm_bm25", "intra_sm_dense"} <= chans:
+                    keep_cand = (idf_ov >= 28.0) and (not emb_ready or (stbl, rkey) not in embedded_keys or d_cos >= 0.78)
+                elif emb_ready and (d_cos > 0.0 or (stbl, rkey) in embedded_keys):
+                    keep_cand = (d_cos >= 0.80) and (idf_ov >= 22.0) and (idf_ratio >= 0.10)
+                else:
+                    keep_cand = (idf_ov >= 25.0) and (idf_ratio >= 0.12)
+
+            if not keep_cand:
+                prefilter_dropped_cnt += 1
+                continue
+            prefilter_kept_cnt += 1
+
+            lic_info = lic_resolver.resolve(prov, sefaria_ref=rkey, source_url=ext_url, sefaria_url=s_url)
 
             enriched.append({
                 "source_table": stbl,
@@ -656,6 +749,9 @@ def retrieve_candidates_for_units(
                 "target_excerpt_he": excerpt,
                 "seg_index": best_seg,
                 "base_score": meta["score"],
+                "dense_cos": round(d_cos, 4),
+                "idf_overlap": round(idf_ov, 2),
+                "idf_overlap_ratio": round(idf_ratio, 4),
                 "channels": sorted(meta["channels"]),
                 "_tokens": c_toks,
             })
@@ -713,41 +809,106 @@ def retrieve_candidates_for_units(
             })
 
     con.close()
+    if strict_prefilter:
+        tot_eval = prefilter_kept_cnt + prefilter_dropped_cnt
+        drop_pct = (prefilter_dropped_cnt / tot_eval) if tot_eval else 0.0
+        print(
+            f"  [prefilter] Kept {prefilter_kept_cnt}/{tot_eval} enriched candidates "
+            f"(dropped {prefilter_dropped_cnt}, {drop_pct:.1%}).",
+            flush=True,
+        )
     return candidates_by_mid, sparse_propose_items
 
 
-def _write_compact_batches(items: list[dict[str, Any]], out_dir: Path, prefix: str, max_bytes: int) -> int:
+def _batch_bytes(items: list[dict[str, Any]]) -> int:
+    return len(json.dumps(items, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+
+
+def _write_compact_batches(
+    items: list[dict[str, Any]],
+    out_dir: Path,
+    prefix: str,
+    max_bytes: int,
+    *,
+    max_items: int | None = None,
+    tail_merge_bytes: int = 44_800,
+    min_tail_items: int = 2,
+    item_counter: Any = None,
+) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     for old_f in out_dir.glob(f"{prefix}_*.json"):
         old_f.unlink()
+    if not items:
+        return 0
+
+    cnt_fn = item_counter or (lambda _x: 1)
+    batches: list[list[dict[str, Any]]] = []
+    counts: list[int] = []
     cur: list[dict[str, Any]] = []
-    b_idx = 0
+    cur_cnt = 0
+
     for it in items:
+        it_cnt = int(cnt_fn(it))
         trial = cur + [it]
-        if cur and len(json.dumps(trial, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > max_bytes:
-            b_idx += 1
-            (out_dir / f"{prefix}_{b_idx:02d}.json").write_text(
-                json.dumps(cur, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
-            )
+        trial_cnt = cur_cnt + it_cnt
+        over_bytes = _batch_bytes(trial) > max_bytes
+        over_items = max_items is not None and trial_cnt > max_items
+        if cur and (over_bytes or over_items):
+            batches.append(cur)
+            counts.append(cur_cnt)
             cur = [it]
+            cur_cnt = it_cnt
         else:
             cur = trial
+            cur_cnt = trial_cnt
     if cur:
-        b_idx += 1
+        batches.append(cur)
+        counts.append(cur_cnt)
+
+    # Merge or evenly rebalance tiny tail batches so single-item orphans do not waste subagent startups
+    while len(batches) >= 2 and counts[-1] <= min_tail_items:
+        merged = batches[-2] + batches[-1]
+        merged_cnt = counts[-2] + counts[-1]
+        max_merged_cnt = (max_items + min_tail_items) if max_items else 10**9
+        if _batch_bytes(merged) <= tail_merge_bytes and merged_cnt <= max_merged_cnt:
+            batches[-2] = merged
+            counts[-2] = merged_cnt
+            batches.pop()
+            counts.pop()
+            continue
+        best_cut: int | None = None
+        best_diff = 10**9
+        for cut in range(1, len(merged)):
+            left, right = merged[:cut], merged[cut:]
+            if _batch_bytes(left) <= tail_merge_bytes and _batch_bytes(right) <= tail_merge_bytes:
+                lc = sum(int(cnt_fn(x)) for x in left)
+                rc = sum(int(cnt_fn(x)) for x in right)
+                diff = abs(lc - rc)
+                if diff < best_diff:
+                    best_diff = diff
+                    best_cut = cut
+        if best_cut is not None:
+            batches[-2] = merged[:best_cut]
+            counts[-2] = sum(int(cnt_fn(x)) for x in batches[-2])
+            batches[-1] = merged[best_cut:]
+            counts[-1] = sum(int(cnt_fn(x)) for x in batches[-1])
+        break
+
+    for b_idx, batch in enumerate(batches, 1):
         (out_dir / f"{prefix}_{b_idx:02d}.json").write_text(
-            json.dumps(cur, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+            json.dumps(batch, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
         )
-    return b_idx
+    return len(batches)
 
 
-def cmd_retrieve(run_dir: Path, require_embeddings: bool = False) -> int:
+def cmd_retrieve(run_dir: Path, require_embeddings: bool = False, strict_prefilter: bool = True) -> int:
     run_dir.mkdir(parents=True, exist_ok=True)
     units: list[dict[str, Any]] = []
     for sp in sorted(SHARDS_DIR.rglob("*.json")):
         units.append(json.loads(sp.read_text(encoding="utf-8")))
 
     cands_by_mid, sparse_items = retrieve_candidates_for_units(
-        units, run_dir=run_dir, require_embeddings=require_embeddings
+        units, run_dir=run_dir, require_embeddings=require_embeddings, strict_prefilter=strict_prefilter
     )
     (run_dir / "candidates.json").write_text(
         json.dumps(cands_by_mid, ensure_ascii=False, indent=2), encoding="utf-8"
@@ -954,6 +1115,70 @@ def cmd_prepare_author_batches(run_dir: Path) -> int:
     return 0
 
 
+def _load_decoy_pool(limit: int) -> list[tuple[str, str, str]]:
+    con = sqlite3.connect(str(DB_PATH))
+    rows = con.execute(
+        """SELECT sefaria_ref, intellectual_stream, he_text FROM segments
+           WHERE word_count BETWEEN 35 AND 140 AND category NOT IN ('tanach', 'bavli')
+             AND intellectual_stream IN ('parshanut_aggadah', 'lomdus_halacha', 'maharal', 'kabbalah_rishonim', 'kotzk_gur_peshischa')
+           ORDER BY RANDOM() LIMIT ?""",
+        (limit,),
+    ).fetchall()
+    con.close()
+    return rows
+
+
+def _inject_grouped_canaries(
+    groups: dict[tuple[str, str], list[dict[str, Any]]],
+    group_shard_meta: dict[tuple[str, str], tuple[dict[str, Any], int]],
+    internal_key: dict[str, dict[str, Any]],
+    *,
+    n_canary: int,
+    id_prefix: str,
+    stage: int,
+    rng: random.Random,
+    excluded_decoy_refs: set[str] | None = None,
+) -> int:
+    if n_canary <= 0 or not groups:
+        return 0
+    decoy_pool = _load_decoy_pool(max(20, n_canary * 5))
+    excl_refs = set(excluded_decoy_refs or ())
+    group_keys = list(groups.keys())
+    c_made = 0
+    for d_ref, d_stream, d_txt in decoy_pool:
+        if c_made >= n_canary:
+            break
+        if d_ref in excl_refs:
+            continue
+        gk = rng.choice(group_keys)
+        sm_ref, sm_txt = gk
+        sh, _seg_idx = group_shard_meta[gk]
+        if any(c.get("sefaria_ref") == d_ref for c in sh.get("citations", [])):
+            continue
+        if any(p.get("sefaria_ref") == d_ref for p in sh.get("parallels", [])):
+            continue
+        if any(it.get("tgt_ref") == d_ref for it in groups[gk]):
+            continue
+        if jaccard_tokens(he_stem_tokens(sm_txt), he_stem_tokens(d_txt)) > 0.09:
+            continue
+        c_made += 1
+        excl_refs.add(d_ref)
+        cid = f"{id_prefix}-{c_made:03d}"
+        groups[gk].append({
+            "id": cid,
+            "tgt_ref": d_ref,
+            "tgt_txt": _trim_at_word_boundary(strip_nikud(epc.clean_he(d_txt)), 460),
+        })
+        internal_key[cid] = {
+            "kind": "canary_decoy",
+            "stage": stage,
+            "maamar_id": sh["maamar_id"],
+            "stream": d_stream,
+            "tgt_ref": d_ref,
+        }
+    return c_made
+
+
 def cmd_prepare_blind_batches(run_dir: Path, canary_ratio: float = 0.14) -> int:
     cands_by_mid: dict[str, list[dict[str, Any]]] = json.loads((run_dir / "candidates.json").read_text(encoding="utf-8"))
     cand_lookup: dict[tuple[str, str], dict[str, Any]] = {
@@ -971,7 +1196,8 @@ def cmd_prepare_blind_batches(run_dir: Path, canary_ratio: float = 0.14) -> int:
     auth_files.extend(sorted(auth_dir.glob("pauthored_retry_*.json")))
 
     proposed_real: dict[str, dict[str, Any]] = {}
-    envelopes: list[dict[str, Any]] = []
+    groups: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    group_shard_meta: dict[tuple[str, str], tuple[dict[str, Any], int]] = {}
     internal_key: dict[str, dict[str, Any]] = {}
 
     for af in auth_files:
@@ -994,7 +1220,9 @@ def cmd_prepare_blind_batches(run_dir: Path, canary_ratio: float = 0.14) -> int:
                 # Strictly nikud-stripped source & target ONLY (no rationale/stream/question!)
                 blind_id = f"pb-{len(proposed_real) + 1:04d}"
                 src_raw = strip_nikud(seg_obj["source_raw"])
-                tgt_raw = strip_nikud(cand["target_excerpt_he"])
+                sm_ref = f"{shard['provenance']['sefaria_ref']} (קטע {s_idx})"
+                sm_txt = _trim_at_word_boundary(src_raw, 650)
+                tgt_txt = _trim_at_word_boundary(strip_nikud(cand["target_excerpt_he"]), 460)
 
                 proposed_real[blind_id] = {
                     "blind_id": blind_id,
@@ -1008,13 +1236,13 @@ def cmd_prepare_blind_batches(run_dir: Path, canary_ratio: float = 0.14) -> int:
                     "footnote_he": par["fn"],
                     "cand": cand,
                 }
-                envelopes.append({
+                gk = (sm_ref, sm_txt)
+                groups[gk].append({
                     "id": blind_id,
-                    "sm_ref": f"{shard['provenance']['sefaria_ref']} (קטע {s_idx})",
-                    "sm_txt": src_raw,
                     "tgt_ref": cand["sefaria_ref"],
-                    "tgt_txt": tgt_raw,
+                    "tgt_txt": tgt_txt,
                 })
+                group_shard_meta[gk] = (shard, s_idx)
                 internal_key[blind_id] = {
                     "kind": "real",
                     "maamar_id": mid,
@@ -1022,59 +1250,262 @@ def cmd_prepare_blind_batches(run_dir: Path, canary_ratio: float = 0.14) -> int:
                     "stream": cand["intellectual_stream"],
                 }
 
-    # Inject >= 12% shuffled multi-stream Canary Decoys (mismatched real passages from SQLite)
-    n_canary = max(8, math.ceil(len(envelopes) * canary_ratio))
-    con = sqlite3.connect(str(DB_PATH))
-    decoy_pool = con.execute(
-        """SELECT sefaria_ref, intellectual_stream, he_text FROM segments
-           WHERE word_count BETWEEN 35 AND 140 AND category NOT IN ('tanach', 'bavli')
-             AND intellectual_stream IN ('parshanut_aggadah', 'lomdus_halacha', 'maharal', 'kabbalah_rishonim', 'kotzk_gur_peshischa')
-           ORDER BY RANDOM() LIMIT ?""",
-        (n_canary * 3,),
-    ).fetchall()
-    con.close()
-
+    # Inject >= 12% shuffled multi-stream Canary Decoys directly into existing passage groups
     rng = random.Random(5786)
-    shard_list = list(shards_by_mid.values())
-    c_made = 0
-    for d_ref, d_stream, d_txt in decoy_pool:
-        if c_made >= n_canary:
-            break
-        sh = rng.choice(shard_list)
-        body_segs = [s for s in sh["segments"] if not (s["discourse_role"] == "year_header" and len(s["source_raw"].strip()) < 45)]
-        if not body_segs:
-            continue
-        seg = rng.choice(body_segs)
-        # Skip if target overlaps existing citations or shared top rare words
-        if any(c.get("sefaria_ref") == d_ref for c in sh.get("citations", [])):
-            continue
-        if jaccard_tokens(he_stem_tokens(seg["source_raw"]), he_stem_tokens(d_txt)) > 0.09:
-            continue
-        c_made += 1
-        cid = f"pb-cnry-{c_made:03d}"
-        envelopes.append({
-            "id": cid,
-            "sm_ref": f"{sh['provenance']['sefaria_ref']} (קטע {seg['seg_index']})",
-            "sm_txt": strip_nikud(seg["source_raw"]),
-            "tgt_ref": d_ref,
-            "tgt_txt": strip_nikud(epc.clean_he(d_txt)[:540]),
-        })
-        internal_key[cid] = {
-            "kind": "canary_decoy",
-            "maamar_id": sh["maamar_id"],
-            "stream": d_stream,
-            "tgt_ref": d_ref,
-        }
+    n_canary = max(8, math.ceil(len(proposed_real) * canary_ratio)) if proposed_real else 0
+    c_made = _inject_grouped_canaries(
+        groups,
+        group_shard_meta,
+        internal_key,
+        n_canary=n_canary,
+        id_prefix="pb-cnry",
+        stage=1,
+        rng=rng,
+    )
 
+    envelopes: list[dict[str, Any]] = []
+    for (sm_ref, sm_txt), g_items in groups.items():
+        rng.shuffle(g_items)
+        envelopes.append({"sm_ref": sm_ref, "sm_txt": sm_txt, "items": g_items})
     rng.shuffle(envelopes)
-    nb = _write_compact_batches(envelopes, run_dir / "parallel_blind_batches", "pbbatch", MAX_BLIND_BATCH_BYTES)
+
+    nb = _write_compact_batches(
+        envelopes,
+        run_dir / "parallel_blind_batches",
+        "pbbatch",
+        MAX_BLIND_BATCH_BYTES,
+        max_items=MAX_BLIND_ITEMS_PER_BATCH,
+        tail_merge_bytes=MAX_BLIND_TAIL_MERGE_BYTES,
+        min_tail_items=MIN_TAIL_BATCH_ITEMS,
+        item_counter=lambda e: len(e["items"]),
+    )
     (run_dir / "proposed_parallels.json").write_text(json.dumps(proposed_real, ensure_ascii=False, indent=2), encoding="utf-8")
     (run_dir / "blind_internal_key.json").write_text(json.dumps(internal_key, ensure_ascii=False, indent=2), encoding="utf-8")
+    s2_key_p = run_dir / "blind_internal_key_s2.json"
+    if s2_key_p.exists():
+        s2_key_p.unlink()
+
+    tot_items = len(proposed_real) + c_made
     print(
-        f"Prepared {nb} parallel_blind_batches ({len(proposed_real)} real + {c_made} Canary decoys = {len(envelopes)} items) "
+        f"Prepared {nb} grouped parallel_blind_batches ({len(proposed_real)} real + {c_made} Canary decoys = {tot_items} items) "
         f"-> {run_dir / 'parallel_blind_batches'}"
     )
     return 0
+
+
+def _load_verdicts_from_files(files: list[Path], dest: dict[str, dict[str, Any]]) -> None:
+    for vf in files:
+        if not vf.exists():
+            continue
+        raw = json.loads(vf.read_text(encoding="utf-8"))
+        rows = raw if isinstance(raw, list) else raw.get("verdicts", [])
+        for row in rows:
+            if isinstance(row, dict) and row.get("id"):
+                dest[row["id"]] = row
+
+
+def cmd_prepare_blind_stage2(run_dir: Path, canary_ratio: float = 0.14, canary_abort_threshold: float = 0.03) -> int:
+    key_path = run_dir / "blind_internal_key.json"
+    if not key_path.exists():
+        print(f"Missing {key_path}; run --prepare-blind-batches first.")
+        return 2
+    internal_key: dict[str, dict[str, Any]] = json.loads(key_path.read_text(encoding="utf-8"))
+
+    # Rehydrate Stage 1 passage groups & candidate payloads from parallel_blind_batches
+    input_items: dict[str, tuple[str, str, dict[str, Any]]] = {}
+    for bf in sorted((run_dir / "parallel_blind_batches").glob("pbbatch_*.json")):
+        bdata = json.loads(bf.read_text(encoding="utf-8"))
+        for sm_ref, sm_txt, it in _iter_pbbatch_items(bdata):
+            input_items[it["id"]] = (sm_ref, sm_txt, it)
+
+    s1_dir = run_dir / "parallel_blind_verdicts_s1"
+    s1_files: list[Path] = []
+    if s1_dir.exists():
+        s1_files = [f for f in sorted(s1_dir.glob("pbverdict_s1_*.json")) if not f.name.startswith("pbverdict_s1_retry_")]
+        s1_files.extend(sorted(s1_dir.glob("pbverdict_s1_retry_*.json")))
+    s1_verdicts: dict[str, dict[str, Any]] = {}
+    _load_verdicts_from_files(s1_files, s1_verdicts)
+
+    missing_s1 = [bid for bid in internal_key if bid not in s1_verdicts]
+    if missing_s1:
+        print(
+            f"STAGE-2 PREP ABORTED: {len(missing_s1)} Stage-1 verdict(s) missing ({missing_s1[:5]}). "
+            f"Run verify_stage_outputs.py --stage parallel-blind-s1 --run-dir {run_dir} first."
+        )
+        return 2
+
+    # Gate Stage 1 Canary false-accept rate before promoting survivors
+    s1_cnry_tot = 0
+    s1_cnry_fa = 0
+    for bid, meta in internal_key.items():
+        if meta.get("kind") != "canary_decoy":
+            continue
+        s1_cnry_tot += 1
+        sc = s1_verdicts[bid].get("scores") or {}
+        if int(sc.get("conceptual_depth", 0)) >= 2 and int(sc.get("total", 0)) >= 6:
+            s1_cnry_fa += 1
+    s1_fa_rate = (s1_cnry_fa / s1_cnry_tot) if s1_cnry_tot > 0 else 0.0
+    print(f"Stage 1 Canary Check: {s1_cnry_fa}/{s1_cnry_tot} false-accepts ({s1_fa_rate:.2%}; gate < {canary_abort_threshold:.1%})")
+    if s1_cnry_tot > 0 and s1_fa_rate >= canary_abort_threshold:
+        LOGS_DIR.mkdir(parents=True, exist_ok=True)
+        with (LOGS_DIR / "pipeline_issues.jsonl").open("a", encoding="utf-8") as lf:
+            lf.write(json.dumps({
+                "stage": "parallel_blind_s1",
+                "status": "aborted_canary_rate",
+                "canary_false_accepts": s1_cnry_fa,
+                "canary_total": s1_cnry_tot,
+                "rate": s1_fa_rate,
+            }, ensure_ascii=False) + "\n")
+        print("ABORTING STAGE 2 PREP: Stage 1 Canary false-accept rate >= 3%!")
+        return 3
+
+    shards_by_mid = {
+        json.loads(sp.read_text(encoding="utf-8"))["maamar_id"]: json.loads(sp.read_text(encoding="utf-8"))
+        for sp in SHARDS_DIR.rglob("*.json")
+    }
+    proposed_real: dict[str, dict[str, Any]] = json.loads((run_dir / "proposed_parallels.json").read_text(encoding="utf-8"))
+
+    s1_settled: list[dict[str, Any]] = []
+    real_autoreject_cnt = 0
+    s2_groups: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    s2_group_meta: dict[tuple[str, str], tuple[dict[str, Any], int]] = {}
+    s2_key_items: dict[str, dict[str, Any]] = {}
+    s1_canary_refs: set[str] = set()
+
+    for bid, meta in internal_key.items():
+        vr = s1_verdicts[bid]
+        sc = vr.get("scores") or {}
+        cd = int(sc.get("conceptual_depth", 0))
+        tot = int(sc.get("total", 0))
+        if meta.get("kind") == "canary_decoy":
+            if meta.get("tgt_ref"):
+                s1_canary_refs.add(meta["tgt_ref"])
+            v_copy = dict(vr)
+            v_copy["_verifier_tier"] = "blind-mashgiach-s1-flash"
+            s1_settled.append(v_copy)
+            continue
+
+        if cd <= 1 or tot <= 3:
+            real_autoreject_cnt += 1
+            v_copy = dict(vr)
+            v_copy["_verifier_tier"] = "blind-mashgiach-s1-flash"
+            s1_settled.append(v_copy)
+            continue
+
+        sm_ref, sm_txt, item_in = input_items[bid]
+        gk = (sm_ref, sm_txt)
+        s2_groups[gk].append({
+            "id": bid,
+            "tgt_ref": item_in["tgt_ref"],
+            "tgt_txt": item_in["tgt_txt"],
+        })
+        prop = proposed_real.get(bid, {})
+        mid = prop.get("maamar_id") or meta.get("maamar_id", "")
+        s_idx = int(prop.get("seg_index") or 1)
+        if mid in shards_by_mid:
+            s2_group_meta[gk] = (shards_by_mid[mid], s_idx)
+        s2_key_items[bid] = {**meta, "stage": 2, "s1_total": tot, "s1_cd": cd}
+
+    # Fallback shard mapping if a group missed shard metadata
+    for gk in s2_groups:
+        if gk not in s2_group_meta and shards_by_mid:
+            first_sh = next(iter(shards_by_mid.values()))
+            s2_group_meta[gk] = (first_sh, 1)
+
+    v_out_dir = run_dir / "parallel_blind_verdicts"
+    v_out_dir.mkdir(parents=True, exist_ok=True)
+    for old_s2_v in v_out_dir.glob("pbverdict_s2_*.json"):
+        old_s2_v.unlink()
+    (v_out_dir / "pbverdict_s1_autoreject.json").write_text(
+        json.dumps(s1_settled, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+
+    rng = random.Random(5787)
+    s2_real_cnt = len(s2_key_items)
+    n_c2 = max(6, math.ceil(s2_real_cnt * canary_ratio)) if s2_real_cnt > 0 else 0
+    c2_made = _inject_grouped_canaries(
+        s2_groups,
+        s2_group_meta,
+        s2_key_items,
+        n_canary=n_c2,
+        id_prefix="pb-cnry2",
+        stage=2,
+        rng=rng,
+        excluded_decoy_refs=s1_canary_refs,
+    )
+
+    s2_envelopes: list[dict[str, Any]] = []
+    for (sm_ref, sm_txt), g_items in s2_groups.items():
+        rng.shuffle(g_items)
+        s2_envelopes.append({"sm_ref": sm_ref, "sm_txt": sm_txt, "items": g_items})
+    rng.shuffle(s2_envelopes)
+
+    s2_dir = run_dir / "parallel_blind_batches_s2"
+    nb2 = _write_compact_batches(
+        s2_envelopes,
+        s2_dir,
+        "pbbatch_s2",
+        MAX_BLIND_BATCH_BYTES,
+        max_items=MAX_BLIND_ITEMS_PER_BATCH,
+        tail_merge_bytes=MAX_BLIND_TAIL_MERGE_BYTES,
+        min_tail_items=MIN_TAIL_BATCH_ITEMS,
+        item_counter=lambda e: len(e["items"]),
+    )
+
+    s2_key_doc = {
+        "summary": {
+            "s1_total": len(internal_key),
+            "s1_autorejected_real": real_autoreject_cnt,
+            "s1_canary_total": s1_cnry_tot,
+            "s1_canary_fa": s1_cnry_fa,
+            "s2_real_survivors": s2_real_cnt,
+            "s2_canary_total": c2_made,
+            "s2_batches": nb2,
+        },
+        "items": s2_key_items,
+    }
+    (run_dir / "blind_internal_key_s2.json").write_text(
+        json.dumps(s2_key_doc, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    print(
+        f"Stage 1 triage: auto-rejected {real_autoreject_cnt}/{len(proposed_real)} weak proposals "
+        f"-> Stage 2: {nb2} batch(es) ({s2_real_cnt} survivors + {c2_made} fresh Canary decoys = {s2_real_cnt + c2_made} items) "
+        f"-> {s2_dir}"
+    )
+    return 0
+
+
+def _evaluate_canary_gate(
+    key_map: dict[str, dict[str, Any]],
+    verdicts: dict[str, dict[str, Any]],
+    *,
+    label: str,
+    stage_tag: str,
+    threshold: float,
+) -> bool:
+    canary_total = sum(1 for k in key_map.values() if k.get("kind") == "canary_decoy")
+    canary_fa = 0
+    for bid, key_meta in key_map.items():
+        if key_meta.get("kind") != "canary_decoy":
+            continue
+        vr = verdicts.get(bid, {})
+        sc = vr.get("scores") or {}
+        if int(sc.get("conceptual_depth", 0)) >= 2 and int(sc.get("total", 0)) >= 6:
+            canary_fa += 1
+    fa_rate = (canary_fa / canary_total) if canary_total > 0 else 0.0
+    print(f"Blind Canary Check ({label}): {canary_fa}/{canary_total} false-accepts ({fa_rate:.2%}; gate < {threshold:.1%})")
+    if canary_total > 0 and fa_rate >= threshold:
+        LOGS_DIR.mkdir(parents=True, exist_ok=True)
+        with (LOGS_DIR / "pipeline_issues.jsonl").open("a", encoding="utf-8") as lf:
+            lf.write(json.dumps({
+                "stage": stage_tag,
+                "status": "aborted_canary_rate",
+                "canary_false_accepts": canary_fa,
+                "canary_total": canary_total,
+                "rate": fa_rate,
+            }, ensure_ascii=False) + "\n")
+        return False
+    return True
 
 
 def cmd_merge(run_dir: Path, canary_abort_threshold: float = 0.03) -> int:
@@ -1082,41 +1513,41 @@ def cmd_merge(run_dir: Path, canary_abort_threshold: float = 0.03) -> int:
 
     proposed_real: dict[str, dict[str, Any]] = json.loads((run_dir / "proposed_parallels.json").read_text(encoding="utf-8"))
     internal_key: dict[str, dict[str, Any]] = json.loads((run_dir / "blind_internal_key.json").read_text(encoding="utf-8"))
+    s2_key_path = run_dir / "blind_internal_key_s2.json"
+    s2_key: dict[str, dict[str, Any]] = (
+        json.loads(s2_key_path.read_text(encoding="utf-8")).get("items", {}) if s2_key_path.exists() else {}
+    )
 
     v_dir = run_dir / "parallel_blind_verdicts"
-    v_files = [f for f in sorted(v_dir.glob("pbverdict_*.json")) if not f.name.startswith("pbverdict_retry_")]
-    v_files.extend(sorted(v_dir.glob("pbverdict_retry_*.json")))
-
     verdicts: dict[str, dict[str, Any]] = {}
-    for vf in v_files:
-        for row in json.loads(vf.read_text(encoding="utf-8")):
-            if row.get("id"):
-                verdicts[row["id"]] = row
+    ordered_vfiles: list[Path] = []
+    if (v_dir / "pbverdict_s1_autoreject.json").exists():
+        ordered_vfiles.append(v_dir / "pbverdict_s1_autoreject.json")
+    ordered_vfiles.extend(
+        f for f in sorted(v_dir.glob("pbverdict_*.json"))
+        if f.name != "pbverdict_s1_autoreject.json"
+        and not f.name.startswith(("pbverdict_retry_", "pbverdict_s2_"))
+    )
+    ordered_vfiles.extend(
+        f for f in sorted(v_dir.glob("pbverdict_s2_*.json"))
+        if not f.name.startswith("pbverdict_s2_retry_")
+    )
+    ordered_vfiles.extend(sorted(v_dir.glob("pbverdict_retry_*.json")))
+    ordered_vfiles.extend(sorted(v_dir.glob("pbverdict_s2_retry_*.json")))
+    _load_verdicts_from_files(ordered_vfiles, verdicts)
 
-    # 1. Canary Decoy False-Accept Abort Gate (< 3%)
-    canary_total = sum(1 for k in internal_key.values() if k["kind"] == "canary_decoy")
-    canary_fa = 0
-    for bid, key_meta in internal_key.items():
-        if key_meta["kind"] != "canary_decoy":
-            continue
-        vr = verdicts.get(bid, {})
-        sc = vr.get("scores") or {}
-        if int(sc.get("conceptual_depth", 0)) >= 2 and int(sc.get("total", 0)) >= 6:
-            canary_fa += 1
-
-    fa_rate = (canary_fa / canary_total) if canary_total > 0 else 0.0
-    print(f"Blind Canary Check: {canary_fa}/{canary_total} false-accepts ({fa_rate:.2%}; gate < {canary_abort_threshold:.1%})")
-    if canary_total > 0 and fa_rate >= canary_abort_threshold:
-        LOGS_DIR.mkdir(parents=True, exist_ok=True)
-        with (LOGS_DIR / "pipeline_issues.jsonl").open("a", encoding="utf-8") as lf:
-            lf.write(json.dumps({
-                "stage": "parallel_blind_merge",
-                "status": "aborted_canary_rate",
-                "canary_false_accepts": canary_fa,
-                "canary_total": canary_total,
-                "rate": fa_rate,
-            }, ensure_ascii=False) + "\n")
+    # 1. Canary Decoy False-Accept Abort Gate (< 3% on Stage 1 and, when present, Stage 2)
+    if not _evaluate_canary_gate(
+        internal_key, verdicts, label="Stage 1" if s2_key else "Single-Stage",
+        stage_tag="parallel_blind_merge", threshold=canary_abort_threshold
+    ):
         print("ABORTING MERGE: Canary false-accept rate >= 3%!")
+        return 3
+    if s2_key and not _evaluate_canary_gate(
+        s2_key, verdicts, label="Stage 2",
+        stage_tag="parallel_blind_merge_s2", threshold=canary_abort_threshold
+    ):
+        print("ABORTING MERGE: Stage 2 Canary false-accept rate >= 3%!")
         return 3
 
     # 2. Load existing audits & shards
@@ -1129,10 +1560,13 @@ def cmd_merge(run_dir: Path, canary_abort_threshold: float = 0.03) -> int:
         d = json.loads(sp.read_text(encoding="utf-8"))
         shards_by_mid[d["maamar_id"]] = (sp, d)
 
-    # Record Canary verdicts into audits (schema-compliant AuditRecord)
-    for bid, key_meta in internal_key.items():
-        if key_meta["kind"] != "canary_decoy":
-            continue
+    # Record Canary verdicts into audits (schema-compliant AuditRecord, both Stage 1 & Stage 2)
+    canary_items = [
+        (bid, km) for bid, km in internal_key.items() if km.get("kind") == "canary_decoy"
+    ] + [
+        (bid, km) for bid, km in s2_key.items() if km.get("kind") == "canary_decoy"
+    ]
+    for bid, key_meta in canary_items:
         vr = verdicts.get(bid)
         if not vr:
             continue
@@ -1143,6 +1577,7 @@ def cmd_merge(run_dir: Path, canary_abort_threshold: float = 0.03) -> int:
             is_fa = int(sc.get("conceptual_depth", 0)) >= 2 and int(sc.get("total", 0)) >= 6
             src_c = strip_nikud(vr.get("src_claim_he") or vr.get("src_claim") or "קטע מוסווה במבחן סמוי").strip() or "קטע מוסווה"
             tgt_c = strip_nikud(vr.get("tgt_claim_he") or vr.get("tgt_claim") or vr.get("thesis_he") or "מקור אקראי").strip() or "מקור אקראי"
+            tier_lbl = str(vr.get("_verifier_tier") or "blind-mashgiach")
             audits_list.append({
                 "audit_id": aid,
                 "connection_class": "parallel_footnote",
@@ -1164,7 +1599,7 @@ def cmd_merge(run_dir: Path, canary_abort_threshold: float = 0.03) -> int:
                     "ngram_jaccard_overlap": 0.0,
                 },
                 "blind_agent_evaluation": {
-                    "verifier_model_tier": "blind-mashgiach",
+                    "verifier_model_tier": tier_lbl,
                     "independent_source_claim_he": src_c,
                     "independent_target_claim_he": tgt_c,
                     "scores": {k: int(v) for k, v in sc.items() if isinstance(v, (int, float))},
@@ -1303,7 +1738,7 @@ def cmd_merge(run_dir: Path, canary_abort_threshold: float = 0.03) -> int:
                 "ngram_jaccard_overlap": 1.0,
             },
             "blind_agent_evaluation": {
-                "verifier_model_tier": "blind-mashgiach",
+                "verifier_model_tier": str(vr.get("_verifier_tier") or "blind-mashgiach"),
                 "independent_source_claim_he": src_c,
                 "independent_target_claim_he": thesis_he or cand["display_ref_he"],
                 "scores": clean_scores,
@@ -1344,13 +1779,16 @@ def main() -> int:
     grp.add_argument("--fetch-proposed", action="store_true")
     grp.add_argument("--prepare-author-batches", action="store_true")
     grp.add_argument("--prepare-blind-batches", action="store_true")
+    grp.add_argument("--prepare-blind-stage2", action="store_true")
     grp.add_argument("--merge", action="store_true")
     ap.add_argument("--require-embeddings", action="store_true")
+    ap.add_argument("--no-strict-prefilter", action="store_true", help="Disable deterministic candidate pre-filtering before MMR")
+    ap.add_argument("--s2-canary-ratio", type=float, default=0.14, help="Canary ratio for Stage 2 blind batches")
     args = ap.parse_args()
 
     run_dir = Path(args.run_dir)
     if args.retrieve:
-        return cmd_retrieve(run_dir, require_embeddings=args.require_embeddings)
+        return cmd_retrieve(run_dir, require_embeddings=args.require_embeddings, strict_prefilter=not args.no_strict_prefilter)
     if args.ground_proposals:
         return cmd_ground_proposals(run_dir, fetch_proposed=False)
     if args.fetch_proposed:
@@ -1359,6 +1797,8 @@ def main() -> int:
         return cmd_prepare_author_batches(run_dir)
     if args.prepare_blind_batches:
         return cmd_prepare_blind_batches(run_dir)
+    if args.prepare_blind_stage2:
+        return cmd_prepare_blind_stage2(run_dir, canary_ratio=args.s2_canary_ratio)
     if args.merge:
         return cmd_merge(run_dir)
     return 1

@@ -34,7 +34,8 @@ BLIND_BATCH_DIR = ROOT / "local_db" / "vague_blind_batches"
 BLIND_KEY_PATH = ROOT / "local_db" / "vague_blind_key.json"
 
 MAX_AUTHOR_BATCH_BYTES = 32_000
-MAX_BLIND_BATCH_BYTES = 35_000
+MAX_BLIND_BATCH_BYTES = 42_000
+MAX_BLIND_TAIL_MERGE_BYTES = 44_800
 
 NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
 HTML_RE = re.compile(r"<[^>]+>")
@@ -115,20 +116,42 @@ def center_source_passage(raw_text: str, cs: int, ce: int, max_len: int = 340) -
     return f"{pre}{cleaned[start:end]}{suf}"
 
 
-def pack_json_batches(items: list[dict[str, Any]], max_bytes: int, wrapper_key: str | None = None) -> list[Any]:
+def pack_json_batches(
+    items: list[dict[str, Any]],
+    max_bytes: int,
+    wrapper_key: str | None = None,
+    *,
+    tail_merge_bytes: int = 44_800,
+    min_tail_items: int = 4,
+) -> list[Any]:
+    def _ser_len(arr: list[dict[str, Any]]) -> int:
+        payload = {wrapper_key: arr} if wrapper_key else arr
+        return len(json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+
     batches: list[list[dict[str, Any]]] = []
     cur: list[dict[str, Any]] = []
     for it in items:
         candidate = cur + [it]
-        payload = {wrapper_key: candidate} if wrapper_key else candidate
-        size = len(json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
-        if cur and size > max_bytes:
+        if cur and _ser_len(candidate) > max_bytes:
             batches.append(cur)
             cur = [it]
         else:
             cur = candidate
     if cur:
         batches.append(cur)
+
+    while len(batches) >= 2 and len(batches[-1]) <= min_tail_items:
+        merged = batches[-2] + batches[-1]
+        if _ser_len(merged) <= tail_merge_bytes:
+            batches[-2] = merged
+            batches.pop()
+            continue
+        mid = len(merged) // 2
+        if _ser_len(merged[:mid]) <= tail_merge_bytes and _ser_len(merged[mid:]) <= tail_merge_bytes:
+            batches[-2] = merged[:mid]
+            batches[-1] = merged[mid:]
+        break
+
     if wrapper_key:
         return [{wrapper_key: b} for b in batches]
     return batches
@@ -237,12 +260,12 @@ def cmd_prepare_author_batches(run_dir: Path | None = None) -> int:
             "candidates": cands_out,
         })
 
-    batches = pack_json_batches(compact_items, MAX_AUTHOR_BATCH_BYTES)
+    batches = pack_json_batches(compact_items, MAX_AUTHOR_BATCH_BYTES, tail_merge_bytes=44_000, min_tail_items=2)
     for idx, batch in enumerate(batches, 1):
         out_p = author_batch_dir / f"vbatch_{idx:02d}.json"
         txt = json.dumps(batch, ensure_ascii=False, separators=(",", ":"))
         b_len = len(txt.encode("utf-8"))
-        assert b_len <= MAX_AUTHOR_BATCH_BYTES, f"{out_p} exceeded {MAX_AUTHOR_BATCH_BYTES} bytes ({b_len})"
+        assert b_len <= 44_000, f"{out_p} exceeded 44000 bytes ({b_len})"
         out_p.write_text(txt, encoding="utf-8")
         print(f"  Wrote {out_p.name}: {len(batch)} items, {b_len:,} bytes")
 
@@ -444,12 +467,12 @@ def cmd_build_blind_batches(run_dir: Path | None = None) -> int:
         final_packets.append(pl)
         blind_key_map[bid] = meta
 
-    batches = pack_json_batches(final_packets, MAX_BLIND_BATCH_BYTES)
+    batches = pack_json_batches(final_packets, MAX_BLIND_BATCH_BYTES, tail_merge_bytes=MAX_BLIND_TAIL_MERGE_BYTES, min_tail_items=4)
     for idx, batch in enumerate(batches, 1):
         out_p = blind_batch_dir / f"blind_{idx:02d}.json"
         txt = json.dumps(batch, ensure_ascii=False, separators=(",", ":"))
         b_len = len(txt.encode("utf-8"))
-        assert b_len <= MAX_BLIND_BATCH_BYTES, f"{out_p} exceeded {MAX_BLIND_BATCH_BYTES} bytes ({b_len})"
+        assert b_len <= 45_000, f"{out_p} exceeded 45000 bytes ({b_len})"
         out_p.write_text(txt, encoding="utf-8")
         print(f"  Wrote {out_p.name}: {len(batch)} items, {b_len:,} bytes")
 

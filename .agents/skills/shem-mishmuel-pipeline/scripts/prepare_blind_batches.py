@@ -31,7 +31,10 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[4]
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
-MAX_BLIND_BYTES = 36_000
+MAX_BLIND_BYTES = 42_000
+MAX_BLIND_TAIL_MERGE_BYTES = 44_800
+MAX_BLIND_ITEMS = 30
+MIN_TAIL_ITEMS = 6
 
 NIKUD_TAAMIM_RE = re.compile(r"[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4-\u05C7]")
 HTML_RE = re.compile(r"<[^>]+>")
@@ -244,23 +247,50 @@ def main() -> int:
     for old_f in blind_dir.glob("blind_*.json"):
         old_f.unlink()
 
+    def _env_ser(envs: list[dict[str, Any]]) -> str:
+        return json.dumps(envs, ensure_ascii=False, separators=(",", ":"))
+
+    chunks: list[list[dict[str, Any]]] = []
     cur_chunk: list[dict[str, Any]] = []
-    chunk_idx = 0
+    cur_items = 0
     for env in envelopes:
-        cand_bytes = len(json.dumps(cur_chunk + [env], ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
-        if cur_chunk and cand_bytes > MAX_BLIND_BYTES:
-            chunk_idx += 1
-            (blind_dir / f"blind_{chunk_idx:02d}.json").write_text(
-                json.dumps(cur_chunk, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
-            )
+        env_n = len(env["items"])
+        cand_list = cur_chunk + [env]
+        cand_bytes = len(_env_ser(cand_list).encode("utf-8"))
+        if cur_chunk and (cand_bytes > MAX_BLIND_BYTES or cur_items + env_n > MAX_BLIND_ITEMS):
+            chunks.append(cur_chunk)
             cur_chunk = [env]
+            cur_items = env_n
         else:
-            cur_chunk.append(env)
+            cur_chunk = cand_list
+            cur_items += env_n
     if cur_chunk:
-        chunk_idx += 1
-        (blind_dir / f"blind_{chunk_idx:02d}.json").write_text(
-            json.dumps(cur_chunk, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
-        )
+        chunks.append(cur_chunk)
+
+    while len(chunks) >= 2 and sum(len(e["items"]) for e in chunks[-1]) <= MIN_TAIL_ITEMS:
+        merged = chunks[-2] + chunks[-1]
+        merged_n = sum(len(e["items"]) for e in merged)
+        if len(_env_ser(merged).encode("utf-8")) <= MAX_BLIND_TAIL_MERGE_BYTES and merged_n <= MAX_BLIND_ITEMS + MIN_TAIL_ITEMS:
+            chunks[-2] = merged
+            chunks.pop()
+            continue
+        best_cut: int | None = None
+        best_diff = 10**9
+        for cut in range(1, len(merged)):
+            left, right = merged[:cut], merged[cut:]
+            if len(_env_ser(left).encode("utf-8")) <= MAX_BLIND_TAIL_MERGE_BYTES and len(_env_ser(right).encode("utf-8")) <= MAX_BLIND_TAIL_MERGE_BYTES:
+                diff = abs(sum(len(e["items"]) for e in left) - sum(len(e["items"]) for e in right))
+                if diff < best_diff:
+                    best_diff = diff
+                    best_cut = cut
+        if best_cut is not None:
+            chunks[-2] = merged[:best_cut]
+            chunks[-1] = merged[best_cut:]
+        break
+
+    chunk_idx = len(chunks)
+    for idx_c, chunk in enumerate(chunks, 1):
+        (blind_dir / f"blind_{idx_c:02d}.json").write_text(_env_ser(chunk), encoding="utf-8")
 
     key_out = run_dir / "blind_internal_key.json"
     key_out.write_text(

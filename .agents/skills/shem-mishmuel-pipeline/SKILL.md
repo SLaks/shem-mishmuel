@@ -7,6 +7,28 @@ description: End-to-end token-efficient data assembly, multi-maamar chapter spli
 
 All corpus shards use `schema_version: "2.0.0"` under the Option C editorial model (coherent single-discourse maamarim, unpointed per-paragraph marginal `step_he` summaries alongside primary source text, surgical phrase `glosses_he`, zero verbose `biur_he` paraphrase prose, and Two-Tier 9-stream parallels).
 
+## Pre-Flight Session & Token-Efficiency Rules
+
+1. **Session Split & Cache Preservation**: Complete code/schema/UI changes and commit them in Session 1 before starting bulk corpus runs in a fresh low-context Session 2 (or run `/compact` right before spawning subagent waves). Execute long CPU/network tasks (`expand_parallel_corpus.py --fetch`, `semantic_embeddings.py --build`) before accumulating heavy context, and avoid mid-session `enter_plan_mode`/`exit_plan_mode` bounces at high context.
+2. **Zero Polling & Large Parallel Waves**: Never call `schedule()` to check on running subagents or background commands. Dispatch `10–15` subagents in a single turn (max 1 batch per worker) and end the turn with zero tool calls to let reactive wakeups deliver completions.
+3. **3-Turn Worker Budget & Pre-Built Self-Validator**: Always copy the exact prompt + 1-item golden example from [subagent-prompts.md](./references/subagent-prompts.md) (including *"Do NOT read any files in `scripts/`, `schema/`, `data/`, or `local_db/` other than your assigned `<IN_FILE>`"*). Every batch worker runs `python scripts/validate_batch.py --kind <kind> --in <in> --out <out>` in one command instead of writing inline PowerShell checks.
+4. **Zero Verdict Re-Typing (Option A Default)**: Grant `blind-mashgiach` write access scoped by instruction to its assigned `verdicts_*.json` / `pbverdict_*.json` file and require a 1-line `send_message` confirmation (`"Wrote <file> (<N> items)"`) + `"Done."`. Epistemic isolation is enforced by fresh stateless context, `>= 12%` shuffled Canary Decoys, and reading ONLY `<IN_FILE>`. (Option B read-only fallback: emit JSON once inside `send_message` and extract via `scripts/collect_blind_verdicts.py`.)
+
+### Model Tiering & Wave Sizing Reference
+
+| Pipeline Stage | Batch Files | Subagent Model | Wave Size | Self-Validator `--kind` |
+| :--- | :--- | :--- | :--- | :--- |
+| Chapter Split (Step 2B) | `split_batches/sbatch_*.json` (`<= 35 KB`, tail-merged `<= 44 KB`) | `flash` | `10–15` | `split` |
+| Option C `full` Author (Step 4) | `batch_*.json` / `batch_full_*.json` (`<= 38 KB`, tail-merged `<= 44 KB`) | `inherit` | `10–15` | `option_c` |
+| Option C `delta_gloss` Author (Step 4) | `batch_delta_*.json` (`<= 38 KB`, tail-merged `<= 44 KB`) | `flash` | `10–15` | `option_c` |
+| Parallel Author | `parallel_author_batches/pabatch_*.json` (`<= 38 KB`) | `inherit` | `10–15` | `parallel` |
+| Parallel Blind Stage 1 Triage | `parallel_blind_batches/pbbatch_*.json` (`24–30` items, `<= 42 KB` / `44.8 KB`) | `flash` | `10–15` | `parallel_blind` |
+| Parallel Blind Stage 2 Deep Judge | `parallel_blind_batches_s2/pbbatch_s2_*.json` (`24–30` items, `<= 42 KB` / `44.8 KB`) | `inherit` | `10–15` | `parallel_blind` |
+| Citation Blind Verifier | `blind_batches/blind_*.json` (`<= 42 KB`, `<= 30` items) | `flash` / `inherit` | `10–15` | `blind` |
+| Vague Author / Vague Blind (Step 6B) | `vbatch_*.json` / `vague_blind_batches/blind_*.json` (`<= 42 KB`) | `inherit` / `flash` | `10–15` | `vague_author` / `vague_blind` |
+
+---
+
 ## End-to-End Execution Workflow
 
 ### Step 1: Resolve Target Range (`resolve_range.py`)
@@ -28,60 +50,81 @@ Sefaria chapters often bundle multiple distinct discourses under a single year h
 ```powershell
 python scripts/maamar_splitter.py --prepare-run --run-dir local_db/runs/<run_id>
 ```
-Run `shem-author` workers (`<= 10` per wave) on `split_batches/sbatch_*.json` (`<= 35 KB`) writing `split_authored/sauthored_*.json`, then verify contiguous segment coverage:
+Run `shem-author` workers (`Model: "flash"`, `10–15` per wave, prompt from `references/subagent-prompts.md`) on `split_batches/sbatch_*.json` writing `split_authored/sauthored_*.json` and self-validating via `scripts/validate_batch.py --kind split`, then verify contiguous segment coverage:
 ```powershell
 python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage split --run-dir local_db/runs/<run_id>
 python scripts/maamar_splitter.py --apply-run --run-dir local_db/runs/<run_id>
 ```
-*(For splitting existing shards in `data/maamarim/`, use `--prepare-existing`, `--verify-existing`, `--apply-existing`.)*
+*(For existing-corpus migration in `data/maamarim/`, use `--prepare-existing`, `--verify-existing`, `--apply-existing`, which automatically splits Option C outputs into `batch_full_*.json` for `Model: "inherit"` and `batch_delta_*.json` for `Model: "flash"`.)*
 
 ### Step 3: Build SQLite Hybrid Index, Dense E5 Search & Compact Option C Packets (`build_compact_packets.py`)
-Ensure local Sefaria DB + dense E5 embeddings (`intfloat/multilingual-e5-small` float16 in `passage_embeddings`) are updated when adding new corpora:
+Ensure local Sefaria DB + dense E5 embeddings (`intfloat/multilingual-e5-small` float16 in `passage_embeddings`) are updated when adding new corpora (run heavy fetch/embedding steps before accumulating high coordinator context):
 ```powershell
 python scripts/expand_parallel_corpus.py --fetch    # BypassSandbox=true when network fetch needed
 python scripts/semantic_embeddings.py --download-model  # BypassSandbox=true once
 python scripts/expand_parallel_corpus.py --index
 python scripts/semantic_embeddings.py --build
 ```
-Generate `deterministic_packets.json`, `segment_tokens_index.json`, and compact `<= 38 KB` Option C authoring batches (`author_batches/batch_*.json`) using `split_units.json` and the 6-channel Dense+Hybrid parallel retriever:
+Generate `deterministic_packets.json`, `segment_tokens_index.json`, and compact `<= 38 KB` (tail-merged `<= 44 KB`) Option C authoring batches (`author_batches/batch_*.json`) using `split_units.json` and the pre-filtered 6-channel Dense+Hybrid parallel retriever:
 ```powershell
 python .agents/skills/shem-mishmuel-pipeline/scripts/build_compact_packets.py --plan local_db/runs/<run_id>/range_plan.json
 ```
 
 ### Step 4: Unified Option C Single-Pass Authoring (`shem-author`) + Author Gate
-Read `.agents/skills/shem-mishmuel-pipeline/references/compact-wire-spec.md` and `local_db/AUTHOR_SPEC.md`. Dispatch `shem-author` subagent waves (`<= 10` workers per wave; max 1 batch per worker; every input batch `<= 38 KB` fits in 1 `read_file` call).
-- Workers produce `authored/authored_XX.json` containing:
-  - Concise Hebrew `hdr`, `mavo` (`sum`, `k` kushyos, `yesod`, `avodah`), `tops` topics.
-  - Per-segment `step` (4-12 unpointed Hebrew words), `sub_steps` matching every paragraph split (`splits` / `sub_segments`), and `0-2` surgical Rashi-style `gl` term glosses.
-  - Two-Tier parallel selections (`1-4` Tier 1 `iyun` cards with `gq`, `1-6` Tier 2 `ayen_od` pills with `note`) grounded exclusively to `c_pars[].cid` / `sref`.
-  - ZERO `b` (`biur_he`) or `w` (`elucidation_woven_he`) fields.
+Use the prompt templates in [subagent-prompts.md](./references/subagent-prompts.md) (referencing [compact-wire-spec.md](./references/compact-wire-spec.md) and `local_db/AUTHOR_SPEC.md`). Dispatch `shem-author` waves (`10–15` workers per wave; max 1 batch per worker; `Model: "inherit"` for `mode: "full"` / `batch_full_*.json`; `Model: "flash"` for `delta_gloss` / `batch_delta_*.json`):
+- Every worker runs `python scripts/validate_batch.py --kind option_c --in <batch> --out <authored>` before sending its 1-line confirmation.
+- ZERO `b` (`biur_he`) or `w` (`elucidation_woven_he`) fields.
 - Verify completeness before proceeding:
 ```powershell
 python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage author --run-dir local_db/runs/<run_id>
 ```
-If exit code is 2, process `retry_author_batches/retry_batch_*.json` into `authored/authored_retry_*.json` until exit 0.
+If exit code is 2, process `retry_author_batches/retry_batch_*.json` (`retry_batch_full_*.json` on `inherit`, `retry_batch_delta_*.json` on `flash`) until exit 0.
 
-### Step 5: Stateless Blind Verification (`blind-mashgiach`) + Blind Gate
+### Step 5: Stateless Blind Verification (`blind-mashgiach`) + Two-Stage Parallel Verification
+
+**A. Core Citation / Option C Blind Pass (`prepare_blind_batches.py`):**
 ```powershell
 python .agents/skills/shem-mishmuel-pipeline/scripts/prepare_blind_batches.py --run-dir local_db/runs/<run_id>
 ```
-Dispatch fresh stateless read-only `blind-mashgiach` workers (`<= 10` per wave) over `blind_batches/blind_*.json` (`<= 36 KB`), containing strictly nikud-stripped source & target passages plus `>= 12%` multi-stream Canary Decoys. Gate before merge:
+Dispatch stateless scoped-write `blind-mashgiach` workers (`10–15` per wave, prompt from `references/subagent-prompts.md`) over grouped `blind_batches/blind_*.json` (`24–30` items, `<= 42 KB` / tail-merged `<= 44.8 KB`), writing `blind_verdicts/verdicts_*.json` directly (validated with `scripts/validate_batch.py --kind blind`), or run Option B via `scripts/collect_blind_verdicts.py --kind blind`. Gate before merge:
 ```powershell
 python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage blind --run-dir local_db/runs/<run_id>
 ```
-Canary Decoy false-accept rate MUST remain strictly `< 3%` or merge aborts.
+
+**B. Standalone Two-Stage Parallel Retrieval & Verification (`parallel_retriever.py`):**
+```powershell
+# 1. Pre-filtered 6-channel candidate retrieval + parallel authoring (Model: inherit)
+python scripts/parallel_retriever.py --run-dir local_db/runs/<run_id> --retrieve
+python scripts/parallel_retriever.py --run-dir local_db/runs/<run_id> --prepare-author-batches
+# Run shem-author (Model: inherit, --kind parallel) -> parallel_authored/pauthored_*.json
+python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage parallel-author --run-dir local_db/runs/<run_id>
+
+# 2. Stage 1 Blind Triage (Model: flash, grouped 24-30 items/batch -> parallel_blind_verdicts_s1/pbverdict_s1_*.json)
+python scripts/parallel_retriever.py --run-dir local_db/runs/<run_id> --prepare-blind-batches
+# Run blind-mashgiach (Model: flash, Option A scoped write + validate_batch.py --kind parallel_blind)
+python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage parallel-blind-s1 --run-dir local_db/runs/<run_id>
+
+# 3. Stage 2 Deep Judge (Model: inherit on Stage 1 survivors total >= 4 & cd >= 2 + fresh >= 12% Stage 2 Canaries)
+python scripts/parallel_retriever.py --run-dir local_db/runs/<run_id> --prepare-blind-stage2
+# Run blind-mashgiach (Model: inherit, writing parallel_blind_verdicts/pbverdict_s2_*.json + validate_batch.py --kind parallel_blind)
+python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage parallel-blind --run-dir local_db/runs/<run_id>
+python scripts/parallel_retriever.py --run-dir local_db/runs/<run_id> --merge
+```
+Canary Decoy false-accept rate MUST remain strictly `< 3%` on both Stage 1 and Stage 2 or merge aborts. *(If running Option B strictly read-only `blind-mashgiach`, extract verdicts from transcript via `python scripts/collect_blind_verdicts.py --transcript <transcript.jsonl> --out-dir <verdicts_dir> --kind parallel_blind --key <key.json> --batches-dir <batches_dir> --prefix pbverdict`.)*
 
 ### Step 6: Incremental Merge (`assemble_and_merge.py`) & Post-Merge Steps (6B & 6C)
 ```powershell
 python .agents/skills/shem-mishmuel-pipeline/scripts/assemble_and_merge.py --run-dir local_db/runs/<run_id>
 ```
-Then execute Step 6B vague-attribution resolution & Step 6C external-source resolution scoped to `--run-dir`:
+Then execute Step 6B vague-attribution resolution & Step 6C external-source resolution scoped to `--run-dir` (using `references/subagent-prompts.md` + `scripts/validate_batch.py` for `--kind vague_author` / `vague_blind`):
 ```powershell
 python scripts/extract_vague_refs.py --run-dir local_db/runs/<run_id>
 python scripts/fetch_vague_sefaria_candidates.py --run-dir local_db/runs/<run_id>
 python scripts/select_and_prepare_vague_blind.py --run-dir local_db/runs/<run_id> --prepare-author-batches
-# Run shem-author -> prepare blind batches -> run blind-mashgiach -> merge
+# Run shem-author (Model: inherit, --kind vague_author) -> select_and_prepare_vague_blind --build-blind-batches -> blind-mashgiach (--kind vague_blind) -> merge
 python scripts/select_and_prepare_vague_blind.py --run-dir local_db/runs/<run_id> --build-blind-batches
+python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage vague-author --run-dir local_db/runs/<run_id>
+python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage vague-blind --run-dir local_db/runs/<run_id>
 python scripts/merge_vague_citations.py --run-dir local_db/runs/<run_id>
 python scripts/external_source_resolver.py --apply --run-dir local_db/runs/<run_id>
 python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage post-merge --run-dir local_db/runs/<run_id> --require-vague-pass
@@ -96,4 +139,3 @@ python scripts/verify_docs.py
 
 ## Engineering Fixes Knowledge Base
 Before modifying retrieval, vocalization, splitting, or UI code, consult `docs/engineering-fixes/INDEX.md` ([Engineering Fixes Index](../../../../docs/engineering-fixes/INDEX.md)) for architectural decisions and regression safeguards.
-

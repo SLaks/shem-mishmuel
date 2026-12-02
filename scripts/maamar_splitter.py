@@ -17,8 +17,9 @@ Supports two workflows:
        `rashei_tevos`, `rashei_tevos_contextual_overrides.json` (all 504 keys remapped),
        `citations[]`, `editorial.punct_edits`, `editorial.sub_segments` (stripped of `biur_he`),
        existing `parallels[]` (tagged `tier: "iyun"`), and `data/themes.json` pathways.
-     - Stages migrated shards safely into `run_dir/migrated_shards/` and emits compact
-       Option C authoring batches (`existing_option_c_batches/batch_XX.json`, <= 38 KB)
+     - Stages migrated shards safely into `run_dir/migrated_shards/` and emits separated
+       Option C authoring batches (`existing_option_c_batches/batch_full_XX.json` for
+       `inherit`, `batch_delta_XX.json` for `flash`, <= 38 KB / tail-merged <= 44 KB)
        using full authoring for newly split child maamarim and lightweight `delta_gloss`
        batches for unsplit single-maamar chapters.
 """
@@ -239,13 +240,58 @@ def load_section_chapters(sec_id: str, sefaria_book_ref: str) -> list[dict[str, 
     return chapters
 
 
-def write_split_batches(run_dir: Path, chapter_records: list[dict[str, Any]]) -> tuple[int, int]:
-    """Write `split_plan.json` and compact `split_batches/sbatch_XX.json` (<= 35 KB)."""
-    batches_dir = run_dir / "split_batches"
-    batches_dir.mkdir(parents=True, exist_ok=True)
-    for old_f in batches_dir.glob("sbatch_*.json"):
+def _pack_batches_with_tail_merge(
+    items: list[dict[str, Any]],
+    out_dir: Path,
+    prefix: str,
+    max_bytes: int,
+    *,
+    tail_merge_bytes: int = 44_000,
+    min_tail: int = 2,
+) -> int:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for old_f in out_dir.glob(f"{prefix}_*.json"):
         old_f.unlink()
+    if not items:
+        return 0
 
+    def _ser_len(arr: list[dict[str, Any]]) -> int:
+        return len(json.dumps(arr, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+
+    batches: list[list[dict[str, Any]]] = []
+    cur: list[dict[str, Any]] = []
+    for it in items:
+        trial = cur + [it]
+        if cur and _ser_len(trial) > max_bytes:
+            batches.append(cur)
+            cur = [it]
+        else:
+            cur = trial
+    if cur:
+        batches.append(cur)
+
+    while len(batches) >= 2 and len(batches[-1]) <= min_tail:
+        merged = batches[-2] + batches[-1]
+        if _ser_len(merged) <= tail_merge_bytes:
+            batches[-2] = merged
+            batches.pop()
+            continue
+        mid = len(merged) // 2
+        if _ser_len(merged[:mid]) <= tail_merge_bytes and _ser_len(merged[mid:]) <= tail_merge_bytes:
+            batches[-2] = merged[:mid]
+            batches[-1] = merged[mid:]
+        break
+
+    for b_idx, batch in enumerate(batches, 1):
+        (out_dir / f"{prefix}_{b_idx:02d}.json").write_text(
+            json.dumps(batch, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+        )
+    return len(batches)
+
+
+def write_split_batches(run_dir: Path, chapter_records: list[dict[str, Any]]) -> tuple[int, int]:
+    """Write `split_plan.json` and compact `split_batches/sbatch_XX.json` (<= 35 KB, tail-merged <= 44 KB)."""
+    batches_dir = run_dir / "split_batches"
     (run_dir / "split_plan.json").write_text(
         json.dumps(chapter_records, ensure_ascii=False, indent=2), encoding="utf-8"
     )
@@ -263,24 +309,9 @@ def write_split_batches(run_dir: Path, chapter_records: list[dict[str, Any]]) ->
                 "segs": rec["previews"],
             })
 
-    cur: list[dict[str, Any]] = []
-    b_idx = 0
-    for it in multi_items:
-        trial = cur + [it]
-        if cur and len(json.dumps(trial, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > MAX_SPLIT_BATCH_BYTES:
-            b_idx += 1
-            (batches_dir / f"sbatch_{b_idx:02d}.json").write_text(
-                json.dumps(cur, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
-            )
-            cur = [it]
-        else:
-            cur = trial
-    if cur:
-        b_idx += 1
-        (batches_dir / f"sbatch_{b_idx:02d}.json").write_text(
-            json.dumps(cur, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
-        )
-
+    b_idx = _pack_batches_with_tail_merge(
+        multi_items, batches_dir, "sbatch", MAX_SPLIT_BATCH_BYTES, tail_merge_bytes=44_000, min_tail=2
+    )
     auto_cnt = sum(1 for r in chapter_records if not r["needs_llm"])
     print(
         f"Prepared {len(chapter_records)} chapter(s): {auto_cnt} auto-resolved (<=1 body seg), "
@@ -936,39 +967,29 @@ def cmd_apply_existing(run_dir: Path) -> int:
         json.dumps(full_packets_meta, ensure_ascii=False, indent=2), encoding="utf-8"
     )
 
-    # Pack existing_option_c_batches/batch_XX.json <= 38 KB
+    # Pack separated existing_option_c_batches/batch_full_XX.json (inherit) & batch_delta_XX.json (flash)
     batches_dir = run_dir / "existing_option_c_batches"
     batches_dir.mkdir(parents=True, exist_ok=True)
     for old_b in batches_dir.glob("batch_*.json"):
         old_b.unlink()
 
-    cur_b: list[dict[str, Any]] = []
-    b_idx = 0
-    for item in author_batch_items:
-        trial = cur_b + [item]
-        if cur_b and len(json.dumps(trial, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > MAX_AUTHOR_BATCH_BYTES:
-            b_idx += 1
-            (batches_dir / f"batch_{b_idx:02d}.json").write_text(
-                json.dumps(cur_b, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
-            )
-            cur_b = [item]
-        else:
-            cur_b = trial
-    if cur_b:
-        b_idx += 1
-        (batches_dir / f"batch_{b_idx:02d}.json").write_text(
-            json.dumps(cur_b, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
-        )
+    full_items = [x for x in author_batch_items if x["mode"] == "full"]
+    delta_items = [x for x in author_batch_items if x["mode"] == "delta_gloss"]
+    n_full_b = _pack_batches_with_tail_merge(
+        full_items, batches_dir, "batch_full", MAX_AUTHOR_BATCH_BYTES, tail_merge_bytes=44_000, min_tail=2
+    )
+    n_delta_b = _pack_batches_with_tail_merge(
+        delta_items, batches_dir, "batch_delta", MAX_AUTHOR_BATCH_BYTES, tail_merge_bytes=44_000, min_tail=2
+    )
 
     total_b = sum(p.stat().st_size for p in batches_dir.glob("batch_*.json"))
-    full_cnt = sum(1 for x in author_batch_items if x["mode"] == "full")
-    delta_cnt = sum(1 for x in author_batch_items if x["mode"] == "delta_gloss")
     print(
         f"Applied existing corpus split -> {len(migrated_shards)} shards staged in {migrated_dir}\n"
         f"  Losslessly remapped: {len(seg_migration_map)} segments, {len(new_rt_ov)} RT overrides, "
         f"{sum(len(d['citations']) for d in migrated_shards.values())} citations, "
         f"{sum(len(d['parallels']) for d in migrated_shards.values())} parallels, {len(new_themes.get('themes', []))} themes.\n"
-        f"  Authoring batches: {b_idx} batch(es) ({total_b:,} bytes; full={full_cnt}, delta_gloss={delta_cnt})."
+        f"  Authoring batches ({total_b:,} bytes): {n_full_b} batch_full_*.json ({len(full_items)} items, Model: inherit) + "
+        f"{n_delta_b} batch_delta_*.json ({len(delta_items)} items, Model: flash)."
     )
     return 0
 

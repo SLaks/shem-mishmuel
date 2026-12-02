@@ -1,0 +1,623 @@
+#!/usr/bin/env python3
+"""
+Single-Command Batch Self-Validator for Shem MiShmuel Worker Subagents.
+
+Replaces ad-hoc inline PowerShell Python validation scripts with a fast,
+stdlib-only CLI validator covering every subagent batch stage.
+
+Usage:
+  python scripts/validate_batch.py --kind <split|option_c|parallel|parallel_blind|blind|vague_author|vague_blind> --in <batch.json> --out <output.json>
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any
+
+NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
+ASCII_ALPHA_RE = re.compile(r"[A-Za-z]")
+HEB_CHAR_RE = re.compile(r"[\u05D0-\u05EA]")
+
+VALID_ROLES = {
+    "year_header",
+    "opening_quote",
+    "kushya",
+    "mashal",
+    "yesod",
+    "diyuk",
+    "development",
+    "tirutz",
+    "avodah_application",
+    "chasima",
+}
+VALID_RELS = {
+    "lineage_root",
+    "parallel_synthesis",
+    "complementary_angle",
+    "dialectical_contrast",
+    "shared_mashal",
+    "halachic_bridge",
+    "self_cross_reference",
+}
+FORBIDDEN_BIUR_KEYS = ("b", "w", "biur_he", "elucidation_woven_he")
+
+
+def _is_valid_unpointed_he(text: Any, min_len: int = 4, max_len: int | None = 140) -> bool:
+    if not isinstance(text, str):
+        return False
+    s = text.strip()
+    if len(s) < min_len:
+        return False
+    if max_len is not None and len(s) > max_len:
+        return False
+    if NIKUD_RE.search(s) or ASCII_ALPHA_RE.search(s):
+        return False
+    return bool(HEB_CHAR_RE.search(s))
+
+
+def _word_count(text: Any) -> int:
+    return len(str(text or "").strip().split())
+
+
+def _is_int(val: Any) -> bool:
+    return isinstance(val, int) and not isinstance(val, bool)
+
+
+def _load_json_list(path: Path, wrapper_key: str | None = None) -> tuple[list[Any] | None, str | None]:
+    if not path.exists():
+        return None, f"File does not exist: {path}"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return None, f"Invalid JSON in {path}: {exc}"
+    if isinstance(data, list):
+        return data, None
+    if wrapper_key and isinstance(data, dict) and isinstance(data.get(wrapper_key), list):
+        return data[wrapper_key], None
+    expected = f"JSON array or object with '{wrapper_key}' list" if wrapper_key else "top-level JSON array"
+    return None, f"Expected {expected} in {path}, got {type(data).__name__}"
+
+
+def _check_id_parity(
+    expected_ids: list[str],
+    out_items: list[Any],
+    id_getter: Any,
+    label: str,
+    errors: list[str],
+) -> dict[str, dict[str, Any]]:
+    out_map: dict[str, dict[str, Any]] = {}
+    for idx, item in enumerate(out_items):
+        if not isinstance(item, dict):
+            errors.append(f"[{label}#{idx}] Output element must be a JSON object, got {type(item).__name__}")
+            continue
+        item_id = id_getter(item)
+        if not isinstance(item_id, str) or not item_id.strip():
+            errors.append(f"[{label}#{idx}] Missing or empty ID field")
+            continue
+        if item_id in out_map:
+            errors.append(f"[{item_id}] Duplicate ID in output")
+            continue
+        out_map[item_id] = item
+
+    exp_set = set(expected_ids)
+    out_set = set(out_map.keys())
+    missing = [eid for eid in expected_ids if eid not in out_set]
+    extra = sorted(out_set - exp_set)
+    if missing:
+        errors.append(f"[IDs] Missing {len(missing)} expected item(s): {', '.join(missing[:10])}")
+    if extra:
+        errors.append(f"[IDs] Unexpected {len(extra)} extra item(s): {', '.join(extra[:10])}")
+    return out_map
+
+
+def validate_split(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    exp_by_k = {it["k"]: it for it in in_items if isinstance(it, dict) and it.get("k")}
+    out_by_k = _check_id_parity(list(exp_by_k.keys()), out_items, lambda x: x.get("k") or x.get("chapter_key"), "split", errors)
+
+    for k, src in exp_by_k.items():
+        out = out_by_k.get(k)
+        if not out:
+            continue
+        b_start = int(src["body_start"])
+        last_s = int(src["last_seg"])
+        grps = out.get("groups")
+        if not isinstance(grps, list) or not grps:
+            errors.append(f"[{k}] 'groups' must be a non-empty list of [start, end] pairs")
+            continue
+        expected_next = b_start
+        bad = False
+        for gi, g in enumerate(grps):
+            if not isinstance(g, list) or len(g) != 2 or not (_is_int(g[0]) and _is_int(g[1])):
+                errors.append(f"[{k}] group[{gi}] must be [int, int], got {g!r}")
+                bad = True
+                break
+            gs, ge = g
+            if gs != expected_next:
+                errors.append(f"[{k}] Gap or overlap at group[{gi}]: expected {expected_next}, got {gs}")
+                bad = True
+                break
+            if ge < gs or ge > last_s:
+                errors.append(f"[{k}] Invalid group end at group[{gi}]: {g!r} (max {last_s})")
+                bad = True
+                break
+            expected_next = ge + 1
+        if not bad and expected_next != last_s + 1:
+            errors.append(f"[{k}] Incomplete tail: ended at {expected_next - 1}, expected {last_s}")
+
+    return len(exp_by_k), errors, warnings
+
+
+def _reconstruct_option_c_seg_texts(seg_in: dict[str, Any]) -> tuple[list[str], int | None]:
+    """Return `(candidate_raw_forms, token_count_if_toks)` for verbatim gloss checks."""
+    if isinstance(seg_in.get("txt"), str):
+        return [seg_in["txt"]], None
+    if isinstance(seg_in.get("subs"), list):
+        sub_parts = [str(sub[1]) for sub in seg_in["subs"] if isinstance(sub, list) and len(sub) >= 2]
+        forms = list(sub_parts)
+        if sub_parts:
+            forms.append(" ".join(sub_parts))
+            forms.append("".join(sub_parts))
+        return forms, None
+    if isinstance(seg_in.get("toks"), str):
+        toks_raw: list[str] = []
+        for tok in seg_in["toks"].split():
+            if ":" in tok:
+                _idx_s, w_raw = tok.split(":", 1)
+                toks_raw.append(w_raw)
+            else:
+                toks_raw.append(tok)
+        joined = " ".join(toks_raw)
+        return [joined], len(toks_raw)
+    return [], None
+
+
+def validate_option_c(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    exp_by_id = {it["id"]: it for it in in_items if isinstance(it, dict) and it.get("id")}
+    out_by_id = _check_id_parity(list(exp_by_id.keys()), out_items, lambda x: x.get("id") or x.get("maamar_id"), "option_c", errors)
+
+    for mid, src in exp_by_id.items():
+        out = out_by_id.get(mid)
+        if not out:
+            continue
+
+        for fk in FORBIDDEN_BIUR_KEYS:
+            if fk in out:
+                errors.append(f"[{mid}] Forbidden legacy field '{fk}' at top level")
+
+        mode = src.get("mode", "full")
+        if mode == "full":
+            hdr = (out.get("hdr") or out.get("header_he") or "").strip()
+            if not _is_valid_unpointed_he(hdr, min_len=8, max_len=160):
+                errors.append(f"[{mid}] Invalid/short/vocalized hdr ({len(hdr)} chars)")
+
+            sub_hdr = out.get("sub") or out.get("subtitle_he")
+            if sub_hdr is not None and str(sub_hdr).strip() and not _is_valid_unpointed_he(str(sub_hdr), min_len=4, max_len=200):
+                errors.append(f"[{mid}] Invalid sub/subtitle_he (contains nikud or ASCII)")
+
+            mavo = out.get("mavo")
+            if not isinstance(mavo, dict):
+                errors.append(f"[{mid}] Missing 'mavo' object")
+            else:
+                msum = (mavo.get("sum") or mavo.get("summary_he") or "").strip()
+                yesod = mavo.get("yesod") or mavo.get("core_yesod") or {}
+                yst = (yesod.get("st") or yesod.get("statement_he") or "").strip() if isinstance(yesod, dict) else ""
+                avd = (mavo.get("avodah") or mavo.get("avodah_takeaway_he") or "").strip()
+                k_list = mavo.get("k") if "k" in mavo else mavo.get("kushyos")
+
+                if not _is_valid_unpointed_he(msum, min_len=30, max_len=None):
+                    errors.append(f"[{mid}] Invalid or short mavo.sum (< 30 chars, nikud, or ASCII)")
+                if not _is_valid_unpointed_he(yst, min_len=20, max_len=None):
+                    errors.append(f"[{mid}] Invalid or short mavo.yesod.st (< 20 chars, nikud, or ASCII)")
+                if not _is_valid_unpointed_he(avd, min_len=15, max_len=None):
+                    errors.append(f"[{mid}] Invalid or short mavo.avodah (< 15 chars, nikud, or ASCII)")
+                body_count = sum(1 for s in src.get("segs", []) if not s.get("hdr_only"))
+                if body_count >= 2 and (not isinstance(k_list, list) or not k_list):
+                    errors.append(f"[{mid}] Missing non-empty mavo.k (kushyos) on multi-segment maamar")
+
+            tops = out.get("tops") if "tops" in out else out.get("topics")
+            if not isinstance(tops, list) or not tops:
+                errors.append(f"[{mid}] Missing non-empty 'tops' list")
+            else:
+                for ti, tp in enumerate(tops):
+                    if not isinstance(tp, dict):
+                        errors.append(f"[{mid}] tops[{ti}] must be an object")
+                        break
+                    term = (tp.get("term") or tp.get("term_he") or "").strip()
+                    if not _is_valid_unpointed_he(term, min_len=2, max_len=100) or _word_count(term) > 6:
+                        errors.append(f"[{mid}] Invalid or overlong tops[{ti}].term ({term!r})")
+                        break
+
+            c_pars = src.get("c_pars") or []
+            if c_pars:
+                allowed_cids = {str(p.get("cid")) for p in c_pars if p.get("cid")}
+                allowed_srefs = {str(p.get("sref")) for p in c_pars if p.get("sref")}
+                pars_out = out.get("pars") if "pars" in out else out.get("selected_parallels", [])
+                if not isinstance(pars_out, list):
+                    errors.append(f"[{mid}] 'pars' must be a list")
+                else:
+                    for pi, sp in enumerate(pars_out):
+                        if not isinstance(sp, dict):
+                            errors.append(f"[{mid}] pars[{pi}] must be an object")
+                            continue
+                        cid = str(sp.get("cid") or "")
+                        sref = str(sp.get("sref") or sp.get("sefaria_ref") or "")
+                        if (not cid and not sref) or (cid and cid not in allowed_cids) or (sref and sref not in allowed_srefs):
+                            errors.append(f"[{mid}] Hallucinated parallel ref/cid in pars[{pi}]: cid={cid!r}, sref={sref!r}")
+                        tier = sp.get("tier", "iyun")
+                        if tier not in ("iyun", "ayen_od"):
+                            errors.append(f"[{mid}] Invalid parallel tier {tier!r} in pars[{pi}]")
+                        elif tier == "iyun":
+                            gq = (sp.get("gq") or sp.get("guiding_question_he") or "").strip()
+                            if not _is_valid_unpointed_he(gq, min_len=8, max_len=None):
+                                errors.append(f"[{mid}] Missing/invalid gq on iyun parallel pars[{pi}]")
+                        else:
+                            note = (sp.get("note") or sp.get("one_line_note_he") or "").strip()
+                            if not _is_valid_unpointed_he(note, min_len=8, max_len=None):
+                                errors.append(f"[{mid}] Missing/invalid note on ayen_od parallel pars[{pi}]")
+                        rel = sp.get("rel") or sp.get("relationship_type") or "parallel_synthesis"
+                        if rel not in VALID_RELS:
+                            errors.append(f"[{mid}] Invalid parallel rel {rel!r} in pars[{pi}]")
+                        fn = (sp.get("fn") or sp.get("footnote_he") or "").strip()
+                        if not _is_valid_unpointed_he(fn, min_len=20, max_len=None):
+                            errors.append(f"[{mid}] Invalid/short fn on pars[{pi}]")
+
+        segs_out = out.get("segs") if "segs" in out else out.get("segments_biur")
+        if not isinstance(segs_out, list):
+            errors.append(f"[{mid}] Missing 'segs' list")
+            continue
+        by_s = {}
+        for x in segs_out:
+            if isinstance(x, dict) and (x.get("s") is not None or x.get("seg_index") is not None):
+                s_key = int(x.get("s") if x.get("s") is not None else x.get("seg_index"))
+                by_s[s_key] = x
+
+        for seg_in in src.get("segs", []):
+            s_i = int(seg_in["s"])
+            is_hdr = bool(seg_in.get("hdr_only"))
+            seg_out = by_s.get(s_i)
+            if not seg_out:
+                if is_hdr and mode == "delta_gloss":
+                    continue
+                errors.append(f"[{mid}:seg{s_i}] Missing segment in output")
+                continue
+
+            for fk in FORBIDDEN_BIUR_KEYS:
+                if fk in seg_out:
+                    errors.append(f"[{mid}:seg{s_i}] Forbidden legacy field '{fk}'")
+
+            if mode == "full":
+                role = seg_out.get("r") or seg_out.get("discourse_role")
+                if is_hdr and role != "year_header":
+                    errors.append(f"[{mid}:seg{s_i}] Header-only segment must have r='year_header', got {role!r}")
+                elif role not in VALID_ROLES:
+                    errors.append(f"[{mid}:seg{s_i}] Invalid discourse role {role!r}")
+
+            raw_forms, tok_count = _reconstruct_option_c_seg_texts(seg_in)
+            if not is_hdr:
+                step = (seg_out.get("step") or seg_out.get("step_he") or "").strip()
+                if not _is_valid_unpointed_he(step, min_len=4, max_len=140) or any(step == rf.strip() for rf in raw_forms):
+                    errors.append(f"[{mid}:seg{s_i}] Missing, vocalized, ASCII, or verbatim step")
+                elif _word_count(step) > 15:
+                    warnings.append(f"[{mid}:seg{s_i}] step is {_word_count(step)} words (target 4-12)")
+
+                subs_in = seg_in.get("subs")
+                if isinstance(subs_in, list) and len(subs_in) >= 2:
+                    sub_steps = seg_out.get("sub_steps")
+                    if not isinstance(sub_steps, list) or len(sub_steps) != len(subs_in):
+                        errors.append(f"[{mid}:seg{s_i}] sub_steps must have length {len(subs_in)}")
+                    elif any(not _is_valid_unpointed_he(ss, min_len=4, max_len=140) for ss in sub_steps):
+                        errors.append(f"[{mid}:seg{s_i}] Invalid/vocalized item inside sub_steps")
+                elif "splits" in seg_out and seg_out["splits"] is not None:
+                    splits = seg_out["splits"]
+                    if not isinstance(splits, list):
+                        errors.append(f"[{mid}:seg{s_i}] splits must be a list of ints")
+                    elif splits:
+                        prev_sp = 0
+                        bad_split = False
+                        for sp in splits:
+                            if not _is_int(sp) or sp <= prev_sp or (tok_count is not None and sp >= tok_count):
+                                errors.append(f"[{mid}:seg{s_i}] Invalid split boundary {sp!r} (tok_count={tok_count})")
+                                bad_split = True
+                                break
+                            prev_sp = sp
+                        if not bad_split:
+                            sub_steps = seg_out.get("sub_steps")
+                            if not isinstance(sub_steps, list) or len(sub_steps) != len(splits) + 1:
+                                errors.append(f"[{mid}:seg{s_i}] sub_steps must have length {len(splits) + 1} matching splits")
+                            elif any(not _is_valid_unpointed_he(ss, min_len=4, max_len=140) for ss in sub_steps):
+                                errors.append(f"[{mid}:seg{s_i}] Invalid/vocalized item inside sub_steps")
+
+            gl_list = seg_out.get("gl")
+            if gl_list is not None:
+                if not isinstance(gl_list, list) or len(gl_list) > 4:
+                    errors.append(f"[{mid}:seg{s_i}] gl must be a list of <= 4 glosses")
+                else:
+                    for gi, git in enumerate(gl_list):
+                        if isinstance(git, list) and len(git) >= 2:
+                            ph, gtxt = str(git[0]), str(git[1])
+                        elif isinstance(git, dict):
+                            ph, gtxt = str(git.get("phrase_he") or ""), str(git.get("gloss_he") or "")
+                        else:
+                            errors.append(f"[{mid}:seg{s_i}] gl[{gi}] must be [phrase, gloss]")
+                            break
+                        if not ph or (raw_forms and not any(ph in rf for rf in raw_forms)):
+                            errors.append(f"[{mid}:seg{s_i}] gl[{gi}] phrase not found verbatim in segment: {ph[:30]!r}")
+                        elif not _is_valid_unpointed_he(gtxt, min_len=3, max_len=140):
+                            errors.append(f"[{mid}:seg{s_i}] gl[{gi}] gloss explanation must be 3..140 unpointed Hebrew chars")
+
+    return len(exp_by_id), errors, warnings
+
+
+def validate_parallel(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    exp_by_id = {it["id"]: it for it in in_items if isinstance(it, dict) and it.get("id")}
+    out_by_id = _check_id_parity(list(exp_by_id.keys()), out_items, lambda x: x.get("id") or x.get("maamar_id"), "parallel", errors)
+
+    for mid, src in exp_by_id.items():
+        out = out_by_id.get(mid)
+        if not out:
+            continue
+        cands = src.get("cands") or []
+        allowed_cids = {str(c.get("cid")) for c in cands if c.get("cid")}
+        pars = out.get("pars")
+        if not isinstance(pars, list):
+            errors.append(f"[{mid}] Missing 'pars' list")
+            continue
+        if cands and not pars:
+            errors.append(f"[{mid}] 'pars' is empty despite {len(cands)} candidate(s)")
+            continue
+        seen_cids: set[str] = set()
+        iyun_n = 0
+        ayen_n = 0
+        for pi, sp in enumerate(pars):
+            if not isinstance(sp, dict):
+                errors.append(f"[{mid}] pars[{pi}] must be an object")
+                continue
+            cid = str(sp.get("cid") or "")
+            if cid not in allowed_cids:
+                errors.append(f"[{mid}] Hallucinated cid {cid!r} not in input cands")
+            elif cid in seen_cids:
+                errors.append(f"[{mid}] Duplicate cid {cid!r}")
+            seen_cids.add(cid)
+
+            tier = sp.get("tier")
+            if tier not in ("iyun", "ayen_od"):
+                errors.append(f"[{mid}:{cid}] Invalid tier {tier!r}")
+            elif tier == "iyun":
+                iyun_n += 1
+                gq = (sp.get("gq") or "").strip()
+                if not _is_valid_unpointed_he(gq, min_len=8, max_len=None):
+                    errors.append(f"[{mid}:{cid}] Missing/invalid gq on iyun parallel")
+            else:
+                ayen_n += 1
+                note = (sp.get("note") or "").strip()
+                if not _is_valid_unpointed_he(note, min_len=8, max_len=None):
+                    errors.append(f"[{mid}:{cid}] Missing/invalid note on ayen_od parallel")
+
+            if sp.get("rel") not in VALID_RELS:
+                errors.append(f"[{mid}:{cid}] Invalid rel {sp.get('rel')!r}")
+            fn = (sp.get("fn") or "").strip()
+            if not _is_valid_unpointed_he(fn, min_len=20, max_len=None):
+                errors.append(f"[{mid}:{cid}] Short, vocalized, or non-Hebrew fn")
+
+        if iyun_n > 4:
+            warnings.append(f"[{mid}] iyun count {iyun_n} > recommended max 4")
+        if ayen_n > 6:
+            warnings.append(f"[{mid}] ayen_od count {ayen_n} > recommended max 6")
+
+    return len(exp_by_id), errors, warnings
+
+
+def validate_parallel_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    exp_ids: list[str] = []
+    for entry in in_items:
+        if not isinstance(entry, dict):
+            continue
+        if isinstance(entry.get("items"), list):
+            for sub in entry["items"]:
+                if isinstance(sub, dict) and sub.get("id"):
+                    exp_ids.append(str(sub["id"]))
+        elif entry.get("id"):
+            exp_ids.append(str(entry["id"]))
+
+    out_by_id = _check_id_parity(exp_ids, out_items, lambda x: x.get("id"), "parallel_blind", errors)
+
+    for bid in exp_ids:
+        v = out_by_id.get(bid)
+        if not v:
+            continue
+        src_c = (v.get("src_claim_he") or v.get("src_claim") or "").strip()
+        tgt_c = (v.get("tgt_claim_he") or v.get("tgt_claim") or v.get("thesis_he") or "").strip()
+        if not _is_valid_unpointed_he(src_c, min_len=6, max_len=None):
+            errors.append(f"[{bid}] Invalid/short/vocalized src_claim_he")
+        elif _word_count(src_c) > 24:
+            warnings.append(f"[{bid}] src_claim_he has {_word_count(src_c)} words (target 8-18)")
+
+        if not _is_valid_unpointed_he(tgt_c, min_len=6, max_len=None):
+            errors.append(f"[{bid}] Invalid/short/vocalized tgt_claim_he")
+        elif _word_count(tgt_c) > 24:
+            warnings.append(f"[{bid}] tgt_claim_he has {_word_count(tgt_c)} words (target 8-18)")
+
+        sc = v.get("scores")
+        if not isinstance(sc, dict):
+            errors.append(f"[{bid}] Missing 'scores' object")
+            continue
+        sa, cd, pv, tot = sc.get("shared_anchor"), sc.get("conceptual_depth"), sc.get("pedagogical_value"), sc.get("total")
+        if not all(_is_int(x) for x in (sa, cd, pv, tot)):
+            errors.append(f"[{bid}] All score fields must be integers: {sc!r}")
+            continue
+        if not (0 <= sa <= 2 and 0 <= cd <= 5 and 0 <= pv <= 3 and 0 <= tot <= 10):
+            errors.append(f"[{bid}] Score out of bounds (sa 0..2, cd 0..5, pv 0..3, total 0..10): {sc!r}")
+        elif tot != sa + cd + pv:
+            errors.append(f"[{bid}] scores.total ({tot}) != {sa}+{cd}+{pv} ({sa + cd + pv})")
+
+        notes = v.get("notes")
+        if notes is not None:
+            if not isinstance(notes, str) or ASCII_ALPHA_RE.search(notes):
+                errors.append(f"[{bid}] notes must be a Hebrew string without ASCII letters")
+            elif (cd <= 1 or tot < 6) and _word_count(notes) > 14:
+                warnings.append(f"[{bid}] rejected item notes is {_word_count(notes)} words (target <= 10)")
+
+    return len(exp_ids), errors, warnings
+
+
+def validate_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    exp_cls: dict[str, str] = {}
+    for env in in_items:
+        if not isinstance(env, dict):
+            continue
+        for sub in env.get("items", []):
+            if isinstance(sub, dict) and (sub.get("bid") or sub.get("blind_id")):
+                bid = str(sub.get("bid") or sub.get("blind_id"))
+                exp_cls[bid] = str(sub.get("cls") or "cit")
+
+    out_by_id = _check_id_parity(list(exp_cls.keys()), out_items, lambda x: x.get("bid") or x.get("blind_id"), "blind", errors)
+
+    for bid, cls in exp_cls.items():
+        v = out_by_id.get(bid)
+        if not v:
+            continue
+        src_c = (v.get("src_claim") or v.get("independent_source_claim_he") or "").strip()
+        tgt_c = (v.get("tgt_claim") or v.get("independent_target_claim_he") or "").strip()
+        verd = v.get("v") or v.get("verdict") or ""
+        if len(src_c) < 8 or ASCII_ALPHA_RE.search(src_c):
+            errors.append(f"[{bid}] Blank/short/ASCII src_claim")
+        if len(tgt_c) < 8 or ASCII_ALPHA_RE.search(tgt_c):
+            errors.append(f"[{bid}] Blank/short/ASCII tgt_claim")
+        if cls in ("cit", "citation"):
+            if verd not in ("accepted", "accepted_with_girsa_note", "marked_unconfirmed", "rejected"):
+                errors.append(f"[{bid}] Invalid citation verdict {verd!r}")
+        else:
+            if verd not in ("accepted", "rejected"):
+                errors.append(f"[{bid}] Invalid parallel verdict {verd!r}")
+            sc_arr = v.get("sc")
+            sc_dict = v.get("scores")
+            has_arr = isinstance(sc_arr, list) and len(sc_arr) == 3 and all(_is_int(x) for x in sc_arr)
+            has_dict = isinstance(sc_dict, dict) and _is_int(sc_dict.get("total"))
+            if not (has_arr or has_dict):
+                errors.append(f"[{bid}] Missing parallel scores ('sc' [3 ints] or 'scores.total')")
+
+    return len(exp_cls), errors, warnings
+
+
+def validate_vague_author(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    exp_by_id = {str(it["vague_id"]): it for it in in_items if isinstance(it, dict) and it.get("vague_id")}
+    out_by_id = _check_id_parity(list(exp_by_id.keys()), out_items, lambda x: x.get("vague_id"), "vague_author", errors)
+
+    for vid, src in exp_by_id.items():
+        dec = out_by_id.get(vid)
+        if not dec:
+            continue
+        res = dec.get("resolution")
+        if res not in ("sefaria_match", "external_print", "unresolved"):
+            errors.append(f"[{vid}] Invalid resolution {res!r}")
+            continue
+        if res == "sefaria_match":
+            sel = str(dec.get("selected_sefaria_ref") or "").strip()
+            allowed_refs = {str(c.get("sefaria_ref")) for c in src.get("candidates", []) if c.get("sefaria_ref")}
+            if not sel:
+                errors.append(f"[{vid}] Missing selected_sefaria_ref")
+            elif allowed_refs and sel not in allowed_refs:
+                errors.append(f"[{vid}] selected_sefaria_ref {sel!r} not in input candidates")
+            note = str(dec.get("attribution_note_he") or "").strip()
+            if len(note) < 8 or ASCII_ALPHA_RE.search(note):
+                errors.append(f"[{vid}] Blank, short, or ASCII attribution_note_he")
+        elif res == "external_print":
+            ext_t = str(dec.get("external_title_he") or "").strip()
+            note = str(dec.get("attribution_note_he") or "").strip()
+            if len(ext_t) < 3 or ASCII_ALPHA_RE.search(ext_t):
+                errors.append(f"[{vid}] Blank, short, or ASCII external_title_he")
+            if len(note) < 8 or ASCII_ALPHA_RE.search(note):
+                errors.append(f"[{vid}] Blank, short, or ASCII attribution_note_he")
+
+    return len(exp_by_id), errors, warnings
+
+
+def validate_vague_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    exp_ids = [str(it["blind_id"]) for it in in_items if isinstance(it, dict) and it.get("blind_id")]
+    out_by_id = _check_id_parity(exp_ids, out_items, lambda x: x.get("blind_id") or x.get("bid"), "vague_blind", errors)
+
+    for bid in exp_ids:
+        v = out_by_id.get(bid)
+        if not v:
+            continue
+        src_c = str(v.get("independent_source_claim_he") or v.get("src_claim") or "").strip()
+        tgt_c = str(v.get("independent_target_claim_he") or v.get("tgt_claim") or "").strip()
+        verd = v.get("verdict") or v.get("v") or ""
+        if len(src_c) < 8 or ASCII_ALPHA_RE.search(src_c):
+            errors.append(f"[{bid}] Blank/short/ASCII independent_source_claim_he")
+        if len(tgt_c) < 8 or ASCII_ALPHA_RE.search(tgt_c):
+            errors.append(f"[{bid}] Blank/short/ASCII independent_target_claim_he")
+        if verd not in ("accepted", "accepted_with_girsa_note", "marked_unconfirmed", "rejected"):
+            errors.append(f"[{bid}] Invalid verdict {verd!r}")
+
+    return len(exp_ids), errors, warnings
+
+
+VALIDATORS = {
+    "split": (validate_split, None),
+    "option_c": (validate_option_c, None),
+    "parallel": (validate_parallel, None),
+    "parallel_blind": (validate_parallel_blind, "verdicts"),
+    "blind": (validate_blind, "verdicts"),
+    "vague_author": (validate_vague_author, None),
+    "vague_blind": (validate_vague_blind, "verdicts"),
+}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Single-command batch self-validator for worker subagents")
+    ap.add_argument("--kind", required=True, choices=sorted(VALIDATORS.keys()))
+    ap.add_argument("--in", dest="in_path", required=True, help="Input batch JSON file")
+    ap.add_argument("--out", dest="out_path", required=True, help="Worker output JSON file")
+    args = ap.parse_args()
+
+    in_path = Path(args.in_path)
+    out_path = Path(args.out_path)
+    validator_fn, out_wrapper = VALIDATORS[args.kind]
+
+    in_items, in_err = _load_json_list(in_path)
+    if in_err or in_items is None:
+        print(f"ERROR: {in_err}")
+        return 1
+
+    out_items, out_err = _load_json_list(out_path, wrapper_key=out_wrapper)
+    if out_err or out_items is None:
+        print(f"ERROR: {out_err}")
+        return 1
+
+    total_n, errors, warnings = validator_fn(in_items, out_items)
+    if errors:
+        print(f"FAILED: {args.kind} {out_path.name} — {len(errors)} error(s) across {total_n} item(s):")
+        for err in errors[:25]:
+            print(f"  - {err}")
+        if len(errors) > 25:
+            print(f"  ... and {len(errors) - 25} more error(s).")
+        return 1
+
+    if warnings:
+        for w in warnings[:10]:
+            print(f"WARN: {w}")
+    print(f"OK: {args.kind} {out_path.name} — {total_n}/{total_n} items valid (0 errors, {len(warnings)} warnings)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

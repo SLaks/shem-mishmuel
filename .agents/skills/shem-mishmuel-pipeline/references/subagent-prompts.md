@@ -1,0 +1,210 @@
+# Token-Efficient Subagent Prompt Templates (3-Turn Budget)
+
+Every worker subagent follows a strict **3-turn execution contract**:
+1. **Turn 1**: Single `read_file` call on the assigned `<IN_FILE>` (all inputs are packed `< 44,800` bytes).
+2. **Turn 2**: Single `write_file` call producing the complete `<OUT_FILE>` JSON array.
+3. **Turn 3**: Run `python scripts/validate_batch.py --kind <KIND> --in <IN_FILE> --out <OUT_FILE>` in one command, send a **1-line** `send_message` confirmation (`"Wrote <OUT_FILE> (<N> items)"`), and end with `"Done."`.
+
+> **Mandatory Anti-Exploration Rule (Include in Every Worker Prompt):**  
+> *"Do NOT read any files in `scripts/`, `schema/`, `data/`, or `local_db/` other than your assigned `<IN_FILE>`. Do NOT write inline Python checks; run ONLY `python scripts/validate_batch.py`."*
+
+---
+
+## 1. Chapter Splitter (`Model: "flash"`, `--kind split`)
+
+```text
+Split multi-segment Sefaria chapters in `<IN_FILE>` into coherent standalone maamarim and write the JSON array to `<OUT_FILE>`.
+Do NOT read any files in `scripts/`, `schema/`, `data/`, or `local_db/` other than `<IN_FILE>`.
+
+Rules:
+- Read `<IN_FILE>` once. Each element has `k`, `body_start`, `last_seg`, `proposed`, and `segs` (`[seg_index, bold_prefix, preview]`).
+- Partition `body_start..last_seg` with zero gaps and zero overlaps (`groups[0][0] == body_start`, `groups[i][0] == groups[i-1][1]+1`, `groups[-1][1] == last_seg`).
+- Keep `proposed` groups unless continuity markers (`ונראה`, `והנה`, `ובזה`, `מעתה`, `לכן`) prove two segments belong to the same discourse, or a clear fresh topic/verse/citation opens a new maamar.
+
+Golden 1-item output format:
+[
+  {"k": "vayeshev:3", "groups": [[2, 4], [5, 7]]}
+]
+
+After `write_file` to `<OUT_FILE>`, run:
+  python scripts/validate_batch.py --kind split --in <IN_FILE> --out <OUT_FILE>
+If exit != 0, fix `<OUT_FILE>` and re-run once. Then `send_message` `"Wrote <OUT_FILE> (<N> items)"` and reply `"Done."`.
+```
+
+---
+
+## 2. Option C Full Author (`Model: "inherit"`, `--kind option_c`)
+
+```text
+Author v2.0 Option C metadata, per-paragraph `step` summaries, and surgical `gl` glosses for `<IN_FILE>` and write the JSON array to `<OUT_FILE>`.
+Do NOT read any files in `scripts/`, `schema/`, `data/`, or `local_db/` other than `<IN_FILE>`.
+
+Rules:
+- Pure Rabbinic Hebrew ONLY (zero ASCII letters, zero markdown).
+- `hdr`, `sub`, `mavo`, `tops`, `step`, `sub_steps[]`, and `gl[][1]` MUST be completely UNPOINTED (zero nikud U+0591-U+05C7).
+- NEVER emit `b`, `w`, `biur_he`, or `elucidation_woven_he`.
+- Header-only seg (`hdr_only: true`): emit `{"s": 1, "r": "year_header", "rk": []}`.
+- Body seg: emit `step` (4-12 unpointed words, distinct from source), `r` (`opening_quote|kushya|mashal|yesod|diyuk|development|tirutz|avodah_application|chasima`), `rk` (kushya labels resolved), and 0-2 surgical `gl` (`[verbatim_phrase_from_raw, 3-15_word_unpointed_gloss]`).
+- If input seg has `subs` (`N >= 2`), emit `sub_steps` with exact length `N`. If input seg has `toks` and you emit `splits` (strictly ascending int word indexes), `sub_steps` MUST have length `len(splits) + 1`.
+- If `c_pars` is present, select 1-4 `iyun` (`gq` required) and 1-6 `ayen_od` (`note` required) using ONLY `cid`/`sref` from `c_pars`.
+
+Golden 1-item output format:
+[
+  {
+    "id": "vayeshev-5672-02",
+    "hdr": "הבדל שתי הישיבות של יעקב אבינו ושורש מכירת יוסף",
+    "sub": "מן השלווה הפרטית אל השפעת הכלל",
+    "mavo": {
+      "oa": {"label_he": "בראשית ל״ז:א׳", "sref": "Genesis 37:1"},
+      "sum": "המאמר פותח בקושיית רש״י מדוע ביקש יעקב לישב בשלווה ומבאר שני אופני שלמות בעבודת הצדיקים.",
+      "k": [{"lbl": "קושיא א׳", "q": "מדוע נמנעה מיעקב השלווה שביקש לעבוד עבודתו במנוחה?", "in": 2, "out": [3]}],
+      "yesod": {"st": "שלימות האדם בעולם הזה אינה מנוחה לעצמו אלא העלאת ניצוצות הקדושה מתוך הבירורים.", "roots": ["תורת סוכטשוב", "תורת מהר\"ל"]},
+      "avodah": "לקבל את טרדות היום יום כחלק מן העבודה הפנימית לברר ולהעלות את חלקי הטוב."
+    },
+    "segs": [
+      {"s": 1, "r": "year_header", "rk": []},
+      {"s": 2, "r": "kushya", "rk": [], "step": "פתיחת הקושיא בישיבת יעקב בשלווה וטעם קפיצת רוגזו של יוסף", "sub_steps": ["הצגת שאלת רש״י על בקשת השלווה", "הקשר בין רצון השלווה לצער יוסף"], "gl": [["דאיתא בזוה\"ק", "מובא בזוהר הקדוש לפרשתנו"]]}
+    ],
+    "tops": [{"term": "ביקש יעקב לישב בשלוה", "facet": "yosf_and_shvatim", "segs": [2], "ang": "הבירור מתוך המניעות"}]
+  }
+]
+
+After `write_file` to `<OUT_FILE>`, run:
+  python scripts/validate_batch.py --kind option_c --in <IN_FILE> --out <OUT_FILE>
+If exit != 0, fix `<OUT_FILE>` and re-run once. Then `send_message` `"Wrote <OUT_FILE> (<N> items)"` and reply `"Done."`.
+```
+
+---
+
+## 3. Option C `delta_gloss` Author (`Model: "flash"`, `--kind option_c`)
+
+```text
+Author concise unpointed marginal `step` / `sub_steps` summaries and 0-2 surgical `gl` glosses for `delta_gloss` segments in `<IN_FILE>`, writing the JSON array to `<OUT_FILE>`.
+Do NOT read any files in `scripts/`, `schema/`, `data/`, or `local_db/` other than `<IN_FILE>`.
+
+Rules:
+- Read `<IN_FILE>` once. Output ONLY `id` and `segs` for every body segment in `<IN_FILE>`.
+- NEVER emit `b`, `w`, `biur_he`, `elucidation_woven_he`, `mavo`, `hdr`, or `tops`.
+- Every `step`, `sub_steps[]`, and `gl[][1]` MUST be 4-12 words (3-15 for gloss), completely UNPOINTED Hebrew (zero nikud, zero ASCII), and distinct from source text.
+- If input seg has `subs` (`N >= 2`), `sub_steps` MUST have exact length `N`, each summarizing its specific sub-paragraph.
+- `gl` phrase `gl[i][0]` MUST be an exact verbatim substring of that segment's text. Skip ordinary words.
+
+Golden 1-item output format:
+[
+  {
+    "id": "chanukah-5672-01",
+    "segs": [
+      {
+        "s": 2,
+        "step": "סוד שלושת החודשים מבריאת העולם לחנוכה כזיכוך הנפש והרוח",
+        "sub_steps": ["רמז שלושת החודשים מכ\"ה באלול לכ\"ה בכסלו", "מדרש שלושת חודשי ההבחנה במתן תורה"],
+        "gl": [["קולמסא דליבא", "הלשון המוציאה אל הפועל את ציורי הלב"]]
+      }
+    ]
+  }
+]
+
+After `write_file` to `<OUT_FILE>`, run:
+  python scripts/validate_batch.py --kind option_c --in <IN_FILE> --out <OUT_FILE>
+If exit != 0, fix `<OUT_FILE>` and re-run once. Then `send_message` `"Wrote <OUT_FILE> (<N> items)"` and reply `"Done."`.
+```
+
+---
+
+## 4. Parallel Author (`Model: "inherit"`, `--kind parallel`)
+
+```text
+Select Two-Tier Chassidic/Maharal/Lomdus parallels from `<IN_FILE>` and write the JSON array to `<OUT_FILE>`.
+Do NOT read any files in `scripts/`, `schema/`, `data/`, or `local_db/` other than `<IN_FILE>`.
+
+Rules:
+- Ground strictly to candidate `cid` values present in each maamar's `cands[]`. NEVER invent refs or `cid`s.
+- Select 1-4 Tier 1 `iyun` cards (`gq` required) and 1-6 Tier 2 `ayen_od` pills (`note` required) per maamar when candidates justify them, prioritizing multi-stream diversity (`parshanut_aggadah`, `sochatchov_avnei_nezer`, `lomdus_halacha`, `maharal`, `kotzk_gur_peshischa`, `izhbitz_radzin_lublin`, `kabbalah_rishonim`, `classic_chassidus`, `intra_shem_mishmuel`) and non-duplication against `existing`.
+- Valid `rel` enum: `lineage_root`, `parallel_synthesis`, `complementary_angle`, `dialectical_contrast`, `shared_mashal`, `halachic_bridge`, `self_cross_reference`.
+- All text (`dh`, `gq`, `note`, `fn`) MUST be unpointed Rabbinic Hebrew with zero ASCII letters. `fn` >= 20 chars.
+
+Golden 1-item output format:
+[
+  {
+    "id": "chanukah-5671-01",
+    "pars": [
+      {
+        "cid": "cand-000-01",
+        "seg": 2,
+        "tier": "iyun",
+        "rel": "lineage_root",
+        "dh": "ז' קני המנורה",
+        "gq": "כיצד מקשר האבני נזר את חכמת התורה לזיכוך המדות?",
+        "fn": "המקור מבאר כי רק אור החכמה העליונה מסוגל להפוך את תכונות הנפש ולא רק לאזן אותן חיצונית."
+      },
+      {
+        "cid": "cand-000-03",
+        "seg": 3,
+        "tier": "ayen_od",
+        "rel": "complementary_angle",
+        "dh": "טומאת חוץ",
+        "note": "הגדר במהר״ל להבדל שבין יוון למלכויות הקודמות במגע עם פנימיות ההיכל",
+        "fn": "בנר מצוה מוסיף המהר״ל הסבר מקביל על התפשטות חכמת יוון נגד עצם הקדושה."
+      }
+    ]
+  }
+]
+
+After `write_file` to `<OUT_FILE>`, run:
+  python scripts/validate_batch.py --kind parallel --in <IN_FILE> --out <OUT_FILE>
+If exit != 0, fix `<OUT_FILE>` and re-run once. Then `send_message` `"Wrote <OUT_FILE> (<N> items)"` and reply `"Done."`.
+```
+
+---
+
+## 5. Blind Mashgiach — Two-Stage Parallel Verification (`--kind parallel_blind`)
+
+### Option A (Default — Scoped-Write Subagent, Zero Coordinator JSON Re-Typing)
+
+Use `Model: "flash"` for Stage 1 Triage (`pbbatch_XX.json` -> `pbverdict_s1_XX.json`) and `Model: "inherit"` for Stage 2 Deep Judge (`pbbatch_s2_XX.json` -> `pbverdict_s2_XX.json`). Note `blind-mashgiach` maintains strict epistemic blindness by fresh context + Canary Decoys + reading ONLY `<IN_FILE>`.
+
+```text
+Perform blind, context-free verification on every pair in `<IN_FILE>` and write the JSON array directly to `<OUT_FILE>`.
+ISOLATION & ANTI-EXPLORATION RULE: Read ONLY `<IN_FILE>`. Do NOT read `candidates.json`, `proposed_parallels.json`, `blind_internal_key*.json`, `parallel_authored/`, `scripts/`, `schema/`, or `data/`.
+
+Input format (`<IN_FILE>`): grouped envelopes `[{"sm_ref", "sm_txt", "items": [{"id", "tgt_ref", "tgt_txt"}]}]` (or flat objects). Emit ONE verdict object per `id` across ALL items.
+
+Conciseness & Scoring Rubric:
+- `src_claim_he`: 8-18 unpointed Hebrew words summarizing ONLY `sm_txt`.
+- `tgt_claim_he`: 8-18 unpointed Hebrew words summarizing ONLY `tgt_txt`.
+- `scores`: integers where `total == shared_anchor + conceptual_depth + pedagogical_value`:
+  - `shared_anchor` (0-2): 2 = specific shared verse/halacha/concept anchor; 1 = broad topic overlap; 0 = unrelated.
+  - `conceptual_depth` (0-5): 3-5 = illuminates underlying mechanism/kushya (iyun); 2 = helpful supplementary nuance/cross-ref (ayen_od); 0-1 = superficial keyword echo or unrelated -> REJECT.
+  - `pedagogical_value` (0-3): learner value (0-3).
+- `notes`: concise unpointed Hebrew rationale. Keep rejected-item `notes` <= 10 words!
+
+Golden 1-item output format:
+[
+  {
+    "id": "pb-0001",
+    "src_claim_he": "ביקש יעקב לישב בשלווה כדי לברר את המציאות מתוך מנוחה וקפץ עליו רוגזו של יוסף.",
+    "tgt_claim_he": "האור החיים מבאר כי שלוות הצדיקים בעולם הזה נדחית כדי להשלים את תיקון העולם.",
+    "scores": {"shared_anchor": 2, "conceptual_depth": 4, "pedagogical_value": 2, "total": 8},
+    "notes": "יסוד זהה על עיכוב השלווה לצורך תיקון הבריאה."
+  }
+]
+
+After `write_file` to `<OUT_FILE>`, run:
+  python scripts/validate_batch.py --kind parallel_blind --in <IN_FILE> --out <OUT_FILE>
+If exit != 0, fix `<OUT_FILE>` and re-run once. Then `send_message` ONLY `"Wrote <OUT_FILE> (<N> items)"` (NO JSON in `send_message` or final reply) and end with `"Done."`.
+```
+
+### Option B (Strictly Read-Only Fallback — `collect_blind_verdicts.py`)
+
+If running `blind-mashgiach` with `EnableWriteTools: false`, omit `write_file` and `validate_batch.py`, instruct the worker to emit the JSON array **once** inside `send_message` and reply strictly `"Done."` (eliminating the verbatim final-text echo), then extract all verdicts cleanly on the coordinator using:
+```powershell
+python scripts/collect_blind_verdicts.py --transcript <transcript.jsonl> --out-dir <verdicts_dir> --kind parallel_blind --key <key.json> --batches-dir <batches_dir> --prefix pbverdict
+```
+
+---
+
+## 6. Citation & Vague-Attribution Workers (`--kind blind`, `--kind vague_author`, `--kind vague_blind`)
+
+- **Citation Blind Verifier (`--kind blind`)**: Pass `blind_XX.json` (`<= 42 KB`, grouped `{"sm_he", "items": [{"bid", "cls", "anchor", "sref", "tgt_he"}]}`). Prompt reads ONLY `<IN_FILE>`, writes `verdicts_XX.json` directly (Option A default) with `8–18` word `src_claim`/`tgt_claim` and `v` (`accepted|accepted_with_girsa_note|marked_unconfirmed|rejected`), validates via `python scripts/validate_batch.py --kind blind --in <IN_FILE> --out <OUT_FILE>`, sends 1-line `send_message`, and replies `"Done."`.
+- **Vague Author (`Model: "inherit"`, `--kind vague_author`)**: Pass `vbatch_XX.json`. Prompt reads ONLY `<IN_FILE>`, picks strictly from `candidates[].sefaria_ref` (or `external_print`/`unresolved`), writes `vauthored_XX.json`, validates via `python scripts/validate_batch.py --kind vague_author --in <IN_FILE> --out <OUT_FILE>`, sends 1-line confirmation, and replies `"Done."`.
+- **Vague Blind Verifier (`Model: "flash"` triage / `"inherit"`, `--kind vague_blind`)**: Pass `vague_blind_batches/blind_XX.json`. Prompt reads ONLY `<IN_FILE>`, writes `vague_blind_verdicts/verdicts_XX.json`, validates via `python scripts/validate_batch.py --kind vague_blind --in <IN_FILE> --out <OUT_FILE>`, sends 1-line confirmation, and replies `"Done."`.

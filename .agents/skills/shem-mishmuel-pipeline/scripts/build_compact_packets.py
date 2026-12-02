@@ -1093,12 +1093,11 @@ def main() -> int:
     for old_b in batches_dir.glob("batch_*.json"):
         old_b.unlink()
 
+    batches: list[list[dict[str, Any]]] = []
     cur_batch: list[dict[str, Any]] = []
-    batch_idx = 0
 
-    def flush_batch(items: list[dict[str, Any]], idx: int) -> None:
-        out_f = batches_dir / f"batch_{idx:02d}.json"
-        out_f.write_text(json.dumps(items, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    def _ser_len(items: list[dict[str, Any]]) -> int:
+        return len(json.dumps(items, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
 
     for pkt in full_packets:
         segs_payload = []
@@ -1140,17 +1139,32 @@ def main() -> int:
                 for p in pkt["candidate_parallels"]
             ],
         }
-        candidate_payload = json.dumps(cur_batch + [lean_item], ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-        if cur_batch and len(candidate_payload) > MAX_BATCH_BYTES:
-            batch_idx += 1
-            flush_batch(cur_batch, batch_idx)
+        if cur_batch and _ser_len(cur_batch + [lean_item]) > MAX_BATCH_BYTES:
+            batches.append(cur_batch)
             cur_batch = [lean_item]
         else:
             cur_batch.append(lean_item)
 
     if cur_batch:
-        batch_idx += 1
-        flush_batch(cur_batch, batch_idx)
+        batches.append(cur_batch)
+
+    tail_merge_bytes = 44_000
+    while len(batches) >= 2 and len(batches[-1]) <= 2:
+        merged = batches[-2] + batches[-1]
+        if _ser_len(merged) <= tail_merge_bytes:
+            batches[-2] = merged
+            batches.pop()
+            continue
+        mid = len(merged) // 2
+        if _ser_len(merged[:mid]) <= tail_merge_bytes and _ser_len(merged[mid:]) <= tail_merge_bytes:
+            batches[-2] = merged[:mid]
+            batches[-1] = merged[mid:]
+        break
+
+    batch_idx = len(batches)
+    for idx, b_items in enumerate(batches, 1):
+        out_f = batches_dir / f"batch_{idx:02d}.json"
+        out_f.write_text(json.dumps(b_items, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     total_lean_bytes = sum(p.stat().st_size for p in batches_dir.glob("batch_*.json"))
     print(

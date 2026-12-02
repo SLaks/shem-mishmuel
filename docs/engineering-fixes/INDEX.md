@@ -67,6 +67,9 @@ Every topic document follows a uniform two-tier structure:
 - **[10 — Token Economics, Completeness Gates & Pipeline Hygiene](./10-token-efficiency-completeness-gates-and-pipeline-hygiene.md)**  
   Cuts authoring packet size by `71.0%` (`3.40 MB` -> `0.99 MB`, `~78%` fewer BPE tokens), caps subagent inputs below `read_file`'s `46,080`-byte single-read boundary, filters co-citations with Inverse Anchor Frequency (`log(1 + N / df_anchor)`) * TF-IDF gating, compiles clause weaves at `0` offset tokens, and enforces 6-stage `--run-dir` completeness/retry gates (`verify_stage_outputs.py` incl. `--stage vague-author`, `--stage vague-blind`, and `--require-vague-pass`, plus `validate_data.py`), strict `additionalProperties: false` schema hygiene, separated logic-vs-data Git commits, and Windows PowerShell 5.1 safety.
 
+- **[17 — Orchestration Token Efficiency, Model Tiering, Grouped Two-Stage Blind Verification & Pre-Filtering](./17-orchestration-token-efficiency-tiered-models-and-two-stage-blind.md)**  
+  Addresses the 6 telemetry-measured multipliers from [token-efficiency.md](../proposals/token-efficiency.md) (`~16.9M+` uncached input / `~128.9M+` cache reads / `~5.74M` output across `116` agents): adds single-command `scripts/validate_batch.py` + 3-turn golden prompt templates (`references/subagent-prompts.md`) banning repo exploration, eliminates read-only blind triple-output via scoped-write `blind-mashgiach` + `scripts/collect_blind_verdicts.py`, tiers models (`flash` for chapter splits / `delta_gloss` / Stage 1 blind triage vs. `inherit` for full synthesis / parallel authoring / Stage 2 deep blind verification), groups blind batches to `24–30` pairs with tiny-tail merging (`<= 44.8 KB`), adds empirically calibrated stem-IDF + cosine pre-filtering in `scripts/parallel_retriever.py`, and codifies session splitting + zero-polling `10–15` worker waves in `AGENTS.md` Rule 5 and `SKILL.md`.
+
 ---
 
 ## How to Maintain This Directory
@@ -74,7 +77,7 @@ Every topic document follows a uniform two-tier structure:
 Per Rule 4 of [AGENTS.md](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/AGENTS.md), this knowledge base must stay current as new fixes, range assemblies, scripts, or UI improvements are developed:
 
 1. **Extend an Existing Topic vs. Create a New Note**:
-   - If you refine or extend an existing mechanism (e.g., adding new homograph rules in `nikud_aligner.py`, new reference mappings in `hebrew_ref_resolver.py`, or UI rendering improvements in `web/app.js`), update the relevant numbered file `01`–`16` **and** refresh its summary line in `INDEX.md`.
+   - If you refine or extend an existing mechanism (e.g., adding new homograph rules in `nikud_aligner.py`, new reference mappings in `hebrew_ref_resolver.py`, or UI rendering improvements in `web/app.js`), update the relevant numbered file `01`–`17` **and** refresh its summary line in `INDEX.md`.
    - If you introduce a genuinely new subsystem bug fix, algorithm, schema capability, or pipeline safeguard, add the next sequential file `NN-<kebab-case-slug>.md` using the required top layout (`## Summary` first, `## Details` below) and add its summary and link under the matching category in `INDEX.md`.
 2. **Enforce Documentation Standards Automatically**:
    - Write clear **English** plain text/Markdown with zero `$...$` or `$$...$$` LaTeX math delimiters (use Hebrew only inside backticks/blockquotes for illustrative corpus examples).

@@ -47,7 +47,7 @@ ISSUES_JSONL = LOGS_DIR / "pipeline_issues.jsonl"
 SUMMARY_MD = LOGS_DIR / "INVESTIGATION_SUMMARY.md"
 
 MAX_AUTHOR_RETRY_BYTES = 38_000
-MAX_BLIND_RETRY_BYTES = 36_000
+MAX_BLIND_RETRY_BYTES = 42_000
 
 VOWEL_RE = re.compile(r"[\u05B0-\u05BC\u05C1\u05C2\u05C7]")
 NIKUD_ALL_RE = re.compile(r"[\u0591-\u05C7]")
@@ -484,24 +484,18 @@ def check_author_stage(run_dir: Path) -> int:
             f.unlink()
 
     if failed_lean_items:
-        retry_dir.mkdir(parents=True, exist_ok=True)
-        cur: list[dict[str, Any]] = []
-        b_idx = 0
-        for it in failed_lean_items:
-            if cur and len(json.dumps(cur + [it], ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > MAX_AUTHOR_RETRY_BYTES:
-                b_idx += 1
-                (retry_dir / f"retry_batch_{b_idx:02d}.json").write_text(
-                    json.dumps(cur, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
-                )
-                cur = [it]
-            else:
-                cur.append(it)
-        if cur:
-            b_idx += 1
-            (retry_dir / f"retry_batch_{b_idx:02d}.json").write_text(
-                json.dumps(cur, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+        full_fails = [it for it in failed_lean_items if it.get("mode", "full") == "full"]
+        delta_fails = [it for it in failed_lean_items if it.get("mode", "full") == "delta_gloss"]
+        if full_fails and delta_fails:
+            n_fb = _pack_retry_batches(full_fails, retry_dir, "retry_batch_full", MAX_AUTHOR_RETRY_BYTES, clean_dir=False)
+            n_db = _pack_retry_batches(delta_fails, retry_dir, "retry_batch_delta", MAX_AUTHOR_RETRY_BYTES, clean_dir=False)
+            print(
+                f"AUTHOR CHECK FAILED: {len(failed_lean_items)} maamar(im) require retry -> {retry_dir} "
+                f"({n_fb} retry_batch_full [Model: inherit], {n_db} retry_batch_delta [Model: flash])."
             )
-        print(f"AUTHOR CHECK FAILED: {len(failed_lean_items)} maamar(im) require retry -> {retry_dir} ({b_idx} batch(es)).")
+        else:
+            b_idx = _pack_retry_batches(failed_lean_items, retry_dir, "retry_batch", MAX_AUTHOR_RETRY_BYTES)
+            print(f"AUTHOR CHECK FAILED: {len(failed_lean_items)} maamar(im) require retry -> {retry_dir} ({b_idx} batch(es)).")
         return 2
 
     print(f"AUTHOR CHECK PASSED: All {len(pkts)} maamar(im) complete with zero blank, missing, or hallucinated fields.")
@@ -1099,30 +1093,83 @@ def scan_post_merge(run_dir: Path | None = None, require_vague_pass: bool = Fals
     return 0
 
 
-def _pack_retry_batches(items: list[dict[str, Any]], retry_dir: Path, prefix: str, max_bytes: int) -> int:
-    if retry_dir.exists():
+def _pack_retry_batches(
+    items: list[dict[str, Any]],
+    retry_dir: Path,
+    prefix: str,
+    max_bytes: int,
+    *,
+    tail_merge_bytes: int = 44_500,
+    min_tail: int = 2,
+    clean_dir: bool = True,
+    max_items: int | None = None,
+    item_counter: Any = None,
+) -> int:
+    if clean_dir and retry_dir.exists():
         for f in retry_dir.glob("*.json"):
             f.unlink()
     if not items:
         return 0
     retry_dir.mkdir(parents=True, exist_ok=True)
+    for old_p in retry_dir.glob(f"{prefix}_*.json"):
+        old_p.unlink()
+
+    def _ser_len(arr: list[dict[str, Any]]) -> int:
+        return len(json.dumps(arr, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+
+    cnt_fn = item_counter or (lambda _x: 1)
+    batches: list[list[dict[str, Any]]] = []
+    counts: list[int] = []
     cur: list[dict[str, Any]] = []
-    idx = 0
+    cur_cnt = 0
     for it in items:
-        if cur and len(json.dumps(cur + [it], ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > max_bytes:
-            idx += 1
-            (retry_dir / f"{prefix}_{idx:02d}.json").write_text(
-                json.dumps(cur, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
-            )
+        it_cnt = int(cnt_fn(it))
+        trial = cur + [it]
+        over_b = _ser_len(trial) > max_bytes
+        over_i = max_items is not None and (cur_cnt + it_cnt) > max_items
+        if cur and (over_b or over_i):
+            batches.append(cur)
+            counts.append(cur_cnt)
             cur = [it]
+            cur_cnt = it_cnt
         else:
-            cur.append(it)
+            cur = trial
+            cur_cnt += it_cnt
     if cur:
-        idx += 1
+        batches.append(cur)
+        counts.append(cur_cnt)
+
+    while len(batches) >= 2 and counts[-1] <= min_tail:
+        merged = batches[-2] + batches[-1]
+        merged_cnt = counts[-2] + counts[-1]
+        max_merged_cnt = (max_items + min_tail) if max_items else 10**9
+        if _ser_len(merged) <= tail_merge_bytes and merged_cnt <= max_merged_cnt:
+            batches[-2] = merged
+            counts[-2] = merged_cnt
+            batches.pop()
+            counts.pop()
+            continue
+        best_cut: int | None = None
+        best_diff = 10**9
+        for cut in range(1, len(merged)):
+            left, right = merged[:cut], merged[cut:]
+            if _ser_len(left) <= tail_merge_bytes and _ser_len(right) <= tail_merge_bytes:
+                diff = abs(sum(int(cnt_fn(x)) for x in left) - sum(int(cnt_fn(x)) for x in right))
+                if diff < best_diff:
+                    best_diff = diff
+                    best_cut = cut
+        if best_cut is not None:
+            batches[-2] = merged[:best_cut]
+            counts[-2] = sum(int(cnt_fn(x)) for x in batches[-2])
+            batches[-1] = merged[best_cut:]
+            counts[-1] = sum(int(cnt_fn(x)) for x in batches[-1])
+        break
+
+    for idx, batch in enumerate(batches, 1):
         (retry_dir / f"{prefix}_{idx:02d}.json").write_text(
-            json.dumps(cur, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+            json.dumps(batch, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
         )
-    return idx
+    return len(batches)
 
 
 def check_parallel_author_stage(run_dir: Path) -> int:
@@ -1185,43 +1232,243 @@ def check_parallel_author_stage(run_dir: Path) -> int:
     return 0
 
 
-def check_parallel_blind_stage(run_dir: Path) -> int:
-    internal_key: dict[str, dict[str, Any]] = json.loads((run_dir / "blind_internal_key.json").read_text(encoding="utf-8"))
-    orig_env_items: dict[str, tuple[str, str, dict[str, Any]]] = {}
-    for bf in sorted((run_dir / "parallel_blind_batches").glob("pbbatch_*.json")):
-        for it in json.loads(bf.read_text(encoding="utf-8")):
-            orig_env_items[it["id"]] = (it["sm_ref"], it["sm_txt"], it)
-    verdicts = _load_authored_map(run_dir / "parallel_blind_verdicts", "pbverdict_*.json", "pbverdict_retry_*.json")
+def _iter_pbbatch_entries(batch_data: Any) -> list[tuple[str, str, dict[str, Any]]]:
+    out: list[tuple[str, str, dict[str, Any]]] = []
+    if not isinstance(batch_data, list):
+        return out
+    for entry in batch_data:
+        if not isinstance(entry, dict):
+            continue
+        if isinstance(entry.get("items"), list):
+            sm_ref = str(entry.get("sm_ref") or "")
+            sm_txt = str(entry.get("sm_txt") or "")
+            for sub in entry["items"]:
+                if isinstance(sub, dict) and sub.get("id"):
+                    out.append((sm_ref, sm_txt, sub))
+        elif entry.get("id"):
+            out.append((str(entry.get("sm_ref") or ""), str(entry.get("sm_txt") or ""), entry))
+    return out
 
-    # Note: verdict files use key "id" which `_load_authored_map` captures uniformly
-    failed_items: list[dict[str, Any]] = []
+
+def _load_pb_verdict_files(files: list[Path]) -> dict[str, dict[str, Any]]:
+    verdicts: dict[str, dict[str, Any]] = {}
+    for vf in files:
+        if not vf.exists():
+            continue
+        try:
+            vdata = json.loads(vf.read_text(encoding="utf-8"))
+            vlist = vdata if isinstance(vdata, list) else vdata.get("verdicts", [])
+            for row in vlist:
+                if isinstance(row, dict) and row.get("id"):
+                    verdicts[row["id"]] = row
+        except Exception as exc:
+            print(f"Malformed JSON in {vf}: {exc}")
+    return verdicts
+
+
+def _validate_pb_verdict_row(v: dict[str, Any] | None) -> list[str]:
+    if not v:
+        return ["missing_verdict"]
+    reasons: list[str] = []
+    sc_src = (v.get("src_claim_he") or v.get("src_claim") or "").strip()
+    sc_tgt = (v.get("tgt_claim_he") or v.get("tgt_claim") or v.get("thesis_he") or "").strip()
+    sc = v.get("scores") or {}
+    if len(sc_src) < 6 or len(sc_tgt) < 6:
+        reasons.append("short_or_blank_independent_claims")
+    if not all(
+        isinstance(sc.get(k), int) and not isinstance(sc.get(k), bool)
+        for k in ("shared_anchor", "conceptual_depth", "pedagogical_value", "total")
+    ):
+        reasons.append("missing_integer_score_fields")
+    return reasons
+
+
+def _pack_grouped_pbbatch_retries(
+    failed_entries: list[tuple[str, str, dict[str, Any]]],
+    retry_dir: Path,
+    prefix: str,
+) -> int:
+    if retry_dir.exists():
+        for f in retry_dir.glob("*.json"):
+            f.unlink()
+    if not failed_entries:
+        return 0
+    groups: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for sm_ref, sm_txt, item in failed_entries:
+        gk = (sm_ref, sm_txt)
+        groups.setdefault(gk, []).append({
+            "id": item["id"],
+            "tgt_ref": item["tgt_ref"],
+            "tgt_txt": item["tgt_txt"],
+        })
+    envs = [{"sm_ref": k[0], "sm_txt": k[1], "items": v} for k, v in groups.items()]
+    return _pack_retry_batches(
+        envs,
+        retry_dir,
+        prefix,
+        MAX_BLIND_RETRY_BYTES,
+        tail_merge_bytes=44_500,
+        min_tail=6,
+        clean_dir=False,
+        max_items=30,
+        item_counter=lambda e: len(e["items"]),
+    )
+
+
+def _eval_pb_canary_stats(
+    key_map: dict[str, dict[str, Any]],
+    verdicts: dict[str, dict[str, Any]],
+) -> tuple[int, int, float]:
     canary_tot = 0
     canary_fa = 0
-    for bid, meta in internal_key.items():
-        v = verdicts.get(bid)
-        reasons: list[str] = []
-        if not v:
-            reasons.append("missing_verdict")
-        else:
-            sc_src = (v.get("src_claim_he") or v.get("src_claim") or "").strip()
-            sc_tgt = (v.get("tgt_claim_he") or v.get("tgt_claim") or v.get("thesis_he") or "").strip()
-            sc = v.get("scores") or {}
-            if len(sc_src) < 6 or len(sc_tgt) < 6:
-                reasons.append("short_or_blank_independent_claims")
-            if not all(isinstance(sc.get(k), int) for k in ("shared_anchor", "conceptual_depth", "pedagogical_value", "total")):
-                reasons.append("missing_integer_score_fields")
-            if meta["kind"] == "canary_decoy":
-                canary_tot += 1
-                if not reasons and int(sc.get("conceptual_depth", 0)) >= 2 and int(sc.get("total", 0)) >= 6:
-                    canary_fa += 1
-        if reasons and bid in orig_env_items:
-            failed_items.append(orig_env_items[bid][2])
+    for bid, meta in key_map.items():
+        if meta.get("kind") != "canary_decoy":
+            continue
+        canary_tot += 1
+        sc = (verdicts.get(bid) or {}).get("scores") or {}
+        if int(sc.get("conceptual_depth", 0)) >= 2 and int(sc.get("total", 0)) >= 6:
+            canary_fa += 1
+    fa_rate = (canary_fa / canary_tot) if canary_tot > 0 else 0.0
+    return canary_fa, canary_tot, fa_rate
 
-    n_rb = _pack_retry_batches(failed_items, run_dir / "retry_parallel_blind_batches", "retry_pbbatch", MAX_BLIND_RETRY_BYTES)
+
+def check_parallel_blind_s1_stage(run_dir: Path) -> int:
+    internal_key: dict[str, dict[str, Any]] = json.loads((run_dir / "blind_internal_key.json").read_text(encoding="utf-8"))
+    orig_items: dict[str, tuple[str, str, dict[str, Any]]] = {}
+    for bf in sorted((run_dir / "parallel_blind_batches").glob("pbbatch_*.json")):
+        for sm_ref, sm_txt, it in _iter_pbbatch_entries(json.loads(bf.read_text(encoding="utf-8"))):
+            orig_items[it["id"]] = (sm_ref, sm_txt, it)
+
+    s1_dir = run_dir / "parallel_blind_verdicts_s1"
+    s1_files: list[Path] = []
+    if s1_dir.exists():
+        s1_files = [f for f in sorted(s1_dir.glob("pbverdict_s1_*.json")) if not f.name.startswith("pbverdict_s1_retry_")]
+        s1_files.extend(sorted(s1_dir.glob("pbverdict_s1_retry_*.json")))
+    verdicts = _load_pb_verdict_files(s1_files)
+
+    failed_entries: list[tuple[str, str, dict[str, Any]]] = []
+    for bid in internal_key:
+        reasons = _validate_pb_verdict_row(verdicts.get(bid))
+        if reasons and bid in orig_items:
+            failed_entries.append(orig_items[bid])
+
+    n_rb = _pack_grouped_pbbatch_retries(
+        failed_entries, run_dir / "retry_parallel_blind_s1_batches", "retry_pbbatch_s1"
+    )
+    if failed_entries:
+        print(f"PARALLEL-BLIND-S1 CHECK FAILED: {len(failed_entries)} verdict(s) missing/invalid -> {n_rb} retry batch(es).")
+        return 2
+
+    cnry_fa, cnry_tot, fa_rate = _eval_pb_canary_stats(internal_key, verdicts)
+    if cnry_tot > 0 and fa_rate >= 0.03:
+        print(f"PARALLEL-BLIND-S1 GATE FAILED: Stage 1 Canary FA {cnry_fa}/{cnry_tot} ({fa_rate:.2%}) >= 3.0%!")
+        return 3
+
+    auto_rej_real = 0
+    s2_surv_real = 0
+    for bid, meta in internal_key.items():
+        if meta.get("kind") == "canary_decoy":
+            continue
+        sc = verdicts[bid]["scores"]
+        if int(sc["conceptual_depth"]) <= 1 or int(sc["total"]) <= 3:
+            auto_rej_real += 1
+        else:
+            s2_surv_real += 1
+
+    print(
+        f"PARALLEL-BLIND-S1 CHECK PASSED: {len(internal_key)} verdicts valid. "
+        f"Canary FA: {cnry_fa}/{cnry_tot} ({fa_rate:.2%}). "
+        f"Triage: {auto_rej_real} auto-rejected, {s2_surv_real} survivors for Stage 2."
+    )
+    return 0
+
+
+def check_parallel_blind_stage(run_dir: Path) -> int:
+    internal_key: dict[str, dict[str, Any]] = json.loads((run_dir / "blind_internal_key.json").read_text(encoding="utf-8"))
+    s2_key_path = run_dir / "blind_internal_key_s2.json"
+    v_dir = run_dir / "parallel_blind_verdicts"
+
+    if s2_key_path.exists():
+        s2_key: dict[str, dict[str, Any]] = json.loads(s2_key_path.read_text(encoding="utf-8")).get("items", {})
+        s1_settled_expected = {bid: meta for bid, meta in internal_key.items() if bid not in s2_key}
+        autorej_file = v_dir / "pbverdict_s1_autoreject.json"
+        if not autorej_file.exists():
+            print(f"PARALLEL-BLIND CHECK FAILED: Missing {autorej_file}; re-run parallel_retriever.py --prepare-blind-stage2.")
+            return 2
+        s1_settled_verdicts = _load_pb_verdict_files([autorej_file])
+        missing_s1_settled = [bid for bid in s1_settled_expected if _validate_pb_verdict_row(s1_settled_verdicts.get(bid))]
+        if missing_s1_settled:
+            print(
+                f"PARALLEL-BLIND CHECK FAILED: {len(missing_s1_settled)} Stage-1 settled item(s) missing/invalid in "
+                f"{autorej_file} ({missing_s1_settled[:5]}); re-run parallel_retriever.py --prepare-blind-stage2."
+            )
+            return 2
+
+        orig_s2: dict[str, tuple[str, str, dict[str, Any]]] = {}
+        for bf in sorted((run_dir / "parallel_blind_batches_s2").glob("pbbatch_s2_*.json")):
+            for sm_ref, sm_txt, it in _iter_pbbatch_entries(json.loads(bf.read_text(encoding="utf-8"))):
+                orig_s2[it["id"]] = (sm_ref, sm_txt, it)
+
+        s2_files: list[Path] = []
+        if v_dir.exists():
+            s2_files = [f for f in sorted(v_dir.glob("pbverdict_s2_*.json")) if not f.name.startswith("pbverdict_s2_retry_")]
+            s2_files.extend(sorted(v_dir.glob("pbverdict_s2_retry_*.json")))
+        s2_verdicts = _load_pb_verdict_files(s2_files)
+
+        failed_s2: list[tuple[str, str, dict[str, Any]]] = []
+        for bid in s2_key:
+            if _validate_pb_verdict_row(s2_verdicts.get(bid)) and bid in orig_s2:
+                failed_s2.append(orig_s2[bid])
+
+        n_rb = _pack_grouped_pbbatch_retries(failed_s2, run_dir / "retry_parallel_blind_batches", "retry_pbbatch_s2")
+        if failed_s2:
+            print(f"PARALLEL-BLIND CHECK FAILED: {len(failed_s2)} Stage-2 verdict(s) missing/invalid -> {n_rb} retry batch(es).")
+            return 2
+
+        s1_fa, s1_tot, s1_rate = _eval_pb_canary_stats(internal_key, s1_settled_verdicts)
+        s2_fa, s2_tot, s2_rate = _eval_pb_canary_stats(s2_key, s2_verdicts)
+        if (s1_tot > 0 and s1_rate >= 0.03) or (s2_tot > 0 and s2_rate >= 0.03):
+            print(
+                f"PARALLEL-BLIND GATE FAILED: Canary FA >= 3.0% "
+                f"(Stage 1: {s1_fa}/{s1_tot} = {s1_rate:.2%}; Stage 2: {s2_fa}/{s2_tot} = {s2_rate:.2%})!"
+            )
+            return 3
+
+        print(
+            f"PARALLEL-BLIND CHECK PASSED (Two-Stage): Stage 1 settled={len(s1_settled_expected)}, "
+            f"Stage 2 verified={len(s2_key)}. "
+            f"S1 Canary FA: {s1_fa}/{s1_tot} ({s1_rate:.2%}); S2 Canary FA: {s2_fa}/{s2_tot} ({s2_rate:.2%})."
+        )
+        return 0
+
+    # Classic single-stage verification (supports both grouped and legacy flat pbbatch_*.json)
+    orig_env_items: dict[str, tuple[str, str, dict[str, Any]]] = {}
+    for bf in sorted((run_dir / "parallel_blind_batches").glob("pbbatch_*.json")):
+        for sm_ref, sm_txt, it in _iter_pbbatch_entries(json.loads(bf.read_text(encoding="utf-8"))):
+            orig_env_items[it["id"]] = (sm_ref, sm_txt, it)
+
+    v_files: list[Path] = []
+    if v_dir.exists():
+        v_files = [
+            f for f in sorted(v_dir.glob("pbverdict_*.json"))
+            if not f.name.startswith("pbverdict_retry_")
+        ]
+        v_files.extend(sorted(v_dir.glob("pbverdict_retry_*.json")))
+    verdicts = _load_pb_verdict_files(v_files)
+
+    failed_items: list[tuple[str, str, dict[str, Any]]] = []
+    for bid in internal_key:
+        if _validate_pb_verdict_row(verdicts.get(bid)) and bid in orig_env_items:
+            failed_items.append(orig_env_items[bid])
+
+    n_rb = _pack_grouped_pbbatch_retries(failed_items, run_dir / "retry_parallel_blind_batches", "retry_pbbatch")
     if failed_items:
         print(f"PARALLEL-BLIND CHECK FAILED: {len(failed_items)} verdict(s) missing/invalid -> {n_rb} retry batch(es).")
         return 2
-    fa_rate = (canary_fa / canary_tot) if canary_tot > 0 else 0.0
+    canary_fa, canary_tot, fa_rate = _eval_pb_canary_stats(internal_key, verdicts)
+    if canary_tot > 0 and fa_rate >= 0.03:
+        print(f"PARALLEL-BLIND GATE FAILED: Canary FA {canary_fa}/{canary_tot} ({fa_rate:.2%}) >= 3.0%!")
+        return 3
     print(f"PARALLEL-BLIND CHECK PASSED: {len(internal_key)} verdicts valid. Canary FA: {canary_fa}/{canary_tot} ({fa_rate:.2%}).")
     return 0
 
@@ -1231,14 +1478,14 @@ def main() -> int:
     ap.add_argument(
         "--stage",
         required=True,
-        choices=["ingest", "split", "author", "blind", "parallel-author", "parallel-blind", "vague-author", "vague-blind", "post-merge"],
+        choices=["ingest", "split", "author", "blind", "parallel-author", "parallel-blind-s1", "parallel-blind", "vague-author", "vague-blind", "post-merge"],
     )
     ap.add_argument("--run-dir", default=None, help="Path to local_db/runs/<run_id>")
     ap.add_argument("--require-vague-pass", action="store_true", help="In post-merge, fail (exit 2) if run has uncovered vague cues without Step 6B artifacts")
     ap.add_argument("--no-log", action="store_true", help="Skip appending to local_db/logs/pipeline_issues.jsonl (useful for dry smoke tests)")
     args = ap.parse_args()
 
-    if args.stage in ("ingest", "split", "author", "blind", "parallel-author", "parallel-blind", "vague-author", "vague-blind") and not args.run_dir:
+    if args.stage in ("ingest", "split", "author", "blind", "parallel-author", "parallel-blind-s1", "parallel-blind", "vague-author", "vague-blind") and not args.run_dir:
         ap.error(f"--run-dir is required for --stage {args.stage}")
 
     if args.stage == "ingest":
@@ -1252,6 +1499,8 @@ def main() -> int:
         return check_blind_stage(Path(args.run_dir))
     if args.stage == "parallel-author":
         return check_parallel_author_stage(Path(args.run_dir))
+    if args.stage == "parallel-blind-s1":
+        return check_parallel_blind_s1_stage(Path(args.run_dir))
     if args.stage == "parallel-blind":
         return check_parallel_blind_stage(Path(args.run_dir))
     if args.stage == "vague-author":
