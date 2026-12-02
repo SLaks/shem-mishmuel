@@ -466,7 +466,7 @@
       },
       "category": "bavli",
       "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "יומא כ״ט ע״א",
       "sefaria_ref": "Yoma 29a:4-5",
       "sefaria_url": "https://www.sefaria.org/Yoma_29a.4-5",
@@ -612,7 +612,16 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Vilna Edition",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+      "chain_children": [
+        {
+          "citation_id": "cit-chanukah-5678-05-s05-03",
+          "sefaria_ref": "Shabbat 88a 5",
+          "display_he": "שבת פ״ח ע״א",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5678-05-s05-03",
@@ -643,7 +652,16 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://www.sefaria.org"
+      "source_version_url": "https://www.sefaria.org",
+      "cited_via": [
+        {
+          "citation_id": "cit-chanukah-5678-05-s05-02",
+          "sefaria_ref": "Rashi on Shabbat 88a 5:4",
+          "display_he": "רש\"י על שבת פ״ח ע״א:ה׳:ד׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     }
   ],
   "parallels": [

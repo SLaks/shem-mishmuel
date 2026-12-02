@@ -606,7 +606,16 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Ner Mitzvah, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2012",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002302983/NLI"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002302983/NLI",
+      "chain_children": [
+        {
+          "citation_id": "cit-chanukah-5673-05-s02-04",
+          "sefaria_ref": "Jeremiah 30:17",
+          "display_he": "ירמיהו ל׳:י״ז",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5673-05-s02-04",
@@ -637,7 +646,16 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-vag-chanukah-5673-05-02-015",
+          "sefaria_ref": "Ner Mitzvah, Volume I 17",
+          "display_he": "נר מצוה, חלק א׳ י״ז",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5673-05-s02-05",
@@ -730,7 +748,14 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Torat Emet 357",
-      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads"
+      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
+      "extra_anchors": [
+        {
+          "char_start": 447,
+          "char_end": 461,
+          "exact_text": "עז פנים לגיהנם"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5673-05-s03-02",
@@ -795,37 +820,6 @@
       "source_version_url": "http://sefaria.org"
     },
     {
-      "citation_id": "cit-chanukah-5673-05-s03-04",
-      "seg_index": 3,
-      "source_anchor": {
-        "char_start": 447,
-        "char_end": 461,
-        "exact_text": "עז פנים לגיהנם"
-      },
-      "category": "mishnah_tosefta",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "פרקי אבות ה׳:כ׳",
-      "sefaria_ref": "Pirkei Avot 5:20",
-      "sefaria_url": "https://www.sefaria.org/Pirkei_Avot_5.20",
-      "canonical_excerpt_he": "יְהוּדָה בֶן תֵּימָא אוֹמֵר, הֱוֵי עַז כַּנָּמֵר, וְקַל כַּנֶּשֶׁר, וְרָץ כַּצְּבִי, וְגִבּוֹר כָּאֲרִי, לַעֲשׂוֹת רְצוֹן אָבִיךָ שֶׁבַּשָּׁמָיִם. הוּא הָיָה אוֹמֵר, עַז פָּנִים לְגֵיהִנֹּם, וּבֹשֶׁת פָּנִים לְגַן עֵדֶן. יְהִי רָצוֹן מִלְּפָנֶיךָ יְיָ אֱלֹהֵינוּ שֶׁתִּבְנֶה עִירְךָ בִּמְהֵרָה בְיָמֵינוּ וְתֵן חֶלְקֵנוּ בְתוֹרָתֶךָ:",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-chanukah-5673-05-s03-04"
-      },
-      "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Torat Emet 357",
-      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads"
-    },
-    {
       "citation_id": "cit-chanukah-5673-05-s03-05",
       "seg_index": 3,
       "source_anchor": {
@@ -854,7 +848,14 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Maginei Eretz: Shulchan Aruch Orach Chaim, Lemberg, 1893",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002084080"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002084080",
+      "extra_anchors": [
+        {
+          "char_start": 1205,
+          "char_end": 1227,
+          "exact_text": "ולדידן דקיי\"ל דמדליקין"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5673-05-s03-06",
@@ -948,37 +949,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://www.sefaria.org"
-    },
-    {
-      "citation_id": "cit-chanukah-5673-05-s03-09",
-      "seg_index": 3,
-      "source_anchor": {
-        "char_start": 1205,
-        "char_end": 1227,
-        "exact_text": "ולדידן דקיי\"ל דמדליקין"
-      },
-      "category": "rishonim",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "שולחן ערוך, אורח חיים תער״ג:א׳",
-      "sefaria_ref": "Shulchan Aruch, Orach Chayim 673:1",
-      "sefaria_url": "https://www.sefaria.org/Shulchan_Aruch,_Orach_Chayim_673.1",
-      "canonical_excerpt_he": "שמנים ופתילות הכשרות לחנוכה. ובו ד סעיפים: כל השמנים והפתילות כשרים לנר חנוכה ואע\"פ שאין השמנים נמשכין אחר הפתילה ואין האור נתלה יפה באותן הפתילות: הגה ומיהו שמן זית מצוה מן המובחר [מרדכי וכל בו ומהרי\"ל] ואם אין שמן זית מצוי מצוה בשמנים שאורם זך ונקי. ונוהגים במדינות אלו להדליק בנרות של שעוה כי אורו צלול כמו שמן: ואפי' בליל שבת שבתוך ימי חנוכה מותר להדליק בנר חנוכה השמנים והפתילות שאסור להדליק בהם נר שבת: הגה אם אינו נותן בנר רק כדי שיעור מצותו [תשובת הרשב\"א סי' ק\"ע] לפי שאסור להשתמש בנר חנוכ' בין בשב' בין בחול ואפי' לבדוק מעות או למנותן לאורה אסור...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5673-05-s03-09"
-      },
-      "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Maginei Eretz: Shulchan Aruch Orach Chaim, Lemberg, 1893",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002084080"
     }
   ],
   "parallels": [

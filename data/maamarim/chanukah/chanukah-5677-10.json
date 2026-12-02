@@ -451,7 +451,7 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-chanukah-5677-08-s03-01",
+      "citation_id": "cit-chanukah-5677-08-s03-03",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 81,
@@ -466,20 +466,34 @@
       "sefaria_url": "https://www.sefaria.org/Numbers_7.84",
       "canonical_excerpt_he": "זֹ֣את ׀ חֲנֻכַּ֣ת הַמִּזְבֵּ֗חַ בְּיוֹם֙ הִמָּשַׁ֣ח אֹת֔וֹ מֵאֵ֖ת נְשִׂיאֵ֣י יִשְׂרָאֵ֑ל קַעֲרֹ֨ת כֶּ֜סֶף שְׁתֵּ֣ים עֶשְׂרֵ֗ה מִֽזְרְקֵי־כֶ֙סֶף֙ שְׁנֵ֣ים עָשָׂ֔ר כַּפּ֥וֹת זָהָ֖ב שְׁתֵּ֥ים עֶשְׂרֵֽה׃",
       "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_he": "זאת ולא זה",
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "במאמר מודגש הדיוק המילולי \"זאת ולא זה\", ואילו בנוסח הסטנדרטי לא נמצא ביטוי זה בלשונו."
       },
       "verification": {
         "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-chanukah-5677-08-s03-01"
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5677-08-s03-03"
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 225,
+          "char_end": 240,
+          "exact_text": "זאת חנוכת המזבח"
+        },
+        {
+          "char_start": 743,
+          "char_end": 763,
+          "exact_text": "פרשת זאת חנוכת המזבח"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5677-08-s03-02",
@@ -513,38 +527,6 @@
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
-      "citation_id": "cit-chanukah-5677-08-s03-03",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 225,
-        "char_end": 240,
-        "exact_text": "זאת חנוכת המזבח"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "במדבר ז׳:פ״ד",
-      "sefaria_ref": "Numbers 7:84",
-      "sefaria_url": "https://www.sefaria.org/Numbers_7.84",
-      "canonical_excerpt_he": "זֹ֣את ׀ חֲנֻכַּ֣ת הַמִּזְבֵּ֗חַ בְּיוֹם֙ הִמָּשַׁ֣ח אֹת֔וֹ מֵאֵ֖ת נְשִׂיאֵ֣י יִשְׂרָאֵ֑ל קַעֲרֹ֨ת כֶּ֜סֶף שְׁתֵּ֣ים עֶשְׂרֵ֗ה מִֽזְרְקֵי־כֶ֙סֶף֙ שְׁנֵ֣ים עָשָׂ֔ר כַּפּ֥וֹת זָהָ֖ב שְׁתֵּ֥ים עֶשְׂרֵֽה׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "זאת ולא זה"
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5677-08-s03-03"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
       "citation_id": "cit-chanukah-5677-08-s03-04",
       "seg_index": 1,
       "source_anchor": {
@@ -568,37 +550,6 @@
         "method": "deterministic_ngram",
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5677-08-s03-04"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
-      "citation_id": "cit-chanukah-5677-08-s03-06",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 743,
-        "char_end": 763,
-        "exact_text": "פרשת זאת חנוכת המזבח"
-      },
-      "category": "tanach",
-      "citation_mode": "explicit_locus",
-      "usage_role": "kushya_target",
-      "display_ref_he": "במדבר ז׳:פ״ד",
-      "sefaria_ref": "Numbers 7:84",
-      "sefaria_url": "https://www.sefaria.org/Numbers_7.84",
-      "canonical_excerpt_he": "זֹ֣את ׀ חֲנֻכַּ֣ת הַמִּזְבֵּ֗חַ בְּיוֹם֙ הִמָּשַׁ֣ח אֹת֔וֹ מֵאֵ֖ת נְשִׂיאֵ֣י יִשְׂרָאֵ֑ל קַעֲרֹ֨ת כֶּ֜סֶף שְׁתֵּ֣ים עֶשְׂרֵ֗ה מִֽזְרְקֵי־כֶ֙סֶף֙ שְׁנֵ֣ים עָשָׂ֔ר כַּפּ֥וֹת זָהָ֖ב שְׁתֵּ֥ים עֶשְׂרֵֽה׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5677-08-s03-06"
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",

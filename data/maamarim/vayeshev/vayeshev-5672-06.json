@@ -262,15 +262,16 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "diyuk_wording",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "בראשית ל״ט:ח׳",
       "sefaria_ref": "Genesis 39:8",
       "sefaria_url": "https://www.sefaria.org/Genesis_39.8",
       "canonical_excerpt_he": "וַיְמָאֵ֓ן ׀ וַיֹּ֙אמֶר֙ אֶל־אֵ֣שֶׁת אֲדֹנָ֔יו הֵ֣ן אֲדֹנִ֔י לֹא־יָדַ֥ע אִתִּ֖י מַה־בַּבָּ֑יִת וְכֹ֥ל אֲשֶׁר־יֶשׁ־ל֖וֹ נָתַ֥ן בְּיָדִֽי׃",
       "diyuk_check": {
         "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "טעמי וימאן המפסיקים"
+        "diyuk_phrase_he": "טעמי וימאן המפסיקים",
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "במאמר מודגש הדיוק המילולי \"טעמי וימאן המפסיקים\", ואילו בנוסח הסטנדרטי לא נמצא ביטוי זה בלשונו."
       },
       "verification": {
         "status": "verified_exact",
@@ -282,38 +283,14 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
-      "citation_id": "cit-vayeshev-5672-01-s15-02",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 75,
-        "char_end": 94,
-        "exact_text": "ויאמר אל אשת אדוניו"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "diyuk_wording",
-      "display_ref_he": "בראשית ל״ט:ח׳",
-      "sefaria_ref": "Genesis 39:8",
-      "sefaria_url": "https://www.sefaria.org/Genesis_39.8",
-      "canonical_excerpt_he": "וַיְמָאֵ֓ן ׀ וַיֹּ֙אמֶר֙ אֶל־אֵ֣שֶׁת אֲדֹנָ֔יו הֵ֣ן אֲדֹנִ֔י לֹא־יָדַ֥ע אִתִּ֖י מַה־בַּבָּ֑יִת וְכֹ֥ל אֲשֶׁר־יֶשׁ־ל֖וֹ נָתַ֥ן בְּיָדִֽי׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5672-01-s15-02"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 75,
+          "char_end": 94,
+          "exact_text": "ויאמר אל אשת אדוניו"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s15-03",

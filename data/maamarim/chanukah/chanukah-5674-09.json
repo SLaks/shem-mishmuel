@@ -1165,7 +1165,19 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org"
+      "source_version_url": "http://sefaria.org",
+      "extra_anchors": [
+        {
+          "char_start": 1173,
+          "char_end": 1200,
+          "exact_text": "אין נביא רשאי לחדש דבר מעתה"
+        },
+        {
+          "char_start": 1387,
+          "char_end": 1414,
+          "exact_text": "אין נביא רשאי לחדש דבר מעתה"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5674-08-s04-05",
@@ -1199,68 +1211,6 @@
       "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads"
     },
     {
-      "citation_id": "cit-chanukah-5674-08-s04-06",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 1173,
-        "char_end": 1200,
-        "exact_text": "אין נביא רשאי לחדש דבר מעתה"
-      },
-      "category": "bavli",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "מגילה ב׳ ע״ב",
-      "sefaria_ref": "Megillah 2b",
-      "sefaria_url": "https://www.sefaria.org/Megillah_2b",
-      "canonical_excerpt_he": "...יְהוֹשֻׁעַ בֶּן לֵוִי: כְּרַךְ, וְכׇל הַסָּמוּךְ לוֹ, וְכׇל הַנִּרְאֶה עִמּוֹ — נִידּוֹן כִּכְרַךְ. עַד כַּמָּה? אָמַר רַבִּי יִרְמְיָה וְאִיתֵּימָא רַבִּי חִיָּיא בַּר אַבָּא: כְּמֵחַמָּתָן לִטְבֶרְיָא — מִיל. וְלֵימָא מִיל! הָא קָא מַשְׁמַע לַן: דְּשִׁיעוּרָא דְמִיל כַּמָּה הָוֵי — כְּמֵחַמָּתָן לִטְבֶרְיָא. וְאָמַר רַבִּי יִרְמְיָה וְאִיתֵּימָא רַבִּי חִיָּיא בַּר אַבָּא: מַנְצְפַךְ — צוֹפִים אֲמָרוּם. וְתִסְבְּרָא? וְהָכְתִיב: ״אֵלֶּה הַמִּצְוֹת״, שֶׁאֵין נָבִיא רַשַּׁאי לְחַדֵּשׁ דָּבָר מֵעַתָּה? וְעוֹד, הָאָמַר רַב חִסְדָּא: מֵם וְסָמֶךְ...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-chanukah-5674-08-s04-06"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org"
-    },
-    {
-      "citation_id": "cit-chanukah-5674-08-s04-08",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 1387,
-        "char_end": 1414,
-        "exact_text": "אין נביא רשאי לחדש דבר מעתה"
-      },
-      "category": "bavli",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "מגילה ב׳ ע״ב",
-      "sefaria_ref": "Megillah 2b",
-      "sefaria_url": "https://www.sefaria.org/Megillah_2b",
-      "canonical_excerpt_he": "...יְהוֹשֻׁעַ בֶּן לֵוִי: כְּרַךְ, וְכׇל הַסָּמוּךְ לוֹ, וְכׇל הַנִּרְאֶה עִמּוֹ — נִידּוֹן כִּכְרַךְ. עַד כַּמָּה? אָמַר רַבִּי יִרְמְיָה וְאִיתֵּימָא רַבִּי חִיָּיא בַּר אַבָּא: כְּמֵחַמָּתָן לִטְבֶרְיָא — מִיל. וְלֵימָא מִיל! הָא קָא מַשְׁמַע לַן: דְּשִׁיעוּרָא דְמִיל כַּמָּה הָוֵי — כְּמֵחַמָּתָן לִטְבֶרְיָא. וְאָמַר רַבִּי יִרְמְיָה וְאִיתֵּימָא רַבִּי חִיָּיא בַּר אַבָּא: מַנְצְפַךְ — צוֹפִים אֲמָרוּם. וְתִסְבְּרָא? וְהָכְתִיב: ״אֵלֶּה הַמִּצְוֹת״, שֶׁאֵין נָבִיא רַשַּׁאי לְחַדֵּשׁ דָּבָר מֵעַתָּה? וְעוֹד, הָאָמַר רַב חִסְדָּא: מֵם וְסָמֶךְ...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-chanukah-5674-08-s04-08"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org"
-    },
-    {
       "citation_id": "cit-chanukah-5674-08-s04-09",
       "seg_index": 2,
       "source_anchor": {
@@ -1289,7 +1239,16 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-chanukah-5674-08-s04-10",
+          "sefaria_ref": "Ramban on Numbers 8:2:1",
+          "display_he": "רמב\"ן על במדבר ח׳:ב׳:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5674-08-s04-10",
@@ -1320,7 +1279,16 @@
       "source_license": "CC0",
       "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/"
+      "source_version_url": "https://www.sefaria.org/",
+      "chain_children": [
+        {
+          "citation_id": "cit-chanukah-5674-08-s04-09",
+          "sefaria_ref": "Numbers 8:2",
+          "display_he": "במדבר ח׳:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5674-08-s04-11",
@@ -1637,100 +1605,24 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "OYW",
-      "source_version_url": "http://mobile.tora.ws/"
-    },
-    {
-      "citation_id": "cit-chanukah-5674-08-s07-05",
-      "seg_index": 5,
-      "source_anchor": {
-        "char_start": 778,
-        "char_end": 796,
-        "exact_text": "\"הואיל ואינם מה\"ת\""
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "פסיקתא רבתי ג׳:א׳",
-      "sefaria_ref": "Pesikta Rabbati 3:1",
-      "sefaria_url": "https://www.sefaria.org/Pesikta_Rabbati_3.1",
-      "canonical_excerpt_he": "...שהוקצה למצוה אסור להשתמש הימנו לא יאמר אדם איני מקיים מצות זקינים הואיל ואינם מן התורה אמר לו הקב\"ה לאו בני אלא כל מה שהם גוזרים עליך קיים שנאמר על פי התורה אשר יורוך (דברים י\"ז י\"א) למה שאף עלי הן גוזרין שנאמר ותגזור אומר ויקם לך (איוב כ\"ב כ\"ח) תדע לך יעקב מהו אומר בשעה שהיה מברך אפרים ומנשה וישם אפרים לפני מנשה (בראשית מ\"ח כ') עשה את הקטון קודם לגדול ונתקיימה גזירתו אימתי בקרבנות הנשיאים הקריב שבט אפרים תחילה שנאמר ביום השביעי נשיא לבני אפרים (במדבר ז' נ\"א) ביום השמיני נשיא לבני מנשה (שם שם נ\"ד): ד\"א ביום השמיני וגו' את מוצא שאפרים קרב תחילה שבכור...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5674-08-s07-05"
-      },
-      "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "OYW",
-      "source_version_url": "http://mobile.tora.ws/"
-    },
-    {
-      "citation_id": "cit-chanukah-5674-08-s07-06",
-      "seg_index": 5,
-      "source_anchor": {
-        "char_start": 824,
-        "char_end": 904,
-        "exact_text": "\"אמר לו הקב\"ה לאו בני אלא כל מה שהם גוזרים עליך קיים שנאמר עפ\"י התורה אשר יורוך\""
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "פסיקתא רבתי ג׳:א׳",
-      "sefaria_ref": "Pesikta Rabbati 3:1",
-      "sefaria_url": "https://www.sefaria.org/Pesikta_Rabbati_3.1",
-      "canonical_excerpt_he": "...להשתמש הימנו לא יאמר אדם איני מקיים מצות זקינים הואיל ואינם מן התורה אמר לו הקב\"ה לאו בני אלא כל מה שהם גוזרים עליך קיים שנאמר על פי התורה אשר יורוך (דברים י\"ז י\"א) למה שאף עלי הן גוזרין שנאמר ותגזור אומר ויקם לך (איוב כ\"ב כ\"ח) תדע לך יעקב מהו אומר בשעה שהיה מברך אפרים ומנשה וישם אפרים לפני מנשה (בראשית מ\"ח כ') עשה את הקטון קודם לגדול ונתקיימה גזירתו אימתי בקרבנות הנשיאים הקריב שבט אפרים תחילה שנאמר ביום השביעי נשיא לבני אפרים (במדבר ז' נ\"א) ביום השמיני נשיא לבני מנשה (שם שם נ\"ד): ד\"א ביום השמיני וגו' את מוצא שאפרים קרב תחילה שבכור וגדול ואח\"כ מנשה וכך...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5674-08-s07-06"
-      },
-      "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "OYW",
-      "source_version_url": "http://mobile.tora.ws/"
-    },
-    {
-      "citation_id": "cit-chanukah-5674-08-s07-07",
-      "seg_index": 5,
-      "source_anchor": {
-        "char_start": 939,
-        "char_end": 960,
-        "exact_text": "למה שאף עלי הם גוזרין"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "פסיקתא רבתי ג׳:א׳",
-      "sefaria_ref": "Pesikta Rabbati 3:1",
-      "sefaria_url": "https://www.sefaria.org/Pesikta_Rabbati_3.1",
-      "canonical_excerpt_he": "...הימים אבל אם הותר ביום השמיני עושה לו מדורה ושורפה בפני עצמו למה כיון שהוקצה למצוה אסור להשתמש הימנו לא יאמר אדם איני מקיים מצות זקינים הואיל ואינם מן התורה אמר לו הקב\"ה לאו בני אלא כל מה שהם גוזרים עליך קיים שנאמר על פי התורה אשר יורוך (דברים י\"ז י\"א) למה שאף עלי הן גוזרין שנאמר ותגזור אומר ויקם לך (איוב כ\"ב כ\"ח) תדע לך יעקב מהו אומר בשעה שהיה מברך אפרים ומנשה וישם אפרים לפני מנשה (בראשית מ\"ח כ') עשה את הקטון קודם לגדול ונתקיימה גזירתו אימתי בקרבנות הנשיאים הקריב שבט אפרים תחילה שנאמר ביום השביעי נשיא לבני אפרים (במדבר ז' נ\"א) ביום השמיני נשיא לבני...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-chanukah-5674-08-s07-07"
-      },
-      "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "OYW",
-      "source_version_url": "http://mobile.tora.ws/"
+      "source_version_url": "http://mobile.tora.ws/",
+      "extra_anchors": [
+        {
+          "char_start": 778,
+          "char_end": 796,
+          "exact_text": "\"הואיל ואינם מה\"ת\""
+        },
+        {
+          "char_start": 824,
+          "char_end": 904,
+          "exact_text": "\"אמר לו הקב\"ה לאו בני אלא כל מה שהם גוזרים עליך קיים שנאמר עפ\"י התורה אשר יורוך\""
+        },
+        {
+          "char_start": 939,
+          "char_end": 960,
+          "exact_text": "למה שאף עלי הם גוזרין"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5674-08-s07-08",

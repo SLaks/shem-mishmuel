@@ -1036,7 +1036,14 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5672-06-s04-02"
+      "unresolved_source_id": "unres-cit-chanukah-5672-06-s04-02",
+      "extra_anchors": [
+        {
+          "char_start": 311,
+          "char_end": 383,
+          "exact_text": "לפי סדר האר\"י ז\"ל שסידור החדשים על סדר הדגלים חודש טבת הוא מיוחס לשבט דן"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5672-06-s04-03",
@@ -1069,35 +1076,6 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
-    },
-    {
-      "citation_id": "cit-chanukah-5672-06-s04-04",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 311,
-        "char_end": 383,
-        "exact_text": "לפי סדר האר\"י ז\"ל שסידור החדשים על סדר הדגלים חודש טבת הוא מיוחס לשבט דן"
-      },
-      "category": "zohar_kabbalah",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "שער הכוונות, דרושי ראש חודש",
-      "sefaria_ref": "External:שער הכוונות, דרושי ראש חודש",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
-      },
-      "verification": {
-        "status": "unconfirmed_marked_circle",
-        "method": "deterministic_ngram",
-        "confidence": 0.5,
-        "audit_id": "aud-cit-chanukah-5672-06-s04-04"
-      },
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5672-06-s04-04"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s04-05",
@@ -1376,39 +1354,14 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Torat Emet 357",
-      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads"
-    },
-    {
-      "citation_id": "cit-chanukah-5672-06-s05-03",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 438,
-        "char_end": 456,
-        "exact_text": "שבכלל דבריו דבריכם"
-      },
-      "category": "mishnah_tosefta",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "פרקי אבות ב׳:ט׳",
-      "sefaria_ref": "Pirkei Avot 2:9",
-      "sefaria_url": "https://www.sefaria.org/Pirkei_Avot_2.9",
-      "canonical_excerpt_he": "...רוֹאֶה אֲנִי אֶת דִּבְרֵי אֶלְעָזָר בֶּן עֲרָךְ מִדִּבְרֵיכֶם, שֶׁבִּכְלָל דְּבָרָיו דִּבְרֵיכֶם. אָמַר לָהֶם צְאוּ וּרְאוּ אֵיזוֹהִי דֶרֶךְ רָעָה שֶׁיִּתְרַחֵק מִמֶּנָּה הָאָדָם. רַבִּי אֱלִיעֶזֶר אוֹמֵר, עַיִן רָעָה. רַבִּי יְהוֹשֻׁעַ אוֹמֵר, חָבֵר רָע. רַבִּי יוֹסֵי אוֹמֵר, שָׁכֵן רָע. רַבִּי שִׁמְעוֹן אוֹמֵר, הַלֹּוֶה וְאֵינוֹ מְשַׁלֵּם. אֶחָד הַלֹּוֶה מִן הָאָדָם, כְּלֹוֶה מִן הַמָּקוֹם בָּרוּךְ הוּא, שֶׁנֶּאֱמַר (תהלים לז) לֹוֶה רָשָׁע וְלֹא יְשַׁלֵּם, וְצַדִּיק חוֹנֵן וְנוֹתֵן. רַבִּי אֶלְעָזָר אוֹמֵר, לֵב רָע. אָמַר לָהֶם, רוֹאֶה אֲנִי אֶת...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "באבות ב, ט: שֶׁבִּכְלַל דְּבָרָיו דִּבְרֵיכֶם"
-      },
-      "verification": {
-        "status": "verified_girsa_variant",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.89,
-        "audit_id": "aud-cit-chanukah-5672-06-s05-03"
-      },
-      "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Torat Emet 357",
-      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads"
+      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
+      "extra_anchors": [
+        {
+          "char_start": 438,
+          "char_end": 456,
+          "exact_text": "שבכלל דבריו דבריכם"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5672-06-s06-01",
@@ -1643,8 +1596,8 @@
       "canonical_excerpt_he": "...ושתי ציידים]. עשאן כמין (מדינה) [מריבה] וערכן כמין מלחמה גם את זה לעומת זה עשה האלהים: כיצד צרפן. המליך אות ה' וקשר לו כתר וצר בו טלה בעולם וניסן בשנה ויד ימין בנפש זכר ונקבה. המליך אות ו' וקשר לו כתר וצר בו שור בעולם ואייר בשנה ויד שמאל בנפש. המליך אות ז' וקשר לו כתר וצר בו תאומים בעולם וסיון בשנה ורגל ימין בנפש. המליך אות ח' וקשר לו כתר וצר בו סרטן בעולם ותמוז בשנה ורגל שמאל בנפש. המליך אות ט' וקשר לו כתר וצר בו אריה בעולם ואב בשנה וכוליא ימין בנפש. המליך אות י' וקשר לו כתר וצר בו בתולה בעולם ואלול בשנה וכוליא שמאל בנפש. המליך אות ל' וקשר לו כתר וצר...",
       "diyuk_check": {
         "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
         "diyuk_phrase_he": "לשון המליך מלשון מלך",
+        "diyuk_phrase_in_sefaria": false,
         "girsa_variant_note_he": "הלשון 'המליך' מופיעה בספאריא אך הקטע המוצג נקטע באות ט' ובנוסחה זו אין מציינים את המידה ('ברוגז') בצד כל אות בפסקה זו"
       },
       "verification": {
@@ -1657,7 +1610,29 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Sefer Yetzirah, Warsaw 1884",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001310968"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001310968",
+      "extra_anchors": [
+        {
+          "char_start": 640,
+          "char_end": 670,
+          "exact_text": "המליך אות ע' ברוגז וקשר לו כתר"
+        },
+        {
+          "char_start": 758,
+          "char_end": 771,
+          "exact_text": "בי' גדי בעולם"
+        },
+        {
+          "char_start": 897,
+          "char_end": 906,
+          "exact_text": "וטבת בשנה"
+        },
+        {
+          "char_start": 945,
+          "char_end": 954,
+          "exact_text": "וכבד בנפש"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5672-06-s08-02",
@@ -1752,7 +1727,14 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
+      "extra_anchors": [
+        {
+          "char_start": 387,
+          "char_end": 412,
+          "exact_text": "לרוגז דאיתברכא מעילא ותתא"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5672-06-s08-05",
@@ -1786,38 +1768,6 @@
       "source_version_url": "http://sefaria.org"
     },
     {
-      "citation_id": "cit-chanukah-5672-06-s08-06",
-      "seg_index": 5,
-      "source_anchor": {
-        "char_start": 387,
-        "char_end": 412,
-        "exact_text": "לרוגז דאיתברכא מעילא ותתא"
-      },
-      "category": "zohar_kabbalah",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "זוהר הקדוש, וישב י״ב:ב׳",
-      "sefaria_ref": "Zohar, Vayeshev 12:2",
-      "sefaria_url": "https://www.sefaria.org/Zohar,_Vayeshev_12.2",
-      "canonical_excerpt_he": "תָּא חֲזֵי, רָזָא דְמִלָּה, אִית רוּגְזָא וְאִית רוּגְזָא. אִית רוּגְזָא דְּאִיהוּ מְבָרְכָא מֵעֵילָא וּמִתַּתָּא, וְאִקְרֵי בָּרוּךְ, כְּמָה דְאִתְּמָר דִּכְתִיב (בראשית י״ד:י״ט) בָּרוּךְ אַבְרָם לְאֵל עֶלְיוֹן קוֹנִה שָׁמַיִם וָאָרֶץ וְהָא אוּקְמוּהָ. וְאִית רוּגְזָא דְּאִיהִי אִתְלַטְיָא לְעֵילָא וְתַתָּא, כְּמָה דְאִתְּמָר דְּאִקְרֵי אָרוּר. דִּכְתִיב, (בראשית ג׳:י״ד) אָרוּר אַתָּה מִכָּל הַבְּהֵמָה וּמִכָּל חַיַּת הַשָּׂדֶה. אָרוּר אַפָּם כִּי עָז.",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "בזוהר שם הגרסה 'רוגזא דאיהו מברכא מעילא ומתתא' ו'אתלטיא לעילא ותתא'"
-      },
-      "verification": {
-        "status": "verified_girsa_variant",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.89,
-        "audit_id": "aud-cit-chanukah-5672-06-s08-06"
-      },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
-    },
-    {
       "citation_id": "cit-chanukah-5672-06-s08-07",
       "seg_index": 5,
       "source_anchor": {
@@ -1845,130 +1795,6 @@
       "source_text_available": false,
       "source_provider": "unavailable",
       "unresolved_source_id": "unres-cit-chanukah-5672-06-s08-07"
-    },
-    {
-      "citation_id": "cit-chanukah-5672-06-s08-08",
-      "seg_index": 5,
-      "source_anchor": {
-        "char_start": 640,
-        "char_end": 670,
-        "exact_text": "המליך אות ע' ברוגז וקשר לו כתר"
-      },
-      "category": "zohar_kabbalah",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "ספר יצירה ה׳:ב׳",
-      "sefaria_ref": "Sefer Yetzirah 5:2",
-      "sefaria_url": "https://www.sefaria.org/Sefer_Yetzirah_5.2",
-      "canonical_excerpt_he": "...ושתי ציידים]. עשאן כמין (מדינה) [מריבה] וערכן כמין מלחמה גם את זה לעומת זה עשה האלהים: כיצד צרפן. המליך אות ה' וקשר לו כתר וצר בו טלה בעולם וניסן בשנה ויד ימין בנפש זכר ונקבה. המליך אות ו' וקשר לו כתר וצר בו שור בעולם ואייר בשנה ויד שמאל בנפש. המליך אות ז' וקשר לו כתר וצר בו תאומים בעולם וסיון בשנה ורגל ימין בנפש. המליך אות ח' וקשר לו כתר וצר בו סרטן בעולם ותמוז בשנה ורגל שמאל בנפש. המליך אות ט' וקשר לו כתר וצר בו אריה בעולם ואב בשנה וכוליא ימין בנפש. המליך אות י' וקשר לו כתר וצר בו בתולה בעולם ואלול בשנה וכוליא שמאל בנפש. המליך אות ל' וקשר לו כתר וצר...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5672-06-s08-08"
-      },
-      "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Yetzirah, Warsaw 1884",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001310968"
-    },
-    {
-      "citation_id": "cit-chanukah-5672-06-s08-09",
-      "seg_index": 5,
-      "source_anchor": {
-        "char_start": 758,
-        "char_end": 771,
-        "exact_text": "בי' גדי בעולם"
-      },
-      "category": "zohar_kabbalah",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "ספר יצירה ה׳:ב׳",
-      "sefaria_ref": "Sefer Yetzirah 5:2",
-      "sefaria_url": "https://www.sefaria.org/Sefer_Yetzirah_5.2",
-      "canonical_excerpt_he": "...ואייר בשנה ויד שמאל בנפש. המליך אות ז' וקשר לו כתר וצר בו תאומים בעולם וסיון בשנה ורגל ימין בנפש. המליך אות ח' וקשר לו כתר וצר בו סרטן בעולם ותמוז בשנה ורגל שמאל בנפש. המליך אות ט' וקשר לו כתר וצר בו אריה בעולם ואב בשנה וכוליא ימין בנפש. המליך אות י' וקשר לו כתר וצר בו בתולה בעולם ואלול בשנה וכוליא שמאל בנפש. המליך אות ל' וקשר לו כתר וצר בו מאזנים בעולם ותשרי בשנה וכבד בנפש. המליך אות נ' וקשר לו כתר וצר בו עקרב בעולם ומרחשוון בשנה וטחול בנפש. המליך אות ס' וקשר לו כתר וצר בו קשת בעולם וכסלו בשנה ומרה בנפש. המליך אות ע' וקשר לו כתר וצר בו גדי בעולם וטבת...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5672-06-s08-09"
-      },
-      "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Yetzirah, Warsaw 1884",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001310968"
-    },
-    {
-      "citation_id": "cit-chanukah-5672-06-s08-10",
-      "seg_index": 5,
-      "source_anchor": {
-        "char_start": 897,
-        "char_end": 906,
-        "exact_text": "וטבת בשנה"
-      },
-      "category": "zohar_kabbalah",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "ספר יצירה ה׳:ב׳",
-      "sefaria_ref": "Sefer Yetzirah 5:2",
-      "sefaria_url": "https://www.sefaria.org/Sefer_Yetzirah_5.2",
-      "canonical_excerpt_he": "...שמאל בנפש. המליך אות ז' וקשר לו כתר וצר בו תאומים בעולם וסיון בשנה ורגל ימין בנפש. המליך אות ח' וקשר לו כתר וצר בו סרטן בעולם ותמוז בשנה ורגל שמאל בנפש. המליך אות ט' וקשר לו כתר וצר בו אריה בעולם ואב בשנה וכוליא ימין בנפש. המליך אות י' וקשר לו כתר וצר בו בתולה בעולם ואלול בשנה וכוליא שמאל בנפש. המליך אות ל' וקשר לו כתר וצר בו מאזנים בעולם ותשרי בשנה וכבד בנפש. המליך אות נ' וקשר לו כתר וצר בו עקרב בעולם ומרחשוון בשנה וטחול בנפש. המליך אות ס' וקשר לו כתר וצר בו קשת בעולם וכסלו בשנה ומרה בנפש. המליך אות ע' וקשר לו כתר וצר בו גדי בעולם וטבת בשנה והמסס בנפש....",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5672-06-s08-10"
-      },
-      "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Yetzirah, Warsaw 1884",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001310968"
-    },
-    {
-      "citation_id": "cit-chanukah-5672-06-s08-11",
-      "seg_index": 5,
-      "source_anchor": {
-        "char_start": 945,
-        "char_end": 954,
-        "exact_text": "וכבד בנפש"
-      },
-      "category": "zohar_kabbalah",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "ספר יצירה ה׳:ב׳",
-      "sefaria_ref": "Sefer Yetzirah 5:2",
-      "sefaria_url": "https://www.sefaria.org/Sefer_Yetzirah_5.2",
-      "canonical_excerpt_he": "...המליך אות ה' וקשר לו כתר וצר בו טלה בעולם וניסן בשנה ויד ימין בנפש זכר ונקבה. המליך אות ו' וקשר לו כתר וצר בו שור בעולם ואייר בשנה ויד שמאל בנפש. המליך אות ז' וקשר לו כתר וצר בו תאומים בעולם וסיון בשנה ורגל ימין בנפש. המליך אות ח' וקשר לו כתר וצר בו סרטן בעולם ותמוז בשנה ורגל שמאל בנפש. המליך אות ט' וקשר לו כתר וצר בו אריה בעולם ואב בשנה וכוליא ימין בנפש. המליך אות י' וקשר לו כתר וצר בו בתולה בעולם ואלול בשנה וכוליא שמאל בנפש. המליך אות ל' וקשר לו כתר וצר בו מאזנים בעולם ותשרי בשנה וכבד בנפש. המליך אות נ' וקשר לו כתר וצר בו עקרב בעולם ומרחשוון בשנה...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5672-06-s08-11"
-      },
-      "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Yetzirah, Warsaw 1884",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001310968"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s08-12",

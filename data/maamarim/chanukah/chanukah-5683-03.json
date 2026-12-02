@@ -302,7 +302,7 @@
       },
       "category": "bavli",
       "citation_mode": "composite_quote",
-      "usage_role": "diyuk_wording",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "שבת כ״ג ע״ב",
       "sefaria_ref": "Shabbat 23b:9",
       "sefaria_url": "https://www.sefaria.org/Shabbat_23b.9",
@@ -322,7 +322,16 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://www.sefaria.org"
+      "source_version_url": "https://www.sefaria.org",
+      "cited_via": [
+        {
+          "citation_id": "cit-chanukah-5683-03-s02-02",
+          "sefaria_ref": "Chidushei Agadot on Shabbat 23b",
+          "display_he": "חידושי אגדות על שבת כ״ג ע״ב",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5683-03-s02-02",
@@ -353,7 +362,16 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Vilna Edition",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+      "chain_children": [
+        {
+          "citation_id": "cit-chanukah-5683-03-s02-01",
+          "sefaria_ref": "Shabbat 23b:9",
+          "display_he": "שבת כ״ג ע״ב",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5683-03-s02-03",
@@ -388,43 +406,12 @@
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
-      "citation_id": "cit-chanukah-5683-03-s02-04",
+      "citation_id": "cit-chanukah-5683-03-s02-06",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 222,
         "char_end": 252,
         "exact_text": "שכתוב צמאה לך נפשי כמה לך בשרי"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "תהלים ס״ג:ב׳",
-      "sefaria_ref": "Psalms 63:2",
-      "sefaria_url": "https://www.sefaria.org/Psalms_63.2",
-      "canonical_excerpt_he": "אֱלֹהִ֤ים ׀ אֵלִ֥י אַתָּ֗ה אֲֽשַׁ֫חֲרֶ֥ךָּ צָמְאָ֬ה לְךָ֨ ׀ נַפְשִׁ֗י כָּמַ֣הּ לְךָ֣ בְשָׂרִ֑י בְּאֶרֶץ־צִיָּ֖ה וְעָיֵ֣ף בְּלִי־מָֽיִם׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-chanukah-5683-03-s02-04"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
-      "citation_id": "cit-chanukah-5683-03-s02-06",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 347,
-        "char_end": 364,
-        "exact_text": "כלשון כמה לך בשרי"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -447,7 +434,14 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 347,
+          "char_end": 364,
+          "exact_text": "כלשון כמה לך בשרי"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5683-03-s02-07",

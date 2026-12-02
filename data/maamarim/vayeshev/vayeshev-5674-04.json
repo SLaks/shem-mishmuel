@@ -848,8 +848,9 @@
       "canonical_excerpt_he": "וַיֹּ֣אמֶר ל֗וֹ לֶךְ־נָ֨א רְאֵ֜ה אֶת־שְׁל֤וֹם אַחֶ֙יךָ֙ וְאֶת־שְׁל֣וֹם הַצֹּ֔אן וַהֲשִׁבֵ֖נִי דָּבָ֑ר וַיִּשְׁלָחֵ֙הוּ֙ מֵעֵ֣מֶק חֶבְר֔וֹן וַיָּבֹ֖א שְׁכֶֽמָה׃",
       "diyuk_check": {
         "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "דיוק תיבת 'מעמק'"
+        "diyuk_phrase_he": "דיוק תיבת 'מעמק'",
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "במאמר מודגש הדיוק המילולי \"דיוק תיבת 'מעמק'\", ואילו בנוסח הסטנדרטי לא נמצא ביטוי זה בלשונו."
       },
       "verification": {
         "status": "verified_exact",
@@ -861,38 +862,30 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
-      "citation_id": "cit-vayeshev-5674-01-s14-03",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 60,
-        "char_end": 78,
-        "exact_text": "וישלחהו מעמק חברון"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית ל״ז:י״ד",
-      "sefaria_ref": "Genesis 37:14",
-      "sefaria_url": "https://www.sefaria.org/Genesis_37.14",
-      "canonical_excerpt_he": "וַיֹּ֣אמֶר ל֗וֹ לֶךְ־נָ֨א רְאֵ֜ה אֶת־שְׁל֤וֹם אַחֶ֙יךָ֙ וְאֶת־שְׁל֣וֹם הַצֹּ֔אן וַהֲשִׁבֵ֖נִי דָּבָ֑ר וַיִּשְׁלָחֵ֙הוּ֙ מֵעֵ֣מֶק חֶבְר֔וֹן וַיָּבֹ֖א שְׁכֶֽמָה׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5674-01-s14-03"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 60,
+          "char_end": 78,
+          "exact_text": "וישלחהו מעמק חברון"
+        }
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5674-01-s14-02",
+          "sefaria_ref": "Bereshit Rabbah 84:13",
+          "display_he": "בראשית רבה פ״ד:י״ג",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-vayeshev-5674-01-s14-04",
+          "sefaria_ref": "Rashi on Genesis 37:14:1",
+          "display_he": "רש\"י על בראשית ל״ז:י״ד:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-02",
@@ -911,8 +904,8 @@
       "canonical_excerpt_he": "...רְאֵה אֶת שְׁלוֹם אַחֶיךָ וְאֶת שְׁלוֹם הַצֹּאן, אֶת שְׁלוֹם אַחֶיךָ נִיחָא, אֶלָּא מַאי וְאֶת שְׁלוֹם הַצֹּאן, הֲדָא אָמַר שֶׁאָדָם צָרִיךְ לִשְׁאֹל בִּשְׁלוֹם דָּבָר שֶׁיֵּשׁ בּוֹ הֲנָיָה מִמֶּנּוּ. (בראשית לז, יג): וַהֲשִׁיבֵנִי דָּבָר וַיִּשְׁלָחֵהוּ מֵעֵמֶק חֶבְרוֹן, וַהֲלוֹא אֵין חֶבְרוֹן נְתוּנָה אֶלָּא בָּהָר וּכְתִיב: וַיִּשְׁלָחֵהוּ מֵעֵמֶק חֶבְרוֹן, אָמַר רַב אַחָא הָלַךְ לְהַשְּׁלִים אוֹתָהּ הָעֵצָה הָעֲמֻקָּה שֶׁנָּתַן הַקָּדוֹשׁ בָּרוּךְ הוּא בֵּינוֹ וּבֵין חָבֵר הַנָּאֶה שֶׁהָיָה קָבוּר בְּחֶבְרוֹן (בראשית טו, יג): וַעֲבָדוּם וְעִנּוּ...",
       "diyuk_check": {
         "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
         "diyuk_phrase_he": "לשון 'הלך להשלים' שבמדרש",
+        "diyuk_phrase_in_sefaria": false,
         "girsa_variant_note_he": "במדרש: 'אמר רב אחא... שהיה קבור בחברון'"
       },
       "verification": {
@@ -925,7 +918,16 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5674-01-s14-01",
+          "sefaria_ref": "Genesis 37:14",
+          "display_he": "בראשית ל״ז:י״ד",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-04",
@@ -956,7 +958,16 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5674-01-s14-01",
+          "sefaria_ref": "Genesis 37:14",
+          "display_he": "בראשית ל״ז:י״ד",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-06",
@@ -987,7 +998,16 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5674-01-s14-05",
+          "sefaria_ref": "Sforno on Genesis 46:5:1",
+          "display_he": "ספורנו על בראשית מ״ו:ה׳:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-07",
@@ -1018,7 +1038,23 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 1334,
+          "char_end": 1359,
+          "exact_text": "להשתרר עם אלקים ועם אנשים"
+        }
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5674-01-s14-05",
+          "sefaria_ref": "Sforno on Genesis 46:5:1",
+          "display_he": "ספורנו על בראשית מ״ו:ה׳:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-05",
@@ -1037,8 +1073,9 @@
       "canonical_excerpt_he": "וַיִּשְׂאוּ בְנֵי יִשְׂרָאֵל. שֶׁהָיוּ צְרִיכִים מִכָּאן וָאֵילָךְ לִהְיוֹתָם עִם בְּנֵי יִשְׂרָאֵל לְהִשְׂתָּרֵר עִם אֱלֹהִים וְעִם אֲנָשִׁים הַמִּתְקוֹמְמִים בְּלֶכְתָּם עַתָּה אֶל אַדְמַת נֵכָר.",
       "diyuk_check": {
         "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "דיוק שם 'בני ישראל'"
+        "diyuk_phrase_he": "דיוק שם 'בני ישראל'",
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "במאמר מודגש הדיוק המילולי \"דיוק שם 'בני ישראל'\", ואילו בנוסח הסטנדרטי לא נמצא ביטוי זה בלשונו."
       },
       "verification": {
         "status": "verified_exact",
@@ -1050,7 +1087,23 @@
       "source_license": "CC0",
       "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/"
+      "source_version_url": "https://www.sefaria.org/",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5674-01-s14-06",
+          "sefaria_ref": "Genesis 46:5",
+          "display_he": "בראשית מ״ו:ה׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-vayeshev-5674-01-s14-07",
+          "sefaria_ref": "Genesis 32:29",
+          "display_he": "בראשית ל״ב:כ״ט",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-08",
@@ -1209,7 +1262,14 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 2080,
+          "char_end": 2095,
+          "exact_text": "לצדיק יסוד עולם"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-13",
@@ -1243,37 +1303,6 @@
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
     },
     {
-      "citation_id": "cit-vayeshev-5674-01-s14-14",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 1334,
-        "char_end": 1359,
-        "exact_text": "להשתרר עם אלקים ועם אנשים"
-      },
-      "category": "tanach",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית ל״ב:כ״ט",
-      "sefaria_ref": "Genesis 32:29",
-      "sefaria_url": "https://www.sefaria.org/Genesis_32.29",
-      "canonical_excerpt_he": "וַיֹּ֗אמֶר לֹ֤א יַעֲקֹב֙ יֵאָמֵ֥ר עוֹד֙ שִׁמְךָ֔ כִּ֖י אִם־יִשְׂרָאֵ֑ל כִּֽי־שָׂרִ֧יתָ עִם־אֱלֹהִ֛ים וְעִם־אֲנָשִׁ֖ים וַתּוּכָֽל׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5674-01-s14-14"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
       "citation_id": "cit-vayeshev-5674-01-s14-15",
       "seg_index": 1,
       "source_anchor": {
@@ -1290,8 +1319,9 @@
       "canonical_excerpt_he": "וַיֹּ֨אמֶר יִשְׂרָאֵ֜ל אֶל־יוֹסֵ֗ף הֲל֤וֹא אַחֶ֙יךָ֙ רֹעִ֣ים בִּשְׁכֶ֔ם לְכָ֖ה וְאֶשְׁלָחֲךָ֣ אֲלֵיהֶ֑ם וַיֹּ֥אמֶר ל֖וֹ הִנֵּֽנִי׃",
       "diyuk_check": {
         "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "דיוק שם 'ישראל' בפרשה"
+        "diyuk_phrase_he": "דיוק שם 'ישראל' בפרשה",
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "במאמר מודגש הדיוק המילולי \"דיוק שם 'ישראל' בפרשה\", ואילו בנוסח הסטנדרטי לא נמצא ביטוי זה בלשונו."
       },
       "verification": {
         "status": "verified_exact",
@@ -1303,7 +1333,14 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 2849,
+          "char_end": 2899,
+          "exact_text": "ועקב אל יוסף הלוא אחיך רועים בשכם לכה ואשלחך אליהם"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-17",
@@ -1322,8 +1359,9 @@
       "canonical_excerpt_he": "וְלֹֽא־אֵחַ֤ר הַנַּ֙עַר֙ לַעֲשׂ֣וֹת הַדָּבָ֔ר כִּ֥י חָפֵ֖ץ בְּבַֽת־יַעֲקֹ֑ב וְה֣וּא נִכְבָּ֔ד מִכֹּ֖ל בֵּ֥ית אָבִֽיו׃",
       "diyuk_check": {
         "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "דיוק 'בבת יעקב' (בת מלך)"
+        "diyuk_phrase_he": "דיוק 'בבת יעקב' (בת מלך)",
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "במאמר מודגש הדיוק המילולי \"דיוק 'בבת יעקב' (בת מלך)\", ואילו בנוסח הסטנדרטי לא נמצא ביטוי זה בלשונו."
       },
       "verification": {
         "status": "verified_exact",
@@ -1335,10 +1373,20 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5674-01-s14-28",
+          "sefaria_ref": "External:אבני נזר",
+          "display_he": "אבני נזר",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-cit-vayeshev-5674-01-s14-28"
+        }
+      ]
     },
     {
-      "citation_id": "cit-vayeshev-5674-01-s14-16",
+      "citation_id": "cit-vayeshev-5674-01-s14-28",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 1537,
@@ -1347,7 +1395,7 @@
       },
       "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
+      "usage_role": "kushya_target",
       "display_ref_he": "אבני נזר",
       "sefaria_ref": "External:אבני נזר",
       "sefaria_url": "",
@@ -1360,11 +1408,27 @@
         "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
         "confidence": 0.5,
-        "audit_id": "aud-cit-vayeshev-5674-01-s14-16"
+        "audit_id": "aud-cit-vayeshev-5674-01-s14-28"
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-vayeshev-5674-01-s14-16"
+      "unresolved_source_id": "unres-cit-vayeshev-5674-01-s14-28",
+      "extra_anchors": [
+        {
+          "char_start": 3107,
+          "char_end": 3758,
+          "exact_text": "כ\"ק אבי אדומו\"ר זצללה\"ה במה שאמר המלאך ליוסף נסעו מזה כי זה הוא מדריגה שאינה תחת הזמן כמו שאמרו ז\"ל מוסיף עליהם משה שנתנבא בזה הדבר מפני שנביאתו הי' התורה שלא תשתנה ולא תתבטל לעולם, ובמדריגה זו הי' יוסף דבק כמו שחלם לו והנה קמה אלומתי וגם נצבה, וזה שאמר לו המלאך נסעו מזה כי שמעתי אומרים נלכה דותינה לבקש לך נכלי דתות שימותך, ובודאי גם השבטים ידעו שעפ\"י דין תורה אינו מחויב מיתה אלא שהלכו לבקש לו דין מיתה עפ\"י הוראת שעה, ונסעו מזה הוא מדריגתו של יוסף שהיא לא תשתנה ולא תתבטל כענין דין התורה, ואף שבשעת מעשה לא הבין יוסף, ולכאורה קשה א\"כ הי' דיבור המלאך לבטלה, אך אחר המכירה בודאי השכיל והבין מה שאמר לו המלאך וידע שלא יתיירא מאחר שדבק במדריגת זה עכ\"ד"
+        }
+      ],
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5674-01-s14-17",
+          "sefaria_ref": "Genesis 34:19",
+          "display_he": "בראשית ל״ד:י״ט",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-18",
@@ -1397,37 +1461,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
-    },
-    {
-      "citation_id": "cit-vayeshev-5674-01-s14-19",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 2080,
-        "char_end": 2095,
-        "exact_text": "לצדיק יסוד עולם"
-      },
-      "category": "tanach",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "משלי י׳:כ״ה",
-      "sefaria_ref": "Proverbs 10:25",
-      "sefaria_url": "https://www.sefaria.org/Proverbs_10.25",
-      "canonical_excerpt_he": "כַּעֲב֣וֹר ס֭וּפָה וְאֵ֣ין רָשָׁ֑ע וְ֝צַדִּ֗יק יְס֣וֹד עוֹלָֽם׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5674-01-s14-19"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-20",
@@ -1491,7 +1524,14 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01635.html"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01635.html",
+      "extra_anchors": [
+        {
+          "char_start": 2430,
+          "char_end": 2450,
+          "exact_text": "אי ביש לית ביש מיני'"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-22",
@@ -1524,38 +1564,6 @@
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Torat Emet 357",
       "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads"
-    },
-    {
-      "citation_id": "cit-vayeshev-5674-01-s14-23",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 2430,
-        "char_end": 2450,
-        "exact_text": "אי ביש לית ביש מיני'"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "ויקרא רבה ל״ג:א׳",
-      "sefaria_ref": "Vayikra Rabbah 33:1",
-      "sefaria_url": "https://www.sefaria.org/Vayikra_Rabbah_33.1",
-      "canonical_excerpt_he": "...אֲנָא אֲמַר לָךְ צֵדוּ בִּישָׁא אַתְּ זָבַן לִי לִשָּׁן. אֲמַר לֵיהּ מִינָּהּ טָבְתָּא וּמִינָהּ בִּישְׁתָּא, כַּד הֲוָה טַב לֵית טָבָה מִנֵּיהּ, וְכַד בִּישׁ לֵית בִּישׁ מִנֵּיהּ. רַבִּי עָשָׂה סְעוּדָה לְתַלְמִידָיו, הֵבִיא לִפְנֵיהֶם לְשׁוֹנוֹת רַכִּים וּלְשׁוֹנוֹת קָשִׁים, הִתְחִילוּ בּוֹרְרִין בָּרַכִּים וּמַנִּיחִין הַקָּשִׁים, אָמַר לָהֶם דְּעוּ מָה אַתֶּם עוֹשִׂין כְּשֵׁם שֶׁאַתֶּם בּוֹרְרִין אֶת הָרַכִּין וּמַנִּיחִין אֶת הַקָּשִׁים כָּךְ יִהְיֶה לְשׁוֹנְכֶם רַךְ אֵלּוּ לָאֵלּוּ, לְפִיכָךְ משֶׁה מַזְהִיר אֶת יִשְׂרָאֵל וְכִי תִמְכְּרוּ מִמְכָּר.",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "במדרש: 'כד היא ביש לית ביש מינה'"
-      },
-      "verification": {
-        "status": "verified_girsa_variant",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.89,
-        "audit_id": "aud-cit-vayeshev-5674-01-s14-23"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01635.html"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-24",
@@ -1618,7 +1626,16 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5674-01-s14-26",
+          "sefaria_ref": "Rashi on Genesis 37:12:1",
+          "display_he": "רש\"י על בראשית ל״ז:י״ב:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-26",
@@ -1650,39 +1667,16 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
-    },
-    {
-      "citation_id": "cit-vayeshev-5674-01-s14-27",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 2849,
-        "char_end": 2899,
-        "exact_text": "ועקב אל יוסף הלוא אחיך רועים בשכם לכה ואשלחך אליהם"
-      },
-      "category": "tanach",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית ל״ז:י״ג",
-      "sefaria_ref": "Genesis 37:13",
-      "sefaria_url": "https://www.sefaria.org/Genesis_37.13",
-      "canonical_excerpt_he": "וַיֹּ֨אמֶר יִשְׂרָאֵ֜ל אֶל־יוֹסֵ֗ף הֲל֤וֹא אַחֶ֙יךָ֙ רֹעִ֣ים בִּשְׁכֶ֔ם לְכָ֖ה וְאֶשְׁלָחֲךָ֣ אֲלֵיהֶ֑ם וַיֹּ֥אמֶר ל֖וֹ הִנֵּֽנִי׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בשם משמואל נדפס 'ועקב אל יוסף' (כנראה שיבוש מ'יעקב'), ובמקרא: 'ויאמר ישראל אל־יוסף'."
-      },
-      "verification": {
-        "status": "verified_girsa_variant",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.89,
-        "audit_id": "aud-cit-vayeshev-5674-01-s14-27"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5674-01-s14-25",
+          "sefaria_ref": "Genesis 37:12",
+          "display_he": "בראשית ל״ז:י״ב",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-29",
@@ -1763,8 +1757,9 @@
       "canonical_excerpt_he": "וַיֹּ֤אמֶר הָאִישׁ֙ נָסְע֣וּ מִזֶּ֔ה כִּ֤י שָׁמַ֙עְתִּי֙ אֹֽמְרִ֔ים נֵלְכָ֖ה דֹּתָ֑יְנָה וַיֵּ֤לֶךְ יוֹסֵף֙ אַחַ֣ר אֶחָ֔יו וַיִּמְצָאֵ֖ם בְּדֹתָֽן׃",
       "diyuk_check": {
         "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "דיוק תיבות 'מזה' ו'דותינה'"
+        "diyuk_phrase_he": "דיוק תיבות 'מזה' ו'דותינה'",
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "במאמר מודגש הדיוק המילולי \"דיוק תיבות 'מזה' ו'דותינה'\", ואילו בנוסח הסטנדרטי לא נמצא ביטוי זה בלשונו."
       },
       "verification": {
         "status": "verified_exact",
@@ -1776,7 +1771,16 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5674-01-s14-32",
+          "sefaria_ref": "Rashi on Genesis 37:17:2",
+          "display_he": "רש\"י על בראשית ל״ז:י״ז:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-32",
@@ -1808,36 +1812,16 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
-    },
-    {
-      "citation_id": "cit-vayeshev-5674-01-s14-28",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 3107,
-        "char_end": 3758,
-        "exact_text": "כ\"ק אבי אדומו\"ר זצללה\"ה במה שאמר המלאך ליוסף נסעו מזה כי זה הוא מדריגה שאינה תחת הזמן כמו שאמרו ז\"ל מוסיף עליהם משה שנתנבא בזה הדבר מפני שנביאתו הי' התורה שלא תשתנה ולא תתבטל לעולם, ובמדריגה זו הי' יוסף דבק כמו שחלם לו והנה קמה אלומתי וגם נצבה, וזה שאמר לו המלאך נסעו מזה כי שמעתי אומרים נלכה דותינה לבקש לך נכלי דתות שימותך, ובודאי גם השבטים ידעו שעפ\"י דין תורה אינו מחויב מיתה אלא שהלכו לבקש לו דין מיתה עפ\"י הוראת שעה, ונסעו מזה הוא מדריגתו של יוסף שהיא לא תשתנה ולא תתבטל כענין דין התורה, ואף שבשעת מעשה לא הבין יוסף, ולכאורה קשה א\"כ הי' דיבור המלאך לבטלה, אך אחר המכירה בודאי השכיל והבין מה שאמר לו המלאך וידע שלא יתיירא מאחר שדבק במדריגת זה עכ\"ד"
-      },
-      "category": "acharonim_chassidus",
-      "citation_mode": "paraphrase",
-      "usage_role": "kushya_target",
-      "display_ref_he": "אבני נזר",
-      "sefaria_ref": "External:אבני נזר",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
-      },
-      "verification": {
-        "status": "unconfirmed_marked_circle",
-        "method": "deterministic_ngram",
-        "confidence": 0.5,
-        "audit_id": "aud-cit-vayeshev-5674-01-s14-28"
-      },
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-vayeshev-5674-01-s14-28"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5674-01-s14-31",
+          "sefaria_ref": "Genesis 37:17",
+          "display_he": "בראשית ל״ז:י״ז",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s15-01",
@@ -1887,8 +1871,9 @@
       "canonical_excerpt_he": "וַיַּ֣רְא הָעָ֔ם כִּֽי־בֹשֵׁ֥שׁ מֹשֶׁ֖ה לָרֶ֣דֶת מִן־הָהָ֑ר וַיִּקָּהֵ֨ל הָעָ֜ם עַֽל־אַהֲרֹ֗ן וַיֹּאמְר֤וּ אֵלָיו֙ ק֣וּם ׀ עֲשֵׂה־לָ֣נוּ אֱלֹהִ֗ים אֲשֶׁ֤ר יֵֽלְכוּ֙ לְפָנֵ֔ינוּ כִּי־זֶ֣ה ׀ מֹשֶׁ֣ה הָאִ֗ישׁ אֲשֶׁ֤ר הֶֽעֱלָ֙נוּ֙ מֵאֶ֣רֶץ מִצְרַ֔יִם לֹ֥א יָדַ֖עְנוּ מֶה־הָ֥יָה לֽוֹ׃",
       "diyuk_check": {
         "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "דיוק כינוי 'זה' במשה"
+        "diyuk_phrase_he": "דיוק כינוי 'זה' במשה",
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "במאמר מודגש הדיוק המילולי \"דיוק כינוי 'זה' במשה\", ואילו בנוסח הסטנדרטי לא נמצא ביטוי זה בלשונו."
       },
       "verification": {
         "status": "verified_exact",

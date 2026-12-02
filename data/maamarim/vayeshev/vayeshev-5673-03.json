@@ -432,8 +432,9 @@
       "canonical_excerpt_he": "וְ֠הִנֵּ֠ה אֲנַ֜חְנוּ מְאַלְּמִ֤ים אֲלֻמִּים֙ בְּת֣וֹךְ הַשָּׂדֶ֔ה וְהִנֵּ֛ה קָ֥מָה אֲלֻמָּתִ֖י וְגַם־נִצָּ֑בָה וְהִנֵּ֤ה תְסֻבֶּ֙ינָה֙ אֲלֻמֹּ֣תֵיכֶ֔ם וַתִּֽשְׁתַּחֲוֶ֖יןָ לַאֲלֻמָּתִֽי׃",
       "diyuk_check": {
         "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "כפל קמה וגם נצבה"
+        "diyuk_phrase_he": "כפל קמה וגם נצבה",
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "במאמר מודגש הדיוק המילולי \"כפל קמה וגם נצבה\", ואילו בנוסח הסטנדרטי לא נמצא ביטוי זה בלשונו."
       },
       "verification": {
         "status": "verified_exact",
@@ -445,7 +446,19 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 924,
+          "char_end": 943,
+          "exact_text": "קמה אלומתי וגם נצבה"
+        },
+        {
+          "char_start": 1277,
+          "char_end": 1315,
+          "exact_text": "והנה תסובנה אלומותיכם ותשתחוין לאלומתי"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s14-03",
@@ -464,8 +477,9 @@
       "canonical_excerpt_he": "מִֽי־יַעֲלֶ֥ה בְהַר־יְהֹוָ֑ה וּמִי־יָ֝ק֗וּם בִּמְק֥וֹם קׇדְשֽׁוֹ׃",
       "diyuk_check": {
         "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "כפל יעלה ומי יקום"
+        "diyuk_phrase_he": "כפל יעלה ומי יקום",
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "במאמר מודגש הדיוק המילולי \"כפל יעלה ומי יקום\", ואילו בנוסח הסטנדרטי לא נמצא ביטוי זה בלשונו."
       },
       "verification": {
         "status": "verified_exact",
@@ -477,7 +491,17 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5673-01-s14-02",
+          "sefaria_ref": "External:עבודת ישראל",
+          "display_he": "עבודת ישראל",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-cit-vayeshev-5673-01-s14-02"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s14-02",
@@ -506,7 +530,16 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-vayeshev-5673-01-s14-02"
+      "unresolved_source_id": "unres-cit-vayeshev-5673-01-s14-02",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5673-01-s14-03",
+          "sefaria_ref": "Psalms 24:3",
+          "display_he": "תהלים כ״ד:ג׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s14-04",
@@ -570,7 +603,16 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5673-01-s14-05",
+          "sefaria_ref": "Zohar, Miketz 5:17",
+          "display_he": "זוהר הקדוש, מקץ ה׳:י״ז",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s14-05",
@@ -589,8 +631,8 @@
       "canonical_excerpt_he": "מַה כְּתִיב בַּתְרֵיהּ, (קהלת ט׳:י׳) כָּל אֲשֶׁר תִּמְצָא יָדְךָ לַעֲשׂוֹת בְּכֹחֲךָ עֲשֵׂה כִּי אֵין מַעֲשֶׂה וְחֶשְׁבּוֹן וְדַעַת וְחָכְמָה בַּשְׁאוֹל אֲשֶׁר אַתָּה הוֹלֵךְ שָׁמָּה. הַאי קְרָא אִית לְאִסְתַּכָּלָא בֵּיהּ. כָּל אֲשֶׁר תִּמְצָא יָדְךָ לַעֲשׂוֹת, וְכִי הוּתְּרָה רְצוּעָה לְמֶעְבַּד בַּר נָשׁ כָּל מַה דְּיָכִיל. אֶלָּא, לַעֲשׂוֹת בְּכֹחֲךָ כְּתִיב, מַאי בְּכֹחֲךָ. דָּא נִשְׁמָתֵיהּ דְּבַר נָשׁ, דְּאִיהִי חֵילָא דְּבַר נָשׁ, לְמִזְכֵּי בָהּ לְעַלְמָא דֵין וּלְעַלְמָא דְאָתֵי.",
       "diyuk_check": {
         "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
         "diyuk_phrase_he": "דיוק תיבת בכוחך",
+        "diyuk_phrase_in_sefaria": false,
         "girsa_variant_note_he": "לשון הפסוק והזוהר בספריא: 'כל אשר תמצא ידך לעשות בכחך עשה... דא נשמתיה דבר נש' (במקום 'כל מה שתמצא... נשמתא')"
       },
       "verification": {
@@ -603,7 +645,16 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5673-01-s14-06",
+          "sefaria_ref": "Ecclesiastes 9:10",
+          "display_he": "קהלת ט׳:י׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s14-07",
@@ -638,38 +689,6 @@
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
     },
     {
-      "citation_id": "cit-vayeshev-5673-01-s14-08",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 924,
-        "char_end": 943,
-        "exact_text": "קמה אלומתי וגם נצבה"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית ל״ז:ז׳",
-      "sefaria_ref": "Genesis 37:7",
-      "sefaria_url": "https://www.sefaria.org/Genesis_37.7",
-      "canonical_excerpt_he": "וְ֠הִנֵּ֠ה אֲנַ֜חְנוּ מְאַלְּמִ֤ים אֲלֻמִּים֙ בְּת֣וֹךְ הַשָּׂדֶ֔ה וְהִנֵּ֛ה קָ֥מָה אֲלֻמָּתִ֖י וְגַם־נִצָּ֑בָה וְהִנֵּ֤ה תְסֻבֶּ֙ינָה֙ אֲלֻמֹּ֣תֵיכֶ֔ם וַתִּֽשְׁתַּחֲוֶ֖יןָ לַאֲלֻמָּתִֽי׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "וגם נצבה שנשארת עומדת"
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5673-01-s14-08"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
       "citation_id": "cit-vayeshev-5673-01-s14-10",
       "seg_index": 1,
       "source_anchor": {
@@ -698,7 +717,16 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5673-01-s14-09",
+          "sefaria_ref": "Rashi on Exodus 1:5:1",
+          "display_he": "רש\"י על שמות א׳:ה׳:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s14-09",
@@ -727,7 +755,16 @@
       },
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5673-01-s14-10",
+          "sefaria_ref": "Exodus 1:5",
+          "display_he": "שמות א׳:ה׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s14-11",
@@ -760,37 +797,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
-    },
-    {
-      "citation_id": "cit-vayeshev-5673-01-s14-12",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 1277,
-        "char_end": 1315,
-        "exact_text": "והנה תסובנה אלומותיכם ותשתחוין לאלומתי"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית ל״ז:ז׳",
-      "sefaria_ref": "Genesis 37:7",
-      "sefaria_url": "https://www.sefaria.org/Genesis_37.7",
-      "canonical_excerpt_he": "וְ֠הִנֵּ֠ה אֲנַ֜חְנוּ מְאַלְּמִ֤ים אֲלֻמִּים֙ בְּת֣וֹךְ הַשָּׂדֶ֔ה וְהִנֵּ֛ה קָ֥מָה אֲלֻמָּתִ֖י וְגַם־נִצָּ֑בָה וְהִנֵּ֤ה תְסֻבֶּ֙ינָה֙ אֲלֻמֹּ֣תֵיכֶ֔ם וַתִּֽשְׁתַּחֲוֶ֖יןָ לַאֲלֻמָּתִֽי׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5673-01-s14-12"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s15-01",

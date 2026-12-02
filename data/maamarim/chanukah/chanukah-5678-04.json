@@ -984,7 +984,7 @@
       },
       "category": "rishonim",
       "citation_mode": "paraphrase",
-      "usage_role": "kushya_target",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "סידור אשכנז ז׳",
       "sefaria_ref": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving 7",
       "sefaria_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Weekday,_Shacharit,_Amidah,_Thanksgiving_7",
@@ -1160,7 +1160,14 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 1193,
+          "char_end": 1207,
+          "exact_text": "שוא עבוד אלקים"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5678-04-s04-02",
@@ -1249,37 +1256,6 @@
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5678-04-s04-05"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
-      "citation_id": "cit-chanukah-5678-04-s04-06",
-      "seg_index": 4,
-      "source_anchor": {
-        "char_start": 1193,
-        "char_end": 1207,
-        "exact_text": "שוא עבוד אלקים"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "מלאכי ג׳:י״ד",
-      "sefaria_ref": "Malachi 3:14",
-      "sefaria_url": "https://www.sefaria.org/Malachi_3.14",
-      "canonical_excerpt_he": "אֲמַרְתֶּ֕ם שָׁ֖וְא עֲבֹ֣ד אֱלֹהִ֑ים וּמַה־בֶּ֗צַע כִּ֤י שָׁמַ֙רְנוּ֙ מִשְׁמַרְתּ֔וֹ וְכִ֤י הָלַ֙כְנוּ֙ קְדֹ֣רַנִּ֔ית מִפְּנֵ֖י יְהֹוָ֥ה צְבָאֽוֹת׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-chanukah-5678-04-s04-06"
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -1566,39 +1542,14 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Tikkunei Zohar - Vocalized",
-      "source_version_url": "https://www.toratemetfreeware.com/online/f_01153_all.html"
-    },
-    {
-      "citation_id": "cit-chanukah-5678-04-s08-02",
-      "seg_index": 8,
-      "source_anchor": {
-        "char_start": 162,
-        "char_end": 215,
-        "exact_text": "ובזוה\"ק זכאה ליבא דלא קריב לגבה עציבו דטחול וכעס דמרה"
-      },
-      "category": "zohar_kabbalah",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "תיקוני זוהר קס״ט:ה׳",
-      "sefaria_ref": "Tikkunei Zohar 169:5",
-      "sefaria_url": "https://www.sefaria.org/Tikkunei_Zohar_169.5",
-      "canonical_excerpt_he": "זַכָּאָה אִיהוּ מָאן דְּנָטִיר דִּירָה לְשַׁבָּת דְּאִיהוּ לִבָּא, דְלָא אִתְקְרִיב תַּמָּן עֲצִיבוּ דִטְחוֹל, וְכַעַס דְּמָרָה דְאִיהוּ נוּרָא דְגֵיהִנָּם, דַּעֲלָהּ אִתְּמַר (שמות לה ג) לֹא תְבַעֲרוּ אֵשׁ בְּכֹל מוֹשְׁבוֹתֵיכֶם בְּיוֹם הַשַּׁבָּת, וְהָכִי הוּא וַדַּאי דְּכָל מָאן דְּכָעִיס כְּאִלּוּ אוֹקִיד נוּרָא דְגֵיהִנָּם, אַרְבָּעִים מְלָאכוֹת חָסֵר חַד אִינוּן לָקֳבֵל אַרְבָּעִים מַלְקִיּוֹת חָסֵר חַד בְּשַׁבָּת, וְאִינוּן עֲשָׂרָה דְלָקָה אָדָם וַעֲשָׂרָה לְחַוָּה וַעֲשָׂרָה לְנָחָשׁ וְתִשְׁעָה לְאַרְעָא, וּבְגִין דָּא אָמְרוּ מָארֵי...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בתיקוני זוהר הלשון היא 'זכאה איהו מאן דנטיר דירה לשבת דאיהו לבא דלא אתקריב תמן עציבו דטחול וכעס דמרה', ואילו השם משמואל קיצר ל'זכאה ליבא דלא קריב לגבה'."
-      },
-      "verification": {
-        "status": "verified_girsa_variant",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.89,
-        "audit_id": "aud-cit-chanukah-5678-04-s08-02"
-      },
-      "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Tikkunei Zohar - Vocalized",
-      "source_version_url": "https://www.toratemetfreeware.com/online/f_01153_all.html"
+      "source_version_url": "https://www.toratemetfreeware.com/online/f_01153_all.html",
+      "extra_anchors": [
+        {
+          "char_start": 162,
+          "char_end": 215,
+          "exact_text": "ובזוה\"ק זכאה ליבא דלא קריב לגבה עציבו דטחול וכעס דמרה"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5678-04-s08-03",

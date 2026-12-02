@@ -838,7 +838,16 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-chanukah-5684-01-s11-02",
+          "sefaria_ref": "Rashi on Zechariah 9:13:1",
+          "display_he": "רש\"י על זכריה ט׳:י״ג:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5684-01-s11-02",
@@ -869,7 +878,16 @@
       "source_license": "CC0",
       "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/"
+      "source_version_url": "https://www.sefaria.org/",
+      "chain_children": [
+        {
+          "citation_id": "cit-chanukah-5684-01-s11-01",
+          "sefaria_ref": "Zechariah 9:13",
+          "display_he": "זכריה ט׳:י״ג",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5684-01-s12-01",
@@ -932,38 +950,14 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
-    },
-    {
-      "citation_id": "cit-chanukah-5684-01-s13-02",
-      "seg_index": 3,
-      "source_anchor": {
-        "char_start": 165,
-        "char_end": 182,
-        "exact_text": "מתקדשין במותר להם"
-      },
-      "category": "bavli",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "יבמות כ׳ ע״א",
-      "sefaria_ref": "Yevamot 20a 15",
-      "sefaria_url": "https://www.sefaria.org/Yevamot_20a_15",
-      "canonical_excerpt_he": "אִיסּוּר קְדוּשָּׁה — שְׁנִיּוֹת מִדִּבְרֵי סוֹפְרִים, וְאַמַּאי קָרֵי לֵיהּ אִיסּוּר קְדוּשָּׁה? אָמַר אַבָּיֵי: כׇּל הַמְקַיֵּים דִּבְרֵי חֲכָמִים נִקְרָא קָדוֹשׁ. אֲמַר לֵיהּ רָבָא: וְכֹל שֶׁאֵינוֹ מְקַיֵּים דִּבְרֵי חֲכָמִים, קָדוֹשׁ הוּא דְּלָא מִיקְּרֵי, רָשָׁע נָמֵי לָא מִיקְּרֵי! אֶלָּא אָמַר רָבָא: קַדֵּשׁ עַצְמְךָ בַּמּוּתָּר לָךְ.",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5684-01-s13-02"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "extra_anchors": [
+        {
+          "char_start": 165,
+          "char_end": 182,
+          "exact_text": "מתקדשין במותר להם"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5684-01-s14-01",
@@ -1087,7 +1081,16 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-chanukah-5684-01-s15-02",
+          "sefaria_ref": "Targum Jonathan on I Samuel 2:4",
+          "display_he": "תרגום יונתן על שמואל א ב׳:ד׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5684-01-s15-02",
@@ -1118,7 +1121,16 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Mikraot Gedolot",
-      "source_version_url": "https://www.sefaria.org"
+      "source_version_url": "https://www.sefaria.org",
+      "chain_children": [
+        {
+          "citation_id": "cit-chanukah-5684-01-s15-01",
+          "sefaria_ref": "I Samuel 2:4",
+          "display_he": "שמואל א ב׳:ד׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5684-01-s15-03",
@@ -1182,70 +1194,19 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
-      "citation_id": "cit-chanukah-5684-01-s16-02",
-      "seg_index": 6,
-      "source_anchor": {
-        "char_start": 172,
-        "char_end": 218,
-        "exact_text": "כי אשר אינכם שומרים את דרכי ונושאים פנים בתורה"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "מלאכי ב׳:ט׳",
-      "sefaria_ref": "Malachi 2:9",
-      "sefaria_url": "https://www.sefaria.org/Malachi_2.9",
-      "canonical_excerpt_he": "וְגַם־אֲנִ֞י נָתַ֧תִּי אֶתְכֶ֛ם נִבְזִ֥ים וּשְׁפָלִ֖ים לְכׇל־הָעָ֑ם כְּפִ֗י אֲשֶׁ֤ר אֵֽינְכֶם֙ שֹׁמְרִ֣ים אֶת־דְּרָכַ֔י וְנֹשְׂאִ֥ים פָּנִ֖ים בַּתּוֹרָֽה׃ {פ}",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "בשם משמואל נכתב 'כי אשר אינכם שומרים', ובפסוק במלאכי בספריא כתוב 'כפי אשר אינכם שמרים'."
-      },
-      "verification": {
-        "status": "verified_girsa_variant",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.89,
-        "audit_id": "aud-cit-chanukah-5684-01-s16-02"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
-      "citation_id": "cit-chanukah-5684-01-s16-03",
-      "seg_index": 6,
-      "source_anchor": {
-        "char_start": 313,
-        "char_end": 337,
-        "exact_text": "אשר אינכם שומרים את דרכי"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "מלאכי ב׳:ט׳",
-      "sefaria_ref": "Malachi 2:9",
-      "sefaria_url": "https://www.sefaria.org/Malachi_2.9",
-      "canonical_excerpt_he": "וְגַם־אֲנִ֞י נָתַ֧תִּי אֶתְכֶ֛ם נִבְזִ֥ים וּשְׁפָלִ֖ים לְכׇל־הָעָ֑ם כְּפִ֗י אֲשֶׁ֤ר אֵֽינְכֶם֙ שֹׁמְרִ֣ים אֶת־דְּרָכַ֔י וְנֹשְׂאִ֥ים פָּנִ֖ים בַּתּוֹרָֽה׃ {פ}",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-chanukah-5684-01-s16-03"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 172,
+          "char_end": 218,
+          "exact_text": "כי אשר אינכם שומרים את דרכי ונושאים פנים בתורה"
+        },
+        {
+          "char_start": 313,
+          "char_end": 337,
+          "exact_text": "אשר אינכם שומרים את דרכי"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5684-01-s16-04",
@@ -1420,8 +1381,8 @@
       "canonical_excerpt_he": "...יוֹחָנָן כֹּהֵן גָּדוֹל חַשְׁמוֹנָאִי וּבָנָיו כְּשֶׁעָמְ֒דָה מַלְכוּת יָוָן הָרְ֒שָׁעָה עַל־עַמְּ֒ךָ יִשְׂרָאֵל לְהַשְׁכִּיחָם תּוֹרָתֶֽךָ וּלְהַעֲבִירָם מֵחֻקֵּי רְצוֹנֶֽךָ, וְאַתָּה בְּרַחֲמֶֽיךָ הָרַבִּים עָמַֽדְתָּ לָהֶם בְּעֵת צָרָתָם רַֽבְתָּ אֶת־רִיבָם דַּֽנְתָּ אֶת־דִּינָם נָקַֽמְתָּ אֶת־נִקְמָתָם מָסַֽרְתָּ גִבּוֹרִים בְּיַד חַלָּשִׁים וְרַבִּים בְּיַד מְעַטִּים וּטְמֵאִים בְּיַד טְהוֹרִים וּרְשָׁעִים בְּיַד צַדִּיקִים וְזֵדִים בְּיַד עוֹסְ֒קֵי תוֹרָתֶֽךָ וּלְךָ עָשִֽׂיתָ שֵׁם גָּדוֹל וְקָדוֹשׁ בְּעוֹלָמֶֽךָ וּלְעַמְּ֒ךָ יִשְׂרָאֵל עָשִֽׂיתָ...",
       "diyuk_check": {
         "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
         "diyuk_phrase_he": "תורתיך מול חוקי רצונך",
+        "diyuk_phrase_in_sefaria": false,
         "girsa_variant_note_he": "בש\"מ \"שעמדה... תורתיך\" ובנוסח ספריא \"כשעמדה... תורתך\" (ובדיוק נכתב \"חוקי\" מול \"מחקי\")."
       },
       "verification": {
@@ -1468,7 +1429,7 @@
       "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
     },
     {
-      "citation_id": "cit-chanukah-5684-01-s19-01",
+      "citation_id": "cit-chanukah-5684-01-s19-03",
       "seg_index": 9,
       "source_anchor": {
         "char_start": 41,
@@ -1476,27 +1437,35 @@
         "exact_text": "ואני נתתי לך שכם אחד על אחיך אשר לקחתי מיד האמורי בחרבי ובקשתי"
       },
       "category": "tanach",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "בראשית מ״ח:כ״ב",
       "sefaria_ref": "Genesis 48:22",
       "sefaria_url": "https://www.sefaria.org/Genesis_48.22",
       "canonical_excerpt_he": "וַאֲנִ֞י נָתַ֧תִּֽי לְךָ֛ שְׁכֶ֥ם אַחַ֖ד עַל־אַחֶ֑יךָ אֲשֶׁ֤ר לָקַ֙חְתִּי֙ מִיַּ֣ד הָֽאֱמֹרִ֔י בְּחַרְבִּ֖י וּבְקַשְׁתִּֽי׃ {פ}",
       "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "בחרבי ובקשתי"
       },
       "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-chanukah-5684-01-s19-01"
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5684-01-s19-03"
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 436,
+          "char_end": 466,
+          "exact_text": "שלקחתי מיד האמורי בחרבי ובקשתי"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5684-01-s19-02",
@@ -1522,38 +1491,6 @@
         "method": "deterministic_ngram",
         "confidence": 0.97,
         "audit_id": "aud-cit-chanukah-5684-01-s19-02"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
-      "citation_id": "cit-chanukah-5684-01-s19-03",
-      "seg_index": 9,
-      "source_anchor": {
-        "char_start": 436,
-        "char_end": 466,
-        "exact_text": "שלקחתי מיד האמורי בחרבי ובקשתי"
-      },
-      "category": "tanach",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית מ״ח:כ״ב",
-      "sefaria_ref": "Genesis 48:22",
-      "sefaria_url": "https://www.sefaria.org/Genesis_48.22",
-      "canonical_excerpt_he": "וַאֲנִ֞י נָתַ֧תִּֽי לְךָ֛ שְׁכֶ֥ם אַחַ֖ד עַל־אַחֶ֑יךָ אֲשֶׁ֤ר לָקַ֙חְתִּי֙ מִיַּ֣ד הָֽאֱמֹרִ֔י בְּחַרְבִּ֖י וּבְקַשְׁתִּֽי׃ {פ}",
-      "diyuk_check": {
-        "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "בחרבי ובקשתי"
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5684-01-s19-03"
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",

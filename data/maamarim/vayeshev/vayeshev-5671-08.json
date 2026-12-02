@@ -323,7 +323,7 @@
       },
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
-      "usage_role": "kushya_target",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "שמות רבה ז׳:א׳",
       "sefaria_ref": "Shemot Rabbah 7:1",
       "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_7.1",
@@ -373,7 +373,14 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 700,
+          "char_end": 714,
+          "exact_text": "צדיק יסוד עולם"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s11-03",
@@ -431,37 +438,6 @@
         "method": "deterministic_ngram",
         "confidence": 0.97,
         "audit_id": "aud-cit-vayeshev-5671-01-s11-04"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
-      "citation_id": "cit-vayeshev-5671-01-s11-05",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 700,
-        "char_end": 714,
-        "exact_text": "צדיק יסוד עולם"
-      },
-      "category": "tanach",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "משלי י׳:כ״ה",
-      "sefaria_ref": "Proverbs 10:25",
-      "sefaria_url": "https://www.sefaria.org/Proverbs_10.25",
-      "canonical_excerpt_he": "כַּעֲב֣וֹר ס֭וּפָה וְאֵ֣ין רָשָׁ֑ע וְ֝צַדִּ֗יק יְס֣וֹד עוֹלָֽם׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5671-01-s11-05"
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",

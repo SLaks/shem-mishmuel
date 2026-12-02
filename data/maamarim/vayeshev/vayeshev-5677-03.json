@@ -556,7 +556,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "diyuk_wording",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "בראשית ל״ז:כ״ד",
       "sefaria_ref": "Genesis 37:24",
       "sefaria_url": "https://www.sefaria.org/Genesis_37.24",
@@ -595,8 +595,9 @@
       "canonical_excerpt_he": "וּלְקַחְתֶּ֨ם לָכֶ֜ם בַּיּ֣וֹם הָרִאשׁ֗וֹן פְּרִ֨י עֵ֤ץ הָדָר֙ כַּפֹּ֣ת תְּמָרִ֔ים וַעֲנַ֥ף עֵץ־עָבֹ֖ת וְעַרְבֵי־נָ֑חַל וּשְׂמַחְתֶּ֗ם לִפְנֵ֛י יְהֹוָ֥ה אֱלֹהֵיכֶ֖ם שִׁבְעַ֥ת יָמִֽים׃",
       "diyuk_check": {
         "has_verbal_diyuk": true,
+        "diyuk_phrase_he": "לשון לקיחה פירושו הגבהה",
         "diyuk_phrase_in_sefaria": false,
-        "diyuk_phrase_he": "לשון לקיחה פירושו הגבהה"
+        "girsa_variant_note_he": "במאמר מודגש הדיוק המילולי \"לשון לקיחה פירושו הגבהה\", ואילו בנוסח הסטנדרטי לא נמצא ביטוי זה בלשונו."
       },
       "verification": {
         "status": "verified_exact",
@@ -825,7 +826,14 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 1002,
+          "char_end": 1035,
+          "exact_text": "ומוראכם וחתכם יהי' על כל חית הארץ"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s21-12",
@@ -857,37 +865,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://www.sefaria.org"
-    },
-    {
-      "citation_id": "cit-vayeshev-5677-01-s21-13",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 1002,
-        "char_end": 1035,
-        "exact_text": "ומוראכם וחתכם יהי' על כל חית הארץ"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית ט׳:ב׳",
-      "sefaria_ref": "Genesis 9:2",
-      "sefaria_url": "https://www.sefaria.org/Genesis_9.2",
-      "canonical_excerpt_he": "וּמוֹרַאֲכֶ֤ם וְחִתְּכֶם֙ יִֽהְיֶ֔ה עַ֚ל כׇּל־חַיַּ֣ת הָאָ֔רֶץ וְעַ֖ל כׇּל־ע֣וֹף הַשָּׁמָ֑יִם בְּכֹל֩ אֲשֶׁ֨ר תִּרְמֹ֧שׂ הָֽאֲדָמָ֛ה וּֽבְכׇל־דְּגֵ֥י הַיָּ֖ם בְּיֶדְכֶ֥ם נִתָּֽנוּ׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5677-01-s21-13"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s21-14",

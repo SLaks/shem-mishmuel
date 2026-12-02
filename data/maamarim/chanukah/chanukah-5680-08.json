@@ -1345,7 +1345,7 @@
       },
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
-      "usage_role": "kushya_target",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "זוהר הקדוש",
       "sefaria_ref": "External:זוהר הקדוש",
       "sefaria_url": "",
@@ -1362,7 +1362,17 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5680-06-s02-02"
+      "unresolved_source_id": "unres-cit-chanukah-5680-06-s02-02",
+      "cited_via": [
+        {
+          "citation_id": "cit-chanukah-5680-06-s02-01",
+          "sefaria_ref": "External:אבני נזר",
+          "display_he": "אבני נזר",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-cit-chanukah-5680-06-s02-01"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5680-06-s02-03",
@@ -1394,7 +1404,17 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-chanukah-5680-06-s02-01",
+          "sefaria_ref": "External:אבני נזר",
+          "display_he": "אבני נזר",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-cit-chanukah-5680-06-s02-01"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5680-06-s02-01",
@@ -1423,7 +1443,24 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5680-06-s02-01"
+      "unresolved_source_id": "unres-cit-chanukah-5680-06-s02-01",
+      "chain_children": [
+        {
+          "citation_id": "cit-chanukah-5680-06-s02-02",
+          "sefaria_ref": "External:זוהר הקדוש",
+          "display_he": "זוהר הקדוש",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-cit-chanukah-5680-06-s02-02"
+        },
+        {
+          "citation_id": "cit-chanukah-5680-06-s02-03",
+          "sefaria_ref": "Habakkuk 3:13",
+          "display_he": "חבקוק ג׳:י״ג",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vag-chanukah-5680-06-03-040",
@@ -1639,7 +1676,23 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Daat Siddur Ashkenaz",
-      "source_version_url": "http://www.daat.ac.il/daat/sidurim/tohen3.htm"
+      "source_version_url": "http://www.daat.ac.il/daat/sidurim/tohen3.htm",
+      "extra_anchors": [
+        {
+          "char_start": 1001,
+          "char_end": 1017,
+          "exact_text": "יוונים נקבצו עלי"
+        }
+      ],
+      "chain_children": [
+        {
+          "citation_id": "cit-chanukah-5680-06-s04-02",
+          "sefaria_ref": "Song of Songs 8:10",
+          "display_he": "שיר השירים ח׳:י׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5680-06-s04-02",
@@ -1670,7 +1723,23 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 1087,
+          "char_end": 1095,
+          "exact_text": "אני חומה"
+        }
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-chanukah-5680-06-s04-01",
+          "sefaria_ref": "Siddur Ashkenaz, Festivals, Chanukah, Candle Lighting, Ma'oz Tzur",
+          "display_he": "סידור אשכנז, חנוכה, פיוט מעוז צור",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5680-06-s04-03",
@@ -1733,7 +1802,26 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01642.html"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01642.html",
+      "cited_via": [
+        {
+          "citation_id": "cit-chanukah-5680-06-s04-05",
+          "sefaria_ref": "External:אבני נזר",
+          "display_he": "אבני נזר",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-cit-chanukah-5680-06-s04-05"
+        }
+      ],
+      "chain_children": [
+        {
+          "citation_id": "cit-chanukah-5680-06-s04-07",
+          "sefaria_ref": "Nehemiah 13:15",
+          "display_he": "נחמיה י״ג:ט״ו",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5680-06-s04-07",
@@ -1765,7 +1853,24 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-chanukah-5680-06-s04-06",
+          "sefaria_ref": "Esther Rabbah 1:10",
+          "display_he": "אסתר רבה א׳:י׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-chanukah-5680-06-s04-05",
+          "sefaria_ref": "External:אבני נזר",
+          "display_he": "אבני נזר",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-cit-chanukah-5680-06-s04-05"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5680-06-s04-08",
@@ -1796,7 +1901,17 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-chanukah-5680-06-s04-05",
+          "sefaria_ref": "External:אבני נזר",
+          "display_he": "אבני נזר",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-cit-chanukah-5680-06-s04-05"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5680-06-s04-05",
@@ -1825,40 +1940,30 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5680-06-s04-05"
-    },
-    {
-      "citation_id": "cit-chanukah-5680-06-s04-09",
-      "seg_index": 4,
-      "source_anchor": {
-        "char_start": 1001,
-        "char_end": 1017,
-        "exact_text": "יוונים נקבצו עלי"
-      },
-      "category": "rishonim",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "סידור אשכנז, חנוכה, פיוט מעוז צור",
-      "sefaria_ref": "Siddur Ashkenaz, Festivals, Chanukah, Candle Lighting, Ma'oz Tzur",
-      "sefaria_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Festivals,_Chanukah,_Candle_Lighting,_Ma'oz_Tzur",
-      "canonical_excerpt_he": "...וְגַאֲוָתוֹ נִשְׁבָּתָה. רֹאשׁ יְמִינִי נִשֵּׂאתָ וְאוֹיֵב שְׁמוֹ מָחִיתָ. רֹב בָּנָיו וְקִנְיָנָיו עַל הָעֵץ תָּלִיתָ. יְוָנִים נִקְבְּצוּ עָלַי אֲזַי בִּימֵי חַשְׁמַנִּים. וּפָרְצוּ חוֹמוֹת מִגְדָּלַי וְטִמְּאוּ כָּל הַשְּׁמָנִים. וּמִנּוֹתַר קַנְקַנִּים נַעֲשָׂה נֵס לַשּׁוֹשַׁנִּים. בְּנֵי בִינָה יְמֵי שְׁמוֹנָה קָבְעוּ שִׁיר וּרְנָנִים. חֲשׂוֹף זְרוֹעַ קָדְשֶׁךָ וְקָרֵב קֵץ הַיְשׁוּעָה. נְקֹם נִקְמַת דַּם עֲבָדֶיךָ מֵאֻמָּה הָרְשָׁעָה. כִּי אָרְכָה לָנוּ הַשָּׁעָה וְאֵין קֵץ לִימֵי הָרָעָה. דְּחֵה אַדְמוֹן בְּצֵל צַלְמוֹן, הָקֵם לָנוּ רוֹעֶה...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 1.0,
-        "audit_id": "aud-cit-chanukah-5680-06-s04-09"
-      },
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "source_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Festivals,_Chanukah,_Candle_Lighting,_Ma'oz_Tzur",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Daat Siddur Ashkenaz",
-      "source_version_url": "http://www.daat.ac.il/daat/sidurim/tohen3.htm"
+      "unresolved_source_id": "unres-cit-chanukah-5680-06-s04-05",
+      "chain_children": [
+        {
+          "citation_id": "cit-chanukah-5680-06-s04-06",
+          "sefaria_ref": "Esther Rabbah 1:10",
+          "display_he": "אסתר רבה א׳:י׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-chanukah-5680-06-s04-07",
+          "sefaria_ref": "Nehemiah 13:15",
+          "display_he": "נחמיה י״ג:ט״ו",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-chanukah-5680-06-s04-08",
+          "sefaria_ref": "Psalms 48:3",
+          "display_he": "תהלים מ״ח:ג׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5680-06-s04-10",
@@ -1871,54 +1976,27 @@
       "category": "rishonim",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "פיוט מעוז צור",
-      "sefaria_ref": "External:פיוט מעוז צור",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
-      },
-      "verification": {
-        "status": "unconfirmed_marked_circle",
-        "method": "deterministic_ngram",
-        "confidence": 0.5,
-        "audit_id": "aud-cit-chanukah-5680-06-s04-10"
-      },
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5680-06-s04-10"
-    },
-    {
-      "citation_id": "cit-chanukah-5680-06-s04-11",
-      "seg_index": 4,
-      "source_anchor": {
-        "char_start": 1087,
-        "char_end": 1095,
-        "exact_text": "אני חומה"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "שיר השירים ח׳:י׳",
-      "sefaria_ref": "Song of Songs 8:10",
-      "sefaria_url": "https://www.sefaria.org/Song_of_Songs_8.10",
-      "canonical_excerpt_he": "אֲנִ֣י חוֹמָ֔ה וְשָׁדַ֖י כַּמִּגְדָּל֑וֹת אָ֛ז הָיִ֥יתִי בְעֵינָ֖יו כְּמוֹצְאֵ֥ת שָׁלֽוֹם׃ {פ}",
+      "display_ref_he": "פיוט מעוז צור ד׳",
+      "sefaria_ref": "Ma'oz Tzur 4",
+      "sefaria_url": "https://www.sefaria.org/Ma'oz_Tzur_4",
+      "canonical_excerpt_he": "...וְגַאֲוָתוֹ נִשְׁבָּתָה. רֹאשׁ יְמִינִי נִשֵּׂאתָ וְאוֹיֵב שְׁמוֹ מָחִיתָ. רֹב בָּנָיו וְקִנְיָנָיו עַל הָעֵץ תָּלִיתָ. יְוָנִים נִקְבְּצוּ עָלַי אֲזַי בִּימֵי חַשְׁמַנִּים. וּפָרְצוּ חוֹמוֹת מִגְדָּלַי וְטִמְּאוּ כָּל הַשְּׁמָנִים. וּמִנּוֹתַר קַנְקַנִּים נַעֲשָׂה נֵס לַשּׁוֹשַׁנִּים. בְּנֵי בִינָה יְמֵי שְׁמוֹנָה קָבְעוּ שִׁיר וּרְנָנִים. חֲשׂוֹף זְרוֹעַ קָדְשֶׁךָ וְקָרֵב קֵץ הַיְשׁוּעָה. נְקֹם נִקְמַת דַּם עֲבָדֶיךָ מֵאֻמָּה הָרְשָׁעָה. כִּי אָרְכָה לָנוּ הַשָּׁעָה וְאֵין קֵץ לִימֵי הָרָעָה. דְּחֵה אַדְמוֹן בְּצֵל צַלְמוֹן, הָקֵם לָנוּ רוֹעֶה...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
         "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5680-06-s04-11"
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-chanukah-5680-06-s04-10"
       },
+      "source_text_available": true,
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_url": "https://www.sefaria.org/Ma'oz_Tzur_4",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Daat Siddur Ashkenaz",
+      "source_version_url": "http://www.daat.ac.il/daat/sidurim/tohen3.htm"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s05-02",
@@ -1949,7 +2027,14 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "extra_anchors": [
+        {
+          "char_start": 316,
+          "char_end": 349,
+          "exact_text": "שאמרו ז\"ל שהחשיכו עיניהם של ישראל"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5680-06-s05-03",
@@ -1981,37 +2066,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
-      "citation_id": "cit-chanukah-5680-06-s05-05",
-      "seg_index": 5,
-      "source_anchor": {
-        "char_start": 316,
-        "char_end": 349,
-        "exact_text": "שאמרו ז\"ל שהחשיכו עיניהם של ישראל"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה ב׳:ד׳",
-      "sefaria_ref": "Bereshit Rabbah 2:4",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
-      "canonical_excerpt_he": "...לְהָבִיא אֶת הָמָן. וְחשֶׁךְ, זֶה גָּלוּת יָוָן, שֶׁהֶחֱשִׁיכָה עֵינֵיהֶם שֶׁל יִשְׂרָאֵל בִּגְזֵרוֹתֵיהֶן, שֶׁהָיְתָה אוֹמֶרֶת לָהֶם, כִּתְבוּ עַל קֶרֶן הַשּׁוֹר שֶׁאֵין לָכֶם חֵלֶק בֵּאלֹהֵי יִשְׂרָאֵל. עַל פְּנֵי תְהוֹם, זֶה גָּלוּת מַמְלֶכֶת הָרְשָׁעָה, שֶׁאֵין לָהֶם חֵקֶר כְּמוֹ הַתְּהוֹם, מַה הַתְּהוֹם הַזֶּה אֵין לוֹ חֵקֶר, אַף הָרְשָׁעִים כֵּן. וְרוּחַ אֱלֹהִים מְרַחֶפֶת, זֶה רוּחוֹ שֶׁל מֶלֶךְ הַמָּשִׁיחַ, הֵיאַךְ מָה דְאַתְּ אָמַר (ישעיה יא, ב): וְנָחָה עָלָיו רוּחַ ה', בְּאֵיזוֹ זְכוּת מְמַשְׁמֶשֶׁת וּבָאָה, הַמְרַחֶפֶת עַל פְּנֵי הַמָּיִם,...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5680-06-s05-05"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
     },
     {
       "citation_id": "cit-chanukah-5680-06-s06-01",
@@ -2136,38 +2190,14 @@
       "source_license": "CC-BY",
       "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
       "source_version_title": "The Metsudah siddur, 1981",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002211687"
-    },
-    {
-      "citation_id": "cit-chanukah-5680-06-s06-05",
-      "seg_index": 6,
-      "source_anchor": {
-        "char_start": 484,
-        "char_end": 509,
-        "exact_text": "והדליקו נרות בחצרות קדשיך"
-      },
-      "category": "rishonim",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "תפילת על הנסים לחנוכה (נוסח אשכנז)",
-      "sefaria_ref": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving, Al HaNissim",
-      "sefaria_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Weekday,_Shacharit,_Amidah,_Thanksgiving,_Al_HaNissim",
-      "canonical_excerpt_he": "...בֵּיתֶֽךָ וּפִנּוּ אֶת־הֵיכָלֶֽךָ וְטִהֲרוּ אֶת־מִקְדָּשֶֽׁךָ וְהִדְלִֽיקוּ נֵרוֹת בְּחַצְרוֹת קָדְשֶֽׁךָ וְקָבְ֒עוּ שְׁמוֹנַת יְמֵי חֲנֻכָּה אֵֽלּוּ לְהוֹדוֹת וּלְהַלֵּל לְשִׁמְךָ הַגָּדוֹל: בפורים: בִּימֵי מָרְדְּ֒כַי וְאֶסְתֵּר בְּשׁוּשַׁן הַבִּירָה כְּשֶׁעָמַד עֲלֵיהֶם הָמָן הָרָשָׁע בִּקֵּשׁ לְהַשְׁמִיד לַהֲרוֹג וּלְאַבֵּד אֶת־כָּל־הַיְּ֒הוּדִים מִנַּֽעַר וְעַד־זָקֵן טַף וְנָשִׁים בְּיוֹם אֶחָד בִּשְׁלוֹשָׁה עָשָׂר לְחֹֽדֶשׁ שְׁנֵים־עָשָׂר הוּא־חֹֽדֶשׁ אֲדָר וּשְׁלָלָם לָבוֹז: וְאַתָּה בְּרַחֲמֶֽיךָ הָרַבִּים הֵפַֽרְתָּ אֶת־עֲצָתוֹ וְקִלְקַֽלְתָּ...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-chanukah-5680-06-s06-05"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY",
-      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_version_title": "The Metsudah siddur, 1981",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002211687"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
+      "extra_anchors": [
+        {
+          "char_start": 484,
+          "char_end": 509,
+          "exact_text": "והדליקו נרות בחצרות קדשיך"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5680-06-s06-06",
@@ -2262,7 +2292,17 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-chanukah-5680-06-s08-01",
+          "sefaria_ref": "External:אבני נזר",
+          "display_he": "אבני נזר",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-cit-chanukah-5680-06-s08-01"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5680-06-s08-01",
@@ -2291,7 +2331,23 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5680-06-s08-01"
+      "unresolved_source_id": "unres-cit-chanukah-5680-06-s08-01",
+      "chain_children": [
+        {
+          "citation_id": "cit-chanukah-5680-06-s08-02",
+          "sefaria_ref": "Habakkuk 3:13",
+          "display_he": "חבקוק ג׳:י״ג",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-chanukah-5680-06-s08-03",
+          "sefaria_ref": "Genesis 25:27",
+          "display_he": "בראשית כ״ה:כ״ז",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5680-06-s08-03",
@@ -2322,7 +2378,17 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-chanukah-5680-06-s08-01",
+          "sefaria_ref": "External:אבני נזר",
+          "display_he": "אבני נזר",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-cit-chanukah-5680-06-s08-01"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5680-06-s08-07",
@@ -2384,7 +2450,16 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-chanukah-5680-06-s08-09",
+          "sefaria_ref": "Bereshit Rabbah 63:8",
+          "display_he": "בראשית רבה ס״ג:ח׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5680-06-s08-09",
@@ -2415,7 +2490,16 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "chain_children": [
+        {
+          "citation_id": "cit-chanukah-5680-06-s08-10",
+          "sefaria_ref": "Genesis 25:25",
+          "display_he": "בראשית כ״ה:כ״ה",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5680-06-s08-11",

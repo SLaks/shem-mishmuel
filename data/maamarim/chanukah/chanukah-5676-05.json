@@ -685,7 +685,16 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org"
+      "source_version_url": "http://sefaria.org",
+      "cited_via": [
+        {
+          "citation_id": "cit-chanukah-5676-05-s02-02",
+          "sefaria_ref": "Rashi on Taanit 15a:2:1",
+          "display_he": "רש\"י על תענית ט״ו ע״א:ב׳:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5676-05-s02-02",
@@ -716,7 +725,16 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Vilna Edition",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
+      "chain_children": [
+        {
+          "citation_id": "cit-chanukah-5676-05-s02-01",
+          "sefaria_ref": "Taanit 15a:2",
+          "display_he": "תענית ט״ו ע״א",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5676-05-s02-03",
@@ -836,38 +854,14 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
-      "citation_id": "cit-chanukah-5676-05-s02-07",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 510,
-        "char_end": 524,
-        "exact_text": "ולישרי לב שמחה"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "תהלים צ״ז:י״א",
-      "sefaria_ref": "Psalms 97:11",
-      "sefaria_url": "https://www.sefaria.org/Psalms_97.11",
-      "canonical_excerpt_he": "א֭וֹר זָרֻ֣עַ לַצַּדִּ֑יק וּֽלְיִשְׁרֵי־לֵ֥ב שִׂמְחָֽה׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-chanukah-5676-05-s02-07"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 510,
+          "char_end": 524,
+          "exact_text": "ולישרי לב שמחה"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5676-05-s02-08",
@@ -948,8 +942,9 @@
       "canonical_excerpt_he": "אָמַר רַב נַחְמָן בַּר יִצְחָק, אַף אֲנִי אוֹמֵר: לֹא הַכֹּל לְאוֹרָה, וְלֹא הַכֹּל לְשִׂמְחָה. צַדִּיקִים — לְאוֹרָה, וִישָׁרִים — לְשִׂמְחָה. צַדִּיקִים לְאוֹרָה, דִּכְתִיב: ״אוֹר זָרֻעַ לַצַּדִּיק״. וְלִישָׁרִים שִׂמְחָה, דִּכְתִיב: ״וּלְיִשְׁרֵי לֵב שִׂמְחָה״.",
       "diyuk_check": {
         "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "דמשמע זו ולא האחרת"
+        "diyuk_phrase_he": "דמשמע זו ולא האחרת",
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "במאמר מודגש הדיוק המילולי \"דמשמע זו ולא האחרת\", ואילו בנוסח הסטנדרטי לא נמצא ביטוי זה בלשונו."
       },
       "verification": {
         "status": "verified_exact",
@@ -992,7 +987,14 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 1186,
+          "char_end": 1206,
+          "exact_text": "זרח בחושך אור לישרים"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5676-05-s04-02",
@@ -1055,43 +1057,12 @@
       "unresolved_source_id": "unres-cit-chanukah-5676-05-s04-03"
     },
     {
-      "citation_id": "cit-chanukah-5676-05-s04-05",
+      "citation_id": "cit-chanukah-5676-05-s04-06",
       "seg_index": 4,
       "source_anchor": {
         "char_start": 682,
         "char_end": 701,
         "exact_text": "ויברח משה מפני פרעה"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "שמות ב׳:ט״ו",
-      "sefaria_ref": "Exodus 2:15",
-      "sefaria_url": "https://www.sefaria.org/Exodus_2.15",
-      "canonical_excerpt_he": "וַיִּשְׁמַ֤ע פַּרְעֹה֙ אֶת־הַדָּבָ֣ר הַזֶּ֔ה וַיְבַקֵּ֖שׁ לַהֲרֹ֣ג אֶת־מֹשֶׁ֑ה וַיִּבְרַ֤ח מֹשֶׁה֙ מִפְּנֵ֣י פַרְעֹ֔ה וַיֵּ֥שֶׁב בְּאֶֽרֶץ־מִדְיָ֖ן וַיֵּ֥שֶׁב עַֽל־הַבְּאֵֽר׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-chanukah-5676-05-s04-05"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
-      "citation_id": "cit-chanukah-5676-05-s04-06",
-      "seg_index": 4,
-      "source_anchor": {
-        "char_start": 718,
-        "char_end": 735,
-        "exact_text": "לוישב משה על הבאר"
       },
       "category": "tanach",
       "citation_mode": "paraphrase",
@@ -1114,38 +1085,14 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
-      "citation_id": "cit-chanukah-5676-05-s04-08",
-      "seg_index": 4,
-      "source_anchor": {
-        "char_start": 1186,
-        "char_end": 1206,
-        "exact_text": "זרח בחושך אור לישרים"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "תהלים קי״ב:ד׳",
-      "sefaria_ref": "Psalms 112:4",
-      "sefaria_url": "https://www.sefaria.org/Psalms_112.4",
-      "canonical_excerpt_he": "זָ֘רַ֤ח בַּחֹ֣שֶׁךְ א֭וֹר לַיְשָׁרִ֑ים חַנּ֖וּן וְרַח֣וּם וְצַדִּֽיק׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-chanukah-5676-05-s04-08"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 718,
+          "char_end": 735,
+          "exact_text": "לוישב משה על הבאר"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5676-05-s04-09",

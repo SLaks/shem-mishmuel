@@ -665,8 +665,9 @@
       "canonical_excerpt_he": "אָמַר רַב הוּנָא: הָרָגִיל בְּנֵר הָוְיִין לֵיהּ בָּנִים תַּלְמִידֵי חֲכָמִים. הַזָּהִיר בִּמְזוּזָה — זוֹכֶה לְדִירָה נָאָה. הַזָּהִיר בְּצִיצִית — זוֹכֶה לְטַלִּית נָאָה. הַזָּהִיר בְּקִידּוּשׁ הַיּוֹם — זוֹכֶה וּמְמַלֵּא גַּרְבֵי יַיִן. רַב הוּנָא הֲוָה רְגִיל דַּהֲוָה חָלֵיף וְתָנֵי אַפִּתְחָא דְרַבִּי אָבִין נַגָּרָא. חֲזָא דַּהֲוָה רְגִיל בִּשְׁרָגֵי טוּבָא, אֲמַר: תְּרֵי גַּבְרֵי רַבְרְבֵי נָפְקִי מֵהָכָא. נָפְקִי מִינַּיְיהוּ רַב אִידִי בַּר אָבִין וְרַב חִיָּיא בַּר אָבִין. רַב חִסְדָּא הֲוָה רְגִיל דַּהֲוָה חָלֵיף וְתָנֵי אַפִּיתְחָא דְּבֵי...",
       "diyuk_check": {
         "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "לשון הרגיל בנר"
+        "diyuk_phrase_he": "לשון הרגיל בנר",
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "במאמר מודגש הדיוק המילולי \"לשון הרגיל בנר\", ואילו בנוסח הסטנדרטי לא נמצא ביטוי זה בלשונו."
       },
       "verification": {
         "status": "verified_exact",
@@ -678,38 +679,14 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://www.sefaria.org"
-    },
-    {
-      "citation_id": "cit-chanukah-5674-03-s02-03",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 117,
-        "char_end": 147,
-        "exact_text": "הזהיר במזוזה הזהיר בקידוש היום"
-      },
-      "category": "bavli",
-      "citation_mode": "paraphrase",
-      "usage_role": "kushya_target",
-      "display_ref_he": "שבת כ״ג ע״ב",
-      "sefaria_ref": "Shabbat 23b:4",
-      "sefaria_url": "https://www.sefaria.org/Shabbat_23b.4",
-      "canonical_excerpt_he": "...הָרָגִיל בְּנֵר הָוְיִין לֵיהּ בָּנִים תַּלְמִידֵי חֲכָמִים. הַזָּהִיר בִּמְזוּזָה — זוֹכֶה לְדִירָה נָאָה. הַזָּהִיר בְּצִיצִית — זוֹכֶה לְטַלִּית נָאָה. הַזָּהִיר בְּקִידּוּשׁ הַיּוֹם — זוֹכֶה וּמְמַלֵּא גַּרְבֵי יַיִן. רַב הוּנָא הֲוָה רְגִיל דַּהֲוָה חָלֵיף וְתָנֵי אַפִּתְחָא דְרַבִּי אָבִין נַגָּרָא. חֲזָא דַּהֲוָה רְגִיל בִּשְׁרָגֵי טוּבָא, אֲמַר: תְּרֵי גַּבְרֵי רַבְרְבֵי נָפְקִי מֵהָכָא. נָפְקִי מִינַּיְיהוּ רַב אִידִי בַּר אָבִין וְרַב חִיָּיא בַּר אָבִין. רַב חִסְדָּא הֲוָה רְגִיל דַּהֲוָה חָלֵיף וְתָנֵי אַפִּיתְחָא דְּבֵי נָשָׁא דְּרַב...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5674-03-s02-03"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://www.sefaria.org"
+      "source_version_url": "https://www.sefaria.org",
+      "extra_anchors": [
+        {
+          "char_start": 117,
+          "char_end": 147,
+          "exact_text": "הזהיר במזוזה הזהיר בקידוש היום"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5674-03-s02-04",
@@ -803,10 +780,17 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 742,
+          "char_end": 755,
+          "exact_text": "חלק אלקי ממעל"
+        }
+      ]
     },
     {
-      "citation_id": "cit-chanukah-5674-03-s02-08",
+      "citation_id": "cit-chanukah-5674-03-s02-09",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 497,
@@ -821,20 +805,29 @@
       "sefaria_url": "https://www.sefaria.org/Yoma_39a_2",
       "canonical_excerpt_he": "תָּנָא דְּבֵי רַבִּי יִשְׁמָעֵאל: עֲבֵירָה מְטַמְטֶמֶת לִבּוֹ שֶׁל אָדָם, שֶׁנֶּאֱמַר: ״וְלֹא תִטַּמְּאוּ בָּהֶם וְנִטְמֵתֶם בָּם״, אַל תִּקְרֵי ״וְנִטְמֵאתֶם״, אֶלָּא: ״וְנִטַּמְטֵם״.",
       "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_he": "טומאה מלשון טמטום",
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "במאמר מודגש הדיוק המילולי \"טומאה מלשון טמטום\", ואילו בנוסח הסטנדרטי לא נמצא ביטוי זה בלשונו."
       },
       "verification": {
         "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-chanukah-5674-03-s02-08"
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5674-03-s02-09"
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "extra_anchors": [
+        {
+          "char_start": 559,
+          "char_end": 597,
+          "exact_text": "כבש\"ס אל תקרא ונטמאתם בם אלא ונטמתם בם"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5674-03-s02-10",
@@ -861,70 +854,6 @@
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
         "audit_id": "aud-cit-chanukah-5674-03-s02-10"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
-      "citation_id": "cit-chanukah-5674-03-s02-09",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 559,
-        "char_end": 597,
-        "exact_text": "כבש\"ס אל תקרא ונטמאתם בם אלא ונטמתם בם"
-      },
-      "category": "bavli",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "יומא ל״ט ע״א",
-      "sefaria_ref": "Yoma 39a 2",
-      "sefaria_url": "https://www.sefaria.org/Yoma_39a_2",
-      "canonical_excerpt_he": "תָּנָא דְּבֵי רַבִּי יִשְׁמָעֵאל: עֲבֵירָה מְטַמְטֶמֶת לִבּוֹ שֶׁל אָדָם, שֶׁנֶּאֱמַר: ״וְלֹא תִטַּמְּאוּ בָּהֶם וְנִטְמֵתֶם בָּם״, אַל תִּקְרֵי ״וְנִטְמֵאתֶם״, אֶלָּא: ״וְנִטַּמְטֵם״.",
-      "diyuk_check": {
-        "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "טומאה מלשון טמטום"
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5674-03-s02-09"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
-    },
-    {
-      "citation_id": "cit-chanukah-5674-03-s02-11",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 742,
-        "char_end": 755,
-        "exact_text": "חלק אלקי ממעל"
-      },
-      "category": "tanach",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "איוב ל״א:ב׳",
-      "sefaria_ref": "Job 31:2",
-      "sefaria_url": "https://www.sefaria.org/Job_31.2",
-      "canonical_excerpt_he": "וּמֶ֤ה חֵ֣לֶק אֱל֣וֹהַּ מִמָּ֑עַל וְֽנַחֲלַ֥ת שַׁ֝דַּ֗י מִמְּרֹמִֽים׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "בפסוק באיוב כתוב \"חלק אלוה ממעל\" (ולא \"חלק אלקי ממעל\"), והשם משמואל משתמש בביטוי המושאל מן הפסוק במשמעות נשמת ישראל."
-      },
-      "verification": {
-        "status": "verified_girsa_variant",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.89,
-        "audit_id": "aud-cit-chanukah-5674-03-s02-11"
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -1071,8 +1000,9 @@
       "canonical_excerpt_he": "אִם־תָּשִׁ֤יב מִשַּׁבָּת֙ רַגְלֶ֔ךָ עֲשׂ֥וֹת חֲפָצֶ֖ךָ בְּי֣וֹם קׇדְשִׁ֑י וְקָרָ֨אתָ לַשַּׁבָּ֜ת עֹ֗נֶג לִקְד֤וֹשׁ יְהֹוָה֙ מְכֻבָּ֔ד וְכִבַּדְתּוֹ֙ מֵעֲשׂ֣וֹת דְּרָכֶ֔יךָ מִמְּצ֥וֹא חֶפְצְךָ֖ וְדַבֵּ֥ר דָּבָֽר׃",
       "diyuk_check": {
         "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "רגליך - הרגל שלך"
+        "diyuk_phrase_he": "רגליך - הרגל שלך",
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "במאמר מודגש הדיוק המילולי \"רגליך - הרגל שלך\", ואילו בנוסח הסטנדרטי לא נמצא ביטוי זה בלשונו."
       },
       "verification": {
         "status": "verified_exact",
@@ -1115,7 +1045,17 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-chanukah-5674-03-s03-02",
+          "sefaria_ref": "External:אבני נזר",
+          "display_he": "אבני נזר",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-cit-chanukah-5674-03-s03-02"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5674-03-s03-02",
@@ -1144,7 +1084,16 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5674-03-s03-02"
+      "unresolved_source_id": "unres-cit-chanukah-5674-03-s03-02",
+      "chain_children": [
+        {
+          "citation_id": "cit-chanukah-5674-03-s03-03",
+          "sefaria_ref": "Isaiah 29:13",
+          "display_he": "ישעיהו כ״ט:י״ג",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5674-03-s04-01",

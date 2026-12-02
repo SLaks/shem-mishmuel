@@ -235,7 +235,7 @@
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "בראשית רבה פ״ה:א׳–ב׳",
       "sefaria_ref": "Bereshit Rabbah 85:1-2",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_85.1",
@@ -273,8 +273,9 @@
       "canonical_excerpt_he": "בַּיּ֣וֹם הַשְּׁלִישִׁ֗י וַיִּשָּׂ֨א אַבְרָהָ֧ם אֶת־עֵינָ֛יו וַיַּ֥רְא אֶת־הַמָּק֖וֹם מֵרָחֹֽק׃",
       "diyuk_check": {
         "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "מרחוק כי ניטלו מדרגותיו"
+        "diyuk_phrase_he": "מרחוק כי ניטלו מדרגותיו",
+        "diyuk_phrase_in_sefaria": false,
+        "girsa_variant_note_he": "במאמר מודגש הדיוק המילולי \"מרחוק כי ניטלו מדרגותיו\", ואילו בנוסח הסטנדרטי לא נמצא ביטוי זה בלשונו."
       },
       "verification": {
         "status": "verified_exact",
@@ -286,7 +287,17 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5671-01-s08-02",
+          "sefaria_ref": "External:אבני נזר",
+          "display_he": "אבני נזר",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-cit-vayeshev-5671-01-s08-02"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s08-02",
@@ -315,7 +326,16 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-vayeshev-5671-01-s08-02"
+      "unresolved_source_id": "unres-cit-vayeshev-5671-01-s08-02",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5671-01-s08-03",
+          "sefaria_ref": "Genesis 22:4",
+          "display_he": "בראשית כ״ב:ד׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     }
   ],
   "parallels": [

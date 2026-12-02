@@ -669,7 +669,7 @@
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "בראשית רבה מ״ד:י״ז",
       "sefaria_ref": "Bereshit Rabbah 44:17",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_44.17",
@@ -692,43 +692,12 @@
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
     },
     {
-      "citation_id": "cit-chanukah-5679-01-s02-04",
+      "citation_id": "cit-chanukah-5679-01-s02-05",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 437,
         "char_end": 455,
         "exact_text": "לא ראו איש את אחיו"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "שמות י׳:כ״ג",
-      "sefaria_ref": "Exodus 10:23",
-      "sefaria_url": "https://www.sefaria.org/Exodus_10.23",
-      "canonical_excerpt_he": "לֹֽא־רָא֞וּ אִ֣ישׁ אֶת־אָחִ֗יו וְלֹא־קָ֛מוּ אִ֥ישׁ מִתַּחְתָּ֖יו שְׁלֹ֣שֶׁת יָמִ֑ים וּֽלְכׇל־בְּנֵ֧י יִשְׂרָאֵ֛ל הָ֥יָה א֖וֹר בְּמוֹשְׁבֹתָֽם׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-chanukah-5679-01-s02-04"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
-      "citation_id": "cit-chanukah-5679-01-s02-05",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 487,
-        "char_end": 505,
-        "exact_text": "שלא קמו איש מתחתיו"
       },
       "category": "tanach",
       "citation_mode": "paraphrase",
@@ -752,7 +721,14 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 487,
+          "char_end": 505,
+          "exact_text": "שלא קמו איש מתחתיו"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5679-01-s02-06",

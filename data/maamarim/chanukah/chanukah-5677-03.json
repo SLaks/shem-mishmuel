@@ -604,7 +604,7 @@
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "פסיקתא רבתי ח׳:א׳",
       "sefaria_ref": "Pesikta Rabbati 8:1",
       "sefaria_url": "https://www.sefaria.org/Pesikta_Rabbati_8.1",
@@ -624,7 +624,16 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "OYW",
-      "source_version_url": "http://mobile.tora.ws/"
+      "source_version_url": "http://mobile.tora.ws/",
+      "chain_children": [
+        {
+          "citation_id": "cit-chanukah-5677-03-s02-02",
+          "sefaria_ref": "Zephaniah 1:12",
+          "display_he": "צפניה א׳:י״ב",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5677-03-s02-02",
@@ -655,7 +664,23 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 1046,
+          "char_end": 1067,
+          "exact_text": "אחפש את ירושלים בנרות"
+        }
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-chanukah-5677-03-s02-01",
+          "sefaria_ref": "Pesikta Rabbati 8:1",
+          "display_he": "פסיקתא רבתי ח׳:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5677-03-s02-03",
@@ -781,7 +806,14 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 1093,
+          "char_end": 1114,
+          "exact_text": "ושמש צדקה מרפא בכנפי'"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5677-03-s02-08",
@@ -838,68 +870,6 @@
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5677-03-s02-09"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
-      "citation_id": "cit-chanukah-5677-03-s02-10",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 1046,
-        "char_end": 1067,
-        "exact_text": "אחפש את ירושלים בנרות"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "צפניה א׳:י״ב",
-      "sefaria_ref": "Zephaniah 1:12",
-      "sefaria_url": "https://www.sefaria.org/Zephaniah_1.12",
-      "canonical_excerpt_he": "וְהָיָה֙ בָּעֵ֣ת הַהִ֔יא אֲחַפֵּ֥שׂ אֶת־יְרוּשָׁלַ֖͏ִם בַּנֵּר֑וֹת וּפָקַדְתִּ֣י עַל־הָאֲנָשִׁ֗ים הַקֹּֽפְאִים֙ עַל־שִׁמְרֵיהֶ֔ם הָאֹֽמְרִים֙ בִּלְבָבָ֔ם לֹא־יֵיטִ֥יב יְהֹוָ֖ה וְלֹ֥א יָרֵֽעַ׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5677-03-s02-10"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
-      "citation_id": "cit-chanukah-5677-03-s02-11",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 1093,
-        "char_end": 1114,
-        "exact_text": "ושמש צדקה מרפא בכנפי'"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "מלאכי ג׳:כ׳",
-      "sefaria_ref": "Malachi 3:20",
-      "sefaria_url": "https://www.sefaria.org/Malachi_3.20",
-      "canonical_excerpt_he": "וְזָרְחָ֨ה לָכֶ֜ם יִרְאֵ֤י שְׁמִי֙ שֶׁ֣מֶשׁ צְדָקָ֔ה וּמַרְפֵּ֖א בִּכְנָפֶ֑יהָ וִיצָאתֶ֥ם וּפִשְׁתֶּ֖ם כְּעֶגְלֵ֥י מַרְבֵּֽק׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5677-03-s02-11"
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -967,7 +937,40 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 432,
+          "char_end": 454,
+          "exact_text": "מה בצע כי שמרנו משמרתו"
+        },
+        {
+          "char_start": 519,
+          "char_end": 549,
+          "exact_text": "וכי הלכנו קדרנית מפני ה' צבאות"
+        },
+        {
+          "char_start": 1143,
+          "char_end": 1165,
+          "exact_text": "וכי הלכנו קדורנית וגו'"
+        }
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-chanukah-5677-03-s03-05",
+          "sefaria_ref": "Targum Jonathan on Malachi 3:14",
+          "display_he": "תרגום יונתן על מלאכי ג׳:י״ד",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-chanukah-5677-03-s03-07",
+          "sefaria_ref": "Rashi on Malachi 3:14:2",
+          "display_he": "רש\"י על מלאכי ג׳:י״ד:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5677-03-s03-03",
@@ -993,37 +996,6 @@
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5677-03-s03-03"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
-      "citation_id": "cit-chanukah-5677-03-s03-04",
-      "seg_index": 3,
-      "source_anchor": {
-        "char_start": 432,
-        "char_end": 454,
-        "exact_text": "מה בצע כי שמרנו משמרתו"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "מלאכי ג׳:י״ד",
-      "sefaria_ref": "Malachi 3:14",
-      "sefaria_url": "https://www.sefaria.org/Malachi_3.14",
-      "canonical_excerpt_he": "אֲמַרְתֶּ֕ם שָׁ֖וְא עֲבֹ֣ד אֱלֹהִ֑ים וּמַה־בֶּ֗צַע כִּ֤י שָׁמַ֙רְנוּ֙ מִשְׁמַרְתּ֔וֹ וְכִ֤י הָלַ֙כְנוּ֙ קְדֹ֣רַנִּ֔ית מִפְּנֵ֖י יְהֹוָ֥ה צְבָאֽוֹת׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-chanukah-5677-03-s03-04"
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -1060,38 +1032,23 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Mikraot Gedolot",
-      "source_version_url": "https://www.sefaria.org"
-    },
-    {
-      "citation_id": "cit-chanukah-5677-03-s03-06",
-      "seg_index": 3,
-      "source_anchor": {
-        "char_start": 519,
-        "char_end": 549,
-        "exact_text": "וכי הלכנו קדרנית מפני ה' צבאות"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "מלאכי ג׳:י״ד",
-      "sefaria_ref": "Malachi 3:14",
-      "sefaria_url": "https://www.sefaria.org/Malachi_3.14",
-      "canonical_excerpt_he": "אֲמַרְתֶּ֕ם שָׁ֖וְא עֲבֹ֣ד אֱלֹהִ֑ים וּמַה־בֶּ֗צַע כִּ֤י שָׁמַ֙רְנוּ֙ מִשְׁמַרְתּ֔וֹ וְכִ֤י הָלַ֙כְנוּ֙ קְדֹ֣רַנִּ֔ית מִפְּנֵ֖י יְהֹוָ֥ה צְבָאֽוֹת׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-chanukah-5677-03-s03-06"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://www.sefaria.org",
+      "extra_anchors": [
+        {
+          "char_start": 598,
+          "char_end": 620,
+          "exact_text": "וכן בתרגום במכיכות רוח"
+        }
+      ],
+      "chain_children": [
+        {
+          "citation_id": "cit-chanukah-5677-03-s03-02",
+          "sefaria_ref": "Malachi 3:14",
+          "display_he": "מלאכי ג׳:י״ד",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5677-03-s03-07",
@@ -1122,38 +1079,16 @@
       "source_license": "CC0",
       "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/"
-    },
-    {
-      "citation_id": "cit-chanukah-5677-03-s03-08",
-      "seg_index": 3,
-      "source_anchor": {
-        "char_start": 598,
-        "char_end": 620,
-        "exact_text": "וכן בתרגום במכיכות רוח"
-      },
-      "category": "rishonim",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "תרגום יונתן על מלאכי ג׳:י״ד",
-      "sefaria_ref": "Targum Jonathan on Malachi 3:14",
-      "sefaria_url": "https://www.sefaria.org/Targum_Jonathan_on_Malachi_3.14",
-      "canonical_excerpt_he": "אֲמַרְתּוּן לָא לַהֲנָאָה מַן דְפָלַח קֳדָם יְיָ וּמַה מָמוֹן נִתְהֲנֵי לְנָא אֲרֵי נְטַרְנָא מַטְרַת מֵימְרֵיהּ וַאֲרֵי הֲלֵכְנָא בְּמַכִּיכוּת רוּחַ מִן קֳדָם יְיָ צְבָאוֹת:",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5677-03-s03-08"
-      },
-      "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Mikraot Gedolot",
-      "source_version_url": "https://www.sefaria.org"
+      "source_version_url": "https://www.sefaria.org/",
+      "chain_children": [
+        {
+          "citation_id": "cit-chanukah-5677-03-s03-02",
+          "sefaria_ref": "Malachi 3:14",
+          "display_he": "מלאכי ג׳:י״ד",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5677-03-s03-09",
@@ -1279,37 +1214,6 @@
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "OYW",
       "source_version_url": "http://mobile.tora.ws/"
-    },
-    {
-      "citation_id": "cit-chanukah-5677-03-s03-14",
-      "seg_index": 3,
-      "source_anchor": {
-        "char_start": 1143,
-        "char_end": 1165,
-        "exact_text": "וכי הלכנו קדורנית וגו'"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "מלאכי ג׳:י״ד",
-      "sefaria_ref": "Malachi 3:14",
-      "sefaria_url": "https://www.sefaria.org/Malachi_3.14",
-      "canonical_excerpt_he": "אֲמַרְתֶּ֕ם שָׁ֖וְא עֲבֹ֣ד אֱלֹהִ֑ים וּמַה־בֶּ֗צַע כִּ֤י שָׁמַ֙רְנוּ֙ מִשְׁמַרְתּ֔וֹ וְכִ֤י הָלַ֙כְנוּ֙ קְדֹ֣רַנִּ֔ית מִפְּנֵ֖י יְהֹוָ֥ה צְבָאֽוֹת׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-chanukah-5677-03-s03-14"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     }
   ],
   "parallels": [

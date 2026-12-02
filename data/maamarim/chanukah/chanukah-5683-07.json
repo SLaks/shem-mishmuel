@@ -403,8 +403,8 @@
       "canonical_excerpt_he": "וכיצד מברכין ביום ראשון המדליק מברך שלש והרואה מברך שתים בא\"י אשר קדשנו במצותיו וצונו להדליק נר ואומר הנרות האלו אנו מדליקין על הישועות ועל הניסים ועל הנפלאות אשר עשית לאבותינו ע\"י כהניך הקדושים וכל (מצות) שמונת ימי חנוכה הנרות האלו קודש ואין לנו רשות להשתמש בהן אלא לראותן בלבד כדי להודות לשמך על נפלאותיך ועל נסיך ועל ישועתך בא\"י שהחיינו ואומר שעשה נסים לאבותינו אלו למדליק אבל לרואה אינו אומר ביום ראשון אלא שתים שהחיינו ושעשה מכאן ואילך [המדליק] מברך להדליק ושעשה והרואה אומר (אשר עשה) [שעשה] נסים:",
       "diyuk_check": {
         "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
         "diyuk_phrase_he": "קודש הם ולא קדושים",
+        "diyuk_phrase_in_sefaria": false,
         "girsa_variant_note_he": "במסכת סופרים בספריא הנוסח הוא 'וכל (מצות) שמונת ימי חנוכה הנרות האלו קודש' ('האלו' במקום 'הללו' ובלא תיבת 'הם'), אך עיקר הדיוק שנקראו 'קודש' ולא 'קדושים' מתקיים."
       },
       "verification": {
@@ -417,7 +417,14 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tractate_Soferim_20.6"
+      "source_version_url": "https://www.sefaria.org/Tractate_Soferim_20.6",
+      "extra_anchors": [
+        {
+          "char_start": 587,
+          "char_end": 625,
+          "exact_text": "וכל שמונת ימי חנוכה הנרות הללו קודש הם"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5683-07-s02-04",
@@ -449,38 +456,6 @@
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Venice 1545",
       "source_version_url": "http://he.wikisource.org/wiki/%D7%A1%D7%A4%D7%A8%D7%90"
-    },
-    {
-      "citation_id": "cit-chanukah-5683-07-s02-05",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 587,
-        "char_end": 625,
-        "exact_text": "וכל שמונת ימי חנוכה הנרות הללו קודש הם"
-      },
-      "category": "bavli",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "מסכת סופרים כ׳:ו׳",
-      "sefaria_ref": "Tractate Soferim 20:6",
-      "sefaria_url": "https://www.sefaria.org/Tractate_Soferim_20.6",
-      "canonical_excerpt_he": "וכיצד מברכין ביום ראשון המדליק מברך שלש והרואה מברך שתים בא\"י אשר קדשנו במצותיו וצונו להדליק נר ואומר הנרות האלו אנו מדליקין על הישועות ועל הניסים ועל הנפלאות אשר עשית לאבותינו ע\"י כהניך הקדושים וכל (מצות) שמונת ימי חנוכה הנרות האלו קודש ואין לנו רשות להשתמש בהן אלא לראותן בלבד כדי להודות לשמך על נפלאותיך ועל נסיך ועל ישועתך בא\"י שהחיינו ואומר שעשה נסים לאבותינו אלו למדליק אבל לרואה אינו אומר ביום ראשון אלא שתים שהחיינו ושעשה מכאן ואילך [המדליק] מברך להדליק ושעשה והרואה אומר (אשר עשה) [שעשה] נסים:",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "במסכת סופרים: 'וכל (מצות) שמונת ימי חנוכה הנרות האלו קודש' (ללא 'הם', ו'האלו' במקום 'הללו')."
-      },
-      "verification": {
-        "status": "verified_girsa_variant",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.89,
-        "audit_id": "aud-cit-chanukah-5683-07-s02-05"
-      },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tractate_Soferim_20.6"
     },
     {
       "citation_id": "cit-chanukah-5683-07-s02-06",

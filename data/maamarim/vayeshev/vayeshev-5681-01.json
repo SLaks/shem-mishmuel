@@ -2062,7 +2062,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "בראשית ל״ז:א׳",
       "sefaria_ref": "Genesis 37:1",
       "sefaria_url": "https://www.sefaria.org/Genesis_37.1",
@@ -2144,7 +2144,16 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5681-01-s02-05",
+          "sefaria_ref": "Genesis 37:2",
+          "display_he": "בראשית ל״ז:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s02-05",
@@ -2175,7 +2184,16 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5681-01-s02-04",
+          "sefaria_ref": "Rashi on Genesis 37:2:2",
+          "display_he": "רש\"י על בראשית ל״ז:ב׳:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s02-06",
@@ -2250,23 +2268,27 @@
       "category": "rishonim",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "הגדה של פסח (אנוס על פי הדיבור)",
-      "sefaria_ref": "External:הגדה של פסח (אנוס על פי הדיבור)",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
+      "display_ref_he": "שמחת הרגל על הגדה של פסח, מגיד, ארמי אבד אבי ג׳:א׳",
+      "sefaria_ref": "Simchat HaRegel on Pesach Haggadah, Magid, First Fruits Declaration 3:1",
+      "sefaria_url": "https://www.sefaria.org/Simchat_HaRegel_on_Pesach_Haggadah,_Magid,_First_Fruits_Declaration_3.1",
+      "canonical_excerpt_he": "וַיֵרֶד מִצְרַיְמָה - אָנוּס עַל פִּי הַדִּבּוּר. וירד מצרימה אנוס על פי הדיבור. אפשר דבא לישב חקירה אח' דכמה תירוצים נאמרו למצוא חשבון קץ שנה החסרים מגלות מצרים שלא ישבו אלא רד\"ו ואעיקרא איך אמרו דישבו רד\"ו והלא כל אותם שנים שחי יעקב אע\"ה בארץ מצרים היה כמלך ולא היה לו בכל ימי חייו חיים טובים בהשקט ושלוה כאותם שנים וכן כל ימי השבטים לא התחיל הגלות כמשז\"ל והיו שקטים ושנאנים מסובין אתכא אין מחסור כל דבר הלזה יקרא גלות לז\"א וירד מצרימה אנוס על פי הדיבור כי כל שלות העה\"ז והעושר והכבוד כקש נחשבו תחת לאיש משכיל ק\"ו לבחיר שבאבות ושבטי יה ואלמלא גזרת ה' כשראו...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.5,
+        "confidence": 0.85,
         "audit_id": "aud-cit-vayeshev-5681-01-s03-01"
       },
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-vayeshev-5681-01-s03-01"
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_url": "https://www.sefaria.org/Simchat_HaRegel_on_Pesach_Haggadah,_Magid,_First_Fruits_Declaration_3.1",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Otzar Perushei Ha-haggadah, Chida. Jerusalem, 1959",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001156940"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s03-02",
@@ -2403,23 +2425,27 @@
       "category": "rishonim",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "הגדה של פסח (אנוס על פי הדיבור)",
-      "sefaria_ref": "External:הגדה של פסח (אנוס על פי הדיבור)",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
+      "display_ref_he": "ביאור הריטב\"א על הגדה של פסח, מגיד, ארמי אבד אבי ג׳:ב׳",
+      "sefaria_ref": "Commentary of Ritva on Pesach Haggadah, Magid, First Fruits Declaration 3:2",
+      "sefaria_url": "https://www.sefaria.org/Commentary_of_Ritva_on_Pesach_Haggadah,_Magid,_First_Fruits_Declaration_3.2",
+      "canonical_excerpt_he": "ואמרו אנוס על פי הדיבור, כי היה יודע הגזירה הבאה ואעפ\"כ לא שב לאחור.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.5,
+        "confidence": 1.0,
         "audit_id": "aud-cit-vayeshev-5681-01-s03-06"
       },
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-vayeshev-5681-01-s03-06"
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_url": "https://www.sefaria.org/Commentary_of_Ritva_on_Pesach_Haggadah,_Magid,_First_Fruits_Declaration_3.2",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Ritva's Commentary -- Wikisource",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%94%D7%92%D7%93%D7%94_%D7%A9%D7%9C_%D7%A4%D7%A1%D7%97_%D7%A8%D7%99%D7%98%D7%91%22%D7%90"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s04-01",
@@ -2451,7 +2477,16 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5681-01-s04-02",
+          "sefaria_ref": "Rashi on Bereshit Rabbah 84:17:6",
+          "display_he": "רש\"י על בראשית רבה פ״ד:י״ז:ו׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s04-02",
@@ -2461,26 +2496,39 @@
         "char_end": 219,
         "exact_text": "וברש\"י אף זה שהוציא עלינו דבה נמכרנו לעבד"
       },
-      "category": "acharonim_chassidus",
+      "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "פירוש רש\"י על בראשית רבה",
-      "sefaria_ref": "External:פירוש רש\"י על בראשית רבה",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
+      "display_ref_he": "רש\"י על בראשית רבה פ״ד:י״ז:ו׳",
+      "sefaria_ref": "Rashi on Bereshit Rabbah 84:17:6",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Bereshit_Rabbah_84.17.6",
+      "canonical_excerpt_he": "כנען שחטא לא לעבד נתקלל אף זה שהוציא עלינו דבה נמכרנו לעבד:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.5,
+        "confidence": 1.0,
         "audit_id": "aud-cit-vayeshev-5681-01-s04-02"
       },
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-vayeshev-5681-01-s04-02"
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_url": "https://www.sefaria.org/Rashi_on_Bereshit_Rabbah_84.17.6",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Midrash Rabbah, Vilna, 1878",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001987091/NLI",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5681-01-s04-01",
+          "sefaria_ref": "Bereshit Rabbah 84:17",
+          "display_he": "בראשית רבה פ״ד:י״ז",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s04-03",
@@ -2789,38 +2837,14 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
-      "citation_id": "cit-vayeshev-5681-01-s09-02",
-      "seg_index": 9,
-      "source_anchor": {
-        "char_start": 111,
-        "char_end": 123,
-        "exact_text": "שה' אנה לידו"
-      },
-      "category": "tanach",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "שמות כ״א:י״ג",
-      "sefaria_ref": "Exodus 21:13",
-      "sefaria_url": "https://www.sefaria.org/Exodus_21.13",
-      "canonical_excerpt_he": "וַאֲשֶׁר֙ לֹ֣א צָדָ֔ה וְהָאֱלֹהִ֖ים אִנָּ֣ה לְיָד֑וֹ וְשַׂמְתִּ֤י לְךָ֙ מָק֔וֹם אֲשֶׁ֥ר יָנ֖וּס שָֽׁמָּה׃ {ס}",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5681-01-s09-02"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 111,
+          "char_end": 123,
+          "exact_text": "שה' אנה לידו"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s10-01",
@@ -2958,23 +2982,36 @@
       "category": "rishonim",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "הגדה של פסח (אנוס על פי הדיבור)",
-      "sefaria_ref": "External:הגדה של פסח (אנוס על פי הדיבור)",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
+      "display_ref_he": "ביאור הריטב\"א על הגדה של פסח, מגיד, ארמי אבד אבי ג׳:ב׳",
+      "sefaria_ref": "Commentary of Ritva on Pesach Haggadah, Magid, First Fruits Declaration 3:2",
+      "sefaria_url": "https://www.sefaria.org/Commentary_of_Ritva_on_Pesach_Haggadah,_Magid,_First_Fruits_Declaration_3.2",
+      "canonical_excerpt_he": "ואמרו אנוס על פי הדיבור, כי היה יודע הגזירה הבאה ואעפ\"כ לא שב לאחור.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.5,
+        "confidence": 1.0,
         "audit_id": "aud-cit-vayeshev-5681-01-s11-02"
       },
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-vayeshev-5681-01-s11-02"
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_url": "https://www.sefaria.org/Commentary_of_Ritva_on_Pesach_Haggadah,_Magid,_First_Fruits_Declaration_3.2",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Ritva's Commentary -- Wikisource",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%94%D7%92%D7%93%D7%94_%D7%A9%D7%9C_%D7%A4%D7%A1%D7%97_%D7%A8%D7%99%D7%98%D7%91%22%D7%90",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5681-01-s11-03",
+          "sefaria_ref": "Exodus 21:13",
+          "display_he": "שמות כ״א:י״ג",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s11-03",
@@ -3005,10 +3042,26 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 756,
+          "char_end": 771,
+          "exact_text": "האלקים אנה לידו"
+        }
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5681-01-s11-02",
+          "sefaria_ref": "Commentary of Ritva on Pesach Haggadah, Magid, First Fruits Declaration 3:2",
+          "display_he": "ביאור הריטב\"א על הגדה של פסח, מגיד, ארמי אבד אבי ג׳:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
-      "citation_id": "cit-vayeshev-5681-01-s11-04",
+      "citation_id": "cit-vayeshev-5681-01-s11-08",
       "seg_index": 11,
       "source_anchor": {
         "char_start": 249,
@@ -3028,15 +3081,36 @@
       },
       "verification": {
         "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5681-01-s11-04"
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5681-01-s11-08"
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 876,
+          "char_end": 890,
+          "exact_text": "שכתוב והוא נער"
+        },
+        {
+          "char_start": 2103,
+          "char_end": 2124,
+          "exact_text": "ויבא יוסף את דבתם רעה"
+        }
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5681-01-s11-09",
+          "sefaria_ref": "Rashi on Genesis 37:2:2",
+          "display_he": "רש\"י על בראשית ל״ז:ב׳:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s11-05",
@@ -3101,68 +3175,6 @@
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
-      "citation_id": "cit-vayeshev-5681-01-s11-07",
-      "seg_index": 11,
-      "source_anchor": {
-        "char_start": 756,
-        "char_end": 771,
-        "exact_text": "האלקים אנה לידו"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "שמות כ״א:י״ג",
-      "sefaria_ref": "Exodus 21:13",
-      "sefaria_url": "https://www.sefaria.org/Exodus_21.13",
-      "canonical_excerpt_he": "וַאֲשֶׁר֙ לֹ֣א צָדָ֔ה וְהָאֱלֹהִ֖ים אִנָּ֣ה לְיָד֑וֹ וְשַׂמְתִּ֤י לְךָ֙ מָק֔וֹם אֲשֶׁ֥ר יָנ֖וּס שָֽׁמָּה׃ {ס}",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5681-01-s11-07"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
-      "citation_id": "cit-vayeshev-5681-01-s11-08",
-      "seg_index": 11,
-      "source_anchor": {
-        "char_start": 876,
-        "char_end": 890,
-        "exact_text": "שכתוב והוא נער"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית ל״ז:ב׳",
-      "sefaria_ref": "Genesis 37:2",
-      "sefaria_url": "https://www.sefaria.org/Genesis_37.2",
-      "canonical_excerpt_he": "אֵ֣לֶּה ׀ תֹּלְד֣וֹת יַעֲקֹ֗ב יוֹסֵ֞ף בֶּן־שְׁבַֽע־עֶשְׂרֵ֤ה שָׁנָה֙ הָיָ֨ה רֹעֶ֤ה אֶת־אֶחָיו֙ בַּצֹּ֔אן וְה֣וּא נַ֗עַר אֶת־בְּנֵ֥י בִלְהָ֛ה וְאֶת־בְּנֵ֥י זִלְפָּ֖ה נְשֵׁ֣י אָבִ֑יו וַיָּבֵ֥א יוֹסֵ֛ף אֶת־דִּבָּתָ֥ם רָעָ֖ה אֶל־אֲבִיהֶֽם׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5681-01-s11-08"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
       "citation_id": "cit-vayeshev-5681-01-s11-09",
       "seg_index": 11,
       "source_anchor": {
@@ -3191,7 +3203,16 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5681-01-s11-08",
+          "sefaria_ref": "Genesis 37:2",
+          "display_he": "בראשית ל״ז:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s11-10",
@@ -3317,37 +3338,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
-    },
-    {
-      "citation_id": "cit-vayeshev-5681-01-s11-15",
-      "seg_index": 11,
-      "source_anchor": {
-        "char_start": 2103,
-        "char_end": 2124,
-        "exact_text": "ויבא יוסף את דבתם רעה"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית ל״ז:ב׳",
-      "sefaria_ref": "Genesis 37:2",
-      "sefaria_url": "https://www.sefaria.org/Genesis_37.2",
-      "canonical_excerpt_he": "אֵ֣לֶּה ׀ תֹּלְד֣וֹת יַעֲקֹ֗ב יוֹסֵ֞ף בֶּן־שְׁבַֽע־עֶשְׂרֵ֤ה שָׁנָה֙ הָיָ֨ה רֹעֶ֤ה אֶת־אֶחָיו֙ בַּצֹּ֔אן וְה֣וּא נַ֗עַר אֶת־בְּנֵ֥י בִלְהָ֛ה וְאֶת־בְּנֵ֥י זִלְפָּ֖ה נְשֵׁ֣י אָבִ֑יו וַיָּבֵ֥א יוֹסֵ֛ף אֶת־דִּבָּתָ֥ם רָעָ֖ה אֶל־אֲבִיהֶֽם׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5681-01-s11-15"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s12-01",
@@ -3532,7 +3522,14 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Gur Aryeh, Machon Yerushalyim, 1989-1995",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001106286/NLI"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001106286/NLI",
+      "extra_anchors": [
+        {
+          "char_start": 956,
+          "char_end": 1015,
+          "exact_text": "שלשה דברים אלו מקלקלים את כללות האדם בגוף ונפש ושכל כבמהר\"ל"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s12-07",
@@ -3565,37 +3562,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "http://sefaria.org"
-    },
-    {
-      "citation_id": "cit-vayeshev-5681-01-s12-08",
-      "seg_index": 12,
-      "source_anchor": {
-        "char_start": 956,
-        "char_end": 1015,
-        "exact_text": "שלשה דברים אלו מקלקלים את כללות האדם בגוף ונפש ושכל כבמהר\"ל"
-      },
-      "category": "maharal",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "גור אריה על בראשית ל״ז:ב׳:ה׳",
-      "sefaria_ref": "Gur Aryeh on Bereishit 37:2:5",
-      "sefaria_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_37.2.5",
-      "canonical_excerpt_he": "...שבו, ולכך נקט אבר מן החי – לאכול כך מן הבהמה אבר החי: ועל ג' דברים אלו אמרו רז\"ל בפרק ב' דמסכת אבות (משנה יא) 'רבי יהושע אומר עין הרע יצר הרע ושנאת הבריות מוציאין את האדם מן העולם'. ורצו בזה כי אלו ג' דברים נקראו 'רע', כי שנאת הבריות שהוא שונא את הבריות הוא בלב רע, כי השנאה הוא בלב, וראוי להוציא את האדם מן העולם, כי השם יתברך שברא את העולם בראו בטוב, דאצל כל אחד נאמר \"כי טוב\" (לעיל א, ד, ועוד), וכאשר נוטה אל הרע יוצא מן מציאות עולם. לכך עין רע, יצר רע, שנאת הבריות בלב רע, מוציאין את האדם מן העולם, שהמציאות הוא טוב, וההעדר הוא רע, לכך הנוטה אל הרע נוטה...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5681-01-s12-08"
-      },
-      "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Gur Aryeh, Machon Yerushalyim, 1989-1995",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001106286/NLI"
     },
     {
       "citation_id": "cit-vayeshev-5681-01-s12-09",

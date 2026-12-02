@@ -551,7 +551,7 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-vayeshev-5683-01-s08-01",
+      "citation_id": "cit-vayeshev-5683-01-s08-03",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 0,
@@ -560,26 +560,43 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "בראשית מ׳:א׳",
       "sefaria_ref": "Genesis 40:1",
       "sefaria_url": "https://www.sefaria.org/Genesis_40.1",
       "canonical_excerpt_he": "וַיְהִ֗י אַחַר֙ הַדְּבָרִ֣ים הָאֵ֔לֶּה חָ֥טְא֛וּ מַשְׁקֵ֥ה מֶֽלֶךְ־מִצְרַ֖יִם וְהָאֹפֶ֑ה לַאֲדֹנֵיהֶ֖ם לְמֶ֥לֶךְ מִצְרָֽיִם׃",
       "diyuk_check": {
-        "has_verbal_diyuk": false,
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_he": "אַחַר֙ הַדְּבָרִ֣ים הָאֵ֔לֶּה",
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
         "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5683-01-s08-01"
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5683-01-s08-03"
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 161,
+          "char_end": 183,
+          "exact_text": "מדכתיב אחר הדברים האלה"
+        }
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5683-01-s08-02",
+          "sefaria_ref": "Rashi on Genesis 40:1:1",
+          "display_he": "רש\"י על בראשית מ׳:א׳:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s08-02",
@@ -611,39 +628,16 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
-    },
-    {
-      "citation_id": "cit-vayeshev-5683-01-s08-03",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 161,
-        "char_end": 183,
-        "exact_text": "מדכתיב אחר הדברים האלה"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "diyuk_wording",
-      "display_ref_he": "בראשית מ׳:א׳",
-      "sefaria_ref": "Genesis 40:1",
-      "sefaria_url": "https://www.sefaria.org/Genesis_40.1",
-      "canonical_excerpt_he": "וַיְהִ֗י אַחַר֙ הַדְּבָרִ֣ים הָאֵ֔לֶּה חָ֥טְא֛וּ מַשְׁקֵ֥ה מֶֽלֶךְ־מִצְרַ֖יִם וְהָאֹפֶ֑ה לַאֲדֹנֵיהֶ֖ם לְמֶ֥לֶךְ מִצְרָֽיִם׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": false,
-        "diyuk_phrase_he": "אַחַר֙ הַדְּבָרִ֣ים הָאֵ֔לֶּה"
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5683-01-s08-03"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5683-01-s08-03",
+          "sefaria_ref": "Genesis 40:1",
+          "display_he": "בראשית מ׳:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s08-04",
@@ -895,7 +889,30 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5683-01-s10-04",
+          "sefaria_ref": "Targum Jonathan on Genesis 41:13",
+          "display_he": "תרגום יונתן על בראשית מ״א:י״ג",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-vayeshev-5683-01-s10-06",
+          "sefaria_ref": "Rashi on Genesis 41:13:1",
+          "display_he": "רש\"י על בראשית מ״א:י״ג:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-vayeshev-5683-01-s10-07",
+          "sefaria_ref": "Ibn Ezra on Genesis 41:13:1",
+          "display_he": "אבן עזרא על בראשית מ״א:י״ג:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s10-04",
@@ -926,7 +943,16 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Targum Jonathan on Genesis",
-      "source_version_url": "http://toratemetfreeware.com/"
+      "source_version_url": "http://toratemetfreeware.com/",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5683-01-s10-03",
+          "sefaria_ref": "Genesis 41:13",
+          "display_he": "בראשית מ״א:י״ג",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s10-06",
@@ -957,7 +983,16 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5683-01-s10-03",
+          "sefaria_ref": "Genesis 41:13",
+          "display_he": "בראשית מ״א:י״ג",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s10-07",
@@ -989,7 +1024,16 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Piotrkow, 1907-1911",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990020973480205171/NLI"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990020973480205171/NLI",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5683-01-s10-03",
+          "sefaria_ref": "Genesis 41:13",
+          "display_he": "בראשית מ״א:י״ג",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s11-01",
@@ -1020,38 +1064,14 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
-      "citation_id": "cit-vayeshev-5683-01-s11-02",
-      "seg_index": 4,
-      "source_anchor": {
-        "char_start": 106,
-        "char_end": 121,
-        "exact_text": "אחר הדברים האלה"
-      },
-      "category": "tanach",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית מ׳:א׳",
-      "sefaria_ref": "Genesis 40:1",
-      "sefaria_url": "https://www.sefaria.org/Genesis_40.1",
-      "canonical_excerpt_he": "וַיְהִ֗י אַחַר֙ הַדְּבָרִ֣ים הָאֵ֔לֶּה חָ֥טְא֛וּ מַשְׁקֵ֥ה מֶֽלֶךְ־מִצְרַ֖יִם וְהָאֹפֶ֑ה לַאֲדֹנֵיהֶ֖ם לְמֶ֥לֶךְ מִצְרָֽיִם׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5683-01-s11-02"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 106,
+          "char_end": 121,
+          "exact_text": "אחר הדברים האלה"
+        }
+      ]
     }
   ],
   "parallels": [

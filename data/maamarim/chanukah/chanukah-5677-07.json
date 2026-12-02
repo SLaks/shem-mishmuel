@@ -623,7 +623,19 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://www.sefaria.org"
+      "source_version_url": "https://www.sefaria.org",
+      "extra_anchors": [
+        {
+          "char_start": 1013,
+          "char_end": 1029,
+          "exact_text": "כבתה אין זקוק לה"
+        },
+        {
+          "char_start": 1463,
+          "char_end": 1479,
+          "exact_text": "כבתה אין זקוק לה"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5677-06-s02-02",
@@ -812,37 +824,6 @@
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
-      "citation_id": "cit-chanukah-5677-06-s02-08",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 1013,
-        "char_end": 1029,
-        "exact_text": "כבתה אין זקוק לה"
-      },
-      "category": "bavli",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "שבת כ״א ע״א",
-      "sefaria_ref": "Shabbat 21a 12",
-      "sefaria_url": "https://www.sefaria.org/Shabbat_21a_12",
-      "canonical_excerpt_he": "אָמַר רַב הוּנָא: פְּתִילוֹת וּשְׁמָנִים שֶׁאָמְרוּ חֲכָמִים אֵין מַדְלִיקִין בָּהֶן בְּשַׁבָּת, אֵין מַדְלִיקִין בָּהֶן בַּחֲנוּכָּה, בֵּין בְּשַׁבָּת בֵּין בַּחוֹל. אָמַר רָבָא: מַאי טַעְמָא דְּרַב הוּנָא? — קָסָבַר: כָּבְתָה זָקוּק לָהּ, וּמוּתָּר לְהִשְׁתַּמֵּשׁ לְאוֹרָהּ. וְרַב חִסְדָּא אָמַר: מַדְלִיקִין בָּהֶן בַּחוֹל, אֲבָל לֹא בְּשַׁבָּת. קָסָבַר: כָּבְתָה",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5677-06-s02-08"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://www.sefaria.org"
-    },
-    {
       "citation_id": "cit-chanukah-5677-06-s02-09",
       "seg_index": 2,
       "source_anchor": {
@@ -871,7 +852,14 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Maginei Eretz: Shulchan Aruch Orach Chaim, Lemberg, 1893",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002084080"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002084080",
+      "extra_anchors": [
+        {
+          "char_start": 1281,
+          "char_end": 1313,
+          "exact_text": "וכתב שאינו יודע האיך תלוי זה בזה"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5677-06-s02-10",
@@ -890,9 +878,9 @@
       "canonical_excerpt_he": "הדלקה עושה מצוה לפיכך אם כבתה קודם שעבר זמנה אין זקוק לה ואפילו כבתה בערב שבת קודם קבלת שבת שעדיין הוא מבעוד יום אינו זקוק לה וכן אם לאחר שהדליקה בא לתקנה וכיבה אותה בשוגג אינו זקוק לה: הגה ואם רוצה להחמיר על עצמו ולחזור ולהדליקה אין לברך עליה (רשב\"א סי' תקל\"ט ור\"ן):",
       "diyuk_check": {
         "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "בשמ״ש כתוב בקיצור 'קודם זמנה', ובשולחן ערוך שבספריא 'קודם שעבר זמנה'.",
-        "diyuk_phrase_he": "הדלקה עושה מצוה לפיכך"
+        "diyuk_phrase_he": "הדלקה עושה מצוה לפיכך",
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בשמ״ש כתוב בקיצור 'קודם זמנה', ובשולחן ערוך שבספריא 'קודם שעבר זמנה'."
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -905,68 +893,6 @@
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Maginei Eretz: Shulchan Aruch Orach Chaim, Lemberg, 1893",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002084080"
-    },
-    {
-      "citation_id": "cit-chanukah-5677-06-s02-11",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 1281,
-        "char_end": 1313,
-        "exact_text": "וכתב שאינו יודע האיך תלוי זה בזה"
-      },
-      "category": "rishonim",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "ט\"ז על שולחן ערוך, אורח חיים תרע״ג:ח׳",
-      "sefaria_ref": "Turei Zahav on Shulchan Arukh, Orach Chayim 673:8",
-      "sefaria_url": "https://www.sefaria.org/Turei_Zahav_on_Shulchan_Arukh,_Orach_Chayim_673.8",
-      "canonical_excerpt_he": "הדלק' וכו' לפיכך אם כבתה כו'. איני יודע היאך תלוי זה בזה דאפי' א\"ת הנח' עושה מצוה הוא הדין כן ותו דבגמרא הביא הרבה הוכחות דלא קי\"ל הנחה עושה מצו' ואמאי לא הוכיח ממה דקי\"ל כבת אין זקוק לה אלא נרא' דכאן לא בא לאפוקי ממ\"ד הנח' עושה מצוה אלא ה\"ק כיון שהדליק תכף קיים המצו' ע\"כ אם כבתה אין זקוק לה:",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5677-06-s02-11"
-      },
-      "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Maginei Eretz: Shulchan Aruch Orach Chaim, Lemberg, 1893",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002084080"
-    },
-    {
-      "citation_id": "cit-chanukah-5677-06-s02-12",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 1463,
-        "char_end": 1479,
-        "exact_text": "כבתה אין זקוק לה"
-      },
-      "category": "bavli",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "שבת כ״א ע״א",
-      "sefaria_ref": "Shabbat 21a 12",
-      "sefaria_url": "https://www.sefaria.org/Shabbat_21a_12",
-      "canonical_excerpt_he": "אָמַר רַב הוּנָא: פְּתִילוֹת וּשְׁמָנִים שֶׁאָמְרוּ חֲכָמִים אֵין מַדְלִיקִין בָּהֶן בְּשַׁבָּת, אֵין מַדְלִיקִין בָּהֶן בַּחֲנוּכָּה, בֵּין בְּשַׁבָּת בֵּין בַּחוֹל. אָמַר רָבָא: מַאי טַעְמָא דְּרַב הוּנָא? — קָסָבַר: כָּבְתָה זָקוּק לָהּ, וּמוּתָּר לְהִשְׁתַּמֵּשׁ לְאוֹרָהּ. וְרַב חִסְדָּא אָמַר: מַדְלִיקִין בָּהֶן בַּחוֹל, אֲבָל לֹא בְּשַׁבָּת. קָסָבַר: כָּבְתָה",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5677-06-s02-12"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://www.sefaria.org"
     },
     {
       "citation_id": "cit-chanukah-5677-06-s03-01",
@@ -1121,7 +1047,14 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://www.sefaria.org"
+      "source_version_url": "https://www.sefaria.org",
+      "extra_anchors": [
+        {
+          "char_start": 492,
+          "char_end": 509,
+          "exact_text": "על פתח ביתו מבחוץ"
+        }
+      ]
     },
     {
       "citation_id": "cit-chanukah-5677-06-s04-03",
@@ -1153,37 +1086,6 @@
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Sefer Yetzirah, Warsaw 1884",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001310968"
-    },
-    {
-      "citation_id": "cit-chanukah-5677-06-s04-04",
-      "seg_index": 4,
-      "source_anchor": {
-        "char_start": 492,
-        "char_end": 509,
-        "exact_text": "על פתח ביתו מבחוץ"
-      },
-      "category": "bavli",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "שבת כ״א ע״ב",
-      "sefaria_ref": "Shabbat 21b:8",
-      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.8",
-      "canonical_excerpt_he": "תָּנוּ רַבָּנַן: נֵר חֲנוּכָּה מִצְוָה לְהַנִּיחָהּ עַל פֶּתַח בֵּיתוֹ מִבַּחוּץ. אִם הָיָה דָּר בַּעֲלִיָּיה — מַנִּיחָהּ בַּחַלּוֹן הַסְּמוּכָה לִרְשׁוּת הָרַבִּים. וּבִשְׁעַת הַסַּכָּנָה — מַנִּיחָהּ עַל שֻׁלְחָנוֹ וְדַיּוֹ.",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-chanukah-5677-06-s04-04"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://www.sefaria.org"
     }
   ],
   "parallels": [

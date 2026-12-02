@@ -317,7 +317,14 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "extra_anchors": [
+        {
+          "char_start": 392,
+          "char_end": 406,
+          "exact_text": "קפץ בזכות אבות"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s10-02",
@@ -343,37 +350,6 @@
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5671-01-s10-02"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
-    },
-    {
-      "citation_id": "cit-vayeshev-5671-01-s10-03",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 392,
-        "char_end": 406,
-        "exact_text": "קפץ בזכות אבות"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה פ״ז:ח׳",
-      "sefaria_ref": "Bereshit Rabbah 87:8",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_87.8",
-      "canonical_excerpt_he": "וַתִּתְפְּשֵׂהוּ בְּבִגְדוֹ וגו' וַיֵּצֵא הַחוּצָה (בראשית לט, יב), קָפַץ בִּזְכוּת אָבוֹת, הֵיאךְ מָה דְאַתְּ אָמַר (בראשית טו, ה): וַיּוֹצֵא אֹתוֹ הַחוּצָה. שִׁמְעוֹן אִישׁ קִטְרוֹן אָמַר בִּזְכוּת עַצְמוֹתָיו שֶׁל יוֹסֵף נִקְרַע הַיָּם לְיִשְׂרָאֵל, הֲדָא הוּא דִכְתִיב (תהלים קיד, ג): הַיָּם רָאָה וַיָּנֹס, בִּזְכוּת וַיַּעֲזֹב בִּגְדוֹ בְּיָדָהּ וַיָּנָס. (בראשית לט, יד): וַתִּקְרָא לְאַנְשֵׁי בֵיתָהּ, נָתְנָה אוֹתוֹ בְּפִיהֶם שֶׁל כֻּלָּם. (בראשית לט, טז): וַתַּנַּח בִּגְדוֹ אֶצְלָהּ, רַבִּי אַמֵּי אָמַר מְחַבַּקְתּוֹ וּמְנַשַׁקְתּוֹ.",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5671-01-s10-03"
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",

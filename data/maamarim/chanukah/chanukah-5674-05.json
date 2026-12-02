@@ -714,7 +714,7 @@
       },
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
-      "usage_role": "diyuk_wording",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "מגילת אנטיוכוס א׳:כ״ה",
       "sefaria_ref": "Megillat Antiochus 1:25",
       "sefaria_url": "https://www.sefaria.org/Megillat_Antiochus_1.25",
@@ -828,7 +828,14 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Sefer Yetzirah, Warsaw 1884",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001310968"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001310968",
+      "extra_anchors": [
+        {
+          "char_start": 406,
+          "char_end": 425,
+          "exact_text": "המליך אות עין ברוגז"
+        }
+      ]
     },
     {
       "citation_id": "cit-vag-chanukah-5674-05-03-022",
@@ -895,38 +902,6 @@
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
     },
     {
-      "citation_id": "cit-chanukah-5674-05-s03-03",
-      "seg_index": 3,
-      "source_anchor": {
-        "char_start": 406,
-        "char_end": 425,
-        "exact_text": "המליך אות עין ברוגז"
-      },
-      "category": "zohar_kabbalah",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "ספר יצירה ה׳:ב׳",
-      "sefaria_ref": "Sefer Yetzirah 5:2",
-      "sefaria_url": "https://www.sefaria.org/Sefer_Yetzirah_5.2",
-      "canonical_excerpt_he": "...ושתי ציידים]. עשאן כמין (מדינה) [מריבה] וערכן כמין מלחמה גם את זה לעומת זה עשה האלהים: כיצד צרפן. המליך אות ה' וקשר לו כתר וצר בו טלה בעולם וניסן בשנה ויד ימין בנפש זכר ונקבה. המליך אות ו' וקשר לו כתר וצר בו שור בעולם ואייר בשנה ויד שמאל בנפש. המליך אות ז' וקשר לו כתר וצר בו תאומים בעולם וסיון בשנה ורגל ימין בנפש. המליך אות ח' וקשר לו כתר וצר בו סרטן בעולם ותמוז בשנה ורגל שמאל בנפש. המליך אות ט' וקשר לו כתר וצר בו אריה בעולם ואב בשנה וכוליא ימין בנפש. המליך אות י' וקשר לו כתר וצר בו בתולה בעולם ואלול בשנה וכוליא שמאל בנפש. המליך אות ל' וקשר לו כתר וצר...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בספריא הנוסח: המליך אות ע' וקשר לו כתר וכו'"
-      },
-      "verification": {
-        "status": "verified_girsa_variant",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.89,
-        "audit_id": "aud-cit-chanukah-5674-05-s03-03"
-      },
-      "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Yetzirah, Warsaw 1884",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001310968"
-    },
-    {
       "citation_id": "cit-chanukah-5674-05-s04-01",
       "seg_index": 4,
       "source_anchor": {
@@ -943,8 +918,8 @@
       "canonical_excerpt_he": "דנני אלהים. דָּנַנִּי וְחִיְּבַנִי וְזִכַּנִי (בראשית רבה):",
       "diyuk_check": {
         "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
         "diyuk_phrase_he": "אזכור דנני וחייבני",
+        "diyuk_phrase_in_sefaria": false,
         "girsa_variant_note_he": "ברש\"י בספריא הגירסא 'דנני וחיבני וזכני' בלא כפל תיבת 'דנני' וביו\"ד אחת ב'וחיבני'"
       },
       "verification": {

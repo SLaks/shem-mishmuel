@@ -2067,7 +2067,7 @@
       },
       "category": "midrash_halacha",
       "citation_mode": "paraphrase",
-      "usage_role": "kushya_target",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "ספרא, בחוקותי ח׳:ז׳",
       "sefaria_ref": "External:ספרא, בחוקותי ח׳:ז׳",
       "sefaria_url": "",
@@ -2084,7 +2084,16 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-vayeshev-5680-01-s02-01"
+      "unresolved_source_id": "unres-cit-vayeshev-5680-01-s02-01",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5680-01-s02-02",
+          "sefaria_ref": "Bereshit Rabbah 84:18",
+          "display_he": "בראשית רבה פ״ד:י״ח",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s02-02",
@@ -2115,7 +2124,17 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5680-01-s02-01",
+          "sefaria_ref": "External:ספרא, בחוקותי ח׳:ז׳",
+          "display_he": "ספרא, בחוקותי ח׳:ז׳",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-cit-vayeshev-5680-01-s02-01"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s02-04",
@@ -2422,7 +2441,16 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5680-01-s04-02",
+          "sefaria_ref": "Exodus 1:6",
+          "display_he": "שמות א׳:ו׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s04-02",
@@ -2453,7 +2481,16 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5680-01-s04-01",
+          "sefaria_ref": "Rashi on Genesis 47:28:1",
+          "display_he": "רש\"י על בראשית מ״ז:כ״ח:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s04-03",
@@ -2546,7 +2583,33 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "extra_anchors": [
+        {
+          "char_start": 573,
+          "char_end": 589,
+          "exact_text": "חשודין על אבמה\"ח"
+        },
+        {
+          "char_start": 600,
+          "char_end": 626,
+          "exact_text": "תולין הם עיניהם בבנות הארץ"
+        },
+        {
+          "char_start": 696,
+          "char_end": 733,
+          "exact_text": "דמזלזלין בבני השפחות וקורין להם עבדים"
+        }
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5680-01-s05-09",
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 84:7:4",
+          "display_he": "מתנות כהונה על בראשית רבה פ״ד:ז׳:ד׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s05-05",
@@ -2580,102 +2643,6 @@
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001106286/NLI"
     },
     {
-      "citation_id": "cit-vayeshev-5680-01-s05-06",
-      "seg_index": 5,
-      "source_anchor": {
-        "char_start": 573,
-        "char_end": 589,
-        "exact_text": "חשודין על אבמה\"ח"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה פ״ד:ז׳",
-      "sefaria_ref": "Bereshit Rabbah 84:7",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.7",
-      "canonical_excerpt_he": "יוֹסֵף בֶּן שְׁבַע עֶשְׂרֵה שָׁנָה וגו' (בראשית לז, ב), וְאַתְּ אָמַר וְהוּא נַעַר, אֶלָּא שֶׁהָיָה עוֹשֶׂה מַעֲשֵׂה נַעֲרוּת, מְמַשְׁמֵשׁ בְּעֵינָיו, מְתַלֶּה בַּעֲקֵבוֹ, מְתַקֵּן בְּשַׂעֲרוֹ. הָיָה רוֹעֶה, וַיָּבֵא יוֹסֵף אֶת דִּבָּתָם רָעָה, מָה אָמַר, רַבִּי מֵאִיר וְרַבִּי יְהוּדָה וְרַבִּי שִׁמְעוֹן, רַבִּי מֵאִיר אוֹמֵר חֲשׁוּדִים הֵן בָּנֶיךָ עַל אֵבָר מִן הֶחָי. רַבִּי שִׁמְעוֹן אוֹמֵר תּוֹלִין הֵן עֵינֵיהֶן בִּבְנוֹת הָאָרֶץ. רַבִּי יְהוּדָה אוֹמֵר מְזַלְזְלִין בִּבְנֵי הַשְּׁפָחוֹת וְקוֹרִין לָהֶם עֲבָדִים. רַבִּי יְהוּדָה בַּר סִימוֹן אָמַר...",
-      "diyuk_check": {
-        "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "לא אמר אכלו אלא חשודין"
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5680-01-s05-06"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
-    },
-    {
-      "citation_id": "cit-vayeshev-5680-01-s05-07",
-      "seg_index": 5,
-      "source_anchor": {
-        "char_start": 600,
-        "char_end": 626,
-        "exact_text": "תולין הם עיניהם בבנות הארץ"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה פ״ד:ז׳",
-      "sefaria_ref": "Bereshit Rabbah 84:7",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.7",
-      "canonical_excerpt_he": "...אָמַר עַל תְּלָתֵיהוֹן לָקָה, (משלי טז, יא): פֶּלֶס וּמֹאזְנֵי מִשְׁפָּט לַה', אָמַר לוֹ הַקָּדוֹשׁ בָּרוּךְ הוּא אַתָּה אָמַרְתָּ חֲשׁוּדִים בָּנֶיךָ עַל אֵבָר מִן הַחַי, חַיֶּיךָ אֲפִלּוּ בִּשְׁעַת הַקַּלְקָלָה אֵינָם אֶלָּא שׁוֹחֲטִים וְאוֹכְלִים, (בראשית לז, לא): וַיִּשְׁחֲטוּ שְׂעִיר עִזִּים. אַתָּה אָמַרְתָּ מְזַלְזְלִים הֵם בִּבְנֵי הַשְּׁפָחוֹת וְקוֹרִין עֲבָדִים, (תהלים קה, יז): לְעֶבֶד נִמְכַּר יוֹסֵף. אַתָּה אָמַרְתָּ תּוֹלִין עֵינֵיהֶם בִּבְנוֹת הָאָרֶץ, חַיֶּיךָ שֶׁאֲנִי מְגָרֶה בְּךָ אֶת הַדֹּב, (בראשית לט, ז): וַתִּשָּׂא אֵשֶׁת אֲדוֹנָיו...",
-      "diyuk_check": {
-        "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "אין תולין עיניהם משמע חטא",
-        "girsa_variant_note_he": "בשם משמואל: 'תולין הם עיניהם בבנות הארץ', ובקטע שבספריא הנוסח: 'תולין עיניהם בבנות הארץ'."
-      },
-      "verification": {
-        "status": "verified_girsa_variant",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.89,
-        "audit_id": "aud-cit-vayeshev-5680-01-s05-07"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
-    },
-    {
-      "citation_id": "cit-vayeshev-5680-01-s05-08",
-      "seg_index": 5,
-      "source_anchor": {
-        "char_start": 696,
-        "char_end": 733,
-        "exact_text": "דמזלזלין בבני השפחות וקורין להם עבדים"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה פ״ד:ז׳",
-      "sefaria_ref": "Bereshit Rabbah 84:7",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.7",
-      "canonical_excerpt_he": "...עֵינֵיהֶן בִּבְנוֹת הָאָרֶץ. רַבִּי יְהוּדָה אוֹמֵר מְזַלְזְלִין בִּבְנֵי הַשְּׁפָחוֹת וְקוֹרִין לָהֶם עֲבָדִים. רַבִּי יְהוּדָה בַּר סִימוֹן אָמַר עַל תְּלָתֵיהוֹן לָקָה, (משלי טז, יא): פֶּלֶס וּמֹאזְנֵי מִשְׁפָּט לַה', אָמַר לוֹ הַקָּדוֹשׁ בָּרוּךְ הוּא אַתָּה אָמַרְתָּ חֲשׁוּדִים בָּנֶיךָ עַל אֵבָר מִן הַחַי, חַיֶּיךָ אֲפִלּוּ בִּשְׁעַת הַקַּלְקָלָה אֵינָם אֶלָּא שׁוֹחֲטִים וְאוֹכְלִים, (בראשית לז, לא): וַיִּשְׁחֲטוּ שְׂעִיר עִזִּים. אַתָּה אָמַרְתָּ מְזַלְזְלִים הֵם בִּבְנֵי הַשְּׁפָחוֹת וְקוֹרִין עֲבָדִים, (תהלים קה, יז): לְעֶבֶד נִמְכַּר יוֹסֵף....",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5680-01-s05-08"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
-    },
-    {
       "citation_id": "cit-vayeshev-5680-01-s05-09",
       "seg_index": 5,
       "source_anchor": {
@@ -2704,7 +2671,16 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Midrash Rabbah, Vilna, 1878",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001987091/NLI"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001987091/NLI",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5680-01-s05-02",
+          "sefaria_ref": "Bereshit Rabbah 84:7",
+          "display_he": "בראשית רבה פ״ד:ז׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s05-10",
@@ -2829,7 +2805,7 @@
       "unresolved_source_id": "unres-cit-vayeshev-5680-01-s05-13"
     },
     {
-      "citation_id": "cit-vayeshev-5680-01-s06-02",
+      "citation_id": "cit-vayeshev-5680-01-s06-06",
       "seg_index": 6,
       "source_anchor": {
         "char_start": 233,
@@ -2842,22 +2818,43 @@
       "display_ref_he": "בראשית רבה פ״ד:ז׳",
       "sefaria_ref": "Bereshit Rabbah 84:7",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.7",
-      "canonical_excerpt_he": "...מֵאִיר וְרַבִּי יְהוּדָה וְרַבִּי שִׁמְעוֹן, רַבִּי מֵאִיר אוֹמֵר חֲשׁוּדִים הֵן בָּנֶיךָ עַל אֵבָר מִן הֶחָי. רַבִּי שִׁמְעוֹן אוֹמֵר תּוֹלִין הֵן עֵינֵיהֶן בִּבְנוֹת הָאָרֶץ. רַבִּי יְהוּדָה אוֹמֵר מְזַלְזְלִין בִּבְנֵי הַשְּׁפָחוֹת וְקוֹרִין לָהֶם עֲבָדִים. רַבִּי יְהוּדָה בַּר סִימוֹן אָמַר עַל תְּלָתֵיהוֹן לָקָה, (משלי טז, יא): פֶּלֶס וּמֹאזְנֵי מִשְׁפָּט לַה', אָמַר לוֹ הַקָּדוֹשׁ בָּרוּךְ הוּא אַתָּה אָמַרְתָּ חֲשׁוּדִים בָּנֶיךָ עַל אֵבָר מִן הַחַי, חַיֶּיךָ אֲפִלּוּ בִּשְׁעַת הַקַּלְקָלָה אֵינָם אֶלָּא שׁוֹחֲטִים וְאוֹכְלִים, (בראשית לז, לא):...",
+      "canonical_excerpt_he": "...אָמַר עַל תְּלָתֵיהוֹן לָקָה, (משלי טז, יא): פֶּלֶס וּמֹאזְנֵי מִשְׁפָּט לַה', אָמַר לוֹ הַקָּדוֹשׁ בָּרוּךְ הוּא אַתָּה אָמַרְתָּ חֲשׁוּדִים בָּנֶיךָ עַל אֵבָר מִן הַחַי, חַיֶּיךָ אֲפִלּוּ בִּשְׁעַת הַקַּלְקָלָה אֵינָם אֶלָּא שׁוֹחֲטִים וְאוֹכְלִים, (בראשית לז, לא): וַיִּשְׁחֲטוּ שְׂעִיר עִזִּים. אַתָּה אָמַרְתָּ מְזַלְזְלִים הֵם בִּבְנֵי הַשְּׁפָחוֹת וְקוֹרִין עֲבָדִים, (תהלים קה, יז): לְעֶבֶד נִמְכַּר יוֹסֵף. אַתָּה אָמַרְתָּ תּוֹלִין עֵינֵיהֶם בִּבְנוֹת הָאָרֶץ, חַיֶּיךָ שֶׁאֲנִי מְגָרֶה בְּךָ אֶת הַדֹּב, (בראשית לט, ז): וַתִּשָּׂא אֵשֶׁת אֲדוֹנָיו...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
         "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5680-01-s06-02"
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5680-01-s06-06"
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "extra_anchors": [
+        {
+          "char_start": 488,
+          "char_end": 512,
+          "exact_text": "שתולין עיניהם בבנות הארץ"
+        },
+        {
+          "char_start": 790,
+          "char_end": 814,
+          "exact_text": "שתולין עיניהם בבנות הארץ"
+        }
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5680-01-s06-09",
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 84:7:4",
+          "display_he": "מתנות כהונה על בראשית רבה פ״ד:ז׳:ד׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s06-04",
@@ -2891,68 +2888,6 @@
       "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
     },
     {
-      "citation_id": "cit-vayeshev-5680-01-s06-06",
-      "seg_index": 6,
-      "source_anchor": {
-        "char_start": 488,
-        "char_end": 512,
-        "exact_text": "שתולין עיניהם בבנות הארץ"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה פ״ד:ז׳",
-      "sefaria_ref": "Bereshit Rabbah 84:7",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.7",
-      "canonical_excerpt_he": "...אָמַר עַל תְּלָתֵיהוֹן לָקָה, (משלי טז, יא): פֶּלֶס וּמֹאזְנֵי מִשְׁפָּט לַה', אָמַר לוֹ הַקָּדוֹשׁ בָּרוּךְ הוּא אַתָּה אָמַרְתָּ חֲשׁוּדִים בָּנֶיךָ עַל אֵבָר מִן הַחַי, חַיֶּיךָ אֲפִלּוּ בִּשְׁעַת הַקַּלְקָלָה אֵינָם אֶלָּא שׁוֹחֲטִים וְאוֹכְלִים, (בראשית לז, לא): וַיִּשְׁחֲטוּ שְׂעִיר עִזִּים. אַתָּה אָמַרְתָּ מְזַלְזְלִים הֵם בִּבְנֵי הַשְּׁפָחוֹת וְקוֹרִין עֲבָדִים, (תהלים קה, יז): לְעֶבֶד נִמְכַּר יוֹסֵף. אַתָּה אָמַרְתָּ תּוֹלִין עֵינֵיהֶם בִּבְנוֹת הָאָרֶץ, חַיֶּיךָ שֶׁאֲנִי מְגָרֶה בְּךָ אֶת הַדֹּב, (בראשית לט, ז): וַתִּשָּׂא אֵשֶׁת אֲדוֹנָיו...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5680-01-s06-06"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
-    },
-    {
-      "citation_id": "cit-vayeshev-5680-01-s06-08",
-      "seg_index": 6,
-      "source_anchor": {
-        "char_start": 790,
-        "char_end": 814,
-        "exact_text": "שתולין עיניהם בבנות הארץ"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה פ״ד:ז׳",
-      "sefaria_ref": "Bereshit Rabbah 84:7",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.7",
-      "canonical_excerpt_he": "...אָמַר עַל תְּלָתֵיהוֹן לָקָה, (משלי טז, יא): פֶּלֶס וּמֹאזְנֵי מִשְׁפָּט לַה', אָמַר לוֹ הַקָּדוֹשׁ בָּרוּךְ הוּא אַתָּה אָמַרְתָּ חֲשׁוּדִים בָּנֶיךָ עַל אֵבָר מִן הַחַי, חַיֶּיךָ אֲפִלּוּ בִּשְׁעַת הַקַּלְקָלָה אֵינָם אֶלָּא שׁוֹחֲטִים וְאוֹכְלִים, (בראשית לז, לא): וַיִּשְׁחֲטוּ שְׂעִיר עִזִּים. אַתָּה אָמַרְתָּ מְזַלְזְלִים הֵם בִּבְנֵי הַשְּׁפָחוֹת וְקוֹרִין עֲבָדִים, (תהלים קה, יז): לְעֶבֶד נִמְכַּר יוֹסֵף. אַתָּה אָמַרְתָּ תּוֹלִין עֵינֵיהֶם בִּבְנוֹת הָאָרֶץ, חַיֶּיךָ שֶׁאֲנִי מְגָרֶה בְּךָ אֶת הַדֹּב, (בראשית לט, ז): וַתִּשָּׂא אֵשֶׁת אֲדוֹנָיו...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5680-01-s06-08"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
-    },
-    {
       "citation_id": "cit-vayeshev-5680-01-s06-09",
       "seg_index": 6,
       "source_anchor": {
@@ -2981,7 +2916,16 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Midrash Rabbah, Vilna, 1878",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001987091/NLI"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001987091/NLI",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5680-01-s06-06",
+          "sefaria_ref": "Bereshit Rabbah 84:7",
+          "display_he": "בראשית רבה פ״ד:ז׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s06-11",
@@ -3105,7 +3049,14 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 155,
+          "char_end": 171,
+          "exact_text": "שהאלקים אנה לידו"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s08-02",
@@ -3136,100 +3087,19 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
-      "citation_id": "cit-vayeshev-5680-01-s08-03",
-      "seg_index": 8,
-      "source_anchor": {
-        "char_start": 155,
-        "char_end": 171,
-        "exact_text": "שהאלקים אנה לידו"
-      },
-      "category": "tanach",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "kushya_target",
-      "display_ref_he": "שמות כ״א:י״ג",
-      "sefaria_ref": "Exodus 21:13",
-      "sefaria_url": "https://www.sefaria.org/Exodus_21.13",
-      "canonical_excerpt_he": "וַאֲשֶׁר֙ לֹ֣א צָדָ֔ה וְהָאֱלֹהִ֖ים אִנָּ֣ה לְיָד֑וֹ וְשַׂמְתִּ֤י לְךָ֙ מָק֔וֹם אֲשֶׁ֥ר יָנ֖וּס שָֽׁמָּה׃ {ס}",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5680-01-s08-03"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
-      "citation_id": "cit-vayeshev-5680-01-s08-04",
-      "seg_index": 8,
-      "source_anchor": {
-        "char_start": 195,
-        "char_end": 212,
-        "exact_text": "שהביא את דבתם רעה"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "בראשית ל״ז:ב׳",
-      "sefaria_ref": "Genesis 37:2",
-      "sefaria_url": "https://www.sefaria.org/Genesis_37.2",
-      "canonical_excerpt_he": "אֵ֣לֶּה ׀ תֹּלְד֣וֹת יַעֲקֹ֗ב יוֹסֵ֞ף בֶּן־שְׁבַֽע־עֶשְׂרֵ֤ה שָׁנָה֙ הָיָ֨ה רֹעֶ֤ה אֶת־אֶחָיו֙ בַּצֹּ֔אן וְה֣וּא נַ֗עַר אֶת־בְּנֵ֥י בִלְהָ֛ה וְאֶת־בְּנֵ֥י זִלְפָּ֖ה נְשֵׁ֣י אָבִ֑יו וַיָּבֵ֥א יוֹסֵ֛ף אֶת־דִּבָּתָ֥ם רָעָ֖ה אֶל־אֲבִיהֶֽם׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5680-01-s08-04"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
-      "citation_id": "cit-vayeshev-5680-01-s08-05",
-      "seg_index": 8,
-      "source_anchor": {
-        "char_start": 290,
-        "char_end": 315,
-        "exact_text": "הביא את דבתם רעה אל אביהם"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "בראשית ל״ז:ב׳",
-      "sefaria_ref": "Genesis 37:2",
-      "sefaria_url": "https://www.sefaria.org/Genesis_37.2",
-      "canonical_excerpt_he": "אֵ֣לֶּה ׀ תֹּלְד֣וֹת יַעֲקֹ֗ב יוֹסֵ֞ף בֶּן־שְׁבַֽע־עֶשְׂרֵ֤ה שָׁנָה֙ הָיָ֨ה רֹעֶ֤ה אֶת־אֶחָיו֙ בַּצֹּ֔אן וְה֣וּא נַ֗עַר אֶת־בְּנֵ֥י בִלְהָ֛ה וְאֶת־בְּנֵ֥י זִלְפָּ֖ה נְשֵׁ֣י אָבִ֑יו וַיָּבֵ֥א יוֹסֵ֛ף אֶת־דִּבָּתָ֥ם רָעָ֖ה אֶל־אֲבִיהֶֽם׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5680-01-s08-05"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 195,
+          "char_end": 212,
+          "exact_text": "שהביא את דבתם רעה"
+        },
+        {
+          "char_start": 290,
+          "char_end": 315,
+          "exact_text": "הביא את דבתם רעה אל אביהם"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s09-01",
@@ -3695,7 +3565,23 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "extra_anchors": [
+        {
+          "char_start": 202,
+          "char_end": 226,
+          "exact_text": "שתולין עיניהם בבנות הארץ"
+        }
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5680-01-s12-06",
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 84:7:4",
+          "display_he": "מתנות כהונה על בראשית רבה פ״ד:ז׳:ד׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s12-02",
@@ -3727,37 +3613,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
-      "citation_id": "cit-vayeshev-5680-01-s12-03",
-      "seg_index": 12,
-      "source_anchor": {
-        "char_start": 202,
-        "char_end": 226,
-        "exact_text": "שתולין עיניהם בבנות הארץ"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה פ״ד:ז׳",
-      "sefaria_ref": "Bereshit Rabbah 84:7",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.7",
-      "canonical_excerpt_he": "...אָמַר עַל תְּלָתֵיהוֹן לָקָה, (משלי טז, יא): פֶּלֶס וּמֹאזְנֵי מִשְׁפָּט לַה', אָמַר לוֹ הַקָּדוֹשׁ בָּרוּךְ הוּא אַתָּה אָמַרְתָּ חֲשׁוּדִים בָּנֶיךָ עַל אֵבָר מִן הַחַי, חַיֶּיךָ אֲפִלּוּ בִּשְׁעַת הַקַּלְקָלָה אֵינָם אֶלָּא שׁוֹחֲטִים וְאוֹכְלִים, (בראשית לז, לא): וַיִּשְׁחֲטוּ שְׂעִיר עִזִּים. אַתָּה אָמַרְתָּ מְזַלְזְלִים הֵם בִּבְנֵי הַשְּׁפָחוֹת וְקוֹרִין עֲבָדִים, (תהלים קה, יז): לְעֶבֶד נִמְכַּר יוֹסֵף. אַתָּה אָמַרְתָּ תּוֹלִין עֵינֵיהֶם בִּבְנוֹת הָאָרֶץ, חַיֶּיךָ שֶׁאֲנִי מְגָרֶה בְּךָ אֶת הַדֹּב, (בראשית לט, ז): וַתִּשָּׂא אֵשֶׁת אֲדוֹנָיו...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5680-01-s12-03"
-      },
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s12-04",
@@ -3819,7 +3674,16 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Midrash Rabbah, Vilna, 1878",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001987091/NLI"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001987091/NLI",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5680-01-s12-01",
+          "sefaria_ref": "Bereshit Rabbah 84:7",
+          "display_he": "בראשית רבה פ״ד:ז׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s12-07",
