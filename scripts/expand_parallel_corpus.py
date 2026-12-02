@@ -43,6 +43,8 @@ for _p in (SCRIPTS_DIR, SKILL_SCRIPTS):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
+import build_external_cocitations as bec  # noqa: E402
+import fetch_tanach_and_refs as ftr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import maamar_splitter as ms  # noqa: E402
 from resolve_range import NODE_CATALOG  # noqa: E402
@@ -281,6 +283,26 @@ TARGET_PARALLEL_WORKS: list[tuple[str, list[str], str | None, int]] = [
     ("torah_or", ["Torah Or"], r"Vayeshev|Miketz|Chanukah|Bereshit", 14),
 ]
 
+LITURGY_AND_RESCUE_WORKS: list[tuple[str, list[str], str | None, int]] = [
+    ("pesach_haggadah", ["Pesach Haggadah"], None, 40),
+    ("siddur_ashkenaz", ["Siddur Ashkenaz"], None, 120),
+    ("machzor_rosh_hashanah", ["Machzor Rosh Hashanah Ashkenaz", "Machzor Rosh Hashanah"], None, 80),
+    ("mekhilta_yishmael", ["Mekhilta d'Rabbi Yishmael", "Mekhilta DeRabbi Yishmael"], None, 90),
+    ("sefer_mitzvot_gadol", ["Sefer Mitzvot Gadol"], None, 120),
+    ("yosippon", ["Yosippon", "Sefer Yosippon"], None, 80),
+    ("tosafot_shabbat", ["Tosafot on Shabbat"], None, 80),
+]
+
+LITURGY_AND_RESCUE_DIRECT_REFS: list[str] = [
+    "Zohar 1:2b", "Zohar 1:59b", "Zohar 1:122a", "Zohar 1:137b", "Zohar 1:171b", "Zohar 1:174b",
+    "Zohar 1:180a", "Zohar 1:235b", "Zohar 2:34a", "Zohar 2:85a", "Zohar 3:46b", "Zohar 3:95a",
+    "Pesach Haggadah, Maggid",
+    "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving, Al HaNissim",
+    "Siddur Ashkenaz, Festivals, Chanukah, Candle Lighting, Ma'oz Tzur",
+    "Siddur Ashkenaz, Festivals, Chanukah, Candle Lighting, Hanerot Halalu",
+    "Siddur Ashkenaz, Festivals, Hallel",
+]
+
 _PRINT_LOCK = threading.Lock()
 
 
@@ -497,6 +519,121 @@ def extract_index_leaves(node: dict[str, Any], prefix: str = "") -> list[dict[st
     return out
 
 
+def _fetch_work_spec_list(
+    work_specs: list[tuple[str, list[str], str | None, int]],
+    dry_run: bool = False,
+) -> None:
+    PW_DIR.mkdir(parents=True, exist_ok=True)
+    PW_IDX_DIR.mkdir(parents=True, exist_ok=True)
+    for slug, cand_titles, sec_re_pat, max_leaves in work_specs:
+        wdir = PW_DIR / slug
+        wdir.mkdir(parents=True, exist_ok=True)
+        existing_jsons = list(wdir.glob("*.json"))
+        if existing_jsons:
+            safe_print(f"  [work skip cached] {slug} ({len(existing_jsons)} leaf file(s))")
+            continue
+        if dry_run:
+            safe_print(f"  [work dry-run] {slug} ({cand_titles[0]}) max_leaves={max_leaves}")
+            continue
+
+        idx_data = None
+        chosen_title = ""
+        for cand in cand_titles:
+            idx_path = PW_IDX_DIR / f"{safe_name(cand)}.json"
+            if idx_path.exists():
+                idx_data = json.loads(idx_path.read_text(encoding="utf-8"))
+                chosen_title = cand
+                break
+            enc = urllib.parse.quote(cand.replace(" ", "_"))
+            st, d = http_get_json(f"https://www.sefaria.org/api/v2/raw/index/{enc}", retries=2, timeout=20)
+            if st == 200 and isinstance(d, dict) and not d.get("error"):
+                idx_path.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+                idx_data = d
+                chosen_title = cand
+                break
+
+        leaves: list[str] = []
+        if idx_data and "schema" in idx_data:
+            raw_leaves = extract_index_leaves(idx_data["schema"])
+            for lf in raw_leaves:
+                rp = lf["ref_prefix"]
+                if rp.lower().endswith(("introduction", "cover", "title page")):
+                    continue
+                if sec_re_pat and not re.search(sec_re_pat, rp, re.IGNORECASE):
+                    continue
+                leaves.append(rp)
+            if len(leaves) == 1 and int(raw_leaves[0]["depth"]) >= 2 and not sec_re_pat:
+                leaves = [leaves[0]]
+            elif len(leaves) == 1 and int(raw_leaves[0]["depth"]) >= 2 and sec_re_pat:
+                nums = re.findall(r"\b\d+\b", sec_re_pat)
+                if nums:
+                    leaves = [f"{leaves[0]} {n}" for n in nums[:max_leaves]]
+        elif chosen_title:
+            leaves = [chosen_title]
+
+        if not leaves and cand_titles:
+            leaves = [cand_titles[0]]
+
+        leaves = leaves[:max_leaves]
+        fetched_cnt = 0
+        for lf_ref in leaves:
+            fpath = wdir / f"{safe_name(lf_ref)}.json"
+            if fpath.exists():
+                continue
+            enc = urllib.parse.quote(lf_ref.replace(" ", "_").replace(":", "."))
+            st, txt_data = http_get_json(
+                f"https://www.sefaria.org/api/texts/{enc}?commentary=0&context=0&pad=0",
+                retries=2,
+                timeout=25,
+            )
+            if st == 200 and isinstance(txt_data, dict) and not txt_data.get("error") and verify_sefaria_title_match(lf_ref, txt_data):
+                fpath.write_text(json.dumps(txt_data, ensure_ascii=False), encoding="utf-8")
+                fetched_cnt += 1
+            else:
+                fpath.write_text(json.dumps({"error": f"status_{st}_or_mismatch", "requested_ref": lf_ref}), encoding="utf-8")
+            time.sleep(0.15)
+        safe_print(f"  [work fetched] {slug} ({chosen_title or cand_titles[0]}): {fetched_cnt}/{len(leaves)} leaf files")
+
+
+def fetch_liturgy_and_rescue_phase(dry_run: bool = False) -> None:
+    safe_print(
+        f"[liturgy_and_rescue] Fetching {len(LITURGY_AND_RESCUE_WORKS)} Sefaria liturgy/rescue works + "
+        f"{len(LITURGY_AND_RESCUE_DIRECT_REFS)} guarded direct rescue refs..."
+    )
+    _fetch_work_spec_list(LITURGY_AND_RESCUE_WORKS, dry_run=dry_run)
+    if dry_run:
+        return
+    ftr.CITED_REFS_DIR.mkdir(parents=True, exist_ok=True)
+    ok_dir = 0
+    for sref in LITURGY_AND_RESCUE_DIRECT_REFS:
+        cfile = ftr.CITED_REFS_DIR / f"{ftr.safe_slug(sref)}.json"
+        if cfile.exists():
+            try:
+                old_obj = json.loads(cfile.read_text(encoding="utf-8"))
+                if old_obj.get("http_status") == 200 and ftr.verify_fetched_ref_matches_requested(sref, old_obj.get("data")):
+                    ok_dir += 1
+                    continue
+            except Exception:
+                pass
+        resolved_ref, st, data, extras = ftr.resolve_sefaria_ref_with_rescue(sref)
+        if st == 200 and ftr.verify_fetched_ref_matches_requested(sref, data):
+            cfile.write_text(
+                json.dumps({"requested_ref": sref, "resolved_ref": resolved_ref, "http_status": 200, "data": data}, ensure_ascii=False),
+                encoding="utf-8",
+            )
+            for ex_ref, ex_data in extras:
+                ex_f = ftr.CITED_REFS_DIR / f"{ftr.safe_slug(ex_ref)}.json"
+                if not ex_f.exists() and ftr.verify_fetched_ref_matches_requested(ex_ref, ex_data):
+                    ex_f.write_text(json.dumps({"requested_ref": ex_ref, "http_status": 200, "data": ex_data}, ensure_ascii=False), encoding="utf-8")
+            ok_dir += 1
+        else:
+            cfile.write_text(
+                json.dumps({"requested_ref": sref, "http_status": st, "error_or_mismatch": True}, ensure_ascii=False),
+                encoding="utf-8",
+            )
+    safe_print(f"[liturgy_and_rescue] Guarded direct rescue refs verified: {ok_dir}/{len(LITURGY_AND_RESCUE_DIRECT_REFS)}")
+
+
 def fetch_parallel_works_phase(dry_run: bool = False) -> None:
     PW_DIR.mkdir(parents=True, exist_ok=True)
     PW_IDX_DIR.mkdir(parents=True, exist_ok=True)
@@ -527,73 +664,7 @@ def fetch_parallel_works_phase(dry_run: bool = False) -> None:
         return
 
     # 1. Fetch work specs via /api/v2/raw/index/<title> + /api/texts/<leaf>
-    for slug, cand_titles, sec_re_pat, max_leaves in TARGET_PARALLEL_WORKS:
-        wdir = PW_DIR / slug
-        wdir.mkdir(parents=True, exist_ok=True)
-        existing_jsons = list(wdir.glob("*.json"))
-        if existing_jsons:
-            safe_print(f"  [work skip cached] {slug} ({len(existing_jsons)} leaf file(s))")
-            continue
-
-        idx_data = None
-        chosen_title = ""
-        for cand in cand_titles:
-            idx_path = PW_IDX_DIR / f"{safe_name(cand)}.json"
-            if idx_path.exists():
-                idx_data = json.loads(idx_path.read_text(encoding="utf-8"))
-                chosen_title = cand
-                break
-            enc = urllib.parse.quote(cand.replace(" ", "_"))
-            st, d = http_get_json(f"https://www.sefaria.org/api/v2/raw/index/{enc}", retries=2, timeout=20)
-            if st == 200 and isinstance(d, dict) and not d.get("error"):
-                idx_path.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
-                idx_data = d
-                chosen_title = cand
-                break
-
-        leaves: list[str] = []
-        if idx_data and "schema" in idx_data:
-            raw_leaves = extract_index_leaves(idx_data["schema"])
-            for lf in raw_leaves:
-                rp = lf["ref_prefix"]
-                if rp.lower().endswith(("introduction", "cover", "title page")):
-                    continue
-                if sec_re_pat and not re.search(sec_re_pat, rp, re.IGNORECASE):
-                    continue
-                leaves.append(rp)
-            # If complex book has single flat root (depth >= 2 without nodes), query chapter slices
-            if len(leaves) == 1 and int(raw_leaves[0]["depth"]) >= 2 and not sec_re_pat:
-                leaves = [leaves[0]]
-            elif len(leaves) == 1 and int(raw_leaves[0]["depth"]) >= 2 and sec_re_pat:
-                nums = re.findall(r"\b\d+\b", sec_re_pat)
-                if nums:
-                    leaves = [f"{leaves[0]} {n}" for n in nums[:max_leaves]]
-        elif chosen_title:
-            leaves = [chosen_title]
-
-        if not leaves and cand_titles:
-            # Try querying first candidate directly if no index schema matched (e.g., partial section refs)
-            leaves = [cand_titles[0]]
-
-        leaves = leaves[:max_leaves]
-        fetched_cnt = 0
-        for lf_ref in leaves:
-            fpath = wdir / f"{safe_name(lf_ref)}.json"
-            if fpath.exists():
-                continue
-            enc = urllib.parse.quote(lf_ref.replace(" ", "_").replace(":", "."))
-            st, txt_data = http_get_json(
-                f"https://www.sefaria.org/api/texts/{enc}?commentary=0&context=0&pad=0",
-                retries=2,
-                timeout=25,
-            )
-            if st == 200 and isinstance(txt_data, dict) and not txt_data.get("error") and verify_sefaria_title_match(lf_ref, txt_data):
-                fpath.write_text(json.dumps(txt_data, ensure_ascii=False), encoding="utf-8")
-                fetched_cnt += 1
-            else:
-                fpath.write_text(json.dumps({"error": f"status_{st}_or_mismatch", "requested_ref": lf_ref}), encoding="utf-8")
-            time.sleep(0.15)
-        safe_print(f"  [work fetched] {slug} ({chosen_title or cand_titles[0]}): {fetched_cnt}/{len(leaves)} leaf files")
+    _fetch_work_spec_list(TARGET_PARALLEL_WORKS, dry_run=dry_run)
 
     # 2. Fetch Maharsha Chidushei Aggadot & Chidushei Halachot on cited Talmud dapim
     mdir = PW_DIR / "maharsha_cited_dapim"
@@ -766,11 +837,16 @@ def upsert_segment_row(
 def index_all_phase() -> None:
     if not DB_PATH.exists():
         raise FileNotFoundError(f"Missing SQLite database at {DB_PATH}")
+    if ftr.CITED_REFS_DIR.exists():
+        ftr.index_cached_cited_refs()
     con = sqlite3.connect(str(DB_PATH))
     con.execute("PRAGMA journal_mode=WAL")
     con.execute("PRAGMA synchronous=NORMAL")
 
-    # 1. Remove any historically polluted Chiddushei Agadot rows that hold Gemara/Mishna fallback text
+    # 1. Remove polluted Chiddushei Agadot Gemara rows and Tikkunei Zohar fallback Zohar rows
+    zohar_purged = ftr.purge_polluted_zohar_rows(con)
+    if zohar_purged:
+        safe_print(f"[cleanup] Purged {zohar_purged} polluted Zohar rows (Tikkunei Zohar fallback).")
     polluted = con.execute(
         "SELECT sefaria_ref FROM segments WHERE sefaria_ref LIKE 'Chiddushei Ag%' AND book_he IN ('שבת', 'נדה')"
     ).fetchall()
@@ -931,6 +1007,13 @@ def index_all_phase() -> None:
                     )
                     existing_sm_refs.add(unit_ref)
                     sm_added += 1
+                else:
+                    con.execute(
+                        """UPDATE shem_mishmuel_corpus
+                           SET year_he = ?, year_num = ?, occasion_he = ?, he_ref = ?
+                           WHERE unit_ref = ? AND (year_he != ? OR year_num != ? OR occasion_he != ? OR he_ref != ?)""",
+                        (yr_he, yr_num, occ["label_he"], disp_he, unit_ref, yr_he, yr_num, occ["label_he"], disp_he),
+                    )
                 if unit_ref not in existing_sm_fts:
                     con.execute(
                         "INSERT INTO shem_mishmuel_corpus_fts(unit_ref, he_consonants, shingles_4gram) VALUES (?, ?, ?)",
@@ -939,6 +1022,11 @@ def index_all_phase() -> None:
                     existing_sm_fts.add(unit_ref)
 
     con.commit()
+    ext_coc_stats = bec.build_all(con)
+    safe_print(
+        f"[external_cocitations] meta={ext_coc_stats['meta_rows']} "
+        f"(deduped={ext_coc_stats['deduped_duplicates']}), edges={ext_coc_stats['cocitation_edges']}"
+    )
     tot_segs = con.execute("SELECT COUNT(*) FROM segments").fetchone()[0]
     tot_fts = con.execute("SELECT COUNT(*) FROM segments_fts").fetchone()[0]
     tot_coc = con.execute("SELECT COUNT(*) FROM cocitations").fetchone()[0]
@@ -958,12 +1046,13 @@ def main() -> int:
     ap.add_argument("--only-cocitations", action="store_true")
     ap.add_argument("--only-works", action="store_true")
     ap.add_argument("--only-shem-mishmuel", action="store_true")
+    ap.add_argument("--only-liturgy", action="store_true")
     args = ap.parse_args()
 
     if not args.fetch and not args.index:
         ap.error("Specify --fetch and/or --index")
 
-    run_all = not (args.only_cocitations or args.only_works or args.only_shem_mishmuel)
+    run_all = not (args.only_cocitations or args.only_works or args.only_shem_mishmuel or args.only_liturgy)
     if args.fetch:
         if run_all or args.only_cocitations:
             fetch_cocitations_phase(dry_run=args.dry_run)
@@ -971,6 +1060,8 @@ def main() -> int:
             fetch_parallel_works_phase(dry_run=args.dry_run)
         if run_all or args.only_shem_mishmuel:
             fetch_shem_mishmuel_phase(dry_run=args.dry_run)
+        if run_all or args.only_liturgy:
+            fetch_liturgy_and_rescue_phase(dry_run=args.dry_run)
 
     if args.index and not args.dry_run:
         index_all_phase()

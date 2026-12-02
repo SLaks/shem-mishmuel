@@ -57,10 +57,26 @@ MAX_AUTHOR_BATCH_BYTES = 38_000
 HTML_RE = re.compile(r"<[^>]+>")
 BOLD_HEAD_RE = re.compile(r"^\s*<b>(.*?)</b>", re.DOTALL)
 
+CANONICAL_YEAR_HE: dict[int, str] = {
+    5670: 'תר"ע', 5671: 'תרע"א', 5672: 'תרע"ב', 5673: 'תרע"ג', 5674: 'תרע"ד',
+    5675: 'תרע"ה', 5676: 'תרע"ו', 5677: 'תרע"ז', 5678: 'תרע"ח', 5679: 'תרע"ט',
+    5680: 'תר"פ', 5681: 'תרפ"א', 5682: 'תרפ"ב', 5683: 'תרפ"ג', 5684: 'תרפ"ד',
+    5685: 'תרפ"ה', 5686: 'תרפ"ו',
+}
+
 YEAR_MAP: dict[str, int] = {
-    'תר"ע': 5670, 'תרע"א': 5671, 'תרע"ב': 5672, 'תרע"ג': 5673, 'תרע"ד': 5674,
-    'תרע"ה': 5675, 'תרע"ו': 5676, 'תרע"ז': 5677, 'תרע"ח': 5678, 'תרע"ט': 5679,
-    'תר"פ': 5680, 'תר"ף': 5680, 'תרפ"א': 5681, 'תרפ"ב': 5682, 'תרפ"ג': 5683,
+    'תר"ע': 5670, 'עת"ר': 5670,
+    'תרע"א': 5671, 'תער"א': 5671,
+    'תרע"ב': 5672, 'תער"ב': 5672,
+    'תרע"ג': 5673, 'תער"ג': 5673,
+    'תרע"ד': 5674, 'תער"ד': 5674,
+    'תרע"ה': 5675, 'תער"ה': 5675,
+    'תרע"ו': 5676, 'תער"ו': 5676, 'תשרע"ו': 5676,
+    'תרע"ז': 5677, 'תער"ז': 5677,
+    'תרע"ח': 5678, 'תער"ח': 5678,
+    'תרע"ט': 5679, 'תער"ט': 5679, 'עטר"ת': 5679,
+    'תר"פ': 5680, 'תר"ף': 5680,
+    'תרפ"א': 5681, 'תרפ"ב': 5682, 'תרפ"ג': 5683,
     'תרפ"ד': 5684, 'תרפ"ה': 5685, 'תרפ"ו': 5686,
 }
 
@@ -106,31 +122,130 @@ def parse_year_and_occasion(
     seg1: str, active_year: tuple[str, int], section_id: str, section_type: str
 ) -> tuple[tuple[str, int], dict[str, Any]]:
     yr_he, yr_num = active_year
-    for k_he, k_num in YEAR_MAP.items():
-        if k_he in seg1 or k_he.replace('"', "״") in seg1:
-            yr_he, yr_num = k_he, k_num
+    s_norm = norm_quotes(seg1)
+    # Prefer longest key match first so תרע"ו matches before תר"ע, and normalize chronograms to canonical שנה
+    for k_he, k_num in sorted(YEAR_MAP.items(), key=lambda kv: len(kv[0]), reverse=True):
+        if k_he in s_norm:
+            yr_num = k_num
+            yr_he = CANONICAL_YEAR_HE.get(k_num, k_he)
             break
 
     tags = [f"parshas_{section_id.replace('-', '_')}" if section_type == "parsha" else f"moed_{section_id.replace('-', '_')}"]
-    if "שבת חנוכה" in seg1 or (section_id == "vayeshev" and "חנוכה" in seg1):
-        tags.append("shabbos_chanukah")
-    if 'ר"ח טבת' in seg1 or "ראש חודש טבת" in seg1:
-        tags.append("rosh_chodesh_tevet")
-    if "זאת חנוכה" in seg1:
-        tags.append("zot_chanukah")
-    if 'מוצש"ק' in seg1 or 'למוצש"ק' in seg1 or 'מוש"ק' in seg1:
+
+    # Shabbat boundaries & weekly occasions across ALL 68 sections
+    if any(k in s_norm for k in ('מוצש"ק', 'למוצש"ק', 'מוש"ק', "מוצאי שבת")):
         tags.append("motzaei_shabbos")
-    if 'עש"ק' in seg1 or "ערב שבת" in seg1:
+    if any(k in s_norm for k in ('עש"ק', "ערב שבת")):
         tags.append("erev_shabbos")
-    if "מילה" in seg1:
+    if any(k in s_norm for k in ("סעודה שלישית", "סעודתא שלישית", 'סע"ש', "מנחה בשבת")):
+        tags.append("seuda_shlishit")
+    if "מילה" in s_norm or "ברית" in s_norm and "במילה" in s_norm:
         tags.append("brit_milah")
+    if "מברכין" in s_norm or "מברכים" in s_norm:
+        tags.append("shabbos_mevarchim")
+    if any(k in s_norm for k in ('ר"ח', "ראש חודש", "ראש חדש")):
+        tags.append("rosh_chodesh")
+        if "שבת" in s_norm:
+            tags.append("shabbos_rosh_chodesh")
+        if "טבת" in s_norm or section_id in ("miketz", "chanukah"):
+            tags.append("rosh_chodesh_tevet")
+
+    # Tishrei / Yamim Noraim
+    if any(k in s_norm for k in ("סליחות", "סליחה")):
+        tags.append("selichot")
+    if any(k in s_norm for k in ('ערב ר"ה', "ערב ראש השנה", "זכור ברית")) or section_id == "erev-rosh-hashanah":
+        tags.append("erev_rosh_hashanah")
+    if any(k in s_norm for k in ("יום א' דר\"ה", "ליל א' דר\"ה", "א' דר\"ה", "יום א' דראש השנה")) or (
+        (section_id == "rosh-hashanah" or 'ר"ה' in s_norm or "ראש השנה" in s_norm)
+        and re.search(r"(?:^|\s)(?:ליל|יום)?\s*א['׳](?:\s|$)", s_norm)
+    ):
+        tags.append("rosh_hashanah_day1")
+    if any(k in s_norm for k in ("יום ב' דר\"ה", "ליל ב' דר\"ה", "ב' דר\"ה", "יום ב' דראש השנה")) or (
+        (section_id == "rosh-hashanah" or 'ר"ה' in s_norm or "ראש השנה" in s_norm)
+        and re.search(r"(?:^|\s)(?:ליל|יום)?\s*ב['׳](?:\s|$)", s_norm)
+    ):
+        tags.append("rosh_hashanah_day2")
+    if any(k in s_norm for k in ("שבת שובה", "שבת תשובה", 'עשי"ת', "עשרת ימי תשובה")):
+        tags.append("aseret_yemei_teshuvah")
+        if "שבת" in s_norm:
+            tags.append("shabbat_shuva")
+    if any(k in s_norm for k in ('עיוה"כ', 'ערב יו"כ', 'ערב יוה"כ', "ערב יום כפור", "ערב יום הכיפורים")):
+        tags.append("erev_yom_kippur")
+    if any(k in s_norm for k in ('יוה"כ', 'יו"כ', "יום כפור", "יום הכיפורים", "כל נדרי", "נעילה")) or section_id == "yom-kippur":
+        if "erev_yom_kippur" not in tags:
+            tags.append("yom_kippur")
+    if any(k in s_norm for k in ("סוכות", "סוכה", 'וש"ח סוכות', 'חוה"מ סוכות')) or section_id in ("sukkot", "shabbat-chol-hamoed-sukkot"):
+        tags.append("sukkot")
+        if "חול המועד" in s_norm or 'חוה"מ' in s_norm or 'וש"ח' in s_norm or section_id == "shabbat-chol-hamoed-sukkot":
+            tags.append("chol_hamoed_sukkot")
+        for d_idx, d_let in enumerate(["א", "ב", "ג", "ד", "ה", "ו", "ז"], 1):
+            if re.search(rf"(?:ליל|יום)\s+{d_let}['׳]\s*ד?סוכות", s_norm):
+                tags.append(f"day_{d_idx}_sukkot")
+    if any(k in s_norm for k in ("הושענא רבה", 'הו"ר')) or section_id == "hoshana-rabba":
+        tags.append("hoshana_rabba")
+    if any(k in s_norm for k in ("שמיני עצרת", 'שמע"צ')):
+        tags.append("shemini_atzeret")
+    if any(k in s_norm for k in ("שמחת תורה", 'שמח"ת')):
+        tags.append("simchat_torah")
+
+    # Chanukah / Kislev / Tevet / Shevat
+    if "שבת חנוכה" in s_norm or (section_id == "vayeshev" and "חנוכה" in s_norm):
+        tags.append("shabbos_chanukah")
+    if "זאת חנוכה" in s_norm:
+        tags.append("zot_chanukah")
     for d_idx, d_let in enumerate(["א", "ב", "ג", "ד", "ה", "ו", "ז", "ח"], 1):
-        if re.search(rf"ליל\s+{d_let}['׳]", seg1):
+        if re.search(rf"(?:ליל|יום)\s+{d_let}['׳](?:\s*ד?חנוכה)?", s_norm) and (
+            "חנוכה" in s_norm or section_id in ("chanukah", "vayeshev", "miketz")
+        ):
             tags.append(f"ner_{d_idx}_chanukah")
+    if any(k in s_norm for k in ("עשרה בטבת", 'י\' בטבת')):
+        tags.append("asara_betevet")
+    if any(k in s_norm for k in ('ט"ו בשבט', "חמשה עשר בשבט")):
+        tags.append("tu_bishvat")
+
+    # Arba Parshiyos & Purim
     for ap_he, ap_tag in [("שקלים", "parshas_shekalim"), ("זכור", "parshas_zachor"), ("פרה", "parshas_parah"), ("החודש", "parshas_hachodesh")]:
-        if re.search(rf"(?:פרשת|שבת|פ')\s*{ap_he}", seg1):
+        if re.search(rf"(?:פרשת|שבת|פ')\s*{ap_he}", s_norm):
             tags.append("arba_parshiyos")
             tags.append(ap_tag)
+    if "תענית אסתר" in s_norm:
+        tags.append("taanit_esther")
+    if "שושן פורים" in s_norm:
+        tags.append("shushan_purim")
+    elif "פורים" in s_norm or section_id == "purim":
+        tags.append("purim")
+
+    # Pesach, Sefirah, Shavuot, Bein HaMetzarim & Nechemta
+    if "שבת הגדול" in s_norm:
+        tags.append("shabbos_hagadol")
+    if any(k in s_norm for k in ("ערב פסח", 'ע"פ')):
+        tags.append("erev_pesach")
+    if any(k in s_norm for k in ("שביעי של פסח", "שש\"פ", "ליל ז' דפסח")):
+        tags.append("shevii_shel_pesach")
+    if any(k in s_norm for k in ("אחרון של פסח", "אש\"פ", "ח' דפסח")):
+        tags.append("acharon_shel_pesach")
+    if "פסח שני" in s_norm:
+        tags.append("pesach_sheni")
+    elif any(k in s_norm for k in ("ליל התקדש", "סדר", "פסח", "ליל א' דפסח")) or section_id == "passover":
+        tags.append("pesach")
+        if "חול המועד" in s_norm or 'חוה"מ' in s_norm or 'וש"ח' in s_norm:
+            tags.append("chol_hamoed_pesach")
+    if any(k in s_norm for k in ('ל"ג בעומר', "לג בעומר")):
+        tags.append("lag_baomer")
+    if any(k in s_norm for k in ("ספירה", "בעומר")):
+        tags.append("sefirat_haomer")
+    if any(k in s_norm for k in ("שבועות", "מתן תורה")) or section_id == "shavuot":
+        tags.append("shavuot")
+    if any(k in s_norm for k in ('י"ז בתמוז', "שבעה עשר בתמוז")):
+        tags.append("shiva_asar_betammuz")
+    if "שבת חזון" in s_norm:
+        tags.append("shabbos_chazon")
+    if any(k in s_norm for k in ("תשעה באב", "ט' באב")):
+        tags.append("tisha_bav")
+    if "שבת נחמו" in s_norm or section_id == "vaetchanan" and "נחמו" in s_norm:
+        tags.append("shabbos_nachamu")
+    if any(k in s_norm for k in ('ט"ו באב', "חמשה עשר באב")):
+        tags.append("tu_bav")
 
     if len(tags) == 1 and section_type == "parsha":
         tags.append("shabbos_kodesh")
@@ -791,6 +906,31 @@ def cmd_apply_existing(run_dir: Path) -> int:
                 c_copy = json.loads(json.dumps(cit, ensure_ascii=False))
                 c_copy["seg_index"] = old_to_new_seg[o_s]
                 new_citations.append(c_copy)
+
+            # Re-elect opening_catalyst if split orphaned it from this child chapter
+            if new_citations and not any(c.get("usage_role") == "opening_catalyst" for c in new_citations):
+                body_seg_indices = {
+                    s["seg_index"]
+                    for s in new_segments
+                    if not (s.get("discourse_role") == "year_header" and len((s.get("source_raw") or "").strip()) < 45)
+                }
+                role_rank = {
+                    "kushya_target": 0,
+                    "proof_text": 1,
+                    "diyuk_wording": 2,
+                    "resolved_contradiction": 3,
+                    "supporting_illustration": 4,
+                }
+                eligible = sorted(
+                    new_citations,
+                    key=lambda c: (
+                        0 if c["seg_index"] in body_seg_indices else 1,
+                        c["seg_index"],
+                        role_rank.get(c.get("usage_role", ""), 5),
+                        c.get("source_anchor", {}).get("char_start", 0),
+                    ),
+                )
+                eligible[0]["usage_role"] = "opening_catalyst"
 
             # Filter and remap existing verified parallels, tagging tier="iyun"
             new_parallels: list[dict[str, Any]] = []

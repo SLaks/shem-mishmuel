@@ -365,6 +365,30 @@
           "type": "string",
           "description": "Scholarly identification note when resolving a vague reference such as בספרים, חכמי האמת, or המפרשים."
         },
+        "extra_anchors": {
+          "type": "array",
+          "description": "Additional anchor spans within the same segment sharing this exact citation target.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["char_start", "char_end", "exact_text"],
+            "properties": {
+              "char_start": { "type": "integer", "minimum": 0 },
+              "char_end": { "type": "integer", "minimum": 1 },
+              "exact_text": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "cited_via": {
+          "type": "array",
+          "description": "Parent or intermediary links through which this citation is brought (preserved even when intermediary source text is unavailable).",
+          "items": { "$ref": "#/$defs/CitationChainNode" }
+        },
+        "chain_children": {
+          "type": "array",
+          "description": "Inner source citations embedded inside or brought by this outer citation.",
+          "items": { "$ref": "#/$defs/CitationChainNode" }
+        },
         "diyuk_check": {
           "type": "object",
           "additionalProperties": false,
@@ -398,6 +422,31 @@
             "audit_id": { "type": "string" }
           }
         }
+      }
+    },
+    "CitationChainNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sefaria_ref", "display_he", "source_text_available"],
+      "properties": {
+        "citation_id": { "type": "string", "pattern": "^cit-[a-z0-9-]+$" },
+        "sefaria_ref": { "type": "string", "minLength": 1 },
+        "display_he": { "type": "string", "minLength": 1 },
+        "source_text_available": { "type": "boolean" },
+        "source_provider": {
+          "type": "string",
+          "enum": [
+            "sefaria",
+            "wikisource_he",
+            "dicta_library",
+            "otzaria",
+            "alhatorah",
+            "hebrewbooks",
+            "curated_print",
+            "unavailable"
+          ]
+        },
+        "unresolved_source_id": { "type": "string", "pattern": "^unres-[a-z0-9-]+$" }
       }
     },
     "ParallelFootnote": {
@@ -483,6 +532,12 @@
         "guiding_question_he": { "type": "string" },
         "one_line_note_he": { "type": "string", "minLength": 6 },
         "footnote_he": { "type": "string" },
+        "explicit_author_self_ref": { "type": "boolean" },
+        "self_ref_cue_he": { "type": "string" },
+        "shared_anchors": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
         "verification": {
           "type": "object",
           "additionalProperties": false,

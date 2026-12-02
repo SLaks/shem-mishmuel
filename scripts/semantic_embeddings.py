@@ -44,6 +44,13 @@ EMBED_DIM = 384
 HTML_RE = re.compile(r"<[^>]+>")
 NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
 WORK_CLEAN_RE = re.compile(r"[^a-zA-Z0-9\u05D0-\u05EA]+")
+_BOILERPLATE_RE = re.compile(
+    r"(?:^|\s)(?:"
+    r"ויש\s+לומר\s+ד(?:הנה)?|ונראה\s+ל(?:באר|ומר)|והנה\s+(?:יש\s+להקשות|איתא|מבואר)|"
+    r"איתא\s+בספרים\s+הקדושים|במה\s+שכתבתי\s+לעיל|עפ[\"״]י\s+מה\s+שכתוב|"
+    r"על\s+דרך\s+האמור|ידוע\s+לדברי\s+המפרשים|וזה\s+ידוע"
+    r")(?=\s|$)"
+)
 
 
 def _import_ml() -> tuple[Any, Any, Any]:
@@ -68,6 +75,27 @@ def ensure_embeddings_table(con: sqlite3.Connection) -> None:
     con.execute(
         "CREATE INDEX IF NOT EXISTS idx_emb_table_stream ON passage_embeddings(source_table, stream)"
     )
+    con.execute(
+        """CREATE TABLE IF NOT EXISTS passage_embeddings_chunks (
+            source_table TEXT NOT NULL,
+            ref_key TEXT NOT NULL,
+            chunk_idx INTEGER NOT NULL,
+            stream TEXT NOT NULL,
+            work_key TEXT NOT NULL,
+            vec BLOB NOT NULL,
+            PRIMARY KEY (source_table, ref_key, chunk_idx)
+        )"""
+    )
+    con.execute(
+        "CREATE INDEX IF NOT EXISTS idx_emb_chunks_tbl_ref ON passage_embeddings_chunks(source_table, ref_key)"
+    )
+    con.execute(
+        """CREATE TABLE IF NOT EXISTS stream_centroids (
+            stream TEXT PRIMARY KEY,
+            count INTEGER NOT NULL,
+            centroid BLOB NOT NULL
+        )"""
+    )
 
 
 def has_embeddings(con: sqlite3.Connection) -> bool:
@@ -80,13 +108,51 @@ def has_embeddings(con: sqlite3.Connection) -> bool:
     return cnt > 0
 
 
-def clean_passage_text(text: str, max_chars: int = 1100) -> str:
+def has_chunk_embeddings(con: sqlite3.Connection) -> bool:
+    row = con.execute(
+        "SELECT name FROM sqlite_master WHERE type='table' AND name='passage_embeddings_chunks'"
+    ).fetchone()
+    if not row:
+        return False
+    cnt = con.execute("SELECT COUNT(*) FROM passage_embeddings_chunks").fetchone()[0]
+    return cnt > 0
+
+
+def clean_passage_text(
+    text: str,
+    max_chars: int = 1100,
+    strip_boilerplate: bool = True,
+    header_prefix: str = "",
+) -> str:
     s = re.sub(r"<br\s*/?>", " ", str(text or ""))
     s = HTML_RE.sub("", s)
     s = s.replace("&nbsp;", " ").replace("&thinsp;", " ")
     s = NIKUD_RE.sub("", s)
+    if strip_boilerplate:
+        s = _BOILERPLATE_RE.sub(" ", s)
     s = re.sub(r"\s+", " ", s).strip()
+    if header_prefix:
+        hdr_clean = NIKUD_RE.sub("", header_prefix).strip()
+        if hdr_clean and not s.startswith(hdr_clean):
+            s = f"{hdr_clean}: {s}"
     return s[:max_chars]
+
+
+def split_sliding_word_chunks(text: str, window_words: int = 140, stride_words: int = 40) -> list[str]:
+    """Split normalized passage into overlapping 140-word windows (40-word stride)."""
+    words = text.split()
+    if len(words) <= window_words:
+        return [text] if words else []
+    chunks: list[str] = []
+    step = max(1, stride_words)
+    for start in range(0, len(words), step):
+        win = words[start : start + window_words]
+        if len(win) < 20 and chunks:
+            break
+        chunks.append(" ".join(win))
+        if start + window_words >= len(words):
+            break
+    return chunks or [text]
 
 
 def normalize_work_key(label: str) -> str:
@@ -209,6 +275,16 @@ def _select_passages_to_encode(
 
     # 3. Prioritized & deduplicated external_segments with per-stream & per-work caps
     prov_rank = {"otzaria": 0, "wikisource_he": 1, "dicta_library": 2}
+    meta_by_ext: dict[str, tuple[str, int]] = {}
+    has_meta = con.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments_meta'"
+    ).fetchone()
+    if has_meta:
+        for er, shdr, is_dup in con.execute(
+            "SELECT ext_ref, siman_header_he, is_duplicate FROM external_segments_meta"
+        ):
+            meta_by_ext[er] = (shdr or "", int(is_dup or 0))
+
     ext_rows = con.execute(
         """SELECT ext_ref, provider, work_he, word_count, he_text
            FROM external_segments
@@ -242,6 +318,9 @@ def _select_passages_to_encode(
     ext_work_cnts: dict[str, int] = {}
 
     for ext_ref, _prov, work_he, wc, he_text in ext_rows:
+        shdr, is_dup = meta_by_ext.get(ext_ref, ("", 0))
+        if is_dup == 1:
+            continue
         mapped = _ext_stream_for_work(work_he, ext_ref)
         if not mapped:
             continue
@@ -250,7 +329,7 @@ def _select_passages_to_encode(
             continue
         w_base = re.sub(r"\s+(חלק\s+[א-ת]|אורח חיים|יורה דעה|אבן העזר|חושן משפט).*", "", work_he).strip()
         w_key = normalize_work_key(w_base)
-        ct = clean_passage_text(he_text, max_chars=540)
+        ct = clean_passage_text(he_text, max_chars=960, header_prefix=shdr)
         sig = hashlib.md5(ct[:160].encode("utf-8")).hexdigest()[:12]
         if (w_key, sig) in seen_ext_dedup:
             continue
@@ -275,21 +354,74 @@ def _load_model(local_files_only: bool = True) -> Any:
     _np, torch, SentenceTransformer = _import_ml()
     torch.set_num_threads(max(1, min(12, torch.get_num_threads())))
     model = SentenceTransformer(MODEL_NAME, device="cpu", local_files_only=local_files_only)
-    model.max_seq_length = 160
+    model.max_seq_length = 256
     return model
 
 
-def cmd_download_model() -> int:
-    print(f"Downloading / verifying HuggingFace model '{MODEL_NAME}'...", flush=True)
-    _np, _torch, SentenceTransformer = _import_ml()
-    t0 = time.time()
-    model = SentenceTransformer(MODEL_NAME, device="cpu", local_files_only=False)
-    vec = model.encode(["query: חנוכה נר מצוה"], normalize_embeddings=True)
-    print(f"Model ready in {time.time() - t0:.1f}s (embedding dim={vec.shape[-1]}).", flush=True)
+def compute_stream_centroids(con: sqlite3.Connection) -> dict[str, int]:
+    """Compute and persist normalized float16 centroids per stream & `__ALL__` in SQLite."""
+    np, _torch, _st = _import_ml()
+    ensure_embeddings_table(con)
+    sums: dict[str, Any] = {}
+    counts: dict[str, int] = {}
+    cur = con.execute("SELECT stream, vec FROM passage_embeddings")
+    while True:
+        rows = cur.fetchmany(20_000)
+        if not rows:
+            break
+        mat = np.frombuffer(b"".join(r[1] for r in rows), dtype=np.float16).reshape(len(rows), EMBED_DIM).astype(np.float32)
+        if "__ALL__" not in sums:
+            sums["__ALL__"] = np.zeros(EMBED_DIM, dtype=np.float64)
+            counts["__ALL__"] = 0
+        sums["__ALL__"] += mat.sum(axis=0)
+        counts["__ALL__"] += len(rows)
+        stream_idxs: dict[str, list[int]] = {}
+        for idx, (st, _) in enumerate(rows):
+            stream_idxs.setdefault(st, []).append(idx)
+        for st, idxs in stream_idxs.items():
+            if st not in sums:
+                sums[st] = np.zeros(EMBED_DIM, dtype=np.float64)
+                counts[st] = 0
+            sums[st] += mat[idxs].sum(axis=0)
+            counts[st] += len(idxs)
+
+    con.execute("DELETE FROM stream_centroids")
+    centroid_rows: list[tuple[str, int, bytes]] = []
+    for st, total_vec in sums.items():
+        norm = float(np.linalg.norm(total_vec))
+        unit = (total_vec / max(norm, 1e-8)).astype(np.float16)
+        centroid_rows.append((st, counts[st], unit.tobytes()))
+    con.executemany("INSERT INTO stream_centroids(stream, count, centroid) VALUES (?,?,?)", centroid_rows)
+    con.commit()
+    return counts
+
+
+def _load_centroids_map(con: sqlite3.Connection) -> dict[str, Any]:
+    np, _torch, _st = _import_ml()
+    row = con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='stream_centroids'").fetchone()
+    if not row:
+        return {}
+    out: dict[str, Any] = {}
+    for st, blob in con.execute("SELECT stream, centroid FROM stream_centroids"):
+        out[st] = np.frombuffer(blob, dtype=np.float16).astype(np.float32)
+    return out
+
+
+def cmd_recompute_centroids() -> int:
+    if not DB_PATH.exists():
+        raise FileNotFoundError(f"Missing SQLite database: {DB_PATH}")
+    con = sqlite3.connect(str(DB_PATH))
+    if not has_embeddings(con):
+        print("No passage_embeddings rows to compute centroids.", flush=True)
+        con.close()
+        return 0
+    cnts = compute_stream_centroids(con)
+    con.close()
+    print(f"Computed {len(cnts)} stream centroids (total={cnts.get('__ALL__', 0)}).", flush=True)
     return 0
 
 
-def cmd_build(batch_size: int = 64, max_ext_per_work: int = 1200) -> int:
+def cmd_build(batch_size: int = 64, max_ext_per_work: int = 1200, rebuild: bool = False) -> int:
     if not DB_PATH.exists():
         raise FileNotFoundError(f"Missing SQLite database: {DB_PATH}")
     np, torch, _st = _import_ml()
@@ -297,57 +429,82 @@ def cmd_build(batch_size: int = 64, max_ext_per_work: int = 1200) -> int:
     con.execute("PRAGMA journal_mode=WAL")
     con.execute("PRAGMA synchronous=NORMAL")
     ensure_embeddings_table(con)
+    if rebuild:
+        con.execute("DELETE FROM passage_embeddings")
+        con.execute("DELETE FROM passage_embeddings_chunks")
+        con.execute("DELETE FROM stream_centroids")
+        con.commit()
 
     tasks = _select_passages_to_encode(con, max_ext_per_work=max_ext_per_work)
     if not tasks:
         print("All eligible passages already embedded in passage_embeddings.", flush=True)
+        compute_stream_centroids(con)
         con.close()
         return 0
 
-    print(f"Encoding {len(tasks)} unembedded passages using {MODEL_NAME} (batch_size={batch_size})...", flush=True)
+    print(f"Encoding {len(tasks)} unembedded passages using {MODEL_NAME} (batch_size={batch_size}, max_seq_length=256)...", flush=True)
     model = _load_model(local_files_only=True)
+
+    # Expand 140-word / 40-stride sliding windows when full-text rebuild/new encode runs
+    chunk_tasks: list[tuple[str, str, int, str, str, str]] = []
+    for stbl, rkey, strm, wkey, ctext in tasks:
+        wins = split_sliding_word_chunks(ctext, window_words=140, stride_words=40)
+        for cidx, wtxt in enumerate(wins):
+            chunk_tasks.append((stbl, rkey, cidx, strm, wkey, wtxt))
 
     t0 = time.time()
     chunk_commit = 2000
     done = 0
-    for i in range(0, len(tasks), batch_size):
-        chunk = tasks[i : i + batch_size]
-        texts = ["passage: " + row[4] for row in chunk]
+    for i in range(0, len(chunk_tasks), batch_size):
+        batch = chunk_tasks[i : i + batch_size]
+        texts = ["passage: " + row[5] for row in batch]
         with torch.inference_mode():
             vecs = model.encode(texts, batch_size=batch_size, normalize_embeddings=True, show_progress_bar=False)
         vecs_f16 = np.asarray(vecs, dtype=np.float16)
 
-        rows_to_insert = [
-            (row[0], row[1], row[2], row[3], vecs_f16[j].tobytes())
-            for j, row in enumerate(chunk)
+        base_rows = [
+            (row[0], row[1], row[3], row[4], vecs_f16[j].tobytes())
+            for j, row in enumerate(batch)
+            if row[2] == 0
+        ]
+        if base_rows:
+            con.executemany(
+                "INSERT OR REPLACE INTO passage_embeddings(source_table, ref_key, stream, work_key, vec) VALUES (?, ?, ?, ?, ?)",
+                base_rows,
+            )
+        chunk_rows = [
+            (row[0], row[1], row[2], row[3], row[4], vecs_f16[j].tobytes())
+            for j, row in enumerate(batch)
         ]
         con.executemany(
-            "INSERT OR REPLACE INTO passage_embeddings(source_table, ref_key, stream, work_key, vec) VALUES (?, ?, ?, ?, ?)",
-            rows_to_insert,
+            "INSERT OR REPLACE INTO passage_embeddings_chunks(source_table, ref_key, chunk_idx, stream, work_key, vec) VALUES (?, ?, ?, ?, ?, ?)",
+            chunk_rows,
         )
-        done += len(chunk)
-        if done % chunk_commit < batch_size or done == len(tasks):
+        done += len(batch)
+        if done % chunk_commit < batch_size or done == len(chunk_tasks):
             con.commit()
             elapsed = time.time() - t0
             rate = done / max(0.1, elapsed)
-            eta_s = (len(tasks) - done) / max(0.1, rate)
+            eta_s = (len(chunk_tasks) - done) / max(0.1, rate)
             print(
-                f"  [embed] {done}/{len(tasks)} ({done / len(tasks):.1%}) | "
-                f"{rate:.1f} pass/s | elapsed {elapsed:.1f}s | ETA {eta_s / 60:.1f}m",
+                f"  [embed] {done}/{len(chunk_tasks)} chunks ({done / len(chunk_tasks):.1%}) | "
+                f"{rate:.1f} chunk/s | elapsed {elapsed:.1f}s | ETA {eta_s / 60:.1f}m",
                 flush=True,
             )
             if done >= 4000 and eta_s > 1800:
                 print(
                     "WARNING: Projected remaining CPU encoding time exceeds 30 minutes; "
-                    "progress committed so far. Re-run with smaller slice or re-plan.",
+                    "progress committed so far.",
                     flush=True,
                 )
+                compute_stream_centroids(con)
                 con.close()
                 return 3
 
     con.commit()
+    compute_stream_centroids(con)
     con.close()
-    print(f"Completed embedding {done} passages in {time.time() - t0:.1f}s.", flush=True)
+    print(f"Completed embedding {done} chunks in {time.time() - t0:.1f}s.", flush=True)
     return 0
 
 
@@ -389,6 +546,27 @@ def encode_queries(texts: list[str]) -> Any:
     return np.asarray(vecs, dtype=np.float32)
 
 
+def _debias_query_matrix(q_mat: Any, centroids: dict[str, Any], alpha: float = 0.5) -> Any:
+    np, _torch, _st = _import_ml()
+    if "intra_shem_mishmuel" in centroids or "__ALL__" in centroids:
+        c = centroids.get("intra_shem_mishmuel", centroids.get("__ALL__"))
+        dq = q_mat - (alpha * c)[None, :]
+        norms = np.linalg.norm(dq, axis=1, keepdims=True)
+        return dq / np.maximum(norms, 1e-6)
+    return q_mat
+
+
+def _debias_target_block(mat: Any, streams: list[str], centroids: dict[str, Any], alpha: float = 0.5) -> Any:
+    np, _torch, _st = _import_ml()
+    if not centroids:
+        return mat
+    c_default = centroids.get("__ALL__")
+    c_mat = np.stack([centroids.get(s, c_default) if (s in centroids or c_default is not None) else np.zeros(EMBED_DIM, dtype=np.float32) for s in streams])
+    dm = mat - alpha * c_mat
+    norms = np.linalg.norm(dm, axis=1, keepdims=True)
+    return dm / np.maximum(norms, 1e-6)
+
+
 def search_dense_batch(
     con: sqlite3.Connection,
     query_vecs: Any,
@@ -396,10 +574,11 @@ def search_dense_batch(
     top_k: int = 80,
     allowed_tables: tuple[str, ...] = ("segments", "external_segments"),
     exclude_refs_per_query: list[set[str]] | None = None,
+    debias_alpha: float = 0.5,
 ) -> list[list[tuple[float, str, str, str, str]]]:
     """
-    Vectorized dense cosine search over SQLite `passage_embeddings` in memory-bounded chunks.
-    Returns for each query row: list of `(cosine_score, source_table, ref_key, stream, work_key)`.
+    Vectorized dense cosine search over SQLite `passage_embeddings_chunks` (falling back
+    to `passage_embeddings`) with stream-centroid debiasing (`alpha=0.5`) and external dedup.
     """
     np, _torch, _st = _import_ml()
     if query_vecs is None or len(query_vecs) == 0 or not has_embeddings(con):
@@ -407,45 +586,118 @@ def search_dense_batch(
 
     nq = len(query_vecs)
     q_mat = np.asarray(query_vecs, dtype=np.float32)
+    centroids = _load_centroids_map(con)
+    if debias_alpha > 0.0 and centroids:
+        q_mat = _debias_query_matrix(q_mat, centroids, alpha=debias_alpha)
 
+    dup_ext_refs: set[str] = set()
+    if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments_meta'").fetchone():
+        dup_ext_refs = {r[0] for r in con.execute("SELECT ext_ref FROM external_segments_meta WHERE is_duplicate = 1")}
+
+    use_table = "passage_embeddings_chunks" if has_chunk_embeddings(con) else "passage_embeddings"
     placeholders = ",".join("?" for _ in allowed_tables)
     cur = con.execute(
-        f"SELECT source_table, ref_key, stream, work_key, vec FROM passage_embeddings WHERE source_table IN ({placeholders})",
+        f"SELECT source_table, ref_key, stream, work_key, vec FROM {use_table} WHERE source_table IN ({placeholders})",
         allowed_tables,
     )
 
-    # Maintain top candidates across 20k-row streaming blocks (zero OOM risk)
-    heaps: list[list[tuple[float, str, str, str, str]]] = [[] for _ in range(nq)]
-    keep_limit = top_k + 40
+    best_per_ref: list[dict[tuple[str, str], tuple[float, str, str, str, str]]] = [{} for _ in range(nq)]
 
     while True:
         rows = cur.fetchmany(20_000)
         if not rows:
             break
         mat = np.frombuffer(b"".join(r[4] for r in rows), dtype=np.float16).reshape(len(rows), EMBED_DIM).astype(np.float32)
-        sims = q_mat @ mat.T  # shape (nq, len(rows))
-        k_block = min(keep_limit, len(rows))
+        if debias_alpha > 0.0 and centroids:
+            mat = _debias_target_block(mat, [r[2] for r in rows], centroids, alpha=debias_alpha)
+        sims = q_mat @ mat.T
+        k_block = min(top_k + 40, len(rows))
         top_idxs = np.argpartition(-sims, kth=k_block - 1, axis=1)[:, :k_block]
+        min_keep = 0.25 if (debias_alpha > 0.0 and centroids) else 0.72
         for qi in range(nq):
             excl = exclude_refs_per_query[qi] if exclude_refs_per_query else set()
-            q_list = heaps[qi]
+            q_best = best_per_ref[qi]
             for ri in top_idxs[qi]:
                 score = float(sims[qi, ri])
-                if score < 0.72:
+                if score < min_keep:
                     continue
                 stbl, rkey, strm, wkey, _ = rows[ri]
                 if rkey in excl:
                     continue
-                q_list.append((score, stbl, rkey, strm, wkey))
-            if len(q_list) > keep_limit * 2:
-                q_list.sort(key=lambda x: -x[0])
-                del q_list[keep_limit:]
+                if stbl == "external_segments" and rkey in dup_ext_refs:
+                    continue
+                prev = q_best.get((stbl, rkey))
+                if prev is None or score > prev[0]:
+                    q_best[(stbl, rkey)] = (score, stbl, rkey, strm, wkey)
 
     results: list[list[tuple[float, str, str, str, str]]] = []
-    for q_list in heaps:
-        q_list.sort(key=lambda x: -x[0])
-        results.append(q_list[:top_k])
+    for q_best in best_per_ref:
+        ranked = sorted(q_best.values(), key=lambda x: -x[0])
+        results.append(ranked[:top_k])
     return results
+
+
+def search_dual_dense_batch(
+    con: sqlite3.Connection,
+    full_vecs: Any,
+    thesis_vecs: Any,
+    *,
+    top_k: int = 80,
+    allowed_tables: tuple[str, ...] = ("segments", "external_segments"),
+    exclude_refs_per_query: list[set[str]] | None = None,
+) -> list[list[tuple[float, str, str, str, str]]]:
+    """
+    Combine conceptual full-unit dense scores (0.60) and core kushya/yesod thesis scores (0.40).
+    """
+    if full_vecs is None or len(full_vecs) == 0:
+        return []
+    full_res = search_dense_batch(
+        con,
+        full_vecs,
+        top_k=top_k + 30,
+        allowed_tables=allowed_tables,
+        exclude_refs_per_query=exclude_refs_per_query,
+    )
+    thesis_res = search_dense_batch(
+        con,
+        thesis_vecs,
+        top_k=top_k + 30,
+        allowed_tables=allowed_tables,
+        exclude_refs_per_query=exclude_refs_per_query,
+    )
+    out: list[list[tuple[float, str, str, str, str]]] = []
+    for f_list, t_list in zip(full_res, thesis_res):
+        by_key: dict[tuple[str, str], list[Any]] = {}
+        for sc, stbl, rkey, strm, wkey in f_list:
+            by_key[(stbl, rkey)] = [0.60 * sc, stbl, rkey, strm, wkey]
+        for sc, stbl, rkey, strm, wkey in t_list:
+            k = (stbl, rkey)
+            if k in by_key:
+                by_key[k][0] += 0.40 * sc
+            else:
+                by_key[k] = [0.40 * sc, stbl, rkey, strm, wkey]
+        merged = sorted((tuple(v) for v in by_key.values()), key=lambda x: -x[0])
+        out.append(merged[:top_k])
+    return out
+
+
+def search_citation_rescue_dense(
+    con: sqlite3.Connection,
+    quote_he: str,
+    top_k: int = 12,
+) -> list[tuple[str, str]]:
+    """Single-query dense candidate lookup used strictly as an additive Citation Rescue generator."""
+    if not has_embeddings(con):
+        return []
+    qvecs = encode_queries([quote_he])
+    hits = search_dense_batch(
+        con,
+        qvecs,
+        top_k=top_k,
+        allowed_tables=("segments", "external_segments"),
+        debias_alpha=0.0,
+    )
+    return [(stbl, rkey) for _sc, stbl, rkey, _strm, _wkey in (hits[0] if hits else [])]
 
 
 def main() -> int:
@@ -453,6 +705,8 @@ def main() -> int:
     grp = ap.add_mutually_exclusive_group(required=True)
     grp.add_argument("--download-model", action="store_true", help="Download intfloat/multilingual-e5-small (needs network)")
     grp.add_argument("--build", action="store_true", help="Encode unembedded SQLite passages using local HF cache")
+    grp.add_argument("--rebuild", action="store_true", help="Rebuild all passage_embeddings & sliding-window chunks cleanly")
+    grp.add_argument("--recompute-centroids", action="store_true", help="Recompute stream_centroids from existing passage_embeddings")
     grp.add_argument("--stats", action="store_true", help="Show passage_embeddings row statistics")
     ap.add_argument("--batch-size", type=int, default=64)
     ap.add_argument("--max-ext-per-work", type=int, default=1200)
@@ -460,8 +714,10 @@ def main() -> int:
 
     if args.download_model:
         return cmd_download_model()
-    if args.build:
-        return cmd_build(batch_size=args.batch_size, max_ext_per_work=args.max_ext_per_work)
+    if args.build or args.rebuild:
+        return cmd_build(batch_size=args.batch_size, max_ext_per_work=args.max_ext_per_work, rebuild=args.rebuild)
+    if args.recompute_centroids:
+        return cmd_recompute_centroids()
     if args.stats:
         return cmd_stats()
     return 1

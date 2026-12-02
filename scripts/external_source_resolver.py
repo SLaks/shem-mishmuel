@@ -206,6 +206,16 @@ PROVIDER_PREFIX_MAP = {
     "curated_print": "Curated:",
 }
 
+PROVIDER_PREFERENCE: dict[str, int] = {
+    "sefaria": 0,
+    "otzaria": 1,
+    "wikisource_he": 2,
+    "alhatorah": 3,
+    "hebrewbooks": 4,
+    "curated_print": 5,
+    "dicta_library": 6,
+}
+
 
 def safe_slug(s: str) -> str:
     h = hashlib.sha1(s.encode("utf-8")).hexdigest()[:8]
@@ -314,6 +324,7 @@ def expand_quote_for_matching(exact_text: str) -> str:
             break
     joined = " ".join(toks)
     joined = rtr.expand_unambiguous_acronyms_for_search(joined)
+    joined = czm.expand_aramaic_abbrs(joined)
     for abbr, exp in EXTRA_ABBR_EXPANSIONS.items():
         if abbr in joined:
             joined = re.sub(rf"(?<!\S){re.escape(abbr)}(?!\S)", exp, joined)
@@ -332,24 +343,27 @@ def extract_content_words(text: str) -> list[str]:
 
 def compute_strict_overlap(quote_text: str, candidate_he: str) -> tuple[float, int, int]:
     """
-    Compute localized sliding-window plene/acronym-normalized word overlap, matched content
-    word count, and the starting character offset of the best matching window in `candidate_he`.
+    Compute localized sliding-window plene/acronym/Aramaic-normalized word overlap,
+    matched content word count, and starting character offset of best matching window.
     """
     q_expanded = expand_quote_for_matching(quote_text)
     q_words = extract_content_words(q_expanded)
-    if len(q_words) < 3:
+    if len(q_words) < 2:
         return 0.0, 0, 0
     q_unique = list(dict.fromkeys(q_words))
     q_set = set(q_unique)
+    q_aram_set = {czm.aramaic_stem_norm(w) for w in czm.norm_cons(q_expanded).split() if len(w) >= 2 and w not in czm.STOPWORDS_HE}
 
-    tok_spans: list[tuple[int, int, str]] = []
     matched: list[tuple[int, int, int, str]] = []
     for t_idx, m in enumerate(re.finditer(r"\S+", candidate_he or "")):
         raw_tok = m.group(0)
-        sk = czm.skeleton_vav_yod(czm.norm_cons(raw_tok))
-        tok_spans.append((m.start(), m.end(), sk))
+        c_tok = czm.norm_cons(raw_tok)
+        sk = czm.skeleton_vav_yod(c_tok)
+        ask = czm.aramaic_stem_norm(c_tok)
         if sk in q_set:
             matched.append((t_idx, m.start(), m.end(), sk))
+        elif ask in q_aram_set:
+            matched.append((t_idx, m.start(), m.end(), f"~{ask}"))
 
     if not matched:
         return 0.0, 0, 0
@@ -375,11 +389,16 @@ def compute_strict_overlap(quote_text: str, candidate_he: str) -> tuple[float, i
             best_hits = cur_hits
             best_span_char = (matched[left][1], re_pos)
 
-    word_ratio = best_hits / max(1, len(q_unique))
+    min_cap = 2 if len(q_unique) == 2 else 3
+    if len(q_unique) < 3 and best_hits < 2:
+        return 0.0, best_hits, 0
+    word_ratio = min(1.0, best_hits / max(1, len(q_unique)))
     ws = max(0, best_span_char[0] - 45)
     we = min(len(candidate_he), best_span_char[1] + 55)
     local_slice = candidate_he[ws:we]
-    cz_ov = czm.asymmetric_word_overlap(q_expanded, local_slice) if best_hits >= 2 else 0.0
+    cz_ov = czm.asymmetric_word_overlap(q_expanded, local_slice) if best_hits >= min(2, min_cap) else 0.0
+    if len(q_unique) < 3:
+        return cz_ov, best_hits, best_span_char[0]
     return max(word_ratio, cz_ov), best_hits, best_span_char[0]
 
 
@@ -440,15 +459,22 @@ def is_work_consistent(
                 return True, True
             return False, True
 
-    # 2. Zohar refs must stay within Zohar / Zohar Chadash / Tikkunei Zohar
+    # 2. Zohar refs must stay within Zohar / Zohar Chadash (never fall back to Tikkunei Zohar unless requested)
+    if "תיקוני" in disp_norm or "tikkunei" in req_all:
+        if "tikkunei" in cand_ref_l or "תיקוני" in cand_work_l:
+            return True, False
+        return False, False
     if "זוהר" in disp_norm or "zohar" in req_all:
-        if any(k in cand_ref_l for k in ("zohar", "tikkunei zohar")) or "זוהר" in cand_work_l:
+        if "tikkunei" in cand_ref_l or "תיקוני" in cand_work_l:
+            return False, False
+        if "zohar" in cand_ref_l or "זוהר" in cand_work_l:
             return True, False
         return False, False
 
     # 3. Specific Talmud / Rishonim / Halacha commentaries
     specific_markers: list[tuple[tuple[str, ...], tuple[str, ...]]] = [
         (("תוספות", "tosafot"), ("tosafot", "תוספות")),
+        (('מהרש"א', "maharsha", "חדושי אגדות", "חדושי הלכות"), ("maharsha", "chiddushei agadot", "chiddushei halachot", 'מהרש"א', "חדושי אגדות", "חדושי הלכות")),
         (("פני יהושע", "pnei yehoshua"), ("pnei yehoshua", "פני יהושע")),
         (('הר"ן', "chiddushei haran", "haran"), ("ran", "ר\"ן", "הר\"ן")),
         (('ריטב"א', "ritva"), ("ritva", "ריטב\"א")),
@@ -480,6 +506,7 @@ def is_work_consistent(
         (("מגלה עמוקות", "megalleh amukkot"), ("megalleh amukkot", "מגלה עמוקות")),
         (("תעלומות חכמה", "taalumot chokhmah"), ("taalumot", "תעלומות")),
         (("הגדה של פסח", "pesach haggadah"), ("haggadah", "הגדה")),
+        (("מחזור", "machzor"), ("machzor", "מחזור", "siddur", "סידור")),
         (("מעוז צור", "ma'oz tzur", "maoz tzur"), ("ma'oz tzur", "maoz tzur", "מעוז צור")),
         (("לכה דודי", "lekha dodi"), ("lekha dodi", "לכה דודי")),
         (("יום ליבשה",), ("יום ליבשה",)),
@@ -977,6 +1004,28 @@ def run_fetch_only(items: list[dict[str, Any]]) -> int:
     return 0
 
 
+def _split_long_paragraph_cleanly(p: str, max_len: int = 850) -> list[str]:
+    """Split an oversized Hebrew paragraph strictly at sentence/word boundaries."""
+    parts: list[str] = []
+    cur = p.strip()
+    while len(cur) > max_len:
+        window = cur[: max_len + 1]
+        cut = -1
+        for m_sent in re.finditer(r"[:.?!]\s+", window):
+            if m_sent.end() >= max_len // 2:
+                cut = m_sent.end()
+        if cut < 0:
+            ws = window.rfind(" ")
+            cut = ws if ws >= max_len // 3 else max_len
+        piece = cur[:cut].strip()
+        if len(piece) >= 25:
+            parts.append(piece)
+        cur = cur[cut:].strip()
+    if len(cur) >= 25:
+        parts.append(cur)
+    return parts
+
+
 def _chunk_external_text(text: str, min_len: int = 120, max_len: int = 850) -> list[str]:
     paras = [re.sub(r"\s+", " ", p).strip() for p in re.split(r"\n{2,}|\r\n\r\n", text or "") if p.strip()]
     if len(paras) <= 2:
@@ -988,10 +1037,7 @@ def _chunk_external_text(text: str, min_len: int = 120, max_len: int = 850) -> l
             if buf:
                 out.append(buf)
                 buf = ""
-            for i in range(0, len(p), max_len):
-                piece = p[i : i + max_len].strip()
-                if len(piece) >= 25:
-                    out.append(piece)
+            out.extend(_split_long_paragraph_cleanly(p, max_len=max_len))
             continue
         if buf and len(buf) + 1 + len(p) > max_len:
             out.append(buf)
@@ -1192,10 +1238,20 @@ class LocalMultiProviderMatcher:
                     res_ovr[lk] = str(ovr[lk]).strip()
             return res_ovr
 
+        disp_norm = _norm_for_work_check(display_ref_he)
+        req_all = " ".join(_norm_for_work_check(r) for r in requested_refs)
+        is_short_liturgical = any(
+            k in disp_norm or k in req_all
+            for k in ("הגדה", "haggadah", "סידור", "siddur", "תפילה", "על הנסים", "הנרות הללו", "מעוז צור", "מגיד", "הלל", "מוסף", "תחנון", "ברכת המזון")
+        )
         q_words = extract_content_words(exact_text)
-        can_auto_verify = len(q_words) >= 3
+        can_auto_verify = len(q_words) >= (2 if is_short_liturgical else 3)
+        req_min_hits = 2 if (is_short_liturgical and len(q_words) == 2) else 3
         best_match: tuple[float, int, str, str, str, str, str, str] | None = None
         leads: list[dict[str, Any]] = []
+
+        def _cand_rank_key(cand: tuple[float, int, str, str, str, str, str, str]) -> tuple[int, float, int]:
+            return (-PROVIDER_PREFERENCE.get(cand[2], 99), round(cand[0], 3), cand[1])
 
         def _consider(prov: str, ref: str, url: str, work_he: str, he_txt: str, he_ref_hint: str, cat_raw: str) -> None:
             nonlocal best_match
@@ -1217,10 +1273,10 @@ class LocalMultiProviderMatcher:
                         "excerpt_preview_he": exc[:200],
                     }
                 )
-            min_ov = 0.85 if extra_strict else 0.78
-            if can_auto_verify and ov >= min_ov and hits >= 3:
+            min_ov = 0.85 if (extra_strict or req_min_hits == 2) else 0.78
+            if can_auto_verify and ov >= min_ov and hits >= req_min_hits:
                 cand_tuple = (ov, hits, prov, ref, url, work_he, exc, he_ref_hint)
-                if best_match is None or (cand_tuple[0], cand_tuple[1]) > (best_match[0], best_match[1]):
+                if best_match is None or _cand_rank_key(cand_tuple) > _cand_rank_key(best_match):
                     best_match = cand_tuple
 
         # 2. Direct & parent-prefix Sefaria SQLite matches for requested_refs
@@ -1244,10 +1300,10 @@ class LocalMultiProviderMatcher:
                         u, c, ht, hr = self.sef_by_ref[sr]
                         _consider("sefaria", sr, u, sr.split(",")[0], ht, hr, c)
 
-        # 3. Local FTS5 search across `segments_fts` (Sefaria) and `external_segments_fts` (Wikisource/Dicta/Otzaria)
+        # 3. Local FTS5 search across `segments_fts` (Sefaria FIRST) and `external_segments_fts` (Otzaria/Wikisource/Dicta)
         raw_q_words = [w for w in czm.norm_cons(expand_quote_for_matching(exact_text)).split() if len(w) >= 2 and w not in czm.STOPWORDS_HE]
-        if len(raw_q_words) >= 3:
-            fts_q = " OR ".join(f'"{w}"' for w in raw_q_words[:5])
+        if len(raw_q_words) >= (2 if is_short_liturgical else 3):
+            fts_q = " OR ".join(f'"{w}"' for w in raw_q_words[:6])
             try:
                 for (fsr,) in self.conn.execute(
                     "SELECT sefaria_ref FROM segments_fts WHERE he_consonants MATCH ? LIMIT 60", (fts_q,)
@@ -1264,6 +1320,73 @@ class LocalMultiProviderMatcher:
                     if er in self.ext_by_ref:
                         prov, u, work_he, ht, hr = self.ext_by_ref[er]
                         _consider(prov, er, u, work_he, ht, hr, category)
+            except Exception:
+                pass
+
+        # 4. Citation Rescue Pass when FTS exact-token lookup missed:
+        #    (a) 4-gram FTS5 shingles (catches Aramaic prefixes/suffixes & plene spelling variants)
+        if best_match is None and can_auto_verify:
+            q_grams = [g for g in ftr.make_4grams(czm.norm_cons(expand_quote_for_matching(exact_text))).split() if g]
+            if q_grams:
+                gram_q = " OR ".join(f'"{g}"' for g in q_grams[:6])
+                try:
+                    for (fsr,) in self.conn.execute(
+                        "SELECT sefaria_ref FROM segments_fts WHERE shingles_4gram MATCH ? LIMIT 80", (gram_q,)
+                    ):
+                        if fsr in self.sef_by_ref and not hrr.is_non_classical_ref(fsr):
+                            u, c, ht, hr = self.sef_by_ref[fsr]
+                            _consider("sefaria", fsr, u, fsr.split(",")[0], ht, hr, c)
+                except Exception:
+                    pass
+                try:
+                    for (er,) in self.conn.execute(
+                        "SELECT ext_ref FROM external_segments_fts WHERE shingles_4gram MATCH ? LIMIT 80", (gram_q,)
+                    ):
+                        if er in self.ext_by_ref:
+                            prov, u, work_he, ht, hr = self.ext_by_ref[er]
+                            _consider(prov, er, u, work_he, ht, hr, category)
+                except Exception:
+                    pass
+
+        #    (b) Work-scoped Aramaic/liturgical inverted scan (Sefaria first, then external providers by rank)
+        if best_match is None and can_auto_verify:
+            rescue_scanned = 0
+            for fsr, (u, c, ht, hr) in self.sef_by_ref.items():
+                if rescue_scanned >= 1600:
+                    break
+                if hrr.is_non_classical_ref(fsr):
+                    continue
+                ok_w, _ = is_work_consistent(display_ref_he, requested_refs, fsr, fsr.split(",")[0], c, "sefaria")
+                if ok_w:
+                    rescue_scanned += 1
+                    _consider("sefaria", fsr, u, fsr.split(",")[0], ht, hr, c)
+            if best_match is None or best_match[2] != "sefaria":
+                ext_candidates = sorted(
+                    self.ext_by_ref.items(),
+                    key=lambda kv: PROVIDER_PREFERENCE.get(kv[1][0], 99),
+                )
+                ext_scanned = 0
+                for er, (prov, u, work_he, ht, hr) in ext_candidates:
+                    if ext_scanned >= 1600:
+                        break
+                    ok_w, _ = is_work_consistent(display_ref_he, requested_refs, er, work_he, category, prov)
+                    if ok_w:
+                        ext_scanned += 1
+                        _consider(prov, er, u, work_he, ht, hr, category)
+
+        #    (c) Optional local E5 dense rescue pass (strictly gated by compute_strict_overlap)
+        if best_match is None and can_auto_verify and len(exact_text.strip()) >= 12:
+            try:
+                import semantic_embeddings as sem_emb
+
+                dense_hits = sem_emb.search_citation_rescue_dense(self.conn, exact_text, top_k=12)
+                for src_tbl, rk in dense_hits:
+                    if src_tbl == "segments" and rk in self.sef_by_ref and not hrr.is_non_classical_ref(rk):
+                        u, c, ht, hr = self.sef_by_ref[rk]
+                        _consider("sefaria", rk, u, rk.split(",")[0], ht, hr, c)
+                    elif src_tbl == "external_segments" and rk in self.ext_by_ref:
+                        prov, u, work_he, ht, hr = self.ext_by_ref[rk]
+                        _consider(prov, rk, u, work_he, ht, hr, category)
             except Exception:
                 pass
 
@@ -1376,6 +1499,8 @@ def _rebuild_sources_and_manifest(
     manifest_doc = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     manifest_doc["generated_at"] = datetime.now(timezone.utc).isoformat()
     manifest_doc["entrypoints"]["unresolved_sources"] = "data/unresolved_sources.json"
+    if (DATA_DIR / "indexes" / "graph.json").exists():
+        manifest_doc["entrypoints"]["beit_midrash_graph"] = "data/indexes/graph.json"
     manifest_doc.setdefault("provenance", {})["source_licenses"] = slr.build_manifest_source_licenses(shard_docs)
     vs = manifest_doc["verification_summary"]
     vs.pop("total_citations", None)

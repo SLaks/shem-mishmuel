@@ -61,10 +61,11 @@ The static web app uses root-absolute `/` asset paths, pairs a `web/router.js` c
   5. Boxed Two-Tier *Iyunim veHashva'ot* (`264` Tier 1 cards + `170` Tier 2 pills = `434` verified parallels) with conceptual stream filters spanning *Kotzk / Gur / Peshischa*, *Izhbitz / Radzin / Lublin*, *Sochatchov / Avnei Nezer*, *Maharal*, *Classic Chassidus*, *Lomdus & Halacha*, *Kabbalah & Rishonim*, *Parshanut & Aggadah*, and *Intra-Sefer Shem MiShmuel* cross-links with source edition and license attribution (`4,538` total audit records).
 - **Active *Kinyan* Study Mode**: Toggle between glossed reading (`מבואר`), pure vocalized source (`לשון הקודש בלבד`, hiding marginal/phrase glosses), and *Kinyan* mode (`מצב קנין`), which veils the *Mavo*, marginal/phrase glosses, and *Iyunim* synthesis behind reflection prompts to preserve independent *ameilus*.
 - **Bilingual UI Labels (`עב | EN`)**: Switch all UI chrome, navigation tabs, study controls, ToC groupings, role/stream badges, external source labels, filter pills, drawers, and modals between Hebrew and English (persisted in `localStorage`, shortcut `L`) while keeping the *sefer* text in authentic Rabbinic Hebrew.
-- **Dual Indexes & Thematic Constellations**:
-  - **Topics, Questions & Halacha Bridges** (`data/indexes/topics.json`)
+- **Multi-Index & Beit Midrash Knowledge Graph**:
+  - **Topics, Questions Matrix, Halacha Bridges, Meshalim & Lineage Triads** (`data/indexes/topics.json`, `data/indexes/graph.json`) with `/topics/questions`, `/topics/bridges`, `/topics/meshalim`, and `/topics/lineage`
   - **Canonical Reverse Source Index** (`data/indexes/sources.json`)
   - **Intra-Sefer Thematic Pathways** (`data/themes.json`)
+  - **Multi-Hop Citation Chains & Verbal Diyuk Badges**: Preserves parent-child citation links (including unavailable `○` intermediaries via `cited_via` and `chain_children`), consolidates repeated segment anchors cleanly, and highlights verbal wording distinctions (`diyuk_check`).
 
 ---
 

@@ -1,0 +1,296 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shem-mishmuel.local/schema/graph.schema.json",
+  "title": "Beit Midrash Knowledge Graph Index",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "stats",
+    "kushya_matrix",
+    "mashal_index",
+    "lineage_triads",
+    "rare_pair_bridges",
+    "halacha_bridge_graph"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^1\\.[0-9]+\\.[0-9]+$" },
+    "generated_at": { "type": "string", "minLength": 10 },
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maamarim_indexed",
+        "kushya_clusters",
+        "mashal_clusters",
+        "lineage_triads_count",
+        "rare_pair_bridges_count",
+        "halacha_bridges_count"
+      ],
+      "properties": {
+        "maamarim_indexed": { "type": "integer", "minimum": 0 },
+        "kushya_clusters": { "type": "integer", "minimum": 0 },
+        "mashal_clusters": { "type": "integer", "minimum": 0 },
+        "lineage_triads_count": { "type": "integer", "minimum": 0 },
+        "rare_pair_bridges_count": { "type": "integer", "minimum": 0 },
+        "halacha_bridges_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "kushya_matrix": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kushya_id", "label_he", "anchor_refs", "question_summary_he", "occurrences"],
+        "properties": {
+          "kushya_id": { "type": "string", "pattern": "^ksh-[a-z0-9-]+$" },
+          "label_he": { "type": "string", "minLength": 1 },
+          "anchor_refs": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/AnchorRef" }
+          },
+          "question_summary_he": { "type": "string" },
+          "occurrences": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "maamar_id",
+                "title_he",
+                "parsha_id",
+                "year_he",
+                "year_num",
+                "occasion_he",
+                "seg_index",
+                "kushya_excerpt_he"
+              ],
+              "properties": {
+                "maamar_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+                "title_he": { "type": "string", "minLength": 1 },
+                "parsha_id": { "type": "string", "minLength": 1 },
+                "year_he": { "type": "string" },
+                "year_num": { "type": "integer", "minimum": 0 },
+                "occasion_he": { "type": "string" },
+                "seg_index": { "type": "integer", "minimum": 1 },
+                "kushya_excerpt_he": { "type": "string", "minLength": 1 },
+                "opening_catalyst_ref": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "mashal_index": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["mashal_id", "motif_key", "title_he", "keywords_he", "occurrences"],
+        "properties": {
+          "mashal_id": { "type": "string", "pattern": "^msh-[a-z0-9-]+$" },
+          "motif_key": { "type": "string", "minLength": 1 },
+          "title_he": { "type": "string", "minLength": 1 },
+          "keywords_he": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "occurrences": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["maamar_id", "title_he", "parsha_id", "year_he", "seg_index", "excerpt_he"],
+              "properties": {
+                "maamar_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+                "title_he": { "type": "string", "minLength": 1 },
+                "parsha_id": { "type": "string", "minLength": 1 },
+                "year_he": { "type": "string" },
+                "seg_index": { "type": "integer", "minimum": 1 },
+                "excerpt_he": { "type": "string", "minLength": 1 },
+                "parallel_target_ref": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "lineage_triads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "triad_id",
+          "maamar_id",
+          "title_he",
+          "parsha_id",
+          "year_he",
+          "root_nodes",
+          "avnei_nezer_nodes",
+          "synthesis_summary_he",
+          "shared_anchors"
+        ],
+        "properties": {
+          "triad_id": { "type": "string", "pattern": "^trd-[a-z0-9-]+$" },
+          "maamar_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "title_he": { "type": "string", "minLength": 1 },
+          "parsha_id": { "type": "string", "minLength": 1 },
+          "year_he": { "type": "string" },
+          "root_nodes": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/TriadNode" }
+          },
+          "avnei_nezer_nodes": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/TriadNode" }
+          },
+          "synthesis_summary_he": { "type": "string" },
+          "shared_anchors": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "rare_pair_bridges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "bridge_id",
+          "ref_a",
+          "display_a_he",
+          "ref_b",
+          "display_b_he",
+          "pair_idf_score",
+          "maamar_occurrences",
+          "external_bridges"
+        ],
+        "properties": {
+          "bridge_id": { "type": "string", "pattern": "^rpb-[a-z0-9-]+$" },
+          "ref_a": { "type": "string", "minLength": 1 },
+          "display_a_he": { "type": "string", "minLength": 1 },
+          "ref_b": { "type": "string", "minLength": 1 },
+          "display_b_he": { "type": "string", "minLength": 1 },
+          "pair_idf_score": { "type": "number", "minimum": 0 },
+          "maamar_occurrences": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["maamar_id", "title_he", "parsha_id", "year_he", "seg_index_a", "seg_index_b"],
+              "properties": {
+                "maamar_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+                "title_he": { "type": "string", "minLength": 1 },
+                "parsha_id": { "type": "string", "minLength": 1 },
+                "year_he": { "type": "string" },
+                "seg_index_a": { "type": "integer", "minimum": 1 },
+                "seg_index_b": { "type": "integer", "minimum": 1 }
+              }
+            }
+          },
+          "external_bridges": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["target_ref", "target_work_he", "target_stream", "source_provider"],
+              "properties": {
+                "target_ref": { "type": "string", "minLength": 1 },
+                "target_work_he": { "type": "string", "minLength": 1 },
+                "target_stream": { "type": "string", "minLength": 1 },
+                "source_provider": { "type": "string", "minLength": 1 },
+                "relationship_note_he": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "halacha_bridge_graph": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "bridge_id",
+          "halacha_ref",
+          "halacha_display_he",
+          "halacha_work_he",
+          "halacha_stream",
+          "occurrences"
+        ],
+        "properties": {
+          "bridge_id": { "type": "string", "pattern": "^hlb-[a-z0-9-]+$" },
+          "halacha_ref": { "type": "string", "minLength": 1 },
+          "halacha_display_he": { "type": "string", "minLength": 1 },
+          "halacha_work_he": { "type": "string", "minLength": 1 },
+          "halacha_stream": { "type": "string", "minLength": 1 },
+          "occurrences": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["maamar_id", "title_he", "parsha_id", "year_he", "seg_index", "source_type", "synthesis_excerpt_he"],
+              "properties": {
+                "maamar_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+                "title_he": { "type": "string", "minLength": 1 },
+                "parsha_id": { "type": "string", "minLength": 1 },
+                "year_he": { "type": "string" },
+                "seg_index": { "type": "integer", "minimum": 1 },
+                "source_type": { "type": "string", "enum": ["citation", "parallel"] },
+                "synthesis_excerpt_he": { "type": "string" },
+                "parallel_id": { "type": "string" },
+                "citation_id": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "AnchorRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sefaria_ref", "display_he"],
+      "properties": {
+        "sefaria_ref": { "type": "string", "minLength": 1 },
+        "display_he": { "type": "string", "minLength": 1 }
+      }
+    },
+    "TriadNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target_sefer_he",
+        "author_he",
+        "intellectual_stream",
+        "sefaria_ref",
+        "display_ref_he",
+        "relationship_type"
+      ],
+      "properties": {
+        "parallel_id": { "type": "string", "pattern": "^par-[a-z0-9-]+$" },
+        "citation_id": { "type": "string", "pattern": "^cit-[a-z0-9-]+$" },
+        "source_text_available": { "type": "boolean" },
+        "target_sefer_he": { "type": "string", "minLength": 1 },
+        "author_he": { "type": "string" },
+        "intellectual_stream": { "type": "string", "minLength": 1 },
+        "sefaria_ref": { "type": "string", "minLength": 1 },
+        "display_ref_he": { "type": "string", "minLength": 1 },
+        "relationship_type": { "type": "string", "minLength": 1 },
+        "seg_index": { "type": "integer", "minimum": 1 },
+        "one_line_note_he": { "type": "string" }
+      }
+    }
+  }
+}

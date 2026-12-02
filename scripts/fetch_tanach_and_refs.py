@@ -394,17 +394,33 @@ def ref_aliases(sref: str) -> list[str]:
         ("Milchemet Hashem on ", "Milchamot Hashem on "),
         ("Bayit Chadash, ", "Bach, "),
         ("Pesach Haggadah, Magid,", "Pesach Haggadah, Maggid,"),
+        ("Pesach Haggadah, Maggid, ", "Pesach Haggadah, Magid, "),
+        ("Machzor Rosh Hashanah, ", "Machzor Rosh Hashanah Ashkenaz, "),
+        ("Machzor Rosh Hashanah Ashkenaz, ", "Machzor Rosh Hashanah, "),
+        ("Mekhilta DeRabbi Yishmael", "Mekhilta d'Rabbi Yishmael"),
+        ("Mekhilta DeRabbi Shimon bar Yochai", "Mekhilta d'Rabbi Shimon bar Yochai"),
+        ("Sefer Mitzvot Gadol, Positive", "Sefer Mitzvot Gadol, Positive Commandments"),
+        ("Sefer Mitzvot Gadol, Negative", "Sefer Mitzvot Gadol, Negative Commandments"),
         ("Duties of the Heart, Fifth Treatise", "Duties of the Heart, Fifth Treatise on Devotion of All Deeds"),
         ("Mishneh Torah, Substituted Offerings ", "Mishneh Torah, Substitution "),
         ("Mishneh Torah, Wounding and Damaging ", "Mishneh Torah, One Who Injures a Person or Property "),
         ("Mishneh Torah, Vessels of the Sanctuary ", "Mishneh Torah, Vessels of the Sanctuary and Those Who Serve Therein "),
         ("Chiddushei Aggadot, ", "Chiddushei Agadot on "),
         ("Chiddushei Aggadot on ", "Chiddushei Agadot on "),
+        ("Chiddushei Halakhot on ", "Chiddushei Halachot on "),
+        ("Chiddushei Halachot on ", "Chiddushei Halakhot on "),
         ("Siddur Ashkenaz, Weekday, Shacharit, Amidah, Modim", "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving"),
     ]
     for a, b in prefix_repls:
         if s.startswith(a):
             cands.append(b + s[len(a):])
+    m_z = re.match(r"^Zohar\s+([123])[:\.](\d+[ab])(?::(\d+))?$", s)
+    if m_z:
+        vol, daf, seg = m_z.group(1), m_z.group(2), m_z.group(3)
+        cands.append(f"Zohar.{vol}.{daf}" + (f".{seg}" if seg else ""))
+        cands.append(f"Zohar.{vol}.{daf}")
+    elif s == "Sefer Mitzvot Gadol":
+        cands.append("Sefer Mitzvot Gadol, Positive Commandments")
     extra: list[str] = []
     for cand in list(cands):
         if "Orach Chaim" in cand:
@@ -425,12 +441,142 @@ def _has_nonempty_he(data: Any) -> bool:
     return isinstance(data, dict) and bool(join_jagged_text(data.get("he")))
 
 
+def _norm_book_family(text: str) -> str:
+    t = (text or "").strip().lower()
+    t = t.split(",", 1)[0]
+    t = re.sub(r"\s+(?:\d+[:ab]?.*|\d+[ab].*)$", "", t).strip()
+    t = re.sub(r"\.[0-9a-zA-Z]+$", "", t).strip()
+    for rep_a, rep_b in (
+        ("'", ""),
+        ("’", ""),
+        ("bereishit", "bereshit"),
+        ("chayim", "chaim"),
+        ("arukh", "aruch"),
+        ("derabbi", "drabbi"),
+        ("derav", "drav"),
+        ("halakhot", "halachot"),
+        ("aggadot", "agadot"),
+        ("tehillim", "psalms"),
+        ("kohelet", "ecclesiastes"),
+        ("mishlei", "proverbs"),
+        ("shir hashirim", "song of songs"),
+        ("taanit", "taanit"),
+        ("berachot", "berakhot"),
+        ("maggid", "magid"),
+        ("nasso", "naso"),
+        ("shlach", "shelach"),
+        ("teitzei", "tetzei"),
+    ):
+        t = t.replace(rep_a, rep_b)
+    for pref in ("the ", "tractate ", "masekhet ", "sefer "):
+        if t.startswith(pref):
+            t = t[len(pref):].strip()
+    return re.sub(r"[^a-z0-9 ]+", "", t).strip()
+
+
+def verify_fetched_ref_matches_requested(req_ref: str, data: Any) -> bool:
+    """
+    Verify that a Sefaria /api/texts/ response actually matches the requested work/family
+    and is not a silent wrong-work fallback (e.g., Zohar 2:85a -> Tikkunei Zohar).
+    """
+    if not _has_nonempty_he(data):
+        return False
+    req = (req_ref or "").strip()
+    ret_idx = str(data.get("indexTitle") or data.get("book") or data.get("ref") or "").strip()
+    if not req or not ret_idx:
+        return bool(_has_nonempty_he(data))
+
+    req_l = req.lower()
+    ret_l = ret_idx.lower()
+    if (req_l.startswith("zohar ") or req_l.startswith("zohar.") or req_l.startswith("zohar,")) and not req_l.startswith("zohar chadash"):
+        if ret_l.startswith(("tikkunei zohar", "zohar chadash")):
+            return False
+    if req_l.startswith("tikkunei zohar") and "tikkunei zohar" not in ret_l:
+        return False
+    if " on " in req_l and " on " in ret_l:
+        req_comm, req_tgt = req_l.split(" on ", 1)
+        ret_comm, ret_tgt = ret_l.split(" on ", 1)
+        rc1, rc2 = _norm_book_family(req_comm), _norm_book_family(ret_comm)
+        rt1, rt2 = _norm_book_family(req_tgt), _norm_book_family(ret_tgt)
+        if rc1 and rc2 and rc1 != rc2 and rc1 not in rc2 and rc2 not in rc1:
+            return False
+        if rt1 and rt2 and rt1 != rt2 and rt1 not in rt2 and rt2 not in rt1:
+            return False
+        return True
+
+    rf = _norm_book_family(req)
+    tf = _norm_book_family(ret_idx)
+    if not rf or not tf:
+        return True
+    if rf == tf or rf in tf or tf in rf:
+        return True
+    # Allow explicit multi-title book mappings (e.g., Sefarim / Chassidic / liturgy)
+    r_words = {w for w in rf.split() if len(w) >= 3}
+    t_words = {w for w in tf.split() if len(w) >= 3}
+    if r_words and t_words and len(r_words & t_words) >= min(len(r_words), len(t_words)):
+        return True
+    return False
+
+
+def purge_polluted_zohar_rows(conn: sqlite3.Connection) -> int:
+    """
+    Remove previously indexed Zohar rows polluted with Tikkunei Zohar fallback text
+    (e.g., `רבי שמעון אזל ליה`) and clean their mismatched cache JSONs.
+    """
+    polluted_refs: list[str] = []
+    for row in conn.execute(
+        """
+        SELECT sefaria_ref, book_he, he_text, he_consonants
+        FROM segments
+        WHERE sefaria_ref LIKE 'Zohar %' OR sefaria_ref LIKE 'Zohar.%'
+        """
+    ).fetchall():
+        sref, book_he, he_txt, he_cons = row
+        if (
+            "תיקוני" in (book_he or "")
+            or "רבי שמעון אזל ליה" in (he_cons or "")
+            or "רַבִּי שִׁמְעוֹן אָזַל" in (he_txt or "")
+        ):
+            polluted_refs.append(sref)
+
+    if CITED_REFS_DIR.exists():
+        for cfile in CITED_REFS_DIR.glob("*.json"):
+            try:
+                obj = json.loads(cfile.read_text(encoding="utf-8"))
+                req = str(obj.get("requested_ref") or "")
+                if (req.lower().startswith("zohar") and not req.lower().startswith("zohar chadash")) and not verify_fetched_ref_matches_requested(req, obj.get("data")):
+                    polluted_refs.append(req)
+                    cfile.unlink(missing_ok=True)
+            except Exception:
+                continue
+
+    polluted_refs = list(dict.fromkeys(r for r in polluted_refs if r))
+    if not polluted_refs:
+        return 0
+
+    cur = conn.cursor()
+    deleted = 0
+    existing_tables = {r[0] for r in cur.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+    for pref in polluted_refs:
+        cur.execute("DELETE FROM segments WHERE sefaria_ref = ?", (pref,))
+        deleted += cur.rowcount
+        if "cocitations" in existing_tables:
+            cur.execute("DELETE FROM cocitations WHERE anchor_ref = ? OR target_ref = ?", (pref, pref))
+        if "passage_embeddings" in existing_tables:
+            cur.execute("DELETE FROM passage_embeddings WHERE source_table = 'segments' AND ref_key = ?", (pref,))
+        if "passage_embeddings_chunks" in existing_tables:
+            cur.execute("DELETE FROM passage_embeddings_chunks WHERE source_table = 'segments' AND ref_key = ?", (pref,))
+    conn.commit()
+    return deleted
+
+
 def resolve_sefaria_ref_with_rescue(sref: str) -> tuple[str, int, Any, list[tuple[str, Any]]]:
     """
     Fetch a Sefaria ref trying:
       1. Canonical ref_aliases()
       2. Parent-section rescue when HTTP 200 returns empty `he: []`
       3. Sefaria `/api/name/<query>?limit=5&type=ref` autocomplete fallback
+    Every HTTP 200 payload is validated with `verify_fetched_ref_matches_requested`.
     Returns `(resolved_ref, http_status, primary_data, extra_cached_sections)`.
     """
     extras: list[tuple[str, Any]] = []
@@ -442,7 +588,7 @@ def resolve_sefaria_ref_with_rescue(sref: str) -> tuple[str, int, Any, list[tupl
         enc = urllib.parse.quote(cand)
         st, data = http_get_json(f"{SEFARIA_API}/texts/{enc}?commentary=0&context=0&pad=0")
         last_st, last_data = st, data
-        if st == 200 and _has_nonempty_he(data):
+        if st == 200 and verify_fetched_ref_matches_requested(cand, data):
             return cand, st, data, extras
         if st == 200 and isinstance(data, dict):
             # Parent-section rescue (e.g. `Tosafot on Shabbat 22a:3` -> `Tosafot on Shabbat 22a`)
@@ -455,7 +601,7 @@ def resolve_sefaria_ref_with_rescue(sref: str) -> tuple[str, int, Any, list[tupl
                     parent_cands.append(val)
             for p_ref in dict.fromkeys(parent_cands):
                 p_st, p_data = http_get_json(f"{SEFARIA_API}/texts/{urllib.parse.quote(p_ref)}?commentary=0&context=0&pad=0")
-                if p_st == 200 and _has_nonempty_he(p_data):
+                if p_st == 200 and verify_fetched_ref_matches_requested(sref, p_data):
                     extras.append((p_ref, p_data))
                     return p_ref, 200, p_data, extras
 
@@ -474,7 +620,7 @@ def resolve_sefaria_ref_with_rescue(sref: str) -> tuple[str, int, Any, list[tupl
                 if nc == sref or hrr.is_non_classical_ref(nc):
                     continue
                 st_c, c_data = http_get_json(f"{SEFARIA_API}/texts/{urllib.parse.quote(nc)}?commentary=0&context=0&pad=0")
-                if st_c == 200 and _has_nonempty_he(c_data):
+                if st_c == 200 and verify_fetched_ref_matches_requested(sref, c_data):
                     extras.append((nc, c_data))
                     return nc, 200, c_data, extras
     except Exception:
@@ -487,6 +633,7 @@ def fetch_refs_list(refs_file: Path) -> int:
     req_refs = json.loads(refs_file.read_text(encoding="utf-8"))
     conn = sqlite3.connect(str(DB_PATH))
     ensure_db_schema(conn)
+    purge_polluted_zohar_rows(conn)
     existing_segs = {r[0] for r in conn.execute("SELECT sefaria_ref FROM segments").fetchall()}
     conn.close()
 
@@ -507,7 +654,7 @@ def fetch_refs_list(refs_file: Path) -> int:
         if cfile.exists():
             try:
                 cached_obj = json.loads(cfile.read_text(encoding="utf-8"))
-                if cached_obj.get("http_status") == 200 and _has_nonempty_he(cached_obj.get("data")):
+                if cached_obj.get("http_status") == 200 and verify_fetched_ref_matches_requested(sref, cached_obj.get("data")):
                     cached_hits += 1
                     continue
             except Exception:

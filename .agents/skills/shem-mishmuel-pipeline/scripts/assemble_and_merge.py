@@ -34,6 +34,8 @@ if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 from resolve_range import NODE_CATALOG  # noqa: E402
 from build_compact_packets import CLASSICAL_CAT_PRIORITY, EXTERNAL_PRINT_CUES, asymmetric_quote_overlap, format_he_ref, norm_cons  # noqa: E402
+import build_beit_midrash_graph as bbmg  # noqa: E402
+import citation_chain_builder as ccb  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
@@ -1520,6 +1522,7 @@ def upgrade_and_rebuild_global_indexes(
 
     for mid, (sp, doc) in sorted(all_shards.items()):
         doc["theme_memberships"] = maamar_theme_map.get(mid, [])
+        ccb.process_shard_chains_and_diyuk(doc)
         slr.enrich_shard_licenses(doc, lic_resolver)
         sp.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -1861,11 +1864,18 @@ def upgrade_and_rebuild_global_indexes(
     rejected_cnt = sum(1 for a in existing_audits.values() if a["verdict"] == "rejected")
     distinct_sections = {d["section_id"] for _, d in all_shards.values()}
 
-    # Rebuild `unresolved_sources.json` from all shards
+    # Rebuild `unresolved_sources.json` & Beit Midrash Knowledge Graph (`data/indexes/graph.json`)
+    all_shard_docs = {mid: doc for mid, (_, doc) in all_shards.items()}
     uss.rebuild_unresolved_sources_from_shards(
-        {mid: doc for mid, (_, doc) in all_shards.items()},
+        all_shard_docs,
         out_path=DATA_DIR / "unresolved_sources.json",
     )
+    graph_doc = bbmg.build_graph(
+        all_shard_docs,
+        db_path=DB_PATH,
+        out_path=DATA_DIR / "indexes" / "graph.json",
+    )
+    print(f"Built Beit Midrash Knowledge Graph -> data/indexes/graph.json ({graph_doc.get('stats')})")
 
     manifest_doc = {
         "schema_version": "1.0.0",
@@ -1908,6 +1918,7 @@ def upgrade_and_rebuild_global_indexes(
             "maamar_shard_pattern": "data/maamarim/{section_id}/{maamar_id}.json",
             "audits": "data/audits/audits.json",
             "unresolved_sources": "data/unresolved_sources.json",
+            "beit_midrash_graph": "data/indexes/graph.json",
         },
     }
     (DATA_DIR / "manifest.json").write_text(json.dumps(manifest_doc, ensure_ascii=False, indent=2), encoding="utf-8")

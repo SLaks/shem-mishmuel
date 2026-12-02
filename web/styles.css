@@ -3004,3 +3004,137 @@ a.source-license-chip:hover {
     font-size: calc(0.84rem * var(--scale));
   }
 }
+
+/* --- Beit Midrash Knowledge Graph, Citation Chains & Self-Ref Badges --- */
+.citation-chain-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.32rem;
+  margin-top: 0.38rem;
+  font-size: 0.78rem;
+}
+
+.chain-role-lbl {
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.chain-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-raised) 90%, var(--brand-navy) 10%);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-primary);
+  text-decoration: none;
+  font-size: 0.77rem;
+}
+
+.chain-chip.unavailable {
+  border-style: dashed;
+  border-color: var(--brand-gold);
+  color: var(--ink-secondary);
+}
+
+.chain-chip:hover {
+  border-color: var(--brand-navy);
+}
+
+.diyuk-badge,
+.self-ref-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.14rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.diyuk-badge {
+  background: color-mix(in srgb, var(--brand-gold) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand-gold) 55%, transparent);
+  color: var(--ink-primary);
+}
+
+.diyuk-badge.is-verified {
+  background: color-mix(in srgb, #2e7d32 14%, transparent);
+  border-color: color-mix(in srgb, #2e7d32 45%, transparent);
+}
+
+.self-ref-badge {
+  background: color-mix(in srgb, var(--brand-navy) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand-navy) 40%, transparent);
+  color: var(--brand-navy);
+}
+
+[data-theme="dark"] .self-ref-badge {
+  color: var(--brand-gold);
+  border-color: color-mix(in srgb, var(--brand-gold) 45%, transparent);
+}
+
+.triad-diagram {
+  background: var(--bg-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.triad-diagram-title {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--brand-navy);
+  margin-bottom: 0.55rem;
+}
+
+[data-theme="dark"] .triad-diagram-title {
+  color: var(--brand-gold);
+}
+
+.triad-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.triad-tier-box {
+  background: var(--bg-sheet);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 0.38rem 0.65rem;
+  font-size: 0.82rem;
+  max-width: 260px;
+}
+
+.triad-tier-box.is-unavailable {
+  border-style: dashed;
+  border-color: var(--brand-gold);
+}
+
+.triad-tier-box.is-target {
+  border-color: var(--brand-navy);
+  background: color-mix(in srgb, var(--brand-navy) 8%, var(--bg-sheet));
+}
+
+.triad-arrow {
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.graph-section-heading {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--brand-navy);
+  margin: 0.35rem 0 0.7rem;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.35rem;
+}
+
+[data-theme="dark"] .graph-section-heading {
+  color: var(--brand-gold);
+}

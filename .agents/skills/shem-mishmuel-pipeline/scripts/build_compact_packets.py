@@ -611,13 +611,12 @@ def main() -> int:
                     "unconfirmed_external": False,
                 })
 
-        segs_with_cit = {c["seg_index"] for c in cand_cits}
         for bseg in built_segs:
             s_idx = bseg["seg_index"]
             s_raw = bseg["source_raw"]
             for pat, disp_he, cat_code, _fallback_url in EXTERNAL_PRINT_CUES:
                 m_ext = pat.search(s_raw)
-                if m_ext and (s_idx, disp_he) not in seen_cit_refs and s_idx not in segs_with_cit:
+                if m_ext and (s_idx, disp_he) not in seen_cit_refs:
                     seen_cit_refs.add((s_idx, disp_he))
                     cand_cits.append({
                         "seg_index": s_idx,

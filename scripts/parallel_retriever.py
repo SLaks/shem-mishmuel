@@ -45,9 +45,11 @@ for _p in (SCRIPTS_DIR, SKILL_SCRIPTS):
 
 import citation_zone_matcher as czm  # noqa: E402
 import expand_parallel_corpus as epc  # noqa: E402
+import external_source_resolver as esr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
+import temporal_selfref_resolver as tsr  # noqa: E402
 import verify_and_resolve_extractions as vae  # noqa: E402
 from resolve_range import NODE_CATALOG  # noqa: E402
 
@@ -64,7 +66,98 @@ MAX_BLIND_ITEMS_PER_BATCH = 30
 MIN_TAIL_BATCH_ITEMS = 6
 MAX_PROPOSE_BATCH_BYTES = 35_000
 
-ANCHOR_CHANNELS = {"cocite_iaf", "kushya_parshanut", "intra_sm_selfref"}
+ANCHOR_CHANNELS = {"cocite_iaf", "kushya_parshanut", "intra_sm_selfref", "beit_abba_explicit"}
+
+_SEC_ID_TO_NODE_NAMES: dict[str, list[str]] = defaultdict(list)
+for _nname, (_sid, _v, _st, _ord, _th, _als) in NODE_CATALOG.items():
+    _SEC_ID_TO_NODE_NAMES[_sid].append(_nname)
+
+
+def expand_anchor_refs_for_cocitations(cited_refs: set[str]) -> set[str]:
+    """
+    Expand granular segment refs so co-citation lookups also catch parent Bavli dapim,
+    commentary target verses, and hyphenated verse ranges.
+    """
+    expanded: set[str] = set()
+    for sr in cited_refs:
+        s = (sr or "").strip()
+        if not s:
+            continue
+        expanded.add(s)
+        # "Commentator on Base 1:2(:3)" -> also "Base 1:2"
+        if " on " in s:
+            base = s.split(" on ", 1)[1].strip()
+            expanded.add(base)
+            if base.count(":") >= 2:
+                expanded.add(base.rsplit(":", 1)[0])
+        # "Shabbat 21b:10" -> also "Shabbat 21b"
+        m_daf = re.match(r"^([A-Za-z' ]+?\s+\d+[ab]):\d+(?:-\d+)?$", s)
+        if m_daf:
+            expanded.add(m_daf.group(1).strip())
+        # "Genesis 37:2-4" -> also individual verses Genesis 37:2..37:4
+        m_rng = re.match(r"^(.+?\s+\d+:)?(\d+)-(\d+)$", s)
+        if m_rng and m_rng.group(1):
+            a, b = int(m_rng.group(2)), int(m_rng.group(3))
+            if 0 < b - a <= 12:
+                for v in range(a, b + 1):
+                    expanded.add(f"{m_rng.group(1)}{v}")
+        # "Mishneh Torah, ... 1:2:3" or depth-3 Zohar -> parent section
+        if s.count(":") >= 2:
+            expanded.add(s.rsplit(":", 1)[0])
+    return expanded
+
+
+def _prov_rank_for_key(stbl: str, rkey: str) -> int:
+    if stbl in ("segments", "shem_mishmuel_corpus"):
+        return esr.PROVIDER_PREFERENCE.get("sefaria", 0)
+    prov, _ = hrr.strip_external_ref_prefix(rkey)
+    return esr.PROVIDER_PREFERENCE.get(prov or "otzaria", 50)
+
+
+def _stitch_adjacent_context(
+    con: sqlite3.Connection,
+    source_table: str,
+    ref_key: str,
+    base_text: str,
+    max_chars: int = 1100,
+) -> str:
+    """
+    When a candidate segment is concise (< 420 chars), stitch its immediately following
+    segment (:N+1 or #N+1) cleanly at sentence boundaries for fuller blind-audit context.
+    """
+    clean_base = epc.clean_he(base_text)
+    if len(clean_base) >= 420:
+        return _trim_at_word_boundary(clean_base, max_chars)
+
+    nxt_text = ""
+    if source_table == "segments":
+        m_s = re.match(r"^(.*:)(\d+)$", ref_key)
+        if m_s:
+            nxt_ref = f"{m_s.group(1)}{int(m_s.group(2)) + 1}"
+            row = con.execute("SELECT he_text FROM segments WHERE sefaria_ref = ?", (nxt_ref,)).fetchone()
+            if row and row[0]:
+                nxt_text = epc.clean_he(row[0])
+    elif source_table == "external_segments":
+        m_e = re.match(r"^(.*#)(\d+)$", ref_key)
+        if m_e:
+            nxt_ref = f"{m_e.group(1)}{int(m_e.group(2)) + 1}"
+            row = con.execute("SELECT he_text FROM external_segments WHERE ext_ref = ?", (nxt_ref,)).fetchone()
+            if row and row[0]:
+                nxt_text = epc.clean_he(row[0])
+
+    if not nxt_text:
+        return _trim_at_word_boundary(clean_base, max_chars)
+    combined = f"{clean_base} {nxt_text}".strip()
+    if len(combined) <= max_chars:
+        return combined
+    win = combined[: max_chars + 1]
+    sent_end = -1
+    for m_p in re.finditer(r"[:.?!]\s+", win):
+        if m_p.end() >= max(len(clean_base), max_chars // 2):
+            sent_end = m_p.end()
+    if sent_end > 0:
+        return combined[:sent_end].strip()
+    return _trim_at_word_boundary(combined, max_chars)
 
 VALID_STREAMS = set(epc.STREAM_LABELS_HE.keys())
 VALID_RELS = {
@@ -456,6 +549,12 @@ def retrieve_candidates_for_units(
     import semantic_embeddings as se  # noqa: E402
 
     emb_ready = se.has_embeddings(con)
+    centroids_active = bool(
+        con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='stream_centroids'").fetchone()
+        and con.execute("SELECT COUNT(*) FROM stream_centroids").fetchone()[0] > 0
+    )
+    has_ext_meta = bool(con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments_meta'").fetchone())
+    has_ext_cocite = bool(con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_cocitations'").fetchone())
     if require_embeddings and not emb_ready:
         con.close()
         raise RuntimeError("--require-embeddings set, but `passage_embeddings` is empty. Run `python scripts/semantic_embeddings.py --build` first.")
@@ -467,14 +566,25 @@ def retrieve_candidates_for_units(
         embedded_keys = {
             (r[0], r[1]) for r in con.execute("SELECT source_table, ref_key FROM passage_embeddings")
         }
-        q_vecs = se.encode_queries([p["q_global"] for p in profiles])
+        q_full_vecs = se.encode_queries([p["q_global"] for p in profiles])
+        q_thesis_vecs = se.encode_queries([p["q_kushya"] for p in profiles])
         excl_per_q = [p["cited_refs"] | p["existing_par_refs"] for p in profiles]
-        dense_ext_results = se.search_dense_batch(
-            con, q_vecs, top_k=85, allowed_tables=("segments", "external_segments"), exclude_refs_per_query=excl_per_q
+        dense_ext_results = se.search_dual_dense_batch(
+            con,
+            q_full_vecs,
+            q_thesis_vecs,
+            top_k=85,
+            allowed_tables=("segments", "external_segments"),
+            exclude_refs_per_query=excl_per_q,
         )
         if has_sm_table:
-            dense_sm_results = se.search_dense_batch(
-                con, q_vecs, top_k=25, allowed_tables=("shem_mishmuel_corpus",), exclude_refs_per_query=excl_per_q
+            dense_sm_results = se.search_dual_dense_batch(
+                con,
+                q_full_vecs,
+                q_thesis_vecs,
+                top_k=25,
+                allowed_tables=("shem_mishmuel_corpus",),
+                exclude_refs_per_query=excl_per_q,
             )
 
     candidates_by_mid: dict[str, list[dict[str, Any]]] = {}
@@ -488,42 +598,80 @@ def retrieve_candidates_for_units(
         mid = prof["maamar_id"]
         unit = unit_by_mid[mid]
         excluded_refs = prof["cited_refs"] | prof["existing_par_refs"]
+        expanded_cites = expand_anchor_refs_for_cocitations(prof["cited_refs"])
 
         # Map `(source_table, ref_key)` -> feature dict
         pool: dict[tuple[str, str], dict[str, Any]] = {}
 
-        def _add_score(stbl: str, rkey: str, chan: str, pts: float, dense_cos: float | None = None) -> None:
+        def _add_score(
+            stbl: str,
+            rkey: str,
+            chan: str,
+            pts: float,
+            dense_cos: float | None = None,
+            shared_anchors: list[str] | None = None,
+            explicit_self_ref: bool = False,
+            self_ref_cue: str = "",
+        ) -> None:
             if not rkey or rkey in excluded_refs or hrr.is_non_classical_ref(rkey):
                 return
             if stbl == "shem_mishmuel_corpus" and prof["own_ch_ref"] and (
                 rkey.startswith(prof["own_ch_ref"] + ":") or rkey == prof["own_ch_ref"]
             ):
                 return
-            ent = pool.setdefault((stbl, rkey), {"score": 0.0, "channels": set(), "dense_cos": 0.0})
+            ent = pool.setdefault(
+                (stbl, rkey),
+                {
+                    "score": 0.0,
+                    "channels": set(),
+                    "dense_cos": 0.0,
+                    "shared_anchors": [],
+                    "explicit_author_self_ref": False,
+                    "self_ref_cue_he": "",
+                },
+            )
             ent["score"] += pts
             ent["channels"].add(chan)
             if dense_cos is not None and float(dense_cos) > ent["dense_cos"]:
                 ent["dense_cos"] = float(dense_cos)
+            if shared_anchors:
+                merged_sa = list(dict.fromkeys(ent["shared_anchors"] + shared_anchors))[:6]
+                ent["shared_anchors"] = merged_sa
+            if explicit_self_ref:
+                ent["explicit_author_self_ref"] = True
+            if self_ref_cue and not ent["self_ref_cue_he"]:
+                ent["self_ref_cue_he"] = self_ref_cue
 
-        # ---- Channel 1: Rare-Anchor IAF Co-Citations + 2-Tuple Boost ----
-        if prof["cited_refs"]:
-            target_hits: dict[str, list[str]] = defaultdict(list)
-            placeholders = ",".join("?" for _ in prof["cited_refs"])
+        # ---- Channel 1: Dual-Table Rare-Anchor IAF Co-Citations + Rare-Pair Bridge Bonus ----
+        if expanded_cites:
+            target_hits: dict[tuple[str, str], list[str]] = defaultdict(list)
+            placeholders = ",".join("?" for _ in expanded_cites)
+            exp_tuple = tuple(expanded_cites)
             for a_ref, t_ref in con.execute(
                 f"SELECT anchor_ref, target_ref FROM cocitations WHERE anchor_ref IN ({placeholders})",
-                tuple(prof["cited_refs"]),
+                exp_tuple,
             ):
                 if t_ref in excluded_refs or hrr.is_non_classical_ref(t_ref):
                     continue
-                target_hits[t_ref].append(a_ref)
+                target_hits[("segments", t_ref)].append(a_ref)
 
-            for t_ref, anchors in target_hits.items():
-                uniq_a = set(anchors)
+            if has_ext_cocite:
+                join_meta = "LEFT JOIN external_segments_meta m ON m.ext_ref = ec.ext_ref WHERE COALESCE(m.is_duplicate, 0) = 0 AND " if has_ext_meta else "WHERE "
+                for a_ref, e_ref in con.execute(
+                    f"SELECT ec.anchor_ref, ec.ext_ref FROM external_cocitations ec {join_meta}ec.anchor_ref IN ({placeholders})",
+                    exp_tuple,
+                ):
+                    if e_ref in excluded_refs:
+                        continue
+                    target_hits[("external_segments", e_ref)].append(a_ref)
+
+            for (stbl, t_ref), anchors in target_hits.items():
+                uniq_a = sorted(set(anchors))
                 iaf_sum = sum(math.log(1.0 + total_cocite_anchors / max(1, cocite_anchor_df.get(a, 5))) for a in uniq_a)
-                tuple_bonus = 3.5 if len(uniq_a) >= 2 else 0.0
-                _add_score("segments", t_ref, "cocite_iaf", 0.55 * iaf_sum + tuple_bonus)
+                rare_pair_bonus = (4.0 + 0.35 * min(iaf_sum, 12.0)) if len(uniq_a) >= 2 else 0.0
+                _add_score(stbl, t_ref, "cocite_iaf", 0.55 * iaf_sum + rare_pair_bonus, shared_anchors=uniq_a[:6])
 
-        # ---- Channel 2: Kushya-Aligned Parshanut & Maharsha Mining (indexed range seek) ----
+        # ---- Channel 2: Kushya-Aligned Parshanut & Maharsha Mining Across All 68 Sections ----
         parsha_prefixes: list[str] = []
         for ch_ref in sorted(prof["cited_tanach"])[:4]:
             for pref in ("Or HaChaim on ", "Kli Yakar on ", "Ramban on ", "Sforno on ", "Haamek Davar on "):
@@ -531,8 +679,17 @@ def retrieve_candidates_for_units(
         for daf in sorted(prof["cited_dapim"])[:4]:
             for pref in ("Chidushei Aggadot on ", "Chidushei Halachot on ", "Chidushei Agadot on ", "Chiddushei Agadot on "):
                 parsha_prefixes.append(f"{pref}{daf}")
-        if unit.get("section_id") in ("vayeshev", "miketz", "bereshit", "noach"):
-            parsha_prefixes.extend(["Meshech Chokhmah, Vayeshev", "Meshech Chokhmah, Genesis", "Rabbeinu Bahya, Bereshit, Vayeshev"])
+        sec_nodes = _SEC_ID_TO_NODE_NAMES.get(unit.get("section_id", ""), [])
+        for nn in sec_nodes[:2]:
+            for pref in (
+                "Meshech Chokhmah, ",
+                "Rabbeinu Bahya, ",
+                "Torat Moshe on ",
+                "Alshich on ",
+                "Panim Yafot on Torah, ",
+                "Akeidat Yitzchak, ",
+            ):
+                parsha_prefixes.append(f"{pref}{nn}")
 
         parsha_rows_seen: set[str] = set()
         for pat in parsha_prefixes:
@@ -547,12 +704,43 @@ def retrieve_candidates_for_units(
                 if ov >= 0.03:
                     _add_score("segments", sref, "kushya_parshanut", 1.8 + 18.0 * ov)
 
-        # ---- Channel 3: Beit Abba & Lomdus (`external_segments_fts` + Sefaria Halacha) ----
+        # ---- Channel 3: Beit Abba (Explicit אאמו"ר + Lomdus) & Sefaria Halacha ----
         fts_q = fts_escape_query(prof["top_terms"])
+        ext_dup_clause = "AND COALESCE(m.is_duplicate, 0) = 0 " if has_ext_meta else ""
+        ext_dup_join = "LEFT JOIN external_segments_meta m ON m.ext_ref = e.ext_ref " if has_ext_meta else ""
+        unit_plain_all = strip_nikud(" ".join((s.get("source_raw") or s.get("raw") or "") for s in unit.get("segments", [])))
+        has_beit_abba_cue = bool(
+            re.search(r'(?:אבי\s+אדמו["״]ר|אאמו["״]ר|אבני\s+נזר|אגלי\s+טל)', unit_plain_all)
+        )
         if fts_q:
+            if has_beit_abba_cue:
+                try:
+                    ba_hits = con.execute(
+                        f"""WITH top_ext AS (
+                               SELECT ext_ref, bm25(external_segments_fts) as rank_sc
+                               FROM external_segments_fts
+                               WHERE external_segments_fts MATCH ?
+                               ORDER BY rank_sc LIMIT 240
+                           )
+                           SELECT e.ext_ref, e.provider, t.rank_sc
+                           FROM top_ext t
+                           JOIN external_segments e ON e.ext_ref = t.ext_ref
+                           {ext_dup_join}
+                           WHERE e.word_count >= 25
+                             {ext_dup_clause}
+                             AND (e.work_he LIKE '%אבני נזר%' OR e.work_he LIKE '%אגלי טל%')
+                           ORDER BY t.rank_sc LIMIT 15""",
+                        (fts_q,),
+                    ).fetchall()
+                    for rank_i, (eref, prov, _rsc) in enumerate(ba_hits, 1):
+                        pref_b = 0.35 if prov == "otzaria" else 0.0
+                        _add_score("external_segments", eref, "beit_abba_explicit", 2.4 + (1.4 / (20 + rank_i)) * 32.0 + pref_b)
+                except sqlite3.OperationalError:
+                    pass
+
             try:
                 ext_hits = con.execute(
-                    """WITH top_ext AS (
+                    f"""WITH top_ext AS (
                            SELECT ext_ref, bm25(external_segments_fts) as rank_sc
                            FROM external_segments_fts
                            WHERE external_segments_fts MATCH ?
@@ -561,7 +749,9 @@ def retrieve_candidates_for_units(
                        SELECT e.ext_ref, e.provider, e.work_he, t.rank_sc
                        FROM top_ext t
                        JOIN external_segments e ON e.ext_ref = t.ext_ref
+                       {ext_dup_join}
                        WHERE e.word_count >= 25
+                         {ext_dup_clause}
                          AND (e.work_he LIKE '%אבני נזר%' OR e.work_he LIKE '%אגלי טל%'
                               OR e.work_he LIKE '%חידושי הרי%' OR e.work_he LIKE '%שאגת אריה%'
                               OR e.work_he LIKE '%נפש החיים%' OR e.work_he LIKE '%כוזרי%'
@@ -598,15 +788,21 @@ def retrieve_candidates_for_units(
             except sqlite3.OperationalError:
                 pass
 
-        # ---- Channel 4: Dense E5 Vectors + RRF Fusion ----
+        # ---- Channel 4: Dual-Vector Debiased Dense E5 Vectors + RRF Fusion ----
         for r_i, (cos_sc, stbl, rkey, _strm, _wk) in enumerate(dense_ext_results[idx], 1):
-            rrf_pts = (1.6 / (45 + r_i)) * 55.0 + max(0.0, cos_sc - 0.72) * 8.0
+            rrf_pts = (1.6 / (45 + r_i)) * 55.0 + max(0.0, cos_sc - (0.35 if centroids_active else 0.72)) * 8.0
             _add_score(stbl, rkey, "dense_e5", rrf_pts, dense_cos=cos_sc)
 
-        # ---- Channel 5: Full 9-Volume Intra-Shem MiShmuel Graph ----
+        # ---- Channel 5: Full 9-Volume Intra-Shem MiShmuel + Temporal Self-Ref Resolver ----
         if has_sm_table:
             for r_i, (cos_sc, _stbl, uref, _strm, _wk) in enumerate(dense_sm_results[idx], 1):
-                _add_score("shem_mishmuel_corpus", uref, "intra_sm_dense", (1.2 / (25 + r_i)) * 35.0 + max(0.0, cos_sc - 0.72) * 6.0, dense_cos=cos_sc)
+                _add_score(
+                    "shem_mishmuel_corpus",
+                    uref,
+                    "intra_sm_dense",
+                    (1.2 / (25 + r_i)) * 35.0 + max(0.0, cos_sc - (0.35 if centroids_active else 0.72)) * 6.0,
+                    dense_cos=cos_sc,
+                )
             if fts_q:
                 try:
                     sm_fts = con.execute(
@@ -620,19 +816,36 @@ def retrieve_candidates_for_units(
                         _add_score("shem_mishmuel_corpus", uref, "intra_sm_bm25", (1.1 / (25 + r_i)) * 30.0)
                 except sqlite3.OperationalError:
                     pass
-            # Explicit self-reference section boost
-            for target_sec in prof["self_ref_secs"]:
-                for (uref, he_txt) in con.execute(
-                    "SELECT unit_ref, he_text FROM shem_mishmuel_corpus WHERE section_id = ? LIMIT 20",
-                    (target_sec,),
-                ):
-                    ov = jaccard_tokens(prof["global_tokens"], he_stem_tokens(he_txt))
-                    _add_score("shem_mishmuel_corpus", uref, "intra_sm_selfref", 1.8 + 15.0 * ov)
 
-        # Enrich metadata & validate completeness/provenance before MMR ranking
+            m_ch_num = re.search(r"\s(\d+)(?::\d+|$)", str(prof["own_ch_ref"] or ""))
+            unit_ch_num = int(m_ch_num.group(1)) if m_ch_num else 1
+            unit_yr_num = int((unit.get("year") or {}).get("hebrew_year_num") or 0)
+            selfref_cands = tsr.resolve_self_refs_for_unit(
+                con,
+                unit_ref=prof["own_ch_ref"] or mid,
+                section_id=prof["section_id"],
+                year_num=unit_yr_num,
+                chapter=unit_ch_num,
+                unit_text=unit_plain_all,
+                top_k=8,
+            )
+            for sc in selfref_cands:
+                _add_score(
+                    "shem_mishmuel_corpus",
+                    sc["target_ref"],
+                    "intra_sm_selfref",
+                    1.8 + 4.5 * float(sc["score"]),
+                    explicit_self_ref=bool(sc["explicit_author_self_ref"]),
+                    self_ref_cue=str(sc.get("self_ref_cue_he") or ""),
+                )
+
+        # Enrich metadata & validate completeness/provenance before MMR ranking (Sefaria > Otzaria > Dicta tie-break)
         enriched: list[dict[str, Any]] = []
         seen_ext_text_sigs: set[tuple[str, str]] = set()
-        ranked_raw = sorted(pool.items(), key=lambda kv: -kv[1]["score"])[:140]
+        ranked_raw = sorted(
+            pool.items(),
+            key=lambda kv: (-round(kv[1]["score"], 4), _prov_rank_for_key(kv[0][0], kv[0][1]), kv[0][1]),
+        )[:140]
 
         for (stbl, rkey), meta in ranked_raw:
             row = _fetch_row_by_ref(con, stbl, rkey)
@@ -696,11 +909,12 @@ def retrieve_candidates_for_units(
                     best_seg = s_i
 
             seg_q = prof["seg_queries"].get(best_seg, prof["q_global"])
-            excerpt = vae.center_excerpt(clean_txt, seg_q, max_len=540)
+            stitched_txt = _stitch_adjacent_context(con, stbl, rkey, clean_txt, max_chars=1100)
+            excerpt = vae.center_excerpt(stitched_txt, seg_q, max_len=820)
             if len(excerpt.split()) < 10:
                 continue
 
-            # Empirically calibrated deterministic pre-filter (cuts ~25-35% weak non-anchor tail before LLM authoring/blind)
+            # Empirically calibrated deterministic pre-filter (tightened solo dense threshold)
             chans = meta["channels"]
             c_exc_toks = he_stem_tokens(excerpt)
             inter = prof["full_tokens"] & c_exc_toks
@@ -709,15 +923,18 @@ def retrieve_candidates_for_units(
             idf_ratio = idf_ov / c_idf_tot
             d_cos = float(meta["dense_cos"])
 
+            dense_min_solo = 0.42 if centroids_active else 0.82
+            dense_min_hybrid = 0.38 if centroids_active else 0.78
+
             keep_cand = True
             if strict_prefilter:
                 if chans & ANCHOR_CHANNELS:
                     if chans == {"cocite_iaf"} and meta["score"] < 7.0 and (idf_ov < 18.0 or idf_ratio < 0.07):
                         keep_cand = False
                 elif {"intra_sm_bm25", "intra_sm_dense"} <= chans:
-                    keep_cand = (idf_ov >= 28.0) and (not emb_ready or (stbl, rkey) not in embedded_keys or d_cos >= 0.78)
+                    keep_cand = (idf_ov >= 28.0) and (not emb_ready or (stbl, rkey) not in embedded_keys or d_cos >= dense_min_hybrid)
                 elif emb_ready and (d_cos > 0.0 or (stbl, rkey) in embedded_keys):
-                    keep_cand = (d_cos >= 0.80) and (idf_ov >= 22.0) and (idf_ratio >= 0.10)
+                    keep_cand = (d_cos >= dense_min_solo) and (idf_ov >= 24.0) and (idf_ratio >= 0.11)
                 else:
                     keep_cand = (idf_ov >= 25.0) and (idf_ratio >= 0.12)
 
@@ -728,7 +945,7 @@ def retrieve_candidates_for_units(
 
             lic_info = lic_resolver.resolve(prov, sefaria_ref=rkey, source_url=ext_url, sefaria_url=s_url)
 
-            enriched.append({
+            cand_rec: dict[str, Any] = {
                 "source_table": stbl,
                 "sefaria_ref": rkey,
                 "sefaria_url": s_url,
@@ -754,7 +971,14 @@ def retrieve_candidates_for_units(
                 "idf_overlap_ratio": round(idf_ratio, 4),
                 "channels": sorted(meta["channels"]),
                 "_tokens": c_toks,
-            })
+            }
+            if meta.get("shared_anchors"):
+                cand_rec["shared_anchors"] = meta["shared_anchors"]
+            if meta.get("explicit_author_self_ref"):
+                cand_rec["explicit_author_self_ref"] = True
+                if meta.get("self_ref_cue_he"):
+                    cand_rec["self_ref_cue_he"] = meta["self_ref_cue_he"]
+            enriched.append(cand_rec)
 
         # ---- MMR + Stream-Quota Slate Selection (6-10 candidates, <= 1 per sefer) ----
         selected: list[dict[str, Any]] = []
@@ -901,14 +1125,28 @@ def _write_compact_batches(
     return len(batches)
 
 
-def cmd_retrieve(run_dir: Path, require_embeddings: bool = False, strict_prefilter: bool = True) -> int:
+def cmd_retrieve(
+    run_dir: Path,
+    require_embeddings: bool = False,
+    strict_prefilter: bool = True,
+    backfill_zero_parallels: bool = False,
+) -> int:
     run_dir.mkdir(parents=True, exist_ok=True)
     units: list[dict[str, Any]] = []
     for sp in sorted(SHARDS_DIR.rglob("*.json")):
-        units.append(json.loads(sp.read_text(encoding="utf-8")))
+        doc = json.loads(sp.read_text(encoding="utf-8"))
+        if backfill_zero_parallels and doc.get("parallels"):
+            continue
+        units.append(doc)
 
+    target_k = 10 if backfill_zero_parallels else 8
+    use_prefilter = False if backfill_zero_parallels else strict_prefilter
     cands_by_mid, sparse_items = retrieve_candidates_for_units(
-        units, run_dir=run_dir, require_embeddings=require_embeddings, strict_prefilter=strict_prefilter
+        units,
+        run_dir=run_dir,
+        require_embeddings=require_embeddings,
+        target_k=target_k,
+        strict_prefilter=use_prefilter,
     )
     (run_dir / "candidates.json").write_text(
         json.dumps(cands_by_mid, ensure_ascii=False, indent=2), encoding="utf-8"
@@ -1221,8 +1459,8 @@ def cmd_prepare_blind_batches(run_dir: Path, canary_ratio: float = 0.14) -> int:
                 blind_id = f"pb-{len(proposed_real) + 1:04d}"
                 src_raw = strip_nikud(seg_obj["source_raw"])
                 sm_ref = f"{shard['provenance']['sefaria_ref']} (קטע {s_idx})"
-                sm_txt = _trim_at_word_boundary(src_raw, 650)
-                tgt_txt = _trim_at_word_boundary(strip_nikud(cand["target_excerpt_he"]), 460)
+                sm_txt = _trim_at_word_boundary(src_raw, 800)
+                tgt_txt = _trim_at_word_boundary(strip_nikud(cand["target_excerpt_he"]), 850)
 
                 proposed_real[blind_id] = {
                     "blind_id": blind_id,
@@ -1705,6 +1943,12 @@ def cmd_merge(run_dir: Path, canary_abort_threshold: float = 0.03) -> int:
             par_obj["source_version_title"] = cand["source_version_title"]
         if cand.get("source_version_url"):
             par_obj["source_version_url"] = cand["source_version_url"]
+        if cand.get("shared_anchors"):
+            par_obj["shared_anchors"] = list(cand["shared_anchors"])
+        if cand.get("explicit_author_self_ref"):
+            par_obj["explicit_author_self_ref"] = True
+            if cand.get("self_ref_cue_he"):
+                par_obj["self_ref_cue_he"] = cand["self_ref_cue_he"]
 
         if final_tier == "iyun":
             par_obj["guiding_question_he"] = prop["guiding_question_he"].strip()
@@ -1783,12 +2027,18 @@ def main() -> int:
     grp.add_argument("--merge", action="store_true")
     ap.add_argument("--require-embeddings", action="store_true")
     ap.add_argument("--no-strict-prefilter", action="store_true", help="Disable deterministic candidate pre-filtering before MMR")
+    ap.add_argument("--backfill-zero-parallels", action="store_true", help="Restrict --retrieve to maamarim with 0 parallels")
     ap.add_argument("--s2-canary-ratio", type=float, default=0.14, help="Canary ratio for Stage 2 blind batches")
     args = ap.parse_args()
 
     run_dir = Path(args.run_dir)
     if args.retrieve:
-        return cmd_retrieve(run_dir, require_embeddings=args.require_embeddings, strict_prefilter=not args.no_strict_prefilter)
+        return cmd_retrieve(
+            run_dir,
+            require_embeddings=args.require_embeddings,
+            strict_prefilter=not args.no_strict_prefilter,
+            backfill_zero_parallels=args.backfill_zero_parallels,
+        )
     if args.ground_proposals:
         return cmd_ground_proposals(run_dir, fetch_proposed=False)
     if args.fetch_proposed:

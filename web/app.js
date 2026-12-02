@@ -61,6 +61,8 @@ const state = {
   topics: null,
   sources: null,
   themes: null,
+  graph: null,
+  graphReady: Promise.resolve(),
   auditsById: {},
   auditsReady: Promise.resolve(),
   unresolvedById: {},
@@ -281,6 +283,8 @@ const UI_STRINGS = {
     subtabConcepts: "מושגים ונושאים",
     subtabQuestions: "מפתח הקושיות והעיונים",
     subtabBridges: "גשר הלכה–חסידות (בית אבא)",
+    subtabMeshalim: "מפתח המשלים",
+    subtabLineage: "שלשלת המסירה",
     topicSearchPlaceholder: "סנן מושגים, הגדרות או קושיות...",
     noTopicsFound: "לא נמצאו מושגים מתאימים.",
     loadingQuestions: "אוסף את כל הקושיות ושאלות העיון מכל המאמרים...",
@@ -289,6 +293,22 @@ const UI_STRINGS = {
     fromMaamarPrefix: "מתוך:",
     loadingBridges: "טוען גשרי הלכה–חסידות...",
     bridgeMaamarPrefix: "מאמר:",
+    citedViaLabel: "מובא דרך:",
+    chainChildrenLabel: "מקורות פנימיים בקישור זה:",
+    unavailableIntermediaryHint: "טקסט מקור ביניים זה אינו זמין",
+    verbalDiyukBadge: (phrase) => (phrase ? `דיוק מילולי: ”${phrase}“` : "דיוק מילולי"),
+    explicitSelfRefBadge: "מראה מקום מפורש של המחבר",
+    sharedAnchorsPrefix: "מקורות ציר משותפים:",
+    lineageTriadHeading: "שלשלת המסירה (שורש ← אבני נזר ← שם משמואל)",
+    triadRootLabel: "מקור השורש",
+    triadAvneiNezerLabel: "בית אבא (אבני נזר)",
+    triadTargetLabel: "שם משמואל",
+    kushyaMatrixHeading: "מטריצת קושיות חוזרות לאורך השנים",
+    kushyaSingleHeading: "קושיות ושאלות עיון במאמרים",
+    halachaBridgeGraphHeading: "מפת גשרי הלכה ואגדה מקובצים",
+    rarePairBridgeHeading: "גשרי זוגות מקורות נדירים",
+    mashalIndexHeading: "מפתח משלים ודוגמאות לאורך המאמרים",
+    noGraphDataHint: "נתוני הגרף נטענים או שטרם נבנה graph.json.",
 
     sourcesHeroTitle: "מפתח מראי מקומות",
     sourcesHeroSub: "ערוך כסדר הקודש: תנ״ך, ש״ס בבלי, מדרשי חז״ל, זוהר וקבלה, מהר״ל וספרי החסידות — עם קישור ישיר לספריא ולכל מאמר המבאר את המקור",
@@ -488,6 +508,8 @@ const UI_STRINGS = {
     subtabConcepts: "Concepts & Topics",
     subtabQuestions: "Questions & Inquiries",
     subtabBridges: "Halacha–Chassidus Bridges",
+    subtabMeshalim: "Parables (Meshalim)",
+    subtabLineage: "Lineage Triads",
     topicSearchPlaceholder: "Filter concepts, definitions, or questions...",
     noTopicsFound: "No matching concepts found.",
     loadingQuestions: "Collecting questions and inquiries across all discourses...",
@@ -496,6 +518,22 @@ const UI_STRINGS = {
     fromMaamarPrefix: "From:",
     loadingBridges: "Loading Halacha–Chassidus bridges...",
     bridgeMaamarPrefix: "Discourse:",
+    citedViaLabel: "Cited via:",
+    chainChildrenLabel: "Inner sources quoted via this link:",
+    unavailableIntermediaryHint: "Intermediary source text unavailable",
+    verbalDiyukBadge: (phrase) => (phrase ? `Verbal Diyuk: “${phrase}”` : "Verbal Diyuk"),
+    explicitSelfRefBadge: "Explicit Author Self-Reference",
+    sharedAnchorsPrefix: "Shared anchor sources:",
+    lineageTriadHeading: "Lineage Triad (Root → Avnei Nezer → Shem MiShmuel)",
+    triadRootLabel: "Lineage Root",
+    triadAvneiNezerLabel: "Avnei Nezer (Father)",
+    triadTargetLabel: "Shem MiShmuel",
+    kushyaMatrixHeading: "Cross-Year Recurring Kushya Matrix",
+    kushyaSingleHeading: "Discourse & Inquiry Questions",
+    halachaBridgeGraphHeading: "Grouped Halacha–Chassidus Sugya Clusters",
+    rarePairBridgeHeading: "Rare Co-Citation Pair Bridges",
+    mashalIndexHeading: "Cross-Discourse Parables (Meshalim) Index",
+    noGraphDataHint: "Knowledge Graph index is loading or not yet built.",
 
     sourcesHeroTitle: "Canonical Source Index",
     sourcesHeroSub: "Ordered canonically across Tanach, Bavli, Midrash, Zohar, Rishonim, Maharal & Chassidus — with direct Sefaria links and every expounding discourse",
@@ -2495,6 +2533,17 @@ async function init() {
     state.sources = sources;
     state.themes = themes;
 
+    const graphPath = manifest.entrypoints?.beit_midrash_graph;
+    state.graphReady = graphPath
+      ? fetchJson(dataUrl(graphPath))
+          .then((gDoc) => {
+            state.graph = gDoc;
+          })
+          .catch(() => {
+            state.graph = null;
+          })
+      : Promise.resolve();
+
     state.auditsReady = fetchJson(dataUrl(manifest.entrypoints.audits))
       .then((audDoc) => {
         for (const a of audDoc.audits || []) {
@@ -2767,12 +2816,15 @@ function renderAnnotatedMakorHtml(
   const citEndMap = new Map();
   const normCits = [];
   for (const c of segCitations) {
-    const cs = Math.max(rStart, Math.min(rEnd, c.source_anchor.char_start));
-    const ce = Math.max(cs, Math.min(rEnd, c.source_anchor.char_end));
-    if (ce <= cs) continue;
-    normCits.push({ cs, ce, cit: c });
-    if (!citEndMap.has(ce)) citEndMap.set(ce, []);
-    citEndMap.get(ce).push(c);
+    const anchorsList = [c.source_anchor, ...(Array.isArray(c.extra_anchors) ? c.extra_anchors : [])].filter(Boolean);
+    for (const anc of anchorsList) {
+      const cs = Math.max(rStart, Math.min(rEnd, anc.char_start));
+      const ce = Math.max(cs, Math.min(rEnd, anc.char_end));
+      if (ce <= cs) continue;
+      normCits.push({ cs, ce, cit: c });
+      if (!citEndMap.has(ce)) citEndMap.set(ce, []);
+      citEndMap.get(ce).push(c);
+    }
   }
 
   const rawRtSpans = (seg.rashei_tevos || [])
@@ -3010,6 +3062,90 @@ function renderLabeledHebrewCard(cardClass, labelText, hebrewBodyHtml) {
   `;
 }
 
+function findChainTargetHref(node) {
+  const m = state.currentMaamar;
+  if (!m || !node?.citation_id) return null;
+  const targetCit = getNumberedCitations(m).find((x) => x.citation_id === node.citation_id);
+  if (!targetCit) return null;
+  return router.buildUrl(
+    getReaderBaseRoute({
+      maamarId: m.maamar_id,
+      seg: targetCit.seg_index,
+      sub: findSubSegForCitation(m, targetCit),
+      footnote: String(targetCit._num),
+      audit: null,
+      kushya: state.highlightedKushyaId,
+      revealed: serializeRevealedSet(state.kinyanRevealed),
+    })
+  );
+}
+
+function renderChainChipsHtml(cit, dict, dirAttr, interactive = true) {
+  const via = Array.isArray(cit?.cited_via) ? cit.cited_via : [];
+  const children = Array.isArray(cit?.chain_children) ? cit.chain_children : [];
+  if (!via.length && !children.length) return "";
+
+  const renderNodeList = (lbl, nodes) => {
+    if (!nodes.length) return "";
+    const chips = nodes
+      .map((n) => {
+        const unavail = n.source_text_available === false || n.source_provider === "unavailable";
+        const refTxt = formatRefUi(n.sefaria_ref, n.display_he);
+        const label = `${unavail ? "○ " : ""}${refTxt}`;
+        const cls = `chain-chip${unavail ? " unavailable" : ""}`;
+        const titleAttr = unavail ? ` title="${esc(dict.unavailableIntermediaryHint)}"` : "";
+        if (interactive) {
+          const href = findChainTargetHref(n);
+          if (href) {
+            return `<a class="${cls}" href="${esc(href)}" dir="auto"${titleAttr}>${esc(label)}</a>`;
+          }
+        }
+        return `<span class="${cls}" dir="auto"${titleAttr}>${esc(label)}</span>`;
+      })
+      .join("");
+    return `<div class="citation-chain-bar" ${dirAttr}><span class="chain-role-lbl">${esc(lbl)}</span>${chips}</div>`;
+  };
+
+  return `${renderNodeList(dict.citedViaLabel, via)}${renderNodeList(dict.chainChildrenLabel, children)}`;
+}
+
+function renderLineageTriadHtml(maamarId, dict, dirAttr) {
+  const triad = (state.graph?.lineage_triads || []).find((tr) => tr.maamar_id === maamarId);
+  if (!triad) return "";
+  const rootTxt = (triad.root_nodes || [])
+    .slice(0, 2)
+    .map((n) => seferTitleUi(n.target_sefer_he))
+    .join(" · ");
+  const avneiNodes = triad.avnei_nezer_nodes || [];
+  const anyUnavail = avneiNodes.length > 0 && avneiNodes.every((n) => n.source_text_available === false);
+  const avneiTxt = avneiNodes
+    .slice(0, 2)
+    .map((n) => `${n.source_text_available === false ? "○ " : ""}${formatRefUi(n.sefaria_ref, n.display_ref_he)}`)
+    .join(" · ");
+  const arrow = isEn() ? "→" : "←";
+  return `
+    <div class="triad-diagram" ${dirAttr}>
+      <div class="triad-diagram-title" ${dirAttr}>${esc(dict.lineageTriadHeading)}</div>
+      <div class="triad-flow" ${dirAttr}>
+        <div class="triad-tier-box" ${dirAttr}>
+          <div style="font-size:0.72rem;color:var(--ink-muted);">${esc(dict.triadRootLabel)}</div>
+          <strong dir="rtl">${esc(rootTxt)}</strong>
+        </div>
+        <span class="triad-arrow">${arrow}</span>
+        <div class="triad-tier-box${anyUnavail ? " is-unavailable" : ""}" ${dirAttr}>
+          <div style="font-size:0.72rem;color:var(--ink-muted);">${esc(dict.triadAvneiNezerLabel)}</div>
+          <strong dir="rtl">${esc(avneiTxt)}</strong>
+        </div>
+        <span class="triad-arrow">${arrow}</span>
+        <div class="triad-tier-box is-target" ${dirAttr}>
+          <div style="font-size:0.72rem;color:var(--ink-muted);">${esc(dict.triadTargetLabel)}</div>
+          <strong dir="rtl">${esc(triad.title_he)}</strong>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 function renderSeferSheet() {
   const m = state.currentMaamar;
   if (!m) return;
@@ -3160,9 +3296,10 @@ function renderSeferSheet() {
       if (subSegs) {
         bodyHtml = `<div class="sub-segments-list">${subSegs
           .map((sub) => {
-            const subCits = segCits.filter(
-              (c) => c.source_anchor.char_start >= sub.raw_start && c.source_anchor.char_end <= sub.raw_end
-            );
+            const subCits = segCits.filter((c) => {
+              const allSpans = [c.source_anchor, ...(Array.isArray(c.extra_anchors) ? c.extra_anchors : [])].filter(Boolean);
+              return allSpans.some((a) => a.char_start >= sub.raw_start && a.char_end <= sub.raw_end);
+            });
             const subMakorHtml = renderAnnotatedMakorHtml(
               seg,
               subCits,
@@ -3320,6 +3457,18 @@ function renderSeferSheet() {
                       : ""
                   }
                   ${
+                    c.diyuk_check?.has_verbal_diyuk
+                      ? `<div ${dirAttr} style="margin-top:0.25rem;display:flex;gap:0.35rem;flex-wrap:wrap;align-items:center;">
+                           <span class="diyuk-badge${c.diyuk_check.diyuk_phrase_in_sefaria ? " is-verified" : ""}" dir="rtl">${c.diyuk_check.diyuk_phrase_in_sefaria ? "✓ " : "⚠ "}${esc(dict.verbalDiyukBadge(c.diyuk_check.diyuk_phrase_he || ""))}</span>
+                         </div>`
+                      : ""
+                  }
+                  ${
+                    (c.cited_via?.length || c.chain_children?.length)
+                      ? renderChainChipsHtml(c, dict, dirAttr, false)
+                      : ""
+                  }
+                  ${
                     c.diyuk_check?.girsa_variant_note_he
                       ? `<div style="color:var(--brand-gold);font-size:0.8rem;margin-top:0.25rem;">
                            <span ${dirAttr} style="font-weight:700;">${esc(dict.girsaNotePrefix)}</span>
@@ -3350,6 +3499,8 @@ function renderSeferSheet() {
       ? state.iyunStreamFilter
       : "all";
 
+  const lineageTriadHtml = renderLineageTriadHtml(m.maamar_id, dict, dirAttr);
+
   const iyunimHtml = tier1Pars.length
     ? `
       <section class="iyunim-box">
@@ -3371,6 +3522,7 @@ function renderSeferSheet() {
               : ""
           }
         </div>
+        ${lineageTriadHtml}
         ${tier1Pars
           .map((p) => {
             const streamKey = p.target_work?.intellectual_stream || "kabbalah_rishonim";
@@ -3408,8 +3560,21 @@ function renderSeferSheet() {
                   <div ${dirAttr} style="display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;">
                     <span class="stream-pill stream-${esc(streamKey)}" ${dirAttr}>${esc(streamLbl)}</span>
                     <span class="seg-role-tag" ${dirAttr}>${esc(relMap[p.relationship_type] || p.relationship_type)}</span>
+                    ${
+                      p.explicit_author_self_ref
+                        ? `<span class="self-ref-badge" ${dirAttr}>${esc(dict.explicitSelfRefBadge)}${p.self_ref_cue_he ? ` · “${esc(p.self_ref_cue_he)}”` : ""}</span>`
+                        : ""
+                    }
                   </div>
                 </div>
+                ${
+                  Array.isArray(p.shared_anchors) && p.shared_anchors.length
+                    ? `<div class="citation-chain-bar" ${dirAttr}>
+                         <span class="chain-role-lbl">${esc(dict.sharedAnchorsPrefix)}</span>
+                         ${p.shared_anchors.map((sa) => `<span class="chain-chip" dir="ltr">${esc(sa)}</span>`).join("")}
+                       </div>`
+                    : ""
+                }
                 ${
                   p.guiding_question_he
                     ? isEn()
@@ -3815,6 +3980,12 @@ function renderUnavailableCitationDrawer(cit, unres) {
     }
 
     ${
+      cit.cited_via?.length || cit.chain_children?.length
+        ? `<div class="drawer-box">${renderChainChipsHtml(cit, dict, dirAttr, true)}</div>`
+        : ""
+    }
+
+    ${
       checkedProviders.length
         ? `
       <div class="drawer-box">
@@ -4004,8 +4175,24 @@ function renderCitationDrawer(cit) {
     }
 
     ${
+      cit.diyuk_check?.has_verbal_diyuk
+        ? `<div style="margin:0.55rem 0;" ${dirAttr}>
+             <span class="diyuk-badge${cit.diyuk_check.diyuk_phrase_in_sefaria ? " is-verified" : ""}" dir="rtl">
+               ${cit.diyuk_check.diyuk_phrase_in_sefaria ? "✓ " : "⚠ "}${esc(dict.verbalDiyukBadge(cit.diyuk_check.diyuk_phrase_he || ""))}
+             </span>
+           </div>`
+        : ""
+    }
+
+    ${
       cit.diyuk_check?.girsa_variant_note_he
         ? renderLabeledHebrewCard("kinyan-prompt-banner", dict.girsaBannerPrefix, esc(cit.diyuk_check.girsa_variant_note_he))
+        : ""
+    }
+
+    ${
+      cit.cited_via?.length || cit.chain_children?.length
+        ? `<div class="drawer-box">${renderChainChipsHtml(cit, dict, dirAttr, true)}</div>`
         : ""
     }
 
@@ -4141,7 +4328,20 @@ function renderParallelDrawer(par) {
     <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;margin-bottom:0.85rem;" ${dirAttr}>
       <span class="stream-pill stream-${esc(streamKey)}" ${dirAttr}>${esc(streamLbl)}</span>
       <span class="seg-role-tag" ${dirAttr}>${esc(relMap[par.relationship_type] || par.relationship_type)}</span>
+      ${
+        par.explicit_author_self_ref
+          ? `<span class="self-ref-badge" ${dirAttr}>${esc(dict.explicitSelfRefBadge)}${par.self_ref_cue_he ? ` · “${esc(par.self_ref_cue_he)}”` : ""}</span>`
+          : ""
+      }
     </div>
+    ${
+      Array.isArray(par.shared_anchors) && par.shared_anchors.length
+        ? `<div class="citation-chain-bar" ${dirAttr} style="margin-bottom:0.75rem;">
+             <span class="chain-role-lbl">${esc(dict.sharedAnchorsPrefix)}</span>
+             ${par.shared_anchors.map((sa) => `<span class="chain-chip" dir="ltr">${esc(sa)}</span>`).join("")}
+           </div>`
+        : ""
+    }
 
     <div class="drawer-box">
       <div dir="rtl" style="font-family:var(--font-makor);font-size:1.15rem;font-weight:700;color:var(--ink-primary);">
@@ -4329,7 +4529,7 @@ async function renderTopicsView(signal = null) {
     area.innerHTML = cards || `<p ${dirAttr} style="text-align:center;color:var(--ink-muted);">${esc(dict.noTopicsFound)}</p>`;
   } else if (targetSubtab === "questions") {
     area.innerHTML = `<div class="loading-state" ${dirAttr}>${esc(dict.loadingQuestions)}</div>`;
-    await ensureAllMaamarimLoadedForQuestions();
+    await Promise.all([ensureAllMaamarimLoadedForQuestions(), state.graphReady]);
     if (
       signal?.aborted ||
       state.topicSubtab !== targetSubtab ||
@@ -4337,6 +4537,43 @@ async function renderTopicsView(signal = null) {
     ) {
       return;
     }
+
+    const matrixCards = (state.graph?.kushya_matrix || [])
+      .filter(
+        (km) =>
+          !q ||
+          (km.label_he || "").toLowerCase().includes(q) ||
+          (km.question_summary_he || "").toLowerCase().includes(q) ||
+          (km.occurrences || []).some((o) => (o.title_he || "").toLowerCase().includes(q) || (o.year_he || "").includes(q))
+      )
+      .slice(0, 30)
+      .map(
+        (km) => `
+        <div class="index-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.35rem;">
+            <h3 dir="rtl">${esc(km.label_he)}</h3>
+            <span class="occ-chip era" dir="ltr">${km.occurrences.length}×</span>
+          </div>
+          <p class="glossary-def" dir="rtl">${esc(km.question_summary_he)}</p>
+          <div class="locus-chips">
+            ${km.occurrences
+              .map((occ) => {
+                const secLbl = sectionTitleUi(occ.parsha_id, occ.parsha_id);
+                const yrLbl = yearDisplayUi(occ.year_he, occ.year_num);
+                return `
+                  <a class="locus-chip" href="${esc(buildMaamarUrl(occ.maamar_id, { seg: occ.seg_index }))}">
+                    <div class="chip-meta-en" ${dirAttr}>${esc(`${secLbl} · ${yrLbl}`)}</div>
+                    <div dir="rtl">${esc(occ.title_he)}</div>
+                  </a>
+                `;
+              })
+              .join("")}
+          </div>
+        </div>
+      `
+      )
+      .join("");
+
     const items = [];
     for (const entry of state.flatTocList) {
       const m = state.maamarCache[entry.maamar_id];
@@ -4368,18 +4605,18 @@ async function renderTopicsView(signal = null) {
     const filtered = items.filter(
       (it) =>
         !q ||
-        it.question.toLowerCase().includes(q) ||
+        (it.question || "").toLowerCase().includes(q) ||
         it.metaUi.toLowerCase().includes(q) ||
         it.headerHe.toLowerCase().includes(q)
     );
-    area.innerHTML = filtered
+    const singleHtml = filtered
       .map(
         (it) => `
         <a class="index-card index-card-link" href="${esc(buildMaamarUrl(it.maamar_id, { seg: it.seg, kushya: it.kushyaId }))}">
           <div ${dirAttr} style="margin-bottom:0.4rem;">
             <span class="occ-chip" ${dirAttr} style="display:inline-block;">${esc(it.kind)}</span>
           </div>
-          <h3 dir="rtl" style="font-size:1.15rem;">${esc(it.question)}</h3>
+          <h3 dir="rtl" style="font-size:1.15rem;">${esc(it.question || it.headerHe)}</h3>
           <div ${dirAttr} style="color:var(--brand-navy);font-size:0.84rem;margin-top:0.35rem;">
             <span ${dirAttr}>${esc(dict.fromMaamarPrefix)} ${esc(it.metaUi)} — </span>
             <bdi dir="rtl">${esc(it.headerHe)}</bdi>${isEn() ? " →" : " ←"}
@@ -4388,9 +4625,13 @@ async function renderTopicsView(signal = null) {
       `
       )
       .join("");
-  } else {
+    area.innerHTML =
+      (matrixCards ? `<h3 class="graph-section-heading" ${dirAttr}>${esc(dict.kushyaMatrixHeading)}</h3>${matrixCards}` : "") +
+      (singleHtml ? `<h3 class="graph-section-heading" ${dirAttr}>${esc(dict.kushyaSingleHeading)}</h3>${singleHtml}` : "") ||
+      `<p ${dirAttr} style="text-align:center;color:var(--ink-muted);">${esc(dict.noTopicsFound)}</p>`;
+  } else if (targetSubtab === "bridges") {
     area.innerHTML = `<div class="loading-state" ${dirAttr}>${esc(dict.loadingBridges)}</div>`;
-    await ensureAllMaamarimLoadedForQuestions();
+    await Promise.all([ensureAllMaamarimLoadedForQuestions(), state.graphReady]);
     if (
       signal?.aborted ||
       state.topicSubtab !== targetSubtab ||
@@ -4398,6 +4639,82 @@ async function renderTopicsView(signal = null) {
     ) {
       return;
     }
+
+    const halachaClusters = (state.graph?.halacha_bridge_graph || [])
+      .filter(
+        (hb) =>
+          !q ||
+          (hb.halacha_display_he || "").toLowerCase().includes(q) ||
+          (hb.halacha_work_he || "").toLowerCase().includes(q) ||
+          (hb.occurrences || []).some((o) => (o.title_he || "").toLowerCase().includes(q) || (o.synthesis_excerpt_he || "").toLowerCase().includes(q))
+      )
+      .slice(0, 30)
+      .map(
+        (hb) => `
+        <div class="index-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.35rem;">
+            <h3 dir="rtl">${esc(hb.halacha_display_he)}</h3>
+            <span class="occ-chip era" dir="rtl">${esc(hb.halacha_work_he)} (${hb.occurrences.length})</span>
+          </div>
+          <div class="locus-chips">
+            ${hb.occurrences
+              .slice(0, 8)
+              .map((occ) => {
+                const secLbl = sectionTitleUi(occ.parsha_id, occ.parsha_id);
+                return `
+                  <a class="locus-chip" href="${esc(buildMaamarUrl(occ.maamar_id, { seg: occ.seg_index }))}">
+                    <div class="chip-meta-en" ${dirAttr}>${esc(`${secLbl} · ${occ.year_he}`)}</div>
+                    <div dir="rtl">${esc(occ.title_he)}</div>
+                  </a>
+                `;
+              })
+              .join("")}
+          </div>
+        </div>
+      `
+      )
+      .join("");
+
+    const rarePairsHtml = (state.graph?.rare_pair_bridges || [])
+      .filter(
+        (rp) =>
+          !q ||
+          (rp.display_a_he || "").toLowerCase().includes(q) ||
+          (rp.display_b_he || "").toLowerCase().includes(q) ||
+          (rp.external_bridges || []).some((eb) => (eb.target_work_he || "").toLowerCase().includes(q))
+      )
+      .slice(0, 20)
+      .map(
+        (rp) => `
+        <div class="index-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.35rem;">
+            <h3 dir="rtl">${esc(rp.display_a_he)} + ${esc(rp.display_b_he)}</h3>
+            <span class="occ-chip" dir="ltr">IDF ${Number(rp.pair_idf_score || 0).toFixed(1)}</span>
+          </div>
+          <div class="locus-chips">
+            ${rp.maamar_occurrences
+              .map(
+                (occ) => `
+                <a class="locus-chip" href="${esc(buildMaamarUrl(occ.maamar_id, { seg: occ.seg_index_a }))}">
+                  <div class="chip-meta-en" ${dirAttr}>${esc(`${sectionTitleUi(occ.parsha_id, occ.parsha_id)} · ${occ.year_he}`)}</div>
+                  <div dir="rtl">${esc(occ.title_he)}</div>
+                </a>
+              `
+              )
+              .join("")}
+          </div>
+          ${
+            rp.external_bridges?.length
+              ? `<div class="citation-chain-bar" ${dirAttr} style="margin-top:0.5rem;">
+                   ${rp.external_bridges.map((eb) => `<span class="chain-chip" dir="rtl">${esc(eb.target_work_he)}</span>`).join("")}
+                 </div>`
+              : ""
+          }
+        </div>
+      `
+      )
+      .join("");
+
     const bridges = [];
     for (const entry of state.flatTocList) {
       const m = state.maamarCache[entry.maamar_id];
@@ -4411,7 +4728,7 @@ async function renderTopicsView(signal = null) {
         br.conceptual_translation_he.toLowerCase().includes(q) ||
         entry.header_he.toLowerCase().includes(q)
     );
-    area.innerHTML = filtered
+    const mavoBridgesHtml = filtered
       .map(({ entry, br }) => {
         const secLbl = sectionTitleUi(entry.section_id, entry.section_title_he);
         const yrLbl = yearDisplayUi(entry.year_he, entry.year_numeric);
@@ -4430,6 +4747,108 @@ async function renderTopicsView(signal = null) {
         `;
       })
       .join("");
+
+    area.innerHTML =
+      (halachaClusters ? `<h3 class="graph-section-heading" ${dirAttr}>${esc(dict.halachaBridgeGraphHeading)}</h3>${halachaClusters}` : "") +
+      (rarePairsHtml ? `<h3 class="graph-section-heading" ${dirAttr}>${esc(dict.rarePairBridgeHeading)}</h3>${rarePairsHtml}` : "") +
+      mavoBridgesHtml ||
+      `<p ${dirAttr} style="text-align:center;color:var(--ink-muted);">${esc(dict.noTopicsFound)}</p>`;
+  } else if (targetSubtab === "meshalim") {
+    area.innerHTML = `<div class="loading-state" ${dirAttr}>${esc(dict.noGraphDataHint)}</div>`;
+    await state.graphReady;
+    if (signal?.aborted || state.topicSubtab !== targetSubtab || state.topicQuery !== targetQuery) return;
+    const cards = (state.graph?.mashal_index || [])
+      .filter(
+        (ms) =>
+          !q ||
+          (ms.title_he || "").toLowerCase().includes(q) ||
+          (ms.keywords_he || []).some((kw) => kw.toLowerCase().includes(q)) ||
+          (ms.occurrences || []).some((o) => (o.excerpt_he || "").toLowerCase().includes(q))
+      )
+      .map(
+        (ms) => `
+        <div class="index-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.4rem;">
+            <h3 dir="rtl">${esc(ms.title_he)}</h3>
+            <span class="occ-chip era" dir="ltr">${ms.occurrences.length}×</span>
+          </div>
+          ${
+            ms.keywords_he?.length
+              ? `<div class="citation-chain-bar" ${dirAttr} style="margin-bottom:0.55rem;">
+                   ${ms.keywords_he.map((kw) => `<span class="chain-chip" dir="rtl">${esc(kw)}</span>`).join("")}
+                 </div>`
+              : ""
+          }
+          <div class="locus-chips">
+            ${ms.occurrences
+              .slice(0, 12)
+              .map(
+                (occ) => `
+                <a class="locus-chip" href="${esc(buildMaamarUrl(occ.maamar_id, { seg: occ.seg_index }))}">
+                  <div class="chip-meta-en" ${dirAttr}>${esc(`${sectionTitleUi(occ.parsha_id, occ.parsha_id)} · ${occ.year_he}`)}</div>
+                  <div dir="rtl"><strong>${esc(occ.title_he)}</strong> — ${esc(occ.excerpt_he)}</div>
+                </a>
+              `
+              )
+              .join("")}
+          </div>
+        </div>
+      `
+      )
+      .join("");
+    area.innerHTML =
+      (cards ? `<h3 class="graph-section-heading" ${dirAttr}>${esc(dict.mashalIndexHeading)}</h3>${cards}` : "") ||
+      `<p ${dirAttr} style="text-align:center;color:var(--ink-muted);">${esc(dict.noTopicsFound)}</p>`;
+  } else {
+    // targetSubtab === "lineage"
+    area.innerHTML = `<div class="loading-state" ${dirAttr}>${esc(dict.noGraphDataHint)}</div>`;
+    await state.graphReady;
+    if (signal?.aborted || state.topicSubtab !== targetSubtab || state.topicQuery !== targetQuery) return;
+    const arrow = isEn() ? "→" : "←";
+    const cards = (state.graph?.lineage_triads || [])
+      .filter(
+        (tr) =>
+          !q ||
+          (tr.title_he || "").toLowerCase().includes(q) ||
+          (tr.synthesis_summary_he || "").toLowerCase().includes(q) ||
+          (tr.root_nodes || []).some((n) => (n.target_sefer_he || "").toLowerCase().includes(q)) ||
+          (tr.avnei_nezer_nodes || []).some((n) => (n.display_ref_he || "").toLowerCase().includes(q))
+      )
+      .map(
+        (tr) => `
+        <div class="index-card">
+          <div class="triad-flow" ${dirAttr} style="margin-bottom:0.55rem;">
+            <div class="triad-tier-box" ${dirAttr}>
+              <div style="font-size:0.72rem;color:var(--ink-muted);">${esc(dict.triadRootLabel)}</div>
+              <strong dir="rtl">${esc((tr.root_nodes || []).slice(0, 2).map((n) => seferTitleUi(n.target_sefer_he)).join(" · "))}</strong>
+            </div>
+            <span class="triad-arrow">${arrow}</span>
+            <div class="triad-tier-box${(tr.avnei_nezer_nodes || []).every((n) => n.source_text_available === false) ? " is-unavailable" : ""}" ${dirAttr}>
+              <div style="font-size:0.72rem;color:var(--ink-muted);">${esc(dict.triadAvneiNezerLabel)}</div>
+              <strong dir="rtl">${esc((tr.avnei_nezer_nodes || []).slice(0, 2).map((n) => `${n.source_text_available === false ? "○ " : ""}${formatRefUi(n.sefaria_ref, n.display_ref_he)}`).join(" · "))}</strong>
+            </div>
+            <span class="triad-arrow">${arrow}</span>
+            <a class="triad-tier-box is-target" style="text-decoration:none;color:inherit;" href="${esc(buildMaamarUrl(tr.maamar_id))}" ${dirAttr}>
+              <div style="font-size:0.72rem;color:var(--ink-muted);">${esc(dict.triadTargetLabel)}</div>
+              <strong dir="rtl">${esc(tr.title_he)}</strong>
+            </a>
+          </div>
+          ${tr.synthesis_summary_he ? `<p class="glossary-def" dir="rtl">${esc(tr.synthesis_summary_he)}</p>` : ""}
+          ${
+            tr.shared_anchors?.length
+              ? `<div class="citation-chain-bar" ${dirAttr}>
+                   <span class="chain-role-lbl">${esc(dict.sharedAnchorsPrefix)}</span>
+                   ${tr.shared_anchors.map((sa) => `<span class="chain-chip" dir="ltr">${esc(sa)}</span>`).join("")}
+                 </div>`
+              : ""
+          }
+        </div>
+      `
+      )
+      .join("");
+    area.innerHTML =
+      (cards ? `<h3 class="graph-section-heading" ${dirAttr}>${esc(dict.lineageTriadHeading)}</h3>${cards}` : "") ||
+      `<p ${dirAttr} style="text-align:center;color:var(--ink-muted);">${esc(dict.noTopicsFound)}</p>`;
   }
 }
 

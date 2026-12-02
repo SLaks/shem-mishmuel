@@ -132,6 +132,63 @@ def norm_cons(text: str) -> str:
 
 _INTERNAL_VAV_YOD_RE = re.compile(r"(?<=[\u05D0-\u05EA])[וי](?=[\u05D0-\u05EA])")
 
+ARAMAIC_ABBR_EXPANSIONS: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"(?:^|(?<=\s))קוב[\"״]ה(?=\s|$)"), "קודשא בריך הוא"),
+    (re.compile(r"(?:^|(?<=\s))קב[\"״]ה(?=\s|$)"), "הקדוש ברוך הוא"),
+    (re.compile(r"(?:^|(?<=\s))ק[\"״]ה(?=\s|$)"), "הקדוש ברוך הוא"),
+    (re.compile(r"(?:^|(?<=\s))א[\"״]ר(?=\s|$)"), "אמר רבי"),
+    (re.compile(r"(?:^|(?<=\s))א[\"״]ל(?=\s|$)"), "אמר ליה"),
+    (re.compile(r"(?:^|(?<=\s))ת[\"״]ר(?=\s|$)"), "תנו רבנן"),
+    (re.compile(r"(?:^|(?<=\s))ת[\"״]ש(?=\s|$)"), "תא שמע"),
+    (re.compile(r"(?:^|(?<=\s))קמ[\"״]ל(?=\s|$)"), "קא משמע לן"),
+    (re.compile(r"(?:^|(?<=\s))ס[\"״]ל(?=\s|$)"), "סבירא לן"),
+    (re.compile(r"(?:^|(?<=\s))ה[\"״]נ(?=\s|$)"), "הכי נמי"),
+    (re.compile(r"(?:^|(?<=\s))ב[\"״]ה(?=\s|$)"), "בריך הוא"),
+    (re.compile(r"(?:^|(?<=\s))מנ[\"״]ל(?=\s|$)"), "מנא לן"),
+    (re.compile(r"(?:^|(?<=\s))ה[\"״]מ(?=\s|$)"), "הני מילי"),
+    (re.compile(r"(?:^|(?<=\s))ש[\"״]מ(?=\s|$)"), "שמע מינה"),
+    (re.compile(r"(?:^|(?<=\s))י[\"״]א(?=\s|$)"), "יש אומרים"),
+    (re.compile(r"(?:^|(?<=\s))אוה[\"״]ע(?=\s|$)"), "אומות העולם"),
+    (re.compile(r"(?:^|(?<=\s))עכו[\"״]ם(?=\s|$)"), "עובדי כוכבים"),
+    (re.compile(r"(?:^|(?<=\s))לה[\"״]ק(?=\s|$)"), "לשון הקודש"),
+    (re.compile(r"(?:^|(?<=\s))ע\"?[הע](?:[\"״][ב])?(?=\s|$)"), ""),
+]
+
+_ARAMAIC_EQUIV_TOKENS: dict[str, str] = {
+    "הקדוש": "קדש",
+    "קודשא": "קדש",
+    "ברוך": "ברך",
+    "בריך": "ברך",
+    "שמא": "שם",
+    "עלמא": "עלם",
+    "עולם": "עלם",
+    "אוריתא": "תור",
+    "אורייתא": "תור",
+    "תורת": "תור",
+    "תורה": "תור",
+    "נשמתא": "נשם",
+    "נשמה": "נשם",
+    "מלכא": "מלך",
+    "מלין": "מל",
+    "מלים": "מל",
+    "שמיא": "שם",
+    "שמים": "שם",
+    "ארעא": "ארץ",
+    "בגין": "שבל",
+    "מאן": "מי",
+    "ליה": "לו",
+    "להו": "להם",
+    "הכא": "כאן",
+    "תמן": "שם",
+}
+
+
+def expand_aramaic_abbrs(text: str) -> str:
+    out = text
+    for pat, repl in ARAMAIC_ABBR_EXPANSIONS:
+        out = pat.sub(repl, out)
+    return out
+
 
 def skeleton_vav_yod(text: str) -> str:
     cons = norm_cons(text)
@@ -139,6 +196,28 @@ def skeleton_vav_yod(text: str) -> str:
         _INTERNAL_VAV_YOD_RE.sub("", w) if len(w) >= 3 else w
         for w in cons.split()
     ]
+    return " ".join(w for w in words if w)
+
+
+def aramaic_stem_norm(word: str) -> str:
+    w = _INTERNAL_VAV_YOD_RE.sub("", word)
+    if word in _ARAMAIC_EQUIV_TOKENS:
+        return _ARAMAIC_EQUIV_TOKENS[word]
+    if len(w) >= 5 and w[0] in ("ד", "ב", "ל", "מ", "ו", "ה"):
+        w = w[1:]
+    for suf in ("יא", "ייא", "ין", "ים", "ות", "תא"):
+        if len(w) >= 5 and w.endswith(suf):
+            w = w[: -len(suf)]
+            break
+    if len(w) >= 4 and w[-1] in ("א", "ה"):
+        w = w[:-1]
+    return w
+
+
+def aramaic_skeleton(text: str) -> str:
+    expanded = expand_aramaic_abbrs(rtr.expand_unambiguous_acronyms_for_search(text))
+    cons = norm_cons(expanded)
+    words = [aramaic_stem_norm(w) for w in cons.split() if w]
     return " ".join(w for w in words if w)
 
 
@@ -362,12 +441,24 @@ def _word_overlap_core(q_str: str, t_str: str, stop_words: set[str]) -> float:
     return max(sh_score, 0.85 * w_score if sh_score > 0.25 else 0.7 * w_score)
 
 
+_ARAMAIC_STOPWORDS_SKEL: set[str] = {
+    aramaic_stem_norm(w) for w in _STOPWORDS_SKEL if len(aramaic_stem_norm(w)) >= 1
+}
+
+
 def asymmetric_word_overlap(phrase_text: str, target_he: str) -> float:
-    q_cons = norm_cons(rtr.expand_unambiguous_acronyms_for_search(phrase_text))
+    expanded_q = expand_aramaic_abbrs(rtr.expand_unambiguous_acronyms_for_search(phrase_text))
+    expanded_t = expand_aramaic_abbrs(target_he)
+    q_cons = norm_cons(expanded_q)
     t_cons = norm_cons(target_he)
     exact_sc = _word_overlap_core(q_cons, t_cons, STOPWORDS_HE)
     skel_sc = _word_overlap_core(skeleton_vav_yod(q_cons), skeleton_vav_yod(t_cons), _STOPWORDS_SKEL)
-    return round(max(exact_sc, 0.96 * skel_sc), 3)
+    aram_sc = _word_overlap_core(
+        aramaic_skeleton(expanded_q),
+        aramaic_skeleton(expanded_t),
+        _ARAMAIC_STOPWORDS_SKEL,
+    )
+    return round(max(exact_sc, 0.96 * skel_sc, 0.91 * aram_sc), 3)
 
 
 def find_zone_constrained_anchor(

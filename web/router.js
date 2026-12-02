@@ -4,7 +4,7 @@
  * with a transparent History API (`pushState`/`popstate`) + RegExp fallback.
  */
 
-export const VALID_TOPIC_SUBTABS = new Set(["concepts", "questions", "bridges"]);
+export const VALID_TOPIC_SUBTABS = new Set(["concepts", "questions", "bridges", "meshalim", "lineage"]);
 export const VALID_STUDY_MODES = new Set(["elucidated", "pure", "kinyan"]);
 export const VALID_TOC_AXES = new Set(["parsha", "year", "occasions", "headers"]);
 

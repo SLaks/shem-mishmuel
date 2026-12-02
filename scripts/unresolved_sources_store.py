@@ -172,26 +172,51 @@ def parse_work_and_locus(
     work = disp
     locator = ""
 
-    # 1. Split on comma if first part looks like a work title
-    if ", " in disp:
-        head, tail = disp.split(", ", 1)
-        work, locator = head.strip(), tail.strip()
+    # 1. Split on depth-0 comma if first part looks like a work title
+    def _find_depth0(text: str, needle: str) -> int:
+        depth = 0
+        for idx in range(len(text) - len(needle) + 1):
+            ch = text[idx]
+            if ch == "(":
+                depth += 1
+            elif ch == ")" and depth > 0:
+                depth -= 1
+            elif depth == 0 and text.startswith(needle, idx):
+                return idx
+        return -1
+
+    comma_pos = _find_depth0(disp, ", ")
+    if comma_pos > 0:
+        work, locator = disp[:comma_pos].strip(), disp[comma_pos + 2 :].strip()
     else:
-        # 2. Split on ` על <target>` (commentaries like פני יהושע על שבת כ"א ע"ב)
-        m_al = re.match(r"^(.+?)\s+על\s+(.+)$", disp)
-        if m_al and not disp.startswith(("פירוש ", "השגות ")):
-            work = m_al.group(1).strip()
-            locator = f"על {m_al.group(2).strip()}"
+        # 2. Split on depth-0 ` על <target>` (commentaries like פני יהושע על שבת כ"א ע"ב)
+        al_pos = _find_depth0(disp, " על ")
+        if al_pos > 0 and not disp.startswith(("פירוש ", "השגות ")):
+            work = disp[:al_pos].strip()
+            locator = f"על {disp[al_pos + 4 :].strip()}"
         else:
-            # 3. Zohar / folio pattern (`זוהר הקדוש ח"א דף ב' ע"ב`)
-            m_zh = re.match(r"^(זוהר\s+(?:הקדוש|חדש))\s+(ח[\"״]?.+)$", disp)
-            if m_zh:
-                work, locator = m_zh.group(1).strip(), m_zh.group(2).strip()
+            # 3. Balanced trailing parenthetical annotation (e.g. "הגדה של פסח (אנוס על פי הדיבור)")
+            m_par = re.match(r"^(.+?)\s*\(([^()]+)\)$", disp)
+            if m_par and len(m_par.group(1).strip()) >= 3:
+                head = m_par.group(1).strip()
+                inner = m_par.group(2).strip()
+                sub_work, sub_loc, _sub_auth, _sub_en = parse_work_and_locus(head)
+                if sub_loc:
+                    work = sub_work
+                    locator = f"{sub_loc} ({inner})"
+                else:
+                    work = head
+                    locator = inner
             else:
-                # 4. Trailing Hebrew numeral/gematria locator (`שאגת אריה נ"ג`, `יומא כ"ח ע"ב`)
-                m_loc = re.match(r"^(.+?)\s+([\u05D0-\u05EA\"״'׳]+(?::[\u05D0-\u05EA\"״'׳]+)+|[\u05D0-\u05EA]{1,4}[\"״'׳](?:\s+ע[\"״][אב])?)$", disp)
-                if m_loc and len(m_loc.group(1).strip()) >= 3:
-                    work, locator = m_loc.group(1).strip(), m_loc.group(2).strip()
+                # 4. Zohar / folio pattern (`זוהר הקדוש ח"א דף ב' ע"ב`)
+                m_zh = re.match(r"^(זוהר\s+(?:הקדוש|חדש))\s+(ח[\"״]?.+)$", disp)
+                if m_zh:
+                    work, locator = m_zh.group(1).strip(), m_zh.group(2).strip()
+                else:
+                    # 5. Trailing Hebrew numeral/gematria locator (`שאגת אריה נ"ג`, `יומא כ"ח ע"ב`)
+                    m_loc = re.match(r"^(.+?)\s+([\u05D0-\u05EA\"״'׳]+(?::[\u05D0-\u05EA\"״'׳]+)+|[\u05D0-\u05EA]{1,4}[\"״'׳](?:\s+ע[\"״][אב])?)$", disp)
+                    if m_loc and len(m_loc.group(1).strip()) >= 3:
+                        work, locator = m_loc.group(1).strip(), m_loc.group(2).strip()
 
     # Look up metadata by longest matching normalized prefix
     disp_clean = _clean_match_prefix(disp)

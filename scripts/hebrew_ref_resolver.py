@@ -548,6 +548,8 @@ COMMENTATOR_PREFIXES_HE: dict[str, str] = {
     "Targum Jonathan": "תרגום יונתן",
     "Taalumot Chokhmah": "תעלומות חכמה",
     "Chidushei Aggadot": "חדושי אגדות מהרש\"א",
+    "Chiddushei Halachot": "חדושי הלכות מהרש\"א",
+    "Chiddushei Halakhot": "חדושי הלכות מהרש\"א",
     "Chidushei Halachot": "חדושי הלכות מהרש\"א",
     "Chiddushei Halachot": "חדושי הלכות מהרש\"א",
     "Torah Temimah": "תורה תמימה",
@@ -991,6 +993,13 @@ CANONICAL_PREFIX_HE: dict[str, str] = {
     "Chiddushei HaRan": 'חידושי הר"ן',
     "Ritva": 'ריטב"א',
     "Zakhor VeShamor": "זכור ושמור",
+    "Yosippon": "ספר יוסיפון",
+    "Sefer Yosippon": "ספר יוסיפון",
+    "Seder Olam Rabbah": "סדר עולם רבה",
+    "Mekhilta DeRabbi Shimon bar Yochai": "מכילתא דרבי שמעון בר יוחאי",
+    "Mekhilta d'Rabbi Shimon bar Yochai": "מכילתא דרבי שמעון בר יוחאי",
+    "Chiddushei Halachot": "חדושי הלכות מהרש\"א",
+    "Chiddushei Halakhot": "חדושי הלכות מהרש\"א",
 }
 
 # Explicit book metadata for reverse source index & SQLite categorization:
@@ -1185,6 +1194,11 @@ BOOK_ORDER_META: dict[str, tuple[str, str | None, str, int]] = {
     "Megillat Antiochus": ("midrash_aggadah", "megillat-antiochus", "מגילת אנטיוכוס", 25),
     "Otzar Midrashim": ("midrash_aggadah", "otzar-midrashim", "אוצר מדרשים", 26),
     "Sefer HaYashar": ("rishonim", "sefer-hayashar", "ספר הישר", 19),
+    "Yosippon": ("acharonim_chassidus", "sefer-yosippon", "ספר יוסיפון", 30),
+    "Sefer Yosippon": ("acharonim_chassidus", "sefer-yosippon", "ספר יוסיפון", 30),
+    "Seder Olam Rabbah": ("midrash_aggadah", "seder-olam-rabbah", "סדר עולם רבה", 27),
+    "Mekhilta DeRabbi Shimon bar Yochai": ("midrash_halacha", "mekhilta-derabbi-shimon", "מכילתא דרבי שמעון בר יוחאי", 3),
+    "Chiddushei Halachot": ("bavli", "chiddushei-halachot-maharsha", "חדושי הלכות מהרש\"א", 42),
     "Sefer Mitzvot Gadol": ("rishonim", "sefer-mitzvot-gadol", 'ספר מצוות גדול (סמ"ג)', 8),
     "Sefer HaIttur": ("rishonim", "sefer-haittur", "ספר העיטור", 10),
     "Siddur Ashkenaz": ("rishonim", "siddur-ashkenaz", "סידור ותפילה", 21),
@@ -1565,6 +1579,19 @@ def _try_resolve_bavli(sefaria_ref: str) -> str | None:
     return None
 
 
+def _try_resolve_zohar_daf(sefaria_ref: str) -> str | None:
+    """Format Zohar volume:daf refs (e.g. 'Zohar 2:85a' or 'Zohar.2.85a:4') cleanly."""
+    m = re.match(r"^Zohar(?:\s+|\.)([123])[:\.](\d+)([ab])(?:[:\.](\d+(?::\d+)*))?$", sefaria_ref.strip())
+    if not m:
+        return None
+    vol_map = {"1": "א", "2": "ב", "3": "ג"}
+    vol_he = vol_map.get(m.group(1), int_to_hebrew_gematria(int(m.group(1))))
+    daf_he = int_to_hebrew_gematria(int(m.group(2)))
+    amud = "ע״א" if m.group(3) == "a" else "ע״ב"
+    tail = f":{format_sec_nums_he(m.group(4))}" if m.group(4) else ""
+    return f"זוהר הקדוש ח״{vol_he}, דף {daf_he} {amud}{tail}"
+
+
 def _try_resolve_tanach_or_avot(sefaria_ref: str) -> str | None:
     """Format direct Tanakh books and Pirkei Avot with canonical titles."""
     for bk_en, (bk_he, _) in sorted(TANACH_BOOKS_HE.items(), key=lambda kv: len(kv[0]), reverse=True):
@@ -1663,6 +1690,11 @@ def resolve_hebrew_ref(sefaria_ref: str, fallback_he: str = "", allow_book_fallb
     tanach_he = _try_resolve_tanach_or_avot(sref)
     if tanach_he:
         return _normalize_hebrew_ref(tanach_he, sref)
+
+    # Canonical Zohar volume:daf refs (e.g. Zohar 2:85a / Zohar.2.85a)
+    zohar_daf_he = _try_resolve_zohar_daf(sref)
+    if zohar_daf_he:
+        return _normalize_hebrew_ref(zohar_daf_he, sref)
 
     # Split prefix and check canonical table first for uniform naming
     en_prefix, sec_tail = _split_prefix_and_locator(sref)

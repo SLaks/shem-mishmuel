@@ -162,6 +162,9 @@ def main() -> int:
         "audits": load_json(SCHEMA_DIR / "verification-audit.schema.json"),
         "unresolved_sources": load_json(SCHEMA_DIR / "unresolved-sources.schema.json"),
     }
+    graph_schema_path = SCHEMA_DIR / "graph.schema.json"
+    if graph_schema_path.exists():
+        schemas["graph"] = load_json(graph_schema_path)
 
     manifest = load_json(DATA_DIR / "manifest.json")
     toc = load_json(DATA_DIR / "toc.json")
@@ -190,6 +193,19 @@ def main() -> int:
     validate_against_schema(sources, schemas["sources"], schemas["sources"], "sources", errs)
     validate_against_schema(themes, schemas["themes"], schemas["themes"], "themes", errs)
     validate_against_schema(audits_doc, schemas["audits"], schemas["audits"], "audits", errs)
+
+    graph_doc: dict[str, Any] | None = None
+    graph_rel = manifest.get("entrypoints", {}).get("beit_midrash_graph")
+    if graph_rel:
+        graph_path = ROOT / graph_rel
+        if not graph_path.exists():
+            errs.add("manifest.entrypoints", f"Missing beit_midrash_graph file: {graph_path}")
+        else:
+            graph_doc = load_json(graph_path)
+    elif (DATA_DIR / "indexes" / "graph.json").exists():
+        graph_doc = load_json(DATA_DIR / "indexes" / "graph.json")
+    if graph_doc is not None and "graph" in schemas:
+        validate_against_schema(graph_doc, schemas["graph"], schemas["graph"], "graph", errs)
 
     audits_by_id = {a["audit_id"]: a for a in audits_doc.get("audits", [])}
     themes_by_id = {t["theme_id"]: t for t in themes.get("themes", [])}
@@ -485,20 +501,43 @@ def main() -> int:
                             errs.add(f"maamar({mid}).cit({cid})", "Invalid seg_index")
                             continue
                         anc = cit["source_anchor"]
-                        sliced = seg["source_raw"][anc["char_start"] : anc["char_end"]]
-                        if sliced != anc["exact_text"]:
-                            errs.add(
-                                f"maamar({mid}).cit({cid})",
-                                f"Anchor [{anc['char_start']}:{anc['char_end']}]='{sliced}' != '{anc['exact_text']}'",
-                            )
+                        all_anchors = [anc] + list(cit.get("extra_anchors") or [])
                         seg_subs = (seg.get("editorial") or {}).get("sub_segments", [])
-                        if seg_subs:
-                            cs_a, ce_a = anc["char_start"], anc["char_end"]
-                            if not any(sb["raw_start"] <= cs_a and ce_a <= sb["raw_end"] for sb in seg_subs):
+                        sorted_anchors = sorted(all_anchors, key=lambda a: (a["char_start"], a["char_end"]))
+                        prev_end = -1
+                        for a_idx, cur_anc in enumerate(sorted_anchors):
+                            cs_a, ce_a = cur_anc["char_start"], cur_anc["char_end"]
+                            sliced = seg["source_raw"][cs_a:ce_a]
+                            if sliced != cur_anc["exact_text"]:
+                                errs.add(
+                                    f"maamar({mid}).cit({cid})",
+                                    f"Anchor[{a_idx}] [{cs_a}:{ce_a}]='{sliced}' != '{cur_anc['exact_text']}'",
+                                )
+                            if cs_a < prev_end:
+                                errs.add(
+                                    f"maamar({mid}).cit({cid})",
+                                    f"Overlapping anchors inside extra_anchors at [{cs_a}:{ce_a}]",
+                                )
+                            prev_end = ce_a
+                            if seg_subs and not any(sb["raw_start"] <= cs_a and ce_a <= sb["raw_end"] for sb in seg_subs):
                                 errs.add(
                                     f"maamar({mid}).cit({cid})",
                                     f"Citation anchor [{cs_a}:{ce_a}] crosses sub_segment boundary!",
                                 )
+                        for chain_field in ("cited_via", "chain_children"):
+                            for c_node in cit.get(chain_field) or []:
+                                n_avail = bool(c_node.get("source_text_available", True))
+                                n_prov = c_node.get("source_provider")
+                                if not n_avail and n_prov not in (None, "unavailable"):
+                                    errs.add(
+                                        f"maamar({mid}).cit({cid})",
+                                        f"{chain_field} unavailable node has provider '{n_prov}'",
+                                    )
+                                if n_avail and n_prov == "unavailable":
+                                    errs.add(
+                                        f"maamar({mid}).cit({cid})",
+                                        f"{chain_field} available node cannot have provider 'unavailable'",
+                                    )
                         aid = cit["verification"]["audit_id"]
                         if aid not in audits_by_id:
                             errs.add(f"maamar({mid}).cit({cid})", f"Missing audit record '{aid}'")
@@ -511,6 +550,18 @@ def main() -> int:
                                 errs.add(f"maamar({mid}).cit({cid})", f"Audit '{aid}' not accepted ({verdict})")
                             elif not audits_by_id[aid].get("context_isolation_guarantee", {}).get("target_text_fetched_from_local_db"):
                                 errs.add(f"maamar({mid}).cit({cid})", f"Accepted audit '{aid}' has target_text_fetched_from_local_db=false")
+
+                    shard_cit_ids = {c["citation_id"] for c in maamar["citations"]}
+                    for cit in maamar["citations"]:
+                        cid = cit["citation_id"]
+                        for chain_field in ("cited_via", "chain_children"):
+                            for c_node in cit.get(chain_field) or []:
+                                target_cid = c_node.get("citation_id")
+                                if target_cid and target_cid not in shard_cit_ids:
+                                    errs.add(
+                                        f"maamar({mid}).cit({cid})",
+                                        f"{chain_field} references missing citation_id '{target_cid}'",
+                                    )
 
                     for par in maamar["parallels"]:
                         pid = par["parallel_id"]
@@ -627,6 +678,34 @@ def main() -> int:
         for step in thm["study_pathway"]:
             if step["maamar_id"] not in maamarim_by_id:
                 errs.add(f"themes.{thm['theme_id']}", f"maamar_id '{step['maamar_id']}' missing")
+
+    if graph_doc is not None:
+        for ksh in graph_doc.get("kushya_matrix", []):
+            for occ in ksh.get("occurrences", []):
+                if occ["maamar_id"] not in maamarim_by_id:
+                    errs.add(f"graph.kushya({ksh.get('kushya_id')})", f"Unknown maamar_id {occ['maamar_id']}")
+        for msh in graph_doc.get("mashal_index", []):
+            for occ in msh.get("occurrences", []):
+                if occ["maamar_id"] not in maamarim_by_id:
+                    errs.add(f"graph.mashal({msh.get('mashal_id')})", f"Unknown maamar_id {occ['maamar_id']}")
+        for trd in graph_doc.get("lineage_triads", []):
+            if trd["maamar_id"] not in maamarim_by_id:
+                errs.add(f"graph.triad({trd.get('triad_id')})", f"Unknown maamar_id {trd['maamar_id']}")
+            for node in trd.get("root_nodes", []) + trd.get("avnei_nezer_nodes", []):
+                if node.get("parallel_id") and node["parallel_id"] not in all_parallels_by_id:
+                    errs.add(f"graph.triad({trd.get('triad_id')})", f"Unknown parallel_id {node['parallel_id']}")
+        for rpb in graph_doc.get("rare_pair_bridges", []):
+            for occ in rpb.get("maamar_occurrences", []):
+                if occ["maamar_id"] not in maamarim_by_id:
+                    errs.add(f"graph.rare_pair({rpb.get('bridge_id')})", f"Unknown maamar_id {occ['maamar_id']}")
+        for hlb in graph_doc.get("halacha_bridge_graph", []):
+            for occ in hlb.get("occurrences", []):
+                if occ["maamar_id"] not in maamarim_by_id:
+                    errs.add(f"graph.halacha({hlb.get('bridge_id')})", f"Unknown maamar_id {occ['maamar_id']}")
+                if occ.get("citation_id") and occ["citation_id"] not in all_citations_by_id:
+                    errs.add(f"graph.halacha({hlb.get('bridge_id')})", f"Unknown citation_id {occ['citation_id']}")
+                if occ.get("parallel_id") and occ["parallel_id"] not in all_parallels_by_id:
+                    errs.add(f"graph.halacha({hlb.get('bridge_id')})", f"Unknown parallel_id {occ['parallel_id']}")
 
     if corpus_voc_tokens > 0 and (corpus_pointed_tokens / corpus_voc_tokens) < 0.97:
         errs.add(

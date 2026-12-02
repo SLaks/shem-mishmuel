@@ -1,0 +1,557 @@
+#!/usr/bin/env python3
+"""
+Beit Midrash Knowledge Graph Builder (`data/indexes/graph.json`).
+
+Pure 100% Python stdlib so `assemble_and_merge.py` and CI run anywhere cleanly.
+Computes 5 cross-corpus scholarly layers across all assembled Maamar shards:
+  1. `kushya_matrix`: Recurring opening questions & paradoxes grouped across years/parshiyot.
+  2. `mashal_index`: Cross-maamar parables (meshalim) clustered by motif.
+  3. `lineage_triads`: Rebbi-Talmid chains (Source Root -> Avnei Nezer -> Shem MiShmuel),
+     preserving unavailable intermediary citations (`External:אבני נזר`) as well as parallels.
+  4. `rare_pair_bridges`: Multi-source rare co-citation pairs enriched with shared DB passages.
+  5. `halacha_bridge_graph`: Halachic-Aggadic conceptual bridges linking halachic texts & insights.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import re
+import sqlite3
+import sys
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT / "data"
+SHARDS_DIR = DATA_DIR / "maamarim"
+GRAPH_PATH = DATA_DIR / "indexes" / "graph.json"
+DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
+
+_NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
+
+_MASHAL_MOTIFS: list[tuple[str, str, tuple[str, ...]]] = [
+    ("king_and_subjects", "משל למלך, בנו ואנשי מדינתו", ("למלך", "מלך בשר ודם", "בן מלך", "בני המדינה", "היכל המלך")),
+    ("light_candle_fire", "משל לנר, שלהבת ואור", ("נר", "שלהבת", "פתילה", "אור השמש", "אספקלריא", "ניצוץ")),
+    ("physician_remedy", "משל לרופא, חולה ורפואה", ("רופא", "רפואה", "חולה", "סם")),
+    ("garment_vessel_body", "משל ללבוש, כלי ונשמה", ("לבוש", "מלבוש", "כלי", "נרתיק", "מעיל")),
+    ("seed_soil_tree", "משל לזריעה, שורש ואילן", ("זריעה", "זרע", "גרעין", "אילן", "נטיעה")),
+    ("father_teacher_child", "משל לאב ורב המלמד את בנו", ("לאב", "אב לבנו", "רב לתלמידו", "קטן", "תינוק")),
+    ("artisan_merchant", "משל לאומן, סוחר ואוצר", ("אומן", "סוחר", "מרגלית", "אוצר", "מלאכה")),
+    ("water_spring", "משל למעין, מים ונחל", ("מעין", "מקור מים", "נהר", "ים", "טל")),
+]
+
+_MASHAL_TRIGGER_RE = re.compile(r"(?:כ?משל\s+ל|למשל|ממשילים|הדיוט\s+אומר|דרך\s+משל)")
+
+_HALACHA_REF_PREFIXES = (
+    "Mishneh Torah,",
+    "Shulchan Arukh,",
+    "Shulchan Aruch,",
+    "Tur,",
+    "Sefer Mitzvot Gadol",
+    "Sefer HaIttur",
+    "Sefer HaChinukh",
+    "Minchat Chinukh",
+    "Pnei Yehoshua",
+    "Sha'agat Aryeh",
+    "Avnei Nezer",
+    "Eglei Tal",
+)
+
+
+def _slug_id(prefix: str, key: str) -> str:
+    h = hashlib.sha1(key.encode("utf-8")).hexdigest()[:10]
+    slug = re.sub(r"[^a-z0-9]+", "-", key.lower()).strip("-")[:24]
+    return f"{prefix}-{slug}-{h}" if slug else f"{prefix}-{h}"
+
+
+def _short_excerpt(text: str, pos: int = 0, width: int = 230) -> str:
+    clean = re.sub(r"\s+", " ", (text or "").strip())
+    if len(clean) <= width:
+        return clean
+    start = max(0, pos - 40)
+    if start > 0:
+        sp = clean.find(" ", start)
+        if 0 <= sp - start < 25:
+            start = sp + 1
+    end = min(len(clean), start + width)
+    if end < len(clean):
+        sp_end = clean.rfind(" ", start, end)
+        if sp_end > start + width // 2:
+            end = sp_end
+    return clean[start:end].strip()
+
+
+def _maamar_header(doc: dict[str, Any]) -> str:
+    t = doc.get("title") or {}
+    return (t.get("header_he") or t.get("dibur_hamatchil_he") or doc["maamar_id"]).strip()
+
+
+def _build_kushya_matrix(shard_docs: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+    by_anchor: dict[str, dict[str, Any]] = {}
+    for mid, doc in sorted(shard_docs.items()):
+        segs_by_idx = {int(s["seg_index"]): s for s in doc.get("segments", [])}
+        mavo = doc.get("mavo") or {}
+        k_list = mavo.get("kushyos") or []
+        q_summary = " | ".join((k.get("question_he") or "").strip() for k in k_list[:2] if (k.get("question_he") or "").strip())
+        cits = doc.get("citations") or []
+
+        open_cat_ref = next(
+            (c.get("sefaria_ref", "") for c in cits if c.get("usage_role") == "opening_catalyst" and c.get("sefaria_ref")),
+            "",
+        )
+        seen_in_maamar: set[str] = set()
+        for c in cits:
+            if c.get("usage_role") not in ("kushya_target", "opening_catalyst", "resolved_contradiction"):
+                continue
+            sref = (c.get("sefaria_ref") or "").strip()
+            disp = (c.get("display_ref_he") or sref).strip()
+            if not sref or sref.startswith("External:") or sref in seen_in_maamar:
+                continue
+            seen_in_maamar.add(sref)
+            s_idx = int(c.get("seg_index", 1))
+            seg_txt = (segs_by_idx.get(s_idx) or {}).get("source_raw", "")
+            k_exc = q_summary or _short_excerpt(seg_txt, int(c.get("source_anchor", {}).get("char_start", 0)), 220) or disp
+            grp = by_anchor.setdefault(
+                sref,
+                {
+                    "display_he": disp,
+                    "summaries": [],
+                    "occurrences": [],
+                },
+            )
+            if q_summary:
+                grp["summaries"].append(q_summary)
+            yr = doc.get("year") or {}
+            grp["occurrences"].append({
+                "maamar_id": mid,
+                "title_he": _maamar_header(doc),
+                "parsha_id": doc.get("section_id", ""),
+                "year_he": yr.get("hebrew_year", ""),
+                "year_num": int(yr.get("hebrew_year_num") or 0),
+                "occasion_he": (doc.get("occasion") or {}).get("label_he", ""),
+                "seg_index": s_idx,
+                "kushya_excerpt_he": k_exc[:320],
+                **({"opening_catalyst_ref": open_cat_ref} if open_cat_ref else {}),
+            })
+
+    out: list[dict[str, Any]] = []
+    for sref, grp in by_anchor.items():
+        if len(grp["occurrences"]) < 2:
+            continue
+        out.append({
+            "kushya_id": _slug_id("ksh", sref),
+            "label_he": f"קושיות ועיונים סביב {grp['display_he']}",
+            "anchor_refs": [{"sefaria_ref": sref, "display_he": grp["display_he"]}],
+            "question_summary_he": (grp["summaries"][0][:260] if grp["summaries"] else f"מופיע ב-{len(grp['occurrences'])} מאמרים בשם משמואל."),
+            "occurrences": sorted(grp["occurrences"], key=lambda o: (o["year_num"], o["parsha_id"], o["maamar_id"])),
+        })
+    out.sort(key=lambda k: (-len(k["occurrences"]), k["kushya_id"]))
+    return out[:60]
+
+
+def _classify_mashal_motif(plain_window: str) -> tuple[str, str, list[str]]:
+    hits_kw: list[str] = []
+    for m_key, m_title, kws in _MASHAL_MOTIFS:
+        matched = [kw for kw in kws if kw in plain_window]
+        if matched:
+            return m_key, m_title, matched
+    for tok in re.findall(r"[\u05D0-\u05EA]{3,}", plain_window):
+        if tok not in ("משל", "כמשל", "למשל", "כמו", "אלא", "הנה", "אמר", "שזה"):
+            hits_kw.append(tok)
+        if len(hits_kw) >= 4:
+            break
+    return "general_mashal", "משלים ודוגמאות בעבודת ה׳", hits_kw or ["משל"]
+
+
+def _build_mashal_index(shard_docs: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+    clusters: dict[str, dict[str, Any]] = {}
+    seen_occ: set[tuple[str, str, int]] = set()
+
+    for mid, doc in sorted(shard_docs.items()):
+        yr_he = (doc.get("year") or {}).get("hebrew_year", "")
+        title_he = _maamar_header(doc)
+        parsha_id = doc.get("section_id", "")
+
+        for par in doc.get("parallels") or []:
+            if par.get("relationship_type") != "shared_mashal":
+                continue
+            s_idx = int(par.get("seg_index", 1))
+            exc = _short_excerpt(par.get("footnote_he") or par.get("target_excerpt_he") or "", 0, 220)
+            m_key, m_title, kws = _classify_mashal_motif(_NIKUD_RE.sub("", exc))
+            if (m_key, mid, s_idx) in seen_occ:
+                continue
+            seen_occ.add((m_key, mid, s_idx))
+            c = clusters.setdefault(m_key, {"title_he": m_title, "keywords": set(), "occurrences": []})
+            c["keywords"].update(kws)
+            c["occurrences"].append({
+                "maamar_id": mid,
+                "title_he": title_he,
+                "parsha_id": parsha_id,
+                "year_he": yr_he,
+                "seg_index": s_idx,
+                "excerpt_he": exc,
+                "parallel_target_ref": par.get("sefaria_ref", ""),
+            })
+
+        for seg in doc.get("segments") or []:
+            s_idx = int(seg["seg_index"])
+            raw = seg.get("source_raw", "")
+            plain = _NIKUD_RE.sub("", raw)
+            for m in _MASHAL_TRIGGER_RE.finditer(plain):
+                win = plain[max(0, m.start() - 30) : min(len(plain), m.end() + 180)]
+                m_key, m_title, kws = _classify_mashal_motif(win)
+                if (m_key, mid, s_idx) in seen_occ:
+                    continue
+                seen_occ.add((m_key, mid, s_idx))
+                c = clusters.setdefault(m_key, {"title_he": m_title, "keywords": set(), "occurrences": []})
+                c["keywords"].update(kws)
+                c["occurrences"].append({
+                    "maamar_id": mid,
+                    "title_he": title_he,
+                    "parsha_id": parsha_id,
+                    "year_he": yr_he,
+                    "seg_index": s_idx,
+                    "excerpt_he": _short_excerpt(raw, m.start(), 220),
+                })
+
+    out: list[dict[str, Any]] = []
+    for m_key, grp in sorted(clusters.items(), key=lambda kv: (-len(kv[1]["occurrences"]), kv[0])):
+        if not grp["occurrences"]:
+            continue
+        out.append({
+            "mashal_id": _slug_id("msh", m_key),
+            "motif_key": m_key,
+            "title_he": grp["title_he"],
+            "keywords_he": sorted(grp["keywords"])[:8],
+            "occurrences": grp["occurrences"],
+        })
+    return out
+
+
+def _par_to_triad_node(par: dict[str, Any]) -> dict[str, Any]:
+    tw = par.get("target_work") or {}
+    return {
+        "parallel_id": par["parallel_id"],
+        "source_text_available": True,
+        "target_sefer_he": tw.get("sefer_he") or par.get("display_ref_he", ""),
+        "author_he": tw.get("author_he", ""),
+        "intellectual_stream": tw.get("intellectual_stream", "classic_chassidus"),
+        "sefaria_ref": par["sefaria_ref"],
+        "display_ref_he": par["display_ref_he"],
+        "relationship_type": par.get("relationship_type", "parallel_synthesis"),
+        "seg_index": int(par.get("seg_index", 1)),
+        "one_line_note_he": (par.get("one_line_note_he") or _short_excerpt(par.get("footnote_he", ""), 0, 140)),
+    }
+
+
+def _build_lineage_triads(shard_docs: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+    root_streams = {"kotzk_gur_peshischa", "izhbitz_radzin_lublin", "maharal", "classic_chassidus", "kabbalah_rishonim"}
+    out: list[dict[str, Any]] = []
+
+    for mid, doc in sorted(shard_docs.items()):
+        pars = doc.get("parallels") or []
+        roots = [_par_to_triad_node(p) for p in pars if (p.get("target_work") or {}).get("intellectual_stream") in root_streams]
+        avnei = [_par_to_triad_node(p) for p in pars if (p.get("target_work") or {}).get("intellectual_stream") == "sochatchov_avnei_nezer"]
+
+        # Preserve Avnei Nezer / Eglei Tal citations even when source text is unavailable!
+        for cit in doc.get("citations") or []:
+            disp = (cit.get("display_ref_he") or "").strip()
+            sref = (cit.get("sefaria_ref") or "").strip()
+            if any(k in disp or k in sref for k in ("אבני נזר", "אגלי טל", "Avnei Nezer", "Eglei Tal", "אדמו\"ר", "אאמו\"ר")):
+                avnei.append({
+                    "citation_id": cit["citation_id"],
+                    "source_text_available": bool(cit.get("source_text_available", True)),
+                    "target_sefer_he": "אגלי טל" if "אגלי טל" in disp or "Eglei Tal" in sref else "אבני נזר / כ\"ק אאמו\"ר",
+                    "author_he": "רבי אברהם בורנשטיין מסוכטשוב",
+                    "intellectual_stream": "sochatchov_avnei_nezer",
+                    "sefaria_ref": sref or disp,
+                    "display_ref_he": disp or sref,
+                    "relationship_type": "lineage_root",
+                    "seg_index": int(cit.get("seg_index", 1)),
+                })
+
+        if not roots or not avnei:
+            continue
+
+        shared: list[str] = []
+        for p in pars:
+            for sa in p.get("shared_anchors") or []:
+                if sa not in shared:
+                    shared.append(sa)
+        if not shared:
+            for c in (doc.get("citations") or [])[:4]:
+                if c.get("sefaria_ref"):
+                    shared.append(c["sefaria_ref"])
+
+        out.append({
+            "triad_id": _slug_id("trd", mid),
+            "maamar_id": mid,
+            "title_he": _maamar_header(doc),
+            "parsha_id": doc.get("section_id", ""),
+            "year_he": (doc.get("year") or {}).get("hebrew_year", ""),
+            "root_nodes": roots[:4],
+            "avnei_nezer_nodes": avnei[:4],
+            "synthesis_summary_he": (doc.get("mavo") or {}).get("core_yesod", {}).get("statement_he", "")[:260],
+            "shared_anchors": shared[:6],
+        })
+    return out
+
+
+def _build_rare_pair_bridges(
+    shard_docs: dict[str, dict[str, Any]],
+    db_path: Path,
+) -> list[dict[str, Any]]:
+    anchor_df: Counter[str] = Counter()
+    disp_for_ref: dict[str, str] = {}
+    maamar_anchors: dict[str, dict[str, int]] = {}
+
+    for mid, doc in sorted(shard_docs.items()):
+        m_refs: dict[str, int] = {}
+        for c in doc.get("citations") or []:
+            sref = (c.get("sefaria_ref") or "").strip()
+            if not sref or sref.startswith(("External:", "Otzaria:", "Dicta:", "Wikisource:")):
+                continue
+            disp_for_ref.setdefault(sref, c.get("display_ref_he") or sref)
+            m_refs.setdefault(sref, int(c.get("seg_index", 1)))
+        maamar_anchors[mid] = m_refs
+        for r in m_refs:
+            anchor_df[r] += 1
+
+    n_docs = max(1, len(shard_docs))
+    max_df = max(8, int(n_docs * 0.16))
+    eligible = {r for r, df in anchor_df.items() if 2 <= df <= max_df}
+
+    pairs: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    for mid, m_refs in maamar_anchors.items():
+        cand_refs = sorted(r for r in m_refs if r in eligible)
+        doc = shard_docs[mid]
+        title_he = _maamar_header(doc)
+        parsha_id = doc.get("section_id", "")
+        yr_he = (doc.get("year") or {}).get("hebrew_year", "")
+        for i in range(len(cand_refs)):
+            for j in range(i + 1, len(cand_refs)):
+                ra, rb = cand_refs[i], cand_refs[j]
+                pairs[(ra, rb)].append({
+                    "maamar_id": mid,
+                    "title_he": title_he,
+                    "parsha_id": parsha_id,
+                    "year_he": yr_he,
+                    "seg_index_a": m_refs[ra],
+                    "seg_index_b": m_refs[rb],
+                })
+
+    rare_list: list[tuple[float, int, tuple[str, str], list[dict[str, Any]]]] = []
+    for (ra, rb), occs in pairs.items():
+        if len(occs) < 2:
+            continue
+        idf_sc = math.log(1.0 + n_docs / anchor_df[ra]) + math.log(1.0 + n_docs / anchor_df[rb])
+        rare_list.append((idf_sc, len(occs), (ra, rb), occs))
+    rare_list.sort(key=lambda t: (-t[1], -t[0], t[2]))
+    top_pairs = rare_list[:50]
+
+    con = sqlite3.connect(str(db_path)) if db_path.exists() else None
+    has_ext_cocite = bool(
+        con and con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_cocitations'").fetchone()
+    )
+    out: list[dict[str, Any]] = []
+    for idf_sc, _occ_n, (ra, rb), occs in top_pairs:
+        ext_bridges: list[dict[str, Any]] = []
+        if con is not None:
+            for t_ref, bk_he, strm in con.execute(
+                """SELECT c1.target_ref, COALESCE(s.book_he, c1.target_ref), COALESCE(s.intellectual_stream, 'classic_chassidus')
+                   FROM cocitations c1
+                   JOIN cocitations c2 ON c1.target_ref = c2.target_ref
+                   LEFT JOIN segments s ON s.sefaria_ref = c1.target_ref
+                   WHERE c1.anchor_ref = ? AND c2.anchor_ref = ?
+                   LIMIT 5""",
+                (ra, rb),
+            ):
+                ext_bridges.append({
+                    "target_ref": t_ref,
+                    "target_work_he": bk_he or t_ref,
+                    "target_stream": strm or "classic_chassidus",
+                    "source_provider": "sefaria",
+                    "relationship_note_he": f"מציין את שני המקורות יחד ({disp_for_ref[ra]} ו{disp_for_ref[rb]}).",
+                })
+            if has_ext_cocite and len(ext_bridges) < 5:
+                for e_ref, whe, prov in con.execute(
+                    """SELECT ec1.ext_ref, COALESCE(e.work_he, ec1.ext_ref), COALESCE(e.provider, 'otzaria')
+                       FROM external_cocitations ec1
+                       JOIN external_cocitations ec2 ON ec1.ext_ref = ec2.ext_ref
+                       JOIN external_segments e ON e.ext_ref = ec1.ext_ref
+                       WHERE ec1.anchor_ref = ? AND ec2.anchor_ref = ?
+                       LIMIT 4""",
+                    (ra, rb),
+                ):
+                    ext_bridges.append({
+                        "target_ref": e_ref,
+                        "target_work_he": whe,
+                        "target_stream": "sochatchov_avnei_nezer" if "אבני נזר" in whe or "אגלי טל" in whe else "lomdus_halacha",
+                        "source_provider": prov,
+                        "relationship_note_he": f"הקבלה בספרות הלומדות המקשרת בין {disp_for_ref[ra]} ל{disp_for_ref[rb]}.",
+                    })
+
+        out.append({
+            "bridge_id": _slug_id("rpb", f"{ra}__{rb}"),
+            "ref_a": ra,
+            "display_a_he": disp_for_ref[ra],
+            "ref_b": rb,
+            "display_b_he": disp_for_ref[rb],
+            "pair_idf_score": round(idf_sc, 3),
+            "maamar_occurrences": occs,
+            "external_bridges": ext_bridges[:6],
+        })
+    if con is not None:
+        con.close()
+    return out
+
+
+def _is_halachic_citation(cit: dict[str, Any]) -> tuple[bool, str, str]:
+    sref = (cit.get("sefaria_ref") or "").strip()
+    disp = (cit.get("display_ref_he") or sref).strip()
+    if sref.startswith(_HALACHA_REF_PREFIXES):
+        work_he = disp.split(",")[0].strip()
+        stream = "sochatchov_avnei_nezer" if any(k in disp for k in ("אבני נזר", "אגלי טל")) else "lomdus_halacha"
+        return True, work_he, stream
+    if any(k in disp for k in ('שו"ע', 'שולחן ערוך', 'רמב"ם', 'סמ"ג', "אבני נזר", "אגלי טל", "שאגת אריה", "ספר העיטור", "פני יהושע")):
+        work_he = disp.split(",")[0].strip()
+        stream = "sochatchov_avnei_nezer" if any(k in disp for k in ("אבני נזר", "אגלי טל")) else "lomdus_halacha"
+        return True, work_he, stream
+    return False, "", ""
+
+
+def _build_halacha_bridge_graph(shard_docs: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+    by_ref: dict[str, dict[str, Any]] = {}
+    for mid, doc in sorted(shard_docs.items()):
+        title_he = _maamar_header(doc)
+        parsha_id = doc.get("section_id", "")
+        yr_he = (doc.get("year") or {}).get("hebrew_year", "")
+        yesod = (doc.get("mavo") or {}).get("core_yesod", {}).get("statement_he", "")
+        segs_by_idx = {int(s["seg_index"]): s for s in doc.get("segments", [])}
+
+        for par in doc.get("parallels") or []:
+            tw = par.get("target_work") or {}
+            strm = tw.get("intellectual_stream", "")
+            if par.get("relationship_type") != "halachic_bridge" and strm not in ("lomdus_halacha", "sochatchov_avnei_nezer"):
+                continue
+            href = par["sefaria_ref"]
+            g = by_ref.setdefault(href, {
+                "display_he": par["display_ref_he"],
+                "work_he": tw.get("sefer_he") or par["display_ref_he"],
+                "stream": strm or "lomdus_halacha",
+                "occurrences": [],
+            })
+            g["occurrences"].append({
+                "maamar_id": mid,
+                "title_he": title_he,
+                "parsha_id": parsha_id,
+                "year_he": yr_he,
+                "seg_index": int(par.get("seg_index", 1)),
+                "source_type": "parallel",
+                "synthesis_excerpt_he": _short_excerpt(par.get("footnote_he") or yesod, 0, 220) or par["display_ref_he"],
+                "parallel_id": par["parallel_id"],
+            })
+
+        for cit in doc.get("citations") or []:
+            is_hal, work_he, strm = _is_halachic_citation(cit)
+            if not is_hal:
+                continue
+            href = (cit.get("sefaria_ref") or cit.get("display_ref_he") or "").strip()
+            if not href:
+                continue
+            s_idx = int(cit.get("seg_index", 1))
+            seg_txt = (segs_by_idx.get(s_idx) or {}).get("source_raw", "")
+            g = by_ref.setdefault(href, {
+                "display_he": cit.get("display_ref_he") or href,
+                "work_he": work_he,
+                "stream": strm,
+                "occurrences": [],
+            })
+            g["occurrences"].append({
+                "maamar_id": mid,
+                "title_he": title_he,
+                "parsha_id": parsha_id,
+                "year_he": yr_he,
+                "seg_index": s_idx,
+                "source_type": "citation",
+                "synthesis_excerpt_he": _short_excerpt(seg_txt, int(cit.get("source_anchor", {}).get("char_start", 0)), 220) or yesod[:220] or work_he,
+                "citation_id": cit["citation_id"],
+            })
+
+    out: list[dict[str, Any]] = []
+    for href, grp in sorted(by_ref.items(), key=lambda kv: (-len(kv[1]["occurrences"]), kv[0])):
+        if not grp["occurrences"]:
+            continue
+        out.append({
+            "bridge_id": _slug_id("hlb", href),
+            "halacha_ref": href,
+            "halacha_display_he": grp["display_he"],
+            "halacha_work_he": grp["work_he"],
+            "halacha_stream": grp["stream"],
+            "occurrences": grp["occurrences"],
+        })
+    return out[:90]
+
+
+def build_graph(
+    shard_docs: dict[str, dict[str, Any]],
+    db_path: Path = DB_PATH,
+    out_path: Path | None = GRAPH_PATH,
+) -> dict[str, Any]:
+    kushya_matrix = _build_kushya_matrix(shard_docs)
+    mashal_index = _build_mashal_index(shard_docs)
+    lineage_triads = _build_lineage_triads(shard_docs)
+    rare_pair_bridges = _build_rare_pair_bridges(shard_docs, db_path)
+    halacha_bridge_graph = _build_halacha_bridge_graph(shard_docs)
+
+    doc: dict[str, Any] = {
+        "schema_version": "1.0.0",
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "stats": {
+            "maamarim_indexed": len(shard_docs),
+            "kushya_clusters": len(kushya_matrix),
+            "mashal_clusters": len(mashal_index),
+            "lineage_triads_count": len(lineage_triads),
+            "rare_pair_bridges_count": len(rare_pair_bridges),
+            "halacha_bridges_count": len(halacha_bridge_graph),
+        },
+        "kushya_matrix": kushya_matrix,
+        "mashal_index": mashal_index,
+        "lineage_triads": lineage_triads,
+        "rare_pair_bridges": rare_pair_bridges,
+        "halacha_bridge_graph": halacha_bridge_graph,
+    }
+    if out_path is not None:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+    return doc
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Build Beit Midrash Knowledge Graph (data/indexes/graph.json)")
+    grp = ap.add_mutually_exclusive_group(required=True)
+    grp.add_argument("--build", action="store_true", help="Build data/indexes/graph.json from current shards")
+    grp.add_argument("--stats", action="store_true", help="Show current graph.json statistics")
+    args = ap.parse_args()
+
+    if args.stats:
+        if not GRAPH_PATH.exists():
+            print(f"Missing graph file: {GRAPH_PATH}")
+            return 1
+        g = json.loads(GRAPH_PATH.read_text(encoding="utf-8"))
+        print(json.dumps(g.get("stats", {}), indent=2))
+        return 0
+
+    shards = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(SHARDS_DIR.rglob("*.json"))}
+    graph_doc = build_graph(shards)
+    print(f"Built {GRAPH_PATH}: {json.dumps(graph_doc['stats'])}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

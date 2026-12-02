@@ -60,9 +60,11 @@ python scripts/maamar_splitter.py --apply-run --run-dir local_db/runs/<run_id>
 ### Step 3: Build SQLite Hybrid Index, Dense E5 Search & Compact Option C Packets (`build_compact_packets.py`)
 Ensure local Sefaria DB + dense E5 embeddings (`intfloat/multilingual-e5-small` float16 in `passage_embeddings`) are updated when adding new corpora (run heavy fetch/embedding steps before accumulating high coordinator context):
 ```powershell
-python scripts/expand_parallel_corpus.py --fetch    # BypassSandbox=true when network fetch needed
-python scripts/semantic_embeddings.py --download-model  # BypassSandbox=true once
-python scripts/expand_parallel_corpus.py --index
+python scripts/expand_parallel_corpus.py --fetch                # BypassSandbox=true when network fetch needed
+python scripts/expand_parallel_corpus.py --fetch --only-liturgy # Liturgy, Semag, Mekhilta, Yosippon, clean Zohar
+python scripts/semantic_embeddings.py --download-model          # BypassSandbox=true once
+python scripts/expand_parallel_corpus.py --index                # Indexes Sefaria, liturgy, SM chronograms & external_cocitations
+python scripts/semantic_embeddings.py --recompute-centroids     # Fast linear debiasing centroids (or --rebuild for 140-word chunks)
 python scripts/semantic_embeddings.py --build
 ```
 Generate `deterministic_packets.json`, `segment_tokens_index.json`, and compact `<= 38 KB` (tail-merged `<= 44 KB`) Option C authoring batches (`author_batches/batch_*.json`) using `split_units.json` and the pre-filtered 6-channel Dense+Hybrid parallel retriever:
@@ -95,6 +97,7 @@ python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --s
 ```powershell
 # 1. Pre-filtered 6-channel candidate retrieval + parallel authoring (Model: inherit)
 python scripts/parallel_retriever.py --run-dir local_db/runs/<run_id> --retrieve
+# (Or add --backfill-zero-parallels to target existing shards with 0 parallels)
 python scripts/parallel_retriever.py --run-dir local_db/runs/<run_id> --prepare-author-batches
 # Run shem-author (Model: inherit, --kind parallel) -> parallel_authored/pauthored_*.json
 python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage parallel-author --run-dir local_db/runs/<run_id>
@@ -116,6 +119,7 @@ Canary Decoy false-accept rate MUST remain strictly `< 3%` on both Stage 1 and S
 ```powershell
 python .agents/skills/shem-mishmuel-pipeline/scripts/assemble_and_merge.py --run-dir local_db/runs/<run_id>
 ```
+*(Both `--run-dir` and `--rebuild-existing` automatically run `citation_chain_builder.py` for multi-hop citation chains, same-segment `extra_anchors`, `opening_catalyst` resync, and verbal diyuk verification, rebuild `data/indexes/graph.json` via `build_beit_midrash_graph.py`, and register `beit_midrash_graph` in `manifest.json`.)*
 Then execute Step 6B vague-attribution resolution & Step 6C external-source resolution scoped to `--run-dir` (using `references/subagent-prompts.md` + `scripts/validate_batch.py` for `--kind vague_author` / `vague_blind`):
 ```powershell
 python scripts/extract_vague_refs.py --run-dir local_db/runs/<run_id>

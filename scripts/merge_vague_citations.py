@@ -670,6 +670,8 @@ def main() -> int:
     manifest_doc = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     manifest_doc["generated_at"] = datetime.now(timezone.utc).isoformat()
     manifest_doc["entrypoints"]["unresolved_sources"] = "data/unresolved_sources.json"
+    if (DATA_DIR / "indexes" / "graph.json").exists():
+        manifest_doc["entrypoints"]["beit_midrash_graph"] = "data/indexes/graph.json"
     manifest_doc.setdefault("provenance", {})["source_licenses"] = slr.build_manifest_source_licenses(shard_docs)
     vs = manifest_doc["verification_summary"]
     vs.pop("total_citations", None)
