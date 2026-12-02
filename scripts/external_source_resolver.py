@@ -1142,9 +1142,10 @@ class LocalMultiProviderMatcher:
         ensure_external_tables(self.conn)
         self.by_uid, self.by_skey = load_overrides()
 
-        # Index Sefaria segment lookup maps
+        # Index Sefaria segment lookup maps + pre-bucket by work/book for fast Step 4(b) rescue
         self.sef_by_ref: dict[str, tuple[str, str, str, str]] = {}
         self.sef_sub_prefix: dict[str, list[str]] = {}
+        sef_book_buckets: dict[str, tuple[str, list[str]]] = {}
         for sref, url, cat, he_txt, he_ref in self.conn.execute(
             "SELECT sefaria_ref, sefaria_url, category, he_text, he_ref FROM segments"
         ):
@@ -1157,12 +1158,26 @@ class LocalMultiProviderMatcher:
             sp = sref.rsplit(" ", 1)
             if len(sp) == 2 and sp[1].split(":")[0].isdigit():
                 self.sef_sub_prefix.setdefault(sp[0], []).append(sref)
+            bk_p = re.sub(r"[\s.]+\d.*$", "", sref.split(",", 1)[0]).strip() or sref.split(",", 1)[0]
+            if bk_p not in sef_book_buckets:
+                sef_book_buckets[bk_p] = (cat, [])
+            sef_book_buckets[bk_p][1].append(sref)
+        self.sef_by_book: list[tuple[str, str, list[str]]] = [
+            (bk, cat_v, refs) for bk, (cat_v, refs) in sef_book_buckets.items()
+        ]
 
         self.ext_by_ref: dict[str, tuple[str, str, str, str, str]] = {}
+        ext_work_buckets: dict[tuple[int, str, str], list[str]] = {}
         for er, prov, url, work_he, he_txt, he_ref in self.conn.execute(
             "SELECT ext_ref, provider, source_url, work_he, he_text, he_ref FROM external_segments"
         ):
             self.ext_by_ref[er] = (prov, url, work_he, he_txt, he_ref)
+            prank = PROVIDER_PREFERENCE.get(prov, 99)
+            ext_work_buckets.setdefault((prank, prov, work_he), []).append(er)
+        self.ext_by_work: list[tuple[int, str, str, list[str]]] = [
+            (prank, prov, whe, refs)
+            for (prank, prov, whe), refs in sorted(ext_work_buckets.items(), key=lambda kv: (kv[0][0], kv[0][2]))
+        ]
 
     def close(self) -> None:
         self.conn.close()
@@ -1348,29 +1363,36 @@ class LocalMultiProviderMatcher:
                 except Exception:
                     pass
 
-        #    (b) Work-scoped Aramaic/liturgical inverted scan (Sefaria first, then external providers by rank)
+        #    (b) Work-scoped Aramaic/liturgical inverted scan (book-bucketed O(works), Sefaria first)
         if best_match is None and can_auto_verify:
             rescue_scanned = 0
-            for fsr, (u, c, ht, hr) in self.sef_by_ref.items():
+            for bk_prefix, bk_cat, srefs in self.sef_by_book:
                 if rescue_scanned >= 1600:
                     break
-                if hrr.is_non_classical_ref(fsr):
+                if hrr.is_non_classical_ref(bk_prefix):
                     continue
-                ok_w, _ = is_work_consistent(display_ref_he, requested_refs, fsr, fsr.split(",")[0], c, "sefaria")
-                if ok_w:
+                ok_w, _ = is_work_consistent(display_ref_he, requested_refs, bk_prefix, bk_prefix, bk_cat, "sefaria")
+                if not ok_w:
+                    continue
+                for fsr in srefs:
+                    if rescue_scanned >= 1600:
+                        break
+                    u, c, ht, hr = self.sef_by_ref[fsr]
                     rescue_scanned += 1
                     _consider("sefaria", fsr, u, fsr.split(",")[0], ht, hr, c)
             if best_match is None or best_match[2] != "sefaria":
-                ext_candidates = sorted(
-                    self.ext_by_ref.items(),
-                    key=lambda kv: PROVIDER_PREFERENCE.get(kv[1][0], 99),
-                )
                 ext_scanned = 0
-                for er, (prov, u, work_he, ht, hr) in ext_candidates:
+                for _prank, prov, work_he, er_list in self.ext_by_work:
                     if ext_scanned >= 1600:
                         break
-                    ok_w, _ = is_work_consistent(display_ref_he, requested_refs, er, work_he, category, prov)
-                    if ok_w:
+                    sample_er = er_list[0]
+                    ok_w, _ = is_work_consistent(display_ref_he, requested_refs, sample_er, work_he, category, prov)
+                    if not ok_w:
+                        continue
+                    for er in er_list:
+                        if ext_scanned >= 1600:
+                            break
+                        _p, u, _w, ht, hr = self.ext_by_ref[er]
                         ext_scanned += 1
                         _consider(prov, er, u, work_he, ht, hr, category)
 

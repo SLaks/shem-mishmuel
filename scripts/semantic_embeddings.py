@@ -681,23 +681,47 @@ def search_dual_dense_batch(
     return out
 
 
+_RESCUE_MATRIX_CACHE: tuple[str, list[tuple[str, str]], Any] | None = None
+
+
 def search_citation_rescue_dense(
     con: sqlite3.Connection,
     quote_he: str,
     top_k: int = 12,
 ) -> list[tuple[str, str]]:
-    """Single-query dense candidate lookup used strictly as an additive Citation Rescue generator."""
+    """
+    Cached dense candidate lookup used strictly as an additive Citation Rescue generator.
+    Caches the normalized float32 embedding matrix in memory once per process (~40 MB).
+    """
+    global _RESCUE_MATRIX_CACHE
     if not has_embeddings(con):
         return []
-    qvecs = encode_queries([quote_he])
-    hits = search_dense_batch(
-        con,
-        qvecs,
-        top_k=top_k,
-        allowed_tables=("segments", "external_segments"),
-        debias_alpha=0.0,
-    )
-    return [(stbl, rkey) for _sc, stbl, rkey, _strm, _wkey in (hits[0] if hits else [])]
+    np, _torch, _st = _import_ml()
+    db_path_key = str(con.execute("PRAGMA database_list").fetchone()[2] or "")
+    if _RESCUE_MATRIX_CACHE is None or _RESCUE_MATRIX_CACHE[0] != db_path_key:
+        dup_ext_refs: set[str] = set()
+        if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments_meta'").fetchone():
+            dup_ext_refs = {r[0] for r in con.execute("SELECT ext_ref FROM external_segments_meta WHERE is_duplicate = 1")}
+        rows = con.execute(
+            "SELECT source_table, ref_key, vec FROM passage_embeddings WHERE source_table IN ('segments', 'external_segments')"
+        ).fetchall()
+        rows = [r for r in rows if not (r[0] == "external_segments" and r[1] in dup_ext_refs)]
+        if not rows:
+            _RESCUE_MATRIX_CACHE = (db_path_key, [], np.zeros((0, EMBED_DIM), dtype=np.float32))
+        else:
+            keys = [(r[0], r[1]) for r in rows]
+            mat = np.frombuffer(b"".join(r[2] for r in rows), dtype=np.float16).reshape(len(rows), EMBED_DIM).astype(np.float32)
+            _RESCUE_MATRIX_CACHE = (db_path_key, keys, mat)
+
+    _k, keys, mat = _RESCUE_MATRIX_CACHE
+    if len(keys) == 0:
+        return []
+    qvec = encode_queries([quote_he])[0]
+    sims = mat @ qvec
+    k = min(top_k, len(keys))
+    top_idxs = np.argpartition(-sims, kth=k - 1)[:k]
+    ranked = sorted(((float(sims[i]), keys[i]) for i in top_idxs if sims[i] >= 0.72), key=lambda x: -x[0])
+    return [pair for _sc, pair in ranked]
 
 
 def main() -> int:
