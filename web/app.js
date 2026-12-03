@@ -3429,10 +3429,10 @@ function renderSeferSheet() {
               const snipRow = isUnconf
                 ? `
                   <div class="heara-unavail-hint" ${dirAttr}>${esc(dict.hearaUnavailableHint)}</div>
-                  ${snipText ? `<div dir="rtl" style="color:var(--ink-muted);font-size:0.84rem;margin-top:0.15rem;">”${esc(snipText.slice(0, 115))}${snipText.length > 115 ? "..." : ""}“</div>` : ""}
+                  ${snipText ? `<div dir="rtl" style="font-family:var(--font-makor);color:var(--ink-muted);font-size:0.84rem;margin-top:0.15rem;">”${esc(snipText.slice(0, 115))}${snipText.length > 115 ? "..." : ""}“</div>` : ""}
                 `
                 : `
-                  <div dir="rtl" style="color:var(--ink-muted);font-size:0.86rem;margin-top:0.15rem;">
+                  <div dir="rtl" style="font-family:var(--font-makor);color:var(--ink-muted);font-size:0.86rem;margin-top:0.15rem;">
                     ”${esc(snipText.slice(0, 115))}${snipText.length > 115 ? "..." : ""}“
                   </div>
                 `;
@@ -4032,7 +4032,7 @@ function renderUnavailableCitationDrawer(cit, unres) {
                   </div>
                   ${
                     ld.excerpt_preview_he
-                      ? `<div dir="rtl" style="margin-top:0.35rem;font-size:0.86rem;color:var(--ink-muted);">${esc(ld.excerpt_preview_he)}</div>`
+                      ? `<div dir="rtl" style="font-family:var(--font-makor);margin-top:0.35rem;font-size:0.86rem;color:var(--ink-muted);">${esc(ld.excerpt_preview_he)}</div>`
                       : ""
                   }
                 </div>

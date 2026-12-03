@@ -1,11 +1,19 @@
 /* ==========================================================================
    שם משמואל — מהדורת עיון אינטראקטיבית
-   Authentic Hebrew Sefer Typography (Frank Ruhl Libre + David Libre)
+   Authentic Hebrew Sefer Typography (SBL Hebrew + David Libre)
    & Warm Piotrków Parchment / Beit Midrash Night Theme
    ========================================================================== */
 
+@font-face {
+  font-family: "SBL Hebrew";
+  src: url("/fonts/SBL_Hbrw.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --font-makor: "Frank Ruhl Libre", "Times New Roman", serif;
+  --font-makor: "SBL Hebrew", "Times New Roman", serif;
   --font-biur: "David Libre", Georgia, serif;
   --font-ui: "Heebo", system-ui, -apple-system, sans-serif;
 
