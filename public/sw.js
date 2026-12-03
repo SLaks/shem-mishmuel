@@ -1,4 +1,4 @@
-const CACHE_NAME = "sm-sefer-v1";
+const CACHE_NAME = "sm-sefer-v2";
 
 const APP_SHELL_URLS = [
   "/",
@@ -33,22 +33,6 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for JSON corpus data so updates stay fresh, falling back to cache offline
-  if (url.pathname.startsWith("/data/")) {
-    event.respondWith(
-      fetch(request)
-        .then((res) => {
-          if (res.ok) {
-            const clone = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(request, clone));
-          }
-          return res;
-        })
-        .catch(() => caches.match(request))
-    );
-    return;
-  }
-
   // SPA navigation fallback to cached index.html when offline
   if (request.mode === "navigate") {
     event.respondWith(
@@ -65,7 +49,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Cache-first for static assets
+  // Cache-first for static & content-hashed assets (including bundled JSON data chunks)
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
@@ -78,30 +62,4 @@ self.addEventListener("fetch", (event) => {
       });
     })
   );
-});
-
-self.addEventListener("message", (event) => {
-  if (event.data?.type === "CACHE_URLS" && Array.isArray(event.data.urls)) {
-    const urls = event.data.urls;
-    event.waitUntil(
-      caches.open(CACHE_NAME).then(async (cache) => {
-        let done = 0;
-        for (const u of urls) {
-          try {
-            const res = await fetch(u);
-            if (res.ok) await cache.put(u, res);
-          } catch {
-            // ignore individual failures
-          }
-          done++;
-          if (done % 15 === 0 || done === urls.length) {
-            const clients = await self.clients.matchAll();
-            for (const client of clients) {
-              client.postMessage({ type: "OFFLINE_CACHE_PROGRESS", done, total: urls.length });
-            }
-          }
-        }
-      })
-    );
-  }
 });

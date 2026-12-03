@@ -146,7 +146,7 @@ shem-mishmuel/
 ├── index.html                       # Vite SPA entrypoint
 ├── public/                          # Unbundled static PWA icons, fonts, sw.js & Pages metadata
 ├── web/                             # Bundled RTL interactive Sefer Web UI modules & CSS
-├── vite.config.js                   # Minimal Vite build & static data copy plugin
+├── vite.config.js                   # Minimal Vite config (local_db watch ignore & 404.html copy)
 └── package.json                     # Vite & TinyGesture frontend dependencies
 ```
 

@@ -13,11 +13,12 @@ Upgrades the interactive *Shem MiShmuel* web reader ([index.html](../../index.ht
 
 ## Details
 
-1. **Vite-Only Build, Standard Root/`public/` Layout & Pages Simplification ([vite.config.js](../../vite.config.js), [deploy-pages.yml](../../.github/workflows/deploy-pages.yml))**:
+1. **Vite-Only Build, Dynamic `import()` Data Bundling & Pages Simplification ([vite.config.js](../../vite.config.js), [deploy-pages.yml](../../.github/workflows/deploy-pages.yml))**:
    - Deleted `scripts/serve.py` so `npm run dev` (Vite dev server on default port `5173`), `npm run build`, and `npm run preview` are the sole local serving and build entrypoints.
    - Moved `index.html` to the repository root (referencing `/web/styles.css` and `/web/app.js`) and placed unbundled static files (`favicon.ico`, `favicon.svg`, `site.webmanifest`, `sw.js`, `fonts/`, `icons/`, `CNAME`, `.nojekyll`) under `public/`. Using Vite's default `root`, `publicDir: "public"`, `base: "/"`, and `appType: "spa"` removes all custom dev `/data` middleware, removes manual web-asset copy loops, eliminates the 6 duplicate hashed font/icon/manifest copies previously emitted into `dist/assets/` when `publicDir: false` was set, and keeps `/fonts/SBL_Hbrw.ttf` and manifest URLs aligned with `public/sw.js`.
-   - Reduced `vite.config.js` to ignoring `**/local_db/**` in the file watcher, pinning `optimizeDeps.entries` to `["index.html"]` (skipping the 5,081-file `local_db/` tree), and running an `apply: "build"` `closeBundle()` hook that copies `data/` into `dist/data` and `dist/index.html` to `dist/404.html`.
-   - Updated `web/app.js` to read `import.meta.env.BASE_URL` directly and gate Service Worker registration behind `import.meta.env.PROD`. Simplified `.github/workflows/deploy-pages.yml` into a single `deploy` job (`npm ci` -> `python3 scripts/validate_data.py` -> `npm run build` -> upload/deploy `dist/`).
+   - Replaced `dataUrl()` / `fetchJson()` runtime `fetch()` calls in `web/app.js` with `import.meta.glob("/data/**/*.json", { import: "default" })` (`loadData()`), so Vite transforms, minifies (`JSON.parse(...)`), code-splits, and content-hashes all `167` JSON files under `data/` into lazy `/assets/*.js` chunks (eliminating `fs.cpSync("data", "dist/data")` from `vite.config.js`, and removing the `/data/` network-first branch and `CACHE_URLS` handler from `public/sw.js` with `CACHE_NAME = "sm-sefer-v2"`).
+   - Reduced `vite.config.js` to ignoring `**/local_db/**` in the file watcher, pinning `optimizeDeps.entries` to `["index.html"]` (skipping the 5,081-file `local_db/` tree), and running an `apply: "build"` `closeBundle()` hook that copies `dist/index.html` to `dist/404.html`.
+   - Updated `web/app.js` to read `import.meta.env.BASE_URL` directly, drive `#btn-cache-offline` progress via 12-way dynamic `import()` chunk preloading, and gate Service Worker registration behind `import.meta.env.PROD`. Simplified `.github/workflows/deploy-pages.yml` into a single `deploy` job (`npm ci` -> `python3 scripts/validate_data.py` -> `npm run build` -> upload/deploy `dist/`).
 
 2. **Bottom-Sheet Swipe-to-Dismiss (`web/bottom-sheet.js`)**:
    - Uses `TinyGesture` (`tinygesture` npm package) on `#source-drawer` and `#modal-card`.
@@ -28,6 +29,6 @@ Upgrades the interactive *Shem MiShmuel* web reader ([index.html](../../index.ht
    - `renderAnnotatedMakorHtml()` emits `<span class="rt-inline-exp">[expanded]</span>` at the final slice of each `rt` span (`bEnd === rt.char_end`), toggled purely via CSS (`[data-inline-rt="true"] .rt-inline-exp { display: inline; }`) without DOM re-rendering.
 
 4. **Verification**:
-   - `npm run build` compiles the frontend into `dist/` cleanly with zero warnings and emits no duplicate hashed static files in `dist/assets/`.
-   - Live HTTP checks against both `vite dev` and `vite preview` confirm `200` responses for `/`, SPA deep links (`/maamar/...`), `/data/*.json` raw JSON payloads, and `public/` assets (`favicon.svg`, `site.webmanifest`, `fonts/SBL_Hbrw.ttf`, `sw.js`).
+   - `npm run build` transforms `176` modules into `dist/` (`169` files in `dist/assets/`: `index-*.js`, `index-*.css`, and `167` code-split JSON data chunks with zero `dist/data/` copy and zero duplicate hashed static files).
+   - Direct Node ES-module `import()` checks confirm built chunks (`manifest-*.js`, `toc-*.js`, `audits-*.js`, `vayeshev-5671-01-*.js`) execute and return exact `.default` payloads, while Vite dev `middlewareMode` transform checks verify all `167` `/data/**/*.json` modules resolve through `import.meta.glob`.
    - `python scripts/verify_docs.py` and `python scripts/validate_data.py` pass after all edits.

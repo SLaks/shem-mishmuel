@@ -10,10 +10,9 @@ export default defineConfig({
   },
   plugins: [
     {
-      name: "copy-data-and-404",
+      name: "copy-404",
       apply: "build",
       closeBundle() {
-        fs.cpSync("data", "dist/data", { recursive: true });
         fs.copyFileSync("dist/index.html", "dist/404.html");
       },
     },

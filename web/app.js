@@ -30,7 +30,6 @@ import {
 } from "./study-store.js";
 
 const BASE_PATH = import.meta.env.BASE_URL.replace(/\/+$/, "");
-const APP_BASE_URL = new URL(`${BASE_PATH}/`, window.location.origin);
 const router = createRouter({ basePath: BASE_PATH });
 
 const savedLang = (() => {
@@ -1495,14 +1494,13 @@ function intToGematria(n) {
   return out.length === 1 ? `${out}׳` : `${out.slice(0, -1)}״${out.slice(-1)}`;
 }
 
-function dataUrl(relPath) {
-  return new URL(String(relPath).replace(/^\/+/, ""), APP_BASE_URL).pathname;
-}
+const DATA_MODULES = import.meta.glob("/data/**/*.json", { import: "default" });
 
-async function fetchJson(url) {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`HTTP ${res.status} loading ${url}`);
-  return res.json();
+async function loadData(relPath) {
+  const key = `/${String(relPath).replace(/^\/+/, "")}`;
+  const loader = DATA_MODULES[key];
+  if (!loader) throw new Error(`Unknown data module: ${relPath}`);
+  return loader();
 }
 
 function stripNikudStr(str) {
@@ -2643,7 +2641,7 @@ function applyRoute(route, navCtx = {}) {
       if (tocEntry && !state.maamarCache[maamarId]) {
         document.getElementById("sefer-sheet").innerHTML =
           `<div class="loading-state" ${uiDirAttr()}>${esc(t().loadingMaamarPrefix)} <bdi dir="rtl">${esc(tocEntry.header_he)}</bdi>...</div>`;
-        const loaded = await fetchJson(dataUrl(tocEntry.shard_path));
+        const loaded = await loadData(tocEntry.shard_path);
         if (navCtx.signal?.aborted) return;
         state.maamarCache[maamarId] = loaded;
       }
@@ -2867,16 +2865,6 @@ async function init() {
   bindGlobalEvents();
   if ("serviceWorker" in navigator && import.meta.env.PROD) {
     navigator.serviceWorker.register("/sw.js").catch(() => {});
-    navigator.serviceWorker.addEventListener("message", (event) => {
-      if (event.data?.type === "OFFLINE_CACHE_PROGRESS") {
-        const el = document.getElementById("offline-cache-status");
-        const { done, total } = event.data;
-        if (el) {
-          el.textContent =
-            done >= total ? t().cacheOfflineDone : t().cacheOfflineProgress(done, total);
-        }
-      }
-    });
   }
   const topBarEl = document.querySelector(".top-bar");
   if (topBarEl && typeof ResizeObserver === "function") {
@@ -2884,11 +2872,11 @@ async function init() {
   }
   try {
     const [manifest, toc, topics, sources, themes] = await Promise.all([
-      fetchJson(dataUrl("data/manifest.json")),
-      fetchJson(dataUrl("data/toc.json")),
-      fetchJson(dataUrl("data/indexes/topics.json")),
-      fetchJson(dataUrl("data/indexes/sources.json")),
-      fetchJson(dataUrl("data/themes.json")),
+      loadData("data/manifest.json"),
+      loadData("data/toc.json"),
+      loadData("data/indexes/topics.json"),
+      loadData("data/indexes/sources.json"),
+      loadData("data/themes.json"),
     ]);
     state.manifest = manifest;
     state.toc = toc;
@@ -2898,7 +2886,7 @@ async function init() {
 
     const graphPath = manifest.entrypoints?.beit_midrash_graph;
     state.graphReady = graphPath
-      ? fetchJson(dataUrl(graphPath))
+      ? loadData(graphPath)
           .then((gDoc) => {
             state.graph = gDoc;
           })
@@ -2907,7 +2895,7 @@ async function init() {
           })
       : Promise.resolve();
 
-    state.auditsReady = fetchJson(dataUrl(manifest.entrypoints.audits))
+    state.auditsReady = loadData(manifest.entrypoints.audits)
       .then((audDoc) => {
         for (const a of audDoc.audits || []) {
           state.auditsById[a.audit_id] = a;
@@ -2916,7 +2904,7 @@ async function init() {
       .catch(() => {});
 
     const unresPath = manifest.entrypoints?.unresolved_sources || "data/unresolved_sources.json";
-    state.unresolvedReady = fetchJson(dataUrl(unresPath))
+    state.unresolvedReady = loadData(unresPath)
       .then((unresDoc) => {
         state.unresolvedById = {};
         state.unresolvedByCitId = {};
@@ -4930,7 +4918,7 @@ async function ensureAllMaamarimLoadedForQuestions() {
   async function worker() {
     while (idx < missing.length) {
       const entry = missing[idx++];
-      state.maamarCache[entry.maamar_id] = await fetchJson(dataUrl(entry.shard_path));
+      state.maamarCache[entry.maamar_id] = await loadData(entry.shard_path);
     }
   }
   await Promise.all(
@@ -5623,7 +5611,7 @@ async function openSearchModal() {
     const worker = async () => {
       while (idx < missing.length) {
         const entry = missing[idx++];
-        state.maamarCache[entry.maamar_id] = await fetchJson(dataUrl(entry.shard_path));
+        state.maamarCache[entry.maamar_id] = await loadData(entry.shard_path);
         done++;
         if (done % 12 === 0 || done === total) {
           statusEl.textContent = dict.searchLoadingCorpus(done, total);
@@ -5863,27 +5851,37 @@ function renderStudyHubBody() {
     }
   });
 
-  document.getElementById("btn-cache-offline")?.addEventListener("click", () => {
-    const statusEl = document.getElementById("offline-cache-status");
-    const urls = [
-      dataUrl("data/manifest.json"),
-      dataUrl("data/toc.json"),
-      dataUrl("data/themes.json"),
-      dataUrl("data/unresolved_sources.json"),
-      dataUrl("data/indexes/topics.json"),
-      dataUrl("data/indexes/sources.json"),
-      dataUrl("data/indexes/graph.json"),
-      dataUrl("data/audits/audits.json"),
-      ...state.flatTocList.map((x) => dataUrl(x.shard_path)),
-    ];
-    if (navigator.serviceWorker?.controller) {
-      if (statusEl) statusEl.textContent = dict.cacheOfflineProgress(0, urls.length);
-      navigator.serviceWorker.controller.postMessage({ type: "CACHE_URLS", urls });
-    } else {
-      Promise.all(urls.map((u) => fetch(u).catch(() => {}))).then(() => {
-        if (statusEl) statusEl.textContent = dict.cacheOfflineDone;
-      });
-    }
+  document.getElementById("btn-cache-offline")?.addEventListener("click", async () => {
+    const loaders = Object.values(DATA_MODULES);
+    let done = 0;
+    const total = loaders.length;
+    const setStatus = (msg) => {
+      const el = document.getElementById("offline-cache-status");
+      if (el) el.textContent = msg;
+    };
+    setStatus(dict.cacheOfflineProgress(0, total));
+    let idx = 0;
+    const worker = async () => {
+      while (idx < loaders.length) {
+        const load = loaders[idx++];
+        try {
+          await load();
+        } catch {
+          // ignore individual failures
+        }
+        done++;
+        if (done % 15 === 0 || done === total) {
+          setStatus(done >= total ? dict.cacheOfflineDone : dict.cacheOfflineProgress(done, total));
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: 12 }, worker));
+    const loadedAssets = performance
+      .getEntriesByType("resource")
+      .map((e) => e.name)
+      .filter((u) => u.startsWith(`${window.location.origin}/assets/`));
+    await Promise.all(loadedAssets.map((u) => fetch(u).catch(() => {})));
+    setStatus(dict.cacheOfflineDone);
   });
 }
 
