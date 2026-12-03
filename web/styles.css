@@ -3146,3 +3146,699 @@ a.source-license-chip:hover {
 [data-theme="dark"] .graph-section-heading {
   color: var(--brand-gold);
 }
+
+
+/* ==========================================================================
+   READING EXPERIENCE ENHANCEMENTS
+   Sepia Theme, Typeface & Density Presets, Focus Mode, Dockable Drawer,
+   Mini-Outline, Progress Bar, Personal Notes, Search, Print & Bottom Sheets
+   ========================================================================== */
+
+[data-theme="sepia"] {
+  --bg-canvas: #ede0c8;
+  --bg-sheet: #f8efd9;
+  --bg-raised: #f2e6ce;
+  --bg-sunken: #e4d4b7;
+  --bg-accent-wash: #f4e4c1;
+  --bg-navy-wash: #e5e8ec;
+
+  --ink-primary: #2d2217;
+  --ink-secondary: #4a3a29;
+  --ink-muted: #705b45;
+  --ink-faint: #96816a;
+
+  --brand-navy: #243b55;
+  --brand-navy-strong: #172a3e;
+  --brand-gold: #8c5e14;
+  --brand-gold-soft: #caa25d;
+  --accent-emerald: #206045;
+
+  --border-subtle: #dccaa9;
+  --border-strong: #c2ac86;
+  --border-sefer-frame: #ae966e;
+
+  --shadow-sheet: 0 6px 26px rgba(45, 34, 23, 0.09), 0 1px 3px rgba(45, 34, 23, 0.06);
+  --shadow-drawer: 8px 0 30px rgba(34, 24, 14, 0.2);
+}
+
+[data-font="sbl"] {
+  --font-makor: "SBL Hebrew", "Times New Roman", serif;
+}
+
+[data-font="david"] {
+  --font-makor: "David Libre", "SBL Hebrew", serif;
+}
+
+[data-font="frank"] {
+  --font-makor: "Frank Ruhl Libre", "SBL Hebrew", serif;
+}
+
+[data-density="compact"] .makor-passage {
+  line-height: 1.72;
+}
+[data-density="compact"] .sefer-sheet {
+  max-width: 820px;
+}
+
+[data-density="spacious"] .makor-passage {
+  line-height: 2.18;
+}
+[data-density="spacious"] .sefer-sheet {
+  max-width: 1020px;
+}
+
+/* Quiet Markup Mode */
+[data-quiet-markup="true"] .cit-anchor {
+  border-bottom-color: transparent;
+  background: transparent;
+}
+[data-quiet-markup="true"] .cit-anchor:hover,
+[data-quiet-markup="true"] .cit-anchor:focus-visible {
+  border-bottom-color: var(--brand-navy);
+  background: color-mix(in srgb, var(--brand-navy) 8%, transparent);
+}
+[data-quiet-markup="true"] .term-gloss {
+  border-bottom-color: transparent;
+  background: transparent;
+}
+[data-quiet-markup="true"] .term-gloss:hover,
+[data-quiet-markup="true"] .term-gloss:focus-visible {
+  border-bottom-color: var(--accent-emerald);
+  background: color-mix(in srgb, var(--accent-emerald) 10%, transparent);
+}
+[data-quiet-markup="true"] .rt-abbr {
+  text-decoration-color: transparent;
+}
+[data-quiet-markup="true"] .rt-abbr:hover,
+[data-quiet-markup="true"] .rt-abbr:focus-visible {
+  text-decoration-color: var(--brand-gold);
+}
+
+/* Inline Rashei Tevos Expansion */
+.rt-inline-exp {
+  display: none;
+  font-family: var(--font-biur);
+  font-size: 0.78em;
+  color: var(--ink-muted);
+  margin-inline: 0.14em;
+  font-weight: 400;
+}
+[data-inline-rt="true"] .rt-inline-exp {
+  display: inline;
+}
+
+/* Focus Mode (Collapse ToC on Desktop) */
+@media (min-width: 981px) {
+  [data-focus-mode="true"] .toc-sidebar {
+    display: none;
+  }
+  [data-focus-mode="true"] .reader-stage {
+    max-width: 100%;
+    padding-inline: 2rem;
+  }
+  [data-focus-mode="true"] .sefer-sheet {
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 980px) {
+  .desktop-only-btn {
+    display: none !important;
+  }
+}
+
+/* Reading Progress Bar */
+.reading-progress-bar {
+  position: sticky;
+  top: var(--topbar-h, 60px);
+  z-index: 25;
+  height: 3px;
+  background: color-mix(in srgb, var(--border-subtle) 65%, transparent);
+  margin-bottom: 0.35rem;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.reading-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--brand-navy), var(--brand-gold));
+  transition: width 0.12s linear;
+}
+
+/* Mini-Outline & Current Step Strip */
+.maamar-mini-outline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  padding: 0.42rem 0.75rem;
+  margin-bottom: 0.75rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  font-size: 0.8rem;
+}
+.mini-outline-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.28rem;
+  flex-wrap: wrap;
+}
+.mini-pill {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-sheet);
+  color: var(--ink-secondary);
+  border-radius: 999px;
+  padding: 0.14rem 0.5rem;
+  font-size: 0.76rem;
+  font-family: var(--font-ui);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+.mini-pill:hover {
+  border-color: var(--brand-navy);
+  color: var(--brand-navy);
+}
+.mini-pill.active {
+  background: var(--brand-navy);
+  color: #fff;
+  border-color: var(--brand-navy);
+}
+.mini-outline-step {
+  color: var(--ink-muted);
+  font-family: var(--font-biur);
+  font-size: 0.84rem;
+  flex: 1 1 220px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mini-outline-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.learned-toggle-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-sheet);
+  color: var(--ink-secondary);
+  border-radius: 999px;
+  padding: 0.18rem 0.62rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.learned-toggle-btn.is-learned {
+  background: color-mix(in srgb, var(--accent-emerald) 16%, var(--bg-sheet));
+  border-color: var(--accent-emerald);
+  color: var(--accent-emerald);
+}
+
+/* Return Breadcrumb & Continue Banner */
+.return-trail-bar,
+.continue-reading-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  padding: 0.5rem 0.85rem;
+  margin-bottom: 0.85rem;
+  border-radius: 8px;
+  background: var(--bg-navy-wash);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.84rem;
+}
+.return-trail-btn,
+.continue-reading-link {
+  color: var(--brand-navy);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.return-trail-btn:hover,
+.continue-reading-link:hover {
+  text-decoration: underline;
+}
+
+/* ToC Learned & Bookmark Badges */
+.toc-status-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-inline-start: auto;
+  font-size: 0.76rem;
+  flex-shrink: 0;
+}
+.toc-learned-mark {
+  color: var(--accent-emerald);
+  font-weight: 700;
+}
+.toc-bookmark-mark {
+  color: var(--brand-gold);
+}
+
+/* Segment Gutter Actions (Bookmark, Note, Copy) */
+.seg-gutter-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  margin-inline-start: 0.35rem;
+}
+.seg-tool-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  border-radius: 6px;
+  padding: 0.15rem 0.38rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+  line-height: 1.2;
+}
+.seg-tool-btn:hover {
+  background: var(--bg-raised);
+  border-color: var(--border-subtle);
+  color: var(--ink-primary);
+}
+.seg-tool-btn.active {
+  color: var(--brand-gold);
+  background: color-mix(in srgb, var(--brand-gold) 14%, transparent);
+  border-color: color-mix(in srgb, var(--brand-gold) 45%, transparent);
+}
+
+/* Personal Segment Note Box */
+.seg-personal-note-box {
+  margin-top: 0.65rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--bg-accent-wash);
+  border: 1px solid var(--brand-gold-soft);
+  border-radius: 8px;
+}
+.seg-personal-note-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--brand-gold);
+  margin-bottom: 0.4rem;
+}
+.seg-personal-note-textarea {
+  width: 100%;
+  min-height: 70px;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg-sheet);
+  color: var(--ink-primary);
+  font-family: var(--font-biur);
+  font-size: 0.94rem;
+  resize: vertical;
+}
+.seg-personal-note-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.45rem;
+  margin-top: 0.45rem;
+}
+.seg-personal-note-saved {
+  font-family: var(--font-biur);
+  font-size: 0.94rem;
+  color: var(--ink-secondary);
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+.seg-highlights-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.45rem;
+}
+.seg-highlight-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: color-mix(in srgb, var(--brand-gold) 18%, var(--bg-sheet));
+  border: 1px solid var(--brand-gold-soft);
+  border-radius: 6px;
+  padding: 0.16rem 0.48rem;
+  font-size: 0.82rem;
+  font-family: var(--font-makor);
+}
+.seg-highlight-del {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+  font-size: 0.78rem;
+  padding: 0 0.15rem;
+}
+
+/* Kinyan Mode Pinned Kushya & Controls */
+.kinyan-toolbar-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  padding: 0.55rem 0.85rem;
+  margin-bottom: 0.9rem;
+  background: var(--bg-accent-wash);
+  border: 1px solid var(--brand-gold-soft);
+  border-radius: 8px;
+}
+.kinyan-pinned-kushya {
+  font-family: var(--font-biur);
+  font-size: 0.92rem;
+  color: var(--ink-primary);
+  flex: 1 1 260px;
+}
+.kinyan-toolbar-btns {
+  display: flex;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+/* Dockable Side-by-Side Drawer (>= 1280px) */
+.drawer-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-shrink: 0;
+}
+.dock-only-btn {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .dock-only-btn {
+    display: inline-flex;
+  }
+  .workspace.drawer-docked {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) 440px;
+    align-items: start;
+  }
+  .workspace.drawer-docked[data-focus="true"] {
+    grid-template-columns: minmax(0, 1fr) 440px;
+  }
+  .workspace.drawer-docked .source-drawer {
+    position: sticky;
+    top: var(--topbar-h, 60px);
+    height: calc(100vh - var(--topbar-h, 60px));
+    width: 440px;
+    z-index: 20;
+    box-shadow: none;
+    border-inline-start: 1px solid var(--border-strong);
+    border-right: none;
+  }
+}
+
+/* Display Preferences Popover */
+.display-prefs-popover {
+  position: fixed;
+  top: calc(var(--topbar-h, 60px) + 6px);
+  left: 1rem;
+  z-index: 95;
+  width: min(320px, calc(100vw - 1.5rem));
+  background: var(--bg-sheet);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: var(--shadow-drawer);
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+[dir="rtl"] .display-prefs-popover {
+  left: auto;
+  right: 1rem;
+}
+.prefs-group-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-bottom: 0.3rem;
+}
+.prefs-segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.3rem;
+}
+.prefs-opt-btn {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-raised);
+  color: var(--ink-secondary);
+  border-radius: 6px;
+  padding: 0.35rem 0.4rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+  text-align: center;
+}
+.prefs-opt-btn.active {
+  background: var(--brand-navy);
+  color: #fff;
+  border-color: var(--brand-navy);
+}
+.prefs-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+/* Hover Preview Popover */
+.preview-popover {
+  position: fixed;
+  z-index: 98;
+  max-width: min(360px, calc(100vw - 1.5rem));
+  background: var(--bg-sheet);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  box-shadow: var(--shadow-drawer);
+  padding: 0.65rem 0.8rem;
+  pointer-events: none;
+  font-size: 0.84rem;
+}
+.preview-popover-title {
+  font-weight: 700;
+  color: var(--brand-navy);
+  margin-bottom: 0.25rem;
+}
+.preview-popover-body {
+  font-family: var(--font-makor);
+  color: var(--ink-secondary);
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Selection Floating Toolbar */
+.selection-toolbar {
+  position: fixed;
+  z-index: 96;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--ink-primary);
+  color: var(--bg-sheet);
+  padding: 0.3rem 0.45rem;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+}
+.selection-toolbar-btn {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.selection-toolbar-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* Toast Notification */
+.toast-banner {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 120;
+  background: var(--ink-primary);
+  color: var(--bg-sheet);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Full-Text Search, Study Hub, Print Options & Shortcuts Modals */
+.search-modal-input {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--bg-raised);
+  color: var(--ink-primary);
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+.search-results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.search-result-card {
+  display: block;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-raised);
+  text-decoration: none;
+  color: inherit;
+}
+.search-result-card:hover {
+  border-color: var(--brand-navy);
+}
+.search-result-meta {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--brand-navy);
+  margin-bottom: 0.2rem;
+}
+.search-result-snippet {
+  font-family: var(--font-makor);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+.search-result-snippet mark {
+  background: color-mix(in srgb, var(--brand-gold) 35%, transparent);
+  color: inherit;
+  padding: 0 0.12rem;
+  border-radius: 2px;
+}
+
+.shortcuts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.5rem;
+}
+.shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.65rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  font-size: 0.84rem;
+}
+.shortcut-kbd {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.76rem;
+  padding: 0.14rem 0.42rem;
+  border-radius: 4px;
+  background: var(--bg-sheet);
+  border: 1px solid var(--border-strong);
+}
+
+.print-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+}
+.print-opt-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.study-hub-tabs {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.btn-label-inline {
+  display: none;
+}
+@media (min-width: 1180px) {
+  .btn-label-inline {
+    display: inline;
+  }
+}
+
+/* Mobile Bottom-Sheet Styling for Modals (Swipe-to-Dismiss with TinyGesture) */
+@media (max-width: 640px) {
+  .modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .modal-card {
+    max-width: 100%;
+    max-height: 88dvh;
+    border-radius: 16px 16px 0 0;
+    border-bottom: none;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .modal-card::before {
+    content: "";
+    width: 38px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--border-strong);
+    margin: 0.55rem auto 0;
+    flex-shrink: 0;
+  }
+  .modal-header {
+    padding: 0.65rem 1rem 0.75rem;
+  }
+}
+
+/* Customizable Print Sheet Modes */
+@media print {
+  body.print-no-mavo .mavo-box,
+  body.print-no-mavo .kinyan-toolbar-strip {
+    display: none !important;
+  }
+  body.print-no-glosses .para-margin-gloss,
+  body.print-no-glosses .seg-glosses-strip {
+    display: none !important;
+  }
+  body.print-no-hearot .hearot-section {
+    display: none !important;
+  }
+  body.print-no-iyunim .iyunim-section {
+    display: none !important;
+  }
+  body.print-no-notes .seg-personal-note-box {
+    display: none !important;
+  }
+  body.print-two-col .sefer-sheet {
+    column-count: 2;
+    column-gap: 1.5rem;
+  }
+  body.print-two-col .maamar-header,
+  body.print-two-col .mavo-box,
+  body.print-two-col .hearot-section,
+  body.print-two-col .iyunim-section {
+    column-span: all;
+  }
+}

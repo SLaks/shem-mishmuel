@@ -25,13 +25,32 @@
       try {
         var saved = localStorage.getItem("sm_theme");
         var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+        var theme = saved === "dark" || saved === "light" || saved === "sepia" ? saved : (prefersDark ? "dark" : "light");
         document.documentElement.setAttribute("data-theme", theme);
         var meta = document.getElementById("meta-theme-color");
-        if (meta) meta.setAttribute("content", theme === "dark" ? "#1b1916" : "#f6f1e7");
+        if (meta) {
+          meta.setAttribute("content", theme === "dark" ? "#1b1916" : theme === "sepia" ? "#f2e7d3" : "#f6f1e7");
+        }
         var scale = parseFloat(localStorage.getItem("sm_font_scale"));
         if (!isNaN(scale) && scale >= 0.82 && scale <= 1.35) {
           document.documentElement.style.setProperty("--scale", String(scale));
+        }
+        var fontFam = localStorage.getItem("sm_font_family");
+        if (fontFam === "sbl" || fontFam === "david" || fontFam === "frank") {
+          document.documentElement.setAttribute("data-font", fontFam);
+        }
+        var density = localStorage.getItem("sm_density");
+        if (density === "compact" || density === "standard" || density === "spacious") {
+          document.documentElement.setAttribute("data-density", density);
+        }
+        if (localStorage.getItem("sm_quiet_markup") === "true") {
+          document.documentElement.setAttribute("data-quiet-markup", "true");
+        }
+        if (localStorage.getItem("sm_inline_rt") === "true") {
+          document.documentElement.setAttribute("data-inline-rt", "true");
+        }
+        if (localStorage.getItem("sm_focus_mode") === "true") {
+          document.documentElement.setAttribute("data-focus-mode", "true");
         }
       } catch (e) {}
     })();
@@ -39,7 +58,7 @@
   <link rel="preload" href="/fonts/SBL_Hbrw.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@400;500;700&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@400;500;700&family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
@@ -104,6 +123,8 @@
       </nav>
 
       <div id="toolbar-actions" class="toolbar-actions">
+        <button type="button" id="btn-open-search" class="icon-btn" data-i18n-title="searchBtnTitle" data-i18n-aria="searchBtnTitle" title="חיפוש מלא בספר (Ctrl+K)" aria-label="חיפוש מלא בספר (Ctrl+K)">🔍 <span class="btn-label-inline" data-i18n="searchBtnShort">חיפוש</span></button>
+        <button type="button" id="btn-open-study" class="icon-btn" data-i18n-title="studyHubBtnTitle" data-i18n-aria="studyHubBtnTitle" title="סימניות, הערות אישיות ומעקב לימוד" aria-label="סימניות, הערות אישיות ומעקב לימוד">🔖 <span class="btn-label-inline" data-i18n="studyHubBtnShort">הלימוד שלי</span></button>
         <a id="btn-audit-modal" class="trust-pill" href="/?modal=provenance" data-i18n-title="auditBtnTitle" title="צפה בדו״ח האימות העיוור ומקורות המהדורה">
           <span class="trust-dot" aria-hidden="true"></span>
           <span id="trust-pill-text">אימות עיוור פעיל</span>
@@ -120,7 +141,8 @@
           <button type="button" id="btn-font-dec" class="icon-btn" data-i18n="fontDec" data-i18n-title="fontDecTitle" data-i18n-aria="fontDecTitle" title="הקטן גופן" aria-label="הקטן גופן">א−</button>
           <button type="button" id="btn-font-inc" class="icon-btn" data-i18n="fontInc" data-i18n-title="fontIncTitle" data-i18n-aria="fontIncTitle" title="הגדל גופן" aria-label="הגדל גופן">א+</button>
         </div>
-        <button type="button" id="btn-theme-toggle" class="icon-btn" data-i18n-title="themeBtnTitle" data-i18n-aria="themeBtnTitle" title="מצב בהיר / כהה (T)" aria-label="מצב בהיר / כהה (T)">
+        <button type="button" id="btn-display-prefs" class="icon-btn" aria-expanded="false" aria-controls="display-prefs-popover" data-i18n-title="displayPrefsTitle" data-i18n-aria="displayPrefsTitle" title="הגדרות תצוגה, גופן, ר״ת ושוליים" aria-label="הגדרות תצוגה">⚙</button>
+        <button type="button" id="btn-theme-toggle" class="icon-btn" data-i18n-title="themeBtnTitle" data-i18n-aria="themeBtnTitle" title="מצב בהיר / ספיה / כהה (T)" aria-label="מצב בהיר / ספיה / כהה (T)">
           <span id="theme-toggle-icon" aria-hidden="true">☾</span>
           <span id="theme-toggle-label" class="mobile-only-label">מצב כהה</span>
         </button>
@@ -162,6 +184,9 @@
     <!-- VIEW 1: SEFER READER -->
     <div id="view-reader" class="view-panel active">
       <main class="reader-stage">
+        <div id="reading-progress-bar" class="reading-progress-bar no-print" aria-hidden="true">
+          <div id="reading-progress-fill" class="reading-progress-fill"></div>
+        </div>
         <!-- Study Mode Bar -->
         <div class="study-controls-bar no-print">
           <div class="mode-segmented" role="group" data-i18n-aria="studyModeAria" aria-label="מצב לימוד">
@@ -176,9 +201,13 @@
             </a>
           </div>
           <div class="reader-quick-actions">
+            <button type="button" id="btn-focus-mode" class="subtle-btn desktop-only-btn" aria-pressed="false" data-i18n="focusBtn" data-i18n-title="focusBtnTitle" title="מצב מיקוד: הסתר תוכן עניינים (F)">⤢ מיקוד</button>
+            <button type="button" id="btn-open-shortcuts" class="subtle-btn desktop-only-btn" data-i18n-title="shortcutsBtnTitle" title="קיצורי מקלדת (?)">?</button>
             <button type="button" id="btn-print-maamar" class="subtle-btn" data-i18n="printBtn" data-i18n-title="printBtnTitle" title="הדפס מאמר זה עם מקורותיו כדף חבורה">🖨 הדפס דף לימוד</button>
           </div>
         </div>
+
+        <div id="maamar-mini-outline" class="maamar-mini-outline hidden no-print"></div>
 
         <!-- Classic Sefer Sheet -->
         <article id="sefer-sheet" class="sefer-sheet">
@@ -236,14 +265,19 @@
   <aside id="source-drawer" class="source-drawer hidden no-print" role="dialog" aria-modal="true" aria-labelledby="drawer-title" data-i18n-aria="drawerAria" aria-label="עיין בפנים ופרטי אימות">
     <div class="drawer-header">
       <h3 id="drawer-title">עיין בפנים</h3>
-      <button type="button" id="btn-close-drawer" class="icon-btn" data-i18n-aria="closeAria" aria-label="סגור">✕</button>
+      <div class="drawer-header-actions">
+        <button type="button" id="btn-drawer-prev-cit" class="icon-btn hidden" data-i18n-title="prevCitTitle" data-i18n-aria="prevCitTitle" title="מראה מקום קודם ([)" aria-label="מראה מקום קודם">‹</button>
+        <button type="button" id="btn-drawer-next-cit" class="icon-btn hidden" data-i18n-title="nextCitTitle" data-i18n-aria="nextCitTitle" title="מראה מקום הבא (])" aria-label="מראה מקום הבא">›</button>
+        <button type="button" id="btn-drawer-dock" class="icon-btn dock-only-btn" aria-pressed="false" data-i18n-title="dockDrawerTitle" data-i18n-aria="dockDrawerTitle" title="הצמד חלונית לצד הדף" aria-label="הצמד חלונית לצד הדף">📌</button>
+        <button type="button" id="btn-close-drawer" class="icon-btn" data-i18n-aria="closeAria" aria-label="סגור">✕</button>
+      </div>
     </div>
     <div id="drawer-body" class="drawer-body"></div>
   </aside>
 
-  <!-- Provenance & Blind Verification Modal -->
+  <!-- Provenance, Search, Study Hub, Print & Shortcuts Modal -->
   <div id="modal-backdrop" class="modal-backdrop hidden no-print">
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+    <div id="modal-card" class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
       <div class="modal-header">
         <h3 id="modal-heading" data-i18n="modalHeading">על המהדורה ומנגנון האימות העיוור</h3>
         <button type="button" id="btn-close-modal" class="icon-btn" data-i18n-aria="closeAria" aria-label="סגור">✕</button>
@@ -252,6 +286,10 @@
     </div>
   </div>
 
+  <div id="display-prefs-popover" class="display-prefs-popover hidden no-print" role="dialog" aria-label="הגדרות תצוגה"></div>
+  <div id="preview-popover" class="preview-popover hidden no-print" role="tooltip"></div>
+  <div id="selection-toolbar" class="selection-toolbar hidden no-print"></div>
+  <div id="toast-banner" class="toast-banner hidden no-print" role="status" aria-live="polite"></div>
   <div id="rt-popover" class="rt-popover hidden no-print" role="tooltip" dir="rtl"></div>
   <script type="module" src="/app.js"></script>
 </body>

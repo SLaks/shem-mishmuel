@@ -9,6 +9,25 @@ import {
   parseRevealedParam,
   serializeRevealedSet,
 } from "./router.js";
+import { attachBottomSheetSwipe } from "./bottom-sheet.js";
+import {
+  isMaamarLearned,
+  toggleMaamarLearned,
+  getLearnedSet,
+  getBookmarks,
+  isSegmentBookmarked,
+  toggleSegmentBookmark,
+  getAllNotes,
+  getSegmentNote,
+  saveSegmentNote,
+  getSegmentHighlights,
+  addSegmentHighlight,
+  removeSegmentHighlight,
+  getLastRead,
+  setLastRead,
+  exportStudyData,
+  importStudyData,
+} from "./study-store.js";
 
 const BASE_PATH = ((typeof import.meta !== "undefined" && import.meta.env?.BASE_URL) || "/").replace(/\/+$/, "");
 const APP_BASE_URL = new URL(`${BASE_PATH}/`, window.location.origin);
@@ -50,8 +69,27 @@ const savedFontScale = (() => {
   }
 })();
 
+const savedPref = (key, allowed, fallback) => {
+  try {
+    const v = localStorage.getItem(key);
+    return allowed.includes(v) ? v : fallback;
+  } catch {
+    return fallback;
+  }
+};
+
+const savedBoolPref = (key, fallback = false) => {
+  try {
+    const v = localStorage.getItem(key);
+    return v === null ? fallback : v === "true";
+  } catch {
+    return fallback;
+  }
+};
+
 const THEME_COLORS = {
   light: "#f6f1e7",
+  sepia: "#f2e7d3",
   dark: "#1b1916",
 };
 
@@ -81,12 +119,20 @@ const state = {
   showNikud: savedNikud,
   showPunct: savedPunct,
   fontScale: savedFontScale,
+  fontFamily: savedPref("sm_font_family", ["sbl", "david", "frank"], "sbl"),
+  density: savedPref("sm_density", ["compact", "standard", "spacious"], "standard"),
+  inlineRt: savedBoolPref("sm_inline_rt", false),
+  quietMarkup: savedBoolPref("sm_quiet_markup", false),
+  focusMode: savedBoolPref("sm_focus_mode", false),
+  isDrawerDocked: savedBoolPref("sm_drawer_docked", false),
   currentMaamarId: null,
   currentMaamar: null,
   currentSegIndex: null,
   currentSubSegIndex: null,
   highlightedKushyaId: null,
   kinyanRevealed: new Set(),
+  openNoteSegs: new Set(),
+  returnTrail: [],
 
   activeDrawerCit: null,
   activeDrawerFootnoteNum: null,
@@ -95,6 +141,8 @@ const state = {
   activeDrawerParallel: null,
   iyunStreamFilter: "all",
   isProvenanceModalOpen: false,
+  activeModalType: null, // null | "provenance" | "search" | "print" | "study" | "shortcuts"
+  studyHubTab: "bookmarks",
 
   topicSubtab: "concepts",
   topicQuery: "",
@@ -340,6 +388,76 @@ const UI_STRINGS = {
     statBlindParallels: "השוואות חסידות שאושרו עיוורת:",
     statRejectedParallels: "השוואות שטחיות/מסיחים שנפסלו:",
     statVerifiedThemes: "חבורות נושאיות מאומתות:",
+
+    // Reading Experience Enhancements
+    searchBtnShort: "חיפוש",
+    searchBtnTitle: "חיפוש מלא בספר (Ctrl+K)",
+    studyHubBtnShort: "הלימוד שלי",
+    studyHubBtnTitle: "סימניות, הערות אישיות ומעקב לימוד",
+    displayPrefsTitle: "הגדרות תצוגה, גופן, ר״ת ושוליים",
+    focusBtn: "⤢ מיקוד",
+    focusBtnTitle: "מצב מיקוד: הסתר תוכן עניינים (F)",
+    shortcutsBtnTitle: "קיצורי מקלדת (?)",
+    prevCitTitle: "מראה מקום קודם ([)",
+    nextCitTitle: "מראה מקום הבא (])",
+    dockDrawerTitle: "הצמד חלונית לצד הדף",
+    themeSepiaShort: "ספיה",
+    markLearned: "סמן כנלמד",
+    learnedBadge: "✓ נלמד",
+    returnToLabel: "↩ חזרה אל:",
+    continueReadingLabel: "המשך לימוד:",
+    kinyanRevealAll: "חשוף הכל",
+    kinyanResetAll: "אפס",
+    kinyanPinnedPrefix: "קושיה מרכזית:",
+    copyWithCitBtn: "📋 העתק עם מקור",
+    highlightBtn: "🖍 הדגש",
+    personalNoteBtn: "📝 הערה",
+    bookmarkBtn: "🔖 סימניה",
+    copiedToast: "הועתק ללוח עם מראה מקום",
+    highlightAddedToast: "ההדגשה נשמרה",
+    noteSavedToast: "ההערה נשמרה",
+    bookmarkAddedToast: "הסימניה נוספה",
+    bookmarkRemovedToast: "הסימניה הוסרה",
+    personalNoteTitle: "הערה אישית לקטע",
+    personalNotePlaceholder: "כתוב כאן חידוש, הערה או שאלה אישית לקטע זה...",
+    saveBtn: "שמור",
+    deleteBtn: "מחק",
+    cancelBtn: "ביטול",
+    searchModalTitle: "חיפוש מלא בגוף הספר",
+    searchModalPlaceholder: "הקלד מילה או ביטוי (ללא צורך בניקוד)...",
+    searchLoadingCorpus: (done, total) => `טוען מאמרים לחיפוש (${done}/${total})...`,
+    searchNoResults: "לא נמצאו תוצאות מתאימות.",
+    searchResultCount: (n) => `נמצאו ${n} תוצאות`,
+    printModalTitle: "אפשרויות הדפסת דף לימוד",
+    printOptMavo: "כלול מבוא, קושיות ויסוד",
+    printOptGlosses: "כלול כותרות צד וביאורי מונחים",
+    printOptHearot: "כלול מראי מקומות (הערות)",
+    printOptIyunim: "כלול עיונים והשוואות",
+    printOptNotes: "כלול הערות אישיות",
+    printOptTwoCol: "פריסה בשני טורים (צורת דף)",
+    printDoBtn: "🖨 הדפס עכשיו",
+    studyHubTitle: "הלימוד שלי — סימניות, הערות ומעקב",
+    studyTabBookmarks: "סימניות",
+    studyTabNotes: "הערות אישיות",
+    studyTabLearned: "מעקב לימוד",
+    studyTabBackup: "גיבוי ואופליין",
+    exportJsonBtn: "⬇ ייצוא JSON",
+    importJsonBtn: "⬆ ייבוא JSON",
+    cacheOfflineBtn: "📥 הורד את כל הספר לקריאה אופליין",
+    cacheOfflineProgress: (d, t) => `מוריד מאמרים למטמון אופליין (${d}/${t})...`,
+    cacheOfflineDone: "כל המאמרים נשמרו לקריאה אופליין!",
+    shortcutsModalTitle: "קיצורי מקלדת",
+    prefsThemeLabel: "ערכת צבעים",
+    prefsThemeLight: "קלף",
+    prefsThemeSepia: "ספיה",
+    prefsThemeDark: "כהה",
+    prefsFontLabel: "גופן המקור",
+    prefsDensityLabel: "מרווח ורוחב",
+    prefsDensityCompact: "צפוף",
+    prefsDensityStandard: "רגיל",
+    prefsDensitySpacious: "מרווח",
+    prefsInlineRt: "פתיחת ר״ת בגוף הטקסט",
+    prefsQuietMarkup: "מצב דף חלק (הדגשה במעבר עכבר)",
   },
 
   en: {
@@ -565,6 +683,76 @@ const UI_STRINGS = {
     statBlindParallels: "Blind-Verified Chassidic Parallels:",
     statRejectedParallels: "Weak Parallels & Decoys Rejected:",
     statVerifiedThemes: "Verified Thematic Pathways:",
+
+    // Reading Experience Enhancements
+    searchBtnShort: "Search",
+    searchBtnTitle: "Full-Text Corpus Search (Ctrl+K)",
+    studyHubBtnShort: "My Study",
+    studyHubBtnTitle: "Bookmarks, Personal Notes & Study Tracker",
+    displayPrefsTitle: "Display, Typeface, Abbreviations & Density",
+    focusBtn: "⤢ Focus",
+    focusBtnTitle: "Focus Mode: Collapse Table of Contents (F)",
+    shortcutsBtnTitle: "Keyboard Shortcuts (?)",
+    prevCitTitle: "Previous Citation ([)",
+    nextCitTitle: "Next Citation (])",
+    dockDrawerTitle: "Dock Pane Side-by-Side",
+    themeSepiaShort: "Sepia",
+    markLearned: "Mark Learned",
+    learnedBadge: "✓ Learned",
+    returnToLabel: "↩ Return to:",
+    continueReadingLabel: "Continue reading:",
+    kinyanRevealAll: "Reveal All",
+    kinyanResetAll: "Reset",
+    kinyanPinnedPrefix: "Active Kushya:",
+    copyWithCitBtn: "📋 Copy with Citation",
+    highlightBtn: "🖍 Highlight",
+    personalNoteBtn: "📝 Note",
+    bookmarkBtn: "🔖 Bookmark",
+    copiedToast: "Copied passage with citation",
+    highlightAddedToast: "Highlight saved",
+    noteSavedToast: "Personal note saved",
+    bookmarkAddedToast: "Bookmark added",
+    bookmarkRemovedToast: "Bookmark removed",
+    personalNoteTitle: "Personal Margin Note",
+    personalNotePlaceholder: "Write a personal hiddush, question, or note on this segment...",
+    saveBtn: "Save",
+    deleteBtn: "Delete",
+    cancelBtn: "Cancel",
+    searchModalTitle: "Full-Text Sefer Search",
+    searchModalPlaceholder: "Search Hebrew words or phrases (nikud-insensitive)...",
+    searchLoadingCorpus: (done, total) => `Loading discourses for search (${done}/${total})...`,
+    searchNoResults: "No matching passages found.",
+    searchResultCount: (n) => `Found ${n} matches`,
+    printModalTitle: "Study Sheet Print Options",
+    printOptMavo: "Include Mavo, Questions & Core Yesod",
+    printOptGlosses: "Include Marginal & Phrase Glosses",
+    printOptHearot: "Include Sources & Footnotes (He'arot)",
+    printOptIyunim: "Include Chassidic Parallels (Iyunim)",
+    printOptNotes: "Include Personal Notes",
+    printOptTwoCol: "Two-column sefer layout",
+    printDoBtn: "🖨 Print Now",
+    studyHubTitle: "My Study — Bookmarks, Notes & Progress",
+    studyTabBookmarks: "Bookmarks",
+    studyTabNotes: "Notes",
+    studyTabLearned: "Progress",
+    studyTabBackup: "Backup & Offline",
+    exportJsonBtn: "⬇ Export JSON",
+    importJsonBtn: "⬆ Import JSON",
+    cacheOfflineBtn: "📥 Download All for Offline Reading",
+    cacheOfflineProgress: (d, t) => `Caching discourses for offline (${d}/${t})...`,
+    cacheOfflineDone: "All discourses cached for offline reading!",
+    shortcutsModalTitle: "Keyboard Shortcuts",
+    prefsThemeLabel: "Color Theme",
+    prefsThemeLight: "Parchment",
+    prefsThemeSepia: "Sepia",
+    prefsThemeDark: "Dark",
+    prefsFontLabel: "Makor Typeface",
+    prefsDensityLabel: "Spacing & Width",
+    prefsDensityCompact: "Compact",
+    prefsDensityStandard: "Standard",
+    prefsDensitySpacious: "Spacious",
+    prefsInlineRt: "Expand Abbreviations Inline",
+    prefsQuietMarkup: "Quiet Markup (Reveal on Hover)",
   },
 };
 
@@ -1317,28 +1505,170 @@ async function fetchJson(url) {
   return res.json();
 }
 
+function stripNikudStr(str) {
+  return String(str || "").replace(/[\u0591-\u05C7]/g, "");
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("toast-banner");
+  if (!el) return;
+  el.textContent = msg;
+  el.setAttribute("dir", uiDir());
+  el.classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add("hidden"), 2300);
+}
+
+function applyDisplayPrefs() {
+  const root = document.documentElement;
+  root.setAttribute("data-font", state.fontFamily);
+  root.setAttribute("data-density", state.density);
+  if (state.inlineRt) root.setAttribute("data-inline-rt", "true");
+  else root.removeAttribute("data-inline-rt");
+  if (state.quietMarkup) root.setAttribute("data-quiet-markup", "true");
+  else root.removeAttribute("data-quiet-markup");
+  if (state.focusMode) root.setAttribute("data-focus-mode", "true");
+  else root.removeAttribute("data-focus-mode");
+
+  const focusBtn = document.getElementById("btn-focus-mode");
+  if (focusBtn) {
+    focusBtn.classList.toggle("active", state.focusMode);
+    focusBtn.setAttribute("aria-pressed", String(state.focusMode));
+  }
+  const ws = document.getElementById("workspace");
+  if (ws) ws.setAttribute("data-focus", String(state.focusMode));
+}
+
+function toggleFocusMode() {
+  state.focusMode = !state.focusMode;
+  try {
+    localStorage.setItem("sm_focus_mode", String(state.focusMode));
+  } catch {
+    // ignore
+  }
+  applyDisplayPrefs();
+}
+
+function updateReadingProgress() {
+  const fill = document.getElementById("reading-progress-fill");
+  const sheet = document.getElementById("sefer-sheet");
+  if (!fill || !sheet || state.activeView !== "reader") return;
+  const rect = sheet.getBoundingClientRect();
+  const total = Math.max(1, sheet.offsetHeight - window.innerHeight * 0.55);
+  const scrolled = Math.max(0, -rect.top + 80);
+  const pct = Math.min(100, Math.max(0, Math.round((scrolled / total) * 100)));
+  fill.style.width = `${pct}%`;
+}
+
+function renderMiniOutline() {
+  const el = document.getElementById("maamar-mini-outline");
+  const m = state.currentMaamar;
+  if (!el) return;
+  if (!m || state.activeView !== "reader") {
+    el.classList.add("hidden");
+    return;
+  }
+  el.classList.remove("hidden");
+  const dict = t();
+  const dirAttr = uiDirAttr();
+  const bodySegs = (m.segments || []).filter((s) => !(s.discourse_role === "year_header" && s.source_raw.length < 40));
+  const activeSeg = bodySegs.find((s) => s.seg_index === state.currentSegIndex) || bodySegs[0];
+  const activeStep = activeSeg?.step_he ? activeSeg.step_he : "";
+  const learned = isMaamarLearned(m.maamar_id);
+
+  const pillsHtml = [
+    `<button type="button" class="mini-pill" data-jump-target=".mavo-box">${isEn() ? "Mavo" : "מבוא"}</button>`,
+    ...bodySegs.slice(0, 12).map((s) => {
+      const lbl = isEn() ? String(s.seg_index) : intToGematria(s.seg_index);
+      const isAct = s.seg_index === state.currentSegIndex ? " active" : "";
+      return `<button type="button" class="mini-pill${isAct}" data-jump-seg="${s.seg_index}">${esc(lbl)}</button>`;
+    }),
+    `<button type="button" class="mini-pill" data-jump-target=".hearot-section">${isEn() ? "Sources" : "הערות"}</button>`,
+    (m.parallels || []).some((p) => (p.tier || "iyun") === "iyun")
+      ? `<button type="button" class="mini-pill" data-jump-target=".iyunim-section">${isEn() ? "Iyunim" : "עיונים"}</button>`
+      : "",
+  ]
+    .filter(Boolean)
+    .join("");
+
+  el.innerHTML = `
+    <div class="mini-outline-pills" ${dirAttr}>${pillsHtml}</div>
+    ${activeStep ? `<div class="mini-outline-step" dir="rtl" title="${esc(activeStep)}">${esc(activeStep)}</div>` : ""}
+    <div class="mini-outline-actions" ${dirAttr}>
+      <button type="button" id="btn-toggle-learned" class="learned-toggle-btn${learned ? " is-learned" : ""}" aria-pressed="${learned}">
+        ${esc(learned ? dict.learnedBadge : dict.markLearned)}
+      </button>
+    </div>
+  `;
+}
+
+function syncDrawerDockLayout() {
+  const ws = document.getElementById("workspace");
+  const drawer = document.getElementById("source-drawer");
+  const backdrop = document.getElementById("drawer-backdrop");
+  const dockBtn = document.getElementById("btn-drawer-dock");
+  const isOpen = drawer && !drawer.classList.contains("hidden");
+  const canDock = window.innerWidth >= 1280 && state.activeView === "reader";
+  const docked = Boolean(isOpen && state.isDrawerDocked && canDock);
+
+  if (ws) ws.classList.toggle("drawer-docked", docked);
+  if (dockBtn) {
+    dockBtn.classList.toggle("active", state.isDrawerDocked);
+    dockBtn.setAttribute("aria-pressed", String(state.isDrawerDocked));
+  }
+  if (backdrop && isOpen) {
+    backdrop.classList.toggle("hidden", docked);
+  }
+  syncBodyScrollLock();
+}
+
+function stepCitationInDrawer(delta) {
+  const m = state.currentMaamar;
+  if (!m) return;
+  const numbered = getNumberedCitations(m);
+  if (!numbered.length) return;
+  let idx = numbered.findIndex((c) => c._num === state.activeDrawerFootnoteNum);
+  if (idx < 0) idx = delta > 0 ? 0 : numbered.length - 1;
+  else idx = (idx + delta + numbered.length) % numbered.length;
+  const target = numbered[idx];
+  if (!target) return;
+  router.navigate(
+    getCurrentStateRoute({
+      maamarId: m.maamar_id,
+      seg: target.seg_index,
+      sub: findSubSegForCitation(m, target),
+      footnote: String(target._num),
+      audit: null,
+      parallel: null,
+    }),
+    { info: { preserveFocus: true } }
+  );
+}
+
 const MOBILE_BREAKPOINT = 980;
 
 function applyTheme(theme, persist = false) {
-  const normalized = theme === "dark" ? "dark" : "light";
+  const normalized = theme === "dark" || theme === "sepia" ? theme : "light";
   document.documentElement.setAttribute("data-theme", normalized);
   const metaTheme = document.getElementById("meta-theme-color");
   if (metaTheme) {
-    metaTheme.setAttribute("content", THEME_COLORS[normalized]);
+    metaTheme.setAttribute("content", THEME_COLORS[normalized] || THEME_COLORS.light);
   }
   const dict = t();
   const iconEl = document.getElementById("theme-toggle-icon");
   const labelEl = document.getElementById("theme-toggle-label");
   if (iconEl) {
-    iconEl.textContent = normalized === "dark" ? "☀" : "☾";
+    iconEl.textContent = normalized === "dark" ? "☀" : normalized === "sepia" ? "◐" : "☾";
   }
   if (labelEl) {
-    labelEl.textContent = normalized === "dark" ? dict.themeLightShort : dict.themeDarkShort;
+    labelEl.textContent =
+      normalized === "dark" ? dict.themeLightShort : normalized === "sepia" ? dict.themeSepiaShort : dict.themeDarkShort;
     labelEl.setAttribute("dir", uiDir());
   }
   if (!iconEl && !labelEl) {
     const btn = document.getElementById("btn-theme-toggle");
-    if (btn) btn.textContent = normalized === "dark" ? "☀" : "☾";
+    if (btn) btn.textContent = normalized === "dark" ? "☀" : normalized === "sepia" ? "◐" : "☾";
   }
   if (persist) {
     try {
@@ -1582,10 +1912,13 @@ function syncBodyScrollLock() {
   const tocOpen =
     window.innerWidth <= MOBILE_BREAKPOINT &&
     Boolean(document.getElementById("toc-sidebar")?.classList.contains("open"));
-  const drawerOpen = Boolean(
-    document.getElementById("source-drawer") &&
-      !document.getElementById("source-drawer").classList.contains("hidden")
-  );
+  const drawerDocked = Boolean(document.getElementById("workspace")?.classList.contains("drawer-docked"));
+  const drawerOpen =
+    !drawerDocked &&
+    Boolean(
+      document.getElementById("source-drawer") &&
+        !document.getElementById("source-drawer").classList.contains("hidden")
+    );
   const modalOpen = Boolean(
     document.getElementById("modal-backdrop") &&
       !document.getElementById("modal-backdrop").classList.contains("hidden")
@@ -2265,7 +2598,14 @@ function applyRoute(route, navCtx = {}) {
 
       const nextRevealed = parseRevealedParam(route.revealed);
       const maamarChanged = maamarId !== prevMaamarId;
-      if (maamarChanged) state.iyunStreamFilter = "all";
+      if (maamarChanged) {
+        state.iyunStreamFilter = "all";
+        if (prevMaamarId && info?.source !== "return-trail" && !info?.isInitial) {
+          const prevTitle = state.tocById[prevMaamarId]?.header_he || prevMaamarId;
+          state.returnTrail.push({ maamarId: prevMaamarId, seg: prevSeg, sub: prevSub, titleHe: prevTitle });
+          if (state.returnTrail.length > 6) state.returnTrail.shift();
+        }
+      }
       const tocChanged = maamarChanged || route.axis !== state.tocAxis || route.q !== state.tocQuery;
       const sheetChanged =
         maamarChanged ||
@@ -2310,6 +2650,12 @@ function applyRoute(route, navCtx = {}) {
 
       if (maamarId && state.maamarCache[maamarId]) {
         state.currentMaamar = state.maamarCache[maamarId];
+        setLastRead({
+          maamarId,
+          segIndex: route.seg || 1,
+          subIndex: route.sub || null,
+          titleHe: tocEntry?.header_he || state.currentMaamar.header_he || "",
+        });
       }
 
       if (sheetChanged || maamarChanged || !document.getElementById("sefer-sheet")?.querySelector(".running-folio-head")) {
@@ -2317,6 +2663,9 @@ function applyRoute(route, navCtx = {}) {
         renderSeferSheet();
       }
       syncActiveSegmentHighlight(route.seg, route.sub);
+      renderMiniOutline();
+      updateReadingProgress();
+      syncDrawerDockLayout();
 
       state.lastReaderRoute = {
         ...route,
@@ -2512,9 +2861,23 @@ async function init() {
   }
 
   applyStaticUiLanguage();
+  applyDisplayPrefs();
   syncTopBarHeight();
   syncMobileTocA11y();
   bindGlobalEvents();
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+    navigator.serviceWorker.addEventListener("message", (event) => {
+      if (event.data?.type === "OFFLINE_CACHE_PROGRESS") {
+        const el = document.getElementById("offline-cache-status");
+        const { done, total } = event.data;
+        if (el) {
+          el.textContent =
+            done >= total ? t().cacheOfflineDone : t().cacheOfflineProgress(done, total);
+        }
+      }
+    });
+  }
   const topBarEl = document.querySelector(".top-bar");
   if (topBarEl && typeof ResizeObserver === "function") {
     new ResizeObserver(() => syncTopBarHeight()).observe(topBarEl);
@@ -2650,11 +3013,18 @@ function renderMaamarLinkHtml(entry) {
   const dirAttr = uiDirAttr();
   const occUi = formatOccasionUi(entry.occasion_label_he || entry.year_he, entry.year_numeric);
   const href = buildMaamarUrl(entry.maamar_id);
+  const learned = isMaamarLearned(entry.maamar_id);
+  const bookmarked = getBookmarks().some((b) => b.maamarId === entry.maamar_id);
+  const badgesHtml =
+    learned || bookmarked
+      ? `<span class="toc-status-badges">${learned ? `<span class="toc-learned-mark" title="${esc(dict.learnedBadge)}">✓</span>` : ""}${bookmarked ? `<span class="toc-bookmark-mark" title="${esc(dict.bookmarkBtn)}">🔖</span>` : ""}</span>`
+      : "";
   return `
     <a class="toc-maamar-btn ${isActive}" href="${esc(href)}" data-mid="${esc(entry.maamar_id)}"${isActive ? ' aria-current="page"' : ""}>
       <div class="toc-maamar-top" ${dirAttr}>
         <span class="toc-occ-pill" ${dirAttr}>${esc(occUi)}</span>
         <span class="toc-meta-mini" ${dirAttr}>${esc(dict.tocItemMeta(entry.stats.estimated_minutes, entry.stats.citation_count))}</span>
+        ${badgesHtml}
       </div>
       <div class="toc-maamar-header" dir="rtl">${esc(entry.header_he)}</div>
       <div class="toc-maamar-dh" ${dirAttr}>
@@ -2672,6 +3042,16 @@ function renderToc() {
   const dirAttr = uiDirAttr();
   const q = state.tocQuery.trim();
   let html = "";
+  const lastRead = getLastRead();
+  if (!q && lastRead && lastRead.maamarId && lastRead.maamarId !== state.currentMaamarId && state.tocById[lastRead.maamarId]) {
+    const lrHref = buildMaamarUrl(lastRead.maamarId, lastRead.segIndex, lastRead.subIndex);
+    html += `
+      <div class="continue-reading-banner" ${dirAttr} style="margin:0.45rem 0.45rem 0.6rem;">
+        <span>${esc(dict.continueReadingLabel)}</span>
+        <a class="continue-reading-link" href="${esc(lrHref)}" dir="rtl">${esc(lastRead.titleHe || lastRead.maamarId)}</a>
+      </div>
+    `;
+  }
 
   if (state.tocAxis === "parsha") {
     for (const vol of state.toc.volumes || []) {
@@ -2952,7 +3332,11 @@ function renderAnnotatedMakorHtml(
     if (rt) {
       addRtTab = !seenRtTab.has(rt._rtId);
       if (addRtTab) seenRtTab.add(rt._rtId);
-      innerHtml = `<span class="rt-abbr"${addRtTab ? ' tabindex="0"' : ""} title="" data-rt-id="${esc(rt._rtId)}" data-expanded="${esc(rt.expanded_he)}">${innerHtml}</span>`;
+      const inlineExpHtml =
+        bEnd === rt.char_end && rt.expanded_he
+          ? `<span class="rt-inline-exp" aria-hidden="true">[${esc(rt.expanded_he)}]</span>`
+          : "";
+      innerHtml = `<span class="rt-abbr"${addRtTab ? ' tabindex="0"' : ""} title="" data-rt-id="${esc(rt._rtId)}" data-expanded="${esc(rt.expanded_he)}">${innerHtml}${inlineExpHtml}</span>`;
     }
 
     const gloss = glossSpans.find((g) => g.gs <= bStart && bEnd <= g.ge);
@@ -3380,6 +3764,47 @@ function renderSeferSheet() {
         }
       }
 
+      const isBookmarked = !isYearHdr && isSegmentBookmarked(m.maamar_id, sIdx, null);
+      const segNote = !isYearHdr ? getSegmentNote(m.maamar_id, sIdx) : null;
+      const isNoteOpen = !isYearHdr && state.openNoteSegs.has(`${m.maamar_id}:${sIdx}`);
+      const segHighlights = !isYearHdr ? getSegmentHighlights(m.maamar_id, sIdx) : [];
+
+      let personalHtml = "";
+      if (!isYearHdr && segHighlights.length) {
+        personalHtml += `<div class="seg-highlights-strip no-print" dir="rtl">${segHighlights
+          .map(
+            (h) =>
+              `<span class="seg-highlight-chip">“${esc(h.text)}”<button type="button" class="seg-highlight-del" data-del-highlight-seg="${sIdx}" data-highlight-text="${esc(h.text)}" title="${esc(dict.deleteBtn)}">✕</button></span>`
+          )
+          .join("")}</div>`;
+      }
+      if (!isYearHdr && (isNoteOpen || segNote)) {
+        personalHtml += `
+          <div class="seg-personal-note-box" data-note-seg="${sIdx}" ${dirAttr}>
+            <div class="seg-personal-note-header" ${dirAttr}>
+              <span>📝 ${esc(dict.personalNoteTitle)}</span>
+              ${
+                !isNoteOpen && segNote
+                  ? `<button type="button" class="seg-tool-btn" data-toggle-note-seg="${sIdx}">${esc(isEn() ? "Edit" : "ערוך")}</button>`
+                  : ""
+              }
+            </div>
+            ${
+              isNoteOpen
+                ? `
+              <textarea class="seg-personal-note-textarea" dir="rtl" data-note-input-seg="${sIdx}" placeholder="${esc(dict.personalNotePlaceholder)}">${esc(segNote?.text || "")}</textarea>
+              <div class="seg-personal-note-actions">
+                ${segNote ? `<button type="button" class="subtle-btn" data-delete-note-seg="${sIdx}">${esc(dict.deleteBtn)}</button>` : ""}
+                <button type="button" class="subtle-btn" data-cancel-note-seg="${sIdx}">${esc(dict.cancelBtn)}</button>
+                <button type="button" class="kinyan-reveal-btn" data-save-note-seg="${sIdx}">${esc(dict.saveBtn)}</button>
+              </div>
+            `
+                : `<div class="seg-personal-note-saved" dir="rtl">${esc(segNote.text)}</div>`
+            }
+          </div>
+        `;
+      }
+
       const isActiveSeg = state.currentSegIndex === sIdx && !state.currentSubSegIndex;
       const segHref = router.buildUrl(
         getReaderBaseRoute({
@@ -3401,11 +3826,17 @@ function renderSeferSheet() {
                 <span class="seg-gematria" ${dirAttr}>${esc(segNumDisplay)}</span>
                 <span class="seg-role-tag" ${dirAttr}>${esc(roleMap[seg.discourse_role] || seg.discourse_role)}</span>
               </a>
+              <div class="seg-gutter-tools no-print" ${dirAttr}>
+                <button type="button" class="seg-tool-btn${isBookmarked ? " active" : ""}" data-bookmark-seg="${sIdx}" title="${esc(dict.bookmarkBtn)}" aria-label="${esc(dict.bookmarkBtn)}">🔖</button>
+                <button type="button" class="seg-tool-btn${segNote || isNoteOpen ? " active" : ""}" data-toggle-note-seg="${sIdx}" title="${esc(dict.personalNoteBtn)}" aria-label="${esc(dict.personalNoteBtn)}">📝</button>
+                <button type="button" class="seg-tool-btn" data-copy-seg="${sIdx}" title="${esc(dict.copyWithCitBtn)}" aria-label="${esc(dict.copyWithCitBtn)}">📋</button>
+              </div>
               <a class="ext-link no-print" ${dirAttr} style="font-size:0.7rem;" href="https://www.sefaria.org/${esc(seg.sefaria_segment_ref.replace(/ /g, "_").replace(/:/g, "."))}" target="_blank" rel="noopener" title="${esc(dict.sefariaSegTitle)}">${esc(dict.sefariaSegLink)}</a>
             </div>
           `
           }
           ${bodyHtml}
+          ${personalHtml}
         </div>
       `;
     })
@@ -3647,7 +4078,35 @@ function renderSeferSheet() {
       ? `<span class="occ-chip sibling" ${dirAttr}>${esc(dict.chapterSiblingBadge(m.provenance.maamar_index_in_chapter, m.provenance.chapter_maamar_count))}</span>`
       : "";
 
+  const lastTrail = state.returnTrail.length ? state.returnTrail[state.returnTrail.length - 1] : null;
+  const returnTrailHtml = lastTrail
+    ? `
+      <div class="return-trail-bar no-print" ${dirAttr}>
+        <span>${esc(dict.returnToLabel)} <a href="${esc(buildMaamarUrl(lastTrail.maamarId, lastTrail.seg, lastTrail.sub))}" class="return-trail-btn" data-return-trail="1" dir="rtl">${esc(lastTrail.titleHe)}</a></span>
+        <button type="button" class="seg-tool-btn" data-clear-trail="1" aria-label="${esc(dict.cancelBtn)}">✕</button>
+      </div>
+    `
+    : "";
+
+  const pinnedKushya = activeKushya || (m.mavo.kushyos || [])[0] || null;
+  const kinyanToolbarHtml = isKinyan
+    ? `
+      <div class="kinyan-toolbar-strip no-print" ${dirAttr}>
+        ${
+          pinnedKushya
+            ? `<div class="kinyan-pinned-kushya" dir="rtl"><strong>${esc(dict.kinyanPinnedPrefix)}</strong> ${esc(pinnedKushya.question_he)}</div>`
+            : `<div class="kinyan-pinned-kushya" ${dirAttr}>${esc(dict.modeKinyan)}</div>`
+        }
+        <div class="kinyan-toolbar-btns">
+          <button type="button" class="subtle-btn" data-kinyan-action="reveal-all">${esc(dict.kinyanRevealAll)}</button>
+          <button type="button" class="subtle-btn" data-kinyan-action="reset">${esc(dict.kinyanResetAll)}</button>
+        </div>
+      </div>
+    `
+    : "";
+
   sheet.innerHTML = `
+    ${returnTrailHtml}
     <div class="running-folio-head" ${dirAttr}>
       <span ${dirAttr}>${esc(folioRight)}</span>
       <span class="folio-center-title" ${dirAttr}>${esc(dict.folioCenterTitle)}</span>
@@ -3665,6 +4124,7 @@ function renderSeferSheet() {
     </header>
 
     ${mavoHtml}
+    ${kinyanToolbarHtml}
 
     <div class="segments-stream">
       ${segmentsHtml}
@@ -4099,9 +4559,7 @@ function renderUnavailableCitationDrawer(cit, unres) {
     }
   `;
 
-  backdrop.classList.remove("hidden");
-  drawer.classList.remove("hidden");
-  syncBodyScrollLock();
+  openDrawerDom(true);
 }
 
 function renderCitationDrawer(cit) {
@@ -4270,9 +4728,7 @@ function renderCitationDrawer(cit) {
     }
   `;
 
-  backdrop.classList.remove("hidden");
-  drawer.classList.remove("hidden");
-  syncBodyScrollLock();
+  openDrawerDom(true);
 }
 
 function renderParallelDrawer(par) {
@@ -4376,9 +4832,7 @@ function renderParallelDrawer(par) {
     </div>
   `;
 
-  backdrop.classList.remove("hidden");
-  drawer.classList.remove("hidden");
-  syncBodyScrollLock();
+  openDrawerDom(true);
 }
 
 function renderAuditDrawer(auditId) {
@@ -4436,9 +4890,19 @@ function renderAuditDrawer(auditId) {
       ${ev.notes ? `<p dir="rtl" style="color:var(--ink-muted);font-size:0.9rem;">${esc(ev.notes)}</p>` : ""}
     `;
   }
-  backdrop.classList.remove("hidden");
-  drawer.classList.remove("hidden");
-  syncBodyScrollLock();
+  openDrawerDom(true);
+}
+
+function openDrawerDom(isCitation = false) {
+  const drawer = document.getElementById("source-drawer");
+  const backdrop = document.getElementById("drawer-backdrop");
+  const prevBtn = document.getElementById("btn-drawer-prev-cit");
+  const nextBtn = document.getElementById("btn-drawer-next-cit");
+  if (prevBtn) prevBtn.classList.toggle("hidden", !isCitation);
+  if (nextBtn) nextBtn.classList.toggle("hidden", !isCitation);
+  backdrop?.classList.remove("hidden");
+  drawer?.classList.remove("hidden");
+  syncDrawerDockLayout();
 }
 
 function closeDrawerDom() {
@@ -4451,7 +4915,7 @@ function closeDrawerDom() {
   drawer.classList.add("hidden");
   drawer.classList.remove("is-unavailable");
   document.getElementById("drawer-backdrop").classList.add("hidden");
-  syncBodyScrollLock();
+  syncDrawerDockLayout();
 }
 
 /* ==========================================================================
@@ -5082,7 +5546,9 @@ function renderProvenanceModal() {
     `
     : "";
 
+  document.getElementById("modal-heading").textContent = dict.modalHeading;
   document.getElementById("modal-heading").setAttribute("dir", uiDir());
+  state.activeModalType = "provenance";
   document.getElementById("modal-body").innerHTML = `
     <p ${dirAttr}>${esc(disclosureText)}</p>
     <div class="yesod-card" ${dirAttr} style="margin:1rem 0;">
@@ -5109,8 +5575,406 @@ function renderProvenanceModal() {
 
 function closeProvenanceModalDom() {
   state.isProvenanceModalOpen = false;
+  state.activeModalType = null;
   document.getElementById("modal-backdrop").classList.add("hidden");
   syncBodyScrollLock();
+}
+
+function closeActiveModal() {
+  if (state.isProvenanceModalOpen) {
+    router.navigate(getCurrentStateRoute({ modal: null }), { info: { preserveFocus: true } });
+    return;
+  }
+  closeProvenanceModalDom();
+}
+
+function openModalShell(type, titleText) {
+  state.activeModalType = type;
+  const heading = document.getElementById("modal-heading");
+  if (heading) {
+    heading.textContent = titleText;
+    heading.setAttribute("dir", uiDir());
+  }
+  document.getElementById("modal-backdrop")?.classList.remove("hidden");
+  syncBodyScrollLock();
+}
+
+async function openSearchModal() {
+  const dict = t();
+  const dirAttr = uiDirAttr();
+  openModalShell("search", dict.searchModalTitle);
+  const body = document.getElementById("modal-body");
+  body.innerHTML = `
+    <input type="search" id="fulltext-search-input" class="search-modal-input" ${dirAttr} placeholder="${esc(dict.searchModalPlaceholder)}" autocomplete="off" />
+    <div id="fulltext-search-status" class="toc-meta-mini" ${dirAttr} style="margin-bottom:0.65rem;"></div>
+    <div id="fulltext-search-results" class="search-results-list"></div>
+  `;
+  const input = document.getElementById("fulltext-search-input");
+  const statusEl = document.getElementById("fulltext-search-status");
+  const resultsEl = document.getElementById("fulltext-search-results");
+  setTimeout(() => input?.focus(), 40);
+
+  const missing = state.flatTocList.filter((e) => !state.maamarCache[e.maamar_id]);
+  if (missing.length) {
+    let done = 0;
+    const total = missing.length;
+    statusEl.textContent = dict.searchLoadingCorpus(done, total);
+    let idx = 0;
+    const worker = async () => {
+      while (idx < missing.length) {
+        const entry = missing[idx++];
+        state.maamarCache[entry.maamar_id] = await fetchJson(dataUrl(entry.shard_path));
+        done++;
+        if (done % 12 === 0 || done === total) {
+          statusEl.textContent = dict.searchLoadingCorpus(done, total);
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: 12 }, worker));
+  }
+  statusEl.textContent = "";
+
+  const runSearch = () => {
+    const rawQ = (input?.value || "").trim();
+    const normQ = stripNikudStr(rawQ).toLowerCase();
+    if (normQ.length < 2) {
+      resultsEl.innerHTML = "";
+      statusEl.textContent = "";
+      return;
+    }
+    const matches = [];
+    for (const entry of state.flatTocList) {
+      const m = state.maamarCache[entry.maamar_id];
+      if (!m) continue;
+      for (const seg of m.segments || []) {
+        const hay = stripNikudStr(seg.source_raw || "");
+        const idx = hay.toLowerCase().indexOf(normQ);
+        if (idx >= 0) {
+          const start = Math.max(0, idx - 45);
+          const end = Math.min(hay.length, idx + normQ.length + 75);
+          const before = hay.slice(start, idx);
+          const hit = hay.slice(idx, idx + normQ.length);
+          const after = hay.slice(idx + normQ.length, end);
+          matches.push({
+            maamarId: m.maamar_id,
+            titleHe: m.title.header_he,
+            segIndex: seg.seg_index,
+            snippetHtml: `${start > 0 ? "..." : ""}${esc(before)}<mark>${esc(hit)}</mark>${esc(after)}${end < hay.length ? "..." : ""}`,
+          });
+          if (matches.length >= 60) break;
+        }
+      }
+      if (matches.length >= 60) break;
+    }
+    statusEl.textContent = matches.length ? dict.searchResultCount(matches.length) : dict.searchNoResults;
+    resultsEl.innerHTML = matches
+      .map(
+        (r) => `
+      <a class="search-result-card" href="${esc(buildMaamarUrl(r.maamarId, r.segIndex))}" data-search-jump="1">
+        <div class="search-result-meta" dir="rtl">${esc(r.titleHe)} · ${isEn() ? `Seg. ${r.segIndex}` : intToGematria(r.segIndex)}</div>
+        <div class="search-result-snippet" dir="rtl">${r.snippetHtml}</div>
+      </a>
+    `
+      )
+      .join("");
+  };
+
+  input?.addEventListener("input", runSearch);
+}
+
+function openPrintModal() {
+  const dict = t();
+  const dirAttr = uiDirAttr();
+  openModalShell("print", dict.printModalTitle);
+  const body = document.getElementById("modal-body");
+  body.innerHTML = `
+    <div class="print-options-list" ${dirAttr}>
+      <label class="print-opt-item"><input type="checkbox" id="popt-mavo" checked /> ${esc(dict.printOptMavo)}</label>
+      <label class="print-opt-item"><input type="checkbox" id="popt-glosses" checked /> ${esc(dict.printOptGlosses)}</label>
+      <label class="print-opt-item"><input type="checkbox" id="popt-hearot" checked /> ${esc(dict.printOptHearot)}</label>
+      <label class="print-opt-item"><input type="checkbox" id="popt-iyunim" checked /> ${esc(dict.printOptIyunim)}</label>
+      <label class="print-opt-item"><input type="checkbox" id="popt-notes" checked /> ${esc(dict.printOptNotes)}</label>
+      <label class="print-opt-item"><input type="checkbox" id="popt-twocol" /> ${esc(dict.printOptTwoCol)}</label>
+    </div>
+    <button type="button" id="btn-confirm-print" class="kinyan-reveal-btn">${esc(dict.printDoBtn)}</button>
+  `;
+  document.getElementById("btn-confirm-print")?.addEventListener("click", () => {
+    const b = document.body;
+    b.classList.toggle("print-no-mavo", !document.getElementById("popt-mavo")?.checked);
+    b.classList.toggle("print-no-glosses", !document.getElementById("popt-glosses")?.checked);
+    b.classList.toggle("print-no-hearot", !document.getElementById("popt-hearot")?.checked);
+    b.classList.toggle("print-no-iyunim", !document.getElementById("popt-iyunim")?.checked);
+    b.classList.toggle("print-no-notes", !document.getElementById("popt-notes")?.checked);
+    b.classList.toggle("print-two-col", Boolean(document.getElementById("popt-twocol")?.checked));
+    closeProvenanceModalDom();
+    setTimeout(() => window.print(), 60);
+  });
+}
+
+function openShortcutsModal() {
+  const dict = t();
+  const dirAttr = uiDirAttr();
+  openModalShell("shortcuts", dict.shortcutsModalTitle);
+  const rows = isEn()
+    ? [
+        ["Ctrl/Cmd + K", "Full-Text Corpus Search"],
+        ["/", "Focus Table of Contents Search"],
+        ["F", "Toggle Focus Mode (Collapse ToC)"],
+        ["J / K", "Next / Previous Segment"],
+        ["Shift + ← / →", "Next / Previous Maamar"],
+        ["[ / ]", "Previous / Next Citation"],
+        ["V", "Reveal Next Segment (Kinyan Mode)"],
+        ["N / P", "Toggle Nikud / Punctuation"],
+        ["T / L", "Cycle Theme / Switch UI Language"],
+        ["?", "Show Keyboard Shortcuts"],
+      ]
+    : [
+        ["Ctrl/Cmd + K", "חיפוש מלא בגוף הספר"],
+        ["/", "מיקוד בחיפוש תוכן העניינים"],
+        ["F", "מצב מיקוד (הסתרת תוכן העניינים)"],
+        ["J / K", "קטע הבא / קטע קודם"],
+        ["Shift + ← / →", "מאמר הבא / מאמר קודם"],
+        ["[ / ]", "מראה מקום קודם / הבא"],
+        ["V", "חשיפת הקטע הבא (מצב קנין)"],
+        ["N / P", "הצג/הסתר ניקוד / פיסוק"],
+        ["T / L", "החלף ערכת צבעים / שפת ממשק"],
+        ["?", "הצג קיצורי מקלדת"],
+      ];
+  document.getElementById("modal-body").innerHTML = `
+    <div class="shortcuts-grid" ${dirAttr}>
+      ${rows.map(([k, lbl]) => `<div class="shortcut-row"><span>${esc(lbl)}</span><kbd class="shortcut-kbd" dir="ltr">${esc(k)}</kbd></div>`).join("")}
+    </div>
+  `;
+}
+
+function renderStudyHubBody() {
+  const dict = t();
+  const dirAttr = uiDirAttr();
+  const body = document.getElementById("modal-body");
+  if (!body) return;
+
+  const tabs = [
+    ["bookmarks", `${dict.studyTabBookmarks} (${getBookmarks().length})`],
+    ["notes", `${dict.studyTabNotes} (${Object.keys(getAllNotes()).length})`],
+    ["learned", `${dict.studyTabLearned} (${getLearnedSet().size}/${state.flatTocList.length})`],
+    ["backup", dict.studyTabBackup],
+  ];
+
+  let contentHtml = "";
+  if (state.studyHubTab === "bookmarks") {
+    const bms = getBookmarks();
+    contentHtml = bms.length
+      ? bms
+          .map(
+            (b) => `
+          <a class="search-result-card" href="${esc(buildMaamarUrl(b.maamarId, b.segIndex, b.subIndex))}" data-study-jump="1">
+            <div class="search-result-meta" dir="rtl">${esc(b.titleHe || b.maamarId)} · ${isEn() ? `Seg. ${b.segIndex}` : intToGematria(b.segIndex)}</div>
+            ${b.snippetHe ? `<div class="search-result-snippet" dir="rtl">${esc(b.snippetHe)}</div>` : ""}
+          </a>`
+          )
+          .join("")
+      : `<p ${dirAttr} style="color:var(--ink-muted);">${isEn() ? "No bookmarks yet." : "אין סימניות שמורות עדיין."}</p>`;
+  } else if (state.studyHubTab === "notes") {
+    const notes = Object.values(getAllNotes()).sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""));
+    contentHtml = notes.length
+      ? notes
+          .map(
+            (n) => `
+          <a class="search-result-card" href="${esc(buildMaamarUrl(n.maamarId, n.segIndex))}" data-study-jump="1">
+            <div class="search-result-meta" dir="rtl">${esc(n.titleHe || n.maamarId)} · ${isEn() ? `Seg. ${n.segIndex}` : intToGematria(n.segIndex)}</div>
+            <div class="search-result-snippet" dir="rtl">${esc(n.text)}</div>
+          </a>`
+          )
+          .join("")
+      : `<p ${dirAttr} style="color:var(--ink-muted);">${isEn() ? "No personal notes yet." : "אין הערות אישיות עדיין."}</p>`;
+  } else if (state.studyHubTab === "learned") {
+    const learned = getLearnedSet();
+    const pct = state.flatTocList.length ? Math.round((learned.size / state.flatTocList.length) * 100) : 0;
+    contentHtml = `
+      <div class="yesod-card" ${dirAttr} style="margin-bottom:0.85rem;">
+        <strong>${learned.size} / ${state.flatTocList.length} (${pct}%)</strong>
+      </div>
+      <div class="search-results-list">
+        ${Array.from(learned)
+          .map((id) => {
+            const e = state.tocById[id];
+            return e
+              ? `<a class="search-result-card" href="${esc(buildMaamarUrl(id))}" data-study-jump="1"><div class="search-result-meta" dir="rtl">✓ ${esc(e.header_he)}</div></a>`
+              : "";
+          })
+          .join("")}
+      </div>
+    `;
+  } else {
+    contentHtml = `
+      <div style="display:flex;flex-direction:column;gap:0.7rem;" ${dirAttr}>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button type="button" id="btn-export-study" class="subtle-btn">${esc(dict.exportJsonBtn)}</button>
+          <label class="subtle-btn" style="cursor:pointer;">
+            ${esc(dict.importJsonBtn)}
+            <input type="file" id="input-import-study" accept="application/json" style="display:none;" />
+          </label>
+        </div>
+        <button type="button" id="btn-cache-offline" class="kinyan-reveal-btn">${esc(dict.cacheOfflineBtn)}</button>
+        <div id="offline-cache-status" class="toc-meta-mini"></div>
+      </div>
+    `;
+  }
+
+  body.innerHTML = `
+    <div class="study-hub-tabs" ${dirAttr}>
+      ${tabs
+        .map(
+          ([key, lbl]) =>
+            `<button type="button" class="prefs-opt-btn${state.studyHubTab === key ? " active" : ""}" data-study-tab="${key}">${esc(lbl)}</button>`
+        )
+        .join("")}
+    </div>
+    <div class="search-results-list">${contentHtml}</div>
+  `;
+
+  body.querySelectorAll("[data-study-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.studyHubTab = btn.dataset.studyTab;
+      renderStudyHubBody();
+    });
+  });
+
+  document.getElementById("btn-export-study")?.addEventListener("click", () => {
+    const blob = new Blob([exportStudyData()], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `shem-mishmuel-study-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  document.getElementById("input-import-study")?.addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      importStudyData(await file.text());
+      renderStudyHubBody();
+      renderToc();
+      if (state.currentMaamar) renderSeferSheet();
+      showToast("✓");
+    } catch {
+      showToast("Invalid JSON");
+    }
+  });
+
+  document.getElementById("btn-cache-offline")?.addEventListener("click", () => {
+    const statusEl = document.getElementById("offline-cache-status");
+    const urls = [
+      dataUrl("data/manifest.json"),
+      dataUrl("data/toc.json"),
+      dataUrl("data/themes.json"),
+      dataUrl("data/unresolved_sources.json"),
+      dataUrl("data/indexes/topics.json"),
+      dataUrl("data/indexes/sources.json"),
+      dataUrl("data/indexes/graph.json"),
+      dataUrl("data/audits/audits.json"),
+      ...state.flatTocList.map((x) => dataUrl(x.shard_path)),
+    ];
+    if (navigator.serviceWorker?.controller) {
+      if (statusEl) statusEl.textContent = dict.cacheOfflineProgress(0, urls.length);
+      navigator.serviceWorker.controller.postMessage({ type: "CACHE_URLS", urls });
+    } else {
+      Promise.all(urls.map((u) => fetch(u).catch(() => {}))).then(() => {
+        if (statusEl) statusEl.textContent = dict.cacheOfflineDone;
+      });
+    }
+  });
+}
+
+function openStudyHubModal() {
+  openModalShell("study", t().studyHubTitle);
+  renderStudyHubBody();
+}
+
+function renderDisplayPrefsPopover() {
+  const pop = document.getElementById("display-prefs-popover");
+  if (!pop) return;
+  const dict = t();
+  const dirAttr = uiDirAttr();
+  const curTheme = document.documentElement.getAttribute("data-theme") || "light";
+
+  pop.innerHTML = `
+    <div ${dirAttr}>
+      <div class="prefs-group-label">${esc(dict.prefsThemeLabel)}</div>
+      <div class="prefs-segmented">
+        <button type="button" class="prefs-opt-btn${curTheme === "light" ? " active" : ""}" data-pref-theme="light">${esc(dict.prefsThemeLight)}</button>
+        <button type="button" class="prefs-opt-btn${curTheme === "sepia" ? " active" : ""}" data-pref-theme="sepia">${esc(dict.prefsThemeSepia)}</button>
+        <button type="button" class="prefs-opt-btn${curTheme === "dark" ? " active" : ""}" data-pref-theme="dark">${esc(dict.prefsThemeDark)}</button>
+      </div>
+    </div>
+    <div ${dirAttr}>
+      <div class="prefs-group-label">${esc(dict.prefsFontLabel)}</div>
+      <div class="prefs-segmented">
+        <button type="button" class="prefs-opt-btn${state.fontFamily === "sbl" ? " active" : ""}" data-pref-font="sbl">SBL Hebrew</button>
+        <button type="button" class="prefs-opt-btn${state.fontFamily === "david" ? " active" : ""}" data-pref-font="david">David Libre</button>
+        <button type="button" class="prefs-opt-btn${state.fontFamily === "frank" ? " active" : ""}" data-pref-font="frank">Frank Ruhl</button>
+      </div>
+    </div>
+    <div ${dirAttr}>
+      <div class="prefs-group-label">${esc(dict.prefsDensityLabel)}</div>
+      <div class="prefs-segmented">
+        <button type="button" class="prefs-opt-btn${state.density === "compact" ? " active" : ""}" data-pref-density="compact">${esc(dict.prefsDensityCompact)}</button>
+        <button type="button" class="prefs-opt-btn${state.density === "standard" ? " active" : ""}" data-pref-density="standard">${esc(dict.prefsDensityStandard)}</button>
+        <button type="button" class="prefs-opt-btn${state.density === "spacious" ? " active" : ""}" data-pref-density="spacious">${esc(dict.prefsDensitySpacious)}</button>
+      </div>
+    </div>
+    <label class="prefs-toggle-row" ${dirAttr}>
+      <span>${esc(dict.prefsInlineRt)}</span>
+      <input type="checkbox" id="pref-inline-rt" ${state.inlineRt ? "checked" : ""} />
+    </label>
+    <label class="prefs-toggle-row" ${dirAttr}>
+      <span>${esc(dict.prefsQuietMarkup)}</span>
+      <input type="checkbox" id="pref-quiet-markup" ${state.quietMarkup ? "checked" : ""} />
+    </label>
+  `;
+
+  pop.querySelectorAll("[data-pref-theme]").forEach((b) =>
+    b.addEventListener("click", () => {
+      applyTheme(b.dataset.prefTheme, true);
+      renderDisplayPrefsPopover();
+    })
+  );
+  pop.querySelectorAll("[data-pref-font]").forEach((b) =>
+    b.addEventListener("click", () => {
+      state.fontFamily = b.dataset.prefFont;
+      try { localStorage.setItem("sm_font_family", state.fontFamily); } catch {}
+      applyDisplayPrefs();
+      renderDisplayPrefsPopover();
+    })
+  );
+  pop.querySelectorAll("[data-pref-density]").forEach((b) =>
+    b.addEventListener("click", () => {
+      state.density = b.dataset.prefDensity;
+      try { localStorage.setItem("sm_density", state.density); } catch {}
+      applyDisplayPrefs();
+      renderDisplayPrefsPopover();
+    })
+  );
+  document.getElementById("pref-inline-rt")?.addEventListener("change", (e) => {
+    state.inlineRt = Boolean(e.target.checked);
+    try { localStorage.setItem("sm_inline_rt", String(state.inlineRt)); } catch {}
+    applyDisplayPrefs();
+  });
+  document.getElementById("pref-quiet-markup")?.addEventListener("change", (e) => {
+    state.quietMarkup = Boolean(e.target.checked);
+    try { localStorage.setItem("sm_quiet_markup", String(state.quietMarkup)); } catch {}
+    applyDisplayPrefs();
+  });
+}
+
+function copyTextWithAttribution(rawText, segIndex) {
+  const m = state.currentMaamar;
+  const textOut = state.showNikud ? rawText : stripNikudStr(rawText);
+  const segLabel = isEn() ? `Seg. ${segIndex}` : `אות ${intToGematria(segIndex)}`;
+  const url = window.location.origin + buildMaamarUrl(m?.maamar_id || "", segIndex);
+  const full = `${textOut.trim()}\n\n— שם משמואל, ${m?.title?.header_he || ""}, ${segLabel}\n${url}`;
+  navigator.clipboard?.writeText(full).then(() => showToast(t().copiedToast)).catch(() => {});
 }
 
 function bindGlobalEvents() {
@@ -5201,7 +6065,7 @@ function bindGlobalEvents() {
 
   const toggleTheme = () => {
     const cur = document.documentElement.getAttribute("data-theme");
-    const next = cur === "dark" ? "light" : "dark";
+    const next = cur === "light" ? "sepia" : cur === "sepia" ? "dark" : "light";
     applyTheme(next, true);
   };
 
@@ -5267,7 +6131,54 @@ function bindGlobalEvents() {
     });
   });
 
-  document.getElementById("btn-print-maamar").addEventListener("click", () => window.print());
+  document.getElementById("btn-print-maamar").addEventListener("click", openPrintModal);
+  document.getElementById("btn-open-search")?.addEventListener("click", openSearchModal);
+  document.getElementById("btn-open-study")?.addEventListener("click", openStudyHubModal);
+  document.getElementById("btn-open-shortcuts")?.addEventListener("click", openShortcutsModal);
+  document.getElementById("btn-focus-mode")?.addEventListener("click", toggleFocusMode);
+
+  document.getElementById("btn-display-prefs")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const pop = document.getElementById("display-prefs-popover");
+    const btn = document.getElementById("btn-display-prefs");
+    if (!pop) return;
+    const isHidden = pop.classList.contains("hidden");
+    if (isHidden) {
+      renderDisplayPrefsPopover();
+      pop.classList.remove("hidden");
+      btn?.setAttribute("aria-expanded", "true");
+    } else {
+      pop.classList.add("hidden");
+      btn?.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  document.getElementById("btn-drawer-prev-cit")?.addEventListener("click", () => stepCitationInDrawer(-1));
+  document.getElementById("btn-drawer-next-cit")?.addEventListener("click", () => stepCitationInDrawer(1));
+  document.getElementById("btn-drawer-dock")?.addEventListener("click", () => {
+    state.isDrawerDocked = !state.isDrawerDocked;
+    try { localStorage.setItem("sm_drawer_docked", String(state.isDrawerDocked)); } catch {}
+    syncDrawerDockLayout();
+  });
+
+  document.getElementById("maamar-mini-outline")?.addEventListener("click", (e) => {
+    const segBtn = e.target.closest?.("[data-jump-seg]");
+    if (segBtn) {
+      const segNum = Number(segBtn.dataset.jumpSeg);
+      document.getElementById(`seg-${segNum}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    const targetBtn = e.target.closest?.("[data-jump-target]");
+    if (targetBtn) {
+      document.querySelector(targetBtn.dataset.jumpTarget)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (e.target.closest?.("#btn-toggle-learned") && state.currentMaamarId) {
+      toggleMaamarLearned(state.currentMaamarId);
+      renderMiniOutline();
+      renderToc();
+    }
+  });
 
   const closeDrawerByNav = () => {
     router.navigate(
@@ -5279,15 +6190,29 @@ function bindGlobalEvents() {
   document.getElementById("btn-close-drawer").addEventListener("click", closeDrawerByNav);
   document.getElementById("drawer-backdrop").addEventListener("click", closeDrawerByNav);
 
-  const closeModalByNav = () => {
-    router.navigate(
-      getCurrentStateRoute({ modal: null }),
-      { info: { preserveFocus: true } }
-    );
-  };
+  const closeModalByNav = () => closeActiveModal();
   document.getElementById("btn-close-modal").addEventListener("click", closeModalByNav);
   document.getElementById("modal-backdrop").addEventListener("click", (e) => {
     if (e.target.id === "modal-backdrop") closeModalByNav();
+  });
+  document.getElementById("modal-body")?.addEventListener("click", (e) => {
+    if (e.target.closest?.("[data-search-jump], [data-study-jump]")) {
+      closeProvenanceModalDom();
+    }
+  });
+
+  // Mobile Bottom Sheet Swipe-to-Dismiss via TinyGesture
+  attachBottomSheetSwipe(document.getElementById("source-drawer"), {
+    scrollEl: document.getElementById("drawer-body"),
+    backdropEl: document.getElementById("drawer-backdrop"),
+    handleSelector: ".drawer-header",
+    onDismiss: closeDrawerByNav,
+  });
+  attachBottomSheetSwipe(document.getElementById("modal-card"), {
+    scrollEl: document.getElementById("modal-body"),
+    backdropEl: document.getElementById("modal-backdrop"),
+    handleSelector: ".modal-header",
+    onDismiss: closeModalByNav,
   });
 
   const topicSearchEl = document.getElementById("topic-search");
@@ -5311,10 +6236,16 @@ function bindGlobalEvents() {
   });
 
   document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      openSearchModal();
+      return;
+    }
     if (e.target.matches("input, textarea")) {
       if (e.key === "Escape") {
         closeMobileToc({ restoreFocus: true });
         closeMobileControls({ restoreFocus: true });
+        if (state.activeModalType) closeActiveModal();
       }
       return;
     }
@@ -5325,6 +6256,11 @@ function bindGlobalEvents() {
       } else {
         document.getElementById("toc-search")?.focus();
       }
+    } else if (e.key === "?" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      openShortcutsModal();
+    } else if (e.key.toLowerCase() === "f" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      toggleFocusMode();
     } else if (e.key.toLowerCase() === "n" && !e.ctrlKey && !e.metaKey && !e.altKey) {
       toggleNikud();
     } else if (e.key.toLowerCase() === "p" && !e.ctrlKey && !e.metaKey && !e.altKey) {
@@ -5333,11 +6269,45 @@ function bindGlobalEvents() {
       toggleTheme();
     } else if (e.key.toLowerCase() === "l" && !e.ctrlKey && !e.metaKey && !e.altKey) {
       setUiLanguage(state.uiLang === "he" ? "en" : "he");
+    } else if (e.key === "[" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      stepCitationInDrawer(-1);
+    } else if (e.key === "]" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      stepCitationInDrawer(1);
+    } else if ((e.key.toLowerCase() === "j" || e.key.toLowerCase() === "k") && !e.ctrlKey && !e.metaKey && !e.altKey && state.activeView === "reader" && state.currentMaamar) {
+      const segs = (state.currentMaamar.segments || []).filter((s) => !(s.discourse_role === "year_header" && s.source_raw.length < 40));
+      if (!segs.length) return;
+      const curIdx = segs.findIndex((s) => s.seg_index === state.currentSegIndex);
+      const delta = e.key.toLowerCase() === "j" ? 1 : -1;
+      const nextIdx = curIdx < 0 ? 0 : Math.max(0, Math.min(segs.length - 1, curIdx + delta));
+      const targetSeg = segs[nextIdx];
+      if (targetSeg) {
+        document.getElementById(`seg-${targetSeg.seg_index}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    } else if (e.shiftKey && (e.key === "ArrowLeft" || e.key === "ArrowRight") && state.activeView === "reader" && state.currentMaamarId) {
+      const idx = state.flatTocList.findIndex((x) => x.maamar_id === state.currentMaamarId);
+      if (idx >= 0) {
+        const delta = e.key === "ArrowLeft" ? 1 : -1;
+        const target = state.flatTocList[idx + delta];
+        if (target) {
+          e.preventDefault();
+          router.navigate(buildMaamarUrl(target.maamar_id));
+        }
+      }
+    } else if (e.key.toLowerCase() === "v" && !e.ctrlKey && !e.metaKey && !e.altKey && state.studyMode === "kinyan" && state.currentMaamar) {
+      const nextSeg = (state.currentMaamar.segments || []).find((s) => !state.kinyanRevealed.has(`seg-${s.seg_index}`));
+      if (nextSeg) {
+        state.kinyanRevealed.add(`seg-${nextSeg.seg_index}`);
+        router.navigate(getCurrentStateRoute({ revealed: serializeRevealedSet(state.kinyanRevealed) }), { info: { source: "reveal", preserveFocus: true } });
+      }
     } else if (e.key === "Escape") {
       hideRtPopover();
+      document.getElementById("display-prefs-popover")?.classList.add("hidden");
+      document.getElementById("btn-display-prefs")?.setAttribute("aria-expanded", "false");
+      document.getElementById("preview-popover")?.classList.add("hidden");
+      document.getElementById("selection-toolbar")?.classList.add("hidden");
       closeMobileToc({ restoreFocus: true });
       closeMobileControls({ restoreFocus: true });
-      if (state.isProvenanceModalOpen) {
+      if (state.isProvenanceModalOpen || state.activeModalType) {
         closeModalByNav();
       } else if (state.activeDrawerCit || state.activeDrawerAuditId || state.activeDrawerParallelId) {
         closeDrawerByNav();
@@ -5347,8 +6317,33 @@ function bindGlobalEvents() {
 
   const sheetEl = document.getElementById("sefer-sheet");
   if (sheetEl) {
+    let previewTimer = null;
+    const previewPop = document.getElementById("preview-popover");
+    const hidePreview = () => {
+      clearTimeout(previewTimer);
+      previewPop?.classList.add("hidden");
+    };
+
     sheetEl.addEventListener("pointerover", (e) => {
       if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+      const citTarget = e.target.closest?.(".cit-phrase[data-cit-id], .cit-sup[data-cit-id], .heara-item[data-cit-id]");
+      if (citTarget && state.currentMaamar && previewPop) {
+        clearTimeout(previewTimer);
+        previewTimer = setTimeout(() => {
+          const cid = citTarget.dataset.citId;
+          const cit = (state.currentMaamar.citations || []).find((c) => c.citation_id === cid);
+          if (!cit) return;
+          const refUi = formatRefUi(cit.sefaria_ref, cit.display_ref_he);
+          const snippet = isSourceTextUnavailable(cit)
+            ? t().hearaUnavailableHint
+            : (cit.canonical_excerpt_he || "").slice(0, 220);
+          previewPop.innerHTML = `<div class="preview-popover-title" ${uiDirAttr()}>${esc(refUi)}</div><div class="preview-popover-body" dir="rtl">${esc(snippet)}</div>`;
+          const r = citTarget.getBoundingClientRect();
+          previewPop.style.left = `${Math.max(12, Math.min(window.innerWidth - 372, r.left))}px`;
+          previewPop.style.top = `${Math.max(66, r.top - 105)}px`;
+          previewPop.classList.remove("hidden");
+        }, 200);
+      }
       const trigger = e.target.closest?.(".rt-abbr, .term-gloss");
       if (trigger) {
         if (!activePopoverPinned) {
@@ -5367,6 +6362,9 @@ function bindGlobalEvents() {
 
     sheetEl.addEventListener("pointerout", (e) => {
       if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+      if (e.target.closest?.(".cit-phrase[data-cit-id], .cit-sup[data-cit-id], .heara-item[data-cit-id]")) {
+        hidePreview();
+      }
       const fromTrigger = e.target.closest?.(".rt-abbr, .term-gloss");
       if (fromTrigger) {
         if (!activePopoverPinned) {
@@ -5408,6 +6406,108 @@ function bindGlobalEvents() {
     });
 
     sheetEl.addEventListener("click", (e) => {
+      const bmBtn = e.target.closest?.("[data-bookmark-seg]");
+      if (bmBtn && state.currentMaamar) {
+        const sIdx = Number(bmBtn.dataset.bookmarkSeg);
+        const seg = (state.currentMaamar.segments || []).find((s) => s.seg_index === sIdx);
+        const added = toggleSegmentBookmark({
+          maamarId: state.currentMaamar.maamar_id,
+          segIndex: sIdx,
+          titleHe: state.currentMaamar.title?.header_he || "",
+          snippetHe: stripNikudStr(seg?.source_raw || ""),
+        });
+        renderSeferSheet();
+        renderToc();
+        showToast(added ? t().bookmarkAddedToast : t().bookmarkRemovedToast);
+        return;
+      }
+
+      const toggleNoteBtn = e.target.closest?.("[data-toggle-note-seg]");
+      if (toggleNoteBtn && state.currentMaamar) {
+        const sIdx = Number(toggleNoteBtn.dataset.toggleNoteSeg);
+        const key = `${state.currentMaamar.maamar_id}:${sIdx}`;
+        if (state.openNoteSegs.has(key)) state.openNoteSegs.delete(key);
+        else state.openNoteSegs.add(key);
+        renderSeferSheet();
+        document.querySelector(`[data-note-input-seg="${sIdx}"]`)?.focus();
+        return;
+      }
+
+      const saveNoteBtn = e.target.closest?.("[data-save-note-seg]");
+      if (saveNoteBtn && state.currentMaamar) {
+        const sIdx = Number(saveNoteBtn.dataset.saveNoteSeg);
+        const ta = sheetEl.querySelector(`[data-note-input-seg="${sIdx}"]`);
+        saveSegmentNote(state.currentMaamar.maamar_id, sIdx, ta?.value || "", state.currentMaamar.title?.header_he || "");
+        state.openNoteSegs.delete(`${state.currentMaamar.maamar_id}:${sIdx}`);
+        renderSeferSheet();
+        showToast(t().noteSavedToast);
+        return;
+      }
+
+      const delNoteBtn = e.target.closest?.("[data-delete-note-seg]");
+      if (delNoteBtn && state.currentMaamar) {
+        const sIdx = Number(delNoteBtn.dataset.deleteNoteSeg);
+        saveSegmentNote(state.currentMaamar.maamar_id, sIdx, "", "");
+        state.openNoteSegs.delete(`${state.currentMaamar.maamar_id}:${sIdx}`);
+        renderSeferSheet();
+        return;
+      }
+
+      const cancelNoteBtn = e.target.closest?.("[data-cancel-note-seg]");
+      if (cancelNoteBtn && state.currentMaamar) {
+        const sIdx = Number(cancelNoteBtn.dataset.cancelNoteSeg);
+        state.openNoteSegs.delete(`${state.currentMaamar.maamar_id}:${sIdx}`);
+        renderSeferSheet();
+        return;
+      }
+
+      const copySegBtn = e.target.closest?.("[data-copy-seg]");
+      if (copySegBtn && state.currentMaamar) {
+        const sIdx = Number(copySegBtn.dataset.copySeg);
+        const seg = (state.currentMaamar.segments || []).find((s) => s.seg_index === sIdx);
+        if (seg) copyTextWithAttribution(seg.source_nikud || seg.source_raw || "", sIdx);
+        return;
+      }
+
+      const delHlBtn = e.target.closest?.("[data-del-highlight-seg]");
+      if (delHlBtn && state.currentMaamar) {
+        const sIdx = Number(delHlBtn.dataset.delHighlightSeg);
+        removeSegmentHighlight(state.currentMaamar.maamar_id, sIdx, delHlBtn.dataset.highlightText || "");
+        renderSeferSheet();
+        return;
+      }
+
+      const kinyanActBtn = e.target.closest?.("[data-kinyan-action]");
+      if (kinyanActBtn && state.currentMaamar) {
+        const act = kinyanActBtn.dataset.kinyanAction;
+        if (act === "reveal-all") {
+          state.kinyanRevealed.add("mavo");
+          for (const s of state.currentMaamar.segments || []) state.kinyanRevealed.add(`seg-${s.seg_index}`);
+        } else {
+          state.kinyanRevealed.clear();
+        }
+        router.navigate(getCurrentStateRoute({ revealed: serializeRevealedSet(state.kinyanRevealed) }), {
+          info: { source: "reveal", preserveFocus: true },
+        });
+        return;
+      }
+
+      const trailLink = e.target.closest?.("[data-return-trail]");
+      if (trailLink) {
+        e.preventDefault();
+        const item = state.returnTrail.pop();
+        if (item) {
+          router.navigate(buildMaamarUrl(item.maamarId, item.seg, item.sub), { info: { source: "return-trail" } });
+        }
+        return;
+      }
+
+      if (e.target.closest?.("[data-clear-trail]")) {
+        state.returnTrail = [];
+        renderSeferSheet();
+        return;
+      }
+
       const trigger = e.target.closest?.(".rt-abbr, .term-gloss");
       if (trigger) {
         if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) {
@@ -5458,7 +6558,47 @@ function bindGlobalEvents() {
     });
   }
 
+  const selToolbar = document.getElementById("selection-toolbar");
+  document.addEventListener("mouseup", () => {
+    setTimeout(() => {
+      if (!selToolbar || state.activeView !== "reader" || !state.currentMaamar) return;
+      const sel = window.getSelection();
+      const text = sel?.toString().trim() || "";
+      const anchorNode = sel?.anchorNode;
+      const segBlock = (anchorNode?.nodeType === 3 ? anchorNode.parentElement : anchorNode)?.closest?.(".segment-block[data-seg]");
+      if (!text || text.length < 4 || !segBlock) {
+        selToolbar.classList.add("hidden");
+        return;
+      }
+      const sIdx = Number(segBlock.dataset.seg);
+      const rect = sel.getRangeAt(0).getBoundingClientRect();
+      const dict = t();
+      selToolbar.innerHTML = `
+        <button type="button" class="selection-toolbar-btn" id="sel-copy-cit">${esc(dict.copyWithCitBtn)}</button>
+        <button type="button" class="selection-toolbar-btn" id="sel-add-hl">${esc(dict.highlightBtn)}</button>
+      `;
+      selToolbar.style.left = `${Math.max(12, Math.min(window.innerWidth - 230, rect.left + rect.width / 2 - 105))}px`;
+      selToolbar.style.top = `${Math.max(66, rect.top - 42)}px`;
+      selToolbar.classList.remove("hidden");
+
+      document.getElementById("sel-copy-cit")?.addEventListener("click", () => {
+        copyTextWithAttribution(text, sIdx);
+        selToolbar.classList.add("hidden");
+      });
+      document.getElementById("sel-add-hl")?.addEventListener("click", () => {
+        addSegmentHighlight(state.currentMaamar.maamar_id, sIdx, text);
+        selToolbar.classList.add("hidden");
+        renderSeferSheet();
+        showToast(dict.highlightAddedToast);
+      });
+    }, 10);
+  });
+
   document.addEventListener("click", (e) => {
+    if (!e.target.closest?.("#display-prefs-popover, #btn-display-prefs")) {
+      document.getElementById("display-prefs-popover")?.classList.add("hidden");
+      document.getElementById("btn-display-prefs")?.setAttribute("aria-expanded", "false");
+    }
     if (!e.target.closest?.(".rt-abbr, .term-gloss, .seg-gloss-chip")) {
       hideRtPopover();
     }
@@ -5476,6 +6616,8 @@ function bindGlobalEvents() {
     "scroll",
     () => {
       hideRtPopover();
+      document.getElementById("preview-popover")?.classList.add("hidden");
+      updateReadingProgress();
       if (
         state.activeView !== "reader" ||
         !state.currentMaamar ||
@@ -5508,6 +6650,7 @@ function bindGlobalEvents() {
     () => {
       hideRtPopover();
       syncTopBarHeight();
+      syncDrawerDockLayout();
       if (window.innerWidth > MOBILE_BREAKPOINT) {
         closeMobileToc();
         closeMobileControls();
