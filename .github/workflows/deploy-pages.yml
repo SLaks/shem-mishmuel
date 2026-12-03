@@ -21,65 +21,58 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install frontend dependencies
+        run: npm ci
+
       - name: Validate static corpus & schemas
         run: python3 scripts/validate_data.py
 
-      - name: Stage static site files (web + runtime data only)
+      - name: Build static site with Vite
+        run: npm run build
+
+      - name: Verify built Pages bundle
         shell: bash
         run: |
           set -euo pipefail
-          rm -rf _site
-          mkdir -p _site/data
-
-          # Copy static web application assets (HTML, JS, CSS, manifest, icons)
-          cp -R web/. _site/
-          # Mirror index.html as 404.html so direct GitHub Pages deep-link refreshes boot the SPA router
-          cp _site/index.html _site/404.html
-
-          # Copy only runtime corpus data files needed by the static app
-          cp data/manifest.json data/toc.json data/themes.json data/unresolved_sources.json _site/data/
-          cp -R data/indexes data/audits data/maamarim _site/data/
-
-          # Configure custom domain and disable Jekyll processing
-          printf 'shem-mishmuel.slaks.net\n' > _site/CNAME
-          touch _site/.nojekyll
-
           # Verify required entrypoints exist
           for required in \
-            _site/index.html \
-            _site/404.html \
-            _site/app.js \
-            _site/router.js \
-            _site/styles.css \
-            _site/favicon.svg \
-            _site/favicon.ico \
-            _site/site.webmanifest \
-            _site/icons/icon-192.png \
-            _site/icons/icon-512.png \
-            _site/icons/icon-maskable-512.png \
-            _site/icons/apple-touch-icon.png \
-            _site/CNAME \
-            _site/.nojekyll \
-            _site/data/manifest.json \
-            _site/data/toc.json \
-            _site/data/themes.json \
-            _site/data/unresolved_sources.json \
-            _site/data/indexes/topics.json \
-            _site/data/indexes/sources.json \
-            _site/data/audits/audits.json; do
-            test -f "$required" || { echo "Missing required staged file: $required" >&2; exit 1; }
+            dist/index.html \
+            dist/404.html \
+            dist/favicon.svg \
+            dist/favicon.ico \
+            dist/site.webmanifest \
+            dist/icons/icon-192.png \
+            dist/icons/icon-512.png \
+            dist/icons/icon-maskable-512.png \
+            dist/icons/apple-touch-icon.png \
+            dist/CNAME \
+            dist/.nojekyll \
+            dist/data/manifest.json \
+            dist/data/toc.json \
+            dist/data/themes.json \
+            dist/data/unresolved_sources.json \
+            dist/data/indexes/topics.json \
+            dist/data/indexes/sources.json \
+            dist/data/audits/audits.json; do
+            test -f "$required" || { echo "Missing required built file: $required" >&2; exit 1; }
           done
 
           # Ensure non-site directories are excluded from the published bundle
-          for forbidden in scripts local_db schema docs .agents .git; do
-            if [ -e "_site/$forbidden" ]; then
-              echo "Forbidden non-site path present in _site: $forbidden" >&2
+          for forbidden in scripts local_db schema docs .agents .git node_modules; do
+            if [ -e "dist/$forbidden" ]; then
+              echo "Forbidden non-site path present in dist: $forbidden" >&2
               exit 1
             fi
           done
 
-          echo "Staged file count: $(find _site -type f | wc -l)"
-          du -sh _site
+          echo "Built file count: $(find dist -type f | wc -l)"
+          du -sh dist
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -87,7 +80,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: dist
 
   deploy:
     needs: build

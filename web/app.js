@@ -10,8 +10,8 @@ import {
   serializeRevealedSet,
 } from "./router.js";
 
-const APP_BASE_URL = new URL("./", import.meta.url);
-const BASE_PATH = APP_BASE_URL.pathname.replace(/\/+$/, "");
+const BASE_PATH = ((typeof import.meta !== "undefined" && import.meta.env?.BASE_URL) || "/").replace(/\/+$/, "");
+const APP_BASE_URL = new URL(`${BASE_PATH}/`, window.location.origin);
 const router = createRouter({ basePath: BASE_PATH });
 
 const savedLang = (() => {

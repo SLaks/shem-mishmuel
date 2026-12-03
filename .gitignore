@@ -30,5 +30,9 @@ local_db/nikud_homograph_authored/
 local_db/rt_disambig_batches/
 local_db/rt_disambig_authored/
 
-# Static site staging directory
+# Static site & Vite build directories
 _site/
+dist/
+
+# Node dependencies
+node_modules/

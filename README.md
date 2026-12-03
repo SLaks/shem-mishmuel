@@ -10,7 +10,14 @@ Inspired by the [Gallop Systems study (*Can an AI Reverse-Engineer a Sefer?*)](h
 
 ### 1. Launch the Web Application
 
-Requires **Python 3.10+** (no Node.js or external Python packages needed):
+For local development with Vite (hot module reload & bundled dependencies):
+
+```powershell
+npm install
+npm run dev
+```
+
+Or serve the static files directly with **Python 3.10+**:
 
 ```powershell
 python scripts/serve.py 8765
