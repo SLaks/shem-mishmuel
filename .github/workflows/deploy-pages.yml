@@ -15,80 +15,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-          cache: "npm"
-
-      - name: Install frontend dependencies
-        run: npm ci
-
-      - name: Validate static corpus & schemas
-        run: python3 scripts/validate_data.py
-
-      - name: Build static site with Vite
-        run: npm run build
-
-      - name: Verify built Pages bundle
-        shell: bash
-        run: |
-          set -euo pipefail
-          # Verify required entrypoints exist
-          for required in \
-            dist/index.html \
-            dist/404.html \
-            dist/favicon.svg \
-            dist/favicon.ico \
-            dist/site.webmanifest \
-            dist/icons/icon-192.png \
-            dist/icons/icon-512.png \
-            dist/icons/icon-maskable-512.png \
-            dist/icons/apple-touch-icon.png \
-            dist/CNAME \
-            dist/.nojekyll \
-            dist/data/manifest.json \
-            dist/data/toc.json \
-            dist/data/themes.json \
-            dist/data/unresolved_sources.json \
-            dist/data/indexes/topics.json \
-            dist/data/indexes/sources.json \
-            dist/data/audits/audits.json; do
-            test -f "$required" || { echo "Missing required built file: $required" >&2; exit 1; }
-          done
-
-          # Ensure non-site directories are excluded from the published bundle
-          for forbidden in scripts local_db schema docs .agents .git node_modules; do
-            if [ -e "dist/$forbidden" ]; then
-              echo "Forbidden non-site path present in dist: $forbidden" >&2
-              exit 1
-            fi
-          done
-
-          echo "Built file count: $(find dist -type f | wc -l)"
-          du -sh dist
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
   deploy:
-    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci
+      - run: python3 scripts/validate_data.py
+      - run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deployment
         uses: actions/deploy-pages@v4

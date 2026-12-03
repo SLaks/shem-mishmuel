@@ -1,7 +1,7 @@
 # 09 — Reversible Punctuation Overlay, Sub-Segment Splits & 4-Mode DOM Projection
 
 - **Category**: Non-Destructive Editorial Layer & Bidirectional Sefer UI
-- **Key Files**: [maamar.schema.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/schema/maamar.schema.json), [merge_extracted_citations.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/merge_extracted_citations.py), [validate_data.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/validate_data.py), [app.js](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/web/app.js), [index.html](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/web/index.html), [styles.css](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/web/styles.css)
+- **Key Files**: [maamar.schema.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/schema/maamar.schema.json), [merge_extracted_citations.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/merge_extracted_citations.py), [validate_data.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/validate_data.py), [app.js](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/web/app.js), [index.html](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/index.html), [styles.css](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/web/styles.css)
 - **Primary Commits**: `075641b`, `5072ae1`, `92fcd94`, `72a4388`
 
 ---

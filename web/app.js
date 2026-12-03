@@ -1,6 +1,6 @@
 /**
  * Shem MiShmuel — Interactive Elucidated Sefer Engine
- * Zero-Build Static ES Module with Complete Hebrew / English UI Localization
+ * Vite-Bundled Static ES Module with Complete Hebrew / English UI Localization
  * and Explicit `dir="ltr"` Isolation on All English-Labeled UI Elements
  */
 
@@ -29,7 +29,7 @@ import {
   importStudyData,
 } from "./study-store.js";
 
-const BASE_PATH = ((typeof import.meta !== "undefined" && import.meta.env?.BASE_URL) || "/").replace(/\/+$/, "");
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/+$/, "");
 const APP_BASE_URL = new URL(`${BASE_PATH}/`, window.location.origin);
 const router = createRouter({ basePath: BASE_PATH });
 
@@ -2865,7 +2865,7 @@ async function init() {
   syncTopBarHeight();
   syncMobileTocA11y();
   bindGlobalEvents();
-  if ("serviceWorker" in navigator) {
+  if ("serviceWorker" in navigator && import.meta.env.PROD) {
     navigator.serviceWorker.register("/sw.js").catch(() => {});
     navigator.serviceWorker.addEventListener("message", (event) => {
       if (event.data?.type === "OFFLINE_CACHE_PROGRESS") {

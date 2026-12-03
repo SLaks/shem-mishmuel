@@ -72,7 +72,7 @@ flowchart TD
     STRIP -->|"Paraphrases + All Parallels + 8 Canary Decoys"| MASH["Stateless Read-Only Verifier (blind-mashgiach)<br/>Sees ONLY Raw Shem MiShmuel + Verbatim Sefaria Text"]
     DET --> ASM["Master Corpus Assembler & Validator<br/>(scripts/assemble_corpus.py -> scripts/validate_data.py)"]
     MASH --> ASM
-    ASM --> WEB["Static JSON Shards (data/) + Zero-Build Web UI (web/)"]
+    ASM --> WEB["Static JSON Shards (data/) + Vite Web UI (index.html, public/, web/)"]
 ```
 
 ### Key Efficiency & Parsing Techniques
@@ -107,9 +107,9 @@ To eliminate confirmation bias and LLM sycophancy, verification is strictly isol
 
 ---
 
-## 5. Interactive Web Application (`web/` & `scripts/serve.py`)
+## 5. Interactive Web Application (`index.html`, `public/` & `web/`)
 
-Because the environment runs Python 3.11 without Node.js, the frontend is engineered as a fast, zero-dependency, RTL-native ES-module web application ([index.html](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/web/index.html), [styles.css](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/web/styles.css), [app.js](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/web/app.js)) served by [serve.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/serve.py):
+The frontend is engineered as a fast, RTL-native ES-module web application ([index.html](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/index.html), [styles.css](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/web/styles.css), [app.js](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/web/app.js)) built and served with Vite ([vite.config.js](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/vite.config.js)):
 
 - **Traditional Sefer Visual Aesthetics**: Warm rag-paper sheet (`--paper-sheet`), classic serif Hebrew book typography (`Frank Ruhl Libre` for *Makor*, `Heebo` for *Biur*, `David Libre` for commentary accents), running folio headers, ornamental dividers, and full dark/night study theme (`T` shortcut).
 - **Hebrew / English UI Label Setting (`עב | EN`, Shortcut `L`)**: Persists the user's preferred UI language in `localStorage` (`sm_ui_lang`), switching 135+ static and dynamic UI labels, tooltips, ToC bucket headers, discourse/relationship role badges, stream pills, corpus filters, drawers, and provenance modals between Hebrew and English without disturbing the RTL *sefer* layout.
@@ -138,13 +138,16 @@ shem-mishmuel/
 │   ├── enrich_and_repack.py         # Enriches citations, filters classical Hebrew & batches
 │   ├── prepare_blind_packets.py     # Context-strips links & injects Canary Decoys
 │   ├── assemble_corpus.py           # Compiles shards, ToC, indexes, themes & audits
-│   ├── validate_data.py             # Enforces schemas, consonant lock, offsets & FKs
-│   └── serve.py                     # Zero-dependency local HTTP server (default: 8765)
+│   └── validate_data.py             # Enforces schemas, consonant lock, offsets & FKs
 ├── local_db/
 │   ├── AUTHOR_SPEC.md               # Authoring subagent output specification (English)
 │   └── sefaria.sqlite               # Local hybrid Sefaria search & co-citation store
 ├── data/                            # Production Hebrew JSON dataset powering the app
-└── web/                             # Zero-build RTL interactive Sefer Web UI
+├── index.html                       # Vite SPA entrypoint
+├── public/                          # Unbundled static PWA icons, fonts, sw.js & Pages metadata
+├── web/                             # Bundled RTL interactive Sefer Web UI modules & CSS
+├── vite.config.js                   # Minimal Vite build & static data copy plugin
+└── package.json                     # Vite & TinyGesture frontend dependencies
 ```
 
 To expand the dataset to additional Torah sections, *Arba Parshiyos*, or *Moadim*, add the Sefaria section keys to `TARGET_SECTIONS` in [fetch_sefaria.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/fetch_sefaria.py), re-run the local SQLite + packet builders, run `shem-author` and `blind-mashgiach` on the new batches, and execute [assemble_corpus.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/assemble_corpus.py) followed by [validate_data.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/validate_data.py).

@@ -10,20 +10,14 @@ Inspired by the [Gallop Systems study (*Can an AI Reverse-Engineer a Sefer?*)](h
 
 ### 1. Launch the Web Application
 
-For local development with Vite (hot module reload & bundled dependencies):
+Install frontend dependencies once and start the Vite development server:
 
 ```powershell
 npm install
 npm run dev
 ```
 
-Or serve the static files directly with **Python 3.10+**:
-
-```powershell
-python scripts/serve.py 8765
-```
-
-Then open **http://localhost:8765** in your browser.
+Then open **http://localhost:5173** in your browser. To build and preview the production static bundle locally, run `npm run build` followed by `npm run preview`.
 
 ### 2. Validate Schemas & Domain Invariants
 
@@ -35,9 +29,9 @@ Validates all 8 Draft 2020-12 JSON Schemas (including `schema/unresolved-sources
 
 ### 3. Static Deployment (GitHub Pages)
 
-The interactive web edition requires **no runtime Python backend**: `scripts/serve.py` only serves static files locally. On every push to `main` (and manual dispatch), [`.github/workflows/deploy-pages.yml`](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/.github/workflows/deploy-pages.yml) runs `python3 scripts/validate_data.py`, stages only `web/` and runtime `data/` JSON files (`manifest.json`, `toc.json`, `themes.json`, `unresolved_sources.json`, `indexes/`, `audits/`, and `maamarim/`) alongside `CNAME` (`shem-mishmuel.slaks.net`) and `.nojekyll`, and publishes the clean bundle via GitHub Pages.
+The interactive web edition is a pure static Vite application with **no runtime backend**. On every push to `main` (and manual dispatch), [`.github/workflows/deploy-pages.yml`](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/.github/workflows/deploy-pages.yml) runs `python3 scripts/validate_data.py` and `npm run build` (`vite build`), outputting `dist/` with bundled `web/` modules/styles, `public/` static assets (`CNAME` for `shem-mishmuel.slaks.net`, `.nojekyll`, icons, fonts, manifest, and service worker), `404.html` SPA fallback, and `data/` JSON shards, then deploys `dist/` via GitHub Pages.
 
-The static web app uses root-absolute `/` asset paths, pairs a `web/router.js` client router powered by the native Navigation API (`window.navigation`) and `URLPattern` (with History API fallback) with a GitHub Pages `404.html` SPA fallback so path-based deep links (`/maamar/...`, `/topics/...`, `/sources/...`, `/themes/...`) and full reading/drawer/filter state survive page refreshes, includes vector SVG/ICO favicons and PWA icons (`web/favicon.svg`, `web/favicon.ico`, `web/site.webmanifest`, `web/icons/`), adapts the browser `theme-color` dynamically between warm parchment (`#f6f1e7`) and dark mode (`#1b1916`), persists display preferences in `localStorage`, and provides mobile-friendly navigation and tap popovers for *rashei tevos*.
+The static web app uses root-absolute `/` asset paths, pairs a `web/router.js` client router powered by the native Navigation API (`window.navigation`) and `URLPattern` (with History API fallback) with a GitHub Pages `404.html` SPA fallback so path-based deep links (`/maamar/...`, `/topics/...`, `/sources/...`, `/themes/...`) and full reading/drawer/filter state survive page refreshes, includes vector SVG/ICO favicons and PWA icons (`public/favicon.svg`, `public/favicon.ico`, `public/site.webmanifest`, `public/icons/`), adapts the browser `theme-color` dynamically between warm parchment (`#f6f1e7`) and dark mode (`#1b1916`), persists display preferences in `localStorage`, and provides mobile-friendly navigation and tap popovers for *rashei tevos*.
 
 ---
 

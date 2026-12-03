@@ -8,7 +8,7 @@
 2. **Git Commit Discipline (Separate Logic vs. Data Commits)**:
    - Every meaningful change in this repository must be committed to Git with a detailed, multi-line commit message explaining *what* changed and *why*.
    - **Never mix code/logic/documentation changes with `data/` changes in the same commit**:
-     - Commit changes to `scripts/`, `schema/`, `web/`, `.agents/`, `docs/`, `README.md`, `AGENTS.md`, `.gitignore`, and `local_db/AUTHOR_SPEC.md` in dedicated **code/docs** commits.
+     - Commit changes to `scripts/`, `schema/`, `index.html`, `public/`, `web/`, `vite.config.js`, `package.json`, `package-lock.json`, `.agents/`, `docs/`, `README.md`, `AGENTS.md`, `.gitignore`, and `local_db/AUTHOR_SPEC.md` in dedicated **code/docs** commits.
      - Commit generated or updated JSON shards, indexes, audits, and pipeline logs (`data/`, `local_db/logs/`, `local_db/authored/`, `local_db/blind_verdicts/`, `local_db/blind_internal_key.json`) in separate **data** commits.
 
 3. **Completeness, Retry & Failure-Logging Discipline**:
