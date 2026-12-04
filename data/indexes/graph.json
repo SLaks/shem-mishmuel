@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-02T02:59:35.820908+00:00",
+  "generated_at": "2026-12-04T21:17:52.927296+00:00",
   "stats": {
     "maamarim_indexed": 159,
-    "kushya_clusters": 52,
+    "kushya_clusters": 54,
     "mashal_clusters": 5,
     "lineage_triads_count": 27,
     "rare_pair_bridges_count": 50,
-    "halacha_bridges_count": 60
+    "halacha_bridges_count": 63
   },
   "kushya_matrix": [
     {
@@ -279,6 +279,85 @@
       ]
     },
     {
+      "kushya_id": "ksh-shabbat-22a-4-b5e96f5cb9",
+      "label_he": "קושיות ועיונים סביב שבת כ״ב ע״א",
+      "anchor_refs": [
+        {
+          "sefaria_ref": "Shabbat 22a:4",
+          "display_he": "שבת כ״ב ע״א"
+        }
+      ],
+      "question_summary_he": "מדוע נקבע נר חנוכה בשמאל ולא בימין אף שהדלקתו ממשיכה אור החכמה? | מדוע לא נקבע זכר עצמאי למלחמת החשמונאים וכיצד נלחמו הכהנים שמידתם חסד?",
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5671-05",
+          "title_he": "ניצחון הכהנים בכח החסד ופירוש קביעת נר חנוכה בשמאל",
+          "parsha_id": "chanukah",
+          "year_he": "",
+          "year_num": 0,
+          "occasion_he": "שנת תרע\"א",
+          "seg_index": 1,
+          "kushya_excerpt_he": "מדוע נקבע נר חנוכה בשמאל ולא בימין אף שהדלקתו ממשיכה אור החכמה? | מדוע לא נקבע זכר עצמאי למלחמת החשמונאים וכיצד נלחמו הכהנים שמידתם חסד?",
+          "opening_catalyst_ref": "Shabbat 22a:4"
+        },
+        {
+          "maamar_id": "chanukah-5674-04",
+          "title_he": "חלות שם שמים בתשמישי מצווה והקצאת השכל והלב לקדושה",
+          "parsha_id": "chanukah",
+          "year_he": "",
+          "year_num": 0,
+          "occasion_he": "ליל ה'",
+          "seg_index": 2,
+          "kushya_excerpt_he": "כיצד מתיישבות ארבע קושיות התוספות בסוגיא: הסתירה אם נויי ועצי סוכה נאסרים משום 'ביזוי מצווה', משום 'אתקצאי למצוותה' או מהיקש 'מה חג לה' אף סוכה לה'', הקושיא בביצה מנויי סוכה על עצי סוכה, ומדוע אמר רב יוסף 'אבוהון דכולהו דם' ולא עצי סוכה (ובצירוף קושיית ה'אבני נזר' שקדשים קלים של חגיגה אינם אסורים בהנאה מדאורייתא)? | מה",
+          "opening_catalyst_ref": "Shabbat 22a:6"
+        },
+        {
+          "maamar_id": "chanukah-5676-02",
+          "title_he": "מזוזה בימין ונר חנוכה בשמאל כנגד אש יעקב ולהבת יוסף",
+          "parsha_id": "chanukah",
+          "year_he": "",
+          "year_num": 0,
+          "occasion_he": "ליל ב'",
+          "seg_index": 2,
+          "kushya_excerpt_he": "מהו הטעם הפנימי לכך שמזוזה נקבעת בימין הפתח ואילו נר חנוכה מונח בשמאל הפתח? | כיצד מתבארת מחלוקת בית שמאי ('פוחת והולך') ובית הלל ('מוסיף והולך') על פי תפקידו של נר חנוכה להאיר ברשות הרבים ולדחות את החיצונים ממקומם?",
+          "opening_catalyst_ref": "Shabbat 22a:4"
+        },
+        {
+          "maamar_id": "chanukah-5676-04",
+          "title_he": "בעל הבית בטלית מצויצת וחיבור האמונה והשכל בפתח",
+          "parsha_id": "chanukah",
+          "year_he": "",
+          "year_num": 0,
+          "occasion_he": "ליל ה'",
+          "seg_index": 2,
+          "kushya_excerpt_he": "לפי נוסחת 'בעל העיטור' בדברי הגמרא ('מזוזה בימין ונר חנוכה בשמאל ובעל הבית בטלית מצויצת ביניהם'), מה עניינה של מצות ציצית לכאן בין מזוזה לנר חנוכה, ומדוע בזמננו לא ראינו לרבותינו שנהגו להתעטף בטלית מצויצת בפתח בשעת ההדלקה?",
+          "opening_catalyst_ref": "Shabbat 22a:4"
+        },
+        {
+          "maamar_id": "chanukah-5681-01",
+          "title_he": "מזוזה בימין ונר חנוכה בשמאל להכניע יצרי החמור והשור",
+          "parsha_id": "chanukah",
+          "year_he": "",
+          "year_num": 0,
+          "occasion_he": "שנת תרפ\"א. ליל א'",
+          "seg_index": 2,
+          "kushya_excerpt_he": "מהו השורש הפנימי של ההלכה שמזוזה קבועה בימין הפתח ואילו נר חנוכה מונח בשמאל הפתח? | מדוע אומרים בנוסח על הנסים 'והדליקו נרות בחצרות קדשך', והרי הדלקת המנורה לא היתה בחצרות אלא בתוך ההיכל?",
+          "opening_catalyst_ref": "Shabbat 22a:4"
+        },
+        {
+          "maamar_id": "chanukah-5683-05",
+          "title_he": "מזוזה בימין ונר חנוכה בשמאל: הנהגת השכינה ועבודת האדם בפתחו",
+          "parsha_id": "chanukah",
+          "year_he": "",
+          "year_num": 0,
+          "occasion_he": "ליל ו'",
+          "seg_index": 2,
+          "kushya_excerpt_he": "מדוע נקבעו המזוזה בימין ונר חנוכה בשמאל, ומאחר שבעל הבית החייב במצווה עומד בתוך ביתו – מדוע ציוותה התורה לקבוע את הימין \"דרך ביאתך\" (מצד הנכנס מבחוץ) ולא \"דרך יציאתך\"?",
+          "opening_catalyst_ref": "Shabbat 22a:4"
+        }
+      ]
+    },
+    {
       "kushya_id": "ksh-genesis-37-2-1c061f8a4a",
       "label_he": "קושיות ועיונים סביב בראשית ל״ז:ב׳",
       "anchor_refs": [
@@ -411,74 +490,6 @@
           "seg_index": 2,
           "kushya_excerpt_he": "מהו שורש מחלוקת בית שמאי ובית הלל אם \"פוחת והולך\" או \"מוסיף והולך\", מדוע נקטה הגמרא לשון \"בכ\"ה בכסלו יומי דחנוכה\" בלא מילת \"מתחילין\" (שהוסיף הרמ\"א), וכיצד מיושבת קושיית ה'בית יוסף' מדוע תיקנו שמונה ימים והלוא ביום הראשון דלק השמן בדרך הטבע?",
           "opening_catalyst_ref": "Shabbat 21b:5"
-        }
-      ]
-    },
-    {
-      "kushya_id": "ksh-shabbat-22a-4-b5e96f5cb9",
-      "label_he": "קושיות ועיונים סביב שבת כ״ב ע״א",
-      "anchor_refs": [
-        {
-          "sefaria_ref": "Shabbat 22a:4",
-          "display_he": "שבת כ״ב ע״א"
-        }
-      ],
-      "question_summary_he": "מדוע נקבע נר חנוכה בשמאל ולא בימין אף שהדלקתו ממשיכה אור החכמה? | מדוע לא נקבע זכר עצמאי למלחמת החשמונאים וכיצד נלחמו הכהנים שמידתם חסד?",
-      "occurrences": [
-        {
-          "maamar_id": "chanukah-5671-05",
-          "title_he": "ניצחון הכהנים בכח החסד ופירוש קביעת נר חנוכה בשמאל",
-          "parsha_id": "chanukah",
-          "year_he": "",
-          "year_num": 0,
-          "occasion_he": "שנת תרע\"א",
-          "seg_index": 1,
-          "kushya_excerpt_he": "מדוע נקבע נר חנוכה בשמאל ולא בימין אף שהדלקתו ממשיכה אור החכמה? | מדוע לא נקבע זכר עצמאי למלחמת החשמונאים וכיצד נלחמו הכהנים שמידתם חסד?",
-          "opening_catalyst_ref": "Shabbat 22a:4"
-        },
-        {
-          "maamar_id": "chanukah-5676-02",
-          "title_he": "מזוזה בימין ונר חנוכה בשמאל כנגד אש יעקב ולהבת יוסף",
-          "parsha_id": "chanukah",
-          "year_he": "",
-          "year_num": 0,
-          "occasion_he": "ליל ב'",
-          "seg_index": 2,
-          "kushya_excerpt_he": "מהו הטעם הפנימי לכך שמזוזה נקבעת בימין הפתח ואילו נר חנוכה מונח בשמאל הפתח? | כיצד מתבארת מחלוקת בית שמאי ('פוחת והולך') ובית הלל ('מוסיף והולך') על פי תפקידו של נר חנוכה להאיר ברשות הרבים ולדחות את החיצונים ממקומם?",
-          "opening_catalyst_ref": "Shabbat 22a:4"
-        },
-        {
-          "maamar_id": "chanukah-5676-04",
-          "title_he": "בעל הבית בטלית מצויצת וחיבור האמונה והשכל בפתח",
-          "parsha_id": "chanukah",
-          "year_he": "",
-          "year_num": 0,
-          "occasion_he": "ליל ה'",
-          "seg_index": 2,
-          "kushya_excerpt_he": "לפי נוסחת 'בעל העיטור' בדברי הגמרא ('מזוזה בימין ונר חנוכה בשמאל ובעל הבית בטלית מצויצת ביניהם'), מה עניינה של מצות ציצית לכאן בין מזוזה לנר חנוכה, ומדוע בזמננו לא ראינו לרבותינו שנהגו להתעטף בטלית מצויצת בפתח בשעת ההדלקה?",
-          "opening_catalyst_ref": "Shabbat 22a:4"
-        },
-        {
-          "maamar_id": "chanukah-5681-01",
-          "title_he": "מזוזה בימין ונר חנוכה בשמאל להכניע יצרי החמור והשור",
-          "parsha_id": "chanukah",
-          "year_he": "",
-          "year_num": 0,
-          "occasion_he": "שנת תרפ\"א. ליל א'",
-          "seg_index": 2,
-          "kushya_excerpt_he": "מהו השורש הפנימי של ההלכה שמזוזה קבועה בימין הפתח ואילו נר חנוכה מונח בשמאל הפתח? | מדוע אומרים בנוסח על הנסים 'והדליקו נרות בחצרות קדשך', והרי הדלקת המנורה לא היתה בחצרות אלא בתוך ההיכל?",
-          "opening_catalyst_ref": "Shabbat 22a:4"
-        },
-        {
-          "maamar_id": "chanukah-5683-05",
-          "title_he": "מזוזה בימין ונר חנוכה בשמאל: הנהגת השכינה ועבודת האדם בפתחו",
-          "parsha_id": "chanukah",
-          "year_he": "",
-          "year_num": 0,
-          "occasion_he": "ליל ו'",
-          "seg_index": 2,
-          "kushya_excerpt_he": "מדוע נקבעו המזוזה בימין ונר חנוכה בשמאל, ומאחר שבעל הבית החייב במצווה עומד בתוך ביתו – מדוע ציוותה התורה לקבוע את הימין \"דרך ביאתך\" (מצד הנכנס מבחוץ) ולא \"דרך יציאתך\"?",
-          "opening_catalyst_ref": "Shabbat 22a:4"
         }
       ]
     },
@@ -884,6 +895,52 @@
       ]
     },
     {
+      "kushya_id": "ksh-genesis-39-1-16f03032ef",
+      "label_he": "קושיות ועיונים סביב בראשית ל״ט:א׳",
+      "anchor_refs": [
+        {
+          "sefaria_ref": "Genesis 39:1",
+          "display_he": "בראשית ל״ט:א׳"
+        }
+      ],
+      "question_summary_he": "מהו הלימוד המיוחד הטמון בסמיכות ירידת יהודה להורדת יוסף למצרים?",
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5671-05",
+          "title_he": "סוד הירידה קודם הנסיון אצל יהודה ויוסף",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "year_num": 0,
+          "occasion_he": "שנת תרע\"א",
+          "seg_index": 1,
+          "kushya_excerpt_he": "מהו הלימוד המיוחד הטמון בסמיכות ירידת יהודה להורדת יוסף למצרים?",
+          "opening_catalyst_ref": "Bereshit Rabbah 85:1-2"
+        },
+        {
+          "maamar_id": "vayeshev-5673-05",
+          "title_he": "עבודת יוסף בבירור שרי פרעה ודקדוק לשון זכירה",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "year_num": 0,
+          "occasion_he": "שנת תרע\"ג",
+          "seg_index": 1,
+          "kushya_excerpt_he": "כיצד יתכן שיוסף הצדיק, שראה בעליל שהשם אתו עד שאף פוטיפר ושר בית הסוהר הכירו בכך, יסיר את בטחונו מהשם ויבטח בשר המשקים המצרי?",
+          "opening_catalyst_ref": "Genesis 40:23"
+        },
+        {
+          "maamar_id": "vayeshev-5675-04",
+          "title_he": "יוסף הורד ממדרגתו כדי לעמוד בנסיון",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "year_num": 0,
+          "occasion_he": "שנת תרע\"ה",
+          "seg_index": 1,
+          "kushya_excerpt_he": "מדוע חזרה התורה וכתבה ויוסף הורד מצרימה לאחר שכבר סיפרה פעמיים שהובא ונמכר למצרים?",
+          "opening_catalyst_ref": "Genesis 39:1"
+        }
+      ]
+    },
+    {
       "kushya_id": "ksh-habakkuk-3-13-7ff2b73d84",
       "label_he": "קושיות ועיונים סביב חבקוק ג׳:י״ג",
       "anchor_refs": [
@@ -1022,6 +1079,52 @@
       ]
     },
     {
+      "kushya_id": "ksh-yoma-23a-13-175359dd14",
+      "label_he": "קושיות ועיונים סביב יומא כ״ג ע״א",
+      "anchor_refs": [
+        {
+          "sefaria_ref": "Yoma 23a:13",
+          "display_he": "יומא כ״ג ע״א"
+        }
+      ],
+      "question_summary_he": "לשם מה נאמר בלשון הגמרא כשנכנסו היוונים להיכל טמאו כל השמנים, והלוא מילת כשנכנסו מיותרת לכאורה? | כיצד ייתכן לומר על היוונים לשון קיבוץ ביוונים נקבצו עלי, והלוא שורשם בשפיכות דמים שהוא עניין הפירוד?",
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5680-08",
+          "title_he": "תיקון המוח והלב בחנוכה ומחיצת ראש עשו בראש חודש טבת",
+          "parsha_id": "chanukah",
+          "year_he": "",
+          "year_num": 0,
+          "occasion_he": "ליל ז'",
+          "seg_index": 3,
+          "kushya_excerpt_he": "לשם מה נאמר בלשון הגמרא כשנכנסו היוונים להיכל טמאו כל השמנים, והלוא מילת כשנכנסו מיותרת לכאורה? | כיצד ייתכן לומר על היוונים לשון קיבוץ ביוונים נקבצו עלי, והלוא שורשם בשפיכות דמים שהוא עניין הפירוד?",
+          "opening_catalyst_ref": "External:זוהר הקדוש"
+        },
+        {
+          "maamar_id": "chanukah-5681-03",
+          "title_he": "גזירת הפירוד של יוון וטעם היתר המלאכה בימי החנוכה",
+          "parsha_id": "chanukah",
+          "year_he": "",
+          "year_num": 0,
+          "occasion_he": "ליל ג'",
+          "seg_index": 3,
+          "kushya_excerpt_he": "מהו ההבדל העצמי בין שתי הגזירות 'להשכיחם תורתך' ו'להעבירם מחוקי רצונך', והרי לכאורה ב'להשכיחם תורתך' כבר הכל בכלל? | מדוע לא תיקנו חכמים שיהיו ימי החנוכה יום טוב האסור בעשיית מלאכה?",
+          "opening_catalyst_ref": "External:אבני נזר"
+        },
+        {
+          "maamar_id": "vayeshev-5674-01",
+          "title_he": "עצם הקדושה שבקדושה: סוד יסורי יעקב כנגד ארבע המלכיות ובקדושת השבת",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "year_num": 0,
+          "occasion_he": "שנת תרע\"ד",
+          "seg_index": 4,
+          "kushya_excerpt_he": "מדוע אצל יעקב אבינו באו היסורין והשלוה בסירוגין לאחר שכבר נקרא ישראל וישב בשלוה, שלא כמשפט הצדיקים שתחילתן יסורין וסופן שלוה? | כיצד מתיישבות שיטות רבי יוחנן וריש לקיש במדרש אם מלכות אדום הרביעית שקולה כשלוש המלכיות או יתירה משלושתן?",
+          "opening_catalyst_ref": "Genesis 37:1"
+        }
+      ]
+    },
+    {
       "kushya_id": "ksh-zechariah-9-13-fe9a750de8",
       "label_he": "קושיות ועיונים סביב זכריה ט׳:י״ג",
       "anchor_refs": [
@@ -1068,11 +1171,11 @@
       ]
     },
     {
-      "kushya_id": "ksh-bava-batra-25b-8-a38b9d6ecf",
+      "kushya_id": "ksh-bava-batra-25b-8-e2e189f1cd",
       "label_he": "קושיות ועיונים סביב בבא בתרא כ״ה ע״ב",
       "anchor_refs": [
         {
-          "sefaria_ref": "Bava Batra 25b 8",
+          "sefaria_ref": "Bava Batra 25b:8",
           "display_he": "בבא בתרא כ״ה ע״ב"
         }
       ],
@@ -1087,7 +1190,7 @@
           "occasion_he": "ליל ה'",
           "seg_index": 2,
           "kushya_excerpt_he": "מדוע נעשה נס השמן הטהור בנרות המנורה דווקא (שבהם טומאה דחויה בציבור), ולא בשמן למנחות ובשאר קדשים הנאכלים – שגם כשקרבים בטומאה אינם נאכלים בטומאה, והצורך בנס בהם גדול הרבה יותר? | כיצד צמחה התרשלות בעבודה מיד אחר דורו העליון של שמעון הצדיק, ומדוע לקחו החשמונאים הצדיקים את המלוכה לעצמם נגד צוואת יעקב 'לא יסור שבט מיהודה",
-          "opening_catalyst_ref": "Bava Batra 25b 8"
+          "opening_catalyst_ref": "Bava Batra 25b:8"
         },
         {
           "maamar_id": "chanukah-5683-04",
@@ -1098,7 +1201,7 @@
           "occasion_he": "ליל ה'",
           "seg_index": 2,
           "kushya_excerpt_he": "מדוע בעת ניצחון ישראל על מלכות יוון נעשה הנס דווקא במנורת המקדש ולא באחד משאר כלי הקודש, וכיצד מכוונים ארבעת כלי המשכן כנגד ארבע המלכויות?",
-          "opening_catalyst_ref": "Bava Batra 25b 8"
+          "opening_catalyst_ref": "Bava Batra 25b:8"
         }
       ]
     },
@@ -1523,37 +1626,37 @@
       ]
     },
     {
-      "kushya_id": "ksh-genesis-39-1-16f03032ef",
-      "label_he": "קושיות ועיונים סביב בראשית ל״ט:א׳",
+      "kushya_id": "ksh-genesis-37-21-9526c32a63",
+      "label_he": "קושיות ועיונים סביב בראשית ל״ז:כ״א",
       "anchor_refs": [
         {
-          "sefaria_ref": "Genesis 39:1",
-          "display_he": "בראשית ל״ט:א׳"
+          "sefaria_ref": "Genesis 37:21",
+          "display_he": "בראשית ל״ז:כ״א"
         }
       ],
-      "question_summary_he": "כיצד יתכן שיוסף הצדיק, שראה בעליל שהשם אתו עד שאף פוטיפר ושר בית הסוהר הכירו בכך, יסיר את בטחונו מהשם ויבטח בשר המשקים המצרי?",
+      "question_summary_he": "מדוע אמר המדרש שאלו ידע ראובן שהכתוב יעיד עליו ויצילהו מידם היה מוליכו אל אביו, וכי ראובן רדף כבוד? | מדוע לא הצילו בני השפחות את יוסף מאחיהם והרי יחד עם ראובן ויוסף היו ששה מול חמשה?",
       "occurrences": [
         {
-          "maamar_id": "vayeshev-5673-05",
-          "title_he": "עבודת יוסף בבירור שרי פרעה ודקדוק לשון זכירה",
+          "maamar_id": "vayeshev-5671-04",
+          "title_he": "ישוב מעשה ראובן והשבטים במכירת יוסף על פי רצון שמים",
           "parsha_id": "vayeshev",
           "year_he": "",
           "year_num": 0,
-          "occasion_he": "שנת תרע\"ג",
+          "occasion_he": "שנת תרע\"א",
           "seg_index": 1,
-          "kushya_excerpt_he": "כיצד יתכן שיוסף הצדיק, שראה בעליל שהשם אתו עד שאף פוטיפר ושר בית הסוהר הכירו בכך, יסיר את בטחונו מהשם ויבטח בשר המשקים המצרי?",
-          "opening_catalyst_ref": "Genesis 40:23"
+          "kushya_excerpt_he": "מדוע אמר המדרש שאלו ידע ראובן שהכתוב יעיד עליו ויצילהו מידם היה מוליכו אל אביו, וכי ראובן רדף כבוד? | מדוע לא הצילו בני השפחות את יוסף מאחיהם והרי יחד עם ראובן ויוסף היו ששה מול חמשה?",
+          "opening_catalyst_ref": "Ruth Rabbah 5:6"
         },
         {
-          "maamar_id": "vayeshev-5675-04",
-          "title_he": "יוסף הורד ממדרגתו כדי לעמוד בנסיון",
+          "maamar_id": "vayeshev-5679-05",
+          "title_he": "הצלת ראובן ליוסף והשגת חיים חדשים בערי מקלט",
           "parsha_id": "vayeshev",
           "year_he": "",
           "year_num": 0,
-          "occasion_he": "שנת תרע\"ה",
+          "occasion_he": "שנת תרע\"ט. וישב ושבת חנוכה",
           "seg_index": 1,
-          "kushya_excerpt_he": "מדוע חזרה התורה וכתבה ויוסף הורד מצרימה לאחר שכבר סיפרה פעמיים שהובא ונמכר למצרים?",
-          "opening_catalyst_ref": "Genesis 39:1"
+          "kushya_excerpt_he": "מדוע נבחר דווקא תחומו של ראובן להפרשת ערי מקלט ראשונה בשכר הצלתו את יוסף, ומה הקשר הפנימי בין הצלה זו לדין רוצח בשגגה?",
+          "opening_catalyst_ref": "Bereshit Rabbah 84:15"
         }
       ]
     },
@@ -1694,6 +1797,41 @@
           "seg_index": 4,
           "kushya_excerpt_he": "מדוע הזמין הקדוש ברוך הוא ליוסף ולאחיו הצדיקים הזדמנות לחטא כדי להביאם לידי גלות, והלוא אין הקדוש ברוך הוא בא בטרוניא עם בריותיו ורגלי חסידיו ישמור? | מה טעם נזדמן לפני יוסף דווקא פגם בברית הלשון של דיבה, ואילו לפני השבטים נזדמן פגם המיוחס לברית המעור?",
           "opening_catalyst_ref": "Genesis 37:2"
+        }
+      ]
+    },
+    {
+      "kushya_id": "ksh-jeremiah-29-11-1cea73f051",
+      "label_he": "קושיות ועיונים סביב ירמיהו כ״ט:י״א",
+      "anchor_refs": [
+        {
+          "sefaria_ref": "Jeremiah 29:11",
+          "display_he": "ירמיהו כ״ט:י״א"
+        }
+      ],
+      "question_summary_he": "מדוע בעת שאחיו ויעקב היו עסוקים בשק ובתענית על חטא המכירה בחר יהודה לעסוק בלקיחת אשה, ואיך נברא ממעשה זה אורו של מלך המשיח?",
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5672-04",
+          "title_he": "עבודת הצורך גבוה ושורש אורו של משיח",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "year_num": 0,
+          "occasion_he": "שנת תרע\"ב",
+          "seg_index": 1,
+          "kushya_excerpt_he": "מדוע בעת שאחיו ויעקב היו עסוקים בשק ובתענית על חטא המכירה בחר יהודה לעסוק בלקיחת אשה, ואיך נברא ממעשה זה אורו של מלך המשיח?",
+          "opening_catalyst_ref": "Bereshit Rabbah 85:1"
+        },
+        {
+          "maamar_id": "vayeshev-5676-02",
+          "title_he": "בריאת אור המשיח מעבודת העבד הנאמן וממחשבת יהודה",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "year_num": 0,
+          "occasion_he": "שנת תרע\"ו",
+          "seg_index": 1,
+          "kushya_excerpt_he": "כיצד מצערם של יעקב והשבטים ומעיסוקו של יהודה בלקיחת אישה בשעה קשה זו נברא דווקא אורו של מלך המשיח, ומדוע פתח המדרש בפסוק כי אנכי ידעתי את המחשבות?",
+          "opening_catalyst_ref": "Jeremiah 29:11"
         }
       ]
     },
@@ -1943,41 +2081,6 @@
       ]
     },
     {
-      "kushya_id": "ksh-sha-ar-hapesukim-parasha-a8fe8b4ba9",
-      "label_he": "קושיות ועיונים סביב שער הפסוקים, פרשת וישב מ״ג",
-      "anchor_refs": [
-        {
-          "sefaria_ref": "Sha'ar HaPesukim, Parashat Vayeshev 43",
-          "display_he": "שער הפסוקים, פרשת וישב מ״ג"
-        }
-      ],
-      "question_summary_he": "כיצד יתכן שיוסף הצדיק, שראה בעליל שהשם אתו עד שאף פוטיפר ושר בית הסוהר הכירו בכך, יסיר את בטחונו מהשם ויבטח בשר המשקים המצרי?",
-      "occurrences": [
-        {
-          "maamar_id": "vayeshev-5673-05",
-          "title_he": "עבודת יוסף בבירור שרי פרעה ודקדוק לשון זכירה",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "year_num": 0,
-          "occasion_he": "שנת תרע\"ג",
-          "seg_index": 1,
-          "kushya_excerpt_he": "כיצד יתכן שיוסף הצדיק, שראה בעליל שהשם אתו עד שאף פוטיפר ושר בית הסוהר הכירו בכך, יסיר את בטחונו מהשם ויבטח בשר המשקים המצרי?",
-          "opening_catalyst_ref": "Genesis 40:23"
-        },
-        {
-          "maamar_id": "vayeshev-5674-05",
-          "title_he": "תיקון מחשבה דיבור ומעשה כנגד שלשת שרי פרעה",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "year_num": 0,
-          "occasion_he": "שנת תרע\"ד",
-          "seg_index": 1,
-          "kushya_excerpt_he": "מהו סוד הקבלת שלשת שרי פרעה לורידין, קנה וושט שבצואר האדם, וכיצד פעל יוסף להכניעם לטובת כלל ישראל? | מדוע לא שלח יוסף מכתב לאביו להודיעו שהוא אסור בבית הסוהר, שהרי תירוץ הרמב\"ן אינו מיושב בהיותו שרוי במאסר?",
-          "opening_catalyst_ref": "Sha'ar HaPesukim, Parashat Vayeshev 43"
-        }
-      ]
-    },
-    {
       "kushya_id": "ksh-shabbat-21b-6-1903082b90",
       "label_he": "קושיות ועיונים סביב שבת כ״א ע״ב",
       "anchor_refs": [
@@ -2188,41 +2291,6 @@
       ]
     },
     {
-      "kushya_id": "ksh-yoma-23a-13-175359dd14",
-      "label_he": "קושיות ועיונים סביב יומא כ״ג ע״א",
-      "anchor_refs": [
-        {
-          "sefaria_ref": "Yoma 23a:13",
-          "display_he": "יומא כ״ג ע״א"
-        }
-      ],
-      "question_summary_he": "מהו ההבדל העצמי בין שתי הגזירות 'להשכיחם תורתך' ו'להעבירם מחוקי רצונך', והרי לכאורה ב'להשכיחם תורתך' כבר הכל בכלל? | מדוע לא תיקנו חכמים שיהיו ימי החנוכה יום טוב האסור בעשיית מלאכה?",
-      "occurrences": [
-        {
-          "maamar_id": "chanukah-5681-03",
-          "title_he": "גזירת הפירוד של יוון וטעם היתר המלאכה בימי החנוכה",
-          "parsha_id": "chanukah",
-          "year_he": "",
-          "year_num": 0,
-          "occasion_he": "ליל ג'",
-          "seg_index": 3,
-          "kushya_excerpt_he": "מהו ההבדל העצמי בין שתי הגזירות 'להשכיחם תורתך' ו'להעבירם מחוקי רצונך', והרי לכאורה ב'להשכיחם תורתך' כבר הכל בכלל? | מדוע לא תיקנו חכמים שיהיו ימי החנוכה יום טוב האסור בעשיית מלאכה?",
-          "opening_catalyst_ref": "External:אבני נזר"
-        },
-        {
-          "maamar_id": "vayeshev-5674-01",
-          "title_he": "עצם הקדושה שבקדושה: סוד יסורי יעקב כנגד ארבע המלכיות ובקדושת השבת",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "year_num": 0,
-          "occasion_he": "שנת תרע\"ד",
-          "seg_index": 4,
-          "kushya_excerpt_he": "מדוע אצל יעקב אבינו באו היסורין והשלוה בסירוגין לאחר שכבר נקרא ישראל וישב בשלוה, שלא כמשפט הצדיקים שתחילתן יסורין וסופן שלוה? | כיצד מתיישבות שיטות רבי יוחנן וריש לקיש במדרש אם מלכות אדום הרביעית שקולה כשלוש המלכיות או יתירה משלושתן?",
-          "opening_catalyst_ref": "Genesis 37:1"
-        }
-      ]
-    },
-    {
       "kushya_id": "ksh-yoma-6b-5-b75d728c28",
       "label_he": "קושיות ועיונים סביב יומא ו׳ ע״ב",
       "anchor_refs": [
@@ -2254,6 +2322,41 @@
           "seg_index": 2,
           "kushya_excerpt_he": "מדוע היה צורך בנס פך השמן הטהור בחנוכה כל עיקר, והלא יכולים היו להדליק בשמן טמא מדין 'טומאה דחויה בציבור'?",
           "opening_catalyst_ref": "Bereshit Rabbah 44:17"
+        }
+      ]
+    },
+    {
+      "kushya_id": "ksh-zephaniah-1-12-7f5b0ca8fa",
+      "label_he": "קושיות ועיונים סביב צפניה א׳:י״ב",
+      "anchor_refs": [
+        {
+          "sefaria_ref": "Zephaniah 1:12",
+          "display_he": "צפניה א׳:י״ב"
+        }
+      ],
+      "question_summary_he": "מה עניין ההשוואה שבפסיקתא בין הדלקת נרות המנורה בבית המקדש לבין נבואת הפורענות והבדיקה בצפניה 'אחפש את ירושלים בנרות', וכיצד מתבאר מתוך כך תפקידו של נר חנוכה כנגד חטא ההתרשלות ותלונת 'הלכנו קדורנית' שבימי מלאכי ויוון?",
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5677-03",
+          "title_he": "אחפש את ירושלים בנרות ובדיקת התלהבות הלב לאור נר חנוכה",
+          "parsha_id": "chanukah",
+          "year_he": "",
+          "year_num": 0,
+          "occasion_he": "ליל ג'",
+          "seg_index": 2,
+          "kushya_excerpt_he": "מה עניין ההשוואה שבפסיקתא בין הדלקת נרות המנורה בבית המקדש לבין נבואת הפורענות והבדיקה בצפניה 'אחפש את ירושלים בנרות', וכיצד מתבאר מתוך כך תפקידו של נר חנוכה כנגד חטא ההתרשלות ותלונת 'הלכנו קדורנית' שבימי מלאכי ויוון?",
+          "opening_catalyst_ref": "Pesikta Rabbati 8:1"
+        },
+        {
+          "maamar_id": "chanukah-5681-09",
+          "title_he": "חנוך לנער בהתחדשות מתמדת וגילוי חובת הנפש באור נרות חנוכה",
+          "parsha_id": "chanukah",
+          "year_he": "",
+          "year_num": 0,
+          "occasion_he": "ליל ח'",
+          "seg_index": 1,
+          "kushya_excerpt_he": "מה משמעות מדרש הפסיקתא דחנוכה שלעתיד לבוא יתקיים אחפש את ירושלים בנרות ומדוע נעשה הנס בפך השמן של כהן גדול? | אם האדם אינו סר מן ההנהגה שהתחיל בה בנעוריו הלא לכאורה תיעשה עבודתו מצות אנשים מלומדה בלא התעלות?",
+          "opening_catalyst_ref": "Pesikta Rabbati 2:1"
         }
       ]
     },
@@ -2659,7 +2762,7 @@
         "Shabbat 22a:6",
         "Shabbat 22a 3",
         "Leviticus 17:13",
-        "Shabbat 22a 4"
+        "Shabbat 22a:4"
       ]
     },
     {
@@ -2891,7 +2994,7 @@
       "synthesis_summary_he": "העין והלשון הם שני הכלים הרוחניים המייצגים את המוח (חכמת התורה) ואת הלב (הרגשת רצון ה' התאומה שבחוקים), ובחנוכה הופרדו תיקוניהם לשתי מצוות מובחנות – הלל בפה לתיקון הלב, וראיית הנרות בלא שום שימוש מעשי לתיקון השכל הטהור.",
       "shared_anchors": [
         "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving, Al HaNisim",
-        "Shabbat 23a 6",
+        "Shabbat 23a:6",
         "External:אבני נזר",
         "Genesis 9:22"
       ]
@@ -2946,7 +3049,7 @@
         "Shabbat 21b:10",
         "Deuteronomy 20:3",
         "Rashi on Deuteronomy 20:3:1",
-        "Chullin 92b 1"
+        "Chullin 92b:1"
       ]
     },
     {
@@ -3325,8 +3428,8 @@
       "shared_anchors": [
         "Shabbat 21b:11",
         "Bereshit Rabbah 44:17",
-        "Bereishit Rabbah 2:4",
-        "External:פירוש הרמ\"ז"
+        "Genesis 15:12",
+        "Bereishit Rabbah 2:4"
       ]
     },
     {
@@ -3431,7 +3534,7 @@
         "Shabbat 23b:3",
         "External:אבני נזר",
         "Psalms 38:4",
-        "Shabbat 118b 3"
+        "Shabbat 118b:3"
       ]
     },
     {
@@ -3574,9 +3677,10 @@
       ],
       "synthesis_summary_he": "התנאי לקיום נסיון אמיתי הוא נטילת המדרגות הגבוהות והתנסות במצב של ירידה והסתר, כדי שתתברר בחירת האדם מעצמותו.",
       "shared_anchors": [
+        "Genesis 38:1",
+        "Genesis 39:1",
         "Bereshit Rabbah 85:1-2",
-        "Genesis 22:4",
-        "External:אבני נזר"
+        "Genesis 22:4"
       ]
     },
     {
@@ -3680,9 +3784,9 @@
       "synthesis_summary_he": "כוחות הדין והחיצוניות נבראו לשמירת המציאות כקליפה לפרי, ותפקיד המשפט והמילה כאחד לעורר למעלה את סילוקם ברגע שהסתיימה נחיצותם.",
       "shared_anchors": [
         "Psalms 82:1",
-        "Shabbat 10a 5",
+        "Shabbat 10a:5",
         "Tur, Choshen Mishpat 1:1",
-        "Makkot 21b 6"
+        "Makkot 21b:6"
       ]
     },
     {
@@ -3746,7 +3850,7 @@
         "Genesis 37:1",
         "Rashi on Genesis 37:1:1",
         "Rashi on Genesis 37:2:1",
-        "Horayot 10b 5"
+        "Horayot 10b:5"
       ]
     },
     {
@@ -3785,9 +3889,9 @@
       "synthesis_summary_he": "מעשה של עבירה לשמה מועד לסכנת עירוב כוונה זרה, ושמירתו האפשרית היא על ידי ציור כוח המעצור של מלכות ישראל, יראת שמים וגבולות התורה בלב.",
       "shared_anchors": [
         "Genesis 38:18",
-        "Bereshit Rabbah 85:9",
-        "Horayot 10b 15",
-        "External:אבני נזר"
+        "Song of Songs 8:6",
+        "Exodus 39:31",
+        "Isaiah 11:1"
       ]
     },
     {
@@ -3902,10 +4006,10 @@
       ],
       "synthesis_summary_he": "כדי שיוכל יעקב אבינו הקדוש בתכלית לרדת לגלות מצרים ולחזק את בניו, זימנה לו ההשגחה פגם דק ביותר בלשון הגערה שהשתלשל אל אנוס על פי הדיבור.",
       "shared_anchors": [
-        "Bereshit Rabbah 84:11",
-        "Genesis 37:11",
         "Genesis 37:10",
-        "Bereshit Rabbah 91:10"
+        "Bereshit Rabbah 84:11",
+        "Jeremiah 29:27",
+        "Genesis 37:11"
       ]
     },
     {
@@ -3981,8 +4085,16 @@
       "display_a_he": "בראשית רבה פ״ד:ג׳",
       "ref_b": "Genesis 33:18",
       "display_b_he": "בראשית ל״ג:י״ח",
-      "pair_idf_score": 6.353,
+      "pair_idf_score": 6.205,
       "maamar_occurrences": [
+        {
+          "maamar_id": "vayeshev-5672-01",
+          "title_he": "שלוות הצדיקים, בירור הגלות ואור חנוכה",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 2,
+          "seg_index_b": 7
+        },
         {
           "maamar_id": "vayeshev-5673-01",
           "title_he": "שמץ החטאים בסיבת גלות מצרים ותיקונם",
@@ -4197,7 +4309,7 @@
           "title_he": "מכירת יוסף ודיבת האחים: גדרי והייתם נקיים ותיקונם בשבת",
           "parsha_id": "vayeshev",
           "year_he": "",
-          "seg_index_a": 8,
+          "seg_index_a": 5,
           "seg_index_b": 7
         },
         {
@@ -4273,6 +4385,130 @@
           "year_he": "",
           "seg_index_a": 3,
           "seg_index_b": 9
+        }
+      ],
+      "external_bridges": []
+    },
+    {
+      "bridge_id": "rpb-bereshit-rabbah-91-10-ge-5e0fdffe77",
+      "ref_a": "Bereshit Rabbah 91:10",
+      "display_a_he": "בראשית רבה צ״א:י׳",
+      "ref_b": "Genesis 43:6",
+      "display_b_he": "בראשית מ״ג:ו׳",
+      "pair_idf_score": 6.981,
+      "maamar_occurrences": [
+        {
+          "maamar_id": "vayeshev-5673-01",
+          "title_he": "שמץ החטאים בסיבת גלות מצרים ותיקונם",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 4,
+          "seg_index_b": 4
+        },
+        {
+          "maamar_id": "vayeshev-5675-01",
+          "title_he": "פגמי יוסף והשבטים בברית הלשון וברית המעור מכח כף הירך",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "vayeshev-5679-03",
+          "title_he": "סוד גערת יעקב ביוסף כהכשרת הירידה לגלות מצרים",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 1,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "vayeshev-5680-01",
+          "title_he": "מכירת יוסף ודיבת האחים: גדרי והייתם נקיים ותיקונם בשבת",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 3,
+          "seg_index_b": 3
+        },
+        {
+          "maamar_id": "vayeshev-5681-01",
+          "title_he": "פגם הדיבור כשורש השעבוד והכנת בית יעקב לגלות מצרים",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 3,
+          "seg_index_b": 3
+        }
+      ],
+      "external_bridges": [
+        {
+          "target_ref": "Agra DeKala, Miketz 37",
+          "target_work_he": "אגרא דכלה",
+          "target_stream": "classic_chassidus",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה צ״א:י׳ ובראשית מ״ג:ו׳)."
+        },
+        {
+          "target_ref": "Da'at Tevunot 146:2",
+          "target_work_he": "דעת תבונות",
+          "target_stream": "kabbalah_rishonim",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה צ״א:י׳ ובראשית מ״ג:ו׳)."
+        },
+        {
+          "target_ref": "Mizrachi, Genesis 43:6:1",
+          "target_work_he": "מזרחי",
+          "target_stream": "kabbalah_rishonim",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה צ״א:י׳ ובראשית מ״ג:ו׳)."
+        }
+      ]
+    },
+    {
+      "bridge_id": "rpb-exodus-21-13-genesis-43--da6f7954a0",
+      "ref_a": "Exodus 21:13",
+      "display_a_he": "שמות כ״א:י״ג",
+      "ref_b": "Genesis 43:6",
+      "display_b_he": "בראשית מ״ג:ו׳",
+      "pair_idf_score": 6.981,
+      "maamar_occurrences": [
+        {
+          "maamar_id": "vayeshev-5673-01",
+          "title_he": "שמץ החטאים בסיבת גלות מצרים ותיקונם",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 4,
+          "seg_index_b": 4
+        },
+        {
+          "maamar_id": "vayeshev-5675-01",
+          "title_he": "פגמי יוסף והשבטים בברית הלשון וברית המעור מכח כף הירך",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "vayeshev-5679-03",
+          "title_he": "סוד גערת יעקב ביוסף כהכשרת הירידה לגלות מצרים",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "vayeshev-5680-01",
+          "title_he": "מכירת יוסף ודיבת האחים: גדרי והייתם נקיים ותיקונם בשבת",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 3,
+          "seg_index_b": 3
+        },
+        {
+          "maamar_id": "vayeshev-5681-01",
+          "title_he": "פגם הדיבור כשורש השעבוד והכנת בית יעקב לגלות מצרים",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 9,
+          "seg_index_b": 3
         }
       ],
       "external_bridges": []
@@ -4445,6 +4681,79 @@
       ]
     },
     {
+      "bridge_id": "rpb-genesis-32-29-genesis-33-452dfcbd21",
+      "ref_a": "Genesis 32:29",
+      "display_a_he": "בראשית ל״ב:כ״ט",
+      "ref_b": "Genesis 33:18",
+      "display_b_he": "בראשית ל״ג:י״ח",
+      "pair_idf_score": 6.332,
+      "maamar_occurrences": [
+        {
+          "maamar_id": "vayeshev-5672-01",
+          "title_he": "שלוות הצדיקים, בירור הגלות ואור חנוכה",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 7,
+          "seg_index_b": 7
+        },
+        {
+          "maamar_id": "vayeshev-5676-01",
+          "title_he": "אש יעקב ולהבת יוסף בדחיית הטומאה ובקשת השלווה",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 6,
+          "seg_index_b": 6
+        },
+        {
+          "maamar_id": "vayeshev-5678-01",
+          "title_he": "תיקון סור מרע של עשו בידי יעקב ויוסף וארבע גזירות הגלות",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 17,
+          "seg_index_b": 8
+        },
+        {
+          "maamar_id": "vayeshev-5679-01",
+          "title_he": "שתי מדרגות בשם ישראל ומירוק צרת יוסף ואור חנוכה",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 3,
+          "seg_index_b": 3
+        },
+        {
+          "maamar_id": "vayeshev-5683-01",
+          "title_he": "עבודת הבירור של השבטים מול מדרגת השבת של יוסף",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 6,
+          "seg_index_b": 6
+        }
+      ],
+      "external_bridges": [
+        {
+          "target_ref": "Be'er Mayim Chaim, Genesis 33:18:1",
+          "target_work_he": "באר מים חיים",
+          "target_stream": "classic_chassidus",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ב:כ״ט ובראשית ל״ג:י״ח)."
+        },
+        {
+          "target_ref": "Pirkei DeRabbi Eliezer 38:1",
+          "target_work_he": "פרקי דרבי אליעזר",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ב:כ״ט ובראשית ל״ג:י״ח)."
+        },
+        {
+          "target_ref": "Sefat Emet, Genesis, Vayishlach 6:3",
+          "target_work_he": "שפת אמת",
+          "target_stream": "kotzk_gur_peshischa",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ב:כ״ט ובראשית ל״ג:י״ח)."
+        }
+      ]
+    },
+    {
       "bridge_id": "rpb-genesis-37-2-numbers-32--62d7b9243c",
       "ref_a": "Genesis 37:2",
       "display_a_he": "בראשית ל״ז:ב׳",
@@ -4481,7 +4790,7 @@
           "title_he": "מכירת יוסף ודיבת האחים: גדרי והייתם נקיים ותיקונם בשבת",
           "parsha_id": "vayeshev",
           "year_he": "",
-          "seg_index_a": 8,
+          "seg_index_a": 5,
           "seg_index_b": 5
         },
         {
@@ -4584,7 +4893,7 @@
           "parsha_id": "vayeshev",
           "year_he": "",
           "seg_index_a": 2,
-          "seg_index_b": 8
+          "seg_index_b": 5
         },
         {
           "maamar_id": "vayeshev-5681-01",
@@ -4649,8 +4958,8 @@
       "external_bridges": []
     },
     {
-      "bridge_id": "rpb-ketubot-3b-4-shabbat-21b-eb66d42c2c",
-      "ref_a": "Ketubot 3b 4",
+      "bridge_id": "rpb-ketubot-3b-4-shabbat-21b-735b41e990",
+      "ref_a": "Ketubot 3b:4",
       "display_a_he": "כתובות ג׳ ע״ב",
       "ref_b": "Shabbat 21b:11",
       "display_b_he": "שבת כ״א ע״ב",
@@ -4837,6 +5146,49 @@
       "external_bridges": []
     },
     {
+      "bridge_id": "rpb-commentary-of-ritva-on-p-6000b35ada",
+      "ref_a": "Commentary of Ritva on Pesach Haggadah, Magid, First Fruits Declaration 3:2",
+      "display_a_he": "ביאור הריטב\"א על הגדה של פסח, מגיד, ארמי אבד אבי ג׳:ב׳",
+      "ref_b": "Genesis 43:6",
+      "display_b_he": "בראשית מ״ג:ו׳",
+      "pair_idf_score": 7.198,
+      "maamar_occurrences": [
+        {
+          "maamar_id": "vayeshev-5673-01",
+          "title_he": "שמץ החטאים בסיבת גלות מצרים ותיקונם",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 4,
+          "seg_index_b": 4
+        },
+        {
+          "maamar_id": "vayeshev-5675-01",
+          "title_he": "פגמי יוסף והשבטים בברית הלשון וברית המעור מכח כף הירך",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "vayeshev-5679-03",
+          "title_he": "סוד גערת יעקב ביוסף כהכשרת הירידה לגלות מצרים",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "vayeshev-5681-01",
+          "title_he": "פגם הדיבור כשורש השעבוד והכנת בית יעקב לגלות מצרים",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 3,
+          "seg_index_b": 3
+        }
+      ],
+      "external_bridges": []
+    },
+    {
       "bridge_id": "rpb-commentary-of-ritva-on-p-6442cb4468",
       "ref_a": "Commentary of Ritva on Pesach Haggadah, Magid, First Fruits Declaration 3:2",
       "display_a_he": "ביאור הריטב\"א על הגדה של פסח, מגיד, ארמי אבד אבי ג׳:ב׳",
@@ -4878,6 +5230,57 @@
         }
       ],
       "external_bridges": []
+    },
+    {
+      "bridge_id": "rpb-bereshit-rabbah-84-18-is-0b3a7f0e0a",
+      "ref_a": "Bereshit Rabbah 84:18",
+      "display_a_he": "בראשית רבה פ״ד:י״ח",
+      "ref_b": "Isaiah 63:17",
+      "display_b_he": "ישעיהו ס״ג:י״ז",
+      "pair_idf_score": 6.874,
+      "maamar_occurrences": [
+        {
+          "maamar_id": "vayeshev-5671-04",
+          "title_he": "ישוב מעשה ראובן והשבטים במכירת יוסף על פי רצון שמים",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 1,
+          "seg_index_b": 1
+        },
+        {
+          "maamar_id": "vayeshev-5673-01",
+          "title_he": "שמץ החטאים בסיבת גלות מצרים ותיקונם",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 6,
+          "seg_index_b": 6
+        },
+        {
+          "maamar_id": "vayeshev-5675-01",
+          "title_he": "פגמי יוסף והשבטים בברית הלשון וברית המעור מכח כף הירך",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "vayeshev-5681-01",
+          "title_he": "פגם הדיבור כשורש השעבוד והכנת בית יעקב לגלות מצרים",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        }
+      ],
+      "external_bridges": [
+        {
+          "target_ref": "Arvei Nachal, Vayeshev 2:20",
+          "target_work_he": "ערבי נחל",
+          "target_stream": "classic_chassidus",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה פ״ד:י״ח וישעיהו ס״ג:י״ז)."
+        }
+      ]
     },
     {
       "bridge_id": "rpb-bereshit-rabbah-91-10-se-5d27970e62",
@@ -4966,6 +5369,107 @@
       "external_bridges": []
     },
     {
+      "bridge_id": "rpb-genesis-43-6-sefer-yetzi-8a693e5398",
+      "ref_a": "Genesis 43:6",
+      "display_a_he": "בראשית מ״ג:ו׳",
+      "ref_b": "Sefer Yetzirah 1:3",
+      "display_b_he": "ספר יצירה א׳:ג׳",
+      "pair_idf_score": 6.805,
+      "maamar_occurrences": [
+        {
+          "maamar_id": "vayeshev-5673-01",
+          "title_he": "שמץ החטאים בסיבת גלות מצרים ותיקונם",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 4,
+          "seg_index_b": 4
+        },
+        {
+          "maamar_id": "vayeshev-5675-01",
+          "title_he": "פגמי יוסף והשבטים בברית הלשון וברית המעור מכח כף הירך",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "vayeshev-5679-03",
+          "title_he": "סוד גערת יעקב ביוסף כהכשרת הירידה לגלות מצרים",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "vayeshev-5681-01",
+          "title_he": "פגם הדיבור כשורש השעבוד והכנת בית יעקב לגלות מצרים",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 3,
+          "seg_index_b": 3
+        }
+      ],
+      "external_bridges": []
+    },
+    {
+      "bridge_id": "rpb-bereshit-rabbah-84-3-job-42f7cfb2a0",
+      "ref_a": "Bereshit Rabbah 84:3",
+      "display_a_he": "בראשית רבה פ״ד:ג׳",
+      "ref_b": "Job 3:26",
+      "display_b_he": "איוב ג׳:כ״ו",
+      "pair_idf_score": 6.746,
+      "maamar_occurrences": [
+        {
+          "maamar_id": "vayeshev-5673-01",
+          "title_he": "שמץ החטאים בסיבת גלות מצרים ותיקונם",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 10,
+          "seg_index_b": 3
+        },
+        {
+          "maamar_id": "vayeshev-5674-01",
+          "title_he": "עצם הקדושה שבקדושה: סוד יסורי יעקב כנגד ארבע המלכיות ובקדושת השבת",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 3,
+          "seg_index_b": 3
+        },
+        {
+          "maamar_id": "vayeshev-5678-01",
+          "title_he": "תיקון סור מרע של עשו בידי יעקב ויוסף וארבע גזירות הגלות",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 5,
+          "seg_index_b": 5
+        },
+        {
+          "maamar_id": "vayeshev-5679-01",
+          "title_he": "שתי מדרגות בשם ישראל ומירוק צרת יוסף ואור חנוכה",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 5,
+          "seg_index_b": 5
+        }
+      ],
+      "external_bridges": [
+        {
+          "target_ref": "Agra DeKala, Vayeshev 61",
+          "target_work_he": "אגרא דכלה",
+          "target_stream": "classic_chassidus",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה פ״ד:ג׳ ואיוב ג׳:כ״ו)."
+        },
+        {
+          "target_ref": "Shemot Rabbah 26:1",
+          "target_work_he": "שמות רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה פ״ד:ג׳ ואיוב ג׳:כ״ו)."
+        }
+      ]
+    },
+    {
       "bridge_id": "rpb-bereshit-rabbah-84-18-be-0ee32cd255",
       "ref_a": "Bereshit Rabbah 84:18",
       "display_a_he": "בראשית רבה פ״ד:י״ח",
@@ -5047,6 +5551,49 @@
           "year_he": "",
           "seg_index_a": 2,
           "seg_index_b": 9
+        }
+      ],
+      "external_bridges": []
+    },
+    {
+      "bridge_id": "rpb-bereshit-rabbah-84-18-ge-b6222ebd67",
+      "ref_a": "Bereshit Rabbah 84:18",
+      "display_a_he": "בראשית רבה פ״ד:י״ח",
+      "ref_b": "Genesis 43:6",
+      "display_b_he": "בראשית מ״ג:ו׳",
+      "pair_idf_score": 6.657,
+      "maamar_occurrences": [
+        {
+          "maamar_id": "vayeshev-5673-01",
+          "title_he": "שמץ החטאים בסיבת גלות מצרים ותיקונם",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 6,
+          "seg_index_b": 4
+        },
+        {
+          "maamar_id": "vayeshev-5675-01",
+          "title_he": "פגמי יוסף והשבטים בברית הלשון וברית המעור מכח כף הירך",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "vayeshev-5680-01",
+          "title_he": "מכירת יוסף ודיבת האחים: גדרי והייתם נקיים ותיקונם בשבת",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 2,
+          "seg_index_b": 3
+        },
+        {
+          "maamar_id": "vayeshev-5681-01",
+          "title_he": "פגם הדיבור כשורש השעבוד והכנת בית יעקב לגלות מצרים",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 2,
+          "seg_index_b": 3
         }
       ],
       "external_bridges": []
@@ -5138,69 +5685,47 @@
       "external_bridges": []
     },
     {
-      "bridge_id": "rpb-genesis-32-29-genesis-33-452dfcbd21",
-      "ref_a": "Genesis 32:29",
-      "display_a_he": "בראשית ל״ב:כ״ט",
-      "ref_b": "Genesis 33:18",
-      "display_b_he": "בראשית ל״ג:י״ח",
-      "pair_idf_score": 6.48,
+      "bridge_id": "rpb-genesis-37-2-isaiah-63-1-836fd47cb1",
+      "ref_a": "Genesis 37:2",
+      "display_a_he": "בראשית ל״ז:ב׳",
+      "ref_b": "Isaiah 63:17",
+      "display_b_he": "ישעיהו ס״ג:י״ז",
+      "pair_idf_score": 6.535,
       "maamar_occurrences": [
         {
-          "maamar_id": "vayeshev-5676-01",
-          "title_he": "אש יעקב ולהבת יוסף בדחיית הטומאה ובקשת השלווה",
+          "maamar_id": "vayeshev-5671-04",
+          "title_he": "ישוב מעשה ראובן והשבטים במכירת יוסף על פי רצון שמים",
           "parsha_id": "vayeshev",
           "year_he": "",
-          "seg_index_a": 6,
+          "seg_index_a": 2,
+          "seg_index_b": 1
+        },
+        {
+          "maamar_id": "vayeshev-5673-01",
+          "title_he": "שמץ החטאים בסיבת גלות מצרים ותיקונם",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 2,
           "seg_index_b": 6
         },
         {
-          "maamar_id": "vayeshev-5678-01",
-          "title_he": "תיקון סור מרע של עשו בידי יעקב ויוסף וארבע גזירות הגלות",
+          "maamar_id": "vayeshev-5675-01",
+          "title_he": "פגמי יוסף והשבטים בברית הלשון וברית המעור מכח כף הירך",
           "parsha_id": "vayeshev",
           "year_he": "",
-          "seg_index_a": 17,
-          "seg_index_b": 8
+          "seg_index_a": 2,
+          "seg_index_b": 2
         },
         {
-          "maamar_id": "vayeshev-5679-01",
-          "title_he": "שתי מדרגות בשם ישראל ומירוק צרת יוסף ואור חנוכה",
+          "maamar_id": "vayeshev-5681-01",
+          "title_he": "פגם הדיבור כשורש השעבוד והכנת בית יעקב לגלות מצרים",
           "parsha_id": "vayeshev",
           "year_he": "",
-          "seg_index_a": 3,
-          "seg_index_b": 3
-        },
-        {
-          "maamar_id": "vayeshev-5683-01",
-          "title_he": "עבודת הבירור של השבטים מול מדרגת השבת של יוסף",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 6,
-          "seg_index_b": 6
+          "seg_index_a": 2,
+          "seg_index_b": 2
         }
       ],
-      "external_bridges": [
-        {
-          "target_ref": "Be'er Mayim Chaim, Genesis 33:18:1",
-          "target_work_he": "באר מים חיים",
-          "target_stream": "classic_chassidus",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ב:כ״ט ובראשית ל״ג:י״ח)."
-        },
-        {
-          "target_ref": "Pirkei DeRabbi Eliezer 38:1",
-          "target_work_he": "פרקי דרבי אליעזר",
-          "target_stream": "parshanut_aggadah",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ב:כ״ט ובראשית ל״ג:י״ח)."
-        },
-        {
-          "target_ref": "Sefat Emet, Genesis, Vayishlach 6:3",
-          "target_work_he": "שפת אמת",
-          "target_stream": "kotzk_gur_peshischa",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ב:כ״ט ובראשית ל״ג:י״ח)."
-        }
-      ]
+      "external_bridges": []
     },
     {
       "bridge_id": "rpb-genesis-32-29-genesis-37-46514ebd28",
@@ -5246,6 +5771,92 @@
       "external_bridges": []
     },
     {
+      "bridge_id": "rpb-genesis-33-18-genesis-37-180b28d120",
+      "ref_a": "Genesis 33:18",
+      "display_a_he": "בראשית ל״ג:י״ח",
+      "ref_b": "Genesis 37:1",
+      "display_b_he": "בראשית ל״ז:א׳",
+      "pair_idf_score": 6.48,
+      "maamar_occurrences": [
+        {
+          "maamar_id": "vayeshev-5672-01",
+          "title_he": "שלוות הצדיקים, בירור הגלות ואור חנוכה",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 7,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "vayeshev-5678-01",
+          "title_he": "תיקון סור מרע של עשו בידי יעקב ויוסף וארבע גזירות הגלות",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 8,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "vayeshev-5679-01",
+          "title_he": "שתי מדרגות בשם ישראל ומירוק צרת יוסף ואור חנוכה",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 3,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "vayeshev-5682-01",
+          "title_he": "הקבלת קורות חיי יעקב ובניו לסדר ארבע המלכויות והגאולה",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        }
+      ],
+      "external_bridges": []
+    },
+    {
+      "bridge_id": "rpb-bereshit-rabbah-84-18-ge-05c465dcd8",
+      "ref_a": "Bereshit Rabbah 84:18",
+      "display_a_he": "בראשית רבה פ״ד:י״ח",
+      "ref_b": "Genesis 15:13",
+      "display_b_he": "בראשית ט״ו:י״ג",
+      "pair_idf_score": 6.332,
+      "maamar_occurrences": [
+        {
+          "maamar_id": "vayeshev-5672-05",
+          "title_he": "סדר הירידות בחטא השבטים ושורש גלות מצרים",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 1,
+          "seg_index_b": 3
+        },
+        {
+          "maamar_id": "vayeshev-5673-01",
+          "title_he": "שמץ החטאים בסיבת גלות מצרים ותיקונם",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 6,
+          "seg_index_b": 6
+        },
+        {
+          "maamar_id": "vayeshev-5680-01",
+          "title_he": "מכירת יוסף ודיבת האחים: גדרי והייתם נקיים ותיקונם בשבת",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 2,
+          "seg_index_b": 3
+        },
+        {
+          "maamar_id": "vayeshev-5681-01",
+          "title_he": "פגם הדיבור כשורש השעבוד והכנת בית יעקב לגלות מצרים",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 2,
+          "seg_index_b": 13
+        }
+      ],
+      "external_bridges": []
+    },
+    {
       "bridge_id": "rpb-bereshit-rabbah-91-10-ge-5eced4fac2",
       "ref_a": "Bereshit Rabbah 91:10",
       "display_a_he": "בראשית רבה צ״א:י׳",
@@ -5275,7 +5886,7 @@
           "parsha_id": "vayeshev",
           "year_he": "",
           "seg_index_a": 3,
-          "seg_index_b": 8
+          "seg_index_b": 5
         },
         {
           "maamar_id": "vayeshev-5681-01",
@@ -5318,7 +5929,7 @@
           "parsha_id": "vayeshev",
           "year_he": "",
           "seg_index_a": 3,
-          "seg_index_b": 8
+          "seg_index_b": 5
         },
         {
           "maamar_id": "vayeshev-5681-01",
@@ -5327,6 +5938,49 @@
           "year_he": "",
           "seg_index_a": 9,
           "seg_index_b": 2
+        }
+      ],
+      "external_bridges": []
+    },
+    {
+      "bridge_id": "rpb-genesis-37-2-genesis-43--f25c910912",
+      "ref_a": "Genesis 37:2",
+      "display_a_he": "בראשית ל״ז:ב׳",
+      "ref_b": "Genesis 43:6",
+      "display_b_he": "בראשית מ״ג:ו׳",
+      "pair_idf_score": 6.318,
+      "maamar_occurrences": [
+        {
+          "maamar_id": "vayeshev-5673-01",
+          "title_he": "שמץ החטאים בסיבת גלות מצרים ותיקונם",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 2,
+          "seg_index_b": 4
+        },
+        {
+          "maamar_id": "vayeshev-5675-01",
+          "title_he": "פגמי יוסף והשבטים בברית הלשון וברית המעור מכח כף הירך",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "vayeshev-5680-01",
+          "title_he": "מכירת יוסף ודיבת האחים: גדרי והייתם נקיים ותיקונם בשבת",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 5,
+          "seg_index_b": 3
+        },
+        {
+          "maamar_id": "vayeshev-5681-01",
+          "title_he": "פגם הדיבור כשורש השעבוד והכנת בית יעקב לגלות מצרים",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 2,
+          "seg_index_b": 3
         }
       ],
       "external_bridges": []
@@ -5375,57 +6029,6 @@
       "external_bridges": []
     },
     {
-      "bridge_id": "rpb-genesis-15-13-genesis-37-9331bb9e86",
-      "ref_a": "Genesis 15:13",
-      "display_a_he": "בראשית ט״ו:י״ג",
-      "ref_b": "Genesis 37:2",
-      "display_b_he": "בראשית ל״ז:ב׳",
-      "pair_idf_score": 6.141,
-      "maamar_occurrences": [
-        {
-          "maamar_id": "vayeshev-5673-01",
-          "title_he": "שמץ החטאים בסיבת גלות מצרים ותיקונם",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 6,
-          "seg_index_b": 2
-        },
-        {
-          "maamar_id": "vayeshev-5678-01",
-          "title_he": "תיקון סור מרע של עשו בידי יעקב ויוסף וארבע גזירות הגלות",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 6,
-          "seg_index_b": 15
-        },
-        {
-          "maamar_id": "vayeshev-5680-01",
-          "title_he": "מכירת יוסף ודיבת האחים: גדרי והייתם נקיים ותיקונם בשבת",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 3,
-          "seg_index_b": 8
-        },
-        {
-          "maamar_id": "vayeshev-5681-01",
-          "title_he": "פגם הדיבור כשורש השעבוד והכנת בית יעקב לגלות מצרים",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 13,
-          "seg_index_b": 2
-        }
-      ],
-      "external_bridges": [
-        {
-          "target_ref": "Bereshit Rabbah 84:5",
-          "target_work_he": "בראשית רבה",
-          "target_stream": "parshanut_aggadah",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ט״ו:י״ג ובראשית ל״ז:ב׳)."
-        }
-      ]
-    },
-    {
       "bridge_id": "rpb-bereshit-rabbah-84-7-gen-315f49aac6",
       "ref_a": "Bereshit Rabbah 84:7",
       "display_a_he": "בראשית רבה פ״ד:ז׳",
@@ -5455,7 +6058,7 @@
           "parsha_id": "vayeshev",
           "year_he": "",
           "seg_index_a": 5,
-          "seg_index_b": 8
+          "seg_index_b": 5
         },
         {
           "maamar_id": "vayeshev-5681-01",
@@ -5487,6 +6090,57 @@
           "target_stream": "kabbalah_rishonim",
           "source_provider": "sefaria",
           "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה פ״ד:ז׳ ובראשית ל״ז:ב׳)."
+        }
+      ]
+    },
+    {
+      "bridge_id": "rpb-genesis-15-13-genesis-37-9331bb9e86",
+      "ref_a": "Genesis 15:13",
+      "display_a_he": "בראשית ט״ו:י״ג",
+      "ref_b": "Genesis 37:2",
+      "display_b_he": "בראשית ל״ז:ב׳",
+      "pair_idf_score": 5.993,
+      "maamar_occurrences": [
+        {
+          "maamar_id": "vayeshev-5673-01",
+          "title_he": "שמץ החטאים בסיבת גלות מצרים ותיקונם",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 6,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "vayeshev-5678-01",
+          "title_he": "תיקון סור מרע של עשו בידי יעקב ויוסף וארבע גזירות הגלות",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 6,
+          "seg_index_b": 15
+        },
+        {
+          "maamar_id": "vayeshev-5680-01",
+          "title_he": "מכירת יוסף ודיבת האחים: גדרי והייתם נקיים ותיקונם בשבת",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 3,
+          "seg_index_b": 5
+        },
+        {
+          "maamar_id": "vayeshev-5681-01",
+          "title_he": "פגם הדיבור כשורש השעבוד והכנת בית יעקב לגלות מצרים",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 13,
+          "seg_index_b": 2
+        }
+      ],
+      "external_bridges": [
+        {
+          "target_ref": "Bereshit Rabbah 84:5",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ט״ו:י״ג ובראשית ל״ז:ב׳)."
         }
       ]
     },
@@ -5571,6 +6225,49 @@
           "parsha_id": "vayeshev",
           "year_he": "",
           "seg_index_a": 9,
+          "seg_index_b": 11
+        }
+      ],
+      "external_bridges": []
+    },
+    {
+      "bridge_id": "rpb-genesis-43-6-proverbs-10-f21b4f244d",
+      "ref_a": "Genesis 43:6",
+      "display_a_he": "בראשית מ״ג:ו׳",
+      "ref_b": "Proverbs 10:25",
+      "display_b_he": "משלי י׳:כ״ה",
+      "pair_idf_score": 5.828,
+      "maamar_occurrences": [
+        {
+          "maamar_id": "vayeshev-5673-01",
+          "title_he": "שמץ החטאים בסיבת גלות מצרים ותיקונם",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 4,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "vayeshev-5675-01",
+          "title_he": "פגמי יוסף והשבטים בברית הלשון וברית המעור מכח כף הירך",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "vayeshev-5680-01",
+          "title_he": "מכירת יוסף ודיבת האחים: גדרי והייתם נקיים ותיקונם בשבת",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 3,
+          "seg_index_b": 7
+        },
+        {
+          "maamar_id": "vayeshev-5681-01",
+          "title_he": "פגם הדיבור כשורש השעבוד והכנת בית יעקב לגלות מצרים",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index_a": 3,
           "seg_index_b": 11
         }
       ],
@@ -5663,49 +6360,6 @@
       "external_bridges": []
     },
     {
-      "bridge_id": "rpb-genesis-15-13-proverbs-1-1923faac9d",
-      "ref_a": "Genesis 15:13",
-      "display_a_he": "בראשית ט״ו:י״ג",
-      "ref_b": "Proverbs 10:25",
-      "display_b_he": "משלי י׳:כ״ה",
-      "pair_idf_score": 5.651,
-      "maamar_occurrences": [
-        {
-          "maamar_id": "vayeshev-5673-01",
-          "title_he": "שמץ החטאים בסיבת גלות מצרים ותיקונם",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 6,
-          "seg_index_b": 2
-        },
-        {
-          "maamar_id": "vayeshev-5678-01",
-          "title_he": "תיקון סור מרע של עשו בידי יעקב ויוסף וארבע גזירות הגלות",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 6,
-          "seg_index_b": 12
-        },
-        {
-          "maamar_id": "vayeshev-5680-01",
-          "title_he": "מכירת יוסף ודיבת האחים: גדרי והייתם נקיים ותיקונם בשבת",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 3,
-          "seg_index_b": 7
-        },
-        {
-          "maamar_id": "vayeshev-5681-01",
-          "title_he": "פגם הדיבור כשורש השעבוד והכנת בית יעקב לגלות מצרים",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 13,
-          "seg_index_b": 11
-        }
-      ],
-      "external_bridges": []
-    },
-    {
       "bridge_id": "rpb-proverbs-10-25-sefer-yet-451b5730f5",
       "ref_a": "Proverbs 10:25",
       "display_a_he": "משלי י׳:כ״ה",
@@ -5792,52 +6446,52 @@
       "external_bridges": []
     },
     {
-      "bridge_id": "rpb-bereshit-rabbah-2-4-shab-0c815f5395",
-      "ref_a": "Bereshit Rabbah 2:4",
-      "display_a_he": "בראשית רבה ב׳:ד׳",
-      "ref_b": "Shabbat 21b:10",
-      "display_b_he": "שבת כ״א ע״ב",
-      "pair_idf_score": 4.139,
+      "bridge_id": "rpb-genesis-15-13-proverbs-1-1923faac9d",
+      "ref_a": "Genesis 15:13",
+      "display_a_he": "בראשית ט״ו:י״ג",
+      "ref_b": "Proverbs 10:25",
+      "display_b_he": "משלי י׳:כ״ה",
+      "pair_idf_score": 5.503,
       "maamar_occurrences": [
         {
-          "maamar_id": "chanukah-5678-02",
-          "title_he": "אור הנרות הפוקח עיניים לראות נגעי הלב ולהתחדש באהבה",
-          "parsha_id": "chanukah",
+          "maamar_id": "vayeshev-5673-01",
+          "title_he": "שמץ החטאים בסיבת גלות מצרים ותיקונם",
+          "parsha_id": "vayeshev",
           "year_he": "",
-          "seg_index_a": 2,
+          "seg_index_a": 6,
           "seg_index_b": 2
         },
         {
-          "maamar_id": "chanukah-5680-01",
-          "title_he": "חנו כ\"ה: התכללות שמונת הימים בכ\"ה תיבות של קריאת שמע",
-          "parsha_id": "chanukah",
+          "maamar_id": "vayeshev-5678-01",
+          "title_he": "תיקון סור מרע של עשו בידי יעקב ויוסף וארבע גזירות הגלות",
+          "parsha_id": "vayeshev",
           "year_he": "",
-          "seg_index_a": 4,
-          "seg_index_b": 2
+          "seg_index_a": 6,
+          "seg_index_b": 12
         },
         {
-          "maamar_id": "chanukah-5681-01",
-          "title_he": "מזוזה בימין ונר חנוכה בשמאל להכניע יצרי החמור והשור",
-          "parsha_id": "chanukah",
+          "maamar_id": "vayeshev-5680-01",
+          "title_he": "מכירת יוסף ודיבת האחים: גדרי והייתם נקיים ותיקונם בשבת",
+          "parsha_id": "vayeshev",
           "year_he": "",
           "seg_index_a": 3,
-          "seg_index_b": 4
+          "seg_index_b": 7
         },
         {
-          "maamar_id": "chanukah-5683-06",
-          "title_he": "נרות הלל והודאה כנגד אורות יעקב יוסף ודוד מול יוון",
-          "parsha_id": "chanukah",
+          "maamar_id": "vayeshev-5681-01",
+          "title_he": "פגם הדיבור כשורש השעבוד והכנת בית יעקב לגלות מצרים",
+          "parsha_id": "vayeshev",
           "year_he": "",
-          "seg_index_a": 2,
-          "seg_index_b": 2
+          "seg_index_a": 13,
+          "seg_index_b": 11
         }
       ],
       "external_bridges": []
     },
     {
-      "bridge_id": "rpb-bereshit-rabbah-56-11-sh-92e0c1430b",
-      "ref_a": "Bereshit Rabbah 56:11",
-      "display_a_he": "בראשית רבה נ״ו:י״א",
+      "bridge_id": "rpb-genesis-22-17-shabbat-21-8c4c100b77",
+      "ref_a": "Genesis 22:17",
+      "display_a_he": "בראשית כ״ב:י״ז",
       "ref_b": "Shabbat 21b:4",
       "display_b_he": "שבת כ״א ע״ב",
       "pair_idf_score": 7.978,
@@ -5867,462 +6521,39 @@
           "seg_index_b": 2
         }
       ],
-      "external_bridges": [
-        {
-          "target_ref": "Perush Maharzu on Bereshit Rabbah 56:11:6",
-          "target_work_he": "פירוש מהרז״ו על בראשית רבה",
-          "target_stream": "kabbalah_rishonim",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה נ״ו:י״א ושבת כ״א ע״ב)."
-        }
-      ]
+      "external_bridges": []
     },
     {
-      "bridge_id": "rpb-bereshit-rabbah-89-3-sha-f37d2c4eef",
-      "ref_a": "Bereshit Rabbah 89:3",
-      "display_a_he": "בראשית רבה פ״ט:ג׳",
-      "ref_b": "Sha'ar HaPesukim, Parashat Vayeshev 43",
-      "display_b_he": "שער הפסוקים, פרשת וישב מ״ג",
+      "bridge_id": "rpb-genesis-41-21-zohar-pinc-b68aaddd73",
+      "ref_a": "Genesis 41:21",
+      "display_a_he": "בראשית מ״א:כ״א",
+      "ref_b": "Zohar, Pinchas 105:37",
+      "display_b_he": "זוהר הקדוש, פנחס ק״ה:ל״ז",
       "pair_idf_score": 7.978,
       "maamar_occurrences": [
         {
-          "maamar_id": "vayeshev-5673-05",
-          "title_he": "עבודת יוסף בבירור שרי פרעה ודקדוק לשון זכירה",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 1,
-          "seg_index_b": 1
-        },
-        {
-          "maamar_id": "vayeshev-5674-05",
-          "title_he": "תיקון מחשבה דיבור ומעשה כנגד שלשת שרי פרעה",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 2,
-          "seg_index_b": 1
-        },
-        {
-          "maamar_id": "vayeshev-5683-02",
-          "title_he": "דחיית שלושת שרי פרעה בידי יוסף כהכנה ליציאת מצרים",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 3,
-          "seg_index_b": 2
-        }
-      ],
-      "external_bridges": []
-    },
-    {
-      "bridge_id": "rpb-gur-aryeh-on-bereishit-3-3be35fb734",
-      "ref_a": "Gur Aryeh on Bereishit 37:2:5",
-      "display_a_he": "גור אריה על בראשית ל״ז:ב׳:ה׳",
-      "ref_b": "Rashi on Genesis 47:28:1",
-      "display_b_he": "רש\"י על בראשית מ״ז:כ״ח:א׳",
-      "pair_idf_score": 7.978,
-      "maamar_occurrences": [
-        {
-          "maamar_id": "vayeshev-5673-01",
-          "title_he": "שמץ החטאים בסיבת גלות מצרים ותיקונם",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 8,
-          "seg_index_b": 5
-        },
-        {
-          "maamar_id": "vayeshev-5680-01",
-          "title_he": "מכירת יוסף ודיבת האחים: גדרי והייתם נקיים ותיקונם בשבת",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 5,
-          "seg_index_b": 4
-        },
-        {
-          "maamar_id": "vayeshev-5681-01",
-          "title_he": "פגם הדיבור כשורש השעבוד והכנת בית יעקב לגלות מצרים",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 12,
-          "seg_index_b": 13
-        }
-      ],
-      "external_bridges": []
-    },
-    {
-      "bridge_id": "rpb-commentary-of-ritva-on-p-6000b35ada",
-      "ref_a": "Commentary of Ritva on Pesach Haggadah, Magid, First Fruits Declaration 3:2",
-      "display_a_he": "ביאור הריטב\"א על הגדה של פסח, מגיד, ארמי אבד אבי ג׳:ב׳",
-      "ref_b": "Genesis 43:6",
-      "display_b_he": "בראשית מ״ג:ו׳",
-      "pair_idf_score": 7.696,
-      "maamar_occurrences": [
-        {
-          "maamar_id": "vayeshev-5673-01",
-          "title_he": "שמץ החטאים בסיבת גלות מצרים ותיקונם",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 4,
-          "seg_index_b": 4
-        },
-        {
-          "maamar_id": "vayeshev-5675-01",
-          "title_he": "פגמי יוסף והשבטים בברית הלשון וברית המעור מכח כף הירך",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 2,
-          "seg_index_b": 2
-        },
-        {
-          "maamar_id": "vayeshev-5679-03",
-          "title_he": "סוד גערת יעקב ביוסף כהכשרת הירידה לגלות מצרים",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 2,
-          "seg_index_b": 2
-        }
-      ],
-      "external_bridges": []
-    },
-    {
-      "bridge_id": "rpb-bereshit-rabbah-91-10-ge-5e0fdffe77",
-      "ref_a": "Bereshit Rabbah 91:10",
-      "display_a_he": "בראשית רבה צ״א:י׳",
-      "ref_b": "Genesis 43:6",
-      "display_b_he": "בראשית מ״ג:ו׳",
-      "pair_idf_score": 7.479,
-      "maamar_occurrences": [
-        {
-          "maamar_id": "vayeshev-5673-01",
-          "title_he": "שמץ החטאים בסיבת גלות מצרים ותיקונם",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 4,
-          "seg_index_b": 4
-        },
-        {
-          "maamar_id": "vayeshev-5675-01",
-          "title_he": "פגמי יוסף והשבטים בברית הלשון וברית המעור מכח כף הירך",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 2,
-          "seg_index_b": 2
-        },
-        {
-          "maamar_id": "vayeshev-5679-03",
-          "title_he": "סוד גערת יעקב ביוסף כהכשרת הירידה לגלות מצרים",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 1,
-          "seg_index_b": 2
-        }
-      ],
-      "external_bridges": [
-        {
-          "target_ref": "Agra DeKala, Miketz 37",
-          "target_work_he": "אגרא דכלה",
-          "target_stream": "classic_chassidus",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה צ״א:י׳ ובראשית מ״ג:ו׳)."
-        },
-        {
-          "target_ref": "Da'at Tevunot 146:2",
-          "target_work_he": "דעת תבונות",
-          "target_stream": "kabbalah_rishonim",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה צ״א:י׳ ובראשית מ״ג:ו׳)."
-        },
-        {
-          "target_ref": "Mizrachi, Genesis 43:6:1",
-          "target_work_he": "מזרחי",
-          "target_stream": "kabbalah_rishonim",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה צ״א:י׳ ובראשית מ״ג:ו׳)."
-        }
-      ]
-    },
-    {
-      "bridge_id": "rpb-bereshit-rabbah-91-10-gu-7f77881cf0",
-      "ref_a": "Bereshit Rabbah 91:10",
-      "display_a_he": "בראשית רבה צ״א:י׳",
-      "ref_b": "Gur Aryeh on Bereishit 37:2:5",
-      "display_b_he": "גור אריה על בראשית ל״ז:ב׳:ה׳",
-      "pair_idf_score": 7.479,
-      "maamar_occurrences": [
-        {
-          "maamar_id": "vayeshev-5673-01",
-          "title_he": "שמץ החטאים בסיבת גלות מצרים ותיקונם",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 4,
-          "seg_index_b": 8
-        },
-        {
-          "maamar_id": "vayeshev-5680-01",
-          "title_he": "מכירת יוסף ודיבת האחים: גדרי והייתם נקיים ותיקונם בשבת",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 3,
-          "seg_index_b": 5
-        },
-        {
-          "maamar_id": "vayeshev-5681-01",
-          "title_he": "פגם הדיבור כשורש השעבוד והכנת בית יעקב לגלות מצרים",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 3,
-          "seg_index_b": 12
-        }
-      ],
-      "external_bridges": []
-    },
-    {
-      "bridge_id": "rpb-bereshit-rabbah-91-10-ra-f0ff5d3b88",
-      "ref_a": "Bereshit Rabbah 91:10",
-      "display_a_he": "בראשית רבה צ״א:י׳",
-      "ref_b": "Rashi on Genesis 47:28:1",
-      "display_b_he": "רש\"י על בראשית מ״ז:כ״ח:א׳",
-      "pair_idf_score": 7.479,
-      "maamar_occurrences": [
-        {
-          "maamar_id": "vayeshev-5673-01",
-          "title_he": "שמץ החטאים בסיבת גלות מצרים ותיקונם",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 4,
-          "seg_index_b": 5
-        },
-        {
-          "maamar_id": "vayeshev-5680-01",
-          "title_he": "מכירת יוסף ודיבת האחים: גדרי והייתם נקיים ותיקונם בשבת",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 3,
-          "seg_index_b": 4
-        },
-        {
-          "maamar_id": "vayeshev-5681-01",
-          "title_he": "פגם הדיבור כשורש השעבוד והכנת בית יעקב לגלות מצרים",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 3,
-          "seg_index_b": 13
-        }
-      ],
-      "external_bridges": []
-    },
-    {
-      "bridge_id": "rpb-exodus-21-13-genesis-43--da6f7954a0",
-      "ref_a": "Exodus 21:13",
-      "display_a_he": "שמות כ״א:י״ג",
-      "ref_b": "Genesis 43:6",
-      "display_b_he": "בראשית מ״ג:ו׳",
-      "pair_idf_score": 7.479,
-      "maamar_occurrences": [
-        {
-          "maamar_id": "vayeshev-5673-01",
-          "title_he": "שמץ החטאים בסיבת גלות מצרים ותיקונם",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 4,
-          "seg_index_b": 4
-        },
-        {
-          "maamar_id": "vayeshev-5675-01",
-          "title_he": "פגמי יוסף והשבטים בברית הלשון וברית המעור מכח כף הירך",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 2,
-          "seg_index_b": 2
-        },
-        {
-          "maamar_id": "vayeshev-5679-03",
-          "title_he": "סוד גערת יעקב ביוסף כהכשרת הירידה לגלות מצרים",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 2,
-          "seg_index_b": 2
-        }
-      ],
-      "external_bridges": []
-    },
-    {
-      "bridge_id": "rpb-exodus-21-13-gur-aryeh-o-a0f1254e30",
-      "ref_a": "Exodus 21:13",
-      "display_a_he": "שמות כ״א:י״ג",
-      "ref_b": "Gur Aryeh on Bereishit 37:2:5",
-      "display_b_he": "גור אריה על בראשית ל״ז:ב׳:ה׳",
-      "pair_idf_score": 7.479,
-      "maamar_occurrences": [
-        {
-          "maamar_id": "vayeshev-5673-01",
-          "title_he": "שמץ החטאים בסיבת גלות מצרים ותיקונם",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 4,
-          "seg_index_b": 8
-        },
-        {
-          "maamar_id": "vayeshev-5680-01",
-          "title_he": "מכירת יוסף ודיבת האחים: גדרי והייתם נקיים ותיקונם בשבת",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 3,
-          "seg_index_b": 5
-        },
-        {
-          "maamar_id": "vayeshev-5681-01",
-          "title_he": "פגם הדיבור כשורש השעבוד והכנת בית יעקב לגלות מצרים",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 9,
-          "seg_index_b": 12
-        }
-      ],
-      "external_bridges": []
-    },
-    {
-      "bridge_id": "rpb-exodus-21-13-rashi-on-ge-c0fcc64a47",
-      "ref_a": "Exodus 21:13",
-      "display_a_he": "שמות כ״א:י״ג",
-      "ref_b": "Rashi on Genesis 47:28:1",
-      "display_b_he": "רש\"י על בראשית מ״ז:כ״ח:א׳",
-      "pair_idf_score": 7.479,
-      "maamar_occurrences": [
-        {
-          "maamar_id": "vayeshev-5673-01",
-          "title_he": "שמץ החטאים בסיבת גלות מצרים ותיקונם",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 4,
-          "seg_index_b": 5
-        },
-        {
-          "maamar_id": "vayeshev-5680-01",
-          "title_he": "מכירת יוסף ודיבת האחים: גדרי והייתם נקיים ותיקונם בשבת",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 3,
-          "seg_index_b": 4
-        },
-        {
-          "maamar_id": "vayeshev-5681-01",
-          "title_he": "פגם הדיבור כשורש השעבוד והכנת בית יעקב לגלות מצרים",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 9,
-          "seg_index_b": 13
-        }
-      ],
-      "external_bridges": []
-    },
-    {
-      "bridge_id": "rpb-genesis-3-15-habakkuk-3--0dd461ecb7",
-      "ref_a": "Genesis 3:15",
-      "display_a_he": "בראשית ג׳:ט״ו",
-      "ref_b": "Habakkuk 3:13",
-      "display_b_he": "חבקוק ג׳:י״ג",
-      "pair_idf_score": 7.479,
-      "maamar_occurrences": [
-        {
-          "maamar_id": "chanukah-5676-06",
-          "title_he": "הבלעת ראשית חודש טבת בחנוכה ותיקון הפירוד בכוח האחדות",
+          "maamar_id": "chanukah-5673-09",
+          "title_he": "נר חנוכה בשמאל: דחיית קליפת הגאות שבולעת את האור",
           "parsha_id": "chanukah",
           "year_he": "",
-          "seg_index_a": 3,
+          "seg_index_a": 2,
           "seg_index_b": 2
         },
         {
-          "maamar_id": "chanukah-5679-07",
-          "title_he": "ראש חודש טבת בחנוכה: מחיצת ראש עשו ובירור החכמה",
+          "maamar_id": "chanukah-5679-01",
+          "title_he": "ביטול החושך באור הגנוז למעלה מגדר טומאה דחויה בציבור",
           "parsha_id": "chanukah",
           "year_he": "",
-          "seg_index_a": 8,
+          "seg_index_a": 2,
           "seg_index_b": 2
         },
         {
-          "maamar_id": "chanukah-5680-08",
-          "title_he": "תיקון המוח והלב בחנוכה ומחיצת ראש עשו בראש חודש טבת",
+          "maamar_id": "chanukah-5683-02",
+          "title_he": "אור חנוכה הבוקע חושך עצמיי ומעלה נפשות שאין עולות בשבת",
           "parsha_id": "chanukah",
           "year_he": "",
-          "seg_index_a": 8,
-          "seg_index_b": 2
-        }
-      ],
-      "external_bridges": [
-        {
-          "target_ref": "Megalleh Amukkot on Torah, Korach 14",
-          "target_work_he": "מגלה עמוקות על התורה",
-          "target_stream": "kabbalah_rishonim",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (בראשית ג׳:ט״ו וחבקוק ג׳:י״ג)."
-        }
-      ]
-    },
-    {
-      "bridge_id": "rpb-gur-aryeh-on-bereishit-3-413747f2be",
-      "ref_a": "Gur Aryeh on Bereishit 37:2:5",
-      "display_a_he": "גור אריה על בראשית ל״ז:ב׳:ה׳",
-      "ref_b": "Numbers 32:22",
-      "display_b_he": "במדבר ל״ב:כ״ב",
-      "pair_idf_score": 7.479,
-      "maamar_occurrences": [
-        {
-          "maamar_id": "vayeshev-5673-01",
-          "title_he": "שמץ החטאים בסיבת גלות מצרים ותיקונם",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 8,
-          "seg_index_b": 2
-        },
-        {
-          "maamar_id": "vayeshev-5680-01",
-          "title_he": "מכירת יוסף ודיבת האחים: גדרי והייתם נקיים ותיקונם בשבת",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 5,
-          "seg_index_b": 5
-        },
-        {
-          "maamar_id": "vayeshev-5681-01",
-          "title_he": "פגם הדיבור כשורש השעבוד והכנת בית יעקב לגלות מצרים",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 12,
-          "seg_index_b": 2
-        }
-      ],
-      "external_bridges": []
-    },
-    {
-      "bridge_id": "rpb-numbers-32-22-rashi-on-g-933d36fb71",
-      "ref_a": "Numbers 32:22",
-      "display_a_he": "במדבר ל״ב:כ״ב",
-      "ref_b": "Rashi on Genesis 47:28:1",
-      "display_b_he": "רש\"י על בראשית מ״ז:כ״ח:א׳",
-      "pair_idf_score": 7.479,
-      "maamar_occurrences": [
-        {
-          "maamar_id": "vayeshev-5673-01",
-          "title_he": "שמץ החטאים בסיבת גלות מצרים ותיקונם",
-          "parsha_id": "vayeshev",
-          "year_he": "",
           "seg_index_a": 2,
-          "seg_index_b": 5
-        },
-        {
-          "maamar_id": "vayeshev-5680-01",
-          "title_he": "מכירת יוסף ודיבת האחים: גדרי והייתם נקיים ותיקונם בשבת",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 5,
-          "seg_index_b": 4
-        },
-        {
-          "maamar_id": "vayeshev-5681-01",
-          "title_he": "פגם הדיבור כשורש השעבוד והכנת בית יעקב לגלות מצרים",
-          "parsha_id": "vayeshev",
-          "year_he": "",
-          "seg_index_a": 2,
-          "seg_index_b": 13
+          "seg_index_b": 2
         }
       ],
       "external_bridges": []
@@ -7272,6 +7503,25 @@
       ]
     },
     {
+      "bridge_id": "hlb-dicta-9bcc2b5116",
+      "halacha_ref": "Dicta:אברהם יגל על הרמב\"ם (קטע שפ״ה)",
+      "halacha_display_he": "אברהם יגל על הרמב\"ם (קטע שפ״ה)",
+      "halacha_work_he": "אברהם יגל על הרמב\"ם (קטע שפ״ה)",
+      "halacha_stream": "lomdus_halacha",
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5672-06",
+          "title_he": "מקור הברכה בשמן של חנוכה ובראש חודש טבת המיוחס לאשר",
+          "parsha_id": "chanukah",
+          "year_he": "",
+          "seg_index": 2,
+          "source_type": "citation",
+          "synthesis_excerpt_he": "ולפי סדר השבטים הכתובים באבני האפוד כמ\"ש הרמב\"ם בה' כלי המקדש, ר\"ח טבת הוא נגד שבט אשר, ונראה שיש בו רמז שר\"ח שלו הוא תמיד בחנוכה, בברכת יעקב מאשר שמנה לחמו, ובברכת משה וטובל בשמן רגלו, ונרמז שבר\"ח שלו יהי' בו ברכת שמן,",
+          "citation_id": "cit-cue-chanukah-5672-06-s02-012"
+        }
+      ]
+    },
+    {
       "bridge_id": "hlb-divrei-yirmiyahu-on-mish-a2fd81f9e1",
       "halacha_ref": "Divrei Yirmiyahu on Mishneh Torah, Prayer and the Priestly Blessing 11:14:1",
       "halacha_display_he": "דברי ירמיהו על משנה תורה, הלכות תפילה וברכת כהנים י״א:י״ד:א׳",
@@ -7310,6 +7560,25 @@
       ]
     },
     {
+      "bridge_id": "hlb-external-52ed9c2598",
+      "halacha_ref": "External:אגרות הרמב\"ם",
+      "halacha_display_he": "אגרות הרמב\"ם",
+      "halacha_work_he": "אגרות הרמב\"ם",
+      "halacha_stream": "lomdus_halacha",
+      "occurrences": [
+        {
+          "maamar_id": "chanukah-5672-05",
+          "title_he": "מחלוקת בית שמאי ובית הלל בתיקון גסות הרוח היוונית",
+          "parsha_id": "chanukah",
+          "year_he": "",
+          "seg_index": 2,
+          "source_type": "citation",
+          "synthesis_excerpt_he": "לעולם, ואפי' לתורה יש בהן צורך כמ\"ש על הרמב\"ם ז\"ל שלמד כל חכמות חיצוניות לרקחות ולטבחות לתורת השי\"ת, אך עיקר החסרון של היוונים הי' הגסות רוח שלהם כמ\"ש הרמב\"ן שחשב הוא [אריסטו] ותלמידיו הרשעים שכל מה שאינו משיג בשכלו",
+          "citation_id": "cit-cue-chanukah-5672-05-s02-009"
+        }
+      ]
+    },
+    {
       "bridge_id": "hlb-external-292b8f3e15",
       "halacha_ref": "External:ספר מצוות גדול (סמ\"ג)",
       "halacha_display_he": "ספר מצוות גדול (סמ\"ג)",
@@ -7344,6 +7613,25 @@
           "source_type": "citation",
           "synthesis_excerpt_he": "כוונת הלב הן הן הדברים, וגדולה מזה בגרמי בלא כוונה כתב הרמב\"ם שאעפ\"י שגרם להזיק לא נתכוין להזיק:",
           "citation_id": "cit-vayeshev-5680-01-s05-13"
+        }
+      ]
+    },
+    {
+      "bridge_id": "hlb-external-3de75f272f",
+      "halacha_ref": "External:רמב\"ם, הלכות מילה",
+      "halacha_display_he": "רמב\"ם, הלכות מילה",
+      "halacha_work_he": "רמב\"ם",
+      "halacha_stream": "lomdus_halacha",
+      "occurrences": [
+        {
+          "maamar_id": "vayeshev-5675-08",
+          "title_he": "זיקת מצוות המילה למשפט הדיינים ולגבולות הקליפה",
+          "parsha_id": "vayeshev",
+          "year_he": "",
+          "seg_index": 4,
+          "source_type": "citation",
+          "synthesis_excerpt_he": "של תרומה, ובליל ח' הוי ערלות, כן פסק הרמב\"ם עפ\"י הירושלמי, ונראה מזה דהערלה להאבר הוא כמו קליפה לפרי ובתוך ז' טרם אתישב בי' חילא דהאי עלמא יש להאבר צורך בו, וכיון שעבר ז' נשלם גידול האבר ונחשב הערלה למותרות ומום בגוף",
+          "citation_id": "cit-cue-vayeshev-5675-08-s04-121"
         }
       ]
     },

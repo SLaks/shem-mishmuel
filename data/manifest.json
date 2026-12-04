@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "dataset_stage": "pilot_sections",
-  "generated_at": "2026-12-02T05:14:07.527741+00:00",
+  "generated_at": "2026-12-04T21:21:00.273858+00:00",
   "work": {
     "title_he": "שם משמואל",
     "author_he": "רבי שמואל בורנשטיין מסוכטשוב (בעל ה'שם משמואל')",
@@ -24,14 +24,14 @@
         "license_summary_en": "Base corpus (Shem MiShmuel first Piotrkow print, Public Domain) and cited texts retain each Sefaria source edition's open license (Public Domain, CC0, CC-BY, CC-BY-SA, CC-BY-NC).",
         "license_url": "https://www.sefaria.org/terms",
         "attribution_url": "https://www.sefaria.org/",
-        "item_count": 2733,
+        "item_count": 2840,
         "license_breakdown": {
-          "CC-BY": 52,
-          "CC-BY-NC": 756,
-          "CC-BY-SA": 942,
-          "CC0": 81,
-          "Public Domain": 691,
-          "See Sefaria Source Edition": 211
+          "CC-BY": 56,
+          "CC-BY-NC": 772,
+          "CC-BY-SA": 1013,
+          "CC0": 82,
+          "Public Domain": 704,
+          "See Sefaria Source Edition": 213
         }
       },
       {
@@ -42,9 +42,22 @@
         "license_summary_en": "Classical source texts are in the Public Domain; community transcriptions, formatting, and templates on Hebrew Wikisource are licensed under CC BY-SA 4.0.",
         "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
         "attribution_url": "https://he.wikisource.org/",
+        "item_count": 2,
+        "license_breakdown": {
+          "CC BY-SA 4.0 / Public Domain": 2
+        }
+      },
+      {
+        "provider_id": "dicta_library",
+        "name_he": "ספריית דיקטה (Dicta Library)",
+        "name_en": "Dicta: Israel Center for Text Analysis Library",
+        "license_summary_he": "טקסטים מספריית דיקטה (Dicta-Library-Download) משוחררים תחת רישיון CC BY-SA 4.0 עם ייחוס למהדורת הדפוס ההיסטורית.",
+        "license_summary_en": "Texts from Dicta-Library-Download are released under Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0) with attribution to the digitized historical print edition.",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution_url": "https://library.dicta.org.il/",
         "item_count": 1,
         "license_breakdown": {
-          "CC BY-SA 4.0 / Public Domain": 1
+          "CC BY-SA 4.0": 1
         }
       },
       {
@@ -55,9 +68,9 @@
         "license_summary_en": "Texts sourced via Otzaria preserve their upstream origin license (Dicta CC BY-SA 4.0, National Library of Israel Public Domain, Wikisource CC BY-SA 4.0, or CC BY-NC-SA 4.0).",
         "license_url": "https://github.com/Otzaria/otzaria-library",
         "attribution_url": "https://github.com/Otzaria/otzaria-library",
-        "item_count": 5,
+        "item_count": 7,
         "license_breakdown": {
-          "Otzaria Open Library (Source Licenses / CC BY-NC-SA 4.0)": 2,
+          "Otzaria Open Library (Source Licenses / CC BY-NC-SA 4.0)": 4,
           "See Source Edition": 3
         }
       }
@@ -68,9 +81,9 @@
     "total_maamarim": 159,
     "total_segments": 635,
     "local_db_indexed_segments": 210257,
-    "citations_verified_deterministic": 511,
-    "citations_verified_blind_agent": 1794,
-    "citations_unconfirmed_marked": 184,
+    "citations_verified_deterministic": 588,
+    "citations_verified_blind_agent": 1828,
+    "citations_unconfirmed_marked": 268,
     "parallels_verified_blind_agent": 434,
     "parallels_tier1_iyun": 264,
     "parallels_tier2_ayen_od": 170,
