@@ -60,7 +60,7 @@ _SEED_AUTHORITIES: list[dict[str, Any]] = [
         "authority_id": "maharal",
         "category": "maharal",
         "aliases_he": ['מהר"ל', 'המהר"ל', 'במהר"ל', 'ובמהר"ל', 'דמהר"ל', 'למהר"ל', "מהרל", "גור אריה", "בגור אריה", "נר מצוה", "בנר מצוה", "נצח ישראל", "בנצח ישראל", "תפארת ישראל", "גבורות ה'", "באר הגולה"],
-        "sefaria_book_prefixes": ["Ner Mitzvah%", "Netzach Yisrael%", "Gevurot Hashem%", "Tiferet Yisrael%", "Chiddushei Aggadot%", "Chidushei Aggadot%", "Gur Aryeh%", "Be'er HaGolah%", "Derech Chaim%", "Or Chadash%", "Netivot Olam%"],
+        "sefaria_book_prefixes": ["Ner Mitzvah%", "Netzach Yisrael%", "Gevurot Hashem%", "Tiferet Yisrael%", "Chidushei Agadot%", "Chiddushei Agadot%", "Chiddushei Aggadot%", "Chidushei Aggadot%", "Gur Aryeh%", "Be'er HaGolah, %", "Derech Chaim%", "Or Chadash%", "Netivot Olam%"],
         "status": "active",
     },
     {
@@ -312,6 +312,7 @@ def bootstrap_registry() -> dict[str, Any]:
       - syntactic frame discovery across all 159 shards
     """
     reg = load_registry()
+    seed_ids = {item["authority_id"] for item in _SEED_AUTHORITIES}
     preserved_curated = [
         item for item in (reg.get("authorities") or [])
         if item.get("status") in ("curated", "non_source")
@@ -415,7 +416,11 @@ def bootstrap_registry() -> dict[str, Any]:
                     continue
                 if tk in alias_to_id:
                     target_aid = alias_to_id[tk]
-                    if pref not in auth_by_id[target_aid]["sefaria_book_prefixes"] and auth_by_id[target_aid]["status"] == "active":
+                    if (
+                        pref not in auth_by_id[target_aid]["sefaria_book_prefixes"]
+                        and auth_by_id[target_aid]["status"] == "active"
+                        and (target_aid not in seed_ids or not auth_by_id[target_aid]["sefaria_book_prefixes"])
+                    ):
                         auth_by_id[target_aid]["sefaria_book_prefixes"].append(pref)
                 elif pref in prefix_to_id:
                     target_aid = prefix_to_id[pref]
@@ -601,26 +606,38 @@ def _search_candidates_for_clause(
                     _add_cand(sr, row[0], 0.92, "memory")
 
     # 2. Scoped FTS5 search
-    raw_terms = [w for w in czm.norm_cons(expanded_clause).split() if len(w) >= 3 and w not in czm.STOPWORDS_HE]
-    if raw_terms:
-        fts_q = " OR ".join(f'"{t}"' for t in raw_terms[:10])
+    fts_terms: list[str] = []
+    seen_fts: set[str] = set()
+    for w in czm.norm_cons(expanded_clause).split():
+        if len(w) >= 3 and w not in czm.STOPWORDS_HE:
+            for cand_w in (w, _strip_proclitic(w)):
+                if len(cand_w) >= 3 and cand_w not in czm.STOPWORDS_HE and cand_w not in seen_fts:
+                    seen_fts.add(cand_w)
+                    fts_terms.append(cand_w)
+                    if len(fts_terms) >= 14:
+                        break
+        if len(fts_terms) >= 14:
+            break
+    if fts_terms:
+        fts_q = " OR ".join(f'"{t}"' for t in fts_terms[:14])
         if prefixes:
             like_sql = " OR ".join("s.sefaria_ref LIKE ?" for _ in prefixes)
             params = [fts_q] + [p if p.endswith("%") else f"{p}%" for p in prefixes]
             rows = cur.execute(
-                f"SELECT s.sefaria_ref, s.he_text FROM segments_fts f JOIN segments s ON f.rowid = s.rowid WHERE segments_fts MATCH ? AND ({like_sql}) LIMIT 20",
+                f"SELECT s.sefaria_ref, s.he_text, bm25(segments_fts) AS r FROM segments_fts f JOIN segments s ON f.sefaria_ref = s.sefaria_ref WHERE segments_fts MATCH ? AND s.word_count <= 2500 AND ({like_sql}) ORDER BY r LIMIT 30",
                 params,
             ).fetchall()
         else:
             rows = cur.execute(
-                "SELECT s.sefaria_ref, s.he_text FROM segments_fts f JOIN segments s ON f.rowid = s.rowid WHERE segments_fts MATCH ? LIMIT 20",
+                "SELECT s.sefaria_ref, s.he_text, bm25(segments_fts) AS r FROM segments_fts f JOIN segments s ON f.sefaria_ref = s.sefaria_ref WHERE segments_fts MATCH ? AND s.word_count <= 2500 ORDER BY r LIMIT 30",
                 (fts_q,),
             ).fetchall()
         q_set = set(norm_words)
-        for sref, htxt in rows:
+        for idx, (sref, htxt, _rank) in enumerate(rows):
             t_set = {czm.skeleton_vav_yod(_strip_proclitic(w)) for w in czm.norm_cons(htxt).split() if len(w) >= 2}
             ov = len(q_set & t_set) / max(1, len(q_set))
-            _add_cand(sref, htxt, 0.45 + 0.50 * ov, "scoped_fts")
+            sc_fts = min(0.97, 0.54 + 0.38 * ov + 0.06 * max(0.0, 1.0 - idx / 30.0))
+            _add_cand(sref, htxt, sc_fts, "scoped_fts")
 
     # 3. Scoped Dense E5 (reusing passage_embeddings + neighbor stitching!)
     if allow_dense and prefixes:
@@ -629,9 +646,9 @@ def _search_candidates_for_clause(
             dense_hits = se.search_book_scoped_dense(con, expanded_clause, prefixes, top_k=10, min_score=0.66)
             for sc, stbl, rkey in dense_hits:
                 if stbl == "segments":
-                    row = cur.execute("SELECT rowid, he_text FROM segments WHERE sefaria_ref=?", (rkey,)).fetchone()
-                    if row:
-                        rid, htxt = row
+                    row = cur.execute("SELECT rowid, he_text, word_count FROM segments WHERE sefaria_ref=?", (rkey,)).fetchone()
+                    if row and int(row[2] or 0) <= 2500:
+                        rid, htxt, _wc = row
                         # Check neighbor segments (rid-1..rid+1) for multi-paragraph paraphrases like Kuzari 2:60-62
                         nbrs = cur.execute(
                             "SELECT sefaria_ref, he_text FROM segments WHERE rowid BETWEEN ? AND ? ORDER BY rowid",
@@ -641,7 +658,8 @@ def _search_candidates_for_clause(
                         base_pref = _book_prefix_from_ref(rkey).rstrip("%")
                         if nbrs and all(n[0].startswith(base_pref[:8]) for n in nbrs if base_pref):
                             combined = " ... ".join(n[1] for n in nbrs)
-                        _add_cand(rkey, combined, sc, "scoped_e5")
+                        cal_sc = max(0.55, min(0.92, 0.55 + (sc - 0.78) * 2.0))
+                        _add_cand(rkey, combined, cal_sc, "scoped_e5")
         except Exception:
             pass
 
@@ -671,7 +689,16 @@ def _search_candidates_for_clause(
                 )
 
     ranked = sorted(cand_map.values(), key=lambda x: -x["score"])
-    return ranked[:5]
+    chosen: dict[str, dict[str, Any]] = {}
+    for bucket in (
+        [c for c in ranked if c["via"] == "memory"][:2],
+        [c for c in ranked if c["via"] == "scoped_fts"][:3],
+        [c for c in ranked if c["via"] == "scoped_e5"][:3],
+        [c for c in ranked if str(c.get("via", "")).startswith("ext")][:2],
+    ):
+        for c in bucket:
+            chosen.setdefault(c["sefaria_ref"], c)
+    return sorted(chosen.values(), key=lambda x: -x["score"])[:6]
 
 
 def scan_uncovered_cues(run_dir: Path, use_dense: bool = True) -> int:
