@@ -1834,44 +1834,11 @@ mark.diyuk-mark {
 .sub-segments-list {
   display: flex;
   flex-direction: column;
-  gap: 0.95rem;
+  gap: 0.72rem;
 }
 
 .sub-segment-block {
-  padding-top: 0.35rem;
   scroll-margin-top: calc(var(--topbar-h, 60px) + 16px);
-}
-
-.sub-segment-block + .sub-segment-block {
-  border-top: 1px dashed var(--border-subtle);
-  padding-top: 0.9rem;
-}
-
-.sub-seg-head {
-  display: flex;
-  align-items: center;
-  margin-bottom: 0.28rem;
-  padding-inline: 1.35rem;
-}
-
-.sub-seg-pill {
-  display: inline-block;
-  font-family: var(--font-ui);
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: var(--brand-gold);
-  background: var(--bg-accent-wash);
-  border: 1px solid color-mix(in srgb, var(--brand-gold) 30%, transparent);
-  border-radius: 4px;
-  padding: 0.04rem 0.42rem;
-  text-decoration: none;
-  cursor: pointer;
-  transition: border-color 0.15s ease;
-}
-
-.sub-seg-pill:hover,
-.sub-segment-block.is-active-seg .sub-seg-pill {
-  border-color: var(--brand-gold);
 }
 
 .makor-passage.sub-makor-para + .makor-passage.sub-makor-para {
@@ -2212,10 +2179,6 @@ a.source-license-chip:hover {
 
 /* Responsive & Print */
 @media (max-width: 980px) {
-  .sub-seg-head {
-    padding-inline: 0.25rem;
-  }
-
   .workspace[data-active-view="reader"] {
     display: block;
   }
@@ -2622,7 +2585,6 @@ a.source-license-chip:hover {
   }
 
   .seg-num-pill,
-  .sub-seg-pill,
   .segment-gutter .ext-link {
     min-height: 34px;
     display: inline-flex;

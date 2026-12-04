@@ -3720,23 +3720,10 @@ function renderSeferSheet() {
               sub.raw_end,
               (c) => buildCitHref(c, sub.sub_index)
             );
-            const subBadge = dict.subSegBadge(segGematriaDisplay, sub.sub_index, sIdx);
             const isActiveSub = state.currentSegIndex === sIdx && state.currentSubSegIndex === sub.sub_index;
-            const subHref = router.buildUrl(
-              getReaderBaseRoute({
-                maamarId: m.maamar_id,
-                seg: sIdx,
-                sub: sub.sub_index,
-                kushya: state.highlightedKushyaId,
-                revealed: serializeRevealedSet(state.kinyanRevealed),
-              })
-            );
             const marginText = (sub.step_he || seg.step_he || "").trim();
             return `
               <div id="seg-${sIdx}-${sub.sub_index}" class="sub-segment-block${isActiveSub ? " is-active-seg" : ""}" data-seg="${sIdx}" data-sub="${sub.sub_index}">
-                <div class="sub-seg-head" ${dirAttr}>
-                  <a class="sub-seg-pill" ${dirAttr} href="${esc(subHref)}" title="${esc(dict.subSegPermalinkTitle(segGematriaDisplay, sub.sub_index, sIdx))}">${esc(subBadge)}</a>
-                </div>
                 <div class="para-with-margin${marginVisClass}" dir="rtl">
                   <div class="para-main-col">
                     <p class="makor-passage" dir="rtl">${subMakorHtml}</p>
