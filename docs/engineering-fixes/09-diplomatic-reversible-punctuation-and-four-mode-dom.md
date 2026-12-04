@@ -39,6 +39,9 @@ The Piotrków 1927–1934 first printing uses continuous comma-spliced 2,000-cha
 3. **BiDi Containment & Complete `External:` Coverage ([app.js](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/web/app.js), [styles.css](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/web/styles.css))**:
    - Every English UI string, button, badge, modal, and dynamic card binds `dir="${uiDir()}"` across `193` `UI_STRINGS` keys while isolating embedded Hebrew spans in `<bdi dir="rtl">`.
    - `EXTERNAL_REF_LABELS_EN` provides clean English titles for all `124` non-Sefaria/external labels across `data/`.
+4. **Hebrew-Always Source Names & ToC Year Names in English UI ([app.js](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/web/app.js))**:
+   - `formatRefUi()` and `seferTitleUi()` always return the Hebrew source name/reference (`display_ref_he` / `sefer_he`, e.g. `בראשית ב׳:א׳`, `בראשית רבה`, `שפת אמת`) even when `uiLang === "en"`, never translating or transliterating source names (`Genesis`, `Bereshit`, etc.), with `dir="rtl"` on source-reference spans (`.heara-ref`, `.iyun-card` headers, `.occ-chip`, `#sources-content h3`).
+   - `UI_STRINGS.en.tocYearPrefix` and `formatOccasionUi()` in Table of Contents cards (`renderMaamarLinkHtml`) always render the Hebrew year name (e.g. `Year תרע"א`) rather than numeric `5671`.
 
 ### Key Scripts, Functions & Data Artifacts
 

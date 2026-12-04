@@ -509,7 +509,7 @@ const UI_STRINGS = {
     axisHeaders: "Headers",
     tocAllHeaders: "All Discourse Headers",
     tocCountMaamarim: (n) => `${n} ${n === 1 ? "discourse" : "discourses"}`,
-    tocYearPrefix: (_yrHe, yrNum) => (yrNum ? `Year ${yrNum}` : "Year"),
+    tocYearPrefix: (yrHe) => (yrHe ? `Year ${yrHe}` : "Year"),
     tocItemMeta: (mins, cits) => `${mins} min · ${cits} ${cits === 1 ? "source" : "sources"}`,
     tocDhPrefix: "Opening:",
     tocNoMatches: "No discourses match your search.",
@@ -1382,37 +1382,34 @@ function stripExtPrefix(sref) {
 }
 
 function formatRefUi(sefariaRef, displayRefHe) {
-  if (!isEn()) return displayRefHe;
-  if (!sefariaRef) return EXTERNAL_REF_PREFIXES.reduce((acc, p) => (acc.startsWith(p) ? acc.slice(p.length) : acc), EXTERNAL_REF_LABELS_EN[displayRefHe] || displayRefHe);
+  if (displayRefHe) return displayRefHe;
+  if (!sefariaRef) return "";
   const rawKey = stripExtPrefix(sefariaRef);
-  if (rawKey !== null) {
-    return EXTERNAL_REF_LABELS_EN[rawKey] || EXTERNAL_REF_LABELS_EN[displayRefHe] || rawKey || displayRefHe;
-  }
-  // Clean Talmud segment suffix like `Shabbat 21b:11` -> `Shabbat 21b` for concise UI display
-  const bavliClean = sefariaRef.replace(/^([A-Za-z ]+\d+[ab]):\d+(?:-\d+)?$/, "$1");
-  return bavliClean.replace(", Volume ", ", Vol. ");
+  return rawKey !== null ? rawKey : sefariaRef;
 }
 
 /**
  * Translates Hebrew liturgical/year occasion labels (e.g. `שנת תרע"ב. מוצש"ק ליל ב'`,
- * `יום א' דר"ח טבת`, `זאת חנוכה בסעודה`, `שלישי למילה`) into crisp English UI labels.
+ * `יום א' דר"ח טבת`, `זאת חנוכה בסעודה`, `שלישי למילה`) into crisp English UI labels
+ * while keeping Hebrew year names when `yearHe` is provided.
  */
-function formatOccasionUi(labelHe, yearNum) {
+function formatOccasionUi(labelHe, yearNum, yearHe = "") {
   if (!isEn()) return labelHe;
   const raw = String(labelHe || "").trim();
-  if (!raw) return yearNum ? `Year ${yearNum}` : "";
+  const yrDisp = yearHe || (yearNum ? String(yearNum) : "");
+  if (!raw) return yrDisp ? `Year ${yrDisp}` : "";
 
   if (raw.includes('לב"מ של בני')) {
-    return yearNum ? `${yearNum} · Brit Milah of the Author's Son` : "Brit Milah of the Author's Son";
+    return yrDisp ? `${yrDisp} · Brit Milah of the Author's Son` : "Brit Milah of the Author's Son";
   }
   if (raw.includes("שלישי למילה")) {
-    return yearNum ? `${yearNum} · 3rd Day After Brit Milah` : "3rd Day After Brit Milah";
+    return yrDisp ? `${yrDisp} · 3rd Day After Brit Milah` : "3rd Day After Brit Milah";
   }
 
   const parts = [];
   const hasExplicitYear = raw.includes("שנת");
-  if (hasExplicitYear && yearNum) {
-    parts.push(String(yearNum));
+  if (hasExplicitYear && yrDisp) {
+    parts.push(yrDisp);
   }
 
   if (raw.includes("וישב ושבת חנוכה")) {
@@ -1460,9 +1457,9 @@ function formatOccasionUi(labelHe, yearNum) {
 
   if (parts.length === 0 || (parts.length === 1 && hasExplicitYear)) {
     if (raw.endsWith("חנוכה") && !raw.includes("שבת") && !raw.includes("זאת")) {
-      return yearNum ? `${yearNum} · Chanukah` : "Chanukah";
+      return yrDisp ? `${yrDisp} · Chanukah` : "Chanukah";
     }
-    return yearNum ? `Year ${yearNum}` : raw;
+    return yrDisp ? `Year ${yrDisp}` : raw;
   }
 
   return parts.join(" · ");
@@ -3030,7 +3027,7 @@ function matchesTocQuery(entry, q) {
     entry.section_title_he,
     SECTION_LABELS_EN[entry.section_id] || "",
     entry.occasion_label_he,
-    formatOccasionUi(entry.occasion_label_he, entry.year_numeric),
+    formatOccasionUi(entry.occasion_label_he, entry.year_numeric, entry.year_he),
   ]
     .join(" ")
     .toLowerCase();
@@ -3041,7 +3038,7 @@ function renderMaamarLinkHtml(entry) {
   const isActive = entry.maamar_id === state.currentMaamarId ? "active" : "";
   const dict = t();
   const dirAttr = uiDirAttr();
-  const occUi = formatOccasionUi(entry.occasion_label_he || entry.year_he, entry.year_numeric);
+  const occUi = formatOccasionUi(entry.occasion_label_he || entry.year_he, entry.year_numeric, entry.year_he);
   const href = buildMaamarUrl(entry.maamar_id);
   const learned = isMaamarLearned(entry.maamar_id);
   const bookmarked = getBookmarks().some((b) => b.maamarId === entry.maamar_id);
@@ -3888,7 +3885,7 @@ function renderSeferSheet() {
                 <a class="heara-item" href="${esc(buildCitHref(c))}" data-cit-id="${esc(c.citation_id)}">
                   <div ${dirAttr} style="display:flex;align-items:baseline;gap:0.35rem;flex-wrap:wrap;">
                     <span class="heara-num" dir="ltr">${c._num}.</span>
-                    <span class="heara-ref" ${dirAttr}>${esc(refUi)}</span>
+                    <span class="heara-ref" dir="rtl">${esc(refUi)}</span>
                     ${
                       isUnconf
                         ? `<span class="badge-unconfirmed" ${dirAttr} title="${esc(dict.badgeUnconfirmedTitle)}">${esc(dict.badgeUnconfirmed)}</span>`
@@ -4002,7 +3999,7 @@ function renderSeferSheet() {
               <div class="iyun-card${hiddenByFilter ? " hidden" : ""}" data-stream="${esc(streamKey)}">
                 <div class="iyun-meta-row" ${dirAttr}>
                   <div ${dirAttr}>
-                    <strong ${dirAttr} style="font-family:var(--font-makor);font-size:1.08rem;">${esc(pRefUi)}</strong>
+                    <strong dir="rtl" style="font-family:var(--font-makor);font-size:1.08rem;">${esc(pRefUi)}</strong>
                     <span ${dirAttr} style="color:var(--ink-muted);font-size:0.82rem;margin-inline-start:0.4rem;">(${esc(authorUi)})</span>
                   </div>
                   <div ${dirAttr} style="display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;">
@@ -4632,7 +4629,7 @@ function renderCitationDrawer(cit) {
 
   document.getElementById("drawer-body").innerHTML = `
     <div ${dirAttr} style="margin-bottom:1rem;display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;">
-      <span class="occ-chip" ${dirAttr}>${esc(refUi)}</span>
+      <span class="occ-chip" dir="rtl">${esc(refUi)}</span>
       <span class="seg-role-tag" ${dirAttr}>${esc(methodBadge)}</span>
     </div>
 
@@ -5395,7 +5392,7 @@ function renderSourcesView() {
           return `
             <div class="index-card">
               <div ${dirAttr} style="display:flex;justify-content:space-between;align-items:baseline;gap:0.75rem;flex-wrap:wrap;">
-                <h3 ${dirAttr}>${esc(locTitleUi)}</h3>
+                <h3 dir="rtl">${esc(locTitleUi)}</h3>
                 <div ${dirAttr} style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
                   ${locLicChip}
                   ${

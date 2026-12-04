@@ -58,6 +58,15 @@ test.describe("Bilingual Localization (עב | EN) & BiDi Isolation", () => {
       .evaluate((el) => getComputedStyle(el).direction);
     expect(navTabDir).toBe("ltr");
 
+    // Source names and ToC year names stay in Hebrew even when UI language is English
+    const toc = page.getByRole("complementary", { name: "Table of Contents" });
+    await expect(toc.getByText('Year תרע"א').first()).toBeVisible();
+    await expect(toc.getByText("Year 5671")).toHaveCount(0);
+
+    const hearot = page.getByRole("region", { name: "Citations & Marei Mekomos" });
+    await expect(hearot.getByText("בראשית ב׳:א׳").first()).toBeVisible();
+    await expect(hearot.getByText(/Genesis|Bereshit|Bereishit/i)).toHaveCount(0);
+
     const makorDir = await page
       .getByRole("region", { name: "Segment 2" })
       .locator("p")
@@ -95,11 +104,11 @@ test.describe("Bilingual Localization (עב | EN) & BiDi Isolation", () => {
 
     await page.keyboard.press("l");
     await expect(
-      page.getByRole("dialog", { name: /Primary Source: Genesis 2:1/ })
+      page.getByRole("dialog", { name: /Primary Source: בראשית ב׳:א׳/ })
     ).toBeVisible();
 
     await page
-      .getByRole("dialog", { name: /Primary Source: Genesis 2:1/ })
+      .getByRole("dialog", { name: /Primary Source: בראשית ב׳:א׳/ })
       .getByRole("button", { name: "Close" })
       .click();
 
