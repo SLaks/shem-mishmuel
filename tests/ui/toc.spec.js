@@ -1,0 +1,150 @@
+import { test, expect, waitForReaderReady } from "./fixtures.js";
+import {
+  FIRST_MAAMAR_ID,
+  SECOND_MAAMAR_ID,
+  RICH_MAAMAR_ID,
+  loadMaamar,
+} from "./corpus.js";
+
+const firstMaamar = loadMaamar(FIRST_MAAMAR_ID);
+const secondMaamar = loadMaamar(SECOND_MAAMAR_ID);
+const richMaamar = loadMaamar(RICH_MAAMAR_ID);
+
+test.describe("Table of Contents, Axes, Search & Return Trail", () => {
+  test("displays 4 ToC axes, switches groupings, and updates URL + aria-current", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await waitForReaderReady(page, firstMaamar.title.header_he);
+
+    const toc = page.getByRole("complementary", { name: "תוכן העניינים" });
+    const axisNav = toc.getByRole("navigation", { name: "סידור תוכן העניינים" });
+
+    const parshaTab = axisNav.getByRole("link", { name: "פרשה ומועד" });
+    const yearTab = axisNav.getByRole("link", { name: "לפי שנים" });
+    const occasionsTab = axisNav.getByRole("link", { name: "זמנים וד׳ פרשיות" });
+    const headersTab = axisNav.getByRole("link", { name: "כותרות" });
+
+    await expect(parshaTab).toHaveAttribute("aria-current", "true");
+    await expect(toc.getByText("פרשת וישב").first()).toBeVisible();
+
+    await yearTab.click();
+    await expect(page).toHaveURL(/axis=year/);
+    await expect(yearTab).toHaveAttribute("aria-current", "true");
+    await expect(toc.getByText("שנת תרע\"א").first()).toBeVisible();
+
+    await occasionsTab.click();
+    await expect(page).toHaveURL(/axis=occasions/);
+    await expect(occasionsTab).toHaveAttribute("aria-current", "true");
+    await expect(toc.getByText(/זאת חנוכה/).first()).toBeVisible();
+
+    await headersTab.click();
+    await expect(page).toHaveURL(/axis=headers/);
+    await expect(headersTab).toHaveAttribute("aria-current", "true");
+    await expect(toc.getByText("כל כותרות המאמרים")).toBeVisible();
+  });
+
+  test("filters ToC by Hebrew keyword, numeric year, and English section, syncs ?q, and shows empty state", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await waitForReaderReady(page, firstMaamar.title.header_he);
+
+    const toc = page.getByRole("complementary", { name: "תוכן העניינים" });
+    const searchBox = toc.getByPlaceholder(/חיפוש בכותרת/);
+
+    // Filter by Hebrew keyword
+    await searchBox.fill("פורענות שכם");
+    await expect(
+      toc.getByRole("link", { name: new RegExp(firstMaamar.title.header_he) })
+    ).toBeVisible();
+    await expect(
+      toc.getByRole("link", { name: new RegExp(secondMaamar.title.header_he) })
+    ).toBeHidden();
+    await expect(page).toHaveURL(/[?&]q=/);
+
+    // Filter by numeric year
+    await searchBox.fill("5680");
+    await expect(
+      toc.getByRole("link", { name: new RegExp(richMaamar.title.header_he) })
+    ).toBeVisible();
+    await expect(
+      toc.getByRole("link", { name: new RegExp(firstMaamar.title.header_he) })
+    ).toBeHidden();
+
+    // Filter by English section name
+    await searchBox.fill("Chanukah");
+    await expect(toc.getByText("חנוכה").first()).toBeVisible();
+
+    // Empty state on non-matching query
+    await searchBox.fill("קישקוש_שאינו_קיים_בספר_12345");
+    await expect(
+      toc.getByText("לא נמצאו מאמרים התואמים לחיפוש.")
+    ).toBeVisible();
+
+    // Clear restores list
+    await searchBox.fill("");
+    await expect(
+      toc.getByRole("link", { name: new RegExp(secondMaamar.title.header_he) })
+    ).toBeVisible();
+  });
+
+  test("navigating via ToC shows Return Trail banner and dismisses/returns cleanly", async ({
+    page,
+  }) => {
+    await page.goto(`/maamar/${FIRST_MAAMAR_ID}/2`);
+    await waitForReaderReady(page, firstMaamar.title.header_he);
+
+    const toc = page.getByRole("complementary", { name: "תוכן העניינים" });
+    const richLink = toc.getByRole("link", {
+      name: new RegExp(`מקורות.*${richMaamar.title.header_he}`),
+    });
+    await richLink.click();
+    await waitForReaderReady(page, richMaamar.title.header_he);
+    await expect(richLink).toHaveAttribute("aria-current", "page");
+
+    // Return Trail appears pointing back to the first discourse
+    const trailLink = page
+      .getByRole("main")
+      .getByRole("article")
+      .getByRole("link", { name: firstMaamar.title.header_he });
+    await expect(trailLink).toBeVisible();
+
+    await trailLink.click();
+    await waitForReaderReady(page, firstMaamar.title.header_he);
+    await expect(page).toHaveURL(new RegExp(`/maamar/${FIRST_MAAMAR_ID}/2$`));
+
+    // Navigate again and clear the return trail banner
+    await richLink.click();
+    await waitForReaderReady(page, richMaamar.title.header_he);
+    await expect(trailLink).toBeVisible();
+    await page
+      .getByRole("main")
+      .getByRole("article")
+      .getByRole("button", { name: "ביטול" })
+      .click();
+    await expect(trailLink).toBeHidden();
+  });
+
+  test("displays Continue Reading banner in ToC for prior reading position", async ({
+    page,
+  }) => {
+    await page.goto(`/maamar/${RICH_MAAMAR_ID}/5`);
+    await waitForReaderReady(page, richMaamar.title.header_he);
+
+    await page.goto(`/maamar/${FIRST_MAAMAR_ID}`);
+    await waitForReaderReady(page, firstMaamar.title.header_he);
+
+    const toc = page.getByRole("complementary", { name: "תוכן העניינים" });
+    await expect(toc.getByText("המשך לימוד:")).toBeVisible();
+    const continueLink = toc.getByRole("link", {
+      name: richMaamar.title.header_he,
+      exact: true,
+    });
+    await expect(continueLink).toBeVisible();
+
+    await continueLink.click();
+    await waitForReaderReady(page, richMaamar.title.header_he);
+    await expect(page).toHaveURL(new RegExp(`/maamar/${RICH_MAAMAR_ID}/5$`));
+  });
+});

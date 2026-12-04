@@ -157,6 +157,7 @@ const state = {
 
 let scrollSpyTimer = null;
 let suppressScrollSpyUntil = 0;
+let routeTransitionDepth = 0;
 let searchNavTimer = null;
 
 /* ==========================================================================
@@ -193,9 +194,11 @@ const UI_STRINGS = {
     fontInc: "א+",
     fontDecTitle: "הקטן גופן",
     fontIncTitle: "הגדל גופן",
-    themeBtnTitle: "מצב בהיר / כהה (T)",
+    themeBtnTitle: "מצב בהיר / ספיה / כהה (T)",
     themeLightShort: "מצב בהיר",
     themeDarkShort: "מצב כהה",
+    miniOutlineAria: "ניווט במאמר",
+    selectionToolbarAria: "פעולות טקסט נבחר",
     mobileTocTitle: "תוכן העניינים",
     mobileTocShort: "תוכן",
     mobileDisplayShort: "תצוגה",
@@ -488,9 +491,11 @@ const UI_STRINGS = {
     fontInc: "A+",
     fontDecTitle: "Decrease font size",
     fontIncTitle: "Increase font size",
-    themeBtnTitle: "Light / Dark Theme (T)",
+    themeBtnTitle: "Light / Sepia / Dark Theme (T)",
     themeLightShort: "Light Mode",
     themeDarkShort: "Dark Mode",
+    miniOutlineAria: "Discourse Outline",
+    selectionToolbarAria: "Selection Actions",
     mobileTocTitle: "Table of Contents",
     mobileTocShort: "Contents",
     mobileDisplayShort: "Display",
@@ -1584,7 +1589,7 @@ function renderMiniOutline() {
     }),
     `<button type="button" class="mini-pill" data-jump-target=".hearot-section">${isEn() ? "Sources" : "הערות"}</button>`,
     (m.parallels || []).some((p) => (p.tier || "iyun") === "iyun")
-      ? `<button type="button" class="mini-pill" data-jump-target=".iyunim-section">${isEn() ? "Iyunim" : "עיונים"}</button>`
+      ? `<button type="button" class="mini-pill" data-jump-target=".iyunim-box">${isEn() ? "Iyunim" : "עיונים"}</button>`
       : "",
   ]
     .filter(Boolean)
@@ -1680,6 +1685,7 @@ function applyTheme(theme, persist = false) {
 let activePopoverTrigger = null;
 let activePopoverKey = null;
 let activePopoverPinned = false;
+let activePopoverScrollY = null;
 let activeRtId = null;
 let activeGlossId = null;
 let glossPulseTimer = null;
@@ -1774,6 +1780,7 @@ function hideRtPopover() {
   activePopoverTrigger = null;
   activePopoverKey = null;
   activePopoverPinned = false;
+  activePopoverScrollY = null;
   activeRtId = null;
   activeGlossId = null;
 
@@ -1813,6 +1820,7 @@ function showInlinePopover(el, { pin = false, point = null } = {}) {
   activePopoverTrigger = target.anchorEl;
   activePopoverKey = target.key;
   activePopoverPinned = Boolean(pin);
+  activePopoverScrollY = window.scrollY;
   activeRtId = target.rtId;
   activeGlossId = target.glossId;
 
@@ -2162,7 +2170,31 @@ function setUiLanguage(lang) {
   }
   const modal = document.getElementById("modal-backdrop");
   if (modal && !modal.classList.contains("hidden")) {
-    renderProvenanceModal();
+    if (state.activeModalType === "provenance") {
+      renderProvenanceModal();
+    } else if (state.activeModalType === "study") {
+      openStudyHubModal();
+    } else if (state.activeModalType === "shortcuts") {
+      openShortcutsModal();
+    } else if (state.activeModalType === "print") {
+      openPrintModal();
+    } else if (state.activeModalType === "search") {
+      const heading = document.getElementById("modal-heading");
+      if (heading) {
+        heading.textContent = t().searchModalTitle;
+        heading.setAttribute("dir", uiDir());
+      }
+      const searchInput = document.getElementById("fulltext-search-input");
+      if (searchInput) {
+        searchInput.setAttribute("placeholder", t().searchModalPlaceholder);
+        searchInput.setAttribute("dir", uiDir());
+        searchInput.dispatchEvent(new Event("input"));
+      }
+    }
+  }
+  const prefsPop = document.getElementById("display-prefs-popover");
+  if (prefsPop && !prefsPop.classList.contains("hidden")) {
+    renderDisplayPrefsPopover();
   }
 }
 
@@ -2534,9 +2566,12 @@ function applyRoute(route, navCtx = {}) {
     return;
   }
 
+  clearTimeout(scrollSpyTimer);
+  routeTransitionDepth++;
   return (async () => {
-    hideRtPopover();
-    closeMobileControls();
+    try {
+      hideRtPopover();
+      closeMobileControls();
 
     const prevView = state.activeView;
     const prevMaamarId = state.currentMaamarId;
@@ -2677,6 +2712,9 @@ function applyRoute(route, navCtx = {}) {
         route.audit !== prevAudit ||
         route.parallel !== prevParallel ||
         route.modal !== prevModal;
+      if (overlayChanged) {
+        suppressScrollSpyUntil = Math.max(suppressScrollSpyUntil, performance.now() + 350);
+      }
       const overlayOnly =
         !maamarChanged &&
         !info?.isInitial &&
@@ -2826,8 +2864,11 @@ function applyRoute(route, navCtx = {}) {
       closeProvenanceModalDom();
     }
 
-    syncStaticLinkHrefs();
-    updateDocumentTitle();
+      syncStaticLinkHrefs();
+      updateDocumentTitle();
+    } finally {
+      routeTransitionDepth = Math.max(0, routeTransitionDepth - 1);
+    }
   })();
 }
 
@@ -3032,7 +3073,7 @@ function renderToc() {
   let html = "";
   const lastRead = getLastRead();
   if (!q && lastRead && lastRead.maamarId && lastRead.maamarId !== state.currentMaamarId && state.tocById[lastRead.maamarId]) {
-    const lrHref = buildMaamarUrl(lastRead.maamarId, lastRead.segIndex, lastRead.subIndex);
+    const lrHref = buildMaamarUrl(lastRead.maamarId, { seg: lastRead.segIndex, sub: lastRead.subIndex });
     html += `
       <div class="continue-reading-banner" ${dirAttr} style="margin:0.45rem 0.45rem 0.6rem;">
         <span>${esc(dict.continueReadingLabel)}</span>
@@ -3570,7 +3611,7 @@ function renderSeferSheet() {
   const bridge = m.mavo.core_yesod?.halacha_to_chassidus_bridge;
 
   const mavoHtml = `
-    <section class="mavo-box">
+    <section class="mavo-box" aria-label="${esc(dict.mavoTitle)}">
       <div class="mavo-box-header" ${dirAttr}>
         <span class="mavo-box-title" ${dirAttr}>${esc(dict.mavoTitle)}</span>
         <a class="mavo-anchor-btn ext-link" ${dirAttr} href="${esc(m.mavo.opening_anchor.sefaria_url)}" target="_blank" rel="noopener">
@@ -3615,7 +3656,7 @@ function renderSeferSheet() {
                         })
                       );
                       return `
-                        <a class="kushya-card${isActiveKushya ? " active" : ""}" href="${esc(kushyaHref)}" data-kid="${esc(k.kushya_id)}" title="${esc(dict.kushyaCardTitle)}">
+                        <a class="kushya-card${isActiveKushya ? " active" : ""}" href="${esc(kushyaHref)}" data-kid="${esc(k.kushya_id)}"${isActiveKushya ? ' aria-current="true"' : ""} title="${esc(dict.kushyaCardTitle)}">
                           <span class="kushya-badge" ${dirAttr}>${esc(badgeLbl)}</span>
                           <span class="kushya-text" dir="rtl">${esc(k.question_he)}</span>
                           <span class="kushya-jump-hint" ${dirAttr}>${esc(jumpLbl)}</span>
@@ -3804,7 +3845,7 @@ function renderSeferSheet() {
         })
       );
       return `
-        <div id="seg-${sIdx}" data-seg="${sIdx}" class="segment-block ${isYearHdr ? "is-year-header" : ""} ${hlClass}${isActiveSeg ? " is-active-seg" : ""}">
+        <div id="seg-${sIdx}" data-seg="${sIdx}" class="segment-block ${isYearHdr ? "is-year-header" : ""} ${hlClass}${isActiveSeg ? " is-active-seg" : ""}"${isYearHdr ? "" : ` role="region" aria-label="${esc(isEn() ? `Segment ${sIdx}` : `אות ${segGematriaDisplay}`)}"`}>
           ${
             isYearHdr
               ? ""
@@ -3815,7 +3856,7 @@ function renderSeferSheet() {
                 <span class="seg-role-tag" ${dirAttr}>${esc(roleMap[seg.discourse_role] || seg.discourse_role)}</span>
               </a>
               <div class="seg-gutter-tools no-print" ${dirAttr}>
-                <button type="button" class="seg-tool-btn${isBookmarked ? " active" : ""}" data-bookmark-seg="${sIdx}" title="${esc(dict.bookmarkBtn)}" aria-label="${esc(dict.bookmarkBtn)}">🔖</button>
+                <button type="button" class="seg-tool-btn${isBookmarked ? " active" : ""}" data-bookmark-seg="${sIdx}" aria-pressed="${isBookmarked}" title="${esc(dict.bookmarkBtn)}" aria-label="${esc(dict.bookmarkBtn)}">🔖</button>
                 <button type="button" class="seg-tool-btn${segNote || isNoteOpen ? " active" : ""}" data-toggle-note-seg="${sIdx}" title="${esc(dict.personalNoteBtn)}" aria-label="${esc(dict.personalNoteBtn)}">📝</button>
                 <button type="button" class="seg-tool-btn" data-copy-seg="${sIdx}" title="${esc(dict.copyWithCitBtn)}" aria-label="${esc(dict.copyWithCitBtn)}">📋</button>
               </div>
@@ -3832,7 +3873,7 @@ function renderSeferSheet() {
 
   const hearotHtml = numberedCits.length
     ? `
-      <section class="hearot-section">
+      <section class="hearot-section" aria-label="${esc(dict.hearotHeading)}">
         <div class="sefer-divider-heading" ${dirAttr}>${esc(dict.hearotHeading)}</div>
         <div class="hearot-two-col">
           ${numberedCits
@@ -3922,18 +3963,18 @@ function renderSeferSheet() {
 
   const iyunimHtml = tier1Pars.length
     ? `
-      <section class="iyunim-box">
+      <section class="iyunim-box" aria-label="${esc(dict.iyunimHeading)}">
         <div class="iyunim-box-header" ${dirAttr}>
           <span>${esc(dict.iyunimHeading)}</span>
           ${
             tier1Streams.length >= 2
               ? `
             <div class="iyun-stream-filters no-print" ${dirAttr}>
-              <button type="button" class="iyun-filter-btn${activeStreamFilter === "all" ? " active" : ""}" data-iyun-stream="all" ${dirAttr}>${esc(dict.iyunFilterAll)} (${tier1Pars.length})</button>
+              <button type="button" class="iyun-filter-btn${activeStreamFilter === "all" ? " active" : ""}" data-iyun-stream="all" aria-pressed="${activeStreamFilter === "all"}" ${dirAttr}>${esc(dict.iyunFilterAll)} (${tier1Pars.length})</button>
               ${tier1Streams
                 .map(
                   ([sk, slbl]) =>
-                    `<button type="button" class="iyun-filter-btn stream-${esc(sk)}${activeStreamFilter === sk ? " active" : ""}" data-iyun-stream="${esc(sk)}" ${dirAttr}>${esc(slbl)}</button>`
+                    `<button type="button" class="iyun-filter-btn stream-${esc(sk)}${activeStreamFilter === sk ? " active" : ""}" data-iyun-stream="${esc(sk)}" aria-pressed="${activeStreamFilter === sk}" ${dirAttr}>${esc(slbl)}</button>`
                 )
                 .join("")}
             </div>
@@ -4070,7 +4111,7 @@ function renderSeferSheet() {
   const returnTrailHtml = lastTrail
     ? `
       <div class="return-trail-bar no-print" ${dirAttr}>
-        <span>${esc(dict.returnToLabel)} <a href="${esc(buildMaamarUrl(lastTrail.maamarId, lastTrail.seg, lastTrail.sub))}" class="return-trail-btn" data-return-trail="1" dir="rtl">${esc(lastTrail.titleHe)}</a></span>
+        <span>${esc(dict.returnToLabel)} <a href="${esc(buildMaamarUrl(lastTrail.maamarId, { seg: lastTrail.seg, sub: lastTrail.sub }))}" class="return-trail-btn" data-return-trail="1" dir="rtl">${esc(lastTrail.titleHe)}</a></span>
         <button type="button" class="seg-tool-btn" data-clear-trail="1" aria-label="${esc(dict.cancelBtn)}">✕</button>
       </div>
     `
@@ -4172,7 +4213,9 @@ function renderSeferSheet() {
       const nextF = btn.dataset.iyunStream || "all";
       state.iyunStreamFilter = nextF;
       sheet.querySelectorAll("[data-iyun-stream]").forEach((b) => {
-        b.classList.toggle("active", b.dataset.iyunStream === nextF);
+        const isAct = b.dataset.iyunStream === nextF;
+        b.classList.toggle("active", isAct);
+        b.setAttribute("aria-pressed", String(isAct));
       });
       sheet.querySelectorAll(".iyun-card[data-stream]").forEach((card) => {
         const show = nextF === "all" || card.dataset.stream === nextF;
@@ -4820,7 +4863,7 @@ function renderParallelDrawer(par) {
     </div>
   `;
 
-  openDrawerDom(true);
+  openDrawerDom(false);
 }
 
 function renderAuditDrawer(auditId) {
@@ -4878,7 +4921,7 @@ function renderAuditDrawer(auditId) {
       ${ev.notes ? `<p dir="rtl" style="color:var(--ink-muted);font-size:0.9rem;">${esc(ev.notes)}</p>` : ""}
     `;
   }
-  openDrawerDom(true);
+  openDrawerDom(false);
 }
 
 function openDrawerDom(isCitation = false) {
@@ -5602,26 +5645,7 @@ async function openSearchModal() {
   const resultsEl = document.getElementById("fulltext-search-results");
   setTimeout(() => input?.focus(), 40);
 
-  const missing = state.flatTocList.filter((e) => !state.maamarCache[e.maamar_id]);
-  if (missing.length) {
-    let done = 0;
-    const total = missing.length;
-    statusEl.textContent = dict.searchLoadingCorpus(done, total);
-    let idx = 0;
-    const worker = async () => {
-      while (idx < missing.length) {
-        const entry = missing[idx++];
-        state.maamarCache[entry.maamar_id] = await loadData(entry.shard_path);
-        done++;
-        if (done % 12 === 0 || done === total) {
-          statusEl.textContent = dict.searchLoadingCorpus(done, total);
-        }
-      }
-    };
-    await Promise.all(Array.from({ length: 12 }, worker));
-  }
-  statusEl.textContent = "";
-
+  let corpusReady = false;
   const runSearch = () => {
     const rawQ = (input?.value || "").trim();
     const normQ = stripNikudStr(rawQ).toLowerCase();
@@ -5654,11 +5678,11 @@ async function openSearchModal() {
       }
       if (matches.length >= 60) break;
     }
-    statusEl.textContent = matches.length ? dict.searchResultCount(matches.length) : dict.searchNoResults;
+    statusEl.textContent = matches.length ? t().searchResultCount(matches.length) : t().searchNoResults;
     resultsEl.innerHTML = matches
       .map(
         (r) => `
-      <a class="search-result-card" href="${esc(buildMaamarUrl(r.maamarId, r.segIndex))}" data-search-jump="1">
+      <a class="search-result-card" href="${esc(buildMaamarUrl(r.maamarId, { seg: r.segIndex }))}" data-search-jump="1">
         <div class="search-result-meta" dir="rtl">${esc(r.titleHe)} · ${isEn() ? `Seg. ${r.segIndex}` : intToGematria(r.segIndex)}</div>
         <div class="search-result-snippet" dir="rtl">${r.snippetHtml}</div>
       </a>
@@ -5667,7 +5691,33 @@ async function openSearchModal() {
       .join("");
   };
 
-  input?.addEventListener("input", runSearch);
+  input?.addEventListener("input", () => {
+    if (corpusReady) runSearch();
+  });
+
+  const missing = state.flatTocList.filter((e) => !state.maamarCache[e.maamar_id]);
+  if (missing.length) {
+    let done = 0;
+    const total = missing.length;
+    statusEl.textContent = dict.searchLoadingCorpus(done, total);
+    let idx = 0;
+    const worker = async () => {
+      while (idx < missing.length) {
+        const entry = missing[idx++];
+        state.maamarCache[entry.maamar_id] = await loadData(entry.shard_path);
+        done++;
+        if (done % 12 === 0 || done === total) {
+          statusEl.textContent = dict.searchLoadingCorpus(done, total);
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: 12 }, worker));
+  }
+  corpusReady = true;
+  statusEl.textContent = "";
+  if ((input?.value || "").trim().length >= 2) {
+    runSearch();
+  }
 }
 
 function openPrintModal() {
@@ -5755,7 +5805,7 @@ function renderStudyHubBody() {
       ? bms
           .map(
             (b) => `
-          <a class="search-result-card" href="${esc(buildMaamarUrl(b.maamarId, b.segIndex, b.subIndex))}" data-study-jump="1">
+          <a class="search-result-card" href="${esc(buildMaamarUrl(b.maamarId, { seg: b.segIndex, sub: b.subIndex }))}" data-study-jump="1">
             <div class="search-result-meta" dir="rtl">${esc(b.titleHe || b.maamarId)} · ${isEn() ? `Seg. ${b.segIndex}` : intToGematria(b.segIndex)}</div>
             ${b.snippetHe ? `<div class="search-result-snippet" dir="rtl">${esc(b.snippetHe)}</div>` : ""}
           </a>`
@@ -5768,7 +5818,7 @@ function renderStudyHubBody() {
       ? notes
           .map(
             (n) => `
-          <a class="search-result-card" href="${esc(buildMaamarUrl(n.maamarId, n.segIndex))}" data-study-jump="1">
+          <a class="search-result-card" href="${esc(buildMaamarUrl(n.maamarId, { seg: n.segIndex }))}" data-study-jump="1">
             <div class="search-result-meta" dir="rtl">${esc(n.titleHe || n.maamarId)} · ${isEn() ? `Seg. ${n.segIndex}` : intToGematria(n.segIndex)}</div>
             <div class="search-result-snippet" dir="rtl">${esc(n.text)}</div>
           </a>`
@@ -5810,11 +5860,11 @@ function renderStudyHubBody() {
   }
 
   body.innerHTML = `
-    <div class="study-hub-tabs" ${dirAttr}>
+    <div class="study-hub-tabs" role="tablist" ${dirAttr}>
       ${tabs
         .map(
           ([key, lbl]) =>
-            `<button type="button" class="prefs-opt-btn${state.studyHubTab === key ? " active" : ""}" data-study-tab="${key}">${esc(lbl)}</button>`
+            `<button type="button" class="prefs-opt-btn${state.studyHubTab === key ? " active" : ""}" role="tab" aria-selected="${state.studyHubTab === key}" data-study-tab="${key}">${esc(lbl)}</button>`
         )
         .join("")}
     </div>
@@ -5901,25 +5951,25 @@ function renderDisplayPrefsPopover() {
     <div ${dirAttr}>
       <div class="prefs-group-label">${esc(dict.prefsThemeLabel)}</div>
       <div class="prefs-segmented">
-        <button type="button" class="prefs-opt-btn${curTheme === "light" ? " active" : ""}" data-pref-theme="light">${esc(dict.prefsThemeLight)}</button>
-        <button type="button" class="prefs-opt-btn${curTheme === "sepia" ? " active" : ""}" data-pref-theme="sepia">${esc(dict.prefsThemeSepia)}</button>
-        <button type="button" class="prefs-opt-btn${curTheme === "dark" ? " active" : ""}" data-pref-theme="dark">${esc(dict.prefsThemeDark)}</button>
+        <button type="button" class="prefs-opt-btn${curTheme === "light" ? " active" : ""}" aria-pressed="${curTheme === "light"}" data-pref-theme="light">${esc(dict.prefsThemeLight)}</button>
+        <button type="button" class="prefs-opt-btn${curTheme === "sepia" ? " active" : ""}" aria-pressed="${curTheme === "sepia"}" data-pref-theme="sepia">${esc(dict.prefsThemeSepia)}</button>
+        <button type="button" class="prefs-opt-btn${curTheme === "dark" ? " active" : ""}" aria-pressed="${curTheme === "dark"}" data-pref-theme="dark">${esc(dict.prefsThemeDark)}</button>
       </div>
     </div>
     <div ${dirAttr}>
       <div class="prefs-group-label">${esc(dict.prefsFontLabel)}</div>
       <div class="prefs-segmented">
-        <button type="button" class="prefs-opt-btn${state.fontFamily === "sbl" ? " active" : ""}" data-pref-font="sbl">SBL Hebrew</button>
-        <button type="button" class="prefs-opt-btn${state.fontFamily === "david" ? " active" : ""}" data-pref-font="david">David Libre</button>
-        <button type="button" class="prefs-opt-btn${state.fontFamily === "frank" ? " active" : ""}" data-pref-font="frank">Frank Ruhl</button>
+        <button type="button" class="prefs-opt-btn${state.fontFamily === "sbl" ? " active" : ""}" aria-pressed="${state.fontFamily === "sbl"}" data-pref-font="sbl">SBL Hebrew</button>
+        <button type="button" class="prefs-opt-btn${state.fontFamily === "david" ? " active" : ""}" aria-pressed="${state.fontFamily === "david"}" data-pref-font="david">David Libre</button>
+        <button type="button" class="prefs-opt-btn${state.fontFamily === "frank" ? " active" : ""}" aria-pressed="${state.fontFamily === "frank"}" data-pref-font="frank">Frank Ruhl</button>
       </div>
     </div>
     <div ${dirAttr}>
       <div class="prefs-group-label">${esc(dict.prefsDensityLabel)}</div>
       <div class="prefs-segmented">
-        <button type="button" class="prefs-opt-btn${state.density === "compact" ? " active" : ""}" data-pref-density="compact">${esc(dict.prefsDensityCompact)}</button>
-        <button type="button" class="prefs-opt-btn${state.density === "standard" ? " active" : ""}" data-pref-density="standard">${esc(dict.prefsDensityStandard)}</button>
-        <button type="button" class="prefs-opt-btn${state.density === "spacious" ? " active" : ""}" data-pref-density="spacious">${esc(dict.prefsDensitySpacious)}</button>
+        <button type="button" class="prefs-opt-btn${state.density === "compact" ? " active" : ""}" aria-pressed="${state.density === "compact"}" data-pref-density="compact">${esc(dict.prefsDensityCompact)}</button>
+        <button type="button" class="prefs-opt-btn${state.density === "standard" ? " active" : ""}" aria-pressed="${state.density === "standard"}" data-pref-density="standard">${esc(dict.prefsDensityStandard)}</button>
+        <button type="button" class="prefs-opt-btn${state.density === "spacious" ? " active" : ""}" aria-pressed="${state.density === "spacious"}" data-pref-density="spacious">${esc(dict.prefsDensitySpacious)}</button>
       </div>
     </div>
     <label class="prefs-toggle-row" ${dirAttr}>
@@ -5934,8 +5984,13 @@ function renderDisplayPrefsPopover() {
 
   pop.querySelectorAll("[data-pref-theme]").forEach((b) =>
     b.addEventListener("click", () => {
-      applyTheme(b.dataset.prefTheme, true);
-      renderDisplayPrefsPopover();
+      const nextTheme = b.dataset.prefTheme;
+      applyTheme(nextTheme, true);
+      pop.querySelectorAll("[data-pref-theme]").forEach((el) => {
+        const isAct = el.dataset.prefTheme === nextTheme;
+        el.classList.toggle("active", isAct);
+        el.setAttribute("aria-pressed", String(isAct));
+      });
     })
   );
   pop.querySelectorAll("[data-pref-font]").forEach((b) =>
@@ -5943,7 +5998,11 @@ function renderDisplayPrefsPopover() {
       state.fontFamily = b.dataset.prefFont;
       try { localStorage.setItem("sm_font_family", state.fontFamily); } catch {}
       applyDisplayPrefs();
-      renderDisplayPrefsPopover();
+      pop.querySelectorAll("[data-pref-font]").forEach((el) => {
+        const isAct = el.dataset.prefFont === state.fontFamily;
+        el.classList.toggle("active", isAct);
+        el.setAttribute("aria-pressed", String(isAct));
+      });
     })
   );
   pop.querySelectorAll("[data-pref-density]").forEach((b) =>
@@ -5951,7 +6010,11 @@ function renderDisplayPrefsPopover() {
       state.density = b.dataset.prefDensity;
       try { localStorage.setItem("sm_density", state.density); } catch {}
       applyDisplayPrefs();
-      renderDisplayPrefsPopover();
+      pop.querySelectorAll("[data-pref-density]").forEach((el) => {
+        const isAct = el.dataset.prefDensity === state.density;
+        el.classList.toggle("active", isAct);
+        el.setAttribute("aria-pressed", String(isAct));
+      });
     })
   );
   document.getElementById("pref-inline-rt")?.addEventListener("change", (e) => {
@@ -5970,7 +6033,7 @@ function copyTextWithAttribution(rawText, segIndex) {
   const m = state.currentMaamar;
   const textOut = state.showNikud ? rawText : stripNikudStr(rawText);
   const segLabel = isEn() ? `Seg. ${segIndex}` : `אות ${intToGematria(segIndex)}`;
-  const url = window.location.origin + buildMaamarUrl(m?.maamar_id || "", segIndex);
+  const url = window.location.origin + buildMaamarUrl(m?.maamar_id || "", { seg: segIndex });
   const full = `${textOut.trim()}\n\n— שם משמואל, ${m?.title?.header_he || ""}, ${segLabel}\n${url}`;
   navigator.clipboard?.writeText(full).then(() => showToast(t().copiedToast)).catch(() => {});
 }
@@ -6150,6 +6213,9 @@ function bindGlobalEvents() {
       btn?.setAttribute("aria-expanded", "false");
     }
   });
+  document.getElementById("display-prefs-popover")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+  });
 
   document.getElementById("btn-drawer-prev-cit")?.addEventListener("click", () => stepCitationInDrawer(-1));
   document.getElementById("btn-drawer-next-cit")?.addEventListener("click", () => stepCitationInDrawer(1));
@@ -6241,6 +6307,11 @@ function bindGlobalEvents() {
     }
     if (e.target.matches("input, textarea")) {
       if (e.key === "Escape") {
+        hideRtPopover();
+        document.getElementById("display-prefs-popover")?.classList.add("hidden");
+        document.getElementById("btn-display-prefs")?.setAttribute("aria-expanded", "false");
+        document.getElementById("preview-popover")?.classList.add("hidden");
+        document.getElementById("selection-toolbar")?.classList.add("hidden");
         closeMobileToc({ restoreFocus: true });
         closeMobileControls({ restoreFocus: true });
         if (state.activeModalType) closeActiveModal();
@@ -6292,10 +6363,15 @@ function bindGlobalEvents() {
         }
       }
     } else if (e.key.toLowerCase() === "v" && !e.ctrlKey && !e.metaKey && !e.altKey && state.studyMode === "kinyan" && state.currentMaamar) {
-      const nextSeg = (state.currentMaamar.segments || []).find((s) => !state.kinyanRevealed.has(`seg-${s.seg_index}`));
+      const nextSeg = (state.currentMaamar.segments || []).find(
+        (s) =>
+          !(s.discourse_role === "year_header" && s.source_raw.length < 40) &&
+          !state.kinyanRevealed.has(`seg-${s.seg_index}`)
+      );
       if (nextSeg) {
-        state.kinyanRevealed.add(`seg-${nextSeg.seg_index}`);
-        router.navigate(getCurrentStateRoute({ revealed: serializeRevealedSet(state.kinyanRevealed) }), { info: { source: "reveal", preserveFocus: true } });
+        const nextRevealed = new Set(state.kinyanRevealed);
+        nextRevealed.add(`seg-${nextSeg.seg_index}`);
+        router.navigate(getCurrentStateRoute({ revealed: serializeRevealedSet(nextRevealed) }), { info: { source: "reveal", preserveFocus: true } });
       }
     } else if (e.key === "Escape") {
       hideRtPopover();
@@ -6324,6 +6400,14 @@ function bindGlobalEvents() {
 
     sheetEl.addEventListener("pointerover", (e) => {
       if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+      const trigger = e.target.closest?.(".rt-abbr, .term-gloss");
+      if (trigger) {
+        hidePreview();
+        if (!activePopoverPinned) {
+          showInlinePopover(trigger, { pin: false, point: { x: e.clientX, y: e.clientY } });
+        }
+        return;
+      }
       const citTarget = e.target.closest?.(".cit-phrase[data-cit-id], .cit-sup[data-cit-id], .heara-item[data-cit-id]");
       if (citTarget && state.currentMaamar && previewPop) {
         clearTimeout(previewTimer);
@@ -6341,13 +6425,6 @@ function bindGlobalEvents() {
           previewPop.style.top = `${Math.max(66, r.top - 105)}px`;
           previewPop.classList.remove("hidden");
         }, 200);
-      }
-      const trigger = e.target.closest?.(".rt-abbr, .term-gloss");
-      if (trigger) {
-        if (!activePopoverPinned) {
-          showInlinePopover(trigger, { pin: false, point: { x: e.clientX, y: e.clientY } });
-        }
-        return;
       }
       const chip = e.target.closest?.(".seg-gloss-chip[data-gloss-id]");
       if (chip) {
@@ -6478,13 +6555,12 @@ function bindGlobalEvents() {
       const kinyanActBtn = e.target.closest?.("[data-kinyan-action]");
       if (kinyanActBtn && state.currentMaamar) {
         const act = kinyanActBtn.dataset.kinyanAction;
+        const nextRevealed = new Set();
         if (act === "reveal-all") {
-          state.kinyanRevealed.add("mavo");
-          for (const s of state.currentMaamar.segments || []) state.kinyanRevealed.add(`seg-${s.seg_index}`);
-        } else {
-          state.kinyanRevealed.clear();
+          nextRevealed.add("mavo");
+          for (const s of state.currentMaamar.segments || []) nextRevealed.add(`seg-${s.seg_index}`);
         }
-        router.navigate(getCurrentStateRoute({ revealed: serializeRevealedSet(state.kinyanRevealed) }), {
+        router.navigate(getCurrentStateRoute({ revealed: serializeRevealedSet(nextRevealed) }), {
           info: { source: "reveal", preserveFocus: true },
         });
         return;
@@ -6495,7 +6571,7 @@ function bindGlobalEvents() {
         e.preventDefault();
         const item = state.returnTrail.pop();
         if (item) {
-          router.navigate(buildMaamarUrl(item.maamarId, item.seg, item.sub), { info: { source: "return-trail" } });
+          router.navigate(buildMaamarUrl(item.maamarId, { seg: item.seg, sub: item.sub }), { info: { source: "return-trail" } });
         }
         return;
       }
@@ -6513,6 +6589,7 @@ function bindGlobalEvents() {
         }
         e.preventDefault();
         e.stopPropagation();
+        hidePreview();
         showInlinePopover(trigger, { pin: true, point: { x: e.clientX, y: e.clientY } });
         return;
       }
@@ -6526,6 +6603,7 @@ function bindGlobalEvents() {
         const isVisible = rect.bottom > topSafe && rect.top < window.innerHeight - 12;
         if (isVisible) {
           e.stopPropagation();
+          hidePreview();
           showInlinePopover(inlineEl, {
             pin: true,
             point: { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 },
@@ -6613,12 +6691,15 @@ function bindGlobalEvents() {
   window.addEventListener(
     "scroll",
     () => {
-      hideRtPopover();
+      if (activePopoverScrollY === null || Math.abs(window.scrollY - activePopoverScrollY) > 4) {
+        hideRtPopover();
+      }
       document.getElementById("preview-popover")?.classList.add("hidden");
       updateReadingProgress();
       if (
         state.activeView !== "reader" ||
         !state.currentMaamar ||
+        routeTransitionDepth > 0 ||
         performance.now() < suppressScrollSpyUntil
       ) {
         return;
@@ -6628,6 +6709,7 @@ function bindGlobalEvents() {
         if (
           state.activeView !== "reader" ||
           !state.currentMaamar ||
+          routeTransitionDepth > 0 ||
           performance.now() < suppressScrollSpyUntil
         ) {
           return;

@@ -8,7 +8,7 @@ Inspired by the [Gallop Systems study (*Can an AI Reverse-Engineer a Sefer?*)](h
 
 ## Quick Start
 
-### 1. Launch the Web Application
+### 1. Launch & Test the Web Application
 
 Install frontend dependencies once and start the Vite development server:
 
@@ -18,6 +18,13 @@ npm run dev
 ```
 
 Then open **http://localhost:5173** in your browser. To build and preview the production static bundle locally, run `npm run build` followed by `npm run preview`.
+
+To run the framework-agnostic Playwright live-UI test suite (`37` tests in `tests/ui/` driving the live Vite app via accessible roles, labels, visible text, URLs, and touch swipes):
+
+```powershell
+npx playwright install chromium   # one-time browser install
+npm test                          # headless Chromium suite (or npm run test:ui / npm run test:headed)
+```
 
 ### 2. Validate Schemas & Domain Invariants
 
