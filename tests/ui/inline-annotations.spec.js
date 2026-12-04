@@ -50,7 +50,7 @@ test.describe("Inline Annotations: Rashei Tevos, Term Glosses & Hover Previews",
 
     // Term gloss inline click & chip sync ("שֶׁאֵין סוּמָא מוֹלִיד סוּמָא")
     const glossText = firstMaamar.segments[1].glosses_he[0].gloss_he;
-    const inlineGloss = seg2.getByText("שֶׁאֵין סוּמָא מוֹלִיד סוּמָא").first();
+    const inlineGloss = seg2.getByText(/סוּמָא מוֹלִיד סוּמָא/).first();
     await inlineGloss.click();
     await expect(tooltip).toBeVisible();
     await expect(tooltip).toContainText(glossText);

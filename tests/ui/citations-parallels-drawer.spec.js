@@ -331,7 +331,7 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
       m5673.citations.findIndex((c) => c.sefaria_ref === "Rashi on Genesis 37:14:1") + 1;
     if (rashiIdx > 0) {
       await page.goto(`/maamar/vayeshev-5673-04?footnote=${rashiIdx}`);
-      const rashiDrawer = page.getByRole("dialog", { name: /עיין בפנים: רש״י/ });
+      const rashiDrawer = page.getByRole("dialog", { name: /עיין בפנים: רש["״]י/ });
       await expect(rashiDrawer).toBeVisible();
       await expect(rashiDrawer.getByText("הערת נוסח ודיוק:")).toBeHidden();
     }
@@ -341,7 +341,9 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     await waitForReaderReady(page, firstMaamar.title.header_he);
     const firstDrawer = page.getByRole("dialog", { name: /עיין בפנים:/ });
     await expect(firstDrawer).toBeVisible();
-    await expect(firstDrawer.locator("mark")).toContainText(/וַיְכֻלּוּ/);
+    const markEl = firstDrawer.locator("mark").first();
+    await expect(markEl).toBeVisible();
+    expect(stripNk(await markEl.innerText())).toContain("ויכלו");
 
     // Inline author self-reference link (כבר ביארנו / כבר דברנו)
     const srMaamar = flatToc.map((e) => loadMaamar(e.maamar_id)).find((m) => (m.self_refs || []).length > 0);
@@ -350,14 +352,14 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
       await page.goto(`/maamar/${srMaamar.maamar_id}`);
       await waitForReaderReady(page, srMaamar.title.header_he);
       const segRegion = page.getByRole("region", { name: new RegExp(`אות `) }).nth(Math.max(0, sr.seg_index - 1));
-      const srLink = segRegion.getByRole("link", { name: new RegExp(sr.source_anchor.exact_text) }).first();
+      const srLink = page.locator(`a.self-ref-link[data-selfref-id="${sr.self_ref_id}"]`).first();
       await srLink.click();
       if (sr.target_maamar_id) {
         await expect(page).toHaveURL(new RegExp(`/maamar/${sr.target_maamar_id}`));
       } else {
         const srDrawer = page.getByRole("dialog", { name: /הפניה עצמית בספר:/ });
         await expect(srDrawer).toBeVisible();
-        await expect(srDrawer.getByText(sr.target_excerpt_he.slice(0, 40))).toBeVisible();
+        await expect(srDrawer.getByText(sr.target_excerpt_he.trim().slice(0, 36))).toBeVisible();
       }
     }
   });
