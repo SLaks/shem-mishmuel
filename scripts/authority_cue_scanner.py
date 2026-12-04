@@ -294,11 +294,13 @@ def _expand_rt_for_alias_check(tok: str) -> str:
     """Resolve unambiguous acronym expansion to check semantic alignment with a target book title."""
     nt = rtr.normalize_tok(tok)
     if nt in rtr.DEFINITE_ENTRIES:
-        return rtr.DEFINITE_ENTRIES[nt]
+        val = rtr.DEFINITE_ENTRIES[nt]
+        return str(val[0] if isinstance(val, (tuple, list)) else val)
     if nt in rtr.NOUN_ENTRIES:
-        return rtr.NOUN_ENTRIES[nt]
+        val = rtr.NOUN_ENTRIES[nt]
+        return str(val[0] if isinstance(val, (tuple, list)) else val)
     exp = rtr.expand_unambiguous_acronyms_for_search(tok)
-    return "" if exp == tok else exp
+    return "" if exp == tok else str(exp)
 
 
 def bootstrap_registry() -> dict[str, Any]:
