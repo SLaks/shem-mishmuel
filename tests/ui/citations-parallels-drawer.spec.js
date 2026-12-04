@@ -308,21 +308,22 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     expect(mainText).not.toMatch(/לכלא פשע ולהתם חטאת1\d{3}/);
 
     // Per-anchor excerpt on extra_anchors (Bereshit Rabbah 44:21 -> ר' יודן / רב הונא)
+    const stripNk = (s) => String(s || "").replace(/[\u0591-\u05C7]/g, "");
     const br44Idx =
       m5673.citations.findIndex(
         (c) =>
           c.sefaria_ref === "Bereshit Rabbah 44:21" &&
           Array.isArray(c.extra_anchors) &&
-          c.extra_anchors.some((ea) => ea.excerpt_he && ea.excerpt_he.includes("רב הונא"))
+          c.extra_anchors.some((ea) => ea.excerpt_he && stripNk(ea.excerpt_he).includes("רב הונא"))
       ) + 1;
     if (br44Idx > 0) {
       const brCit = m5673.citations[br44Idx - 1];
       const aIdx =
-        brCit.extra_anchors.findIndex((ea) => ea.excerpt_he && ea.excerpt_he.includes("רב הונא")) + 1;
+        brCit.extra_anchors.findIndex((ea) => ea.excerpt_he && stripNk(ea.excerpt_he).includes("רב הונא")) + 1;
       await page.goto(`/maamar/vayeshev-5673-04?footnote=${br44Idx}&anchor=${aIdx}`);
       const brDrawer = page.getByRole("dialog", { name: /עיין בפנים: בראשית רבה/ });
       await expect(brDrawer).toBeVisible();
-      await expect(brDrawer.getByText(/רב הונא/)).toBeVisible();
+      await expect(brDrawer.getByText(/רַב הוּנָא|רב הונא/)).toBeVisible();
     }
 
     // No bogus Textual Variant on Rashi Gen 37:14:1

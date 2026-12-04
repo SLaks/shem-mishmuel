@@ -73,7 +73,7 @@ _SEED_AUTHORITIES: list[dict[str, Any]] = [
     {
         "authority_id": "tikkunei_zohar",
         "category": "zohar_kabbalah",
-        "aliases_he": ['תקה"ז', 'בתקה"ז', 'ובתקה"ז', 'ת"ז', 'בת"ז', 'ובת"ז', "תיקוני זוהר", "בתיקוני זוהר", "בתיקונים"],
+        "aliases_he": ['תקה"ז', 'בתקה"ז', 'ובתקה"ז', 'בת"ז', 'ובת"ז', "תיקוני זוהר", "בתיקוני זוהר", "בתיקונים"],
         "sefaria_book_prefixes": ["Tikkunei Zohar%", "Zohar%"],
         "status": "active",
     },
@@ -157,8 +157,50 @@ _SEED_AUTHORITIES: list[dict[str, Any]] = [
     {
         "authority_id": "sefer_yetzirah",
         "category": "zohar_kabbalah",
-        "aliases_he": ["ספר יצירה", "בספר יצירה", 'ס"י', 'בס"י'],
+        "aliases_he": ["ספר יצירה", "בספר יצירה", 'בס"י'],
         "sefaria_book_prefixes": ["Sefer Yetzirah%"],
+        "status": "active",
+    },
+    {
+        "authority_id": "tosafot",
+        "category": "rishonim",
+        "aliases_he": ["תוס'", "בתוס'", "ובתוס'", "תוספות", "בתוספות"],
+        "sefaria_book_prefixes": ["Tosafot on %"],
+        "status": "active",
+    },
+    {
+        "authority_id": "maharsha",
+        "category": "acharonim_chassidus",
+        "aliases_he": ['מהרש"א', 'במהרש"א', 'המהרש"א'],
+        "sefaria_book_prefixes": ["Chiddushei Aggadot%", "Chidushei Aggadot%", "Maharsha%"],
+        "status": "active",
+    },
+    {
+        "authority_id": "radak",
+        "category": "rishonim",
+        "aliases_he": ['רד"ק', 'ברד"ק', 'הרד"ק'],
+        "sefaria_book_prefixes": ["Radak on %"],
+        "status": "active",
+    },
+    {
+        "authority_id": "ibn_ezra",
+        "category": "rishonim",
+        "aliases_he": ["אבן עזרא", "באבן עזרא", 'ראב"ע', 'בראב"ע'],
+        "sefaria_book_prefixes": ["Ibn Ezra on %"],
+        "status": "active",
+    },
+    {
+        "authority_id": "targum",
+        "category": "midrash_aggadah",
+        "aliases_he": ["בתרגום", "תרגום אונקלוס", "תרגום יונתן"],
+        "sefaria_book_prefixes": ["Onkelos%", "Targum Jonathan%", "Targum%"],
+        "status": "active",
+    },
+    {
+        "authority_id": "zohar_chadash",
+        "category": "zohar_kabbalah",
+        "aliases_he": ["זוהר חדש", "בזוהר חדש", 'זוה"ח', 'בזוה"ח'],
+        "sefaria_book_prefixes": ["Zohar Chadash%", "Zohar%"],
         "status": "active",
     },
     {
@@ -248,18 +290,31 @@ def load_registry() -> dict[str, Any]:
     return {"schema_version": "1.0.0", "authorities": [], "candidate_cues": []}
 
 
+def _expand_rt_for_alias_check(tok: str) -> str:
+    """Resolve unambiguous acronym expansion to check semantic alignment with a target book title."""
+    nt = rtr.normalize_tok(tok)
+    if nt in rtr.UNAMBIGUOUS:
+        return rtr.UNAMBIGUOUS[nt]
+    if len(nt) >= 3 and nt[0] in rtr.PROCLITIC_PREFIX_MAP and nt[1:] in rtr.UNAMBIGUOUS:
+        return f"{rtr.PROCLITIC_PREFIX_MAP[nt[0]]} {rtr.UNAMBIGUOUS[nt[1:]]}"
+    return ""
+
+
 def bootstrap_registry() -> dict[str, Any]:
     """
-    Seed and organically expand `local_db/authority_cues_registry.json` from:
-      - seed classical authorities
-      - `data/indexes/sources.json` and `data/unresolved_sources.json`
-      - `rashei_tevos_resolver.py` book acronyms
-      - leading framing tokens across verified corpus citations
+    Seed and organically expand `local_db/authority_cues_registry.json` cleanly from:
+      - seed classical authorities + preserved manually curated/non_source entries
+      - `data/indexes/sources.json` titles (normalized, without parentheticals)
+      - strictly verified acronym/proclitic variants of target works (blocking generic discourse rashei tevos)
       - syntactic frame discovery across all 159 shards
     """
     reg = load_registry()
+    preserved_curated = [
+        item for item in (reg.get("authorities") or [])
+        if item.get("status") in ("curated", "non_source")
+    ]
     auth_by_id: dict[str, dict[str, Any]] = {}
-    for item in _SEED_AUTHORITIES + list(reg.get("authorities") or []):
+    for item in _SEED_AUTHORITIES + preserved_curated:
         aid = item["authority_id"]
         if aid not in auth_by_id:
             auth_by_id[aid] = {
@@ -279,7 +334,6 @@ def bootstrap_registry() -> dict[str, Any]:
                 if p and p not in cur["sefaria_book_prefixes"]:
                     cur["sefaria_book_prefixes"].append(p)
 
-    # Index existing aliases -> authority_id
     alias_to_id: dict[str, str] = {}
     prefix_to_id: dict[str, str] = {}
     for aid, ent in auth_by_id.items():
@@ -288,17 +342,18 @@ def bootstrap_registry() -> dict[str, Any]:
         for p in ent["sefaria_book_prefixes"]:
             prefix_to_id[p] = aid
 
-    # Seed from sources.json & unresolved_sources.json
+    # Seed from sources.json (strip parenthetical edition notes)
     if SOURCES_PATH.exists():
         src_doc = json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
         for corp in src_doc.get("corpora", []):
             cid = corp.get("corpus_id", "acharonim_chassidus")
             for bk in corp.get("books", []):
-                t_he = _norm_cue(bk.get("title_he", ""))
+                raw_t = re.sub(r"\s*\([^)]*\)?", "", bk.get("title_he", "")).strip()
+                t_he = _norm_cue(raw_t)
                 slug = bk.get("book_slug", "")
                 loci = bk.get("loci", [])
                 pref = _book_prefix_from_ref(loci[0]["sefaria_ref"]) if loci else ""
-                if t_he and len(t_he) >= 3 and pref and pref not in prefix_to_id and cid not in ("tanach", "bavli", "yerushalmi", "mishnah_tosefta"):
+                if t_he and len(t_he) >= 4 and pref and pref not in prefix_to_id and cid not in ("tanach", "bavli", "yerushalmi", "mishnah_tosefta"):
                     if t_he not in alias_to_id:
                         aid = f"auto_{re.sub(r'[^a-z0-9]+', '_', slug).strip('_') or 'work'}"
                         if aid not in auth_by_id:
@@ -313,7 +368,28 @@ def bootstrap_registry() -> dict[str, Any]:
                                 alias_to_id[al] = aid
                             prefix_to_id[pref] = aid
 
-    # Harvest framing tokens before verified non-Tanach citations across all shards
+    # Build content-word lexicon per authority to prevent promoting unrelated discourse acronyms
+    auth_title_words: dict[str, set[str]] = {}
+    for aid, ent in auth_by_id.items():
+        words: set[str] = set()
+        for al in ent["aliases_he"]:
+            for w in al.replace('"', "").replace("'", "").split():
+                if len(w) >= 3:
+                    words.add(w)
+                    if w[0] in _PROCLITICS and len(w) >= 4:
+                        words.add(w[1:])
+            exp = _expand_rt_for_alias_check(al)
+            for w in exp.split():
+                if len(w) >= 3:
+                    words.add(w)
+        auth_title_words[aid] = words
+
+    _BLACKLIST_DISCOURSE_RT = set(rtr.UNAMBIGUOUS.keys()) - {
+        'תקה"ז', 'זוה"ק', 'זוה"ח', 'אריז"ל', 'רש"י', 'רמב"ן', 'רמב"ם', 'אוה"ח',
+        'של"ה', 'מהר"ל', 'מהרש"א', 'רד"ק', 'ראב"ע', 'במד"ר', 'בב"ר', 'שמו"ר',
+        'ויק"ר', 'במדב"ר', 'דב"ר', 'ילק"ש', 'שוח"ט', 'פרדר"א', 'פע"ח', 'ב"י', 'ט"ז',
+    }
+
     shards = _load_shard_docs()
     non_source_set = set(auth_by_id.get("non_source_selfrefs", {}).get("aliases_he", []))
     discovered_candidates: dict[str, int] = defaultdict(int)
@@ -329,28 +405,37 @@ def bootstrap_registry() -> dict[str, Any]:
             raw = segs.get(int(cit["seg_index"]), "")
             cs = int(cit["source_anchor"]["char_start"])
             lead_win = raw[max(0, cs - 25) : min(len(raw), cs + 40)]
-            toks = [_norm_cue(t) for t in lead_win.split() if len(_norm_cue(t)) >= 3]
-            for tk in toks[:4]:
-                if ('"' in tk or tk in czm.ALL_CUE_SETS[0][1]) and tk not in non_source_set:
-                    if tk in alias_to_id:
-                        target_aid = alias_to_id[tk]
-                        if pref not in auth_by_id[target_aid]["sefaria_book_prefixes"] and auth_by_id[target_aid]["status"] == "active":
-                            auth_by_id[target_aid]["sefaria_book_prefixes"].append(pref)
-                    elif pref in prefix_to_id and ('"' in tk or tk.startswith(("ב", "וב", "ה", "פ"))):
-                        # Ignore generic framing like כמ"ש, עכ"ל, ז"ל
-                        if tk not in {'כמ"ש', 'וכמ"ש', 'עפ"י', 'עפי"מ', 'עכ"ל', 'וז"ל', 'ז"ל', 'כ"ק', 'אאמו"ר', 'אע"פ', 'ע"כ', 'השי"ת', 'הקב"ה', 'יצה"ר', 'אוה"ע', 'בהמ"ק', 'ת"ח', 'עוה"ז', 'עוה"ב'}:
-                            target_aid = prefix_to_id[pref]
-                            if tk not in alias_to_id:
-                                auth_by_id[target_aid]["aliases_he"].append(tk)
-                                alias_to_id[tk] = target_aid
+            toks = [_norm_cue(t) for t in lead_win.split() if len(_norm_cue(t)) >= 4]
+            for tk in toks[:3]:
+                if tk in non_source_set or '"' not in tk:
+                    continue
+                if tk in alias_to_id:
+                    target_aid = alias_to_id[tk]
+                    if pref not in auth_by_id[target_aid]["sefaria_book_prefixes"] and auth_by_id[target_aid]["status"] == "active":
+                        auth_by_id[target_aid]["sefaria_book_prefixes"].append(pref)
+                elif pref in prefix_to_id:
+                    target_aid = prefix_to_id[pref]
+                    # Only promote if proclitic variant of an existing alias OR its RT expansion matches target authority words
+                    is_proclitic_alias = any(
+                        tk == p + al or (al.startswith("ה") and tk == p + al[1:])
+                        for al in auth_by_id[target_aid]["aliases_he"]
+                        for p in ("ב", "וב", "ה", "וה", "ש", "כש", "ד", "ל")
+                    )
+                    rt_exp = _expand_rt_for_alias_check(tk)
+                    rt_words = {w for w in rt_exp.split() if len(w) >= 3} if rt_exp else set()
+                    is_title_match = bool(rt_words & auth_title_words.get(target_aid, set()))
+                    if (is_proclitic_alias or is_title_match) and tk not in alias_to_id:
+                        auth_by_id[target_aid]["aliases_he"].append(tk)
+                        alias_to_id[tk] = target_aid
 
         # Syntactic discovery for unseen candidate authorities
         for seg in doc.get("segments", []):
             sr = seg.get("source_raw", "")
             for m in _SYNTACTIC_DISCOVERY_RE.finditer(sr):
                 cand = _norm_cue(m.group(1).split()[0])
-                if len(cand) >= 3 and cand not in alias_to_id and cand not in non_source_set and ('"' in cand or cand.startswith(("ה", "ב"))):
-                    if cand not in {'הקב"ה', 'השי"ת', 'ז"ל', 'ע"ה', 'כ"כ', 'י"ל', 'א"כ', 'ד"א', 'ע"כ', 'ת"ח'}:
+                bare_c = cand.lstrip("ובלהכמדש")
+                if len(cand) >= 4 and cand not in alias_to_id and cand not in non_source_set and ('"' in cand):
+                    if bare_c not in _BLACKLIST_DISCOURSE_RT and cand not in _BLACKLIST_DISCOURSE_RT:
                         discovered_candidates[cand] += 1
 
     out_reg = {
@@ -612,7 +697,10 @@ def scan_uncovered_cues(run_dir: Path, use_dense: bool = True) -> int:
     cue_items: list[dict[str, Any]] = []
     cue_seq = 0
 
-    for mid, (_sp, doc) in shards.items():
+    shard_items = sorted(shards.items())
+    for s_pos, (mid, (_sp, doc)) in enumerate(shard_items, 1):
+        if s_pos % 40 == 0 or s_pos == len(shard_items):
+            print(f"  [cue-scan] {s_pos}/{len(shard_items)} shards ({len(cue_items)} uncovered cues so far)", flush=True)
         cits_by_seg: dict[int, list[dict[str, Any]]] = defaultdict(list)
         for c in doc.get("citations") or []:
             cits_by_seg[int(c["seg_index"])].append(c)

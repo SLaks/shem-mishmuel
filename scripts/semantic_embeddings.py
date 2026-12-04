@@ -960,6 +960,10 @@ def cmd_build_citation_works(batch_size: int = 96, include_zohar: bool = True) -
     return 0
 
 
+_BOOK_EMBED_CACHE: dict[tuple[str, ...], tuple[list[tuple[str, str]], Any]] = {}
+_SM_EMBED_CACHE: tuple[list[str], Any] | None = None
+
+
 def search_book_scoped_dense(
     con: sqlite3.Connection,
     query_he: str,
@@ -970,45 +974,54 @@ def search_book_scoped_dense(
 ) -> list[tuple[float, str, str]]:
     """
     Dense cosine search strictly scoped to candidate book/author prefixes in `passage_embeddings`
-    and `passage_embeddings_chunks`. Returns `[(score, source_table, ref_key)]` descending.
+    and `passage_embeddings_chunks` with in-memory matrix caching.
     """
     if not ref_prefixes or not has_embeddings(con):
         return []
     np, _torch, _st = _import_ml()
     qvec = encode_queries([query_he])[0]
 
-    like_clauses = " OR ".join("ref_key LIKE ?" for _ in ref_prefixes)
-    params = tuple(p if p.endswith("%") else f"{p}%" for p in ref_prefixes)
+    params = tuple(sorted(p if p.endswith("%") else f"{p}%" for p in ref_prefixes))
+    cached = _BOOK_EMBED_CACHE.get(params)
+    if cached is None:
+        like_clauses = " OR ".join("ref_key LIKE ?" for _ in params)
+        rows_all: list[tuple[str, str, bytes]] = []
+        seen_tables: set[tuple[str, str]] = set()
+        if has_chunk_embeddings(con):
+            c_rows = con.execute(
+                f"SELECT source_table, ref_key, vec FROM passage_embeddings_chunks WHERE source_table IN ('segments', 'external_segments') AND ({like_clauses})",
+                params,
+            ).fetchall()
+            for stbl, rkey, v in c_rows:
+                rows_all.append((stbl, rkey, v))
+                seen_tables.add((stbl, rkey))
 
-    rows_all: list[tuple[str, str, bytes]] = []
-    seen_tables: set[tuple[str, str]] = set()
-    if has_chunk_embeddings(con):
-        c_rows = con.execute(
-            f"SELECT source_table, ref_key, vec FROM passage_embeddings_chunks WHERE source_table IN ('segments', 'external_segments') AND ({like_clauses})",
+        b_rows = con.execute(
+            f"SELECT source_table, ref_key, vec FROM passage_embeddings WHERE source_table IN ('segments', 'external_segments') AND ({like_clauses})",
             params,
         ).fetchall()
-        for stbl, rkey, v in c_rows:
-            rows_all.append((stbl, rkey, v))
-            seen_tables.add((stbl, rkey))
+        for stbl, rkey, v in b_rows:
+            if (stbl, rkey) not in seen_tables:
+                rows_all.append((stbl, rkey, v))
 
-    b_rows = con.execute(
-        f"SELECT source_table, ref_key, vec FROM passage_embeddings WHERE source_table IN ('segments', 'external_segments') AND ({like_clauses})",
-        params,
-    ).fetchall()
-    for stbl, rkey, v in b_rows:
-        if (stbl, rkey) not in seen_tables:
-            rows_all.append((stbl, rkey, v))
+        if not rows_all:
+            _BOOK_EMBED_CACHE[params] = ([], None)
+            return []
+        meta = [(r[0], r[1]) for r in rows_all]
+        mat = np.frombuffer(b"".join(r[2] for r in rows_all), dtype=np.float16).reshape(len(rows_all), EMBED_DIM).astype(np.float32)
+        cached = (meta, mat)
+        _BOOK_EMBED_CACHE[params] = cached
 
-    if not rows_all:
+    meta, mat = cached
+    if mat is None or not meta:
         return []
-    mat = np.frombuffer(b"".join(r[2] for r in rows_all), dtype=np.float16).reshape(len(rows_all), EMBED_DIM).astype(np.float32)
     sims = mat @ qvec
     best_by_ref: dict[tuple[str, str], float] = {}
     for idx, sc_raw in enumerate(sims):
         sc = float(sc_raw)
         if sc < min_score:
             continue
-        k = (rows_all[idx][0], rows_all[idx][1])
+        k = meta[idx]
         if k not in best_by_ref or sc > best_by_ref[k]:
             best_by_ref[k] = sc
     ranked = sorted(((sc, stbl, rkey) for (stbl, rkey), sc in best_by_ref.items()), key=lambda x: -x[0])
@@ -1024,38 +1037,46 @@ def search_shem_mishmuel_dense(
     top_k: int = 15,
     min_score: float = 0.65,
 ) -> list[tuple[float, str]]:
-    """Dense cosine search across `shem_mishmuel_corpus` embeddings (base + chunks)."""
+    """Dense cosine search across `shem_mishmuel_corpus` embeddings with in-memory matrix cache."""
+    global _SM_EMBED_CACHE
     if not has_embeddings(con):
         return []
     np, _torch, _st = _import_ml()
     qvec = encode_queries([query_he])[0]
 
-    use_tbl = "passage_embeddings_chunks" if has_chunk_embeddings(con) else "passage_embeddings"
-    rows = con.execute(
-        f"SELECT ref_key, vec FROM {use_tbl} WHERE source_table='shem_mishmuel_corpus'"
-    ).fetchall()
-    if use_tbl == "passage_embeddings_chunks":
-        chunked_refs = {r[0] for r in rows}
-        base_missing = [
-            r for r in con.execute("SELECT ref_key, vec FROM passage_embeddings WHERE source_table='shem_mishmuel_corpus'")
-            if r[0] not in chunked_refs
-        ]
-        rows.extend(base_missing)
+    if _SM_EMBED_CACHE is None:
+        use_tbl = "passage_embeddings_chunks" if has_chunk_embeddings(con) else "passage_embeddings"
+        rows = con.execute(
+            f"SELECT ref_key, vec FROM {use_tbl} WHERE source_table='shem_mishmuel_corpus'"
+        ).fetchall()
+        if use_tbl == "passage_embeddings_chunks":
+            chunked_refs = {r[0] for r in rows}
+            base_missing = [
+                r for r in con.execute("SELECT ref_key, vec FROM passage_embeddings WHERE source_table='shem_mishmuel_corpus'")
+                if r[0] not in chunked_refs
+            ]
+            rows.extend(base_missing)
+        if not rows:
+            _SM_EMBED_CACHE = ([], None)
+        else:
+            sm_refs = [r[0] for r in rows]
+            sm_mat = np.frombuffer(b"".join(r[1] for r in rows), dtype=np.float16).reshape(len(rows), EMBED_DIM).astype(np.float32)
+            _SM_EMBED_CACHE = (sm_refs, sm_mat)
 
-    filtered = [
-        r for r in rows
-        if (not exclude_ref or r[0] != exclude_ref) and (allowed_refs is None or r[0] in allowed_refs)
-    ]
-    if not filtered:
+    sm_refs, sm_mat = _SM_EMBED_CACHE
+    if sm_mat is None or not sm_refs:
         return []
-    mat = np.frombuffer(b"".join(r[1] for r in filtered), dtype=np.float16).reshape(len(filtered), EMBED_DIM).astype(np.float32)
-    sims = mat @ qvec
+    sims = sm_mat @ qvec
     best: dict[str, float] = {}
     for idx, sc_raw in enumerate(sims):
         sc = float(sc_raw)
         if sc < min_score:
             continue
-        rk = filtered[idx][0]
+        rk = sm_refs[idx]
+        if exclude_ref and rk == exclude_ref:
+            continue
+        if allowed_refs is not None and rk not in allowed_refs:
+            continue
         if rk not in best or sc > best[rk]:
             best[rk] = sc
     return sorted(((sc, rk) for rk, sc in best.items()), key=lambda x: -x[0])[:top_k]
