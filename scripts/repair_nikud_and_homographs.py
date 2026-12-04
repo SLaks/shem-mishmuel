@@ -732,8 +732,9 @@ _VASHTI_CUES = {"אחשורוש", "המלך", "סעודת", "משתה", "מלכ�
 _CHAYOS_ANIMAL_CUES = {
     "בהמה", "בהמות", "עוף", "עופות", "צורת", "פני", "אריה", "שור", "נשר",
     "ארבע", "ארבעה", "מרכבה", "אופנים", "שרפים", "חית", "שדה", "רעות", "טמאות", "טהורות",
+    "מלאכים", "יחזקאל", "כסא",
 }
-_CHAYOS_AMBIG_CUES = {"הקודש", "הקדש", "קדושות", "עליונות", "פנימיות", "תחתונות"}
+_CHAYOS_AMBIG_CUES = {"קדושות", "עליונות", "פנימיות", "תחתונות"}
 _CHIYUS_PROCLITICS: dict[str, str] = {
     "חיות": "חִיּוּת",
     "וחיות": "וְחִיּוּת",
@@ -837,6 +838,15 @@ def apply_collocation_guardrails(
                 choices[i] = f"{lead}{'וְהַיְינוּ' if w == 'והיינו' else 'הַיְינוּ'}{trail}"
                 layer_tags[i] = "colloc_haynu"
                 continue
+
+        _echad_verb_map = {
+            "לאחד": "לְאַחֵד", "ולאחד": "וּלְאַחֵד", "שלאחד": "שֶׁלְּאַחֵד",
+            "מאחד": "מְאַחֵד", "ומאחד": "וּמְאַחֵד", "שמאחד": "שֶׁמְּאַחֵד", "המאחד": "הַמְאַחֵד",
+        }
+        if w in _echad_verb_map and i + 1 < n and stripped[i + 1] in ("את", "אותו", "אותם", "אותן", "אותנו"):
+            choices[i] = f"{lead}{_echad_verb_map[w]}{trail}"
+            layer_tags[i] = "colloc_echad_verb"
+            continue
 
         # 1. שלוה -> always שַׁלְוָה family (never שֶׁלָּוָה / בְּשֶׁלָּוָה)
         if w in ("שלוה", "בשלוה", "השלוה", "ושלוה", "לשלוה", "משלוה", "כשלוה", "שהשלוה"):
@@ -1115,11 +1125,12 @@ def classify_morph_clash(
 
     # Rule 1: Transitive direct-object governance (e.g. לְאֶחָד אֶת / מֵאֶחָד אֶת / לְסַמָּא אֶת)
     if tok_idx + 1 < n and stripped[tok_idx + 1] in _DIRECT_OBJ_CUES and core not in _NON_VERB_L_M_STOPS:
-        if core[0] in ("ל", "מ", "ו"):
-            chosen_is_nonverb = _morph_has(m0, "NOUN", "ADJ", "NUM", "PREP") or _starts_noun_prep_l_m(chosen, core[0])
+        eff_core = core[1:] if len(core) >= 5 and core[0] in ("ש", "ה", "ו", "כ") and core[1] in ("מ", "ל") else core
+        if eff_core[0] in ("ל", "מ", "ו"):
+            chosen_is_nonverb = _morph_has(m0, "NOUN", "ADJ", "NUM", "PREP") or (eff_core == core and _starts_noun_prep_l_m(chosen, eff_core[0]))
             has_verb_alt = any(
                 _morph_has(morph_list[k] if k < len(morph_list) else {}, "VERB", "PTCP")
-                or _starts_piel_or_hifil_l_m(o, core[0])
+                or (eff_core == core and _starts_piel_or_hifil_l_m(o, eff_core[0]))
                 for k, o in enumerate(cand_opts[1:], 1)
             )
             if chosen_is_nonverb and has_verb_alt and not _morph_has(m0, "VERB"):

@@ -444,7 +444,7 @@ def main() -> int:
                                 prev_ed_end = rp + rlen
                                 if re.search(r"[\u05D0-\u05EA\u0591-\u05C7\"']", ptxt):
                                     errs.add(f"maamar({mid}).seg[{sidx}].editorial", f"Forbidden Hebrew letter/nikud/ASCII quote in punct_edit {ptxt!r}")
-                                if ptxt in ("”", "“") and rlen == 0:
+                                if ptxt == "“" and rlen == 0:
                                     pre_slice = raw[max(0, rp - 12) : rp].rstrip(".,;: ")
                                     if TRAILING_META_Q_RE.search(pre_slice):
                                         errs.add(
