@@ -958,17 +958,24 @@ def apply_collocation_guardrails(
 # ----------------- 9-Rule Morphological Clash Sieve (Layer 4) -----------------
 
 def _skeleton_signature(pointed: str) -> str:
-    """Reduce pointed form to consonant+shin/sin+major-vowel signature ignoring dagesh & kamatz/patach swaps."""
+    """Reduce pointed form to punctuation-free consonant+shin/sin+major-vowel signature."""
+    p = na.clean_dicta_option(pointed).strip(na.PUNCT_TRIM)
     out = []
-    for c, m in na.cluster_hebrew(pointed):
+    for c, m in na.cluster_hebrew(p):
+        if not na.HEBREW_LETTER_RE.match(c):
+            continue
         norm_m = []
         for ch in m:
-            if ch in ("\u05BC",) and c != "ו":
+            if ch == "\u05BC" and c != "ו":
                 continue
-            if ch == "\u05B7":
+            if ch in ("\u05B7", "\u05B2"):
                 norm_m.append("\u05B8")
-            elif ch == "\u05C7":
+            elif ch in ("\u05C7", "\u05B3"):
                 norm_m.append("\u05B9")
+            elif ch == "\u05B6":
+                norm_m.append("\u05B5")
+            elif ch == "\u05B1":
+                norm_m.append("\u05B0")
             else:
                 norm_m.append(ch)
         out.append(c + "".join(sorted(set(norm_m))))
@@ -984,6 +991,7 @@ SAFE_SIN_STEMS = (
 SAFE_SHIN_STEMS = (
     "שׁם", "שׁל", "אשׁר", "שׁמות", "ישׁ", "לשׁון", "נשׁמה", "שׁמים", "שׁלום", "קדשׁ", "קדושׁ",
     "שׁפע", "שׁבת", "שׁנה", "שׁני", "שׁעור", "שׁעה", "נפשׁ", "ראשׁ", "אישׁ", "מועשׁ", "שׁאר",
+    "פרשׁ", "פירשׁ", "מפורשׁ", "שׁוב", "תשׁוב", "שׁום", "משׁיח", "שׁבע", "שׁשׁ", "שׁכם", "ישׁוע", "רשׁע", "שׁמו",
 )
 SAFE_YAM_CORES = {"הים", "לים", "בים", "מים", "שמים", "מרים", "וקים", "קים", "חיים"}
 TRAP_HOMOGRAPH_CORES = {
@@ -1003,6 +1011,14 @@ _QUOTE_CUE_PREV = {"כתיב", "וכתיב", "דכתיב", "שנאמר", 'כמ"�
 _CONSISTENCY_STOP_CORES = {"את", "על", "עם", "אל", "מן", "לו", "שם", "כל", "מה", "זה", "זו", "כן", "כי", "לא", "גם", "עד", "או", "בין"}
 
 
+def _has_positional_shin_sin_flip(chosen_str: str, alt_str: str) -> bool:
+    cl1 = [(c, m) for c, m in na.cluster_hebrew(na.clean_dicta_option(chosen_str).strip(na.PUNCT_TRIM)) if na.HEBREW_LETTER_RE.match(c)]
+    cl2 = [(c, m) for c, m in na.cluster_hebrew(na.clean_dicta_option(alt_str).strip(na.PUNCT_TRIM)) if na.HEBREW_LETTER_RE.match(c)]
+    if len(cl1) != len(cl2):
+        return False
+    return any(c1 == "\u05E9" and c2 == "\u05E9" and "\u05C1" in m1 and "\u05C2" in m2 for (c1, m1), (c2, m2) in zip(cl1, cl2))
+
+
 def _morph_has(meta: dict[str, str] | None, *keywords: str) -> bool:
     if not meta:
         return False
@@ -1015,15 +1031,17 @@ def _prefix_count(meta: dict[str, str] | None, pointed: str) -> int:
         p_raw = str(meta["prefixes"])
         if p_raw.isdigit():
             return int(p_raw)
-        # comma or pipe delimited prefixes
-        parts = [x for x in re.split(r"[,|+;]+", p_raw.strip()) if x]
+        # comma or pipe delimited prefixes (excluding merged definite article DEF/H)
+        parts = [x for x in re.split(r"[,|+;]+", p_raw.strip()) if x and x.strip().upper() not in ("DEF", "H")]
         if parts:
             return len(parts)
     if meta and meta.get("morph"):
-        # Count explicit prefix markers if present like PREF: or +
-        m_str = meta["morph"]
+        # Count explicit non-definite prefix markers if present
+        m_str = str(meta["morph"])
         if "+" in m_str:
-            return m_str.count("+")
+            m_parts = [x for x in re.split(r"[,|+;]+", m_str.strip()) if x and x.strip().upper() not in ("DEF", "H")]
+            if len(m_parts) >= 2:
+                return len(m_parts) - 1
     return 0
 
 
@@ -1176,10 +1194,11 @@ def classify_morph_clash(
         skel = re.sub(r"[\u0591-\u05C0\u05C3-\u05C7]", "", chosen)
         if not any(stem in skel for stem in SAFE_SIN_STEMS):
             return "r9b_sin_to_shin", cand_opts
-    if ("\u05E9\u05C1" in chosen and any("\u05E9\u05C2" in x for x in cand_opts[1:4])):
-        skel = re.sub(r"[\u0591-\u05C0\u05C3-\u05C7]", "", chosen)
-        if not any(stem in skel for stem in SAFE_SHIN_STEMS):
-            return "r9b_shin_to_sin", cand_opts
+    if "\u05E9\u05C1" in chosen and any(_has_positional_shin_sin_flip(chosen, x) for x in cand_opts[1:3]):
+        skel = re.sub(r"[\u0591-\u05C0\u05C3-\u05C7]", "", c_norm)
+        if not (c_norm.startswith("ש\u05C1\u05B6") and "\u05E9\u05C1" not in c_norm[3:] and core != "שכל"):
+            if not any(stem in skel for stem in SAFE_SHIN_STEMS):
+                return "r9b_shin_to_sin", cand_opts
 
     # Rule 9c: Quote-cue vav-hahipuch (כתיב וַיִּ... instead of וְיִ...)
     if core.startswith(("וי", "ות", "וא")) and tok_idx >= 1:
@@ -1354,19 +1373,19 @@ def cmd_prepare_homograph_batches() -> int:
     conn.close()
     print("Layers 1-3 stats:", stats)
 
-    # Rule 9d pre-pass: detect within-maamar consonantal cores pointed inconsistently
-    inconsistent_cores_by_mid: dict[str, set[str]] = {}
+    # Rule 9d pre-pass: detect within-maamar minority outliers among dicta_ktm tokens
+    dominant_sig_by_mid: dict[str, dict[str, str]] = {}
     for mid, segs in shard_state.items():
-        sigs_by_core: dict[str, set[str]] = defaultdict(set)
+        cnt_by_core: dict[str, Counter[str]] = defaultdict(Counter)
         for st in segs.values():
             for rtok, ch, tg in zip(st["raw_words"], st["choices"], st["layer_tags"]):
-                if tg == "skip":
+                if tg != "dicta_ktm":
                     continue
                 core = na.strip_nikud(rtok).strip(na.PUNCT_TRIM)
                 if len(na.HEBREW_LETTER_RE.findall(core)) < 3 or core in _CONSISTENCY_STOP_CORES:
                     continue
-                sigs_by_core[core].add(_skeleton_signature(ch))
-        inconsistent_cores_by_mid[mid] = {c for c, sset in sigs_by_core.items() if len(sset) >= 2}
+                cnt_by_core[core][_skeleton_signature(ch)] += 1
+        dominant_sig_by_mid[mid] = {c: cnt.most_common(1)[0][0] for c, cnt in cnt_by_core.items() if len(cnt) >= 2}
 
     oov_items: list[dict[str, Any]] = []
     seen_oov_ctx: dict[tuple[str, str], dict[str, Any]] = {}
@@ -1375,7 +1394,7 @@ def cmd_prepare_homograph_batches() -> int:
 
     item_seq = 0
     for mid in sorted(shard_state):
-        inc_cores = inconsistent_cores_by_mid.get(mid, set())
+        dom_sigs = dominant_sig_by_mid.get(mid, {})
         for s_idx in sorted(shard_state[mid]):
             st = shard_state[mid][s_idx]
             raw_words = st["raw_words"]
@@ -1416,7 +1435,7 @@ def cmd_prepare_homograph_batches() -> int:
                 elif tag == "dicta_ktm":
                     morph_l = all_morphs[idx] if idx < len(all_morphs) else []
                     rule_tag, cand_opts = classify_morph_clash(rtok, choices[idx], all_opts[idx], morph_l, stripped, idx, layer_tags)
-                    if rule_tag is None and core in inc_cores and len({_skeleton_signature(o) for o in all_opts[idx][:4]}) >= 2:
+                    if rule_tag is None and core in dom_sigs and _skeleton_signature(choices[idx]) != dom_sigs[core] and len({_skeleton_signature(o) for o in all_opts[idx][:4]}) >= 2:
                         rule_tag = "r9d_within_maamar_inconsistency"
                         cand_opts = list(all_opts[idx][:5])
                     if rule_tag:
