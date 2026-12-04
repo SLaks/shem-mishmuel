@@ -992,7 +992,7 @@ def harvest_inner_tanach_citations(
                     },
                 }
                 if lic_resolver is not None:
-                    lic_meta = lic_resolver.resolve_item_license(vref, "sefaria")
+                    lic_meta = lic_resolver.resolve("sefaria", sefaria_ref=vref, sefaria_url=v_url)
                     for lk in ("source_license", "source_license_url", "source_version_title", "source_version_url"):
                         if lic_meta.get(lk):
                             new_cit[lk] = lic_meta[lk]
