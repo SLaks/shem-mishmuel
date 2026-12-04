@@ -13,11 +13,17 @@ Pure Python stdlib (CI / sandbox safe). Identifies explicit and relative author 
 
 from __future__ import annotations
 
+import argparse
+import hashlib
+import json
 import math
+import random
 import re
 import sqlite3
 import sys
+from collections import defaultdict
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -29,6 +35,14 @@ for _p in (SCRIPTS_DIR, SKILL_SCRIPTS):
         sys.path.insert(0, str(_p))
 
 from resolve_range import NODE_CATALOG  # noqa: E402
+import citation_zone_matcher as czm  # noqa: E402
+
+DATA_DIR = ROOT / "data"
+SHARDS_DIR = DATA_DIR / "maamarim"
+LOCAL_DB = ROOT / "local_db"
+SQLITE_PATH = LOCAL_DB / "sefaria.sqlite"
+DEFAULT_RUN_DIR = LOCAL_DB / "runs" / "selfref_159"
+MAX_BATCH_BYTES = 41_500
 
 _NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
 _PUNCT_RE = re.compile(r"[^א-ת0-9\s]+")
@@ -120,28 +134,38 @@ _SECTION_ALIAS_PAIRS.extend([
 _SECTION_ALIAS_PAIRS.sort(key=lambda kv: len(kv[0]), reverse=True)
 
 _EXTERNAL_MENTION_GUARD_RE = re.compile(
-    r"(?:ב?זוהר|ב?מדרש|תנחומא|ילקוט|רש[\"״]י|רמב[\"״]ן|ספורנו|אור\s+החיים|"
-    r"כלי\s+יקר|מהר[\"״]ל|אבני\s+נזר|שפת\s+אמת|בני\s+יששכר|פרי\s+צדיק|רשב[\"״]ם)\s*$"
+    r"(?:ב?זוהר|ב?זוה[\"״]ק|ב?זה[\"״]ק|ב?תקה[\"״]ז|ב?מדרש|ב?מד[\"״]ר|תנחומא|ילקוט|"
+    r"רש[\"״]י|רמב[\"״]ן|רמב[\"״]ם|ספורנו|אור\s+החיים|תוס['׳]|ב?גמרא|ב?ש[\"״]ס|ירושלמי|"
+    r"כלי\s+יקר|מהר[\"״]ל|אבני\s+נזר|שפת\s+אמת|בני\s+יששכר|פרי\s+צדיק|רשב[\"״]ם|"
+    r"האריז[\"״]ל|האר[\"״]י|של[\"״]ה)\s*(?:של|ד|ש)?\s*$"
 )
 
 _PREV_SHABBAT_RE = re.compile(
     r"(?:בשבת\s+העבר|בפרשה\s+הקודמת|בשבוע\s+העבר|בשבת\s+שלפני\s+זה|בסדרא\s+הקודמת|"
-    r"בפ['׳]\s+הקודמת|שבת\s+שעברה)"
+    r"בפ['׳]\s+הקודמת|שבת\s+שעברה|בש[\"״]ק(?:\s+העבר)?)"
 )
 _PRIOR_MAAMAR_RE = re.compile(
     r"(?:במאמרים?\s+הקודמים?|במאמר\s+הקודם|בליל\s+[א-ח]['׳]|ביום\s+הראשון|ביום\s+א['׳]|"
     r"אתמול|אמש|במאמר\s+הראשון)"
 )
-_PREV_YEAR_RE = re.compile(r"(?:אשתקד|בשנה\s+שעברה|לשנה\s+שעברה|בשנים\s+קדומות|בכל\s+שנה)")
+_PREV_YEAR_RE = re.compile(
+    r"(?:אשתקד|בשנה\s+שעברה|בשנה\s+העברה|לשנה\s+שעברה|בשנים\s+(?:קדומות|הקודמות|קדמוניות|עברו)|בכל\s+שנה)"
+)
+_SELF_V_STEMS = (
+    r"(?:ביארנו|בארנו|אמרנו|דיברנו|דברנו|פירשנו|פרשנו|כתבנו|"
+    r"הזכרנו|הארכנו|הוכחנו|יישבנו|ציינו|הבאנו|עמדנו|חילקנו)"
+)
 _AUTHOR_ACTION_RE = re.compile(
-    r"(?:כבר\s+(?:אמרנו|בארנו|כתבנו|דברנו|הזכרנו|הארכנו)|"
-    r"(?:אמרנו|בארנו|כתבנו|הזכרנו|הארכנו)\s+(?:לעיל|בזה|כבר|גם)|"
-    r"כמו\s+ש(?:אמרנו|בארנו|כתבנו)|כמ[\"״]ש\s+(?:לעיל|כבר)|לעיל\s+ב)"
+    rf"(?:כבר\s+{_SELF_V_STEMS}|"
+    rf"{_SELF_V_STEMS}\s+(?:לעיל|בזה|כבר|גם|במק[\"״]א|במקום\s+אחר)|"
+    rf"(?:כמו\s+ש|כאשר\s+|כפי\s+ש|שכבר\s+){_SELF_V_STEMS}(?:\s+(?:בזה|לעיל|במק[\"״]א))?|"
+    rf"(?:ש)?נתבאר\s+(?:אצלינו|אצלנו|לעיל|במק[\"״]א|במקום\s+אחר)|"
+    rf"כמ[\"״]ש\s+(?:לעיל|כבר)|כמש[\"״]ל|במק[\"״]א|במקום\s+אחר|לעיל\s+ב)"
 )
 _NAMED_SEC_ALT = "|".join(re.escape(al_he) for al_he, _sid in _SECTION_ALIAS_PAIRS)
 _NAMED_SECTION_CUE_RE = re.compile(
     rf"(?:ו?(?:ב|ל|מ|כ)?(?:פ['׳]\s*|פרשת\s+|שבת\s+|חג\s+|יום\s+|ליל\s+|סדר\s+|מאמר\s+)|"
-    rf"(?:כבר\s+(?:אמרנו|בארנו|כתבנו|הזכרנו)|כמ[\"״]ש|לעיל)\s+ב?)({_NAMED_SEC_ALT})(?=\s|[.,;:?!)\-\n]|$)"
+    rf"(?:כבר\s+(?:אמרנו|בארנו|ביארנו|כתבנו|דברנו|דיברנו|פרשנו|פירשנו|הזכרנו)|כמ[\"״]ש|לעיל)\s+ב?)({_NAMED_SEC_ALT})(?=\s|[.,;:?!)\-\n]|$)"
 )
 
 
@@ -152,6 +176,9 @@ class TemporalCue:
     target_sections: list[str]
     explicit: bool
     follow_text: str
+    char_start: int = 0
+    char_end: int = 0
+    exact_text: str = ""
 
 
 def _norm_words(text: str) -> list[str]:
@@ -176,7 +203,18 @@ def extract_self_ref_cues(unit_text: str, current_section_id: str) -> list[Tempo
     Scan a unit's Hebrew text for genuine author self-reference temporal cues across all 68 sections,
     strictly rejecting mentions of external works (Zohar Parsha, Midrash Parsha, Rishonim).
     """
-    plain = _NIKUD_RE.sub("", unit_text or "")
+    raw = unit_text or ""
+    # Map stripped plain indices back to raw indices when unit_text contains nikud
+    plain_chars: list[str] = []
+    plain_to_raw: list[int] = []
+    for ri, ch in enumerate(raw):
+        if "\u0591" <= ch <= "\u05C7":
+            continue
+        plain_chars.append(ch)
+        plain_to_raw.append(ri)
+    plain_to_raw.append(len(raw))
+    plain = "".join(plain_chars)
+
     cues: list[TemporalCue] = []
     seen_spans: set[tuple[int, str]] = set()
 
@@ -185,8 +223,22 @@ def extract_self_ref_cues(unit_text: str, current_section_id: str) -> list[Tempo
         if (pos // 10, kind) in seen_spans:
             return
         seen_spans.add((pos // 10, kind))
+        r_cs = plain_to_raw[pos] if pos < len(plain_to_raw) else len(raw)
+        r_ce = plain_to_raw[end] if end < len(plain_to_raw) else len(raw)
+        exact = raw[r_cs:r_ce]
         follow = plain[end : min(len(plain), end + 260)]
-        cues.append(TemporalCue(kind=kind, cue_he=snippet[:60], target_sections=targets, explicit=explicit, follow_text=follow))
+        cues.append(
+            TemporalCue(
+                kind=kind,
+                cue_he=snippet[:60],
+                target_sections=targets,
+                explicit=explicit,
+                follow_text=follow,
+                char_start=r_cs,
+                char_end=r_ce,
+                exact_text=exact,
+            )
+        )
 
     for m in _PREV_SHABBAT_RE.finditer(plain):
         if _EXTERNAL_MENTION_GUARD_RE.search(plain[max(0, m.start() - 28) : m.start()]):
@@ -387,3 +439,502 @@ def resolve_self_refs_for_unit(
 
     ranked = sorted(best_by_ref.values(), key=lambda d: -d["score"])
     return ranked[:top_k]
+
+
+def _load_assembled_map() -> tuple[dict[str, tuple[Path, dict[str, Any]]], dict[str, tuple[str, int]]]:
+    """Map Sefaria ref -> `(maamar_id, seg_index)` for all assembled shards."""
+    shards: dict[str, tuple[Path, dict[str, Any]]] = {}
+    ref_to_shard: dict[str, tuple[str, int]] = {}
+    for sp in sorted(SHARDS_DIR.rglob("*.json")):
+        doc = json.loads(sp.read_text(encoding="utf-8"))
+        mid = doc["maamar_id"]
+        shards[mid] = (sp, doc)
+        for seg in doc.get("segments", []):
+            sref = (seg.get("sefaria_segment_ref") or "").strip()
+            if sref:
+                ref_to_shard[sref] = (mid, int(seg["seg_index"]))
+                # Also map parent unit_ref prefix e.g. "Shem MiShmuel, Vayeshev, ..." -> base chapter
+        prov_ref = (doc.get("provenance", {}).get("sefaria_ref") or "").strip()
+        if prov_ref and prov_ref not in ref_to_shard:
+            first_body = next(
+                (int(s["seg_index"]) for s in doc.get("segments", []) if s.get("discourse_role") != "year_header"),
+                1,
+            )
+            ref_to_shard[prov_ref] = (mid, first_body)
+    return shards, ref_to_shard
+
+
+def _find_shared_citation_refs(doc: dict[str, Any], seg_idx: int, cue_ce: int, follow_len: int = 240) -> list[str]:
+    out: list[str] = []
+    for c in doc.get("citations") or []:
+        if int(c["seg_index"]) != seg_idx or c.get("source_text_available") is False:
+            continue
+        cs = int(c["source_anchor"]["char_start"])
+        if cue_ce - 15 <= cs <= cue_ce + follow_len:
+            sr = (c.get("sefaria_ref") or "").strip()
+            if sr and sr not in out:
+                out.append(sr)
+    return out
+
+
+def prepare_inline_selfref_candidates(run_dir: Path, use_dense: bool = True) -> int:
+    """
+    Extract inline self-reference spans across all shards, resolve chronological candidates via
+    same-maamar scan + shared-source pivot + Dense E5 + rare-IDF stem scoring, and pack blind batches.
+    """
+    run_dir.mkdir(parents=True, exist_ok=True)
+    shards, ref_to_shard = _load_assembled_map()
+    con = sqlite3.connect(str(SQLITE_PATH))
+
+    all_units = con.execute(
+        """SELECT unit_ref, section_id, section_title_he, chapter, start_seg, end_seg,
+                  year_he, year_num, sefaria_url, he_text, he_consonants, word_count, he_ref
+           FROM shem_mishmuel_corpus WHERE word_count >= 25"""
+    ).fetchall()
+    unit_by_ref = {r[0]: r for r in all_units}
+    section_ord_map = {meta[0]: meta[3] for meta in NODE_CATALOG.values()}
+
+    # Build IDF stems across all 2,722 Shem MiShmuel units
+    df: dict[str, int] = {}
+    unit_stems: dict[str, set[str]] = {}
+    for row in all_units:
+        stems = {_strip_prefix_stem(w) for w in (row[10] or "").split() if len(w) >= 3}
+        unit_stems[row[0]] = stems
+        for st in stems:
+            df[st] = df.get(st, 0) + 1
+    n_docs = max(1, len(all_units))
+
+    # Map citation refs appearing in assembled shards for fast shared-source boost
+    ref_to_sh_mids: dict[str, set[str]] = defaultdict(set)
+    for mid, (_sp, doc) in shards.items():
+        for c in doc.get("citations") or []:
+            sr = (c.get("sefaria_ref") or "").strip()
+            if sr:
+                ref_to_sh_mids[sr].add(mid)
+
+    candidates_out: list[dict[str, Any]] = []
+    seq = 0
+
+    for mid, (_sp, doc) in sorted(shards.items()):
+        sec_id = doc["section_id"]
+        yr_num = int((doc.get("year") or {}).get("numeric") or 0)
+        cur_ord = section_ord_map.get(sec_id, 50)
+        prov_ref = (doc.get("provenance") or {}).get("sefaria_ref") or ""
+        src_ch_ref = (doc.get("provenance") or {}).get("source_chapter_ref") or prov_ref
+        # Estimate chapter from source_chapter_ref or provenance
+        m_ch = re.search(r"(\d+)\s*$", src_ch_ref)
+        cur_ch = int(m_ch.group(1)) if m_ch else 1
+
+        # Build chronological valid unit set
+        for seg in doc.get("segments", []):
+            si = int(seg["seg_index"])
+            raw = seg.get("source_raw", "")
+            subs = list((seg.get("editorial") or {}).get("sub_segments") or [])
+            cues = extract_self_ref_cues(raw, sec_id)
+            if not cues:
+                continue
+
+            for cue in cues:
+                cs, ce = cue.char_start, cue.char_end
+                if ce <= cs or not cue.exact_text.strip():
+                    continue
+                if subs and not any(int(sb["raw_start"]) <= cs and ce <= int(sb["raw_end"]) for sb in subs):
+                    continue
+                enc_sb = next((sb for sb in subs if int(sb["raw_start"]) <= cs and ce <= int(sb["raw_end"])), None) if subs else None
+                sb_start = int(enc_sb["raw_start"]) if enc_sb else 0
+                sb_end = int(enc_sb["raw_end"]) if enc_sb else len(raw)
+
+                pre_raw = raw[max(sb_start, cs - 120) : cs]
+                # Keep from last sentence terminator in pre_raw so preceding claim is captured cleanly
+                last_sep = max(pre_raw.rfind("."), pre_raw.rfind(";"), pre_raw.rfind("?"))
+                if last_sep != -1:
+                    pre_raw = pre_raw[last_sep + 1 :]
+                post_raw = raw[ce : min(sb_end, ce + 220)]
+                m_dot = re.search(r"[.;?]", post_raw[35:])
+                if m_dot:
+                    post_raw = post_raw[: 35 + m_dot.start() + 1]
+
+                combined_window = f"{pre_raw.strip()} {post_raw.strip()}".strip()
+                q_tokens = _norm_words(combined_window or raw[max(sb_start, cs - 60) : min(sb_end, ce + 160)])
+                q_stems = {_strip_prefix_stem(w) for w in q_tokens if len(w) >= 3}
+                q_weights = {
+                    st: math.log(1.0 + n_docs / max(1, df.get(st, 1)))
+                    for st in q_stems
+                    if df.get(st, 0) < n_docs * 0.42
+                }
+                q_tot_w = sum(q_weights.values()) or 1.0
+
+                shared_cits = _find_shared_citation_refs(doc, si, ce)
+
+                # Signal 0: Check same-maamar earlier segments for לעיל / כנ"ל / כמש"ל
+                if any(k in cue.exact_text for k in ("לעיל", 'כנ"ל', 'כמש"ל')) and si > 1:
+                    best_same: tuple[float, int, str] | None = None
+                    for prev_seg in doc["segments"]:
+                        psi = int(prev_seg["seg_index"])
+                        if psi >= si:
+                            continue
+                        p_stems = {_strip_prefix_stem(w) for w in _norm_words(prev_seg["source_raw"]) if len(w) >= 3}
+                        mw = sum(w for st, w in q_weights.items() if st in p_stems) / q_tot_w
+                        if mw >= 0.32 and (best_same is None or mw > best_same[0]):
+                            best_same = (mw, psi, prev_seg["source_raw"][:480])
+                    if best_same:
+                        seq += 1
+                        candidates_out.append({
+                            "sref_id": f"sref-{mid}-s{si:02d}-{seq:03d}",
+                            "maamar_id": mid,
+                            "seg_index": si,
+                            "source_anchor": {"char_start": cs, "char_end": ce, "exact_text": cue.exact_text},
+                            "cue_kind": "same_maamar",
+                            "follow_he": combined_window,
+                            "target_unit_ref": f"{prov_ref}:{best_same[1]}" if prov_ref else mid,
+                            "target_maamar_id": mid,
+                            "target_seg_index": best_same[1],
+                            "display_ref_he": f"לעיל במאמר זה (אות {hrr_gematria(best_same[1])})" if best_same[1] else "לעיל במאמר זה",
+                            "sefaria_url": doc["provenance"]["sefaria_url"],
+                            "target_excerpt_he": best_same[2],
+                            "resolution_method": "same_maamar_scan",
+                            "shared_source_refs": shared_cits,
+                            "score": round(best_same[0], 3),
+                        })
+                        continue
+
+                # Filter valid chronologically prior units across ALL 68 sections
+                valid_refs: set[str] = set()
+                for row in all_units:
+                    u_ref, t_sec, _tshe, t_ch, _ss, _es, _tyh, t_yr_raw, *_rest = row
+                    if u_ref == prov_ref or u_ref == src_ch_ref:
+                        continue
+                    t_yr = int(t_yr_raw or 0)
+                    t_ch_i = int(t_ch or 0)
+                    if yr_num > 0 and t_yr > yr_num:
+                        continue
+                    is_prior_year = 0 < t_yr < yr_num
+                    is_same_year = yr_num > 0 and t_yr == yr_num
+                    if cue.kind == "prev_year" and not is_prior_year:
+                        continue
+                    if cue.kind == "prior_maamar":
+                        if not (t_sec == sec_id and is_same_year and t_ch_i < cur_ch):
+                            continue
+                    elif cue.kind == "prev_parsha":
+                        if cue.target_sections and t_sec not in cue.target_sections:
+                            continue
+                        if is_same_year and section_ord_map.get(t_sec, 0) >= cur_ord and t_sec not in MOED_PREDECESSORS.get(sec_id, []):
+                            continue
+                    elif cue.kind == "named_section":
+                        if t_sec not in cue.target_sections:
+                            continue
+                        if is_same_year and t_sec == sec_id and t_ch_i >= cur_ch:
+                            continue
+                    else:
+                        # For במק"א / generic_self: allow all chronologically earlier sections!
+                        if is_same_year and t_sec == sec_id and t_ch_i >= cur_ch:
+                            continue
+                        if is_same_year and section_ord_map.get(t_sec, 0) > cur_ord and t_sec not in MOED_PREDECESSORS.get(sec_id, []):
+                            continue
+                    valid_refs.add(u_ref)
+
+                if not valid_refs:
+                    continue
+
+                # Signal 2: Dense E5 over chronologically valid units
+                dense_scores: dict[str, float] = {}
+                if use_dense:
+                    try:
+                        import semantic_embeddings as se
+                        for dsc, rk in se.search_shem_mishmuel_dense(con, combined_window or raw[max(sb_start, cs - 40) : min(sb_end, ce + 200)], allowed_refs=valid_refs, top_k=16, min_score=0.64):
+                            dense_scores[rk] = dsc
+                    except Exception:
+                        pass
+
+                # Combine Signal 1 (shared citation boost), Signal 2 (E5 dense), Signal 3 (IDF stems + struct bonus)
+                scored_cands: list[tuple[float, str]] = []
+                shared_mids = set()
+                for sref_c in shared_cits:
+                    shared_mids |= ref_to_sh_mids.get(sref_c, set())
+                shared_mids.discard(mid)
+
+                cand_pool = set(dense_scores.keys())
+                # Also score top IDF matches across valid_refs
+                for u_ref in valid_refs:
+                    t_stems = unit_stems.get(u_ref, set())
+                    mw = sum(w for st, w in q_weights.items() if st in t_stems) / q_tot_w
+                    if mw >= 0.16 or u_ref in cand_pool:
+                        row = unit_by_ref[u_ref]
+                        t_sec, t_yr, t_ch = row[1], int(row[7] or 0), int(row[3] or 0)
+                        d_sc = dense_scores.get(u_ref, 0.0)
+                        struct_b = 0.0
+                        if cue.kind == "prior_maamar" and t_sec == sec_id:
+                            struct_b = 0.25
+                        elif cue.kind == "prev_parsha" and t_sec in _predecessor_sections(sec_id):
+                            struct_b = 0.22
+                        elif cue.kind == "named_section":
+                            struct_b = 0.28
+                        elif t_sec in _predecessor_sections(sec_id):
+                            struct_b = 0.10
+                        # Shared source boost if mapped to an assembled shard sharing citations
+                        t_mid, _t_seg = _resolve_target_shard(u_ref, ref_to_shard, shards, row)
+                        cit_b = 0.28 if (t_mid and t_mid in shared_mids) else 0.0
+                        tot = 0.55 * d_sc + 0.50 * min(1.0, mw) + struct_b + cit_b
+                        if tot >= 0.42:
+                            scored_cands.append((tot, u_ref))
+
+                scored_cands.sort(key=lambda x: -x[0])
+                if not scored_cands:
+                    continue
+                top_sc, top_ref = scored_cands[0]
+                row = unit_by_ref[top_ref]
+                t_mid, t_seg = _resolve_target_shard(top_ref, ref_to_shard, shards, row)
+                method = "shared_source_plus_e5" if (t_mid and t_mid in shared_mids) else "temporal_e5_hybrid"
+
+                seq += 1
+                disp = row[12] or f"שם משמואל, {row[2]} ({row[6]})"
+                exc = (row[9] or "")[:650]
+                item: dict[str, Any] = {
+                    "sref_id": f"sref-{mid}-s{si:02d}-{seq:03d}",
+                    "maamar_id": mid,
+                    "seg_index": si,
+                    "source_anchor": {"char_start": cs, "char_end": ce, "exact_text": cue.exact_text},
+                    "cue_kind": cue.kind,
+                    "follow_he": combined_window,
+                    "target_unit_ref": top_ref,
+                    "display_ref_he": disp,
+                    "sefaria_url": row[8] or "",
+                    "target_excerpt_he": exc,
+                    "resolution_method": method,
+                    "shared_source_refs": shared_cits,
+                    "score": round(top_sc, 3),
+                }
+                if t_mid:
+                    item["target_maamar_id"] = t_mid
+                    item["target_seg_index"] = t_seg or 1
+                candidates_out.append(item)
+
+    con.close()
+    (run_dir / "selfref_candidates.json").write_text(json.dumps({"items": candidates_out}, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Extracted {len(candidates_out)} self-reference candidates -> {run_dir / 'selfref_candidates.json'}")
+    return 0
+
+
+def hrr_gematria(n: int) -> str:
+    import hebrew_ref_resolver as hrr
+    return hrr.int_to_hebrew_gematria(n)
+
+
+def _resolve_target_shard(
+    unit_ref: str,
+    ref_to_shard: dict[str, tuple[str, int]],
+    shards: dict[str, tuple[Path, dict[str, Any]]],
+    unit_row: tuple[Any, ...],
+) -> tuple[str | None, int | None]:
+    if unit_ref in ref_to_shard:
+        return ref_to_shard[unit_ref]
+    sec_id = unit_row[1]
+    yr_num = int(unit_row[7] or 0)
+    txt_norm = czm.norm_cons(unit_row[9] or "")[:120]
+    for mid, (_sp, doc) in shards.items():
+        if doc["section_id"] != sec_id:
+            continue
+        if yr_num and int((doc.get("year") or {}).get("numeric") or 0) != yr_num:
+            continue
+        for seg in doc.get("segments", []):
+            s_norm = czm.norm_cons(seg.get("source_raw", ""))
+            if txt_norm[:50] and txt_norm[:50] in s_norm:
+                return mid, int(seg["seg_index"])
+    return None, None
+
+
+def prepare_selfref_blind(run_dir: Path, canary_seed: int = 77) -> int:
+    cand_doc = json.loads((run_dir / "selfref_candidates.json").read_text(encoding="utf-8"))
+    items = cand_doc.get("items", [])
+    shards, _ = _load_assembled_map()
+    con = sqlite3.connect(str(SQLITE_PATH))
+    pool = con.execute("SELECT unit_ref, section_title_he, he_text, he_ref FROM shem_mishmuel_corpus WHERE word_count >= 35 LIMIT 400").fetchall()
+    con.close()
+
+    blind_dir = run_dir / "selfref_blind_batches"
+    blind_dir.mkdir(parents=True, exist_ok=True)
+    for f in blind_dir.glob("*.json"):
+        f.unlink()
+
+    rng = random.Random(canary_seed)
+    blind_meta: dict[str, dict[str, Any]] = {}
+    blind_items: list[dict[str, Any]] = []
+    seq = 0
+
+    for it in items:
+        seq += 1
+        bid = f"srb-{seq:04d}"
+        _sp, doc = shards[it["maamar_id"]]
+        seg = next(s for s in doc["segments"] if s["seg_index"] == it["seg_index"])
+        cs = it["source_anchor"]["char_start"]
+        ce = it["source_anchor"]["char_end"]
+        sm_ctx = seg["source_raw"][max(0, cs - 120) : min(len(seg["source_raw"]), ce + 220)]
+        blind_meta[bid] = {"is_canary": False, "sref_id": it["sref_id"]}
+        blind_items.append({
+            "blind_id": bid,
+            "sm_passage_he": sm_ctx,
+            "candidate_ref_he": it["display_ref_he"],
+            "candidate_text_he": it["target_excerpt_he"],
+        })
+
+        if seq % 9 == 0 and pool:
+            dec = rng.choice(pool)
+            if dec[0] != it["target_unit_ref"]:
+                cbid = f"srb-canary-{seq:04d}"
+                blind_meta[cbid] = {"is_canary": True, "sref_id": f"canary-{it['sref_id']}"}
+                blind_items.append({
+                    "blind_id": cbid,
+                    "sm_passage_he": sm_ctx,
+                    "candidate_ref_he": dec[3] or f"שם משמואל, {dec[1]}",
+                    "candidate_text_he": (dec[2] or "")[:560],
+                })
+
+    rng.shuffle(blind_items)
+    (run_dir / "selfref_blind_key.json").write_text(json.dumps({"blind_items_meta": blind_meta}, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    batches: list[list[dict[str, Any]]] = []
+    cur_b: list[dict[str, Any]] = []
+    for bi in blind_items:
+        trial = cur_b + [bi]
+        if cur_b and len(json.dumps(trial, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > MAX_BATCH_BYTES:
+            batches.append(cur_b)
+            cur_b = [bi]
+        else:
+            cur_b = trial
+    if cur_b:
+        batches.append(cur_b)
+
+    for b_idx, b in enumerate(batches, 1):
+        (blind_dir / f"srbbatch_{b_idx:02d}.json").write_text(json.dumps(b, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    print(f"Prepared {len(blind_items)} self-ref blind pairs ({sum(1 for m in blind_meta.values() if m['is_canary'])} canaries) -> {len(batches)} batches")
+    return 0
+
+
+def merge_selfref_verdicts(run_dir: Path) -> int:
+    cand_doc = json.loads((run_dir / "selfref_candidates.json").read_text(encoding="utf-8"))
+    by_sid = {it["sref_id"]: it for it in cand_doc.get("items", [])}
+    blind_meta = json.loads((run_dir / "selfref_blind_key.json").read_text(encoding="utf-8"))["blind_items_meta"]
+
+    verdicts: dict[str, dict[str, Any]] = {}
+    for vf in sorted((run_dir / "selfref_blind_verdicts").glob("srbverdict_*.json")):
+        vd = json.loads(vf.read_text(encoding="utf-8"))
+        rows = vd if isinstance(vd, list) else vd.get("verdicts", [])
+        for r in rows:
+            bid = r.get("blind_id") or r.get("bid")
+            if bid:
+                verdicts[bid] = r
+
+    canary_bids = [bid for bid, m in blind_meta.items() if m["is_canary"]]
+    false_acc = [bid for bid in canary_bids if verdicts.get(bid, {}).get("verdict") == "accepted"]
+    rate = len(false_acc) / max(1, len(canary_bids))
+    assert rate < 0.03, f"ABORTED: selfref canary false-acceptance {len(false_acc)}/{len(canary_bids)} ({rate:.2%}) >= 3%!"
+
+    shards, _ = _load_assembled_map()
+    by_mid: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    accepted = 0
+    rejected = 0
+
+    for bid, meta in sorted(blind_meta.items()):
+        if meta["is_canary"]:
+            continue
+        v = verdicts[bid]
+        if v.get("verdict") != "accepted":
+            rejected += 1
+            continue
+        it = by_sid[meta["sref_id"]]
+        _sp, doc = shards[it["maamar_id"]]
+        seg_obj = next((s for s in doc["segments"] if s["seg_index"] == it["seg_index"]), None)
+        if not seg_obj:
+            continue
+        anc = it["source_anchor"]
+        acs, ace = int(anc["char_start"]), int(anc["char_end"])
+        seg_raw = seg_obj.get("source_raw", "")
+        if not (0 <= acs < ace <= len(seg_raw)) or seg_raw[acs:ace] != anc["exact_text"]:
+            continue
+        subs = (seg_obj.get("editorial") or {}).get("sub_segments") or []
+        if subs and not any(int(sb["raw_start"]) <= acs and ace <= int(sb["raw_end"]) for sb in subs):
+            continue
+        exc = (it.get("target_excerpt_he") or "").strip() or (it.get("display_ref_he") or "").strip()
+        if not exc:
+            continue
+        entry: dict[str, Any] = {
+            "self_ref_id": it["sref_id"],
+            "seg_index": it["seg_index"],
+            "source_anchor": anc,
+            "cue_kind": it["cue_kind"],
+            "target_unit_ref": it["target_unit_ref"],
+            "display_ref_he": it["display_ref_he"],
+            "sefaria_url": it["sefaria_url"],
+            "target_excerpt_he": exc,
+            "resolution_method": "blind_verified",
+            "confidence": max(0.85, min(0.98, float(it["score"]))),
+        }
+        if it.get("target_maamar_id"):
+            entry["target_maamar_id"] = it["target_maamar_id"]
+        if it.get("target_seg_index"):
+            entry["target_seg_index"] = it["target_seg_index"]
+        if it.get("shared_source_refs"):
+            entry["shared_source_refs"] = it["shared_source_refs"]
+        by_mid[it["maamar_id"]].append(entry)
+        accepted += 1
+
+    for mid, (sp, doc) in sorted(shards.items()):
+        # Deduplicate overlapping anchors within the same segment, keeping higher confidence
+        raw_srefs = by_mid.get(mid, [])
+        by_seg: dict[int, list[dict[str, Any]]] = defaultdict(list)
+        for sr in raw_srefs:
+            by_seg[int(sr["seg_index"])].append(sr)
+        kept_srefs: list[dict[str, Any]] = []
+        for s_idx, group in sorted(by_seg.items()):
+            ordered = sorted(group, key=lambda x: (-float(x["confidence"]), x["source_anchor"]["char_start"]))
+            chosen_seg: list[dict[str, Any]] = []
+            for cand in ordered:
+                c_s = int(cand["source_anchor"]["char_start"])
+                c_e = int(cand["source_anchor"]["char_end"])
+                if any(max(c_s, int(k["source_anchor"]["char_start"])) < min(c_e, int(k["source_anchor"]["char_end"])) for k in chosen_seg):
+                    continue
+                chosen_seg.append(cand)
+            kept_srefs.extend(chosen_seg)
+        srefs = sorted(
+            kept_srefs,
+            key=lambda x: (x["seg_index"], x["source_anchor"]["char_start"], x["source_anchor"]["char_end"]),
+        )
+        if srefs:
+            doc["self_refs"] = srefs
+        else:
+            doc.pop("self_refs", None)
+        sp.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    print(f"Merged self_refs across {len(shards)} shards: accepted={accepted}, rejected={rejected}, canaries_rejected={len(canary_bids)}")
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Chronological & inline Shem MiShmuel self-reference resolver")
+    ap.add_argument("--prepare-candidates", action="store_true")
+    ap.add_argument("--prepare-blind", action="store_true")
+    ap.add_argument("--merge", action="store_true")
+    ap.add_argument("--no-dense", action="store_true")
+    ap.add_argument("--run-dir", default=str(DEFAULT_RUN_DIR))
+    args = ap.parse_args()
+
+    run_dir = Path(args.run_dir)
+    did = False
+    if args.prepare_candidates:
+        prepare_inline_selfref_candidates(run_dir, use_dense=not args.no_dense)
+        did = True
+    if args.prepare_blind:
+        prepare_selfref_blind(run_dir)
+        did = True
+    if args.merge:
+        merge_selfref_verdicts(run_dir)
+        did = True
+    if not did:
+        ap.print_help()
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

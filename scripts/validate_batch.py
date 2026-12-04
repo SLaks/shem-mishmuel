@@ -23,6 +23,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import gloss_filter as gf  # noqa: E402
+import nikud_aligner as na  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 
 NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
@@ -597,6 +598,124 @@ def validate_vague_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int
     return len(exp_ids), errors, warnings
 
 
+def validate_cue_author(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    exp_by_id = {str(it["cue_id"]): it for it in in_items if isinstance(it, dict) and it.get("cue_id")}
+    out_by_id = _check_id_parity(list(exp_by_id.keys()), out_items, lambda x: x.get("cue_id"), "cue_author", errors)
+
+    for cid, src in exp_by_id.items():
+        dec = out_by_id.get(cid)
+        if not dec:
+            continue
+        res = dec.get("resolution")
+        if res not in ("sefaria_match", "external_print", "non_citational"):
+            errors.append(f"[{cid}] Invalid resolution {res!r}")
+            continue
+        toks = src.get("tokens") or []
+        max_w = max(0, len(toks) - 1)
+        if res in ("sefaria_match", "external_print"):
+            w0 = dec.get("w_start")
+            w1 = dec.get("w_end")
+            if not _is_int(w0) or not _is_int(w1) or w0 < 0 or w1 < w0 or w1 > max_w:
+                errors.append(f"[{cid}] Invalid token span w_start={w0!r}, w_end={w1!r} (max {max_w})")
+        if res == "sefaria_match":
+            sel = str(dec.get("selected_sefaria_ref") or "").strip()
+            allowed_refs = {str(c.get("sefaria_ref")) for c in src.get("candidates", []) if c.get("sefaria_ref")}
+            if not sel:
+                errors.append(f"[{cid}] Missing selected_sefaria_ref")
+            elif allowed_refs and sel not in allowed_refs:
+                errors.append(f"[{cid}] selected_sefaria_ref {sel!r} not in input candidates")
+        elif res == "external_print":
+            ext_t = str(dec.get("external_title_he") or "").strip()
+            if len(ext_t) < 2 or ASCII_ALPHA_RE.search(ext_t) or not HEB_CHAR_RE.search(ext_t):
+                errors.append(f"[{cid}] Blank, ASCII, or non-Hebrew external_title_he: {ext_t!r}")
+
+    return len(exp_by_id), errors, warnings
+
+
+def validate_cue_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    exp_ids = [str(it["blind_id"]) for it in in_items if isinstance(it, dict) and it.get("blind_id")]
+    out_by_id = _check_id_parity(exp_ids, out_items, lambda x: x.get("blind_id") or x.get("bid"), "cue_blind", errors)
+
+    for bid in exp_ids:
+        v = out_by_id.get(bid)
+        if not v:
+            continue
+        src_c = str(v.get("independent_source_claim_he") or v.get("src_claim") or v.get("src_claim_he") or "").strip()
+        tgt_c = str(v.get("independent_target_claim_he") or v.get("tgt_claim") or v.get("tgt_claim_he") or "").strip()
+        verd = v.get("verdict") or v.get("v") or ""
+        if len(src_c) < 8 or ASCII_ALPHA_RE.search(src_c):
+            errors.append(f"[{bid}] Blank/short/ASCII independent_source_claim_he")
+        if len(tgt_c) < 8 or ASCII_ALPHA_RE.search(tgt_c):
+            errors.append(f"[{bid}] Blank/short/ASCII independent_target_claim_he")
+        if verd not in ("accepted", "accepted_with_girsa_note", "marked_unconfirmed", "rejected"):
+            errors.append(f"[{bid}] Invalid verdict {verd!r}")
+
+    return len(exp_ids), errors, warnings
+
+
+def validate_selfref_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    exp_ids = [str(it["blind_id"]) for it in in_items if isinstance(it, dict) and it.get("blind_id")]
+    out_by_id = _check_id_parity(exp_ids, out_items, lambda x: x.get("blind_id") or x.get("bid"), "selfref_blind", errors)
+
+    for bid in exp_ids:
+        v = out_by_id.get(bid)
+        if not v:
+            continue
+        src_c = str(v.get("src_claim_he") or v.get("src_claim") or v.get("independent_source_claim_he") or "").strip()
+        tgt_c = str(v.get("tgt_claim_he") or v.get("tgt_claim") or v.get("independent_target_claim_he") or "").strip()
+        verd = v.get("verdict") or v.get("v") or ""
+        if len(src_c) < 8 or ASCII_ALPHA_RE.search(src_c):
+            errors.append(f"[{bid}] Blank/short/ASCII src_claim_he")
+        if len(tgt_c) < 8 or ASCII_ALPHA_RE.search(tgt_c):
+            errors.append(f"[{bid}] Blank/short/ASCII tgt_claim_he")
+        if verd not in ("accepted", "rejected"):
+            errors.append(f"[{bid}] Invalid verdict {verd!r} (must be accepted|rejected)")
+
+    return len(exp_ids), errors, warnings
+
+
+def validate_nikud_homograph(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    exp_by_id = {str(it["item_id"]): it for it in in_items if isinstance(it, dict) and it.get("item_id")}
+    out_by_id = _check_id_parity(list(exp_by_id.keys()), out_items, lambda x: x.get("item_id"), "nikud_homograph", errors)
+
+    for iid, src in exp_by_id.items():
+        ans = out_by_id.get(iid)
+        if not ans:
+            continue
+        opts = src.get("options") or []
+        pick = ans.get("pick")
+        pointed_he = str(ans.get("pointed_he") or "").strip()
+
+        chosen_str = ""
+        if _is_int(pick):
+            if not (0 <= pick < len(opts)):
+                errors.append(f"[{iid}] Pick index {pick} out of bounds [0, {len(opts) - 1}]")
+                continue
+            chosen_str = str(opts[pick]).strip()
+        elif pointed_he:
+            chosen_str = pointed_he
+        else:
+            errors.append(f"[{iid}] Must specify integer 'pick' or non-empty 'pointed_he'")
+            continue
+
+        raw_tok = str(src.get("raw_tok") or "")
+        proj = na.project_nikud_onto_raw(raw_tok, chosen_str)
+        if proj is None and raw_tok.endswith(("'", "\u05F3")):
+            proj = na.retruncate_pointed_geresh(raw_tok, chosen_str)
+        if not proj or not na.has_vowel(proj) or not na.matches_printer_vowels(raw_tok, proj):
+            errors.append(f"[{iid}] Vocalization {chosen_str!r} fails consonant/vowel lock against raw {raw_tok!r}")
+
+    return len(exp_by_id), errors, warnings
+
+
 VALIDATORS = {
     "split": (validate_split, None),
     "option_c": (validate_option_c, None),
@@ -605,6 +724,10 @@ VALIDATORS = {
     "blind": (validate_blind, "verdicts"),
     "vague_author": (validate_vague_author, None),
     "vague_blind": (validate_vague_blind, "verdicts"),
+    "cue_author": (validate_cue_author, None),
+    "cue_blind": (validate_cue_blind, "verdicts"),
+    "selfref_blind": (validate_selfref_blind, "verdicts"),
+    "nikud_homograph": (validate_nikud_homograph, None),
 }
 
 

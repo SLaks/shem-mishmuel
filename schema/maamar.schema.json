@@ -149,6 +149,11 @@
       "type": "array",
       "items": { "$ref": "#/$defs/CitationEntry" }
     },
+    "self_refs": {
+      "type": "array",
+      "description": "Verified inline author self-references (e.g. כבר ביארנו, במק\"א, בש\"ק) pointing to earlier Shem MiShmuel passages.",
+      "items": { "$ref": "#/$defs/SelfCrossRef" }
+    },
     "parallels": {
       "type": "array",
       "items": { "$ref": "#/$defs/ParallelFootnote" }
@@ -376,7 +381,8 @@
             "properties": {
               "char_start": { "type": "integer", "minimum": 0 },
               "char_end": { "type": "integer", "minimum": 1 },
-              "exact_text": { "type": "string", "minLength": 1 }
+              "exact_text": { "type": "string", "minLength": 1 },
+              "excerpt_he": { "type": "string", "minLength": 1 }
             }
           }
         },
@@ -561,6 +567,55 @@
             },
             "blind_target_thesis_he": { "type": "string" }
           }
+        }
+      }
+    },
+    "SelfCrossRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "self_ref_id",
+        "seg_index",
+        "source_anchor",
+        "cue_kind",
+        "target_unit_ref",
+        "display_ref_he",
+        "sefaria_url",
+        "target_excerpt_he",
+        "resolution_method",
+        "confidence"
+      ],
+      "properties": {
+        "self_ref_id": { "type": "string", "pattern": "^sref-[a-z0-9-]+$" },
+        "seg_index": { "type": "integer", "minimum": 1 },
+        "source_anchor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["char_start", "char_end", "exact_text"],
+          "properties": {
+            "char_start": { "type": "integer", "minimum": 0 },
+            "char_end": { "type": "integer", "minimum": 1 },
+            "exact_text": { "type": "string", "minLength": 1 }
+          }
+        },
+        "cue_kind": {
+          "type": "string",
+          "enum": ["named_section", "prev_parsha", "prior_maamar", "prev_year", "same_maamar", "generic_self"]
+        },
+        "target_unit_ref": { "type": "string", "minLength": 1 },
+        "target_maamar_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "target_seg_index": { "type": "integer", "minimum": 1 },
+        "display_ref_he": { "type": "string", "minLength": 1 },
+        "sefaria_url": { "type": "string", "pattern": "^(|https://www\\.sefaria\\.org/.*)$" },
+        "target_excerpt_he": { "type": "string", "minLength": 1 },
+        "resolution_method": {
+          "type": "string",
+          "enum": ["same_maamar_scan", "shared_source_plus_e5", "temporal_e5_hybrid", "blind_verified"]
+        },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "shared_source_refs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
         }
       }
     }

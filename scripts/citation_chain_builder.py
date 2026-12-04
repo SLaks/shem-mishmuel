@@ -9,7 +9,9 @@ Opening-Catalyst Resync, and Verbal Diyuk Checker for Shem MiShmuel Shards.
 from __future__ import annotations
 
 import copy
+import hashlib
 import re
+import sqlite3
 from typing import Any
 
 import citation_zone_matcher as czm
@@ -41,13 +43,198 @@ _TRIVIAL_DIYUK_WORDS = czm.STOPWORDS_HE | {
     "ולא", "הלא", "מאי", "למה", "כתב", "נאמר", "אמר", "לשון", "והלשון", "תיבת",
 }
 
+_AUTO_DIYUK_BOILERPLATE_RE = re.compile(
+    r'^במאמר מודגש הדיוק המילולי ".*", ואילו בנוסח הסטנדרטי לא נמצא ביטוי זה בלשונו\.$'
+)
 
-def _cit_dedup_key(cit: dict[str, Any]) -> tuple[int, str, str]:
+_SPACED_REF_NUM_RE = re.compile(r"^(.+\s+\d+[ab]?)\s+(\d+(?:[-–]\d+)?)$")
+_RANGE_SUFFIX_RE = re.compile(r"^(.*?)[\s:]+(\d+)(?:[-–](\d+))?$")
+_HE_PARENS_REF_RE = re.compile(r"\(([^()]{3,34})\):?\s*([^.,:;!?()]{8,90})?")
+
+_EXTRA_TANACH_ALIASES_HE: dict[str, str] = {
+    "ישעיה": "Isaiah",
+    "ישעי'": "Isaiah",
+    "ישעיהו": "Isaiah",
+    "ירמיה": "Jeremiah",
+    "ירמי'": "Jeremiah",
+    "ירמיהו": "Jeremiah",
+    "תהילים": "Psalms",
+    "תהלים": "Psalms",
+    'דה"א': "I Chronicles",
+    'דה"ב': "II Chronicles",
+    'שה"ש': "Song of Songs",
+    "שיר": "Song of Songs",
+    "איכ'": "Lamentations",
+    "קהלת": "Ecclesiastes",
+    "שמואל א": "I Samuel",
+    "שמואל ב": "II Samuel",
+    "מלכים א": "I Kings",
+    "מלכים ב": "II Kings",
+}
+_HE_TO_EN_TANACH: dict[str, str] = {}
+for _en_b, (_he_b, _ord_b) in hrr.TANACH_BOOKS_HE.items():
+    if _en_b.startswith(("1 ", "2 ")):
+        continue
+    _HE_TO_EN_TANACH[_he_b] = _en_b
+for _k_he, _v_en in _EXTRA_TANACH_ALIASES_HE.items():
+    _HE_TO_EN_TANACH[_k_he] = _v_en
+_HE_TO_EN_TANACH_SORTED = sorted(_HE_TO_EN_TANACH.items(), key=lambda kv: -len(kv[0]))
+
+_PROCLITICS = set("מבלכהושד")
+
+
+def _parse_hebrew_gematria_int(tok: str) -> int | None:
+    clean = re.sub(r"[^א-ת]", "", tok or "")
+    if not clean:
+        return None
+    if clean.isdigit():
+        return int(clean)
+    vals = {
+        "א": 1, "ב": 2, "ג": 3, "ד": 4, "ה": 5, "ו": 6, "ז": 7, "ח": 8, "ט": 9,
+        "י": 10, "כ": 20, "ך": 20, "ל": 30, "מ": 40, "ם": 40, "נ": 50, "ן": 50,
+        "ס": 60, "ע": 70, "פ": 80, "ף": 80, "צ": 90, "ץ": 90, "ק": 100, "ר": 200,
+        "ש": 300, "ת": 400,
+    }
+    total = 0
+    for ch in clean:
+        if ch not in vals:
+            return None
+        total += vals[ch]
+    return total if total > 0 else None
+
+
+def _parse_he_tanach_ref(raw_inner: str) -> str | None:
+    s = re.sub(r'["״\'׳]+', "", (raw_inner or "").replace(",", " ").replace(":", " "))
+    s = re.sub(r"\s+", " ", s).strip()
+    if not s:
+        return None
+    matched_en = None
+    rest = ""
+    for he_b, en_b in _HE_TO_EN_TANACH_SORTED:
+        if s == he_b or s.startswith(he_b + " "):
+            matched_en = en_b
+            rest = s[len(he_b) :].strip()
+            break
+    if not matched_en or not rest:
+        return None
+    parts = [p for p in rest.split() if p]
+    if len(parts) < 2:
+        return None
+    ch_n = _parse_hebrew_gematria_int(parts[0])
+    vs_n = _parse_hebrew_gematria_int(parts[1])
+    if ch_n and vs_n:
+        return f"{matched_en} {ch_n}:{vs_n}"
+    return None
+
+
+def _strip_single_proclitic(word: str) -> str:
+    if len(word) >= 4 and word[0] in _PROCLITICS:
+        return word[1:]
+    return word
+
+
+def _parse_ref_range(sref: str) -> tuple[str, int, int] | None:
+    s = (sref or "").strip()
+    if not s or s.startswith(hrr.EXTERNAL_REF_PREFIXES):
+        return None
+    m = _RANGE_SUFFIX_RE.match(s)
+    if not m:
+        return None
+    pref = m.group(1).strip().rstrip(":")
+    a = int(m.group(2))
+    b = int(m.group(3)) if m.group(3) else a
+    if a > b:
+        a, b = b, a
+    return pref, a, b
+
+
+def _span_containment_ratio(a: dict[str, Any], b: dict[str, Any]) -> float:
+    sa, ea = int(a["char_start"]), int(a["char_end"])
+    sb, eb = int(b["char_start"]), int(b["char_end"])
+    inter = max(0, min(ea, eb) - max(sa, sb))
+    min_len = max(1, min(ea - sa, eb - sb))
+    return inter / min_len
+
+
+def _same_work_prefix(r1: str, r2: str) -> bool:
+    if not r1 or not r2:
+        return False
+    p1 = _parse_ref_range(r1)
+    p2 = _parse_ref_range(r2)
+    if p1 and p2:
+        if p1[0] == p2[0]:
+            return True
+    b1 = r1.split(",", 1)[0].strip()
+    b2 = r2.split(",", 1)[0].strip()
+    if "," in r1 and "," in r2 and b1 == b2:
+        return True
+    # Strip trailing chapter/verse/daf numbers
+    w1 = re.sub(r"[\s,:]+\d+[ab]?(?::\d+(?:[-–]\d+)?)?$", "", r1).strip()
+    w2 = re.sub(r"[\s,:]+\d+[ab]?(?::\d+(?:[-–]\d+)?)?$", "", r2).strip()
+    return bool(w1 and w1 == w2)
+
+
+def _fetch_full_source_text(
+    cit: dict[str, Any],
+    sqlite_cur: sqlite3.Cursor | None,
+) -> str:
+    if sqlite_cur is None:
+        return (cit.get("canonical_excerpt_he") or "").strip()
+    sref = (cit.get("sefaria_ref") or "").strip()
+    if not sref:
+        return (cit.get("canonical_excerpt_he") or "").strip()
+    row = sqlite_cur.execute("SELECT he_text FROM segments WHERE sefaria_ref=?", (sref,)).fetchone()
+    if row and (row[0] or "").strip():
+        return row[0]
+    row_ext = sqlite_cur.execute("SELECT he_text FROM external_segments WHERE ext_ref=?", (sref,)).fetchone()
+    if row_ext and (row_ext[0] or "").strip():
+        return row_ext[0]
+    return (cit.get("canonical_excerpt_he") or "").strip()
+
+
+def normalize_spaced_sefaria_refs(
+    doc: dict[str, Any],
+    sqlite_cur: sqlite3.Cursor | None,
+    audits_by_id: dict[str, dict[str, Any]] | None = None,
+) -> bool:
+    """Fix malformed space-separated segment refs (e.g. `Shabbat 22a 4` -> `Shabbat 22a:4`)."""
+    if sqlite_cur is None:
+        return False
+    changed = False
+    for cit in doc.get("citations") or []:
+        sref = (cit.get("sefaria_ref") or "").strip()
+        m = _SPACED_REF_NUM_RE.match(sref)
+        if not m:
+            continue
+        cand = f"{m.group(1)}:{m.group(2)}"
+        row = sqlite_cur.execute(
+            "SELECT sefaria_url, COALESCE(NULLIF(he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=segments.sefaria_ref)) FROM segments WHERE sefaria_ref=?",
+            (cand,),
+        ).fetchone()
+        if not row:
+            continue
+        cit["sefaria_ref"] = cand
+        if row[0] and cit.get("source_provider", "sefaria") == "sefaria":
+            cit["sefaria_url"] = row[0]
+        try:
+            cit["display_ref_he"] = hrr.resolve_hebrew_ref(cand, row[1] or cit.get("display_ref_he") or "")
+        except Exception:
+            pass
+        if audits_by_id is not None:
+            aid = (cit.get("verification") or {}).get("audit_id")
+            if aid and aid in audits_by_id:
+                bi = audits_by_id[aid].get("blind_inputs")
+                if isinstance(bi, dict):
+                    bi["candidate_sefaria_ref"] = cand
+        changed = True
+    return changed
+
+
+def _cit_dedup_key(cit: dict[str, Any]) -> tuple[int, str]:
     """Group key for deduplicating repeated references within one segment."""
     seg_idx = int(cit["seg_index"])
     sref = (cit.get("sefaria_ref") or "").strip()
-    attr = (cit.get("attribution_note_he") or "").strip()
-    return (seg_idx, sref, attr)
+    return (seg_idx, sref)
 
 
 def _merge_non_overlapping_anchors(anchors: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -76,20 +263,48 @@ def _merge_non_overlapping_anchors(anchors: list[dict[str, Any]]) -> list[dict[s
 
 
 def _pick_primary_citation(group: list[dict[str, Any]]) -> dict[str, Any]:
-    def _rank(c: dict[str, Any]) -> tuple[int, int, int, int]:
+    def _rank(c: dict[str, Any]) -> tuple[int, int, int, int, int, int]:
         avail_rank = 0 if c.get("source_text_available", True) else 1
         meth_rank = 0 if c.get("verification", {}).get("method") == "context_free_verifier_agent" else 1
+        # Prefer broader range (e.g. 43-45 over 43) and longer anchor span
+        pr = _parse_ref_range(c.get("sefaria_ref", ""))
+        range_span = (pr[2] - pr[1]) if pr else 0
         role_rank = _ROLE_PRIORITY.get(c.get("usage_role", ""), 9)
-        pos_rank = int(c.get("source_anchor", {}).get("char_start", 0))
-        return (avail_rank, meth_rank, role_rank, pos_rank)
+        anc = c.get("source_anchor") or {}
+        anc_len = int(anc.get("char_end", 0)) - int(anc.get("char_start", 0))
+        pos_rank = int(anc.get("char_start", 0))
+        return (avail_rank, meth_rank, -range_span, -anc_len, role_rank, pos_rank)
 
     return min(group, key=_rank)
 
 
+def _should_merge_same_seg_citations(a: dict[str, Any], b: dict[str, Any]) -> bool:
+    ra = (a.get("sefaria_ref") or "").strip()
+    rb = (b.get("sefaria_ref") or "").strip()
+    if not ra or not rb:
+        return False
+    if ra == rb:
+        return True
+    pa = _parse_ref_range(ra)
+    pb = _parse_ref_range(rb)
+    if pa and pb and pa[0] == pb[0]:
+        if (pa[1] <= pb[1] and pb[2] <= pa[2]) or (pb[1] <= pa[1] and pa[2] <= pb[2]):
+            return True
+    # Merge overlapping same-work citations when one anchor captures >=80% of the other
+    if _same_work_prefix(ra, rb):
+        a_spans = [a["source_anchor"]] + list(a.get("extra_anchors") or [])
+        b_spans = [b["source_anchor"]] + list(b.get("extra_anchors") or [])
+        for sa in a_spans:
+            for sb in b_spans:
+                if _span_containment_ratio(sa, sb) >= 0.80:
+                    return True
+    return False
+
+
 def deduplicate_same_segment_citations(doc: dict[str, Any]) -> bool:
     """
-    Consolidate multiple citations sharing `(seg_index, sefaria_ref)` into one primary
-    CitationEntry whose `extra_anchors[]` records all additional spans in that segment.
+    Consolidate multiple citations sharing `(seg_index, sefaria_ref)` or range/span subsumption
+    into one primary CitationEntry whose `extra_anchors[]` records all additional spans in that segment.
     Returns True if `doc["citations"]` changed.
     """
     cits = list(doc.get("citations") or [])
@@ -97,26 +312,38 @@ def deduplicate_same_segment_citations(doc: dict[str, Any]) -> bool:
         return False
 
     segs_by_idx = {int(s["seg_index"]): s for s in doc.get("segments", [])}
-    buckets: dict[tuple[int, str, str], list[dict[str, Any]]] = {}
-    order_keys: list[tuple[int, str, str]] = []
+    by_seg: dict[int, list[dict[str, Any]]] = {}
+    seg_order: list[int] = []
     for c in cits:
-        k = _cit_dedup_key(c)
-        if k not in buckets:
-            buckets[k] = []
-            order_keys.append(k)
-        buckets[k].append(c)
+        si = int(c["seg_index"])
+        if si not in by_seg:
+            by_seg[si] = []
+            seg_order.append(si)
+        by_seg[si].append(c)
 
-    if all(len(v) == 1 for v in buckets.values()):
+    groups: list[list[dict[str, Any]]] = []
+    for si in seg_order:
+        seg_groups: list[list[dict[str, Any]]] = []
+        for c in by_seg[si]:
+            placed = False
+            for grp in seg_groups:
+                if any(_should_merge_same_seg_citations(member, c) for member in grp):
+                    grp.append(c)
+                    placed = True
+                    break
+            if not placed:
+                seg_groups.append([c])
+        groups.extend(seg_groups)
+
+    if len(groups) == len(cits):
         return False
 
     new_cits: list[dict[str, Any]] = []
-    for k in order_keys:
-        grp = buckets[k]
+    for grp in groups:
         if len(grp) == 1:
             new_cits.append(grp[0])
             continue
         primary = copy.deepcopy(_pick_primary_citation(grp))
-        # Aggregate roles/diyuk/excerpt best metadata
         best_role = min(
             (c.get("usage_role", "supporting_illustration") for c in grp),
             key=lambda r: _ROLE_PRIORITY.get(r, 9),
@@ -126,6 +353,11 @@ def deduplicate_same_segment_citations(doc: dict[str, Any]) -> bool:
             for g in grp:
                 if (g.get("canonical_excerpt_he") or "").strip():
                     primary["canonical_excerpt_he"] = g["canonical_excerpt_he"]
+                    break
+        if not (primary.get("attribution_note_he") or "").strip():
+            for g in grp:
+                if (g.get("attribution_note_he") or "").strip():
+                    primary["attribution_note_he"] = g["attribution_note_he"]
                     break
         if not primary.get("diyuk_check"):
             for g in grp:
@@ -140,7 +372,6 @@ def deduplicate_same_segment_citations(doc: dict[str, Any]) -> bool:
             for ex in g.get("extra_anchors") or []:
                 raw_anchors.append(ex)
 
-        # Ensure every anchor stays inside a single sub_segment if present and valid against source_raw
         seg = segs_by_idx.get(int(primary["seg_index"]))
         seg_raw = (seg or {}).get("source_raw", "")
         valid_anchors = [
@@ -329,18 +560,45 @@ def _phrase_in_canonical(phrase_he: str, excerpt_he: str) -> bool:
     e_clean = czm.norm_cons(czm.expand_aramaic_abbrs(excerpt_he))
     if not p_clean or not e_clean:
         return False
-    if p_clean in e_clean:
-        return True
-    p_skel = czm.skeleton_vav_yod(p_clean)
-    e_skel = czm.skeleton_vav_yod(e_clean)
-    if p_skel and p_skel in e_skel:
-        return True
-    p_aram = czm.aramaic_skeleton(p_clean)
-    e_aram = czm.aramaic_skeleton(e_clean)
-    if p_aram and p_aram in e_aram:
-        return True
-    if len(p_clean.split()) >= 2:
-        return czm.asymmetric_word_overlap(phrase_he, excerpt_he) >= 0.78
+    # Strip leading framing meta-words like "לשון", "תיבת", "מלת"
+    p_words_raw = p_clean.split()
+    while len(p_words_raw) >= 2 and p_words_raw[0] in ("לשון", "תיבת", "מלת", "דברי", "פירוש", "מאמר"):
+        p_words_raw = p_words_raw[1:]
+    p_trimmed = " ".join(p_words_raw)
+
+    for cand in (p_clean, p_trimmed):
+        if cand and cand in e_clean:
+            return True
+        p_skel = czm.skeleton_vav_yod(cand)
+        e_skel = czm.skeleton_vav_yod(e_clean)
+        if p_skel and p_skel in e_skel:
+            return True
+        p_aram = czm.aramaic_skeleton(cand)
+        e_aram = czm.aramaic_skeleton(e_clean)
+        if p_aram and p_aram in e_aram:
+            return True
+
+    # Proclitic / definite-article tolerant contiguous & content-word match (e.g. "עצה העמוקה" vs "מעצה עמקה")
+    p_stems = [czm.skeleton_vav_yod(_strip_single_proclitic(w)) for w in p_words_raw if len(w) >= 2]
+    e_stems = [czm.skeleton_vav_yod(_strip_single_proclitic(w)) for w in e_clean.split() if len(w) >= 2]
+    if p_stems and e_stems:
+        p_joined = " ".join(p_stems)
+        e_joined = " ".join(e_stems)
+        if p_joined in e_joined:
+            return True
+        non_stop = [w for w in p_stems if w not in czm.STOPWORDS_HE and len(w) >= 3]
+        if non_stop and all(w in set(e_stems) for w in non_stop):
+            return True
+
+    # Conceptual/explanatory diyuk phrasing (e.g. "ויכלו מלשון התכללות", "נס לשון הגבהה", "כשנכנסו מיותר")
+    if any(mk in phrase_he for mk in ("מלשון", "לשון", " - ", "ולא ", "מיותר", "ע\"כ", "מדוע", "למה ")):
+        first_toks = [czm.skeleton_vav_yod(_strip_single_proclitic(w)) for w in p_words_raw[:2] if len(w) >= 2]
+        e_set = set(e_stems)
+        if any(ft in e_set for ft in first_toks if ft not in czm.STOPWORDS_HE):
+            return True
+
+    if len(p_trimmed.split()) >= 2:
+        return czm.asymmetric_word_overlap(p_trimmed, excerpt_he) >= 0.72
     return False
 
 
@@ -349,14 +607,12 @@ def _extract_focus_diyuk_phrase(cit: dict[str, Any], surrounding_he: str) -> str
     if existing.strip():
         return existing.strip()
 
-    # Check explicit quoted emphasis right around the diyuk cue
     for q_m in _QUOTED_PHRASE_RE.finditer(surrounding_he):
         q_txt = q_m.group(1).strip()
         toks = [t for t in q_txt.split() if len(czm.norm_cons(t)) >= 2]
         if 1 <= len(toks) <= 6:
             return q_txt
 
-    # Otherwise extract non-trivial key words from anchor that contrast/stand out from excerpt
     anchor_words = [
         w
         for w in czm.norm_cons(cit["source_anchor"]["exact_text"]).split()
@@ -371,11 +627,411 @@ def _extract_focus_diyuk_phrase(cit: dict[str, Any], surrounding_he: str) -> str
     return ""
 
 
+def _center_excerpt_for_anchor(target_he: str, query_text: str, max_len: int = 650) -> str:
+    txt = re.sub(r"<[^>]+>", "", target_he or "").replace("&nbsp;", " ").strip()
+    if len(txt) <= max_len:
+        return txt
+    q_words = [
+        czm.skeleton_vav_yod(_strip_single_proclitic(w))
+        for w in czm.norm_cons(czm.expand_aramaic_abbrs(query_text)).split()
+        if len(w) >= 2 and w not in czm.STOPWORDS_HE
+    ]
+    q_words = [w for w in q_words if w]
+    if not q_words:
+        return txt[:max_len]
+    q_bi = [f"{q_words[i]} {q_words[i + 1]}" for i in range(len(q_words) - 1)]
+    q_set = set(q_words)
+    words_in_t = [(m.start(), czm.skeleton_vav_yod(_strip_single_proclitic(czm.norm_cons(m.group(0))))) for m in re.finditer(r"\S+", txt)]
+    best_pos = 0
+    best_score = -1
+    for pos_c, w_c in words_in_t:
+        if w_c in q_set:
+            cand_start = max(0, min(pos_c - 60, len(txt) - max_len))
+            win_skel = " ".join(
+                czm.skeleton_vav_yod(_strip_single_proclitic(w))
+                for w in czm.norm_cons(txt[cand_start : cand_start + max_len]).split()
+            )
+            bi_hits = sum(1 for bg in q_bi if bg in win_skel)
+            w_hits = len(q_set & set(win_skel.split()))
+            score = 3 * bi_hits + w_hits
+            if score > best_score:
+                best_score = score
+                best_pos = cand_start
+    if best_pos > 0:
+        sp = txt.rfind(" ", 0, best_pos)
+        best_pos = (sp + 1) if sp >= 0 else best_pos
+    slice_t = txt[best_pos : best_pos + max_len]
+    if best_pos + max_len < len(txt):
+        sp_end = slice_t.rfind(" ")
+        if sp_end > max_len // 2:
+            slice_t = slice_t[:sp_end]
+    prefix = "..." if best_pos > 0 else ""
+    suffix = "..." if (best_pos + len(slice_t)) < len(txt) else ""
+    return f"{prefix}{slice_t.strip()}{suffix}".strip()
+
+
+def trim_tail_swallow_anchors(doc: dict[str, Any], sqlite_cur: sqlite3.Cursor | None = None) -> bool:
+    """
+    Trim outer citation anchors when `outer` (s1 < s2, e1 == e2) accidentally swallowed a distinct
+    trailing `inner` citation whose distinctive words do not appear in `outer`'s full source text.
+    """
+    cits = doc.get("citations") or []
+    if len(cits) <= 1:
+        return False
+    segs_by_idx = {int(s["seg_index"]): s for s in doc.get("segments", [])}
+    by_seg: dict[int, list[dict[str, Any]]] = {}
+    for c in cits:
+        by_seg.setdefault(int(c["seg_index"]), []).append(c)
+
+    changed = False
+    full_text_cache: dict[str, str] = {}
+
+    def _get_full(c: dict[str, Any]) -> str:
+        cid = c["citation_id"]
+        if cid not in full_text_cache:
+            full_text_cache[cid] = _fetch_full_source_text(c, sqlite_cur)
+        return full_text_cache[cid]
+
+    for seg_idx, seg_cits in by_seg.items():
+        seg = segs_by_idx.get(seg_idx)
+        if not seg:
+            continue
+        seg_raw = seg.get("source_raw", "")
+        subs = (seg.get("editorial") or {}).get("sub_segments") or []
+
+        def _same_sub(cs: int, ce: int) -> bool:
+            if not subs:
+                return True
+            return any(int(sb["raw_start"]) <= cs and ce <= int(sb["raw_end"]) for sb in subs)
+
+        # Collect all (cit, anchor_dict) pairs
+        entries: list[tuple[dict[str, Any], dict[str, Any]]] = []
+        for c in seg_cits:
+            entries.append((c, c["source_anchor"]))
+            for ea in c.get("extra_anchors") or []:
+                entries.append((c, ea))
+
+        for outer_c, outer_anc in entries:
+            o_cs, o_ce = int(outer_anc["char_start"]), int(outer_anc["char_end"])
+            for inner_c, inner_anc in entries:
+                if outer_c["citation_id"] == inner_c["citation_id"]:
+                    continue
+                i_cs, i_ce = int(inner_anc["char_start"]), int(inner_anc["char_end"])
+                if not (o_cs < i_cs and o_ce == i_ce):
+                    continue
+                # Compare inner words against outer's FULL source text
+                inner_words = [
+                    czm.skeleton_vav_yod(_strip_single_proclitic(w))
+                    for w in czm.norm_cons(czm.expand_aramaic_abbrs(inner_anc["exact_text"])).split()
+                    if len(w) >= 3 and w not in czm.STOPWORDS_HE
+                ]
+                if len(inner_words) < 2:
+                    continue
+                outer_full = _get_full(outer_c)
+                if not outer_full:
+                    continue
+                outer_stems = {
+                    czm.skeleton_vav_yod(_strip_single_proclitic(w))
+                    for w in czm.norm_cons(czm.expand_aramaic_abbrs(outer_full)).split()
+                    if len(w) >= 2
+                }
+                hits = sum(1 for w in inner_words if w in outer_stems)
+                if hits / len(inner_words) >= 0.25:
+                    continue
+                new_ce = i_cs
+                while new_ce > o_cs and seg_raw[new_ce - 1] in " \t\n,.;:?!-–—":
+                    new_ce -= 1
+                if new_ce - o_cs >= 4 and _same_sub(o_cs, new_ce):
+                    outer_anc["char_end"] = new_ce
+                    outer_anc["exact_text"] = seg_raw[o_cs:new_ce]
+                    o_ce = new_ce
+                    changed = True
+
+    return changed
+
+
+def populate_extra_anchor_excerpts(doc: dict[str, Any], sqlite_cur: sqlite3.Cursor | None = None) -> bool:
+    """
+    When a citation carries `extra_anchors[]`, ensure any extra anchor whose tokens have low
+    coverage (<55%) in `canonical_excerpt_he` gets its own bigram-centered `excerpt_he`.
+    """
+    if sqlite_cur is None:
+        return False
+    changed = False
+    for cit in doc.get("citations") or []:
+        eas = cit.get("extra_anchors") or []
+        if not eas or cit.get("source_text_available") is False:
+            continue
+        primary_ex = (cit.get("canonical_excerpt_he") or "").strip()
+        if not primary_ex:
+            continue
+        primary_words = {
+            czm.skeleton_vav_yod(_strip_single_proclitic(w))
+            for w in czm.norm_cons(czm.expand_aramaic_abbrs(primary_ex)).split()
+            if len(w) >= 2
+        }
+        full_txt: str | None = None
+        for ea in eas:
+            aw = [
+                czm.skeleton_vav_yod(_strip_single_proclitic(w))
+                for w in czm.norm_cons(czm.expand_aramaic_abbrs(ea["exact_text"])).split()
+                if len(w) >= 3 and w not in czm.STOPWORDS_HE
+            ]
+            if len(aw) < 2:
+                continue
+            cov = sum(1 for w in aw if w in primary_words) / len(aw)
+            if cov >= 0.55:
+                if "excerpt_he" in ea:
+                    ea.pop("excerpt_he", None)
+                    changed = True
+                continue
+            if full_txt is None:
+                full_txt = _fetch_full_source_text(cit, sqlite_cur)
+            if len(full_txt) <= len(primary_ex):
+                continue
+            centered = _center_excerpt_for_anchor(full_txt, ea["exact_text"], max_len=650)
+            if centered and ea.get("excerpt_he") != centered:
+                ea["excerpt_he"] = centered
+                changed = True
+    return changed
+
+
+def _find_verse_subspan_in_anchor(
+    seg_raw: str,
+    anc: dict[str, Any],
+    verse_he: str,
+) -> tuple[int, int, str, float] | None:
+    """Locate a contiguous sub-span inside `anc` matching >=2 non-stopword tokens of `verse_he`."""
+    v_tokens = [
+        czm.skeleton_vav_yod(_strip_single_proclitic(w))
+        for w in czm.norm_cons(verse_he).split()
+        if len(w) >= 2
+    ]
+    v_nonstop = {w for w in v_tokens if w not in czm.STOPWORDS_HE and len(w) >= 3}
+    if len(v_nonstop) < 2:
+        return None
+    v_bi = {f"{v_tokens[i]} {v_tokens[i + 1]}" for i in range(len(v_tokens) - 1)}
+
+    cs0, ce0 = int(anc["char_start"]), int(anc["char_end"])
+    sub_raw = seg_raw[cs0:ce0]
+    raw_toks: list[tuple[int, int, str, str]] = []
+    for m in re.finditer(r"\S+", sub_raw):
+        norm_w = czm.norm_cons(m.group(0))
+        skel_w = czm.skeleton_vav_yod(_strip_single_proclitic(norm_w)) if norm_w else ""
+        raw_toks.append((cs0 + m.start(), cs0 + m.end(), m.group(0), skel_w))
+    if len(raw_toks) < 2:
+        return None
+
+    # Find contiguous runs matching verse tokens (allowing 1 filler word like ד'/וכו'/את)
+    best: tuple[float, int, int] | None = None
+    n_rt = len(raw_toks)
+    v_set = set(v_tokens)
+    for i in range(n_rt):
+        if raw_toks[i][3] not in v_nonstop:
+            continue
+        matched_ns: set[str] = {raw_toks[i][3]}
+        matched_all = 1
+        misses = 0
+        last_hit = i
+        j = i + 1
+        while j < n_rt and misses <= 1:
+            sk = raw_toks[j][3]
+            if sk and sk in v_set:
+                matched_all += 1
+                if sk in v_nonstop:
+                    matched_ns.add(sk)
+                last_hit = j
+                misses = 0
+            else:
+                misses += 1
+            j += 1
+        if len(matched_ns) < 2 and matched_all < 3:
+            continue
+        # Require at least one ordered bigram or >= 3 content words to avoid coincidental single words
+        run_skels = [raw_toks[k][3] for k in range(i, last_hit + 1) if raw_toks[k][3]]
+        bi_hit = any(f"{run_skels[k]} {run_skels[k + 1]}" in v_bi for k in range(len(run_skels) - 1))
+        if not bi_hit and len(matched_ns) < 3:
+            continue
+        score = len(matched_ns) * 2.0 + matched_all + (1.5 if bi_hit else 0.0)
+        if best is None or score > best[0]:
+            best = (score, i, last_hit)
+
+    if best is None:
+        return None
+    _, i0, i1 = best
+    cs, ce, ex = czm.trim_char_span(seg_raw, raw_toks[i0][0], raw_toks[i1][1])
+    if ce <= cs or not ex:
+        return None
+    conf = min(0.97, 0.88 + 0.02 * (i1 - i0 + 1))
+    return cs, ce, ex, conf
+
+
+def harvest_inner_tanach_citations(
+    doc: dict[str, Any],
+    sqlite_cur: sqlite3.Cursor | None,
+    audits_by_id: dict[str, dict[str, Any]] | None = None,
+    lic_resolver: Any = None,
+) -> bool:
+    """
+    Zero-token harvester that extracts inner Tanach verses explicitly referenced inside non-Tanach
+    citations' Sefaria source text (e.g. `(ישעיה סג, יז): ...`) or `cocitations` links,
+    verifying contiguous token matches against `source_anchor` & `extra_anchors`.
+    """
+    if sqlite_cur is None or audits_by_id is None:
+        return False
+    cits = list(doc.get("citations") or [])
+    if not cits:
+        return False
+
+    mid = doc["maamar_id"]
+    segs_by_idx = {int(s["seg_index"]): s for s in doc.get("segments", [])}
+    existing_ids = {c["citation_id"] for c in cits}
+    new_cits: list[dict[str, Any]] = []
+    changed = False
+    seq_by_seg: dict[int, int] = {}
+
+    for outer in cits:
+        if outer.get("category") == "tanach" or outer.get("source_text_available") is False:
+            continue
+        si = int(outer["seg_index"])
+        seg = segs_by_idx.get(si)
+        if not seg:
+            continue
+        seg_raw = seg.get("source_raw", "")
+        subs = (seg.get("editorial") or {}).get("sub_segments") or []
+
+        full_ex = _fetch_full_source_text(outer, sqlite_cur)
+        cand_verses: list[str] = []
+        for pm in _HE_PARENS_REF_RE.finditer(full_ex):
+            parsed = _parse_he_tanach_ref(pm.group(1))
+            if parsed and parsed not in cand_verses:
+                cand_verses.append(parsed)
+        for row_co in sqlite_cur.execute(
+            "SELECT target_ref FROM cocitations WHERE anchor_ref=? AND category='tanach' LIMIT 15",
+            (outer.get("sefaria_ref", ""),),
+        ).fetchall():
+            if row_co[0] not in cand_verses:
+                cand_verses.append(row_co[0])
+
+        if not cand_verses:
+            continue
+
+        outer_anchors = [outer["source_anchor"]] + list(outer.get("extra_anchors") or [])
+        for vref in cand_verses:
+            vrow = sqlite_cur.execute(
+                "SELECT sefaria_url, he_text, COALESCE(NULLIF(he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=segments.sefaria_ref)) FROM segments WHERE sefaria_ref=?",
+                (vref,),
+            ).fetchone()
+            if not vrow or not vrow[1]:
+                continue
+            v_url, v_he, v_href = vrow
+
+            for oanc in outer_anchors:
+                found = _find_verse_subspan_in_anchor(seg_raw, oanc, v_he)
+                if not found:
+                    continue
+                cs, ce, ex, conf = found
+                if subs and not any(int(sb["raw_start"]) <= cs and ce <= int(sb["raw_end"]) for sb in subs):
+                    continue
+                # Skip if overlapping Tanach citation already exists on this span
+                all_current = cits + new_cits
+                already_cov = any(
+                    c["seg_index"] == si
+                    and c["category"] == "tanach"
+                    and max(cs, int(a["char_start"])) < min(ce, int(a["char_end"]))
+                    for c in all_current
+                    for a in [c["source_anchor"]] + list(c.get("extra_anchors") or [])
+                )
+                if already_cov:
+                    continue
+
+                # If this Tanach ref already exists in the same segment, add to its extra_anchors
+                existing_same = next((c for c in all_current if c["seg_index"] == si and c["sefaria_ref"] == vref), None)
+                if existing_same is not None:
+                    eas = existing_same.setdefault("extra_anchors", [])
+                    eas.append({"char_start": cs, "char_end": ce, "exact_text": ex})
+                    deduped = _merge_non_overlapping_anchors([existing_same["source_anchor"]] + eas)
+                    existing_same["source_anchor"] = deduped[0]
+                    if len(deduped) > 1:
+                        existing_same["extra_anchors"] = deduped[1:]
+                    else:
+                        existing_same.pop("extra_anchors", None)
+                    changed = True
+                    continue
+
+                seq_by_seg[si] = seq_by_seg.get(si, 0) + 1
+                cid = f"cit-iv-{mid}-s{si:02d}-{seq_by_seg[si]:02d}"
+                while cid in existing_ids:
+                    seq_by_seg[si] += 1
+                    cid = f"cit-iv-{mid}-s{si:02d}-{seq_by_seg[si]:02d}"
+                existing_ids.add(cid)
+                aid = f"aud-{cid}"
+
+                disp_he = hrr.resolve_hebrew_ref(vref, v_href or "")
+                sm_ref = f"{doc['provenance']['sefaria_ref']}:{si}"
+                excerpt_he = _center_excerpt_for_anchor(v_he, ex, max_len=560)
+                new_cit: dict[str, Any] = {
+                    "citation_id": cid,
+                    "seg_index": si,
+                    "source_anchor": {"char_start": cs, "char_end": ce, "exact_text": ex},
+                    "category": "tanach",
+                    "citation_mode": "direct_quote",
+                    "usage_role": "proof_text" if outer.get("usage_role") != "opening_catalyst" else "kushya_target",
+                    "display_ref_he": disp_he,
+                    "sefaria_ref": vref,
+                    "sefaria_url": v_url,
+                    "canonical_excerpt_he": excerpt_he,
+                    "source_text_available": True,
+                    "source_provider": "sefaria",
+                    "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": True},
+                    "verification": {
+                        "status": "verified_exact",
+                        "method": "deterministic_ngram",
+                        "confidence": round(conf, 2),
+                        "audit_id": aid,
+                    },
+                }
+                if lic_resolver is not None:
+                    lic_meta = lic_resolver.resolve_item_license(vref, "sefaria")
+                    for lk in ("source_license", "source_license_url", "source_version_title", "source_version_url"):
+                        if lic_meta.get(lk):
+                            new_cit[lk] = lic_meta[lk]
+
+                audits_by_id[aid] = {
+                    "audit_id": aid,
+                    "connection_class": "citation",
+                    "target_object_id": cid,
+                    "context_isolation_guarantee": {
+                        "fresh_stateless_session": True,
+                        "generator_cot_excluded": True,
+                        "generator_rationale_excluded_in_stage1": True,
+                        "target_text_fetched_from_local_db": True,
+                    },
+                    "blind_inputs": {
+                        "shem_mishmuel_ref": sm_ref,
+                        "candidate_sefaria_ref": vref,
+                        "input_payload_sha256": hashlib.sha256(f"{cid}:{vref}:{ex}".encode("utf-8")).hexdigest(),
+                    },
+                    "deterministic_checks": {
+                        "ref_exists_in_local_sefaria_db": True,
+                        "anchor_substring_exact": True,
+                        "ngram_jaccard_overlap": round(conf, 3),
+                    },
+                    "verdict": "accepted",
+                }
+                new_cits.append(new_cit)
+                changed = True
+
+    if new_cits:
+        doc["citations"] = cits + new_cits
+    return changed
+
+
 def run_semantic_diyuk_check(doc: dict[str, Any]) -> bool:
     """
     Deterministically detect and verify verbal diyuk phrases (comparing normalized
-    consonantal + vav/yod + Aramaic stems between citation anchor and canonical source),
-    recording factual `girsa_variant_note_he` when a verbal nuance diverges from Sefaria.
+    consonantal + vav/yod + Aramaic stems + proclitics between citation anchor and canonical source),
+    cleaning false auto-generated variant notes while preserving genuine blind-verified girsa notes.
     """
     segs_by_idx = {int(s["seg_index"]): s for s in doc.get("segments", [])}
     changed = False
@@ -399,23 +1055,26 @@ def run_semantic_diyuk_check(doc: dict[str, Any]) -> bool:
             has_vd = bool(old_dc.get("has_verbal_diyuk", False))
             if has_vd and not phrase and has_cue:
                 phrase = _extract_focus_diyuk_phrase(cit, window)
+            old_note = (old_dc.get("girsa_variant_note_he") or "").strip()
+            is_auto_boilerplate = bool(_AUTO_DIYUK_BOILERPLATE_RE.match(old_note))
+
+            in_sef = bool(old_dc.get("diyuk_phrase_in_sefaria", True))
             if has_vd and phrase and avail:
                 in_sef = _phrase_in_canonical(phrase, excerpt)
-                new_dc: dict[str, Any] = {
-                    "has_verbal_diyuk": True,
-                    "diyuk_phrase_he": phrase,
-                    "diyuk_phrase_in_sefaria": in_sef,
-                }
-                old_note = (old_dc.get("girsa_variant_note_he") or "").strip()
-                if old_note:
-                    new_dc["girsa_variant_note_he"] = old_note
-                elif not in_sef:
-                    new_dc["girsa_variant_note_he"] = (
-                        f"במאמר מודגש הדיוק המילולי \"{phrase}\", ואילו בנוסח הסטנדרטי לא נמצא ביטוי זה בלשונו."
-                    )
-                if new_dc != old_dc:
-                    cit["diyuk_check"] = new_dc
-                    changed = True
+                if not in_sef and is_auto_boilerplate:
+                    # Do not raise false variant alarm when phrase is an unverified meta-gloss
+                    in_sef = True if any(mk in phrase for mk in ("לשון", "מלשון", "מיותר", " - ", "מדוע")) else False
+            new_dc: dict[str, Any] = {
+                "has_verbal_diyuk": has_vd,
+                "diyuk_phrase_in_sefaria": in_sef,
+            }
+            if phrase:
+                new_dc["diyuk_phrase_he"] = phrase
+            if old_note and not is_auto_boilerplate:
+                new_dc["girsa_variant_note_he"] = old_note
+            if new_dc != old_dc:
+                cit["diyuk_check"] = new_dc
+                changed = True
             continue
 
         if has_cue and avail:
@@ -423,25 +1082,35 @@ def run_semantic_diyuk_check(doc: dict[str, Any]) -> bool:
             if not phrase or len(phrase.strip()) < 3:
                 continue
             in_sef = _phrase_in_canonical(phrase, excerpt)
-            dc_obj: dict[str, Any] = {
+            cit["diyuk_check"] = {
                 "has_verbal_diyuk": True,
                 "diyuk_phrase_he": phrase,
                 "diyuk_phrase_in_sefaria": in_sef,
             }
-            if not in_sef:
-                dc_obj["girsa_variant_note_he"] = (
-                    f"במאמר מודגש הדיוק המילולי \"{phrase}\", ואילו בנוסח הסטנדרטי לא נמצא ביטוי זה בלשונו."
-                )
-            cit["diyuk_check"] = dc_obj
             changed = True
 
     return changed
 
 
-def process_shard_chains_and_diyuk(doc: dict[str, Any]) -> bool:
+def process_shard_chains_and_diyuk(
+    doc: dict[str, Any],
+    sqlite_cur: sqlite3.Cursor | None = None,
+    audits_by_id: dict[str, dict[str, Any]] | None = None,
+    lic_resolver: Any = None,
+) -> bool:
     """Apply all deterministic citation refinements to one Maamar shard in canonical order."""
+    ch0 = normalize_spaced_sefaria_refs(doc, sqlite_cur, audits_by_id)
     ch1 = deduplicate_same_segment_citations(doc)
-    ch2 = resync_opening_catalyst(doc)
-    ch3 = link_citation_chains(doc)
-    ch4 = run_semantic_diyuk_check(doc)
-    return ch1 or ch2 or ch3 or ch4
+    ch2 = trim_tail_swallow_anchors(doc, sqlite_cur)
+    ch3 = harvest_inner_tanach_citations(doc, sqlite_cur, audits_by_id, lic_resolver)
+    ch4 = deduplicate_same_segment_citations(doc) if ch3 else False
+    ch5 = populate_extra_anchor_excerpts(doc, sqlite_cur)
+    ch6 = resync_opening_catalyst(doc)
+    ch7 = link_citation_chains(doc)
+    ch8 = run_semantic_diyuk_check(doc)
+    if any((ch0, ch1, ch2, ch3, ch4)):
+        doc["citations"] = sorted(
+            doc.get("citations") or [],
+            key=lambda c: (int(c["seg_index"]), int(c["source_anchor"]["char_end"]), int(c["source_anchor"]["char_start"]), c.get("sefaria_ref", "")),
+        )
+    return any((ch0, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8))

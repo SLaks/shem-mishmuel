@@ -37,6 +37,8 @@ SCHEMA_DIR = ROOT / "schema"
 DATA_DIR = ROOT / "data"
 
 NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
+TRAILING_META_Q_RE = re.compile(r'(?:עכ["״]ל|עכ["״]ד|וכו[\'׳]?|וגו[\'׳]?|עי["״]?ש)$')
+AUTO_BOILERPLATE_GIRSA_RE = re.compile(r"^במאמר מודגש הדיוק המילולי .* ואילו בנוסח .* הסטנדרטי")
 CORRUPT_RT_PREFIXES = ("האמר רבי", "לבעולם", "הרבי משה", "ברבי שלמה", "המורנו הרב", "במורנו הרב")
 HOMOGRAPH_TRAP_PATTERNS = [
     ("שֶׁלָּוָה", "Wrong homograph שֶׁלָּוָה ('who borrowed') instead of שַׁלְוָה"),
@@ -223,6 +225,9 @@ def main() -> int:
     corpus_voc_tokens = 0
     corpus_pointed_tokens = 0
     total_rt_entries = 0
+    total_self_refs = 0
+    total_extra_excerpts = 0
+    total_delayed_target_mids: list[tuple[str, str, str]] = []
 
     for vol in toc.get("volumes", []):
         for sec in vol.get("sections", []):
@@ -349,6 +354,13 @@ def main() -> int:
                         if new_meta:
                             codes = ", ".join(f"U+{ord(ch):04X}" for ch in sorted(new_meta))
                             errs.add(f"maamar({mid}).seg[{sidx}]", f"Stray cantillation/meta mark(s) in source_nikud: {codes}")
+                        # Reject illegal double vowel marks on a single Hebrew consonant (preserves Masoretic dechiq dagesh)
+                        for bchar, cmarks in na.cluster_hebrew(seg["source_nikud"]):
+                            if na.HEBREW_LETTER_RE.match(bchar) and len(na.VOWEL_ONLY_RE.findall(cmarks)) > 1:
+                                errs.add(
+                                    f"maamar({mid}).seg[{sidx}]",
+                                    f"Multiple vowel marks on single consonant {bchar + cmarks!r}",
+                                )
 
                         prev_rt_end = 0
                         rt_span_set: set[tuple[int, int]] = set()
@@ -432,6 +444,13 @@ def main() -> int:
                                 prev_ed_end = rp + rlen
                                 if re.search(r"[\u05D0-\u05EA\u0591-\u05C7\"']", ptxt):
                                     errs.add(f"maamar({mid}).seg[{sidx}].editorial", f"Forbidden Hebrew letter/nikud/ASCII quote in punct_edit {ptxt!r}")
+                                if ptxt in ("”", "“") and rlen == 0:
+                                    pre_slice = raw[max(0, rp - 12) : rp].rstrip(".,;: ")
+                                    if TRAILING_META_Q_RE.search(pre_slice):
+                                        errs.add(
+                                            f"maamar({mid}).seg[{sidx}].editorial",
+                                            f"Closing quote at {rp} placed after trailing meta token in {pre_slice!r}",
+                                        )
                                 for rs, re_pos in rt_span_set:
                                     if not (rp + rlen <= rs or rp >= re_pos):
                                         errs.add(f"maamar({mid}).seg[{sidx}].editorial", f"punct_edit [{rp}:{rp+rlen}] collides with rt span [{rs}:{re_pos}]")
@@ -460,9 +479,17 @@ def main() -> int:
                                 if raw[prev_end:].strip() != "":
                                     errs.add(f"maamar({mid}).seg[{sidx}].editorial", f"Trailing text outside last sub_segment: {raw[prev_end:]!r}")
 
+                    seen_norm_seg_refs: set[tuple[int, str]] = set()
                     for cit in maamar["citations"]:
                         cid = cit["citation_id"]
                         all_citations_by_id[cid] = (mid, cit)
+                        norm_ref_k = (int(cit["seg_index"]), re.sub(r"\s+(\d+)$", r":\1", cit["sefaria_ref"].strip()))
+                        if norm_ref_k in seen_norm_seg_refs:
+                            errs.add(f"maamar({mid}).cit({cid})", f"Duplicate normalized ref {norm_ref_k[1]!r} in seg {norm_ref_k[0]}")
+                        seen_norm_seg_refs.add(norm_ref_k)
+                        gv_note = (cit.get("diyuk_check") or {}).get("girsa_variant_note_he") or ""
+                        if gv_note and AUTO_BOILERPLATE_GIRSA_RE.match(gv_note):
+                            errs.add(f"maamar({mid}).cit({cid})", "Auto-generated boilerplate girsa_variant_note_he present")
                         if uss.is_placeholder_excerpt(cit.get("canonical_excerpt_he")):
                             errs.add(f"maamar({mid}).cit({cid})", "Forbidden placeholder text in canonical_excerpt_he")
                         if uss.is_forbidden_url(cit.get("sefaria_url")):
@@ -526,6 +553,10 @@ def main() -> int:
                         prev_end = -1
                         for a_idx, cur_anc in enumerate(sorted_anchors):
                             cs_a, ce_a = cur_anc["char_start"], cur_anc["char_end"]
+                            if cur_anc.get("excerpt_he"):
+                                total_extra_excerpts += 1
+                                if uss.is_placeholder_excerpt(cur_anc["excerpt_he"]):
+                                    errs.add(f"maamar({mid}).cit({cid})", f"Forbidden placeholder in Anchor[{a_idx}].excerpt_he")
                             sliced = seg["source_raw"][cs_a:ce_a]
                             if sliced != cur_anc["exact_text"]:
                                 errs.add(
@@ -569,6 +600,30 @@ def main() -> int:
                                 errs.add(f"maamar({mid}).cit({cid})", f"Audit '{aid}' not accepted ({verdict})")
                             elif not audits_by_id[aid].get("context_isolation_guarantee", {}).get("target_text_fetched_from_local_db"):
                                 errs.add(f"maamar({mid}).cit({cid})", f"Accepted audit '{aid}' has target_text_fetched_from_local_db=false")
+
+                    # Validate inline author self_refs
+                    sr_prev_by_seg: dict[int, int] = {}
+                    for sr in maamar.get("self_refs") or []:
+                        total_self_refs += 1
+                        srid = sr["self_ref_id"]
+                        sri = sr["seg_index"]
+                        seg = segs_by_idx.get(sri)
+                        if not seg:
+                            errs.add(f"maamar({mid}).self_ref({srid})", f"Invalid seg_index {sri}")
+                            continue
+                        anc = sr["source_anchor"]
+                        cs_s, ce_s = anc["char_start"], anc["char_end"]
+                        if cs_s < sr_prev_by_seg.get(sri, 0):
+                            errs.add(f"maamar({mid}).self_ref({srid})", f"Overlapping self_ref span [{cs_s}:{ce_s}] in seg {sri}")
+                        sr_prev_by_seg[sri] = max(sr_prev_by_seg.get(sri, 0), ce_s)
+                        sliced_sr = seg["source_raw"][cs_s:ce_s]
+                        if sliced_sr != anc["exact_text"]:
+                            errs.add(f"maamar({mid}).self_ref({srid})", f"Self-ref anchor [{cs_s}:{ce_s}]='{sliced_sr}' != '{anc['exact_text']}'")
+                        seg_subs = (seg.get("editorial") or {}).get("sub_segments", [])
+                        if seg_subs and not any(sb["raw_start"] <= cs_s and ce_s <= sb["raw_end"] for sb in seg_subs):
+                            errs.add(f"maamar({mid}).self_ref({srid})", f"Self-ref anchor [{cs_s}:{ce_s}] crosses sub_segment boundary")
+                        if sr.get("target_maamar_id"):
+                            total_delayed_target_mids.append((mid, srid, sr["target_maamar_id"]))
 
                     shard_cit_ids = {c["citation_id"] for c in maamar["citations"]}
                     for cit in maamar["citations"]:
@@ -726,6 +781,10 @@ def main() -> int:
                 if occ.get("parallel_id") and occ["parallel_id"] not in all_parallels_by_id:
                     errs.add(f"graph.halacha({hlb.get('bridge_id')})", f"Unknown parallel_id {occ['parallel_id']}")
 
+    for mid, srid, t_mid in total_delayed_target_mids:
+        if t_mid not in maamarim_by_id:
+            errs.add(f"maamar({mid}).self_ref({srid})", f"Unknown target_maamar_id '{t_mid}'")
+
     if corpus_voc_tokens > 0 and (corpus_pointed_tokens / corpus_voc_tokens) < 0.97:
         errs.add(
             "corpus.nikud",
@@ -748,6 +807,8 @@ def main() -> int:
     print(f"  Reverse source entries:   {len(indexed_refs)}")
     print(f"  Audit records checked:    {len(audits_by_id)}")
     print(f"  Rashei Tevos verified:    {total_rt_entries}")
+    print(f"  Extra-anchor excerpts:    {total_extra_excerpts}")
+    print(f"  Self-references verified: {total_self_refs}")
     print(f"  Vocalizable coverage:     {corpus_pointed_tokens}/{corpus_voc_tokens} ({corpus_pointed_tokens / max(1, corpus_voc_tokens):.2%})")
     return 0
 

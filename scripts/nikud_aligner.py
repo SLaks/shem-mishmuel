@@ -10,6 +10,7 @@ from typing import Any
 
 HEBREW_LETTER_RE = re.compile(r"[\u05D0-\u05EA]")
 ALL_DIACRITICS_RE = re.compile(r"[\u0591-\u05C7]")
+MAQAF_SEP_RE = re.compile(r"[\u05BE\u05C0\u05C3]")
 CANTILLATION_AND_META_RE = re.compile(r"[\u0591-\u05AF\u05BD\u05BE\u05BF\u05C0\u05C3-\u05C6]")
 VOWEL_ONLY_RE = re.compile(r"[\u05B0-\u05BB\u05C7]")
 ANY_NIKUD_RE = re.compile(r"[\u05B0-\u05BC\u05C1\u05C2\u05C7]")
@@ -66,6 +67,13 @@ def strip_nikud(s: str) -> str:
 def clean_dicta_option(opt: str) -> str:
     """Remove Dicta pipe markers and non-nikud cantillation/meteg marks."""
     return CANTILLATION_AND_META_RE.sub("", opt.replace("|", ""))
+
+
+def clean_sefaria_for_alignment(text: str) -> str:
+    """Normalize Masoretic maqaf/paseq/sof-pasuq into spaces BEFORE stripping cantillation."""
+    spaced = MAQAF_SEP_RE.sub(" ", text or "")
+    cleaned = CANTILLATION_AND_META_RE.sub("", spaced.replace("|", ""))
+    return re.sub(r"\s+", " ", cleaned).strip()
 
 
 def normalize_geresh(tok: str) -> str:
@@ -238,6 +246,34 @@ def _merge_vav_marks(m1: str, m2: str) -> str:
     return "".join(all_m)
 
 
+def _sanitize_double_vowels(clusters: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    """
+    Remove illegal multiple vowel marks on a single Hebrew consonant while preserving
+    legitimate non-vowel diacritics (dagesh/dechiq such as רֹּאשׁ, shin/sin dots).
+    Also repairs dual -ayim spellings like מִירוּשָׁלִָים -> מִירוּשָׁלַיִם.
+    """
+    out = list(clusters)
+    n = len(out)
+    for i in range(n):
+        c, marks = out[i]
+        if not HEBREW_LETTER_RE.match(c) or not marks:
+            continue
+        vowels = VOWEL_ONLY_RE.findall(marks)
+        if len(vowels) < 2:
+            continue
+        non_vowels = VOWEL_ONLY_RE.sub("", marks)
+        # Dual -ayim pattern: kamatz/patach + chirik before bare yod (e.g. לִָים -> לַיִם)
+        if ("\u05B8" in vowels or "\u05B7" in vowels) and "\u05B4" in vowels:
+            if i + 1 < n and out[i + 1][0] == "י" and not VOWEL_ONLY_RE.search(out[i + 1][1]):
+                out[i] = (c, non_vowels + "\u05B7")
+                out[i + 1] = ("י", out[i + 1][1] + "\u05B4")
+                continue
+        non_shva = [v for v in vowels if v != "\u05B0"]
+        chosen_v = non_shva[0] if non_shva else vowels[0]
+        out[i] = (c, non_vowels + chosen_v)
+    return out
+
+
 def project_nikud_onto_raw(raw_token: str, pointed_token: str) -> str | None:
     """
     Transfer nikud marks from pointed_token onto raw_token without mutating a single consonant.
@@ -254,7 +290,8 @@ def project_nikud_onto_raw(raw_token: str, pointed_token: str) -> str | None:
     r_chars = [c for c, _ in r_cl]
     # Fast exact path
     if r_chars == [c for c, _ in p_cl]:
-        cand = "".join(rc + (pm if pm else rm) for (rc, rm), (_, pm) in zip(r_cl, p_cl))
+        exact_cl = _sanitize_double_vowels([(rc, pm if pm else rm) for (rc, rm), (_, pm) in zip(r_cl, p_cl)])
+        cand = "".join(rc + mk for rc, mk in exact_cl)
         if has_vowel(cand) and strip_nikud(cand) == strip_nikud(raw_token) and matches_printer_vowels(raw_token, cand):
             return cand
 
@@ -433,6 +470,7 @@ def project_nikud_onto_raw(raw_token: str, pointed_token: str) -> str | None:
             else:
                 return None
 
+    out_clusters = _sanitize_double_vowels(out_clusters)
     cand = "".join(c + mk for c, mk in out_clusters)
     if not has_vowel(cand):
         return None
@@ -441,6 +479,82 @@ def project_nikud_onto_raw(raw_token: str, pointed_token: str) -> str | None:
     if not matches_printer_vowels(raw_token, cand):
         return None
     return cand
+
+
+def _vocalize_single_proclitic(proclitic: str, stem_clusters: list[tuple[str, str]]) -> str | None:
+    """Vocalize a single Hebrew proclitic (ש/ו/ל/ב/כ/מ/ה/ד) before pointed stem clusters."""
+    if not stem_clusters:
+        return None
+    fc, fm = stem_clusters[0]
+    first_has_shva = "\u05B0" in fm
+    if proclitic == "ש":
+        if "\u05BC" not in fm and fc not in ("א", "ה", "ח", "ע", "ר"):
+            stem_clusters[0] = (fc, "\u05BC" + fm)
+        return "שׁ\u05B6"
+    if proclitic == "ו":
+        if fc == "י" and first_has_shva:
+            stem_clusters[0] = (fc, fm.replace("\u05B0", ""))
+            return "ו\u05B4"
+        if fc in ("ב", "ו", "מ", "פ") or first_has_shva or ("\u05B0" in fm):
+            return "ו\u05BC"
+        return "ו\u05B0"
+    if proclitic in ("ב", "ל", "כ"):
+        base = f"{proclitic}\u05BC" if proclitic in ("ב", "כ") else proclitic
+        if first_has_shva:
+            return base + "\u05B4"
+        return base + "\u05B0"
+    if proclitic == "מ":
+        if fc in ("א", "ה", "ח", "ע", "ר"):
+            return "מ\u05B5"
+        if "\u05BC" not in fm:
+            stem_clusters[0] = (fc, "\u05BC" + fm)
+        return "מ\u05B4"
+    if proclitic == "ה":
+        if fc in ("א", "ה", "ח", "ע", "ר"):
+            return "ה\u05B8"
+        if "\u05BC" not in fm:
+            stem_clusters[0] = (fc, "\u05BC" + fm)
+        return "ה\u05B7"
+    if proclitic == "ד":
+        return "דּ\u05B0"
+    return None
+
+
+def project_proclitic_root_nikud(raw_token: str, pointed_stem: str) -> str | None:
+    """
+    When raw_token has one leading proclitic (ש/ו/ל/ב/כ/מ/ה/ד) absent from pointed_stem
+    (e.g. שהפירו + הֵפֵרוּ -> שֶׁהֵפֵירוּ, ששתל + שָׁתַל -> שֶׁשָּׁתַל), project nikud onto the stem
+    and prepend grammatical nikud on the proclitic while keeping exact consonants.
+    """
+    m = re.match(r"^([^א-ת\u05B0-\u05C7]*)(.+?)([^א-ת'\u05F3\u05B0-\u05C7]*)$", raw_token)
+    if not m:
+        return None
+    lead, core, trail = m.groups()
+    core_cons = strip_nikud(core)
+    if len(core_cons) < 4 or core_cons[0] not in "שולבכמהד":
+        return None
+
+    m_p = re.match(r"^([^א-ת\u05B0-\u05C7]*)(.+?)([^א-ת'\u05F3\u05B0-\u05C7]*)$", clean_dicta_option(pointed_stem))
+    p_core = m_p.group(2) if m_p else clean_dicta_option(pointed_stem)
+
+    # First cluster of `core` is the proclitic (preserving any printer nikud check at end)
+    core_cl = cluster_hebrew(core)
+    if len(core_cl) < 4:
+        return None
+    proclitic_char = core_cl[0][0]
+    sub_raw = "".join(c + mk for c, mk in core_cl[1:])
+    proj_sub = project_nikud_onto_raw(sub_raw, p_core)
+    if proj_sub is None:
+        return None
+
+    stem_cl = cluster_hebrew(proj_sub)
+    p_vocal = _vocalize_single_proclitic(proclitic_char, stem_cl)
+    if not p_vocal:
+        return None
+    out = f"{lead}{p_vocal}{''.join(c + mk for c, mk in stem_cl)}{trail}"
+    if strip_nikud(out) != strip_nikud(raw_token) or not matches_printer_vowels(raw_token, out):
+        return None
+    return out
 
 
 def load_overrides(path: Path) -> dict[str, str]:
@@ -571,6 +685,15 @@ def _run_self_test() -> int:
     assert retruncate_pointed_geresh("הי'", "הָיָה") == "הָיָ'"
     assert retruncate_pointed_geresh("שיהי'", "שֶׁיִּהְיֶה") == "שֶׁיִּהְיֶ'"
     assert retruncate_pointed_geresh("ראי'", "רְאָיָה") == "רְאָיָ'"
+
+    # Maqaf separation, dual -ayim sanitization, Masoretic dechiq preservation, proclitic root projection
+    assert clean_sefaria_for_alignment("אֶת־דִּבָּתָם רָעָה").split() == ["אֶת", "דִּבָּתָם", "רָעָה"]
+    assert project_nikud_onto_raw("מירושלים", "מִירוּשָׁלִָם") == "מִירוּשָׁלַיִם"
+    assert project_nikud_onto_raw("מירושלים", "מִירוּשָׁלִָים") == "מִירוּשָׁלַיִם"
+    assert project_nikud_onto_raw("ראש", "רֹּאשׁ") == "רֹּאשׁ"
+    assert project_proclitic_root_nikud("שהפירו", "הֵפֵרוּ") == "שֶׁהֵפֵירוּ"
+    assert project_proclitic_root_nikud("ששתל", "שָׁתַל") == "שֶׁשָּׁתַל"
+    assert project_proclitic_root_nikud("ונפזר", "נְפַזֵּר") == "וּנְפַזֵּר"
     print("nikud_aligner self-test PASSED (all assertions green).")
     return 0
 

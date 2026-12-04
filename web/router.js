@@ -213,8 +213,10 @@ export function createRouter({ basePath = "" } = {}) {
       seg: null,
       sub: null,
       footnote: null,
+      anchor: null,
       audit: null,
       parallel: null,
+      selfref: null,
       kushya: null,
       mode: "elucidated",
       revealed: [],
@@ -295,9 +297,12 @@ export function createRouter({ basePath = "" } = {}) {
     const rawFootnote = params.get("footnote")?.trim() || "";
     const rawAudit = params.get("audit")?.trim() || "";
     const rawParallel = params.get("parallel")?.trim() || "";
+    const rawSelfref = params.get("selfref")?.trim() || "";
     const footnote = rawFootnote || null;
+    const anchor = footnote ? parsePositiveInt(params.get("anchor")) : null;
     const audit = footnote ? null : rawAudit || null;
     const parallel = footnote || audit ? null : rawParallel || null;
+    const selfref = footnote || audit || parallel ? null : rawSelfref || null;
     const kushya = params.get("kushya")?.trim() || null;
 
     const rawMode = params.get("mode")?.trim() || "elucidated";
@@ -315,8 +320,10 @@ export function createRouter({ basePath = "" } = {}) {
       seg,
       sub,
       footnote,
+      anchor,
       audit,
       parallel,
+      selfref,
       kushya,
       mode,
       revealed,
@@ -365,10 +372,16 @@ export function createRouter({ basePath = "" } = {}) {
 
       if (route.footnote) {
         params.set("footnote", String(route.footnote));
+        const anchorIdx = parsePositiveInt(route.anchor);
+        if (anchorIdx !== null) {
+          params.set("anchor", String(anchorIdx));
+        }
       } else if (route.audit) {
         params.set("audit", String(route.audit));
       } else if (route.parallel) {
         params.set("parallel", String(route.parallel));
+      } else if (route.selfref) {
+        params.set("selfref", String(route.selfref));
       }
       if (route.kushya) {
         params.set("kushya", String(route.kushya));

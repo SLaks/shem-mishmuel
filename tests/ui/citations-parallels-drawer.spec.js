@@ -4,6 +4,7 @@ import {
   RICH_MAAMAR_ID,
   EXT_PROVIDER_MAAMAR_ID,
   VAGUE_ATTR_MAAMAR_ID,
+  flatToc,
   loadMaamar,
 } from "./corpus.js";
 
@@ -103,8 +104,14 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     const hearot = page.getByRole("region", { name: "הערות ומראי מקומות" });
     await expect(hearot.getByText("○ טקסט אינו זמין").first()).toBeVisible();
 
-    await hearot.getByRole("link", { name: /4\..*מהר"ל מפראג/ }).click();
-    await expect(page).toHaveURL(/footnote=4/);
+    const maharalIdx =
+      firstMaamar.citations.findIndex(
+        (c) => c.source_text_available === false && c.display_ref_he.includes('מהר"ל')
+      ) + 1;
+    expect(maharalIdx).toBeGreaterThan(0);
+
+    await hearot.getByRole("link", { name: new RegExp(`${maharalIdx}\\..*מהר"ל מפראג`) }).click();
+    await expect(page).toHaveURL(new RegExp(`footnote=${maharalIdx}`));
 
     const drawer = page.getByRole("dialog", {
       name: /מקור חסר טקסט מלא: מהר"ל מפראג/,
@@ -133,38 +140,57 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
   test("navigates multi-hop citation chains inside drawer and displays vague attribution notes", async ({
     page,
   }) => {
-    await page.goto(`/maamar/${RICH_MAAMAR_ID}?footnote=16`);
+    const brIdx =
+      richMaamar.citations.findIndex(
+        (c) =>
+          c.sefaria_ref === "Bereshit Rabbah 84:7" &&
+          Array.isArray(c.cited_via) &&
+          c.cited_via.length > 0
+      ) + 1;
+    const mkIdx =
+      richMaamar.citations.findIndex((c) =>
+        c.sefaria_ref.startsWith("Matnot Kehunah on Bereshit Rabbah")
+      ) + 1;
+    expect(brIdx).toBeGreaterThan(0);
+    expect(mkIdx).toBeGreaterThan(0);
+
+    await page.goto(`/maamar/${RICH_MAAMAR_ID}?footnote=${brIdx}`);
     await waitForReaderReady(page, richMaamar.title.header_he);
 
-    const drawer16 = page.getByRole("dialog", {
+    const drawerBr = page.getByRole("dialog", {
       name: /עיין בפנים: בראשית רבה פ״ד:ז׳/,
     });
-    await expect(drawer16).toBeVisible();
-    await expect(drawer16.getByText("מובא דרך:")).toBeVisible();
+    await expect(drawerBr).toBeVisible();
+    await expect(drawerBr.getByText("מובא דרך:")).toBeVisible();
 
-    // Click interactive cited_via chip -> jumps to footnote 18
-    await drawer16
+    // Click interactive cited_via chip -> jumps to Matnot Kehunah footnote
+    await drawerBr
       .getByRole("link", { name: /מתנות כהונה על בראשית רבה/ })
       .click();
-    await expect(page).toHaveURL(/footnote=18/);
+    await expect(page).toHaveURL(new RegExp(`footnote=${mkIdx}`));
 
-    const drawer18 = page.getByRole("dialog", {
+    const drawerMk = page.getByRole("dialog", {
       name: /עיין בפנים: מתנות כהונה על בראשית רבה/,
     });
-    await expect(drawer18).toBeVisible();
-    await expect(drawer18.getByText("מקורות פנימיים בקישור זה:")).toBeVisible();
+    await expect(drawerMk).toBeVisible();
+    await expect(drawerMk.getByText("מקורות פנימיים בקישור זה:")).toBeVisible();
     await expect(
-      drawer18.getByRole("link", { name: "בראשית רבה פ״ד:ז׳" })
+      drawerMk.getByRole("link", { name: "בראשית רבה פ״ד:ז׳" })
     ).toBeVisible();
 
-    // Vague attribution note on chanukah-5685-01 citation #6
-    await page.goto(`/maamar/${VAGUE_ATTR_MAAMAR_ID}?footnote=6`);
+    // Vague attribution note on chanukah-5685-01
+    const vagueIdx =
+      vagueMaamar.citations.findIndex((c) => Boolean((c.attribution_note_he || "").trim())) + 1;
+    expect(vagueIdx).toBeGreaterThan(0);
+    const vagueCit = vagueMaamar.citations[vagueIdx - 1];
+
+    await page.goto(`/maamar/${VAGUE_ATTR_MAAMAR_ID}?footnote=${vagueIdx}`);
     await waitForReaderReady(page, vagueMaamar.title.header_he);
     const vagueDrawer = page.getByRole("dialog", { name: /עיין בפנים:/ });
     await expect(vagueDrawer).toBeVisible();
     await expect(vagueDrawer.getByText("זיהוי המקור:")).toBeVisible();
     await expect(
-      vagueDrawer.getByText(vagueMaamar.citations[5].attribution_note_he)
+      vagueDrawer.getByText(vagueCit.attribution_note_he)
     ).toBeVisible();
   });
 
@@ -232,10 +258,17 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     ).toBeHidden();
     await parDrawer.getByRole("button", { name: "סגור" }).click();
 
-    // Open verified citation drawer (#2: בראשית רבה פ״ד:י״ח) and dock side-by-side on desktop (1440x900)
+    // Open verified citation drawer in אות ב׳ and dock side-by-side on desktop (1440x900)
+    const seg2VerifiedIdx =
+      richMaamar.citations.findIndex(
+        (c) => c.seg_index === 2 && c.source_text_available !== false
+      ) + 1;
+    expect(seg2VerifiedIdx).toBeGreaterThan(0);
+
     await page
       .getByRole("region", { name: "אות ב׳" })
-      .getByRole("link", { name: "2", exact: true })
+      .getByRole("link", { name: String(seg2VerifiedIdx), exact: true })
+      .first()
       .click();
     const citDrawer = page.getByRole("dialog", { name: /עיין בפנים:/ });
     await expect(citDrawer).toBeVisible();
@@ -261,5 +294,70 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
       .getByRole("link", { name: "פתח מאמר זה בשם משמואל ←" })
       .click();
     await expect(page).toHaveURL(/\/maamar\/vayeshev-5681-01$/);
+  });
+
+  test("separates adjacent citation superscripts, supports extra_anchor excerpts, highlights vocalized diyuk, and opens inline self-refs", async ({
+    page,
+  }) => {
+    const m5673 = loadMaamar("vayeshev-5673-04");
+    await page.goto("/maamar/vayeshev-5673-04");
+    await waitForReaderReady(page, m5673.title.header_he);
+
+    // Adjacent citation superscripts must remain separated (never concatenated like "1314")
+    const mainText = await page.getByRole("article").innerText();
+    expect(mainText).not.toMatch(/לכלא פשע ולהתם חטאת1\d{3}/);
+
+    // Per-anchor excerpt on extra_anchors (Bereshit Rabbah 44:21 -> ר' יודן / רב הונא)
+    const br44Idx =
+      m5673.citations.findIndex(
+        (c) =>
+          c.sefaria_ref === "Bereshit Rabbah 44:21" &&
+          Array.isArray(c.extra_anchors) &&
+          c.extra_anchors.some((ea) => ea.excerpt_he && ea.excerpt_he.includes("רב הונא"))
+      ) + 1;
+    if (br44Idx > 0) {
+      const brCit = m5673.citations[br44Idx - 1];
+      const aIdx =
+        brCit.extra_anchors.findIndex((ea) => ea.excerpt_he && ea.excerpt_he.includes("רב הונא")) + 1;
+      await page.goto(`/maamar/vayeshev-5673-04?footnote=${br44Idx}&anchor=${aIdx}`);
+      const brDrawer = page.getByRole("dialog", { name: /עיין בפנים: בראשית רבה/ });
+      await expect(brDrawer).toBeVisible();
+      await expect(brDrawer.getByText(/רב הונא/)).toBeVisible();
+    }
+
+    // No bogus Textual Variant on Rashi Gen 37:14:1
+    const rashiIdx =
+      m5673.citations.findIndex((c) => c.sefaria_ref === "Rashi on Genesis 37:14:1") + 1;
+    if (rashiIdx > 0) {
+      await page.goto(`/maamar/vayeshev-5673-04?footnote=${rashiIdx}`);
+      const rashiDrawer = page.getByRole("dialog", { name: /עיין בפנים: רש״י/ });
+      await expect(rashiDrawer).toBeVisible();
+      await expect(rashiDrawer.getByText("הערת נוסח ודיוק:")).toBeHidden();
+    }
+
+    // Nikud-insensitive <mark> highlight inside vocalized Genesis 2:1 excerpt
+    await page.goto(`/maamar/${FIRST_MAAMAR_ID}?footnote=1`);
+    await waitForReaderReady(page, firstMaamar.title.header_he);
+    const firstDrawer = page.getByRole("dialog", { name: /עיין בפנים:/ });
+    await expect(firstDrawer).toBeVisible();
+    await expect(firstDrawer.locator("mark")).toContainText(/וַיְכֻלּוּ/);
+
+    // Inline author self-reference link (כבר ביארנו / כבר דברנו)
+    const srMaamar = flatToc.map((e) => loadMaamar(e.maamar_id)).find((m) => (m.self_refs || []).length > 0);
+    if (srMaamar) {
+      const sr = srMaamar.self_refs[0];
+      await page.goto(`/maamar/${srMaamar.maamar_id}`);
+      await waitForReaderReady(page, srMaamar.title.header_he);
+      const segRegion = page.getByRole("region", { name: new RegExp(`אות `) }).nth(Math.max(0, sr.seg_index - 1));
+      const srLink = segRegion.getByRole("link", { name: new RegExp(sr.source_anchor.exact_text) }).first();
+      await srLink.click();
+      if (sr.target_maamar_id) {
+        await expect(page).toHaveURL(new RegExp(`/maamar/${sr.target_maamar_id}`));
+      } else {
+        const srDrawer = page.getByRole("dialog", { name: /הפניה עצמית בספר:/ });
+        await expect(srDrawer).toBeVisible();
+        await expect(srDrawer.getByText(sr.target_excerpt_he.slice(0, 40))).toBeVisible();
+      }
+    }
   });
 });

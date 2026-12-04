@@ -17,6 +17,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
+import citation_chain_builder as ccb  # noqa: E402
 import external_source_resolver as esr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
@@ -402,7 +403,15 @@ def main() -> int:
                 }
                 if ext_res.get("source_url"):
                     ext_cit_entry["source_url"] = ext_res["source_url"]
-                doc["citations"].append(ext_cit_entry)
+                existing_match = next(
+                    (ex for ex in doc["citations"] if ex["seg_index"] == seg_idx and ccb._should_merge_same_seg_citations(ex, ext_cit_entry)),
+                    None,
+                )
+                if existing_match is not None:
+                    if not (existing_match.get("attribution_note_he") or "").strip():
+                        existing_match["attribution_note_he"] = ext_cit_entry["attribution_note_he"]
+                else:
+                    doc["citations"].append(ext_cit_entry)
                 new_audits.append(
                     {
                         "audit_id": aid,
@@ -555,28 +564,35 @@ def main() -> int:
             conf = 0.92
             counts["accepted_sefaria"] += 1
 
-        doc["citations"].append(
-            {
-                "citation_id": cid,
-                "seg_index": seg_idx,
-                "source_anchor": anc,
-                "category": citation_category_for_ref(sel_ref, sqlite_cat),
-                "citation_mode": cmode,
-                "usage_role": u_role,
-                "display_ref_he": disp_he,
-                "sefaria_ref": sel_ref,
-                "sefaria_url": s_url,
-                "canonical_excerpt_he": excerpt,
-                "attribution_note_he": dec["attribution_note_he"],
-                "diyuk_check": diyuk_obj,
-                "verification": {
-                    "status": ver_status,
-                    "method": "context_free_verifier_agent",
-                    "confidence": conf,
-                    "audit_id": aid,
-                },
-            }
+        new_vag_entry = {
+            "citation_id": cid,
+            "seg_index": seg_idx,
+            "source_anchor": anc,
+            "category": citation_category_for_ref(sel_ref, sqlite_cat),
+            "citation_mode": cmode,
+            "usage_role": u_role,
+            "display_ref_he": disp_he,
+            "sefaria_ref": sel_ref,
+            "sefaria_url": s_url,
+            "canonical_excerpt_he": excerpt,
+            "attribution_note_he": dec["attribution_note_he"],
+            "diyuk_check": diyuk_obj,
+            "verification": {
+                "status": ver_status,
+                "method": "context_free_verifier_agent",
+                "confidence": conf,
+                "audit_id": aid,
+            },
+        }
+        existing_match = next(
+            (ex for ex in doc["citations"] if ex["seg_index"] == seg_idx and ccb._should_merge_same_seg_citations(ex, new_vag_entry)),
+            None,
         )
+        if existing_match is not None:
+            if not (existing_match.get("attribution_note_he") or "").strip():
+                existing_match["attribution_note_he"] = dec["attribution_note_he"]
+            continue
+        doc["citations"].append(new_vag_entry)
 
     for bid in canary_bids:
         meta = blind_meta[bid]

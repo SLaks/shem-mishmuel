@@ -134,10 +134,13 @@ const state = {
   returnTrail: [],
 
   activeDrawerCit: null,
+  activeDrawerAnchorIdx: null,
   activeDrawerFootnoteNum: null,
   activeDrawerAuditId: null,
   activeDrawerParallelId: null,
   activeDrawerParallel: null,
+  activeDrawerSelfRefId: null,
+  activeDrawerSelfRef: null,
   iyunStreamFilter: "all",
   isProvenanceModalOpen: false,
   activeModalType: null, // null | "provenance" | "search" | "print" | "study" | "shortcuts"
@@ -317,6 +320,13 @@ const UI_STRINGS = {
     licensePrefix: "רישיון:",
     modalSourceLicensesHeading: "רישיונות וזכויות מאגרי המקורות:",
     modalSourceItemsCount: (n) => `${n.toLocaleString()} מובאות`,
+    selfRefDrawerTitle: (refUi) => `הפניה עצמית בספר: ${refUi}`,
+    selfRefTargetLabel: "מובא קודם לכן בספר:",
+    selfRefAnchorExcerptLabel: (segG) => `לשון ההפניה בשם משמואל (אות ${segG}):`,
+    selfRefOpenHere: "פתח מאמר זה בשם משמואל ←",
+    selfRefOpenSefaria: "פתח את המאמר המוקדם בספריא ↗",
+    selfRefSameMaamarLabel: "הפניה לפסקה קודמת במאמר זה:",
+    selfRefSharedSourcesLabel: "מקורות משותפים בין המאמרים:",
 
     drawerAuditTitle: "דו״ח אימות עיוור (Context-Free Mashgiach)",
     auditVerifiedFallback: (aid) => `פרטי הביקורת (${aid}) אומתו בהצלחה.`,
@@ -614,6 +624,13 @@ const UI_STRINGS = {
     licensePrefix: "License:",
     modalSourceLicensesHeading: "Source Corpus Licenses & Attribution:",
     modalSourceItemsCount: (n) => `${n.toLocaleString()} items`,
+    selfRefDrawerTitle: (refUi) => `Author Self-Reference: ${refUi}`,
+    selfRefTargetLabel: "Earlier Discourse Excerpt in Shem MiShmuel:",
+    selfRefAnchorExcerptLabel: (_segG, segN) => `Back-Reference Cue (Segment ${segN}):`,
+    selfRefOpenHere: "Open Earlier Discourse in Shem MiShmuel →",
+    selfRefOpenSefaria: "Open Earlier Discourse on Sefaria ↗",
+    selfRefSameMaamarLabel: "Refers to an earlier passage in this discourse:",
+    selfRefSharedSourcesLabel: "Shared Primary Sources:",
 
     drawerAuditTitle: "Context-Free Blind Verification Audit",
     auditVerifiedFallback: (aid) => `Audit record (${aid}) verified.`,
@@ -1640,8 +1657,10 @@ function stepCitationInDrawer(delta) {
       seg: target.seg_index,
       sub: findSubSegForCitation(m, target),
       footnote: String(target._num),
+      anchor: null,
       audit: null,
       parallel: null,
+      selfref: null,
     }),
     { info: { preserveFocus: true } }
   );
@@ -2162,9 +2181,10 @@ function setUiLanguage(lang) {
 
   const drawer = document.getElementById("source-drawer");
   if (drawer && !drawer.classList.contains("hidden")) {
-    if (state.activeDrawerCit) renderCitationDrawer(state.activeDrawerCit);
+    if (state.activeDrawerCit) renderCitationDrawer(state.activeDrawerCit, state.activeDrawerAnchorIdx || 0);
     else if (state.activeDrawerParallel) renderParallelDrawer(state.activeDrawerParallel);
     else if (state.activeDrawerAuditId) renderAuditDrawer(state.activeDrawerAuditId);
+    else if (state.activeDrawerSelfRef) renderSelfRefDrawer(state.activeDrawerSelfRef);
   }
   const modal = document.getElementById("modal-backdrop");
   if (modal && !modal.classList.contains("hidden")) {
@@ -2211,8 +2231,10 @@ function getReaderBaseRoute(overrides = {}) {
     seg: null,
     sub: null,
     footnote: null,
+    anchor: null,
     audit: null,
     parallel: null,
+    selfref: null,
     kushya: null,
     mode: state.studyMode,
     revealed: [],
@@ -2255,8 +2277,10 @@ function getCurrentStateRoute(overrides = {}) {
     seg: state.currentSegIndex,
     sub: state.currentSubSegIndex,
     footnote: state.activeDrawerFootnoteNum ? String(state.activeDrawerFootnoteNum) : null,
+    anchor: state.activeDrawerFootnoteNum ? state.activeDrawerAnchorIdx : null,
     audit: state.activeDrawerAuditId,
     parallel: state.activeDrawerParallelId,
+    selfref: state.activeDrawerSelfRefId,
     kushya: state.highlightedKushyaId,
     revealed: serializeRevealedSet(state.kinyanRevealed),
     modal,
@@ -2271,8 +2295,10 @@ function buildMaamarUrl(
     sub = null,
     kushya = null,
     footnote = null,
+    anchor = null,
     audit = null,
     parallel = null,
+    selfref = null,
     preserveReaderPrefs = true,
   } = {}
 ) {
@@ -2283,8 +2309,10 @@ function buildMaamarUrl(
     sub,
     kushya,
     footnote,
+    anchor,
     audit,
     parallel,
+    selfref,
     mode: preserveReaderPrefs ? state.studyMode : "elucidated",
     revealed: [],
     axis: preserveReaderPrefs ? state.tocAxis : "parsha",
@@ -2576,8 +2604,10 @@ function applyRoute(route, navCtx = {}) {
     const prevSeg = state.currentSegIndex;
     const prevSub = state.currentSubSegIndex;
     const prevFootnote = state.activeDrawerFootnoteNum ? String(state.activeDrawerFootnoteNum) : null;
+    const prevAnchor = state.activeDrawerAnchorIdx;
     const prevAudit = state.activeDrawerAuditId;
     const prevParallel = state.activeDrawerParallelId;
+    const prevSelfref = state.activeDrawerSelfRefId;
     const prevModal = state.isProvenanceModalOpen ? "provenance" : null;
     const prevKushya = state.highlightedKushyaId;
     const prevMode = state.studyMode;
@@ -2604,8 +2634,10 @@ function applyRoute(route, navCtx = {}) {
       route.seg === prevSeg &&
       route.sub === prevSub &&
       route.footnote === prevFootnote &&
+      (route.anchor || null) === (prevAnchor || null) &&
       route.audit === prevAudit &&
       route.parallel === prevParallel &&
+      route.selfref === prevSelfref &&
       route.modal === prevModal &&
       route.kushya === prevKushya &&
       route.mode === prevMode &&
@@ -2707,8 +2739,10 @@ function applyRoute(route, navCtx = {}) {
 
       const overlayChanged =
         route.footnote !== prevFootnote ||
+        (route.anchor || null) !== (prevAnchor || null) ||
         route.audit !== prevAudit ||
         route.parallel !== prevParallel ||
+        route.selfref !== prevSelfref ||
         route.modal !== prevModal;
       if (overlayChanged) {
         suppressScrollSpyUntil = Math.max(suppressScrollSpyUntil, performance.now() + 350);
@@ -2777,7 +2811,7 @@ function applyRoute(route, navCtx = {}) {
         const numberedCits = getNumberedCitations(state.currentMaamar);
         const cit = resolveCitationParam(numberedCits, route.footnote);
         if (cit) {
-          renderCitationDrawer(cit);
+          renderCitationDrawer(cit, route.anchor || 0);
         } else {
           closeDrawerDom();
         }
@@ -2791,6 +2825,13 @@ function applyRoute(route, navCtx = {}) {
         const parObj = (state.currentMaamar?.parallels || []).find((p) => p.parallel_id === route.parallel);
         if (parObj) {
           renderParallelDrawer(parObj);
+        } else {
+          closeDrawerDom();
+        }
+      } else if (route.selfref) {
+        const srObj = (state.currentMaamar?.self_refs || []).find((s) => s.self_ref_id === route.selfref);
+        if (srObj) {
+          renderSelfRefDrawer(srObj);
         } else {
           closeDrawerDom();
         }
@@ -3192,7 +3233,8 @@ function renderAnnotatedMakorHtml(
   segCitations,
   rangeStart = 0,
   rangeEnd = seg.source_raw.length,
-  buildCitHref = null
+  buildCitHref = null,
+  segSelfRefs = []
 ) {
   const raw = seg.source_raw;
   const pointed = state.showNikud ? seg.source_nikud : seg.source_raw;
@@ -3223,15 +3265,27 @@ function renderAnnotatedMakorHtml(
   const citEndMap = new Map();
   const normCits = [];
   for (const c of segCitations) {
-    const anchorsList = [c.source_anchor, ...(Array.isArray(c.extra_anchors) ? c.extra_anchors : [])].filter(Boolean);
-    for (const anc of anchorsList) {
+    const anchorsList = [c.source_anchor, ...(Array.isArray(c.extra_anchors) ? c.extra_anchors : [])];
+    for (let aIdx = 0; aIdx < anchorsList.length; aIdx++) {
+      const anc = anchorsList[aIdx];
+      if (!anc) continue;
       const cs = Math.max(rStart, Math.min(rEnd, anc.char_start));
       const ce = Math.max(cs, Math.min(rEnd, anc.char_end));
       if (ce <= cs) continue;
-      normCits.push({ cs, ce, cit: c });
+      normCits.push({ cs, ce, cit: c, anchorIdx: aIdx });
       if (!citEndMap.has(ce)) citEndMap.set(ce, []);
-      citEndMap.get(ce).push(c);
+      citEndMap.get(ce).push({ cit: c, anchorIdx: aIdx });
     }
+  }
+
+  const normSelfRefs = [];
+  for (const sr of segSelfRefs || []) {
+    const anc = sr.source_anchor;
+    if (!anc) continue;
+    const cs = Math.max(rStart, Math.min(rEnd, anc.char_start));
+    const ce = Math.max(cs, Math.min(rEnd, anc.char_end));
+    if (ce <= cs) continue;
+    normSelfRefs.push({ cs, ce, sr });
   }
 
   const rawRtSpans = (seg.rashei_tevos || [])
@@ -3294,6 +3348,10 @@ function renderAnnotatedMakorHtml(
     boundSet.add(nc.cs);
     boundSet.add(nc.ce);
   }
+  for (const nsr of normSelfRefs) {
+    boundSet.add(nsr.cs);
+    boundSet.add(nsr.ce);
+  }
   for (const rt of rtSpans) {
     boundSet.add(rt.char_start);
     boundSet.add(rt.char_end);
@@ -3313,7 +3371,7 @@ function renderAnnotatedMakorHtml(
   const resolveCitHref =
     typeof buildCitHref === "function"
       ? buildCitHref
-      : (c) => `?footnote=${encodeURIComponent(c._num)}`;
+      : (c, aIdx = 0) => `?footnote=${encodeURIComponent(c._num)}${aIdx > 0 ? `&anchor=${aIdx}` : ""}`;
 
   let html = "";
   const emitCloseInsertsAt = (pos) => {
@@ -3326,9 +3384,24 @@ function renderAnnotatedMakorHtml(
   };
   const emitSupAt = (pos) => {
     if (!citEndMap.has(pos)) return;
-    for (const c of citEndMap.get(pos)) {
+    const rawList = citEndMap.get(pos);
+    const seenCids = new Set();
+    const entries = [];
+    for (const entry of rawList) {
+      if (seenCids.has(entry.cit.citation_id)) continue;
+      seenCids.add(entry.cit.citation_id);
+      entries.push(entry);
+    }
+    const supLinks = entries.map((entry) => {
+      const c = entry.cit;
+      const aIdx = entry.anchorIdx;
       const refTip = formatRefUi(c.sefaria_ref, c.display_ref_he);
-      html += `<a class="cit-sup" dir="ltr" href="${esc(resolveCitHref(c))}" data-cit-id="${esc(c.citation_id)}" title="${esc(refTip)}">${c._num}</a>`;
+      return `<a class="cit-sup" dir="ltr" href="${esc(resolveCitHref(c, aIdx))}" data-cit-id="${esc(c.citation_id)}" data-anchor-idx="${aIdx}" title="${esc(refTip)}">${c._num}</a>`;
+    });
+    if (supLinks.length > 1) {
+      html += `<span class="cit-sup-group" dir="ltr">${supLinks.join('<span class="cit-sup-sep" aria-hidden="true">, </span>')}</span>`;
+    } else if (supLinks.length === 1) {
+      html += supLinks[0];
     }
   };
 
@@ -3375,10 +3448,13 @@ function renderAnnotatedMakorHtml(
     }
 
     const activeCits = normCits.filter((nc) => nc.cs <= bStart && bEnd <= nc.ce);
+    const activeSr = normSelfRefs.find((nsr) => nsr.cs <= bStart && bEnd <= nsr.ce);
     if (activeCits.length > 0) {
-      const primaryCit = activeCits
+      const primaryPair = activeCits
         .slice()
-        .sort((a, b) => (a.ce - a.cs) - (b.ce - b.cs) || a.cit._num - b.cit._num)[0].cit;
+        .sort((a, b) => (a.ce - a.cs) - (b.ce - b.cs) || a.cit._num - b.cit._num)[0];
+      const primaryCit = primaryPair.cit;
+      const primaryAnchorIdx = primaryPair.anchorIdx;
       const allIds = activeCits.map((nc) => nc.cit.citation_id).join(" ");
       const tipText = activeCits
         .map((nc) => `${nc.cit._num}. ${formatRefUi(nc.cit.sefaria_ref, nc.cit.display_ref_he)}`)
@@ -3387,7 +3463,27 @@ function renderAnnotatedMakorHtml(
         primaryCit.verification?.status === "unconfirmed_marked_circle"
           ? " cit-phrase-unconfirmed"
           : "";
-      innerHtml = `<a class="cit-phrase${unconfClass}" href="${esc(resolveCitHref(primaryCit))}" data-cit-id="${esc(primaryCit.citation_id)}" data-cit-ids="${esc(allIds)}" title="${esc(tipText)}">${innerHtml}</a>`;
+      innerHtml = `<a class="cit-phrase${unconfClass}" href="${esc(resolveCitHref(primaryCit, primaryAnchorIdx))}" data-cit-id="${esc(primaryCit.citation_id)}" data-cit-ids="${esc(allIds)}" data-anchor-idx="${primaryAnchorIdx}" title="${esc(tipText)}">${innerHtml}</a>`;
+    } else if (activeSr) {
+      const sr = activeSr.sr;
+      const targetMid = sr.target_maamar_id && state.tocById[sr.target_maamar_id] ? sr.target_maamar_id : null;
+      const srHref = targetMid
+        ? buildMaamarUrl(targetMid, { seg: sr.target_seg_index || 1 })
+        : router.buildUrl(
+            getReaderBaseRoute({
+              maamarId: state.currentMaamarId,
+              seg: seg.seg_index,
+              selfref: sr.self_ref_id,
+              footnote: null,
+              anchor: null,
+              audit: null,
+              parallel: null,
+              kushya: state.highlightedKushyaId,
+              revealed: serializeRevealedSet(state.kinyanRevealed),
+            })
+          );
+      const badgeHtml = bEnd === activeSr.ce ? '<span class="self-ref-inline-badge" aria-hidden="true">↩</span>' : "";
+      innerHtml = `<a class="self-ref-link" href="${esc(srHref)}" data-selfref-id="${esc(sr.self_ref_id)}" title="${esc(sr.display_ref_he)}">${innerHtml}${badgeHtml}</a>`;
     }
 
     html += innerHtml;
@@ -3585,14 +3681,23 @@ function renderSeferSheet() {
     tier2BySeg[k].push(p);
   }
 
-  const buildCitHref = (c, explicitSubIdx = null) =>
+  const selfRefsBySeg = {};
+  for (const sr of m.self_refs || []) {
+    if (!selfRefsBySeg[sr.seg_index]) selfRefsBySeg[sr.seg_index] = [];
+    selfRefsBySeg[sr.seg_index].push(sr);
+  }
+
+  const buildCitHref = (c, explicitSubIdx = null, anchorIdx = 0) =>
     router.buildUrl(
       getReaderBaseRoute({
         maamarId: m.maamar_id,
         seg: c.seg_index,
         sub: explicitSubIdx ?? findSubSegForCitation(m, c),
         footnote: String(c._num),
+        anchor: anchorIdx > 0 ? anchorIdx : null,
         audit: null,
+        parallel: null,
+        selfref: null,
         kushya: state.highlightedKushyaId,
         revealed: serializeRevealedSet(state.kinyanRevealed),
       })
@@ -3693,6 +3798,7 @@ function renderSeferSheet() {
           ? "highlighted-tirutz"
           : "";
       const segCits = citsBySeg[sIdx] || [];
+      const segSelfRefs = selfRefsBySeg[sIdx] || [];
       const segTier2 = tier2BySeg[sIdx] || [];
       const subSegs =
         !isYearHdr && state.showPunct && Array.isArray(seg.editorial?.sub_segments) && seg.editorial.sub_segments.length >= 2
@@ -3711,12 +3817,16 @@ function renderSeferSheet() {
               const allSpans = [c.source_anchor, ...(Array.isArray(c.extra_anchors) ? c.extra_anchors : [])].filter(Boolean);
               return allSpans.some((a) => a.char_start >= sub.raw_start && a.char_end <= sub.raw_end);
             });
+            const subSelfRefs = segSelfRefs.filter(
+              (sr) => sr.source_anchor?.char_start >= sub.raw_start && sr.source_anchor?.char_end <= sub.raw_end
+            );
             const subMakorHtml = renderAnnotatedMakorHtml(
               seg,
               subCits,
               sub.raw_start,
               sub.raw_end,
-              (c) => buildCitHref(c, sub.sub_index)
+              (c, aIdx = 0) => buildCitHref(c, sub.sub_index, aIdx),
+              subSelfRefs
             );
             const isActiveSub = state.currentSegIndex === sIdx && state.currentSubSegIndex === sub.sub_index;
             const marginText = (sub.step_he || seg.step_he || "").trim();
@@ -3742,7 +3852,8 @@ function renderSeferSheet() {
           segCits,
           0,
           seg.source_raw.length,
-          (c) => buildCitHref(c)
+          (c, aIdx = 0) => buildCitHref(c, null, aIdx),
+          segSelfRefs
         );
         const marginText = !isYearHdr ? (seg.step_he || "").trim() : "";
         bodyHtml = `
@@ -4320,10 +4431,13 @@ function fallbackSearchLinksForCit(cit) {
 function renderUnavailableCitationDrawer(cit, unres) {
   hideRtPopover();
   state.activeDrawerCit = cit;
+  state.activeDrawerAnchorIdx = null;
   state.activeDrawerFootnoteNum = cit._num || null;
   state.activeDrawerAuditId = null;
   state.activeDrawerParallelId = null;
   state.activeDrawerParallel = null;
+  state.activeDrawerSelfRefId = null;
+  state.activeDrawerSelfRef = null;
 
   const dict = t();
   const dirAttr = uiDirAttr();
@@ -4578,7 +4692,58 @@ function renderUnavailableCitationDrawer(cit, unres) {
   openDrawerDom(true);
 }
 
-function renderCitationDrawer(cit) {
+function _buildDiyukWordPattern(wordHe) {
+  const letters = Array.from(wordHe.replace(/[\u0591-\u05C7]/g, "").replace(/[^א-ת]/g, ""));
+  if (!letters.length) return "";
+  let pat = "(?:[שמבלכהוד][\\u0591-\\u05C7]*)?";
+  for (let i = 0; i < letters.length; i++) {
+    const ch = letters[i];
+    if (i > 0 && i < letters.length - 1 && (ch === "ו" || ch === "י")) {
+      pat += `(?:[${ch}][\\u0591-\\u05C7]*)?`;
+    } else {
+      pat += `${ch}[\\u0591-\\u05C7]*`;
+      if (i > 0 && i < letters.length - 1) {
+        pat += "(?:[וי][\\u0591-\\u05C7]*)?";
+      }
+    }
+  }
+  return pat;
+}
+
+function highlightDiyukPhrase(rawExcerpt, diyukPhrase) {
+  if (!rawExcerpt || !diyukPhrase) return esc(rawExcerpt || "");
+  const tryCandidates = [];
+  const cleaned = diyukPhrase
+    .replace(/["”״'׳()[\]]/g, " ")
+    .replace(/^\s*(?:לשון|מלשון|תיבת|מלת|מילת|דיוק|הדיוק)\s+/g, "")
+    .trim();
+  if (cleaned) tryCandidates.push(cleaned);
+  const coreOnly = cleaned.split(/\s+(?:מלשון|פירוש|מדוע|שמשמע|כלומר|ואילו|-|–)\s+/)[0]?.trim();
+  if (coreOnly && coreOnly !== cleaned) tryCandidates.push(coreOnly);
+
+  for (const cand of tryCandidates) {
+    const words = cand.split(/\s+/).filter((w) => /[א-ת]/.test(w));
+    if (!words.length) continue;
+    const wordPats = words.slice(0, 6).map(_buildDiyukWordPattern).filter(Boolean);
+    if (!wordPats.length) continue;
+    const sep = '[\\s\\u05BE,.;:"״\'׳()\\-–]+';
+    try {
+      const rx = new RegExp(wordPats.join(sep));
+      const m = rx.exec(rawExcerpt);
+      if (m && m[0]) {
+        const pre = rawExcerpt.slice(0, m.index);
+        const mid = m[0];
+        const post = rawExcerpt.slice(m.index + mid.length);
+        return `${esc(pre)}<mark class="diyuk-mark">${esc(mid)}</mark>${esc(post)}`;
+      }
+    } catch {
+      // ignore invalid regex fallback
+    }
+  }
+  return esc(rawExcerpt);
+}
+
+function renderCitationDrawer(cit, anchorIdx = 0) {
   if (isSourceTextUnavailable(cit)) {
     const unres =
       (cit?.unresolved_source_id && state.unresolvedById[cit.unresolved_source_id]) ||
@@ -4589,11 +4754,15 @@ function renderCitationDrawer(cit) {
   }
 
   hideRtPopover();
+  const normAnchorIdx = Number(anchorIdx) > 0 && cit.extra_anchors?.[Number(anchorIdx) - 1] ? Number(anchorIdx) : 0;
   state.activeDrawerCit = cit;
+  state.activeDrawerAnchorIdx = normAnchorIdx || null;
   state.activeDrawerFootnoteNum = cit._num || null;
   state.activeDrawerAuditId = null;
   state.activeDrawerParallelId = null;
   state.activeDrawerParallel = null;
+  state.activeDrawerSelfRefId = null;
+  state.activeDrawerSelfRef = null;
 
   const dict = t();
   const dirAttr = uiDirAttr();
@@ -4606,11 +4775,14 @@ function renderCitationDrawer(cit) {
   titleEl.setAttribute("dir", uiDir());
   titleEl.textContent = dict.drawerCitTitle(refUi);
 
-  let snippetHtml = esc(cit.canonical_excerpt_he);
-  if (cit.diyuk_check?.diyuk_phrase_he) {
-    const dp = esc(cit.diyuk_check.diyuk_phrase_he);
-    snippetHtml = snippetHtml.replace(dp, `<mark class="diyuk-mark">${dp}</mark>`);
-  }
+  const activeAnchor = normAnchorIdx > 0 ? cit.extra_anchors[normAnchorIdx - 1] : cit.source_anchor;
+  const activeRawExcerpt =
+    (normAnchorIdx > 0 && cit.extra_anchors?.[normAnchorIdx - 1]?.excerpt_he) ||
+    cit.canonical_excerpt_he ||
+    "";
+  const snippetHtml = cit.diyuk_check?.diyuk_phrase_he
+    ? highlightDiyukPhrase(activeRawExcerpt, cit.diyuk_check.diyuk_phrase_he)
+    : esc(activeRawExcerpt);
 
   let otherAppearances = [];
   for (const corp of state.sources?.corpora || []) {
@@ -4639,7 +4811,7 @@ function renderCitationDrawer(cit) {
 
     <div style="margin:0.85rem 0;font-size:0.92rem;color:var(--ink-secondary);">
       <div ${dirAttr} style="font-weight:700;margin-bottom:0.2rem;">${esc(dict.quoteInSmLabel(intToGematria(cit.seg_index), cit.seg_index))}</div>
-      <div dir="rtl">”${esc(cit.source_anchor.exact_text)}“</div>
+      <div dir="rtl">”${esc(activeAnchor.exact_text)}“</div>
     </div>
 
     ${
@@ -4754,8 +4926,11 @@ function renderParallelDrawer(par) {
   state.activeDrawerParallelId = par.parallel_id;
   state.activeDrawerParallel = par;
   state.activeDrawerCit = null;
+  state.activeDrawerAnchorIdx = null;
   state.activeDrawerFootnoteNum = null;
   state.activeDrawerAuditId = null;
+  state.activeDrawerSelfRefId = null;
+  state.activeDrawerSelfRef = null;
 
   const dict = t();
   const dirAttr = uiDirAttr();
@@ -4856,9 +5031,12 @@ function renderAuditDrawer(auditId) {
   hideRtPopover();
   state.activeDrawerAuditId = auditId;
   state.activeDrawerCit = null;
+  state.activeDrawerAnchorIdx = null;
   state.activeDrawerFootnoteNum = null;
   state.activeDrawerParallelId = null;
   state.activeDrawerParallel = null;
+  state.activeDrawerSelfRefId = null;
+  state.activeDrawerSelfRef = null;
 
   const dict = t();
   const dirAttr = uiDirAttr();
@@ -4909,6 +5087,75 @@ function renderAuditDrawer(auditId) {
   openDrawerDom(false);
 }
 
+function renderSelfRefDrawer(sr) {
+  if (!sr) return;
+  document.getElementById("source-drawer")?.classList.remove("is-unavailable");
+  hideRtPopover();
+  state.activeDrawerSelfRefId = sr.self_ref_id;
+  state.activeDrawerSelfRef = sr;
+  state.activeDrawerCit = null;
+  state.activeDrawerAnchorIdx = null;
+  state.activeDrawerFootnoteNum = null;
+  state.activeDrawerAuditId = null;
+  state.activeDrawerParallelId = null;
+  state.activeDrawerParallel = null;
+
+  const dict = t();
+  const dirAttr = uiDirAttr();
+  const titleEl = document.getElementById("drawer-title");
+  titleEl.setAttribute("dir", uiDir());
+  titleEl.textContent = dict.selfRefDrawerTitle(sr.display_ref_he || sr.target_unit_ref);
+
+  const targetMid = sr.target_maamar_id && state.tocById[sr.target_maamar_id] ? sr.target_maamar_id : null;
+  const internalHref = targetMid ? buildMaamarUrl(targetMid, { seg: sr.target_seg_index || 1 }) : "";
+  const extUrl = safeHttpUrl(sr.sefaria_url);
+  const segG = intToGematria(sr.seg_index);
+  const shared = Array.isArray(sr.shared_source_refs) ? sr.shared_source_refs : [];
+
+  document.getElementById("drawer-body").innerHTML = `
+    <div ${dirAttr} style="margin-bottom:0.9rem;display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;">
+      <span class="occ-chip" dir="rtl">${esc(sr.display_ref_he)}</span>
+      <span class="seg-role-tag" ${dirAttr}>${esc(dict.methodBlindAgent)}</span>
+    </div>
+
+    <div ${dirAttr} style="font-weight:700;margin-bottom:0.35rem;font-size:0.92rem;">
+      ${esc(sr.cue_kind === "same_maamar" ? dict.selfRefSameMaamarLabel : dict.selfRefTargetLabel)}
+    </div>
+    <div class="iyun-quote" dir="rtl" style="font-size:1.08rem;line-height:1.85;">
+      ${esc(sr.target_excerpt_he)}
+    </div>
+
+    <div style="margin:0.85rem 0;font-size:0.92rem;color:var(--ink-secondary);">
+      <div ${dirAttr} style="font-weight:700;margin-bottom:0.2rem;">${esc(dict.selfRefAnchorExcerptLabel(segG, sr.seg_index))}</div>
+      <div dir="rtl">”${esc(sr.source_anchor?.exact_text || "")}“</div>
+    </div>
+
+    ${
+      shared.length
+        ? `<div class="citation-chain-bar" ${dirAttr} style="margin-bottom:0.9rem;">
+             <span class="chain-role-lbl">${esc(dict.selfRefSharedSourcesLabel)}</span>
+             ${shared.map((s) => `<span class="chain-chip" dir="ltr">${esc(s)}</span>`).join("")}
+           </div>`
+        : ""
+    }
+
+    <div ${dirAttr} style="margin:1.1rem 0;display:flex;gap:0.55rem;flex-wrap:wrap;">
+      ${
+        internalHref
+          ? `<a class="kinyan-reveal-btn" ${dirAttr} href="${esc(internalHref)}">${esc(dict.selfRefOpenHere)}</a>`
+          : ""
+      }
+      ${
+        extUrl
+          ? `<a class="subtle-btn ext-link" ${dirAttr} href="${esc(extUrl)}" target="_blank" rel="noopener">${esc(dict.selfRefOpenSefaria)}</a>`
+          : ""
+      }
+    </div>
+  `;
+
+  openDrawerDom(false);
+}
+
 function openDrawerDom(isCitation = false) {
   const drawer = document.getElementById("source-drawer");
   const backdrop = document.getElementById("drawer-backdrop");
@@ -4923,10 +5170,13 @@ function openDrawerDom(isCitation = false) {
 
 function closeDrawerDom() {
   state.activeDrawerCit = null;
+  state.activeDrawerAnchorIdx = null;
   state.activeDrawerFootnoteNum = null;
   state.activeDrawerAuditId = null;
   state.activeDrawerParallelId = null;
   state.activeDrawerParallel = null;
+  state.activeDrawerSelfRefId = null;
+  state.activeDrawerSelfRef = null;
   const drawer = document.getElementById("source-drawer");
   drawer.classList.add("hidden");
   drawer.classList.remove("is-unavailable");
@@ -6231,7 +6481,7 @@ function bindGlobalEvents() {
 
   const closeDrawerByNav = () => {
     router.navigate(
-      getCurrentStateRoute({ footnote: null, audit: null, parallel: null }),
+      getCurrentStateRoute({ footnote: null, anchor: null, audit: null, parallel: null, selfref: null }),
       { info: { preserveFocus: true } }
     );
   };
@@ -6368,7 +6618,7 @@ function bindGlobalEvents() {
       closeMobileControls({ restoreFocus: true });
       if (state.isProvenanceModalOpen || state.activeModalType) {
         closeModalByNav();
-      } else if (state.activeDrawerCit || state.activeDrawerAuditId || state.activeDrawerParallelId) {
+      } else if (state.activeDrawerCit || state.activeDrawerAuditId || state.activeDrawerParallelId || state.activeDrawerSelfRefId) {
         closeDrawerByNav();
       }
     }
@@ -6398,14 +6648,40 @@ function bindGlobalEvents() {
         clearTimeout(previewTimer);
         previewTimer = setTimeout(() => {
           const cid = citTarget.dataset.citId;
+          const aIdx = Number(citTarget.dataset.anchorIdx || 0);
           const cit = (state.currentMaamar.citations || []).find((c) => c.citation_id === cid);
           if (!cit) return;
           const refUi = formatRefUi(cit.sefaria_ref, cit.display_ref_he);
+          const rawEx =
+            (aIdx > 0 && cit.extra_anchors?.[aIdx - 1]?.excerpt_he) ||
+            cit.canonical_excerpt_he ||
+            "";
+          let trimmedEx = rawEx;
+          if (trimmedEx.length > 320) {
+            const sp = trimmedEx.lastIndexOf(" ", 320);
+            trimmedEx = `${trimmedEx.slice(0, sp > 180 ? sp : 320)}…`;
+          }
           const snippet = isSourceTextUnavailable(cit)
             ? t().hearaUnavailableHint
-            : (cit.canonical_excerpt_he || "").slice(0, 220);
+            : trimmedEx;
           previewPop.innerHTML = `<div class="preview-popover-title" ${uiDirAttr()}>${esc(refUi)}</div><div class="preview-popover-body" dir="rtl">${esc(snippet)}</div>`;
           const r = citTarget.getBoundingClientRect();
+          previewPop.style.left = `${Math.max(12, Math.min(window.innerWidth - 372, r.left))}px`;
+          previewPop.style.top = `${Math.max(66, r.top - 105)}px`;
+          previewPop.classList.remove("hidden");
+        }, 200);
+      }
+      const srTarget = e.target.closest?.(".self-ref-link[data-selfref-id]");
+      if (srTarget && state.currentMaamar && previewPop) {
+        clearTimeout(previewTimer);
+        previewTimer = setTimeout(() => {
+          const srid = srTarget.dataset.selfrefId;
+          const sr = (state.currentMaamar.self_refs || []).find((s) => s.self_ref_id === srid);
+          if (!sr) return;
+          const rawEx = sr.target_excerpt_he || "";
+          const snippet = rawEx.length > 260 ? `${rawEx.slice(0, 260)}…` : rawEx;
+          previewPop.innerHTML = `<div class="preview-popover-title" ${uiDirAttr()}>${esc(sr.display_ref_he)}</div><div class="preview-popover-body" dir="rtl">${esc(snippet)}</div>`;
+          const r = srTarget.getBoundingClientRect();
           previewPop.style.left = `${Math.max(12, Math.min(window.innerWidth - 372, r.left))}px`;
           previewPop.style.top = `${Math.max(66, r.top - 105)}px`;
           previewPop.classList.remove("hidden");
@@ -6422,7 +6698,7 @@ function bindGlobalEvents() {
 
     sheetEl.addEventListener("pointerout", (e) => {
       if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
-      if (e.target.closest?.(".cit-phrase[data-cit-id], .cit-sup[data-cit-id], .heara-item[data-cit-id]")) {
+      if (e.target.closest?.(".cit-phrase[data-cit-id], .cit-sup[data-cit-id], .heara-item[data-cit-id], .self-ref-link[data-selfref-id]")) {
         hidePreview();
       }
       const fromTrigger = e.target.closest?.(".rt-abbr, .term-gloss");

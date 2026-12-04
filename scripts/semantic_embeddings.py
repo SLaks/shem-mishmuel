@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import re
 import sqlite3
 import sys
@@ -38,8 +39,50 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
+REGISTRY_PATH = ROOT / "local_db" / "authority_cues_registry.json"
 MODEL_NAME = "intfloat/multilingual-e5-small"
 EMBED_DIM = 384
+
+PRIORITY_CITATION_CORE_PREFIXES: tuple[str, ...] = (
+    "Kuzari%",
+    "Tikkunei Zohar%",
+    "Ner Mitzvah%",
+    "Netzach Yisrael%",
+    "Gevurot Hashem%",
+    "Tiferet Yisrael%",
+    "Chiddushei Aggadot%",
+    "Chidushei Aggadot%",
+    "Gur Aryeh%",
+    "Be'er HaGolah%",
+    "Derech Chaim%",
+    "Or Chadash%",
+    "Netivot Olam%",
+    "Sefer Yetzirah%",
+    "Bereshit Rabbah%",
+    "Shemot Rabbah%",
+    "Vayikra Rabbah%",
+    "Bamidbar Rabbah%",
+    "Devarim Rabbah%",
+    "Midrash Tanchuma%",
+    "Pesikta%",
+    "Pirkei DeRabbi Eliezer%",
+    "Sha'ar HaPesukim%",
+    "Sha'ar HaGilgulim%",
+    "Sha'ar HaKavanot%",
+    "Pri Etz Chaim%",
+    "Etz Chaim%",
+    "Likkutei Moharan%",
+    "Kedushat Levi%",
+    "Bnei Yissaschar%",
+    "Sefat Emet%",
+    "Ohr HaChaim%",
+    "Alshich%",
+    "Kli Yakar%",
+    "Beit Yaakov%",
+    "Mei HaShiloach%",
+    "Peri Tzadik%",
+)
+PRIORITY_CITATION_ZOHAR_PREFIXES: tuple[str, ...] = ("Zohar%",)
 
 HTML_RE = re.compile(r"<[^>]+>")
 NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
@@ -724,22 +767,324 @@ def search_citation_rescue_dense(
     return [pair for _sc, pair in ranked]
 
 
+def _load_priority_citation_prefixes(include_zohar: bool = True) -> list[str]:
+    prefixes: list[str] = list(PRIORITY_CITATION_CORE_PREFIXES)
+    if REGISTRY_PATH.exists():
+        try:
+            reg = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
+            for ent in reg.get("authorities", []):
+                if ent.get("status") == "non_source":
+                    continue
+                for pref in ent.get("sefaria_book_prefixes", []):
+                    p = str(pref or "").strip()
+                    if p and p not in prefixes and (include_zohar or not p.startswith("Zohar")):
+                        prefixes.append(p)
+        except Exception:
+            pass
+    if include_zohar:
+        for zp in PRIORITY_CITATION_ZOHAR_PREFIXES:
+            if zp not in prefixes:
+                prefixes.append(zp)
+    return prefixes
+
+
+def ensure_clean_fts_maqaf(con: sqlite3.Connection) -> int:
+    """Verify segments.he_consonants has zero maqaf-glued words; rebuild FTS5 if needed."""
+    glued = con.execute(
+        "SELECT COUNT(*) FROM segments WHERE he_consonants LIKE '%\u05BE%' OR he_consonants LIKE '%\u05C0%' OR he_consonants LIKE '%\u05C3%'"
+    ).fetchone()[0]
+    if glued == 0:
+        return 0
+    rows = con.execute(
+        "SELECT rowid, he_text FROM segments WHERE he_consonants LIKE '%\u05BE%' OR he_consonants LIKE '%\u05C0%' OR he_consonants LIKE '%\u05C3%'"
+    ).fetchall()
+    updates = []
+    for rid, htxt in rows:
+        s = re.sub(r"[\u05BE\u05C0\u05C3\u05C6]", " ", str(htxt or ""))
+        s = NIKUD_RE.sub("", s)
+        s = re.sub(r"[^\u05D0-\u05EA\s]", " ", s)
+        s = re.sub(r"\s+", " ", s).strip()
+        updates.append((s, rid))
+    con.executemany("UPDATE segments SET he_consonants=? WHERE rowid=?", updates)
+    con.execute("INSERT INTO segments_fts(segments_fts) VALUES('rebuild')")
+    con.commit()
+    return len(updates)
+
+
+def _select_citation_work_tasks(
+    con: sqlite3.Connection,
+    *,
+    include_zohar: bool = True,
+) -> list[tuple[str, str, str, str, str, bool]]:
+    """
+    Select unembedded priority citation works (100% coverage, bypassing stream/work caps)
+    plus missing `passage_embeddings_chunks` for `shem_mishmuel_corpus` and long citation works.
+    Returns `(source_table, ref_key, stream, work_key, clean_text, allow_multi_chunk)`.
+    """
+    existing_base = {(r[0], r[1]) for r in con.execute("SELECT source_table, ref_key FROM passage_embeddings")}
+    existing_chunks = {(r[0], r[1]) for r in con.execute("SELECT DISTINCT source_table, ref_key FROM passage_embeddings_chunks")}
+    tasks: list[tuple[str, str, str, str, str, bool]] = []
+    seen_task: set[tuple[str, str]] = set()
+
+    # 1. Chunks for all 2,722 shem_mishmuel_corpus units (so long discourses are chunk-searchable)
+    if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='shem_mishmuel_corpus'").fetchone():
+        for u_ref, sec_title, he_text in con.execute(
+            "SELECT unit_ref, section_title_he, he_text FROM shem_mishmuel_corpus ORDER BY unit_ref"
+        ):
+            k = ("shem_mishmuel_corpus", u_ref)
+            if k in existing_base and k in existing_chunks:
+                continue
+            ct = clean_passage_text(he_text, max_chars=2400)
+            if len(ct.split()) >= 12:
+                tasks.append((
+                    "shem_mishmuel_corpus",
+                    u_ref,
+                    "intra_shem_mishmuel",
+                    normalize_work_key(sec_title or "shem_mishmuel"),
+                    ct,
+                    True,
+                ))
+                seen_task.add(k)
+
+    # 2. Priority citation works in segments (core works first, Zohar last)
+    prefixes = _load_priority_citation_prefixes(include_zohar=include_zohar)
+    core_set = set(PRIORITY_CITATION_CORE_PREFIXES)
+    for pref in prefixes:
+        is_zohar = pref.startswith("Zohar")
+        rows = con.execute(
+            "SELECT sefaria_ref, book_he, intellectual_stream, word_count, he_text FROM segments WHERE sefaria_ref LIKE ? AND word_count >= 8 ORDER BY sefaria_ref",
+            (pref,),
+        ).fetchall()
+        for sref, bk_he, stream, wc, he_text in rows:
+            k = ("segments", sref)
+            if k in seen_task:
+                continue
+            need_base = k not in existing_base
+            need_chunks = (not is_zohar) and (pref in core_set or wc >= 150) and (k not in existing_chunks)
+            if not need_base and not need_chunks:
+                continue
+            ct = clean_passage_text(he_text, max_chars=1800 if not is_zohar else 540, strip_boilerplate=False)
+            if len(ct.split()) < 6:
+                continue
+            tasks.append((
+                "segments",
+                sref,
+                stream or "kabbalah_rishonim",
+                normalize_work_key(bk_he or sref),
+                ct,
+                not is_zohar,
+            ))
+            seen_task.add(k)
+
+    return tasks
+
+
+def cmd_build_citation_works(batch_size: int = 96, include_zohar: bool = True) -> int:
+    """Embed 100% of priority cited works and chunked long passages for citation & self-ref rescue."""
+    if not DB_PATH.exists():
+        raise FileNotFoundError(f"Missing SQLite database: {DB_PATH}")
+    np, torch, _st = _import_ml()
+    con = sqlite3.connect(str(DB_PATH))
+    con.execute("PRAGMA journal_mode=WAL")
+    con.execute("PRAGMA synchronous=NORMAL")
+    ensure_embeddings_table(con)
+    fixed_maqaf = ensure_clean_fts_maqaf(con)
+    if fixed_maqaf:
+        print(f"Fixed {fixed_maqaf} maqaf-contaminated segments.he_consonants rows and rebuilt segments_fts.", flush=True)
+
+    tasks = _select_citation_work_tasks(con, include_zohar=include_zohar)
+    if not tasks:
+        print("All priority citation works & chunks already embedded.", flush=True)
+        compute_stream_centroids(con)
+        con.close()
+        return 0
+
+    chunk_tasks: list[tuple[str, str, int, str, str, str]] = []
+    for stbl, rkey, strm, wkey, ctext, allow_multi in tasks:
+        if allow_multi:
+            wins = split_sliding_word_chunks(ctext, window_words=140, stride_words=45)
+        else:
+            wins = [ctext[:540]]
+        for cidx, wtxt in enumerate(wins):
+            chunk_tasks.append((stbl, rkey, cidx, strm, wkey, wtxt))
+
+    # Sort non-Zohar core tasks before Zohar while keeping short-to-long batching inside groups
+    chunk_tasks.sort(key=lambda r: (1 if r[1].startswith("Zohar") else 0, len(r[5])))
+    print(f"Encoding {len(tasks)} priority passages ({len(chunk_tasks)} chunks) using {MODEL_NAME}...", flush=True)
+    model = _load_model(local_files_only=True)
+
+    t0 = time.time()
+    chunk_commit = 2000
+    done = 0
+    for i in range(0, len(chunk_tasks), batch_size):
+        batch = chunk_tasks[i : i + batch_size]
+        texts = ["passage: " + row[5] for row in batch]
+        with torch.inference_mode():
+            vecs = model.encode(texts, batch_size=batch_size, normalize_embeddings=True, show_progress_bar=False)
+        vecs_f16 = np.asarray(vecs, dtype=np.float16)
+
+        base_rows = [
+            (row[0], row[1], row[3], row[4], vecs_f16[j].tobytes())
+            for j, row in enumerate(batch)
+            if row[2] == 0
+        ]
+        if base_rows:
+            con.executemany(
+                "INSERT OR REPLACE INTO passage_embeddings(source_table, ref_key, stream, work_key, vec) VALUES (?, ?, ?, ?, ?)",
+                base_rows,
+            )
+        chunk_rows = [
+            (row[0], row[1], row[2], row[3], row[4], vecs_f16[j].tobytes())
+            for j, row in enumerate(batch)
+        ]
+        con.executemany(
+            "INSERT OR REPLACE INTO passage_embeddings_chunks(source_table, ref_key, chunk_idx, stream, work_key, vec) VALUES (?, ?, ?, ?, ?, ?)",
+            chunk_rows,
+        )
+        done += len(batch)
+        if done % chunk_commit < batch_size or done == len(chunk_tasks):
+            con.commit()
+            elapsed = time.time() - t0
+            rate = done / max(0.1, elapsed)
+            eta_s = (len(chunk_tasks) - done) / max(0.1, rate)
+            print(
+                f"  [cite-embed] {done}/{len(chunk_tasks)} chunks ({done / len(chunk_tasks):.1%}) | "
+                f"{rate:.1f} chunk/s | elapsed {elapsed:.1f}s | ETA {eta_s / 60:.1f}m",
+                flush=True,
+            )
+
+    con.commit()
+    compute_stream_centroids(con)
+    con.close()
+    print(f"Completed priority citation embeddings ({done} chunks) in {time.time() - t0:.1f}s.", flush=True)
+    return 0
+
+
+def search_book_scoped_dense(
+    con: sqlite3.Connection,
+    query_he: str,
+    ref_prefixes: list[str],
+    *,
+    top_k: int = 12,
+    min_score: float = 0.68,
+) -> list[tuple[float, str, str]]:
+    """
+    Dense cosine search strictly scoped to candidate book/author prefixes in `passage_embeddings`
+    and `passage_embeddings_chunks`. Returns `[(score, source_table, ref_key)]` descending.
+    """
+    if not ref_prefixes or not has_embeddings(con):
+        return []
+    np, _torch, _st = _import_ml()
+    qvec = encode_queries([query_he])[0]
+
+    like_clauses = " OR ".join("ref_key LIKE ?" for _ in ref_prefixes)
+    params = tuple(p if p.endswith("%") else f"{p}%" for p in ref_prefixes)
+
+    rows_all: list[tuple[str, str, bytes]] = []
+    seen_tables: set[tuple[str, str]] = set()
+    if has_chunk_embeddings(con):
+        c_rows = con.execute(
+            f"SELECT source_table, ref_key, vec FROM passage_embeddings_chunks WHERE source_table IN ('segments', 'external_segments') AND ({like_clauses})",
+            params,
+        ).fetchall()
+        for stbl, rkey, v in c_rows:
+            rows_all.append((stbl, rkey, v))
+            seen_tables.add((stbl, rkey))
+
+    b_rows = con.execute(
+        f"SELECT source_table, ref_key, vec FROM passage_embeddings WHERE source_table IN ('segments', 'external_segments') AND ({like_clauses})",
+        params,
+    ).fetchall()
+    for stbl, rkey, v in b_rows:
+        if (stbl, rkey) not in seen_tables:
+            rows_all.append((stbl, rkey, v))
+
+    if not rows_all:
+        return []
+    mat = np.frombuffer(b"".join(r[2] for r in rows_all), dtype=np.float16).reshape(len(rows_all), EMBED_DIM).astype(np.float32)
+    sims = mat @ qvec
+    best_by_ref: dict[tuple[str, str], float] = {}
+    for idx, sc_raw in enumerate(sims):
+        sc = float(sc_raw)
+        if sc < min_score:
+            continue
+        k = (rows_all[idx][0], rows_all[idx][1])
+        if k not in best_by_ref or sc > best_by_ref[k]:
+            best_by_ref[k] = sc
+    ranked = sorted(((sc, stbl, rkey) for (stbl, rkey), sc in best_by_ref.items()), key=lambda x: -x[0])
+    return ranked[:top_k]
+
+
+def search_shem_mishmuel_dense(
+    con: sqlite3.Connection,
+    query_he: str,
+    *,
+    exclude_ref: str | None = None,
+    allowed_refs: set[str] | None = None,
+    top_k: int = 15,
+    min_score: float = 0.65,
+) -> list[tuple[float, str]]:
+    """Dense cosine search across `shem_mishmuel_corpus` embeddings (base + chunks)."""
+    if not has_embeddings(con):
+        return []
+    np, _torch, _st = _import_ml()
+    qvec = encode_queries([query_he])[0]
+
+    use_tbl = "passage_embeddings_chunks" if has_chunk_embeddings(con) else "passage_embeddings"
+    rows = con.execute(
+        f"SELECT ref_key, vec FROM {use_tbl} WHERE source_table='shem_mishmuel_corpus'"
+    ).fetchall()
+    if use_tbl == "passage_embeddings_chunks":
+        chunked_refs = {r[0] for r in rows}
+        base_missing = [
+            r for r in con.execute("SELECT ref_key, vec FROM passage_embeddings WHERE source_table='shem_mishmuel_corpus'")
+            if r[0] not in chunked_refs
+        ]
+        rows.extend(base_missing)
+
+    filtered = [
+        r for r in rows
+        if (not exclude_ref or r[0] != exclude_ref) and (allowed_refs is None or r[0] in allowed_refs)
+    ]
+    if not filtered:
+        return []
+    mat = np.frombuffer(b"".join(r[1] for r in filtered), dtype=np.float16).reshape(len(filtered), EMBED_DIM).astype(np.float32)
+    sims = mat @ qvec
+    best: dict[str, float] = {}
+    for idx, sc_raw in enumerate(sims):
+        sc = float(sc_raw)
+        if sc < min_score:
+            continue
+        rk = filtered[idx][0]
+        if rk not in best or sc > best[rk]:
+            best[rk] = sc
+    return sorted(((sc, rk) for rk, sc in best.items()), key=lambda x: -x[0])[:top_k]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Build & query local CPU E5 dense embeddings in SQLite")
     grp = ap.add_mutually_exclusive_group(required=True)
     grp.add_argument("--download-model", action="store_true", help="Download intfloat/multilingual-e5-small (needs network)")
     grp.add_argument("--build", action="store_true", help="Encode unembedded SQLite passages using local HF cache")
+    grp.add_argument("--build-citation-works", action="store_true", help="Encode 100% of priority citation works & chunked passages")
     grp.add_argument("--rebuild", action="store_true", help="Rebuild all passage_embeddings & sliding-window chunks cleanly")
     grp.add_argument("--recompute-centroids", action="store_true", help="Recompute stream_centroids from existing passage_embeddings")
     grp.add_argument("--stats", action="store_true", help="Show passage_embeddings row statistics")
+    ap.add_argument("--include-citation-works", action="store_true", help="With --build, also encode priority citation works")
+    ap.add_argument("--no-zohar", action="store_true", help="Exclude main Zohar when running --build-citation-works")
     ap.add_argument("--batch-size", type=int, default=64)
     ap.add_argument("--max-ext-per-work", type=int, default=1200)
     args = ap.parse_args()
 
     if args.download_model:
         return cmd_download_model()
+    if args.build_citation_works:
+        return cmd_build_citation_works(batch_size=max(64, args.batch_size), include_zohar=not args.no_zohar)
     if args.build or args.rebuild:
-        return cmd_build(batch_size=args.batch_size, max_ext_per_work=args.max_ext_per_work, rebuild=args.rebuild)
+        rc = cmd_build(batch_size=args.batch_size, max_ext_per_work=args.max_ext_per_work, rebuild=args.rebuild)
+        if rc == 0 and args.include_citation_works:
+            rc = cmd_build_citation_works(batch_size=max(64, args.batch_size), include_zohar=not args.no_zohar)
+        return rc
     if args.recompute_centroids:
         return cmd_recompute_centroids()
     if args.stats:

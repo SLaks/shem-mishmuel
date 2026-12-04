@@ -30,6 +30,7 @@ CACHE_DIR = LOCAL_DB / "nakdan_ktivmale_cache"
 BATCH_DIR = LOCAL_DB / "nikud_homograph_batches"
 AUTHORED_DIR = LOCAL_DB / "nikud_homograph_authored"
 OVERRIDES_PATH = LOCAL_DB / "rabbinic_nikud_overrides.json"
+CONTEXTUAL_OVERRIDES_PATH = LOCAL_DB / "nikud_contextual_overrides.json"
 
 DICTA_ENDPOINTS = [
     "https://nakdan-u1-0.loadbalancer.dicta.org.il/api",
@@ -38,7 +39,7 @@ DICTA_ENDPOINTS = [
 ]
 
 MAX_CHUNK_CHARS = 2400
-MAX_BATCH_BYTES = 28000
+MAX_BATCH_BYTES = 41500
 
 # Modern doubled-letter spellings present in mavo/step_he context that disambiguate classical single-letter raw spellings
 MODERN_DOUBLED_PAIRS: dict[str, list[str]] = {
@@ -147,13 +148,13 @@ def build_segment_hint(raw_text: str, context_hint_he: str) -> tuple[str, list[d
     return "".join(pieces), records
 
 
-def post_dicta(endpoint: str, text: str, retries: int = 3) -> list[dict[str, Any]]:
+def post_dicta(endpoint: str, text: str, retries: int = 3, addmorph: bool = True) -> list[dict[str, Any]]:
     payload = json.dumps(
         {
             "task": "nakdan",
             "genre": "rabbinic",
             "data": text,
-            "addmorph": False,
+            "addmorph": addmorph,
             "keepqq": True,
             "keepktivmale": True,
             "keepmetagim": False,
@@ -191,7 +192,35 @@ def pick_working_endpoint() -> str:
     raise RuntimeError("No working Dicta Nakdan endpoint reachable.")
 
 
-def map_dicta_to_records(hint_text: str, records: list[dict[str, Any]], dicta_res: list[dict[str, Any]]) -> list[list[str]]:
+def _extract_opt_and_morph(raw_o: Any, span_item: dict[str, Any] | None = None) -> tuple[str, dict[str, str]]:
+    """Extract pointed string and optional Dicta morph/pos/lex metadata from an option entry."""
+    meta: dict[str, str] = {}
+    if isinstance(raw_o, dict):
+        o_str = str(raw_o.get("w") or raw_o.get("word") or raw_o.get("nikud") or "")
+        for k_src, k_dst in (("morph", "morph"), ("pos", "pos"), ("tag", "morph"), ("lex", "lex"), ("lemma", "lex"), ("prefixes", "prefixes")):
+            val = raw_o.get(k_src)
+            if val:
+                meta[k_dst] = str(val)
+        return o_str, meta
+    if isinstance(raw_o, (list, tuple)):
+        o_str = str(raw_o[0]) if raw_o else ""
+        if len(raw_o) > 1 and raw_o[1]:
+            meta["morph"] = str(raw_o[1])
+        if len(raw_o) > 2 and raw_o[2]:
+            meta["lex"] = str(raw_o[2])
+        return o_str, meta
+    if span_item:
+        for k_src in ("morph", "pos", "prefixes", "lex"):
+            if span_item.get(k_src):
+                meta[k_src] = str(span_item[k_src])
+    return str(raw_o), meta
+
+
+def map_dicta_to_records_with_morph(
+    hint_text: str,
+    records: list[dict[str, Any]],
+    dicta_res: list[dict[str, Any]],
+) -> tuple[list[list[str]], list[list[dict[str, str]]]]:
     """Align Dicta response tokens by whitespace-group consonant matching back onto each hint record."""
     groups: list[list[dict[str, Any]]] = []
     cur_g: list[dict[str, Any]] = []
@@ -206,7 +235,6 @@ def map_dicta_to_records(hint_text: str, records: list[dict[str, Any]], dicta_re
                 groups.append(cur_g)
                 cur_g = []
         elif any(ch.isspace() for ch in w):
-            # Split mixed token containing internal whitespace
             parts = re.split(r"(\s+)", w)
             for p in parts:
                 if not p:
@@ -241,34 +269,34 @@ def map_dicta_to_records(hint_text: str, records: list[dict[str, Any]], dicta_re
                     aligned_groups[i1 + k] = groups[j1 + k]
 
     all_tok_opts: list[list[str]] = []
+    all_tok_morph: list[list[dict[str, str]]] = []
     for rec, span_items in zip(records, aligned_groups):
         if na.should_skip_token_nikud(rec["raw_tok"]) or not span_items:
             all_tok_opts.append([])
+            all_tok_morph.append([])
             continue
 
-        # Identify which item(s) inside this whitespace span carry Hebrew options
         opt_indices = [k for k, it in enumerate(span_items) if not it.get("sep") and it.get("options")]
         if len(opt_indices) != 1:
-            # Handle compound words split across options if single main Hebrew piece exists
-            raw_candidates: list[str] = []
+            raw_candidates: list[tuple[str, dict[str, str]]] = []
             if opt_indices:
-                # Reconstruct using top options for non-primary parts and varying primary longest part
                 primary_k = max(opt_indices, key=lambda k: len(span_items[k].get("word", "")))
                 p_opts = span_items[primary_k].get("options", [])
                 for raw_o in p_opts[:6]:
-                    o_str = raw_o[0] if isinstance(raw_o, list) else raw_o
+                    o_str, m_meta = _extract_opt_and_morph(raw_o, span_items[primary_k])
                     parts = []
                     for k, it in enumerate(span_items):
                         if k == primary_k:
-                            parts.append(na.clean_dicta_option(str(o_str)))
+                            parts.append(na.clean_dicta_option(o_str))
                         elif not it.get("sep") and it.get("options"):
-                            top_o = it["options"][0]
-                            parts.append(na.clean_dicta_option(str(top_o[0] if isinstance(top_o, list) else top_o)))
+                            top_o, _ = _extract_opt_and_morph(it["options"][0], it)
+                            parts.append(na.clean_dicta_option(top_o))
                         else:
                             parts.append(it.get("word", ""))
-                    raw_candidates.append("".join(parts))
+                    raw_candidates.append(("".join(parts), m_meta))
             projected: list[str] = []
-            for cand in raw_candidates:
+            proj_morph: list[dict[str, str]] = []
+            for cand, m_meta in raw_candidates:
                 out = (
                     na.retruncate_pointed_geresh(rec["raw_tok"], cand)
                     if rec["is_geresh_exp"]
@@ -276,16 +304,19 @@ def map_dicta_to_records(hint_text: str, records: list[dict[str, Any]], dicta_re
                 )
                 if out and out not in projected:
                     projected.append(out)
+                    proj_morph.append(m_meta)
             all_tok_opts.append(projected)
+            all_tok_morph.append(proj_morph)
             continue
 
         k_idx = opt_indices[0]
         raw_opts = span_items[k_idx].get("options", [])
         projected = []
+        proj_morph = []
         for raw_o in raw_opts[:6]:
-            o_str = raw_o[0] if isinstance(raw_o, list) else raw_o
+            o_str, m_meta = _extract_opt_and_morph(raw_o, span_items[k_idx])
             full_cand = "".join(
-                na.clean_dicta_option(str(o_str)) if k == k_idx else it.get("word", "")
+                na.clean_dicta_option(o_str) if k == k_idx else it.get("word", "")
                 for k, it in enumerate(span_items)
             )
             out = (
@@ -295,12 +326,20 @@ def map_dicta_to_records(hint_text: str, records: list[dict[str, Any]], dicta_re
             )
             if out and out not in projected:
                 projected.append(out)
+                proj_morph.append(m_meta)
         all_tok_opts.append(projected)
+        all_tok_morph.append(proj_morph)
 
-    return all_tok_opts
+    return all_tok_opts, all_tok_morph
 
 
-def cmd_fetch_dicta(limit: int = 0) -> int:
+def map_dicta_to_records(hint_text: str, records: list[dict[str, Any]], dicta_res: list[dict[str, Any]]) -> list[list[str]]:
+    """Backward-compatible wrapper returning aligned candidate option strings per record."""
+    opts, _ = map_dicta_to_records_with_morph(hint_text, records, dicta_res)
+    return opts
+
+
+def cmd_fetch_dicta(limit: int = 0, refresh_morph: bool = False) -> int:
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     endpoint = pick_working_endpoint()
     shard_files = sorted(SHARDS_DIR.rglob("*.json"))
@@ -313,8 +352,15 @@ def cmd_fetch_dicta(limit: int = 0) -> int:
         cpath = CACHE_DIR / f"{doc['maamar_id']}.json"
         if not cpath.exists():
             todo.append((cpath, doc))
+        elif refresh_morph:
+            try:
+                old = json.loads(cpath.read_text(encoding="utf-8"))
+                if int(old.get("schema_version", 1)) < 2:
+                    todo.append((cpath, doc))
+            except Exception:
+                todo.append((cpath, doc))
 
-    print(f"Dicta fetch: {len(shard_files)} shards total, {len(todo)} uncached.")
+    print(f"Dicta fetch: {len(shard_files)} shards total, {len(todo)} to fetch (refresh_morph={refresh_morph}).")
     if not todo:
         return 0
 
@@ -335,7 +381,6 @@ def cmd_fetch_dicta(limit: int = 0) -> int:
             htxt, recs = build_segment_hint(seg["source_raw"], ctx_h)
             seg_payloads.append((seg["seg_index"], htxt, recs))
 
-        # Batch segments up to MAX_CHUNK_CHARS cleanly with "\n\n"
         seg_results: dict[str, Any] = {}
         chunks: list[list[tuple[int, str, list[dict[str, Any]]]]] = []
         cur: list[tuple[int, str, list[dict[str, Any]]]] = []
@@ -354,23 +399,22 @@ def cmd_fetch_dicta(limit: int = 0) -> int:
 
         total_toks = 0
         for ch in chunks:
-            # Try batched call first, aligning whitespace groups across all chunk records
             sep = "\n\n"
             batch_text = sep.join(x[1] for x in ch)
             batch_mapped_ok = False
             try:
-                d_res = post_dicta(endpoint, batch_text)
+                d_res = post_dicta(endpoint, batch_text, addmorph=True)
                 flat_recs: list[dict[str, Any]] = []
                 seg_slices: list[tuple[int, int, int, list[dict[str, Any]]]] = []
                 for s_idx, htxt, recs in ch:
                     st_i = len(flat_recs)
                     flat_recs.extend(recs)
                     seg_slices.append((s_idx, st_i, len(flat_recs), recs))
-                chunk_opts = map_dicta_to_records(batch_text, flat_recs, d_res)
-                # Ensure all non-skipped tokens received at least 95% match rate; else fall back per-segment
+                chunk_opts, chunk_morph = map_dicta_to_records_with_morph(batch_text, flat_recs, d_res)
                 for s_idx, st_i, en_i, recs in seg_slices:
                     seg_opts = chunk_opts[st_i:en_i]
-                    seg_results[str(s_idx)] = {"raw_toks": [r["raw_tok"] for r in recs], "opts": seg_opts}
+                    seg_morph = chunk_morph[st_i:en_i]
+                    seg_results[str(s_idx)] = {"raw_toks": [r["raw_tok"] for r in recs], "opts": seg_opts, "morph": seg_morph}
                     total_toks += len(seg_opts)
                 batch_mapped_ok = True
             except Exception:
@@ -378,12 +422,12 @@ def cmd_fetch_dicta(limit: int = 0) -> int:
 
             if not batch_mapped_ok:
                 for s_idx, htxt, recs in ch:
-                    d_res = post_dicta(endpoint, htxt)
-                    opts = map_dicta_to_records(htxt, recs, d_res)
-                    seg_results[str(s_idx)] = {"raw_toks": [r["raw_tok"] for r in recs], "opts": opts}
+                    d_res = post_dicta(endpoint, htxt, addmorph=True)
+                    opts, morph = map_dicta_to_records_with_morph(htxt, recs, d_res)
+                    seg_results[str(s_idx)] = {"raw_toks": [r["raw_tok"] for r in recs], "opts": opts, "morph": morph}
                     total_toks += len(opts)
 
-        cpath.write_text(json.dumps({"maamar_id": mid, "segments": seg_results}, ensure_ascii=False), encoding="utf-8")
+        cpath.write_text(json.dumps({"maamar_id": mid, "schema_version": 2, "segments": seg_results}, ensure_ascii=False), encoding="utf-8")
         return mid, total_toks
 
     done_cnt = 0
@@ -399,10 +443,167 @@ def cmd_fetch_dicta(limit: int = 0) -> int:
 
 def norm_match_key(tok: str) -> str:
     s = na.strip_nikud(tok).strip(na.PUNCT_TRIM)
-    # Strip internal matres lectionis lightly for citation token matching only
     if len(s) >= 3:
         s = s[0] + s[1:].replace("ו", "").replace("י", "")
     return s
+
+
+def _strip_single_proclitic_key(tok: str) -> str:
+    s = na.strip_nikud(tok).strip(na.PUNCT_TRIM)
+    if len(s) >= 4 and s[0] in "שולבכמהד":
+        s = s[1:]
+    if len(s) >= 3:
+        s = s[0] + s[1:].replace("ו", "").replace("י", "")
+    return s
+
+
+_OVERLAY_STOPWORDS = {"את", "על", "אל", "כל", "כי", "לא", "הוא", "היא", "הם", "אשר", "של", "מן", "גם", "אם", "או"}
+
+
+def _fetch_citation_source_text(
+    cit: dict[str, Any],
+    sqlite_cur: sqlite3.Cursor,
+) -> str:
+    """Fetch canonical vocalized Hebrew text for a verified citation (single ref, range, or external)."""
+    sref = re.sub(r"\s+(\d+)$", r":\1", (cit.get("sefaria_ref") or "").strip())
+    if not sref:
+        return ""
+    prov = cit.get("source_provider") or "sefaria"
+    if prov != "sefaria":
+        erow = sqlite_cur.execute("SELECT he_text FROM external_segments WHERE ext_ref=?", (sref,)).fetchone()
+        if erow and erow[0] and na.has_vowel(erow[0]):
+            return erow[0]
+        ex_c = cit.get("canonical_excerpt_he") or ""
+        return ex_c if na.has_vowel(ex_c) else ""
+
+    row = sqlite_cur.execute("SELECT he_text FROM segments WHERE sefaria_ref=?", (sref,)).fetchone()
+    if row and row[0]:
+        return row[0]
+
+    # Stitch simple verse/halacha ranges like "Genesis 37:2-3"
+    m_rng = re.match(r"^(.+:?)(\d+)-(\d+)$", sref)
+    if m_rng:
+        base_p, s_i, e_i = m_rng.group(1), int(m_rng.group(2)), int(m_rng.group(3))
+        if 0 <= e_i - s_i <= 12:
+            parts = []
+            for k in range(s_i, e_i + 1):
+                r2 = sqlite_cur.execute("SELECT he_text FROM segments WHERE sefaria_ref=?", (f"{base_p}{k}",)).fetchone()
+                if r2 and r2[0]:
+                    parts.append(r2[0])
+            if parts:
+                return " ".join(parts)
+
+    ex_c = cit.get("canonical_excerpt_he") or ""
+    return ex_c if na.has_vowel(ex_c) else ""
+
+
+def _align_anchor_to_sefaria(
+    anchor_indices: list[int],
+    tok_spans: list[tuple[int, int, str]],
+    sef_toks: list[str],
+    is_tanach: bool,
+) -> list[tuple[int, str]]:
+    """
+    Align anchor token indices onto vocalized Sefaria tokens using IDF-weighted windowing
+    and shortest-gap monotonic DP (with 1-word Tanach & single-proclitic stem fallback).
+    """
+    sef_keys = [norm_match_key(w) for w in sef_toks]
+    sef_roots = [_strip_single_proclitic_key(w) for w in sef_toks]
+    raw_toks = [tok_spans[idx][2] for idx in anchor_indices]
+    raw_keys = [norm_match_key(t) for t in raw_toks]
+    raw_roots = [_strip_single_proclitic_key(t) for t in raw_toks]
+
+    if len(anchor_indices) == 1:
+        if not is_tanach or not raw_keys[0]:
+            return []
+        rk, rr = raw_keys[0], raw_roots[0]
+        hits = [st for st, sk in zip(sef_toks, sef_keys) if sk == rk]
+        if not hits and len(na.strip_nikud(raw_toks[0]).strip(na.PUNCT_TRIM)) >= 4:
+            hits = [st for st, sr in zip(sef_toks, sef_roots) if sr == rr]
+        if not hits:
+            return []
+        cands: list[str] = []
+        for st in hits:
+            proj = na.project_nikud_onto_raw(raw_toks[0], st) or na.project_proclitic_root_nikud(raw_toks[0], st)
+            if proj:
+                cands.append(proj)
+        uniq = set(cands)
+        if len(uniq) == 1:
+            return [(anchor_indices[0], hits[0])]
+        return []
+
+    if len(sef_toks) < 2:
+        return []
+
+    # Frequency weights over Sefaria tokens so content words dominate stopwords
+    freq: dict[str, int] = defaultdict(int)
+    for sk in sef_keys:
+        freq[sk] += 1
+    k_weights: dict[str, float] = {}
+    for rk, rt in zip(raw_keys, raw_toks):
+        cons = na.strip_nikud(rt).strip(na.PUNCT_TRIM)
+        if cons in _OVERLAY_STOPWORDS or len(cons) <= 2:
+            k_weights[rk] = 0.15
+        else:
+            k_weights[rk] = 1.0 / (1.0 + 0.45 * max(0, freq.get(rk, 1) - 1))
+
+    # Locate best contiguous window via weighted unigram + ordered bigram hits
+    r_bigrams = {(raw_keys[i], raw_keys[i + 1]) for i in range(len(raw_keys) - 1) if raw_keys[i] and raw_keys[i + 1]}
+    r_set = {k for k in raw_keys if k}
+    win_len = min(len(sef_keys), max(len(raw_keys) + 12, int(len(raw_keys) * 1.4) + 4))
+    best_st = 0
+    best_win_sc = -1.0
+    step = 1 if len(sef_keys) <= 220 else 3
+    for st in range(0, max(1, len(sef_keys) - 1), step):
+        w_sl = sef_keys[st : st + win_len]
+        seen_k = set(w_sl) & r_set
+        uni_sc = sum(k_weights.get(k, 0.4) for k in seen_k)
+        bi_sc = sum(2.5 for i in range(len(w_sl) - 1) if (w_sl[i], w_sl[i + 1]) in r_bigrams)
+        tot = uni_sc + bi_sc
+        if tot > best_win_sc:
+            best_win_sc = tot
+            best_st = st
+
+    if best_win_sc < 0.8:
+        return []
+
+    w_end = min(len(sef_toks), best_st + win_len + 8)
+    sub_sef = sef_toks[best_st:w_end]
+    sub_keys = sef_keys[best_st:w_end]
+    sub_roots = sef_roots[best_st:w_end]
+
+    # Shortest-gap monotonic alignment DP across anchor_indices x sub_sef
+    A, B = len(anchor_indices), len(sub_sef)
+    best_pairs_by_end: dict[tuple[int, int], tuple[float, list[tuple[int, int]]]] = {}
+    for a in range(A):
+        rk, rr = raw_keys[a], raw_roots[a]
+        if not rk:
+            continue
+        w_val = k_weights.get(rk, 0.5)
+        for b in range(B):
+            exact_hit = sub_keys[b] == rk
+            root_hit = (not exact_hit) and len(na.strip_nikud(raw_toks[a]).strip(na.PUNCT_TRIM)) >= 4 and sub_roots[b] == rr
+            if not (exact_hit or root_hit):
+                continue
+            local_sc = (2.0 + w_val) if exact_hit else (1.1 + 0.5 * w_val)
+            best_sc = local_sc
+            best_chain: list[tuple[int, int]] = [(a, b)]
+            for (pa, pb), (psc, pchain) in best_pairs_by_end.items():
+                if pa >= a or pb >= b or (b - pb) > 12 or (a - pa) > 5:
+                    continue
+                adj_bonus = 1.8 if (b - pb == 1 and a - pa == 1) else (-0.25 * (b - pb - 1) - 0.15 * (a - pa - 1))
+                cand_sc = psc + local_sc + adj_bonus
+                if cand_sc > best_sc:
+                    best_sc = cand_sc
+                    best_chain = pchain + [(a, b)]
+            best_pairs_by_end[(a, b)] = (best_sc, best_chain)
+
+    if not best_pairs_by_end:
+        return []
+    top_sc, top_chain = max(best_pairs_by_end.values(), key=lambda x: x[0])
+    if len(top_chain) < 2 and top_sc < 3.0:
+        return []
+    return [(anchor_indices[a], sub_sef[b]) for a, b in top_chain]
 
 
 def overlay_sefaria_citations(
@@ -413,7 +614,7 @@ def overlay_sefaria_citations(
     cur_choices: list[str],
     layer_tags: list[str],
 ) -> None:
-    """Layer 3: overlay pointed Sefaria words inside verified citations[].source_anchor."""
+    """Layer 3: overlay pointed Sefaria words inside verified citations[].source_anchor and extra_anchors."""
     s_idx = seg["seg_index"]
     cits = [
         c for c in doc.get("citations", [])
@@ -422,67 +623,63 @@ def overlay_sefaria_citations(
     if not cits:
         return
 
-    for cit in cits:
-        row = sqlite_cur.execute(
-            "SELECT he_text FROM segments WHERE sefaria_ref=?", (cit["sefaria_ref"],)
-        ).fetchone()
-        if not row:
+    # Apply outer/non-Tanach citations first, then exact Tanach verses on top so Masoretic vowels win
+    cits_ordered = sorted(cits, key=lambda c: 1 if c.get("category") == "tanach" else 0)
+
+    for cit in cits_ordered:
+        raw_source = _fetch_citation_source_text(cit, sqlite_cur)
+        if not raw_source:
             continue
-        sef_text = na.clean_dicta_option(row[0])
+        sef_text = na.clean_sefaria_for_alignment(raw_source)
         sef_toks = [t for t in sef_text.split() if na.has_vowel(t)]
-        if len(sef_toks) < 2:
+        if not sef_toks:
             continue
 
-        cs = cit["source_anchor"]["char_start"]
-        ce = cit["source_anchor"]["char_end"]
-        anchor_indices = [
-            idx for idx, (ts, te, rtok) in enumerate(tok_spans)
-            if te > cs and ts < ce and not na.should_skip_token_nikud(rtok)
-        ]
-        if len(anchor_indices) < 2:
-            continue
-
-        # Build normalized key map for monotonic alignment against Sefaria snippet
-        sef_keys = [norm_match_key(w) for w in sef_toks]
-        raw_keys = [norm_match_key(tok_spans[idx][2]) for idx in anchor_indices]
-
-        # Locate best contiguous anchor window in sef_keys
-        best_pos = 0
-        best_hits = 0
-        k_set = set(raw_keys)
-        win_len = min(len(sef_keys), len(raw_keys) + 12)
-        for st in range(0, max(1, len(sef_keys) - 2)):
-            hits = sum(1 for x in sef_keys[st : st + win_len] if x in k_set)
-            if hits > best_hits:
-                best_hits = hits
-                best_pos = st
-        if best_hits < 2:
-            continue
-
-        sub_sef = sef_toks[best_pos : min(len(sef_toks), best_pos + len(raw_keys) + 14)]
-        sub_keys = sef_keys[best_pos : min(len(sef_toks), best_pos + len(raw_keys) + 14)]
-
-        # Monotonic matching inside sub_sef (require neighbor co-match so stray single words never mismatch)
-        p_j = 0
-        matched_pairs: list[tuple[int, str]] = []
-        for idx in anchor_indices:
-            rk = norm_match_key(tok_spans[idx][2])
-            if not rk:
+        is_tan = cit.get("category") == "tanach"
+        for anc in [cit["source_anchor"]] + list(cit.get("extra_anchors") or []):
+            cs = int(anc["char_start"])
+            ce = int(anc["char_end"])
+            anchor_indices = [
+                idx for idx, (ts, te, rtok) in enumerate(tok_spans)
+                if te > cs and ts < ce and not na.should_skip_token_nikud(rtok)
+            ]
+            if not anchor_indices:
                 continue
-            for scan in range(p_j, min(len(sub_keys), p_j + 5)):
-                if sub_keys[scan] == rk:
-                    matched_pairs.append((idx, sub_sef[scan]))
-                    p_j = scan + 1
-                    break
+            matched_pairs = _align_anchor_to_sefaria(anchor_indices, tok_spans, sef_toks, is_tanach=is_tan)
+            for idx, st in matched_pairs:
+                rtok = tok_spans[idx][2]
+                proj = na.project_nikud_onto_raw(rtok, st)
+                if proj is None:
+                    proj = na.project_proclitic_root_nikud(rtok, st)
+                if proj and na.has_vowel(proj) and na.matches_printer_vowels(rtok, proj):
+                    cur_choices[idx] = proj
+                    layer_tags[idx] = "sefaria_overlay"
 
-        if len(matched_pairs) < 2:
-            continue
-        for idx, st in matched_pairs:
-            proj = na.project_nikud_onto_raw(tok_spans[idx][2], st)
-            if proj and na.matches_printer_vowels(tok_spans[idx][2], proj):
-                # Do not override printer-explicit vowels or clear Rabbinic collocations handled later
-                cur_choices[idx] = proj
-                layer_tags[idx] = "sefaria_overlay"
+
+_HAYNU_PAST_1PL_CUES = {"אנו", "אנחנו", "לשעבר", "עבדים", "במצרים", "שם", "כחולמים", "בעינינו", "חיים", "עומדים", "שהיינו"}
+_MADAI_CUES = {"בבל", "יון", "פרס", "מלכות", "מלכיות", "אחשורוש", "אדום", "גליות", "גלות", "לעז", "לגע", "לשפד"}
+_VASHTI_CUES = {"אחשורוש", "המלך", "סעודת", "משתה", "מלכה", "המלכה", "ומעשה", "בסעודת"}
+_CHAYOS_ANIMAL_CUES = {
+    "בהמה", "בהמות", "עוף", "עופות", "צורת", "פני", "אריה", "שור", "נשר",
+    "ארבע", "ארבעה", "מרכבה", "אופנים", "שרפים", "חית", "שדה", "רעות", "טמאות", "טהורות",
+}
+_CHAYOS_AMBIG_CUES = {"הקודש", "הקדש", "קדושות", "עליונות", "פנימיות", "תחתונות"}
+_CHIYUS_PROCLITICS: dict[str, str] = {
+    "חיות": "חִיּוּת",
+    "וחיות": "וְחִיּוּת",
+    "בחיות": "בְּחִיּוּת",
+    "לחיות": "לְחִיּוּת",
+    "מחיות": "מֵחִיּוּת",
+    "החיות": "הַחִיּוּת",
+    "שחיות": "שֶׁחִיּוּת",
+    "דחיות": "דְּחִיּוּת",
+    "כחיות": "כְּחִיּוּת",
+    "ובחיות": "וּבְחִיּוּת",
+    "ולחיות": "וּלְחִיּוּת",
+    "ומהחיות": "וּמֵהַחִיּוּת",
+    "מהחיות": "מֵהַחִיּוּת",
+    "שהחיות": "שֶׁהַחִיּוּת",
+}
 
 
 def apply_collocation_guardrails(
@@ -491,7 +688,7 @@ def apply_collocation_guardrails(
     choices: list[str],
     layer_tags: list[str],
 ) -> None:
-    """Layer 3: deterministic collocation rules verified across all 96 discourses."""
+    """Layer 3: deterministic collocation rules, Tanach/Chazal harmonizer & Chassidic register lexicon."""
     stripped = [na.strip_nikud(w).strip(na.PUNCT_TRIM) for w in raw_words]
     n = len(raw_words)
 
@@ -500,6 +697,76 @@ def apply_collocation_guardrails(
         rtok = raw_words[i]
         lead, core, trail = strip_outer_punct(rtok)
         opts = all_opts[i]
+        if layer_tags[i] == "skip":
+            continue
+
+        # Fix patach חַיּוּת -> חִיּוּת everywhere
+        if "\u05D7\u05B7\u05D9\u05BC\u05D5\u05BC" in choices[i] or "\u05D7\u05B7\u05D9\u05D5\u05BC" in choices[i]:
+            choices[i] = choices[i].replace("\u05D7\u05B7", "\u05D7\u05B4")
+            layer_tags[i] = "colloc_chiyus"
+
+        # 0a. Chassidic register חיות -> חִיּוּת except animal/ambiguous contexts
+        if w in _CHIYUS_PROCLITICS and layer_tags[i] != "sefaria_overlay":
+            nbrs = set(stripped[max(0, i - 4) : min(n, i + 5)])
+            if nbrs & _CHAYOS_ANIMAL_CUES:
+                if "חַיּ" in choices[i]:
+                    layer_tags[i] = "colloc_chayos_animal"
+            elif nbrs & _CHAYOS_AMBIG_CUES:
+                pass  # Leave for Layer 4 morph sieve
+            elif "ליצן" not in nbrs:
+                choices[i] = f"{lead}{_CHIYUS_PROCLITICS[w]}{trail}"
+                layer_tags[i] = "colloc_chiyus"
+            continue
+
+        # 0b. Cross-Corpus Tanach / Chazal / Maharal Phrase Harmonizer
+        if w == "דבתם":
+            choices[i] = f"{lead}דִּבָּתָם{trail}"
+            layer_tags[i] = "colloc_dibas"
+            if i + 1 < n and stripped[i + 1] == "רעה":
+                rl, _, rt2 = strip_outer_punct(raw_words[i + 1])
+                choices[i + 1] = f"{rl}רָעָה{rt2}"
+                layer_tags[i + 1] = "colloc_dibas"
+            continue
+
+        if w == "ויקנהו" and i + 1 < n and stripped[i + 1] == "פוטיפר":
+            choices[i] = f"{lead}וַיִּקְנֵהוּ{trail}"
+            layer_tags[i] = "colloc_vayikneihu"
+            continue
+
+        if w == "וינפש":
+            nbrs = set(stripped[max(0, i - 6) : min(n, i + 6)])
+            if nbrs & {"שבת", "בשבת", "השבת", "וישבות", "ששת", "ימים", "וביום", "השביעי"}:
+                choices[i] = f"{lead}וַיִּנָּפַשׁ{trail}"
+                layer_tags[i] = "colloc_vayinafash"
+                continue
+
+        if w == "ונפזר":
+            nbrs = stripped[max(0, i - 2) : min(n, i + 3)]
+            if "בואו" in nbrs or "עצמינו" in nbrs or "עצמנו" in nbrs:
+                choices[i] = f"{lead}וּנְפַזֵּר{trail}"
+                layer_tags[i] = "colloc_unefazer"
+                continue
+
+        if w == "מדי":
+            nbrs = {na.strip_nikud(x).replace('"', "").replace("'", "") for x in stripped[max(0, i - 8) : min(n, i + 9)]}
+            if nbrs & _MADAI_CUES:
+                choices[i] = f"{lead}מָדַי{trail}"
+                layer_tags[i] = "colloc_madai"
+                continue
+
+        if w == "ושתי":
+            nbrs = set(stripped[max(0, i - 6) : min(n, i + 6)])
+            if nbrs & _VASHTI_CUES:
+                choices[i] = f"{lead}וַשְׁתִּי{trail}"
+                layer_tags[i] = "colloc_vashti"
+                continue
+
+        if w in ("היינו", "והיינו"):
+            nbrs = set(stripped[max(0, i - 3) : min(n, i + 4)])
+            if not (nbrs & _HAYNU_PAST_1PL_CUES):
+                choices[i] = f"{lead}{'וְהַיְינוּ' if w == 'והיינו' else 'הַיְינוּ'}{trail}"
+                layer_tags[i] = "colloc_haynu"
+                continue
 
         # 1. שלוה -> always שַׁלְוָה family (never שֶׁלָּוָה / בְּשֶׁלָּוָה)
         if w in ("שלוה", "בשלוה", "השלוה", "ושלוה", "לשלוה", "משלוה", "כשלוה", "שהשלוה"):
@@ -618,21 +885,20 @@ def apply_collocation_guardrails(
                 layer_tags[i] = "colloc_penuyim"
 
 
-# ----------------- Substantive Homograph Filter (Layer 4) -----------------
+# ----------------- 9-Rule Morphological Clash Sieve (Layer 4) -----------------
 
 def _skeleton_signature(pointed: str) -> str:
     """Reduce pointed form to consonant+shin/sin+major-vowel signature ignoring dagesh & kamatz/patach swaps."""
-    # Distinguish shin (\u05C1) vs sin (\u05C2), vav cholam (\u05B9) vs shuruk (\u05BC on ו), chirik vs tzere vs kamatz
     out = []
     for c, m in na.cluster_hebrew(pointed):
         norm_m = []
         for ch in m:
             if ch in ("\u05BC",) and c != "ו":
-                continue  # ignore dagesh except shuruk
+                continue
             if ch == "\u05B7":
-                norm_m.append("\u05B8")  # collapse patach/kamatz
+                norm_m.append("\u05B8")
             elif ch == "\u05C7":
-                norm_m.append("\u05B9")  # collapse qamats qatan/cholam
+                norm_m.append("\u05B9")
             else:
                 norm_m.append(ch)
         out.append(c + "".join(sorted(set(norm_m))))
@@ -643,7 +909,11 @@ SAFE_SIN_STEMS = (
     "ישׂראל", "עשׂו", "משׂכיל", "שׂכל", "שׂמח", "שׂמאל", "מעשׂה", "נעשׂה", "עושׂ", "עשׂר",
     "עשׂיר", "נשׂיא", "נושׂא", "שׂרף", "שׂורף", "שׂריפ", "שׂכר", "שׂטן", "שׂנא", "שׂונא",
     "שׂדה", "שׂפה", "שׂפת", "בשׂר", "שׂעיר", "משׂא", "נשׂגב", "השׂג", "משׂיג", "שׂחוק",
-    "חפשׂ", "חיפושׂ", "מחפשׂ", "עשׂי'",
+    "חפשׂ", "חיפושׂ", "מחפשׂ", "עשׂי'", "שׂר", "שׂרו",
+)
+SAFE_SHIN_STEMS = (
+    "שׁם", "שׁל", "אשׁר", "שׁמות", "ישׁ", "לשׁון", "נשׁמה", "שׁמים", "שׁלום", "קדשׁ", "קדושׁ",
+    "שׁפע", "שׁבת", "שׁנה", "שׁני", "שׁעור", "שׁעה", "נפשׁ", "ראשׁ", "אישׁ", "מועשׁ", "שׁאר",
 )
 SAFE_YAM_CORES = {"הים", "לים", "בים", "מים", "שמים", "מרים", "וקים", "קים", "חיים"}
 TRAP_HOMOGRAPH_CORES = {
@@ -651,38 +921,239 @@ TRAP_HOMOGRAPH_CORES = {
     "הלך", "בהלך", "לעד", "אנשא", "העשוקים", "עשוקים", "בשום", "בשוא",
 }
 
+_DIRECT_OBJ_CUES = {"את", "אותו", "אותם", "אותן", "אותנו", "עצמו", "עצמם", "עצמינו", "עצמנו"}
+_NON_VERB_L_M_STOPS = {"לכל", "מכל", "לפי", "מפי", "ליד", "מיד", "למען", "מפני", "לגבי", "לעומת", "מכח", "לצורך", "מבחינת", "לבחינת"}
+_MODAL_CUES = {"יכול", "יכולה", "צריך", "צריכה", "רוצה", "בא", "עומד", "התחיל", "לעסוק", "עלול", "עתיד", "ראוי"}
+_REL_SUBJECTS = {"אברהם", "יצחק", "יעקב", "יוסף", "משה", "דוד", "אהרן", 'הקב"ה', 'הש"י', "ישראל", "פרעה", "האדם", "התורה"}
+_HAYA_CUES = {"הי'", "היה", "היו", "יהי'", "יהיה", "ותהי", "ויהי"}
+_TEMPORAL_SUB_CUES = {"מעת", "משעה", "כש", "כאשר", "אחר", "טרם"}
+_DATIVE_CUES = {"לו", "לה", "להם", "להן", "לנו", "לך"}
+_SINGULAR_MODIFIERS = {"אחד", "חדש", "גדול", "קטן", "עצם", "עיקר", "כל", "שלו", "אמיתי", "פנימי", "חיצוני", "עליון"}
+_QUOTE_CUE_PREV = {"כתיב", "וכתיב", "דכתיב", "שנאמר", 'כמ"ש', 'וכמ"ש', "נאמר", "מכתיב", "וכתוב", "כדכתיב"}
+_CONSISTENCY_STOP_CORES = {"את", "על", "עם", "אל", "מן", "לו", "שם", "כל", "מה", "זה", "זו", "כן", "כי", "לא", "גם", "עד", "או", "בין"}
 
-def is_substantive_homograph(raw_tok: str, chosen: str, opts: list[str], raw_words: list[str], tok_idx: int) -> bool:
+
+def _morph_has(meta: dict[str, str] | None, *keywords: str) -> bool:
+    if not meta:
+        return False
+    blob = " ".join(meta.values()).upper()
+    return any(kw.upper() in blob for kw in keywords)
+
+
+def _prefix_count(meta: dict[str, str] | None, pointed: str) -> int:
+    if meta and meta.get("prefixes"):
+        p_raw = str(meta["prefixes"])
+        if p_raw.isdigit():
+            return int(p_raw)
+        # comma or pipe delimited prefixes
+        parts = [x for x in re.split(r"[,|+;]+", p_raw.strip()) if x]
+        if parts:
+            return len(parts)
+    if meta and meta.get("morph"):
+        # Count explicit prefix markers if present like PREF: or +
+        m_str = meta["morph"]
+        if "+" in m_str:
+            return m_str.count("+")
+    return 0
+
+
+def _starts_piel_or_hifil_l_m(pointed: str, prefix_char: str) -> bool:
+    """Detect לְאַ../לְהַ../לְ../מְ../מַ.. verbal/participle vocalization."""
+    c_str = na.clean_dicta_option(pointed).lstrip(na.PUNCT_TRIM)
+    return (
+        c_str.startswith(f"{prefix_char}\u05B0")
+        or c_str.startswith(f"{prefix_char}\u05B7")
+        or c_str.startswith(f"{prefix_char}\u05B4")
+        or c_str.startswith(f"{prefix_char}\u05BB")
+    )
+
+
+def _starts_noun_prep_l_m(pointed: str, prefix_char: str) -> bool:
+    c_str = na.clean_dicta_option(pointed).lstrip(na.PUNCT_TRIM)
+    # e.g. מֵאֶחָד / מִקָּרְבָּן / לְאֶחָד
+    return (
+        c_str.startswith(f"{prefix_char}\u05B5")
+        or c_str.startswith(f"{prefix_char}\u05B4")
+        or (prefix_char == "ל" and c_str.startswith("ל\u05B0א\u05B6"))
+        or (prefix_char == "מ" and c_str.startswith("מ\u05B4ק"))
+    )
+
+
+def classify_morph_clash(
+    raw_tok: str,
+    chosen: str,
+    opts: list[str],
+    morph_list: list[dict[str, str]],
+    stripped: list[str],
+    tok_idx: int,
+    layer_tags: list[str],
+) -> tuple[str | None, list[str]]:
+    """
+    9-Rule General Morphological Clash Sieve (Layer 4).
+    Returns `(rule_tag, augmented_options)` or `(None, opts)`.
+    """
     core = na.strip_nikud(raw_tok).strip(na.PUNCT_TRIM)
     lets = na.HEBREW_LETTER_RE.findall(core)
     if len(lets) < 3:
-        return False
+        return None, opts
 
-    # Class A: -ָם possessive misread on -ים plural
+    # Existing Trap Class A: -ָם possessive misread on -ים plural
     if core.endswith("ים") and "\u05B8ם" in chosen and core not in SAFE_YAM_CORES:
-        return True
+        cand = list(opts[:4])
+        plur = re.sub("\u05B8(ם)", "\u05B4\\1", chosen)
+        if plur not in cand and na.project_nikud_onto_raw(raw_tok, plur):
+            cand.append(plur)
+        return "class_a_plur_poss", cand
 
-    if len(opts) < 2:
-        return False
+    if len(opts) < 2 and not core.startswith("ו") and not core.endswith("ות"):
+        return None, opts
 
-    # Class B: Ambiguous sin (\u05C2) vs shin (\u05C1)
-    if "\u05E9\u05C2" in chosen and any("\u05E9\u05C1" in x for x in opts[1:4]):
-        shin_skel = re.sub(r"[\u0591-\u05C0\u05C3-\u05C7]", "", chosen)
-        if not any(stem in shin_skel for stem in SAFE_SIN_STEMS):
-            return True
+    cand_opts = list(opts[:5])
+    sigs = {_skeleton_signature(o) for o in cand_opts}
+    m0 = morph_list[0] if morph_list else {}
+    n = len(stripped)
 
-    # Class C: Classical single-vav / defective homograph roots
+    # Rule 8: Feminine Plural (-וֹת) vs Abstract Singular Noun (-וּת)
+    if core.endswith("ות") and len(lets) >= 4:
+        has_ot = any("\u05B9\u05EA" in na.clean_dicta_option(o) for o in cand_opts)
+        has_ut = any("\u05D5\u05BC\u05EA" in na.clean_dicta_option(o) or "\u05BB\u05EA" in na.clean_dicta_option(o) for o in cand_opts)
+        if has_ot and has_ut and ("\u05B9\u05EA" in na.clean_dicta_option(chosen)):
+            nbrs = set(stripped[max(0, tok_idx - 2) : min(n, tok_idx + 3)])
+            if (nbrs & _SINGULAR_MODIFIERS) or _morph_has(m0, "FEM_PL", "PLURAL"):
+                return "r8_fem_pl_vs_ut", cand_opts
+
+    if len(sigs) < 2:
+        return None, cand_opts
+
+    # Rule 1: Transitive direct-object governance (e.g. לְאֶחָד אֶת / מֵאֶחָד אֶת / לְסַמָּא אֶת)
+    if tok_idx + 1 < n and stripped[tok_idx + 1] in _DIRECT_OBJ_CUES and core not in _NON_VERB_L_M_STOPS:
+        if core[0] in ("ל", "מ", "ו"):
+            chosen_is_nonverb = _morph_has(m0, "NOUN", "ADJ", "NUM", "PREP") or _starts_noun_prep_l_m(chosen, core[0])
+            has_verb_alt = any(
+                _morph_has(morph_list[k] if k < len(morph_list) else {}, "VERB", "PTCP")
+                or _starts_piel_or_hifil_l_m(o, core[0])
+                for k, o in enumerate(cand_opts[1:], 1)
+            )
+            if chosen_is_nonverb and has_verb_alt and not _morph_has(m0, "VERB"):
+                return "r1_direct_obj_verb", cand_opts
+
+    # Rule 2: Coordinated parallelism (ל-X ול-Y / מ-X ומ-Y / X ו-Y)
+    if tok_idx >= 1 and core[0] in ("ל", "מ", "ו") and core not in _NON_VERB_L_M_STOPS:
+        prev_w = stripped[tok_idx - 1]
+        if prev_w.startswith("ל") and core.startswith("ו") and len(core) >= 5 and core[1] == "ל":
+            if _morph_has(m0, "NOUN", "ADJ", "NUM") and any(_morph_has(morph_list[k] if k < len(morph_list) else {}, "VERB", "PTCP") for k in range(1, len(cand_opts))):
+                return "r2_coord_parallel", cand_opts
+        if tok_idx + 1 < n and stripped[tok_idx + 1].startswith("ו" + core[0]):
+            if _morph_has(m0, "NOUN", "ADJ", "NUM") and any(_morph_has(morph_list[k] if k < len(morph_list) else {}, "VERB", "PTCP") for k in range(1, len(cand_opts))):
+                return "r2_coord_parallel", cand_opts
+
+    # Rule 3: Modal + ל- OR verbless relative ש- before explicit subject (שֶׁשָּׁתַל אַבְרָהָם)
+    if core.startswith("ל") and tok_idx >= 1 and stripped[tok_idx - 1] in _MODAL_CUES and core not in _NON_VERB_L_M_STOPS:
+        if _morph_has(m0, "NOUN", "ADJ", "NUM") or _starts_noun_prep_l_m(chosen, "ל"):
+            if any(_morph_has(morph_list[k] if k < len(morph_list) else {}, "VERB") or "\u05B0\u05D0\u05B7" in o for k, o in enumerate(cand_opts[1:], 1)):
+                return "r3_modal_verb", cand_opts
+    if core.startswith("ש") and len(lets) >= 4 and tok_idx + 1 < n and stripped[tok_idx + 1] in _REL_SUBJECTS:
+        # Check if chosen is noun while a VERB option exists
+        has_alt_verb = any(_morph_has(morph_list[k] if k < len(morph_list) else {}, "VERB") for k in range(1, len(cand_opts))) or (
+            "שֶׁשַּׁתָּל" in na.clean_dicta_option(chosen)
+        )
+        if has_alt_verb and not _morph_has(m0, "VERB"):
+            return "r3_rel_verb", cand_opts
+
+    # Rule 4: Habitual past הָיָ'/הָיָה/הָיוּ + מ- participle vs מִקָּרְבָּן
+    if core.startswith("מ") and len(lets) >= 4:
+        prev_win = stripped[max(0, tok_idx - 2) : tok_idx]
+        if any(p in _HAYA_CUES for p in prev_win):
+            c_clean = na.clean_dicta_option(chosen).lstrip(na.PUNCT_TRIM)
+            if c_clean.startswith("מ\u05B4") or _morph_has(m0, "PREP+NOUN", "NOUN"):
+                if any(na.clean_dicta_option(o).lstrip(na.PUNCT_TRIM).startswith("מ\u05B0") or _morph_has(morph_list[k] if k < len(morph_list) else {}, "VERB", "PTCP") for k, o in enumerate(cand_opts[1:], 1)):
+                    return "r4_habitual_haya_m", cand_opts
+
+    # Rule 5: Pre-שֶׁל noun constraint (שָׂרוֹ שֶׁל עֵשָׂו vs שָׁרוּ שֶׁל)
+    if tok_idx + 1 < n and stripped[tok_idx + 1] in ("של", "ד") and tok_idx + 2 < n:
+        c_clean = na.clean_dicta_option(chosen).rstrip(na.PUNCT_TRIM)
+        ends_shuruk = c_clean.endswith("\u05D5\u05BC")
+        has_cholam_opt = any(na.clean_dicta_option(o).rstrip(na.PUNCT_TRIM).endswith("\u05D5\u05B9") for o in cand_opts[1:])
+        if (_morph_has(m0, "VERB") or ends_shuruk) and (has_cholam_opt or any(_morph_has(morph_list[k] if k < len(morph_list) else {}, "NOUN") for k in range(1, len(cand_opts)))):
+            return "r5_pre_shel_noun", cand_opts
+
+    # Rule 6: נ- subject-person clash (1PL נְבָרֵר vs 3SG NIFAL נִבְרַר)
+    if (core.startswith("נ") or core.startswith("ונ")) and len(lets) >= 4:
+        has_1pl = any("\u05E0\u05B0" in na.clean_dicta_option(o) for o in cand_opts)
+        has_3sg = any("\u05E0\u05B4" in na.clean_dicta_option(o) for o in cand_opts)
+        if has_1pl and has_3sg:
+            prev_win = set(stripped[max(0, tok_idx - 4) : tok_idx])
+            if (prev_win & {"בואו", "אנחנו", "הבה"}) or (prev_win & {"שר", "אבל", "יוסף", "אדם", "הדבר", "הענין", "כי"}):
+                return "r6_nun_person_clash", cand_opts
+
+    # Rule 7: Verbless temporal/subordinate + dative/cognate (מֵעֵת בִּשֵּׂר לוֹ בְּשׂוֹרָה)
+    prev_t = set(stripped[max(0, tok_idx - 3) : tok_idx])
+    after_t = stripped[tok_idx + 1 : min(n, tok_idx + 4)]
+    if any(p in _TEMPORAL_SUB_CUES or p.startswith("כש") or p.startswith("מש") for p in prev_t):
+        if any(a in _DATIVE_CUES for a in after_t):
+            if _morph_has(m0, "NOUN") or ("\u05B8" in chosen and any("\u05B4" in o for o in cand_opts[1:])):
+                return "r7_temporal_dative_verb", cand_opts
+
+    # Rule 9a: Over-segmented >=3 prefix hallucination (וְשֶׁלְּיַמַּת / שֶׁהַפִּירוֹ)
+    if _prefix_count(m0, chosen) >= 3 and len(sigs) >= 2:
+        return "r9a_oversegmented_prefix", cand_opts
+    c_norm = na.clean_dicta_option(chosen).lstrip(na.PUNCT_TRIM)
+    if re.match(r"^ו\u05B0שׁ\u05B6ל", c_norm):
+        return "r9a_oversegmented_prefix", cand_opts
+
+    # Rule 9b: Bidirectional שׁ / שׂ clash (excluding unambiguous sin/shin stems)
+    if ("\u05E9\u05C2" in chosen and any("\u05E9\u05C1" in x for x in cand_opts[1:4])):
+        skel = re.sub(r"[\u0591-\u05C0\u05C3-\u05C7]", "", chosen)
+        if not any(stem in skel for stem in SAFE_SIN_STEMS):
+            return "r9b_sin_to_shin", cand_opts
+    if ("\u05E9\u05C1" in chosen and any("\u05E9\u05C2" in x for x in cand_opts[1:4])):
+        skel = re.sub(r"[\u0591-\u05C0\u05C3-\u05C7]", "", chosen)
+        if not any(stem in skel for stem in SAFE_SHIN_STEMS):
+            return "r9b_shin_to_sin", cand_opts
+
+    # Rule 9c: Quote-cue vav-hahipuch (כתיב וַיִּ... instead of וְיִ...)
+    if core.startswith(("וי", "ות", "וא")) and tok_idx >= 1:
+        prev_w = stripped[tok_idx - 1]
+        if prev_w in _QUOTE_CUE_PREV or raw_tok.startswith(('"', "”", "“")):
+            if c_norm.startswith("ו\u05B0") and any(na.clean_dicta_option(o).lstrip(na.PUNCT_TRIM).startswith("ו\u05B7") for o in cand_opts[1:]):
+                return "r9c_quote_vav_hahipuch", cand_opts
+
+    # Existing Class C: Classic single-vav trap cores
     if core in TRAP_HOMOGRAPH_CORES:
-        sigs = {_skeleton_signature(o) for o in opts[:3]}
-        if len(sigs) >= 2:
-            return True
+        return "class_c_trap_core", cand_opts
 
-    return False
+    return None, cand_opts
+
+
+def load_contextual_overrides() -> dict[str, str]:
+    if not CONTEXTUAL_OVERRIDES_PATH.exists():
+        return {}
+    try:
+        data = json.loads(CONTEXTUAL_OVERRIDES_PATH.read_text(encoding="utf-8"))
+        return dict(data.get("overrides", {})) if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def save_contextual_overrides(ov_map: dict[str, str]) -> None:
+    CONTEXTUAL_OVERRIDES_PATH.write_text(
+        json.dumps(
+            {
+                "schema_version": "1.0.0",
+                "description": "Context-specific Layer 4 homograph resolutions keyed by maamar:seg:tok:cons (0 LLM tokens on future passes).",
+                "overrides": dict(sorted(ov_map.items())),
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
 
 
 def run_layers_1_to_3(sqlite_conn: sqlite3.Connection) -> tuple[dict[str, dict[int, dict[str, Any]]], dict[str, int]]:
-    """Run Layers 1-3 + existing overrides across all 96 shards and return rich state per segment."""
+    """Run Layers 1-3 + existing/contextual overrides across all shards and return rich state per segment."""
     overrides = na.load_overrides(OVERRIDES_PATH)
+    ctx_overrides = load_contextual_overrides()
     cur = sqlite_conn.cursor()
     stats = {
         "total_tokens": 0,
@@ -692,6 +1163,7 @@ def run_layers_1_to_3(sqlite_conn: sqlite3.Connection) -> tuple[dict[str, dict[i
         "retained_old_fallback": 0,
         "sefaria_overlays": 0,
         "colloc_fixes": 0,
+        "ctx_overrides_applied": 0,
     }
     shard_state: dict[str, dict[int, dict[str, Any]]] = {}
 
@@ -713,6 +1185,7 @@ def run_layers_1_to_3(sqlite_conn: sqlite3.Connection) -> tuple[dict[str, dict[i
             c_seg = cache[str(s_idx)]
             assert c_seg["raw_toks"] == raw_words, f"Token mismatch in cache {mid}:{s_idx}"
             all_opts: list[list[str]] = c_seg["opts"]
+            all_morphs: list[list[dict[str, str]]] = c_seg.get("morph") or [[] for _ in raw_words]
 
             choices: list[str] = []
             layer_tags: list[str] = []
@@ -727,19 +1200,17 @@ def run_layers_1_to_3(sqlite_conn: sqlite3.Connection) -> tuple[dict[str, dict[i
 
                 opts = all_opts[idx]
                 core = na.strip_nikud(rtok).strip(na.PUNCT_TRIM)
-                if opts:
-                    choices.append(opts[0])
-                    layer_tags.append("dicta_ktm")
-                elif core in overrides:
+                if core in overrides:
                     lead, _, trail = strip_outer_punct(rtok)
                     ov_cand = f"{lead}{overrides[core]}{trail}"
                     proj = na.project_nikud_onto_raw(rtok, ov_cand)
-                    if proj:
+                    if proj and na.has_vowel(proj) and na.matches_printer_vowels(rtok, proj):
                         choices.append(proj)
                         layer_tags.append("override_cache")
-                    else:
-                        choices.append(rtok)
-                        layer_tags.append("unpointed")
+                        continue
+                if opts:
+                    choices.append(opts[0])
+                    layer_tags.append("dicta_ktm")
                 else:
                     choices.append(rtok)
                     layer_tags.append("unpointed")
@@ -751,14 +1222,27 @@ def run_layers_1_to_3(sqlite_conn: sqlite3.Connection) -> tuple[dict[str, dict[i
                 if layer_tags[idx] == "sefaria_overlay" and before_sef[idx] != "sefaria_overlay":
                     stats["sefaria_overlays"] += 1
 
-            # Layer 3B: deterministic collocations
+            # Layer 3B: deterministic collocations + Chassidic register lexicon
             before_col = list(layer_tags)
             apply_collocation_guardrails(raw_words, all_opts, choices, layer_tags)
             for idx in range(len(raw_words)):
                 if layer_tags[idx].startswith("colloc_") and not before_col[idx].startswith("colloc_"):
                     stats["colloc_fixes"] += 1
 
-            # Tally coverage (also retain valid old nikud only if residual still unpointed, while logging OOV cleanly)
+            # Layer 3C: persistent contextual overrides (preserving sefaria_overlay precedence)
+            for idx, rtok in enumerate(raw_words):
+                if layer_tags[idx] in ("skip", "sefaria_overlay"):
+                    continue
+                core_cons = na.strip_nikud(rtok)
+                ckey = f"{mid}:{s_idx}:{idx}:{core_cons}"
+                if ckey in ctx_overrides:
+                    proj = na.project_nikud_onto_raw(rtok, ctx_overrides[ckey])
+                    if proj and na.has_vowel(proj) and na.matches_printer_vowels(rtok, proj):
+                        choices[idx] = proj
+                        layer_tags[idx] = "ctx_override"
+                        stats["ctx_overrides_applied"] += 1
+
+            # Tally coverage
             oov_indices: list[int] = []
             for idx, ch in enumerate(choices):
                 if layer_tags[idx] == "skip":
@@ -766,7 +1250,6 @@ def run_layers_1_to_3(sqlite_conn: sqlite3.Connection) -> tuple[dict[str, dict[i
                 if na.has_vowel(ch):
                     stats["pointed_layers_1_3"] += 1
                 else:
-                    # Check if old_words[idx] had valid nikud before falling back
                     if len(old_words) == len(raw_words) and na.has_vowel(old_words[idx]) and na.matches_printer_vowels(raw_words[idx], old_words[idx]) and na.strip_nikud(old_words[idx]) == na.strip_nikud(raw_words[idx]):
                         choices[idx] = old_words[idx]
                         layer_tags[idx] = "retained_old"
@@ -779,6 +1262,7 @@ def run_layers_1_to_3(sqlite_conn: sqlite3.Connection) -> tuple[dict[str, dict[i
                 "tok_spans": tok_spans,
                 "raw_words": raw_words,
                 "all_opts": all_opts,
+                "all_morphs": all_morphs,
                 "choices": choices,
                 "layer_tags": layer_tags,
                 "oov_indices": oov_indices,
@@ -789,6 +1273,8 @@ def run_layers_1_to_3(sqlite_conn: sqlite3.Connection) -> tuple[dict[str, dict[i
 
 
 def cmd_prepare_homograph_batches() -> int:
+    from collections import Counter
+
     BATCH_DIR.mkdir(parents=True, exist_ok=True)
     for f in BATCH_DIR.glob("*.json"):
         f.unlink()
@@ -798,17 +1284,34 @@ def cmd_prepare_homograph_batches() -> int:
     conn.close()
     print("Layers 1-3 stats:", stats)
 
-    # Deduplicate OOV items by stripped core word + context (keep distinct occurrences if needed, group identical cores in one item or per occurrence)
+    # Rule 9d pre-pass: detect within-maamar consonantal cores pointed inconsistently
+    inconsistent_cores_by_mid: dict[str, set[str]] = {}
+    for mid, segs in shard_state.items():
+        sigs_by_core: dict[str, set[str]] = defaultdict(set)
+        for st in segs.values():
+            for rtok, ch, tg in zip(st["raw_words"], st["choices"], st["layer_tags"]):
+                if tg == "skip":
+                    continue
+                core = na.strip_nikud(rtok).strip(na.PUNCT_TRIM)
+                if len(na.HEBREW_LETTER_RE.findall(core)) < 3 or core in _CONSISTENCY_STOP_CORES:
+                    continue
+                sigs_by_core[core].add(_skeleton_signature(ch))
+        inconsistent_cores_by_mid[mid] = {c for c, sset in sigs_by_core.items() if len(sset) >= 2}
+
     oov_items: list[dict[str, Any]] = []
     seen_oov_ctx: dict[tuple[str, str], dict[str, Any]] = {}
     homograph_items: list[dict[str, Any]] = []
+    rule_counts: Counter[str] = Counter()
 
     item_seq = 0
     for mid in sorted(shard_state):
+        inc_cores = inconsistent_cores_by_mid.get(mid, set())
         for s_idx in sorted(shard_state[mid]):
             st = shard_state[mid][s_idx]
             raw_words = st["raw_words"]
+            stripped = [na.strip_nikud(w).strip(na.PUNCT_TRIM) for w in raw_words]
             all_opts = st["all_opts"]
+            all_morphs = st["all_morphs"]
             choices = st["choices"]
             layer_tags = st["layer_tags"]
             step_hint = st["step_he"]
@@ -818,11 +1321,11 @@ def cmd_prepare_homograph_batches() -> int:
                 tag = layer_tags[idx]
                 if tag == "skip":
                     continue
-                core = na.strip_nikud(rtok).strip(na.PUNCT_TRIM)
-                ctx = " ".join(raw_words[max(0, idx - 4) : min(len(raw_words), idx + 5)])
+                core = stripped[idx]
+                ctx = " ".join(raw_words[max(0, idx - 5) : min(len(raw_words), idx + 6)])
 
                 if tag == "unpointed":
-                    # Group identical OOV words sharing the same core to minimize tokens while keeping context
+                    rule_counts["oov_unpointed"] += 1
                     key = (core, "oov")
                     if key in seen_oov_ctx:
                         seen_oov_ctx[key]["targets"].append([mid, s_idx, idx, rtok])
@@ -831,37 +1334,42 @@ def cmd_prepare_homograph_batches() -> int:
                         entry = {
                             "item_id": f"nh-{item_seq:04d}",
                             "kind": "oov_aramaic_or_geresh",
+                            "rule": "oov_unpointed",
                             "raw_tok": rtok,
                             "core": core,
                             "context_he": ctx,
-                            "step_hint_he": step_hint[:220],
+                            "step_hint_he": step_hint[:180],
                             "targets": [[mid, s_idx, idx, rtok]],
                         }
                         seen_oov_ctx[key] = entry
                         oov_items.append(entry)
-                elif tag == "dicta_ktm" and is_substantive_homograph(rtok, choices[idx], all_opts[idx], raw_words, idx):
-                    item_seq += 1
-                    cand_opts = list(all_opts[idx][:4])
-                    if core.endswith("ים") and "\u05B8ם" in choices[idx]:
-                        plur = re.sub("\u05B8(ם)", "\u05B4\\1", choices[idx])
-                        if plur not in cand_opts and na.project_nikud_onto_raw(rtok, plur):
-                            cand_opts.append(plur)
-                    homograph_items.append(
-                        {
-                            "item_id": f"nh-{item_seq:04d}",
-                            "kind": "multi_option_homograph",
-                            "raw_tok": rtok,
-                            "default_choice": choices[idx],
-                            "options": cand_opts,
-                            "context_he": ctx,
-                            "targets": [[mid, s_idx, idx, rtok]],
-                        }
-                    )
+                elif tag == "dicta_ktm":
+                    morph_l = all_morphs[idx] if idx < len(all_morphs) else []
+                    rule_tag, cand_opts = classify_morph_clash(rtok, choices[idx], all_opts[idx], morph_l, stripped, idx, layer_tags)
+                    if rule_tag is None and core in inc_cores and len({_skeleton_signature(o) for o in all_opts[idx][:4]}) >= 2:
+                        rule_tag = "r9d_within_maamar_inconsistency"
+                        cand_opts = list(all_opts[idx][:5])
+                    if rule_tag:
+                        rule_counts[rule_tag] += 1
+                        item_seq += 1
+                        homograph_items.append(
+                            {
+                                "item_id": f"nh-{item_seq:04d}",
+                                "kind": "multi_option_homograph",
+                                "rule": rule_tag,
+                                "raw_tok": rtok,
+                                "default_choice": choices[idx],
+                                "options": cand_opts,
+                                "indexed_options": [f"{k}:{opt}" for k, opt in enumerate(cand_opts)],
+                                "context_he": ctx,
+                                "targets": [[mid, s_idx, idx, rtok]],
+                            }
+                        )
 
     all_items = oov_items + homograph_items
-    print(f"Layer 4 queue: {len(oov_items)} unique OOV cores + {len(homograph_items)} homograph checks = {len(all_items)} items.")
+    print(f"Layer 4 queue: {len(oov_items)} unique OOV + {len(homograph_items)} morph-clash checks = {len(all_items)} items.")
+    print("  Per-rule counts:", dict(sorted(rule_counts.items())))
 
-    # Pack into batches <= MAX_BATCH_BYTES
     batches: list[list[dict[str, Any]]] = []
     cur_b: list[dict[str, Any]] = []
     for it in all_items:
@@ -873,6 +1381,13 @@ def cmd_prepare_homograph_batches() -> int:
             cur_b = trial
     if cur_b:
         batches.append(cur_b)
+
+    # Merge tiny last batch into second-to-last if <= 44.8 KB
+    if len(batches) >= 2:
+        merged_last = batches[-2] + batches[-1]
+        if len(json.dumps(merged_last, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) <= 44_800:
+            batches[-2] = merged_last
+            batches.pop()
 
     for b_idx, batch in enumerate(batches, 1):
         bp = BATCH_DIR / f"nhbatch_{b_idx:02d}.json"
@@ -892,8 +1407,46 @@ def reconstruct_segment_nikud(raw: str, tok_spans: list[tuple[int, int, str]], c
         pos = re_end
     parts.append(raw[pos:])
     out = "".join(parts)
-    assert na.strip_nikud(out) == na.strip_nikud(raw), f"Consonant invariant failed on segment reconstruction!"
+    assert na.strip_nikud(out) == na.strip_nikud(raw), "Consonant invariant failed on segment reconstruction!"
     return out
+
+
+def apply_post_merge_overlay_to_doc(doc: dict[str, Any], sqlite_cur: sqlite3.Cursor) -> bool:
+    """Apply Sefaria citation overlay + collocation guardrails onto an already-vocalized Maamar shard."""
+    changed = False
+    for seg in doc.get("segments", []):
+        raw = seg.get("source_raw", "")
+        old_nk = seg.get("source_nikud", "")
+        tok_spans = [(m.start(), m.end(), m.group(0)) for m in re.finditer(r"\S+", raw)]
+        nk_spans = [m.group(0) for m in re.finditer(r"\S+", old_nk)]
+        if not tok_spans or len(nk_spans) != len(tok_spans):
+            continue
+        choices = list(nk_spans)
+        tags = ["skip" if na.should_skip_token_nikud(t[2]) else "existing" for t in tok_spans]
+        all_opts = [[] for _ in tok_spans]
+        overlay_sefaria_citations(doc, seg, tok_spans, sqlite_cur, choices, tags)
+        apply_collocation_guardrails([t[2] for t in tok_spans], all_opts, choices, tags)
+        new_nk = reconstruct_segment_nikud(raw, tok_spans, choices)
+        if new_nk != old_nk:
+            seg["source_nikud"] = new_nk
+            changed = True
+    return changed
+
+
+def cmd_overlay_only() -> int:
+    """Re-run Sefaria citation overlay + collocations onto existing shards without regenerating Layer 4."""
+    conn = sqlite3.connect(str(SQLITE_PATH))
+    cur = conn.cursor()
+    updated = 0
+    shards = sorted(SHARDS_DIR.rglob("*.json"))
+    for sp in shards:
+        doc = json.loads(sp.read_text(encoding="utf-8"))
+        if apply_post_merge_overlay_to_doc(doc, cur):
+            sp.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+            updated += 1
+    conn.close()
+    print(f"Overlay-only complete: {updated}/{len(shards)} shards updated.")
+    return 0
 
 
 def cmd_apply() -> int:
@@ -901,19 +1454,19 @@ def cmd_apply() -> int:
     shard_state, stats = run_layers_1_to_3(conn)
     conn.close()
 
-    # Load Layer 4 queue & authored responses
     queue_by_id: dict[str, dict[str, Any]] = {}
     for bp in sorted(BATCH_DIR.glob("nhbatch_*.json")):
         for it in json.loads(bp.read_text(encoding="utf-8")):
             queue_by_id[it["item_id"]] = it
 
-    authored_by_id: dict[str, str] = {}
+    authored_by_id: dict[str, dict[str, Any]] = {}
     if AUTHORED_DIR.exists():
         for ap in sorted(AUTHORED_DIR.glob("nhauthored_*.json")):
             for row in json.loads(ap.read_text(encoding="utf-8")):
-                authored_by_id[row["item_id"]] = row["pointed_he"]
+                authored_by_id[row["item_id"]] = row
 
     oov_overrides: dict[str, str] = na.load_overrides(OVERRIDES_PATH)
+    ctx_overrides: dict[str, str] = load_contextual_overrides()
     applied_oov = 0
     applied_hom = 0
     rejected_invalid = 0
@@ -921,9 +1474,18 @@ def cmd_apply() -> int:
     for iid, qit in queue_by_id.items():
         if iid not in authored_by_id:
             continue
-        pointed = authored_by_id[iid].strip()
+        ans = authored_by_id[iid]
+        pointed = ""
+        if isinstance(ans.get("pick"), int) and not isinstance(ans.get("pick"), bool):
+            p_idx = int(ans["pick"])
+            opts_list = qit.get("options") or []
+            if 0 <= p_idx < len(opts_list):
+                pointed = str(opts_list[p_idx]).strip()
+        if not pointed:
+            pointed = str(ans.get("pointed_he") or "").strip()
         if not pointed:
             continue
+
         for mid, s_idx, t_idx, orig_rtok in qit["targets"]:
             proj = na.project_nikud_onto_raw(orig_rtok, pointed)
             if proj is None and orig_rtok.endswith(("'", "\u05F3")):
@@ -938,12 +1500,13 @@ def cmd_apply() -> int:
                     if na.strip_nikud(core_clean) == qit["core"]:
                         oov_overrides[qit["core"]] = p_core
                 else:
+                    ckey = f"{mid}:{s_idx}:{t_idx}:{na.strip_nikud(orig_rtok)}"
+                    ctx_overrides[ckey] = proj
                     if proj != qit.get("default_choice"):
                         applied_hom += 1
             else:
                 rejected_invalid += 1
 
-    # Save persistent rabbinic nikud overrides lexicon
     OVERRIDES_PATH.write_text(
         json.dumps(
             {
@@ -956,8 +1519,8 @@ def cmd_apply() -> int:
         ),
         encoding="utf-8",
     )
+    save_contextual_overrides(ctx_overrides)
 
-    # Write updated source_nikud back onto all 96 shards
     voc_total = 0
     voc_pointed = 0
     unpointed_examples: list[tuple[str, int, str]] = []
@@ -979,7 +1542,6 @@ def cmd_apply() -> int:
                         unpointed_examples.append((mid, s_idx, rtok))
         sp.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # Update manifest generated_at
     if MANIFEST_PATH.exists():
         m_doc = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
         m_doc["generated_at"] = datetime.now(timezone.utc).isoformat()
@@ -996,16 +1558,20 @@ def cmd_apply() -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description="4-layer Rabbinic nikud & homograph repair pipeline")
     ap.add_argument("--fetch-dicta", action="store_true")
+    ap.add_argument("--refresh-morph", action="store_true")
     ap.add_argument("--prepare-homograph-batches", action="store_true")
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--overlay-only", action="store_true")
     ap.add_argument("--limit", type=int, default=0)
     args = ap.parse_args()
     if args.fetch_dicta:
-        return cmd_fetch_dicta(args.limit)
+        return cmd_fetch_dicta(args.limit, refresh_morph=args.refresh_morph)
     if args.prepare_homograph_batches:
         return cmd_prepare_homograph_batches()
     if args.apply:
         return cmd_apply()
+    if args.overlay_only:
+        return cmd_overlay_only()
     ap.print_help()
     return 1
 

@@ -1310,6 +1310,80 @@ input[dir="ltr"] {
   color: #111;
 }
 
+/* Adjacent Citation Superscript Separator (prevents 1314 concatenation) */
+.cit-sup-group {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  gap: 0.08rem;
+  margin-inline: 0.14rem;
+}
+
+.cit-sup-group .cit-sup {
+  margin-inline: 0;
+}
+
+.cit-sup-sep {
+  font-family: var(--font-ui);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  vertical-align: super;
+  line-height: 1;
+  user-select: none;
+}
+
+/* Inline Author Self-Reference Links (כבר ביארנו, במק"א, בש"ק) */
+.self-ref-link {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: color-mix(in srgb, #0f766e 55%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background-color 0.14s ease, text-decoration-color 0.14s ease;
+}
+
+.self-ref-link:hover,
+.self-ref-link:focus-visible {
+  background-color: color-mix(in srgb, #0f766e 10%, transparent);
+  text-decoration-color: #0f766e;
+  text-decoration-thickness: 2px;
+}
+
+.self-ref-inline-badge {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #0f766e;
+  background: color-mix(in srgb, #0f766e 10%, transparent);
+  border: 1px solid color-mix(in srgb, #0f766e 28%, transparent);
+  border-radius: 4px;
+  padding: 0 0.24rem;
+  margin-inline: 0.12rem;
+  vertical-align: super;
+  line-height: 1.05;
+}
+
+[data-theme="dark"] .self-ref-link {
+  text-decoration-color: color-mix(in srgb, #5eead4 52%, transparent);
+}
+
+[data-theme="dark"] .self-ref-link:hover,
+[data-theme="dark"] .self-ref-link:focus-visible {
+  background-color: color-mix(in srgb, #5eead4 12%, transparent);
+  text-decoration-color: #5eead4;
+}
+
+[data-theme="dark"] .self-ref-inline-badge {
+  color: #5eead4;
+  background: color-mix(in srgb, #5eead4 12%, transparent);
+  border-color: color-mix(in srgb, #5eead4 32%, transparent);
+}
+
 /* Biur Section Directly Under Rule (10.5pt David equivalent, full width!) */
 .biur-passage-wrap {
   margin-top: 0.75rem;
@@ -3194,6 +3268,14 @@ a.source-license-chip:hover {
 [data-quiet-markup="true"] .rt-abbr:hover,
 [data-quiet-markup="true"] .rt-abbr:focus-visible {
   text-decoration-color: var(--brand-gold);
+}
+[data-quiet-markup="true"] .self-ref-link {
+  text-decoration-color: transparent;
+}
+[data-quiet-markup="true"] .self-ref-link:hover,
+[data-quiet-markup="true"] .self-ref-link:focus-visible {
+  text-decoration-color: #0f766e;
+  background: color-mix(in srgb, #0f766e 8%, transparent);
 }
 
 /* Inline Rashei Tevos Expansion */
