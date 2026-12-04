@@ -95,9 +95,8 @@ test.describe("Navigation & Path Routing", () => {
     await page.goto(`/maamar/${RICH_MAAMAR_ID}/3/2`);
     await waitForReaderReady(page, richMaamar.title.header_he);
     await expect(page).toHaveURL(new RegExp(`/maamar/${RICH_MAAMAR_ID}/3/2$`));
-    await expect(
-      page.getByRole("region", { name: "אות ג׳" }).getByText("אות ג׳ · 2")
-    ).toBeVisible();
+    await expect(page.locator("#seg-3-2")).toBeVisible();
+    await expect(page.locator("#seg-3-2")).toHaveClass(/is-active-seg/);
 
     // 2. Citation drawer deep link
     await page.goto(`/maamar/${FIRST_MAAMAR_ID}?footnote=1`);

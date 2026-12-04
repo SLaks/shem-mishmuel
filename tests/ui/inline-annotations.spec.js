@@ -24,7 +24,7 @@ test.describe("Inline Annotations: Rashei Tevos, Term Glosses & Hover Previews",
     await expect(tooltip).toContainText("כמו שכתוב");
 
     // Move away hides unpinned hover tooltip
-    await seg2.getByRole("link", { name: "אות ב׳ · 1" }).hover();
+    await seg2.locator(".seg-num-pill").hover();
     await expect(tooltip).toBeHidden();
 
     // Click pins tooltip; Escape dismisses it

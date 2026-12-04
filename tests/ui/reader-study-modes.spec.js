@@ -62,9 +62,7 @@ test.describe("Reader Anatomy, 4-Mode Nikud/Punctuation & Study Modes", () => {
     // Default ON / ON: has nikud and sub-segments
     await expect(nikudBtn).toHaveAttribute("aria-pressed", "true");
     await expect(punctBtn).toHaveAttribute("aria-pressed", "true");
-    await expect(seg2.getByRole("link", { name: "אות ב׳ · 1" })).toBeVisible();
-    await expect(seg2.getByRole("link", { name: "אות ב׳ · 2" })).toBeVisible();
-    await expect(seg2.getByRole("link", { name: "אות ב׳ · 3" })).toBeVisible();
+    await expect(seg2.locator(".sub-segment-block")).toHaveCount(3);
     await expect(seg2.getByText(HAS_NIKUD_RE).first()).toBeVisible();
 
     // Nikud OFF (via button)
@@ -79,7 +77,7 @@ test.describe("Reader Anatomy, 4-Mode Nikud/Punctuation & Study Modes", () => {
     // Punctuation OFF (via button): sub-segments merge into single paragraph
     await punctBtn.click();
     await expect(punctBtn).toHaveAttribute("aria-pressed", "false");
-    await expect(seg2.getByRole("link", { name: "אות ב׳ · 1" })).toBeHidden();
+    await expect(seg2.locator(".sub-segment-block")).toHaveCount(0);
     const mergedNoNikud = await seg2.locator("p").first().innerText();
     expect(HAS_NIKUD_RE.test(mergedNoNikud)).toBe(false);
 
@@ -88,7 +86,7 @@ test.describe("Reader Anatomy, 4-Mode Nikud/Punctuation & Study Modes", () => {
     await waitForReaderReady(page, firstMaamar.title.header_he);
     await expect(nikudBtn).toHaveAttribute("aria-pressed", "false");
     await expect(punctBtn).toHaveAttribute("aria-pressed", "false");
-    await expect(seg2.getByRole("link", { name: "אות ב׳ · 1" })).toBeHidden();
+    await expect(seg2.locator(".sub-segment-block")).toHaveCount(0);
 
     // Keyboard shortcuts N and P restore ON / ON
     await page.keyboard.press("n");
@@ -98,7 +96,7 @@ test.describe("Reader Anatomy, 4-Mode Nikud/Punctuation & Study Modes", () => {
 
     await page.keyboard.press("p");
     await expect(punctBtn).toHaveAttribute("aria-pressed", "true");
-    await expect(seg2.getByRole("link", { name: "אות ב׳ · 1" })).toBeVisible();
+    await expect(seg2.locator(".sub-segment-block")).toHaveCount(3);
   });
 
   test("switches between Elucidated, Pure, and Kinyan study modes with progressive reveals", async ({
