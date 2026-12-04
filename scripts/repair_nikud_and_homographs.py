@@ -192,6 +192,74 @@ def pick_working_endpoint() -> str:
     raise RuntimeError("No working Dicta Nakdan endpoint reachable.")
 
 
+def _decode_dicta_analyses(word_with_pipes: str, analyses: Any) -> dict[str, str]:
+    """Decode Dicta addmorph `[mask_str, lemma, flag]` entries into compact POS/morph metadata."""
+    meta: dict[str, str] = {}
+    pipe_cnt = word_with_pipes.count("|")
+    if not isinstance(analyses, list) or not analyses:
+        if pipe_cnt > 0:
+            meta["prefixes"] = str(pipe_cnt)
+        return meta
+
+    pos_tags: list[str] = []
+    extra_tags: list[str] = []
+    max_pref = pipe_cnt
+    lemma = ""
+    for entry in analyses[:4]:
+        if not isinstance(entry, (list, tuple)) or not entry:
+            continue
+        if not lemma and len(entry) > 1 and entry[1]:
+            lemma = str(entry[1])
+        m_str = str(entry[0])
+        if not m_str.isdigit():
+            continue
+        mask = int(m_str)
+        # Prefix bits reside in the low 12 bits (e.g. 0x02=ו, 0x04=ה, 0x10=ה, 0x40=ב/כ/ל/מ, 0x100=ש)
+        pref_bits = bin(mask & 0x3FF).count("1")
+        if pref_bits > max_pref:
+            max_pref = pref_bits
+        if pref_bits > 0:
+            extra_tags.append("PREP")
+
+        pos_nib = (mask >> 16) & 0xF
+        gen_num = (mask >> 20) & 0xFF
+        binyan_top = (mask >> 40) & 0xFFFFFF
+
+        if pos_nib in (0xD, 0xA):
+            pos_tags.append("VERB")
+        elif pos_nib == 0x1:
+            if binyan_top and (mask & 0xFFFF000000000000) in (0x2000000000000, 0x8000000000000, 0x18000000000000, 0x28000000000000, 0x38000000000000):
+                pos_tags.extend(["VERB", "PTCP"])
+            else:
+                pos_tags.append("ADJ")
+        elif pos_nib == 0x6:
+            pos_tags.append("NOUN")
+        elif pos_nib == 0x7:
+            pos_tags.append("NUM")
+
+        if gen_num == 0x42:
+            extra_tags.append("FEM_PL")
+        elif gen_num == 0x41:
+            extra_tags.append("FEM_SG")
+        elif gen_num in (0x21, 0x26):
+            extra_tags.append("MASC_SG")
+
+        if pos_nib in (0x6, 0x7) and ((mask >> 48) & 0xFF00) in (0x6400, 0x6500):
+            extra_tags.append("POSS")
+
+    dedup_pos = ",".join(dict.fromkeys(pos_tags)) if pos_tags else ""
+    dedup_morph = ",".join(dict.fromkeys(pos_tags + extra_tags))
+    if dedup_pos:
+        meta["pos"] = dedup_pos
+    if dedup_morph:
+        meta["morph"] = dedup_morph
+    if max_pref > 0:
+        meta["prefixes"] = str(max_pref)
+    if lemma:
+        meta["lex"] = lemma
+    return meta
+
+
 def _extract_opt_and_morph(raw_o: Any, span_item: dict[str, Any] | None = None) -> tuple[str, dict[str, str]]:
     """Extract pointed string and optional Dicta morph/pos/lex metadata from an option entry."""
     meta: dict[str, str] = {}
@@ -205,6 +273,8 @@ def _extract_opt_and_morph(raw_o: Any, span_item: dict[str, Any] | None = None) 
     if isinstance(raw_o, (list, tuple)):
         o_str = str(raw_o[0]) if raw_o else ""
         if len(raw_o) > 1 and raw_o[1]:
+            if isinstance(raw_o[1], list):
+                return o_str, _decode_dicta_analyses(o_str, raw_o[1])
             meta["morph"] = str(raw_o[1])
         if len(raw_o) > 2 and raw_o[2]:
             meta["lex"] = str(raw_o[2])
