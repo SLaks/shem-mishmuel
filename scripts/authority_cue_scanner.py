@@ -293,11 +293,12 @@ def load_registry() -> dict[str, Any]:
 def _expand_rt_for_alias_check(tok: str) -> str:
     """Resolve unambiguous acronym expansion to check semantic alignment with a target book title."""
     nt = rtr.normalize_tok(tok)
-    if nt in rtr.UNAMBIGUOUS:
-        return rtr.UNAMBIGUOUS[nt]
-    if len(nt) >= 3 and nt[0] in rtr.PROCLITIC_PREFIX_MAP and nt[1:] in rtr.UNAMBIGUOUS:
-        return f"{rtr.PROCLITIC_PREFIX_MAP[nt[0]]} {rtr.UNAMBIGUOUS[nt[1:]]}"
-    return ""
+    if nt in rtr.DEFINITE_ENTRIES:
+        return rtr.DEFINITE_ENTRIES[nt]
+    if nt in rtr.NOUN_ENTRIES:
+        return rtr.NOUN_ENTRIES[nt]
+    exp = rtr.expand_unambiguous_acronyms_for_search(tok)
+    return "" if exp == tok else exp
 
 
 def bootstrap_registry() -> dict[str, Any]:
@@ -384,7 +385,8 @@ def bootstrap_registry() -> dict[str, Any]:
                     words.add(w)
         auth_title_words[aid] = words
 
-    _BLACKLIST_DISCOURSE_RT = set(rtr.UNAMBIGUOUS.keys()) - {
+    _ALL_RT_KEYS = set(rtr.DEFINITE_ENTRIES.keys()) | set(rtr.NOUN_ENTRIES.keys()) | set(rtr._SAFE_SEARCH_EXPANSIONS.keys())
+    _BLACKLIST_DISCOURSE_RT = _ALL_RT_KEYS - {
         'תקה"ז', 'זוה"ק', 'זוה"ח', 'אריז"ל', 'רש"י', 'רמב"ן', 'רמב"ם', 'אוה"ח',
         'של"ה', 'מהר"ל', 'מהרש"א', 'רד"ק', 'ראב"ע', 'במד"ר', 'בב"ר', 'שמו"ר',
         'ויק"ר', 'במדב"ר', 'דב"ר', 'ילק"ש', 'שוח"ט', 'פרדר"א', 'פע"ח', 'ב"י', 'ט"ז',
