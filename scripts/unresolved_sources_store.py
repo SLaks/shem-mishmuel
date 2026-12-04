@@ -406,6 +406,12 @@ def build_search_links(
             "url": f"https://he.wikisource.org/w/index.php?search={urllib.parse.quote_plus(q_work)}&ns0=1",
         },
         {
+            "provider": "jewishbooks_search",
+            "label_he": "חפש באוצר הספרים היהודי ↗",
+            "label_en": "Search JewishBooks Wiki ↗",
+            "url": f"https://wiki.jewishbooks.org.il/mediawiki/index.php?search={urllib.parse.quote_plus(q_work)}",
+        },
+        {
             "provider": "hebrewbooks_search",
             "label_he": "חפש בהיברובוקס (גוגל) ↗",
             "label_en": "Search HebrewBooks ↗",

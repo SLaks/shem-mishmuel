@@ -46,6 +46,7 @@ LICENSE_URL_MAP: dict[str, str] = {
     "See Sefaria Source Edition": "https://www.sefaria.org/terms",
     "Sefaria Open License": "https://www.sefaria.org/terms",
     "Otzaria Open Library (Source Licenses / CC BY-NC-SA 4.0)": "https://github.com/Otzaria/otzaria-library",
+    "JewishBooks Personal / Non-Commercial Study": "https://wiki.jewishbooks.org.il/mediawiki/wiki/%D7%90%D7%95%D7%A6%D7%A8:%D7%90%D7%95%D7%93%D7%95%D7%AA",
     "AlHaTorah / See Source Edition": "https://alhatorah.org/",
 }
 
@@ -89,6 +90,14 @@ PROVIDER_CATALOG_META: dict[str, dict[str, str]] = {
         "license_summary_en": "Classical source texts are in the Public Domain; community transcriptions, formatting, and templates on Hebrew Wikisource are licensed under CC BY-SA 4.0.",
         "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
         "attribution_url": "https://he.wikisource.org/",
+    },
+    "jewishbooks": {
+        "name_he": "אוצר הספרים היהודי השיתופי (JewishBooks)",
+        "name_en": "JewishBooks Wiki (Otzar HaSefarim)",
+        "license_summary_he": "טקסטים מאתר אוצר הספרים היהודי השיתופי (wiki.jewishbooks.org.il): ספרי מקור קלאסיים ונחלת הכלל, בכפוף לתנאי השימוש של האתר (שימוש אישי ולא-מסחרי).",
+        "license_summary_en": "Texts from the Cooperative Jewish Books Treasury (wiki.jewishbooks.org.il), subject to the site's terms of use (personal, non-commercial study).",
+        "license_url": "https://wiki.jewishbooks.org.il/mediawiki/wiki/%D7%90%D7%95%D7%A6%D7%A8:%D7%90%D7%95%D7%93%D7%95%D7%AA",
+        "attribution_url": "https://wiki.jewishbooks.org.il/",
     },
     "dicta_library": {
         "name_he": "ספריית דיקטה (Dicta Library)",
@@ -354,6 +363,14 @@ class SourceLicenseResolver:
             vurl = _clean_url(source_url) or "https://he.wikisource.org/"
             res["source_version_url"] = vurl
             return res
+
+        if prov == "jewishbooks":
+            return {
+                "source_license": "JewishBooks Personal / Non-Commercial Study",
+                "source_license_url": "https://wiki.jewishbooks.org.il/mediawiki/wiki/%D7%90%D7%95%D7%A6%D7%A8:%D7%90%D7%95%D7%93%D7%95%D7%AA",
+                "source_version_title": "אוצר הספרים היהודי השיתופי (wiki.jewishbooks.org.il)",
+                "source_version_url": _clean_url(source_url) or "https://wiki.jewishbooks.org.il/",
+            }
 
         if prov == "dicta_library":
             raw_after = (sefaria_ref or "").split(":", 1)[-1].strip()

@@ -1287,18 +1287,19 @@ function eraLabelUi(eraCode, fallbackHe) {
 }
 
 function seferTitleUi(seferHe) {
-  return isEn() ? SEFER_LABELS_EN[seferHe] || seferHe : seferHe;
+  return seferHe;
 }
 
 function authorNameUi(authorHe) {
   return isEn() ? AUTHOR_LABELS_EN[authorHe] || authorHe : authorHe;
 }
 
-const EXTERNAL_REF_PREFIXES = ["External:", "Wikisource:", "Dicta:", "Otzaria:", "HebrewBooks:", "Curated:"];
+const EXTERNAL_REF_PREFIXES = ["External:", "Wikisource:", "JewishBooks:", "Dicta:", "Otzaria:", "HebrewBooks:", "Curated:"];
 
 const PROVIDER_LABELS = {
   sefaria: { he: "ספריא", en: "Sefaria" },
   wikisource_he: { he: "ויקיטקסט העברי", en: "Hebrew Wikisource" },
+  jewishbooks: { he: "אוצר הספרים היהודי", en: "JewishBooks Wiki" },
   dicta_library: { he: "ספריית דיקטה", en: "Dicta Library" },
   otzaria: { he: "אוצריא", en: "Otzaria" },
   alhatorah: { he: "על התורה", en: "AlHaTorah" },

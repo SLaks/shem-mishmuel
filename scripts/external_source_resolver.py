@@ -5,8 +5,9 @@ Multi-Provider External Source Fetcher, SQLite Indexer & Deterministic Matcher.
 Attempts to find full primary source texts for citations absent from local Sefaria SQLite across:
   1. Sefaria Enhanced (alias expansion, parent-section rescue on empty `he: []`, `/api/name/`, `/api/search-wrapper`)
   2. Hebrew Wikisource (`https://he.wikisource.org/w/api.php`)
-  3. Dicta Library (`Dicta-Israel-Center-for-Text-Analysis/Dicta-Library-Download`)
-  4. Otzaria Library (`Otzaria/otzaria-library` / `Sivan22/otzaria-library`)
+  3. JewishBooks Wiki (`https://wiki.jewishbooks.org.il/mediawiki/api.php`, including *Avnei Nezer* and other works)
+  4. Dicta Library (`Dicta-Israel-Center-for-Text-Analysis/Dicta-Library-Download`)
+  5. Otzaria Library (`Otzaria/otzaria-library` / `Sivan22/otzaria-library`)
 
 Never invents or emits synthetic placeholder text. Any citation whose primary text still
 cannot be deterministically verified gets `canonical_excerpt_he=""`, `sefaria_url=""`,
@@ -62,6 +63,8 @@ OVERRIDES_PATH = LOCAL_DB / "external_source_overrides.json"
 EXT_CACHE_DIR = LOCAL_DB / "external_sources"
 SEF_SEARCH_DIR = EXT_CACHE_DIR / "sefaria_name_search"
 WIKI_DIR = EXT_CACHE_DIR / "wikisource_he"
+JEWISHBOOKS_DIR = EXT_CACHE_DIR / "jewishbooks"
+JEWISHBOOKS_API = "https://wiki.jewishbooks.org.il/mediawiki/api.php"
 CATALOGS_DIR = EXT_CACHE_DIR / "catalogs"
 DICTA_DIR = EXT_CACHE_DIR / "dicta_texts"
 OTZARIA_DIR = EXT_CACHE_DIR / "otzaria_texts"
@@ -200,6 +203,7 @@ WIKISOURCE_TITLE_HINTS: dict[str, list[str]] = {
 PROVIDER_PREFIX_MAP = {
     "sefaria": "",
     "wikisource_he": "Wikisource:",
+    "jewishbooks": "JewishBooks:",
     "dicta_library": "Dicta:",
     "otzaria": "Otzaria:",
     "hebrewbooks": "HebrewBooks:",
@@ -210,10 +214,24 @@ PROVIDER_PREFERENCE: dict[str, int] = {
     "sefaria": 0,
     "otzaria": 1,
     "wikisource_he": 2,
-    "alhatorah": 3,
-    "hebrewbooks": 4,
-    "curated_print": 5,
-    "dicta_library": 6,
+    "jewishbooks": 3,
+    "alhatorah": 4,
+    "hebrewbooks": 5,
+    "curated_print": 6,
+    "dicta_library": 7,
+}
+
+JEWISHBOOKS_SEED_WORKS: tuple[str, ...] = (
+    "אבני נזר",
+    "אגלי טל",
+)
+
+JEWISHBOOKS_TITLE_HINTS: dict[str, list[str]] = {
+    "אבני נזר": ["אבני נזר", "אבני נזר (וינר)"],
+    "אבני נזר על התורה": ["אבני נזר"],
+    "אבני נזר (הגדה של פסח)": ["אבני נזר"],
+    "אבני נזר (מסורת בית אבא)": ["אבני נזר"],
+    "אגלי טל": ["אגלי טל"],
 }
 
 
@@ -298,17 +316,20 @@ def clean_he(s: str) -> str:
 
 def clean_wikitext(wt: str) -> str:
     s = wt or ""
+    s = re.sub(r"<noinclude>.*?</noinclude>", " ", s, flags=re.DOTALL)
     s = re.sub(r"<ref[^>]*>.*?</ref>", " ", s, flags=re.DOTALL)
     s = re.sub(r"<[^>]+>", " ", s)
     # Remove MediaWiki category / interwiki links and keep link labels
     s = re.sub(r"\[\[(?:קטגוריה|Category):[^\]]+\]\]", " ", s)
     s = re.sub(r"\[\[[^|\]]+\|([^\]]+)\]\]", r"\1", s)
     s = re.sub(r"\[\[([^\]]+)\]\]", r"\1", s)
-    # Strip simple formatting & templates iteratively
+    # Unwrap inline display/citation templates (e.g., {{ממ|...}}, {{מרכז|...}}) before stripping layout templates
+    s = re.sub(r"\{\{(?:ממ|מרכז|מודגש|הדגשה|ציטוט)\|([^{}]+)\}\}", r"\1", s)
+    # Strip remaining templates iteratively
     for _ in range(3):
         s = re.sub(r"\{\{[^{}]*\}\}", " ", s)
     s = s.replace("'''", "").replace("''", "")
-    s = re.sub(r"^=+|=+$", " ", s, flags=re.MULTILINE)
+    s = re.sub(r"^=+\s*|\s*=+$", " ", s, flags=re.MULTILINE)
     return re.sub(r"\s+", " ", s).strip()
 
 
@@ -704,6 +725,176 @@ def _search_wikisource(query: str) -> list[str]:
     return titles
 
 
+def _fetch_jewishbooks_subpages(root_title: str, max_pages: int = 400) -> list[str]:
+    """List subpages under `root_title/` on wiki.jewishbooks.org.il via MediaWiki allpages."""
+    JEWISHBOOKS_DIR.mkdir(parents=True, exist_ok=True)
+    cpath = JEWISHBOOKS_DIR / f"subpages_{safe_slug(root_title)}.json"
+    if cpath.exists():
+        try:
+            cached = json.loads(cpath.read_text(encoding="utf-8"))
+            if isinstance(cached, list):
+                return cached[:max_pages]
+        except Exception:
+            pass
+
+    prefix = root_title.rstrip("/") + "/"
+    titles: list[str] = []
+    apcontinue = ""
+    ok = False
+    while len(titles) < max_pages:
+        params: dict[str, str] = {
+            "action": "query",
+            "list": "allpages",
+            "apprefix": prefix,
+            "aplimit": "500",
+            "format": "json",
+        }
+        if apcontinue:
+            params["apcontinue"] = apcontinue
+        url = f"{JEWISHBOOKS_API}?{urllib.parse.urlencode(params)}"
+        st, data = http_get_json_or_text(url, timeout=30)
+        if st != 200 or not isinstance(data, dict):
+            break
+        ok = True
+        for row in (data.get("query") or {}).get("allpages") or []:
+            t = (row.get("title") or "").strip()
+            if t:
+                titles.append(t)
+                if len(titles) >= max_pages:
+                    break
+        cont = (data.get("continue") or {}).get("apcontinue")
+        if not cont or len(titles) >= max_pages:
+            break
+        apcontinue = str(cont)
+    if ok:
+        cpath.write_text(json.dumps(titles, ensure_ascii=False), encoding="utf-8")
+    return titles
+
+
+def _fetch_jewishbooks_pages_batch(titles: list[str]) -> list[dict[str, Any]]:
+    """Fetch and cache a list of wiki.jewishbooks.org.il pages in batches of 25 via MediaWiki revisions."""
+    JEWISHBOOKS_DIR.mkdir(parents=True, exist_ok=True)
+    results: list[dict[str, Any]] = []
+    to_fetch: list[str] = []
+
+    for title in titles:
+        t = (title or "").strip()
+        if not t:
+            continue
+        cpath = JEWISHBOOKS_DIR / f"page_{safe_slug(t)}.json"
+        if cpath.exists():
+            try:
+                obj = json.loads(cpath.read_text(encoding="utf-8"))
+                if obj.get("text"):
+                    results.append(obj)
+                continue
+            except Exception:
+                pass
+        to_fetch.append(t)
+
+    for i in range(0, len(to_fetch), 25):
+        chunk = to_fetch[i : i + 25]
+        params = {
+            "action": "query",
+            "prop": "revisions|info",
+            "rvslots": "*",
+            "rvprop": "content",
+            "inprop": "url",
+            "redirects": "1",
+            "format": "json",
+            "titles": "|".join(chunk),
+        }
+        url = f"{JEWISHBOOKS_API}?{urllib.parse.urlencode(params)}"
+        st, data = http_get_json_or_text(url, timeout=35)
+        if st != 200 or not isinstance(data, dict):
+            continue
+        pages = (data.get("query") or {}).get("pages") or {}
+        by_norm: dict[str, dict[str, Any]] = {}
+        for pid, pinfo in pages.items():
+            if str(pid) == "-1":
+                continue
+            canon_title = (pinfo.get("title") or "").strip()
+            canon_url = (
+                pinfo.get("fullurl")
+                or f"https://wiki.jewishbooks.org.il/mediawiki/wiki/{urllib.parse.quote(canon_title.replace(' ', '_'))}"
+            )
+            revs = pinfo.get("revisions") or []
+            wt = ((revs[0].get("slots") or {}).get("main") or {}).get("*") or "" if revs else ""
+            cleaned = clean_wikitext(wt)
+            payload = {"title": canon_title, "url": canon_url, "text": cleaned}
+            by_norm[canon_title] = payload
+            cpath_canon = JEWISHBOOKS_DIR / f"page_{safe_slug(canon_title)}.json"
+            cpath_canon.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+            if len(cleaned) >= 40:
+                results.append(payload)
+        # Also write negative/redirect cache markers for requested titles in this chunk if missing
+        for req_t in chunk:
+            cpath_req = JEWISHBOOKS_DIR / f"page_{safe_slug(req_t)}.json"
+            if not cpath_req.exists():
+                if req_t in by_norm:
+                    cpath_req.write_text(json.dumps(by_norm[req_t], ensure_ascii=False), encoding="utf-8")
+                else:
+                    cpath_req.write_text(
+                        json.dumps({"title": req_t, "url": "", "text": ""}, ensure_ascii=False),
+                        encoding="utf-8",
+                    )
+    return results
+
+
+def _search_jewishbooks(query: str) -> list[str]:
+    JEWISHBOOKS_DIR.mkdir(parents=True, exist_ok=True)
+    cpath = JEWISHBOOKS_DIR / f"search_{safe_slug(query)}.json"
+    if cpath.exists():
+        try:
+            return json.loads(cpath.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    params = {
+        "action": "query",
+        "list": "search",
+        "srnamespace": "0",
+        "srlimit": "6",
+        "format": "json",
+        "srsearch": query,
+    }
+    url = f"{JEWISHBOOKS_API}?{urllib.parse.urlencode(params)}"
+    st, data = http_get_json_or_text(url, timeout=25)
+    titles: list[str] = []
+    if st == 200 and isinstance(data, dict):
+        for hit in (data.get("query") or {}).get("search") or []:
+            t = (hit.get("title") or "").strip()
+            if t:
+                titles.append(t)
+        cpath.write_text(json.dumps(titles, ensure_ascii=False), encoding="utf-8")
+    return titles
+
+
+def fetch_jewishbooks_work(title: str, max_pages: int = 400) -> list[str]:
+    """Fetch a work (root page + all subpages, or search fallback) from wiki.jewishbooks.org.il."""
+    clean_t = (title or "").strip()
+    if not clean_t:
+        return []
+    subpages = _fetch_jewishbooks_subpages(clean_t, max_pages=max_pages)
+    if subpages:
+        fetched = _fetch_jewishbooks_pages_batch(subpages)
+        return [p["title"] for p in fetched if len(p.get("text", "")) >= 40]
+
+    fetched = _fetch_jewishbooks_pages_batch([clean_t])
+    if fetched:
+        return [p["title"] for p in fetched]
+
+    found_titles: list[str] = []
+    for hit_t in _search_jewishbooks(clean_t)[:3]:
+        hit_subs = _fetch_jewishbooks_subpages(hit_t, max_pages=max_pages)
+        if hit_subs:
+            fetched_sub = _fetch_jewishbooks_pages_batch(hit_subs)
+            found_titles.extend(p["title"] for p in fetched_sub if len(p.get("text", "")) >= 40)
+        else:
+            fetched_hit = _fetch_jewishbooks_pages_batch([hit_t])
+            found_titles.extend(p["title"] for p in fetched_hit if len(p.get("text", "")) >= 40)
+    return found_titles
+
+
 def _fetch_dicta_catalog() -> list[dict[str, Any]]:
     CATALOGS_DIR.mkdir(parents=True, exist_ok=True)
     cpath = CATALOGS_DIR / "dicta_books.json"
@@ -894,6 +1085,45 @@ def run_fetch_only(items: list[dict[str, Any]]) -> int:
                 )
 
     print(f"[Hebrew Wikisource] Cached/fetched {wiki_pages_ok} page(s).")
+
+    # 3b. JewishBooks Wiki (wiki.jewishbooks.org.il) lookup (including Avnei Nezer & other works)
+    jb_queries_done: set[str] = set()
+    jb_pages_ok = 0
+    for seed_w in JEWISHBOOKS_SEED_WORKS:
+        if seed_w not in jb_queries_done:
+            jb_queries_done.add(seed_w)
+            jb_pages_ok += len(fetch_jewishbooks_work(seed_w, max_pages=500))
+
+    for label in sorted(unique_works):
+        l_norm = _norm_for_work_check(label)
+        if any(l_norm == _norm_for_work_check(w) or l_norm.startswith(_norm_for_work_check(w) + " ") for w in ORAL_FAMILY_WORKS) and "אבני נזר" not in l_norm:
+            continue
+        jb_cands = list(JEWISHBOOKS_TITLE_HINTS.get(label, []))
+        w_base = label.split(",")[0].strip()
+        for c_title in (label, w_base):
+            if c_title and c_title not in jb_cands:
+                jb_cands.append(c_title)
+        found_jb: list[str] = []
+        for t_cand in jb_cands[:3]:
+            if t_cand in jb_queries_done:
+                continue
+            jb_queries_done.add(t_cand)
+            res_jb = fetch_jewishbooks_work(t_cand, max_pages=250)
+            if res_jb:
+                jb_pages_ok += len(res_jb)
+                found_jb.extend(res_jb)
+        for cid in unique_works[label]:
+            if not any(cp["provider"] == "jewishbooks" for cp in checked_log.get(cid, [])):
+                checked_log.setdefault(cid, []).append(
+                    {
+                        "provider": "jewishbooks",
+                        "query": label,
+                        "status": "no_confident_match" if found_jb else "not_found",
+                        "detail": f"JewishBooks pages checked: {', '.join(found_jb[:3])}" if found_jb else "No matching page on wiki.jewishbooks.org.il.",
+                    }
+                )
+
+    print(f"[JewishBooks Wiki] Cached/fetched {jb_pages_ok} page(s).")
 
     # 4. Dicta Library & Otzaria catalog + selective text downloads for matched works
     work_search_terms: set[str] = set()
@@ -1088,6 +1318,22 @@ def index_external_caches_into_sqlite() -> int:
                 continue
             if doc.get("text") and doc.get("title"):
                 _add_doc("wikisource_he", "Wikisource", doc["title"], doc.get("url", "https://he.wikisource.org"), doc["text"])
+
+    if JEWISHBOOKS_DIR.exists():
+        for pf in sorted(JEWISHBOOKS_DIR.glob("page_*.json")):
+            try:
+                doc = json.loads(pf.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            if doc.get("text") and doc.get("title"):
+                _add_doc(
+                    "jewishbooks",
+                    "JewishBooks",
+                    doc["title"],
+                    doc.get("url", "https://wiki.jewishbooks.org.il/"),
+                    doc["text"],
+                    cat="acharonim_chassidus" if "אבני נזר" in doc["title"] or "אגלי טל" in doc["title"] else "rishonim",
+                )
 
     if DICTA_DIR.exists():
         for df in sorted(DICTA_DIR.glob("*.json")):
@@ -1725,10 +1971,28 @@ def main() -> int:
     ap.add_argument("--run-dir", default=None, help="Optional run directory scope")
     ap.add_argument("--fetch-only", action="store_true", help="Fetch missing texts into local_db/external_sources and cited_refs")
     ap.add_argument("--apply", action="store_true", help="Index offline caches, promote deterministic matches, strip placeholders, and rebuild unresolved_sources.json")
+    ap.add_argument("--fetch-jewishbooks", action="store_true", help="Fetch Avnei Nezer and seed works from wiki.jewishbooks.org.il without rescanning citations")
+    ap.add_argument("--jewishbooks-work", action="append", default=[], help="Additional work title(s) to fetch from wiki.jewishbooks.org.il")
+    ap.add_argument("--index-only", action="store_true", help="Index cached external sources into local_db/sefaria.sqlite without modifying data/ shards")
     args = ap.parse_args()
 
+    if args.fetch_jewishbooks or args.jewishbooks_work:
+        targets = list(dict.fromkeys(list(JEWISHBOOKS_SEED_WORKS) + [w.strip() for w in args.jewishbooks_work if w.strip()]))
+        total_pages = 0
+        for work in targets:
+            pages = fetch_jewishbooks_work(work, max_pages=600)
+            total_pages += len(pages)
+            print(f"[JewishBooks Wiki] '{work}': cached/fetched {len(pages)} page(s).")
+        print(f"[JewishBooks Wiki] Total pages ready: {total_pages}.")
+        if args.index_only:
+            return index_external_caches_into_sqlite()
+        return 0
+
+    if args.index_only:
+        return index_external_caches_into_sqlite()
+
     if not args.scan_corpus and not args.run_dir:
-        ap.error("Specify --scan-corpus or --run-dir <path>")
+        ap.error("Specify --scan-corpus or --run-dir <path> (or --fetch-jewishbooks / --index-only)")
     if not args.fetch_only and not args.apply:
         ap.error("Specify --fetch-only or --apply")
 

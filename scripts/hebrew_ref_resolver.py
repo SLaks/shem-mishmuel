@@ -38,6 +38,7 @@ HTML_RE = re.compile(r"<[^>]+>")
 EXTERNAL_REF_PREFIXES: tuple[str, ...] = (
     "External:",
     "Wikisource:",
+    "JewishBooks:",
     "Dicta:",
     "Otzaria:",
     "HebrewBooks:",
@@ -1948,6 +1949,7 @@ def _run_self_test() -> int:
         ("Shem MiShmuel, Passover 12:3", "שם משמואל, פסח והגדה י״ב:ג׳"),
         ("Shem MiShmuel, Shemini Atzeret and Simchat Torah 4:2", "שם משמואל, שמיני עצרת ושמחת תורה ד׳:ב׳"),
         ("Otzaria:אבני נזר אורח חיים סימן ת״נ", "אבני נזר אורח חיים סימן ת״נ"),
+        ("JewishBooks:אבני נזר/אורח חיים/א", "אבני נזר/אורח חיים/א"),
     ]
     failures: list[str] = []
     for sref, expected in tests:

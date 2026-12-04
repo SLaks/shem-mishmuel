@@ -4,7 +4,7 @@ Build Structural Headers, Multi-Provider Deduplication Metadata (`external_segme
 and External Co-Citation Edges (`external_cocitations`) in `local_db/sefaria.sqlite`.
 
 Provider precedence (strictly enforced):
-  sefaria > otzaria > wikisource_he > alhatorah > hebrewbooks > curated_print > dicta_library
+  sefaria > otzaria > wikisource_he > jewishbooks > alhatorah > hebrewbooks > curated_print > dicta_library
 
 100% Python stdlib so offline SQLite enrichment runs anywhere cleanly.
 """
@@ -32,10 +32,11 @@ PROVIDER_RANK: dict[str, int] = {
     "sefaria": 0,
     "otzaria": 1,
     "wikisource_he": 2,
-    "alhatorah": 3,
-    "hebrewbooks": 4,
-    "curated_print": 5,
-    "dicta_library": 6,
+    "jewishbooks": 3,
+    "alhatorah": 4,
+    "hebrewbooks": 5,
+    "curated_print": 6,
+    "dicta_library": 7,
 }
 
 _NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
