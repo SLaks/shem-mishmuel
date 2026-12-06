@@ -1,0 +1,79 @@
+"""Single source of truth for Hebrew diacritic / punctuation normalization.
+
+Two deliberately distinct primitives (see docs/engineering-fixes):
+
+* `strip_diacritics(s)` removes vowel points (nikud), cantillation (taamim), meteg, rafe,
+  shin/sin dots, upper/lower dots and qamats qatan, but PRESERVES the Masoretic punctuation
+  characters that are not marks on a letter:
+      U+05BE maqaf (־), U+05C0 paseq (׀), U+05C3 sof pasuq (׃), U+05C6 nun hafukha (׆).
+  Use it for consonant-lock checks and "is this unpointed Hebrew?" validation, where silently
+  dropping or adding a maqaf must remain visible.
+
+* `norm_search_consonants(s)` first turns those punctuation characters into spaces, then strips
+  diacritics and collapses whitespace. Use it for search/overlap/token keys, so maqaf-joined
+  words (בני־ישראל) split into two tokens instead of being glued (בניישראל).
+
+The legacy pattern `[\\u0591-\\u05C7]` used across older scripts is WRONG for both purposes: it
+deletes maqaf/paseq/sof-pasuq, gluing words together and hiding punctuation drift.
+"""
+
+from __future__ import annotations
+
+import html
+import re
+
+__all__ = [
+    "DIACRITICS_RE",
+    "PUNCT_SEP_RE",
+    "HEBREW_LETTER_RE",
+    "LEGACY_NIKUD_RE",
+    "strip_diacritics",
+    "norm_search_consonants",
+    "has_diacritics",
+    "clean_html",
+    "clean_he",
+]
+
+# Points + cantillation, excluding U+05BE, U+05C0, U+05C3, U+05C6 (punctuation, not marks).
+# NOTE: the older "narrow" class `[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4-\u05C7]` still swallowed
+# U+05C6 (nun hafukha) via the `\u05C4-\u05C7` range; it is spelled out explicitly here.
+DIACRITICS_RE = re.compile(r"[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]")
+# Masoretic punctuation that separates words / verses.
+PUNCT_SEP_RE = re.compile(r"[\u05BE\u05C0\u05C3\u05C6]")
+HEBREW_LETTER_RE = re.compile(r"[\u05D0-\u05EA]")
+# Kept only so callers/tests can document and detect the legacy behavior; do not use for new code.
+LEGACY_NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
+
+_WS_RE = re.compile(r"\s+")
+_BR_RE = re.compile(r"<br\s*/?>", re.IGNORECASE)
+_TAG_RE = re.compile(r"<[^>]+>")
+_ZERO_WIDTH_RE = re.compile(r"[\u200b\u200c\u200d\u200e\u200f\u2060\ufeff]")
+
+
+def strip_diacritics(s: str | None) -> str:
+    """Remove nikud and cantillation; keep letters, maqaf, paseq, sof pasuq, nun hafukha."""
+    return DIACRITICS_RE.sub("", s or "")
+
+
+def norm_search_consonants(s: str | None) -> str:
+    """Search key: punctuation separators -> spaces, then strip diacritics, collapse whitespace."""
+    spaced = PUNCT_SEP_RE.sub(" ", s or "")
+    return _WS_RE.sub(" ", DIACRITICS_RE.sub("", spaced)).strip()
+
+
+def has_diacritics(s: str | None) -> bool:
+    """True if `s` contains any nikud/cantillation mark (maqaf etc. do NOT count)."""
+    return bool(DIACRITICS_RE.search(s or ""))
+
+
+def clean_html(s: str | None) -> str:
+    """Strip HTML tags (`<br>` becomes a space), decode entities, collapse whitespace."""
+    txt = _BR_RE.sub(" ", str(s or ""))
+    txt = _TAG_RE.sub("", txt)
+    txt = html.unescape(txt).replace("\u00a0", " ").replace("\u2009", " ")
+    return _WS_RE.sub(" ", txt).strip()
+
+
+def clean_he(s: str | None) -> str:
+    """`clean_html` plus removal of zero-width / bidi control characters (ZWJ, ZWNJ, LRM, RLM, BOM)."""
+    return _WS_RE.sub(" ", _ZERO_WIDTH_RE.sub("", clean_html(s))).strip()
