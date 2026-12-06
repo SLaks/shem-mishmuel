@@ -33,7 +33,21 @@ DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
 AUDITS_PATH = DATA_DIR / "audits" / "audits.json"
 DEFAULT_OVERRIDE_PATH = ROOT / "local_db" / "external_source_overrides.json"
-VALID_PROVIDERS = {"sefaria", "wikisource_he", "jewishbooks", "dicta_library", "otzaria", "alhatorah", "hebrewbooks", "curated_print"}
+VALID_PROVIDERS = {
+    "sefaria",
+    "wikisource_he",
+    "jewishbooks",
+    "dicta_library",
+    "otzaria",
+    "alhatorah",
+    "hebrewbooks",
+    "chabadlibrary",
+    "daat",
+    "benyehuda",
+    "opensiddur",
+    "tashma",
+    "curated_print",
+}
 
 
 def validate_override_entry(label: str, entry: dict[str, Any]) -> None:

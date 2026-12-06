@@ -109,7 +109,18 @@ _FAMILY_REPLACEMENTS: tuple[tuple[str, str], ...] = (
     ("'", ""),
     ("\u2019", ""),
     ("bereishit", "bereshit"),
+    ("chayyim", "chaim"),
     ("chayim", "chaim"),
+    ("derekh", "derech"),
+    ("eikhah", "eichah"),
+    ("passover", "pesach"),
+    ("derishah", "drisha"),
+    ("derisha", "drisha"),
+    ("milchamot", "milchemet"),
+    ("penei", "pnei"),
+    ("chokhmah", "chochmah"),
+    ("chanukah", "chanuka"),
+    ("lecha", "lekha"),
     ("arukh", "aruch"),
     ("derabbi", "drabbi"),
     ("derav", "drav"),
@@ -127,6 +138,44 @@ _FAMILY_REPLACEMENTS: tuple[tuple[str, str], ...] = (
     ("teitzei", "tetzei"),
 )
 _FAMILY_PREFIXES = ("the ", "tractate ", "masekhet ", "sefer ")
+
+_TANACH_FAMILY_ALIASES: dict[str, str] = {
+    "bereshit": "genesis",
+    "shemot": "exodus",
+    "vayikra": "leviticus",
+    "bamidbar": "numbers",
+    "devarim": "deuteronomy",
+    "yehoshua": "joshua",
+    "shoftim": "judges",
+    "shmuel": "samuel",
+    "melachim": "kings",
+    "yeshayahu": "isaiah",
+    "yirmiyahu": "jeremiah",
+    "yechezkel": "ezekiel",
+    "iyov": "job",
+    "rut": "ruth",
+    "ester": "esther",
+}
+_SA_SECTIONS = frozenset({"orach chaim", "yoreh deah", "even haezer", "choshen mishpat"})
+_LITURGY_SUBPIECES = (
+    "maoz tzur",
+    "al hanissim",
+    "lekha dodi",
+    "tachanun",
+    "vehu rachum",
+    "mah yedidut",
+    "al hamichyah",
+    "zemirot",
+    "modim",
+    "thanksgiving",
+    "piyyut",
+)
+
+
+def _canon_tanach_family(fam: str) -> str:
+    if not fam or "rabbah" in fam or "tanchuma" in fam:
+        return fam
+    return _TANACH_FAMILY_ALIASES.get(fam, fam)
 
 
 def norm_book_family(text: str) -> str:
@@ -178,8 +227,16 @@ def verify_title_match(requested_ref: str, returned_ref: str, returned_title: st
     primary = got_candidates[0].lower()
 
     is_zohar_req = req_l.startswith(("zohar ", "zohar.", "zohar,")) and not req_l.startswith("zohar chadash")
-    if is_zohar_req and any(g.lower().startswith(("tikkunei zohar", "zohar chadash")) for g in got_candidates):
-        return False
+    req_has_intro = ("intro" in req_l) or ("hakdam" in req_l)
+    if is_zohar_req:
+        if any(g.lower().startswith(("tikkunei zohar", "zohar chadash")) for g in got_candidates):
+            return False
+        if not req_has_intro:
+            if any("intro" in g.lower() or "hakdam" in g.lower() for g in got_candidates):
+                return False
+            ret_ref_l = (returned_ref or "").strip().lower()
+            if ret_ref_l == "zohar" and re.match(r"^zohar[\s.,]+[123][:\.]\d+[ab]?", req_l):
+                return False
     if req_l.startswith("tikkunei zohar") and "tikkunei zohar" not in got_l:
         return False
 
@@ -195,11 +252,62 @@ def verify_title_match(requested_ref: str, returned_ref: str, returned_title: st
             ret_comm, ret_base = ret_with_on.split(" on ", 1)
             if not _family_compatible(norm_book_family(req_comm), norm_book_family(ret_comm)):
                 return False
-            if not _family_compatible(norm_book_family(req_base), norm_book_family(ret_base)):
+            if not _family_compatible(
+                _canon_tanach_family(norm_book_family(req_base)),
+                _canon_tanach_family(norm_book_family(ret_base)),
+            ):
                 return False
         return True
 
-    return _family_compatible(norm_book_family(req), norm_book_family(primary))
+    req_norm = _light_norm(req_l)
+    got_norm = _light_norm(got_l)
+    req_fam = norm_book_family(req)
+    prim_fam = norm_book_family(primary)
+
+    # Liturgy containment: allow subpieces inside Siddur/Machzor/Kabbalat Shabbat,
+    # never allow Siddur/liturgy requests to silently resolve to Talmud/Mishnah tractates.
+    is_liturgy_req = any(k in req_norm for k in ("siddur", "machzor", "kabbalat shabbat", "haggadah", *_LITURGY_SUBPIECES))
+    if is_liturgy_req:
+        if prim_fam in {"shabbat", "berakhot", "pesachim", "taanit", "rosh hashana"} and not any(
+            k in got_norm for k in ("siddur", "machzor", "kabbalat shabbat", "haggadah")
+        ):
+            return False
+        req_pieces = [p for p in _LITURGY_SUBPIECES if p in req_norm]
+        if req_pieces and any(k in got_norm for k in ("siddur", "machzor", "kabbalat shabbat")):
+            for p in req_pieces:
+                if p == "modim" and ("modim" in got_norm or "thanksgiving" in got_norm):
+                    return True
+                if p == "thanksgiving" and ("thanksgiving" in got_norm or "modim" in got_norm):
+                    return True
+                if p in got_norm:
+                    return True
+            return False
+        if "siddur" in req_norm and "kabbalat shabbat" in req_norm and "kabbalat shabbat" in got_norm:
+            return True
+        if "siddur" in req_norm and "siddur" in got_norm:
+            return True
+
+    # Shulchan Arukh bare section ref (e.g. "Yoreh De'ah 265" -> "Shulchan Arukh, Yoreh De'ah 265")
+    if req_fam in _SA_SECTIONS and ("shulchan aruch" in got_norm or req_fam in got_norm):
+        return req_fam in got_norm
+
+    if not _family_compatible(_canon_tanach_family(req_fam), _canon_tanach_family(prim_fam)):
+        return False
+
+    # Guard against distinct named section fallback after first comma (e.g., Chanukah -> Tzitzit,
+    # Shemot -> Bereshit) while permitting Siddur/Mishneh Torah/Duties/Sefer Mitzvot aliases.
+    exempt_comma = any(k in req_fam for k in ("siddur", "machzor", "haggadah", "mishneh torah", "duties of the heart", "sefer mitzvot"))
+    if "," in req and returned_ref and "," in returned_ref and not exempt_comma:
+        req_sub = _light_norm(req.split(",", 1)[1])
+        ret_sub = _light_norm(returned_ref.split(",", 1)[1])
+        req_toks = [w for w in req_sub.split() if len(w) >= 4 and not w.isdigit()]
+        ret_toks = [w for w in ret_sub.split() if len(w) >= 4 and not w.isdigit()]
+        if req_toks and ret_toks:
+            shared = any(rt.startswith(wt[:4]) or wt.startswith(rt[:4]) for wt in req_toks for rt in ret_toks)
+            if not shared:
+                return False
+
+    return True
 
 
 def join_jagged_text(value: Any) -> str:

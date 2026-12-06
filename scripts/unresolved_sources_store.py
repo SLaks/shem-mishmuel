@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 import urllib.parse
 from collections import Counter
 from datetime import datetime, timezone
@@ -22,6 +23,12 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import hebrew_ref_data as hrd  # noqa: E402
+
 DATA_DIR = ROOT / "data"
 DEFAULT_UNRESOLVED_PATH = DATA_DIR / "unresolved_sources.json"
 
@@ -113,21 +120,54 @@ KNOWN_WORK_METADATA: dict[str, tuple[str, str]] = {
     'פירוש רש"י על בראשית רבה': ("הפירוש המיוחס לרש\"י על בראשית רבה", "Commentary Attributed to Rashi on Bereishit Rabbah"),
     'פירוש הרמב"ן על שיר השירים': ('המיוחס לרמב"ן על שיר השירים (רבי עזרא מגירונה)', "Commentary Attributed to Ramban on Song of Songs"),
     "פנים יפות": ('רבי פנחס הלוי הורוויץ (בעל ההפלאה)', "Panim Yafot"),
+    "תפארת שלמה": ('רבי שלמה הכהן מראדומסק (תפארת שלמה)', "Tiferet Shlomo"),
     "קול שמחה": ('רבי שמחה בונים מפשיסחא', "Kol Simchah"),
     'חידושי הרי"ם': ('רבי יצחק מאיר אלטר מגור (חידושי הרי"ם)', "Chiddushei HaRim"),
     "עבודת ישראל": ('המגיד מקוזניץ (עבודת ישראל)', "Avodat Yisrael"),
     'חידושי אגדות': ('רבי יהודה ליווא מפראג (מהר"ל) / מהרש"א', "Chiddushei Aggadot"),
     'מהר"ל מפראג': ('רבי יהודה ליווא מפראג (מהר"ל)', "Maharal of Prague"),
+    'מהר"ל': ('רבי יהודה ליווא מפראג (מהר"ל)', "Maharal of Prague"),
+    'ספרי מהר"ל': ('רבי יהודה ליווא מפראג (מהר"ל)', "Works of Maharal of Prague"),
+    "נר מצוה": ('רבי יהודה ליווא מפראג (מהר"ל)', "Ner Mitzvah (Maharal)"),
+    "נצח ישראל": ('רבי יהודה ליווא מפראג (מהר"ל)', "Netzach Yisrael (Maharal)"),
+    "תפארת ישראל": ('רבי יהודה ליווא מפראג (מהר"ל)', "Tiferet Yisrael (Maharal)"),
+    "גבורות ה'": ('רבי יהודה ליווא מפראג (מהר"ל)', "Gevurot Hashem (Maharal)"),
+    "נתיבות עולם": ('רבי יהודה ליווא מפראג (מהר"ל)', "Netivot Olam (Maharal)"),
     "בעל הטורים": ('רבי יעקב בן אשר (בעל הטורים)', "Ba'al HaTurim"),
     'השגות הרמב"ן על ספר המצוות': ('רבנו משה בן נחמן (הרמב"ן)', "Ramban's Hasagot on Sefer HaMitzvot"),
+    'אגרות הרמב"ם': ('רבנו משה בן מימון (הרמב"ם)', "Iggerot HaRambam"),
     'רמב"ם': ('רבנו משה בן מימון (הרמב"ם)', "Rambam, Mishneh Torah"),
     'רמב"ן': ('רבנו משה בן נחמן (הרמב"ן)', "Ramban"),
+    'רש"י': ('רבי שלמה יצחקי (רש"י)', "Rashi"),
+    'פירוש רש"י': ('רבי שלמה יצחקי (רש"י)', "Rashi Commentary"),
     "חובות הלבבות": ("רבנו בחיי אבן פקודה", "Chovot HaLevavot"),
+    "תלמוד בבלי": ("חכמי התלמוד הבבלי", "Babylonian Talmud"),
+    "תלמוד ירושלמי": ("חכמי ארץ ישראל — תלמוד ירושלמי", "Jerusalem Talmud"),
+    "בראשית רבה": ("מדרש אגדה — בראשית רבה", "Bereshit Rabbah"),
+    "מדרש בראשית רבה": ("מדרש אגדה — בראשית רבה", "Bereshit Rabbah"),
+    "שמות רבה": ("מדרש אגדה — שמות רבה", "Shemot Rabbah"),
+    "ויקרא רבה": ("מדרש אגדה — ויקרא רבה", "Vayikra Rabbah"),
+    "במדבר רבה": ("מדרש אגדה — במדבר רבה", "Bamidbar Rabbah"),
+    "דברים רבה": ("מדרש אגדה — דברים רבה", "Devarim Rabbah"),
+    "מדרש דברים רבה": ("מדרש אגדה — דברים רבה", "Devarim Rabbah"),
+    "אסתר רבה": ("מדרש אגדה — אסתר רבה", "Esther Rabbah"),
+    "מדרש אסתר רבה": ("מדרש אגדה — אסתר רבה", "Esther Rabbah"),
+    "מדרש רבה": ("מדרש רבה על התורה והמגילות", "Midrash Rabbah"),
+    'מדרש חז"ל': ("מדרשי חז\"ל", "Midrash Chazal"),
+    "מדרש אגדה": ("מדרש אגדה", "Midrash Aggadah"),
+    "מאמר קדמונים": ("מאמר חכמים קדמונים (מבחר הפנינים)", "Sayings of the Ancients (Mivchar HaPeninim)"),
+    "מבחר הפנינים": ("רבי שלמה אבן גבירול (מבחר הפנינים)", "Mivchar HaPeninim"),
     "מכילתא דרבי ישמעאל": ("מדרש הלכה — מכילתא דרבי ישמעאל", "Mekhilta DeRabbi Yishmael"),
     "ספרא": ("מדרש הלכה — ספרא (תורת כהנים)", "Sifra"),
+    "ספרי": ("מדרש הלכה — ספרי", "Sifrei"),
     "מדרש תנחומא": ("מדרש תנחומא", "Midrash Tanchuma"),
     "פסיקתא רבתי": ("פסיקתא רבתי", "Pesikta Rabbati"),
+    "פסיקתא": ("פסיקתא דרב כהנא / רבתי", "Pesikta"),
     "אוצר מדרשים": ("אוצר מדרשים (אייזנשטיין)", "Otzar Midrashim"),
+    "ספר חסידים": ("רבי יהודה החסיד", "Sefer Chasidim"),
+    "ילקוט שמעוני": ("ילקוט שמעוני", "Yalkut Shimoni"),
+    "פרקי דרבי אליעזר": ("פרקי דרבי אליעזר", "Pirkei DeRabbi Eliezer"),
+    "תנא דבי אליהו": ("תנא דבי אליהו", "Tanna DeBei Eliyahu"),
     "ספרי קבלה": ("ספרות הקבלה הכללית", "Kabbalistic Works"),
     "ספרי קבלה וחסידות": ("ספרות הקבלה והחסידות הכללית", "Kabbalistic & Chassidic Works"),
     "ספרי חסידות (דורשי רשומות)": ("דורשי רשומות בספרי החסידות", "Chassidic Works (Dorshei Reshumot)"),
@@ -238,9 +278,12 @@ def parse_work_and_locus(
         if author_he:
             break
 
-    # Derive English display hint from requested_refs if en_base missing or refine with English Sefaria locator
+    # Derive English display hint from requested_refs if ASCII English ref exists, else en_base
     display_ref_en = ""
-    req_en = [r for r in (requested_refs or []) if r and not r.startswith(("External:", "Wikisource:", "Dicta:", "Otzaria:"))]
+    req_en = [
+        r for r in (requested_refs or [])
+        if r and not r.startswith(hrd.EXTERNAL_REF_PREFIXES) and re.search(r"[A-Za-z]", r)
+    ]
     if req_en:
         display_ref_en = req_en[0]
     elif en_base:
@@ -315,8 +358,13 @@ def classify_unavailability(
     disp_norm = _clean_match_prefix(disp)
     exact = (exact_text or "").strip()
 
-    oral_works = ("אבני נזר", 'אדמו"ר מקוצק', "החוזה מלובלין", "המגיד ממעזריטש", "בעל שם טוב", "קול שמחה", "בוצינא דנהורא")
-    if any(disp_norm == w or disp_norm.startswith(w + " ") or disp_norm.startswith(w + " (") for w in oral_works):
+    oral_works = ("אבני נזר", 'אדמו"ר מקוצק', "החוזה מלובלין", "המגיד ממעזריטש", "בעל שם טוב")
+    is_halachic_avnei = "אבני נזר" in disp_norm and any(
+        k in disp_norm for k in ("יורה דעה", "אורח חיים", "אבן העזר", "חושן משפט", "אגלי טל")
+    )
+    if not is_halachic_avnei and any(
+        disp_norm == w or disp_norm.startswith(w + " ") or disp_norm.startswith(w + " (") for w in oral_works
+    ):
         if any(cue in exact for cue in ("שמעתי", "אמר", "הגיד", "כ\"ק", "אבי", "זקיני", "פירש")) or disp_norm in (
             "אבני נזר",
             "אבני נזר על התורה",
@@ -339,12 +387,23 @@ def classify_unavailability(
         'דברי חז"ל',
         "סידורים",
         'כתבי האריז"ל',
+        'כתבי האר"י',
+        'האר"י',
         "זוהר הקדוש",
+        "זוהר",
         'מהר"ל מפראג',
+        'מהר"ל',
+        'ספרי מהר"ל',
+        "מדרש",
+        'מדרש חז"ל',
+        "מדרש רבה",
+        "תלמוד בבלי",
+        'פירוש רש"י',
         "פרי עץ חיים",
         'חידושי הרי"ם',
         "עבודת ישראל",
         "פנים יפות",
+        "תפארת שלמה",
     )
     if disp_norm in general_refs:
         return (
@@ -353,7 +412,25 @@ def classify_unavailability(
             "General or collective reference without a specific chapter/page locator; exact verbatim source locus has not yet been pinpointed.",
         )
 
-    if candidate_leads or any(cp.get("status") == "no_confident_match" for cp in checked_providers):
+    known_corpus_works = (
+        "תלמוד בבלי", "תלמוד ירושלמי", 'רש"י', 'רמב"ם', 'רמב"ן', "תוספות", 'מהרש"א', "חידושי אגדות",
+        "חדושי אגדות", "פני יהושע", 'חידושי הר"ן', 'ריטב"א', "מלחמת השם", "בעל הטורים", 'ב"ח', "דרישה",
+        "שאגת אריה", "ספר העיטור", "ספר מצוות גדול", 'סמ"ג', 'מהר"י וייל', 'שו"ת הרשב"א', "חובות הלבבות",
+        'השגות הרמב"ן', 'אגרות הרמב"ם', "יומא", "בראשית רבה", "ויקרא רבה", "שמות רבה", "דברים רבה",
+        "אסתר רבה", "מכילתא", "ספרא", "תנחומא", "פסיקתא", "אוצר מדרשים", "מדרש אגדה", "זוהר",
+        "שער הכוונות", "שער הפסוקים", "פרי עץ חיים", "ליקוטי תורה להאריז", "שערי אורה", "עשרה מאמרות",
+        "חקור דין", "מגלה עמוקות", "תעלומות חכמה", "תפארת שלמה", 'חידושי הרי"ם', "פנים יפות",
+        "עבודת ישראל", "אור תורה", "מאמר קדמונים", "יוסיפון", 'מהר"ל', "נר מצוה", "נצח ישראל",
+        "תפארת ישראל", "גבורות ה'", "הגדה של פסח", "מעוז צור", "לכה דודי", "יום ליבשה", "על הנסים",
+        "הנרות הללו", "הלל", "תחנון", "מוסף", "זמירות שבת", "ברכת המזון", "את צמח דוד",
+        "אגלי טל", "אבני נזר", "רמ\"ז",
+    )
+    if (
+        is_halachic_avnei
+        or candidate_leads
+        or any(cp.get("status") == "no_confident_match" for cp in checked_providers)
+        or any(w in disp_norm for w in known_corpus_works)
+    ):
         return (
             "locus_not_matched_in_available_text",
             "החיבור או חלקו נמצאו במאגרים שנבדקו, אך הלשון המצוטטת במאמר טרם הותאמה בוודאות מספקת לפסקה ספציפית.",
@@ -362,8 +439,8 @@ def classify_unavailability(
 
     return (
         "not_in_sefaria_or_open_corpora",
-        "טקסט המקור המלא אינו מצוי כעת בספריא או במאגרים העבריים הפתוחים שנבדקו (ויקיטקסט, דיקטה ואוצריא).",
-        "The full primary source text is not currently available in Sefaria or the connected open Hebrew text libraries (Hebrew Wikisource, Dicta Library, Otzaria).",
+        "טקסט המקור המלא אינו מצוי כעת בספריא או במאגרים העבריים הפתוחים שנבדקו (אוצריא, ויקיטקסט, דיקטה, אוצר הספרים היהודי, פרויקט בן-יהודה, סידור פתוח ודעת).",
+        "The full primary source text is not currently available in Sefaria or the connected open Hebrew text libraries (Otzaria, Hebrew Wikisource, Dicta Library, JewishBooks, Project Ben-Yehuda, Open Siddur, Daat).",
     )
 
 

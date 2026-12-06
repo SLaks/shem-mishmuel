@@ -33,8 +33,10 @@ if str(SCRIPTS_DIR) not in sys.path:
 import hebrew_ref_resolver as hrr  # noqa: E402
 from smlib import hebrew_text as ht  # noqa: E402
 from smlib import net as smnet  # noqa: E402
+from smlib.blind import gate  # noqa: E402
 from smlib.io import atomic_write_json  # noqa: E402
 from smlib.logging_utils import record_pipeline_issue  # noqa: E402
+from smlib.sefaria_client import norm_book_family, verify_title_match  # noqa: E402
 
 RAW_DIR = ROOT / "local_db" / "sefaria_raw"
 TANACH_DIR = RAW_DIR / "tanach"
@@ -350,7 +352,7 @@ def index_cached_tanach() -> int:
     conn.close()
     hrr._CACHE_LOADED = False
     print(f"Indexed {books_count} Tanach books ({upserted:,} verses upserted). Total tanach rows={tanach_total:,}, FTS dups={fts_dups}.")
-    assert fts_dups == 0, f"Detected {fts_dups} duplicate FTS refs!"
+    gate(fts_dups == 0, "fetch_tanach_and_refs", "duplicate_fts_refs", f"Detected {fts_dups} duplicate FTS refs!")
     return 0
 
 
@@ -374,6 +376,75 @@ def join_jagged_text(he_data: Any) -> str:
         parts = [join_jagged_text(x) for x in he_data]
         return " ".join(p for p in parts if p).strip()
     return ""
+
+
+ZOHAR_DAF_RANGES: dict[int, list[tuple[float, float, str]]] = {
+    1: [
+        (1.0, 14.5, "Zohar, Introduction"),
+        (15.0, 59.0, "Zohar, Bereshit"),
+        (59.5, 76.5, "Zohar, Noach"),
+        (76.5, 96.5, "Zohar, Lech Lecha"),
+        (97.0, 120.5, "Zohar, Vayera"),
+        (121.0, 134.0, "Zohar, Chayei Sara"),
+        (134.0, 146.5, "Zohar, Toldot"),
+        (146.5, 165.5, "Zohar, Vayetzei"),
+        (165.5, 179.0, "Zohar, Vayishlach"),
+        (179.0, 193.0, "Zohar, Vayeshev"),
+        (193.0, 205.0, "Zohar, Miketz"),
+        (205.0, 211.5, "Zohar, Vayigash"),
+        (211.5, 251.5, "Zohar, Vayechi"),
+    ],
+    2: [
+        (2.0, 22.0, "Zohar, Shemot"),
+        (22.0, 32.0, "Zohar, Vaera"),
+        (32.0, 44.0, "Zohar, Bo"),
+        (44.5, 67.0, "Zohar, Beshalach"),
+        (67.0, 94.0, "Zohar, Yitro"),
+        (94.0, 126.0, "Zohar, Mishpatim"),
+        (126.0, 179.0, "Zohar, Terumah"),
+        (179.0, 187.5, "Zohar, Tetzaveh"),
+        (187.5, 194.5, "Zohar, Ki Tisa"),
+        (194.5, 220.0, "Zohar, Vayakhel"),
+        (220.0, 269.0, "Zohar, Pekudei"),
+    ],
+    3: [
+        (2.0, 26.0, "Zohar, Vayikra"),
+        (26.0, 36.0, "Zohar, Tzav"),
+        (36.0, 42.0, "Zohar, Shmini"),
+        (42.0, 52.0, "Zohar, Tazria"),
+        (52.0, 56.0, "Zohar, Metzora"),
+        (56.0, 80.0, "Zohar, Achrei Mot"),
+        (80.0, 88.0, "Zohar, Kedoshim"),
+        (88.0, 107.5, "Zohar, Emor"),
+        (107.5, 112.5, "Zohar, Behar"),
+        (112.5, 115.5, "Zohar, Bechukotai"),
+        (117.0, 121.5, "Zohar, Bamidbar"),
+        (121.5, 148.0, "Zohar, Nasso"),
+        (127.5, 145.0, "Zohar, Idra Rabba"),
+        (148.0, 156.5, "Zohar, Beha'alotcha"),
+        (156.5, 175.5, "Zohar, Sh'lach"),
+        (175.5, 179.0, "Zohar, Korach"),
+        (179.0, 184.5, "Zohar, Chukat"),
+        (184.5, 212.5, "Zohar, Balak"),
+        (213.0, 259.0, "Zohar, Pinchas"),
+        (259.0, 260.5, "Zohar, Vaetchanan"),
+        (260.5, 270.0, "Zohar, Eikev"),
+        (274.5, 276.5, "Zohar, Shoftim"),
+        (276.5, 283.5, "Zohar, Ki Teitzei"),
+        (283.5, 287.5, "Zohar, Vayeilech"),
+        (287.5, 296.5, "Zohar, Idra Zuta"),
+        (287.5, 299.5, "Zohar, Ha'Azinu"),
+    ],
+}
+
+
+def zohar_daf_to_parsha_refs(vol: int, daf_str: str) -> list[str]:
+    """Map Zohar volume + Mantua/Vilna daf (`85a`) to candidate Sefaria Parsha titles."""
+    m = re.match(r"^(\d+)([ab])$", (daf_str or "").strip().lower())
+    if not m:
+        return []
+    val = int(m.group(1)) + (0.5 if m.group(2) == "b" else 0.0)
+    return [sec for lo, hi, sec in ZOHAR_DAF_RANGES.get(vol, []) if lo <= val <= hi]
 
 
 def ref_aliases(sref: str) -> list[str]:
@@ -429,14 +500,33 @@ def ref_aliases(sref: str) -> list[str]:
         ("Sefer Mitzvot Gadol, Positive", "Sefer Mitzvot Gadol, Positive Commandments"),
         ("Sefer Mitzvot Gadol, Negative", "Sefer Mitzvot Gadol, Negative Commandments"),
         ("Duties of the Heart, Fifth Treatise", "Duties of the Heart, Fifth Treatise on Devotion of All Deeds"),
+        ("Duties of the Heart, Second Treatise", "Duties of the Heart, Second Treatise on Examination"),
+        ("Hasagot HaRamban on Sefer HaMitzvot, Principle ", "Hasagot HaRamban on Sefer HaMitzvot, Shorashim "),
+        ("Hasagot HaRamban on Sefer HaMitzvot, Shoresh ", "Hasagot HaRamban on Sefer HaMitzvot, Shorashim "),
+        ("Derishah, Yoreh Deah ", "Drisha on Tur, Yoreh Deah "),
+        ("Derishah, Yoreh Deah ", "Derishah on Tur, Yoreh Deah "),
+        ("Derishah, Yoreh Deah ", "Drisha, Yoreh Deah "),
+        ("Penei Yehoshua on ", "Pnei Yehoshua on "),
+        ("Pnei Yehoshua on ", "Penei Yehoshua on "),
+        ("Penei Yehoshua ", "Pnei Yehoshua "),
+        ("Chiddushei Aggadot, ", "Chiddushei Agadot on "),
+        ("Chiddushei Aggadot on ", "Chiddushei Agadot on "),
+        ("Chiddushei Agadot on ", "Chidushei Agadot on "),
+        ("Chidushei Agadot on ", "Chiddushei Agadot on "),
+        ("Chiddushei Halakhot on ", "Chiddushei Halachot on "),
+        ("Chiddushei Halachot on ", "Chiddushei Halakhot on "),
+        ("Teshuvot HaRashba Part IV ", "Teshuvot haRashba part IV "),
+        ("Teshuvot HaRashba, Part IV ", "Teshuvot haRashba part IV "),
+        ("Teshuvot HaRashba part IV ", "Teshuvot haRashba part IV "),
+        ("Taalumot Chokhmah", "Ta'alumot Chokhmah"),
+        ("Ta'alumot Chokhmah", "Taalumot Chochmah"),
+        ("Siddur Ashkenaz, Weekday, Shacharit, Amidah, Modim", "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving"),
+        ("Siddur Ashkenaz, Berachot, Birkat HaMazon", "Siddur Ashkenaz, Berachot, Birkat Hanehenin, Eating, Brachot Achronot"),
+        ("Siddur Ashkenaz, Shabbat, Zemirot, Mah Yedidut", "Siddur Sefard, Shabbat, Zemirot"),
+        ("Siddur Ashkenaz, Weekday, Shacharit, Vehu Rachum", "Siddur Ashkenaz, Weekday, Shacharit, Preparatory Prayers, Vehu Rachum"),
         ("Mishneh Torah, Substituted Offerings ", "Mishneh Torah, Substitution "),
         ("Mishneh Torah, Wounding and Damaging ", "Mishneh Torah, One Who Injures a Person or Property "),
         ("Mishneh Torah, Vessels of the Sanctuary ", "Mishneh Torah, Vessels of the Sanctuary and Those Who Serve Therein "),
-        ("Chiddushei Aggadot, ", "Chiddushei Agadot on "),
-        ("Chiddushei Aggadot on ", "Chiddushei Agadot on "),
-        ("Chiddushei Halakhot on ", "Chiddushei Halachot on "),
-        ("Chiddushei Halachot on ", "Chiddushei Halakhot on "),
-        ("Siddur Ashkenaz, Weekday, Shacharit, Amidah, Modim", "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving"),
     ]
     for a, b in prefix_repls:
         if s.startswith(a):
@@ -446,6 +536,7 @@ def ref_aliases(sref: str) -> list[str]:
         vol, daf, seg = m_z.group(1), m_z.group(2), m_z.group(3)
         cands.append(f"Zohar.{vol}.{daf}" + (f".{seg}" if seg else ""))
         cands.append(f"Zohar.{vol}.{daf}")
+        cands.extend(zohar_daf_to_parsha_refs(int(vol), daf))
     elif s == "Sefer Mitzvot Gadol":
         cands.append("Sefer Mitzvot Gadol, Positive Commandments")
     extra: list[str] = []
@@ -468,102 +559,86 @@ def _has_nonempty_he(data: Any) -> bool:
     return isinstance(data, dict) and bool(join_jagged_text(data.get("he")))
 
 
-def _norm_book_family(text: str) -> str:
-    t = (text or "").strip().lower()
-    t = t.split(",", 1)[0]
-    t = re.sub(r"\s+(?:\d+[:ab]?.*|\d+[ab].*)$", "", t).strip()
-    t = re.sub(r"\.[0-9a-zA-Z]+$", "", t).strip()
-    for rep_a, rep_b in (
-        ("'", ""),
-        ("’", ""),
-        ("bereishit", "bereshit"),
-        ("chayim", "chaim"),
-        ("arukh", "aruch"),
-        ("derabbi", "drabbi"),
-        ("derav", "drav"),
-        ("halakhot", "halachot"),
-        ("aggadot", "agadot"),
-        ("tehillim", "psalms"),
-        ("kohelet", "ecclesiastes"),
-        ("mishlei", "proverbs"),
-        ("shir hashirim", "song of songs"),
-        ("taanit", "taanit"),
-        ("berachot", "berakhot"),
-        ("maggid", "magid"),
-        ("nasso", "naso"),
-        ("shlach", "shelach"),
-        ("teitzei", "tetzei"),
-    ):
-        t = t.replace(rep_a, rep_b)
-    for pref in ("the ", "tractate ", "masekhet ", "sefer "):
-        if t.startswith(pref):
-            t = t[len(pref):].strip()
-    return re.sub(r"[^a-z0-9 ]+", "", t).strip()
+_norm_book_family = norm_book_family
 
 
 def verify_fetched_ref_matches_requested(req_ref: str, data: Any) -> bool:
     """
-    Verify that a Sefaria /api/texts/ response actually matches the requested work/family
-    and is not a silent wrong-work fallback (e.g., Zohar 2:85a -> Tikkunei Zohar).
+    Verify that a Sefaria /api/texts/ response matches the requested work/family via
+    `smlib.sefaria_client.verify_title_match()` and reject oversized whole-book fallback blobs.
     """
     if not _has_nonempty_he(data):
         return False
     req = (req_ref or "").strip()
-    ret_idx = str(data.get("indexTitle") or data.get("book") or data.get("ref") or "").strip()
-    if not req or not ret_idx:
-        return bool(_has_nonempty_he(data))
-
-    req_l = req.lower()
-    ret_l = ret_idx.lower()
-    if (req_l.startswith("zohar ") or req_l.startswith("zohar.") or req_l.startswith("zohar,")) and not req_l.startswith("zohar chadash"):
-        if ret_l.startswith(("tikkunei zohar", "zohar chadash")):
-            return False
-    if req_l.startswith("tikkunei zohar") and "tikkunei zohar" not in ret_l:
+    ret_ref = str(data.get("ref") or "").strip()
+    ret_idx = str(data.get("indexTitle") or data.get("book") or "").strip()
+    if req and not verify_title_match(req, ret_ref, ret_idx):
         return False
-    if " on " in req_l and " on " in ret_l:
-        req_comm, req_tgt = req_l.split(" on ", 1)
-        ret_comm, ret_tgt = ret_l.split(" on ", 1)
-        rc1, rc2 = _norm_book_family(req_comm), _norm_book_family(ret_comm)
-        rt1, rt2 = _norm_book_family(req_tgt), _norm_book_family(ret_tgt)
-        if rc1 and rc2 and rc1 != rc2 and rc1 not in rc2 and rc2 not in rc1:
+    # Reject silent whole-book/tractate fallback dumps when an explicit numbered locator was requested.
+    if req and re.search(r"\d+[ab]?$", req) and ret_ref and not re.search(r"\d", ret_ref):
+        he_flat = join_jagged_text(data.get("he"))
+        if len(he_flat) > 120_000:
             return False
-        if rt1 and rt2 and rt1 != rt2 and rt1 not in rt2 and rt2 not in rt1:
-            return False
-        return True
+    return True
 
-    rf = _norm_book_family(req)
-    tf = _norm_book_family(ret_idx)
-    if not rf or not tf:
+
+def _is_polluted_segment_row(sref: str, book_he: str, he_txt: str, he_cons: str) -> bool:
+    s_low = (sref or "").strip().lower()
+    bk_he = book_he or ""
+    txt_len = len(he_txt or "")
+    cons = he_cons or ""
+
+    # 1. Zohar non-Intro rows polluted with Tikkunei Zohar or Zohar, Introduction (122KB)
+    is_zohar_ref = (s_low.startswith("zohar ") or s_low.startswith("zohar.")) and not s_low.startswith("zohar chadash")
+    if is_zohar_ref:
+        if (
+            "תיקוני" in bk_he
+            or "רבי שמעון אזל ליה" in cons
+            or "רַבִּי שִׁמְעוֹן אָזַל" in (he_txt or "")
+            or "רבי חזקיה פתח" in cons[:400]
+            or txt_len > 120_000
+        ):
+            return True
+
+    # 2. Commentary / Haggadah / Derishah / Siddur rows holding bare base text or huge whole-book dumps
+    if " on " in s_low:
+        req_comm = s_low.split(" on ", 1)[0]
+        if any(k in req_comm for k in ("ran", "ritva", "rashba", "agadot", "aggadot", "kli yakar")):
+            if txt_len > 120_000:
+                return True
+            if bk_he in {"שבת", "תענית", "נידה", "פסחים", "ברכות", "שמות", "בראשית"}:
+                return True
+    if s_low.startswith("pesach haggadah") and (bk_he == "פסחים" or txt_len > 120_000):
         return True
-    if rf == tf or rf in tf or tf in rf:
+    if s_low.startswith("avot d'rabbi natan") and ("פרקי אבות" in bk_he or txt_len > 120_000):
         return True
-    # Allow explicit multi-title book mappings (e.g., Sefarim / Chassidic / liturgy)
-    r_words = {w for w in rf.split() if len(w) >= 3}
-    t_words = {w for w in tf.split() if len(w) >= 3}
-    if r_words and t_words and len(r_words & t_words) >= min(len(r_words), len(t_words)):
+    if s_low.startswith(("derishah", "drisha")) and ("שולחן ערוך" in bk_he or txt_len > 120_000):
+        return True
+    if s_low.startswith("sha'ar hapesukim") and bk_he in {"שמות", "בראשית", "ויקרא", "במדבר", "דברים"}:
+        return True
+    if s_low.startswith("siddur ") and bk_he in {"שבת", "ברכות", "פסחים", "תענית"}:
+        return True
+    if s_low.startswith("sha'agat aryeh") and txt_len > 120_000:
+        return True
+    if s_low.startswith("teshuvot harashba") and txt_len > 120_000:
+        return True
+    if s_low.startswith("sha'ar hakavanot, sermons on chanukah") and "ציצית" in cons[:300] and "חנוכה" not in cons[:800]:
         return True
     return False
 
 
-def purge_polluted_zohar_rows(conn: sqlite3.Connection) -> int:
+def purge_polluted_sefaria_rows(conn: sqlite3.Connection) -> int:
     """
-    Remove previously indexed Zohar rows polluted with Tikkunei Zohar fallback text
-    (e.g., `רבי שמעון אזל ליה`) and clean their mismatched cache JSONs.
+    Remove previously indexed Sefaria rows polluted by wrong-work/whole-book fallbacks
+    across `segments`, `segments_fts`, `seg_he_refs`, co-citation tables, and embeddings,
+    and remove invalid JSON files from `CITED_REFS_DIR`.
     """
     polluted_refs: list[str] = []
     for row in conn.execute(
-        """
-        SELECT sefaria_ref, book_he, he_text, he_consonants
-        FROM segments
-        WHERE sefaria_ref LIKE 'Zohar %' OR sefaria_ref LIKE 'Zohar.%'
-        """
+        "SELECT sefaria_ref, book_he, he_text, he_consonants FROM segments"
     ).fetchall():
         sref, book_he, he_txt, he_cons = row
-        if (
-            "תיקוני" in (book_he or "")
-            or "רבי שמעון אזל ליה" in (he_cons or "")
-            or "רַבִּי שִׁמְעוֹן אָזַל" in (he_txt or "")
-        ):
+        if _is_polluted_segment_row(sref, book_he, he_txt, he_cons):
             polluted_refs.append(sref)
 
     if CITED_REFS_DIR.exists():
@@ -571,8 +646,9 @@ def purge_polluted_zohar_rows(conn: sqlite3.Connection) -> int:
             try:
                 obj = json.loads(cfile.read_text(encoding="utf-8"))
                 req = str(obj.get("requested_ref") or "")
-                if (req.lower().startswith("zohar") and not req.lower().startswith("zohar chadash")) and not verify_fetched_ref_matches_requested(req, obj.get("data")):
-                    polluted_refs.append(req)
+                if obj.get("http_status") == 200 and not verify_fetched_ref_matches_requested(req, obj.get("data")):
+                    if req:
+                        polluted_refs.append(req)
                     cfile.unlink(missing_ok=True)
             except Exception:
                 continue
@@ -587,14 +663,23 @@ def purge_polluted_zohar_rows(conn: sqlite3.Connection) -> int:
     for pref in polluted_refs:
         cur.execute("DELETE FROM segments WHERE sefaria_ref = ?", (pref,))
         deleted += cur.rowcount
+        if "segments_fts" in existing_tables:
+            cur.execute("DELETE FROM segments_fts WHERE sefaria_ref = ?", (pref,))
+        if "seg_he_refs" in existing_tables:
+            cur.execute("DELETE FROM seg_he_refs WHERE sefaria_ref = ?", (pref,))
         if "cocitations" in existing_tables:
             cur.execute("DELETE FROM cocitations WHERE anchor_ref = ? OR target_ref = ?", (pref, pref))
+        if "external_cocitations" in existing_tables:
+            cur.execute("DELETE FROM external_cocitations WHERE anchor_ref = ? OR target_ref = ?", (pref, pref))
         if "passage_embeddings" in existing_tables:
             cur.execute("DELETE FROM passage_embeddings WHERE source_table = 'segments' AND ref_key = ?", (pref,))
         if "passage_embeddings_chunks" in existing_tables:
             cur.execute("DELETE FROM passage_embeddings_chunks WHERE source_table = 'segments' AND ref_key = ?", (pref,))
     conn.commit()
     return deleted
+
+
+purge_polluted_zohar_rows = purge_polluted_sefaria_rows
 
 
 def resolve_sefaria_ref_with_rescue(sref: str) -> tuple[str, int, Any, list[tuple[str, Any]]]:
@@ -660,7 +745,7 @@ def fetch_refs_list(refs_file: Path) -> int:
     req_refs = json.loads(refs_file.read_text(encoding="utf-8"))
     conn = sqlite3.connect(str(DB_PATH))
     ensure_db_schema(conn)
-    purge_polluted_zohar_rows(conn)
+    purge_polluted_sefaria_rows(conn)
     existing_segs = {r[0] for r in conn.execute("SELECT sefaria_ref FROM segments").fetchall()}
     conn.close()
 
@@ -707,7 +792,7 @@ def fetch_refs_list(refs_file: Path) -> int:
             try:
                 resolved_ref, st, data, extras = fut.result()
                 cfile = CITED_REFS_DIR / f"{safe_slug(orig)}.json"
-                if st == 200 and isinstance(data, dict):
+                if st == 200 and isinstance(data, dict) and verify_fetched_ref_matches_requested(orig, data):
                     payload = {"requested_ref": orig, "resolved_ref": resolved_ref, "http_status": 200, "data": data}
                     atomic_write_json(cfile, payload, indent=None)
                     for ex_ref, ex_data in extras:
@@ -738,6 +823,7 @@ def index_cached_cited_refs(refs_file: Path | None = None, out_map_path: Path | 
     hrr._load_local_cache(force=True)
     conn = sqlite3.connect(str(DB_PATH))
     ensure_db_schema(conn)
+    purge_polluted_sefaria_rows(conn)
 
     to_insert: list[tuple[str, str, str, str, str, str]] = []
     req_to_canon: dict[str, Any] = {}
@@ -751,6 +837,8 @@ def index_cached_cited_refs(refs_file: Path | None = None, out_map_path: Path | 
                     req_to_canon[orig_ref] = {"status": "not_found", "http_status": obj.get("http_status")}
                 continue
             data = obj.get("data") or {}
+            if not verify_fetched_ref_matches_requested(orig_ref, data):
+                continue
             canon_ref = data.get("ref") or orig_ref
             sec_ref = data.get("sectionRef") or canon_ref
             he_ref_hint = data.get("heRef") or ""
@@ -846,7 +934,7 @@ def index_cached_cited_refs(refs_file: Path | None = None, out_map_path: Path | 
     print(f"Indexed cited_refs ({upserted:,} segments upserted). Total SQLite={total_rows:,}, FTS dups={fts_dups}, unresolved_he_labels={len(unresolved_labels)}.")
     if unresolved_labels:
         print("  Sample unresolved Hebrew labels:", unresolved_labels[:10])
-    assert fts_dups == 0, f"Detected {fts_dups} duplicate FTS refs!"
+    gate(fts_dups == 0, "fetch_tanach_and_refs", "duplicate_fts_refs", f"Detected {fts_dups} duplicate FTS refs!")
     return 0
 
 

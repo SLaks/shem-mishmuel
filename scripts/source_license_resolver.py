@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import re
+import urllib.parse
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -48,6 +49,11 @@ LICENSE_URL_MAP: dict[str, str] = {
     "Otzaria Open Library (Source Licenses / CC BY-NC-SA 4.0)": "https://github.com/Otzaria/otzaria-library",
     "JewishBooks Personal / Non-Commercial Study": "https://wiki.jewishbooks.org.il/mediawiki/wiki/%D7%90%D7%95%D7%A6%D7%A8:%D7%90%D7%95%D7%93%D7%95%D7%AA",
     "AlHaTorah / See Source Edition": "https://alhatorah.org/",
+    "ChabadLibrary / Non-Commercial Study": "https://chabadlibrary.org.il/",
+    "Daat Educational Library": "https://www.daat.ac.il/",
+    "Public Domain (Project Ben-Yehuda)": "https://benyehuda.org/",
+    "Open Siddur / CC BY-SA 4.0 / Public Domain": "https://opensiddur.org/",
+    "Tashma Open Torah Library": "https://tashma.co.il/",
 }
 
 SEFARIA_BOOK_ALIASES: dict[str, str] = {
@@ -138,6 +144,46 @@ PROVIDER_CATALOG_META: dict[str, dict[str, str]] = {
         "license_summary_en": "Critical editions sourced from AlHaTorah subject to AlHaTorah terms of use.",
         "license_url": "https://alhatorah.org/",
         "attribution_url": "https://alhatorah.org/",
+    },
+    "chabadlibrary": {
+        "name_he": "ספריית חב\"ד (ChabadLibrary)",
+        "name_en": "ChabadLibrary Digital Texts",
+        "license_summary_he": "טקסטים מוקלדים מספרי חסידות קלאסיים באתר ספריית חב\"ד (נחלת הכלל / עיון לא-מסחרי).",
+        "license_summary_en": "Typed classical Hasidic print editions from ChabadLibrary (Public Domain / non-commercial Torah study).",
+        "license_url": "https://chabadlibrary.org.il/",
+        "attribution_url": "https://chabadlibrary.org.il/",
+    },
+    "daat": {
+        "name_he": "אתר דעת (מכללת הרצוג)",
+        "name_en": "Daat Digital Library (Herzog College)",
+        "license_summary_he": "טקסטים קלאסיים ונחלת הכלל מאתר דעת ללימודי יהדות ורוח (מכללת הרצוג), לשימוש לימודי ולא-מסחרי.",
+        "license_summary_en": "Classical Jewish texts hosted by Daat (Herzog College) for educational and non-commercial study.",
+        "license_url": "https://www.daat.ac.il/",
+        "attribution_url": "https://www.daat.ac.il/",
+    },
+    "benyehuda": {
+        "name_he": "פרויקט בן-יהודה",
+        "name_en": "Project Ben-Yehuda",
+        "license_summary_he": "מהדורות דיגיטליות של ספרות עברית קלאסית וכתבי ימי הביניים בנחלת הכלל מתוך פרויקט בן-יהודה.",
+        "license_summary_en": "Public-domain classical Hebrew texts digitized and proofread by Project Ben-Yehuda.",
+        "license_url": "https://benyehuda.org/",
+        "attribution_url": "https://benyehuda.org/",
+    },
+    "opensiddur": {
+        "name_he": "פרויקט הסידור הפתוח (Open Siddur)",
+        "name_en": "The Open Siddur Project",
+        "license_summary_he": "טקסטים ליטורגיים ופיוטים קלאסיים (Public Domain / CC0 / CC BY-SA 4.0) ממאגר Open Siddur.",
+        "license_summary_en": "Classical liturgical texts and piyyutim transcribed by the Open Siddur Project (Public Domain / CC BY-SA 4.0).",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution_url": "https://opensiddur.org/",
+    },
+    "tashma": {
+        "name_he": "תא שמע (Tashma)",
+        "name_en": "Tashma Open Torah Library",
+        "license_summary_he": "ספרי קודש ומפרשים במאגר הפתוח של תא שמע (CC BY-NC-SA / מקור).",
+        "license_summary_en": "Classical Torah texts hosted in the Tashma open digital library.",
+        "license_url": "https://tashma.co.il/",
+        "attribution_url": "https://tashma.co.il/",
     },
 }
 
@@ -263,7 +309,7 @@ class SourceLicenseResolver:
                     title = str(row.get("displayName") or row.get("title") or "").strip()
                     if title:
                         self.dicta_by_title[title] = row
-            except Exception:
+            except (OSError, ValueError):
                 pass
 
         if DICTA_DIR.exists():
@@ -275,6 +321,29 @@ class SourceLicenseResolver:
                 t = str(doc.get("title") or "").strip()
                 if t and doc.get("url"):
                     self.dicta_by_slug[t] = doc
+
+        otz_cat_path = EXT_DIR / "catalogs" / "otzaria_catalog.json"
+        if otz_cat_path.exists():
+            try:
+                rows = json.loads(otz_cat_path.read_text(encoding="utf-8"))
+                if isinstance(rows, list):
+                    for row in rows:
+                        if not isinstance(row, dict):
+                            continue
+                        t = str(row.get("title") or "").strip()
+                        p_rel = str(row.get("path") or "").strip()
+                        owner = str(row.get("owner") or "Otzaria")
+                        branch = str(row.get("branch") or "main")
+                        if t and p_rel:
+                            self.otzaria_by_title.setdefault(
+                                t,
+                                {
+                                    "path": p_rel,
+                                    "url": f"https://github.com/{owner}/otzaria-library/blob/{branch}/{urllib.parse.quote(p_rel)}",
+                                },
+                            )
+            except (OSError, ValueError):
+                pass
 
         if OTZARIA_DIR.exists():
             for of in sorted(OTZARIA_DIR.glob("*.json")):
@@ -401,7 +470,7 @@ class SourceLicenseResolver:
             return res
 
         if prov == "otzaria":
-            raw_after = (sefaria_ref or "").split(":", 1)[-1].strip()
+            raw_after = (sefaria_ref or "").split(":", 1)[-1].split("#", 1)[0].strip()
             raw_title = raw_after.split(",")[0].strip()
             ometa = self.otzaria_by_title.get(raw_title)
             if not ometa:
@@ -418,8 +487,17 @@ class SourceLicenseResolver:
                 lic = "Public Domain"
                 ver = "Otzaria Library (via National Library of Israel)"
             elif opath.startswith("wikiJewishBooksToOtzaria/"):
+                lic = "JewishBooks Personal / Non-Commercial Study"
+                ver = "Otzaria Library (via JewishBooks)"
+            elif opath.startswith("wikisourceToOtzaria/"):
                 lic = "CC BY-SA 4.0 / Public Domain"
                 ver = "Otzaria Library (via Hebrew Wikisource)"
+            elif opath.startswith("Ben-YehudaToOtzaria/"):
+                lic = "Public Domain (Project Ben-Yehuda)"
+                ver = "Otzaria Library (via Project Ben-Yehuda)"
+            elif opath.startswith("ToratEmetToOtzaria/"):
+                lic = "Public Domain"
+                ver = "Otzaria Library (via Torat Emet)"
             elif opath.startswith("SefariaToOtzaria/"):
                 lic = "See Sefaria Source Edition"
                 ver = "Otzaria Library (via Sefaria)"
@@ -450,6 +528,46 @@ class SourceLicenseResolver:
                 "source_license_url": "https://alhatorah.org/",
                 "source_version_title": "AlHaTorah Digital Edition",
                 "source_version_url": _clean_url(source_url) or "https://alhatorah.org/",
+            }
+
+        if prov == "chabadlibrary":
+            return {
+                "source_license": "ChabadLibrary / Non-Commercial Study",
+                "source_license_url": "https://chabadlibrary.org.il/",
+                "source_version_title": "ChabadLibrary Digital Edition (ספריית חב\"ד)",
+                "source_version_url": _clean_url(source_url) or "https://chabadlibrary.org.il/",
+            }
+
+        if prov == "daat":
+            return {
+                "source_license": "Daat Educational Library",
+                "source_license_url": "https://www.daat.ac.il/",
+                "source_version_title": "Daat Digital Library (אתר דעת)",
+                "source_version_url": _clean_url(source_url) or "https://www.daat.ac.il/",
+            }
+
+        if prov == "benyehuda":
+            return {
+                "source_license": "Public Domain (Project Ben-Yehuda)",
+                "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+                "source_version_title": "Project Ben-Yehuda (פרויקט בן-יהודה)",
+                "source_version_url": _clean_url(source_url) or "https://benyehuda.org/",
+            }
+
+        if prov == "opensiddur":
+            return {
+                "source_license": "CC BY-SA 4.0 / Public Domain",
+                "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "source_version_title": "The Open Siddur Project",
+                "source_version_url": _clean_url(source_url) or "https://opensiddur.org/",
+            }
+
+        if prov == "tashma":
+            return {
+                "source_license": "Tashma Open Torah Library",
+                "source_license_url": "https://tashma.co.il/",
+                "source_version_title": "Tashma Digital Library (תא שמע)",
+                "source_version_url": _clean_url(source_url) or "https://tashma.co.il/",
             }
 
         return {
@@ -552,8 +670,14 @@ def build_manifest_source_licenses(
     provider_order = [
         "sefaria",
         "wikisource_he",
+        "jewishbooks",
         "dicta_library",
         "otzaria",
+        "opensiddur",
+        "benyehuda",
+        "chabadlibrary",
+        "daat",
+        "tashma",
         "hebrewbooks",
         "alhatorah",
         "curated_print",

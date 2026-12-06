@@ -40,6 +40,11 @@ EXTERNAL_REF_PREFIXES: tuple[str, ...] = (
     "Dicta:",
     "Otzaria:",
     "HebrewBooks:",
+    "ChabadLibrary:",
+    "Daat:",
+    "BenYehuda:",
+    "OpenSiddur:",
+    "Tashma:",
     "Curated:",
 )
 

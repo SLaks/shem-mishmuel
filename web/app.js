@@ -1312,7 +1312,7 @@ function authorNameUi(authorHe) {
   return isEn() ? AUTHOR_LABELS_EN[authorHe] || authorHe : authorHe;
 }
 
-const EXTERNAL_REF_PREFIXES = ["External:", "Wikisource:", "JewishBooks:", "Dicta:", "Otzaria:", "HebrewBooks:", "Curated:"];
+const EXTERNAL_REF_PREFIXES = ["External:", "Wikisource:", "JewishBooks:", "Dicta:", "Otzaria:", "HebrewBooks:", "ChabadLibrary:", "Daat:", "BenYehuda:", "OpenSiddur:", "Tashma:", "Curated:"];
 
 const PROVIDER_LABELS = {
   sefaria: { he: "ספריא", en: "Sefaria" },
@@ -1322,6 +1322,11 @@ const PROVIDER_LABELS = {
   otzaria: { he: "אוצריא", en: "Otzaria" },
   alhatorah: { he: "על התורה", en: "AlHaTorah" },
   hebrewbooks: { he: "היברובוקס", en: "HebrewBooks" },
+  chabadlibrary: { he: "ספריית חב\"ד", en: "ChabadLibrary" },
+  daat: { he: "אתר דעת", en: "Daat Library" },
+  benyehuda: { he: "פרויקט בן-יהודה", en: "Project Ben-Yehuda" },
+  opensiddur: { he: "סידור פתוח", en: "Open Siddur" },
+  tashma: { he: "תא שמע", en: "Tashma Library" },
   curated_print: { he: "מהדורה מודפסת", en: "Curated Print" },
   unavailable: { he: "לא זמין", en: "Unavailable" },
 };
