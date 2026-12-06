@@ -5,10 +5,11 @@
    - Avoid LaTeX math delimiters (`$...$`, `$$...$$`) in documentation and chat prose for inline comparisons, counts, or simple formulas; use plain text or Unicode (`>= 0.85`, `log(1 + N / df_anchor)`, `2.5x–3x`).
    - All *sefer* corpus content in `data/` must remain strictly in Rabbinic Hebrew (with unpointed display headers and consonant-locked `source_nikud`).
 
-2. **Git Commit Discipline (Separate Logic vs. Data Commits)**:
+2. **Git Commit Discipline (Always Commit in Logical Units; Separate Logic vs. Data)**:
+   - **Always commit after each turn** in logical, self-contained units—never leave completed changes uncommitted at the end of a turn (unless the user explicitly asks not to commit or a pre-commit check is failing).
    - Every meaningful change in this repository must be committed to Git with a detailed, multi-line commit message explaining *what* changed and *why*.
    - **Never mix code/logic/documentation changes with `data/` changes in the same commit**:
-     - Commit changes to `scripts/`, `schema/`, `index.html`, `public/`, `web/`, `vite.config.js`, `package.json`, `package-lock.json`, `.agents/`, `docs/`, `README.md`, `AGENTS.md`, `.gitignore`, and `local_db/AUTHOR_SPEC.md` in dedicated **code/docs** commits.
+     - Commit changes to `scripts/`, `tests/`, `schema/`, `index.html`, `public/`, `web/`, `vite.config.js`, `package.json`, `package-lock.json`, `.agents/`, `docs/`, `README.md`, `AGENTS.md`, `.gitignore`, and `local_db/AUTHOR_SPEC.md` in dedicated **code/docs** commits.
      - Commit generated or updated JSON shards, indexes, audits, and pipeline logs (`data/`, `local_db/logs/`, `local_db/authored/`, `local_db/blind_verdicts/`, `local_db/blind_internal_key.json`) in separate **data** commits.
 
 3. **Completeness, Retry & Failure-Logging Discipline**:
