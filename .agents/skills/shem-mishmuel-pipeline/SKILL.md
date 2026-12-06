@@ -65,6 +65,7 @@ python scripts/expand_parallel_corpus.py --fetch --only-liturgy # Liturgy, Semag
 python scripts/semantic_embeddings.py --download-model          # BypassSandbox=true once
 python scripts/expand_parallel_corpus.py --index                # Indexes Sefaria, liturgy, SM chronograms & external_cocitations
 python scripts/semantic_embeddings.py --recompute-centroids     # Fast linear debiasing centroids (or --rebuild for 140-word chunks)
+python scripts/semantic_embeddings.py --sync-meta               # Sync embedding_meta row (model, embed_dim) without recomputing vectors
 python scripts/semantic_embeddings.py --build
 ```
 Generate `deterministic_packets.json`, `segment_tokens_index.json`, and compact `<= 38 KB` (tail-merged `<= 44 KB`) Option C authoring batches (`author_batches/batch_*.json`) using `split_units.json` and the pre-filtered 6-channel Dense+Hybrid parallel retriever:
@@ -142,5 +143,6 @@ python scripts/validate_data.py
 python scripts/verify_docs.py
 ```
 
-## Engineering Fixes Knowledge Base
-Before modifying retrieval, vocalization, splitting, or UI code, consult `docs/engineering-fixes/INDEX.md` ([Engineering Fixes Index](../../../../docs/engineering-fixes/INDEX.md)) for architectural decisions and regression safeguards.
+## Engineering Fixes Knowledge Base & Python Development Standards
+- Before modifying Python scripts, validators, retrievers, or tests, follow `.agents/skills/shem-mishmuel-python-dev/SKILL.md` ([Python Dev Guide](../shem-mishmuel-python-dev/SKILL.md)), use `scripts/smlib/` primitives, pass explicit `--run-dir` on all run-scoped CLIs, and run both `python -m unittest discover -s tests/python` and `python -O -m unittest discover -s tests/python`.
+- Consult `docs/engineering-fixes/INDEX.md` ([Engineering Fixes Index](../../../../docs/engineering-fixes/INDEX.md)) for architectural decisions and regression safeguards.

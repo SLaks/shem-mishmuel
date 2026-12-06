@@ -1,0 +1,65 @@
+# `smlib` API Reference
+
+All modules live under `scripts/smlib/` and use Python stdlib only. Add `scripts/` to `sys.path` before importing (`from smlib import hebrew_text`).
+
+## `smlib.hebrew_text`
+Single source of truth for Hebrew diacritic/punctuation sanitization:
+- `DIACRITICS_RE`: Regex matching Hebrew cantillation and nikud marks (`\u0591-\u05BD`, `\u05BF`, `\u05C1-\u05C2`, `\u05C4-\u05C5`, `\u05C7`), explicitly **excluding** *maqaf* (`U+05BE`), *paseq* (`U+05C0`), *sof pasuq* (`U+05C3`), and *nun hafukha* (`U+05C6`). Never use `[\u0591-\u05C7]`.
+- `PUNCT_SEP_RE`, `HEBREW_LETTER_RE`, `LEGACY_NIKUD_RE`, `HTML_TAG_RE`
+- `strip_diacritics(s: str | None) -> str`
+- `norm_search_consonants(s: str | None) -> str` (turns punctuation/maqaf/paseq/sof-pasuq into spaces, strips diacritics, collapses whitespace)
+- `has_diacritics(s: str | None) -> bool`
+- `clean_html(s: str | None) -> str`
+- `clean_he(s: str | None) -> str` (normalizes HTML, NBSP, zero-width controls while preserving *maqaf* and nikud)
+
+## `smlib.io`
+Crash-safe and Windows lock-tolerant file I/O:
+- `atomic_replace_file(src: str | os.PathLike[str], dst: str | os.PathLike[str], *, retries: int = 8, base_delay: float = 0.04) -> None`: retries `os.replace` on Windows `PermissionError` (`winerror in (5, 32)`).
+- `atomic_write_text(path, content, *, encoding="utf-8", retries=8) -> Path`: writes temp sibling in destination directory, flushes, swaps via `atomic_replace_file`, cleans temp on error.
+- `atomic_write_json(path, obj, *, ensure_ascii=False, indent=2, sort_keys=False, trailing_newline=False, retries=8) -> Path`: serializes in memory first so unserializable data never touches disk.
+
+## `smlib.logging_utils`
+Structured logging and auditability:
+- `DEFAULT_ISSUES_PATH = ROOT / "local_db" / "logs" / "pipeline_issues.jsonl"`
+- `get_logger(name: str) -> logging.Logger`: single idempotent stderr handler honoring `SM_LOG_LEVEL`.
+- `record_pipeline_issue(stage: str, code: str, message: str, *, log_path=None, **extra) -> dict[str, Any]`: thread-safe JSONL append with UTC timestamp.
+- `SkipCounter(name: str, *, logger=None, max_examples=5)`: accumulates skipped-item counts (`add(reason, example=..., n=1)`), summarizes with `log_summary()`, and records to JSONL via `flush(stage, code=..., log_path=...)`.
+
+## `smlib.net`
+Resilient stdlib HTTP client and per-host token bucket:
+- `HttpResult(status, data, transient, error="", url="")` with `@property ok -> bool` (`200 <= status < 300 and not error`) and `@property definitive_failure -> bool` (`not transient and 400 <= status < 500`).
+- `HostRateLimiter(rate_per_sec=2.0, burst=4, per_host=None, clock=time.monotonic, sleep=time.sleep)`: thread-safe `.acquire(url_or_host)`.
+- `parse_retry_after(value, *, now=None) -> float | None`
+- `http_request(url, *, method="GET", headers=None, data=None, parse="json", timeout=20.0, max_retries=3, allow_statuses=(), rate_limiter=None, opener=None, ...) -> HttpResult`
+- `http_get_json(...)`, `http_post_json(url, payload, ...)`, `http_get_bytes(...)`.
+- Never write negative caches when `res.transient` is True (`res.ok` False and `not res.definitive_failure`).
+
+## `smlib.sefaria_client`
+Cached Sefaria v1 text retrieval (`CACHE_SCHEMA_VERSION = 1`):
+- `TextPayload(he, he_ref, license, version_title, requested_ref, raw, ref="")` (`TextPayload.from_v1`, `.he_text`)
+- `TextResult(status, payload=None, error="", transient=False, from_cache=False, url="")`
+- `encode_sefaria_ref(ref)`, `sefaria_web_url(ref)`, `norm_book_family(text)`, `verify_title_match(requested_ref, returned_ref, returned_title="")`, `join_jagged_text(value)`, `default_cache_name(ref)`
+- `SefariaClient(cache_dir, *, base_url=SEFARIA_API, rate_limiter=None, http_get=None, offline=False, timeout=25.0, max_retries=3, negative_ttl_days=None, cache_name=default_cache_name, verify_titles=True, now=...)` with `.get_text_result(ref, *, use_cache=True)` and `.get_text(ref, *, use_cache=True)`.
+
+## `smlib.catalog`
+Single source of truth for corpus taxonomy and ordering:
+- Constants: `NODE_CATALOG`, `VIRTUAL_SLICES`, `VOLUME_META`, `SECTION_META_BY_ID`, `CANONICAL_BOOK_ORDER`, `SORTED_BOOK_PREFIXES`, `BAVLI_BOOK_PREFIXES`, `CORPUS_META`, `HISTORICAL_NOTES_HE`, `CANONICAL_YEAR_HE`, `YEAR_MAP`, `ROLE_HE_MAP`, `VALID_ROLES`, `VALID_RELS`, `STREAM_LABELS_HE`, `STREAM_PREFIX_RULES`, `BOOK_META`, `CHASSIDIC_MAHARAL_CATALOG`, `TOPIC_STOP_PREFIXES`, `CANONICAL_CONCEPT_ROOTS`.
+- Functions: `section_title_he(section_id)`, `era_for_year(yr_num)`, `compute_sort_key(ref)`, `classify_stream(sefaria_ref, book_he="", category="")`, `classify_citation_usage(c_idx, seg_obj, anc_start, anc_text)`.
+
+## `smlib.batching`
+- `pack_batches(items, *, target_bytes=40_000, max_bytes=44_800, hard_cap_bytes=46_080, serializer=None, min_tail_items=2, max_lines=None, max_items=None, item_counter=None) -> list[list[T]]`: byte-bounded greedy packer with tail merge/rebalance, hard ceiling strictly `< 46,080` bytes (`read_file` limit), and `item_counter` for nested passage envelopes.
+- `derive_run_seed(run_id: str, stage: str = "") -> int`: deterministic SHA-256 seed independent of `PYTHONHASHSEED`.
+
+## `smlib.blind`
+Non-`assert` verification gates (enforced even under `python -O`):
+- `GateError(RuntimeError)` with `.stage`, `.code`, `.message`, `.details`.
+- `gate(condition: bool, stage: str, code: str, message: str, *, log_path=None, **extra) -> None`: logs via `record_pipeline_issue` and raises `GateError` if False.
+- `enforce_canary_gate(total_decoys, false_accepts, *, max_rate=0.03, stage="blind", log_path=None) -> float`
+- `load_verdicts_deterministic(verdict_dir, *, pattern="*.json", dedupe_by_id=True) -> list[dict]`: loads `non_retry` sorted first, then `retry` overrides.
+- `load_verdicts_map(verdict_dir, *, pattern="*.json") -> dict[str, dict]`
+- `inject_canary_decoys(real_items, sampler, *, run_id, stage="blind", ratio=0.06, min_decoys=4, shuffle=True) -> tuple[list[T], int]`
+
+## `smlib.corpus_commit`
+- `commit_corpus_files(shard_writes, index_writes, manifest_write, *, pre_checks=(), ensure_ascii=False, indent=2, sort_keys=False, trailing_newline=False, stage="corpus_commit", log_path=None) -> dict`
+- `rebuild_sources_index(shard_docs, *, generated_at=None, schema_version="2.0.0") -> dict`
+- `rebuild_and_commit_corpus_indexes(shard_writes, shard_docs, manifest_path, manifest_doc, *, sources_path, audits_doc=None, audits_path=None, graph_builder=None, graph_path=None, extra_index_writes=(), pre_checks=(), verify_citation_audits=False, ...) -> dict`
