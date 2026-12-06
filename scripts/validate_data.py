@@ -79,6 +79,43 @@ def strip_nikud(text: str) -> str:
     return strip_diacritics(text)
 
 
+def _validate_excerpt_spans(
+    spans: Any,
+    excerpt_text: str,
+    loc: str,
+    field_name: str,
+    errs: "ValidationErrorList",
+) -> None:
+    if not excerpt_text or any(ord(ch) > 0xFFFF for ch in excerpt_text):
+        errs.add(loc, f"{field_name} targets empty or non-BMP excerpt")
+        return
+    if not isinstance(spans, list):
+        errs.add(loc, f"{field_name} must be a list of [start, end] spans")
+        return
+    prev_end = 0
+    ex_len = len(excerpt_text)
+    for idx, pair in enumerate(spans):
+        if (
+            not isinstance(pair, list)
+            or len(pair) != 2
+            or not isinstance(pair[0], int)
+            or isinstance(pair[0], bool)
+            or not isinstance(pair[1], int)
+            or isinstance(pair[1], bool)
+        ):
+            errs.add(loc, f"{field_name}[{idx}] must be [int, int]")
+            return
+        s, e = pair
+        if not (0 <= s < e <= ex_len):
+            errs.add(loc, f"{field_name}[{idx}]=[{s}:{e}] out of bounds for excerpt len {ex_len}")
+            continue
+        if s < prev_end:
+            errs.add(loc, f"{field_name}[{idx}]=[{s}:{e}] overlaps prior span end {prev_end}")
+        if not excerpt_text[s:e].strip():
+            errs.add(loc, f"{field_name}[{idx}]=[{s}:{e}] slices empty/whitespace text")
+        prev_end = e
+
+
 class ValidationErrorList:
     def __init__(self) -> None:
         self.errors: list[str] = []
@@ -647,6 +684,13 @@ def main() -> int:
                                 errs.add(f"maamar({mid}).cit({cid})", "Unavailable citation must leave canonical_excerpt_he empty")
                             if (cit.get("sefaria_url") or "") != "":
                                 errs.add(f"maamar({mid}).cit({cid})", "Unavailable citation must leave sefaria_url empty")
+                            if "quote_spans" in cit:
+                                errs.add(f"maamar({mid}).cit({cid})", "Unavailable citation must not carry quote_spans")
+                            if "diyuk_span" in (cit.get("diyuk_check") or {}):
+                                errs.add(f"maamar({mid}).cit({cid})", "Unavailable citation must not carry diyuk_span")
+                            for a_i, ea in enumerate(cit.get("extra_anchors") or [], 1):
+                                if "quote_spans" in ea:
+                                    errs.add(f"maamar({mid}).cit({cid})", f"Unavailable citation extra_anchors[{a_i}] must not carry quote_spans")
                             uid = cit.get("unresolved_source_id") or ""
                             if not uid:
                                 errs.add(f"maamar({mid}).cit({cid})", "Unavailable citation missing unresolved_source_id")
@@ -674,6 +718,32 @@ def main() -> int:
                                 errs.add(f"maamar({mid}).cit({cid})", f"Non-Sefaria citation ({prov}) missing source_url")
                             if not (cit.get("source_license") or "").strip():
                                 errs.add(f"maamar({mid}).cit({cid})", "Available citation missing non-empty source_license")
+                            if "quote_spans" in cit:
+                                _validate_excerpt_spans(
+                                    cit["quote_spans"],
+                                    cit.get("canonical_excerpt_he") or "",
+                                    f"maamar({mid}).cit({cid})",
+                                    "quote_spans",
+                                    errs,
+                                )
+                            dc_span = (cit.get("diyuk_check") or {}).get("diyuk_span")
+                            if dc_span is not None:
+                                _validate_excerpt_spans(
+                                    [dc_span],
+                                    cit.get("canonical_excerpt_he") or "",
+                                    f"maamar({mid}).cit({cid})",
+                                    "diyuk_check.diyuk_span",
+                                    errs,
+                                )
+                            for ea_i, ea_item in enumerate(cit.get("extra_anchors") or [], 1):
+                                if "quote_spans" in ea_item:
+                                    _validate_excerpt_spans(
+                                        ea_item["quote_spans"],
+                                        ea_item.get("excerpt_he") or cit.get("canonical_excerpt_he") or "",
+                                        f"maamar({mid}).cit({cid})",
+                                        f"extra_anchors[{ea_i}].quote_spans",
+                                        errs,
+                                    )
 
                         cit_err = hrr.validate_display_ref_completeness(cit["sefaria_ref"], cit["display_ref_he"])
                         if cit_err:

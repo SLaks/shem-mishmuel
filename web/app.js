@@ -4980,21 +4980,18 @@ function renderCitationDrawer(cit, anchorIdx = 0) {
   titleEl.textContent = dict.drawerCitTitle(refUi);
 
   const activeAnchor = normAnchorIdx > 0 ? cit.extra_anchors[normAnchorIdx - 1] : cit.source_anchor;
-  const activeSeg = (state.currentMaamar?.segments || []).find((s) => s.seg_index === cit.seg_index);
+  const activeExtra = normAnchorIdx > 0 ? cit.extra_anchors?.[normAnchorIdx - 1] : null;
   const activeRawExcerpt =
-    (normAnchorIdx > 0 && cit.extra_anchors?.[normAnchorIdx - 1]?.excerpt_he) ||
+    (normAnchorIdx > 0 && activeExtra?.excerpt_he) ||
     cit.canonical_excerpt_he ||
     "";
+  const activeQuoteSpans = normAnchorIdx > 0 ? activeExtra?.quote_spans : cit.quote_spans;
+  const activeDiyukSpan = !(normAnchorIdx > 0 && activeExtra?.excerpt_he)
+    ? cit.diyuk_check?.diyuk_span
+    : null;
   const snippetHtml = highlightCitationExcerpt(
     activeRawExcerpt,
-    {
-      anchorText: activeAnchor?.exact_text || "",
-      segRasheiTevos: activeSeg?.rashei_tevos || null,
-      anchorStart: activeAnchor?.char_start ?? 0,
-      anchorEnd: activeAnchor?.char_end ?? 0,
-      citationMode: cit.citation_mode || "",
-      diyukPhrase: cit.diyuk_check?.diyuk_phrase_he || "",
-    },
+    { quoteSpans: activeQuoteSpans, diyukSpan: activeDiyukSpan },
     esc
   );
 
@@ -6888,26 +6885,20 @@ function bindGlobalEvents() {
           const cit = (state.currentMaamar.citations || []).find((c) => c.citation_id === cid);
           if (!cit) return;
           const refUi = formatRefUi(cit.sefaria_ref, cit.display_ref_he);
-          const activeAnchor = (aIdx > 0 && cit.extra_anchors?.[aIdx - 1]) || cit.source_anchor;
-          const activeSeg = (state.currentMaamar?.segments || []).find(
-            (s) => s.seg_index === cit.seg_index
-          );
+          const activeExtra = aIdx > 0 ? cit.extra_anchors?.[aIdx - 1] : null;
           const rawEx =
-            (aIdx > 0 && cit.extra_anchors?.[aIdx - 1]?.excerpt_he) ||
+            (aIdx > 0 && activeExtra?.excerpt_he) ||
             cit.canonical_excerpt_he ||
             "";
+          const activeQuoteSpans = aIdx > 0 ? activeExtra?.quote_spans : cit.quote_spans;
+          const activeDiyukSpan = !(aIdx > 0 && activeExtra?.excerpt_he)
+            ? cit.diyuk_check?.diyuk_span
+            : null;
           const bodyHtml = isSourceTextUnavailable(cit)
             ? esc(t().hearaUnavailableHint)
             : buildCenteredExcerptPreview(
                 rawEx,
-                {
-                  anchorText: activeAnchor?.exact_text || "",
-                  segRasheiTevos: activeSeg?.rashei_tevos || null,
-                  anchorStart: activeAnchor?.char_start ?? 0,
-                  anchorEnd: activeAnchor?.char_end ?? 0,
-                  citationMode: cit.citation_mode || "",
-                  diyukPhrase: cit.diyuk_check?.diyuk_phrase_he || "",
-                },
+                { quoteSpans: activeQuoteSpans, diyukSpan: activeDiyukSpan },
                 esc,
                 200
               );

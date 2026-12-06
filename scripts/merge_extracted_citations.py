@@ -27,6 +27,7 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import citation_highlighter as ch  # noqa: E402
 import citation_zone_matcher as czm  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import repair_nikud_and_homographs as rnh  # noqa: E402
@@ -984,9 +985,13 @@ def main() -> int:
                 if nk_con is not None:
                     rnh.apply_post_merge_overlay_to_doc(doc, nk_con.cursor())
                 slr.enrich_shard_licenses(doc)
+                ch.annotate_shard_citations(doc)
                 changed_shard_writes.append((shard_paths[mid], doc))
-            elif slr.enrich_shard_licenses(doc):
-                changed_shard_writes.append((shard_paths[mid], doc))
+            else:
+                lic_changed = slr.enrich_shard_licenses(doc)
+                hl_changed = ch.annotate_shard_citations(doc) > 0
+                if lic_changed or hl_changed:
+                    changed_shard_writes.append((shard_paths[mid], doc))
     finally:
         if nk_con is not None:
             nk_con.close()

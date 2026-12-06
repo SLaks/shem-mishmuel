@@ -346,6 +346,13 @@
         "sefaria_ref": { "type": "string" },
         "sefaria_url": { "type": "string", "pattern": "^(|https://www\\.sefaria\\.org/.*)$" },
         "canonical_excerpt_he": { "type": "string" },
+        "quote_spans": {
+          "type": "array",
+          "description": "Precomputed non-overlapping [start, end] spans into canonical_excerpt_he highlighting the quoted or closely referenced phrase(s) inside longer citations.",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": { "$ref": "#/$defs/ExcerptSpan" }
+        },
         "source_text_available": { "type": "boolean" },
         "source_provider": {
           "type": "string",
@@ -387,7 +394,14 @@
               "char_start": { "type": "integer", "minimum": 0 },
               "char_end": { "type": "integer", "minimum": 1 },
               "exact_text": { "type": "string", "minLength": 1 },
-              "excerpt_he": { "type": "string", "minLength": 1 }
+              "excerpt_he": { "type": "string", "minLength": 1 },
+              "quote_spans": {
+                "type": "array",
+                "description": "Precomputed non-overlapping [start, end] spans into extra_anchors[i].excerpt_he (or canonical_excerpt_he when excerpt_he is omitted) highlighting the quoted phrase(s) inside longer citations.",
+                "minItems": 1,
+                "maxItems": 3,
+                "items": { "$ref": "#/$defs/ExcerptSpan" }
+              }
             }
           }
         },
@@ -409,6 +423,10 @@
             "has_verbal_diyuk": { "type": "boolean" },
             "diyuk_phrase_he": { "type": "string" },
             "diyuk_phrase_in_sefaria": { "type": "boolean" },
+            "diyuk_span": {
+              "$ref": "#/$defs/ExcerptSpan",
+              "description": "Precomputed [start, end] span into canonical_excerpt_he highlighting the exact verbal diyuk phrase."
+            },
             "girsa_variant_note_he": { "type": "string" }
           }
         },
@@ -435,6 +453,13 @@
           }
         }
       }
+    },
+    "ExcerptSpan": {
+      "type": "array",
+      "description": "Zero-based [start, end] BMP character offset pair (0 <= start < end) into the target excerpt string.",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "integer", "minimum": 0 }
     },
     "CitationChainNode": {
       "type": "object",

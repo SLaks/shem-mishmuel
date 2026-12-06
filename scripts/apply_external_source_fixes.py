@@ -23,6 +23,7 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import citation_highlighter as ch  # noqa: E402
 import external_source_resolver as esr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
@@ -102,7 +103,9 @@ def main() -> int:
     matched: list[str] = []
     changed_mids: set[str] = set()
 
+    overrides = ch.load_overrides()
     for mid, doc in sorted(shard_docs.items()):
+        segs_by_idx = {s["seg_index"]: s for s in doc.get("segments", [])}
         for cit in doc.get("citations", []):
             cid = cit["citation_id"]
             uid = cit.get("unresolved_source_id") or f"unres-{cid}"
@@ -165,6 +168,7 @@ def main() -> int:
                     "ngram_jaccard_overlap": 1.0,
                 }
                 aud["verdict"] = "accepted"
+            ch.annotate_citation(cit, segs_by_idx.get(cit["seg_index"]), maamar_id=mid, overrides=overrides)
             changed_mids.add(mid)
 
     if args.dry_run:

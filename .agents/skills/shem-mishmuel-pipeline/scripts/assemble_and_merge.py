@@ -35,6 +35,7 @@ if str(ROOT / "scripts") not in sys.path:
 from build_compact_packets import CLASSICAL_CAT_PRIORITY, EXTERNAL_PRINT_CUES, asymmetric_quote_overlap, format_he_ref, norm_cons  # noqa: E402
 import build_beit_midrash_graph as bbmg  # noqa: E402
 import citation_chain_builder as ccb  # noqa: E402
+import citation_highlighter as ch  # noqa: E402
 import gloss_filter as gf  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
@@ -973,6 +974,8 @@ def upgrade_and_rebuild_global_indexes(
                     cit["diyuk_check"]["has_verbal_diyuk"] = True
                     cit["diyuk_check"]["diyuk_phrase_he"] = pt_match
 
+        ch.annotate_shard_citations(doc)
+
         # Canonical Hebrew display_ref_he on parallels
         for par in doc["parallels"]:
             par["display_ref_he"] = hrr.resolve_hebrew_ref(par["sefaria_ref"], par.get("display_ref_he", ""))
@@ -1833,6 +1836,7 @@ def merge_option_c_existing(run_dir: Path) -> list[tuple[str, dict[str, Any]]]:
                     "angle_summary_he": ot["ang"],
                 })
         v2_topics_by_mid[mid] = tops_for_mid
+        ch.annotate_shard_citations(doc)
         compiled_by_sec[sec_id][mid] = doc
 
     # Atomic replacement per migrated section (removes obsolete pre-split shards cleanly)

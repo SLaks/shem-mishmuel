@@ -17,6 +17,7 @@ if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 import citation_chain_builder as ccb  # noqa: E402
 import external_source_resolver as esr  # noqa: E402
+import citation_highlighter as ch  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import select_and_prepare_vague_blind as spvb  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
@@ -642,6 +643,7 @@ def main() -> int:
 
     for mid, doc in sorted(shard_docs.items()):
         lic_changed = slr.enrich_shard_licenses(doc, lic_resolver)
+        hl_changed = ch.annotate_shard_citations(doc) > 0
         if scoped_mids is None or mid in scoped_mids:
             doc["citations"].sort(
                 key=lambda c: (c["seg_index"], c["source_anchor"]["char_end"], c["source_anchor"]["char_start"], c["sefaria_ref"])
@@ -651,7 +653,7 @@ def main() -> int:
                 key = (c["seg_index"], c["source_anchor"]["char_start"], c["source_anchor"]["char_end"])
                 gate(key not in seen_anchors, "merge_vague_citations", "duplicate_anchor", f"Duplicate anchor {key} in {mid}")
                 seen_anchors.add(key)
-        if scoped_mids is None or mid in scoped_mids or lic_changed:
+        if scoped_mids is None or mid in scoped_mids or lic_changed or hl_changed:
             changed_shard_writes.append((shard_paths[mid], doc))
 
     by_aid = {a["audit_id"]: a for a in base_audits + new_audits}

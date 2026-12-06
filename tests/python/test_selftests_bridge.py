@@ -23,6 +23,7 @@ class TestStandaloneSelfTests(unittest.TestCase):
             ["scripts/gloss_filter.py"],
             ["scripts/rashei_tevos_resolver.py"],
             ["scripts/collect_blind_verdicts.py", "--self-test"],
+            ["scripts/citation_highlighter.py", "--self-test"],
             ["scripts/test_topic_matching_upgrades.py"],
         ]
         for args in cases:

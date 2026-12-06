@@ -1,0 +1,1525 @@
+#!/usr/bin/env python3
+"""Build-time quoted-phrase and verbal-diyuk span precomputation for Shem MiShmuel.
+
+Computes verified character `[start, end]` spans into `canonical_excerpt_he` (and
+`extra_anchors[].excerpt_he`) using:
+  1. Deterministic maqaf-safe Rabbinic Hebrew Smith-Waterman alignment (`find_quoted_spans`)
+     and upgraded prefix/morphology-aware verbal diyuk matching (`find_diyuk_span`).
+  2. Verbatim substring overrides from `local_db/citation_highlight_overrides.json`
+     (populated via one-wave `flash` subagent review for semantic paraphrases and
+     hard non-verbatim diyuk notes), fingerprint-checked with `excerpt_sha256`.
+
+CLI modes:
+  python scripts/citation_highlighter.py --apply-corpus
+  python scripts/citation_highlighter.py --prepare-llm-batches --run-dir local_db/runs/<run>
+  python scripts/citation_highlighter.py --merge-llm-batches --run-dir local_db/runs/<run>
+  python scripts/citation_highlighter.py --self-test
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+from collections import Counter
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from smlib.batching import pack_batches  # noqa: E402
+from smlib.blind import gate  # noqa: E402
+from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics  # noqa: E402
+from smlib.io import atomic_write_json  # noqa: E402
+from smlib.logging_utils import SkipCounter, get_logger, record_pipeline_issue  # noqa: E402
+
+LOGGER = get_logger("citation_highlighter")
+
+DATA_DIR = ROOT / "data"
+MAAMARIM_DIR = DATA_DIR / "maamarim"
+DEFAULT_OVERRIDES_PATH = ROOT / "local_db" / "citation_highlight_overrides.json"
+DEFAULT_ISSUES_PATH = ROOT / "local_db" / "logs" / "pipeline_issues.jsonl"
+
+DIACRITICS_PAT = DIACRITICS_RE.pattern
+_TOKEN_RX = re.compile(r"[^\s\u05BE\u05C0\u05C3\u05C6,.;:!?()\[\]{}—–\-/\\*]+")
+_PAREN_RX = re.compile(r"\([^()]{1,65}\)")
+_NON_HEB_RX = re.compile(r"[^\u05D0-\u05EA]")
+_HAS_HEB_RX = re.compile(r"[\u05D0-\u05EA]")
+_SENT_BREAK_RX = re.compile(r"[.!?:׃]")
+_HAS_QUOTE_RX = re.compile(r'["״׳\'\u05F3\u05F4]')
+_TRAILING_APOC_RX = re.compile(r"['׳\u05F3]$")
+_YHWH_QUOTED_RX = re.compile(r"^(?:[ובלכמשד]?[הד])$")
+_ELOK_RX = re.compile(r"^([ובלכמשדה]?)אלק")
+_VAV_YOD_RE = re.compile(r"[וי]")
+_PROCLITIC_CHARS = frozenset("ובלכמשדה")
+_ROOT_PREFIX_RX = re.compile(r"^[איתנמ]")
+_ROOT_SUFFIX_RX = re.compile(r"(?:ימ|ינ|ות|המ|הנ|כמ|כנ|הו|ה|ו|י|כ)$")
+_FINAL_TRANS = str.maketrans({"ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ"})
+
+_DIYUK_QUOTE_CLEAN_RX = re.compile(r'["”״\'׳()\[\],.;:!?]+')
+_DIYUK_LEAD_PREFIX_RX = re.compile(
+    r"^(?:תוספת\s+תיבת|דיוק\s+שם|מדוע\s+הקדים|לשון|מלשון|תיבת|מלת|מילת|דיוק|הדיוק|טעמי|אזכור|לומר)\s+"
+)
+_DIYUK_TAIL_SPLIT_RX = re.compile(
+    r"\s+(?:מלשון|לשון|פירוש|מדוע|שמשמע|כלומר|ואילו|ולא|בלי|בלא|כי|מיותר|ע[\"״]כ|מול|קודם|-|–)(?:\s+|$)"
+)
+_DIYUK_TRAILING_META = frozenset({"המפסיקים", "מיותר", "להדליק", "נרות"})
+_DIYUK_SINGLE_SKIP = frozenset({
+    "את", "של", "על", "אל", "מן", "כי", "לא", "לו", "לי", "לה", "בו", "בה",
+    "או", "גם", "כל", "עם", "הוא", "היא", "הם", "הן", "אשר", "אלא", "אבל",
+    "כמו", "כך", "כן", "מה", "מי", "יש", "אין", "אם", "עד", "רק", "עוד",
+    "פני", "לפני", "אחר", "תחת", "בין", "תוך", "לפי", "היה", "היו", "די", "פי",
+})
+
+CONTENT_ABBR: dict[str, tuple[str, ...]] = {
+    "הקבה": ("הקדוש", "ברוך", "הוא"),
+    "קבה": ("קדוש", "ברוך", "הוא"),
+    "דא": ("דבר", "אחר"),
+    "יצט": ("יצר", "טוב"),
+    "יצהר": ("יצר", "הרע"),
+    "ויצהר": ("ויצר", "הרע"),
+    "עוהז": ("עולם", "הזה"),
+    "עהז": ("עולם", "הזה"),
+    "עוהב": ("עולם", "הבא"),
+    "עהב": ("עולם", "הבא"),
+    "ביהמק": ("בית", "המקדש"),
+    "אוהע": ("אומות", "העולם"),
+    "יוהכ": ("יום", "הכפורים"),
+    "יוהכפ": ("יום", "הכפורים"),
+    "תח": ("תלמידי", "חכמים"),
+    "אר": ("אמר", "רבי"),
+    "בא": ("ברוך", "אתה"),
+    "באי": ("ברוך", "אתה", "יהוה"),
+    "עז": ("עבודה", "זרה"),
+    "כהג": ("כהן", "גדול"),
+    "בני": ("בני", "ישראל"),
+    "שהש": ("שיר", "השירים"),
+}
+
+DROP_ABBR = frozenset({
+    "עש", "עכל", "וכו", "וגו", "וכולי", "עיש", "כמש", "עפי", "עי", "עפ",
+    "עכ", "ממ", "אעפ", "אעפכ", "רל", "שנ", "שנא", "דכתי", "ההד", "כלו",
+})
+
+STOP_WORDS = frozenset({
+    "את", "של", "על", "אל", "מן", "כי", "לא", "לו", "לי", "לה", "בו", "בה",
+    "או", "גם", "כל", "עם", "זה", "זו", "זאת", "הוא", "היא", "הם", "הן",
+    "אשר", "אלא", "אבל", "כמו", "כך", "כן", "מה", "מי", "יש", "אין", "אם",
+    "עד", "רק", "עוד", "פני", "לפני", "אחר", "תחת", "בין", "תוך", "לפי",
+    "היה", "היו", "יהיה", "להיות", "אמר", "אמרו", "אומר", "נאמר", "שנאמר",
+    "כתיב", "דכתיב", "כתוב", "שכתוב", "מאי", "דא", "הא", "דהא", "הכי",
+    "ליה", "להו", "ביה", "מניה", "כד", "דלא", "ולא", "וכי", "והא", "היינו",
+    "כדי", "מפני", "לכן", "לפיכך", "כאשר", "מתוך", "אינו", "אינה", "אינם",
+    "פי", "ידי", "שום", "שלא", "ואין", "שיש", "אותו", "אותה", "אותם",
+    "שלו", "שלהם", "בהם", "להם", "לנו", "אלו", "הללו", "כבר", "הנה", "הרי",
+    "די", "ד", "אצל", "ממנו", "ממנה", "עליו", "עליהם", "אליו", "אליהם",
+})
+
+TRAILING_DANGLING = frozenset({
+    "של", "את", "על", "אל", "מן", "אלא", "כי", "אשר", "כדי", "מפני", "לפי",
+    "כאשר", "בין", "תחת", "אצל", "עם", "או", "גם", "אבל", "די", "פי", "ידי",
+    "שנאמר", "דכתיב", "כתיב", "וכתיב", "כמו", "לכן", "לפיכך", "לא", "ולא",
+    "אין", "ואין",
+})
+
+LEADING_META = frozenset({
+    "שנאמר", "דכתיב", "כתיב", "וכתיב", "שכתוב", "כדכתיב", "וכן", "והנה",
+    "אלא", "כי", "של",
+})
+
+PHONETIC_PAIRS = frozenset({
+    "אע", "עא", "סש", "שס", "טת", "תט", "כק", "קכ", "הא", "אה", "חכ", "כח",
+})
+
+NON_ARTICLE_H3 = frozenset({"הוא", "היא", "היה", "הנה", "הוי", "הרי", "הדא"})
+
+
+@dataclass(frozen=True)
+class HighlightConfig:
+    """Frozen alignment, filtering, and coverage-gating thresholds."""
+
+    min_excerpt_words: int = 12
+    max_coverage_ratio: float = 0.80
+    min_unhighlighted_words: int = 5
+    max_spans: int = 3
+    merge_gap_words: int = 2
+    primary_min_score: float = 4.8
+    primary_short_score: float = 3.7
+    secondary_min_score: float = 5.6
+    primary_min_density: float = 0.45
+    secondary_min_density: float = 0.50
+    gap_anchor: float = -1.7
+    gap_excerpt: float = -1.4
+    gap_paren: float = -0.05
+    sentence_break_penalty: float = -0.6
+    max_override_coverage: float = 0.80
+    min_override_unhighlighted: int = 5
+
+
+DEFAULT_CONFIG = HighlightConfig()
+
+
+@dataclass(frozen=True)
+class _HebToken:
+    letters: str
+    fin: str
+    skel: str
+    stems: tuple[str, ...]
+    is_stop: bool
+    trailing_apoc: bool
+    raw: str
+    start: int
+    end: int
+    in_paren: bool
+    has_sentence_break: bool
+
+
+def _to_skel(fin: str) -> str:
+    if len(fin) >= 3:
+        return fin[0] + _VAV_YOD_RE.sub("", fin[1:-1]) + fin[-1]
+    return fin
+
+
+def _strip_proclitics(fin: str) -> tuple[str, ...]:
+    out: list[str] = [_to_skel(fin)]
+    if len(fin) == 3 and fin[0] == "ה" and fin not in NON_ARTICLE_H3:
+        s1 = fin[1:]
+        if s1 not in STOP_WORDS:
+            out.append(s1)
+    if len(fin) >= 4 and fin[0] in _PROCLITIC_CHARS:
+        s1 = _to_skel(fin[1:])
+        if len(s1) >= 3:
+            out.append(s1)
+    if len(fin) >= 5 and fin[0] in _PROCLITIC_CHARS and fin[1] in _PROCLITIC_CHARS:
+        s2 = _to_skel(fin[2:])
+        if len(s2) >= 3:
+            out.append(s2)
+    return tuple(out)
+
+
+def _norm_hebrew_word(
+    raw: str,
+    *,
+    start: int = 0,
+    end: int = 0,
+    in_paren: bool = False,
+    has_sentence_break: bool = False,
+) -> _HebToken:
+    s = strip_diacritics(raw)
+    has_quote = bool(_HAS_QUOTE_RX.search(s))
+    trailing_apoc = bool(_TRAILING_APOC_RX.search(s))
+    letters = _NON_HEB_RX.sub("", s)
+    if not letters:
+        return _HebToken("", "", "", (), False, False, raw, start, end, in_paren, has_sentence_break)
+    if letters in ("יהוה", "יי") or (has_quote and _YHWH_QUOTED_RX.match(letters)):
+        return _HebToken(
+            "יהוה", "יהוה", "YHWH", ("YHWH",), False, False, raw, start, end, in_paren, has_sentence_break
+        )
+    l_norm = _ELOK_RX.sub(r"\1אלה", letters)
+    fin = l_norm.translate(_FINAL_TRANS)
+    skel = _to_skel(fin)
+    stems = _strip_proclitics(fin)
+    return _HebToken(
+        l_norm, fin, skel, stems, l_norm in STOP_WORDS, trailing_apoc, raw, start, end, in_paren, has_sentence_break
+    )
+
+
+def _norm_end(x: str) -> str:
+    if x.endswith("תא"):
+        x = x[:-2] + "ה"
+    elif x.endswith("א"):
+        x = x[:-1] + "ה"
+    if x.endswith("נ"):
+        x = x[:-1] + "מ"
+    return x
+
+
+def _edit_dist1_info(a: str, b: str) -> tuple[int, str]:
+    if a == b:
+        return (0, "")
+    la, lb = len(a), len(b)
+    if abs(la - lb) > 1:
+        return (2, "")
+    if la == lb:
+        diffs = 0
+        pair = ""
+        for ca, cb in zip(a, b):
+            if ca != cb:
+                diffs += 1
+                pair = ca + cb
+                if diffs > 1:
+                    return (2, "")
+        return (diffs, pair)
+    i = j = diffs = 0
+    while i < la and j < lb:
+        if a[i] == b[j]:
+            i += 1
+            j += 1
+        else:
+            diffs += 1
+            if diffs > 1:
+                return (2, "")
+            if la > lb:
+                i += 1
+            else:
+                j += 1
+    if i < la or j < lb:
+        diffs += 1
+    return (diffs, "")
+
+
+def _word_sim(a: _HebToken, b: _HebToken) -> tuple[float, bool]:
+    if not a.skel or not b.skel:
+        return (-2.0, False)
+    if a.skel == "YHWH" and b.skel == "YHWH":
+        return (2.4, True)
+    if a.letters == b.letters:
+        return (1.4 if a.is_stop else 3.2, not a.is_stop)
+    if a.skel == b.skel:
+        return (1.2 if a.is_stop else 2.8, not a.is_stop)
+    if len(a.skel) >= 3 and _norm_end(a.skel) == _norm_end(b.skel):
+        return (1.0 if a.is_stop else 2.5, not a.is_stop)
+    if a.trailing_apoc and len(a.fin) >= 3 and b.fin.startswith(a.fin):
+        return (2.5, True)
+    if b.trailing_apoc and len(b.fin) >= 3 and a.fin.startswith(b.fin):
+        return (2.5, True)
+
+    a_p = a.stems
+    b_p = b.stems
+    for ap in a_p:
+        for bp in b_p:
+            if len(ap) >= 2 and len(bp) >= 2:
+                if ap == bp:
+                    is_st = ap in STOP_WORDS
+                    return (0.9 if is_st else 2.4, (not is_st) and len(ap) >= 3)
+                if len(ap) >= 3 and _norm_end(ap) == _norm_end(bp):
+                    return (2.1, True)
+
+    a_stem = a_p[-1]
+    b_stem = b_p[-1]
+    if len(a_stem) >= 3 and len(b_stem) >= 3:
+        dist, pair = _edit_dist1_info(a_stem, b_stem)
+        if dist == 1:
+            if min(len(a_stem), len(b_stem)) >= 5:
+                return (1.8, True)
+            if (
+                len(a_stem) == len(b_stem)
+                and len(a_stem) >= 4
+                and a_stem[0] == b_stem[0]
+                and a_stem[-1] == b_stem[-1]
+            ):
+                return (1.8, True)
+            if (
+                len(a_stem) == 3
+                and len(b_stem) == 3
+                and a_stem[0] == b_stem[0]
+                and a_stem[2] == b_stem[2]
+                and pair in PHONETIC_PAIRS
+            ):
+                return (1.7, True)
+
+    for ap in a_p:
+        for bp in b_p:
+            if len(ap) >= 3 and len(bp) >= 3:
+                s1 = _ROOT_SUFFIX_RX.sub("", _ROOT_PREFIX_RX.sub("", ap))
+                s2 = _ROOT_SUFFIX_RX.sub("", _ROOT_PREFIX_RX.sub("", bp))
+                if len(s1) >= 3 and s1 == s2:
+                    return (1.5, False)
+
+    return (-2.0, False)
+
+
+def expand_anchor_rashei_tevos(
+    anchor_text: str,
+    seg_rashei_tevos: list[dict[str, Any]] | None = None,
+    anchor_start: int = 0,
+    anchor_end: int = 0,
+) -> str:
+    """Expand segment-level `rashei_tevos` occurring strictly inside `[anchor_start, anchor_end]`."""
+    src = str(anchor_text or "")
+    if seg_rashei_tevos and anchor_end > anchor_start:
+        inside = [
+            r
+            for r in seg_rashei_tevos
+            if r
+            and isinstance(r.get("char_start"), int)
+            and isinstance(r.get("char_end"), int)
+            and r["char_start"] >= anchor_start
+            and r["char_end"] <= anchor_end
+            and r.get("expanded_he")
+        ]
+        inside.sort(key=lambda r: r["char_start"], reverse=True)
+        for r in inside:
+            rel_s = r["char_start"] - anchor_start
+            rel_e = r["char_end"] - anchor_start
+            if 0 <= rel_s < rel_e <= len(src):
+                src = f"{src[:rel_s]} {r['expanded_he']} {src[rel_e:]}"
+    return src
+
+
+def _tokenize(
+    text: str,
+    *,
+    seg_rashei_tevos: list[dict[str, Any]] | None = None,
+    anchor_start: int = 0,
+    anchor_end: int = 0,
+    track_parens: bool = False,
+) -> list[_HebToken]:
+    src = expand_anchor_rashei_tevos(text, seg_rashei_tevos, anchor_start, anchor_end)
+    paren_ranges: list[tuple[int, int]] = []
+    if track_parens:
+        for pm in _PAREN_RX.finditer(src):
+            paren_ranges.append((pm.start(), pm.end()))
+
+    def _in_paren(idx: int) -> bool:
+        return any(s <= idx < e for s, e in paren_ranges)
+
+    tokens: list[_HebToken] = []
+    prev_end = 0
+    for m in _TOKEN_RX.finditer(src):
+        raw = m.group(0)
+        start, end = m.start(), m.end()
+        between = src[prev_end:start]
+        has_sent_break = bool(_SENT_BREAK_RX.search(between))
+        prev_end = end
+        bare = _NON_HEB_RX.sub("", strip_diacritics(raw))
+        if not bare:
+            continue
+        in_paren = _in_paren(start)
+        has_q = bool(_HAS_QUOTE_RX.search(raw))
+        if has_q and bare in DROP_ABBR:
+            continue
+        if has_q and bare in CONTENT_ABBR:
+            for w in CONTENT_ABBR[bare]:
+                tokens.append(
+                    _norm_hebrew_word(w, start=start, end=end, in_paren=in_paren, has_sentence_break=has_sent_break)
+                )
+            continue
+        if has_q and bare == "הי":
+            tokens.append(
+                _norm_hebrew_word("היה", start=start, end=end, in_paren=in_paren, has_sentence_break=has_sent_break)
+            )
+            continue
+        if has_q and bare == "יהי":
+            tokens.append(
+                _norm_hebrew_word("יהיה", start=start, end=end, in_paren=in_paren, has_sentence_break=has_sent_break)
+            )
+            continue
+        tokens.append(_norm_hebrew_word(raw, start=start, end=end, in_paren=in_paren, has_sentence_break=has_sent_break))
+    return tokens
+
+
+def _align_once(
+    an_toks: list[_HebToken],
+    ex_toks: list[_HebToken],
+    used_an: list[bool],
+    used_ex: list[bool],
+    sim_matrix: list[list[tuple[float, bool]]],
+    cfg: HighlightConfig,
+) -> dict[str, Any] | None:
+    m = len(an_toks)
+    n = len(ex_toks)
+    h_mat = [[0.0] * (n + 1) for _ in range(m + 1)]
+    b_mat = [[0] * (n + 1) for _ in range(m + 1)]
+    best_score = 0.0
+    best_i = 0
+    best_j = 0
+    gap_an = cfg.gap_anchor
+    gap_ex = cfg.gap_excerpt
+    gap_par = cfg.gap_paren
+    brk_pen = cfg.sentence_break_penalty
+
+    for i in range(1, m + 1):
+        if used_an[i - 1]:
+            continue
+        h_prev = h_mat[i - 1]
+        h_curr = h_mat[i]
+        b_curr = b_mat[i]
+        sim_row = sim_matrix[i - 1]
+        for j in range(1, n + 1):
+            if used_ex[j - 1]:
+                continue
+            ex_t = ex_toks[j - 1]
+            sim_score = -2.0 if ex_t.in_paren else sim_row[j - 1][0]
+            bp = brk_pen if ex_t.has_sentence_break else 0.0
+            diag = h_prev[j - 1] + sim_score
+            up_base = h_prev[j]
+            up = up_base + gap_an + (bp if up_base > 0.0 else 0.0)
+            left_base = h_curr[j - 1]
+            left = left_base + (gap_par if ex_t.in_paren else gap_ex + (bp if left_base > 0.0 else 0.0))
+
+            val = 0.0
+            direction = 0
+            if diag > val:
+                val = diag
+                direction = 1
+            if up > val:
+                val = up
+                direction = 2
+            if left > val:
+                val = left
+                direction = 3
+            h_curr[j] = val
+            b_curr[j] = direction
+            if val > best_score:
+                best_score = val
+                best_i = i
+                best_j = j
+
+    if best_score < 3.6:
+        return None
+
+    i, j = best_i, best_j
+    pairs: list[tuple[int, int, float, bool]] = []
+    while i > 0 and j > 0 and h_mat[i][j] > 0.0:
+        direction = b_mat[i][j]
+        if direction == 1:
+            ex_t = ex_toks[j - 1]
+            sim_score, is_strong = (-2.0, False) if ex_t.in_paren else sim_matrix[i - 1][j - 1]
+            if sim_score > 0.0:
+                pairs.append((i - 1, j - 1, sim_score, is_strong))
+            i -= 1
+            j -= 1
+        elif direction == 2:
+            i -= 1
+        elif direction == 3:
+            j -= 1
+        else:
+            break
+
+    pairs.reverse()
+    while len(pairs) > 1 and ex_toks[pairs[-1][1]].letters in TRAILING_DANGLING:
+        pairs.pop()
+    while len(pairs) > 1 and ex_toks[pairs[0][1]].letters in LEADING_META and ex_toks[pairs[0][1]].is_stop:
+        if len(an_toks) > len(pairs) + 1:
+            pairs.pop(0)
+        else:
+            break
+    if len(pairs) < 2:
+        return None
+
+    ex_first = pairs[0][1]
+    ex_last = pairs[-1][1]
+    an_first = pairs[0][0]
+    an_last = pairs[-1][0]
+    strong_matches = sum(1 for p in pairs if p[3])
+    pair_score_sum = sum(p[2] for p in pairs)
+    span_words = sum(1 for k in range(ex_first, ex_last + 1) if not ex_toks[k].in_paren)
+    matched_words = len(pairs)
+    density = matched_words / max(1, span_words)
+    eff_score = min(best_score, pair_score_sum)
+    return {
+        "ex_first": ex_first,
+        "ex_last": ex_last,
+        "an_first": an_first,
+        "an_last": an_last,
+        "matched_words": matched_words,
+        "strong_matches": strong_matches,
+        "span_words": span_words,
+        "density": density,
+        "score": eff_score,
+    }
+
+
+def _count_non_paren_words(text: str) -> int:
+    stripped = _PAREN_RX.sub(" ", text)
+    return sum(1 for m in _TOKEN_RX.finditer(stripped) if _HAS_HEB_RX.search(m.group(0)))
+
+
+def _count_non_paren_words_in_span(text: str, start: int, end: int) -> int:
+    paren_ranges = [(pm.start(), pm.end()) for pm in _PAREN_RX.finditer(text)]
+    cnt = 0
+    for m in _TOKEN_RX.finditer(text):
+        if m.start() >= start and m.end() <= end and _HAS_HEB_RX.search(m.group(0)):
+            if not any(ps <= m.start() < pe for ps, pe in paren_ranges):
+                cnt += 1
+    return cnt
+
+
+def find_quoted_spans(
+    excerpt: str,
+    anchor_text: str,
+    *,
+    seg_rashei_tevos: list[dict[str, Any]] | None = None,
+    anchor_start: int = 0,
+    anchor_end: int = 0,
+    citation_mode: str = "",
+    config: HighlightConfig = DEFAULT_CONFIG,
+) -> list[list[int]]:
+    """Find up to 3 monotonic non-overlapping `[start, end]` quoted-phrase spans in `excerpt`.
+
+    Returns `[]` for short excerpts (`< 12` non-parenthetical words) or whole-excerpt
+    quotes (`> 80%` word coverage or `< 5` unhighlighted context words).
+    """
+    if not excerpt or not anchor_text:
+        return []
+    if any(ord(ch) > 0xFFFF for ch in excerpt):
+        return []
+
+    ex_toks = _tokenize(excerpt, track_parens=True)
+    an_toks = _tokenize(
+        anchor_text,
+        seg_rashei_tevos=seg_rashei_tevos,
+        anchor_start=anchor_start,
+        anchor_end=anchor_end,
+        track_parens=False,
+    )
+    non_paren_words = sum(1 for t in ex_toks if not t.in_paren)
+    if non_paren_words < config.min_excerpt_words or len(an_toks) < 2:
+        return []
+
+    sim_matrix = [[_word_sim(at, et) for et in ex_toks] for at in an_toks]
+    used_an = [False] * len(an_toks)
+    used_ex = [False] * len(ex_toks)
+    raw_spans: list[dict[str, Any]] = []
+    is_direct = citation_mode in ("direct_quote", "composite_quote")
+
+    for round_idx in range(config.max_spans):
+        hit = _align_once(an_toks, ex_toks, used_an, used_ex, sim_matrix, config)
+        if hit is None:
+            break
+        ok = False
+        if round_idx == 0:
+            if (
+                hit["strong_matches"] >= 2
+                and hit["score"] >= config.primary_min_score
+                and hit["density"] >= config.primary_min_density
+            ):
+                ok = True
+            elif (
+                hit["strong_matches"] == 1
+                and hit["matched_words"] >= 2
+                and hit["span_words"] == hit["matched_words"]
+                and hit["score"] >= config.primary_short_score
+                and (len(an_toks) <= 6 or is_direct)
+            ):
+                ok = True
+        elif (
+            hit["strong_matches"] >= 2
+            and hit["score"] >= config.secondary_min_score
+            and hit["density"] >= config.secondary_min_density
+        ):
+            monotonic = all(
+                (hit["an_first"] > prev["an_last"] and hit["ex_first"] > prev["ex_last"])
+                or (hit["an_last"] < prev["an_first"] and hit["ex_last"] < prev["ex_first"])
+                for prev in raw_spans
+            )
+            ok = monotonic
+
+        if not ok:
+            break
+        raw_spans.append(hit)
+        for k in range(hit["an_first"], hit["an_last"] + 1):
+            used_an[k] = True
+        for k in range(hit["ex_first"], hit["ex_last"] + 1):
+            used_ex[k] = True
+        rem_an = sum(1 for k, tok in enumerate(an_toks) if not used_an[k] and not tok.is_stop)
+        if rem_an < 2:
+            break
+
+    if not raw_spans:
+        return []
+
+    raw_spans.sort(key=lambda s: s["ex_first"])
+    merged: list[dict[str, Any]] = [raw_spans[0]]
+    for cur in raw_spans[1:]:
+        prev = merged[-1]
+        gap_w = sum(1 for k in range(prev["ex_last"] + 1, cur["ex_first"]) if not ex_toks[k].in_paren)
+        if gap_w <= config.merge_gap_words:
+            prev["ex_last"] = cur["ex_last"]
+            prev["matched_words"] += cur["matched_words"]
+            prev["strong_matches"] += cur["strong_matches"]
+            prev["score"] += cur["score"]
+            prev["span_words"] = sum(
+                1 for k in range(prev["ex_first"], prev["ex_last"] + 1) if not ex_toks[k].in_paren
+            )
+        else:
+            merged.append(cur)
+
+    total_span_words = sum(s["span_words"] for s in merged)
+    ratio = total_span_words / non_paren_words
+    unhl = non_paren_words - total_span_words
+    if ratio > config.max_coverage_ratio or unhl < config.min_unhighlighted_words:
+        return []
+
+    out: list[list[int]] = []
+    for s in merged:
+        start = ex_toks[s["ex_first"]].start
+        end = ex_toks[s["ex_last"]].end
+        sub = excerpt[start:end]
+        if sub.count("[") > sub.count("]") and end < len(excerpt) and excerpt[end] == "]":
+            end += 1
+        if start > 0 and excerpt[start - 1] == "[" and end < len(excerpt) and excerpt[end] == "]":
+            start -= 1
+            end += 1
+        if 0 <= start < end <= len(excerpt) and excerpt[start:end].strip():
+            out.append([start, end])
+    return out
+
+
+def _build_diyuk_word_pattern(word_he: str) -> str:
+    letters = [c for c in strip_diacritics(word_he) if "\u05D0" <= c <= "\u05EA"]
+    if not letters:
+        return ""
+    if len(letters) >= 4 and letters[0] == "ה":
+        letters = letters[1:]
+    elif len(letters) >= 4 and letters[0] in _PROCLITIC_CHARS and letters[1] == "ה":
+        letters = letters[2:]
+
+    pat = f"(?:[שמבלכהוד]{DIACRITICS_PAT}*)?(?:ה{DIACRITICS_PAT}*)?"
+    last_idx = len(letters) - 1
+    for i, ch in enumerate(letters):
+        if 0 < i < last_idx and ch in ("ו", "י"):
+            pat += f"(?:[{ch}]{DIACRITICS_PAT}*)?"
+        elif i == last_idx and len(letters) >= 4 and ch in ("ן", "ם"):
+            pat += f"[ןם]{DIACRITICS_PAT}*"
+        elif i == last_idx and len(letters) >= 4 and ch in ("א", "ה"):
+            pat += f"[אה]{DIACRITICS_PAT}*"
+        else:
+            pat += f"{ch}{DIACRITICS_PAT}*"
+            if 0 < i < last_idx:
+                pat += f"(?:[וי]{DIACRITICS_PAT}*)?"
+    return pat
+
+
+def find_diyuk_span(
+    excerpt: str,
+    diyuk_phrase: str,
+    *,
+    quote_spans: list[list[int]] | None = None,
+) -> list[int] | None:
+    """Locate the `[start, end]` span of `diyuk_phrase` inside `excerpt`, or `None`."""
+    if not excerpt or not diyuk_phrase or any(ord(ch) > 0xFFFF for ch in excerpt):
+        return None
+
+    cleaned = _DIYUK_QUOTE_CLEAN_RX.sub(" ", str(diyuk_phrase)).strip()
+    while True:
+        nxt = _DIYUK_LEAD_PREFIX_RX.sub("", cleaned).strip()
+        if nxt == cleaned:
+            break
+        cleaned = nxt
+    if not cleaned:
+        return None
+
+    candidates: list[str] = [cleaned]
+    core_head = _DIYUK_TAIL_SPLIT_RX.split(cleaned, maxsplit=1)[0].strip()
+    if core_head and core_head != cleaned:
+        core_words = [w for w in re.split(r"[\s\u05BE]+", core_head) if _HAS_HEB_RX.search(w)]
+        if len(core_words) >= 2 or (
+            len(core_words) == 1
+            and _NON_HEB_RX.sub("", strip_diacritics(core_words[0])) not in _DIYUK_SINGLE_SKIP
+        ):
+            candidates.append(core_head)
+
+    cleaned_words = [w for w in re.split(r"[\s\u05BE]+", cleaned) if _HAS_HEB_RX.search(w)]
+    if 2 <= len(cleaned_words) <= 4:
+        # Trim trailing explanatory adjectives/phrases like "טעמי וימאן המפסיקים" -> "וימאן"
+        trimmed = list(cleaned_words)
+        while len(trimmed) > 1 and _NON_HEB_RX.sub("", strip_diacritics(trimmed[-1])) in _DIYUK_TRAILING_META:
+            trimmed.pop()
+        if 1 <= len(trimmed) < len(cleaned_words):
+            cand = " ".join(trimmed)
+            if cand not in candidates:
+                candidates.append(cand)
+        # Drop single leading descriptive noun when >=1 strong content word (>=3 letters) remains
+        tail = " ".join(cleaned_words[1:])
+        tail_letters = _NON_HEB_RX.sub("", strip_diacritics(tail))
+        if len(tail_letters) >= 3 and tail not in _DIYUK_SINGLE_SKIP and tail not in candidates:
+            candidates.append(tail)
+
+    sep = r'[\s\u05BE\u05C0\u05C3\u05C6,.;:"״\'׳()\-–]+'
+    he_or_niq = rf"\u05D0-\u05EA{DIACRITICS_PAT[1:-1]}"
+    bound_start = rf"(?<![{he_or_niq}])"
+    bound_end = rf"(?![{he_or_niq}])"
+    for cand in candidates:
+        words = [w for w in re.split(r"[\s\u05BE]+", cand) if _HAS_HEB_RX.search(w)]
+        if not words:
+            continue
+        word_pats = [p for p in (_build_diyuk_word_pattern(w) for w in words[:6]) if p]
+        if not word_pats:
+            continue
+        pattern_str = bound_start + sep.join(word_pats) + bound_end
+        try:
+            rx = re.compile(pattern_str)
+        except re.error:
+            continue
+        matches = [
+            [m.start(), m.end()]
+            for m in rx.finditer(excerpt)
+            if m.end() > m.start() and excerpt[m.start() : m.end()].strip()
+        ]
+        if not matches:
+            continue
+        if len(matches) == 1 or not quote_spans:
+            return matches[0]
+        # Prefer match overlapping or closest to the matched quoted phrase
+        def _dist(sp: list[int]) -> tuple[int, int]:
+            s, e = sp
+            for qs, qe in quote_spans:
+                if s < qe and e > qs:
+                    return (0, s)
+            return (min(abs(s - qe) if s >= qe else abs(qs - e) for qs, qe in quote_spans), s)
+
+        return min(matches, key=_dist)
+    return None
+
+
+def excerpt_fingerprint(excerpt: str) -> str:
+    """Short stable SHA-256 fingerprint of an excerpt string."""
+    return hashlib.sha256((excerpt or "").encode("utf-8")).hexdigest()[:12]
+
+
+def _find_verbatim_or_ws_collapsed(excerpt: str, sub: str, search_from: int = 0) -> list[int] | None:
+    target = str(sub or "").strip()
+    if not target or not excerpt:
+        return None
+    idx = excerpt.find(target, search_from)
+    if idx == -1 and search_from > 0:
+        idx = excerpt.find(target)
+    if idx != -1:
+        return [idx, idx + len(target)]
+
+    # Fallback: collapse whitespace runs while mapping exact character positions back to `excerpt`
+    ex_chars: list[str] = []
+    ex_pos: list[int] = []
+    in_ws = False
+    for i, ch in enumerate(excerpt):
+        if ch.isspace():
+            if ex_chars and not in_ws:
+                ex_chars.append(" ")
+                ex_pos.append(i)
+                in_ws = True
+        else:
+            ex_chars.append(ch)
+            ex_pos.append(i)
+            in_ws = False
+    norm_ex = "".join(ex_chars).rstrip()
+    norm_sub = " ".join(target.split())
+    if not norm_sub:
+        return None
+    n_idx = norm_ex.find(norm_sub)
+    if n_idx == -1:
+        return None
+    start_raw = ex_pos[n_idx]
+    end_norm_idx = n_idx + len(norm_sub) - 1
+    end_raw = ex_pos[end_norm_idx] + 1
+    while start_raw < end_raw and excerpt[start_raw].isspace():
+        start_raw += 1
+    while end_raw > start_raw and excerpt[end_raw - 1].isspace():
+        end_raw -= 1
+    if 0 <= start_raw < end_raw <= len(excerpt):
+        return [start_raw, end_raw]
+    return None
+
+
+def resolve_substrings_to_spans(
+    excerpt: str,
+    substrings: list[str],
+    *,
+    config: HighlightConfig = DEFAULT_CONFIG,
+    enforce_long_gate: bool = True,
+) -> tuple[list[list[int]], list[str]]:
+    """Convert verbatim substrings into validated sorted non-overlapping `[start, end]` spans.
+
+    Returns `(spans, errors)` where `errors` lists any substring that failed verbatim
+    lookup or violated coverage/length gates.
+    """
+    if not excerpt or any(ord(ch) > 0xFFFF for ch in excerpt):
+        return ([], ["empty_or_non_bmp_excerpt"] if substrings else [])
+    if not substrings:
+        return ([], [])
+
+    non_paren_words = _count_non_paren_words(excerpt)
+    if enforce_long_gate and non_paren_words < config.min_excerpt_words:
+        return ([], [f"excerpt_too_short:{non_paren_words}w"])
+
+    raw_spans: list[list[int]] = []
+    errors: list[str] = []
+    search_from = 0
+    for sub in substrings:
+        if not isinstance(sub, str) or not sub.strip():
+            continue
+        sp = _find_verbatim_or_ws_collapsed(excerpt, sub, search_from=search_from)
+        if sp is None:
+            errors.append(f"not_found:{sub[:40]}")
+            continue
+        raw_spans.append(sp)
+        search_from = sp[1]
+
+    if not raw_spans:
+        return ([], errors)
+
+    raw_spans.sort(key=lambda pair: (pair[0], pair[1]))
+    deduped: list[list[int]] = []
+    prev_end = -1
+    for s, e in raw_spans:
+        if s >= prev_end and 0 <= s < e <= len(excerpt) and excerpt[s:e].strip():
+            deduped.append([s, e])
+            prev_end = e
+        if len(deduped) >= config.max_spans:
+            break
+
+    if not deduped:
+        return ([], errors)
+
+    if enforce_long_gate:
+        covered_words = sum(_count_non_paren_words_in_span(excerpt, s, e) for s, e in deduped)
+        ratio = covered_words / max(1, non_paren_words)
+        unhl = non_paren_words - covered_words
+        if ratio > config.max_override_coverage or unhl < config.min_override_unhighlighted:
+            errors.append(f"whole_excerpt_coverage:{covered_words}/{non_paren_words}")
+            return ([], errors)
+
+    return (deduped, errors)
+
+
+def resolve_diyuk_substring(excerpt: str, sub: str) -> tuple[list[int] | None, str | None]:
+    """Resolve a verbatim diyuk substring into `[start, end]`, or `(None, error)`."""
+    if not sub or not isinstance(sub, str) or not sub.strip():
+        return (None, None)
+    if not excerpt or any(ord(ch) > 0xFFFF for ch in excerpt):
+        return (None, "empty_or_non_bmp_excerpt")
+    sp = _find_verbatim_or_ws_collapsed(excerpt, sub)
+    if sp is None:
+        return (None, f"diyuk_not_found:{sub[:40]}")
+    if (sp[1] - sp[0]) > max(40, int(0.8 * len(excerpt))):
+        return (None, f"diyuk_too_long:{sp[1] - sp[0]}/{len(excerpt)}")
+    return (sp, None)
+
+
+def load_overrides(path: Path | None = None) -> dict[str, Any]:
+    """Load `local_db/citation_highlight_overrides.json` or return an empty envelope."""
+    target = path or DEFAULT_OVERRIDES_PATH
+    if not target.is_file():
+        return {"schema_version": "1.0.0", "entries": {}}
+    data = json.loads(target.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or not isinstance(data.get("entries"), dict):
+        raise ValueError(f"Invalid citation highlight overrides file: {target}")
+    return data
+
+
+def _override_key(maamar_id: str, citation_id: str, anchor_idx: int) -> str:
+    return f"{maamar_id}::{citation_id}::{anchor_idx}"
+
+
+def annotate_citation(
+    cit: dict[str, Any],
+    seg: dict[str, Any] | None,
+    *,
+    maamar_id: str = "",
+    overrides: dict[str, Any] | None = None,
+    config: HighlightConfig = DEFAULT_CONFIG,
+) -> bool:
+    """Compute and attach/clean `quote_spans` and `diyuk_span` on a single `CitationEntry`.
+
+    Returns `True` if any field on `cit` was modified.
+    """
+    changed = False
+    cid = str(cit.get("citation_id") or "")
+    entries = (overrides or {}).get("entries") or {}
+    excerpt = (cit.get("canonical_excerpt_he") or "").strip()
+    is_unavail = (
+        cit.get("source_text_available") is False
+        or cit.get("source_provider") == "unavailable"
+        or (cit.get("verification") or {}).get("status") == "unconfirmed_marked_circle"
+        or not excerpt
+    )
+
+    if is_unavail:
+        if "quote_spans" in cit:
+            cit.pop("quote_spans", None)
+            changed = True
+        dc = cit.get("diyuk_check")
+        if isinstance(dc, dict) and "diyuk_span" in dc:
+            dc.pop("diyuk_span", None)
+            changed = True
+        for ea in cit.get("extra_anchors") or []:
+            if "quote_spans" in ea:
+                ea.pop("quote_spans", None)
+                changed = True
+        return changed
+
+    raw_excerpt = cit["canonical_excerpt_he"]
+    seg_rt = (seg or {}).get("rashei_tevos")
+    anc = cit.get("source_anchor") or {}
+    q_spans = find_quoted_spans(
+        raw_excerpt,
+        anc.get("exact_text") or "",
+        seg_rashei_tevos=seg_rt,
+        anchor_start=int(anc.get("char_start") or 0),
+        anchor_end=int(anc.get("char_end") or 0),
+        citation_mode=str(cit.get("citation_mode") or ""),
+        config=config,
+    )
+    fp0 = excerpt_fingerprint(raw_excerpt)
+    ov0 = entries.get(_override_key(maamar_id, cid, 0)) if maamar_id and cid else None
+    if not q_spans and isinstance(ov0, dict) and ov0.get("excerpt_sha256") == fp0:
+        ov_subs = ov0.get("quote_substrings") or []
+        if ov_subs:
+            resolved, _ = resolve_substrings_to_spans(raw_excerpt, ov_subs, config=config, enforce_long_gate=True)
+            q_spans = resolved
+
+    if q_spans:
+        if cit.get("quote_spans") != q_spans:
+            cit["quote_spans"] = q_spans
+            changed = True
+    elif "quote_spans" in cit:
+        cit.pop("quote_spans", None)
+        changed = True
+
+    dc = cit.get("diyuk_check")
+    if isinstance(dc, dict):
+        dp = (dc.get("diyuk_phrase_he") or "").strip()
+        d_span: list[int] | None = None
+        if dp:
+            d_span = find_diyuk_span(raw_excerpt, dp, quote_spans=q_spans)
+            if d_span is None and isinstance(ov0, dict) and ov0.get("excerpt_sha256") == fp0:
+                ov_d = (ov0.get("diyuk_substring") or "").strip()
+                if ov_d:
+                    d_span, _ = resolve_diyuk_substring(raw_excerpt, ov_d)
+        if d_span is not None:
+            if dc.get("diyuk_span") != d_span:
+                dc["diyuk_span"] = d_span
+                changed = True
+        elif "diyuk_span" in dc:
+            dc.pop("diyuk_span", None)
+            changed = True
+
+    for idx, ea in enumerate(cit.get("extra_anchors") or [], 1):
+        ea_excerpt = ea.get("excerpt_he") or raw_excerpt
+        if not (ea_excerpt or "").strip():
+            if "quote_spans" in ea:
+                ea.pop("quote_spans", None)
+                changed = True
+            continue
+        ea_spans = find_quoted_spans(
+            ea_excerpt,
+            ea.get("exact_text") or "",
+            seg_rashei_tevos=seg_rt,
+            anchor_start=int(ea.get("char_start") or 0),
+            anchor_end=int(ea.get("char_end") or 0),
+            citation_mode=str(cit.get("citation_mode") or ""),
+            config=config,
+        )
+        fp_e = excerpt_fingerprint(ea_excerpt)
+        ov_e = entries.get(_override_key(maamar_id, cid, idx)) if maamar_id and cid else None
+        if not ea_spans and isinstance(ov_e, dict) and ov_e.get("excerpt_sha256") == fp_e:
+            ov_subs = ov_e.get("quote_substrings") or []
+            if ov_subs:
+                ea_spans, _ = resolve_substrings_to_spans(ea_excerpt, ov_subs, config=config, enforce_long_gate=True)
+        if ea_spans:
+            if ea.get("quote_spans") != ea_spans:
+                ea["quote_spans"] = ea_spans
+                changed = True
+        elif "quote_spans" in ea:
+            ea.pop("quote_spans", None)
+            changed = True
+
+    return changed
+
+
+def annotate_shard_citations(
+    doc: dict[str, Any],
+    *,
+    overrides: dict[str, Any] | None = None,
+    config: HighlightConfig = DEFAULT_CONFIG,
+) -> int:
+    """Annotate every citation in a maamar shard in-place. Returns count of modified citations."""
+    ov = overrides if overrides is not None else load_overrides()
+    mid = str(doc.get("maamar_id") or "")
+    segs_by_idx = {s["seg_index"]: s for s in doc.get("segments") or [] if isinstance(s, dict) and "seg_index" in s}
+    modified = 0
+    for cit in doc.get("citations") or []:
+        seg = segs_by_idx.get(cit.get("seg_index"))
+        if annotate_citation(cit, seg, maamar_id=mid, overrides=ov, config=config):
+            modified += 1
+    return modified
+
+
+def _iter_shard_paths(maamarim_dir: Path = MAAMARIM_DIR) -> list[Path]:
+    return sorted(maamarim_dir.rglob("*.json"))
+
+
+def apply_corpus(
+    *,
+    maamarim_dir: Path = MAAMARIM_DIR,
+    overrides_path: Path = DEFAULT_OVERRIDES_PATH,
+    config: HighlightConfig = DEFAULT_CONFIG,
+    dry_run: bool = False,
+) -> dict[str, Any]:
+    """Annotate all shards under `data/maamarim/` and print/return coverage statistics."""
+    overrides = load_overrides(overrides_path)
+    ov_entries = overrides.get("entries") or {}
+    shards_written = 0
+    cits_modified = 0
+    prim_avail = 0
+    prim_with_q = 0
+    prim_from_ov = 0
+    extra_avail = 0
+    extra_with_q = 0
+    diyuk_total = 0
+    diyuk_with_span = 0
+    diyuk_from_ov = 0
+    by_mode: dict[str, Counter] = {}
+
+    for sp in _iter_shard_paths(maamarim_dir):
+        doc = json.loads(sp.read_text(encoding="utf-8"))
+        mid = str(doc.get("maamar_id") or "")
+        segs_by_idx = {s["seg_index"]: s for s in doc.get("segments") or []}
+        shard_changed = 0
+        for cit in doc.get("citations") or []:
+            seg = segs_by_idx.get(cit.get("seg_index"))
+            if annotate_citation(cit, seg, maamar_id=mid, overrides=overrides, config=config):
+                shard_changed += 1
+            excerpt = (cit.get("canonical_excerpt_he") or "").strip()
+            if cit.get("source_text_available") is False or not excerpt:
+                continue
+            prim_avail += 1
+            mode = str(cit.get("citation_mode") or "")
+            mc = by_mode.setdefault(mode, Counter())
+            mc["total"] += 1
+            if cit.get("quote_spans"):
+                prim_with_q += 1
+                mc["matched"] += 1
+                key0 = _override_key(mid, str(cit.get("citation_id") or ""), 0)
+                if key0 in ov_entries and (ov_entries[key0].get("quote_substrings") or []):
+                    if not find_quoted_spans(
+                        cit["canonical_excerpt_he"],
+                        (cit.get("source_anchor") or {}).get("exact_text") or "",
+                        seg_rashei_tevos=(seg or {}).get("rashei_tevos"),
+                        anchor_start=int((cit.get("source_anchor") or {}).get("char_start") or 0),
+                        anchor_end=int((cit.get("source_anchor") or {}).get("char_end") or 0),
+                        citation_mode=mode,
+                        config=config,
+                    ):
+                        prim_from_ov += 1
+            dc = cit.get("diyuk_check") or {}
+            if (dc.get("diyuk_phrase_he") or "").strip():
+                diyuk_total += 1
+                if dc.get("diyuk_span"):
+                    diyuk_with_span += 1
+                    key0 = _override_key(mid, str(cit.get("citation_id") or ""), 0)
+                    if key0 in ov_entries and (ov_entries[key0].get("diyuk_substring") or "").strip():
+                        if find_diyuk_span(
+                            cit["canonical_excerpt_he"],
+                            dc["diyuk_phrase_he"],
+                            quote_spans=cit.get("quote_spans"),
+                        ) is None:
+                            diyuk_from_ov += 1
+            for ea in cit.get("extra_anchors") or []:
+                ea_ex = (ea.get("excerpt_he") or cit["canonical_excerpt_he"]).strip()
+                if ea_ex:
+                    extra_avail += 1
+                    if ea.get("quote_spans"):
+                        extra_with_q += 1
+
+        if shard_changed:
+            cits_modified += shard_changed
+            shards_written += 1
+            if not dry_run:
+                atomic_write_json(sp, doc, trailing_newline=False)
+
+    return {
+        "shards_written": shards_written,
+        "cits_modified": cits_modified,
+        "prim_avail": prim_avail,
+        "prim_with_q": prim_with_q,
+        "prim_from_ov": prim_from_ov,
+        "extra_avail": extra_avail,
+        "extra_with_q": extra_with_q,
+        "diyuk_total": diyuk_total,
+        "diyuk_with_span": diyuk_with_span,
+        "diyuk_from_ov": diyuk_from_ov,
+        "by_mode": {k: dict(v) for k, v in sorted(by_mode.items())},
+    }
+
+
+def prepare_llm_batches(
+    *,
+    run_dir: Path,
+    maamarim_dir: Path = MAAMARIM_DIR,
+    overrides_path: Path = DEFAULT_OVERRIDES_PATH,
+    config: HighlightConfig = DEFAULT_CONFIG,
+) -> dict[str, Any]:
+    """Pack unmatched longer citations and unmatched diyuk phrases into <= 44.8 KB batches."""
+    run_dir.mkdir(parents=True, exist_ok=True)
+    for old_b in run_dir.glob("hlbatch_*.json"):
+        old_b.unlink()
+
+    overrides = load_overrides(overrides_path)
+    ov_entries = overrides.get("entries") or {}
+    items: list[dict[str, Any]] = []
+
+    for sp in _iter_shard_paths(maamarim_dir):
+        doc = json.loads(sp.read_text(encoding="utf-8"))
+        mid = str(doc.get("maamar_id") or "")
+        segs_by_idx = {s["seg_index"]: s for s in doc.get("segments") or []}
+        for cit in doc.get("citations") or []:
+            cid = str(cit.get("citation_id") or "")
+            raw_ex = cit.get("canonical_excerpt_he") or ""
+            if cit.get("source_text_available") is False or not raw_ex.strip():
+                continue
+            seg = segs_by_idx.get(cit.get("seg_index"))
+            seg_rt = (seg or {}).get("rashei_tevos")
+            mode = str(cit.get("citation_mode") or "")
+
+            # Primary anchor (index 0)
+            anc = cit.get("source_anchor") or {}
+            anc_text = anc.get("exact_text") or ""
+            anc_s = int(anc.get("char_start") or 0)
+            anc_e = int(anc.get("char_end") or 0)
+            ex_words = _count_non_paren_words(raw_ex)
+            an_words = len(anc_text.split())
+            det_q = find_quoted_spans(
+                raw_ex,
+                anc_text,
+                seg_rashei_tevos=seg_rt,
+                anchor_start=anc_s,
+                anchor_end=anc_e,
+                citation_mode=mode,
+                config=config,
+            )
+            need_q0 = (
+                not det_q
+                and ex_words >= config.min_excerpt_words
+                and (an_words / max(1, ex_words)) <= 0.78
+            )
+            dp = ((cit.get("diyuk_check") or {}).get("diyuk_phrase_he") or "").strip()
+            det_d = find_diyuk_span(raw_ex, dp, quote_spans=det_q) if dp else None
+            need_d0 = bool(dp and det_d is None)
+
+            fp0 = excerpt_fingerprint(raw_ex)
+            key0 = _override_key(mid, cid, 0)
+            ov0 = ov_entries.get(key0)
+            if isinstance(ov0, dict) and ov0.get("excerpt_sha256") == fp0:
+                if "quote_substrings" in ov0:
+                    need_q0 = False
+                if "diyuk_substring" in ov0:
+                    need_d0 = False
+
+            if need_q0 or need_d0:
+                items.append({
+                    "key": key0,
+                    "maamar_id": mid,
+                    "citation_id": cid,
+                    "anchor_idx": 0,
+                    "display_ref_he": cit.get("display_ref_he") or "",
+                    "citation_mode": mode,
+                    "anchor_text": anc_text,
+                    "anchor_expanded_he": expand_anchor_rashei_tevos(anc_text, seg_rt, anc_s, anc_e),
+                    "excerpt_he": raw_ex,
+                    "excerpt_sha256": fp0,
+                    "need_quote": need_q0,
+                    "need_diyuk": need_d0,
+                    "diyuk_phrase_he": dp if need_d0 else "",
+                })
+
+            # Extra anchors (index >= 1) with independent misses
+            for idx, ea in enumerate(cit.get("extra_anchors") or [], 1):
+                ea_ex = ea.get("excerpt_he") or raw_ex
+                if not ea_ex.strip():
+                    continue
+                ea_text = ea.get("exact_text") or ""
+                ea_s = int(ea.get("char_start") or 0)
+                ea_e = int(ea.get("char_end") or 0)
+                ea_ex_w = _count_non_paren_words(ea_ex)
+                ea_an_w = len(ea_text.split())
+                det_ea = find_quoted_spans(
+                    ea_ex,
+                    ea_text,
+                    seg_rashei_tevos=seg_rt,
+                    anchor_start=ea_s,
+                    anchor_end=ea_e,
+                    citation_mode=mode,
+                    config=config,
+                )
+                need_qe = (
+                    not det_ea
+                    and ea_ex_w >= config.min_excerpt_words
+                    and (ea_an_w / max(1, ea_ex_w)) <= 0.78
+                )
+                fp_e = excerpt_fingerprint(ea_ex)
+                key_e = _override_key(mid, cid, idx)
+                ov_e = ov_entries.get(key_e)
+                if isinstance(ov_e, dict) and ov_e.get("excerpt_sha256") == fp_e and "quote_substrings" in ov_e:
+                    need_qe = False
+                if need_qe:
+                    items.append({
+                        "key": key_e,
+                        "maamar_id": mid,
+                        "citation_id": cid,
+                        "anchor_idx": idx,
+                        "display_ref_he": cit.get("display_ref_he") or "",
+                        "citation_mode": mode,
+                        "anchor_text": ea_text,
+                        "anchor_expanded_he": expand_anchor_rashei_tevos(ea_text, seg_rt, ea_s, ea_e),
+                        "excerpt_he": ea_ex,
+                        "excerpt_sha256": fp_e,
+                        "need_quote": True,
+                        "need_diyuk": False,
+                        "diyuk_phrase_he": "",
+                    })
+
+    batches = pack_batches(
+        items,
+        target_bytes=36_000,
+        max_bytes=42_000,
+        hard_cap_bytes=44_800,
+        max_items=35,
+        min_tail_items=2,
+    )
+    batch_files: list[str] = []
+    for b_idx, batch in enumerate(batches, 1):
+        out_p = run_dir / f"hlbatch_{b_idx:03d}.json"
+        atomic_write_json(out_p, batch, trailing_newline=False)
+        batch_files.append(out_p.name)
+
+    return {
+        "total_items": len(items),
+        "quote_items": sum(1 for it in items if it["need_quote"]),
+        "diyuk_items": sum(1 for it in items if it["need_diyuk"]),
+        "batch_count": len(batches),
+        "batch_files": batch_files,
+    }
+
+
+def merge_llm_batches(
+    *,
+    run_dir: Path,
+    maamarim_dir: Path = MAAMARIM_DIR,
+    overrides_path: Path = DEFAULT_OVERRIDES_PATH,
+    issues_path: Path = DEFAULT_ISSUES_PATH,
+    config: HighlightConfig = DEFAULT_CONFIG,
+) -> dict[str, Any]:
+    """Validate `hlout_*.json` worker outputs and merge into `citation_highlight_overrides.json`."""
+    excerpts_by_key: dict[str, str] = {}
+    for sp in _iter_shard_paths(maamarim_dir):
+        doc = json.loads(sp.read_text(encoding="utf-8"))
+        mid = str(doc.get("maamar_id") or "")
+        for cit in doc.get("citations") or []:
+            cid = str(cit.get("citation_id") or "")
+            raw_ex = cit.get("canonical_excerpt_he") or ""
+            if raw_ex:
+                excerpts_by_key[_override_key(mid, cid, 0)] = raw_ex
+            for idx, ea in enumerate(cit.get("extra_anchors") or [], 1):
+                ea_ex = ea.get("excerpt_he") or raw_ex
+                if ea_ex:
+                    excerpts_by_key[_override_key(mid, cid, idx)] = ea_ex
+
+    overrides = load_overrides(overrides_path)
+    entries = overrides.setdefault("entries", {})
+    skips = SkipCounter("citation_highlighter_merge", logger=LOGGER)
+    out_files = sorted(run_dir.glob("hlout_*.json"))
+    gate(bool(out_files), "citation_highlighter", "missing_hlout", f"No hlout_*.json files found in {run_dir}")
+
+    processed = 0
+    accepted_quotes = 0
+    empty_quotes = 0
+    accepted_diyuks = 0
+    rejected_quotes = 0
+    rejected_diyuks = 0
+
+    for of in out_files:
+        rows = json.loads(of.read_text(encoding="utf-8"))
+        gate(isinstance(rows, list), "citation_highlighter", "invalid_hlout_shape", f"{of.name} must be a JSON array")
+        for row in rows:
+            if not isinstance(row, dict):
+                skips.add("non_dict_row", example=of.name)
+                continue
+            key = str(row.get("key") or "")
+            excerpt = excerpts_by_key.get(key)
+            if not excerpt:
+                skips.add("unknown_key", example=key)
+                continue
+            fp = excerpt_fingerprint(excerpt)
+            if row.get("excerpt_sha256") != fp:
+                skips.add("stale_fingerprint", example=key)
+                continue
+
+            processed += 1
+            entry = dict(entries.get(key) or {})
+            entry["excerpt_sha256"] = fp
+            entry["source"] = "llm_flash"
+
+            if "quote_substrings" in row and isinstance(row["quote_substrings"], list):
+                raw_subs = [str(s) for s in row["quote_substrings"] if isinstance(s, str) and s.strip()]
+                if not raw_subs:
+                    entry["quote_substrings"] = []
+                    empty_quotes += 1
+                else:
+                    spans, q_errs = resolve_substrings_to_spans(
+                        excerpt, raw_subs, config=config, enforce_long_gate=True
+                    )
+                    if spans:
+                        entry["quote_substrings"] = [excerpt[s:e] for s, e in spans]
+                        accepted_quotes += 1
+                    else:
+                        rejected_quotes += 1
+                        skips.add("rejected_quote", example=f"{key}: {','.join(q_errs)}")
+                        record_pipeline_issue(
+                            "citation_highlighter",
+                            "rejected_llm_quote",
+                            f"Rejected quote substrings for {key}: {q_errs}",
+                            log_path=issues_path,
+                            key=key,
+                            errors=q_errs,
+                        )
+                        entry.setdefault("quote_substrings", [])
+
+            if "diyuk_substring" in row and isinstance(row["diyuk_substring"], str):
+                raw_d = row["diyuk_substring"].strip()
+                if not raw_d:
+                    entry["diyuk_substring"] = ""
+                else:
+                    d_sp, d_err = resolve_diyuk_substring(excerpt, raw_d)
+                    if d_sp is not None:
+                        entry["diyuk_substring"] = excerpt[d_sp[0] : d_sp[1]]
+                        accepted_diyuks += 1
+                    else:
+                        rejected_diyuks += 1
+                        skips.add("rejected_diyuk", example=f"{key}: {d_err}")
+                        record_pipeline_issue(
+                            "citation_highlighter",
+                            "rejected_llm_diyuk",
+                            f"Rejected diyuk substring for {key}: {d_err}",
+                            log_path=issues_path,
+                            key=key,
+                            error=d_err,
+                        )
+                        entry.setdefault("diyuk_substring", "")
+
+            entries[key] = entry
+
+    skips.log_summary()
+    skips.flush(stage="citation_highlighter", code="merge_skips", log_path=issues_path)
+    atomic_write_json(overrides_path, overrides, sort_keys=True, trailing_newline=False)
+
+    return {
+        "out_files": len(out_files),
+        "processed": processed,
+        "accepted_quotes": accepted_quotes,
+        "empty_quotes": empty_quotes,
+        "rejected_quotes": rejected_quotes,
+        "accepted_diyuks": accepted_diyuks,
+        "rejected_diyuks": rejected_diyuks,
+        "total_override_entries": len(entries),
+    }
+
+
+def _run_self_test() -> int:
+    """Offline deterministic sanity tests (invoked without -O via test_selftests_bridge.py)."""
+    # 1. Short excerpt skipped
+    short_ex = "וַיְכֻלּ֛וּ הַשָּׁמַ֥יִם וְהָאָ֖רֶץ וְכׇל־צְבָאָֽם׃"
+    assert find_quoted_spans(short_ex, "ויכלו השמים וגו'", citation_mode="direct_quote") == []
+
+    # 2. Whole-excerpt skipped
+    sforno_ex = (
+        "וַיִּשְׂאוּ בְנֵי יִשְׂרָאֵל. שֶׁהָיוּ צְרִיכִים מִכָּאן וָאֵילָךְ לִהְיוֹתָם עִם בְּנֵי יִשְׂרָאֵל "
+        "לְהִשְׂתָּרֵר עִם אֱלֹהִים וְעִם אֲנָשִׁים הַמִּתְקוֹמְמִים בְּלֶכְתָּם עַתָּה אֶל אַדְמַת נֵכָר."
+    )
+    sforno_anc = (
+        'הספורנו בפרשת ויגש מ"ו פסוק ה\' וישאו בני ישראל, שהיו צריכין מכאן ואילך להיותם '
+        'עם בני ישראל להשתרר עם אלקים ועם אנשים המתקוממים בלכתם עתה אל אדמת נכר עכ"ל'
+    )
+    assert find_quoted_spans(sforno_ex, sforno_anc, citation_mode="direct_quote") == []
+
+    # 3. Jeremiah 2:2 typo (לכחך/לכתך) + maqaf
+    jer_ex = (
+        "הָלֹ֡ךְ וְֽקָרָ֩אתָ֩ בְאׇזְנֵ֨י יְרוּשָׁלַ֜͏ִם לֵאמֹ֗ר כֹּ֚ה אָמַ֣ר יְהֹוָ֔ה "
+        "זָכַ֤רְתִּי לָךְ֙ חֶ֣סֶד נְעוּרַ֔יִךְ אַהֲבַ֖ת כְּלוּלֹתָ֑יִךְ לֶכְתֵּ֤ךְ אַֽחֲרַי֙ בַּמִּדְבָּ֔ר בְּאֶ֖רֶץ לֹ֥א זְרוּעָֽה׃"
+    )
+    jer_sp = find_quoted_spans(jer_ex, "זכרתי לך חסד נעוריך אהבת כלילותיך לכחך אחרי במדבר בארץ לא זרועה", citation_mode="direct_quote")
+    assert len(jer_sp) == 1
+    assert jer_ex[jer_sp[0][0] : jer_sp[0][1]].startswith("זָכַ֤רְתִּי")
+
+    # 4. RT expansion inside anchor
+    ber_ex = (
+        "חַיָּב אָדָם לְבָרֵךְ עַל הָרָעָה כְּשֵׁם שֶׁהוּא מְבָרֵךְ עַל הַטּוֹבָה, שֶׁנֶּאֱמַר (דברים ו) "
+        "וְאָהַבְתָּ אֵת יְיָ אֱלֹהֶיךָ בְּכָל לְבָבְךָ וּבְכָל נַפְשְׁךָ וּבְכָל מְאֹדֶךָ. בְּכָל לְבָבְךָ, "
+        "בִּשְׁנֵי יְצָרֶיךָ, בְּיֵצֶר טוֹב וּבְיֵצֶר רָע. וּבְכָל נַפְשְׁךָ, אֲפִלּוּ הוּא נוֹטֵל אֶת נַפְשֶׁךָ."
+    )
+    rt = [
+        {"char_start": 94, "char_end": 98, "abbr": 'יצ"ט', "expanded_he": "יצר טוב"},
+        {"char_start": 99, "char_end": 105, "abbr": 'ויצה"ר', "expanded_he": "ויצר הרע"},
+    ]
+    ber_sp = find_quoted_spans(
+        ber_ex, 'דלבבכם הפירוש שני לבבות יצ"ט ויצה"ר', seg_rashei_tevos=rt, anchor_start=70, anchor_end=105, citation_mode="paraphrase"
+    )
+    assert len(ber_sp) == 1 and ber_ex[ber_sp[0][0] : ber_sp[0][1]] == "בִּשְׁנֵי יְצָרֶיךָ, בְּיֵצֶר טוֹב וּבְיֵצֶר רָע"
+
+    # 5. Keri/Ketiv bracket balancing & false-positive defense
+    esther_ex = (
+        "קִיְּמ֣וּ (וקבל) [וְקִבְּל֣וּ] הַיְּהוּדִים֩ ׀ עֲלֵיהֶ֨ם ׀ וְעַל־זַרְעָ֜ם וְעַ֨ל כׇּל־הַנִּלְוִ֤ים "
+        "עֲלֵיהֶם֙ וְלֹ֣א יַעֲב֔וֹר לִהְי֣וֹת עֹשִׂ֗ים אֵ֣ת שְׁנֵ֤י הַיָּמִים֙ הָאֵ֔לֶּה כִּכְתָבָ֖ם וְכִזְמַנָּ֑ם בְּכׇל־שָׁנָ֖ה וְשָׁנָֽה׃"
+    )
+    est_sp = find_quoted_spans(esther_ex, "קיימו וקבלו", citation_mode="direct_quote")
+    assert len(est_sp) == 1 and esther_ex[est_sp[0][0] : est_sp[0][1]] == "קִיְּמ֣וּ (וקבל) [וְקִבְּל֣וּ]"
+
+    ran_ex = (
+        "שתי נרות מזרחיים דולקין מדשן את המזרחי ומניח את המערבי דולק שממנו מדליק את המנורה בין הערבים "
+        "מצאו שכבה מדשנו ומדליקו ממזבח העולה, והילכך לעולם נר מערבי דולק להדליק ממנו האחרים כמו בין הערבים שהי' עושה בשעת הנס."
+    )
+    assert find_quoted_spans(ran_ex, "מדברי הר\"ן הי' דולק והולך לעולם", citation_mode="paraphrase") == []
+
+    # 6. Upgraded diyuk tests
+    rashi_ex = "מעמק חברון. וַהֲלֹא חֶבְרוֹן בָּהָר, אֶלָּא מֵעֵצָה עֲמֻקָּה שֶׁל אוֹתוֹ צַדִּיק"
+    d_rashi = find_diyuk_span(rashi_ex, "לשון עצה העמוקה")
+    assert d_rashi is not None and rashi_ex[d_rashi[0] : d_rashi[1]] == "מֵעֵצָה עֲמֻקָּה"
+
+    sof_ex = "וכל שמונת ימי חנוכה הנרות האלו קודש ואין לנו רשות להשתמש בהן"
+    d_sof = find_diyuk_span(sof_ex, "קודש ולא קדושים")
+    assert d_sof is not None and sof_ex[d_sof[0] : d_sof[1]] == "קודש"
+
+    sa_ex = 'בכ"ה בכסליו (מתחילים) שמונת ימי חנוכה ואסורים בהספד ותענית'
+    d_sa = find_diyuk_span(sa_ex, "תוספת תיבת מתחילין")
+    assert d_sa is not None and sa_ex[d_sa[0] : d_sa[1]] == "מתחילים"
+
+    # 7. Verbatim substring resolver
+    spans, errs = resolve_substrings_to_spans(jer_ex, ["זָכַ֤רְתִּי לָךְ֙ חֶ֣סֶד נְעוּרַ֔יִךְ"])
+    assert not errs and len(spans) == 1
+    print("citation_highlighter self-test passed!")
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Precompute quoted-phrase and diyuk spans on Shem MiShmuel citations.")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--apply-corpus", action="store_true", help="Compute and persist spans onto data/maamarim/**/*.json")
+    mode.add_argument("--prepare-llm-batches", action="store_true", help="Write hlbatch_*.json into --run-dir")
+    mode.add_argument("--merge-llm-batches", action="store_true", help="Merge hlout_*.json from --run-dir into overrides")
+    mode.add_argument("--self-test", action="store_true", help="Run offline deterministic unit checks")
+    parser.add_argument("--run-dir", type=Path, help="Explicit run directory (required for prepare/merge)")
+    parser.add_argument("--dry-run", action="store_true", help="For --apply-corpus: compute stats without writing shards")
+    args = parser.parse_args()
+
+    if args.self_test:
+        return _run_self_test()
+
+    if args.prepare_llm_batches or args.merge_llm_batches:
+        if not args.run_dir:
+            parser.error("--run-dir is required for --prepare-llm-batches and --merge-llm-batches")
+        run_dir = args.run_dir if args.run_dir.is_absolute() else (ROOT / args.run_dir)
+        if args.prepare_llm_batches:
+            summary = prepare_llm_batches(run_dir=run_dir)
+            print("Prepared LLM batches:", json.dumps(summary, ensure_ascii=False))
+            return 0
+        summary = merge_llm_batches(run_dir=run_dir)
+        print("Merged LLM batches:", json.dumps(summary, ensure_ascii=False))
+        return 0
+
+    if args.apply_corpus:
+        summary = apply_corpus(dry_run=args.dry_run)
+        print("Applied citation highlight spans:", json.dumps(summary, ensure_ascii=False, indent=2))
+        return 0
+
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

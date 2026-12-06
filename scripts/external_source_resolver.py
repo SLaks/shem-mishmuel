@@ -46,6 +46,7 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import citation_highlighter as ch  # noqa: E402
 import citation_zone_matcher as czm  # noqa: E402
 import fetch_tanach_and_refs as ftr  # noqa: E402
 import hebrew_ref_data as hrd  # noqa: E402
@@ -3042,6 +3043,7 @@ def run_apply(shard_docs: dict[str, dict[str, Any]], items: list[dict[str, Any]]
                         "ngram_jaccard_overlap": round(float(res.get("overlap", 0.85)), 3),
                     }
                     aud["verdict"] = "accepted"
+                ch.annotate_citation(cit, segs_by_idx.get(cit["seg_index"]), maamar_id=mid)
                 changed_mids.add(mid)
                 promoted.append(
                     {
@@ -3072,6 +3074,7 @@ def run_apply(shard_docs: dict[str, dict[str, Any]], items: list[dict[str, Any]]
                         "anchor_substring_exact": True,
                         "ngram_jaccard_overlap": 0.0,
                     }
+                ch.annotate_citation(cit, segs_by_idx.get(cit["seg_index"]), maamar_id=mid)
                 changed_mids.add(mid)
                 extra_meta_by_cid[cid] = {
                     "requested_refs": req_refs or ([sref] if sref else []),

@@ -411,5 +411,43 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     expect(composedText).toContain("רבת את ריבם");
     expect(composedText).toContain("דנת את דינם");
     expect(composedText).not.toContain("גבורים ביד חלשים");
+
+    // Precomputed quote + upgraded diyuk highlight on Rashi Gen 37:14:1 (vayeshev-5673-04 footnote=2)
+    const v5673 = loadMaamar("vayeshev-5673-04");
+    await page.goto("/maamar/vayeshev-5673-04?footnote=2");
+    await waitForReaderReady(page, v5673.title.header_he);
+
+    const rashiDrawer = page.getByRole("dialog", {
+      name: /עיין בפנים: רש["״]י על בראשית ל״ז:י״ד:א׳/,
+    });
+    await expect(rashiDrawer).toBeVisible({ timeout: 15_000 });
+    await expect(
+      rashiDrawer.getByText(v5673.citations[1].canonical_excerpt_he)
+    ).toBeVisible();
+
+    const rashiMarks = rashiDrawer.locator("mark");
+    expect(await rashiMarks.count()).toBeGreaterThanOrEqual(2);
+    const rashiDiyukText = stripNk(await rashiMarks.first().innerText());
+    expect(rashiDiyukText).toContain("מעצה עמקה");
+    const rashiAllMarks = stripNk((await rashiMarks.allInnerTexts()).join(""));
+    expect(rashiAllMarks).toContain("כי גר יהיה זרעך");
+    expect(rashiAllMarks).not.toContain("והלא חברון בהר");
+
+    // Semantic paraphrase precomputed via 1-wave flash pass: Yerushalmi Megillah 1:5:4
+    const ch5672 = loadMaamar("chanukah-5672-04");
+    const yerIdx =
+      ch5672.citations.findIndex((c) => c.citation_id === "cit-chanukah-5672-04-s02-16") + 1;
+    expect(yerIdx).toBeGreaterThan(0);
+    await page.goto(`/maamar/chanukah-5672-04?footnote=${yerIdx}`);
+    await waitForReaderReady(page, ch5672.title.header_he);
+
+    const yerDrawer = page.getByRole("dialog", {
+      name: /עיין בפנים: ירושלמי מגילה א׳:ה׳:ד׳/,
+    });
+    await expect(yerDrawer).toBeVisible({ timeout: 15_000 });
+    const yerMarks = yerDrawer.locator("mark");
+    await expect(yerMarks).toHaveCount(1);
+    const yerMarkText = stripNk(await yerMarks.first().innerText());
+    expect(yerMarkText).toContain("המגילה הזאת נאמרה למשה מסיני");
   });
 });
