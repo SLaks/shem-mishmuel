@@ -114,6 +114,7 @@ const state = {
   activeView: "reader",
   tocAxis: "parsha",
   tocQuery: "",
+  collapsedTocGroups: new Set(),
   studyMode: "elucidated", // "elucidated" | "pure" | "kinyan"
   showNikud: savedNikud,
   showPunct: savedPunct,
@@ -2015,6 +2016,8 @@ function openMobileToc({ focusTarget = "close" } = {}) {
   }
   if (state.toc && !document.getElementById("toc-tree")?.children.length) {
     renderToc();
+  } else {
+    syncTocStickyOffsets();
   }
 
   if (sidebar) sidebar.classList.add("open");
@@ -3103,12 +3106,75 @@ function renderMaamarLinkHtml(entry) {
   `;
 }
 
+const TOC_CHEVRON_SVG =
+  '<svg class="toc-collapse-chevron" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function renderTocSectionBlock({ key, title, badgeText, bodyHtml, dirAttr, isSearchActive }) {
+  const collapsed = !isSearchActive && state.collapsedTocGroups.has(key);
+  return `
+    <div class="toc-section-block${collapsed ? " collapsed" : ""}">
+      <button
+        type="button"
+        class="toc-section-header"
+        ${dirAttr}
+        data-toc-collapse="${esc(key)}"
+        aria-expanded="${collapsed ? "false" : "true"}"
+      >
+        <span class="toc-header-main" ${dirAttr}>
+          ${TOC_CHEVRON_SVG}
+          <span class="toc-header-title" ${dirAttr}>${esc(title)}</span>
+        </span>
+        <span class="toc-count-badge" ${dirAttr}>${esc(badgeText)}</span>
+      </button>
+      <div class="toc-section-body"${collapsed ? " hidden" : ""}>
+        ${bodyHtml}
+      </div>
+    </div>
+  `;
+}
+
+function renderTocYearGroup({ key, title, eraShort, itemsHtml, dirAttr, isSearchActive }) {
+  const collapsed = !isSearchActive && state.collapsedTocGroups.has(key);
+  return `
+    <div class="toc-year-group${collapsed ? " collapsed" : ""}">
+      <button
+        type="button"
+        class="toc-year-title toc-year-toggle"
+        ${dirAttr}
+        data-toc-collapse="${esc(key)}"
+        aria-expanded="${collapsed ? "false" : "true"}"
+      >
+        <span class="toc-header-main" ${dirAttr}>
+          ${TOC_CHEVRON_SVG}
+          <span class="toc-header-title" ${dirAttr}>${esc(title)}</span>
+        </span>
+        <span class="era-tag" ${dirAttr}>${esc(eraShort)}</span>
+      </button>
+      <div class="toc-year-body"${collapsed ? " hidden" : ""}>
+        ${itemsHtml}
+      </div>
+    </div>
+  `;
+}
+
+function syncTocStickyOffsets() {
+  const tree = document.getElementById("toc-tree");
+  if (!tree) return;
+  tree.querySelectorAll(".toc-section-block").forEach((block) => {
+    const header = block.querySelector(":scope > .toc-section-header");
+    if (header && header.offsetHeight > 0) {
+      block.style.setProperty("--toc-section-header-h", `${header.offsetHeight}px`);
+    }
+  });
+}
+
 function renderToc() {
   const container = document.getElementById("toc-tree");
   if (!container || !state.toc) return;
   const dict = t();
   const dirAttr = uiDirAttr();
   const q = state.tocQuery.trim();
+  const isSearchActive = Boolean(q);
   let html = "";
   const lastRead = getLastRead();
   if (!q && lastRead && lastRead.maamarId && lastRead.maamarId !== state.currentMaamarId && state.tocById[lastRead.maamarId]) {
@@ -3135,27 +3201,24 @@ function renderToc() {
           const eraShort = isEn()
             ? eraLabelUi(yr.historical_era, yr.era_label_he)
             : yr.era_label_he.split("–")[0];
-          yearsHtml += `
-            <div class="toc-year-group">
-              <div class="toc-year-title" ${dirAttr}>
-                <span ${dirAttr}>${esc(dict.tocYearPrefix(yr.year_he, yr.year_numeric))}</span>
-                <span class="era-tag" ${dirAttr}>${esc(eraShort)}</span>
-              </div>
-              ${matching.map(renderMaamarLinkHtml).join("")}
-            </div>
-          `;
+          yearsHtml += renderTocYearGroup({
+            key: `yr:parsha:${sec.section_id}:${yr.year_numeric}`,
+            title: dict.tocYearPrefix(yr.year_he, yr.year_numeric),
+            eraShort,
+            itemsHtml: matching.map(renderMaamarLinkHtml).join(""),
+            dirAttr,
+            isSearchActive,
+          });
         }
         if (secItemsCount > 0) {
-          const secHeading = sectionTitleUi(sec.section_id, sec.title_he);
-          html += `
-            <div class="toc-section-block">
-              <div class="toc-section-header" ${dirAttr}>
-                <span ${dirAttr}>${esc(secHeading)}</span>
-                <span class="toc-count-badge" ${dirAttr}>${esc(dict.tocCountMaamarim(secItemsCount))}</span>
-              </div>
-              ${yearsHtml}
-            </div>
-          `;
+          html += renderTocSectionBlock({
+            key: `sec:parsha:${sec.section_id}`,
+            title: sectionTitleUi(sec.section_id, sec.title_he),
+            badgeText: dict.tocCountMaamarim(secItemsCount),
+            bodyHtml: yearsHtml,
+            dirAttr,
+            isSearchActive,
+          });
         }
       }
     }
@@ -3168,18 +3231,20 @@ function renderToc() {
       const yearSub = isEn()
         ? HISTORICAL_NOTES_EN[cy.year_numeric] || eraLabelUi(cy.historical_era, cy.historical_note_he)
         : cy.historical_note_he;
-      html += `
-        <div class="toc-section-block">
-          <div class="toc-section-header" ${dirAttr}>
-            <span ${dirAttr}>${esc(dict.tocYearPrefix(cy.year_he, cy.year_numeric))}</span>
-            <span class="toc-count-badge" ${dirAttr}>${esc(dict.tocCountMaamarim(matching.length))}</span>
-          </div>
-          <div class="toc-year-title" ${dirAttr}>
-            <span class="era-tag" ${dirAttr}>${esc(yearSub)}</span>
-          </div>
-          ${matching.map(renderMaamarLinkHtml).join("")}
+      const bodyHtml = `
+        <div class="toc-year-title" ${dirAttr}>
+          <span class="era-tag" ${dirAttr}>${esc(yearSub)}</span>
         </div>
+        ${matching.map(renderMaamarLinkHtml).join("")}
       `;
+      html += renderTocSectionBlock({
+        key: `sec:year:${cy.year_numeric}`,
+        title: dict.tocYearPrefix(cy.year_he, cy.year_numeric),
+        badgeText: dict.tocCountMaamarim(matching.length),
+        bodyHtml,
+        dirAttr,
+        isSearchActive,
+      });
     }
   } else if (state.tocAxis === "occasions") {
     for (const bucket of state.toc.special_occasions_index || []) {
@@ -3190,38 +3255,40 @@ function renderToc() {
       const enBucket = OCCASION_BUCKET_LABELS_EN[bucket.bucket_id];
       const bTitle = isEn() && enBucket ? enBucket.label : bucket.label_he;
       const bDesc = isEn() && enBucket ? enBucket.desc : bucket.description_he;
-      html += `
-        <div class="toc-section-block">
-          <div class="toc-section-header" ${dirAttr}>
-            <span ${dirAttr}>${esc(bTitle)}</span>
-            <span class="toc-count-badge" ${dirAttr}>${esc(dict.tocCountMaamarim(matching.length))}</span>
-          </div>
-          <div class="toc-year-title" ${dirAttr}>
-            <span class="era-tag" ${dirAttr}>${esc(bDesc)}</span>
-          </div>
-          ${
-            matching.length
-              ? matching.map(renderMaamarLinkHtml).join("")
-              : `<div ${dirAttr} style="padding:0.65rem 0.85rem;font-size:0.78rem;color:var(--ink-muted);">${esc(dict.tocFutureParshiyos)}</div>`
-          }
+      const bodyHtml = `
+        <div class="toc-year-title" ${dirAttr}>
+          <span class="era-tag" ${dirAttr}>${esc(bDesc)}</span>
         </div>
+        ${
+          matching.length
+            ? matching.map(renderMaamarLinkHtml).join("")
+            : `<div ${dirAttr} style="padding:0.65rem 0.85rem;font-size:0.78rem;color:var(--ink-muted);">${esc(dict.tocFutureParshiyos)}</div>`
+        }
       `;
+      html += renderTocSectionBlock({
+        key: `sec:occasions:${bucket.bucket_id}`,
+        title: bTitle,
+        badgeText: dict.tocCountMaamarim(matching.length),
+        bodyHtml,
+        dirAttr,
+        isSearchActive,
+      });
     }
   } else {
     const matching = state.flatTocList.filter((m) => matchesTocQuery(m, q));
-    html = `
-      <div class="toc-section-block">
-        <div class="toc-section-header" ${dirAttr}>
-          <span ${dirAttr}>${esc(dict.tocAllHeaders)}</span>
-          <span class="toc-count-badge" ${dirAttr}>${matching.length}</span>
-        </div>
-        ${matching.map(renderMaamarLinkHtml).join("")}
-      </div>
-    `;
+    html = renderTocSectionBlock({
+      key: "sec:headers:all",
+      title: dict.tocAllHeaders,
+      badgeText: String(matching.length),
+      bodyHtml: matching.map(renderMaamarLinkHtml).join(""),
+      dirAttr,
+      isSearchActive,
+    });
   }
 
   container.innerHTML =
     html || `<div ${dirAttr} style="padding:1.5rem;text-align:center;color:var(--ink-muted);">${esc(dict.tocNoMatches)}</div>`;
+  syncTocStickyOffsets();
 }
 
 /* ==========================================================================
@@ -6387,7 +6454,24 @@ function bindGlobalEvents() {
   document.getElementById("btn-close-toc")?.addEventListener("click", () => closeMobileToc({ restoreFocus: true }));
   document.getElementById("toc-backdrop")?.addEventListener("click", () => closeMobileToc({ restoreFocus: true }));
 
-  document.getElementById("toc-tree")?.addEventListener("click", (e) => {
+  const tocTreeEl = document.getElementById("toc-tree");
+  tocTreeEl?.addEventListener("click", (e) => {
+    const collapseBtn = e.target.closest?.("[data-toc-collapse]");
+    if (collapseBtn) {
+      const key = collapseBtn.dataset.tocCollapse;
+      const groupEl = collapseBtn.closest(".toc-year-group, .toc-section-block");
+      const bodyEl = groupEl?.querySelector(":scope > .toc-year-body, :scope > .toc-section-body");
+      if (key && groupEl && bodyEl) {
+        const willCollapse = !groupEl.classList.contains("collapsed");
+        if (willCollapse) state.collapsedTocGroups.add(key);
+        else state.collapsedTocGroups.delete(key);
+        groupEl.classList.toggle("collapsed", willCollapse);
+        collapseBtn.setAttribute("aria-expanded", willCollapse ? "false" : "true");
+        bodyEl.hidden = willCollapse;
+        if (!willCollapse) syncTocStickyOffsets();
+      }
+      return;
+    }
     if (
       e.defaultPrevented ||
       e.button !== 0 ||
@@ -6402,6 +6486,9 @@ function bindGlobalEvents() {
       closeMobileToc();
     }
   });
+  if (tocTreeEl && typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(() => syncTocStickyOffsets()).observe(tocTreeEl);
+  }
 
   document.querySelectorAll(".axis-tab").forEach((tab) => {
     tab.addEventListener("click", (e) => {

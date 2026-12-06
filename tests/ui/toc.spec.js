@@ -147,4 +147,99 @@ test.describe("Table of Contents, Axes, Search & Return Trail", () => {
     await waitForReaderReady(page, richMaamar.title.header_he);
     await expect(page).toHaveURL(new RegExp(`/maamar/${RICH_MAAMAR_ID}/5$`));
   });
+
+  test("collapses and expands ToC section and year headers, auto-expanding during search", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await waitForReaderReady(page, firstMaamar.title.header_he);
+
+    const toc = page.getByRole("complementary", { name: "תוכן העניינים" });
+    const firstSectionHeader = toc.locator(".toc-section-header").first();
+    const firstSectionBlock = toc.locator(".toc-section-block").first();
+    const firstLinkInSection = firstSectionBlock.locator(".toc-maamar-btn").first();
+
+    await expect(firstSectionHeader).toHaveAttribute("aria-expanded", "true");
+    await expect(firstLinkInSection).toBeVisible();
+
+    // Collapse the section
+    await firstSectionHeader.click();
+    await expect(firstSectionHeader).toHaveAttribute("aria-expanded", "false");
+    await expect(firstSectionBlock).toHaveClass(/collapsed/);
+    await expect(firstLinkInSection).toBeHidden();
+
+    // Searching auto-expands matching items without losing manual collapse state
+    const searchBox = toc.getByPlaceholder(/חיפוש בכותרת/);
+    await searchBox.fill(firstMaamar.title.header_he);
+    await expect(
+      toc.getByRole("link", { name: new RegExp(firstMaamar.title.header_he) })
+    ).toBeVisible();
+
+    // Clearing search restores the collapsed state
+    await searchBox.fill("");
+    await expect(firstSectionHeader).toHaveAttribute("aria-expanded", "false");
+    await expect(firstLinkInSection).toBeHidden();
+
+    // Expand section again
+    await firstSectionHeader.click();
+    await expect(firstSectionHeader).toHaveAttribute("aria-expanded", "true");
+    await expect(firstLinkInSection).toBeVisible();
+
+    // Collapse and expand an individual year subheader in parsha axis
+    const firstYearToggle = firstSectionBlock.locator(".toc-year-toggle").first();
+    const firstYearGroup = firstSectionBlock.locator(".toc-year-group").first();
+    const firstYearItem = firstYearGroup.locator(".toc-maamar-btn").first();
+
+    await expect(firstYearToggle).toHaveAttribute("aria-expanded", "true");
+    await firstYearToggle.click();
+    await expect(firstYearToggle).toHaveAttribute("aria-expanded", "false");
+    await expect(firstYearItem).toBeHidden();
+
+    await firstYearToggle.click();
+    await expect(firstYearToggle).toHaveAttribute("aria-expanded", "true");
+    await expect(firstYearItem).toBeVisible();
+  });
+
+  test("sticky-scrolls ToC section and year headers inside #toc-tree", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await waitForReaderReady(page, firstMaamar.title.header_he);
+
+    const tocTree = page.locator("#toc-tree");
+    const firstBlock = tocTree.locator(".toc-section-block").first();
+    const firstSectionHeader = firstBlock.locator(":scope > .toc-section-header");
+    const firstYearToggle = firstBlock.locator(".toc-year-toggle").first();
+
+    const scrollMetrics = await tocTree.evaluate((tree) => {
+      const block = tree.querySelector(".toc-section-block");
+      const secHeader = block?.querySelector(":scope > .toc-section-header");
+      const yearToggle = block?.querySelector(".toc-year-toggle");
+      if (!block || !secHeader || !yearToggle) return null;
+
+      // Scroll slightly into the first section so both headers stick
+      const scrollTarget = Math.min(180, Math.max(40, block.offsetHeight - 120));
+      tree.scrollTop = scrollTarget;
+
+      const treeRect = tree.getBoundingClientRect();
+      const secRect = secHeader.getBoundingClientRect();
+      const yearRect = yearToggle.getBoundingClientRect();
+      return {
+        scrollTop: tree.scrollTop,
+        secComputedPosition: getComputedStyle(secHeader).position,
+        yearComputedPosition: getComputedStyle(yearToggle).position,
+        treeTop: treeRect.top,
+        secTop: secRect.top,
+        secBottom: secRect.bottom,
+        yearTop: yearRect.top,
+      };
+    });
+
+    expect(scrollMetrics).not.toBeNull();
+    expect(scrollMetrics.scrollTop).toBeGreaterThan(0);
+    expect(scrollMetrics.secComputedPosition).toBe("sticky");
+    expect(scrollMetrics.yearComputedPosition).toBe("sticky");
+    expect(Math.abs(scrollMetrics.secTop - scrollMetrics.treeTop)).toBeLessThanOrEqual(2);
+    expect(Math.abs(scrollMetrics.yearTop - scrollMetrics.secBottom)).toBeLessThanOrEqual(2);
+  });
 });
