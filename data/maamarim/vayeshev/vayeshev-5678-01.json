@@ -3120,7 +3120,11 @@
       "diyuk_check": {
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "יַעֲקֹב לֵישֵׁב בְּשַׁלְוָה, קָפַץ"
+        "diyuk_phrase_he": "יַעֲקֹב לֵישֵׁב בְּשַׁלְוָה, קָפַץ",
+        "diyuk_span": [
+          444,
+          478
+        ]
       },
       "verification": {
         "status": "verified_exact",
@@ -3132,7 +3136,13 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+      "quote_spans": [
+        [
+          435,
+          505
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s04-02",
@@ -3163,7 +3173,13 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "quote_spans": [
+        [
+          20,
+          56
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s04-03",
@@ -3194,7 +3210,17 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Torat Emet 363",
-      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads"
+      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
+      "quote_spans": [
+        [
+          47,
+          130
+        ],
+        [
+          398,
+          443
+        ]
+      ]
     },
     {
       "citation_id": "cit-iv-vayeshev-5678-01-s05-01",
@@ -3256,7 +3282,11 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_he": "דקדוק לשון רוגזו של יוסף",
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "במדרש שלפנינו הסדר הוא מעשו מלבן ומדינה (ולא מלבן מעשו), והלשון היא ׳ויבא רגז, בא עלי רגזו של יוסף׳ בכתיב חסר (ולא ׳ויבוא עלי רוגז זה רוגזו של יוסף׳)."
+        "girsa_variant_note_he": "במדרש שלפנינו הסדר הוא מעשו מלבן ומדינה (ולא מלבן מעשו), והלשון היא ׳ויבא רגז, בא עלי רגזו של יוסף׳ בכתיב חסר (ולא ׳ויבוא עלי רוגז זה רוגזו של יוסף׳).",
+        "diyuk_span": [
+          543,
+          562
+        ]
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -3277,6 +3307,12 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
+      ],
+      "quote_spans": [
+        [
+          436,
+          562
+        ]
       ]
     },
     {
@@ -3318,6 +3354,12 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
+      ],
+      "quote_spans": [
+        [
+          102,
+          138
+        ]
       ]
     },
     {
@@ -3338,7 +3380,11 @@
       "diyuk_check": {
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": false,
-        "diyuk_phrase_he": "דקדוק לשון להשלים"
+        "diyuk_phrase_he": "דקדוק לשון להשלים",
+        "diyuk_span": [
+          389,
+          401
+        ]
       },
       "verification": {
         "status": "verified_exact",
@@ -3366,6 +3412,12 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
+      ],
+      "quote_spans": [
+        [
+          242,
+          558
+        ]
       ]
     },
     {
@@ -3402,37 +3454,79 @@
         {
           "char_start": 299,
           "char_end": 311,
-          "exact_text": "גר יהי' זרעך"
+          "exact_text": "גר יהי' זרעך",
+          "quote_spans": [
+            [
+              43,
+              68
+            ]
+          ]
         },
         {
           "char_start": 360,
           "char_end": 390,
-          "exact_text": "בארץ לא להם, ועבדום, וענו אותם"
+          "exact_text": "בארץ לא להם, ועבדום, וענו אותם",
+          "quote_spans": [
+            [
+              69,
+              120
+            ]
+          ]
         },
         {
           "char_start": 412,
           "char_end": 424,
-          "exact_text": "גר יהי' זרעך"
+          "exact_text": "גר יהי' זרעך",
+          "quote_spans": [
+            [
+              43,
+              68
+            ]
+          ]
         },
         {
           "char_start": 431,
           "char_end": 442,
-          "exact_text": "בארץ לא להם"
+          "exact_text": "בארץ לא להם",
+          "quote_spans": [
+            [
+              69,
+              91
+            ]
+          ]
         },
         {
           "char_start": 586,
           "char_end": 611,
-          "exact_text": "ועבדום, רביעית וענו אותם]"
+          "exact_text": "ועבדום, רביעית וענו אותם]",
+          "quote_spans": [
+            [
+              92,
+              120
+            ]
+          ]
         },
         {
           "char_start": 705,
           "char_end": 721,
-          "exact_text": "ועבדום וענו אותם"
+          "exact_text": "ועבדום וענו אותם",
+          "quote_spans": [
+            [
+              92,
+              120
+            ]
+          ]
         },
         {
           "char_start": 771,
           "char_end": 799,
-          "exact_text": "בארץ לא להם ועבדום וענו אותם"
+          "exact_text": "בארץ לא להם ועבדום וענו אותם",
+          "quote_spans": [
+            [
+              69,
+              120
+            ]
+          ]
         }
       ],
       "cited_via": [
@@ -3443,6 +3537,12 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
+      ],
+      "quote_spans": [
+        [
+          92,
+          120
+        ]
       ]
     },
     {
@@ -3503,7 +3603,13 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          103,
+          162
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s07-02",
@@ -3534,7 +3640,13 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          0,
+          29
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s08-01",
@@ -3597,7 +3709,13 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org"
+      "source_version_url": "http://sefaria.org",
+      "quote_spans": [
+        [
+          28,
+          129
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s08-03",
@@ -3628,7 +3746,13 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          0,
+          26
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s08-04",
@@ -3659,7 +3783,13 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Sefer Etz Chaim",
-      "source_version_url": "http://www.hebrew.grimoar.cz/vital/ec_chajim.htm"
+      "source_version_url": "http://www.hebrew.grimoar.cz/vital/ec_chajim.htm",
+      "quote_spans": [
+        [
+          68,
+          88
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s09-01",
@@ -3690,7 +3820,13 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          69,
+          113
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s09-02",
@@ -3721,7 +3857,17 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
+      "quote_spans": [
+        [
+          140,
+          164
+        ],
+        [
+          487,
+          502
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s09-03",
@@ -3812,7 +3958,13 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org"
+      "source_version_url": "http://sefaria.org",
+      "quote_spans": [
+        [
+          68,
+          119
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s09-07",
@@ -3843,7 +3995,13 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          50,
+          117
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s11-01",
@@ -3874,7 +4032,13 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "quote_spans": [
+        [
+          316,
+          351
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s11-02",
@@ -3905,7 +4069,13 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          69,
+          91
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s11-03",
@@ -3936,7 +4106,13 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          50,
+          81
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s11-04",
@@ -3967,7 +4143,13 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org"
+      "source_version_url": "http://sefaria.org",
+      "quote_spans": [
+        [
+          225,
+          238
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s11-05",
@@ -4029,7 +4211,13 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          0,
+          26
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s12-01",
@@ -4060,7 +4248,13 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "quote_spans": [
+        [
+          59,
+          112
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s12-02",
@@ -4091,7 +4285,13 @@
       "source_license": "CC-BY",
       "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
       "source_version_title": "Pesikta de Rav Kahana according to an Oxford manuscript, Dov Mandelbaum ed., N.Y. 1987",
-      "source_version_url": "https://beta.nli.org.il/he/books/NNL_ALEPH002042999/NLI"
+      "source_version_url": "https://beta.nli.org.il/he/books/NNL_ALEPH002042999/NLI",
+      "quote_spans": [
+        [
+          65,
+          101
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s12-03",
@@ -4184,7 +4384,13 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "quote_spans": [
+        [
+          200,
+          228
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s13-01",
@@ -4263,6 +4469,12 @@
           "source_provider": "unavailable",
           "unresolved_source_id": "unres-cit-vayeshev-5678-01-s13-01"
         }
+      ],
+      "quote_spans": [
+        [
+          26,
+          44
+        ]
       ]
     },
     {
@@ -4294,7 +4506,13 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
+      "quote_spans": [
+        [
+          256,
+          269
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s13-04",
@@ -4325,7 +4543,13 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
+      "quote_spans": [
+        [
+          64,
+          93
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s14-01",
@@ -4361,13 +4585,35 @@
         {
           "char_start": 699,
           "char_end": 718,
-          "exact_text": "כל מה שלמד משם ועבר"
+          "exact_text": "כל מה שלמד משם ועבר",
+          "quote_spans": [
+            [
+              90,
+              125
+            ]
+          ]
         },
         {
           "char_start": 796,
           "char_end": 814,
-          "exact_text": "בלשון \"כל\" מה שלמד"
+          "exact_text": "בלשון \"כל\" מה שלמד",
+          "quote_spans": [
+            [
+              90,
+              109
+            ]
+          ]
         }
+      ],
+      "quote_spans": [
+        [
+          0,
+          8
+        ],
+        [
+          90,
+          135
+        ]
       ]
     },
     {
@@ -4399,7 +4645,13 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org"
+      "source_version_url": "http://sefaria.org",
+      "quote_spans": [
+        [
+          296,
+          358
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s14-03",
@@ -4437,6 +4689,12 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
+      ],
+      "quote_spans": [
+        [
+          488,
+          521
+        ]
       ]
     },
     {
@@ -4477,6 +4735,12 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
+      ],
+      "quote_spans": [
+        [
+          66,
+          90
+        ]
       ]
     },
     {
@@ -4517,6 +4781,12 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
+      ],
+      "quote_spans": [
+        [
+          0,
+          29
+        ]
       ]
     },
     {
@@ -4588,7 +4858,13 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "quote_spans": [
+        [
+          429,
+          482
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s15-01",
@@ -4619,7 +4895,17 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org"
+      "source_version_url": "http://sefaria.org",
+      "quote_spans": [
+        [
+          56,
+          71
+        ],
+        [
+          232,
+          315
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s15-02",
@@ -4682,7 +4968,13 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
+      "quote_spans": [
+        [
+          56,
+          180
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s15-04",
@@ -4713,7 +5005,13 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          0,
+          37
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s15-05",
@@ -4744,7 +5042,13 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          49,
+          79
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s16-01",
@@ -4806,7 +5110,13 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          92,
+          120
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s16-03",
@@ -4826,7 +5136,11 @@
       "diyuk_check": {
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "לשון קפץ עליו רוגזו"
+        "diyuk_phrase_he": "לשון קפץ עליו רוגזו",
+        "diyuk_span": [
+          339,
+          359
+        ]
       },
       "verification": {
         "status": "verified_exact",
@@ -4847,6 +5161,12 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
+      ],
+      "quote_spans": [
+        [
+          339,
+          371
+        ]
       ]
     },
     {
@@ -4887,6 +5207,12 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
+      ],
+      "quote_spans": [
+        [
+          77,
+          119
+        ]
       ]
     },
     {
@@ -4923,8 +5249,20 @@
         {
           "char_start": 149,
           "char_end": 165,
-          "exact_text": "לעשות צרכיו נכנס"
+          "exact_text": "לעשות צרכיו נכנס",
+          "quote_spans": [
+            [
+              297,
+              323
+            ]
+          ]
         }
+      ],
+      "quote_spans": [
+        [
+          297,
+          323
+        ]
       ]
     },
     {
@@ -4987,7 +5325,13 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "quote_spans": [
+        [
+          200,
+          228
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s17-05",
@@ -5019,7 +5363,13 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "quote_spans": [
+        [
+          315,
+          380
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s17-07",
@@ -5050,7 +5400,13 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          77,
+          128
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s17-08",
@@ -5081,7 +5437,13 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "quote_spans": [
+        [
+          71,
+          94
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s17-09",
@@ -5144,7 +5506,13 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "quote_spans": [
+        [
+          0,
+          164
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s17-11",
@@ -5176,7 +5544,21 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "quote_spans": [
+        [
+          13,
+          27
+        ],
+        [
+          147,
+          224
+        ],
+        [
+          362,
+          438
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s18-01",
@@ -5212,28 +5594,64 @@
         {
           "char_start": 203,
           "char_end": 220,
-          "exact_text": "ועבדום, וענו אותם"
+          "exact_text": "ועבדום, וענו אותם",
+          "quote_spans": [
+            [
+              92,
+              120
+            ]
+          ]
         },
         {
           "char_start": 239,
           "char_end": 250,
-          "exact_text": "בארץ לא להם"
+          "exact_text": "בארץ לא להם",
+          "quote_spans": [
+            [
+              69,
+              91
+            ]
+          ]
         },
         {
           "char_start": 328,
           "char_end": 344,
-          "exact_text": "ועבדום וענו אותם"
+          "exact_text": "ועבדום וענו אותם",
+          "quote_spans": [
+            [
+              92,
+              120
+            ]
+          ]
         },
         {
           "char_start": 457,
           "char_end": 473,
-          "exact_text": "ועבדום וענו אותם"
+          "exact_text": "ועבדום וענו אותם",
+          "quote_spans": [
+            [
+              92,
+              120
+            ]
+          ]
         },
         {
           "char_start": 831,
           "char_end": 847,
-          "exact_text": "ועבדום וענו אותם"
+          "exact_text": "ועבדום וענו אותם",
+          "quote_spans": [
+            [
+              92,
+              120
+            ]
+          ]
         }
+      ],
+      "quote_spans": [
+        [
+          43,
+          91
+        ]
       ]
     },
     {
@@ -5254,7 +5672,11 @@
       "diyuk_check": {
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": false,
-        "diyuk_phrase_he": "דקדוק לשון להשלים"
+        "diyuk_phrase_he": "דקדוק לשון להשלים",
+        "diyuk_span": [
+          389,
+          401
+        ]
       },
       "verification": {
         "status": "verified_exact",
@@ -5266,7 +5688,13 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "quote_spans": [
+        [
+          382,
+          558
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s18-06",
@@ -5297,7 +5725,13 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          0,
+          58
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s19-01",
@@ -5328,7 +5762,13 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+      "quote_spans": [
+        [
+          66,
+          96
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s19-02",
@@ -5359,7 +5799,13 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          72,
+          100
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s19-03",
@@ -5390,7 +5836,13 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+      "quote_spans": [
+        [
+          221,
+          315
+        ]
+      ]
     }
   ],
   "parallels": [

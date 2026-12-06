@@ -335,7 +335,11 @@
       "diyuk_check": {
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": false,
-        "diyuk_phrase_he": "מוטעם בשלשלת ופסיק להפרידו"
+        "diyuk_phrase_he": "מוטעם בשלשלת ופסיק להפרידו",
+        "diyuk_span": [
+          0,
+          12
+        ]
       },
       "verification": {
         "status": "verified_exact",
@@ -352,7 +356,13 @@
         {
           "char_start": 281,
           "char_end": 286,
-          "exact_text": "וימאן"
+          "exact_text": "וימאן",
+          "quote_spans": [
+            [
+              0,
+              10
+            ]
+          ]
         }
       ],
       "cited_via": [
@@ -363,6 +373,12 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
+      ],
+      "quote_spans": [
+        [
+          0,
+          24
+        ]
       ]
     },
     {
@@ -404,6 +420,12 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
+      ],
+      "quote_spans": [
+        [
+          11,
+          32
+        ]
       ]
     },
     {
@@ -425,7 +447,11 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": true,
         "girsa_variant_note_he": "שינויי לשון קלים ('אשמע ליך', 'למוד הקב״ה', 'אוהבי' לעומת 'אשמע לך', 'למוד הוא הקב״ה', 'אהובי'), וסיום הטענה השנייה ('ושמא יגלה... וימצא אותי טמא') נקטע בסוף הקטע שבספריא.",
-        "diyuk_phrase_he": "קַח נָא אֶת בִּנְךָ,"
+        "diyuk_phrase_he": "קַח נָא אֶת בִּנְךָ,",
+        "diyuk_span": [
+          31,
+          50
+        ]
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -453,6 +479,16 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
+      ],
+      "quote_spans": [
+        [
+          3,
+          265
+        ],
+        [
+          477,
+          559
+        ]
       ]
     },
     {
@@ -473,7 +509,11 @@
       "diyuk_check": {
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": false,
-        "diyuk_phrase_he": "לומר לא כן בלי טעם"
+        "diyuk_phrase_he": "לומר לא כן בלי טעם",
+        "diyuk_span": [
+          116,
+          125
+        ]
       },
       "verification": {
         "status": "verified_exact",
@@ -495,6 +535,12 @@
           "source_provider": "unavailable",
           "unresolved_source_id": "unres-cit-cue-vayeshev-5671-06-s01-096"
         }
+      ],
+      "quote_spans": [
+        [
+          106,
+          158
+        ]
       ]
     },
     {
@@ -556,7 +602,11 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_he": "עיקר הסגולה באהבה שבתורה",
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "ברמב\"ם בספריא הגירסא 'גדולה מכל זאת' (ולא 'מזאת'), 'מחשבת עריות' (ולא 'מחשבות העריות'), 'בלב פנוי' (ולא 'הפנוי'), ו'ירוך'"
+        "girsa_variant_note_he": "ברמב\"ם בספריא הגירסא 'גדולה מכל זאת' (ולא 'מזאת'), 'מחשבת עריות' (ולא 'מחשבות העריות'), 'בלב פנוי' (ולא 'הפנוי'), ו'ירוך'",
+        "diyuk_span": [
+          505,
+          536
+        ]
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -577,6 +627,12 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
+      ],
+      "quote_spans": [
+        [
+          215,
+          537
+        ]
       ]
     },
     {

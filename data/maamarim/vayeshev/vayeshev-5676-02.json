@@ -671,6 +671,12 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
+      ],
+      "quote_spans": [
+        [
+          0,
+          45
+        ]
       ]
     },
     {
@@ -712,6 +718,12 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
+      ],
+      "quote_spans": [
+        [
+          38,
+          454
+        ]
       ]
     },
     {
@@ -733,7 +745,11 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_he": "תיבת עני מורה הכנעה",
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "בפסוק: 'עני ורכב על חמור'"
+        "girsa_variant_note_he": "בפסוק: 'עני ורכב על חמור'",
+        "diyuk_span": [
+          121,
+          127
+        ]
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -745,7 +761,13 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          121,
+          148
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s12-02",
@@ -856,7 +878,13 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Torat Emet 357",
-      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads"
+      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
+      "quote_spans": [
+        [
+          78,
+          153
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s13-01",
@@ -888,7 +916,13 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+      "quote_spans": [
+        [
+          176,
+          192
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s13-02",
@@ -926,23 +960,53 @@
           "char_start": 267,
           "char_end": 285,
           "exact_text": "שהי' עסוק לישא אשה",
-          "excerpt_he": "...נַחְמָן פָּתַח (ירמיה כט, יא): כִּי אָנֹכִי יָדַעְתִּי אֶת הַמַּחֲשָׁבֹת, שְׁבָטִים הָיוּ עֲסוּקִין בִּמְכִירָתוֹ שֶׁל יוֹסֵף, וְיוֹסֵף הָיָה עָסוּק בְּשַׂקּוֹ וּבְתַעֲנִיתוֹ, רְאוּבֵן הָיָה עָסוּק בְּשַׂקּוֹ וְתַעֲנִיתוֹ, וְיַעֲקֹב הָיָה עָסוּק בְּשַׂקּוֹ וּבְתַעֲנִיתוֹ, וִיהוּדָה הָיָה עָסוּק לִקַּח לוֹ אִשָּׁה, וְהַקָּדוֹשׁ בָּרוּךְ הוּא הָיָה עוֹסֵק בּוֹרֵא אוֹרוֹ שֶׁל מֶלֶךְ הַמָּשִׁיחַ, וַיְהִי בָּעֵת הַהִיא וַיֵּרֶד יְהוּדָה. (ישעיה סו, ז): בְּטֶרֶם תָּחִיל יָלָדָה, קֹדֶם שֶׁלֹא נוֹלַד מְשַׁעְבֵּד הָרִאשׁוֹן נוֹלַד גּוֹאֵל הָאַחֲרוֹן, וַיְהִי בָּעֵת הַהִוא, מַה כְּתִיב לְמַעְלָה מִן הָעִנְיָן, וְהַמְּדָנִים מָכְרוּ אֹתוֹ אֶל מִצְרַיִם."
+          "excerpt_he": "...נַחְמָן פָּתַח (ירמיה כט, יא): כִּי אָנֹכִי יָדַעְתִּי אֶת הַמַּחֲשָׁבֹת, שְׁבָטִים הָיוּ עֲסוּקִין בִּמְכִירָתוֹ שֶׁל יוֹסֵף, וְיוֹסֵף הָיָה עָסוּק בְּשַׂקּוֹ וּבְתַעֲנִיתוֹ, רְאוּבֵן הָיָה עָסוּק בְּשַׂקּוֹ וְתַעֲנִיתוֹ, וְיַעֲקֹב הָיָה עָסוּק בְּשַׂקּוֹ וּבְתַעֲנִיתוֹ, וִיהוּדָה הָיָה עָסוּק לִקַּח לוֹ אִשָּׁה, וְהַקָּדוֹשׁ בָּרוּךְ הוּא הָיָה עוֹסֵק בּוֹרֵא אוֹרוֹ שֶׁל מֶלֶךְ הַמָּשִׁיחַ, וַיְהִי בָּעֵת הַהִיא וַיֵּרֶד יְהוּדָה. (ישעיה סו, ז): בְּטֶרֶם תָּחִיל יָלָדָה, קֹדֶם שֶׁלֹא נוֹלַד מְשַׁעְבֵּד הָרִאשׁוֹן נוֹלַד גּוֹאֵל הָאַחֲרוֹן, וַיְהִי בָּעֵת הַהִוא, מַה כְּתִיב לְמַעְלָה מִן הָעִנְיָן, וְהַמְּדָנִים מָכְרוּ אֹתוֹ אֶל מִצְרַיִם.",
+          "quote_spans": [
+            [
+              276,
+              317
+            ]
+          ]
         },
         {
           "char_start": 541,
           "char_end": 574,
-          "exact_text": "יהודה שהי' עסוק בעת הזאת לישא אשה"
+          "exact_text": "יהודה שהי' עסוק בעת הזאת לישא אשה",
+          "quote_spans": [
+            [
+              217,
+              258
+            ]
+          ]
         },
         {
           "char_start": 839,
           "char_end": 873,
-          "exact_text": "הקב\"ה עוסק לברוא אורו של מלך המשיח"
+          "exact_text": "הקב\"ה עוסק לברוא אורו של מלך המשיח",
+          "quote_spans": [
+            [
+              260,
+              338
+            ]
+          ]
         },
         {
           "char_start": 1139,
           "char_end": 1156,
-          "exact_text": "אורו של מלך המשיח"
+          "exact_text": "אורו של מלך המשיח",
+          "quote_spans": [
+            [
+              308,
+              338
+            ]
+          ]
         }
+      ],
+      "quote_spans": [
+        [
+          120,
+          165
+        ]
       ]
     },
     {
@@ -963,7 +1027,11 @@
       "diyuk_check": {
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": false,
-        "diyuk_phrase_he": "רק הקב\"ה לבדו יודע המחשבות"
+        "diyuk_phrase_he": "רק הקב\"ה לבדו יודע המחשבות",
+        "diyuk_span": [
+          6,
+          45
+        ]
       },
       "verification": {
         "status": "verified_exact",
@@ -975,7 +1043,13 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          0,
+          45
+        ]
+      ]
     },
     {
       "citation_id": "cit-cue-vayeshev-5676-02-s02-124",

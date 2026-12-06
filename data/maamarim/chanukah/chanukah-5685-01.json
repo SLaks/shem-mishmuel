@@ -396,7 +396,11 @@
       "diyuk_check": {
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "פּוֹחֵת וְהוֹלֵךְ."
+        "diyuk_phrase_he": "פּוֹחֵת וְהוֹלֵךְ.",
+        "diyuk_span": [
+          210,
+          227
+        ]
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -413,13 +417,35 @@
         {
           "char_start": 894,
           "char_end": 923,
-          "exact_text": "דב\"ש דביום הראשון מדליק שמונה"
+          "exact_text": "דב\"ש דביום הראשון מדליק שמונה",
+          "quote_spans": [
+            [
+              164,
+              190
+            ]
+          ]
         },
         {
           "char_start": 1044,
           "char_end": 1080,
-          "exact_text": "מוסיף והולך וביום השמיני מדליק שמונה"
+          "exact_text": "מוסיף והולך וביום השמיני מדליק שמונה",
+          "quote_spans": [
+            [
+              302,
+              319
+            ]
+          ]
         }
+      ],
+      "quote_spans": [
+        [
+          133,
+          147
+        ],
+        [
+          229,
+          242
+        ]
       ]
     },
     {
@@ -440,7 +466,11 @@
       "diyuk_check": {
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "יוֹמֵי דַחֲנוּכָּה"
+        "diyuk_phrase_he": "יוֹמֵי דַחֲנוּכָּה",
+        "diyuk_span": [
+          54,
+          72
+        ]
       },
       "verification": {
         "status": "verified_exact",
@@ -457,8 +487,20 @@
         {
           "char_start": 803,
           "char_end": 831,
-          "exact_text": "הש\"ס דבכ\"ה בכסלו יומי דחנוכה"
+          "exact_text": "הש\"ס דבכ\"ה בכסלו יומי דחנוכה",
+          "quote_spans": [
+            [
+              42,
+              72
+            ]
+          ]
         }
+      ],
+      "quote_spans": [
+        [
+          42,
+          72
+        ]
       ]
     },
     {
@@ -511,7 +553,11 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_he": "תוספת תיבת מתחילין",
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "בהגהת הרמ\"א נדפס \"(מתחילים)\" במ\"ם סופית, ובשם משמואל נכתב \"מתחילין\" בנו\"ן סופית."
+        "girsa_variant_note_he": "בהגהת הרמ\"א נדפס \"(מתחילים)\" במ\"ם סופית, ובשם משמואל נכתב \"מתחילין\" בנו\"ן סופית.",
+        "diyuk_span": [
+          58,
+          65
+        ]
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -523,7 +569,13 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Maginei Eretz: Shulchan Aruch Orach Chaim, Lemberg, 1893",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002084080"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002084080",
+      "quote_spans": [
+        [
+          45,
+          82
+        ]
+      ]
     },
     {
       "citation_id": "cit-chanukah-5685-01-s02-06",
@@ -604,6 +656,16 @@
           "source_provider": "unavailable",
           "unresolved_source_id": "unres-cit-chanukah-5685-01-s02-06"
         }
+      ],
+      "quote_spans": [
+        [
+          240,
+          289
+        ],
+        [
+          413,
+          464
+        ]
       ]
     },
     {

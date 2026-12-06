@@ -418,7 +418,11 @@
       "diyuk_check": {
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "זאת ולא זה"
+        "diyuk_phrase_he": "זאת ולא זה",
+        "diyuk_span": [
+          0,
+          5
+        ]
       },
       "verification": {
         "status": "verified_exact",
@@ -435,13 +439,31 @@
         {
           "char_start": 225,
           "char_end": 240,
-          "exact_text": "זאת חנוכת המזבח"
+          "exact_text": "זאת חנוכת המזבח",
+          "quote_spans": [
+            [
+              0,
+              31
+            ]
+          ]
         },
         {
           "char_start": 743,
           "char_end": 763,
-          "exact_text": "פרשת זאת חנוכת המזבח"
+          "exact_text": "פרשת זאת חנוכת המזבח",
+          "quote_spans": [
+            [
+              0,
+              31
+            ]
+          ]
         }
+      ],
+      "quote_spans": [
+        [
+          0,
+          31
+        ]
       ]
     },
     {
@@ -504,7 +526,13 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          125,
+          150
+        ]
+      ]
     },
     {
       "citation_id": "cit-chanukah-5677-08-s04-01",
@@ -599,7 +627,13 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01636.html"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01636.html",
+      "quote_spans": [
+        [
+          72,
+          111
+        ]
+      ]
     },
     {
       "citation_id": "cit-cue-chanukah-5677-10-s01-046",
