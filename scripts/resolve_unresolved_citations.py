@@ -155,6 +155,9 @@ def _slice_candidate_text(
     if best_chunk_idx is not None and best_chunk_idx > 0 and len(cleaned) > 1500:
         region = se.slice_text_around_fast_chunk(cleaned, best_chunk_idx, max_chars=max(max_chars, 1300))
         return matcher._center_excerpt(region, query_text, max_len=max_chars)
+    if len(cleaned) > 12_000:
+        _ov, _hits, anc_pos = esr.compute_strict_overlap(query_text, cleaned)
+        return matcher._center_excerpt(cleaned, query_text, max_len=max_chars, anchor_char_pos=anc_pos)
     return matcher._center_excerpt(cleaned, query_text, max_len=max_chars)
 
 

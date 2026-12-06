@@ -2905,13 +2905,14 @@ def find_cocitation_candidates(
             f"SELECT anchor_ref, target_ref, category FROM cocitations WHERE anchor_ref IN ({placeholders})",
             tuple(anchors),
         ).fetchall()
-        # Also match Talmud daf prefix (`Megillah 7a` -> `Megillah 7a:%`)
+        # Also match Talmud daf prefix (`Megillah 7a` -> `Megillah 7a:%`) via B-tree range seek (`:` to `;`)
         for a in anchors[:6]:
             if re.search(r"\s\d+[ab]$", a):
                 rows.extend(
                     conn.execute(
-                        "SELECT anchor_ref, target_ref, category FROM cocitations WHERE anchor_ref LIKE ? LIMIT 200",
-                        (f"{a}:%",),
+                        "SELECT anchor_ref, target_ref, category FROM cocitations "
+                        "WHERE anchor_ref >= ? AND anchor_ref < ? LIMIT 200",
+                        (f"{a}:", f"{a};"),
                     ).fetchall()
                 )
         for _anc, tgt, cat in rows:
