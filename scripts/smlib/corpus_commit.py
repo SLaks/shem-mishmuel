@@ -1,0 +1,538 @@
+"""In-memory pre-validated, ordered atomic corpus committer (`shards -> indexes -> manifest`).
+
+Eliminates torn corpus states when a gate or serialization error occurs mid-merge:
+  1. Executes all `pre_checks` in memory before touching disk.
+  2. Verifies every shard, index, and manifest JSON payload serializes cleanly in memory.
+  3. Writes shards first, global indexes second, and `manifest.json` strictly last via
+     `smlib.io.atomic_write_json`.
+"""
+
+from __future__ import annotations
+
+import inspect
+import json
+import os
+from collections import defaultdict
+from collections.abc import Callable, Iterable, Mapping
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from .blind import GateError, gate
+from .catalog import CORPUS_META, ROLE_HE_MAP, SECTION_META_BY_ID, compute_sort_key
+from .io import atomic_write_json
+
+__all__ = [
+    "PathLike",
+    "WriteSpec",
+    "commit_corpus_files",
+    "rebuild_sources_index",
+    "rebuild_and_commit_corpus_indexes",
+]
+
+PathLike = str | os.PathLike[str]
+WriteSpec = Mapping[PathLike, Any] | Iterable[tuple[PathLike, Any]]
+
+
+def _normalize_write_spec(
+    spec: WriteSpec | None,
+    *,
+    label: str,
+    seen_paths: set[Path],
+    stage: str,
+    log_path: PathLike | None,
+) -> list[tuple[Path, Any]]:
+    if spec is None:
+        return []
+
+    raw_pairs: list[tuple[Path, Any]] = []
+    if isinstance(spec, Mapping):
+        for k, v in sorted(spec.items(), key=lambda kv: str(Path(kv[0])).replace("\\", "/")):
+            raw_pairs.append((Path(k), v))
+    else:
+        for pair in spec:
+            gate(
+                isinstance(pair, tuple) and len(pair) == 2,
+                stage,
+                "invalid_write_spec",
+                f"{label} entries must be (path, obj) 2-tuples, got {type(pair).__name__}",
+                log_path=log_path,
+            )
+            raw_pairs.append((Path(pair[0]), pair[1]))
+
+    normalized: list[tuple[Path, Any]] = []
+    for path, obj in raw_pairs:
+        resolved = path.resolve()
+        gate(
+            resolved not in seen_paths,
+            stage,
+            "duplicate_commit_target",
+            f"Duplicate target path in corpus commit ({label}): {path}",
+            log_path=log_path,
+            target_path=str(path),
+        )
+        seen_paths.add(resolved)
+        normalized.append((path, obj))
+    return normalized
+
+
+def _normalize_manifest_spec(
+    manifest_write: tuple[PathLike, Any] | Mapping[PathLike, Any] | None,
+    *,
+    seen_paths: set[Path],
+    stage: str,
+    log_path: PathLike | None,
+) -> tuple[Path, Any] | None:
+    if manifest_write is None:
+        return None
+    if isinstance(manifest_write, Mapping):
+        gate(
+            len(manifest_write) == 1,
+            stage,
+            "invalid_manifest_spec",
+            f"manifest_write mapping must contain exactly 1 entry, got {len(manifest_write)}",
+            log_path=log_path,
+        )
+        k, v = next(iter(manifest_write.items()))
+        pair = (Path(k), v)
+    else:
+        gate(
+            isinstance(manifest_write, tuple) and len(manifest_write) == 2,
+            stage,
+            "invalid_manifest_spec",
+            "manifest_write must be a (path, obj) 2-tuple, 1-item mapping, or None",
+            log_path=log_path,
+        )
+        pair = (Path(manifest_write[0]), manifest_write[1])
+
+    resolved = pair[0].resolve()
+    gate(
+        resolved not in seen_paths,
+        stage,
+        "duplicate_commit_target",
+        f"manifest_write path collides with shard/index target: {pair[0]}",
+        log_path=log_path,
+        target_path=str(pair[0]),
+    )
+    seen_paths.add(resolved)
+    return pair
+
+
+def commit_corpus_files(
+    shard_writes: WriteSpec,
+    index_writes: WriteSpec,
+    manifest_write: tuple[PathLike, Any] | Mapping[PathLike, Any] | None,
+    *,
+    pre_checks: Iterable[Callable[[], Any]] = (),
+    ensure_ascii: bool = False,
+    indent: int | None = 2,
+    sort_keys: bool = False,
+    trailing_newline: bool = False,
+    stage: str = "corpus_commit",
+    log_path: PathLike | None = None,
+) -> dict[str, Any]:
+    """Validate all `pre_checks` and payloads in memory, then atomically commit corpus files.
+
+    Each callable in `pre_checks` may:
+      - Raise `GateError` (or any exception) to abort before any disk write.
+      - Return `False` to trigger a `GateError`.
+      - Return a non-empty `list[str]` / `tuple[str, ...]` of error messages to trigger a `GateError`.
+      - Return `None`, `True`, or `[]` to indicate pass.
+
+    Write order on pass: `shard_writes` -> `index_writes` -> `manifest_write` (last).
+    """
+    seen_paths: set[Path] = set()
+    shards = _normalize_write_spec(
+        shard_writes, label="shard_writes", seen_paths=seen_paths, stage=stage, log_path=log_path
+    )
+    indexes = _normalize_write_spec(
+        index_writes, label="index_writes", seen_paths=seen_paths, stage=stage, log_path=log_path
+    )
+    manifest = _normalize_manifest_spec(
+        manifest_write, seen_paths=seen_paths, stage=stage, log_path=log_path
+    )
+
+    # 1. Run all caller pre-checks before touching disk
+    for idx, check_fn in enumerate(pre_checks):
+        check_name = getattr(check_fn, "__name__", f"pre_check_{idx}")
+        result = check_fn()
+        if result is False:
+            gate(
+                False,
+                stage,
+                "pre_check_failed",
+                f"Pre-commit check '{check_name}' returned False",
+                log_path=log_path,
+                check=check_name,
+            )
+        elif isinstance(result, (list, tuple)) and len(result) > 0:
+            preview = "; ".join(str(e) for e in result[:5])
+            gate(
+                False,
+                stage,
+                "pre_check_errors",
+                f"Pre-commit check '{check_name}' reported {len(result)} error(s): {preview}",
+                log_path=log_path,
+                check=check_name,
+                error_count=len(result),
+            )
+
+    # 2. Pre-validate JSON serialization of every payload in memory before writing any file
+    all_targets = list(shards) + list(indexes) + ([manifest] if manifest is not None else [])
+    for path, payload in all_targets:
+        try:
+            json.dumps(payload, ensure_ascii=ensure_ascii, indent=indent, sort_keys=sort_keys)
+        except (TypeError, ValueError) as exc:
+            raise GateError(
+                f"[{stage}:serialization_failed] Non-serializable JSON payload for {path}: {exc}",
+                stage=stage,
+                code="serialization_failed",
+                details={"target_path": str(path), "error": str(exc)},
+            ) from exc
+
+    # 3. Atomic writes strictly ordered: shards -> indexes -> manifest.json last
+    written_shards: list[Path] = []
+    for path, payload in shards:
+        written_shards.append(
+            atomic_write_json(
+                path,
+                payload,
+                ensure_ascii=ensure_ascii,
+                indent=indent,
+                sort_keys=sort_keys,
+                trailing_newline=trailing_newline,
+            )
+        )
+
+    written_indexes: list[Path] = []
+    for path, payload in indexes:
+        written_indexes.append(
+            atomic_write_json(
+                path,
+                payload,
+                ensure_ascii=ensure_ascii,
+                indent=indent,
+                sort_keys=sort_keys,
+                trailing_newline=trailing_newline,
+            )
+        )
+
+    written_manifest: Path | None = None
+    if manifest is not None:
+        written_manifest = atomic_write_json(
+            manifest[0],
+            manifest[1],
+            ensure_ascii=ensure_ascii,
+            indent=indent,
+            sort_keys=sort_keys,
+            trailing_newline=trailing_newline,
+        )
+
+    return {
+        "shards_written": written_shards,
+        "indexes_written": written_indexes,
+        "manifest_written": written_manifest,
+    }
+
+
+def rebuild_sources_index(
+    shard_docs: Mapping[str, Mapping[str, Any]],
+    *,
+    match_book_fn: Callable[[str, str], tuple[str, str, str, int]] | None = None,
+    resolve_he_ref_fn: Callable[[str, str], str] | None = None,
+    is_curated_composite_fn: Callable[[str, str], bool] | None = None,
+) -> dict[str, Any]:
+    """Rebuild `data/indexes/sources.json` consistently across citations and parallels."""
+    if match_book_fn is None or resolve_he_ref_fn is None or is_curated_composite_fn is None:
+        import hebrew_ref_resolver as hrr
+
+        match_book_fn = match_book_fn or hrr.resolve_book_meta
+        resolve_he_ref_fn = resolve_he_ref_fn or hrr.resolve_hebrew_ref
+        is_curated_composite_fn = is_curated_composite_fn or hrr.is_curated_composite_ref_he
+
+    reverse_sources: dict[tuple[str, str, str, int], dict[str, dict[str, Any]]] = defaultdict(dict)
+
+    def _add_locus(
+        bk_key: tuple[str, str, str, int],
+        s_ref: str,
+        s_url: str,
+        disp_he: str,
+        snippet_he: str,
+        appearance: dict[str, Any],
+        source_provider: str | None = None,
+        source_url: str | None = None,
+        source_license: str | None = None,
+        source_license_url: str | None = None,
+        source_version_title: str | None = None,
+    ) -> None:
+        loc_dict = reverse_sources[bk_key]
+        if s_ref not in loc_dict:
+            loc_obj: dict[str, Any] = {
+                "sefaria_ref": s_ref,
+                "sefaria_url": s_url,
+                "display_ref_he": disp_he,
+                "sort_key": compute_sort_key(s_ref),
+                "canonical_snippet_he": snippet_he[:180],
+                "appearances": [],
+            }
+            if source_provider and source_provider != "unavailable":
+                loc_obj["source_provider"] = source_provider
+            if source_url:
+                loc_obj["source_url"] = source_url
+            if source_license:
+                loc_obj["source_license"] = source_license
+            if source_license_url:
+                loc_obj["source_license_url"] = source_license_url
+            if source_version_title:
+                loc_obj["source_version_title"] = source_version_title
+            loc_dict[s_ref] = loc_obj
+        loc_dict[s_ref]["appearances"].append(appearance)
+
+    for mid, doc in sorted(shard_docs.items()):
+        sec_id = doc["section_id"]
+        sec_meta = SECTION_META_BY_ID.get(sec_id, {"title_he": sec_id})
+        sec_title_he = str(sec_meta["title_he"])
+        yr_he = doc["year"]["hebrew"]
+        hdr_he = doc["title"]["header_he"]
+
+        for cit in doc.get("citations", []):
+            if cit["verification"]["status"] == "unconfirmed_marked_circle" or cit.get("source_text_available") is False:
+                continue
+            s_ref = cit["sefaria_ref"]
+            bk_key = match_book_fn(s_ref, cit.get("category", ""))
+            raw_disp = cit.get("display_ref_he", "")
+            cit_disp = raw_disp if is_curated_composite_fn(s_ref, raw_disp) else resolve_he_ref_fn(s_ref, raw_disp)
+            _add_locus(
+                bk_key,
+                s_ref,
+                cit["sefaria_url"],
+                cit_disp,
+                cit["canonical_excerpt_he"],
+                {
+                    "maamar_id": mid,
+                    "seg_index": cit["seg_index"],
+                    "reference_kind": "citation",
+                    "ref_id": cit["citation_id"],
+                    "role_in_maamar": cit["usage_role"],
+                    "role_label_he": ROLE_HE_MAP.get(cit["usage_role"], "מקור"),
+                    "year_he": yr_he,
+                    "section_title_he": sec_title_he,
+                    "maamar_header_he": hdr_he,
+                },
+                source_provider=cit.get("source_provider"),
+                source_url=cit.get("source_url"),
+                source_license=cit.get("source_license"),
+                source_license_url=cit.get("source_license_url"),
+                source_version_title=cit.get("source_version_title"),
+            )
+
+        for par in doc.get("parallels", []):
+            s_ref = par["sefaria_ref"]
+            bk_key = match_book_fn(s_ref, par["target_work"]["intellectual_stream"])
+            _add_locus(
+                bk_key,
+                s_ref,
+                par.get("sefaria_url", ""),
+                resolve_he_ref_fn(s_ref, par.get("display_ref_he", "")),
+                par["target_excerpt_he"],
+                {
+                    "maamar_id": mid,
+                    "seg_index": par["seg_index"],
+                    "reference_kind": "parallel_footnote",
+                    "ref_id": par["parallel_id"],
+                    "role_in_maamar": par["relationship_type"],
+                    "role_label_he": ROLE_HE_MAP.get(par["relationship_type"], "השוואה"),
+                    "year_he": yr_he,
+                    "section_title_he": sec_title_he,
+                    "maamar_header_he": hdr_he,
+                },
+                source_provider=par.get("source_provider"),
+                source_url=par.get("source_url"),
+                source_license=par.get("source_license"),
+                source_license_url=par.get("source_license_url"),
+                source_version_title=par.get("source_version_title"),
+            )
+
+    corpora_groups: dict[str, dict[str, tuple[str, int, dict[str, dict[str, Any]]]]] = defaultdict(dict)
+    for (corp_id, bk_slug, bk_he, bk_ord), loc_dict in reverse_sources.items():
+        if bk_slug not in corpora_groups[corp_id]:
+            corpora_groups[corp_id][bk_slug] = (bk_he, bk_ord, dict(loc_dict))
+        else:
+            existing_he, existing_ord, merged_loci = corpora_groups[corp_id][bk_slug]
+            for s_ref, loc in loc_dict.items():
+                if s_ref not in merged_loci:
+                    merged_loci[s_ref] = loc
+                else:
+                    merged_loci[s_ref]["appearances"].extend(loc["appearances"])
+            corpora_groups[corp_id][bk_slug] = (existing_he, min(existing_ord, bk_ord), merged_loci)
+
+    built_corpora: list[dict[str, Any]] = []
+    for corp_id, (corp_he, corp_ord) in sorted(CORPUS_META.items(), key=lambda kv: kv[1][1]):
+        slug_map = corpora_groups.get(corp_id)
+        if not slug_map:
+            continue
+        bks_sorted = sorted(
+            [
+                (bk_slug, bk_he, bk_ord, sorted(loci.values(), key=lambda loc: loc["sort_key"]))
+                for bk_slug, (bk_he, bk_ord, loci) in slug_map.items()
+            ],
+            key=lambda x: (x[2], x[1]),
+        )
+        built_books = [
+            {
+                "book_slug": bk_slug,
+                "title_he": bk_he,
+                "canonical_order": idx_b,
+                "loci": sorted_loci,
+            }
+            for idx_b, (bk_slug, bk_he, _, sorted_loci) in enumerate(bks_sorted, 1)
+        ]
+        built_corpora.append(
+            {
+                "corpus_id": corp_id,
+                "title_he": corp_he,
+                "order": corp_ord,
+                "books": built_books,
+            }
+        )
+    return {"schema_version": "1.0.0", "corpora": built_corpora}
+
+
+def rebuild_and_commit_corpus_indexes(
+    *,
+    data_dir: PathLike,
+    shard_docs: dict[str, dict[str, Any]],
+    changed_shard_writes: WriteSpec = (),
+    audits_doc: dict[str, Any] | None = None,
+    extra_meta_by_cid: dict[str, dict[str, Any]] | None = None,
+    pre_checks: Iterable[Callable[[], Any]] = (),
+    local_db_indexed_segments: int | None = None,
+    verify_citation_audits: bool = True,
+    stage: str = "corpus_index_commit",
+    log_path: PathLike | None = None,
+    sources_builder: Callable[[Mapping[str, Mapping[str, Any]]], dict[str, Any]] | None = None,
+    unresolved_builder: Callable[..., dict[str, Any]] | None = None,
+    manifest_licenses_builder: Callable[[Mapping[str, Any]], Any] | None = None,
+) -> dict[str, Any]:
+    """Compute toc, sources, unresolved_sources, audits, and manifest in memory, validate, and commit atomically."""
+    d_dir = Path(data_dir)
+    toc_path = d_dir / "toc.json"
+    sources_path = d_dir / "indexes" / "sources.json"
+    unresolved_path = d_dir / "unresolved_sources.json"
+    audits_path = d_dir / "audits" / "audits.json"
+    manifest_path = d_dir / "manifest.json"
+    graph_path = d_dir / "indexes" / "graph.json"
+
+    # Compute citation verification summary counts & per-maamar citation counts in memory
+    det_total = 0
+    blind_total = 0
+    unconf_total = 0
+    cit_count_by_mid: dict[str, int] = {}
+    used_cit_aids: set[str] = set()
+    for mid, doc in sorted(shard_docs.items()):
+        cits = doc.get("citations") or []
+        cit_count_by_mid[mid] = len(cits)
+        for c in cits:
+            aid = (c.get("verification") or {}).get("audit_id")
+            if aid:
+                used_cit_aids.add(aid)
+            st = (c.get("verification") or {}).get("status")
+            if st == "unconfirmed_marked_circle" or c.get("source_text_available") is False:
+                unconf_total += 1
+            elif (c.get("verification") or {}).get("method") == "deterministic_ngram":
+                det_total += 1
+            else:
+                blind_total += 1
+
+    index_writes: list[tuple[Path, Any]] = []
+
+    if toc_path.exists():
+        toc_doc = json.loads(toc_path.read_text(encoding="utf-8"))
+        for vol in toc_doc.get("volumes", []):
+            for sec in vol.get("sections", []):
+                for yr in sec.get("years", []):
+                    for m_entry in yr.get("maamarim", []):
+                        mid = m_entry["maamar_id"]
+                        if mid in cit_count_by_mid:
+                            m_entry.setdefault("stats", {})["citation_count"] = cit_count_by_mid[mid]
+        index_writes.append((toc_path, toc_doc))
+
+    build_sources = sources_builder or rebuild_sources_index
+    sources_doc = build_sources(shard_docs)
+    index_writes.append((sources_path, sources_doc))
+
+    if unresolved_builder is None:
+        import unresolved_sources_store as uss
+
+        unresolved_builder = uss.rebuild_unresolved_sources_from_shards
+
+    unres_kwargs: dict[str, Any] = {"out_path": unresolved_path}
+    if extra_meta_by_cid is not None:
+        unres_kwargs["extra_meta_by_cid"] = extra_meta_by_cid
+    sig_params = inspect.signature(unresolved_builder).parameters
+    if "write" in sig_params:
+        unres_kwargs["write"] = False
+    unresolved_doc = unresolved_builder(shard_docs, **unres_kwargs)
+    if "write" in sig_params:
+        index_writes.append((unresolved_path, unresolved_doc))
+
+    if audits_doc is not None:
+        index_writes.append((audits_path, audits_doc))
+
+    if manifest_licenses_builder is None:
+        import source_license_resolver as slr
+
+        manifest_licenses_builder = slr.build_manifest_source_licenses
+
+    manifest_doc = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest_doc["generated_at"] = datetime.now(timezone.utc).isoformat()
+    manifest_doc.setdefault("entrypoints", {})["unresolved_sources"] = "data/unresolved_sources.json"
+    if graph_path.exists():
+        manifest_doc["entrypoints"]["beit_midrash_graph"] = "data/indexes/graph.json"
+    manifest_doc.setdefault("provenance", {})["source_licenses"] = manifest_licenses_builder(shard_docs)
+    vs = manifest_doc.setdefault("verification_summary", {})
+    vs.pop("total_citations", None)
+    vs["citations_verified_deterministic"] = det_total
+    vs["citations_verified_blind_agent"] = blind_total
+    vs["citations_unconfirmed_marked"] = unconf_total
+    if local_db_indexed_segments is not None:
+        vs["local_db_indexed_segments"] = int(local_db_indexed_segments)
+
+    checks: list[Callable[[], Any]] = list(pre_checks)
+    if verify_citation_audits and audits_doc is not None:
+        by_aid = {a["audit_id"] for a in audits_doc.get("audits", []) if "audit_id" in a}
+
+        def _check_audits_complete() -> None:
+            missing = sorted(aid for aid in used_cit_aids if aid not in by_aid)
+            gate(
+                not missing,
+                stage,
+                "missing_citation_audits",
+                f"Citation audit_ids missing from audits.json ({len(missing)}): {missing[:5]}",
+                log_path=log_path,
+                missing_count=len(missing),
+            )
+
+        checks.append(_check_audits_complete)
+
+    result = commit_corpus_files(
+        shard_writes=changed_shard_writes,
+        index_writes=index_writes,
+        manifest_write=(manifest_path, manifest_doc),
+        pre_checks=checks,
+        stage=stage,
+        log_path=log_path,
+    )
+    result.update(
+        {
+            "counts": {
+                "deterministic": det_total,
+                "blind_agent": blind_total,
+                "unconfirmed_marked": unconf_total,
+            },
+            "sources_doc": sources_doc,
+            "unresolved_doc": unresolved_doc,
+            "manifest_doc": manifest_doc,
+        }
+    )
+    return result

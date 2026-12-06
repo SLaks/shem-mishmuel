@@ -1,0 +1,224 @@
+"""Context-free Blind Mashgiach safety gates, deterministic verdict loading, and Canary injection.
+
+Replaces `assert`-based runtime checks (which vanish under `python -O`) with `gate()` and
+`enforce_canary_gate()`, recording every gate failure to `pipeline_issues.jsonl` before
+raising `GateError`.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import os
+import random
+from collections.abc import Callable, Mapping, Sequence
+from pathlib import Path
+from typing import Any, TypeVar
+
+from .batching import derive_run_seed
+from .logging_utils import record_pipeline_issue
+
+__all__ = [
+    "GateError",
+    "gate",
+    "enforce_canary_gate",
+    "load_verdicts_deterministic",
+    "load_verdicts_map",
+    "inject_canary_decoys",
+]
+
+T = TypeVar("T")
+
+_ID_KEYS: tuple[str, ...] = ("blind_id", "bid", "id", "vague_id", "cue_id", "item_id")
+_WRAPPER_KEYS: tuple[str, ...] = ("verdicts", "items", "resolutions")
+
+
+class GateError(RuntimeError):
+    """Raised when a deterministic pipeline invariant or Canary gate fails."""
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        stage: str = "pipeline",
+        code: str = "gate_failed",
+        details: Mapping[str, Any] | None = None,
+    ) -> None:
+        super().__init__(message)
+        self.stage = stage
+        self.code = code
+        self.message = message
+        self.details: dict[str, Any] = dict(details or {})
+
+
+def gate(
+    condition: bool,
+    stage: str,
+    code: str,
+    message: str,
+    *,
+    log_path: str | os.PathLike[str] | None = None,
+    **extra: Any,
+) -> None:
+    """Enforce `condition` regardless of Python optimization flags (`-O` / `-OO`).
+
+    On failure, records a structured entry via `record_pipeline_issue` and raises `GateError`.
+    """
+    if bool(condition):
+        return
+    record_pipeline_issue(stage, code, message, log_path=log_path, **extra)
+    raise GateError(f"[{stage}:{code}] {message}", stage=stage, code=code, details=extra)
+
+
+def enforce_canary_gate(
+    total_decoys: int,
+    false_accepts: int,
+    *,
+    max_rate: float = 0.03,
+    stage: str = "blind",
+    log_path: str | os.PathLike[str] | None = None,
+) -> float:
+    """Verify negative Canary Decoy false-acceptance rate is `< max_rate` (or `== 0` if `max_rate == 0`).
+
+    Returns the observed false-acceptance rate `false_accepts / total_decoys` (`0.0` when `total_decoys == 0`).
+    """
+    gate(
+        isinstance(total_decoys, int)
+        and not isinstance(total_decoys, bool)
+        and isinstance(false_accepts, int)
+        and not isinstance(false_accepts, bool)
+        and total_decoys >= 0
+        and 0 <= false_accepts <= total_decoys
+        and max_rate >= 0.0,
+        stage,
+        "invalid_canary_counts",
+        f"Invalid Canary counts/threshold: false_accepts={false_accepts}, total_decoys={total_decoys}, max_rate={max_rate}",
+        log_path=log_path,
+        total_decoys=total_decoys,
+        false_accepts=false_accepts,
+        max_rate=max_rate,
+    )
+    rate = (false_accepts / total_decoys) if total_decoys > 0 else 0.0
+    passed = (false_accepts == 0) if max_rate == 0.0 else (rate < max_rate)
+    gate(
+        passed,
+        stage,
+        "canary_false_accept_rate_exceeded",
+        f"Canary decoy false-acceptance rate {false_accepts}/{total_decoys} ({rate:.2%}) violated max_rate={max_rate:.2%}",
+        log_path=log_path,
+        total_decoys=total_decoys,
+        false_accepts=false_accepts,
+        false_accept_rate=round(rate, 6),
+        max_rate=max_rate,
+    )
+    return rate
+
+
+def _extract_item_id(row: Mapping[str, Any]) -> str | None:
+    for key in _ID_KEYS:
+        val = row.get(key)
+        if isinstance(val, str) and val.strip():
+            return val.strip()
+    return None
+
+
+def _unwrap_verdict_rows(payload: Any, path: Path) -> list[dict[str, Any]]:
+    if isinstance(payload, list):
+        return [r for r in payload if isinstance(r, dict)]
+    if isinstance(payload, dict):
+        for wk in _WRAPPER_KEYS:
+            sub = payload.get(wk)
+            if isinstance(sub, list):
+                return [r for r in sub if isinstance(r, dict)]
+    raise ValueError(f"Expected JSON array or wrapper object in verdict file {path}, got {type(payload).__name__}")
+
+
+def load_verdicts_deterministic(
+    verdict_dir: str | os.PathLike[str],
+    *,
+    pattern: str = "*.json",
+    dedupe_by_id: bool = True,
+) -> list[dict[str, Any]]:
+    """Load verdict JSON files deterministically: sorted `non_retry` files first, then sorted `retry` files.
+
+    When `dedupe_by_id=True` (default), retry entries with a matching ID (`blind_id`, `bid`, `id`,
+    `vague_id`, `cue_id`, `item_id`) supersede earlier non-retry entries so no stale verdict remains.
+    """
+    vdir = Path(verdict_dir)
+    if not vdir.exists():
+        return []
+
+    matched = [p for p in vdir.glob(pattern) if p.is_file()]
+    non_retry = sorted((p for p in matched if "retry" not in p.stem.lower()), key=lambda p: p.name)
+    retry = sorted((p for p in matched if "retry" in p.stem.lower()), key=lambda p: p.name)
+
+    ordered: list[dict[str, Any]] = []
+    pos_by_id: dict[str, int] = {}
+
+    for vf in non_retry + retry:
+        data = json.loads(vf.read_text(encoding="utf-8"))
+        rows = _unwrap_verdict_rows(data, vf)
+        if not dedupe_by_id:
+            ordered.extend(rows)
+            continue
+        for row in rows:
+            vid = _extract_item_id(row)
+            if vid is None:
+                ordered.append(row)
+                continue
+            if vid in pos_by_id:
+                # Remove superseded entry and append latest override at current deterministic position
+                old_idx = pos_by_id.pop(vid)
+                ordered.pop(old_idx)
+                pos_by_id = {k: (idx - 1 if idx > old_idx else idx) for k, idx in pos_by_id.items()}
+            pos_by_id[vid] = len(ordered)
+            ordered.append(row)
+
+    return ordered
+
+
+def load_verdicts_map(
+    verdict_dir: str | os.PathLike[str],
+    *,
+    pattern: str = "*.json",
+) -> dict[str, dict[str, Any]]:
+    """Load verdicts deterministically (`non_retry` -> `retry`) keyed by item ID."""
+    out: dict[str, dict[str, Any]] = {}
+    for row in load_verdicts_deterministic(verdict_dir, pattern=pattern, dedupe_by_id=True):
+        vid = _extract_item_id(row)
+        if vid is not None:
+            out[vid] = row
+    return out
+
+
+def inject_canary_decoys(
+    real_items: Sequence[T],
+    sampler: Callable[[random.Random, int], Sequence[T]],
+    *,
+    run_id: str,
+    stage: str = "blind",
+    ratio: float = 0.06,
+    min_decoys: int = 4,
+    shuffle: bool = True,
+) -> tuple[list[T], int]:
+    """Inject negative Canary Decoys via a domain-specific `sampler(rng, count)` and `run_id` seed.
+
+    Returns `(combined_items, seed)`. When `real_items` is empty, returns `([], seed)` without
+    invoking `sampler`.
+    """
+    if ratio < 0.0:
+        raise ValueError(f"ratio must be >= 0.0, got {ratio}")
+    if min_decoys < 0:
+        raise ValueError(f"min_decoys must be >= 0, got {min_decoys}")
+
+    seed = derive_run_seed(run_id, stage)
+    if not real_items:
+        return [], seed
+
+    rng = random.Random(seed)
+    target_count = max(min_decoys, math.ceil(ratio * len(real_items))) if (ratio > 0.0 or min_decoys > 0) else 0
+    decoys = list(sampler(rng, target_count)) if target_count > 0 else []
+    combined = list(real_items) + decoys
+    if shuffle:
+        rng.shuffle(combined)
+    return combined, seed
