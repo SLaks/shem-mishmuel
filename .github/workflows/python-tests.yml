@@ -23,9 +23,9 @@ jobs:
         with:
           python-version: "3.11"
           enable-cache: true
-          cache-dependency-glob: "pyproject.toml"
+          cache-dependency-glob: "uv.lock"
       - name: Install Python dependencies
-        run: uv sync
+        run: uv sync --locked
       - name: Run Python unit tests
         run: uv run python -m unittest discover -s tests/python
       - name: Run Python unit tests (optimized -O)
