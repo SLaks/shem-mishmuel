@@ -2010,6 +2010,25 @@ mark.diyuk-mark {
   color: inherit;
   padding: 0 0.2rem;
   border-radius: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+mark.cit-quote-mark {
+  background: color-mix(in srgb, var(--brand-navy) 13%, transparent);
+  color: inherit;
+  padding: 0.05em 0.16em;
+  border-radius: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+[data-theme="dark"] mark.cit-quote-mark {
+  background: color-mix(in srgb, var(--brand-navy) 22%, transparent);
+}
+
+mark.cit-quote-mark.diyuk-mark {
+  background: color-mix(in srgb, var(--brand-gold) 32%, transparent);
 }
 
 /* Diplomatic-Reversible Paragraph Splits & Lockstep Sub-Segments */
@@ -3800,6 +3819,11 @@ a.source-license-chip:hover {
   -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+.preview-popover-body mark.cit-quote-mark,
+.preview-popover-body mark.diyuk-mark {
+  padding: 0 0.12em;
 }
 
 /* Selection Floating Toolbar */

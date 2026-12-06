@@ -105,4 +105,29 @@ test.describe("Inline Annotations: Rashei Tevos, Term Glosses & Hover Previews",
       .hover();
     await expect(previewTooltip).toBeHidden();
   });
+
+  test("hovering a longer citation highlights the quoted phrase inside a centered preview tooltip", async ({
+    page,
+  }) => {
+    const stripNk = (s) => String(s || "").replace(/[\u0591-\u05C7]/g, "");
+
+    await page.goto(`/maamar/${FIRST_MAAMAR_ID}`);
+    await waitForReaderReady(page, firstMaamar.title.header_he);
+
+    const seg2 = page.getByRole("region", { name: "אות ב׳" });
+    const sixthSup = seg2.getByRole("link", { name: "6", exact: true }).first();
+    await sixthSup.scrollIntoViewIfNeeded();
+    await page.evaluate(
+      () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
+    );
+    await sixthSup.hover();
+
+    const previewTooltip = page.getByRole("tooltip");
+    await expect(previewTooltip).toBeVisible({ timeout: 2000 });
+    await expect(previewTooltip).toContainText("בראשית רבה פ״ה:ב׳");
+
+    const previewMark = previewTooltip.locator("mark").first();
+    await expect(previewMark).toBeVisible();
+    expect(stripNk(await previewMark.innerText())).toContain("בואו ונפזר עצמנו");
+  });
 });

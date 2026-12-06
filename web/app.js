@@ -11,6 +11,10 @@ import {
 } from "./router.js";
 import { attachBottomSheetSwipe } from "./bottom-sheet.js";
 import {
+  highlightCitationExcerpt,
+  buildCenteredExcerptPreview,
+} from "./citation-highlight.js";
+import {
   isMaamarLearned,
   toggleMaamarLearned,
   getLearnedSet,
@@ -4943,57 +4947,6 @@ function renderUnavailableCitationDrawer(cit, unres) {
   openDrawerDom(true);
 }
 
-function _buildDiyukWordPattern(wordHe) {
-  const letters = Array.from(wordHe.replace(/[\u0591-\u05C7]/g, "").replace(/[^א-ת]/g, ""));
-  if (!letters.length) return "";
-  let pat = "(?:[שמבלכהוד][\\u0591-\\u05C7]*)?";
-  for (let i = 0; i < letters.length; i++) {
-    const ch = letters[i];
-    if (i > 0 && i < letters.length - 1 && (ch === "ו" || ch === "י")) {
-      pat += `(?:[${ch}][\\u0591-\\u05C7]*)?`;
-    } else {
-      pat += `${ch}[\\u0591-\\u05C7]*`;
-      if (i > 0 && i < letters.length - 1) {
-        pat += "(?:[וי][\\u0591-\\u05C7]*)?";
-      }
-    }
-  }
-  return pat;
-}
-
-function highlightDiyukPhrase(rawExcerpt, diyukPhrase) {
-  if (!rawExcerpt || !diyukPhrase) return esc(rawExcerpt || "");
-  const tryCandidates = [];
-  const cleaned = diyukPhrase
-    .replace(/["”״'׳()[\]]/g, " ")
-    .replace(/^\s*(?:לשון|מלשון|תיבת|מלת|מילת|דיוק|הדיוק)\s+/g, "")
-    .trim();
-  if (cleaned) tryCandidates.push(cleaned);
-  const coreOnly = cleaned.split(/\s+(?:מלשון|פירוש|מדוע|שמשמע|כלומר|ואילו|-|–)\s+/)[0]?.trim();
-  if (coreOnly && coreOnly !== cleaned) tryCandidates.push(coreOnly);
-
-  for (const cand of tryCandidates) {
-    const words = cand.split(/\s+/).filter((w) => /[א-ת]/.test(w));
-    if (!words.length) continue;
-    const wordPats = words.slice(0, 6).map(_buildDiyukWordPattern).filter(Boolean);
-    if (!wordPats.length) continue;
-    const sep = '[\\s\\u05BE,.;:"״\'׳()\\-–]+';
-    try {
-      const rx = new RegExp(wordPats.join(sep));
-      const m = rx.exec(rawExcerpt);
-      if (m && m[0]) {
-        const pre = rawExcerpt.slice(0, m.index);
-        const mid = m[0];
-        const post = rawExcerpt.slice(m.index + mid.length);
-        return `${esc(pre)}<mark class="diyuk-mark">${esc(mid)}</mark>${esc(post)}`;
-      }
-    } catch {
-      // ignore invalid regex fallback
-    }
-  }
-  return esc(rawExcerpt);
-}
-
 function renderCitationDrawer(cit, anchorIdx = 0) {
   if (isSourceTextUnavailable(cit)) {
     const unres =
@@ -5027,13 +4980,23 @@ function renderCitationDrawer(cit, anchorIdx = 0) {
   titleEl.textContent = dict.drawerCitTitle(refUi);
 
   const activeAnchor = normAnchorIdx > 0 ? cit.extra_anchors[normAnchorIdx - 1] : cit.source_anchor;
+  const activeSeg = (state.currentMaamar?.segments || []).find((s) => s.seg_index === cit.seg_index);
   const activeRawExcerpt =
     (normAnchorIdx > 0 && cit.extra_anchors?.[normAnchorIdx - 1]?.excerpt_he) ||
     cit.canonical_excerpt_he ||
     "";
-  const snippetHtml = cit.diyuk_check?.diyuk_phrase_he
-    ? highlightDiyukPhrase(activeRawExcerpt, cit.diyuk_check.diyuk_phrase_he)
-    : esc(activeRawExcerpt);
+  const snippetHtml = highlightCitationExcerpt(
+    activeRawExcerpt,
+    {
+      anchorText: activeAnchor?.exact_text || "",
+      segRasheiTevos: activeSeg?.rashei_tevos || null,
+      anchorStart: activeAnchor?.char_start ?? 0,
+      anchorEnd: activeAnchor?.char_end ?? 0,
+      citationMode: cit.citation_mode || "",
+      diyukPhrase: cit.diyuk_check?.diyuk_phrase_he || "",
+    },
+    esc
+  );
 
   let otherAppearances = [];
   for (const corp of state.sources?.corpora || []) {
@@ -6925,19 +6888,30 @@ function bindGlobalEvents() {
           const cit = (state.currentMaamar.citations || []).find((c) => c.citation_id === cid);
           if (!cit) return;
           const refUi = formatRefUi(cit.sefaria_ref, cit.display_ref_he);
+          const activeAnchor = (aIdx > 0 && cit.extra_anchors?.[aIdx - 1]) || cit.source_anchor;
+          const activeSeg = (state.currentMaamar?.segments || []).find(
+            (s) => s.seg_index === cit.seg_index
+          );
           const rawEx =
             (aIdx > 0 && cit.extra_anchors?.[aIdx - 1]?.excerpt_he) ||
             cit.canonical_excerpt_he ||
             "";
-          let trimmedEx = rawEx;
-          if (trimmedEx.length > 320) {
-            const sp = trimmedEx.lastIndexOf(" ", 320);
-            trimmedEx = `${trimmedEx.slice(0, sp > 180 ? sp : 320)}…`;
-          }
-          const snippet = isSourceTextUnavailable(cit)
-            ? t().hearaUnavailableHint
-            : trimmedEx;
-          previewPop.innerHTML = `<div class="preview-popover-title" ${uiDirAttr()}>${esc(refUi)}</div><div class="preview-popover-body" dir="rtl">${esc(snippet)}</div>`;
+          const bodyHtml = isSourceTextUnavailable(cit)
+            ? esc(t().hearaUnavailableHint)
+            : buildCenteredExcerptPreview(
+                rawEx,
+                {
+                  anchorText: activeAnchor?.exact_text || "",
+                  segRasheiTevos: activeSeg?.rashei_tevos || null,
+                  anchorStart: activeAnchor?.char_start ?? 0,
+                  anchorEnd: activeAnchor?.char_end ?? 0,
+                  citationMode: cit.citation_mode || "",
+                  diyukPhrase: cit.diyuk_check?.diyuk_phrase_he || "",
+                },
+                esc,
+                200
+              );
+          previewPop.innerHTML = `<div class="preview-popover-title" ${uiDirAttr()}>${esc(refUi)}</div><div class="preview-popover-body" dir="rtl">${bodyHtml}</div>`;
           const r = citTarget.getBoundingClientRect();
           previewPop.style.left = `${Math.max(12, Math.min(window.innerWidth - 372, r.left))}px`;
           previewPop.style.top = `${Math.max(66, r.top - 105)}px`;

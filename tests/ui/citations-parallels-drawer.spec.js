@@ -363,4 +363,53 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
       }
     }
   });
+
+  test("highlights quoted phrase in longer citations and composes quote + diyuk marks without breaking text", async ({
+    page,
+  }) => {
+    const stripNk = (s) =>
+      String(s || "")
+        .replace(/[\u0591-\u05BD\u05BF\u05C1-\u05C2\u05C4-\u05C7]/g, "")
+        .replace(/\u05BE/g, " ");
+
+    // Longer citation without diyuk: vayeshev-5680-01 footnote=2 (Bereshit Rabbah 84:18)
+    await page.goto(`/maamar/${RICH_MAAMAR_ID}?footnote=2`);
+    await waitForReaderReady(page, richMaamar.title.header_he);
+
+    const richDrawer = page.getByRole("dialog", {
+      name: /עיין בפנים: בראשית רבה פ״ד:י״ח/,
+    });
+    await expect(richDrawer).toBeVisible({ timeout: 15_000 });
+    await expect(
+      richDrawer.getByText(richMaamar.citations[1].canonical_excerpt_he)
+    ).toBeVisible();
+
+    const quoteMarks = richDrawer.locator("mark");
+    await expect(quoteMarks).toHaveCount(1);
+    await expect(quoteMarks.first()).toBeVisible();
+    const quoteText = stripNk(await quoteMarks.first().innerText());
+    expect(quoteText).toContain("כשרצית נתת בלבם לאהב");
+    expect(quoteText).not.toContain("אתם מכרתם");
+
+    // Longer citation with BOTH quoted phrase and nested verbal diyuk: chanukah-5673-02 footnote=1
+    const c5673 = loadMaamar("chanukah-5673-02");
+    await page.goto("/maamar/chanukah-5673-02?footnote=1");
+    await waitForReaderReady(page, c5673.title.header_he);
+
+    const alDrawer = page.getByRole("dialog", {
+      name: /עיין בפנים: סידור אשכנז ז׳/,
+    });
+    await expect(alDrawer).toBeVisible({ timeout: 15_000 });
+    await expect(
+      alDrawer.getByText(c5673.citations[0].canonical_excerpt_he)
+    ).toBeVisible();
+
+    const composedMarks = alDrawer.locator("mark");
+    expect(await composedMarks.count()).toBeGreaterThanOrEqual(2);
+    await expect(composedMarks.first()).toBeVisible();
+    const composedText = stripNk((await composedMarks.allInnerTexts()).join(" "));
+    expect(composedText).toContain("רבת את ריבם");
+    expect(composedText).toContain("דנת את דינם");
+    expect(composedText).not.toContain("גבורים ביד חלשים");
+  });
 });
