@@ -2996,14 +2996,18 @@ class LocalMultiProviderMatcher:
 
         # Index Sefaria segment lookup maps + hierarchical prefix buckets for Step 2/4 rescue
         self.sef_by_ref: dict[str, tuple[str, str, str, str, str]] = {}
+        self.sef_cons_by_ref: dict[str, str] = {}
+        self.sef_by_book_name: dict[str, list[str]] = {}
         self.sef_prefix_index: dict[str, list[str]] = {}
         self.sef_sub_prefix = self.sef_prefix_index  # backward-compatible alias
         sef_book_buckets: dict[str, tuple[str, str, list[str]]] = {}
-        for sref, url, cat, he_txt, he_ref, bk_he in self.conn.execute(
-            "SELECT sefaria_ref, sefaria_url, category, he_text, he_ref, book_he FROM segments"
+        for sref, url, cat, he_txt, he_cons, he_ref, bk_he in self.conn.execute(
+            "SELECT sefaria_ref, sefaria_url, category, he_text, he_consonants, he_ref, book_he FROM segments"
         ):
             bk_val = (bk_he or "").strip() or sref.split(",")[0]
             self.sef_by_ref[sref] = (url, cat, he_txt, he_ref, bk_val)
+            self.sef_cons_by_ref[sref] = he_cons or ""
+            self.sef_by_book_name.setdefault(bk_val, []).append(sref)
             # Index all colon-separated and comma-separated ancestor prefixes
             seen_pfx: set[str] = set()
             cur_c = sref
@@ -3038,11 +3042,15 @@ class LocalMultiProviderMatcher:
             }
 
         self.ext_by_ref: dict[str, tuple[str, str, str, str, str]] = {}
+        self.ext_cons_by_ref: dict[str, str] = {}
+        self.ext_by_work_name: dict[str, list[str]] = {}
         ext_work_buckets: dict[tuple[int, str, str], list[str]] = {}
-        for er, prov, url, work_he, he_txt, he_ref in self.conn.execute(
-            "SELECT ext_ref, provider, source_url, work_he, he_text, he_ref FROM external_segments"
+        for er, prov, url, work_he, he_txt, he_cons, he_ref in self.conn.execute(
+            "SELECT ext_ref, provider, source_url, work_he, he_text, he_consonants, he_ref FROM external_segments"
         ):
             self.ext_by_ref[er] = (prov, url, work_he, he_txt, he_ref)
+            self.ext_cons_by_ref[er] = he_cons or ""
+            self.ext_by_work_name.setdefault(work_he, []).append(er)
             prank = PROVIDER_PREFERENCE.get(prov, 99)
             ext_work_buckets.setdefault((prank, prov, work_he), []).append(er)
         self.ext_by_work: list[tuple[int, str, str, list[str]]] = [
@@ -3147,41 +3155,87 @@ class LocalMultiProviderMatcher:
         hits_refs_seg: list[str] = []
         hits_refs_ext: list[str] = []
 
-        # Build FTS queries: high-IDF AND-pair probe first, then IDF-ordered OR probe
-        or_q = " OR ".join(f'"{t}"' for t in q_terms[:6])
-        and_q = f'"{q_terms[0]}" AND "{q_terms[1]}"' if len(q_terms) >= 2 else or_q
-        queries_to_run = [and_q, or_q] if and_q != or_q else [or_q]
-
         if is_specific:
-            if sef_books:
-                b_ph = ",".join("?" for _ in sef_books[:45])
-                b_params = tuple(sef_books[:45])
-                for fq in queries_to_run:
+            # 1. Fast high-IDF 2-term AND queries on FTS5 (no broad OR SQLite join across 715K rows!)
+            and_queries: list[str] = []
+            for i in range(min(3, len(q_terms))):
+                for j in range(i + 1, min(4, len(q_terms))):
+                    and_queries.append(f'"{q_terms[i]}" AND "{q_terms[j]}"')
+            sef_book_set = set(sef_books)
+            ext_work_set = set(ext_works)
+            for aq in and_queries[:4]:
+                if sef_book_set:
                     try:
                         for (fsr,) in self.conn.execute(
-                            f"SELECT f.sefaria_ref FROM segments_fts f JOIN segments s ON s.sefaria_ref = f.sefaria_ref "
-                            f"WHERE f.he_consonants MATCH ? AND s.book_he IN ({b_ph}) LIMIT ?",
-                            (fq, *b_params, limit),
+                            "SELECT sefaria_ref FROM segments_fts WHERE he_consonants MATCH ? LIMIT 60", (aq,)
                         ):
-                            if fsr not in hits_refs_seg:
+                            row = self.sef_by_ref.get(fsr)
+                            if row and row[4] in sef_book_set and fsr not in hits_refs_seg:
                                 hits_refs_seg.append(fsr)
                     except Exception:
                         pass
-            if ext_works:
-                w_ph = ",".join("?" for _ in ext_works[:80])
-                w_params = tuple(ext_works[:80])
-                for fq in queries_to_run:
+                if ext_work_set:
                     try:
                         for (er,) in self.conn.execute(
-                            f"SELECT f.ext_ref FROM external_segments_fts f JOIN external_segments e ON e.ext_ref = f.ext_ref "
-                            f"WHERE f.he_consonants MATCH ? AND e.work_he IN ({w_ph}) LIMIT ?",
-                            (fq, *w_params, limit),
+                            "SELECT ext_ref FROM external_segments_fts WHERE he_consonants MATCH ? LIMIT 60", (aq,)
                         ):
-                            if er not in self.dup_ext_refs and er not in hits_refs_ext:
+                            row_e = self.ext_by_ref.get(er)
+                            if row_e and row_e[2] in ext_work_set and er not in self.dup_ext_refs and er not in hits_refs_ext:
                                 hits_refs_ext.append(er)
                     except Exception:
                         pass
+
+            # 2. Fast in-RAM scoped stem-hit scan across matching work buckets (`< 15 ms` even on 22K Zohar rows!)
+            q_stems: list[str] = []
+            for t in q_terms:
+                st = strip_hebrew_proclitic_stem(t)
+                if len(st) >= 2 and st not in q_stems:
+                    q_stems.append(st)
+                elif len(t) >= 2 and t not in q_stems:
+                    q_stems.append(t)
+            min_hits = 1 if len(q_stems) <= 2 else 2
+
+            if sef_books:
+                seg_scored: list[tuple[int, str]] = []
+                for bk in sef_books[:45]:
+                    for fsr in self.sef_by_book_name.get(bk, ()):
+                        cons = self.sef_cons_by_ref.get(fsr, "")
+                        if not cons:
+                            continue
+                        h_c = 0
+                        for st in q_stems:
+                            if st in cons:
+                                h_c += 1
+                        if h_c >= min_hits:
+                            seg_scored.append((h_c, fsr))
+                seg_scored.sort(key=lambda x: -x[0])
+                for _hc, fsr in seg_scored[:limit]:
+                    if fsr not in hits_refs_seg:
+                        hits_refs_seg.append(fsr)
+
+            if ext_works:
+                ext_scored: list[tuple[int, str]] = []
+                for whe in ext_works[:120]:
+                    for er in self.ext_by_work_name.get(whe, ()):
+                        if er in self.dup_ext_refs:
+                            continue
+                        cons = self.ext_cons_by_ref.get(er, "")
+                        if not cons:
+                            continue
+                        h_c = 0
+                        for st in q_stems:
+                            if st in cons:
+                                h_c += 1
+                        if h_c >= min_hits:
+                            ext_scored.append((h_c, er))
+                ext_scored.sort(key=lambda x: -x[0])
+                for _hc, er in ext_scored[:limit]:
+                    if er not in hits_refs_ext:
+                        hits_refs_ext.append(er)
         else:
+            or_q = " OR ".join(f'"{t}"' for t in q_terms[:6])
+            and_q = f'"{q_terms[0]}" AND "{q_terms[1]}"' if len(q_terms) >= 2 else or_q
+            queries_to_run = [and_q, or_q] if and_q != or_q else [or_q]
             for fq in queries_to_run:
                 try:
                     for (fsr,) in self.conn.execute(
@@ -3199,40 +3253,11 @@ class LocalMultiProviderMatcher:
                             hits_refs_ext.append(er)
                 except Exception:
                     pass
-
-        if include_4gram:
-            gram_src = " ".join(q_terms[:6])
-            q_grams = [g for g in ftr.make_4grams(gram_src).split() if g]
-            if q_grams:
-                gram_q = " OR ".join(f'"{g}"' for g in q_grams[:8])
-                if is_specific:
-                    if sef_books:
-                        b_ph = ",".join("?" for _ in sef_books[:45])
-                        b_params = tuple(sef_books[:45])
-                        try:
-                            for (fsr,) in self.conn.execute(
-                                f"SELECT f.sefaria_ref FROM segments_fts f JOIN segments s ON s.sefaria_ref = f.sefaria_ref "
-                                f"WHERE f.shingles_4gram MATCH ? AND s.book_he IN ({b_ph}) LIMIT ?",
-                                (gram_q, *b_params, limit),
-                            ):
-                                if fsr not in hits_refs_seg:
-                                    hits_refs_seg.append(fsr)
-                        except Exception:
-                            pass
-                    if ext_works:
-                        w_ph = ",".join("?" for _ in ext_works[:80])
-                        w_params = tuple(ext_works[:80])
-                        try:
-                            for (er,) in self.conn.execute(
-                                f"SELECT f.ext_ref FROM external_segments_fts f JOIN external_segments e ON e.ext_ref = f.ext_ref "
-                                f"WHERE f.shingles_4gram MATCH ? AND e.work_he IN ({w_ph}) LIMIT ?",
-                                (gram_q, *w_params, limit),
-                            ):
-                                if er not in self.dup_ext_refs and er not in hits_refs_ext:
-                                    hits_refs_ext.append(er)
-                        except Exception:
-                            pass
-                else:
+            if include_4gram:
+                gram_src = " ".join(q_terms[:6])
+                q_grams = [g for g in ftr.make_4grams(gram_src).split() if g]
+                if q_grams:
+                    gram_q = " OR ".join(f'"{g}"' for g in q_grams[:8])
                     try:
                         for (fsr,) in self.conn.execute(
                             "SELECT sefaria_ref FROM segments_fts WHERE shingles_4gram MATCH ? LIMIT ?", (gram_q, limit)

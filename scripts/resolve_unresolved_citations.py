@@ -245,9 +245,13 @@ def mode_harvest(run_dir: Path, cfg: HunterConfig) -> int:
     harvested: list[dict[str, Any]] = []
     auto_cnt = 0
     hyde_cnt = 0
+    # Cache work-consistent available citations across entries to avoid O(N_entries * N_cits) work checks
+    work_consistent_cits_cache: dict[tuple[str, tuple[str, ...]], list[tuple[str, str, str, str]]] = {}
 
     try:
-        for ent in entries:
+        for idx_e, ent in enumerate(entries, 1):
+            if idx_e % 25 == 0 or idx_e == len(entries):
+                print(f"  [harvest] {idx_e}/{len(entries)} entries...", flush=True)
             uid = ent["unresolved_id"]
             cid = ent["citation_id"]
             disp = ent["display_ref_he"]
@@ -300,11 +304,37 @@ def mode_harvest(run_dir: Path, cfg: HunterConfig) -> int:
             for stbl, rk, _sup in esr.find_cocitation_candidates(matcher.conn, sib_refs, disp, eff_req_refs, cat, limit=30):
                 chan_lists["cocite"].append((stbl, rk))
 
-            # Stage 0c: Intra-Shem-MiShmuel citation memory
-            for stbl, rk, _ov in esr.find_intra_sm_citation_memory(
-                shard_docs, " ".join(query_views[:2]), disp, eff_req_refs, exclude_citation_id=cid, limit=12
-            ):
-                chan_lists["intra_sm"].append((stbl, rk))
+            # Stage 0c: Intra-Shem-MiShmuel citation memory (work-bucket cached)
+            w_cache_k = (disp, tuple(eff_req_refs))
+            if w_cache_k not in work_consistent_cits_cache:
+                wc_rows: list[tuple[str, str, str, str]] = []
+                for _m, s_doc in shard_docs.items():
+                    for c_it in s_doc.get("citations", []):
+                        if not c_it.get("source_text_available"):
+                            continue
+                        prov_c = (c_it.get("source_provider") or "").strip()
+                        sref_c = (c_it.get("sefaria_ref") or "").strip()
+                        disp_c = (c_it.get("display_ref_he") or "").strip()
+                        if not sref_c or prov_c in ("", "unavailable", "curated_print"):
+                            continue
+                        if esr.is_work_consistent(disp, eff_req_refs, sref_c, disp_c, c_it.get("category", ""), prov_c)[0]:
+                            stbl_c = "segments" if prov_c == "sefaria" else "external_segments"
+                            probe_c = f"{(c_it.get('source_anchor') or {}).get('exact_text', '')} {c_it.get('canonical_excerpt_he', '')}".strip()
+                            wc_rows.append((c_it.get("citation_id", ""), stbl_c, sref_c, probe_c))
+                work_consistent_cits_cache[w_cache_k] = wc_rows
+            claim_probe = " ".join(query_views[:2])
+            if len(esr.extract_content_words(claim_probe)) >= 2:
+                ism_best: dict[tuple[str, str], float] = {}
+                for cid_c, stbl_c, sref_c, probe_c in work_consistent_cits_cache[w_cache_k]:
+                    if cid_c == cid:
+                        continue
+                    ov_c, hits_c, _ = esr.compute_strict_overlap(claim_probe, probe_c)
+                    if ov_c >= 0.45 and hits_c >= 2:
+                        k_c = (stbl_c, sref_c)
+                        if k_c not in ism_best or ov_c > ism_best[k_c]:
+                            ism_best[k_c] = ov_c
+                for stbl_c, sref_c in sorted(ism_best, key=lambda x: -ism_best[x])[:12]:
+                    chan_lists["intra_sm"].append((stbl_c, sref_c))
 
             # Existing candidate leads (e.g., 43 needs_blind_verification items)
             for ld in ent.get("candidate_leads") or []:
@@ -527,7 +557,10 @@ def mode_reharvest_hyde(run_dir: Path, cfg: HunterConfig) -> int:
     added_cands = 0
 
     try:
-        for ent in h_doc.get("entries", []):
+        entries_h = h_doc.get("entries", [])
+        for idx_e, ent in enumerate(entries_h, 1):
+            if idx_e % 25 == 0 or idx_e == len(entries_h):
+                print(f"  [reharvest-hyde] {idx_e}/{len(entries_h)} entries...", flush=True)
             uid = ent["unresolved_id"]
             h_item = hyde_by_uid.get(uid)
             if not h_item:
