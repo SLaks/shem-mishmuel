@@ -453,6 +453,8 @@ def rebuild_unresolved_sources_from_shards(
     toc_meta_by_mid: dict[str, dict[str, Any]] | None = None,
     extra_meta_by_cid: dict[str, dict[str, Any]] | None = None,
     out_path: Path = DEFAULT_UNRESOLVED_PATH,
+    *,
+    write: bool = True,
 ) -> dict[str, Any]:
     """
     Scan all shard documents and emit `data/unresolved_sources.json` covering 100% of
@@ -612,6 +614,8 @@ def rebuild_unresolved_sources_from_shards(
         },
         "entries": entries,
     }
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    if write:
+        from smlib.io import atomic_write_json
+
+        atomic_write_json(out_path, payload)
     return payload

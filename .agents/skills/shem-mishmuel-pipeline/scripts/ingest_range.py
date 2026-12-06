@@ -19,9 +19,7 @@ import hashlib
 import json
 import re
 import sys
-import time
 import urllib.parse
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
@@ -34,6 +32,13 @@ if str(SCRIPTS_DIR) not in sys.path:
 import nikud_aligner as na  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import expand_parallel_corpus as epc  # noqa: E402
+from smlib import hebrew_text as ht, net as smnet  # noqa: E402
+from smlib.io import atomic_write_json  # noqa: E402
+from smlib.logging_utils import SkipCounter, get_logger  # noqa: E402
+
+log = get_logger("ingest_range")
+SKIPS = SkipCounter("ingest_range", logger=log)
+RATE_LIMITER = smnet.HostRateLimiter(rate_per_sec=5.0, burst=10)
 
 RAW_DIR = ROOT / "local_db" / "sefaria_raw"
 COCITE_DIR = RAW_DIR / "cocitations"
@@ -43,8 +48,8 @@ CORPUS_DIR = RAW_DIR / "corpus"
 SEFARIA_API = "https://www.sefaria.org/api"
 NAKDAN_API = "https://nakdan-u1-0.loadbalancer.dicta.org.il/api"
 
-NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
-HTML_TAG_RE = re.compile(r"<[^>]+>")
+NIKUD_RE = ht.DIACRITICS_RE
+HTML_TAG_RE = ht.HTML_TAG_RE
 
 GERESH_HINTS = {
     "הי'": "היה", "והי'": "והיה", "שהי'": "שהיה", "יהי'": "יהיה", "שיהי'": "שיהיה",
@@ -54,12 +59,11 @@ GERESH_HINTS = {
 
 
 def strip_html(s: str) -> str:
-    s = HTML_TAG_RE.sub("", s)
-    return s.replace("&nbsp;", " ").replace("&thinsp;", " ").strip()
+    return ht.clean_html(s)
 
 
 def strip_nikud(s: str) -> str:
-    return NIKUD_RE.sub("", s)
+    return ht.strip_diacritics(s)
 
 
 def enforce_exact_consonants(raw: str, pointed: str) -> str:
@@ -82,17 +86,16 @@ def enforce_exact_consonants(raw: str, pointed: str) -> str:
 
 
 def http_get_json(url: str, retries: int = 3) -> Any:
-    last_err: Exception | None = None
-    for attempt in range(retries):
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": "ShemMiShmuelStudyEdition/1.0"})
-            with urllib.request.urlopen(req, timeout=30) as resp:
-                return json.loads(resp.read().decode("utf-8"))
-        except Exception as e:
-            last_err = e
-            if attempt + 1 < retries:
-                time.sleep(0.8 * (2 ** attempt))
-    raise RuntimeError(f"HTTP GET failed after {retries} attempts for {url}: {last_err}")
+    res = smnet.http_get_json(
+        url,
+        headers={"User-Agent": "ShemMiShmuelStudyEdition/1.0"},
+        timeout=30.0,
+        max_retries=max(0, retries - 1),
+        rate_limiter=RATE_LIMITER,
+    )
+    if not res.ok:
+        raise RuntimeError(f"HTTP GET failed (status={res.status}) for {url}: {res.error}")
+    return res.data
 
 
 def vocalize_segment(seg_raw: str, retries: int = 3) -> tuple[str, bool]:
@@ -101,42 +104,44 @@ def vocalize_segment(seg_raw: str, retries: int = 3) -> tuple[str, bool]:
     overrides = na.load_overrides(ROOT / "local_db" / "rabbinic_nikud_overrides.json")
     hinted_text, recs = na.prepare_dicta_hint(seg_raw)
 
-    payload = json.dumps(
-        {
-            "task": "nakdan",
-            "genre": "rabbinic",
-            "data": hinted_text,
-            "addmorph": False,
-            "keepqq": True,
-            "keepktivmale": True,
-            "keepmetagim": False,
-        }
-    ).encode("utf-8")
+    body = {
+        "task": "nakdan",
+        "genre": "rabbinic",
+        "data": hinted_text,
+        "addmorph": False,
+        "keepqq": True,
+        "keepktivmale": True,
+        "keepmetagim": False,
+    }
     for attempt in range(retries):
-        req = urllib.request.Request(
+        res = smnet.http_post_json(
             NAKDAN_API,
-            data=payload,
-            headers={"Content-Type": "application/json", "User-Agent": "ShemMiShmuelStudyEdition/1.0"},
-            method="POST",
+            body,
+            headers={"User-Agent": "ShemMiShmuelStudyEdition/1.0"},
+            timeout=30.0,
+            max_retries=1,
+            rate_limiter=RATE_LIMITER,
         )
+        if not res.ok or not isinstance(res.data, list):
+            if res.transient and attempt + 1 < retries:
+                continue
+            SKIPS.add("nakdan_http_error", example=f"status={res.status}:{res.error}")
+            return (seg_raw, False)
         try:
-            with urllib.request.urlopen(req, timeout=30) as resp:
-                tokens = json.loads(resp.read().decode("utf-8"))
-
-            aligned = na.apply_dicta_response_to_raw(seg_raw, recs, tokens, overrides)
+            aligned = na.apply_dicta_response_to_raw(seg_raw, recs, res.data, overrides)
 
             # Verify non-trivial segments actually received nikud vowels
             heb_words = [w for w in seg_raw.split() if not na.should_skip_token_nikud(w)]
             pointed_cnt = sum(1 for w in aligned.split() if not na.should_skip_token_nikud(w) and na.has_vowel(w))
             if len(heb_words) >= 5 and pointed_cnt == 0:
                 if attempt + 1 < retries:
-                    time.sleep(0.8 * (2 ** attempt))
                     continue
                 return (seg_raw, False)
             return (aligned, na.strip_nikud(aligned) == na.strip_nikud(seg_raw))
-        except Exception:
+        except Exception as exc:
+            SKIPS.add("nakdan_align_error", example=str(exc))
             if attempt + 1 < retries:
-                time.sleep(0.8 * (2 ** attempt))
+                continue
     return (seg_raw, False)
 
 
@@ -157,7 +162,7 @@ def ingest_node(target: dict[str, Any]) -> dict[str, int]:
     text_cache = RAW_DIR / f"shem_mishmuel_{sec_slug}_text.json"
     if not text_cache.exists():
         data = http_get_json(f"{SEFARIA_API}/texts/{enc_ref}?context=0&pad=0")
-        text_cache.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(text_cache, data)
     else:
         data = json.loads(text_cache.read_text(encoding="utf-8"))
 
@@ -174,7 +179,7 @@ def ingest_node(target: dict[str, Any]) -> dict[str, int]:
     if not links_cache.exists():
         l_data = http_get_json(f"{SEFARIA_API}/links/{enc_ref}?with_text=1")
         all_links = l_data if isinstance(l_data, list) else []
-        links_cache.write_text(json.dumps(all_links, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(links_cache, all_links)
         fetched_links = 1
     else:
         raw_l = json.loads(links_cache.read_text(encoding="utf-8"))
@@ -216,20 +221,16 @@ def ingest_node(target: dict[str, Any]) -> dict[str, int]:
             if not ok:
                 ch_ok = False
                 failed_nakdan_segs += 1
-        nak_file.write_text(
-            json.dumps(
-                {
-                    "section_id": target["section_id"],
-                    "chapter": ch_num,
-                    "sefaria_ref": ch_ref,
-                    "all_vocalized": ch_ok,
-                    "raw": raw_segs,
-                    "nikud": pointed_segs,
-                },
-                ensure_ascii=False,
-                indent=2,
-            ),
-            encoding="utf-8",
+        atomic_write_json(
+            nak_file,
+            {
+                "section_id": target["section_id"],
+                "chapter": ch_num,
+                "sefaria_ref": ch_ref,
+                "all_vocalized": ch_ok,
+                "raw": raw_segs,
+                "nikud": pointed_segs,
+            },
         )
         vocalized_chs += 1
 
@@ -270,9 +271,10 @@ def ingest_node(target: dict[str, Any]) -> dict[str, int]:
                                 "he": x.get("he"),
                             }
                         )
-                cpath.write_text(json.dumps(kept, ensure_ascii=False, indent=2), encoding="utf-8")
+                atomic_write_json(cpath, kept)
                 return 1
-            except Exception:
+            except Exception as exc:
+                SKIPS.add("cocite_fetch_error", example=f"{aref}: {exc}")
                 return 0
 
         with ThreadPoolExecutor(max_workers=6) as pool:

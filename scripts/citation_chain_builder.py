@@ -16,6 +16,9 @@ from typing import Any
 
 import citation_zone_matcher as czm
 import hebrew_ref_resolver as hrr
+from smlib.logging_utils import get_logger
+
+log = get_logger("citation_chain_builder")
 
 
 _ROLE_PRIORITY: dict[str, int] = {
@@ -218,8 +221,9 @@ def normalize_spaced_sefaria_refs(
             cit["sefaria_url"] = row[0]
         try:
             cit["display_ref_he"] = hrr.resolve_hebrew_ref(cand, row[1] or cit.get("display_ref_he") or "")
-        except Exception:
-            pass
+        except (ValueError, sqlite3.Error) as e:
+            # Keep the previous display_ref_he; resolver failure is non-fatal but must be visible.
+            log.debug("display_ref_he unresolved for %s: %s", cand, e)
         if audits_by_id is not None:
             aid = (cit.get("verification") or {}).get("audit_id")
             if aid and aid in audits_by_id:

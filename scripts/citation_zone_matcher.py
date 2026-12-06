@@ -24,7 +24,14 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 import hebrew_ref_resolver as hrr  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
+from smlib import hebrew_text as ht  # noqa: E402
+from smlib.logging_utils import get_logger  # noqa: E402
 
+log = get_logger("citation_zone_matcher")
+
+# Legacy "narrow" class kept byte-identical: unlike smlib.hebrew_text.DIACRITICS_RE it also deletes
+# U+05C6 (nun hafukha) via the \u05C4-\u05C7 range. strip_nikud()/norm_cons() feed persisted
+# sqlite/index keys, so their output must not drift.
 NIKUD_RE = re.compile(r"[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4-\u05C7]")
 NON_HEB_RE = re.compile(r"[^\u05D0-\u05EA\s]")
 TRAILING_PUNCT_RE = re.compile(r"[,.;:?!\-–—]+$")
@@ -120,12 +127,14 @@ HILCHOT_ENGLISH_KEYWORDS: list[tuple[tuple[str, ...], tuple[str, ...]]] = [
 
 
 def strip_nikud(text: str) -> str:
-    return NIKUD_RE.sub("", text)
+    """Strip nikud/cantillation, keep maqaf/paseq/sof-pasuq; ALSO drop U+05C6 (legacy, byte-identical)."""
+    return ht.strip_diacritics(text).replace("\u05c6", "")
 
 
 def norm_cons(text: str) -> str:
-    s = (text or "").replace("\u05be", " ").replace("־", " ").replace("\u05c0", " ").replace("\u05c3", " ").replace("\u05c6", " ")
-    s = strip_nikud(s)
+    """Search key: maqaf/paseq/sof-pasuq/nun-hafukha -> spaces, strip nikud, Divine-Name normalization,
+    non-Hebrew -> spaces. Built on `smlib.hebrew_text.norm_search_consonants` (byte-identical output)."""
+    s = ht.norm_search_consonants(text)
     s = s.replace("אלקים", "אלהים").replace("ה'", "יהוה").replace("ה׳", "יהוה")
     return re.sub(r"\s+", " ", NON_HEB_RE.sub(" ", s)).strip()
 
@@ -581,7 +590,9 @@ def scan_fts_candidates_in_segment(
                     """,
                     (fts_q,),
                 ).fetchall()
-            except Exception:
+            except sqlite3.Error as e:
+                # Malformed FTS5 MATCH expression or missing index: treat as "no hits", but log it.
+                log.debug("FTS query failed (%s) for %r", e, fts_q)
                 rows = []
 
             if not rows:

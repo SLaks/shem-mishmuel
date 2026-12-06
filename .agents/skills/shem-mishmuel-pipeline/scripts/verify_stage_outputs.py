@@ -39,6 +39,9 @@ import nikud_aligner as na  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402
+from smlib.catalog import VALID_RELS, VALID_ROLES  # noqa: E402
+from smlib.hebrew_text import DIACRITICS_RE  # noqa: E402
+from smlib.io import atomic_write_json, atomic_write_text  # noqa: E402
 
 RAW_DIR = ROOT / "local_db" / "sefaria_raw"
 NAKDAN_DIR = RAW_DIR / "nakdan"
@@ -51,7 +54,7 @@ MAX_AUTHOR_RETRY_BYTES = 38_000
 MAX_BLIND_RETRY_BYTES = 42_000
 
 VOWEL_RE = re.compile(r"[\u05B0-\u05BC\u05C1\u05C2\u05C7]")
-NIKUD_ALL_RE = re.compile(r"[\u0591-\u05C7]")
+NIKUD_ALL_RE = DIACRITICS_RE
 HEB_WORD_RE = re.compile(r"[\u05D0-\u05EA]{2,}")
 EXPLICIT_CUE_RE = re.compile(
     r"\b(כתיב|שנאמר|דכתיב|במדרש|במ\"ר|בש\"ס|בגמרא|ברש\"י|ברמב\"ן|בזוה\"ק|בזוהר|במהר\"ל)\b"
@@ -65,11 +68,6 @@ VAGUE_CUE_RE = re.compile(
     r"|במפרשים|המפרשים|המפורשים"
     r")"
 )
-
-VALID_ROLES = {
-    "year_header", "opening_quote", "kushya", "mashal", "yesod",
-    "diyuk", "development", "tirutz", "avodah_application", "chasima",
-}
 
 
 def safe_slug(s: str) -> str:
@@ -113,7 +111,7 @@ def append_issues(records: list[dict[str, Any]]) -> int:
 def write_summary_markdown() -> None:
     LOGS_DIR.mkdir(parents=True, exist_ok=True)
     if not ISSUES_JSONL.exists():
-        SUMMARY_MD.write_text("# Pipeline Investigation Log Summary\n\nNo issues logged.\n", encoding="utf-8")
+        atomic_write_text(SUMMARY_MD, "# Pipeline Investigation Log Summary\n\nNo issues logged.\n")
         return
 
     entries = [
@@ -159,7 +157,7 @@ def write_summary_markdown() -> None:
             f"- **[{e.get('severity', 'info').upper()}] `{e.get('issue_type')}`** on `{e.get('target_id')}`: {e.get('detail')}"
         )
 
-    SUMMARY_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    atomic_write_text(SUMMARY_MD, "\n".join(lines) + "\n")
 
 
 def nikud_word_ratio(pointed_text: str) -> tuple[int, int, float]:
@@ -233,7 +231,7 @@ def check_ingest_stage(run_dir: Path) -> int:
     write_summary_markdown()
     if retry_items:
         retry_path = run_dir / "retry_ingest.json"
-        retry_path.write_text(json.dumps(retry_items, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(retry_path, retry_items)
         print(f"INGEST CHECK FAILED: {len(retry_items)} item(s) need retry -> {retry_path}")
         return 2
 
@@ -598,17 +596,13 @@ def check_blind_stage(run_dir: Path) -> int:
         for env in envs:
             if cur and len(json.dumps(cur + [env], ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > MAX_BLIND_RETRY_BYTES:
                 c_idx += 1
-                (retry_dir / f"retry_blind_{c_idx:02d}.json").write_text(
-                    json.dumps(cur, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
-                )
+                atomic_write_json(retry_dir / f"retry_blind_{c_idx:02d}.json", cur, indent=None)
                 cur = [env]
             else:
                 cur.append(env)
         if cur:
             c_idx += 1
-            (retry_dir / f"retry_blind_{c_idx:02d}.json").write_text(
-                json.dumps(cur, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
-            )
+            atomic_write_json(retry_dir / f"retry_blind_{c_idx:02d}.json", cur, indent=None)
         total_missing = sum(len(x["items"]) for x in envs)
         print(f"BLIND CHECK FAILED: {total_missing} blind item(s) missing/invalid -> {retry_dir} ({c_idx} chunk(s)).")
         return 2
@@ -723,17 +717,13 @@ def check_vague_author_stage(run_dir: Path, log_issues: bool = True) -> int:
         for fit in failed_items:
             if cur and len(json.dumps(cur + [fit], ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > 32_000:
                 b_idx += 1
-                (retry_dir / f"retry_vbatch_{b_idx:02d}.json").write_text(
-                    json.dumps(cur, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
-                )
+                atomic_write_json(retry_dir / f"retry_vbatch_{b_idx:02d}.json", cur, indent=None)
                 cur = [fit]
             else:
                 cur.append(fit)
         if cur:
             b_idx += 1
-            (retry_dir / f"retry_vbatch_{b_idx:02d}.json").write_text(
-                json.dumps(cur, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
-            )
+            atomic_write_json(retry_dir / f"retry_vbatch_{b_idx:02d}.json", cur, indent=None)
         print(f"VAGUE-AUTHOR CHECK FAILED: {len(failed_items)} item(s) need retry -> {retry_dir} ({b_idx} batch(es)).")
         return 2
 
@@ -817,17 +807,13 @@ def check_vague_blind_stage(run_dir: Path, log_issues: bool = True) -> int:
         for fit in failed_items:
             if cur and len(json.dumps(cur + [fit], ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > 35_000:
                 b_idx += 1
-                (retry_dir / f"retry_vblind_{b_idx:02d}.json").write_text(
-                    json.dumps(cur, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
-                )
+                atomic_write_json(retry_dir / f"retry_vblind_{b_idx:02d}.json", cur, indent=None)
                 cur = [fit]
             else:
                 cur.append(fit)
         if cur:
             b_idx += 1
-            (retry_dir / f"retry_vblind_{b_idx:02d}.json").write_text(
-                json.dumps(cur, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
-            )
+            atomic_write_json(retry_dir / f"retry_vblind_{b_idx:02d}.json", cur, indent=None)
         print(f"VAGUE-BLIND CHECK FAILED: {len(failed_items)} verdict(s) missing/invalid -> {retry_dir} ({b_idx} batch(es)).")
         return 2
 
@@ -1192,9 +1178,7 @@ def _pack_retry_batches(
         break
 
     for idx, batch in enumerate(batches, 1):
-        (retry_dir / f"{prefix}_{idx:02d}.json").write_text(
-            json.dumps(batch, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
-        )
+        atomic_write_json(retry_dir / f"{prefix}_{idx:02d}.json", batch, indent=None)
     return len(batches)
 
 
@@ -1205,10 +1189,7 @@ def check_parallel_author_stage(run_dir: Path) -> int:
         for it in json.loads(bf.read_text(encoding="utf-8")):
             in_items[it["id"]] = it
     authored = _load_authored_map(run_dir / "parallel_authored", "pauthored_*.json", "pauthored_retry_*.json")
-    valid_rels = {
-        "lineage_root", "parallel_synthesis", "complementary_angle",
-        "dialectical_contrast", "shared_mashal", "halachic_bridge", "self_cross_reference",
-    }
+    valid_rels = VALID_RELS
     failed: list[dict[str, Any]] = []
     issues: list[dict[str, Any]] = []
     for mid, src_it in in_items.items():

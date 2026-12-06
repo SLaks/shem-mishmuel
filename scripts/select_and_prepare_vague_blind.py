@@ -23,6 +23,15 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = ROOT / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
+from smlib.blind import gate  # noqa: E402
+from smlib.hebrew_text import DIACRITICS_RE, HTML_TAG_RE, clean_he as _sm_clean_he, norm_search_consonants, strip_diacritics  # noqa: E402
+from smlib.io import atomic_write_json  # noqa: E402
+
 SHORTLIST_PATH = ROOT / "local_db" / "vague_candidates_shortlist.json"
 INVENTORY_PATH = ROOT / "local_db" / "vague_refs_inventory.json"
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
@@ -37,8 +46,8 @@ MAX_AUTHOR_BATCH_BYTES = 32_000
 MAX_BLIND_BATCH_BYTES = 42_000
 MAX_BLIND_TAIL_MERGE_BYTES = 44_800
 
-NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
-HTML_RE = re.compile(r"<[^>]+>")
+NIKUD_RE = DIACRITICS_RE
+HTML_RE = HTML_TAG_RE
 NON_HEB_RE = re.compile(r"[^\u05D0-\u05EA\s]")
 
 PINNED_REFS: dict[str, str] = {
@@ -48,18 +57,15 @@ PINNED_REFS: dict[str, str] = {
 
 
 def strip_nikud(text: str) -> str:
-    return NIKUD_RE.sub("", text or "")
+    return strip_diacritics(text or "")
 
 
 def clean_he(text: str) -> str:
-    s = re.sub(r"<br\s*/?>", " ", str(text or ""))
-    s = HTML_RE.sub("", s)
-    s = s.replace("&nbsp;", " ").replace("&thinsp;", " ")
-    return re.sub(r"\s+", " ", s).strip()
+    return _sm_clean_he(text)
 
 
 def norm_tokens(text: str) -> list[str]:
-    s = strip_nikud(clean_he(text)).replace("־", " ")
+    s = norm_search_consonants(clean_he(text))
     s = NON_HEB_RE.sub(" ", s)
     return [re.sub(r"(?<=.)[וי](?=.)", "", w) for w in s.split() if len(w) >= 2]
 
@@ -260,13 +266,18 @@ def cmd_prepare_author_batches(run_dir: Path | None = None) -> int:
             "candidates": cands_out,
         })
 
-    batches = pack_json_batches(compact_items, MAX_AUTHOR_BATCH_BYTES, tail_merge_bytes=44_000, min_tail_items=2)
+    batches = pack_batches(
+        compact_items,
+        target_bytes=MAX_AUTHOR_BATCH_BYTES,
+        max_bytes=44_000,
+        hard_cap_bytes=46_080,
+        min_tail_items=2,
+    )
     for idx, batch in enumerate(batches, 1):
         out_p = author_batch_dir / f"vbatch_{idx:02d}.json"
-        txt = json.dumps(batch, ensure_ascii=False, separators=(",", ":"))
-        b_len = len(txt.encode("utf-8"))
-        assert b_len <= 44_000, f"{out_p} exceeded 44000 bytes ({b_len})"
-        out_p.write_text(txt, encoding="utf-8")
+        b_len = len(json.dumps(batch, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+        gate(b_len <= 44_000, "select_and_prepare_vague_blind", "batch_too_large", f"{out_p} exceeded 44000 bytes ({b_len})")
+        atomic_write_json(out_p, batch, indent=None)
         print(f"  Wrote {out_p.name}: {len(batch)} items, {b_len:,} bytes")
 
     print(f"Prepared {len(batches)} author batch(es) covering {len(compact_items)} items -> {author_batch_dir}.")
@@ -408,7 +419,7 @@ def cmd_build_blind_batches(run_dir: Path | None = None) -> int:
     ).fetchall()
     conn.close()
 
-    rng = random.Random(20261128)
+    rng = random.Random(derive_run_seed(run_dir.name if run_dir else "default", "vague_blind"))
     shuffled_cands = list(canary_pool)
     rng.shuffle(shuffled_cands)
 
@@ -467,13 +478,18 @@ def cmd_build_blind_batches(run_dir: Path | None = None) -> int:
         final_packets.append(pl)
         blind_key_map[bid] = meta
 
-    batches = pack_json_batches(final_packets, MAX_BLIND_BATCH_BYTES, tail_merge_bytes=MAX_BLIND_TAIL_MERGE_BYTES, min_tail_items=4)
+    batches = pack_batches(
+        final_packets,
+        target_bytes=MAX_BLIND_BATCH_BYTES,
+        max_bytes=MAX_BLIND_TAIL_MERGE_BYTES,
+        hard_cap_bytes=46_080,
+        min_tail_items=4,
+    )
     for idx, batch in enumerate(batches, 1):
         out_p = blind_batch_dir / f"blind_{idx:02d}.json"
-        txt = json.dumps(batch, ensure_ascii=False, separators=(",", ":"))
-        b_len = len(txt.encode("utf-8"))
-        assert b_len <= 45_000, f"{out_p} exceeded 45000 bytes ({b_len})"
-        out_p.write_text(txt, encoding="utf-8")
+        b_len = len(json.dumps(batch, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+        gate(b_len <= 45_000, "select_and_prepare_vague_blind", "batch_too_large", f"{out_p} exceeded 45000 bytes ({b_len})")
+        atomic_write_json(out_p, batch, indent=None)
         print(f"  Wrote {out_p.name}: {len(batch)} items, {b_len:,} bytes")
 
     key_doc = {
@@ -488,18 +504,18 @@ def cmd_build_blind_batches(run_dir: Path | None = None) -> int:
         },
         "blind_items_meta": blind_key_map,
     }
-    blind_key_path.write_text(json.dumps(key_doc, ensure_ascii=False, indent=2), encoding="utf-8")
+    atomic_write_json(blind_key_path, key_doc)
     print(f"Built {len(batches)} blind batch(es): {len(real_entries)} real + {len(canary_entries)} canary decoys ({len(canary_entries)/max(1,len(final_packets)):.1%}) -> {blind_batch_dir}.")
     return 0
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Prepare vague-reference authoring & blind-verification batches")
-    ap.add_argument("--run-dir", default=None, help="Run directory containing vague_candidates_shortlist.json")
+    ap.add_argument("--run-dir", required=True, help="Run directory containing vague_candidates_shortlist.json")
     ap.add_argument("--prepare-author-batches", action="store_true")
     ap.add_argument("--build-blind-batches", action="store_true")
     args = ap.parse_args()
-    run_dir = Path(args.run_dir) if args.run_dir else None
+    run_dir = Path(args.run_dir)
     if args.prepare_author_batches:
         return cmd_prepare_author_batches(run_dir)
     if args.build_blind_batches:

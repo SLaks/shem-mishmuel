@@ -200,7 +200,7 @@ CURATED_OBVIOUS_DROPS: set[tuple[str, int, str]] = {
 }
 
 
-def run_cleanup(*, apply: bool) -> int:
+def run_cleanup(*, apply: bool, strict_targets: bool = False) -> int:
     overrides = rtr.load_contextual_overrides()
     shard_paths = sorted(SHARDS_DIR.rglob("*.json"))
 
@@ -316,18 +316,25 @@ def run_cleanup(*, apply: bool) -> int:
         if shard_changed:
             shards_modified += 1
             if apply:
-                sp.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+                from smlib.io import atomic_write_json
+
+                atomic_write_json(sp, doc)
 
     missing_trims = set(TRIMS) - seen_trims
     missing_curated = CURATED_OBVIOUS_DROPS - seen_curated
     if missing_trims or missing_curated:
-        print(f"ERROR: Missing expected targets: trims={sorted(missing_trims)}, curated={sorted(missing_curated)[:10]}")
-        return 1
+        msg = f"Expected cleanup targets already absent/cleaned: trims={sorted(missing_trims)}, curated={sorted(missing_curated)[:10]}"
+        if strict_targets:
+            print(f"ERROR: {msg}")
+            return 1
+        print(f"INFO (idempotent): {msg}")
 
     if apply and MANIFEST_PATH.exists():
+        from smlib.io import atomic_write_json
+
         mdoc = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
         mdoc["generated_at"] = datetime.now(timezone.utc).isoformat()
-        MANIFEST_PATH.write_text(json.dumps(mdoc, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(MANIFEST_PATH, mdoc)
 
     mode_lbl = "APPLIED" if apply else "DRY-RUN"
     print(f"=== clean_corpus_glosses ({mode_lbl}) ===")
@@ -351,8 +358,9 @@ def main() -> int:
     grp = ap.add_mutually_exclusive_group(required=True)
     grp.add_argument("--dry-run", action="store_true", help="Report exact changes without writing files")
     grp.add_argument("--apply", action="store_true", help="Write cleaned shards and refresh manifest timestamp")
+    ap.add_argument("--strict-targets", action="store_true", help="Fail if hardcoded cleanup targets were already cleaned")
     args = ap.parse_args()
-    return run_cleanup(apply=bool(args.apply))
+    return run_cleanup(apply=bool(args.apply), strict_targets=bool(args.strict_targets))
 
 
 if __name__ == "__main__":

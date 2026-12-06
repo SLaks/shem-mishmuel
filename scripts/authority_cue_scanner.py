@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import importlib.util
 import json
 import random
 import re
@@ -33,10 +32,16 @@ import citation_zone_matcher as czm  # noqa: E402
 import external_source_resolver as esr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import merge_extracted_citations as mec  # noqa: E402
+import merge_vague_citations as mvc  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 import repair_nikud_and_homographs as rnh  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402
+from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
+from smlib.blind import enforce_canary_gate  # noqa: E402
+from smlib.catalog import classify_citation_usage  # noqa: E402
+from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
+from smlib.io import atomic_write_json  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -47,10 +52,10 @@ AUDITS_PATH = DATA_DIR / "audits" / "audits.json"
 MANIFEST_PATH = DATA_DIR / "manifest.json"
 
 LOCAL_DB = ROOT / "local_db"
+LOGS_DIR = LOCAL_DB / "logs"
 SQLITE_PATH = LOCAL_DB / "sefaria.sqlite"
 REGISTRY_PATH = LOCAL_DB / "authority_cues_registry.json"
 MEMORY_PATH = LOCAL_DB / "citation_memory_cache.json"
-DEFAULT_RUN_DIR = LOCAL_DB / "runs" / "cue_rescan_159"
 
 MAX_BATCH_BYTES = 41_500
 _PROCLITICS = set("מבלכהושד")
@@ -457,7 +462,7 @@ def bootstrap_registry() -> dict[str, Any]:
             if v >= 2
         ],
     }
-    REGISTRY_PATH.write_text(json.dumps(out_reg, ensure_ascii=False, indent=2), encoding="utf-8")
+    atomic_write_json(REGISTRY_PATH, out_reg)
     print(f"Bootstrapped authority registry: {len(out_reg['authorities'])} authorities, {len(out_reg['candidate_cues'])} unseen candidate cues -> {REGISTRY_PATH}")
     return out_reg
 
@@ -500,7 +505,7 @@ def build_citation_memory() -> dict[str, Any]:
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "shingles": compact,
     }
-    MEMORY_PATH.write_text(json.dumps(mem_doc, ensure_ascii=False), encoding="utf-8")
+    atomic_write_json(MEMORY_PATH, mem_doc, indent=None)
     print(f"Built citation memory cache: {len(compact):,} sharp 3-4 word shingles -> {MEMORY_PATH}")
     return mem_doc
 
@@ -814,12 +819,10 @@ def scan_uncovered_cues(run_dir: Path, use_dense: bool = True) -> int:
 
     # Save inventory with full token spans, and pack slim worker batches <= 41.5 KB
     inv_path = run_dir / "cue_inventory.json"
-    inv_path.write_text(json.dumps({"generated_at": datetime.now(timezone.utc).isoformat(), "items": cue_items}, ensure_ascii=False, indent=2), encoding="utf-8")
+    atomic_write_json(inv_path, {"generated_at": datetime.now(timezone.utc).isoformat(), "items": cue_items})
 
-    batches: list[list[dict[str, Any]]] = []
-    cur_b: list[dict[str, Any]] = []
-    for it in cue_items:
-        slim = {
+    slim_items = [
+        {
             "cue_id": it["cue_id"],
             "maamar_id": it["maamar_id"],
             "seg_index": it["seg_index"],
@@ -829,24 +832,18 @@ def scan_uncovered_cues(run_dir: Path, use_dense: bool = True) -> int:
             "tokens": it["tokens"],
             "candidates": it["candidates"],
         }
-        trial = cur_b + [slim]
-        if cur_b and len(json.dumps(trial, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > MAX_BATCH_BYTES:
-            batches.append(cur_b)
-            cur_b = [slim]
-        else:
-            cur_b = trial
-    if cur_b:
-        batches.append(cur_b)
-
+        for it in cue_items
+    ]
+    batches = pack_batches(slim_items, target_bytes=MAX_BATCH_BYTES, max_bytes=44_800, min_tail_items=2)
     for b_idx, b in enumerate(batches, 1):
         bp = batches_dir / f"cabatch_{b_idx:02d}.json"
-        bp.write_text(json.dumps(b, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        atomic_write_json(bp, b, indent=None)
 
     print(f"Scanned {len(cue_items)} uncovered authority cues across {len(shards)} shards -> {len(batches)} batches in {batches_dir}")
     return 0
 
 
-def prepare_cue_blind(run_dir: Path, canary_seed: int = 42) -> int:
+def prepare_cue_blind(run_dir: Path, canary_seed: int | None = None) -> int:
     inv = json.loads((run_dir / "cue_inventory.json").read_text(encoding="utf-8"))
     inv_by_id = {it["cue_id"]: it for it in inv.get("items", [])}
     auth_dir = run_dir / "cue_authored"
@@ -870,7 +867,8 @@ def prepare_cue_blind(run_dir: Path, canary_seed: int = 42) -> int:
     canary_pool: list[tuple[str, str]] = cur.execute(
         "SELECT sefaria_ref, he_text FROM segments WHERE category IN ('bavli', 'midrash_aggadah', 'maharal', 'rishonim', 'zohar_kabbalah') AND word_count >= 25 LIMIT 600"
     ).fetchall()
-    rng = random.Random(canary_seed)
+    seed = canary_seed if canary_seed is not None else derive_run_seed(run_dir.name, "cue_blind")
+    rng = random.Random(seed)
     real_seq = 0
 
     for cid_key, inv_it in sorted(inv_by_id.items()):
@@ -980,35 +978,17 @@ def prepare_cue_blind(run_dir: Path, canary_seed: int = 42) -> int:
     con.close()
 
     rng.shuffle(blind_items)
-    (run_dir / "cue_blind_key.json").write_text(json.dumps({"blind_items_meta": blind_meta}, ensure_ascii=False, indent=2), encoding="utf-8")
+    atomic_write_json(run_dir / "cue_blind_key.json", {"blind_items_meta": blind_meta})
 
-    batches: list[list[dict[str, Any]]] = []
-    cur_b: list[dict[str, Any]] = []
-    for bi in blind_items:
-        trial = cur_b + [bi]
-        if cur_b and len(json.dumps(trial, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > MAX_BATCH_BYTES:
-            batches.append(cur_b)
-            cur_b = [bi]
-        else:
-            cur_b = trial
-    if cur_b:
-        batches.append(cur_b)
-
+    batches = pack_batches(blind_items, target_bytes=MAX_BATCH_BYTES, max_bytes=44_800, min_tail_items=2)
     for b_idx, b in enumerate(batches, 1):
-        (blind_dir / f"cbbatch_{b_idx:02d}.json").write_text(json.dumps(b, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        atomic_write_json(blind_dir / f"cbbatch_{b_idx:02d}.json", b, indent=None)
 
     print(f"Prepared {len(blind_items)} cue blind pairs ({sum(1 for m in blind_meta.values() if m['is_canary'])} canaries) -> {len(batches)} batches")
     return 0
 
 
 def merge_cue_rescan(run_dir: Path) -> int:
-    spec = importlib.util.spec_from_file_location("merge_vague_citations", SCRIPTS_DIR / "merge_vague_citations.py")
-    assert spec and spec.loader
-    MERGE_VAG = importlib.util.module_from_spec(spec)
-    sys.modules["merge_vague_citations"] = MERGE_VAG
-    spec.loader.exec_module(MERGE_VAG)
-
-    ASSEMBLE = MERGE_VAG.ASSEMBLE
     inv = json.loads((run_dir / "cue_inventory.json").read_text(encoding="utf-8"))
     inv_by_id = {it["cue_id"]: it for it in inv.get("items", [])}
 
@@ -1030,8 +1010,13 @@ def merge_cue_rescan(run_dir: Path) -> int:
 
     canary_bids = [bid for bid, m in blind_meta.items() if m["is_canary"]]
     false_acc = [bid for bid in canary_bids if verdicts.get(bid, {}).get("verdict") in ("accepted", "accepted_with_girsa_note")]
-    rate = len(false_acc) / max(1, len(canary_bids))
-    assert rate < 0.03, f"ABORTED: cue canary false-acceptance {len(false_acc)}/{len(canary_bids)} ({rate:.2%}) >= 3%!"
+    enforce_canary_gate(
+        len(canary_bids),
+        len(false_acc),
+        max_rate=0.03,
+        stage="cue_rescan_merge",
+        log_path=LOGS_DIR / "pipeline_issues.jsonl",
+    )
 
     shards = _load_shard_docs()
     shard_docs = {mid: doc for mid, (_sp, doc) in shards.items()}
@@ -1105,13 +1090,13 @@ def merge_cue_rescan(run_dir: Path) -> int:
         subs = (seg_obj.get("editorial") or {}).get("sub_segments") or []
         if subs and not any(int(sb["raw_start"]) <= int(anc["char_start"]) and int(anc["char_end"]) <= int(sb["raw_end"]) for sb in subs):
             continue
-        u_role, _ = ASSEMBLE.classify_citation_usage(len(doc["citations"]) + 1, seg_obj, anc["char_start"], anc["exact_text"])
+        u_role, _ = classify_citation_usage(len(doc["citations"]) + 1, seg_obj, anc["char_start"], anc["exact_text"])
         cmode = meta["citation_mode"]
         new_cit = {
             "citation_id": cid,
             "seg_index": meta["seg_index"],
             "source_anchor": anc,
-            "category": MERGE_VAG.citation_category_for_ref(sref, sqlite_cat),
+            "category": mvc.citation_category_for_ref(sref, sqlite_cat),
             "citation_mode": cmode,
             "usage_role": u_role,
             "display_ref_he": disp_he,
@@ -1166,7 +1151,7 @@ def merge_cue_rescan(run_dir: Path) -> int:
         ext_title = (dec.get("external_title_he") or inv_it["cue_token"]).strip()
         cid = f"cit-{cid_key}"
         aid = f"aud-{cid}"
-        u_role, _ = ASSEMBLE.classify_citation_usage(len(doc["citations"]) + 1, seg_obj, cs, ex)
+        u_role, _ = classify_citation_usage(len(doc["citations"]) + 1, seg_obj, cs, ex)
         ext_res = ext_matcher.resolve(cid, ext_title, ex, [ext_title], inv_it["category"])
         sm_ref = f"{doc['provenance']['sefaria_ref']}:{si}"
         if ext_res.get("resolved"):
@@ -1225,12 +1210,7 @@ def merge_cue_rescan(run_dir: Path) -> int:
             counts["external_circle"] += 1
 
     # 3. Post-merge chain/inner-verse/diyuk/punct/license enrichment across all shards & index rebuild
-    det_total = 0
-    blind_total = 0
-    unconf_total = 0
-    cit_count_by_mid: dict[str, int] = {}
     used_cit_aids: set[str] = set()
-
     for mid, doc in sorted(shard_docs.items()):
         ccb.process_shard_chains_and_diyuk(doc, sqlite_cur=cur, audits_by_id=audits_by_id, lic_resolver=lic_resolver)
         by_seg: dict[int, list[dict[str, Any]]] = defaultdict(list)
@@ -1240,50 +1220,27 @@ def merge_cue_rescan(run_dir: Path) -> int:
             mec.repair_segment_editorial_punct(seg, by_seg.get(int(seg["seg_index"]), []))
         rnh.apply_post_merge_overlay_to_doc(doc, cur)
         slr.enrich_shard_licenses(doc, lic_resolver)
-        shard_paths[mid].write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
-
-        cits = doc.get("citations") or []
-        cit_count_by_mid[mid] = len(cits)
-        for c in cits:
+        for c in doc.get("citations") or []:
             used_cit_aids.add(c["verification"]["audit_id"])
-            st = c["verification"]["status"]
-            if st == "unconfirmed_marked_circle" or c.get("source_text_available") is False:
-                unconf_total += 1
-            elif c["verification"]["method"] == "deterministic_ngram":
-                det_total += 1
-            else:
-                blind_total += 1
 
     ext_matcher.close()
     con.close()
-
-    toc_doc = json.loads(TOC_PATH.read_text(encoding="utf-8"))
-    for vol in toc_doc["volumes"]:
-        for sec in vol["sections"]:
-            for yr in sec["years"]:
-                for m_entry in yr["maamarim"]:
-                    m_entry["stats"]["citation_count"] = cit_count_by_mid[m_entry["maamar_id"]]
-    TOC_PATH.write_text(json.dumps(toc_doc, ensure_ascii=False, indent=2), encoding="utf-8")
-
-    sources_doc = MERGE_VAG.rebuild_sources_index(shard_docs)
-    SOURCES_PATH.write_text(json.dumps(sources_doc, ensure_ascii=False, indent=2), encoding="utf-8")
-    uss.rebuild_unresolved_sources_from_shards(shard_docs, extra_meta_by_cid=extra_meta_by_cid)
 
     kept_audits = [
         a for aid, a in sorted(audits_by_id.items())
         if a.get("connection_class") != "citation" or "canary" in aid or aid in used_cit_aids
     ]
     audits_doc["audits"] = kept_audits
-    AUDITS_PATH.write_text(json.dumps(audits_doc, ensure_ascii=False, indent=2), encoding="utf-8")
-
-    manifest_doc = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    manifest_doc["generated_at"] = datetime.now(timezone.utc).isoformat()
-    manifest_doc.setdefault("provenance", {})["source_licenses"] = slr.build_manifest_source_licenses(shard_docs)
-    vs = manifest_doc["verification_summary"]
-    vs["citations_verified_deterministic"] = det_total
-    vs["citations_verified_blind_agent"] = blind_total
-    vs["citations_unconfirmed_marked"] = unconf_total
-    MANIFEST_PATH.write_text(json.dumps(manifest_doc, ensure_ascii=False, indent=2), encoding="utf-8")
+    rebuild_and_commit_corpus_indexes(
+        data_dir=DATA_DIR,
+        shard_docs=shard_docs,
+        changed_shard_writes=[(shard_paths[m], shard_docs[m]) for m in sorted(shard_docs)],
+        audits_doc=audits_doc,
+        extra_meta_by_cid=extra_meta_by_cid,
+        sources_builder=mvc.rebuild_sources_index,
+        stage="cue_rescan_merge",
+        log_path=LOGS_DIR / "pipeline_issues.jsonl",
+    )
 
     bootstrap_registry()
     print("Cue rescan merge complete:", counts)
@@ -1298,10 +1255,12 @@ def main() -> int:
     ap.add_argument("--prepare-blind", action="store_true")
     ap.add_argument("--merge", action="store_true")
     ap.add_argument("--no-dense", action="store_true", help="Disable E5 dense candidate search during scan")
-    ap.add_argument("--run-dir", default=str(DEFAULT_RUN_DIR))
+    ap.add_argument("--run-dir", default=None, help="Explicit working directory under local_db/runs/<run_id>")
     args = ap.parse_args()
 
-    run_dir = Path(args.run_dir)
+    if (args.scan_uncovered or args.prepare_blind or args.merge) and not args.run_dir:
+        ap.error("--run-dir is required for --scan-uncovered, --prepare-blind, and --merge")
+    run_dir = Path(args.run_dir) if args.run_dir else None
     did = False
     if args.bootstrap_registry:
         bootstrap_registry()
@@ -1309,13 +1268,13 @@ def main() -> int:
     if args.build_memory:
         build_citation_memory()
         did = True
-    if args.scan_uncovered:
+    if args.scan_uncovered and run_dir is not None:
         scan_uncovered_cues(run_dir, use_dense=not args.no_dense)
         did = True
-    if args.prepare_blind:
+    if args.prepare_blind and run_dir is not None:
         prepare_cue_blind(run_dir)
         did = True
-    if args.merge:
+    if args.merge and run_dir is not None:
         merge_cue_rescan(run_dir)
         did = True
     if not did:

@@ -33,20 +33,18 @@ if str(SCRIPTS_DIR) not in sys.path:
 import citation_zone_matcher as czm  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 import verify_and_resolve_extractions as vre  # noqa: E402
+from smlib.batching import derive_run_seed  # noqa: E402
+from smlib.hebrew_text import DIACRITICS_RE, HTML_TAG_RE, clean_html, strip_diacritics  # noqa: E402
+from smlib.io import atomic_write_json, atomic_write_text  # noqa: E402
 
-RUN_DIR = ROOT / "local_db" / "runs" / "citation_completeness_96"
-TOKENS_INDEX_PATH = RUN_DIR / "segment_tokens_index.json"
-RESOLVED_PATH = RUN_DIR / "resolved_citations.json"
-BLIND_DIR = RUN_DIR / "blind_batches"
-KEY_PATH = RUN_DIR / "blind_internal_key.json"
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 
 MAX_BLIND_BYTES = 35_000
 MAX_BLIND_LINES = 300
 MAX_BLIND_ITEMS = 60
 
-NIKUD_TAAMIM_RE = re.compile(r"[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4-\u05C7]")
-HTML_RE = re.compile(r"<[^>]+>")
+NIKUD_TAAMIM_RE = DIACRITICS_RE
+HTML_RE = HTML_TAG_RE
 
 INTRO_WORDS = {
     "כתיב", "דכתיב", "וכתיב", "שנאמר", "ושנאמר", "כמש", "וכמש", "בפסוק", "ובפסוק",
@@ -60,9 +58,9 @@ def sha256_str(s: str) -> str:
 
 
 def clean_for_blind_llm(text: str, preserve_masora: bool = False) -> str:
-    t = HTML_RE.sub("", text or "").replace("&nbsp;", " ").replace("&thinsp;", " ")
+    t = clean_html(text or "")
     if not preserve_masora:
-        t = NIKUD_TAAMIM_RE.sub("", t)
+        t = strip_diacritics(t)
     return re.sub(r"\s+", " ", t).strip()
 
 
@@ -74,7 +72,7 @@ def content_word_count(exact_text: str) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Prepare deterministic + Blind Mashgiach verification batches.")
-    ap.add_argument("--run-dir", default=str(RUN_DIR), help="Run directory containing resolved_citations.json and segment_tokens_index.json")
+    ap.add_argument("--run-dir", required=True, help="Run directory containing resolved_citations.json and segment_tokens_index.json")
     args = ap.parse_args()
 
     run_dir = Path(args.run_dir)
@@ -83,7 +81,7 @@ def main() -> int:
     blind_dir = run_dir / "blind_batches"
     key_path = run_dir / "blind_internal_key.json"
     run_slug = re.sub(r"[^a-z0-9]+", "-", run_dir.name.lower()).strip("-") or "run"
-    is_legacy_run = run_dir.resolve() == RUN_DIR.resolve()
+    is_legacy_run = run_dir.name == "citation_completeness_96"
 
     tok_index = json.loads(tokens_index_path.read_text(encoding="utf-8"))
     resolved_all = json.loads(resolved_path.read_text(encoding="utf-8"))
@@ -244,7 +242,7 @@ def main() -> int:
                 grouped_by_passage[sm_win].append(item_payload)
 
     # Inject >= 6% shuffled negative Canary Decoys (mismatched real Sefaria citations on real passages)
-    rng = random.Random(718)
+    rng = random.Random(derive_run_seed(run_dir.name, "citation_blind"))
     n_canaries = max(4, math.ceil(0.06 * seq)) if seq > 0 and decoy_pool and all_passages else 0
     for c_i in range(1, n_canaries + 1):
         sm_seg_ref, sm_win, ex = rng.choice(all_passages)
@@ -310,7 +308,7 @@ def main() -> int:
             b_num += 1
             out_s = ser_envs(cur_envs)
             max_bytes = max(max_bytes, len(out_s.encode("utf-8")))
-            (blind_dir / f"blind_{b_num:02d}.json").write_text(out_s, encoding="utf-8")
+            atomic_write_text(blind_dir / f"blind_{b_num:02d}.json", out_s)
             cur_envs = [env]
         else:
             cur_envs.append(env)
@@ -318,21 +316,17 @@ def main() -> int:
         b_num += 1
         out_s = ser_envs(cur_envs)
         max_bytes = max(max_bytes, len(out_s.encode("utf-8")))
-        (blind_dir / f"blind_{b_num:02d}.json").write_text(out_s, encoding="utf-8")
+        atomic_write_text(blind_dir / f"blind_{b_num:02d}.json", out_s)
 
-    key_path.write_text(
-        json.dumps(
-            {
-                "deterministic_audits": det_audits,
-                "det_records": det_records,
-                "ext_records": ext_records,
-                "internal_mapping": internal_mapping,
-                "n_canaries": n_canaries,
-            },
-            ensure_ascii=False,
-            indent=2,
-        ),
-        encoding="utf-8",
+    atomic_write_json(
+        key_path,
+        {
+            "deterministic_audits": det_audits,
+            "det_records": det_records,
+            "ext_records": ext_records,
+            "internal_mapping": internal_mapping,
+            "n_canaries": n_canaries,
+        },
     )
 
     print(

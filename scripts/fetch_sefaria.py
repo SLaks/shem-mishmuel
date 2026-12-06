@@ -27,9 +27,7 @@ from __future__ import annotations
 import json
 import re
 import sys
-import time
 import urllib.parse
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
@@ -40,6 +38,10 @@ if str(SCRIPT_DIR) not in sys.path:
 
 import nikud_aligner as na  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
+from smlib import net as smnet  # noqa: E402
+from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics  # noqa: E402
+from smlib.io import atomic_write_json  # noqa: E402
+from smlib.logging_utils import get_logger  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 LOCAL_DB_DIR = ROOT / "local_db"
@@ -47,17 +49,19 @@ RAW_DIR = LOCAL_DB_DIR / "sefaria_raw"
 CORPUS_DIR = RAW_DIR / "corpus"
 COCITE_DIR = RAW_DIR / "cocitations"
 NAKDAN_DIR = RAW_DIR / "nakdan"
+log = get_logger("fetch_sefaria")
 
 HEADERS = {
     "User-Agent": "ShemMiShmuelStudyApp/1.0 (Local Torah Study; Zero-Commercial)",
     "Accept": "application/json",
 }
+RATE_LIMITER = smnet.HostRateLimiter(rate_per_sec=5.0, burst=10)
 
-NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
+NIKUD_RE = DIACRITICS_RE
 
 
 def strip_nikud(text: str) -> str:
-    return NIKUD_RE.sub("", text)
+    return strip_diacritics(text)
 
 
 def safe_filename(name: str) -> str:
@@ -65,28 +69,24 @@ def safe_filename(name: str) -> str:
 
 
 def http_get_json(url: str, retries: int = 3, timeout: int = 25) -> Any:
-    last_err: Exception | None = None
-    for attempt in range(retries):
-        try:
-            req = urllib.request.Request(url, headers=HEADERS)
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                return json.loads(resp.read().decode("utf-8"))
-        except Exception as e:
-            last_err = e
-            time.sleep(0.5 * (attempt + 1))
-    raise RuntimeError(f"Failed GET {url}: {last_err}")
+    res = smnet.http_get_json(url, headers=HEADERS, retries=retries, timeout=timeout, rate_limiter=RATE_LIMITER)
+    if not res.ok:
+        raise RuntimeError(f"Failed GET {url}: status={res.status} err={res.error}")
+    return res.data
 
 
 def http_post_json(url: str, payload: dict[str, Any], timeout: int = 25) -> Any:
-    data = json.dumps(payload).encode("utf-8")
-    req = urllib.request.Request(
+    res = smnet.http_post_json(
         url,
-        data=data,
-        headers={**HEADERS, "Content-Type": "application/json"},
-        method="POST",
+        payload,
+        headers=HEADERS,
+        retries=2,
+        timeout=timeout,
+        rate_limiter=RATE_LIMITER,
     )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    if not res.ok:
+        raise RuntimeError(f"Failed POST {url}: status={res.status} err={res.error}")
+    return res.data
 
 
 def summarize_schema_nodes(node: dict[str, Any], prefix: str = "") -> list[dict[str, Any]]:
@@ -135,12 +135,7 @@ def preserve_consonants(raw_token: str, pointed_token: str) -> str:
 
 
 def find_working_nakdan() -> str | None:
-    candidates = [
-        "https://nakdan-u1-0.loadbalancer.dicta.org.il/api",
-        "https://nakdan-5-3.loadbalancer.dicta.org.il/api",
-        "https://nakdan-4-0.loadbalancer.dicta.org.il/api",
-    ]
-    for url in candidates:
+    for url in na.DICTA_ENDPOINTS:
         try:
             res = http_post_json(
                 url,
@@ -158,7 +153,8 @@ def find_working_nakdan() -> str | None:
             if isinstance(res, list) and len(res) > 0:
                 print(f"   [Nakdan] Connected to {url}")
                 return url
-        except Exception:
+        except Exception as e:
+            log.debug("Nakdan endpoint %s failed: %s", url, e)
             continue
     return None
 
@@ -211,7 +207,7 @@ def fetch_sefaria_text_ref(ref: str) -> dict[str, Any] | None:
             timeout=25,
         )
         if isinstance(data, dict) and not data.get("error"):
-            fname.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+            atomic_write_json(fname, data, indent=None)
             return data
     except Exception as e:
         print(f"   [warn] skip {ref}: {e}")
@@ -296,9 +292,7 @@ def discover_chassidus_and_maharal_refs() -> list[str]:
             enc = urllib.parse.quote(book.replace(" ", "_"))
             idx = http_get_json(f"https://www.sefaria.org/api/v2/raw/index/{enc}", retries=1, timeout=15)
             if isinstance(idx, dict) and "schema" in idx:
-                (RAW_DIR / f"index_{safe_filename(book)}.json").write_text(
-                    json.dumps(idx, ensure_ascii=False), encoding="utf-8"
-                )
+                atomic_write_json(RAW_DIR / f"index_{safe_filename(book)}.json", idx, indent=None)
                 leaves = summarize_schema_nodes(idx["schema"])
                 if len(leaves) == 1 and "ner mitzvah" in book.lower():
                     refs.append(leaves[0]["ref_prefix"])
@@ -323,9 +317,7 @@ def cmd_inspect_and_harvest() -> int:
 
     print("=== Step 1: Fetch Shem MiShmuel Schema & Sections ===")
     idx = http_get_json("https://www.sefaria.org/api/v2/raw/index/Shem_MiShmuel")
-    (RAW_DIR / "shem_mishmuel_index.json").write_text(
-        json.dumps(idx, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    atomic_write_json(RAW_DIR / "shem_mishmuel_index.json", idx)
     leaves = summarize_schema_nodes(idx.get("schema", {}))
     print(f"Total Shem MiShmuel sections in Sefaria: {len(leaves)}")
     for lf in leaves:
@@ -348,9 +340,7 @@ def cmd_inspect_and_harvest() -> int:
         enc = urllib.parse.quote(ref)
         print(f"\n=== Step 2: Fetch Text & Links for {ref} ===")
         txt = http_get_json(f"https://www.sefaria.org/api/texts/{enc}?commentary=0&context=0&pad=0")
-        (RAW_DIR / f"shem_mishmuel_{slug}_text.json").write_text(
-            json.dumps(txt, ensure_ascii=False, indent=2), encoding="utf-8"
-        )
+        atomic_write_json(RAW_DIR / f"shem_mishmuel_{slug}_text.json", txt)
         he_chapters = txt.get("he", [])
         total_segs = sum(len(ch) for ch in he_chapters if isinstance(ch, list))
         print(
@@ -380,9 +370,7 @@ def cmd_inspect_and_harvest() -> int:
                 except Exception as e:
                     print(f"  [warn] link fetch chapter error: {e}")
 
-        (RAW_DIR / f"shem_mishmuel_{slug}_links.json").write_text(
-            json.dumps(all_links, ensure_ascii=False, indent=2), encoding="utf-8"
-        )
+        atomic_write_json(RAW_DIR / f"shem_mishmuel_{slug}_links.json", all_links)
         print(f"  Saved {len(all_links)} Sefaria links ({len(cited_anchor_refs)} unique external refs so far)")
 
         # Vocalize chapters via Dicta Nakdan if available
@@ -416,9 +404,7 @@ def cmd_inspect_and_harvest() -> int:
                         ci, out_s = vfut.result()
                         pointed_chapters[ci] = out_s
 
-                nakdan_out_path.write_text(
-                    json.dumps(pointed_chapters, ensure_ascii=False, indent=2), encoding="utf-8"
-                )
+                atomic_write_json(nakdan_out_path, pointed_chapters)
                 print(f"  [Nakdan] Saved vocalized text to {nakdan_out_path.name}")
 
     print("\n=== Step 3: Harvest Chassidus, Maharal & Canonical Texts ===")
@@ -458,9 +444,10 @@ def cmd_inspect_and_harvest() -> int:
                 and lk.get("he")
                 and not hrr.is_non_classical_ref(lk.get("sourceRef") or lk.get("ref") or "")
             ]
-            cpath.write_text(json.dumps(filtered, ensure_ascii=False), encoding="utf-8")
+            atomic_write_json(cpath, filtered, indent=None)
             return 1
-        except Exception:
+        except Exception as e:
+            log.debug("Cocitation fetch skipped for %s: %s", anchor, e)
             return 0
 
     cocite_list = sorted(cited_anchor_refs)[:180]

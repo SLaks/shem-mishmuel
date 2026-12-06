@@ -240,100 +240,270 @@ class TestTopicMatchingUpgrades(unittest.TestCase):
             self.assertEqual(res[0]["target_ref"], "Shem MiShmuel, Noach 1")
 
     def test_beit_midrash_graph_conforms_to_schema(self) -> None:
+        maamar_schema = vd.load_json(ROOT / "schema" / "maamar.schema.json")
         graph_schema = vd.load_json(ROOT / "schema" / "graph.schema.json")
         shards = {
             "m-one": {
+                "schema_version": "1.0.0",
                 "maamar_id": "m-one",
+                "volume_id": "bereishis",
                 "section_id": "vayeshev",
-                "title": {"header_he": "מאמר ראשון"},
-                "year": {"hebrew_year": 'תרע"א', "hebrew_year_num": 5671},
-                "occasion": {"label_he": "שבת וישב"},
+                "sequence_in_year": 1,
+                "title": {"header_he": "מאמר ראשון", "dibur_hamatchil_he": "משל למלך"},
+                "year": {
+                    "hebrew": 'תרע"א',
+                    "numeric": 5671,
+                    "historical_era": "pre_wwi_sochatchov",
+                    "era_label_he": "סוכטשוב",
+                },
+                "occasion": {"tags": ["shabbos_parsha"], "label_he": "שבת וישב"},
+                "provenance": {
+                    "sefaria_ref": "Shem MiShmuel, Vayeshev 1",
+                    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayeshev.1",
+                    "source_version_title": "Shem MiShmuel Warsaw",
+                },
                 "mavo": {
-                    "kushyos": [{"question_he": "למה ביקש יעקב לישב בשלווה?"}],
-                    "core_yesod": {"statement_he": "השלווה מתגלה מתוך העבודה."},
+                    "summary_he": "מבוא קצר למאמר",
+                    "opening_anchor": {
+                        "display_ref_he": "בראשית ל״ז:א׳",
+                        "sefaria_ref": "Genesis 37:1",
+                        "sefaria_url": "https://www.sefaria.org/Genesis.37.1",
+                        "focus_quote_he": "וישב יעקב",
+                    },
+                    "kushyos": [
+                        {
+                            "kushya_id": "k1",
+                            "label_he": "קושיא",
+                            "question_he": "למה ביקש יעקב לישב בשלווה?",
+                            "raised_in_seg": 1,
+                            "resolved_in_segs": [1],
+                        }
+                    ],
+                    "core_yesod": {"statement_he": "השלווה מתגלה מתוך העבודה.", "intellectual_roots": ["סוכטשוב"]},
+                    "avodah_takeaway_he": "לעבוד מתוך שמחה.",
                 },
                 "segments": [
-                    {"seg_index": 1, "source_raw": "משל למלך שבנה ארמון לבנו והמתין שייכנס אליו."}
+                    {
+                        "seg_index": 1,
+                        "sefaria_segment_ref": "Shem MiShmuel, Vayeshev 1:1",
+                        "discourse_role": "opening_quote",
+                        "source_raw": "משל למלך שבנה ארמון לבנו והמתין שייכנס אליו.",
+                        "source_nikud": "משל למלך שבנה ארמון לבנו והמתין שייכנס אליו.",
+                        "rashei_tevos": [],
+                    }
                 ],
                 "citations": [
                     {
                         "citation_id": "cit-m-one-01",
                         "seg_index": 1,
-                        "usage_role": "opening_catalyst",
-                        "sefaria_ref": "Genesis 37:1",
-                        "display_ref_he": "בראשית ל״ז:א׳",
-                        "source_text_available": True,
                         "source_anchor": {"char_start": 0, "char_end": 5, "exact_text": "משל ל"},
+                        "category": "tanach",
+                        "citation_mode": "paraphrase",
+                        "usage_role": "opening_catalyst",
+                        "display_ref_he": "בראשית ל״ז:א׳",
+                        "sefaria_ref": "Genesis 37:1",
+                        "sefaria_url": "https://www.sefaria.org/Genesis.37.1",
+                        "canonical_excerpt_he": "וישב יעקב בארץ מגורי אביו",
+                        "source_text_available": True,
+                        "verification": {
+                            "status": "verified_exact",
+                            "method": "deterministic_ngram",
+                            "confidence": 0.95,
+                            "audit_id": "aud-1",
+                        },
                     },
                     {
                         "citation_id": "cit-m-one-02",
                         "seg_index": 1,
-                        "usage_role": "proof_text",
-                        "sefaria_ref": "Mishneh Torah, Sabbath 1:1",
-                        "display_ref_he": 'רמב"ם, הלכות שבת א׳:א׳',
-                        "source_text_available": True,
                         "source_anchor": {"char_start": 0, "char_end": 5, "exact_text": "משל ל"},
+                        "category": "rishonim",
+                        "citation_mode": "paraphrase",
+                        "usage_role": "proof_text",
+                        "display_ref_he": 'רמב"ם, הלכות שבת א׳:א׳',
+                        "sefaria_ref": "Mishneh Torah, Sabbath 1:1",
+                        "sefaria_url": "https://www.sefaria.org/Mishneh_Torah%2C_Sabbath.1.1",
+                        "canonical_excerpt_he": "שביתת עשור מלאכה",
+                        "source_text_available": True,
+                        "verification": {
+                            "status": "verified_exact",
+                            "method": "deterministic_ngram",
+                            "confidence": 0.95,
+                            "audit_id": "aud-2",
+                        },
                     },
                 ],
                 "parallels": [
                     {
                         "parallel_id": "par-m-one-01",
-                        "sefaria_ref": "Netzach Yisrael 1:1",
+                        "tier": "iyun",
+                        "seg_index": 1,
+                        "dibur_hamatchil_he": "משל למלך",
+                        "target_work": {
+                            "sefer_he": "נצח ישראל",
+                            "author_he": 'מהר"ל מפראג',
+                            "intellectual_stream": "maharal",
+                            "stream_label_he": "מהר\"ל",
+                        },
                         "display_ref_he": "נצח ישראל א׳:א׳",
+                        "sefaria_ref": "Netzach Yisrael 1:1",
+                        "sefaria_url": "https://www.sefaria.org/Netzach_Yisrael.1.1",
+                        "target_excerpt_he": "ענין הגאולה והשלווה",
                         "relationship_type": "lineage_root",
                         "footnote_he": "יסוד המהר\"ל",
-                        "seg_index": 1,
                         "shared_anchors": ["Genesis 37:1"],
-                        "target_work": {"sefer_he": "נצח ישראל", "author_he": 'מהר"ל מפראג', "intellectual_stream": "maharal"},
+                        "verification": {
+                            "status": "verified",
+                            "audit_id": "aud-p1",
+                            "blind_scores": {
+                                "shared_anchor": 1,
+                                "conceptual_depth": 4,
+                                "pedagogical_value": 3,
+                                "total": 8,
+                            },
+                            "blind_target_thesis_he": "ענין השלווה והגאולה",
+                        },
                     },
                     {
                         "parallel_id": "par-m-one-02",
-                        "sefaria_ref": "Otzaria:אבני נזר א",
+                        "tier": "ayen_od",
+                        "seg_index": 1,
+                        "dibur_hamatchil_he": "משל למלך",
+                        "target_work": {
+                            "sefer_he": "אבני נזר",
+                            "author_he": "סוכטשוב",
+                            "intellectual_stream": "sochatchov_avnei_nezer",
+                            "stream_label_he": "סוכטשוב",
+                        },
                         "display_ref_he": "אבני נזר",
+                        "sefaria_ref": "Otzaria:אבני נזר א",
+                        "sefaria_url": "",
+                        "target_excerpt_he": "דין שבת וחנוכה",
                         "relationship_type": "halachic_bridge",
                         "footnote_he": "סברת האבני נזר",
-                        "seg_index": 1,
-                        "target_work": {"sefer_he": "אבני נזר", "author_he": "סוכטשוב", "intellectual_stream": "sochatchov_avnei_nezer"},
+                        "verification": {
+                            "status": "verified",
+                            "audit_id": "aud-p2",
+                            "blind_scores": {
+                                "shared_anchor": 1,
+                                "conceptual_depth": 3,
+                                "pedagogical_value": 2,
+                                "total": 6,
+                            },
+                            "blind_target_thesis_he": "דין הלכתי בשבת",
+                        },
                     },
                 ],
+                "theme_memberships": [],
             },
             "m-two": {
+                "schema_version": "1.0.0",
                 "maamar_id": "m-two",
+                "volume_id": "moadim",
                 "section_id": "chanukah",
-                "title": {"header_he": "מאמר שני"},
-                "year": {"hebrew_year": 'תרע"ב', "hebrew_year_num": 5672},
-                "occasion": {"label_he": "חנוכה"},
-                "mavo": {"kushyos": [], "core_yesod": {"statement_he": "אור הנר מאיר בחושך."}},
+                "sequence_in_year": 1,
+                "title": {"header_he": "מאמר שני", "dibur_hamatchil_he": "כמשל למלך"},
+                "year": {
+                    "hebrew": 'תרע"ב',
+                    "numeric": 5672,
+                    "historical_era": "pre_wwi_sochatchov",
+                    "era_label_he": "סוכטשוב",
+                },
+                "occasion": {"tags": ["chanukah_general"], "label_he": "חנוכה"},
+                "provenance": {
+                    "sefaria_ref": "Shem MiShmuel, Chanukah 1",
+                    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah.1",
+                    "source_version_title": "Shem MiShmuel Warsaw",
+                },
+                "mavo": {
+                    "summary_he": "מבוא קצר למאמר שני",
+                    "opening_anchor": {
+                        "display_ref_he": "בראשית ל״ז:א׳",
+                        "sefaria_ref": "Genesis 37:1",
+                        "sefaria_url": "https://www.sefaria.org/Genesis.37.1",
+                        "focus_quote_he": "וישב יעקב",
+                    },
+                    "kushyos": [],
+                    "core_yesod": {"statement_he": "אור הנר מאיר בחושך.", "intellectual_roots": ["סוכטשוב"]},
+                    "avodah_takeaway_he": "להאיר בחושך.",
+                },
                 "segments": [
-                    {"seg_index": 1, "source_raw": "כמשל למלך המדליק נר באפילה ומגלה אורו לבניו."}
+                    {
+                        "seg_index": 1,
+                        "sefaria_segment_ref": "Shem MiShmuel, Chanukah 1:1",
+                        "discourse_role": "opening_quote",
+                        "source_raw": "כמשל למלך המדליק נר באפילה ומגלה אורו לבניו.",
+                        "source_nikud": "כמשל למלך המדליק נר באפילה ומגלה אורו לבניו.",
+                        "rashei_tevos": [],
+                    }
                 ],
                 "citations": [
                     {
                         "citation_id": "cit-m-two-01",
                         "seg_index": 1,
-                        "usage_role": "kushya_target",
-                        "sefaria_ref": "Genesis 37:1",
-                        "display_ref_he": "בראשית ל״ז:א׳",
-                        "source_text_available": True,
                         "source_anchor": {"char_start": 0, "char_end": 5, "exact_text": "כמשל "},
+                        "category": "tanach",
+                        "citation_mode": "paraphrase",
+                        "usage_role": "kushya_target",
+                        "display_ref_he": "בראשית ל״ז:א׳",
+                        "sefaria_ref": "Genesis 37:1",
+                        "sefaria_url": "https://www.sefaria.org/Genesis.37.1",
+                        "canonical_excerpt_he": "וישב יעקב בארץ מגורי אביו",
+                        "source_text_available": True,
+                        "verification": {
+                            "status": "verified_exact",
+                            "method": "deterministic_ngram",
+                            "confidence": 0.95,
+                            "audit_id": "aud-3",
+                        },
                     },
                     {
                         "citation_id": "cit-m-two-02",
                         "seg_index": 1,
-                        "usage_role": "proof_text",
-                        "sefaria_ref": "Mishneh Torah, Sabbath 1:1",
-                        "display_ref_he": 'רמב"ם, הלכות שבת א׳:א׳',
-                        "source_text_available": True,
                         "source_anchor": {"char_start": 0, "char_end": 5, "exact_text": "כמשל "},
+                        "category": "rishonim",
+                        "citation_mode": "paraphrase",
+                        "usage_role": "proof_text",
+                        "display_ref_he": 'רמב"ם, הלכות שבת א׳:א׳',
+                        "sefaria_ref": "Mishneh Torah, Sabbath 1:1",
+                        "sefaria_url": "https://www.sefaria.org/Mishneh_Torah%2C_Sabbath.1.1",
+                        "canonical_excerpt_he": "שביתת עשור מלאכה",
+                        "source_text_available": True,
+                        "verification": {
+                            "status": "verified_exact",
+                            "method": "deterministic_ngram",
+                            "confidence": 0.95,
+                            "audit_id": "aud-4",
+                        },
                     },
                 ],
                 "parallels": [],
+                "theme_memberships": [],
             },
         }
+        shard_errs = vd.ValidationErrorList()
+        for mid, doc in shards.items():
+            vd.validate_against_schema(doc, maamar_schema, maamar_schema, mid, shard_errs)
+        self.assertEqual(shard_errs.errors, [])
+
         gdoc = bbmg.build_graph(shards, db_path=Path("/nonexistent.sqlite"), out_path=None)
         errs = vd.ValidationErrorList()
         vd.validate_against_schema(gdoc, graph_schema, graph_schema, "graph", errs)
         self.assertEqual(errs.errors, [])
+        for km in gdoc["kushya_matrix"]:
+            for occ in km["occurrences"]:
+                self.assertIn(occ["year_he"], {'תרע"א', 'תרע"ב'})
+                self.assertIn(occ["year_num"], {5671, 5672})
+        for msh in gdoc["mashal_index"]:
+            for occ in msh["occurrences"]:
+                self.assertIn(occ["year_he"], {'תרע"א', 'תרע"ב'})
+        for trd in gdoc["lineage_triads"]:
+            self.assertIn(trd["year_he"], {'תרע"א', 'תרע"ב'})
+        for br in gdoc["rare_pair_bridges"]:
+            for occ in br.get("maamar_occurrences", []):
+                self.assertIn(occ["year_he"], {'תרע"א', 'תרע"ב'})
+        for hlb in gdoc["halacha_bridge_graph"]:
+            for occ in hlb["occurrences"]:
+                self.assertIn(occ["year_he"], {'תרע"א', 'תרע"ב'})
         self.assertGreaterEqual(gdoc["stats"]["kushya_clusters"], 1)
         self.assertGreaterEqual(gdoc["stats"]["mashal_clusters"], 1)
         self.assertGreaterEqual(gdoc["stats"]["lineage_triads_count"], 1)

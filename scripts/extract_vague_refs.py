@@ -14,7 +14,12 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
+import sys
 ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = ROOT / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+from smlib.io import atomic_write_json  # noqa: E402
 DATA_DIR = ROOT / "data" / "maamarim"
 OUT_PATH = ROOT / "local_db" / "vague_refs_inventory.json"
 
@@ -285,7 +290,7 @@ def main() -> int:
         "counts_by_family": dict(family_counts),
         "items": items,
     }
-    out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    atomic_write_json(out_path, payload)
     print(f"Scanned {scanned_shards} shards: {raw_hits} vague cues -> {len(already_resolved)} already resolved, {len(items)} to resolve -> {out_path}")
     print("By family:", dict(family_counts))
     return 0

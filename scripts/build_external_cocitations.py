@@ -25,6 +25,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import hebrew_ref_resolver as hrr  # noqa: E402
+from smlib.hebrew_text import DIACRITICS_RE  # noqa: E402
 
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 
@@ -39,7 +40,7 @@ PROVIDER_RANK: dict[str, int] = {
     "dicta_library": 7,
 }
 
-_NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
+_NIKUD_RE = DIACRITICS_RE
 _WORK_CLEAN_RE = re.compile(r"[\"'״׳()\[\],.:;\-]+")
 
 # Header prefix patterns in Otzaria / Dicta / Wikisource Sefarim chunks
@@ -76,7 +77,8 @@ def canonical_work_key(work_he: str) -> str:
     s = re.sub(r"\s+", " ", s).strip()
     for pref in ("ספר ", "פירוש ", "שו\"ת ", "חבור ", "חיבור ", "חידושי "):
         if s.startswith(pref) and len(s) > len(pref) + 3:
-            pass
+            s = s[len(pref) :].strip()
+            break
     # Normalize well-known multi-provider aliases
     aliases: list[tuple[tuple[str, ...], str]] = [
         (("חידושי הרים", "חדושי הרים"), "chidushei_harim"),

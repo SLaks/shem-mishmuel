@@ -20,6 +20,7 @@ from __future__ import annotations
 import re
 import sys
 import urllib.parse
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,7 +30,7 @@ INDEX_PATH = FIXES_DIR / "INDEX.md"
 FENCED_CODE_RE = re.compile(r"```[\s\S]*?```", re.MULTILINE)
 INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
 MD_LINK_RE = re.compile(r"\[[^\]]+\]\(([^)\s]+(?:\s+[^)\s]+)?)\)")
-NUMBERED_NOTE_RE = re.compile(r"^\d{2}-[a-z0-9-]+\.md$")
+NUMBERED_NOTE_RE = re.compile(r"^\d{2,3}-[a-z0-9-]+\.md$")
 
 
 def strip_code_blocks_and_spans(text: str) -> str:
@@ -45,8 +46,8 @@ def resolve_local_link(source_md: Path, raw_target: str) -> Path | None:
     if not target_no_frag:
         return None
     if target_no_frag.lower().startswith("file:///"):
-        parsed = urllib.parse.unquote(target_no_frag[len("file:///") :])
-        return Path(parsed)
+        parsed_url = urllib.parse.urlparse(target_no_frag)
+        return Path(urllib.request.url2pathname(parsed_url.path))
     return (source_md.parent / urllib.parse.unquote(target_no_frag)).resolve()
 
 
@@ -107,9 +108,11 @@ def main() -> int:
                 errors.append(f"[{nf.name}] Broken link target: {lm.group(1)} -> {resolved}")
 
     # Check LaTeX math delimiter rule & link integrity across repository Markdown docs
-    doc_candidates: list[Path] = [ROOT / "README.md", ROOT / "AGENTS.md"]
+    doc_candidates: list[Path] = [ROOT / "README.md", ROOT / "AGENTS.md", ROOT / "local_db" / "AUTHOR_SPEC.md"]
     doc_candidates.extend(sorted((ROOT / "docs").rglob("*.md")))
     doc_candidates.extend(sorted((ROOT / ".agents").rglob("*.md")))
+    if (ROOT / "local_db" / "logs").is_dir():
+        doc_candidates.extend(sorted((ROOT / "local_db" / "logs").glob("*.md")))
 
     for md_path in doc_candidates:
         if not md_path.exists():

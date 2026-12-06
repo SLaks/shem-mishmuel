@@ -9,8 +9,6 @@ import json
 import re
 import sqlite3
 import sys
-import time
-import urllib.request
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -20,6 +18,12 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import nikud_aligner as na  # noqa: E402
+from smlib import net as smnet  # noqa: E402
+from smlib.blind import gate  # noqa: E402
+from smlib.io import atomic_write_json  # noqa: E402
+from smlib.logging_utils import get_logger  # noqa: E402
+
+log = get_logger("repair_nikud_and_homographs")
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -32,11 +36,7 @@ AUTHORED_DIR = LOCAL_DB / "nikud_homograph_authored"
 OVERRIDES_PATH = LOCAL_DB / "rabbinic_nikud_overrides.json"
 CONTEXTUAL_OVERRIDES_PATH = LOCAL_DB / "nikud_contextual_overrides.json"
 
-DICTA_ENDPOINTS = [
-    "https://nakdan-u1-0.loadbalancer.dicta.org.il/api",
-    "https://nakdan-5-3.loadbalancer.dicta.org.il/api",
-    "https://nakdan-4-0.loadbalancer.dicta.org.il/api",
-]
+DICTA_ENDPOINTS = list(na.DICTA_ENDPOINTS)
 
 MAX_CHUNK_CHARS = 2400
 MAX_BATCH_BYTES = 41500
@@ -149,35 +149,25 @@ def build_segment_hint(raw_text: str, context_hint_he: str) -> tuple[str, list[d
 
 
 def post_dicta(endpoint: str, text: str, retries: int = 3, addmorph: bool = True) -> list[dict[str, Any]]:
-    payload = json.dumps(
-        {
-            "task": "nakdan",
-            "genre": "rabbinic",
-            "data": text,
-            "addmorph": addmorph,
-            "keepqq": True,
-            "keepktivmale": True,
-            "keepmetagim": False,
-        }
-    ).encode("utf-8")
-    last_err: Exception | None = None
-    for attempt in range(retries):
-        try:
-            req = urllib.request.Request(
-                endpoint,
-                data=payload,
-                headers={"Content-Type": "application/json", "User-Agent": "ShemMiShmuel/1.0"},
-                method="POST",
-            )
-            with urllib.request.urlopen(req, timeout=30) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-            if isinstance(data, list):
-                return data
-        except Exception as e:
-            last_err = e
-            if attempt + 1 < retries:
-                time.sleep(0.8 * (2 ** attempt))
-    raise RuntimeError(f"Dicta API failed on {endpoint}: {last_err}")
+    body = {
+        "task": "nakdan",
+        "genre": "rabbinic",
+        "data": text,
+        "addmorph": addmorph,
+        "keepqq": True,
+        "keepktivmale": True,
+        "keepmetagim": False,
+    }
+    res = smnet.http_post_json(
+        endpoint,
+        body,
+        headers={"Content-Type": "application/json", "User-Agent": "ShemMiShmuel/1.0"},
+        retries=retries,
+        timeout=30,
+    )
+    if res.ok and isinstance(res.data, list):
+        return res.data
+    raise RuntimeError(f"Dicta API failed on {endpoint}: status={res.status} err={res.error}")
 
 
 def pick_working_endpoint() -> str:
@@ -187,7 +177,8 @@ def pick_working_endpoint() -> str:
             if res:
                 print(f"[Nakdan] Active endpoint: {ep}")
                 return ep
-        except Exception:
+        except Exception as e:
+            log.debug("Dicta endpoint probe %s failed: %s", ep, e)
             continue
     raise RuntimeError("No working Dicta Nakdan endpoint reachable.")
 
@@ -497,7 +488,7 @@ def cmd_fetch_dicta(limit: int = 0, refresh_morph: bool = False) -> int:
                     seg_results[str(s_idx)] = {"raw_toks": [r["raw_tok"] for r in recs], "opts": opts, "morph": morph}
                     total_toks += len(opts)
 
-        cpath.write_text(json.dumps({"maamar_id": mid, "schema_version": 2, "segments": seg_results}, ensure_ascii=False), encoding="utf-8")
+        atomic_write_json(cpath, {"maamar_id": mid, "schema_version": 2, "segments": seg_results}, indent=None)
         return mid, total_toks
 
     done_cnt = 0
@@ -1236,17 +1227,13 @@ def load_contextual_overrides() -> dict[str, str]:
 
 
 def save_contextual_overrides(ov_map: dict[str, str]) -> None:
-    CONTEXTUAL_OVERRIDES_PATH.write_text(
-        json.dumps(
-            {
-                "schema_version": "1.0.0",
-                "description": "Context-specific Layer 4 homograph resolutions keyed by maamar:seg:tok:cons (0 LLM tokens on future passes).",
-                "overrides": dict(sorted(ov_map.items())),
-            },
-            ensure_ascii=False,
-            indent=2,
-        ),
-        encoding="utf-8",
+    atomic_write_json(
+        CONTEXTUAL_OVERRIDES_PATH,
+        {
+            "schema_version": "1.0.0",
+            "description": "Context-specific Layer 4 homograph resolutions keyed by maamar:seg:tok:cons (0 LLM tokens on future passes).",
+            "overrides": dict(sorted(ov_map.items())),
+        },
     )
 
 
@@ -1492,7 +1479,7 @@ def cmd_prepare_homograph_batches() -> int:
     for b_idx, batch in enumerate(batches, 1):
         bp = BATCH_DIR / f"nhbatch_{b_idx:02d}.json"
         txt = json.dumps(batch, ensure_ascii=False, separators=(",", ":"))
-        bp.write_text(txt, encoding="utf-8")
+        atomic_write_json(bp, batch, indent=None)
         print(f"  Wrote {bp.name}: {len(batch)} items, {len(txt.encode('utf-8')):,} bytes")
 
     return 0
@@ -1507,7 +1494,12 @@ def reconstruct_segment_nikud(raw: str, tok_spans: list[tuple[int, int, str]], c
         pos = re_end
     parts.append(raw[pos:])
     out = "".join(parts)
-    assert na.strip_nikud(out) == na.strip_nikud(raw), "Consonant invariant failed on segment reconstruction!"
+    gate(
+        na.strip_nikud(out) == na.strip_nikud(raw),
+        "nikud_reconstruct",
+        "consonant_invariant_failed",
+        "Consonant invariant failed on segment reconstruction!",
+    )
     return out
 
 
@@ -1542,7 +1534,7 @@ def cmd_overlay_only() -> int:
     for sp in shards:
         doc = json.loads(sp.read_text(encoding="utf-8"))
         if apply_post_merge_overlay_to_doc(doc, cur):
-            sp.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+            atomic_write_json(sp, doc)
             updated += 1
     conn.close()
     print(f"Overlay-only complete: {updated}/{len(shards)} shards updated.")
@@ -1607,17 +1599,13 @@ def cmd_apply() -> int:
             else:
                 rejected_invalid += 1
 
-    OVERRIDES_PATH.write_text(
-        json.dumps(
-            {
-                "schema_version": "1.0.0",
-                "description": "Reusable Rabbinic, Targumic, Aramaic, and geresh-stem vocalization overrides (0 LLM tokens on future sections).",
-                "word_overrides": dict(sorted(oov_overrides.items())),
-            },
-            ensure_ascii=False,
-            indent=2,
-        ),
-        encoding="utf-8",
+    atomic_write_json(
+        OVERRIDES_PATH,
+        {
+            "schema_version": "1.0.0",
+            "description": "Reusable Rabbinic, Targumic, Aramaic, and geresh-stem vocalization overrides (0 LLM tokens on future sections).",
+            "word_overrides": dict(sorted(oov_overrides.items())),
+        },
     )
     save_contextual_overrides(ctx_overrides)
 
@@ -1640,12 +1628,12 @@ def cmd_apply() -> int:
                         voc_pointed += 1
                     else:
                         unpointed_examples.append((mid, s_idx, rtok))
-        sp.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(sp, doc)
 
     if MANIFEST_PATH.exists():
         m_doc = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
         m_doc["generated_at"] = datetime.now(timezone.utc).isoformat()
-        MANIFEST_PATH.write_text(json.dumps(m_doc, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(MANIFEST_PATH, m_doc)
 
     ratio = voc_pointed / max(1, voc_total)
     print(f"Applied Layer 4: OOV applied={applied_oov}, Homographs changed={applied_hom}, Invalid rejected={rejected_invalid}")

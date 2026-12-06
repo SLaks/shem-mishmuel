@@ -27,6 +27,7 @@ import external_source_resolver as esr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402
+from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -169,13 +170,18 @@ def main() -> int:
         if slr.enrich_shard_licenses(doc, lic_resolver):
             changed_mids.add(mid)
 
-    for mid in sorted(changed_mids):
-        doc = shard_docs[mid]
-        sp = SHARDS_DIR / doc["section_id"] / f"{mid}.json"
-        sp.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
-
-    unresolved_doc = uss.rebuild_unresolved_sources_from_shards(shard_docs, out_path=DATA_DIR / "unresolved_sources.json")
-    esr._rebuild_sources_and_manifest(shard_docs, audits_doc, unresolved_doc)
+    changed_shard_writes = [
+        (SHARDS_DIR / shard_docs[mid]["section_id"] / f"{mid}.json", shard_docs[mid])
+        for mid in sorted(changed_mids)
+    ]
+    rebuild_and_commit_corpus_indexes(
+        data_dir=DATA_DIR,
+        shard_docs=shard_docs,
+        changed_shard_writes=changed_shard_writes,
+        audits_doc=audits_doc,
+        verify_citation_audits=True,
+        stage="apply_external_source_fixes",
+    )
     print(f"Applied overrides to {len(matched)} citation(s) across {len(changed_mids)} maamar(im).")
     return 0
 

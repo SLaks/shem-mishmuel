@@ -16,7 +16,12 @@ to `data/unresolved_sources.json` via `unresolved_sources_store.py`.
 
 Usage:
   python scripts/external_source_resolver.py --scan-corpus --fetch-only
-  python scripts/external_source_resolver.py --scan-corpus --apply
+  python scripts/external_source_resolver.py --run-dir local_db/runs/<run> --apply
+
+Cache discipline: provider caches under `local_db/external_sources/` are written only when every
+request needed to produce them returned a definitive answer (HTTP 200 with a well-formed body,
+or a MediaWiki "page missing" marker). Transient failures (network errors, 429/5xx, truncated
+JSON, partial pagination) are never cached, so a later run retries them.
 """
 
 from __future__ import annotations
@@ -28,10 +33,7 @@ import json
 import re
 import sqlite3
 import sys
-import time
-import urllib.error
 import urllib.parse
-import urllib.request
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
@@ -48,6 +50,14 @@ import hebrew_ref_resolver as hrr  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402
+from smlib import net  # noqa: E402
+from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
+from smlib.hebrew_text import clean_he  # noqa: E402,F401  (re-exported as `esr.clean_he`)
+from smlib.io import atomic_write_json, atomic_write_text  # noqa: E402
+from smlib.logging_utils import SkipCounter, get_logger  # noqa: E402
+
+log = get_logger("external_source_resolver")
+SKIPS = SkipCounter("external_source_resolver", logger=log)
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -70,13 +80,27 @@ DICTA_DIR = EXT_CACHE_DIR / "dicta_texts"
 OTZARIA_DIR = EXT_CACHE_DIR / "otzaria_texts"
 FETCH_STATE_PATH = EXT_CACHE_DIR / "fetch_state.json"
 
-SEF_LEGACY_RESOLVED = LOCAL_DB / "runs" / "citation_completeness_96" / "resolved_citations.json"
+# Legacy `requested_refs` recovery source. No hardcoded run: it is derived from `--run-dir`
+# (`<run_dir>/resolved_citations.json`) or set explicitly via `--legacy-resolved`. Tests/callers
+# may also assign this module attribute directly; when it is None and no run dir is given,
+# legacy recovery is skipped with a logged warning.
+SEF_LEGACY_RESOLVED: Path | None = None
+LEGACY_RESOLVED_FILENAME = "resolved_citations.json"
 VAG_LEGACY_AUTHORED = LOCAL_DB / "vague_authored" / "vauthored_consolidated.json"
 
 HEADERS = {
     "User-Agent": "ShemMiShmuelStudyApp/1.0 (https://shem-mishmuel.slaks.net; Non-Commercial Torah Research)",
     "Accept": "application/json",
 }
+
+# Shared per-host token bucket for every provider request made by this module (worker threads
+# in callers share it too). Conservative defaults; GitHub raw downloads get a slightly higher rate.
+RATE_LIMITER = net.HostRateLimiter(
+    rate_per_sec=2.0,
+    burst=4,
+    per_host={"raw.githubusercontent.com": (4.0, 6)},
+)
+HTTP_MAX_RETRIES = 3
 
 HTML_RE = re.compile(r"<[^>]+>")
 NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
@@ -241,77 +265,140 @@ def safe_slug(s: str) -> str:
     return f"{stem}_{h}" if stem else f"item_{h}"
 
 
-def http_get_json_or_text(url: str, accept: str = "application/json", timeout: int = 22) -> tuple[int, Any]:
-    req = urllib.request.Request(url, headers={**HEADERS, "Accept": accept})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            raw = resp.read().decode("utf-8", errors="replace")
-            if "json" in accept:
-                return resp.status, json.loads(raw)
-            return resp.status, raw
-    except urllib.error.HTTPError as he:
-        return he.code, None
-    except Exception:
-        return 0, None
+def _legacy_status(res: net.HttpResult) -> int:
+    """Map an `HttpResult` onto the legacy `(status, data)` contract.
+
+    * success -> the HTTP status (200 etc.)
+    * definitive failure (e.g. 404/400/410) -> that HTTP status
+    * transient failure (network error, timeout, 429/5xx after retries, truncated/invalid JSON)
+      -> 0. Status 0 is reserved for "try again later" and must never be negative-cached.
+    """
+    if res.ok:
+        return int(res.status)
+    if res.transient:
+        return 0
+    return int(res.status) or 0
 
 
-def _download_dicta_zip_text(url: str, timeout: int = 35) -> tuple[int, str]:
-    """Download a Dicta Library `__text_files.zip` archive and extract clean UTF-8 Hebrew text."""
-    req = urllib.request.Request(url, headers={**HEADERS, "Accept": "*/*"})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            raw_bytes = resp.read()
-            status = resp.status
-    except urllib.error.HTTPError as he:
-        return he.code, ""
-    except Exception:
-        return 0, ""
+def http_get_json_or_text(
+    url: str,
+    accept: str = "application/json",
+    timeout: int = 22,
+    *,
+    opener: Any = None,
+    max_retries: int | None = None,
+) -> tuple[int, Any]:
+    """GET `url` (JSON when `accept` mentions json, else text). Returns `(status, data)`.
 
+    Thin wrapper over `smlib.net.http_request` (retry/backoff, shared `RATE_LIMITER`).
+    `data` is None on any failure; `status` is 0 only for transient failures.
+    """
+    res = net.http_request(
+        url,
+        headers={**HEADERS, "Accept": accept},
+        parse="json" if "json" in accept else "text",
+        timeout=float(timeout),
+        max_retries=HTTP_MAX_RETRIES if max_retries is None else max_retries,
+        rate_limiter=RATE_LIMITER,
+        opener=opener,
+    )
+    if res.ok:
+        return int(res.status), res.data
+    log.debug("GET failed (%s, transient=%s): %s", res.error, res.transient, url)
+    return _legacy_status(res), None
+
+
+def _extract_zip_text(raw_bytes: bytes) -> str:
+    parts: list[str] = []
+    total_chars = 0
+    with zipfile.ZipFile(io.BytesIO(raw_bytes)) as zf:
+        for name in sorted(zf.namelist()):
+            if name.startswith("__MACOSX") or name.endswith("/"):
+                continue
+            low = name.lower()
+            if not (low.endswith(".txt") or "." not in Path(name).name):
+                continue
+            txt_part = zf.read(name).decode("utf-8-sig", errors="replace").strip()
+            if txt_part:
+                parts.append(txt_part)
+                total_chars += len(txt_part)
+                if total_chars >= 4_200_000:
+                    break
+    return "\n\n".join(parts)[:4_000_000]
+
+
+def _download_dicta_zip_text(
+    url: str,
+    timeout: int = 35,
+    *,
+    opener: Any = None,
+    max_retries: int | None = None,
+) -> tuple[int, str]:
+    """Download a Dicta Library `__text_files.zip` archive and extract clean UTF-8 Hebrew text.
+
+    Returns `(status, text)`; `text` is "" on failure; `status` is 0 only for transient failures.
+    """
+    res = net.http_get_bytes(
+        url,
+        headers={**HEADERS, "Accept": "*/*"},
+        timeout=float(timeout),
+        max_retries=HTTP_MAX_RETRIES if max_retries is None else max_retries,
+        rate_limiter=RATE_LIMITER,
+        opener=opener,
+    )
+    if not res.ok or not isinstance(res.data, (bytes, bytearray)):
+        log.debug("Dicta download failed (%s, transient=%s): %s", res.error, res.transient, url)
+        return _legacy_status(res), ""
+    status = int(res.status)
+    raw_bytes = bytes(res.data)
     if raw_bytes[:2] == b"PK" or url.lower().endswith(".zip"):
         try:
-            parts: list[str] = []
-            total_chars = 0
-            with zipfile.ZipFile(io.BytesIO(raw_bytes)) as zf:
-                for name in sorted(zf.namelist()):
-                    if name.startswith("__MACOSX") or name.endswith("/"):
-                        continue
-                    low = name.lower()
-                    if not (low.endswith(".txt") or "." not in Path(name).name):
-                        continue
-                    txt_part = zf.read(name).decode("utf-8-sig", errors="replace").strip()
-                    if txt_part:
-                        parts.append(txt_part)
-                        total_chars += len(txt_part)
-                        if total_chars >= 4_200_000:
-                            break
-            return status, "\n\n".join(parts)[:4_000_000]
-        except Exception:
+            return status, _extract_zip_text(raw_bytes)
+        except (zipfile.BadZipFile, zipfile.LargeZipFile, OSError, EOFError, ValueError, RuntimeError, NotImplementedError) as e:
+            log.warning("Unreadable Dicta archive %s: %s", url, e)
+            SKIPS.add("dicta_bad_zip", example=url)
             return status, ""
     return status, raw_bytes.decode("utf-8-sig", errors="replace")[:4_000_000]
 
 
-def http_post_json(url: str, payload: dict[str, Any], timeout: int = 22) -> tuple[int, Any]:
-    data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
-    req = urllib.request.Request(
+def http_post_json(
+    url: str,
+    payload: dict[str, Any],
+    timeout: int = 22,
+    *,
+    opener: Any = None,
+    max_retries: int | None = None,
+) -> tuple[int, Any]:
+    """POST `payload` as JSON; returns `(status, data)` with the same contract as `http_get_json_or_text`."""
+    res = net.http_post_json(
         url,
-        data=data,
-        headers={**HEADERS, "Content-Type": "application/json"},
-        method="POST",
+        payload,
+        headers=dict(HEADERS),
+        timeout=float(timeout),
+        max_retries=HTTP_MAX_RETRIES if max_retries is None else max_retries,
+        rate_limiter=RATE_LIMITER,
+        opener=opener,
     )
+    if res.ok:
+        return int(res.status), res.data
+    log.debug("POST failed (%s, transient=%s): %s", res.error, res.transient, url)
+    return _legacy_status(res), None
+
+
+def _read_json_cache(path: Path, reason: str) -> Any:
+    """Read a JSON cache file. Returns `_CACHE_MISS` when absent or unreadable (corrupt files are
+    logged/counted and treated as a miss so they get refetched and atomically rewritten)."""
+    if not path.exists():
+        return _CACHE_MISS
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return resp.status, json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as he:
-        return he.code, None
-    except Exception:
-        return 0, None
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        log.warning("Ignoring unreadable cache %s: %s", path, e)
+        SKIPS.add(reason, example=str(path))
+        return _CACHE_MISS
 
 
-def clean_he(s: str) -> str:
-    txt = re.sub(r"<br\s*/?>", " ", str(s or ""))
-    txt = HTML_RE.sub("", txt)
-    txt = txt.replace("&nbsp;", " ").replace("&thinsp;", " ").replace("\u200d", "").replace("\u200c", "")
-    return re.sub(r"\s+", " ", txt).strip()
+_CACHE_MISS = object()
 
 
 def clean_wikitext(wt: str) -> str:
@@ -563,12 +650,37 @@ def is_work_consistent(
     return False, False
 
 
-def recover_legacy_citation_context() -> tuple[dict[str, list[str]], dict[str, str]]:
-    """Recover original `requested_refs` & `pipeline_origin` from local run artifacts (zero LLM tokens)."""
+def legacy_resolved_path(run_dir: Path | None = None) -> Path | None:
+    """Return the legacy `resolved_citations.json` to recover `requested_refs` from, or None.
+
+    Precedence: module attribute `SEF_LEGACY_RESOLVED` (set by `--legacy-resolved` or tests),
+    then `<run_dir>/resolved_citations.json`. There is deliberately no hardcoded default run.
+    """
+    if SEF_LEGACY_RESOLVED is not None:
+        return Path(SEF_LEGACY_RESOLVED)
+    if run_dir is not None:
+        return Path(run_dir) / LEGACY_RESOLVED_FILENAME
+    return None
+
+
+def recover_legacy_citation_context(run_dir: Path | None = None) -> tuple[dict[str, list[str]], dict[str, str]]:
+    """Recover original `requested_refs` & `pipeline_origin` from local run artifacts (zero LLM tokens).
+
+    Scoped to `run_dir` (or an explicit `SEF_LEGACY_RESOLVED`); when neither is available the
+    Sefaria legacy recovery is skipped with a warning instead of silently reading a stale run.
+    """
     req_by_anchor: dict[tuple[str, int, int, int], list[str]] = {}
-    if SEF_LEGACY_RESOLVED.exists():
+    legacy_path = legacy_resolved_path(run_dir)
+    if legacy_path is None:
+        log.warning(
+            "Legacy requested_refs recovery skipped: no --run-dir / --legacy-resolved given "
+            "(citations will use their own sefaria_ref only)."
+        )
+    elif not legacy_path.exists():
+        log.info("Legacy requested_refs file not found (skipping recovery): %s", legacy_path)
+    else:
         try:
-            res = json.loads(SEF_LEGACY_RESOLVED.read_text(encoding="utf-8"))
+            res = json.loads(legacy_path.read_text(encoding="utf-8"))
             for mid, segs in res.items():
                 for sk, sobj in segs.items():
                     s_i = int(sk)
@@ -576,8 +688,9 @@ def recover_legacy_citation_context() -> tuple[dict[str, list[str]], dict[str, s
                         sr = (c.get("sref") or "").strip()
                         if sr and not sr.startswith("External:"):
                             req_by_anchor.setdefault((mid, s_i, c["cs"], c["ce"]), []).append(sr)
-        except Exception:
-            pass
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+            log.warning("Unreadable legacy resolved citations %s: %s", legacy_path, e)
+            SKIPS.add("legacy_resolved_unreadable", example=str(legacy_path))
 
     vag_notes: dict[str, str] = {}
     if VAG_LEGACY_AUTHORED.exists():
@@ -587,8 +700,9 @@ def recover_legacy_citation_context() -> tuple[dict[str, list[str]], dict[str, s
                 vid = row.get("vague_id")
                 if vid and row.get("external_title_he"):
                     vag_notes[f"cit-{vid}"] = row["external_title_he"]
-        except Exception:
-            pass
+        except (OSError, ValueError, TypeError, AttributeError) as e:
+            log.warning("Unreadable legacy vague authored file %s: %s", VAG_LEGACY_AUTHORED, e)
+            SKIPS.add("legacy_vague_unreadable", example=str(VAG_LEGACY_AUTHORED))
     return req_by_anchor, vag_notes  # type: ignore[return-value]
 
 
@@ -600,7 +714,7 @@ def collect_target_items_from_corpus(run_dir: Path | None = None) -> tuple[dict[
         if det_p.exists():
             scoped_mids = {p["maamar_id"] for p in json.loads(det_p.read_text(encoding="utf-8")) if p.get("maamar_id")}
 
-    req_by_anchor, _ = recover_legacy_citation_context()  # type: ignore[misc]
+    req_by_anchor, _ = recover_legacy_citation_context(run_dir)  # type: ignore[misc]
     shard_docs: dict[str, dict[str, Any]] = {}
     items: list[dict[str, Any]] = []
 
@@ -643,15 +757,63 @@ def collect_target_items_from_corpus(run_dir: Path | None = None) -> tuple[dict[
     return shard_docs, items
 
 
+def _mw_page_exists(pid: Any, pinfo: dict[str, Any]) -> bool:
+    """True for a real page in a MediaWiki `query.pages` map (missing/invalid pages carry negative
+    ids -1, -2, ... in formatversion=1 and a `missing` / `invalid` key)."""
+    if not isinstance(pinfo, dict) or "missing" in pinfo or "invalid" in pinfo:
+        return False
+    try:
+        return int(pid) > 0
+    except (TypeError, ValueError):
+        return True
+
+
+def _mw_page_missing(pid: Any, pinfo: dict[str, Any]) -> bool:
+    """True when MediaWiki definitively reports the page as missing/invalid."""
+    if not isinstance(pinfo, dict):
+        return False
+    if "missing" in pinfo or "invalid" in pinfo:
+        return True
+    try:
+        return int(pid) < 0
+    except (TypeError, ValueError):
+        return False
+
+
+def _mw_query_ok(st: int, data: Any) -> bool:
+    """A definitive MediaWiki API answer: HTTP 200, a dict body with `query`, and no `error`."""
+    return st == 200 and isinstance(data, dict) and "error" not in data and isinstance(data.get("query"), dict)
+
+
+def _mw_title_resolver(query: dict[str, Any]):
+    """Build requested-title -> canonical-title mapping from `query.normalized` + `query.redirects`."""
+    hops: dict[str, str] = {}
+    for key in ("normalized", "redirects"):
+        for row in query.get(key) or []:
+            if isinstance(row, dict) and row.get("from") and row.get("to"):
+                hops.setdefault(str(row["from"]), str(row["to"]))
+
+    def resolve(title: str) -> str:
+        cur = title
+        seen = {cur}
+        while cur in hops:
+            cur = hops[cur]
+            if cur in seen:  # redirect loop guard
+                break
+            seen.add(cur)
+        return cur
+
+    return resolve
+
+
 def _fetch_wikisource_page(title: str) -> dict[str, Any] | None:
     WIKI_DIR.mkdir(parents=True, exist_ok=True)
     cpath = WIKI_DIR / f"page_{safe_slug(title)}.json"
-    if cpath.exists():
-        try:
-            obj = json.loads(cpath.read_text(encoding="utf-8"))
-            return obj if obj.get("text") else None
-        except Exception:
-            pass
+    cached = _read_json_cache(cpath, "wikisource_cache_unreadable")
+    if isinstance(cached, dict):
+        return cached if cached.get("text") else None
+    if cached is not _CACHE_MISS:
+        SKIPS.add("wikisource_cache_bad_shape", example=str(cpath))
 
     q_title = urllib.parse.quote(title)
     url = (
@@ -659,31 +821,40 @@ def _fetch_wikisource_page(title: str) -> dict[str, Any] | None:
         f"&explaintext=1&inprop=url&redirects=1&format=json&titles={q_title}"
     )
     st, data = http_get_json_or_text(url)
+    first_ok = _mw_query_ok(st, data)
     page_text = ""
+    page_missing = False
     canon_title = title
     canon_url = f"https://he.wikisource.org/wiki/{urllib.parse.quote(title.replace(' ', '_'))}"
 
-    if st == 200 and isinstance(data, dict):
-        pages = (data.get("query") or {}).get("pages") or {}
+    if first_ok:
+        pages = data["query"].get("pages") or {}
+        found = False
         for pid, pinfo in pages.items():
-            if str(pid) == "-1":
+            if not _mw_page_exists(pid, pinfo):
                 continue
+            found = True
             canon_title = pinfo.get("title") or title
             canon_url = pinfo.get("fullurl") or f"https://he.wikisource.org/wiki/{urllib.parse.quote(canon_title.replace(' ', '_'))}"
             page_text = (pinfo.get("extract") or "").strip()
             break
+        page_missing = (not found) and bool(pages) and all(_mw_page_missing(p, i) for p, i in pages.items())
 
-    # Fallback to raw wikitext revision if extracts returned empty
-    if len(page_text) < 40:
+    # Fallback to raw wikitext revision if extracts returned empty. Skipped when the first
+    # request already said "page missing" definitively (same title, same answer).
+    second_needed = len(page_text) < 40 and not page_missing
+    second_ok = True
+    if second_needed:
         url_rev = (
             f"https://he.wikisource.org/w/api.php?action=query&prop=revisions"
             f"&rvslots=*&rvprop=content&redirects=1&format=json&titles={q_title}"
         )
         st2, data2 = http_get_json_or_text(url_rev)
-        if st2 == 200 and isinstance(data2, dict):
-            pages2 = (data2.get("query") or {}).get("pages") or {}
+        second_ok = _mw_query_ok(st2, data2)
+        if second_ok:
+            pages2 = data2["query"].get("pages") or {}
             for pid, pinfo in pages2.items():
-                if str(pid) == "-1":
+                if not _mw_page_exists(pid, pinfo):
                     continue
                 canon_title = pinfo.get("title") or canon_title
                 canon_url = f"https://he.wikisource.org/wiki/{urllib.parse.quote(canon_title.replace(' ', '_'))}"
@@ -693,54 +864,66 @@ def _fetch_wikisource_page(title: str) -> dict[str, Any] | None:
                     cleaned = clean_wikitext(wt)
                     if len(cleaned) > len(page_text):
                         page_text = cleaned
+                elif "revisions" not in pinfo:
+                    # Page exists but content was omitted (e.g. response size limit): not definitive.
+                    second_ok = False
                 break
 
-    if st == 200:
-        payload = {"title": canon_title, "url": canon_url, "text": page_text}
-        cpath.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
-        return payload if page_text else None
-    return None
+    payload = {"title": canon_title, "url": canon_url, "text": page_text}
+    all_definitive = first_ok and second_ok
+    # Cache only definitive outcomes: real text, or an empty marker for a definitively missing page.
+    if all_definitive and (page_text or page_missing):
+        atomic_write_json(cpath, payload, indent=None)
+    elif not all_definitive:
+        SKIPS.add("wikisource_transient_not_cached", example=title)
+    return payload if page_text else None
 
 
 def _search_wikisource(query: str) -> list[str]:
     WIKI_DIR.mkdir(parents=True, exist_ok=True)
     cpath = WIKI_DIR / f"search_{safe_slug(query)}.json"
-    if cpath.exists():
-        try:
-            return json.loads(cpath.read_text(encoding="utf-8"))
-        except Exception:
-            pass
+    cached = _read_json_cache(cpath, "wikisource_search_cache_unreadable")
+    if cached is not _CACHE_MISS:
+        return cached
     url = (
         f"https://he.wikisource.org/w/api.php?action=query&list=search"
         f"&srnamespace=0&srlimit=4&format=json&srsearch={urllib.parse.quote(query)}"
     )
     st, data = http_get_json_or_text(url)
     titles: list[str] = []
-    if st == 200 and isinstance(data, dict):
-        for hit in (data.get("query") or {}).get("search") or []:
+    if _mw_query_ok(st, data):
+        for hit in data["query"].get("search") or []:
             t = (hit.get("title") or "").strip()
             if t:
                 titles.append(t)
-        cpath.write_text(json.dumps(titles, ensure_ascii=False), encoding="utf-8")
+        atomic_write_json(cpath, titles, indent=None)
     return titles
 
 
 def _fetch_jewishbooks_subpages(root_title: str, max_pages: int = 400) -> list[str]:
-    """List subpages under `root_title/` on wiki.jewishbooks.org.il via MediaWiki allpages."""
+    """List subpages under `root_title/` on wiki.jewishbooks.org.il via MediaWiki allpages.
+
+    The cache is written only when the listing is definitive: pagination finished (no pending
+    `apcontinue`) or `max_pages` was reached. A failed continuation page never caches a truncated
+    list. Cache format: `{"titles": [...], "exhausted": bool}` (`exhausted` = pagination finished);
+    legacy plain-list caches are still honored.
+    """
     JEWISHBOOKS_DIR.mkdir(parents=True, exist_ok=True)
     cpath = JEWISHBOOKS_DIR / f"subpages_{safe_slug(root_title)}.json"
-    if cpath.exists():
-        try:
-            cached = json.loads(cpath.read_text(encoding="utf-8"))
-            if isinstance(cached, list):
-                return cached[:max_pages]
-        except Exception:
-            pass
+    cached = _read_json_cache(cpath, "jewishbooks_subpages_cache_unreadable")
+    if isinstance(cached, list):
+        return cached[:max_pages]
+    if isinstance(cached, dict) and isinstance(cached.get("titles"), list):
+        c_titles = cached["titles"]
+        # A list capped at a smaller max_pages is not sufficient for a larger request.
+        if cached.get("exhausted") or len(c_titles) >= max_pages:
+            return c_titles[:max_pages]
 
     prefix = root_title.rstrip("/") + "/"
     titles: list[str] = []
     apcontinue = ""
-    ok = False
+    exhausted = False
+    failed = False
     while len(titles) < max_pages:
         params: dict[str, str] = {
             "action": "query",
@@ -753,26 +936,38 @@ def _fetch_jewishbooks_subpages(root_title: str, max_pages: int = 400) -> list[s
             params["apcontinue"] = apcontinue
         url = f"{JEWISHBOOKS_API}?{urllib.parse.urlencode(params)}"
         st, data = http_get_json_or_text(url, timeout=30)
-        if st != 200 or not isinstance(data, dict):
+        if not _mw_query_ok(st, data):
+            failed = True
             break
-        ok = True
-        for row in (data.get("query") or {}).get("allpages") or []:
+        for row in data["query"].get("allpages") or []:
             t = (row.get("title") or "").strip()
             if t:
                 titles.append(t)
                 if len(titles) >= max_pages:
                     break
         cont = (data.get("continue") or {}).get("apcontinue")
-        if not cont or len(titles) >= max_pages:
+        if not cont:
+            exhausted = True
+            break
+        if len(titles) >= max_pages:
             break
         apcontinue = str(cont)
-    if ok:
-        cpath.write_text(json.dumps(titles, ensure_ascii=False), encoding="utf-8")
+    complete = not failed and (exhausted or len(titles) >= max_pages)
+    if complete:
+        atomic_write_json(cpath, {"titles": titles, "exhausted": exhausted}, indent=None)
+    else:
+        log.warning("JewishBooks subpage listing for %r incomplete (%d so far); not cached.", root_title, len(titles))
+        SKIPS.add("jewishbooks_subpages_incomplete", example=root_title)
     return titles
 
 
 def _fetch_jewishbooks_pages_batch(titles: list[str]) -> list[dict[str, Any]]:
-    """Fetch and cache a list of wiki.jewishbooks.org.il pages in batches of 25 via MediaWiki revisions."""
+    """Fetch and cache a list of wiki.jewishbooks.org.il pages in batches of 25 via MediaWiki revisions.
+
+    Requested titles are mapped to canonical titles via `query.normalized` + `query.redirects`.
+    An empty negative marker is written only for titles MediaWiki lists as missing in a
+    successful response; failed chunks and pages whose content was omitted write nothing.
+    """
     JEWISHBOOKS_DIR.mkdir(parents=True, exist_ok=True)
     results: list[dict[str, Any]] = []
     to_fetch: list[str] = []
@@ -782,14 +977,11 @@ def _fetch_jewishbooks_pages_batch(titles: list[str]) -> list[dict[str, Any]]:
         if not t:
             continue
         cpath = JEWISHBOOKS_DIR / f"page_{safe_slug(t)}.json"
-        if cpath.exists():
-            try:
-                obj = json.loads(cpath.read_text(encoding="utf-8"))
-                if obj.get("text"):
-                    results.append(obj)
-                continue
-            except Exception:
-                pass
+        cached = _read_json_cache(cpath, "jewishbooks_page_cache_unreadable")
+        if isinstance(cached, dict):
+            if cached.get("text"):
+                results.append(cached)
+            continue
         to_fetch.append(t)
 
     for i in range(0, len(to_fetch), 25):
@@ -806,14 +998,27 @@ def _fetch_jewishbooks_pages_batch(titles: list[str]) -> list[dict[str, Any]]:
         }
         url = f"{JEWISHBOOKS_API}?{urllib.parse.urlencode(params)}"
         st, data = http_get_json_or_text(url, timeout=35)
-        if st != 200 or not isinstance(data, dict):
+        if not _mw_query_ok(st, data):
+            log.warning("JewishBooks page batch failed (status=%s, %d titles); nothing cached.", st, len(chunk))
+            SKIPS.add("jewishbooks_batch_failed", example=chunk[0], n=len(chunk))
             continue
-        pages = (data.get("query") or {}).get("pages") or {}
-        by_norm: dict[str, dict[str, Any]] = {}
+        query = data["query"]
+        resolve = _mw_title_resolver(query)
+        pages = query.get("pages") or {}
+        by_canon: dict[str, dict[str, Any]] = {}
+        missing_titles: set[str] = set()
         for pid, pinfo in pages.items():
-            if str(pid) == "-1":
+            if not isinstance(pinfo, dict):
                 continue
             canon_title = (pinfo.get("title") or "").strip()
+            if not _mw_page_exists(pid, pinfo):
+                if canon_title and _mw_page_missing(pid, pinfo):
+                    missing_titles.add(canon_title)
+                continue
+            if "revisions" not in pinfo:
+                # Content omitted (response size limit / continuation): not definitive, don't cache.
+                SKIPS.add("jewishbooks_content_omitted", example=canon_title)
+                continue
             canon_url = (
                 pinfo.get("fullurl")
                 or f"https://wiki.jewishbooks.org.il/mediawiki/wiki/{urllib.parse.quote(canon_title.replace(' ', '_'))}"
@@ -822,33 +1027,32 @@ def _fetch_jewishbooks_pages_batch(titles: list[str]) -> list[dict[str, Any]]:
             wt = ((revs[0].get("slots") or {}).get("main") or {}).get("*") or "" if revs else ""
             cleaned = clean_wikitext(wt)
             payload = {"title": canon_title, "url": canon_url, "text": cleaned}
-            by_norm[canon_title] = payload
+            by_canon[canon_title] = payload
             cpath_canon = JEWISHBOOKS_DIR / f"page_{safe_slug(canon_title)}.json"
-            cpath_canon.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+            atomic_write_json(cpath_canon, payload, indent=None)
             if len(cleaned) >= 40:
                 results.append(payload)
-        # Also write negative/redirect cache markers for requested titles in this chunk if missing
+        # Alias cache entries for requested titles (normalized/redirected) + definitive negatives.
         for req_t in chunk:
             cpath_req = JEWISHBOOKS_DIR / f"page_{safe_slug(req_t)}.json"
-            if not cpath_req.exists():
-                if req_t in by_norm:
-                    cpath_req.write_text(json.dumps(by_norm[req_t], ensure_ascii=False), encoding="utf-8")
-                else:
-                    cpath_req.write_text(
-                        json.dumps({"title": req_t, "url": "", "text": ""}, ensure_ascii=False),
-                        encoding="utf-8",
-                    )
+            if cpath_req.exists():
+                continue
+            canon = resolve(req_t)
+            if canon in by_canon:
+                atomic_write_json(cpath_req, by_canon[canon], indent=None)
+            elif canon in missing_titles or req_t in missing_titles:
+                atomic_write_json(cpath_req, {"title": req_t, "url": "", "text": ""}, indent=None)
+            else:
+                SKIPS.add("jewishbooks_title_unaccounted", example=req_t)
     return results
 
 
 def _search_jewishbooks(query: str) -> list[str]:
     JEWISHBOOKS_DIR.mkdir(parents=True, exist_ok=True)
     cpath = JEWISHBOOKS_DIR / f"search_{safe_slug(query)}.json"
-    if cpath.exists():
-        try:
-            return json.loads(cpath.read_text(encoding="utf-8"))
-        except Exception:
-            pass
+    cached = _read_json_cache(cpath, "jewishbooks_search_cache_unreadable")
+    if cached is not _CACHE_MISS:
+        return cached
     params = {
         "action": "query",
         "list": "search",
@@ -860,12 +1064,12 @@ def _search_jewishbooks(query: str) -> list[str]:
     url = f"{JEWISHBOOKS_API}?{urllib.parse.urlencode(params)}"
     st, data = http_get_json_or_text(url, timeout=25)
     titles: list[str] = []
-    if st == 200 and isinstance(data, dict):
-        for hit in (data.get("query") or {}).get("search") or []:
+    if _mw_query_ok(st, data):
+        for hit in data["query"].get("search") or []:
             t = (hit.get("title") or "").strip()
             if t:
                 titles.append(t)
-        cpath.write_text(json.dumps(titles, ensure_ascii=False), encoding="utf-8")
+        atomic_write_json(cpath, titles, indent=None)
     return titles
 
 
@@ -1735,67 +1939,29 @@ def _rebuild_sources_and_manifest(
     shard_docs: dict[str, dict[str, Any]],
     audits_doc: dict[str, Any],
     unresolved_doc: dict[str, Any],
-) -> None:
-    import importlib.util
-
-    spec = importlib.util.spec_from_file_location("merge_vague_citations", SCRIPTS_DIR / "merge_vague_citations.py")
-    assert spec and spec.loader
-    mv = importlib.util.module_from_spec(spec)
-    sys.modules["merge_vague_citations"] = mv
-    spec.loader.exec_module(mv)
-
-    sources_doc = mv.rebuild_sources_index(shard_docs)
-    SOURCES_PATH.write_text(json.dumps(sources_doc, ensure_ascii=False, indent=2), encoding="utf-8")
-
-    # Sync verification_summary counts in manifest.json
-    det_total = 0
-    blind_total = 0
-    unconf_total = 0
-    for doc in shard_docs.values():
-        for c in doc.get("citations", []):
-            is_unavail = (
-                c.get("source_text_available") is False
-                or c["verification"]["status"] == "unconfirmed_marked_circle"
-            )
-            if is_unavail:
-                unconf_total += 1
-            elif c["verification"]["method"] == "deterministic_ngram":
-                det_total += 1
-            else:
-                blind_total += 1
-
-    manifest_doc = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    manifest_doc["generated_at"] = datetime.now(timezone.utc).isoformat()
-    manifest_doc["entrypoints"]["unresolved_sources"] = "data/unresolved_sources.json"
-    if (DATA_DIR / "indexes" / "graph.json").exists():
-        manifest_doc["entrypoints"]["beit_midrash_graph"] = "data/indexes/graph.json"
-    manifest_doc.setdefault("provenance", {})["source_licenses"] = slr.build_manifest_source_licenses(shard_docs)
-    vs = manifest_doc["verification_summary"]
-    vs.pop("total_citations", None)
-    vs["citations_verified_deterministic"] = det_total
-    vs["citations_verified_blind_agent"] = blind_total
-    vs["citations_unconfirmed_marked"] = unconf_total
+    *,
+    changed_shard_writes: list[tuple[Path, dict[str, Any]]] | None = None,
+    extra_meta_by_cid: dict[str, dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    local_db_cnt: int | None = None
     try:
         conn_cnt = sqlite3.connect(str(DB_PATH))
-        vs["local_db_indexed_segments"] = int(conn_cnt.execute("SELECT COUNT(*) FROM segments").fetchone()[0])
+        local_db_cnt = int(conn_cnt.execute("SELECT COUNT(*) FROM segments").fetchone()[0])
         conn_cnt.close()
-    except Exception:
-        pass
-    MANIFEST_PATH.write_text(json.dumps(manifest_doc, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception as exc:
+        log.warning("Could not query local_db segment count from %s: %s", DB_PATH, exc)
+        SKIPS.add("sqlite_count_failed", example=str(exc))
 
-    # Also keep toc.json citation_count synced
-    if TOC_PATH.exists():
-        toc_doc = json.loads(TOC_PATH.read_text(encoding="utf-8"))
-        for vol in toc_doc.get("volumes", []):
-            for sec in vol.get("sections", []):
-                for yr in sec.get("years", []):
-                    for m_entry in yr.get("maamarim", []):
-                        mid = m_entry["maamar_id"]
-                        if mid in shard_docs:
-                            m_entry["stats"]["citation_count"] = len(shard_docs[mid].get("citations", []))
-        TOC_PATH.write_text(json.dumps(toc_doc, ensure_ascii=False, indent=2), encoding="utf-8")
-
-    AUDITS_PATH.write_text(json.dumps(audits_doc, ensure_ascii=False, indent=2), encoding="utf-8")
+    return rebuild_and_commit_corpus_indexes(
+        data_dir=DATA_DIR,
+        shard_docs=shard_docs,
+        changed_shard_writes=changed_shard_writes or (),
+        audits_doc=audits_doc,
+        extra_meta_by_cid=extra_meta_by_cid,
+        local_db_indexed_segments=local_db_cnt,
+        verify_citation_audits=True,
+        stage="external_source_resolver",
+    )
 
 
 def run_apply(shard_docs: dict[str, dict[str, Any]], items: list[dict[str, Any]]) -> int:
@@ -1925,32 +2091,28 @@ def run_apply(shard_docs: dict[str, dict[str, Any]], items: list[dict[str, Any]]
         if slr.enrich_shard_licenses(doc, lic_resolver):
             changed_mids.add(mid)
 
-    for mid in sorted(changed_mids):
-        doc = shard_docs[mid]
-        sp = SHARDS_DIR / doc["section_id"] / f"{mid}.json"
-        sp.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
-
-    unresolved_doc = uss.rebuild_unresolved_sources_from_shards(
+    changed_shard_writes = [
+        (SHARDS_DIR / shard_docs[mid]["section_id"] / f"{mid}.json", shard_docs[mid])
+        for mid in sorted(changed_mids)
+    ]
+    commit_res = _rebuild_sources_and_manifest(
         shard_docs,
+        audits_doc,
+        {},
+        changed_shard_writes=changed_shard_writes,
         extra_meta_by_cid=extra_meta_by_cid,
-        out_path=UNRESOLVED_PATH,
     )
-    _rebuild_sources_and_manifest(shard_docs, audits_doc, unresolved_doc)
+    unresolved_doc = commit_res["unresolved_doc"]
 
     # Save audit summary of promotions for verification
-    EXT_CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    (EXT_CACHE_DIR / "last_apply_report.json").write_text(
-        json.dumps(
-            {
-                "applied_at": datetime.now(timezone.utc).isoformat(),
-                "promoted_count": len(promoted),
-                "remaining_unresolved_count": unresolved_doc["summary"]["total_unresolved_citations"],
-                "promoted": promoted,
-            },
-            ensure_ascii=False,
-            indent=2,
-        ),
-        encoding="utf-8",
+    atomic_write_json(
+        EXT_CACHE_DIR / "last_apply_report.json",
+        {
+            "applied_at": datetime.now(timezone.utc).isoformat(),
+            "promoted_count": len(promoted),
+            "remaining_unresolved_count": unresolved_doc["summary"]["total_unresolved_citations"],
+            "promoted": promoted,
+        },
     )
 
     print(

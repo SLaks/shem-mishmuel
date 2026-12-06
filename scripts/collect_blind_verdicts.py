@@ -22,6 +22,13 @@ from pathlib import Path
 from typing import Any
 
 
+SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from smlib.io import atomic_write_json  # noqa: E402
+
+
 def _is_parallel_blind_obj(obj: Any) -> str | None:
     if not isinstance(obj, dict):
         return None
@@ -36,17 +43,7 @@ def _is_parallel_blind_obj(obj: Any) -> str | None:
     return None
 
 
-def _is_blind_obj(obj: Any) -> str | None:
-    if not isinstance(obj, dict):
-        return None
-    bid = obj.get("bid") or obj.get("blind_id")
-    verd = obj.get("v") or obj.get("verdict")
-    if isinstance(bid, str) and bid.strip() and isinstance(verd, str) and verd.strip():
-        return bid.strip()
-    return None
-
-
-def _is_vague_blind_obj(obj: Any) -> str | None:
+def _is_standard_blind_obj(obj: Any) -> str | None:
     if not isinstance(obj, dict):
         return None
     bid = obj.get("blind_id") or obj.get("bid")
@@ -56,10 +53,16 @@ def _is_vague_blind_obj(obj: Any) -> str | None:
     return None
 
 
+_is_blind_obj = _is_standard_blind_obj
+_is_vague_blind_obj = _is_standard_blind_obj
+
+
 KIND_MATCHERS = {
     "parallel_blind": _is_parallel_blind_obj,
-    "blind": _is_blind_obj,
-    "vague_blind": _is_vague_blind_obj,
+    "blind": _is_standard_blind_obj,
+    "vague_blind": _is_standard_blind_obj,
+    "cue_blind": _is_standard_blind_obj,
+    "selfref_blind": _is_standard_blind_obj,
 }
 
 
@@ -247,17 +250,17 @@ def collect_verdicts(
             matched_ids.update(b_ids)
             suffix = bf.stem.split("_", 1)[1] if "_" in bf.stem else bf.stem
             out_file = out_dir / f"{prefix}_{suffix}.json"
-            out_file.write_text(json.dumps(b_rows, ensure_ascii=False, indent=2), encoding="utf-8")
+            atomic_write_json(out_file, b_rows)
             written_files.append(out_file.name)
         leftover = [v for k, v in sorted(verdicts_by_id.items()) if k not in matched_ids]
         if leftover:
             extra_file = out_dir / f"{prefix}_extra.json"
-            extra_file.write_text(json.dumps(leftover, ensure_ascii=False, indent=2), encoding="utf-8")
+            atomic_write_json(extra_file, leftover)
             written_files.append(extra_file.name)
     else:
         out_file = out_dir / f"{prefix}_collected.json"
         ordered = [verdicts_by_id[k] for k in sorted(verdicts_by_id.keys())]
-        out_file.write_text(json.dumps(ordered, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(out_file, ordered)
         written_files.append(out_file.name)
 
     missing_ids = sorted(expected_ids - set(verdicts_by_id.keys())) if expected_ids is not None else []

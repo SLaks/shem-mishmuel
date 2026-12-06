@@ -32,11 +32,12 @@ import nikud_aligner as na  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402
+from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics  # noqa: E402
 
 SCHEMA_DIR = ROOT / "schema"
 DATA_DIR = ROOT / "data"
 
-NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
+NIKUD_RE = DIACRITICS_RE
 TRAILING_META_Q_RE = re.compile(r'(?:עכ["״]ל|עכ["״]ד|וכו[\'׳]?|וגו[\'׳]?|עי["״]?ש)$')
 AUTO_BOILERPLATE_GIRSA_RE = re.compile(r"^במאמר מודגש הדיוק המילולי .* ואילו בנוסח .* הסטנדרטי")
 CORRUPT_RT_PREFIXES = ("האמר רבי", "לבעולם", "הרבי משה", "ברבי שלמה", "המורנו הרב", "במורנו הרב")
@@ -47,9 +48,33 @@ HOMOGRAPH_TRAP_PATTERNS = [
     ("מָה עוֹל מָצְאוּ", "Wrong homograph מָה עוֹל מָצְאוּ instead of מֶה עָוֶל מָצְאוּ"),
 ]
 
+SUPPORTED_SCHEMA_KEYWORDS = frozenset({
+    "$defs",
+    "$id",
+    "$ref",
+    "$schema",
+    "additionalProperties",
+    "const",
+    "description",
+    "enum",
+    "items",
+    "maxItems",
+    "maximum",
+    "minItems",
+    "minLength",
+    "minimum",
+    "pattern",
+    "properties",
+    "required",
+    "title",
+    "type",
+})
+SUPPORTED_SCHEMA_TYPES = frozenset({"object", "array", "string", "integer", "number", "boolean"})
+_REF_META_KEYS = frozenset({"$ref", "description", "title"})
+
 
 def strip_nikud(text: str) -> str:
-    return NIKUD_RE.sub("", text)
+    return strip_diacritics(text)
 
 
 class ValidationErrorList:
@@ -67,9 +92,21 @@ def validate_against_schema(
     path: str,
     errs: ValidationErrorList,
 ) -> None:
+    if not isinstance(schema, dict):
+        raise ValueError(f"[{path}] Schema node must be a dict, got {type(schema).__name__}")
+
+    unknown_kws = set(schema.keys()) - SUPPORTED_SCHEMA_KEYWORDS
+    if unknown_kws:
+        raise ValueError(f"[{path}] Unsupported JSON Schema keyword(s): {sorted(unknown_kws)}")
+
     if "$ref" in schema:
+        sibling_constraints = set(schema.keys()) - _REF_META_KEYS
+        if sibling_constraints:
+            raise ValueError(
+                f"[{path}] Unsupported sibling constraint keyword(s) alongside '$ref': {sorted(sibling_constraints)}"
+            )
         ref = schema["$ref"]
-        if not ref.startswith("#/"):
+        if not isinstance(ref, str) or not ref.startswith("#/"):
             errs.add(path, f"Unsupported external $ref: {ref}")
             return
         target: Any = root_schema
@@ -79,6 +116,10 @@ def validate_against_schema(
         return
 
     expected_type = schema.get("type")
+    if expected_type is not None:
+        if not isinstance(expected_type, str) or expected_type not in SUPPORTED_SCHEMA_TYPES:
+            raise ValueError(f"[{path}] Unsupported JSON Schema 'type': {expected_type!r}")
+
     if expected_type == "object":
         if not isinstance(instance, dict):
             errs.add(path, f"Expected object, got {type(instance).__name__}")
@@ -88,6 +129,8 @@ def validate_against_schema(
                 errs.add(path, f"Missing required property '{req}'")
         props = schema.get("properties", {})
         addl = schema.get("additionalProperties", True)
+        if not isinstance(addl, (bool, dict)):
+            raise ValueError(f"[{path}] Unsupported additionalProperties type: {type(addl).__name__}")
         for k, v in instance.items():
             subpath = f"{path}.{k}"
             if k in props:
@@ -109,6 +152,8 @@ def validate_against_schema(
         if isinstance(item_schema, dict):
             for idx, item in enumerate(instance):
                 validate_against_schema(item, item_schema, root_schema, f"{path}[{idx}]", errs)
+        elif item_schema is not None:
+            raise ValueError(f"[{path}] Unsupported 'items' schema type: {type(item_schema).__name__}")
 
     elif expected_type == "string":
         if not isinstance(instance, str):
@@ -150,6 +195,70 @@ def validate_against_schema(
 
 def load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def validate_graph_integrity(
+    graph_doc: dict[str, Any],
+    maamarim_by_id: dict[str, dict[str, Any]],
+    all_citations_by_id: dict[str, Any],
+    all_parallels_by_id: dict[str, Any],
+    errs: ValidationErrorList,
+) -> None:
+    """Validate cross-references and shard year parity across all 5 Beit Midrash Graph layers."""
+
+    def _check_graph_year(loc: str, g_mid: str, occ_yh: str, occ_yn: int | None = None) -> None:
+        shard = maamarim_by_id.get(g_mid)
+        if not shard:
+            return
+        yr = shard.get("year") or {}
+        exp_yh = str(yr.get("hebrew") or "")
+        exp_yn = int(yr.get("numeric") or 0)
+        if occ_yh != exp_yh:
+            errs.add(loc, f"year_he mismatch for {g_mid}: graph={occ_yh!r} vs shard={exp_yh!r}")
+        if occ_yn is not None and int(occ_yn or 0) != exp_yn:
+            errs.add(loc, f"year_num mismatch for {g_mid}: graph={occ_yn!r} vs shard={exp_yn!r}")
+
+    for ksh in graph_doc.get("kushya_matrix", []):
+        kloc = f"graph.kushya({ksh.get('kushya_id')})"
+        for occ in ksh.get("occurrences", []):
+            if occ["maamar_id"] not in maamarim_by_id:
+                errs.add(kloc, f"Unknown maamar_id {occ['maamar_id']}")
+            else:
+                _check_graph_year(kloc, occ["maamar_id"], occ.get("year_he", ""), occ.get("year_num"))
+    for msh in graph_doc.get("mashal_index", []):
+        mloc = f"graph.mashal({msh.get('mashal_id')})"
+        for occ in msh.get("occurrences", []):
+            if occ["maamar_id"] not in maamarim_by_id:
+                errs.add(mloc, f"Unknown maamar_id {occ['maamar_id']}")
+            else:
+                _check_graph_year(mloc, occ["maamar_id"], occ.get("year_he", ""))
+    for trd in graph_doc.get("lineage_triads", []):
+        tloc = f"graph.triad({trd.get('triad_id')})"
+        if trd["maamar_id"] not in maamarim_by_id:
+            errs.add(tloc, f"Unknown maamar_id {trd['maamar_id']}")
+        else:
+            _check_graph_year(tloc, trd["maamar_id"], trd.get("year_he", ""))
+        for node in trd.get("root_nodes", []) + trd.get("avnei_nezer_nodes", []):
+            if node.get("parallel_id") and node["parallel_id"] not in all_parallels_by_id:
+                errs.add(tloc, f"Unknown parallel_id {node['parallel_id']}")
+    for rpb in graph_doc.get("rare_pair_bridges", []):
+        rloc = f"graph.rare_pair({rpb.get('bridge_id')})"
+        for occ in rpb.get("maamar_occurrences", []):
+            if occ["maamar_id"] not in maamarim_by_id:
+                errs.add(rloc, f"Unknown maamar_id {occ['maamar_id']}")
+            else:
+                _check_graph_year(rloc, occ["maamar_id"], occ.get("year_he", ""))
+    for hlb in graph_doc.get("halacha_bridge_graph", []):
+        hloc = f"graph.halacha({hlb.get('bridge_id')})"
+        for occ in hlb.get("occurrences", []):
+            if occ["maamar_id"] not in maamarim_by_id:
+                errs.add(hloc, f"Unknown maamar_id {occ['maamar_id']}")
+            else:
+                _check_graph_year(hloc, occ["maamar_id"], occ.get("year_he", ""))
+            if occ.get("citation_id") and occ["citation_id"] not in all_citations_by_id:
+                errs.add(hloc, f"Unknown citation_id {occ['citation_id']}")
+            if occ.get("parallel_id") and occ["parallel_id"] not in all_parallels_by_id:
+                errs.add(hloc, f"Unknown parallel_id {occ['parallel_id']}")
 
 
 def main() -> int:
@@ -754,32 +863,7 @@ def main() -> int:
                 errs.add(f"themes.{thm['theme_id']}", f"maamar_id '{step['maamar_id']}' missing")
 
     if graph_doc is not None:
-        for ksh in graph_doc.get("kushya_matrix", []):
-            for occ in ksh.get("occurrences", []):
-                if occ["maamar_id"] not in maamarim_by_id:
-                    errs.add(f"graph.kushya({ksh.get('kushya_id')})", f"Unknown maamar_id {occ['maamar_id']}")
-        for msh in graph_doc.get("mashal_index", []):
-            for occ in msh.get("occurrences", []):
-                if occ["maamar_id"] not in maamarim_by_id:
-                    errs.add(f"graph.mashal({msh.get('mashal_id')})", f"Unknown maamar_id {occ['maamar_id']}")
-        for trd in graph_doc.get("lineage_triads", []):
-            if trd["maamar_id"] not in maamarim_by_id:
-                errs.add(f"graph.triad({trd.get('triad_id')})", f"Unknown maamar_id {trd['maamar_id']}")
-            for node in trd.get("root_nodes", []) + trd.get("avnei_nezer_nodes", []):
-                if node.get("parallel_id") and node["parallel_id"] not in all_parallels_by_id:
-                    errs.add(f"graph.triad({trd.get('triad_id')})", f"Unknown parallel_id {node['parallel_id']}")
-        for rpb in graph_doc.get("rare_pair_bridges", []):
-            for occ in rpb.get("maamar_occurrences", []):
-                if occ["maamar_id"] not in maamarim_by_id:
-                    errs.add(f"graph.rare_pair({rpb.get('bridge_id')})", f"Unknown maamar_id {occ['maamar_id']}")
-        for hlb in graph_doc.get("halacha_bridge_graph", []):
-            for occ in hlb.get("occurrences", []):
-                if occ["maamar_id"] not in maamarim_by_id:
-                    errs.add(f"graph.halacha({hlb.get('bridge_id')})", f"Unknown maamar_id {occ['maamar_id']}")
-                if occ.get("citation_id") and occ["citation_id"] not in all_citations_by_id:
-                    errs.add(f"graph.halacha({hlb.get('bridge_id')})", f"Unknown citation_id {occ['citation_id']}")
-                if occ.get("parallel_id") and occ["parallel_id"] not in all_parallels_by_id:
-                    errs.add(f"graph.halacha({hlb.get('bridge_id')})", f"Unknown parallel_id {occ['parallel_id']}")
+        validate_graph_integrity(graph_doc, maamarim_by_id, all_citations_by_id, all_parallels_by_id, errs)
 
     for mid, srid, t_mid in total_delayed_target_mids:
         if t_mid not in maamarim_by_id:

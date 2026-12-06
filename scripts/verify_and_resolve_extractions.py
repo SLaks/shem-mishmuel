@@ -5,9 +5,9 @@ files on missing/malformed segments, resolves & normalizes Sefaria references ag
 `local_db/sefaria.sqlite` (with sibling sub-segment & FTS5 off-by-one verse rescue),
 and emits `resolved_citations.json` + `missing_srefs.json`.
 
-Usage:
-  python scripts/verify_and_resolve_extractions.py --stage check-extract
-  python scripts/verify_and_resolve_extractions.py --stage resolve-refs
+Usage (``--run-dir`` is required; there is no default run directory):
+  python scripts/verify_and_resolve_extractions.py --stage check-extract --run-dir local_db/runs/<run>
+  python scripts/verify_and_resolve_extractions.py --stage resolve-refs --run-dir local_db/runs/<run>
 """
 
 from __future__ import annotations
@@ -17,6 +17,7 @@ import json
 import re
 import sqlite3
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -30,18 +31,73 @@ import external_source_resolver as esr  # noqa: E402
 import fetch_tanach_and_refs as ftr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
-import unresolved_sources_store as uss  # noqa: E402
+import unresolved_sources_store as uss  # noqa: E402,F401  (kept: historical public import surface)
+from smlib import io as smio  # noqa: E402
+from smlib.logging_utils import SkipCounter, get_logger, record_pipeline_issue  # noqa: E402
 
-RUN_DIR = ROOT / "local_db" / "runs" / "citation_completeness_96"
-BATCHES_DIR = RUN_DIR / "extract_batches"
-RETRY_DIR = RUN_DIR / "retry_extract_batches"
-EXTRACTED_DIR = RUN_DIR / "extracted"
-TOKENS_INDEX_PATH = RUN_DIR / "segment_tokens_index.json"
-NORMALIZED_PATH = RUN_DIR / "normalized_extractions.json"
-MISSING_SREFS_PATH = RUN_DIR / "missing_srefs.json"
-REF_MAP_PATH = RUN_DIR / "ref_resolution_map.json"
-RESOLVED_PATH = RUN_DIR / "resolved_citations.json"
+log = get_logger("verify_and_resolve_extractions")
+STAGE = "verify_and_resolve_extractions"
+
+# Run-scoped paths. There is deliberately NO default run directory (a stale hardcoded
+# `runs/citation_completeness_96` default used to silently read/write the wrong run).
+# Call `configure_run_dir(run_dir)` or pass `run_dir=` to the stage functions.
+RUN_DIR: Path | None = None
+BATCHES_DIR: Path | None = None
+RETRY_DIR: Path | None = None
+EXTRACTED_DIR: Path | None = None
+TOKENS_INDEX_PATH: Path | None = None
+NORMALIZED_PATH: Path | None = None
+MISSING_SREFS_PATH: Path | None = None
+REF_MAP_PATH: Path | None = None
+RESOLVED_PATH: Path | None = None
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
+
+
+@dataclass(frozen=True)
+class RunPaths:
+    run_dir: Path
+    batches_dir: Path
+    retry_dir: Path
+    extracted_dir: Path
+    tokens_index_path: Path
+    normalized_path: Path
+    missing_srefs_path: Path
+    ref_map_path: Path
+    resolved_path: Path
+
+    @classmethod
+    def from_run_dir(cls, run_dir: str | Path) -> "RunPaths":
+        rd = Path(run_dir)
+        return cls(
+            run_dir=rd,
+            batches_dir=rd / "extract_batches",
+            retry_dir=rd / "retry_extract_batches",
+            extracted_dir=rd / "extracted",
+            tokens_index_path=rd / "segment_tokens_index.json",
+            normalized_path=rd / "normalized_extractions.json",
+            missing_srefs_path=rd / "missing_srefs.json",
+            ref_map_path=rd / "ref_resolution_map.json",
+            resolved_path=rd / "resolved_citations.json",
+        )
+
+
+def _resolve_paths(run_dir: str | Path | None) -> RunPaths:
+    """Explicit `run_dir` wins; otherwise fall back to the directory set by `configure_run_dir()`."""
+    if run_dir is not None:
+        return RunPaths.from_run_dir(run_dir)
+    if RUN_DIR is None:
+        raise RuntimeError(
+            "verify_and_resolve_extractions: no run directory configured; pass run_dir= or call configure_run_dir()"
+        )
+    return RunPaths.from_run_dir(RUN_DIR)
+
+
+def _connect_existing_db(db_path: Path) -> sqlite3.Connection:
+    """`sqlite3.connect` silently creates an empty DB for a missing path; fail loudly instead."""
+    if not Path(db_path).is_file():
+        record_pipeline_issue(STAGE, "sqlite_missing", f"Local Sefaria SQLite not found: {db_path}", db_path=str(db_path))
+        raise FileNotFoundError(f"Local Sefaria SQLite not found: {db_path}")
+    return sqlite3.connect(str(db_path))
 
 MAX_RETRY_BYTES = 39_000
 
@@ -130,51 +186,86 @@ def center_excerpt(target_he: str, query_text: str, max_len: int = 560) -> str:
 
 
 def configure_run_dir(run_dir: Path) -> None:
+    """Set the module-level run paths (kept for backward compatibility with older callers)."""
     global RUN_DIR, BATCHES_DIR, RETRY_DIR, EXTRACTED_DIR, TOKENS_INDEX_PATH, NORMALIZED_PATH, MISSING_SREFS_PATH, REF_MAP_PATH, RESOLVED_PATH
-    RUN_DIR = run_dir
-    BATCHES_DIR = RUN_DIR / "extract_batches"
-    RETRY_DIR = RUN_DIR / "retry_extract_batches"
-    EXTRACTED_DIR = RUN_DIR / "extracted"
-    TOKENS_INDEX_PATH = RUN_DIR / "segment_tokens_index.json"
-    NORMALIZED_PATH = RUN_DIR / "normalized_extractions.json"
-    MISSING_SREFS_PATH = RUN_DIR / "missing_srefs.json"
-    REF_MAP_PATH = RUN_DIR / "ref_resolution_map.json"
-    RESOLVED_PATH = RUN_DIR / "resolved_citations.json"
+    p = RunPaths.from_run_dir(run_dir)
+    RUN_DIR = p.run_dir
+    BATCHES_DIR = p.batches_dir
+    RETRY_DIR = p.retry_dir
+    EXTRACTED_DIR = p.extracted_dir
+    TOKENS_INDEX_PATH = p.tokens_index_path
+    NORMALIZED_PATH = p.normalized_path
+    MISSING_SREFS_PATH = p.missing_srefs_path
+    REF_MAP_PATH = p.ref_map_path
+    RESOLVED_PATH = p.resolved_path
 
 
-def load_all_extracted() -> dict[tuple[str, int], dict[str, Any]]:
+def load_all_extracted(run_dir: str | Path | None = None) -> dict[tuple[str, int], dict[str, Any]]:
+    paths = _resolve_paths(run_dir)
+    extracted_dir = paths.extracted_dir
     by_seg: dict[tuple[str, int], dict[str, Any]] = {}
-    if not EXTRACTED_DIR.exists():
+    if not extracted_dir.exists():
         return by_seg
-    files = sorted(f for f in EXTRACTED_DIR.glob("cextracted_*.json") if not f.name.startswith("cextracted_retry_"))
-    files.extend(sorted(EXTRACTED_DIR.glob("cextracted_retry_*.json")))
+    files = sorted(f for f in extracted_dir.glob("cextracted_*.json") if not f.name.startswith("cextracted_retry_"))
+    files.extend(sorted(extracted_dir.glob("cextracted_retry_*.json")))
     for ef in files:
         try:
             arr = json.loads(ef.read_text(encoding="utf-8"))
-        except Exception as e:
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as e:
+            # Segments from an unreadable file surface as `missing_segment_in_extracted` -> retry batches.
             print(f"ERROR parsing {ef.name}: {e}")
+            record_pipeline_issue(STAGE, "extracted_file_unreadable", f"{ef.name}: {e}", run_dir=str(paths.run_dir), file=str(ef))
             continue
         if not isinstance(arr, list):
             print(f"ERROR: {ef.name} is not a JSON list")
+            record_pipeline_issue(STAGE, "extracted_file_not_list", f"{ef.name} is not a JSON list", run_dir=str(paths.run_dir), file=str(ef))
             continue
         for item in arr:
+            if not isinstance(item, dict):
+                continue
             mid = item.get("id")
             if not mid:
                 continue
-            for seg in item.get("segs", []):
+            for seg in item.get("segs") or []:
+                if not isinstance(seg, dict):
+                    continue
                 s_idx = seg.get("s")
-                if isinstance(s_idx, int):
+                if isinstance(s_idx, int) and not isinstance(s_idx, bool):
                     by_seg[(mid, s_idx)] = seg
     return by_seg
 
 
-def run_check_extract() -> int:
-    tok_index = json.loads(TOKENS_INDEX_PATH.read_text(encoding="utf-8"))
-    by_seg = load_all_extracted()
+def _write_retry_batch(path: Path, items: list[dict[str, Any]]) -> None:
+    inner = ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in items)
+    smio.atomic_write_text(path, f"[\n{inner}\n]\n")
+
+
+def _existing_ref_prefixes(existing_segs: set[str]) -> set[str]:
+    """All `es[:i]` for every ':' position i in every existing ref.
+
+    `a in prefixes` is exactly equivalent to the legacy `any(es.startswith(a + ":") for es in existing_segs)`
+    but O(1) per lookup instead of a full scan of every SQLite ref per alias.
+    """
+    out: set[str] = set()
+    for es in existing_segs:
+        idx = es.find(":")
+        while idx != -1:
+            out.add(es[:idx])
+            idx = es.find(":", idx + 1)
+    return out
+
+
+def run_check_extract(run_dir: str | Path | None = None) -> int:
+    paths = _resolve_paths(run_dir)
+    if not paths.tokens_index_path.is_file():
+        record_pipeline_issue(STAGE, "tokens_index_missing", f"Missing {paths.tokens_index_path}", run_dir=str(paths.run_dir))
+        raise FileNotFoundError(f"Missing segment token index: {paths.tokens_index_path}")
+    tok_index = json.loads(paths.tokens_index_path.read_text(encoding="utf-8"))
+    by_seg = load_all_extracted(paths.run_dir)
 
     # Load input batch segment objects for building targeted retry batches
     orig_seg_inputs: dict[tuple[str, int], tuple[str, dict[str, Any]]] = {}
-    for bf in sorted(BATCHES_DIR.glob("cbatch_*.json")):
+    for bf in sorted(paths.batches_dir.glob("cbatch_*.json")):
         for item in json.loads(bf.read_text(encoding="utf-8")):
             mid = item["id"]
             oa = item["oa"]
@@ -274,7 +365,14 @@ def run_check_extract() -> int:
             norm_cits = coalesced
 
             # Check strict explicit cue zones (Rashi/Ramban/Rambam/Yerushalmi/Zohar/Maharal) against new cits + vag
-            orig_input = orig_seg_inputs[(mid, s_idx)][1]
+            orig_entry = orig_seg_inputs.get((mid, s_idx))
+            if orig_entry is None:
+                # Token index lists a segment that no cbatch_* input carries: cannot verify vag coverage
+                # nor build a retry batch for it, so fail the segment loudly instead of raising KeyError.
+                reasons.append("missing_batch_input")
+                failed_segs.append((mid, s_idx, reasons))
+                continue
+            orig_input = orig_entry[1]
             vag_ranges = orig_input.get("vag", [])
             covered_w = [(c["w"][0], c["w"][1]) for c in norm_cits] + [(v[0], v[1]) for v in vag_ranges]
 
@@ -336,21 +434,35 @@ def run_check_extract() -> int:
                     **({"sub_steps": raw_sub_steps} if raw_sub_steps else {}),
                 }
 
-    if RETRY_DIR.exists():
-        for rf in RETRY_DIR.glob("*.json"):
+    retry_dir = paths.retry_dir
+    if retry_dir.exists():
+        for rf in retry_dir.glob("*.json"):
             rf.unlink()
 
     if failed_segs:
-        RETRY_DIR.mkdir(parents=True, exist_ok=True)
+        retry_dir.mkdir(parents=True, exist_ok=True)
         # Group failing segments by mid
         by_mid_retry: dict[str, dict[str, Any]] = {}
+        no_input: list[tuple[str, int]] = []
         for mid, s_idx, reasons in failed_segs:
-            oa, s_obj = orig_seg_inputs[(mid, s_idx)]
+            entry = orig_seg_inputs.get((mid, s_idx))
+            if entry is None:
+                no_input.append((mid, s_idx))
+                continue
+            oa, s_obj = entry
             s_copy = dict(s_obj)
             s_copy["retry_reasons"] = reasons
             if mid not in by_mid_retry:
                 by_mid_retry[mid] = {"id": mid, "oa": oa, "segs": []}
             by_mid_retry[mid]["segs"].append(s_copy)
+        if no_input:
+            record_pipeline_issue(
+                STAGE,
+                "segment_missing_batch_input",
+                f"{len(no_input)} failed segment(s) have no cbatch_* input; no retry batch can be built for them",
+                run_dir=str(paths.run_dir),
+                examples=[f"{m}:{s}" for m, s in no_input[:10]],
+            )
 
         cur: list[dict[str, Any]] = []
         r_num = 0
@@ -358,25 +470,26 @@ def run_check_extract() -> int:
             cand = ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in (cur + [item]))
             if cur and len(f"[\n{cand}\n]\n".encode("utf-8")) > MAX_RETRY_BYTES:
                 r_num += 1
-                inner = ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in cur)
-                (RETRY_DIR / f"retry_cbatch_{r_num:02d}.json").write_text(f"[\n{inner}\n]\n", encoding="utf-8")
+                _write_retry_batch(retry_dir / f"retry_cbatch_{r_num:02d}.json", cur)
                 cur = [item]
             else:
                 cur.append(item)
         if cur:
             r_num += 1
-            inner = ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in cur)
-            (RETRY_DIR / f"retry_cbatch_{r_num:02d}.json").write_text(f"[\n{inner}\n]\n", encoding="utf-8")
+            _write_retry_batch(retry_dir / f"retry_cbatch_{r_num:02d}.json", cur)
 
-        print(f"CHECK-EXTRACT FAILED: {len(failed_segs)} segment(s) failed -> {r_num} retry batch(es) in {RETRY_DIR}")
+        print(f"CHECK-EXTRACT FAILED: {len(failed_segs)} segment(s) failed -> {r_num} retry batch(es) in {retry_dir}")
         for mid, s_idx, reasons in failed_segs[:20]:
             print(f"  - {mid}:{s_idx}: {reasons}")
         return 2
 
     # Compute missing_srefs.json against SQLite!
-    conn = sqlite3.connect(str(DB_PATH))
-    existing_segs = {r[0] for r in conn.execute("SELECT sefaria_ref FROM segments").fetchall()}
-    conn.close()
+    conn = _connect_existing_db(DB_PATH)
+    try:
+        existing_segs = {r[0] for r in conn.execute("SELECT sefaria_ref FROM segments").fetchall()}
+    finally:
+        conn.close()
+    existing_prefixes = _existing_ref_prefixes(existing_segs)
 
     all_srefs: set[str] = set()
     total_ext_cits = 0
@@ -391,28 +504,33 @@ def run_check_extract() -> int:
     missing_srefs: list[str] = []
     for sr in sorted(all_srefs):
         als = ref_aliases(sr)
-        if any(a in existing_segs or any(es.startswith(a + ":") for es in existing_segs) for a in als):
+        if any(a in existing_segs or a in existing_prefixes for a in als):
             continue
         missing_srefs.append(sr)
 
-    NORMALIZED_PATH.write_text(json.dumps(normalized_by_mid, ensure_ascii=False), encoding="utf-8")
-    MISSING_SREFS_PATH.write_text(json.dumps(missing_srefs, ensure_ascii=False, indent=2), encoding="utf-8")
+    smio.atomic_write_json(paths.normalized_path, normalized_by_mid, indent=None)
+    smio.atomic_write_json(paths.missing_srefs_path, missing_srefs, indent=2)
     print(
-        f"CHECK-EXTRACT PASSED! {len(normalized_by_mid)}/96 maamarim, "
-        f"{sum(len(v) for v in normalized_by_mid.values())}/539 body segments, "
+        f"CHECK-EXTRACT PASSED! {len(normalized_by_mid)}/{len(tok_index)} maamarim, "
+        f"{sum(len(v) for v in normalized_by_mid.values())}/{sum(len(m.get('segments') or {}) for m in tok_index.values())} body segments, "
         f"{total_ext_cits} extracted citations ({len(all_srefs)} unique Sefaria refs, "
         f"{len(missing_srefs)} missing from local SQLite)."
     )
     return 0
 
 
-def run_resolve_refs() -> int:
-    norm_data = json.loads(NORMALIZED_PATH.read_text(encoding="utf-8"))
-    ref_map = json.loads(REF_MAP_PATH.read_text(encoding="utf-8")) if REF_MAP_PATH.exists() else {"resolved": {}}
+def run_resolve_refs(run_dir: str | Path | None = None) -> int:
+    paths = _resolve_paths(run_dir)
+    if not paths.normalized_path.is_file():
+        record_pipeline_issue(STAGE, "normalized_missing", f"Missing {paths.normalized_path} (run check-extract first)", run_dir=str(paths.run_dir))
+        raise FileNotFoundError(f"Missing {paths.normalized_path}; run --stage check-extract first")
+    norm_data = json.loads(paths.normalized_path.read_text(encoding="utf-8"))
+    ref_map = json.loads(paths.ref_map_path.read_text(encoding="utf-8")) if paths.ref_map_path.exists() else {"resolved": {}}
     map_res = ref_map.get("resolved", {})
+    skips = SkipCounter("resolve_refs", logger=log)
 
     hrr._load_local_cache(force=True)
-    conn = sqlite3.connect(str(DB_PATH))
+    conn = _connect_existing_db(DB_PATH)
     db_rows = conn.execute("SELECT sefaria_ref, sefaria_url, category, he_text, he_ref FROM segments").fetchall()
     db_by_ref = {r[0]: r for r in db_rows}
 
@@ -502,7 +620,9 @@ def run_resolve_refs() -> int:
                     """,
                     (fts_q,),
                 ).fetchall()
-            except Exception:
+            except sqlite3.Error as e:
+                # Malformed FTS5 query (odd token) or missing FTS table: skip the rescue, but count it.
+                skips.add("fts_query_error", example=f"{req_sref}: {e}")
                 fts_rows = []
             fts_best = None
             for (fsr,) in fts_rows:
@@ -571,9 +691,8 @@ def run_resolve_refs() -> int:
             return 'ספר מצוות גדול (סמ"ג), הלכות חנוכה', "rishonim"
         if sr.startswith("Duties of the Heart"):
             return "חובות הלבבות, שער יחוד המעשה ה׳", "rishonim"
-        if re.match(r"^Zohar\s+(\d+):(\d+)([ab])$", sr):
-            m_z = re.match(r"^Zohar\s+(\d+):(\d+)([ab])$", sr)
-            assert m_z
+        m_z = re.match(r"^Zohar\s+(\d+):(\d+)([ab])$", sr)
+        if m_z:
             v_h = hrr.int_to_hebrew_gematria(int(m_z.group(1)))
             d_h = hrr.int_to_hebrew_gematria(int(m_z.group(2)))
             a_h = "ע״א" if m_z.group(3) == "a" else "ע״ב"
@@ -587,8 +706,8 @@ def run_resolve_refs() -> int:
             if resolved_he and not hrr.ASCII_ALPHA_RE.search(resolved_he):
                 cat = hrr.citation_category_for_ref(sr)
                 return resolved_he, cat
-        except Exception:
-            pass
+        except (KeyError, ValueError, TypeError, IndexError, AttributeError) as e:
+            skips.add("external_fallback_label_error", example=f"{sr}: {type(e).__name__}: {e}")
         return None
 
     resolved_all: dict[str, dict[str, Any]] = {}
@@ -741,11 +860,14 @@ def run_resolve_refs() -> int:
 
     ext_matcher.close()
     conn.close()
-    RESOLVED_PATH.write_text(json.dumps(resolved_all, ensure_ascii=False), encoding="utf-8")
-    (RUN_DIR / "resolve_refs_report.json").write_text(
-        json.dumps({"stats": stats, "label_errors": label_errors, "missing": missing_report}, ensure_ascii=False, indent=2),
-        encoding="utf-8",
+    smio.atomic_write_json(paths.resolved_path, resolved_all, indent=None)
+    smio.atomic_write_json(
+        paths.run_dir / "resolve_refs_report.json",
+        {"stats": stats, "label_errors": label_errors, "missing": missing_report},
+        indent=2,
     )
+    skips.log_summary()
+    skips.flush(stage=STAGE)
     print(f"RESOLVE-REFS complete: {stats} | label_errors={len(label_errors)} | missing={len(missing_report)}")
     if label_errors:
         print("  Label errors (add to hebrew_ref_resolver.py!):")
@@ -757,15 +879,20 @@ def run_resolve_refs() -> int:
     return 0
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", required=True, choices=["check-extract", "resolve-refs"])
-    ap.add_argument("--run-dir", default=str(RUN_DIR), help="Run directory containing extract_batches/ and extracted/")
-    args = ap.parse_args()
-    configure_run_dir(Path(args.run_dir))
+    ap.add_argument(
+        "--run-dir",
+        required=True,
+        help="Run directory containing extract_batches/ and extracted/ (required; no default run)",
+    )
+    args = ap.parse_args(argv)
+    run_dir = Path(args.run_dir)
+    configure_run_dir(run_dir)
     if args.stage == "check-extract":
-        return run_check_extract()
-    return run_resolve_refs()
+        return run_check_extract(run_dir)
+    return run_resolve_refs(run_dir)
 
 
 if __name__ == "__main__":

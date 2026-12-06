@@ -27,6 +27,7 @@ __all__ = [
     "PUNCT_SEP_RE",
     "HEBREW_LETTER_RE",
     "LEGACY_NIKUD_RE",
+    "HTML_TAG_RE",
     "strip_diacritics",
     "norm_search_consonants",
     "has_diacritics",
@@ -47,6 +48,7 @@ LEGACY_NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
 _WS_RE = re.compile(r"\s+")
 _BR_RE = re.compile(r"<br\s*/?>", re.IGNORECASE)
 _TAG_RE = re.compile(r"<[^>]+>")
+HTML_TAG_RE = _TAG_RE
 _ZERO_WIDTH_RE = re.compile(r"[\u200b\u200c\u200d\u200e\u200f\u2060\ufeff]")
 
 

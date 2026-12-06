@@ -22,138 +22,14 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[4]
+SCRIPTS_DIR = ROOT / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from smlib.catalog import NODE_CATALOG, VIRTUAL_SLICES, VOLUME_META  # noqa: E402,F401
+from smlib.io import atomic_write_json  # noqa: E402
+
 INDEX_CACHE = ROOT / "local_db" / "sefaria_raw" / "shem_mishmuel_index.json"
-
-# Complete 68-node catalog of Sefaria's `Shem MiShmuel` schema:
-# Sefaria key -> (section_id, volume_id, section_type, order_in_vol, title_he, aliases)
-NODE_CATALOG: dict[str, tuple[str, str, str, int, str, list[str]]] = {
-    "Introduction": ("introduction", "bereishis", "parsha", 0, "הקדמה", ["הקדמה", "intro"]),
-    # Bereishis
-    "Bereshit": ("bereishis", "bereishis", "parsha", 1, "פרשת בראשית", ["בראשית", "bereishis", "bereishit"]),
-    "Noach": ("noach", "bereishis", "parsha", 2, "פרשת נח", ["נח"]),
-    "Lech Lecha": ("lech-lecha", "bereishis", "parsha", 3, "פרשת לך לך", ["לך לך", "lech lecha"]),
-    "Vayera": ("vayera", "bereishis", "parsha", 4, "פרשת וירא", ["וירא"]),
-    "Chayei Sara": ("chayei-sara", "bereishis", "parsha", 5, "פרשת חיי שרה", ["חיי שרה", "chayei sarah"]),
-    "Toldot": ("toldos", "bereishis", "parsha", 6, "פרשת תולדות", ["תולדות", "toldos"]),
-    "Vayetzei": ("vayetzei", "bereishis", "parsha", 7, "פרשת ויצא", ["ויצא"]),
-    "Vayishlach": ("vayishlach", "bereishis", "parsha", 8, "פרשת וישלח", ["וישלח"]),
-    "Vayeshev": ("vayeshev", "bereishis", "parsha", 9, "פרשת וישב", ["וישב"]),
-    "Miketz": ("miketz", "bereishis", "parsha", 10, "פרשת מקץ", ["מקץ"]),
-    "Vayigash": ("vayigash", "bereishis", "parsha", 11, "פרשת ויגש", ["ויגש"]),
-    "Vayechi": ("vayechi", "bereishis", "parsha", 12, "פרשת ויחי", ["ויחי"]),
-    # Shemos
-    "Shemot": ("shemos", "shemos", "parsha", 1, "פרשת שמות", ["שמות", "shemos"]),
-    "Vaera": ("vaera", "shemos", "parsha", 2, "פרשת וארא", ["וארא"]),
-    "Bo": ("bo", "shemos", "parsha", 3, "פרשת בא", ["בא"]),
-    "Beshalach": ("beshalach", "shemos", "parsha", 4, "פרשת בשלח", ["בשלח"]),
-    "Yitro": ("yisro", "shemos", "parsha", 5, "פרשת יתרו", ["יתרו", "yisro"]),
-    "Mishpatim": ("mishpatim", "shemos", "parsha", 6, "פרשת משפטים", ["משפטים"]),
-    "Terumah": ("terumah", "shemos", "parsha", 7, "פרשת תרומה", ["תרומה"]),
-    "Tetzaveh": ("tetzaveh", "shemos", "parsha", 8, "פרשת תצוה", ["תצוה", "תצווה"]),
-    "Ki Tisa": ("ki-sisa", "shemos", "parsha", 9, "פרשת כי תשא", ["כי תשא", "ki sisa"]),
-    "Vayakhel": ("vayakhel", "shemos", "parsha", 10, "פרשת ויקהל", ["ויקהל"]),
-    "Pekudei": ("pekudei", "shemos", "parsha", 11, "פרשת פקודי", ["פקודי"]),
-    # Vayikra
-    "Vayikra": ("vayikra", "vayikra", "parsha", 1, "פרשת ויקרא", ["ויקרא"]),
-    "Tzav": ("tzav", "vayikra", "parsha", 2, "פרשת צו", ["צו"]),
-    "Shmini": ("shemini", "vayikra", "parsha", 3, "פרשת שמיני", ["שמיני", "shemini"]),
-    "Tazria": ("tazria", "vayikra", "parsha", 4, "פרשת תזריע", ["תזריע"]),
-    "Metzora": ("metzora", "vayikra", "parsha", 5, "פרשת מצורע", ["מצורע"]),
-    "Achrei Mot": ("acharei-mos", "vayikra", "parsha", 6, "פרשת אחרי מות", ["אחרי מות", "acharei mos", "acharei"]),
-    "Kedoshim": ("kedoshim", "vayikra", "parsha", 7, "פרשת קדושים", ["קדושים"]),
-    "Emor": ("emor", "vayikra", "parsha", 8, "פרשת אמור", ["אמור"]),
-    "Behar": ("behar", "vayikra", "parsha", 9, "פרשת בהר", ["בהר"]),
-    "Bechukotai": ("bechukosai", "vayikra", "parsha", 10, "פרשת בחוקותי", ["בחוקותי", "בחקתי", "bechukosai"]),
-    # Bamidbar
-    "Bamidbar": ("bamidbar", "bamidbar", "parsha", 1, "פרשת במדבר", ["במדבר"]),
-    "Nasso": ("nasso", "bamidbar", "parsha", 2, "פרשת נשא", ["נשא", "naso"]),
-    "Beha'alotcha": ("behaalotecha", "bamidbar", "parsha", 3, "פרשת בהעלותך", ["בהעלותך", "behaalotecha", "behaalotcha"]),
-    "Sh'lach": ("shelach", "bamidbar", "parsha", 4, "פרשת שלח", ["שלח", "shelach", "shlach"]),
-    "Korach": ("korach", "bamidbar", "parsha", 5, "פרשת קרח", ["קרח"]),
-    "Chukat": ("chukas", "bamidbar", "parsha", 6, "פרשת חקת", ["חקת", "חוקת", "chukas"]),
-    "Balak": ("balak", "bamidbar", "parsha", 7, "פרשת בלק", ["בלק"]),
-    "Pinchas": ("pinchas", "bamidbar", "parsha", 8, "פרשת פינחס", ["פינחס", "פנחס"]),
-    "Matot": ("matos", "bamidbar", "parsha", 9, "פרשת מטות", ["מטות", "matos"]),
-    "Masei": ("masei", "bamidbar", "parsha", 10, "פרשת מסעי", ["מסעי"]),
-    # Devarim
-    "Devarim": ("devarim", "devarim", "parsha", 1, "פרשת דברים", ["דברים"]),
-    "Vaetchanan": ("vaeschanan", "devarim", "parsha", 2, "פרשת ואתחנן", ["ואתחנן", "vaeschanan"]),
-    "Eikev": ("eikev", "devarim", "parsha", 3, "פרשת עקב", ["עקב"]),
-    "Re'eh": ("reeh", "devarim", "parsha", 4, "פרשת ראה", ["ראה", "reeh"]),
-    "Shoftim": ("shoftim", "devarim", "parsha", 5, "פרשת שופטים", ["שופטים"]),
-    "Ki Teitzei": ("ki-seitzei", "devarim", "parsha", 6, "פרשת כי תצא", ["כי תצא", "ki seitzei"]),
-    "Ki Tavo": ("ki-savo", "devarim", "parsha", 7, "פרשת כי תבוא", ["כי תבוא", "כי תבא", "ki savo"]),
-    "Nitzavim": ("nitzavim", "devarim", "parsha", 8, "פרשת נצבים", ["נצבים"]),
-    "Vayeilech": ("vayeilech", "devarim", "parsha", 9, "פרשת וילך", ["וילך"]),
-    "Ha'Azinu": ("haazinu", "devarim", "parsha", 10, "פרשת האזינו", ["האזינו", "haazinu"]),
-    "V'Zot HaBerachah": ("vezos-haberachah", "devarim", "parsha", 11, "פרשת וזאת הברכה", ["וזאת הברכה", "vzot haberachah"]),
-    "Addenda": ("likutim", "devarim", "parsha", 12, "ליקוטים", ["ליקוטים", "likutim"]),
-    # Moadim
-    "Erev Rosh Hashanah": ("erev-rosh-hashanah", "moadim", "chag", 1, "ערב ראש השנה (זכור ברית)", ["זכור ברית", "ערב ראש השנה"]),
-    "Rosh Hashanah": ("rosh-hashanah", "moadim", "chag", 2, "ראש השנה", ["ראש השנה", "ר\"ה"]),
-    "Shabbat Shuva": ("shabbat-shuvah", "moadim", "shabbat_meyuchedet", 3, "שבת שובה", ["שבת תשובה", "שבת שובה", "shabbos shuvah"]),
-    "Yom Kippur": ("yom-kippur", "moadim", "chag", 4, "יום הכיפורים", ["יום כיפורים", "יום הכיפורים", "יוה\"כ"]),
-    "Sukkot": ("sukkot", "moadim", "chag", 5, "חג הסוכות", ["סוכות", "succos", "sukkos"]),
-    "Shabbat Chol HaMoed Sukkot": ("shabbat-chol-hamoed-sukkot", "moadim", "chag", 6, "שבת חול המועד סוכות", ["שבת חול המועד סוכות"]),
-    "Hoshana Rabba": ("hoshana-rabbah", "moadim", "chag", 7, "הושענא רבה", ["הושענא רבה", "hoshana rabbah"]),
-    "Shemini Atzeret and Simchat Torah": ("shemini-atzeret", "moadim", "chag", 8, "שמיני עצרת ושמחת תורה", ["שמיני עצרת", "שמחת תורה", "shemini atzeret"]),
-    "Chanukah": ("chanukah", "moadim", "chag", 9, "חנוכה", ["חנוכה", "hanukkah"]),
-    "Purim": ("purim", "moadim", "chag", 10, "פורים", ["פורים"]),
-    "Passover": ("pesach", "moadim", "chag", 11, "פסח והגדה", ["פסח", "pesach", "haggadah"]),
-    "Shavuot": ("shavuot", "moadim", "chag", 12, "חג השבועות", ["שבועות", "shavuos"]),
-}
-
-# Virtual liturgical slices embedded inside Torah Parshiyos in Piotrków / Sefaria
-VIRTUAL_SLICES: dict[str, dict[str, Any]] = {
-    "arba-parshiyos": {
-        "aliases": ["arba parshiyos", "arba parshiot", "ארבע פרשיות", "ד' פרשיות", "ד פרשיות"],
-        "host_nodes": ["Mishpatim", "Terumah", "Tetzaveh", "Ki Tisa", "Vayakhel", "Pekudei", "Vayikra", "Tzav"],
-        "header_regex": r"(?:פרשת|שבת|פ'|לפ')\s*(?:שקלים|זכור|פרה|החודש)",
-        "occasion_tag": "arba_parshiyos",
-    },
-    "shekalim": {
-        "aliases": ["shekalim", "parshas shekalim", "שקלים", "פרשת שקלים"],
-        "host_nodes": ["Mishpatim", "Terumah", "Vayakhel", "Pekudei"],
-        "header_regex": r"(?:פרשת|שבת|פ'|לפ')\s*שקלים",
-        "occasion_tag": "parshas_shekalim",
-    },
-    "zachor": {
-        "aliases": ["zachor", "parshas zachor", "זכור", "פרשת זכור"],
-        "host_nodes": ["Terumah", "Tetzaveh", "Vayikra", "Purim"],
-        "header_regex": r"(?:פרשת|שבת|פ'|לפ')\s*זכור",
-        "occasion_tag": "parshas_zachor",
-    },
-    "parah": {
-        "aliases": ["parah", "parshas parah", "פרה", "פרשת פרה"],
-        "host_nodes": ["Ki Tisa", "Vayakhel", "Pekudei", "Vayikra", "Tzav"],
-        "header_regex": r"(?:פרשת|שבת|פ'|לפ')\s*פרה",
-        "occasion_tag": "parshas_parah",
-    },
-    "hachodesh": {
-        "aliases": ["hachodesh", "parshas hachodesh", "החודש", "פרשת החודש"],
-        "host_nodes": ["Vayakhel", "Pekudei", "Vayikra", "Tzav"],
-        "header_regex": r"(?:פרשת|שבת|פ'|לפ')\s*החודש",
-        "occasion_tag": "parshas_hachodesh",
-    },
-    "shabbat-hagadol": {
-        "aliases": ["shabbat hagadol", "shabbos hagadol", "שבת הגדול"],
-        "host_nodes": ["Tzav", "Metzora", "Achrei Mot", "Passover"],
-        "header_regex": r"שבת\s*הגדול",
-        "occasion_tag": "shabbat_hagadol",
-    },
-    "shabbat-chazon": {
-        "aliases": ["shabbat chazon", "shabbos chazon", "שבת חזון"],
-        "host_nodes": ["Devarim"],
-        "header_regex": r"שבת\s*חזון",
-        "occasion_tag": "shabbat_chazon",
-    },
-    "shabbat-nachamu": {
-        "aliases": ["shabbat nachamu", "shabbos nachamu", "שבת נחמו"],
-        "host_nodes": ["Vaetchanan"],
-        "header_regex": r"שבת\s*נחמו",
-        "occasion_tag": "shabbat_nachamu",
-    },
-}
 
 
 def norm_token(s: str) -> str:
@@ -317,7 +193,7 @@ def main() -> int:
         "targets": targets,
     }
     out_path = run_dir / "range_plan.json"
-    out_path.write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
+    atomic_write_json(out_path, plan)
 
     print(f"Resolved {len(targets)} Sefaria node target(s) -> {out_path}")
     for t in targets:

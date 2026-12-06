@@ -39,6 +39,7 @@ __all__ = [
     "era_for_year",
     "compute_sort_key",
     "classify_stream",
+    "classify_citation_usage",
 ]
 
 # Complete 68-node catalog of Sefaria's `Shem MiShmuel` schema:
@@ -981,3 +982,18 @@ def classify_stream(sefaria_ref: str, book_he: str = "", category: str = "") -> 
         _author_for_category(cat_l),
         category or "rishonim",
     )
+
+
+def classify_citation_usage(c_idx: int, seg_obj: dict[str, Any], anc_start: int, anc_text: str) -> tuple[str, str | None]:
+    """Classify citation `usage_role` and optional `diyuk_phrase_he` from local segment context."""
+    raw = seg_obj["source_raw"]
+    ctx = raw[max(0, anc_start - 55) : min(len(raw), anc_start + len(anc_text) + 75)]
+    if any(k in ctx for k in ("דקדק", "מדוקדק", "דייק", "ולא כתיב", "מדכתיב", "נקוד על", "שלשלת")):
+        return ("diyuk_wording", anc_text[:45].strip())
+    if any(k in ctx for k in ("ליישב", "סתירת", "ורמינהו", "והא כתיב")):
+        return ("resolved_contradiction", None)
+    if seg_obj.get("discourse_role") == "kushya" or any(k in ctx for k in ("יפלא", "להבין", "הקשה", "קשה")):
+        return ("kushya_target", None)
+    if c_idx == 1 and seg_obj["seg_index"] <= 2:
+        return ("opening_catalyst", None)
+    return ("proof_text", None)

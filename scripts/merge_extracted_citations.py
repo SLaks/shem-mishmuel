@@ -14,13 +14,11 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import importlib.util
 import json
 import re
 import shutil
 import sqlite3
 import sys
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -34,6 +32,9 @@ import hebrew_ref_resolver as hrr  # noqa: E402
 import repair_nikud_and_homographs as rnh  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402
+from smlib.blind import enforce_canary_gate, gate  # noqa: E402
+from smlib.catalog import classify_citation_usage  # noqa: E402
+from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -42,27 +43,8 @@ SOURCES_PATH = DATA_DIR / "indexes" / "sources.json"
 AUDITS_PATH = DATA_DIR / "audits" / "audits.json"
 MANIFEST_PATH = DATA_DIR / "manifest.json"
 
-RUN_DIR = ROOT / "local_db" / "runs" / "citation_completeness_96"
-TOKENS_INDEX_PATH = RUN_DIR / "segment_tokens_index.json"
-RESOLVED_PATH = RUN_DIR / "resolved_citations.json"
-KEY_PATH = RUN_DIR / "blind_internal_key.json"
-VERDICTS_DIR = RUN_DIR / "blind_verdicts"
-
 PERSIST_KEY_PATH = ROOT / "local_db" / "citation_completeness_key.json"
 PERSIST_VERDICTS_DIR = ROOT / "local_db" / "blind_verdicts"
-
-
-def _load_mod(name: str, path: Path) -> Any:
-    spec = importlib.util.spec_from_file_location(name, path)
-    assert spec and spec.loader
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules[name] = mod
-    spec.loader.exec_module(mod)
-    return mod
-
-
-ASSEMBLE = _load_mod("assemble_and_merge", ROOT / ".agents" / "skills" / "shem-mishmuel-pipeline" / "scripts" / "assemble_and_merge.py")
-MERGE_VAG = _load_mod("merge_vague_citations", SCRIPTS_DIR / "merge_vague_citations.py")
 
 INTRO_CUE_TOKENS = {
     'ברש"י', 'וברש"י', 'פרש"י', 'ופרש"י', 'פירש"י', 'ופירש"י', 'בפירש"י', 'שפירש"י', 'כפירש"י', 'רש"י',
@@ -94,7 +76,7 @@ _INDIRECT_Q_FRAME_RE = re.compile(
 )
 
 
-def load_blind_verdicts(verdicts_dir: Path = VERDICTS_DIR) -> dict[str, dict[str, Any]]:
+def load_blind_verdicts(verdicts_dir: Path) -> dict[str, dict[str, Any]]:
     verdicts: dict[str, dict[str, Any]] = {}
     if not verdicts_dir.exists():
         return verdicts
@@ -631,11 +613,11 @@ def build_editorial_for_segment(
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Merge blind-verified citations and editorial overlays non-destructively.")
-    ap.add_argument("--run-dir", default=str(RUN_DIR), help="Run directory containing resolved_citations.json, blind_internal_key.json, and blind_verdicts/")
+    ap.add_argument("--run-dir", required=True, help="Run directory containing resolved_citations.json, blind_internal_key.json, and blind_verdicts/")
     args = ap.parse_args()
 
     run_dir = Path(args.run_dir)
-    is_legacy_run = run_dir.resolve() == RUN_DIR.resolve()
+    is_legacy_run = run_dir.name == "citation_completeness_96"
     run_slug = re.sub(r"[^a-z0-9]+", "-", run_dir.name.lower()).strip("-") or "run"
     tokens_index_path = run_dir / "segment_tokens_index.json"
     resolved_path = run_dir / "resolved_citations.json"
@@ -649,8 +631,11 @@ def main() -> int:
     scoped_mids = set(tok_index.keys())
 
     internal_mapping: dict[str, dict[str, Any]] = key_doc["internal_mapping"]
-    assert set(verdicts) == set(internal_mapping), (
-        f"Mismatch blind verdicts ({len(verdicts)}) vs key ({len(internal_mapping)})"
+    gate(
+        set(verdicts) == set(internal_mapping),
+        "merge_extracted_citations",
+        "verdict_key_mismatch",
+        f"Mismatch blind verdicts ({len(verdicts)}) vs key ({len(internal_mapping)})",
     )
 
     canary_bids = [bid for bid, m in sorted(internal_mapping.items()) if m["is_canary"]]
@@ -661,7 +646,12 @@ def main() -> int:
     ]
     canary_rate = len(canary_false_accepts) / max(1, len(canary_bids))
     print(f"Canary gate check: {len(canary_false_accepts)}/{len(canary_bids)} ({canary_rate:.2%}) false accepts.")
-    assert canary_rate < 0.03, f"ABORTED: Canary decoy false-acceptance rate {canary_rate:.2%} >= 3%!"
+    enforce_canary_gate(
+        len(canary_bids),
+        len(canary_false_accepts),
+        max_rate=0.03,
+        stage="merge_extracted_citations",
+    )
 
     # Load all 96 shards
     shard_paths: dict[str, Path] = {}
@@ -692,7 +682,7 @@ def main() -> int:
         cit = cit_lookup[(mid, s_idx, c_idx)]
         doc = shard_docs[mid]
         seg_obj = next(s for s in doc["segments"] if s["seg_index"] == s_idx)
-        u_role, _ = ASSEMBLE.classify_citation_usage(len(merged_new_by_mid_seg.get((mid, s_idx), [])) + 1, seg_obj, cit["cs"], cit["exact_text"])
+        u_role, _ = classify_citation_usage(len(merged_new_by_mid_seg.get((mid, s_idx), [])) + 1, seg_obj, cit["cs"], cit["exact_text"])
         prov = cit.get("source_provider") or ("sefaria" if not hrr.strip_external_ref_prefix(cit["sefaria_ref"])[0] else "curated_print")
         det_entry: dict[str, Any] = {
             "citation_id": rec["object_id"],
@@ -725,7 +715,7 @@ def main() -> int:
         cit = cit_lookup[(mid, s_idx, c_idx)]
         doc = shard_docs[mid]
         seg_obj = next(s for s in doc["segments"] if s["seg_index"] == s_idx)
-        u_role, _ = ASSEMBLE.classify_citation_usage(len(merged_new_by_mid_seg.get((mid, s_idx), [])) + 1, seg_obj, cit["cs"], cit["exact_text"])
+        u_role, _ = classify_citation_usage(len(merged_new_by_mid_seg.get((mid, s_idx), [])) + 1, seg_obj, cit["cs"], cit["exact_text"])
         cid = rec["object_id"]
         uid = f"unres-{cid}"
         entry: dict[str, Any] = {
@@ -854,7 +844,7 @@ def main() -> int:
 
         doc = shard_docs[mid]
         seg_obj = next(s for s in doc["segments"] if s["seg_index"] == s_idx)
-        u_role, _ = ASSEMBLE.classify_citation_usage(len(merged_new_by_mid_seg.get((mid, s_idx), [])) + 1, seg_obj, cit["cs"], cit["exact_text"])
+        u_role, _ = classify_citation_usage(len(merged_new_by_mid_seg.get((mid, s_idx), [])) + 1, seg_obj, cit["cs"], cit["exact_text"])
 
         diyuk_phrase = (cit.get("diyuk") or "").strip()
         diyuk_obj: dict[str, Any] = {
@@ -933,102 +923,74 @@ def main() -> int:
             blind_entry["source_url"] = cit["source_url"]
         merged_new_by_mid_seg.setdefault((mid, s_idx), []).append(blind_entry)
 
-    # 4. Merge into scoped shards + compile editorial overlays (preserving out-of-scope shards!)
-    det_total = 0
-    blind_total = 0
-    unconf_total = 0
-    cit_count_by_mid: dict[str, int] = {}
+    # 4. Build updated shards in memory & commit atomically after pre-validation
+    changed_shard_writes: list[tuple[Path, dict[str, Any]]] = []
     ed_counts = {"segs_with_punct": 0, "total_punct_edits": 0, "segs_split": 0, "total_subs": 0}
+    sqlite_p = ROOT / "local_db" / "sefaria.sqlite"
+    nk_con = sqlite3.connect(str(sqlite_p)) if sqlite_p.exists() else None
+    try:
+        for mid, doc in sorted(shard_docs.items()):
+            if mid in scoped_mids:
+                kept_vag = [c for c in doc.get("citations", []) if c["citation_id"].startswith("cit-vag-")]
+                vag_by_seg: dict[int, list[dict[str, Any]]] = {}
+                for vc in kept_vag:
+                    vag_by_seg.setdefault(vc["seg_index"], []).append(vc)
 
-    for mid, doc in sorted(shard_docs.items()):
-        if mid in scoped_mids:
-            kept_vag = [c for c in doc.get("citations", []) if c["citation_id"].startswith("cit-vag-")]
-            vag_by_seg: dict[int, list[dict[str, Any]]] = {}
-            for vc in kept_vag:
-                vag_by_seg.setdefault(vc["seg_index"], []).append(vc)
+                final_maamar_cits: list[dict[str, Any]] = []
+                for seg in doc["segments"]:
+                    s_idx = seg["seg_index"]
+                    raw = seg["source_raw"]
+                    seg_vag = vag_by_seg.get(s_idx, [])
+                    seg_new = merged_new_by_mid_seg.get((mid, s_idx), [])
 
-            final_maamar_cits: list[dict[str, Any]] = []
-            for seg in doc["segments"]:
-                s_idx = seg["seg_index"]
-                raw = seg["source_raw"]
-                seg_vag = vag_by_seg.get(s_idx, [])
-                seg_new = merged_new_by_mid_seg.get((mid, s_idx), [])
+                    seg_final = list(seg_vag)
+                    seen_spans = {(c["source_anchor"]["char_start"], c["source_anchor"]["char_end"], c["sefaria_ref"]) for c in seg_final}
+                    seen_coords = {(c["source_anchor"]["char_start"], c["source_anchor"]["char_end"]): c for c in seg_final}
 
-                # Deduplicate new vs kept_vag and exact anchor duplicates
-                seg_final = list(seg_vag)
-                seen_spans = {(c["source_anchor"]["char_start"], c["source_anchor"]["char_end"], c["sefaria_ref"]) for c in seg_final}
-                seen_coords = {(c["source_anchor"]["char_start"], c["source_anchor"]["char_end"]): c for c in seg_final}
+                    for nc in seg_new:
+                        cs, ce = nc["source_anchor"]["char_start"], nc["source_anchor"]["char_end"]
+                        sr = nc["sefaria_ref"]
+                        if (cs, ce, sr) in seen_spans:
+                            continue
+                        if any(vc["sefaria_ref"] == sr and vc["source_anchor"]["char_end"] >= cs and vc["source_anchor"]["char_start"] <= ce for vc in seg_vag):
+                            continue
+                        if (cs, ce) in seen_coords:
+                            continue
+                        seen_spans.add((cs, ce, sr))
+                        seen_coords[(cs, ce)] = nc
+                        seg_final.append(nc)
 
-                for nc in seg_new:
-                    cs, ce = nc["source_anchor"]["char_start"], nc["source_anchor"]["char_end"]
-                    sr = nc["sefaria_ref"]
-                    if (cs, ce, sr) in seen_spans:
-                        continue
-                    # Skip if a vag citation already covers the exact same ref on an overlapping span
-                    if any(vc["sefaria_ref"] == sr and vc["source_anchor"]["char_end"] >= cs and vc["source_anchor"]["char_start"] <= ce for vc in seg_vag):
-                        continue
-                    if (cs, ce) in seen_coords:
-                        continue
-                    seen_spans.add((cs, ce, sr))
-                    seen_coords[(cs, ce)] = nc
-                    seg_final.append(nc)
+                    if str(s_idx) in tok_index.get(mid, {}).get("segments", {}):
+                        smeta = tok_index[mid]["segments"][str(s_idx)]
+                        sobj = resolved_all[mid][str(s_idx)]
+                        ed_obj = build_editorial_for_segment(raw, seg, smeta, sobj, seg_final)
+                        if ed_obj:
+                            seg["editorial"] = ed_obj
+                            ed_counts["segs_with_punct"] += 1
+                            ed_counts["total_punct_edits"] += len(ed_obj.get("punct_edits", []))
+                            if ed_obj.get("sub_segments"):
+                                ed_counts["segs_split"] += 1
+                                ed_counts["total_subs"] += len(ed_obj["sub_segments"])
+                        elif "editorial" in seg:
+                            del seg["editorial"]
 
-                # Build editorial overlay using final verified citations for this segment
-                if str(s_idx) in tok_index.get(mid, {}).get("segments", {}):
-                    smeta = tok_index[mid]["segments"][str(s_idx)]
-                    sobj = resolved_all[mid][str(s_idx)]
-                    ed_obj = build_editorial_for_segment(raw, seg, smeta, sobj, seg_final)
-                    if ed_obj:
-                        seg["editorial"] = ed_obj
-                        ed_counts["segs_with_punct"] += 1
-                        ed_counts["total_punct_edits"] += len(ed_obj.get("punct_edits", []))
-                        if ed_obj.get("sub_segments"):
-                            ed_counts["segs_split"] += 1
-                            ed_counts["total_subs"] += len(ed_obj["sub_segments"])
-                    elif "editorial" in seg:
-                        del seg["editorial"]
+                    final_maamar_cits.extend(seg_final)
 
-                final_maamar_cits.extend(seg_final)
-
-            # Sort monotonically by reading order `(seg_index, char_end, char_start, sefaria_ref)` so _num matches DOM sup_ids!
-            final_maamar_cits.sort(
-                key=lambda c: (c["seg_index"], c["source_anchor"]["char_end"], c["source_anchor"]["char_start"], c["sefaria_ref"])
-            )
-            doc["citations"] = final_maamar_cits
-            sqlite_p = ROOT / "local_db" / "sefaria.sqlite"
-            if sqlite_p.exists():
-                with sqlite3.connect(str(sqlite_p)) as nk_con:
+                final_maamar_cits.sort(
+                    key=lambda c: (c["seg_index"], c["source_anchor"]["char_end"], c["source_anchor"]["char_start"], c["sefaria_ref"])
+                )
+                doc["citations"] = final_maamar_cits
+                if nk_con is not None:
                     rnh.apply_post_merge_overlay_to_doc(doc, nk_con.cursor())
-            slr.enrich_shard_licenses(doc)
-            shard_paths[mid].write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
-        elif slr.enrich_shard_licenses(doc):
-            shard_paths[mid].write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+                slr.enrich_shard_licenses(doc)
+                changed_shard_writes.append((shard_paths[mid], doc))
+            elif slr.enrich_shard_licenses(doc):
+                changed_shard_writes.append((shard_paths[mid], doc))
+    finally:
+        if nk_con is not None:
+            nk_con.close()
 
-        cit_count_by_mid[mid] = len(doc.get("citations", []))
-        for c in doc.get("citations", []):
-            st = c["verification"]["status"]
-            if st == "unconfirmed_marked_circle" or c.get("source_text_available") is False:
-                unconf_total += 1
-            elif c["verification"]["method"] == "deterministic_ngram":
-                det_total += 1
-            else:
-                blind_total += 1
-
-    # 5. Update toc.json
-    toc_doc = json.loads(TOC_PATH.read_text(encoding="utf-8"))
-    for vol in toc_doc["volumes"]:
-        for sec in vol["sections"]:
-            for yr in sec["years"]:
-                for m_entry in yr["maamarim"]:
-                    m_entry["stats"]["citation_count"] = cit_count_by_mid[m_entry["maamar_id"]]
-    TOC_PATH.write_text(json.dumps(toc_doc, ensure_ascii=False, indent=2), encoding="utf-8")
-
-    # 6. Rebuild sources.json & unresolved_sources.json
-    sources_doc = MERGE_VAG.rebuild_sources_index(shard_docs)
-    SOURCES_PATH.write_text(json.dumps(sources_doc, ensure_ascii=False, indent=2), encoding="utf-8")
-    uss.rebuild_unresolved_sources_from_shards(shard_docs, extra_meta_by_cid=extra_meta_by_cid)
-
-    # 7. Update audits.json (preserve parallels, topics, themes, vag audits, AND out-of-scope shards' citation audits)
+    # Build updated audits in memory before touching disk
     audits_doc = json.loads(AUDITS_PATH.read_text(encoding="utf-8"))
     outside_used_cit_aids = {
         c["verification"]["audit_id"]
@@ -1047,32 +1009,22 @@ def main() -> int:
             or (not is_legacy_run and a["audit_id"].startswith("aud-cit-canary-") and a["audit_id"] not in new_audit_ids)
         )
     ]
-    used_cit_aids = {
-        c["verification"]["audit_id"]
-        for d in shard_docs.values()
-        for c in d["citations"]
-    }
-    # Keep all preserved + newly added audits (dedup by audit_id)
     by_aid: dict[str, dict[str, Any]] = {}
     for a in preserved_audits + new_audits:
         by_aid[a["audit_id"]] = a
     audits_doc["audits"] = sorted(by_aid.values(), key=lambda x: x["audit_id"])
-    assert all(aid in by_aid for aid in used_cit_aids), "Some shard citation audit_ids missing from audits.json!"
-    AUDITS_PATH.write_text(json.dumps(audits_doc, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # 8. Update manifest.json
-    manifest_doc = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    manifest_doc["generated_at"] = datetime.now(timezone.utc).isoformat()
-    manifest_doc["entrypoints"]["unresolved_sources"] = "data/unresolved_sources.json"
-    if (DATA_DIR / "indexes" / "graph.json").exists():
-        manifest_doc["entrypoints"]["beit_midrash_graph"] = "data/indexes/graph.json"
-    manifest_doc.setdefault("provenance", {})["source_licenses"] = slr.build_manifest_source_licenses(shard_docs)
-    vs = manifest_doc["verification_summary"]
-    vs.pop("total_citations", None)
-    vs["citations_verified_deterministic"] = det_total
-    vs["citations_verified_blind_agent"] = blind_total
-    vs["citations_unconfirmed_marked"] = unconf_total
-    MANIFEST_PATH.write_text(json.dumps(manifest_doc, ensure_ascii=False, indent=2), encoding="utf-8")
+    commit_summary = rebuild_and_commit_corpus_indexes(
+        data_dir=DATA_DIR,
+        shard_docs=shard_docs,
+        changed_shard_writes=changed_shard_writes,
+        audits_doc=audits_doc,
+        extra_meta_by_cid=extra_meta_by_cid,
+        verify_citation_audits=True,
+        stage="merge_extracted_citations",
+    )
+    vs = commit_summary["manifest_doc"]["verification_summary"]
+    cit_count_by_mid = {mid: len(d.get("citations", [])) for mid, d in shard_docs.items()}
 
     # 9. Persist audit artifacts in local_db/
     persist_key_path = PERSIST_KEY_PATH if is_legacy_run else (ROOT / "local_db" / f"cit_comp_{run_slug}_key.json")

@@ -22,7 +22,6 @@ SQLite `he_ref` Migration, and Reverse Source Index Rebuilder.
 from __future__ import annotations
 
 import hashlib
-import importlib.util
 import json
 import sqlite3
 import sys
@@ -35,8 +34,10 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-import build_local_db as bdb  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
+from smlib.blind import gate  # noqa: E402
+from smlib.corpus_commit import commit_corpus_files, rebuild_sources_index  # noqa: E402
+from smlib.hebrew_text import norm_search_consonants  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -56,14 +57,11 @@ NON_CLASSICAL_REPLACEMENTS: dict[str, tuple[str, str, str]] = {
 I_SAMUEL_2_9_TEXT = "רַגְלֵי חֲסִידָיו יִשְׁמֹר וּרְשָׁעִים בַּחֹשֶׁךְ יִדָּמּוּ כִּי־לֹא בְכֹחַ יִגְבַּר־אִישׁ׃"
 
 
-def _load_merge_vague() -> Any:
-    path = SCRIPTS_DIR / "merge_vague_citations.py"
-    spec = importlib.util.spec_from_file_location("merge_vague_citations", path)
-    assert spec and spec.loader
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules["merge_vague_citations"] = mod
-    spec.loader.exec_module(mod)
-    return mod
+def _make_4grams(norm_text: str) -> str:
+    toks = norm_text.split()
+    if len(toks) < 4:
+        return norm_text
+    return " ".join("_".join(toks[i : i + 4]) for i in range(len(toks) - 3))
 
 
 def migrate_and_clean_sqlite() -> int:
@@ -103,8 +101,8 @@ def migrate_and_clean_sqlite() -> int:
     # 2. Ensure I Samuel 2:9 is indexed in segments, segments_fts, and seg_he_refs
     sam_ref = "I Samuel 2:9"
     sam_url = "https://www.sefaria.org/I_Samuel_2.9"
-    sam_cons = bdb.norm_consonants(I_SAMUEL_2_9_TEXT)
-    sam_shingles = bdb.make_4grams(sam_cons)
+    sam_cons = norm_search_consonants(I_SAMUEL_2_9_TEXT)
+    sam_shingles = _make_4grams(sam_cons)
     sam_he_ref = "שמואל א ב׳:ט׳"
     cur.execute(
         """
@@ -162,7 +160,12 @@ def migrate_and_clean_sqlite() -> int:
     alpha_err = [r for r in all_chk if hrr.ASCII_ALPHA_RE.search(r[1]) or hrr.ASCII_ALPHA_RE.search(r[2])]
     conn.close()
 
-    assert bad_sqlite == 0 and not alpha_err, f"SQLite post-check failed: empty={bad_sqlite}, alpha={alpha_err[:5]}"
+    gate(
+        bad_sqlite == 0 and not alpha_err,
+        "repair_citation_labels",
+        "sqlite_post_check_failed",
+        f"SQLite post-check failed: empty={bad_sqlite}, alpha={alpha_err[:5]}",
+    )
     print(
         f"SQLite migrated & cleaned: deleted {len(blacklisted_refs)} blacklisted rows "
         f"({len(bad_edges)} edges), updated {len(seg_updates)} rows, total={total_sqlite:,}."
@@ -182,7 +185,13 @@ def main() -> int:
             "SELECT sefaria_url, he_text FROM segments WHERE sefaria_ref=?",
             (new_sref,),
         ).fetchone()
-        assert row is not None, f"Missing replacement ref in SQLite: {new_sref}"
+        gate(
+            row is not None,
+            "repair_citation_labels",
+            "missing_sqlite_ref",
+            f"Missing replacement ref in SQLite: {new_sref}",
+        )
+        assert row is not None
         repl_data[cid] = (new_sref, new_disp_he, new_cat, row[0], row[1][:360])
     conn.close()
 
@@ -193,14 +202,15 @@ def main() -> int:
     for cid, (new_sref, _, _, _, _) in repl_data.items():
         aid = f"aud-{cid}"
         aud = audits_by_id.get(aid)
-        assert aud is not None, f"Missing audit {aid}"
+        gate(aud is not None, "repair_citation_labels", "missing_audit", f"Missing audit {aid}")
+        assert aud is not None
         aud["blind_inputs"]["candidate_sefaria_ref"] = new_sref
         aud["blind_inputs"]["input_payload_sha256"] = hashlib.sha256(f"{cid}:{new_sref}".encode()).hexdigest()
         updated_audits += 1
-    AUDITS_PATH.write_text(json.dumps(audits_doc, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # Repair all 96 shards
+    # Repair all shards in memory first
     shard_docs: dict[str, dict[str, Any]] = {}
+    changed_shard_writes: list[tuple[Path, dict[str, Any]]] = []
     stats = {
         "fts_replaced": 0,
         "oa_fixed": 0,
@@ -272,22 +282,27 @@ def main() -> int:
                 changed = True
                 diff_samples.append(f"PAR {pid} ({p_sref}): {p_old!r} -> {p_new!r}")
 
-        assert json.dumps(doc["segments"], ensure_ascii=False, sort_keys=True) == orig_segments, (
-            f"Protected segments modified unexpectedly in {mid}!"
+        gate(
+            json.dumps(doc["segments"], ensure_ascii=False, sort_keys=True) == orig_segments,
+            "repair_citation_labels",
+            "segments_modified",
+            f"Protected segments modified unexpectedly in {mid}!",
         )
         if changed:
-            sp.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+            changed_shard_writes.append((sp, doc))
         shard_docs[mid] = doc
 
-    # Rebuild sources.json & refresh manifest.json
-    mvc = _load_merge_vague()
-    sources_doc = mvc.rebuild_sources_index(shard_docs)
-    SOURCES_PATH.write_text(json.dumps(sources_doc, ensure_ascii=False, indent=2), encoding="utf-8")
-
+    sources_doc = rebuild_sources_index(shard_docs)
     manifest_doc = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     manifest_doc["generated_at"] = datetime.now(timezone.utc).isoformat()
     manifest_doc["verification_summary"]["local_db_indexed_segments"] = total_sqlite
-    MANIFEST_PATH.write_text(json.dumps(manifest_doc, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    commit_corpus_files(
+        shard_writes=changed_shard_writes,
+        index_writes=[(AUDITS_PATH, audits_doc), (SOURCES_PATH, sources_doc)],
+        manifest_write=(MANIFEST_PATH, manifest_doc),
+        stage="repair_citation_labels",
+    )
 
     print(f"\nRepair summary across {len(shard_docs)} shards (+ {updated_audits} audits):")
     for k, v in stats.items():

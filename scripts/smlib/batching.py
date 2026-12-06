@@ -43,6 +43,7 @@ def pack_batches(
     min_tail_items: int = 2,
     max_lines: int | None = None,
     max_items: int | None = None,
+    item_counter: Callable[[T], int] | None = None,
 ) -> list[list[T]]:
     """Pack `items` into byte-capped, tail-merged batches strictly `< hard_cap_bytes`.
 
@@ -56,7 +57,9 @@ def pack_batches(
         min_tail_items: Tail batch length threshold (`<= min_tail_items`) triggering
             merge or 50/50 rebalance with the preceding batch.
         max_lines: Optional line-count ceiling per serialized batch.
-        max_items: Optional item-count ceiling per batch.
+        max_items: Optional logical-item-count ceiling per batch.
+        item_counter: Optional function returning logical count per entry in `items`
+            (defaults to 1 per entry). Useful for passage-grouped envelopes.
     """
     if hard_cap_bytes <= 2:
         raise ValueError(f"hard_cap_bytes must be > 2, got {hard_cap_bytes}")
@@ -76,10 +79,14 @@ def pack_batches(
         return []
 
     ser: Callable[[list[Any]], str | bytes] = serializer or DEFAULT_SERIALIZER
+    cnt_fn: Callable[[T], int] = item_counter or (lambda _x: 1)
     effective_tail_max = min(max_bytes, hard_cap_bytes - 1)
 
+    def _logical_count(cand: list[T]) -> int:
+        return sum(int(cnt_fn(x)) for x in cand)
+
     def _fits(cand: list[T], byte_limit: int) -> bool:
-        if max_items is not None and len(cand) > max_items:
+        if max_items is not None and _logical_count(cand) > max_items:
             return False
         b_len, l_cnt = _encoded_metrics(cand, ser)
         if b_len > byte_limit or b_len >= hard_cap_bytes:
@@ -118,17 +125,24 @@ def pack_batches(
         batches.append(cur)
 
     # Merge or rebalance small tail batches (`<= min_tail_items`) within `effective_tail_max`
-    while len(batches) >= 2 and len(batches[-1]) <= min_tail_items:
+    while len(batches) >= 2 and _logical_count(batches[-1]) <= min_tail_items:
         merged = batches[-2] + batches[-1]
         if _fits(merged, effective_tail_max):
             batches[-2] = merged
             batches.pop()
             continue
-        mid = len(merged) // 2
-        left, right = merged[:mid], merged[mid:]
-        if left and right and _fits(left, effective_tail_max) and _fits(right, effective_tail_max):
-            batches[-2] = left
-            batches[-1] = right
+        best_cut: int | None = None
+        best_diff = 10**9
+        for cut in range(1, len(merged)):
+            left, right = merged[:cut], merged[cut:]
+            if _fits(left, effective_tail_max) and _fits(right, effective_tail_max):
+                diff = abs(_logical_count(left) - _logical_count(right))
+                if diff < best_diff:
+                    best_diff = diff
+                    best_cut = cut
+        if best_cut is not None:
+            batches[-2] = merged[:best_cut]
+            batches[-1] = merged[best_cut:]
         break
 
     return batches

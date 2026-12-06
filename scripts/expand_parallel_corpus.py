@@ -29,25 +29,35 @@ import sqlite3
 import sys
 import threading
 import time
-import urllib.error
 import urllib.parse
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = ROOT / "scripts"
-SKILL_SCRIPTS = ROOT / ".agents" / "skills" / "shem-mishmuel-pipeline" / "scripts"
-for _p in (SCRIPTS_DIR, SKILL_SCRIPTS):
-    if str(_p) not in sys.path:
-        sys.path.insert(0, str(_p))
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
 
 import build_external_cocitations as bec  # noqa: E402
 import fetch_tanach_and_refs as ftr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import maamar_splitter as ms  # noqa: E402
-from resolve_range import NODE_CATALOG  # noqa: E402
+from smlib import net as smnet  # noqa: E402
+from smlib.catalog import (  # noqa: E402
+    NODE_CATALOG,
+    STREAM_LABELS_HE,
+    STREAM_PREFIX_RULES,
+    classify_stream as _catalog_classify_stream,
+)
+from smlib.hebrew_text import (  # noqa: E402
+    DIACRITICS_RE,
+    HTML_TAG_RE,
+    clean_he as _sm_clean_he,
+    norm_search_consonants,
+)
+from smlib.io import atomic_write_json  # noqa: E402
+from smlib.sefaria_client import verify_title_match  # noqa: E402
 
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 RAW_DIR = ROOT / "local_db" / "sefaria_raw"
@@ -61,186 +71,11 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; ShemMiShmuelResearch/2.0; +https://sefaria.org)"
 }
 
-HTML_RE = re.compile(r"<[^>]+>")
-NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
+HTML_RE = HTML_TAG_RE
+NIKUD_RE = DIACRITICS_RE
 NON_HEB_SPACE_RE = re.compile(r"[^\u05D0-\u05EA\s]+")
 
-STREAM_LABELS_HE: dict[str, str] = {
-    "sochatchov_avnei_nezer": "בית אבא – אבני נזר / סוכטשוב",
-    "kotzk_gur_peshischa": "בית קוצק, פשיסחא וגור",
-    "izhbitz_radzin_lublin": "איזביצה, ראדזין ולובלין",
-    "classic_chassidus": "חסידות קלאסית וחב\"ד",
-    "maharal": "תורת המהר\"ל מפראג",
-    "kabbalah_rishonim": "קבלה, ראשונים ומחשבה",
-    "parshanut_aggadah": "פרשנות המקרא ואגדתא",
-    "lomdus_halacha": "למדנות והלכה",
-    "intra_shem_mishmuel": "שם משמואל במקומות אחרים",
-}
-
-# Prefix-ordered rules mapping Sefaria reference prefixes -> (stream, book_he, author_he, category)
-STREAM_PREFIX_RULES: list[tuple[str, str, str, str, str]] = [
-    # Intra Shem MiShmuel
-    ("Shem MiShmuel", "intra_shem_mishmuel", "שם משמואל", "רבי שמואל בורנשטיין מסוכטשוב", "acharonim_chassidus"),
-    # Sochatchov / Avnei Nezer
-    ("Avnei Nezer", "sochatchov_avnei_nezer", "אבני נזר", "רבי אברהם בורנשטיין מסוכטשוב", "acharonim_chassidus"),
-    ("Eglei Tal", "sochatchov_avnei_nezer", "אגלי טל", "רבי אברהם בורנשטיין מסוכטשוב", "acharonim_chassidus"),
-    # Kotzk / Gur / Peshischa
-    ("Sefat Emet", "kotzk_gur_peshischa", "שפת אמת", "רבי יהודה אריה ליב אלתר מגור", "acharonim_chassidus"),
-    ("Chiddushei HaRim", "kotzk_gur_peshischa", "חידושי הרי\"ם", "רבי יצחק מאיר אלתר מגור", "acharonim_chassidus"),
-    ("Chidushei HaRim", "kotzk_gur_peshischa", "חידושי הרי\"ם", "רבי יצחק מאיר אלתר מגור", "acharonim_chassidus"),
-    ("Kol Simchah", "kotzk_gur_peshischa", "קול שמחה", "רבי שמחה בונם מפשיסחא", "acharonim_chassidus"),
-    ("Amud HaEmet", "kotzk_gur_peshischa", "עמוד האמת", "רבי מנחם מנדל מקוצק", "acharonim_chassidus"),
-    ("Siach Sarfei Kodesh", "kotzk_gur_peshischa", "שיח שרפי קודש", "בית קוצק ופשיסחא", "acharonim_chassidus"),
-    ("Ramatayim Tzofim", "kotzk_gur_peshischa", "רמתיים צופים", "בית פשיסחא", "acharonim_chassidus"),
-    # Izbica / Radzin / Lublin
-    ("Mei HaShiloach", "izhbitz_radzin_lublin", "מי השילוח", "רבי מרדכי יוסף ליינר מאיזביצה", "acharonim_chassidus"),
-    ("Peri Tzadik", "izhbitz_radzin_lublin", "פרי צדיק", "רבי צדוק הכהן מלובלין", "acharonim_chassidus"),
-    ("Pri Tzadik", "izhbitz_radzin_lublin", "פרי צדיק", "רבי צדוק הכהן מלובלין", "acharonim_chassidus"),
-    ("Tzidkat HaTzadik", "izhbitz_radzin_lublin", "צדקת הצדיק", "רבי צדוק הכהן מלובלין", "acharonim_chassidus"),
-    ("Sod Yesharim", "izhbitz_radzin_lublin", "סוד ישרים", "רבי גרשון העניך מראדזין", "acharonim_chassidus"),
-    ("Divrei Soferim", "izhbitz_radzin_lublin", "דברי סופרים", "רבי צדוק הכהן מלובלין", "acharonim_chassidus"),
-    ("Machshavot Charutz", "izhbitz_radzin_lublin", "מחשבות חרוץ", "רבי צדוק הכהן מלובלין", "acharonim_chassidus"),
-    ("Resisei Layla", "izhbitz_radzin_lublin", "רסיסי לילה", "רבי צדוק הכהן מלובלין", "acharonim_chassidus"),
-    # Classic Chassidus & Chabad
-    ("Tanya", "classic_chassidus", "תניא", "רבי שניאור זלמן מלאדי (בעל התניא)", "acharonim_chassidus"),
-    ("Torah Or", "classic_chassidus", "תורה אור", "רבי שניאור זלמן מלאדי (בעל התניא)", "acharonim_chassidus"),
-    ("Likkutei Torah", "classic_chassidus", "לקוטי תורה", "רבי שניאור זלמן מלאדי (בעל התניא)", "acharonim_chassidus"),
-    ("Kedushat Levi", "classic_chassidus", "קדושת לוי", "רבי לוי יצחק מברדיטשוב", "acharonim_chassidus"),
-    ("Noam Elimelech", "classic_chassidus", "נועם אלימלך", "רבי אלימלך מליז'ענסק", "acharonim_chassidus"),
-    ("Bnei Yissaschar", "classic_chassidus", "בני יששכר", "רבי צבי אלימלך שפירא מדינוב", "acharonim_chassidus"),
-    ("Agra DeKallah", "classic_chassidus", "אגרא דכלה", "רבי צבי אלימלך שפירא מדינוב", "acharonim_chassidus"),
-    ("Me'or Einayim", "classic_chassidus", "מאור עינים", "רבי מנחם נחום מטשרנוביל", "acharonim_chassidus"),
-    ("Ohev Yisrael", "classic_chassidus", "אוהב ישראל", "רבי אברהם יהושע השיל מאפטא", "acharonim_chassidus"),
-    ("Maor VaShemesh", "classic_chassidus", "מאור ושמש", "רבי קלונימוס קלמן אפשטיין מקראקא", "acharonim_chassidus"),
-    ("Degel Machaneh Ephraim", "classic_chassidus", "דגל מחנה אפרים", "רבי משה חיים אפרים מסדילקוב", "acharonim_chassidus"),
-    ("Tiferet Shlomo", "classic_chassidus", "תפארת שלמה", "רבי שלמה הכהן מראדומסק", "acharonim_chassidus"),
-    ("Shenei Luchot HaBerit", "classic_chassidus", "שני לוחות הברית (של\"ה)", "רבי ישעיה הורוביץ (השל\"ה)", "acharonim_chassidus"),
-    ("Shnei Luchot HaBrit", "classic_chassidus", "שני לוחות הברית (של\"ה)", "רבי ישעיה הורוביץ (השל\"ה)", "acharonim_chassidus"),
-    ("Likutei Moharan", "classic_chassidus", "ליקוטי מוהר\"ן", "רבי נחמן מברסלב", "acharonim_chassidus"),
-    ("Likkutei Moharan", "classic_chassidus", "ליקוטי מוהר\"ן", "רבי נחמן מברסלב", "acharonim_chassidus"),
-    ("Arvei Nachal", "classic_chassidus", "ערבי נחל", "רבי דוד שלמה אייבשיץ", "acharonim_chassidus"),
-    ("Be'er Mayim Chaim", "classic_chassidus", "באר מים חיים", "רבי חיים מצ'רנוביץ", "acharonim_chassidus"),
-    ("Bat Ayin", "classic_chassidus", "בת עין", "רבי אברהם דב מאבריטש", "acharonim_chassidus"),
-    # Maharal
-    ("Ner Mitzvah", "maharal", "נר מצוה", "מהר\"ל מפראג", "maharal"),
-    ("Gevurot Hashem", "maharal", "גבורות ה'", "מהר\"ל מפראג", "maharal"),
-    ("Netzach Yisrael", "maharal", "נצח ישראל", "מהר\"ל מפראג", "maharal"),
-    ("Tiferet Yisrael", "maharal", "תפארת ישראל", "מהר\"ל מפראג", "maharal"),
-    ("Netivot Olam", "maharal", "נתיבות עולם", "מהר\"ל מפראג", "maharal"),
-    ("Be'er HaGolah", "maharal", "באר הגולה", "מהר\"ל מפראג", "maharal"),
-    ("Derekh Chayim", "maharal", "דרך חיים", "מהר\"ל מפראג", "maharal"),
-    ("Or Chadash", "maharal", "אור חדש", "מהר\"ל מפראג", "maharal"),
-    ("Chidushei Agadot", "maharal", "חידושי אגדות מהר\"ל", "מהר\"ל מפראג", "maharal"),
-    ("Chiddushei Aggadot,", "maharal", "חידושי אגדות מהר\"ל", "מהר\"ל מפראג", "maharal"),
-    ("Gur Aryeh", "maharal", "גור אריה", "מהר\"ל מפראג", "maharal"),
-    # Maharsha & Talmudic Aggadot / Parshanut
-    ("Chidushei Aggadot on ", "parshanut_aggadah", "חידושי אגדות מהרש\"א", "רבי שמואל אליעזר איידלס (מהרש\"א)", "acharonim_chassidus"),
-    ("Chiddushei Agadot on ", "parshanut_aggadah", "חידושי אגדות מהרש\"א", "רבי שמואל אליעזר איידלס (מהרש\"א)", "acharonim_chassidus"),
-    ("Chidushei Halachot", "lomdus_halacha", "חידושי הלכות מהרש\"א", "רבי שמואל אליעזר איידלס (מהרש\"א)", "acharonim_chassidus"),
-    ("Chiddushei Halachot", "lomdus_halacha", "חידושי הלכות מהרש\"א", "רבי שמואל אליעזר איידלס (מהרש\"א)", "acharonim_chassidus"),
-    ("Iyun Yaakov", "parshanut_aggadah", "עיון יעקב", "רבי יעקב ריישר", "acharonim_chassidus"),
-    ("Etz Yosef", "parshanut_aggadah", "עץ יוסף", "רבי חנוך זונדל ביאליסטוק", "acharonim_chassidus"),
-    ("Matnot Kehunah", "parshanut_aggadah", "מתנות כהונה", "רבי יששכר בער כ\"ץ", "acharonim_chassidus"),
-    # Parshanut & Midrash & Aggadah
-    ("Haamek Davar", "parshanut_aggadah", "העמק דבר", "הנצי\"ב מוואלוז'ין", "acharonim_chassidus"),
-    ("Meshech Chokhmah", "parshanut_aggadah", "משך חכמה", "רבי מאיר שמחה מדווינסק", "acharonim_chassidus"),
-    ("Or HaChaim", "parshanut_aggadah", "אור החיים", "רבי חיים בן עטר", "acharonim_chassidus"),
-    ("Kli Yakar", "parshanut_aggadah", "כלי יקר", "רבי שלמה אפרים מלונטשיץ", "acharonim_chassidus"),
-    ("Ramban on ", "parshanut_aggadah", "רמב\"ן על התורה", "רבי משה בן נחמן (רמב\"ן)", "rishonim"),
-    ("Sforno on ", "parshanut_aggadah", "ספורנו", "רבי עובדיה ספורנו", "rishonim"),
-    ("Rabbeinu Bahya", "parshanut_aggadah", "רבנו בחיי", "רבנו בחיי בן אשר", "rishonim"),
-    ("Rabeinu Bahya", "parshanut_aggadah", "רבנו בחיי", "רבנו בחיי בן אשר", "rishonim"),
-    ("Akeidat Yitzchak", "parshanut_aggadah", "עקידת יצחק", "רבי יצחק עראמה", "rishonim"),
-    ("Panim Yafot", "parshanut_aggadah", "פנים יפות", "רבי פנחס הלוי הורוביץ (בעל ההפלאה)", "acharonim_chassidus"),
-    ("Alshich", "parshanut_aggadah", "אלשיך הקדוש", "רבי משה אלשיך", "acharonim_chassidus"),
-    ("Torat Moshe", "parshanut_aggadah", "אלשיך הקדוש (תורת משה)", "רבי משה אלשיך", "acharonim_chassidus"),
-    ("Abarbanel", "parshanut_aggadah", "אברבנאל", "דון יצחק אברבנאל", "rishonim"),
-    ("Malbim", "parshanut_aggadah", "מלבי\"ם", "רבי מאיר ליבוש (המלבי\"ם)", "acharonim_chassidus"),
-    ("Torat Moshe (Chatam Sofer)", "parshanut_aggadah", "חתם סופר על התורה", "רבי משה סופר (חתם סופר)", "acharonim_chassidus"),
-    ("Chatam Sofer", "parshanut_aggadah", "חתם סופר", "רבי משה סופר (חתם סופר)", "acharonim_chassidus"),
-    ("Ba'al HaTurim", "parshanut_aggadah", "בעל הטורים", "רבי יעקב בן אשר", "rishonim"),
-    ("Daat Zekenim", "parshanut_aggadah", "דעת זקנים", "בעלי התוספות", "rishonim"),
-    ("Rashi on ", "parshanut_aggadah", "רש\"י", "רבי שלמה יצחקי (רש\"י)", "rishonim"),
-    ("Tosafot on ", "lomdus_halacha", "תוספות", "בעלי התוספות", "rishonim"),
-    ("Rashbam on ", "parshanut_aggadah", "רשב\"ם", "רבי שמואל בן מאיר (רשב\"ם)", "rishonim"),
-    ("Ibn Ezra on ", "parshanut_aggadah", "אבן עזרא", "רבי אברהם אבן עזרא", "rishonim"),
-    ("Radak on ", "parshanut_aggadah", "רד\"ק", "רבי דוד קמחי (רד\"ק)", "rishonim"),
-    ("Bartenura", "parshanut_aggadah", "רע\"ב (ברטנורא)", "רבי עובדיה מברטנורא", "rishonim"),
-    ("Bereishit Rabbah", "parshanut_aggadah", "בראשית רבה", "חז\"ל", "midrash_aggadah"),
-    ("Bereshit Rabbah", "parshanut_aggadah", "בראשית רבה", "חז\"ל", "midrash_aggadah"),
-    ("Shemot Rabbah", "parshanut_aggadah", "שמות רבה", "חז\"ל", "midrash_aggadah"),
-    ("Vayikra Rabbah", "parshanut_aggadah", "ויקרא רבה", "חז\"ל", "midrash_aggadah"),
-    ("Bamidbar Rabbah", "parshanut_aggadah", "במדבר רבה", "חז\"ל", "midrash_aggadah"),
-    ("Devarim Rabbah", "parshanut_aggadah", "דברים רבה", "חז\"ל", "midrash_aggadah"),
-    ("Shir HaShirim Rabbah", "parshanut_aggadah", "שיר השירים רבה", "חז\"ל", "midrash_aggadah"),
-    ("Kohelet Rabbah", "parshanut_aggadah", "קהלת רבה", "חז\"ל", "midrash_aggadah"),
-    ("Esther Rabbah", "parshanut_aggadah", "אסתר רבה", "חז\"ל", "midrash_aggadah"),
-    ("Eichah Rabbah", "parshanut_aggadah", "איכה רבה", "חז\"ל", "midrash_aggadah"),
-    ("Midrash Tanchuma", "parshanut_aggadah", "מדרש תנחומא", "חז\"ל", "midrash_aggadah"),
-    ("Yalkut Shimoni", "parshanut_aggadah", "ילקוט שמעוני", "חז\"ל", "midrash_aggadah"),
-    ("Pirkei DeRabbi Eliezer", "parshanut_aggadah", "פרקי דרבי אליעזר", "תנא רבי אליעזר", "midrash_aggadah"),
-    ("Pesikta Rabbati", "parshanut_aggadah", "פסיקתא רבתי", "חז\"ל", "midrash_aggadah"),
-    ("Pesikta D'Rav Kahana", "parshanut_aggadah", "פסיקתא דרב כהנא", "חז\"ל", "midrash_aggadah"),
-    ("Mekhilta", "parshanut_aggadah", "מכילתא דרבי ישמעאל", "חז\"ל", "midrash_halacha"),
-    ("Sifra", "parshanut_aggadah", "ספרא", "חז\"ל", "midrash_halacha"),
-    ("Sifrei", "parshanut_aggadah", "ספרי", "חז\"ל", "midrash_halacha"),
-    ("Avot D'Rabbi Natan", "parshanut_aggadah", "אבות דרבי נתן", "חז\"ל", "midrash_aggadah"),
-    ("Ein Yaakov", "parshanut_aggadah", "עין יעקב", "רבי יעקב בן חביב", "bavli"),
-    # Lomdus & Halacha
-    ("Sefer HaChinukh", "lomdus_halacha", "ספר החינוך", "מחבר ספר החינוך", "rishonim"),
-    ("Minchat Chinukh", "lomdus_halacha", "מנחת חינוך", "רבי יוסף באב\"ד", "acharonim_chassidus"),
-    ("Mishneh Torah", "lomdus_halacha", "משנה תורה לרמב\"ם", "הרמב\"ם", "rishonim"),
-    ("Hasagot HaRa'avad", "lomdus_halacha", "השגות הראב\"ד", "הראב\"ד", "rishonim"),
-    ("Kesef Mishneh", "lomdus_halacha", "כסף משנה", "רבי יוסף קארו", "acharonim_chassidus"),
-    ("Maggid Mishneh", "lomdus_halacha", "מגיד משנה", "רבי וידאל די טולושא", "rishonim"),
-    ("Lechem Mishneh", "lomdus_halacha", "לחם משנה", "רבי אברהם די בוטון", "acharonim_chassidus"),
-    ("Shulchan Arukh", "lomdus_halacha", "שולחן ערוך", "רבי יוסף קארו", "acharonim_chassidus"),
-    ("Shulchan Aruch", "lomdus_halacha", "שולחן ערוך", "רבי יוסף קארו", "acharonim_chassidus"),
-    ("Tur,", "lomdus_halacha", "ארבעה טורים", "רבי יעקב בעל הטורים", "rishonim"),
-    ("Arba'ah Turim", "lomdus_halacha", "ארבעה טורים", "רבי יעקב בעל הטורים", "rishonim"),
-    ("Beit Yosef", "lomdus_halacha", "בית יוסף", "רבי יוסף קארו", "rishonim"),
-    ("Magen Avraham", "lomdus_halacha", "מגן אברהם", "רבי אברהם אבלי גומבינר", "acharonim_chassidus"),
-    ("Turei Zahav", "lomdus_halacha", "ט\"ז על שולחן ערוך", "רבי דוד הלוי סגל (הט\"ז)", "acharonim_chassidus"),
-    ("Siftei Kohen", "lomdus_halacha", "ש\"ך על שולחן ערוך", "רבי שבתי כהן (הש\"ך)", "acharonim_chassidus"),
-    ("Be'er HaGolah on Shulchan", "lomdus_halacha", "באר הגולה על שו\"ע", "רבי משה רבקש", "acharonim_chassidus"),
-    ("Ran on ", "lomdus_halacha", "ר\"ן על הש\"ס", "רבינו ניסים (הר\"ן)", "rishonim"),
-    ("Chiddushei HaRan", "lomdus_halacha", "חידושי הר\"ן", "רבינו ניסים (הר\"ן)", "rishonim"),
-    ("Chidushei HaRan", "lomdus_halacha", "חידושי הר\"ן", "רבינו ניסים (הר\"ן)", "rishonim"),
-    ("Chiddushei HaRashba", "lomdus_halacha", "חידושי הרשב\"א", "הרשב\"א", "rishonim"),
-    ("Chidushei HaRashba", "lomdus_halacha", "חידושי הרשב\"א", "הרשב\"א", "rishonim"),
-    ("Chiddushei HaRitva", "lomdus_halacha", "חידושי הריטב\"א", "הריטב\"א", "rishonim"),
-    ("Chiddushei HaRamban", "lomdus_halacha", "חידושי הרמב\"ן", "הרמב\"ן", "rishonim"),
-    ("Sha'agat Aryeh", "lomdus_halacha", "שאגת אריה", "רבי אריה ליב גינצבורג", "acharonim_chassidus"),
-    ("Mishnah Berurah", "lomdus_halacha", "משנה ברורה", "החפץ חיים", "acharonim_chassidus"),
-    # Kabbalah, Rishonim & Machshavah
-    ("Zohar Chadash", "kabbalah_rishonim", "זוהר חדש", "מדרש רשב\"י", "zohar_kabbalah"),
-    ("Tikkunei Zohar", "kabbalah_rishonim", "תיקוני זוהר", "מדרש רשב\"י", "zohar_kabbalah"),
-    ("Zohar", "kabbalah_rishonim", "זוהר הקדוש", "תנא רבי שמעון בר יוחאי", "zohar_kabbalah"),
-    ("Sefer Yetzirah", "kabbalah_rishonim", "ספר יצירה", "תנא אברהם אבינו / קבלה", "zohar_kabbalah"),
-    ("Etz Chaim", "kabbalah_rishonim", "ספר עץ חיים", "רבי חיים ויטאל (כתבי האר\"י)", "zohar_kabbalah"),
-    ("Pri Etz Chaim", "kabbalah_rishonim", "פרי עץ חיים", "רבי חיים ויטאל (כתבי האר\"י)", "zohar_kabbalah"),
-    ("Shaar HaKavanot", "kabbalah_rishonim", "שער הכוונות", "רבי חיים ויטאל (כתבי האר\"י)", "zohar_kabbalah"),
-    ("Shaar HaPesukim", "kabbalah_rishonim", "שער הפסוקים", "רבי חיים ויטאל (כתבי האר\"י)", "zohar_kabbalah"),
-    ("Shaar HaGilgulim", "kabbalah_rishonim", "שער הגלגולים", "רבי חיים ויטאל (כתבי האר\"י)", "zohar_kabbalah"),
-    ("Pardes Rimmonim", "kabbalah_rishonim", "פרדס רמונים", "רבי משה קורדובירו (הרמ\"ק)", "zohar_kabbalah"),
-    ("Pardes Rimonim", "kabbalah_rishonim", "פרדס רמונים", "רבי משה קורדובירו (הרמ\"ק)", "zohar_kabbalah"),
-    ("Derashot HaRan", "kabbalah_rishonim", "דרשות הר\"ן", "רבינו ניסים גירונדי (הר\"ן)", "rishonim"),
-    ("Kuzari", "kabbalah_rishonim", "ספר הכוזרי", "רבי יהודה הלוי (ריה\"ל)", "rishonim"),
-    ("Chovot HaLevavot", "kabbalah_rishonim", "חובות הלבבות", "רבינו בחיי אבן פקודה", "rishonim"),
-    ("Guide for the Perplexed", "kabbalah_rishonim", "מורה נבוכים", "הרמב\"ם", "rishonim"),
-    ("Moreh Nevukhim", "kabbalah_rishonim", "מורה נבוכים", "הרמב\"ם", "rishonim"),
-    ("Sefer HaIkkarim", "kabbalah_rishonim", "ספר העיקרים", "רבי יוסף אלבו", "rishonim"),
-    ("Nefesh HaChayim", "kabbalah_rishonim", "נפש החיים", "רבי חיים מוואלוז'ין", "acharonim_chassidus"),
-    ("Mesillat Yesharim", "kabbalah_rishonim", "מסילת ישרים", "רבי משה חיים לוצאטו (הרמח\"ל)", "acharonim_chassidus"),
-    ("Derekh Hashem", "kabbalah_rishonim", "דרך ה'", "רבי משה חיים לוצאטו (הרמח\"ל)", "acharonim_chassidus"),
-    ("Da'at Tevunot", "kabbalah_rishonim", "דעת תבונות", "רבי משה חיים לוצאטו (הרמח\"ל)", "acharonim_chassidus"),
-    ("Reishit Chokhmah", "kabbalah_rishonim", "ראשית חכמה", "רבי אליהו די וידאש", "zohar_kabbalah"),
-    ("Tomer Devorah", "kabbalah_rishonim", "תומר דבורה", "רבי משה קורדובירו (הרמ\"ק)", "zohar_kabbalah"),
-    ("Megaleh Amukot", "kabbalah_rishonim", "מגלה עמוקות", "רבי נתן נטע שפירא", "zohar_kabbalah"),
-    ("Emunot VeDeot", "kabbalah_rishonim", "אמונות ודעות", "רבי סעדיה גאון", "rishonim"),
-    ("Pirkei Avot", "kabbalah_rishonim", "פרקי אבות", "משנה", "mishnah_tosefta"),
-]
-
+# Imported from smlib.catalog: STREAM_LABELS_HE, STREAM_PREFIX_RULES
 # Allowed Talmud & Midrash cocitation categories (besides explicit prefixes above)
 CURATED_PREFIXES = tuple(rule[0] for rule in STREAM_PREFIX_RULES)
 
@@ -318,16 +153,12 @@ def safe_name(s: str) -> str:
 
 
 def clean_he(text: str) -> str:
-    s = re.sub(r"<br\s*/?>", " ", str(text or ""))
-    s = HTML_RE.sub("", s)
-    s = s.replace("&nbsp;", " ").replace("&thinsp;", " ").replace("\xa0", " ")
-    return re.sub(r"\s+", " ", s).strip()
+    return _sm_clean_he(text)
 
 
 def norm_cons(text: str) -> str:
-    s = clean_he(text)
-    s = NIKUD_RE.sub("", s)
-    s = s.replace("״", " ").replace("׳", " ").replace('"', " ").replace("'", " ").replace("־", " ")
+    s = norm_search_consonants(clean_he(text))
+    s = s.replace("״", " ").replace("׳", " ").replace('"', " ").replace("'", " ")
     s = NON_HEB_SPACE_RE.sub(" ", s)
     return re.sub(r"\s+", " ", s).strip()
 
@@ -346,21 +177,7 @@ def sefaria_url_for_ref(ref: str) -> str:
 
 def classify_stream(sefaria_ref: str, book_he: str = "", category: str = "") -> tuple[str, str, str, str, str]:
     """Return (stream_id, stream_label_he, book_he, author_he, category)."""
-    for prefix, stream_id, bk_he, auth_he, cat in STREAM_PREFIX_RULES:
-        if sefaria_ref.startswith(prefix):
-            return stream_id, STREAM_LABELS_HE[stream_id], bk_he, auth_he, cat
-
-    # Fallback on category
-    cat_l = (category or "").lower()
-    if any(k in cat_l for k in ("midrash", "tanach", "biblical", "aggadah")):
-        return "parshanut_aggadah", STREAM_LABELS_HE["parshanut_aggadah"], book_he or sefaria_ref, auth_he_for_cat(cat_l), cat or "midrash_aggadah"
-    if any(k in cat_l for k in ("halakh", "halach", "mishneh", "shulchan", "tur", "responsa", "lomdus")):
-        return "lomdus_halacha", STREAM_LABELS_HE["lomdus_halacha"], book_he or sefaria_ref, auth_he_for_cat(cat_l), cat or "rishonim"
-    if any(k in cat_l for k in ("chasid", "chassid")):
-        return "classic_chassidus", STREAM_LABELS_HE["classic_chassidus"], book_he or sefaria_ref, auth_he_for_cat(cat_l), "acharonim_chassidus"
-    if any(k in cat_l for k in ("maharal",)):
-        return "maharal", STREAM_LABELS_HE["maharal"], book_he or sefaria_ref, "מהר\"ל מפראג", "maharal"
-    return "kabbalah_rishonim", STREAM_LABELS_HE["kabbalah_rishonim"], book_he or sefaria_ref, auth_he_for_cat(cat_l), cat or "rishonim"
+    return _catalog_classify_stream(sefaria_ref, book_he, category)
 
 
 def auth_he_for_cat(cat_l: str) -> str:
@@ -383,39 +200,25 @@ def is_curated_cocite_target(target_ref: str, category: str) -> bool:
 
 
 def http_get_json(url: str, retries: int = 2, timeout: int = 25) -> tuple[int, Any]:
-    last_err: Exception | None = None
-    for attempt in range(retries):
-        try:
-            req = urllib.request.Request(url, headers=HEADERS)
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                return resp.status, json.loads(resp.read().decode("utf-8"))
-        except urllib.error.HTTPError as e:
-            if e.code in (404, 400):
-                return e.code, {"error": f"HTTP {e.code}"}
-            last_err = e
-            if attempt + 1 < retries:
-                time.sleep(0.8 * (attempt + 1))
-        except Exception as e:
-            last_err = e
-            if attempt + 1 < retries:
-                time.sleep(0.8 * (attempt + 1))
-    return 0, {"error": str(last_err)}
+    res = smnet.http_get_json(
+        url,
+        headers=HEADERS,
+        timeout=float(timeout),
+        max_retries=max(0, retries),
+        rate_limiter=RATE_LIMITER,
+    )
+    if res.ok:
+        return (res.status or 200), res.data
+    return res.status, {"error": res.error or f"HTTP {res.status}"}
 
 
 def verify_sefaria_title_match(requested_ref: str, data: dict[str, Any]) -> bool:
-    """
-    Prevent Sefaria fallback pollution (e.g., querying 'Chiddushei Agadot on Shabbat 23b'
-    resolving to Mishna 'Shabbat').
-    """
-    req_base = re.split(r"[,:]?\s+\d+[ab]?(?::|\s|$)", requested_ref)[0].strip().lower()
-    if " on " in req_base:
-        # Commentary title must appear in returned ref/indexTitle/title
-        comm_prefix = req_base.split(" on ", 1)[0].replace("dd", "d").replace("gg", "g").strip()
-        got_ref = str(data.get("ref") or data.get("indexTitle") or data.get("title") or "").lower()
-        got_norm = got_ref.replace("dd", "d").replace("gg", "g")
-        if comm_prefix and comm_prefix not in got_norm:
-            return False
-    return True
+    """Prevent Sefaria fallback pollution via shared client title-match guard."""
+    return verify_title_match(
+        requested_ref,
+        str(data.get("ref") or ""),
+        str(data.get("indexTitle") or data.get("title") or ""),
+    )
 
 
 def fetch_cocitations_phase(dry_run: bool = False) -> None:
@@ -470,10 +273,10 @@ def fetch_cocitations_phase(dry_run: bool = False) -> None:
                         "book_he": (ct.get("he") if isinstance(ct, dict) else "") or "",
                         "he": he,
                     })
-            fpath.write_text(json.dumps(kept, ensure_ascii=False), encoding="utf-8")
+            atomic_write_json(fpath, kept, indent=None)
             return sr, status, len(kept)
         elif status in (400, 404):
-            fpath.write_text("[]", encoding="utf-8")
+            atomic_write_json(fpath, [], indent=None)
         return sr, status, 0
 
     done = 0
@@ -547,7 +350,7 @@ def _fetch_work_spec_list(
             enc = urllib.parse.quote(cand.replace(" ", "_"))
             st, d = http_get_json(f"https://www.sefaria.org/api/v2/raw/index/{enc}", retries=2, timeout=20)
             if st == 200 and isinstance(d, dict) and not d.get("error"):
-                idx_path.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+                atomic_write_json(idx_path, d, indent=None)
                 idx_data = d
                 chosen_title = cand
                 break
@@ -587,10 +390,10 @@ def _fetch_work_spec_list(
                 timeout=25,
             )
             if st == 200 and isinstance(txt_data, dict) and not txt_data.get("error") and verify_sefaria_title_match(lf_ref, txt_data):
-                fpath.write_text(json.dumps(txt_data, ensure_ascii=False), encoding="utf-8")
+                atomic_write_json(fpath, txt_data, indent=None)
                 fetched_cnt += 1
-            else:
-                fpath.write_text(json.dumps({"error": f"status_{st}_or_mismatch", "requested_ref": lf_ref}), encoding="utf-8")
+            elif st in (400, 404) or (st == 200 and isinstance(txt_data, dict)):
+                atomic_write_json(fpath, {"error": f"status_{st}_or_mismatch", "requested_ref": lf_ref}, indent=None)
             time.sleep(0.15)
         safe_print(f"  [work fetched] {slug} ({chosen_title or cand_titles[0]}): {fetched_cnt}/{len(leaves)} leaf files")
 
@@ -617,19 +420,21 @@ def fetch_liturgy_and_rescue_phase(dry_run: bool = False) -> None:
                 pass
         resolved_ref, st, data, extras = ftr.resolve_sefaria_ref_with_rescue(sref)
         if st == 200 and ftr.verify_fetched_ref_matches_requested(sref, data):
-            cfile.write_text(
-                json.dumps({"requested_ref": sref, "resolved_ref": resolved_ref, "http_status": 200, "data": data}, ensure_ascii=False),
-                encoding="utf-8",
+            atomic_write_json(
+                cfile,
+                {"requested_ref": sref, "resolved_ref": resolved_ref, "http_status": 200, "data": data},
+                indent=None,
             )
             for ex_ref, ex_data in extras:
                 ex_f = ftr.CITED_REFS_DIR / f"{ftr.safe_slug(ex_ref)}.json"
                 if not ex_f.exists() and ftr.verify_fetched_ref_matches_requested(ex_ref, ex_data):
-                    ex_f.write_text(json.dumps({"requested_ref": ex_ref, "http_status": 200, "data": ex_data}, ensure_ascii=False), encoding="utf-8")
+                    atomic_write_json(ex_f, {"requested_ref": ex_ref, "http_status": 200, "data": ex_data}, indent=None)
             ok_dir += 1
-        else:
-            cfile.write_text(
-                json.dumps({"requested_ref": sref, "http_status": st, "error_or_mismatch": True}, ensure_ascii=False),
-                encoding="utf-8",
+        elif st in (400, 404) or (st == 200 and isinstance(data, dict)):
+            atomic_write_json(
+                cfile,
+                {"requested_ref": sref, "http_status": st, "error_or_mismatch": True},
+                indent=None,
             )
     safe_print(f"[liturgy_and_rescue] Guarded direct rescue refs verified: {ok_dir}/{len(LITURGY_AND_RESCUE_DIRECT_REFS)}")
 
@@ -677,9 +482,10 @@ def fetch_parallel_works_phase(dry_run: bool = False) -> None:
             enc = urllib.parse.quote(mref.replace(" ", "_"))
             st, td = http_get_json(f"https://www.sefaria.org/api/texts/{enc}?commentary=0&context=0&pad=0", retries=2, timeout=20)
             if st == 200 and isinstance(td, dict) and not td.get("error") and verify_sefaria_title_match(mref, td):
-                fpath.write_text(json.dumps(td, ensure_ascii=False), encoding="utf-8")
+                atomic_write_json(fpath, td, indent=None)
                 return 1
-            fpath.write_text(json.dumps({"error": f"status_{st}", "requested_ref": mref}), encoding="utf-8")
+            if st in (400, 404) or (st == 200 and isinstance(td, dict)):
+                atomic_write_json(fpath, {"error": f"status_{st}", "requested_ref": mref}, indent=None)
             return 0
 
         kept_m = 0
@@ -720,7 +526,7 @@ def fetch_shem_mishmuel_phase(dry_run: bool = False) -> None:
             timeout=25,
         )
         if st == 200 and isinstance(data, dict) and not data.get("error"):
-            (SM_FULL_DIR / f"{sec_slug}.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+            atomic_write_json(SM_FULL_DIR / f"{sec_slug}.json", data, indent=None)
             return node_name, 1
         safe_print(f"  [sm skip] {sref}: status={st} err={data.get('error') if isinstance(data, dict) else st}")
         return node_name, 0

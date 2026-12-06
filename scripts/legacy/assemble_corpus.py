@@ -23,6 +23,7 @@ Produces:
 
 from __future__ import annotations
 
+import argparse
 import difflib
 import hashlib
 import json
@@ -35,13 +36,15 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 import rashei_tevos_resolver as rtr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402
+from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics  # noqa: E402
+from smlib.io import atomic_write_json  # noqa: E402
 
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 PACKETS_PATH = ROOT / "local_db" / "packets" / "all_96_packets.json"
@@ -50,7 +53,7 @@ KEY_PATH = ROOT / "local_db" / "blind_internal_key.json"
 VERDICTS_DIR = ROOT / "local_db" / "blind_verdicts"
 DATA_DIR = ROOT / "data"
 
-NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
+NIKUD_RE = DIACRITICS_RE
 
 CANONICAL_BOOK_ORDER: dict[str, tuple[str, str, int]] = {
     # English prefix -> (corpus_id, book_title_he, canonical_order)
@@ -225,7 +228,7 @@ def compute_sort_key(ref: str) -> str:
 
 
 def strip_nikud(s: str) -> str:
-    return NIKUD_RE.sub("", s)
+    return strip_diacritics(s)
 
 
 def enforce_exact_consonants(raw: str, pointed: str) -> str:
@@ -433,7 +436,22 @@ def build_curated_themes(existing_ids: set[str]) -> list[dict[str, Any]]:
     return out
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Legacy 96-maamar pilot corpus assembler.")
+    ap.add_argument(
+        "--force",
+        action="store_true",
+        help="Confirm destructive rebuild of data/maamarim and data/audits.",
+    )
+    args = ap.parse_args(argv)
+    if not args.force:
+        print(
+            "REFUSED: legacy assemble_corpus.py overwrites data/maamarim and data/audits; "
+            "pass --force only if intentionally rebuilding the legacy pilot corpus.",
+            file=sys.stderr,
+        )
+        return 2
+
     # Clean old pilot files in data/maamarim before assembling fresh corpus
     if (DATA_DIR / "maamarim").exists():
         shutil.rmtree(DATA_DIR / "maamarim")
@@ -982,9 +1000,7 @@ def main() -> int:
 
         slr.enrich_shard_licenses(maamar_doc, lic_resolver)
         built_maamar_docs.append(maamar_doc)
-        (ROOT / shard_rel).write_text(
-            json.dumps(maamar_doc, ensure_ascii=False, indent=2), encoding="utf-8"
-        )
+        atomic_write_json(ROOT / shard_rel, maamar_doc)
 
         # Register in ToC structures
         est_mins = max(2, round(pkt["word_count"] / 140))
@@ -1019,7 +1035,7 @@ def main() -> int:
             term = strip_nikud(t_raw.get("term_he") or "").strip()
             if not term:
                 continue
-            slug = f"top-{abs(hash(term)) % 100000:05d}"
+            slug = f"top-{hashlib.sha256(term.encode('utf-8')).hexdigest()[:8]}"
             facet = t_raw.get("facet_id") or ("yosf_and_shvatim" if sec_id == "vayeshev" else "ner_chanukah_and_yavan")
             if facet not in {
                 "yosf_and_shvatim", "ner_chanukah_and_yavan", "shabbos_and_zmanim",
@@ -1205,7 +1221,7 @@ def main() -> int:
         "chronological_years": chronological_years,
         "special_occasions_index": special_occasions_index,
     }
-    (DATA_DIR / "toc.json").write_text(json.dumps(toc_doc, ensure_ascii=False, indent=2), encoding="utf-8")
+    atomic_write_json(DATA_DIR / "toc.json", toc_doc)
 
     # Assemble `data/indexes/sources.json` (strictly sorted & deduplicated by book_slug within corpus)
     corpora_groups: dict[str, dict[str, tuple[str, int, dict[str, dict[str, Any]]]]] = defaultdict(dict)
@@ -1250,9 +1266,7 @@ def main() -> int:
         )
 
     sources_doc = {"schema_version": "1.0.0", "corpora": built_corpora}
-    (DATA_DIR / "indexes" / "sources.json").write_text(
-        json.dumps(sources_doc, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    atomic_write_json(DATA_DIR / "indexes" / "sources.json", sources_doc)
 
     # Assemble `data/indexes/topics.json`
     facets_list = [
@@ -1267,25 +1281,19 @@ def main() -> int:
         topic_clusters.values(), key=lambda t: (-len(t["occurrences"]), t["term_he"])
     )
     topics_doc = {"schema_version": "1.0.0", "facets": facets_list, "topics": sorted_topics}
-    (DATA_DIR / "indexes" / "topics.json").write_text(
-        json.dumps(topics_doc, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    atomic_write_json(DATA_DIR / "indexes" / "topics.json", topics_doc)
 
     # Assemble `data/themes.json`
     themes_doc = {"schema_version": "1.0.0", "themes": themes_list}
-    (DATA_DIR / "themes.json").write_text(
-        json.dumps(themes_doc, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    atomic_write_json(DATA_DIR / "themes.json", themes_doc)
 
     # Assemble `data/audits/audits.json`
     audits_doc = {"schema_version": "1.0.0", "audits": all_audits}
-    (DATA_DIR / "audits" / "audits.json").write_text(
-        json.dumps(audits_doc, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    atomic_write_json(DATA_DIR / "audits" / "audits.json", audits_doc)
 
     # Assemble `data/unresolved_sources.json`
     uss.rebuild_unresolved_sources_from_shards(
-        built_maamar_docs,
+        {d["maamar_id"]: d for d in built_maamar_docs},
         out_path=DATA_DIR / "unresolved_sources.json",
     )
 
@@ -1331,9 +1339,7 @@ def main() -> int:
             "unresolved_sources": "data/unresolved_sources.json",
         },
     }
-    (DATA_DIR / "manifest.json").write_text(
-        json.dumps(manifest_doc, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    atomic_write_json(DATA_DIR / "manifest.json", manifest_doc)
 
     print(
         f"CORPUS ASSEMBLED SUCCESSFULLY: {len(packets_list)} maamarim, "

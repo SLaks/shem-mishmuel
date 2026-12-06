@@ -27,12 +27,19 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = ROOT / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from smlib.hebrew_text import DIACRITICS_RE  # noqa: E402
+from smlib.io import atomic_write_json  # noqa: E402
+
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
 GRAPH_PATH = DATA_DIR / "indexes" / "graph.json"
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 
-_NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
+_NIKUD_RE = DIACRITICS_RE
 
 _MASHAL_MOTIFS: list[tuple[str, str, tuple[str, ...]]] = [
     ("king_and_subjects", "משל למלך, בנו ואנשי מדינתו", ("למלך", "מלך בשר ודם", "בן מלך", "בני המדינה", "היכל המלך")),
@@ -131,11 +138,11 @@ def _build_kushya_matrix(shard_docs: dict[str, dict[str, Any]]) -> list[dict[str
                 "maamar_id": mid,
                 "title_he": _maamar_header(doc),
                 "parsha_id": doc.get("section_id", ""),
-                "year_he": yr.get("hebrew_year", ""),
-                "year_num": int(yr.get("hebrew_year_num") or 0),
+                "year_he": yr.get("hebrew", ""),
+                "year_num": int(yr.get("numeric") or 0),
                 "occasion_he": (doc.get("occasion") or {}).get("label_he", ""),
                 "seg_index": s_idx,
-                "kushya_excerpt_he": k_exc[:320],
+                "kushya_excerpt_he": _short_excerpt(k_exc, 0, 320),
                 **({"opening_catalyst_ref": open_cat_ref} if open_cat_ref else {}),
             })
 
@@ -147,7 +154,7 @@ def _build_kushya_matrix(shard_docs: dict[str, dict[str, Any]]) -> list[dict[str
             "kushya_id": _slug_id("ksh", sref),
             "label_he": f"קושיות ועיונים סביב {grp['display_he']}",
             "anchor_refs": [{"sefaria_ref": sref, "display_he": grp["display_he"]}],
-            "question_summary_he": (grp["summaries"][0][:260] if grp["summaries"] else f"מופיע ב-{len(grp['occurrences'])} מאמרים בשם משמואל."),
+            "question_summary_he": (_short_excerpt(grp["summaries"][0], 0, 260) if grp["summaries"] else f"מופיע ב-{len(grp['occurrences'])} מאמרים בשם משמואל."),
             "occurrences": sorted(grp["occurrences"], key=lambda o: (o["year_num"], o["parsha_id"], o["maamar_id"])),
         })
     out.sort(key=lambda k: (-len(k["occurrences"]), k["kushya_id"]))
@@ -173,7 +180,7 @@ def _build_mashal_index(shard_docs: dict[str, dict[str, Any]]) -> list[dict[str,
     seen_occ: set[tuple[str, str, int]] = set()
 
     for mid, doc in sorted(shard_docs.items()):
-        yr_he = (doc.get("year") or {}).get("hebrew_year", "")
+        yr_he = (doc.get("year") or {}).get("hebrew", "")
         title_he = _maamar_header(doc)
         parsha_id = doc.get("section_id", "")
 
@@ -293,10 +300,10 @@ def _build_lineage_triads(shard_docs: dict[str, dict[str, Any]]) -> list[dict[st
             "maamar_id": mid,
             "title_he": _maamar_header(doc),
             "parsha_id": doc.get("section_id", ""),
-            "year_he": (doc.get("year") or {}).get("hebrew_year", ""),
+            "year_he": (doc.get("year") or {}).get("hebrew", ""),
             "root_nodes": roots[:4],
             "avnei_nezer_nodes": avnei[:4],
-            "synthesis_summary_he": (doc.get("mavo") or {}).get("core_yesod", {}).get("statement_he", "")[:260],
+            "synthesis_summary_he": _short_excerpt((doc.get("mavo") or {}).get("core_yesod", {}).get("statement_he", ""), 0, 260),
             "shared_anchors": shared[:6],
         })
     return out
@@ -332,7 +339,7 @@ def _build_rare_pair_bridges(
         doc = shard_docs[mid]
         title_he = _maamar_header(doc)
         parsha_id = doc.get("section_id", "")
-        yr_he = (doc.get("year") or {}).get("hebrew_year", "")
+        yr_he = (doc.get("year") or {}).get("hebrew", "")
         for i in range(len(cand_refs)):
             for j in range(i + 1, len(cand_refs)):
                 ra, rb = cand_refs[i], cand_refs[j]
@@ -430,7 +437,7 @@ def _build_halacha_bridge_graph(shard_docs: dict[str, dict[str, Any]]) -> list[d
     for mid, doc in sorted(shard_docs.items()):
         title_he = _maamar_header(doc)
         parsha_id = doc.get("section_id", "")
-        yr_he = (doc.get("year") or {}).get("hebrew_year", "")
+        yr_he = (doc.get("year") or {}).get("hebrew", "")
         yesod = (doc.get("mavo") or {}).get("core_yesod", {}).get("statement_he", "")
         segs_by_idx = {int(s["seg_index"]): s for s in doc.get("segments", [])}
 
@@ -479,7 +486,7 @@ def _build_halacha_bridge_graph(shard_docs: dict[str, dict[str, Any]]) -> list[d
                 "year_he": yr_he,
                 "seg_index": s_idx,
                 "source_type": "citation",
-                "synthesis_excerpt_he": _short_excerpt(seg_txt, int(cit.get("source_anchor", {}).get("char_start", 0)), 220) or yesod[:220] or work_he,
+                "synthesis_excerpt_he": _short_excerpt(seg_txt, int(cit.get("source_anchor", {}).get("char_start", 0)), 220) or _short_excerpt(yesod, 0, 220) or work_he,
                 "citation_id": cit["citation_id"],
             })
 
@@ -527,8 +534,7 @@ def build_graph(
         "halacha_bridge_graph": halacha_bridge_graph,
     }
     if out_path is not None:
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(out_path, doc)
     return doc
 
 

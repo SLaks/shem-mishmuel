@@ -18,13 +18,16 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 import rashei_tevos_resolver as rtr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import citation_zone_matcher as czm  # noqa: E402
 import fetch_tanach_and_refs as ftr  # noqa: E402
+from smlib.catalog import BOOK_META  # noqa: E402
+from smlib.hebrew_text import DIACRITICS_RE, norm_search_consonants, strip_diacritics  # noqa: E402
+from smlib.io import atomic_replace_file, atomic_write_json  # noqa: E402
 
 RAW_DIR = ROOT / "local_db" / "sefaria_raw"
 CORPUS_DIR = RAW_DIR / "corpus"
@@ -33,12 +36,12 @@ NAKDAN_DIR = RAW_DIR / "nakdan"
 PACKETS_DIR = ROOT / "local_db" / "packets"
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 
-NIKUD_CANT_RE = re.compile(r"[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4-\u05C7]")
+NIKUD_CANT_RE = DIACRITICS_RE
 NON_HEB_WORDS_RE = re.compile(r"[^\u05D0-\u05EA\s]")
 
 
 def strip_nikud(text: str) -> str:
-    return NIKUD_CANT_RE.sub("", text)
+    return strip_diacritics(text)
 
 
 def clean_html(text: str) -> str:
@@ -55,8 +58,7 @@ def clean_raw_keep_punct(text: str) -> str:
 
 
 def norm_consonants(text: str) -> str:
-    s = (text or "").replace("\u05be", " ").replace("־", " ").replace("\u05c0", " ").replace("\u05c3", " ").replace("\u05c6", " ")
-    s = strip_nikud(s)
+    s = norm_search_consonants(text or "")
     s = s.replace("אלקים", "אלהים").replace("ה'", "יהוה").replace("ה׳", "יהוה")
     s = NON_HEB_WORDS_RE.sub(" ", s)
     return re.sub(r"\s+", " ", s).strip()
@@ -76,40 +78,7 @@ def ref_to_sefaria_url(ref: str) -> str:
     return f"https://www.sefaria.org/{r}"
 
 
-# Metadata mapping for Chassidic, Maharal, and Canonical books
-BOOK_META: dict[str, tuple[str, str, str, str, str]] = {
-    # prefix -> (sefer_he, author_he, category, stream, stream_label_he)
-    "Sefat Emet": ("שפת אמת", "רבי יהודה אריה לייב אלתר מגור", "chassidus_acharonim", "kotzk_gur_peshischa", "קוצק – גור – פשיסחא"),
-    "Kedushat Levi": ("קדושת לוי", "רבי לוי יצחק מברדיטשוב", "chassidus_acharonim", "classic_chassidus", "חסידות ראשונים"),
-    "Noam Elimelech": ("נועם אלימלך", "רבי אלימלך מליז'נסק", "chassidus_acharonim", "classic_chassidus", "חסידות ראשונים"),
-    "Mei HaShiloach": ("מי השילוח", "רבי מרדכי יוסף ליינר מאיזביצא", "chassidus_acharonim", "izhbitz_radzin_lublin", "איזביצא – ראדזין – לובלין"),
-    "Pri Tzadik": ("פרי צדיק", "רבי צדוק הכהן מלובלין", "chassidus_acharonim", "izhbitz_radzin_lublin", "איזביצא – ראדזין – לובלין"),
-    "Peri Tzadik": ("פרי צדיק", "רבי צדוק הכהן מלובלין", "chassidus_acharonim", "izhbitz_radzin_lublin", "איזביצא – ראדזין – לובלין"),
-    "Tzidkat HaTzadik": ("צדקת הצדיק", "רבי צדוק הכהן מלובלין", "chassidus_acharonim", "izhbitz_radzin_lublin", "איזביצא – ראדזין – לובלין"),
-    "Bnei Yissaschar": ("בני יששכר", "רבי צבי אלימלך מדינוב", "chassidus_acharonim", "classic_chassidus", "חסידות גליציה ופולין"),
-    "Degel Machaneh Ephraim": ("דגל מחנה אפרים", "רבי משה חיים אפרים מסדילקוב", "chassidus_acharonim", "classic_chassidus", "בית הבעש\"ט"),
-    "Me'or Einayim": ("מאור עינים", "רבי מנחם נחום מטשרנוביל", "chassidus_acharonim", "classic_chassidus", "בית הבעש\"ט"),
-    "Ohev Yisrael": ("אוהב ישראל", "רבי אברהם יהושע השיל מאפטא", "chassidus_acharonim", "classic_chassidus", "חסידות פולין"),
-    "Maor VaShemesh": ("מאור ושמש", "רבי קלונימוס קלמן אפשטיין מקראקא", "chassidus_acharonim", "classic_chassidus", "חסידות פולין"),
-    "Tiferet Shlomo": ("תפארת שלמה", "רבי שלמה הכהן מראדומסק", "chassidus_acharonim", "classic_chassidus", "חסידות פולין"),
-    "Torah Or": ("תורה אור", "רבי שניאור זלמן מלאדי (בעל התניא)", "chassidus_acharonim", "classic_chassidus", "חב\"ד"),
-    "Likkutei Torah": ("לקוטי תורה", "רבי שניאור זלמן מלאדי (בעל התניא)", "chassidus_acharonim", "classic_chassidus", "חב\"ד"),
-    "Likutei Moharan": ("לקוטי מוהר\"ן", "רבי נחמן מברסלב", "chassidus_acharonim", "classic_chassidus", "ברסלב"),
-    "Chiddushei HaRim": ("חידושי הרי\"ם", "רבי יצחק מאיר אלתר מגור", "chassidus_acharonim", "kotzk_gur_peshischa", "קוצק – גור – פשיסחא"),
-    "Avnei Nezer": ("אבני נזר", "רבי אברהם בורנשטיין מסוכטשוב", "chassidus_acharonim", "sochatchov_avnei_nezer", "בית אבא – סוכטשוב"),
-    "Eglei Tal": ("אגלי טל", "רבי אברהם בורנשטיין מסוכטשוב", "chassidus_acharonim", "sochatchov_avnei_nezer", "בית אבא – סוכטשוב"),
-    "Ner Mitzvah": ("נר מצוה", "מהר\"ל מפראג", "maharal", "maharal", "תורת המהר\"ל מפראג"),
-    "Gur Aryeh": ("גור אריה", "מהר\"ל מפראג", "maharal", "maharal", "תורת המהר\"ל מפראג"),
-    "Netzach Yisrael": ("נצח ישראל", "מהר\"ל מפראג", "maharal", "maharal", "תורת המהר\"ל מפראג"),
-    "Gevurot Hashem": ("גבורות ה'", "מהר\"ל מפראג", "maharal", "maharal", "תורת המהר\"ל מפראג"),
-    "Tiferet Yisrael": ("תפארת ישראל", "מהר\"ל מפראג", "maharal", "maharal", "תורת המהר\"ל מפראג"),
-    "Netivot Olam": ("נתיבות עולם", "מהר\"ל מפראג", "maharal", "maharal", "תורת המהר\"ל מפראג"),
-    "Derech Chaim": ("דרך חיים", "מהר\"ל מפראג", "maharal", "maharal", "תורת המהר\"ל מפראג"),
-    "Chidushei Agadot": ("חידושי אגדות מהר\"ל", "מהר\"ל מפראג", "maharal", "maharal", "תורת המהר\"ל מפראג"),
-    "Or HaChaim": ("אור החיים", "רבי חיים בן עטר", "rishonim", "kabbalah_rishonim", "ראשונים ומפרשי התורה"),
-    "Ramban": ("רמב\"ן", "רבי משה בן נחמן", "rishonim", "kabbalah_rishonim", "ראשונים ומפרשי התורה"),
-    "Zohar": ("זוהר הקדוש", "רבי שמעון בר יוחאי", "zohar_kabbalah", "kabbalah_rishonim", "זוהר וקבלה"),
-}
+# BOOK_META imported from smlib.catalog
 
 HEBREW_STOPWORDS = {
     "את", "של", "על", "כי", "אם", "או", "גם", "רק", "כל", "לא", "לו", "לה", "הם", "הן",
@@ -377,14 +346,17 @@ def find_best_anchor_in_segment(seg_raw: str, target_he: str, sref: str = "") ->
 
 def main() -> int:
     PACKETS_DIR.mkdir(parents=True, exist_ok=True)
-    if DB_PATH.exists():
-        DB_PATH.unlink()
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    tmp_db = DB_PATH.with_suffix(".sqlite.tmp")
+    for p in (tmp_db, Path(f"{tmp_db}-wal"), Path(f"{tmp_db}-shm")):
+        if p.exists():
+            p.unlink()
 
-    conn = sqlite3.connect(str(DB_PATH))
+    conn = sqlite3.connect(str(tmp_db))
     cur = conn.cursor()
     cur.executescript(
         """
-        PRAGMA journal_mode = WAL;
+        PRAGMA journal_mode = DELETE;
         PRAGMA synchronous = NORMAL;
 
         CREATE TABLE segments (
@@ -723,9 +695,7 @@ def main() -> int:
             all_packets.append(packet)
 
     # Save master packets file + 8 balanced batch slices for parallel subagents
-    (PACKETS_DIR / "all_96_packets.json").write_text(
-        json.dumps(all_packets, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    atomic_write_json(PACKETS_DIR / "all_96_packets.json", all_packets)
 
     num_batches = 8
     # Sort or group sequentially in slices of 12 maamarim each
@@ -733,14 +703,16 @@ def main() -> int:
     for b_idx in range(num_batches):
         chunk = all_packets[b_idx * batch_size : (b_idx + 1) * batch_size]
         b_path = PACKETS_DIR / f"batch_{b_idx + 1:02d}.json"
-        b_path.write_text(json.dumps(chunk, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(b_path, chunk)
         print(
             f"   Wrote {b_path.name}: {len(chunk)} maamarim "
             f"({chunk[0]['maamar_id']} .. {chunk[-1]['maamar_id']}), "
             f"words={sum(p['word_count'] for p in chunk):,}"
         )
 
+    conn.commit()
     conn.close()
+    atomic_replace_file(tmp_db, DB_PATH)
     print(f"\nSUCCESS! Built local_db/sefaria.sqlite and {len(all_packets)} pre-grounded maamar packets.")
     return 0
 

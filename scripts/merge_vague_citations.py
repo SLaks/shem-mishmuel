@@ -4,13 +4,11 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import importlib.util
 import json
 import re
 import sqlite3
 import sys
 from collections import defaultdict
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -20,8 +18,18 @@ if str(ROOT / "scripts") not in sys.path:
 import citation_chain_builder as ccb  # noqa: E402
 import external_source_resolver as esr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
+import select_and_prepare_vague_blind as spvb  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
-import unresolved_sources_store as uss  # noqa: E402
+from smlib.blind import enforce_canary_gate, gate  # noqa: E402
+from smlib.catalog import (  # noqa: E402
+    CANONICAL_BOOK_ORDER,
+    CORPUS_META,
+    ROLE_HE_MAP,
+    SECTION_META_BY_ID,
+    classify_citation_usage,
+    compute_sort_key,
+)
+from smlib.corpus_commit import rebuild_and_commit_corpus_indexes, rebuild_sources_index  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -37,26 +45,6 @@ AUTHORED_PATH = LOCAL_DB / "vague_authored" / "vauthored_consolidated.json"
 BLIND_KEY_PATH = LOCAL_DB / "vague_blind_key.json"
 VERDICTS_DIR = LOCAL_DB / "vague_blind_verdicts"
 
-
-def _load_module(name: str, path: Path) -> Any:
-    spec = importlib.util.spec_from_file_location(name, path)
-    assert spec and spec.loader, f"Failed loading {path}"
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules[name] = mod
-    spec.loader.exec_module(mod)
-    return mod
-
-
-ASSEMBLE = _load_module(
-    "assemble_and_merge",
-    ROOT / ".agents" / "skills" / "shem-mishmuel-pipeline" / "scripts" / "assemble_and_merge.py",
-)
-VAGUE_FETCH = _load_module("fetch_vague_sefaria_candidates", ROOT / "scripts" / "fetch_vague_sefaria_candidates.py")
-BLIND_PREP = _load_module("select_and_prepare_vague_blind", ROOT / "scripts" / "select_and_prepare_vague_blind.py")
-
-CANONICAL_BOOK_ORDER: dict[str, tuple[str, str, int]] = ASSEMBLE.CANONICAL_BOOK_ORDER
-CORPUS_META: dict[str, tuple[str, int]] = ASSEMBLE.CORPUS_META
-ROLE_HE_MAP: dict[str, str] = ASSEMBLE.ROLE_HE_MAP
 SORTED_BOOK_PREFIXES = sorted(CANONICAL_BOOK_ORDER.items(), key=lambda kv: len(kv[0]), reverse=True)
 
 CORPUS_TO_CITATION_CAT = {
@@ -115,7 +103,7 @@ def load_blind_verdicts(verdicts_dir: Path = VERDICTS_DIR) -> dict[str, dict[str
             verd = row.get("verdict") or row.get("v") or ""
             g_note = (row.get("girsa_note_he") or row.get("girsa") or "").strip()
             diyuk_ok = bool(row.get("diyuk_phrase_in_sefaria", row.get("diyuk_ok", True)))
-            assert len(src_c) >= 8 and len(tgt_c) >= 8, f"Blank claims on {bid}"
+            gate(len(src_c) >= 8 and len(tgt_c) >= 8, "merge_vague_citations", "blank_claim", f"Blank claims on {bid}")
             verdicts[bid] = {
                 "blind_id": bid,
                 "independent_source_claim_he": src_c,
@@ -280,11 +268,11 @@ def rebuild_sources_index(shard_docs: dict[str, dict[str, Any]]) -> dict[str, An
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Merge blind-verified vague-reference citations non-destructively and rebuild indexes.")
-    ap.add_argument("--run-dir", default=None, help="Run directory containing vague_refs_inventory.json, vague_authored/, and vague_blind_verdicts/")
+    ap.add_argument("--run-dir", required=True, help="Run directory containing vague_refs_inventory.json, vague_authored/, and vague_blind_verdicts/")
     args = ap.parse_args()
 
-    run_dir = Path(args.run_dir) if args.run_dir else None
-    base_dir = run_dir if run_dir else LOCAL_DB
+    run_dir = Path(args.run_dir)
+    base_dir = run_dir
     inv_path = base_dir / "vague_refs_inventory.json"
     authored_dir = base_dir / "vague_authored"
     blind_key_path = base_dir / "vague_blind_key.json"
@@ -296,17 +284,27 @@ def main() -> int:
         print(f"No unresolved vague items in {inv_path}; skipping merge without modifying shards.")
         return 0
 
-    authored_by_id = BLIND_PREP.load_vague_authored(authored_dir)
+    authored_by_id = spvb.load_vague_authored(authored_dir)
     blind_key = json.loads(blind_key_path.read_text(encoding="utf-8"))
     blind_meta = blind_key["blind_items_meta"]
     verdicts = load_blind_verdicts(verdicts_dir)
 
-    assert set(verdicts) == set(blind_meta), "Mismatch between blind key and verdicts"
+    gate(
+        set(verdicts) == set(blind_meta),
+        "merge_vague_citations",
+        "verdict_key_mismatch",
+        "Mismatch between blind key and verdicts",
+    )
     real_bid_by_vid = {m["vague_id"]: bid for bid, m in blind_meta.items() if not m["is_canary"]}
     canary_bids = [bid for bid, m in sorted(blind_meta.items()) if m["is_canary"]]
 
-    for bid in canary_bids:
-        assert verdicts[bid]["verdict"] == "rejected", f"Canary decoy {bid} was not rejected!"
+    canary_false_accepts = sum(1 for bid in canary_bids if verdicts[bid]["verdict"] != "rejected")
+    enforce_canary_gate(
+        len(canary_bids),
+        canary_false_accepts,
+        max_rate=0.0,
+        stage="merge_vague_citations",
+    )
 
     conn = sqlite3.connect(str(SQLITE_PATH))
     cur = conn.cursor()
@@ -316,7 +314,8 @@ def main() -> int:
             "SELECT sefaria_url, he_text, category, COALESCE(NULLIF(he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=segments.sefaria_ref)) FROM segments WHERE sefaria_ref=?",
             (sref,),
         ).fetchone()
-        assert row is not None, f"Missing SQLite segment: {sref}"
+        gate(row is not None, "merge_vague_citations", "missing_sqlite_segment", f"Missing SQLite segment: {sref}")
+        assert row is not None
         return row[0], row[1], row[2], clean_display_ref_he(row[3], sref)
 
     # Load all shards; strip prior cit-vag-* idempotently ONLY within this run's scope!
@@ -361,8 +360,11 @@ def main() -> int:
         segs_by_idx = {s["seg_index"]: s for s in doc["segments"]}
         seg_obj = segs_by_idx[seg_idx]
         anc = inv_it["source_anchor"]
-        assert seg_obj["source_raw"][anc["char_start"] : anc["char_end"]] == anc["exact_text"], (
-            f"Anchor slice mismatch on {vid} ({mid}:{seg_idx})"
+        gate(
+            seg_obj["source_raw"][anc["char_start"] : anc["char_end"]] == anc["exact_text"],
+            "merge_vague_citations",
+            "anchor_slice_mismatch",
+            f"Anchor slice mismatch on {vid} ({mid}:{seg_idx})",
         )
 
         if res == "unresolved":
@@ -375,7 +377,7 @@ def main() -> int:
             ext_he = dec["external_title_he"].strip()
             sm_ref = f"{doc['provenance']['sefaria_ref']}:{seg_idx}"
             cat = "zohar_kabbalah" if ("הארי" in ext_he or 'האר"י' in ext_he) else "acharonim_chassidus"
-            u_role, _ = ASSEMBLE.classify_citation_usage(len(doc["citations"]) + 1, seg_obj, anc["char_start"], anc["exact_text"])
+            u_role, _ = classify_citation_usage(len(doc["citations"]) + 1, seg_obj, anc["char_start"], anc["exact_text"])
             ext_res = ext_matcher.resolve(cid, ext_he, anc["exact_text"], [ext_he], cat)
             if ext_res["resolved"]:
                 prov = ext_res["source_provider"]
@@ -497,7 +499,7 @@ def main() -> int:
             counts["external_circle"] += 1
             continue
 
-        assert res == "sefaria_match", f"Unexpected resolution {res} on {vid}"
+        gate(res == "sefaria_match", "merge_vague_citations", "unexpected_resolution", f"Unexpected resolution {res} on {vid}")
         bid = real_bid_by_vid[vid]
         meta = blind_meta[bid]
         v = verdicts[bid]
@@ -545,10 +547,10 @@ def main() -> int:
 
         sel_ref = meta["candidate_sefaria_ref"]
         s_url, he_text, sqlite_cat, disp_he = fetch_seg(sel_ref)
-        qtoks = set(BLIND_PREP.norm_tokens(anc["exact_text"]))
-        excerpt = BLIND_PREP.center_excerpt(he_text, qtoks, 650)
+        qtoks = set(spvb.norm_tokens(anc["exact_text"]))
+        excerpt = spvb.center_excerpt(he_text, qtoks, 650)
         cmode = dec.get("citation_mode") or "paraphrase"
-        u_role, _ = ASSEMBLE.classify_citation_usage(len(doc["citations"]) + 1, seg_obj, anc["char_start"], anc["exact_text"])
+        u_role, _ = classify_citation_usage(len(doc["citations"]) + 1, seg_obj, anc["char_start"], anc["exact_text"])
 
         diyuk_obj: dict[str, Any] = {
             "has_verbal_diyuk": False,
@@ -633,12 +635,9 @@ def main() -> int:
     ext_matcher.close()
     conn.close()
 
-    # Sort citations in each shard, enrich licenses, & save
+    # Sort citations in each shard, enrich licenses, validate anchors in memory, & commit atomically
     lic_resolver = slr.SourceLicenseResolver()
-    det_total = 0
-    blind_total = 0
-    unconf_total = 0
-    cit_count_by_mid: dict[str, int] = {}
+    changed_shard_writes: list[tuple[Path, dict[str, Any]]] = []
 
     for mid, doc in sorted(shard_docs.items()):
         lic_changed = slr.enrich_shard_licenses(doc, lic_resolver)
@@ -649,55 +648,25 @@ def main() -> int:
             seen_anchors: set[tuple[int, int, int]] = set()
             for c in doc["citations"]:
                 key = (c["seg_index"], c["source_anchor"]["char_start"], c["source_anchor"]["char_end"])
-                assert key not in seen_anchors, f"Duplicate anchor {key} in {mid}"
+                gate(key not in seen_anchors, "merge_vague_citations", "duplicate_anchor", f"Duplicate anchor {key} in {mid}")
                 seen_anchors.add(key)
-        for c in doc["citations"]:
-            st = c["verification"]["status"]
-            if st == "unconfirmed_marked_circle":
-                unconf_total += 1
-            elif c["verification"]["method"] == "deterministic_ngram":
-                det_total += 1
-            else:
-                blind_total += 1
-        cit_count_by_mid[mid] = len(doc["citations"])
         if scoped_mids is None or mid in scoped_mids or lic_changed:
-            shard_paths[mid].write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+            changed_shard_writes.append((shard_paths[mid], doc))
 
-    # Update toc.json citation_count
-    toc_doc = json.loads(TOC_PATH.read_text(encoding="utf-8"))
-    for vol in toc_doc["volumes"]:
-        for sec in vol["sections"]:
-            for yr in sec["years"]:
-                for m_entry in yr["maamarim"]:
-                    m_entry["stats"]["citation_count"] = cit_count_by_mid[m_entry["maamar_id"]]
-    TOC_PATH.write_text(json.dumps(toc_doc, ensure_ascii=False, indent=2), encoding="utf-8")
-
-    # Rebuild sources.json & unresolved_sources.json
-    sources_doc = rebuild_sources_index(shard_docs)
-    SOURCES_PATH.write_text(json.dumps(sources_doc, ensure_ascii=False, indent=2), encoding="utf-8")
-    uss.rebuild_unresolved_sources_from_shards(shard_docs, extra_meta_by_cid=extra_meta_by_cid)
-
-    # Write audits.json (dedup by audit_id)
     by_aid = {a["audit_id"]: a for a in base_audits + new_audits}
     audits_doc["audits"] = sorted(by_aid.values(), key=lambda x: x["audit_id"])
-    AUDITS_PATH.write_text(json.dumps(audits_doc, ensure_ascii=False, indent=2), encoding="utf-8")
-
-    # Update manifest.json
-    manifest_doc = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    manifest_doc["generated_at"] = datetime.now(timezone.utc).isoformat()
-    manifest_doc["entrypoints"]["unresolved_sources"] = "data/unresolved_sources.json"
-    if (DATA_DIR / "indexes" / "graph.json").exists():
-        manifest_doc["entrypoints"]["beit_midrash_graph"] = "data/indexes/graph.json"
-    manifest_doc.setdefault("provenance", {})["source_licenses"] = slr.build_manifest_source_licenses(shard_docs)
-    vs = manifest_doc["verification_summary"]
-    vs.pop("total_citations", None)
-    vs["citations_verified_deterministic"] = det_total
-    vs["citations_verified_blind_agent"] = blind_total
-    vs["citations_unconfirmed_marked"] = unconf_total
-    MANIFEST_PATH.write_text(json.dumps(manifest_doc, ensure_ascii=False, indent=2), encoding="utf-8")
-
+    commit_summary = rebuild_and_commit_corpus_indexes(
+        data_dir=DATA_DIR,
+        shard_docs=shard_docs,
+        changed_shard_writes=changed_shard_writes,
+        audits_doc=audits_doc,
+        extra_meta_by_cid=extra_meta_by_cid,
+        verify_citation_audits=True,
+        stage="merge_vague_citations",
+    )
+    cnts = commit_summary["counts"]
     print("Merged vague citations successfully:", counts)
-    print(f"Manifest counts: deterministic={det_total}, blind_agent={blind_total}, unconfirmed_circle={unconf_total}")
+    print(f"Manifest counts: deterministic={cnts['deterministic']}, blind_agent={cnts['blind_agent']}, unconfirmed_circle={cnts['unconfirmed_marked']}")
     return 0
 
 

@@ -31,13 +31,12 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 import citation_zone_matcher as czm  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
+from smlib.batching import pack_batches  # noqa: E402
+from smlib.io import atomic_write_json  # noqa: E402
 
 SHARDS_DIR = ROOT / "data" / "maamarim"
 TOC_PATH = ROOT / "data" / "toc.json"
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
-RUN_DIR = ROOT / "local_db" / "runs" / "citation_completeness_96"
-BATCHES_DIR = RUN_DIR / "extract_batches"
-TOKENS_INDEX_PATH = RUN_DIR / "segment_tokens_index.json"
 
 MAX_BATCH_BYTES = 39_500
 MAX_BATCH_LINES = 350
@@ -104,7 +103,7 @@ def is_truncated_trailing(exact_text: str) -> bool:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Build extraction & editorial batches for shem-author.")
-    ap.add_argument("--run-dir", default=str(RUN_DIR), help="Run directory (defaults to local_db/runs/citation_completeness_96)")
+    ap.add_argument("--run-dir", required=True, help="Run directory under local_db/runs/<run_id>")
     ap.add_argument("--sections", default=None, help="Optional comma-separated section_id filter")
     args = ap.parse_args()
 
@@ -276,24 +275,20 @@ def main() -> int:
     conn.close()
 
     # Save segment_tokens_index.json
-    tokens_index_path.write_text(json.dumps(tokens_index, ensure_ascii=False), encoding="utf-8")
+    atomic_write_json(tokens_index_path, tokens_index, indent=None)
 
-    # Pack into single-read batches: <= 39,500 UTF-8 bytes and < 350 lines (1 line per maamar or compact multi-line)
-    # Using separators=(",", ":") per maamar on its own line keeps each batch ~2-8 lines total AND <= 39,500 bytes!
     def serialize_batch(items: list[dict[str, Any]]) -> str:
         if not items:
             return "[]"
         inner = ",\n".join(json.dumps(it, ensure_ascii=False, separators=(",", ":")) for it in items)
         return f"[\n{inner}\n]\n"
 
-    # Wait: if any single large maamar exceeds MAX_BATCH_BYTES (let's check!), split that maamar across its segments!
     expanded_units: list[dict[str, Any]] = []
     for item in batch_items:
         one_bytes = len(serialize_batch([item]).encode("utf-8"))
         if one_bytes <= MAX_BATCH_BYTES - 500:
             expanded_units.append(item)
         else:
-            # Split maamar into segment chunks under limit
             cur_segs: list[dict[str, Any]] = []
             for s in item["segs"]:
                 cand = {"id": item["id"], "oa": item["oa"], "segs": cur_segs + [s]}
@@ -305,35 +300,27 @@ def main() -> int:
             if cur_segs:
                 expanded_units.append({"id": item["id"], "oa": item["oa"], "segs": cur_segs})
 
-    cur_batch: list[dict[str, Any]] = []
-    batch_num = 0
+    batches = pack_batches(
+        expanded_units,
+        target_bytes=MAX_BATCH_BYTES,
+        max_bytes=44_000,
+        hard_cap_bytes=46_080,
+        serializer=serialize_batch,
+        min_tail_items=1,
+        max_lines=MAX_BATCH_LINES,
+    )
+    batch_num = len(batches)
     max_b_bytes = 0
     max_b_lines = 0
-
-    for unit in expanded_units:
-        cand_str = serialize_batch(cur_batch + [unit])
-        cand_bytes = len(cand_str.encode("utf-8"))
-        cand_lines = cand_str.count("\n") + 1
-        if cur_batch and (cand_bytes > MAX_BATCH_BYTES or cand_lines > MAX_BATCH_LINES):
-            batch_num += 1
-            out_str = serialize_batch(cur_batch)
-            b_bytes = len(out_str.encode("utf-8"))
-            b_lines = out_str.count("\n") + 1
-            max_b_bytes = max(max_b_bytes, b_bytes)
-            max_b_lines = max(max_b_lines, b_lines)
-            (batches_dir / f"cbatch_{batch_num:02d}.json").write_text(out_str, encoding="utf-8")
-            cur_batch = [unit]
-        else:
-            cur_batch.append(unit)
-
-    if cur_batch:
-        batch_num += 1
-        out_str = serialize_batch(cur_batch)
+    for idx_b, b_items in enumerate(batches, 1):
+        out_str = serialize_batch(b_items)
         b_bytes = len(out_str.encode("utf-8"))
         b_lines = out_str.count("\n") + 1
         max_b_bytes = max(max_b_bytes, b_bytes)
         max_b_lines = max(max_b_lines, b_lines)
-        (batches_dir / f"cbatch_{batch_num:02d}.json").write_text(out_str, encoding="utf-8")
+        from smlib.io import atomic_write_text
+
+        atomic_write_text(batches_dir / f"cbatch_{idx_b:02d}.json", out_str)
 
     print(
         f"Prepared {batch_num} batches in {time.time() - t0:.1f}s | "

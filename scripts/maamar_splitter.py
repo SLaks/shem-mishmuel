@@ -35,13 +35,13 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILL_SCRIPTS = ROOT / ".agents" / "skills" / "shem-mishmuel-pipeline" / "scripts"
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
-if str(SKILL_SCRIPTS) not in sys.path:
-    sys.path.insert(0, str(SKILL_SCRIPTS))
 
-from resolve_range import NODE_CATALOG  # noqa: E402
+from smlib.batching import pack_batches  # noqa: E402
+from smlib.blind import gate  # noqa: E402
+from smlib.catalog import CANONICAL_YEAR_HE, NODE_CATALOG, YEAR_MAP, era_for_year, section_title_he  # noqa: E402
+from smlib.io import atomic_write_json  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 
 RAW_DIR = ROOT / "local_db" / "sefaria_raw"
@@ -56,29 +56,6 @@ MAX_AUTHOR_BATCH_BYTES = 38_000
 
 HTML_RE = re.compile(r"<[^>]+>")
 BOLD_HEAD_RE = re.compile(r"^\s*<b>(.*?)</b>", re.DOTALL)
-
-CANONICAL_YEAR_HE: dict[int, str] = {
-    5670: 'תר"ע', 5671: 'תרע"א', 5672: 'תרע"ב', 5673: 'תרע"ג', 5674: 'תרע"ד',
-    5675: 'תרע"ה', 5676: 'תרע"ו', 5677: 'תרע"ז', 5678: 'תרע"ח', 5679: 'תרע"ט',
-    5680: 'תר"פ', 5681: 'תרפ"א', 5682: 'תרפ"ב', 5683: 'תרפ"ג', 5684: 'תרפ"ד',
-    5685: 'תרפ"ה', 5686: 'תרפ"ו',
-}
-
-YEAR_MAP: dict[str, int] = {
-    'תר"ע': 5670, 'עת"ר': 5670,
-    'תרע"א': 5671, 'תער"א': 5671,
-    'תרע"ב': 5672, 'תער"ב': 5672,
-    'תרע"ג': 5673, 'תער"ג': 5673,
-    'תרע"ד': 5674, 'תער"ד': 5674,
-    'תרע"ה': 5675, 'תער"ה': 5675,
-    'תרע"ו': 5676, 'תער"ו': 5676, 'תשרע"ו': 5676,
-    'תרע"ז': 5677, 'תער"ז': 5677,
-    'תרע"ח': 5678, 'תער"ח': 5678,
-    'תרע"ט': 5679, 'תער"ט': 5679, 'עטר"ת': 5679,
-    'תר"פ': 5680, 'תר"ף': 5680,
-    'תרפ"א': 5681, 'תרפ"ב': 5682, 'תרפ"ג': 5683,
-    'תרפ"ד': 5684, 'תרפ"ה': 5685, 'תרפ"ו': 5686,
-}
 
 CONTINUATION_OPEN_RE = re.compile(
     r"^(?:ו?נראה|ו?הנה|ו?בזה|ו?לפי|ו?לפ[\"״]ז|ו?ע[\"״]כ|ו?לכך|ו?יש\s+לומר|ו?י[\"״]ל|אמנם|אך|עוד|"
@@ -139,7 +116,7 @@ def parse_year_and_occasion(
         tags.append("erev_shabbos")
     if any(k in s_norm for k in ("סעודה שלישית", "סעודתא שלישית", 'סע"ש', "מנחה בשבת")):
         tags.append("seuda_shlishit")
-    if "מילה" in s_norm or "ברית" in s_norm and "במילה" in s_norm:
+    if ("ברית מילה" in s_norm) or ("ברית" in s_norm and "מילה" in s_norm) or ("למילה" in s_norm) or ("במילה" in s_norm):
         tags.append("brit_milah")
     if "מברכין" in s_norm or "מברכים" in s_norm:
         tags.append("shabbos_mevarchim")
@@ -181,7 +158,7 @@ def parse_year_and_occasion(
         for d_idx, d_let in enumerate(["א", "ב", "ג", "ד", "ה", "ו", "ז"], 1):
             if re.search(rf"(?:ליל|יום)\s+{d_let}['׳]\s*ד?סוכות", s_norm):
                 tags.append(f"day_{d_idx}_sukkot")
-    if any(k in s_norm for k in ("הושענא רבה", 'הו"ר')) or section_id == "hoshana-rabba":
+    if any(k in s_norm for k in ("הושענא רבה", 'הו"ר')) or section_id == "hoshana-rabbah":
         tags.append("hoshana_rabba")
     if any(k in s_norm for k in ("שמיני עצרת", 'שמע"צ')):
         tags.append("shemini_atzeret")
@@ -217,7 +194,7 @@ def parse_year_and_occasion(
 
     # Pesach, Sefirah, Shavuot, Bein HaMetzarim & Nechemta
     if "שבת הגדול" in s_norm:
-        tags.append("shabbos_hagadol")
+        tags.append("shabbat_hagadol")
     if any(k in s_norm for k in ("ערב פסח", 'ע"פ')):
         tags.append("erev_pesach")
     if any(k in s_norm for k in ("שביעי של פסח", "שש\"פ", "ליל ז' דפסח")):
@@ -226,7 +203,7 @@ def parse_year_and_occasion(
         tags.append("acharon_shel_pesach")
     if "פסח שני" in s_norm:
         tags.append("pesach_sheni")
-    elif any(k in s_norm for k in ("ליל התקדש", "סדר", "פסח", "ליל א' דפסח")) or section_id == "passover":
+    elif any(k in s_norm for k in ("ליל התקדש", "סדר", "פסח", "ליל א' דפסח")) or section_id == "pesach":
         tags.append("pesach")
         if "חול המועד" in s_norm or 'חוה"מ' in s_norm or 'וש"ח' in s_norm:
             tags.append("chol_hamoed_pesach")
@@ -239,11 +216,11 @@ def parse_year_and_occasion(
     if any(k in s_norm for k in ('י"ז בתמוז', "שבעה עשר בתמוז")):
         tags.append("shiva_asar_betammuz")
     if "שבת חזון" in s_norm:
-        tags.append("shabbos_chazon")
+        tags.append("shabbat_chazon")
     if any(k in s_norm for k in ("תשעה באב", "ט' באב")):
         tags.append("tisha_bav")
-    if "שבת נחמו" in s_norm or section_id == "vaetchanan" and "נחמו" in s_norm:
-        tags.append("shabbos_nachamu")
+    if "שבת נחמו" in s_norm or (section_id == "vaeschanan" and "נחמו" in s_norm):
+        tags.append("shabbat_nachamu")
     if any(k in s_norm for k in ('ט"ו באב', "חמשה עשר באב")):
         tags.append("tu_bav")
 
@@ -252,14 +229,6 @@ def parse_year_and_occasion(
 
     lbl = seg1.strip().rstrip(":.") if len(seg1.strip()) <= 52 else f"שנת {yr_he}"
     return (yr_he, yr_num), {"tags": sorted(set(tags)), "label_he": lbl}
-
-
-def era_for_year(yr_num: int) -> tuple[str, str]:
-    if yr_num <= 5674:
-        return ("pre_wwi_sochatchov", 'לפני מלה"ע א׳ – סוכטשוב (תר"ע–תרע"ד)')
-    if yr_num <= 5678:
-        return ("wwi_refugee_lodz", 'שנות המלחמה העולמית – לודז׳ (תרע"ה–תרע"ח)')
-    return ("post_wwi_poland_otwock", 'לאחר המלחמה – פולין (תרע"ט–תרפ"ו)')
 
 
 def is_short_year_header(plain_seg: str) -> bool:
@@ -370,46 +339,22 @@ def _pack_batches_with_tail_merge(
     if not items:
         return 0
 
-    def _ser_len(arr: list[dict[str, Any]]) -> int:
-        return len(json.dumps(arr, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
-
-    batches: list[list[dict[str, Any]]] = []
-    cur: list[dict[str, Any]] = []
-    for it in items:
-        trial = cur + [it]
-        if cur and _ser_len(trial) > max_bytes:
-            batches.append(cur)
-            cur = [it]
-        else:
-            cur = trial
-    if cur:
-        batches.append(cur)
-
-    while len(batches) >= 2 and len(batches[-1]) <= min_tail:
-        merged = batches[-2] + batches[-1]
-        if _ser_len(merged) <= tail_merge_bytes:
-            batches[-2] = merged
-            batches.pop()
-            continue
-        mid = len(merged) // 2
-        if _ser_len(merged[:mid]) <= tail_merge_bytes and _ser_len(merged[mid:]) <= tail_merge_bytes:
-            batches[-2] = merged[:mid]
-            batches[-1] = merged[mid:]
-        break
-
+    batches = pack_batches(
+        items,
+        target_bytes=max_bytes,
+        max_bytes=tail_merge_bytes,
+        hard_cap_bytes=46_080,
+        min_tail_items=min_tail,
+    )
     for b_idx, batch in enumerate(batches, 1):
-        (out_dir / f"{prefix}_{b_idx:02d}.json").write_text(
-            json.dumps(batch, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
-        )
+        atomic_write_json(out_dir / f"{prefix}_{b_idx:02d}.json", batch, indent=None)
     return len(batches)
 
 
 def write_split_batches(run_dir: Path, chapter_records: list[dict[str, Any]]) -> tuple[int, int]:
     """Write `split_plan.json` and compact `split_batches/sbatch_XX.json` (<= 35 KB, tail-merged <= 44 KB)."""
     batches_dir = run_dir / "split_batches"
-    (run_dir / "split_plan.json").write_text(
-        json.dumps(chapter_records, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    atomic_write_json(run_dir / "split_plan.json", chapter_records)
 
     multi_items = []
     for rec in chapter_records:
@@ -657,31 +602,21 @@ def verify_split_outputs(run_dir: Path) -> int:
 
     if failed_items:
         retry_dir.mkdir(parents=True, exist_ok=True)
-        cur: list[dict[str, Any]] = []
+        retry_batches = pack_batches(
+            failed_items,
+            target_bytes=MAX_SPLIT_BATCH_BYTES,
+            max_bytes=44_000,
+            hard_cap_bytes=46_080,
+            min_tail_items=1,
+        )
         r_idx = 0
-        for fit in failed_items:
-            trial = cur + [fit]
-            if cur and len(json.dumps(trial, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > MAX_SPLIT_BATCH_BYTES:
-                r_idx += 1
-                (retry_dir / f"retry_sbatch_{r_idx:02d}.json").write_text(
-                    json.dumps(cur, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
-                )
-                cur = [fit]
-            else:
-                cur = trial
-        if cur:
-            r_idx += 1
-            (retry_dir / f"retry_sbatch_{r_idx:02d}.json").write_text(
-                json.dumps(cur, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
-            )
+        for r_idx, r_batch in enumerate(retry_batches, 1):
+            atomic_write_json(retry_dir / f"retry_sbatch_{r_idx:02d}.json", r_batch, indent=None)
         print(f"SPLIT CHECK FAILED: {len(failed_items)} chapter(s) failed -> {retry_dir} ({r_idx} batch(es))")
         return 2
 
     out_path = run_dir / "split_chapters.json"
-    out_path.write_text(
-        json.dumps({"chapters": list(final_chapters.values())}, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
+    atomic_write_json(out_path, {"chapters": list(final_chapters.values())})
     tot_maamarim = sum(len(c["groups"]) for c in final_chapters.values())
     print(f"SPLIT CHECK PASSED: {len(final_chapters)} chapters -> {tot_maamarim} cohesive maamarim -> {out_path}")
     return 0
@@ -772,7 +707,7 @@ def cmd_apply_run(run_dir: Path) -> int:
             })
 
     out_path = run_dir / "split_units.json"
-    out_path.write_text(json.dumps({"units": units}, ensure_ascii=False, indent=2), encoding="utf-8")
+    atomic_write_json(out_path, {"units": units})
     print(f"Built {len(units)} split maamar unit(s) from {len(chapters)} chapter(s) -> {out_path}")
     return 0
 
@@ -983,10 +918,7 @@ def cmd_apply_existing(run_dir: Path) -> int:
             }
             migrated_shards[new_mid] = new_doc
             sec_out_dir = migrated_dir / sec_id
-            sec_out_dir.mkdir(parents=True, exist_ok=True)
-            (sec_out_dir / f"{new_mid}.json").write_text(
-                json.dumps(new_doc, ensure_ascii=False, indent=2), encoding="utf-8"
-            )
+            atomic_write_json(sec_out_dir / f"{new_mid}.json", new_doc)
 
             # Prepare Option C authoring item (`full` for split child maamarim, `delta_gloss` for unsplit 1-group chapters)
             author_mode = "full" if ch_cnt > 1 else "delta_gloss"
@@ -1015,7 +947,7 @@ def cmd_apply_existing(run_dir: Path) -> int:
                 batch_it: dict[str, Any] = {
                     "id": new_mid,
                     "mode": "full",
-                    "sec": "פרשת וישב" if sec_id == "vayeshev" else "חנוכה",
+                    "sec": section_title_he(sec_id),
                     "yr": rec["year"]["hebrew"],
                     "occ": rec["occ_label"],
                     "segs": segs_for_llm,
@@ -1048,12 +980,19 @@ def cmd_apply_existing(run_dir: Path) -> int:
                 "candidate_parallels": [],
             })
 
-    # Assert 100% lossless preservation of all 504 contextual RT overrides & all 635 segments
-    assert len(new_rt_ov) == len(old_rt_ov), (
-        f"RT override count mismatch: migrated {len(new_rt_ov)} != original {len(old_rt_ov)}!"
+    # Enforce 100% lossless preservation of all contextual RT overrides & segments (survives python -O)
+    gate(
+        len(new_rt_ov) == len(old_rt_ov),
+        "maamar_splitter",
+        "rt_override_count_mismatch",
+        f"RT override count mismatch: migrated {len(new_rt_ov)} != original {len(old_rt_ov)}!",
     )
-    assert len(seg_migration_map) == sum(len(d["segments"]) for d in old_shards_by_mid.values()), (
-        "Migrated segment count does not match original segment count!"
+    orig_seg_total = sum(len(d["segments"]) for d in old_shards_by_mid.values())
+    gate(
+        len(seg_migration_map) == orig_seg_total,
+        "maamar_splitter",
+        "segment_count_mismatch",
+        f"Migrated segment count ({len(seg_migration_map)}) does not match original ({orig_seg_total})!",
     )
 
     # Remap themes.json pathways to exact child maamarim using anchor & distinctive angle similarity
@@ -1082,30 +1021,20 @@ def cmd_apply_existing(run_dir: Path) -> int:
                         best_c = cmid
                 step["maamar_id"] = best_c
 
-    (run_dir / "migration_map.json").write_text(
-        json.dumps(
-            {
-                "old_to_new_mids": dict(old_to_new_mids),
-                "segments_by_sref": seg_migration_map,
-                "migrated_sections": sorted({d["section_id"] for d in migrated_shards.values()}),
-            },
-            ensure_ascii=False,
-            indent=2,
-        ),
-        encoding="utf-8",
+    atomic_write_json(
+        run_dir / "migration_map.json",
+        {
+            "old_to_new_mids": dict(old_to_new_mids),
+            "segments_by_sref": seg_migration_map,
+            "migrated_sections": sorted({d["section_id"] for d in migrated_shards.values()}),
+        },
     )
     rt_out = dict(rt_doc)
     rt_out["count"] = len(new_rt_ov)
     rt_out["overrides"] = new_rt_ov
-    (run_dir / "migrated_rt_overrides.json").write_text(
-        json.dumps(rt_out, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-    (run_dir / "migrated_themes.json").write_text(
-        json.dumps(new_themes, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-    (run_dir / "deterministic_packets.json").write_text(
-        json.dumps(full_packets_meta, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    atomic_write_json(run_dir / "migrated_rt_overrides.json", rt_out)
+    atomic_write_json(run_dir / "migrated_themes.json", new_themes)
+    atomic_write_json(run_dir / "deterministic_packets.json", full_packets_meta)
 
     # Pack separated existing_option_c_batches/batch_full_XX.json (inherit) & batch_delta_XX.json (flash)
     batches_dir = run_dir / "existing_option_c_batches"

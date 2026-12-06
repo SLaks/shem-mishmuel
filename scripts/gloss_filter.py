@@ -10,9 +10,19 @@ repeating the exact same glossed phrase within a single maamar.
 from __future__ import annotations
 
 import re
+import sys
+from pathlib import Path
 from typing import Any
 
-NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
+_SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS_DIR))
+
+from smlib import hebrew_text as ht  # noqa: E402
+
+# Nikud/cantillation marks only (maqaf, paseq, sof pasuq, nun hafukha are preserved and then
+# turned into word separators by NON_HEB_RE, instead of gluing maqaf-joined words together).
+NIKUD_RE = ht.DIACRITICS_RE
 NON_HEB_RE = re.compile(r"[^\u05D0-\u05EA\s]")
 PAREN_CONTENT_RE = re.compile(r"\(([^)]+)\)")
 PAREN_STRIP_RE = re.compile(r"\([^)]*\)")
@@ -29,7 +39,8 @@ GERSHAYIM_CHARS: tuple[str, ...] = ('"', "״")
 
 
 def strip_nikud(text: str) -> str:
-    return NIKUD_RE.sub("", text)
+    """Legacy name: thin wrapper over `smlib.hebrew_text.strip_diacritics` (keeps maqaf)."""
+    return ht.strip_diacritics(text)
 
 
 def _norm_words(text: str) -> list[str]:

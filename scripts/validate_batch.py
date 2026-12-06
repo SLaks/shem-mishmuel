@@ -25,32 +25,14 @@ if str(SCRIPTS_DIR) not in sys.path:
 import gloss_filter as gf  # noqa: E402
 import nikud_aligner as na  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
+from smlib.catalog import VALID_RELS, VALID_ROLES  # noqa: E402
+from smlib.hebrew_text import DIACRITICS_RE  # noqa: E402
 
-NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
+NIKUD_RE = DIACRITICS_RE
 ASCII_ALPHA_RE = re.compile(r"[A-Za-z]")
 HEB_CHAR_RE = re.compile(r"[\u05D0-\u05EA]")
 
-VALID_ROLES = {
-    "year_header",
-    "opening_quote",
-    "kushya",
-    "mashal",
-    "yesod",
-    "diyuk",
-    "development",
-    "tirutz",
-    "avodah_application",
-    "chasima",
-}
-VALID_RELS = {
-    "lineage_root",
-    "parallel_synthesis",
-    "complementary_angle",
-    "dialectical_contrast",
-    "shared_mashal",
-    "halachic_bridge",
-    "self_cross_reference",
-}
+VALID_MODES = {"direct_quote", "paraphrase", "explicit_locus", "implicit_allusion", "composite_quote"}
 FORBIDDEN_BIUR_KEYS = ("b", "w", "biur_he", "elucidation_woven_he")
 
 
@@ -716,9 +698,118 @@ def validate_nikud_homograph(in_items: list[Any], out_items: list[Any]) -> tuple
     return len(exp_by_id), errors, warnings
 
 
+def validate_cbatch(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    exp_by_id = {str(it["id"]): it for it in in_items if isinstance(it, dict) and it.get("id")}
+    out_by_id = _check_id_parity(list(exp_by_id.keys()), out_items, lambda x: x.get("id") or x.get("maamar_id"), "cbatch", errors)
+
+    for mid, src in exp_by_id.items():
+        out = out_by_id.get(mid)
+        if not out:
+            continue
+        in_segs = {int(s["s"]): s for s in src.get("segs", []) if isinstance(s, dict) and _is_int(s.get("s"))}
+        raw_out_segs = out.get("segs")
+        if not isinstance(raw_out_segs, list):
+            errors.append(f"[{mid}] Missing 'segs' list")
+            continue
+        out_segs: dict[int, dict[str, Any]] = {}
+        for os_obj in raw_out_segs:
+            if not isinstance(os_obj, dict) or not _is_int(os_obj.get("s")):
+                errors.append(f"[{mid}] Segment entry must be dict with int 's'")
+                continue
+            s_idx = int(os_obj["s"])
+            if s_idx in out_segs:
+                errors.append(f"[{mid}] Duplicate seg {s_idx}")
+                continue
+            out_segs[s_idx] = os_obj
+
+        missing_s = sorted(set(in_segs) - set(out_segs))
+        extra_s = sorted(set(out_segs) - set(in_segs))
+        if missing_s:
+            errors.append(f"[{mid}] Missing segs: {missing_s}")
+        if extra_s:
+            errors.append(f"[{mid}] Extra segs: {extra_s}")
+
+        for s_idx, src_s in in_segs.items():
+            o_s = out_segs.get(s_idx)
+            if not o_s:
+                continue
+            cits = o_s.get("cits")
+            if not isinstance(cits, list):
+                errors.append(f"[{mid}:{s_idx}] Missing 'cits' array")
+                continue
+            max_w = max(0, int(src_s.get("wc") or len(str(src_s.get("w", "")).split())) - 1)
+            for ci, cit in enumerate(cits):
+                if not isinstance(cit, dict):
+                    errors.append(f"[{mid}:{s_idx}] cit[{ci}] must be a dict")
+                    continue
+                w_rng = cit.get("w")
+                if (
+                    not isinstance(w_rng, list)
+                    or len(w_rng) != 2
+                    or not (_is_int(w_rng[0]) and _is_int(w_rng[1]))
+                    or w_rng[0] < 0
+                    or w_rng[1] < w_rng[0]
+                    or w_rng[1] > max_w
+                ):
+                    errors.append(f"[{mid}:{s_idx}] cit[{ci}] invalid word span w={w_rng!r} (max {max_w})")
+                sref = str(cit.get("sref") or "").strip()
+                if not sref:
+                    errors.append(f"[{mid}:{s_idx}] cit[{ci}] empty sref")
+                cmode = cit.get("m") or "paraphrase"
+                if cmode not in VALID_MODES:
+                    errors.append(f"[{mid}:{s_idx}] cit[{ci}] invalid mode {cmode!r}")
+
+    return len(exp_by_id), errors, warnings
+
+
+def validate_rtbatch(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    corrupt_substrings = (
+        "האמר רבי",
+        "לבעולם",
+        "הרבי משה",
+        "ברבי שלמה",
+        "המורנו הרב",
+        "במורנו הרב",
+    )
+    exp_by_id = {str(it["item_id"]): it for it in in_items if isinstance(it, dict) and it.get("item_id")}
+    out_by_id = _check_id_parity(
+        list(exp_by_id.keys()),
+        out_items,
+        lambda x: x.get("item_id") or x.get("id"),
+        "rtbatch",
+        errors,
+    )
+
+    for iid, src in exp_by_id.items():
+        ans = out_by_id.get(iid)
+        if not ans:
+            continue
+        exp = str(ans.get("expanded_he") or ans.get("exp") or "").strip()
+        if not exp:
+            errors.append(f"[{iid}] Blank expanded_he")
+            continue
+        if "/" in exp and "דפוס:" not in exp:
+            errors.append(f"[{iid}] Ambiguous slash in expanded_he: {exp!r}")
+        if any(bad in exp for bad in corrupt_substrings):
+            errors.append(f"[{iid}] Corrupt expansion substring in {exp!r}")
+        if ASCII_ALPHA_RE.search(exp) or not HEB_CHAR_RE.search(exp):
+            errors.append(f"[{iid}] Non-Hebrew or ASCII expanded_he: {exp!r}")
+        allowed = [str(x).strip() for x in (src.get("allowed_options") or []) if str(x).strip()]
+        if allowed and exp not in allowed and "דפוס:" not in exp:
+            errors.append(f"[{iid}] expanded_he {exp!r} not in allowed_options {allowed!r}")
+
+    return len(exp_by_id), errors, warnings
+
+
 VALIDATORS = {
     "split": (validate_split, None),
     "option_c": (validate_option_c, None),
+    "cbatch": (validate_cbatch, None),
+    "rtbatch": (validate_rtbatch, "items"),
     "parallel": (validate_parallel, None),
     "parallel_blind": (validate_parallel_blind, "verdicts"),
     "blind": (validate_blind, "verdicts"),

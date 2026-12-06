@@ -30,14 +30,22 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[4]
+SCRIPTS_DIR = ROOT / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from smlib.batching import derive_run_seed  # noqa: E402
+from smlib.hebrew_text import DIACRITICS_RE, HTML_TAG_RE, clean_html, strip_diacritics  # noqa: E402
+from smlib.io import atomic_write_json  # noqa: E402
+
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 MAX_BLIND_BYTES = 42_000
 MAX_BLIND_TAIL_MERGE_BYTES = 44_800
 MAX_BLIND_ITEMS = 30
 MIN_TAIL_ITEMS = 6
 
-NIKUD_TAAMIM_RE = re.compile(r"[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4-\u05C7]")
-HTML_RE = re.compile(r"<[^>]+>")
+NIKUD_TAAMIM_RE = DIACRITICS_RE
+HTML_RE = HTML_TAG_RE
 
 
 def sha256_str(s: str) -> str:
@@ -45,9 +53,9 @@ def sha256_str(s: str) -> str:
 
 
 def clean_for_blind_llm(text: str, preserve_masora: bool = False) -> str:
-    t = HTML_RE.sub("", text).replace("&nbsp;", " ").replace("&thinsp;", " ")
+    t = clean_html(text)
     if not preserve_masora:
-        t = NIKUD_TAAMIM_RE.sub("", t)
+        t = strip_diacritics(t)
     return re.sub(r"\s+", " ", t).strip()
 
 
@@ -207,7 +215,7 @@ def main() -> int:
             )
 
     # 3. Inject >= 12% Multi-Stream Negative Canary Decoys (min 2 when blind items > 0)
-    rng = random.Random(613)
+    rng = random.Random(derive_run_seed(run_dir.name, "blind"))
     all_par_targets = [
         (sref, clean_for_blind_llm(txt)[:480])
         for sref, txt in decoy_stream_rows
@@ -290,20 +298,16 @@ def main() -> int:
 
     chunk_idx = len(chunks)
     for idx_c, chunk in enumerate(chunks, 1):
-        (blind_dir / f"blind_{idx_c:02d}.json").write_text(_env_ser(chunk), encoding="utf-8")
+        atomic_write_json(blind_dir / f"blind_{idx_c:02d}.json", chunk, indent=None)
 
     key_out = run_dir / "blind_internal_key.json"
-    key_out.write_text(
-        json.dumps(
-            {
-                "gate0_rejects": gate0_rejects,
-                "deterministic_audits": det_audits,
-                "internal_mapping": internal_mapping,
-            },
-            ensure_ascii=False,
-            indent=2,
-        ),
-        encoding="utf-8",
+    atomic_write_json(
+        key_out,
+        {
+            "gate0_rejects": gate0_rejects,
+            "deterministic_audits": det_audits,
+            "internal_mapping": internal_mapping,
+        },
     )
 
     print(

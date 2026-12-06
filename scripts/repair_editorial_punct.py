@@ -20,11 +20,9 @@ Applies in canonical order:
 from __future__ import annotations
 
 import argparse
-import importlib.util
 import json
 import sqlite3
 import sys
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -37,16 +35,8 @@ import citation_chain_builder as ccb  # noqa: E402
 import merge_extracted_citations as mec  # noqa: E402
 import repair_nikud_and_homographs as rnh  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
-import unresolved_sources_store as uss  # noqa: E402
-
-
-def _load_merge_vag() -> Any:
-    spec = importlib.util.spec_from_file_location("merge_vague_citations", SCRIPTS_DIR / "merge_vague_citations.py")
-    assert spec and spec.loader
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules["merge_vague_citations"] = mod
-    spec.loader.exec_module(mod)
-    return mod
+from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
+from smlib.io import atomic_write_json  # noqa: E402
 
 
 DATA_DIR = ROOT / "data"
@@ -59,7 +49,6 @@ SQLITE_PATH = ROOT / "local_db" / "sefaria.sqlite"
 
 
 def run_repair(rebuild_indexes: bool = True) -> int:
-    MERGE_VAG = _load_merge_vag()
     conn = sqlite3.connect(str(SQLITE_PATH))
     cur = conn.cursor()
     lic_resolver = slr.SourceLicenseResolver()
@@ -68,7 +57,7 @@ def run_repair(rebuild_indexes: bool = True) -> int:
     audits_by_id: dict[str, dict[str, Any]] = {a["audit_id"]: a for a in audits_doc["audits"]}
 
     shard_docs: dict[str, dict[str, Any]] = {}
-    shard_paths: dict[str, Path] = {}
+    changed_shard_writes: list[tuple[Path, dict[str, Any]]] = []
     changed_shards = 0
     punct_segs_repaired = 0
     iv_before = 0
@@ -77,7 +66,6 @@ def run_repair(rebuild_indexes: bool = True) -> int:
     for sp in sorted(SHARDS_DIR.rglob("*.json")):
         doc = json.loads(sp.read_text(encoding="utf-8"))
         mid = doc["maamar_id"]
-        shard_paths[mid] = sp
         shard_docs[mid] = doc
 
         iv_before += sum(1 for c in doc.get("citations", []) if c["citation_id"].startswith("cit-iv-"))
@@ -102,42 +90,16 @@ def run_repair(rebuild_indexes: bool = True) -> int:
         ch_nk = rnh.apply_post_merge_overlay_to_doc(doc, cur)
         if ch_cit or ch_punct or ch_lic or ch_nk:
             changed_shards += 1
-            sp.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+            changed_shard_writes.append((sp, doc))
 
     conn.close()
 
     if rebuild_indexes:
-        det_total = 0
-        blind_total = 0
-        unconf_total = 0
-        cit_count_by_mid: dict[str, int] = {}
-        used_cit_aids: set[str] = set()
-        for mid, doc in sorted(shard_docs.items()):
-            cits = doc.get("citations") or []
-            cit_count_by_mid[mid] = len(cits)
-            for c in cits:
-                used_cit_aids.add(c["verification"]["audit_id"])
-                st = c["verification"]["status"]
-                if st == "unconfirmed_marked_circle" or c.get("source_text_available") is False:
-                    unconf_total += 1
-                elif c["verification"]["method"] == "deterministic_ngram":
-                    det_total += 1
-                else:
-                    blind_total += 1
-
-        toc_doc = json.loads(TOC_PATH.read_text(encoding="utf-8"))
-        for vol in toc_doc["volumes"]:
-            for sec in vol["sections"]:
-                for yr in sec["years"]:
-                    for m_entry in yr["maamarim"]:
-                        m_entry["stats"]["citation_count"] = cit_count_by_mid[m_entry["maamar_id"]]
-        TOC_PATH.write_text(json.dumps(toc_doc, ensure_ascii=False, indent=2), encoding="utf-8")
-
-        sources_doc = MERGE_VAG.rebuild_sources_index(shard_docs)
-        SOURCES_PATH.write_text(json.dumps(sources_doc, ensure_ascii=False, indent=2), encoding="utf-8")
-        uss.rebuild_unresolved_sources_from_shards(shard_docs)
-
-        # Keep non-citation audits, canary audits, and all citation audits referenced by shards
+        used_cit_aids = {
+            c["verification"]["audit_id"]
+            for d in shard_docs.values()
+            for c in d.get("citations") or []
+        }
         kept_audits = [
             a
             for aid, a in sorted(audits_by_id.items())
@@ -146,16 +108,17 @@ def run_repair(rebuild_indexes: bool = True) -> int:
             or aid in used_cit_aids
         ]
         audits_doc["audits"] = kept_audits
-        AUDITS_PATH.write_text(json.dumps(audits_doc, ensure_ascii=False, indent=2), encoding="utf-8")
-
-        manifest_doc = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-        manifest_doc["generated_at"] = datetime.now(timezone.utc).isoformat()
-        manifest_doc.setdefault("provenance", {})["source_licenses"] = slr.build_manifest_source_licenses(shard_docs)
-        vs = manifest_doc["verification_summary"]
-        vs["citations_verified_deterministic"] = det_total
-        vs["citations_verified_blind_agent"] = blind_total
-        vs["citations_unconfirmed_marked"] = unconf_total
-        MANIFEST_PATH.write_text(json.dumps(manifest_doc, ensure_ascii=False, indent=2), encoding="utf-8")
+        rebuild_and_commit_corpus_indexes(
+            data_dir=DATA_DIR,
+            shard_docs=shard_docs,
+            changed_shard_writes=changed_shard_writes,
+            audits_doc=audits_doc,
+            verify_citation_audits=True,
+            stage="repair_editorial_punct",
+        )
+    else:
+        for sp, doc in changed_shard_writes:
+            atomic_write_json(sp, doc)
 
     print(
         f"Deterministic repair complete: {changed_shards}/{len(shard_docs)} shards updated, "

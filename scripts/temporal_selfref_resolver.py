@@ -29,22 +29,24 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = ROOT / "scripts"
-SKILL_SCRIPTS = ROOT / ".agents" / "skills" / "shem-mishmuel-pipeline" / "scripts"
-for _p in (SCRIPTS_DIR, SKILL_SCRIPTS):
-    if str(_p) not in sys.path:
-        sys.path.insert(0, str(_p))
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
 
-from resolve_range import NODE_CATALOG  # noqa: E402
 import citation_zone_matcher as czm  # noqa: E402
+from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
+from smlib.blind import enforce_canary_gate  # noqa: E402
+from smlib.catalog import NODE_CATALOG  # noqa: E402
+from smlib.hebrew_text import DIACRITICS_RE  # noqa: E402
+from smlib.io import atomic_write_json  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
 LOCAL_DB = ROOT / "local_db"
+LOGS_DIR = LOCAL_DB / "logs"
 SQLITE_PATH = LOCAL_DB / "sefaria.sqlite"
-DEFAULT_RUN_DIR = LOCAL_DB / "runs" / "selfref_159"
 MAX_BATCH_BYTES = 41_500
 
-_NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
+_NIKUD_RE = DIACRITICS_RE
 _PUNCT_RE = re.compile(r"[^א-ת0-9\s]+")
 
 # Chronological Yom Tov / Moed predecessor map spanning all 68 Shem MiShmuel sections
@@ -710,7 +712,7 @@ def prepare_inline_selfref_candidates(run_dir: Path, use_dense: bool = True) -> 
                 candidates_out.append(item)
 
     con.close()
-    (run_dir / "selfref_candidates.json").write_text(json.dumps({"items": candidates_out}, ensure_ascii=False, indent=2), encoding="utf-8")
+    atomic_write_json(run_dir / "selfref_candidates.json", {"items": candidates_out})
     print(f"Extracted {len(candidates_out)} self-reference candidates -> {run_dir / 'selfref_candidates.json'}")
     return 0
 
@@ -743,7 +745,7 @@ def _resolve_target_shard(
     return None, None
 
 
-def prepare_selfref_blind(run_dir: Path, canary_seed: int = 77) -> int:
+def prepare_selfref_blind(run_dir: Path, canary_seed: int | None = None) -> int:
     cand_doc = json.loads((run_dir / "selfref_candidates.json").read_text(encoding="utf-8"))
     items = cand_doc.get("items", [])
     shards, _ = _load_assembled_map()
@@ -756,7 +758,8 @@ def prepare_selfref_blind(run_dir: Path, canary_seed: int = 77) -> int:
     for f in blind_dir.glob("*.json"):
         f.unlink()
 
-    rng = random.Random(canary_seed)
+    seed = canary_seed if canary_seed is not None else derive_run_seed(run_dir.name, "selfref_blind")
+    rng = random.Random(seed)
     blind_meta: dict[str, dict[str, Any]] = {}
     blind_items: list[dict[str, Any]] = []
     seq = 0
@@ -790,22 +793,11 @@ def prepare_selfref_blind(run_dir: Path, canary_seed: int = 77) -> int:
                 })
 
     rng.shuffle(blind_items)
-    (run_dir / "selfref_blind_key.json").write_text(json.dumps({"blind_items_meta": blind_meta}, ensure_ascii=False, indent=2), encoding="utf-8")
+    atomic_write_json(run_dir / "selfref_blind_key.json", {"blind_items_meta": blind_meta})
 
-    batches: list[list[dict[str, Any]]] = []
-    cur_b: list[dict[str, Any]] = []
-    for bi in blind_items:
-        trial = cur_b + [bi]
-        if cur_b and len(json.dumps(trial, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > MAX_BATCH_BYTES:
-            batches.append(cur_b)
-            cur_b = [bi]
-        else:
-            cur_b = trial
-    if cur_b:
-        batches.append(cur_b)
-
+    batches = pack_batches(blind_items, target_bytes=MAX_BATCH_BYTES, max_bytes=44_800, min_tail_items=2)
     for b_idx, b in enumerate(batches, 1):
-        (blind_dir / f"srbbatch_{b_idx:02d}.json").write_text(json.dumps(b, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        atomic_write_json(blind_dir / f"srbbatch_{b_idx:02d}.json", b, indent=None)
 
     print(f"Prepared {len(blind_items)} self-ref blind pairs ({sum(1 for m in blind_meta.values() if m['is_canary'])} canaries) -> {len(batches)} batches")
     return 0
@@ -827,8 +819,13 @@ def merge_selfref_verdicts(run_dir: Path) -> int:
 
     canary_bids = [bid for bid, m in blind_meta.items() if m["is_canary"]]
     false_acc = [bid for bid in canary_bids if verdicts.get(bid, {}).get("verdict") == "accepted"]
-    rate = len(false_acc) / max(1, len(canary_bids))
-    assert rate < 0.03, f"ABORTED: selfref canary false-acceptance {len(false_acc)}/{len(canary_bids)} ({rate:.2%}) >= 3%!"
+    enforce_canary_gate(
+        len(canary_bids),
+        len(false_acc),
+        max_rate=0.03,
+        stage="selfref_blind_merge",
+        log_path=LOGS_DIR / "pipeline_issues.jsonl",
+    )
 
     shards, _ = _load_assembled_map()
     by_mid: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -904,7 +901,7 @@ def merge_selfref_verdicts(run_dir: Path) -> int:
             doc["self_refs"] = srefs
         else:
             doc.pop("self_refs", None)
-        sp.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(sp, doc)
 
     print(f"Merged self_refs across {len(shards)} shards: accepted={accepted}, rejected={rejected}, canaries_rejected={len(canary_bids)}")
     return 0
@@ -916,7 +913,7 @@ def main() -> int:
     ap.add_argument("--prepare-blind", action="store_true")
     ap.add_argument("--merge", action="store_true")
     ap.add_argument("--no-dense", action="store_true")
-    ap.add_argument("--run-dir", default=str(DEFAULT_RUN_DIR))
+    ap.add_argument("--run-dir", required=True, help="Explicit working directory under local_db/runs/<run_id>")
     args = ap.parse_args()
 
     run_dir = Path(args.run_dir)

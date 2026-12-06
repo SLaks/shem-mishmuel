@@ -30,6 +30,8 @@ import re
 import sqlite3
 import sys
 import time
+from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -38,10 +40,35 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+from smlib.hebrew_text import DIACRITICS_RE, HTML_TAG_RE, strip_diacritics  # noqa: E402
+from smlib.logging_utils import get_logger  # noqa: E402
+
+log = get_logger("semantic_embeddings")
+
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 REGISTRY_PATH = ROOT / "local_db" / "authority_cues_registry.json"
 MODEL_NAME = "intfloat/multilingual-e5-small"
 EMBED_DIM = 384
+
+
+@dataclass(frozen=True)
+class EmbeddingSearchConfig:
+    """Immutable configuration controlling E5 embedding encoding, storage, and dense search."""
+
+    model_name: str = MODEL_NAME
+    embed_dim: int = EMBED_DIM
+    chunk_words: int = 140
+    chunk_stride: int = 40
+    debias_alpha: float = 0.5
+    min_keep_debiased: float = 0.25
+    min_keep_raw: float = 0.72
+    dual_full_weight: float = 0.60
+    dual_thesis_weight: float = 0.40
+    block_size: int = 20_000
+    schema_version: str = "1"
+
+
+DEFAULT_CONFIG = EmbeddingSearchConfig()
 
 PRIORITY_CITATION_CORE_PREFIXES: tuple[str, ...] = (
     "Kuzari%",
@@ -84,8 +111,8 @@ PRIORITY_CITATION_CORE_PREFIXES: tuple[str, ...] = (
 )
 PRIORITY_CITATION_ZOHAR_PREFIXES: tuple[str, ...] = ("Zohar%",)
 
-HTML_RE = re.compile(r"<[^>]+>")
-NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
+HTML_RE = HTML_TAG_RE
+NIKUD_RE = DIACRITICS_RE
 WORK_CLEAN_RE = re.compile(r"[^a-zA-Z0-9\u05D0-\u05EA]+")
 _BOILERPLATE_RE = re.compile(
     r"(?:^|\s)(?:"
@@ -139,6 +166,99 @@ def ensure_embeddings_table(con: sqlite3.Connection) -> None:
             centroid BLOB NOT NULL
         )"""
     )
+    con.execute(
+        """CREATE TABLE IF NOT EXISTS embedding_meta (
+            key TEXT PRIMARY KEY,
+            value TEXT NOT NULL
+        )"""
+    )
+
+
+def _infer_existing_embed_dim(con: sqlite3.Connection) -> int | None:
+    for tbl in ("passage_embeddings", "passage_embeddings_chunks"):
+        has_tbl = con.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",
+            (tbl,),
+        ).fetchone()
+        if not has_tbl:
+            continue
+        row = con.execute(f"SELECT LENGTH(vec) FROM {tbl} LIMIT 1").fetchone()
+        if row and row[0]:
+            byte_len = int(row[0])
+            if byte_len % 2 != 0:
+                raise RuntimeError(f"Corrupt float16 vector length {byte_len} in {tbl}")
+            return byte_len // 2
+    return None
+
+
+def write_embedding_meta(
+    con: sqlite3.Connection,
+    *,
+    config: EmbeddingSearchConfig = DEFAULT_CONFIG,
+    detected_dim: int | None = None,
+) -> dict[str, str]:
+    ensure_embeddings_table(con)
+    dim_val = int(detected_dim if detected_dim is not None else config.embed_dim)
+    if dim_val != config.embed_dim:
+        raise RuntimeError(
+            f"Cannot write embedding_meta: SQLite vector dim {dim_val} != configured dim {config.embed_dim}"
+        )
+    rows = {
+        "model_name": config.model_name,
+        "embed_dim": str(dim_val),
+        "chunk_words": str(config.chunk_words),
+        "chunk_stride": str(config.chunk_stride),
+        "schema_version": config.schema_version,
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+    }
+    con.executemany(
+        "INSERT OR REPLACE INTO embedding_meta(key, value) VALUES (?, ?)",
+        list(rows.items()),
+    )
+    con.commit()
+    return rows
+
+
+def _validate_embedding_meta(
+    con: sqlite3.Connection,
+    *,
+    config: EmbeddingSearchConfig = DEFAULT_CONFIG,
+) -> None:
+    has_tbl = con.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='embedding_meta'"
+    ).fetchone()
+    if not has_tbl:
+        log.warning("embedding_meta table is absent in SQLite; run `python scripts/semantic_embeddings.py --sync-meta`.")
+        return
+    meta = {k: v for k, v in con.execute("SELECT key, value FROM embedding_meta").fetchall()}
+    if not meta:
+        log.warning("embedding_meta table is empty in SQLite; run `python scripts/semantic_embeddings.py --sync-meta`.")
+        return
+    db_model = meta.get("model_name")
+    if db_model and db_model != config.model_name:
+        raise RuntimeError(f"Embedding model mismatch: db={db_model!r} expected={config.model_name!r}")
+    db_dim_raw = meta.get("embed_dim")
+    if db_dim_raw is not None and int(db_dim_raw) != config.embed_dim:
+        raise RuntimeError(f"Embedding dimension mismatch: db={db_dim_raw!r} expected={config.embed_dim!r}")
+
+
+def cmd_sync_meta(config: EmbeddingSearchConfig = DEFAULT_CONFIG) -> int:
+    if not DB_PATH.exists():
+        print(f"Database not found: {DB_PATH}")
+        return 1
+    con = sqlite3.connect(str(DB_PATH))
+    try:
+        ensure_embeddings_table(con)
+        detected = _infer_existing_embed_dim(con)
+        rows = write_embedding_meta(con, config=config, detected_dim=detected)
+        print(
+            f"Synchronized embedding_meta in {DB_PATH}: "
+            f"model={rows['model_name']}, embed_dim={rows['embed_dim']}, "
+            f"chunk={rows['chunk_words']}/{rows['chunk_stride']}."
+        )
+    finally:
+        con.close()
+    return 0
 
 
 def has_embeddings(con: sqlite3.Connection) -> bool:
@@ -170,12 +290,12 @@ def clean_passage_text(
     s = re.sub(r"<br\s*/?>", " ", str(text or ""))
     s = HTML_RE.sub("", s)
     s = s.replace("&nbsp;", " ").replace("&thinsp;", " ")
-    s = NIKUD_RE.sub("", s)
+    s = strip_diacritics(s)
     if strip_boilerplate:
         s = _BOILERPLATE_RE.sub(" ", s)
     s = re.sub(r"\s+", " ", s).strip()
     if header_prefix:
-        hdr_clean = NIKUD_RE.sub("", header_prefix).strip()
+        hdr_clean = strip_diacritics(header_prefix).strip()
         if hdr_clean and not s.startswith(hdr_clean):
             s = f"{hdr_clean}: {s}"
     return s[:max_chars]
@@ -482,6 +602,7 @@ def cmd_build(batch_size: int = 64, max_ext_per_work: int = 1200, rebuild: bool 
     if not tasks:
         print("All eligible passages already embedded in passage_embeddings.", flush=True)
         compute_stream_centroids(con)
+        write_embedding_meta(con)
         con.close()
         return 0
 
@@ -541,11 +662,13 @@ def cmd_build(batch_size: int = 64, max_ext_per_work: int = 1200, rebuild: bool 
                     flush=True,
                 )
                 compute_stream_centroids(con)
+                write_embedding_meta(con)
                 con.close()
                 return 3
 
     con.commit()
     compute_stream_centroids(con)
+    write_embedding_meta(con)
     con.close()
     print(f"Completed embedding {done} chunks in {time.time() - t0:.1f}s.", flush=True)
     return 0
@@ -617,16 +740,18 @@ def search_dense_batch(
     top_k: int = 80,
     allowed_tables: tuple[str, ...] = ("segments", "external_segments"),
     exclude_refs_per_query: list[set[str]] | None = None,
-    debias_alpha: float = 0.5,
+    debias_alpha: float = DEFAULT_CONFIG.debias_alpha,
+    config: EmbeddingSearchConfig = DEFAULT_CONFIG,
 ) -> list[list[tuple[float, str, str, str, str]]]:
     """
-    Vectorized dense cosine search over SQLite `passage_embeddings_chunks` (falling back
-    to `passage_embeddings`) with stream-centroid debiasing (`alpha=0.5`) and external dedup.
+    Vectorized dense cosine search over SQLite `passage_embeddings_chunks` (UNION ALL unchunked
+    rows from `passage_embeddings`) with stream-centroid debiasing and external dedup.
     """
     np, _torch, _st = _import_ml()
     if query_vecs is None or len(query_vecs) == 0 or not has_embeddings(con):
         return [[] for _ in range(len(query_vecs) if query_vecs is not None else 0)]
 
+    _validate_embedding_meta(con, config=config)
     nq = len(query_vecs)
     q_mat = np.asarray(query_vecs, dtype=np.float32)
     centroids = _load_centroids_map(con)
@@ -637,26 +762,43 @@ def search_dense_batch(
     if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments_meta'").fetchone():
         dup_ext_refs = {r[0] for r in con.execute("SELECT ext_ref FROM external_segments_meta WHERE is_duplicate = 1")}
 
-    use_table = "passage_embeddings_chunks" if has_chunk_embeddings(con) else "passage_embeddings"
     placeholders = ",".join("?" for _ in allowed_tables)
-    cur = con.execute(
-        f"SELECT source_table, ref_key, stream, work_key, vec FROM {use_table} WHERE source_table IN ({placeholders})",
-        allowed_tables,
-    )
+    if has_chunk_embeddings(con):
+        sql = f"""
+            SELECT source_table, ref_key, stream, work_key, vec, 0 AS is_base_fallback
+            FROM passage_embeddings_chunks
+            WHERE source_table IN ({placeholders})
+            UNION ALL
+            SELECT p.source_table, p.ref_key, p.stream, p.work_key, p.vec, 1 AS is_base_fallback
+            FROM passage_embeddings p
+            WHERE p.source_table IN ({placeholders})
+              AND NOT EXISTS (
+                  SELECT 1 FROM passage_embeddings_chunks c
+                  WHERE c.source_table = p.source_table AND c.ref_key = p.ref_key
+              )
+        """
+        cur = con.execute(sql, allowed_tables + allowed_tables)
+    else:
+        cur = con.execute(
+            f"SELECT source_table, ref_key, stream, work_key, vec, 0 AS is_base_fallback FROM passage_embeddings WHERE source_table IN ({placeholders})",
+            allowed_tables,
+        )
 
     best_per_ref: list[dict[tuple[str, str], tuple[float, str, str, str, str]]] = [{} for _ in range(nq)]
+    fallback_rows = 0
 
     while True:
-        rows = cur.fetchmany(20_000)
+        rows = cur.fetchmany(config.block_size)
         if not rows:
             break
-        mat = np.frombuffer(b"".join(r[4] for r in rows), dtype=np.float16).reshape(len(rows), EMBED_DIM).astype(np.float32)
+        fallback_rows += sum(int(r[5]) for r in rows)
+        mat = np.frombuffer(b"".join(r[4] for r in rows), dtype=np.float16).reshape(len(rows), config.embed_dim).astype(np.float32)
         if debias_alpha > 0.0 and centroids:
             mat = _debias_target_block(mat, [r[2] for r in rows], centroids, alpha=debias_alpha)
         sims = q_mat @ mat.T
         k_block = min(top_k + 40, len(rows))
         top_idxs = np.argpartition(-sims, kth=k_block - 1, axis=1)[:, :k_block]
-        min_keep = 0.25 if (debias_alpha > 0.0 and centroids) else 0.72
+        min_keep = config.min_keep_debiased if (debias_alpha > 0.0 and centroids) else config.min_keep_raw
         for qi in range(nq):
             excl = exclude_refs_per_query[qi] if exclude_refs_per_query else set()
             q_best = best_per_ref[qi]
@@ -664,7 +806,7 @@ def search_dense_batch(
                 score = float(sims[qi, ri])
                 if score < min_keep:
                     continue
-                stbl, rkey, strm, wkey, _ = rows[ri]
+                stbl, rkey, strm, wkey, _, _ = rows[ri]
                 if rkey in excl:
                     continue
                 if stbl == "external_segments" and rkey in dup_ext_refs:
@@ -672,6 +814,13 @@ def search_dense_batch(
                 prev = q_best.get((stbl, rkey))
                 if prev is None or score > prev[0]:
                     q_best[(stbl, rkey)] = (score, stbl, rkey, strm, wkey)
+
+    if fallback_rows > 0:
+        log.warning(
+            "search_dense_batch: included %d unchunked fallback row(s) from passage_embeddings (allowed_tables=%s)",
+            fallback_rows,
+            allowed_tables,
+        )
 
     results: list[list[tuple[float, str, str, str, str]]] = []
     for q_best in best_per_ref:
@@ -739,6 +888,7 @@ def search_citation_rescue_dense(
     global _RESCUE_MATRIX_CACHE
     if not has_embeddings(con):
         return []
+    _validate_embedding_meta(con)
     np, _torch, _st = _import_ml()
     db_path_key = str(con.execute("PRAGMA database_list").fetchone()[2] or "")
     if _RESCUE_MATRIX_CACHE is None or _RESCUE_MATRIX_CACHE[0] != db_path_key:
@@ -801,7 +951,7 @@ def ensure_clean_fts_maqaf(con: sqlite3.Connection) -> int:
     updates = []
     for rid, htxt in rows:
         s = re.sub(r"[\u05BE\u05C0\u05C3\u05C6]", " ", str(htxt or ""))
-        s = NIKUD_RE.sub("", s)
+        s = strip_diacritics(s)
         s = re.sub(r"[^\u05D0-\u05EA\s]", " ", s)
         s = re.sub(r"\s+", " ", s).strip()
         updates.append((s, rid))
@@ -955,6 +1105,7 @@ def cmd_build_citation_works(batch_size: int = 96, include_zohar: bool = True) -
 
     con.commit()
     compute_stream_centroids(con)
+    write_embedding_meta(con)
     con.close()
     print(f"Completed priority citation embeddings ({done} chunks) in {time.time() - t0:.1f}s.", flush=True)
     return 0
@@ -978,6 +1129,7 @@ def search_book_scoped_dense(
     """
     if not ref_prefixes or not has_embeddings(con):
         return []
+    _validate_embedding_meta(con)
     np, _torch, _st = _import_ml()
     qvec = encode_queries([query_he])[0]
 
@@ -1041,6 +1193,7 @@ def search_shem_mishmuel_dense(
     global _SM_EMBED_CACHE
     if not has_embeddings(con):
         return []
+    _validate_embedding_meta(con)
     np, _torch, _st = _import_ml()
     qvec = encode_queries([query_he])[0]
 
@@ -1090,6 +1243,7 @@ def main() -> int:
     grp.add_argument("--build-citation-works", action="store_true", help="Encode 100% of priority citation works & chunked passages")
     grp.add_argument("--rebuild", action="store_true", help="Rebuild all passage_embeddings & sliding-window chunks cleanly")
     grp.add_argument("--recompute-centroids", action="store_true", help="Recompute stream_centroids from existing passage_embeddings")
+    grp.add_argument("--sync-meta", action="store_true", help="Write/update embedding_meta in existing SQLite DB without re-encoding")
     grp.add_argument("--stats", action="store_true", help="Show passage_embeddings row statistics")
     ap.add_argument("--include-citation-works", action="store_true", help="With --build, also encode priority citation works")
     ap.add_argument("--no-zohar", action="store_true", help="Exclude main Zohar when running --build-citation-works")
@@ -1099,6 +1253,8 @@ def main() -> int:
 
     if args.download_model:
         return cmd_download_model()
+    if args.sync_meta:
+        return cmd_sync_meta()
     if args.build_citation_works:
         return cmd_build_citation_works(batch_size=max(64, args.batch_size), include_zohar=not args.no_zohar)
     if args.build or args.rebuild:

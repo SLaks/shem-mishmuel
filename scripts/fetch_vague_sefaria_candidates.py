@@ -23,9 +23,7 @@ import math
 import re
 import sqlite3
 import sys
-import time
 import urllib.parse
-import urllib.request
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -36,6 +34,18 @@ if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 import hebrew_ref_resolver as hrr  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
+from smlib import net as smnet  # noqa: E402
+from smlib.hebrew_text import (  # noqa: E402
+    DIACRITICS_RE,
+    HTML_TAG_RE,
+    clean_he as _sm_clean_he,
+    norm_search_consonants,
+    strip_diacritics,
+)
+from smlib.io import atomic_write_json  # noqa: E402
+from smlib.logging_utils import get_logger  # noqa: E402
+
+log = get_logger("fetch_vague_sefaria_candidates")
 
 INVENTORY_PATH = ROOT / "local_db" / "vague_refs_inventory.json"
 VAGUE_RAW_DIR = ROOT / "local_db" / "sefaria_raw" / "vague_sources"
@@ -50,9 +60,10 @@ HEADERS = {
     "User-Agent": "ShemMiShmuelStudyApp/1.0 (Local Torah Study; Zero-Commercial)",
     "Accept": "application/json",
 }
+RATE_LIMITER = smnet.HostRateLimiter(rate_per_sec=5.0, burst=10)
 
-NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
-HTML_RE = re.compile(r"<[^>]+>")
+NIKUD_RE = DIACRITICS_RE
+HTML_RE = HTML_TAG_RE
 NON_HEB_RE = re.compile(r"[^\u05D0-\u05EA\s]")
 
 BOOKS_TO_INDEX: list[tuple[str, list[str]]] = [
@@ -326,40 +337,32 @@ def safe_name(s: str) -> str:
 
 
 def http_get_json(url: str, retries: int = 2, timeout: int = 25) -> Any:
-    last_err: Exception | None = None
-    for attempt in range(retries):
-        try:
-            req = urllib.request.Request(url, headers=HEADERS)
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                return json.loads(resp.read().decode("utf-8"))
-        except Exception as e:
-            last_err = e
-            if attempt + 1 < retries:
-                time.sleep(0.5 * (attempt + 1))
-    raise RuntimeError(f"GET {url} failed: {last_err}")
+    res = smnet.http_get_json(url, headers=HEADERS, retries=retries, timeout=timeout, rate_limiter=RATE_LIMITER)
+    if not res.ok:
+        raise RuntimeError(f"GET {url} failed: status={res.status} err={res.error}")
+    return res.data
 
 
 def http_post_json(url: str, payload: dict[str, Any], timeout: int = 25) -> Any:
-    data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
-    req = urllib.request.Request(
+    res = smnet.http_post_json(
         url,
-        data=data,
-        headers={**HEADERS, "Content-Type": "application/json"},
-        method="POST",
+        payload,
+        headers=HEADERS,
+        retries=1,
+        timeout=timeout,
+        rate_limiter=RATE_LIMITER,
     )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    if not res.ok:
+        raise RuntimeError(f"POST {url} failed: status={res.status} err={res.error}")
+    return res.data
 
 
 def clean_he(text: str) -> str:
-    s = re.sub(r"<br\s*/?>", " ", str(text or ""))
-    s = HTML_RE.sub("", s)
-    s = s.replace("&nbsp;", " ").replace("&thinsp;", " ")
-    return re.sub(r"\s+", " ", s).strip()
+    return _sm_clean_he(text)
 
 
 def strip_nikud(s: str) -> str:
-    return NIKUD_RE.sub("", s)
+    return strip_diacritics(s)
 
 
 ABBR_NORM = {
@@ -438,7 +441,7 @@ def fetch_index_cached(book: str, offline_only: bool = False) -> dict[str, Any] 
         enc = urllib.parse.quote(book.replace(" ", "_"))
         data = http_get_json(f"https://www.sefaria.org/api/v2/raw/index/{enc}", retries=2, timeout=20)
         if isinstance(data, dict) and not data.get("error"):
-            fpath.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+            atomic_write_json(fpath, data, indent=None)
             return data
     except Exception as e:
         print(f"  [idx skip] {book}: {e}")
@@ -451,26 +454,51 @@ def fetch_text_cached(ref: str, offline_only: bool = False) -> dict[str, Any] | 
     if fpath.exists():
         try:
             data = json.loads(fpath.read_text(encoding="utf-8"))
-            if data and not data.get("error"):
+            if data and data.get("ok") is not False and not data.get("error"):
                 return data
             return None
-        except Exception:
-            pass
+        except Exception as e:
+            log.debug("Unreadable cached text file %s: %s", fpath, e)
     if offline_only:
         return None
-    try:
-        enc = urllib.parse.quote(ref.replace(" ", "_"))
-        data = http_get_json(
-            f"https://www.sefaria.org/api/texts/{enc}?commentary=0&context=0&pad=0",
-            retries=2,
-            timeout=25,
+    enc = urllib.parse.quote(ref.replace(" ", "_"))
+    url = f"https://www.sefaria.org/api/texts/{enc}?commentary=0&context=0&pad=0"
+    res = smnet.http_get_json(
+        url,
+        headers=HEADERS,
+        retries=2,
+        timeout=25,
+        rate_limiter=RATE_LIMITER,
+        allow_statuses=(400, 404),
+    )
+    if res.status in (400, 404):
+        atomic_write_json(
+            fpath,
+            {"ok": False, "status": res.status, "error": "not_found", "ref": ref},
+            indent=None,
         )
-        if isinstance(data, dict) and not data.get("error"):
-            fpath.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        return None
+    if not res.ok:
+        log.warning("Transient HTTP failure fetching %s: status=%s err=%s", ref, res.status, res.error)
+        return None
+    data = res.data
+    if isinstance(data, dict):
+        if data.get("error"):
+            atomic_write_json(
+                fpath,
+                {
+                    "ok": False,
+                    "status": 200,
+                    "error": str(data.get("error")),
+                    "ref": ref,
+                },
+                indent=None,
+            )
+            return None
+        if data.get("he") or data.get("text"):
+            atomic_write_json(fpath, data, indent=None)
             return data
-        fpath.write_text(json.dumps({"error": "empty_or_error", "ref": ref}), encoding="utf-8")
-    except Exception as e:
-        print(f"  [txt skip] {ref}: {e}")
+    log.warning("Empty/unexpected payload fetching %s (not caching)", ref)
     return None
 
 
@@ -515,7 +543,7 @@ def search_sefaria_cached(key: str, query: str, offline_only: bool = False) -> l
         except Exception:
             continue
 
-    fpath.write_text(json.dumps(hits_out, ensure_ascii=False, indent=2), encoding="utf-8")
+    atomic_write_json(fpath, hits_out)
     return hits_out
 
 
@@ -832,7 +860,7 @@ def main() -> int:
     items = inv.get("items", [])
     print(f"Loaded {len(items)} vague-reference items to ground from {inv_path}.", flush=True)
     if not items:
-        shortlist_path.write_text(json.dumps({"total_items": 0, "items": []}, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(shortlist_path, {"total_items": 0, "items": []})
         print(f"No unresolved vague items -> wrote empty shortlist {shortlist_path}.", flush=True)
         return 0
 
@@ -992,7 +1020,7 @@ def main() -> int:
             if resolved_href and sref not in existing_he_refs:
                 existing_he_refs[sref] = resolved_href
                 new_he_refs.append((sref, resolved_href))
-            cons = re.sub(r"\s+", " ", NON_HEB_RE.sub(" ", strip_nikud(he_txt).replace("־", " "))).strip()
+            cons = re.sub(r"\s+", " ", NON_HEB_RE.sub(" ", norm_search_consonants(he_txt))).strip()
             toks = norm_search_tokens(he_txt)
             if not cons or not toks:
                 continue
@@ -1016,7 +1044,7 @@ def main() -> int:
     if k8 in cand_pool and k9 in cand_pool:
         combined_he = f"{cand_pool[k8][2]} {cand_pool[k9][2]}".strip()
         combined_toks = norm_search_tokens(combined_he)
-        combined_cons = re.sub(r"\s+", " ", NON_HEB_RE.sub(" ", strip_nikud(combined_he).replace("־", " "))).strip()
+        combined_cons = re.sub(r"\s+", " ", NON_HEB_RE.sub(" ", norm_search_consonants(combined_he))).strip()
         combined_href = "שער הפסוקים, ספר קהלת ח׳–ט׳"
         combined_url = "https://www.sefaria.org/Sha'ar_HaPesukim,_Book_of_Ecclesiastes.8"
         cand_pool[k89] = (combined_href, "zohar_kabbalah", combined_he, combined_toks, Counter(combined_toks))
@@ -1265,10 +1293,7 @@ def main() -> int:
             "candidates": top_cands,
         })
 
-    shortlist_path.write_text(
-        json.dumps({"total_items": len(shortlist_items), "items": shortlist_items}, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
+    atomic_write_json(shortlist_path, {"total_items": len(shortlist_items), "items": shortlist_items})
     print(f"SUCCESS! Wrote {shortlist_path} with BM25+n-gram ranked candidates for {len(shortlist_items)} items.")
     return 0
 

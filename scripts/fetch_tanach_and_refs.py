@@ -20,10 +20,7 @@ import json
 import re
 import sqlite3
 import sys
-import time
-import urllib.error
 import urllib.parse
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
@@ -34,6 +31,10 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import hebrew_ref_resolver as hrr  # noqa: E402
+from smlib import hebrew_text as ht  # noqa: E402
+from smlib import net as smnet  # noqa: E402
+from smlib.io import atomic_write_json  # noqa: E402
+from smlib.logging_utils import record_pipeline_issue  # noqa: E402
 
 RAW_DIR = ROOT / "local_db" / "sefaria_raw"
 TANACH_DIR = RAW_DIR / "tanach"
@@ -46,6 +47,16 @@ HEADERS = {
     "Accept": "application/json",
 }
 
+# One shared per-host token bucket for every ThreadPoolExecutor fetch loop in this module.
+RATE_LIMITER = smnet.HostRateLimiter(rate_per_sec=5.0, burst=10)
+# HTTP statuses that `http_get_json` returns as a (status, body) "not found" answer instead of raising.
+_NOT_FOUND_STATUSES = (400, 404)
+
+# Legacy consonant regex, kept for backward compatibility only. It differs from
+# `smlib.hebrew_text.DIACRITICS_RE` solely by also deleting U+05C6 (nun hafukha). `norm_consonants`
+# (which feeds the SQLite `he_consonants` / FTS keys) now uses `ht.norm_search_consonants`, which turns
+# U+05BE/U+05C0/U+05C3/U+05C6 into spaces BEFORE stripping diacritics -- exactly what the legacy code
+# did by hand -- so its output is byte-identical (pinned by tests/python/test_regress_fetchers.py).
 NIKUD_CANT_RE = re.compile(r"[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4-\u05C7]")
 HTML_RE = re.compile(r"<[^>]+>")
 NON_HEB_WORDS_RE = re.compile(r"[^\u05D0-\u05EA\s]")
@@ -82,8 +93,8 @@ def clean_raw_keep_punct(text: str) -> str:
 
 
 def norm_consonants(text: str) -> str:
-    s = (text or "").replace("\u05be", " ").replace("־", " ").replace("\u05c0", " ").replace("\u05c3", " ").replace("\u05c6", " ")
-    s = NIKUD_CANT_RE.sub("", s)
+    # Masoretic punctuation -> spaces, then strip nikud/cantillation (see NIKUD_CANT_RE note above).
+    s = ht.norm_search_consonants(text or "")
     s = s.replace("אלקים", "אלהים").replace("ה'", "יהוה").replace("ה׳", "יהוה")
     s = NON_HEB_WORDS_RE.sub(" ", s)
     return re.sub(r"\s+", " ", s).strip()
@@ -102,28 +113,23 @@ def ref_to_sefaria_url(ref: str) -> str:
 
 
 def http_get_json(url: str, retries: int = 3, timeout: int = 30) -> tuple[int, Any]:
-    last_err: Exception | None = None
-    for attempt in range(retries):
-        try:
-            req = urllib.request.Request(url, headers=HEADERS)
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-                if isinstance(data, dict) and data.get("error"):
-                    return 404, data
-                return 200, data
-        except urllib.error.HTTPError as he:
-            if he.code in (400, 404):
-                try:
-                    err_body = json.loads(he.read().decode("utf-8"))
-                except Exception:
-                    err_body = {"error": f"HTTP {he.code}"}
-                return he.code, err_body
-            last_err = he
-        except Exception as e:
-            last_err = e
-        if attempt + 1 < retries:
-            time.sleep(0.8 * (2 ** attempt))
-    raise RuntimeError(f"HTTP GET failed after {retries} attempts for {url}: {last_err}")
+    res = smnet.http_get_json(
+        url,
+        headers=HEADERS,
+        retries=retries,
+        timeout=timeout,
+        rate_limiter=RATE_LIMITER,
+        allow_statuses=_NOT_FOUND_STATUSES,
+    )
+    if not res.ok:
+        if res.status in _NOT_FOUND_STATUSES:
+            err_body = res.data if isinstance(res.data, dict) else {"error": f"HTTP {res.status}"}
+            return res.status, err_body
+        raise RuntimeError(f"HTTP GET failed after {retries} attempts for {url}: {res.error}")
+    data = res.data
+    if isinstance(data, dict) and data.get("error"):
+        return 404, data
+    return 200, data
 
 
 def fetch_single_tanach_book(book: str) -> tuple[str, int, str]:
@@ -131,8 +137,16 @@ def fetch_single_tanach_book(book: str) -> tuple[str, int, str]:
     if cpath.exists():
         try:
             cached = json.loads(cpath.read_text(encoding="utf-8"))
-            if cached.get("book") == book and cached.get("chapters"):
-                v_cnt = sum(len(v) for v in cached["chapters"].values())
+            n_cached = int(cached.get("n_chapters") or 0)
+            chapters_cached = cached.get("chapters")
+            if (
+                cached.get("book") == book
+                and isinstance(chapters_cached, dict)
+                and n_cached > 0
+                and len(chapters_cached) == n_cached
+                and all(str(i) in chapters_cached for i in range(1, n_cached + 1))
+            ):
+                v_cnt = sum(len(v) for v in chapters_cached.values())
                 return book, v_cnt, "cached"
         except Exception:
             pass
@@ -187,14 +201,27 @@ def fetch_single_tanach_book(book: str) -> tuple[str, int, str]:
                         hv = c_data.get("he") or []
                         chapters[str(ch_num)] = [hv] if isinstance(hv, str) else [str(x or "") for x in hv]
 
+    missing_chapters = [ch for ch in range(1, n_chapters + 1) if str(ch) not in chapters]
+    if missing_chapters:
+        record_pipeline_issue(
+            "fetch_tanach",
+            "incomplete_tanach_book",
+            f"{book}: missing {len(missing_chapters)}/{n_chapters} chapter(s): {missing_chapters[:10]}",
+            target_id=book,
+            missing_chapters=missing_chapters[:10],
+            severity="error",
+        )
+        raise RuntimeError(
+            f"Incomplete Tanach book {book}: got {len(chapters)}/{n_chapters} chapters (missing {missing_chapters[:10]})"
+        )
+
     payload = {
         "book": book,
         "heIndexTitle": he_index_title,
         "n_chapters": n_chapters,
         "chapters": chapters,
     }
-    TANACH_DIR.mkdir(parents=True, exist_ok=True)
-    cpath.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+    atomic_write_json(cpath, payload, indent=None)
     v_cnt = sum(len(v) for v in chapters.values())
     return book, v_cnt, "fetched"
 
@@ -682,18 +709,19 @@ def fetch_refs_list(refs_file: Path) -> int:
                 cfile = CITED_REFS_DIR / f"{safe_slug(orig)}.json"
                 if st == 200 and isinstance(data, dict):
                     payload = {"requested_ref": orig, "resolved_ref": resolved_ref, "http_status": 200, "data": data}
-                    cfile.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+                    atomic_write_json(cfile, payload, indent=None)
                     for ex_ref, ex_data in extras:
                         ex_file = CITED_REFS_DIR / f"{safe_slug(ex_ref)}.json"
                         if not ex_file.exists():
-                            ex_file.write_text(
-                                json.dumps({"requested_ref": ex_ref, "http_status": 200, "data": ex_data}, ensure_ascii=False),
-                                encoding="utf-8",
+                            atomic_write_json(
+                                ex_file,
+                                {"requested_ref": ex_ref, "http_status": 200, "data": ex_data},
+                                indent=None,
                             )
                     fetched_ok += 1
-                else:
+                elif st in _NOT_FOUND_STATUSES:
                     payload = {"requested_ref": orig, "http_status": st, "data": data}
-                    cfile.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+                    atomic_write_json(cfile, payload, indent=None)
                     not_found += 1
             except Exception as e:
                 errors.append((orig, str(e)))
@@ -807,11 +835,7 @@ def index_cached_cited_refs(refs_file: Path | None = None, out_map_path: Path | 
                         req_to_canon[rs] = {"status": "ok", "canon_ref": matched, "he_ref_hint": db_existing[matched]}
                     else:
                         req_to_canon[rs] = {"status": "not_found"}
-        out_map_path.parent.mkdir(parents=True, exist_ok=True)
-        out_map_path.write_text(
-            json.dumps({"resolved": req_to_canon, "unresolved_labels": unresolved_labels}, ensure_ascii=False, indent=2),
-            encoding="utf-8",
-        )
+        atomic_write_json(out_map_path, {"resolved": req_to_canon, "unresolved_labels": unresolved_labels})
 
     total_rows = conn.execute("SELECT COUNT(*) FROM segments").fetchone()[0]
     fts_dups = conn.execute(

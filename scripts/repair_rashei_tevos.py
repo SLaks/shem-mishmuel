@@ -23,6 +23,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import rashei_tevos_resolver as rtr  # noqa: E402
+from smlib.blind import gate  # noqa: E402
+from smlib.io import atomic_write_json  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -222,10 +224,7 @@ def run_prepare_batches() -> int:
             "context_hint": it["context_hint"],
         })
 
-    (BATCHES_DIR / "rtbatch_meta.json").write_text(
-        json.dumps({"count": len(meta_by_id), "items": meta_by_id}, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
+    atomic_write_json(BATCHES_DIR / "rtbatch_meta.json", {"count": len(meta_by_id), "items": meta_by_id})
 
     batches: list[list[dict[str, Any]]] = []
     cur: list[dict[str, Any]] = []
@@ -254,8 +253,13 @@ def run_prepare_batches() -> int:
             "items": b_items,
         }
         txt = json.dumps(doc, ensure_ascii=False, indent=2)
-        assert len(txt.encode("utf-8")) <= MAX_BATCH_BYTES, f"{b_path.name} exceeded {MAX_BATCH_BYTES} bytes!"
-        b_path.write_text(txt, encoding="utf-8")
+        gate(
+            len(txt.encode("utf-8")) <= MAX_BATCH_BYTES,
+            "rt_prepare_batches",
+            "batch_oversized",
+            f"{b_path.name} exceeded {MAX_BATCH_BYTES} bytes ({len(txt.encode('utf-8'))})!",
+        )
+        atomic_write_json(b_path, doc)
         manifest_batches.append((b_path.name, len(b_items), len(txt.encode("utf-8"))))
 
     print(f"Prepared {len(manifest_batches)} batches for {len(items)} polysemous items:")
@@ -327,7 +331,7 @@ def run_apply() -> int:
         "count": len(overrides),
         "overrides": overrides,
     }
-    rtr.CONTEXTUAL_OVERRIDES_PATH.write_text(json.dumps(ov_doc, ensure_ascii=False, indent=2), encoding="utf-8")
+    atomic_write_json(rtr.CONTEXTUAL_OVERRIDES_PATH, ov_doc)
 
     # Apply to all 96 shards without touching source_raw, source_nikud, citations, parallels, or weave
     total_rt = 0
@@ -345,13 +349,13 @@ def run_apply() -> int:
             )
             seg["rashei_tevos"] = rt_list
             total_rt += len(rt_list)
-        p.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(p, doc)
 
     manifest_path = DATA_DIR / "manifest.json"
     if manifest_path.exists():
         mdoc = json.loads(manifest_path.read_text(encoding="utf-8"))
         mdoc["generated_at"] = datetime.now(timezone.utc).isoformat()
-        manifest_path.write_text(json.dumps(mdoc, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(manifest_path, mdoc)
 
     print(f"Applied {len(overrides)} contextual overrides across {len(shards)} shards.")
     print(f"Total rashei_tevos spans emitted: {total_rt}")

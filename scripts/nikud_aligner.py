@@ -8,8 +8,20 @@ import re
 from pathlib import Path
 from typing import Any
 
-HEBREW_LETTER_RE = re.compile(r"[\u05D0-\u05EA]")
-ALL_DIACRITICS_RE = re.compile(r"[\u0591-\u05C7]")
+from smlib import hebrew_text as ht
+
+HEBREW_LETTER_RE = ht.HEBREW_LETTER_RE
+# Legacy class (deletes maqaf/paseq/sof-pasuq/nun-hafukha). Kept only as a public name for
+# backward compatibility; `strip_nikud` no longer uses it (see smlib.hebrew_text docstring).
+ALL_DIACRITICS_RE = ht.LEGACY_NIKUD_RE
+# Nikud + cantillation marks that attach to the preceding base letter (excludes U+05BE/05C0/05C3/05C6).
+COMBINING_MARK_RE = ht.DIACRITICS_RE
+# Single source of truth for Dicta Nakdan load-balancer endpoints (tried in order).
+DICTA_ENDPOINTS: tuple[str, ...] = (
+    "https://nakdan-u1-0.loadbalancer.dicta.org.il/api",
+    "https://nakdan-5-3.loadbalancer.dicta.org.il/api",
+    "https://nakdan-4-0.loadbalancer.dicta.org.il/api",
+)
 MAQAF_SEP_RE = re.compile(r"[\u05BE\u05C0\u05C3]")
 CANTILLATION_AND_META_RE = re.compile(r"[\u0591-\u05AF\u05BD\u05BE\u05BF\u05C0\u05C3-\u05C6]")
 VOWEL_ONLY_RE = re.compile(r"[\u05B0-\u05BB\u05C7]")
@@ -60,8 +72,13 @@ EXPLICIT_GERESH_EXPANSIONS: dict[str, str] = {
 
 
 def strip_nikud(s: str) -> str:
-    """Remove all Hebrew cantillation and vowel/nikud marks."""
-    return ALL_DIACRITICS_RE.sub("", s)
+    """Remove Hebrew cantillation and vowel/nikud marks (consonant-lock form).
+
+    Masoretic punctuation (U+05BE maqaf, U+05C0 paseq, U+05C3 sof pasuq, U+05C6 nun hafukha)
+    is PRESERVED, so a dropped or invented maqaf is visible to consonant-invariance checks.
+    Thin wrapper over `smlib.hebrew_text.strip_diacritics`.
+    """
+    return ht.strip_diacritics(s)
 
 
 def clean_dicta_option(opt: str) -> str:
@@ -85,10 +102,15 @@ def has_vowel(s: str) -> bool:
 
 
 def cluster_hebrew(text: str) -> list[tuple[str, str]]:
-    """Split text into [(base_char, combining_nikud_str), ...]."""
+    """Split text into [(base_char, combining_nikud_str), ...].
+
+    Only true combining marks (nikud, cantillation, meteg, rafe, shin/sin dots) attach to the
+    previous base. Maqaf (U+05BE), paseq (U+05C0), sof pasuq (U+05C3) and nun hafukha (U+05C6)
+    are standalone base clusters. A leading orphan mark (no preceding base) is dropped.
+    """
     clusters: list[tuple[str, str]] = []
     for ch in text:
-        if "\u0591" <= ch <= "\u05C7":
+        if COMBINING_MARK_RE.match(ch):
             if clusters:
                 base, marks = clusters[-1]
                 clusters[-1] = (base, marks + ch)

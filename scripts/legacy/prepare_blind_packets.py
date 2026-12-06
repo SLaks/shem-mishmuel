@@ -19,10 +19,15 @@ import hashlib
 import json
 import random
 import sqlite3
+import sys
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
+from smlib.io import atomic_write_json  # noqa: E402
+
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 PACKETS_PATH = ROOT / "local_db" / "packets" / "all_96_packets.json"
 AUTHORED_DIR = ROOT / "local_db" / "authored"
@@ -205,22 +210,16 @@ def main() -> int:
     chunk_size = 45
     chunks = [blind_items[i : i + chunk_size] for i in range(0, len(blind_items), chunk_size)]
     for c_idx, ch in enumerate(chunks, 1):
-        (BLIND_DIR / f"blind_chunk_{c_idx:02d}.json").write_text(
-            json.dumps(ch, ensure_ascii=False, indent=2), encoding="utf-8"
-        )
+        atomic_write_json(BLIND_DIR / f"blind_chunk_{c_idx:02d}.json", ch)
 
     # Store internal mapping outside `blind_packets` so `blind-mashgiach` never sees canary flags
-    (ROOT / "local_db" / "blind_internal_key.json").write_text(
-        json.dumps(
-            {
-                "internal_mapping": internal_mapping,
-                "deterministic_audits": deterministic_audits,
-                "gate0_rejects": gate0_rejects,
-            },
-            ensure_ascii=False,
-            indent=2,
-        ),
-        encoding="utf-8",
+    atomic_write_json(
+        ROOT / "local_db" / "blind_internal_key.json",
+        {
+            "internal_mapping": internal_mapping,
+            "deterministic_audits": deterministic_audits,
+            "gate0_rejects": gate0_rejects,
+        },
     )
 
     print(

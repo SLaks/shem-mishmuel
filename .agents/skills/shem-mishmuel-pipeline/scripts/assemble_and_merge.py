@@ -32,7 +32,6 @@ ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
-from resolve_range import NODE_CATALOG  # noqa: E402
 from build_compact_packets import CLASSICAL_CAT_PRIORITY, EXTERNAL_PRINT_CUES, asymmetric_quote_overlap, format_he_ref, norm_cons  # noqa: E402
 import build_beit_midrash_graph as bbmg  # noqa: E402
 import citation_chain_builder as ccb  # noqa: E402
@@ -41,279 +40,33 @@ import hebrew_ref_resolver as hrr  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402
+from smlib.catalog import (  # noqa: E402
+    CANONICAL_BOOK_ORDER,
+    CANONICAL_CONCEPT_ROOTS,
+    CORPUS_META,
+    HISTORICAL_NOTES_HE,
+    NODE_CATALOG,
+    ROLE_HE_MAP,
+    SECTION_META_BY_ID,
+    TOPIC_STOP_PREFIXES,
+    VALID_RELS,
+    VALID_ROLES,
+    VOLUME_META,
+    classify_citation_usage,
+    compute_sort_key,
+)
+from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics  # noqa: E402
+from smlib.io import atomic_write_json, atomic_write_text  # noqa: E402
 
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 DATA_DIR = ROOT / "data"
 
-NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
+NIKUD_RE = DIACRITICS_RE
 NON_HEB_RE = re.compile(r"[^\u05D0-\u05EA\s]")
-
-VOLUME_META: dict[str, tuple[str, str, int]] = {
-    "bereishis": ("torah", "ספר בראשית", 1),
-    "shemos": ("torah", "ספר שמות", 2),
-    "vayikra": ("torah", "ספר ויקרא", 3),
-    "bamidbar": ("torah", "ספר במדבר", 4),
-    "devarim": ("torah", "ספר דברים", 5),
-    "moadim": ("moadim", "מועדים", 6),
-}
-
-SECTION_META_BY_ID: dict[str, dict[str, Any]] = {}
-for _sef_k, (_sec_id, _vol_id, _stype, _ord_v, _title_he, _aliases) in NODE_CATALOG.items():
-    SECTION_META_BY_ID[_sec_id] = {
-        "sefaria_node": _sef_k,
-        "sefaria_book_ref": f"Shem MiShmuel, {_sef_k}",
-        "volume_id": _vol_id,
-        "section_type": _stype,
-        "order": _ord_v,
-        "title_he": _title_he,
-    }
-
-CANONICAL_BOOK_ORDER: dict[str, tuple[str, str, int]] = {
-    "Genesis": ("tanach", "בראשית", 1), "Exodus": ("tanach", "שמות", 2),
-    "Leviticus": ("tanach", "ויקרא", 3), "Numbers": ("tanach", "במדבר", 4),
-    "Deuteronomy": ("tanach", "דברים", 5), "Joshua": ("tanach", "יהושע", 6),
-    "Judges": ("tanach", "שופטים", 7), "I Samuel": ("tanach", "שמואל א", 8),
-    "II Samuel": ("tanach", "שמואל ב", 9), "I Kings": ("tanach", "מלכים א", 10),
-    "II Kings": ("tanach", "מלכים ב", 11), "Isaiah": ("tanach", "ישעיהו", 12),
-    "Jeremiah": ("tanach", "ירמיהו", 13), "Ezekiel": ("tanach", "יחזקאל", 14),
-    "Hosea": ("tanach", "הושע", 15), "Joel": ("tanach", "יואל", 16),
-    "Amos": ("tanach", "עמוס", 17), "Obadiah": ("tanach", "עובדיה", 18),
-    "Jonah": ("tanach", "יונה", 19), "Micah": ("tanach", "מיכה", 20),
-    "Nahum": ("tanach", "נחום", 21), "Habakkuk": ("tanach", "חבקוק", 22),
-    "Zephaniah": ("tanach", "צפניה", 23), "Haggai": ("tanach", "חגי", 24),
-    "Zechariah": ("tanach", "זכריה", 25), "Malachi": ("tanach", "מלאכי", 26),
-    "Psalms": ("tanach", "תהלים", 27), "Proverbs": ("tanach", "משלי", 28),
-    "Job": ("tanach", "איוב", 29), "Song of Songs": ("tanach", "שיר השירים", 30),
-    "Ruth": ("tanach", "רות", 31), "Lamentations": ("tanach", "איכה", 32),
-    "Ecclesiastes": ("tanach", "קהלת", 33), "Esther": ("tanach", "אסתר", 34),
-    "Daniel": ("tanach", "דניאל", 35), "Ezra": ("tanach", "עזרא", 36),
-    "Nehemiah": ("tanach", "נחמיה", 37), "I Chronicles": ("tanach", "דברי הימים א", 38),
-    "II Chronicles": ("tanach", "דברי הימים ב", 39),
-    "Berakhot": ("bavli", "ברכות", 1), "Shabbat": ("bavli", "שבת", 2),
-    "Eruvin": ("bavli", "עירובין", 3), "Pesachim": ("bavli", "פסחים", 4),
-    "Rosh Hashanah": ("bavli", "ראש השנה", 5), "Yoma": ("bavli", "יומא", 6),
-    "Sukkah": ("bavli", "סוכה", 7), "Beitzah": ("bavli", "ביצה", 8),
-    "Taanit": ("bavli", "תענית", 9), "Megillah": ("bavli", "מגילה", 10),
-    "Moed Katan": ("bavli", "מועד קטן", 11), "Chagigah": ("bavli", "חגיגה", 12),
-    "Yevamot": ("bavli", "יבמות", 13), "Ketubot": ("bavli", "כתובות", 14),
-    "Nedarim": ("bavli", "נדרים", 15), "Nazir": ("bavli", "נזיר", 16),
-    "Sotah": ("bavli", "סוטה", 17), "Gittin": ("bavli", "גיטין", 18),
-    "Kiddushin": ("bavli", "קידושין", 19), "Bava Kamma": ("bavli", "בבא קמא", 20),
-    "Bava Metzia": ("bavli", "בבא מציעא", 21), "Bava Batra": ("bavli", "בבא בתרא", 22),
-    "Sanhedrin": ("bavli", "סנהדרין", 23), "Makkot": ("bavli", "מכות", 24),
-    "Shevuot": ("bavli", "שבועות", 25), "Avodah Zarah": ("bavli", "עבודה זרה", 26),
-    "Zevachim": ("bavli", "זבחים", 27), "Menachot": ("bavli", "מנחות", 28),
-    "Chullin": ("bavli", "חולין", 29), "Bekhorot": ("bavli", "בכורות", 30),
-    "Arakhin": ("bavli", "ערכין", 31), "Temurah": ("bavli", "תמורה", 32),
-    "Keritot": ("bavli", "כריתות", 33), "Tamid": ("bavli", "תמיד", 34),
-    "Pirkei Avot": ("mishnah_tosefta", "פרקי אבות", 1),
-    "Bereishit Rabbah": ("midrash_aggadah", "בראשית רבה", 1),
-    "Bereshit Rabbah": ("midrash_aggadah", "בראשית רבה", 1),
-    "Shemot Rabbah": ("midrash_aggadah", "שמות רבה", 2),
-    "Vayikra Rabbah": ("midrash_aggadah", "ויקרא רבה", 3),
-    "Bamidbar Rabbah": ("midrash_aggadah", "במדבר רבה", 4),
-    "Devarim Rabbah": ("midrash_aggadah", "דברים רבה", 5),
-    "Shir HaShirim Rabbah": ("midrash_aggadah", "שיר השירים רבה", 6),
-    "Ruth Rabbah": ("midrash_aggadah", "רות רבה", 7),
-    "Eikhah Rabbah": ("midrash_aggadah", "איכה רבה", 8),
-    "Kohelet Rabbah": ("midrash_aggadah", "קהלת רבה", 9),
-    "Esther Rabbah": ("midrash_aggadah", "אסתר רבה", 10),
-    "Midrash Tanchuma": ("midrash_aggadah", "מדרש תנחומא", 11),
-    "Midrash Tanchuma Buber": ("midrash_aggadah", "מדרש תנחומא (בובר)", 12),
-    "Pesikta Rabbati": ("midrash_aggadah", "פסיקתא רבתי", 13),
-    "Pesikta DeRav Kahana": ("midrash_aggadah", "פסיקתא דרב כהנא", 14),
-    "Pirkei DeRabbi Eliezer": ("midrash_aggadah", "פרקי דרבי אליעזר", 15),
-    "Midrash Tehillim": ("midrash_aggadah", "מדרש תהלים", 16),
-    "Yalkut Shimoni on Torah": ("midrash_aggadah", "ילקוט שמעוני על התורה", 17),
-    "Yalkut Shimoni on Nach": ("midrash_aggadah", "ילקוט שמעוני על נ\"ך", 18),
-    "Zohar": ("zohar_kabbalah", "זוהר הקדוש", 1),
-    "Zohar Chadash": ("zohar_kabbalah", "זוהר חדש", 2),
-    "Tikkunei Zohar": ("zohar_kabbalah", "תיקוני זוהר", 3),
-    "Pri Etz Chaim": ("zohar_kabbalah", "פרי עץ חיים", 4),
-    "Sha'ar HaKavanot": ("zohar_kabbalah", "שער הכוונות", 5),
-    "Sha'ar HaPesukim": ("zohar_kabbalah", "שער הפסוקים", 6),
-    "Sha'ar HaGilgulim": ("zohar_kabbalah", "שער הגלגולים", 7),
-    "Sefer HaLikkutim": ("zohar_kabbalah", "ספר הליקוטים", 8),
-    "Etz Chaim": ("zohar_kabbalah", "עץ חיים", 9),
-    "Pardes Rimmonim": ("zohar_kabbalah", "פרדס רמונים", 10),
-    "Tomer Devorah": ("zohar_kabbalah", "תומר דבורה", 11),
-    "Da'at Tevunot": ("zohar_kabbalah", "דעת תבונות", 12),
-    "Reshit Chokhmah": ("zohar_kabbalah", "ראשית חכמה", 13),
-    "Rashi on Genesis": ("rishonim", "רש\"י על בראשית", 1),
-    "Rashi on Shabbat": ("rishonim", "רש\"י על שבת", 2),
-    "Tosafot on Shabbat": ("rishonim", "תוספות על שבת", 3),
-    "Ramban on Genesis": ("rishonim", "רמב\"ן על בראשית", 4),
-    "Ramban on Exodus": ("rishonim", "רמב\"ן על שמות", 4),
-    "Ramban on Leviticus": ("rishonim", "רמב\"ן על ויקרא", 4),
-    "Ramban on Numbers": ("rishonim", "רמב\"ן על במדבר", 4),
-    "Ramban on Deuteronomy": ("rishonim", "רמב\"ן על דברים", 4),
-    "Radak": ("rishonim", "רד\"ק", 5),
-    "Sforno": ("rishonim", "ספורנו", 6),
-    "Rabbeinu Bahya": ("rishonim", "רבנו בחיי", 6),
-    "Derashot HaRan": ("rishonim", "דרשות הר\"ן", 7),
-    "Mishneh Torah": ("rishonim", "רמב\"ם משנה תורה", 7),
-    "Hasagot HaRa'avad on Mishneh Torah": ("rishonim", "השגות הראב\"ד על משנה תורה", 8),
-    "Kuzari": ("rishonim", "ספר הכוזרי", 9),
-    "Chovot HaLevavot": ("rishonim", "חובות הלבבות", 9),
-    "Duties of the Heart": ("rishonim", "חובות הלבבות", 9),
-    "Sefer HaIkkarim": ("rishonim", "ספר העקרים", 9),
-    "Akeidat Yitzchak": ("rishonim", "עקידת יצחק", 10),
-    "Sefer HaChinukh": ("rishonim", "ספר החינוך", 10),
-    "Tur, Orach Chaim": ("rishonim", "טור אורח חיים", 11),
-    "Beit Yosef": ("rishonim", "בית יוסף", 12),
-    "Shulchan Arukh, Orach Chayim": ("rishonim", "שולחן ערוך אורח חיים", 13),
-    "Magen Avraham": ("rishonim", "מגן אברהם", 14),
-    "Kli Yakar": ("rishonim", "כלי יקר", 15),
-    "Or HaChaim": ("rishonim", "אור החיים הקדוש", 16),
-    "Haamek Davar": ("rishonim", "העמק דבר", 17),
-    "Meshech Chokhmah": ("rishonim", "משך חכמה", 18),
-    "Mesillat Yesharim": ("rishonim", "מסילת ישרים", 19),
-    "Derekh Hashem": ("rishonim", "דרך ה'", 19),
-    "Nefesh HaChayim": ("rishonim", "נפש החיים", 20),
-    "Parashat Derakhim": ("rishonim", "פרשת דרכים", 17),
-    "Ein Yaakov (Glick Edition)": ("rishonim", "עין יעקב", 18),
-    "Netzach Yisrael": ("maharal", "נצח ישראל", 1),
-    "Gevurot Hashem": ("maharal", "גבורות ה'", 2),
-    "Ner Mitzvah": ("maharal", "נר מצוה", 3),
-    "Gur Aryeh": ("maharal", "גור אריה", 4),
-    "Tiferet Yisrael": ("maharal", "תפארת ישראל", 5),
-    "Derekh Chayim": ("maharal", "דרך חיים", 6),
-    "Derech Chaim": ("maharal", "דרך חיים", 6),
-    "Netivot Olam": ("maharal", "נתיבות עולם", 7),
-    "Chiddushei Aggadot": ("maharal", "חידושי אגדות מהר\"ל", 8),
-    "Or Chadash": ("maharal", "אור חדש", 9),
-    "Moreh Nevukhei HaZeman": ("chassidus_acharonim", "מורה נבוכי הזמן", 1),
-    "Shenei Luchot HaBerit": ("chassidus_acharonim", "שני לוחות הברית (של\"ה)", 2),
-    "Shenei Luchot HaBrit": ("chassidus_acharonim", "שני לוחות הברית (של\"ה)", 2),
-    "Avodat Yisrael": ("chassidus_acharonim", "עבודת ישראל", 3),
-    "Maor VaShemesh": ("chassidus_acharonim", "מאור ושמש", 4),
-    "Bnei Yissaschar": ("chassidus_acharonim", "בני יששכר", 5),
-    "Yismach Moshe": ("chassidus_acharonim", "ישמח משה", 6),
-    "Derekh Mitzvotekha": ("chassidus_acharonim", "דרך מצותיך", 7),
-    "Chiddushei HaRim on Torah": ("chassidus_acharonim", "חידושי הרי\"ם", 8),
-    "Tiferet Shlomo": ("chassidus_acharonim", "תפארת שלמה", 9),
-    "Beit Yaakov on Torah": ("chassidus_acharonim", "בית יעקב", 10),
-    "Sod Yesharim": ("chassidus_acharonim", "סוד ישרים", 10),
-    "Sefat Emet": ("chassidus_acharonim", "שפת אמת", 11),
-    "Peri Tzadik": ("chassidus_acharonim", "פרי צדיק", 12),
-    "Pri Tzadik": ("chassidus_acharonim", "פרי צדיק", 12),
-    "Tzidkat HaTzadik": ("chassidus_acharonim", "צדקת הצדיק", 12),
-    "Resisei Layla": ("chassidus_acharonim", "רסיסי לילה", 12),
-    "Kedushat Levi": ("chassidus_acharonim", "קדושת לוי", 13),
-    "Noam Elimelech": ("chassidus_acharonim", "נועם אלימלך", 14),
-    "Mei HaShiloach": ("chassidus_acharonim", "מי השילוח", 15),
-    "Me'or Einayim": ("chassidus_acharonim", "מאור עינים", 16),
-    "Degel Machaneh Ephraim": ("chassidus_acharonim", "דגל מחנה אפרים", 17),
-    "Ohev Yisrael": ("chassidus_acharonim", "אוהב ישראל", 18),
-    "Be'er Mayim Chaim": ("chassidus_acharonim", "באר מים חיים", 19),
-    "Toldot Yaakov Yosef": ("chassidus_acharonim", "תולדות יעקב יוסף", 20),
-    "Torah Or": ("chassidus_acharonim", "תורה אור", 21),
-    "Likkutei Torah": ("chassidus_acharonim", "ליקוטי תורה", 22),
-    "Tanya": ("chassidus_acharonim", "תניא", 23),
-    "Likutei Moharan": ("chassidus_acharonim", "ליקוטי מוהר\"ן", 24),
-    "Panim Yafot": ("chassidus_acharonim", "פנים יפות", 25),
-    "Sermons Unto My People": ("chassidus_acharonim", "דרשות לעמי", 14),
-}
-
-CORPUS_META: dict[str, tuple[str, int]] = {
-    "tanach": ("תנ\"ך", 1),
-    "bavli": ("תלמוד בבלי", 2),
-    "yerushalmi": ("תלמוד ירושלמי", 3),
-    "mishnah_tosefta": ("משנה ותוספתא", 4),
-    "midrash_aggadah": ("מדרשי חז\"ל", 5),
-    "midrash_halacha": ("מדרשי הלכה", 6),
-    "zohar_kabbalah": ("זוהר וקבלה", 7),
-    "rishonim": ("ראשונים ופוסקים", 8),
-    "maharal": ("ספרי המהר\"ל מפראג", 9),
-    "chassidus_acharonim": ("ספרי החסידות והאחרונים", 10),
-    "shem_mishmuel": ("ספר שם משמואל (השוואות פנימיות)", 11),
-}
-
-HISTORICAL_NOTES_HE: dict[int, str] = {
-    5670: "שנת הסתלקות אביו בעל ה'אבני נזר' וראשית הנהגת רבינו בסוכטשוב.",
-    5671: "שנת ההנהגה השלמה הראשונה בסוכטשוב לאחר הסתלקות בעל ה'אבני נזר'.",
-    5672: "ימי פריחת הישיבה והחצר בסוכטשוב בטרם פרוץ המלחמה העולמית.",
-    5673: "שנת תרע\"ג בסוכטשוב – העמקת יסודות קוצק וסוכטשוב בפרשיות התורה והמועדים.",
-    5674: "שנת השלווה האחרונה בסוכטשוב קודם פרוץ מלחמת העולם הראשונה בקיץ תרע\"ד.",
-    5675: "ראשית מלחמת העולם הראשונה; חזית הקרבות חוצה את סוכטשוב והגלייה ללודז'.",
-    5676: "בעיצומה של מלחמת העולם הראשונה בגלות לודז' – חיזוק האמונה מתוך ההסתר.",
-    5677: "שנות המצוקה והמלחמה בפולין – בירור ניצוצות הקדושה מתוך כור ההיתוך.",
-    5678: "שנת סיום המלחמה והתעוררות תקוות הגאולה לצד טלטולי התקופה.",
-    5679: "ראשית השיקום לאחר המלחמה; חיבור מחודש של חיי התורה בפולין.",
-    5680: "התבססות החצר מחדש לאחר המלחמה והרחבת הדרושים ההלכתיים-חסידיים.",
-    5681: "שנת תרפ\"א – מערכות שלמות על פי יסודות ה'אבני נזר'.",
-    5682: "שנות הזקנה המאירות – תמציתיות חריפה וחיבור כלל הגלויות לתכליתן.",
-    5683: "שנת תרפ\"ג – חזרה מחודשת ומזוקקת אל מדרשי היסוד.",
-    5684: "שנת תרפ\"ד – מאמרים רחבי יריעה על פנימיות ההודאה והנס.",
-    5685: "מן השנים האחרונות לחיי רבינו קודם הסתלקותו בכ\"ד טבת תרפ\"ו.",
-    5686: "מאמרי השנה האחרונה לחיי רבינו (תרפ\"ו).",
-}
-
-ROLE_HE_MAP = {
-    "opening_catalyst": "מקור הפתיחה",
-    "kushya_target": "מוקד הקושיא",
-    "diyuk_wording": "דיוק בלשון הכתוב",
-    "proof_text": "ראיה וסיוע",
-    "resolved_contradiction": "יישוב המקראות",
-    "supporting_illustration": "המחשה והקבלה",
-    "lineage_root": "שורש היסוד",
-    "parallel_synthesis": "הקבלה רעיונית",
-    "complementary_angle": "זווית משלימה",
-    "dialectical_contrast": "שיטה חולקת",
-    "shared_mashal": "משל משותף",
-    "halachic_bridge": "גשר הלכתי-חסידי",
-    "self_cross_reference": "הפניה פנימית בשם משמואל",
-}
-
-VALID_ROLES = {
-    "year_header", "opening_quote", "kushya", "mashal", "yesod",
-    "diyuk", "development", "tirutz", "avodah_application", "chasima",
-}
-VALID_RELS = {
-    "lineage_root", "parallel_synthesis", "complementary_angle",
-    "dialectical_contrast", "shared_mashal", "halachic_bridge", "self_cross_reference",
-}
-
-TOPIC_STOP_PREFIXES = (
-    "סוד ה", "סוד ", "עניין ה", "עניין ", "ענין ה", "ענין ", "מידת ה", "מידת ",
-    "מדת ה", "מדת ", "בחינת ה", "בחינת ", "כוח ה", "כוח ", "כח ה", "כח ", "מעלת ה", "מעלת ",
-)
-
-# Controlled core concept lexicon so recurring Chassidic/Torah concepts cluster across discourses
-CANONICAL_CONCEPT_ROOTS: list[tuple[tuple[str, ...], str, str]] = [
-    (("פך", "שמן"), "פך השמן החתום", "ner_chanukah_and_yavan"),
-    (("הלל", "הודאה"), "הלל והודאה בחנוכה", "ner_chanukah_and_yavan"),
-    (("קבעום",), "קביעת ימי חנוכה לדורות", "ner_chanukah_and_yavan"),
-    (("מוסיף", "פוחת"), "מחלוקת בית שמאי ובית הלל בנרות", "halacha_and_lomdus"),
-    (("בית שמאי", "בית הלל"), "מחלוקת בית שמאי ובית הלל בנרות", "halacha_and_lomdus"),
-    (("נר שבת", "חנוכה"), "נר שבת ונר חנוכה", "shabbos_and_zmanim"),
-    (("מזוזה", "שמאל"), "מזוזה בימין ונר חנוכה בשמאל", "halacha_and_lomdus"),
-    (("כבתה", "זקוק"), "כבתה אין זקוק לה", "halacha_and_lomdus"),
-    (("טומאה", "בציבור"), "טומאה דחויה והותרה בציבור", "halacha_and_lomdus"),
-    (("פתילות", "ושמנים"), "פתילות ושמנים בחנוכה ובשבת", "halacha_and_lomdus"),
-    (("תרמודאי",), "עד דכליא רגלי דתרמודאי", "ner_chanukah_and_yavan"),
-    (("רשות הרבים", "חוץ"), "הארת החוץ ורשות הרבים", "ner_chanukah_and_yavan"),
-    (("חכמת יוון",), "חכמת יוון מול קדושת התורה", "ner_chanukah_and_yavan"),
-    (("מלכות יוון",), "חכמת יוון מול קדושת התורה", "ner_chanukah_and_yavan"),
-    (("אור הגנוז",), "האור הגנוז בנרות חנוכה", "ner_chanukah_and_yavan"),
-    (("זאת חנוכה",), "זאת חנוכה וסוד השמיני", "shabbos_and_zmanim"),
-    (("שבעה", "שמונה"), "טבע (שבע) ולמעלה מן הטבע (שמונה)", "metaphysics_and_briah"),
-    (("ראש חודש טבת",), "ראש חודש טבת וירחין דעשו", "shabbos_and_zmanim"),
-    (("ירחין דעשו",), "ראש חודש טבת וירחין דעשו", "shabbos_and_zmanim"),
-    (("אבני נזר",), "מסורת ה'אבני נזר' ובית אבא", "halacha_and_lomdus"),
-    (("ישב", "בשלוה"), "ביקש יעקב לישב בשלוה", "yosf_and_shvatim"),
-    (("מכירת יוסף",), "יוסף הצדיק ואחדות השבטים", "yosf_and_shvatim"),
-    (("יוסף", "והשבטים"), "יוסף הצדיק ואחדות השבטים", "yosf_and_shvatim"),
-    (("נפח", "זהבי"), "משל הנפח ובנו הזהבי", "yosf_and_shvatim"),
-    (("ברית מילה",), "קדושת הברית ומצות מילה", "avodas_hashem_and_nefesh"),
-    (("פריעה",), "קדושת הברית ומצות מילה", "avodas_hashem_and_nefesh"),
-    (("מסירות נפש",), "מסירות נפש למעלה מן הטבע", "avodas_hashem_and_nefesh"),
-    (("מוח", "ולב"), "מוחין, לב וכוחות הנפש", "avodas_hashem_and_nefesh"),
-]
 
 
 def strip_nikud(s: str) -> str:
-    return NIKUD_RE.sub("", s)
+    return strip_diacritics(s)
 
 
 def enforce_exact_consonants(raw: str, pointed: str) -> str:
@@ -333,34 +86,6 @@ def enforce_exact_consonants(raw: str, pointed: str) -> str:
             out.extend(r_toks[i1:i2])
     res = "".join(out)
     return res if strip_nikud(res) == raw_base else raw
-
-
-def compute_sort_key(ref: str) -> str:
-    m_daf = re.search(r"(\d+)([ab])(?::(\d+))?", ref)
-    if m_daf and any(ref.startswith(b) for b, v in CANONICAL_BOOK_ORDER.items() if v[0] == "bavli"):
-        d = int(m_daf.group(1))
-        am = 1 if m_daf.group(2) == "a" else 2
-        seg = int(m_daf.group(3) or 1)
-        return f"{d:03d}.{am}.{seg:03d}"
-    nums = [int(x) for x in re.findall(r"\d+", ref)]
-    if nums:
-        return ".".join(f"{n:04d}" for n in nums[:3])
-    return ref
-
-
-def classify_citation_usage(c_idx: int, seg_obj: dict[str, Any], anc_start: int, anc_text: str) -> tuple[str, str | None]:
-    raw = seg_obj["source_raw"]
-    ctx = raw[max(0, anc_start - 55) : min(len(raw), anc_start + len(anc_text) + 75)]
-    if any(k in ctx for k in ("דקדק", "מדוקדק", "דייק", "ולא כתיב", "מדכתיב", "נקוד על", "שלשלת")):
-        # Pick 2-4 words from exact_text as diyuk_phrase_he if present in canonical excerpt
-        return ("diyuk_wording", anc_text[:45].strip())
-    if any(k in ctx for k in ("ליישב", "סתירת", "ורמינהו", "והא כתיב")):
-        return ("resolved_contradiction", None)
-    if seg_obj.get("discourse_role") == "kushya" or any(k in ctx for k in ("יפלא", "להבין", "הקשה", "קשה")):
-        return ("kushya_target", None)
-    if c_idx == 1 and seg_obj["seg_index"] <= 2:
-        return ("opening_catalyst", None)
-    return ("proof_text", None)
 
 
 def resolve_clause_weave(raw: str, weave_pairs: list[list[str]]) -> list[dict[str, Any]] | None:
@@ -1023,7 +748,7 @@ def compile_run_shards(run_dir: Path) -> tuple[list[dict[str, Any]], list[dict[s
 
         sec_dir = DATA_DIR / "maamarim" / sec_id
         sec_dir.mkdir(parents=True, exist_ok=True)
-        (sec_dir / f"{mid}.json").write_text(json.dumps(shard_doc, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(sec_dir / f"{mid}.json", shard_doc)
         built_shards.append(shard_doc)
 
         tops_in = auth.get("tops") if "tops" in auth else auth.get("topics", [])
@@ -1512,7 +1237,7 @@ def upgrade_and_rebuild_global_indexes(
         doc["theme_memberships"] = maamar_theme_map.get(mid, [])
         ccb.process_shard_chains_and_diyuk(doc)
         slr.enrich_shard_licenses(doc, lic_resolver)
-        sp.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(sp, doc)
 
         sec_id = doc["section_id"]
         vol_id = doc["volume_id"]
@@ -1760,18 +1485,14 @@ def upgrade_and_rebuild_global_indexes(
         },
     ]
 
-    (DATA_DIR / "toc.json").write_text(
-        json.dumps(
-            {
-                "schema_version": "1.0.0",
-                "volumes": built_volumes,
-                "chronological_years": chronological_years,
-                "special_occasions_index": special_occasions_index,
-            },
-            ensure_ascii=False,
-            indent=2,
-        ),
-        encoding="utf-8",
+    atomic_write_json(
+        DATA_DIR / "toc.json",
+        {
+            "schema_version": "1.0.0",
+            "volumes": built_volumes,
+            "chronological_years": chronological_years,
+            "special_occasions_index": special_occasions_index,
+        },
     )
 
     # Write `sources.json` (deduplicating same book_slug within a corpus, e.g. Bereishit vs Bereshit Rabbah)
@@ -1803,11 +1524,7 @@ def upgrade_and_rebuild_global_indexes(
         ]
         built_corpora.append({"corpus_id": corp_id, "title_he": corp_he, "order": corp_ord, "books": built_books})
 
-    (DATA_DIR / "indexes").mkdir(parents=True, exist_ok=True)
-    (DATA_DIR / "indexes" / "sources.json").write_text(
-        json.dumps({"schema_version": "1.0.0", "corpora": built_corpora}, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
+    atomic_write_json(DATA_DIR / "indexes" / "sources.json", {"schema_version": "1.0.0", "corpora": built_corpora})
 
     # Write `topics.json` (strip private `_clean` / `_toks` helper keys)
     facets_list = [
@@ -1825,24 +1542,14 @@ def upgrade_and_rebuild_global_indexes(
         ],
         key=lambda t: (-len(t["occurrences"]), t["term_he"]),
     )
-    (DATA_DIR / "indexes" / "topics.json").write_text(
-        json.dumps({"schema_version": "1.0.0", "facets": facets_list, "topics": public_topics}, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
+    atomic_write_json(DATA_DIR / "indexes" / "topics.json", {"schema_version": "1.0.0", "facets": facets_list, "topics": public_topics})
 
     # Write `themes.json`
-    (DATA_DIR / "themes.json").write_text(
-        json.dumps({"schema_version": "1.0.0", "themes": themes_list}, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
+    atomic_write_json(DATA_DIR / "themes.json", {"schema_version": "1.0.0", "themes": themes_list})
 
     # Write `audits.json`
     all_final_audits = list(existing_audits.values()) + theme_audits + topic_audits
-    (DATA_DIR / "audits").mkdir(parents=True, exist_ok=True)
-    (DATA_DIR / "audits" / "audits.json").write_text(
-        json.dumps({"schema_version": "1.0.0", "audits": all_final_audits}, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
+    atomic_write_json(DATA_DIR / "audits" / "audits.json", {"schema_version": "1.0.0", "audits": all_final_audits})
 
     # Write `manifest.json`
     conn = sqlite3.connect(str(DB_PATH))
@@ -1909,7 +1616,7 @@ def upgrade_and_rebuild_global_indexes(
             "beit_midrash_graph": "data/indexes/graph.json",
         },
     }
-    (DATA_DIR / "manifest.json").write_text(json.dumps(manifest_doc, ensure_ascii=False, indent=2), encoding="utf-8")
+    atomic_write_json(DATA_DIR / "manifest.json", manifest_doc)
 
     print(
         f"MERGED CORPUS READY: {len(distinct_sections)} section(s), {len(all_shards)} maamarim, "
@@ -2129,21 +1836,13 @@ def merge_option_c_existing(run_dir: Path) -> list[tuple[str, dict[str, Any]]]:
         for old_f in sec_out_dir.glob("*.json"):
             old_f.unlink()
         for mid, doc in sorted(docs_map.items()):
-            (sec_out_dir / f"{mid}.json").write_text(
-                json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8"
-            )
+            atomic_write_json(sec_out_dir / f"{mid}.json", doc)
 
     # Write migrated contextual RT overrides, themes, and v2 topic store
     rt_out = json.loads((run_dir / "migrated_rt_overrides.json").read_text(encoding="utf-8"))
-    (ROOT / "local_db" / "rashei_tevos_contextual_overrides.json").write_text(
-        json.dumps(rt_out, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-    (DATA_DIR / "themes.json").write_text(
-        (run_dir / "migrated_themes.json").read_text(encoding="utf-8"), encoding="utf-8"
-    )
-    v2_topics_path.write_text(
-        json.dumps(v2_topics_by_mid, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    atomic_write_json(ROOT / "local_db" / "rashei_tevos_contextual_overrides.json", rt_out)
+    atomic_write_text(DATA_DIR / "themes.json", (run_dir / "migrated_themes.json").read_text(encoding="utf-8"))
+    atomic_write_json(v2_topics_path, v2_topics_by_mid)
     print(f"Merged Option C corpus shards into data/ ({sum(len(m) for m in compiled_by_sec.values())} shards across {sorted(compiled_by_sec.keys())}).")
     return extra_topics
 

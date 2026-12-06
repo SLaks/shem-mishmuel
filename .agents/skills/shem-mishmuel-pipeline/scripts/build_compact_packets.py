@@ -36,6 +36,10 @@ import hebrew_ref_resolver as hrr  # noqa: E402
 import citation_zone_matcher as czm  # noqa: E402
 import fetch_tanach_and_refs as ftr  # noqa: E402
 import prepare_citation_batches as pcb  # noqa: E402
+from smlib.batching import pack_batches  # noqa: E402
+from smlib.catalog import CHASSIDIC_MAHARAL_CATALOG, YEAR_MAP  # noqa: E402
+from smlib.hebrew_text import DIACRITICS_RE, HTML_TAG_RE  # noqa: E402
+from smlib.io import atomic_write_json  # noqa: E402
 
 CLASSICAL_CAT_PRIORITY: dict[str, int] = {
     "tanach": 0,
@@ -57,16 +61,9 @@ DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 
 MAX_BATCH_BYTES = 38_000
 
-NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
+NIKUD_RE = DIACRITICS_RE
 NON_HEB_RE = re.compile(r"[^\u05D0-\u05EA\s]")
-HTML_RE = re.compile(r"<[^>]+>")
-
-YEAR_MAP: dict[str, int] = {
-    'תר"ע': 5670, 'תרע"א': 5671, 'תרע"ב': 5672, 'תרע"ג': 5673, 'תרע"ד': 5674,
-    'תרע"ה': 5675, 'תרע"ו': 5676, 'תרע"ז': 5677, 'תרע"ח': 5678, 'תרע"ט': 5679,
-    'תר"פ': 5680, 'תר"ף': 5680, 'תרפ"א': 5681, 'תרפ"ב': 5682, 'תרפ"ג': 5683,
-    'תרפ"ד': 5684, 'תרפ"ה': 5685, 'תרפ"ו': 5686,
-}
+HTML_RE = HTML_TAG_RE
 
 ABBR_LEXICON: dict[str, str] = {
     'הקב"ה': "הקדוש ברוך הוא", 'שהקב"ה': "שהקדוש ברוך הוא", 'להקב"ה': "להקדוש ברוך הוא",
@@ -79,76 +76,6 @@ ABBR_LEXICON: dict[str, str] = {
     'משא"כ': "מה שאין כן", 'א"ר': "אמר רבי", 'ב"ש': "בית שמאי", 'ב"ה': "בית הלל",
     'אדה"ר': "אדם הראשון", 'ביהמ"ק': "בית המקדש", 'זוה"ק': "זוהר הקדוש", 'בזוה"ק': "בזוהר הקדוש",
 }
-
-CHASSIDIC_MAHARAL_CATALOG: list[tuple[str, str, str, str, str]] = [
-    ("Sefat Emet", "שפת אמת", "רבי יהודה אריה לייב מאלתר מגור", "kotzk_gur_peshischa", "פשיסחא – קוצק – גור"),
-    ("Chiddushei HaRim", "חידושי הרי\"ם", "רבי יצחק מאיר מאלתר מגור", "kotzk_gur_peshischa", "פשיסחא – קוצק – גור"),
-    ("Kedushat Levi", "קדושת לוי", "רבי לוי יצחק מברדיטשוב", "classic_chassidus", "חסידות ראשונים"),
-    ("Noam Elimelech", "נועם אלימלך", "רבי אלימלך מליז'נסק", "classic_chassidus", "חסידות ראשונים"),
-    ("Mei HaShiloach", "מי השילוח", "רבי מרדכי יוסף מאיזביצא", "izhbitz_radzin_lublin", "איזביצא – רדזין – לובלין"),
-    ("Beit Yaakov", "בית יעקב", "רבי יעקב ליינר מאיזביצא", "izhbitz_radzin_lublin", "איזביצא – רדזין – לובלין"),
-    ("Sod Yesharim", "סוד ישרים", "רבי גרשון חנוך הניך ליינר מרדזין", "izhbitz_radzin_lublin", "איזביצא – רדזין – לובלין"),
-    ("Resisei Layla", "רסיסי לילה", "רבי צדוק הכהן מלובלין", "izhbitz_radzin_lublin", "איזביצא – רדזין – לובלין"),
-    ("Pri Tzadik", "פרי צדיק", "רבי צדוק הכהן מלובלין", "izhbitz_radzin_lublin", "איזביצא – רדזין – לובלין"),
-    ("Peri Tzadik", "פרי צדיק", "רבי צדוק הכהן מלובלין", "izhbitz_radzin_lublin", "איזביצא – רדזין – לובלין"),
-    ("Tzidkat HaTzadik", "צדקת הצדיק", "רבי צדוק הכהן מלובלין", "izhbitz_radzin_lublin", "איזביצא – רדזין – לובלין"),
-    ("Bnei Yissaschar", "בני יששכר", "רבי צבי אלימלך מדינוב", "classic_chassidus", "חסידות ראשונים"),
-    ("Degel Machaneh Ephraim", "דגל מחנה אפרים", "רבי משה חיים אפרים מסדילקוב", "classic_chassidus", "חסידות ראשונים"),
-    ("Me'or Einayim", "מאור עינים", "רבי מנחם נחום מטשרנוביל", "classic_chassidus", "חסידות ראשונים"),
-    ("Ohev Yisrael", "אוהב ישראל", "רבי אברהם יהושע השיל מאפטא", "classic_chassidus", "חסידות ראשונים"),
-    ("Avodat Yisrael", "עבודת ישראל", "רבי ישראל הופשטיין מקוז'ניץ", "classic_chassidus", "חסידות ראשונים"),
-    ("Maor VaShemesh", "מאור ושמש", "רבי קלונימוס קלמן הלוי מקראקא", "classic_chassidus", "חסידות ראשונים"),
-    ("Be'er Mayim Chaim", "באר מים חיים", "רבי חיים טירר מטשרנוביץ", "classic_chassidus", "חסידות ראשונים"),
-    ("Yismach Moshe", "ישמח משה", "רבי משה טייטלבוים מאוהעל", "classic_chassidus", "חסידות פולין והונגריה"),
-    ("Toldot Yaakov Yosef", "תולדות יעקב יוסף", "רבי יעקב יוסף מפולנאה", "classic_chassidus", "חסידות ראשונים"),
-    ("Tiferet Shlomo", "תפארת שלמה", "רבי שלמה הכהן מרדומסק", "classic_chassidus", "חסידות פולין"),
-    ("Tanya", "תניא", "רבי שניאור זלמן מלאדי", "classic_chassidus", "חב\"ד"),
-    ("Torah Or", "תורה אור", "רבי שניאור זלמן מלאדי", "classic_chassidus", "חב\"ד"),
-    ("Likkutei Torah", "ליקוטי תורה", "רבי שניאור זלמן מלאדי", "classic_chassidus", "חב\"ד"),
-    ("Derekh Mitzvotekha", "דרך מצותיך", "רבי מנחם מנדל שניאורסון מליובאוויטש (צמח צדק)", "classic_chassidus", "חב\"ד"),
-    ("Likutei Moharan", "ליקוטי מוהר\"ן", "רבי נחמן מברסלב", "classic_chassidus", "ברסלב"),
-    ("Likkutei Moharan", "ליקוטי מוהר\"ן", "רבי נחמן מברסלב", "classic_chassidus", "ברסלב"),
-    ("Shenei Luchot HaBrit", "שני לוחות הברית (של\"ה)", "רבי ישעיה הורוויץ (השל\"ה הקדוש)", "classic_chassidus", "חסידות ומחשבה"),
-    ("Shenei Luchot HaBerit", "שני לוחות הברית (של\"ה)", "רבי ישעיה הורוויץ (השל\"ה הקדוש)", "classic_chassidus", "חסידות ומחשבה"),
-    ("Ner Mitzvah", "נר מצוה", "מהר\"ל מפראג", "maharal", "תורת המהר\"ל מפראג"),
-    ("Gevurot Hashem", "גבורות ה'", "מהר\"ל מפראג", "maharal", "תורת המהר\"ל מפראג"),
-    ("Tiferet Yisrael", "תפארת ישראל", "מהר\"ל מפראג", "maharal", "תורת המהר\"ל מפראג"),
-    ("Netzach Yisrael", "נצח ישראל", "מהר\"ל מפראג", "maharal", "תורת המהר\"ל מפראג"),
-    ("Gur Aryeh", "גור אריה", "מהר\"ל מפראג", "maharal", "תורת המהר\"ל מפראג"),
-    ("Chiddushei Aggadot", "חידושי אגדות מהר\"ל", "מהר\"ל מפראג", "maharal", "תורת המהר\"ל מפראג"),
-    ("Chiddushei Agadot", "חידושי אגדות מהר\"ל", "מהר\"ל מפראג", "maharal", "תורת המהר\"ל מפראג"),
-    ("Or Chadash", "אור חדש", "מהר\"ל מפראג", "maharal", "תורת המהר\"ל מפראג"),
-    ("Derekh Chayim", "דרך חיים", "מהר\"ל מפראג", "maharal", "תורת המהר\"ל מפראג"),
-    ("Derech Chaim", "דרך חיים", "מהר\"ל מפראג", "maharal", "תורת המהר\"ל מפראג"),
-    ("Netivot Olam", "נתיבות עולם", "מהר\"ל מפראג", "maharal", "תורת המהר\"ל מפראג"),
-    ("Sha'ar HaPesukim", "שער הפסוקים", "רבי חיים ויטאל (מהרח\"ו משם האריז\"ל)", "kabbalah_rishonim", "זוהר, קבלה וראשונים"),
-    ("Pri Etz Chaim", "פרי עץ חיים", "רבי חיים ויטאל (מהרח\"ו משם האריז\"ל)", "kabbalah_rishonim", "זוהר, קבלה וראשונים"),
-    ("Sha'ar HaKavanot", "שער הכוונות", "רבי חיים ויטאל (מהרח\"ו משם האריז\"ל)", "kabbalah_rishonim", "זוהר, קבלה וראשונים"),
-    ("Sha'ar HaGilgulim", "שער הגלגולים", "רבי חיים ויטאל (מהרח\"ו משם האריז\"ל)", "kabbalah_rishonim", "זוהר, קבלה וראשונים"),
-    ("Sefer HaLikkutim", "ספר הליקוטים", "רבי חיים ויטאל (מהרח\"ו משם האריז\"ל)", "kabbalah_rishonim", "זוהר, קבלה וראשונים"),
-    ("Etz Chaim", "עץ חיים", "רבי חיים ויטאל (מהרח\"ו משם האריז\"ל)", "kabbalah_rishonim", "זוהר, קבלה וראשונים"),
-    ("Pardes Rimmonim", "פרדס רימונים", "רבי משה קורדובירו (הרמ\"ק)", "kabbalah_rishonim", "זוהר, קבלה וראשונים"),
-    ("Tomer Devorah", "תומר דבורה", "רבי משה קורדובירו (הרמ\"ק)", "kabbalah_rishonim", "זוהר, קבלה וראשונים"),
-    ("Zohar Chadash", "זוהר חדש", "תורת הסוד והזוהר", "kabbalah_rishonim", "זוהר, קבלה וראשונים"),
-    ("Tikkunei Zohar", "תיקוני זוהר", "תורת הסוד והזוהר", "kabbalah_rishonim", "זוהר, קבלה וראשונים"),
-    ("Or HaChaim", "אור החיים", "רבי חיים בן עטר", "kabbalah_rishonim", "פרשנות, קבלה וראשונים"),
-    ("Kli Yakar", "כלי יקר", "רבי שלמה אפרים מלונטשיץ", "kabbalah_rishonim", "פרשנות, קבלה וראשונים"),
-    ("Sforno", "ספורנו", "רבי עובדיה ספורנו", "kabbalah_rishonim", "פרשנות, קבלה וראשונים"),
-    ("Rabbeinu Bahya", "רבנו בחיי", "רבנו בחיי בן אשר", "kabbalah_rishonim", "פרשנות, קבלה וראשונים"),
-    ("Ramban", "רמב\"ן", "רבי משה בן נחמן (הרמב\"ן)", "kabbalah_rishonim", "פרשנות, קבלה וראשונים"),
-    ("Meshech Chokhmah", "משך חכמה", "רבי מאיר שמחה הכהן מדווינסק", "kabbalah_rishonim", "פרשנות, קבלה וראשונים"),
-    ("Haamek Davar", "העמק דבר", "הנצי\"ב מוולוז'ין", "kabbalah_rishonim", "פרשנות, קבלה וראשונים"),
-    ("Panim Yafot", "פנים יפות", "רבי פנחס הלוי הורוויץ (בעל ההפלאה)", "kabbalah_rishonim", "פרשנות, קבלה וראשונים"),
-    ("Akeidat Yitzchak", "עקידת יצחק", "רבי יצחק עראמה", "kabbalah_rishonim", "פרשנות, קבלה וראשונים"),
-    ("Chovot HaLevavot", "חובות הלבבות", "רבנו בחיי אבן פקודה", "kabbalah_rishonim", "מחשבה וראשונים"),
-    ("Sefer HaIkkarim", "ספר העיקרים", "רבי יוסף אלבו", "kabbalah_rishonim", "מחשבה וראשונים"),
-    ("Kuzari", "ספר הכוזרי", "רבי יהודה הלוי", "kabbalah_rishonim", "מחשבה וראשונים"),
-    ("Derashot HaRan", "דרשות הר\"ן", "רבנו נסים בן ראובן (הר\"ן)", "kabbalah_rishonim", "מחשבה וראשונים"),
-    ("Mesillat Yesharim", "מסילת ישרים", "רבי משה חיים לוצאטו (הרמח\"ל)", "kabbalah_rishonim", "קבלה ומחשבה"),
-    ("Derekh Hashem", "דרך ה'", "רבי משה חיים לוצאטו (הרמח\"ל)", "kabbalah_rishonim", "קבלה ומחשבה"),
-    ("Da'at Tevunot", "דעת תבונות", "רבי משה חיים לוצאטו (הרמח\"ל)", "kabbalah_rishonim", "קבלה ומחשבה"),
-    ("Nefesh HaChayim", "נפש החיים", "רבי חיים מוולוז'ין", "kabbalah_rishonim", "קבלה ומחשבה"),
-]
 
 SORTED_CATALOG_PREFIXES = sorted(CHASSIDIC_MAHARAL_CATALOG, key=lambda x: len(x[0]), reverse=True)
 
@@ -1071,19 +998,15 @@ def main() -> int:
     )
 
     det_out = run_dir / "deterministic_packets.json"
-    det_out.write_text(
-        json.dumps(
-            [
-                {
-                    **pkt,
-                    "segments": [{k: v for k, v in s.items() if not k.startswith("_")} for s in pkt["segments"]],
-                }
-                for pkt in full_packets
-            ],
-            ensure_ascii=False,
-            indent=2,
-        ),
-        encoding="utf-8",
+    atomic_write_json(
+        det_out,
+        [
+            {
+                **pkt,
+                "segments": [{k: v for k, v in s.items() if not k.startswith("_")} for s in pkt["segments"]],
+            }
+            for pkt in full_packets
+        ],
     )
 
     # Emit compact, token-lean (`<= 38 KB`) Option C single-pass authoring batches (NO biur_he / NO nikud!)
@@ -1092,12 +1015,7 @@ def main() -> int:
     for old_b in batches_dir.glob("batch_*.json"):
         old_b.unlink()
 
-    batches: list[list[dict[str, Any]]] = []
-    cur_batch: list[dict[str, Any]] = []
-
-    def _ser_len(items: list[dict[str, Any]]) -> int:
-        return len(json.dumps(items, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
-
+    lean_items: list[dict[str, Any]] = []
     for pkt in full_packets:
         segs_payload = []
         for s in pkt["segments"]:
@@ -1113,57 +1031,44 @@ def main() -> int:
                     entry_s["split_hints"] = s["_split_hints"]
                 segs_payload.append(entry_s)
 
-        lean_item = {
-            "id": pkt["maamar_id"],
-            "mode": "full",
-            "sec": pkt["section_title_he"],
-            "yr": pkt["year"]["hebrew"],
-            "occ": pkt["occasion"]["label_he"],
-            "segs": segs_payload,
-            "c_cits": [
-                [c["seg_index"], c["display_ref_he"], c["sefaria_ref"], c["source_anchor"]["exact_text"]]
-                for c in pkt["candidate_citations"]
-                if not c.get("unconfirmed_external")
-            ],
-            "c_pars": [
-                {
-                    "cid": p.get("cand_id") or p["sefaria_ref"],
-                    "sref": p["sefaria_ref"],
-                    "seg": p.get("seg_index") or p.get("default_seg_index", 1),
-                    "sefer": p["sefer_he"],
-                    "stream": p["intellectual_stream"],
-                    "ref_he": p["display_ref_he"],
-                    "txt": p["target_excerpt_he"],
-                }
-                for p in pkt["candidate_parallels"]
-            ],
-        }
-        if cur_batch and _ser_len(cur_batch + [lean_item]) > MAX_BATCH_BYTES:
-            batches.append(cur_batch)
-            cur_batch = [lean_item]
-        else:
-            cur_batch.append(lean_item)
+        lean_items.append(
+            {
+                "id": pkt["maamar_id"],
+                "mode": "full",
+                "sec": pkt["section_title_he"],
+                "yr": pkt["year"]["hebrew"],
+                "occ": pkt["occasion"]["label_he"],
+                "segs": segs_payload,
+                "c_cits": [
+                    [c["seg_index"], c["display_ref_he"], c["sefaria_ref"], c["source_anchor"]["exact_text"]]
+                    for c in pkt["candidate_citations"]
+                    if not c.get("unconfirmed_external")
+                ],
+                "c_pars": [
+                    {
+                        "cid": p.get("cand_id") or p["sefaria_ref"],
+                        "sref": p["sefaria_ref"],
+                        "seg": p.get("seg_index") or p.get("default_seg_index", 1),
+                        "sefer": p["sefer_he"],
+                        "stream": p["intellectual_stream"],
+                        "ref_he": p["display_ref_he"],
+                        "txt": p["target_excerpt_he"],
+                    }
+                    for p in pkt["candidate_parallels"]
+                ],
+            }
+        )
 
-    if cur_batch:
-        batches.append(cur_batch)
-
-    tail_merge_bytes = 44_000
-    while len(batches) >= 2 and len(batches[-1]) <= 2:
-        merged = batches[-2] + batches[-1]
-        if _ser_len(merged) <= tail_merge_bytes:
-            batches[-2] = merged
-            batches.pop()
-            continue
-        mid = len(merged) // 2
-        if _ser_len(merged[:mid]) <= tail_merge_bytes and _ser_len(merged[mid:]) <= tail_merge_bytes:
-            batches[-2] = merged[:mid]
-            batches[-1] = merged[mid:]
-        break
-
+    batches = pack_batches(
+        lean_items,
+        target_bytes=MAX_BATCH_BYTES,
+        max_bytes=44_000,
+        hard_cap_bytes=46_080,
+        min_tail_items=2,
+    )
     batch_idx = len(batches)
     for idx, b_items in enumerate(batches, 1):
-        out_f = batches_dir / f"batch_{idx:02d}.json"
-        out_f.write_text(json.dumps(b_items, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        atomic_write_json(batches_dir / f"batch_{idx:02d}.json", b_items, indent=None)
 
     total_lean_bytes = sum(p.stat().st_size for p in batches_dir.glob("batch_*.json"))
     print(

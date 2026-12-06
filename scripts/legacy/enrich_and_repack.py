@@ -19,20 +19,23 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 import hebrew_ref_resolver as hrr  # noqa: E402
 import citation_zone_matcher as czm  # noqa: E402
+from smlib.hebrew_text import DIACRITICS_RE, norm_search_consonants  # noqa: E402
+from smlib.io import atomic_write_json  # noqa: E402
+
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 PACKETS_DIR = ROOT / "local_db" / "packets"
 
-NIKUD_RE = re.compile(r"[\u0591-\u05C7]")
+NIKUD_RE = DIACRITICS_RE
 NON_HEB_RE = re.compile(r"[^\u05D0-\u05EA\s]")
 
 
 def norm_cons(s: str) -> str:
-    s = NIKUD_RE.sub("", s).replace("־", " ").replace("\u05be", " ")
+    s = norm_search_consonants(s)
     s = s.replace("אלקים", "אלהים").replace("ה'", "יהוה").replace("ה׳", "יהוה")
     return re.sub(r"\s+", " ", NON_HEB_RE.sub(" ", s)).strip()
 
@@ -481,9 +484,7 @@ def main() -> None:
     for old_b in PACKETS_DIR.glob("batch_*.json"):
         old_b.unlink()
 
-    (PACKETS_DIR / "all_96_packets.json").write_text(
-        json.dumps(packets, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    atomic_write_json(PACKETS_DIR / "all_96_packets.json", packets)
 
     batches: list[list[dict[str, Any]]] = []
     cur_batch: list[dict[str, Any]] = []
@@ -504,7 +505,7 @@ def main() -> None:
     print(f"Total clean candidate citations across 96 maamarim: {total_cits_after}")
     for i, b in enumerate(batches, 1):
         bpath = PACKETS_DIR / f"batch_{i:02d}.json"
-        bpath.write_text(json.dumps(b, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(bpath, b)
         print(
             f"  {bpath.name}: {len(b):2d} maamarim ({b[0]['maamar_id']} .. {b[-1]['maamar_id']}), "
             f"segs={sum(len(x['segments']) for x in b):3d}, words={sum(x['word_count'] for x in b):,}"
