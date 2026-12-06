@@ -372,11 +372,10 @@
       "chain_children": [
         {
           "citation_id": "cit-cue-chanukah-5680-05-s01-064",
-          "sefaria_ref": "External:תלמוד בבלי, מסכת גיטין",
-          "display_he": "תלמוד בבלי, מסכת גיטין",
-          "source_text_available": false,
-          "source_provider": "unavailable",
-          "unresolved_source_id": "unres-cit-cue-chanukah-5680-05-s01-064"
+          "sefaria_ref": "Gittin 77a:8",
+          "display_he": "גיטין ע״ז ע״א",
+          "source_text_available": true,
+          "source_provider": "sefaria"
         }
       ]
     },
@@ -454,21 +453,20 @@
       "category": "bavli",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "תלמוד בבלי, מסכת גיטין",
-      "sefaria_ref": "External:תלמוד בבלי, מסכת גיטין",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-chanukah-5680-05-s01-064",
+      "display_ref_he": "גיטין ע״ז ע״א",
+      "sefaria_ref": "Gittin 77a:8",
+      "sefaria_url": "https://www.sefaria.org/Gittin_77a.8",
+      "canonical_excerpt_he": "תַּנְיָא, רַבִּי אוֹמֵר: ״לְאַחַר הָרֶגֶל״ – שְׁלֹשִׁים יוֹם. נְפַק רַבִּי חִיָּיא דַּרְשַׁהּ מִשְּׁמֵיהּ דְּרַבִּי – וְקַלְּסוּהּ; מִשְּׁמֵיהּ דְּרַבִּים – וְלָא קַלְּסוּהּ; אַלְמָא לֵית הִילְכְתָא כְּוָותֵיהּ.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.5,
+        "confidence": 0.95,
         "audit_id": "aud-cit-cue-chanukah-5680-05-s01-064"
       },
       "cited_via": [
@@ -479,7 +477,12 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "source_url": "https://www.sefaria.org/Gittin_77a.8",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
     }
   ],
   "parallels": [

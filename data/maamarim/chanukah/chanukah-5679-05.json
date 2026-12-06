@@ -1044,11 +1044,10 @@
       "cited_via": [
         {
           "citation_id": "cit-cue-chanukah-5679-05-s03-055",
-          "sefaria_ref": "External:מדרש דברים רבה",
-          "display_he": "מדרש דברים רבה",
-          "source_text_available": false,
-          "source_provider": "unavailable",
-          "unresolved_source_id": "unres-cit-cue-chanukah-5679-05-s03-055"
+          "sefaria_ref": "Bereshit Rabbah 46:9",
+          "display_he": "בראשית רבה מ״ו:ט׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
         }
       ]
     },
@@ -1246,26 +1245,30 @@
         "char_end": 1901,
         "exact_text": "חומות מגדלי וכו'"
       },
-      "category": "acharonim_chassidus",
+      "category": "rishonim",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "פיוט מעוז צור",
-      "sefaria_ref": "External:פיוט מעוז צור",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
+      "display_ref_he": "סידור אשכנז, חנוכה, פיוט מעוז צור",
+      "sefaria_ref": "Siddur Ashkenaz, Festivals, Chanukah, Candle Lighting, Ma'oz Tzur",
+      "sefaria_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Festivals,_Chanukah,_Candle_Lighting,_Ma'oz_Tzur",
+      "canonical_excerpt_he": "יְוָנִים נִקְבְּצוּ עָלַי אֲזַי בִּימֵי חַשְׁמַנִּים. וּפָרְצוּ חוֹמוֹת מִגְדָּלַי וְטִמְּאוּ כָּל הַשְּׁמָנִים. וּמִנּוֹתַר קַנְקַנִּים נַעֲשָׂה נֵס לַשּׁוֹשַׁנִּים. בְּנֵי בִינָה יְמֵי שְׁמוֹנָה קָבְעוּ שִׁיר וּרְנָנִים.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.5,
+        "confidence": 0.95,
         "audit_id": "aud-cit-chanukah-5679-05-s03-17"
       },
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5679-05-s03-17"
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Festivals,_Chanukah,_Candle_Lighting,_Ma'oz_Tzur",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Daat Siddur Ashkenaz",
+      "source_version_url": "http://www.daat.ac.il/daat/sidurim/tohen3.htm"
     },
     {
       "citation_id": "cit-chanukah-5679-05-s03-18",
@@ -1542,21 +1545,20 @@
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "מדרש דברים רבה",
-      "sefaria_ref": "External:מדרש דברים רבה",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-chanukah-5679-05-s03-055",
+      "display_ref_he": "בראשית רבה מ״ו:ט׳",
+      "sefaria_ref": "Bereshit Rabbah 46:9",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_46.9",
+      "canonical_excerpt_he": "וְזֶה הַדָּבָר אֲשֶׁר מָל יְהוֹשֻׁעַ, דָּבָר אָמַר לָהֶם יְהוֹשֻׁעַ וּמָלָן, אָמַר לָהֶם מָה אַתֶּם סְבוּרִין שֶׁאַתֶּם נִכְנָסִין לָאָרֶץ עֲרֵלִים, כָּךְ אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא לְאַבְרָהָם אָבִינוּ וְנָתַתִּי לְךָ וּלְזַרְעֲךָ אַחֲרֶיךָ וגו' עַל מְנָת (בראשית יז, ט): וְאַתָּה אֶת בְּרִיתִי תִשְׁמֹר.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.5,
+        "confidence": 0.95,
         "audit_id": "aud-cit-cue-chanukah-5679-05-s03-055"
       },
       "chain_children": [
@@ -1567,7 +1569,12 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "source_url": "https://www.sefaria.org/Bereshit_Rabbah_46.9",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
     }
   ],
   "parallels": [

@@ -697,22 +697,26 @@
       "citation_mode": "composite_quote",
       "usage_role": "proof_text",
       "display_ref_he": "מדרש תנחומא, האזינו ח׳",
-      "sefaria_ref": "External:מדרש תנחומא, האזינו ח׳",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
+      "sefaria_ref": "Midrash Tanchuma, Ha'azinu 8",
+      "sefaria_url": "https://www.sefaria.org/Midrash_Tanchuma,_Ha'azinu_8",
+      "canonical_excerpt_he": "וְאִם יַעֲמֹד בְּמִרְדּוֹ, מוֹרִידִין אוֹתוֹ לִשְׁאוֹל תַּחְתִּית, שְׁאוֹל וְגֵיהִנָּם, כָּעַקְרָב הַמֻּטָּל לָאָרֶץ וְלַשִּׂיחִין. וְאִם יָשׁוּב, זוֹרְקִין אוֹתוֹ לַחוּץ, כְּמוֹרֶה הַחֵץ בַּקֶּשֶׁת.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.5,
+        "confidence": 0.95,
         "audit_id": "aud-cit-chanukah-5673-06-s04-05"
       },
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5673-06-s04-05"
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_url": "https://www.sefaria.org/Midrash_Tanchuma,_Ha'azinu_8",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Midrash Tanchuma -- Torat Emet",
+      "source_version_url": "http://www.toratemetfreeware.com/online/a_root.html"
     },
     {
       "citation_id": "cit-chanukah-5673-06-s05-01",
@@ -780,30 +784,34 @@
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "זוהר הקדוש ח״א דף ב׳ ע״ב",
-      "sefaria_ref": "External:זוהר הקדוש ח״א דף ב׳ ע״ב",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
+      "display_ref_he": "זוהר הקדוש, הקדמה",
+      "sefaria_ref": "Zohar, Introduction",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Introduction",
+      "canonical_excerpt_he": "...בֵּין גּוּפֵיהּ, הָכִי מַאן דְּחָב כָּפִיף רֵישֵׁיהּ וְאַפִּיק יְדוֹי. וְכֵן ע עָוֹן, אַף עַל גַּב דְּאָמְרָה דְּאִית בֵּיהּ עֲנָוָה, אָמַר לָהּ קוּדְשָׁא בְּרִיךְ הוּא, לָא אִיבְרֵי בָךְ עָלְמָא. נָפְקַת מִקַּמֵּיהּ. עָאלַת אָת ס אָמְרָה קַמֵּיהּ, רִבּוֹן עָלְמִין, נִיחָא קַמָּךְ לְמִבְרֵי בִּי עָלְמָא, דְּאִית בִּי סְמִיכָא לַנֹפְלִין דִּכְתִיב, (תהילים קמ״ה:י״ד) סוֹמֵךְ יְיָ לְכָל הַנּוֹפְלִים. אָמַר לָהּ, עַל דָּא אַנְתְּ צָרִיךְ לְאַתְרָךְ וְלָא תָזוּז מִנֵּיהּ, אִי אַתְּ נָפִיק מֵאַתְרָךְ מַה תְּהֵא עֲלַיְיהוּ (ו' ע\"א) דְּאִנּוּן נְפִילִין הוֹאִיל...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.5,
+        "confidence": 1.0,
         "audit_id": "aud-cit-chanukah-5673-06-s05-02"
       },
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5673-06-s05-02",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "extra_anchors": [
         {
           "char_start": 427,
           "char_end": 448,
           "exact_text": "והא שוא שבראתי בעולמי"
         }
-      ]
+      ],
+      "source_url": "https://www.sefaria.org/Zohar,_Introduction",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
     },
     {
       "citation_id": "cit-chanukah-5673-06-s05-03",

@@ -238,7 +238,9 @@
       },
       "source_provider": "sefaria",
       "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s09-04",
@@ -251,23 +253,27 @@
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "זוהר הקדוש ח״א דף קל״ז ע״ב",
-      "sefaria_ref": "External:זוהר הקדוש ח״א דף קל״ז ע״ב",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
+      "display_ref_he": "זוהר הקדוש, תולדות",
+      "sefaria_ref": "Zohar, Toldot",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Toldot",
+      "canonical_excerpt_he": "...קָאֲמַרְתְּ, אֶלָּא כָּל זִינָא רָחִים לֵיהּ לְזִינֵיהּ וְאִתְמְשִׁיךְ וְאָזִיל זִינָא בָּתַר זִינֵיהּ. תָּא חֲזֵי, עֵשָׂו נָפַק סוּמָק כְּמָה דִכְתִיב, (בראשית כ״ה:כ״ה) וַיֵּצֵא הָרִאשׁוֹן אַדְמוֹנִי כֻּלּוֹ וְגו', וְאִיהוּ זִינָא דְיִצְחָק דְּאִיהוּ דִינָא קַשְׁיָא דִלְעֵילָא, וְנָפַק מִנֵּיהּ עֵשָׂו, דִּינָא קַשְׁיָא לְתַתָּא דְּדַמְיָא לְזִינֵיהּ, וְכָל זִינָא אָזִיל לְזִינֵיהּ, וְעַל דָּא רָחִים לֵיהּ לְעֵשָׂו יַתִּיר מִיַּעֲקֹב כְּמָה דִכְתִיב, (בראשית כ״ה:כ״ח) וַיֶּאֱהַב יִצְחָק אֶת עֵשָׂו כִּי צַיִד בְּפִיו. כְּתִיב הָכָא כִּי צַיִד בְּפִיו,...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.5,
+        "confidence": 0.85,
         "audit_id": "aud-cit-vayeshev-5672-01-s09-04"
       },
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-vayeshev-5672-01-s09-04"
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_url": "https://www.sefaria.org/Zohar,_Toldot",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
     },
     {
       "citation_id": "cit-cue-vayeshev-5672-02-s01-099",

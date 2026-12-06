@@ -1981,26 +1981,25 @@
         "char_end": 118,
         "exact_text": "כאמרם ז\"ל בפסוק וזכרתי להם ברית ראשונים"
       },
-      "category": "midrash_halacha",
+      "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "opening_catalyst",
-      "display_ref_he": "ספרא, בחוקותי ח׳:ז׳",
-      "sefaria_ref": "External:ספרא, בחוקותי ח׳:ז׳",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
+      "display_ref_he": "רבנו בחיי, ויקרא כ״ו:מ״ה:א׳",
+      "sefaria_ref": "Rabbeinu Bahya, Vayikra 26:45:1",
+      "sefaria_url": "https://www.sefaria.org/Rabbeinu_Bahya%2C_Vayikra_26.45.1",
+      "canonical_excerpt_he": "וזכרתי להם ברית ראשונים. אחר שהזכיר בפסוק וזכרתי שלש בריתות בעליונים, יזכיר עתה שנים בתחתונים, הוא שאמר להפר בריתי אתם, וזכרתי להם ברית ראשונים, ואמר ואף גם זאת בהיותם בארץ אויביהם, אין צריך לומר שלא אמאסם ולא אפר בריתי אתם, הוא ברית של סיני שכתוב בו (שמות ל״ד:כ״ז) כרתי אתך ברית ואת ישראל, אבל הזכיר להם ברית ראשונים כלומר ברית דורות ראשונים יוצאי מצרים, הוא שאמר אשר הוצאתי אותם מארץ מצרים לעיני הגוים להיות להם לאלהים [אני ה'] ולומר להם (שם כ) אנכי ה' אלהיך.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.5,
+        "confidence": 0.85,
         "audit_id": "aud-cit-vayeshev-5680-01-s02-01"
       },
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-vayeshev-5680-01-s02-01",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "chain_children": [
         {
           "citation_id": "cit-vayeshev-5680-01-s02-02",
@@ -2009,7 +2008,12 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "source_url": "https://www.sefaria.org/Rabbeinu_Bahya%2C_Vayikra_26.45.1",
+      "source_license": "CC0",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/"
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s02-02",
@@ -2044,11 +2048,10 @@
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5680-01-s02-01",
-          "sefaria_ref": "External:ספרא, בחוקותי ח׳:ז׳",
-          "display_he": "ספרא, בחוקותי ח׳:ז׳",
-          "source_text_available": false,
-          "source_provider": "unavailable",
-          "unresolved_source_id": "unres-cit-vayeshev-5680-01-s02-01"
+          "sefaria_ref": "Rabbeinu Bahya, Vayikra 26:45:1",
+          "display_he": "רבנו בחיי, ויקרא כ״ו:מ״ה:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
         }
       ]
     },
@@ -2151,26 +2154,30 @@
         "char_end": 93,
         "exact_text": "במה שבהגדה וירד מצרימה אנוס עפ\"י הדיבור"
       },
-      "category": "rishonim",
+      "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "הגדה של פסח (אנוס על פי הדיבור)",
-      "sefaria_ref": "External:הגדה של פסח (אנוס על פי הדיבור)",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
+      "display_ref_he": "הגדה של פסח, מגיד (ארמי אובד אבי)",
+      "sefaria_ref": "Pesach Haggadah, Magid, First Fruits Declaration 3",
+      "sefaria_url": "https://www.sefaria.org/Pesach_Haggadah%2C_Magid%2C_First_Fruits_Declaration_3",
+      "canonical_excerpt_he": "וַיֵּרֶד מִצְרַיְמָה – אָנוּס עַל פִּי הַדִּבּוּר. וַיָּגָר שָׁם. מְלַמֵּד שֶׁלֹא יָרַד יַעֲקֹב אָבִינוּ לְהִשְׁתַּקֵּעַ בְּמִצְרַיִם אֶלָּא לָגוּר שָׁם, שֶׁנֶּאֱמַר: וַיֹּאמְרוּ אֶל־פַּרְעֹה, לָגוּר בָּאָרֶץ בָּאנוּ, כִּי אֵין מִרְעֶה לַצֹּאן אֲשֶׁר לַעֲבָדֶיךָ, כִּי כָבֵד הָרָעָב בְּאֶרֶץ כְּנָעַן, וְעַתָּה יֵשְׁבוּ־נָא עֲבָדֶיךָ בְּאֶרֶץ גֹּשֶן.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.5,
+        "confidence": 0.95,
         "audit_id": "aud-cit-vayeshev-5680-01-s03-02"
       },
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-vayeshev-5680-01-s03-02"
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_url": "https://www.sefaria.org/Pesach_Haggadah%2C_Magid%2C_First_Fruits_Declaration_3",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pesach Haggadah",
+      "source_version_url": "http://www.daat.ac.il/daat/shabat/pesach/hagada-2.htm"
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s03-03",
@@ -3973,52 +3980,27 @@
       "category": "rishonim",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "זמירות שבת",
-      "sefaria_ref": "External:זמירות שבת",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
+      "display_ref_he": "זמירות לליל שבת (כל מקדש שביעי)",
+      "sefaria_ref": "Siddur Sefard, Shabbat Evening Meal, Zemirot 11",
+      "sefaria_url": "https://www.sefaria.org/Siddur_Sefard,_Shabbat_Evening_Meal,_Zemirot_11",
+      "canonical_excerpt_he": "הִלּוּכָךְ תְּהֵא בְנַחַת. עוֹנֶג קְרָא לַשַּׁבָּת. וְהַשֵּׁנָה מְשֻׁבַּחַת. כְּדַת נֶפֶשׁ מְשִׁיבַת. בְּכֵן נַפְשִׁי לְךָ עָרְגָה. וְלָנוּחַ בְּחִבַּת. כַּשּׁוֹשַׁנִּים סוּגָה. בּוֹ יָנוּחוּ בֵּן וּבַת: לְהִתְעַנֵּג בְּתַעֲנוּגִים. בַּרְבּוּרִים וּשְׂלָיו וְדָגִים:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.5,
+        "confidence": 0.95,
         "audit_id": "aud-cit-vayeshev-5680-01-s14-02"
       },
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-vayeshev-5680-01-s14-02"
-    },
-    {
-      "citation_id": "cit-cue-vayeshev-5680-01-s04-144",
-      "seg_index": 4,
-      "source_anchor": {
-        "char_start": 402,
-        "char_end": 411,
-        "exact_text": "כברש\"י שם"
-      },
-      "category": "rishonim",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "פירוש רש\"י",
-      "sefaria_ref": "External:פירוש רש\"י",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-vayeshev-5680-01-s04-144",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
-      },
-      "verification": {
-        "status": "unconfirmed_marked_circle",
-        "method": "deterministic_ngram",
-        "confidence": 0.5,
-        "audit_id": "aud-cit-cue-vayeshev-5680-01-s04-144"
-      }
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_url": "https://www.sefaria.org/Siddur_Sefard,_Shabbat_Evening_Meal,_Zemirot_11",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Torat Emet 357",
+      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads"
     },
     {
       "citation_id": "cit-cue-vayeshev-5680-01-s06-146",
@@ -4089,23 +4071,27 @@
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "שמות רבה",
-      "sefaria_ref": "External:שמות רבה",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-vayeshev-5680-01-s06-148",
+      "display_ref_he": "שמות רבה א׳:ו׳",
+      "sefaria_ref": "Shemot Rabbah 1:6",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_1.6",
+      "canonical_excerpt_he": "לְלַמֶּדְךָ שֶׁלֹא הָיוּ גְּדוֹלִים אֵלּוּ מֵאֵלּוּ. דָּבָר אַחֵר, לָמָּה הִקְדִּים אֵלּוּ לְאֵלּוּ, לְפִי שֶׁהֵם תִּקְרַת הָעוֹלָם, זֶה שֶׁמְתַקֵּן תִּקְרָה כָּרָאוּי, נוֹתֵן עָבְיָהּ שֶׁל תִּקְרָה זוֹ בְּצַד רֹאשָׁהּ שֶׁל אַחֶרֶת שֶׁאֵינָהּ שָׁוָה, לְפִיכָךְ מַקְדִּים אֵלּוּ לְאֵלּוּ. וּמִנַּיִן שֶׁהֵם תִּקְרָתוֹ שֶׁל עוֹלָם, שֶׁכֵּן יְשַׁעְיָה הַנָּבִיא אוֹמֵר (ישעיה מח, יב): שְׁמַע אֵלַי יַעֲקֹב וְיִשְׂרָאֵל מְקֹרָאִי.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.5,
+        "confidence": 0.95,
         "audit_id": "aud-cit-cue-vayeshev-5680-01-s06-148"
-      }
+      },
+      "source_url": "https://www.sefaria.org/Shemot_Rabbah_1.6",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html"
     },
     {
       "citation_id": "cit-cue-vayeshev-5680-01-s10-149",

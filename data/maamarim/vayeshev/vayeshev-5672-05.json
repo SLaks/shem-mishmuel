@@ -1001,12 +1001,11 @@
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
-          "citation_id": "cit-cue-vayeshev-5672-05-s02-100",
-          "sefaria_ref": "External:מהר\"ל, גבורות ה' פרק ט'",
-          "display_he": "מהר\"ל, גבורות ה' פרק ט'",
-          "source_text_available": false,
-          "source_provider": "unavailable",
-          "unresolved_source_id": "unres-cit-cue-vayeshev-5672-05-s02-100"
+          "citation_id": "cit-vayeshev-5672-01-s13-03",
+          "sefaria_ref": "Gevurot Hashem 9:4",
+          "display_he": "גבורות ה' ט׳:ד׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
         }
       ]
     },
@@ -1381,44 +1380,6 @@
           "char_start": 756,
           "char_end": 774,
           "exact_text": "דויוסף הורד מצרימה"
-        }
-      ]
-    },
-    {
-      "citation_id": "cit-cue-vayeshev-5672-05-s02-100",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 348,
-        "char_end": 370,
-        "exact_text": "המהר\"ל פ\"ט בס' הגבורות"
-      },
-      "category": "maharal",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "מהר\"ל, גבורות ה' פרק ט'",
-      "sefaria_ref": "External:מהר\"ל, גבורות ה' פרק ט'",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-vayeshev-5672-05-s02-100",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
-      },
-      "verification": {
-        "status": "unconfirmed_marked_circle",
-        "method": "deterministic_ngram",
-        "confidence": 0.5,
-        "audit_id": "aud-cit-cue-vayeshev-5672-05-s02-100"
-      },
-      "chain_children": [
-        {
-          "citation_id": "cit-vayeshev-5672-01-s13-06",
-          "sefaria_ref": "Genesis 37:11",
-          "display_he": "בראשית ל״ז:י״א",
-          "source_text_available": true,
-          "source_provider": "sefaria"
         }
       ]
     }

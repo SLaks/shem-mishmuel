@@ -604,11 +604,10 @@
       "cited_via": [
         {
           "citation_id": "cit-cue-chanukah-5672-08-s02-013",
-          "sefaria_ref": "External:תלמוד בבלי, עירובין",
-          "display_he": "תלמוד בבלי, עירובין",
-          "source_text_available": false,
-          "source_provider": "unavailable",
-          "unresolved_source_id": "unres-cit-cue-chanukah-5672-08-s02-013"
+          "sefaria_ref": "Eruvin 75b:12",
+          "display_he": "עירובין ע״ה ע״ב",
+          "source_text_available": true,
+          "source_provider": "sefaria"
         }
       ]
     },
@@ -904,21 +903,20 @@
       "category": "bavli",
       "citation_mode": "paraphrase",
       "usage_role": "kushya_target",
-      "display_ref_he": "תלמוד בבלי, עירובין",
-      "sefaria_ref": "External:תלמוד בבלי, עירובין",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-chanukah-5672-08-s02-013",
+      "display_ref_he": "עירובין ע״ה ע״ב",
+      "sefaria_ref": "Eruvin 75b:12",
+      "sefaria_url": "https://www.sefaria.org/Eruvin_75b.12",
+      "canonical_excerpt_he": "סְתָם גּוֹי, אִי אִיתָא דְּאוֹגַר — מִיפְעָא פָּעֵי.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.5,
+        "confidence": 0.95,
         "audit_id": "aud-cit-cue-chanukah-5672-08-s02-013"
       },
       "chain_children": [
@@ -929,7 +927,12 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "source_url": "https://www.sefaria.org/Eruvin_75b.12",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org"
     }
   ],
   "parallels": [

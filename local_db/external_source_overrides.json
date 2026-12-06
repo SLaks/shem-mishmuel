@@ -1,6 +1,575 @@
 {
-  "schema_version": "1.0.0",
-  "description": "Manual verified source text overrides for citations absent from Sefaria/open corpora. Key entries under 'by_unresolved_id' (e.g. 'unres-cit-...') or 'by_source_key' with source_provider, display_ref_he, canonical_excerpt_he, source_url/sefaria_ref, and optional source_license/source_license_url/source_version_title/source_version_url, then run: python scripts/apply_external_source_fixes.py",
-  "by_unresolved_id": {},
+  "schema_version": "1.0",
+  "description": "Curated verbatim primary-source overrides verified against local_db/sefaria.sqlite (Sefaria, Otzaria, JewishBooks Wiki, Dicta Library).",
+  "by_unresolved_id": {
+    "unres-cit-chanukah-5671-01-s02-02": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Zohar, Yitro 22:2",
+      "display_ref_he": "זוהר הקדוש, יתרו כ״ב:ב׳",
+      "source_url": "https://www.sefaria.org/Zohar,_Yitro_22.2",
+      "canonical_excerpt_he": "ר' יְהוּדָה אָמַר, מוּסַר אָבִיךָ: דָּא הִיא חָכְמָה. וְאַל תִּטּוֹשׁ תּוֹרַת אִמֶּךָ: דָּא הִיא בִּינָה. ר' יִצְחָק אָמַר, הָא וְהָא, חַד מִלָּה אִתְפְּרָשׁוּ. דְּתָנֵינָן, (בראשית מ\"ז ע\"ב) אוֹרַיְיתָא מֵחָכְמָה דִּלְעֵילָּא נַפְקַת. ר' יוֹסֵי אָמַר, מִבִּינָה נַפְקַת, דִּכְתִּיב לְהָבִין אִמְרֵי בִינָה, וּכְתִיב וְאַל תִּטּוֹשׁ תּוֹרַת אִמֶּךָ.",
+      "category": "zohar_kabbalah"
+    },
+    "unres-cit-chanukah-5672-03-s02-05": {
+      "source_provider": "otzaria",
+      "sefaria_ref": "Otzaria:חידושי הרן (מיוחס לו) על שבת#182",
+      "display_ref_he": "חידושי הר\"ן (מיוחס לו) על שבת כ״ב ע״ב",
+      "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%AA%D7%9C%D7%9E%D7%95%D7%93%20%D7%91%D7%91%D7%9C%D7%99/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%9D/%D7%A8%D7%9F/%D7%A1%D7%93%D7%A8%20%D7%9E%D7%95%D7%A2%D7%93/%D7%97%D7%99%D7%93%D7%95%D7%A9%D7%99%20%D7%94%D7%A8%D7%9F%20%28%D7%9E%D7%99%D7%95%D7%97%D7%A1%20%D7%9C%D7%95%29%20%D7%A2%D7%9C%20%D7%A9%D7%91%D7%AA.txt",
+      "canonical_excerpt_he": "שתי נרות מזרחיים דולקין מדשן את המזרחי ומניח את המערבי דולק שממנו מדליק את המנורה בין הערבים מצאו שכבה מדשנו ומדליקו ממזבח העולה, והילכך לעולם נר מערבי דולק להדליק ממנו האחרים כמו בין הערבים שהי' עושה בשעת הנס דמדאוריתא הוא שיהא נר אחד דולק תדיר בלא הפסק. ובסיפרי דריש לי' מדכתיב להעלות נר תמיד וזה נר מערבי מדכתיב לפני ד':",
+      "category": "rishonim"
+    },
+    "unres-cit-chanukah-5672-03-s04-05": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Kingdom of David",
+      "display_ref_he": "סידור אשכנז, שמונה עשרה (את צמח דוד)",
+      "source_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Weekday,_Shacharit,_Amidah,_Kingdom_of_David",
+      "canonical_excerpt_he": "אֶת־צֶֽמַח דָּוִד עַבְדְּ֒ךָ מְהֵרָה תַצְמִֽיחַ וְקַרְנוֹ תָּרוּם בִּישׁוּעָתֶֽךָ כִּי לִישׁוּעָתְ֒ךָ קִוִּֽינוּ כָּל הַיּוֹם: בָּרוּךְ אַתָּה יְהֹוָה מַצְמִֽיחַ קֶֽרֶן יְשׁוּעָה:",
+      "category": "rishonim"
+    },
+    "unres-cit-cue-chanukah-5672-04-s05-008": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Pesikta Rabbati 2:1",
+      "display_ref_he": "פסיקתא רבתי פרשה ב׳:א׳",
+      "source_url": "https://www.sefaria.org/Pesikta_Rabbati_2.1",
+      "canonical_excerpt_he": "וכמה חנוכות הם שבע חנוכות הם ואילו הן חנוכת שמים וארץ שנאמר ויכולו השמים והארץ (בראשית ב' א') ומה חנוכה היה שם ויתן אותם אלקים ברקיע השמים להאיר (שם א' י\"ח) וחנוכת החומה שנאמר ובחנוכת חומת ירושלים (נחמיה י\"ב כ\"ז) וחנוכת של [עולי] גולה שנאמר והקריבו לחנוכת בית אלקינו דנא וגו' (עזרא ו' י\"ז) וחנוכת הכהנים זו שאנו מדליקין",
+      "category": "midrash_aggadah"
+    },
+    "unres-cit-cue-chanukah-5672-05-s03-010": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Pesachim 7b:15",
+      "display_ref_he": "פסחים ז׳ ע״ב",
+      "source_url": "https://www.sefaria.org/Pesachim_7b.15",
+      "canonical_excerpt_he": "וְחִיפּוּשׂ מִנֵּרוֹת, דִּכְתִיב: ״בָּעֵת הַהִיא אֲחַפֵּשׂ אֶת יְרוּשָׁלִַים בַּנֵּרוֹת״, וְנֵרוֹת מִנֵּר, דִּכְתִיב: ״נֵר (אֱלֹהִים) [ה׳] נִשְׁמַת אָדָם חֹפֵשׂ כׇּל חַדְרֵי בָטֶן״.",
+      "category": "bavli"
+    },
+    "unres-cit-chanukah-5672-06-s05-01": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Zohar, Introduction 6:6",
+      "display_ref_he": "זוהר הקדוש, הקדמה ב׳ ע״ב (ו׳:ו׳)",
+      "source_url": "https://www.sefaria.org/Zohar,_Introduction_6.6",
+      "canonical_excerpt_he": "וְכֵן ע עָוֹן, אַף עַל גַּב דְּאָמְרָה דְּאִית בֵּיהּ עֲנָוָה, אָמַר לָהּ קוּדְשָׁא בְּרִיךְ הוּא, לָא אִיבְרֵי בָךְ עָלְמָא. נָפְקַת מִקַּמֵּיהּ.",
+      "category": "zohar_kabbalah"
+    },
+    "unres-cit-cue-chanukah-5672-08-s02-013": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Eruvin 75b:12",
+      "display_ref_he": "עירובין ע״ה ע״ב",
+      "source_url": "https://www.sefaria.org/Eruvin_75b.12",
+      "canonical_excerpt_he": "סְתָם גּוֹי, אִי אִיתָא דְּאוֹגַר — מִיפְעָא פָּעֵי.",
+      "category": "bavli"
+    },
+    "unres-cit-chanukah-5673-02-s02-03": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Ramban on Numbers 31:6:1",
+      "display_ref_he": "רמב\"ן על במדבר ל״א:ו׳",
+      "source_url": "https://www.sefaria.org/Ramban_on_Numbers_31.6.1",
+      "canonical_excerpt_he": "וְעַל כֵּן קָצַף עַל הַנָּשִׁים הַיּוֹדְעוֹת מִשְׁכַּב זָכָר, לֹא דָּבָר אַחֵר, וְצִוָּה בַּטַּף הַזְּכָרִים לִנְקָמָה.",
+      "category": "rishonim"
+    },
+    "unres-cit-chanukah-5673-06-s04-05": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Midrash Tanchuma, Ha'azinu 8",
+      "display_ref_he": "מדרש תנחומא, האזינו ח׳",
+      "source_url": "https://www.sefaria.org/Midrash_Tanchuma,_Ha'azinu_8",
+      "canonical_excerpt_he": "וְאִם יַעֲמֹד בְּמִרְדּוֹ, מוֹרִידִין אוֹתוֹ לִשְׁאוֹל תַּחְתִּית, שְׁאוֹל וְגֵיהִנָּם, כָּעַקְרָב הַמֻּטָּל לָאָרֶץ וְלַשִּׂיחִין. וְאִם יָשׁוּב, זוֹרְקִין אוֹתוֹ לַחוּץ, כְּמוֹרֶה הַחֵץ בַּקֶּשֶׁת.",
+      "category": "midrash_aggadah"
+    },
+    "unres-cit-vag-chanukah-5674-02-02-018": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Penei Yehoshua on Shabbat 21b:6",
+      "display_ref_he": "פני יהושע על שבת כ״א ע״ב",
+      "source_url": "https://www.sefaria.org/Penei_Yehoshua_on_Shabbat_21b.6",
+      "canonical_excerpt_he": "ולכאורה יש לתמוה כל טורח הנס זה למה דהא קי\"ל טומאה הותרה בציבור והיו יכולין להדליק בשמן טמא ובשלמא למ\"ד דחוייה בציבור ניחא הכא שפיר קצת משא\"כ למ\"ד הותרה בציבור דאפי' הדורי לא מהדרינן כדאיתא ביומא א\"כ קשה טובא.",
+      "category": "acharonim_chassidus"
+    },
+    "unres-cit-vag-chanukah-5677-01-02-028": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Penei Yehoshua on Shabbat 21b:6",
+      "display_ref_he": "פני יהושע על שבת כ״א ע״ב",
+      "source_url": "https://www.sefaria.org/Penei_Yehoshua_on_Shabbat_21b.6",
+      "canonical_excerpt_he": "ולכאורה יש לתמוה כל טורח הנס זה למה דהא קי\"ל טומאה הותרה בציבור והיו יכולין להדליק בשמן טמא ובשלמא למ\"ד דחוייה בציבור ניחא הכא שפיר קצת משא\"כ למ\"ד הותרה בציבור דאפי' הדורי לא מהדרינן כדאיתא ביומא א\"כ קשה טובא.",
+      "category": "acharonim_chassidus"
+    },
+    "unres-cit-vag-chanukah-5680-02-04-037": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Penei Yehoshua on Shabbat 21b:6",
+      "display_ref_he": "פני יהושע על שבת כ״א ע״ב",
+      "source_url": "https://www.sefaria.org/Penei_Yehoshua_on_Shabbat_21b.6",
+      "canonical_excerpt_he": "ולכאורה יש לתמוה כל טורח הנס זה למה דהא קי\"ל טומאה הותרה בציבור והיו יכולין להדליק בשמן טמא ובשלמא למ\"ד דחוייה בציבור ניחא הכא שפיר קצת משא\"כ למ\"ד הותרה בציבור דאפי' הדורי לא מהדרינן כדאיתא ביומא א\"כ קשה טובא.",
+      "category": "acharonim_chassidus"
+    },
+    "unres-cit-chanukah-5674-02-s02-12": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Otzar Midrashim, Chanukah, Midrash for Chanukah 5",
+      "display_ref_he": "אוצר מדרשים, מדרש לחנוכה ה׳",
+      "source_url": "https://www.sefaria.org/Otzar_Midrashim%2C_Chanukah%2C_Midrash_for_Chanukah_5",
+      "canonical_excerpt_he": "ונכנס יהודה וחביריו עם אחותו אצל ההגמון וחתכו ראשו ובזזו כל אשר לו. והרגו שריו ועבדיו ודרסו היוונים עד גמירא חוץ מעיקר המלכות.",
+      "category": "midrash_aggadah"
+    },
+    "unres-cit-cue-chanukah-5674-02-s03-024": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Pesachim 84a:14",
+      "display_ref_he": "פסחים פ״ד ע״א",
+      "source_url": "https://www.sefaria.org/Pesachim_84a.14",
+      "canonical_excerpt_he": "רַבִּי יַעֲקֹב אוֹמֵר: לֹא מִן הַשֵּׁם הוּא זֶה, אֶלָּא מִשּׁוּם דְּהָוֵה לֵיהּ לָאו שֶׁאֵין בּוֹ מַעֲשֶׂה, וְאֵין לוֹקִין עָלָיו. אֶלָּא שׁוֹבֵר בַּטָּמֵא מְנָלַן? דְּאָמַר קְרָא: ״וְעֶצֶם לֹא תִשְׁבְּרוּ בוֹ״, ״בּוֹ״ בְּכָשֵׁר וְלֹא בְּפָסוּל.",
+      "category": "bavli"
+    },
+    "unres-cit-cue-chanukah-5674-03-s02-025": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Chidushei Agadot on Shabbat 23b:1",
+      "display_ref_he": "מהרש\"א, חידושי אגדות על שבת כ״ג ע״ב",
+      "source_url": "https://www.sefaria.org/Chidushei_Agadot_on_Shabbat_23b.1",
+      "canonical_excerpt_he": "הרגיל בנר הויין כו'. בכל אינך אמר לשון הזהיר במזוזה בטלית בקידוש משום דבכל הנך האיש מוזהר עליהן ביותר משא\"כ בנר דעיקר המצוה באשה לא קאמר גבי איש רק הרגיל דהיינו מרגיל את אשתו להיות רגילה בנר ולגבי האשה הא תנן לקמן במתני' לשון זהירות על ג' דברים נשים כו' על שאינן זהירות כו. ודו\"ק:",
+      "category": "acharonim_chassidus"
+    },
+    "unres-cit-cue-chanukah-5674-03-s05-026": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Chidushei Agadot on Shabbat 23b:1",
+      "display_ref_he": "מהרש\"א, חידושי אגדות על שבת כ״ג ע״ב",
+      "source_url": "https://www.sefaria.org/Chidushei_Agadot_on_Shabbat_23b.1",
+      "canonical_excerpt_he": "הרגיל בנר הויין כו'. בכל אינך אמר לשון הזהיר במזוזה בטלית בקידוש משום דבכל הנך האיש מוזהר עליהן ביותר משא\"כ בנר דעיקר המצוה באשה לא קאמר גבי איש רק הרגיל דהיינו מרגיל את אשתו להיות רגילה בנר ולגבי האשה הא תנן לקמן במתני' לשון זהירות על ג' דברים נשים כו' על שאינן זהירות כו. ודו\"ק:",
+      "category": "acharonim_chassidus"
+    },
+    "unres-cit-chanukah-5676-01-s02-02": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Chidushei Agadot on Shabbat 23b:1",
+      "display_ref_he": "מהרש\"א, חידושי אגדות על שבת כ״ג ע״ב",
+      "source_url": "https://www.sefaria.org/Chidushei_Agadot_on_Shabbat_23b.1",
+      "canonical_excerpt_he": "הרגיל בנר הויין כו'. בכל אינך אמר לשון הזהיר במזוזה בטלית בקידוש משום דבכל הנך האיש מוזהר עליהן ביותר משא\"כ בנר דעיקר המצוה באשה לא קאמר גבי איש רק הרגיל דהיינו מרגיל את אשתו להיות רגילה בנר ולגבי האשה הא תנן לקמן במתני' לשון זהירות על ג' דברים נשים כו' על שאינן זהירות כו. ודו\"ק:",
+      "category": "acharonim_chassidus"
+    },
+    "unres-cit-chanukah-5674-04-s03-03": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Milchemet Hashem on Shabbat 9a:1",
+      "display_ref_he": "מלחמת השם לרמב\"ן על שבת ט׳ ע״א (בדפי הרי\"ף)",
+      "source_url": "https://www.sefaria.org/Milchemet_Hashem_on_Shabbat_9a.1",
+      "canonical_excerpt_he": "בשעת מצותן נוהגין בהן קדושה שלא יהו מצות בזויות עליו הכא נמי נוהגין בהם כדברים שבקדושה ואסורים בתשמישי חול בשעת מצותן ולאו משום דדמי בזיון לבזיון אתי לה רב יוסף",
+      "category": "rishonim"
+    },
+    "unres-cit-chanukah-5674-04-s05-02": {
+      "source_provider": "jewishbooks",
+      "sefaria_ref": "JewishBooks:אבני נזר/אורח חיים/לד#16",
+      "display_ref_he": "שו\"ת אבני נזר, אורח חיים סימן ל״ד סעיף י״ח",
+      "source_url": "https://wiki.jewishbooks.org.il/mediawiki/wiki/%D7%90%D7%91%D7%A0%D7%99_%D7%A0%D7%96%D7%A8/%D7%90%D7%95%D7%A8%D7%97_%D7%97%D7%99%D7%99%D7%9D/%D7%9C%D7%93",
+      "canonical_excerpt_he": "יח) ויש לדחות לדעת רש\"י סוכה דף ל\"ז הדס אסור להריח דילפינן מעצי סוכה דחל שם שמים עליהם כו'. ובתוס' שבת דף כ\"ב. בהא דאבוהון דכולהון דם הא דלא קאמר אבוהון דכולהו עצי סוכה שאני סוכה דבמסתפק בהן איכא ביטול מצוה. הנה דילפינן כל תשמישי מצוה מסוכה דחל שם שמים עליהן. אלא דלענין דלאסור להסתפק מחלקים בין איכא ביטול מצוה. יש לומר הטעם משום דעצי סוכה הא ילפינן מחגיגה שהוא קדשים קלים שאין בהם איסור הנאה מן התורה. כמ\"ש רש\"י מנחות דף ה': דהמפריש מעות לנזירותו לא נהנין ולא מועלין מפני שראוין להביא שלמים פרש\"י לא נהנין מדרבנן.",
+      "category": "acharonim_chassidus"
+    },
+    "unres-cit-cue-chanukah-5674-04-s07-029": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Jerusalem Talmud Pesachim 6:1:6",
+      "display_ref_he": "תלמוד ירושלמי פסחים פרק ו׳ הלכה א׳",
+      "source_url": "https://www.sefaria.org/Jerusalem_Talmud_Pesachim_6.1.6",
+      "canonical_excerpt_he": "כֹּל שֶׁהוּא לְצָרְכָּהּ כְּשֵׁרָה. לְצוֹרֶךְ אַחֵר פְּסוּלָה.]",
+      "category": "yerushalmi"
+    },
+    "unres-cit-chanukah-5674-06-s02-05": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Mekhilta DeRabbi Yishmael, Tractate Bachodesh 4:22",
+      "display_ref_he": "מכילתא דרבי ישמעאל, מסכתא דבחדש פרשה ד׳",
+      "source_url": "https://www.sefaria.org/Mekhilta_DeRabbi_Yishmael,_Tractate_Bachodesh_4.22",
+      "canonical_excerpt_he": "(שמות יט,כה) \"וַיֵּרֶד מֹשֶׁה אֶל הָעָם, וַיֹּאמֶר אֲלֵהֶם.\" אָמַר לָהֶן מִיָּד וְלֹא עִכֵּב. דָּבָר אַחֵר: \"וַיֹּאמֶר אֲלֵהֶם\", אָמַר לָהֶן: הֱיוּ עֲתִידִין לְקַבֵּל מַלְכוּת שָׁמַיִם בְּשִׂמְחָה! דָּבָר אַחֵר: \"וַיֹּאמֶר אֲלֵהֶם\", אָמַר לָהֶם: הֱיוּ אוֹמְרִין עַל הֵן 'הֵן', וְעַל לָאו 'לָאו'!",
+      "category": "midrash_halacha"
+    },
+    "unres-cit-chanukah-5675-02-s05-05": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Siddur Ashkenaz, Festivals, Chanukah, Candle Lighting, Ma'oz Tzur",
+      "display_ref_he": "סידור אשכנז, חנוכה, פיוט מעוז צור",
+      "source_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Festivals,_Chanukah,_Candle_Lighting,_Ma'oz_Tzur",
+      "canonical_excerpt_he": "יְוָנִים נִקְבְּצוּ עָלַי אֲזַי בִּימֵי חַשְׁמַנִּים. וּפָרְצוּ חוֹמוֹת מִגְדָּלַי וְטִמְּאוּ כָּל הַשְּׁמָנִים. וּמִנּוֹתַר קַנְקַנִּים נַעֲשָׂה נֵס לַשּׁוֹשַׁנִּים. בְּנֵי בִינָה יְמֵי שְׁמוֹנָה קָבְעוּ שִׁיר וּרְנָנִים.",
+      "category": "rishonim"
+    },
+    "unres-cit-chanukah-5676-06-s02-07": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Siddur Ashkenaz, Festivals, Chanukah, Candle Lighting, Ma'oz Tzur",
+      "display_ref_he": "סידור אשכנז, חנוכה, פיוט מעוז צור",
+      "source_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Festivals,_Chanukah,_Candle_Lighting,_Ma'oz_Tzur",
+      "canonical_excerpt_he": "יְוָנִים נִקְבְּצוּ עָלַי אֲזַי בִּימֵי חַשְׁמַנִּים. וּפָרְצוּ חוֹמוֹת מִגְדָּלַי וְטִמְּאוּ כָּל הַשְּׁמָנִים. וּמִנּוֹתַר קַנְקַנִּים נַעֲשָׂה נֵס לַשּׁוֹשַׁנִּים. בְּנֵי בִינָה יְמֵי שְׁמוֹנָה קָבְעוּ שִׁיר וּרְנָנִים.",
+      "category": "rishonim"
+    },
+    "unres-cit-chanukah-5677-02-s02-13": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Siddur Ashkenaz, Festivals, Chanukah, Candle Lighting, Ma'oz Tzur",
+      "display_ref_he": "סידור אשכנז, חנוכה, פיוט מעוז צור",
+      "source_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Festivals,_Chanukah,_Candle_Lighting,_Ma'oz_Tzur",
+      "canonical_excerpt_he": "יְוָנִים נִקְבְּצוּ עָלַי אֲזַי בִּימֵי חַשְׁמַנִּים. וּפָרְצוּ חוֹמוֹת מִגְדָּלַי וְטִמְּאוּ כָּל הַשְּׁמָנִים. וּמִנּוֹתַר קַנְקַנִּים נַעֲשָׂה נֵס לַשּׁוֹשַׁנִּים. בְּנֵי בִינָה יְמֵי שְׁמוֹנָה קָבְעוּ שִׁיר וּרְנָנִים.",
+      "category": "rishonim"
+    },
+    "unres-cit-chanukah-5679-05-s03-17": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Siddur Ashkenaz, Festivals, Chanukah, Candle Lighting, Ma'oz Tzur",
+      "display_ref_he": "סידור אשכנז, חנוכה, פיוט מעוז צור",
+      "source_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Festivals,_Chanukah,_Candle_Lighting,_Ma'oz_Tzur",
+      "canonical_excerpt_he": "יְוָנִים נִקְבְּצוּ עָלַי אֲזַי בִּימֵי חַשְׁמַנִּים. וּפָרְצוּ חוֹמוֹת מִגְדָּלַי וְטִמְּאוּ כָּל הַשְּׁמָנִים. וּמִנּוֹתַר קַנְקַנִּים נַעֲשָׂה נֵס לַשּׁוֹשַׁנִּים. בְּנֵי בִינָה יְמֵי שְׁמוֹנָה קָבְעוּ שִׁיר וּרְנָנִים.",
+      "category": "rishonim"
+    },
+    "unres-cit-chanukah-5676-01-s04-01": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving, Al HaNissim",
+      "display_ref_he": "סידור אשכנז, על הנסים לחנוכה",
+      "source_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Weekday,_Shacharit,_Amidah,_Thanksgiving,_Al_HaNissim",
+      "canonical_excerpt_he": "כְּשֶׁעָמְ֒דָה מַלְכוּת יָוָן הָרְ֒שָׁעָה עַל־עַמְּ֒ךָ יִשְׂרָאֵל לְהַשְׁכִּיחָם תּוֹרָתֶֽךָ וּלְהַעֲבִירָם מֵחֻקֵּי רְצוֹנֶֽךָ, וְאַתָּה בְּרַחֲמֶֽיךָ הָרַבִּים עָמַֽדְתָּ לָהֶם בְּעֵת צָרָתָם רַֽבְתָּ אֶת־רִיבָם דַּֽנְתָּ אֶת־דִּינָם נָקַֽמְתָּ אֶת־נִקְמָתָם מָסַֽרְתָּ גִבּוֹרִים בְּיַד חַלָּשִׁים וְרַבִּים בְּיַד מְעַטִּים",
+      "category": "rishonim"
+    },
+    "unres-cit-chanukah-5676-04-s02-02": {
+      "source_provider": "dicta_library",
+      "sefaria_ref": "Dicta:ספר העיטור חלק ב#754",
+      "display_ref_he": "ספר העיטור, הלכות חנוכה",
+      "source_url": "https://library.dicta.org.il/",
+      "canonical_excerpt_he": "מזוזה בימין ונ\"ח בשמאל ובהלכות ובעה\"ב בטלית מצויצת ביניהם אר\"י אמר רב אסור להרצות מעות כנגד נ\"ח שלא יהא מצות בזויות עליו ודוקא תשמיש חול אבל תשמיש קדושה שרי אמר אביי כל מילי דמר עביד כרב לבר מהני תלת עביד כשמואל מחזרין מבגד לבגד ומדליקין מנר לנר והלכה כר\"ש בגרירה וכן הלכתא ואסיקנא הדלקה עו",
+      "category": "rishonim"
+    },
+    "unres-cit-chanukah-5676-04-s03-03": {
+      "source_provider": "dicta_library",
+      "sefaria_ref": "Dicta:ספר העיטור חלק ב#754",
+      "display_ref_he": "ספר העיטור, הלכות חנוכה",
+      "source_url": "https://library.dicta.org.il/",
+      "canonical_excerpt_he": "מזוזה בימין ונ\"ח בשמאל ובהלכות ובעה\"ב בטלית מצויצת ביניהם אר\"י אמר רב אסור להרצות מעות כנגד נ\"ח שלא יהא מצות בזויות עליו ודוקא תשמיש חול אבל תשמיש קדושה שרי אמר אביי כל מילי דמר עביד כרב לבר מהני תלת עביד כשמואל מחזרין מבגד לבגד ומדליקין מנר לנר והלכה כר\"ש בגרירה וכן הלכתא ואסיקנא הדלקה עו",
+      "category": "rishonim"
+    },
+    "unres-cit-cue-chanukah-5676-04-s03-035": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Ramban on Exodus 6:3:2",
+      "display_ref_he": "רמב\"ן על שמות ו׳:ג׳",
+      "source_url": "https://www.sefaria.org/Ramban_on_Exodus_6.3.2",
+      "canonical_excerpt_he": "כִּי נִרְאָה לָאָבוֹת בַּשֵּׁם הַזֶּה שֶׁהוּא מְנַצֵּחַ מַעַרְכוֹת שָׁמַיִם וְלַעֲשׂוֹת עִמָּם נִסִּים גְּדוֹלִים שֶׁלֹּא נִתְבַּטֵּל מֵהֶם מִנְהַג הָעוֹלָם,",
+      "category": "rishonim"
+    },
+    "unres-cit-chanukah-5676-05-s04-03": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Mikdash Melekh, RaMaZ Commentary on Zohar 2:192b:18",
+      "display_ref_he": "מקדש מלך (פירוש הרמ\"ז) על זוהר ח״ב קצ״ב ע״ב",
+      "source_url": "https://www.sefaria.org/Mikdash_Melekh%2C_RaMaZ_Commentary_on_Zohar_2.192b.18",
+      "canonical_excerpt_he": "שידוע שח\"גת דקליפה הם שור כלב חמור סימן חש\"ך והכלב הוא חשוב מהחמור שהוא באמצע. והפי' האחד עיקר. ותירץ שהטעם הוא מפני שהמצריים הם מצד החמור שהוא שמאל דקליפה הקליפה היותר תחתונה שלכן היו טמאים בכל התועבות. והא דלא בחרו באתון נראה שהיא לילית הרשעה אלא כשהיא מתגברת נהפכת לזכר כמ\"ש בזוהר בפרשת ויצא בס\"ת ואיתהדרת גבר תקיף. גם מצינו בלשון משנה חמור שבכרה כי שם חמור נאמר גם על הנקבה:",
+      "category": "zohar_kabbalah"
+    },
+    "unres-cit-chanukah-5680-05-s03-07": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Mikdash Melekh, RaMaZ Commentary on Zohar 2:192b:18",
+      "display_ref_he": "מקדש מלך (פירוש הרמ\"ז) על זוהר ח״ב קצ״ב ע״ב",
+      "source_url": "https://www.sefaria.org/Mikdash_Melekh%2C_RaMaZ_Commentary_on_Zohar_2.192b.18",
+      "canonical_excerpt_he": "שידוע שח\"גת דקליפה הם שור כלב חמור סימן חש\"ך והכלב הוא חשוב מהחמור שהוא באמצע. והפי' האחד עיקר. ותירץ שהטעם הוא מפני שהמצריים הם מצד החמור שהוא שמאל דקליפה הקליפה היותר תחתונה שלכן היו טמאים בכל התועבות. והא דלא בחרו באתון נראה שהיא לילית הרשעה אלא כשהיא מתגברת נהפכת לזכר כמ\"ש בזוהר בפרשת ויצא בס\"ת ואיתהדרת גבר תקיף. גם מצינו בלשון משנה חמור שבכרה כי שם חמור נאמר גם על הנקבה:",
+      "category": "zohar_kabbalah"
+    },
+    "unres-cit-chanukah-5680-05-s04-01": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Mikdash Melekh, RaMaZ Commentary on Zohar 2:192b:18",
+      "display_ref_he": "מקדש מלך (פירוש הרמ\"ז) על זוהר ח״ב קצ״ב ע״ב",
+      "source_url": "https://www.sefaria.org/Mikdash_Melekh%2C_RaMaZ_Commentary_on_Zohar_2.192b.18",
+      "canonical_excerpt_he": "שידוע שח\"גת דקליפה הם שור כלב חמור סימן חש\"ך והכלב הוא חשוב מהחמור שהוא באמצע. והפי' האחד עיקר. ותירץ שהטעם הוא מפני שהמצריים הם מצד החמור שהוא שמאל דקליפה הקליפה היותר תחתונה שלכן היו טמאים בכל התועבות. והא דלא בחרו באתון נראה שהיא לילית הרשעה אלא כשהיא מתגברת נהפכת לזכר כמ\"ש בזוהר בפרשת ויצא בס\"ת ואיתהדרת גבר תקיף. גם מצינו בלשון משנה חמור שבכרה כי שם חמור נאמר גם על הנקבה:",
+      "category": "zohar_kabbalah"
+    },
+    "unres-cit-chanukah-5681-04-s03-03": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Mikdash Melekh, RaMaZ Commentary on Zohar 2:192b:18",
+      "display_ref_he": "מקדש מלך (פירוש הרמ\"ז) על זוהר ח״ב קצ״ב ע״ב",
+      "source_url": "https://www.sefaria.org/Mikdash_Melekh%2C_RaMaZ_Commentary_on_Zohar_2.192b.18",
+      "canonical_excerpt_he": "שידוע שח\"גת דקליפה הם שור כלב חמור סימן חש\"ך והכלב הוא חשוב מהחמור שהוא באמצע. והפי' האחד עיקר. ותירץ שהטעם הוא מפני שהמצריים הם מצד החמור שהוא שמאל דקליפה הקליפה היותר תחתונה שלכן היו טמאים בכל התועבות. והא דלא בחרו באתון נראה שהיא לילית הרשעה אלא כשהיא מתגברת נהפכת לזכר כמ\"ש בזוהר בפרשת ויצא בס\"ת ואיתהדרת גבר תקיף. גם מצינו בלשון משנה חמור שבכרה כי שם חמור נאמר גם על הנקבה:",
+      "category": "zohar_kabbalah"
+    },
+    "unres-cit-chanukah-5683-06-s02-03": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Mikdash Melekh, RaMaZ Commentary on Zohar 2:192b:18",
+      "display_ref_he": "מקדש מלך (פירוש הרמ\"ז) על זוהר ח״ב קצ״ב ע״ב",
+      "source_url": "https://www.sefaria.org/Mikdash_Melekh%2C_RaMaZ_Commentary_on_Zohar_2.192b.18",
+      "canonical_excerpt_he": "שידוע שח\"גת דקליפה הם שור כלב חמור סימן חש\"ך והכלב הוא חשוב מהחמור שהוא באמצע. והפי' האחד עיקר. ותירץ שהטעם הוא מפני שהמצריים הם מצד החמור שהוא שמאל דקליפה הקליפה היותר תחתונה שלכן היו טמאים בכל התועבות. והא דלא בחרו באתון נראה שהיא לילית הרשעה אלא כשהיא מתגברת נהפכת לזכר כמ\"ש בזוהר בפרשת ויצא בס\"ת ואיתהדרת גבר תקיף. גם מצינו בלשון משנה חמור שבכרה כי שם חמור נאמר גם על הנקבה:",
+      "category": "zohar_kabbalah"
+    },
+    "unres-cit-cue-chanukah-5676-07-s02-038": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Niddah 40a:3",
+      "display_ref_he": "נדה מ׳ ע״א",
+      "source_url": "https://www.sefaria.org/Niddah_40a.3",
+      "canonical_excerpt_he": "הָיָה אוֹכֵל בִּתְרוּמָה, וְהִרְגִּישׁ שֶׁנִּזְדַּעְזְעוּ אֵבָרָיו — אוֹחֵז בָּאַמָּה וּבוֹלֵעַ אֶת הַתְּרוּמָה, וּמְטַמְּאִין בְּכֹל שֶׁהוּא, אֲפִילּוּ כְּעֵין הַחַרְדָּל, וּבְפָחוֹת מִכֵּן.",
+      "category": "bavli"
+    },
+    "unres-cit-cue-chanukah-5678-03-s02-049": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Rashi on Genesis 48:22:5",
+      "display_ref_he": "רש\"י על בראשית מ״ח:כ״ב",
+      "source_url": "https://www.sefaria.org/Rashi_on_Genesis_48.22.5",
+      "canonical_excerpt_he": "בחרבי ובקשתי. הִיא חָכְמָתוֹ וּתְפִלָּתוֹ:",
+      "category": "rishonim"
+    },
+    "unres-cit-cue-chanukah-5678-03-s05-050": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Rashi on Genesis 48:22:5",
+      "display_ref_he": "רש\"י על בראשית מ״ח:כ״ב",
+      "source_url": "https://www.sefaria.org/Rashi_on_Genesis_48.22.5",
+      "canonical_excerpt_he": "בחרבי ובקשתי. הִיא חָכְמָתוֹ וּתְפִלָּתוֹ:",
+      "category": "rishonim"
+    },
+    "unres-cit-chanukah-5678-03-s04-06": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Mekhilta DeRabbi Shimon Ben Yochai 15:1",
+      "display_ref_he": "מכילתא דרבי שמעון בר יוחאי ט״ו:א׳",
+      "source_url": "https://www.sefaria.org/Mekhilta_DeRabbi_Shimon_Ben_Yochai_15.1",
+      "canonical_excerpt_he": "וכן את מוצא שאין המקום נפרע מן המלכיות עד שמפיל את שריהן תחלה שנ' ביום ההוא יפקד ה' על צבא המרום במרום ואחר כך ועל מלכי האדמה על האדמה",
+      "category": "midrash_halacha"
+    },
+    "unres-cit-chanukah-5679-02-s04-01": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Tosafot on Shabbat 21a:12:1",
+      "display_ref_he": "תוספות על שבת כ״א ע״א ד״ה ומותר להשתמש לאורה",
+      "source_url": "https://www.sefaria.org/Tosafot_on_Shabbat_21a.12.1",
+      "canonical_excerpt_he": "ומותר להשתמש לאורה - וא\"ת מנא ליה לרבא דסבר רב הונא דמותר להשתמש לאורה",
+      "category": "rishonim"
+    },
+    "unres-cit-chanukah-5680-04-s05-01": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Tosafot on Shabbat 21a:12:1",
+      "display_ref_he": "תוספות על שבת כ״א ע״א ד״ה ומותר להשתמש לאורה",
+      "source_url": "https://www.sefaria.org/Tosafot_on_Shabbat_21a.12.1",
+      "canonical_excerpt_he": "ומותר להשתמש לאורה - וא\"ת מנא ליה לרבא דסבר רב הונא דמותר להשתמש לאורה",
+      "category": "rishonim"
+    },
+    "unres-cit-cue-chanukah-5679-03-s02-052": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Rashi on Numbers 29:18:1",
+      "display_ref_he": "רש\"י על במדבר כ״ט:י״ח",
+      "source_url": "https://www.sefaria.org/Rashi_on_Numbers_29.18.1",
+      "canonical_excerpt_he": "ומנחתם ונסכיהם לפרים. פָּרֵי הֶחָג שִׁבְעִים הֵם כְּנֶגֶד שִׁבְעִים אֻמּוֹת, וּמִתְמַעֲטִים וְהוֹלְכִים, סִימָן כְּלָיָה הִיא לָהֶם, וּבִימֵי הַמִּקְדָּשׁ הָיוּ מְגִנִּים עֲלֵיהֶם מִן הַיִּסּוּרִין (סוכה נ\"ה):",
+      "category": "rishonim"
+    },
+    "unres-cit-cue-chanukah-5679-05-s03-055": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Bereshit Rabbah 46:9",
+      "display_ref_he": "בראשית רבה מ״ו:ט׳",
+      "source_url": "https://www.sefaria.org/Bereshit_Rabbah_46.9",
+      "canonical_excerpt_he": "וְזֶה הַדָּבָר אֲשֶׁר מָל יְהוֹשֻׁעַ, דָּבָר אָמַר לָהֶם יְהוֹשֻׁעַ וּמָלָן, אָמַר לָהֶם מָה אַתֶּם סְבוּרִין שֶׁאַתֶּם נִכְנָסִין לָאָרֶץ עֲרֵלִים, כָּךְ אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא לְאַבְרָהָם אָבִינוּ וְנָתַתִּי לְךָ וּלְזַרְעֲךָ אַחֲרֶיךָ וגו' עַל מְנָת (בראשית יז, ט): וְאַתָּה אֶת בְּרִיתִי תִשְׁמֹר.",
+      "category": "midrash_aggadah"
+    },
+    "unres-cit-chanukah-5679-06-s03-04": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 1:5",
+      "display_ref_he": "השגות הרמב\"ן על ספר המצוות, שורש א׳",
+      "source_url": "https://www.sefaria.org/Hasagot_HaRamban_on_Sefer_HaMitzvot,_Shorashim_1.5",
+      "canonical_excerpt_he": "והנראה מדבריהם שהוא מן התורה כמו שפירשתי ויהיה הלכה למשה מסיני או שהוא בכלל השמחה",
+      "category": "rishonim"
+    },
+    "unres-cit-chanukah-5679-08-s03-06": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Duties of the Heart, Second Treatise on Examination 5:38",
+      "display_ref_he": "חובות הלבבות, שער הבחינה פרק ה׳",
+      "source_url": "https://www.sefaria.org/Duties_of_the_Heart,_Second_Treatise_on_Examination_5.38",
+      "canonical_excerpt_he": "וְהַלָּשׁוֹן קוּלְמוֹס הַלֵּב וּשְׁלִיחַ הַמַּצְפּוּן. וְלוּלֵא הַדִּבּוּר לֹא הָיָה לָאָדָם צֶוֶת בַּחֲבֵרוֹ וְהָיָה כִּבְהֵמָה.",
+      "category": "rishonim"
+    },
+    "unres-cit-chanukah-5679-08-s06-01": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Duties of the Heart, Second Treatise on Examination 5:38",
+      "display_ref_he": "חובות הלבבות, שער הבחינה פרק ה׳",
+      "source_url": "https://www.sefaria.org/Duties_of_the_Heart,_Second_Treatise_on_Examination_5.38",
+      "canonical_excerpt_he": "וְהַלָּשׁוֹן קוּלְמוֹס הַלֵּב וּשְׁלִיחַ הַמַּצְפּוּן. וְלוּלֵא הַדִּבּוּר לֹא הָיָה לָאָדָם צֶוֶת בַּחֲבֵרוֹ וְהָיָה כִּבְהֵמָה.",
+      "category": "rishonim"
+    },
+    "unres-cit-chanukah-5680-01-s05-03": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Mivchar HaPeninim 1:3",
+      "display_ref_he": "מבחר הפנינים, שער החכמה א׳:ג׳",
+      "source_url": "https://www.sefaria.org/Mivchar_HaPeninim_1.3",
+      "canonical_excerpt_he": "ואמר שאלת החכם. חצי החכמה. ופיוס בני אדם. חצי השכל. וסדר ההוצאה. חצי הספוק:",
+      "category": "rishonim"
+    },
+    "unres-cit-chanukah-5680-02-s04-11": {
+      "source_provider": "otzaria",
+      "sefaria_ref": "Otzaria:פרי עץ חיים#1355",
+      "display_ref_he": "פרי עץ חיים (הגהה מעץ חיים, ענין יוחנן כהן גדול)",
+      "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%A7%D7%91%D7%9C%D7%94/%D7%A8%D7%91%D7%99%20%D7%97%D7%99%D7%99%D7%9D%20%D7%95%D7%99%D7%98%D7%90%D7%9C/%D7%A4%D7%A8%D7%99%20%D7%A2%D7%A5%20%D7%97%D7%99%D7%99%D7%9D.txt",
+      "canonical_excerpt_he": "הגהה (ב) מע\"ח - כמו יוחנן כה\"ג, ששימש פ' שנה בכהונה גדולה, ולבסוף נעשה צדוקי. והענין, שנכנס בו ניצוץ של קליפה:",
+      "category": "zohar_kabbalah"
+    },
+    "unres-cit-chanukah-5680-04-s04-05": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Mekhilta DeRabbi Yishmael, Tractate Bachodesh 7:11",
+      "display_ref_he": "מכילתא דרבי ישמעאל, מסכתא דבחדש פרשה ז׳",
+      "source_url": "https://www.sefaria.org/Mekhilta_DeRabbi_Yishmael,_Tractate_Bachodesh_7.11",
+      "canonical_excerpt_he": "(שמות כ,ח) \"שֵׁשֶׁת יָמִים תַּעֲבֹד, וְעָשִׂיתָ כָּל מְלַאכְתֶּךָ.\" וְכִי אֶפְשָׁר לְבָשָׂר וָדָם לַעֲשׁוֹת כָּל מְלַאכְתּוֹ בְּשֵׁשֶׁת יָמִים? אֶלָּא שְׁבֹת כְּאִלּוּ כָּל מְלַאכְתָּךְ עֲשׂוּיָה!",
+      "category": "midrash_halacha"
+    },
+    "unres-cit-cue-chanukah-5680-05-s01-064": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Gittin 77a:8",
+      "display_ref_he": "גיטין ע״ז ע״א",
+      "source_url": "https://www.sefaria.org/Gittin_77a.8",
+      "canonical_excerpt_he": "תַּנְיָא, רַבִּי אוֹמֵר: ״לְאַחַר הָרֶגֶל״ – שְׁלֹשִׁים יוֹם. נְפַק רַבִּי חִיָּיא דַּרְשַׁהּ מִשְּׁמֵיהּ דְּרַבִּי – וְקַלְּסוּהּ; מִשְּׁמֵיהּ דְּרַבִּים – וְלָא קַלְּסוּהּ; אַלְמָא לֵית הִילְכְתָא כְּוָותֵיהּ.",
+      "category": "bavli"
+    },
+    "unres-cit-chanukah-5680-06-s10-05": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Mishneh Torah, Substituted Offerings 4:13",
+      "display_ref_he": "רמב\"ם, הלכות תמורה ד׳:י״ג",
+      "source_url": "https://www.sefaria.org/Mishneh_Torah,_Substituted_Offerings_4.13",
+      "canonical_excerpt_he": "אַף עַל פִּי שֶׁכָּל חֻקֵּי הַתּוֹרָה גְּזֵרוֹת הֵם כְּמוֹ שֶׁבֵּאַרְנוּ בְּסוֹף מְעִילָה. רָאוּי לְהִתְבּוֹנֵן בָּהֶן וְכָל מַה שֶּׁאַתָּה יָכוֹל לִתֵּן לוֹ טַעַם תֵּן לוֹ טַעַם.",
+      "category": "rishonim"
+    },
+    "unres-cit-chanukah-5681-05-s02-04": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Zohar, Emor 1:3",
+      "display_ref_he": "זוהר הקדוש, אמור א׳:ג׳ (ח״ג דף צ״ה ע״א)",
+      "source_url": "https://www.sefaria.org/Zohar,_Emor_1.3",
+      "canonical_excerpt_he": "מַה רַב טוּבְךָ, כַּמָה עִלָּאָה וְיַקִּירָא, הַהוּא נְהוֹרָא עִלָּאָה דְּאִקְרֵי טוֹב, דִּכְתִּיב וַיַּרְא אֱלֹהִים אֶת הָאוֹר כִּי טוֹב. וְדָא הוּא אוֹר הַגָנוּז",
+      "category": "zohar_kabbalah"
+    },
+    "unres-cit-chanukah-5681-08-s03-02": {
+      "source_provider": "jewishbooks",
+      "sefaria_ref": "JewishBooks:שו\"ת הרשב\"א/ד/קפז#4",
+      "display_ref_he": "שו\"ת הרשב\"א חלק ד׳ סימן קפ״ז",
+      "source_url": "https://wiki.jewishbooks.org.il/mediawiki/wiki/%D7%A9%D7%95%22%D7%AA_%D7%94%D7%A8%D7%A9%D7%91%22%D7%90/%D7%93/%D7%A7%D7%A4%D7%96",
+      "canonical_excerpt_he": "לא יסור שבט מיהודה לעד, כי לבסוף יבא שילה, שהוא מזרעו, ותשוב אליו הממלכה. והטענה בזה, לפי שכל השבטים היה להם מלך או שופט (סוכה כח), ואין אחד מכולם שלא היתה לו שררת מלכות או שופט. אבל מפני שאינה נחלה להם, כשסרה, סרה לעולם.",
+      "category": "rishonim"
+    },
+    "unres-cit-chanukah-5681-10-s06-03": {
+      "source_provider": "otzaria",
+      "sefaria_ref": "Otzaria:ספר עשרה מאמרות#291",
+      "display_ref_he": "ספר עשרה מאמרות (לרמ\"ע מפאנו), מאמר חקור דין",
+      "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%A7%D7%91%D7%9C%D7%94/%D7%A8%D7%91%D7%99%20%D7%9E%D7%A0%D7%97%D7%9D%20%D7%A2%D7%96%D7%A8%D7%99%D7%94%20%D7%9E%D7%A4%D7%90%D7%A0%D7%95/%D7%A1%D7%A4%D7%A8%20%D7%A2%D7%A9%D7%A8%D7%94%20%D7%9E%D7%90%D7%9E%D7%A8%D7%95%D7%AA.txt",
+      "canonical_excerpt_he": "והוליד ערלתו זה קין את פריו זה הבל. ועל הדוגמא שלהם במשפטי ה' אמת תנן בנזקין הכלב והגדי שקפצו מראש הגג שנולדו קודם זמנם והרי הם נפלים ושברו את הכלים פירוש נתקלקלו בלבושי הנשמה המבוארים אצלנו במאמר הנפש יעויין שם שורת הדין לשלם נזק שלם לפיכך זה נהרג וזה נטרד. ותנן נמי התם הכלב שנטל חררה זו תאומתו של הבל בת חורין ודאי והלך לגדיש להגדיש הימנה תולדות אכל את החררה כמה דאת אמר הלחם אשר הוא אוכל והדליק את הגדיש שנתחמם בעברה והטביע אשו של יצר רע בתולדותיו על החררה משלם נזק שלם כמה דאת אמר קראן לו ויאכל לחם כי כשם שמהאוכל יצא מאכל כך לזאת יקרא אשה כי מאיש לוקחה זאת ואליו היא שבה",
+      "category": "zohar_kabbalah"
+    },
+    "unres-cit-cue-chanukah-5683-06-s03-087": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Rashi on Exodus 17:8:1",
+      "display_ref_he": "רש\"י על שמות י״ז:ח׳",
+      "source_url": "https://www.sefaria.org/Rashi_on_Exodus_17.8.1",
+      "canonical_excerpt_he": "סָמַךְ פָּרָשָׁה זוֹ לְמִקְרָא זֶה, לוֹמַר, תָּמִיד אֲנִי בֵינֵיכֶם וּמְזֻמָּן לְכָל צָרְכֵּיכֶם וְאַתֶּם אוֹמְרִים הֲיֵשׁ ה' בְּקִרְבֵּנוּ אִם אָיִן, חַיֵּיכֶם שֶׁהַכֶּלֶב בָּא וְנוֹשֵׁךְ אֶתְכֶם וְאַתֶּם צוֹעֲקִים לִי וְתֵדְעוּ הֵיכָן אֲנִי? מָשָׁל לְאָדָם שֶׁהִרְכִּיב בְּנוֹ עַל כְּתֵפוֹ וְיָצָא לַדֶּרֶךְ, הָיָה אוֹתוֹ הַבֵּן רוֹאֶה חֵפֶץ וְאוֹמֵר, אַבָּא טֹל חֵפֶץ זֶה וְתֵן לִי וְהוּא נוֹתֵן לוֹ, וְכֵן שְׁנִיָּה, וְכֵן שְׁלִישִׁית, פָּגְעוּ בְאָדָם אֶחָד אָמַר לוֹ אוֹתוֹ הַבֵּן, רָאִיתָ אֶת אַבָּא? אָמַר לוֹ אָבִיו, אֵינְךָ יוֹדֵעַ הֵיכָן אֲנִי? הִשְׁלִיכוֹ מֵעָלָיו וּבָא הַכֶּלֶב וּנְשָׁכוֹ",
+      "category": "rishonim"
+    },
+    "unres-cit-cue-chanukah-5683-06-s04-089": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Bava Kamma 17a:10",
+      "display_ref_he": "בבא קמא י״ז ע״א",
+      "source_url": "https://www.sefaria.org/Bava_Kamma_17a.10",
+      "canonical_excerpt_he": "וְזוֹכֶה לְנַחֲלַת שְׁנֵי שְׁבָטִים – זוֹכֶה לְכִילָה כְּיוֹסֵף, דִּכְתִיב: ״בֵּן פֹּרָת יוֹסֵף, בָּנוֹת צָעֲדָה עֲלֵי שׁוּר״; וְזוֹכֶה לְנַחֲלַת יִשָּׂשכָר, דִּכְתִיב: ״יִשָּׂשכָר חֲמֹר גָּרֶם״.",
+      "category": "bavli"
+    },
+    "unres-cit-vayeshev-5671-01-s06-05": {
+      "source_provider": "otzaria",
+      "sefaria_ref": "Otzaria:פנים יפות בראשית#401",
+      "display_ref_he": "פנים יפות על בראשית פרשת וישב",
+      "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%AA%D7%A0%D7%9A/%D7%90%D7%97%D7%A8%D7%95%D7%A0%D7%99%D7%9D/%D7%A4%D7%A0%D7%99%D7%9D%20%D7%99%D7%A4%D7%95%D7%AA%20%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA.txt",
+      "canonical_excerpt_he": "ושמעתי מאא\"ז ז\"ל דהיינו דכתיב בתר הכי וישמע ראובן ויצילהו מידם ע\"ד שאחז\"ל גבי חילפא ור' יוחנן בתענית דף כ\"א ר' יוחנן שמע ואילפא לא שמע אמר ר' יוחנן מדא לא שמעי ואי לפא לא שמע ש\"מ לדידי קיימא שעתא י\"ל דראובן שמע זה הבת קול והם לא שמעו לכך אמר ראובן דש\"מ שעליו להצילו לכך ויצילהו מידם.",
+      "category": "acharonim_chassidus"
+    },
+    "unres-cit-vayeshev-5674-01-s10-15": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Siddur Ashkenaz, Berachot, Birkat Hanehenin, Eating, Brachot Achronot, Al Hamichyah 5",
+      "display_ref_he": "סידור אשכנז, ברכת מעין שלוש (על המחיה)",
+      "source_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Berachot,_Birkat_Hanehenin,_Eating,_Brachot_Achronot,_Al_Hamichyah_5",
+      "canonical_excerpt_he": "וְעַל תְּנוּבַת הַשָּׂדֶה וְעַל אֶרֶץ חֶמְדָּה טוֹבָה וּרְחָבָה שֶׁרָצִיתָ וְהִנְחַלְתָּ לַאֲבוֹתֵינוּ לֶאֱכוֹל מִפִּרְיָהּ וְלִשְׂבּוֹעַ מִטּוּבָהּ. רַחֵם (נָא) יְיָ אֱלֹהֵינוּ עַל יִשְׂרָאֵל עַמֶּךָ וְעַל יְרוּשָׁלַיִם עִירֶךָ וְעַל צִיּוֹן מִשְׁכַּן כְּבוֹדֶךָ, וְעַל מִזְבְּחֶךָ, וְעַל הֵיכָלֶךָ. וּבְנֵה יְרוּשָׁלַיִם עִיר הַקּדֶשׁ בִּמְהֵרָה בְיָמֵינוּ. וְהַעֲלֵנוּ לְתוֹכָהּ וְשַׂמְּחֵנוּ בְּבִנְיָנָהּ, וְנֹאכַל מִפִּרְיָּהּ וְנִשְׂבַּע מִטּוּבָהּ וּנְבָרֶכְךָ עָלֶיהָ בִּקְדֻשָּׁה וּבְטָהֳרָה. בשבת: וּרְצֵה וְהַחֲלִיצֵנוּ בְּיוֹם הַשַׁבָּת הַזֶּה. בר\"ח: וְזָכְרֵנוּ",
+      "category": "rishonim"
+    },
+    "unres-cit-vayeshev-5674-01-s12-07": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Zohar, Tazria 20:87",
+      "display_ref_he": "זוהר הקדוש, תזריע כ׳:פ״ז",
+      "source_url": "https://www.sefaria.org/Zohar%2C_Tazria_20.87",
+      "canonical_excerpt_he": "כְּמָה דְּעוֹנְשָׁא דְּהַאי בַּר נָשׁ בְּגִין מִלָּה בִּישָׁא. כַּךְ עוֹנְשֵׁיהּ בְּגִין מִלָּה טָבָא, דְּקָאתֵי לִידֵיהּ, וְיָכִיל לְמַלְּלָא, וְלָא מַלִּיל. בְּגִין דְּפָגִים לְהַהוּא רוּחָא מְמַלְּלָא, דְּהִיא אִתְתְּקָנַת לְמַלְּלָא לְעֵילָּא, וּלְמַלְּלָא לְתַתָּא, וְכֹלָּא בִּקְדוּשָּׁה. כָּל שֶׁכֵּן אִי עַמָּא אַזְלִין בְּאוֹרְחָא עֲקִימָא, וְהוּא יָכִיל לְמַלְּלָא לְהוּ וּלְאוֹכָחָא לְהוּ, וְשָׁתִיק וְלָא מַלִּיל",
+      "category": "zohar_kabbalah"
+    },
+    "unres-cit-cue-vayeshev-5675-01-s02-112": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Rashi on Genesis 49:24:4",
+      "display_ref_he": "רש\"י על בראשית מ״ט:כ״ד",
+      "source_url": "https://www.sefaria.org/Rashi_on_Genesis_49.24.4",
+      "canonical_excerpt_he": "אבן ישראל. לְשׁוֹן נוֹטָרִיקוֹן אָב וּבֵן, אֲבָהָן וּבְנִין – יַעֲקֹב וּבָנָיו. וְרַבּוֹתֵינוּ דָרְשׁוּ וַתֵּשֶׁב בְּאֵיתָן קַשְׁתּוֹ עַל כְּבִישַׁת יִצְרוֹ בְּאֵשֶׁת אֲדֹנָיו, וְקוֹרְאוֹ קֶשֶׁת, עַל שֵׁם שֶׁהַזֶּרַע יוֹרֶה כַּחֵץ:",
+      "category": "rishonim"
+    },
+    "unres-cit-vayeshev-5675-03-s05-02": {
+      "source_provider": "otzaria",
+      "sefaria_ref": "Otzaria:שאגת אריה#847",
+      "display_ref_he": "שו\"ת שאגת אריה סימן נ״ג",
+      "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%A9%D7%95%D7%AA/%D7%90%D7%97%D7%A8%D7%95%D7%A0%D7%99%D7%9D/%D7%A9%D7%90%D7%92%D7%AA%20%D7%90%D7%A8%D7%99%D7%94.txt",
+      "canonical_excerpt_he": "אלא וודאי ש\"מ דכל היכא דמולו קודם זמנו לא קיים כלל מצות מילה אלא ה\"ל כאלו נכרת הגיד ואין לו ערלה בזמנו ואלו היכא שמולין אותו אחר זמנו נהי דלא קיים מצות מילה בזמנה מצות מילה מיהא קיים הילכך מאחרינן ליה ולא מקדמינן ליה דבזה מקיים מיהת מצות מילה ובזה לא עשה ולא מידי וכיון דהכי הוא דדבר ברור הוי דאם מל קודם זמנו לאו כלום הוא ע\"כ הא דכ' הרא\"ש בשם הר\"ש בפר\"א דמילה במולהו בתוך זמנו א\"צ להטיף ממנו דם ברית בזמנו לאו משום דבדיעבד ש\"ד אלא משום דס\"ל דה\"ל מעוות שא\"י לתקן בהטפת דם ברית ודלא כהש\"ך ושאר האחרונים שאכתוב לקמן שהבינו דאם אמר' דא\"צ להטיף דם ברית ע\"כ יצא ידי חובתו בדיעבד דליתא",
+      "category": "acharonim_chassidus"
+    },
+    "unres-cit-cue-vayeshev-5675-08-s04-121": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Mishneh Torah, Heave Offerings 11:7",
+      "display_ref_he": "רמב\"ם, הלכות תרומות י״א:ז׳",
+      "source_url": "https://www.sefaria.org/Mishneh_Torah,_Heave_Offerings_11.7",
+      "canonical_excerpt_he": "כָּל הָאוֹכֵל תְּרוּמָה אֲפִלּוּ פֵּרוֹת צָרִיךְ נְטִילַת יָדַיִם אַף עַל פִּי שֶׁהָיוּ יָדָיו טְהוֹרוֹת כְּמוֹ שֶׁיִּתְבָּאֵר בִּמְקוֹמוֹ. וְאֵינָהּ נֶאֱכֶלֶת עִם הַזָּר עַל הַשֻּׁלְחָן גְּזֵרָה שֶׁמָּא יֹאכַל מִמֶּנָּה. וּתְרוּמַת חוּצָה לָאָרֶץ נֶאֱכֶלֶת עִם הַזָּר עַל הַשֻּׁלְחָן וְאֵינָהּ צְרִיכָה נְטִילַת יָדַיִם כְּחֻלִּין. וְאֵין סָכִין תְּרוּמָה בְּיָדַיִם מְסֹאָבוֹת. נָפַל עַל בְּשָׂרוֹ מְשַׁפְשְׁפוֹ בְּיָדַיִם מְסֹאָבוֹת. אֲבָל סָכִין אֶת הַקָּטָן בְּשֶׁמֶן תְּרוּמָה בְּתוֹךְ שִׁבְעָה. שֶׁהַנּוֹלָד כָּל שִׁבְעָה אֵינוֹ חָשׁוּב עָרֵל:",
+      "category": "rishonim"
+    },
+    "unres-cit-vayeshev-5677-01-s16-06": {
+      "source_provider": "jewishbooks",
+      "sefaria_ref": "JewishBooks:תעלומות חכמה/קהלת/ט#1",
+      "display_ref_he": "תעלומות חכמה על קהלת פרק ט׳",
+      "source_url": "https://wiki.jewishbooks.org.il/mediawiki/wiki/%D7%AA%D7%A2%D7%9C%D7%95%D7%9E%D7%95%D7%AA_%D7%97%D7%9B%D7%9E%D7%94/%D7%A7%D7%94%D7%9C%D7%AA/%D7%98",
+      "canonical_excerpt_he": "ואמר שהצדיקים ועבדיהם הן ביד אלקים וכל מה שעשו הם לא בכח בחירתם עשו רק מיד אלקים עשו זאת",
+      "category": "acharonim_chassidus"
+    },
+    "unres-cit-cue-vayeshev-5677-03-s01-129": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Avodah Zarah 28b:13",
+      "display_ref_he": "עבודה זרה כ״ח ע״ב",
+      "source_url": "https://www.sefaria.org/Avodah_Zarah_28b.13",
+      "canonical_excerpt_he": "אָמַר רַב יְהוּדָה: זִיבּוּרָא, וּדְחַרְזֵיהּ סִילְוָא, וְסִמְטָא, וּדְכָאֵיב לֵיהּ עֵינָא, וְאָתֵי עִילָּוֵיהּ אִישָּׁתָא — כּוּלְּהוּ בֵּי בָנֵי סַכַּנְתָּא. חַמָּה לְחַמָּה, וְסִילְקָא לְצִינָּא, וְחִילּוּפָא סַכַּנְתָּא. חַמִּימֵי לְעַקְרַבָּא וְקָרִירֵי לְזִיבּוּרָא, וְחִילּוּפָא סַכַּנְתָּא. חַמִּימֵי לְסִילְוָא וְקָרִירֵי",
+      "category": "bavli"
+    },
+    "unres-cit-cue-vayeshev-5679-01-s04-133": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Rashi on Genesis 32:29:2",
+      "display_ref_he": "רש\"י על בראשית ל״ב:כ״ט",
+      "source_url": "https://www.sefaria.org/Rashi_on_Genesis_32.29.2",
+      "canonical_excerpt_he": "ועם אנשים. עֵשָׂו וְלָבָן:",
+      "category": "rishonim"
+    },
+    "unres-cit-vayeshev-5679-01-s17-02": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Pesach Haggadah, Magid, First Fruits Declaration 3",
+      "display_ref_he": "הגדה של פסח, מגיד (ארמי אובד אבי)",
+      "source_url": "https://www.sefaria.org/Pesach_Haggadah%2C_Magid%2C_First_Fruits_Declaration_3",
+      "canonical_excerpt_he": "וַיֵּרֶד מִצְרַיְמָה – אָנוּס עַל פִּי הַדִּבּוּר. וַיָּגָר שָׁם. מְלַמֵּד שֶׁלֹא יָרַד יַעֲקֹב אָבִינוּ לְהִשְׁתַּקֵּעַ בְּמִצְרַיִם אֶלָּא לָגוּר שָׁם, שֶׁנֶּאֱמַר: וַיֹּאמְרוּ אֶל־פַּרְעֹה, לָגוּר בָּאָרֶץ בָּאנוּ, כִּי אֵין מִרְעֶה לַצֹּאן אֲשֶׁר לַעֲבָדֶיךָ, כִּי כָבֵד הָרָעָב בְּאֶרֶץ כְּנָעַן, וְעַתָּה יֵשְׁבוּ־נָא עֲבָדֶיךָ בְּאֶרֶץ גֹּשֶן.",
+      "category": "midrash_aggadah"
+    },
+    "unres-cit-vayeshev-5680-01-s03-02": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Pesach Haggadah, Magid, First Fruits Declaration 3",
+      "display_ref_he": "הגדה של פסח, מגיד (ארמי אובד אבי)",
+      "source_url": "https://www.sefaria.org/Pesach_Haggadah%2C_Magid%2C_First_Fruits_Declaration_3",
+      "canonical_excerpt_he": "וַיֵּרֶד מִצְרַיְמָה – אָנוּס עַל פִּי הַדִּבּוּר. וַיָּגָר שָׁם. מְלַמֵּד שֶׁלֹא יָרַד יַעֲקֹב אָבִינוּ לְהִשְׁתַּקֵּעַ בְּמִצְרַיִם אֶלָּא לָגוּר שָׁם, שֶׁנֶּאֱמַר: וַיֹּאמְרוּ אֶל־פַּרְעֹה, לָגוּר בָּאָרֶץ בָּאנוּ, כִּי אֵין מִרְעֶה לַצֹּאן אֲשֶׁר לַעֲבָדֶיךָ, כִּי כָבֵד הָרָעָב בְּאֶרֶץ כְּנָעַן, וְעַתָּה יֵשְׁבוּ־נָא עֲבָדֶיךָ בְּאֶרֶץ גֹּשֶן.",
+      "category": "midrash_aggadah"
+    },
+    "unres-cit-vayeshev-5679-01-s18-06": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Zohar, Vayera 1:14",
+      "display_ref_he": "זוהר הקדוש, וירא א׳:י״ד",
+      "source_url": "https://www.sefaria.org/Zohar,_Vayera_1.14",
+      "canonical_excerpt_he": "מִיָּד וַיִּשָּׂא עֵינָיו וַיַּרְא וְהִנֵּה שְׁלשָׁה אֲנָשִׁים נִצָּבִים עָלָיו. מַאן אִנּוּן שְׁלשָׁה אֲנָשִׁים. אִלֵּין אַבְרָהָם יִצְחָק וְיַעֲקֹב דְּקָיְימֵי עֲלֵיהּ דְּהַאי דַרְגָּא, וּמִנַּיְיהוּ יָנִיק (יסודא דעלמא) וְאִתְּזָן.",
+      "category": "zohar_kabbalah"
+    },
+    "unres-cit-vayeshev-5679-01-s24-04": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Pesikta Rabbati 22:1",
+      "display_ref_he": "פסיקתא רבתי פרשה כ״ב:א׳",
+      "source_url": "https://www.sefaria.org/Pesikta_Rabbati_22.1",
+      "canonical_excerpt_he": "נואף אשה חסר לב (שם ו' ל\"ב) הא כל המקבל עליו שררה בשביל ליהנות ממנה אינו אלא כנואף הזה שהוא נהנה מגופה של אשה",
+      "category": "midrash_aggadah"
+    },
+    "unres-cit-cue-vayeshev-5680-01-s06-148": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Shemot Rabbah 1:6",
+      "display_ref_he": "שמות רבה א׳:ו׳",
+      "source_url": "https://www.sefaria.org/Shemot_Rabbah_1.6",
+      "canonical_excerpt_he": "לְלַמֶּדְךָ שֶׁלֹא הָיוּ גְּדוֹלִים אֵלּוּ מֵאֵלּוּ. דָּבָר אַחֵר, לָמָּה הִקְדִּים אֵלּוּ לְאֵלּוּ, לְפִי שֶׁהֵם תִּקְרַת הָעוֹלָם, זֶה שֶׁמְתַקֵּן תִּקְרָה כָּרָאוּי, נוֹתֵן עָבְיָהּ שֶׁל תִּקְרָה זוֹ בְּצַד רֹאשָׁהּ שֶׁל אַחֶרֶת שֶׁאֵינָהּ שָׁוָה, לְפִיכָךְ מַקְדִּים אֵלּוּ לְאֵלּוּ. וּמִנַּיִן שֶׁהֵם תִּקְרָתוֹ שֶׁל עוֹלָם, שֶׁכֵּן יְשַׁעְיָה הַנָּבִיא אוֹמֵר (ישעיה מח, יב): שְׁמַע אֵלַי יַעֲקֹב וְיִשְׂרָאֵל מְקֹרָאִי.",
+      "category": "midrash_aggadah"
+    },
+    "unres-cit-vayeshev-5680-01-s14-02": {
+      "source_provider": "sefaria",
+      "sefaria_ref": "Siddur Sefard, Shabbat Evening Meal, Zemirot 11",
+      "display_ref_he": "זמירות לליל שבת (כל מקדש שביעי)",
+      "source_url": "https://www.sefaria.org/Siddur_Sefard,_Shabbat_Evening_Meal,_Zemirot_11",
+      "canonical_excerpt_he": "הִלּוּכָךְ תְּהֵא בְנַחַת. עוֹנֶג קְרָא לַשַּׁבָּת. וְהַשֵּׁנָה מְשֻׁבַּחַת. כְּדַת נֶפֶשׁ מְשִׁיבַת. בְּכֵן נַפְשִׁי לְךָ עָרְגָה. וְלָנוּחַ בְּחִבַּת. כַּשּׁוֹשַׁנִּים סוּגָה. בּוֹ יָנוּחוּ בֵּן וּבַת: לְהִתְעַנֵּג בְּתַעֲנוּגִים. בַּרְבּוּרִים וּשְׂלָיו וְדָגִים:",
+      "category": "rishonim"
+    },
+    "unres-cit-vayeshev-5683-01-s06-04": {
+      "source_provider": "otzaria",
+      "sefaria_ref": "Otzaria:חידושי אגדות למהר״ל שבת#142",
+      "display_ref_he": "מהר\"ל, חידושי אגדות על שבת ל״ג ע״ב",
+      "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/MoreBooks/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%AA%D7%9C%D7%9E%D7%95%D7%93%20%D7%91%D7%91%D7%9C%D7%99/%D7%90%D7%97%D7%A8%D7%95%D7%A0%D7%99%D7%9D/%D7%97%D7%99%D7%93%D7%95%D7%A9%D7%99%20%D7%90%D7%92%D7%93%D7%95%D7%AA%20%D7%9C%D7%9E%D7%94%D7%A8%D7%B4%D7%9C/%D7%97%D7%99%D7%93%D7%95%D7%A9%D7%99%20%D7%90%D7%92%D7%93%D7%95%D7%AA%20%D7%9C%D7%9E%D7%94%D7%A8%D7%B4%D7%9C%20%D7%A9%D7%91%D7%AA.txt",
+      "canonical_excerpt_he": "שלם בגופו וכו׳. פירוש שהיה השגחת הש״י עליו בכל הדברים אשר שייכים אל האדם דהיינו גופו וממונו ושכלו היא תורתו. ואלו ג׳ דברים הם כל החלקים השייכים אל האדם, אשר נזכרו [בכתוב] (דברים ו׳) בכל לבבך ובכל נפשך ובכל מאודך, ואין חלק אחר שייך לאדם יותר מאלו ג׳ חלקים, כי האדם יש לו גוף וממון ותורה ודבר זה מבואר מאוד.",
+      "category": "maharal"
+    }
+  },
   "by_source_key": {}
 }
