@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""
+Unit tests for cue-partitioned citation zone matching (`citation_zone_matcher.py`)
+and citation chain linking / deduplication (`citation_chain_builder.py`).
+"""
+
+from __future__ import annotations
+
+import copy
+import sqlite3
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPTS_DIR = ROOT / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import citation_chain_builder as ccb  # noqa: E402
+import citation_zone_matcher as czm  # noqa: E402
+
+
+class TestCitationZoneMatcher(unittest.TestCase):
+    def test_norm_cons_maqaf_and_divine_names(self) -> None:
+        self.assertEqual(czm.norm_cons("יָשֶׁת־חֹשֶׁךְ\u05C0סִתְרוֹ\u05C3"), "ישת חשך סתרו")
+        self.assertEqual(czm.norm_cons("אלקים ודבר ה'"), "אלהים ודבר יהוה")
+        self.assertEqual(czm.norm_cons(""), "")
+
+    def test_skeleton_vav_yod_and_aramaic_stem_norm(self) -> None:
+        # Internal vav/yod removed on words >= 3 chars, preserved on 2-char words
+        self.assertEqual(czm.skeleton_vav_yod("שלום בוא בי"), "שלם בא בי")
+
+        # Aramaic stem equivalence & proclitic/suffix normalization
+        self.assertEqual(czm.aramaic_stem_norm("קודשא"), "קדש")
+        self.assertEqual(czm.aramaic_stem_norm("הקדוש"), "קדש")
+        self.assertEqual(czm.aramaic_stem_norm("אורייתא"), "תור")
+        self.assertEqual(czm.aramaic_stem_norm("תורה"), "תור")
+
+        skel = czm.aramaic_skeleton('קוב"ה אסתכל אורייתא וברא עלמא')
+        self.assertIn("קדש", skel)
+        self.assertIn("תור", skel)
+        self.assertIn("עלם", skel)
+
+    def test_asymmetric_word_overlap_edge_cases(self) -> None:
+        self.assertEqual(czm.asymmetric_word_overlap("", "שלום על ישראל"), 0.0)
+        self.assertEqual(czm.asymmetric_word_overlap("שלום", ""), 0.0)
+        # Exact + plene/defective vav/yod match
+        sc = czm.asymmetric_word_overlap("ישת חשך סתרו", "יָשֶׁת־חֹשֶׁךְ סִתְרוֹ סְבִיבוֹתָיו סֻכָּתוֹ")
+        self.assertGreaterEqual(sc, 0.9)
+
+    def test_partition_citation_zones_and_compatibility(self) -> None:
+        raw = (
+            'בראשית ברא אלקים. וברש"י שם פירש בשביל ישראל. '
+            'ובמדרש רבה איתא עץ הדעת. וברמב"ם ה\' מלאכים פ"א כתב כן. '
+            'ונראה לומר בזה הטעם.'
+        )
+        zones = czm.partition_citation_zones(raw)
+        kinds = [z["cue_kind"] for z in zones]
+        self.assertEqual(kinds, ["opening", "rashi", "midrash", "rambam", "discourse"])
+
+        # Rashi zone blocks Midrash Rabbah, allows Rashi on Genesis, allows high-overlap Tanach
+        z_rashi = zones[1]
+        self.assertTrue(czm.compatible_zone_for_ref(z_rashi, "Rashi on Genesis 1:1", overlap=0.5))
+        self.assertFalse(czm.compatible_zone_for_ref(z_rashi, "Bereshit Rabbah 1:1", overlap=0.95))
+        self.assertFalse(czm.compatible_zone_for_ref(z_rashi, "Genesis 1:1", overlap=0.6))
+        self.assertTrue(czm.compatible_zone_for_ref(z_rashi, "Genesis 1:1", overlap=0.9))
+
+        # Rambam zone with "ה' מלאכים" (Piotrkow typo for Kings and Wars) enforces treatise specificity
+        z_rambam = zones[3]
+        self.assertTrue(
+            czm.compatible_zone_for_ref(z_rambam, "Mishneh Torah, Kings and Wars 1:1", overlap=0.5)
+        )
+        self.assertFalse(
+            czm.compatible_zone_for_ref(z_rambam, "Mishneh Torah, Repentance 1:1", overlap=0.9)
+        )
+
+    def test_trim_char_span(self) -> None:
+        raw = 'אמר "בראשית ברא". וגו\''
+        s = raw.index("בראשית")
+        e = raw.index('".') + 2
+        ts, te, text = czm.trim_char_span(raw, s, e)
+        self.assertEqual(raw[ts:te], text)
+        self.assertEqual(text, 'בראשית ברא"')
+
+
+class TestCitationChainBuilder(unittest.TestCase):
+    def test_normalize_spaced_sefaria_refs(self) -> None:
+        doc = {
+            "maamar_id": "test-norm-01",
+            "segments": [],
+            "citations": [
+                {
+                    "citation_id": "c1",
+                    "seg_index": 1,
+                    "sefaria_ref": "Shabbat 22a 4",
+                    "display_ref_he": "שבת כ״ב ע״א",
+                },
+                {
+                    "citation_id": "c2",
+                    "seg_index": 1,
+                    "sefaria_ref": "Genesis 1 3",
+                    "display_ref_he": "בראשית א׳:ג׳",
+                },
+            ],
+        }
+        # Without sqlite_cur, returns False
+        self.assertFalse(ccb.normalize_spaced_sefaria_refs(doc, sqlite_cur=None, audits_by_id=None))
+
+        # With in-memory SQLite segments + seg_he_refs, repairs both refs
+        conn = sqlite3.connect(":memory:")
+        conn.execute("CREATE TABLE segments (sefaria_ref TEXT, sefaria_url TEXT, he_ref TEXT)")
+        conn.execute("CREATE TABLE seg_he_refs (sefaria_ref TEXT, he_ref TEXT)")
+        conn.execute("INSERT INTO segments VALUES ('Shabbat 22a:4', 'https://www.sefaria.org/Shabbat.22a.4', '')")
+        conn.execute("INSERT INTO segments VALUES ('Genesis 1:3', 'https://www.sefaria.org/Genesis.1.3', 'בראשית א׳:ג׳')")
+        changed = ccb.normalize_spaced_sefaria_refs(doc, sqlite_cur=conn.cursor(), audits_by_id=None)
+        conn.close()
+        self.assertTrue(changed)
+        self.assertEqual(doc["citations"][0]["sefaria_ref"], "Shabbat 22a:4")
+        self.assertEqual(doc["citations"][1]["sefaria_ref"], "Genesis 1:3")
+
+    def test_deduplicate_same_segment_citations_merges_non_overlapping_anchors(self) -> None:
+        raw = "ויאמר ה' אל אברם לך לך. ועוד כתיב לך לך מארצך."
+        i1 = raw.index("ויאמר ה' אל אברם לך לך")
+        i2 = raw.index("לך לך מארצך")
+        doc = {
+            "maamar_id": "test-dedup-01",
+            "segments": [{"seg_index": 1, "source_raw": raw}],
+            "citations": [
+                {
+                    "citation_id": "c1",
+                    "seg_index": 1,
+                    "sefaria_ref": "Genesis 12:1",
+                    "display_ref_he": "בראשית י״ב:א׳",
+                    "source_anchor": {"char_start": i1, "char_end": i1 + 22, "exact_text": raw[i1 : i1 + 22]},
+                    "verification": {"status": "verified", "method": "deterministic_ngram", "audit_id": "a1"},
+                },
+                {
+                    "citation_id": "c2",
+                    "seg_index": 1,
+                    "sefaria_ref": "Genesis 12:1",
+                    "display_ref_he": "בראשית י״ב:א׳",
+                    "source_anchor": {"char_start": i2, "char_end": i2 + 12, "exact_text": raw[i2 : i2 + 12]},
+                    "verification": {"status": "verified", "method": "blind_agent", "audit_id": "a2"},
+                },
+            ],
+        }
+        changed = ccb.deduplicate_same_segment_citations(doc)
+        self.assertTrue(changed)
+        self.assertEqual(len(doc["citations"]), 1)
+        kept = doc["citations"][0]
+        self.assertEqual(kept["citation_id"], "c1")
+        self.assertEqual(len(kept.get("extra_anchors") or []), 1)
+        self.assertEqual(kept["extra_anchors"][0]["char_start"], i2)
+
+    def test_link_citation_chains_outer_inner_and_idempotency(self) -> None:
+        raw = 'כמו שפירש רש"י עה"פ בראשית ברא אלקים בשביל ישראל.'
+        i_rashi = raw.index('רש"י')
+        i_verse = raw.index("בראשית ברא אלקים")
+        doc = {
+            "maamar_id": "test-chain-01",
+            "segments": [{"seg_index": 1, "discourse_role": "body", "source_raw": raw}],
+            "citations": [
+                {
+                    "citation_id": "cit-outer",
+                    "seg_index": 1,
+                    "sefaria_ref": "Rashi on Genesis 1:1",
+                    "display_ref_he": "רש״י על בראשית א׳:א׳",
+                    "category": "rishonim",
+                    "usage_role": "commentary",
+                    "source_anchor": {
+                        "char_start": i_rashi,
+                        "char_end": len(raw) - 1,
+                        "exact_text": raw[i_rashi:-1],
+                    },
+                    "verification": {"status": "verified", "method": "deterministic_ngram", "audit_id": "a1"},
+                },
+                {
+                    "citation_id": "cit-inner",
+                    "seg_index": 1,
+                    "sefaria_ref": "Genesis 1:1",
+                    "display_ref_he": "בראשית א׳:א׳",
+                    "category": "tanach",
+                    "usage_role": "opening_catalyst",
+                    "source_anchor": {
+                        "char_start": i_verse,
+                        "char_end": i_verse + len("בראשית ברא אלקים"),
+                        "exact_text": "בראשית ברא אלקים",
+                    },
+                    "verification": {"status": "verified", "method": "deterministic_ngram", "audit_id": "a2"},
+                },
+            ],
+        }
+        changed = ccb.link_citation_chains(doc)
+        self.assertTrue(changed)
+        by_id = {c["citation_id"]: c for c in doc["citations"]}
+        child_ids = [ch["citation_id"] for ch in (by_id["cit-outer"].get("chain_children") or [])]
+        self.assertIn("cit-inner", child_ids)
+        cited_via_ids = [cv["citation_id"] for cv in (by_id["cit-inner"].get("cited_via") or [])]
+        self.assertIn("cit-outer", cited_via_ids)
+
+        # Full pipeline pass must be idempotent on a second run
+        ccb.process_shard_chains_and_diyuk(doc, sqlite_cur=None, audits_by_id=None, lic_resolver=None)
+        snap = copy.deepcopy(doc)
+        changed_again = ccb.process_shard_chains_and_diyuk(
+            doc, sqlite_cur=None, audits_by_id=None, lic_resolver=None
+        )
+        self.assertFalse(changed_again)
+        self.assertEqual(doc, snap)
+
+
+if __name__ == "__main__":
+    unittest.main()

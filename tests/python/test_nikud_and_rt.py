@@ -1,0 +1,202 @@
+#!/usr/bin/env python3
+"""
+Unit tests for Rabbinic nikud alignment (`nikud_aligner.py`) and
+Rashei Tevos / geresh resolution (`rashei_tevos_resolver.py`).
+"""
+
+from __future__ import annotations
+
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPTS_DIR = ROOT / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import nikud_aligner as na  # noqa: E402
+import rashei_tevos_resolver as rtr  # noqa: E402
+
+
+class TestNikudAligner(unittest.TestCase):
+    def test_strip_nikud_and_clean_sefaria_maqaf_boundary(self) -> None:
+        # Engineering Fix 03: maqaf (U+05BE), paseq (U+05C0), sof-pasuq (U+05C3)
+        # must become spaces BEFORE cantillation stripping so words do not glue together.
+        verse = "יָשֶׁת־חֹשֶׁךְ\u05C0סִתְרֽוֹ\u05C3"
+        cleaned = na.clean_sefaria_for_alignment(verse)
+        self.assertEqual(na.strip_nikud(cleaned), "ישת חשך סתרו")
+
+        # Empty / None-like input
+        self.assertEqual(na.clean_sefaria_for_alignment(""), "")
+        self.assertEqual(na.clean_dicta_option("בְּ|רֵא|שִׁית\u0591"), "בְּרֵאשִׁית")
+
+    def test_cluster_hebrew_edge_cases(self) -> None:
+        self.assertEqual(na.cluster_hebrew(""), [])
+        # Leading orphan diacritic is ignored if no base char precedes it
+        self.assertEqual(na.cluster_hebrew("\u05B8בָּ"), [("ב", "\u05BC\u05B8")])
+        clusters = na.cluster_hebrew('הקב"ה')
+        self.assertEqual([c for c, _ in clusters], ["ה", "ק", "ב", '"', "ה"])
+
+    def test_should_skip_token_nikud(self) -> None:
+        # Single letters, punctuation, gershayim acronyms, and bibliographic geresh
+        self.assertTrue(na.should_skip_token_nikud("א"))
+        self.assertTrue(na.should_skip_token_nikud("(א.)"))
+        self.assertTrue(na.should_skip_token_nikud("(כג:)"))
+        self.assertTrue(na.should_skip_token_nikud('הקב"ה'))
+        self.assertTrue(na.should_skip_token_nikud("ה'"))
+        self.assertTrue(na.should_skip_token_nikud("וכו'"))
+        self.assertTrue(na.should_skip_token_nikud("תוס'"))
+        # Proclitic + 1-letter gematria (e.g., לג') must skip
+        self.assertTrue(na.should_skip_token_nikud("לג'"))
+        # Common 2-letter stems with geresh are NOT skipped
+        for tok in ("הי'", "בי'", "לי'", "חי'"):
+            self.assertFalse(na.should_skip_token_nikud(tok), f"Expected {tok} not to be skipped")
+        # Normal multi-letter word
+        self.assertFalse(na.should_skip_token_nikud("בראשית"))
+
+    def test_expand_geresh_for_hint_and_retruncate(self) -> None:
+        exp, changed = na.expand_geresh_for_hint("(בחי'")
+        self.assertTrue(changed)
+        self.assertEqual(exp, "(בחינת")
+
+        exp2, changed2 = na.expand_geresh_for_hint("אפי',")
+        self.assertTrue(changed2)
+        self.assertEqual(exp2, "אפילו,")
+
+        # Generic 2+ letter stem ending in yod -> stem + ה
+        exp3, changed3 = na.expand_geresh_for_hint("שרי'")
+        self.assertTrue(changed3)
+        self.assertEqual(exp3, "שריה")
+
+        # Retruncate pointed expansion back onto exact raw consonants
+        retrunc = na.retruncate_pointed_geresh("בחי'", "בְּחִינַת")
+        self.assertIsNotNone(retrunc)
+        self.assertEqual(na.strip_nikud(retrunc), "בחי'")
+        self.assertTrue(na.has_vowel(retrunc))
+
+    def test_project_nikud_exact_plene_and_defective(self) -> None:
+        # 1. Exact consonant match
+        res_exact = na.project_nikud_onto_raw("בראשית", "בְּרֵאשִׁית")
+        self.assertEqual(res_exact, "בְּרֵאשִׁית")
+
+        # 2. Doubled vav in modern hint -> single vav in Piotrkow raw (שלווה -> שלוה)
+        res_double = na.project_nikud_onto_raw("שלוה", "שַׁלְוָה")
+        self.assertIsNotNone(res_double)
+        self.assertEqual(na.strip_nikud(res_double), "שלוה")
+
+        res_double_hint = na.project_nikud_onto_raw("שלוה", "שַׁלְווָה")
+        self.assertIsNotNone(res_double_hint)
+        self.assertEqual(na.strip_nikud(res_double_hint), "שלוה")
+
+        # 3. Plene vav in raw omitted in defective pointed token
+        res_plene = na.project_nikud_onto_raw("כוחו", "כֹּחוֹ")
+        self.assertIsNotNone(res_plene)
+        self.assertEqual(na.strip_nikud(res_plene), "כוחו")
+
+        # 4. Defective raw vs plene pointed (חורבנו -> חרבנו)
+        res_def = na.project_nikud_onto_raw("חרבנו", "חוֹרְבָּנוֹ")
+        self.assertIsNotNone(res_def)
+        self.assertEqual(na.strip_nikud(res_def), "חרבנו")
+
+        # 5. Incompatible consonant skeleton must return None
+        self.assertIsNone(na.project_nikud_onto_raw("שלום", "בראשית"))
+
+    def test_sanitize_double_vowels_preserves_rosh_and_fixes_ayim(self) -> None:
+        # Masoretic רֹּאשׁ has dagesh (\u05BC) + cholam (\u05B9) — dagesh is non-vowel, must be kept!
+        rosh = na.cluster_hebrew("ר\u05BC\u05B9אש\u05C1")
+        san_rosh = na._sanitize_double_vowels(rosh)
+        self.assertEqual("".join(c + m for c, m in san_rosh), "ר\u05BC\u05B9אש\u05C1")
+
+        # Dual -ayim spelling: לִָים -> לַיִם
+        ayim = na.cluster_hebrew("יְרוּשָׁל\u05B8\u05B4ים")
+        san_ayim = na._sanitize_double_vowels(ayim)
+        out_ayim = "".join(c + m for c, m in san_ayim)
+        self.assertEqual(na.strip_nikud(out_ayim), "ירושלים")
+        self.assertIn("ל\u05B7י\u05B4", out_ayim)
+
+    def test_matches_printer_vowels_enforces_explicit_marks(self) -> None:
+        # If raw already has an explicit vowel mark, candidate must preserve it
+        self.assertTrue(na.matches_printer_vowels("בהֵלך", "בְּהֵלֶךְ"))
+        self.assertFalse(na.matches_printer_vowels("בהֵלך", "בְּהַלֶךְ"))
+        self.assertFalse(na.matches_printer_vowels("שלום", "שלו"))
+
+
+class TestRasheiTevosResolver(unittest.TestCase):
+    def test_hebrew_numeral_value(self) -> None:
+        self.assertEqual(rtr.hebrew_numeral_value('ט"ו'), 15)
+        self.assertEqual(rtr.hebrew_numeral_value('ט"ז'), 16)
+        self.assertEqual(rtr.hebrew_numeral_value('כ"א'), 21)
+        self.assertEqual(rtr.hebrew_numeral_value('קי"ב'), 112)
+        self.assertEqual(rtr.hebrew_numeral_value('תט"ו'), 415)
+        # Missing gershayim or single letter -> None
+        self.assertIsNone(rtr.hebrew_numeral_value("כא"))
+        self.assertIsNone(rtr.hebrew_numeral_value('א"'))
+        # Non-numeral letters -> None
+        self.assertIsNone(rtr.hebrew_numeral_value('אב"ג'))
+
+    def test_exempt_gershayim_years_folios_and_verses(self) -> None:
+        # Years
+        s_yr = 'שנת תרע"ו לפ"ק'
+        i_yr = s_yr.index('תרע"ו')
+        ex, kind = rtr.is_exempt_gershayim_token(s_yr, i_yr, i_yr + 5, 'תרע"ו')
+        self.assertTrue(ex)
+        self.assertEqual(kind, "year")
+
+        # Talmud folio in parens
+        s_fol = '(שבת כ"א:)'
+        i_fol = s_fol.index('כ"א')
+        ex_f, kind_f = rtr.is_exempt_gershayim_token(s_fol, i_fol, i_fol + 3, 'כ"א')
+        self.assertTrue(ex_f)
+        self.assertEqual(kind_f, "folio")
+
+        # נ"א ("נוסחא אחרינא") before :) without leading '(' must NOT be treated as folio
+        s_na = 'נ"א:)'
+        ex_na, _ = rtr.is_exempt_gershayim_token(s_na, 0, 3, 'נ"א')
+        self.assertFalse(ex_na)
+
+        # Verse / parsha numeral
+        s_ver = 'פרשה י"ב פסוק ג'
+        i_ver = s_ver.index('י"ב')
+        ex_v, kind_v = rtr.is_exempt_gershayim_token(s_ver, i_ver, i_ver + 3, 'י"ב')
+        self.assertTrue(ex_v)
+        self.assertEqual(kind_v, "verse_or_parsha")
+
+    def test_proclitic_and_commentator_disambiguation(self) -> None:
+        # Ensure proclitics never produce ungrammatical prefixes
+        raw = 'וכתב האר"י ז"ל דלעוה"ז והרמב"ם והקב"ה'
+        spans = rtr.extract_rashei_tevos(raw, contextual_overrides={})
+        by_abbr = {s["abbr"]: s["expanded_he"] for s in spans}
+
+        self.assertIn('האר"י', by_abbr)
+        self.assertNotIn("האמר רבי יוחנן", by_abbr['האר"י'])
+        self.assertIn('דלעוה"ז', by_abbr)
+        self.assertEqual(by_abbr['דלעוה"ז'], "דלעולם הזה")
+        self.assertNotIn("לבעולם", by_abbr['דלעוה"ז'])
+        self.assertIn('והרמב"ם', by_abbr)
+        self.assertNotIn("הרבי", by_abbr['והרמב"ם'])
+        self.assertEqual(by_abbr['והקב"ה'], "והקדוש ברוך הוא")
+
+        # Exact char_start / char_end slicing invariant & sorted non-overlapping
+        prev_end = 0
+        for s in spans:
+            self.assertEqual(raw[s["char_start"] : s["char_end"]], s["abbr"])
+            self.assertGreaterEqual(s["char_start"], prev_end)
+            prev_end = s["char_end"]
+
+    def test_contextual_override_precedence(self) -> None:
+        raw = 'אמר ר"י בשם חז"ל'
+        pos = raw.index('ר"י')
+        overrides = {f"m1:3:{pos}:ר\"י": "רבי יהודה"}
+        spans = rtr.extract_rashei_tevos(raw, maamar_id="m1", seg_index=3, contextual_overrides=overrides)
+        by_abbr = {s["abbr"]: s["expanded_he"] for s in spans}
+        self.assertEqual(by_abbr['ר"י'], "רבי יהודה")
+
+    def test_expand_unambiguous_acronyms_for_search(self) -> None:
+        txt = 'אמר הקב"ה יעק"א בעוה"ז'
+        expanded = rtr.expand_unambiguous_acronyms_for_search(txt)
+        self.assertEqual(expanded, "אמר הקדוש ברוך הוא יעקב אבינו בעולם הזה")
+
+
+if __name__ == "__main__":
+    unittest.main()
