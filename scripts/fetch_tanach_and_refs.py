@@ -118,7 +118,7 @@ def http_get_json(url: str, retries: int = 3, timeout: int = 30) -> tuple[int, A
     res = smnet.http_get_json(
         url,
         headers=HEADERS,
-        retries=retries,
+        max_retries=retries,
         timeout=timeout,
         rate_limiter=RATE_LIMITER,
         allow_statuses=_NOT_FOUND_STATUSES,

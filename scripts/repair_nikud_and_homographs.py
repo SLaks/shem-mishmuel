@@ -162,7 +162,7 @@ def post_dicta(endpoint: str, text: str, retries: int = 3, addmorph: bool = True
         endpoint,
         body,
         headers={"Content-Type": "application/json", "User-Agent": "ShemMiShmuel/1.0"},
-        retries=retries,
+        max_retries=retries,
         timeout=30,
     )
     if res.ok and isinstance(res.data, list):

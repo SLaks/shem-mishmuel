@@ -143,6 +143,15 @@ class TestFetchTanachAndPollutionPurge(unittest.TestCase):
             with self.assertRaises(GateError):
                 gate(False, "test", "forced_failure", "gate failure test", log_path=Path(tmp) / "issues.jsonl")
 
+    def test_smnet_wrappers_pass_max_retries(self) -> None:
+        from smlib import net as smnet
+
+        ok_res = smnet.HttpResult(status=200, data={"he": ["א"]}, transient=False, error="", url="u")
+        with mock.patch.object(smnet, "http_request", return_value=ok_res) as m_req:
+            st, data = ftr.http_get_json("https://www.sefaria.org/api/texts/Genesis.1", retries=2, timeout=15)
+            self.assertEqual((st, data), (200, {"he": ["א"]}))
+            self.assertEqual(m_req.call_args.kwargs.get("max_retries"), 2)
+
 
 class TestExternalSourceResolverUpgrades(unittest.TestCase):
     def test_gematria_and_hebrew_reverse_ref_mapping(self) -> None:

@@ -69,7 +69,7 @@ def safe_filename(name: str) -> str:
 
 
 def http_get_json(url: str, retries: int = 3, timeout: int = 25) -> Any:
-    res = smnet.http_get_json(url, headers=HEADERS, retries=retries, timeout=timeout, rate_limiter=RATE_LIMITER)
+    res = smnet.http_get_json(url, headers=HEADERS, max_retries=retries, timeout=timeout, rate_limiter=RATE_LIMITER)
     if not res.ok:
         raise RuntimeError(f"Failed GET {url}: status={res.status} err={res.error}")
     return res.data
@@ -80,7 +80,7 @@ def http_post_json(url: str, payload: dict[str, Any], timeout: int = 25) -> Any:
         url,
         payload,
         headers=HEADERS,
-        retries=2,
+        max_retries=2,
         timeout=timeout,
         rate_limiter=RATE_LIMITER,
     )
