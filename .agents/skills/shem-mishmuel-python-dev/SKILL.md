@@ -30,15 +30,17 @@ All pipeline and maintenance scripts under `scripts/` and `.agents/skills/shem-m
    - **Externalize numeric thresholds**: Keep retrieval/embedding hyperparameters in frozen `@dataclass(frozen=True)` configs (`RetrievalConfig`, `EmbeddingSearchConfig`) rather than magic literals scattered in scoring loops. Keep `embedding_meta` synchronized when modifying `local_db/sefaria.sqlite` vectors (`--sync-meta`).
    - **Never import from `scripts/legacy/`**: Legacy pilot scripts (`assemble_corpus.py`, `build_local_db.py`, `enrich_and_repack.py`, `prepare_blind_packets.py`) are quarantined under `scripts/legacy/` (and destructive rebuilds require `--force`).
 
-5. **Testing & Pre-Commit Verification Gates**
+5. **Virtual Environment (`uv`), Testing & Pre-Commit Verification Gates**
+   - Manage the `.venv` virtual environment and dependencies (`pyproject.toml` / `uv.lock`) with `uv` (`uv sync --locked` after dependency changes) and execute Python commands via `uv run python ...`.
    - Place all Python unit/regression tests in `tests/python/` and keep them offline and independent of real `data/` mutations (use `tempfile.TemporaryDirectory` + `unittest.mock`).
    - Validate test shard/graph fixtures against real schemas in `schema/*.schema.json` using `validate_data.validate_against_schema`.
    - Keep inline script self-tests (e.g., `--self-test`) runnable via `tests/python/test_selftests_bridge.py` under standard Python so `-O` test runs still verify assertions inside standalone modules.
-   - Before every Python/docs commit, run all three checks and confirm zero failures:
+   - Before every Python/docs commit, run all three checks inside the `uv` environment and confirm zero failures:
      ```powershell
-     python -m unittest discover -s tests/python
-     python -O -m unittest discover -s tests/python
-     python scripts/verify_docs.py
+     uv sync --locked
+     uv run python -m unittest discover -s tests/python
+     uv run python -O -m unittest discover -s tests/python
+     uv run python scripts/verify_docs.py
      ```
 
 ## Further Reference

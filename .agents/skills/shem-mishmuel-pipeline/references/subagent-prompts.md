@@ -3,10 +3,10 @@
 Every worker subagent follows a strict **3-turn execution contract**:
 1. **Turn 1**: Single `read_file` call on the assigned `<IN_FILE>` (all inputs are packed `< 44,800` bytes).
 2. **Turn 2**: Single `write_file` call producing the complete `<OUT_FILE>` JSON array.
-3. **Turn 3**: Run `python scripts/validate_batch.py --kind <KIND> --in <IN_FILE> --out <OUT_FILE>` in one command, send a **1-line** `send_message` confirmation (`"Wrote <OUT_FILE> (<N> items)"`), and end with `"Done."`.
+3. **Turn 3**: Run `uv run python scripts/validate_batch.py --kind <KIND> --in <IN_FILE> --out <OUT_FILE>` in one command, send a **1-line** `send_message` confirmation (`"Wrote <OUT_FILE> (<N> items)"`), and end with `"Done."`.
 
 > **Mandatory Anti-Exploration Rule (Include in Every Worker Prompt):**  
-> *"Do NOT read any files in `scripts/`, `schema/`, `data/`, or `local_db/` other than your assigned `<IN_FILE>`. Do NOT write inline Python checks; run ONLY `python scripts/validate_batch.py`."*
+> *"Do NOT read any files in `scripts/`, `schema/`, `data/`, or `local_db/` other than your assigned `<IN_FILE>`. Do NOT write inline Python checks; run ONLY `uv run python scripts/validate_batch.py`."*
 
 ---
 
@@ -27,7 +27,7 @@ Golden 1-item output format:
 ]
 
 After `write_file` to `<OUT_FILE>`, run:
-  python scripts/validate_batch.py --kind split --in <IN_FILE> --out <OUT_FILE>
+  uv run python scripts/validate_batch.py --kind split --in <IN_FILE> --out <OUT_FILE>
 If exit != 0, fix `<OUT_FILE>` and re-run once. Then `send_message` `"Wrote <OUT_FILE> (<N> items)"` and reply `"Done."`.
 ```
 
@@ -70,7 +70,7 @@ Golden 1-item output format:
 ]
 
 After `write_file` to `<OUT_FILE>`, run:
-  python scripts/validate_batch.py --kind option_c --in <IN_FILE> --out <OUT_FILE>
+  uv run python scripts/validate_batch.py --kind option_c --in <IN_FILE> --out <OUT_FILE>
 If exit != 0, fix `<OUT_FILE>` and re-run once. Then `send_message` `"Wrote <OUT_FILE> (<N> items)"` and reply `"Done."`.
 ```
 
@@ -105,7 +105,7 @@ Golden 1-item output format:
 ]
 
 After `write_file` to `<OUT_FILE>`, run:
-  python scripts/validate_batch.py --kind option_c --in <IN_FILE> --out <OUT_FILE>
+  uv run python scripts/validate_batch.py --kind option_c --in <IN_FILE> --out <OUT_FILE>
 If exit != 0, fix `<OUT_FILE>` and re-run once. Then `send_message` `"Wrote <OUT_FILE> (<N> items)"` and reply `"Done."`.
 ```
 
@@ -151,7 +151,7 @@ Golden 1-item output format:
 ]
 
 After `write_file` to `<OUT_FILE>`, run:
-  python scripts/validate_batch.py --kind parallel --in <IN_FILE> --out <OUT_FILE>
+  uv run python scripts/validate_batch.py --kind parallel --in <IN_FILE> --out <OUT_FILE>
 If exit != 0, fix `<OUT_FILE>` and re-run once. Then `send_message` `"Wrote <OUT_FILE> (<N> items)"` and reply `"Done."`.
 ```
 
@@ -190,7 +190,7 @@ Golden 1-item output format:
 ]
 
 After `write_file` to `<OUT_FILE>`, run:
-  python scripts/validate_batch.py --kind parallel_blind --in <IN_FILE> --out <OUT_FILE>
+  uv run python scripts/validate_batch.py --kind parallel_blind --in <IN_FILE> --out <OUT_FILE>
 If exit != 0, fix `<OUT_FILE>` and re-run once. Then `send_message` ONLY `"Wrote <OUT_FILE> (<N> items)"` (NO JSON in `send_message` or final reply) and end with `"Done."`.
 ```
 
@@ -198,13 +198,13 @@ If exit != 0, fix `<OUT_FILE>` and re-run once. Then `send_message` ONLY `"Wrote
 
 If running `blind-mashgiach` with `EnableWriteTools: false`, omit `write_file` and `validate_batch.py`, instruct the worker to emit the JSON array **once** inside `send_message` and reply strictly `"Done."` (eliminating the verbatim final-text echo), then extract all verdicts cleanly on the coordinator using:
 ```powershell
-python scripts/collect_blind_verdicts.py --transcript <transcript.jsonl> --out-dir <verdicts_dir> --kind parallel_blind --key <key.json> --batches-dir <batches_dir> --prefix pbverdict
+uv run python scripts/collect_blind_verdicts.py --transcript <transcript.jsonl> --out-dir <verdicts_dir> --kind parallel_blind --key <key.json> --batches-dir <batches_dir> --prefix pbverdict
 ```
 
 ---
 
 ## 6. Citation & Vague-Attribution Workers (`--kind blind`, `--kind vague_author`, `--kind vague_blind`)
 
-- **Citation Blind Verifier (`--kind blind`)**: Pass `blind_XX.json` (`<= 42 KB`, grouped `{"sm_he", "items": [{"bid", "cls", "anchor", "sref", "tgt_he"}]}`). Prompt reads ONLY `<IN_FILE>`, writes `verdicts_XX.json` directly (Option A default) with `8–18` word `src_claim`/`tgt_claim` and `v` (`accepted|accepted_with_girsa_note|marked_unconfirmed|rejected`), validates via `python scripts/validate_batch.py --kind blind --in <IN_FILE> --out <OUT_FILE>`, sends 1-line `send_message`, and replies `"Done."`.
-- **Vague Author (`Model: "inherit"`, `--kind vague_author`)**: Pass `vbatch_XX.json`. Prompt reads ONLY `<IN_FILE>`, picks strictly from `candidates[].sefaria_ref` (or `external_print`/`unresolved`), writes `vauthored_XX.json`, validates via `python scripts/validate_batch.py --kind vague_author --in <IN_FILE> --out <OUT_FILE>`, sends 1-line confirmation, and replies `"Done."`.
-- **Vague Blind Verifier (`Model: "flash"` triage / `"inherit"`, `--kind vague_blind`)**: Pass `vague_blind_batches/blind_XX.json`. Prompt reads ONLY `<IN_FILE>`, writes `vague_blind_verdicts/verdicts_XX.json`, validates via `python scripts/validate_batch.py --kind vague_blind --in <IN_FILE> --out <OUT_FILE>`, sends 1-line confirmation, and replies `"Done."`.
+- **Citation Blind Verifier (`--kind blind`)**: Pass `blind_XX.json` (`<= 42 KB`, grouped `{"sm_he", "items": [{"bid", "cls", "anchor", "sref", "tgt_he"}]}`). Prompt reads ONLY `<IN_FILE>`, writes `verdicts_XX.json` directly (Option A default) with `8–18` word `src_claim`/`tgt_claim` and `v` (`accepted|accepted_with_girsa_note|marked_unconfirmed|rejected`), validates via `uv run python scripts/validate_batch.py --kind blind --in <IN_FILE> --out <OUT_FILE>`, sends 1-line `send_message`, and replies `"Done."`.
+- **Vague Author (`Model: "inherit"`, `--kind vague_author`)**: Pass `vbatch_XX.json`. Prompt reads ONLY `<IN_FILE>`, picks strictly from `candidates[].sefaria_ref` (or `external_print`/`unresolved`), writes `vauthored_XX.json`, validates via `uv run python scripts/validate_batch.py --kind vague_author --in <IN_FILE> --out <OUT_FILE>`, sends 1-line confirmation, and replies `"Done."`.
+- **Vague Blind Verifier (`Model: "flash"` triage / `"inherit"`, `--kind vague_blind`)**: Pass `vague_blind_batches/blind_XX.json`. Prompt reads ONLY `<IN_FILE>`, writes `vague_blind_verdicts/verdicts_XX.json`, validates via `uv run python scripts/validate_batch.py --kind vague_blind --in <IN_FILE> --out <OUT_FILE>`, sends 1-line confirmation, and replies `"Done."`.

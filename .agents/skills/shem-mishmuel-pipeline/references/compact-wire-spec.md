@@ -4,7 +4,7 @@ Every batch file sent to `shem-author` or `blind-mashgiach` MUST stay strictly b
 - Split batches: `<= 35,000` bytes (tail-merged `<= 44,000` bytes).
 - Option C & parallel author batches: `<= 38,000` bytes (tail-merged `<= 44,000` bytes).
 - Blind batches: grouped `24–30` pairs at `<= 42,000` bytes (tail-merged `<= 44,800` bytes so 1-item tail orphans are eliminated).
-No nikud, no `rashei_tevos`, and no URLs are transmitted in author batches. Every worker validates its output via `python scripts/validate_batch.py --kind <kind> --in <batch> --out <authored>`.
+No nikud, no `rashei_tevos`, and no URLs are transmitted in author batches. Every worker validates its output via `uv run python scripts/validate_batch.py --kind <kind> --in <batch> --out <authored>`.
 
 ---
 
@@ -121,7 +121,7 @@ When running `maamar_splitter.py --apply-existing`, unsplit single-maamar chapte
 **Input Item:** `{"id": "...", "mode": "delta_gloss", "hdr": "...", "segs": [...]}`
 **Required Output:** `{"id": "...", "segs": [{"s": 2, "step": "...", "sub_steps": ["..."], "gl": [...]}]}`
 
-- Validate both Mode A and Mode B with: `python scripts/validate_batch.py --kind option_c --in <batch> --out <authored>`
+- Validate both Mode A and Mode B with: `uv run python scripts/validate_batch.py --kind option_c --in <batch> --out <authored>`
 
 ---
 
@@ -148,7 +148,7 @@ When running `maamar_splitter.py --apply-existing`, unsplit single-maamar chapte
 ```
 - Valid `rel` values: `lineage_root`, `parallel_synthesis`, `complementary_angle`, `dialectical_contrast`, `shared_mashal`, `halachic_bridge`, `self_cross_reference`.
 - Select `1-4` Tier 1 `iyun` cards (`gq` required) and `1-6` Tier 2 `ayen_od` pills (`note` required) per maamar, prioritizing multi-stream variety (Parshanut, Maharsha, Beit Abba/Lomdus, Chassidus, Maharal, Kabbalah/Machshavah, Intra-Shem MiShmuel). Never invent `cid` or `sref`.
-- Validate with: `python scripts/validate_batch.py --kind parallel --in <pabatch> --out <pauthored>`
+- Validate with: `uv run python scripts/validate_batch.py --kind parallel --in <pabatch> --out <pauthored>`
 
 ---
 
@@ -197,4 +197,4 @@ Each passage envelope gives strictly nikud-stripped `sm_ref`, `sm_txt` (`<= 650`
   - `conceptual_depth` (`0-5`): `3-5` = illuminates underlying mechanism/kushya (required for Tier 1 `iyun` with `total >= 7`); `2` = helpful supplementary nuance or self-reference (accepted for Tier 2 `ayen_od` with `total >= 6`); `0-1` = superficial keyword match only -> REJECT.
   - `pedagogical_value` (`0-3`): value to a learner studying this passage.
   - `total` = sum (`0-10`).
-- **Validation & Hard Gate**: Validate with `python scripts/validate_batch.py --kind parallel_blind --in <pbbatch> --out <pbverdict>`. Canary false-accept rate `>= 3%` on either Stage 1 or Stage 2 aborts merge automatically.
+- **Validation & Hard Gate**: Validate with `uv run python scripts/validate_batch.py --kind parallel_blind --in <pbbatch> --out <pbverdict>`. Canary false-accept rate `>= 3%` on either Stage 1 or Stage 2 aborts merge automatically.
