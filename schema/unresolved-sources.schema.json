@@ -214,7 +214,7 @@
         "audit_id": { "type": "string" },
         "resolution_status": {
           "type": "string",
-          "enum": ["open", "needs_manual_text", "needs_blind_verification"]
+          "enum": ["open", "needs_manual_text", "needs_blind_verification", "confirmed_oral_tradition"]
         }
       }
     }

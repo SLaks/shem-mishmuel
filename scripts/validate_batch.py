@@ -805,6 +805,87 @@ def validate_rtbatch(in_items: list[Any], out_items: list[Any]) -> tuple[int, li
     return len(exp_by_id), errors, warnings
 
 
+def validate_hyde_expand(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    exp_by_id = {str(it["uid"]): it for it in in_items if isinstance(it, dict) and it.get("uid")}
+    out_by_id = _check_id_parity(list(exp_by_id.keys()), out_items, lambda x: x.get("uid"), "hyde_expand", errors)
+
+    for uid in exp_by_id:
+        ans = out_by_id.get(uid)
+        if not ans:
+            continue
+        claim_he = ans.get("claim_he")
+        if not _is_valid_unpointed_he(claim_he, min_len=6, max_len=280):
+            errors.append(f"[{uid}] Invalid or pointed/ASCII claim_he: {claim_he!r}")
+        hyps = ans.get("hypotheses_he")
+        if not isinstance(hyps, list) or not (1 <= len(hyps) <= 4):
+            errors.append(f"[{uid}] hypotheses_he must be a list of 1..4 Hebrew strings")
+        else:
+            for idx, h in enumerate(hyps):
+                if not _is_valid_unpointed_he(h, min_len=6, max_len=280):
+                    errors.append(f"[{uid}] Invalid/pointed/ASCII hypotheses_he[{idx}]: {h!r}")
+        phints = ans.get("pasuk_hints")
+        if phints is not None:
+            if not isinstance(phints, list):
+                errors.append(f"[{uid}] pasuk_hints must be a list if provided")
+            else:
+                for idx, p in enumerate(phints):
+                    if not _is_valid_unpointed_he(p, min_len=3, max_len=120):
+                        errors.append(f"[{uid}] Invalid/pointed/ASCII pasuk_hints[{idx}]: {p!r}")
+        oral_hint = ans.get("oral_vs_written_hint")
+        if oral_hint is not None and oral_hint not in ("likely_printed_work", "likely_oral_table_talk", "uncertain"):
+            errors.append(f"[{uid}] Invalid oral_vs_written_hint: {oral_hint!r}")
+
+    return len(exp_by_id), errors, warnings
+
+
+def validate_unresolved_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    exp_ids: list[str] = []
+    for env in in_items:
+        if not isinstance(env, dict):
+            continue
+        if isinstance(env.get("items"), list):
+            for sub in env["items"]:
+                if isinstance(sub, dict) and (sub.get("bid") or sub.get("blind_id")):
+                    exp_ids.append(str(sub.get("bid") or sub.get("blind_id")))
+        elif env.get("bid") or env.get("blind_id"):
+            exp_ids.append(str(env.get("bid") or env.get("blind_id")))
+
+    out_by_id = _check_id_parity(exp_ids, out_items, lambda x: x.get("bid") or x.get("blind_id"), "unresolved_blind", errors)
+
+    for bid in exp_ids:
+        v = out_by_id.get(bid)
+        if not v:
+            continue
+        src_c = str(v.get("src_claim") or v.get("independent_source_claim_he") or "").strip()
+        tgt_c = str(v.get("tgt_claim") or v.get("independent_target_claim_he") or "").strip()
+        verd = v.get("v") or v.get("verdict") or ""
+        if not _is_valid_unpointed_he(src_c, min_len=8, max_len=320):
+            errors.append(f"[{bid}] Blank/short/pointed/ASCII src_claim")
+        elif not (6 <= _word_count(src_c) <= 26):
+            warnings.append(f"[{bid}] src_claim is {_word_count(src_c)} words (target 8-22)")
+        if not _is_valid_unpointed_he(tgt_c, min_len=8, max_len=320):
+            errors.append(f"[{bid}] Blank/short/pointed/ASCII tgt_claim")
+        elif not (6 <= _word_count(tgt_c) <= 26):
+            warnings.append(f"[{bid}] tgt_claim is {_word_count(tgt_c)} words (target 8-22)")
+        if verd not in ("accepted", "accepted_with_girsa_note", "rejected"):
+            errors.append(f"[{bid}] Invalid verdict {verd!r} (must be accepted|accepted_with_girsa_note|rejected)")
+        gnote = v.get("girsa_note")
+        if gnote is not None and str(gnote).strip() and not _is_valid_unpointed_he(str(gnote), min_len=4, max_len=240):
+            errors.append(f"[{bid}] Invalid/pointed/ASCII girsa_note")
+        notes = v.get("notes")
+        if notes is not None and str(notes).strip():
+            if not _is_valid_unpointed_he(str(notes), min_len=3, max_len=240):
+                errors.append(f"[{bid}] Invalid/pointed/ASCII notes")
+            elif verd == "rejected" and _word_count(notes) > 14:
+                warnings.append(f"[{bid}] rejected notes is {_word_count(notes)} words (target <= 10)")
+
+    return len(exp_ids), errors, warnings
+
+
 VALIDATORS = {
     "split": (validate_split, None),
     "option_c": (validate_option_c, None),
@@ -819,6 +900,8 @@ VALIDATORS = {
     "cue_blind": (validate_cue_blind, "verdicts"),
     "selfref_blind": (validate_selfref_blind, "verdicts"),
     "nikud_homograph": (validate_nikud_homograph, None),
+    "hyde_expand": (validate_hyde_expand, None),
+    "unresolved_blind": (validate_unresolved_blind, "verdicts"),
 }
 
 

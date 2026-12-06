@@ -269,6 +269,8 @@ WIKISOURCE_TITLE_HINTS: dict[str, list[str]] = {
 WIKISOURCE_SUBPAGE_WORKS: tuple[str, ...] = (
     "יוסיפון",
     'ספר לקוטי תורה (האר"י)',
+    'ליקוטי תורה (האר"י)',
+    "ספר הליקוטים",
     "פני יהושע/שבת",
     'חידושי הרי"ם על התורה',
 )
@@ -345,6 +347,12 @@ OTZARIA_EXPLICIT_TARGETS: tuple[str, ...] = (
     "ספר מצוות גדול",
     "יום ליבשה",
     "מלחמת השם",
+    "ספר הליקוטים",
+    'שולחן ערוך האר"י',
+    'סידור האר"י',
+    "בוצינא דנהורא",
+    "טעמי המצוות",
+    "מצודת דוד",
 )
 
 JEWISHBOOKS_SEED_WORKS: tuple[str, ...] = (
@@ -550,9 +558,68 @@ def clean_wikitext(wt: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", s).strip()
 
 
+_PIOTRKOW_CONTRACTIONS: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"(?<![\u05D0-\u05EA])שיהי['׳](?![\u05D0-\u05EA])"), "שיהיה"),
+    (re.compile(r"(?<![\u05D0-\u05EA])שהי['׳](?![\u05D0-\u05EA])"), "שהיה"),
+    (re.compile(r"(?<![\u05D0-\u05EA])והי['׳](?![\u05D0-\u05EA])"), "והיה"),
+    (re.compile(r"(?<![\u05D0-\u05EA])יהי['׳](?![\u05D0-\u05EA])"), "יהיה"),
+    (re.compile(r"(?<![\u05D0-\u05EA])הי['׳](?![\u05D0-\u05EA])"), "היה"),
+    (re.compile(r"(?<![\u05D0-\u05EA])ואפי['׳](?![\u05D0-\u05EA])"), "ואפילו"),
+    (re.compile(r"(?<![\u05D0-\u05EA])אפי['׳](?![\u05D0-\u05EA])"), "אפילו"),
+    (re.compile(r"(?<![\u05D0-\u05EA])הבחי['׳](?![\u05D0-\u05EA])"), "הבחינה"),
+    (re.compile(r"(?<![\u05D0-\u05EA])בחי['׳](?![\u05D0-\u05EA])"), "בחינת"),
+    (re.compile(r"(?<![\u05D0-\u05EA])דאי['׳](?![\u05D0-\u05EA])"), "דאיתא"),
+    (re.compile(r"(?<![\u05D0-\u05EA])כתי['׳](?![\u05D0-\u05EA])"), "כתיב"),
+    (re.compile(r"(?<![\u05D0-\u05EA])אמרי['׳](?![\u05D0-\u05EA])"), "אמרינן"),
+    (re.compile(r"(?<![\u05D0-\u05EA])גמ['׳](?![\u05D0-\u05EA])"), "גמרא"),
+)
+
+_AUTHOR_CUE_ACRONYMS_RE = re.compile(
+    r"(?:^|(?<=\s))[ושבהלכמ]?(?:מהר[\"״]ל|מהרש[\"״]א|רמב[\"״]ן|רמב[\"״]ם|רשב[\"״]א|ריטב[\"״]א|"
+    r"רש[\"״]י|הר[\"״]ן|הרמ[\"״]ע|הרמ[\"״]ז|זוה[\"״]ק|אריז[\"״]ל|האר[\"״]י|סמ[\"״]ג|ב[\"״]ח|ז[\"״]ל|עיי[\"״]ש)(?=$|[\s.,;:?!()\[\]])"
+)
+
+_POST_CUE_MARKERS: tuple[str, ...] = (
+    'כמ"ש', 'וכמ"ש', "כמבואר", "כדאיתא", "כבמדרש", "כנודע", 'עיי"ש', 'עי"ש',
+    "ביוסיפון", "יוסיפון", "לעד", 'ז"ל',
+)
+
+_PRE_CUE_MARKERS: tuple[str, ...] = (
+    "כתב", "פירש", 'פרש"י', 'וברש"י', 'ברש"י', 'ברמב"ן', 'וברמב"ן', 'ברשב"א', 'וברשב"א',
+    "במדרש", "ובמדרש", 'בזוה"ק', 'ובזוה"ק', "איתא", "דאיתא", "מבואר", "כמבואר",
+    'מהר"ל', 'במהר"ל', "בסמ\"ג", "הב\"ח",
+)
+
+
+def expand_piotrkow_contractions(text: str) -> str:
+    """Expand Piotrkow printed geresh contractions (e.g. `הי'`, `שיהי'`, `אפי'`) safely."""
+    s = (text or "").replace("״", '"').replace("׳", "'")
+    for pat, repl in _PIOTRKOW_CONTRACTIONS:
+        s = pat.sub(repl, s)
+    return s
+
+
+def strip_hebrew_proclitic_stem(word: str) -> str:
+    """Lightweight consonant stemmer stripping proclitics (`ושבהלכמ`) and Aramaic/Hebrew suffixes."""
+    w = re.sub(r"[^\u05D0-\u05EA]", "", word or "")
+    if len(w) <= 3:
+        return w
+    # Strip up to 2 proclitic letters when sufficient root remains
+    if len(w) >= 5 and w[0] in ("ו", "ש") and w[1] in ("ה", "ב", "ל", "כ", "מ"):
+        w = w[2:]
+    elif len(w) >= 4 and w[0] in ("ו", "ש", "ה", "ב", "ל", "כ", "מ"):
+        w = w[1:]
+    # Strip plural / Aramaic emphatic suffixes when >= 3 root letters remain
+    for suf in ("יהון", "יכון", "יהו", "יים", "ות", "ים", "ין", "יה", "א"):
+        if len(w) - len(suf) >= 3 and w.endswith(suf):
+            w = w[: -len(suf)]
+            break
+    return w
+
+
 def expand_quote_for_matching(exact_text: str) -> str:
     """Strip common citation introducers/trailers and expand classical Rabbinic acronyms."""
-    s = (exact_text or "").replace("״", '"').replace("׳", "'").strip()
+    s = expand_piotrkow_contractions(exact_text).strip()
     toks = s.split()
     while len(toks) > 3:
         t0 = toks[0].strip(".,;:?!()[]")
@@ -575,14 +642,120 @@ def expand_quote_for_matching(exact_text: str) -> str:
     return joined
 
 
-def extract_content_words(text: str) -> list[str]:
-    cons = czm.norm_cons(expand_quote_for_matching(text))
+def extract_content_words(text: str, *, strip_author_cues: bool = False) -> list[str]:
+    base = expand_quote_for_matching(text)
+    if strip_author_cues:
+        base = _AUTHOR_CUE_ACRONYMS_RE.sub(" ", base)
+    cons = czm.norm_cons(base)
     out: list[str] = []
     for w in cons.split():
         sk = czm.skeleton_vav_yod(w)
         if len(w) >= 2 and w not in czm.STOPWORDS_HE and w not in uss.STOPWORDS_SEARCH and sk:
             out.append(sk)
     return out
+
+
+def extract_query_terms_for_fts(text: str) -> list[str]:
+    """Extract clean non-author content words (preserving proclitics stripped in fallback) for FTS queries."""
+    base = expand_quote_for_matching(text)
+    base = _AUTHOR_CUE_ACRONYMS_RE.sub(" ", base)
+    cons = czm.norm_cons(base)
+    terms: list[str] = []
+    for w in cons.split():
+        if len(w) >= 2 and w not in czm.STOPWORDS_HE and w not in uss.STOPWORDS_SEARCH:
+            terms.append(w)
+    return list(dict.fromkeys(terms))
+
+
+def extract_directional_claim_window(
+    exact_text: str,
+    surrounding_context_he: str,
+    step_summary_he: str = "",
+) -> list[str]:
+    """
+    Build up to 3 complementary Hebrew search queries for an unresolved citation:
+      1. Cleaned `exact_text` (when it carries >= 3 content words),
+      2. Directional clause window around `exact_text` in `surrounding_context_he`
+         (preceding 8-22 words for post-positioned cues like `כמ"ש מהר"ל`, following
+         8-22 words for pre-positioned cues like `במדרש פ' ויחי ש...`),
+      3. `step_summary_he` (authored conceptual summary).
+    """
+    views: list[str] = []
+    anc_raw = (exact_text or "").strip()
+    if len(extract_query_terms_for_fts(anc_raw)) >= 3:
+        views.append(expand_quote_for_matching(_AUTHOR_CUE_ACRONYMS_RE.sub(" ", anc_raw)).strip() or anc_raw)
+
+    ctx = (surrounding_context_he or "").strip()
+    if ctx:
+        ctx_clean = re.sub(r"\s+", " ", ctx)
+        anc_norm = re.sub(r"\s+", " ", anc_raw)
+        pos = ctx_clean.find(anc_norm) if anc_norm else -1
+        if pos < 0 and anc_norm:
+            # Fuzzy sub-anchor lookup (first 2 words or non-ellipsis slice)
+            anc_probe = anc_norm.strip(" .,:;")
+            for part in (anc_probe[:24], anc_probe[-24:]):
+                if len(part) >= 6:
+                    pos = ctx_clean.find(part)
+                    if pos >= 0:
+                        anc_norm = part
+                        break
+
+        anc_words_n = len(anc_norm.split())
+        anc_sq = anc_raw.replace("״", '"').replace("׳", "'")
+        has_post = any(m in anc_sq for m in _POST_CUE_MARKERS)
+        has_pre = any(m in anc_sq for m in _PRE_CUE_MARKERS)
+
+        if pos >= 0:
+            before_txt = ctx_clean[:pos].strip()
+            after_txt = ctx_clean[pos + len(anc_norm) :].strip()
+            before_words = before_txt.split()
+            after_words = after_txt.split()
+
+            def _trim_sentence_pre(words: list[str]) -> str:
+                seg = " ".join(words[-22:])
+                m_cut = list(re.finditer(r"[:.?!]\s+", seg))
+                if m_cut:
+                    tail = seg[m_cut[-1].end() :].strip()
+                    if len(tail.split()) >= 6:
+                        return tail
+                return " ".join(words[-16:])
+
+            def _trim_sentence_post(words: list[str]) -> str:
+                seg = " ".join(words[:22])
+                m_cut = re.search(r"[:.?!](?:\s|$)", seg)
+                if m_cut and len(seg[: m_cut.start()].split()) >= 6:
+                    return seg[: m_cut.start()].strip()
+                return " ".join(words[:16])
+
+            # Post-positioned cue (or short cue at end of clause): prioritize preceding clause
+            if (has_post or anc_words_n <= 5) and len(before_words) >= 4:
+                pre_clause = _trim_sentence_pre(before_words)
+                if len(extract_query_terms_for_fts(pre_clause)) >= 3:
+                    views.append(expand_piotrkow_contractions(pre_clause))
+            if (not has_post and (has_pre or len(before_words) < 4)) and len(after_words) >= 4:
+                post_clause = _trim_sentence_post(after_words)
+                if len(extract_query_terms_for_fts(post_clause)) >= 3:
+                    views.append(expand_piotrkow_contractions(post_clause))
+            if not views:
+                center_w = before_words[-10:] + anc_norm.split() + after_words[:10]
+                c_win = expand_piotrkow_contractions(_AUTHOR_CUE_ACRONYMS_RE.sub(" ", " ".join(center_w))).strip()
+                if len(extract_query_terms_for_fts(c_win)) >= 3:
+                    views.append(c_win)
+        elif len(ctx_clean.split()) >= 5:
+            views.append(expand_piotrkow_contractions(_AUTHOR_CUE_ACRONYMS_RE.sub(" ", ctx_clean)).strip())
+
+    step_clean = expand_piotrkow_contractions((step_summary_he or "").strip())
+    if step_clean and len(extract_query_terms_for_fts(step_clean)) >= 3:
+        views.append(step_clean)
+
+    deduped: list[str] = []
+    seen: set[str] = set()
+    for v in views:
+        vn = re.sub(r"\s+", " ", v).strip()
+        if vn and vn not in seen:
+            seen.add(vn)
+            deduped.append(vn)
+    return deduped[:3]
 
 
 def compute_strict_overlap(quote_text: str, candidate_he: str) -> tuple[float, int, int]:
@@ -857,6 +1030,72 @@ def _parse_he_locators(rest: str, *, is_talmud: bool = False) -> list[str]:
     return []
 
 
+_MIDRASH_PARSHA_CHAPTERS: dict[tuple[str, str], list[str]] = {
+    ("Bereshit Rabbah", "Bereshit"): [str(i) for i in range(1, 30)],
+    ("Bereshit Rabbah", "Noach"): [str(i) for i in range(30, 39)],
+    ("Bereshit Rabbah", "Lech Lecha"): [str(i) for i in range(39, 48)],
+    ("Bereshit Rabbah", "Vayera"): [str(i) for i in range(48, 58)],
+    ("Bereshit Rabbah", "Chayei Sara"): [str(i) for i in range(58, 63)],
+    ("Bereshit Rabbah", "Toldot"): [str(i) for i in range(63, 68)],
+    ("Bereshit Rabbah", "Vayetzei"): [str(i) for i in range(68, 75)],
+    ("Bereshit Rabbah", "Vayishlach"): [str(i) for i in range(75, 84)],
+    ("Bereshit Rabbah", "Vayeshev"): [str(i) for i in range(84, 88)],
+    ("Bereshit Rabbah", "Miketz"): [str(i) for i in range(88, 92)],
+    ("Bereshit Rabbah", "Vayigash"): [str(i) for i in range(92, 96)],
+    ("Bereshit Rabbah", "Vayechi"): [str(i) for i in range(96, 101)],
+}
+
+
+def repair_malformed_sefaria_refs(display_ref_he: str, requested_refs: list[str] | None = None) -> list[str]:
+    """
+    Repair known malformed Sefaria refs (`Positive Commandments Commandments`,
+    missing commas on Kitvei HaAri nodes, Parsha-level Midrash Rabbah chapters,
+    and Arizal Likkutei Torah -> Sefer HaLikutim aliases).
+    """
+    repaired: list[str] = []
+    for raw in (requested_refs or []):
+        rr = (raw or "").strip()
+        if not rr or hrr.strip_external_ref_prefix(rr)[0] is not None:
+            continue
+        repaired.append(rr)
+        # Duplicate trailing word (`Sefer Mitzvot Gadol, Positive Commandments Commandments`)
+        dedup_tail = re.sub(r"\b([A-Za-z']+)\s+\1\b$", r"\1", rr)
+        if dedup_tail != rr:
+            repaired.append(dedup_tail)
+        # Missing comma after Kitvei HaAri book prefixes
+        for base in ("Sha'ar HaKavanot", "Sha'ar HaPesukim", "Pri Etz Chaim", "Sefer Mitzvot Gadol"):
+            if rr.startswith(base + " ") and not rr.startswith(base + ","):
+                tail = rr[len(base) + 1 :].strip()
+                if tail and not tail[0].isdigit():
+                    repaired.append(f"{base}, {tail}")
+                    if tail.startswith("Inyan "):
+                        repaired.append(f"{base}, Sermons on {tail.removeprefix('Inyan ').strip()}")
+                    if tail.startswith("Gate of "):
+                        repaired.append(f"{base}, {tail}")
+                    if base == "Sha'ar HaPesukim" and tail in ("Shmini", "Shemini"):
+                        repaired.append("Sha'ar HaPesukim, Leviticus, Shemini")
+                    if base == "Sha'ar HaPesukim" and tail in ("Shemot", "Exodus"):
+                        repaired.append("Sha'ar HaPesukim, Exodus")
+        # Midrash Rabbah Parsha -> chapter list (`Bereshit Rabbah, Vayechi` -> `Bereshit Rabbah 96..100`)
+        m_mr = re.match(r"^(Bereshit Rabbah),\s*(.+)$", rr)
+        if m_mr:
+            chaps = _MIDRASH_PARSHA_CHAPTERS.get((m_mr.group(1), m_mr.group(2).strip()), [])
+            for ch_num in chaps:
+                repaired.append(f"{m_mr.group(1)} {ch_num}")
+
+    disp_sq = _strip_quotes(display_ref_he)
+    if ("ליקוטי תורה" in disp_sq or "לקוטי תורה" in disp_sq) and ("ארי" in disp_sq or "ויטאל" in disp_sq):
+        repaired.extend(["Sefer HaLikutim", "Sha'ar HaPesukim", "Sha'ar HaKavanot"])
+    if "תחנון" in disp_sq:
+        repaired.extend(
+            [
+                "Siddur Ashkenaz, Weekday, Shacharit, Tachanun",
+                "Siddur Sefard, Weekday Shacharit, Tachanun",
+            ]
+        )
+    return list(dict.fromkeys(r for r in repaired if r))
+
+
 def hebrew_display_to_sefaria_refs(display_ref_he: str, requested_refs: list[str] | None = None) -> list[str]:
     """Translate Hebrew citation display labels or Hebrew `requested_refs` into Sefaria English candidates."""
     inputs = [display_ref_he] + [
@@ -927,6 +1166,8 @@ def hebrew_display_to_sefaria_refs(display_ref_he: str, requested_refs: list[str
                 if locs:
                     for lc in locs:
                         out.append(f"{mr_en}, {lc}" if lc[0].isalpha() else f"{mr_en} {lc}")
+                        for ch_num in _MIDRASH_PARSHA_CHAPTERS.get((mr_en, lc), []):
+                            out.append(f"{mr_en} {ch_num}")
                 out.append(mr_en)
 
         # Rambam Mishneh Torah (`רמב"ם, הלכות תמורה ד':י"ג`)
@@ -1019,6 +1260,10 @@ def hebrew_display_to_sefaria_refs(display_ref_he: str, requested_refs: list[str
                         locs = _parse_he_locators(rem_c[len(tr_he):].strip(), is_talmud=True)
                         out.extend(f"{c_en_pref}{tr_en} {lc}" for lc in locs) if locs else out.append(f"{c_en_pref}{tr_en}")
                         break
+
+    for cand in repair_malformed_sefaria_refs(display_ref_he, requested_refs):
+        if cand not in out:
+            out.append(cand)
 
     expanded: list[str] = []
     for cand in out:
@@ -1116,7 +1361,7 @@ def is_work_consistent(
         (("שער הכוונות", "sha'ar hakavanot"), ("sha'ar hakavanot", "שער הכוונות")),
         (("שער הפסוקים", "sha'ar hapesukim"), ("sha'ar hapesukim", "שער הפסוקים")),
         (("פרי עץ חיים", "pri etz chaim"), ("pri etz chaim", "פרי עץ חיים")),
-        (("ליקוטי תורה להאריז", "לקוטי תורה להאריז"), ("likkutei torah", "ליקוטי תורה", "לקוטי תורה", "sha'ar", "שער")),
+        (("ליקוטי תורה להאריז", "לקוטי תורה להאריז"), ("likkutei torah", "ליקוטי תורה", "לקוטי תורה", "sefer halikutim", "ספר הליקוטים", "sha'ar", "שער")),
         (("שערי אורה", "sha'arei orah", "shaarei orah"), ("sha'arei orah", "shaarei orah", "שערי אורה")),
         (("עשרה מאמרות",), ("asarah maamarot", "עשרה מאמרות")),
         (("חקור דין",), ("chikur din", "חקור דין")),
@@ -2022,6 +2267,29 @@ def _fetch_chabadlibrary_targets() -> int:
     return dl
 
 
+def _sefaria_search_filters_for(display_ref_he: str, requested_refs: list[str]) -> list[str]:
+    """Derive optional Sefaria `/api/search-wrapper` path filters from the target work."""
+    disp = _norm_for_work_check(display_ref_he)
+    req_all = " ".join(_norm_for_work_check(r) for r in requested_refs)
+    if "זוהר" in disp or "zohar" in req_all:
+        return ["Kabbalah/Zohar"]
+    if "תלמוד בבלי" in disp or "megillah" in req_all or "yoma" in req_all:
+        return ["Talmud/Bavli"]
+    if "מדרש רבה" in disp or "בראשית רבה" in disp or "אסתר רבה" in disp or "ויקרא רבה" in disp or "שמות רבה" in disp:
+        return ["Midrash/Aggadah/Midrash Rabbah"]
+    if "תנחומא" in disp or "tanchuma" in req_all:
+        return ["Midrash/Aggadah/Midrash Tanchuma"]
+    if "שער הכוונות" in disp or "שער הפסוקים" in disp or "פרי עץ חיים" in disp or "ליקוטי תורה" in disp:
+        return ["Kabbalah/Arizal"]
+    if "רמב\"ן" in disp or "ramban" in req_all:
+        return ["Tanakh/Rishonim on Tanakh/Ramban"]
+    if "מהר\"ל" in disp or "נר מצוה" in disp or "נצח ישראל" in disp or "גבורות" in disp:
+        return ["Jewish Thought/Maharal"]
+    if "תחנון" in disp or "מוסף" in disp or "סידור" in disp or "siddur" in req_all:
+        return ["Liturgy/Siddur"]
+    return []
+
+
 def run_fetch_only(items: list[dict[str, Any]]) -> int:
     """Fetch uncached texts from Sefaria Enhanced, Hebrew Wikisource, Dicta Library, and Otzaria."""
     EXT_CACHE_DIR.mkdir(parents=True, exist_ok=True)
@@ -2052,12 +2320,13 @@ def run_fetch_only(items: list[dict[str, Any]]) -> int:
         work_he, _, _, _ = uss.parse_work_and_locus(disp, it["requested_refs"])
         if any(_norm_for_work_check(disp).startswith(_norm_for_work_check(ow)) for ow in ORAL_FAMILY_WORKS):
             continue
-        q_exp = expand_quote_for_matching(it["exact_text"])
-        q_words = [w for w in czm.norm_cons(q_exp).split() if len(w) >= 2 and w not in czm.STOPWORDS_HE][:6]
+        q_words = extract_query_terms_for_fts(it["exact_text"])[:6]
         if len(q_words) < 3:
             continue
         q_str = " ".join(q_words)
-        scache = SEF_SEARCH_DIR / f"sw_{safe_slug(q_str)}.json"
+        s_filters = _sefaria_search_filters_for(disp, it["requested_refs"])
+        cache_key = f"{q_str}|{'|'.join(s_filters)}" if s_filters else q_str
+        scache = SEF_SEARCH_DIR / f"sw_{safe_slug(cache_key)}.json"
         hits_refs: list[str] = []
         if scache.exists():
             try:
@@ -2065,15 +2334,32 @@ def run_fetch_only(items: list[dict[str, Any]]) -> int:
             except Exception:
                 hits_refs = []
         else:
-            st, sdata = http_post_json(
-                "https://www.sefaria.org/api/search-wrapper",
-                {"query": q_str, "size": 6, "type": "text", "field": "naive_lemmatizer", "slop": 12},
-            )
+            payload: dict[str, Any] = {
+                "query": q_str,
+                "size": 12,
+                "type": "text",
+                "field": "naive_lemmatizer",
+                "slop": 12,
+            }
+            if s_filters:
+                payload["filters"] = s_filters
+                payload["filter_fields"] = ["path"]
+            st, sdata = http_post_json("https://www.sefaria.org/api/search-wrapper", payload)
+            raw_hits = ((sdata or {}).get("hits") or {}).get("hits") or [] if (st == 200 and isinstance(sdata, dict)) else []
+            if s_filters and not raw_hits:
+                # Fallback without path filter if Sefaria category string didn't match
+                payload.pop("filters", None)
+                payload.pop("filter_fields", None)
+                st, sdata = http_post_json("https://www.sefaria.org/api/search-wrapper", payload)
+                raw_hits = ((sdata or {}).get("hits") or {}).get("hits") or [] if (st == 200 and isinstance(sdata, dict)) else []
             if st == 200 and isinstance(sdata, dict):
-                for h in ((sdata.get("hits") or {}).get("hits") or [])[:6]:
+                for h in raw_hits[:12]:
                     src = h.get("_source") or {}
                     ref = (src.get("ref") or h.get("_id") or "").split(" (")[0].strip()
-                    if ref and not ref.startswith("Shem MiShmuel") and not hrr.is_non_classical_ref(ref):
+                    if not ref or ref.startswith("Shem MiShmuel") or hrr.is_non_classical_ref(ref):
+                        continue
+                    ok_w, _ = is_work_consistent(disp, it["requested_refs"], ref, "", "", "sefaria")
+                    if ok_w:
                         hits_refs.append(ref)
                 atomic_write_json(scache, hits_refs, indent=None)
             sef_search_fetched += 1
@@ -2530,6 +2816,176 @@ def load_overrides() -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any
         return {}, {}
 
 
+def build_corpus_stem_idf(conn: sqlite3.Connection, sample_step: int = 50) -> dict[str, float]:
+    """Build lightweight corpus stem IDF weights by striding `segments` and `external_segments`."""
+    from collections import Counter
+    import math
+
+    df: Counter[str] = Counter()
+    n_docs = 0
+    for idx, (cons,) in enumerate(conn.execute("SELECT he_consonants FROM segments")):
+        if sample_step > 1 and (idx % sample_step) != 0:
+            continue
+        n_docs += 1
+        seen: set[str] = set()
+        for w in (cons or "").split():
+            if len(w) >= 2 and w not in czm.STOPWORDS_HE and w not in uss.STOPWORDS_SEARCH:
+                st = strip_hebrew_proclitic_stem(w)
+                if len(st) >= 2 and st not in seen:
+                    seen.add(st)
+                    df[st] += 1
+    for idx, (cons,) in enumerate(conn.execute("SELECT he_consonants FROM external_segments")):
+        if sample_step > 1 and (idx % sample_step) != 0:
+            continue
+        n_docs += 1
+        seen_e: set[str] = set()
+        for w in (cons or "").split():
+            if len(w) >= 2 and w not in czm.STOPWORDS_HE and w not in uss.STOPWORDS_SEARCH:
+                st = strip_hebrew_proclitic_stem(w)
+                if len(st) >= 2 and st not in seen_e:
+                    seen_e.add(st)
+                    df[st] += 1
+    n_docs = max(1, n_docs)
+    return {t: math.log((n_docs + 1.0) / (c + 1.0)) + 1.0 for t, c in df.items()}
+
+
+def select_high_idf_terms(text: str, stem_idf: dict[str, float], max_terms: int = 6) -> list[str]:
+    """Select up to `max_terms` content words ranked by corpus stem IDF (fallback to original order)."""
+    terms = extract_query_terms_for_fts(text)
+    if not terms or not stem_idf:
+        return terms[:max_terms]
+    default_idf = max(stem_idf.values(), default=8.0) + 1.0
+    scored = [
+        (stem_idf.get(strip_hebrew_proclitic_stem(t), default_idf), -idx, t)
+        for idx, t in enumerate(terms)
+    ]
+    scored.sort(reverse=True)
+    return [t for _sc, _neg_i, t in scored[:max_terms]]
+
+
+def find_cocitation_candidates(
+    conn: sqlite3.Connection,
+    sibling_refs: list[str],
+    display_ref_he: str,
+    eff_req_refs: list[str],
+    category: str,
+    *,
+    limit: int = 40,
+) -> list[tuple[str, str, int]]:
+    """
+    Co-citation triangulation: given resolved sibling citations from the same paragraph,
+    query `cocitations` and `external_cocitations` for works consistent with `display_ref_he`.
+    Returns `[(source_table, ref_key, support_count)]` sorted by descending support.
+    """
+    if not sibling_refs:
+        return []
+    anchors: list[str] = []
+    for sr in sibling_refs:
+        s = (sr or "").strip()
+        if not s or hrr.strip_external_ref_prefix(s)[0] is not None:
+            continue
+        anchors.append(s)
+        for alias in ftr.ref_aliases(s):
+            if alias not in anchors:
+                anchors.append(alias)
+    anchors = list(dict.fromkeys(anchors))[:24]
+    if not anchors:
+        return []
+
+    has_coc = bool(conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='cocitations'").fetchone())
+    has_ecoc = bool(conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_cocitations'").fetchone())
+    if not has_coc and not has_ecoc:
+        return []
+
+    support: dict[tuple[str, str], int] = {}
+    placeholders = ",".join("?" for _ in anchors)
+
+    if has_coc:
+        rows = conn.execute(
+            f"SELECT anchor_ref, target_ref, category FROM cocitations WHERE anchor_ref IN ({placeholders})",
+            tuple(anchors),
+        ).fetchall()
+        # Also match Talmud daf prefix (`Megillah 7a` -> `Megillah 7a:%`)
+        for a in anchors[:6]:
+            if re.search(r"\s\d+[ab]$", a):
+                rows.extend(
+                    conn.execute(
+                        "SELECT anchor_ref, target_ref, category FROM cocitations WHERE anchor_ref LIKE ? LIMIT 200",
+                        (f"{a}:%",),
+                    ).fetchall()
+                )
+        for _anc, tgt, cat in rows:
+            if not tgt or hrr.is_non_classical_ref(tgt):
+                continue
+            ok_w, _ = is_work_consistent(display_ref_he, eff_req_refs, tgt, "", cat or category, "sefaria")
+            if ok_w:
+                key = ("segments", tgt)
+                support[key] = support.get(key, 0) + 1
+
+    if has_ecoc:
+        erows = conn.execute(
+            f"""
+            SELECT ec.anchor_ref, ec.ext_ref, es.work_he, es.provider, es.category
+            FROM external_cocitations ec
+            JOIN external_segments es ON es.ext_ref = ec.ext_ref
+            WHERE ec.anchor_ref IN ({placeholders})
+            """,
+            tuple(anchors),
+        ).fetchall()
+        for _anc, er, whe, prov, ecat in erows:
+            if not er:
+                continue
+            ok_w, _ = is_work_consistent(display_ref_he, eff_req_refs, er, whe or "", ecat or category, prov or "otzaria")
+            if ok_w:
+                key = ("external_segments", er)
+                support[key] = support.get(key, 0) + 1
+
+    ranked = sorted(((stbl, rk, cnt) for (stbl, rk), cnt in support.items()), key=lambda x: (-x[2], x[0], x[1]))
+    return ranked[:limit]
+
+
+def find_intra_sm_citation_memory(
+    shard_docs: dict[str, dict[str, Any]],
+    claim_text: str,
+    display_ref_he: str,
+    eff_req_refs: list[str],
+    *,
+    exclude_citation_id: str = "",
+    min_overlap: float = 0.45,
+    limit: int = 12,
+) -> list[tuple[str, str, float]]:
+    """
+    Search already-resolved citations across all shards in the same work family whose
+    anchor or canonical excerpt overlaps `claim_text`.
+    """
+    if len(extract_content_words(claim_text)) < 2:
+        return []
+    best_by_ref: dict[tuple[str, str], float] = {}
+    for _mid, doc in shard_docs.items():
+        for cit in doc.get("citations", []):
+            if cit.get("citation_id") == exclude_citation_id:
+                continue
+            if not cit.get("source_text_available"):
+                continue
+            prov = (cit.get("source_provider") or "").strip()
+            sref = (cit.get("sefaria_ref") or "").strip()
+            disp = (cit.get("display_ref_he") or "").strip()
+            if not sref or prov in ("", "unavailable", "curated_print"):
+                continue
+            ok_w, _ = is_work_consistent(display_ref_he, eff_req_refs, sref, disp, cit.get("category", ""), prov)
+            if not ok_w:
+                continue
+            probe_txt = f"{(cit.get('source_anchor') or {}).get('exact_text', '')} {cit.get('canonical_excerpt_he', '')}".strip()
+            ov, hits, _ = compute_strict_overlap(claim_text, probe_txt)
+            if ov >= min_overlap and hits >= 2:
+                stbl = "segments" if prov == "sefaria" else "external_segments"
+                k = (stbl, sref)
+                if k not in best_by_ref or ov > best_by_ref[k]:
+                    best_by_ref[k] = ov
+    ranked = sorted(((stbl, rk, ov) for (stbl, rk), ov in best_by_ref.items()), key=lambda x: -x[2])
+    return ranked[:limit]
+
+
 class LocalMultiProviderMatcher:
     """Zero-network matcher across overrides, Sefaria SQLite `segments`, and `external_segments`."""
 
@@ -2538,23 +2994,35 @@ class LocalMultiProviderMatcher:
         ensure_external_tables(self.conn)
         self.by_uid, self.by_skey = load_overrides()
 
-        # Index Sefaria segment lookup maps + pre-bucket by work/book for fast Step 4(b) rescue
+        # Index Sefaria segment lookup maps + hierarchical prefix buckets for Step 2/4 rescue
         self.sef_by_ref: dict[str, tuple[str, str, str, str, str]] = {}
-        self.sef_sub_prefix: dict[str, list[str]] = {}
+        self.sef_prefix_index: dict[str, list[str]] = {}
+        self.sef_sub_prefix = self.sef_prefix_index  # backward-compatible alias
         sef_book_buckets: dict[str, tuple[str, str, list[str]]] = {}
         for sref, url, cat, he_txt, he_ref, bk_he in self.conn.execute(
             "SELECT sefaria_ref, sefaria_url, category, he_text, he_ref, book_he FROM segments"
         ):
             bk_val = (bk_he or "").strip() or sref.split(",")[0]
             self.sef_by_ref[sref] = (url, cat, he_txt, he_ref, bk_val)
-            if ":" in sref:
-                b1 = sref.rsplit(":", 1)[0]
-                self.sef_sub_prefix.setdefault(b1, []).append(sref)
-                if ":" in b1:
-                    self.sef_sub_prefix.setdefault(b1.rsplit(":", 1)[0], []).append(sref)
-            sp = sref.rsplit(" ", 1)
-            if len(sp) == 2 and sp[1].split(":")[0].isdigit():
-                self.sef_sub_prefix.setdefault(sp[0], []).append(sref)
+            # Index all colon-separated and comma-separated ancestor prefixes
+            seen_pfx: set[str] = set()
+            cur_c = sref
+            while ":" in cur_c:
+                cur_c = cur_c.rsplit(":", 1)[0].strip()
+                if cur_c and cur_c not in seen_pfx:
+                    seen_pfx.add(cur_c)
+                    self.sef_prefix_index.setdefault(cur_c, []).append(sref)
+            sp = cur_c.rsplit(" ", 1)
+            if len(sp) == 2 and (sp[1].isdigit() or re.match(r"^\d+[ab]$", sp[1])):
+                if sp[0] not in seen_pfx:
+                    seen_pfx.add(sp[0])
+                    self.sef_prefix_index.setdefault(sp[0], []).append(sref)
+            cur_cm = sref
+            while "," in cur_cm:
+                cur_cm = cur_cm.rsplit(",", 1)[0].strip()
+                if cur_cm and cur_cm not in seen_pfx:
+                    seen_pfx.add(cur_cm)
+                    self.sef_prefix_index.setdefault(cur_cm, []).append(sref)
             bk_p = re.sub(r"[\s.]+\d.*$", "", sref.split(",", 1)[0]).strip() or sref.split(",", 1)[0]
             if bk_p not in sef_book_buckets:
                 sef_book_buckets[bk_p] = (cat, bk_val, [])
@@ -2562,6 +3030,12 @@ class LocalMultiProviderMatcher:
         self.sef_by_book: list[tuple[str, str, str, list[str]]] = [
             (bk, cat_v, bhe, refs) for bk, (cat_v, bhe, refs) in sef_book_buckets.items()
         ]
+
+        self.dup_ext_refs: set[str] = set()
+        if self.conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments_meta'").fetchone():
+            self.dup_ext_refs = {
+                r[0] for r in self.conn.execute("SELECT ext_ref FROM external_segments_meta WHERE is_duplicate = 1")
+            }
 
         self.ext_by_ref: dict[str, tuple[str, str, str, str, str]] = {}
         ext_work_buckets: dict[tuple[int, str, str], list[str]] = {}
@@ -2575,9 +3049,226 @@ class LocalMultiProviderMatcher:
             (prank, prov, whe, refs)
             for (prank, prov, whe), refs in sorted(ext_work_buckets.items(), key=lambda kv: (kv[0][0], kv[0][2]))
         ]
+        self.stem_idf: dict[str, float] = build_corpus_stem_idf(self.conn, sample_step=50)
 
     def close(self) -> None:
         self.conn.close()
+
+    def matching_work_buckets(
+        self,
+        display_ref_he: str,
+        eff_req_refs: list[str],
+        category: str = "",
+    ) -> tuple[list[str], list[str], bool]:
+        """Return `(matching_sef_book_he, matching_ext_work_he, is_specific)` for work-scoped SQLite FTS."""
+        disp_norm = _norm_for_work_check(display_ref_he)
+        generic_labels = ('דברי חז"ל', "מדרש", 'מדרש חז"ל', "ספרי קבלה", "ספרי קבלה וחסידות", "סידורים", "ספרי חסידות")
+        sef_books: list[str] = []
+        for bk_prefix, bk_cat, bk_he, _srefs in self.sef_by_book:
+            if hrr.is_non_classical_ref(bk_prefix):
+                continue
+            ok_w, _ = is_work_consistent(display_ref_he, eff_req_refs, bk_prefix, bk_he, bk_cat, "sefaria")
+            if ok_w and bk_he:
+                sef_books.append(bk_he)
+        ext_works: list[str] = []
+        for _prank, prov, whe, refs in self.ext_by_work:
+            ok_w, _ = is_work_consistent(display_ref_he, eff_req_refs, refs[0], whe, category, prov)
+            if ok_w and whe:
+                ext_works.append(whe)
+        sef_unique = list(dict.fromkeys(sef_books))
+        ext_unique = list(dict.fromkeys(ext_works))
+        is_generic = disp_norm in generic_labels or (len(sef_unique) > 45 and len(ext_unique) > 100)
+        return sef_unique, ext_unique, not is_generic
+
+    def get_locus_candidates(
+        self,
+        display_ref_he: str,
+        requested_refs: list[str],
+        *,
+        max_segs: int = 60,
+    ) -> list[tuple[str, str, str, str, str, str, str]]:
+        """Return all local Sefaria segments matching an explicit locus when `1 <= count <= max_segs`."""
+        eff_refs = list(requested_refs)
+        for m in hebrew_display_to_sefaria_refs(display_ref_he, requested_refs):
+            if m not in eff_refs:
+                eff_refs.append(m)
+        cand_refs: list[str] = []
+        for rr in eff_refs:
+            if rr and hrr.strip_external_ref_prefix(rr)[0] is None and not hrr.is_non_classical_ref(rr) and re.search(r"[A-Za-z]", rr):
+                cand_refs.extend(ftr.ref_aliases(rr))
+
+        out_refs: list[str] = []
+        seen: set[str] = set()
+        for cr in list(dict.fromkeys(cand_refs)):
+            if cr in self.sef_by_ref and cr not in seen:
+                u, c, ht, hr, bk = self.sef_by_ref[cr]
+                if is_work_consistent(display_ref_he, eff_refs, cr, bk, c, "sefaria")[0]:
+                    seen.add(cr)
+                    out_refs.append(cr)
+            sub_list = self.sef_prefix_index.get(cr, [])
+            if 0 < len(sub_list) <= max_segs:
+                for sr in sub_list:
+                    if sr in seen:
+                        continue
+                    u, c, ht, hr, bk = self.sef_by_ref[sr]
+                    if is_work_consistent(display_ref_he, eff_refs, sr, bk, c, "sefaria")[0]:
+                        seen.add(sr)
+                        out_refs.append(sr)
+            if len(out_refs) >= max_segs:
+                break
+        if not (1 <= len(out_refs) <= max_segs):
+            return []
+        res: list[tuple[str, str, str, str, str, str, str]] = []
+        for sr in out_refs:
+            u, c, ht, hr, bk = self.sef_by_ref[sr]
+            res.append(("sefaria", sr, u, bk, ht, hr, c))
+        return res
+
+    def scoped_fts_search(
+        self,
+        query_text: str,
+        display_ref_he: str,
+        eff_req_refs: list[str],
+        category: str,
+        *,
+        limit: int = 80,
+        include_4gram: bool = True,
+    ) -> list[tuple[str, str, str, str, str, str, str, float, int]]:
+        """
+        Work-scoped FTS5 + 4-gram shingle search using top-IDF stems so generic words
+        in unrelated books never starve the target work's `LIMIT`.
+        Returns `(prov, ref, url, work_he, he_text, he_ref, cat, overlap, hits)`.
+        """
+        q_terms = select_high_idf_terms(query_text, self.stem_idf, max_terms=6)
+        if len(q_terms) < 2:
+            return []
+        sef_books, ext_works, is_specific = self.matching_work_buckets(display_ref_he, eff_req_refs, category)
+
+        hits_refs_seg: list[str] = []
+        hits_refs_ext: list[str] = []
+
+        # Build FTS queries: high-IDF AND-pair probe first, then IDF-ordered OR probe
+        or_q = " OR ".join(f'"{t}"' for t in q_terms[:6])
+        and_q = f'"{q_terms[0]}" AND "{q_terms[1]}"' if len(q_terms) >= 2 else or_q
+        queries_to_run = [and_q, or_q] if and_q != or_q else [or_q]
+
+        if is_specific:
+            if sef_books:
+                b_ph = ",".join("?" for _ in sef_books[:45])
+                b_params = tuple(sef_books[:45])
+                for fq in queries_to_run:
+                    try:
+                        for (fsr,) in self.conn.execute(
+                            f"SELECT f.sefaria_ref FROM segments_fts f JOIN segments s ON s.sefaria_ref = f.sefaria_ref "
+                            f"WHERE f.he_consonants MATCH ? AND s.book_he IN ({b_ph}) LIMIT ?",
+                            (fq, *b_params, limit),
+                        ):
+                            if fsr not in hits_refs_seg:
+                                hits_refs_seg.append(fsr)
+                    except Exception:
+                        pass
+            if ext_works:
+                w_ph = ",".join("?" for _ in ext_works[:80])
+                w_params = tuple(ext_works[:80])
+                for fq in queries_to_run:
+                    try:
+                        for (er,) in self.conn.execute(
+                            f"SELECT f.ext_ref FROM external_segments_fts f JOIN external_segments e ON e.ext_ref = f.ext_ref "
+                            f"WHERE f.he_consonants MATCH ? AND e.work_he IN ({w_ph}) LIMIT ?",
+                            (fq, *w_params, limit),
+                        ):
+                            if er not in self.dup_ext_refs and er not in hits_refs_ext:
+                                hits_refs_ext.append(er)
+                    except Exception:
+                        pass
+        else:
+            for fq in queries_to_run:
+                try:
+                    for (fsr,) in self.conn.execute(
+                        "SELECT sefaria_ref FROM segments_fts WHERE he_consonants MATCH ? LIMIT ?", (fq, limit)
+                    ):
+                        if fsr not in hits_refs_seg:
+                            hits_refs_seg.append(fsr)
+                except Exception:
+                    pass
+                try:
+                    for (er,) in self.conn.execute(
+                        "SELECT ext_ref FROM external_segments_fts WHERE he_consonants MATCH ? LIMIT ?", (fq, limit)
+                    ):
+                        if er not in self.dup_ext_refs and er not in hits_refs_ext:
+                            hits_refs_ext.append(er)
+                except Exception:
+                    pass
+
+        if include_4gram:
+            gram_src = " ".join(q_terms[:6])
+            q_grams = [g for g in ftr.make_4grams(gram_src).split() if g]
+            if q_grams:
+                gram_q = " OR ".join(f'"{g}"' for g in q_grams[:8])
+                if is_specific:
+                    if sef_books:
+                        b_ph = ",".join("?" for _ in sef_books[:45])
+                        b_params = tuple(sef_books[:45])
+                        try:
+                            for (fsr,) in self.conn.execute(
+                                f"SELECT f.sefaria_ref FROM segments_fts f JOIN segments s ON s.sefaria_ref = f.sefaria_ref "
+                                f"WHERE f.shingles_4gram MATCH ? AND s.book_he IN ({b_ph}) LIMIT ?",
+                                (gram_q, *b_params, limit),
+                            ):
+                                if fsr not in hits_refs_seg:
+                                    hits_refs_seg.append(fsr)
+                        except Exception:
+                            pass
+                    if ext_works:
+                        w_ph = ",".join("?" for _ in ext_works[:80])
+                        w_params = tuple(ext_works[:80])
+                        try:
+                            for (er,) in self.conn.execute(
+                                f"SELECT f.ext_ref FROM external_segments_fts f JOIN external_segments e ON e.ext_ref = f.ext_ref "
+                                f"WHERE f.shingles_4gram MATCH ? AND e.work_he IN ({w_ph}) LIMIT ?",
+                                (gram_q, *w_params, limit),
+                            ):
+                                if er not in self.dup_ext_refs and er not in hits_refs_ext:
+                                    hits_refs_ext.append(er)
+                        except Exception:
+                            pass
+                else:
+                    try:
+                        for (fsr,) in self.conn.execute(
+                            "SELECT sefaria_ref FROM segments_fts WHERE shingles_4gram MATCH ? LIMIT ?", (gram_q, limit)
+                        ):
+                            if fsr not in hits_refs_seg:
+                                hits_refs_seg.append(fsr)
+                    except Exception:
+                        pass
+                    try:
+                        for (er,) in self.conn.execute(
+                            "SELECT ext_ref FROM external_segments_fts WHERE shingles_4gram MATCH ? LIMIT ?", (gram_q, limit)
+                        ):
+                            if er not in self.dup_ext_refs and er not in hits_refs_ext:
+                                hits_refs_ext.append(er)
+                    except Exception:
+                        pass
+
+        scored_out: list[tuple[str, str, str, str, str, str, str, float, int]] = []
+        for fsr in hits_refs_seg:
+            if fsr not in self.sef_by_ref or hrr.is_non_classical_ref(fsr):
+                continue
+            u, c, ht, hr, bk = self.sef_by_ref[fsr]
+            if not is_work_consistent(display_ref_he, eff_req_refs, fsr, bk, c, "sefaria")[0]:
+                continue
+            ov, h_cnt, _ = compute_strict_overlap(query_text, clean_he(ht))
+            scored_out.append(("sefaria", fsr, u, bk, ht, hr, c, ov, h_cnt))
+        for er in hits_refs_ext:
+            if er not in self.ext_by_ref:
+                continue
+            prov, u, whe, ht, hr = self.ext_by_ref[er]
+            if not is_work_consistent(display_ref_he, eff_req_refs, er, whe, category, prov)[0]:
+                continue
+            ov, h_cnt, _ = compute_strict_overlap(query_text, clean_he(ht))
+            scored_out.append((prov, er, u, whe, ht, hr, category, ov, h_cnt))
+        scored_out.sort(key=lambda x: (-x[7], -x[8], PROVIDER_PREFERENCE.get(x[0], 99)))
+        return scored_out
 
     def _center_excerpt(self, raw_he: str, quote_text: str, max_len: int = 560, anchor_char_pos: int | None = None) -> str:
         txt = clean_he(raw_he)
@@ -2749,59 +3440,27 @@ class LocalMultiProviderMatcher:
                         u, c, ht, hr, bk = self.sef_by_ref[sr]
                         _consider("sefaria", sr, u, bk, ht, hr, c, allow_context_assist=True)
 
-        # 3. Local FTS5 search across `segments_fts` (Sefaria FIRST) and `external_segments_fts` (open corpora)
+        # 3 & 4(a). Work-scoped IDF-ordered FTS5 + 4-gram shingle search (`segments_fts` FIRST, then `external_segments_fts`)
+        q_terms_fts = extract_query_terms_for_fts(exact_text)
         raw_q_words = [w for w in czm.norm_cons(expand_quote_for_matching(exact_text)).split() if len(w) >= 2 and w not in czm.STOPWORDS_HE]
-        if len(raw_q_words) >= (2 if is_short_liturgical else 3):
-            fts_q = " OR ".join(f'"{w}"' for w in raw_q_words[:6])
-            try:
-                for (fsr,) in self.conn.execute(
-                    "SELECT sefaria_ref FROM segments_fts WHERE he_consonants MATCH ? LIMIT 60", (fts_q,)
-                ):
-                    if fsr in self.sef_by_ref and not hrr.is_non_classical_ref(fsr):
-                        u, c, ht, hr, bk = self.sef_by_ref[fsr]
-                        _consider("sefaria", fsr, u, bk, ht, hr, c)
-            except Exception:
-                pass
-            try:
-                for (er,) in self.conn.execute(
-                    "SELECT ext_ref FROM external_segments_fts WHERE he_consonants MATCH ? LIMIT 60", (fts_q,)
-                ):
-                    if er in self.ext_by_ref:
-                        prov, u, work_he, ht, hr = self.ext_by_ref[er]
-                        _consider(prov, er, u, work_he, ht, hr, category)
-            except Exception:
-                pass
+        if len(q_terms_fts) >= (2 if is_short_liturgical else 3) or len(raw_q_words) >= (2 if is_short_liturgical else 3):
+            for f_prov, f_ref, f_u, f_whe, f_ht, f_hr, f_cat, _ov, _hc in self.scoped_fts_search(
+                exact_text,
+                display_ref_he,
+                eff_req_refs,
+                category,
+                limit=80,
+                include_4gram=can_auto_verify,
+            ):
+                _consider(f_prov, f_ref, f_u, f_whe, f_ht, f_hr, f_cat)
 
-        # 4. Citation Rescue Pass when FTS exact-token lookup missed:
-        #    (a) 4-gram FTS5 shingles (catches Aramaic prefixes/suffixes & plene spelling variants)
+        # 4(b). Work-scoped Aramaic/liturgical inverted scan (full work scan up to 40,000 when work-specific)
         if best_match is None and can_auto_verify:
-            q_grams = [g for g in ftr.make_4grams(czm.norm_cons(expand_quote_for_matching(exact_text))).split() if g]
-            if q_grams:
-                gram_q = " OR ".join(f'"{g}"' for g in q_grams[:6])
-                try:
-                    for (fsr,) in self.conn.execute(
-                        "SELECT sefaria_ref FROM segments_fts WHERE shingles_4gram MATCH ? LIMIT 80", (gram_q,)
-                    ):
-                        if fsr in self.sef_by_ref and not hrr.is_non_classical_ref(fsr):
-                            u, c, ht, hr, bk = self.sef_by_ref[fsr]
-                            _consider("sefaria", fsr, u, bk, ht, hr, c)
-                except Exception:
-                    pass
-                try:
-                    for (er,) in self.conn.execute(
-                        "SELECT ext_ref FROM external_segments_fts WHERE shingles_4gram MATCH ? LIMIT 80", (gram_q,)
-                    ):
-                        if er in self.ext_by_ref:
-                            prov, u, work_he, ht, hr = self.ext_by_ref[er]
-                            _consider(prov, er, u, work_he, ht, hr, category)
-                except Exception:
-                    pass
-
-        #    (b) Work-scoped Aramaic/liturgical inverted scan (book-bucketed O(works), Sefaria first)
-        if best_match is None and can_auto_verify:
+            sef_bks_m, ext_wks_m, is_specific_work = self.matching_work_buckets(display_ref_he, eff_req_refs, category)
+            scan_cap = 40_000 if is_specific_work else 1_600
             rescue_scanned = 0
             for bk_prefix, bk_cat, bk_he, srefs in self.sef_by_book:
-                if rescue_scanned >= 1600:
+                if rescue_scanned >= scan_cap:
                     break
                 if hrr.is_non_classical_ref(bk_prefix):
                     continue
@@ -2809,7 +3468,7 @@ class LocalMultiProviderMatcher:
                 if not ok_w:
                     continue
                 for fsr in srefs:
-                    if rescue_scanned >= 1600:
+                    if rescue_scanned >= scan_cap:
                         break
                     u, c, ht, hr, bk = self.sef_by_ref[fsr]
                     rescue_scanned += 1
@@ -2817,25 +3476,40 @@ class LocalMultiProviderMatcher:
             if best_match is None or best_match[2] != "sefaria":
                 ext_scanned = 0
                 for _prank, prov, work_he, er_list in self.ext_by_work:
-                    if ext_scanned >= 1600:
+                    if ext_scanned >= scan_cap:
                         break
                     sample_er = er_list[0]
                     ok_w, _ = is_work_consistent(display_ref_he, eff_req_refs, sample_er, work_he, category, prov)
                     if not ok_w:
                         continue
                     for er in er_list:
-                        if ext_scanned >= 1600:
+                        if ext_scanned >= scan_cap:
                             break
+                        if er in self.dup_ext_refs:
+                            continue
                         _p, u, _w, ht, hr = self.ext_by_ref[er]
                         ext_scanned += 1
                         _consider(prov, er, u, work_he, ht, hr, category)
 
-        #    (c) Optional local E5 dense rescue pass (strictly gated by compute_strict_overlap)
+        # 4(c). Optional local dense rescue passes (calibrated profile threshold + fast citation index)
         if best_match is None and can_auto_verify and len(exact_text.strip()) >= 12:
             try:
                 import semantic_embeddings as sem_emb
 
-                dense_hits = sem_emb.search_citation_rescue_dense(self.conn, exact_text, top_k=12)
+                dense_hits = sem_emb.search_citation_rescue_dense(self.conn, exact_text, top_k=12, min_score=None)
+                if hasattr(sem_emb, "has_citation_fast_embeddings") and sem_emb.has_citation_fast_embeddings(self.conn):
+                    sef_bks_f, ext_wks_f, is_spec_f = self.matching_work_buckets(display_ref_he, eff_req_refs, category)
+                    fast_hits = sem_emb.search_citation_fast_dense(
+                        self.conn,
+                        [exact_text],
+                        book_names_he=sef_bks_f if is_spec_f else None,
+                        ext_work_names=ext_wks_f if is_spec_f else None,
+                        top_k=12,
+                        min_score=0.72,
+                    )
+                    for _sc, src_tbl, rk, _cidx in fast_hits:
+                        if (src_tbl, rk) not in dense_hits:
+                            dense_hits.append((src_tbl, rk))
                 for src_tbl, rk in dense_hits:
                     if src_tbl == "segments" and rk in self.sef_by_ref and not hrr.is_non_classical_ref(rk):
                         u, c, ht, hr, bk = self.sef_by_ref[rk]

@@ -31,6 +31,7 @@ import hebrew_ref_data as hrd  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 DEFAULT_UNRESOLVED_PATH = DATA_DIR / "unresolved_sources.json"
+DEFAULT_OVERRIDES_PATH = ROOT / "local_db" / "external_source_overrides.json"
 
 FORBIDDEN_PLACEHOLDER_SUBSTRINGS: tuple[str, ...] = (
     "מקור חיצוני המובא בגוף המאמר (טרם אומת מתוך טקסט מלא במאגר ספריא המקומי).",
@@ -498,6 +499,20 @@ def build_search_links(
     return links
 
 
+def load_confirmed_oral_uids(overrides_path: Path = DEFAULT_OVERRIDES_PATH) -> set[str]:
+    """Load confirmed oral-tradition unresolved IDs from curated overrides when present."""
+    if not overrides_path.exists():
+        return set()
+    try:
+        doc = json.loads(overrides_path.read_text(encoding="utf-8"))
+        confirmed = doc.get("confirmed_oral_by_unresolved_id") or {}
+        if isinstance(confirmed, dict):
+            return {str(k).strip() for k in confirmed.keys() if str(k).strip()}
+    except Exception:
+        return set()
+    return set()
+
+
 def load_existing_unresolved_meta(path: Path = DEFAULT_UNRESOLVED_PATH) -> dict[str, dict[str, Any]]:
     """Load prior per-citation unresolved metadata so repeated rebuilds preserve provider/lead history."""
     if not path.exists():
@@ -531,6 +546,8 @@ def rebuild_unresolved_sources_from_shards(
     extra_meta_by_cid: dict[str, dict[str, Any]] | None = None,
     out_path: Path = DEFAULT_UNRESOLVED_PATH,
     *,
+    confirmed_oral_uids: set[str] | None = None,
+    overrides_path: Path = DEFAULT_OVERRIDES_PATH,
     write: bool = True,
 ) -> dict[str, Any]:
     """
@@ -540,6 +557,9 @@ def rebuild_unresolved_sources_from_shards(
     """
     prior_by_cid = load_existing_unresolved_meta(out_path)
     extra_by_cid = extra_meta_by_cid or {}
+    confirmed_oral_set = (
+        set(confirmed_oral_uids) if confirmed_oral_uids is not None else load_confirmed_oral_uids(overrides_path)
+    )
     toc_meta = toc_meta_by_mid or {}
 
     if not toc_meta and (DATA_DIR / "toc.json").exists():
@@ -622,7 +642,14 @@ def rebuild_unresolved_sources_from_shards(
                 checked_providers,
                 candidate_leads,
             )
-            if any(float(ld.get("overlap", 0.0)) >= 0.40 for ld in candidate_leads):
+            has_strong_lead = any(float(ld.get("overlap", 0.0)) >= 0.40 for ld in candidate_leads)
+            if uid in confirmed_oral_set or (
+                prior.get("resolution_status") == "confirmed_oral_tradition"
+                and reason_code == "oral_or_family_tradition"
+                and not (extra.get("candidate_leads") and has_strong_lead)
+            ):
+                res_status = "confirmed_oral_tradition"
+            elif has_strong_lead:
                 res_status = "needs_blind_verification"
             elif reason_code in ("oral_or_family_tradition", "not_in_sefaria_or_open_corpora", "general_unspecified_reference"):
                 res_status = "needs_manual_text"

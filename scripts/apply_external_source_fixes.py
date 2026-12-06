@@ -72,6 +72,14 @@ def validate_override_entry(label: str, entry: dict[str, Any]) -> None:
         raise ValueError(f"Override '{label}' has invalid source_url '{s_url}'")
 
 
+def validate_confirmed_oral_entry(uid: str, entry: Any) -> None:
+    if not isinstance(entry, dict):
+        raise ValueError(f"Confirmed oral override '{uid}' must be a JSON object")
+    reason_he = (entry.get("reason_he") or "").strip()
+    if not reason_he:
+        raise ValueError(f"Confirmed oral override '{uid}' missing reason_he")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Apply curated manual external source text fixes")
     ap.add_argument("--override-file", default=str(DEFAULT_OVERRIDE_PATH), help="Path to overrides JSON")
@@ -86,11 +94,15 @@ def main() -> int:
     ovr_doc = json.loads(ovr_path.read_text(encoding="utf-8"))
     by_uid: dict[str, dict[str, Any]] = ovr_doc.get("by_unresolved_id") or {}
     by_skey: dict[str, dict[str, Any]] = ovr_doc.get("by_source_key") or {}
+    confirmed_oral: dict[str, Any] = ovr_doc.get("confirmed_oral_by_unresolved_id") or {}
 
     for uid, ent in by_uid.items():
         validate_override_entry(f"by_unresolved_id.{uid}", ent)
     for sk, ent in by_skey.items():
         validate_override_entry(f"by_source_key.{sk}", ent)
+    for uid, ent in confirmed_oral.items():
+        validate_confirmed_oral_entry(uid, ent)
+    confirmed_oral_uids = {str(u).strip() for u in confirmed_oral.keys() if str(u).strip()}
 
     shard_docs: dict[str, dict[str, Any]] = {}
     for sp in sorted(SHARDS_DIR.rglob("*.json")):
@@ -171,16 +183,30 @@ def main() -> int:
             ch.annotate_citation(cit, segs_by_idx.get(cit["seg_index"]), maamar_id=mid, overrides=overrides)
             changed_mids.add(mid)
 
+    # Check if confirmed_oral_by_unresolved_id updates unresolved_sources.json even if no shards matched
+    oral_needs_update = False
+    if confirmed_oral_uids:
+        unres_p = DATA_DIR / "unresolved_sources.json"
+        if unres_p.exists():
+            cur_unres = json.loads(unres_p.read_text(encoding="utf-8"))
+            for ent in cur_unres.get("entries", []):
+                if ent.get("unresolved_id") in confirmed_oral_uids and ent.get("resolution_status") != "confirmed_oral_tradition":
+                    oral_needs_update = True
+                    break
+        else:
+            oral_needs_update = True
+
     if args.dry_run:
         print(
-            f"DRY-RUN PASSED: validated {len(by_uid)} by_unresolved_id + {len(by_skey)} by_source_key override(s); "
-            f"{len(matched)} citation(s) matched."
+            f"DRY-RUN PASSED: validated {len(by_uid)} by_unresolved_id + {len(by_skey)} by_source_key + "
+            f"{len(confirmed_oral_uids)} confirmed_oral override(s); {len(matched)} citation(s) matched"
+            f"{' (oral status update needed)' if oral_needs_update else ''}."
         )
         for m in matched[:20]:
             print(" ", m)
         return 0
 
-    if not changed_mids:
+    if not changed_mids and not oral_needs_update:
         print("No citations matched overrides; data/ left unchanged.")
         return 0
 
@@ -193,6 +219,23 @@ def main() -> int:
         (SHARDS_DIR / shard_docs[mid]["section_id"] / f"{mid}.json", shard_docs[mid])
         for mid in sorted(changed_mids)
     ]
+
+    def _build_unresolved(
+        docs: dict[str, dict[str, Any]],
+        *,
+        out_path: Path = DATA_DIR / "unresolved_sources.json",
+        extra_meta_by_cid: dict[str, dict[str, Any]] | None = None,
+        write: bool = False,
+    ) -> dict[str, Any]:
+        return uss.rebuild_unresolved_sources_from_shards(
+            docs,
+            extra_meta_by_cid=extra_meta_by_cid,
+            out_path=out_path,
+            confirmed_oral_uids=confirmed_oral_uids,
+            overrides_path=ovr_path,
+            write=write,
+        )
+
     rebuild_and_commit_corpus_indexes(
         data_dir=DATA_DIR,
         shard_docs=shard_docs,
@@ -200,8 +243,12 @@ def main() -> int:
         audits_doc=audits_doc,
         verify_citation_audits=True,
         stage="apply_external_source_fixes",
+        unresolved_builder=_build_unresolved,
     )
-    print(f"Applied overrides to {len(matched)} citation(s) across {len(changed_mids)} maamar(im).")
+    print(
+        f"Applied overrides to {len(matched)} citation(s) across {len(changed_mids)} maamar(im) "
+        f"(confirmed_oral={len(confirmed_oral_uids)})."
+    )
     return 0
 
 

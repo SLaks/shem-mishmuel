@@ -58,6 +58,7 @@ MODEL_PROFILES: dict[str, dict[str, Any]] = {
         "chunk_stride": 320,
         "schema_version": "2",
         "use_e5_prefix": False,
+        "citation_min_score": 0.28,
         "prompt_map": {
             "parallels": "parallels",
             "sources": "sources_of_ruling",
@@ -72,6 +73,7 @@ MODEL_PROFILES: dict[str, dict[str, Any]] = {
         "chunk_stride": 80,
         "schema_version": "2",
         "use_e5_prefix": False,
+        "citation_min_score": 0.28,
         "prompt_map": {
             "parallels": "parallels",
             "sources": "sources_of_ruling",
@@ -86,6 +88,7 @@ MODEL_PROFILES: dict[str, dict[str, Any]] = {
         "chunk_stride": 40,
         "schema_version": "1",
         "use_e5_prefix": True,
+        "citation_min_score": 0.72,
         "prompt_map": {},
     },
 }
@@ -107,6 +110,7 @@ class EmbeddingSearchConfig:
     debias_alpha: float = 0.5
     min_keep_debiased: float = 0.25
     min_keep_raw: float = 0.72
+    citation_min_score: float = 0.28
     dual_full_weight: float = 0.60
     dual_thesis_weight: float = 0.40
     block_size: int = 20_000
@@ -124,6 +128,7 @@ def config_for_profile(profile_name: str = DEFAULT_PROFILE_NAME) -> EmbeddingSea
         chunk_words=int(prof["chunk_words"]),
         chunk_stride=int(prof["chunk_stride"]),
         use_e5_prefix=bool(prof["use_e5_prefix"]),
+        citation_min_score=float(prof.get("citation_min_score", 0.28)),
         schema_version=str(prof["schema_version"]),
     )
 
@@ -334,13 +339,15 @@ def get_db_embedding_config(con: sqlite3.Connection, fallback: EmbeddingSearchCo
         if not db_model and inferred_dim and int(prof["embed_dim"]) == inferred_dim:
             return config_for_profile(prof_name)
     if inferred_dim and inferred_dim != fallback.embed_dim:
+        is_e5 = "e5" in db_model.lower()
         return EmbeddingSearchConfig(
             model_name=db_model or fallback.model_name,
             embed_dim=inferred_dim,
             max_seq_length=fallback.max_seq_length,
             chunk_words=int(meta.get("chunk_words") or fallback.chunk_words),
             chunk_stride=int(meta.get("chunk_stride") or fallback.chunk_stride),
-            use_e5_prefix=("e5" in db_model.lower()),
+            use_e5_prefix=is_e5,
+            citation_min_score=0.72 if is_e5 else 0.28,
             schema_version=str(meta.get("schema_version") or fallback.schema_version),
         )
     return fallback
@@ -1207,6 +1214,7 @@ def search_citation_rescue_dense(
     quote_he: str,
     top_k: int = 12,
     *,
+    min_score: float | None = None,
     config: EmbeddingSearchConfig | None = None,
 ) -> list[tuple[str, str]]:
     """
@@ -1219,6 +1227,7 @@ def search_citation_rescue_dense(
     active_cfg = config or get_db_embedding_config(con)
     _validate_embedding_meta(con, config=active_cfg)
     dim = active_cfg.embed_dim
+    eff_min = active_cfg.citation_min_score if min_score is None else float(min_score)
     np, _torch, _st = _import_ml()
     db_path_key = f"{con.execute('PRAGMA database_list').fetchone()[2] or ''}:{active_cfg.model_name}:{dim}"
     if _RESCUE_MATRIX_CACHE is None or _RESCUE_MATRIX_CACHE[0] != db_path_key:
@@ -1243,7 +1252,7 @@ def search_citation_rescue_dense(
     sims = mat @ qvec
     k = min(top_k, len(keys))
     top_idxs = np.argpartition(-sims, kth=k - 1)[:k]
-    ranked = sorted(((float(sims[i]), keys[i]) for i in top_idxs if sims[i] >= 0.72), key=lambda x: -x[0])
+    ranked = sorted(((float(sims[i]), keys[i]) for i in top_idxs if sims[i] >= eff_min), key=lambda x: -x[0])
     return [pair for _sc, pair in ranked]
 
 
@@ -1455,7 +1464,7 @@ def search_book_scoped_dense(
     ref_prefixes: list[str],
     *,
     top_k: int = 12,
-    min_score: float = 0.68,
+    min_score: float | None = None,
     config: EmbeddingSearchConfig | None = None,
 ) -> list[tuple[float, str, str]]:
     """
@@ -1467,6 +1476,7 @@ def search_book_scoped_dense(
     active_cfg = config or get_db_embedding_config(con)
     _validate_embedding_meta(con, config=active_cfg)
     dim = active_cfg.embed_dim
+    eff_min = active_cfg.citation_min_score if min_score is None else float(min_score)
     np, _torch, _st = _import_ml()
     qvec = encode_queries([query_he], config=active_cfg, prompt_kind="sources")[0]
 
@@ -1509,13 +1519,611 @@ def search_book_scoped_dense(
     best_by_ref: dict[tuple[str, str], float] = {}
     for idx, sc_raw in enumerate(sims):
         sc = float(sc_raw)
-        if sc < min_score:
+        if sc < eff_min:
             continue
         k = meta[idx]
         if k not in best_by_ref or sc > best_by_ref[k]:
             best_by_ref[k] = sc
     ranked = sorted(((sc, stbl, rkey) for (stbl, rkey), sc in best_by_ref.items()), key=lambda x: -x[0])
     return ranked[:top_k]
+
+
+UNRESOLVED_PATH = ROOT / "data" / "unresolved_sources.json"
+
+_CITATION_FAST_SEFARIA_PREFIXES: tuple[str, ...] = (
+    "Zohar%",
+    "Sha'ar HaKavanot%",
+    "Sha'ar HaPesukim%",
+    "Pri Etz Chaim%",
+    "Etz Chaim%",
+    "Sefer HaLikutim%",
+    "Bereshit Rabbah%",
+    "Bereishit Rabbah%",
+    "Shemot Rabbah%",
+    "Vayikra Rabbah%",
+    "Bamidbar Rabbah%",
+    "Devarim Rabbah%",
+    "Esther Rabbah%",
+    "Eikhah Rabbah%",
+    "Eichah Rabbah%",
+    "Shir HaShirim Rabbah%",
+    "Midrash Tanchuma%",
+    "Pesikta%",
+    "Mekhilta%",
+    "Sifrei%",
+    "Sifra%",
+    "Midrash Aggadah%",
+    "Otzar Midrashim%",
+    "Ramban on Genesis%",
+    "Ramban on Exodus%",
+    "Ramban on Leviticus%",
+    "Ramban on Numbers%",
+    "Ramban on Deuteronomy%",
+    "Sefer Mitzvot Gadol%",
+    "Iggerot HaRambam%",
+    "Teshuvot HaRambam%",
+    "Chiddushei HaRan%",
+    "Ritva%",
+    "Chiddushei HaRashba%",
+    "Milchemet Hashem%",
+    "Sha'arei Orah%",
+    "Ezra ben Solomon%",
+    "Mikdash Melekh, RaMaZ%",
+    "Ner Mitzvah%",
+    "Netzach Yisrael%",
+    "Gevurot Hashem%",
+    "Tiferet Yisrael%",
+    "Chiddushei Aggadot%",
+    "Chidushei Aggadot%",
+    "Netivot Olam%",
+    "Derekh Chayyim%",
+    "Derech Chaim%",
+    "Be'er HaGolah%",
+    "Or Chadash%",
+    "Asarah Maamarot%",
+    "Megalleh Amukkot%",
+    "Tiferet Shlomo%",
+    "Avodat Yisrael%",
+    "Chiddushei HaRim on Torah%",
+    "Panim Yafot%",
+    "Siddur%",
+    "Mahari Weil%",
+    "Derishah%",
+    "Taalumot%",
+    "Mivchar HaPeninim%",
+    "Megillah%",
+    "Yoma%",
+    "Shabbat%",
+    "Taanit%",
+    "Avodah Zarah%",
+    "Rosh Hashanah%",
+    "Berakhot%",
+    "Pesachim%",
+    "Chagigah%",
+    "Rashi on Genesis%",
+    "Rashi on Exodus%",
+    "Rashi on Daniel%",
+    "Rashi on Psalms%",
+    "Rashi on Esther%",
+)
+
+_CITATION_FAST_EXT_SUBSTRINGS: tuple[str, ...] = (
+    "יוסיפון",
+    "אבני נזר",
+    "אגלי טל",
+    'ב"ח',
+    "בית חדש",
+    "עשרה מאמרות",
+    "חקור דין",
+    'רשב"א',
+    'ריטב"א',
+    "לקוטי תורה",
+    "ליקוטי תורה",
+    "ספר הליקוטים",
+    "אור תורה",
+    "בוצינא",
+    "קול שמחה",
+    'חידושי הרי"ם על התורה',
+    "דרישה",
+    'מהר"י וייל',
+    'רש"י על בראשית רבה',
+    'שולחן ערוך האר"י',
+    'שלחן ערוך האר"י',
+    "טעמי המצ",
+    "מצודת דוד",
+    "אריסטו",
+    "גדי קישור",
+    "מוסף לשבת שקלים",
+)
+
+_CITATION_FAST_EXT_EXCLUDE_SUBSTRINGS: tuple[str, ...] = (
+    "תניא / תורה אור / לקוטי תורה",
+    "אגרות תשובה",
+    "ליקוטים ממדרש מי השילוח",
+    "הערות על ",
+)
+
+
+def ensure_citation_fast_tables(con: sqlite3.Connection) -> None:
+    """Create isolated `citation_embeddings_fast` & `citation_embedding_meta` tables (separate from 1.7b parallel vectors)."""
+    con.execute(
+        """CREATE TABLE IF NOT EXISTS citation_embeddings_fast (
+            source_table TEXT NOT NULL,
+            ref_key TEXT NOT NULL,
+            chunk_idx INTEGER NOT NULL,
+            work_key TEXT NOT NULL,
+            vec BLOB NOT NULL,
+            PRIMARY KEY (source_table, ref_key, chunk_idx)
+        )"""
+    )
+    con.execute(
+        "CREATE INDEX IF NOT EXISTS idx_cite_fast_tbl_work ON citation_embeddings_fast(source_table, work_key)"
+    )
+    con.execute(
+        "CREATE INDEX IF NOT EXISTS idx_cite_fast_ref ON citation_embeddings_fast(source_table, ref_key)"
+    )
+    con.execute(
+        """CREATE TABLE IF NOT EXISTS citation_embedding_meta (
+            key TEXT PRIMARY KEY,
+            value TEXT NOT NULL
+        )"""
+    )
+
+
+def ensure_citation_rerank_cache(con: sqlite3.Connection) -> None:
+    """Create isolated lazy reranker cache table for `ein-mishpat` passage embeddings."""
+    con.execute(
+        """CREATE TABLE IF NOT EXISTS citation_rerank_cache (
+            model_name TEXT NOT NULL,
+            source_table TEXT NOT NULL,
+            ref_key TEXT NOT NULL,
+            chunk_idx INTEGER NOT NULL,
+            vec BLOB NOT NULL,
+            PRIMARY KEY (model_name, source_table, ref_key, chunk_idx)
+        )"""
+    )
+
+
+def has_citation_fast_embeddings(con: sqlite3.Connection) -> bool:
+    row = con.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='citation_embeddings_fast'"
+    ).fetchone()
+    if not row:
+        return False
+    return con.execute("SELECT COUNT(*) FROM citation_embeddings_fast").fetchone()[0] > 0
+
+
+def citation_fast_chunks(clean_text: str) -> list[str]:
+    """Chunk passage for fast citation indexing, widening stride on mega-blobs (`> 1,500` words)."""
+    words = (clean_text or "").split()
+    if not words:
+        return []
+    if len(words) <= 1500:
+        return split_sliding_word_chunks(clean_text, window_words=150, stride_words=75)
+    return split_sliding_word_chunks(clean_text, window_words=180, stride_words=120)
+
+
+def slice_text_around_fast_chunk(raw_text: str, chunk_idx: int, *, max_chars: int = 1300) -> str:
+    """Slice a mega-blob passage cleanly around the word region corresponding to `chunk_idx`."""
+    ct = clean_passage_text(raw_text, max_chars=2_000_000, strip_boilerplate=False)
+    if len(ct) <= max_chars:
+        return ct
+    words = ct.split()
+    stride = 75 if len(words) <= 1500 else 120
+    win_start = max(0, chunk_idx * stride - 25)
+    win_words = words[win_start : win_start + 210]
+    sliced = " ".join(win_words).strip()
+    if len(sliced) > max_chars:
+        sp = sliced.rfind(" ", max_chars // 2, max_chars)
+        sliced = sliced[: (sp if sp > 0 else max_chars)].strip()
+    return sliced or ct[:max_chars]
+
+
+def _collect_unresolved_prefixes(unresolved_path: Path | None) -> list[str]:
+    prefixes = list(_CITATION_FAST_SEFARIA_PREFIXES)
+    p = unresolved_path or UNRESOLVED_PATH
+    if p.exists():
+        try:
+            doc = json.loads(p.read_text(encoding="utf-8"))
+            for ent in doc.get("entries", []):
+                for rr in ent.get("requested_refs", []):
+                    if not rr or rr.startswith("External:") or not re.search(r"[A-Za-z]", rr):
+                        continue
+                    base = re.sub(r"[\s,:]+\d.*$", "", rr).strip()
+                    if base and f"{base}%" not in prefixes and not base.startswith("Shem MiShmuel"):
+                        prefixes.append(f"{base}%")
+        except Exception:
+            pass
+    return list(dict.fromkeys(prefixes))
+
+
+def _select_citation_fast_tasks(
+    con: sqlite3.Connection,
+    *,
+    tier: str = "unresolved",
+    unresolved_path: Path | None = None,
+) -> list[tuple[str, str, str, str]]:
+    """
+    Select unembedded passages across `segments` and deduplicated `external_segments`
+    for `citation_embeddings_fast`, ordered smallest work first.
+    Returns `(source_table, ref_key, work_key, clean_text)`.
+    """
+    ensure_citation_fast_tables(con)
+    existing = {(r[0], r[1]) for r in con.execute("SELECT DISTINCT source_table, ref_key FROM citation_embeddings_fast")}
+    if tier == "unresolved":
+        prefixes = list(_CITATION_FAST_SEFARIA_PREFIXES)
+        p = unresolved_path or UNRESOLVED_PATH
+        if p.exists():
+            try:
+                doc = json.loads(p.read_text(encoding="utf-8"))
+                for ent in doc.get("entries", []):
+                    for rr in ent.get("requested_refs", []):
+                        if not rr or rr.startswith("External:") or not re.search(r"[A-Za-z]", rr):
+                            continue
+                        if rr.startswith(("Likkutei Torah", "Shem MiShmuel")):
+                            continue
+                        base = re.sub(r"[\s,:]+\d.*$", "", rr).strip()
+                        if base and not any(base.startswith(ex.rstrip("%")) for ex in prefixes):
+                            if base not in ("Mishneh Torah", "Shulchan Arukh"):
+                                prefixes.append(f"{base}%")
+            except Exception:
+                pass
+        prefixes = list(dict.fromkeys(prefixes))
+    else:
+        prefixes = _collect_unresolved_prefixes(unresolved_path)
+        for pref in PRIORITY_CITATION_CORE_PREFIXES:
+            if pref not in prefixes:
+                prefixes.append(pref)
+        for p in ("Rashi on %",):
+            if p not in prefixes:
+                prefixes.append(p)
+
+    # Filter eligible Sefaria refs
+    like_sql = " OR ".join("sefaria_ref LIKE ?" for _ in prefixes)
+    extra_cat = " OR category = 'bavli'" if tier == "core" else ""
+    seg_rows = con.execute(
+        f"SELECT sefaria_ref, book_he, word_count, he_text FROM segments WHERE word_count >= 5 AND ({like_sql}{extra_cat})",
+        tuple(prefixes),
+    ).fetchall()
+
+    raw_tasks: list[tuple[str, str, str, str]] = []
+    seen: set[tuple[str, str]] = set()
+    work_counts: dict[str, int] = {}
+
+    for sref, bk_he, _wc, he_text in seg_rows:
+        if sref.startswith("Shem MiShmuel"):
+            continue
+        k = ("segments", sref)
+        if k in existing or k in seen:
+            continue
+        ct = clean_passage_text(he_text, max_chars=2_000_000, strip_boilerplate=False)
+        if len(ct.split()) < 4:
+            continue
+        wk = normalize_work_key(bk_he or sref.split(",")[0])
+        raw_tasks.append(("segments", sref, wk, ct))
+        seen.add(k)
+        work_counts[wk] = work_counts.get(wk, 0) + 1
+
+    # Deduplicated external segments matching unresolved/target works
+    has_meta = bool(con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments_meta'").fetchone())
+    ext_sql = (
+        "SELECT e.ext_ref, e.work_he, e.he_text FROM external_segments e "
+        "LEFT JOIN external_segments_meta m ON e.ext_ref = m.ext_ref "
+        "WHERE COALESCE(m.is_duplicate, 0) = 0 AND e.word_count >= 5"
+        if has_meta
+        else "SELECT ext_ref, work_he, he_text FROM external_segments WHERE word_count >= 5"
+    )
+    for er, whe, he_text in con.execute(ext_sql):
+        whe_s = (whe or "").strip()
+        if not whe_s:
+            continue
+        if tier != "core":
+            if any(ex in whe_s for ex in _CITATION_FAST_EXT_EXCLUDE_SUBSTRINGS):
+                continue
+            if not any(sub in whe_s for sub in _CITATION_FAST_EXT_SUBSTRINGS):
+                continue
+        k = ("external_segments", er)
+        if k in existing or k in seen:
+            continue
+        ct = clean_passage_text(he_text, max_chars=2_000_000, strip_boilerplate=False)
+        if len(ct.split()) < 4:
+            continue
+        wk = normalize_work_key(whe_s)
+        raw_tasks.append(("external_segments", er, wk, ct))
+        seen.add(k)
+        work_counts[wk] = work_counts.get(wk, 0) + 1
+
+    # Order smallest works first so quick wins checkpoint early, keeping Zohar/giant works later
+    raw_tasks.sort(key=lambda r: (work_counts.get(r[2], 999_999), r[2], r[1]))
+    return raw_tasks
+
+
+def cmd_build_citation_fast(
+    *,
+    tier: str = "unresolved",
+    batch_size: int = 96,
+    max_minutes: float | None = None,
+    unresolved_path: Path | None = None,
+) -> int:
+    """Build B1 `intfloat/multilingual-e5-small` fast citation index (`citation_embeddings_fast`)."""
+    if not DB_PATH.exists():
+        raise FileNotFoundError(f"Missing SQLite database: {DB_PATH}")
+    np, torch, _st = _import_ml()
+    cfg = config_for_profile("e5-small")
+    con = sqlite3.connect(str(DB_PATH))
+    con.execute("PRAGMA journal_mode=WAL")
+    con.execute("PRAGMA synchronous=NORMAL")
+    ensure_citation_fast_tables(con)
+
+    tasks = _select_citation_fast_tasks(con, tier=tier, unresolved_path=unresolved_path)
+    if not tasks:
+        print(f"citation_embeddings_fast ({tier}) is already up to date.", flush=True)
+        con.close()
+        return 0
+
+    chunk_tasks: list[tuple[str, str, int, str, str]] = []
+    for stbl, rkey, wkey, ctext in tasks:
+        for cidx, wtxt in enumerate(citation_fast_chunks(ctext)):
+            chunk_tasks.append((stbl, rkey, cidx, wkey, wtxt))
+
+    print(
+        f"Encoding {len(tasks)} passages ({len(chunk_tasks)} chunks, tier={tier}) into citation_embeddings_fast using {cfg.model_name}...",
+        flush=True,
+    )
+    model = _load_model(config=cfg, local_files_only=True)
+    t0 = time.time()
+    deadline = (t0 + max_minutes * 60.0) if (max_minutes and max_minutes > 0) else None
+    chunk_commit = 2000
+    done = 0
+
+    for i in range(0, len(chunk_tasks), batch_size):
+        if deadline and time.time() >= deadline:
+            print(f"Soft --max-minutes={max_minutes} reached after {done}/{len(chunk_tasks)} chunks; checkpointing.", flush=True)
+            break
+        batch = chunk_tasks[i : i + batch_size]
+        texts = ["passage: " + row[4] for row in batch]
+        with torch.inference_mode():
+            vecs = _encode_text_batch(model, texts, batch_size=batch_size)
+        vecs_f16 = np.asarray(vecs, dtype=np.float16)
+        rows_ins = [
+            (row[0], row[1], row[2], row[3], vecs_f16[j].tobytes())
+            for j, row in enumerate(batch)
+        ]
+        con.executemany(
+            "INSERT OR REPLACE INTO citation_embeddings_fast(source_table, ref_key, chunk_idx, work_key, vec) VALUES (?,?,?,?,?)",
+            rows_ins,
+        )
+        done += len(batch)
+        if done % chunk_commit < batch_size or done == len(chunk_tasks):
+            con.commit()
+            elapsed = time.time() - t0
+            rate = done / max(0.1, elapsed)
+            eta_m = (len(chunk_tasks) - done) / max(0.1, rate) / 60.0
+            print(
+                f"  [cite-fast] {done}/{len(chunk_tasks)} ({done / len(chunk_tasks):.1%}) | {rate:.1f} chunk/s | elapsed {elapsed:.1f}s | ETA {eta_m:.1f}m",
+                flush=True,
+            )
+
+    con.executemany(
+        "INSERT OR REPLACE INTO citation_embedding_meta(key, value) VALUES (?, ?)",
+        [
+            ("model_name", cfg.model_name),
+            ("embed_dim", str(cfg.embed_dim)),
+            ("tier", tier),
+            ("chunk_normal", "150/75"),
+            ("chunk_mega", "180/120"),
+            ("updated_at", datetime.now(timezone.utc).isoformat()),
+        ],
+    )
+    con.commit()
+    con.close()
+    print(f"Completed citation_embeddings_fast checkpoint ({done} chunks) in {time.time() - t0:.1f}s.", flush=True)
+    return 0
+
+
+def cmd_stats_citation_fast() -> int:
+    if not DB_PATH.exists():
+        print(f"Database not found: {DB_PATH}")
+        return 1
+    con = sqlite3.connect(str(DB_PATH))
+    if not has_citation_fast_embeddings(con):
+        print("citation_embeddings_fast table is missing or empty (0 rows).")
+        con.close()
+        return 0
+    tot_chunks = con.execute("SELECT COUNT(*) FROM citation_embeddings_fast").fetchone()[0]
+    tot_refs = con.execute("SELECT COUNT(*) FROM (SELECT DISTINCT source_table, ref_key FROM citation_embeddings_fast)").fetchone()[0]
+    print(f"citation_embeddings_fast: {tot_chunks:,} chunks across {tot_refs:,} unique passages")
+    for tbl, cnt in con.execute("SELECT source_table, COUNT(*) FROM citation_embeddings_fast GROUP BY 1 ORDER BY 2 DESC"):
+        print(f"  {tbl}: {cnt:,} chunks")
+    con.close()
+    return 0
+
+
+_FAST_FULL_CACHE: tuple[str, list[tuple[str, str, int]], Any] | None = None
+
+
+def search_citation_fast_dense(
+    con: sqlite3.Connection,
+    queries_he: list[str],
+    *,
+    ref_prefixes: list[str] | None = None,
+    book_names_he: list[str] | None = None,
+    ext_work_names: list[str] | None = None,
+    top_k: int = 30,
+    min_score: float = 0.0,
+) -> list[tuple[float, str, str, int]]:
+    """
+    Search B1 `citation_embeddings_fast` (`e5-small`), optionally scoped to specific books/works.
+    Pools max cosine across all queries in `queries_he` and chunks per passage.
+    Returns `[(score, source_table, ref_key, best_chunk_idx), ...]`.
+    """
+    global _FAST_FULL_CACHE
+    clean_qs = [q.strip() for q in queries_he if q and q.strip()]
+    if not clean_qs or not has_citation_fast_embeddings(con):
+        return []
+    cfg = config_for_profile("e5-small")
+    np, _torch, _st = _import_ml()
+    qmat = encode_queries(clean_qs, config=cfg)
+
+    scoped_clauses: list[str] = []
+    params: list[str] = []
+    if ref_prefixes:
+        likes = " OR ".join("ref_key LIKE ?" for _ in ref_prefixes)
+        scoped_clauses.append(f"({likes})")
+        params.extend(p if p.endswith("%") else f"{p}%" for p in ref_prefixes)
+    if book_names_he:
+        wkeys = list(dict.fromkeys(normalize_work_key(b) for b in book_names_he if b))
+        if wkeys:
+            ph = ",".join("?" for _ in wkeys)
+            scoped_clauses.append(f"(source_table = 'segments' AND work_key IN ({ph}))")
+            params.extend(wkeys)
+    if ext_work_names:
+        ewkeys = list(dict.fromkeys(normalize_work_key(w) for w in ext_work_names if w))
+        if ewkeys:
+            ph = ",".join("?" for _ in ewkeys)
+            scoped_clauses.append(f"(source_table = 'external_segments' AND work_key IN ({ph}))")
+            params.extend(ewkeys)
+
+    if scoped_clauses:
+        where_sql = " OR ".join(scoped_clauses)
+        rows = con.execute(
+            f"SELECT source_table, ref_key, chunk_idx, vec FROM citation_embeddings_fast WHERE {where_sql}",
+            tuple(params),
+        ).fetchall()
+        if not rows:
+            return []
+        keys = [(r[0], r[1], int(r[2])) for r in rows]
+        mat = np.frombuffer(b"".join(r[3] for r in rows), dtype=np.float16).reshape(len(rows), cfg.embed_dim).astype(np.float32)
+    else:
+        db_key = f"{con.execute('PRAGMA database_list').fetchone()[2] or ''}:fast"
+        if _FAST_FULL_CACHE is None or _FAST_FULL_CACHE[0] != db_key:
+            rows = con.execute("SELECT source_table, ref_key, chunk_idx, vec FROM citation_embeddings_fast").fetchall()
+            if not rows:
+                _FAST_FULL_CACHE = (db_key, [], np.zeros((0, cfg.embed_dim), dtype=np.float32))
+            else:
+                keys = [(r[0], r[1], int(r[2])) for r in rows]
+                mat = np.frombuffer(b"".join(r[3] for r in rows), dtype=np.float16).reshape(len(rows), cfg.embed_dim).astype(np.float32)
+                _FAST_FULL_CACHE = (db_key, keys, mat)
+        _dk, keys, mat = _FAST_FULL_CACHE
+
+    if not keys:
+        return []
+    sims = (mat @ qmat.T).max(axis=1)
+    best: dict[tuple[str, str], tuple[float, int]] = {}
+    for idx, sc_raw in enumerate(sims):
+        sc = float(sc_raw)
+        if sc < min_score:
+            continue
+        stbl, rkey, cidx = keys[idx]
+        pk = (stbl, rkey)
+        if pk not in best or sc > best[pk][0]:
+            best[pk] = (sc, cidx)
+    ranked = sorted(((sc, stbl, rkey, cidx) for (stbl, rkey), (sc, cidx) in best.items()), key=lambda x: -x[0])
+    return ranked[:top_k]
+
+
+def rerank_citation_candidates_ein_mishpat(
+    con: sqlite3.Connection,
+    query_texts: list[str],
+    candidates: list[tuple[str, str, int, str]],
+    *,
+    profile_name: str = DEFAULT_PROFILE_NAME,
+    batch_size: int = 16,
+) -> list[tuple[float, str, str]]:
+    """
+    B2 Lazy On-Demand Reranker using `ein-mishpat` (`sources_of_ruling` vs `document` prompt).
+    `candidates` are `(source_table, ref_key, chunk_idx, text_he)`.
+    Looks up cached vectors in `citation_rerank_cache` (or `passage_embeddings` for chunk 0),
+    encodes only uncached passages on CPU in float32, persists to cache, and returns max
+    cosine per `(source_table, ref_key)` across `query_texts`.
+    """
+    clean_qs = [q.strip() for q in query_texts if q and q.strip()]
+    if not clean_qs or not candidates:
+        return []
+    cfg = config_for_profile(profile_name)
+    np, torch, _st = _import_ml()
+    ensure_citation_rerank_cache(con)
+
+    # Deduplicate candidate keys
+    cand_map: dict[tuple[str, str, int], str] = {}
+    for stbl, rkey, cidx, txt in candidates:
+        cand_map[(stbl, rkey, int(cidx))] = txt
+
+    vec_by_key: dict[tuple[str, str, int], Any] = {}
+    for (stbl, rkey, cidx) in cand_map:
+        row = con.execute(
+            "SELECT vec FROM citation_rerank_cache WHERE model_name=? AND source_table=? AND ref_key=? AND chunk_idx=?",
+            (cfg.model_name, stbl, rkey, cidx),
+        ).fetchone()
+        if row and row[0]:
+            vec_by_key[(stbl, rkey, cidx)] = np.frombuffer(row[0], dtype=np.float16).astype(np.float32)
+
+    # Reuse `passage_embeddings` if same model & chunk_idx == 0
+    has_base_meta = bool(con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='embedding_meta'").fetchone())
+    base_model = ""
+    if has_base_meta:
+        rm = con.execute("SELECT value FROM embedding_meta WHERE key='model_name'").fetchone()
+        base_model = rm[0] if rm else ""
+    if base_model == cfg.model_name and has_embeddings(con):
+        for (stbl, rkey, cidx) in list(cand_map.keys()):
+            if (stbl, rkey, cidx) in vec_by_key or cidx != 0:
+                continue
+            row = con.execute(
+                "SELECT vec FROM passage_embeddings WHERE source_table=? AND ref_key=?",
+                (stbl, rkey),
+            ).fetchone()
+            if row and row[0] and len(row[0]) == cfg.embed_dim * 2:
+                vec_by_key[(stbl, rkey, cidx)] = np.frombuffer(row[0], dtype=np.float16).astype(np.float32)
+
+    uncached = [(k, clean_passage_text(txt, max_chars=1400, strip_boilerplate=False)) for k, txt in cand_map.items() if k not in vec_by_key]
+    uncached = [(k, t) for k, t in uncached if t]
+    if uncached:
+        uncached.sort(key=lambda x: len(x[1]))
+        global _CACHED_MODEL, _CACHED_MODEL_KEY
+        if _CACHED_MODEL is None or _CACHED_MODEL_KEY != cfg.model_name:
+            _CACHED_MODEL = _load_model(config=cfg, local_files_only=True)
+            _CACHED_MODEL_KEY = cfg.model_name
+        p_name = _resolve_prompt_name(_CACHED_MODEL, prompt_kind="document") if not cfg.use_e5_prefix else None
+        t0 = time.time()
+        print(f"Lazy reranker ({cfg.model_name}): encoding {len(uncached)} uncached candidate(s)...", flush=True)
+        for i in range(0, len(uncached), batch_size):
+            batch = uncached[i : i + batch_size]
+            texts = [("passage: " + t) if cfg.use_e5_prefix else t for _, t in batch]
+            with torch.inference_mode():
+                vecs = _encode_text_batch(_CACHED_MODEL, texts, batch_size=batch_size, prompt_name=p_name)
+            vecs_f32 = np.asarray(vecs, dtype=np.float32)
+            vecs_f16 = vecs_f32.astype(np.float16)
+            ins_rows = []
+            for j, (ckey, _) in enumerate(batch):
+                vec_by_key[ckey] = vecs_f32[j]
+                ins_rows.append((cfg.model_name, ckey[0], ckey[1], ckey[2], vecs_f16[j].tobytes()))
+            con.executemany(
+                "INSERT OR REPLACE INTO citation_rerank_cache(model_name, source_table, ref_key, chunk_idx, vec) VALUES (?,?,?,?,?)",
+                ins_rows,
+            )
+            if ((i + len(batch)) % max(64, batch_size * 4) < batch_size) or (i + len(batch) == len(uncached)):
+                con.commit()
+                elapsed = time.time() - t0
+                rate = (i + len(batch)) / max(0.1, elapsed)
+                print(
+                    f"  [rerank-cache] {i + len(batch)}/{len(uncached)} | {rate:.2f} pass/s | elapsed {elapsed:.1f}s",
+                    flush=True,
+                )
+
+    qmat = encode_queries(clean_qs, config=cfg, prompt_kind="sources")
+    active_keys = [k for k in cand_map if k in vec_by_key]
+    if not active_keys:
+        return []
+    cmat = np.stack([vec_by_key[k] for k in active_keys])
+    sims = (cmat @ qmat.T).max(axis=1)
+    best: dict[tuple[str, str], float] = {}
+    for idx, sc_raw in enumerate(sims):
+        sc = float(sc_raw)
+        stbl, rkey, _cidx = active_keys[idx]
+        pk = (stbl, rkey)
+        if pk not in best or sc > best[pk]:
+            best[pk] = sc
+    return sorted(((sc, stbl, rkey) for (stbl, rkey), sc in best.items()), key=lambda x: -x[0])
 
 
 def search_shem_mishmuel_dense(
@@ -1582,11 +2190,14 @@ def main() -> int:
     grp.add_argument("--download-model", action="store_true", help="Download configured embedding model (needs network)")
     grp.add_argument("--build", action="store_true", help="Encode unembedded SQLite passages using local HF cache")
     grp.add_argument("--build-citation-works", action="store_true", help="Encode 100% of priority citation works & chunked passages")
+    grp.add_argument("--build-citation-fast", action="store_true", help="Build fast B1 e5-small citation index (`citation_embeddings_fast`)")
+    grp.add_argument("--stats-citation-fast", action="store_true", help="Show `citation_embeddings_fast` row statistics")
     grp.add_argument("--rebuild", action="store_true", help="Rebuild all passage_embeddings & sliding-window chunks cleanly")
     grp.add_argument("--recompute-centroids", action="store_true", help="Recompute stream_centroids from existing passage_embeddings")
     grp.add_argument("--sync-meta", action="store_true", help="Write/update embedding_meta in existing SQLite DB without re-encoding")
     grp.add_argument("--stats", action="store_true", help="Show passage_embeddings row statistics")
     ap.add_argument("--profile", default=DEFAULT_PROFILE_NAME, choices=sorted(MODEL_PROFILES.keys()), help="Embedding model profile")
+    ap.add_argument("--citation-tier", default="unresolved", choices=("unresolved", "core"), help="Scope for --build-citation-fast")
     ap.add_argument("--include-citation-works", action="store_true", help="With --build, also encode priority citation works")
     ap.add_argument("--no-zohar", action="store_true", help="Exclude main Zohar when running --build-citation-works")
     ap.add_argument("--batch-size", type=int, default=64)
@@ -1600,6 +2211,14 @@ def main() -> int:
         return cmd_download_model(config=cfg)
     if args.sync_meta:
         return cmd_sync_meta(config=cfg)
+    if args.build_citation_fast:
+        return cmd_build_citation_fast(
+            tier=args.citation_tier,
+            batch_size=max(32, args.batch_size),
+            max_minutes=(args.max_minutes if args.max_minutes > 0 else None),
+        )
+    if args.stats_citation_fast:
+        return cmd_stats_citation_fast()
     if args.build_citation_works:
         return cmd_build_citation_works(batch_size=max(64, args.batch_size), include_zohar=not args.no_zohar, config=cfg)
     if args.build or args.rebuild:
