@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import sqlite3
 import sys
@@ -52,9 +53,9 @@ MODEL_PROFILES: dict[str, dict[str, Any]] = {
     "ein-mishpat-ai-1.7b": {
         "model_name": "ai-arie/ein-mishpat-ai-1.7b",
         "embed_dim": 2048,
-        "max_seq_length": 512,
-        "chunk_words": 220,
-        "chunk_stride": 80,
+        "max_seq_length": 320,
+        "chunk_words": 320,
+        "chunk_stride": 320,
         "schema_version": "2",
         "use_e5_prefix": False,
         "prompt_map": {
@@ -88,7 +89,7 @@ MODEL_PROFILES: dict[str, dict[str, Any]] = {
         "prompt_map": {},
     },
 }
-DEFAULT_PROFILE_NAME = "ein-mishpat-ai-0.6b"
+DEFAULT_PROFILE_NAME = "ein-mishpat-ai-1.7b"
 MODEL_NAME = MODEL_PROFILES[DEFAULT_PROFILE_NAME]["model_name"]
 EMBED_DIM = int(MODEL_PROFILES[DEFAULT_PROFILE_NAME]["embed_dim"])
 
@@ -478,6 +479,7 @@ def _select_passages_to_encode(
     con: sqlite3.Connection,
     max_ext_per_work: int = 1200,
     max_chars: int = 1350,
+    budget_tier: str = "full",
 ) -> list[tuple[str, str, str, str, str]]:
     """
     Return balanced, co-citation-prioritized list of `(source_table, ref_key, stream, work_key, clean_text)`
@@ -514,29 +516,54 @@ def _select_passages_to_encode(
     cocite_freq = dict(
         con.execute("SELECT target_ref, COUNT(*) FROM cocitations GROUP BY target_ref").fetchall()
     )
-    seg_stream_budgets: dict[str, int] = {
-        "sochatchov_avnei_nezer": 1500,
-        "kotzk_gur_peshischa": 1500,
-        "izhbitz_radzin_lublin": 2000,
-        "maharal": 3500,
-        "classic_chassidus": 3500,
-        "parshanut_aggadah": 4000,
-        "lomdus_halacha": 2500,
-        "kabbalah_rishonim": 3000,
-        "mussar_machshavah": 2500,
-        "intra_shem_mishmuel": 0,  # Already 100% covered in shem_mishmuel_corpus
-    }
-    seg_work_caps: dict[str, int] = {
-        "sochatchov_avnei_nezer": 1000,
-        "kotzk_gur_peshischa": 900,
-        "izhbitz_radzin_lublin": 900,
-        "maharal": 600,
-        "classic_chassidus": 350,
-        "parshanut_aggadah": 300,
-        "lomdus_halacha": 250,
-        "kabbalah_rishonim": 220,
-        "mussar_machshavah": 350,
-    }
+    if budget_tier == "core":
+        seg_stream_budgets = {
+            "sochatchov_avnei_nezer": 500,
+            "kotzk_gur_peshischa": 700,
+            "izhbitz_radzin_lublin": 700,
+            "classic_chassidus": 850,
+            "maharal": 700,
+            "parshanut_aggadah": 550,
+            "kabbalah_rishonim": 500,
+            "lomdus_halacha": 300,
+            "mussar_machshavah": 300,
+            "intra_shem_mishmuel": 0,
+        }
+        seg_work_caps = {
+            "sochatchov_avnei_nezer": 500,
+            "kotzk_gur_peshischa": 450,
+            "izhbitz_radzin_lublin": 450,
+            "maharal": 220,
+            "classic_chassidus": 140,
+            "parshanut_aggadah": 120,
+            "lomdus_halacha": 100,
+            "kabbalah_rishonim": 100,
+            "mussar_machshavah": 150,
+        }
+    else:
+        seg_stream_budgets = {
+            "sochatchov_avnei_nezer": 1500,
+            "kotzk_gur_peshischa": 1500,
+            "izhbitz_radzin_lublin": 2000,
+            "maharal": 3500,
+            "classic_chassidus": 3500,
+            "parshanut_aggadah": 4000,
+            "lomdus_halacha": 2500,
+            "kabbalah_rishonim": 3000,
+            "mussar_machshavah": 2500,
+            "intra_shem_mishmuel": 0,  # Already 100% covered in shem_mishmuel_corpus
+        }
+        seg_work_caps = {
+            "sochatchov_avnei_nezer": 1000,
+            "kotzk_gur_peshischa": 900,
+            "izhbitz_radzin_lublin": 900,
+            "maharal": 600,
+            "classic_chassidus": 350,
+            "parshanut_aggadah": 300,
+            "lomdus_halacha": 250,
+            "kabbalah_rishonim": 220,
+            "mussar_machshavah": 350,
+        }
     seg_rows = con.execute(
         """SELECT sefaria_ref, book_he, category, intellectual_stream, word_count, he_text
            FROM segments
@@ -586,28 +613,52 @@ def _select_passages_to_encode(
     ).fetchall()
     ext_rows.sort(key=lambda r: (prov_rank.get(r[1], 9), -r[3], r[0]))
 
-    ext_stream_budgets: dict[str, int] = {
-        "sochatchov_avnei_nezer": 2400,
-        "kotzk_gur_peshischa": 1500,
-        "lomdus_halacha": 1200,
-        "classic_chassidus": 1500,
-        "kabbalah_rishonim": 600,
-        "mussar_machshavah": 500,
-        "parshanut_aggadah": 400,
-        "maharal": 400,
-        "izhbitz_radzin_lublin": 1200,
-    }
-    ext_work_caps: dict[str, int] = {
-        "sochatchov_avnei_nezer": min(max_ext_per_work, 1200),
-        "kotzk_gur_peshischa": min(max_ext_per_work, 550),
-        "lomdus_halacha": min(max_ext_per_work, 400),
-        "classic_chassidus": min(max_ext_per_work, 300),
-        "kabbalah_rishonim": min(max_ext_per_work, 250),
-        "mussar_machshavah": min(max_ext_per_work, 400),
-        "parshanut_aggadah": min(max_ext_per_work, 400),
-        "maharal": min(max_ext_per_work, 400),
-        "izhbitz_radzin_lublin": min(max_ext_per_work, 300),
-    }
+    if budget_tier == "core":
+        ext_stream_budgets = {
+            "sochatchov_avnei_nezer": 650,
+            "kotzk_gur_peshischa": 420,
+            "izhbitz_radzin_lublin": 330,
+            "classic_chassidus": 420,
+            "lomdus_halacha": 130,
+            "kabbalah_rishonim": 100,
+            "mussar_machshavah": 50,
+            "maharal": 50,
+            "parshanut_aggadah": 50,
+        }
+        ext_work_caps = {
+            "sochatchov_avnei_nezer": min(max_ext_per_work, 350),
+            "kotzk_gur_peshischa": min(max_ext_per_work, 220),
+            "izhbitz_radzin_lublin": min(max_ext_per_work, 180),
+            "classic_chassidus": min(max_ext_per_work, 140),
+            "lomdus_halacha": min(max_ext_per_work, 100),
+            "kabbalah_rishonim": min(max_ext_per_work, 100),
+            "mussar_machshavah": min(max_ext_per_work, 100),
+            "parshanut_aggadah": min(max_ext_per_work, 100),
+            "maharal": min(max_ext_per_work, 100),
+        }
+    else:
+        ext_stream_budgets = {
+            "sochatchov_avnei_nezer": 2400,
+            "kotzk_gur_peshischa": 1500,
+            "lomdus_halacha": 1200,
+            "classic_chassidus": 1500,
+            "kabbalah_rishonim": 600,
+            "mussar_machshavah": 500,
+            "parshanut_aggadah": 400,
+            "maharal": 400,
+            "izhbitz_radzin_lublin": 1200,
+        }
+        ext_work_caps = {
+            "sochatchov_avnei_nezer": min(max_ext_per_work, 1200),
+            "kotzk_gur_peshischa": min(max_ext_per_work, 550),
+            "lomdus_halacha": min(max_ext_per_work, 400),
+            "classic_chassidus": min(max_ext_per_work, 300),
+            "kabbalah_rishonim": min(max_ext_per_work, 250),
+            "mussar_machshavah": min(max_ext_per_work, 400),
+            "parshanut_aggadah": min(max_ext_per_work, 400),
+            "maharal": min(max_ext_per_work, 400),
+            "izhbitz_radzin_lublin": min(max_ext_per_work, 300),
+        }
 
     seen_ext_dedup: set[tuple[str, str]] = set()
     ext_stream_cnts: dict[str, int] = {}
@@ -642,6 +693,43 @@ def _select_passages_to_encode(
             continue
         tasks.append(("external_segments", ext_ref, stream, w_key, ct))
 
+    if budget_tier == "core":
+        stream_order = (
+            "intra_shem_mishmuel",
+            "sochatchov_avnei_nezer",
+            "kotzk_gur_peshischa",
+            "izhbitz_radzin_lublin",
+            "classic_chassidus",
+            "maharal",
+            "parshanut_aggadah",
+            "kabbalah_rishonim",
+            "lomdus_halacha",
+            "mussar_machshavah",
+        )
+        by_stream: dict[str, list[tuple[str, str, str, str, str]]] = {}
+        for row in tasks:
+            by_stream.setdefault(row[2], []).append(row)
+        for st_list in by_stream.values():
+            st_list.sort(key=lambda r: len(r[4]))
+        ordered_streams = [s for s in stream_order if s in by_stream] + sorted(
+            s for s in by_stream if s not in stream_order
+        )
+        interleaved: list[tuple[str, str, str, str, str]] = []
+        offsets = {s: 0 for s in ordered_streams}
+        batch_slice = 16
+        while True:
+            progressed = False
+            for s in ordered_streams:
+                pos = offsets[s]
+                lst = by_stream[s]
+                if pos < len(lst):
+                    interleaved.extend(lst[pos : pos + batch_slice])
+                    offsets[s] = pos + batch_slice
+                    progressed = True
+            if not progressed:
+                break
+        return interleaved
+
     tasks.sort(key=lambda r: len(r[4]))
     return tasks
 
@@ -651,8 +739,11 @@ def _load_model(
     local_files_only: bool = True,
 ) -> Any:
     _np, torch, SentenceTransformer = _import_ml()
-    torch.set_num_threads(max(1, min(14, torch.get_num_threads())))
-    model = SentenceTransformer(config.model_name, device="cpu", local_files_only=local_files_only)
+    torch.set_num_threads(max(1, min(16, os.cpu_count() or 14)))
+    load_kw: dict[str, Any] = {"device": "cpu", "local_files_only": local_files_only}
+    if not config.use_e5_prefix:
+        load_kw["model_kwargs"] = {"dtype": torch.float32}
+    model = SentenceTransformer(config.model_name, **load_kw)
     model.max_seq_length = config.max_seq_length
     prompts = getattr(model, "prompts", None)
     if isinstance(prompts, dict) and prompts:
@@ -777,6 +868,8 @@ def cmd_build(
     max_ext_per_work: int = 1200,
     rebuild: bool = False,
     config: EmbeddingSearchConfig = DEFAULT_CONFIG,
+    budget_tier: str = "full",
+    max_minutes: float = 0.0,
 ) -> int:
     if not DB_PATH.exists():
         raise FileNotFoundError(f"Missing SQLite database: {DB_PATH}")
@@ -792,8 +885,13 @@ def cmd_build(
         con.execute("DELETE FROM embedding_meta")
         con.commit()
 
-    max_chars_val = 1400 if config.max_seq_length >= 512 else 720
-    tasks = _select_passages_to_encode(con, max_ext_per_work=max_ext_per_work, max_chars=max_chars_val)
+    max_chars_val = 760 if config.max_seq_length <= 320 else (1400 if config.max_seq_length >= 512 else 720)
+    tasks = _select_passages_to_encode(
+        con,
+        max_ext_per_work=max_ext_per_work,
+        max_chars=max_chars_val,
+        budget_tier=budget_tier,
+    )
     if not tasks:
         print("All eligible passages already embedded in passage_embeddings.", flush=True)
         compute_stream_centroids(con, config=config)
@@ -802,8 +900,9 @@ def cmd_build(
         return 0
 
     print(
-        f"Encoding {len(tasks)} unembedded passages using {config.model_name} "
-        f"(dim={config.embed_dim}, batch_size={batch_size}, max_seq_length={config.max_seq_length})...",
+        f"Encoding {len(tasks)} unembedded passages ({budget_tier} tier) using {config.model_name} "
+        f"(dim={config.embed_dim}, batch_size={batch_size}, max_seq_length={config.max_seq_length}, "
+        f"max_chars={max_chars_val}, max_minutes={max_minutes or 'unlimited'})...",
         flush=True,
     )
     model = _load_model(config=config, local_files_only=True)
@@ -818,9 +917,16 @@ def cmd_build(
     write_embedding_meta(con, config=config, detected_dim=config.embed_dim)
     p_doc = _resolve_prompt_name(model, prompt_kind="document") if not config.use_e5_prefix else None
     t0 = time.time()
-    chunk_commit = 1500
+    chunk_commit = 256 if config.embed_dim >= 1024 else 1500
     done = 0
     for i in range(0, len(chunk_tasks), batch_size):
+        if max_minutes > 0 and ((time.time() - t0) / 60.0) >= max_minutes:
+            print(
+                f"Reached --max-minutes={max_minutes:.1f} wall-clock cutoff at {done}/{len(chunk_tasks)} chunks; "
+                "committing clean checkpoint and computing stream centroids.",
+                flush=True,
+            )
+            break
         batch = chunk_tasks[i : i + batch_size]
         texts = [("passage: " + row[5]) if config.use_e5_prefix else row[5] for row in batch]
         with torch.inference_mode():
@@ -1485,6 +1591,8 @@ def main() -> int:
     ap.add_argument("--no-zohar", action="store_true", help="Exclude main Zohar when running --build-citation-works")
     ap.add_argument("--batch-size", type=int, default=64)
     ap.add_argument("--max-ext-per-work", type=int, default=1200)
+    ap.add_argument("--budget-tier", default="full", choices=("full", "core"), help="Passage stream budget tier")
+    ap.add_argument("--max-minutes", type=float, default=0.0, help="Optional soft wall-clock cutoff (minutes) for --build/--rebuild")
     args = ap.parse_args()
 
     cfg = config_for_profile(args.profile)
@@ -1495,7 +1603,14 @@ def main() -> int:
     if args.build_citation_works:
         return cmd_build_citation_works(batch_size=max(64, args.batch_size), include_zohar=not args.no_zohar, config=cfg)
     if args.build or args.rebuild:
-        rc = cmd_build(batch_size=args.batch_size, max_ext_per_work=args.max_ext_per_work, rebuild=args.rebuild, config=cfg)
+        rc = cmd_build(
+            batch_size=args.batch_size,
+            max_ext_per_work=args.max_ext_per_work,
+            rebuild=args.rebuild,
+            config=cfg,
+            budget_tier=args.budget_tier,
+            max_minutes=args.max_minutes,
+        )
         if rc == 0 and args.include_citation_works:
             rc = cmd_build_citation_works(batch_size=max(64, args.batch_size), include_zohar=not args.no_zohar, config=cfg)
         return rc

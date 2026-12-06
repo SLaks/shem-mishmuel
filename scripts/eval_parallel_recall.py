@@ -293,13 +293,17 @@ def evaluate_recall(
         out_pools=raw_pools,
     )
 
+    import semantic_embeddings as se  # noqa: E402
+
     emb_info = {"model_name": "none", "embed_dim": 0}
     if DB_PATH.exists():
-        with sqlite3.connect(str(DB_PATH)) as con:
-            if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='embedding_meta'").fetchone():
-                row = con.execute("SELECT model_name, embed_dim FROM embedding_meta LIMIT 1").fetchone()
-                if row:
-                    emb_info = {"model_name": str(row[0]), "embed_dim": int(row[1])}
+        con = sqlite3.connect(str(DB_PATH))
+        try:
+            cfg = se.get_db_embedding_config(con) if use_dense and se.has_embeddings(con) else None
+            if cfg is not None:
+                emb_info = {"model_name": cfg.model_name, "embed_dim": int(cfg.embed_dim)}
+        finally:
+            con.close()
 
     eval_rows: list[dict[str, Any]] = []
     for case in override_cases + parallel_cases + masked_cases:
