@@ -73,6 +73,10 @@ NON_CLASSICAL_BLACKLIST: tuple[str, ...] = (
     "talks of yeshayahu leibowitz",
     "peninei halakhah",
     "reggio on torah",
+    "steinsaltz",
+    "ביאור שטיינזלץ",
+    "ohr layesharim",
+    "sichot avodat levi",
 )
 
 CORPUS_META: dict[str, tuple[str, int]] = {

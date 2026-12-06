@@ -35,14 +35,16 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import hebrew_ref_resolver as hrr  # noqa: E402
+from smlib.audits_store import LEGACY_MONOLITHIC_FILENAME, build_sharded_audit_writes, load_audits_doc  # noqa: E402
 from smlib.blind import gate  # noqa: E402
+from smlib.catalog import SECTION_META_BY_ID  # noqa: E402
 from smlib.corpus_commit import commit_corpus_files, rebuild_sources_index  # noqa: E402
 from smlib.hebrew_text import norm_search_consonants  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
 SOURCES_PATH = DATA_DIR / "indexes" / "sources.json"
-AUDITS_PATH = DATA_DIR / "audits" / "audits.json"
+AUDITS_DIR = DATA_DIR / "audits"
 MANIFEST_PATH = DATA_DIR / "manifest.json"
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 
@@ -196,7 +198,7 @@ def main() -> int:
     conn.close()
 
     # Load audits & update the 4 replaced -fts audits
-    audits_doc = json.loads(AUDITS_PATH.read_text(encoding="utf-8"))
+    audits_doc = load_audits_doc(AUDITS_DIR, root=ROOT)
     audits_by_id = {a["audit_id"]: a for a in audits_doc["audits"]}
     updated_audits = 0
     for cid, (new_sref, _, _, _, _) in repl_data.items():
@@ -296,13 +298,28 @@ def main() -> int:
     manifest_doc = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     manifest_doc["generated_at"] = datetime.now(timezone.utc).isoformat()
     manifest_doc["verification_summary"]["local_db_indexed_segments"] = total_sqlite
+    eps = manifest_doc.setdefault("entrypoints", {})
+    eps["audits"] = "data/audits/index.json"
+    eps["audits_shard_pattern"] = "data/audits/{section_id}.json"
+    eps["audits_global"] = "data/audits/global.json"
+
+    audit_writes = build_sharded_audit_writes(
+        list(audits_doc.get("audits") or []),
+        schema_version=str(audits_doc.get("schema_version") or "1.0.0"),
+        audits_dir=AUDITS_DIR,
+        root=ROOT,
+        known_sections=set(SECTION_META_BY_ID.keys()),
+    )
 
     commit_corpus_files(
         shard_writes=changed_shard_writes,
-        index_writes=[(AUDITS_PATH, audits_doc), (SOURCES_PATH, sources_doc)],
+        index_writes=[*audit_writes.items(), (SOURCES_PATH, sources_doc)],
         manifest_write=(MANIFEST_PATH, manifest_doc),
         stage="repair_citation_labels",
     )
+    legacy_monolith = AUDITS_DIR / LEGACY_MONOLITHIC_FILENAME
+    if legacy_monolith.exists():
+        legacy_monolith.unlink()
 
     print(f"\nRepair summary across {len(shard_docs)} shards (+ {updated_audits} audits):")
     for k, v in stats.items():

@@ -649,25 +649,36 @@ def index_all_phase() -> None:
     con.execute("PRAGMA journal_mode=WAL")
     con.execute("PRAGMA synchronous=NORMAL")
 
-    # 1. Remove polluted Chiddushei Agadot Gemara rows and Tikkunei Zohar fallback Zohar rows
-    zohar_purged = ftr.purge_polluted_zohar_rows(con)
+    # 1. Remove polluted Sefaria fallback / blacklisted rows (Steinsaltz, Tikkunei Zohar, Chiddushei Ag*)
+    zohar_purged = ftr.purge_polluted_sefaria_rows(con)
     if zohar_purged:
-        safe_print(f"[cleanup] Purged {zohar_purged} polluted Zohar rows (Tikkunei Zohar fallback).")
+        safe_print(f"[cleanup] Purged {zohar_purged} polluted/blacklisted Sefaria rows.")
     polluted = con.execute(
         "SELECT sefaria_ref FROM segments WHERE sefaria_ref LIKE 'Chiddushei Ag%' AND book_he IN ('שבת', 'נדה')"
     ).fetchall()
     if polluted:
         p_refs = [r[0] for r in polluted]
-        for pr in p_refs:
-            con.execute("DELETE FROM segments WHERE sefaria_ref = ?", (pr,))
-            con.execute("DELETE FROM segments_fts WHERE sefaria_ref = ?", (pr,))
-            con.execute("DELETE FROM seg_he_refs WHERE sefaria_ref = ?", (pr,))
+        p_set = set(p_refs)
+        con.execute("DROP TABLE IF EXISTS _polluted_refs")
+        con.execute("CREATE TEMP TABLE _polluted_refs(ref TEXT PRIMARY KEY)")
+        con.executemany("INSERT OR IGNORE INTO _polluted_refs(ref) VALUES (?)", [(pr,) for pr in p_refs])
+        con.execute("DELETE FROM segments WHERE sefaria_ref IN (SELECT ref FROM _polluted_refs)")
+        con.execute("DELETE FROM seg_he_refs WHERE sefaria_ref IN (SELECT ref FROM _polluted_refs)")
+        bad_rowids = [
+            (rid,)
+            for rid, sr in con.execute("SELECT rowid, sefaria_ref FROM segments_fts").fetchall()
+            if sr in p_set
+        ]
+        if bad_rowids:
+            con.executemany("DELETE FROM segments_fts WHERE rowid = ?", bad_rowids)
+        con.execute("DROP TABLE IF EXISTS _polluted_refs")
+        con.commit()
         safe_print(f"[cleanup] Removed {len(p_refs)} polluted Gemara-fallback rows under Chiddushei Ag* refs.")
 
     existing_seg_refs = {r[0] for r in con.execute("SELECT sefaria_ref FROM segments")}
     existing_fts_refs = {r[0] for r in con.execute("SELECT sefaria_ref FROM segments_fts")}
 
-    # 2. Re-classify existing `segments.intellectual_stream` across all 9 schema enums
+    # 2. Re-classify existing `segments.intellectual_stream` across all 10 schema enums
     reclass_updates: list[tuple[str, str, str]] = []
     for sref, old_stream, old_bk, old_cat in con.execute(
         "SELECT sefaria_ref, intellectual_stream, book_he, category FROM segments"
@@ -680,6 +691,12 @@ def index_all_phase() -> None:
             "UPDATE segments SET intellectual_stream = ?, stream_label_he = ? WHERE sefaria_ref = ?",
             reclass_updates,
         )
+        for tbl in ("passage_embeddings", "passage_embeddings_chunks"):
+            if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (tbl,)).fetchone():
+                con.executemany(
+                    f"UPDATE {tbl} SET stream = ? WHERE source_table = 'segments' AND ref_key = ?",
+                    [(nst, sref) for nst, _nlbl, sref in reclass_updates],
+                )
         safe_print(f"[reclassify] Updated intellectual_stream on {len(reclass_updates)} existing segments.")
 
     # 3. Index cached cocitations + their target texts
@@ -848,6 +865,9 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Expand parallel Sefaria & 9-volume Shem MiShmuel corpus in SQLite")
     ap.add_argument("--fetch", action="store_true", help="Fetch uncached Sefaria cocitations, parallel works, and 68 Shem MiShmuel nodes (requires network)")
     ap.add_argument("--index", action="store_true", help="Index cached raw JSONs into local_db/sefaria.sqlite (sandbox-safe)")
+    ap.add_argument("--fetch-export", action="store_true", help="Fetch Sefaria-Export GCS works, links*.csv, and topic graphs")
+    ap.add_argument("--index-export", action="store_true", help="Index cached Sefaria-Export GCS works/links/topics into SQLite")
+    ap.add_argument("--coverage-report", action="store_true", help="Write local_db/corpus_coverage.json")
     ap.add_argument("--dry-run", action="store_true", help="Print fetch plan counts without making network requests")
     ap.add_argument("--only-cocitations", action="store_true")
     ap.add_argument("--only-works", action="store_true")
@@ -855,8 +875,8 @@ def main() -> int:
     ap.add_argument("--only-liturgy", action="store_true")
     args = ap.parse_args()
 
-    if not args.fetch and not args.index:
-        ap.error("Specify --fetch and/or --index")
+    if not any([args.fetch, args.index, args.fetch_export, args.index_export, args.coverage_report]):
+        ap.error("Specify --fetch, --index, --fetch-export, --index-export, and/or --coverage-report")
 
     run_all = not (args.only_cocitations or args.only_works or args.only_shem_mishmuel or args.only_liturgy)
     if args.fetch:
@@ -871,6 +891,19 @@ def main() -> int:
 
     if args.index and not args.dry_run:
         index_all_phase()
+
+    if args.fetch_export:
+        import sefaria_export_ingester as sei
+
+        sei.fetch_export_phase(dry_run=args.dry_run)
+    if args.index_export and not args.dry_run:
+        import sefaria_export_ingester as sei
+
+        sei.index_export_phase()
+    if args.coverage_report and not args.dry_run:
+        import sefaria_export_ingester as sei
+
+        sei.write_coverage_report()
     return 0
 
 

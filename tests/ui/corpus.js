@@ -13,7 +13,13 @@ export const themes = readJson("data/themes.json");
 export const topics = readJson("data/indexes/topics.json");
 export const sources = readJson("data/indexes/sources.json");
 export const graph = readJson("data/indexes/graph.json");
-export const auditsDoc = readJson(manifest.entrypoints.audits);
+const rawAuditsEntry = readJson(manifest.entrypoints.audits);
+export const auditsDoc = Array.isArray(rawAuditsEntry?.audits)
+  ? rawAuditsEntry
+  : {
+      schema_version: rawAuditsEntry?.schema_version || "1.0.0",
+      audits: (rawAuditsEntry?.files || []).flatMap((rel) => readJson(rel).audits || []),
+    };
 export const unresolvedDoc = readJson(manifest.entrypoints.unresolved_sources);
 
 export const flatToc = [];

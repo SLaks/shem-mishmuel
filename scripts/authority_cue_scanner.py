@@ -37,6 +37,7 @@ import rashei_tevos_resolver as rtr  # noqa: E402
 import repair_nikud_and_homographs as rnh  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402
+from smlib.audits_store import load_audits_doc  # noqa: E402
 from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
 from smlib.blind import enforce_canary_gate  # noqa: E402
 from smlib.catalog import classify_citation_usage  # noqa: E402
@@ -48,7 +49,7 @@ SHARDS_DIR = DATA_DIR / "maamarim"
 TOC_PATH = DATA_DIR / "toc.json"
 SOURCES_PATH = DATA_DIR / "indexes" / "sources.json"
 UNRES_PATH = DATA_DIR / "unresolved_sources.json"
-AUDITS_PATH = DATA_DIR / "audits" / "audits.json"
+AUDITS_DIR = DATA_DIR / "audits"
 MANIFEST_PATH = DATA_DIR / "manifest.json"
 
 LOCAL_DB = ROOT / "local_db"
@@ -1022,7 +1023,7 @@ def merge_cue_rescan(run_dir: Path) -> int:
     shard_docs = {mid: doc for mid, (_sp, doc) in shards.items()}
     shard_paths = {mid: sp for mid, (sp, _doc) in shards.items()}
 
-    audits_doc = json.loads(AUDITS_PATH.read_text(encoding="utf-8"))
+    audits_doc = load_audits_doc(AUDITS_DIR, root=ROOT)
     audits_by_id = {a["audit_id"]: a for a in audits_doc["audits"]}
 
     con = sqlite3.connect(str(SQLITE_PATH))

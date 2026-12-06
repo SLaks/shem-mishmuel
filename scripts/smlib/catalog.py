@@ -556,6 +556,7 @@ STREAM_LABELS_HE: dict[str, str] = {
     "classic_chassidus": 'חסידות קלאסית וחב"ד',
     "maharal": 'תורת המהר"ל מפראג',
     "kabbalah_rishonim": "קבלה, ראשונים ומחשבה",
+    "mussar_machshavah": "מוסר ומחשבה",
     "parshanut_aggadah": "פרשנות המקרא ואגדתא",
     "lomdus_halacha": "למדנות והלכה",
     "intra_shem_mishmuel": "שם משמואל במקומות אחרים",
@@ -569,14 +570,16 @@ STREAM_PREFIX_RULES: list[tuple[str, str, str, str, str]] = [
     ("Avnei Nezer", "sochatchov_avnei_nezer", "אבני נזר", "רבי אברהם בורנשטיין מסוכטשוב", "acharonim_chassidus"),
     ("Eglei Tal", "sochatchov_avnei_nezer", "אגלי טל", "רבי אברהם בורנשטיין מסוכטשוב", "acharonim_chassidus"),
     # Kotzk / Gur / Peshischa
+    ("Sefat Emet on ", "kotzk_gur_peshischa", "שפת אמת על הש\"ס", "רבי יהודה אריה ליב אלתר מגור", "acharonim_chassidus"),
     ("Sefat Emet", "kotzk_gur_peshischa", "שפת אמת", "רבי יהודה אריה ליב אלתר מגור", "acharonim_chassidus"),
     ("Chiddushei HaRim", "kotzk_gur_peshischa", 'חידושי הרי"ם', "רבי יצחק מאיר אלתר מגור", "acharonim_chassidus"),
     ("Chidushei HaRim", "kotzk_gur_peshischa", 'חידושי הרי"ם', "רבי יצחק מאיר אלתר מגור", "acharonim_chassidus"),
     ("Kol Simchah", "kotzk_gur_peshischa", "קול שמחה", "רבי שמחה בונם מפשיסחא", "acharonim_chassidus"),
+    ("Emet VeEmunah", "kotzk_gur_peshischa", "אמת ואמונה", "רבי מנחם מנדל מקוצק", "acharonim_chassidus"),
     ("Amud HaEmet", "kotzk_gur_peshischa", "עמוד האמת", "רבי מנחם מנדל מקוצק", "acharonim_chassidus"),
     ("Siach Sarfei Kodesh", "kotzk_gur_peshischa", "שיח שרפי קודש", "בית קוצק ופשיסחא", "acharonim_chassidus"),
     ("Ramatayim Tzofim", "kotzk_gur_peshischa", "רמתיים צופים", "בית פשיסחא", "acharonim_chassidus"),
-    # Izbica / Radzin / Lublin
+    # Izbica / Radzin / Lublin & Kozhnitz
     ("Mei HaShiloach", "izhbitz_radzin_lublin", "מי השילוח", "רבי מרדכי יוסף ליינר מאיזביצה", "acharonim_chassidus"),
     ("Beit Yaakov on Torah", "izhbitz_radzin_lublin", "בית יעקב", "רבי יעקב ליינר מאיזביצא", "acharonim_chassidus"),
     ("Peri Tzadik", "izhbitz_radzin_lublin", "פרי צדיק", "רבי צדוק הכהן מלובלין", "acharonim_chassidus"),
@@ -591,10 +594,15 @@ STREAM_PREFIX_RULES: list[tuple[str, str, str, str, str]] = [
     ("Yisrael Kedoshim", "izhbitz_radzin_lublin", "ישראל קדושים", "רבי צדוק הכהן מלובלין", "acharonim_chassidus"),
     ("Kometz HaMinchah", "izhbitz_radzin_lublin", "קומץ המנחה", "רבי צדוק הכהן מלובלין", "acharonim_chassidus"),
     ("Ohr Zarua LaTzadik", "izhbitz_radzin_lublin", "אור זרוע לצדיק", "רבי צדוק הכהן מלובלין", "acharonim_chassidus"),
+    ("Divrei Chalomot", "izhbitz_radzin_lublin", "דברי חלומות", "רבי צדוק הכהן מלובלין", "acharonim_chassidus"),
+    ("Poked Akarim", "izhbitz_radzin_lublin", "פוקד עקרים", "רבי צדוק הכהן מלובלין", "acharonim_chassidus"),
+    ("Avodat Yisrael", "izhbitz_radzin_lublin", "עבודת ישראל", "המגיד מקוזניץ", "acharonim_chassidus"),
+    ("Divrei Emet", "izhbitz_radzin_lublin", "דברי אמת", "החוזה מלובלין", "acharonim_chassidus"),
     # Classic Chassidus & Chabad
     ("Tanya", "classic_chassidus", "תניא", "רבי שניאור זלמן מלאדי (בעל התניא)", "acharonim_chassidus"),
     ("Torah Or", "classic_chassidus", "תורה אור", "רבי שניאור זלמן מלאדי (בעל התניא)", "acharonim_chassidus"),
     ("Likkutei Torah", "classic_chassidus", "לקוטי תורה", "רבי שניאור זלמן מלאדי (בעל התניא)", "acharonim_chassidus"),
+    ("Likutei Torah", "classic_chassidus", "לקוטי תורה", "רבי שניאור זלמן מלאדי (בעל התניא)", "acharonim_chassidus"),
     ("Kedushat Levi", "classic_chassidus", "קדושת לוי", "רבי לוי יצחק מברדיטשוב", "acharonim_chassidus"),
     ("Noam Elimelech", "classic_chassidus", "נועם אלימלך", "רבי אלימלך מליז'ענסק", "acharonim_chassidus"),
     ("Noam Elimelekh", "classic_chassidus", "נועם אלימלך", "רבי אלימלך מליז'ענסק", "acharonim_chassidus"),
@@ -606,38 +614,48 @@ STREAM_PREFIX_RULES: list[tuple[str, str, str, str, str]] = [
     ("Maor VaShemesh", "classic_chassidus", "מאור ושמש", "רבי קלונימוס קלמן אפשטיין מקראקא", "acharonim_chassidus"),
     ("Degel Machaneh Ephraim", "classic_chassidus", "דגל מחנה אפרים", "רבי משה חיים אפרים מסדילקוב", "acharonim_chassidus"),
     ("Tiferet Shlomo", "classic_chassidus", "תפארת שלמה", "רבי שלמה הכהן מראדומסק", "acharonim_chassidus"),
-    ("Shenei Luchot HaBerit", "classic_chassidus", 'שני לוחות הברית (של"ה)', 'רבי ישעיה הורוביץ (השל"ה)', "acharonim_chassidus"),
-    ("Shenei Luchot HaBrit", "classic_chassidus", 'שני לוחות הברית (של"ה)', 'רבי ישעיה הורוביץ (השל"ה)', "acharonim_chassidus"),
-    ("Shnei Luchot HaBrit", "classic_chassidus", 'שני לוחות הברית (של"ה)', 'רבי ישעיה הורוביץ (השל"ה)', "acharonim_chassidus"),
     ("Likutei Moharan", "classic_chassidus", 'ליקוטי מוהר"ן', "רבי נחמן מברסלב", "acharonim_chassidus"),
     ("Likkutei Moharan", "classic_chassidus", 'ליקוטי מוהר"ן', "רבי נחמן מברסלב", "acharonim_chassidus"),
     ("Likutei Halakhot", "classic_chassidus", "ליקוטי הלכות", "רבי נתן מברסלב", "acharonim_chassidus"),
+    ("Likkutei Halakhot", "classic_chassidus", "ליקוטי הלכות", "רבי נתן מברסלב", "acharonim_chassidus"),
     ("Arvei Nachal", "classic_chassidus", "ערבי נחל", "רבי דוד שלמה אייבשיץ", "acharonim_chassidus"),
     ("Be'er Mayim Chaim", "classic_chassidus", "באר מים חיים", "רבי חיים מצ'רנוביץ", "acharonim_chassidus"),
     ("Sidduro Shel Shabbat", "classic_chassidus", "סידורו של שבת", "רבי חיים טירר מצ'רנוביץ", "acharonim_chassidus"),
     ("Bat Ayin", "classic_chassidus", "בת עין", "רבי אברהם דב מאבריטש", "acharonim_chassidus"),
     ("Toldot Yaakov Yosef", "classic_chassidus", "תולדות יעקב יוסף", "רבי יעקב יוסף מפולנאה", "acharonim_chassidus"),
+    ("Ben Porat Yosef", "classic_chassidus", "בן פורת יוסף", "רבי יעקב יוסף מפולנאה", "acharonim_chassidus"),
+    ("Tzofnat Paneach", "classic_chassidus", "צפנת פענח", "רבי יעקב יוסף מפולנאה", "acharonim_chassidus"),
     ("Tzava'at HaRivash", "classic_chassidus", 'צוואת הריב"ש', "הבעל שם טוב והמגיד ממזריטש", "acharonim_chassidus"),
+    ("Maggid Devarav leYaakov", "classic_chassidus", "מגיד דבריו ליעקב", "המגיד ממזריטש", "acharonim_chassidus"),
+    ("Keter Shem Tov", "classic_chassidus", "כתר שם טוב", "הבעל שם טוב", "acharonim_chassidus"),
     ("Yismach Moshe", "classic_chassidus", "ישמח משה", "רבי משה טייטלבוים מאוהל", "acharonim_chassidus"),
     ("Yosher Divrei Emet", "classic_chassidus", "יושר דברי אמת", "רבי משולם פייבוש מזברז'", "acharonim_chassidus"),
     ("Ketonet Pasim", "classic_chassidus", "כתונת פסים", "רבי יעקב יוסף מאוסטראה", "acharonim_chassidus"),
     ("Ohr LaShamayim", "classic_chassidus", "אור לשמים", "רבי מאיר הלוי מאפטא", "acharonim_chassidus"),
-    ("Esh Kodesh", "classic_chassidus", "אש קודש", "רבי קלונימוס קלמן שפירא מפיאסצנא", "acharonim_chassidus"),
-    ("Bnei Machshava Tova", "classic_chassidus", "בני מחשבה טובה", "רבי קלונימוס קלמן שפירא מפיאסצנא", "acharonim_chassidus"),
-    ("Avodat Yisrael", "classic_chassidus", "עבודת ישראל", "המגיד מקוזניץ", "acharonim_chassidus"),
+    ("Ohr HaMeir", "classic_chassidus", "אור המאיר", "רבי זאב וולף מז'יטומיר", "acharonim_chassidus"),
+    ("Beit Aharon", "classic_chassidus", "בית אהרן", "רבי אהרן מקרלין", "acharonim_chassidus"),
+    ("Zera Kodesh", "classic_chassidus", "זרע קודש", "רבי נפתלי צבי מרופשיץ", "acharonim_chassidus"),
+    ("Chayyim VaChesed", "classic_chassidus", "חיים וחסד", "רבי חיים חייקל מאמדור", "acharonim_chassidus"),
+    # Shela (Kabbalah & Rishonim / pre-Chassidic)
+    ("Shenei Luchot HaBerit", "kabbalah_rishonim", 'שני לוחות הברית (של"ה)', 'רבי ישעיה הורוביץ (השל"ה)', "zohar_kabbalah"),
+    ("Shenei Luchot HaBrit", "kabbalah_rishonim", 'שני לוחות הברית (של"ה)', 'רבי ישעיה הורוביץ (השל"ה)', "zohar_kabbalah"),
+    ("Shnei Luchot HaBrit", "kabbalah_rishonim", 'שני לוחות הברית (של"ה)', 'רבי ישעיה הורוביץ (השל"ה)', "zohar_kabbalah"),
     # Maharsha & Talmudic Aggadot / Halachot (must precede generic Maharal Chidushei Agadot / Be'er HaGolah)
     ("Chidushei Aggadot on ", "parshanut_aggadah", 'חידושי אגדות מהרש"א', 'רבי שמואל אליעזר איידלס (מהרש"א)', "acharonim_chassidus"),
+    ("Chiddushei Aggadot", "parshanut_aggadah", 'חידושי אגדות מהרש"א', 'רבי שמואל אליעזר איידלס (מהרש"א)', "acharonim_chassidus"),
+    ("Chidushei Aggadot", "parshanut_aggadah", 'חידושי אגדות מהרש"א', 'רבי שמואל אליעזר איידלס (מהרש"א)', "acharonim_chassidus"),
     ("Chiddushei Agadot on ", "parshanut_aggadah", 'חידושי אגדות מהרש"א', 'רבי שמואל אליעזר איידלס (מהרש"א)', "acharonim_chassidus"),
     ("Chidushei Halachot", "lomdus_halacha", 'חידושי הלכות מהרש"א', 'רבי שמואל אליעזר איידלס (מהרש"א)', "acharonim_chassidus"),
     ("Chiddushei Halachot", "lomdus_halacha", 'חידושי הלכות מהרש"א', 'רבי שמואל אליעזר איידלס (מהרש"א)', "acharonim_chassidus"),
     ("Be'er HaGolah on Shulchan", "lomdus_halacha", 'באר הגולה על שו"ע', "רבי משה רבקש", "acharonim_chassidus"),
-    # Maharal
+    # Maharal (includes Derekh Chayyim double-y Sefaria spelling!)
     ("Ner Mitzvah", "maharal", "נר מצוה", 'מהר"ל מפראג', "maharal"),
     ("Gevurot Hashem", "maharal", "גבורות ה'", 'מהר"ל מפראג', "maharal"),
     ("Netzach Yisrael", "maharal", "נצח ישראל", 'מהר"ל מפראג', "maharal"),
     ("Tiferet Yisrael", "maharal", "תפארת ישראל", 'מהר"ל מפראג', "maharal"),
     ("Netivot Olam", "maharal", "נתיבות עולם", 'מהר"ל מפראג', "maharal"),
     ("Be'er HaGolah", "maharal", "באר הגולה", 'מהר"ל מפראג', "maharal"),
+    ("Derekh Chayyim", "maharal", "דרך חיים", 'מהר"ל מפראג', "maharal"),
     ("Derekh Chayim", "maharal", "דרך חיים", 'מהר"ל מפראג', "maharal"),
     ("Derech Chaim", "maharal", "דרך חיים", 'מהר"ל מפראג', "maharal"),
     ("Or Chadash", "maharal", "אור חדש", 'מהר"ל מפראג', "maharal"),
@@ -692,11 +710,15 @@ STREAM_PREFIX_RULES: list[tuple[str, str, str, str, str]] = [
     ("Pesikta DeRav Kahana", "parshanut_aggadah", "פסיקתא דרב כהנא", 'חז"ל', "midrash_aggadah"),
     ("Midrash Tehillim", "parshanut_aggadah", "מדרש תהלים", 'חז"ל', "midrash_aggadah"),
     ("Midrash Mishlei", "parshanut_aggadah", "מדרש משלי", 'חז"ל', "midrash_aggadah"),
+    ("Midrash Lekach Tov", "parshanut_aggadah", "מדרש לקח טוב", 'חז"ל', "midrash_aggadah"),
+    ("Midrash Sekhel Tov", "parshanut_aggadah", "מדרש שכל טוב", 'חז"ל', "midrash_aggadah"),
+    ("Midrash Aggadah", "parshanut_aggadah", "מדרש אגדה", 'חז"ל', "midrash_aggadah"),
     ("Mekhilta", "parshanut_aggadah", "מכילתא דרבי ישמעאל", 'חז"ל', "midrash_halacha"),
     ("Sifra", "parshanut_aggadah", "ספרא", 'חז"ל', "midrash_halacha"),
     ("Sifrei", "parshanut_aggadah", "ספרי", 'חז"ל', "midrash_halacha"),
     ("Avot D'Rabbi Natan", "parshanut_aggadah", "אבות דרבי נתן", 'חז"ל', "midrash_aggadah"),
     ("Ein Yaakov", "parshanut_aggadah", "עין יעקב", "רבי יעקב בן חביב", "bavli"),
+    ("Torah Temimah", "parshanut_aggadah", "תורה תמימה", "רבי ברוך הלוי אפשטיין", "acharonim_chassidus"),
     # Lomdus & Halacha
     ("Sefer HaChinukh", "lomdus_halacha", "ספר החינוך", "מחבר ספר החינוך", "rishonim"),
     ("Minchat Chinukh", "lomdus_halacha", "מנחת חינוך", 'רבי יוסף באב"ד', "acharonim_chassidus"),
@@ -721,13 +743,36 @@ STREAM_PREFIX_RULES: list[tuple[str, str, str, str, str]] = [
     ("Chiddushei HaRitva", "lomdus_halacha", 'חידושי הריטב"א', 'הריטב"א', "rishonim"),
     ("Chiddushei HaRamban", "lomdus_halacha", 'חידושי הרמב"ן', 'הרמב"ן', "rishonim"),
     ("Sha'agat Aryeh", "lomdus_halacha", "שאגת אריה", "רבי אריה ליב גינצבורג", "acharonim_chassidus"),
+    ("Sefer Mitzvot Gadol", "lomdus_halacha", 'סמ"ג', "רבי משה מקוצי", "rishonim"),
     ("Mishnah Berurah", "lomdus_halacha", "משנה ברורה", "החפץ חיים", "acharonim_chassidus"),
-    # Kabbalah, Rishonim & Machshavah (Zohar Chadash must precede Zohar)
+    # Mussar & Machshavah
+    ("Derashot HaRan", "mussar_machshavah", 'דרשות הר"ן', 'רבינו ניסים גירונדי (הר"ן)', "rishonim"),
+    ("Kuzari", "mussar_machshavah", "ספר הכוזרי", 'רבי יהודה הלוי (ריה"ל)', "rishonim"),
+    ("Chovot HaLevavot", "mussar_machshavah", "חובות הלבבות", "רבינו בחיי אבן פקודה", "rishonim"),
+    ("Duties of the Heart", "mussar_machshavah", "חובות הלבבות", "רבינו בחיי אבן פקודה", "rishonim"),
+    ("Guide for the Perplexed", "mussar_machshavah", "מורה נבוכים", 'הרמב"ם', "rishonim"),
+    ("Moreh Nevukhim", "mussar_machshavah", "מורה נבוכים", 'הרמב"ם', "rishonim"),
+    ("Sefer HaIkkarim", "mussar_machshavah", "ספר העיקרים", "רבי יוסף אלבו", "rishonim"),
+    ("Emunot VeDeot", "mussar_machshavah", "אמונות ודעות", "רבי סעדיה גאון", "rishonim"),
+    ("Nefesh HaChayim", "mussar_machshavah", "נפש החיים", "רבי חיים מוואלוז'ין", "acharonim_chassidus"),
+    ("Mesillat Yesharim", "mussar_machshavah", "מסילת ישרים", 'רבי משה חיים לוצאטו (הרמח"ל)', "acharonim_chassidus"),
+    ("Derekh Hashem", "mussar_machshavah", "דרך ה'", 'רבי משה חיים לוצאטו (הרמח"ל)', "acharonim_chassidus"),
+    ("Da'at Tevunot", "mussar_machshavah", "דעת תבונות", 'רבי משה חיים לוצאטו (הרמח"ל)', "acharonim_chassidus"),
+    ("Orchot Tzaddikim", "mussar_machshavah", "אורחות צדיקים", "ראשונים / מוסר", "rishonim"),
+    ("Sha'arei Teshuvah", "mussar_machshavah", "שערי תשובה", "רבינו יונה מגירונדי", "rishonim"),
+    ("Kad HaKemach", "mussar_machshavah", "כד הקמח", "רבינו בחיי בן אשר", "rishonim"),
+    ("Menorat HaMaor", "mussar_machshavah", "מנורת המאור", "רבי יצחק אבוהב", "rishonim"),
+    ("Reishit Chokhmah", "mussar_machshavah", "ראשית חכמה", "רבי אליהו די וידאש", "zohar_kabbalah"),
+    ("Reshit Chokhmah", "mussar_machshavah", "ראשית חכמה", "רבי אליהו די וידאש", "zohar_kabbalah"),
+    ("Tomer Devorah", "mussar_machshavah", "תומר דבורה", 'רבי משה קורדובירו (הרמ"ק)', "zohar_kabbalah"),
+    ("Pirkei Avot", "mussar_machshavah", "פרקי אבות", "משנה", "mishnah_tosefta"),
+    # Kabbalah & Zohar (Zohar Chadash & Tikkunei Zohar must precede Zohar)
     ("Zohar Chadash", "kabbalah_rishonim", "זוהר חדש", 'מדרש רשב"י', "zohar_kabbalah"),
     ("Tikkunei Zohar", "kabbalah_rishonim", "תיקוני זוהר", 'מדרש רשב"י', "zohar_kabbalah"),
     ("Zohar", "kabbalah_rishonim", "זוהר הקדוש", "תנא רבי שמעון בר יוחאי", "zohar_kabbalah"),
     ("Sefer Yetzirah", "kabbalah_rishonim", "ספר יצירה", "תנא אברהם אבינו / קבלה", "zohar_kabbalah"),
     ("Etz Chaim", "kabbalah_rishonim", "ספר עץ חיים", 'רבי חיים ויטאל (כתבי האר"י)', "zohar_kabbalah"),
+    ("Sefer Etz Chaim", "kabbalah_rishonim", "ספר עץ חיים", 'רבי חיים ויטאל (כתבי האר"י)', "zohar_kabbalah"),
     ("Pri Etz Chaim", "kabbalah_rishonim", "פרי עץ חיים", 'רבי חיים ויטאל (כתבי האר"י)', "zohar_kabbalah"),
     ("Shaar HaKavanot", "kabbalah_rishonim", "שער הכוונות", 'רבי חיים ויטאל (כתבי האר"י)', "zohar_kabbalah"),
     ("Sha'ar HaKavanot", "kabbalah_rishonim", "שער הכוונות", 'רבי חיים ויטאל (כתבי האר"י)', "zohar_kabbalah"),
@@ -737,22 +782,8 @@ STREAM_PREFIX_RULES: list[tuple[str, str, str, str, str]] = [
     ("Sha'ar HaGilgulim", "kabbalah_rishonim", "שער הגלגולים", 'רבי חיים ויטאל (כתבי האר"י)', "zohar_kabbalah"),
     ("Pardes Rimmonim", "kabbalah_rishonim", "פרדס רמונים", 'רבי משה קורדובירו (הרמ"ק)', "zohar_kabbalah"),
     ("Pardes Rimonim", "kabbalah_rishonim", "פרדס רמונים", 'רבי משה קורדובירו (הרמ"ק)', "zohar_kabbalah"),
-    ("Derashot HaRan", "kabbalah_rishonim", 'דרשות הר"ן', 'רבינו ניסים גירונדי (הר"ן)', "rishonim"),
-    ("Kuzari", "kabbalah_rishonim", "ספר הכוזרי", 'רבי יהודה הלוי (ריה"ל)', "rishonim"),
-    ("Chovot HaLevavot", "kabbalah_rishonim", "חובות הלבבות", "רבינו בחיי אבן פקודה", "rishonim"),
-    ("Guide for the Perplexed", "kabbalah_rishonim", "מורה נבוכים", 'הרמב"ם', "rishonim"),
-    ("Moreh Nevukhim", "kabbalah_rishonim", "מורה נבוכים", 'הרמב"ם', "rishonim"),
-    ("Sefer HaIkkarim", "kabbalah_rishonim", "ספר העיקרים", "רבי יוסף אלבו", "rishonim"),
-    ("Nefesh HaChayim", "kabbalah_rishonim", "נפש החיים", "רבי חיים מוואלוז'ין", "acharonim_chassidus"),
-    ("Mesillat Yesharim", "kabbalah_rishonim", "מסילת ישרים", 'רבי משה חיים לוצאטו (הרמח"ל)', "acharonim_chassidus"),
-    ("Derekh Hashem", "kabbalah_rishonim", "דרך ה'", 'רבי משה חיים לוצאטו (הרמח"ל)', "acharonim_chassidus"),
-    ("Da'at Tevunot", "kabbalah_rishonim", "דעת תבונות", 'רבי משה חיים לוצאטו (הרמח"ל)', "acharonim_chassidus"),
-    ("Reishit Chokhmah", "kabbalah_rishonim", "ראשית חכמה", "רבי אליהו די וידאש", "zohar_kabbalah"),
-    ("Reshit Chokhmah", "kabbalah_rishonim", "ראשית חכמה", "רבי אליהו די וידאש", "zohar_kabbalah"),
-    ("Tomer Devorah", "kabbalah_rishonim", "תומר דבורה", 'רבי משה קורדובירו (הרמ"ק)', "zohar_kabbalah"),
     ("Megaleh Amukot", "kabbalah_rishonim", "מגלה עמוקות", "רבי נתן נטע שפירא", "zohar_kabbalah"),
-    ("Emunot VeDeot", "kabbalah_rishonim", "אמונות ודעות", "רבי סעדיה גאון", "rishonim"),
-    ("Pirkei Avot", "kabbalah_rishonim", "פרקי אבות", "משנה", "mishnah_tosefta"),
+    ("Megalleh Amukkot", "kabbalah_rishonim", "מגלה עמוקות", "רבי נתן נטע שפירא", "zohar_kabbalah"),
 ]
 
 # Curated whitelist of classical Hebrew Chassidus, Maharal & Machshavah works for parallel footnotes:
@@ -816,11 +847,12 @@ CHASSIDIC_MAHARAL_CATALOG: dict[str, tuple[str, str, str, str]] = {
     "Netivot Olam": ("נתיבות עולם", 'מהר"ל מפראג', "maharal", STREAM_LABELS_HE["maharal"]),
     "Derech Chaim": ("דרך חיים", 'מהר"ל מפראג', "maharal", STREAM_LABELS_HE["maharal"]),
     "Derekh Chayim": ("דרך חיים", 'מהר"ל מפראג', "maharal", STREAM_LABELS_HE["maharal"]),
+    "Derekh Chayyim": ("דרך חיים", 'מהר"ל מפראג', "maharal", STREAM_LABELS_HE["maharal"]),
     "Chidushei Agadot": ('חידושי אגדות מהר"ל', 'מהר"ל מפראג', "maharal", STREAM_LABELS_HE["maharal"]),
     "Chiddushei Aggadot": ('חידושי אגדות מהר"ל', 'מהר"ל מפראג', "maharal", STREAM_LABELS_HE["maharal"]),
     "Be'er HaGolah": ("באר הגולה", 'מהר"ל מפראג', "maharal", STREAM_LABELS_HE["maharal"]),
     "Or Chadash": ("אור חדש", 'מהר"ל מפראג', "maharal", STREAM_LABELS_HE["maharal"]),
-    "Nefesh HaChayim": ("נפש החיים", "רבי חיים מוולוז'ין", "kabbalah_rishonim", STREAM_LABELS_HE["kabbalah_rishonim"]),
+    "Nefesh HaChayim": ("נפש החיים", "רבי חיים מוולוז'ין", "mussar_machshavah", STREAM_LABELS_HE["mussar_machshavah"]),
 }
 
 # 5-tuple book metadata compatible with `build_local_db.BOOK_META`:
@@ -938,12 +970,27 @@ def _author_for_category(cat_l: str) -> str:
 
 def classify_stream(sefaria_ref: str, book_he: str = "", category: str = "") -> tuple[str, str, str, str, str]:
     """Classify a Sefaria reference into `(stream_id, stream_label_he, book_he, author_he, category)`."""
+    from .works_registry import get_works_registry
+
+    reg = get_works_registry()
+    reg_ent = reg.lookup_sefaria(sefaria_ref)
+
     for prefix, stream_id, bk_he, auth_he, cat in STREAM_PREFIX_RULES:
         if sefaria_ref.startswith(prefix):
-            return stream_id, STREAM_LABELS_HE[stream_id], bk_he, auth_he, cat
+            final_stream = reg_ent.intellectual_stream if (reg_ent and reg_ent.intellectual_stream in STREAM_LABELS_HE) else stream_id
+            return final_stream, STREAM_LABELS_HE[final_stream], bk_he, auth_he, cat
+
+    if reg_ent and reg_ent.intellectual_stream in STREAM_LABELS_HE:
+        return (
+            reg_ent.intellectual_stream,
+            STREAM_LABELS_HE[reg_ent.intellectual_stream],
+            book_he or reg_ent.sefer_he or sefaria_ref,
+            reg_ent.author_he or _author_for_category((category or "").lower()),
+            reg_ent.category or category or "rishonim",
+        )
 
     cat_l = (category or "").lower()
-    if any(k in cat_l for k in ("midrash", "tanach", "biblical", "aggadah")):
+    if any(k in cat_l for k in ("midrash", "tanach", "biblical", "aggadah", "parshan")):
         return (
             "parshanut_aggadah",
             STREAM_LABELS_HE["parshanut_aggadah"],
@@ -951,10 +998,18 @@ def classify_stream(sefaria_ref: str, book_he: str = "", category: str = "") -> 
             _author_for_category(cat_l),
             category or "midrash_aggadah",
         )
-    if any(k in cat_l for k in ("halakh", "halach", "mishneh", "shulchan", "tur", "responsa", "lomdus")):
+    if any(k in cat_l for k in ("bavli", "yerushalmi", "mishnah", "tosefta", "talmud", "halakh", "halach", "mishneh", "shulchan", "tur", "responsa", "lomdus")):
         return (
             "lomdus_halacha",
             STREAM_LABELS_HE["lomdus_halacha"],
+            book_he or sefaria_ref,
+            _author_for_category(cat_l),
+            category or "rishonim",
+        )
+    if any(k in cat_l for k in ("musar", "mussar", "philosophy", "machshav")):
+        return (
+            "mussar_machshavah",
+            STREAM_LABELS_HE["mussar_machshavah"],
             book_he or sefaria_ref,
             _author_for_category(cat_l),
             category or "rishonim",

@@ -35,6 +35,7 @@ import citation_chain_builder as ccb  # noqa: E402
 import merge_extracted_citations as mec  # noqa: E402
 import repair_nikud_and_homographs as rnh  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
+from smlib.audits_store import load_audits_doc  # noqa: E402
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
 from smlib.io import atomic_write_json  # noqa: E402
 
@@ -43,7 +44,7 @@ DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
 TOC_PATH = DATA_DIR / "toc.json"
 SOURCES_PATH = DATA_DIR / "indexes" / "sources.json"
-AUDITS_PATH = DATA_DIR / "audits" / "audits.json"
+AUDITS_DIR = DATA_DIR / "audits"
 MANIFEST_PATH = DATA_DIR / "manifest.json"
 SQLITE_PATH = ROOT / "local_db" / "sefaria.sqlite"
 
@@ -53,7 +54,7 @@ def run_repair(rebuild_indexes: bool = True) -> int:
     cur = conn.cursor()
     lic_resolver = slr.SourceLicenseResolver()
 
-    audits_doc = json.loads(AUDITS_PATH.read_text(encoding="utf-8"))
+    audits_doc = load_audits_doc(AUDITS_DIR, root=ROOT)
     audits_by_id: dict[str, dict[str, Any]] = {a["audit_id"]: a for a in audits_doc["audits"]}
 
     shard_docs: dict[str, dict[str, Any]] = {}

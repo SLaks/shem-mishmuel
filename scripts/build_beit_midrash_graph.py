@@ -505,6 +505,96 @@ def _build_halacha_bridge_graph(shard_docs: dict[str, dict[str, Any]]) -> list[d
     return out[:90]
 
 
+def _build_beit_abba_echoes(
+    shard_docs: dict[str, dict[str, Any]],
+    db_path: Path,
+) -> list[dict[str, Any]]:
+    """Build layer 6 (`beit_abba_echoes`): repeated Father/Avnei Nezer teachings echoed across years & parshiyos."""
+    if not db_path.exists():
+        return []
+
+    ref_to_shard_seg: dict[str, tuple[str, str, str, str, int, str]] = {}
+    for mid, doc in shard_docs.items():
+        title_he = (doc.get("title_he") or mid).strip()
+        pid = (doc.get("parsha") or {}).get("id") or ""
+        yr_he = (doc.get("year") or {}).get("hebrew") or ""
+        for seg in doc.get("segments") or []:
+            s_idx = int(seg.get("seg_index", 1))
+            sref = (seg.get("sefaria_ref") or "").strip()
+            if sref:
+                ref_to_shard_seg[sref] = (mid, title_he, pid, yr_he, s_idx, seg.get("source_raw", ""))
+
+    out: list[dict[str, Any]] = []
+    con: sqlite3.Connection | None = None
+    try:
+        con = sqlite3.connect(str(db_path))
+        tbl = con.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='beit_abba_echo_clusters'"
+        ).fetchone()
+        if not tbl:
+            return []
+        rows = con.execute(
+            """
+            SELECT cluster_id, representative_he, stems_json, member_count, parshiyos_count, members_json
+            FROM beit_abba_echo_clusters
+            ORDER BY parshiyos_count DESC, member_count DESC, cluster_id
+            """
+        ).fetchall()
+    except sqlite3.Error:
+        return []
+    finally:
+        if con is not None:
+            con.close()
+
+    for cid, rep_he, stems_raw, m_cnt, p_cnt, mem_raw in rows:
+        try:
+            stems = json.loads(stems_raw or "[]")
+            members = json.loads(mem_raw or "[]")
+        except json.JSONDecodeError:
+            continue
+        occs: list[dict[str, Any]] = []
+        seen_mid: set[str] = set()
+        corpus_refs: list[dict[str, Any]] = []
+        for m in members:
+            uref = (m.get("unit_ref") or "").strip()
+            corpus_refs.append({
+                "unit_ref": uref,
+                "section_id": m.get("section_id") or "",
+                "section_title_he": m.get("section_title_he") or "",
+                "year_he": m.get("year_he") or "",
+                "cue_he": m.get("cue_he") or "",
+                "excerpt_he": m.get("span_he") or "",
+            })
+            if uref in ref_to_shard_seg:
+                mid, title_he, pid, yr_he, s_idx, _raw = ref_to_shard_seg[uref]
+                if mid not in seen_mid:
+                    seen_mid.add(mid)
+                    occs.append({
+                        "maamar_id": mid,
+                        "title_he": title_he,
+                        "parsha_id": pid,
+                        "year_he": yr_he,
+                        "seg_index": s_idx,
+                        "cue_he": m.get("cue_he") or "",
+                        "excerpt_he": m.get("span_he") or "",
+                    })
+        # Surface clusters relevant to assembled shards (or multi-parsha echoes >= 3 spans)
+        if not occs and int(p_cnt or 1) < 2:
+            continue
+        out.append({
+            "cluster_id": cid,
+            "cue_summary_he": rep_he,
+            "shared_stems": stems,
+            "corpus_spans_count": max(2, int(m_cnt or len(corpus_refs))),
+            "parshiyos_count": max(1, int(p_cnt or 1)),
+            "corpus_refs": corpus_refs,
+            "occurrences": occs,
+        })
+        if len(out) >= 120:
+            break
+    return out
+
+
 def build_graph(
     shard_docs: dict[str, dict[str, Any]],
     db_path: Path = DB_PATH,
@@ -515,6 +605,7 @@ def build_graph(
     lineage_triads = _build_lineage_triads(shard_docs)
     rare_pair_bridges = _build_rare_pair_bridges(shard_docs, db_path)
     halacha_bridge_graph = _build_halacha_bridge_graph(shard_docs)
+    beit_abba_echoes = _build_beit_abba_echoes(shard_docs, db_path)
 
     doc: dict[str, Any] = {
         "schema_version": "1.0.0",
@@ -526,12 +617,14 @@ def build_graph(
             "lineage_triads_count": len(lineage_triads),
             "rare_pair_bridges_count": len(rare_pair_bridges),
             "halacha_bridges_count": len(halacha_bridge_graph),
+            "beit_abba_echoes_count": len(beit_abba_echoes),
         },
         "kushya_matrix": kushya_matrix,
         "mashal_index": mashal_index,
         "lineage_triads": lineage_triads,
         "rare_pair_bridges": rare_pair_bridges,
         "halacha_bridge_graph": halacha_bridge_graph,
+        "beit_abba_echoes": beit_abba_echoes,
     }
     if out_path is not None:
         atomic_write_json(out_path, doc)

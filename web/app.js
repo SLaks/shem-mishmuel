@@ -101,6 +101,9 @@ const state = {
   graph: null,
   graphReady: Promise.resolve(),
   auditsById: {},
+  auditShardIndex: null,
+  auditShardPromises: new Map(),
+  auditShardsLoaded: new Set(),
   auditsReady: Promise.resolve(),
   unresolvedById: {},
   unresolvedByCitId: {},
@@ -143,6 +146,7 @@ const state = {
   activeDrawerSelfRefId: null,
   activeDrawerSelfRef: null,
   iyunStreamFilter: "all",
+  iyunCourtFilter: "all",
   isProvenanceModalOpen: false,
   activeModalType: null, // null | "provenance" | "search" | "print" | "study" | "shortcuts"
   studyHubTab: "bookmarks",
@@ -254,6 +258,8 @@ const UI_STRINGS = {
     popoverAbbrTag: "ר״ת:",
     ayenOdLabel: "עיין עוד:",
     iyunFilterAll: "הכל",
+    iyunCourtAll: "כל החצרות",
+    oralTraditionBadge: "מסורת בע״פ",
     sefariaSegLink: "ספריא ↗",
     sefariaSegTitle: "פתח קטע זה בספריא",
     segPermalinkTitle: (segG) => `קישור ישיר לקטע ${segG}`,
@@ -558,6 +564,8 @@ const UI_STRINGS = {
     popoverAbbrTag: "Abbr:",
     ayenOdLabel: "See Also:",
     iyunFilterAll: "All",
+    iyunCourtAll: "All Courts",
+    oralTraditionBadge: "Oral Tradition",
     sefariaSegLink: "Sefaria ↗",
     sefariaSegTitle: "Open this segment on Sefaria.org",
     segPermalinkTitle: (_segG, segN) => `Direct link to Segment ${segN}`,
@@ -835,6 +843,7 @@ const STREAM_LABELS_HE = {
   kabbalah_rishonim: "קבלה, ראשונים ומחשבה",
   parshanut_aggadah: "פרשנות המקרא ואגדתא",
   lomdus_halacha: "למדנות והלכה",
+  mussar_machshavah: "מוסר ומחשבה",
   intra_shem_mishmuel: "שם משמואל במקומות אחרים",
 };
 
@@ -847,7 +856,36 @@ const STREAM_LABELS_EN = {
   kabbalah_rishonim: "Kabbalah & Rishonim",
   parshanut_aggadah: "Biblical & Aggadic Exegesis",
   lomdus_halacha: "Halacha & Talmudic Analysis",
+  mussar_machshavah: "Mussar & Jewish Thought",
   intra_shem_mishmuel: "Elsewhere in Shem MiShmuel",
+};
+
+const COURT_LABELS_HE = {
+  sochatchov: "סוכטשוב",
+  kotzk: "קוצק",
+  peshischa: "פשיסחא",
+  gur: "גור",
+  izbica: "איזביצא",
+  radzin: "ראדזין",
+  lublin_kozhnitz: "לובלין וקוזניץ",
+  besht_maggid: "הבעש״ט והמגיד",
+  chabad: "חב״ד",
+  breslov: "ברסלב",
+  galicia_hungary: "גליציה והונגריה",
+};
+
+const COURT_LABELS_EN = {
+  sochatchov: "Sochatchov",
+  kotzk: "Kotzk",
+  peshischa: "Peshischa",
+  gur: "Gur",
+  izbica: "Izbica",
+  radzin: "Radzin",
+  lublin_kozhnitz: "Lublin & Kozhnitz",
+  besht_maggid: "Besht & Maggid",
+  chabad: "Chabad",
+  breslov: "Breslov",
+  galicia_hungary: "Galicia & Hungary",
 };
 
 const ERA_LABELS_EN = {
@@ -1562,6 +1600,69 @@ function applyDisplayPrefs() {
   }
   const ws = document.getElementById("workspace");
   if (ws) ws.setAttribute("data-focus", String(state.focusMode));
+}
+
+function inferAuditSectionFromId(auditId) {
+  const aid = String(auditId || "").trim();
+  if (
+    !aid ||
+    aid.includes("canary") ||
+    aid.includes("-cnry-") ||
+    aid.startsWith("aud-thm-") ||
+    aid.startsWith("aud-top-")
+  ) {
+    return "global";
+  }
+  const m = /^(?:aud|audit)-(?:cit(?:-(?:cue|iv|vag))?|par|sref)-([a-z0-9-]+?)-\d{4}-\d{2}\b/.exec(aid);
+  return m ? m[1] : null;
+}
+
+async function ensureAuditsForSection(sectionId) {
+  await state.auditsReady;
+  if (!sectionId || !state.auditShardIndex) return;
+  const secKey = String(sectionId).trim();
+  if (!secKey || state.auditShardsLoaded.has(secKey)) return;
+  if (state.auditShardPromises.has(secKey)) {
+    return state.auditShardPromises.get(secKey);
+  }
+  const shardsMap = state.auditShardIndex.shards || {};
+  if (Object.keys(shardsMap).length > 0 && !(secKey in shardsMap)) {
+    state.auditShardsLoaded.add(secKey);
+    return;
+  }
+  const pattern = state.manifest?.entrypoints?.audits_shard_pattern || "data/audits/{section_id}.json";
+  const relPath = pattern.replace("{section_id}", secKey);
+  const p = loadData(relPath)
+    .then((audDoc) => {
+      for (const a of audDoc?.audits || []) {
+        state.auditsById[a.audit_id] = a;
+      }
+      state.auditShardsLoaded.add(secKey);
+    })
+    .catch(() => {
+      state.auditShardsLoaded.add(secKey);
+    });
+  state.auditShardPromises.set(secKey, p);
+  return p;
+}
+
+async function ensureAuditLoaded(auditId, sectionHint = null) {
+  await state.auditsReady;
+  if (auditId && state.auditsById[auditId]) return state.auditsById[auditId];
+  const sec = sectionHint || inferAuditSectionFromId(auditId);
+  if (sec) {
+    await ensureAuditsForSection(sec);
+    if (auditId && state.auditsById[auditId]) return state.auditsById[auditId];
+  }
+  const files = state.auditShardIndex?.files || [];
+  for (const rel of files) {
+    const fname = rel.split("/").pop() || "";
+    const secKey = fname.replace(/\.json$/i, "");
+    if (!secKey || state.auditShardsLoaded.has(secKey)) continue;
+    await ensureAuditsForSection(secKey);
+    if (auditId && state.auditsById[auditId]) return state.auditsById[auditId];
+  }
+  return auditId ? state.auditsById[auditId] : null;
 }
 
 function toggleFocusMode() {
@@ -2721,6 +2822,7 @@ function applyRoute(route, navCtx = {}) {
 
       if (maamarId && state.maamarCache[maamarId]) {
         state.currentMaamar = state.maamarCache[maamarId];
+        ensureAuditsForSection(state.currentMaamar.section_id || tocEntry?.section_id);
         setLastRead({
           maamarId,
           segIndex: route.seg || 1,
@@ -2814,7 +2916,10 @@ function applyRoute(route, navCtx = {}) {
       }
 
       if (route.footnote) {
-        await Promise.all([state.auditsReady, state.unresolvedReady]);
+        await Promise.all([
+          ensureAuditsForSection(state.currentMaamar?.section_id),
+          state.unresolvedReady,
+        ]);
         if (navCtx.signal?.aborted) return;
         const numberedCits = getNumberedCitations(state.currentMaamar);
         const cit = resolveCitationParam(numberedCits, route.footnote);
@@ -2824,11 +2929,11 @@ function applyRoute(route, navCtx = {}) {
           closeDrawerDom();
         }
       } else if (route.audit) {
-        await state.auditsReady;
+        await ensureAuditLoaded(route.audit, state.currentMaamar?.section_id);
         if (navCtx.signal?.aborted) return;
         renderAuditDrawer(route.audit);
       } else if (route.parallel) {
-        await state.auditsReady;
+        await ensureAuditsForSection(state.currentMaamar?.section_id);
         if (navCtx.signal?.aborted) return;
         const parObj = (state.currentMaamar?.parallels || []).find((p) => p.parallel_id === route.parallel);
         if (parObj) {
@@ -2984,9 +3089,25 @@ async function init() {
       : Promise.resolve();
 
     state.auditsReady = loadData(manifest.entrypoints.audits)
-      .then((audDoc) => {
-        for (const a of audDoc.audits || []) {
-          state.auditsById[a.audit_id] = a;
+      .then(async (audDoc) => {
+        if (Array.isArray(audDoc?.audits)) {
+          for (const a of audDoc.audits) {
+            state.auditsById[a.audit_id] = a;
+          }
+          return;
+        }
+        if (audDoc && Array.isArray(audDoc.files)) {
+          state.auditShardIndex = audDoc;
+          const globalPath = manifest.entrypoints?.audits_global || "data/audits/global.json";
+          try {
+            const gDoc = await loadData(globalPath);
+            for (const a of gDoc?.audits || []) {
+              state.auditsById[a.audit_id] = a;
+            }
+          } catch {
+            // ignore missing global shard
+          }
+          state.auditShardsLoaded.add("global");
         }
       })
       .catch(() => {});
@@ -3572,6 +3693,12 @@ function streamLabelUi(targetWork) {
   return targetWork?.stream_label_he || STREAM_LABELS_HE[s] || s;
 }
 
+function courtLabelUi(courtId) {
+  if (!courtId) return "";
+  if (isEn()) return COURT_LABELS_EN[courtId] || courtId;
+  return COURT_LABELS_HE[courtId] || courtId;
+}
+
 function renderSegGlossesHtml(seg, dict, dirAttr) {
   const glosses = Array.isArray(seg.glosses_he) ? seg.glosses_he : [];
   if (!glosses.length) return "";
@@ -4115,16 +4242,27 @@ function renderSeferSheet() {
 
   const tier1Streams = [];
   const seenIyunStreams = new Set();
+  const tier1Courts = [];
+  const seenIyunCourts = new Set();
   for (const p of tier1Pars) {
     const sk = p.target_work?.intellectual_stream;
     if (sk && !seenIyunStreams.has(sk)) {
       seenIyunStreams.add(sk);
       tier1Streams.push([sk, streamLabelUi(p.target_work)]);
     }
+    const ck = p.target_work?.court_id;
+    if (ck && !seenIyunCourts.has(ck)) {
+      seenIyunCourts.add(ck);
+      tier1Courts.push([ck, courtLabelUi(ck)]);
+    }
   }
   const activeStreamFilter =
     state.iyunStreamFilter === "all" || seenIyunStreams.has(state.iyunStreamFilter)
       ? state.iyunStreamFilter
+      : "all";
+  const activeCourtFilter =
+    state.iyunCourtFilter === "all" || seenIyunCourts.has(state.iyunCourtFilter)
+      ? state.iyunCourtFilter
       : "all";
 
   const lineageTriadHtml = renderLineageTriadHtml(m.maamar_id, dict, dirAttr);
@@ -4149,12 +4287,29 @@ function renderSeferSheet() {
           `
               : ""
           }
+          ${
+            tier1Courts.length >= 2
+              ? `
+            <div class="iyun-court-filters no-print" ${dirAttr}>
+              <button type="button" class="iyun-filter-btn iyun-court-btn${activeCourtFilter === "all" ? " active" : ""}" data-iyun-court="all" aria-pressed="${activeCourtFilter === "all"}" ${dirAttr}>${esc(dict.iyunCourtAll)}</button>
+              ${tier1Courts
+                .map(
+                  ([ck, clbl]) =>
+                    `<button type="button" class="iyun-filter-btn iyun-court-btn${activeCourtFilter === ck ? " active" : ""}" data-iyun-court="${esc(ck)}" aria-pressed="${activeCourtFilter === ck}" ${dirAttr}>${esc(clbl)}</button>`
+                )
+                .join("")}
+            </div>
+          `
+              : ""
+          }
         </div>
         ${lineageTriadHtml}
         ${tier1Pars
           .map((p) => {
             const streamKey = p.target_work?.intellectual_stream || "kabbalah_rishonim";
             const streamLbl = streamLabelUi(p.target_work);
+            const courtId = p.target_work?.court_id || "";
+            const isOral = p.target_work?.reliability === "oral_tradition";
             const pRefUi = formatRefUi(p.sefaria_ref, p.display_ref_he);
             const authorUi = authorNameUi(p.target_work.author_he);
             const seferUi = seferTitleUi(p.target_work.sefer_he);
@@ -4177,9 +4332,11 @@ function renderSeferSheet() {
                 revealed: serializeRevealedSet(state.kinyanRevealed),
               })
             );
-            const hiddenByFilter = activeStreamFilter !== "all" && streamKey !== activeStreamFilter;
+            const hiddenByFilter =
+              (activeStreamFilter !== "all" && streamKey !== activeStreamFilter) ||
+              (activeCourtFilter !== "all" && courtId !== activeCourtFilter);
             return `
-              <div class="iyun-card${hiddenByFilter ? " hidden" : ""}" data-stream="${esc(streamKey)}">
+              <div class="iyun-card${hiddenByFilter ? " hidden" : ""}" data-stream="${esc(streamKey)}"${courtId ? ` data-court="${esc(courtId)}"` : ""}>
                 <div class="iyun-meta-row" ${dirAttr}>
                   <div ${dirAttr}>
                     <strong dir="rtl" style="font-family:var(--font-makor);font-size:1.08rem;">${esc(pRefUi)}</strong>
@@ -4187,6 +4344,8 @@ function renderSeferSheet() {
                   </div>
                   <div ${dirAttr} style="display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;">
                     <span class="stream-pill stream-${esc(streamKey)}" ${dirAttr}>${esc(streamLbl)}</span>
+                    ${courtId ? `<span class="court-pill" ${dirAttr}>${esc(courtLabelUi(courtId))}</span>` : ""}
+                    ${isOral ? `<span class="oral-tradition-badge" ${dirAttr}>${esc(dict.oralTraditionBadge)}</span>` : ""}
                     <span class="seg-role-tag" ${dirAttr}>${esc(relMap[p.relationship_type] || p.relationship_type)}</span>
                     ${
                       p.explicit_author_self_ref
@@ -4376,6 +4535,16 @@ function renderSeferSheet() {
     });
   };
 
+  const applyIyunFilters = () => {
+    const sf = state.iyunStreamFilter || "all";
+    const cf = state.iyunCourtFilter || "all";
+    sheet.querySelectorAll(".iyun-card[data-stream]").forEach((card) => {
+      const showStream = sf === "all" || card.dataset.stream === sf;
+      const showCourt = cf === "all" || card.dataset.court === cf;
+      card.classList.toggle("hidden", !(showStream && showCourt));
+    });
+  };
+
   sheet.querySelectorAll("[data-iyun-stream]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const nextF = btn.dataset.iyunStream || "all";
@@ -4385,10 +4554,20 @@ function renderSeferSheet() {
         b.classList.toggle("active", isAct);
         b.setAttribute("aria-pressed", String(isAct));
       });
-      sheet.querySelectorAll(".iyun-card[data-stream]").forEach((card) => {
-        const show = nextF === "all" || card.dataset.stream === nextF;
-        card.classList.toggle("hidden", !show);
+      applyIyunFilters();
+    });
+  });
+
+  sheet.querySelectorAll("[data-iyun-court]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const nextC = btn.dataset.iyunCourt || "all";
+      state.iyunCourtFilter = nextC;
+      sheet.querySelectorAll("[data-iyun-court]").forEach((b) => {
+        const isAct = b.dataset.iyunCourt === nextC;
+        b.classList.toggle("active", isAct);
+        b.setAttribute("aria-pressed", String(isAct));
       });
+      applyIyunFilters();
     });
   });
 
@@ -5046,6 +5225,8 @@ function renderParallelDrawer(par) {
   document.getElementById("drawer-body").innerHTML = `
     <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;margin-bottom:0.85rem;" ${dirAttr}>
       <span class="stream-pill stream-${esc(streamKey)}" ${dirAttr}>${esc(streamLbl)}</span>
+      ${par.target_work?.court_id ? `<span class="court-pill" ${dirAttr}>${esc(courtLabelUi(par.target_work.court_id))}</span>` : ""}
+      ${par.target_work?.reliability === "oral_tradition" ? `<span class="oral-tradition-badge" ${dirAttr}>${esc(dict.oralTraditionBadge)}</span>` : ""}
       <span class="seg-role-tag" ${dirAttr}>${esc(relMap[par.relationship_type] || par.relationship_type)}</span>
       ${
         par.explicit_author_self_ref

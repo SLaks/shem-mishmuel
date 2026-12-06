@@ -18,6 +18,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from .audits_store import LEGACY_MONOLITHIC_FILENAME, build_sharded_audit_writes
 from .blind import GateError, gate
 from .catalog import CORPUS_META, ROLE_HE_MAP, SECTION_META_BY_ID, compute_sort_key
 from .io import atomic_write_json
@@ -477,7 +478,15 @@ def rebuild_and_commit_corpus_indexes(
         index_writes.append((unresolved_path, unresolved_doc))
 
     if audits_doc is not None:
-        index_writes.append((audits_path, audits_doc))
+        audit_writes = build_sharded_audit_writes(
+            list(audits_doc.get("audits") or []),
+            schema_version=str(audits_doc.get("schema_version") or "1.0.0"),
+            audits_dir=d_dir / "audits",
+            root=d_dir.parent,
+            known_sections=set(SECTION_META_BY_ID.keys()),
+            keep_monolithic=False,
+        )
+        index_writes.extend(audit_writes.items())
 
     if manifest_licenses_builder is None:
         import source_license_resolver as slr
@@ -486,9 +495,14 @@ def rebuild_and_commit_corpus_indexes(
 
     manifest_doc = json.loads(manifest_path.read_text(encoding="utf-8"))
     manifest_doc["generated_at"] = datetime.now(timezone.utc).isoformat()
-    manifest_doc.setdefault("entrypoints", {})["unresolved_sources"] = "data/unresolved_sources.json"
+    eps = manifest_doc.setdefault("entrypoints", {})
+    eps["unresolved_sources"] = "data/unresolved_sources.json"
+    if audits_doc is not None:
+        eps["audits"] = "data/audits/index.json"
+        eps["audits_shard_pattern"] = "data/audits/{section_id}.json"
+        eps["audits_global"] = "data/audits/global.json"
     if graph_path.exists():
-        manifest_doc["entrypoints"]["beit_midrash_graph"] = "data/indexes/graph.json"
+        eps["beit_midrash_graph"] = "data/indexes/graph.json"
     manifest_doc.setdefault("provenance", {})["source_licenses"] = manifest_licenses_builder(shard_docs)
     vs = manifest_doc.setdefault("verification_summary", {})
     vs.pop("total_citations", None)
@@ -523,6 +537,10 @@ def rebuild_and_commit_corpus_indexes(
         stage=stage,
         log_path=log_path,
     )
+    if audits_doc is not None:
+        legacy_monolith = d_dir / "audits" / LEGACY_MONOLITHIC_FILENAME
+        if legacy_monolith.exists():
+            legacy_monolith.unlink()
     result.update(
         {
             "counts": {

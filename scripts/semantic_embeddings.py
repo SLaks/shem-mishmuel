@@ -42,33 +42,92 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 from smlib.hebrew_text import DIACRITICS_RE, HTML_TAG_RE, strip_diacritics  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
+from smlib.works_registry import get_works_registry  # noqa: E402
 
 log = get_logger("semantic_embeddings")
 
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 REGISTRY_PATH = ROOT / "local_db" / "authority_cues_registry.json"
-MODEL_NAME = "intfloat/multilingual-e5-small"
-EMBED_DIM = 384
+MODEL_PROFILES: dict[str, dict[str, Any]] = {
+    "ein-mishpat-ai-1.7b": {
+        "model_name": "ai-arie/ein-mishpat-ai-1.7b",
+        "embed_dim": 2048,
+        "max_seq_length": 512,
+        "chunk_words": 220,
+        "chunk_stride": 80,
+        "schema_version": "2",
+        "use_e5_prefix": False,
+        "prompt_map": {
+            "parallels": "parallels",
+            "sources": "sources_of_ruling",
+            "related": "related",
+        },
+    },
+    "ein-mishpat-ai-0.6b": {
+        "model_name": "ai-arie/ein-mishpat-ai-0.6b",
+        "embed_dim": 1024,
+        "max_seq_length": 512,
+        "chunk_words": 220,
+        "chunk_stride": 80,
+        "schema_version": "2",
+        "use_e5_prefix": False,
+        "prompt_map": {
+            "parallels": "parallels",
+            "sources": "sources_of_ruling",
+            "related": "related",
+        },
+    },
+    "e5-small": {
+        "model_name": "intfloat/multilingual-e5-small",
+        "embed_dim": 384,
+        "max_seq_length": 256,
+        "chunk_words": 140,
+        "chunk_stride": 40,
+        "schema_version": "1",
+        "use_e5_prefix": True,
+        "prompt_map": {},
+    },
+}
+DEFAULT_PROFILE_NAME = "ein-mishpat-ai-0.6b"
+MODEL_NAME = MODEL_PROFILES[DEFAULT_PROFILE_NAME]["model_name"]
+EMBED_DIM = int(MODEL_PROFILES[DEFAULT_PROFILE_NAME]["embed_dim"])
 
 
 @dataclass(frozen=True)
 class EmbeddingSearchConfig:
-    """Immutable configuration controlling E5 embedding encoding, storage, and dense search."""
+    """Immutable configuration controlling dense embedding encoding, storage, and search."""
 
     model_name: str = MODEL_NAME
     embed_dim: int = EMBED_DIM
-    chunk_words: int = 140
-    chunk_stride: int = 40
+    max_seq_length: int = 512
+    chunk_words: int = 220
+    chunk_stride: int = 80
+    use_e5_prefix: bool = False
     debias_alpha: float = 0.5
     min_keep_debiased: float = 0.25
     min_keep_raw: float = 0.72
     dual_full_weight: float = 0.60
     dual_thesis_weight: float = 0.40
     block_size: int = 20_000
-    schema_version: str = "1"
+    schema_version: str = "2"
 
 
-DEFAULT_CONFIG = EmbeddingSearchConfig()
+def config_for_profile(profile_name: str = DEFAULT_PROFILE_NAME) -> EmbeddingSearchConfig:
+    prof = MODEL_PROFILES.get(profile_name)
+    if prof is None:
+        raise ValueError(f"Unknown embedding profile {profile_name!r}; expected one of {list(MODEL_PROFILES)}")
+    return EmbeddingSearchConfig(
+        model_name=str(prof["model_name"]),
+        embed_dim=int(prof["embed_dim"]),
+        max_seq_length=int(prof["max_seq_length"]),
+        chunk_words=int(prof["chunk_words"]),
+        chunk_stride=int(prof["chunk_stride"]),
+        use_e5_prefix=bool(prof["use_e5_prefix"]),
+        schema_version=str(prof["schema_version"]),
+    )
+
+
+DEFAULT_CONFIG = config_for_profile(DEFAULT_PROFILE_NAME)
 
 PRIORITY_CITATION_CORE_PREFIXES: tuple[str, ...] = (
     "Kuzari%",
@@ -261,6 +320,31 @@ def cmd_sync_meta(config: EmbeddingSearchConfig = DEFAULT_CONFIG) -> int:
     return 0
 
 
+def get_db_embedding_config(con: sqlite3.Connection, fallback: EmbeddingSearchConfig = DEFAULT_CONFIG) -> EmbeddingSearchConfig:
+    """Read active model profile from SQLite `embedding_meta`, falling back to inferred vector dim."""
+    has_meta = con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='embedding_meta'").fetchone()
+    meta = {k: v for k, v in con.execute("SELECT key, value FROM embedding_meta").fetchall()} if has_meta else {}
+    db_model = meta.get("model_name") or ""
+    db_dim_raw = meta.get("embed_dim")
+    inferred_dim = int(db_dim_raw) if db_dim_raw else _infer_existing_embed_dim(con)
+    for prof_name, prof in MODEL_PROFILES.items():
+        if db_model and db_model == prof["model_name"]:
+            return config_for_profile(prof_name)
+        if not db_model and inferred_dim and int(prof["embed_dim"]) == inferred_dim:
+            return config_for_profile(prof_name)
+    if inferred_dim and inferred_dim != fallback.embed_dim:
+        return EmbeddingSearchConfig(
+            model_name=db_model or fallback.model_name,
+            embed_dim=inferred_dim,
+            max_seq_length=fallback.max_seq_length,
+            chunk_words=int(meta.get("chunk_words") or fallback.chunk_words),
+            chunk_stride=int(meta.get("chunk_stride") or fallback.chunk_stride),
+            use_e5_prefix=("e5" in db_model.lower()),
+            schema_version=str(meta.get("schema_version") or fallback.schema_version),
+        )
+    return fallback
+
+
 def has_embeddings(con: sqlite3.Connection) -> bool:
     row = con.execute(
         "SELECT name FROM sqlite_master WHERE type='table' AND name='passage_embeddings'"
@@ -322,38 +406,83 @@ def normalize_work_key(label: str) -> str:
     return WORK_CLEAN_RE.sub("_", (label or "").strip().lower()).strip("_")[:64] or "unknown"
 
 
-def _ext_stream_for_work(work_he: str, ext_ref: str) -> tuple[str, int] | None:
+def _ext_stream_for_work(work_he: str, ext_ref: str, provider: str = "") -> tuple[str, int] | None:
     """
-    Map prioritized `external_segments.work_he` rows to `(intellectual_stream, min_words)`.
-    Returns None for low-yield/noisy external texts so dense build stays fast & focused.
+    Map prioritized `external_segments.work_he` rows to `(intellectual_stream, min_words)`
+    via the canonical `local_db/works_registry.json`.
+    Returns None for circular, post-1926, copyrighted, or low-yield/noisy external texts.
     """
-    w = work_he or ""
-    if any(k in w for k in ("אבני נזר", "אגלי טל")):
-        return ("sochatchov_avnei_nezer", 25)
-    if any(k in w for k in ("חידושי הרי\"ם", "חידושי הרים", "שפת אמת", "קול שמחה")):
-        return ("kotzk_gur_peshischa", 25)
-    if any(k in w for k in ("פרי צדיק", "מי השילוח", "צדקת הצדיק", "סוד ישרים")):
-        return ("izhbitz_radzin_lublin", 25)
-    if any(k in w for k in ("עבודת ישראל", "נועם אלימלך", "דגל מחנה אפרים", "מאור ושמש", "תפארת שלמה")):
-        return ("classic_chassidus", 25)
-    if any(k in w for k in ("מהר\"ל", "גבורות", "נצח ישראל", "נתיבות עולם")):
-        return ("maharal", 25)
-    if any(k in w for k in ("שאגת אריה", "העיטור", "יראים", "מנחת חינוך")):
-        return ("lomdus_halacha", 30)
-    if any(k in w for k in ("מהרש\"א", "עיון יעקב")):
-        return ("parshanut_aggadah", 22)
-    if any(k in w for k in ("נפש החיים", "הכוזרי", "מסילת ישרים", "פרי עץ חיים", "שער הכוונות", "שער הפסוקים", "מגלה עמוקות")):
-        return ("kabbalah_rishonim", 28)
+    reg = get_works_registry()
+    prov = (provider or "").strip().lower()
+    if not prov and ":" in (ext_ref or ""):
+        pfx = ext_ref.split(":", 1)[0].strip().lower()
+        prov = {"dicta": "dicta_library", "wikisource": "wikisource_he"}.get(pfx, pfx)
+    ent = reg.lookup_external(prov or "otzaria", ext_ref, work_he=work_he)
+    if ent is not None:
+        if ent.is_circular() or ent.is_post_1926_or_copyrighted():
+            return None
+        return (ent.intellectual_stream, ent.min_words_embed)
     return None
 
 
+def _group_section_bounded_passages(
+    con: sqlite3.Connection,
+    sref: str,
+    he_text: str,
+    max_chars: int = 1350,
+    min_self_words: int = 75,
+) -> str:
+    """
+    Section-bounded (`patot`) grouping: when a Sefaria segment is shorter than `min_self_words`,
+    safely append sibling segments `:N+1`, `:N+2` within the SAME section (never crossing
+    chapter/section boundaries) up to `max_chars` so 512-token models see full discourse context.
+    """
+    ct = clean_passage_text(he_text, max_chars=max_chars)
+    words = ct.split()
+    if len(words) >= min_self_words or len(ct) >= max_chars - 120:
+        return ct
+    m = re.match(r"^(.*:)(\d+)$", sref or "")
+    if not m:
+        return ct
+    base_prefix, seg_num = m.group(1), int(m.group(2))
+    nxt_refs = [f"{base_prefix}{seg_num + 1}", f"{base_prefix}{seg_num + 2}"]
+    placeholders = ",".join("?" for _ in nxt_refs)
+    rows = dict(
+        con.execute(
+            f"SELECT sefaria_ref, he_text FROM segments WHERE sefaria_ref IN ({placeholders})",
+            tuple(nxt_refs),
+        ).fetchall()
+    )
+    parts = [ct]
+    cur_len = len(ct)
+    for nr in nxt_refs:
+        if nr not in rows:
+            break
+        nxt_c = clean_passage_text(rows[nr], max_chars=max_chars)
+        if not nxt_c:
+            continue
+        if cur_len + 1 + len(nxt_c) > max_chars:
+            rem = max_chars - cur_len - 1
+            if rem >= 120:
+                sp = nxt_c.rfind(" ", 80, rem)
+                parts.append(nxt_c[: (sp if sp != -1 else rem)].strip())
+            break
+        parts.append(nxt_c)
+        cur_len += 1 + len(nxt_c)
+        if len(" ".join(parts).split()) >= 190:
+            break
+    return " ".join(parts).strip()
+
+
 def _select_passages_to_encode(
-    con: sqlite3.Connection, max_ext_per_work: int = 1200
+    con: sqlite3.Connection,
+    max_ext_per_work: int = 1200,
+    max_chars: int = 1350,
 ) -> list[tuple[str, str, str, str, str]]:
     """
     Return balanced, co-citation-prioritized list of `(source_table, ref_key, stream, work_key, clean_text)`
-    not yet embedded. Deduplicates `external_segments` across `otzaria` / `dicta_library` / `wikisource_he`
-    and sorts by passage length to minimize CPU dynamic-padding overhead.
+    not yet embedded. Deduplicates `external_segments` across providers and applies section-bounded
+    (`patot`) neighbor context on short `segments`.
     """
     existing = {
         (r[0], r[1])
@@ -371,7 +500,7 @@ def _select_passages_to_encode(
         ):
             if ("shem_mishmuel_corpus", u_ref) in existing:
                 continue
-            ct = clean_passage_text(he_text, max_chars=650)
+            ct = clean_passage_text(he_text, max_chars=max_chars)
             if len(ct.split()) >= 12:
                 tasks.append((
                     "shem_mishmuel_corpus",
@@ -394,6 +523,7 @@ def _select_passages_to_encode(
         "parshanut_aggadah": 4000,
         "lomdus_halacha": 2500,
         "kabbalah_rishonim": 3000,
+        "mussar_machshavah": 2500,
         "intra_shem_mishmuel": 0,  # Already 100% covered in shem_mishmuel_corpus
     }
     seg_work_caps: dict[str, int] = {
@@ -405,6 +535,7 @@ def _select_passages_to_encode(
         "parshanut_aggadah": 300,
         "lomdus_halacha": 250,
         "kabbalah_rishonim": 220,
+        "mussar_machshavah": 350,
     }
     seg_rows = con.execute(
         """SELECT sefaria_ref, book_he, category, intellectual_stream, word_count, he_text
@@ -432,7 +563,7 @@ def _select_passages_to_encode(
         seg_work_cnts[(st_id, w_key)] = seg_work_cnts.get((st_id, w_key), 0) + 1
         if ("segments", sref) in existing:
             continue
-        ct = clean_passage_text(he_text, max_chars=540)
+        ct = _group_section_bounded_passages(con, sref, he_text, max_chars=max_chars)
         if len(ct.split()) >= 15:
             tasks.append(("segments", sref, st_id, w_key, ct))
 
@@ -459,32 +590,34 @@ def _select_passages_to_encode(
         "sochatchov_avnei_nezer": 2400,
         "kotzk_gur_peshischa": 1500,
         "lomdus_halacha": 1200,
-        "classic_chassidus": 600,
+        "classic_chassidus": 1500,
         "kabbalah_rishonim": 600,
+        "mussar_machshavah": 500,
         "parshanut_aggadah": 400,
         "maharal": 400,
-        "izhbitz_radzin_lublin": 400,
+        "izhbitz_radzin_lublin": 1200,
     }
     ext_work_caps: dict[str, int] = {
         "sochatchov_avnei_nezer": min(max_ext_per_work, 1200),
         "kotzk_gur_peshischa": min(max_ext_per_work, 550),
         "lomdus_halacha": min(max_ext_per_work, 400),
-        "classic_chassidus": min(max_ext_per_work, 250),
+        "classic_chassidus": min(max_ext_per_work, 300),
         "kabbalah_rishonim": min(max_ext_per_work, 250),
+        "mussar_machshavah": min(max_ext_per_work, 400),
         "parshanut_aggadah": min(max_ext_per_work, 400),
         "maharal": min(max_ext_per_work, 400),
-        "izhbitz_radzin_lublin": min(max_ext_per_work, 400),
+        "izhbitz_radzin_lublin": min(max_ext_per_work, 300),
     }
 
     seen_ext_dedup: set[tuple[str, str]] = set()
     ext_stream_cnts: dict[str, int] = {}
     ext_work_cnts: dict[str, int] = {}
 
-    for ext_ref, _prov, work_he, wc, he_text in ext_rows:
+    for ext_ref, prov, work_he, wc, he_text in ext_rows:
         shdr, is_dup = meta_by_ext.get(ext_ref, ("", 0))
         if is_dup == 1:
             continue
-        mapped = _ext_stream_for_work(work_he, ext_ref)
+        mapped = _ext_stream_for_work(work_he, ext_ref, provider=prov)
         if not mapped:
             continue
         stream, min_w = mapped
@@ -492,7 +625,7 @@ def _select_passages_to_encode(
             continue
         w_base = re.sub(r"\s+(חלק\s+[א-ת]|אורח חיים|יורה דעה|אבן העזר|חושן משפט).*", "", work_he).strip()
         w_key = normalize_work_key(w_base)
-        ct = clean_passage_text(he_text, max_chars=960, header_prefix=shdr)
+        ct = clean_passage_text(he_text, max_chars=max_chars, header_prefix=shdr)
         sig = hashlib.md5(ct[:160].encode("utf-8")).hexdigest()[:12]
         if (w_key, sig) in seen_ext_dedup:
             continue
@@ -513,18 +646,58 @@ def _select_passages_to_encode(
     return tasks
 
 
-def _load_model(local_files_only: bool = True) -> Any:
+def _load_model(
+    config: EmbeddingSearchConfig = DEFAULT_CONFIG,
+    local_files_only: bool = True,
+) -> Any:
     _np, torch, SentenceTransformer = _import_ml()
-    torch.set_num_threads(max(1, min(12, torch.get_num_threads())))
-    model = SentenceTransformer(MODEL_NAME, device="cpu", local_files_only=local_files_only)
-    model.max_seq_length = 256
+    torch.set_num_threads(max(1, min(14, torch.get_num_threads())))
+    model = SentenceTransformer(config.model_name, device="cpu", local_files_only=local_files_only)
+    model.max_seq_length = config.max_seq_length
+    prompts = getattr(model, "prompts", None)
+    if isinstance(prompts, dict) and prompts:
+        log.info("Loaded %s (dim=%d, max_seq=%d, prompts=%s)", config.model_name, config.embed_dim, config.max_seq_length, sorted(prompts.keys()))
     return model
 
 
-def compute_stream_centroids(con: sqlite3.Connection) -> dict[str, int]:
+def _resolve_prompt_name(model: Any, prompt_kind: str = "parallels") -> str | None:
+    prompts = getattr(model, "prompts", None)
+    if not isinstance(prompts, dict) or not prompts:
+        return None
+    if prompt_kind in prompts:
+        return prompt_kind
+    if prompt_kind == "document":
+        return "document" if "document" in prompts else None
+    for cand in ("parallels", "related", "sources_of_ruling", "query"):
+        if cand in prompts:
+            return cand
+    return None
+
+
+def cmd_download_model(config: EmbeddingSearchConfig = DEFAULT_CONFIG) -> int:
+    """Download the configured SentenceTransformer model into local HuggingFace cache."""
+    print(f"Downloading embedding model {config.model_name} (dim={config.embed_dim})...", flush=True)
+    model = _load_model(config=config, local_files_only=False)
+    prompts = getattr(model, "prompts", None)
+    dim_fn = getattr(model, "get_embedding_dimension", None) or model.get_sentence_embedding_dimension
+    dim_actual = dim_fn()
+    print(
+        f"Cached {config.model_name} cleanly (actual_dim={dim_actual}, prompts={sorted(prompts.keys()) if isinstance(prompts, dict) else []}).",
+        flush=True,
+    )
+    return 0
+
+
+def compute_stream_centroids(
+    con: sqlite3.Connection,
+    *,
+    config: EmbeddingSearchConfig | None = None,
+) -> dict[str, int]:
     """Compute and persist normalized float16 centroids per stream & `__ALL__` in SQLite."""
     np, _torch, _st = _import_ml()
     ensure_embeddings_table(con)
+    active_cfg = config or get_db_embedding_config(con)
+    dim = int(_infer_existing_embed_dim(con) or active_cfg.embed_dim)
     sums: dict[str, Any] = {}
     counts: dict[str, int] = {}
     cur = con.execute("SELECT stream, vec FROM passage_embeddings")
@@ -532,9 +705,9 @@ def compute_stream_centroids(con: sqlite3.Connection) -> dict[str, int]:
         rows = cur.fetchmany(20_000)
         if not rows:
             break
-        mat = np.frombuffer(b"".join(r[1] for r in rows), dtype=np.float16).reshape(len(rows), EMBED_DIM).astype(np.float32)
+        mat = np.frombuffer(b"".join(r[1] for r in rows), dtype=np.float16).reshape(len(rows), dim).astype(np.float32)
         if "__ALL__" not in sums:
-            sums["__ALL__"] = np.zeros(EMBED_DIM, dtype=np.float64)
+            sums["__ALL__"] = np.zeros(dim, dtype=np.float64)
             counts["__ALL__"] = 0
         sums["__ALL__"] += mat.sum(axis=0)
         counts["__ALL__"] += len(rows)
@@ -543,7 +716,7 @@ def compute_stream_centroids(con: sqlite3.Connection) -> dict[str, int]:
             stream_idxs.setdefault(st, []).append(idx)
         for st, idxs in stream_idxs.items():
             if st not in sums:
-                sums[st] = np.zeros(EMBED_DIM, dtype=np.float64)
+                sums[st] = np.zeros(dim, dtype=np.float64)
                 counts[st] = 0
             sums[st] += mat[idxs].sum(axis=0)
             counts[st] += len(idxs)
@@ -570,7 +743,7 @@ def _load_centroids_map(con: sqlite3.Connection) -> dict[str, Any]:
     return out
 
 
-def cmd_recompute_centroids() -> int:
+def cmd_recompute_centroids(config: EmbeddingSearchConfig | None = None) -> int:
     if not DB_PATH.exists():
         raise FileNotFoundError(f"Missing SQLite database: {DB_PATH}")
     con = sqlite3.connect(str(DB_PATH))
@@ -578,13 +751,33 @@ def cmd_recompute_centroids() -> int:
         print("No passage_embeddings rows to compute centroids.", flush=True)
         con.close()
         return 0
-    cnts = compute_stream_centroids(con)
+    cnts = compute_stream_centroids(con, config=config)
     con.close()
     print(f"Computed {len(cnts)} stream centroids (total={cnts.get('__ALL__', 0)}).", flush=True)
     return 0
 
 
-def cmd_build(batch_size: int = 64, max_ext_per_work: int = 1200, rebuild: bool = False) -> int:
+def _encode_text_batch(model: Any, texts: list[str], *, batch_size: int, prompt_name: str | None = None) -> Any:
+    if prompt_name:
+        try:
+            return model.encode(
+                texts,
+                batch_size=batch_size,
+                normalize_embeddings=True,
+                show_progress_bar=False,
+                prompt_name=prompt_name,
+            )
+        except TypeError:
+            pass
+    return model.encode(texts, batch_size=batch_size, normalize_embeddings=True, show_progress_bar=False)
+
+
+def cmd_build(
+    batch_size: int = 64,
+    max_ext_per_work: int = 1200,
+    rebuild: bool = False,
+    config: EmbeddingSearchConfig = DEFAULT_CONFIG,
+) -> int:
     if not DB_PATH.exists():
         raise FileNotFoundError(f"Missing SQLite database: {DB_PATH}")
     np, torch, _st = _import_ml()
@@ -596,34 +789,42 @@ def cmd_build(batch_size: int = 64, max_ext_per_work: int = 1200, rebuild: bool 
         con.execute("DELETE FROM passage_embeddings")
         con.execute("DELETE FROM passage_embeddings_chunks")
         con.execute("DELETE FROM stream_centroids")
+        con.execute("DELETE FROM embedding_meta")
         con.commit()
 
-    tasks = _select_passages_to_encode(con, max_ext_per_work=max_ext_per_work)
+    max_chars_val = 1400 if config.max_seq_length >= 512 else 720
+    tasks = _select_passages_to_encode(con, max_ext_per_work=max_ext_per_work, max_chars=max_chars_val)
     if not tasks:
         print("All eligible passages already embedded in passage_embeddings.", flush=True)
-        compute_stream_centroids(con)
-        write_embedding_meta(con)
+        compute_stream_centroids(con, config=config)
+        write_embedding_meta(con, config=config)
         con.close()
         return 0
 
-    print(f"Encoding {len(tasks)} unembedded passages using {MODEL_NAME} (batch_size={batch_size}, max_seq_length=256)...", flush=True)
-    model = _load_model(local_files_only=True)
+    print(
+        f"Encoding {len(tasks)} unembedded passages using {config.model_name} "
+        f"(dim={config.embed_dim}, batch_size={batch_size}, max_seq_length={config.max_seq_length})...",
+        flush=True,
+    )
+    model = _load_model(config=config, local_files_only=True)
 
-    # Expand 140-word / 40-stride sliding windows when full-text rebuild/new encode runs
     chunk_tasks: list[tuple[str, str, int, str, str, str]] = []
     for stbl, rkey, strm, wkey, ctext in tasks:
-        wins = split_sliding_word_chunks(ctext, window_words=140, stride_words=40)
+        wins = split_sliding_word_chunks(ctext, window_words=config.chunk_words, stride_words=config.chunk_stride)
         for cidx, wtxt in enumerate(wins):
             chunk_tasks.append((stbl, rkey, cidx, strm, wkey, wtxt))
 
+    # Write initial embedding_meta early so resumable partial builds stay self-consistent
+    write_embedding_meta(con, config=config, detected_dim=config.embed_dim)
+    p_doc = _resolve_prompt_name(model, prompt_kind="document") if not config.use_e5_prefix else None
     t0 = time.time()
-    chunk_commit = 2000
+    chunk_commit = 1500
     done = 0
     for i in range(0, len(chunk_tasks), batch_size):
         batch = chunk_tasks[i : i + batch_size]
-        texts = ["passage: " + row[5] for row in batch]
+        texts = [("passage: " + row[5]) if config.use_e5_prefix else row[5] for row in batch]
         with torch.inference_mode():
-            vecs = model.encode(texts, batch_size=batch_size, normalize_embeddings=True, show_progress_bar=False)
+            vecs = _encode_text_batch(model, texts, batch_size=batch_size, prompt_name=p_doc)
         vecs_f16 = np.asarray(vecs, dtype=np.float16)
 
         base_rows = [
@@ -655,20 +856,10 @@ def cmd_build(batch_size: int = 64, max_ext_per_work: int = 1200, rebuild: bool 
                 f"{rate:.1f} chunk/s | elapsed {elapsed:.1f}s | ETA {eta_s / 60:.1f}m",
                 flush=True,
             )
-            if done >= 4000 and eta_s > 1800:
-                print(
-                    "WARNING: Projected remaining CPU encoding time exceeds 30 minutes; "
-                    "progress committed so far.",
-                    flush=True,
-                )
-                compute_stream_centroids(con)
-                write_embedding_meta(con)
-                con.close()
-                return 3
 
     con.commit()
-    compute_stream_centroids(con)
-    write_embedding_meta(con)
+    compute_stream_centroids(con, config=config)
+    write_embedding_meta(con, config=config, detected_dim=config.embed_dim)
     con.close()
     print(f"Completed embedding {done} chunks in {time.time() - t0:.1f}s.", flush=True)
     return 0
@@ -695,20 +886,38 @@ def cmd_stats() -> int:
 
 # ---- Library APIs for `parallel_retriever.py` ----
 
+_CACHED_MODEL_KEY: str = ""
 _CACHED_MODEL: Any = None
 
 
-def encode_queries(texts: list[str]) -> Any:
-    """Encode a list of Hebrew query strings into L2-normalized float32 matrix `(N, 384)`."""
-    global _CACHED_MODEL
+def encode_queries(
+    texts: list[str],
+    *,
+    config: EmbeddingSearchConfig | None = None,
+    prompt_kind: str = "parallels",
+) -> Any:
+    """Encode Hebrew query strings into L2-normalized float32 matrix `(N, embed_dim)`."""
+    global _CACHED_MODEL, _CACHED_MODEL_KEY
     np, torch, _st = _import_ml()
+    active_cfg = config
+    if active_cfg is None:
+        if DB_PATH.exists():
+            with sqlite3.connect(str(DB_PATH)) as _con:
+                active_cfg = get_db_embedding_config(_con)
+        else:
+            active_cfg = DEFAULT_CONFIG
     if not texts:
-        return np.zeros((0, EMBED_DIM), dtype=np.float32)
-    if _CACHED_MODEL is None:
-        _CACHED_MODEL = _load_model(local_files_only=True)
-    prefixed = ["query: " + clean_passage_text(t, max_chars=600) for t in texts]
+        return np.zeros((0, active_cfg.embed_dim), dtype=np.float32)
+    if _CACHED_MODEL is None or _CACHED_MODEL_KEY != active_cfg.model_name:
+        _CACHED_MODEL = _load_model(config=active_cfg, local_files_only=True)
+        _CACHED_MODEL_KEY = active_cfg.model_name
+    prepared = [
+        ("query: " + clean_passage_text(t, max_chars=900)) if active_cfg.use_e5_prefix else clean_passage_text(t, max_chars=900)
+        for t in texts
+    ]
+    p_name = _resolve_prompt_name(_CACHED_MODEL, prompt_kind=prompt_kind) if not active_cfg.use_e5_prefix else None
     with torch.inference_mode():
-        vecs = _CACHED_MODEL.encode(prefixed, batch_size=32, normalize_embeddings=True, show_progress_bar=False)
+        vecs = _encode_text_batch(_CACHED_MODEL, prepared, batch_size=32, prompt_name=p_name)
     return np.asarray(vecs, dtype=np.float32)
 
 
@@ -722,12 +931,19 @@ def _debias_query_matrix(q_mat: Any, centroids: dict[str, Any], alpha: float = 0
     return q_mat
 
 
-def _debias_target_block(mat: Any, streams: list[str], centroids: dict[str, Any], alpha: float = 0.5) -> Any:
+def _debias_target_block(
+    mat: Any,
+    streams: list[str],
+    centroids: dict[str, Any],
+    alpha: float = 0.5,
+    embed_dim: int = EMBED_DIM,
+) -> Any:
     np, _torch, _st = _import_ml()
     if not centroids:
         return mat
+    dim = int(mat.shape[1]) if mat.ndim == 2 and mat.shape[1] else embed_dim
     c_default = centroids.get("__ALL__")
-    c_mat = np.stack([centroids.get(s, c_default) if (s in centroids or c_default is not None) else np.zeros(EMBED_DIM, dtype=np.float32) for s in streams])
+    c_mat = np.stack([centroids.get(s, c_default) if (s in centroids or c_default is not None) else np.zeros(dim, dtype=np.float32) for s in streams])
     dm = mat - alpha * c_mat
     norms = np.linalg.norm(dm, axis=1, keepdims=True)
     return dm / np.maximum(norms, 1e-6)
@@ -794,7 +1010,7 @@ def search_dense_batch(
         fallback_rows += sum(int(r[5]) for r in rows)
         mat = np.frombuffer(b"".join(r[4] for r in rows), dtype=np.float16).reshape(len(rows), config.embed_dim).astype(np.float32)
         if debias_alpha > 0.0 and centroids:
-            mat = _debias_target_block(mat, [r[2] for r in rows], centroids, alpha=debias_alpha)
+            mat = _debias_target_block(mat, [r[2] for r in rows], centroids, alpha=debias_alpha, embed_dim=config.embed_dim)
         sims = q_mat @ mat.T
         k_block = min(top_k + 40, len(rows))
         top_idxs = np.argpartition(-sims, kth=k_block - 1, axis=1)[:, :k_block]
@@ -837,18 +1053,21 @@ def search_dual_dense_batch(
     top_k: int = 80,
     allowed_tables: tuple[str, ...] = ("segments", "external_segments"),
     exclude_refs_per_query: list[set[str]] | None = None,
+    config: EmbeddingSearchConfig | None = None,
 ) -> list[list[tuple[float, str, str, str, str]]]:
     """
     Combine conceptual full-unit dense scores (0.60) and core kushya/yesod thesis scores (0.40).
     """
     if full_vecs is None or len(full_vecs) == 0:
         return []
+    active_cfg = config or get_db_embedding_config(con)
     full_res = search_dense_batch(
         con,
         full_vecs,
         top_k=top_k + 30,
         allowed_tables=allowed_tables,
         exclude_refs_per_query=exclude_refs_per_query,
+        config=active_cfg,
     )
     thesis_res = search_dense_batch(
         con,
@@ -856,18 +1075,19 @@ def search_dual_dense_batch(
         top_k=top_k + 30,
         allowed_tables=allowed_tables,
         exclude_refs_per_query=exclude_refs_per_query,
+        config=active_cfg,
     )
     out: list[list[tuple[float, str, str, str, str]]] = []
     for f_list, t_list in zip(full_res, thesis_res):
         by_key: dict[tuple[str, str], list[Any]] = {}
         for sc, stbl, rkey, strm, wkey in f_list:
-            by_key[(stbl, rkey)] = [0.60 * sc, stbl, rkey, strm, wkey]
+            by_key[(stbl, rkey)] = [active_cfg.dual_full_weight * sc, stbl, rkey, strm, wkey]
         for sc, stbl, rkey, strm, wkey in t_list:
             k = (stbl, rkey)
             if k in by_key:
-                by_key[k][0] += 0.40 * sc
+                by_key[k][0] += active_cfg.dual_thesis_weight * sc
             else:
-                by_key[k] = [0.40 * sc, stbl, rkey, strm, wkey]
+                by_key[k] = [active_cfg.dual_thesis_weight * sc, stbl, rkey, strm, wkey]
         merged = sorted((tuple(v) for v in by_key.values()), key=lambda x: -x[0])
         out.append(merged[:top_k])
     return out
@@ -880,17 +1100,21 @@ def search_citation_rescue_dense(
     con: sqlite3.Connection,
     quote_he: str,
     top_k: int = 12,
+    *,
+    config: EmbeddingSearchConfig | None = None,
 ) -> list[tuple[str, str]]:
     """
     Cached dense candidate lookup used strictly as an additive Citation Rescue generator.
-    Caches the normalized float32 embedding matrix in memory once per process (~40 MB).
+    Caches the normalized float32 embedding matrix in memory once per process.
     """
     global _RESCUE_MATRIX_CACHE
     if not has_embeddings(con):
         return []
-    _validate_embedding_meta(con)
+    active_cfg = config or get_db_embedding_config(con)
+    _validate_embedding_meta(con, config=active_cfg)
+    dim = active_cfg.embed_dim
     np, _torch, _st = _import_ml()
-    db_path_key = str(con.execute("PRAGMA database_list").fetchone()[2] or "")
+    db_path_key = f"{con.execute('PRAGMA database_list').fetchone()[2] or ''}:{active_cfg.model_name}:{dim}"
     if _RESCUE_MATRIX_CACHE is None or _RESCUE_MATRIX_CACHE[0] != db_path_key:
         dup_ext_refs: set[str] = set()
         if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments_meta'").fetchone():
@@ -900,16 +1124,16 @@ def search_citation_rescue_dense(
         ).fetchall()
         rows = [r for r in rows if not (r[0] == "external_segments" and r[1] in dup_ext_refs)]
         if not rows:
-            _RESCUE_MATRIX_CACHE = (db_path_key, [], np.zeros((0, EMBED_DIM), dtype=np.float32))
+            _RESCUE_MATRIX_CACHE = (db_path_key, [], np.zeros((0, dim), dtype=np.float32))
         else:
             keys = [(r[0], r[1]) for r in rows]
-            mat = np.frombuffer(b"".join(r[2] for r in rows), dtype=np.float16).reshape(len(rows), EMBED_DIM).astype(np.float32)
+            mat = np.frombuffer(b"".join(r[2] for r in rows), dtype=np.float16).reshape(len(rows), dim).astype(np.float32)
             _RESCUE_MATRIX_CACHE = (db_path_key, keys, mat)
 
     _k, keys, mat = _RESCUE_MATRIX_CACHE
     if len(keys) == 0:
         return []
-    qvec = encode_queries([quote_he])[0]
+    qvec = encode_queries([quote_he], config=active_cfg, prompt_kind="sources")[0]
     sims = mat @ qvec
     k = min(top_k, len(keys))
     top_idxs = np.argpartition(-sims, kth=k - 1)[:k]
@@ -1029,7 +1253,11 @@ def _select_citation_work_tasks(
     return tasks
 
 
-def cmd_build_citation_works(batch_size: int = 96, include_zohar: bool = True) -> int:
+def cmd_build_citation_works(
+    batch_size: int = 96,
+    include_zohar: bool = True,
+    config: EmbeddingSearchConfig = DEFAULT_CONFIG,
+) -> int:
     """Embed 100% of priority cited works and chunked long passages for citation & self-ref rescue."""
     if not DB_PATH.exists():
         raise FileNotFoundError(f"Missing SQLite database: {DB_PATH}")
@@ -1045,32 +1273,32 @@ def cmd_build_citation_works(batch_size: int = 96, include_zohar: bool = True) -
     tasks = _select_citation_work_tasks(con, include_zohar=include_zohar)
     if not tasks:
         print("All priority citation works & chunks already embedded.", flush=True)
-        compute_stream_centroids(con)
+        compute_stream_centroids(con, config=config)
         con.close()
         return 0
 
     chunk_tasks: list[tuple[str, str, int, str, str, str]] = []
     for stbl, rkey, strm, wkey, ctext, allow_multi in tasks:
         if allow_multi:
-            wins = split_sliding_word_chunks(ctext, window_words=140, stride_words=45)
+            wins = split_sliding_word_chunks(ctext, window_words=config.chunk_words, stride_words=config.chunk_stride)
         else:
-            wins = [ctext[:540]]
+            wins = [ctext[: (1350 if config.max_seq_length >= 512 else 540)]]
         for cidx, wtxt in enumerate(wins):
             chunk_tasks.append((stbl, rkey, cidx, strm, wkey, wtxt))
 
     # Sort non-Zohar core tasks before Zohar while keeping short-to-long batching inside groups
     chunk_tasks.sort(key=lambda r: (1 if r[1].startswith("Zohar") else 0, len(r[5])))
-    print(f"Encoding {len(tasks)} priority passages ({len(chunk_tasks)} chunks) using {MODEL_NAME}...", flush=True)
-    model = _load_model(local_files_only=True)
+    print(f"Encoding {len(tasks)} priority passages ({len(chunk_tasks)} chunks) using {config.model_name}...", flush=True)
+    model = _load_model(config=config, local_files_only=True)
 
     t0 = time.time()
     chunk_commit = 2000
     done = 0
     for i in range(0, len(chunk_tasks), batch_size):
         batch = chunk_tasks[i : i + batch_size]
-        texts = ["passage: " + row[5] for row in batch]
+        texts = [("passage: " + row[5]) if config.use_e5_prefix else row[5] for row in batch]
         with torch.inference_mode():
-            vecs = model.encode(texts, batch_size=batch_size, normalize_embeddings=True, show_progress_bar=False)
+            vecs = _encode_text_batch(model, texts, batch_size=batch_size)
         vecs_f16 = np.asarray(vecs, dtype=np.float16)
 
         base_rows = [
@@ -1104,8 +1332,8 @@ def cmd_build_citation_works(batch_size: int = 96, include_zohar: bool = True) -
             )
 
     con.commit()
-    compute_stream_centroids(con)
-    write_embedding_meta(con)
+    compute_stream_centroids(con, config=config)
+    write_embedding_meta(con, config=config)
     con.close()
     print(f"Completed priority citation embeddings ({done} chunks) in {time.time() - t0:.1f}s.", flush=True)
     return 0
@@ -1122,6 +1350,7 @@ def search_book_scoped_dense(
     *,
     top_k: int = 12,
     min_score: float = 0.68,
+    config: EmbeddingSearchConfig | None = None,
 ) -> list[tuple[float, str, str]]:
     """
     Dense cosine search strictly scoped to candidate book/author prefixes in `passage_embeddings`
@@ -1129,12 +1358,15 @@ def search_book_scoped_dense(
     """
     if not ref_prefixes or not has_embeddings(con):
         return []
-    _validate_embedding_meta(con)
+    active_cfg = config or get_db_embedding_config(con)
+    _validate_embedding_meta(con, config=active_cfg)
+    dim = active_cfg.embed_dim
     np, _torch, _st = _import_ml()
-    qvec = encode_queries([query_he])[0]
+    qvec = encode_queries([query_he], config=active_cfg, prompt_kind="sources")[0]
 
     params = tuple(sorted(p if p.endswith("%") else f"{p}%" for p in ref_prefixes))
-    cached = _BOOK_EMBED_CACHE.get(params)
+    cache_key = (active_cfg.model_name, *params)
+    cached = _BOOK_EMBED_CACHE.get(cache_key)
     if cached is None:
         like_clauses = " OR ".join("ref_key LIKE ?" for _ in params)
         rows_all: list[tuple[str, str, bytes]] = []
@@ -1157,12 +1389,12 @@ def search_book_scoped_dense(
                 rows_all.append((stbl, rkey, v))
 
         if not rows_all:
-            _BOOK_EMBED_CACHE[params] = ([], None)
+            _BOOK_EMBED_CACHE[cache_key] = ([], None)
             return []
         meta = [(r[0], r[1]) for r in rows_all]
-        mat = np.frombuffer(b"".join(r[2] for r in rows_all), dtype=np.float16).reshape(len(rows_all), EMBED_DIM).astype(np.float32)
+        mat = np.frombuffer(b"".join(r[2] for r in rows_all), dtype=np.float16).reshape(len(rows_all), dim).astype(np.float32)
         cached = (meta, mat)
-        _BOOK_EMBED_CACHE[params] = cached
+        _BOOK_EMBED_CACHE[cache_key] = cached
 
     meta, mat = cached
     if mat is None or not meta:
@@ -1188,14 +1420,17 @@ def search_shem_mishmuel_dense(
     allowed_refs: set[str] | None = None,
     top_k: int = 15,
     min_score: float = 0.65,
+    config: EmbeddingSearchConfig | None = None,
 ) -> list[tuple[float, str]]:
     """Dense cosine search across `shem_mishmuel_corpus` embeddings with in-memory matrix cache."""
     global _SM_EMBED_CACHE
     if not has_embeddings(con):
         return []
-    _validate_embedding_meta(con)
+    active_cfg = config or get_db_embedding_config(con)
+    _validate_embedding_meta(con, config=active_cfg)
+    dim = active_cfg.embed_dim
     np, _torch, _st = _import_ml()
-    qvec = encode_queries([query_he])[0]
+    qvec = encode_queries([query_he], config=active_cfg, prompt_kind="parallels")[0]
 
     if _SM_EMBED_CACHE is None:
         use_tbl = "passage_embeddings_chunks" if has_chunk_embeddings(con) else "passage_embeddings"
@@ -1213,7 +1448,7 @@ def search_shem_mishmuel_dense(
             _SM_EMBED_CACHE = ([], None)
         else:
             sm_refs = [r[0] for r in rows]
-            sm_mat = np.frombuffer(b"".join(r[1] for r in rows), dtype=np.float16).reshape(len(rows), EMBED_DIM).astype(np.float32)
+            sm_mat = np.frombuffer(b"".join(r[1] for r in rows), dtype=np.float16).reshape(len(rows), dim).astype(np.float32)
             _SM_EMBED_CACHE = (sm_refs, sm_mat)
 
     sm_refs, sm_mat = _SM_EMBED_CACHE
@@ -1236,34 +1471,36 @@ def search_shem_mishmuel_dense(
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Build & query local CPU E5 dense embeddings in SQLite")
+    ap = argparse.ArgumentParser(description="Build & query local CPU dense embeddings in SQLite")
     grp = ap.add_mutually_exclusive_group(required=True)
-    grp.add_argument("--download-model", action="store_true", help="Download intfloat/multilingual-e5-small (needs network)")
+    grp.add_argument("--download-model", action="store_true", help="Download configured embedding model (needs network)")
     grp.add_argument("--build", action="store_true", help="Encode unembedded SQLite passages using local HF cache")
     grp.add_argument("--build-citation-works", action="store_true", help="Encode 100% of priority citation works & chunked passages")
     grp.add_argument("--rebuild", action="store_true", help="Rebuild all passage_embeddings & sliding-window chunks cleanly")
     grp.add_argument("--recompute-centroids", action="store_true", help="Recompute stream_centroids from existing passage_embeddings")
     grp.add_argument("--sync-meta", action="store_true", help="Write/update embedding_meta in existing SQLite DB without re-encoding")
     grp.add_argument("--stats", action="store_true", help="Show passage_embeddings row statistics")
+    ap.add_argument("--profile", default=DEFAULT_PROFILE_NAME, choices=sorted(MODEL_PROFILES.keys()), help="Embedding model profile")
     ap.add_argument("--include-citation-works", action="store_true", help="With --build, also encode priority citation works")
     ap.add_argument("--no-zohar", action="store_true", help="Exclude main Zohar when running --build-citation-works")
     ap.add_argument("--batch-size", type=int, default=64)
     ap.add_argument("--max-ext-per-work", type=int, default=1200)
     args = ap.parse_args()
 
+    cfg = config_for_profile(args.profile)
     if args.download_model:
-        return cmd_download_model()
+        return cmd_download_model(config=cfg)
     if args.sync_meta:
-        return cmd_sync_meta()
+        return cmd_sync_meta(config=cfg)
     if args.build_citation_works:
-        return cmd_build_citation_works(batch_size=max(64, args.batch_size), include_zohar=not args.no_zohar)
+        return cmd_build_citation_works(batch_size=max(64, args.batch_size), include_zohar=not args.no_zohar, config=cfg)
     if args.build or args.rebuild:
-        rc = cmd_build(batch_size=args.batch_size, max_ext_per_work=args.max_ext_per_work, rebuild=args.rebuild)
+        rc = cmd_build(batch_size=args.batch_size, max_ext_per_work=args.max_ext_per_work, rebuild=args.rebuild, config=cfg)
         if rc == 0 and args.include_citation_works:
-            rc = cmd_build_citation_works(batch_size=max(64, args.batch_size), include_zohar=not args.no_zohar)
+            rc = cmd_build_citation_works(batch_size=max(64, args.batch_size), include_zohar=not args.no_zohar, config=cfg)
         return rc
     if args.recompute_centroids:
-        return cmd_recompute_centroids()
+        return cmd_recompute_centroids(config=cfg)
     if args.stats:
         return cmd_stats()
     return 1

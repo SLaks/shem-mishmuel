@@ -170,6 +170,26 @@ _NAMED_SECTION_CUE_RE = re.compile(
     rf"(?:כבר\s+(?:אמרנו|בארנו|ביארנו|כתבנו|דברנו|דיברנו|פרשנו|פירשנו|הזכרנו)|כמ[\"״]ש|לעיל)\s+ב?)({_NAMED_SEC_ALT})(?=\s|[.,;:?!)\-\n]|$)"
 )
 
+BEIT_ABBA_CUE_RE = re.compile(
+    r'(?:אבי\s+אדמו["״]ר(?:\s+זצוק["״]ל)?|אאמו["״]ר(?:\s+זצוק["״]ל)?|'
+    r'מפי\s+אבא\s+מארי|אבא\s+מארי(?:\s+ז["״]ל)?|אבני\s+נזר|אגלי\s+טל)'
+)
+_BEIT_ABBA_STOP_STEMS = frozenset({
+    "אדמור", "אאמור", "אבי", "אבא", "מארי", "זצל", "זצוקל", "עכל", "וכו",
+    "אבני", "נזר", "אגלי", "שמעתי", "אמר", "אומר", "פירש", "ביאר", "באר",
+    "כתב", "הגיד", "כמו", "שכתוב", "שנאמר", "בזה", "היינו", "ענין", "עניין",
+    "אלא", "אבל", "שהרי", "כיון", "מכל", "מקום", "אפשר", "לומר", "נראה",
+    "דבר", "יודע", "בענין", "להבין", "דהנה", "והנה", "שיש", "מזה", "לפי",
+})
+_MINHASH_MASK = (1 << 64) - 1
+_MINHASH_SEEDS: tuple[tuple[int, int], ...] = tuple(
+    (
+        ((i + 1) * 0x9E3779B97F4A7C15 + 0xBF58476D1CE4E5B9) & _MINHASH_MASK | 1,
+        ((i + 1) * 0x94D049BB133111EB + 0x2545F4914F6CDD1D) & _MINHASH_MASK,
+    )
+    for i in range(64)
+)
+
 
 @dataclass
 class TemporalCue:
@@ -907,25 +927,304 @@ def merge_selfref_verdicts(run_dir: Path) -> int:
     return 0
 
 
+def extract_beit_abba_spans(text: str, *, max_chars: int = 280) -> list[tuple[str, str]]:
+    """Extract `(cue_he, span_he)` statements following explicit Father/Avnei Nezer cues."""
+    plain = _NIKUD_RE.sub("", text or "")
+    out: list[tuple[str, str]] = []
+    last_end = -1
+    for m in BEIT_ABBA_CUE_RE.finditer(plain):
+        if m.start() < last_end:
+            continue
+        end = min(len(plain), m.start() + max_chars)
+        period = plain.find(". ", m.start() + 70, end)
+        if period != -1:
+            end = period + 1
+        elif end < len(plain):
+            sp = plain.rfind(" ", m.start() + 90, end)
+            if sp != -1:
+                end = sp
+        span = re.sub(r"\s+", " ", plain[m.start():end]).strip()
+        if len(span) >= 35:
+            cue = re.sub(r"\s+", " ", m.group(0)).strip()
+            out.append((cue, span))
+            last_end = m.start() + 90
+    return out
+
+
+def _beit_abba_features(span_he: str) -> tuple[list[str], set[str]]:
+    """Return `(stems, shingle_features)` for MinHash LSH clustering."""
+    words = [
+        _strip_prefix_stem(w)
+        for w in _norm_words(span_he)
+        if len(w) >= 3
+    ]
+    stems = [w for w in words if w not in _BEIT_ABBA_STOP_STEMS and len(w) >= 3]
+    feats: set[str] = set()
+    for i in range(len(stems)):
+        feats.add(f"1:{stems[i]}")
+        if i + 1 < len(stems):
+            feats.add(f"2:{stems[i]}_{stems[i + 1]}")
+        if i + 2 < len(stems):
+            feats.add(f"3:{stems[i]}_{stems[i + 1]}_{stems[i + 2]}")
+    return stems, feats
+
+
+def _minhash64_signature(features: set[str]) -> tuple[int, ...]:
+    """Compute deterministic 64-permutation MinHash signature using stdlib blake2b."""
+    if not features:
+        return tuple(_MINHASH_MASK for _ in range(64))
+    base_hashes = [
+        int.from_bytes(hashlib.blake2b(f.encode("utf-8"), digest_size=8).digest(), "little")
+        for f in sorted(features)
+    ]
+    sig: list[int] = []
+    for a, b in _MINHASH_SEEDS:
+        mval = _MINHASH_MASK
+        for h0 in base_hashes:
+            hv = (a * h0 + b) & _MINHASH_MASK
+            if hv < mval:
+                mval = hv
+        sig.append(mval)
+    return tuple(sig)
+
+
+def cluster_beit_abba_echoes(con: sqlite3.Connection) -> list[dict[str, Any]]:
+    """
+    Cluster `אבי אדמו\"ר` / `אאמו\"ר` / `אבני נזר` teachings across all units
+    in `shem_mishmuel_corpus` via 64-permutation MinHash LSH (16 bands x 4 rows),
+    persist `beit_abba_echo_clusters` + `beit_abba_echo_members` in SQLite, and
+    return the built clusters.
+    """
+    rows = con.execute(
+        """
+        SELECT unit_ref, section_id, section_title_he, chapter, year_he, year_num, he_ref, he_text
+        FROM shem_mishmuel_corpus
+        WHERE he_text LIKE '%אבי אדמו%'
+           OR he_text LIKE '%אאמו%'
+           OR he_text LIKE '%אבא מארי%'
+           OR he_text LIKE '%אבני נזר%'
+           OR he_text LIKE '%אגלי טל%'
+        ORDER BY year_num, section_id, chapter, unit_ref
+        """
+    ).fetchall()
+
+    spans: list[dict[str, Any]] = []
+    for uref, sec_id, sec_he, ch, yr_he, yr_num, href, txt in rows:
+        for cue, span in extract_beit_abba_spans(txt or ""):
+            stems, feats = _beit_abba_features(span)
+            unique_stems = set(stems)
+            if len(unique_stems) < 4 or len(feats) < 6:
+                continue
+            spans.append({
+                "idx": len(spans),
+                "unit_ref": uref,
+                "section_id": sec_id,
+                "section_title_he": sec_he or "",
+                "chapter": int(ch or 0),
+                "year_he": yr_he or "",
+                "year_num": int(yr_num or 0),
+                "he_ref": href or "",
+                "cue_he": cue,
+                "span_he": span,
+                "stems": unique_stems,
+                "feats": feats,
+                "sig": _minhash64_signature(feats),
+            })
+
+    # 32 bands x 2 rows (and 16x4 fallback) MinHash LSH candidate generation
+    buckets: dict[tuple[int, int, int], list[int]] = defaultdict(list)
+    for sp in spans:
+        sig = sp["sig"]
+        idx = sp["idx"]
+        for b in range(32):
+            off = b * 2
+            buckets[(b, sig[off], sig[off + 1])].append(idx)
+
+    parent = list(range(len(spans)))
+
+    def _find(x: int) -> int:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def _union(x: int, y: int) -> None:
+        rx, ry = _find(x), _find(y)
+        if rx != ry:
+            if rx < ry:
+                parent[ry] = rx
+            else:
+                parent[rx] = ry
+
+    seen_pairs: set[tuple[int, int]] = set()
+    for bucket in buckets.values():
+        if len(bucket) < 2 or len(bucket) > 40:
+            continue
+        for i in range(len(bucket)):
+            ai = bucket[i]
+            sa = spans[ai]
+            for j in range(i + 1, len(bucket)):
+                bi = bucket[j]
+                if ai == bi:
+                    continue
+                pair = (ai, bi) if ai < bi else (bi, ai)
+                if pair in seen_pairs:
+                    continue
+                seen_pairs.add(pair)
+                sb = spans[bi]
+                if sa["unit_ref"] == sb["unit_ref"]:
+                    continue
+                shared_stems = sa["stems"] & sb["stems"]
+                if len(shared_stems) < 3:
+                    continue
+                inter = len(sa["feats"] & sb["feats"])
+                union_sz = len(sa["feats"] | sb["feats"]) or 1
+                jacc = inter / union_sz
+                sig_matches = sum(1 for k in range(64) if sa["sig"][k] == sb["sig"][k])
+                if jacc >= 0.14 or (len(shared_stems) >= 4 and inter >= 5) or (jacc >= 0.10 and sig_matches >= 10 and len(shared_stems) >= 4):
+                    _union(ai, bi)
+
+    comps: dict[int, list[dict[str, Any]]] = defaultdict(list)
+    for sp in spans:
+        comps[_find(sp["idx"])].append(sp)
+
+    clusters: list[dict[str, Any]] = []
+    for members in comps.values():
+        by_uref: dict[str, dict[str, Any]] = {}
+        for m in members:
+            if m["unit_ref"] not in by_uref:
+                by_uref[m["unit_ref"]] = m
+        uniq = sorted(by_uref.values(), key=lambda m: (m["year_num"], m["section_id"], m["chapter"], m["unit_ref"]))
+        if len(uniq) < 2:
+            continue
+        stem_counts: dict[str, int] = defaultdict(int)
+        for m in uniq:
+            for st in m["stems"]:
+                stem_counts[st] += 1
+        shared_stems = [
+            st for st, cnt in sorted(stem_counts.items(), key=lambda kv: (-kv[1], -len(kv[0]), kv[0]))
+            if cnt >= 2
+        ][:8]
+        if len(shared_stems) < 3:
+            continue
+        # Pick representative span with highest count of shared stems
+        rep = max(
+            uniq,
+            key=lambda m: (sum(1 for st in shared_stems if st in m["stems"]), -len(m["span_he"])),
+        )
+        cid_hash = hashlib.sha1("|".join(m["unit_ref"] for m in uniq).encode("utf-8")).hexdigest()[:10]
+        cid = f"bae-{cid_hash}"
+        parshiyos = {m["section_id"] for m in uniq}
+        clusters.append({
+            "cluster_id": cid,
+            "representative_he": rep["span_he"],
+            "shared_stems": shared_stems,
+            "member_count": len(uniq),
+            "parshiyos_count": len(parshiyos),
+            "members": [
+                {
+                    "unit_ref": m["unit_ref"],
+                    "section_id": m["section_id"],
+                    "section_title_he": m["section_title_he"],
+                    "chapter": m["chapter"],
+                    "year_he": m["year_he"],
+                    "year_num": m["year_num"],
+                    "he_ref": m["he_ref"],
+                    "cue_he": m["cue_he"],
+                    "span_he": m["span_he"],
+                }
+                for m in uniq
+            ],
+        })
+
+    clusters.sort(key=lambda c: (-c["parshiyos_count"], -c["member_count"], c["cluster_id"]))
+
+    con.execute(
+        """
+        CREATE TABLE IF NOT EXISTS beit_abba_echo_clusters (
+            cluster_id TEXT PRIMARY KEY,
+            representative_he TEXT NOT NULL,
+            stems_json TEXT NOT NULL,
+            member_count INTEGER NOT NULL,
+            parshiyos_count INTEGER NOT NULL,
+            members_json TEXT NOT NULL
+        )
+        """
+    )
+    con.execute(
+        """
+        CREATE TABLE IF NOT EXISTS beit_abba_echo_members (
+            unit_ref TEXT NOT NULL,
+            cluster_id TEXT NOT NULL,
+            section_id TEXT NOT NULL,
+            span_he TEXT NOT NULL,
+            cue_he TEXT NOT NULL,
+            PRIMARY KEY (unit_ref, cluster_id)
+        )
+        """
+    )
+    con.execute("CREATE INDEX IF NOT EXISTS idx_bae_members_cluster ON beit_abba_echo_members(cluster_id)")
+    con.execute("DELETE FROM beit_abba_echo_clusters")
+    con.execute("DELETE FROM beit_abba_echo_members")
+    for cl in clusters:
+        con.execute(
+            """
+            INSERT INTO beit_abba_echo_clusters(cluster_id, representative_he, stems_json, member_count, parshiyos_count, members_json)
+            VALUES (?, ?, ?, ?, ?, ?)
+            """,
+            (
+                cl["cluster_id"],
+                cl["representative_he"],
+                json.dumps(cl["shared_stems"], ensure_ascii=False),
+                cl["member_count"],
+                cl["parshiyos_count"],
+                json.dumps(cl["members"], ensure_ascii=False),
+            ),
+        )
+        for m in cl["members"]:
+            con.execute(
+                """
+                INSERT OR IGNORE INTO beit_abba_echo_members(unit_ref, cluster_id, section_id, span_he, cue_he)
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                (m["unit_ref"], cl["cluster_id"], m["section_id"], m["span_he"], m["cue_he"]),
+            )
+    con.commit()
+    return clusters
+
+
+def build_beit_abba_echo_clusters(db_path: Path = SQLITE_PATH) -> list[dict[str, Any]]:
+    """Connect to `db_path`, rebuild `beit_abba_echo_clusters`, and close cleanly."""
+    with sqlite3.connect(str(db_path)) as con:
+        return cluster_beit_abba_echoes(con)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Chronological & inline Shem MiShmuel self-reference resolver")
     ap.add_argument("--prepare-candidates", action="store_true")
     ap.add_argument("--prepare-blind", action="store_true")
     ap.add_argument("--merge", action="store_true")
+    ap.add_argument("--build-beit-abba-echoes", action="store_true")
     ap.add_argument("--no-dense", action="store_true")
-    ap.add_argument("--run-dir", required=True, help="Explicit working directory under local_db/runs/<run_id>")
+    ap.add_argument("--run-dir", help="Explicit working directory under local_db/runs/<run_id>")
     args = ap.parse_args()
 
-    run_dir = Path(args.run_dir)
+    if (args.prepare_candidates or args.prepare_blind or args.merge) and not args.run_dir:
+        ap.error("--run-dir is required for --prepare-candidates, --prepare-blind, and --merge")
+
     did = False
+    if args.build_beit_abba_echoes:
+        clusters = build_beit_abba_echo_clusters()
+        print(f"Built {len(clusters)} beit_abba_echo clusters in {SQLITE_PATH}")
+        did = True
     if args.prepare_candidates:
-        prepare_inline_selfref_candidates(run_dir, use_dense=not args.no_dense)
+        prepare_inline_selfref_candidates(Path(args.run_dir), use_dense=not args.no_dense)
         did = True
     if args.prepare_blind:
-        prepare_selfref_blind(run_dir)
+        prepare_selfref_blind(Path(args.run_dir))
         did = True
     if args.merge:
-        merge_selfref_verdicts(run_dir)
+        merge_selfref_verdicts(Path(args.run_dir))
         did = True
     if not did:
         ap.print_help()

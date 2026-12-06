@@ -20,6 +20,7 @@ import external_source_resolver as esr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import select_and_prepare_vague_blind as spvb  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
+from smlib.audits_store import load_audits_doc  # noqa: E402
 from smlib.blind import enforce_canary_gate, gate  # noqa: E402
 from smlib.catalog import (  # noqa: E402
     CANONICAL_BOOK_ORDER,
@@ -35,7 +36,7 @@ DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
 TOC_PATH = DATA_DIR / "toc.json"
 SOURCES_PATH = DATA_DIR / "indexes" / "sources.json"
-AUDITS_PATH = DATA_DIR / "audits" / "audits.json"
+AUDITS_DIR = DATA_DIR / "audits"
 MANIFEST_PATH = DATA_DIR / "manifest.json"
 
 LOCAL_DB = ROOT / "local_db"
@@ -343,7 +344,7 @@ def main() -> int:
             return any(aid.startswith(f"aud-cit-vag-{m}-") for m in scoped_mids)
         return False
 
-    audits_doc = json.loads(AUDITS_PATH.read_text(encoding="utf-8"))
+    audits_doc = load_audits_doc(AUDITS_DIR, root=ROOT)
     base_audits = [a for a in audits_doc["audits"] if not _is_in_run_audit_scope(a["audit_id"])]
 
     new_audits: list[dict[str, Any]] = []

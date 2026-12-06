@@ -63,3 +63,31 @@ Non-`assert` verification gates (enforced even under `python -O`):
 - `commit_corpus_files(shard_writes, index_writes, manifest_write, *, pre_checks=(), ensure_ascii=False, indent=2, sort_keys=False, trailing_newline=False, stage="corpus_commit", log_path=None) -> dict`
 - `rebuild_sources_index(shard_docs, *, generated_at=None, schema_version="2.0.0") -> dict`
 - `rebuild_and_commit_corpus_indexes(shard_writes, shard_docs, manifest_path, manifest_doc, *, sources_path, audits_doc=None, audits_path=None, graph_builder=None, graph_path=None, extra_index_writes=(), pre_checks=(), verify_citation_audits=False, ...) -> dict`
+
+---
+
+## `smlib/works_registry.py` (Canonical Work Metadata & Eligibility Registry)
+
+- `DEFAULT_REGISTRY_PATH`: `local_db/works_registry.json` (`10` streams, `11` courts, `51` canonical works).
+- `WorkEntry`: immutable dataclass (`work_id`, `sefer_he`, `author_he`, `intellectual_stream`, `court_id`, `category`, `author_death_year`, `published_year`, `license_class`, `reliability`, `register`, `sefaria_prefixes`, `provider_bindings`, `external_work_he_aliases`, `min_words_embed`, `is_circular()`, `is_post_1926_or_copyrighted(cutoff_year=1926)`).
+- `WorksRegistry`: indexed by Sefaria prefix (first-char bucketed O(1) lookup with `_book_he_cache`), Hebrew work aliases, and external provider bindings (`repo_path` + work title):
+  - `lookup_sefaria(ref_key, book_he="") -> WorkEntry | None`
+  - `lookup_external(provider, ref_key, work_he="", repo_path="") -> WorkEntry | None`
+  - `lookup_any(source_table, ref_key, work_he="", repo_path="") -> WorkEntry | None`
+  - `get_court_id(source_table, ref_key, work_he="", repo_path="") -> str | None`
+  - `get_register(source_table, ref_key, work_he="", category="", repo_path="") -> str`
+  - `get_reliability(source_table, ref_key, work_he="", repo_path="") -> str`
+  - `is_post_1926_or_copyrighted(ref_key, work_he="", *, source_table="segments", repo_path="", cutoff_year=1926) -> bool`
+  - `is_circular(ref_key, work_he="", *, source_table="segments", repo_path="") -> bool`
+  - `iter_otzaria_targets() -> list[tuple[WorkEntry, str]]`
+- `get_works_registry(path=None) -> WorksRegistry`: process-wide cached accessor (avoids repeated `Path.resolve()` calls in hot loops); reset via `clear_works_registry_cache()`.
+
+---
+
+## `smlib/audits_store.py` (Section-Sharded Audit Reader & Writer)
+
+- `audit_section_for_record(audit, known_sections=None) -> str`: maps maamar audits (`aud-cit-*`, `aud-cit-cue-*`, `aud-cit-iv-*`, `aud-cit-vag-*`, `aud-par-*`, `aud-sref-*`) to owning `section_id`, and routes `theme_cluster`, `topic_locus`, and canary records to `"global"`.
+- `partition_audits_by_section(audits, *, known_sections=None) -> dict[str, list[dict]]`
+- `load_audits_doc(audits_dir=AUDITS_DIR, *, manifest=None, root=None) -> dict`: reads `data/audits/index.json` + all shards when present, falling back cleanly to legacy monolithic `data/audits/audits.json`.
+- `build_sharded_audit_writes(audits, *, schema_version="1.0.0", audits_dir=AUDITS_DIR, root=None, known_sections=None, keep_monolithic=False) -> dict[Path, dict]`
+- `save_sharded_audits(audits_doc, *, audits_dir=AUDITS_DIR, root=None, known_sections=None, remove_legacy_monolith=True) -> dict`: writes section shards, `global.json`, and `index.json` atomically via `atomic_write_json` and removes obsolete `audits.json` when present.

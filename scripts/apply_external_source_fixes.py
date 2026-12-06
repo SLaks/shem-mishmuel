@@ -27,11 +27,12 @@ import external_source_resolver as esr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402
+from smlib.audits_store import load_audits_doc  # noqa: E402
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
-AUDITS_PATH = DATA_DIR / "audits" / "audits.json"
+AUDITS_DIR = DATA_DIR / "audits"
 DEFAULT_OVERRIDE_PATH = ROOT / "local_db" / "external_source_overrides.json"
 VALID_PROVIDERS = {
     "sefaria",
@@ -95,7 +96,7 @@ def main() -> int:
         doc = json.loads(sp.read_text(encoding="utf-8"))
         shard_docs[doc["maamar_id"]] = doc
 
-    audits_doc = json.loads(AUDITS_PATH.read_text(encoding="utf-8"))
+    audits_doc = load_audits_doc(AUDITS_DIR, root=ROOT)
     audits_by_id = {a["audit_id"]: a for a in audits_doc.get("audits", [])}
 
     matched: list[str] = []

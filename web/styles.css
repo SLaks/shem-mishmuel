@@ -55,6 +55,7 @@
   --stream-kabbalah: #7a2e4d;
   --stream-parshanut: #8b4c20;
   --stream-lomdus: #1f4f6f;
+  --stream-mussar: #5a4a78;
   --stream-intra: #5b4b2a;
 
   /* Unavailable external source drawer & indicators */
@@ -101,6 +102,7 @@
   --stream-kabbalah: #f687b3;
   --stream-parshanut: #f0a875;
   --stream-lomdus: #73c2fb;
+  --stream-mussar: #b8a3e0;
   --stream-intra: #dfc48d;
 
   --unavail-accent: #e59373;
@@ -1635,7 +1637,29 @@ input[dir="ltr"] {
 .stream-kabbalah_rishonim { color: var(--stream-kabbalah); }
 .stream-parshanut_aggadah { color: var(--stream-parshanut); }
 .stream-lomdus_halacha { color: var(--stream-lomdus); }
+.stream-mussar_machshavah { color: var(--stream-mussar); }
 .stream-intra_shem_mishmuel { color: var(--stream-intra); }
+
+.court-pill {
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.12rem 0.48rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  color: var(--ink-secondary);
+  background: var(--bg-sunken);
+}
+
+.oral-tradition-badge {
+  font-family: var(--font-ui);
+  font-size: 0.67rem;
+  font-weight: 600;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  border: 1px dashed var(--border-strong);
+  color: var(--ink-muted);
+}
 
 .iyun-question {
   font-family: var(--font-makor);
@@ -3083,10 +3107,21 @@ a.source-license-chip:hover {
   gap: 0.6rem;
 }
 
-.iyun-stream-filters {
+.iyun-stream-filters,
+.iyun-court-filters {
   display: flex;
   flex-wrap: wrap;
   gap: 0.3rem;
+}
+
+.iyun-court-filters {
+  width: 100%;
+  padding-top: 0.2rem;
+}
+
+.iyun-court-btn {
+  font-size: 0.68rem;
+  padding: 0.14rem 0.48rem;
 }
 
 .iyun-filter-btn {

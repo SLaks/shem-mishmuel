@@ -40,6 +40,7 @@ import hebrew_ref_resolver as hrr  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402
+from smlib.audits_store import load_audits_doc, save_sharded_audits  # noqa: E402
 from smlib.catalog import (  # noqa: E402
     CANONICAL_BOOK_ORDER,
     CANONICAL_CONCEPT_ROOTS,
@@ -772,12 +773,10 @@ def upgrade_and_rebuild_global_indexes(
     extra_audits = extra_audits or []
     extra_topics = extra_topics or []
     # Load existing audits, topics, themes, and authored files if present
-    audits_path = DATA_DIR / "audits" / "audits.json"
     existing_audits: dict[str, dict[str, Any]] = {}
-    if audits_path.exists():
-        for a in json.loads(audits_path.read_text(encoding="utf-8")).get("audits", []):
-            if a["connection_class"] in ("citation", "parallel_footnote"):
-                existing_audits[a["audit_id"]] = a
+    for a in load_audits_doc(DATA_DIR / "audits", root=ROOT).get("audits", []):
+        if a["connection_class"] in ("citation", "parallel_footnote"):
+            existing_audits[a["audit_id"]] = a
     for a in extra_audits:
         existing_audits[a["audit_id"]] = a
 
@@ -1547,9 +1546,14 @@ def upgrade_and_rebuild_global_indexes(
     # Write `themes.json`
     atomic_write_json(DATA_DIR / "themes.json", {"schema_version": "1.0.0", "themes": themes_list})
 
-    # Write `audits.json`
+    # Write section-sharded `data/audits/` (`index.json`, `<section>.json`, `global.json`)
     all_final_audits = list(existing_audits.values()) + theme_audits + topic_audits
-    atomic_write_json(DATA_DIR / "audits" / "audits.json", {"schema_version": "1.0.0", "audits": all_final_audits})
+    save_sharded_audits(
+        {"schema_version": "1.0.0", "audits": all_final_audits},
+        audits_dir=DATA_DIR / "audits",
+        root=ROOT,
+        known_sections=set(SECTION_META_BY_ID.keys()),
+    )
 
     # Write `manifest.json`
     conn = sqlite3.connect(str(DB_PATH))
@@ -1611,7 +1615,9 @@ def upgrade_and_rebuild_global_indexes(
             "source_index": "data/indexes/sources.json",
             "themes": "data/themes.json",
             "maamar_shard_pattern": "data/maamarim/{section_id}/{maamar_id}.json",
-            "audits": "data/audits/audits.json",
+            "audits": "data/audits/index.json",
+            "audits_shard_pattern": "data/audits/{section_id}.json",
+            "audits_global": "data/audits/global.json",
             "unresolved_sources": "data/unresolved_sources.json",
             "beit_midrash_graph": "data/indexes/graph.json",
         },

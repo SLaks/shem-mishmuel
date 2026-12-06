@@ -32,7 +32,9 @@ import nikud_aligner as na  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402
+from smlib.audits_store import INDEX_FILENAME as AUDITS_INDEX_FILENAME, load_audits_doc  # noqa: E402
 from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics  # noqa: E402
+from smlib.works_registry import get_works_registry  # noqa: E402
 
 SCHEMA_DIR = ROOT / "schema"
 DATA_DIR = ROOT / "data"
@@ -259,6 +261,14 @@ def validate_graph_integrity(
                 errs.add(hloc, f"Unknown citation_id {occ['citation_id']}")
             if occ.get("parallel_id") and occ["parallel_id"] not in all_parallels_by_id:
                 errs.add(hloc, f"Unknown parallel_id {occ['parallel_id']}")
+    for bae in graph_doc.get("beit_abba_echoes", []):
+        bloc = f"graph.beit_abba_echo({bae.get('cluster_id')})"
+        for occ in bae.get("occurrences", []):
+            mid_b = occ.get("maamar_id")
+            if mid_b not in maamarim_by_id:
+                errs.add(bloc, f"Unknown maamar_id {mid_b}")
+            else:
+                _check_graph_year(bloc, mid_b, occ.get("year_he", ""))
 
 
 def main() -> int:
@@ -278,13 +288,15 @@ def main() -> int:
     if graph_schema_path.exists():
         schemas["graph"] = load_json(graph_schema_path)
 
+    works_reg = get_works_registry()
     manifest = load_json(DATA_DIR / "manifest.json")
     toc = load_json(DATA_DIR / "toc.json")
     topics = load_json(DATA_DIR / "indexes" / "topics.json")
     sources = load_json(DATA_DIR / "indexes" / "sources.json")
     themes = load_json(DATA_DIR / "themes.json")
-    audit_path = ROOT / manifest["entrypoints"]["audits"]
-    audits_doc = load_json(audit_path)
+    audits_dir = DATA_DIR / "audits"
+    audits_index_path = audits_dir / AUDITS_INDEX_FILENAME
+    audits_doc = load_audits_doc(audits_dir, manifest=manifest, root=ROOT)
     unres_rel = manifest.get("entrypoints", {}).get("unresolved_sources", "data/unresolved_sources.json")
     unres_path = ROOT / unres_rel
     unresolved_doc: dict[str, Any] = {"entries": [], "summary": {}}
@@ -304,7 +316,24 @@ def main() -> int:
     validate_against_schema(topics, schemas["topics"], schemas["topics"], "topics", errs)
     validate_against_schema(sources, schemas["sources"], schemas["sources"], "sources", errs)
     validate_against_schema(themes, schemas["themes"], schemas["themes"], "themes", errs)
-    validate_against_schema(audits_doc, schemas["audits"], schemas["audits"], "audits", errs)
+    if audits_index_path.exists():
+        aud_idx_doc = load_json(audits_index_path)
+        shard_audit_sum = 0
+        for rel_file in aud_idx_doc.get("files") or []:
+            shard_p = ROOT / rel_file
+            if not shard_p.exists():
+                errs.add("audits.index", f"Missing sharded audit file: {rel_file}")
+                continue
+            sub_aud = load_json(shard_p)
+            validate_against_schema(sub_aud, schemas["audits"], schemas["audits"], f"audits({rel_file})", errs)
+            shard_audit_sum += len(sub_aud.get("audits") or [])
+        if int(aud_idx_doc.get("total_audits") or 0) != shard_audit_sum:
+            errs.add(
+                "audits.index",
+                f"total_audits={aud_idx_doc.get('total_audits')} != shard sum {shard_audit_sum}",
+            )
+    else:
+        validate_against_schema(audits_doc, schemas["audits"], schemas["audits"], "audits", errs)
 
     graph_doc: dict[str, Any] | None = None
     graph_rel = manifest.get("entrypoints", {}).get("beit_midrash_graph")
@@ -746,6 +775,8 @@ def main() -> int:
                                         f"{chain_field} references missing citation_id '{target_cid}'",
                                     )
 
+                    maamar_yr_num = int((maamar.get("year") or {}).get("numeric") or 0)
+                    maamar_year_ce = (maamar_yr_num - 3760) if maamar_yr_num > 4000 else None
                     for par in maamar["parallels"]:
                         pid = par["parallel_id"]
                         all_parallels_by_id[pid] = (mid, par)
@@ -777,6 +808,43 @@ def main() -> int:
                             errs.add(f"maamar({mid}).par({pid})", par_err)
                         if "Volume II" in par["sefaria_ref"] and "חלק א׳" in par["display_ref_he"]:
                             errs.add(f"maamar({mid}).par({pid})", f"Volume II mislabeled as חלק א׳ in '{par['display_ref_he']}'")
+                        p_sref = par.get("sefaria_ref") or ""
+                        p_src_tbl = (
+                            "shem_mishmuel_corpus"
+                            if p_sref.startswith("Shem MiShmuel")
+                            else ("segments" if p_prov == "sefaria" else "external_segments")
+                        )
+                        if works_reg.is_post_1926_or_copyrighted(p_sref, source_table=p_src_tbl) or works_reg.is_circular(
+                            p_sref, source_table=p_src_tbl
+                        ):
+                            errs.add(
+                                f"maamar({mid}).par({pid})",
+                                f"Disallowed circular or post-1926/copyrighted source '{p_sref}'",
+                            )
+                        target_words = [w for w in (par.get("target_excerpt_he") or "").split() if w]
+                        if len(target_words) < 3:
+                            errs.add(
+                                f"maamar({mid}).par({pid})",
+                                "Link-only parallel rejected: target_excerpt_he has fewer than 3 words",
+                            )
+                        w_ent = works_reg.lookup_any(p_src_tbl, p_sref)
+                        if par.get("relationship_type") == "lineage_root":
+                            par_rel_field = (par.get("target_work") or {}).get("reliability")
+                            if par_rel_field == "oral_tradition" or (w_ent is not None and w_ent.reliability == "oral_tradition"):
+                                errs.add(
+                                    f"maamar({mid}).par({pid})",
+                                    "Oral anthology source cannot hold lineage_root relationship",
+                                )
+                            if (
+                                w_ent is not None
+                                and w_ent.author_death_year is not None
+                                and maamar_year_ce is not None
+                                and w_ent.author_death_year >= maamar_year_ce
+                            ):
+                                errs.add(
+                                    f"maamar({mid}).par({pid})",
+                                    f"Chronology violation on lineage_root: author_death_year={w_ent.author_death_year} >= maamar_year_ce={maamar_year_ce}",
+                                )
                         seg = segs_by_idx.get(par["seg_index"])
                         if not seg:
                             errs.add(f"maamar({mid}).par({pid})", "Invalid seg_index")

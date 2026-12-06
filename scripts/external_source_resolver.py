@@ -54,6 +54,7 @@ import rashei_tevos_resolver as rtr  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402
 from smlib import net  # noqa: E402
+from smlib.audits_store import load_audits_doc  # noqa: E402
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
 from smlib.hebrew_text import DIACRITICS_RE as NIKUD_RE  # noqa: E402
 from smlib.hebrew_text import clean_he  # noqa: E402,F401  (re-exported as `esr.clean_he`)
@@ -67,7 +68,7 @@ DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
 TOC_PATH = DATA_DIR / "toc.json"
 SOURCES_PATH = DATA_DIR / "indexes" / "sources.json"
-AUDITS_PATH = DATA_DIR / "audits" / "audits.json"
+AUDITS_DIR = DATA_DIR / "audits"
 MANIFEST_PATH = DATA_DIR / "manifest.json"
 UNRESOLVED_PATH = DATA_DIR / "unresolved_sources.json"
 
@@ -2958,7 +2959,7 @@ def run_apply(shard_docs: dict[str, dict[str, Any]], items: list[dict[str, Any]]
     checked_by_cid: dict[str, list[dict[str, str]]] = fetch_state.get("checked_by_cid") or {}
 
     req_by_anchor, _ = recover_legacy_citation_context(run_dir)  # type: ignore[misc]
-    audits_doc = json.loads(AUDITS_PATH.read_text(encoding="utf-8"))
+    audits_doc = load_audits_doc(AUDITS_DIR, root=ROOT)
     audits_by_id = {a["audit_id"]: a for a in audits_doc.get("audits", [])}
 
     matcher = LocalMultiProviderMatcher()

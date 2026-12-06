@@ -39,7 +39,9 @@ import nikud_aligner as na  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402
-from smlib.catalog import VALID_RELS, VALID_ROLES  # noqa: E402
+from smlib.audits_store import load_audits_doc  # noqa: E402
+from smlib.blind import gate  # noqa: E402
+from smlib.catalog import STREAM_LABELS_HE, VALID_RELS, VALID_ROLES  # noqa: E402
 from smlib.hebrew_text import DIACRITICS_RE  # noqa: E402
 from smlib.io import atomic_write_json, atomic_write_text  # noqa: E402
 
@@ -856,9 +858,8 @@ def scan_post_merge(run_dir: Path | None = None, require_vague_pass: bool = Fals
             run_secs = {t["section_id"].lower() for t in json.loads(plan_p.read_text(encoding="utf-8")).get("targets", []) if t.get("section_id")}
     uncovered_vague_in_run: list[str] = []
 
-    audits_file = DATA_DIR / "audits" / "audits.json"
-    if audits_file.exists():
-        audits = json.loads(audits_file.read_text(encoding="utf-8")).get("audits", [])
+    audits = load_audits_doc(DATA_DIR / "audits", root=ROOT).get("audits", [])
+    if audits:
         for a in audits:
             aid = a["audit_id"]
             c_cls = a["connection_class"]
@@ -1480,12 +1481,68 @@ def check_parallel_blind_stage(run_dir: Path) -> int:
     return 0
 
 
+def check_corpus_coverage_stage(log_issues: bool = True) -> int:
+    """Validate SQLite retrieval corpus completeness: 0 Steinsaltz, 0 FTS dups, all 10 streams populated."""
+    cov_path = ROOT / "local_db" / "corpus_coverage.json"
+    db_path = ROOT / "local_db" / "sefaria.sqlite"
+    if not db_path.exists():
+        print(f"CORPUS-COVERAGE CHECK FAILED: Missing {db_path}")
+        return 2
+    import sefaria_export_ingester as sei
+
+    with sqlite3.connect(str(db_path)) as con:
+        cov = sei.compute_corpus_coverage(con)
+    atomic_write_json(cov_path, cov)
+
+    tot = cov["totals"]
+    streams = cov["streams"]
+    gate(tot["fts_duplicates"] == 0, "corpus-coverage", "duplicate_fts_refs", f"Detected {tot['fts_duplicates']} duplicate FTS refs!")
+    gate(tot["steinsaltz_rows"] == 0, "corpus-coverage", "steinsaltz_leakage", f"Detected {tot['steinsaltz_rows']} Steinsaltz rows in segments!")
+    gate(tot["shem_mishmuel_corpus"] > 0, "corpus-coverage", "empty_sm_corpus", "shem_mishmuel_corpus is empty!")
+
+    empty_streams = [sid for sid in STREAM_LABELS_HE if streams.get(sid, {}).get("total", 0) <= 0]
+    if empty_streams:
+        if log_issues:
+            append_issues([
+                {
+                    "stage": "corpus-coverage",
+                    "issue_type": "empty_intellectual_stream",
+                    "target_id": st,
+                    "detail": f"Stream {st} has 0 indexed segments across segments + external_segments",
+                    "dedup_key": f"corpus-coverage:empty_stream:{st}",
+                }
+                for st in empty_streams
+            ])
+        print(f"CORPUS-COVERAGE CHECK FAILED: Empty streams {empty_streams}")
+        return 2
+
+    print(
+        f"CORPUS-COVERAGE CHECK PASSED! segments={tot['segments']:,}, "
+        f"external_deduped={tot['external_segments_deduped']:,}, "
+        f"sm_corpus={tot['shem_mishmuel_corpus']:,}, cocitations={tot['cocitations']:,}, "
+        f"streams={len(streams)}/{len(STREAM_LABELS_HE)}, fts_dups=0, steinsaltz=0"
+    )
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Verify stage outputs, build retry batches & log failures")
     ap.add_argument(
         "--stage",
         required=True,
-        choices=["ingest", "split", "author", "blind", "parallel-author", "parallel-blind-s1", "parallel-blind", "vague-author", "vague-blind", "post-merge"],
+        choices=[
+            "ingest",
+            "split",
+            "author",
+            "blind",
+            "parallel-author",
+            "parallel-blind-s1",
+            "parallel-blind",
+            "vague-author",
+            "vague-blind",
+            "post-merge",
+            "corpus-coverage",
+        ],
     )
     ap.add_argument("--run-dir", default=None, help="Path to local_db/runs/<run_id>")
     ap.add_argument("--require-vague-pass", action="store_true", help="In post-merge, fail (exit 2) if run has uncovered vague cues without Step 6B artifacts")
@@ -1494,6 +1551,9 @@ def main() -> int:
 
     if args.stage in ("ingest", "split", "author", "blind", "parallel-author", "parallel-blind-s1", "parallel-blind", "vague-author", "vague-blind") and not args.run_dir:
         ap.error(f"--run-dir is required for --stage {args.stage}")
+
+    if args.stage == "corpus-coverage":
+        return check_corpus_coverage_stage(log_issues=not args.no_log)
 
     if args.stage == "ingest":
         return check_ingest_stage(Path(args.run_dir))

@@ -32,6 +32,7 @@ import hebrew_ref_resolver as hrr  # noqa: E402
 import repair_nikud_and_homographs as rnh  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402
+from smlib.audits_store import load_audits_doc  # noqa: E402
 from smlib.blind import enforce_canary_gate, gate  # noqa: E402
 from smlib.catalog import classify_citation_usage  # noqa: E402
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
@@ -40,7 +41,7 @@ DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
 TOC_PATH = DATA_DIR / "toc.json"
 SOURCES_PATH = DATA_DIR / "indexes" / "sources.json"
-AUDITS_PATH = DATA_DIR / "audits" / "audits.json"
+AUDITS_DIR = DATA_DIR / "audits"
 MANIFEST_PATH = DATA_DIR / "manifest.json"
 
 PERSIST_KEY_PATH = ROOT / "local_db" / "citation_completeness_key.json"
@@ -991,7 +992,7 @@ def main() -> int:
             nk_con.close()
 
     # Build updated audits in memory before touching disk
-    audits_doc = json.loads(AUDITS_PATH.read_text(encoding="utf-8"))
+    audits_doc = load_audits_doc(AUDITS_DIR, root=ROOT)
     outside_used_cit_aids = {
         c["verification"]["audit_id"]
         for m_id, d in shard_docs.items()

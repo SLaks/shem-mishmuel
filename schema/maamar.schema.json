@@ -505,12 +505,33 @@
                 "classic_chassidus",
                 "maharal",
                 "kabbalah_rishonim",
+                "mussar_machshavah",
                 "parshanut_aggadah",
                 "lomdus_halacha",
                 "intra_shem_mishmuel"
               ]
             },
-            "stream_label_he": { "type": "string" }
+            "stream_label_he": { "type": "string" },
+            "court_id": {
+              "type": "string",
+              "enum": [
+                "sochatchov",
+                "kotzk",
+                "peshischa",
+                "gur",
+                "izbica",
+                "radzin",
+                "lublin_kozhnitz",
+                "besht_maggid",
+                "chabad",
+                "breslov",
+                "galicia_hungary"
+              ]
+            },
+            "reliability": {
+              "type": "string",
+              "enum": ["primary", "oral_tradition"]
+            }
           }
         },
         "display_ref_he": { "type": "string" },

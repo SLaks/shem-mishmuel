@@ -34,9 +34,11 @@ import hebrew_ref_resolver as hrr  # noqa: E402
 from smlib import hebrew_text as ht  # noqa: E402
 from smlib import net as smnet  # noqa: E402
 from smlib.blind import gate  # noqa: E402
+from smlib.catalog import classify_stream  # noqa: E402
 from smlib.io import atomic_write_json  # noqa: E402
 from smlib.logging_utils import record_pipeline_issue  # noqa: E402
 from smlib.sefaria_client import norm_book_family, verify_title_match  # noqa: E402
+from smlib.works_registry import get_works_registry  # noqa: E402
 
 RAW_DIR = ROOT / "local_db" / "sefaria_raw"
 TANACH_DIR = RAW_DIR / "tanach"
@@ -294,8 +296,9 @@ def upsert_sqlite_segments(conn: sqlite3.Connection, rows: list[tuple[str, str, 
         wc = len(cons.split())
         url = ref_to_sefaria_url(sref)
         he_ref = hrr.resolve_hebrew_ref(sref, he_hint, allow_book_fallback=True)
+        stream_id, stream_lbl, _bk, _auth, _cat = classify_stream(sref, bk_he, cat)
         seg_batch.append(
-            (sref, url, bk_he, auth_he, cat, "kabbalah_rishonim", "מקרא וחז\"ל", cleaned, cons, wc, he_ref)
+            (sref, url, bk_he, auth_he, cat, stream_id, stream_lbl, cleaned, cons, wc, he_ref)
         )
         shr_batch.append((sref, he_ref))
         if sref not in existing_fts:
@@ -587,6 +590,11 @@ def _is_polluted_segment_row(sref: str, book_he: str, he_txt: str, he_cons: str)
     txt_len = len(he_txt or "")
     cons = he_cons or ""
 
+    if hrr.is_non_classical_ref(sref) or "שטיינזלץ" in bk_he:
+        return True
+    if get_works_registry().is_post_1926_or_copyrighted(sref, bk_he, source_table="segments"):
+        return True
+
     # 1. Zohar non-Intro rows polluted with Tikkunei Zohar or Zohar, Introduction (122KB)
     is_zohar_ref = (s_low.startswith("zohar ") or s_low.startswith("zohar.")) and not s_low.startswith("zohar chadash")
     if is_zohar_ref:
@@ -657,23 +665,48 @@ def purge_polluted_sefaria_rows(conn: sqlite3.Connection) -> int:
         return 0
 
     cur = conn.cursor()
-    deleted = 0
     existing_tables = {r[0] for r in cur.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
-    for pref in polluted_refs:
-        cur.execute("DELETE FROM segments WHERE sefaria_ref = ?", (pref,))
-        deleted += cur.rowcount
-        if "segments_fts" in existing_tables:
-            cur.execute("DELETE FROM segments_fts WHERE sefaria_ref = ?", (pref,))
-        if "seg_he_refs" in existing_tables:
-            cur.execute("DELETE FROM seg_he_refs WHERE sefaria_ref = ?", (pref,))
-        if "cocitations" in existing_tables:
-            cur.execute("DELETE FROM cocitations WHERE anchor_ref = ? OR target_ref = ?", (pref, pref))
-        if "external_cocitations" in existing_tables:
-            cur.execute("DELETE FROM external_cocitations WHERE anchor_ref = ? OR ext_ref = ?", (pref, pref))
-        if "passage_embeddings" in existing_tables:
-            cur.execute("DELETE FROM passage_embeddings WHERE source_table = 'segments' AND ref_key = ?", (pref,))
-        if "passage_embeddings_chunks" in existing_tables:
-            cur.execute("DELETE FROM passage_embeddings_chunks WHERE source_table = 'segments' AND ref_key = ?", (pref,))
+    polluted_set = set(polluted_refs)
+
+    cur.execute("DROP TABLE IF EXISTS _purge_refs")
+    cur.execute("CREATE TEMP TABLE _purge_refs(ref TEXT PRIMARY KEY)")
+    cur.executemany("INSERT OR IGNORE INTO _purge_refs(ref) VALUES (?)", [(pref,) for pref in polluted_refs])
+
+    cur.execute("DELETE FROM segments WHERE sefaria_ref IN (SELECT ref FROM _purge_refs)")
+    deleted = cur.rowcount
+
+    if "segments_fts" in existing_tables:
+        # FTS5 `sefaria_ref` is UNINDEXED; a single scan by `rowid` avoids O(N*M) full-table scans.
+        bad_rowids = [
+            (rid,)
+            for rid, sr in cur.execute("SELECT rowid, sefaria_ref FROM segments_fts").fetchall()
+            if sr in polluted_set
+        ]
+        if bad_rowids:
+            cur.executemany("DELETE FROM segments_fts WHERE rowid = ?", bad_rowids)
+    if "seg_he_refs" in existing_tables:
+        cur.execute("DELETE FROM seg_he_refs WHERE sefaria_ref IN (SELECT ref FROM _purge_refs)")
+    if "cocitations" in existing_tables:
+        cur.execute(
+            "DELETE FROM cocitations WHERE anchor_ref IN (SELECT ref FROM _purge_refs) "
+            "OR target_ref IN (SELECT ref FROM _purge_refs)"
+        )
+    if "external_cocitations" in existing_tables:
+        cur.execute(
+            "DELETE FROM external_cocitations WHERE anchor_ref IN (SELECT ref FROM _purge_refs) "
+            "OR ext_ref IN (SELECT ref FROM _purge_refs)"
+        )
+    if "passage_embeddings" in existing_tables:
+        cur.execute(
+            "DELETE FROM passage_embeddings WHERE source_table = 'segments' "
+            "AND ref_key IN (SELECT ref FROM _purge_refs)"
+        )
+    if "passage_embeddings_chunks" in existing_tables:
+        cur.execute(
+            "DELETE FROM passage_embeddings_chunks WHERE source_table = 'segments' "
+            "AND ref_key IN (SELECT ref FROM _purge_refs)"
+        )
+    cur.execute("DROP TABLE IF EXISTS _purge_refs")
     conn.commit()
     return deleted
 
