@@ -1429,7 +1429,8 @@
         "sefer_he": "גבורות ה'",
         "author_he": "מהר\"ל מפראג",
         "intellectual_stream": "maharal",
-        "stream_label_he": "תורת המהר\"ל מפראג"
+        "stream_label_he": "תורת המהר\"ל מפראג",
+        "reliability": "primary"
       },
       "display_ref_he": "גבורות ה' מ׳:כ״ו",
       "sefaria_ref": "Gevurot Hashem 40:26",
@@ -1464,7 +1465,9 @@
         "sefer_he": "שפת אמת",
         "author_he": "רבי יהודה אריה לייב אלתר מגור",
         "intellectual_stream": "kotzk_gur_peshischa",
-        "stream_label_he": "בית קוצק, פשיסחא וגור"
+        "stream_label_he": "בית קוצק, פשיסחא וגור",
+        "court_id": "gur",
+        "reliability": "primary"
       },
       "display_ref_he": "שפת אמת, בראשית, וישב ד׳:ה׳",
       "sefaria_ref": "Sefat Emet, Genesis, Vayeshev 4:5",
@@ -1499,7 +1502,9 @@
         "sefer_he": "פסח והגדה",
         "author_he": "רבי שמואל בורנשטיין מסוכטשוב",
         "intellectual_stream": "intra_shem_mishmuel",
-        "stream_label_he": "שם משמואל במקומות אחרים"
+        "stream_label_he": "שם משמואל במקומות אחרים",
+        "court_id": "sochatchov",
+        "reliability": "primary"
       },
       "display_ref_he": "שם משמואל, פסח והגדה ז׳:א׳–ג׳",
       "sefaria_ref": "Shem MiShmuel, Passover 7:1-3",
@@ -1534,7 +1539,9 @@
         "sefer_he": "אגרא דכלה",
         "author_he": "אדמו\"רי החסידות",
         "intellectual_stream": "classic_chassidus",
-        "stream_label_he": "חסידות קלאסית וחב\"ד"
+        "stream_label_he": "חסידות קלאסית וחב\"ד",
+        "court_id": "galicia_hungary",
+        "reliability": "primary"
       },
       "display_ref_he": "אגרא דכלה, בשלח ז׳",
       "sefaria_ref": "Agra DeKala, Beshalach 7",
@@ -1559,41 +1566,6 @@
       "source_version_title": "Agra DeKala, Brooklyn, N.Y., 1993",
       "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001250814/NLI",
       "one_line_note_he": "ראו באגרא דכלה המתרץ את תמיהת המדרש הזו דרך ענין אבר מן החי ולא דרך סוד הממוצע וההבדלה."
-    },
-    {
-      "parallel_id": "par-vayeshev-5675-03-07",
-      "tier": "ayen_od",
-      "seg_index": 1,
-      "dibur_hamatchil_he": "למה וישנאו אותו בשביל שיקרע הים לפניהם",
-      "target_work": {
-        "sefer_he": "שיחות עבודת לוי",
-        "author_he": "ראשונים / קבלה",
-        "intellectual_stream": "kabbalah_rishonim",
-        "stream_label_he": "קבלה, ראשונים ומחשבה"
-      },
-      "display_ref_he": "שיחות עבודת לוי כ״ד:י״ב",
-      "sefaria_ref": "Sichot Avodat Levi 24:12",
-      "sefaria_url": "https://www.sefaria.org/Sichot_Avodat_Levi_24.12",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "ונראה שבזה מבואר דברי המדרש בבראשית רבה (וישב פרשה פ\"ד סי' ח'), \"רבי שמעון בן לקיש בשם רבי אלעזר בן עזריה, 'לכו וראו מפעלות אלקים' (תהלים ס\"ו, ה'), וכתיב בתריה (בפסוק ו') 'הפך ים ליבשה', למה 'וישנאו אותו' (וישב ל\"ז, ד'), בשביל שיקרע הים לפניהם\". ונראה שכוונת המדרש היא ששנאת האחים ליוסף היתה חלק מהשגחת הקב\"ה, שבזה הביא הקב\"ה את יוסף למצרים, ואח\"כ באו יעקב ובניו, וכל זה נעשה במהלך של \"סוף מעשה במחשבה תחילה\", שסוף יציאת מצרים בקריעת ים סוף כבר הוכן מזמן מכירת יוסף.",
-      "relationship_type": "complementary_angle",
-      "footnote_he": "בדברי שיחות עבודת לוי מתפרש המדרש על מהלך ההנהגה הכללי של סוף מעשה במחשבה תחילה, שבשנאתם התגלגל יוסף למצרים וירדו אחריו עד ליציאה ולקריעת הים. השם משמואל מדגיש כי הסבר הירידה למצרים לבדו עדיין מותיר קושי מדוע נתלתה קריעת הים עצמה במכירה, ועל כן הוא מבאר את השייכות הפנימית בין פירוד השנאה לזכות מעבר הים.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-vayeshev-5675-03-07",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 2,
-          "pedagogical_value": 2,
-          "total": 6
-        },
-        "blind_target_thesis_he": "דברי המדרש בבראשית רבה שתלה את קריעת ים סוף בשנאת האחים ליוסף מתבארים במהלך של סוף מעשה במחשבה תחילה, שההנהגה גלגלה על ידי השנאה את הירידה למצרים המובילה ליציאה ולקריעת הים"
-      },
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sichot_Avodat_Levi_24.12",
-      "one_line_note_he": "ראו בשיחות עבודת לוי המבאר מדרש זה כהשתלשלות ההשגחה של סוף מעשה במחשבה תחילה."
     }
   ],
   "theme_memberships": []

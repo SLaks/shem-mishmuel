@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "dataset_stage": "pilot_sections",
-  "generated_at": "2026-12-06T03:06:42.969952+00:00",
+  "generated_at": "2026-12-06T12:56:43.497035+00:00",
   "work": {
     "title_he": "שם משמואל",
     "author_he": "רבי שמואל בורנשטיין מסוכטשוב (בעל ה'שם משמואל')",
@@ -24,14 +24,14 @@
         "license_summary_en": "Base corpus (Shem MiShmuel first Piotrkow print, Public Domain) and cited texts retain each Sefaria source edition's open license (Public Domain, CC0, CC-BY, CC-BY-SA, CC-BY-NC).",
         "license_url": "https://www.sefaria.org/terms",
         "attribution_url": "https://www.sefaria.org/",
-        "item_count": 2904,
+        "item_count": 2900,
         "license_breakdown": {
           "CC-BY": 64,
           "CC-BY-NC": 785,
           "CC-BY-SA": 1013,
           "CC0": 82,
           "Public Domain": 735,
-          "See Sefaria Source Edition": 225
+          "See Sefaria Source Edition": 221
         }
       },
       {
@@ -95,14 +95,14 @@
     "total_sections": 2,
     "total_maamarim": 159,
     "total_segments": 635,
-    "local_db_indexed_segments": 225059,
+    "local_db_indexed_segments": 715953,
     "citations_verified_deterministic": 666,
     "citations_verified_blind_agent": 1828,
     "citations_unconfirmed_marked": 183,
-    "parallels_verified_blind_agent": 434,
+    "parallels_verified_blind_agent": 430,
     "parallels_tier1_iyun": 264,
-    "parallels_tier2_ayen_od": 170,
-    "parallels_rejected_by_verifier": 769,
+    "parallels_tier2_ayen_od": 166,
+    "parallels_rejected_by_verifier": 773,
     "themes_verified_blind_agent": 24
   },
   "entrypoints": {
@@ -111,8 +111,10 @@
     "source_index": "data/indexes/sources.json",
     "themes": "data/themes.json",
     "maamar_shard_pattern": "data/maamarim/{section_id}/{maamar_id}.json",
-    "audits": "data/audits/audits.json",
+    "audits": "data/audits/index.json",
     "unresolved_sources": "data/unresolved_sources.json",
-    "beit_midrash_graph": "data/indexes/graph.json"
+    "beit_midrash_graph": "data/indexes/graph.json",
+    "audits_shard_pattern": "data/audits/{section_id}.json",
+    "audits_global": "data/audits/global.json"
   }
 }
