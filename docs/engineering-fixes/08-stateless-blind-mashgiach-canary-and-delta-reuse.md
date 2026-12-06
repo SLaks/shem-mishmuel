@@ -44,7 +44,7 @@ Asking the same agent that proposes a citation or Chassidic parallel to verify i
 
 - [scripts/prepare_citation_blind_batches.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/prepare_citation_blind_batches.py) — Deterministic exact bypass + Canary injector + SHA-256 `input_payload_sha256` key builder.
 - [scripts/merge_extracted_citations.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/merge_extracted_citations.py) — `< 3%` Canary gate, verdict compiler, and immutable receipt builder.
-- [data/audits/audits.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/data/audits/audits.json) — `3,820` permanent audit receipts linking every shard connection to its SHA-256 blind input hash and independent verifier claims.
+- [data/audits/index.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/data/audits/index.json) — Section-sharded permanent audit index (`chanukah.json`, `vayeshev.json`, `global.json`, originally `3,820` receipts from the monolithic store) linking every shard connection to its SHA-256 blind input hash and independent verifier claims.
 - [local_db/citation_completeness_key.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/local_db/citation_completeness_key.json) — Tracked key for `cit_comp_verdicts_*.json` (`blind_acc=1444`, `blind_girsa=503`, `blind_rej=396`, `canary_rej=141`).
 
 ### Verification & Regression Gates

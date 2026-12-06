@@ -33,7 +33,7 @@ flowchart LR
     TOP -.->|"maamar_id + seg_indices"| SHARD
     SRC -.->|"maamar_id + ref_id"| SHARD
     THM -.->|"ordered study_pathway[]"| SHARD
-    SHARD --> AUD["data/audits/audits.json<br/>(Immutable Context-Free Verifier Receipts)"]
+    SHARD --> AUD["data/audits/index.json<br/>(Sharded Context-Free Verifier Receipts)"]
 ```
 
 ### Schema Suite (`schema/`) & Production Data (`data/`)
@@ -53,7 +53,7 @@ flowchart LR
    - Organizes **286** verified source appearances in strict canonical order (*Tanach → Bavli → Mishnah → Midrash Aggadah → Zohar → Rishonim/Poskim → Maharal → Chassidus*) using zero-padded `sort_key`s (`daf.amud.seg` / `chapter.verse`).
 6. **Intra-Sefer Thematic Constellations** — [themes.schema.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/schema/themes.schema.json) | [themes.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/data/themes.json)
    - Curates **8** multi-year thematic pathways uniting discourses across *Vayeshev* and *Chanukah* (e.g., Yosef's inner point vs. Greece, *Bikesh Yaakov Leshev BeShalvah*, Beis Shammai vs. Beis Hillel, *Hallel veHoda'ah*, *Ner Shabbos / Ner Chanukah / Mezuzah*, *Tumah Dechuyah & Pach HaShemen*, *Rosh Chodesh Tevet* in the *Avnei Nezer* tradition, and *Zot Chanukah*).
-7. **Context-Free Verification Audit Log** — [verification-audit.schema.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/schema/verification-audit.schema.json) | [audits.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/data/audits/audits.json)
+7. **Context-Free Verification Audit Log** — [verification-audit.schema.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/schema/verification-audit.schema.json) | [index.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/data/audits/index.json)
    - Stores **713** immutable audit receipts with SHA-256 input hashes, context-isolation flags, deterministic overlap metrics, and blind-agent scorecards.
 
 ---
