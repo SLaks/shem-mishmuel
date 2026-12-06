@@ -469,7 +469,6 @@ def fetch_text_cached(ref: str, offline_only: bool = False) -> dict[str, Any] | 
         max_retries=2,
         timeout=25,
         rate_limiter=RATE_LIMITER,
-        allow_statuses=(400, 404),
     )
     if res.status in (400, 404):
         atomic_write_json(

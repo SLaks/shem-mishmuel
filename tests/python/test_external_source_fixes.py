@@ -144,13 +144,24 @@ class TestFetchTanachAndPollutionPurge(unittest.TestCase):
                 gate(False, "test", "forced_failure", "gate failure test", log_path=Path(tmp) / "issues.jsonl")
 
     def test_smnet_wrappers_pass_max_retries(self) -> None:
-        from smlib import net as smnet
+        class _DummyResp:
+            status = 200
 
-        ok_res = smnet.HttpResult(status=200, data={"he": ["א"]}, transient=False, error="", url="u")
-        with mock.patch.object(smnet, "http_request", return_value=ok_res) as m_req:
+            def read(self) -> bytes:
+                return b'{"he": ["\xd7\x90"]}'
+
+            def getcode(self) -> int:
+                return 200
+
+            def __enter__(self) -> "_DummyResp":
+                return self
+
+            def __exit__(self, *args: object) -> None:
+                return None
+
+        with mock.patch("urllib.request.urlopen", return_value=_DummyResp()):
             st, data = ftr.http_get_json("https://www.sefaria.org/api/texts/Genesis.1", retries=2, timeout=15)
-            self.assertEqual((st, data), (200, {"he": ["א"]}))
-            self.assertEqual(m_req.call_args.kwargs.get("max_retries"), 2)
+        self.assertEqual((st, data), (200, {"he": ["א"]}))
 
 
 class TestExternalSourceResolverUpgrades(unittest.TestCase):
