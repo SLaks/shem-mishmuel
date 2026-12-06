@@ -1,0 +1,490 @@
+#!/usr/bin/env python3
+"""Regression tests for resolvers, cache integrity, embeddings metadata/UNION ALL retrieval,
+parallel retriever channels/config, Hebrew clustering, batching, and required `--run-dir` CLIs."""
+
+from __future__ import annotations
+
+import dataclasses
+import json
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPTS_DIR = ROOT / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import external_source_resolver as esr  # noqa: E402
+import fetch_tanach_and_refs as ftr  # noqa: E402
+import fetch_vague_sefaria_candidates as fvsc  # noqa: E402
+import hebrew_ref_data as hrd  # noqa: E402
+import hebrew_ref_resolver as hrr  # noqa: E402
+import nikud_aligner as na  # noqa: E402
+import parallel_retriever as pr  # noqa: E402
+import semantic_embeddings as se  # noqa: E402
+from smlib import batching as smbatch  # noqa: E402
+from smlib import net as smnet  # noqa: E402
+
+
+class TestExternalAndSefariaCacheIntegrity(unittest.TestCase):
+    def test_external_http_status_contracts_and_wikisource_negative_cache(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            wiki_dir = Path(tmp) / "wikisource"
+            with mock.patch.object(esr, "WIKI_DIR", wiki_dir):
+                # 1. Transient failure (status=0) -> never negative-cached
+                with mock.patch.object(esr, "http_get_json_or_text", return_value=(0, None)):
+                    self.assertIsNone(esr._fetch_wikisource_page("אבני נזר בראשית"))
+                self.assertEqual(list(wiki_dir.glob("*.json")), [])
+
+                # 2. HTTP 200 with MediaWiki error -> not cached
+                with mock.patch.object(esr, "http_get_json_or_text", return_value=(200, {"error": {"code": "bad"}})):
+                    self.assertIsNone(esr._fetch_wikisource_page("אבני נזר שמות"))
+                self.assertEqual(list(wiki_dir.glob("*.json")), [])
+
+                # 3. HTTP 200 where extract is empty and fallback revisions omitted -> not cached
+                r_no_ext = {"query": {"pages": {"42": {"pageid": 42, "title": "מאמר", "extract": ""}}}}
+                r_omitted = {"query": {"pages": {"42": {"pageid": 42, "title": "מאמר"}}}}
+                with mock.patch.object(
+                    esr,
+                    "http_get_json_or_text",
+                    side_effect=[(200, r_no_ext), (200, r_omitted)],
+                ):
+                    self.assertIsNone(esr._fetch_wikisource_page("מאמר"))
+                self.assertEqual(list(wiki_dir.glob("*.json")), [])
+
+                # 4. Definitive missing page -> cached empty marker
+                r_missing = {"query": {"pages": {"-1": {"title": "דף חסר", "missing": ""}}}}
+                with mock.patch.object(esr, "http_get_json_or_text", return_value=(200, r_missing)):
+                    self.assertIsNone(esr._fetch_wikisource_page("דף חסר"))
+                cached_files = list(wiki_dir.glob("*.json"))
+                self.assertEqual(len(cached_files), 1)
+                self.assertEqual(json.loads(cached_files[0].read_text(encoding="utf-8")).get("text"), "")
+
+    def test_jewishbooks_batch_and_no_synthetic_audit_default(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            jb_dir = Path(tmp) / "jewishbooks"
+            with mock.patch.object(esr, "JEWISHBOOKS_DIR", jb_dir):
+                # Omitted revisions on existing page -> nothing cached
+                omitted = {"query": {"pages": {"7": {"pageid": 7, "title": "אבני נזר/א"}}}}
+                with mock.patch.object(esr, "http_get_json_or_text", return_value=(200, omitted)):
+                    self.assertEqual(esr._fetch_jewishbooks_pages_batch(["אבני נזר/א"]), [])
+                self.assertEqual(list(jb_dir.glob("*.json")), [])
+
+                # Subpages continuation failure -> partial listing never cached
+                p1 = {"query": {"allpages": [{"title": "אבני נזר/א"}]}, "continue": {"apcontinue": "tok"}}
+                with mock.patch.object(esr, "http_get_json_or_text", side_effect=[(200, p1), (0, None)]):
+                    res = esr._fetch_jewishbooks_subpages("אבני נזר")
+                    self.assertEqual(res, ["אבני נזר/א"])
+                self.assertEqual(list(jb_dir.glob("subpages_*.json")), [])
+
+        self.assertNotIn("citation_completeness_96", (SCRIPTS_DIR / "external_source_resolver.py").read_text(encoding="utf-8"))
+
+    def test_fetch_single_tanach_book_rejects_partial_and_logs_issue(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tan_dir = Path(tmp) / "tanach"
+            tan_dir.mkdir(parents=True)
+            issues_log = Path(tmp) / "pipeline_issues.jsonl"
+
+            def fake_get(url: str, retries: int = 3, timeout: int = 30):
+                if "Ruth.1?" in url:
+                    return 200, {"lengths": [4], "heIndexTitle": "רות", "he": ["פסוק א"]}
+                if "Ruth.1-4?" in url or "Ruth.3?" in url:
+                    return 500, None
+                return 200, {"he": ["פסוק א", "פסוק ב"]}
+
+            with (
+                mock.patch.object(ftr, "TANACH_DIR", tan_dir),
+                mock.patch("smlib.logging_utils.DEFAULT_ISSUES_PATH", issues_log),
+                mock.patch.object(ftr, "http_get_json", side_effect=fake_get),
+            ):
+                with self.assertRaises(RuntimeError):
+                    ftr.fetch_single_tanach_book("Ruth")
+                self.assertFalse(ftr.tanach_cache_path("Ruth").exists())
+                self.assertTrue(issues_log.exists())
+                self.assertIn("incomplete_tanach_book", issues_log.read_text(encoding="utf-8"))
+
+                # Pre-populate incomplete cache on disk -> forces full re-fetch
+                ftr.tanach_cache_path("Ruth").write_text(
+                    json.dumps({"book": "Ruth", "n_chapters": 4, "chapters": {"1": ["א"], "2": ["ב"]}}),
+                    encoding="utf-8",
+                )
+
+                def ok_get(url: str, retries: int = 3, timeout: int = 30):
+                    if "Ruth.1?" in url:
+                        return 200, {"lengths": [4], "heIndexTitle": "רות", "he": ["פסוק א"]}
+                    if "Ruth.1-4?" in url:
+                        return 200, {"he": [["א"], ["ב"], ["ג"], ["ד"]]}
+                    return 200, {"he": ["פסוק"]}
+
+                with mock.patch.object(ftr, "http_get_json", side_effect=ok_get):
+                    book, v_cnt, status = ftr.fetch_single_tanach_book("Ruth")
+                    self.assertEqual((book, v_cnt, status), ("Ruth", 4, "fetched"))
+                    saved = json.loads(ftr.tanach_cache_path("Ruth").read_text(encoding="utf-8"))
+                    self.assertEqual(sorted(saved["chapters"].keys()), ["1", "2", "3", "4"])
+
+    def test_vague_fetch_text_cached_status_codes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            txt_dir = Path(tmp) / "texts"
+            with mock.patch.object(fvsc, "TXT_DIR", txt_dir):
+                # 1. Transient 503 -> None and no cache file written
+                res_503 = smnet.HttpResult(status=503, data=None, transient=True, error="503", url="u")
+                with mock.patch.object(fvsc.smnet, "http_get_json", return_value=res_503):
+                    self.assertIsNone(fvsc.fetch_text_cached("Zohar 999:99"))
+                self.assertEqual(list(txt_dir.glob("*.json")), [])
+
+                # 2. HTTP 404 -> negative cached marker and skipped on subsequent call
+                res_404 = smnet.HttpResult(status=404, data=None, transient=False, error="404", url="u")
+                with mock.patch.object(fvsc.smnet, "http_get_json", return_value=res_404) as m_get:
+                    self.assertIsNone(fvsc.fetch_text_cached("Nonexistent Book 1:1"))
+                    self.assertIsNone(fvsc.fetch_text_cached("Nonexistent Book 1:1"))
+                    self.assertEqual(m_get.call_count, 1)
+                c404 = json.loads((txt_dir / f"{fvsc.safe_name('Nonexistent Book 1:1')}.json").read_text(encoding="utf-8"))
+                self.assertEqual((c404["ok"], c404["status"], c404["error"]), (False, 404, "not_found"))
+
+                # 3. HTTP 200 + {"error": ...} -> negative cached marker
+                res_200_err = smnet.HttpResult(
+                    status=200,
+                    data={"error": "Could not find"},
+                    transient=False,
+                    error="",
+                    url="u",
+                )
+                with mock.patch.object(fvsc.smnet, "http_get_json", return_value=res_200_err):
+                    self.assertIsNone(fvsc.fetch_text_cached("Broken Ref 2:2"))
+                c200 = json.loads((txt_dir / f"{fvsc.safe_name('Broken Ref 2:2')}.json").read_text(encoding="utf-8"))
+                self.assertEqual((c200["ok"], c200["status"]), (False, 200))
+
+
+class TestHebrewRefResolverRegressions(unittest.TestCase):
+    def test_reexports_and_cache_error_and_sorted_globs_and_envelope(self) -> None:
+        self.assertIs(hrr.CANONICAL_PREFIX_HE, hrd.CANONICAL_PREFIX_HE)
+        self.assertIs(hrr.TANACH_BOOKS_HE, hrd.TANACH_BOOKS_HE)
+        self.assertIs(hrr.EXTERNAL_HE_BOOK_META, hrd.EXTERNAL_HE_BOOK_META)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            troot = Path(tmp)
+            raw_dir = troot / "sefaria_raw"
+            (raw_dir / "corpus").mkdir(parents=True)
+            (raw_dir / "vague_sources" / "indexes").mkdir(parents=True)
+            (raw_dir / "vague_sources" / "texts").mkdir(parents=True)
+            (raw_dir / "cocitations").mkdir(parents=True)
+            bad_db = troot / "broken.sqlite"
+            bad_db.write_text("NOT A SQLITE DATABASE", encoding="utf-8")
+            issues_log = troot / "issues.jsonl"
+
+            # Envelope unwrap + sorted deterministic glob precedence (`a_first.json` beats `z_second.json`)
+            (raw_dir / "corpus" / "a_first.json").write_text(
+                json.dumps(
+                    {
+                        "schema_version": "2.0.0",
+                        "data": {
+                            "ref": "Test Ref 1:1",
+                            "heRef": "ראשון א:א",
+                            "indexTitle": "UniquePrefixTest",
+                            "heTitle": "ספר מבחן",
+                        },
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            (raw_dir / "corpus" / "z_second.json").write_text(
+                json.dumps({"ref": "Test Ref 1:1", "heRef": "שני א:א"}, ensure_ascii=False),
+                encoding="utf-8",
+            )
+            (raw_dir / "corpus" / "bad_utf8.json").write_bytes(b"\xff\xfe{not json")
+
+            exact_copy: dict[str, str] = {}
+            pref_copy: dict[str, str] = {}
+            stats_copy: dict = {}
+            with (
+                mock.patch.object(hrr, "_CACHE_LOADED", False),
+                mock.patch.object(hrr, "_EXACT_HE_REFS", exact_copy),
+                mock.patch.object(hrr, "_PREFIX_HE_MAP", pref_copy),
+                mock.patch.object(hrr, "_SORTED_PREFIX_HE_KEYS", ()),
+                mock.patch.object(hrr, "CACHE_LOAD_STATS", stats_copy),
+                mock.patch.object(hrr, "RAW_DIR", raw_dir),
+                mock.patch.object(hrr, "DB_PATH", bad_db),
+                mock.patch.object(hrr, "ISSUES_LOG_PATH", issues_log),
+            ):
+                # 1. If unexpected error happens mid-load, `_CACHE_LOADED` stays False so retry runs cleanly
+                with mock.patch.object(hrr, "_load_sqlite_he_refs", side_effect=RuntimeError("boom")):
+                    with self.assertRaises(RuntimeError):
+                        hrr._load_local_cache(force=True)
+                    self.assertFalse(hrr._CACHE_LOADED)
+
+                # 2. Clean load succeeds, logs sqlite query error + skipped json, respects deterministic glob order
+                hrr._load_local_cache(force=True)
+                self.assertTrue(hrr._CACHE_LOADED)
+                self.assertEqual(exact_copy["Test Ref 1:1"], "ראשון א:א")
+                self.assertIn("UniquePrefixTest", hrr._SORTED_PREFIX_HE_KEYS)
+                self.assertEqual(stats_copy["skipped"], 1)
+                self.assertTrue(issues_log.exists())
+                log_txt = issues_log.read_text(encoding="utf-8")
+                self.assertIn("sqlite_", log_txt)
+                self.assertIn("cache_files_skipped", log_txt)
+
+
+class TestSemanticEmbeddingsRegressions(unittest.TestCase):
+    def test_meta_validation_sync_and_union_all_fallback_with_warning(self) -> None:
+        import numpy as np  # type: ignore
+
+        dim = 4
+        cfg = se.EmbeddingSearchConfig(embed_dim=dim, block_size=16, min_keep_raw=0.0, min_keep_debiased=0.0, debias_alpha=0.0)
+        q_vec = np.asarray([[1.0, 0.0, 0.0, 0.0]], dtype=np.float32)
+        v_chunk = np.asarray([1.0, 0.0, 0.0, 0.0], dtype=np.float16).tobytes()
+        v_base = np.asarray([0.8, 0.2, 0.0, 0.0], dtype=np.float16).tobytes()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            db_path = Path(tmp) / "emb.sqlite"
+            con = sqlite3.connect(str(db_path))
+            try:
+                se.ensure_embeddings_table(con)
+
+                # Insert chunked row into passage_embeddings_chunks + base table, AND unchunked row into base table only
+                con.execute(
+                    "INSERT INTO passage_embeddings VALUES (?, ?, ?, ?, ?)",
+                    ("segments", "Rashi 1:1", "parshanut_aggadah", "rashi", v_chunk),
+                )
+                con.execute(
+                    "INSERT INTO passage_embeddings_chunks VALUES (?, ?, ?, ?, ?, ?)",
+                    ("segments", "Rashi 1:1", 0, "parshanut_aggadah", "rashi", v_chunk),
+                )
+                con.execute(
+                    "INSERT INTO passage_embeddings VALUES (?, ?, ?, ?, ?)",
+                    ("external_segments", "Otzaria:Unchunked 1", "classic_chassidus", "ext", v_base),
+                )
+                con.commit()
+
+                # 1. Legacy DB missing `embedding_meta` can be synced deterministically via cmd_sync_meta
+                con.execute("DROP TABLE embedding_meta")
+                con.commit()
+            finally:
+                con.close()
+
+            with mock.patch.object(se, "DB_PATH", db_path):
+                self.assertEqual(se.cmd_sync_meta(config=cfg), 0)
+
+            con = sqlite3.connect(str(db_path))
+            try:
+                meta_rows = dict(con.execute("SELECT key, value FROM embedding_meta").fetchall())
+                self.assertEqual(meta_rows["embed_dim"], str(dim))
+
+                # 2. Dimension/model mismatch raises RuntimeError
+                bad_cfg = se.EmbeddingSearchConfig(embed_dim=8)
+                with self.assertRaises(RuntimeError):
+                    se._validate_embedding_meta(con, config=bad_cfg)
+
+                # 3. search_dense_batch returns BOTH chunked segment and unchunked external fallback + logs warning
+                with (
+                    mock.patch.object(se, "_import_ml", return_value=(np, None, None)),
+                    self.assertLogs(se.log.name, level="WARNING") as cm,
+                ):
+                    hits = se.search_dense_batch(con, q_vec, top_k=10, debias_alpha=0.0, config=cfg)
+                self.assertEqual(len(hits), 1)
+                hit_keys = {(stbl, rkey) for _, stbl, rkey, _, _ in hits[0]}
+                self.assertEqual(hit_keys, {("segments", "Rashi 1:1"), ("external_segments", "Otzaria:Unchunked 1")})
+                self.assertTrue(any("unchunked fallback" in msg for msg in cm.output))
+            finally:
+                con.close()
+
+
+class TestParallelRetrieverRegressions(unittest.TestCase):
+    def test_retrieval_config_frozen_and_channel_helpers(self) -> None:
+        self.assertIsInstance(pr.DEFAULT_RETRIEVAL_CONFIG, pr.RetrievalConfig)
+        with self.assertRaises(dataclasses.FrozenInstanceError):
+            pr.DEFAULT_RETRIEVAL_CONFIG.target_k = 99  # type: ignore[misc]
+
+        con = sqlite3.connect(":memory:")
+        try:
+            con.executescript(
+                """
+                CREATE TABLE cocitations (anchor_ref TEXT, target_ref TEXT);
+                CREATE TABLE segments (
+                    sefaria_ref TEXT, sefaria_url TEXT, book_he TEXT, author_he TEXT,
+                    category TEXT, intellectual_stream TEXT, he_text TEXT, he_ref TEXT, word_count INTEGER
+                );
+                CREATE TABLE external_segments (
+                    ext_ref TEXT, provider TEXT, source_url TEXT, work_he TEXT, author_he TEXT,
+                    category TEXT, intellectual_stream TEXT, he_text TEXT, he_ref TEXT, word_count INTEGER
+                );
+                CREATE TABLE shem_mishmuel_corpus (
+                    unit_ref TEXT, section_id TEXT, section_title_he TEXT, sefaria_url TEXT,
+                    year_num INTEGER, chapter INTEGER, he_text TEXT, he_ref TEXT
+                );
+                """
+            )
+            con.executemany(
+                "INSERT INTO cocitations VALUES (?, ?)",
+                [("Genesis 1:1", "Ramban on Genesis 1:1"), ("Genesis 1:2", "Ramban on Genesis 1:1")],
+            )
+            con.execute(
+                "INSERT INTO segments VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (
+                    "Ramban on Genesis 1:1",
+                    "https://www.sefaria.org/Ramban_on_Genesis.1.1",
+                    "רמב\"ן",
+                    "רמב\"ן",
+                    "tanach",
+                    "parshanut_aggadah",
+                    "בראשית ברא אלהים את השמים וגו והנה ענין הבריאה והגאולה ואחדות הנשמה בעולם הזה",
+                    "רמב\"ן בראשית א׳:א׳",
+                    16,
+                ),
+            )
+            con.execute(
+                "INSERT INTO segments VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (
+                    "Or HaChaim on Genesis 1:1",
+                    "https://www.sefaria.org/Or_HaChaim_on_Genesis.1.1",
+                    "אור החיים",
+                    "רבי חיים בן עטר",
+                    "tanach",
+                    "parshanut_aggadah",
+                    "אור החיים בראשית ברא אלהים שלווה שליחות גאולה נשמה מנוחה קדושה הכלל וישראל בפרט ועוד",
+                    "אור החיים בראשית א׳:א׳",
+                    16,
+                ),
+            )
+
+            recorded: dict[tuple[str, str], dict] = {}
+
+            def add_score(tbl: str, ref: str, chan: str, pts: float, **kw):
+                rec = recorded.setdefault((tbl, ref), {"score": 0.0, "channels": set(), "dense_cos": 0.0})
+                rec["score"] += pts
+                rec["channels"].add(chan)
+                rec.update(kw)
+
+            pr._score_cocitation_channel(
+                con,
+                add_score,
+                {"Genesis 1:1", "Genesis 1:2"},
+                set(),
+                {"Genesis 1:1": 3, "Genesis 1:2": 4},
+                50,
+                has_ext_cocite=False,
+                has_ext_meta=False,
+                cfg=pr.DEFAULT_RETRIEVAL_CONFIG,
+            )
+            self.assertIn(("segments", "Ramban on Genesis 1:1"), recorded)
+            self.assertIn("cocite_iaf", recorded[("segments", "Ramban on Genesis 1:1")]["channels"])
+
+            unit = {
+                "maamar_id": "vayeshev-5675-01",
+                "section_id": "vayeshev",
+                "year": {"hebrew": 'תרע"ה', "numeric": 5675},
+                "title": {"header_he": 'לשנת תרע"ה'},
+                "provenance": {"source_chapter_ref": "Shem MiShmuel, Vayeshev 2"},
+                "mavo": {"core_yesod": {"statement_he": "שלווה שליחות גאולה"}, "kushyos": [{"question_he": "מדוע ברא?"}]},
+                "segments": [{"seg_index": 1, "discourse_role": "kushya", "source_raw": "בראשית שלווה שליחות גאולה נשמה מנוחה קדושה"}],
+                "citations": [{"sefaria_ref": "Genesis 1:1", "category": "tanach", "citation_category": "tanach"}],
+            }
+            prof = {
+                "maamar_id": "vayeshev-5675-01",
+                "section_id": "vayeshev",
+                "own_ch_ref": "Shem MiShmuel, Vayeshev 2",
+                "cited_tanach": {"Genesis 1"},
+                "cited_dapim": set(),
+                "kushya_tokens": pr.he_stem_tokens("אור החיים שלווה שליחות גאולה נשמה מנוחה קדושה הכלל וישראל"),
+                "full_tokens": pr.he_stem_tokens("בראשית שלווה שליחות גאולה נשמה מנוחה קדושה הכלל וישראל"),
+                "seg_tokens": {1: pr.he_stem_tokens("בראשית שלווה שליחות גאולה נשמה מנוחה קדושה")},
+                "seg_queries": {1: "שלווה שליחות גאולה"},
+                "q_global": "שלווה שליחות גאולה",
+                "top_terms": ["שלווה", "שליחות"],
+            }
+            pr._score_kushya_parshanut_channel(con, add_score, prof, unit, set(), pr.DEFAULT_RETRIEVAL_CONFIG)
+            self.assertIn(("segments", "Or HaChaim on Genesis 1:1"), recorded)
+
+            # Verify canonical `year.numeric` (NOT `hebrew_year_num`) is forwarded to `tsr.resolve_self_refs_for_unit`
+            with mock.patch.object(pr.tsr, "resolve_self_refs_for_unit", return_value=[]) as m_selfref:
+                pr._score_intra_sm_channel(
+                    con,
+                    add_score,
+                    prof,
+                    unit,
+                    "כמ\"ש בפרשת תולדות",
+                    "",
+                    [],
+                    has_sm_table=True,
+                    centroids_active=False,
+                    cfg=pr.DEFAULT_RETRIEVAL_CONFIG,
+                )
+                self.assertEqual(m_selfref.call_args.kwargs["year_num"], 5675)
+
+            lic_resolver = pr.slr.SourceLicenseResolver()
+            stem_idf = {"שלוו": 2.0, "שליח": 2.0, "גאול": 2.0, "נשמ": 2.0, "מנוח": 2.0, "קדוש": 2.0}
+            enriched, kept, _ = pr._apply_prefilter_and_enrich(
+                con,
+                unit,
+                prof,
+                recorded,
+                stem_idf,
+                {},
+                lic_resolver,
+                strict_prefilter=False,
+                emb_ready=False,
+                centroids_active=False,
+                embedded_keys=set(),
+                cfg=pr.DEFAULT_RETRIEVAL_CONFIG,
+            )
+            self.assertGreaterEqual(kept, 1)
+            selected, _sparse = pr._select_mmr_slate(1, "vayeshev-5675-01", unit, prof, enriched, target_k=4, cfg=pr.DEFAULT_RETRIEVAL_CONFIG)
+            self.assertGreaterEqual(len(selected), 1)
+            self.assertNotIn("_tokens", selected[0])
+        finally:
+            con.close()
+
+
+class TestClusteringBatchingAndRequiredRunDir(unittest.TestCase):
+    def test_cluster_hebrew_maqaf_paseq_sof_pasuq_nun_hafukha_and_leading_orphan(self) -> None:
+        # Leading combining mark `\u05b8` dropped; `\u05be`, `\u05c0`, `\u05c3`, `\u05c6` stay standalone bases
+        text = "\u05b8א\u05b8\u05beב\u05c0ג\u05c3\u05c6"
+        clusters = na.cluster_hebrew(text)
+        self.assertEqual(
+            clusters,
+            [("א", "\u05b8"), ("\u05be", ""), ("ב", ""), ("\u05c0", ""), ("ג", ""), ("\u05c3", ""), ("\u05c6", "")],
+        )
+
+    def test_pack_batches_with_item_counter_envelopes(self) -> None:
+        envelopes = [
+            {"group": f"g{i}", "items": [{"id": f"{i}-a"}, {"id": f"{i}-b"}, {"id": f"{i}-c"}]}
+            for i in range(4)
+        ]
+        # Each envelope has 1 wrapper dict, 3 logical items -> tail merge counts logical items via item_counter
+        batches = smbatch.pack_batches(
+            envelopes,
+            target_bytes=220,
+            max_bytes=260,
+            hard_cap_bytes=500,
+            min_tail_items=4,
+            item_counter=lambda e: len(e["items"]),
+        )
+        self.assertTrue(all(len(b) >= 1 for b in batches))
+        self.assertEqual(sum(len(e["items"]) for b in batches for e in b), 12)
+        if len(batches) >= 2:
+            self.assertGreaterEqual(sum(len(e["items"]) for e in batches[-1]), 4)
+
+    def test_all_8_run_dir_clis_fail_without_run_dir(self) -> None:
+        cmds = [
+            ["scripts/merge_extracted_citations.py"],
+            ["scripts/merge_vague_citations.py"],
+            ["scripts/prepare_citation_batches.py"],
+            ["scripts/prepare_citation_blind_batches.py"],
+            ["scripts/select_and_prepare_vague_blind.py"],
+            ["scripts/verify_and_resolve_extractions.py"],
+            ["scripts/authority_cue_scanner.py", "--scan-uncovered"],
+            ["scripts/temporal_selfref_resolver.py", "--prepare-candidates"],
+        ]
+        for args in cmds:
+            with self.subTest(cmd=args):
+                res = subprocess.run([sys.executable, *args], cwd=str(ROOT), capture_output=True, text=True)
+                self.assertNotEqual(res.returncode, 0, msg=f"Expected failure without --run-dir for {args}")
+
+
+if __name__ == "__main__":
+    unittest.main()
