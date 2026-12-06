@@ -114,6 +114,10 @@ class TestFetchTanachAndPollutionPurge(unittest.TestCase):
                 ],
             )
             conn.execute("INSERT INTO cocitations (anchor_ref, target_ref, category) VALUES ('Genesis 1:1', 'Zohar 2:85a', 'kabbalah')")
+            conn.execute(
+                "CREATE TABLE external_cocitations (anchor_ref TEXT NOT NULL, ext_ref TEXT NOT NULL, category TEXT NOT NULL DEFAULT '', PRIMARY KEY (anchor_ref, ext_ref))"
+            )
+            conn.execute("INSERT INTO external_cocitations (anchor_ref, ext_ref, category) VALUES ('Zohar 2:85a', 'Otzaria:x#1', 'kabbalah')")
             conn.commit()
 
             with mock.patch.object(ftr, "CITED_REFS_DIR", cited_dir):
@@ -126,10 +130,12 @@ class TestFetchTanachAndPollutionPurge(unittest.TestCase):
             rem_fts = [r[0] for r in conn.execute("SELECT sefaria_ref FROM segments_fts").fetchall()]
             rem_shr = [r[0] for r in conn.execute("SELECT sefaria_ref FROM seg_he_refs").fetchall()]
             rem_coc = conn.execute("SELECT COUNT(*) FROM cocitations").fetchone()[0]
+            rem_ecoc = conn.execute("SELECT COUNT(*) FROM external_cocitations").fetchone()[0]
             self.assertEqual(rem_seg, ["Genesis 1:1"])
             self.assertEqual(rem_fts, ["Genesis 1:1"])
             self.assertEqual(rem_shr, ["Genesis 1:1"])
             self.assertEqual(rem_coc, 0)
+            self.assertEqual(rem_ecoc, 0)
             conn.close()
 
     def test_gate_raises_non_assert_error(self) -> None:

@@ -670,7 +670,7 @@ def purge_polluted_sefaria_rows(conn: sqlite3.Connection) -> int:
         if "cocitations" in existing_tables:
             cur.execute("DELETE FROM cocitations WHERE anchor_ref = ? OR target_ref = ?", (pref, pref))
         if "external_cocitations" in existing_tables:
-            cur.execute("DELETE FROM external_cocitations WHERE anchor_ref = ? OR target_ref = ?", (pref, pref))
+            cur.execute("DELETE FROM external_cocitations WHERE anchor_ref = ? OR ext_ref = ?", (pref, pref))
         if "passage_embeddings" in existing_tables:
             cur.execute("DELETE FROM passage_embeddings WHERE source_table = 'segments' AND ref_key = ?", (pref,))
         if "passage_embeddings_chunks" in existing_tables:
