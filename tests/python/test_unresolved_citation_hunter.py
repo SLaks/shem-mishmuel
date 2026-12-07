@@ -371,5 +371,82 @@ class TestValidatorsCanaryAndOralSchema(unittest.TestCase):
             self.assertEqual(errs.errors, [])
 
 
+class TestRetrievalMappingAndSlicingFixes(unittest.TestCase):
+    def test_is_work_consistent_bavli_midrash_maharal_and_bach(self) -> None:
+        self.assertTrue(esr.is_work_consistent("תלמוד בבלי", [], "Shabbat 87a:1", "שבת", "bavli", "sefaria")[0])
+        self.assertTrue(esr.is_work_consistent("מדרש חז\"ל", [], "Midrash Tanchuma, Pinchas 16:1", "מדרש תנחומא", "midrash_aggadah", "sefaria")[0])
+        self.assertTrue(esr.is_work_consistent("מהר\"ל", [], "Gur Aryeh on Bamidbar 10:10:1", "גור אריה", "maharal", "sefaria")[0])
+        self.assertTrue(esr.is_work_consistent("ב\"ח, אורח חיים תר״ע", [], "Bach, Orach Chayim 670", "ב\"ח", "halakha", "sefaria")[0])
+        self.assertFalse(esr.is_work_consistent("ב\"ח, אורח חיים תר״ע", [], "Rabbeinu Bahya, Bereshit 6:9:3", "רבינו בחיי", "tanakh", "sefaria")[0])
+        self.assertFalse(esr.is_work_consistent("ב\"ח, אורח חיים תר״ע", [], "Mivchar HaPeninim 32:7", "מבחר הפנינים", "musar", "sefaria")[0])
+        self.assertFalse(esr.is_work_consistent("ב\"ח, אורח חיים תר״ע", [], "Siddur Ashkenaz, Weekday, Shacharit, Pesukei Dezimra, Yishtabach 1", "סידור אשכנז", "liturgy", "sefaria")[0])
+
+    def test_hebrew_display_to_sefaria_refs_bach_and_shaaar_hapesukim(self) -> None:
+        bach_refs = esr.hebrew_display_to_sefaria_refs("ב\"ח, אורח חיים תר״ע", [])
+        self.assertIn("Bach, Orach Chayim 670", bach_refs)
+        self.assertIn("Bach, Orach Chaim 670", bach_refs)
+
+        sp_refs = esr.hebrew_display_to_sefaria_refs("שער הפסוקים, פרשת שמיני", [])
+        self.assertTrue(
+            "Sha'ar HaPesukim, Parashat Shemini" in sp_refs or "Sha'ar HaPesukim, Parashat Shmini" in sp_refs,
+            f"Expected Shmini/Shemini ref in {sp_refs}",
+        )
+
+    def test_container_megablob_detection_excludes_parent_keeps_leaf(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            db_p = Path(tmp) / "containers.sqlite"
+            con = sqlite3.connect(str(db_p))
+            ftr.ensure_db_schema(con)
+            blob_txt = "דברי פתיחה לספר מצוות גדול בענין חנוכה והלכות רבות מאד " * 300  # > 2500 words
+            leaf_long = "תוכן עצמאי וארוך שאינו כפול בשום תת סעיף בספר כלל וכלל " * 260  # > 2500 words
+            ftr.upsert_sqlite_segments(
+                con,
+                [
+                    ("Sefer Test, Part", blob_txt, "halakha", "ספר", "מחבר", "כותרת"),
+                    ("Sefer Test, Part Part", blob_txt, "halakha", "ספר", "מחבר", "כותרת"),
+                    ("Sefer Test, Part 1:1", "הדלקת נר חנוכה", "halakha", "ספר", "מחבר", "א"),
+                    ("Sefer Test, Part 1:2", "ימי החנוכה בהלל והודאה", "halakha", "ספר", "מחבר", "ב"),
+                    ("Independent Gate 1", leaf_long, "kabbalah", "שער עצמאי", "מחבר", "שער א"),
+                ],
+            )
+            con.close()
+
+            with mock.patch.object(esr, "DB_PATH", db_p), mock.patch.object(esr, "OVERRIDES_PATH", Path(tmp) / "none.json"):
+                matcher = esr.LocalMultiProviderMatcher()
+                try:
+                    self.assertIn("Sefer Test, Part", matcher.container_sef_refs)
+                    self.assertIn("Sefer Test, Part Part", matcher.container_sef_refs)
+                    self.assertNotIn("Sefer Test, Part 1:1", matcher.container_sef_refs)
+                    self.assertNotIn("Independent Gate 1", matcher.container_sef_refs)
+                finally:
+                    matcher.close()
+
+    def test_center_excerpt_morphology_matches_hitpael_stem(self) -> None:
+        preamble = "בפרק שני מפרש תלמודא הלכות מרובות בענינים שונים של מועדים ותפילה וסדר היום " * 25
+        target_clause = "אבל בחנוכה עיקר הגזירה היתה על שהתרשלו בעבודה ולכן גזרו לבטל מהם התמיד"
+        full_text = preamble + target_clause + (" ועוד ביאור ארוך בהמשך הסוגיא " * 10)
+        with tempfile.TemporaryDirectory() as tmp:
+            db_p = Path(tmp) / "center.sqlite"
+            con = sqlite3.connect(str(db_p))
+            ftr.ensure_db_schema(con)
+            con.close()
+            with mock.patch.object(esr, "DB_PATH", db_p), mock.patch.object(esr, "OVERRIDES_PATH", Path(tmp) / "none.json"):
+                matcher = esr.LocalMultiProviderMatcher()
+                try:
+                    centered = matcher._center_excerpt(full_text, "מתרשלים בעבודה", max_len=280)
+                    self.assertIn("שהתרשלו בעבודה", centered)
+                finally:
+                    matcher.close()
+
+    def test_select_unique_top_candidates_deduplicates_excerpts(self) -> None:
+        items = [
+            (0.95, {"source_table": "segments", "ref_key": "Bach, Orach Chayim 670"}, "עיקר הגזירה היתה על שהתרשלו בעבודה " * 4),
+            (0.90, {"source_table": "segments", "ref_key": "Bach, Orach Chaim 670"}, "עִיקָר הַגְּזֵירָה הָיְתָה עַל שֶׁהִתְרַשְּׁלוּ בָּעֲבוֹדָה " * 4),
+            (0.80, {"source_table": "segments", "ref_key": "Bach, Orach Chayim 671"}, "דין הדלקת נר חנוכה בפתח ביתו מבחוץ " * 4),
+        ]
+        top = ruc.select_unique_top_candidates(items, limit=2)
+        self.assertEqual([t["ref_key"] for t in top], ["Bach, Orach Chayim 670", "Bach, Orach Chayim 671"])
+
+
 if __name__ == "__main__":
     unittest.main()

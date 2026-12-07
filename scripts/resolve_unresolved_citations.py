@@ -141,6 +141,45 @@ def _fetch_raw_passage(
     return None
 
 
+def _slice_score(candidate_slice: str, query_text: str) -> tuple[int, float, int]:
+    ov, hits, _ = esr.compute_strict_overlap(query_text, candidate_slice)
+    q_cores = {
+        esr._core_hebrew_stem(w)
+        for w in esr.extract_content_words(query_text)
+        if len(esr._core_hebrew_stem(w)) >= 3
+    }
+    c_cores = {
+        esr._core_hebrew_stem(w)
+        for w in esr.extract_content_words(candidate_slice)
+        if len(esr._core_hebrew_stem(w)) >= 3
+    }
+    return (hits, round(ov, 4), len(q_cores & c_cores))
+
+
+def _excerpt_fingerprint(text: str) -> str:
+    return re.sub(r"\s+", "", ht.strip_diacritics(text or ""))[:120]
+
+
+def select_unique_top_candidates(
+    scored_items: list[tuple[float, dict[str, Any], str]],
+    *,
+    limit: int,
+) -> list[dict[str, Any]]:
+    """Select up to `limit` candidates whose sliced excerpts are distinct after diacritic/whitespace folding."""
+    selected: list[dict[str, Any]] = []
+    seen_fps: set[str] = set()
+    for _score, payload, excerpt in scored_items:
+        fp = _excerpt_fingerprint(excerpt)
+        if fp and fp in seen_fps:
+            continue
+        if fp:
+            seen_fps.add(fp)
+        selected.append({**payload, "excerpt_he": excerpt})
+        if len(selected) >= limit:
+            break
+    return selected
+
+
 def _slice_candidate_text(
     matcher: esr.LocalMultiProviderMatcher,
     raw_he: str,
@@ -152,13 +191,18 @@ def _slice_candidate_text(
     cleaned = esr.clean_he(raw_he)
     if len(cleaned) <= max_chars:
         return cleaned
+    slice_cands: list[str] = []
     if best_chunk_idx is not None and best_chunk_idx > 0 and len(cleaned) > 1500:
         region = se.slice_text_around_fast_chunk(cleaned, best_chunk_idx, max_chars=max(max_chars, 1300))
-        return matcher._center_excerpt(region, query_text, max_len=max_chars)
-    if len(cleaned) > 12_000:
+        slice_cands.append(matcher._center_excerpt(region, query_text, max_len=max_chars))
+    if len(cleaned) <= 80_000:
+        slice_cands.append(matcher._center_excerpt(cleaned, query_text, max_len=max_chars))
+    elif not slice_cands:
         _ov, _hits, anc_pos = esr.compute_strict_overlap(query_text, cleaned)
-        return matcher._center_excerpt(cleaned, query_text, max_len=max_chars, anchor_char_pos=anc_pos)
-    return matcher._center_excerpt(cleaned, query_text, max_len=max_chars)
+        slice_cands.append(matcher._center_excerpt(cleaned, query_text, max_len=max_chars, anchor_char_pos=anc_pos or None))
+    if len(slice_cands) == 1:
+        return slice_cands[0]
+    return max(slice_cands, key=lambda s: _slice_score(s, query_text))
 
 
 def _rrf_fuse(
@@ -226,10 +270,14 @@ def _resolve_existing_lead_ref(
     return None
 
 
-def mode_harvest(run_dir: Path, cfg: HunterConfig) -> int:
+def mode_harvest(run_dir: Path, cfg: HunterConfig, *, skip_resolved_overrides: bool = False) -> int:
     run_dir.mkdir(parents=True, exist_ok=True)
     unresolved_doc = json.loads(UNRESOLVED_PATH.read_text(encoding="utf-8"))
     entries: list[dict[str, Any]] = unresolved_doc.get("entries", [])
+    existing_ovr_uids: set[str] = set()
+    if skip_resolved_overrides and OVERRIDES_PATH.exists():
+        ovr_data = json.loads(OVERRIDES_PATH.read_text(encoding="utf-8"))
+        existing_ovr_uids = set((ovr_data.get("by_unresolved_id") or {}).keys())
     shard_docs = _load_shard_docs()
     siblings_map = _collect_sibling_refs(shard_docs)
 
@@ -269,6 +317,30 @@ def mode_harvest(run_dir: Path, cfg: HunterConfig) -> int:
             eff_req_refs = list(dict.fromkeys(eff_req_refs + esr.repair_malformed_sefaria_refs(disp, eff_req_refs)))
 
             query_views = _build_entry_queries(ent)
+            if uid in existing_ovr_uids:
+                harvested.append(
+                    {
+                        "unresolved_id": uid,
+                        "citation_id": cid,
+                        "maamar_id": ent["maamar_id"],
+                        "seg_index": ent["seg_index"],
+                        "display_ref_he": disp,
+                        "work_title_he": ent.get("work_title_he", ""),
+                        "category": cat,
+                        "is_oral_candidate": is_oral,
+                        "has_local_work": False,
+                        "already_resolved": True,
+                        "requested_refs": eff_req_refs,
+                        "anchor_text": exact_text,
+                        "surrounding_context_he": ctx_he,
+                        "step_summary_he": ent.get("step_summary_he", ""),
+                        "query_views": query_views,
+                        "auto_promoted": None,
+                        "needs_hyde": False,
+                        "candidates": [],
+                    }
+                )
+                continue
             if not _is_target_entry(ent):
                 harvested.append(
                     {
@@ -298,9 +370,14 @@ def mode_harvest(run_dir: Path, cfg: HunterConfig) -> int:
             chan_lists: dict[str, list[tuple[str, str]]] = defaultdict(list)
             chunk_hints: dict[tuple[str, str], int] = {}
 
-            # Stage 0a: Hierarchical locus narrower
+            # Stage 0a: Hierarchical locus narrower + explicit-locus stem scoring
             for _p, sref, _u, _bk, _ht, _hr, _c in matcher.get_locus_candidates(disp, eff_req_refs, max_segs=60):
                 chan_lists["locus"].append(("segments", sref))
+            locus_probe = " ".join(query_views[:4]) or exact_text
+            for l_sref in matcher.locus_prefix_stem_search(locus_probe, disp, eff_req_refs, max_prefix_segs=600, limit=25):
+                pk_l = ("segments", l_sref)
+                if pk_l not in chan_lists["locus"]:
+                    chan_lists["locus"].append(pk_l)
 
             # Stage 0b: Co-citation triangulation using resolved sibling refs
             sib_refs = siblings_map.get((ent["maamar_id"], int(ent["seg_index"]), cid), [])
@@ -382,6 +459,8 @@ def mode_harvest(run_dir: Path, cfg: HunterConfig) -> int:
             for rrf_sc, stbl, rk, ch_list in fused:
                 if len(cands) >= cfg.stage1_top_k:
                     break
+                if stbl == "segments" and rk in matcher.container_sef_refs:
+                    continue
                 if stbl == "external_segments" and rk in matcher.dup_ext_refs:
                     continue
                 if rk.startswith("Shem MiShmuel"):
@@ -484,9 +563,21 @@ def mode_prepare_hyde(run_dir: Path, *, include_all: bool = False) -> int:
     h_path = run_dir / "harvest_candidates.json"
     gate(h_path.exists(), "prepare_hyde", "missing_harvest", f"Missing {h_path}")
     h_doc = json.loads(h_path.read_text(encoding="utf-8"))
+    existing_hyde_uids: set[str] = set()
+    authored_dir = run_dir / "hyde_authored"
+    if authored_dir.exists():
+        for af in sorted(authored_dir.glob("*.json")):
+            rows = json.loads(af.read_text(encoding="utf-8"))
+            if isinstance(rows, dict) and isinstance(rows.get("items"), list):
+                rows = rows["items"]
+            for row in rows:
+                if isinstance(row, dict) and row.get("uid"):
+                    existing_hyde_uids.add(str(row["uid"]))
     items: list[dict[str, Any]] = []
     for ent in h_doc.get("entries", []):
-        if ent.get("auto_promoted") is not None:
+        if ent.get("already_resolved") or ent.get("auto_promoted") is not None:
+            continue
+        if ent["unresolved_id"] in existing_hyde_uids:
             continue
         if not ent.get("has_local_work"):
             continue
@@ -590,12 +681,17 @@ def mode_reharvest_hyde(run_dir: Path, cfg: HunterConfig) -> int:
             chan_lists: dict[str, list[tuple[str, str]]] = defaultdict(list)
             chunk_hints: dict[tuple[str, str], int] = {}
 
-            # Existing candidates retain priority base
+            # Existing candidates retain priority base; explicit-locus segments stay high priority
             for c in ent.get("candidates") or []:
                 pk = (c["source_table"], c["ref_key"])
                 chan_lists["prior"].append(pk)
                 if c.get("best_chunk_idx"):
                     chunk_hints[pk] = int(c["best_chunk_idx"])
+            locus_probe_rh = " ".join(ent["query_views"][:5]) or ent.get("anchor_text", "")
+            for l_sref in matcher.locus_prefix_stem_search(locus_probe_rh, disp, eff_req_refs, max_prefix_segs=600, limit=25):
+                pk_l = ("segments", l_sref)
+                if pk_l not in chan_lists["locus"]:
+                    chan_lists["locus"].append(pk_l)
 
             # HyDE pasuk_hints -> co-citation triangulation
             phints = [str(p) for p in (h_item.get("pasuk_hints") or []) if str(p).strip()]
@@ -632,7 +728,7 @@ def mode_reharvest_hyde(run_dir: Path, cfg: HunterConfig) -> int:
 
             fused = _rrf_fuse(
                 chan_lists,
-                {"prior": 2.4, "cocite": cfg.w_cocite, "fts": cfg.w_fts, "fast_dense": cfg.w_fast_dense},
+                {"prior": 2.4, "locus": cfg.w_locus, "cocite": cfg.w_cocite, "fts": cfg.w_fts, "fast_dense": cfg.w_fast_dense},
                 rrf_k=cfg.rrf_k,
             )
             prev_keys = {(c["source_table"], c["ref_key"]) for c in (ent.get("candidates") or [])}
@@ -640,6 +736,8 @@ def mode_reharvest_hyde(run_dir: Path, cfg: HunterConfig) -> int:
             for rrf_sc, stbl, rk, ch_list in fused:
                 if len(new_cands) >= cfg.stage1_top_k:
                     break
+                if stbl == "segments" and rk in matcher.container_sef_refs:
+                    continue
                 if stbl == "external_segments" and rk in matcher.dup_ext_refs:
                     continue
                 fetched = _fetch_raw_passage(matcher, stbl, rk)
@@ -694,15 +792,17 @@ def mode_rerank(run_dir: Path, cfg: HunterConfig, *, profile_name: str = se.DEFA
         entry_cands: dict[str, list[tuple[dict[str, Any], str]]] = {}
 
         for ent in h_doc.get("entries", []):
-            if ent.get("auto_promoted") is not None:
+            if ent.get("already_resolved") or ent.get("auto_promoted") is not None:
                 continue
             uid = ent["unresolved_id"]
             cands = (ent.get("candidates") or [])[: cfg.rerank_top_k]
             if not cands:
                 continue
-            q_hint = " ".join(ent.get("query_views", [])[:2]) or ent.get("anchor_text", "")
+            q_hint = " ".join(x for x in [ent.get("anchor_text", ""), *ent.get("query_views", [])[:3]] if x)
             pairs: list[tuple[dict[str, Any], str]] = []
             for c in cands:
+                if c["source_table"] == "segments" and c["ref_key"] in matcher.container_sef_refs:
+                    continue
                 fetched = _fetch_raw_passage(matcher, c["source_table"], c["ref_key"])
                 if not fetched:
                     continue
@@ -756,23 +856,22 @@ def mode_rerank(run_dir: Path, cfg: HunterConfig, *, profile_name: str = se.DEFA
                 rrf_k=cfg.rrf_k,
             )
             cand_by_pk = {(c["source_table"], c["ref_key"]): c for c, _ in pairs}
-            top_cands: list[dict[str, Any]] = []
-            for comb_sc, stbl, rk, _ in fused[: cfg.blind_top_k]:
+            q_hint = " ".join(x for x in [ent.get("anchor_text", ""), *q_views[:3]] if x)
+            dedup_inputs: list[tuple[float, dict[str, Any], str]] = []
+            for comb_sc, stbl, rk, _ in fused:
                 c_orig = cand_by_pk[(stbl, rk)]
                 fetched = _fetch_raw_passage(matcher, stbl, rk)
                 if not fetched:
                     continue
                 cidx = int(c_orig.get("best_chunk_idx") or 0)
-                q_hint = ent.get("anchor_text", "") or " ".join(q_views[:2])
                 excerpt = _slice_candidate_text(matcher, fetched[4], q_hint, best_chunk_idx=cidx, max_chars=cfg.excerpt_max_chars)
-                top_cands.append(
-                    {
-                        **c_orig,
-                        "ein_mishpat_score": round(float(dense_by_pk.get((stbl, rk), 0.0)), 4),
-                        "combined_rrf_score": round(comb_sc, 6),
-                        "excerpt_he": excerpt,
-                    }
-                )
+                payload = {
+                    **c_orig,
+                    "ein_mishpat_score": round(float(dense_by_pk.get((stbl, rk), 0.0)), 4),
+                    "combined_rrf_score": round(comb_sc, 6),
+                }
+                dedup_inputs.append((comb_sc, payload, excerpt))
+            top_cands = select_unique_top_candidates(dedup_inputs, limit=cfg.blind_top_k)
             blind_items_total += len(top_cands)
             reranked_entries.append({**ent, "top_candidates": top_cands})
     finally:
@@ -825,9 +924,11 @@ def _build_same_work_decoy_sampler(
             # Sample a passage from the same work family in segments or external_segments
             pool: list[tuple[str, str, str]] = []
             for bk_p, bk_cat, bk_he, srefs in matcher.sef_by_book:
-                if esr.is_work_consistent(disp, req_refs, bk_p, bk_he, bk_cat, "sefaria")[0] and srefs:
-                    sample_sr = rng.choice(srefs)
-                    pool.append(("segments", sample_sr, matcher.sef_by_ref[sample_sr][2]))
+                if esr.is_work_consistent(disp, req_refs, bk_p, bk_he, bk_cat, "sefaria")[0]:
+                    leaf_srefs = [sr for sr in srefs if sr not in matcher.container_sef_refs]
+                    if leaf_srefs:
+                        sample_sr = rng.choice(leaf_srefs)
+                        pool.append(("segments", sample_sr, matcher.sef_by_ref[sample_sr][2]))
             if not pool:
                 for _pr, prov, whe, er_list in matcher.ext_by_work:
                     if er_list and esr.is_work_consistent(disp, req_refs, er_list[0], whe, cat, prov)[0]:
@@ -953,7 +1054,7 @@ def mode_prepare_blind_s1(run_dir: Path, cfg: HunterConfig) -> int:
 
     real_records: list[dict[str, Any]] = []
     for ent in rr_doc.get("entries", []):
-        if ent.get("auto_promoted") is not None:
+        if ent.get("already_resolved") or ent.get("auto_promoted") is not None:
             continue
         top_cands = ent.get("top_candidates") or []
         if not top_cands:
@@ -1174,7 +1275,7 @@ def _build_override_payload(
     return payload
 
 
-def mode_commit_overrides(run_dir: Path, cfg: HunterConfig) -> int:
+def mode_commit_overrides(run_dir: Path, cfg: HunterConfig, *, skip_oral: bool = False) -> int:
     rr_path = run_dir / "reranked_candidates.json"
     gate(rr_path.exists(), "commit_overrides", "missing_reranked", f"Missing {rr_path}")
     rr_doc = json.loads(rr_path.read_text(encoding="utf-8"))
@@ -1234,6 +1335,7 @@ def mode_commit_overrides(run_dir: Path, cfg: HunterConfig) -> int:
     try:
         for uid, ent in sorted(ent_by_uid.items()):
             if uid in by_uid_ovr:
+                confirmed_oral_map.pop(uid, None)
                 continue
             auto_p = ent.get("auto_promoted")
             if auto_p:
@@ -1245,6 +1347,7 @@ def mode_commit_overrides(run_dir: Path, cfg: HunterConfig) -> int:
                 ov_pay = _build_override_payload(matcher, ent, cand_obj, lic_resolver)
                 if ov_pay:
                     by_uid_ovr[uid] = ov_pay
+                    confirmed_oral_map.pop(uid, None)
                     added_auto += 1
                     continue
 
@@ -1260,10 +1363,11 @@ def mode_commit_overrides(run_dir: Path, cfg: HunterConfig) -> int:
                 ov_pay = _build_override_payload(matcher, ent, cand_obj, lic_resolver, girsa_note=gnote)
                 if ov_pay:
                     by_uid_ovr[uid] = ov_pay
+                    confirmed_oral_map.pop(uid, None)
                     added_blind += 1
                     continue
 
-            if ent.get("is_oral_candidate"):
+            if not skip_oral and ent.get("is_oral_candidate"):
                 anchor_ctx = f"{ent.get('anchor_text', '')} {ent.get('surrounding_context_he', '')}"
                 is_oral_explicit = bool(_ORAL_CUE_RE.search(anchor_ctx)) or ent.get("oral_vs_written_hint") == "likely_oral_table_talk"
                 if is_oral_explicit:
@@ -1302,13 +1406,15 @@ def main() -> int:
     )
     ap.add_argument("--rerank-profile", default=se.DEFAULT_PROFILE_NAME, choices=sorted(se.MODEL_PROFILES.keys()))
     ap.add_argument("--all-hyde", action="store_true", help="Include all non-auto-promoted local entries in prepare-hyde")
+    ap.add_argument("--skip-resolved-overrides", action="store_true", help="Skip UIDs already present in external_source_overrides.json during harvest")
+    ap.add_argument("--skip-oral", action="store_true", help="Skip writing confirmed_oral_by_unresolved_id during commit-overrides")
     args = ap.parse_args()
 
     run_dir = Path(args.run_dir)
     cfg = DEFAULT_HUNTER_CONFIG
 
     if args.mode == "harvest":
-        return mode_harvest(run_dir, cfg)
+        return mode_harvest(run_dir, cfg, skip_resolved_overrides=args.skip_resolved_overrides)
     if args.mode == "prepare-hyde":
         return mode_prepare_hyde(run_dir, include_all=args.all_hyde)
     if args.mode == "reharvest-hyde":
@@ -1320,7 +1426,7 @@ def main() -> int:
     if args.mode == "prepare-blind-s2":
         return mode_prepare_blind_s2(run_dir, cfg)
     if args.mode == "commit-overrides":
-        return mode_commit_overrides(run_dir, cfg)
+        return mode_commit_overrides(run_dir, cfg, skip_oral=args.skip_oral)
     return 1
 
 

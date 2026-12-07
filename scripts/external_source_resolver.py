@@ -617,6 +617,26 @@ def strip_hebrew_proclitic_stem(word: str) -> str:
     return w
 
 
+def _core_hebrew_stem(word: str) -> str:
+    """Return >=3-char consonantal root/stem stripping proclitics, verbal prefixes, and suffixes."""
+    w = re.sub(r"[^\u05D0-\u05EA]", "", word or "")
+    if len(w) <= 3:
+        return w
+    if len(w) >= 6 and w[0] in ("ו", "ש") and w[1:3] in ("הת", "מת", "מש", "הש", "נת"):
+        w = w[1:]
+    for pref in ("הת", "מת", "נת", "תת", "מש", "הש"):
+        if len(w) - len(pref) >= 4 and w.startswith(pref):
+            w = w[len(pref) :]
+            break
+    else:
+        w = strip_hebrew_proclitic_stem(w)
+    for suf in ("יהון", "יכון", "יהו", "יים", "ות", "ים", "ין", "יה", "ו", "ה", "י"):
+        if len(w) - len(suf) >= 3 and w.endswith(suf):
+            w = w[: -len(suf)]
+            break
+    return w
+
+
 def expand_quote_for_matching(exact_text: str) -> str:
     """Strip common citation introducers/trailers and expand classical Rabbinic acronyms."""
     s = expand_piotrkow_contractions(exact_text).strip()
@@ -946,6 +966,8 @@ _CROSS_WORK_HE_TO_SEFARIA: list[tuple[str, list[str]]] = [
     ("תעלומות חכמה", ["Taalumot Chokhmah", "Taalumot Chochmah"]),
     ("ספר מצוות גדול (סמ\"ג)", ["Sefer Mitzvot Gadol, Positive Commandments", "Sefer Mitzvot Gadol, Rabbinic Commandments, Chanukah"]),
     ("ספר העיטור", ["Sefer HaIttur"]),
+    ("ב\"ח", ["Bach, Orach Chayim", "Bach, Orach Chaim", "Bach, Yoreh De'ah"]),
+    ("בית חדש", ["Bach, Orach Chayim", "Bach, Orach Chaim", "Bach, Yoreh De'ah"]),
     ("שער הכוונות", ["Sha'ar HaKavanot"]),
     ("שער הפסוקים", ["Sha'ar HaPesukim"]),
     ("פרי עץ חיים", ["Pri Etz Chaim"]),
@@ -965,9 +987,11 @@ _CROSS_WORK_HE_TO_SEFARIA: list[tuple[str, list[str]]] = [
     ("מהר\"ל, נצח ישראל", ["Netzach Yisrael"]),
     ("מהר\"ל, תפארת ישראל", ["Tiferet Yisrael"]),
     ("מהר\"ל, נתיבות עולם", ["Netivot Olam"]),
-    ("מהר\"ל, דרך חיים", ["Derekh Chayyim"]),
+    ("מהר\"ל, דרך חיים", ["Derech Chaim", "Derekh Chayyim"]),
     ("מהר\"ל, באר הגולה", ["Be'er HaGolah"]),
-    ("מהר\"ל, אור חדש", ["Or Chadash"]),
+    ("מהר\"ל, אור חדש", ["Ohr Chadash", "Or Chadash"]),
+    ("מהר\"ל, גור אריה", ["Gur Aryeh"]),
+    ("מהר\"ל, חידושי אגדות", ["Chidushei Agadot"]),
 ]
 
 
@@ -1158,6 +1182,47 @@ def hebrew_display_to_sefaria_refs(display_ref_he: str, requested_refs: list[str
         if matched_cross and "מהר\"ל" not in s:
             pass
 
+        # Bach section + siman (`ב"ח, אורח חיים תר"ע`)
+        m_bach = re.match(r'^ב["\']?ח(?:,\s*|\s+)(.+)$', s)
+        if m_bach:
+            b_tail = m_bach.group(1).strip()
+            for ch_he, ch_en_list in (
+                ("אורח חיים", ("Bach, Orach Chayim", "Bach, Orach Chaim")),
+                ('או"ח', ("Bach, Orach Chayim", "Bach, Orach Chaim")),
+                ("יורה דעה", ("Bach, Yoreh De'ah",)),
+                ('יו"ד', ("Bach, Yoreh De'ah",)),
+                ("אבן העזר", ("Bach, Even HaEzer",)),
+                ('אה"ע', ("Bach, Even HaEzer",)),
+                ("חושן משפט", ("Bach, Choshen Mishpat",)),
+                ('חו"מ', ("Bach, Choshen Mishpat",)),
+            ):
+                if b_tail == ch_he or b_tail.startswith(ch_he + " ") or b_tail.startswith(ch_he + ","):
+                    b_locs = _parse_he_locators(b_tail[len(ch_he) :].strip(" ,"))
+                    for ch_en in ch_en_list:
+                        if b_locs:
+                            out.extend(f"{ch_en} {lc}" for lc in b_locs)
+                        out.append(ch_en)
+                    break
+
+        # Arizal Kitvei HaAri specific parsha & derush sections
+        if s.startswith("שער הפסוקים"):
+            rem_sp = s[len("שער הפסוקים") :].strip(" ,")
+            for lc in _parse_he_locators(rem_sp):
+                out.append(f"Sha'ar HaPesukim, Parashat {lc}")
+                if lc == "Shmini":
+                    out.append("Sha'ar HaPesukim, Parashat Shemini")
+                elif lc == "Shemini":
+                    out.append("Sha'ar HaPesukim, Parashat Shmini")
+                elif lc == "Ha'azinu":
+                    out.append("Sha'ar HaPesukim, Parashat Haazinu")
+        if s.startswith("שער הכוונות"):
+            if "ראש חודש" in s or 'ר"ח' in s:
+                out.extend(["Sha'ar HaKavanot, Sermons on Rosh Chodesh", "Sha'ar HaKavanot, Inyan Rosh Chodesh"])
+            if "חנוכה" in s:
+                out.append("Sha'ar HaKavanot, Sermons on Hanukkah")
+            if "קריאת שמע" in s or 'ק"ש' in s:
+                out.append("Sha'ar HaKavanot, Sermons on Intentions of the Shema Recitation")
+
         # Midrash Rabbah (`ויקרא רבה ל״ד:ח׳`, `מדרש בראשית רבה, פרשת ויחי`, `שמות רבה, ויקהל`)
         for mr_he, mr_en in _MIDRASH_RABBAH_HE_TO_EN.items():
             if s == mr_he or s.startswith(mr_he + " ") or s.startswith(mr_he + ","):
@@ -1321,6 +1386,64 @@ def is_work_consistent(
         if cand_ref_l.startswith("likkutei torah,") and not any(k in cand_work_sq for k in ("ארי", "ויטאל")):
             return False, False
 
+    # 2c. Explicit ב"ח (Bayit Chadash) guard: never match 2-char stripped "בח" against "בחיי" or "מבחר",
+    #     nor substring "bach" inside "Yishtabach" / "BaChodesh".
+    is_bach_query = (
+        'ב"ח' in disp_norm
+        or "בית חדש" in disp_sq
+        or "bayit chadash" in req_all
+        or bool(re.search(r"(?:^|[^a-z])bach(?:[^a-z]|$)", req_all))
+        or disp_sq == "בח"
+        or disp_sq.startswith("בח ")
+    )
+    if is_bach_query:
+        if any(neg in cand_ref_l or neg in cand_work_sq for neg in ("bahya", "rabbeinu bahya", "רבינו בחיי", "בחיי", "mivchar", "מבחר")):
+            return False, False
+        is_bach_cand = (
+            'ב"ח' in cand_work_l
+            or 'ב"ח' in cand_ref_l
+            or "בית חדש" in cand_work_sq
+            or "bayit chadash" in cand_ref_l
+            or "bayit chadash" in cand_work_l
+            or bool(re.search(r"(?:^|[^a-z])bach(?:[^a-z]|$)", cand_ref_l))
+            or bool(re.search(r"(?:^|[^a-z])bach(?:[^a-z]|$)", cand_work_l))
+        )
+        return is_bach_cand, False
+
+    # 2d. Maharal explicit guard (must accept SQLite category 'maharal', Gur Aryeh, Ohr Chadash, Derech Chaim, Chidushei Agadot Maharal)
+    is_maharal_query = (
+        "מהרל" in disp_sq
+        or any(
+            k in disp_norm or k in req_all
+            for k in (
+                'מהר"ל', "maharal", "נר מצוה", "ner mitzvah", "נצח ישראל", "netzach yisrael",
+                "תפארת ישראל", "tiferet yisrael", "גבורות ה'", "gevurot hashem",
+                "נתיבות עולם", "netivot olam", "גור אריה", "gur aryeh",
+                "באר הגולה", "be'er hagolah", "אור חדש", "ohr chadash", "or chadash",
+                "דרך חיים", "derech chaim", "derekh chayyim",
+            )
+        )
+    )
+    if is_maharal_query:
+        if cand_cat == "maharal":
+            return True, False
+        if ("אגדות" in cand_work_sq or "agadot" in cand_ref_l or "aggadot" in cand_ref_l) and not (
+            "מהרל" in cand_work_sq or "מהרל" in cand_ref_sq or "maharal" in cand_ref_l
+        ):
+            return False, False
+        is_maharal_cand = any(
+            tp in cand_ref_l or tp in cand_work_l or _strip_quotes(tp) in cand_ref_sq or _strip_quotes(tp) in cand_work_sq
+            for tp in (
+                "maharal", 'מהר"ל', "מהרל", "נר מצוה", "ner mitzvah", "נצח ישראל", "netzach yisrael",
+                "תפארת ישראל", "tiferet yisrael", "גבורות", "gevurot", "נתיבות עולם", "netivot olam",
+                "גור אריה", "gur aryeh", "דרך חיים", "derech chaim", "derekh chayyim",
+                "באר הגולה", "be'er hagolah", "אור חדש", "ohr chadash", "or chadash",
+                "דרשות מהר", "drashot maharal", "דרוש על התורה", "derush al hatorah",
+                "דרשת שבת הגדול", "derashat shabbat hagadol", "חידושי אגדות למהר",
+            )
+        )
+        return is_maharal_cand, False
+
     # 3. Specific compound works (MUST precede general author tokens like רמב"ם, רמב"ן, רש"י!)
     specific_markers: list[tuple[tuple[str, ...], tuple[str, ...]]] = [
         (('פירוש רש"י על בראשית רבה',), ("rashi on bereishit rabbah", "rashi on bereshit rabbah", 'רש"י על בראשית רבה', "רשי על בראשית רבה")),
@@ -1342,7 +1465,6 @@ def is_work_consistent(
         (("חובות הלבבות", "duties of the heart"), ("duties of the heart", "chovot halevavot", "חובות הלבבות")),
         (('סמ"ג', "ספר מצוות גדול", "sefer mitzvot gadol"), ("sefer mitzvot gadol", "סמג", 'סמ"ג', "ספר מצוות גדול")),
         (("ספר העיטור", "ittur"), ("ittur", "העיטור")),
-        (('ב"ח', "bayit chadash", "bach"), ("bach", "bayit chadash", 'ב"ח', "בית חדש")),
         (("דרישה", "derishah", "drisha"), ("derishah", "drisha", "דרישה")),
         (("שאגת אריה", "sha'agat aryeh"), ("sha'agat aryeh", "שאגת אריה")),
         (('רשב"א', "rashba"), ("rashba", "רשבא", 'רשב"א')),
@@ -1398,9 +1520,9 @@ def is_work_consistent(
 
     # 4. Generic category scoping (prevent Bavli/Midrash/Arizal generic refs from matching wrong categories)
     if "תלמוד בבלי" in disp_norm:
-        return cand_cat == "talmud", True
+        return cand_cat in ("bavli", "talmud"), True
     if any(g in disp_norm for g in ("מדרש רבה", 'מדרש חז"ל', "מדרש אגדה")) or disp_norm == "מדרש":
-        is_midrash = cand_cat == "midrash" or any(k in cand_ref_l or k in cand_work_l for k in ("rabbah", "tanchuma", "pesikta", "yalkut", "רבה", "מדרש", "תנחומא"))
+        is_midrash = cand_cat in ("midrash", "midrash_aggadah", "midrash_halacha") or any(k in cand_ref_l or k in cand_work_l for k in ("rabbah", "tanchuma", "pesikta", "yalkut", "רבה", "מדרש", "תנחומא"))
         return is_midrash, True
     if any(g in disp_sq for g in ("כתבי האריזל", "כתבי הארי")) or disp_sq == "הארי":
         is_ari = any(k in cand_ref_l or k in cand_work_sq for k in ("sha'ar", "etz chaim", "pri etz chaim", "likkutei torah", "שער ", "עץ חיים", "לקוטי תורה", "ליקוטי תורה", "ארי"))
@@ -3060,6 +3182,24 @@ class LocalMultiProviderMatcher:
         ]
         self.stem_idf: dict[str, float] = build_corpus_stem_idf(self.conn, sample_step=50)
 
+        # Exclude whole-book / whole-parsha container mega-blobs (>2500 words) that shadow granular children
+        self.container_sef_refs: set[str] = set()
+        mega_heads: set[str] = set()
+        _rep_word_re = re.compile(r"\b([A-Za-z]+)\s+\1\b")
+        for sref, cons in self.sef_cons_by_ref.items():
+            if len(cons.split()) > 2500:
+                kids = self.sef_prefix_index.get(sref, ())
+                if len(kids) >= 2 or _rep_word_re.search(sref):
+                    self.container_sef_refs.add(sref)
+                    head = re.sub(r"\s+", "", cons)[:200]
+                    if len(head) >= 80:
+                        mega_heads.add(head)
+        if mega_heads:
+            for sref, cons in self.sef_cons_by_ref.items():
+                if sref not in self.container_sef_refs and len(cons.split()) > 2500:
+                    if re.sub(r"\s+", "", cons)[:200] in mega_heads:
+                        self.container_sef_refs.add(sref)
+
     def close(self) -> None:
         self.conn.close()
 
@@ -3086,7 +3226,9 @@ class LocalMultiProviderMatcher:
                 ext_works.append(whe)
         sef_unique = list(dict.fromkeys(sef_books))
         ext_unique = list(dict.fromkeys(ext_works))
-        is_generic = disp_norm in generic_labels or (len(sef_unique) > 45 and len(ext_unique) > 100)
+        keep_specific = ("תלמוד בבלי", 'רש"י', 'מהר"ל', 'מהר"ל מפראג', 'ספרי מהר"ל', 'פירוש רש"י')
+        force_specific = any(disp_norm == t or disp_norm.startswith(t + ",") or disp_norm.startswith(t + " ") for t in keep_specific)
+        is_generic = (not force_specific) and (disp_norm in generic_labels or (len(sef_unique) > 45 and len(ext_unique) > 100))
         return sef_unique, ext_unique, not is_generic
 
     def get_locus_candidates(
@@ -3109,12 +3251,12 @@ class LocalMultiProviderMatcher:
         out_refs: list[str] = []
         seen: set[str] = set()
         for cr in list(dict.fromkeys(cand_refs)):
-            if cr in self.sef_by_ref and cr not in seen:
+            if cr in self.sef_by_ref and cr not in self.container_sef_refs and cr not in seen:
                 u, c, ht, hr, bk = self.sef_by_ref[cr]
                 if is_work_consistent(display_ref_he, eff_refs, cr, bk, c, "sefaria")[0]:
                     seen.add(cr)
                     out_refs.append(cr)
-            sub_list = self.sef_prefix_index.get(cr, [])
+            sub_list = [sr for sr in self.sef_prefix_index.get(cr, []) if sr not in self.container_sef_refs]
             if 0 < len(sub_list) <= max_segs:
                 for sr in sub_list:
                     if sr in seen:
@@ -3132,6 +3274,64 @@ class LocalMultiProviderMatcher:
             u, c, ht, hr, bk = self.sef_by_ref[sr]
             res.append(("sefaria", sr, u, bk, ht, hr, c))
         return res
+
+    def locus_prefix_stem_search(
+        self,
+        query_text: str,
+        display_ref_he: str,
+        eff_req_refs: list[str],
+        *,
+        max_prefix_segs: int = 600,
+        limit: int = 25,
+    ) -> list[str]:
+        """Score non-container segments inside explicit locus prefixes (e.g. parsha/daf/siman) when pool <= max_prefix_segs."""
+        eff_all = list(eff_req_refs or [])
+        for mr in hebrew_display_to_sefaria_refs(display_ref_he, eff_all):
+            if mr not in eff_all:
+                eff_all.append(mr)
+        cand_refs: list[str] = []
+        for rr in eff_all:
+            if rr and hrr.strip_external_ref_prefix(rr)[0] is None and not hrr.is_non_classical_ref(rr) and re.search(r"[A-Za-z]", rr):
+                cand_refs.extend(ftr.ref_aliases(rr))
+
+        pool: list[str] = []
+        seen_pool: set[str] = set()
+        for cr in list(dict.fromkeys(cand_refs)):
+            sub_list = [sr for sr in self.sef_prefix_index.get(cr, ()) if sr not in self.container_sef_refs]
+            has_root = cr in self.sef_by_ref and cr not in self.container_sef_refs
+            local_cnt = len(sub_list) + (1 if has_root else 0)
+            if local_cnt == 0 or local_cnt > max_prefix_segs:
+                continue
+            if has_root and cr not in seen_pool:
+                _u, c, _ht, _hr, bk = self.sef_by_ref[cr]
+                if is_work_consistent(display_ref_he, eff_all, cr, bk, c, "sefaria")[0]:
+                    seen_pool.add(cr)
+                    pool.append(cr)
+            for sr in sub_list:
+                if sr in seen_pool:
+                    continue
+                _u, c, _ht, _hr, bk = self.sef_by_ref[sr]
+                if is_work_consistent(display_ref_he, eff_all, sr, bk, c, "sefaria")[0]:
+                    seen_pool.add(sr)
+                    pool.append(sr)
+        if not pool or len(pool) > max_prefix_segs:
+            return []
+
+        q_terms = extract_query_terms_for_fts(query_text)
+        q_stems: list[str] = []
+        for t in q_terms[:14]:
+            for tok in (strip_hebrew_proclitic_stem(t), _core_hebrew_stem(t)):
+                if len(tok) >= 3 and tok not in q_stems:
+                    q_stems.append(tok)
+        scored: list[tuple[float, int, str]] = []
+        for sr in pool:
+            cons = self.sef_cons_by_ref.get(sr, "")
+            stem_hits = sum(1 for st in q_stems if st in cons)
+            ov, h_cnt, _ = compute_strict_overlap(query_text, clean_he(self.sef_by_ref[sr][2]))
+            if stem_hits > 0 or h_cnt > 0 or len(pool) <= 15:
+                scored.append((ov * 10.0 + h_cnt * 2.0 + stem_hits, h_cnt, sr))
+        scored.sort(key=lambda x: (-x[0], -x[1], x[2]))
+        return [sr for _sc, _hc, sr in scored[:limit]]
 
     def scoped_fts_search(
         self,
@@ -3198,8 +3398,10 @@ class LocalMultiProviderMatcher:
 
             if sef_books:
                 seg_scored: list[tuple[int, str]] = []
-                for bk in sef_books[:45]:
+                for bk in sef_books[:250]:
                     for fsr in self.sef_by_book_name.get(bk, ()):
+                        if fsr in self.container_sef_refs:
+                            continue
                         cons = self.sef_cons_by_ref.get(fsr, "")
                         if not cons:
                             continue
@@ -3278,7 +3480,7 @@ class LocalMultiProviderMatcher:
 
         scored_out: list[tuple[str, str, str, str, str, str, str, float, int]] = []
         for fsr in hits_refs_seg:
-            if fsr not in self.sef_by_ref or hrr.is_non_classical_ref(fsr):
+            if fsr not in self.sef_by_ref or fsr in self.container_sef_refs or hrr.is_non_classical_ref(fsr):
                 continue
             u, c, ht, hr, bk = self.sef_by_ref[fsr]
             if not is_work_consistent(display_ref_he, eff_req_refs, fsr, bk, c, "sefaria")[0]:
@@ -3304,22 +3506,42 @@ class LocalMultiProviderMatcher:
             best_pos = max(0, min(anchor_char_pos - 70, len(txt) - max_len))
         else:
             q_exp = expand_quote_for_matching(quote_text)
-            q_words = [czm.skeleton_vav_yod(w) for w in czm.norm_cons(q_exp).split() if len(w) >= 2 and w not in czm.STOPWORDS_HE]
-            if not q_words:
+            q_norm_toks = [w for w in czm.norm_cons(q_exp).split() if len(w) >= 2 and w not in czm.STOPWORDS_HE]
+            q_words = [czm.skeleton_vav_yod(w) for w in q_norm_toks]
+            q_cores = {_core_hebrew_stem(w) for w in q_norm_toks if len(_core_hebrew_stem(w)) >= 3}
+            if not q_words and not q_cores:
                 return txt[:max_len]
             q_bi = [f"{q_words[i]} {q_words[i + 1]}" for i in range(len(q_words) - 1)]
             q_set = set(q_words)
-            words_t = [(m.start(), czm.skeleton_vav_yod(czm.norm_cons(m.group(0)))) for m in re.finditer(r"\S+", txt)]
             best_pos = 0
             best_score = -1
-            for pos_c, w_c in words_t:
-                if w_c in q_set:
-                    cand_s = max(0, min(pos_c - 60, len(txt) - max_len))
-                    win_skel = czm.skeleton_vav_yod(czm.norm_cons(txt[cand_s : cand_s + max_len]))
-                    score = 3 * sum(1 for bg in q_bi if bg in win_skel) + len(q_set & set(win_skel.split()))
-                    if score > best_score:
-                        best_score = score
-                        best_pos = cand_s
+            seen_buckets: set[int] = set()
+            for m in re.finditer(r"\S+", txt):
+                pos_c = m.start()
+                raw_tok = m.group(0)
+                w_norm = czm.norm_cons(raw_tok)
+                w_c = czm.skeleton_vav_yod(w_norm)
+                w_core = _core_hebrew_stem(w_norm)
+                if w_c not in q_set and (not w_core or w_core not in q_cores):
+                    continue
+                cand_s = max(0, min(pos_c - 60, len(txt) - max_len))
+                bucket = cand_s // 80
+                if bucket in seen_buckets:
+                    continue
+                seen_buckets.add(bucket)
+                win_cons = czm.norm_cons(txt[cand_s : cand_s + max_len])
+                win_toks = win_cons.split()
+                win_skel_set = {czm.skeleton_vav_yod(wt) for wt in win_toks}
+                win_skel = " ".join(czm.skeleton_vav_yod(wt) for wt in win_toks)
+                win_cores = {_core_hebrew_stem(wt) for wt in win_toks if len(wt) >= 3}
+                score = (
+                    3 * sum(1 for bg in q_bi if bg in win_skel)
+                    + 2 * len(q_set & win_skel_set)
+                    + len(q_cores & win_cores)
+                )
+                if score > best_score:
+                    best_score = score
+                    best_pos = cand_s
         if best_pos > 0:
             sp = txt.rfind(" ", 0, best_pos)
             best_pos = (sp + 1) if sp >= 0 else best_pos
@@ -3451,16 +3673,16 @@ class LocalMultiProviderMatcher:
             if rr and hrr.strip_external_ref_prefix(rr)[0] is None and not hrr.is_non_classical_ref(rr) and re.search(r"[A-Za-z]", rr):
                 cand_refs.extend(ftr.ref_aliases(rr))
         for cr in list(dict.fromkeys(cand_refs)):
-            if cr in self.sef_by_ref:
+            if cr in self.sef_by_ref and cr not in self.container_sef_refs:
                 u, c, ht, hr, bk = self.sef_by_ref[cr]
                 _consider("sefaria", cr, u, bk, ht, hr, c, allow_context_assist=True)
-            sub_list = self.sef_sub_prefix.get(cr, [])
+            sub_list = [sr for sr in self.sef_sub_prefix.get(cr, []) if sr not in self.container_sef_refs]
             if len(sub_list) <= 250:
                 for sr in sub_list:
                     u, c, ht, hr, bk = self.sef_by_ref[sr]
                     _consider("sefaria", sr, u, bk, ht, hr, c, allow_context_assist=True)
             if ":" in cr:
-                sub_parent = self.sef_sub_prefix.get(cr.rsplit(":", 1)[0], [])
+                sub_parent = [sr for sr in self.sef_sub_prefix.get(cr.rsplit(":", 1)[0], []) if sr not in self.container_sef_refs]
                 if len(sub_parent) <= 250:
                     for sr in sub_parent:
                         u, c, ht, hr, bk = self.sef_by_ref[sr]
@@ -3496,6 +3718,8 @@ class LocalMultiProviderMatcher:
                 for fsr in srefs:
                     if rescue_scanned >= scan_cap:
                         break
+                    if fsr in self.container_sef_refs:
+                        continue
                     u, c, ht, hr, bk = self.sef_by_ref[fsr]
                     rescue_scanned += 1
                     _consider("sefaria", fsr, u, bk, ht, hr, c)
