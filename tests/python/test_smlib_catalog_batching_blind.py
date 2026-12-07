@@ -435,6 +435,20 @@ class TestSmlibBlindAndCommit(unittest.TestCase):
             self.assertEqual(man_after["verification_summary"]["local_db_indexed_segments"], 1234)
             self.assertNotIn("total_citations", man_after["verification_summary"])
 
+    def test_build_compact_packets_match_catalog(self) -> None:
+        pipeline_scripts = ROOT / ".agents" / "skills" / "shem-mishmuel-pipeline" / "scripts"
+        if str(pipeline_scripts) not in sys.path:
+            sys.path.insert(0, str(pipeline_scripts))
+        import build_compact_packets as bcp  # noqa: E402
+
+        matched = bcp.match_catalog("Sefat Emet, Genesis, Miketz 1")
+        self.assertIsNotNone(matched)
+        sefer_he, author_he, stream, stream_he = matched  # type: ignore[misc]
+        self.assertEqual(sefer_he, "שפת אמת")
+        self.assertEqual(stream, "kotzk_gur_peshischa")
+        self.assertTrue(author_he and stream_he)
+        self.assertIsNone(bcp.match_catalog("Unknown Book 1"))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

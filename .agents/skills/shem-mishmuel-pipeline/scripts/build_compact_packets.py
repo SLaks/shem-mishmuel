@@ -77,7 +77,11 @@ ABBR_LEXICON: dict[str, str] = {
     'אדה"ר': "אדם הראשון", 'ביהמ"ק': "בית המקדש", 'זוה"ק': "זוהר הקדוש", 'בזוה"ק': "בזוהר הקדוש",
 }
 
-SORTED_CATALOG_PREFIXES = sorted(CHASSIDIC_MAHARAL_CATALOG, key=lambda x: len(x[0]), reverse=True)
+SORTED_CATALOG_PREFIXES = sorted(
+    ((pref, *vals) for pref, vals in CHASSIDIC_MAHARAL_CATALOG.items()),
+    key=lambda x: len(x[0]),
+    reverse=True,
+)
 
 # Named external/print works frequently quoted in Shem MiShmuel that may be absent from Sefaria's link table
 EXTERNAL_PRINT_CUES: list[tuple[re.Pattern[str], str, str, str]] = [
