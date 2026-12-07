@@ -62,7 +62,9 @@ from hebrew_ref_data import (  # noqa: E402
     SORTED_TANACH_BOOKS,
     SORTED_EXTERNAL_HE_BOOK_META,
 )
+from smlib.hebrew_norm import int_to_hebrew_gematria as _smlib_int_to_hebrew_gematria  # noqa: E402
 from smlib.logging_utils import SkipCounter, get_logger, record_pipeline_issue  # noqa: E402
+from smlib.work_matcher import norm_work_title, resolve_external_book_meta  # noqa: E402
 
 LOG = get_logger("hebrew_ref_resolver")
 ISSUE_STAGE = "hebrew_ref_resolver"
@@ -175,33 +177,7 @@ def is_non_classical_ref(sefaria_ref: str) -> bool:
 
 def int_to_hebrew_gematria(n: int) -> str:
     """Format positive integer n into standard Hebrew gematria with geresh/gershayim."""
-    if n <= 0:
-        return str(n)
-    vals = [
-        (400, "ת"), (300, "ש"), (200, "ר"), (100, "ק"),
-        (90, "צ"), (80, "פ"), (70, "ע"), (60, "ס"), (50, "נ"),
-        (40, "מ"), (30, "ל"), (20, "כ"), (10, "י"),
-        (9, "ט"), (8, "ח"), (7, "ז"), (6, "ו"), (5, "ה"),
-        (4, "ד"), (3, "ג"), (2, "ב"), (1, "א"),
-    ]
-    out: list[str] = []
-    rem = n
-    while rem > 0:
-        if rem == 15:
-            out.append("טו")
-            break
-        if rem == 16:
-            out.append("טז")
-            break
-        for v, ch in vals:
-            if rem >= v:
-                out.append(ch)
-                rem -= v
-                break
-    s = "".join(out)
-    if len(s) == 1:
-        return s + "׳"
-    return s[:-1] + "״" + s[-1]
+    return _smlib_int_to_hebrew_gematria(n)
 
 
 def format_sec_nums_he(sec_str: str) -> str:
@@ -730,13 +706,12 @@ def resolve_book_meta(sefaria_ref: str, fallback_category: str = "") -> tuple[st
     sref = (sefaria_ref or "").strip()
     ext_prov, ext_body = strip_external_ref_prefix(sref)
     if ext_prov is not None:
-        for pref_he, meta_t in SORTED_EXTERNAL_HE_BOOK_META:
-            if ext_body == pref_he or ext_body.startswith(pref_he + " ") or ext_body.startswith(pref_he + ","):
-                corp_m, slug_m, bk_m, ord_m = meta_t
-                if corp_m == "acharonim_chassidus":
-                    corp_m = "chassidus_acharonim"
-                return corp_m, slug_m, bk_m, ord_m
-        bk_clean = re.split(r",|\s+[א-ת]+(?:׳|״)|\s+\d", ext_body)[0].strip() or ext_body
+        ext_meta = resolve_external_book_meta(sref, fallback_category=fallback_category)
+        if ext_meta is not None:
+            return ext_meta
+        clean_ext = norm_work_title(ext_body, skeleton=False) or ext_body
+        bk_clean = re.split(r",|\s+[א-ת]+(?:׳|״)|\s+\d", clean_ext)[0].strip() or clean_ext
+        bk_clean = re.sub(r"\s*\(קטע.*$", "", bk_clean).strip() or bk_clean
         if ASCII_ALPHA_RE.search(bk_clean):
             bk_clean = "מקור תורני"
         fb = (fallback_category or "").strip()
@@ -755,6 +730,8 @@ def resolve_book_meta(sefaria_ref: str, fallback_category: str = "") -> tuple[st
                 tract_en = sref[len(pref):].split(",")[0].strip()
                 tract_en = re.split(r"\s+\d", tract_en)[0].strip()
                 tract_he = BAVLI_TRACTATES_HE.get(tract_en) or _resolve_prefix_he(f"{pref}{tract_en}") or bk_he
+                if pref == "Jerusalem Talmud " and tract_he.startswith("ירושלמי "):
+                    tract_he = tract_he.removeprefix("ירושלמי ").strip()
                 full_he = tract_he if tract_he.startswith(bk_he) else f"{bk_he} {tract_he}"
                 return corp_id, slugify_book(f"{pref}{tract_en}"), full_he, bk_ord
             return corp_id, slug_ovr or slugify_book(pref), bk_he, bk_ord
@@ -796,6 +773,8 @@ def resolve_book_meta(sefaria_ref: str, fallback_category: str = "") -> tuple[st
     corp = cat_map.get((fallback_category or "").lower(), "rishonim")
     if sref.startswith("Shem MiShmuel"):
         corp = "shem_mishmuel"
+    elif "Sifra DeTzniuta" in sref or "Sifra DiTzniuta" in sref:
+        corp = "zohar_kabbalah"
     elif "Rabbah" in sref or "Midrash" in sref or "Tanchuma" in sref or "Pesikta" in sref:
         corp = "midrash_aggadah"
     elif "Mekhilta" in sref or "Sifra" in sref or "Sifrei" in sref:

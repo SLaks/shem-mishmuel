@@ -19,6 +19,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from .hebrew_norm import norm_quotes, skeleton_vav_yod
 from .hebrew_text import strip_diacritics
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -52,13 +53,23 @@ COURT_LABELS_EN: dict[str, str] = {
     "galicia_hungary": "Galicia & Hungary",
 }
 
-_PUNCT_NORM_RE = re.compile(r"[\"'״׳()\[\],.:;\-]+")
+_PUNCT_NORM_RE = re.compile(r"[\"'״׳()\[\],.:;\-/\\#]+")
 
 
 def _norm_title_key(text: str) -> str:
-    s = strip_diacritics(text or "")
+    s = strip_diacritics(norm_quotes(text or "")).replace('"', "").replace("'", "")
     s = _PUNCT_NORM_RE.sub(" ", s)
     return re.sub(r"\s+", " ", s).strip().lower()
+
+
+def _alias_in_title(alias_norm: str, title_norm: str) -> bool:
+    if not alias_norm or not title_norm:
+        return False
+    if alias_norm == title_norm:
+        return True
+    if f" {alias_norm} " in f" {title_norm} ":
+        return True
+    return False
 
 
 @dataclass(frozen=True)
@@ -141,6 +152,7 @@ class WorksRegistry:
         self._by_repo_path: dict[tuple[str, str], WorkEntry] = {}
         self._by_sef_index: dict[tuple[str, str], WorkEntry] = {}
         alias_pairs: list[tuple[str, WorkEntry]] = []
+        alias_skel_pairs: list[tuple[str, WorkEntry]] = []
 
         for w in self.works:
             for p in w.sefaria_prefixes:
@@ -154,11 +166,16 @@ class WorksRegistry:
                 nk = _norm_title_key(al)
                 if nk:
                     alias_pairs.append((nk, w))
+                    sk = skeleton_vav_yod(nk)
+                    if sk and len(sk) >= 4:
+                        alias_skel_pairs.append((sk, w))
 
         pref_pairs.sort(key=lambda kv: len(kv[0]), reverse=True)
         alias_pairs.sort(key=lambda kv: len(kv[0]), reverse=True)
+        alias_skel_pairs.sort(key=lambda kv: len(kv[0]), reverse=True)
         self._sorted_sefaria_prefixes: tuple[tuple[str, WorkEntry], ...] = tuple(pref_pairs)
         self._sorted_he_aliases: tuple[tuple[str, WorkEntry], ...] = tuple(alias_pairs)
+        self._sorted_he_alias_skels: tuple[tuple[str, WorkEntry], ...] = tuple(alias_skel_pairs)
         prefixes_by_char: dict[str, list[tuple[str, WorkEntry]]] = {}
         for p, w in pref_pairs:
             if p:
@@ -180,9 +197,16 @@ class WorksRegistry:
             nk = _norm_title_key(book_he)
             matched: WorkEntry | None = None
             for al, ent in self._sorted_he_aliases:
-                if al in nk:
+                if _alias_in_title(al, nk):
                     matched = ent
                     break
+            if matched is None and nk:
+                nk_sk = skeleton_vav_yod(nk)
+                if nk_sk:
+                    for al_sk, ent in self._sorted_he_alias_skels:
+                        if _alias_in_title(al_sk, nk_sk):
+                            matched = ent
+                            break
             self._book_he_cache[book_he] = matched
             return matched
         return None
@@ -225,8 +249,13 @@ class WorksRegistry:
             if "שולחן ערוך" in (work_he or "") and "באר הגולה" in (work_he or ""):
                 return self.by_id.get("beer_hagolah_halacha")
             for al, ent in self._sorted_he_aliases:
-                if al in nk_work:
+                if _alias_in_title(al, nk_work):
                     return ent
+            nk_sk = skeleton_vav_yod(nk_work)
+            if nk_sk:
+                for al_sk, ent in self._sorted_he_alias_skels:
+                    if _alias_in_title(al_sk, nk_sk):
+                        return ent
         return None
 
     def lookup_any(

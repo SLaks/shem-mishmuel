@@ -41,8 +41,10 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+from smlib.citation_matcher import calibrated_dense_min_score  # noqa: E402
 from smlib.hebrew_text import DIACRITICS_RE, HTML_TAG_RE, strip_diacritics  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
+from smlib.work_matcher import canonical_work_key  # noqa: E402
 from smlib.works_registry import get_works_registry  # noqa: E402
 
 log = get_logger("semantic_embeddings")
@@ -59,6 +61,9 @@ MODEL_PROFILES: dict[str, dict[str, Any]] = {
         "schema_version": "2",
         "use_e5_prefix": False,
         "citation_min_score": 0.28,
+        "selfref_min_score": 0.40,
+        "topic_merge_min_score": 0.82,
+        "topic_related_min_score": 0.55,
         "prompt_map": {
             "parallels": "parallels",
             "sources": "sources_of_ruling",
@@ -74,6 +79,9 @@ MODEL_PROFILES: dict[str, dict[str, Any]] = {
         "schema_version": "2",
         "use_e5_prefix": False,
         "citation_min_score": 0.28,
+        "selfref_min_score": 0.40,
+        "topic_merge_min_score": 0.82,
+        "topic_related_min_score": 0.55,
         "prompt_map": {
             "parallels": "parallels",
             "sources": "sources_of_ruling",
@@ -89,6 +97,9 @@ MODEL_PROFILES: dict[str, dict[str, Any]] = {
         "schema_version": "1",
         "use_e5_prefix": True,
         "citation_min_score": 0.72,
+        "selfref_min_score": 0.74,
+        "topic_merge_min_score": 0.88,
+        "topic_related_min_score": 0.78,
         "prompt_map": {},
     },
 }
@@ -111,6 +122,9 @@ class EmbeddingSearchConfig:
     min_keep_debiased: float = 0.25
     min_keep_raw: float = 0.72
     citation_min_score: float = 0.28
+    selfref_min_score: float = 0.40
+    topic_merge_min_score: float = 0.82
+    topic_related_min_score: float = 0.55
     dual_full_weight: float = 0.60
     dual_thesis_weight: float = 0.40
     block_size: int = 20_000
@@ -129,6 +143,9 @@ def config_for_profile(profile_name: str = DEFAULT_PROFILE_NAME) -> EmbeddingSea
         chunk_stride=int(prof["chunk_stride"]),
         use_e5_prefix=bool(prof["use_e5_prefix"]),
         citation_min_score=float(prof.get("citation_min_score", 0.28)),
+        selfref_min_score=float(prof.get("selfref_min_score", 0.40)),
+        topic_merge_min_score=float(prof.get("topic_merge_min_score", 0.82)),
+        topic_related_min_score=float(prof.get("topic_related_min_score", 0.55)),
         schema_version=str(prof["schema_version"]),
     )
 
@@ -188,8 +205,25 @@ _BOILERPLATE_RE = re.compile(
 )
 
 
-def _import_ml() -> tuple[Any, Any, Any]:
+def _import_numpy() -> Any:
     import numpy as np  # type: ignore
+
+    return np
+
+
+def _inference_context() -> Any:
+    try:
+        import torch  # type: ignore
+
+        return torch.inference_mode()
+    except ImportError:
+        import contextlib
+
+        return contextlib.nullcontext()
+
+
+def _import_ml() -> tuple[Any, Any, Any]:
+    np = _import_numpy()
     import torch  # type: ignore
     from sentence_transformers import SentenceTransformer  # type: ignore
 
@@ -348,6 +382,9 @@ def get_db_embedding_config(con: sqlite3.Connection, fallback: EmbeddingSearchCo
             chunk_stride=int(meta.get("chunk_stride") or fallback.chunk_stride),
             use_e5_prefix=is_e5,
             citation_min_score=0.72 if is_e5 else 0.28,
+            selfref_min_score=0.74 if is_e5 else 0.40,
+            topic_merge_min_score=0.88 if is_e5 else 0.82,
+            topic_related_min_score=0.78 if is_e5 else 0.55,
             schema_version=str(meta.get("schema_version") or fallback.schema_version),
         )
     return fallback
@@ -792,7 +829,7 @@ def compute_stream_centroids(
     config: EmbeddingSearchConfig | None = None,
 ) -> dict[str, int]:
     """Compute and persist normalized float16 centroids per stream & `__ALL__` in SQLite."""
-    np, _torch, _st = _import_ml()
+    np = _import_numpy()
     ensure_embeddings_table(con)
     active_cfg = config or get_db_embedding_config(con)
     dim = int(_infer_existing_embed_dim(con) or active_cfg.embed_dim)
@@ -831,7 +868,7 @@ def compute_stream_centroids(
 
 
 def _load_centroids_map(con: sqlite3.Connection) -> dict[str, Any]:
-    np, _torch, _st = _import_ml()
+    np = _import_numpy()
     row = con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='stream_centroids'").fetchone()
     if not row:
         return {}
@@ -1035,7 +1072,7 @@ def encode_queries(
 
 
 def _debias_query_matrix(q_mat: Any, centroids: dict[str, Any], alpha: float = 0.5) -> Any:
-    np, _torch, _st = _import_ml()
+    np = _import_numpy()
     if "intra_shem_mishmuel" in centroids or "__ALL__" in centroids:
         c = centroids.get("intra_shem_mishmuel", centroids.get("__ALL__"))
         dq = q_mat - (alpha * c)[None, :]
@@ -1051,7 +1088,7 @@ def _debias_target_block(
     alpha: float = 0.5,
     embed_dim: int = EMBED_DIM,
 ) -> Any:
-    np, _torch, _st = _import_ml()
+    np = _import_numpy()
     if not centroids:
         return mat
     dim = int(mat.shape[1]) if mat.ndim == 2 and mat.shape[1] else embed_dim
@@ -1076,7 +1113,7 @@ def search_dense_batch(
     Vectorized dense cosine search over SQLite `passage_embeddings_chunks` (UNION ALL unchunked
     rows from `passage_embeddings`) with stream-centroid debiasing and external dedup.
     """
-    np, _torch, _st = _import_ml()
+    np = _import_numpy()
     if query_vecs is None or len(query_vecs) == 0 or not has_embeddings(con):
         return [[] for _ in range(len(query_vecs) if query_vecs is not None else 0)]
 
@@ -1228,7 +1265,7 @@ def search_citation_rescue_dense(
     _validate_embedding_meta(con, config=active_cfg)
     dim = active_cfg.embed_dim
     eff_min = active_cfg.citation_min_score if min_score is None else float(min_score)
-    np, _torch, _st = _import_ml()
+    np = _import_numpy()
     db_path_key = f"{con.execute('PRAGMA database_list').fetchone()[2] or ''}:{active_cfg.model_name}:{dim}"
     if _RESCUE_MATRIX_CACHE is None or _RESCUE_MATRIX_CACHE[0] != db_path_key:
         dup_ext_refs: set[str] = set()
@@ -1466,18 +1503,30 @@ def search_book_scoped_dense(
     top_k: int = 12,
     min_score: float | None = None,
     config: EmbeddingSearchConfig | None = None,
+    use_fast_index: bool = False,
 ) -> list[tuple[float, str, str]]:
     """
     Dense cosine search strictly scoped to candidate book/author prefixes in `passage_embeddings`
     and `passage_embeddings_chunks` with in-memory matrix caching.
     """
-    if not ref_prefixes or not has_embeddings(con):
+    if not ref_prefixes:
+        return []
+    if not has_embeddings(con):
+        if use_fast_index and has_citation_fast_embeddings(con):
+            f_hits = search_citation_fast_dense(
+                con,
+                [query_he],
+                ref_prefixes=ref_prefixes,
+                top_k=top_k,
+                min_score=(0.72 if min_score is None else float(min_score)),
+            )
+            return [(sc, stbl, rkey) for sc, stbl, rkey, _cidx in f_hits]
         return []
     active_cfg = config or get_db_embedding_config(con)
     _validate_embedding_meta(con, config=active_cfg)
     dim = active_cfg.embed_dim
     eff_min = active_cfg.citation_min_score if min_score is None else float(min_score)
-    np, _torch, _st = _import_ml()
+    np = _import_numpy()
     qvec = encode_queries([query_he], config=active_cfg, prompt_kind="sources")[0]
 
     params = tuple(sorted(p if p.endswith("%") else f"{p}%" for p in ref_prefixes))
@@ -1506,6 +1555,15 @@ def search_book_scoped_dense(
 
         if not rows_all:
             _BOOK_EMBED_CACHE[cache_key] = ([], None)
+            if use_fast_index and has_citation_fast_embeddings(con):
+                f_hits = search_citation_fast_dense(
+                    con,
+                    [query_he],
+                    ref_prefixes=ref_prefixes,
+                    top_k=top_k,
+                    min_score=(0.72 if min_score is None else float(min_score)),
+                )
+                return [(sc, stbl, rkey) for sc, stbl, rkey, _cidx in f_hits]
             return []
         meta = [(r[0], r[1]) for r in rows_all]
         mat = np.frombuffer(b"".join(r[2] for r in rows_all), dtype=np.float16).reshape(len(rows_all), dim).astype(np.float32)
@@ -1514,6 +1572,15 @@ def search_book_scoped_dense(
 
     meta, mat = cached
     if mat is None or not meta:
+        if use_fast_index and has_citation_fast_embeddings(con):
+            f_hits = search_citation_fast_dense(
+                con,
+                [query_he],
+                ref_prefixes=ref_prefixes,
+                top_k=top_k,
+                min_score=(0.72 if min_score is None else float(min_score)),
+            )
+            return [(sc, stbl, rkey) for sc, stbl, rkey, _cidx in f_hits]
         return []
     sims = mat @ qvec
     best_by_ref: dict[tuple[str, str], float] = {}
@@ -1525,6 +1592,15 @@ def search_book_scoped_dense(
         if k not in best_by_ref or sc > best_by_ref[k]:
             best_by_ref[k] = sc
     ranked = sorted(((sc, stbl, rkey) for (stbl, rkey), sc in best_by_ref.items()), key=lambda x: -x[0])
+    if not ranked and use_fast_index and has_citation_fast_embeddings(con):
+        f_hits = search_citation_fast_dense(
+            con,
+            [query_he],
+            ref_prefixes=ref_prefixes,
+            top_k=top_k,
+            min_score=(0.72 if min_score is None else float(min_score)),
+        )
+        return [(sc, stbl, rkey) for sc, stbl, rkey, _cidx in f_hits]
     return ranked[:top_k]
 
 
@@ -1939,39 +2015,71 @@ def cmd_stats_citation_fast() -> int:
     return 0
 
 
-_FAST_INDEX_CACHE: tuple[str, list[tuple[str, str, int]], Any, dict[tuple[str, str], Any]] | None = None
+_FAST_INDEX_CACHE: tuple[str, list[tuple[str, str, int]], Any, dict[tuple[str, str], Any], dict[tuple[str, str], Any]] | None = None
+
+_MULTI_VOLUME_CANONICAL_WORKS: frozenset[str] = frozenset({
+    "avnei_nezer",
+    "bach",
+    "shulchan_arukh",
+    "zohar",
+    "tikkunei_zohar",
+    "chiddushei_haran",
+    "teshuvot_harashba",
+    "bnei_yissaschar",
+    "pri_etz_chaim",
+    "etz_chaim",
+})
 
 
-def _get_fast_index_cached(con: sqlite3.Connection, embed_dim: int) -> tuple[list[tuple[str, str, int]], Any, dict[tuple[str, str], Any]]:
-    """Load `citation_embeddings_fast` into an in-memory float16 matrix keyed by `(source_table, work_key)` once per process."""
+def _get_fast_index_cached(
+    con: sqlite3.Connection,
+    embed_dim: int,
+) -> tuple[list[tuple[str, str, int]], Any, dict[tuple[str, str], Any], dict[tuple[str, str], Any]]:
+    """Load `citation_embeddings_fast` into an in-memory float16 matrix keyed by both raw and canonical work keys."""
     global _FAST_INDEX_CACHE
-    np, _torch, _st = _import_ml()
+    np = _import_numpy()
     db_path = con.execute("PRAGMA database_list").fetchone()[2] or ""
     tot_rows = con.execute("SELECT COUNT(*) FROM citation_embeddings_fast").fetchone()[0]
     db_key = f"{db_path}:{tot_rows}:{embed_dim}"
     if _FAST_INDEX_CACHE is not None and _FAST_INDEX_CACHE[0] == db_key:
-        return _FAST_INDEX_CACHE[1], _FAST_INDEX_CACHE[2], _FAST_INDEX_CACHE[3]
+        return _FAST_INDEX_CACHE[1], _FAST_INDEX_CACHE[2], _FAST_INDEX_CACHE[3], _FAST_INDEX_CACHE[4]
 
     rows = con.execute(
         "SELECT source_table, ref_key, chunk_idx, work_key, vec FROM citation_embeddings_fast"
     ).fetchall()
     if not rows:
         empty_mat = np.zeros((0, embed_dim), dtype=np.float16)
-        _FAST_INDEX_CACHE = (db_key, [], empty_mat, {})
-        return [], empty_mat, {}
+        _FAST_INDEX_CACHE = (db_key, [], empty_mat, {}, {})
+        return [], empty_mat, {}, {}
 
     keys: list[tuple[str, str, int]] = []
     by_tbl_work_lists: dict[tuple[str, str], list[int]] = {}
+    by_tbl_canon_lists: dict[tuple[str, str], list[int]] = {}
     blobs: list[bytes] = []
+    canon_work_cache: dict[str, str] = {}
     for idx, (stbl, rk, cidx, wk, blob) in enumerate(rows):
         keys.append((stbl, rk, int(cidx)))
         by_tbl_work_lists.setdefault((stbl, wk), []).append(idx)
+        c_wk = canon_work_cache.get(wk)
+        if c_wk is None:
+            c_wk = canonical_work_key(wk.replace("_", " "))
+            canon_work_cache[wk] = c_wk
+        by_tbl_canon_lists.setdefault((stbl, c_wk), []).append(idx)
+        rk_head = rk.split(",")[0].split(":")[0].strip()
+        if rk_head:
+            c_rk = canon_work_cache.get(rk_head)
+            if c_rk is None:
+                c_rk = canonical_work_key(rk_head)
+                canon_work_cache[rk_head] = c_rk
+            if c_rk != c_wk:
+                by_tbl_canon_lists.setdefault((stbl, c_rk), []).append(idx)
         blobs.append(blob)
 
     mat_f16 = np.frombuffer(b"".join(blobs), dtype=np.float16).reshape(len(rows), embed_dim)
     by_tbl_work = {k: np.asarray(idxs, dtype=np.int32) for k, idxs in by_tbl_work_lists.items()}
-    _FAST_INDEX_CACHE = (db_key, keys, mat_f16, by_tbl_work)
-    return keys, mat_f16, by_tbl_work
+    by_tbl_canon = {k: np.asarray(sorted(set(idxs)), dtype=np.int32) for k, idxs in by_tbl_canon_lists.items()}
+    _FAST_INDEX_CACHE = (db_key, keys, mat_f16, by_tbl_work, by_tbl_canon)
+    return keys, mat_f16, by_tbl_work, by_tbl_canon
 
 
 def search_citation_fast_dense(
@@ -1986,18 +2094,18 @@ def search_citation_fast_dense(
 ) -> list[tuple[float, str, str, int]]:
     """
     Search B1 `citation_embeddings_fast` (`e5-small`), optionally scoped to specific books/works.
-    Uses an in-memory float16 matrix cache grouped by `(source_table, work_key)` for `< 5 ms`
-    scoped cosine search with zero repeated SQLite BLOB reads.
+    Uses an in-memory float16 matrix cache grouped by `(source_table, work_key)` and
+    canonical work key for `< 5 ms` scoped cosine search with zero repeated SQLite BLOB reads.
     Returns `[(score, source_table, ref_key, best_chunk_idx), ...]`.
     """
     clean_qs = [q.strip() for q in queries_he if q and q.strip()]
     if not clean_qs or not has_citation_fast_embeddings(con):
         return []
     cfg = config_for_profile("e5-small")
-    np, _torch, _st = _import_ml()
+    np = _import_numpy()
     qmat = encode_queries(clean_qs, config=cfg)
 
-    keys, mat_f16, by_tbl_work = _get_fast_index_cached(con, cfg.embed_dim)
+    keys, mat_f16, by_tbl_work, by_tbl_canon = _get_fast_index_cached(con, cfg.embed_dim)
     if not keys:
         return []
 
@@ -2006,16 +2114,16 @@ def search_citation_fast_dense(
 
     if has_scope:
         idx_chunks: list[Any] = []
-        if book_names_he:
-            for b in dict.fromkeys(normalize_work_key(x) for x in book_names_he if x):
-                arr = by_tbl_work.get(("segments", b))
-                if arr is not None:
-                    idx_chunks.append(arr)
-        if ext_work_names:
-            for w in dict.fromkeys(normalize_work_key(x) for x in ext_work_names if x):
-                arr = by_tbl_work.get(("external_segments", w))
-                if arr is not None:
-                    idx_chunks.append(arr)
+        for tbl_name, raw_names in (("segments", book_names_he or ()), ("external_segments", ext_work_names or ())):
+            for raw_n in dict.fromkeys(x for x in raw_names if x):
+                exact_arr = by_tbl_work.get((tbl_name, normalize_work_key(raw_n)))
+                if exact_arr is not None:
+                    idx_chunks.append(exact_arr)
+                cwk = canonical_work_key(raw_n)
+                if exact_arr is None or cwk in _MULTI_VOLUME_CANONICAL_WORKS:
+                    c_arr = by_tbl_canon.get((tbl_name, cwk))
+                    if c_arr is not None:
+                        idx_chunks.append(c_arr)
         if ref_prefixes:
             pref_clean = tuple(p.rstrip("%") for p in ref_prefixes if p)
             if pref_clean:
@@ -2072,7 +2180,7 @@ def rerank_citation_candidates_ein_mishpat(
     if not clean_qs or not candidates:
         return []
     cfg = config_for_profile(profile_name)
-    np, torch, _st = _import_ml()
+    np = _import_numpy()
     ensure_citation_rerank_cache(con)
 
     # Deduplicate candidate keys
@@ -2120,7 +2228,7 @@ def rerank_citation_candidates_ein_mishpat(
         for i in range(0, len(uncached), batch_size):
             batch = uncached[i : i + batch_size]
             texts = [("passage: " + t) if cfg.use_e5_prefix else t for _, t in batch]
-            with torch.inference_mode():
+            with _inference_context():
                 vecs = _encode_text_batch(_CACHED_MODEL, texts, batch_size=batch_size, prompt_name=p_name)
             vecs_f32 = np.asarray(vecs, dtype=np.float32)
             vecs_f16 = vecs_f32.astype(np.float16)
@@ -2164,7 +2272,7 @@ def search_shem_mishmuel_dense(
     exclude_ref: str | None = None,
     allowed_refs: set[str] | None = None,
     top_k: int = 15,
-    min_score: float = 0.65,
+    min_score: float | None = None,
     config: EmbeddingSearchConfig | None = None,
 ) -> list[tuple[float, str]]:
     """Dense cosine search across `shem_mishmuel_corpus` embeddings with in-memory matrix cache."""
@@ -2174,7 +2282,8 @@ def search_shem_mishmuel_dense(
     active_cfg = config or get_db_embedding_config(con)
     _validate_embedding_meta(con, config=active_cfg)
     dim = active_cfg.embed_dim
-    np, _torch, _st = _import_ml()
+    eff_min = calibrated_dense_min_score(active_cfg, task="selfref") if min_score is None else float(min_score)
+    np = _import_numpy()
     qvec = encode_queries([query_he], config=active_cfg, prompt_kind="parallels")[0]
 
     if _SM_EMBED_CACHE is None:
@@ -2203,7 +2312,7 @@ def search_shem_mishmuel_dense(
     best: dict[str, float] = {}
     for idx, sc_raw in enumerate(sims):
         sc = float(sc_raw)
-        if sc < min_score:
+        if sc < eff_min:
             continue
         rk = sm_refs[idx]
         if exclude_ref and rk == exclude_ref:
@@ -2213,6 +2322,36 @@ def search_shem_mishmuel_dense(
         if rk not in best or sc > best[rk]:
             best[rk] = sc
     return sorted(((sc, rk) for rk, sc in best.items()), key=lambda x: -x[0])[:top_k]
+
+
+def encode_topics_for_matching(
+    texts: list[str],
+    *,
+    config: EmbeddingSearchConfig | None = None,
+    batch_size: int = 32,
+) -> list[list[float]] | None:
+    """Offline-safe CPU topic encoder returning L2-normalized vectors, or None if ML deps/cache absent."""
+    clean = [t.strip() for t in texts if t and t.strip()]
+    if not clean or len(clean) != len(texts):
+        return None
+    active_cfg = config or DEFAULT_CONFIG
+    try:
+        np, torch, _st = _import_ml()
+        global _CACHED_MODEL, _CACHED_MODEL_KEY
+        if _CACHED_MODEL is None or _CACHED_MODEL_KEY != active_cfg.model_name:
+            _CACHED_MODEL = _load_model(config=active_cfg, local_files_only=True)
+            _CACHED_MODEL_KEY = active_cfg.model_name
+        prepared = [("query: " + t) if active_cfg.use_e5_prefix else t for t in clean]
+        p_name = _resolve_prompt_name(_CACHED_MODEL, prompt_kind="related") if not active_cfg.use_e5_prefix else None
+        with torch.inference_mode():
+            vecs = _encode_text_batch(_CACHED_MODEL, prepared, batch_size=batch_size, prompt_name=p_name)
+        arr = np.asarray(vecs, dtype=np.float32)
+        norms = np.linalg.norm(arr, axis=1, keepdims=True)
+        arr = arr / np.maximum(norms, 1e-8)
+        return arr.tolist()
+    except (ImportError, OSError, RuntimeError) as exc:
+        log.info("Offline topic embedding unavailable (%s); falling back to lexical/synonym matching.", exc)
+        return None
 
 
 def main() -> int:

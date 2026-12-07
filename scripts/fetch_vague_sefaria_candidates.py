@@ -582,29 +582,10 @@ def flatten_text_with_refs(data: dict[str, Any]) -> list[tuple[str, str, str, st
 
 
 def center_excerpt(he_text: str, query_tokens: set[str], max_len: int = 320) -> str:
-    cleaned = clean_he(he_text)
-    if len(cleaned) <= max_len:
-        return cleaned
-    words = [(m.group(0), m.start(), m.end()) for m in re.finditer(r"\S+", cleaned)]
-    best_i = 0
-    best_cnt = -1
-    win = 28
-    for i in range(max(1, len(words) - 6)):
-        sub = " ".join(w[0] for w in words[i : i + win])
-        toks = set(norm_search_tokens(sub))
-        cnt = len(toks & query_tokens)
-        if cnt > best_cnt:
-            best_cnt = cnt
-            best_i = i
-    start_char = words[max(0, best_i - 4)][1]
-    end_char = min(len(cleaned), start_char + max_len)
-    if end_char < len(cleaned):
-        sp = cleaned.rfind(" ", start_char, end_char)
-        if sp > start_char + 80:
-            end_char = sp
-    prefix = "..." if start_char > 0 else ""
-    suffix = "..." if end_char < len(cleaned) else ""
-    return f"{prefix}{cleaned[start_char:end_char]}{suffix}"
+    from smlib.hebrew_norm import center_excerpt as _smlib_center_excerpt  # local import keeps stdlib clean
+
+    q_hint = " ".join(sorted(query_tokens))
+    return _smlib_center_excerpt(he_text, q_hint, max_len=max_len)
 
 
 GENERIC_CUE_WORDS = [

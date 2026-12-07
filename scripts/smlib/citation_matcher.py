@@ -1,0 +1,508 @@
+"""Unified Citation Overlap, Query Extraction, Anchor Alignment & Calibrated Dense Thresholds.
+
+Pure Python stdlib. Consolidates quote expansion, IDF/content term extraction for FTS5,
+phonetic/skeleton/proclitic/Aramaic word overlap, sliding-window strict overlap, zone-
+constrained anchor span alignment, and embedding-profile-calibrated dense score thresholds.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from typing import Any, Mapping
+
+from .hebrew_norm import (
+    ARAMAIC_STOPWORDS_SKEL,
+    STOPWORDS_HE,
+    STOPWORDS_SKEL,
+    aramaic_skeleton,
+    aramaic_stem_norm,
+    expand_piotrkow_contractions,
+    expand_search_abbreviations,
+    fold_final_letters,
+    norm_quotes,
+    norm_search_text,
+    skeleton_vav_yod,
+    strip_proclitics,
+)
+
+__all__ = [
+    "CitationMatchConfig",
+    "DEFAULT_CITATION_CONFIG",
+    "expand_quote_for_matching",
+    "extract_content_words",
+    "extract_query_terms_for_fts",
+    "extract_directional_claim_window",
+    "asymmetric_word_overlap",
+    "compute_strict_overlap",
+    "find_anchor_span_in_segment",
+    "calibrated_dense_min_score",
+]
+
+_INTRO_STRIP_WORDS = frozenset({
+    "כמו", "שכתוב", 'כמ"ש', 'וכמ"ש', "שנאמר", "ושנאמר", "דכתיב", "כתיב", "וכתיב",
+    "איתא", "דאיתא", "תניא", "דתניא", "תנו", "רבנן", 'ת"ר', "אמר", "אמרו",
+    "במדרש", "ובמדרש", 'במד"ר', 'בזוה"ק', 'ובזוה"ק', "בזוהר", "בגמרא", "בגמ'",
+    'בש"ס', 'וברש"י', 'ברש"י', "רש\"י", 'ברמב"ן', 'וברמב"ן', "וראה", "ודע",
+    "דאמרינן", "ואמרו", "וז\"ל", "ע\"ש", "שם", "לעיל", "להלן", "מבואר", "דמבואר",
+})
+_TRAILING_STRIP_WORDS = frozenset({
+    "וגו'", "וגו׳", "וגו", "וגומר", "וכו'", "וכו׳", "וכו", "וכולי",
+    'עכ"ל', 'עכ"ד', 'עכת"ד', 'עכדה"ק', 'עיי"ש', 'עי"ש', 'יע"ש', "ועוד", "שם",
+})
+_AUTHOR_CUE_ACRONYMS_RE = re.compile(
+    r"(?:^|(?<=\s))[ושבהלכמ]?(?:מהר[\"״]ל|מהרש[\"״]א|רמב[\"״]ן|רמב[\"״]ם|רשב[\"״]א|ריטב[\"״]א|"
+    r"רש[\"״]י|הר[\"״]ן|הרמ[\"״]ע|הרמ[\"״]ז|זוה[\"״]ק|אריז[\"״]ל|האר[\"״]י|סמ[\"״]ג|ב[\"״]ח|ז[\"״]ל|עיי[\"״]ש)"
+    r"(?=$|[\s.,;:?!()\[\]])"
+)
+_POST_CUE_MARKERS: tuple[str, ...] = (
+    'כמ"ש', 'וכמ"ש', "כמבואר", "כדאיתא", "כבמדרש", "כנודע", 'עיי"ש', 'עי"ש',
+    "ביוסיפון", "יוסיפון", "לעד", 'ז"ל',
+)
+_PRE_CUE_MARKERS: tuple[str, ...] = (
+    "כתב", "פירש", 'פרש"י', 'וברש"י', 'ברש"י', 'ברמב"ן', 'וברמב"ן', 'ברשב"א', 'וברשב"א',
+    "במדרש", "ובמדרש", 'בזוה"ק', 'ובזוה"ק', "איתא", "דאיתא", "מבואר", "כמבואר",
+    'מהר"ל', 'במהר"ל', 'בסמ"ג', 'הב"ח',
+)
+_PHONETIC_TRANS = str.maketrans({"ע": "א", "ש": "ס", "ט": "ת", "כ": "ק"})
+
+
+@dataclass(frozen=True)
+class CitationMatchConfig:
+    """Configurable weights and thresholds for citation matching and dense score calibration."""
+
+    skeleton_weight: float = 0.96
+    aramaic_weight: float = 0.91
+    phonetic_weight: float = 0.85
+    strict_win_mult: int = 3
+    strict_min_win_tokens: int = 35
+    # Profile-calibrated minimum cosine scores (`ein-mishpat` vs `e5-small`)
+    ein_mishpat_citation_min: float = 0.28
+    ein_mishpat_selfref_min: float = 0.40
+    ein_mishpat_parallel_min: float = 0.34
+    e5_citation_min: float = 0.72
+    e5_selfref_min: float = 0.74
+    e5_parallel_min: float = 0.74
+
+
+DEFAULT_CITATION_CONFIG = CitationMatchConfig()
+
+
+def _phonetic_norm(text: str) -> str:
+    """Fold emphatic/guttural/sibilant phonetic doublets + final letters for typo-tolerant Hebrew match."""
+    return fold_final_letters(text).translate(_PHONETIC_TRANS)
+
+
+def expand_quote_for_matching(exact_text: str | None) -> str:
+    """Strip common citation introducers/trailers and expand Piotrkow contractions & Rabbinic acronyms."""
+    s = expand_piotrkow_contractions(exact_text or "").strip()
+    if not s:
+        return ""
+    toks = s.split()
+    while len(toks) > 3:
+        t0 = norm_quotes(toks[0].strip(".,;:?!()[]"))
+        if t0 in _INTRO_STRIP_WORDS:
+            toks.pop(0)
+        else:
+            break
+    while len(toks) > 3:
+        t_last = norm_quotes(toks[-1].strip(".,;:?!()[]"))
+        if t_last in _TRAILING_STRIP_WORDS:
+            toks.pop()
+        else:
+            break
+    return expand_search_abbreviations(" ".join(toks), include_aramaic=True)
+
+
+def extract_content_words(text: str | None, *, strip_author_cues: bool = False) -> list[str]:
+    """Extract plene-skeleton content tokens after quote/acronym expansion and stopword filtering."""
+    base = expand_quote_for_matching(text)
+    if strip_author_cues:
+        base = _AUTHOR_CUE_ACRONYMS_RE.sub(" ", base)
+    cons = norm_search_text(base)
+    out: list[str] = []
+    for w in cons.split():
+        sk = skeleton_vav_yod(w)
+        if len(w) >= 2 and w not in STOPWORDS_HE and sk and sk not in STOPWORDS_SKEL:
+            out.append(sk)
+    return out
+
+
+def extract_query_terms_for_fts(
+    text: str | None,
+    *,
+    max_terms: int | None = None,
+    idf_lookup: Mapping[str, float] | None = None,
+) -> list[str]:
+    """Extract deduplicated clean non-author content words for FTS5 (optionally IDF-ranked & capped)."""
+    base = expand_quote_for_matching(text)
+    base = _AUTHOR_CUE_ACRONYMS_RE.sub(" ", base)
+    cons = norm_search_text(base)
+    terms: list[str] = []
+    for w in cons.split():
+        if len(w) >= 2 and w not in STOPWORDS_HE:
+            terms.append(w)
+    unique = list(dict.fromkeys(terms))
+    if idf_lookup is not None and unique:
+        unique.sort(key=lambda t: (-idf_lookup.get(t, 4.0 + min(3.0, len(t) * 0.4)), -len(t), t))
+    elif max_terms is not None and len(unique) > max_terms:
+        unique.sort(key=lambda t: (-len(t), t))
+    if max_terms is not None:
+        return unique[:max_terms]
+    return unique
+
+
+def extract_directional_claim_window(
+    exact_text: str,
+    surrounding_context_he: str,
+    step_summary_he: str = "",
+) -> list[str]:
+    """Build up to 3 complementary Hebrew search queries (direct, directional clause, step_he)."""
+    views: list[str] = []
+    anc_raw = (exact_text or "").strip()
+    if len(extract_query_terms_for_fts(anc_raw)) >= 3:
+        views.append(expand_quote_for_matching(_AUTHOR_CUE_ACRONYMS_RE.sub(" ", anc_raw)).strip() or anc_raw)
+
+    ctx = (surrounding_context_he or "").strip()
+    if ctx:
+        ctx_clean = re.sub(r"\s+", " ", ctx)
+        anc_norm = re.sub(r"\s+", " ", anc_raw)
+        pos = ctx_clean.find(anc_norm) if anc_norm else -1
+        if pos < 0 and anc_norm:
+            anc_probe = anc_norm.strip(" .,:;")
+            for part in (anc_probe[:24], anc_probe[-24:]):
+                if len(part) >= 6:
+                    pos = ctx_clean.find(part)
+                    if pos >= 0:
+                        anc_norm = part
+                        break
+
+        anc_words_n = len(anc_norm.split())
+        anc_sq = norm_quotes(anc_raw)
+        has_post = any(m in anc_sq for m in _POST_CUE_MARKERS)
+        has_pre = any(m in anc_sq for m in _PRE_CUE_MARKERS)
+
+        if pos >= 0:
+            before_words = ctx_clean[:pos].strip().split()
+            after_words = ctx_clean[pos + len(anc_norm) :].strip().split()
+
+            def _trim_pre(words: list[str]) -> str:
+                seg = " ".join(words[-22:])
+                m_cut = list(re.finditer(r"[:.?!]\s+", seg))
+                if m_cut:
+                    tail = seg[m_cut[-1].end() :].strip()
+                    if len(tail.split()) >= 6:
+                        return tail
+                return " ".join(words[-16:])
+
+            def _trim_post(words: list[str]) -> str:
+                seg = " ".join(words[:22])
+                m_cut = re.search(r"[:.?!](?:\s|$)", seg)
+                if m_cut and len(seg[: m_cut.start()].split()) >= 6:
+                    return seg[: m_cut.start()].strip()
+                return " ".join(words[:16])
+
+            if (has_post or anc_words_n <= 5) and len(before_words) >= 4:
+                pre_clause = _trim_pre(before_words)
+                if len(extract_query_terms_for_fts(pre_clause)) >= 3:
+                    views.append(expand_piotrkow_contractions(pre_clause))
+            if (not has_post and (has_pre or len(before_words) < 4)) and len(after_words) >= 4:
+                post_clause = _trim_post(after_words)
+                if len(extract_query_terms_for_fts(post_clause)) >= 3:
+                    views.append(expand_piotrkow_contractions(post_clause))
+            if not views:
+                center_w = before_words[-10:] + anc_norm.split() + after_words[:10]
+                c_win = expand_piotrkow_contractions(_AUTHOR_CUE_ACRONYMS_RE.sub(" ", " ".join(center_w))).strip()
+                if len(extract_query_terms_for_fts(c_win)) >= 3:
+                    views.append(c_win)
+        elif len(ctx_clean.split()) >= 5:
+            views.append(expand_piotrkow_contractions(_AUTHOR_CUE_ACRONYMS_RE.sub(" ", ctx_clean)).strip())
+
+    step_clean = expand_piotrkow_contractions((step_summary_he or "").strip())
+    if step_clean and len(extract_query_terms_for_fts(step_clean)) >= 3:
+        views.append(step_clean)
+
+    deduped: list[str] = []
+    seen: set[str] = set()
+    for v in views:
+        vn = re.sub(r"\s+", " ", v).strip()
+        if vn and vn not in seen:
+            seen.add(vn)
+            deduped.append(vn)
+    return deduped[:3]
+
+
+def _word_overlap_core(q_str: str, t_str: str, stop_words: frozenset[str] | set[str]) -> float:
+    q_words = [w for w in q_str.split() if w]
+    t_words = set(t_str.split())
+    if not q_words or not t_words:
+        return 0.0
+    if len(q_words) < 3:
+        if len(q_words) == 2 and " ".join(q_words) in t_str:
+            return 0.92
+        if len(q_words) == 2 and all(w in t_words for w in q_words):
+            return 0.65
+        return 0.0
+    if " ".join(q_words) in t_str:
+        return 0.99
+    shingles = [" ".join(q_words[i : i + 3]) for i in range(max(1, len(q_words) - 2))]
+    shingle_hits = sum(1 for sh in shingles if sh in t_str)
+    sh_score = shingle_hits / len(shingles)
+    content_q = [w for w in q_words if len(w) >= 2 and w not in stop_words]
+    if not content_q:
+        content_q = q_words
+    w_score = sum(1 for w in content_q if w in t_words) / len(content_q)
+    return max(sh_score, 0.85 * w_score if sh_score > 0.25 else 0.7 * w_score)
+
+
+def asymmetric_word_overlap(
+    quote_he: str,
+    canonical_he: str,
+    *,
+    use_aramaic: bool = True,
+    use_phonetic: bool = True,
+    config: CitationMatchConfig = DEFAULT_CITATION_CONFIG,
+) -> float:
+    """Compute high-coverage asymmetric word/shingle overlap across consonant, skeleton, Aramaic, and phonetic views."""
+    if not quote_he or not canonical_he:
+        return 0.0
+    q_exp = expand_quote_for_matching(quote_he)
+    t_exp = expand_search_abbreviations(canonical_he, include_aramaic=True)
+    q_cons = norm_search_text(q_exp)
+    t_cons = norm_search_text(canonical_he)
+    if not q_cons or not t_cons:
+        return 0.0
+
+    best = _word_overlap_core(q_cons, t_cons, STOPWORDS_HE)
+    q_skel = skeleton_vav_yod(q_cons)
+    t_skel = skeleton_vav_yod(t_cons)
+    best = max(best, config.skeleton_weight * _word_overlap_core(q_skel, t_skel, STOPWORDS_SKEL))
+
+    if use_aramaic:
+        aram_sc = _word_overlap_core(
+            aramaic_skeleton(q_exp),
+            aramaic_skeleton(t_exp),
+            ARAMAIC_STOPWORDS_SKEL,
+        )
+        best = max(best, config.aramaic_weight * aram_sc)
+
+    if use_phonetic:
+        ph_q = _phonetic_norm(q_skel)
+        ph_t = _phonetic_norm(t_skel)
+        ph_stop = frozenset(_phonetic_norm(s) for s in STOPWORDS_SKEL)
+        ph_sc = _word_overlap_core(ph_q, ph_t, ph_stop)
+        best = max(best, config.phonetic_weight * ph_sc)
+
+    return round(min(1.0, best), 3)
+
+
+def compute_strict_overlap(
+    quote_text: str,
+    candidate_he: str,
+    config: CitationMatchConfig = DEFAULT_CITATION_CONFIG,
+) -> tuple[float, int, int]:
+    """Localized sliding-window plene/acronym/Aramaic overlap returning `(overlap, hits, anchor_char_pos)`."""
+    q_expanded = expand_quote_for_matching(quote_text)
+    q_words = extract_content_words(q_expanded)
+    if len(q_words) < 2:
+        return 0.0, 0, 0
+    q_unique = list(dict.fromkeys(q_words))
+    q_set = set(q_unique)
+    q_aram_set = {
+        aramaic_stem_norm(w)
+        for w in norm_search_text(q_expanded).split()
+        if len(w) >= 2 and w not in STOPWORDS_HE
+    }
+    q_stem_set = {
+        strip_proclitics(w, max_strip=2, min_stem_len=3)
+        for w in q_unique
+    }
+
+    matched: list[tuple[int, int, int, str]] = []
+    for t_idx, m in enumerate(re.finditer(r"\S+", candidate_he or "")):
+        c_tok = norm_search_text(m.group(0))
+        if not c_tok:
+            continue
+        sk = skeleton_vav_yod(c_tok)
+        ask = aramaic_stem_norm(c_tok)
+        pst = strip_proclitics(sk, max_strip=2, min_stem_len=3)
+        if sk in q_set:
+            matched.append((t_idx, m.start(), m.end(), sk))
+        elif ask in q_aram_set:
+            matched.append((t_idx, m.start(), m.end(), f"~{ask}"))
+        elif len(pst) >= 3 and pst in q_stem_set:
+            matched.append((t_idx, m.start(), m.end(), f"^{pst}"))
+
+    if not matched:
+        return 0.0, 0, 0
+
+    win_tokens = max(config.strict_min_win_tokens, config.strict_win_mult * len(q_unique))
+    win_counts: dict[str, int] = {}
+    left = 0
+    best_hits = 0
+    best_span_char = (matched[0][1], matched[0][2])
+
+    for _right, (r_idx, _rs, re_pos, r_sk) in enumerate(matched):
+        win_counts[r_sk] = win_counts.get(r_sk, 0) + 1
+        while (r_idx - matched[left][0]) > win_tokens:
+            l_sk = matched[left][3]
+            nxt = win_counts[l_sk] - 1
+            if nxt <= 0:
+                del win_counts[l_sk]
+            else:
+                win_counts[l_sk] = nxt
+            left += 1
+        cur_hits = len(win_counts)
+        if cur_hits > best_hits:
+            best_hits = cur_hits
+            best_span_char = (matched[left][1], re_pos)
+
+    min_cap = 2 if len(q_unique) == 2 else 3
+    if len(q_unique) < 3 and best_hits < 2:
+        return 0.0, best_hits, 0
+    word_ratio = min(1.0, best_hits / max(1, len(q_unique)))
+    ws = max(0, best_span_char[0] - 45)
+    we = min(len(candidate_he), best_span_char[1] + 55)
+    local_slice = candidate_he[ws:we]
+    cz_ov = asymmetric_word_overlap(q_expanded, local_slice) if best_hits >= min(2, min_cap) else 0.0
+    if len(q_unique) < 3:
+        return cz_ov, best_hits, best_span_char[0]
+    return max(word_ratio, cz_ov), best_hits, best_span_char[0]
+
+
+def find_anchor_span_in_segment(
+    source_raw: str,
+    target_he: str,
+    *,
+    zone_start_w: int = 0,
+    zone_end_w: int | None = None,
+    tokens: list[dict[str, Any]] | None = None,
+    cue_kind: str = "opening",
+    is_compatible_fn: Any = None,
+) -> tuple[int, int, str, float] | None:
+    """Find best-matching anchor span `[cs, ce, source_raw[cs:ce], overlap]` inside a zone.
+
+    Uses normalized consonants + plene skeleton + Aramaic stems + proclitic stems +
+    expanded abbreviations instead of brittle exact consonant equality alone.
+    """
+    if tokens is None:
+        tokens = [
+            {
+                "w": idx,
+                "raw": m.group(0),
+                "cs": m.start(),
+                "ce": m.end(),
+                "cons": norm_search_text(m.group(0)),
+            }
+            for idx, m in enumerate(re.finditer(r"\S+", source_raw))
+        ]
+    if not tokens:
+        return None
+    n = len(tokens)
+    z_sw = max(0, zone_start_w)
+    z_ew = (n - 1) if zone_end_w is None else min(n - 1, zone_end_w)
+    if z_ew < z_sw:
+        return None
+
+    t_exp = expand_search_abbreviations(target_he, include_aramaic=True)
+    t_cons = norm_search_text(t_exp)
+    t_words = {w for w in t_cons.split() if len(w) >= 2}
+    t_skels = {skeleton_vav_yod(w) for w in t_words}
+    t_aram = {aramaic_stem_norm(w) for w in t_words}
+    t_skel_str = skeleton_vav_yod(t_cons)
+    if not t_words:
+        return None
+
+    z_len = z_ew - z_sw + 1
+    max_win = min(32, z_len)
+    best_score = 0.0
+    best_range: tuple[int, int] | None = None
+
+    # Precompute token stem sets once
+    tok_skels: list[list[str]] = []
+    tok_arams: list[list[str]] = []
+    for t in tokens:
+        exp_c = norm_search_text(expand_search_abbreviations(t["raw"], include_aramaic=True))
+        ws = [w for w in exp_c.split() if len(w) >= 2]
+        tok_skels.append([skeleton_vav_yod(w) for w in ws])
+        tok_arams.append([aramaic_stem_norm(w) for w in ws])
+
+    for win in range(3, max_win + 1):
+        for wi in range(z_sw, z_ew - win + 2):
+            wj = wi + win - 1
+            sub_toks = tokens[wi : wj + 1]
+            w_list = [w for t in sub_toks if t["cons"] for w in t["cons"].split() if len(w) >= 2]
+            if not w_list:
+                continue
+            w_skel_list = [sk for k in range(wi, wj + 1) for sk in tok_skels[k] if sk]
+            w_aram_list = [ar for k in range(wi, wj + 1) for ar in tok_arams[k] if ar]
+
+            exact_hits = len(set(w_list) & t_words)
+            skel_hits = len(set(w_skel_list) & t_skels)
+            aram_hits = len(set(w_aram_list) & t_aram)
+            eff_hits = max(exact_hits, skel_hits * 0.95, aram_hits * 0.90)
+            if eff_hits < 2.0:
+                continue
+
+            denom = max(1, len(w_skel_list) or len(w_list))
+            prec = min(1.0, eff_hits / denom)
+            sub_cons = " ".join(t["cons"] for t in sub_toks if t["cons"])
+            sub_skel = skeleton_vav_yod(sub_cons)
+            exact_bonus = 0.25 if sub_cons in t_cons else (0.20 if (sub_skel and sub_skel in t_skel_str) else 0.0)
+            len_bonus = min(0.18, 0.008 * eff_hits) if prec >= 0.68 else 0.0
+            score = prec * 0.78 + exact_bonus + len_bonus
+
+            if is_compatible_fn is not None and not is_compatible_fn(score):
+                continue
+            if cue_kind in ("rashi", "ramban", "tosafot", "rambam", "midrash", "yerushalmi", "bavli", "zohar", "maharal", "tanach"):
+                score += 0.04
+            if score > best_score:
+                best_score = score
+                best_range = (wi, wj)
+
+    if best_range is None:
+        return None
+    wi, wj = best_range
+    if wj + 1 < len(tokens):
+        nxt_raw = tokens[wj + 1]["raw"].strip(",.;:")
+        if nxt_raw in ("וכו'", "וכו׳", "וגו'", "וגו׳"):
+            wj += 1
+    cs, ce = tokens[wi]["cs"], tokens[wj]["ce"]
+    while cs < ce and source_raw[cs].isspace():
+        cs += 1
+    while ce > cs and source_raw[ce - 1].isspace():
+        ce -= 1
+    while ce > cs and source_raw[ce - 1] in ",.;:?!":
+        ce -= 1
+    return cs, ce, source_raw[cs:ce], round(min(1.0, best_score), 3)
+
+
+def calibrated_dense_min_score(
+    cfg_or_dim: Any,
+    *,
+    task: str = "citation",
+    config: CitationMatchConfig = DEFAULT_CITATION_CONFIG,
+) -> float:
+    """Return profile-calibrated dense cosine minimum threshold (`ein-mishpat` vs `e5-small`)."""
+    dim = 384
+    model_name = ""
+    if isinstance(cfg_or_dim, int):
+        dim = cfg_or_dim
+    elif cfg_or_dim is not None:
+        dim = int(getattr(cfg_or_dim, "embed_dim", 384) or 384)
+        model_name = str(getattr(cfg_or_dim, "model_name", "") or "").lower()
+        if task == "citation" and hasattr(cfg_or_dim, "citation_min_score"):
+            return float(getattr(cfg_or_dim, "citation_min_score"))
+        if task == "selfref" and hasattr(cfg_or_dim, "selfref_min_score"):
+            return float(getattr(cfg_or_dim, "selfref_min_score"))
+
+    is_ein_mishpat = dim >= 1024 or "ein-mishpat" in model_name
+    if task == "selfref":
+        return config.ein_mishpat_selfref_min if is_ein_mishpat else config.e5_selfref_min
+    if task == "parallel":
+        return config.ein_mishpat_parallel_min if is_ein_mishpat else config.e5_parallel_min
+    if task == "topic_merge":
+        return 0.82 if is_ein_mishpat else 0.88
+    if task == "topic_related":
+        return 0.50 if is_ein_mishpat else 0.78
+    return config.ein_mishpat_citation_min if is_ein_mishpat else config.e5_citation_min

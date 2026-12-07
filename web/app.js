@@ -15,6 +15,11 @@ import {
   buildCenteredExcerptPreview,
 } from "./citation-highlight.js";
 import {
+  stripDiacriticsOnly,
+  matchesQuery,
+  findFullTextMatch,
+} from "./search-matcher.js";
+import {
   isMaamarLearned,
   toggleMaamarLearned,
   getLearnedSet,
@@ -1572,7 +1577,7 @@ async function loadData(relPath) {
 }
 
 function stripNikudStr(str) {
-  return String(str || "").replace(/[\u0591-\u05C7]/g, "");
+  return stripDiacriticsOnly(str);
 }
 
 let toastTimer = null;
@@ -3192,20 +3197,21 @@ async function init() {
 
 function matchesTocQuery(entry, q) {
   if (!q) return true;
-  const hay = [
-    entry.header_he,
-    entry.dibur_hamatchil_he,
-    entry.one_line_summary_he,
-    entry.year_he,
-    String(entry.year_numeric || ""),
-    entry.section_title_he,
-    SECTION_LABELS_EN[entry.section_id] || "",
-    entry.occasion_label_he,
-    formatOccasionUi(entry.occasion_label_he, entry.year_numeric, entry.year_he),
-  ]
-    .join(" ")
-    .toLowerCase();
-  return hay.includes(q.toLowerCase());
+  return matchesQuery(
+    [
+      entry.header_he,
+      entry.dibur_hamatchil_he,
+      entry.one_line_summary_he,
+      entry.year_he,
+      String(entry.year_numeric || ""),
+      entry.section_title_he,
+      SECTION_LABELS_EN[entry.section_id] || "",
+      entry.occasion_label_he,
+      formatOccasionUi(entry.occasion_label_he, entry.year_numeric, entry.year_he),
+    ],
+    q,
+    { domain: "toc" }
+  );
 }
 
 function renderMaamarLinkHtml(entry) {
@@ -5434,9 +5440,16 @@ async function renderTopicsView(signal = null) {
       .filter(
         (top) =>
           !q ||
-          top.term_he.toLowerCase().includes(q) ||
-          top.glossary_definition_he.toLowerCase().includes(q) ||
-          (FACET_LABELS_EN[top.facet_id] || "").toLowerCase().includes(q)
+          matchesQuery(
+            [
+              top.term_he,
+              ...(top.aliases_he || []),
+              top.glossary_definition_he,
+              FACET_LABELS_EN[top.facet_id] || "",
+            ],
+            q,
+            { domain: "topic" }
+          )
       )
       .map((top) => {
         const facet = facetsById[top.facet_id];
@@ -5485,9 +5498,15 @@ async function renderTopicsView(signal = null) {
       .filter(
         (km) =>
           !q ||
-          (km.label_he || "").toLowerCase().includes(q) ||
-          (km.question_summary_he || "").toLowerCase().includes(q) ||
-          (km.occurrences || []).some((o) => (o.title_he || "").toLowerCase().includes(q) || (o.year_he || "").includes(q))
+          matchesQuery(
+            [
+              km.label_he,
+              km.question_summary_he,
+              ...(km.occurrences || []).flatMap((o) => [o.title_he, o.year_he]),
+            ],
+            q,
+            { domain: "topic" }
+          )
       )
       .slice(0, 30)
       .map(
@@ -5546,11 +5565,7 @@ async function renderTopicsView(signal = null) {
       }
     }
     const filtered = items.filter(
-      (it) =>
-        !q ||
-        (it.question || "").toLowerCase().includes(q) ||
-        it.metaUi.toLowerCase().includes(q) ||
-        it.headerHe.toLowerCase().includes(q)
+      (it) => !q || matchesQuery([it.question, it.metaUi, it.headerHe, it.kind], q, { domain: "topic" })
     );
     const singleHtml = filtered
       .map(
@@ -5587,9 +5602,15 @@ async function renderTopicsView(signal = null) {
       .filter(
         (hb) =>
           !q ||
-          (hb.halacha_display_he || "").toLowerCase().includes(q) ||
-          (hb.halacha_work_he || "").toLowerCase().includes(q) ||
-          (hb.occurrences || []).some((o) => (o.title_he || "").toLowerCase().includes(q) || (o.synthesis_excerpt_he || "").toLowerCase().includes(q))
+          matchesQuery(
+            [
+              hb.halacha_display_he,
+              hb.halacha_work_he,
+              ...(hb.occurrences || []).flatMap((o) => [o.title_he, o.synthesis_excerpt_he]),
+            ],
+            q,
+            { domain: "sefer" }
+          )
       )
       .slice(0, 30)
       .map(
@@ -5622,9 +5643,15 @@ async function renderTopicsView(signal = null) {
       .filter(
         (rp) =>
           !q ||
-          (rp.display_a_he || "").toLowerCase().includes(q) ||
-          (rp.display_b_he || "").toLowerCase().includes(q) ||
-          (rp.external_bridges || []).some((eb) => (eb.target_work_he || "").toLowerCase().includes(q))
+          matchesQuery(
+            [
+              rp.display_a_he,
+              rp.display_b_he,
+              ...(rp.external_bridges || []).map((eb) => eb.target_work_he),
+            ],
+            q,
+            { domain: "sefer" }
+          )
       )
       .slice(0, 20)
       .map(
@@ -5667,9 +5694,11 @@ async function renderTopicsView(signal = null) {
     const filtered = bridges.filter(
       ({ br, entry }) =>
         !q ||
-        br.halachic_topic_he.toLowerCase().includes(q) ||
-        br.conceptual_translation_he.toLowerCase().includes(q) ||
-        entry.header_he.toLowerCase().includes(q)
+        matchesQuery(
+          [br.halachic_topic_he, br.conceptual_translation_he, br.source_ref_he, entry.header_he],
+          q,
+          { domain: "all" }
+        )
     );
     const mavoBridgesHtml = filtered
       .map(({ entry, br }) => {
@@ -5704,9 +5733,15 @@ async function renderTopicsView(signal = null) {
       .filter(
         (ms) =>
           !q ||
-          (ms.title_he || "").toLowerCase().includes(q) ||
-          (ms.keywords_he || []).some((kw) => kw.toLowerCase().includes(q)) ||
-          (ms.occurrences || []).some((o) => (o.excerpt_he || "").toLowerCase().includes(q))
+          matchesQuery(
+            [
+              ms.title_he,
+              ...(ms.keywords_he || []),
+              ...(ms.occurrences || []).map((o) => o.excerpt_he),
+            ],
+            q,
+            { domain: "topic" }
+          )
       )
       .map(
         (ms) => `
@@ -5752,10 +5787,16 @@ async function renderTopicsView(signal = null) {
       .filter(
         (tr) =>
           !q ||
-          (tr.title_he || "").toLowerCase().includes(q) ||
-          (tr.synthesis_summary_he || "").toLowerCase().includes(q) ||
-          (tr.root_nodes || []).some((n) => (n.target_sefer_he || "").toLowerCase().includes(q)) ||
-          (tr.avnei_nezer_nodes || []).some((n) => (n.display_ref_he || "").toLowerCase().includes(q))
+          matchesQuery(
+            [
+              tr.title_he,
+              tr.synthesis_summary_he,
+              ...(tr.root_nodes || []).map((n) => n.target_sefer_he),
+              ...(tr.avnei_nezer_nodes || []).map((n) => n.display_ref_he),
+            ],
+            q,
+            { domain: "all" }
+          )
       )
       .map(
         (tr) => `
@@ -5832,10 +5873,11 @@ function renderSourcesView() {
       const loci = (bk.loci || []).filter(
         (l) =>
           !q ||
-          l.display_ref_he.toLowerCase().includes(q) ||
-          l.sefaria_ref.toLowerCase().includes(q) ||
-          l.canonical_snippet_he.toLowerCase().includes(q) ||
-          bk.title_he.toLowerCase().includes(q)
+          matchesQuery(
+            [l.display_ref_he, l.sefaria_ref, l.canonical_snippet_he, bk.title_he],
+            q,
+            { domain: "sefer" }
+          )
       );
       if (!loci.length) continue;
 
@@ -6096,8 +6138,7 @@ async function openSearchModal() {
   let corpusReady = false;
   const runSearch = () => {
     const rawQ = (input?.value || "").trim();
-    const normQ = stripNikudStr(rawQ).toLowerCase();
-    if (normQ.length < 2) {
+    if (rawQ.length < 2) {
       resultsEl.innerHTML = "";
       statusEl.textContent = "";
       return;
@@ -6107,27 +6148,28 @@ async function openSearchModal() {
       const m = state.maamarCache[entry.maamar_id];
       if (!m) continue;
       for (const seg of m.segments || []) {
-        const hay = stripNikudStr(seg.source_raw || "");
-        const idx = hay.toLowerCase().indexOf(normQ);
-        if (idx >= 0) {
-          const start = Math.max(0, idx - 45);
-          const end = Math.min(hay.length, idx + normQ.length + 75);
-          const before = hay.slice(start, idx);
-          const hit = hay.slice(idx, idx + normQ.length);
-          const after = hay.slice(idx + normQ.length, end);
+        const rawText = seg.source_raw || "";
+        const hitInfo = findFullTextMatch(rawText, rawQ);
+        if (hitInfo) {
+          const start = Math.max(0, hitInfo.matchStart - 45);
+          const end = Math.min(rawText.length, hitInfo.matchEnd + 75);
+          const before = stripDiacriticsOnly(rawText.slice(start, hitInfo.matchStart));
+          const hit = stripDiacriticsOnly(rawText.slice(hitInfo.matchStart, hitInfo.matchEnd));
+          const after = stripDiacriticsOnly(rawText.slice(hitInfo.matchEnd, end));
           matches.push({
+            score: hitInfo.score,
             maamarId: m.maamar_id,
             titleHe: m.title.header_he,
             segIndex: seg.seg_index,
-            snippetHtml: `${start > 0 ? "..." : ""}${esc(before)}<mark>${esc(hit)}</mark>${esc(after)}${end < hay.length ? "..." : ""}`,
+            snippetHtml: `${start > 0 ? "..." : ""}${esc(before)}<mark>${esc(hit)}</mark>${esc(after)}${end < rawText.length ? "..." : ""}`,
           });
-          if (matches.length >= 60) break;
         }
       }
-      if (matches.length >= 60) break;
     }
-    statusEl.textContent = matches.length ? t().searchResultCount(matches.length) : t().searchNoResults;
-    resultsEl.innerHTML = matches
+    matches.sort((a, b) => b.score - a.score);
+    const topMatches = matches.slice(0, 80);
+    statusEl.textContent = topMatches.length ? t().searchResultCount(topMatches.length) : t().searchNoResults;
+    resultsEl.innerHTML = topMatches
       .map(
         (r) => `
       <a class="search-result-card" href="${esc(buildMaamarUrl(r.maamarId, { seg: r.segIndex }))}" data-search-jump="1">

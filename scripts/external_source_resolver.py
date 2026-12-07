@@ -54,7 +54,10 @@ import hebrew_ref_resolver as hrr  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402
+from smlib import citation_matcher as cm  # noqa: E402
+from smlib import hebrew_norm as hn  # noqa: E402
 from smlib import net  # noqa: E402
+from smlib import work_matcher as wm  # noqa: E402
 from smlib.audits_store import load_audits_doc  # noqa: E402
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
 from smlib.hebrew_text import DIACRITICS_RE as NIKUD_RE  # noqa: E402
@@ -593,98 +596,31 @@ _PRE_CUE_MARKERS: tuple[str, ...] = (
 
 def expand_piotrkow_contractions(text: str) -> str:
     """Expand Piotrkow printed geresh contractions (e.g. `הי'`, `שיהי'`, `אפי'`) safely."""
-    s = (text or "").replace("״", '"').replace("׳", "'")
-    for pat, repl in _PIOTRKOW_CONTRACTIONS:
-        s = pat.sub(repl, s)
-    return s
+    return hn.expand_piotrkow_contractions(text)
 
 
 def strip_hebrew_proclitic_stem(word: str) -> str:
     """Lightweight consonant stemmer stripping proclitics (`ושבהלכמ`) and Aramaic/Hebrew suffixes."""
-    w = re.sub(r"[^\u05D0-\u05EA]", "", word or "")
-    if len(w) <= 3:
-        return w
-    # Strip up to 2 proclitic letters when sufficient root remains
-    if len(w) >= 5 and w[0] in ("ו", "ש") and w[1] in ("ה", "ב", "ל", "כ", "מ"):
-        w = w[2:]
-    elif len(w) >= 4 and w[0] in ("ו", "ש", "ה", "ב", "ל", "כ", "מ"):
-        w = w[1:]
-    # Strip plural / Aramaic emphatic suffixes when >= 3 root letters remain
-    for suf in ("יהון", "יכון", "יהו", "יים", "ות", "ים", "ין", "יה", "א"):
-        if len(w) - len(suf) >= 3 and w.endswith(suf):
-            w = w[: -len(suf)]
-            break
-    return w
+    return hn.stem_hebrew_word(word, skeleton=False)
 
 
 def _core_hebrew_stem(word: str) -> str:
     """Return >=3-char consonantal root/stem stripping proclitics, verbal prefixes, and suffixes."""
-    w = re.sub(r"[^\u05D0-\u05EA]", "", word or "")
-    if len(w) <= 3:
-        return w
-    if len(w) >= 6 and w[0] in ("ו", "ש") and w[1:3] in ("הת", "מת", "מש", "הש", "נת"):
-        w = w[1:]
-    for pref in ("הת", "מת", "נת", "תת", "מש", "הש"):
-        if len(w) - len(pref) >= 4 and w.startswith(pref):
-            w = w[len(pref) :]
-            break
-    else:
-        w = strip_hebrew_proclitic_stem(w)
-    for suf in ("יהון", "יכון", "יהו", "יים", "ות", "ים", "ין", "יה", "ו", "ה", "י"):
-        if len(w) - len(suf) >= 3 and w.endswith(suf):
-            w = w[: -len(suf)]
-            break
-    return w
+    return hn.core_hebrew_stem(word)
 
 
 def expand_quote_for_matching(exact_text: str) -> str:
     """Strip common citation introducers/trailers and expand classical Rabbinic acronyms."""
-    s = expand_piotrkow_contractions(exact_text).strip()
-    toks = s.split()
-    while len(toks) > 3:
-        t0 = toks[0].strip(".,;:?!()[]")
-        if t0 in INTRO_STRIP_WORDS:
-            toks.pop(0)
-        else:
-            break
-    while len(toks) > 3:
-        t_last = toks[-1].strip(".,;:?!()[]")
-        if t_last in TRAILING_STRIP_WORDS:
-            toks.pop()
-        else:
-            break
-    joined = " ".join(toks)
-    joined = rtr.expand_unambiguous_acronyms_for_search(joined)
-    joined = czm.expand_aramaic_abbrs(joined)
-    for abbr, exp in EXTRA_ABBR_EXPANSIONS.items():
-        if abbr in joined:
-            joined = re.sub(rf"(?<!\S){re.escape(abbr)}(?!\S)", exp, joined)
-    return joined
+    return cm.expand_quote_for_matching(exact_text)
 
 
 def extract_content_words(text: str, *, strip_author_cues: bool = False) -> list[str]:
-    base = expand_quote_for_matching(text)
-    if strip_author_cues:
-        base = _AUTHOR_CUE_ACRONYMS_RE.sub(" ", base)
-    cons = czm.norm_cons(base)
-    out: list[str] = []
-    for w in cons.split():
-        sk = czm.skeleton_vav_yod(w)
-        if len(w) >= 2 and w not in czm.STOPWORDS_HE and w not in uss.STOPWORDS_SEARCH and sk:
-            out.append(sk)
-    return out
+    return cm.extract_content_words(text, strip_author_cues=strip_author_cues)
 
 
 def extract_query_terms_for_fts(text: str) -> list[str]:
     """Extract clean non-author content words (preserving proclitics stripped in fallback) for FTS queries."""
-    base = expand_quote_for_matching(text)
-    base = _AUTHOR_CUE_ACRONYMS_RE.sub(" ", base)
-    cons = czm.norm_cons(base)
-    terms: list[str] = []
-    for w in cons.split():
-        if len(w) >= 2 and w not in czm.STOPWORDS_HE and w not in uss.STOPWORDS_SEARCH:
-            terms.append(w)
-    return list(dict.fromkeys(terms))
+    return cm.extract_query_terms_for_fts(text)
 
 
 def extract_directional_claim_window(
@@ -692,151 +628,11 @@ def extract_directional_claim_window(
     surrounding_context_he: str,
     step_summary_he: str = "",
 ) -> list[str]:
-    """
-    Build up to 3 complementary Hebrew search queries for an unresolved citation:
-      1. Cleaned `exact_text` (when it carries >= 3 content words),
-      2. Directional clause window around `exact_text` in `surrounding_context_he`
-         (preceding 8-22 words for post-positioned cues like `כמ"ש מהר"ל`, following
-         8-22 words for pre-positioned cues like `במדרש פ' ויחי ש...`),
-      3. `step_summary_he` (authored conceptual summary).
-    """
-    views: list[str] = []
-    anc_raw = (exact_text or "").strip()
-    if len(extract_query_terms_for_fts(anc_raw)) >= 3:
-        views.append(expand_quote_for_matching(_AUTHOR_CUE_ACRONYMS_RE.sub(" ", anc_raw)).strip() or anc_raw)
-
-    ctx = (surrounding_context_he or "").strip()
-    if ctx:
-        ctx_clean = re.sub(r"\s+", " ", ctx)
-        anc_norm = re.sub(r"\s+", " ", anc_raw)
-        pos = ctx_clean.find(anc_norm) if anc_norm else -1
-        if pos < 0 and anc_norm:
-            # Fuzzy sub-anchor lookup (first 2 words or non-ellipsis slice)
-            anc_probe = anc_norm.strip(" .,:;")
-            for part in (anc_probe[:24], anc_probe[-24:]):
-                if len(part) >= 6:
-                    pos = ctx_clean.find(part)
-                    if pos >= 0:
-                        anc_norm = part
-                        break
-
-        anc_words_n = len(anc_norm.split())
-        anc_sq = anc_raw.replace("״", '"').replace("׳", "'")
-        has_post = any(m in anc_sq for m in _POST_CUE_MARKERS)
-        has_pre = any(m in anc_sq for m in _PRE_CUE_MARKERS)
-
-        if pos >= 0:
-            before_txt = ctx_clean[:pos].strip()
-            after_txt = ctx_clean[pos + len(anc_norm) :].strip()
-            before_words = before_txt.split()
-            after_words = after_txt.split()
-
-            def _trim_sentence_pre(words: list[str]) -> str:
-                seg = " ".join(words[-22:])
-                m_cut = list(re.finditer(r"[:.?!]\s+", seg))
-                if m_cut:
-                    tail = seg[m_cut[-1].end() :].strip()
-                    if len(tail.split()) >= 6:
-                        return tail
-                return " ".join(words[-16:])
-
-            def _trim_sentence_post(words: list[str]) -> str:
-                seg = " ".join(words[:22])
-                m_cut = re.search(r"[:.?!](?:\s|$)", seg)
-                if m_cut and len(seg[: m_cut.start()].split()) >= 6:
-                    return seg[: m_cut.start()].strip()
-                return " ".join(words[:16])
-
-            # Post-positioned cue (or short cue at end of clause): prioritize preceding clause
-            if (has_post or anc_words_n <= 5) and len(before_words) >= 4:
-                pre_clause = _trim_sentence_pre(before_words)
-                if len(extract_query_terms_for_fts(pre_clause)) >= 3:
-                    views.append(expand_piotrkow_contractions(pre_clause))
-            if (not has_post and (has_pre or len(before_words) < 4)) and len(after_words) >= 4:
-                post_clause = _trim_sentence_post(after_words)
-                if len(extract_query_terms_for_fts(post_clause)) >= 3:
-                    views.append(expand_piotrkow_contractions(post_clause))
-            if not views:
-                center_w = before_words[-10:] + anc_norm.split() + after_words[:10]
-                c_win = expand_piotrkow_contractions(_AUTHOR_CUE_ACRONYMS_RE.sub(" ", " ".join(center_w))).strip()
-                if len(extract_query_terms_for_fts(c_win)) >= 3:
-                    views.append(c_win)
-        elif len(ctx_clean.split()) >= 5:
-            views.append(expand_piotrkow_contractions(_AUTHOR_CUE_ACRONYMS_RE.sub(" ", ctx_clean)).strip())
-
-    step_clean = expand_piotrkow_contractions((step_summary_he or "").strip())
-    if step_clean and len(extract_query_terms_for_fts(step_clean)) >= 3:
-        views.append(step_clean)
-
-    deduped: list[str] = []
-    seen: set[str] = set()
-    for v in views:
-        vn = re.sub(r"\s+", " ", v).strip()
-        if vn and vn not in seen:
-            seen.add(vn)
-            deduped.append(vn)
-    return deduped[:3]
+    return cm.extract_directional_claim_window(exact_text, surrounding_context_he, step_summary_he)
 
 
 def compute_strict_overlap(quote_text: str, candidate_he: str) -> tuple[float, int, int]:
-    """
-    Compute localized sliding-window plene/acronym/Aramaic-normalized word overlap,
-    matched content word count, and starting character offset of best matching window.
-    """
-    q_expanded = expand_quote_for_matching(quote_text)
-    q_words = extract_content_words(q_expanded)
-    if len(q_words) < 2:
-        return 0.0, 0, 0
-    q_unique = list(dict.fromkeys(q_words))
-    q_set = set(q_unique)
-    q_aram_set = {czm.aramaic_stem_norm(w) for w in czm.norm_cons(q_expanded).split() if len(w) >= 2 and w not in czm.STOPWORDS_HE}
-
-    matched: list[tuple[int, int, int, str]] = []
-    for t_idx, m in enumerate(re.finditer(r"\S+", candidate_he or "")):
-        raw_tok = m.group(0)
-        c_tok = czm.norm_cons(raw_tok)
-        sk = czm.skeleton_vav_yod(c_tok)
-        ask = czm.aramaic_stem_norm(c_tok)
-        if sk in q_set:
-            matched.append((t_idx, m.start(), m.end(), sk))
-        elif ask in q_aram_set:
-            matched.append((t_idx, m.start(), m.end(), f"~{ask}"))
-
-    if not matched:
-        return 0.0, 0, 0
-
-    win_tokens = max(35, 3 * len(q_unique))
-    win_counts: dict[str, int] = {}
-    left = 0
-    best_hits = 0
-    best_span_char = (matched[0][1], matched[0][2])
-
-    for right, (r_idx, _rs, re_pos, r_sk) in enumerate(matched):
-        win_counts[r_sk] = win_counts.get(r_sk, 0) + 1
-        while (r_idx - matched[left][0]) > win_tokens:
-            l_sk = matched[left][3]
-            nxt = win_counts[l_sk] - 1
-            if nxt <= 0:
-                del win_counts[l_sk]
-            else:
-                win_counts[l_sk] = nxt
-            left += 1
-        cur_hits = len(win_counts)
-        if cur_hits > best_hits:
-            best_hits = cur_hits
-            best_span_char = (matched[left][1], re_pos)
-
-    min_cap = 2 if len(q_unique) == 2 else 3
-    if len(q_unique) < 3 and best_hits < 2:
-        return 0.0, best_hits, 0
-    word_ratio = min(1.0, best_hits / max(1, len(q_unique)))
-    ws = max(0, best_span_char[0] - 45)
-    we = min(len(candidate_he), best_span_char[1] + 55)
-    local_slice = candidate_he[ws:we]
-    cz_ov = czm.asymmetric_word_overlap(q_expanded, local_slice) if best_hits >= min(2, min_cap) else 0.0
-    if len(q_unique) < 3:
-        return cz_ov, best_hits, best_span_char[0]
-    return max(word_ratio, cz_ov), best_hits, best_span_char[0]
+    return cm.compute_strict_overlap(quote_text, candidate_he)
 
 
 def ensure_external_tables(conn: sqlite3.Connection) -> None:
@@ -997,11 +793,7 @@ _CROSS_WORK_HE_TO_SEFARIA: list[tuple[str, list[str]]] = [
 
 def parse_hebrew_gematria(tok: str) -> int | None:
     """Parse a Hebrew numeral string (`כ\"א`, `ל״ד`, `רס״ה`) to an integer in `1..1000`."""
-    s = re.sub(r"[^\u05D0-\u05EA]", "", (tok or "").strip())
-    if not s or len(s) > 6:
-        return None
-    val = sum(_GEM_VALUES.get(ch, 0) for ch in s)
-    return val if 0 < val <= 1000 else None
+    return hn.parse_hebrew_gematria(tok, max_val=1000)
 
 
 def _parse_he_locators(rest: str, *, is_talmud: bool = False) -> list[str]:
@@ -1071,269 +863,12 @@ _MIDRASH_PARSHA_CHAPTERS: dict[tuple[str, str], list[str]] = {
 
 
 def repair_malformed_sefaria_refs(display_ref_he: str, requested_refs: list[str] | None = None) -> list[str]:
-    """
-    Repair known malformed Sefaria refs (`Positive Commandments Commandments`,
-    missing commas on Kitvei HaAri nodes, Parsha-level Midrash Rabbah chapters,
-    and Arizal Likkutei Torah -> Sefer HaLikutim aliases).
-    """
-    repaired: list[str] = []
-    for raw in (requested_refs or []):
-        rr = (raw or "").strip()
-        if not rr or hrr.strip_external_ref_prefix(rr)[0] is not None:
-            continue
-        repaired.append(rr)
-        # Duplicate trailing word (`Sefer Mitzvot Gadol, Positive Commandments Commandments`)
-        dedup_tail = re.sub(r"\b([A-Za-z']+)\s+\1\b$", r"\1", rr)
-        if dedup_tail != rr:
-            repaired.append(dedup_tail)
-        # Missing comma after Kitvei HaAri book prefixes
-        for base in ("Sha'ar HaKavanot", "Sha'ar HaPesukim", "Pri Etz Chaim", "Sefer Mitzvot Gadol"):
-            if rr.startswith(base + " ") and not rr.startswith(base + ","):
-                tail = rr[len(base) + 1 :].strip()
-                if tail and not tail[0].isdigit():
-                    repaired.append(f"{base}, {tail}")
-                    if tail.startswith("Inyan "):
-                        repaired.append(f"{base}, Sermons on {tail.removeprefix('Inyan ').strip()}")
-                    if tail.startswith("Gate of "):
-                        repaired.append(f"{base}, {tail}")
-                    if base == "Sha'ar HaPesukim" and tail in ("Shmini", "Shemini"):
-                        repaired.append("Sha'ar HaPesukim, Leviticus, Shemini")
-                    if base == "Sha'ar HaPesukim" and tail in ("Shemot", "Exodus"):
-                        repaired.append("Sha'ar HaPesukim, Exodus")
-        # Midrash Rabbah Parsha -> chapter list (`Bereshit Rabbah, Vayechi` -> `Bereshit Rabbah 96..100`)
-        m_mr = re.match(r"^(Bereshit Rabbah),\s*(.+)$", rr)
-        if m_mr:
-            chaps = _MIDRASH_PARSHA_CHAPTERS.get((m_mr.group(1), m_mr.group(2).strip()), [])
-            for ch_num in chaps:
-                repaired.append(f"{m_mr.group(1)} {ch_num}")
-
-    disp_sq = _strip_quotes(display_ref_he)
-    if ("ליקוטי תורה" in disp_sq or "לקוטי תורה" in disp_sq) and ("ארי" in disp_sq or "ויטאל" in disp_sq):
-        repaired.extend(["Sefer HaLikutim", "Sha'ar HaPesukim", "Sha'ar HaKavanot"])
-    if "תחנון" in disp_sq:
-        repaired.extend(
-            [
-                "Siddur Ashkenaz, Weekday, Shacharit, Tachanun",
-                "Siddur Sefard, Weekday Shacharit, Tachanun",
-            ]
-        )
-    return list(dict.fromkeys(r for r in repaired if r))
+    return wm.repair_malformed_sefaria_refs(display_ref_he, requested_refs)
 
 
 def hebrew_display_to_sefaria_refs(display_ref_he: str, requested_refs: list[str] | None = None) -> list[str]:
     """Translate Hebrew citation display labels or Hebrew `requested_refs` into Sefaria English candidates."""
-    inputs = [display_ref_he] + [
-        rr for rr in (requested_refs or [])
-        if rr and hrr.strip_external_ref_prefix(rr)[0] is None and not re.search(r"[A-Za-z]", rr)
-    ]
-    out: list[str] = []
-
-    for raw in inputs:
-        s = (raw or "").replace("״", '"').replace("׳", "'").strip()
-        if not s:
-            continue
-        # Zohar Vol+Daf (`זוהר הקדוש ח"א דף ב' ע"ב`)
-        m_zd = re.match(r'^זוהר(?:\s+הקדוש)?\s+ח["\']?([אבג])\s+דף\s+([\u05D0-\u05EA\"\']+)\s*(?:ע["\']?([אב]))?$', s)
-        if m_zd:
-            vol = {"א": 1, "ב": 2, "ג": 3}[m_zd.group(1)]
-            dn = parse_hebrew_gematria(m_zd.group(2))
-            if dn:
-                sides = ["a" if m_zd.group(3) == "א" else "b"] if m_zd.group(3) else ["a", "b"]
-                for sd in sides:
-                    out.append(f"Zohar {vol}:{dn}{sd}")
-                    out.extend(ftr.zohar_daf_to_parsha_refs(vol, f"{dn}{sd}"))
-            continue
-
-        # Zohar Parsha (`זוהר הקדוש, שלח לך` / `וישלח ג':א'`)
-        m_zp = re.match(r'^זוהר\s+הקדוש,\s*(.+)$', s)
-        if m_zp:
-            tail = m_zp.group(1).strip()
-            if "מדרש הנעלם" in tail:
-                out.extend(["Zohar, Midrash HaNe'elam", "Zohar Chadash"])
-            else:
-                par_part, _, num_part = tail.partition(" ")
-                if tail in _HE_PARSHA_TO_EN:
-                    out.append(f"Zohar, {_HE_PARSHA_TO_EN[tail]}")
-                elif par_part in _HE_PARSHA_TO_EN:
-                    locs = _parse_he_locators(num_part)
-                    en_p = _HE_PARSHA_TO_EN[par_part]
-                    out.extend(f"Zohar, {en_p} {loc}" for loc in locs) if locs else out.append(f"Zohar, {en_p}")
-            continue
-
-        # Cross-work titles (`פירוש הרמ"ז`, `תפארת שלמה`, Maharal, Siddur, etc.)
-        matched_cross = False
-        for he_pref, srefs_c in _CROSS_WORK_HE_TO_SEFARIA:
-            if s == he_pref or s.startswith(he_pref + " ") or s.startswith(he_pref + ","):
-                matched_cross = True
-                rem = s[len(he_pref):].strip(" ,")
-                locs = _parse_he_locators(rem)
-                for base_sr in srefs_c:
-                    out.append(base_sr)
-                    if locs and not re.search(r"\d$", base_sr):
-                        for lc in locs:
-                            out.append(f"{base_sr} {lc}")
-                if "חובות הלבבות" in s and any(lc.startswith("5") for lc in locs):
-                    out.append("Duties of the Heart, Second Treatise on Examination 5")
-                if "השגות הרמב\"ן" in s:
-                    m_sh = re.search(r"שורש\s+([\u05D0-\u05EA\"\']+)", rem)
-                    if m_sh and parse_hebrew_gematria(m_sh.group(1)):
-                        out.append(f"Hasagot HaRamban on Sefer HaMitzvot, Shorashim {parse_hebrew_gematria(m_sh.group(1))}")
-                break
-        if matched_cross and "מהר\"ל" not in s:
-            pass
-
-        # Bach section + siman (`ב"ח, אורח חיים תר"ע`)
-        m_bach = re.match(r'^ב["\']?ח(?:,\s*|\s+)(.+)$', s)
-        if m_bach:
-            b_tail = m_bach.group(1).strip()
-            for ch_he, ch_en_list in (
-                ("אורח חיים", ("Bach, Orach Chayim", "Bach, Orach Chaim")),
-                ('או"ח', ("Bach, Orach Chayim", "Bach, Orach Chaim")),
-                ("יורה דעה", ("Bach, Yoreh De'ah",)),
-                ('יו"ד', ("Bach, Yoreh De'ah",)),
-                ("אבן העזר", ("Bach, Even HaEzer",)),
-                ('אה"ע', ("Bach, Even HaEzer",)),
-                ("חושן משפט", ("Bach, Choshen Mishpat",)),
-                ('חו"מ', ("Bach, Choshen Mishpat",)),
-            ):
-                if b_tail == ch_he or b_tail.startswith(ch_he + " ") or b_tail.startswith(ch_he + ","):
-                    b_locs = _parse_he_locators(b_tail[len(ch_he) :].strip(" ,"))
-                    for ch_en in ch_en_list:
-                        if b_locs:
-                            out.extend(f"{ch_en} {lc}" for lc in b_locs)
-                        out.append(ch_en)
-                    break
-
-        # Arizal Kitvei HaAri specific parsha & derush sections
-        if s.startswith("שער הפסוקים"):
-            rem_sp = s[len("שער הפסוקים") :].strip(" ,")
-            for lc in _parse_he_locators(rem_sp):
-                out.append(f"Sha'ar HaPesukim, Parashat {lc}")
-                if lc == "Shmini":
-                    out.append("Sha'ar HaPesukim, Parashat Shemini")
-                elif lc == "Shemini":
-                    out.append("Sha'ar HaPesukim, Parashat Shmini")
-                elif lc == "Ha'azinu":
-                    out.append("Sha'ar HaPesukim, Parashat Haazinu")
-        if s.startswith("שער הכוונות"):
-            if "ראש חודש" in s or 'ר"ח' in s:
-                out.extend(["Sha'ar HaKavanot, Sermons on Rosh Chodesh", "Sha'ar HaKavanot, Inyan Rosh Chodesh"])
-            if "חנוכה" in s:
-                out.append("Sha'ar HaKavanot, Sermons on Hanukkah")
-            if "קריאת שמע" in s or 'ק"ש' in s:
-                out.append("Sha'ar HaKavanot, Sermons on Intentions of the Shema Recitation")
-
-        # Midrash Rabbah (`ויקרא רבה ל״ד:ח׳`, `מדרש בראשית רבה, פרשת ויחי`, `שמות רבה, ויקהל`)
-        for mr_he, mr_en in _MIDRASH_RABBAH_HE_TO_EN.items():
-            if s == mr_he or s.startswith(mr_he + " ") or s.startswith(mr_he + ","):
-                rem = s[len(mr_he):].strip(" ,")
-                locs = _parse_he_locators(rem)
-                if locs:
-                    for lc in locs:
-                        out.append(f"{mr_en}, {lc}" if lc[0].isalpha() else f"{mr_en} {lc}")
-                        for ch_num in _MIDRASH_PARSHA_CHAPTERS.get((mr_en, lc), []):
-                            out.append(f"{mr_en} {ch_num}")
-                out.append(mr_en)
-
-        # Rambam Mishneh Torah (`רמב"ם, הלכות תמורה ד':י"ג`)
-        if s.startswith("רמב\"ם, "):
-            rem_r = s[len("רמב\"ם, "):].strip()
-            for hh_he, hh_en in _RAMBAM_HILCHOT_HE_TO_EN.items():
-                if rem_r == hh_he or rem_r.startswith(hh_he + " "):
-                    loc_r = _parse_he_locators(rem_r[len(hh_he):].strip())
-                    if loc_r:
-                        for lc in loc_r:
-                            out.append(f"{hh_en} {lc}")
-                    out.append(hh_en)
-
-        # Ramban on Torah (`רמב"ן על בראשית`, `רמב"ן על התורה, פרשת אמור`)
-        if s.startswith("רמב\"ן על "):
-            rem_rn = s[len("רמב\"ן על "):].strip()
-            if rem_rn.startswith("התורה"):
-                par_tok = rem_rn.split(",", 1)[1].strip() if "," in rem_rn else ""
-                for lc in _parse_he_locators(par_tok):
-                    if lc in ("Vaera", "Bo", "Beshalach", "Yitro", "Mishpatim", "Terumah", "Tetzaveh"):
-                        out.append(f"Ramban on Exodus")
-                    elif lc in ("Vayikra", "Tzav", "Shmini", "Tazria", "Metzora", "Achrei Mot", "Kedoshim", "Emor"):
-                        out.append(f"Ramban on Leviticus")
-            else:
-                for bk_he, bk_en in _HE_TANACH_TO_EN.items():
-                    if rem_rn == bk_he or rem_rn.startswith(bk_he + " "):
-                        locs = _parse_he_locators(rem_rn[len(bk_he):].strip())
-                        out.extend(f"Ramban on {bk_en} {lc}" for lc in locs) if locs else out.append(f"Ramban on {bk_en}")
-
-        # Rashi on Tanach or Talmud (`רש"י על בראשית מ"ח:כ"ב`, `רש"י, מסכת שבת`)
-        m_rashi = re.match(r'^(?:פירוש\s+)?רש"י(?:,\s*(?:מסכת\s+)?|\s+על\s+)(.+)$', s)
-        if m_rashi:
-            target_r = m_rashi.group(1).strip()
-            for tr_he, tr_en in _HE_BAVLI_TO_EN.items():
-                if target_r == tr_he or target_r.startswith(tr_he + " "):
-                    locs = _parse_he_locators(target_r[len(tr_he):].strip(), is_talmud=True)
-                    out.extend(f"Rashi on {tr_en} {lc}" for lc in locs) if locs else out.append(f"Rashi on {tr_en}")
-            for bk_he, bk_en in _HE_TANACH_TO_EN.items():
-                if target_r == bk_he or target_r.startswith(bk_he + " ") or target_r.startswith(bk_he + ","):
-                    rem_b = target_r[len(bk_he):].strip(" ,")
-                    locs = _parse_he_locators(rem_b)
-                    for lc in locs:
-                        if lc and lc[0].isdigit():
-                            out.append(f"Rashi on {bk_en} {lc}")
-                    out.append(f"Rashi on {bk_en}")
-
-        # Midrash Tanchuma (`מדרש תנחומא, פנחס`, `מדרש תנחומא, האזינו ח'`)
-        m_tan = re.match(r'^(?:מדרש\s+)?תנחומא,\s*(.+)$', s)
-        if m_tan:
-            t_tail = m_tan.group(1).strip()
-            p_part, _, n_part = t_tail.partition(" ")
-            en_p = _HE_PARSHA_TO_EN.get(t_tail) or _HE_PARSHA_TO_EN.get(p_part)
-            if en_p:
-                locs = _parse_he_locators(n_part)
-                out.extend(f"Midrash Tanchuma, {en_p} {lc}" for lc in locs) if locs else out.append(f"Midrash Tanchuma, {en_p}")
-                if en_p == "Ha'azinu":
-                    out.extend(f"Midrash Tanchuma, Haazinu {lc}" for lc in locs) if locs else out.append("Midrash Tanchuma, Haazinu")
-
-        # Bavli / Yerushalmi tractates (`תלמוד בבלי, עבודה זרה כ"ח ע"ב`, `תלמוד ירושלמי, פסחים פ"ו ה"א`, `יומא כ"ח ע"ב`)
-        m_yr = re.match(r'^תלמוד ירושלמי,\s*(?:מסכת\s+)?(.+)$', s)
-        if m_yr:
-            rem_y = m_yr.group(1).strip()
-            for tr_he, tr_en in _HE_BAVLI_TO_EN.items():
-                if rem_y == tr_he or rem_y.startswith(tr_he + " "):
-                    locs = _parse_he_locators(rem_y[len(tr_he):].strip())
-                    out.extend(f"Jerusalem Talmud {tr_en} {lc}" for lc in locs) if locs else out.append(f"Jerusalem Talmud {tr_en}")
-        else:
-            bav_tail = re.sub(r'^תלמוד בבלי,\s*(?:מסכת\s+)?', "", s).strip()
-            for tr_he, tr_en in _HE_BAVLI_TO_EN.items():
-                if bav_tail == tr_he or bav_tail.startswith(tr_he + " "):
-                    locs = _parse_he_locators(bav_tail[len(tr_he):].strip(), is_talmud=True)
-                    out.extend(f"{tr_en} {lc}" for lc in locs) if locs else out.append(tr_en)
-                    break
-
-        # Bavli commentaries (`מהרש"א, חידושי אגדות שבת כ"ג ע"ב`, `חידושי הר"ן על שבת כ"ב ע"ב`, `פני יהושע על שבת כ"א ע"ב`)
-        for c_pat, c_en_pref in (
-            (r'^מהרש"א,\s*(?:חידושי|חדושי)\s+אגדות\s+(.+)$', "Chiddushei Agadot on "),
-            (r'^(?:חידושי|חדושי)\s+אגדות\s+(?:על\s+)?(.+)$', "Chiddushei Agadot on "),
-            (r'^תוספות\s+על\s+(.+)$', "Tosafot on "),
-            (r'^פני יהושע\s+על\s+(.+)$', "Pnei Yehoshua on "),
-            (r'^חידושי הר"ן\s+על\s+(.+)$', "Chiddushei HaRan on "),
-            (r'^ריטב"א\s+על\s+(.+)$', "Ritva on "),
-            (r'^מלחמת השם\s+על\s+(.+)$', "Milchemet Hashem on "),
-        ):
-            m_cm = re.match(c_pat, s)
-            if m_cm:
-                rem_c = m_cm.group(1).strip().removeprefix("מסכת ").strip()
-                for tr_he, tr_en in _HE_BAVLI_TO_EN.items():
-                    if rem_c == tr_he or rem_c.startswith(tr_he + " "):
-                        locs = _parse_he_locators(rem_c[len(tr_he):].strip(), is_talmud=True)
-                        out.extend(f"{c_en_pref}{tr_en} {lc}" for lc in locs) if locs else out.append(f"{c_en_pref}{tr_en}")
-                        break
-
-    for cand in repair_malformed_sefaria_refs(display_ref_he, requested_refs):
-        if cand not in out:
-            out.append(cand)
-
-    expanded: list[str] = []
-    for cand in out:
-        expanded.extend(ftr.ref_aliases(cand))
-    return list(dict.fromkeys(x for x in expanded if x))
+    return wm.hebrew_display_to_sefaria_refs(display_ref_he, requested_refs)
 
 
 def is_work_consistent(
@@ -1344,199 +879,8 @@ def is_work_consistent(
     cand_cat: str,
     cand_provider: str,
 ) -> tuple[bool, bool]:
-    """
-    Validate that candidate source genuinely belongs to the cited work/tradition.
-    Returns `(is_consistent, requires_extra_strict_threshold)`.
-    Never allow unrelated books or Chassidic works to hijack Rishonim/Zohar/Oral citations.
-    """
-    disp_norm = _norm_for_work_check(display_ref_he)
-    cand_ref_l = _norm_for_work_check(cand_ref)
-    cand_work_l = _norm_for_work_check(cand_work_he)
-    cand_ref_sq = _strip_quotes(cand_ref)
-    cand_work_sq = _strip_quotes(cand_work_he)
-    disp_sq = _strip_quotes(display_ref_he)
-    req_all = " ".join(_norm_for_work_check(r) for r in requested_refs)
-
-    # 1. Oral / family Chassidic traditions: NEVER promote from an unrelated sefer!
-    for ow in ORAL_FAMILY_WORKS:
-        ow_n = _norm_for_work_check(ow)
-        if disp_norm == ow_n or disp_norm.startswith(ow_n + " ") or disp_norm.startswith(ow_n + " ("):
-            if ow_n in cand_work_l or ow_n in cand_ref_l:
-                return True, True
-            if "אבני נזר" in ow_n and ("avnei nezer" in cand_ref_l or "אגלי טל" in cand_work_l):
-                return True, True
-            return False, True
-
-    # 2. Zohar refs must stay within Zohar / Zohar Chadash (never fall back to Tikkunei Zohar unless requested)
-    if "תיקוני" in disp_norm or "tikkunei" in req_all:
-        if "tikkunei" in cand_ref_l or "תיקוני" in cand_work_l:
-            return True, False
-        return False, False
-    if "זוהר" in disp_norm or "zohar" in req_all:
-        if "tikkunei" in cand_ref_l or "תיקוני" in cand_work_l:
-            return False, False
-        if "zohar" in cand_ref_l or "זוהר" in cand_work_l:
-            return True, False
-        return False, False
-
-    # 2b. Anti-collision guard: Likkutei Torah of the Arizal must never match Alter Rebbe (Chabad) Likkutei Torah.
-    if ("ליקוטי תורה" in disp_sq or "לקוטי תורה" in disp_sq) and ("ארי" in disp_sq or "ויטאל" in disp_sq):
-        if any(k in cand_work_sq or k in cand_ref_sq for k in ("שניאור", "אדמור הזקן", "alter rebbe", "בעל התניא")):
-            return False, False
-        if cand_ref_l.startswith("likkutei torah,") and not any(k in cand_work_sq for k in ("ארי", "ויטאל")):
-            return False, False
-
-    # 2c. Explicit ב"ח (Bayit Chadash) guard: never match 2-char stripped "בח" against "בחיי" or "מבחר",
-    #     nor substring "bach" inside "Yishtabach" / "BaChodesh".
-    is_bach_query = (
-        'ב"ח' in disp_norm
-        or "בית חדש" in disp_sq
-        or "bayit chadash" in req_all
-        or bool(re.search(r"(?:^|[^a-z])bach(?:[^a-z]|$)", req_all))
-        or disp_sq == "בח"
-        or disp_sq.startswith("בח ")
-    )
-    if is_bach_query:
-        if any(neg in cand_ref_l or neg in cand_work_sq for neg in ("bahya", "rabbeinu bahya", "רבינו בחיי", "בחיי", "mivchar", "מבחר")):
-            return False, False
-        is_bach_cand = (
-            'ב"ח' in cand_work_l
-            or 'ב"ח' in cand_ref_l
-            or "בית חדש" in cand_work_sq
-            or "bayit chadash" in cand_ref_l
-            or "bayit chadash" in cand_work_l
-            or bool(re.search(r"(?:^|[^a-z])bach(?:[^a-z]|$)", cand_ref_l))
-            or bool(re.search(r"(?:^|[^a-z])bach(?:[^a-z]|$)", cand_work_l))
-        )
-        return is_bach_cand, False
-
-    # 2d. Maharal explicit guard (must accept SQLite category 'maharal', Gur Aryeh, Ohr Chadash, Derech Chaim, Chidushei Agadot Maharal)
-    is_maharal_query = (
-        "מהרל" in disp_sq
-        or any(
-            k in disp_norm or k in req_all
-            for k in (
-                'מהר"ל', "maharal", "נר מצוה", "ner mitzvah", "נצח ישראל", "netzach yisrael",
-                "תפארת ישראל", "tiferet yisrael", "גבורות ה'", "gevurot hashem",
-                "נתיבות עולם", "netivot olam", "גור אריה", "gur aryeh",
-                "באר הגולה", "be'er hagolah", "אור חדש", "ohr chadash", "or chadash",
-                "דרך חיים", "derech chaim", "derekh chayyim",
-            )
-        )
-    )
-    if is_maharal_query:
-        if cand_cat == "maharal":
-            return True, False
-        if ("אגדות" in cand_work_sq or "agadot" in cand_ref_l or "aggadot" in cand_ref_l) and not (
-            "מהרל" in cand_work_sq or "מהרל" in cand_ref_sq or "maharal" in cand_ref_l
-        ):
-            return False, False
-        is_maharal_cand = any(
-            tp in cand_ref_l or tp in cand_work_l or _strip_quotes(tp) in cand_ref_sq or _strip_quotes(tp) in cand_work_sq
-            for tp in (
-                "maharal", 'מהר"ל', "מהרל", "נר מצוה", "ner mitzvah", "נצח ישראל", "netzach yisrael",
-                "תפארת ישראל", "tiferet yisrael", "גבורות", "gevurot", "נתיבות עולם", "netivot olam",
-                "גור אריה", "gur aryeh", "דרך חיים", "derech chaim", "derekh chayyim",
-                "באר הגולה", "be'er hagolah", "אור חדש", "ohr chadash", "or chadash",
-                "דרשות מהר", "drashot maharal", "דרוש על התורה", "derush al hatorah",
-                "דרשת שבת הגדול", "derashat shabbat hagadol", "חידושי אגדות למהר",
-            )
-        )
-        return is_maharal_cand, False
-
-    # 3. Specific compound works (MUST precede general author tokens like רמב"ם, רמב"ן, רש"י!)
-    specific_markers: list[tuple[tuple[str, ...], tuple[str, ...]]] = [
-        (('פירוש רש"י על בראשית רבה',), ("rashi on bereishit rabbah", "rashi on bereshit rabbah", 'רש"י על בראשית רבה', "רשי על בראשית רבה")),
-        (('פירוש הרמב"ן על שיר השירים',), ("ezra ben solomon on song of songs", "עזרא בן שלמה", "song of songs", "שיר השירים")),
-        (('השגות הרמב"ן',), ("hasagot haramban", "השגות הרמבן", "השגות הרמב\"ן")),
-        (("אגרות הרמב\"ם", "אגרות הרמבם"), ("iggerot harambam", "teshuvot harambam", "אגרות הרמבם", 'אגרות הרמב"ם', "שו\"ת הרמב\"ם")),
-        (('פירוש הרמ"ז', "הרמ\"ז על הזוהר", "פירוש הרמז"), ("mikdash melekh", "ramaz", "מקדש מלך", "רמז", 'רמ"ז')),
-        (("מאמר קדמונים",), ("mivchar hapeninim", "מבחר הפנינים", "מאמר קדמונים")),
-        (("תוספות", "tosafot"), ("tosafot", "תוספות")),
-        (('מהרש"א', "maharsha", "חדושי אגדות", "חידושי אגדות", "חדושי הלכות"), ("maharsha", "chidushei agadot", "chiddushei agadot", "chiddushei halachot", 'מהרש"א', "חדושי אגדות", "חידושי אגדות", "חדושי הלכות")),
-        (("פני יהושע", "pnei yehoshua", "penei yehoshua"), ("pnei yehoshua", "penei yehoshua", "פני יהושע")),
-        (('הר"ן', "chiddushei haran", "haran"), ("chiddushei haran", "haran", "ran on ", "חידושי הרן", 'חידושי הר"ן', 'הר"ן', 'ר"ן', "דרשות הרן")),
-        (('ריטב"א', "הריטבא", "ritva"), ("ritva", 'ריטב"א', "ריטבא", "הריטבא")),
-        (("מלחמת השם", "milchamot", "milchemet"), ("milchemet", "milchamot", "מלחמת")),
-        (('רש"י', "rashi"), ("rashi", "רשי", 'רש"י')),
-        (('רמב"ם', "mishneh torah"), ("mishneh torah", "רמבם", 'רמב"ם')),
-        (('רמב"ן', "ramban"), ("ramban", "רמבן", 'רמב"ן')),
-        (("בעל הטורים", "ba'al haturim", "baal haturim"), ("ba'al haturim", "baal haturim", "בעל הטורים")),
-        (("חובות הלבבות", "duties of the heart"), ("duties of the heart", "chovot halevavot", "חובות הלבבות")),
-        (('סמ"ג', "ספר מצוות גדול", "sefer mitzvot gadol"), ("sefer mitzvot gadol", "סמג", 'סמ"ג', "ספר מצוות גדול")),
-        (("ספר העיטור", "ittur"), ("ittur", "העיטור")),
-        (("דרישה", "derishah", "drisha"), ("derishah", "drisha", "דרישה")),
-        (("שאגת אריה", "sha'agat aryeh"), ("sha'agat aryeh", "שאגת אריה")),
-        (('רשב"א', "rashba"), ("rashba", "רשבא", 'רשב"א')),
-        (('מהר"י וייל', "mahari weil"), ("mahari weil", 'מהר"י וייל')),
-        (("ספר יוסיפון", "יוסיפון", "yosippon"), ("yosippon", "יוסיפון")),
-        (("תפארת שלמה", "tiferet shlomo"), ("tiferet shlomo", "תפארת שלמה")),
-        (('חידושי הרי"ם', "chiddushei harim"), ("chiddushei harim", "חידושי הרים", 'חידושי הרי"ם')),
-        (("פנים יפות", "panim yafot"), ("panim yafot", "פנים יפות")),
-        (("עבודת ישראל", "avodat yisrael"), ("avodat yisrael", "עבודת ישראל")),
-        (("אור תורה", "ohr torah"), ("ohr torah", "אור תורה")),
-        (("מכילתא", "mekhilta"), ("mekhilta", "מכילתא")),
-        (("ספרא", "sifra"), ("sifra", "ספרא")),
-        (("פסיקתא", "pesikta"), ("pesikta", "פסיקתא")),
-        (("תנחומא", "tanchuma"), ("tanchuma", "תנחומא")),
-        (("אוצר מדרשים", "otzar midrashim"), ("otzar midrashim", "אוצר מדרשים")),
-        (("שער הכוונות", "sha'ar hakavanot"), ("sha'ar hakavanot", "שער הכוונות")),
-        (("שער הפסוקים", "sha'ar hapesukim"), ("sha'ar hapesukim", "שער הפסוקים")),
-        (("פרי עץ חיים", "pri etz chaim"), ("pri etz chaim", "פרי עץ חיים")),
-        (("ליקוטי תורה להאריז", "לקוטי תורה להאריז"), ("likkutei torah", "ליקוטי תורה", "לקוטי תורה", "sefer halikutim", "ספר הליקוטים", "sha'ar", "שער")),
-        (("שערי אורה", "sha'arei orah", "shaarei orah"), ("sha'arei orah", "shaarei orah", "שערי אורה")),
-        (("עשרה מאמרות",), ("asarah maamarot", "עשרה מאמרות")),
-        (("חקור דין",), ("chikur din", "חקור דין")),
-        (("מגלה עמוקות", "megalleh amukkot"), ("megalleh amukkot", "מגלה עמוקות")),
-        (("תעלומות חכמה", "taalumot chokhmah"), ("taalumot", "תעלומות")),
-        (("הגדה של פסח", "pesach haggadah"), ("haggadah", "הגדה")),
-        (("מחזור", "machzor"), ("machzor", "מחזור", "siddur", "סידור")),
-        (("מעוז צור", "ma'oz tzur", "maoz tzur"), ("ma'oz tzur", "maoz tzur", "מעוז צור")),
-        (("לכה דודי", "lekha dodi"), ("lekha dodi", "לכה דודי")),
-        (("יום ליבשה",), ("יום ליבשה", "yabasha")),
-        (("מוסף לשבת שקלים", "שבת שקלים"), ("שבת שקלים", "גדי קישור", "שקלים", "קליר", "shekalim", "kalir")),
-        (("זמירות שבת", "מה ידידות"), ("zemirot", "זמירות", "מה ידידות", "yedidut", "siddur", "סידור")),
-        (("על הנסים", "al hanissim", "מודים"), ("thanksgiving", "al hanissim", "על הנסים", "על הניסים", "siddur", "סידור")),
-        (("הלל", "hallel"), ("hallel", "הלל", "psalms", "תהלים", "siddur")),
-        (("תחנון", "tachanun"), ("tachanun", "תחנון", "siddur", "סידור")),
-        (("מוסף", "musaf"), ("musaf", "מוסף", "siddur", "סידור")),
-        (("ברכת המזון", "birkat hamazon", "brachot achronot", "על המחיה"), ("birkat hamazon", "brachot achronot", "ברכת המזון", "מעין שלוש", "על המחיה", "siddur")),
-        (("הנרות הללו", "hanerot halalu"), ("hanerot", "הנרות הללו", "siddur")),
-        (('מהר"ל', "נר מצוה", "נצח ישראל", "תפארת ישראל", "גבורות ה'", "נתיבות עולם"), ("maharal", "ner mitzvah", "netzach yisrael", "tiferet yisrael", "gevurot hashem", "netivot olam", "derekh chayyim", "be'er hagolah", "or chadash", "מהרל", 'מהר"ל', "נר מצוה", "נצח ישראל", "תפארת ישראל", "גבורות", "נתיבות עולם")),
-        (("ספר המדות לאריסטו", "אריסטו"), ("aristotle", "nicomachean", "המדות לאריסטו")),
-        (('שולחן ערוך האר"י', 'שלחן ערוך האר"י'), ('שולחן ערוך האר"י', 'שלחן ערוך האר"י', "shulchan arukh haari")),
-        (('סידור האר"י',), ('סידור האר"י', "siddur haari")),
-        (('כוונת המקוה להאר"י',), ("כוונת המקוה", "sha'ar hakavanot", "פרי עץ חיים")),
-        (('טעמי המצות להרדב"ז', 'מצודת דוד להרדב"ז'), ('רדב"ז', "radbaz", "metzudat david")),
-    ]
-    for src_pats, tgt_pats in specific_markers:
-        if any(p in disp_norm or p in req_all or _strip_quotes(p) in disp_sq for p in src_pats):
-            if any(
-                tp in cand_ref_l or tp in cand_work_l or _strip_quotes(tp) in cand_ref_sq or _strip_quotes(tp) in cand_work_sq
-                for tp in tgt_pats
-            ):
-                return True, False
-            return False, False
-
-    # 4. Generic category scoping (prevent Bavli/Midrash/Arizal generic refs from matching wrong categories)
-    if "תלמוד בבלי" in disp_norm:
-        return cand_provider == "sefaria" and cand_cat in ("bavli", "talmud"), True
-    if any(g in disp_norm for g in ("מדרש רבה", 'מדרש חז"ל', "מדרש אגדה")) or disp_norm == "מדרש":
-        is_midrash = (cand_provider == "sefaria" and cand_cat in ("midrash", "midrash_aggadah", "midrash_halacha")) or any(
-            k in cand_ref_l or k in cand_work_l for k in ("rabbah", "tanchuma", "pesikta", "yalkut", "רבה", "מדרש", "תנחומא")
-        )
-        return is_midrash, True
-    if any(g in disp_sq for g in ("כתבי האריזל", "כתבי הארי")) or disp_sq == "הארי":
-        is_ari = any(k in cand_ref_l or k in cand_work_sq for k in ("sha'ar", "etz chaim", "pri etz chaim", "likkutei torah", "שער ", "עץ חיים", "לקוטי תורה", "ליקוטי תורה", "ארי"))
-        return is_ari, True
-    if any(g in disp_norm for g in ('דברי חז"ל', "ספרי קבלה", "ספרי חסידות", "סידורים")):
-        return True, True
-
-    # Fallback: check at least one content token of work title appears in cand_work_he or cand_ref
-    w_tokens = [w for w in re.findall(r"[\u05D0-\u05EA]{3,}", disp_sq) if w not in ("על", "ספר", "פירוש", "הלכות", "פרשת", "מדרש")]
-    if w_tokens and any(wt in cand_work_sq or wt in cand_ref_sq for wt in w_tokens[:2]):
-        return True, False
-    return False, False
+    """Validate that candidate source genuinely belongs to the cited work/tradition."""
+    return wm.is_work_consistent(display_ref_he, requested_refs, cand_ref, cand_work_he, cand_cat, cand_provider)
 
 
 def legacy_resolved_path(run_dir: Path | None = None) -> Path | None:
@@ -3501,60 +2845,7 @@ class LocalMultiProviderMatcher:
         return scored_out
 
     def _center_excerpt(self, raw_he: str, quote_text: str, max_len: int = 560, anchor_char_pos: int | None = None) -> str:
-        txt = clean_he(raw_he)
-        if len(txt) <= max_len:
-            return txt
-        if anchor_char_pos is not None and anchor_char_pos > 0:
-            best_pos = max(0, min(anchor_char_pos - 70, len(txt) - max_len))
-        else:
-            q_exp = expand_quote_for_matching(quote_text)
-            q_norm_toks = [w for w in czm.norm_cons(q_exp).split() if len(w) >= 2 and w not in czm.STOPWORDS_HE]
-            q_words = [czm.skeleton_vav_yod(w) for w in q_norm_toks]
-            q_cores = {_core_hebrew_stem(w) for w in q_norm_toks if len(_core_hebrew_stem(w)) >= 3}
-            if not q_words and not q_cores:
-                return txt[:max_len]
-            q_bi = [f"{q_words[i]} {q_words[i + 1]}" for i in range(len(q_words) - 1)]
-            q_set = set(q_words)
-            best_pos = 0
-            best_score = -1
-            seen_buckets: set[int] = set()
-            for m in re.finditer(r"\S+", txt):
-                pos_c = m.start()
-                raw_tok = m.group(0)
-                w_norm = czm.norm_cons(raw_tok)
-                w_c = czm.skeleton_vav_yod(w_norm)
-                w_core = _core_hebrew_stem(w_norm)
-                if w_c not in q_set and (not w_core or w_core not in q_cores):
-                    continue
-                cand_s = max(0, min(pos_c - 60, len(txt) - max_len))
-                bucket = cand_s // 80
-                if bucket in seen_buckets:
-                    continue
-                seen_buckets.add(bucket)
-                win_cons = czm.norm_cons(txt[cand_s : cand_s + max_len])
-                win_toks = win_cons.split()
-                win_skel_set = {czm.skeleton_vav_yod(wt) for wt in win_toks}
-                win_skel = " ".join(czm.skeleton_vav_yod(wt) for wt in win_toks)
-                win_cores = {_core_hebrew_stem(wt) for wt in win_toks if len(wt) >= 3}
-                score = (
-                    3 * sum(1 for bg in q_bi if bg in win_skel)
-                    + 2 * len(q_set & win_skel_set)
-                    + len(q_cores & win_cores)
-                )
-                if score > best_score:
-                    best_score = score
-                    best_pos = cand_s
-        if best_pos > 0:
-            sp = txt.rfind(" ", 0, best_pos)
-            best_pos = (sp + 1) if sp >= 0 else best_pos
-        sl = txt[best_pos : best_pos + max_len]
-        if best_pos + max_len < len(txt):
-            sp_e = sl.rfind(" ")
-            if sp_e > max_len // 2:
-                sl = sl[:sp_e]
-        pre = "..." if best_pos > 0 else ""
-        suf = "..." if (best_pos + len(sl)) < len(txt) else ""
-        return f"{pre}{sl.strip()}{suf}".strip()
+        return hn.center_excerpt(raw_he, quote_text, max_len=max_len, anchor_char_pos=anchor_char_pos)
 
     def resolve(
         self,

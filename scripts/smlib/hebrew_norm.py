@@ -1,0 +1,526 @@
+"""Unified Rabbinic/Chassidic Hebrew & Aramaic text normalization, abbreviation expansion,
+orthographic/morphological stemming, gematria, and excerpt centering.
+
+Pure Python stdlib. Loads canonical linguistic tables from `web/matching-lexicon.json`
+so Python retrieval/indexing/validation and frontend JS search share one lexicon.
+Built on top of `smlib.hebrew_text` (maqaf/paseq/sof-pasuq safe).
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from functools import lru_cache
+from pathlib import Path
+from typing import Any, Iterable
+
+from .hebrew_text import clean_he, norm_search_consonants, strip_diacritics
+
+__all__ = [
+    "LEXICON_PATH",
+    "FINAL_LETTER_TRANS",
+    "STOPWORDS_HE",
+    "STOPWORDS_SKEL",
+    "ARAMAIC_STOPWORDS_SKEL",
+    "load_matching_lexicon",
+    "norm_quotes",
+    "fold_final_letters",
+    "expand_piotrkow_contractions",
+    "expand_search_abbreviations",
+    "norm_search_text",
+    "skeleton_vav_yod",
+    "strip_proclitics",
+    "core_hebrew_stem",
+    "aramaic_stem_norm",
+    "aramaic_skeleton",
+    "stem_hebrew_word",
+    "tokenize_hebrew",
+    "parse_hebrew_gematria",
+    "int_to_hebrew_gematria",
+    "center_excerpt",
+]
+
+ROOT = Path(__file__).resolve().parents[2]
+LEXICON_PATH = ROOT / "web" / "matching-lexicon.json"
+
+NON_HEB_RE = re.compile(r"[^\u05D0-\u05EA\s]")
+_INTERNAL_VAV_YOD_RE = re.compile(r"(?<=[\u05D0-\u05EA])[וי](?=[\u05D0-\u05EA])")
+_WS_RE = re.compile(r"\s+")
+
+FINAL_LETTER_TRANS = str.maketrans({"ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ"})
+
+_GEM_VALUES: dict[str, int] = {
+    "א": 1, "ב": 2, "ג": 3, "ד": 4, "ה": 5, "ו": 6, "ז": 7, "ח": 8, "ט": 9,
+    "י": 10, "כ": 20, "ך": 20, "ל": 30, "מ": 40, "ם": 40, "נ": 50, "ן": 50,
+    "ס": 60, "ע": 70, "פ": 80, "ף": 80, "צ": 90, "ץ": 90,
+    "ק": 100, "ר": 200, "ש": 300, "ת": 400,
+}
+
+_GEM_FORMAT_VALS: tuple[tuple[int, str], ...] = (
+    (400, "ת"), (300, "ש"), (200, "ר"), (100, "ק"),
+    (90, "צ"), (80, "פ"), (70, "ע"), (60, "ס"), (50, "נ"),
+    (40, "מ"), (30, "ל"), (20, "כ"), (10, "י"),
+    (9, "ט"), (8, "ח"), (7, "ז"), (6, "ו"), (5, "ה"),
+    (4, "ד"), (3, "ג"), (2, "ב"), (1, "א"),
+)
+
+_DEFAULT_STOPWORDS: frozenset[str] = frozenset({
+    "את", "של", "על", "אל", "כי", "אם", "או", "גם", "רק", "כל", "לא", "אין",
+    "יש", "הוא", "היא", "הם", "הן", "היה", "הי'", "להיות", "כמו", "כן", "אבל",
+    "אך", "עוד", "מה", "מי", "אשר", "בו", "בה", "לו", "לה", "לפי", "ענין",
+    "דבר", "הנה", "נראה", "וכו", "וכו'", "וגו", "וגו'", "אמר", "כתיב", "דכתיב", "שנאמר",
+})
+
+
+@lru_cache(maxsize=4)
+def _load_lexicon_cached(resolved_path: str) -> dict[str, Any]:
+    p = Path(resolved_path)
+    if not p.exists():
+        return {}
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def load_matching_lexicon(path: Path | None = None) -> dict[str, Any]:
+    """Load the canonical cross-language matching lexicon (`web/matching-lexicon.json`)."""
+    p = path if path is not None else LEXICON_PATH
+    return _load_lexicon_cached(str(p.resolve()))
+
+
+def norm_quotes(text: str | None) -> str:
+    """Normalize Hebrew gershayim/geresh and doubled ASCII apostrophes to ASCII quotes."""
+    if not text:
+        return ""
+    return text.replace("״", '"').replace("''", '"').replace("׳", "'")
+
+
+def fold_final_letters(text: str | None) -> str:
+    """Map Hebrew final letters (ךםןףץ) to their medial forms (כמנפצ)."""
+    return (text or "").translate(FINAL_LETTER_TRANS)
+
+
+@lru_cache(maxsize=1)
+def _compiled_maps() -> dict[str, Any]:
+    lex = load_matching_lexicon()
+    div_map: dict[str, str] = dict(lex.get("divine_name_tokens") or {
+        "אלקים": "אלהים", "אלוקים": "אלהים", "ה'": "יהוה", "ה׳": "יהוה",
+    })
+    piot_map: dict[str, str] = {
+        norm_quotes(k): v for k, v in (lex.get("piotrkow_contractions") or {}).items()
+    }
+    abbr_map: dict[str, str] = {
+        norm_quotes(k): v for k, v in (lex.get("search_abbreviations") or {}).items()
+    }
+    aram_map: dict[str, str] = dict(lex.get("aramaic_hebrew_equivalents") or {})
+    stop_raw = set(lex.get("stopwords_he") or _DEFAULT_STOPWORDS)
+    stop_cons: set[str] = set()
+    for sw in stop_raw:
+        stop_cons.add(sw)
+        c = re.sub(r"[^\u05D0-\u05EA]", "", norm_search_consonants(sw))
+        if c:
+            stop_cons.add(c)
+    intro_phrases = tuple(sorted((norm_quotes(p) for p in (lex.get("intro_strip_phrases") or ())), key=len, reverse=True))
+
+    # Build compiled longest-first token patterns (safe Hebrew word boundaries)
+    piot_sorted = sorted(piot_map.keys(), key=len, reverse=True)
+    piot_re = (
+        re.compile(
+            r"(?<![\u05D0-\u05EA])(" + "|".join(re.escape(k) for k in piot_sorted) + r")(?![\u05D0-\u05EA])"
+        )
+        if piot_sorted
+        else None
+    )
+
+    abbr_sorted = sorted(abbr_map.keys(), key=len, reverse=True)
+    abbr_re = (
+        re.compile(
+            r"(?<![\u05D0-\u05EA\"'])(" + "|".join(re.escape(k) for k in abbr_sorted) + r")(?![\u05D0-\u05EA\"'])"
+        )
+        if abbr_sorted
+        else None
+    )
+
+    # Divine-name boundary regex preserving `אלקים` -> `אלהים` and `ה'` -> `יהוה`
+    div_norm_map = {norm_quotes(k): v for k, v in div_map.items()}
+    div_sorted = sorted(div_norm_map.keys(), key=len, reverse=True)
+    div_re = (
+        re.compile(
+            r"(?<![\u05D0-\u05EA])(" + "|".join(re.escape(k) for k in div_sorted) + r")(?![\u05D0-\u05EA\"'])"
+        )
+        if div_sorted
+        else None
+    )
+
+    return {
+        "div_map": div_norm_map,
+        "div_re": div_re,
+        "piot_map": piot_map,
+        "piot_re": piot_re,
+        "abbr_map": abbr_map,
+        "abbr_re": abbr_re,
+        "aram_map": aram_map,
+        "stopwords": frozenset(stop_cons),
+        "intro_phrases": intro_phrases,
+    }
+
+
+def _init_stopword_sets() -> tuple[frozenset[str], frozenset[str], frozenset[str]]:
+    sw = _compiled_maps()["stopwords"]
+    skel = frozenset(_INTERNAL_VAV_YOD_RE.sub("", w) if len(w) >= 3 else w for w in sw)
+    return sw, skel, frozenset()
+
+
+STOPWORDS_HE: frozenset[str] = _compiled_maps()["stopwords"]
+STOPWORDS_SKEL: frozenset[str] = frozenset(
+    _INTERNAL_VAV_YOD_RE.sub("", w) if len(w) >= 3 else w for w in STOPWORDS_HE
+)
+
+
+def expand_piotrkow_contractions(text: str | None) -> str:
+    """Expand Piotrkow printed geresh contractions (e.g. `הי'`, `שיהי'`, `אפי'`, `בחי'`)."""
+    s = norm_quotes(text)
+    if not s:
+        return ""
+    cm = _compiled_maps()
+    pat = cm["piot_re"]
+    if pat is None:
+        return s
+    mp = cm["piot_map"]
+    return pat.sub(lambda m: mp.get(m.group(1), m.group(1)), s)
+
+
+def expand_search_abbreviations(text: str | None, *, include_aramaic: bool = True) -> str:
+    """Expand unambiguous Rabbinic & Aramaic acronyms plus Piotrkow contractions for search."""
+    s = expand_piotrkow_contractions(text)
+    if not s:
+        return ""
+    cm = _compiled_maps()
+    pat = cm["abbr_re"]
+    if pat is not None:
+        mp = cm["abbr_map"]
+        # Legacy compatibility: `ב"ה` / `קוב"ה` etc. only suppressed if caller asks include_aramaic=False
+        aram_only = {'קוב"ה', 'קב"ה', 'ת"ר', 'ת"ש', 'קמ"ל', 'ה"נ', 'ב"ה', 'מנ"ל', 'ה"מ', 'ש"מ', 'א"ל', 'וא"ל', 'ס"ד', 'מ"ד', 'למ"ד', 'דמ"ד'}
+        s = pat.sub(
+            lambda m: (
+                m.group(1)
+                if (not include_aramaic and m.group(1) in aram_only)
+                else mp.get(m.group(1), m.group(1))
+            ),
+            s,
+        )
+    return _WS_RE.sub(" ", s).strip()
+
+
+def norm_search_text(
+    text: str | None,
+    *,
+    expand_abbr: bool = False,
+    normalize_divine: bool = True,
+    fold_finals: bool = False,
+) -> str:
+    """Canonical maqaf-safe Hebrew consonantal normalization for search and overlap scoring.
+
+    Steps:
+      1. `clean_he` (strips HTML tags, entities, bidi marks).
+      2. Optional abbreviation + Piotrkow contraction expansion (`expand_abbr=True`).
+      3. `norm_search_consonants` (converts maqaf/paseq/sof-pasuq/nun-hafukha to spaces, strips nikud).
+      4. Optional Divine-Name unification (`אלקים`->`אלהים`, `ה'`->`יהוה`, `יי`->`יהוה`).
+      5. Strip remaining non-Hebrew symbols and collapse whitespace.
+      6. Optional final-letter folding (`fold_finals=True`).
+    """
+    if not text:
+        return ""
+    s = strip_diacritics(clean_he(text))
+    if expand_abbr:
+        s = expand_search_abbreviations(s)
+    s = norm_quotes(norm_search_consonants(s))
+    if normalize_divine:
+        cm = _compiled_maps()
+        d_re = cm["div_re"]
+        d_mp = cm["div_map"]
+        if d_re is not None:
+            s = d_re.sub(lambda m: d_mp.get(m.group(1), m.group(1)), s)
+    s = _WS_RE.sub(" ", NON_HEB_RE.sub(" ", s)).strip()
+    if fold_finals:
+        s = fold_final_letters(s)
+    return s
+
+
+def skeleton_vav_yod(text: str | None) -> str:
+    """Strip internal vav/yod on Hebrew words >= 3 chars while preserving maqaf spaces and 2-char words."""
+    cons = norm_search_text(text)
+    words = [
+        _INTERNAL_VAV_YOD_RE.sub("", w) if len(w) >= 3 else w
+        for w in cons.split()
+    ]
+    return " ".join(w for w in words if w)
+
+
+_DOUBLE_PROCLITICS = frozenset({
+    "וה", "וב", "ול", "ומ", "וש", "וכ", "וד",
+    "שב", "של", "שמ", "שה", "שכ",
+    "דב", "דל", "דמ", "דה", "דכ",
+    "כב", "בה", "לה", "מה", "מב", "מל", "כש",
+})
+_SINGLE_PROCLITICS = frozenset({"ה", "ו", "ב", "ל", "מ", "ש", "כ", "ד"})
+
+
+def strip_proclitics(word: str, *, max_strip: int = 2, min_stem_len: int = 3) -> str:
+    """Strip up to 2 Rabbinic/Hebrew proclitic prefix letters while keeping >= `min_stem_len` letters."""
+    w = re.sub(r"[^\u05D0-\u05EA]", "", word or "")
+    if len(w) <= min_stem_len:
+        return w
+    if max_strip >= 2 and len(w) - 2 >= min_stem_len and w[:2] in _DOUBLE_PROCLITICS:
+        return w[2:]
+    if max_strip >= 1 and len(w) - 1 >= min_stem_len and w[0] in _SINGLE_PROCLITICS:
+        return w[1:]
+    return w
+
+
+def core_hebrew_stem(word: str, *, fold_finals: bool = False) -> str:
+    """Return >=3-char consonantal stem stripping proclitics, verbal prefixes, and plural/possessive suffixes."""
+    w = re.sub(r"[^\u05D0-\u05EA]", "", word or "")
+    if fold_finals:
+        w = fold_final_letters(w)
+    if len(w) <= 3:
+        return w
+    if len(w) >= 6 and w[0] in ("ו", "ש") and w[1:3] in ("הת", "מת", "מש", "הש", "נת"):
+        w = w[1:]
+    for pref in ("הת", "מת", "נת", "תת", "מש", "הש"):
+        if len(w) - len(pref) >= 4 and w.startswith(pref):
+            w = w[len(pref):]
+            break
+    else:
+        w = strip_proclitics(w, max_strip=2, min_stem_len=3)
+    sufs = ("יהון", "יכון", "יהו", "יים", "יהם", "יהן", "יכם", "יכן", "ות", "ים", "ין", "יה", "הם", "הן", "כם", "כן", "נו", "ו", "ה", "י", "א")
+    if fold_finals:
+        sufs = tuple(fold_final_letters(sf) for sf in sufs)
+    for suf in sufs:
+        if len(w) - len(suf) >= 3 and w.endswith(suf):
+            w = w[: -len(suf)]
+            break
+    return w
+
+
+def aramaic_stem_norm(word: str) -> str:
+    """Normalize a single Hebrew/Aramaic word to its skeleton/equivalent stem."""
+    w_clean = re.sub(r"[^\u05D0-\u05EA]", "", word or "")
+    aram_map = _compiled_maps()["aram_map"]
+    if w_clean in aram_map:
+        return aram_map[w_clean]
+    if len(w_clean) >= 4 and w_clean[0] in ("ד", "ב", "ל", "מ", "ו", "ה") and w_clean[1:] in aram_map:
+        return aram_map[w_clean[1:]]
+    w = _INTERNAL_VAV_YOD_RE.sub("", w_clean)
+    if w in aram_map:
+        return aram_map[w]
+    if len(w) >= 5 and w[0] in ("ד", "ב", "ל", "מ", "ו", "ה"):
+        w = w[1:]
+        if w in aram_map:
+            return aram_map[w]
+    for suf in ("יא", "ייא", "ין", "ים", "ות", "תא"):
+        if len(w) >= 5 and w.endswith(suf):
+            w = w[: -len(suf)]
+            break
+    if len(w) >= 4 and w[-1] in ("א", "ה"):
+        w = w[:-1]
+    return w
+
+
+def aramaic_skeleton(text: str | None) -> str:
+    """Normalize an entire Hebrew/Aramaic passage into space-separated Aramaic/skeleton stems."""
+    expanded = expand_search_abbreviations(text)
+    cons = norm_search_text(expanded)
+    words = [aramaic_stem_norm(w) for w in cons.split() if w]
+    return " ".join(w for w in words if w)
+
+
+ARAMAIC_STOPWORDS_SKEL: frozenset[str] = frozenset(
+    aramaic_stem_norm(w) for w in STOPWORDS_SKEL if len(aramaic_stem_norm(w)) >= 1
+)
+
+
+def stem_hebrew_word(
+    word: str,
+    *,
+    aramaic: bool = False,
+    skeleton: bool = True,
+    fold_finals: bool = False,
+) -> str:
+    """Unified stemmer combining Aramaic equivalence, proclitics, suffixes, final-folding, and vav/yod skeleton."""
+    w = re.sub(r"[^\u05D0-\u05EA]", "", word or "")
+    if not w:
+        return ""
+    if aramaic:
+        st = aramaic_stem_norm(w)
+        if skeleton and len(st) >= 3:
+            st = _INTERNAL_VAV_YOD_RE.sub("", st)
+        return fold_final_letters(st) if fold_finals else st
+
+    aram_map = _compiled_maps()["aram_map"]
+    if w in aram_map:
+        st = aram_map[w]
+        return fold_final_letters(st) if fold_finals else st
+
+    st = strip_proclitics(w, max_strip=2, min_stem_len=3)
+    # Strip nominal/plural/Aramaic suffixes when >= 3 root chars remain
+    for suf in ("יות", "יים", "יהם", "יהן", "יה", "ות", "ים", "ין", "תא", "א"):
+        if len(st) - len(suf) >= 3 and st.endswith(suf):
+            st = st[: -len(suf)]
+            break
+    # Handle feminine/construct `-ה` (`סעודה`->`סעוד`) or `-ת` (`סעודת`->`סעוד`, `עבודת`->`עבוד`)
+    if len(st) >= 4 and st.endswith("ה"):
+        st = st[:-1]
+    elif len(st) >= 5 and st.endswith("ת"):
+        st = st[:-1]
+    if skeleton and len(st) >= 3:
+        st = _INTERNAL_VAV_YOD_RE.sub("", st)
+    if fold_finals:
+        st = fold_final_letters(st)
+    return st
+
+
+def tokenize_hebrew(
+    text: str | None,
+    *,
+    expand_abbr: bool = True,
+    stem: bool = False,
+    skeleton: bool = False,
+    aramaic: bool = False,
+    fold_finals: bool = False,
+    drop_stopwords: bool = True,
+    min_len: int = 2,
+) -> list[str]:
+    """Unified Hebrew/Aramaic tokenizer shared across topic, source, citation, and retrieval modules."""
+    cons = norm_search_text(text, expand_abbr=expand_abbr)
+    if not cons:
+        return []
+    out: list[str] = []
+    for raw_w in cons.split():
+        if len(raw_w) < min_len:
+            continue
+        if drop_stopwords and raw_w in STOPWORDS_HE:
+            continue
+        tok = raw_w
+        if stem or aramaic:
+            tok = stem_hebrew_word(raw_w, aramaic=aramaic, skeleton=(skeleton or aramaic), fold_finals=fold_finals)
+        else:
+            if skeleton and len(tok) >= 3:
+                tok = _INTERNAL_VAV_YOD_RE.sub("", tok)
+            if fold_finals:
+                tok = fold_final_letters(tok)
+        if len(tok) < min_len:
+            continue
+        if drop_stopwords:
+            sk_check = _INTERNAL_VAV_YOD_RE.sub("", raw_w) if len(raw_w) >= 3 else raw_w
+            if sk_check in STOPWORDS_SKEL or tok in STOPWORDS_HE:
+                continue
+        out.append(tok)
+    return out
+
+
+def parse_hebrew_gematria(tok: str | None, *, max_val: int = 1500) -> int | None:
+    """Parse a Hebrew numeral string (`כ\"א`, `ל״ד`, `רס״ה`, `ט\"ו`) into `1..max_val`."""
+    s = re.sub(r"[^\u05D0-\u05EA]", "", (tok or "").strip())
+    if not s or len(s) > 7:
+        return None
+    val = sum(_GEM_VALUES.get(ch, 0) for ch in s)
+    return val if 0 < val <= max_val else None
+
+
+def int_to_hebrew_gematria(n: int, *, punctuate: bool = True) -> str:
+    """Format a positive integer into standard Hebrew gematria (`ט״ו`, `ט״ז`, optional geresh/gershayim)."""
+    if n <= 0:
+        return str(n)
+    out: list[str] = []
+    rem = n
+    while rem > 0:
+        if rem == 15:
+            out.append("טו")
+            break
+        if rem == 16:
+            out.append("טז")
+            break
+        for v, ch in _GEM_FORMAT_VALS:
+            if rem >= v:
+                out.append(ch)
+                rem -= v
+                break
+    s = "".join(out)
+    if not punctuate:
+        return s
+    if len(s) == 1:
+        return s + "׳"
+    return s[:-1] + "״" + s[-1]
+
+
+def center_excerpt(
+    raw_he: str | None,
+    query_text_or_tokens: str | Iterable[str],
+    max_len: int = 560,
+    *,
+    anchor_char_pos: int | None = None,
+) -> str:
+    """Slide a <= `max_len` character window centered around the strongest bigram/skeleton/stem hit."""
+    txt = clean_he(raw_he)
+    if not txt or len(txt) <= max_len:
+        return txt
+
+    if anchor_char_pos is not None and anchor_char_pos > 0:
+        best_pos = max(0, min(anchor_char_pos - 70, len(txt) - max_len))
+    else:
+        if isinstance(query_text_or_tokens, str):
+            q_norm_toks = [
+                w for w in norm_search_text(query_text_or_tokens, expand_abbr=True).split()
+                if len(w) >= 2 and w not in STOPWORDS_HE
+            ]
+        else:
+            q_norm_toks = [
+                w for t in query_text_or_tokens
+                for w in norm_search_text(str(t), expand_abbr=True).split()
+                if len(w) >= 2 and w not in STOPWORDS_HE
+            ]
+        q_words = [skeleton_vav_yod(w) or w for w in q_norm_toks]
+        q_cores = {core_hebrew_stem(w) for w in q_norm_toks if len(core_hebrew_stem(w)) >= 3}
+        if not q_words and not q_cores:
+            return txt[:max_len]
+        q_bi = [f"{q_words[i]} {q_words[i + 1]}" for i in range(len(q_words) - 1)]
+        q_set = set(q_words)
+        best_pos = 0
+        best_score = -1
+        seen_buckets: set[int] = set()
+        for m in re.finditer(r"\S+", txt):
+            pos_c = m.start()
+            w_norm = norm_search_text(m.group(0))
+            w_c = skeleton_vav_yod(w_norm)
+            w_core = core_hebrew_stem(w_norm)
+            if w_c not in q_set and (not w_core or w_core not in q_cores):
+                continue
+            cand_s = max(0, min(pos_c - 60, len(txt) - max_len))
+            bucket = cand_s // 80
+            if bucket in seen_buckets:
+                continue
+            seen_buckets.add(bucket)
+            win_cons = norm_search_text(txt[cand_s : cand_s + max_len])
+            win_toks = win_cons.split()
+            win_skel_set = {skeleton_vav_yod(wt) for wt in win_toks}
+            win_skel = " ".join(skeleton_vav_yod(wt) for wt in win_toks)
+            win_cores = {core_hebrew_stem(wt) for wt in win_toks if len(wt) >= 3}
+            score = (
+                3 * sum(1 for bg in q_bi if bg in win_skel)
+                + 2 * len(q_set & win_skel_set)
+                + len(q_cores & win_cores)
+            )
+            if score > best_score:
+                best_score = score
+                best_pos = cand_s
+
+    if best_pos > 0:
+        sp = txt.rfind(" ", 0, best_pos)
+        best_pos = (sp + 1) if sp >= 0 else best_pos
+    sl = txt[best_pos : best_pos + max_len]
+    if best_pos + max_len < len(txt):
+        sp_e = sl.rfind(" ")
+        if sp_e > max_len // 2:
+            sl = sl[:sp_e]
+    pre = "..." if best_pos > 0 else ""
+    suf = "..." if (best_pos + len(sl)) < len(txt) else ""
+    return f"{pre}{sl.strip()}{suf}".strip()

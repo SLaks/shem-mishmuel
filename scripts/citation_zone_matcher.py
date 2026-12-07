@@ -23,9 +23,11 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import hebrew_ref_resolver as hrr  # noqa: E402
-import rashei_tevos_resolver as rtr  # noqa: E402
+from smlib import citation_matcher as cm  # noqa: E402
+from smlib import hebrew_norm as hn  # noqa: E402
 from smlib import hebrew_text as ht  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
+from smlib.work_matcher import derive_hilchot_keyword_map  # noqa: E402
 
 log = get_logger("citation_zone_matcher")
 
@@ -98,32 +100,9 @@ DISCOURSE_BREAK_PHRASES: tuple[str, ...] = (
     "והנה",
 )
 
-STOPWORDS_HE = {
-    "את", "של", "על", "אל", "כי", "אם", "או", "גם", "רק", "כל", "לא", "אין",
-    "יש", "הוא", "היא", "הם", "הן", "היה", "הי'", "להיות", "כמו", "כן", "אבל",
-    "אך", "עוד", "מה", "מי", "אשר", "בו", "בה", "לו", "לה", "לפי", "ענין", "דבר",
-    "הנה", "נראה", "וכו", "וכו'", "וגו", "וגו'", "אמר", "כתיב", "דכתיב", "שנאמר",
-}
+STOPWORDS_HE: set[str] = set(hn.STOPWORDS_HE)
 
-HILCHOT_ENGLISH_KEYWORDS: list[tuple[tuple[str, ...], tuple[str, ...]]] = [
-    (("תשובה",), ("Repentance",)),
-    (("מלכים", "מלאכים"), ("Kings and Wars",)),
-    (("חנוכה", "מגילה"), ("Scroll of Esther and Hanukkah",)),
-    (("יסודי",), ("Foundations of the Torah",)),
-    (("דעות",), ("Human Dispositions",)),
-    (("תלמוד",), ("Torah Study",)),
-    (("תפלה", "תפילה"), ("Prayer and the Priestly Blessing",)),
-    (("שבת",), ("Sabbath",)),
-    (("קידוש", "החדש"), ("Sanctification of the New Month",)),
-    (("חמץ", "מצה"), ("Leavened and Unleavened Bread",)),
-    (("עבודה", "עכו\"ם", "עכום"), ("Foreign Worship",)),
-    (("ביאת", "מקדש"), ("Admission into the Sanctuary",)),
-    (("כלי", "המקדש"), ("Vessels of the Sanctuary",)),
-    (("קרבן", "פסח"), ("Paschal Offering",)),
-    (("תמידין",), ("Daily Offerings",)),
-    (("שבועות",), ("Oaths",)),
-    (("דבר", "רוצח"), ("Murderer",)),
-]
+HILCHOT_ENGLISH_KEYWORDS: list[tuple[tuple[str, ...], tuple[str, ...]]] = derive_hilchot_keyword_map()
 
 
 def strip_nikud(text: str) -> str:
@@ -133,101 +112,26 @@ def strip_nikud(text: str) -> str:
 
 def norm_cons(text: str) -> str:
     """Search key: maqaf/paseq/sof-pasuq/nun-hafukha -> spaces, strip nikud, Divine-Name normalization,
-    non-Hebrew -> spaces. Built on `smlib.hebrew_text.norm_search_consonants` (byte-identical output)."""
+    non-Hebrew -> spaces. Built on `smlib.hebrew_text.norm_search_consonants`."""
     s = ht.norm_search_consonants(text)
     s = s.replace("אלקים", "אלהים").replace("ה'", "יהוה").replace("ה׳", "יהוה")
     return re.sub(r"\s+", " ", NON_HEB_RE.sub(" ", s)).strip()
 
 
-_INTERNAL_VAV_YOD_RE = re.compile(r"(?<=[\u05D0-\u05EA])[וי](?=[\u05D0-\u05EA])")
-
-ARAMAIC_ABBR_EXPANSIONS: list[tuple[re.Pattern[str], str]] = [
-    (re.compile(r"(?:^|(?<=\s))קוב[\"״]ה(?=\s|$)"), "קודשא בריך הוא"),
-    (re.compile(r"(?:^|(?<=\s))קב[\"״]ה(?=\s|$)"), "הקדוש ברוך הוא"),
-    (re.compile(r"(?:^|(?<=\s))ק[\"״]ה(?=\s|$)"), "הקדוש ברוך הוא"),
-    (re.compile(r"(?:^|(?<=\s))א[\"״]ר(?=\s|$)"), "אמר רבי"),
-    (re.compile(r"(?:^|(?<=\s))א[\"״]ל(?=\s|$)"), "אמר ליה"),
-    (re.compile(r"(?:^|(?<=\s))ת[\"״]ר(?=\s|$)"), "תנו רבנן"),
-    (re.compile(r"(?:^|(?<=\s))ת[\"״]ש(?=\s|$)"), "תא שמע"),
-    (re.compile(r"(?:^|(?<=\s))קמ[\"״]ל(?=\s|$)"), "קא משמע לן"),
-    (re.compile(r"(?:^|(?<=\s))ס[\"״]ל(?=\s|$)"), "סבירא לן"),
-    (re.compile(r"(?:^|(?<=\s))ה[\"״]נ(?=\s|$)"), "הכי נמי"),
-    (re.compile(r"(?:^|(?<=\s))ב[\"״]ה(?=\s|$)"), "בריך הוא"),
-    (re.compile(r"(?:^|(?<=\s))מנ[\"״]ל(?=\s|$)"), "מנא לן"),
-    (re.compile(r"(?:^|(?<=\s))ה[\"״]מ(?=\s|$)"), "הני מילי"),
-    (re.compile(r"(?:^|(?<=\s))ש[\"״]מ(?=\s|$)"), "שמע מינה"),
-    (re.compile(r"(?:^|(?<=\s))י[\"״]א(?=\s|$)"), "יש אומרים"),
-    (re.compile(r"(?:^|(?<=\s))אוה[\"״]ע(?=\s|$)"), "אומות העולם"),
-    (re.compile(r"(?:^|(?<=\s))עכו[\"״]ם(?=\s|$)"), "עובדי כוכבים"),
-    (re.compile(r"(?:^|(?<=\s))לה[\"״]ק(?=\s|$)"), "לשון הקודש"),
-    (re.compile(r"(?:^|(?<=\s))ע\"?[הע](?:[\"״][ב])?(?=\s|$)"), ""),
-]
-
-_ARAMAIC_EQUIV_TOKENS: dict[str, str] = {
-    "הקדוש": "קדש",
-    "קודשא": "קדש",
-    "ברוך": "ברך",
-    "בריך": "ברך",
-    "שמא": "שם",
-    "עלמא": "עלם",
-    "עולם": "עלם",
-    "אוריתא": "תור",
-    "אורייתא": "תור",
-    "תורת": "תור",
-    "תורה": "תור",
-    "נשמתא": "נשם",
-    "נשמה": "נשם",
-    "מלכא": "מלך",
-    "מלין": "מל",
-    "מלים": "מל",
-    "שמיא": "שם",
-    "שמים": "שם",
-    "ארעא": "ארץ",
-    "בגין": "שבל",
-    "מאן": "מי",
-    "ליה": "לו",
-    "להו": "להם",
-    "הכא": "כאן",
-    "תמן": "שם",
-}
-
-
 def expand_aramaic_abbrs(text: str) -> str:
-    out = text
-    for pat, repl in ARAMAIC_ABBR_EXPANSIONS:
-        out = pat.sub(repl, out)
-    return out
+    return hn.expand_search_abbreviations(text, include_aramaic=True)
 
 
 def skeleton_vav_yod(text: str) -> str:
-    cons = norm_cons(text)
-    words = [
-        _INTERNAL_VAV_YOD_RE.sub("", w) if len(w) >= 3 else w
-        for w in cons.split()
-    ]
-    return " ".join(w for w in words if w)
+    return hn.skeleton_vav_yod(text)
 
 
 def aramaic_stem_norm(word: str) -> str:
-    w = _INTERNAL_VAV_YOD_RE.sub("", word)
-    if word in _ARAMAIC_EQUIV_TOKENS:
-        return _ARAMAIC_EQUIV_TOKENS[word]
-    if len(w) >= 5 and w[0] in ("ד", "ב", "ל", "מ", "ו", "ה"):
-        w = w[1:]
-    for suf in ("יא", "ייא", "ין", "ים", "ות", "תא"):
-        if len(w) >= 5 and w.endswith(suf):
-            w = w[: -len(suf)]
-            break
-    if len(w) >= 4 and w[-1] in ("א", "ה"):
-        w = w[:-1]
-    return w
+    return hn.aramaic_stem_norm(word)
 
 
 def aramaic_skeleton(text: str) -> str:
-    expanded = expand_aramaic_abbrs(rtr.expand_unambiguous_acronyms_for_search(text))
-    cons = norm_cons(expanded)
-    words = [aramaic_stem_norm(w) for w in cons.split() if w]
-    return " ".join(w for w in words if w)
+    return hn.aramaic_skeleton(text)
 
 
 def tokenize_raw(source_raw: str) -> list[dict[str, Any]]:
@@ -421,53 +325,18 @@ def trim_char_span(source_raw: str, cs: int, ce: int) -> tuple[int, int, str]:
     return cs, ce, source_raw[cs:ce]
 
 
-_STOPWORDS_SKEL = STOPWORDS_HE | {
-    _INTERNAL_VAV_YOD_RE.sub("", w) if len(w) >= 3 else w
-    for w in STOPWORDS_HE
-}
+_STOPWORDS_SKEL = hn.STOPWORDS_SKEL
 
 
-def _word_overlap_core(q_str: str, t_str: str, stop_words: set[str]) -> float:
-    q_words = [w for w in q_str.split() if w]
-    t_words = set(t_str.split())
-    if not q_words or not t_words:
-        return 0.0
-    if len(q_words) < 3:
-        if len(q_words) == 2 and " ".join(q_words) in t_str:
-            return 0.92
-        if len(q_words) == 2 and all(w in t_words for w in q_words):
-            return 0.65
-        return 0.0
-    if " ".join(q_words) in t_str:
-        return 0.99
-    shingles = [" ".join(q_words[i : i + 3]) for i in range(max(1, len(q_words) - 2))]
-    shingle_hits = sum(1 for sh in shingles if sh in t_str)
-    sh_score = shingle_hits / len(shingles)
-    content_q = [w for w in q_words if len(w) >= 2 and w not in stop_words]
-    if not content_q:
-        content_q = q_words
-    w_score = sum(1 for w in content_q if w in t_words) / len(content_q)
-    return max(sh_score, 0.85 * w_score if sh_score > 0.25 else 0.7 * w_score)
+def _word_overlap_core(q_str: str, t_str: str, stop_words: set[str] | frozenset[str]) -> float:
+    return cm._word_overlap_core(q_str, t_str, stop_words)
 
 
-_ARAMAIC_STOPWORDS_SKEL: set[str] = {
-    aramaic_stem_norm(w) for w in _STOPWORDS_SKEL if len(aramaic_stem_norm(w)) >= 1
-}
+_ARAMAIC_STOPWORDS_SKEL = hn.ARAMAIC_STOPWORDS_SKEL
 
 
 def asymmetric_word_overlap(phrase_text: str, target_he: str) -> float:
-    expanded_q = expand_aramaic_abbrs(rtr.expand_unambiguous_acronyms_for_search(phrase_text))
-    expanded_t = expand_aramaic_abbrs(target_he)
-    q_cons = norm_cons(expanded_q)
-    t_cons = norm_cons(target_he)
-    exact_sc = _word_overlap_core(q_cons, t_cons, STOPWORDS_HE)
-    skel_sc = _word_overlap_core(skeleton_vav_yod(q_cons), skeleton_vav_yod(t_cons), _STOPWORDS_SKEL)
-    aram_sc = _word_overlap_core(
-        aramaic_skeleton(expanded_q),
-        aramaic_skeleton(expanded_t),
-        _ARAMAIC_STOPWORDS_SKEL,
-    )
-    return round(max(exact_sc, 0.96 * skel_sc, 0.91 * aram_sc), 3)
+    return cm.asymmetric_word_overlap(phrase_text, target_he)
 
 
 def find_zone_constrained_anchor(

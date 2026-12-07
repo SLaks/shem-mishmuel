@@ -25,7 +25,9 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import hebrew_ref_resolver as hrr  # noqa: E402
+from smlib.hebrew_norm import parse_hebrew_gematria  # noqa: E402
 from smlib.hebrew_text import DIACRITICS_RE  # noqa: E402
+from smlib.work_matcher import canonical_work_key as _smlib_canonical_work_key  # noqa: E402
 
 NER_MODEL_ID = "Sefaria/berel-linker-ner"
 
@@ -98,61 +100,11 @@ _GEM_HUNDREDS = {"ק": 100, "ר": 200, "ש": 300, "ת": 400}
 
 
 def hebrew_gematria_to_int(tok: str) -> int | None:
-    s = re.sub(r"[^א-ת]", "", tok or "")
-    if not s:
-        return None
-    total = 0
-    for ch in s:
-        if ch in _GEM_ONES:
-            total += _GEM_ONES[ch]
-        elif ch in _GEM_TENS:
-            total += _GEM_TENS[ch]
-        elif ch in _GEM_HUNDREDS:
-            total += _GEM_HUNDREDS[ch]
-        else:
-            return None
-    return total if 1 <= total <= 400 else None
+    return parse_hebrew_gematria(tok, max_val=400)
 
 
 def canonical_work_key(work_he: str) -> str:
-    s = _NIKUD_RE.sub("", work_he or "")
-    s = _WORK_CLEAN_RE.sub(" ", s)
-    s = re.sub(r"\s+", " ", s).strip()
-    for pref in ("ספר ", "פירוש ", "שו\"ת ", "חבור ", "חיבור ", "חידושי "):
-        if s.startswith(pref) and len(s) > len(pref) + 3:
-            s = s[len(pref) :].strip()
-            break
-    # Normalize well-known multi-provider aliases
-    aliases: list[tuple[tuple[str, ...], str]] = [
-        (("חידושי הרים", "חדושי הרים"), "chidushei_harim"),
-        (("אבני נזר",), "avnei_nezer"),
-        (("אגלי טל",), "eglei_tal"),
-        (("שפת אמת",), "sefat_emet"),
-        (("פרי צדיק",), "peri_tzadik"),
-        (("בני יששכר",), "bnei_yissaschar"),
-        (("מאור ושמש",), "maor_vashemesh"),
-        (("נועם אלימלך",), "noam_elimelech"),
-        (("קדושת לוי",), "kedushat_levi"),
-        (("מי השילוח",), "mei_hashiloach"),
-        (("צדקת הצדיק",), "tzidkat_hatzadik"),
-        (("קול שמחה",), "kol_simchah"),
-        (("עבודת ישראל",), "avodat_yisrael"),
-        (("דגל מחנה אפרים",), "degel_machaneh_ephraim"),
-        (("תפארת שלמה",), "tiferet_shlomo"),
-        (("שאגת אריה",), "shaagat_aryeh"),
-        (("העיטור", "ספר העיטור"), "sefer_haittur"),
-        (("פרי עץ חיים",), "pri_etz_chaim"),
-        (("שער הכוונות",), "shaar_hakavanot"),
-        (("שער הפסוקים",), "shaar_hapesukim"),
-        (("מהרש\"א", "מהרשא", "חדושי אגדות", "חדושי הלכות"), "maharsha"),
-        (("עין יעקב",), "ein_yaakov"),
-        (("עיון יעקב",), "iyun_yaakov"),
-        (("פני יהושע",), "pnei_yehoshua"),
-    ]
-    for pats, key in aliases:
-        if any(p in s for p in pats):
-            return key
-    return s.replace(" ", "_")[:48] or "unknown"
+    return _smlib_canonical_work_key(work_he)
 
 
 def _extract_siman_header(chunk_he: str, he_ref: str = "") -> str:

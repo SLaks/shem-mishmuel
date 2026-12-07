@@ -649,7 +649,7 @@ def _search_candidates_for_clause(
     if allow_dense and prefixes:
         try:
             import semantic_embeddings as se  # lazy import so stdlib-only callers never fail
-            dense_hits = se.search_book_scoped_dense(con, expanded_clause, prefixes, top_k=10, min_score=0.66)
+            dense_hits = se.search_book_scoped_dense(con, expanded_clause, prefixes, top_k=10, min_score=None, use_fast_index=True)
             for sc, stbl, rkey in dense_hits:
                 if stbl == "segments":
                     row = cur.execute("SELECT rowid, he_text, word_count FROM segments WHERE sefaria_ref=?", (rkey,)).fetchone()

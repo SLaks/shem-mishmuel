@@ -663,7 +663,7 @@ def prepare_inline_selfref_candidates(run_dir: Path, use_dense: bool = True) -> 
                 if use_dense:
                     try:
                         import semantic_embeddings as se
-                        for dsc, rk in se.search_shem_mishmuel_dense(con, combined_window or raw[max(sb_start, cs - 40) : min(sb_end, ce + 200)], allowed_refs=valid_refs, top_k=16, min_score=0.64):
+                        for dsc, rk in se.search_shem_mishmuel_dense(con, combined_window or raw[max(sb_start, cs - 40) : min(sb_end, ce + 200)], allowed_refs=valid_refs, top_k=16, min_score=None):
                             dense_scores[rk] = dsc
                     except Exception:
                         pass

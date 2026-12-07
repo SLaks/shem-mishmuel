@@ -143,46 +143,9 @@ def snap_word_span(tokens: list[dict[str, Any]], w0: int, w1: int, sw: str = "",
 
 
 def center_excerpt(target_he: str, query_text: str, max_len: int = 560) -> str:
-    txt = re.sub(r"<[^>]+>", "", target_he or "").replace("&nbsp;", " ").strip()
-    if len(txt) <= max_len:
-        return txt
-    expanded_q = rtr.expand_unambiguous_acronyms_for_search(query_text)
-    q_words = [
-        czm.skeleton_vav_yod(w)
-        for w in czm.norm_cons(expanded_q).split()
-        if len(w) >= 2 and w not in czm.STOPWORDS_HE
-    ]
-    q_words = [w for w in q_words if w]
-    if not q_words:
-        return txt[:max_len]
-    # Find best window of length <= max_len in txt favoring contiguous 2-word shingles + content words
-    q_bi = [f"{q_words[i]} {q_words[i + 1]}" for i in range(len(q_words) - 1)]
-    q_set = set(q_words)
-    words_in_t = [(m.start(), czm.skeleton_vav_yod(czm.norm_cons(m.group(0)))) for m in re.finditer(r"\S+", txt)]
-    best_pos = 0
-    best_score = -1
-    for pos_c, w_c in words_in_t:
-        if w_c in q_set:
-            cand_start = max(0, min(pos_c - 60, len(txt) - max_len))
-            win_skel = czm.skeleton_vav_yod(czm.norm_cons(txt[cand_start : cand_start + max_len]))
-            bi_hits = sum(1 for bg in q_bi if bg in win_skel)
-            w_hits = len(q_set & set(win_skel.split()))
-            score = 3 * bi_hits + w_hits
-            if score > best_score:
-                best_score = score
-                best_pos = cand_start
-    # Snap start to whitespace boundary
-    if best_pos > 0:
-        sp = txt.rfind(" ", 0, best_pos)
-        best_pos = (sp + 1) if sp >= 0 else best_pos
-    slice_t = txt[best_pos : best_pos + max_len]
-    if best_pos + max_len < len(txt):
-        sp_end = slice_t.rfind(" ")
-        if sp_end > max_len // 2:
-            slice_t = slice_t[:sp_end]
-    prefix = "..." if best_pos > 0 else ""
-    suffix = "..." if (best_pos + len(slice_t)) < len(txt) else ""
-    return f"{prefix}{slice_t.strip()}{suffix}".strip()
+    from smlib.hebrew_norm import center_excerpt as _smlib_center_excerpt
+
+    return _smlib_center_excerpt(target_he, query_text, max_len=max_len)
 
 
 def configure_run_dir(run_dir: Path) -> None:

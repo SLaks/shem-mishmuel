@@ -42,6 +42,7 @@ import rashei_tevos_resolver as rtr  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402
 from smlib.audits_store import load_audits_doc, save_sharded_audits  # noqa: E402
+from smlib.topic_matcher import cluster_topics  # noqa: E402
 from smlib.catalog import (  # noqa: E402
     CANONICAL_BOOK_ORDER,
     CANONICAL_CONCEPT_ROOTS,
@@ -150,37 +151,17 @@ def find_pointed_diyuk_substring(anc_text: str, canonical_excerpt_he: str) -> st
 
 
 def canonical_topic_signature(term_he: str) -> tuple[str, frozenset[str], str | None, str | None]:
-    clean = strip_nikud(term_he).replace('"', "").replace("״", "").replace("'", "").strip()
-    for req_substrings, canon_he, canon_facet in CANONICAL_CONCEPT_ROOTS:
-        if all(sub in clean for sub in req_substrings):
-            return (canon_he, frozenset(canon_he.split()), canon_he, canon_facet)
-    for pref in TOPIC_STOP_PREFIXES:
-        if clean.startswith(pref) and len(clean) > len(pref) + 3:
-            clean = clean[len(pref) :].strip()
-    toks = []
-    for w in NON_HEB_RE.sub(" ", clean).split():
-        if w in {"של", "על", "אל", "את", "בין", "נגד", "לעומת", "או", "עם", "בתוך"}:
-            continue
-        if len(w) >= 4 and w.startswith(("ה", "ו", "ב", "ל", "מ")):
-            w = w[1:]
-        toks.append(w)
-    return (clean, frozenset(toks), None, None)
+    from smlib.topic_matcher import extract_topic_signature
+
+    sig = extract_topic_signature(term_he)
+    return (sig.normalized_title, sig.title_stems, sig.canon_he, sig.canon_facet)
 
 
 def ref_matches_display_he(sref: str, disp_he: str) -> bool:
     """Checks that a Sefaria ref and its Hebrew display label refer to the same work."""
-    d_norm = disp_he.replace("״", '"').replace("׳", "'")
-    if sref.startswith("Rashi on ") and "רש\"י" not in d_norm:
-        return False
-    if sref.startswith("Ramban on ") and "רמב\"ן" not in d_norm:
-        return False
-    if sref.startswith("Tosafot on ") and "תוספ" not in d_norm:
-        return False
-    for eng_pref, (_corp, bk_he, _ord) in sorted(CANONICAL_BOOK_ORDER.items(), key=lambda x: len(x[0]), reverse=True):
-        if sref.startswith(eng_pref):
-            bk_norm = bk_he.replace("״", '"').replace("׳", "'")
-            return bk_norm.split()[0] in d_norm
-    return True
+    from smlib.work_matcher import ref_matches_display_he as _smlib_ref_matches_display_he
+
+    return _smlib_ref_matches_display_he(sref, disp_he)
 
 
 def sync_opening_anchor(oa_raw: dict[str, Any], built_citations: list[dict[str, Any]], sec_id: str, dh_he: str) -> dict[str, str]:
@@ -1021,71 +1002,29 @@ def upgrade_and_rebuild_global_indexes(
         "avodas_hashem_and_nefesh", "metaphysics_and_briah", "halacha_and_lomdus",
     }
 
-    canonical_clusters: list[dict[str, Any]] = []
+    raw_topic_dicts: list[dict[str, Any]] = []
     for mid, term, facet, s_idxs, ang in raw_topic_Stream:
         if facet not in valid_facets:
             facet = "avodas_hashem_and_nefesh"
-        clean_t, tok_set, canon_he, canon_facet = canonical_topic_signature(term)
-        if canon_facet:
-            facet = canon_facet
-        display_term = canon_he or term
-        matched_cluster = None
-        for cl in canonical_clusters:
-            overlap = len(tok_set & cl["_toks"])
-            union = len(tok_set | cl["_toks"]) or 1
-            if clean_t == cl["_clean"] or (len(tok_set) >= 2 and overlap >= 2 and (overlap / union) >= 0.45):
-                matched_cluster = cl
-                break
-        if not matched_cluster:
-            slug = f"top-{len(canonical_clusters) + 1:04d}"
-            matched_cluster = {
-                "topic_id": slug,
+        raw_topic_dicts.append(
+            {
+                "topic_id": "",
                 "facet_id": facet,
-                "term_he": display_term,
+                "term_he": term,
                 "glossary_definition_he": ang,
                 "related_topic_ids": [],
-                "occurrences": [],
-                "_clean": clean_t,
-                "_toks": set(tok_set),
+                "occurrences": [
+                    {
+                        "maamar_id": mid,
+                        "seg_indices": s_idxs,
+                        "centrality": "primary_axis",
+                        "angle_summary_he": ang,
+                        "audit_id": "",
+                    }
+                ],
             }
-            canonical_clusters.append(matched_cluster)
-        else:
-            matched_cluster["_toks"].update(tok_set)
-
-        # Avoid duplicate maamar_id inside same merged topic cluster
-        existing_occ = next((o for o in matched_cluster["occurrences"] if o["maamar_id"] == mid), None)
-        if existing_occ:
-            existing_occ["seg_indices"] = sorted(set(existing_occ["seg_indices"]) | set(s_idxs))
-        else:
-            matched_cluster["occurrences"].append(
-                {
-                    "maamar_id": mid,
-                    "seg_indices": s_idxs,
-                    "centrality": "primary_axis",
-                    "angle_summary_he": ang,
-                    "audit_id": "",
-                }
-            )
-
-    # Compute `related_topic_ids` via co-occurrence in maamarim + shared facet tokens
-    maamar_to_topics: dict[str, list[str]] = defaultdict(list)
-    for cl in canonical_clusters:
-        for occ in cl["occurrences"]:
-            maamar_to_topics[occ["maamar_id"]].append(cl["topic_id"])
-
-    by_tid = {cl["topic_id"]: cl for cl in canonical_clusters}
-    for cl in canonical_clusters:
-        co_counts: Counter[str] = Counter()
-        for occ in cl["occurrences"]:
-            for other_tid in maamar_to_topics[occ["maamar_id"]]:
-                if other_tid != cl["topic_id"]:
-                    co_counts[other_tid] += 2
-        for other in canonical_clusters:
-            if other["topic_id"] != cl["topic_id"]:
-                shared_w = len(cl["_toks"] & other["_toks"])
-                if shared_w > 0:
-                    co_counts[other["topic_id"]] += shared_w
-        cl["related_topic_ids"] = [tid for tid, _ in co_counts.most_common(4)]
+        )
+    canonical_clusters: list[dict[str, Any]] = cluster_topics(raw_topic_dicts, preserve_ids=False)
 
     # Mint deterministic topic_locus audits
     topic_audits: list[dict[str, Any]] = []

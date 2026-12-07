@@ -33,6 +33,8 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 from smlib.hebrew_text import DIACRITICS_RE  # noqa: E402
 from smlib.io import atomic_write_json  # noqa: E402
+from smlib.topic_matcher import match_mashal_motifs  # noqa: E402
+from smlib.work_matcher import canonical_work_key, ref_aliases  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -40,17 +42,6 @@ GRAPH_PATH = DATA_DIR / "indexes" / "graph.json"
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 
 _NIKUD_RE = DIACRITICS_RE
-
-_MASHAL_MOTIFS: list[tuple[str, str, tuple[str, ...]]] = [
-    ("king_and_subjects", "משל למלך, בנו ואנשי מדינתו", ("למלך", "מלך בשר ודם", "בן מלך", "בני המדינה", "היכל המלך")),
-    ("light_candle_fire", "משל לנר, שלהבת ואור", ("נר", "שלהבת", "פתילה", "אור השמש", "אספקלריא", "ניצוץ")),
-    ("physician_remedy", "משל לרופא, חולה ורפואה", ("רופא", "רפואה", "חולה", "סם")),
-    ("garment_vessel_body", "משל ללבוש, כלי ונשמה", ("לבוש", "מלבוש", "כלי", "נרתיק", "מעיל")),
-    ("seed_soil_tree", "משל לזריעה, שורש ואילן", ("זריעה", "זרע", "גרעין", "אילן", "נטיעה")),
-    ("father_teacher_child", "משל לאב ורב המלמד את בנו", ("לאב", "אב לבנו", "רב לתלמידו", "קטן", "תינוק")),
-    ("artisan_merchant", "משל לאומן, סוחר ואוצר", ("אומן", "סוחר", "מרגלית", "אוצר", "מלאכה")),
-    ("water_spring", "משל למעין, מים ונחל", ("מעין", "מקור מים", "נהר", "ים", "טל")),
-]
 
 _MASHAL_TRIGGER_RE = re.compile(r"(?:כ?משל\s+ל|למשל|ממשילים|הדיוט\s+אומר|דרך\s+משל)")
 
@@ -117,14 +108,17 @@ def _build_kushya_matrix(shard_docs: dict[str, dict[str, Any]]) -> list[dict[str
                 continue
             sref = (c.get("sefaria_ref") or "").strip()
             disp = (c.get("display_ref_he") or sref).strip()
-            if not sref or sref.startswith("External:") or sref in seen_in_maamar:
+            if not sref or sref.startswith("External:"):
                 continue
-            seen_in_maamar.add(sref)
+            canon_ref = ref_aliases(sref)[0] if ref_aliases(sref) else sref
+            if canon_ref in seen_in_maamar:
+                continue
+            seen_in_maamar.add(canon_ref)
             s_idx = int(c.get("seg_index", 1))
             seg_txt = (segs_by_idx.get(s_idx) or {}).get("source_raw", "")
             k_exc = q_summary or _short_excerpt(seg_txt, int(c.get("source_anchor", {}).get("char_start", 0)), 220) or disp
             grp = by_anchor.setdefault(
-                sref,
+                canon_ref,
                 {
                     "display_he": disp,
                     "summaries": [],
@@ -162,11 +156,11 @@ def _build_kushya_matrix(shard_docs: dict[str, dict[str, Any]]) -> list[dict[str
 
 
 def _classify_mashal_motif(plain_window: str) -> tuple[str, str, list[str]]:
+    hits = match_mashal_motifs(plain_window)
+    if hits:
+        h0 = hits[0]
+        return str(h0["motif_id"]), str(h0["title_he"]), list(h0.get("keywords_he") or ())
     hits_kw: list[str] = []
-    for m_key, m_title, kws in _MASHAL_MOTIFS:
-        matched = [kw for kw in kws if kw in plain_window]
-        if matched:
-            return m_key, m_title, matched
     for tok in re.findall(r"[\u05D0-\u05EA]{3,}", plain_window):
         if tok not in ("משל", "כמשל", "למשל", "כמו", "אלא", "הנה", "אמר", "שזה"):
             hits_kw.append(tok)
@@ -418,16 +412,32 @@ def _build_rare_pair_bridges(
     return out
 
 
+_HALACHA_CANONICAL_KEYS: frozenset[str] = frozenset({
+    "mishneh_torah",
+    "shulchan_arukh",
+    "tur",
+    "bach",
+    "smg",
+    "sefer_haittur",
+    "sefer_hachinukh",
+    "pnei_yehoshua",
+    "shaagat_aryeh",
+    "avnei_nezer",
+    "eglei_tal",
+    "mahari_weil",
+    "duties_of_the_heart",
+})
+
+
 def _is_halachic_citation(cit: dict[str, Any]) -> tuple[bool, str, str]:
     sref = (cit.get("sefaria_ref") or "").strip()
     disp = (cit.get("display_ref_he") or sref).strip()
-    if sref.startswith(_HALACHA_REF_PREFIXES):
+    cwk = canonical_work_key(disp or sref)
+    if sref.startswith(_HALACHA_REF_PREFIXES) or cwk in _HALACHA_CANONICAL_KEYS or any(
+        k in disp for k in ('שו"ע', 'שולחן ערוך', 'רמב"ם', 'סמ"ג', "אבני נזר", "אגלי טל", "שאגת אריה", "ספר העיטור", "פני יהושע")
+    ):
         work_he = disp.split(",")[0].strip()
-        stream = "sochatchov_avnei_nezer" if any(k in disp for k in ("אבני נזר", "אגלי טל")) else "lomdus_halacha"
-        return True, work_he, stream
-    if any(k in disp for k in ('שו"ע', 'שולחן ערוך', 'רמב"ם', 'סמ"ג', "אבני נזר", "אגלי טל", "שאגת אריה", "ספר העיטור", "פני יהושע")):
-        work_he = disp.split(",")[0].strip()
-        stream = "sochatchov_avnei_nezer" if any(k in disp for k in ("אבני נזר", "אגלי טל")) else "lomdus_halacha"
+        stream = "sochatchov_avnei_nezer" if cwk in ("avnei_nezer", "eglei_tal") or any(k in disp for k in ("אבני נזר", "אגלי טל")) else "lomdus_halacha"
         return True, work_he, stream
     return False, "", ""
 

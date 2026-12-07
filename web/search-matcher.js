@@ -1,0 +1,534 @@
+/**
+ * Unified Hebrew/Aramaic Sefer, Topic, and Citation Search Matcher for Frontend UI.
+ *
+ * Consumes the exact shared `web/matching-lexicon.json` source of truth used by Python
+ * `scripts/smlib/`, providing identical nikud/maqaf normalization, final-letter folding,
+ * plene/defective (vav/yod) skeleton matching, Aramaic-Hebrew equivalence, Piotrkow/acronym
+ * expansion, Sefer alias expansion, and topic synonym matching across:
+ *   - Table of Contents filter
+ *   - Topics Explorer (all 5 subtabs + merged `aliases_he`)
+ *   - Sources Index filter
+ *   - Full-Text Search modal (with exact raw-offset `<mark>` spans)
+ */
+
+import lexicon from "./matching-lexicon.json" with { type: "json" };
+
+const NIKUD_CANT_RE = /[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/g;
+const SEARCH_SEP_RE = /[\u05BE\u05C0\u05C3\u05C6]/g;
+const HTML_TAG_RE = /<[^>]+>/g;
+const NON_WORD_RE = /[^0-9A-Za-z\u05D0-\u05EA\s"]/g;
+const INTERNAL_VAV_YOD_RE = /(?<=[\u05D0-\u05EA])[וי]+(?=[\u05D0-\u05EA])/g;
+const WS_RE = /\s+/g;
+
+const FINAL_MAP = lexicon.final_letters || { ך: "כ", ם: "מ", ן: "נ", ף: "פ", ץ: "צ" };
+const DIVINE_MAP = lexicon.divine_name_tokens || {};
+const PIOTRKOW_MAP = lexicon.piotrkow_contractions || {};
+const ABBR_MAP = lexicon.search_abbreviations || {};
+const ARAM_MAP = lexicon.aramaic_hebrew_equivalents || {};
+const STOPWORDS = new Set((lexicon.stopwords_he || []).map((w) => normBasicChars(w)));
+
+const DOUBLE_PROCLITICS = new Set([
+  "וה", "וב", "ול", "ומ", "וש", "וכ", "וד",
+  "שב", "של", "שמ", "שה", "שכ",
+  "דב", "דל", "דמ", "דה", "דכ",
+  "כב", "בה", "לה", "מה", "מב", "מל", "כש",
+]);
+const SINGLE_PROCLITICS = new Set(["ה", "ו", "ב", "ל", "מ", "ש", "כ", "ד"]);
+
+function escapeRegExp(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function normQuotes(str) {
+  return String(str || "")
+    .replace(/\u05F4/g, '"')
+    .replace(/\u05F3/g, "'");
+}
+
+function foldFinals(str) {
+  return String(str || "").replace(/[ךםןףץ]/g, (ch) => FINAL_MAP[ch] || ch);
+}
+
+/**
+ * Strip Hebrew nikud & cantillation only, keeping maqaf (`\u05BE`), quotes, and raw offsets intact.
+ */
+export function stripDiacriticsOnly(str) {
+  return String(str || "").replace(NIKUD_CANT_RE, "");
+}
+
+function normBasicChars(str) {
+  let s = String(str || "")
+    .replace(HTML_TAG_RE, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&thinsp;/g, " ");
+  s = normQuotes(s);
+  s = s.replace(SEARCH_SEP_RE, " ");
+  s = s.replace(NIKUD_CANT_RE, "");
+  return s;
+}
+
+// Precompile Piotrkow, abbreviation, and divine-name patterns once
+const ALL_ABBR_ENTRIES = Object.entries({ ...PIOTRKOW_MAP, ...ABBR_MAP }).sort(
+  (a, b) => b[0].length - a[0].length
+);
+const ABBR_RE = ALL_ABBR_ENTRIES.length
+  ? new RegExp(
+      `(?:^|(?<=\\s))(${ALL_ABBR_ENTRIES.map(([k]) => escapeRegExp(normQuotes(k))).join("|")})(?=$|[\\s.,;:?!()\\[\\]])`,
+      "g"
+    )
+  : null;
+const ABBR_LOOKUP = new Map(ALL_ABBR_ENTRIES.map(([k, v]) => [normQuotes(k), v]));
+
+// Bidirectional expansion map (phrase/clean-acronym -> canonical expansion(s))
+const REVERSE_ABBR_MAP = new Map();
+for (const [abbrRaw, expRaw] of ALL_ABBR_ENTRIES) {
+  const cleanA = normQuotes(abbrRaw).replace(/["']/g, "").trim();
+  const expNorm = foldFinals(normBasicChars(expRaw).replace(/["']/g, "").trim());
+  if (cleanA.length >= 3) {
+    if (!REVERSE_ABBR_MAP.has(cleanA)) REVERSE_ABBR_MAP.set(cleanA, new Set());
+    REVERSE_ABBR_MAP.get(cleanA).add(expNorm);
+  }
+  if (expNorm.length >= 4) {
+    if (!REVERSE_ABBR_MAP.has(expNorm)) REVERSE_ABBR_MAP.set(expNorm, new Set());
+    REVERSE_ABBR_MAP.get(expNorm).add(foldFinals(cleanA));
+    REVERSE_ABBR_MAP.get(expNorm).add(normQuotes(abbrRaw));
+  }
+}
+
+const DIVINE_ENTRIES = Object.entries(DIVINE_MAP).sort((a, b) => b[0].length - a[0].length);
+const DIVINE_RE = DIVINE_ENTRIES.length
+  ? new RegExp(
+      `(?:^|(?<=\\s))(${DIVINE_ENTRIES.map(([k]) => escapeRegExp(normQuotes(k))).join("|")})(?=$|[\\s.,;:?!()\\[\\]])`,
+      "g"
+    )
+  : null;
+const DIVINE_LOOKUP = new Map(DIVINE_ENTRIES.map(([k, v]) => [normQuotes(k), v]));
+
+// Compile Sefer alias groups & Topic synonym groups from shared lexicon
+const SEFER_GROUPS = (lexicon.sefer_aliases || []).map((item) => {
+  const shortQuoted = [];
+  const normForms = new Set();
+  const skelForms = new Set();
+  const allTargets = [item.canonical_he, ...(item.aliases || [])].filter(Boolean);
+  for (const al of allTargets) {
+    const qNorm = normQuotes(normBasicChars(al)).toLowerCase().trim();
+    const noQ = qNorm.replace(/["'.,;:!?()\[\]]+/g, " ").replace(WS_RE, " ").trim();
+    const noQJoined = qNorm.replace(/["']/g, "").replace(/[.,;:!?()\[\]\-]+/g, " ").replace(WS_RE, " ").trim();
+    if (noQJoined && (noQJoined.length <= 2 || (qNorm.includes('"') && noQJoined.length <= 3))) {
+      shortQuoted.push(qNorm);
+    }
+    if (noQJoined) {
+      normForms.add(foldFinals(noQJoined));
+      if (/[\u05D0-\u05EA]/.test(noQJoined)) {
+        const sk = skeletonVavYod(noQJoined);
+        if (sk.length >= 3) skelForms.add(foldFinals(sk));
+      }
+    }
+    if (noQ && noQ !== noQJoined) {
+      normForms.add(foldFinals(noQ));
+    }
+  }
+  return {
+    workKey: item.work_key,
+    canonicalHe: item.canonical_he,
+    shortQuoted,
+    normForms: Array.from(normForms),
+    skelForms: Array.from(skelForms),
+  };
+});
+
+const TOPIC_GROUPS = (lexicon.topic_synonym_groups || []).map((g) => {
+  const normTerms = new Set();
+  const skelTerms = new Set();
+  for (const t of g.terms || []) {
+    const nt = normSearchHebrew(t, { expandAbbr: true, foldFinalsOpt: true });
+    if (nt) {
+      normTerms.add(nt);
+      const sk = skeletonVavYod(nt);
+      if (sk.length >= 3) skelTerms.add(sk);
+    }
+  }
+  return {
+    key: g.canonical_key,
+    normTerms: Array.from(normTerms),
+    skelTerms: Array.from(skelTerms),
+  };
+});
+
+const ARAM_NORM_MAP = new Map();
+for (const [k, v] of Object.entries(ARAM_MAP)) {
+  const nk = foldFinals(normBasicChars(k).replace(/["']/g, "").trim());
+  const nv = foldFinals(normBasicChars(v).replace(/["']/g, "").trim());
+  if (nk && nv) ARAM_NORM_MAP.set(nk, nv);
+}
+
+/**
+ * Normalize Hebrew/English text identically to Python `smlib.hebrew_norm.norm_search_text`:
+ * strips nikud, turns maqaf/sof-pasuq into spaces, expands acronyms & Divine-Name tokens,
+ * and optionally folds final letters.
+ */
+export function normSearchHebrew(str, opts = {}) {
+  const {
+    expandAbbr = true,
+    normalizeDivine = true,
+    foldFinalsOpt = false,
+  } = opts;
+  let s = normBasicChars(str);
+  if (!s) return "";
+  if (expandAbbr && ABBR_RE) {
+    s = s.replace(ABBR_RE, (m) => ABBR_LOOKUP.get(m) || m);
+  }
+  if (normalizeDivine && DIVINE_RE) {
+    s = s.replace(DIVINE_RE, (m) => DIVINE_LOOKUP.get(m) || m);
+  }
+  s = s.replace(/["']/g, "").replace(NON_WORD_RE, " ").replace(WS_RE, " ").trim().toLowerCase();
+  if (foldFinalsOpt) {
+    s = foldFinals(s);
+  }
+  return s;
+}
+
+/**
+ * Strip internal vav/yod on Hebrew words >= 3 chars while preserving spaces/short words.
+ */
+export function skeletonVavYod(text) {
+  const cons = normSearchHebrew(text, { expandAbbr: false, foldFinalsOpt: true });
+  return cons
+    .split(" ")
+    .map((w) => (w.length >= 3 && /[\u05D0-\u05EA]/.test(w) ? w.replace(INTERNAL_VAV_YOD_RE, "") : w))
+    .filter(Boolean)
+    .join(" ");
+}
+
+function tokenEquivForms(rawTok) {
+  const out = new Set();
+  const n = foldFinals(normSearchHebrew(rawTok, { expandAbbr: false, foldFinalsOpt: true }));
+  if (!n) return out;
+  out.add(n);
+  if (/^[a-z0-9]+$/.test(n)) return out;
+
+  const addHebVariants = (w) => {
+    if (!w) return;
+    out.add(w);
+    if (w.length >= 3) {
+      out.add(w.replace(INTERNAL_VAV_YOD_RE, ""));
+    }
+    if (ARAM_NORM_MAP.has(w)) {
+      const ar = ARAM_NORM_MAP.get(w);
+      out.add(ar);
+      if (ar.length >= 3) out.add(ar.replace(INTERNAL_VAV_YOD_RE, ""));
+    }
+  };
+
+  addHebVariants(n);
+  let stem = n;
+  if (stem.length >= 4 && DOUBLE_PROCLITICS.has(stem.slice(0, 2))) {
+    stem = stem.slice(2);
+    addHebVariants(stem);
+  } else if (stem.length >= 3 && SINGLE_PROCLITICS.has(stem[0])) {
+    stem = stem.slice(1);
+    addHebVariants(stem);
+  }
+  for (const suf of ["יות", "יים", "ות", "ים", "ין", "תא", "ה", "ת"]) {
+    const baseLen = suf === "ה" || suf === "ת" ? 4 : 3;
+    const fSuf = foldFinals(suf);
+    if (stem.length - fSuf.length >= baseLen && stem.endsWith(fSuf)) {
+      addHebVariants(stem.slice(0, -fSuf.length));
+      break;
+    }
+  }
+  return out;
+}
+
+function tokenBoundaryHit(needle, haystack) {
+  if (!needle || !haystack) return false;
+  if (needle === haystack) return true;
+  return ` ${haystack} `.includes(` ${needle} `);
+}
+
+/**
+ * Expand a search query using lexicon abbreviations, Sefer aliases, topic synonyms,
+ * Aramaic equivalents, and plene/defective skeletons.
+ */
+export function expandQueryTerms(rawQuery, { domain = "all" } = {}) {
+  const raw = String(rawQuery || "").trim();
+  const rawQuotesNorm = normQuotes(normBasicChars(raw)).toLowerCase().trim();
+  const normPhrase = normSearchHebrew(raw, { expandAbbr: true, foldFinalsOpt: true });
+  const rawNoAbbr = normSearchHebrew(raw, { expandAbbr: false, foldFinalsOpt: true });
+
+  const altPhrases = new Set();
+  if (rawNoAbbr && rawNoAbbr !== normPhrase) altPhrases.add(rawNoAbbr);
+
+  // Bidirectional acronym expansions (without quotes, e.g., searching "מהרל" finds "מהר\"ל")
+  for (const [k, vals] of REVERSE_ABBR_MAP.entries()) {
+    if (tokenBoundaryHit(k, rawNoAbbr) || tokenBoundaryHit(k, normPhrase)) {
+      for (const v of vals) {
+        if (v) altPhrases.add(v);
+      }
+    }
+  }
+
+  // Sefer alias expansion
+  if (domain === "all" || domain === "sefer" || domain === "sources" || domain === "toc") {
+    const qSkel = skeletonVavYod(normPhrase);
+    for (const grp of SEFER_GROUPS) {
+      const hitShort = grp.shortQuoted.some((sq) => tokenBoundaryHit(sq, rawQuotesNorm));
+      const hitNorm = grp.normForms.some((nf) => nf.length >= 3 && tokenBoundaryHit(nf, normPhrase));
+      const hitSkel = grp.skelForms.some((sf) => sf.length >= 3 && tokenBoundaryHit(sf, qSkel));
+      if (hitShort || hitNorm || hitSkel) {
+        for (const nf of grp.normForms) altPhrases.add(nf);
+        for (const sq of grp.shortQuoted) altPhrases.add(sq);
+      }
+    }
+  }
+
+  // Topic synonym expansion
+  if (domain === "all" || domain === "topic" || domain === "toc") {
+    const qSkel = skeletonVavYod(normPhrase);
+    for (const grp of TOPIC_GROUPS) {
+      const hit =
+        grp.normTerms.some((nt) => tokenBoundaryHit(nt, normPhrase)) ||
+        grp.skelTerms.some((st) => st.length >= 4 && tokenBoundaryHit(st, qSkel));
+      if (hit) {
+        for (const nt of grp.normTerms) altPhrases.add(nt);
+      }
+    }
+  }
+
+  // Build conjunctive token-equivalence groups for multi-word / cross-inflection queries
+  const qTokens = (normPhrase || "").split(" ").filter((w) => w.length >= 2);
+  const contentQTokens = qTokens.filter((w) => !STOPWORDS.has(w));
+  const effTokens = contentQTokens.length ? contentQTokens : qTokens;
+  const tokenGroups = effTokens.map((tok) => tokenEquivForms(tok));
+
+  return {
+    rawLower: raw.toLowerCase(),
+    rawQuotesNorm,
+    normPhrase,
+    altPhrases: Array.from(altPhrases).filter(Boolean),
+    tokenGroups,
+  };
+}
+
+/**
+ * Unified multi-field query matcher across ToC, Topics, and Sources.
+ */
+export function matchesQuery(fields, query, { domain = "all" } = {}) {
+  const qStr = String(query || "").trim();
+  if (!qStr) return true;
+  const fieldList = Array.isArray(fields) ? fields : [fields];
+  const joinedRaw = fieldList.filter(Boolean).join(" ");
+  if (!joinedRaw) return false;
+
+  const qExp = expandQueryTerms(qStr, { domain });
+  const rawHayLower = joinedRaw.toLowerCase();
+  if (qExp.rawLower && rawHayLower.includes(qExp.rawLower)) return true;
+
+  const hayQuotesNorm = normQuotes(normBasicChars(joinedRaw)).toLowerCase();
+  if (qExp.rawQuotesNorm && hayQuotesNorm.includes(qExp.rawQuotesNorm)) return true;
+
+  const hayNorm = normSearchHebrew(joinedRaw, { expandAbbr: true, foldFinalsOpt: true });
+  const hayNoAbbr = normSearchHebrew(joinedRaw, { expandAbbr: false, foldFinalsOpt: true });
+  if (qExp.normPhrase && (hayNorm.includes(qExp.normPhrase) || hayNoAbbr.includes(qExp.normPhrase))) {
+    return true;
+  }
+
+  for (const ap of qExp.altPhrases) {
+    if (ap.includes('"') || ap.includes("'") || ap.length <= 3) {
+      if (tokenBoundaryHit(ap, hayQuotesNorm) || tokenBoundaryHit(ap, hayNorm)) return true;
+    } else if (hayNorm.includes(ap) || hayNoAbbr.includes(ap)) {
+      return true;
+    }
+  }
+
+  // Fallback: all query content token groups appear somewhere across the fields (handles proclitics,
+  // final letters, plene/defective vav/yod, construct -ת/-ה, and Aramaic equivalents)
+  if (qExp.tokenGroups.length >= 1) {
+    const hayFormSet = new Set();
+    for (const w of hayNorm.split(" ")) {
+      if (!w) continue;
+      for (const form of tokenEquivForms(w)) hayFormSet.add(form);
+    }
+    for (const w of hayNoAbbr.split(" ")) {
+      if (!w) continue;
+      for (const form of tokenEquivForms(w)) hayFormSet.add(form);
+    }
+    const allHit = qExp.tokenGroups.every((grp) => {
+      for (const f of grp) {
+        if (hayFormSet.has(f)) return true;
+      }
+      return false;
+    });
+    if (allHit) return true;
+  }
+
+  return false;
+}
+
+/**
+ * Normalize raw text while keeping an exact character-index mapping back into `rawStr`
+ * so Full-Text Search results highlight the exact matched substring in pointed/maqaf text.
+ */
+function buildMappedNormText(rawStr, { foldFinalsOpt = true } = {}) {
+  const raw = String(rawStr || "");
+  const outChars = [];
+  const toRawIdx = [];
+  let prevSpace = true;
+
+  for (let i = 0; i < raw.length; i++) {
+    const ch = raw[i];
+    // Skip nikud/cantillation marks
+    if ((ch >= "\u0591" && ch <= "\u05BD") || ch === "\u05BF" || ch === "\u05C1" || ch === "\u05C2" || ch === "\u05C4" || ch === "\u05C5" || ch === "\u05C7") {
+      continue;
+    }
+    // Skip quotes (`"`, `'`, gershayim `\u05F4`, geresh `\u05F3`) inside acronyms (`מהר"ל` -> `מהרל`)
+    if (ch === '"' || ch === "'" || ch === "\u05F4" || ch === "\u05F3") {
+      continue;
+    }
+    // Map maqaf/paseq/sof-pasuq/punctuation to collapsed single space
+    const isWordChar =
+      (ch >= "\u05D0" && ch <= "\u05EA") ||
+      (ch >= "0" && ch <= "9") ||
+      (ch >= "A" && ch <= "Z") ||
+      (ch >= "a" && ch <= "z");
+    if (!isWordChar) {
+      if (!prevSpace && outChars.length > 0) {
+        outChars.push(" ");
+        toRawIdx.push(i);
+        prevSpace = true;
+      }
+      continue;
+    }
+    prevSpace = false;
+    let mapped = ch.toLowerCase();
+    if (foldFinalsOpt && FINAL_MAP[mapped]) mapped = FINAL_MAP[mapped];
+    outChars.push(mapped);
+    toRawIdx.push(i);
+  }
+  while (outChars.length && outChars[outChars.length - 1] === " ") {
+    outChars.pop();
+    toRawIdx.pop();
+  }
+  return { norm: outChars.join(""), toRawIdx };
+}
+
+function extendEndOverMarks(raw, rawIdx) {
+  let end = rawIdx + 1;
+  while (end < raw.length) {
+    const c = raw[end];
+    if ((c >= "\u0591" && c <= "\u05BD") || c === "\u05BF" || c === "\u05C1" || c === "\u05C2" || c === "\u05C4" || c === "\u05C5" || c === "\u05C7" || c === "\u05F3" || c === "\u05F4" || c === '"' || c === "'") {
+      end++;
+    } else {
+      break;
+    }
+  }
+  return end;
+}
+
+/**
+ * Full-Text Search scorer & raw-offset span finder for segment bodies.
+ * Returns `{ score, matchStart, matchEnd }` or `null`.
+ */
+export function findFullTextMatch(sourceRaw, rawQuery) {
+  const raw = String(sourceRaw || "");
+  const qStr = String(rawQuery || "").trim();
+  if (!raw || qStr.length < 2) return null;
+
+  const qExp = expandQueryTerms(qStr, { domain: "all" });
+  const { norm, toRawIdx } = buildMappedNormText(raw, { foldFinalsOpt: true });
+  if (!norm) return null;
+
+  // 1. Exact or normalized phrase match (ignoring nikud, maqaf, acronym quotes, final-letter shifts)
+  const cleanPhrase = normSearchHebrew(qStr, { expandAbbr: false, foldFinalsOpt: true });
+  const directCandidates = [cleanPhrase, qExp.normPhrase, ...qExp.altPhrases.map((a) => normSearchHebrew(a, { expandAbbr: false, foldFinalsOpt: true }))].filter(
+    (p) => p && p.length >= 2
+  );
+  for (let i = 0; i < directCandidates.length; i++) {
+    const needle = directCandidates[i];
+    const idx = norm.indexOf(needle);
+    if (idx >= 0) {
+      const startRaw = toRawIdx[idx];
+      const lastNormIdx = Math.min(toRawIdx.length - 1, idx + needle.length - 1);
+      const endRaw = extendEndOverMarks(raw, toRawIdx[lastNormIdx]);
+      return { score: i === 0 ? 1.0 : 0.94, matchStart: startRaw, matchEnd: endRaw };
+    }
+  }
+
+  // 2. Token-window alignment using skeleton, proclitics, acronyms, Divine names, and Aramaic equivalents
+  if (!qExp.tokenGroups.length) return null;
+  const tokMatches = [];
+  const rawWordRe = /\S+/g;
+  let wm;
+  while ((wm = rawWordRe.exec(raw)) !== null) {
+    const wRaw = wm[0];
+    const wNormExpanded = normSearchHebrew(wRaw, { expandAbbr: true, foldFinalsOpt: true });
+    const wNormBare = normSearchHebrew(wRaw, { expandAbbr: false, foldFinalsOpt: true });
+    const forms = new Set();
+    for (const part of `${wNormExpanded} ${wNormBare}`.split(" ")) {
+      if (!part) continue;
+      for (const f of tokenEquivForms(part)) forms.add(f);
+    }
+    const matchedGroups = [];
+    for (let gi = 0; gi < qExp.tokenGroups.length; gi++) {
+      const grp = qExp.tokenGroups[gi];
+      for (const f of grp) {
+        if (forms.has(f)) {
+          matchedGroups.push(gi);
+          break;
+        }
+      }
+    }
+    tokMatches.push({
+      start: wm.index,
+      end: wm.index + wRaw.length,
+      matchedGroups,
+    });
+  }
+
+  const nGroups = qExp.tokenGroups.length;
+  // Special case: single-token query -> first matching word
+  if (nGroups === 1) {
+    const first = tokMatches.find((t) => t.matchedGroups.includes(0));
+    if (!first) return null;
+    return { score: 0.86, matchStart: first.start, matchEnd: first.end };
+  }
+
+  // Multi-word query: find tightest sliding window covering all query groups
+  const maxWindowToks = Math.max(12, nGroups * 5);
+  const counts = new Int32Array(nGroups);
+  let covered = 0;
+  let left = 0;
+  let bestSpan = null;
+
+  for (let right = 0; right < tokMatches.length; right++) {
+    for (const gi of tokMatches[right].matchedGroups) {
+      if (counts[gi] === 0) covered++;
+      counts[gi]++;
+    }
+    while (covered === nGroups && left <= right) {
+      const spanLen = right - left + 1;
+      if (spanLen <= maxWindowToks && (!bestSpan || spanLen < bestSpan.spanLen)) {
+        bestSpan = { left, right, spanLen };
+      }
+      for (const gi of tokMatches[left].matchedGroups) {
+        counts[gi]--;
+        if (counts[gi] === 0) covered--;
+      }
+      left++;
+    }
+  }
+
+  if (!bestSpan) return null;
+  const startRaw = tokMatches[bestSpan.left].start;
+  // If compact contiguous/near-contiguous span, highlight entire span; else highlight anchor window
+  const endRaw =
+    bestSpan.spanLen <= nGroups + 4
+      ? tokMatches[bestSpan.right].end
+      : tokMatches[bestSpan.left].end;
+  const gapPenalty = Math.max(0, bestSpan.spanLen - nGroups) * 0.01;
+  return {
+    score: Math.max(0.7, Number((0.89 - gapPenalty).toFixed(3))),
+    matchStart: startRaw,
+    matchEnd: endRaw,
+  };
+}

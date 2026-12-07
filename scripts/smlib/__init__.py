@@ -1,15 +1,20 @@
 """Shared, stdlib-only primitives for the Shem MiShmuel pipeline scripts.
 
 Modules:
-- `smlib.hebrew_text`   Hebrew diacritic / punctuation normalization (single source of truth).
-- `smlib.io`            Atomic text/JSON writes with Windows `PermissionError` retry.
-- `smlib.logging_utils` Module loggers, `pipeline_issues.jsonl` recording, skip counters.
-- `smlib.net`           Resilient HTTP JSON client (backoff, jitter, Retry-After, per-host limiter).
-- `smlib.sefaria_client` Sefaria v1 texts client with cache envelopes and title-mismatch guard.
-- `smlib.catalog`       Canonical 68-node catalog, stream/book metadata, sort keys, and enums.
-- `smlib.batching`      UTF-8 byte-capped batch packing, tail-merging, and run-seed derivation.
-- `smlib.blind`         Non-`assert` canary/pipeline gates, deterministic verdict loading, decoy injection.
-- `smlib.corpus_commit` Pre-validated, ordered atomic corpus commit (`shards -> indexes -> manifest`).
+- `smlib.hebrew_text`       Hebrew diacritic / punctuation normalization (base primitive).
+- `smlib.hebrew_norm`       Unified Rabbinic/Aramaic normalization, stemming, abbreviations, gematria, excerpt centering.
+- `smlib.works_registry`    Canonical 10-stream / 11-court work metadata registry (`local_db/works_registry.json`).
+- `smlib.work_matcher`      Unified Sefer/work identity, external resolution, 83 Hilchot & 54 Parsha mapping, ref aliasing.
+- `smlib.topic_matcher`     Order-independent topic clustering, synonym expansion, hybrid relatedness & mashal/topic graph.
+- `smlib.citation_matcher`  Unified overlap scoring, FTS query extraction, zone anchor alignment & calibrated dense thresholds.
+- `smlib.io`                Atomic text/JSON writes with Windows `PermissionError` retry.
+- `smlib.logging_utils`     Module loggers, `pipeline_issues.jsonl` recording, skip counters.
+- `smlib.net`               Resilient HTTP JSON client (backoff, jitter, Retry-After, per-host limiter).
+- `smlib.sefaria_client`    Sefaria v1 texts client with cache envelopes and title-mismatch guard.
+- `smlib.catalog`           Canonical 68-node catalog, stream/book metadata, sort keys, and enums.
+- `smlib.batching`          UTF-8 byte-capped batch packing, tail-merging, and run-seed derivation.
+- `smlib.blind`             Non-`assert` canary/pipeline gates, deterministic verdict loading, decoy injection.
+- `smlib.corpus_commit`     Pre-validated, ordered atomic corpus commit (`shards -> indexes -> manifest`).
 
 Import as `from smlib import hebrew_text` after putting `scripts/` on `sys.path`.
 """
@@ -20,10 +25,15 @@ __all__ = [
     "batching",
     "blind",
     "catalog",
+    "citation_matcher",
     "corpus_commit",
+    "hebrew_norm",
     "hebrew_text",
     "io",
     "logging_utils",
     "net",
     "sefaria_client",
+    "topic_matcher",
+    "work_matcher",
+    "works_registry",
 ]

@@ -375,15 +375,9 @@ def match_catalog(tref: str) -> tuple[str, str, str, str] | None:
 
 
 def asymmetric_quote_overlap(anchor_text: str, target_he: str) -> float:
-    q_words = norm_cons(anchor_text).split()
-    t_cons = norm_cons(target_he)
-    if len(q_words) < 3 or not t_cons:
-        return 0.0
-    if " ".join(q_words) in t_cons:
-        return 0.98
-    shingles = [" ".join(q_words[i : i + 3]) for i in range(max(1, len(q_words) - 2))]
-    hits = sum(1 for sh in shingles if sh in t_cons)
-    return round(hits / len(shingles), 3)
+    from smlib.citation_matcher import asymmetric_word_overlap
+
+    return asymmetric_word_overlap(anchor_text, target_he)
 
 
 def safe_slug(s: str) -> str:

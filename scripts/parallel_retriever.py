@@ -48,6 +48,9 @@ import hebrew_ref_resolver as hrr  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
 import temporal_selfref_resolver as tsr  # noqa: E402
+from smlib import hebrew_norm as hn  # noqa: E402
+from smlib import topic_matcher as tm  # noqa: E402
+from smlib import work_matcher as wm  # noqa: E402
 import verify_and_resolve_extractions as vae  # noqa: E402
 from smlib.audits_store import load_audits_doc, save_sharded_audits  # noqa: E402
 from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
@@ -154,37 +157,8 @@ for _nname, (_sid, _v, _st, _ord, _th, _als) in NODE_CATALOG.items():
 
 
 def expand_anchor_refs_for_cocitations(cited_refs: set[str]) -> set[str]:
-    """
-    Expand granular segment refs so co-citation lookups also catch parent Bavli dapim,
-    commentary target verses, and hyphenated verse ranges.
-    """
-    expanded: set[str] = set()
-    for sr in cited_refs:
-        s = (sr or "").strip()
-        if not s:
-            continue
-        expanded.add(s)
-        # "Commentator on Base 1:2(:3)" -> also "Base 1:2"
-        if " on " in s:
-            base = s.split(" on ", 1)[1].strip()
-            expanded.add(base)
-            if base.count(":") >= 2:
-                expanded.add(base.rsplit(":", 1)[0])
-        # "Shabbat 21b:10" -> also "Shabbat 21b"
-        m_daf = re.match(r"^([A-Za-z' ]+?\s+\d+[ab]):\d+(?:-\d+)?$", s)
-        if m_daf:
-            expanded.add(m_daf.group(1).strip())
-        # "Genesis 37:2-4" -> also individual verses Genesis 37:2..37:4
-        m_rng = re.match(r"^(.+?\s+\d+:)?(\d+)-(\d+)$", s)
-        if m_rng and m_rng.group(1):
-            a, b = int(m_rng.group(2)), int(m_rng.group(3))
-            if 0 < b - a <= 12:
-                for v in range(a, b + 1):
-                    expanded.add(f"{m_rng.group(1)}{v}")
-        # "Mishneh Torah, ... 1:2:3" or depth-3 Zohar -> parent section
-        if s.count(":") >= 2:
-            expanded.add(s.rsplit(":", 1)[0])
-    return expanded
+    """Expand granular segment refs via `smlib.work_matcher.expand_anchor_refs`."""
+    return wm.expand_anchor_refs(cited_refs)
 
 
 def _prov_rank_for_key(stbl: str, rkey: str) -> int:
@@ -347,16 +321,10 @@ def normalize_source_provider(raw: str | None) -> str:
 
 
 def he_stem_tokens(text: str) -> set[str]:
-    clean = rtr.expand_unambiguous_acronyms_for_search(strip_nikud(text or ""))
-    words = re.findall(r"[\u05D0-\u05EA]{3,}", clean)
-    out: set[str] = set()
-    for w in words:
-        if w in STOPWORDS:
-            continue
-        out.add(w)
-        if len(w) >= 5 and w[0] in "והבכלמש":
-            out.add(w[1:])
-    return out
+    raw_toks = re.findall(r"[\u05D0-\u05EA]{3,}", hn.expand_search_abbreviations(strip_nikud(text or ""), include_aramaic=False))
+    base = {w for w in raw_toks if w not in STOPWORDS}
+    stemmed = set(hn.tokenize_hebrew(text, expand_abbr=True, stem=True, skeleton=False, drop_stopwords=True, min_len=3))
+    return base | stemmed
 
 
 def jaccard_tokens(a: set[str], b: set[str]) -> float:
@@ -377,21 +345,8 @@ def fts_escape_query(tokens: list[str]) -> str:
 
 
 def work_family_key_for(stream: str, sefer_he: str, ref_key: str) -> str:
-    """Group multiple chapters/volumes of the same sefer so <= 1 candidate per sefer is chosen."""
-    if stream == "intra_shem_mishmuel":
-        m = re.match(r"^Shem MiShmuel,\s*([^0-9:]+?)(?:\s+\d|$)", ref_key)
-        node = (m.group(1).strip().lower() if m else sefer_he)
-        return f"sm_{re.sub(r'[^a-z0-9]+', '_', node)}"
-
-    low_ref = ref_key.lower()
-    if low_ref.startswith(("ramban on ", "sforno on ", "or hachaim on ", "kli yakar on ", "haamek davar on ", "rashi on ", "tosafot on ")):
-        return low_ref.split(" on ", 1)[0].strip().replace(" ", "_")
-    base_he = re.sub(
-        r"\s+(?:חלק\s+[א-ת]|אורח\s+חיים|יורה\s+דעה|אבן\s+העזר|חושן\s+משפט|בראשית|שמות|ויקרא|במדבר|דברים|על\s+התורה|על\s+הש[\"״]ס).*$",
-        "",
-        strip_nikud(sefer_he),
-    ).strip()
-    return f"fam_{hashlib.md5(base_he.encode('utf-8')).hexdigest()[:8]}"
+    """Group multiple chapters/volumes of the same sefer via canonical work keys."""
+    return wm.canonical_work_key(sefer_he or ref_key, stream=stream) if not ref_key.startswith("Shem MiShmuel") else wm.canonical_work_key(ref_key, stream=stream)
 
 
 def get_candidate_registry_meta(
@@ -1099,43 +1054,16 @@ def _score_topic_graph_channel(
     excluded_refs: set[str],
     cfg: RetrievalConfig,
 ) -> None:
-    """Traverse Sefaria `topic_refs` (+ optional 1-hop `topic_graph`) from cited refs to open pre-1926 works."""
-    has_tr = con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='topic_refs'").fetchone()
-    if not has_tr:
-        return
+    """Traverse Sefaria `topic_refs` (+ 1-hop `topic_graph`) via `smlib.topic_matcher`."""
     seed_refs = set(prof.get("cited_refs") or ())
     if prof.get("opening_anchor_ref"):
         seed_refs.add(prof["opening_anchor_ref"])
     if not seed_refs:
         return
-    seed_list = sorted(seed_refs)[:18]
-    ph = ",".join("?" for _ in seed_list)
-    try:
-        topic_rows = con.execute(
-            f"SELECT DISTINCT topic_slug FROM topic_refs WHERE ref IN ({ph}) LIMIT 20",
-            tuple(seed_list),
-        ).fetchall()
-    except sqlite3.OperationalError:
-        return
-    if not topic_rows:
-        return
-    topics = [r[0] for r in topic_rows if r[0]]
-    has_tg = con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='topic_graph'").fetchone()
-    if has_tg and topics:
-        t_ph = ",".join("?" for _ in topics[:10])
-        try:
-            rel_rows = con.execute(
-                f"SELECT to_topic FROM topic_graph WHERE from_topic IN ({t_ph}) LIMIT 15",
-                tuple(topics[:10]),
-            ).fetchall()
-            for (rt,) in rel_rows:
-                if rt and rt not in topics:
-                    topics.append(rt)
-        except sqlite3.OperationalError:
-            pass
+    topics = tm.expand_sefaria_topics_for_refs(con, seed_refs, max_seed_topics=20, max_expanded_topics=25)
     if not topics:
         return
-    t_ph = ",".join("?" for _ in topics[:25])
+    t_ph = ",".join("?" for _ in topics)
     try:
         target_rows = con.execute(
             f"""SELECT tr.ref, COUNT(DISTINCT tr.topic_slug) AS n_topics
@@ -1147,7 +1075,7 @@ def _score_topic_graph_channel(
                 GROUP BY tr.ref
                 ORDER BY n_topics DESC
                 LIMIT 35""",
-            tuple(topics[:25]),
+            tuple(topics),
         ).fetchall()
         for r_i, (sref, n_t) in enumerate(target_rows, 1):
             if sref in excluded_refs:

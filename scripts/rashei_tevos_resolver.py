@@ -1308,10 +1308,14 @@ _SAFE_SEARCH_EXPANSIONS: dict[str, str] = {
 
 def expand_unambiguous_acronyms_for_search(text: str) -> str:
     """Expand high-frequency unambiguous acronyms inside FTS/search text without altering punctuation flow."""
+    from smlib.hebrew_norm import expand_search_abbreviations
+
     def _repl(m: re.Match[str]) -> str:
         nt = normalize_tok(m.group(0))
         return _SAFE_SEARCH_EXPANSIONS.get(nt, m.group(0))
-    return GERSHAYIM_RE.sub(_repl, text)
+
+    pre = GERSHAYIM_RE.sub(_repl, text)
+    return expand_search_abbreviations(pre, include_aramaic=False)
 
 
 def _run_self_test() -> None:

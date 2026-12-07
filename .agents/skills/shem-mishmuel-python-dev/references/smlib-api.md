@@ -91,3 +91,39 @@ Non-`assert` verification gates (enforced even under `python -O`):
 - `load_audits_doc(audits_dir=AUDITS_DIR, *, manifest=None, root=None) -> dict`: reads `data/audits/index.json` + all shards when present, falling back cleanly to legacy monolithic `data/audits/audits.json`.
 - `build_sharded_audit_writes(audits, *, schema_version="1.0.0", audits_dir=AUDITS_DIR, root=None, known_sections=None, keep_monolithic=False) -> dict[Path, dict]`
 - `save_sharded_audits(audits_doc, *, audits_dir=AUDITS_DIR, root=None, known_sections=None, remove_legacy_monolith=True) -> dict`: writes section shards, `global.json`, and `index.json` atomically via `atomic_write_json` and removes obsolete `audits.json` when present.
+
+---
+
+## `smlib/hebrew_norm.py` (Unified Hebrew/Aramaic Search & Acronym Normalization)
+
+- Loaded from shared lexicon `web/matching-lexicon.json`: `load_matching_lexicon()`, `STOPWORDS_HE`, `STOPWORDS_SKEL`, `ARAMAIC_STOPWORDS_SKEL`, `FINAL_LETTER_TRANS`.
+- `norm_quotes(text)`, `fold_final_letters(text)`, `expand_piotrkow_contractions(text)`, `expand_search_abbreviations(text, *, include_aramaic=True)`.
+- `norm_search_text(text, *, expand_abbr=False, normalize_divine=True, fold_finals=False)`: maqaf-safe consonantal normalization unifying Divine-Name spellings and collapsing punctuation to spaces.
+- `skeleton_vav_yod(text)`, `strip_proclitics(word, *, max_strip=2, min_stem_len=3)`, `core_hebrew_stem(word, *, fold_finals=False)`, `aramaic_stem_norm(word)`, `aramaic_skeleton(text)`, `stem_hebrew_word(word, *, aramaic=False, skeleton=True, fold_finals=False)`, `tokenize_hebrew(...)`.
+- `parse_hebrew_gematria(tok, *, max_val=1000)`, `int_to_hebrew_gematria(n)`, `center_excerpt(raw_he, query_text, *, max_len=560, anchor_char_pos=None)`.
+
+---
+
+## `smlib/work_matcher.py` (Unified Sefer, Ref Alias & Consistency Matcher)
+
+- `ZOHAR_DAF_RANGES`, `derive_hilchot_keyword_map()`: canonical Zohar folio ranges and dynamically derived mappings across all `83` Rambam Hilchot treatises.
+- `norm_work_title(text, *, skeleton=False)`, `canonical_work_key(work_or_ref, *, provider="", repo_path="", stream="")`, `resolve_external_book_meta(raw_ref, fallback_category="")` (including Hebrew `X על Y` commentator scoping & quote-protected short acronyms).
+- `zohar_daf_to_parsha_refs(vol, daf_str)`, `ref_aliases(sref)`, `expand_anchor_refs(cited_refs)`, `hebrew_display_to_sefaria_refs(display_ref_he, requested_refs=None)`, `repair_malformed_sefaria_refs(...)`.
+- `is_work_consistent(display_ref_he, requested_refs, cand_ref, cand_work_he, cand_cat, cand_provider)`, `ref_matches_display_he(sref, disp_he)`.
+
+---
+
+## `smlib/topic_matcher.py` (Unified Topic Clustering & Hybrid Relatedness)
+
+- `TopicMatchConfig` (`merge_jaccard_min=0.60`, `merge_synonym_jaccard_min=0.55`, `merge_embed_cos_min=0.85`), `DEFAULT_TOPIC_CONFIG`, `TopicSignature`.
+- `extract_topic_signature(term_he, glossary_he="")`, `topic_similarity(sig_a, sig_b, *, embed_cos=None, config=...)`.
+- `cluster_topics(topics_list, *, embed_fn=None, config=..., preserve_ids=True)`: order-independent medoid-guarded topic clustering writing `aliases_he`, deduplicating occurrences, and recomputing surviving `related_topic_ids`.
+- `match_mashal_motifs(text_he)`, `expand_sefaria_topics_for_refs(con, seed_refs, *, exclude_refs=None, limit=35)`.
+
+---
+
+## `smlib/citation_matcher.py` (Unified Citation Overlap, Queries & Thresholds)
+
+- `CitationMatchConfig` (`skeleton_weight=0.96`, `aramaic_weight=0.91`, `phonetic_weight=0.85`, profile-calibrated `ein_mishpat_*` and `e5_*` min thresholds), `DEFAULT_CITATION_CONFIG`.
+- `expand_quote_for_matching(exact_text)`, `extract_content_words(text, *, strip_author_cues=False)`, `extract_query_terms_for_fts(text)`, `extract_directional_claim_window(...)`.
+- `asymmetric_word_overlap(phrase_text, target_he)`, `compute_strict_overlap(quote_text, candidate_he)`, `find_anchor_span_in_segment(source_raw, quote_text)`, `calibrated_dense_min_score(config_or_name, *, task="citation")`.

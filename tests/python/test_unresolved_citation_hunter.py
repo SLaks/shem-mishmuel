@@ -160,84 +160,86 @@ class TestTwoTierEmbeddingsIsolationAndRerankCache(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             db_p = Path(tmp) / "emb.sqlite"
             con = sqlite3.connect(str(db_p))
-            se.ensure_embeddings_table(con)
-            se.ensure_citation_fast_tables(con)
-            se.ensure_citation_rerank_cache(con)
+            try:
+                se.ensure_embeddings_table(con)
+                se.ensure_citation_fast_tables(con)
+                se.ensure_citation_rerank_cache(con)
 
-            # Seed an existing 2048d parallel passage_embeddings row; ensure B1/B2 never mutate it
-            dummy_17b = np.zeros(2048, dtype=np.float16).tobytes()
-            con.execute(
-                "INSERT INTO passage_embeddings VALUES ('segments', 'Existing 1:1', 'maharal', 'maharal', ?)",
-                (dummy_17b,),
-            )
-
-            # Seed tiny 384d fast vectors
-            v_match = np.zeros(384, dtype=np.float32)
-            v_match[0] = 1.0
-            v_other = np.zeros(384, dtype=np.float32)
-            v_other[1] = 1.0
-            con.execute(
-                "INSERT INTO citation_embeddings_fast VALUES ('segments', 'Ner Mitzvah 1:5', 0, 'נר_מצוה', ?)",
-                (v_match.astype(np.float16).tobytes(),),
-            )
-            con.execute(
-                "INSERT INTO citation_embeddings_fast VALUES ('segments', 'Other 1:1', 0, 'אחר', ?)",
-                (v_other.astype(np.float16).tobytes(),),
-            )
-            con.commit()
-
-            q_vec = np.array([v_match], dtype=np.float32)
-            with mock.patch.object(se, "encode_queries", return_value=q_vec):
-                hits = se.search_citation_fast_dense(
-                    con,
-                    ["גלות לשון התגלות"],
-                    book_names_he=["נר מצוה"],
-                    top_k=5,
+                # Seed an existing 2048d parallel passage_embeddings row; ensure B1/B2 never mutate it
+                dummy_17b = np.zeros(2048, dtype=np.float16).tobytes()
+                con.execute(
+                    "INSERT INTO passage_embeddings VALUES ('segments', 'Existing 1:1', 'maharal', 'maharal', ?)",
+                    (dummy_17b,),
                 )
-            self.assertEqual(len(hits), 1)
-            self.assertEqual(hits[0][1:4], ("segments", "Ner Mitzvah 1:5", 0))
 
-            # Calibrated ein-mishpat threshold check
-            self.assertAlmostEqual(se.config_for_profile("ein-mishpat-ai-1.7b").citation_min_score, 0.28)
-            self.assertAlmostEqual(se.config_for_profile("e5-small").citation_min_score, 0.72)
-
-            # Test lazy rerank cache hit + write-through (mock model encoding once)
-            fake_doc_vecs = np.zeros((1, 2048), dtype=np.float32)
-            fake_doc_vecs[0, 3] = 1.0
-            fake_q_vecs = np.zeros((1, 2048), dtype=np.float32)
-            fake_q_vecs[0, 3] = 0.8
-            fake_q_vecs[0, 4] = 0.6
-
-            class _FakeModel:
-                prompts = {"document": "", "sources_of_ruling": ""}
-
-            with (
-                mock.patch.object(se, "_load_model", return_value=_FakeModel()),
-                mock.patch.object(se, "_encode_text_batch", return_value=fake_doc_vecs) as enc_mock,
-                mock.patch.object(se, "encode_queries", return_value=fake_q_vecs),
-            ):
-                r1 = se.rerank_citation_candidates_ein_mishpat(
-                    con,
-                    ["לשון התגלות"],
-                    [("segments", "Ner Mitzvah 1:5", 0, "טקסט מנר מצוה")],
-                    profile_name="ein-mishpat-ai-1.7b",
+                # Seed tiny 384d fast vectors
+                v_match = np.zeros(384, dtype=np.float32)
+                v_match[0] = 1.0
+                v_other = np.zeros(384, dtype=np.float32)
+                v_other[1] = 1.0
+                con.execute(
+                    "INSERT INTO citation_embeddings_fast VALUES ('segments', 'Ner Mitzvah 1:5', 0, 'נר_מצוה', ?)",
+                    (v_match.astype(np.float16).tobytes(),),
                 )
-                self.assertEqual(enc_mock.call_count, 1)
-                self.assertAlmostEqual(r1[0][0], 0.8, places=3)
-
-                # Second call MUST hit SQLite cache with zero re-encoding!
-                r2 = se.rerank_citation_candidates_ein_mishpat(
-                    con,
-                    ["לשון התגלות"],
-                    [("segments", "Ner Mitzvah 1:5", 0, "טקסט מנר מצוה")],
-                    profile_name="ein-mishpat-ai-1.7b",
+                con.execute(
+                    "INSERT INTO citation_embeddings_fast VALUES ('segments', 'Other 1:1', 0, 'אחר', ?)",
+                    (v_other.astype(np.float16).tobytes(),),
                 )
-                self.assertEqual(enc_mock.call_count, 1)
-                self.assertAlmostEqual(r2[0][0], 0.8, places=3)
+                con.commit()
 
-            # Confirm passage_embeddings remained strictly untouched
-            self.assertEqual(con.execute("SELECT COUNT(*) FROM passage_embeddings").fetchone()[0], 1)
-            con.close()
+                q_vec = np.array([v_match], dtype=np.float32)
+                with mock.patch.object(se, "encode_queries", return_value=q_vec):
+                    hits = se.search_citation_fast_dense(
+                        con,
+                        ["גלות לשון התגלות"],
+                        book_names_he=["נר מצוה"],
+                        top_k=5,
+                    )
+                self.assertEqual(len(hits), 1)
+                self.assertEqual(hits[0][1:4], ("segments", "Ner Mitzvah 1:5", 0))
+
+                # Calibrated ein-mishpat threshold check
+                self.assertAlmostEqual(se.config_for_profile("ein-mishpat-ai-1.7b").citation_min_score, 0.28)
+                self.assertAlmostEqual(se.config_for_profile("e5-small").citation_min_score, 0.72)
+
+                # Test lazy rerank cache hit + write-through (mock model encoding once)
+                fake_doc_vecs = np.zeros((1, 2048), dtype=np.float32)
+                fake_doc_vecs[0, 3] = 1.0
+                fake_q_vecs = np.zeros((1, 2048), dtype=np.float32)
+                fake_q_vecs[0, 3] = 0.8
+                fake_q_vecs[0, 4] = 0.6
+
+                class _FakeModel:
+                    prompts = {"document": "", "sources_of_ruling": ""}
+
+                with (
+                    mock.patch.object(se, "_load_model", return_value=_FakeModel()),
+                    mock.patch.object(se, "_encode_text_batch", return_value=fake_doc_vecs) as enc_mock,
+                    mock.patch.object(se, "encode_queries", return_value=fake_q_vecs),
+                ):
+                    r1 = se.rerank_citation_candidates_ein_mishpat(
+                        con,
+                        ["לשון התגלות"],
+                        [("segments", "Ner Mitzvah 1:5", 0, "טקסט מנר מצוה")],
+                        profile_name="ein-mishpat-ai-1.7b",
+                    )
+                    self.assertEqual(enc_mock.call_count, 1)
+                    self.assertAlmostEqual(r1[0][0], 0.8, places=3)
+
+                    # Second call MUST hit SQLite cache with zero re-encoding!
+                    r2 = se.rerank_citation_candidates_ein_mishpat(
+                        con,
+                        ["לשון התגלות"],
+                        [("segments", "Ner Mitzvah 1:5", 0, "טקסט מנר מצוה")],
+                        profile_name="ein-mishpat-ai-1.7b",
+                    )
+                    self.assertEqual(enc_mock.call_count, 1)
+                    self.assertAlmostEqual(r2[0][0], 0.8, places=3)
+
+                # Confirm passage_embeddings remained strictly untouched
+                self.assertEqual(con.execute("SELECT COUNT(*) FROM passage_embeddings").fetchone()[0], 1)
+            finally:
+                con.close()
 
 
 class TestValidatorsCanaryAndOralSchema(unittest.TestCase):

@@ -38,6 +38,11 @@ from smlib.catalog import classify_stream  # noqa: E402
 from smlib.io import atomic_write_json  # noqa: E402
 from smlib.logging_utils import record_pipeline_issue  # noqa: E402
 from smlib.sefaria_client import norm_book_family, verify_title_match  # noqa: E402
+from smlib.work_matcher import (  # noqa: E402
+    ZOHAR_DAF_RANGES,
+    ref_aliases as _smlib_ref_aliases,
+    zohar_daf_to_parsha_refs as _smlib_zohar_daf_to_parsha_refs,
+)
 from smlib.works_registry import get_works_registry  # noqa: E402
 
 RAW_DIR = ROOT / "local_db" / "sefaria_raw"
@@ -380,181 +385,13 @@ def join_jagged_text(he_data: Any) -> str:
     return ""
 
 
-ZOHAR_DAF_RANGES: dict[int, list[tuple[float, float, str]]] = {
-    1: [
-        (1.0, 14.5, "Zohar, Introduction"),
-        (15.0, 59.0, "Zohar, Bereshit"),
-        (59.5, 76.5, "Zohar, Noach"),
-        (76.5, 96.5, "Zohar, Lech Lecha"),
-        (97.0, 120.5, "Zohar, Vayera"),
-        (121.0, 134.0, "Zohar, Chayei Sara"),
-        (134.0, 146.5, "Zohar, Toldot"),
-        (146.5, 165.5, "Zohar, Vayetzei"),
-        (165.5, 179.0, "Zohar, Vayishlach"),
-        (179.0, 193.0, "Zohar, Vayeshev"),
-        (193.0, 205.0, "Zohar, Miketz"),
-        (205.0, 211.5, "Zohar, Vayigash"),
-        (211.5, 251.5, "Zohar, Vayechi"),
-    ],
-    2: [
-        (2.0, 22.0, "Zohar, Shemot"),
-        (22.0, 32.0, "Zohar, Vaera"),
-        (32.0, 44.0, "Zohar, Bo"),
-        (44.5, 67.0, "Zohar, Beshalach"),
-        (67.0, 94.0, "Zohar, Yitro"),
-        (94.0, 126.0, "Zohar, Mishpatim"),
-        (126.0, 179.0, "Zohar, Terumah"),
-        (179.0, 187.5, "Zohar, Tetzaveh"),
-        (187.5, 194.5, "Zohar, Ki Tisa"),
-        (194.5, 220.0, "Zohar, Vayakhel"),
-        (220.0, 269.0, "Zohar, Pekudei"),
-    ],
-    3: [
-        (2.0, 26.0, "Zohar, Vayikra"),
-        (26.0, 36.0, "Zohar, Tzav"),
-        (36.0, 42.0, "Zohar, Shmini"),
-        (42.0, 52.0, "Zohar, Tazria"),
-        (52.0, 56.0, "Zohar, Metzora"),
-        (56.0, 80.0, "Zohar, Achrei Mot"),
-        (80.0, 88.0, "Zohar, Kedoshim"),
-        (88.0, 107.5, "Zohar, Emor"),
-        (107.5, 112.5, "Zohar, Behar"),
-        (112.5, 115.5, "Zohar, Bechukotai"),
-        (117.0, 121.5, "Zohar, Bamidbar"),
-        (121.5, 148.0, "Zohar, Nasso"),
-        (127.5, 145.0, "Zohar, Idra Rabba"),
-        (148.0, 156.5, "Zohar, Beha'alotcha"),
-        (156.5, 175.5, "Zohar, Sh'lach"),
-        (175.5, 179.0, "Zohar, Korach"),
-        (179.0, 184.5, "Zohar, Chukat"),
-        (184.5, 212.5, "Zohar, Balak"),
-        (213.0, 259.0, "Zohar, Pinchas"),
-        (259.0, 260.5, "Zohar, Vaetchanan"),
-        (260.5, 270.0, "Zohar, Eikev"),
-        (274.5, 276.5, "Zohar, Shoftim"),
-        (276.5, 283.5, "Zohar, Ki Teitzei"),
-        (283.5, 287.5, "Zohar, Vayeilech"),
-        (287.5, 296.5, "Zohar, Idra Zuta"),
-        (287.5, 299.5, "Zohar, Ha'Azinu"),
-    ],
-}
-
-
 def zohar_daf_to_parsha_refs(vol: int, daf_str: str) -> list[str]:
     """Map Zohar volume + Mantua/Vilna daf (`85a`) to candidate Sefaria Parsha titles."""
-    m = re.match(r"^(\d+)([ab])$", (daf_str or "").strip().lower())
-    if not m:
-        return []
-    val = int(m.group(1)) + (0.5 if m.group(2) == "b" else 0.0)
-    return [sec for lo, hi, sec in ZOHAR_DAF_RANGES.get(vol, []) if lo <= val <= hi]
+    return _smlib_zohar_daf_to_parsha_refs(vol, daf_str)
 
 
 def ref_aliases(sref: str) -> list[str]:
-    s = (sref or "").strip().rstrip(".,;: ")
-    cands = [s]
-    prefix_repls = [
-        ("Bereshit Rabbah ", "Bereishit Rabbah "),
-        ("Bereishit Rabbah ", "Bereshit Rabbah "),
-        ("Pri Tzadik", "Peri Tzadik"),
-        ("Peri Tzadik", "Pri Tzadik"),
-        ("Berakhot ", "Berachot "),
-        ("Berachot ", "Berakhot "),
-        ("Ta'anit ", "Taanit "),
-        ("Taanit ", "Ta'anit "),
-        ("Avot ", "Pirkei Avot "),
-        ("Avot ", "Mishnah Avot "),
-        ("Tamid ", "Mishnah Tamid "),
-        ("Chagigah", "Chagiga"),
-        ("1 Samuel", "I Samuel"),
-        ("2 Samuel", "II Samuel"),
-        ("1 Kings", "I Kings"),
-        ("2 Kings", "II Kings"),
-        ("1 Chronicles", "I Chronicles"),
-        ("2 Chronicles", "II Chronicles"),
-        ("Kohelet", "Ecclesiastes"),
-        ("Tehillim", "Psalms"),
-        ("Mishlei", "Proverbs"),
-        ("Shir HaShirim", "Song of Songs"),
-        ("Shulchan Aruch, ", "Shulchan Arukh, "),
-        ("Shulchan Arukh, ", "Shulchan Aruch, "),
-        ("Pesikta d'Rav Kahana", "Pesikta DeRav Kahana"),
-        ("Mekhilta d'Rabbi Yishmael", "Mekhilta DeRabbi Yishmael"),
-        ("Avot d'Rabbi Natan", "Avot DeRabbi Natan"),
-        ("Avot D'Rabbi Natan", "Avot DeRabbi Natan"),
-        ("Masekhet Soferim", "Tractate Soferim"),
-        ("Baal HaTurim", "Ba'al HaTurim"),
-        ("Zohar, Naso", "Zohar, Nasso"),
-        ("Zohar, Shelach", "Zohar, Sh'lach"),
-        ("Zohar, Ki Tetzei", "Zohar, Ki Teitzei"),
-        ("Midrash Tanchuma, Ha'azinu", "Midrash Tanchuma, Haazinu"),
-        ("Sha'arei Orah", "Shaarei Orah"),
-        ("Sifra, Baraita d'Rabbi Yishmael", "Sifra, Baraita DeRabbi Yishmael"),
-        ("Gur Aryeh on Numbers", "Gur Aryeh on Bamidbar"),
-        ("Milchamot Hashem on ", "Milchemet Hashem on "),
-        ("Milchemet Hashem on ", "Milchamot Hashem on "),
-        ("Bayit Chadash, ", "Bach, "),
-        ("Pesach Haggadah, Magid,", "Pesach Haggadah, Maggid,"),
-        ("Pesach Haggadah, Maggid, ", "Pesach Haggadah, Magid, "),
-        ("Machzor Rosh Hashanah, ", "Machzor Rosh Hashanah Ashkenaz, "),
-        ("Machzor Rosh Hashanah Ashkenaz, ", "Machzor Rosh Hashanah, "),
-        ("Mekhilta DeRabbi Yishmael", "Mekhilta d'Rabbi Yishmael"),
-        ("Mekhilta DeRabbi Shimon bar Yochai", "Mekhilta d'Rabbi Shimon bar Yochai"),
-        ("Sefer Mitzvot Gadol, Positive", "Sefer Mitzvot Gadol, Positive Commandments"),
-        ("Sefer Mitzvot Gadol, Negative", "Sefer Mitzvot Gadol, Negative Commandments"),
-        ("Duties of the Heart, Fifth Treatise", "Duties of the Heart, Fifth Treatise on Devotion of All Deeds"),
-        ("Duties of the Heart, Second Treatise", "Duties of the Heart, Second Treatise on Examination"),
-        ("Hasagot HaRamban on Sefer HaMitzvot, Principle ", "Hasagot HaRamban on Sefer HaMitzvot, Shorashim "),
-        ("Hasagot HaRamban on Sefer HaMitzvot, Shoresh ", "Hasagot HaRamban on Sefer HaMitzvot, Shorashim "),
-        ("Derishah, Yoreh Deah ", "Drisha on Tur, Yoreh Deah "),
-        ("Derishah, Yoreh Deah ", "Derishah on Tur, Yoreh Deah "),
-        ("Derishah, Yoreh Deah ", "Drisha, Yoreh Deah "),
-        ("Penei Yehoshua on ", "Pnei Yehoshua on "),
-        ("Pnei Yehoshua on ", "Penei Yehoshua on "),
-        ("Penei Yehoshua ", "Pnei Yehoshua "),
-        ("Chiddushei Aggadot, ", "Chiddushei Agadot on "),
-        ("Chiddushei Aggadot on ", "Chiddushei Agadot on "),
-        ("Chiddushei Agadot on ", "Chidushei Agadot on "),
-        ("Chidushei Agadot on ", "Chiddushei Agadot on "),
-        ("Chiddushei Halakhot on ", "Chiddushei Halachot on "),
-        ("Chiddushei Halachot on ", "Chiddushei Halakhot on "),
-        ("Teshuvot HaRashba Part IV ", "Teshuvot haRashba part IV "),
-        ("Teshuvot HaRashba, Part IV ", "Teshuvot haRashba part IV "),
-        ("Teshuvot HaRashba part IV ", "Teshuvot haRashba part IV "),
-        ("Taalumot Chokhmah", "Ta'alumot Chokhmah"),
-        ("Ta'alumot Chokhmah", "Taalumot Chochmah"),
-        ("Siddur Ashkenaz, Weekday, Shacharit, Amidah, Modim", "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving"),
-        ("Siddur Ashkenaz, Berachot, Birkat HaMazon", "Siddur Ashkenaz, Berachot, Birkat Hanehenin, Eating, Brachot Achronot"),
-        ("Siddur Ashkenaz, Shabbat, Zemirot, Mah Yedidut", "Siddur Sefard, Shabbat, Zemirot"),
-        ("Siddur Ashkenaz, Weekday, Shacharit, Vehu Rachum", "Siddur Ashkenaz, Weekday, Shacharit, Preparatory Prayers, Vehu Rachum"),
-        ("Mishneh Torah, Substituted Offerings ", "Mishneh Torah, Substitution "),
-        ("Mishneh Torah, Wounding and Damaging ", "Mishneh Torah, One Who Injures a Person or Property "),
-        ("Mishneh Torah, Vessels of the Sanctuary ", "Mishneh Torah, Vessels of the Sanctuary and Those Who Serve Therein "),
-    ]
-    for a, b in prefix_repls:
-        if s.startswith(a):
-            cands.append(b + s[len(a):])
-    m_z = re.match(r"^Zohar\s+([123])[:\.](\d+[ab])(?::(\d+))?$", s)
-    if m_z:
-        vol, daf, seg = m_z.group(1), m_z.group(2), m_z.group(3)
-        cands.append(f"Zohar.{vol}.{daf}" + (f".{seg}" if seg else ""))
-        cands.append(f"Zohar.{vol}.{daf}")
-        cands.extend(zohar_daf_to_parsha_refs(int(vol), daf))
-    elif s == "Sefer Mitzvot Gadol":
-        cands.append("Sefer Mitzvot Gadol, Positive Commandments")
-    extra: list[str] = []
-    for cand in list(cands):
-        if "Orach Chaim" in cand:
-            extra.append(cand.replace("Orach Chaim", "Orach Chayim"))
-        if "Orach Chayim" in cand:
-            extra.append(cand.replace("Orach Chayim", "Orach Chaim"))
-        if "Yoreh Deah" in cand:
-            extra.append(cand.replace("Yoreh Deah", "Yoreh De'ah"))
-        if "d'Rabbi" in cand:
-            extra.append(cand.replace("d'Rabbi", "DeRabbi"))
-        if "d'Rav" in cand:
-            extra.append(cand.replace("d'Rav", "DeRav"))
-    cands.extend(extra)
-    return list(dict.fromkeys(x for x in cands if x))
+    return _smlib_ref_aliases(sref)
 
 
 def _has_nonempty_he(data: Any) -> bool:
