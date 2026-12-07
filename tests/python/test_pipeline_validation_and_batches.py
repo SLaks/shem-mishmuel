@@ -307,6 +307,14 @@ class TestAssembleAndMerge(unittest.TestCase):
             v2_topics = json.loads((troot / "local_db" / "authored" / "v2_topics_by_mid.json").read_text(encoding="utf-8"))
             self.assertIn("miketz-5671-01", v2_topics)
 
+    def test_parallel_retriever_exposes_pipeline_scripts_on_sys_path(self) -> None:
+        import parallel_retriever
+
+        self.assertIn(str(parallel_retriever.PIPELINE_SCRIPTS_DIR), sys.path)
+        import assemble_and_merge as aam
+
+        self.assertTrue(hasattr(aam, "upgrade_and_rebuild_global_indexes"))
+
 
 if __name__ == "__main__":
     unittest.main()
