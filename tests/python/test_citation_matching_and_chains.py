@@ -83,6 +83,27 @@ class TestCitationZoneMatcher(unittest.TestCase):
         self.assertEqual(raw[ts:te], text)
         self.assertEqual(text, 'בראשית ברא"')
 
+    def test_scan_fts_candidates_in_segment_with_acronym(self) -> None:
+        raw = 'במדרש כי הקב"ה מתאוה לתפלתן של צדיקים וממתין להם.'
+        toks = czm.tokenize_raw(raw)
+        zones = czm.partition_citation_zones(raw, toks)
+
+        conn = sqlite3.connect(":memory:")
+        conn.execute("CREATE TABLE segments (sefaria_ref TEXT, he_ref TEXT, category TEXT, he_text TEXT)")
+        conn.execute("CREATE VIRTUAL TABLE segments_fts USING fts5(sefaria_ref, he_consonants)")
+        he_txt = "הקדוש ברוך הוא מתאוה לתפלתן של צדיקים"
+        conn.execute(
+            "INSERT INTO segments VALUES (?, ?, ?, ?)",
+            ("Bereshit Rabbah 45:4", "בראשית רבה מ״ה:ד׳", "midrash_aggadah", he_txt),
+        )
+        conn.execute(
+            "INSERT INTO segments_fts VALUES (?, ?)",
+            ("Bereshit Rabbah 45:4", czm.norm_cons(he_txt)),
+        )
+        hits = czm.scan_fts_candidates_in_segment(conn, raw, zones, toks)
+        conn.close()
+        self.assertTrue(any(h["sefaria_ref"] == "Bereshit Rabbah 45:4" for h in hits), f"Expected Midrash FTS hit, got {hits}")
+
 
 class TestCitationChainBuilder(unittest.TestCase):
     def test_normalize_spaced_sefaria_refs(self) -> None:

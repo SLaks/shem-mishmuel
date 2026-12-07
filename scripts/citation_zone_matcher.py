@@ -23,6 +23,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import hebrew_ref_resolver as hrr  # noqa: E402
+import rashei_tevos_resolver as rtr  # noqa: E402
 from smlib import citation_matcher as cm  # noqa: E402
 from smlib import hebrew_norm as hn  # noqa: E402
 from smlib import hebrew_text as ht  # noqa: E402
