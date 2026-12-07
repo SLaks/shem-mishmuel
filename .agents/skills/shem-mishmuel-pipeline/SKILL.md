@@ -27,6 +27,8 @@ All corpus shards use `schema_version: "2.0.0"` under the Option C editorial mod
 | Parallel Blind Stage 2 Deep Judge | `parallel_blind_batches_s2/pbbatch_s2_*.json` (`24–30` items, `<= 42 KB` / `44.8 KB`) | `inherit` | `10–15` | `parallel_blind` |
 | Citation Blind Verifier | `blind_batches/blind_*.json` (`<= 42 KB`, `<= 30` items) | `flash` / `inherit` | `10–15` | `blind` |
 | Vague Author / Vague Blind (Step 6B) | `vbatch_*.json` / `vague_blind_batches/blind_*.json` (`<= 42 KB`) | `inherit` / `flash` | `10–15` | `vague_author` / `vague_blind` |
+| Typo Triage (Step 6D) | `typo_triage_batches/tbatch_*.json` (`<= 36 KB`, tail-merged `<= 44 KB`) | `flash` | `10–15` | `typo_triage` |
+| Typo Blind Judge (Step 6D) | `typo_blind_batches/tbbatch_*.json` (`<= 44 KB`, `<= 26` items) | `inherit` | `10–15` | `typo_blind` |
 
 ---
 
@@ -122,7 +124,7 @@ Canary Decoy false-accept rate MUST remain strictly `< 3%` on both Stage 1 and S
 ```powershell
 uv run python .agents/skills/shem-mishmuel-pipeline/scripts/assemble_and_merge.py --run-dir local_db/runs/<run_id>
 ```
-*(Both `--run-dir` and `--rebuild-existing` automatically run `citation_chain_builder.py` for multi-hop citation chains, same-segment `extra_anchors`, `opening_catalyst` resync, and verbal diyuk verification, rebuild `data/indexes/graph.json` via `build_beit_midrash_graph.py`, and register `beit_midrash_graph` in `manifest.json`.)*
+*(Both `--run-dir` and `--rebuild-existing` automatically replay persistent `local_db/typo_overrides.json` diplomatic typo annotations and `local_db/nikud_contextual_overrides.json` contextual homograph fixes, run `citation_chain_builder.py` for multi-hop citation chains, same-segment `extra_anchors`, `opening_catalyst` resync, and verbal diyuk verification, rebuild `data/indexes/graph.json` via `build_beit_midrash_graph.py`, and register `beit_midrash_graph` in `manifest.json`.)*
 Then execute Step 6B vague-attribution resolution & Step 6C external-source resolution scoped to `--run-dir` (using `references/subagent-prompts.md` + `scripts/validate_batch.py` for `--kind vague_author` / `vague_blind`):
 ```powershell
 uv run python scripts/extract_vague_refs.py --run-dir local_db/runs/<run_id>
@@ -134,8 +136,23 @@ uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs
 uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage vague-blind --run-dir local_db/runs/<run_id>
 uv run python scripts/merge_vague_citations.py --run-dir local_db/runs/<run_id>
 uv run python scripts/external_source_resolver.py --apply --run-dir local_db/runs/<run_id>
-uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage post-merge --run-dir local_db/runs/<run_id> --require-vague-pass
 ```
+
+### Step 6D: Diplomatic Print-Typo Detection & Homograph Repair (`detect_typos.py`)
+Run 4-channel typo scanning (`Sefaria/BEREL_3.0-hebrew-error-detector`, live Sefaria API jagged-text diff, 68-volume SM + 715K SQLite hapax/OCR/split sieve, and verified citation-anchor diff), Canary-audited blind verification, and homograph nikud repair automatically scoped to `--run-dir`:
+```powershell
+uv run python scripts/detect_typos.py --download-model                             # BypassSandbox=true once
+uv run python scripts/detect_typos.py --fetch-sefaria-live --run-dir local_db/runs/<run_id>  # BypassSandbox=true
+uv run python scripts/detect_typos.py --scan --run-dir local_db/runs/<run_id>
+# Run typo-triage (Model: flash, --kind typo_triage) -> typo_triage_authored/tverdict_*.json
+uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage typo-triage --run-dir local_db/runs/<run_id>
+uv run python scripts/detect_typos.py --prepare-blind --run-dir local_db/runs/<run_id>
+# Run typo-blind-mashgiach (Model: inherit, --kind typo_blind) -> typo_blind_verdicts/tbverdict_*.json
+uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage typo-blind --run-dir local_db/runs/<run_id>
+uv run python scripts/detect_typos.py --apply --run-dir local_db/runs/<run_id>
+uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage post-merge --run-dir local_db/runs/<run_id> --require-vague-pass --require-typo-pass
+```
+*(Add `--vocalize-suggestions` to `--apply` when any newly accepted lexical typo lacks a corpus/SQLite pointed attestation and requires Dicta Nakdan vocalization; persists to `local_db/typo_overrides.json` and `local_db/nikud_contextual_overrides.json` so `source_raw` stays immutable.)*
 
 ### Step 7: End-to-End Validation
 Run the deterministic schema, consonant, nikud (`>= 97%`), per-paragraph `step_he`, anti-RT-mirror `glosses_he` (`scripts/gloss_filter.py`), Two-Tier parallel, and cross-index gates plus docs check:

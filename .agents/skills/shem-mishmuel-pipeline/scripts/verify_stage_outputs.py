@@ -34,13 +34,15 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import detect_typos as dt  # noqa: E402
 import gloss_filter as gf  # noqa: E402
 import nikud_aligner as na  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402
+import validate_batch as vb  # noqa: E402
 from smlib.audits_store import load_audits_doc  # noqa: E402
-from smlib.blind import gate  # noqa: E402
+from smlib.blind import gate, load_verdicts_map  # noqa: E402
 from smlib.catalog import STREAM_LABELS_HE, VALID_RELS, VALID_ROLES  # noqa: E402
 from smlib.hebrew_text import DIACRITICS_RE  # noqa: E402
 from smlib.io import atomic_write_json, atomic_write_text  # noqa: E402
@@ -142,6 +144,8 @@ def write_summary_markdown() -> None:
         "missing_or_invalid_blind_verdict": "Blind verifier omitted a blind_id or returned blank claims / invalid scores.",
         "missing_or_invalid_vague_author": "Vague-attribution authoring output missed an item, returned invalid resolution/ref, or had blank attribution note.",
         "missing_or_invalid_vague_blind": "Vague-attribution blind verifier omitted a blind_id or returned blank claims / invalid verdict.",
+        "missing_or_invalid_typo_triage": "Typo triage output missed a candidate tid or failed decision/nikud/unpointed validation.",
+        "missing_or_invalid_typo_blind": "Typo blind verifier omitted a bid, returned invalid unpointed claims/kind, or tripped Canary gate.",
         "rejected_sefaria_autolink": "Blind Mashgiach caught and rejected an inaccurate upstream Sefaria link.",
         "girsa_variant_detected": "Blind Mashgiach confirmed citation with a textual girsa difference vs. Sefaria.",
         "external_or_unconfirmed_source": "Explicitly named external/print source marked with circle (○) pending full text in local DB.",
@@ -823,7 +827,12 @@ def check_vague_blind_stage(run_dir: Path, log_issues: bool = True) -> int:
     return 0
 
 
-def scan_post_merge(run_dir: Path | None = None, require_vague_pass: bool = False, log_issues: bool = True) -> int:
+def scan_post_merge(
+    run_dir: Path | None = None,
+    require_vague_pass: bool = False,
+    require_typo_pass: bool = False,
+    log_issues: bool = True,
+) -> int:
     """
     Scans assembled `data/` shards and `data/audits/audits.json` to populate
     `local_db/logs/pipeline_issues.jsonl` and `INVESTIGATION_SUMMARY.md` with
@@ -1101,6 +1110,43 @@ def scan_post_merge(run_dir: Path | None = None, require_vague_pass: bool = Fals
             if inv_items and not ((run_dir / "vague_candidates_shortlist.json").exists() and (run_dir / "vague_blind_key.json").exists()):
                 print(
                     f"POST-MERGE GATE FAILED: {inv_p} has {len(inv_items)} vague items, but Step 6B shortlist/blind artifacts are incomplete in {run_dir}!"
+                )
+                return 2
+
+    if require_typo_pass and run_dir:
+        cand_p = dt.resolve_typo_candidates_path(run_dir)
+        apply_p = run_dir / "typo_apply_summary.json"
+        if not cand_p.exists() or not apply_p.exists():
+            print(
+                f"POST-MERGE GATE FAILED: Missing Step 6D typo artifacts in {run_dir} "
+                f"(candidates={cand_p.exists()}, typo_apply_summary={apply_p.exists()})!\n"
+                f"Run:\n"
+                f"  python scripts/detect_typos.py --scan --run-dir {run_dir}\n"
+                f"  python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage typo-triage --run-dir {run_dir}\n"
+                f"  python scripts/detect_typos.py --prepare-blind --run-dir {run_dir}\n"
+                f"  python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage typo-blind --run-dir {run_dir}\n"
+                f"  python scripts/detect_typos.py --apply --run-dir {run_dir}"
+            )
+            return 2
+        cand_doc = json.loads(cand_p.read_text(encoding="utf-8"))
+        if cand_doc.get("total_candidates", 0) > 0 and not (run_dir / "typo_blind_key.json").exists():
+            print(
+                f"POST-MERGE GATE FAILED: {cand_p} has {cand_doc.get('total_candidates')} typo candidate(s), "
+                f"but typo_blind_key.json is missing in {run_dir}!"
+            )
+            return 2
+        apply_doc = json.loads(apply_p.read_text(encoding="utf-8"))
+        if float(apply_doc.get("canary_false_accept_rate", 1.0)) >= 0.03:
+            print(
+                f"POST-MERGE GATE FAILED: Step 6D Canary FA rate {apply_doc.get('canary_false_accept_rate')} >= 0.03 in {apply_p}!"
+            )
+            return 2
+        if run_mids and "scoped_maamar_ids" in apply_doc:
+            missing_scope = sorted(run_mids - set(apply_doc["scoped_maamar_ids"]))
+            if missing_scope:
+                print(
+                    f"POST-MERGE GATE FAILED: {len(missing_scope)} run maamar(im) missing from Step 6D typo scope "
+                    f"({missing_scope[:5]}) in {apply_p}!"
                 )
                 return 2
     return 0
@@ -1481,6 +1527,168 @@ def check_parallel_blind_stage(run_dir: Path) -> int:
     return 0
 
 
+def check_typo_triage_stage(run_dir: Path, log_issues: bool = True) -> int:
+    """Validate all Step 6D typo triage verdicts (`typo_triage_authored/tverdict_*.json`)."""
+    cand_p = dt.resolve_typo_candidates_path(run_dir)
+    if not cand_p.exists():
+        print(f"TYPO-TRIAGE CHECK FAILED: Missing {cand_p} (run detect_typos.py --scan --run-dir {run_dir} first).")
+        return 2
+    cand_doc = json.loads(cand_p.read_text(encoding="utf-8"))
+    candidates = cand_doc.get("candidates", [])
+
+    retry_dir = run_dir / "retry_typo_triage_batches"
+    if retry_dir.exists():
+        for f in retry_dir.glob("*.json"):
+            f.unlink()
+    if not candidates:
+        print("TYPO-TRIAGE CHECK PASSED: 0 typo candidates to triage.")
+        return 0
+
+    auth_dir = dt.resolve_typo_triage_authored_dir(run_dir)
+    verdicts_map = load_verdicts_map(auth_dir, pattern="tverdict_*.json")
+
+    failed_items: list[dict[str, Any]] = []
+    issues: list[dict[str, Any]] = []
+    dec_counts: Counter[str] = Counter()
+
+    for cand in candidates:
+        tid = cand["tid"]
+        ans = verdicts_map.get(tid)
+        reasons: list[str] = []
+        if not ans:
+            reasons.append("missing_typo_triage_verdict")
+        else:
+            _, v_errs, _ = vb.validate_typo_triage([cand], [ans])
+            reasons.extend(v_errs)
+
+        if reasons:
+            issues.append({
+                "stage": "typo-triage",
+                "severity": "retry_required",
+                "issue_type": "missing_or_invalid_typo_triage",
+                "target_id": f"{tid} ({cand['maamar_id']}:{cand['seg_index']})",
+                "detail": "; ".join(reasons),
+            })
+            copy_c = dict(cand)
+            copy_c["retry_reasons"] = reasons
+            failed_items.append(copy_c)
+        else:
+            dec_counts[str(ans.get("decision"))] += 1
+
+    if log_issues and issues:
+        append_issues(issues)
+        write_summary_markdown()
+
+    if failed_items:
+        n_rb = _pack_retry_batches(failed_items, retry_dir, "retry_tbatch", MAX_AUTHOR_RETRY_BYTES)
+        print(f"TYPO-TRIAGE CHECK FAILED: {len(failed_items)} candidate(s) missing/invalid -> {retry_dir} ({n_rb} batch(es)).")
+        return 2
+
+    print(
+        f"TYPO-TRIAGE CHECK PASSED: All {len(candidates)} candidate(s) valid "
+        f"(confirmed_typo={dec_counts.get('confirmed_typo', 0)}, "
+        f"nikud_only={dec_counts.get('nikud_only', 0)}, "
+        f"false_positive={dec_counts.get('false_positive', 0)})."
+    )
+    return 0
+
+
+def check_typo_blind_stage(run_dir: Path, log_issues: bool = True) -> int:
+    """Validate Step 6D blind verdicts (`typo_blind_verdicts/tbverdict_*.json`) and Canary FA < 3%."""
+    key_p = run_dir / "typo_blind_key.json"
+    if not key_p.exists():
+        print(f"TYPO-BLIND CHECK FAILED: Missing {key_p} (run detect_typos.py --prepare-blind --run-dir {run_dir} first).")
+        return 2
+    key_doc = json.loads(key_p.read_text(encoding="utf-8"))
+    key_items = key_doc.get("items", [])
+
+    retry_dir = run_dir / "retry_typo_blind_batches"
+    if retry_dir.exists():
+        for f in retry_dir.glob("*.json"):
+            f.unlink()
+    if not key_items:
+        print("TYPO-BLIND CHECK PASSED: 0 blind typo items required.")
+        return 0
+
+    batches_dir = dt.resolve_typo_blind_batches_dir(run_dir)
+    orig_by_bid: dict[str, dict[str, Any]] = {}
+    if batches_dir.is_dir():
+        for bf in sorted(batches_dir.glob("tbbatch_*.json")):
+            for item in json.loads(bf.read_text(encoding="utf-8")):
+                if isinstance(item, dict) and item.get("bid"):
+                    orig_by_bid[item["bid"]] = item
+
+    verdicts_dir = dt.resolve_typo_blind_verdicts_dir(run_dir)
+    verdicts_map = load_verdicts_map(verdicts_dir, pattern="tbverdict_*.json")
+
+    failed_items: list[dict[str, Any]] = []
+    issues: list[dict[str, Any]] = []
+    accepted_cnt = 0
+    rejected_cnt = 0
+
+    for meta in key_items:
+        bid = meta["bid"]
+        pub = orig_by_bid.get(bid) or {
+            "bid": bid,
+            "maamar_id": meta["maamar_id"],
+            "seg_index": meta["seg_index"],
+            "original_he": meta["original_he"],
+            "proposed_he": meta["proposed_he"],
+            "context_raw": meta["context_raw"],
+        }
+        v = verdicts_map.get(bid)
+        reasons: list[str] = []
+        if not v:
+            reasons.append("missing_typo_blind_verdict")
+        else:
+            _, v_errs, _ = vb.validate_typo_blind([pub], [v])
+            reasons.extend(v_errs)
+
+        if reasons:
+            issues.append({
+                "stage": "typo-blind",
+                "severity": "retry_required",
+                "issue_type": "missing_or_invalid_typo_blind",
+                "target_id": f"{bid} ({meta['maamar_id']}:{meta['seg_index']})",
+                "detail": "; ".join(reasons),
+            })
+            copy_p = dict(pub)
+            copy_p["retry_reasons"] = reasons
+            failed_items.append(copy_p)
+        else:
+            if (v.get("v") or v.get("verdict")) == "accepted":
+                accepted_cnt += 1
+            else:
+                rejected_cnt += 1
+
+    if log_issues and issues:
+        append_issues(issues)
+        write_summary_markdown()
+
+    if failed_items:
+        n_rb = _pack_retry_batches(failed_items, retry_dir, "retry_tbbatch", MAX_BLIND_RETRY_BYTES, max_items=26)
+        print(f"TYPO-BLIND CHECK FAILED: {len(failed_items)} verdict(s) missing/invalid -> {retry_dir} ({n_rb} batch(es)).")
+        return 2
+
+    canary_tot = sum(1 for meta in key_items if meta.get("is_canary"))
+    canary_fa = sum(
+        1
+        for meta in key_items
+        if meta.get("is_canary") and (verdicts_map[meta["bid"]].get("v") or verdicts_map[meta["bid"]].get("verdict")) == "accepted"
+    )
+    fa_rate = (canary_fa / canary_tot) if canary_tot > 0 else 0.0
+    if canary_tot > 0 and fa_rate >= 0.03:
+        print(f"TYPO-BLIND GATE FAILED: Canary FA {canary_fa}/{canary_tot} ({fa_rate:.2%}) >= 3.0%!")
+        return 3
+
+    print(
+        f"TYPO-BLIND CHECK PASSED: All {len(key_items)} verdict(s) valid "
+        f"(accepted={accepted_cnt}, rejected={rejected_cnt}). "
+        f"Canary FA: {canary_fa}/{canary_tot} ({fa_rate:.2%})."
+    )
+    return 0
+
+
 def check_corpus_coverage_stage(log_issues: bool = True) -> int:
     """Validate SQLite retrieval corpus completeness: 0 Steinsaltz, 0 FTS dups, all 10 streams populated."""
     cov_path = ROOT / "local_db" / "corpus_coverage.json"
@@ -1540,16 +1748,19 @@ def main() -> int:
             "parallel-blind",
             "vague-author",
             "vague-blind",
+            "typo-triage",
+            "typo-blind",
             "post-merge",
             "corpus-coverage",
         ],
     )
     ap.add_argument("--run-dir", default=None, help="Path to local_db/runs/<run_id>")
     ap.add_argument("--require-vague-pass", action="store_true", help="In post-merge, fail (exit 2) if run has uncovered vague cues without Step 6B artifacts")
+    ap.add_argument("--require-typo-pass", action="store_true", help="In post-merge, fail (exit 2) if run is missing Step 6D typo scan/blind/apply artifacts")
     ap.add_argument("--no-log", action="store_true", help="Skip appending to local_db/logs/pipeline_issues.jsonl (useful for dry smoke tests)")
     args = ap.parse_args()
 
-    if args.stage in ("ingest", "split", "author", "blind", "parallel-author", "parallel-blind-s1", "parallel-blind", "vague-author", "vague-blind") and not args.run_dir:
+    if args.stage in ("ingest", "split", "author", "blind", "parallel-author", "parallel-blind-s1", "parallel-blind", "vague-author", "vague-blind", "typo-triage", "typo-blind") and not args.run_dir:
         ap.error(f"--run-dir is required for --stage {args.stage}")
 
     if args.stage == "corpus-coverage":
@@ -1574,9 +1785,14 @@ def main() -> int:
         return check_vague_author_stage(Path(args.run_dir), log_issues=not args.no_log)
     if args.stage == "vague-blind":
         return check_vague_blind_stage(Path(args.run_dir), log_issues=not args.no_log)
+    if args.stage == "typo-triage":
+        return check_typo_triage_stage(Path(args.run_dir), log_issues=not args.no_log)
+    if args.stage == "typo-blind":
+        return check_typo_blind_stage(Path(args.run_dir), log_issues=not args.no_log)
     return scan_post_merge(
         Path(args.run_dir) if args.run_dir else None,
         require_vague_pass=args.require_vague_pass,
+        require_typo_pass=args.require_typo_pass,
         log_issues=not args.no_log,
     )
 

@@ -25,10 +25,12 @@ from __future__ import annotations
 import argparse
 import difflib
 import json
+import math
 import os
 import re
 import sqlite3
 import sys
+import urllib.parse
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -49,6 +51,7 @@ from smlib.blind import (  # noqa: E402
     inject_canary_decoys,
     load_verdicts_map,
 )
+from smlib.catalog import NODE_CATALOG, SECTION_META_BY_ID  # noqa: E402
 from smlib.hebrew_text import (  # noqa: E402
     DIACRITICS_RE,
     HEBREW_LETTER_RE,
@@ -71,16 +74,133 @@ TYPO_OVERRIDES_PATH = LOCAL_DB / "typo_overrides.json"
 CONTEXTUAL_OVERRIDES_PATH = LOCAL_DB / "nikud_contextual_overrides.json"
 TYPO_AUDIT_LOG_PATH = LOCAL_DB / "logs" / "typo_audit_summary.json"
 
-SEFARIA_LIVE_ENDPOINTS: dict[str, str] = {
-    "vayeshev": "https://www.sefaria.org/api/texts/Shem_MiShmuel,_Vayeshev?context=0&pad=0",
-    "chanukah": "https://www.sefaria.org/api/texts/Shem_MiShmuel,_Chanukah?context=0&pad=0",
-}
-
 HEBREW_ALPHABET = tuple("אבגדהוזחטיךכלםמןנסעףפץצקרשת")
 FINAL_TO_MEDIAL = {"ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ"}
 MEDIAL_FINAL_RE = re.compile(r"[ךםןףץ](?=[\u05D0-\u05EA])")
 PLAIN_HEB_RE = re.compile(r"^[\u05D0-\u05EA]+$")
-SEG_REF_RE = re.compile(r"^Shem MiShmuel,\s+(Vayeshev|Chanukah)\s+(\d+):(\d+)$")
+SEG_REF_RE = re.compile(r"^Shem MiShmuel,\s+(.+?)\s+(\d+):(\d+)$")
+_SINGLE_CH_SEG_REF_RE = re.compile(r"^Shem MiShmuel,\s+(Introduction)\s+(\d+)$", re.I)
+
+_SEFARIA_NODE_TO_SEC_ID: dict[str, str] = {}
+for _sef_k, (_sec_id, _vol, _stype, _ord, _title_he, _aliases) in NODE_CATALOG.items():
+    _SEFARIA_NODE_TO_SEC_ID[_sef_k.lower()] = _sec_id
+    _SEFARIA_NODE_TO_SEC_ID[_sec_id.lower()] = _sec_id
+
+
+def resolve_section_id(name: str) -> str | None:
+    """Resolve any Sefaria node key, section_id, or catalog alias into canonical section_id."""
+    key = (name or "").strip().lower()
+    if not key:
+        return None
+    if key in _SEFARIA_NODE_TO_SEC_ID:
+        return _SEFARIA_NODE_TO_SEC_ID[key]
+    norm_hyph = key.replace(" ", "-").replace("_", "-")
+    if norm_hyph in _SEFARIA_NODE_TO_SEC_ID:
+        return _SEFARIA_NODE_TO_SEC_ID[norm_hyph]
+    for sec_id, meta in SECTION_META_BY_ID.items():
+        for al in meta.get("aliases", []):
+            if str(al).strip().lower() == key:
+                return sec_id
+    return None
+
+
+def sefaria_live_url_for_section(sec_id: str) -> str | None:
+    """Build the Sefaria v1/texts API URL for any canonical Shem MiShmuel section."""
+    canon_id = resolve_section_id(sec_id)
+    if not canon_id or canon_id not in SECTION_META_BY_ID:
+        return None
+    book_ref = SECTION_META_BY_ID[canon_id]["sefaria_book_ref"]
+    enc_ref = urllib.parse.quote(book_ref)
+    return f"https://www.sefaria.org/api/texts/{enc_ref}?context=0&pad=0"
+
+
+def resolve_typo_live_dir(run_dir: Path) -> Path:
+    p = run_dir / "typo_sefaria_live"
+    if p.exists():
+        return p
+    legacy = run_dir / "sefaria_live"
+    return legacy if legacy.exists() else p
+
+
+def resolve_typo_vocab_path(run_dir: Path) -> Path:
+    p = run_dir / "typo_vocab_stats.json"
+    if p.exists():
+        return p
+    legacy = run_dir / "vocab_stats.json"
+    return legacy if legacy.exists() else p
+
+
+def resolve_typo_candidates_path(run_dir: Path) -> Path:
+    p = run_dir / "typo_candidates.json"
+    if p.exists():
+        return p
+    legacy = run_dir / "candidates.json"
+    if legacy.exists():
+        try:
+            doc = json.loads(legacy.read_text(encoding="utf-8"))
+            if isinstance(doc, dict) and "total_candidates" in doc and isinstance(doc.get("candidates"), list):
+                cands = doc["candidates"]
+                if not cands or (isinstance(cands[0], dict) and "tid" in cands[0]):
+                    return legacy
+        except Exception:
+            pass
+    return p
+
+
+def resolve_typo_triage_batches_dir(run_dir: Path) -> Path:
+    p = run_dir / "typo_triage_batches"
+    if p.exists():
+        return p
+    legacy = run_dir / "triage_batches"
+    if legacy.is_dir() and any(legacy.glob("tbatch_*.json")):
+        return legacy
+    return p
+
+
+def resolve_typo_triage_authored_dir(run_dir: Path) -> Path:
+    p = run_dir / "typo_triage_authored"
+    if p.exists():
+        return p
+    legacy = run_dir / "triage_authored"
+    if legacy.is_dir() and any(legacy.glob("tverdict_*.json")):
+        return legacy
+    return p
+
+
+def resolve_typo_blind_batches_dir(run_dir: Path) -> Path:
+    p = run_dir / "typo_blind_batches"
+    if p.exists():
+        return p
+    legacy = run_dir / "blind_batches"
+    if legacy.is_dir() and any(legacy.glob("tbbatch_*.json")):
+        return legacy
+    return p
+
+
+def resolve_typo_blind_verdicts_dir(run_dir: Path) -> Path:
+    p = run_dir / "typo_blind_verdicts"
+    if p.exists():
+        return p
+    legacy = run_dir / "blind_verdicts"
+    if legacy.is_dir() and any(legacy.glob("tbverdict_*.json")):
+        return legacy
+    return p
+
+
+def resolve_typo_nikud_proposed_path(run_dir: Path) -> Path:
+    p = run_dir / "typo_nikud_fixes_proposed.json"
+    if p.exists():
+        return p
+    legacy = run_dir / "nikud_fixes_proposed.json"
+    return legacy if legacy.exists() else p
+
+
+def resolve_typo_nikud_extra_path(run_dir: Path) -> Path:
+    p = run_dir / "typo_nikud_fixes_extra.json"
+    if p.exists():
+        return p
+    legacy = run_dir / "nikud_fixes_extra.json"
+    return legacy if legacy.exists() else p
 
 OCR_CONFUSION_GROUPS: tuple[str, ...] = (
     "ויזן",
@@ -385,12 +505,259 @@ def download_berel_model(model_id: str = DEFAULT_CONFIG.berel_model_id) -> int:
     return 0
 
 
-def cmd_fetch_sefaria_live(run_dir: Path) -> int:
-    """Fetch live Sefaria Vayeshev & Chanukah text JSONs into `<run-dir>/sefaria_live/`."""
-    live_dir = run_dir / "sefaria_live"
+def resolve_target_scope(
+    run_dir: Path | None,
+    *,
+    sections: list[str] | None = None,
+    maamar_ids: list[str] | None = None,
+    all_shards: bool = False,
+) -> tuple[set[str] | None, set[str] | None]:
+    """Resolve explicit or run-dir-derived `(target_maamar_ids, target_section_ids)` scope."""
+    if maamar_ids:
+        mids = {m.strip() for m in maamar_ids if m and m.strip()}
+        return (mids or None), None
+    if sections:
+        secs: set[str] = set()
+        for s in sections:
+            canon = resolve_section_id(s) or s.strip().lower()
+            if canon:
+                secs.add(canon)
+        return None, (secs or None)
+    if all_shards or run_dir is None:
+        return None, None
+    det_p = run_dir / "deterministic_packets.json"
+    if det_p.exists():
+        pkts = json.loads(det_p.read_text(encoding="utf-8"))
+        mids = {p["maamar_id"] for p in pkts if isinstance(p, dict) and p.get("maamar_id")}
+        if mids:
+            return mids, None
+    plan_p = run_dir / "range_plan.json"
+    if plan_p.exists():
+        plan = json.loads(plan_p.read_text(encoding="utf-8"))
+        secs = set()
+        for tgt in plan.get("targets", []):
+            if isinstance(tgt, dict) and tgt.get("section_id"):
+                canon = resolve_section_id(str(tgt["section_id"])) or str(tgt["section_id"]).strip().lower()
+                secs.add(canon)
+        if secs:
+            return None, secs
+    return None, None
+
+
+def _filter_shards_by_scope(
+    shards: list[tuple[Path, dict[str, Any]]],
+    target_mids: set[str] | None,
+    target_secs: set[str] | None,
+) -> list[tuple[Path, dict[str, Any]]]:
+    if target_mids is not None:
+        return [(sp, d) for sp, d in shards if d.get("maamar_id") in target_mids]
+    if target_secs is not None:
+        out: list[tuple[Path, dict[str, Any]]] = []
+        for sp, d in shards:
+            sec = resolve_section_id(str(d.get("section_id") or "")) or str(d.get("section_id") or "").lower()
+            if sec in target_secs:
+                out.append((sp, d))
+        return out
+    return list(shards)
+
+
+def _load_scoped_shards(
+    run_dir: Path | None,
+    *,
+    sections: list[str] | None = None,
+    maamar_ids: list[str] | None = None,
+    all_shards: bool = False,
+    shards_override: list[tuple[Path, dict[str, Any]]] | None = None,
+) -> tuple[list[tuple[Path, dict[str, Any]]], list[tuple[Path, dict[str, Any]]]]:
+    """Return `(target_shards, all_shards_list)` according to run/CLI scope."""
+    all_list = list(shards_override) if shards_override is not None else _load_all_shards()
+    t_mids, t_secs = resolve_target_scope(
+        run_dir,
+        sections=sections,
+        maamar_ids=maamar_ids,
+        all_shards=all_shards,
+    )
+    return _filter_shards_by_scope(all_list, t_mids, t_secs), all_list
+
+
+def load_typo_overrides(path: Path = TYPO_OVERRIDES_PATH) -> dict[tuple[str, int], list[dict[str, Any]]]:
+    """Load persisted verified typo entries grouped cleanly by `(maamar_id, seg_index)`."""
+    by_seg: dict[tuple[str, int], list[dict[str, Any]]] = defaultdict(list)
+    if not path.exists():
+        return by_seg
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        raw_ov = doc.get("overrides", {})
+        if not isinstance(raw_ov, dict):
+            return by_seg
+    except Exception:
+        return by_seg
+    for k, tp in raw_ov.items():
+        if not isinstance(tp, dict):
+            continue
+        parts = str(k).split(":", 4)
+        if len(parts) < 2:
+            continue
+        mid = parts[0].strip()
+        try:
+            s_idx = int(parts[1])
+        except ValueError:
+            continue
+        by_seg[(mid, s_idx)].append(dict(tp))
+    for seg_k in by_seg:
+        by_seg[seg_k].sort(key=lambda x: (int(x.get("char_start", 0)), int(x.get("char_end", 0))))
+    return by_seg
+
+
+def load_contextual_nikud_overrides(path: Path = CONTEXTUAL_OVERRIDES_PATH) -> dict[str, str]:
+    """Load persisted Layer 4 contextual nikud resolutions keyed by `maamar:seg:tok:cons`."""
+    if not path.exists():
+        return {}
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        raw_ov = doc.get("overrides", {})
+        return dict(raw_ov) if isinstance(raw_ov, dict) else {}
+    except Exception:
+        return {}
+
+
+def apply_persisted_typo_overrides_to_shard(
+    doc: dict[str, Any],
+    overrides_by_seg: dict[tuple[str, int], list[dict[str, Any]]],
+) -> int:
+    """Replay validated `typo_overrides.json` entries onto a maamar shard without mutating `source_raw`."""
+    mid = doc.get("maamar_id", "")
+    if not mid or not overrides_by_seg:
+        return 0
+    applied_cnt = 0
+    for seg in doc.get("segments", []):
+        s_idx = int(seg["seg_index"])
+        candidates = overrides_by_seg.get((mid, s_idx))
+        if not candidates:
+            continue
+        raw = seg.get("source_raw", "")
+        replace_edits = [
+            pe for pe in (seg.get("editorial") or {}).get("punct_edits", []) if (pe.get("replace_len") or 0) > 0
+        ]
+        by_span: dict[tuple[int, int], dict[str, Any]] = {}
+        for existing_tp in seg.get("typos", []):
+            if isinstance(existing_tp, dict) and "char_start" in existing_tp and "char_end" in existing_tp:
+                by_span[(int(existing_tp["char_start"]), int(existing_tp["char_end"]))] = dict(existing_tp)
+        for cand_tp in candidates:
+            try:
+                ts = int(cand_tp["char_start"])
+                te = int(cand_tp["char_end"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            orig_he = str(cand_tp.get("original_he") or "")
+            sugg_he = str(cand_tp.get("suggested_he") or "").strip()
+            note_he = str(cand_tp.get("note_he") or "").strip()
+            if not (0 <= ts < te <= len(raw)) or raw[ts:te] != orig_he:
+                continue
+            if not sugg_he or strip_diacritics(sugg_he) == strip_diacritics(orig_he) or DIACRITICS_RE.search(sugg_he):
+                continue
+            if len(note_he) < 4 or DIACRITICS_RE.search(note_he):
+                continue
+            sugg_nk = cand_tp.get("suggested_nikud")
+            if sugg_nk is not None:
+                if strip_diacritics(str(sugg_nk)) != strip_diacritics(sugg_he) or _has_double_vowel(str(sugg_nk)):
+                    continue
+            if any(not (int(pe["raw_pos"]) + int(pe["replace_len"]) <= ts or int(pe["raw_pos"]) >= te) for pe in replace_edits):
+                continue
+            if (ts, te) not in by_span:
+                applied_cnt += 1
+            by_span[(ts, te)] = dict(cand_tp)
+
+        merged_sorted: list[dict[str, Any]] = []
+        prev_end = 0
+        for (ts, te), tp in sorted(by_span.items()):
+            if ts < prev_end:
+                continue
+            prev_end = te
+            merged_sorted.append(tp)
+        if merged_sorted:
+            seg["typos"] = merged_sorted
+    return applied_cnt
+
+
+def apply_persisted_nikud_overrides_to_shard(
+    doc: dict[str, Any],
+    ctx_overrides: dict[str, str],
+) -> int:
+    """Replay Layer 4 contextual nikud homograph fixes onto `source_nikud` preserving exact consonants."""
+    mid = doc.get("maamar_id", "")
+    if not mid or not ctx_overrides:
+        return 0
+    prefix = f"{mid}:"
+    if not any(k.startswith(prefix) for k in ctx_overrides):
+        return 0
+    fixed_cnt = 0
+    for seg in doc.get("segments", []):
+        s_idx = int(seg["seg_index"])
+        raw = seg.get("source_raw", "")
+        nk = seg.get("source_nikud", "")
+        tok_spans = [(m.start(), m.end(), m.group(0)) for m in re.finditer(r"\S+", raw)]
+        nk_words = nk.split()
+        if not tok_spans or len(tok_spans) != len(nk_words):
+            continue
+        changed = False
+        for t_idx, (_, _, orig_rtok) in enumerate(tok_spans):
+            ckey = f"{mid}:{s_idx}:{t_idx}:{strip_diacritics(orig_rtok)}"
+            if ckey not in ctx_overrides:
+                continue
+            cand_nk = str(ctx_overrides[ckey])
+            if strip_diacritics(cand_nk) != strip_diacritics(orig_rtok) or _has_double_vowel(cand_nk):
+                continue
+            if not na.has_vowel(cand_nk) and not na.should_skip_token_nikud(orig_rtok):
+                continue
+            if nk_words[t_idx] != cand_nk:
+                nk_words[t_idx] = cand_nk
+                changed = True
+                fixed_cnt += 1
+        if changed:
+            seg["source_nikud"] = _reconstruct_segment_nikud(raw, tok_spans, nk_words)
+    return fixed_cnt
+
+
+def cmd_fetch_sefaria_live(
+    run_dir: Path,
+    *,
+    sections: list[str] | None = None,
+    maamar_ids: list[str] | None = None,
+    all_shards: bool = False,
+    shards_override: list[tuple[Path, dict[str, Any]]] | None = None,
+) -> int:
+    """Fetch live Sefaria text JSONs for scoped section(s) into `<run-dir>/typo_sefaria_live/`."""
+    live_dir = run_dir / "typo_sefaria_live"
     live_dir.mkdir(parents=True, exist_ok=True)
+    target_shards, _all = _load_scoped_shards(
+        run_dir,
+        sections=sections,
+        maamar_ids=maamar_ids,
+        all_shards=all_shards,
+        shards_override=shards_override,
+    )
+    t_mids, t_secs = resolve_target_scope(
+        run_dir,
+        sections=sections,
+        maamar_ids=maamar_ids,
+        all_shards=all_shards,
+    )
+    sec_ids: set[str] = set()
+    if t_secs:
+        sec_ids.update(t_secs)
+    for _sp, doc in target_shards:
+        sec = resolve_section_id(str(doc.get("section_id") or "")) or str(doc.get("section_id") or "").lower()
+        if sec:
+            sec_ids.add(sec)
+    if not sec_ids and t_mids is None:
+        sec_ids.update(("vayeshev", "chanukah"))
+
     limiter = HostRateLimiter(rate_per_sec=2.0, burst=2)
-    for sec, url in SEFARIA_LIVE_ENDPOINTS.items():
+    for sec in sorted(sec_ids):
+        url = sefaria_live_url_for_section(sec)
+        if not url:
+            continue
         res = http_get_json(url, timeout=30.0, max_retries=2, rate_limiter=limiter)
         if not res.ok or not isinstance(res.data, dict) or not res.data.get("he"):
             record_pipeline_issue(
@@ -419,11 +786,12 @@ def cmd_fetch_sefaria_live(run_dir: Path) -> int:
 
 def _build_or_load_vocab_stats(run_dir: Path, shards: list[tuple[Path, dict[str, Any]]]) -> tuple[Counter[str], Counter[str]]:
     """Build or load cached word-frequency tables across 68 SM volumes and 715K SQLite segments."""
-    cache_p = run_dir / "vocab_stats.json"
-    if cache_p.exists():
-        data = json.loads(cache_p.read_text(encoding="utf-8"))
+    existing_p = resolve_typo_vocab_path(run_dir)
+    if existing_p.exists():
+        data = json.loads(existing_p.read_text(encoding="utf-8"))
         return Counter(data.get("sm_counts", {})), Counter(data.get("classical_counts", {}))
 
+    cache_p = run_dir / "typo_vocab_stats.json"
     sm_counts: Counter[str] = Counter()
     classical_counts: Counter[str] = Counter()
     shard_words_set: set[str] = set()
@@ -471,12 +839,21 @@ def diff_segment_against_live_sefaria(
     """Channel B: Compare diplomatic `source_raw` against live Sefaria jagged `he` text."""
     sref = seg.get("sefaria_segment_ref", "")
     m = SEG_REF_RE.match(sref)
-    if not m:
-        return []
-    sec_key = m.group(1).lower()
-    chap_idx = int(m.group(2)) - 1
-    seg_idx = int(m.group(3)) - 1
+    if m:
+        sec_key = resolve_section_id(m.group(1)) or m.group(1).lower()
+        chap_idx = int(m.group(2)) - 1
+        seg_idx = int(m.group(3)) - 1
+    else:
+        m1 = _SINGLE_CH_SEG_REF_RE.match(sref)
+        if not m1:
+            return []
+        sec_key = resolve_section_id(m1.group(1)) or m1.group(1).lower()
+        chap_idx = 0
+        seg_idx = int(m1.group(2)) - 1
+
     chapters = live_he_by_sec.get(sec_key) or []
+    if chapters and isinstance(chapters[0], str):
+        chapters = [chapters]
     if not (0 <= chap_idx < len(chapters)) or not isinstance(chapters[chap_idx], list):
         return []
     chap_segs = chapters[chap_idx]
@@ -695,32 +1072,45 @@ def scan_corpus_candidates(
     shards_override: list[tuple[Path, dict[str, Any]]] | None = None,
     sm_counts_override: Counter[str] | None = None,
     classical_counts_override: Counter[str] | None = None,
+    sections: list[str] | None = None,
+    maamar_ids: list[str] | None = None,
+    all_shards: bool = False,
+    skip_curated: bool = True,
+    typo_overrides_path: Path = TYPO_OVERRIDES_PATH,
 ) -> dict[str, Any]:
-    """Run all 4 detection channels, merge signals per span, and pack triage batches."""
+    """Run all 4 detection channels on scoped shards, merge signals per span, and pack triage batches."""
     run_dir.mkdir(parents=True, exist_ok=True)
-    triage_dir = run_dir / "triage_batches"
+    triage_dir = run_dir / "typo_triage_batches"
     triage_dir.mkdir(parents=True, exist_ok=True)
     for old_b in triage_dir.glob("tbatch_*.json"):
         old_b.unlink()
 
-    shards = shards_override if shards_override is not None else _load_all_shards()
+    target_shards, all_shards_list = _load_scoped_shards(
+        run_dir,
+        sections=sections,
+        maamar_ids=maamar_ids,
+        all_shards=all_shards,
+        shards_override=shards_override,
+    )
     if sm_counts_override is not None and classical_counts_override is not None:
         sm_counts, classical_counts = sm_counts_override, classical_counts_override
     else:
-        sm_counts, classical_counts = _build_or_load_vocab_stats(run_dir, shards)
+        sm_counts, classical_counts = _build_or_load_vocab_stats(run_dir, all_shards_list)
 
-    # Load optional live Sefaria JSONs
+    # Load optional live Sefaria JSONs dynamically across all 68 sections
     live_he_by_sec: dict[str, list[Any]] = {}
-    live_dir = run_dir / "sefaria_live"
+    live_dir = resolve_typo_live_dir(run_dir)
     if live_dir.is_dir():
-        for sec in ("vayeshev", "chanukah"):
-            lp = live_dir / f"{sec}.json"
-            if lp.exists():
-                live_he_by_sec[sec] = json.loads(lp.read_text(encoding="utf-8")).get("he") or []
+        for lp in sorted(live_dir.glob("*.json")):
+            sec_k = resolve_section_id(lp.stem) or lp.stem.lower()
+            try:
+                live_he_by_sec[sec_k] = json.loads(lp.read_text(encoding="utf-8")).get("he") or []
+            except Exception:
+                continue
 
-    # Count recurring rashei_tevos across shards to avoid BEREL-only noise on standard Sochatchov abbrevs
+    # Count recurring rashei_tevos across full corpus so small-slice imports keep frequency context
     rt_freq: Counter[str] = Counter()
-    for _sp, doc in shards:
+    for _sp, doc in all_shards_list:
         for seg in doc.get("segments", []):
             for rt in seg.get("rashei_tevos", []):
                 rt_freq[rtr.normalize_tok(rt["abbr"])] += 1
@@ -728,10 +1118,25 @@ def scan_corpus_candidates(
     if berel_scores_override is not None:
         berel_scores_by_seg = berel_scores_override
     else:
-        berel_scores_by_seg = _run_berel_on_shards(shards, cfg)
+        berel_scores_by_seg = _run_berel_on_shards(target_shards, cfg)
+
+    curated_spans: set[tuple[str, int, int, int, str]] = set()
+    if skip_curated:
+        for (cmid, cs_idx), tp_list in load_typo_overrides(typo_overrides_path).items():
+            for tp in tp_list:
+                curated_spans.add(
+                    (
+                        cmid,
+                        cs_idx,
+                        int(tp.get("char_start", -1)),
+                        int(tp.get("char_end", -1)),
+                        str(tp.get("original_he") or ""),
+                    )
+                )
 
     candidates_map: dict[tuple[str, int, int, int], dict[str, Any]] = {}
     chan_counts: Counter[str] = Counter()
+    skipped_curated = 0
 
     def _ensure_cand(
         mid: str,
@@ -771,7 +1176,7 @@ def scan_corpus_candidates(
             }
         return candidates_map[key]
 
-    for _sp, doc in shards:
+    for _sp, doc in target_shards:
         mid = doc["maamar_id"]
         cits = doc.get("citations", [])
         for seg in doc.get("segments", []):
@@ -903,42 +1308,61 @@ def scan_corpus_candidates(
                             cand["signals"]["overlapping_gloss"] = f"{gl.get('phrase_he')} -> {gl.get('gloss_he')}"
                             break
 
-    ordered = sorted(
+    ordered_raw = sorted(
         candidates_map.values(),
         key=lambda c: (c["maamar_id"], c["seg_index"], c["char_start"]),
     )
+    ordered: list[dict[str, Any]] = []
+    for c in ordered_raw:
+        if skip_curated and (c["maamar_id"], c["seg_index"], c["char_start"], c["char_end"], c["original_he"]) in curated_spans:
+            skipped_curated += 1
+            continue
+        ordered.append(c)
+
     for idx, c in enumerate(ordered, 1):
         c["tid"] = f"typo-{idx:04d}"
 
+    scoped_mids = sorted(doc["maamar_id"] for _sp, doc in target_shards)
     atomic_write_json(
-        run_dir / "candidates.json",
+        run_dir / "typo_candidates.json",
         {
             "generated_at": datetime.now(timezone.utc).isoformat(),
+            "scoped_maamar_ids": scoped_mids,
             "channel_counts": dict(chan_counts),
+            "skipped_curated": skipped_curated,
             "total_candidates": len(ordered),
             "candidates": ordered,
         },
         indent=2,
     )
 
-    batches = pack_batches(
-        ordered,
-        target_bytes=36_000,
-        max_bytes=44_000,
-        hard_cap_bytes=46_080,
-        max_items=28,
-        min_tail_items=3,
+    batches = (
+        pack_batches(
+            ordered,
+            target_bytes=36_000,
+            max_bytes=44_000,
+            hard_cap_bytes=46_080,
+            max_items=28,
+            min_tail_items=3,
+        )
+        if ordered
+        else []
     )
     for b_idx, batch in enumerate(batches, 1):
         bp = triage_dir / f"tbatch_{b_idx:02d}.json"
         atomic_write_json(bp, batch, indent=None)
 
     summary = {
+        "scoped_maamar_ids": scoped_mids,
+        "skipped_curated": skipped_curated,
         "total_candidates": len(ordered),
         "channel_counts": dict(chan_counts),
         "batch_count": len(batches),
     }
-    print(f"[Scan] Total candidates: {len(ordered)} across {len(batches)} triage batches. Channels: {dict(chan_counts)}")
+    print(
+        f"[Scan] Scoped={len(scoped_mids)} shards; total candidates={len(ordered)} "
+        f"(skipped_curated={skipped_curated}) across {len(batches)} triage batches. Channels: {dict(chan_counts)}"
+    )
     return summary
 
 
@@ -947,13 +1371,18 @@ def prepare_blind_batches(
     *,
     cfg: TypoDetectionConfig = DEFAULT_CONFIG,
     shards_override: list[tuple[Path, dict[str, Any]]] | None = None,
+    sections: list[str] | None = None,
+    maamar_ids: list[str] | None = None,
+    all_shards: bool = False,
 ) -> dict[str, Any]:
     """Strip triage metadata, inject clean-word Canary Decoys, and emit blind verifier batches."""
-    triage_dir = run_dir / "triage_authored"
-    verdicts_map = load_verdicts_map(triage_dir, pattern="tverdict_*.json")
-    cand_doc = json.loads((run_dir / "candidates.json").read_text(encoding="utf-8"))
+    cand_path = resolve_typo_candidates_path(run_dir)
+    cand_doc = json.loads(cand_path.read_text(encoding="utf-8"))
     cands = cand_doc.get("candidates", [])
     cand_by_tid = {c["tid"]: c for c in cands}
+
+    triage_dir = resolve_typo_triage_authored_dir(run_dir)
+    verdicts_map = load_verdicts_map(triage_dir, pattern="tverdict_*.json") if cands else {}
 
     gate(
         len(verdicts_map) == len(cands) and all(tid in verdicts_map for tid in cand_by_tid),
@@ -962,8 +1391,14 @@ def prepare_blind_batches(
         f"Missing triage verdicts: {len(verdicts_map)}/{len(cands)} covered in {triage_dir}",
     )
 
-    shards = shards_override if shards_override is not None else _load_all_shards()
-    shard_by_mid = {doc["maamar_id"]: doc for _sp, doc in shards}
+    target_shards, all_shards_list = _load_scoped_shards(
+        run_dir,
+        sections=sections,
+        maamar_ids=maamar_ids,
+        all_shards=all_shards,
+        shards_override=shards_override,
+    )
+    shard_by_mid = {doc["maamar_id"]: doc for _sp, doc in all_shards_list}
 
     real_items: list[dict[str, Any]] = []
     nikud_fixes: list[dict[str, Any]] = []
@@ -1013,52 +1448,89 @@ def prepare_blind_batches(
                 }
             )
 
-    atomic_write_json(run_dir / "nikud_fixes_proposed.json", {"items": nikud_fixes}, indent=2)
+    atomic_write_json(run_dir / "typo_nikud_fixes_proposed.json", {"items": nikud_fixes}, indent=2)
+
+    blind_dir = run_dir / "typo_blind_batches"
+    blind_dir.mkdir(parents=True, exist_ok=True)
+    for old_b in blind_dir.glob("tbbatch_*.json"):
+        old_b.unlink()
+
+    if not real_items:
+        seed = derive_run_seed(run_dir.name, "typo_blind")
+        atomic_write_json(
+            run_dir / "typo_blind_key.json",
+            {
+                "seed": seed,
+                "real_count": 0,
+                "canary_count": 0,
+                "nikud_only_count": len(nikud_fixes),
+                "items": [],
+            },
+            indent=2,
+        )
+        print(f"[PrepareBlind] Real=0, Canaries=0, NikudOnly={len(nikud_fixes)}, Batches=0")
+        return {
+            "real_count": 0,
+            "canary_count": 0,
+            "nikud_only_count": len(nikud_fixes),
+            "batch_count": 0,
+        }
 
     # Build clean-word Canary Decoys with edit-distance-1 distractor replacements
+    needed_canaries = max(cfg.min_canaries, math.ceil(len(real_items) * cfg.canary_ratio))
     all_vocab: Counter[str] = Counter()
-    clean_pool: list[dict[str, Any]] = []
-    for _sp, doc in shards:
+    for _sp, doc in all_shards_list:
         for seg in doc.get("segments", []):
-            raw = seg.get("source_raw", "")
-            for w in re.findall(r"[\u05D0-\u05EA]+", raw):
+            for w in re.findall(r"[\u05D0-\u05EA]+", seg.get("source_raw", "")):
                 all_vocab[w] += 1
 
-    for _sp, doc in shards:
-        mid = doc["maamar_id"]
-        for seg in doc.get("segments", []):
-            s_idx = seg["seg_index"]
-            if seg.get("discourse_role") == "year_header":
-                continue
-            raw = seg.get("source_raw", "")
-            for ws_s, ws_e, _rtok in [(m.start(), m.end(), m.group(0)) for m in re.finditer(r"\S+", raw)]:
-                ts, te, orig = trim_token_span(raw, ws_s, ws_e)
-                if not PLAIN_HEB_RE.match(orig) or len(orig) < 4:
+    def _collect_clean_pool(source_shards: list[tuple[Path, dict[str, Any]]], min_freq: int, allow_multi_per_seg: bool = False) -> list[dict[str, Any]]:
+        pool: list[dict[str, Any]] = []
+        seen_spans: set[tuple[str, int, int, int]] = set()
+        for _sp, doc in source_shards:
+            mid = doc["maamar_id"]
+            for seg in doc.get("segments", []):
+                s_idx = seg["seg_index"]
+                if seg.get("discourse_role") == "year_header":
                     continue
-                if (mid, s_idx, ts, te) in flagged_keys:
-                    continue
-                if all_vocab[orig] < 8:
-                    continue
-                # Find a semantically wrong real Hebrew word at edit distance 1
-                distractors = [
-                    nb["word"]
-                    for nb in generate_edit1_neighbors(orig, all_vocab, {}, min_sm=8, min_classical=10**9)
-                    if nb["edit_kind"] == "sub" and nb["word"] != orig
-                ]
-                if not distractors:
-                    continue
-                clean_pool.append(
-                    {
-                        "maamar_id": mid,
-                        "seg_index": s_idx,
-                        "char_start": ts,
-                        "char_end": te,
-                        "original_he": orig,
-                        "proposed_he": distractors[0],
-                        "context_raw": extract_context_window(raw, ts, te, radius_words=24),
-                    }
-                )
-                break  # at most 1 pool item per segment for diversity
+                raw = seg.get("source_raw", "")
+                for ws_s, ws_e, _rtok in [(m.start(), m.end(), m.group(0)) for m in re.finditer(r"\S+", raw)]:
+                    ts, te, orig = trim_token_span(raw, ws_s, ws_e)
+                    if not PLAIN_HEB_RE.match(orig) or len(orig) < 4:
+                        continue
+                    span_k = (mid, s_idx, ts, te)
+                    if span_k in flagged_keys or span_k in seen_spans:
+                        continue
+                    if all_vocab[orig] < min_freq:
+                        continue
+                    distractors = [
+                        nb["word"]
+                        for nb in generate_edit1_neighbors(orig, all_vocab, {}, min_sm=2, min_classical=10**9)
+                        if nb["edit_kind"] == "sub" and nb["word"] != orig
+                    ]
+                    if not distractors:
+                        continue
+                    seen_spans.add(span_k)
+                    pool.append(
+                        {
+                            "maamar_id": mid,
+                            "seg_index": s_idx,
+                            "char_start": ts,
+                            "char_end": te,
+                            "original_he": orig,
+                            "proposed_he": distractors[0],
+                            "context_raw": extract_context_window(raw, ts, te, radius_words=24),
+                        }
+                    )
+                    if not allow_multi_per_seg:
+                        break
+        return pool
+
+    clean_pool = _collect_clean_pool(target_shards, min_freq=8, allow_multi_per_seg=False)
+    if len(clean_pool) < needed_canaries:
+        clean_pool = _collect_clean_pool(target_shards, min_freq=2, allow_multi_per_seg=True)
+    if len(clean_pool) < needed_canaries and len(all_shards_list) > len(target_shards):
+        clean_pool = _collect_clean_pool(all_shards_list, min_freq=8, allow_multi_per_seg=False)
 
     def _sample_canaries(rng: Any, count: int) -> list[dict[str, Any]]:
         if not clean_pool:
@@ -1091,11 +1563,6 @@ def prepare_blind_batches(
         min_decoys=cfg.min_canaries,
         shuffle=True,
     )
-
-    blind_dir = run_dir / "blind_batches"
-    blind_dir.mkdir(parents=True, exist_ok=True)
-    for old_b in blind_dir.glob("tbbatch_*.json"):
-        old_b.unlink()
 
     key_entries: list[dict[str, Any]] = []
     public_items: list[dict[str, Any]] = []
@@ -1251,35 +1718,76 @@ def apply_verified_typos_and_nikud(
     manifest_path: Path = MANIFEST_PATH,
     audit_log_path: Path = TYPO_AUDIT_LOG_PATH,
     extra_nikud_fixes: list[dict[str, Any]] | None = None,
+    sections: list[str] | None = None,
+    maamar_ids: list[str] | None = None,
+    all_shards: bool = False,
 ) -> dict[str, Any]:
-    """Enforce Canary gate, write persistent overrides, and update shards with verified typos & nikud fixes."""
+    """Enforce Canary gate, write persistent overrides, and update scoped shards with verified typos & nikud fixes."""
     key_doc = json.loads((run_dir / "typo_blind_key.json").read_text(encoding="utf-8"))
     key_items = key_doc.get("items", [])
-    verdicts_map = load_verdicts_map(run_dir / "blind_verdicts", pattern="tbverdict_*.json")
 
-    gate(
-        len(verdicts_map) == len(key_items) and all(it["bid"] in verdicts_map for it in key_items),
-        "typo_blind",
-        "incomplete_blind_verdicts",
-        f"Missing blind verdicts: {len(verdicts_map)}/{len(key_items)}",
-    )
+    if key_items:
+        verdicts_map = load_verdicts_map(resolve_typo_blind_verdicts_dir(run_dir), pattern="tbverdict_*.json")
+        gate(
+            len(verdicts_map) == len(key_items) and all(it["bid"] in verdicts_map for it in key_items),
+            "typo_blind",
+            "incomplete_blind_verdicts",
+            f"Missing blind verdicts: {len(verdicts_map)}/{len(key_items)}",
+        )
+        total_decoys = sum(1 for it in key_items if it.get("is_canary"))
+        false_accepts = sum(
+            1
+            for it in key_items
+            if it.get("is_canary") and (verdicts_map[it["bid"]].get("v") or verdicts_map[it["bid"]].get("verdict")) == "accepted"
+        )
+        canary_rate = enforce_canary_gate(
+            total_decoys,
+            false_accepts,
+            max_rate=cfg.canary_max_false_accept_rate,
+            stage="typo_blind",
+        )
+    else:
+        verdicts_map = {}
+        total_decoys = 0
+        false_accepts = 0
+        canary_rate = 0.0
 
-    total_decoys = sum(1 for it in key_items if it.get("is_canary"))
-    false_accepts = sum(
-        1
-        for it in key_items
-        if it.get("is_canary") and (verdicts_map[it["bid"]].get("v") or verdicts_map[it["bid"]].get("verdict")) == "accepted"
-    )
-    canary_rate = enforce_canary_gate(
-        total_decoys,
-        false_accepts,
-        max_rate=cfg.canary_max_false_accept_rate,
-        stage="typo_blind",
-    )
+    # Load nikud_only fixes (from triage + optional extra list) before computing target scope
+    nikud_prop_path = resolve_typo_nikud_proposed_path(run_dir)
+    nikud_items = list(json.loads(nikud_prop_path.read_text(encoding="utf-8")).get("items", [])) if nikud_prop_path.exists() else []
+    extra_path = resolve_typo_nikud_extra_path(run_dir)
+    if extra_path.exists():
+        nikud_items.extend(json.loads(extra_path.read_text(encoding="utf-8")).get("items", []))
+    if extra_nikud_fixes:
+        nikud_items.extend(extra_nikud_fixes)
 
-    shards = shards_override if shards_override is not None else _load_all_shards()
-    shard_map = {doc["maamar_id"]: (sp, doc) for sp, doc in shards}
-    pointed_lookup = _build_corpus_pointed_lookup(shards)
+    target_shards, all_shards_list = _load_scoped_shards(
+        run_dir,
+        sections=sections,
+        maamar_ids=maamar_ids,
+        all_shards=all_shards,
+        shards_override=shards_override,
+    )
+    scoped_mids: set[str] = {doc["maamar_id"] for _sp, doc in target_shards}
+    if not sections and not maamar_ids and not all_shards:
+        cand_path = resolve_typo_candidates_path(run_dir)
+        if cand_path.exists():
+            cand_meta = json.loads(cand_path.read_text(encoding="utf-8"))
+            for cmid in cand_meta.get("scoped_maamar_ids") or []:
+                scoped_mids.add(str(cmid))
+        for it in key_items:
+            if not it.get("is_canary") and it.get("maamar_id"):
+                scoped_mids.add(str(it["maamar_id"]))
+        for nf in nikud_items:
+            if nf.get("maamar_id"):
+                scoped_mids.add(str(nf["maamar_id"]))
+
+    shard_map = {
+        doc["maamar_id"]: (sp, doc)
+        for sp, doc in all_shards_list
+        if doc["maamar_id"] in scoped_mids
+    }
+    pointed_lookup = _build_corpus_pointed_lookup(all_shards_list)
 
     sqlite_conn = sqlite3.connect(str(sqlite_path)) if sqlite_path.exists() else None
     sqlite_cur = sqlite_conn.cursor() if sqlite_conn is not None else None
@@ -1359,25 +1867,22 @@ def apply_verified_typos_and_nikud(
             persisted_typos = dict(old_t.get("overrides", {}))
         except Exception:
             persisted_typos = {}
+    curated_by_seg = load_typo_overrides(typo_overrides_path)
 
     applied_typos = 0
     dirty_mids: set[str] = set()
-    for mid, (_sp, doc) in shard_map.items():
-        for seg in doc.get("segments", []):
-            s_idx = int(seg["seg_index"])
-            if (mid, s_idx) not in accepted_by_seg and "typos" in seg:
-                del seg["typos"]
-                dirty_mids.add(mid)
 
+    # Validate newly accepted typos, upsert into persistent overrides, and apply to scoped shards
     for (mid, s_idx), tp_list in accepted_by_seg.items():
-        sp, doc = shard_map[mid]
+        if mid not in shard_map:
+            continue
+        _sp, doc = shard_map[mid]
         seg = next(s for s in doc["segments"] if s["seg_index"] == s_idx)
         raw = seg["source_raw"]
         replace_edits = [
             pe for pe in (seg.get("editorial") or {}).get("punct_edits", []) if (pe.get("replace_len") or 0) > 0
         ]
         tp_sorted = sorted(tp_list, key=lambda x: (x["char_start"], x["char_end"]))
-        clean_typos: list[dict[str, Any]] = []
         prev_end = 0
         for tp in tp_sorted:
             ts, te = tp["char_start"], tp["char_end"]
@@ -1402,34 +1907,22 @@ def apply_verified_typos_and_nikud(
                     f"Typo [{ts}:{te}] collides with replace_len>0 punct_edit [{rp}:{rp+rlen}] in {mid} seg {s_idx}",
                 )
             prev_end = te
-            clean_typos.append(tp)
             ov_key = f"{mid}:{s_idx}:{ts}:{te}:{tp['original_he']}"
             persisted_typos[ov_key] = tp
+            curated_by_seg[(mid, s_idx)] = [
+                c for c in curated_by_seg.get((mid, s_idx), []) if (int(c.get("char_start", -1)), int(c.get("char_end", -1))) != (ts, te)
+            ] + [tp]
             applied_typos += 1
 
-        if clean_typos:
-            if seg.get("typos") != clean_typos:
-                seg["typos"] = clean_typos
-                dirty_mids.add(mid)
-        elif "typos" in seg:
-            del seg["typos"]
+    # Replay merged curated + newly verified typos only on scoped shards (never wiping out-of-scope shards)
+    for mid, (_sp, doc) in shard_map.items():
+        before_typos = [list(seg.get("typos", [])) for seg in doc.get("segments", [])]
+        apply_persisted_typo_overrides_to_shard(doc, curated_by_seg)
+        after_typos = [list(seg.get("typos", [])) for seg in doc.get("segments", [])]
+        if after_typos != before_typos:
             dirty_mids.add(mid)
 
-    # Apply nikud_only fixes (from triage + optional seed/extra list)
-    nikud_prop_path = run_dir / "nikud_fixes_proposed.json"
-    nikud_items = list(json.loads(nikud_prop_path.read_text(encoding="utf-8")).get("items", [])) if nikud_prop_path.exists() else []
-    extra_path = run_dir / "nikud_fixes_extra.json"
-    if extra_path.exists():
-        nikud_items.extend(json.loads(extra_path.read_text(encoding="utf-8")).get("items", []))
-    if extra_nikud_fixes:
-        nikud_items.extend(extra_nikud_fixes)
-
-    ctx_ov_data: dict[str, str] = {}
-    if contextual_overrides_path.exists():
-        try:
-            ctx_ov_data = dict(json.loads(contextual_overrides_path.read_text(encoding="utf-8")).get("overrides", {}))
-        except Exception:
-            ctx_ov_data = {}
+    ctx_ov_data = load_contextual_nikud_overrides(contextual_overrides_path)
 
     applied_nikud_fixes = 0
     for nf in nikud_items:
@@ -1489,7 +1982,7 @@ def apply_verified_typos_and_nikud(
         ckey = f"{mid}:{s_idx}:{t_idx}:{strip_diacritics(orig_rtok)}"
         ctx_ov_data[ckey] = new_tok
 
-    # Persist changed shards atomically
+    # Persist changed scoped shards atomically
     modified_shards = 0
     for mid in sorted(dirty_mids):
         sp, doc = shard_map[mid]
@@ -1521,6 +2014,7 @@ def apply_verified_typos_and_nikud(
     summary = {
         "run_dir": str(run_dir.relative_to(ROOT)) if run_dir.is_relative_to(ROOT) else str(run_dir),
         "applied_at": datetime.now(timezone.utc).isoformat(),
+        "scoped_maamar_ids": sorted(shard_map.keys()),
         "canary_total": total_decoys,
         "canary_false_accepts": false_accepts,
         "canary_false_accept_rate": round(canary_rate, 6),
@@ -1530,6 +2024,7 @@ def apply_verified_typos_and_nikud(
         "applied_nikud_fixes": applied_nikud_fixes,
         "shards_written": modified_shards,
     }
+    atomic_write_json(run_dir / "typo_apply_summary.json", summary, indent=2)
     atomic_write_json(audit_log_path, summary, indent=2)
     print(
         f"[Apply] Applied {applied_typos} verified typos ({dict(kind_counts)}) + {applied_nikud_fixes} nikud fixes; "
@@ -1541,11 +2036,15 @@ def apply_verified_typos_and_nikud(
 def main() -> int:
     ap = argparse.ArgumentParser(description="Multi-channel Rabbinic print typo detector & diplomatic annotation pipeline")
     ap.add_argument("--download-model", action="store_true", help="Download Sefaria/BEREL_3.0-hebrew-error-detector into HF cache")
-    ap.add_argument("--fetch-sefaria-live", action="store_true", help="Fetch live Sefaria Vayeshev/Chanukah text into --run-dir")
-    ap.add_argument("--scan", action="store_true", help="Run all 4 offline typo channels and emit triage batches")
+    ap.add_argument("--fetch-sefaria-live", action="store_true", help="Fetch live Sefaria section text(s) into --run-dir")
+    ap.add_argument("--scan", action="store_true", help="Run all 4 offline typo channels on scoped shards and emit triage batches")
     ap.add_argument("--prepare-blind", action="store_true", help="Strip rationale, inject Canary Decoys, emit blind batches")
     ap.add_argument("--apply", action="store_true", help="Verify Canary gate and apply blind-accepted typos + nikud fixes")
     ap.add_argument("--vocalize-suggestions", action="store_true", help="Allow Dicta Nakdan fallback for missing suggested_nikud during --apply")
+    ap.add_argument("--section", action="append", default=None, help="Repeatable target section filter (e.g. miketz, chanukah)")
+    ap.add_argument("--maamar-ids", default=None, help="Comma-separated maamar_id list to scope scan/apply")
+    ap.add_argument("--all-shards", action="store_true", help="Override run-dir auto-scoping and scan/apply across all shards in data/")
+    ap.add_argument("--recheck-curated", action="store_true", help="Re-emit candidates even if already verified in local_db/typo_overrides.json")
     ap.add_argument("--run-dir", type=Path, help="Run directory (required for --fetch-sefaria-live, --scan, --prepare-blind, --apply)")
     args = ap.parse_args()
 
@@ -1556,16 +2055,41 @@ def main() -> int:
         if args.run_dir is None:
             ap.error("--run-dir is required for --fetch-sefaria-live, --scan, --prepare-blind, and --apply")
 
+    mids_list = [x.strip() for x in args.maamar_ids.split(",") if x.strip()] if args.maamar_ids else None
+    secs_list = list(args.section) if args.section else None
+
     if args.fetch_sefaria_live:
-        return cmd_fetch_sefaria_live(args.run_dir)
+        return cmd_fetch_sefaria_live(
+            args.run_dir,
+            sections=secs_list,
+            maamar_ids=mids_list,
+            all_shards=args.all_shards,
+        )
     if args.scan:
-        scan_corpus_candidates(args.run_dir)
+        scan_corpus_candidates(
+            args.run_dir,
+            sections=secs_list,
+            maamar_ids=mids_list,
+            all_shards=args.all_shards,
+            skip_curated=not args.recheck_curated,
+        )
         return 0
     if args.prepare_blind:
-        prepare_blind_batches(args.run_dir)
+        prepare_blind_batches(
+            args.run_dir,
+            sections=secs_list,
+            maamar_ids=mids_list,
+            all_shards=args.all_shards,
+        )
         return 0
     if args.apply:
-        apply_verified_typos_and_nikud(args.run_dir, vocalize_suggestions=args.vocalize_suggestions)
+        apply_verified_typos_and_nikud(
+            args.run_dir,
+            vocalize_suggestions=args.vocalize_suggestions,
+            sections=secs_list,
+            maamar_ids=mids_list,
+            all_shards=args.all_shards,
+        )
         return 0
 
     ap.print_help()

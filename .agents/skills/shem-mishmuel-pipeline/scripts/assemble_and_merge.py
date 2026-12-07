@@ -36,6 +36,7 @@ from build_compact_packets import CLASSICAL_CAT_PRIORITY, EXTERNAL_PRINT_CUES, a
 import build_beit_midrash_graph as bbmg  # noqa: E402
 import citation_chain_builder as ccb  # noqa: E402
 import citation_highlighter as ch  # noqa: E402
+import detect_typos as dt  # noqa: E402
 import gloss_filter as gf  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
@@ -461,6 +462,8 @@ def compile_run_shards(run_dir: Path) -> tuple[list[dict[str, Any]], list[dict[s
             raise RuntimeError(f"ABORT: Canary Decoy false-accept rate {false_accept_rate:.1%} exceeds 3% threshold!")
 
     rt_overrides = rtr.load_contextual_overrides()
+    typo_overrides = dt.load_typo_overrides()
+    nikud_ctx_overrides = dt.load_contextual_nikud_overrides()
     built_shards: list[dict[str, Any]] = []
     raw_topics_out: list[tuple[str, dict[str, Any]]] = []
 
@@ -729,6 +732,9 @@ def compile_run_shards(run_dir: Path) -> tuple[list[dict[str, Any]], list[dict[s
             "theme_memberships": [],
         }
 
+        dt.apply_persisted_nikud_overrides_to_shard(shard_doc, nikud_ctx_overrides)
+        dt.apply_persisted_typo_overrides_to_shard(shard_doc, typo_overrides)
+
         sec_dir = DATA_DIR / "maamarim" / sec_id
         sec_dir.mkdir(parents=True, exist_ok=True)
         atomic_write_json(sec_dir / f"{mid}.json", shard_doc)
@@ -778,6 +784,8 @@ def upgrade_and_rebuild_global_indexes(
                     legacy_authored[item["maamar_id"]] = item
 
     rt_overrides = rtr.load_contextual_overrides()
+    typo_overrides = dt.load_typo_overrides()
+    nikud_ctx_overrides = dt.load_contextual_nikud_overrides()
     conn_fts = sqlite3.connect(str(DB_PATH))
     cue_pat = re.compile(
         r"(?:\b(?:כתיב|דכתיב|שנאמר|במדרש|במ\"ר|בש\"ס|בגמרא|ברש\"י)\s+([^.,:;]{12,75})|"
@@ -968,6 +976,8 @@ def upgrade_and_rebuild_global_indexes(
         if not hrr.is_curated_composite_ref_he(synced_oa["sefaria_ref"], synced_oa.get("display_ref_he", "")):
             synced_oa["display_ref_he"] = hrr.resolve_hebrew_ref(synced_oa["sefaria_ref"], synced_oa.get("display_ref_he", ""))
         doc["mavo"]["opening_anchor"] = synced_oa
+        dt.apply_persisted_nikud_overrides_to_shard(doc, nikud_ctx_overrides)
+        dt.apply_persisted_typo_overrides_to_shard(doc, typo_overrides)
         all_shards[mid] = (sp, doc)
     conn_fts.close()
 
@@ -1633,6 +1643,8 @@ def merge_option_c_existing(run_dir: Path) -> list[tuple[str, dict[str, Any]]]:
 
     migrated_dir = run_dir / "migrated_shards"
     compiled_by_sec: dict[str, dict[str, dict[str, Any]]] = defaultdict(dict)
+    typo_overrides = dt.load_typo_overrides()
+    nikud_ctx_overrides = dt.load_contextual_nikud_overrides()
 
     for sp in sorted(migrated_dir.rglob("*.json")):
         doc = json.loads(sp.read_text(encoding="utf-8"))
@@ -1776,6 +1788,8 @@ def merge_option_c_existing(run_dir: Path) -> list[tuple[str, dict[str, Any]]]:
                 })
         v2_topics_by_mid[mid] = tops_for_mid
         ch.annotate_shard_citations(doc)
+        dt.apply_persisted_nikud_overrides_to_shard(doc, nikud_ctx_overrides)
+        dt.apply_persisted_typo_overrides_to_shard(doc, typo_overrides)
         compiled_by_sec[sec_id][mid] = doc
 
     # Atomic replacement per migrated section (removes obsolete pre-split shards cleanly)

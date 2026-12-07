@@ -403,6 +403,11 @@ class TestDetectTyposPipeline(unittest.TestCase):
                 sm_counts[w] += 20
 
             run_dir = tdir / "run_01"
+            run_dir.mkdir(parents=True, exist_ok=True)
+            # Pre-seed parallel_retriever-style candidates.json to verify zero filename collision
+            sentinel_parallel = {"chanukah-5675-02": [{"cid": "par-cand-1", "sefaria_ref": "Shem MiShmuel, Vayeshev 1:1"}]}
+            (run_dir / "candidates.json").write_text(json.dumps(sentinel_parallel, ensure_ascii=False), encoding="utf-8")
+
             berel_ovr = {
                 ("chanukah-5675-02", 1): [0.05] * len(raw.split()),
                 ("chanukah-5675-02", 2): [0.02] * len(raw2.split()),
@@ -415,7 +420,11 @@ class TestDetectTyposPipeline(unittest.TestCase):
                 classical_counts_override=classical_counts,
             )
             self.assertGreaterEqual(scan_res["total_candidates"], 3)
-            cands = json.loads((run_dir / "candidates.json").read_text(encoding="utf-8"))["candidates"]
+            self.assertEqual(
+                json.loads((run_dir / "candidates.json").read_text(encoding="utf-8")),
+                sentinel_parallel,
+            )
+            cands = json.loads((run_dir / "typo_candidates.json").read_text(encoding="utf-8"))["candidates"]
             flagged_words = {c["original_he"] for c in cands}
             self.assertIn("חוצונים", flagged_words)
             self.assertIn("ילהיפוך", flagged_words)
@@ -423,8 +432,8 @@ class TestDetectTyposPipeline(unittest.TestCase):
             # Valid Aramaic מיהא with classical_count=800 must NOT be flagged
             self.assertNotIn("מיהא", flagged_words)
 
-            # Write triage authored verdicts
-            triage_out = run_dir / "triage_authored"
+            # Write triage authored verdicts under typo_triage_authored/
+            triage_out = run_dir / "typo_triage_authored"
             triage_out.mkdir(parents=True, exist_ok=True)
             tverdicts = []
             for c in cands:
@@ -448,7 +457,7 @@ class TestDetectTyposPipeline(unittest.TestCase):
             self.assertGreaterEqual(prep_res["canary_count"], 1)
 
             key_items = json.loads((run_dir / "typo_blind_key.json").read_text(encoding="utf-8"))["items"]
-            bverdicts_dir = run_dir / "blind_verdicts"
+            bverdicts_dir = run_dir / "typo_blind_verdicts"
             bverdicts_dir.mkdir(parents=True, exist_ok=True)
 
             # 1. Canary false-accept must trip GateError even under python -O
@@ -503,7 +512,7 @@ class TestDetectTyposPipeline(unittest.TestCase):
             (bverdicts_dir / "tbverdict_01.json").write_text(
                 json.dumps({"verdicts": good_verdicts}, ensure_ascii=False), encoding="utf-8"
             )
-            # Also verify nikud_only extra fix on word "חוצונים" -> "חוֹצוֹנִים" or another token ("הישר" -> "הַיָּשָׁר")
+            # Also verify nikud_only extra fix on another token ("הישר" -> "הַיָּשָׁר")
             hayashar_idx = raw.index("הישר")
             apply_res = dt.apply_verified_typos_and_nikud(
                 run_dir,
@@ -527,6 +536,7 @@ class TestDetectTyposPipeline(unittest.TestCase):
             self.assertEqual(apply_res["accepted_typos"], 1)
             self.assertEqual(apply_res["canary_false_accepts"], 0)
             self.assertEqual(apply_res["applied_nikud_fixes"], 1)
+            self.assertTrue((run_dir / "typo_apply_summary.json").exists())
 
             reloaded = json.loads(shard_p.read_text(encoding="utf-8"))
             seg1 = reloaded["segments"][0]
@@ -564,6 +574,346 @@ class TestDetectTyposPipeline(unittest.TestCase):
         self.assertTrue(
             any(a["original_he"] == "עירוכין" and a["neighbor"] == "עירובין" and a["reason"] == "biblio_ref_mismatch" for a in anomalies)
         )
+
+    def test_68_section_live_urls_and_1d_introduction_diff(self) -> None:
+        self.assertEqual(dt.resolve_section_id("Miketz"), "miketz")
+        self.assertEqual(dt.resolve_section_id("V'Zot HaBerachah"), "vezos-haberachah")
+        self.assertEqual(dt.resolve_section_id("Introduction"), "introduction")
+        self.assertIn("Shem%20MiShmuel%2C%20Miketz", dt.sefaria_live_url_for_section("miketz") or "")
+        self.assertIn("V%27Zot%20HaBerachah", dt.sefaria_live_url_for_section("vezos-haberachah") or "")
+
+        live_he = {
+            "miketz": [[], [], ["שני שלום", "וזה כנראה התעוררת בלב ישראל"]],
+            "vezos-haberachah": [[], ["אשר חלק חוצונים מברכתו"]],
+            "introduction": ["הקדמה ראשונה", "דבר זה איני צודק כלל"],
+        }
+        d_mk = dt.diff_segment_against_live_sefaria(
+            {"sefaria_segment_ref": "Shem MiShmuel, Miketz 3:2", "source_raw": "וזה כנראה התעוררות בלב ישראל"},
+            live_he,
+        )
+        self.assertEqual([(d["original_he"], d["api_suggested_he"]) for d in d_mk], [("התעוררות", "התעוררת")])
+
+        d_vz = dt.diff_segment_against_live_sefaria(
+            {"sefaria_segment_ref": "Shem MiShmuel, V'Zot HaBerachah 2:1", "source_raw": "אשר חלק חוצונים מברכתו"},
+            {"vezos-haberachah": [[], ["אשר חלק חיצונים מברכתו"]]},
+        )
+        self.assertEqual([(d["original_he"], d["api_suggested_he"]) for d in d_vz], [("חוצונים", "חיצונים")])
+
+        d_intro = dt.diff_segment_against_live_sefaria(
+            {"sefaria_segment_ref": "Shem MiShmuel, Introduction 1:2", "source_raw": "דבר זה אינו צודק כלל"},
+            live_he,
+        )
+        self.assertEqual([(d["original_he"], d["api_suggested_he"]) for d in d_intro], [("אינו", "איני")])
+
+        d_intro_1arg = dt.diff_segment_against_live_sefaria(
+            {"sefaria_segment_ref": "Shem MiShmuel, Introduction 2", "source_raw": "דבר זה אינו צודק כלל"},
+            live_he,
+        )
+        self.assertEqual([(d["original_he"], d["api_suggested_he"]) for d in d_intro_1arg], [("אינו", "איני")])
+
+    def test_scoped_run_isolation_zero_typo_path_and_override_replay(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tdir = Path(tmp)
+            p_chan = tdir / "chanukah-5675-02.json"
+            existing_typo = {
+                "char_start": 0,
+                "char_end": 7,
+                "original_he": "חוצונים",
+                "suggested_he": "חיצונים",
+                "kind": "ocr_letter_swap",
+                "note_he": "הערה קיימת משמרת",
+            }
+            doc_chan = _make_minimal_valid_shard("חוצונים במאמר", "חוּצּוּנִים בְּמַאֲמָר", typos=[existing_typo])
+            p_chan.write_text(json.dumps(doc_chan, ensure_ascii=False), encoding="utf-8")
+
+            p_mik = tdir / "miketz-5672-01.json"
+            raw_mik = "והנה יוסף הצדיק מכון במשכן שלו לעם ישראל תמיד."
+            nk_mik = "וְהִנֵּה יוֹסֵף הַצַּדִּיק מְכַוֵּן בְּמִשְׁכָּן שֶׁלּוֹ לְעַם יִשְׂרָאֵל תָּמִיד."
+            doc_mik = _make_minimal_valid_shard(raw_mik, nk_mik)
+            doc_mik["maamar_id"] = "miketz-5672-01"
+            doc_mik["section_id"] = "miketz"
+            doc_mik["segments"][0]["sefaria_segment_ref"] = "Shem MiShmuel, Miketz 1:1"
+            p_mik.write_text(json.dumps(doc_mik, ensure_ascii=False), encoding="utf-8")
+
+            run_dir = tdir / "run_mik"
+            run_dir.mkdir(parents=True, exist_ok=True)
+            (run_dir / "deterministic_packets.json").write_text(
+                json.dumps([{"maamar_id": "miketz-5672-01"}], ensure_ascii=False), encoding="utf-8"
+            )
+            sm_counts = Counter({w: 50 for w in raw_mik.split()})
+            sm_counts["והנה"] = 1
+            classical_counts = Counter({"והנה": 1, "מכון": 500})
+            berel_ovr = {("miketz-5672-01", 1): [0.95] + [0.02] * (len(raw_mik.split()) - 1)}
+
+            scan_res = dt.scan_corpus_candidates(
+                run_dir,
+                berel_scores_override=berel_ovr,
+                shards_override=[(p_chan, doc_chan), (p_mik, doc_mik)],
+                sm_counts_override=sm_counts,
+                classical_counts_override=classical_counts,
+            )
+            self.assertEqual(scan_res["scoped_maamar_ids"], ["miketz-5672-01"])
+            cands = json.loads((run_dir / "typo_candidates.json").read_text(encoding="utf-8"))["candidates"]
+            self.assertTrue(all(c["maamar_id"] == "miketz-5672-01" for c in cands))
+
+            # Triage classifies candidate as nikud_only -> zero real confirmed typos -> 0 blind batches
+            triage_dir = run_dir / "typo_triage_authored"
+            triage_dir.mkdir(parents=True, exist_ok=True)
+            m_pos = raw_mik.index("מכון")
+            tverdicts = [
+                {
+                    "tid": cands[0]["tid"],
+                    "decision": "false_positive",
+                    "reason_he": "מילת פתיחה תקינה לחלוטין",
+                }
+            ]
+            (triage_dir / "tverdict_01.json").write_text(json.dumps(tverdicts, ensure_ascii=False), encoding="utf-8")
+
+            prep_zero = dt.prepare_blind_batches(run_dir, shards_override=[(p_chan, doc_chan), (p_mik, doc_mik)])
+            self.assertEqual(prep_zero["real_count"], 0)
+            self.assertEqual(prep_zero["batch_count"], 0)
+            self.assertEqual(list((run_dir / "typo_blind_batches").glob("tbbatch_*.json")), [])
+
+            apply_zero = dt.apply_verified_typos_and_nikud(
+                run_dir,
+                shards_override=[(p_chan, doc_chan), (p_mik, doc_mik)],
+                sqlite_path=tdir / "missing.sqlite",
+                typo_overrides_path=tdir / "typo_ov.json",
+                contextual_overrides_path=tdir / "ctx_ov.json",
+                manifest_path=tdir / "manifest.json",
+                audit_log_path=tdir / "audit.json",
+                extra_nikud_fixes=[
+                    {
+                        "maamar_id": "miketz-5672-01",
+                        "seg_index": 1,
+                        "char_start": m_pos,
+                        "char_end": m_pos + len("מכון"),
+                        "original_he": "מכון",
+                        "fixed_nikud": "מָכוֹן",
+                    }
+                ],
+            )
+            self.assertEqual(apply_zero["applied_nikud_fixes"], 1)
+            self.assertEqual(apply_zero["scoped_maamar_ids"], ["miketz-5672-01"])
+            # Pre-existing chanukah shard typos untouched!
+            self.assertEqual(json.loads(p_chan.read_text(encoding="utf-8"))["segments"][0]["typos"], [existing_typo])
+
+            # Test persistent override replay & collision refusal
+            fresh_mik = _make_minimal_valid_shard(raw_mik, nk_mik)
+            fresh_mik["maamar_id"] = "miketz-5672-01"
+            fresh_mik["section_id"] = "miketz"
+            ctx_loaded = dt.load_contextual_nikud_overrides(tdir / "ctx_ov.json")
+            self.assertEqual(dt.apply_persisted_nikud_overrides_to_shard(fresh_mik, ctx_loaded), 1)
+            self.assertIn("מָכוֹן", fresh_mik["segments"][0]["source_nikud"])
+
+            typo_ov_p = tdir / "typo_replay.json"
+            typo_ov_p.write_text(
+                json.dumps(
+                    {
+                        "schema_version": "1.0.0",
+                        "overrides": {
+                            f"miketz-5672-01:1:{m_pos}:{m_pos + len('מכון')}:מכון": {
+                                "char_start": m_pos,
+                                "char_end": m_pos + len("מכון"),
+                                "original_he": "מכון",
+                                "suggested_he": "מוכן",
+                                "kind": "wrong_word_print",
+                                "note_he": "הערת תיקון לבדיקה",
+                            },
+                            "miketz-5672-01:1:0:5:דריפט": {
+                                "char_start": 0,
+                                "char_end": 5,
+                                "original_he": "דריפט",
+                                "suggested_he": "אחר",
+                                "kind": "ocr_letter_swap",
+                                "note_he": "לא יוחל על ספאן שונה",
+                            },
+                        },
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            ov_loaded = dt.load_typo_overrides(typo_ov_p)
+            self.assertEqual(dt.apply_persisted_typo_overrides_to_shard(fresh_mik, ov_loaded), 1)
+            self.assertEqual(len(fresh_mik["segments"][0]["typos"]), 1)
+
+            # Punct collision guard must refuse replaying an overlapping typo
+            colliding_mik = _make_minimal_valid_shard(
+                raw_mik,
+                nk_mik,
+                punct_edits=[{"raw_pos": m_pos, "replace_len": 2, "text": "."}],
+            )
+            colliding_mik["maamar_id"] = "miketz-5672-01"
+            self.assertEqual(dt.apply_persisted_typo_overrides_to_shard(colliding_mik, ov_loaded), 0)
+            self.assertNotIn("typos", colliding_mik["segments"][0])
+
+    def test_verify_stage_outputs_typo_gates(self) -> None:
+        pipe_scripts = str(ROOT / ".agents" / "skills" / "shem-mishmuel-pipeline" / "scripts")
+        if pipe_scripts not in sys.path:
+            sys.path.insert(0, pipe_scripts)
+        import assemble_and_merge as aam  # noqa: E402
+        import verify_stage_outputs as vso  # noqa: E402
+        self.assertTrue(hasattr(aam.dt, "apply_persisted_typo_overrides_to_shard"))
+        self.assertTrue(hasattr(aam.dt, "apply_persisted_nikud_overrides_to_shard"))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tdir = Path(tmp)
+            run_dir = tdir / "run_gate"
+            run_dir.mkdir(parents=True, exist_ok=True)
+            (run_dir / "deterministic_packets.json").write_text(
+                json.dumps([{"maamar_id": "chanukah-5675-02"}], ensure_ascii=False), encoding="utf-8"
+            )
+            raw = "ויש לומר מכון משכן חוצונים וכחות"
+            (run_dir / "typo_candidates.json").write_text(
+                json.dumps(
+                    {
+                        "scoped_maamar_ids": ["chanukah-5675-02"],
+                        "total_candidates": 1,
+                        "candidates": [
+                            {
+                                "tid": "typo-0001",
+                                "maamar_id": "chanukah-5675-02",
+                                "seg_index": 1,
+                                "char_start": raw.index("חוצונים"),
+                                "char_end": raw.index("חוצונים") + len("חוצונים"),
+                                "original_he": "חוצונים",
+                                "current_nikud": "חוּצּוּנִים",
+                                "context_raw": raw,
+                            }
+                        ],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            # Missing triage verdicts -> exit 2 + retry batch emitted
+            self.assertEqual(vso.check_typo_triage_stage(run_dir, log_issues=False), 2)
+            self.assertTrue((run_dir / "retry_typo_triage_batches" / "retry_tbatch_01.json").exists())
+
+            (run_dir / "typo_triage_authored").mkdir(parents=True, exist_ok=True)
+            (run_dir / "typo_triage_authored" / "tverdict_01.json").write_text(
+                json.dumps(
+                    {
+                        "verdicts": [
+                            {
+                                "tid": "typo-0001",
+                                "decision": "confirmed_typo",
+                                "suggested_he": "חיצונים",
+                                "kind": "ocr_letter_swap",
+                                "note_he": "חילוף אות בדפוס",
+                            }
+                        ]
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            self.assertEqual(vso.check_typo_triage_stage(run_dir, log_issues=False), 0)
+
+            (run_dir / "typo_blind_batches").mkdir(parents=True, exist_ok=True)
+            pub_items = [
+                {
+                    "bid": "tb-0001",
+                    "maamar_id": "chanukah-5675-02",
+                    "seg_index": 1,
+                    "original_he": "חוצונים",
+                    "proposed_he": "חיצונים",
+                    "context_raw": raw,
+                },
+                {
+                    "bid": "tb-0002",
+                    "maamar_id": "chanukah-5675-02",
+                    "seg_index": 1,
+                    "original_he": "וכחות",
+                    "proposed_he": "ומחות",
+                    "context_raw": raw,
+                },
+            ]
+            (run_dir / "typo_blind_batches" / "tbbatch_01.json").write_text(
+                json.dumps(pub_items, ensure_ascii=False), encoding="utf-8"
+            )
+            (run_dir / "typo_blind_key.json").write_text(
+                json.dumps(
+                    {
+                        "items": [
+                            {**pub_items[0], "is_canary": False},
+                            {**pub_items[1], "is_canary": True},
+                        ]
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            # Missing blind verdicts -> exit 2 + retry batch
+            self.assertEqual(vso.check_typo_blind_stage(run_dir, log_issues=False), 2)
+            self.assertTrue((run_dir / "retry_typo_blind_batches" / "retry_tbbatch_01.json").exists())
+
+            (run_dir / "typo_blind_verdicts").mkdir(parents=True, exist_ok=True)
+            # Canary false accept -> exit 3
+            (run_dir / "typo_blind_verdicts" / "tbverdict_01.json").write_text(
+                json.dumps(
+                    {
+                        "verdicts": [
+                            {
+                                "bid": "tb-0001",
+                                "context_reading_he": "תיאור משכן הכוחות החיצוניים במאמר",
+                                "v": "accepted",
+                                "suggested_he": "חיצונים",
+                                "kind": "ocr_letter_swap",
+                                "note_he": "חילוף אות בדפוס",
+                            },
+                            {
+                                "bid": "tb-0002",
+                                "context_reading_he": "אזכור הכוחות הרעות הנמשכות למשכן",
+                                "v": "accepted",
+                                "suggested_he": "ומחות",
+                                "kind": "ocr_letter_swap",
+                                "note_he": "מסיח שהתקבל בטעות",
+                            },
+                        ]
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            self.assertEqual(vso.check_typo_blind_stage(run_dir, log_issues=False), 3)
+
+            # Retry overrides tb-0002 cleanly -> exit 0
+            (run_dir / "typo_blind_verdicts" / "tbverdict_retry_01.json").write_text(
+                json.dumps(
+                    {
+                        "verdicts": [
+                            {
+                                "bid": "tb-0002",
+                                "context_reading_he": "אזכור הכוחות הרעות הנמשכות למשכן",
+                                "v": "rejected",
+                                "notes": "תיבה תקינה לחלוטין",
+                            }
+                        ]
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            self.assertEqual(vso.check_typo_blind_stage(run_dir, log_issues=False), 0)
+
+            fake_data = tdir / "data"
+            (fake_data / "audits").mkdir(parents=True, exist_ok=True)
+            (fake_data / "maamarim").mkdir(parents=True, exist_ok=True)
+            with mock.patch.object(vso, "DATA_DIR", fake_data):
+                self.assertEqual(vso.scan_post_merge(run_dir, require_typo_pass=True, log_issues=False), 2)
+                (run_dir / "typo_apply_summary.json").write_text(
+                    json.dumps(
+                        {
+                            "scoped_maamar_ids": ["chanukah-5675-02"],
+                            "canary_false_accept_rate": 0.0,
+                        },
+                        ensure_ascii=False,
+                    ),
+                    encoding="utf-8",
+                )
+                self.assertEqual(vso.scan_post_merge(run_dir, require_typo_pass=True, log_issues=False), 0)
 
 
 if __name__ == "__main__":

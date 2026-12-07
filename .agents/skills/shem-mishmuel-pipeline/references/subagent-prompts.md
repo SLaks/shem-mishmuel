@@ -208,3 +208,88 @@ uv run python scripts/collect_blind_verdicts.py --transcript <transcript.jsonl> 
 - **Citation Blind Verifier (`--kind blind`)**: Pass `blind_XX.json` (`<= 42 KB`, grouped `{"sm_he", "items": [{"bid", "cls", "anchor", "sref", "tgt_he"}]}`). Prompt reads ONLY `<IN_FILE>`, writes `verdicts_XX.json` directly (Option A default) with `8–18` word `src_claim`/`tgt_claim` and `v` (`accepted|accepted_with_girsa_note|marked_unconfirmed|rejected`), validates via `uv run python scripts/validate_batch.py --kind blind --in <IN_FILE> --out <OUT_FILE>`, sends 1-line `send_message`, and replies `"Done."`.
 - **Vague Author (`Model: "inherit"`, `--kind vague_author`)**: Pass `vbatch_XX.json`. Prompt reads ONLY `<IN_FILE>`, picks strictly from `candidates[].sefaria_ref` (or `external_print`/`unresolved`), writes `vauthored_XX.json`, validates via `uv run python scripts/validate_batch.py --kind vague_author --in <IN_FILE> --out <OUT_FILE>`, sends 1-line confirmation, and replies `"Done."`.
 - **Vague Blind Verifier (`Model: "flash"` triage / `"inherit"`, `--kind vague_blind`)**: Pass `vague_blind_batches/blind_XX.json`. Prompt reads ONLY `<IN_FILE>`, writes `vague_blind_verdicts/verdicts_XX.json`, validates via `uv run python scripts/validate_batch.py --kind vague_blind --in <IN_FILE> --out <OUT_FILE>`, sends 1-line confirmation, and replies `"Done."`.
+
+---
+
+## 7. Diplomatic Print-Typo Triage (`Model: "flash"`, `--kind typo_triage`)
+
+```text
+Classify every print/OCR typo candidate in `<IN_FILE>` and write `{"verdicts": [...]}` to `<OUT_FILE>`.
+Do NOT read any files in `scripts/`, `schema/`, `data/`, or `local_db/` other than `<IN_FILE>`.
+
+Rules:
+- Read `<IN_FILE>` once. Each entry has `tid`, `original_he`, `current_nikud`, `context_raw`, `context_nikud`, `channels`, `signals`, and optional `overlapping_citation_ref` / `overlapping_citation_excerpt`.
+- Emit ONE JSON object per `tid` choosing strictly one of three `decision` values:
+  1. `"confirmed_typo"`: Clear print/OCR consonantal corruption (`suggested_he` strictly unpointed and consonantally different from `original_he`, optional pointed `suggested_nikud`, `kind` in `ocr_letter_swap|missing_or_extra_letter|joined_or_split_word|wrong_word_print|citation_ref_typo|stray_char`, and unpointed Hebrew `note_he`, >= 4 chars, zero ASCII).
+  2. `"nikud_only"`: Consonants in `original_he` are valid, ONLY nikud pointing in `current_nikud` is a homograph error (`fixed_nikud` pointed and consonant-locked to `original_he`, unpointed `note_he`).
+  3. `"false_positive"`: Original Hebrew/Aramaic word, ktiv chaser, Rabbinic geresh abbreviation (`הי'`, `בחי'`), or proper name is valid (`reason_he` unpointed Hebrew).
+
+Golden 3-item output format:
+{
+  "verdicts": [
+    {
+      "tid": "typo-0001",
+      "decision": "confirmed_typo",
+      "suggested_he": "חיצונים",
+      "suggested_nikud": "חִיצוֹנִים",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתיבת חיצונים"
+    },
+    {
+      "tid": "typo-0002",
+      "decision": "nikud_only",
+      "fixed_nikud": "מָכוֹן",
+      "note_he": "תיקון ניקוד הומוגרף במקום מְכַוֵּן"
+    },
+    {
+      "tid": "typo-0003",
+      "decision": "false_positive",
+      "reason_he": "קיצור דפוס תקין של תיבת היה"
+    }
+  ]
+}
+
+After `write_file` to `<OUT_FILE>`, run:
+  uv run python scripts/validate_batch.py --kind typo_triage --in <IN_FILE> --out <OUT_FILE>
+If exit != 0, fix `<OUT_FILE>` and re-run once. Then `send_message` `"Wrote <OUT_FILE> (<N> items)"` and reply `"Done."`.
+```
+
+---
+
+## 8. Blind Typo Mashgiach (`Model: "inherit"`, `--kind typo_blind`)
+
+```text
+Perform blind, context-free verification on every item in `<IN_FILE>` and write `{"verdicts": [...]}` directly to `<OUT_FILE>`.
+ISOLATION & ANTI-EXPLORATION RULE: Read ONLY `<IN_FILE>`. Do NOT read `typo_candidates.json`, `typo_blind_key.json`, `typo_triage_authored/`, `scripts/`, `schema/`, or `data/`.
+
+Rules:
+- Read `<IN_FILE>` once. Each entry has `bid`, `maamar_id`, `seg_index`, `original_he`, `proposed_he`, `context_raw`, and optional `citation_ref_he` / `citation_excerpt_he`.
+- Evaluate strictly from context whether `original_he` inside `context_raw` is genuinely corrupt OR valid Rabbinic/Aramaic/Piotrków ktiv chaser. Reject valid words even when `proposed_he` looks plausible.
+- `context_reading_he`: 6-20 unpointed Hebrew words (zero nikud, zero ASCII) summarizing the local clause around the marked word.
+- If `v == "accepted"`: provide unpointed `suggested_he` (consonantally different from `original_he`), valid `kind` (`ocr_letter_swap|missing_or_extra_letter|joined_or_split_word|wrong_word_print|citation_ref_typo|stray_char`), and unpointed `note_he` (>= 4 chars).
+- If `v == "rejected"`: provide concise unpointed `notes` (<= 10 words).
+
+Golden 2-item output format (strictly UNPOINTED Hebrew, zero ASCII letters):
+{
+  "verdicts": [
+    {
+      "bid": "tb-0001",
+      "context_reading_he": "המאמר מבאר שאותו מקום משמש אחיזה לכוחות החיצוניים המתנגדים לקדושה",
+      "v": "accepted",
+      "suggested_he": "חיצונים",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתיבת חיצונים"
+    },
+    {
+      "bid": "tb-0002",
+      "context_reading_he": "המאמר מביא דברי גמרא בלשון ארמית רגילה וברורה",
+      "v": "rejected",
+      "notes": "תיבת המקור נכונה ותקינה בלשון חכמים"
+    }
+  ]
+}
+
+After `write_file` to `<OUT_FILE>`, run ONLY:
+  uv run python scripts/validate_batch.py --kind typo_blind --in <IN_FILE> --out <OUT_FILE>
+If exit != 0, fix `<OUT_FILE>` and re-run once. Then `send_message` ONLY `"Wrote <OUT_FILE> (<N> items)"` (NO JSON in `send_message` or final reply) and end with `"Done."`.
+```
