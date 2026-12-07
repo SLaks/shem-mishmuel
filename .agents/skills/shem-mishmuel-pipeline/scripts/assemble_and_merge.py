@@ -996,6 +996,7 @@ def upgrade_and_rebuild_global_indexes(
                 s_idxs = sorted({max(1, min(num_segs, int(x))) for x in (t.get("seg_indices") or [1]) if isinstance(x, (int, float))}) or [1]
                 raw_topic_Stream.append((mid, term, t.get("facet_id") or "avodas_hashem_and_nefesh", s_idxs, t.get("angle_summary_he") or doc["title"]["header_he"]))
 
+    extra_v2_topics: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for mid, t in extra_topics:
         if mid not in all_shards:
             continue
@@ -1005,7 +1006,20 @@ def upgrade_and_rebuild_global_indexes(
             seen_mid_term.add((mid, term))
             s_in = t.get("segs") if "segs" in t else t.get("seg_indices", [1])
             s_idxs = sorted({max(1, min(num_segs, int(x))) for x in (s_in or [1]) if isinstance(x, (int, float))}) or [1]
-            raw_topic_Stream.append((mid, term, t.get("facet") or t.get("facet_id") or "avodas_hashem_and_nefesh", s_idxs, t.get("ang") or t.get("angle_summary_he") or term))
+            facet_val = t.get("facet") or t.get("facet_id") or "avodas_hashem_and_nefesh"
+            ang_val = t.get("ang") or t.get("angle_summary_he") or term
+            raw_topic_Stream.append((mid, term, facet_val, s_idxs, ang_val))
+            extra_v2_topics[mid].append(
+                {
+                    "term_he": term,
+                    "facet_id": facet_val,
+                    "seg_indices": s_idxs,
+                    "angle_summary_he": ang_val,
+                }
+            )
+    if extra_v2_topics:
+        v2_topics_by_mid.update(extra_v2_topics)
+        atomic_write_json(v2_topics_path, v2_topics_by_mid)
 
     valid_facets = {
         "yosf_and_shvatim", "ner_chanukah_and_yavan", "shabbos_and_zmanim",
@@ -1035,6 +1049,10 @@ def upgrade_and_rebuild_global_indexes(
             }
         )
     canonical_clusters: list[dict[str, Any]] = cluster_topics(raw_topic_dicts, preserve_ids=False)
+    maamar_to_topics: dict[str, list[str]] = defaultdict(list)
+    for cl in canonical_clusters:
+        for occ in cl["occurrences"]:
+            maamar_to_topics[occ["maamar_id"]].append(cl["topic_id"])
 
     # Mint deterministic topic_locus audits
     topic_audits: list[dict[str, Any]] = []

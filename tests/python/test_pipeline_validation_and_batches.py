@@ -8,10 +8,12 @@ and temporal self-reference cue extraction (`temporal_selfref_resolver.py`).
 from __future__ import annotations
 
 import json
+import sqlite3
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS_DIR = ROOT / "scripts"
@@ -227,6 +229,83 @@ class TestTemporalSelfRefResolver(unittest.TestCase):
         self.assertIn("vayeshev", tsr._predecessor_sections("chanukah"))
         self.assertIn("chanukah", tsr._predecessor_sections("miketz"))
         self.assertIn("vayigash", tsr._predecessor_sections("vayechi"))
+
+
+class TestAssembleAndMerge(unittest.TestCase):
+    def test_upgrade_and_rebuild_global_indexes_populates_maamar_to_topics_and_persists_v2_topics(self) -> None:
+        pipeline_scripts = ROOT / ".agents" / "skills" / "shem-mishmuel-pipeline" / "scripts"
+        if str(pipeline_scripts) not in sys.path:
+            sys.path.insert(0, str(pipeline_scripts))
+        import assemble_and_merge as aam  # noqa: E402
+
+        with tempfile.TemporaryDirectory() as tmp:
+            troot = Path(tmp)
+            data_dir = troot / "data"
+            sec_dir = data_dir / "maamarim" / "miketz"
+            sec_dir.mkdir(parents=True, exist_ok=True)
+            (data_dir / "indexes").mkdir(parents=True, exist_ok=True)
+            (data_dir / "audits").mkdir(parents=True, exist_ok=True)
+            (troot / "local_db" / "authored").mkdir(parents=True, exist_ok=True)
+
+            db_path = troot / "local_db" / "sefaria.sqlite"
+            con = sqlite3.connect(str(db_path))
+            con.execute("CREATE TABLE segments (sefaria_ref TEXT PRIMARY KEY, he_ref TEXT, category TEXT, he_text TEXT)")
+            con.execute("CREATE VIRTUAL TABLE segments_fts USING fts5(sefaria_ref, he_consonants)")
+            con.commit()
+            con.close()
+
+            shard = {
+                "schema_version": "2.0.0",
+                "maamar_id": "miketz-5671-01",
+                "volume_id": "bereishis",
+                "section_id": "miketz",
+                "section_type": "parsha",
+                "sequence_in_year": 1,
+                "year": {"hebrew": 'תרע"א', "numeric": 5671, "historical_era": "early", "era_label_he": "תקופה ראשונה"},
+                "occasion": {"tags": ["shabbat_chanukah"], "label_he": "מקץ"},
+                "title": {"header_he": "בענין מקץ ושבת חנוכה", "dibur_hamatchil_he": "במדרש הן יהרוס"},
+                "provenance": {"sefaria_ref": "Shem MiShmuel, Miketz 1"},
+                "mavo": {"opening_anchor": {"sefaria_ref": "Genesis 41:1", "display_ref_he": "בראשית מ״א:א׳"}, "summary_he": "סיכום קצר של המאמר."},
+                "segments": [{"seg_index": 1, "is_year_header": False, "source_raw": "אין שום ציטוט כאן", "source_nikud": "אֵין שׁוּם צִיטּוּט כָּאן", "step_he": "פתיחת המאמר"}],
+                "citations": [],
+                "parallels": [],
+                "theme_memberships": [],
+            }
+            (sec_dir / "miketz-5671-01.json").write_text(json.dumps(shard, ensure_ascii=False), encoding="utf-8")
+
+            themes_in = {
+                "schema_version": "1.0.0",
+                "themes": [
+                    {
+                        "theme_id": "thm-test",
+                        "title_he": "אור בחשכה",
+                        "core_question_he": "שאלה",
+                        "executive_synthesis_he": "יסוד",
+                        "chronological_evolution_note_he": "הערה",
+                        "related_topic_ids": [],
+                        "shared_canonical_anchors": [],
+                        "study_pathway": [{"step": 1, "maamar_id": "miketz-5671-01", "distinctive_angle_he": "זווית"}],
+                        "verification": {"status": "verified", "coherence_score": 0.9, "audit_id": "aud-thm-001"},
+                    }
+                ],
+            }
+            (data_dir / "themes.json").write_text(json.dumps(themes_in, ensure_ascii=False), encoding="utf-8")
+
+            with (
+                mock.patch.object(aam, "ROOT", troot),
+                mock.patch.object(aam, "DATA_DIR", data_dir),
+                mock.patch.object(aam, "DB_PATH", db_path),
+                mock.patch.object(aam.bbmg, "build_graph", return_value={"stats": {}}),
+            ):
+                aam.upgrade_and_rebuild_global_indexes(
+                    extra_audits=[],
+                    extra_topics=[("miketz-5671-01", {"term": "אור החנוכה בגלות", "facet": "ner_chanukah_and_yavan", "segs": [1], "ang": "זווית"})],
+                )
+
+            themes_out = json.loads((data_dir / "themes.json").read_text(encoding="utf-8"))
+            self.assertTrue(themes_out["themes"][0]["related_topic_ids"])
+            v2_topics = json.loads((troot / "local_db" / "authored" / "v2_topics_by_mid.json").read_text(encoding="utf-8"))
+            self.assertIn("miketz-5671-01", v2_topics)
 
 
 if __name__ == "__main__":
