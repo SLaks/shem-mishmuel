@@ -217,6 +217,25 @@ class TestRasheiTevosResolver(unittest.TestCase):
             if tok != "-":
                 self.assertTrue(na.has_vowel(tok), f"Expected nikud on {tok!r} in {out!r}")
 
+    def test_miketz_acronyms_resolve_deterministically_and_polysemously(self) -> None:
+        raw = 'ועי\' ביע"ד יש"מ לחהעוה"ב הול"ל ובג"כ מל"ל בחוה"מ הריב"ש וע"ש וא"א'
+        spans = rtr.extract_rashei_tevos(raw)
+        by_abbr = {s["abbr"]: s["expanded_he"] for s in spans}
+        self.assertEqual(by_abbr['ביע"ד'], "ביערות דבש")
+        self.assertEqual(by_abbr['יש"מ'], "ישמח משה")
+        self.assertEqual(by_abbr['לחהעוה"ב'], "לחיי העולם הבא")
+        self.assertEqual(by_abbr['הול"ל'], "הוה ליה למימר")
+        self.assertEqual(by_abbr['ובג"כ'], "ובגין כך")
+        self.assertEqual(by_abbr['מל"ל'], "מותר להשתמש לאורה")
+        self.assertEqual(by_abbr['בחוה"מ'], "בחול המועד")
+        self.assertIn("הריב\"ש", by_abbr['הריב"ש'])
+        _, opts_osh, status_osh = rtr.resolve_gershayim_token(raw, 0, 3, 'וע"ש')
+        self.assertEqual(status_osh, "polysemous")
+        self.assertIn("ועיין שם", opts_osh or [])
+        _, opts_aa, status_aa = rtr.resolve_gershayim_token(raw, 0, 3, 'וא"א')
+        self.assertEqual(status_aa, "polysemous")
+        self.assertIn("ואי אפשר", opts_aa or [])
+
 
 if __name__ == "__main__":
     unittest.main()
