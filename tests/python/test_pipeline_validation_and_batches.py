@@ -315,6 +315,16 @@ class TestAssembleAndMerge(unittest.TestCase):
 
         self.assertTrue(hasattr(aam, "upgrade_and_rebuild_global_indexes"))
 
+    def test_canary_audit_id_sanitizes_underscores_to_schema_pattern(self) -> None:
+        pipeline_scripts = ROOT / ".agents" / "skills" / "shem-mishmuel-pipeline" / "scripts"
+        if str(pipeline_scripts) not in sys.path:
+            sys.path.insert(0, str(pipeline_scripts))
+        import assemble_and_merge as aam  # noqa: E402
+
+        aid = aam._canary_audit_id("miketz_2026_12", "canary-01")
+        self.assertEqual(aid, "aud-miketz-2026-12-canary-01")
+        self.assertRegex(aid, r"^aud-[a-z0-9-]+$")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -440,6 +440,7 @@ def scan_fts_candidates_in_segment(
         FROM segments_fts f
         JOIN segments s ON s.sefaria_ref = f.sefaria_ref
         WHERE f.he_consonants MATCH ? AND s.word_count <= 2500
+          AND s.category != 'shem_mishmuel' AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%'
         LIMIT 16
         """
         if has_word_count
@@ -448,6 +449,7 @@ def scan_fts_candidates_in_segment(
         FROM segments_fts f
         JOIN segments s ON s.sefaria_ref = f.sefaria_ref
         WHERE f.he_consonants MATCH ?
+          AND s.category != 'shem_mishmuel' AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%'
         LIMIT 16
         """
     )
@@ -489,6 +491,8 @@ def scan_fts_candidates_in_segment(
             best_key = (0.0, -99)
             for r_sref, r_he_ref, r_cat, r_he in rows:
                 if not r_he or len(r_he) > 20000:
+                    continue
+                if r_cat == "shem_mishmuel" or str(r_sref).startswith("Shem MiShmuel"):
                     continue
                 if hrr.is_non_classical_ref(r_sref):
                     continue

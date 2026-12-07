@@ -272,6 +272,13 @@ def _build_sub_segments_from_splits(
     return subs
 
 
+def _canary_audit_id(run_dir_name: str, object_id: str) -> str:
+    """Format a schema-compliant canary `audit_id` (`^aud-[a-z0-9-]+$`) from a run directory name."""
+    run_slug = re.sub(r"[^a-z0-9-]+", "-", run_dir_name.lower()).strip("-") or "run"
+    obj_slug = re.sub(r"[^a-z0-9-]+", "-", object_id.lower()).strip("-") or "canary"
+    return f"aud-{run_slug}-{obj_slug}"
+
+
 def compile_run_shards(run_dir: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[tuple[str, dict[str, Any]]]]:
     """
     Compiles newly authored & blind-verified Option-C packets in `run_dir` into validated shard dicts,
@@ -336,7 +343,7 @@ def compile_run_shards(run_dir: Path) -> tuple[list[dict[str, Any]], list[dict[s
                 canary_accepted += 1
             new_audits.append(
                 {
-                    "audit_id": f"aud-{run_dir.name}-{meta['object_id']}",
+                    "audit_id": _canary_audit_id(run_dir.name, meta["object_id"]),
                     "connection_class": "parallel_footnote",
                     "target_object_id": meta["object_id"],
                     "context_isolation_guarantee": {
