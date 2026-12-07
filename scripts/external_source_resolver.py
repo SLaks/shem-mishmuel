@@ -32,6 +32,7 @@ import hashlib
 import html
 import io
 import json
+import os
 import re
 import sqlite3
 import sys
@@ -2126,8 +2127,68 @@ def _opensiddur_he_title(raw_title: str, path_rel: str) -> str:
     return cleaned if hrr.HEB_CHAR_RE.search(cleaned or "") else raw_title
 
 
-def index_external_caches_into_sqlite() -> int:
+def _compute_external_cache_fingerprint() -> dict[str, list[int]]:
+    """Return a lightweight `{dir_name: [json_count, max_mtime_ns, total_bytes]}` fingerprint."""
+    dirs = (
+        ("cited_refs", ftr.CITED_REFS_DIR),
+        ("wikisource_he", WIKI_DIR),
+        ("jewishbooks", JEWISHBOOKS_DIR),
+        ("dicta_texts", DICTA_DIR),
+        ("otzaria_texts", OTZARIA_DIR),
+        ("benyehuda", BENYEHUDA_DIR),
+        ("opensiddur", OPENSIDDUR_DIR),
+        ("chabadlibrary", CHABADLIB_DIR),
+        ("daat", DAAT_DIR),
+        ("tashma", TASHMA_DIR),
+    )
+    fp: dict[str, list[int]] = {}
+    for name, d_path in dirs:
+        cnt = 0
+        max_mt = 0
+        tot_sz = 0
+        if d_path.exists():
+            try:
+                with os.scandir(d_path) as it:
+                    for entry in it:
+                        if entry.is_file() and entry.name.endswith(".json"):
+                            st = entry.stat()
+                            cnt += 1
+                            if st.st_mtime_ns > max_mt:
+                                max_mt = st.st_mtime_ns
+                            tot_sz += st.st_size
+            except OSError:
+                pass
+        fp[name] = [cnt, max_mt, tot_sz]
+    return fp
+
+
+def index_external_caches_into_sqlite(*, force: bool = False) -> int:
     """Offline: index cached Sefaria cited_refs + all open-corpus caches into `local_db/sefaria.sqlite`."""
+    fp_path = EXT_CACHE_DIR / ".sqlite_index_fingerprint.json"
+    cur_fp = _compute_external_cache_fingerprint()
+    if not force and DB_PATH.exists() and fp_path.exists():
+        try:
+            saved_fp = json.loads(fp_path.read_text(encoding="utf-8"))
+        except Exception:
+            saved_fp = None
+        if saved_fp == cur_fp:
+            conn_chk = sqlite3.connect(str(DB_PATH))
+            try:
+                has_ext = (
+                    conn_chk.execute(
+                        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments'"
+                    ).fetchone()
+                    is not None
+                    and conn_chk.execute("SELECT COUNT(*) FROM external_segments").fetchone()[0] >= 1
+                )
+            except Exception:
+                has_ext = False
+            finally:
+                conn_chk.close()
+            if has_ext:
+                log.info("External & cited_refs SQLite caches unchanged (fingerprint match); skipping re-index.")
+                return 0
+
     # 1. Index newly fetched Sefaria cited_refs
     if ftr.CITED_REFS_DIR.exists():
         ftr.index_cached_cited_refs()
@@ -2270,6 +2331,8 @@ def index_external_caches_into_sqlite() -> int:
     conn.commit()
     total_ext = conn.execute("SELECT COUNT(*) FROM external_segments").fetchone()[0]
     conn.close()
+    fp_path.parent.mkdir(parents=True, exist_ok=True)
+    atomic_write_json(fp_path, cur_fp, indent=None)
     print(f"Indexed external segments: +{len(rows_seg)} new (total external_segments={total_ext:,}).")
     return 0
 
@@ -2998,10 +3061,23 @@ class LocalMultiProviderMatcher:
         # 4(b). Work-scoped Aramaic/liturgical inverted scan (full work scan up to 40,000 when work-specific)
         if best_match is None and can_auto_verify:
             sef_bks_m, ext_wks_m, is_specific_work = self.matching_work_buckets(display_ref_he, eff_req_refs, category)
+            vy_strip = str.maketrans("", "", "וי")
+            q_prefilter_stems = [
+                st
+                for st in dict.fromkeys(
+                    (w[1:] if len(w) >= 4 and w[0] in "בהוכלמשד" else w).translate(vy_strip)
+                    for w in q_words
+                    if len(w) >= 3
+                )
+                if len(st) >= 2
+            ]
+            use_stem_prefilter = len(q_prefilter_stems) >= 2
             scan_cap = 40_000 if is_specific_work else 1_600
+            max_raw_checks = 200_000
+            raw_checked = 0
             rescue_scanned = 0
             for bk_prefix, bk_cat, bk_he, srefs in self.sef_by_book:
-                if rescue_scanned >= scan_cap:
+                if rescue_scanned >= scan_cap or raw_checked >= max_raw_checks:
                     break
                 if hrr.is_non_classical_ref(bk_prefix):
                     continue
@@ -3009,27 +3085,38 @@ class LocalMultiProviderMatcher:
                 if not ok_w:
                     continue
                 for fsr in srefs:
-                    if rescue_scanned >= scan_cap:
+                    if rescue_scanned >= scan_cap or raw_checked >= max_raw_checks:
                         break
                     if fsr in self.container_sef_refs:
                         continue
+                    raw_checked += 1
+                    if use_stem_prefilter:
+                        cons_novy = self.sef_cons_by_ref.get(fsr, "").translate(vy_strip)
+                        if sum(1 for st in q_prefilter_stems if st in cons_novy) < 2:
+                            continue
                     u, c, ht, hr, bk = self.sef_by_ref[fsr]
                     rescue_scanned += 1
                     _consider("sefaria", fsr, u, bk, ht, hr, c)
             if best_match is None or best_match[2] != "sefaria":
                 ext_scanned = 0
+                raw_ext_checked = 0
                 for _prank, prov, work_he, er_list in self.ext_by_work:
-                    if ext_scanned >= scan_cap:
+                    if ext_scanned >= scan_cap or raw_ext_checked >= max_raw_checks:
                         break
                     sample_er = er_list[0]
                     ok_w, _ = is_work_consistent(display_ref_he, eff_req_refs, sample_er, work_he, category, prov)
                     if not ok_w:
                         continue
                     for er in er_list:
-                        if ext_scanned >= scan_cap:
+                        if ext_scanned >= scan_cap or raw_ext_checked >= max_raw_checks:
                             break
                         if er in self.dup_ext_refs:
                             continue
+                        raw_ext_checked += 1
+                        if use_stem_prefilter:
+                            cons_novy = self.ext_cons_by_ref.get(er, "").translate(vy_strip)
+                            if sum(1 for st in q_prefilter_stems if st in cons_novy) < 2:
+                                continue
                         _p, u, _w, ht, hr = self.ext_by_ref[er]
                         ext_scanned += 1
                         _consider(prov, er, u, work_he, ht, hr, category)
@@ -3165,8 +3252,23 @@ def _rebuild_sources_and_manifest(
     )
 
 
-def run_apply(shard_docs: dict[str, dict[str, Any]], items: list[dict[str, Any]], run_dir: Path | None = None) -> int:
-    index_external_caches_into_sqlite()
+def run_apply(
+    shard_docs: dict[str, dict[str, Any]],
+    items: list[dict[str, Any]],
+    run_dir: Path | None = None,
+    *,
+    skip_index: bool = False,
+) -> int:
+    if not skip_index:
+        index_external_caches_into_sqlite()
+
+    scoped_mids: set[str] | None = None
+    if run_dir:
+        det_p = Path(run_dir) / "deterministic_packets.json"
+        if det_p.exists():
+            scoped_mids = {p["maamar_id"] for p in json.loads(det_p.read_text(encoding="utf-8")) if p.get("maamar_id")}
+        elif items:
+            scoped_mids = {str(it["maamar_id"]) for it in items if it.get("maamar_id")}
 
     fetch_state = {}
     if FETCH_STATE_PATH.exists():
@@ -3186,6 +3288,8 @@ def run_apply(shard_docs: dict[str, dict[str, Any]], items: list[dict[str, Any]]
     changed_mids: set[str] = set()
 
     for mid, doc in sorted(shard_docs.items()):
+        if scoped_mids is not None and mid not in scoped_mids:
+            continue
         segs_by_idx = {s["seg_index"]: s for s in doc.get("segments", [])}
         for cit in doc.get("citations", []):
             is_unavail = (
@@ -3301,10 +3405,12 @@ def run_apply(shard_docs: dict[str, dict[str, Any]], items: list[dict[str, Any]]
 
     matcher.close()
 
-    # Ensure ALL shards carry authoritative source_license / source_version_* metadata
+    # Ensure scoped shards carry authoritative source_license / source_version_* metadata
     # on every available citation & parallel (and clean unavailable ones).
     lic_resolver = slr.SourceLicenseResolver()
     for mid, doc in sorted(shard_docs.items()):
+        if scoped_mids is not None and mid not in scoped_mids:
+            continue
         if slr.enrich_shard_licenses(doc, lic_resolver):
             changed_mids.add(mid)
 
@@ -3353,6 +3459,7 @@ def main() -> int:
     ap.add_argument("--fetch-jewishbooks", action="store_true", help="Fetch Avnei Nezer and seed works from wiki.jewishbooks.org.il without rescanning citations")
     ap.add_argument("--jewishbooks-work", action="append", default=[], help="Additional work title(s) to fetch from wiki.jewishbooks.org.il")
     ap.add_argument("--index-only", action="store_true", help="Index cached external sources into local_db/sefaria.sqlite without modifying data/ shards")
+    ap.add_argument("--skip-index", action="store_true", help="Skip cache re-indexing during --apply")
     args = ap.parse_args()
 
     if args.fetch_jewishbooks or args.jewishbooks_work:
@@ -3364,11 +3471,11 @@ def main() -> int:
             print(f"[JewishBooks Wiki] '{work}': cached/fetched {len(pages)} page(s).")
         print(f"[JewishBooks Wiki] Total pages ready: {total_pages}.")
         if args.index_only:
-            return index_external_caches_into_sqlite()
+            return index_external_caches_into_sqlite(force=True)
         return 0
 
     if args.index_only:
-        return index_external_caches_into_sqlite()
+        return index_external_caches_into_sqlite(force=True)
 
     if not args.scan_corpus and not args.run_dir:
         ap.error("Specify --scan-corpus or --run-dir <path> (or --fetch-jewishbooks / --index-only)")
@@ -3381,7 +3488,7 @@ def main() -> int:
 
     if args.fetch_only:
         return run_fetch_only(items)
-    return run_apply(shard_docs, items, run_dir=run_dir)
+    return run_apply(shard_docs, items, run_dir=run_dir, skip_index=bool(args.skip_index))
 
 
 if __name__ == "__main__":

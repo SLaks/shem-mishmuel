@@ -539,6 +539,168 @@ class TestClusteringBatchingAndRequiredRunDir(unittest.TestCase):
         with self.assertRaises(GateError):
             mvc._validate_no_duplicate_citations("miketz-5676-01", external_dup)
 
+    def test_external_source_cache_fingerprint_skips_unchanged_reindex(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            troot = Path(td)
+            ext_dir = troot / "external_sources"
+            wiki_dir = ext_dir / "wikisource_he"
+            wiki_dir.mkdir(parents=True, exist_ok=True)
+            empty_dir = ext_dir / "empty"
+            empty_dir.mkdir(parents=True, exist_ok=True)
+            db_path = troot / "sefaria.sqlite"
+            con = sqlite3.connect(str(db_path))
+            esr.ensure_external_tables(con)
+            con.close()
+
+            (wiki_dir / "page_001.json").write_text(
+                json.dumps({"title": "חיבור לדוגמא", "url": "https://he.wikisource.org/1", "text": "אלה הדברים אשר דבר משה אל כל ישראל בעבר הירדן במדבר בערבה"}, ensure_ascii=False),
+                encoding="utf-8",
+            )
+            with (
+                mock.patch.object(esr, "DB_PATH", db_path),
+                mock.patch.object(esr, "EXT_CACHE_DIR", ext_dir),
+                mock.patch.object(esr, "WIKI_DIR", wiki_dir),
+                mock.patch.object(esr, "JEWISHBOOKS_DIR", empty_dir),
+                mock.patch.object(esr, "DICTA_DIR", empty_dir),
+                mock.patch.object(esr, "OTZARIA_DIR", empty_dir),
+                mock.patch.object(esr, "BENYEHUDA_DIR", empty_dir),
+                mock.patch.object(esr, "OPENSIDDUR_DIR", empty_dir),
+                mock.patch.object(esr, "CHABADLIB_DIR", empty_dir),
+                mock.patch.object(esr, "DAAT_DIR", empty_dir),
+                mock.patch.object(esr, "TASHMA_DIR", empty_dir),
+                mock.patch.object(esr.ftr, "CITED_REFS_DIR", empty_dir),
+            ):
+                esr.index_external_caches_into_sqlite()
+                self.assertTrue((ext_dir / ".sqlite_index_fingerprint.json").exists())
+                with mock.patch.object(esr, "sqlite3") as mock_sql:
+                    # Only connection check runs; no chunking/write queries are needed when fingerprint matches
+                    mock_sql.connect.side_effect = sqlite3.connect
+                    res = esr.index_external_caches_into_sqlite()
+                    self.assertEqual(res, 0)
+                    # Second call with mocked _chunk_external_text ensures it never re-chunks on match
+                with mock.patch.object(esr, "_chunk_external_text", side_effect=AssertionError("should skip re-index")):
+                    self.assertEqual(esr.index_external_caches_into_sqlite(), 0)
+
+    def test_external_source_run_apply_respects_run_dir_scope(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            troot = Path(td)
+            run_dir = troot / "run_miketz"
+            run_dir.mkdir(parents=True, exist_ok=True)
+            (run_dir / "deterministic_packets.json").write_text(
+                json.dumps([{"maamar_id": "miketz-5671-01"}], ensure_ascii=False),
+                encoding="utf-8",
+            )
+            data_dir = troot / "data"
+            audits_dir = data_dir / "audits"
+            shards_dir = data_dir / "maamarim"
+            (shards_dir / "miketz").mkdir(parents=True, exist_ok=True)
+            (shards_dir / "vayeshev").mkdir(parents=True, exist_ok=True)
+            audits_dir.mkdir(parents=True, exist_ok=True)
+            ext_dir = troot / "external_sources"
+            ext_dir.mkdir(parents=True, exist_ok=True)
+
+            def _make_shard(mid: str, sec: str) -> dict:
+                return {
+                    "maamar_id": mid,
+                    "section_id": sec,
+                    "segments": [{"seg_index": 1, "source_raw": "ציטוט מספר חיצוני לדוגמא"}],
+                    "citations": [
+                        {
+                            "citation_id": f"cit-{mid}-01",
+                            "seg_index": 1,
+                            "source_anchor": {"char_start": 0, "char_end": 15, "exact_text": "ציטוט מספר חיצו"},
+                            "display_ref_he": "ספר חיצוני",
+                            "sefaria_ref": "",
+                            "category": "chassidus",
+                            "source_text_available": False,
+                            "source_provider": "unavailable",
+                            "canonical_excerpt_he": "",
+                            "verification": {"status": "unconfirmed_marked_circle", "audit_id": f"aud-{mid}-01"},
+                        }
+                    ],
+                    "parallels": [],
+                }
+
+            shard_docs = {
+                "miketz-5671-01": _make_shard("miketz-5671-01", "miketz"),
+                "vayeshev-5671-01": _make_shard("vayeshev-5671-01", "vayeshev"),
+            }
+            resolved_cids: list[str] = []
+
+            class _FakeMatcher:
+                def resolve(self, cid, *_args, **_kwargs):
+                    resolved_cids.append(cid)
+                    return {"resolved": False, "candidate_leads": []}
+
+                def close(self) -> None:
+                    pass
+
+            with (
+                mock.patch.object(esr, "ROOT", troot),
+                mock.patch.object(esr, "DATA_DIR", data_dir),
+                mock.patch.object(esr, "SHARDS_DIR", shards_dir),
+                mock.patch.object(esr, "AUDITS_DIR", audits_dir),
+                mock.patch.object(esr, "EXT_CACHE_DIR", ext_dir),
+                mock.patch.object(esr, "FETCH_STATE_PATH", ext_dir / "fetch_state.json"),
+                mock.patch.object(esr, "LocalMultiProviderMatcher", return_value=_FakeMatcher()),
+                mock.patch.object(esr, "load_audits_doc", return_value={"audits": []}),
+                mock.patch.object(
+                    esr,
+                    "_rebuild_sources_and_manifest",
+                    return_value={"unresolved_doc": {"summary": {"total_unresolved_citations": 2, "unique_sources": 1}}},
+                ),
+            ):
+                esr.run_apply(shard_docs, [], run_dir=run_dir, skip_index=True)
+
+            self.assertEqual(resolved_cids, ["cit-miketz-5671-01-01"])
+
+    def test_step4b_prefilter_keeps_matching_segment_and_skips_unrelated(self) -> None:
+        m = esr.LocalMultiProviderMatcher.__new__(esr.LocalMultiProviderMatcher)
+        m.conn = sqlite3.connect(":memory:")
+        m.by_uid = {}
+        m.by_skey = {}
+        m.dup_ext_refs = set()
+        m.container_sef_refs = set()
+        m.sef_sub_prefix = {}
+        m.sef_prefix_index = {}
+        good_txt = "ואמרו חכמים על פתילות ושמנים שאין מדליקין בהם בשבת מדליקין בהם בחנוכה מפני קדושת הנס"
+        bad_txt = "דיני שבת ואבלות בעיר אחרת שאין בה מניין"
+        m.sef_by_ref = {
+            "Sefat Emet, Genesis, For Chanuka 1:1": ("https://www.sefaria.org/Sefat_Emet", "chassidus_acharonim", good_txt, "שפת אמת", "שפת אמת"),
+            "Sefat Emet, Genesis, For Chanuka 1:2": ("https://www.sefaria.org/Sefat_Emet2", "chassidus_acharonim", bad_txt, "שפת אמת", "שפת אמת"),
+        }
+        m.sef_cons_by_ref = {
+            "Sefat Emet, Genesis, For Chanuka 1:1": good_txt,
+            "Sefat Emet, Genesis, For Chanuka 1:2": bad_txt,
+        }
+        m.sef_by_book = [
+            ("Sefat Emet", "chassidus_acharonim", "שפת אמת", ["Sefat Emet, Genesis, For Chanuka 1:2", "Sefat Emet, Genesis, For Chanuka 1:1"])
+        ]
+        m.sef_by_book_name = {"שפת אמת": ["Sefat Emet, Genesis, For Chanuka 1:2", "Sefat Emet, Genesis, For Chanuka 1:1"]}
+        m.ext_by_ref = {}
+        m.ext_cons_by_ref = {}
+        m.ext_by_work = []
+        m.ext_by_work_name = {}
+        m.stem_idf = {}
+
+        with (
+            mock.patch.object(m, "scoped_fts_search", return_value=[]),
+            mock.patch.object(m, "matching_work_buckets", return_value=(["שפת אמת"], [], True)),
+            mock.patch.object(esr, "is_work_consistent", return_value=(True, False)),
+            mock.patch.object(esr.hrr, "resolve_hebrew_ref", return_value="שפת אמת, חנוכה א׳:א׳"),
+            mock.patch.object(esr.hrr, "validate_display_ref_completeness", return_value=None),
+        ):
+            res = m.resolve(
+                "cit-test-01",
+                "שפת אמת",
+                "פתילות ושמנים מדליקין בהם בחנוכה",
+                ["Sefat Emet, Genesis, For Chanuka"],
+                "chassidus_acharonim",
+            )
+        m.conn.close()
+        self.assertTrue(res["resolved"])
+        self.assertEqual(res["sefaria_ref"], "Sefat Emet, Genesis, For Chanuka 1:1")
+
 
 if __name__ == "__main__":
     unittest.main()
