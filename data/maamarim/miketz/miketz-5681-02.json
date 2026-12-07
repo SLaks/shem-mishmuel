@@ -1,0 +1,950 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "miketz-5681-02",
+  "volume_id": "bereishis",
+  "section_id": "miketz",
+  "sequence_in_year": 2,
+  "year": {
+    "hebrew": "תרפ\"א",
+    "numeric": 5681,
+    "historical_era": "post_wwi_poland_otwock",
+    "era_label_he": "לאחר המלחמה – פולין ואוטבוצק (תרע\"ט–תרפ\"ו)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_miketz",
+      "shabbos_chanukah"
+    ],
+    "label_he": "שנת תרפ\"א. מקץ ושבת חנוכה"
+  },
+  "title": {
+    "header_he": "שלימות השבת באחדות השבטים ועליית היין בסעודת שבת חנוכה",
+    "subtitle_he": "תלות קדושת השבת והסעודה בהתחברות הכלל",
+    "dibur_hamatchil_he": "וישתו וישכרו עמו, וברש\"י ומיום שמכרוהו לא שתו יין ולא"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Miketz 12:13-17",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.12.13-17",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Miketz 12",
+    "maamar_index_in_chapter": 2,
+    "chapter_maamar_count": 3
+  },
+  "mavo": {
+    "summary_he": "המאמר פותח בתמיהת המפרשים מדוע שתו השבטים ויוסף יין באותו יום דווקא, ומבאר את תלות שמירת השבת ועליית היין בשלמות הבריאה ובאחדות השבטים, ומסיים בביאור דין שבת חנוכה.",
+    "opening_anchor": {
+      "display_ref_he": "בראשית מ״ג:ל״ד",
+      "sefaria_ref": "Genesis 43:34",
+      "sefaria_url": "https://www.sefaria.org/Genesis_43.34",
+      "focus_quote_he": "וישתו וישכרו עמו"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "מדוע נמנעו יוסף והאחים משתיית יין מאז המכירה, ואיך שתו באותו יום כשהאחים לא ידעו שהוא יוסף?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          3,
+          4
+        ]
+      },
+      {
+        "kushya_id": "k2",
+        "label_he": "קושיא ב׳",
+        "question_he": "מדוע לא מצינו ששמר יעקב שבת בבית לבן כדי לשמור את בניו, בעוד יוסף שמר שבת במצרים?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          2
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "שמירת השבת ועליית היין לקדושה תלויות בשלמות הבריאה המתגלה בהתחברות כל שנים עשר השבטים יחד.",
+      "intellectual_roots": [
+        "תורת סוכטשוב",
+        "תורת אבני נזר",
+        "תורת מהר\"ל"
+      ]
+    },
+    "avodah_takeaway_he": "לשאוף לאחדות ואחוות ישראל מתוך הכרה שרק חיבור הכלל מביא לשלמות הבריאה ולהעלאת הדברים הגשמיים לקדושה."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Miketz 12:13",
+      "discourse_role": "kushya",
+      "resolves_kushya_ids": [],
+      "source_raw": "וישתו וישכרו עמו, וברש\"י ומיום שמכרוהו לא שתו יין ולא הוא שתה יין ואותו היום שתו, וכבר תמהו המפרשים הלא לא ידעו שהוא יוסף ולמה שתו, ונראה דהנה במדרש פרשה ע\"ט בפסוק ויבא יעקב שלם עיר שכם אשר בארץ כנען בבואו מפדן ארם ויחן את פני העיר נכנס בערב שבת עם דמדומי חמה מבעוד יום וקבע תחומין מבעוד יום הדא אמרת ששמר יעקב את השבת קודם שניתנה, ויש לשאול למה לא הוזכר בו שמירת שבת עד הנה, ומשמע כמ\"ש הרמב\"ן ששמירת האבות את התורה הי' בארץ ישראל ויעקב בחו\"ל לבד נשא שתי אחיות וכן עמרם כי המצות משפט אלקי הארץ עכ\"ל, וע\"כ נכתב שמירת שבת ביעקב רק אחר ביאתו לארץ, ומ\"מ עדיין יש להבין הרי ביוסף דרשו ז\"ל ששמר את השבת במצרים דכתב הרמב\"ן שמה דשאני שבת ששקולה ככל המצות לפי שהיא עדות על חידוש העולם והי' עושה כן ללמד את בניו אמונת בריאת העולם והוציא מלבן כוונת הגוים ודעת המצרים עכ\"ל, וא\"כ יעקב נמי שהי' בבית לבן שבודאי היו בניו צריכים שמירה מלבן יותר משמירת בני יוסף במצרים שלבן בקש לעקור את הכל, למה לא מצינו ששמר יעקב אבינו את השבת שם:",
+      "source_nikud": "וְיִשְׁתּוּ וְיִשְׁכְּרוּ עִמּוֹ, וברש\"י וּמִיּוֹם שֶׁמְּכָרוּהוּ לֹא שָׁתוּ יַיִן וְלֹא הוּא שָׁתָה יַיִן וְאוֹתוֹ הַיּוֹם שָׁתוּ, וּכְבָר תָּמְהוּ הַמְפָרְשִׁים הֲלֹא לֹא יָדְעוּ שֶׁהוּא יוֹסֵף וְלָמָּה שָׁתוּ, וְנִרְאֶה דְּהִנֵּה בַּמִּדְרָשׁ פָּרָשָׁה ע\"ט בַּפָּסוּק וַיָּבֹא יַעֲקֹב שָׁלֵם עִיר שְׁכֶם אֲשֶׁר בְּאֶרֶץ כְּנַעַן בְּבוֹאוֹ מִפַּדַּן אֲרָם וַיִּחַן אֶת פְּנֵי הָעִיר נִכְנַס בְּעֶרֶב שַׁבָּת עִם דִּמְדּוּמֵי חַמָּה מִבְּעוֹד יוֹם וְקָבַע תְּחוּמִין מִבְּעוֹד יוֹם הָדָא אֲמַרְתְּ שֶׁשָּׁמַר יַעֲקֹב אֶת הַשַּׁבָּת קוֹדֶם שֶׁנִּיתְּנָה, וְיֵשׁ לִשְׁאוֹל לָמָּה לֹא הוּזְכַּר בּוֹ שְׁמִירַת שַׁבָּת עַד הֵנָּה, וּמַשְׁמַע כמ\"ש הרמב\"ן שֶׁשְּׁמִירַת הָאָבוֹת אֶת הַתּוֹרָה הָיָ' בְּאֶרֶץ יִשְׂרָאֵל וְיַעֲקֹב בחו\"ל לְבַד נָשָׂא שְׁתֵּי אֲחָיוֹת וְכֵן עַמְרָם כִּי הַמִּצְוֹת מִשְׁפַּט אֱלֹקֵי הָאָרֶץ עכ\"ל, וע\"כ נִכְתַּב שְׁמִירַת שַׁבָּת בְּיַעֲקֹב רַק אַחַר בִּיאָתוֹ לָאָרֶץ, ומ\"מ עֲדַיִין יֵשׁ לְהָבִין הֲרֵי בְּיוֹסֵף דָּרְשׁוּ ז\"ל שֶׁשָּׁמַר אֶת הַשַּׁבָּת בְּמִצְרַיִם דְּכָתַב הרמב\"ן שְׁמָהּ דְּשָׁאנֵי שַׁבָּת שֶׁשְּׁקוּלָה כְּכׇל הַמִּצְוֹת לְפִי שֶׁהִיא עֵדוּת עַל חִידּוּשׁ הָעוֹלָם וְהָיָ' עוֹשֶׂה כֵּן לְלַמֵּד אֶת בָּנָיו אֱמוּנַת בְּרִיאַת הָעוֹלָם וְהוֹצִיא מִלָּבָן כַּוָּונַת הַגּוֹיִם וְדַעַת הַמִּצְרִים עכ\"ל, וא\"כ יַעֲקֹב נָמֵי שֶׁהָיָ' בְּבֵית לָבָן שֶׁבְּוַדַּאי הָיוּ בָּנָיו צְרִיכִים שְׁמִירָה מִלָּבָן יוֹתֵר מִשְּׁמִירַת בְּנֵי יוֹסֵף בְּמִצְרַיִם שֶׁלָּבָן בִּקֵּשׁ לַעֲקוֹר אֶת הַכֹּל, לָמָּה לֹא מָצִינוּ שֶׁשָּׁמַר יַעֲקֹב אָבִינוּ אֶת הַשַּׁבָּת שָׁם:",
+      "rashei_tevos": [
+        {
+          "char_start": 18,
+          "char_end": 24,
+          "abbr": "וברש\"י",
+          "expanded_he": "ובפירוש רש\"י (רבי שלמה יצחקי)"
+        },
+        {
+          "char_start": 382,
+          "char_end": 386,
+          "abbr": "כמ\"ש",
+          "expanded_he": "כמו שכתב"
+        },
+        {
+          "char_start": 387,
+          "char_end": 393,
+          "abbr": "הרמב\"ן",
+          "expanded_he": "הרמב\"ן (רבי משה בן נחמן)"
+        },
+        {
+          "char_start": 437,
+          "char_end": 442,
+          "abbr": "בחו\"ל",
+          "expanded_he": "בחוץ לארץ"
+        },
+        {
+          "char_start": 494,
+          "char_end": 498,
+          "abbr": "עכ\"ל",
+          "expanded_he": "עד כאן לשונו"
+        },
+        {
+          "char_start": 500,
+          "char_end": 504,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 545,
+          "char_end": 549,
+          "abbr": "ומ\"מ",
+          "expanded_he": "ומכל מקום"
+        },
+        {
+          "char_start": 580,
+          "char_end": 583,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 609,
+          "char_end": 615,
+          "abbr": "הרמב\"ן",
+          "expanded_he": "הרמב\"ן (רבי משה בן נחמן)"
+        },
+        {
+          "char_start": 756,
+          "char_end": 760,
+          "abbr": "עכ\"ל",
+          "expanded_he": "עד כאן לשונו"
+        },
+        {
+          "char_start": 762,
+          "char_end": 766,
+          "abbr": "וא\"כ",
+          "expanded_he": "ואם כן"
+        }
+      ],
+      "step_he": "התמיהה בשתיית השבטים ושאלת שמירת השבת ביעקב בחוץ לארץ",
+      "glosses_he": [
+        {
+          "char_start": 292,
+          "char_end": 300,
+          "phrase_he": "הדא אמרת",
+          "gloss_he": "ביטוי ארמי שמובנו זאת אומרת שמכאן מוכח הדבר"
+        }
+      ]
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Miketz 12:14",
+      "discourse_role": "yesod",
+      "resolves_kushya_ids": [],
+      "source_raw": "ונראה דהנה שבת היא שלימת כל הבריאה ע\"כ נמי שמירת שבת תלוי' בשלימת השומרים אותו, וע\"כ יעקב בבית לבן שעוד לא נשלמו הי\"ב שבטים ולא היתה קהילת יעקב בשלימות ע\"כ לא שמר את השבת שם, עד בואו לארץ, שבחיבור יעקב וארץ ישראל הי' חיבור שמים וארץ, ונחשב אז שלימת מקבלי שבת כמ\"ש ויכלו השמים וארץ וגו', ואף שעדיין בנימין לא נולד, מ\"מ יעקב כלול הוה ובביאתו לארץ כתיב ויבא יעקב שלם, הרי נחשב לו השלמה, ומ\"מ מיוסף לא תברא, שאז הי' התאספות הי\"ב שבטים יחד, רמז על לעתיד, שיהיו לגוי אחד בארץ, ע\"כ הי' נמי נחשב אז השלמת הבריאה, וע\"כ לא מצינו ליוסף שמירת שבת אלא אז, וא\"צ לומר ששמר השבתות בכל עת אלא אחר חיבור הי\"ב שבטים:",
+      "source_nikud": "וְנִרְאֶה דְּהִנֵּה שַׁבָּת הִיא שֶׁלְּיַמַּת כׇּל הַבְּרִיאָה ע\"כ נָמֵי שְׁמִירַת שַׁבָּת תְּלוּיָ' בְּשֶׁלְּיַמַּת הַשּׁוֹמְרִים אוֹתוֹ, וע\"כ יַעֲקֹב בְּבֵית לָבָן שֶׁעוֹד לֹא נִשְׁלְמוּ הי\"ב שְׁבָטִים וְלֹא הָיְתָה קְהִילַּת יַעֲקֹב בִּשְׁלֵימוּת ע\"כ לֹא שָׁמַר אֶת הַשַּׁבָּת שָׁם, עַד בּוֹאוֹ לָאָרֶץ, שֶׁבְּחִיבּוּר יַעֲקֹב וְאֶרֶץ יִשְׂרָאֵל הָיָ' חִיבּוּר שָׁמַיִם וָאָרֶץ, וְנֶחְשָׁב אָז שֶׁלְּיַמַּת מְקַבְּלֵי שַׁבָּת כמ\"ש וַיְכֻלּוּ הַשָּׁמַיִם וָאָרֶץ וגו', וְאַף שֶׁעֲדַיִין בִּנְיָמִין לֹא נוֹלַד, מ\"מ יַעֲקֹב כָּלוּל הֲוָה וּבְבִיאָתוֹ לָאָרֶץ כְּתִיב וַיָּבֹא יַעֲקֹב שָׁלֵם, הֲרֵי נֶחְשָׁב לוֹ הַשְׁלָמָה, ומ\"מ מִיּוֹסֵף לָא תַּבְרָא, שֶׁאָז הָיָ' הִתְאַסְּפוּת הי\"ב שְׁבָטִים יַחַד, רֶמֶז עַל לֶעָתִיד, שֶׁיִּהְיוּ לְגוֹי אֶחָד בָּאָרֶץ, ע\"כ הָיָ' נָמֵי נֶחְשָׁב אָז הַשְׁלָמַת הַבְּרִיאָה, וע\"כ לֹא מָצִינוּ לְיוֹסֵף שְׁמִירַת שַׁבָּת אֶלָּא אָז, וא\"צ לוֹמַר שֶׁשָּׁמַר הַשַּׁבָּתוֹת בְּכׇל עֵת אֶלָּא אַחַר חִיבּוּר הי\"ב שְׁבָטִים:",
+      "rashei_tevos": [
+        {
+          "char_start": 35,
+          "char_end": 38,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 80,
+          "char_end": 84,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 113,
+          "char_end": 117,
+          "abbr": "הי\"ב",
+          "expanded_he": "השנים עשר"
+        },
+        {
+          "char_start": 152,
+          "char_end": 155,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 259,
+          "char_end": 263,
+          "abbr": "כמ\"ש",
+          "expanded_he": "כמו שכתוב"
+        },
+        {
+          "char_start": 281,
+          "char_end": 285,
+          "abbr": "וגו'",
+          "expanded_he": "וגומר"
+        },
+        {
+          "char_start": 314,
+          "char_end": 317,
+          "abbr": "מ\"מ",
+          "expanded_he": "מכל מקום"
+        },
+        {
+          "char_start": 384,
+          "char_end": 388,
+          "abbr": "ומ\"מ",
+          "expanded_he": "ומכל מקום"
+        },
+        {
+          "char_start": 420,
+          "char_end": 424,
+          "abbr": "הי\"ב",
+          "expanded_he": "השנים עשר"
+        },
+        {
+          "char_start": 471,
+          "char_end": 474,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 505,
+          "char_end": 509,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 543,
+          "char_end": 547,
+          "abbr": "וא\"צ",
+          "expanded_he": "ואין צריך"
+        },
+        {
+          "char_start": 586,
+          "char_end": 590,
+          "abbr": "הי\"ב",
+          "expanded_he": "השנים עשר"
+        }
+      ],
+      "step_he": "יסוד תלות שמירת השבת בשלמות הבריאה ובחיבור שנים עשר השבטים",
+      "glosses_he": [
+        {
+          "char_start": 395,
+          "char_end": 402,
+          "phrase_he": "לא תברא",
+          "gloss_he": "ביטוי ארמי שמובנו אין להקשות ואינה ראיה לסתור"
+        }
+      ]
+    },
+    {
+      "seg_index": 3,
+      "sefaria_segment_ref": "Shem MiShmuel, Miketz 12:15",
+      "discourse_role": "tirutz",
+      "resolves_kushya_ids": [],
+      "source_raw": "ולפי האמור י\"ל דטעם שלא שתו יין לא הוא ולא הם עפ\"מ שהגיד כ\"ק אבי אדומו\"ר זצללה\"ה בהא דבש\"ס פסחים כוס בכל יומא מי איכא [בחוה\"מ] דבזוה\"ק דיין מעורר היצה\"ר אלא שבת ויו\"ט דאית בהו עליית העולמות גם היין נתעלה ואינו מקלקל, אבל חוה\"מ דלית בי' איסור מלאכה ואין בו עליית העולמות שוב יכול היין לקלקל ע\"כ אי אפשר שיהי' בו מצוות שתיית היין עכ\"ד, וע\"כ י\"ל בהשבטים דמיום שמכרו את יוסף ויעקב הי' מתאבל ולא הי' שלימת הבריאה שוב לא הי' להם ענין שבת ולא עליית העולמות, ע\"כ לא שתו לא הוא ולא הם:",
+      "source_nikud": "וּלְפִי הָאָמוּר י\"ל דְּטַעַם שֶׁלֹּא שָׁתוּ יַיִן לֹא הוּא וְלֹא הֵם עפ\"מ שֶׁהִגִּיד כ\"ק אָבִי אדומו\"ר זצללה\"ה בְּהָא דבש\"ס פְּסָחִים כּוֹס בְּכׇל יוֹמָא מִי אִיכָּא [בחוה\"מ] דבזוה\"ק דְּיַיִן מְעוֹרֵר היצה\"ר אֶלָּא שַׁבָּת ויו\"ט דְּאִית בְּהוּ עֲלִיַּית הָעוֹלָמוֹת גַּם הַיַּיִן נִתְעַלָּה וְאֵינוֹ מְקַלְקֵל, אֲבָל חוה\"מ דְּלֵית בֵּי' אִיסּוּר מְלָאכָה וְאֵין בּוֹ עֲלִיַּית הָעוֹלָמוֹת שׁוּב יָכוֹל הַיַּיִן לְקַלְקֵל ע\"כ אִי אֶפְשָׁר שֶׁיִּהְיֶ' בּוֹ מִצְוַות שְׁתִיַּית הַיַּיִן עכ\"ד, וע\"כ י\"ל בְּהַשְּׁבָטִים דְּמִיּוֹם שֶׁמָּכְרוּ אֶת יוֹסֵף וְיַעֲקֹב הָיָ' מִתְאַבֵּל וְלֹא הָיָ' שֶׁלְּיַמַּת הַבְּרִיאָה שׁוּב לֹא הָיָ' לָהֶם עִנְיַן שַׁבָּת וְלֹא עֲלִיַּית הָעוֹלָמוֹת, ע\"כ לֹא שָׁתוּ לֹא הוּא וְלֹא הֵם:",
+      "rashei_tevos": [
+        {
+          "char_start": 11,
+          "char_end": 14,
+          "abbr": "י\"ל",
+          "expanded_he": "יש לומר"
+        },
+        {
+          "char_start": 46,
+          "char_end": 50,
+          "abbr": "עפ\"מ",
+          "expanded_he": "על פי מה"
+        },
+        {
+          "char_start": 57,
+          "char_end": 60,
+          "abbr": "כ\"ק",
+          "expanded_he": "כבוד קדושת"
+        },
+        {
+          "char_start": 65,
+          "char_end": 72,
+          "abbr": "אדומו\"ר",
+          "expanded_he": "אדוני מורי ורבי"
+        },
+        {
+          "char_start": 73,
+          "char_end": 80,
+          "abbr": "זצללה\"ה",
+          "expanded_he": "זכר צדיק וקדוש לברכה לחיי העולם הבא"
+        },
+        {
+          "char_start": 85,
+          "char_end": 90,
+          "abbr": "דבש\"ס",
+          "expanded_he": "דבששה סדרים (תלמוד)"
+        },
+        {
+          "char_start": 119,
+          "char_end": 125,
+          "abbr": "בחוה\"מ",
+          "expanded_he": "בחול המועד"
+        },
+        {
+          "char_start": 127,
+          "char_end": 134,
+          "abbr": "דבזוה\"ק",
+          "expanded_he": "דבזוהר הקדוש"
+        },
+        {
+          "char_start": 146,
+          "char_end": 152,
+          "abbr": "היצה\"ר",
+          "expanded_he": "היצר הרע"
+        },
+        {
+          "char_start": 161,
+          "char_end": 166,
+          "abbr": "ויו\"ט",
+          "expanded_he": "ויום טוב"
+        },
+        {
+          "char_start": 221,
+          "char_end": 226,
+          "abbr": "חוה\"מ",
+          "expanded_he": "חול המועד"
+        },
+        {
+          "char_start": 290,
+          "char_end": 293,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 328,
+          "char_end": 332,
+          "abbr": "עכ\"ד",
+          "expanded_he": "עד כאן דבריו"
+        },
+        {
+          "char_start": 334,
+          "char_end": 338,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 339,
+          "char_end": 342,
+          "abbr": "י\"ל",
+          "expanded_he": "יש לומר"
+        },
+        {
+          "char_start": 451,
+          "char_end": 454,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        }
+      ],
+      "step_he": "הטעם שנמנעו מן היין בהיעדר עליית העולמות ושלמות הבריאה",
+      "glosses_he": [
+        {
+          "char_start": 97,
+          "char_end": 117,
+          "phrase_he": "כוס בכל יומא מי איכא",
+          "gloss_he": "שאלת הגמרא אם שותים כוס יין בכל יום לשמחה"
+        }
+      ]
+    },
+    {
+      "seg_index": 4,
+      "sefaria_segment_ref": "Shem MiShmuel, Miketz 12:16",
+      "discourse_role": "tirutz",
+      "resolves_kushya_ids": [],
+      "source_raw": "ומעתה מיושב מה שאותו היום שתו שהרי אז בהתאסף כל הי\"ב שבטים והאיר להם ענין השבת שמה\"ט כתיב אז ביוסף שמירת השבת ע\"כ כולם שתו אף שהם לא ידעו מזה, מ\"מ הרגישו רוחניות ענין הסעודה שהי' סעודת שבת ע\"כ שתו:",
+      "source_nikud": "וּמֵעַתָּה מְיוּשָּׁב מַה שֶׁאוֹתוֹ הַיּוֹם שָׁתוּ שֶׁהֲרֵי אָז בְּהִתְאַסֵּף כׇּל הי\"ב שְׁבָטִים וְהֵאִיר לָהֶם עִנְיַן הַשַּׁבָּת שמה\"ט כְּתִיב אָז בְּיוֹסֵף שְׁמִירַת הַשַּׁבָּת ע\"כ כּוּלָּם שָׁתוּ אַף שֶׁהֵם לֹא יָדְעוּ מִזֶּה, מ\"מ הִרְגִּישׁוּ רוּחָנִיּוֹת עִנְיַן הַסְּעוּדָה שֶׁהָיָ' סְעוּדַת שַׁבָּת ע\"כ שָׁתוּ:",
+      "rashei_tevos": [
+        {
+          "char_start": 48,
+          "char_end": 52,
+          "abbr": "הי\"ב",
+          "expanded_he": "השנים עשר"
+        },
+        {
+          "char_start": 79,
+          "char_end": 84,
+          "abbr": "שמה\"ט",
+          "expanded_he": "שמהאי טעמא"
+        },
+        {
+          "char_start": 110,
+          "char_end": 113,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 143,
+          "char_end": 146,
+          "abbr": "מ\"מ",
+          "expanded_he": "מכל מקום"
+        },
+        {
+          "char_start": 189,
+          "char_end": 192,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        }
+      ],
+      "step_he": "יישוב שתייתם באותו היום מהתאחדות השבטים והארת קדושת השבת"
+    },
+    {
+      "seg_index": 5,
+      "sefaria_segment_ref": "Shem MiShmuel, Miketz 12:17",
+      "discourse_role": "development",
+      "resolves_kushya_ids": [],
+      "source_raw": "ולפי האמור יובן דעת האומרים שבשבת חנוכה אם לא אמר על הנסים מחזירין אותו, דהנה הטעם דאין מחזירין אותו משום דאין בו חיוב סעודה, והטעם דלא תיקנו בו חיוב סעודה י\"ל משום דכל הסעודה קרוי' על שם היין כברש\"י בכמה מקומות, וע\"כ חנוכה דלא תקנו איסור מלאכה ואין כאן עליית העולמות שוב לית בי' כוס, דלא עדיף מחוה\"מ ע\"כ לא תקנו סעודה כלל, וכל זה ניחא בחנוכה של חול אבל בשבת חנוכה שהיין יש לו עלי' מצד שבת שוב הסעודה מצוה גם מצד חנוכה, ע\"כ מחזירין אותו:",
+      "source_nikud": "וּלְפִי הָאָמוּר יוּבָן דַּעַת הָאוֹמְרִים שֶׁבְּשַׁבָּת חֲנוּכָּה אִם לֹא אָמַר עַל הַנִּסִּים מַחֲזִירִין אוֹתוֹ, דְּהִנֵּה הַטַּעַם דְּאֵין מַחֲזִירִין אוֹתוֹ מִשּׁוּם דְּאֵין בּוֹ חִיּוּב סְעוּדָה, וְהַטַּעַם דְּלָא תִּיקְּנוּ בּוֹ חִיּוּב סְעוּדָה י\"ל מִשּׁוּם דְּכׇל הַסְּעוּדָה קְרוּיָ' עַל שֵׁם הַיַּיִן כברש\"י בְּכַמָּה מְקוֹמוֹת, וע\"כ חֲנוּכָּה דְּלָא תִּקְּנוּ אִיסּוּר מְלָאכָה וְאֵין כָּאן עֲלִיַּית הָעוֹלָמוֹת שׁוּב לֵית בֵּי' כּוֹס, דְּלָא עֲדִיף מחוה\"מ ע\"כ לֹא תִּקְּנוּ סְעוּדָה כְּלָל, וְכׇל זֶה נִיחָא בַּחֲנוּכָּה שֶׁל חוֹל אֲבָל בְּשַׁבָּת חֲנוּכָּה שֶׁהַיַּיִן יֵשׁ לוֹ עֲלִיָּ' מִצַּד שַׁבָּת שׁוּב הַסְּעוּדָה מִצְוָה גַּם מִצַּד חֲנוּכָּה, ע\"כ מַחֲזִירִין אוֹתוֹ:",
+      "rashei_tevos": [
+        {
+          "char_start": 156,
+          "char_end": 159,
+          "abbr": "י\"ל",
+          "expanded_he": "יש לומר"
+        },
+        {
+          "char_start": 193,
+          "char_end": 199,
+          "abbr": "כברש\"י",
+          "expanded_he": "כמו שכתוב בפירוש רש\"י (רבי שלמה יצחקי)"
+        },
+        {
+          "char_start": 213,
+          "char_end": 217,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 294,
+          "char_end": 300,
+          "abbr": "מחוה\"מ",
+          "expanded_he": "מחול המועד"
+        },
+        {
+          "char_start": 301,
+          "char_end": 304,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 420,
+          "char_end": 423,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        }
+      ],
+      "step_he": "ביאור חיוב אמירת על הניסים בסעודת שבת חנוכה"
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-miketz-5681-02-02",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 16,
+        "exact_text": "וישתו וישכרו עמו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "בראשית מ״א:א׳–מ״ד:י״ז",
+      "sefaria_ref": "Genesis 41:1-44:17",
+      "sefaria_url": "https://www.sefaria.org/Genesis_41.1-44.17",
+      "canonical_excerpt_he": "וַיְהִ֕י מִקֵּ֖ץ שְׁנָתַ֣יִם יָמִ֑ים וּפַרְעֹ֣ה חֹלֵ֔ם וְהִנֵּ֖ה עֹמֵ֥ד עַל־הַיְאֹֽר׃ וְהִנֵּ֣ה מִן־הַיְאֹ֗ר עֹלֹת֙ שֶׁ֣בַע פָּר֔וֹת יְפ֥וֹת מַרְאֶ֖ה וּבְרִיאֹ֣ת בָּשָׂ֑ר וַתִּרְעֶ֖ינָה בָּאָֽחוּ׃ וְהִנֵּ֞ה שֶׁ֧בַע פָּר֣וֹת אֲחֵר֗וֹת עֹל֤וֹת אַחֲרֵיהֶן֙ מִן־הַיְאֹ֔ר רָע֥וֹת מַרְאֶ֖ה וְדַקּ֣וֹת בָּשָׂ֑ר וַֽתַּעֲמֹ֛דְנָה",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-miketz-5681-02-02"
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-miketz-5681-02-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 16,
+        "exact_text": "וישתו וישכרו עמו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית מ״ג:ל״ד",
+      "sefaria_ref": "Genesis 43:34",
+      "sefaria_url": "https://www.sefaria.org/Genesis_43.34",
+      "canonical_excerpt_he": "וַיִּשָּׂ֨א מַשְׂאֹ֜ת מֵאֵ֣ת פָּנָיו֮ אֲלֵהֶם֒ וַתֵּ֜רֶב מַשְׂאַ֧ת בִּנְיָמִ֛ן מִמַּשְׂאֹ֥ת כֻּלָּ֖ם חָמֵ֣שׁ יָד֑וֹת וַיִּשְׁתּ֥וּ וַֽיִּשְׁכְּר֖וּ עִמּֽוֹ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-miketz-5681-02-01"
+      },
+      "quote_spans": [
+        [
+          117,
+          155
+        ]
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-miketz-5681-02-03",
+          "sefaria_ref": "Rashi on Genesis 43:34:3",
+          "display_he": "רש\"י על בראשית מ״ג:ל״ד:ג׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-miketz-5681-02-03",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 25,
+        "char_end": 86,
+        "exact_text": "ומיום שמכרוהו לא שתו יין ולא הוא שתה יין ואותו היום שתו, וכבר"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "רש\"י על בראשית מ״ג:ל״ד:ג׳",
+      "sefaria_ref": "Rashi on Genesis 43:34:3",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_43.34.3",
+      "canonical_excerpt_he": "וישכרו עמו. וּמִיּוֹם שֶׁמְּכָרוּהוּ לֹא שָׁתוּ יַיִן וְלֹא הוּא שָׁתָה יַיִן, וְאוֹתוֹ הַיּוֹם שָׁתוּ (בראשית רבה):",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-miketz-5681-02-03"
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-miketz-5681-02-01",
+          "sefaria_ref": "Genesis 43:34",
+          "display_he": "בראשית מ״ג:ל״ד",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+    },
+    {
+      "citation_id": "cit-vag-miketz-5681-02-01-040",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 87,
+        "char_end": 130,
+        "exact_text": "תמהו המפרשים הלא לא ידעו שהוא יוסף ולמה שתו"
+      },
+      "category": "maharal",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "גור אריה על בראשית מ״ג:ל״ד:א׳",
+      "sefaria_ref": "Gur Aryeh on Bereishit 43:34:1",
+      "sefaria_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_43.34.1",
+      "canonical_excerpt_he": "לא שתו הם יין והוא לא שתה יין. קשה דלמה שתו עכשיו – כיון שלא ידעו שיוסף הוא – למה שתו עכשיו יין, ודוחק לומר מפני כבוד המלכות של יוסף עשו זה, אם כן צריך אתה לומר כי לא שתו עם איש נכבד עד היום, ועוד – כי יותר כבוד היה להם כשיאמרו מתאבלים אנחנו על אחינו ואין אנו שונים יין, ויש לתרץ כי היו מתמיהים מה היה יוסף רוצה – שהוא שר וחשוב, אתמול החזיק אותנו כמרגלים – ועכשיו שותה עמנו, אלא עדיין אנחנו בעיניו מרגלים, ולפיכך הוא רוצה לשתות עמנו יין, כי נכנס יין יצא סוד (עירובין סה.), ויתפוס אותנו בדבור אחר, כך הוא כוונתו, ואמרו הם – אם לא נשתה יאמר לכך אין אתם רוצים לשתות שיראים אתם כי תגלו סוד שלכם, אדרבא – נשתה עמו יין ונשכר ולא ישמע מאתנו שום דבר ונצא...",
+      "attribution_note_he": "בגור אריה בראשית מ\"ג ל\"ד א' הקשה על פירוש רש\"י מדוע שתו האחים יין והלא עדיין לא ידעו שהוא יוסף.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vag-miketz-5681-02-01-040"
+      },
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Gur Aryeh, Machon Yerushalyim, 1989-1995",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001106286/NLI",
+      "quote_spans": [
+        [
+          61,
+          85
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-miketz-5681-02-04",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 164,
+        "char_end": 236,
+        "exact_text": "ויבא יעקב שלם עיר שכם אשר בארץ כנען בבואו מפדן ארם ויחן את פני העיר נכנס"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "בראשית ל״ג:י״ח",
+      "sefaria_ref": "Genesis 33:18",
+      "sefaria_url": "https://www.sefaria.org/Genesis_33.18",
+      "canonical_excerpt_he": "וַיָּבֹא֩ יַעֲקֹ֨ב שָׁלֵ֜ם עִ֣יר שְׁכֶ֗ם אֲשֶׁר֙ בְּאֶ֣רֶץ כְּנַ֔עַן בְּבֹא֖וֹ מִפַּדַּ֣ן אֲרָ֑ם וַיִּ֖חַן אֶת־פְּנֵ֥י הָעִֽיר׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-miketz-5681-02-04"
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-miketz-5681-02-05",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 447,
+        "char_end": 483,
+        "exact_text": "נשא שתי אחיות וכן עמרם כי המצות משפט"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "רמב\"ן על בראשית כ״ו:ה׳:א׳",
+      "sefaria_ref": "Ramban on Genesis 26:5:1",
+      "sefaria_url": "https://www.sefaria.org/Ramban_on_Genesis_26.5.1",
+      "canonical_excerpt_he": "וַיִּשְׁמֹר מִשְׁמַרְתִּי לְשׁוֹן רַשִׁ\"י (רש\"י על בראשית כ\"ו:ה') \"בְּקוֹלִי\" כְּשֶׁנִּסִּיתִי אוֹתוֹ, \"מִשְׁמַרְתִּי\" גְּזֵרוֹת לְהַרְחָקָה, כְּגוֹן שְׁנִיּוֹת לָעֲרָיוֹת, שְׁבוּת לְשַׁבָּת, \"מִצְוֹתַי\", מִצְוֹת שֶׁאִלּוּ לֹא נִכְתְּבוּ דִּין הוּא שֶׁיִּכָּתְבוּ, כְּגוֹן גָּזֵל וּשְׁפִיכוּת דָּמִים, \"חֻקּוֹתַי\", דְּבָ",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-miketz-5681-02-05"
+      },
+      "source_license": "CC0",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/"
+    },
+    {
+      "citation_id": "cit-miketz-5681-02-07",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 156,
+        "char_end": 177,
+        "exact_text": "לא שמר את השבת שם, עד"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בני יששכר, שבתות ג׳:י״ב:א׳",
+      "sefaria_ref": "Bnei Yissaschar, Shabbatot 3:12:1",
+      "sefaria_url": "https://www.sefaria.org/Bnei_Yissaschar,_Shabbatot_3.12.1",
+      "canonical_excerpt_he": "שם ר' יוסי בן חלפתא אמר. אברהם שאין כתוב בו שמירת שב\"ת ירש את העולם במדה שנאמר קום התהלך בארץ לארכה וכו' אבל יעקב שכתוב בו שמירת שב\"ת שנאמר ויחן את פני העיר. נכנס עם דמדומי חמה וקבע תחומין מבע\"י ירש את העולם שלא במדה. שנאמר והיה זרעך כעפר הארץ ופרצת ימה וכו' ע\"כ. וקשה הרי קי\"ל קיים אברהם אבינו כל התורה עד שלא ניתנה וא\"",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-miketz-5681-02-07"
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Bnei Yisaschar, Piotrkow 1883",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001763733"
+    },
+    {
+      "citation_id": "cit-miketz-5681-02-12",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 43,
+        "char_end": 71,
+        "exact_text": "לא אמר על הנסים מחזירין אותו"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ב\"ח, אורח חיים תר״ע",
+      "sefaria_ref": "Bach, Orach Chayim 670",
+      "sefaria_url": "https://www.sefaria.org/Bach,_Orach_Chayim_670",
+      "canonical_excerpt_he": "מאי חנוכה וכו' פי' בפרק ב\"מ קא מפרש תלמודא הלכות חנוכה ובתר הכי קאמר מאי חנוכה כלומר על איזה נס קבעוה וכן פירש\"י ולפ\"ז התשובה היא דתניא וכו' ושמעתי דיש מפרשים דמאי חנוכה דתניא וכו' כל זה הוא לשון השאלה והתשובה הוא שכשנכנסו עו\"ג כו' וטועין דהא במגלת תענית כתובה ברייתא זו בלשון זה בכ\"ה בכסליו יומי חנוכה אינון וכו' וכן בס",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-miketz-5681-02-12"
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Tur Orach Chaim, Vilna, 1923",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001935970"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-miketz-5681-02-01",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "וישתו וישכרו עמו",
+      "target_work": {
+        "sefer_he": "גור אריה",
+        "author_he": "מהר\"ל מפראג",
+        "intellectual_stream": "maharal",
+        "stream_label_he": "תורת המהר\"ל מפראג",
+        "reliability": "primary"
+      },
+      "display_ref_he": "גור אריה על בראשית מ״ג:ל״ד:א׳",
+      "sefaria_ref": "Gur Aryeh on Bereishit 43:34:1",
+      "sefaria_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_43.34.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "לא שתו הם יין והוא לא שתה יין. קשה דלמה שתו עכשיו – כיון שלא ידעו שיוסף הוא – למה שתו עכשיו יין, ודוחק לומר מפני כבוד המלכות של יוסף עשו זה, אם כן צריך אתה לומר כי לא שתו עם איש נכבד עד היום, ועוד – כי יותר כבוד היה להם כשיאמרו מתאבלים אנחנו על אחינו ואין אנו שונים יין, ויש לתרץ כי היו מתמיהים מה היה יוסף רוצה – שהוא שר וחשוב, אתמול החזיק אותנו כמרגלים – ועכשיו שותה עמנו, אלא עדיין אנחנו בעיניו מרגלים, ולפיכך הוא רוצה לשתות עמנו יין, כי נכנס יין יצא סוד (עירובין סה.), ויתפוס אותנו בדבור אחר, כך הוא כוונתו, ואמרו הם – אם לא נשתה יאמר לכך אין אתם רוצים לשתות שיראים אתם כי תגלו סוד שלכם, אדרבא – נשתה עמו יין ונשכר ולא ישמע מאתנו שום דבר ונצא מהחשד שלו, לפיכך שתו עמו ונשתכרו עמו:",
+      "relationship_type": "dialectical_contrast",
+      "footnote_he": "בגור אריה מפרש ששתו מחשש שיחשוד בהם כמרגלים המפחדים לגלות סודם ביין, בניגוד להסבר השם משמואל שהרגישו בהארת השבת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-miketz-5681-02-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "הגור אריה מתרץ מדוע שתו השבטים יין עם יוסף כדי שלא יחשוד בהם כמרגלים."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Gur Aryeh, Machon Yerushalyim, 1989-1995",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001106286/NLI",
+      "shared_anchors": [
+        "Genesis 43:34",
+        "Rashi on Genesis 43:34:3"
+      ],
+      "guiding_question_he": "כיצד מתרץ המהר״ל את שתיית השבטים לפני שהכירו את יוסף לעומת דרך השם משמואל?"
+    },
+    {
+      "parallel_id": "par-miketz-5681-02-02",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "שמירת השבת ביעקב",
+      "target_work": {
+        "sefer_he": "חידושי הרי\"ם",
+        "author_he": "רבי יצחק מאיר אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק, פשיסחא וגור",
+        "court_id": "gur",
+        "reliability": "primary"
+      },
+      "display_ref_he": "חידושי הרי\"ם על התורה, וישלח ד׳",
+      "sefaria_ref": "Chiddushei HaRim on Torah, Vayishlach 4",
+      "sefaria_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah%2C_Vayishlach_4",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "מה דאי' במד' שיעקב שמר את השבת כדכתיב ויחן את פני העיר ששמר עירובי תחומין ועי\"ז נתן לו העולם שלא במדה בזה ששמר כדכתיב אל יצא כו' ולא הניח ההתפשטות לחוץ ומשל על כל גדולים האחרונים עיקר העבודה בשבת משכמו ומעלה גבוהה מכל העם (ע\"כ):",
+      "relationship_type": "lineage_root",
+      "footnote_he": "חידושי הרי״ם מבאר שעצירת ההתפשטות לחוץ בתחומי שבת היא שזכתה את יעקב להמשיך מדרגת עולם שלא במידה.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-miketz-5681-02-02",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "חידושי הרים מבאר כי שמירת התחומין של יעקב בשבת העניקה לו עולם שלא במידה."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Chidushei HaRim veGur Aryeh, Bilgoray, 1912",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001182520",
+      "shared_anchors": [
+        "Genesis 33:18"
+      ],
+      "guiding_question_he": "מהו היסוד הקושר את שמירת תחומי שבת אצל יעקב לשלמות העולם בחידושי הרי״ם?"
+    },
+    {
+      "parallel_id": "par-miketz-5681-02-03",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "ויחן את פני העיר",
+      "target_work": {
+        "sefer_he": "פרי צדיק",
+        "author_he": "רבי צדוק הכהן מלובלין",
+        "intellectual_stream": "izhbitz_radzin_lublin",
+        "stream_label_he": "איזביצה, ראדזין ולובלין",
+        "court_id": "lublin_kozhnitz",
+        "reliability": "primary"
+      },
+      "display_ref_he": "פרי צדיק, וישלח ז׳:א׳",
+      "sefaria_ref": "Peri Tzadik, Vayishlach 7:1",
+      "sefaria_url": "https://www.sefaria.org/Peri_Tzadik,_Vayishlach_7.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "ויבא יעקב שלם וגו' ויחן את פני העיר. ואי' בב\"ר (פ' עט) נכנס בע\"ש כו' הד\"א ששמר יעקב את השבת כו'. ולמעלה פ' בראשית (פ' יא) אי' ע\"ז אברהם שאין כתוב בו שמירת שבת כו' אבל יעקב שכתוב בו שמירת שבת שנ' ויחן וגו'. והיינו דבאברהם כ' רק ברמז עקב אשר שמע אברהם בקולי וישמור משמרתי וגו' שקיים כה\"ת כולה ושבת בכלל. אבל ביעקב כתוב בו מפורש ויחן וגו' שקבע תחומין והוא כענין אמרם ז\"ל (רות רבה פ\"ה) שאלו היה ראובן יודע שהקב\"ה מכתיב עליו ויצילהו מידם כו' ואלו היה יודע אהרן שהקב\"ה מכתיב עליו כו' ואלו היה יודע בועז שהקב\"ה מכתיב עליו כו' עש\"ב. ובודאי שאין הכונה להתפאר בזה ח\"ו רק מי שנכתב עליו בתורה מפורש הוא לאות שנקנה בו לקיום לעולמי עד מפני שהלב נעשה מזוכך בענין זה. וזה ענין שמירת שבת שנזכר אצל יעקאע\"ה מפורש שהוא שנעשה לבו מזוכך בקדושת שבת והיינו שנקשר בפנימיות מחשבתו בהשי\"ת וזה ענין שמירת שבת. שבני נח נצטוו יום ולילה לא ישבותו כי...",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "הפרי צדיק מבאר שהכתיבה המפורשת בתורה מורה שלבו של יעקב נעשה מזוכך ונקשר בפנימיות מחשבתו בקדושת השבת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-miketz-5681-02-03",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "הפרי צדיק מבאר מדוע נכתבה שמירת שבת ביעקב במפורש ולא באברהם משום קניין בלב מזוכך."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pri Tzaddik, Lublin, 1901",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001986677",
+      "shared_anchors": [
+        "Genesis 33:18"
+      ],
+      "guiding_question_he": "מדוע נכתבה שמירת השבת במפורש אצל יעקב ולא אצל אברהם לפי הפרי צדיק?"
+    },
+    {
+      "parallel_id": "par-miketz-5681-02-04",
+      "tier": "ayen_od",
+      "seg_index": 5,
+      "dibur_hamatchil_he": "שבת חנוכה וסעודה",
+      "target_work": {
+        "sefer_he": "ארבעה טורים",
+        "author_he": "טור",
+        "intellectual_stream": "lomdus_halacha",
+        "stream_label_he": "למדנות והלכה",
+        "reliability": "primary"
+      },
+      "display_ref_he": "טור, אורח חיים תר״ע:א׳",
+      "sefaria_ref": "Tur, Orach Chayim 670:1",
+      "sefaria_url": "https://www.sefaria.org/Tur,_Orach_Chayim_670.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "הלכות חנוכה מאי חנוכה דתניא בכ\"ה בכסליו יומי חנוכה תמניא אינון דלא למספד בהון ודלא למגזר בהון תענית שכשנכנסו עו\"ג בהיכל טמאו כל השמנים שבהיכל וכשגברה יד מלכות בית חשמונאי ונצחום בדקו ולא מצאו אלא פך א' של שמן שהיה חתום בחותמו של כ\"ג ולא היה בו אלא כדי להדליק יום א' ונעשה בו נס והדליקו בו ח' ימים לשנה אחרת קבעום ח' י\"ט בהלל ובהודאה פי' לומר בהן הלל ולהודות לומר בו על הנסים בהודאה אבל מותרין הן בעשיית המלאכה ונוהגות הנשים שלא לעשות מלאכה בעוד שהנרות דולקות ואין להקל להן: וגם אם יש מקומות שנוהגין איסור בכל היום אין להקל להן משום דברים המותרים ואחרים נהגו בהן איסור אי אתה רשאי להתירם בפניהם וקראום חנוכה חנו בכ\"ה והיה אומר הר\"מ מרוטנבורק ז\"ל שרבוי הסעודה שמרבים בהם הן סעודת הרשות שלא קבעו אלא להלל ולהודות ולא משתה ושמחה אין מספידין בהם אלא לחכם בפניו ולעיל בהלכות ר\"ח כתבתי אם יש לומר בהן צידוק הדין:",
+      "relationship_type": "halachic_bridge",
+      "footnote_he": "הטור מביא בשם מהר״ם מרוטנבורג שריבוי הסעודות בחנוכה הן סעודות רשות בלבד, ומכאן הדיון אם מחזירים על הניסים.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-miketz-5681-02-04",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "הטור מביא את הלכות חנוכה לגבי אמירת על הנסים היתר מלאכה וריבוי הסעודות בהם."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Orach Chaim, Vilna, 1923",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001935970",
+      "shared_anchors": [
+        "Bach, Orach Chaim 670",
+        "Bach, Orach Chayim 670"
+      ],
+      "one_line_note_he": "הטור מביא בשם מהר״ם מרוטנבורג שריבוי הסעודות בחנוכה הן סעודות רשות בלבד, ומכאן הדיון אם מחזירים על הניסים"
+    },
+    {
+      "parallel_id": "par-miketz-5681-02-05",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "ולא הוא שתה",
+      "target_work": {
+        "sefer_he": "שפתי חכמים",
+        "author_he": "ראשונים / קבלה",
+        "intellectual_stream": "kabbalah_rishonim",
+        "stream_label_he": "קבלה, ראשונים ומחשבה",
+        "reliability": "primary"
+      },
+      "display_ref_he": "שפתי חכמים, בראשית מ״ג:ל״ד:ב׳",
+      "sefaria_ref": "Siftei Chakhamim, Genesis 43:34:2",
+      "sefaria_url": "https://www.sefaria.org/Siftei_Chakhamim%2C_Genesis_43.34.2",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "ולא הוא שתה. נראה דיוקו דכתיב וישכרו עמו דע\"כ לאו עמו ממש דהא כתיב וישימו לו לבדו ואי רק למידק מיניה שהם לא שתו יין עד אותו יום א\"כ וישתו וישכרו שמה היל\"ל מאי עמו אלא להורות שגם הוא לא שתה עד אותו יום שהיו עמו נלי\"ט:",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "השפתי חכמים מטעים שהמילה עמו מלמדת שלא רק האחים אלא אף יוסף עצמו לא שתה יין מיום המכירה.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-miketz-5681-02-05",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "השפתי חכמים מקשה על רשי מדוע שתו יין ומדייק מהמילה עמו שגם יוסף לא שתה."
+      },
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Siftei_Chakhamim%2C_Genesis_43.34.2",
+      "shared_anchors": [
+        "Genesis 43:34",
+        "Rashi on Genesis 43:34:3"
+      ],
+      "one_line_note_he": "דיוק השפתי חכמים בלשון הכתוב עמו שממנו למד רש״י שגם יוסף נמנע מיין עד אותו יום"
+    }
+  ],
+  "theme_memberships": []
+}

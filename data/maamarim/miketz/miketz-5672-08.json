@@ -1,0 +1,617 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "miketz-5672-08",
+  "volume_id": "bereishis",
+  "section_id": "miketz",
+  "sequence_in_year": 8,
+  "year": {
+    "hebrew": "תרע\"ב",
+    "numeric": 5672,
+    "historical_era": "pre_wwi_sochatchov",
+    "era_label_he": "לפני מלה\"ע א׳ – סוכטשוב (תר\"ע–תרע\"ד)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_miketz",
+      "shabbos_kodesh"
+    ],
+    "label_he": "להתחלת חומש בני אהרן ישראל יחי'"
+  },
+  "title": {
+    "header_he": "טעם התחלת לימוד התינוקות בתורת כהנים ובסדר קדשים",
+    "subtitle_he": "בין תיקון הבריאה לעתיד לבין טהרת המחשבה",
+    "dibur_hamatchil_he": "במד\"ר ויקרא פ' ז' אמר רב אסי מפני מה מתחולין"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Miketz 3:3-4",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.3.3-4",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Miketz 3",
+    "maamar_index_in_chapter": 2,
+    "chapter_maamar_count": 3
+  },
+  "mavo": {
+    "summary_he": "המאמר מבאר שני טעמים מדוע מתחילים את לימוד התינוקות בתורת כהנים ובדיני הקרבנות ולא בבראשית.",
+    "opening_anchor": {
+      "display_ref_he": "ויקרא רבה ז׳:ג׳",
+      "sefaria_ref": "Vayikra Rabbah 7:3",
+      "sefaria_url": "https://www.sefaria.org/Vayikra_Rabbah_7.3",
+      "focus_quote_he": "אסי מפני מה"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "מדוע מתחילים את לימוד התינוקות בתורת כהנים העוסקת בקרבנות ולא בספר בראשית?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          1,
+          2
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "הטהרה שבתורת הקרבנות תואמת את טהרת התינוקות הן מצד תיקון הבריאה כמעין לעתיד והן מצד טהרת המחשבה.",
+      "intellectual_roots": [
+        "תורת סוכטשוב",
+        "תורת קוצק",
+        "תורת גור"
+      ]
+    },
+    "avodah_takeaway_he": "לרכז את כל החושים בעיון ההלכה כדי לזכות לטהרת המחשבה המתחזקת מתוך הלימוד."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Miketz 3:3",
+      "discourse_role": "kushya",
+      "resolves_kushya_ids": [],
+      "source_raw": "במד\"ר ויקרא פ' ז' אמר רב אסי מפני מה מתחולין לתינוקות בת\"כ ואין מתחילין מבראשית אלא שהתינוקות טהורים והקרבנות טהורים יבואו טהורום ויתעסקו בטהורים, יש לפרש עפ\"י שאיתא בספרים וכן שמעתי מכ\"ק אבי אדמו\"ר זצללה\"ה שעיקר קרבנות זמנם לעתיד שהאדם יהי' מתוקן ואז יהי' הזמן לתקן ולהעלות את בעלי חיים, אבל עתה הקרבנות הם לתקן את האדם לבד, והנה העוסק בתורת עולה כאלו הקריב עולה, וע\"כ תינוקות שלא טעמו טעם חטא ועדיין אינם צריכין תיקון לעצמם מגילגול זה עכ\"פ כמו שאמר המד' יבואו טהורים ע\"כ עסקם בת\"כ הוא מעין לעתיד:",
+      "source_nikud": "במד\"ר וַיִּקְרָא פ' ז' אָמַר רַב אַסִּי מִפְּנֵי מַה מִתִּחוּלִין לַתִּינוֹקוֹת בת\"כ וְאֵין מַתְחִילִין מִבְּרֵאשִׁית אֶלָּא שֶׁהַתִּינוֹקוֹת טְהוֹרִים וְהַקׇּרְבָּנוֹת טְהוֹרִים יָבוֹאוּ טְהוֹרוֹם וְיִתְעַסְּקוּ בִּטְהוֹרִים, יֵשׁ לְפָרֵשׁ עפ\"י שְׁאֵיתָא בַּסְּפָרִים וְכֵן שָׁמַעְתִּי מכ\"ק אָבִי אדמו\"ר זצללה\"ה שֶׁעִיקַּר קׇרְבָּנוֹת זְמַנָּם לֶעָתִיד שֶׁהָאָדָם יִהְיֶ' מְתוּקָּן וְאָז יִהְיֶ' הַזְּמַן לְתַקֵּן וּלְהַעֲלוֹת אֶת בַּעֲלֵי חַיִּים, אֲבָל עַתָּה הַקׇּרְבָּנוֹת הֵם לְתַקֵּן אֶת הָאָדָם לְבַד, וְהִנֵּה הָעוֹסֵק בְּתוֹרַת עוֹלָה כְּאִלּוּ הִקְרִיב עוֹלָה, וע\"כ תִּינוֹקוֹת שֶׁלֹּא טָעֲמוּ טַעַם חֵטְא וַעֲדַיִין אֵינָם צְרִיכִין תִּיקּוּן לְעַצְמָם מִגִּילְגּוּל זֶה עכ\"פ כְּמוֹ שֶׁאָמַר הַמַּד' יָבוֹאוּ טְהוֹרִים ע\"כ עִסְקָם בת\"כ הוּא מֵעֵין לֶעָתִיד:",
+      "rashei_tevos": [
+        {
+          "char_start": 0,
+          "char_end": 5,
+          "abbr": "במד\"ר",
+          "expanded_he": "במדרש רבה"
+        },
+        {
+          "char_start": 12,
+          "char_end": 14,
+          "abbr": "פ'",
+          "expanded_he": "פרשה"
+        },
+        {
+          "char_start": 54,
+          "char_end": 58,
+          "abbr": "בת\"כ",
+          "expanded_he": "בתורת כהנים"
+        },
+        {
+          "char_start": 155,
+          "char_end": 159,
+          "abbr": "עפ\"י",
+          "expanded_he": "על פי"
+        },
+        {
+          "char_start": 183,
+          "char_end": 187,
+          "abbr": "מכ\"ק",
+          "expanded_he": "מכבוד קדושת"
+        },
+        {
+          "char_start": 192,
+          "char_end": 198,
+          "abbr": "אדמו\"ר",
+          "expanded_he": "אדוני מורי ורבי"
+        },
+        {
+          "char_start": 199,
+          "char_end": 206,
+          "abbr": "זצללה\"ה",
+          "expanded_he": "זכר צדיק וקדוש לברכה לחיי העולם הבא"
+        },
+        {
+          "char_start": 365,
+          "char_end": 369,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 437,
+          "char_end": 441,
+          "abbr": "עכ\"פ",
+          "expanded_he": "על כל פנים"
+        },
+        {
+          "char_start": 469,
+          "char_end": 472,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 478,
+          "char_end": 482,
+          "abbr": "בת\"כ",
+          "expanded_he": "בתורת כהנים"
+        }
+      ],
+      "step_he": "התחלת התינוקות בתורת כהנים כמעין תיקון הקרבנות שלעתיד לבוא",
+      "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 326,
+            "step_he": "הבחנה בין קרבנות ההווה לתיקון האדם וקרבנות העתיד לתיקון החי"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 326,
+            "raw_end": 498,
+            "step_he": "עסק התינוקות הטהורים בתורת עולה כדוגמת עבודת העתיד"
+          }
+        ]
+      },
+      "typos": [
+        {
+          "char_start": 37,
+          "char_end": 44,
+          "original_he": "מתחולין",
+          "suggested_he": "מתחילין",
+          "kind": "ocr_letter_swap",
+          "note_he": "חילוף דפוס בין ו לי בפועל מתחילין כבהמשך המשפט",
+          "detection_source": "hybrid_verified",
+          "suggested_nikud": "מַתְחִילִין"
+        },
+        {
+          "char_start": 123,
+          "char_end": 129,
+          "original_he": "טהורום",
+          "suggested_he": "טהורים",
+          "kind": "ocr_letter_swap",
+          "note_he": "חילוף דפוס בין יוד לוו במילה טהורים שבציטוט המדרש",
+          "detection_source": "hybrid_verified",
+          "suggested_nikud": "טְהוֹרִים"
+        }
+      ]
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Miketz 3:4",
+      "discourse_role": "tirutz",
+      "resolves_kushya_ids": [],
+      "source_raw": "עוד יש לומר עפ\"י מה ששמעתי מכ\"ק אבי אדמו\"ר זצללה\"ה שאמר בשם זקיני זצללה\"ה מקאצק, שהלימוד בסדר קדשים מטהר את המחשבות, ובשם אדמו\"ר הרי\"ם מגור זצללה\"ה אמר שללימוד סדר קדשים צריכין מחשבות טהורות, והוא הכריע ביניהם שלעומת שאדם לומד במחשבות טהורות בה במדה הלימוד מטהר את המחשבות, ונקל לו טהרת המחשבה בכל פעם יותר עכת\"ד, ולפי\"ז מובן שלהתחיל בלימוד ת\"כ בעוד המחשבות לא נטהרו צריכין לעבודה יתירה להרחיק מעליו בכח כל מחשבת חוץ ע\"י צמצום כל חושיו בעיון ההלכה, וממילא מובן שהתינוקות שלא ידעו ממחשבות לא טהורות הלימוד בת\"כ יאות לפניהם ביותר ומשמר אותם שלא יתפגמו מחשבתם, ונהירנא כד הוינא טליא כ\"ק אבי זצללה\"ה ספי לי כי תורא דינים והלכות פסוקות בת\"כ יותר מבשאר חלקי הש\"ס אף בעודני רך שלא יכולתי להבין יותר מהלכות פסוקות אולי הי' מטעם הנ\"ל:",
+      "source_nikud": "עוֹד יֵשׁ לוֹמַר עפ\"י מַה שֶׁשָּׁמַעְתִּי מכ\"ק אָבִי אדמו\"ר זצללה\"ה שֶׁאָמַר בְּשֵׁם זְקֵינִי זצללה\"ה מִקַּאצְק, שֶׁהַלִּימּוּד בְּסֵדֶר קׇדָשִׁים מְטַהֵר אֶת הַמַּחְשָׁבוֹת, וּבְשֵׁם אדמו\"ר הרי\"ם מִגּוּר זצללה\"ה אָמַר שֶׁלְּלִימּוּד סֵדֶר קׇדָשִׁים צְרִיכִין מַחֲשָׁבוֹת טְהוֹרוֹת, וְהוּא הִכְרִיעַ בֵּינֵיהֶם שֶׁלְּעוּמַּת שֶׁאָדָם לוֹמֵד בְּמַחֲשָׁבוֹת טְהוֹרוֹת בָּהּ בְּמִדָּה הַלִּימּוּד מְטַהֵר אֶת הַמַּחֲשָׁבוֹת, וְנָקֵל לוֹ טָהֳרַת הַמַּחֲשָׁבָה בְּכׇל פַּעַם יוֹתֵר עכת\"ד, ולפי\"ז מוּבָן שֶׁלְּהִתְחִיל בְּלִימּוּד ת\"כ בְּעוֹד הַמַּחֲשָׁבוֹת לֹא נִטְהֲרוּ צְרִיכִין לַעֲבוֹדָה יְתֵירָה לְהַרְחִיק מֵעָלָיו בְּכֹחַ כׇּל מַחְשֶׁבֶת חוּץ ע\"י צִמְצוּם כׇּל חוּשָׁיו בְּעִיּוּן הַהֲלָכָה, וּמִמֵּילָא מוּבָן שֶׁהַתִּינוֹקוֹת שֶׁלֹּא יָדְעוּ מִמַּחֲשָׁבוֹת לֹא טְהוֹרוֹת הַלִּימּוּד בת\"כ יָאוּת לִפְנֵיהֶם בְּיוֹתֵר וּמְשַׁמֵּר אוֹתָם שֶׁלֹּא יִתְפַּגְּמוּ מַחְשַׁבְתָּם, וּנְהִירְנָא כַּד הֲוֵינָא טַלְיָא כ\"ק אָבִי זצללה\"ה סָפֵי לִי כִּי תּוֹרָא דִּינִים וַהֲלָכוֹת פְּסוּקוֹת בת\"כ יוֹתֵר מִבִּשְׁאָר חֶלְקֵי הש\"ס אַף בְּעוֹדֶנִּי רַךְ שֶׁלֹּא יָכוֹלְתִּי לְהָבִין יוֹתֵר מֵהֲלָכוֹת פְּסוּקוֹת אוּלַי הָיָ' מִטַּעַם הנ\"ל:",
+      "rashei_tevos": [
+        {
+          "char_start": 12,
+          "char_end": 16,
+          "abbr": "עפ\"י",
+          "expanded_he": "על פי"
+        },
+        {
+          "char_start": 27,
+          "char_end": 31,
+          "abbr": "מכ\"ק",
+          "expanded_he": "מכבוד קדושת"
+        },
+        {
+          "char_start": 36,
+          "char_end": 42,
+          "abbr": "אדמו\"ר",
+          "expanded_he": "אדוני מורי ורבי"
+        },
+        {
+          "char_start": 43,
+          "char_end": 50,
+          "abbr": "זצללה\"ה",
+          "expanded_he": "זכר צדיק וקדוש לברכה לחיי העולם הבא"
+        },
+        {
+          "char_start": 66,
+          "char_end": 73,
+          "abbr": "זצללה\"ה",
+          "expanded_he": "זכר צדיק וקדוש לברכה לחיי העולם הבא"
+        },
+        {
+          "char_start": 122,
+          "char_end": 128,
+          "abbr": "אדמו\"ר",
+          "expanded_he": "אדוני מורי ורבי"
+        },
+        {
+          "char_start": 129,
+          "char_end": 134,
+          "abbr": "הרי\"ם",
+          "expanded_he": "הרי\"ם (בעל חידושי הרי\"ם)"
+        },
+        {
+          "char_start": 140,
+          "char_end": 147,
+          "abbr": "זצללה\"ה",
+          "expanded_he": "זכר צדיק וקדוש לברכה לחיי העולם הבא"
+        },
+        {
+          "char_start": 307,
+          "char_end": 312,
+          "abbr": "עכת\"ד",
+          "expanded_he": "עד כאן תוכן דבריו"
+        },
+        {
+          "char_start": 314,
+          "char_end": 320,
+          "abbr": "ולפי\"ז",
+          "expanded_he": "ולפי זה"
+        },
+        {
+          "char_start": 341,
+          "char_end": 344,
+          "abbr": "ת\"כ",
+          "expanded_he": "תורת כהנים"
+        },
+        {
+          "char_start": 417,
+          "char_end": 420,
+          "abbr": "ע\"י",
+          "expanded_he": "על ידי"
+        },
+        {
+          "char_start": 505,
+          "char_end": 509,
+          "abbr": "בת\"כ",
+          "expanded_he": "בתורת כהנים"
+        },
+        {
+          "char_start": 580,
+          "char_end": 583,
+          "abbr": "כ\"ק",
+          "expanded_he": "כבוד קדושת"
+        },
+        {
+          "char_start": 588,
+          "char_end": 595,
+          "abbr": "זצללה\"ה",
+          "expanded_he": "זכר צדיק וקדוש לברכה לחיי העולם הבא"
+        },
+        {
+          "char_start": 631,
+          "char_end": 635,
+          "abbr": "בת\"כ",
+          "expanded_he": "בתורת כהנים"
+        },
+        {
+          "char_start": 652,
+          "char_end": 656,
+          "abbr": "הש\"ס",
+          "expanded_he": "הששה סדרים (התלמוד)"
+        },
+        {
+          "char_start": 720,
+          "char_end": 724,
+          "abbr": "הנ\"ל",
+          "expanded_he": "הנזכר לעיל"
+        }
+      ],
+      "step_he": "טעם נוסף בלימוד קדשים לטהרת המחשבה וזכרון ימי הילדות",
+      "glosses_he": [
+        {
+          "char_start": 558,
+          "char_end": 579,
+          "phrase_he": "ונהירנא כד הוינא טליא",
+          "gloss_he": "לשון ארמית שפירושה זוכר אני כשהייתי ילד צעיר"
+        },
+        {
+          "char_start": 596,
+          "char_end": 610,
+          "phrase_he": "ספי לי כי תורא",
+          "gloss_he": "ביטוי תלמודי להלעטת תורה בתינוק בדומה להאכלת שור"
+        }
+      ],
+      "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 314,
+            "step_he": "הכרעת האדמו״ר מסוכטשוב בין שיטות קוצק וגור בטהרת המחשבה בקדשים"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 314,
+            "raw_end": 725,
+            "step_he": "התאמת תורת כהנים לתינוקות הטהורים ולימוד ההלכות הפסוקות בילדות"
+          }
+        ]
+      }
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-miketz-5672-08-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 25,
+        "char_end": 36,
+        "exact_text": "אסי מפני מה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "ויקרא רבה ז׳:ג׳",
+      "sefaria_ref": "Vayikra Rabbah 7:3",
+      "sefaria_url": "https://www.sefaria.org/Vayikra_Rabbah_7.3",
+      "canonical_excerpt_he": "גּוּפָא אָמַר רַבִּי שִׁמְעוֹן בֶּן יוֹחָאי לְעוֹלָם אֵין הָעוֹלָה בָּאָה אֶלָּא עַל הַרְהוֹר הַלֵּב, אָמַר רַבִּי לֵוִי מִקְרָא מָלֵא הוּא (יחזקאל כ, לב): וְהָעֹלָה עַל רוּחֲכֶם הָיוֹ לֹא תִהְיֶה אֲשֶׁר אַתֶּם אוֹמְרִים וגו', מִמִּי אַתָּה לָמֵד מִבָּנָיו שֶׁל אִיּוֹב, בַּתְּחִלָּה (איוב א, ד): וְהָלְכוּ בָנָיו וְעָשׂוּ מִשְׁתֶּה, רַבִּי מֵאִיר אוֹמֵר שֶׁכּ",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-miketz-5672-08-01"
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01635.html"
+    },
+    {
+      "citation_id": "cit-miketz-5672-08-02",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 326,
+        "char_end": 358,
+        "exact_text": "והנה העוסק בתורת עולה כאלו הקריב"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "עבודת הקודש (גבאי) ג׳:ג׳:ו׳",
+      "sefaria_ref": "Avodat HaKodesh (Ibn Gabbai) 3:3:6",
+      "sefaria_url": "https://www.sefaria.org/Avodat_HaKodesh_(Ibn_Gabbai)_3.3.6",
+      "canonical_excerpt_he": "ועוד הוסיף לההביל את האדם וחכמתו, כי קטן הוא בעיניו מאד מהכיל שום מעלה ודעת וחכמה. ומי יוכל להתאפק ולעצור ברוחו מלהשיב על דבריו, וכל שכן ליראי יי' ולחושבי שמו, שחל עליהם חובת בעור דעות זרות כאלה, ולהוכיח טעותו על פניו, פן יהיה חכם בעיניו. והנה זה האיש המפורסם בחכמה, לא נתקררה דעתו במה שרגם את האיקונין, אלא שקלל את השלט",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-miketz-5672-08-02"
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Avodat_HaKodesh_(Ibn_Gabbai)_3.3.6"
+    },
+    {
+      "citation_id": "cit-miketz-5672-08-03",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 337,
+        "char_end": 369,
+        "exact_text": "בתורת עולה כאלו הקריב עולה, וע\"כ"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "ערבי נחל, בחוקותי ב׳:ה׳",
+      "sefaria_ref": "Arvei Nachal, Bechukotai 2:5",
+      "sefaria_url": "https://www.sefaria.org/Arvei_Nachal,_Bechukotai_2.5",
+      "canonical_excerpt_he": "אמנם המשל אינו דומה לגמרי להנמשל, כי בהמשל אחר יציאת הכלי לפועל אינה שייכות עוד לכלי היולי המצויירת במחשבת האומן ואפילו במות האומן הכלי קיימת, מה שאין כן בהנמשל תמיד עולמות המעשה מקבלים חיותם וקיומם ע\"י עולמות המחשבה, ויש על זה ראיה מהתורה שאמרה זאת התורה לעולה ולחטאת כל העוסק בתורת עולה כאלו הקריב עולה כו' (מנחות ק\"י.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-miketz-5672-08-03"
+      },
+      "quote_spans": [
+        [
+          278,
+          304
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Arvei_Nachal,_Bechukotai_2.5"
+    },
+    {
+      "citation_id": "cit-miketz-5672-08-05",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 26,
+        "exact_text": "עוד יש לומר עפ\"י מה ששמעתי"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ישמח משה, ואתחנן כ״ד:ב׳",
+      "sefaria_ref": "Yismach Moshe, Vaetchanan 24:2",
+      "sefaria_url": "https://www.sefaria.org/Yismach_Moshe,_Vaetchanan_24.2",
+      "canonical_excerpt_he": "ועל פי זה נראה ליישב קושיית הגמרא (מגילה ז' ע\"א) דלמא פריסתקאי שדור, רק דהגמרא מסיק לפי הנגלה (מגילה ז' ע\"א) (מה שנאמר כמה פעמים (אסתר ט י) ובביזה לא שלחו את ידם. להבין מה היה הכונה בזה שלא שללו. וגם מה הפלא שמספר. ועוד קשה למה כתבו בדרך לשון נסתר שיש בו אריכת יותר, מה היה חסר אלו נאמר ושללם לא בזו. והנ\"ל דיש בו ענין נ",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-miketz-5672-08-05"
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Yismach_Moshe,_Vaetchanan_24.2"
+    },
+    {
+      "citation_id": "cit-miketz-5672-08-07",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 711,
+        "char_end": 724,
+        "exact_text": "הי' מטעם הנ\"ל"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "דברי חלומות כ״ג:א׳",
+      "sefaria_ref": "Divrei Chalomot 23:1",
+      "sefaria_url": "https://www.sefaria.org/Divrei_Chalomot_23.1",
+      "canonical_excerpt_he": "ליל שבת חזון שנת ברו\"ב ההודאו\"ת. כי אחד קדוש היה אומר דלא שייך כלל הרגש חיות אלא במקום שיש מציאות מיתה [והוא על דרך שאמרו הרע מבחין את הטוב] ואני הוספתי דעל כן התורה שהיא מקור החיים וכמו שאמרו ז\"ל (שוחר טוב מזמור ח) הדברות של חיים לא ניתנו למלאכי השרת ואמרו ז\"ל (שם וזהר הקדוש שמות ג א) דאמר להם מה כתיב בה אדם כי ימות [",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-miketz-5672-08-07"
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Divrei_Chalomot_23.1"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-miketz-5672-08-01",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "טהרת המחשבה בלימוד קדשים",
+      "target_work": {
+        "sefer_he": "שפת אמת",
+        "author_he": "רבי יהודה אריה ליב אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק, פשיסחא וגור",
+        "court_id": "gur",
+        "reliability": "primary"
+      },
+      "display_ref_he": "שפת אמת, ויקרא, צו ה׳:ג׳",
+      "sefaria_ref": "Sefat Emet, Leviticus, Tzav 5:3",
+      "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Leviticus%2C_Tzav_5.3",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "בפסוק היא העולה על מוקדה במדרש עולה בא על הרהור הלב וכן בזוה\"ק מחשבה רעה העולה בעי לאוקדא לה בנורא כו'. וכתיב על מוקדה משמע שיש לכל מחשבה רעה מיוחד לה אש של מצוה מיוחדת לאתוקדא תמן. ובאמת מצד זה יש לה קיום. וזה עצמו פי' הכתוב היא העולה על מוקדה שמצד זה המוקד היא עולית במחשבת האדם. ובזוה\"ק ואתחנן על פסוק בכל לבבך בשני יצריך ואיך אפשר לעבוד למקום ביצה\"ר. ומפרש כמו ברזל שע\"י האש מתרכך כמו כן היצה\"ר אם ברזל הוא כו'. וז\"ש אש תמיד תוקד זה התורה שנק' אש והגית בו יומם ולילה. ובזוה\"ק בפסוק זה. עבירה מכבה מצוה ואין עבירה מכבה תורה. פי' דתורה אור הוא גוף האש ושם אין כיבוי. כי כל דבר פסולת אינו יכול לכבות גוף האש. אך מכבה נר מצוה. כמו הנר שמתלכלך באיזה דבר נדבק בו וגורם ג\"כ שלא יוכל האש לשלוט שם ומתכבה אח\"כ. אבל בגוף האור אין ליכלוך מכבה. ואמר כי הת\"ח המצוה תורה הוא אצלם. פי' כי השכל והדעת הוא האור משא\"כ העושה מצות...",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "השפת אמת מבאר כי העולה באה על הרהור הלב וכי אש התורה אינה נכבית על ידי פסולת אלא מטהרת אותה.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-miketz-5672-08-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "תורת העולה ואש התמיד של התורה שורפות ומטהרות כל מחשבה רעה והרהור שבלב האדם."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213",
+      "shared_anchors": [
+        "Vayikra Rabbah 7:3"
+      ],
+      "guiding_question_he": "איך פועל אור התורה של הקרבנות לזיכוך הרהורי הלב לפי השפת אמת?"
+    },
+    {
+      "parallel_id": "par-miketz-5672-08-02",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "יבואו טהורים ויתעסקו בטהורים",
+      "target_work": {
+        "sefer_he": "פסיקתא רבתי",
+        "author_he": "פסיקתא רבתי",
+        "intellectual_stream": "kabbalah_rishonim",
+        "stream_label_he": "קבלה, ראשונים ומחשבה",
+        "reliability": "primary"
+      },
+      "display_ref_he": "פסיקתא רבתי#336",
+      "sefaria_ref": "Otzaria:פסיקתא רבתי#336",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Otzaria Open Library (Source Licenses / CC BY-NC-SA 4.0)",
+      "target_excerpt_he": "לו אתם מקריבים קרבנות ושמואל אומר ואם נכלמו מכל אשר עשה צורת הבית ותכונתו וגו' (יחזקאל מ\"ג י\"א) וכי יש צורת הבית עכשיו אלא אמר הקדוש ברוך הוא הואיל ואתם מתעסקים בו כאילו אתם בונים אותו א\"ר יוסי מפני מה (מתחילות) [מתחילין] לתינוקות מתורת כהנים א\"כ יתחילו להם מבראשית אלא אמר הקב\"ה מה הקרבנות טהורים אף התינוקות טהורים יבואו טהורים ויתעסקו בטהורים: ר' אבא בר כהנא ור' אבון תרויהון בשם ר' עזריה דכפר חטייה למלך שהיה לו שני (מגריפים) [מגריסין] בישל לו הראשון תבשיל ואכלו וערב לו בישל לו השני ואכלו והיה ערב לו ואין אנו יודעים איזה ערב לו ביותר אלא ממה שהוא אומר לשני כתבשיל הזה עשה לי אנו יודעים של שני ערב לו יותר כך הקריב נח קרבנות וערב לו להקדוש ברוך הוא שנאמר וירח ה' את ריח הניחוח (בראשית ח' כ\"א) הקריבו ישראל קרבן וערב לו להקב\"ה ואין אנו יודעים איזה מהם ערב ביותר אלא במה שמצוה את ישראל ואומר להם ריח ניחוחי תשמרו...",
+      "relationship_type": "lineage_root",
+      "footnote_he": "בפסיקתא רבתי מובאים דברי רבי יוסי שהתינוקות הטהורים מתחילים בתורת כהנים ושהעיסוק בצורת הבית נחשב כבניינו.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-miketz-5672-08-02",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "פסיקתא רבתי מביאה את המדרש שהתינוקות הטהורים מתחילין בתורת כהנים כי הקרבנות טהורים."
+      },
+      "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%9E%D7%93%D7%A8%D7%A9%D7%99%D7%9D/%D7%A4%D7%A1%D7%99%D7%A7%D7%AA%D7%90%20%D7%A8%D7%91%D7%AA%D7%99.txt",
+      "source_license_url": "https://github.com/Otzaria/otzaria-library",
+      "source_version_title": "Otzaria Open Jewish Library",
+      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%9E%D7%93%D7%A8%D7%A9%D7%99%D7%9D/%D7%A4%D7%A1%D7%99%D7%A7%D7%AA%D7%90%20%D7%A8%D7%91%D7%AA%D7%99.txt",
+      "one_line_note_he": "בפסיקתא רבתי מובאים דברי רבי יוסי שהתינוקות הטהורים מתחילים בתורת כהנים ושהעיסוק בצורת הבית נחשב כבניינו"
+    },
+    {
+      "parallel_id": "par-miketz-5672-08-03",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "הכנעת החומר והתאוות בקרבן עולה",
+      "target_work": {
+        "sefer_he": "באר מים חיים",
+        "author_he": "רבי חיים מצ'רנוביץ",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית וחב\"ד",
+        "court_id": "besht_maggid",
+        "reliability": "primary"
+      },
+      "display_ref_he": "באר מים חיים, ויקרא א׳:ב׳:י׳",
+      "sefaria_ref": "Be'er Mayim Chaim, Leviticus 1:2:10",
+      "sefaria_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Leviticus_1.2.10",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "ולזה יאמר הכתוב אדם כי יקריב מכם קרבן לה', פירוש שירצה בעצמו להתקרב לה' שיהיה בבחינת מכ\"ם שיתגדל המוח על הכבד ומרה, והם ימשכו אחריו, לזה מותר לזבוח לה' מן הבהמה מן הבקר ומן הצאן תקריבו וגו' אני מתיר לו לשחוט בעלי חיים בשביל זה, כי כל העולם לא נברא אלא בשביל ישראל ובשביל התורה כמאמר חז\"ל (בראשית רבה א', ד') כלומר כדי שישראל יקיימו התורה, ועל כן על ידם כל ברואי עולם מותרין לעשות כן, ואמנם קרבנות חלוקים הם כי איש הישראלי שלא חטא במעשה ולא עבר על רצון יוצרו באחת מהנה רק שאוי לו מיצרו שהרע שבקרבו מסיתו תמיד להתאוות תאוה והגם שהוא כובשו מכל מקום בכח גדול הוא ונפשו לו מרה מאוד בעת הצטרכותו לכבוש דברים שנפשו חומדתן ומתאותן ומורגל בהן מנעוריו ועל כן רוצה להאיר אור נפש השכליות שבו בכח המוח והשכל ולהכניע תאוות הבהמיות ולעשותן קודש לה' אז מביא עולה לה' ובאה מזכר תמים המורה על התגברות העלייה שהאיש דרכו לכבוש כמאמר חז\"ל...",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "הבאר מים חיים מסביר כי מי שלא חטא במעשה מביא עולה להאיר את נפשו השכלית ולהכניע את תאוותיו.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-miketz-5672-08-03",
+        "blind_scores": {
+          "shared_anchor": 1,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "באר מים חיים מבאר הקרבת בעלי חיים לצורך עליית האדם בקדושה והתגברות השכל על החומר."
+      },
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Leviticus_1.2.10",
+      "shared_anchors": [
+        "Vayikra Rabbah 7:3"
+      ],
+      "one_line_note_he": "הרחבה בבאר מים חיים על תפקיד קרבן העולה בהגברת השכל על הנטיות הטבעיות"
+    }
+  ],
+  "theme_memberships": []
+}

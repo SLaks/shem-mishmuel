@@ -1,0 +1,1352 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "miketz-5671-01",
+  "volume_id": "bereishis",
+  "section_id": "miketz",
+  "sequence_in_year": 1,
+  "year": {
+    "hebrew": "תרע\"א",
+    "numeric": 5671,
+    "historical_era": "pre_wwi_sochatchov",
+    "era_label_he": "לפני מלה\"ע א׳ – סוכטשוב (תר\"ע–תרע\"ד)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_miketz",
+      "shabbos_chanukah"
+    ],
+    "label_he": "שנת תרע\"א. מקץ ושבת חנוכה"
+  },
+  "title": {
+    "header_he": "הבדל עבודת שבת ויום טוב במחלוקת יוסף והשבטים ומידת בטחונו",
+    "subtitle_he": "מעבודת המוח הנסתרת אל הנהגת הלב הגלויה",
+    "dibur_hamatchil_he": "במדרש הן יהרוס ולא יבנה משהרס הקב\"ה עצתן של שבטים"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Miketz 1:1-4",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.1.1-4",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Miketz 1",
+    "maamar_index_in_chapter": 1,
+    "chapter_maamar_count": 4
+  },
+  "mavo": {
+    "summary_he": "המאמר מבאר את מחלוקת יוסף והשבטים דרך ההבחנה בין עבודת שבת שכולה פנימיות ומוח לבין עבודת יום טוב שכולה שמחה והתלהבות חיצונית, ומיישב בכך את עונש השנתיים הנוספות ליוסף.",
+    "opening_anchor": {
+      "display_ref_he": "בראשית רבה צ״א:א׳",
+      "sefaria_ref": "Bereshit Rabbah 91:1",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_91.1",
+      "focus_quote_he": "הקב\"ה עצתן של שבטים עוד לא"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "מדוע כינה המדרש את מעשה המכירה בשם עצתן של שבטים, המורה שהיתה בכך עצה עמוקה?",
+        "raised_in_seg": 2,
+        "resolved_in_segs": [
+          3
+        ]
+      },
+      {
+        "kushya_id": "k2",
+        "label_he": "קושיא ב׳",
+        "question_he": "מדוע נאמר עוד לא נבנית, המרמז שלעתיד לבוא עוד תיבנה עצה זו?",
+        "raised_in_seg": 2,
+        "resolved_in_segs": [
+          3
+        ]
+      },
+      {
+        "kushya_id": "k3",
+        "label_he": "קושיא ג׳",
+        "question_he": "כיצד נחשב יוסף כמי ששם השם מבטחו אם נענש בשתי שנים נוספות על שאמר זכרתני לשר המשקים?",
+        "raised_in_seg": 4,
+        "resolved_in_segs": [
+          4
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "קיימות שתי דרכי עבודה: בחינת שבת של יוסף שהיא דבקות פנימית ושקטה של המוח בהסתר, ובחינת יום טוב של השבטים שהיא שמחה והתלהבות גלויה של הלב הממשיכה אלקות למטה, והבחינה הגבוהה של יוסף היא שהפכה כל השתדלות חיצונית לפגם בביטחונו.",
+      "intellectual_roots": [
+        "תורת סוכטשוב",
+        "תורת הזהר",
+        "חסידות פולין"
+      ]
+    },
+    "avodah_takeaway_he": "לעבוד את השם הן בפנימיות המחשבה והדעת כבחינת שבת, והן בהרחבת הלב והשמחה הגלויה, תוך ידיעה שהשלמות העליונה שבהתגלות הכבוד תושלם לעתיד לבוא."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Miketz 1:1",
+      "discourse_role": "year_header",
+      "resolves_kushya_ids": [],
+      "source_raw": "שנת תרע\"א. מקץ ושבת חנוכה",
+      "source_nikud": "שְׁנַת תרע\"א. מִקֵּץ וְשַׁבָּת חֲנוּכָּה",
+      "rashei_tevos": []
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Miketz 1:2",
+      "discourse_role": "kushya",
+      "resolves_kushya_ids": [],
+      "source_raw": "במדרש הן יהרוס ולא יבנה משהרס הקב\"ה עצתן של שבטים עוד לא נבנית, ויש להבין לשון עצתן של שבטים שמשמע שהי' בזה עצה עמוקה, ועוד מלשון עוד לא נבנית משמע שעדיין לא נבנה ומ\"מ עוד יבא יום ויבנה:",
+      "source_nikud": "בַּמִּדְרָשׁ הֵן יַהֲרוֹס וְלֹא יִבָּנֶה מִשֶּׁהָרַס הקב\"ה עֲצָתָן שֶׁל שְׁבָטִים עוֹד לֹא נִבְנֵית, וְיֵשׁ לְהָבִין לְשׁוֹן עֲצָתָן שֶׁל שְׁבָטִים שֶׁמַּשְׁמַע שֶׁהָיָ' בָּזֶה עֵצָה עֲמוּקָּה, וְעוֹד מִלְּשׁוֹן עוֹד לֹא נִבְנֵית מַשְׁמַע שֶׁעֲדַיִין לֹא נִבְנָה ומ\"מ עוֹד יָבֹא יוֹם וְיִבְנֶה:",
+      "rashei_tevos": [
+        {
+          "char_start": 30,
+          "char_end": 35,
+          "abbr": "הקב\"ה",
+          "expanded_he": "הקדוש ברוך הוא"
+        },
+        {
+          "char_start": 163,
+          "char_end": 167,
+          "abbr": "ומ\"מ",
+          "expanded_he": "ומכל מקום"
+        }
+      ],
+      "step_he": "קושיא על לשון המדרש בעצת השבטים ובבניינה העתידי"
+    },
+    {
+      "seg_index": 3,
+      "sefaria_segment_ref": "Shem MiShmuel, Miketz 1:3",
+      "discourse_role": "tirutz",
+      "resolves_kushya_ids": [],
+      "source_raw": "ונראה דהנה בשבת אין בו מצות שמחה רק עונג וביו\"ט יש בו מצות שמחה, וי\"ל בזה הטעם משום דשבת הוא יומא דנשמתא והוא לגמרי פנימיות כמו הנשמה שהיא נעלמה בתוך הגוף, וע\"כ אין בו מצות שמחה ששמחה היא התגלות הנעלם, כמו שאנו רואין שלפעמים מביא לידי ריקוד שהוא לגמרי באברים החיצונים, ובשבת הוא רק עונג להתענג על ה', אין אומר ואין דברים רק התגברות כח השכלי עד שכל כחות הנפשי הם כמעט שובתים לבטלים, ומעין עוה\"ב שהצדיקים יושבין ועטרותיהם בראשיהם ונהנים מזיו השכינה, וממה שאמרו צדיקים יושבין נראה שאיננו כענין שמחה שגורמת תנועה מחמת התלהבות כדמיון נר דלוק שמתנועע, רק ישיבה במנוחה ורוח קר בלי התלהבות, וכלשון שאמרו יפה שעה אחת של קורת רוח בעוה\"ב, אך יו\"ט הוא מצות שמחה בהתלהבות ובהלל ושירה וירונו מטוב לב, ונראה ששבת ויו\"ט הם בחי' מוח ולב ששבת הוא בחי' מוח שהוא קר, ועונג המוח איננו בהתלהבות רק בהתגברות כח השכלי, ויו\"ט הוא בחי' לב משכן חום הטבעי ורשפי' רשפי אש וגו', והוא בחי' בתי גואי ובתי בראי, ועי' ביע\"ד ח\"ב דרוש א' דבבתי בראי הוא שמחה וחדוה ושירה, ובתי גואי כתיב המשל ופחד עמו, ועי' יש\"מ פ' אחרי שיש שני מיני צדיקים יש העובדים בשמחה ובהתלהבות זכאה חולקיהון ועדיין הם מבחוץ שהם מבחי' בתי בראי והפנימים הרואים פני המלך עובדים בבחי' המשל ופחד עמו עיי\"ש, ולפי\"ז יובן דברי תקה\"ז שיש צדיקים שהם בחי' שבת ויש בחי' יו\"ט ויש לומר כהנ\"ל, ובאמת שיש לכל אחד מהשני מיני צדיקים מעלה מיוחדת, שהבחי' שבת הוא רם ונשא מאד מבחי' יו\"ט והבחי' יו\"ט הוא ממשיך אלקית למטה מטה יותר מבחי' שבת המעלה גם את החיצונית באשר העבודה הוא גם בהחיצונית והלל ושמחה והתלהבות, והנה ידוע שיוסף הוא שבת ובודאי דרך עבודתו הי' ברוח קר ובמנוחה בלי התלהבות רק להתענג על ה' הכל בפנימיות ובבחי' מוח בהתגברות כח השכלי כנ\"ל, ובמדרש סוף ויחי שאמר יוסף להשבטים אתם הגוף ואני הראש תבואתה לראש יוסף ע\"כ, ולפי\"ז בודאי שעבודת יוסף הי' בבחי' ראש ומוח, ועבודת השבטים הי' בבחי' לב שהוא מלך כל האברים, ובאשר הם בבחי' הגוף, ע\"כ הי' עבודתם בבחי' הלב, בשמחה ובהתלהבות הלל ושירה, וע\"כ תמצא דהמע\"ה הבא מיהודה מלך השבטים הי' עבודתו תמיד בשירות ותשבחות, וזה הי' המחלוקת בין יוסף לשבטים, שידוע שכל דרך איש ישר בעיניו להנהיג גם את זולתו על דרך עבודתו, וע\"כ יוסף רצונו להנהיג את כל העולם כולו בבחינתו הכל בהסתר ובפנימיות, והשבטים רצו דווקא להנהיג את העולם בבחינתם בהתלהבות והתגלות אלקית, וכמו שבאמת כן יהי' לעתיד לבא כמ\"ש ונגלה כבוד ה' וראו כל בשר יחדיו, וזה הי' עצתן של שבטים להכניע את יוסף תחתם כדי שיתנהג העולם בבחינתם, והרס ה' עצתן של שבטים שבעוד התיקון איננו נגמר אין לך יפה מן הצניעות והדברים עתיקים, ועוד לא נבנית עד ימות המשיח שאז יתנהג העולם בבחינתם כנ\"ל:",
+      "source_nikud": "וְנִרְאֶה דְּהִנֵּה בְּשַׁבָּת אֵין בּוֹ מִצְוַת שִׂמְחָה רַק עוֹנֶג וביו\"ט יֵשׁ בּוֹ מִצְוַת שִׂמְחָה, וי\"ל בְּזֶה הַטַּעַם מִשּׁוּם דְּשַׁבָּת הוּא יוֹמָא דְּנִשְׁמְתָא וְהוּא לְגַמְרֵי פְּנִימִיּוּת כְּמוֹ הַנְּשָׁמָה שֶׁהִיא נֶעֶלְמָה בְּתוֹךְ הַגּוּף, וע\"כ אֵין בּוֹ מִצְוַת שִׂמְחָה שֶׁשִּׂמְחָה הִיא הִתְגַּלּוּת הַנֶּעְלָם, כְּמוֹ שֶׁאָנוּ רוֹאִין שֶׁלִּפְעָמִים מֵבִיא לִידֵי רִיקּוּד שֶׁהוּא לְגַמְרֵי בָּאֵבָרִים הַחִיצוֹנִים, וּבְשַׁבָּת הוּא רַק עוֹנֶג לְהִתְעַנֵּג עַל ה', אֵין אוֹמֶר וְאֵין דְּבָרִים רַק הִתְגַּבְּרוּת כֹּחַ הַשִּׂכְלִי עַד שֶׁכׇּל כֹּחוֹת הַנַּפְשִׁי הֵם כִּמְעַט שׁוֹבְתִים לִבְטֵלִים, וּמֵעֵין עוה\"ב שֶׁהַצַּדִּיקִים יוֹשְׁבִין וְעַטְרוֹתֵיהֶם בְּרָאשֵׁיהֶם וְנֶהֱנִים מִזִּיו הַשְּׁכִינָה, וּמִמַּה שֶׁאָמְרוּ צַדִּיקִים יוֹשְׁבִין נִרְאֶה שֶׁאֵינֶנּוּ כְּעִנְיַן שִׂמְחָה שֶׁגּוֹרֶמֶת תְּנוּעָה מֵחֲמַת הִתְלַהֲבוּת כְּדִמְיוֹן נֵר דָּלוּק שֶׁמִּתְנוֹעֵעַ, רַק יְשִׁיבָה בִּמְנוּחָה וְרוּחַ קַר בְּלִי הִתְלַהֲבוּת, וְכִלְשׁוֹן שֶׁאָמְרוּ יָפֶה שָׁעָה אַחַת שֶׁל קוֹרַת רוּחַ בעוה\"ב, אַךְ יו\"ט הוּא מִצְוַת שִׂמְחָה בְּהִתְלַהֲבוּת וּבְהַלֵּל וְשִׁירָה וַיָּרוֹנּוּ מִטּוֹב לֵב, וְנִרְאֶה שֶׁשַּׁבָּת ויו\"ט הֵם בְּחִי' מוֹחַ וָלֵב שֶׁשַּׁבָּת הוּא בְּחִי' מוֹחַ שֶׁהוּא קַר, וְעוֹנֶג הַמּוֹחַ אֵינֶנּוּ בְּהִתְלַהֲבוּת רַק בְּהִתְגַּבְּרוּת כֹּחַ הַשִּׂכְלִי, ויו\"ט הוּא בְּחִי' לֵב מִשְׁכַּן חוֹם הַטִּבְעִי וְרִשְׁפֵּי' רִשְׁפֵּי אֵשׁ וגו', וְהוּא בְּחִי' בָּתֵּי גַּוָּאֵי וּבָתֵּי בָּרָאֵי, ועי' ביע\"ד ח\"ב דְּרוּשׁ א' דִּבְבָתֵּי בָּרָאֵי הוּא שִׂמְחָה וְחֶדְוָה וְשִׁירָה, וּבָתֵּי גַּוָּאֵי כְּתִיב הַמָּשָׁל וָפַחַד עִמּוֹ, ועי' יש\"מ פ' אַחֲרֵי שֶׁיֵּשׁ שְׁנֵי מִינֵי צַדִּיקִים יֵשׁ הָעוֹבְדִים בְּשִׂמְחָה וּבְהִתְלַהֲבוּת זַכָּאָה חוּלָקֵיהוֹן וַעֲדַיִין הֵם מִבַּחוּץ שֶׁהֵם מִבְּחִי' בָּתֵּי בָּרָאֵי וְהַפְּנִימִים הָרוֹאִים פְּנֵי הַמֶּלֶךְ עוֹבְדִים בִּבְחִי' הַמָּשָׁל וּפַחַד עִמּוֹ עיי\"ש, ולפי\"ז יוּבָן דִּבְרֵי תקה\"ז שֶׁיֵּשׁ צַדִּיקִים שֶׁהֵם בְּחִי' שַׁבָּת וְיֵשׁ בְּחִי' יו\"ט וְיֵשׁ לוֹמַר כהנ\"ל, וּבֶאֱמֶת שֶׁיֵּשׁ לְכׇל אֶחָד מֵהַשְּׁנֵי מִינֵי צַדִּיקִים מַעֲלָה מְיוּחֶדֶת, שֶׁהַבְּחִיָּ' שַׁבָּת הוּא רָם וְנִשָּׂא מְאֹד מִבְּחִי' יו\"ט וְהַבְּחִיָּ' יו\"ט הוּא מַמְשִׁיךְ אֱלֹקִית לְמַטָּה מַטָּה יוֹתֵר מִבְּחִי' שַׁבָּת הַמַּעֲלָה גַּם אֶת הַחִיצוֹנִית בַּאֲשֶׁר הָעֲבוֹדָה הוּא גַּם בְּהַחִיצוֹנִית וְהַלֵּל וְשִׂמְחָה וְהִתְלַהֲבוּת, וְהִנֵּה יָדוּעַ שֶׁיּוֹסֵף הוּא שַׁבָּת וּבְוַדַּאי דֶּרֶךְ עֲבוֹדָתוֹ הָיָ' בְּרוּחַ קַר וּבִמְנוּחָה בְּלִי הִתְלַהֲבוּת רַק לְהִתְעַנֵּג עַל ה' הַכֹּל בִּפְנִימִיּוּת וּבִבְחִי' מוֹחַ בְּהִתְגַּבְּרוּת כֹּחַ הַשִּׂכְלִי כנ\"ל, וּבַמִּדְרָשׁ סוֹף וַיְחִי שֶׁאָמַר יוֹסֵף לְהַשְּׁבָטִים אַתֶּם הַגּוּף וַאֲנִי הָרֹאשׁ תְּבוּאָתָהּ לְרֹאשׁ יוֹסֵף ע\"כ, ולפי\"ז בְּוַדַּאי שֶׁעֲבוֹדַת יוֹסֵף הָיָ' בִּבְחִי' רֹאשׁ וּמוֹחַ, וַעֲבוֹדַת הַשְּׁבָטִים הָיָ' בִּבְחִי' לֵב שֶׁהוּא מֶלֶךְ כׇּל הָאֵבָרִים, וּבַאֲשֶׁר הֵם בִּבְחִי' הַגּוּף, ע\"כ הָיָ' עֲבוֹדָתָם בִּבְחִי' הַלֵּב, בְּשִׂמְחָה וּבְהִתְלַהֲבוּת הַלֵּל וְשִׁירָה, וע\"כ תִּמְצָא דהמע\"ה הַבָּא מִיּהוּדָה מֶלֶךְ הַשְּׁבָטִים הָיָ' עֲבוֹדָתוֹ תָּמִיד בְּשִׁירוֹת וְתִשְׁבָּחוֹת, וְזֶה הָיָ' הַמַּחֲלוֹקֶת בֵּין יוֹסֵף לִשְׁבָטִים, שֶׁיָּדוּעַ שֶׁכׇּל דֶּרֶךְ אִישׁ יָשָׁר בְּעֵינָיו לְהַנְהִיג גַּם אֶת זוּלָתוֹ עַל דֶּרֶךְ עֲבוֹדָתוֹ, וע\"כ יוֹסֵף רְצוֹנוֹ לְהַנְהִיג אֶת כׇּל הָעוֹלָם כּוּלּוֹ בִּבְחִינָתוֹ הַכֹּל בְּהֶסְתֵּר וּבַפְּנִימִיּוֹת, וְהַשְּׁבָטִים רָצוּ דַּוְוקָא לְהַנְהִיג אֶת הָעוֹלָם בִּבְחִינָתָם בְּהִתְלַהֲבוּת וְהִתְגַּלּוּת אֱלֹקִית, וּכְמוֹ שֶׁבֶּאֱמֶת כֵּן יִהְיֶ' לֶעָתִיד לָבֹא כמ\"ש וְנִגְלָה כְּבוֹד ה' וְרָאוּ כׇל בָּשָׂר יַחְדָּיו, וְזֶה הָיָ' עֲצָתָן שֶׁל שְׁבָטִים לְהַכְנִיעַ אֶת יוֹסֵף תַּחְתָּם כְּדֵי שֶׁיִּתְנַהֵג הָעוֹלָם בִּבְחִינָתָם, וְהָרַס ה' עֲצָתָן שֶׁל שְׁבָטִים שֶׁבְּעוֹד הַתִּיקּוּן אֵינֶנּוּ נִגְמַר אֵין לְךָ יָפֶה מִן הַצְּנִיעוּת וְהַדְּבָרִים עַתִּיקִים, וְעוֹד לֹא נִבְנֵית עַד יְמוֹת הַמָּשִׁיחַ שֶׁאָז יִתְנַהֵג הָעוֹלָם בִּבְחִינָתָם כנ\"ל:",
+      "rashei_tevos": [
+        {
+          "char_start": 41,
+          "char_end": 47,
+          "abbr": "וביו\"ט",
+          "expanded_he": "וביום טוב"
+        },
+        {
+          "char_start": 65,
+          "char_end": 69,
+          "abbr": "וי\"ל",
+          "expanded_he": "ויש לומר"
+        },
+        {
+          "char_start": 156,
+          "char_end": 160,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 388,
+          "char_end": 393,
+          "abbr": "עוה\"ב",
+          "expanded_he": "עולם הבא"
+        },
+        {
+          "char_start": 620,
+          "char_end": 626,
+          "abbr": "בעוה\"ב",
+          "expanded_he": "בעולם הבא"
+        },
+        {
+          "char_start": 631,
+          "char_end": 635,
+          "abbr": "יו\"ט",
+          "expanded_he": "יום טוב"
+        },
+        {
+          "char_start": 698,
+          "char_end": 703,
+          "abbr": "ויו\"ט",
+          "expanded_he": "ויום טוב"
+        },
+        {
+          "char_start": 707,
+          "char_end": 711,
+          "abbr": "בחי'",
+          "expanded_he": "בחינת"
+        },
+        {
+          "char_start": 729,
+          "char_end": 733,
+          "abbr": "בחי'",
+          "expanded_he": "בחינת"
+        },
+        {
+          "char_start": 795,
+          "char_end": 800,
+          "abbr": "ויו\"ט",
+          "expanded_he": "ויום טוב"
+        },
+        {
+          "char_start": 805,
+          "char_end": 809,
+          "abbr": "בחי'",
+          "expanded_he": "בחינת"
+        },
+        {
+          "char_start": 843,
+          "char_end": 847,
+          "abbr": "וגו'",
+          "expanded_he": "וגומר"
+        },
+        {
+          "char_start": 854,
+          "char_end": 858,
+          "abbr": "בחי'",
+          "expanded_he": "בחינת"
+        },
+        {
+          "char_start": 879,
+          "char_end": 883,
+          "abbr": "ועי'",
+          "expanded_he": "ועיין"
+        },
+        {
+          "char_start": 884,
+          "char_end": 889,
+          "abbr": "ביע\"ד",
+          "expanded_he": "ביערות דבש"
+        },
+        {
+          "char_start": 890,
+          "char_end": 893,
+          "abbr": "ח\"ב",
+          "expanded_he": "חלק ב׳"
+        },
+        {
+          "char_start": 965,
+          "char_end": 969,
+          "abbr": "ועי'",
+          "expanded_he": "ועיין"
+        },
+        {
+          "char_start": 970,
+          "char_end": 974,
+          "abbr": "יש\"מ",
+          "expanded_he": "ישמח משה"
+        },
+        {
+          "char_start": 975,
+          "char_end": 977,
+          "abbr": "פ'",
+          "expanded_he": "פרשת"
+        },
+        {
+          "char_start": 1064,
+          "char_end": 1069,
+          "abbr": "מבחי'",
+          "expanded_he": "מבחינת"
+        },
+        {
+          "char_start": 1111,
+          "char_end": 1116,
+          "abbr": "בבחי'",
+          "expanded_he": "בבחינת"
+        },
+        {
+          "char_start": 1131,
+          "char_end": 1136,
+          "abbr": "עיי\"ש",
+          "expanded_he": "עיין שם"
+        },
+        {
+          "char_start": 1138,
+          "char_end": 1144,
+          "abbr": "ולפי\"ז",
+          "expanded_he": "ולפי זה"
+        },
+        {
+          "char_start": 1155,
+          "char_end": 1160,
+          "abbr": "תקה\"ז",
+          "expanded_he": "תיקוני הזוהר"
+        },
+        {
+          "char_start": 1176,
+          "char_end": 1180,
+          "abbr": "בחי'",
+          "expanded_he": "בחינת"
+        },
+        {
+          "char_start": 1189,
+          "char_end": 1193,
+          "abbr": "בחי'",
+          "expanded_he": "בחינת"
+        },
+        {
+          "char_start": 1194,
+          "char_end": 1198,
+          "abbr": "יו\"ט",
+          "expanded_he": "יום טוב"
+        },
+        {
+          "char_start": 1208,
+          "char_end": 1213,
+          "abbr": "כהנ\"ל",
+          "expanded_he": "כהנזכר לעיל"
+        },
+        {
+          "char_start": 1291,
+          "char_end": 1296,
+          "abbr": "מבחי'",
+          "expanded_he": "מבחינת"
+        },
+        {
+          "char_start": 1297,
+          "char_end": 1301,
+          "abbr": "יו\"ט",
+          "expanded_he": "יום טוב"
+        },
+        {
+          "char_start": 1309,
+          "char_end": 1313,
+          "abbr": "יו\"ט",
+          "expanded_he": "יום טוב"
+        },
+        {
+          "char_start": 1344,
+          "char_end": 1349,
+          "abbr": "מבחי'",
+          "expanded_he": "מבחינת"
+        },
+        {
+          "char_start": 1528,
+          "char_end": 1534,
+          "abbr": "ובבחי'",
+          "expanded_he": "ובבחינת"
+        },
+        {
+          "char_start": 1557,
+          "char_end": 1561,
+          "abbr": "כנ\"ל",
+          "expanded_he": "כמו שנתבאר לעיל"
+        },
+        {
+          "char_start": 1633,
+          "char_end": 1636,
+          "abbr": "ע\"כ",
+          "expanded_he": "עד כאן"
+        },
+        {
+          "char_start": 1638,
+          "char_end": 1644,
+          "abbr": "ולפי\"ז",
+          "expanded_he": "ולפי זה"
+        },
+        {
+          "char_start": 1667,
+          "char_end": 1672,
+          "abbr": "בבחי'",
+          "expanded_he": "בבחינת"
+        },
+        {
+          "char_start": 1701,
+          "char_end": 1706,
+          "abbr": "בבחי'",
+          "expanded_he": "בבחינת"
+        },
+        {
+          "char_start": 1739,
+          "char_end": 1744,
+          "abbr": "בבחי'",
+          "expanded_he": "בבחינת"
+        },
+        {
+          "char_start": 1751,
+          "char_end": 1754,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 1766,
+          "char_end": 1771,
+          "abbr": "בבחי'",
+          "expanded_he": "בבחינת"
+        },
+        {
+          "char_start": 1804,
+          "char_end": 1808,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 1814,
+          "char_end": 1820,
+          "abbr": "דהמע\"ה",
+          "expanded_he": "דהמלך עליו השלום"
+        },
+        {
+          "char_start": 1971,
+          "char_end": 1975,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 2135,
+          "char_end": 2139,
+          "abbr": "כמ\"ש",
+          "expanded_he": "כמו שכתוב"
+        },
+        {
+          "char_start": 2377,
+          "char_end": 2381,
+          "abbr": "כנ\"ל",
+          "expanded_he": "כמו שנתבאר לעיל"
+        }
+      ],
+      "step_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
+      "glosses_he": [
+        {
+          "char_start": 859,
+          "char_end": 877,
+          "phrase_he": "בתי גואי ובתי בראי",
+          "gloss_he": "חדרים פנימיים וחיצוניים בגמרא בחגיגה ומשמש כינוי לשתי מדרגות בעבודת השם"
+        }
+      ],
+      "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 595,
+            "step_he": "שבת כעבודת המוח והנשמה בעונג פנימי ושקט בלא התלהבות חיצונית"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 596,
+            "raw_end": 1425,
+            "step_he": "יום טוב כעבודת הלב בשמחה ובהתלהבות ושתי מעלות הצדיקים"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 1425,
+            "raw_end": 2382,
+            "step_he": "מחלוקת יוסף והשבטים בהנהגת העולם ועצת השבטים שתיבנה לימות המשיח"
+          }
+        ]
+      }
+    },
+    {
+      "seg_index": 4,
+      "sefaria_segment_ref": "Shem MiShmuel, Miketz 1:4",
+      "discourse_role": "tirutz",
+      "resolves_kushya_ids": [],
+      "source_raw": "ולפי האמור יובן דברי המ\"ר אשרי הגבר אשר שם ה' מבטחו זה יוסף ולא פנה אל רהבים ע\"י שאמר לשר המשקים זכרתני והזכרתני ניתוסף לו שתי שנים וכבר כתבו המפורשים והקשו שאיפכא מסתברא, ועוד מה פשעו וחטאו בזה וכי אין אדם רשאי לעשות השתדלות ולהרבות בפצורים ע\"י השתדלנים להוציאו לחירות, ולהנ\"ל דכל עבודת יוסף הי' בבחי' שבת והוא בלי שום פעולה ועשי' באברים החיצונים רק הכל בהעלם והסתר והוא עצמו הוא תכלית בחי' בטחון וכאלו כל מלאכתו עשוי' והעלול פונה רק אל עילתו, וכל הפעולות והשתדלות אצלו הי' נחשב כעין חילול שבת, ועפ\"י מאמרם ז\"ל וסביביו נשערה מאד, וזה שמדייק המדרש אשר שם השם מבטחו זה יוסף שהרי ע\"י שאמר זכרתני וכו' ניתוסף לו שתי שנים, אף שלאדם אחר אין זה חטא כלל, וש\"מ שהוא הי' בוטח בהשם בתכלית האפשר והי' בחי' שבת כנ\"ל:",
+      "source_nikud": "וּלְפִי הָאָמוּר יוּבָן דִּבְרֵי המ\"ר אַשְׁרֵי הַגֶּבֶר אֲשֶׁר שָׂם ה' מִבְטַחוֹ זֶה יוֹסֵף וְלֹא פָנָה אֶל רְהָבִים ע\"י שֶׁאָמַר לְשַׂר הַמַּשְׁקִים זְכַרְתַּנִי וְהִזְכַּרְתַּנִי נִיתְוַסֵּף לוֹ שְׁתֵּי שָׁנִים וּכְבָר כָּתְבוּ הַמְפוֹרָשִׁים וְהִקְשׁוּ שֶׁאִיפְכָּא מִסְתַּבְּרָא, וְעוֹד מַה פָּשְׁעוּ וְחָטְאוּ בָּזֶה וְכִי אֵין אָדָם רַשַּׁאי לַעֲשׂוֹת הִשְׁתַּדְּלוּת וּלְהַרְבּוֹת בְּפִצּוּרִים ע\"י הַשְּׁתַדְּלָנִים לְהוֹצִיאוֹ לְחֵירוּת, ולהנ\"ל דְּכׇל עֲבוֹדַת יוֹסֵף הָיָ' בִּבְחִי' שַׁבָּת וְהוּא בְּלִי שׁוּם פְּעוּלָּה וַעֲשִׂיָּ' בְּאֵבָרִים הַחִיצוֹנִים רַק הַכֹּל בְּהֶעְלֵם וְהַסֵּתֶר וְהוּא עַצְמוֹ הוּא תַּכְלִית בְּחִי' בִּטָּחוֹן וּכְאִלּוּ כׇּל מְלַאכְתּוֹ עֲשׂוּיָ' וְהֶעָלוּל פּוֹנֶה רַק אֶל עִילָּתוֹ, וְכׇל הַפְּעוּלּוֹת וְהִשְׁתַּדְּלוּת אֶצְלוֹ הָיָ' נֶחְשָׁב כְּעֵין חִילּוּל שַׁבָּת, ועפ\"י מַאֲמָרָם ז\"ל וּסְבִיבָיו נִשְׂעֲרָה מְאֹד, וְזֶה שֶׁמְּדַיֵּיק הַמִּדְרָשׁ אֲשֶׁר שָׂם הַשֵּׁם מִבְטַחוֹ זֶה יוֹסֵף שֶׁהֲרֵי ע\"י שֶׁאָמַר זְכַרְתַּנִי וכו' נִיתְוַסֵּף לוֹ שְׁתֵּי שָׁנִים, אַף שֶׁלְּאָדָם אַחֵר אֵין זֶה חֵטְא כְּלָל, וש\"מ שֶׁהוּא הָיָ' בּוֹטֵחַ בְּהַשֵּׁם בְּתַכְלִית הָאֶפְשָׁר וְהָיָ' בְּחִי' שַׁבָּת כנ\"ל:",
+      "rashei_tevos": [
+        {
+          "char_start": 21,
+          "char_end": 25,
+          "abbr": "המ\"ר",
+          "expanded_he": "המדרש רבה"
+        },
+        {
+          "char_start": 77,
+          "char_end": 80,
+          "abbr": "ע\"י",
+          "expanded_he": "על ידי"
+        },
+        {
+          "char_start": 242,
+          "char_end": 245,
+          "abbr": "ע\"י",
+          "expanded_he": "על ידי"
+        },
+        {
+          "char_start": 271,
+          "char_end": 277,
+          "abbr": "ולהנ\"ל",
+          "expanded_he": "ולהנזכר לעיל"
+        },
+        {
+          "char_start": 297,
+          "char_end": 302,
+          "abbr": "בבחי'",
+          "expanded_he": "בבחינת"
+        },
+        {
+          "char_start": 387,
+          "char_end": 391,
+          "abbr": "בחי'",
+          "expanded_he": "בחינת"
+        },
+        {
+          "char_start": 496,
+          "char_end": 501,
+          "abbr": "ועפ\"י",
+          "expanded_he": "ועל פי"
+        },
+        {
+          "char_start": 508,
+          "char_end": 511,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 578,
+          "char_end": 581,
+          "abbr": "ע\"י",
+          "expanded_he": "על ידי"
+        },
+        {
+          "char_start": 594,
+          "char_end": 598,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        },
+        {
+          "char_start": 648,
+          "char_end": 652,
+          "abbr": "וש\"מ",
+          "expanded_he": "ושמע מינה"
+        },
+        {
+          "char_start": 690,
+          "char_end": 694,
+          "abbr": "בחי'",
+          "expanded_he": "בחינת"
+        },
+        {
+          "char_start": 699,
+          "char_end": 703,
+          "abbr": "כנ\"ל",
+          "expanded_he": "כמו שנתבאר לעיל"
+        }
+      ],
+      "step_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו",
+      "glosses_he": [
+        {
+          "char_start": 420,
+          "char_end": 443,
+          "phrase_he": "והעלול פונה רק אל עילתו",
+          "gloss_he": "הנברא המושפע פונה אך ורק אל מקורו וסיבתו הראשונה"
+        }
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-miketz-5671-01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 14,
+        "exact_text": "שנת תרע\"א. מקץ"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית מ״א:א׳–מ״ד:י״ז",
+      "sefaria_ref": "Genesis 41:1-44:17",
+      "sefaria_url": "https://www.sefaria.org/Genesis_41.1-44.17",
+      "canonical_excerpt_he": "וַיְהִ֕י מִקֵּ֖ץ שְׁנָתַ֣יִם יָמִ֑ים וּפַרְעֹ֣ה חֹלֵ֔ם וְהִנֵּ֖ה עֹמֵ֥ד עַל־הַיְאֹֽר׃ וְהִנֵּ֣ה מִן־הַיְאֹ֗ר עֹלֹת֙ שֶׁ֣בַע פָּר֔וֹת יְפ֥וֹת מַרְאֶ֖ה וּבְרִיאֹ֣ת בָּשָׂ֑ר וַתִּרְעֶ֖ינָה בָּאָֽחוּ׃ וְהִנֵּ֞ה שֶׁ֧בַע פָּר֣וֹת אֲחֵר֗וֹת עֹל֤וֹת אַחֲרֵיהֶן֙ מִן־הַיְאֹ֔ר רָע֥וֹת מַרְאֶ֖ה וְדַקּ֣וֹת בָּשָׂ֑ר וַֽתַּעֲמֹ֛דְנָה אֵ֥צֶל הַפָּר֖וֹת עַל־שְׂפַ֥ת הַיְאֹֽר׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-miketz-5671-01-01"
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-miketz-5671-01-04",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 30,
+        "char_end": 56,
+        "exact_text": "הקב\"ה עצתן של שבטים עוד לא"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "בראשית רבה צ״א:א׳",
+      "sefaria_ref": "Bereshit Rabbah 91:1",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_91.1",
+      "canonical_excerpt_he": "וַיַּרְא יַעֲקֹב כִּי יֶשׁ שֶׁבֶר בְּמִצְרָיִם (בראשית מב, א), (תהלים קמו, ה): אַשְׁרֵי שֶׁאֵל יַעֲקֹב בְּעֶזְרוֹ שִׂבְרוֹ עַל ה' אֱלֹהָיו. וַיַּרְא יַעֲקֹב כִּי יֶשׁ שֶׁבֶר בְּמִצְרָיִם, (איוב יב, יד): הֵן יַהֲרוֹס וְלֹא יִבָּנֶה, הָרַס הַקָּדוֹשׁ בָּרוּךְ הוּא עֲצָתָן שֶׁל שְׁבָטִים עוֹד לֹא נִבְנָה, (איוב יב,יד): יִ",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-miketz-5671-01-04"
+      },
+      "quote_spans": [
+        [
+          238,
+          290
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+    },
+    {
+      "citation_id": "cit-miketz-5671-01-08",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 150,
+        "char_end": 177,
+        "exact_text": "הגוף, וע\"כ אין בו מצות שמחה"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "פרי צדיק, חנוכה ט׳:א׳",
+      "sefaria_ref": "Peri Tzadik, Chanukah 9:1",
+      "sefaria_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_9.1",
+      "canonical_excerpt_he": "בגמרא לשנה אחרת קבעום ועשאום ימים טובים בהלל והודאה. והוא שהיו\"ט הוא רק לומר בהם הלל דאיתא (ערכין י:) שבת כו' לא איקרי מועד ר\"ח כו' לא איקדיש בעשיית מלאכה כו' לילה המקודש לחג טעון שירה כו' ופריך והא חנוכה דלא הכי ולא הכי וקאמר ומשני משום ניסא והיינו שע\"י הנס היה בכח כהנים הקדושים לעשות אותם כיו\"ט לענין קריאת הלל אף דלא",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-miketz-5671-01-08"
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pri Tzaddik, Lublin, 1901",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001986677"
+    },
+    {
+      "citation_id": "cit-miketz-5671-01-09",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 596,
+        "char_end": 630,
+        "exact_text": "יפה שעה אחת של קורת רוח בעוה\"ב, אך"
+      },
+      "category": "mishnah_tosefta",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "פרקי אבות ד׳:י״ז",
+      "sefaria_ref": "Pirkei Avot 4:17",
+      "sefaria_url": "https://www.sefaria.org/Pirkei_Avot_4.17",
+      "canonical_excerpt_he": "הוּא הָיָה אוֹמֵר, יָפָה שָׁעָה אַחַת בִּתְשׁוּבָה וּמַעֲשִׂים טוֹבִים בָּעוֹלָם הַזֶּה, מִכָּל חַיֵּי הָעוֹלָם הַבָּא. וְיָפָה שָׁעָה אַחַת שֶׁל קוֹרַת רוּחַ בָּעוֹלָם הַבָּא, מִכָּל חַיֵּי הָעוֹלָם הַזֶּה:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-miketz-5671-01-09"
+      },
+      "quote_spans": [
+        [
+          120,
+          175
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Torat Emet 357",
+      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads"
+    },
+    {
+      "citation_id": "cit-miketz-5671-01-10",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 611,
+        "char_end": 639,
+        "exact_text": "קורת רוח בעוה\"ב, אך יו\"ט הוא"
+      },
+      "category": "mishnah_tosefta",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "יין לבנון על אבות א׳:ג׳:ג׳",
+      "sefaria_ref": "Yein Levanon on Avot 1:3:3",
+      "sefaria_url": "https://www.sefaria.org/Yein_Levanon_on_Avot_1.3.3",
+      "canonical_excerpt_he": "כוונה לשם שמים בעבודת ה' \"אל תהיו\", רישא משום על התורה קתני לה. שהרוצה לעבוד את ה' ולעשות מצוותיו, צריך שיהיה בו תורה לדעת את ה' ודרכיו כפי כחו, ואז יעבדהו באמת. אבל מי שאין בו תורה וחכמה, אין עבודתו נכונה, ולפעמים אינה נחשבת לכלום. והיינו אם מכוין בעבודתו שבעבורה ייטיב לו, וכל אשר לו ירבה, אין זו עבודה, וכדקתני \"אל תה",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-miketz-5671-01-10"
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Yein_Levanon_on_Avot_1.3.3"
+    },
+    {
+      "citation_id": "cit-miketz-5671-01-11",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 1597,
+        "char_end": 1632,
+        "exact_text": "אתם הגוף ואני הראש תבואתה לראש יוסף"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה ק׳",
+      "sefaria_ref": "Bereshit Rabbah 100",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_100",
+      "canonical_excerpt_he": "דְּעוּ כִּי ה' הוּא הָאֱלֹהִים (תהלים ק, ג), רַבִּי יְהוּדָה בַּר סִימוֹן וְרַבִּי אַחָא, רַבִּי יְהוּדָה בַּר סִימוֹן אָמַר דְּעוּ כִּי ה' הוּא הָאֱלֹהִים הוּא עָשָׂנוּ וְלֹא אֲנַחְנוּ בָּרָאנוּ אֶת נַפְשֵׁנוּ, לֹא כְפַרְעֹה שֶׁאָמַר (יחזקאל כט, ג): לִי יְאֹרִי וַאֲנִי עֲשִׂיתִינִי. וְרַבִּי אַחָא אָמַר דְּעוּ כִּי ה'",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-miketz-5671-01-11"
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+    },
+    {
+      "citation_id": "cit-miketz-5671-01-12",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 2140,
+        "char_end": 2171,
+        "exact_text": "ונגלה כבוד ה' וראו כל בשר יחדיו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ישעיהו מ׳:ה׳",
+      "sefaria_ref": "Isaiah 40:5",
+      "sefaria_url": "https://www.sefaria.org/Isaiah_40.5",
+      "canonical_excerpt_he": "וְנִגְלָ֖ה כְּב֣וֹד יְהֹוָ֑ה וְרָא֤וּ כׇל־בָּשָׂר֙ יַחְדָּ֔ו כִּ֛י פִּ֥י יְהֹוָ֖ה דִּבֵּֽר׃ {פ}",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-miketz-5671-01-12"
+      },
+      "quote_spans": [
+        [
+          0,
+          60
+        ]
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-miketz-5671-01-02",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 26,
+        "char_end": 51,
+        "exact_text": "אשרי הגבר אשר שם ה' מבטחו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים מ׳:ה׳",
+      "sefaria_ref": "Psalms 40:5",
+      "sefaria_url": "https://www.sefaria.org/Psalms_40.5",
+      "canonical_excerpt_he": "אַ֥שְֽׁרֵי־הַגֶּ֗בֶר אֲשֶׁר־שָׂ֣ם יְ֭הֹוָה מִבְטַח֑וֹ וְֽלֹא־פָנָ֥ה אֶל־רְ֝הָבִ֗ים וְשָׂטֵ֥י כָזָֽב׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-miketz-5671-01-02"
+      },
+      "quote_spans": [
+        [
+          0,
+          53
+        ]
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-miketz-5671-01-14",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 31,
+        "char_end": 70,
+        "exact_text": "הגבר אשר שם ה' מבטחו זה יוסף ולא פנה אל"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "מאור ושמש, מקץ א׳",
+      "sefaria_ref": "Maor VaShemesh, Miketz 1",
+      "sefaria_url": "https://www.sefaria.org/Maor_VaShemesh,_Miketz_1",
+      "canonical_excerpt_he": "ויהי מקץ שנתים ימים כו' במדרש רבה אשרי הגבר אשר שם ה' מבטחו זה יוסף ולא פנה אל רהבים ושטי כזב בשביל שאמר זכרתני והזכרתני ניתוסף לו שתי שנים המדרש הלז פליאה וכולם קמאי דקמאי צווחי על המדרש הלז לפרשו כי היכן הי' בטחונו בהש\"ית כיון שסמך עצמו על שר המשקים ועי\"ז נענש וניתוסף לו שתי שנים כמאמר המדרש הנ\"ל והאיך שייך לומר אשרי",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-miketz-5671-01-14"
+      },
+      "quote_spans": [
+        [
+          39,
+          75
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Maor Vashemesh, Breslau, 1842",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001799135"
+    },
+    {
+      "citation_id": "cit-miketz-5671-01-16",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 64,
+        "char_end": 89,
+        "exact_text": "פנה אל רהבים ע\"י שאמר לשר"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה פ״ט:ג׳",
+      "sefaria_ref": "Bereshit Rabbah 89:3",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_89.3",
+      "canonical_excerpt_he": "אַשְׁרֵי הַגֶּבֶר אֲשֶׁר שָׂם ה' מִבְטַחוֹ (תהלים מ, ה), זֶה יוֹסֵף. (תהלים מ, ה): וְלֹא פָנָה אֶל רְהָבִים, עַל יְדֵי שֶׁאָמַר לְשַׂר הַמַּשְׁקִים (בראשית מ, יד): זְכַרְתַּנִּי וְהִזְכַּרְתַּנִּי, נִתּוֹסַף לוֹ שְׁתֵּי שָׁנִים. אַשְׁרֵי הַגֶּבֶר אֲשֶׁר שָׂם ה' מִבְטַחוֹ, רַבִּי יוּדָן אָמַר הָמוֹן רִבֵּי רַבְרְבַיָא ש",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-miketz-5671-01-16"
+      },
+      "quote_spans": [
+        [
+          89,
+          134
+        ]
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-miketz-5671-01-15",
+          "sefaria_ref": "Peri Tzadik, Miketz 2:1",
+          "display_he": "פרי צדיק, מקץ ב׳:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+    },
+    {
+      "citation_id": "cit-miketz-5671-01-17",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 71,
+        "char_end": 103,
+        "exact_text": "רהבים ע\"י שאמר לשר המשקים זכרתני"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "הגיונות אל עמי, חלק ב, מקץ נ״א:ח׳",
+      "sefaria_ref": "Hegyonot El Ami, Volume II, Miketz 51:8",
+      "sefaria_url": "https://www.sefaria.org/Hegyonot_El_Ami,_Volume_II,_Miketz_51.8",
+      "canonical_excerpt_he": "״אשרי הגבר אשר שם ד׳ מבטחו זה יוסף, ולא פנה אל רהבים על ידי שאמר לשר המשקים זכרתני והזכרתני נתוסף לו שתי שנים״ (בראשית רבה פפ״ט, ג).",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-miketz-5671-01-17"
+      },
+      "quote_spans": [
+        [
+          47,
+          82
+        ]
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-miketz-5671-01-15",
+          "sefaria_ref": "Peri Tzadik, Miketz 2:1",
+          "display_he": "פרי צדיק, מקץ ב׳:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Hegyonot_El_Ami,_Volume_II,_Miketz_51.8"
+    },
+    {
+      "citation_id": "cit-miketz-5671-01-15",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 55,
+        "char_end": 119,
+        "exact_text": "יוסף ולא פנה אל רהבים ע\"י שאמר לשר המשקים זכרתני והזכרתני ניתוסף"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "פרי צדיק, מקץ ב׳:א׳",
+      "sefaria_ref": "Peri Tzadik, Miketz 2:1",
+      "sefaria_url": "https://www.sefaria.org/Peri_Tzadik,_Miketz_2.1",
+      "canonical_excerpt_he": "ויהי מקץ שנתים ימים בזוה\"ק (קצג ב) ר\"א פתח חי ה' וברוך צורי וגו' וברוך צורי דא הוא דכ' ברוך ה' צורי כו' ת\"ח כד\"א ברוך אדני יום יום ברוך אדני באל\"ף דל\"ת נו\"ן יו\"ד כו' יום יום אלו שנתים ימים. דהנה השם אדני מורה על תוקף התגלות היראה כמש\"נ ואם אדונים אני איה מוראי. ויראת שמים הוא בחי' תשובה לתקן העבר כמו שאמרנו כ\"פ. ומזה ב",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-miketz-5671-01-15"
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-miketz-5671-01-16",
+          "sefaria_ref": "Bereshit Rabbah 89:3",
+          "display_he": "בראשית רבה פ״ט:ג׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-miketz-5671-01-17",
+          "sefaria_ref": "Hegyonot El Ami, Volume II, Miketz 51:8",
+          "display_he": "הגיונות אל עמי, חלק ב, מקץ נ״א:ח׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pri Tzaddik, Lublin, 1901",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001986677"
+    },
+    {
+      "citation_id": "cit-miketz-5671-01-18",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 90,
+        "char_end": 126,
+        "exact_text": "המשקים זכרתני והזכרתני ניתוסף לו שתי"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "משך חכמה ג׳",
+      "sefaria_ref": "Meshekh Chokhmah, Miketz 3",
+      "sefaria_url": "https://www.sefaria.org/Meshekh_Chokhmah,_Miketz_3",
+      "canonical_excerpt_he": "במדרש ודבר שפתים אך למחסור ע\"י שאמר לשר המשקים זכרתני והזכרתני ניתוסף לו שתי שנים שנאמר ויהי מקץ כו' כוונתו דהתורה מספרת לנו דרכי ההנהגה העליונה אשר סבבה בהשגחה אשר יהיה אצל שר הטבחים וילמוד דרכי המלכות למען יוכל היות שר ושליט במדינה כזו אשר היתה מושלת בכיפה וברום מעלת החכמה והשכלה חרטומים וקוסמים וכאשר ישב בבית האסורי",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-miketz-5671-01-18"
+      },
+      "quote_spans": [
+        [
+          40,
+          76
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Meshekh_Chokhmah,_Miketz_3"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-miketz-5671-01-01",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "עצתן של שבטים עוד לא נבנית",
+      "target_work": {
+        "sefer_he": "שם משמואל",
+        "author_he": "רבי שמואל בורנשטיין מסוכטשוב",
+        "intellectual_stream": "intra_shem_mishmuel",
+        "stream_label_he": "שם משמואל במקומות אחרים",
+        "court_id": "sochatchov",
+        "reliability": "primary"
+      },
+      "display_ref_he": "שם משמואל, מקץ ד׳:י״ז",
+      "sefaria_ref": "Shem MiShmuel, Miketz 4:17",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_4.17",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "במדרש הן יהרוס ולא יבנה משהרס הקב\"ה עצתן של שבטים עוד לא נבנה, וכבר דקדקנו מלשון עוד לא נבנה ולא אמרו שוב לא יבנה, שמשמעה שעתידה עוד להבנות, ויש להבין מה זה, וגם מהו הלשון עצתן של שבטים איזה עצה הי' שם, ובודאי לא קאי על גוף המכירה שיהי' עבד במצרים, שזה אין לומר שעתיד להבנות: ונראה לפרש דהנה בש\"ס סוטה (יוד:) יוסף שקידש ש\"ש בסתר זכה והוסיפו לו אות אחת משמו של הקב\"ה דכתיב עדות ביהוסף שמו, יהודה שקידש ש\"ש בפרהסיא זכה ונקרא כולו על שמו של הקב\"ה, פירוש, דהנה ידוע דה\"א אחרונה שבשם הוי' ב\"ה מורה על מדת מלכותו יתברך שהוא התגלות כבוד ה', וע\"כ יוסף שמדתו הכל בהצנע, נזדמן לידו כמדתו קידוש שם שמים בסתר, וע\"כ אין בו אלא שלש אותיות ראשונות שבשם הוי' ב\"ה בלי ה\"א אחרונה, אבל יהודה קידש ש\"ש בפרהסיא נקרא כולו על שם של הקב\"ה עם ה\"א האחרונה המורה על התגלות כבוד ה':",
+      "relationship_type": "self_cross_reference",
+      "footnote_he": "במאמר מקביל משווה השם משמואל את מידת ההסתר של יוסף למול ההתגלות של יהודה ומבאר את בניין העצה לעתיד.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-miketz-5671-01-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 5,
+          "pedagogical_value": 3,
+          "total": 10
+        },
+        "blind_target_thesis_he": "שם משמואל מיישב את אותן שאלות בביאור עבודת יוסף שבסתר מול עבודת יהודה שבפרהסיה."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL01",
+      "guiding_question_he": "כיצד מתבאר הקשר שבין קידוש השם בסתר של יוסף ללשון המדרש שעצת השבטים עתידה להיבנות?"
+    },
+    {
+      "parallel_id": "par-miketz-5671-01-02",
+      "tier": "iyun",
+      "seg_index": 4,
+      "dibur_hamatchil_he": "אשרי הגבר אשר שם ה׳ מבטחו",
+      "target_work": {
+        "sefer_he": "בעל שם טוב על התורה",
+        "author_he": "ראשונים / קבלה",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית וחב\"ד",
+        "court_id": "besht_maggid",
+        "reliability": "oral_tradition"
+      },
+      "display_ref_he": "בעל שם טוב, מקץ ב׳:א׳",
+      "sefaria_ref": "Ba'al Shem Tov, Miketz 2:1",
+      "sefaria_url": "https://www.sefaria.org/Ba%27al_Shem_Tov%2C_Miketz_2.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "במדרש (רבתי פרשה פ\"ט סי' ג') אשרי הגבר אשר שם ה' מבטחו (תהלים מ') זה יוסף וכו', אמר אדוני אבי זקיני זללה\"ה על פסוק (ירמיה י\"ז) ברוך הגבר אשר יבטח בה' והיה ה' מבטחו, וזה תוכן דבריו, כי יש בוטח ומבטיח ומובטח, בוטח היינו אותו אדם שהוא בוטח, ומבטיח היינו אותו שהוא מבטיח, ומובטח היינו אותו עילה שעל ידה הוא בטוח לבא לאותו הדבר, והוא דרך משל, השם יתברך הוא המבטיח לאדם שיתן לו כל צרכו ודי מחסורו כשילך בדרכיו, והאדם הוא הבוטח בזה, ומובטח היינו שאף שהוא בוטח שהשם יתברך יזמין לו בוודאי פרנסתו, מכל מקום צריך עילה לזה, שיהיה הסיבה מאת השם יתברך, שעל ידה יתפרנס, או שהוא משא ומתן או שאר דבר, ואדם כזה עדיין לא הגיע לאמונה העקריית, כי העיקר להאמין בה' שהוא לבדו הוא ואין בלתו, ושאינו צריך לשום עילה וסיבה, שעל ידה ימשוך לו פרנסתו, כי הוא, יתברך שמו עילת כל העילות וסיבת כל הסיבות, ואפילו כשלא יעשה שום עילה ומשא ומתן ושום הכנה...",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "תורת הבעל שם טוב מבחינה בין בוטח ומובטח ומבארת כי האמונה העיקרית אינה נזקקת לשום עילה וסיבה טבעית.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-miketz-5671-01-02",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 3,
+          "total": 9
+        },
+        "blind_target_thesis_he": "הבעל שם טוב מבאר על מדרש זה שהאמונה העיקרית היא ביטחון בהשם ללא תלות בסיבה טבעית."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Baal Shem Tov. Lodz, 1938",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001944944",
+      "shared_anchors": [
+        "Bereshit Rabbah 89:3",
+        "Psalms 40",
+        "Psalms 40:5"
+      ],
+      "guiding_question_he": "מה מבחין בין אדם הבוטח בה׳ מתוך הזדקקות לסיבה חיצונית לבין מדרגת הביטחון המוחלטת שנתבעה מיוסף?"
+    },
+    {
+      "parallel_id": "par-miketz-5671-01-03",
+      "tier": "iyun",
+      "seg_index": 4,
+      "dibur_hamatchil_he": "יוסף הוא בחינת שבת",
+      "target_work": {
+        "sefer_he": "שפת אמת",
+        "author_he": "רבי יהודה אריה לייב אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק, פשיסחא וגור",
+        "court_id": "gur",
+        "reliability": "primary"
+      },
+      "display_ref_he": "שפת אמת, בראשית, וישב כ״ה:ג׳",
+      "sefaria_ref": "Sefat Emet, Genesis, Vayeshev 25:3",
+      "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_25.3",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "והנה אנחנו מאלמים אלומים בתוך השדה. כבר כתבנו במ\"א כי הוא בירור הנצוצות קדושות שנתערבו והוא מ\"ש במד' כינוסו וכינוס בניו הצילו מיד עשו ואלופיו. ועשו נקרא איש שדה. ורמז במסורה והנה אנחנו מאלמים. והנה אנחנו בקדש כו' אצל מלך אדום. כי הנה עיקר המלאכות הם בשדה חרישה זריעה קצירה בצירה דישה. וזה הרמז בית עשו לקש. דכ' הידים ידי עשו. והקש הוא יד לאוכל שהשפע מתלבש בטבע וגשמיות. ובאמת כל זה הי' אחר חטא הראשון כמ\"ש וקוץ ודרדר תצמיח כו' את עשב השדה. שהמאכל צריך לבוא ע\"י מוץ ותבן. והאדם צריך לברר זה התערובות. וזה הבירור הוא בימי המעשה. ובשבת נאסרו כל אלה המלאכות. ויוסף הוא בחי' שבת כדאיתא במדרשים והוא למעלה מתערובות הנ\"ל. וכמ\"ש בית יעקב אש יוסף להבה כו'. א\"כ אין הקש שולט שם ביעקב ויוסף. ואיתא תולדות יעקב יוסף שהי' דומה ליעקב כו' כי הנה יעקב הוא כלל כל הג' אבות. כי אברהם ויצחק הם כל אחד מדה בפ\"ע אבל יעקב כתיב בי' יושב אהלים...",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "השפת אמת מבאר כי יוסף הוא בחינת שבת שלמעלה מן התערובות וההתלבשות בטבע וממילא אינו שייך להשתדלות חולין.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-miketz-5671-01-03",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 3,
+          "total": 9
+        },
+        "blind_target_thesis_he": "השפת אמת מבאר כי יוסף הוא בחינת שבת שלמעלה ממלאכות הבירור והתלבשות השפע בטבע."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213",
+      "shared_anchors": [
+        "Genesis 41:1-44:17"
+      ],
+      "guiding_question_he": "כיצד מאיר זיהוי יוסף עם בחינת שבת שלמעלה מבירורי היצירה והמלאכה את פשר קפידת הביטחון בו?"
+    },
+    {
+      "parallel_id": "par-miketz-5671-01-04",
+      "tier": "iyun",
+      "seg_index": 4,
+      "dibur_hamatchil_he": "נתוסף לו שתי שנים",
+      "target_work": {
+        "sefer_he": "פרי צדיק",
+        "author_he": "רבי צדוק הכהן מלובלין",
+        "intellectual_stream": "izhbitz_radzin_lublin",
+        "stream_label_he": "איזביצה, ראדזין ולובלין",
+        "court_id": "lublin_kozhnitz",
+        "reliability": "primary"
+      },
+      "display_ref_he": "פרי צדיק, מקץ א׳:א׳",
+      "sefaria_ref": "Peri Tzadik, Miketz 1:1",
+      "sefaria_url": "https://www.sefaria.org/Peri_Tzadik,_Miketz_1.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "...אפל וצלמות נעקר יצה\"ר מן העולם אין אופל וצלמות בעולם ד\"א קץ שם לחשך זמן נתן ליוסף כמה שנים יעשה באפלה כו'. הענין שמקודם היה יוסף בבור עשר שנים (כמ\"ש שמו\"ר פ' ז) ובכ\"מ מספר עשר מורה על מספר שלם ע\"ס. והיינו שתיקן בחינתו בכל העשר מדות. ואח\"כ הי' עוד ב' שנים ואמרו בב\"ר ע\"י שאמר לשר המשקים זכרתני והזכרתני נתוסף לו ב' שנים. ובודאי לא בטח יוסף ח\"ו בשר המשקים והרי דרשו אשרי הגבר אשר שם ה' מבטחו זה יוסף. רק מפני שראה ברוה\"ק שישועתו עתידה לבא ע\"י שר המשקים וכמו שהיה באמת בסוף ע\"כ א\"ל כי אם זכרתני וגו'. אך זהו עוד נגיעה לעצמו וזהו בא ע\"י עטיו של נחש שהכניס באדם להרגיש הנאת הגוף וזה נחשב למדרגת יוסף הצדיק לחטא שבאמת לפי מדתו היה לו להניח להש\"י שבודאי יגמור בעדו לטובה בלא השתדלותו ואי' (שבת נה:) ד' מתו בעטיו של נחש כו' וכולהו גמרא לבר מישי אבי דוד דמפרש ביה קרא דכ' בת נחש וכו' בת מי שמת בעטיו של נחש כו' וקרי ליה נחש והוא...",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "הפרי צדיק מבאר שיוסף ראה שתיצא ישועתו משר המשקים אך לפי רום מדרגתו נדרש להניח הדבר לה׳ בלי השתדלות כלל.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-miketz-5671-01-04",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 3,
+          "total": 9
+        },
+        "blind_target_thesis_he": "הפרי צדיק מבאר שלמדרגתו של יוסף נחשבה פנייתו לשר המשקים לחטא אף שהייתה השתדלות מותרת."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pri Tzaddik, Lublin, 1901",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001986677",
+      "shared_anchors": [
+        "Genesis 41:1",
+        "Psalms 40:5"
+      ],
+      "guiding_question_he": "מדוע נחשבה פנייתו של יוסף לשר המשקים מתוך רוח הקודש כפגם זעיר של נגיעה עצמית במדרגתו?"
+    },
+    {
+      "parallel_id": "par-miketz-5671-01-05",
+      "tier": "ayen_od",
+      "seg_index": 4,
+      "dibur_hamatchil_he": "ודבר שפתים אך למחסור",
+      "target_work": {
+        "sefer_he": "בראשית רבה",
+        "author_he": "בראשית רבה",
+        "intellectual_stream": "parshanut_aggadah",
+        "stream_label_he": "פרשנות המקרא ואגדתא",
+        "reliability": "primary"
+      },
+      "display_ref_he": "בראשית רבה פ״ט:ב׳",
+      "sefaria_ref": "Bereshit Rabbah 89:2",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_89.2",
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "target_excerpt_he": "וַיְהִי מִקֵּץ שְׁנָתַיִם יָמִים, (משלי יד, כג): בְּכָל עֶצֶב יִהְיֶה מוֹתָר וּדְבַר שְׂפָתַיִם אַךְ לְמַחְסוֹר, אָמַר רַבִּי שִׁמְעוֹן בַּר אַבָּא כְּגוֹן בֵּין שׁוֹתֶה חַמִּין לְשׁוֹתֶה צוֹנֵן. וּדְבַר שְׂפָתַיִם אַךְ לְמַחְסוֹר, מְלַקֵּט עֲצָמוֹת אֶחָד בְּצִיפּוֹרִין וְאִית דְּאָמְרֵי רַבִּי שִׁמְעוֹן בַּר אַבָּא הֲוָה וּבְשָׁעָה שֶׁהָיָה רוֹאֶה עֲצָמוֹת שְׁחוֹרוֹת הָיָה אוֹמֵר אֵלּוּ שֶׁל שׁוֹתֵי מַיִם. אֲדֻמּוֹת, אוֹמֵר אֵלּוּ שֶׁל שׁוֹתֵי יַיִן. לְבָנוֹת, אֵלּוּ שֶׁל שׁוֹתֵי מַיִם חַמִּין. דָּבָר אַחֵר, בְּכָל עֶצֶב יִהְיֶה מוֹתָר, כָּל דָּבָר שֶׁנִּצְטַעֵר יוֹסֵף עִם אֲדוֹנָתוֹ הָיָה לוֹ יִתְרוֹן מִמֶּנָּה, לָמָּה שֶׁנָּטַל אֶת בִּתָּה. וּדְבַר שְׂפָתַיִם אַךְ לְמַחְסוֹר, עַל יְדֵי שֶׁאָמַר לְשַׂר הַמַּשְׁקִים (בראשית מ, יד): זְכַרְתַּנִּי וְהִזְכַּרְתַּנִּי, נִתּוֹסַף לוֹ שְׁתֵּי שָׁנִים,...",
+      "relationship_type": "lineage_root",
+      "footnote_he": "המדרש דורש את הפסוק במשלי על דיבורו של יוסף אל שר המשקים שגרם לתוספת שתי שנות מאסר.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-miketz-5671-01-05",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "בראשית רבה דורש על מקץ שנתיים שבקשת יוסף זכרתני משר המשקים הוסיפה לו שתי שנים."
+      },
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "shared_anchors": [
+        "Bereshit Rabbah 89:3",
+        "Shem MiShmuel, Miketz 12:2"
+      ],
+      "one_line_note_he": "מקור דברי חז״ל במדרש על תוספת שתי השנים ליוסף בעקבות בקשתו משר המשקים"
+    },
+    {
+      "parallel_id": "par-miketz-5671-01-06",
+      "tier": "ayen_od",
+      "seg_index": 4,
+      "dibur_hamatchil_he": "לסמוך על הנס להציל עצמו",
+      "target_work": {
+        "sefer_he": "קונטרס חיבה יתירה",
+        "author_he": "ראשונים / קבלה",
+        "intellectual_stream": "lomdus_halacha",
+        "stream_label_he": "למדנות והלכה",
+        "reliability": "primary"
+      },
+      "display_ref_he": "קונטרס חיבה יתירה מ׳:י״ד:ב׳",
+      "sefaria_ref": "Chibbah Yeteirah on Torah, Genesis 40:14:2",
+      "sefaria_url": "https://www.sefaria.org/Chibbah_Yeteirah_on_Torah%2C_Genesis_40.14.2",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "(תוספת חיבה) בבראשית רבה (פט) דרשו מתהלים (מ) אשרי הגבר אשר שם ה' מבטחו זהו יוסף ולא פנה אל רהבים ושטי כזב, על ידי שאמר לשר המשקים זכרתני והזכרתני נתוספו לו ב' שנים עכ\"ל. ורבנו בחיי פרש שמפני שיוסף נהג לסמוך על ה' לא היה לו לבקש עזרה מבשר ודם וכעין כל דקפיד קפדי בהדיה, ויש לפרש כן וגם פה לא עשיתי מאומה פי' לא פעלתי להציל את עצמי כי כאשר שמו אתי בבור, ולכן כיון שמקודם סמך על ה' למה עתה שבק מהימנותיה. ולי נראה שגם לדעת המדרש לא הותר לסמוך על הנס אלא כדי להציל את עצמו בלבד אבל לא כדי להציל אחרים, ולכן אברהם (טו) האמן בה' אבל נלחם במלכים להציל את לוט, ויעקב השתדל עם המקלות כדי לפרנס את בני ביתו וכמו שאמר (ל) מתי אעשה גם אני לביתי, ויוסף עצמו צבר בר להאכיל את מצרים ורק כשהיה בגפו לגמרי הותר לו לשים מבטחו בה' לגמרי. וברש\"י סוף פרשת וישב פרש ולא פנה אל רהבים שלא היה ליוסף לסמוך על מצרים הקרוים רהב, ומאי שנא מאברהם...",
+      "relationship_type": "halachic_bridge",
+      "footnote_he": "בקונטרס חיבה יתירה מתרץ מדוע אסור לסמוך על הנס לצורך אחרים אך יוסף בגפו נתבע לביטחון גמור.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-miketz-5671-01-06",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "חיבה יתירה דן במדרש תוספת השנתיים ומביא תירוצים מדוע נאסר על יוסף לבקש עזרה."
+      },
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Chibbah_Yeteirah_on_Torah%2C_Genesis_40.14.2",
+      "shared_anchors": [
+        "Bereshit Rabbah 89:3",
+        "Psalms 40:5"
+      ],
+      "one_line_note_he": "הגדרה למדנית להבחנה בין הצלת עצמו בגפו לבין חובת ההשתדלות עבור אחרים בביטחון"
+    },
+    {
+      "parallel_id": "par-miketz-5671-01-07",
+      "tier": "ayen_od",
+      "seg_index": 4,
+      "dibur_hamatchil_he": "אשר שם ה׳ מבטחו ולא פנה אל רהבים",
+      "target_work": {
+        "sefer_he": "כלי יקר",
+        "author_he": "רבי שלמה אפרים מלונטשיץ",
+        "intellectual_stream": "parshanut_aggadah",
+        "stream_label_he": "פרשנות המקרא ואגדתא",
+        "reliability": "primary"
+      },
+      "display_ref_he": "כלי יקר על בראשית מ״א:א׳:א׳",
+      "sefaria_ref": "Kli Yakar on Genesis 41:1:1",
+      "sefaria_url": "https://www.sefaria.org/Kli_Yakar_on_Genesis_41.1.1",
+      "source_provider": "sefaria",
+      "source_license": "CC0",
+      "target_excerpt_he": "וַיְהִי מִקֵּץ שְׁנָתַיִם יָמִים. לְפִי שֶׁלֹּא פֹּרַשׁ בַּמִּקְרָא מָתַי הִתְחִילוּ שְׁתֵּי שָׁנִים אֵלּוּ, עַל כֵּן אָמְרוּ רז״ל (בראשית רבה פ״ט ב) שֶׁשְּׁתֵּי שָׁנִים אֵלּוּ הֻזְקַק לִהְיוֹת אָסוּר בְּבֵית הַסֹּהַר יוֹתֵר מִן הַנִּגְזָר עָלָיו, מִפְּנֵי שֶׁתָּלָה בִּטְחוֹנוֹ בְּשַׂר הַמַּשְׁקִים, שֶׁנֶּאֱמַר (תהלים מ, ה) ״אַשְׁרֵי הַגֶּבֶר אֲשֶׁר שָׂם ה׳ מִבְטַחוֹ וְלֹא פָנָה אֶל רְהָבִים״, אֵלּוּ הַמִּצְרִים שֶׁנִּקְרְאוּ ״רַהַב״. וְיֵשׁ לְהַקְשׁוֹת, מַה זֶּה שֶׁאָמַר ״אֲשֶׁר שָׂם ה׳ מִבְטַחוֹ״? הֲוָה לֵיהּ לְמֵימַר ״אֲשֶׁר שָׂם בַּה׳ מִבְטַחוֹ״, כְּמוֹ שֶׁכָּתוּב (ירמיה י״ז, ז) ״בָּרוּךְ הַגֶּבֶר אֲשֶׁר יִבְטַח בַּה׳ וְהָיָה ה׳ מִבְטַחוֹ״. וּמִלְּבַד הַכֶּפֶל שֶׁבְּפָסוּק זֶה, צָרִיךְ הַלָּשׁוֹן גַּם כֵּן תִּקּוּן בְּמַה שֶּׁכָּתוּב ״וְהָיָה ה׳ מִבְטַחוֹ״. וְעוֹד קָשֶׁה, לָמָּה קָרָא לַמִּצְרִים...",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "הכלי יקר מדייק בלשון שם ה׳ מבטחו שיוסף נדרש לשים את הקב״ה עצמו למבטחו ולא להישען על המצרים.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-miketz-5671-01-07",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "הכלי יקר מביא את המדרש על תוספת השנתיים ליוסף ומדייק בלשון הפסוק אשרי הגבר."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/",
+      "shared_anchors": [
+        "Genesis 41:1",
+        "Psalms 40:5"
+      ],
+      "one_line_note_he": "דיוק הכלי יקר בלשון הפסוק אצל יוסף לעומת פנייתו אל המצרים שנקראו רהב"
+    },
+    {
+      "parallel_id": "par-miketz-5671-01-08",
+      "tier": "ayen_od",
+      "seg_index": 4,
+      "dibur_hamatchil_he": "בלעדי אלקים",
+      "target_work": {
+        "sefer_he": "אגרא דכלה",
+        "author_he": "ראשונים / קבלה",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית וחב\"ד",
+        "court_id": "galicia_hungary",
+        "reliability": "primary"
+      },
+      "display_ref_he": "אגרא דכלה, מקץ ז׳",
+      "sefaria_ref": "Agra DeKala, Miketz 7",
+      "sefaria_url": "https://www.sefaria.org/Agra_DeKala%2C_Miketz_7",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "ויען יוסף את פרעה לאמר בלעדי אלקים וכו' (בראשית מא טז). בלעדי ב' במסורה. דין. ואידך בישעיה (מה ו) כי אפס בלעד\"י אני י\"י. נ\"ל לרמז דודאי יוסף כיון בשם הויה רק לפרעה, לא רצה להזכיר את השם הנכבד וגם שאסור לאומרו, על כן אמר השם אלקים וכיון בשם הויה. ויומתק הדבר כי הנה דרשו (ב\"ר פפ\"ט ג') על יוסף אשרי הגבר אשר שם י\"י מבטחו ולא פנה אל רהבים וכו' (תהלים מ ה), היינו שיוסף חטא בזה על ששם מבטחו על שר משקים, על כן נשתהה עוד ב' שנים. והנה לכאורה מהו החטא, הלא מותר להלביש כל הענינים בטבע. אבל הוא הצדיק אשר שם הויה מבטחו, אין צריך להלביש כלל בטבע כי הטבע הוא על ידי הנהגת שם אלקים כנודע, ואם כן כיון שנענש יוסף על זה למה לא הזכיר שם הויה, הנה רמיזת המסורה שבאמת כיון אליו רק לפרעה לא הזכיר:",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "האגרא דכלה מקשר בין דרגת הביטחון של הצדיק שלמעלה מן הטבע לבין כוונת יוסף בשם הוי״ה.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-miketz-5671-01-08",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 3,
+          "total": 9
+        },
+        "blind_target_thesis_he": "אגרא דכלה מקשה מדוע נענש יוסף על השתדלות ומבאר שצדיק בדרגתו אינו מתלבש בטבע."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Agra DeKala, Brooklyn, N.Y., 1993",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001250814/NLI",
+      "shared_anchors": [
+        "Bereshit Rabbah 89:3",
+        "Psalms 40:5"
+      ],
+      "one_line_note_he": "הסבר האגרא דכלה מדוע צדיק שבחינתו שם הוי״ה אינו צריך להלביש ענייניו בהנהגת הטבע"
+    }
+  ],
+  "theme_memberships": []
+}

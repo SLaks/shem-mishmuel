@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "dataset_stage": "pilot_sections",
-  "generated_at": "2026-12-07T12:57:45.658084+00:00",
+  "generated_at": "2026-12-07T23:39:25.306449+00:00",
   "work": {
     "title_he": "שם משמואל",
     "author_he": "רבי שמואל בורנשטיין מסוכטשוב (בעל ה'שם משמואל')",
@@ -24,14 +24,14 @@
         "license_summary_en": "Base corpus (Shem MiShmuel first Piotrkow print, Public Domain) and cited texts retain each Sefaria source edition's open license (Public Domain, CC0, CC-BY, CC-BY-SA, CC-BY-NC).",
         "license_url": "https://www.sefaria.org/terms",
         "attribution_url": "https://www.sefaria.org/",
-        "item_count": 2927,
+        "item_count": 3589,
         "license_breakdown": {
-          "CC-BY": 64,
-          "CC-BY-NC": 795,
-          "CC-BY-SA": 1013,
-          "CC0": 82,
-          "Public Domain": 743,
-          "See Sefaria Source Edition": 230
+          "CC-BY": 69,
+          "CC-BY-NC": 900,
+          "CC-BY-SA": 1141,
+          "CC0": 100,
+          "Public Domain": 962,
+          "See Sefaria Source Edition": 417
         }
       },
       {
@@ -42,9 +42,9 @@
         "license_summary_en": "Classical source texts are in the Public Domain; community transcriptions, formatting, and templates on Hebrew Wikisource are licensed under CC BY-SA 4.0.",
         "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
         "attribution_url": "https://he.wikisource.org/",
-        "item_count": 6,
+        "item_count": 7,
         "license_breakdown": {
-          "CC BY-SA 4.0 / Public Domain": 6
+          "CC BY-SA 4.0 / Public Domain": 7
         }
       },
       {
@@ -81,10 +81,10 @@
         "license_summary_en": "Texts sourced via Otzaria preserve their upstream origin license (Dicta CC BY-SA 4.0, National Library of Israel Public Domain, Wikisource CC BY-SA 4.0, or CC BY-NC-SA 4.0).",
         "license_url": "https://github.com/Otzaria/otzaria-library",
         "attribution_url": "https://github.com/Otzaria/otzaria-library",
-        "item_count": 15,
+        "item_count": 30,
         "license_breakdown": {
-          "CC BY-SA 4.0": 3,
-          "Otzaria Open Library (Source Licenses / CC BY-NC-SA 4.0)": 8,
+          "CC BY-SA 4.0": 7,
+          "Otzaria Open Library (Source Licenses / CC BY-NC-SA 4.0)": 19,
           "Public Domain (Project Ben-Yehuda)": 1,
           "See Source Edition": 3
         }
@@ -92,17 +92,17 @@
     ]
   },
   "verification_summary": {
-    "total_sections": 2,
-    "total_maamarim": 159,
-    "total_segments": 635,
-    "local_db_indexed_segments": 715953,
-    "citations_verified_deterministic": 698,
-    "citations_verified_blind_agent": 1828,
-    "citations_unconfirmed_marked": 151,
-    "parallels_verified_blind_agent": 430,
-    "parallels_tier1_iyun": 264,
-    "parallels_tier2_ayen_od": 166,
-    "parallels_rejected_by_verifier": 773,
+    "total_sections": 3,
+    "total_maamarim": 210,
+    "total_segments": 833,
+    "local_db_indexed_segments": 717123,
+    "citations_verified_deterministic": 1178,
+    "citations_verified_blind_agent": 1873,
+    "citations_unconfirmed_marked": 156,
+    "parallels_verified_blind_agent": 583,
+    "parallels_tier1_iyun": 352,
+    "parallels_tier2_ayen_od": 231,
+    "parallels_rejected_by_verifier": 430,
     "themes_verified_blind_agent": 24
   },
   "entrypoints": {
@@ -112,9 +112,9 @@
     "themes": "data/themes.json",
     "maamar_shard_pattern": "data/maamarim/{section_id}/{maamar_id}.json",
     "audits": "data/audits/index.json",
-    "unresolved_sources": "data/unresolved_sources.json",
-    "beit_midrash_graph": "data/indexes/graph.json",
     "audits_shard_pattern": "data/audits/{section_id}.json",
-    "audits_global": "data/audits/global.json"
+    "audits_global": "data/audits/global.json",
+    "unresolved_sources": "data/unresolved_sources.json",
+    "beit_midrash_graph": "data/indexes/graph.json"
   }
 }

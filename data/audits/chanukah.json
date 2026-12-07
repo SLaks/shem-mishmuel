@@ -38316,6 +38316,40 @@
       "verdict": "rejected"
     },
     {
+      "audit_id": "aud-par-chanukah-5671-01-03",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-chanukah-5671-01-03",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 1:1-4 (קטע 4)",
+        "candidate_sefaria_ref": "Sefat Emet, Genesis, For Chanuka 4:12",
+        "input_payload_sha256": "ef1ee9b0b73147f6016b94bb5bf84ecde9f9ae06ae30713dbe5eaff41cab2af6"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 1.0
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "ניצחון ישראל העביר את חכמת יוון לקדושה והרבה שפע המאיר גם ברשות הרבים.",
+        "independent_target_claim_he": "השפת אמת מבאר שמצוות נר חנוכה מבחוץ נועדה להמשיך הארת תורה גם בחושך.",
+        "scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 3,
+          "total": 9
+        },
+        "notes": "הסבר מקביל למשמעות הדלקת נר חנוכה בחוץ להאיר במקומות החושך."
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-par-chanukah-5671-02-01",
       "connection_class": "parallel_footnote",
       "target_object_id": "par-chanukah-5671-02-01",
@@ -40286,6 +40320,40 @@
         "notes": "שניהם מבססים את משמעות האור בחנוכה על המאמר וכי לאורה הוא צריך במנורה, ובדרך המלך מוסיף זווית מקבילה על תפקיד העדות של נר המערבי | Rejected in Phase 2 remediation: post-1926/modern work policy."
       },
       "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-par-chanukah-5673-05-04",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-chanukah-5673-05-04",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 12:6-8 (קטע 1)",
+        "candidate_sefaria_ref": "Agra DeKala, Noach 93",
+        "input_payload_sha256": "d98391dd21129ec89b5b21736cb9cfc2f56f642b7cf7a2681a477952679f9f9b"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 1.0
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "הרואה נר חנוכה מברך על הראייה אף שבשאר מצוות פרסום הנס המברך הוא העושה בלבד.",
+        "independent_target_claim_he": "אגרא דכלה מבאר כי מצוות נר חנוכה וקידוש לבנה נעשות בראייה ומעוררות זכות לקיום העולם.",
+        "scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "notes": "מקור משלים המטעים את ייחוד מצוות נר חנוכה בברכת הראייה."
+      },
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-par-chanukah-5673-06-01",
@@ -44670,6 +44738,40 @@
           "total": 8
         },
         "notes": "הקבלה מבנית מובהקת ביסוד השבעה כסדר הטבע לעומת אור השמיני שלמעלה מן הטבע המקדש ושומר על הבריאה מפני קלקול וחיצונים"
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-chanukah-5677-09-01",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-chanukah-5677-09-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 42:1-2 (קטע 2)",
+        "candidate_sefaria_ref": "Rashi on Isaiah 19:18:1",
+        "input_payload_sha256": "44ca3c9694caa610cc6168362b6082aaa0198dbe3700acb36e4f8f0bde070c2b"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 1.0
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "יישוב קושיית התוספות בבית חוניו ובפך השמן על פי נבואת ישעיהו והייתר מהתורה.",
+        "independent_target_claim_he": "רש\"י מפרש את נבואת ישעיהו על מזבח במצרים כמתייחסת למזבח בית חוניו ממנחות.",
+        "scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "notes": "מקור מפרש משלים לנבואת ישעיהו ולסוגיית מנחות בעניין בית חוניו."
       },
       "verdict": "accepted"
     },

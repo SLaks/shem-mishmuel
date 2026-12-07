@@ -1527,7 +1527,7 @@
       },
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
-      "usage_role": "kushya_target",
+      "usage_role": "proof_text",
       "display_ref_he": "ליקוטי תורה להאריז\"ל",
       "sefaria_ref": "External:ליקוטי תורה להאריז\"ל",
       "sefaria_url": "",
@@ -2861,8 +2861,13 @@
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "לַהֵיכָל טִמְּאוּ כׇּל הַשְּׁמָנִים",
+        "diyuk_span": [
+          181,
+          216
+        ]
       },
       "verification": {
         "status": "verified_exact",

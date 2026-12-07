@@ -34678,6 +34678,74 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-par-vayeshev-5675-07-01",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-vayeshev-5675-07-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 6:7 (קטע 1)",
+        "candidate_sefaria_ref": "Wikisource:נפש החיים/שער א/פרק ו#10",
+        "input_payload_sha256": "6b0d137cbfd15ca0ad4cd7ae3611c4f88f8a0c623a7e0da9281630da1b50159b"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 1.0
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "כל מצווה פועלת בשורשה בלבד אך מילה הכוללת את כל האדם פועלת בכל הפמליה.",
+        "independent_target_claim_he": "כל מצווה פרטית כוללת בשורשה כוחות ואורות מרובים וכל המצוות מתאחדות כאברים לשיעור קומה.",
+        "scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "notes": "מבאר ומחדד את אופן פעולת המצוות בשורשיהן העליונים בזוהר הקדוש."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-vayeshev-5675-07-02",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-vayeshev-5675-07-02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 6:7 (קטע 1)",
+        "candidate_sefaria_ref": "Shem MiShmuel, Ki Tavo 9:4",
+        "input_payload_sha256": "31ca1aaecead96f4d6cf2936944ba436c90b1c7e48156d2f04663c93dcdbab4f"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 1.0
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "בזוהר כניש כל פמליא במילה כי היא כוללת את כל האדם ומועילה לכולם.",
+        "independent_target_claim_he": "מאמר הזוהר על כינוס הפמליה בברית מילה מתקשר לגודל ניסיון המילה של אברהם.",
+        "scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 3,
+          "total": 9
+        },
+        "notes": "אותו מאמר זוהר ממש הנידון מזווית משלימה על סגולת ברית מילה."
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-par-vayeshev-5675-08-01",
       "connection_class": "parallel_footnote",
       "target_object_id": "par-vayeshev-5675-08-01",

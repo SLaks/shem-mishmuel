@@ -1,0 +1,802 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "miketz-5672-03",
+  "volume_id": "bereishis",
+  "section_id": "miketz",
+  "sequence_in_year": 3,
+  "year": {
+    "hebrew": "תרע\"ב",
+    "numeric": 5672,
+    "historical_era": "pre_wwi_sochatchov",
+    "era_label_he": "לפני מלה\"ע א׳ – סוכטשוב (תר\"ע–תרע\"ד)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_miketz",
+      "shabbos_chanukah"
+    ],
+    "label_he": "שנת תרע\"ב. מקץ ושבת חנוכה"
+  },
+  "title": {
+    "header_he": "שמירת שלוש המצוות בזכות האבות וסוד מזוזה בימין ונר חנוכה בשמאל",
+    "subtitle_he": "איזון קו השמאל הדוחה וקו הימין המקרבת בהגנה מפני החיצונים וגיהינום",
+    "dibur_hamatchil_he": "בש\"ס מנחות (מ\"ג:) ראב\"י אומר כל מי שיש לו תפילין"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Miketz 2:8-9",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.2.8-9",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Miketz 2",
+    "maamar_index_in_chapter": 3,
+    "chapter_maamar_count": 6
+  },
+  "mavo": {
+    "summary_he": "המאמר מקשר בין שלוש מצוות החיזוק לשלושת האבות, ומבאר את מיקום המזוזה בימין ונר החנוכה בשמאל ככוחות שמאל דוחה וימין מקרבת המצילים מגיהינום.",
+    "opening_anchor": {
+      "display_ref_he": "מנחות מ״ג ע״ב",
+      "sefaria_ref": "Menachot 43b:12",
+      "sefaria_url": "https://www.sefaria.org/Menachot_43b.12",
+      "focus_quote_he": "שיש לו תפילין בראשו ותפילין בזרועו וציצית בבגדו ומזוזה בפתחו הכל בחיזוק שלא יחטא"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "מדוע נקבעה המזוזה בימין הפתח ונר חנוכה בשמאל, וכיצד שניהם מצילים מדינה של גיהינום?",
+        "raised_in_seg": 2,
+        "resolved_in_segs": [
+          2
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "קדושה נמשכת לישראל משלושת האבות דרך שלוש המצוות, ושילוב פחד יצחק הדוחה את החיצונים עם אור החסד המקרב מגן מפני דיני אש ושלג.",
+      "intellectual_roots": [
+        "תורת האר״י",
+        "תורת הזהר",
+        "חסידות פשיסחא וקוצק"
+      ]
+    },
+    "avodah_takeaway_he": "לשלב בעבודת ה׳ יראה הדוחה פניות חיצוניות יחד עם חמימות של קירוב והארה גם מתוך מצבי חושך."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Miketz 2:8",
+      "discourse_role": "yesod",
+      "resolves_kushya_ids": [],
+      "source_raw": "בש\"ס מנחות (מ\"ג:) ראב\"י אומר כל מי שיש לו תפילין בראשו ותפילין בזרועו וציצית בבגדו ומזוזה בפתחו הכל בחיזוק שלא יחטא שנאמר והחוט המשולש לא במהרה ינתק, ואומר חונה מלאך ה' סביב ליראיו ויחלצם, נראה דציצית מזוזה תפילין הם בזכות ג' אבות, ציצית בזכות אברהם כבמד\"ר פ' מ\"ג אמר לו הקב\"ה אתה אמרת אם מחוט חייך שאני נותן לבניך מצות ציצית וכו' עיי\"ש מזוזה בזכות יצחק מזוזת זז מות, והיינו כי מות מסטרא דשמאלא ובמה שיצחק מדתו יראה כמ\"ש ופחד יצחק וגו' קו השמאל של הקדושה, בזה גרם שנופל פחד ה' על כחות חיצונים שלא יקרבו להקדושה, ובזה הוא זז מות כל ענין מיתה התקרבות כחות חיצונים כמבואר בהאריז\"ל, וזה הוא ענין מזוזה כבזוה\"ק ח\"ג (רס\"ו.) ת\"ח בשעתא דאינון זינין בישין קריבין לפתחא דב\"נ זקפן רישא ומסתכלן בשמא קדישא דאיתתזי לבר וכו' מיני' דחלין וערקין ולא קרבין לפתחא דבר נש, תפילין בזכותו של יעקב כמבואר בזוה\"ק ח\"א (קס\"ב.) בסתרי תורה, יעקב שלימא נטל אינון מקלות תפילין דרישא ברהטים אתר ודוכתא לדיורי תפילין, והיינו דג' אבות השפיעו לזרעם אחריהם קדושה עליונה כל חד בדרגי' דילי', וישראל מקבלים הקדושה ע\"י ג' מצות אלו:",
+      "source_nikud": "בש\"ס מְנָחוֹת (מ\"ג:) ראב\"י אוֹמֵר כׇּל מִי שֶׁיֵּשׁ לוֹ תְּפִילִּין בְּרֹאשׁוֹ וּתְפִילִּין בִּזְרוֹעוֹ וְצִיצִית בְּבִגְדוֹ וּמְזוּזָה בְּפִתְחוֹ הַכֹּל בְּחִיזּוּק שֶׁלֹּא יֶחֱטָא שֶׁנֶּאֱמַר וְהַחוּט הַמְשׁוּלָּשׁ לֹא בִמְהֵרָה יִנָּתֵק, וְאוֹמֵר חוֹנֶה מַלְאַךְ ה' סָבִיב לִירֵאָיו וַיְחַלְּצֵם, נִרְאֶה דְּצִיצִית מְזוּזָה תְּפִילִּין הֵם בִּזְכוּת ג' אָבוֹת, צִיצִית בִּזְכוּת אַבְרָהָם כבמד\"ר פ' מ\"ג אָמַר לוֹ הקב\"ה אַתָּה אָמַרְתָּ אִם מִחוּט חַיֶּיךָ שֶׁאֲנִי נוֹתֵן לְבָנֶיךָ מִצְוַת צִיצִית וכו' עיי\"ש מְזוּזָה בִּזְכוּת יִצְחָק מְזוּזַת זָז מָוֶת, וְהַיְינוּ כִּי מוֹת מִסִּטְרָא דִּשְׂמָאלָא וּבְמַה שֶׁיִּצְחָק מִדָּתוֹ יֵרָאֶה כמ\"ש וּפַחַד יִצְחָק וגו' קַו הַשְּׂמֹאל שֶׁל הַקְּדוּשָּׁה, בָּזֶה גָּרַם שֶׁנּוֹפֵל פַּחַד ה' עַל כֹּחוֹת חִיצוֹנִים שֶׁלֹּא יִקְרְבוּ לְהַקְּדוּשָּׁה, וּבָזֶה הוּא זָז מָוֶת כׇּל עִנְיַן מִיתָה הִתְקָרְבוּת כֹּחוֹת חִיצוֹנִים כַּמְבוֹאָר בהאריז\"ל, וְזֶה הוּא עִנְיַן מְזוּזָה כבזוה\"ק ח\"ג (רס\"ו.) ת\"ח בְּשַׁעְתָּא דְּאִינּוּן זֵינִין בִּישִׁין קְרֵיבִין לְפִתְחָא דב\"נ זְקָפָן רֵישָׁא וּמִסְתַּכְּלָן בִּשְׁמָא קַדִּישָׁא דְּאִיתְתְּזִי לְבַר וכו' מִינֵּי' דְּחֻלִּין וְעָרְקִין וְלָא קְרֵבִין לְפִתְחָא דְּבַר נָשׁ, תְּפִילִּין בִּזְכוּתוֹ שֶׁל יַעֲקֹב כַּמְבוֹאָר בזוה\"ק ח\"א (קס\"ב.) בְּסִתְרֵי תּוֹרָה, יַעֲקֹב שְׁלִימָא נָטַל אִינּוּן מַקְלוֹת תְּפִילִּין דְּרֵישָׁא בָּרְהָטִים אֲתַר וְדוּכְתָּא לְדָיוֹרֵי תְּפִילִּין, וְהַיְינוּ דג' אָבוֹת הִשְׁפִּיעוּ לְזַרְעָם אַחֲרֵיהֶם קְדוּשָּׁה עֶלְיוֹנָה כׇּל חַד בְּדַרְגֵּי' דִּילֵי', וְיִשְׂרָאֵל מְקַבְּלִים הַקְּדוּשָּׁה ע\"י ג' מִצְוֹת אֵלּוּ:",
+      "rashei_tevos": [
+        {
+          "char_start": 0,
+          "char_end": 4,
+          "abbr": "בש\"ס",
+          "expanded_he": "בששה סדרים (בתלמוד)"
+        },
+        {
+          "char_start": 18,
+          "char_end": 23,
+          "abbr": "ראב\"י",
+          "expanded_he": "רבי אליעזר בן יעקב"
+        },
+        {
+          "char_start": 250,
+          "char_end": 256,
+          "abbr": "כבמד\"ר",
+          "expanded_he": "כמו שבמדרש רבה"
+        },
+        {
+          "char_start": 257,
+          "char_end": 259,
+          "abbr": "פ'",
+          "expanded_he": "פרשה"
+        },
+        {
+          "char_start": 271,
+          "char_end": 276,
+          "abbr": "הקב\"ה",
+          "expanded_he": "הקדוש ברוך הוא"
+        },
+        {
+          "char_start": 326,
+          "char_end": 330,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        },
+        {
+          "char_start": 331,
+          "char_end": 336,
+          "abbr": "עיי\"ש",
+          "expanded_he": "עיין שם"
+        },
+        {
+          "char_start": 416,
+          "char_end": 420,
+          "abbr": "כמ\"ש",
+          "expanded_he": "כמו שכתוב"
+        },
+        {
+          "char_start": 431,
+          "char_end": 435,
+          "abbr": "וגו'",
+          "expanded_he": "וגומר"
+        },
+        {
+          "char_start": 569,
+          "char_end": 577,
+          "abbr": "בהאריז\"ל",
+          "expanded_he": "בדברי האריז\"ל (רבי יצחק לוריא ז\"ל)"
+        },
+        {
+          "char_start": 598,
+          "char_end": 605,
+          "abbr": "כבזוה\"ק",
+          "expanded_he": "כבזוהר הקדוש"
+        },
+        {
+          "char_start": 606,
+          "char_end": 609,
+          "abbr": "ח\"ג",
+          "expanded_he": "חלק ג׳"
+        },
+        {
+          "char_start": 618,
+          "char_end": 621,
+          "abbr": "ת\"ח",
+          "expanded_he": "תלמידי חכמים"
+        },
+        {
+          "char_start": 660,
+          "char_end": 664,
+          "abbr": "דב\"נ",
+          "expanded_he": "דבר נש"
+        },
+        {
+          "char_start": 706,
+          "char_end": 710,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        },
+        {
+          "char_start": 783,
+          "char_end": 789,
+          "abbr": "בזוה\"ק",
+          "expanded_he": "בזוהר הקדוש"
+        },
+        {
+          "char_start": 790,
+          "char_end": 793,
+          "abbr": "ח\"א",
+          "expanded_he": "חלק א׳"
+        },
+        {
+          "char_start": 977,
+          "char_end": 980,
+          "abbr": "ע\"י",
+          "expanded_he": "על ידי"
+        }
+      ],
+      "step_he": "קישור ציצית מזוזה ותפילין לזכות שלושת האבות ודחיית החיצונים",
+      "glosses_he": [
+        {
+          "char_start": 635,
+          "char_end": 646,
+          "phrase_he": "זינין בישין",
+          "gloss_he": "כינוי בזוהר למיני מזיקים וכוחות טומאה המתקרבים לפתח האדם"
+        },
+        {
+          "char_start": 835,
+          "char_end": 860,
+          "phrase_he": "מקלות תפילין דרישא ברהטים",
+          "gloss_he": "ביטוי בזוהר לצינורות ההשפעה של תפילין של ראש שזכה בהם יעקב"
+        }
+      ]
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Miketz 2:9",
+      "discourse_role": "tirutz",
+      "resolves_kushya_ids": [],
+      "source_raw": "ובמ\"ש דמזוזה היא ע\"י מדתו של יצחק שע\"י שהוא הי' פחד ה' תמיד לנגד עיניו, זכה לעומתו שהחיצונים יהי' פחד ה' לנגד עיניהם ודחלין וערקין ולא קרבין לפתחא דבר נש, יש לפרש ענין דמזוזה בימין ונר חנוכה משמאל, היינו דמזוזה היא בחי' שמאל דוחה מדתו של יצחק, וכל שהוא מימין הכניסה הוא לשמאל אדם שבבית, ועיין זוה\"ק ח\"ג (רס\"ג:) כיון דנפיק בר נש מתרעא דביתי' ההיא שידא זקף ענוי וחמי ליצה\"ר דשארי לשמאלא אתמשיך לההוא סטרא ואתעדי מימינא ובההיא סטרא קאים שמא דמארי' וכו', ונר חנוכה הוא בחי' ימין מקרבת להאיר את החושך והוא רומז למנורה שהיא בדרום קו הימין, ובו מתקרבין אנשים אפי' בלתי ראוים אם אך מקבלים על עצמם על להבא, ולעומתם בטומאה הוא גיהנם של אש וגיהנם של שלג, וע\"כ מזוזה ונר חנוכה מצילין מדינה של גהינם, ובזה יש לפרש דברי הזוה\"ק ח\"א (רל\"ח:) אמר רבי יהודה כתיב לא תירא לביתה משלג וכו' דינא דחייבי דגיהנם תריסר ירחין פלגא מינייהו בחמה ופלגא מינייהו בתלגא וכו' והיכן משתלמי נפשייהו בשלג וכו' יכול אף ישראל כן ת\"ל לא תירא לביתה משלג מאי טעמא בגין דכל ביתה לבוש שנים אל תקרי שנים אלא שנים כגון וכו' מזוזה ונר חנוכה והרי זה כמבואר:",
+      "source_nikud": "ובמ\"ש דִּמְזוּזָה הִיא ע\"י מִדָּתוֹ שֶׁל יִצְחָק שע\"י שֶׁהוּא הָיָ' פַּחַד ה' תָּמִיד לְנֶגֶד עֵינָיו, זָכָה לְעוּמָּתוֹ שֶׁהַחִיצוֹנִים יִהְיֶ' פַּחַד ה' לְנֶגֶד עֵינֵיהֶם וּדְחָלִין וְעָרְקִין וְלָא קְרֵבִין לְפִתְחָא דְּבַר נָשׁ, יֵשׁ לְפָרֵשׁ עִנְיָן דִּמְזוּזָה בְּיָמִין וְנֵר חֲנוּכָּה מִשְּׂמֹאל, הַיְינוּ דִּמְזוּזָה הִיא בְּחִי' שְׂמֹאל דּוֹחָה מִדָּתוֹ שֶׁל יִצְחָק, וְכֹל שֶׁהוּא מִיָּמִין הַכְּנִיסָה הוּא לִשְׂמֹאל אָדָם שֶׁבַּבַּיִת, וְעַיֵּין זוה\"ק ח\"ג (רס\"ג:) כֵּיוָן דְּנָפֵיק בַּר נַשׁ מִתַּרְעָא דְּבֵיתֵי' הַהִיא שֵׁידָא זָקַף עִנּוּי וְחָמִי ליצה\"ר דִּשְׁאָרֵי לִשְׂמָאלָא אֶתְמַשֵּׁיךְ לְהַהוּא סִטְרָא וְאַתַּעֲדִי מִיַּמִּינָא וּבְהַהִיא סִטְרָא קָאֵים שְׁמָא דְּמֵאַרְיֵ' וכו', וְנֵר חֲנוּכָּה הוּא בְּחִי' יָמִין מְקָרֶבֶת לְהָאִיר אֶת הַחוֹשֶׁךְ וְהוּא רוֹמֵז לַמְנוֹרָה שֶׁהִיא בַּדָּרוֹם קַו הַיָּמִין, וּבוֹ מִתְקָרְבִין אֲנָשִׁים אֲפִי' בִּלְתִּי רְאוּיָם אִם אַךְ מְקַבְּלִים עַל עַצְמָם עַל לְהַבָּא, וּלְעוּמָּתָם בְּטוּמְאָה הוּא גֵּיהִנָּם שֶׁל אֵשׁ וְגֵיהִנָּם שֶׁל שֶׁלֶג, וע\"כ מְזוּזָה וְנֵר חֲנוּכָּה מַצִּילִין מְדִינָה שֶׁל גֵּהִינָּם, וּבָזֶה יֵשׁ לְפָרֵשׁ דִּבְרֵי הזוה\"ק ח\"א (רל\"ח:) אָמַר רַבִּי יְהוּדָה כְּתִיב לֹא תִירָא לְבֵיתָהּ מִשָּׁלֶג וכו' דִּינָא דְּחַיָּיבֵי דְּגֵיהִנָּם תְּרֵיסַר יַרְחִין פַּלְּגָא מִינַּיְיהוּ בַּחַמָּה וּפַלְּגָא מִינַּיְיהוּ בְּתַלְגָא וכו' וְהֵיכָן מִשְׁתַּלְּמִי נַפְשַׁיְיהוּ בְּשֶׁלֶג וכו' יָכוֹל אַף יִשְׂרָאֵל כֵּן ת\"ל לֹא תִירָא לְבֵיתָהּ מִשָּׁלֶג מַאי טַעְמָא בְּגִין דְּכׇל בֵּיתָהּ לָבוּשׁ שְׁנַיִם אַל תִּקְרֵי שָׁנִים אֶלָּא שְׁנַיִם כְּגוֹן וכו' מְזוּזָה וְנֵר חֲנוּכָּה וַהֲרֵי זֶה כַּמְבוֹאָר:",
+      "rashei_tevos": [
+        {
+          "char_start": 0,
+          "char_end": 5,
+          "abbr": "ובמ\"ש",
+          "expanded_he": "ובמה שכתבנו"
+        },
+        {
+          "char_start": 17,
+          "char_end": 20,
+          "abbr": "ע\"י",
+          "expanded_he": "על ידי"
+        },
+        {
+          "char_start": 34,
+          "char_end": 38,
+          "abbr": "שע\"י",
+          "expanded_he": "שעל ידי"
+        },
+        {
+          "char_start": 215,
+          "char_end": 219,
+          "abbr": "בחי'",
+          "expanded_he": "בחינת"
+        },
+        {
+          "char_start": 293,
+          "char_end": 298,
+          "abbr": "זוה\"ק",
+          "expanded_he": "זוהר הקדוש"
+        },
+        {
+          "char_start": 299,
+          "char_end": 302,
+          "abbr": "ח\"ג",
+          "expanded_he": "חלק ג׳"
+        },
+        {
+          "char_start": 365,
+          "char_end": 371,
+          "abbr": "ליצה\"ר",
+          "expanded_he": "ליצר הרע"
+        },
+        {
+          "char_start": 445,
+          "char_end": 449,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        },
+        {
+          "char_start": 465,
+          "char_end": 469,
+          "abbr": "בחי'",
+          "expanded_he": "בחינת"
+        },
+        {
+          "char_start": 552,
+          "char_end": 556,
+          "abbr": "אפי'",
+          "expanded_he": "אפילו"
+        },
+        {
+          "char_start": 644,
+          "char_end": 648,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 706,
+          "char_end": 712,
+          "abbr": "הזוה\"ק",
+          "expanded_he": "הזוהר הקדוש"
+        },
+        {
+          "char_start": 713,
+          "char_end": 716,
+          "abbr": "ח\"א",
+          "expanded_he": "חלק א׳"
+        },
+        {
+          "char_start": 763,
+          "char_end": 767,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        },
+        {
+          "char_start": 837,
+          "char_end": 841,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        },
+        {
+          "char_start": 868,
+          "char_end": 872,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        },
+        {
+          "char_start": 890,
+          "char_end": 893,
+          "abbr": "ת\"ל",
+          "expanded_he": "תלמוד לומר"
+        },
+        {
+          "char_start": 973,
+          "char_end": 977,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        }
+      ],
+      "step_he": "ביאור מיקום המזוזה והנר כשמאל דוחה וימין מקרבת המצילים מגיהינום",
+      "glosses_he": [
+        {
+          "char_start": 385,
+          "char_end": 416,
+          "phrase_he": "אתמשיך לההוא סטרא ואתעדי מימינא",
+          "gloss_he": "נמשך אל צד שמאל של היצר הרע ומסתלק מצד ימין"
+        },
+        {
+          "char_start": 787,
+          "char_end": 836,
+          "phrase_he": "תריסר ירחין פלגא מינייהו בחמה ופלגא מינייהו בתלגא",
+          "gloss_he": "שנים עשר חודשים חציים באש חמה וחציים בקור השלג"
+        }
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-miketz-5672-03-05",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 29,
+        "char_end": 95,
+        "exact_text": "כל מי שיש לו תפילין בראשו ותפילין בזרועו וציצית בבגדו ומזוזה בפתחו"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "פסחים רכ״ו:י״ד",
+      "sefaria_ref": "Pesachim 226:14",
+      "sefaria_url": "https://www.sefaria.org/Pesachim_226.14",
+      "canonical_excerpt_he": "שִׁבְעָה מְנוּדִּין לַשָּׁמַיִם, אֵלּוּ הֵן: (יְהוּדִי) [מִי] שֶׁאֵין לוֹ אִשָּׁה, וְשֶׁיֵּשׁ לוֹ אִשָּׁה וְאֵין לוֹ בָּנִים, וּמִי שֶׁיֵּשׁ לוֹ בָּנִים וְאֵין מְגַדְּלָן לְתַלְמוּד תּוֹרָה, וּמִי שֶׁאֵין לוֹ תְּפִילִּין בְּרֹאשׁוֹ וּתְפִילִּין בִּזְרוֹעוֹ וְצִיצִית בְּבִגְדוֹ וּמְזוּזָה בְּפִתְחוֹ, וְהַמּוֹנֵעַ מִנְעָ",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-miketz-5672-03-05"
+      },
+      "quote_spans": [
+        [
+          205,
+          299
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org"
+    },
+    {
+      "citation_id": "cit-miketz-5672-03-04",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 35,
+        "char_end": 115,
+        "exact_text": "שיש לו תפילין בראשו ותפילין בזרועו וציצית בבגדו ומזוזה בפתחו הכל בחיזוק שלא יחטא"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "מנחות מ״ג ע״ב",
+      "sefaria_ref": "Menachot 43b:12",
+      "sefaria_url": "https://www.sefaria.org/Menachot_43b.12",
+      "canonical_excerpt_he": "רַבִּי אֱלִיעֶזֶר בֶּן יַעֲקֹב אוֹמֵר: כֹּל שֶׁיֵּשׁ לוֹ תְּפִילִּין בְּרֹאשׁוֹ וּתְפִילִּין בִּזְרוֹעוֹ וְצִיצִית בְּבִגְדוֹ וּמְזוּזָה בְּפִתְחוֹ, הַכֹּל בְּחִיזּוּק שֶׁלֹּא יֶחֱטָא, שֶׁנֶּאֱמַר: ״וְהַחוּט הַמְשֻׁלָּשׁ לֹא בִמְהֵרָה יִנָּתֵק״, וְאוֹמֵר: ״חֹנֶה מַלְאַךְ ה׳ סָבִיב לִירֵאָיו וַיְחַלְּצֵם״.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-miketz-5672-03-04"
+      },
+      "quote_spans": [
+        [
+          44,
+          183
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+    },
+    {
+      "citation_id": "cit-miketz-5672-03-06",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 161,
+        "char_end": 193,
+        "exact_text": "מלאך ה' סביב ליראיו ויחלצם, נראה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים ל״ד",
+      "sefaria_ref": "Psalms 34",
+      "sefaria_url": "https://www.sefaria.org/Psalms_34",
+      "canonical_excerpt_he": "לְדָוִ֗ד בְּשַׁנּוֹת֣וֹ אֶת־טַ֭עְמוֹ לִפְנֵ֣י אֲבִימֶ֑לֶךְ וַ֝יְגָרְשֵׁ֗הוּ וַיֵּלַֽךְ׃ אֲבָרְכָ֣ה אֶת־יְהֹוָ֣ה בְּכׇל־עֵ֑ת תָּ֝מִ֗יד תְּֽהִלָּת֥וֹ בְּפִֽי׃ בַּ֭יהֹוָה תִּתְהַלֵּ֣ל נַפְשִׁ֑י יִשְׁמְע֖וּ עֲנָוִ֣ים וְיִשְׂמָֽחוּ׃ גַּדְּל֣וּ לַיהֹוָ֣ה אִתִּ֑י וּנְרוֹמְמָ֖ה שְׁמ֣וֹ יַחְדָּֽו׃ דָּרַ֣שְׁתִּי אֶת־יְהֹוָ֣ה וְע",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-miketz-5672-03-06"
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-miketz-5672-03-07",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 622,
+        "char_end": 701,
+        "exact_text": "בשעתא דאינון זינין בישין קריבין לפתחא דב\"נ זקפן רישא ומסתכלן בשמא קדישא דאיתתזי"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש, ואתחנן י״ז:קי״ד–י״ח:קכ״ד",
+      "sefaria_ref": "Zohar, Vaetchanan 17:114-18:124",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Vaetchanan_17.114-18.124",
+      "canonical_excerpt_he": "כְעֵינֵי שִׁפְחָה אֶל יַד גְּבִירְתָּהּ, דָּא הִיא שִׁפְחָה דְּאוֹקִימְנָא, דְּקָטִיל קוּדְשָׁא בְּרִיךְ הוּא חֵילָא דִּילָהּ בְּמִצְרַיִם, דְּהָא לֵית חֵילָא דִּידָהּ, אֶלָּא כַּד אִתְנְגִיד מִתַּמְצִית דְּהַאי אֶרֶץ יִשְׂרָאֵל. וְאֶרֶץ יִשְׂרָאֵל גְּבִרְתָּהּ אִקְרֵי. וְעַל הַאי כְּתִיב, (משלי ל׳:כ״א) תַּחַת שָׁלֹשׁ ",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-miketz-5672-03-07"
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
+    },
+    {
+      "citation_id": "cit-miketz-5672-03-08",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 808,
+        "char_end": 840,
+        "exact_text": "תורה, יעקב שלימא נטל אינון מקלות"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ראשית חכמה ט״ו:קכ״א",
+      "sefaria_ref": "Reshit Chokhmah, Gate of Holiness 15:121",
+      "sefaria_url": "https://www.sefaria.org/Reshit_Chokhmah,_Gate_of_Holiness_15.121",
+      "canonical_excerpt_he": "ועם היות שפירשנו כוונת האכילה דרך כלל, נשאר עוד לבאר דרך פרט, שהרי אנו חייבים ליחד למעלה בכל הדברים, כענין וכל מעשיך יהיו לשם שמים (אבות פ\"ב מי\"ב), וכן בכל דרכיך דעהו (משלי ג, ו), כדפי' בשער האהבה. וזו היתה מעלת האבות, שאפילו במעשים הגשמיים היו מיחדים, והראיה מענין באר המים שחפרו אברהם ויצחק שפירש בזוהר (פ' תולדות דף ק",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-miketz-5672-03-08"
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Reshit_Chokhmah,_Gate_of_Holiness_15.121"
+    },
+    {
+      "citation_id": "cit-miketz-5672-03-09",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 814,
+        "char_end": 893,
+        "exact_text": "יעקב שלימא נטל אינון מקלות תפילין דרישא ברהטים אתר ודוכתא לדיורי תפילין, והיינו"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש, ויצא ל״ב:י״ב",
+      "sefaria_ref": "Zohar, Vayetzei 32:12",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Vayetzei_32.12",
+      "canonical_excerpt_he": "בשעתא דתיאובתא דלהון לגבי זוהרא עלאה דלעילא. עמודא דאמצעיתא, יעקב שלימא נטל אינון מקלות, תפלין דרישא, ברהטים, אתר ודוכתא, לדיורי תפלין. ומהכא נטלי נהורא וזיווא, כל חילין ומשריין עלאין, אינון דמתקשרן לעילא ומתקשרן לתתא. כיון דאינון נטלין מגו רהטין שקתות המים, כדין, אינון הוו מקורין ומבועין לנחתא לתתא ולמיהב לכלא.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-miketz-5672-03-09"
+      },
+      "quote_spans": [
+        [
+          61,
+          134
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
+    },
+    {
+      "citation_id": "cit-miketz-5672-03-11",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 124,
+        "char_end": 153,
+        "exact_text": "וערקין ולא קרבין לפתחא דבר נש"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש, ואתחנן י״ז:קי״ד–י״ח:קכ״ד",
+      "sefaria_ref": "Zohar, Vaetchanan 17:114-18:124",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Vaetchanan_17.114-18.124",
+      "canonical_excerpt_he": "כְעֵינֵי שִׁפְחָה אֶל יַד גְּבִירְתָּהּ, דָּא הִיא שִׁפְחָה דְּאוֹקִימְנָא, דְּקָטִיל קוּדְשָׁא בְּרִיךְ הוּא חֵילָא דִּילָהּ בְּמִצְרַיִם, דְּהָא לֵית חֵילָא דִּידָהּ, אֶלָּא כַּד אִתְנְגִיד מִתַּמְצִית דְּהַאי אֶרֶץ יִשְׂרָאֵל. וְאֶרֶץ יִשְׂרָאֵל גְּבִרְתָּהּ אִקְרֵי. וְעַל הַאי כְּתִיב, (משלי ל׳:כ״א) תַּחַת שָׁלֹשׁ ",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-miketz-5672-03-11"
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
+    },
+    {
+      "citation_id": "cit-miketz-5672-03-12",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 360,
+        "char_end": 428,
+        "exact_text": "וחמי ליצה\"ר דשארי לשמאלא אתמשיך לההוא סטרא ואתעדי מימינא ובההיא סטרא"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש, ואתחנן י״ב:ד׳",
+      "sefaria_ref": "Zohar, Vaetchanan 12:4",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Vaetchanan_12.4",
+      "canonical_excerpt_he": "אֶלָּא כָּל מַה דְּעֲבַד קוּדְשָׁא בְּרִיךְ הוּא, כָּל מִלָּה וּמִלָּה אִתְמְשַׁךְ בָּתַר זִינֵיהּ. בְּבַר נָשׁ קַיְימִין תְּרֵין דַּרְגִּין, חַד מִימִינָא, וְחַד מִשְּׂמָאלָא. הַהוּא דִּימִינָא אִקְרֵי יֵצֶּר הַטוֹב, וְהַהוּא דִּשְׂמָאלָא אִקְרֵי יִצֶּר הָרָע. כֵּיוָן דְּנָפַק בַּר נָשׁ מִתַּרְעָא דְּבֵיתֵיהּ, הַהוּא ",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-miketz-5672-03-12"
+      },
+      "quote_spans": [
+        [
+          248,
+          260
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
+    },
+    {
+      "citation_id": "cit-miketz-5672-03-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 649,
+        "char_end": 664,
+        "exact_text": "מזוזה ונר חנוכה"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש, ויחי ס׳:תקצ״ז–תר״ז",
+      "sefaria_ref": "Zohar, Vayechi 60:597-607",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Vayechi_60.597-607",
+      "canonical_excerpt_he": "שְׁלשָׁה שָׂרִיגִים, כְּמָא דְאַתְּ אָמֵר, (בראשית כ״ט:ב׳) שְׁלשָׁה עֶדְרֵי צֹאן רוֹבְצִים עָלֶיהָ. וְהִיא כְּפוֹרַחַת, דִּכְתִיב, (מלכים א ה׳:י׳) וַתֵּרֶב חָכְמַת שְׁלמֹה, דְּאִתְנְהִיר סִיהֲרָא. עָלְתָה נִצָּהּ, דָּא יְרוּשָׁלַ ם דִּלְתַתָּא. דָּבָר אַחֵר, עָלְתָה נִצָּהּ, לְעֵילָא, הַהוּא דַרְגָּא דְּקָיְימָא עֲלָה וְיַנִּיק לָהּ, כְּמָא דְאַתְּ אָמֵר (בר",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-miketz-5672-03-02"
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
+    },
+    {
+      "citation_id": "cit-miketz-5672-03-13",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 717,
+        "char_end": 738,
+        "exact_text": "(רל\"ח:) אמר רבי יהודה"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "אור החמה על הזוהר א׳:תל״ד:י״א",
+      "sefaria_ref": "Ohr HaChammah on Zohar 1:434:11",
+      "sefaria_url": "https://www.sefaria.org/Ohr_HaChammah_on_Zohar_1.434.11",
+      "canonical_excerpt_he": "אמר רבי יהודה בשעת דמתלכדן דגלוי הוא ענין נפרד ואינו מקושר לעיל: בשעתא דמתלכדן רגלוי פי' כשנופל על ערש דוי שאז רגליו בנחשתים הוגשו במקום אשר אסירי המלך אסורים. ויומוי אתקריבו לפני המקום לשאול כל יום ויום שכרו הראוי לו כדמפרש לקמן ויקרבו ימי ישראל למות ויקרבו ימי דוד למות וגו'. ההוא יומא אתקרי יום ה' כלומר יום שישמח בו ",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-miketz-5672-03-13"
+      },
+      "quote_spans": [
+        [
+          0,
+          13
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Ohr Hachama, Peremyshl, 1896-1898",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001148825/NLI"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-miketz-5672-03-01",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "והחוט המשולש לא במהרה ינתק",
+      "target_work": {
+        "sefer_he": "פרי צדיק",
+        "author_he": "רבי צדוק הכהן מלובלין",
+        "intellectual_stream": "izhbitz_radzin_lublin",
+        "stream_label_he": "איזביצה, ראדזין ולובלין",
+        "court_id": "lublin_kozhnitz",
+        "reliability": "primary"
+      },
+      "display_ref_he": "פרי צדיק, חנוכה י״א:א׳",
+      "sefaria_ref": "Peri Tzadik, Chanukah 11:1",
+      "sefaria_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_11.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "...ובתשובת מהרי\"ל (סוס\"י מ) אי' דסיים לקיים מה שנא' והחוט המשולש לא במהרה ינתק והוא סיים ע\"ז פי' חוט של ציצית. והנה בגמ' (מנחות מג:) אי' כל מי שי\"ל תפילין בראשו ותפילין בזרועו וציצית בבגדו ומזוזה בפתחו הכל בחיזוק שלא יחטא שנא' והחוט המשולש וגו' ושם הכונה על כל הג' מצות שהם כמו חוט המשולש שהוא חזק ביותר ולא על חוט הציצית דוקא. אבל שם כל אותן ג' מצות עצמן הם על האדם כל היום דתפילין בזרוע ובראש היו הולכים כל היום וגם ציצית בבגדו ומזוזה בפתחו המה תמידיות משא\"כ מצות נר חנוכה שמצותה רק בלילה ואז אין הזמן לחטוא וכמ\"ש (שבת פט:) דל כ\"ה דלילותא. ולא שייך שיהיה מצוה זו להציל מהחטא. ומה גם שהוא לשעה קלה זמן ההדלקה. וע\"כ פי' מהרי\"ל שהמכוון מהחוט של ציצית באמצע דחוט דציצית הוא לזכור עי\"ז כל המצות וצירוף הב' מצות דחנוכה ומזוזה מועיל לאותו חוט להתחזק ולהיות כבחינת החוט המשולש שנעשה בזה בחינת יעקב חבל נחלתו המשולש מקדושת כל ג'...",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "הפרי צדיק מבאר את הגמרא במנחות שהחוט המשולש מורה על חיזוק קדושת שלושת האבות, ואף מצוות נר חנוכה עם המזוזה והציצית מצטרפות יחד לבחינת יעקב חבל נחלתו המשולש.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-miketz-5672-03-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "פרי צדיק מבאר שהגמרא על שלוש המצוות עוסקת בשמירה תמידית מחטא כל היום."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pri Tzaddik, Lublin, 1901",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001986677",
+      "shared_anchors": [
+        "Menachot 43b:12"
+      ],
+      "one_line_note_he": "הפרי צדיק מבאר את הגמרא במנחות שהחוט המשולש מורה על חיזוק קדושת שלושת האבות, ואף מצוות נר חנוכה עם המזוזה והציצית מצטרפו"
+    },
+    {
+      "parallel_id": "par-miketz-5672-03-02",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "מזוזה בימין ונר חנוכה משמאל",
+      "target_work": {
+        "sefer_he": "שפת אמת",
+        "author_he": "רבי יהודה אריה לייב אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק, פשיסחא וגור",
+        "court_id": "gur",
+        "reliability": "primary"
+      },
+      "display_ref_he": "שפת אמת, בראשית, לחנוכה א׳:ו׳",
+      "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 1:6",
+      "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_1.6",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "(ליל ג) נר חנוכה משמאל מזוזה מימין. דכתיב אורך ימים בימינה בשמאלה עושר וכבוד. פירוש שמאל מה שאיננו עיקר רק טפל להימין שהוא עיקר. ולכך עוה\"ז נקרא שמאל ועוה\"ב ימין. כי עיקר בריאת עוה\"ז והבליו הוא רק כדי לדחותם ולהכניעם להיות טפלים להימין שהוא חיות הקדושה. [שיש גם בעוה\"ז מעין עוה\"ב רק שנסתר ובשבת נתגלה] ולאשר כי העיקר הרצון בעוה\"ז הוא לדחותם נקרא שמאל כנ\"ל. ומזוזה בימין כי כל מצוה צריך להיות בימין שהוא עיקר החשיבות. ולכך חד מ\"ד סובר שגם נ\"ח בימין. אבל הלכתא נר חנוכה משמאל כי עיקר ענין נר חנוכה הוא להיות גם האור בחושך ולדחות ההסתר ועי\"ז מכניעים השמאל. וכ' ימינך ה' נאדרי כו' ופרש\"י כשעושה נקמה ברשעים גם השמאל נעשה ימין. והוא כנ\"ל שכשמבערין החיצונים ומכניעים השמאל א\"כ נעשה משמאל ימין. ואדרבה זה תוספות כבוד. ולכן נר חנוכה בשמאל כי ע\"י נ\"ח נעשה גם בשמאל ימין כנ\"ל. ובמזוזה כתיב למען ירבו ימיכם שהוא אורך ימים בימינה...",
+      "relationship_type": "dialectical_contrast",
+      "footnote_he": "השפת אמת מבאר כי המזוזה היא בימין המורה על עיקר החשיבות ואורך ימים, ואילו נר חנוכה בשמאל נועד לדחות את ההסתר ולהפוך גם את בחינת השמאל עצמה לימין.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-miketz-5672-03-02",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 5,
+          "pedagogical_value": 3,
+          "total": 10
+        },
+        "blind_target_thesis_he": "שפת אמת מבאר שנר חנוכה בשמאל להאיר את החושך ולהכניע הטפל אל קדושת הימין."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213",
+      "guiding_question_he": "מהו ההבדל שבין המצווה הקבועה בימין כעיקר הקדושה לבין מצוות נר חנוכה שנקבעה בשמאל כדי להכניע את החושך?"
+    },
+    {
+      "parallel_id": "par-miketz-5672-03-03",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "הצלה מדיני אש ושלג",
+      "target_work": {
+        "sefer_he": "שם משמואל",
+        "author_he": "רבי שמואל בורנשטיין מסוכטשוב",
+        "intellectual_stream": "intra_shem_mishmuel",
+        "stream_label_he": "שם משמואל במקומות אחרים",
+        "court_id": "sochatchov",
+        "reliability": "primary"
+      },
+      "display_ref_he": "שם משמואל, סוכות ט׳:י״ח",
+      "sefaria_ref": "Shem MiShmuel, Sukkot 9:18",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Sukkot_9.18",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "ונראה עוד לומר שהם מקבילים לעומת מירוק הגיהנם של אש וגיהנם של שלג, דבזוה\"ק ח\"א (רל\"ח:) דחייבי גיהנם תריסר ירחין פלגא מינייהו בחמה ופלגא מינייהו בתלגא וכו' והיכן משתלמי נפשייהו בשלג כד\"א בפרש שדי מלכים בה תשלג בצלמון, ואיתא בספה\"ק דגיהנם של אש בא למרק את עבירות שנעשו בחמימות ואש של יצה\"ר, וגיהנם של שלג בא למרק את עבירות שנעשו ע\"י עצלות וקרירות רוח, וע\"כ י\"ל שניסוך היין והמים מקבילים לעומת שני מיני מירוק, היינו ניסוך היין שטבעו לחמם וגורם התלהבות רשפי' רשפי אש, אש גבוה מכלה את אש יצה\"ר, וניסוך המים שגורם קירוב המוח והשכל לשמים, משלים את הפגם שנעשה ע\"י קרירת רוח כענין המוח שהוא קר, ושוב אין ישראל צריכין למירוק גיהנם ח\"ו, וזהו שמסיים בזוה\"ק שם יכול אף ישראל כן ת\"ל לא תירא לביתה משלג וכו', וע\"כ כמו דבגיהנם משתלמי נפשייהו בשלג, כן נמי ענין הניסוכין, דבכל השנה היא רק ניסוך היין, ובחג שהוא זמן צאת השנה ובאספך את...",
+      "relationship_type": "self_cross_reference",
+      "footnote_he": "בדרשתו לסוכות מפרש השם משמואל את מאמר הזוהר על גיהינום של אש ושל שלג, הממרקים בהתאמה עבירות שבחמימות היצר ועבירות שבקרירות ועצלות, וכיצד המצוות מגינות משניהם.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-miketz-5672-03-03",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "שם משמואל מבאר בזוהר שגיהנם של אש ושלג ממרקים עבירות מחמימות ומקרירות וכנגדם ניסוך היין והמים."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL01",
+      "shared_anchors": [
+        "Zohar, Vayechi 60:597-607"
+      ],
+      "guiding_question_he": "כיצד מכוונים שני מיני המירוק של אש ושלג כנגד שתי מידות הפגם שבעבודת האדם, ומהו הכוח המגן מפניהם?"
+    }
+  ],
+  "theme_memberships": []
+}

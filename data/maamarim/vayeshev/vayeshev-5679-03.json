@@ -456,7 +456,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "בראשית ל״ז:י׳",
       "sefaria_ref": "Genesis 37:10",
       "sefaria_url": "https://www.sefaria.org/Genesis_37.10",
@@ -515,7 +515,7 @@
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
+      "usage_role": "proof_text",
       "display_ref_he": "בראשית רבה פ״ד:י״א",
       "sefaria_ref": "Bereshit Rabbah 84:11",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.11",
@@ -568,7 +568,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
+      "usage_role": "proof_text",
       "display_ref_he": "ירמיהו כ״ט:כ״ז",
       "sefaria_ref": "Jeremiah 29:27",
       "sefaria_url": "https://www.sefaria.org/Jeremiah_29.27",
@@ -704,7 +704,7 @@
         "char_end": 194,
         "exact_text": "בהא שאותא בהגדה וירד מצרימה אנוס עפ\"י הדיבור"
       },
-      "category": "midrash_aggadah",
+      "category": "rishonim",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "הגדה של פסח, מגיד (ארמי אובד אבי)",
@@ -734,7 +734,16 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pesach Haggadah",
-      "source_version_url": "http://www.daat.ac.il/daat/shabat/pesach/hagada-2.htm"
+      "source_version_url": "http://www.daat.ac.il/daat/shabat/pesach/hagada-2.htm",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5679-01-s17-07",
+          "sefaria_ref": "Commentary of Ritva on Pesach Haggadah, Magid, First Fruits Declaration 3:2",
+          "display_he": "ביאור הריטב\"א על הגדה של פסח, מגיד, ארמי אבד אבי ג׳:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s17-03",
@@ -909,6 +918,15 @@
           6,
           23
         ]
+      ],
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5679-01-s17-02",
+          "sefaria_ref": "Pesach Haggadah, Magid, First Fruits Declaration 3",
+          "display_he": "הגדה של פסח, מגיד (ארמי אובד אבי)",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
       ]
     },
     {

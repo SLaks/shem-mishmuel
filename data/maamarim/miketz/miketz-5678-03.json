@@ -1,0 +1,761 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "miketz-5678-03",
+  "volume_id": "bereishis",
+  "section_id": "miketz",
+  "sequence_in_year": 3,
+  "year": {
+    "hebrew": "תרע\"ח",
+    "numeric": 5678,
+    "historical_era": "wwi_refugee_lodz",
+    "era_label_he": "שנות המלחמה והגלות ללודז׳ (תרע\"ה–תרע\"ח)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_miketz",
+      "shabbos_chanukah"
+    ],
+    "label_he": "שנת תרע\"ח. מקץ ושבת חנוכה"
+  },
+  "title": {
+    "header_he": "שורש גזירות יון ושלוש מצוות חנוכה כנגדן",
+    "subtitle_he": "ממידות דוד יוסף ומשה אל ההודאה ההלל והנר",
+    "dibur_hamatchil_he": "הנה היוונים גזרו על חודש, מילה, ושבת, כדאיתא בספה\"ק, ונראה"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Miketz 9:23-25",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.9.23-25",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Miketz 9",
+    "maamar_index_in_chapter": 3,
+    "chapter_maamar_count": 3
+  },
+  "mavo": {
+    "summary_he": "המאמר מקשר בין שלוש גזירות יוון על חודש מילה ושבת לבין מידות דוד יוסף ומשה, ומבאר כיצד נצחון ישראל בחכמה אלוקית זיכה אותם בהודאה הלל ונר חנוכה.",
+    "opening_anchor": {
+      "display_ref_he": "ילקוט שמעוני על נ\"ך תשמ״ה:ד׳",
+      "sefaria_ref": "Yalkut Shimoni on Nach 745:4",
+      "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_745.4",
+      "focus_quote_he": "ובילקוט שלח אורך"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "מניין היה למלכות יון כוח כה גדול לגזור על חודש מילה ושבת, וכיצד הוקבלו שלוש מצוות חנוכה לגזירות אלו?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          2,
+          3
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "כוח יון נובע מסילוק החיבור וביטול אות האל״ף, ואילו בריחת ישראל מחכמה חיצונית מעלה אותם אל החכמה האלוקית המאחדת ומכריעה את הטומאה.",
+      "intellectual_roots": [
+        "חכמת הזוהר",
+        "תורת מהר״ל"
+      ]
+    },
+    "avodah_takeaway_he": "למסור את הנפש בהתרחקות מחכמות ומהנאות זרות, ובכך לזכות לחכמה אלוקית, לשמחת קודש של כל האיברים ולהארת השכל."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Miketz 9:23",
+      "discourse_role": "yesod",
+      "resolves_kushya_ids": [],
+      "source_raw": "הנה היוונים גזרו על חודש, מילה, ושבת, כדאיתא בספה\"ק, ונראה שחודש הוא מדתו של דהמע\"ה וכאמרם ז\"ל דשלח לי' סימנא דוד מלך ישראל חי וקיים, מילה היא מדתו של יוסף צדיק יסוד עולם שומר הברית, שבת הוא מדתו של מרע\"ה שהוא הבריר השבת להיות נפושים בו במצרים כבמדרש, ושע\"ז אנו אומרים בתפילת שחרית ישמח משה במתנת חלקו, וזה שהי' להיוונים כח גדול כ\"כ לגזור גזירות כאלו נרמז בשמם יון שהם לעומת תיבת אין בכתרין עלאין קדישין כן הוא יון בכתרין תתאין מסאבין אותיות דדין כאותיות דדין בחילוף א' בוואו, והיינו שידוע שתיבת אין מרמז לשלשה הראשונות, אות א' רומז לאלופו של עולם, אות יוד רומז לחכמה ראשית המציאות שאין בה השגה לנבראים, וע\"כ נרמז באות יוד קטנה שבאותיות שאין להנבראים השגה בה כמ\"ש הרמב\"ן בראשית, אות נון רומז לחמשים שערי בינה, ולעומתם להבדיל בין טומאה לטהרה הם אותיות יון, אלא שאין שייך בו א' שרומז לאלופו של עולם, והם ענינם להיפוך, וכבר אמרנו ששלש מלכיות הראשונות מושכים לע\"ז ג\"ע ושפ\"ד, ומלכות יון לשפ\"ד באשר ענין שפ\"ד הוא סילוק חיבור הנשמה שמן העליונים להגוף שמתחתונים, ע\"כ כל מיני מיתה מכונה בשם שפ\"ד אפי' החונק שלא יצא ממנו דם, מפני שענין הדם הוא המחבר כמ\"ש האריז\"ל ע\"כ סילוק החיבור מכונה בשם שפ\"ד, וזה הי' ענין מלכות יון, וע\"כ גזרו כתבו לכם על קרן השור שאין לכם חלק באלקי ישראל, והכל מפני מהותם וענינם העדר וסילוק החיבור, וע\"כ אין בשמם אות הא' הרומז לאלופו של עולם המחבר כל המציאות, ועוד ידוע שאין בחיצונים מדת הכתר וחוצפא מלכותא בלי תגא וכתר נהפך להם לכרת, ובא במקומו אות ואו שנקרא בריח התיכון המבריח מן הקצה אל הקצה, ומ\"מ מפני זה כחם כ\"כ גדול עד שגזרו גזירות כאלו:",
+      "source_nikud": "הִנֵּה הַיְוָונִים גָּזְרוּ עַל חוֹדֶשׁ, מִילָה, וְשַׁבָּת, כִּדְאִיתָא בספה\"ק, וְנִרְאֶה שֶׁחוֹדֶשׁ הוּא מִדָּתוֹ שֶׁל דהמע\"ה וּכְאׇמְרָם ז\"ל דְּשָׁלַח לֵי' סִימָנָא דָּוִד מֶלֶךְ יִשְׂרָאֵל חַי וְקַיָּים, מִילָה הִיא מִדָּתוֹ שֶׁל יוֹסֵף צַדִּיק יְסוֹד עוֹלָם שׁוֹמֵר הַבְּרִית, שַׁבָּת הוּא מִדָּתוֹ שֶׁל מרע\"ה שֶׁהוּא הִבְרִיר הַשַּׁבָּת לִהְיוֹת נְפוּשִׁים בּוֹ בְּמִצְרַיִם כְּבַמִּדְרָשׁ, ושע\"ז אָנוּ אוֹמְרִים בִּתְפִילַּת שַׁחֲרִית יִשְׂמַח מֹשֶׁה בְּמַתְּנַת חֶלְקוֹ, וְזֶה שֶׁהָיָ' לְהַיְּוָונִים כֹּחַ גָּדוֹל כ\"כ לִגְזוֹר גְּזֵירוֹת כְּאִלּוּ נִרְמַז בִּשְׁמָם יָוָן שֶׁהֵם לְעוּמַּת תֵּיבַת אֵין בְּכִתְרֵין עִלָּאִין קַדִּישִׁין כֵּן הוּא יָוָן בְּכִתְרֵין תִּתְאַיֵּן מְסָאֲבִין אוֹתִיּוֹת דְּדִין כְּאוֹתִיּוֹת דְּדִין בְּחִילּוּף א' בְּוָואו, וְהַיְינוּ שֶׁיָּדוּעַ שֶׁתֵּיבַת אֵין מְרַמֵּז לִשְׁלֹשָׁה הָרִאשׁוֹנוֹת, אוֹת א' רוֹמֵז לְאַלּוּפוֹ שֶׁל עוֹלָם, אוֹת יוֹד רוֹמֵז לַחׇכְמָה רֵאשִׁית הַמְּצִיאוּת שֶׁאֵין בָּהּ הַשָּׂגָה לַנִּבְרָאִים, וע\"כ נִרְמַז בְּאוֹת יוֹד קְטַנָּה שֶׁבָּאוֹתִיּוֹת שֶׁאֵין לְהַנִּבְרָאִים הַשָּׂגָה בָּהּ כמ\"ש הרמב\"ן בְּרֵאשִׁית, אוֹת נוּן רוֹמֵז לַחֲמִשִּׁים שַׁעֲרֵי בִּינָה, וּלְעוּמָּתָם לְהַבְדִּיל בֵּין טוּמְאָה לְטָהֳרָה הֵם אוֹתִיּוֹת יָוָן, אֶלָּא שֶׁאֵין שַׁיָּיךְ בּוֹ א' שֶׁרוֹמֵז לְאַלּוּפוֹ שֶׁל עוֹלָם, וְהֵם עִנְיָנָם לְהִיפּוּךְ, וּכְבָר אָמַרְנוּ שֶׁשָּׁלֹשׁ מַלְכֻיוֹת הָרִאשׁוֹנוֹת מוֹשְׁכִים לע\"ז ג\"ע ושפ\"ד, וּמַלְכוּת יָוָן לשפ\"ד בַּאֲשֶׁר עִנְיַן שפ\"ד הוּא סִילּוּק חִיבּוּר הַנְּשָׁמָה שֶׁמִּן הָעֶלְיוֹנִים לְהַגּוּף שֶׁמִּתַּחְתּוֹנִים, ע\"כ כׇּל מִינֵי מִיתָה מְכוֹנָה בְּשֵׁם שפ\"ד אֲפִי' הַחוֹנֵק שֶׁלֹּא יָצָא מִמֶּנּוּ דָם, מִפְּנֵי שֶׁעִנְיַן הַדָּם הוּא הַמְחַבֵּר כמ\"ש האריז\"ל ע\"כ סִילּוּק הַחִיבּוּר מְכוֹנָה בְּשֵׁם שפ\"ד, וְזֶה הָיָ' עִנְיַן מַלְכוּת יָוָן, וע\"כ גָּזְרוּ כִּתְבוּ לָכֶם עַל קֶרֶן הַשּׁוֹר שֶׁאֵין לָכֶם חֵלֶק בֶּאֱלֹקֵי יִשְׂרָאֵל, וְהַכֹּל מִפְּנֵי מַהוּתָם וְעִנְיָנָם הָעֵדֶר וְסִילּוּק הַחִיבּוּר, וע\"כ אֵין בִּשְׁמָם אוֹת הא' הָרוֹמֵז לְאַלּוּפוֹ שֶׁל עוֹלָם הַמְחַבֵּר כׇּל הַמְּצִיאוּת, וְעוֹד יָדוּעַ שֶׁאֵין בַּחִיצוֹנִים מִדַּת הַכֶּתֶר וְחוּצְפָּא מַלְכוּתָא בְּלִי תָּגָא וְכֶתֶר נֶהְפַּךְ לָהֶם לְכָרֵת, וּבָא בִּמְקוֹמוֹ אוֹת וְאוֹ שֶׁנִּקְרָא בְּרִיחַ הַתִּיכוֹן הַמַּבְרִיחַ מִן הַקָּצֶה אֶל הַקָּצֶה, ומ\"מ מִפְּנֵי זֶה כֹּחָם כ\"כ גָּדוֹל עַד שֶׁגָּזְרוּ גְּזֵירוֹת כְּאִלּוּ:",
+      "rashei_tevos": [
+        {
+          "char_start": 45,
+          "char_end": 51,
+          "abbr": "בספה\"ק",
+          "expanded_he": "בספרים הקדושים"
+        },
+        {
+          "char_start": 77,
+          "char_end": 83,
+          "abbr": "דהמע\"ה",
+          "expanded_he": "דהמלך עליו השלום"
+        },
+        {
+          "char_start": 91,
+          "char_end": 94,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 199,
+          "char_end": 204,
+          "abbr": "מרע\"ה",
+          "expanded_he": "משה רבינו עליו השלום"
+        },
+        {
+          "char_start": 252,
+          "char_end": 257,
+          "abbr": "ושע\"ז",
+          "expanded_he": "ושעל זה"
+        },
+        {
+          "char_start": 329,
+          "char_end": 332,
+          "abbr": "כ\"כ",
+          "expanded_he": "כל כך"
+        },
+        {
+          "char_start": 604,
+          "char_end": 608,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 659,
+          "char_end": 663,
+          "abbr": "כמ\"ש",
+          "expanded_he": "כמו שכתב"
+        },
+        {
+          "char_start": 664,
+          "char_end": 670,
+          "abbr": "הרמב\"ן",
+          "expanded_he": "הרמב\"ן (רבי משה בן נחמן)"
+        },
+        {
+          "char_start": 855,
+          "char_end": 859,
+          "abbr": "לע\"ז",
+          "expanded_he": "לעבודה זרה"
+        },
+        {
+          "char_start": 860,
+          "char_end": 863,
+          "abbr": "ג\"ע",
+          "expanded_he": "גילוי עריות"
+        },
+        {
+          "char_start": 864,
+          "char_end": 869,
+          "abbr": "ושפ\"ד",
+          "expanded_he": "ושפיכות דמים"
+        },
+        {
+          "char_start": 882,
+          "char_end": 887,
+          "abbr": "לשפ\"ד",
+          "expanded_he": "לשפיכות דמים"
+        },
+        {
+          "char_start": 898,
+          "char_end": 902,
+          "abbr": "שפ\"ד",
+          "expanded_he": "שפיכות דמים"
+        },
+        {
+          "char_start": 955,
+          "char_end": 958,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 987,
+          "char_end": 991,
+          "abbr": "אפי'",
+          "expanded_he": "אפילו"
+        },
+        {
+          "char_start": 1040,
+          "char_end": 1044,
+          "abbr": "כמ\"ש",
+          "expanded_he": "כמו שכתב"
+        },
+        {
+          "char_start": 1045,
+          "char_end": 1052,
+          "abbr": "האריז\"ל",
+          "expanded_he": "האריז\"ל (רבי יצחק לוריא ז\"ל)"
+        },
+        {
+          "char_start": 1053,
+          "char_end": 1056,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 1110,
+          "char_end": 1114,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 1210,
+          "char_end": 1214,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 1407,
+          "char_end": 1411,
+          "abbr": "ומ\"מ",
+          "expanded_he": "ומכל מקום"
+        },
+        {
+          "char_start": 1424,
+          "char_end": 1427,
+          "abbr": "כ\"כ",
+          "expanded_he": "כל כך"
+        }
+      ],
+      "step_he": "שיוך שלוש הגזירות לדוד יוסף ומשה ושורש כוח יון בפירוד",
+      "glosses_he": [
+        {
+          "char_start": 416,
+          "char_end": 434,
+          "phrase_he": "כתרין תתאין מסאבין",
+          "gloss_he": "כתרים תחתונים טמאים, כינוי בזוהר לכוחות הטומאה המקבילים לספירות הקדושה"
+        },
+        {
+          "char_start": 1305,
+          "char_end": 1325,
+          "phrase_he": "חוצפא מלכותא בלי תגא",
+          "gloss_he": "ביטוי תלמודי שמשמעו שהעזות היא כמלכות ללא כתר, כוח מנותק מקדושה"
+        }
+      ]
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Miketz 9:24",
+      "discourse_role": "development",
+      "resolves_kushya_ids": [],
+      "source_raw": "אך ישראל גברו עליהם ונצחום, והיינו עפי\"מ שהגדנו כבר כמה פעמים בשם הזוה\"ק שלעומת שאדם בורח מן צד הרע בא כנגדו לצד הטוב, והנה כח היוונים הי' גדול מפאת חכמות חיצוניות שהיו בהם, וע\"כ ישראל שבמסירת נפשם ברחו מחכמת היוונים זכו לעומתם לחכמה אלקית, שכל הנמצאים בעולם משם מקור מוצאם וכמ\"ש כולם בחכמה עשית, ואפילו צד הרע איננו חולק רשות לעצמו ח\"ו אלא הכל נמצא מאמיתת המצאו יתברך, וגם הם בכלל כולם בחכמה עשית, וע\"כ כשזכו ישראל לבחי' החכמה שהיא מקור ושורש הכל ממילא כל כתרין תתאין נפלו לפניהם:",
+      "source_nikud": "אַךְ יִשְׂרָאֵל גָּבְרוּ עֲלֵיהֶם וְנִצְּחוּם, וְהַיְינוּ עפי\"מ שֶׁהִגַּדְנוּ כְּבָר כַּמָּה פְּעָמִים בְּשֵׁם הזוה\"ק שֶׁלְּעוּמַּת שֶׁאָדָם בּוֹרֵחַ מִן צַד הָרַע בָּא כְּנֶגְדּוֹ לְצַד הַטּוֹב, וְהִנֵּה כֹּחַ הַיְוָונִים הָיָ' גָּדוֹל מִפְּאַת חׇכְמוֹת חִיצוֹנִיּוֹת שֶׁהָיוּ בָּהֶם, וע\"כ יִשְׂרָאֵל שֶׁבִּמְסִירַת נַפְשָׁם בָּרְחוּ מֵחׇכְמַת הַיְוָונִים זָכוּ לְעוּמָּתָם לְחָכְמָה אֱלֹקִית, שֶׁכׇּל הַנִּמְצָאִים בָּעוֹלָם מִשָּׁם מְקוֹר מוֹצָאָם וכמ\"ש כּוּלָּם בְּחָכְמָה עָשִׂיתָ, וַאֲפִילּוּ צַד הָרַע אֵינֶנּוּ חוֹלֵק רְשׁוּת לְעַצְמוֹ ח\"ו אֶלָּא הַכֹּל נִמְצָא מֵאֲמִיתַּת הִמָּצְאוּ יִתְבָּרֵךְ, וְגַם הֵם בִּכְלַל כּוּלָּם בְּחָכְמָה עָשִׂיתָ, וע\"כ כְּשֶׁזָּכוּ יִשְׂרָאֵל לִבְחִי' הַחׇכְמָה שֶׁהִיא מָקוֹר וְשׁוֹרֶשׁ הַכֹּל מִמֵּילָא כׇּל כִּתְרֵין תִּתְאַיֵּן נָפְלוּ לִפְנֵיהֶם:",
+      "rashei_tevos": [
+        {
+          "char_start": 35,
+          "char_end": 40,
+          "abbr": "עפי\"מ",
+          "expanded_he": "על פי מה"
+        },
+        {
+          "char_start": 66,
+          "char_end": 72,
+          "abbr": "הזוה\"ק",
+          "expanded_he": "הזוהר הקדוש"
+        },
+        {
+          "char_start": 174,
+          "char_end": 178,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 274,
+          "char_end": 279,
+          "abbr": "וכמ\"ש",
+          "expanded_he": "וכמו שכתוב"
+        },
+        {
+          "char_start": 333,
+          "char_end": 336,
+          "abbr": "ח\"ו",
+          "expanded_he": "חס ושלום"
+        },
+        {
+          "char_start": 399,
+          "char_end": 403,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 416,
+          "char_end": 421,
+          "abbr": "לבחי'",
+          "expanded_he": "לבחינת"
+        }
+      ],
+      "step_he": "הבריחה מחכמות חיצוניות זיכתה את ישראל בחכמה אלוקית המבטלת את הטומאה"
+    },
+    {
+      "seg_index": 3,
+      "sefaria_segment_ref": "Shem MiShmuel, Miketz 9:25",
+      "discourse_role": "tirutz",
+      "resolves_kushya_ids": [],
+      "source_raw": "ולפי האמור יובן מה שזכו ישראל לשלשה מצוות נ\"ח הלל והודאה, הודאה היא מדתו של דוד כמ\"ש במאמר הקדום, והיא לעומת גזירת החודש, זכו ישראל להודאה, הלל הוא מדתו של יוסף, כי ענין הלל הוא שמחת ורגש הנפש, שכל אברי הנפש מתאחדים ברגש קודש עד שנתפרץ ההלל מתוך פיו, והוא לעומת שמירת הברית שכל שאין רמ\"ח אבריו מרגישין וכו', ובאמת שזה תלוי בזה, שלעומת שאדם שומר בריתו לבל יהי' כל רמ\"ח אבריו מרגישין במה שאינו ראוי, זוכה לעומתו שיהי' כל רמ\"ח אבריו מרגישין ברגש קודש, א\"כ הלל מתייחס ליוסף כנישו דכל נהורין וכהוראת שמו ע\"ש אסוף שהוא אסיפת והתאחדות כל רמ\"ח אברים ברגשת קודש לעומת שמירת הברית, וע\"כ זכו ישראל להלל מקביל לגזירת היוונים על מילה מדתו של יוסף, נ\"ח הוא אור רומז לאור השכל, והוא מתייחס למרע\"ה, ובמדרש שוחר טוב ובילקוט שלח אורך ואמיתך, אורך זה משיח ואמיתך זה אלי' כמ\"ש שלח משה עבדו אהרן אשר בחר בו והם מקבילים אלו מול אלו, הרי כי אור מתייחס למרע\"ה, וכן ברש\"י בפסוק ותרא אותו כי טוב הוא כשנולד נתמלא כל הבית אורה, ע\"כ זכו ישראל למצוות נ\"ח דומיא דמנורה תקנוהו שהוא אור החכמה והשכל כאמרם ז\"ל, הרוצה להחכים ידרים, מקביל לגזירת היוונים על שבת מדתו של מרע\"ה:",
+      "source_nikud": "וּלְפִי הָאָמוּר יוּבָן מַה שֶׁזָּכוּ יִשְׂרָאֵל לִשְׁלֹשָׁה מִצְווֹת נ\"ח הַלֵּל וְהוֹדָאָה, הוֹדָאָה הִיא מִדָּתוֹ שֶׁל דָּוִד כמ\"ש בְּמַאֲמַר הַקָּדוּם, וְהִיא לְעוּמַּת גְּזֵירַת הַחוֹדֶשׁ, זָכוּ יִשְׂרָאֵל לְהוֹדָאָה, הַלֵּל הוּא מִדָּתוֹ שֶׁל יוֹסֵף, כִּי עִנְיַן הַלֵּל הוּא שִׂמְחַת וּרְגַשׁ הַנֶּפֶשׁ, שֶׁכׇּל אֶבְרֵי הַנֶּפֶשׁ מִתְאַחֲדִים בְּרָגֶשׁ קוֹדֶשׁ עַד שֶׁנִּתְפָּרֵץ הַהַלֵּל מִתּוֹךְ פִּיו, וְהוּא לְעוּמַּת שְׁמִירַת הַבְּרִית שֶׁכׇּל שֶׁאֵין רמ\"ח אֲבָרָיו מַרְגִּישִׁין וכו', וּבֶאֱמֶת שֶׁזֶּה תָּלוּי בָּזֶה, שֶׁלְּעוּמַּת שֶׁאָדָם שׁוֹמֵר בְּרִיָּתוֹ לְבַל יִהְיֶ' כׇּל רמ\"ח אֲבָרָיו מַרְגִּישִׁין בְּמַה שֶׁאֵינוֹ רָאוּי, זוֹכֶה לְעוּמָּתוֹ שֶׁיִּהְיֶ' כׇּל רמ\"ח אֲבָרָיו מַרְגִּישִׁין בְּרָגֶשׁ קוֹדֶשׁ, א\"כ הִלֵּל מִתְיַיחֵס לְיוֹסֵף כַּנִּישׁוּ דְּכׇל נְהוֹרִין וּכְהוֹרָאַת שְׁמוֹ ע\"ש אָסוֹף שֶׁהוּא אֲסִיפַת וְהִתְאַחֲדוּת כׇּל רמ\"ח אֵבָרִים בְּרִגְשַׁת קוֹדֶשׁ לְעוּמַּת שְׁמִירַת הַבְּרִית, וע\"כ זָכוּ יִשְׂרָאֵל לְהַלֵּל מְקַבֵּיל לִגְזֵירַת הַיְוָונִים עַל מִילָה מִדָּתוֹ שֶׁל יוֹסֵף, נ\"ח הוּא אוֹר רוֹמֵז לְאוֹר הַשֵּׂכֶל, וְהוּא מִתְיַיחֵס למרע\"ה, וּבְמִדְרַשׁ שׁוֹחֵר טוֹב וּבְיַלְקוּט שְׁלַח אוֹרֵךְ וַאֲמִיתָּךְ, אוֹרֵךְ זֶה מָשִׁיחַ וַאֲמִיתָּךְ זֶה אֵלִיָּ' כמ\"ש שָׁלַח מֹשֶׁה עַבְדּוֹ אַהֲרֹן אֲשֶׁר בָּחַר בּוֹ וְהֵם מַקְבִּילִים אֵלּוּ מוּל אֵלּוּ, הֲרֵי כִּי אוֹר מִתְיַיחֵס למרע\"ה, וְכֵן ברש\"י בַּפָּסוּק וַתֵּרֶא אוֹתוֹ כִּי טוֹב הוּא כְּשֶׁנּוֹלַד נִתְמַלֵּא כׇּל הַבַּיִת אוֹרָה, ע\"כ זָכוּ יִשְׂרָאֵל לַמִּצְווֹת נ\"ח דֻּומְיָא דִּמְנוֹרָה תִּקְּנוּהוּ שֶׁהוּא אוֹר הַחׇכְמָה וְהַשֵּׂכֶל כְּאׇמְרָם ז\"ל, הָרוֹצֶה לְהַחְכִּים יַדְרִים, מְקַבֵּיל לִגְזֵירַת הַיְוָונִים עַל שַׁבָּת מִדָּתוֹ שֶׁל מרע\"ה:",
+      "rashei_tevos": [
+        {
+          "char_start": 42,
+          "char_end": 45,
+          "abbr": "נ\"ח",
+          "expanded_he": "נר חנוכה"
+        },
+        {
+          "char_start": 80,
+          "char_end": 84,
+          "abbr": "כמ\"ש",
+          "expanded_he": "כמו שכתוב"
+        },
+        {
+          "char_start": 283,
+          "char_end": 287,
+          "abbr": "רמ\"ח",
+          "expanded_he": "מאתיים וארבעים ושמונה"
+        },
+        {
+          "char_start": 302,
+          "char_end": 306,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        },
+        {
+          "char_start": 363,
+          "char_end": 367,
+          "abbr": "רמ\"ח",
+          "expanded_he": "מאתיים וארבעים ושמונה"
+        },
+        {
+          "char_start": 419,
+          "char_end": 423,
+          "abbr": "רמ\"ח",
+          "expanded_he": "מאתיים וארבעים ושמונה"
+        },
+        {
+          "char_start": 449,
+          "char_end": 452,
+          "abbr": "א\"כ",
+          "expanded_he": "אם כן"
+        },
+        {
+          "char_start": 499,
+          "char_end": 502,
+          "abbr": "ע\"ש",
+          "expanded_he": "על שם"
+        },
+        {
+          "char_start": 531,
+          "char_end": 535,
+          "abbr": "רמ\"ח",
+          "expanded_he": "מאתיים וארבעים ושמונה"
+        },
+        {
+          "char_start": 572,
+          "char_end": 576,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 635,
+          "char_end": 638,
+          "abbr": "נ\"ח",
+          "expanded_he": "נר חנוכה"
+        },
+        {
+          "char_start": 675,
+          "char_end": 681,
+          "abbr": "למרע\"ה",
+          "expanded_he": "למשה רבינו עליו השלום"
+        },
+        {
+          "char_start": 752,
+          "char_end": 756,
+          "abbr": "כמ\"ש",
+          "expanded_he": "כמו שכתוב"
+        },
+        {
+          "char_start": 829,
+          "char_end": 835,
+          "abbr": "למרע\"ה",
+          "expanded_he": "למשה רבינו עליו השלום"
+        },
+        {
+          "char_start": 841,
+          "char_end": 846,
+          "abbr": "ברש\"י",
+          "expanded_he": "בפירוש רש\"י (רבי שלמה יצחקי)"
+        },
+        {
+          "char_start": 901,
+          "char_end": 904,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 922,
+          "char_end": 925,
+          "abbr": "נ\"ח",
+          "expanded_he": "נר חנוכה"
+        },
+        {
+          "char_start": 973,
+          "char_end": 976,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 1034,
+          "char_end": 1039,
+          "abbr": "מרע\"ה",
+          "expanded_he": "משה רבינו עליו השלום"
+        }
+      ],
+      "step_he": "הקבלת הודאה הלל ונר חנוכה למידות דוד יוסף ומשה כנגד הגזירות",
+      "glosses_he": [
+        {
+          "char_start": 470,
+          "char_end": 486,
+          "phrase_he": "כנישו דכל נהורין",
+          "gloss_he": "התכנסות ואיסוף כל האורות הרוחניים, כינוי בספר הזהר למידת יסוד ויוסף הצדיק"
+        }
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-vag-miketz-5678-03-01-031",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 38,
+        "char_end": 51,
+        "exact_text": "כדאיתא בספה\"ק"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בני יששכר, מאמרי כסלו טבת",
+      "sefaria_ref": "External:בני יששכר, מאמרי כסלו טבת",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-vag-miketz-5678-03-01-031",
+      "attribution_note_he": "מבואר בבני יששכר מאמרי כסלו טבת ובבית יוסף אורח חיים סימן תר״ע שגזרו היוונים על שבת חודש ומילה.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-vag-miketz-5678-03-01-031"
+      }
+    },
+    {
+      "citation_id": "cit-miketz-5678-03-04",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 100,
+        "char_end": 126,
+        "exact_text": "לי' סימנא דוד מלך ישראל חי"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ראש השנה כ״ה ע״א",
+      "sefaria_ref": "Rosh Hashanah 25a 9",
+      "sefaria_url": "https://www.sefaria.org/Rosh_Hashanah_25a_9",
+      "canonical_excerpt_he": "רַבִּי חִיָּיא חַזְיֵיא לְסֵיהֲרָא דַּהֲוָה קָאֵי בְּצַפְרָא דְּעֶשְׂרִים וְתִשְׁעָה. שְׁקַל קָלָא פְּתַק בֵּיהּ, אֲמַר: לְאוּרְתָּא בָּעֵינַן לְקַדּוֹשֵׁי בָּךְ, וְאַתְּ קָיְימַתְּ הָכָא?! זִיל אִיכַּסִּי. אֲמַר לֵיהּ רַבִּי לְרַבִּי חִיָּיא: זִיל לְעֵין טָב וְקַדְּשֵׁיהּ לְיַרְחָא, וּשְׁלַח לִי סִימָנָא: ״דָּוִד מֶלֶ",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-miketz-5678-03-04"
+      },
+      "quote_spans": [
+        [
+          294,
+          315
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org"
+    },
+    {
+      "citation_id": "cit-miketz-5678-03-05",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 1110,
+        "char_end": 1135,
+        "exact_text": "וע\"כ גזרו כתבו לכם על קרן"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "מגלה עמוקות על התורה, מקץ ח׳",
+      "sefaria_ref": "Megalleh Amukkot on Torah, Miketz 8",
+      "sefaria_url": "https://www.sefaria.org/Megalleh_Amukkot_on_Torah,_Miketz_8",
+      "canonical_excerpt_he": "ויהי מקץ שנתים ימים. (איוב כח) קץ שם לחושך מרמז על גלות יון שהחשיכו עיניהם של ישראל בגזירותיו ואמרו כתבו לכם על קרן שור אין לכם חלק באלקי ישראל ע\"פ הגמרא העתיקו בימי תלמי המלך התורה לשבעים לשון כדאיתא במגילה ובפרק שור שנגח כבר שלחה מלכות הרשעה לחכמים כדין שור של וכו' (חבקוק ג) ויתר גוים ראה ז' מצות ויתר ממונן לישראל וד",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-miketz-5678-03-05"
+      },
+      "quote_spans": [
+        [
+          100,
+          115
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Lublin, 1884",
+      "source_version_url": "https://www.nli.org.il/en/books/NNL_ALEPH990020868970205171/NLI"
+    },
+    {
+      "citation_id": "cit-miketz-5678-03-06",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 1383,
+        "char_end": 1411,
+        "exact_text": "המבריח מן הקצה אל הקצה, ומ\"מ"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "כתם פז על ספר הזהר י״א:ד׳",
+      "sefaria_ref": "Ketem Paz on Zohar 11:4",
+      "sefaria_url": "https://www.sefaria.org/Ketem_Paz_on_Zohar_11.4",
+      "canonical_excerpt_he": "אשגחו ר' אלעזר ור' אבא וטעמו נופת צוף חידתו ועדין חשבו כי היה איש אחד מיושבי לוד ושנשא החידה והמשל על המקום ועוד רצו להכירו מפאת אביו כי כן יתכן ישאלו לאנשי המקום מי הוא בן פלוני השוכן עמכם במקום הזה ושאם יגיד להם שם אביו שינשקו רגליו והוא השיבם כי לא נסה ללכת בגדולות ובגאוה ולכן אמר לאו אורח דילי ככך לאתגאה באוריתא אב",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-miketz-5678-03-06"
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ketem_Paz_on_Zohar_11.4"
+    },
+    {
+      "citation_id": "cit-miketz-5678-03-07",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 1390,
+        "char_end": 1416,
+        "exact_text": "מן הקצה אל הקצה, ומ\"מ מפני"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ביאור הגר\"א על ספרא דצניעותא ב׳:ה׳",
+      "sefaria_ref": "Beur HaGra on Sifra DeTzniuta 2:5",
+      "sefaria_url": "https://www.sefaria.org/Beur_HaGra_on_Sifra_DeTzniuta_2.5",
+      "canonical_excerpt_he": "ואחיד לתתא להאי ולהאי ווי למאן דגלי פתחהא: ר\"ל אחר שקבל החסדים אז מוכן לזיווג כנ\"ל ומתייחד בנוק' כמ\"ש באדרא רבא שם עד דאתת מטרוניתא בתקונהא ויתיבת קמיה כו' ואתחברו אפין באפין וכד אתחברו אתבסמו דא בדא יומא דכלא אתבסם ביה ובג\"כ אתבסמו כו' ר\"ל שבזיווג נותן חסדים והיא גבורות מ\"ד ומ\"נ ומתבסמים יחד כמ\"ש שם דף קמ\"ב ע\"א בגין ל",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-miketz-5678-03-07"
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Beur_HaGra_on_Sifra_DeTzniuta_2.5"
+    },
+    {
+      "citation_id": "cit-miketz-5678-03-10",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 64,
+        "char_end": 79,
+        "exact_text": "היא מדתו של דוד"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "מגלה עמוקות על פרשת ואתחנן רל״ט:א׳",
+      "sefaria_ref": "Megalleh Amukkot on Parashat VaEtchanan 239:1",
+      "sefaria_url": "https://www.sefaria.org/Megalleh_Amukkot_on_Parashat_VaEtchanan_239.1",
+      "canonical_excerpt_he": "אופן רלט ביאר משה עוד בתפלה זו עניין התפלה, וזה כוונת רז\"ל [ברכות פרק א' (ח' ע\"א)] שיכנוס בב' פתחים בבית הכנסת, ב' פתחים סלקא דעתך, אלא אימא שיעור ב' פתחים. וכבר ידוע שצריך לתרץ שניהם, וכא' רבי יהושע בן לוי לעולם יהא אדם בעשרה ראשונים וכו', שהוא נוטל שכר כולם, שכר כולם סלקא דעתך, אלא כנגד כולם (ברכות מ\"ז ע\"ב). ותרוייהו",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-miketz-5678-03-10"
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Megalleh_Amukkot_on_Parashat_VaEtchanan_239.1"
+    },
+    {
+      "citation_id": "cit-miketz-5678-03-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 699,
+        "char_end": 715,
+        "exact_text": "ובילקוט שלח אורך"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "ילקוט שמעוני על נ\"ך תשמ״ה:ד׳",
+      "sefaria_ref": "Yalkut Shimoni on Nach 745:4",
+      "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_745.4",
+      "canonical_excerpt_he": "כי אתה אלהי מעוזי. עד שגאלת אבותינו ממרים לא נתנו לך עוז עזי וזמרת יה, אני איני כן אלא עד שלא תגאלני אני נותן לך עוז, ולא זה בלבד אלא ה' עוזי ומעוזי ומנוסי ביום צרה, למה קודר אתהלך בלחץ אויב ממה גאלת את אבותינו לא מן הלחץ שהיו לוחצים אותם וכן הוא אומר וגם ראיתי את הלחץ. למה קודר אתהלך בלחץ אויב לא שלחת להם גאולה שנאמר שלח משה עבדו אהרן אשר בחר בו שלח לי אף ש",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-miketz-5678-03-01"
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Yalkut Shimoni on Nach",
+      "source_version_url": "http://www.tsel.org/torah/yalkutsh/"
+    },
+    {
+      "citation_id": "cit-miketz-5678-03-11",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 757,
+        "char_end": 785,
+        "exact_text": "שלח משה עבדו אהרן אשר בחר בו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים ק״ה:כ״ו",
+      "sefaria_ref": "Psalms 105:26",
+      "sefaria_url": "https://www.sefaria.org/Psalms_105.26",
+      "canonical_excerpt_he": "שָׁ֭לַח מֹשֶׁ֣ה עַבְדּ֑וֹ אַ֝הֲרֹ֗ן אֲשֶׁ֣ר בָּחַר־בּֽוֹ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-miketz-5678-03-11"
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-miketz-5678-03-01",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "חודש מילה ושבת",
+      "target_work": {
+        "sefer_he": "שם משמואל",
+        "author_he": "רבי שמואל בורנשטיין מסוכטשוב",
+        "intellectual_stream": "intra_shem_mishmuel",
+        "stream_label_he": "שם משמואל במקומות אחרים",
+        "court_id": "sochatchov",
+        "reliability": "primary"
+      },
+      "display_ref_he": "שם משמואל, חנוכה ע״ח:ה׳",
+      "sefaria_ref": "Shem MiShmuel, Chanukah 78:5",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_78.5",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "ולפי האמור יתפרש מה שהיוונים גזרו שלשה גזירות על ישראל לבטל מהם חודש, מילה, ושבת, חודש מתיחס לדהמע\"ה כאמרם ז\"ל ושלח לי סימנא דוד מלך ישראל חי וקים, מילה מתיחסת ליוסף הצדיק שומר הברית והוא כפה את מצרים להמול, באמרו אלקי אינו זן את ערלים, שבת מתיחס ליעקאע\"ה נחלת יעקב שכתוב בו שמירת שבת להדיא כבמדרש, והיוונים שהי' בהם שלשה קליפות הנ\"ל שהם היפוך מדתו של יעקב ויוסף ודוד ע\"כ הי' בכחם לגזור שלשה גזירות הנ\"ל: ובזה יש לפרש הענין שתקנו החכמים שלשה מצות, נרות, הלל, והודאה, שכשגברו ישראל ונצחו את היוונים שהי' נכלל בהם שלשה קליפות הנ\"ל, א\"כ חזרו להאיר בישראל אורות של שלשה צדיקים הנ\"ל יעקב ויוסף ודוד, ולעומת יעקאע\"ה שבמדרש ריש ויצא שיעקב שמו שמש שהוא מאיר לארץ ולדרים עלי' תקנו נרות חנוכה להאיר אפי' לרה\"ר, וע\"ז כתיב והי' אור ישראל לאש וקדושו ללהבה, ולעומת יוסף הצדיק שהי' מדתו הגבהת הלב בדרכי ה' והי' תמיד בנהירו דאנפין,...",
+      "relationship_type": "self_cross_reference",
+      "footnote_he": "במאמר המקביל בחנוכה משייך השם משמואל את החודש לדוד ואת המילה ליוסף אך מייחס את השבת ליעקב אבינו, ואילו כאן מידת השבת מיוחסת למשה רבנו.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-miketz-5678-03-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 3,
+          "total": 9
+        },
+        "blind_target_thesis_he": "השם משמואל בחנוכה מקביל את גזירות חודש מילה ושבת לדוד יוסף ויעקב."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL01",
+      "guiding_question_he": "כיצד משתנה ייחוס המידה השלישית של השבת והנרות בין שני מאמרי השם משמואל על חנוכה?"
+    },
+    {
+      "parallel_id": "par-miketz-5678-03-02",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "גזירת החודש",
+      "target_work": {
+        "sefer_he": "פרי צדיק",
+        "author_he": "רבי צדוק הכהן מלובלין",
+        "intellectual_stream": "izhbitz_radzin_lublin",
+        "stream_label_he": "איזביצה, ראדזין ולובלין",
+        "court_id": "lublin_kozhnitz",
+        "reliability": "primary"
+      },
+      "display_ref_he": "פרי צדיק, מקץ י׳:א׳",
+      "sefaria_ref": "Peri Tzadik, Miketz 10:1",
+      "sefaria_url": "https://www.sefaria.org/Peri_Tzadik,_Miketz_10.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "...יראים לקדש במקומו ואמר ושלח לי סימנא דוד מלך ישראל חי וקים שיראו לומר בפירוש קידוש החודש וא\"ל שישלח לו ברמיזא וכמו כן (סנהדרין יב.) בקשו לקבוע נציב אחד ולא הניחן וכו' ור' עקיבא ירד לבבל לקדש את החודש (כמ\"ש ברכות סג.) ג\"כ מצד שהיה ירא בא\"י מהגזירה. אבל על חודש עצמו לא שייך גזירה שאין שום היכר מיוחד למשונה לישראל ביום ר\"ח משאר אומות דמותרים בכל מלאכות וליכא בו שום מעשה יד שיעשו בו ישראל שיגזרו ע\"ז לבטל דעל תוס' תפלת מוסף מאי נ\"מ להו בין זה לתפלת שחרית. והנה הגזירות על שבת ומילה היה מצד שבשני קדושות הללו ישראל מובדלים לגמרי מהם כי אין להם שום שייכות בקדושת שבת ומילה כידוע אבל מאי איכפת להו שישראל מקדשין החודש ומה ראו על ככה לגזור על זה. אכן הנה הגזרות שגזרו על ישראל היה מצד קנאתם בקדושת ישראל שידעו שישראל במצות אלו מחשיבים עצמם לקדושים מכל. ושרק הם עיקר המכוון בבריאת העולם דכתיב קודש ישראל לה' וגו' וע\"ז מורה...",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "הפרי צדיק מבאר שהיוונים קינאו בקדושת ישראל וידעו שקידוש החודש מבטא את היות ישראל עיקר המכוון בבריאה.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-miketz-5678-03-02",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "הפרי צדיק דן בגזירת היוונים על חודש מילה ושבת ומקשה על גזירת החודש."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pri Tzaddik, Lublin, 1901",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001986677",
+      "shared_anchors": [
+        "Rosh Hashanah 25a 9"
+      ],
+      "guiding_question_he": "מדוע גזרו היוונים על קידוש החודש אף שאין בו מלאכה הניכרת לעין כשבת ומילה?"
+    }
+  ],
+  "theme_memberships": []
+}
