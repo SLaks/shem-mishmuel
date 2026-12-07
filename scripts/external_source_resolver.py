@@ -1520,9 +1520,11 @@ def is_work_consistent(
 
     # 4. Generic category scoping (prevent Bavli/Midrash/Arizal generic refs from matching wrong categories)
     if "תלמוד בבלי" in disp_norm:
-        return cand_cat in ("bavli", "talmud"), True
+        return cand_provider == "sefaria" and cand_cat in ("bavli", "talmud"), True
     if any(g in disp_norm for g in ("מדרש רבה", 'מדרש חז"ל', "מדרש אגדה")) or disp_norm == "מדרש":
-        is_midrash = cand_cat in ("midrash", "midrash_aggadah", "midrash_halacha") or any(k in cand_ref_l or k in cand_work_l for k in ("rabbah", "tanchuma", "pesikta", "yalkut", "רבה", "מדרש", "תנחומא"))
+        is_midrash = (cand_provider == "sefaria" and cand_cat in ("midrash", "midrash_aggadah", "midrash_halacha")) or any(
+            k in cand_ref_l or k in cand_work_l for k in ("rabbah", "tanchuma", "pesikta", "yalkut", "רבה", "מדרש", "תנחומא")
+        )
         return is_midrash, True
     if any(g in disp_sq for g in ("כתבי האריזל", "כתבי הארי")) or disp_sq == "הארי":
         is_ari = any(k in cand_ref_l or k in cand_work_sq for k in ("sha'ar", "etz chaim", "pri etz chaim", "likkutei torah", "שער ", "עץ חיים", "לקוטי תורה", "ליקוטי תורה", "ארי"))

@@ -380,6 +380,8 @@ class TestRetrievalMappingAndSlicingFixes(unittest.TestCase):
         self.assertFalse(esr.is_work_consistent("ב\"ח, אורח חיים תר״ע", [], "Rabbeinu Bahya, Bereshit 6:9:3", "רבינו בחיי", "tanakh", "sefaria")[0])
         self.assertFalse(esr.is_work_consistent("ב\"ח, אורח חיים תר״ע", [], "Mivchar HaPeninim 32:7", "מבחר הפנינים", "musar", "sefaria")[0])
         self.assertFalse(esr.is_work_consistent("ב\"ח, אורח חיים תר״ע", [], "Siddur Ashkenaz, Weekday, Shacharit, Pesukei Dezimra, Yishtabach 1", "סידור אשכנז", "liturgy", "sefaria")[0])
+        self.assertFalse(esr.is_work_consistent("תלמוד בבלי", [], "Otzaria:אבני נזר#1", "אבני נזר", "bavli", "otzaria")[0])
+        self.assertFalse(esr.is_work_consistent('מדרש חז"ל', [], "Otzaria:אבני נזר#1", "אבני נזר", "midrash_aggadah", "otzaria")[0])
 
     def test_hebrew_display_to_sefaria_refs_bach_and_shaaar_hapesukim(self) -> None:
         bach_refs = esr.hebrew_display_to_sefaria_refs("ב\"ח, אורח חיים תר״ע", [])
