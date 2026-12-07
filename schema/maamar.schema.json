@@ -247,6 +247,11 @@
           "type": "string",
           "description": "Active contemplation prompt for Kinyan / Beit Midrash Mode."
         },
+        "typos": {
+          "type": "array",
+          "description": "Verified print/OCR typographical errors in the Piotrków source text, marked non-destructively with suggested Rabbinic Hebrew corrections (צ\"ל).",
+          "items": { "$ref": "#/$defs/TextTypoNote" }
+        },
         "editorial": {
           "type": "object",
           "additionalProperties": false,
@@ -460,6 +465,40 @@
       "minItems": 2,
       "maxItems": 2,
       "items": { "type": "integer", "minimum": 0 }
+    },
+    "TextTypoNote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["char_start", "char_end", "original_he", "suggested_he", "kind", "note_he"],
+      "properties": {
+        "char_start": { "type": "integer", "minimum": 0 },
+        "char_end": { "type": "integer", "minimum": 1 },
+        "original_he": { "type": "string", "minLength": 1 },
+        "suggested_he": { "type": "string", "minLength": 1 },
+        "suggested_nikud": { "type": "string", "minLength": 1 },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "ocr_letter_swap",
+            "missing_or_extra_letter",
+            "joined_or_split_word",
+            "wrong_word_print",
+            "citation_ref_typo",
+            "stray_char"
+          ]
+        },
+        "note_he": { "type": "string", "minLength": 4 },
+        "detection_source": {
+          "type": "string",
+          "enum": [
+            "sefaria_berel",
+            "sefaria_api_diff",
+            "corpus_hapax",
+            "citation_compare",
+            "hybrid_verified"
+          ]
+        }
+      }
     },
     "CitationChainNode": {
       "type": "object",

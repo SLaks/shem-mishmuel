@@ -130,4 +130,96 @@ test.describe("Inline Annotations: Rashei Tevos, Term Glosses & Hover Previews",
     await expect(previewMark).toBeVisible();
     expect(stripNk(await previewMark.innerText())).toContain("בואו ונפזר עצמנו");
   });
+
+  test("diplomatic print typos underline, combine in popover, support inline [צ״ל], nikud, quiet markup, and cite nesting", async ({ page }) => {
+    await page.goto("/maamar/chanukah-5675-02");
+    const seg3 = page.getByRole("region", { name: "אות ג׳" });
+    await expect(seg3).toBeVisible();
+
+    // Nikud-only homograph fixes in this segment are rendered correctly
+    await expect(seg3).toContainText("מָכוֹן");
+    await expect(seg3).not.toContainText("מְכַוֵּן");
+    await expect(seg3).toContainText("שֶׁמֶן");
+
+    // Inline [צ״ל] brackets are hidden visually by default
+    await expect(seg3.getByText("[צ״ל חִיצוֹנִים]")).toBeHidden();
+    expect(await seg3.innerText()).not.toContain("[צ״ל חִיצוֹנִים]");
+
+    const typoEl = seg3.getByText(/^חוּצּוּנִים/);
+    await expect(typoEl).toBeVisible();
+    await typoEl.scrollIntoViewIfNeeded();
+    await page.evaluate(
+      () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
+    );
+
+    // Non-quiet resting underline color is non-transparent
+    const restingColor = await typoEl.evaluate((el) => getComputedStyle(el).textDecorationColor);
+    expect(restingColor).not.toBe("rgba(0, 0, 0, 0)");
+
+    // Clicking opens unified tooltip with both typo correction and enclosing term gloss
+    await typoEl.click();
+    const tooltip = page.getByRole("tooltip");
+    await expect(tooltip).toBeVisible();
+    await expect(tooltip).toContainText("טעות דפוס · צ״ל:");
+    await expect(tooltip).toContainText("חִיצוֹנִים");
+    await expect(tooltip).toContainText("חיצונים");
+    await expect(tooltip).toContainText("מכון משכן חוצונים");
+
+    await page.keyboard.press("Escape");
+    await expect(tooltip).toBeHidden();
+
+    // Enable inline typo brackets in Display Prefs and verify reload persistence
+    await page.getByRole("button", { name: /הגדרות תצוגה/ }).click();
+    const prefsDialog = page.getByRole("dialog", { name: /הגדרות תצוגה/ });
+    await expect(prefsDialog).toBeVisible();
+    const inlineTypoCb = prefsDialog.getByRole("checkbox", {
+      name: "הצגת תיקוני דפוס [צ״ל] בגוף הטקסט",
+    });
+    await expect(inlineTypoCb).not.toBeChecked();
+    await inlineTypoCb.check();
+    await expect(seg3.getByText("[צ״ל חִיצוֹנִים]")).toBeVisible();
+
+    await page.keyboard.press("Escape");
+    await expect(prefsDialog).toBeHidden();
+
+    await page.reload();
+    const seg3Reloaded = page.getByRole("region", { name: "אות ג׳" });
+    await expect(seg3Reloaded.getByText("[צ״ל חִיצוֹנִים]")).toBeVisible();
+
+    // Toggling nikud off strips pointing inside inline [צ״ל] bracket too
+    await page.getByRole("button", { name: "ניקוד", exact: true }).click();
+    await expect(seg3Reloaded.getByText("[צ״ל חיצונים]")).toBeVisible();
+    await page.getByRole("button", { name: "ניקוד", exact: true }).click();
+    await expect(seg3Reloaded.getByText("[צ״ל חִיצוֹנִים]")).toBeVisible();
+
+    // Turn off inline brackets & turn on Quiet Markup to verify resting underline hides cleanly
+    await page.getByRole("button", { name: /הגדרות תצוגה/ }).click();
+    await expect(prefsDialog).toBeVisible();
+    await prefsDialog
+      .getByRole("checkbox", { name: "הצגת תיקוני דפוס [צ״ל] בגוף הטקסט" })
+      .uncheck();
+    await prefsDialog.getByRole("checkbox", { name: /מצב דף חלק/ }).check();
+    await page.keyboard.press("Escape");
+    await expect(prefsDialog).toBeHidden();
+
+    const quietEl = seg3Reloaded.getByText(/^חוּצּוּנִים/);
+    await expect
+      .poll(() => quietEl.evaluate((el) => getComputedStyle(el).textDecorationColor))
+      .toBe("rgba(0, 0, 0, 0)");
+
+    // Nested typo inside an explicit citation link opens typo tooltip instead of footnote drawer
+    await page.goto("/maamar/vayeshev-5672-01");
+    const seg2Vay = page.getByRole("region", { name: "אות ב׳" });
+    await expect(seg2Vay).toBeVisible();
+    const nestedTypo = seg2Vay.getByText(/^מַלְאָכִים/);
+    await nestedTypo.scrollIntoViewIfNeeded();
+    await nestedTypo.click();
+
+    const nestedTip = page.getByRole("tooltip");
+    await expect(nestedTip).toBeVisible();
+    await expect(nestedTip).toContainText("טעות דפוס · צ״ל:");
+    await expect(nestedTip).toContainText("מְלָכִים");
+    expect(page.url()).not.toContain("footnote=");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  });
 });

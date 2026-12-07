@@ -66,6 +66,8 @@
   /* Inverted inline popover accents (light-mode dark surface) */
   --popover-accent-gloss: #6fd3a4;
   --popover-accent-rt: #e8c26b;
+  --accent-typo: #b03a2e;
+  --popover-accent-typo: #f59b8e;
 }
 
 [data-theme="dark"] {
@@ -112,6 +114,8 @@
   /* Inverted inline popover accents (dark-mode light surface) */
   --popover-accent-gloss: #165a3d;
   --popover-accent-rt: #7c5410;
+  --accent-typo: #e88478;
+  --popover-accent-typo: #9e2f24;
 }
 
 *,
@@ -142,6 +146,7 @@ button:focus-visible,
 input:focus-visible,
 .rt-abbr:focus-visible,
 .term-gloss:focus-visible,
+.text-typo:focus-visible,
 .seg-gloss-chip:focus-visible {
   outline: 2px solid var(--brand-navy);
   outline-offset: 2px;
@@ -151,6 +156,7 @@ button,
 a,
 .rt-abbr,
 .term-gloss,
+.text-typo,
 .seg-gloss-chip,
 .cit-phrase,
 .kushya-card,
@@ -1262,6 +1268,29 @@ input[dir="ltr"] {
   text-decoration-color: var(--accent-emerald);
 }
 
+.text-typo {
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: color-mix(in srgb, var(--accent-typo) 78%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: none;
+  cursor: help;
+  border-radius: 3px;
+  transition: background-color 0.14s ease, text-decoration-color 0.14s ease;
+}
+
+.text-typo.typo-hover,
+.text-typo.typo-active {
+  background: color-mix(in srgb, var(--accent-typo) 15%, transparent);
+  text-decoration-color: var(--accent-typo);
+}
+
+.rt-abbr.rt-has-typo,
+.term-gloss.term-gloss-has-typo {
+  text-decoration: none;
+}
+
 .rt-popover {
   position: fixed;
   z-index: 80;
@@ -1284,6 +1313,11 @@ input[dir="ltr"] {
   border-inline-start: 3px solid var(--popover-accent-gloss);
 }
 
+.rt-popover.is-typo {
+  padding: 0.45rem 0.72rem;
+  border-inline-start: 3px solid var(--popover-accent-typo);
+}
+
 .rt-popover-row {
   display: flex;
   flex-direction: column;
@@ -1301,6 +1335,43 @@ input[dir="ltr"] {
   padding-bottom: 0.32rem;
   margin-bottom: 0.32rem;
   border-bottom: 1px solid color-mix(in srgb, var(--bg-sheet) 22%, transparent);
+}
+
+.rt-popover.is-combined .rt-popover-typo-row + .rt-popover-rt-row,
+.rt-popover.is-combined .rt-popover-typo-row + .rt-popover-gloss-row {
+  padding-top: 0.32rem;
+  margin-top: 0.32rem;
+  border-top: 1px solid color-mix(in srgb, var(--bg-sheet) 22%, transparent);
+}
+
+.rt-popover-typo-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.rt-popover-typo-tag {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--popover-accent-typo);
+  flex-shrink: 0;
+}
+
+.rt-popover-typo-sugg {
+  font-family: var(--font-makor);
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.rt-popover-typo-note {
+  font-family: var(--font-biur);
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1.45;
+  opacity: 0.94;
 }
 
 .rt-popover-tag {
@@ -1363,7 +1434,8 @@ input[dir="ltr"] {
 }
 
 .cit-phrase .rt-abbr,
-.cit-phrase .term-gloss {
+.cit-phrase .term-gloss,
+.cit-phrase .text-typo {
   text-underline-offset: 0.16em;
 }
 
@@ -3351,6 +3423,9 @@ a.source-license-chip:hover {
   --border-strong: #c2ac86;
   --border-sefer-frame: #ae966e;
 
+  --accent-typo: #a4362a;
+  --popover-accent-typo: #f59b8e;
+
   --shadow-sheet: 0 6px 26px rgba(45, 34, 23, 0.09), 0 1px 3px rgba(45, 34, 23, 0.06);
   --shadow-drawer: 8px 0 30px rgba(34, 24, 14, 0.2);
 }
@@ -3407,6 +3482,14 @@ a.source-license-chip:hover {
 [data-quiet-markup="true"] .rt-abbr:focus-visible {
   text-decoration-color: var(--brand-gold);
 }
+[data-quiet-markup="true"] .text-typo {
+  text-decoration-color: transparent;
+}
+[data-quiet-markup="true"] .text-typo:hover,
+[data-quiet-markup="true"] .text-typo:focus-visible,
+[data-quiet-markup="true"] .text-typo.typo-active {
+  text-decoration-color: var(--accent-typo);
+}
 [data-quiet-markup="true"] .self-ref-link {
   text-decoration-color: transparent;
 }
@@ -3426,6 +3509,19 @@ a.source-license-chip:hover {
   font-weight: 400;
 }
 [data-inline-rt="true"] .rt-inline-exp {
+  display: inline;
+}
+
+/* Inline Diplomatic Typo [צ״ל] Corrections */
+.typo-inline-corr {
+  display: none;
+  font-family: var(--font-biur);
+  font-size: 0.78em;
+  color: var(--accent-typo);
+  margin-inline: 0.14em;
+  font-weight: 500;
+}
+[data-inline-typos="true"] .typo-inline-corr {
   display: inline;
 }
 

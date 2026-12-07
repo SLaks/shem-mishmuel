@@ -134,6 +134,7 @@ const state = {
   fontFamily: savedPref("sm_font_family", ["sbl", "david", "frank"], "sbl"),
   density: savedPref("sm_density", ["compact", "standard", "spacious"], "standard"),
   inlineRt: savedBoolPref("sm_inline_rt", false),
+  inlineTypos: savedBoolPref("sm_inline_typos", false),
   quietMarkup: savedBoolPref("sm_quiet_markup", false),
   focusMode: savedBoolPref("sm_focus_mode", false),
   isDrawerDocked: savedBoolPref("sm_drawer_docked", false),
@@ -265,6 +266,7 @@ const UI_STRINGS = {
     revealSegBiur: "חשוף הדרכת הצד",
     glossesStripLabel: "ביאור מונחים:",
     popoverAbbrTag: "ר״ת:",
+    popoverTypoTag: "טעות דפוס · צ״ל:",
     ayenOdLabel: "עיין עוד:",
     iyunFilterAll: "הכל",
     iyunCourtAll: "כל החצרות",
@@ -485,6 +487,7 @@ const UI_STRINGS = {
     prefsDensityStandard: "רגיל",
     prefsDensitySpacious: "מרווח",
     prefsInlineRt: "פתיחת ר״ת בגוף הטקסט",
+    prefsInlineTypos: "הצגת תיקוני דפוס [צ״ל] בגוף הטקסט",
     prefsQuietMarkup: "מצב דף חלק (הדגשה במעבר עכבר)",
   },
 
@@ -571,6 +574,7 @@ const UI_STRINGS = {
     revealSegBiur: "Reveal Marginal Notes",
     glossesStripLabel: "Term Glosses:",
     popoverAbbrTag: "Abbr:",
+    popoverTypoTag: "Print Typo · Read:",
     ayenOdLabel: "See Also:",
     iyunFilterAll: "All",
     iyunCourtAll: "All Courts",
@@ -791,6 +795,7 @@ const UI_STRINGS = {
     prefsDensityStandard: "Standard",
     prefsDensitySpacious: "Spacious",
     prefsInlineRt: "Expand Abbreviations Inline",
+    prefsInlineTypos: "Show Typo Notes [צ״ל] Inline",
     prefsQuietMarkup: "Quiet Markup (Reveal on Hover)",
   },
 };
@@ -1597,6 +1602,8 @@ function applyDisplayPrefs() {
   root.setAttribute("data-density", state.density);
   if (state.inlineRt) root.setAttribute("data-inline-rt", "true");
   else root.removeAttribute("data-inline-rt");
+  if (state.inlineTypos) root.setAttribute("data-inline-typos", "true");
+  else root.removeAttribute("data-inline-typos");
   if (state.quietMarkup) root.setAttribute("data-quiet-markup", "true");
   else root.removeAttribute("data-quiet-markup");
   if (state.focusMode) root.setAttribute("data-focus-mode", "true");
@@ -1821,6 +1828,7 @@ let activePopoverPinned = false;
 let activePopoverScrollY = null;
 let activeRtId = null;
 let activeGlossId = null;
+let activeTypoId = null;
 let glossPulseTimer = null;
 let glossPulseId = null;
 
@@ -1833,33 +1841,49 @@ function cssEscapeId(id) {
 
 function getInlineAnnotationTarget(el) {
   if (!el || typeof el.closest !== "function") return null;
+  const typoEl = el.closest(".text-typo");
   const rtEl = el.closest(".rt-abbr");
   const glossEl = el.closest(".term-gloss");
-  if (!rtEl && !glossEl) return null;
+  if (!typoEl && !rtEl && !glossEl) return null;
 
+  const typoId = typoEl?.dataset.typoId || null;
+  const typoOrig = typoEl?.dataset.typoOrig || "";
+  const typoSugg = typoEl?.dataset.typoSugg || "";
+  const typoNote = typoEl?.dataset.typoNote || "";
   const rtId = rtEl?.dataset.rtId || null;
   const rtText = rtEl?.dataset.expanded || "";
   const glossId = glossEl?.dataset.glossId || null;
   const glossPhrase = glossEl?.dataset.glossPhrase || "";
   const glossText = glossEl?.dataset.gloss || "";
-  if (!rtText && !glossText) return null;
+  if (!typoSugg && !rtText && !glossText) return null;
 
   return {
+    typoEl,
     rtEl,
     glossEl,
-    anchorEl: rtEl || glossEl,
+    anchorEl: typoEl || rtEl || glossEl,
+    typoId,
+    typoOrig,
+    typoSugg,
+    typoNote,
     rtId,
     rtText,
     glossId,
     glossPhrase,
     glossText,
-    key: `${rtId || ""}|${glossId || ""}`,
+    key: `${typoId || ""}|${rtId || ""}|${glossId || ""}`,
   };
 }
 
-function setGroupHighlight(rtId, glossId, { active = false, hover = false } = {}) {
+function setGroupHighlight(rtId, glossId, typoId, { active = false, hover = false } = {}) {
   const sheet = document.getElementById("sefer-sheet");
   if (!sheet) return;
+  if (typoId) {
+    sheet.querySelectorAll(`.text-typo[data-typo-id="${cssEscapeId(typoId)}"]`).forEach((node) => {
+      node.classList.toggle("typo-active", active);
+      node.classList.toggle("typo-hover", hover);
+    });
+  }
   if (rtId) {
     sheet.querySelectorAll(`.rt-abbr[data-rt-id="${cssEscapeId(rtId)}"]`).forEach((node) => {
       node.classList.toggle("rt-active", active);
@@ -1907,8 +1931,8 @@ function hideRtPopover() {
   if (activePopoverTrigger) {
     activePopoverTrigger.removeAttribute("aria-describedby");
   }
-  if (activeRtId || activeGlossId) {
-    setGroupHighlight(activeRtId, activeGlossId, { active: false, hover: false });
+  if (activeRtId || activeGlossId || activeTypoId) {
+    setGroupHighlight(activeRtId, activeGlossId, activeTypoId, { active: false, hover: false });
   }
   activePopoverTrigger = null;
   activePopoverKey = null;
@@ -1916,11 +1940,12 @@ function hideRtPopover() {
   activePopoverScrollY = null;
   activeRtId = null;
   activeGlossId = null;
+  activeTypoId = null;
 
   const pop = document.getElementById("rt-popover");
   if (pop) {
     pop.classList.add("hidden");
-    pop.classList.remove("is-gloss", "is-combined");
+    pop.classList.remove("is-gloss", "is-typo", "is-combined");
   }
 }
 
@@ -1946,8 +1971,8 @@ function showInlinePopover(el, { pin = false, point = null } = {}) {
   if (activePopoverTrigger && activePopoverTrigger !== target.anchorEl) {
     activePopoverTrigger.removeAttribute("aria-describedby");
   }
-  if (activeRtId || activeGlossId) {
-    setGroupHighlight(activeRtId, activeGlossId, { active: false, hover: false });
+  if (activeRtId || activeGlossId || activeTypoId) {
+    setGroupHighlight(activeRtId, activeGlossId, activeTypoId, { active: false, hover: false });
   }
 
   activePopoverTrigger = target.anchorEl;
@@ -1956,39 +1981,55 @@ function showInlinePopover(el, { pin = false, point = null } = {}) {
   activePopoverScrollY = window.scrollY;
   activeRtId = target.rtId;
   activeGlossId = target.glossId;
+  activeTypoId = target.typoId;
 
   target.anchorEl.setAttribute("aria-describedby", "rt-popover");
-  setGroupHighlight(activeRtId, activeGlossId, {
+  setGroupHighlight(activeRtId, activeGlossId, activeTypoId, {
     active: activePopoverPinned,
     hover: !activePopoverPinned,
   });
 
+  const hasTypo = Boolean(target.typoSugg);
   const hasRt = Boolean(target.rtText);
   const hasGloss = Boolean(target.glossText);
+  const rowCount = (hasTypo ? 1 : 0) + (hasRt ? 1 : 0) + (hasGloss ? 1 : 0);
+  pop.classList.toggle("is-typo", hasTypo);
   pop.classList.toggle("is-gloss", hasGloss);
-  pop.classList.toggle("is-combined", hasRt && hasGloss);
+  pop.classList.toggle("is-combined", rowCount > 1);
 
-  if (hasRt && hasGloss) {
-    const dict = t();
-    pop.innerHTML = `
-      <div class="rt-popover-row rt-popover-rt-row" dir="rtl">
-        <span class="rt-popover-tag" ${uiDirAttr()}>${esc(dict.popoverAbbrTag)}</span>
-        <span class="rt-popover-rt-text">${esc(target.rtText)}</span>
-      </div>
-      <div class="rt-popover-row rt-popover-gloss-row" dir="rtl">
-        ${target.glossPhrase ? `<span class="rt-popover-gloss-phrase">${esc(target.glossPhrase)}</span>` : ""}
-        <span class="rt-popover-gloss-text">${esc(target.glossText)}</span>
-      </div>
-    `;
-  } else if (hasGloss) {
-    pop.innerHTML = `
-      <div class="rt-popover-row rt-popover-gloss-row" dir="rtl">
-        ${target.glossPhrase ? `<span class="rt-popover-gloss-phrase">${esc(target.glossPhrase)}</span>` : ""}
-        <span class="rt-popover-gloss-text">${esc(target.glossText)}</span>
-      </div>
-    `;
-  } else {
+  if (rowCount === 1 && hasRt) {
     pop.textContent = target.rtText;
+  } else {
+    const dict = t();
+    const parts = [];
+    if (hasTypo) {
+      parts.push(`
+        <div class="rt-popover-row rt-popover-typo-row" dir="rtl">
+          <div class="rt-popover-typo-header">
+            <span class="rt-popover-typo-tag" ${uiDirAttr()}>${esc(dict.popoverTypoTag)}</span>
+            <span class="rt-popover-typo-sugg">${esc(target.typoSugg)}</span>
+          </div>
+          ${target.typoNote ? `<span class="rt-popover-typo-note">${esc(target.typoNote)}</span>` : ""}
+        </div>
+      `);
+    }
+    if (hasRt) {
+      parts.push(`
+        <div class="rt-popover-row rt-popover-rt-row" dir="rtl">
+          <span class="rt-popover-tag" ${uiDirAttr()}>${esc(dict.popoverAbbrTag)}</span>
+          <span class="rt-popover-rt-text">${esc(target.rtText)}</span>
+        </div>
+      `);
+    }
+    if (hasGloss) {
+      parts.push(`
+        <div class="rt-popover-row rt-popover-gloss-row" dir="rtl">
+          ${target.glossPhrase ? `<span class="rt-popover-gloss-phrase">${esc(target.glossPhrase)}</span>` : ""}
+          <span class="rt-popover-gloss-text">${esc(target.glossText)}</span>
+        </div>
+      `);
+    }
+    pop.innerHTML = parts.join("");
   }
 
   pop.style.left = "-9999px";
@@ -3522,6 +3563,24 @@ function renderAnnotatedMakorHtml(
     }
   }
 
+  const rawTypoSpans = (seg.typos || [])
+    .map((tp, idx) => ({
+      ...tp,
+      _typoId: `s${seg.seg_index}-tp${idx}`,
+      ts: Math.max(rStart, Math.min(rEnd, tp.char_start)),
+      te: Math.max(rStart, Math.min(rEnd, tp.char_end)),
+    }))
+    .filter((tp) => tp.te > tp.ts)
+    .sort((a, b) => a.ts - b.ts);
+  const typoSpans = [];
+  let lastTypoEnd = rStart;
+  for (const tp of rawTypoSpans) {
+    if (tp.ts >= lastTypoEnd) {
+      typoSpans.push(tp);
+      lastTypoEnd = tp.te;
+    }
+  }
+
   const replaceAtStart = new Map();
   const closeInsertsMap = new Map();
   const afterSupInsertsMap = new Map();
@@ -3562,6 +3621,10 @@ function renderAnnotatedMakorHtml(
   for (const g of glossSpans) {
     boundSet.add(g.gs);
     boundSet.add(g.ge);
+  }
+  for (const tp of typoSpans) {
+    boundSet.add(tp.ts);
+    boundSet.add(tp.te);
   }
   for (const [rp, obj] of replaceAtStart.entries()) {
     boundSet.add(rp);
@@ -3612,6 +3675,7 @@ function renderAnnotatedMakorHtml(
   emitSupAt(rStart);
   emitAfterSupInsertsAt(rStart);
 
+  const seenTypoTab = new Set();
   const seenRtTab = new Set();
   const seenGlossTab = new Set();
 
@@ -3630,24 +3694,41 @@ function renderAnnotatedMakorHtml(
       innerHtml = esc(pointed.slice(pS, pE));
     }
 
+    const tp = typoSpans.find((tItem) => tItem.ts <= bStart && bEnd <= tItem.te);
+    let addTypoTab = false;
+    if (tp) {
+      addTypoTab = !seenTypoTab.has(tp._typoId);
+      if (addTypoTab) seenTypoTab.add(tp._typoId);
+      const displaySugg = state.showNikud && tp.suggested_nikud ? tp.suggested_nikud : tp.suggested_he;
+      const inlineCorrHtml =
+        bEnd === tp.te
+          ? `<span class="typo-inline-corr" aria-hidden="true">[צ״ל ${esc(displaySugg)}]</span>`
+          : "";
+      innerHtml = `<span class="text-typo"${addTypoTab ? ' tabindex="0"' : ""} title="" data-typo-id="${esc(tp._typoId)}" data-typo-orig="${esc(tp.original_he)}" data-typo-sugg="${esc(displaySugg)}" data-typo-note="${esc(tp.note_he || "")}">${innerHtml}${inlineCorrHtml}</span>`;
+    }
+
     const rt = rtSpans.find((r) => r.char_start <= bStart && bEnd <= r.char_end);
     let addRtTab = false;
     if (rt) {
-      addRtTab = !seenRtTab.has(rt._rtId);
-      if (addRtTab) seenRtTab.add(rt._rtId);
+      addRtTab = !seenRtTab.has(rt._rtId) && (!tp || (!addTypoTab && rt.char_end <= tp.te));
+      if (addTypoTab || addRtTab) seenRtTab.add(rt._rtId);
+      const typoOverlapClass = tp ? " rt-has-typo" : "";
       const inlineExpHtml =
         bEnd === rt.char_end && rt.expanded_he
           ? `<span class="rt-inline-exp" aria-hidden="true">[${esc(rt.expanded_he)}]</span>`
           : "";
-      innerHtml = `<span class="rt-abbr"${addRtTab ? ' tabindex="0"' : ""} title="" data-rt-id="${esc(rt._rtId)}" data-expanded="${esc(rt.expanded_he)}">${innerHtml}${inlineExpHtml}</span>`;
+      innerHtml = `<span class="rt-abbr${typoOverlapClass}"${addRtTab ? ' tabindex="0"' : ""} title="" data-rt-id="${esc(rt._rtId)}" data-expanded="${esc(rt.expanded_he)}">${innerHtml}${inlineExpHtml}</span>`;
     }
 
     const gloss = glossSpans.find((g) => g.gs <= bStart && bEnd <= g.ge);
     if (gloss) {
-      const addGlossTab = !seenGlossTab.has(gloss._glossId) && (!rt || (!addRtTab && gloss.ge <= rt.char_end));
-      if (addRtTab || addGlossTab) seenGlossTab.add(gloss._glossId);
-      const rtOverlapClass = rt ? " term-gloss-has-rt" : "";
-      innerHtml = `<span class="term-gloss${rtOverlapClass}"${addGlossTab ? ' tabindex="0"' : ""} title="" data-gloss-id="${esc(gloss._glossId)}" data-gloss-phrase="${esc(gloss.phrase_he)}" data-gloss="${esc(gloss.gloss_he)}">${innerHtml}</span>`;
+      const addGlossTab =
+        !seenGlossTab.has(gloss._glossId) &&
+        (!tp || (!addTypoTab && gloss.ge <= tp.te)) &&
+        (!rt || (!addRtTab && gloss.ge <= rt.char_end));
+      if (addTypoTab || addRtTab || addGlossTab) seenGlossTab.add(gloss._glossId);
+      const overlapClass = `${rt ? " term-gloss-has-rt" : ""}${tp ? " term-gloss-has-typo" : ""}`;
+      innerHtml = `<span class="term-gloss${overlapClass}"${addGlossTab ? ' tabindex="0"' : ""} title="" data-gloss-id="${esc(gloss._glossId)}" data-gloss-phrase="${esc(gloss.phrase_he)}" data-gloss="${esc(gloss.gloss_he)}">${innerHtml}</span>`;
     }
 
     const activeCits = normCits.filter((nc) => nc.cs <= bStart && bEnd <= nc.ce);
@@ -6467,6 +6548,10 @@ function renderDisplayPrefsPopover() {
       <input type="checkbox" id="pref-inline-rt" ${state.inlineRt ? "checked" : ""} />
     </label>
     <label class="prefs-toggle-row" ${dirAttr}>
+      <span>${esc(dict.prefsInlineTypos)}</span>
+      <input type="checkbox" id="pref-inline-typos" ${state.inlineTypos ? "checked" : ""} />
+    </label>
+    <label class="prefs-toggle-row" ${dirAttr}>
       <span>${esc(dict.prefsQuietMarkup)}</span>
       <input type="checkbox" id="pref-quiet-markup" ${state.quietMarkup ? "checked" : ""} />
     </label>
@@ -6510,6 +6595,11 @@ function renderDisplayPrefsPopover() {
   document.getElementById("pref-inline-rt")?.addEventListener("change", (e) => {
     state.inlineRt = Boolean(e.target.checked);
     try { localStorage.setItem("sm_inline_rt", String(state.inlineRt)); } catch {}
+    applyDisplayPrefs();
+  });
+  document.getElementById("pref-inline-typos")?.addEventListener("change", (e) => {
+    state.inlineTypos = Boolean(e.target.checked);
+    try { localStorage.setItem("sm_inline_typos", String(state.inlineTypos)); } catch {}
     applyDisplayPrefs();
   });
   document.getElementById("pref-quiet-markup")?.addEventListener("change", (e) => {
@@ -6910,7 +7000,7 @@ function bindGlobalEvents() {
 
     sheetEl.addEventListener("pointerover", (e) => {
       if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
-      const trigger = e.target.closest?.(".rt-abbr, .term-gloss");
+      const trigger = e.target.closest?.(".rt-abbr, .term-gloss, .text-typo");
       if (trigger) {
         hidePreview();
         if (!activePopoverPinned) {
@@ -6981,10 +7071,10 @@ function bindGlobalEvents() {
       if (e.target.closest?.(".cit-phrase[data-cit-id], .cit-sup[data-cit-id], .heara-item[data-cit-id], .self-ref-link[data-selfref-id]")) {
         hidePreview();
       }
-      const fromTrigger = e.target.closest?.(".rt-abbr, .term-gloss");
+      const fromTrigger = e.target.closest?.(".rt-abbr, .term-gloss, .text-typo");
       if (fromTrigger) {
         if (!activePopoverPinned) {
-          const toTrigger = e.relatedTarget?.closest?.(".rt-abbr, .term-gloss");
+          const toTrigger = e.relatedTarget?.closest?.(".rt-abbr, .term-gloss, .text-typo");
           if (!toTrigger) {
             hideRtPopover();
           }
@@ -7005,7 +7095,7 @@ function bindGlobalEvents() {
 
     sheetEl.addEventListener("focusin", (e) => {
       if (activePopoverPinned) return;
-      const trigger = e.target.closest?.(".rt-abbr, .term-gloss");
+      const trigger = e.target.closest?.(".rt-abbr, .term-gloss, .text-typo");
       if (trigger && trigger.matches(":focus-visible")) {
         showInlinePopover(trigger, { pin: false });
       }
@@ -7013,9 +7103,9 @@ function bindGlobalEvents() {
 
     sheetEl.addEventListener("focusout", (e) => {
       if (activePopoverPinned) return;
-      const fromTrigger = e.target.closest?.(".rt-abbr, .term-gloss");
+      const fromTrigger = e.target.closest?.(".rt-abbr, .term-gloss, .text-typo");
       if (!fromTrigger) return;
-      const toTrigger = e.relatedTarget?.closest?.(".rt-abbr, .term-gloss");
+      const toTrigger = e.relatedTarget?.closest?.(".rt-abbr, .term-gloss, .text-typo");
       if (!toTrigger) {
         hideRtPopover();
       }
@@ -7123,7 +7213,7 @@ function bindGlobalEvents() {
         return;
       }
 
-      const trigger = e.target.closest?.(".rt-abbr, .term-gloss");
+      const trigger = e.target.closest?.(".rt-abbr, .term-gloss, .text-typo");
       if (trigger) {
         if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) {
           return;
@@ -7159,7 +7249,7 @@ function bindGlobalEvents() {
 
     sheetEl.addEventListener("keydown", (e) => {
       if (e.key !== "Enter" && e.key !== " ") return;
-      const trigger = e.target.closest?.(".rt-abbr, .term-gloss");
+      const trigger = e.target.closest?.(".rt-abbr, .term-gloss, .text-typo");
       if (trigger) {
         e.preventDefault();
         e.stopPropagation();

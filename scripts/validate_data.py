@@ -400,6 +400,7 @@ def main() -> int:
     corpus_voc_tokens = 0
     corpus_pointed_tokens = 0
     total_rt_entries = 0
+    total_typo_entries = 0
     total_self_refs = 0
     total_extra_excerpts = 0
     total_delayed_target_mids: list[tuple[str, str, str]] = []
@@ -600,6 +601,75 @@ def main() -> int:
                                     f"Missing mandatory geresh expansion '{m_gr.group(0)}' at [{rs}:{re_pos}]",
                                 )
 
+                        prev_tp_end = 0
+                        typo_span_set: list[tuple[int, int]] = []
+                        for tp_i, tp in enumerate(seg.get("typos", [])):
+                            total_typo_entries += 1
+                            ts, te = tp["char_start"], tp["char_end"]
+                            if ts < prev_tp_end or te <= ts or te > len(raw):
+                                errs.add(
+                                    f"maamar({mid}).seg[{sidx}].typo[{tp_i}]",
+                                    f"Invalid or overlapping typo range [{ts}:{te}] after {prev_tp_end}",
+                                )
+                            prev_tp_end = max(prev_tp_end, te)
+                            typo_span_set.append((ts, te))
+                            if raw[ts:te] != tp["original_he"]:
+                                errs.add(
+                                    f"maamar({mid}).seg[{sidx}].typo[{tp_i}]",
+                                    f"Typo slice [{ts}:{te}]='{raw[ts:te]}' != '{tp['original_he']}'",
+                                )
+                            sugg_he = (tp.get("suggested_he") or "").strip()
+                            orig_he = (tp.get("original_he") or "").strip()
+                            if (
+                                not sugg_he
+                                or not any("\u05D0" <= ch <= "\u05EA" for ch in sugg_he)
+                                or NIKUD_RE.search(sugg_he)
+                                or hrr.ASCII_ALPHA_RE.search(sugg_he)
+                            ):
+                                errs.add(
+                                    f"maamar({mid}).seg[{sidx}].typo[{tp_i}]",
+                                    f"suggested_he must be unpointed Rabbinic Hebrew ({sugg_he!r})",
+                                )
+                            elif strip_nikud(sugg_he) == strip_nikud(orig_he):
+                                errs.add(
+                                    f"maamar({mid}).seg[{sidx}].typo[{tp_i}]",
+                                    f"Typo suggested_he {sugg_he!r} has identical consonants to original_he {orig_he!r}",
+                                )
+                            note_he = (tp.get("note_he") or "").strip()
+                            if (
+                                len(note_he) < 4
+                                or len(note_he) > 200
+                                or not any("\u05D0" <= ch <= "\u05EA" for ch in note_he)
+                                or NIKUD_RE.search(note_he)
+                                or hrr.ASCII_ALPHA_RE.search(note_he)
+                            ):
+                                errs.add(
+                                    f"maamar({mid}).seg[{sidx}].typo[{tp_i}]",
+                                    f"note_he must be 4..200 chars of unpointed Rabbinic Hebrew ({note_he!r})",
+                                )
+                            sugg_nk = tp.get("suggested_nikud")
+                            if sugg_nk is not None:
+                                if strip_nikud(sugg_nk) != strip_nikud(tp["suggested_he"]):
+                                    errs.add(
+                                        f"maamar({mid}).seg[{sidx}].typo[{tp_i}]",
+                                        f"suggested_nikud {sugg_nk!r} drifted from suggested_he {tp['suggested_he']!r}",
+                                    )
+                                new_tp_meta = set(na.CANTILLATION_AND_META_RE.findall(sugg_nk)) - set(
+                                    na.CANTILLATION_AND_META_RE.findall(tp["suggested_he"])
+                                )
+                                if new_tp_meta:
+                                    codes = ", ".join(f"U+{ord(ch):04X}" for ch in sorted(new_tp_meta))
+                                    errs.add(
+                                        f"maamar({mid}).seg[{sidx}].typo[{tp_i}]",
+                                        f"Stray cantillation/meta mark(s) in suggested_nikud: {codes}",
+                                    )
+                                for bchar, cmarks in na.cluster_hebrew(sugg_nk):
+                                    if na.HEBREW_LETTER_RE.match(bchar) and len(na.VOWEL_ONLY_RE.findall(cmarks)) > 1:
+                                        errs.add(
+                                            f"maamar({mid}).seg[{sidx}].typo[{tp_i}]",
+                                            f"Multiple vowel marks on single consonant {bchar + cmarks!r} in suggested_nikud",
+                                        )
+
                         # Editorial sub-segment splits and glosses (no legacy woven biur)
                         for rk in seg.get("resolves_kushya_ids", []):
                             if rk not in kushya_ids:
@@ -629,6 +699,10 @@ def main() -> int:
                                 for rs, re_pos in rt_span_set:
                                     if not (rp + rlen <= rs or rp >= re_pos):
                                         errs.add(f"maamar({mid}).seg[{sidx}].editorial", f"punct_edit [{rp}:{rp+rlen}] collides with rt span [{rs}:{re_pos}]")
+                                if rlen > 0:
+                                    for ts, te in typo_span_set:
+                                        if not (rp + rlen <= ts or rp >= te):
+                                            errs.add(f"maamar({mid}).seg[{sidx}].editorial", f"punct_edit [{rp}:{rp+rlen}] collides with typo span [{ts}:{te}]")
                             subs = editorial.get("sub_segments", [])
                             if subs:
                                 prev_end = 0
@@ -1029,6 +1103,7 @@ def main() -> int:
     print(f"  Reverse source entries:   {len(indexed_refs)}")
     print(f"  Audit records checked:    {len(audits_by_id)}")
     print(f"  Rashei Tevos verified:    {total_rt_entries}")
+    print(f"  Marked print typos:       {total_typo_entries}")
     print(f"  Extra-anchor excerpts:    {total_extra_excerpts}")
     print(f"  Self-references verified: {total_self_refs}")
     print(f"  Vocalizable coverage:     {corpus_pointed_tokens}/{corpus_voc_tokens} ({corpus_pointed_tokens / max(1, corpus_voc_tokens):.2%})")

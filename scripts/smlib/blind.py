@@ -29,7 +29,7 @@ __all__ = [
 
 T = TypeVar("T")
 
-_ID_KEYS: tuple[str, ...] = ("blind_id", "bid", "id", "vague_id", "cue_id", "item_id")
+_ID_KEYS: tuple[str, ...] = ("blind_id", "bid", "id", "vague_id", "cue_id", "item_id", "tid")
 _WRAPPER_KEYS: tuple[str, ...] = ("verdicts", "items", "resolutions")
 
 

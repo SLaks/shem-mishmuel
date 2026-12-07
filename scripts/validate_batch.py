@@ -26,13 +26,21 @@ import gloss_filter as gf  # noqa: E402
 import nikud_aligner as na  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 from smlib.catalog import VALID_RELS, VALID_ROLES  # noqa: E402
-from smlib.hebrew_text import DIACRITICS_RE  # noqa: E402
+from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics  # noqa: E402
 
 NIKUD_RE = DIACRITICS_RE
 ASCII_ALPHA_RE = re.compile(r"[A-Za-z]")
 HEB_CHAR_RE = re.compile(r"[\u05D0-\u05EA]")
 
 VALID_MODES = {"direct_quote", "paraphrase", "explicit_locus", "implicit_allusion", "composite_quote"}
+VALID_TYPO_KINDS = {
+    "ocr_letter_swap",
+    "missing_or_extra_letter",
+    "joined_or_split_word",
+    "wrong_word_print",
+    "citation_ref_typo",
+    "stray_char",
+}
 FORBIDDEN_BIUR_KEYS = ("b", "w", "biur_he", "elucidation_woven_he")
 
 
@@ -886,6 +894,143 @@ def validate_unresolved_blind(in_items: list[Any], out_items: list[Any]) -> tupl
     return len(exp_ids), errors, warnings
 
 
+def _has_double_vowel_mark(text: str) -> bool:
+    for bchar, cmarks in na.cluster_hebrew(text):
+        if na.HEBREW_LETTER_RE.match(bchar) and len(na.VOWEL_ONLY_RE.findall(cmarks)) > 1:
+            return True
+    return False
+
+
+def validate_typo_triage(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    exp_by_id: dict[str, dict[str, Any]] = {}
+    for env in in_items:
+        if not isinstance(env, dict):
+            continue
+        if isinstance(env.get("items"), list):
+            for sub in env["items"]:
+                if isinstance(sub, dict) and sub.get("tid"):
+                    exp_by_id[str(sub["tid"])] = sub
+        elif env.get("tid"):
+            exp_by_id[str(env["tid"])] = env
+
+    out_by_id = _check_id_parity(list(exp_by_id.keys()), out_items, lambda x: x.get("tid"), "typo_triage", errors)
+
+    for tid, src in exp_by_id.items():
+        ans = out_by_id.get(tid)
+        if not ans:
+            continue
+        decision = ans.get("decision")
+        if decision not in ("confirmed_typo", "nikud_only", "false_positive"):
+            errors.append(f"[{tid}] Invalid decision {decision!r} (must be confirmed_typo|nikud_only|false_positive)")
+            continue
+        orig_he = str(src.get("original_he") or "").strip()
+        if decision == "confirmed_typo":
+            sugg_he = str(ans.get("suggested_he") or "").strip()
+            if not _is_valid_unpointed_he(sugg_he, min_len=1, max_len=120):
+                errors.append(f"[{tid}] Invalid/pointed/ASCII suggested_he: {sugg_he!r}")
+            elif strip_diacritics(sugg_he) == strip_diacritics(orig_he):
+                errors.append(f"[{tid}] suggested_he {sugg_he!r} must differ consonantally from original_he {orig_he!r}")
+            kind = ans.get("kind")
+            if kind not in VALID_TYPO_KINDS:
+                errors.append(f"[{tid}] Invalid typo kind {kind!r}")
+            note_he = str(ans.get("note_he") or "").strip()
+            if not _is_valid_unpointed_he(note_he, min_len=4, max_len=160):
+                errors.append(f"[{tid}] Invalid/short/pointed/ASCII note_he: {note_he!r}")
+            sugg_nk = ans.get("suggested_nikud")
+            if sugg_nk is not None and str(sugg_nk).strip():
+                snk = str(sugg_nk).strip()
+                if ASCII_ALPHA_RE.search(snk):
+                    errors.append(f"[{tid}] ASCII leaked into suggested_nikud: {snk!r}")
+                elif sugg_he and strip_diacritics(snk) != strip_diacritics(sugg_he):
+                    errors.append(f"[{tid}] suggested_nikud {snk!r} drifted consonantally from suggested_he {sugg_he!r}")
+                elif _has_double_vowel_mark(snk):
+                    errors.append(f"[{tid}] Multiple vowel marks on single consonant in suggested_nikud: {snk!r}")
+        elif decision == "nikud_only":
+            fixed_nk = str(ans.get("fixed_nikud") or "").strip()
+            cur_nk = str(src.get("current_nikud") or "").strip()
+            if not fixed_nk or not na.has_vowel(fixed_nk) or ASCII_ALPHA_RE.search(fixed_nk):
+                errors.append(f"[{tid}] fixed_nikud must contain pointed Hebrew without ASCII: {fixed_nk!r}")
+            elif strip_diacritics(fixed_nk) != strip_diacritics(orig_he):
+                errors.append(f"[{tid}] fixed_nikud {fixed_nk!r} drifted consonantally from original_he {orig_he!r}")
+            elif fixed_nk == cur_nk:
+                errors.append(f"[{tid}] fixed_nikud {fixed_nk!r} is identical to current_nikud")
+            elif _has_double_vowel_mark(fixed_nk):
+                errors.append(f"[{tid}] Multiple vowel marks on single consonant in fixed_nikud: {fixed_nk!r}")
+            note_he = ans.get("note_he")
+            if note_he is not None and str(note_he).strip() and not _is_valid_unpointed_he(str(note_he), min_len=4, max_len=160):
+                errors.append(f"[{tid}] Invalid/pointed/ASCII note_he in nikud_only: {note_he!r}")
+        else:
+            reason_he = ans.get("reason_he")
+            if reason_he is not None and str(reason_he).strip():
+                if not _is_valid_unpointed_he(str(reason_he), min_len=3, max_len=140):
+                    errors.append(f"[{tid}] Invalid/pointed/ASCII reason_he: {reason_he!r}")
+                elif _word_count(reason_he) > 12:
+                    warnings.append(f"[{tid}] false_positive reason_he is {_word_count(reason_he)} words (target <= 12)")
+
+    return len(exp_by_id), errors, warnings
+
+
+def validate_typo_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    exp_by_id: dict[str, dict[str, Any]] = {}
+    for env in in_items:
+        if not isinstance(env, dict):
+            continue
+        if isinstance(env.get("items"), list):
+            for sub in env["items"]:
+                if isinstance(sub, dict) and (sub.get("bid") or sub.get("blind_id")):
+                    exp_by_id[str(sub.get("bid") or sub.get("blind_id"))] = sub
+        elif env.get("bid") or env.get("blind_id"):
+            exp_by_id[str(env.get("bid") or env.get("blind_id"))] = env
+
+    out_by_id = _check_id_parity(
+        list(exp_by_id.keys()),
+        out_items,
+        lambda x: x.get("bid") or x.get("blind_id"),
+        "typo_blind",
+        errors,
+    )
+
+    for bid, src in exp_by_id.items():
+        v = out_by_id.get(bid)
+        if not v:
+            continue
+        ctx_r = str(v.get("context_reading_he") or "").strip()
+        if not _is_valid_unpointed_he(ctx_r, min_len=8, max_len=280):
+            errors.append(f"[{bid}] Blank/short/pointed/ASCII context_reading_he: {ctx_r!r}")
+        elif not (6 <= _word_count(ctx_r) <= 22):
+            warnings.append(f"[{bid}] context_reading_he is {_word_count(ctx_r)} words (target 6-22)")
+        verdict = v.get("v") or v.get("verdict") or ""
+        if verdict not in ("accepted", "rejected"):
+            errors.append(f"[{bid}] Invalid verdict {verdict!r} (must be accepted|rejected)")
+            continue
+        orig_he = str(src.get("original_he") or "").strip()
+        if verdict == "accepted":
+            sugg_he = str(v.get("suggested_he") or "").strip()
+            if not _is_valid_unpointed_he(sugg_he, min_len=1, max_len=120):
+                errors.append(f"[{bid}] Invalid/pointed/ASCII suggested_he: {sugg_he!r}")
+            elif strip_diacritics(sugg_he) == strip_diacritics(orig_he):
+                errors.append(f"[{bid}] accepted suggested_he {sugg_he!r} matches original_he {orig_he!r}")
+            kind = v.get("kind")
+            if kind not in VALID_TYPO_KINDS:
+                errors.append(f"[{bid}] Invalid typo kind {kind!r}")
+            note_he = str(v.get("note_he") or "").strip()
+            if not _is_valid_unpointed_he(note_he, min_len=4, max_len=160):
+                errors.append(f"[{bid}] Invalid/short/pointed/ASCII note_he: {note_he!r}")
+        else:
+            notes = str(v.get("notes") or "").strip()
+            if notes:
+                if not _is_valid_unpointed_he(notes, min_len=3, max_len=200):
+                    errors.append(f"[{bid}] Invalid/pointed/ASCII rejected notes: {notes!r}")
+                elif _word_count(notes) > 12:
+                    warnings.append(f"[{bid}] rejected notes is {_word_count(notes)} words (target <= 12)")
+
+    return len(exp_by_id), errors, warnings
+
+
 VALIDATORS = {
     "split": (validate_split, None),
     "option_c": (validate_option_c, None),
@@ -902,6 +1047,8 @@ VALIDATORS = {
     "nikud_homograph": (validate_nikud_homograph, None),
     "hyde_expand": (validate_hyde_expand, None),
     "unresolved_blind": (validate_unresolved_blind, "verdicts"),
+    "typo_triage": (validate_typo_triage, None),
+    "typo_blind": (validate_typo_blind, "verdicts"),
 }
 
 
