@@ -388,15 +388,156 @@ def safe_slug(s: str) -> str:
     return re.sub(r"[^a-z0-9_]+", "_", s.lower()).strip("_")
 
 
+def _compact_json_bytes(obj: Any) -> int:
+    return len(json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+
+
+def _build_lean_author_item(pkt: dict[str, Any], max_item_bytes: int = 43_500) -> dict[str, Any]:
+    """Build a compact <= max_item_bytes Option C authoring item for a single discourse."""
+    segs_payload: list[dict[str, Any]] = []
+    for s in pkt["segments"]:
+        is_hdr = s.get("is_year_header") or (s["seg_index"] == 1 and len(s["source_raw"].strip()) < 45)
+        if is_hdr:
+            segs_payload.append({"s": s["seg_index"], "hdr_only": True, "txt": s["source_raw"]})
+        elif s.get("_split_hints"):
+            segs_payload.append(
+                {
+                    "s": s["seg_index"],
+                    "toks": s["_toks_compact"],
+                    "split_hints": s["_split_hints"],
+                }
+            )
+        else:
+            segs_payload.append({"s": s["seg_index"], "txt": s["source_raw"]})
+
+    c_cits = [
+        [c["seg_index"], c["display_ref_he"], c["sefaria_ref"], c["source_anchor"]["exact_text"][:50]]
+        for c in pkt.get("candidate_citations", [])
+        if not c.get("unconfirmed_external")
+    ]
+    c_pars = [
+        {
+            "cid": p.get("cand_id") or p["sefaria_ref"],
+            "sref": p["sefaria_ref"],
+            "seg": p.get("seg_index") or p.get("default_seg_index", 1),
+            "sefer": p["sefer_he"],
+            "stream": p["intellectual_stream"],
+            "ref_he": p["display_ref_he"],
+            "txt": p["target_excerpt_he"][:240],
+        }
+        for p in pkt.get("candidate_parallels", [])
+    ]
+
+    item: dict[str, Any] = {
+        "id": pkt["maamar_id"],
+        "mode": "full",
+        "sec": pkt["section_title_he"],
+        "yr": pkt["year"]["hebrew"],
+        "occ": pkt["occasion"]["label_he"],
+        "segs": segs_payload,
+        "c_cits": c_cits,
+        "c_pars": c_pars,
+    }
+    if _compact_json_bytes(item) <= max_item_bytes:
+        return item
+
+    # Progressive trim 1: tighten excerpt previews
+    item["c_cits"] = [[c[0], c[1], c[2], c[3][:24]] for c in c_cits]
+    item["c_pars"] = [{**p, "txt": p["txt"][:140]} for p in c_pars]
+    if _compact_json_bytes(item) <= max_item_bytes:
+        return item
+
+    # Progressive trim 2: drop exact_text snippet in c_cits & cap c_pars to top 4
+    item["c_cits"] = [[c[0], c[1], c[2]] for c in c_cits]
+    item["c_pars"] = [{**p, "txt": p["txt"][:120]} for p in c_pars[:4]]
+    if _compact_json_bytes(item) <= max_item_bytes:
+        return item
+
+    # Progressive trim 3: replace indexed toks with raw txt if still oversized
+    raw_by_s = {s["seg_index"]: s["source_raw"] for s in pkt["segments"]}
+    item["segs"] = [
+        {"s": seg["s"], "txt": raw_by_s[seg["s"]]} if "toks" in seg else seg
+        for seg in segs_payload
+    ]
+    return item
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Build SQLite hybrid index & compact <=38KB authoring batches")
     ap.add_argument("--plan", required=True, help="Path to range_plan.json")
+    ap.add_argument("--repack-only", action="store_true", help="Repack author_batches from existing deterministic_packets.json")
     args = ap.parse_args()
 
     plan_path = Path(args.plan)
     run_dir = plan_path.parent
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
 
+    det_out = run_dir / "deterministic_packets.json"
+    if args.repack_only:
+        if not det_out.exists():
+            raise FileNotFoundError(f"--repack-only requested, but missing {det_out}")
+        full_packets = json.loads(det_out.read_text(encoding="utf-8"))
+        print(f"Loaded {len(full_packets)} existing packet(s) from {det_out} (--repack-only).", flush=True)
+    else:
+        full_packets = _build_packets_from_sqlite(plan, run_dir)
+
+    # Build word-token index & split hints for Option C unified single-pass authoring
+    segment_tokens_index: dict[str, dict[str, list[dict[str, Any]]]] = {}
+    for pkt in full_packets:
+        mid = pkt["maamar_id"]
+        segment_tokens_index[mid] = {}
+        for seg in pkt["segments"]:
+            s_i = seg["seg_index"]
+            toks_full = czm.tokenize_raw(seg["source_raw"])
+            segment_tokens_index[mid][str(s_i)] = toks_full
+            zones = czm.partition_citation_zones(seg["source_raw"], toks_full)
+            seg["_split_hints"] = pcb.propose_paragraph_splits(seg["source_raw"], toks_full, zones, min_words=90)
+            seg["_toks_compact"] = " ".join(f"{t['w']}:{t['raw']}" for t in toks_full)
+
+    (run_dir / "segment_tokens_index.json").write_text(
+        json.dumps(segment_tokens_index, ensure_ascii=False), encoding="utf-8"
+    )
+
+    if not args.repack_only:
+        atomic_write_json(
+            det_out,
+            [
+                {
+                    **pkt,
+                    "segments": [{k: v for k, v in s.items() if not k.startswith("_")} for s in pkt["segments"]],
+                }
+                for pkt in full_packets
+            ],
+        )
+
+    # Emit compact, token-lean (`<= 38 KB`) Option C single-pass authoring batches (NO biur_he / NO nikud!)
+    batches_dir = run_dir / "author_batches"
+    batches_dir.mkdir(parents=True, exist_ok=True)
+    for old_b in batches_dir.glob("batch_*.json"):
+        old_b.unlink()
+
+    lean_items: list[dict[str, Any]] = [_build_lean_author_item(pkt) for pkt in full_packets]
+
+    batches = pack_batches(
+        lean_items,
+        target_bytes=MAX_BATCH_BYTES,
+        max_bytes=44_000,
+        hard_cap_bytes=46_080,
+        min_tail_items=2,
+    )
+    batch_idx = len(batches)
+    for idx, b_items in enumerate(batches, 1):
+        atomic_write_json(batches_dir / f"batch_{idx:02d}.json", b_items, indent=None)
+
+    total_lean_bytes = sum(p.stat().st_size for p in batches_dir.glob("batch_*.json"))
+    print(
+        f"Built {len(full_packets)} Option-C maamar packets -> {batch_idx} compact author batch(es) "
+        f"({total_lean_bytes:,} total bytes, max <= {MAX_BATCH_BYTES:,} B/batch)."
+    )
+    return 0
+
+
+def _build_packets_from_sqlite(plan: dict[str, Any], run_dir: Path) -> list[dict[str, Any]]:
     conn = ensure_sqlite_updated()
 
     # Preload whitelisted classical Chassidic/Maharal TF-IDF vectors + IAF co-citation weights
@@ -983,103 +1124,7 @@ def main() -> int:
                 pkt["candidate_parallels"] = rich
     except Exception as e:
         print(f"[build_compact_packets] Note: using built-in TF-IDF parallel candidates ({e})")
-
-    # Build word-token index & split hints for Option C unified single-pass authoring
-    segment_tokens_index: dict[str, dict[str, list[dict[str, Any]]]] = {}
-    for pkt in full_packets:
-        mid = pkt["maamar_id"]
-        segment_tokens_index[mid] = {}
-        for seg in pkt["segments"]:
-            s_i = seg["seg_index"]
-            toks_full = czm.tokenize_raw(seg["source_raw"])
-            segment_tokens_index[mid][str(s_i)] = toks_full
-            zones = czm.partition_citation_zones(seg["source_raw"], toks_full)
-            seg["_split_hints"] = pcb.propose_paragraph_splits(seg["source_raw"], toks_full, zones, min_words=90)
-            seg["_toks_compact"] = " ".join(f"{t['w']}:{t['raw']}" for t in toks_full)
-
-    (run_dir / "segment_tokens_index.json").write_text(
-        json.dumps(segment_tokens_index, ensure_ascii=False), encoding="utf-8"
-    )
-
-    det_out = run_dir / "deterministic_packets.json"
-    atomic_write_json(
-        det_out,
-        [
-            {
-                **pkt,
-                "segments": [{k: v for k, v in s.items() if not k.startswith("_")} for s in pkt["segments"]],
-            }
-            for pkt in full_packets
-        ],
-    )
-
-    # Emit compact, token-lean (`<= 38 KB`) Option C single-pass authoring batches (NO biur_he / NO nikud!)
-    batches_dir = run_dir / "author_batches"
-    batches_dir.mkdir(parents=True, exist_ok=True)
-    for old_b in batches_dir.glob("batch_*.json"):
-        old_b.unlink()
-
-    lean_items: list[dict[str, Any]] = []
-    for pkt in full_packets:
-        segs_payload = []
-        for s in pkt["segments"]:
-            is_hdr = s.get("is_year_header") or (s["seg_index"] == 1 and len(s["source_raw"].strip()) < 45)
-            if is_hdr:
-                segs_payload.append({"s": s["seg_index"], "hdr_only": True, "txt": s["source_raw"]})
-            else:
-                entry_s: dict[str, Any] = {
-                    "s": s["seg_index"],
-                    "toks": s["_toks_compact"],
-                }
-                if s["_split_hints"]:
-                    entry_s["split_hints"] = s["_split_hints"]
-                segs_payload.append(entry_s)
-
-        lean_items.append(
-            {
-                "id": pkt["maamar_id"],
-                "mode": "full",
-                "sec": pkt["section_title_he"],
-                "yr": pkt["year"]["hebrew"],
-                "occ": pkt["occasion"]["label_he"],
-                "segs": segs_payload,
-                "c_cits": [
-                    [c["seg_index"], c["display_ref_he"], c["sefaria_ref"], c["source_anchor"]["exact_text"]]
-                    for c in pkt["candidate_citations"]
-                    if not c.get("unconfirmed_external")
-                ],
-                "c_pars": [
-                    {
-                        "cid": p.get("cand_id") or p["sefaria_ref"],
-                        "sref": p["sefaria_ref"],
-                        "seg": p.get("seg_index") or p.get("default_seg_index", 1),
-                        "sefer": p["sefer_he"],
-                        "stream": p["intellectual_stream"],
-                        "ref_he": p["display_ref_he"],
-                        "txt": p["target_excerpt_he"],
-                    }
-                    for p in pkt["candidate_parallels"]
-                ],
-            }
-        )
-
-    batches = pack_batches(
-        lean_items,
-        target_bytes=MAX_BATCH_BYTES,
-        max_bytes=44_000,
-        hard_cap_bytes=46_080,
-        min_tail_items=2,
-    )
-    batch_idx = len(batches)
-    for idx, b_items in enumerate(batches, 1):
-        atomic_write_json(batches_dir / f"batch_{idx:02d}.json", b_items, indent=None)
-
-    total_lean_bytes = sum(p.stat().st_size for p in batches_dir.glob("batch_*.json"))
-    print(
-        f"Built {len(full_packets)} Option-C maamar packets -> {batch_idx} compact author batch(es) "
-        f"({total_lean_bytes:,} total bytes, max <= {MAX_BATCH_BYTES:,} B/batch)."
-    )
-    return 0
+    return full_packets
 
 
 if __name__ == "__main__":

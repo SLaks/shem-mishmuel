@@ -449,6 +449,65 @@ class TestSmlibBlindAndCommit(unittest.TestCase):
         self.assertTrue(author_he and stream_he)
         self.assertIsNone(bcp.match_catalog("Unknown Book 1"))
 
+    def test_build_lean_author_item_stays_under_hard_cap_for_long_discourse(self) -> None:
+        pipeline_scripts = ROOT / ".agents" / "skills" / "shem-mishmuel-pipeline" / "scripts"
+        if str(pipeline_scripts) not in sys.path:
+            sys.path.insert(0, str(pipeline_scripts))
+        import build_compact_packets as bcp  # noqa: E402
+
+        long_seg_raw = " ".join(["ויהי מקץ שנתים ימים ופרעה חולם והנה עומד על היאור"] * 35)
+        segs = [{"seg_index": 1, "is_year_header": True, "source_raw": 'שנת תרע"ח.'}]
+        for idx in range(2, 20):
+            txt = long_seg_raw if idx in (5, 8, 12, 16) else " ".join(["בענין יוסף הצדיק במצרים"] * 12)
+            segs.append(
+                {
+                    "seg_index": idx,
+                    "is_year_header": False,
+                    "source_raw": txt,
+                    "_split_hints": [100, 200] if idx in (5, 8, 12, 16) else [],
+                    "_toks_compact": " ".join(f"{w_i}:{w}" for w_i, w in enumerate(txt.split())) if idx in (5, 8, 12, 16) else "",
+                }
+            )
+        pkt = {
+            "maamar_id": "miketz-5678-01",
+            "section_title_he": "פרשת מקץ",
+            "year": {"hebrew": 'תרע"ח'},
+            "occasion": {"label_he": "שבת מקץ"},
+            "segments": segs,
+            "candidate_citations": [
+                {
+                    "seg_index": (i % 18) + 2,
+                    "display_ref_he": f"בראשית מ״א:{i+1}",
+                    "sefaria_ref": f"Genesis 41:{i+1}",
+                    "source_anchor": {"exact_text": "ויהי מקץ שנתים ימים ופרעה חולם והנה עומד על היאור " * 3},
+                    "unconfirmed_external": False,
+                }
+                for i in range(69)
+            ],
+            "candidate_parallels": [
+                {
+                    "cand_id": f"cand-{i:02d}",
+                    "sefaria_ref": f"Sefat Emet, Genesis, Miketz {i+1}",
+                    "seg_index": 2,
+                    "sefer_he": "שפת אמת",
+                    "intellectual_stream": "kotzk_gur_peshischa",
+                    "display_ref_he": f"שפת אמת מקץ {i+1}",
+                    "target_excerpt_he": "ענין מקץ שנתים ימים שיש קץ לחושך ומתגלה אור חדש " * 10,
+                }
+                for i in range(6)
+            ],
+        }
+        lean = bcp._build_lean_author_item(pkt)
+        self.assertLessEqual(bcp._compact_json_bytes(lean), 44_000)
+        packed = batching.pack_batches(
+            [lean],
+            target_bytes=38_000,
+            max_bytes=44_000,
+            hard_cap_bytes=46_080,
+            min_tail_items=2,
+        )
+        self.assertEqual(len(packed), 1)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
