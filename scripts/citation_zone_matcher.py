@@ -430,11 +430,34 @@ def scan_fts_candidates_in_segment(
     merged word-span candidates `w: [start_w, end_w]`.
     """
     candidates_by_zone_ref: dict[tuple[int, str], dict[str, Any]] = {}
+    has_word_count = any(
+        row[1] == "word_count"
+        for row in conn.execute("PRAGMA table_info(segments)").fetchall()
+    )
+    fts_sql = (
+        """
+        SELECT s.sefaria_ref, s.he_ref, s.category, s.he_text
+        FROM segments_fts f
+        JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+        WHERE f.he_consonants MATCH ? AND s.word_count <= 2500
+        LIMIT 16
+        """
+        if has_word_count
+        else """
+        SELECT s.sefaria_ref, s.he_ref, s.category, s.he_text
+        FROM segments_fts f
+        JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+        WHERE f.he_consonants MATCH ?
+        LIMIT 16
+        """
+    )
+    fts_cache: dict[str, list[tuple[str, str, str, str]]] = {}
 
     for z in zones:
         z_sw, z_ew = z["start_w"], z["end_w"]
+        step = 2 if z.get("cue_kind") in ("opening", "discourse") else 1
         # Collect content tokens in zone
-        for i in range(z_sw, z_ew + 1):
+        for i in range(z_sw, z_ew + 1, step):
             # Build 4-word expanded window starting at token i
             win_end = min(z_ew, i + 5)
             phrase_raw = source_raw[tokens[i]["cs"] : tokens[win_end]["ce"]]
@@ -449,21 +472,15 @@ def scan_fts_candidates_in_segment(
 
             fts_terms = sig_words[:4] if len(sig_words) >= 3 else q_words[:4]
             fts_q = " ".join(f'"{w}"' for w in fts_terms)
-            try:
-                rows = conn.execute(
-                    """
-                    SELECT s.sefaria_ref, s.he_ref, s.category, s.he_text
-                    FROM segments_fts f
-                    JOIN segments s ON s.sefaria_ref = f.sefaria_ref
-                    WHERE f.he_consonants MATCH ?
-                    LIMIT 16
-                    """,
-                    (fts_q,),
-                ).fetchall()
-            except sqlite3.Error as e:
-                # Malformed FTS5 MATCH expression or missing index: treat as "no hits", but log it.
-                log.debug("FTS query failed (%s) for %r", e, fts_q)
-                rows = []
+            rows = fts_cache.get(fts_q)
+            if rows is None:
+                try:
+                    rows = conn.execute(fts_sql, (fts_q,)).fetchall()
+                except sqlite3.Error as e:
+                    # Malformed FTS5 MATCH expression or missing index: treat as "no hits", but log it.
+                    log.debug("FTS query failed (%s) for %r", e, fts_q)
+                    rows = []
+                fts_cache[fts_q] = rows
 
             if not rows:
                 continue
@@ -471,6 +488,8 @@ def scan_fts_candidates_in_segment(
             best_hit = None
             best_key = (0.0, -99)
             for r_sref, r_he_ref, r_cat, r_he in rows:
+                if not r_he or len(r_he) > 20000:
+                    continue
                 if hrr.is_non_classical_ref(r_sref):
                     continue
                 canon_cat = hrr.citation_category_for_ref(r_sref, r_cat)

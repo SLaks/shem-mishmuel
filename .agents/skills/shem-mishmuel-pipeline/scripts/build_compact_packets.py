@@ -512,6 +512,8 @@ def main() -> int:
             })
 
         for bseg in built_segs:
+            if bseg.get("is_year_header"):
+                continue
             s_idx = bseg["seg_index"]
             s_raw = bseg["source_raw"]
             toks_seg = czm.tokenize_raw(s_raw)
@@ -537,6 +539,8 @@ def main() -> int:
                 })
 
         for bseg in built_segs:
+            if bseg.get("is_year_header"):
+                continue
             s_idx = bseg["seg_index"]
             s_raw = bseg["source_raw"]
             for pat, disp_he, cat_code, _fallback_url in EXTERNAL_PRINT_CUES:
@@ -629,7 +633,9 @@ def main() -> int:
 
     if split_units:
         sec_links_cache: dict[str, dict[str, list[dict[str, Any]]]] = {}
-        for u in split_units:
+        for u_idx, u in enumerate(split_units, 1):
+            if u_idx == 1 or u_idx % 10 == 0 or u_idx == len(split_units):
+                print(f"  [packets] {u_idx}/{len(split_units)} units processed...", flush=True)
             sec_id = u["section_id"]
             if sec_id not in sec_links_cache:
                 sec_links_cache[sec_id] = _load_section_links(safe_slug(sec_id))
