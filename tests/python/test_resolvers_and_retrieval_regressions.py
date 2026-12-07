@@ -485,6 +485,60 @@ class TestClusteringBatchingAndRequiredRunDir(unittest.TestCase):
                 res = subprocess.run([sys.executable, *args], cwd=str(ROOT), capture_output=True, text=True)
                 self.assertNotEqual(res.returncode, 0, msg=f"Expected failure without --run-dir for {args}")
 
+    def test_merge_vague_citations_allows_colocated_distinct_refs_and_rejects_exact_duplicates(self) -> None:
+        import merge_vague_citations as mvc
+        from smlib.blind import GateError
+
+        colocated = [
+            {
+                "seg_index": 2,
+                "sefaria_ref": "Genesis 41:1",
+                "display_ref_he": "בראשית מ״א:א׳",
+                "source_anchor": {"char_start": 0, "char_end": 19},
+            },
+            {
+                "seg_index": 2,
+                "sefaria_ref": "Bereshit Rabbah 89:1",
+                "display_ref_he": "בראשית רבה פ״ט:א׳",
+                "source_anchor": {"char_start": 0, "char_end": 19},
+            },
+        ]
+        mvc._validate_no_duplicate_citations("miketz-5676-01", colocated)
+
+        exact_dup = [
+            {
+                "seg_index": 2,
+                "sefaria_ref": "Genesis 41:1",
+                "display_ref_he": "בראשית מ״א:א׳",
+                "source_anchor": {"char_start": 0, "char_end": 19},
+            },
+            {
+                "seg_index": 2,
+                "sefaria_ref": "Genesis 41:1",
+                "display_ref_he": "בראשית מ״א:א׳",
+                "source_anchor": {"char_start": 0, "char_end": 19},
+            },
+        ]
+        with self.assertRaises(GateError):
+            mvc._validate_no_duplicate_citations("miketz-5676-01", exact_dup)
+
+        external_dup = [
+            {
+                "seg_index": 3,
+                "sefaria_ref": "",
+                "display_ref_he": "מדרש פליאה",
+                "source_anchor": {"char_start": 5, "char_end": 20},
+            },
+            {
+                "seg_index": 3,
+                "sefaria_ref": "",
+                "display_ref_he": "מדרש פליאה",
+                "source_anchor": {"char_start": 5, "char_end": 20},
+            },
+        ]
+        with self.assertRaises(GateError):
+            mvc._validate_no_duplicate_citations("miketz-5676-01", external_dup)
+
 
 if __name__ == "__main__":
     unittest.main()

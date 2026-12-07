@@ -268,6 +268,16 @@ def rebuild_sources_index(shard_docs: dict[str, dict[str, Any]]) -> dict[str, An
     return {"schema_version": "1.0.0", "corpora": built_corpora}
 
 
+def _validate_no_duplicate_citations(mid: str, citations: list[dict[str, Any]]) -> None:
+    """Fail if the same segment span is cited twice for the same target reference."""
+    seen_anchors: set[tuple[int, int, int, str]] = set()
+    for c in citations:
+        ref_key = str(c.get("sefaria_ref") or c.get("display_ref_he") or "").strip()
+        key = (c["seg_index"], c["source_anchor"]["char_start"], c["source_anchor"]["char_end"], ref_key)
+        gate(key not in seen_anchors, "merge_vague_citations", "duplicate_anchor", f"Duplicate anchor {key} in {mid}")
+        seen_anchors.add(key)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Merge blind-verified vague-reference citations non-destructively and rebuild indexes.")
     ap.add_argument("--run-dir", required=True, help="Run directory containing vague_refs_inventory.json, vague_authored/, and vague_blind_verdicts/")
@@ -648,11 +658,7 @@ def main() -> int:
             doc["citations"].sort(
                 key=lambda c: (c["seg_index"], c["source_anchor"]["char_end"], c["source_anchor"]["char_start"], c["sefaria_ref"])
             )
-            seen_anchors: set[tuple[int, int, int]] = set()
-            for c in doc["citations"]:
-                key = (c["seg_index"], c["source_anchor"]["char_start"], c["source_anchor"]["char_end"])
-                gate(key not in seen_anchors, "merge_vague_citations", "duplicate_anchor", f"Duplicate anchor {key} in {mid}")
-                seen_anchors.add(key)
+            _validate_no_duplicate_citations(mid, doc["citations"])
         if scoped_mids is None or mid in scoped_mids or lic_changed or hl_changed:
             changed_shard_writes.append((shard_paths[mid], doc))
 
