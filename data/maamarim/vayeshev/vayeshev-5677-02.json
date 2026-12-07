@@ -2724,31 +2724,35 @@
       "category": "midrash_halacha",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "מכילתא דרבי ישמעאל, מסכתא דפסחא ט׳",
-      "sefaria_ref": "External:מכילתא דרבי ישמעאל, מסכתא דפסחא ט׳",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
+      "display_ref_he": "מכילתא דרבי ישמעאל ט׳:י״ג",
+      "sefaria_ref": "Mekhilta DeRabbi Yishmael, Tractate Pischa 9:13",
+      "sefaria_url": "https://www.sefaria.org/Mekhilta_DeRabbi_Yishmael,_Tractate_Pischa_9.13",
+      "canonical_excerpt_he": "\"וּשְׁמַרְתֶּם אֶת הַמַּצּוֹת\". רַבִּי יֹאשִׁיָּה אוֹמֵר: אַל תִּקְרָא כֵן, אֶלָּא 'וּשְׁמַרְתֶּם אֶת הַמִּצְווֹת'. כְּדֶרֶךְ שֶׁאֵין מַחְמִיצִין אֶת הַמַּצָּה, כָּךְ לֹא יַחְמִיצוּ אֶת הַמִּצְוָה, אֶלָּא אִם בָּאת מִצְוָה עַל יָדָךְ, עֲשֵׂה אוֹתָהּ מִיָּד!",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false,
+        "diyuk_phrase_in_sefaria": true,
         "girsa_variant_note_he": "בנוסח הרגיל: מצוה הבאה לידך אל תחמיצנה (ובמכילתא: אם באה מצוה לידך)"
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.5,
+        "confidence": 0.95,
         "audit_id": "aud-cit-vayeshev-5677-01-s20-01"
       },
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-vayeshev-5677-01-s20-01",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "extra_anchors": [
         {
           "char_start": 123,
           "char_end": 133,
           "exact_text": "אל תחמיצנה"
         }
-      ]
+      ],
+      "source_url": "https://www.sefaria.org/Mekhilta_DeRabbi_Yishmael,_Tractate_Pischa_9.13",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Beeri Edition, Koren, Jerusalem, 2019",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH005271179/NLI"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s20-04",
@@ -2829,23 +2833,33 @@
       "category": "maharal",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "מהר\"ל",
-      "sefaria_ref": "External:מהר\"ל",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-vayeshev-5677-02-s01-128",
+      "display_ref_he": "גור אריה על במדבר ל׳:ב׳:ה׳",
+      "sefaria_ref": "Gur Aryeh on Bamidbar 30:2:5",
+      "sefaria_url": "https://www.sefaria.org/Gur_Aryeh_on_Bamidbar_30.2.5",
+      "canonical_excerpt_he": "...רבינו עליו השלום היה מתנבא באספקלריא המאירה (יבמות מט ע\"ב), היה מתנבא ב\"זה הדבר\". ו\"כה\" אינו משמע על דבר הרמוז, והוא בא על המכוון מן הענין, לא \"זה הדבר\" בפירוש. ולפי ששאר הנביאים היו מתנבאים באספקלריא שאינה מאירה (שם), מתנבאים בלשון \"כה\". ואינו מספיק, דלפי זה לא היה על משה כלל להתנבאות בלשון \"כה\", שהוא מעוט ממדריגתו, ולמה היה מתנבא ב\"כה\", שהיא על נבואה שאינה באספקלריא המאירה: ונראה, כי ענין זה הוא תולה בנבואת משה רבינו עליו השלום ומדריגתו, כי הנבואות הם שתים; האחת הוא שנתנבאו בה כל הנביאים על מעשה ה' והנהגתו בעולם, לכל אשר נעשה בעולם. והמדריגה של משה היה כולל זה, וכולל גם כן להתנבאות על המצות והתורה שצוה לו השם יתברך מפיו. וזאת המדריגה היא...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.5,
+        "confidence": 0.95,
         "audit_id": "aud-cit-cue-vayeshev-5677-02-s01-128"
-      }
+      },
+      "source_url": "https://www.sefaria.org/Gur_Aryeh_on_Bamidbar_30.2.5",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Gur Aryeh, Machon Yerushalyim, 1989-1995",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001106286/NLI",
+      "quote_spans": [
+        [
+          169,
+          181
+        ]
+      ]
     }
   ],
   "parallels": [

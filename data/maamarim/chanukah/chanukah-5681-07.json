@@ -575,23 +575,22 @@
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "זוהר הקדוש ח״ב דף ל״ד ע״א",
-      "sefaria_ref": "External:זוהר הקדוש ח״ב דף ל״ד ע״א",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
+      "display_ref_he": "אור החמה על הזוהר א׳:רע״ו:א׳",
+      "sefaria_ref": "Ohr HaChammah on Zohar 1:276:1",
+      "sefaria_url": "https://www.sefaria.org/Ohr_HaChammah_on_Zohar_1.276.1",
+      "canonical_excerpt_he": "ויברא אלדי\"ם את התנינים הגדולים דא יעקב ועשו. וקראם תנינים גדולים במה שידעת כי יש לויתן טמא וטהור והטהור הוא בת\"ת הנק' לויתן כי הוא בסוד לוי שהוא הת\"ת המערה בלויה שלו היא המ'. וכן יש לויתן נחש בריח בטומאה והוא סמאל עם לילית כנודע וכל השאר מבואר. ואו' אלין שאר דרגין דבינייהו הם המלאכים וההיכלות אשר בין המ' לקליפות. ואמר כי להיות שיעקב היא בת\"ת המתייחד עם המ' הוא אצטריך למיזל בערמה לקבל עשו דאיהו סמאל משא\"כ אברהם ויצחק ועוד עשו לא נולד בעולם. וגם כי אינן בעלה דמטרוניתא כמו יעקב.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.5,
+        "confidence": 0.95,
         "audit_id": "aud-cit-chanukah-5681-07-s02-05"
       },
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5681-07-s02-05",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "chain_children": [
         {
           "citation_id": "cit-chanukah-5681-07-s02-06",
@@ -600,6 +599,17 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
+      ],
+      "source_url": "https://www.sefaria.org/Ohr_HaChammah_on_Zohar_1.276.1",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Ohr Hachama, Peremyshl, 1896-1898",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001148825/NLI",
+      "quote_spans": [
+        [
+          0,
+          44
+        ]
       ]
     },
     {
@@ -760,23 +770,33 @@
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "מדרש חז\"ל, פרשת ויקהל",
-      "sefaria_ref": "External:מדרש חז\"ל, פרשת ויקהל",
+      "display_ref_he": "מדרש רבה על ויקהל (קטע ט״ו)",
+      "sefaria_ref": "Wikisource:מדרש רבה על ויקהל#15",
       "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-chanukah-5681-07-s02-079",
+      "canonical_excerpt_he": "...לה' ראשית תבואתה\" \"זָהָב וָכֶסֶף\" זו כנסת ישראל שנא' (תהלים סח, יד): \"כנפי יונה נחפה בכסף\" \"וּנְחֹשֶׁת\" זו א\"י שנאמר (דברים ח, ט): \"ומהרריה תחצב נחשת\" \"תְכֵלֶת\" זו כנסת ישראל שנאמר (במדבר טו, לח): \"ונתנו על ציצית הכנף פתיל תכלת\" \"וְאַרְגָּמָן וְתוֹלַעַת שָׁנִי\" זו כנסת ישראל שנאמר (ישעיה מא, יד): \"אל תיראי תולעת יעקב\" וכן (שיר ד, ג): \"כחוט השני שפתותיך\" ואומר (תהלים סח, כח): \"שרי יהודה רגמתם\" דבר אחר: \"זָהָב\" זה אברהם שנבחן בכבשן האש כזהב \"וָכֶסֶף\" זה יצחק שנצרף ככסף ע\"ג המזבח \"וּנְחֹשֶׁת\" זה יעקב שנאמר (בראשית לב, כז): \"נחשתי ויברכני ה' בגללך\": מפרשים: יפה תואר | מהרז\"ו | מתנות כהונה | רד\"ל | רש\"י == פרשה נ == שמות רבה פרשה נ פיסקא: א ב ג ד...",
+      "source_text_available": true,
+      "source_provider": "wikisource_he",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.5,
+        "confidence": 0.95,
         "audit_id": "aud-cit-cue-chanukah-5681-07-s02-079"
-      }
+      },
+      "source_url": "https://he.wikisource.org/wiki/%D7%9E%D7%93%D7%A8%D7%A9_%D7%A8%D7%91%D7%94_%D7%A2%D7%9C_%D7%95%D7%99%D7%A7%D7%94%D7%9C",
+      "source_license": "CC BY-SA 4.0 / Public Domain",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Hebrew Wikisource (ויקיטקסט העברי)",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%93%D7%A8%D7%A9_%D7%A8%D7%91%D7%94_%D7%A2%D7%9C_%D7%95%D7%99%D7%A7%D7%94%D7%9C",
+      "quote_spans": [
+        [
+          485,
+          505
+        ]
+      ]
     }
   ],
   "parallels": [

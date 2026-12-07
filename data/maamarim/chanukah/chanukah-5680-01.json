@@ -1707,16 +1707,16 @@
       "source_text_available": true,
       "source_provider": "sefaria",
       "source_url": "https://www.sefaria.org/Mivchar_HaPeninim_1.3",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Mivchar Hapeninim, London 1859",
-      "source_version_url": "https://beta.nli.org.il/he/books/NNL_ALEPH001866572/NLI",
       "quote_spans": [
         [
           5,
           19
         ]
-      ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Mivchar Hapeninim, London 1859",
+      "source_version_url": "https://beta.nli.org.il/he/books/NNL_ALEPH001866572/NLI"
     },
     {
       "citation_id": "cit-chanukah-5680-01-s07-01",
@@ -1801,23 +1801,33 @@
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "זוהר הקדוש",
-      "sefaria_ref": "External:זוהר הקדוש",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-chanukah-5680-01-s04-060",
+      "display_ref_he": "פרדס רמונים כ״ג:ב׳:ב׳",
+      "sefaria_ref": "Pardes Rimmonim 23:2:2",
+      "sefaria_url": "https://www.sefaria.org/Pardes_Rimmonim_23.2.2",
+      "canonical_excerpt_he": "...ולעולם אינה פוסקת. אמנם בספי' סתם אינם משפיעים בעוד שמקבלים ולכן נקרא בלשון זכר באר שבפני הזכר אין הנקבה עולה בשם. אמנם אחר קבלתה והסתלק השפע היא משפעת ונקרא בארה לבדה. ובזה יתבאר מש\"כ שם אח\"כ מ\"ש בקדמיתא בארה והשתא באר אלא בקדמיתא נוקבא בלחודהא והשתא דקאמר הוא כללא דדכר ונוקבא אקרי באר ובאתר דאשתכח דכר אפי' (מאה) מלה נוקבא דכר קרינן לכלא עכ\"ל. והכריח שבאר הוא בהיותה עם הזכר שממלא הוא הבאר. ולכאור' הנה נראה חולק עם מה שהעתקנו לעיל. ובמה שפי' נמצאו דברי הרשב\"י הכל ענין אחד וכלם עולים בקנה א'. ולפעמים נקרא' באר מים חיים בהיותו יונק בשופע מן המים העליונים,...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.5,
+        "confidence": 0.95,
         "audit_id": "aud-cit-cue-chanukah-5680-01-s04-060"
-      }
+      },
+      "source_url": "https://www.sefaria.org/Pardes_Rimmonim_23.2.2",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pardes Rimonim",
+      "source_version_url": "http://www.hebrew.grimoar.cz/kordovero/pardes_rimonim.htm",
+      "quote_spans": [
+        [
+          68,
+          78
+        ]
+      ]
     }
   ],
   "parallels": [

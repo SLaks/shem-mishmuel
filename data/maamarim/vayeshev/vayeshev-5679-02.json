@@ -635,22 +635,26 @@
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "יומא כ״ח ע״ב",
-      "sefaria_ref": "External:יומא כ״ח ע״ב",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
+      "sefaria_ref": "Yoma 28b 9",
+      "sefaria_url": "https://www.sefaria.org/Yoma_28b_9",
+      "canonical_excerpt_he": "אָמַר רַב: קִיֵּים אַבְרָהָם אָבִינוּ כָּל הַתּוֹרָה כּוּלָּהּ, שֶׁנֶּאֱמַר: ״עֵקֶב אֲשֶׁר שָׁמַע אַבְרָהָם בְּקוֹלִי וְגוֹ׳״. אֲמַר לֵיהּ רַב שִׁימִי בַּר חִיָּיא לְרַב: וְאֵימָא שֶׁבַע מִצְוֹת? הָא אִיכָּא נָמֵי מִילָה! וְאֵימָא שֶׁבַע מִצְוֹת וּמִילָה! אֲמַר לֵיהּ: אִם כֵּן ״מִצְוֹתַי וְתוֹרוֹתָי״ לְמָה לִי?",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.5,
+        "confidence": 0.95,
         "audit_id": "aud-cit-vayeshev-5679-01-s15-03"
       },
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-vayeshev-5679-01-s15-03"
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_url": "https://www.sefaria.org/Yoma_28b_9",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s15-04",

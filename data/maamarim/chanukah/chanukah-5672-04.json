@@ -1386,23 +1386,22 @@
       "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "חידושי הרי\"ם",
-      "sefaria_ref": "External:חידושי הרי\"ם",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
+      "display_ref_he": "חידושי הרי\"ם על התורה, חנוכה ב׳",
+      "sefaria_ref": "Chiddushei HaRim on Torah, Chanuka 2",
+      "sefaria_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah,_Chanuka_2",
+      "canonical_excerpt_he": "ימים טובים בהלל והודאה. שקרא ה' לאור יום. וכ' בזה\"ק אמור שנקרא י\"ט שמאיר מטוב שגנז הקב\"ה לעולם הבא. ובנס דחנוכה קבעו חז\"ל ועשאום יו\"ט בהלל והודאה שיאיר מאור הגנוז בנקודה הפנימיית שבבני ישראל בכל שנה ושנה אותן הימים להלל ולהודות שעל שם זה נק' יהודים ע\"ש יהודה הפעם אודה ופרש\"י שנטלתי יותר על חלקי. ואנחנו בנ\"י כל שהש\"י נותן אנו יודעים שהוא יותר ממה שראוים וזה המעט מכל העמים כ\"כ במדרש כשנותן להם גדולה ממעיטים עצמם יותר שיודעין שהוא בחסד הש\"י ונק' יהודים:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.5,
+        "confidence": 0.95,
         "audit_id": "aud-cit-chanukah-5672-04-s04-01"
       },
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5672-04-s04-01",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "chain_children": [
         {
           "citation_id": "cit-chanukah-5672-04-s04-02",
@@ -1411,6 +1410,21 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
+      ],
+      "source_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah,_Chanuka_2",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Chidushei HaRim veGur Aryeh, Bilgoray, 1912",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001182520",
+      "quote_spans": [
+        [
+          0,
+          10
+        ],
+        [
+          89,
+          98
+        ]
       ]
     },
     {
@@ -1665,23 +1679,27 @@
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "זוהר הקדוש, כי תצא",
-      "sefaria_ref": "External:זוהר הקדוש, כי תצא",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-chanukah-5672-04-s04-007",
+      "display_ref_he": "זוהר הקדוש, כי תצא ד׳:ד׳",
+      "sefaria_ref": "Zohar, Ki Teitzei 4:4",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Ki_Teitzei_4.4",
+      "canonical_excerpt_he": "וְאִית לְקַבְּלָהּ מַלְכוּת דִּבְרִיאָה, וְאִיהִי מַלְכוּת לְמַלְאָכִים דִּבְרִיאָה. וְאִיהִי נַעֲרָה דְּמַטְרוֹנִיתָא, מְשַׁמְּשָׁא דִּילָהּ, וְאִיהִי דִּיּוּקְנָא דִּגְבִירְתָּא דִּילָהּ, כְּלוּלָה מִי'. הַאי בְּחוֹבִין דְּיִשְׂרָאֵל, יָכִילַת לְאִתְחַלְּלָא בֵּין אוּמִין דְּעָלְמָא. אֲבָל מַלְכוּת דַּאֲצִילוּת דְּקוּדְשָׁא בְּרִיךְ הוּא, עָלָהּ אִתְּמַר (ישעיהו מ״ב:ח׳) אֲנִי יְיָ' הוּא שְׁמִי וּכְבוֹדִי לְאַחֵר לֹא אֶתֵּן וּתְהִלָּתִי לַפְּסִילִים, לָא יָהִיב לָהּ לְמַאן דִּמְחַלֵּל שַׁבָּתוֹת וְיָמִים טוֹבִים, אֶלָּא לְמַאן דְּאִיהוּ בְּרָא דְּמַלְכָּא, וְנָטִיר אוֹרַיְיתָא וּפִקּוּדִין, בִּדְחִילוּ וּרְחִימוּ דְּמָארֵיהּ, וְלָא עַל...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.5,
+        "confidence": 0.95,
         "audit_id": "aud-cit-cue-chanukah-5672-04-s04-007"
-      }
+      },
+      "source_url": "https://www.sefaria.org/Zohar,_Ki_Teitzei_4.4",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
     },
     {
       "citation_id": "cit-cue-chanukah-5672-04-s05-008",

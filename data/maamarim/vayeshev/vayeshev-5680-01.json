@@ -2192,16 +2192,16 @@
       "source_text_available": true,
       "source_provider": "sefaria",
       "source_url": "https://www.sefaria.org/Pesach_Haggadah%2C_Magid%2C_First_Fruits_Declaration_3",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pesach Haggadah",
-      "source_version_url": "http://www.daat.ac.il/daat/shabat/pesach/hagada-2.htm",
       "quote_spans": [
         [
           0,
           49
         ]
-      ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pesach Haggadah",
+      "source_version_url": "http://www.daat.ac.il/daat/shabat/pesach/hagada-2.htm"
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s03-03",
@@ -4313,16 +4313,16 @@
       "source_text_available": true,
       "source_provider": "sefaria",
       "source_url": "https://www.sefaria.org/Siddur_Sefard,_Shabbat_Evening_Meal,_Zemirot_11",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Torat Emet 357",
-      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
       "quote_spans": [
         [
           0,
           25
         ]
-      ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Torat Emet 357",
+      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads"
     },
     {
       "citation_id": "cit-cue-vayeshev-5680-01-s06-146",
@@ -4335,23 +4335,27 @@
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "זוהר הקדוש, מדרש הנעלם",
-      "sefaria_ref": "External:זוהר הקדוש, מדרש הנעלם",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-vayeshev-5680-01-s06-146",
+      "display_ref_he": "זוהר הקדוש, וירא",
+      "sefaria_ref": "Zohar, Vayera",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Vayera",
+      "canonical_excerpt_he": "...לָאָדָּם בְּעוֹדוֹ בָּעוֹלָם הַזֶּה שֶׁהוּא כְּהֶרֶף עַיִן. מַה הַצְּבִי קַל בְּרַגְלָיו אַף אַתָּה הֱיִה קַל כַּצְּבִי אוֹ כְּעוֹפֶר הָאַיָּלִים לַעֲשׂוֹת רְצּוֹן בּוֹרְאֲךָ כְּדֵי שֶׁתִּנְחַל הָעוֹלָם הַבָּא שֶׁהוּא הָרֵי בְּשָׂמִים הַנִּקְרָא הַר יְיָ, הַר הַתַּעֲנוּג הָהָר הַטוֹב (עד כאן המדרש הנעלם). סתרי תורה הורמנותא דמלכא אתחזי בתלת גוונין גוון חד חיזו דאתחזי לעינא מרחיק ועינא לא יכיל לקיימא בברירו דחזי בגין דאיהו מרחוק עד דנטיל עינא חיזו זעיר בקמיטו דיליה ועל דא כתיב (ירמיהו ל״א:ג׳) מרחוק יי' נראה לי, גוון תניין חיזו האי (נ\"א דחד) עינא בסתימו...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.5,
+        "confidence": 0.95,
         "audit_id": "aud-cit-cue-vayeshev-5680-01-s06-146"
-      }
+      },
+      "source_url": "https://www.sefaria.org/Zohar,_Vayera",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
     },
     {
       "citation_id": "cit-cue-vayeshev-5680-01-s06-147",
@@ -4410,10 +4414,6 @@
         "audit_id": "aud-cit-cue-vayeshev-5680-01-s06-148"
       },
       "source_url": "https://www.sefaria.org/Shemot_Rabbah_1.6",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
       "quote_spans": [
         [
           25,
@@ -4423,7 +4423,11 @@
           306,
           328
         ]
-      ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html"
     },
     {
       "citation_id": "cit-cue-vayeshev-5680-01-s10-149",

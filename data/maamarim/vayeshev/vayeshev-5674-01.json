@@ -4280,23 +4280,33 @@
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "זוהר הקדוש ח״א דף רל״ה ע״ב",
-      "sefaria_ref": "External:זוהר הקדוש ח״א דף רל״ה ע״ב",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
+      "display_ref_he": "זוהר הקדוש, ויחי נ״ד:י״א",
+      "sefaria_ref": "Zohar, Vayechi 54:11",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Vayechi_54.11",
+      "canonical_excerpt_he": "וְתָא חֲזֵי, עַרְסָא שְׁלֵימָתָא לָא אִשְׁתַּכַּח מִן יוֹמָא דְאִתְבְּרֵי עַלְמָא, כְּהַהִיא שַׁעְתָּא דְבָעָא יַעֲקֹב לְאִסְתַּלְּקָא מֵעַלְמָא, אַבְרָהָם מִימִינֵיהּ, יִצְחָק מִשְׂמָאלֵיהּ, יַעֲקֹב הֲוָה שָׁכִיב בֵּינַיְיהוּ, שְׁכִינְתָּא קַמֵּיהּ. כֵּיוָן דְּחָמָא יַעֲקֹב כָךְ, קָרָא לִבְנוֹי, וְאָחִיד לוֹן סַחֲרָנֵיהּ דִּשְׁכִינְתָּא, וְסִדֵּר לוֹן בְּסִדּוּרָא שְׁלִים.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.5,
+        "confidence": 0.95,
         "audit_id": "aud-cit-vayeshev-5674-01-s08-10"
       },
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-vayeshev-5674-01-s08-10"
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_url": "https://www.sefaria.org/Zohar,_Vayechi_54.11",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI",
+      "quote_spans": [
+        [
+          146,
+          190
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s10-01",
@@ -4782,16 +4792,16 @@
       "source_text_available": true,
       "source_provider": "sefaria",
       "source_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Berachot,_Birkat_Hanehenin,_Eating,_Brachot_Achronot,_Al_Hamichyah_5",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Daat Siddur Ashkenaz",
-      "source_version_url": "http://www.daat.ac.il/daat/sidurim/tohen3.htm",
       "quote_spans": [
         [
           103,
           148
         ]
-      ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Daat Siddur Ashkenaz",
+      "source_version_url": "http://www.daat.ac.il/daat/sidurim/tohen3.htm"
     },
     {
       "citation_id": "cit-cue-vayeshev-5674-01-s11-108",
