@@ -666,7 +666,19 @@
           }
         ]
       },
-      "step_he": "הכרח נצחיות נס חנוכה מפני שעניינו קיום התורה הנצחית"
+      "step_he": "הכרח נצחיות נס חנוכה מפני שעניינו קיום התורה הנצחית",
+      "typos": [
+        {
+          "char_start": 218,
+          "char_end": 222,
+          "original_he": "שלים",
+          "suggested_he": "שלום",
+          "kind": "ocr_letter_swap",
+          "note_he": "טעות דפוס בהחלפת וי״ו ביו״ד בתיבת שלום",
+          "detection_source": "sefaria_berel",
+          "suggested_nikud": "שָׁלוֹם"
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -820,6 +832,18 @@
           "char_end": 259,
           "phrase_he": "לעלמא תתאה",
           "gloss_he": "לעולם התחתון הוא עולם העשייה והחומר"
+        }
+      ],
+      "typos": [
+        {
+          "char_start": 200,
+          "char_end": 205,
+          "original_he": "שידיע",
+          "suggested_he": "שידוע",
+          "kind": "ocr_letter_swap",
+          "note_he": "חילוף ווי״ו ביו״ד בתיבת שידוע",
+          "detection_source": "corpus_hapax",
+          "suggested_nikud": "שֶׁיָּדוּעַ"
         }
       ]
     }

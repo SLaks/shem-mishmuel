@@ -252,6 +252,28 @@
           "phrase_he": "ואורייתא הוא דמרתחא בהו",
           "gloss_he": "התורה היא המרתיחה והמבעירה בהם קדושה וקנאה לטהר את הכלל"
         }
+      ],
+      "typos": [
+        {
+          "char_start": 141,
+          "char_end": 147,
+          "original_he": "פריצות",
+          "suggested_he": "פרוצות",
+          "kind": "ocr_letter_swap",
+          "note_he": "טעות דפוס בהחלפת וי״ו ביו״ד בתיבת פרוצות כפי שנאמר בגמרא",
+          "detection_source": "citation_compare",
+          "suggested_nikud": "פְּרוּצוֹת"
+        },
+        {
+          "char_start": 583,
+          "char_end": 589,
+          "original_he": "הפסיקת",
+          "suggested_he": "הפסקת",
+          "kind": "missing_or_extra_letter",
+          "note_he": "יו״ד יתירה בתיבת הסמיכות הפסקת שאינה תקנית בלשון הקודש",
+          "detection_source": "sefaria_berel",
+          "suggested_nikud": "הַפְסָקַת"
+        }
       ]
     }
   ],

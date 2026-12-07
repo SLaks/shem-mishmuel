@@ -710,6 +710,48 @@
           "phrase_he": "נכלי דתות",
           "gloss_he": "תחבולות וחיפוש צדדי דין לחייב מיתה על פי הוראת שעה"
         }
+      ],
+      "typos": [
+        {
+          "char_start": 792,
+          "char_end": 795,
+          "original_he": "האי",
+          "suggested_he": "החי",
+          "kind": "ocr_letter_swap",
+          "note_he": "טעות דפוס בהחלפת חי״ת באל״ף בביטוי אבר מן החי",
+          "detection_source": "sefaria_berel",
+          "suggested_nikud": "הַחַי"
+        },
+        {
+          "char_start": 2849,
+          "char_end": 2853,
+          "original_he": "ועקב",
+          "suggested_he": "יעקב",
+          "kind": "ocr_letter_swap",
+          "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בשם יעקב אבינו",
+          "detection_source": "sefaria_berel",
+          "suggested_nikud": "יַעֲקֹב"
+        },
+        {
+          "char_start": 3244,
+          "char_end": 3251,
+          "original_he": "שנביאתו",
+          "suggested_he": "שנבואתו",
+          "kind": "ocr_letter_swap",
+          "note_he": "טעות בהחלפת ווי״ו ביו״ד בתיבת שנבואתו שהפכה במשמעותה לנביאה",
+          "detection_source": "corpus_hapax",
+          "suggested_nikud": "שֶׁנְּבוּאָתוֹ"
+        },
+        {
+          "char_start": 3425,
+          "char_end": 3431,
+          "original_he": "שימותך",
+          "suggested_he": "שימיתוך",
+          "kind": "wrong_word_print",
+          "note_he": "שיבוש דפוס בתיבת שימיתוך כנוסח רש״י המפורש במקור",
+          "detection_source": "hybrid_verified",
+          "suggested_nikud": "שֶׁיְּמִיתוּךָ"
+        }
       ]
     },
     {

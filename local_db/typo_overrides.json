@@ -1,0 +1,1383 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Curated diplomatic print/OCR typo annotations (צ\"ל) verified across Shem MiShmuel.",
+  "overrides": {
+    "chanukah-5671-01:4:1924:1927:אתר": {
+      "char_start": 1924,
+      "char_end": 1927,
+      "original_he": "אתר",
+      "suggested_he": "אחר",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת חי״ת בתי״ו בציטוט הגמרא אחר הפתילה",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "אַחַר"
+    },
+    "chanukah-5672-02:2:2399:2406:הפנומית": {
+      "char_start": 2399,
+      "char_end": 2406,
+      "original_he": "הפנומית",
+      "suggested_he": "הפנימית",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתיבת הפנימית",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "הַפְּנִימִית"
+    },
+    "chanukah-5672-03:2:295:298:אלא": {
+      "char_start": 295,
+      "char_end": 298,
+      "original_he": "אלא",
+      "suggested_he": "אל",
+      "kind": "missing_or_extra_letter",
+      "note_he": "אות אל״ף יתירה בתיבת אל המצוטטת מהפסוק בישעיהו",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "אֶל"
+    },
+    "chanukah-5672-04:2:1670:1674:צוני": {
+      "char_start": 1670,
+      "char_end": 1674,
+      "original_he": "צוני",
+      "suggested_he": "צונו",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת וי״ו ביו״ד בתיבת צונו המצוטטת מהגמרא",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "צִוָּנוּ"
+    },
+    "chanukah-5672-04:2:305:309:צוני": {
+      "char_start": 305,
+      "char_end": 309,
+      "original_he": "צוני",
+      "suggested_he": "צונו",
+      "kind": "ocr_letter_swap",
+      "note_he": "חילוף ווי״ו ביו״ד בניגוד ללשון הגמרא המפורשת והיכן צונו",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "צִוָּנוּ"
+    },
+    "chanukah-5672-04:2:792:796:צוני": {
+      "char_start": 792,
+      "char_end": 796,
+      "original_he": "צוני",
+      "suggested_he": "צונו",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת וי״ו ביו״ד בציטוט הגמרא והיכן צונו",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "צִוָּנוּ"
+    },
+    "chanukah-5672-05:3:389:393:כננת": {
+      "char_start": 389,
+      "char_end": 393,
+      "original_he": "כננת",
+      "suggested_he": "כוננת",
+      "kind": "missing_or_extra_letter",
+      "note_he": "השמטת אות ווי״ו בתיבת הפסוק כוננת",
+      "detection_source": "corpus_hapax",
+      "suggested_nikud": "כּוֹנַנְתָּ"
+    },
+    "chanukah-5672-06:2:21:25:כננד": {
+      "char_start": 21,
+      "char_end": 25,
+      "original_he": "כננד",
+      "suggested_he": "כנגד",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת גימ״ל בנו״ן בתיבת כנגד",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "כְּנֶגֶד"
+    },
+    "chanukah-5672-06:3:176:182:דמווני": {
+      "char_start": 176,
+      "char_end": 182,
+      "original_he": "דמווני",
+      "suggested_he": "דמיוני",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתיבת דמיוני",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "דִּמְיוֹנִי"
+    },
+    "chanukah-5672-07:1:426:430:דוני": {
+      "char_start": 426,
+      "char_end": 430,
+      "original_he": "דוני",
+      "suggested_he": "דונו",
+      "kind": "ocr_letter_swap",
+      "note_he": "חילוף ווי״ו ביו״ד בלשון הגמרא דונו דיני",
+      "detection_source": "citation_compare",
+      "suggested_nikud": "דּוּנוּ"
+    },
+    "chanukah-5672-08:2:285:292:עירוכין": {
+      "char_start": 285,
+      "char_end": 292,
+      "original_he": "עירוכין",
+      "suggested_he": "עירובין",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת בי״ת בכ״ף בשם מסכת עירובין",
+      "detection_source": "citation_compare",
+      "suggested_nikud": "עֵירוּבִין"
+    },
+    "chanukah-5673-02:4:718:726:להתעוררת": {
+      "char_start": 718,
+      "char_end": 726,
+      "original_he": "להתעוררת",
+      "suggested_he": "להתעוררות",
+      "kind": "missing_or_extra_letter",
+      "note_he": "חסרה אות ו״ו בדפוס בתיבת להתעוררות",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "לְהִתְעוֹרְרוּת"
+    },
+    "chanukah-5673-08:1:1713:1720:ולישחין": {
+      "char_start": 1713,
+      "char_end": 1720,
+      "original_he": "ולישחין",
+      "suggested_he": "ולשיחין",
+      "kind": "wrong_word_print",
+      "note_he": "שיבוש דפוס בסיכול אותיות יו״ד ושי״ן בציטוט תנחומא וצריך ולשיחין",
+      "detection_source": "corpus_hapax",
+      "suggested_nikud": "וְלַשִּׂיחִין"
+    },
+    "chanukah-5673-08:1:364:369:ראשות": {
+      "char_start": 364,
+      "char_end": 369,
+      "original_he": "ראשות",
+      "suggested_he": "ראשית",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתיבת ראשית",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "רֵאשִׁית"
+    },
+    "chanukah-5673-10:2:993:998:עלוהם": {
+      "char_start": 993,
+      "char_end": 998,
+      "original_he": "עלוהם",
+      "suggested_he": "עליהם",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתיבת עליהם",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "עֲלֵיהֶם"
+    },
+    "chanukah-5674-01:7:16:21:הלשין": {
+      "char_start": 16,
+      "char_end": 21,
+      "original_he": "הלשין",
+      "suggested_he": "הלשון",
+      "kind": "ocr_letter_swap",
+      "note_he": "חילוף ווי״ו ביו״ד בתיבת הלשון",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "הַלָּשׁוֹן"
+    },
+    "chanukah-5674-05:2:1256:1260:איים": {
+      "char_start": 1256,
+      "char_end": 1260,
+      "original_he": "איים",
+      "suggested_he": "חיים",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת חי״ת באל״ף בתיבת חיים שבביטוי מים חיים",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "חַיִּים"
+    },
+    "chanukah-5674-05:4:951:956:מתיתם": {
+      "char_start": 951,
+      "char_end": 956,
+      "original_he": "מתיתם",
+      "suggested_he": "מתיחס",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת חי״ת בתי״ו וסמ״ך במ״ם סופית בתיבת מתיחס",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "מִתְיַחֵס"
+    },
+    "chanukah-5674-07:2:1217:1223:ונאחוז": {
+      "char_start": 1217,
+      "char_end": 1223,
+      "original_he": "ונאחוז",
+      "suggested_he": "ולאחוז",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת למ״ד בנו״ן בתיבת ולאחוז",
+      "detection_source": "corpus_hapax",
+      "suggested_nikud": "וְלֶאֱחוֹז"
+    },
+    "chanukah-5674-07:2:2039:2042:בנל": {
+      "char_start": 2039,
+      "char_end": 2042,
+      "original_he": "בנל",
+      "suggested_he": "בכל",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת כ״ף בנו״ן בתיבת בכל",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "בְּכָל"
+    },
+    "chanukah-5674-09:5:583:591:כשתשמישי": {
+      "char_start": 583,
+      "char_end": 591,
+      "original_he": "כשתשמישי",
+      "suggested_he": "כתשמישי",
+      "kind": "missing_or_extra_letter",
+      "note_he": "אות שי״ן יתירה בטעות דפוס וצריך לומר כתשמישי",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "כְּתַשְׁמִישֵׁי"
+    },
+    "chanukah-5675-02:3:345:352:חוצונים": {
+      "char_start": 345,
+      "char_end": 352,
+      "original_he": "חוצונים",
+      "suggested_he": "חיצונים",
+      "kind": "ocr_letter_swap",
+      "note_he": "חילוף יו״ד בווי״ו בתיבת חיצונים",
+      "detection_source": "corpus_hapax",
+      "suggested_nikud": "חִיצוֹנִים"
+    },
+    "chanukah-5675-03:1:16:19:כ\"ז": {
+      "char_start": 16,
+      "char_end": 19,
+      "original_he": "כ\"ז",
+      "suggested_he": "כ\"ב",
+      "kind": "citation_ref_typo",
+      "note_he": "טעות דפוס בציון הפרשה במדרש בראשית רבה וצריך להיות כ״ב",
+      "detection_source": "sefaria_berel"
+    },
+    "chanukah-5675-03:1:254:258:לכחך": {
+      "char_start": 254,
+      "char_end": 258,
+      "original_he": "לכחך",
+      "suggested_he": "לכתך",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת תי״ו בחי״ת בתיבת לכתך מהפסוק בירמיהו",
+      "detection_source": "citation_compare",
+      "suggested_nikud": "לֶכְתֵּךְ"
+    },
+    "chanukah-5675-03:1:638:645:התעיררת": {
+      "char_start": 638,
+      "char_end": 645,
+      "original_he": "התעיררת",
+      "suggested_he": "התעוררות",
+      "kind": "ocr_letter_swap",
+      "note_he": "שיבוש אותיות בתיבת התעוררות בהחלפת וי״ו ביו״ד והשמטת וי״ו נוספת",
+      "detection_source": "corpus_hapax",
+      "suggested_nikud": "הִתְעוֹרְרוּת"
+    },
+    "chanukah-5676-02:4:632:635:נון": {
+      "char_start": 632,
+      "char_end": 635,
+      "original_he": "נון",
+      "suggested_he": "מן",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס או סריקה בהחלפת מ״ם באותיות נו״ן וי״ו בתיבת מן",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "מִן"
+    },
+    "chanukah-5676-05:2:95:99:זריע": {
+      "char_start": 95,
+      "char_end": 99,
+      "original_he": "זריע",
+      "suggested_he": "זרוע",
+      "kind": "ocr_letter_swap",
+      "note_he": "שיבוש בהחלפת ויו ביו״ד בציטוט הפסוק אור זרוע",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "זָרוּעַ"
+    },
+    "chanukah-5677-02:2:119:124:ונרחה": {
+      "char_start": 119,
+      "char_end": 124,
+      "original_he": "ונרחה",
+      "suggested_he": "ונראה",
+      "kind": "ocr_letter_swap",
+      "note_he": "חילוף אל״ף בחי״ת בתיבת ונראה",
+      "detection_source": "corpus_hapax",
+      "suggested_nikud": "וְנִרְאֶה"
+    },
+    "chanukah-5677-04:2:55:61:כבמדדש": {
+      "char_start": 55,
+      "char_end": 61,
+      "original_he": "כבמדדש",
+      "suggested_he": "כבמדרש",
+      "kind": "ocr_letter_swap",
+      "note_he": "שיבוש דפוס בהחלפת רי״ש בדל״ת בתיבת כבמדרש",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "כִּבְמִדְרָשׁ"
+    },
+    "chanukah-5677-05:1:434:440:שגשמית": {
+      "char_start": 434,
+      "char_end": 440,
+      "original_he": "שגשמית",
+      "suggested_he": "שגשמיות",
+      "kind": "missing_or_extra_letter",
+      "note_he": "חסרה אות ו״ו בדפוס בתיבת שגשמיות",
+      "detection_source": "corpus_hapax",
+      "suggested_nikud": "שֶׁגַּשְׁמִיּוּת"
+    },
+    "chanukah-5677-06:2:141:147:פריצות": {
+      "char_start": 141,
+      "char_end": 147,
+      "original_he": "פריצות",
+      "suggested_he": "פרוצות",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת וי״ו ביו״ד בתיבת פרוצות כפי שנאמר בגמרא",
+      "detection_source": "citation_compare",
+      "suggested_nikud": "פְּרוּצוֹת"
+    },
+    "chanukah-5677-06:2:583:589:הפסיקת": {
+      "char_start": 583,
+      "char_end": 589,
+      "original_he": "הפסיקת",
+      "suggested_he": "הפסקת",
+      "kind": "missing_or_extra_letter",
+      "note_he": "יו״ד יתירה בתיבת הסמיכות הפסקת שאינה תקנית בלשון הקודש",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "הַפְסָקַת"
+    },
+    "chanukah-5677-08:2:2230:2235:ואיכת": {
+      "char_start": 2230,
+      "char_end": 2235,
+      "original_he": "ואיכת",
+      "suggested_he": "ואיכות",
+      "kind": "missing_or_extra_letter",
+      "note_he": "השמטת וי״ו בטעות דפוס וצריך לומר ואיכות",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "וְאֵיכוּת"
+    },
+    "chanukah-5677-08:3:170:174:והוא": {
+      "char_start": 170,
+      "char_end": 174,
+      "original_he": "והוא",
+      "suggested_he": "והיא",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתיבת והיא",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "וְהִיא"
+    },
+    "chanukah-5678-01:5:218:222:שלים": {
+      "char_start": 218,
+      "char_end": 222,
+      "original_he": "שלים",
+      "suggested_he": "שלום",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת וי״ו ביו״ד בתיבת שלום",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "שָׁלוֹם"
+    },
+    "chanukah-5678-01:7:200:205:שידיע": {
+      "char_start": 200,
+      "char_end": 205,
+      "original_he": "שידיע",
+      "suggested_he": "שידוע",
+      "kind": "ocr_letter_swap",
+      "note_he": "חילוף ווי״ו ביו״ד בתיבת שידוע",
+      "detection_source": "corpus_hapax",
+      "suggested_nikud": "שֶׁיָּדוּעַ"
+    },
+    "chanukah-5678-02:2:297:301:גביר": {
+      "char_start": 297,
+      "char_end": 301,
+      "original_he": "גביר",
+      "suggested_he": "גבור",
+      "kind": "ocr_letter_swap",
+      "note_he": "חילוף ווי״ו ביו״ד בתיבת הפסוק גבור",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "גִּבּוֹר"
+    },
+    "chanukah-5678-03:2:158:163:אדריך": {
+      "char_start": 158,
+      "char_end": 163,
+      "original_he": "אדריך",
+      "suggested_he": "אדרך",
+      "kind": "missing_or_extra_letter",
+      "note_he": "יו״ד מיותרת בציטוט רש״י המשנה את הבנין מלשון אדרך בקשת",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "אֶדְרֹךְ"
+    },
+    "chanukah-5678-03:2:949:955:כשמלכו": {
+      "char_start": 949,
+      "char_end": 955,
+      "original_he": "כשמלכו",
+      "suggested_he": "כשמלכי",
+      "kind": "ocr_letter_swap",
+      "note_he": "שיבוש בהחלפת יו״ד בווי״ו בציטוט הרמב״ם שבמקורו כתוב כשמלכי יון",
+      "detection_source": "citation_compare",
+      "suggested_nikud": "כְּשֶׁמַּלְכֵי"
+    },
+    "chanukah-5678-04:2:114:117:אנא": {
+      "char_start": 114,
+      "char_end": 117,
+      "original_he": "אנא",
+      "suggested_he": "אנה",
+      "kind": "wrong_word_print",
+      "note_he": "כתיב שגוי של המלה אנה באל״ף במקום ה״א המשנה את התיבה",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "אָנָה"
+    },
+    "chanukah-5678-04:4:823:827:אבו'": {
+      "char_start": 823,
+      "char_end": 827,
+      "original_he": "אבו'",
+      "suggested_he": "אבי'",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בקיצור תיבת אביה מהפסוק",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "אָבִי'"
+    },
+    "chanukah-5679-02:2:245:249:דקום": {
+      "char_start": 245,
+      "char_end": 249,
+      "original_he": "דקום",
+      "suggested_he": "דקים",
+      "kind": "ocr_letter_swap",
+      "note_he": "חילוף יו״ד בווי״ו בלשון רש״י עצים דקים",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "דַּקִּים"
+    },
+    "chanukah-5679-02:2:580:586:אשוריו": {
+      "char_start": 580,
+      "char_end": 586,
+      "original_he": "אשוריו",
+      "suggested_he": "אשריו",
+      "kind": "missing_or_extra_letter",
+      "note_he": "אות ו״ו מיותרת בציטוט מבראשית רבה וצריך להיות אשריו",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "אַשְׁרָיו"
+    },
+    "chanukah-5679-02:3:170:176:שבומות": {
+      "char_start": 170,
+      "char_end": 176,
+      "original_he": "שבומות",
+      "suggested_he": "שבימות",
+      "kind": "ocr_letter_swap",
+      "note_he": "חילוף יו״ד בווי״ו בתיבת שבימות החול",
+      "detection_source": "corpus_hapax",
+      "suggested_nikud": "שֶׁבִּימוֹת"
+    },
+    "chanukah-5679-02:3:591:596:חניכה": {
+      "char_start": 591,
+      "char_end": 596,
+      "original_he": "חניכה",
+      "suggested_he": "חנוכה",
+      "kind": "ocr_letter_swap",
+      "note_he": "חילוף ווי״ו ביו״ד בתיבת חנוכה",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "חֲנוּכָּה"
+    },
+    "chanukah-5679-03:3:158:165:בחדווחא": {
+      "char_start": 158,
+      "char_end": 165,
+      "original_he": "בחדווחא",
+      "suggested_he": "בחדוותא",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת תי״ו בחי״ת בציטוט הזוהר בחדוותא",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "בְּחֶדְוָותָא"
+    },
+    "chanukah-5679-03:8:178:184:עירכין": {
+      "char_start": 178,
+      "char_end": 184,
+      "original_he": "עירכין",
+      "suggested_he": "ערכין",
+      "kind": "citation_ref_typo",
+      "note_he": "אות יו״ד יתרה בשם מסכת ערכין",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "עֶרְכִין"
+    },
+    "chanukah-5679-04:3:201:206:עלוהם": {
+      "char_start": 201,
+      "char_end": 206,
+      "original_he": "עלוהם",
+      "suggested_he": "עליהם",
+      "kind": "ocr_letter_swap",
+      "note_he": "חילוף יו״ד בווי״ו בתיבת עליהם",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "עֲלֵיהֶם"
+    },
+    "chanukah-5679-04:4:158:165:הווונים": {
+      "char_start": 158,
+      "char_end": 165,
+      "original_he": "הווונים",
+      "suggested_he": "היוונים",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתחילת תיבת היוונים",
+      "detection_source": "corpus_hapax",
+      "suggested_nikud": "הַיְּוָונִים"
+    },
+    "chanukah-5679-04:4:270:275:אלפום": {
+      "char_start": 270,
+      "char_end": 275,
+      "original_he": "אלפום",
+      "suggested_he": "אלפים",
+      "kind": "ocr_letter_swap",
+      "note_he": "שיבוש דפוס בהחלפת יו״ד בווי״ו בתיבת אלפים",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "אֲלָפִים"
+    },
+    "chanukah-5679-04:4:585:591:גבורום": {
+      "char_start": 585,
+      "char_end": 591,
+      "original_he": "גבורום",
+      "suggested_he": "גבורים",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתיבת גבורים",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "גִּבּוֹרִים"
+    },
+    "chanukah-5679-04:5:235:239:ימום": {
+      "char_start": 235,
+      "char_end": 239,
+      "original_he": "ימום",
+      "suggested_he": "ימים",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתיבת ימים המובאת מהגמרא",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "יָמִים"
+    },
+    "chanukah-5679-05:3:171:177:תדורים": {
+      "char_start": 171,
+      "char_end": 177,
+      "original_he": "תדורים",
+      "suggested_he": "תדירים",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתיבת תדירים",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "תְּדִירִים"
+    },
+    "chanukah-5679-05:3:2030:2033:דבי": {
+      "char_start": 2030,
+      "char_end": 2033,
+      "original_he": "דבי",
+      "suggested_he": "דביה",
+      "kind": "missing_or_extra_letter",
+      "note_he": "חסרה אות ה״א בסוף תיבת דביה כפי שכתוב בזוהר הקדוש",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "דְּבֵיהּ"
+    },
+    "chanukah-5679-07:7:324:330:שתעורר": {
+      "char_start": 324,
+      "char_end": 330,
+      "original_he": "שתעורר",
+      "suggested_he": "מתעורר",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת מ״ם בשי״ן בתיבת מתעורר",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "מִתְעוֹרֵר"
+    },
+    "chanukah-5679-08:3:217:224:ובייתום": {
+      "char_start": 217,
+      "char_end": 224,
+      "original_he": "ובייתום",
+      "suggested_he": "ובייתוס",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת סמ״ך במ״ם סופית בשם הכת צדוק ובייתוס",
+      "detection_source": "corpus_hapax",
+      "suggested_nikud": "וּבַיְיתוֹס"
+    },
+    "chanukah-5680-04:5:57:61:כחבו": {
+      "char_start": 57,
+      "char_end": 61,
+      "original_he": "כחבו",
+      "suggested_he": "כתבו",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת תי״ו בחי״ת בציטוט המדרש כתבו",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "כִּתְבוּ"
+    },
+    "chanukah-5680-04:8:472:478:כבשלמה": {
+      "char_start": 472,
+      "char_end": 478,
+      "original_he": "כבשלמה",
+      "suggested_he": "כשלמה",
+      "kind": "missing_or_extra_letter",
+      "note_he": "אות בי״ת יתירה בתיבת כשלמה המצוטטת מהמדרש ומהפסוק",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "כַּשַּׂלְמָה"
+    },
+    "chanukah-5680-04:8:479:485:והבהוק": {
+      "char_start": 479,
+      "char_end": 485,
+      "original_he": "והבהוק",
+      "suggested_he": "והבהיק",
+      "kind": "ocr_letter_swap",
+      "note_he": "חילוף יו״ד בווי״ו בתיבת והבהיק כפי הנוסח המפורש במדרש",
+      "detection_source": "citation_compare",
+      "suggested_nikud": "וְהִבְהִיק"
+    },
+    "chanukah-5680-04:8:719:724:דבוקת": {
+      "char_start": 719,
+      "char_end": 724,
+      "original_he": "דבוקת",
+      "suggested_he": "דבקות",
+      "kind": "wrong_word_print",
+      "note_he": "שיבוש דפוס בשיכול אותיות ווי״ו וקו״ף במקום תיבת דבקות",
+      "detection_source": "corpus_hapax",
+      "suggested_nikud": "דְּבֵקוּת"
+    },
+    "chanukah-5680-04:8:730:736:באלקית": {
+      "char_start": 730,
+      "char_end": 736,
+      "original_he": "באלקית",
+      "suggested_he": "באלקות",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת ו״ו ביו״ד בתיבת באלקות",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "בֶּאֱלֹקוּת"
+    },
+    "chanukah-5680-05:1:413:418:נגבהה": {
+      "char_start": 413,
+      "char_end": 418,
+      "original_he": "נגבהה",
+      "suggested_he": "נגבה",
+      "kind": "missing_or_extra_letter",
+      "note_he": "אות ה״א מיותרת בסוף תיבת נגבה",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "נִגְבַּהּ"
+    },
+    "chanukah-5680-05:2:157:161:ימום": {
+      "char_start": 157,
+      "char_end": 161,
+      "original_he": "ימום",
+      "suggested_he": "ימים",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתיבת ימים",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "יָמִים"
+    },
+    "chanukah-5680-06:2:291:296:חויתם": {
+      "char_start": 291,
+      "char_end": 296,
+      "original_he": "חויתם",
+      "suggested_he": "חיותם",
+      "kind": "wrong_word_print",
+      "note_he": "שיכול אותיות ווי״ו ויו״ד בתיבת חיותם על פי הפסוק דכא לארץ חיתי",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "חַיּוּתָם"
+    },
+    "chanukah-5680-08:4:209:216:ילהיפוך": {
+      "char_start": 209,
+      "char_end": 216,
+      "original_he": "ילהיפוך",
+      "suggested_he": "ולהיפוך",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת ווי״ו ביו״ד בתיבת ולהיפוך",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "וּלְהִיפּוּךְ"
+    },
+    "chanukah-5680-08:6:79:83:יא\"כ": {
+      "char_start": 79,
+      "char_end": 83,
+      "original_he": "יא\"כ",
+      "suggested_he": "וא\"כ",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת וי״ו ביו״ד בראשי התיבות וא״כ",
+      "detection_source": "sefaria_berel"
+    },
+    "chanukah-5680-08:8:771:776:הימום": {
+      "char_start": 771,
+      "char_end": 776,
+      "original_he": "הימום",
+      "suggested_he": "הימים",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתיבת הימים",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "הַיָּמִים"
+    },
+    "chanukah-5680-09:1:241:247:בפורוש": {
+      "char_start": 241,
+      "char_end": 247,
+      "original_he": "בפורוש",
+      "suggested_he": "בפירוש",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות בהחלפת יו״ד בווי״ו בתיבת בפירוש",
+      "detection_source": "corpus_hapax",
+      "suggested_nikud": "בְּפֵירוּשׁ"
+    },
+    "chanukah-5680-10:5:322:326:ויאש": {
+      "char_start": 322,
+      "char_end": 326,
+      "original_he": "ויאש",
+      "suggested_he": "כאש",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות פענוח באותיות ו״י במקום כ״ף בביטוי כאש להבה",
+      "detection_source": "corpus_hapax",
+      "suggested_nikud": "כְּאֵשׁ"
+    },
+    "chanukah-5681-01:5:21:26:בומין": {
+      "char_start": 21,
+      "char_end": 26,
+      "original_he": "בומין",
+      "suggested_he": "בימין",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתיבת בימין",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "בְּיָמִין"
+    },
+    "chanukah-5681-01:6:591:598:התעוררת": {
+      "char_start": 591,
+      "char_end": 598,
+      "original_he": "התעוררת",
+      "suggested_he": "התעוררות",
+      "kind": "missing_or_extra_letter",
+      "note_he": "נשמטה אות ווי״ו בתיבת התעוררות ונותרה צורה משובשת",
+      "detection_source": "sefaria_api_diff",
+      "suggested_nikud": "הִתְעוֹרְרוּת"
+    },
+    "chanukah-5681-07:2:1490:1496:ילפועל": {
+      "char_start": 1490,
+      "char_end": 1496,
+      "original_he": "ילפועל",
+      "suggested_he": "ולפועל",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת וי״ו ביו״ד בתיבת ולפועל",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "וּלְפוֹעַל"
+    },
+    "chanukah-5681-08:2:1033:1037:נתרץ": {
+      "char_start": 1033,
+      "char_end": 1037,
+      "original_he": "נתרץ",
+      "suggested_he": "נמרץ",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות בהחלפת מ״ם בתי״ו בצירוף חשק נמרץ",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "נִמְרָץ"
+    },
+    "chanukah-5681-08:2:2039:2043:בחו'": {
+      "char_start": 2039,
+      "char_end": 2043,
+      "original_he": "בחו'",
+      "suggested_he": "בחי'",
+      "kind": "ocr_letter_swap",
+      "note_he": "חילוף יו״ד בווי״ו בקיצור השגור בחי׳ כבתחילת המשפט",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "בְּחִי'"
+    },
+    "chanukah-5681-12:1:767:771:טיבת": {
+      "char_start": 767,
+      "char_end": 771,
+      "original_he": "טיבת",
+      "suggested_he": "טובת",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת וי״ו ביו״ד בתיבת טובת",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "טוֹבַת"
+    },
+    "chanukah-5681-13:1:205:209:דרכת": {
+      "char_start": 205,
+      "char_end": 209,
+      "original_he": "דרכת",
+      "suggested_he": "דרכתי",
+      "kind": "missing_or_extra_letter",
+      "note_he": "השמטת יו״ד בסוף תיבת דרכתי המצוטטת מהפסוק בזכריה",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "דָרַכְתִּי"
+    },
+    "chanukah-5683-01:2:521:528:הכניסתם": {
+      "char_start": 521,
+      "char_end": 528,
+      "original_he": "הכניסתם",
+      "suggested_he": "הכנסתם",
+      "kind": "missing_or_extra_letter",
+      "note_he": "יו״ד יתירה בטעות דפוס וצריך לומר הכנסתם",
+      "detection_source": "corpus_hapax",
+      "suggested_nikud": "הַכְנָסָתָם"
+    },
+    "chanukah-5683-01:3:17:23:להכנים": {
+      "char_start": 17,
+      "char_end": 23,
+      "original_he": "להכנים",
+      "suggested_he": "להכניס",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת סמ״ך במ״ם סופית בתיבת להכניס",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "לְהַכְנִיס"
+    },
+    "chanukah-5683-01:4:462:466:ירוא": {
+      "char_start": 462,
+      "char_end": 466,
+      "original_he": "ירוא",
+      "suggested_he": "ירא",
+      "kind": "missing_or_extra_letter",
+      "note_he": "אות ויו יתרה בתיבת הפסוק ירא מספר יהושע",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "יְרֹא"
+    },
+    "chanukah-5683-01:4:508:513:נקרוא": {
+      "char_start": 508,
+      "char_end": 513,
+      "original_he": "נקרוא",
+      "suggested_he": "נקרא",
+      "kind": "missing_or_extra_letter",
+      "note_he": "אות ו״ו מיותרת בדפוס בתיבת נקרא",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "נִקְרָא"
+    },
+    "chanukah-5683-01:5:125:131:שבחוות": {
+      "char_start": 125,
+      "char_end": 131,
+      "original_he": "שבחוות",
+      "suggested_he": "שבחיות",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת יו״ד ווי״ו בתיבת שבחיות ונכתב שבחוות",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "שֶׁבַּחַיּוֹת"
+    },
+    "chanukah-5683-02:2:214:220:עיליהם": {
+      "char_start": 214,
+      "char_end": 220,
+      "original_he": "עיליהם",
+      "suggested_he": "עיניהם",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת נו״ן בלמ״ד בתיבת עיניהם המצוטטת מהמדרש",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "עֵינֵיהֶם"
+    },
+    "chanukah-5683-04:2:417:423:ושלשחן": {
+      "char_start": 417,
+      "char_end": 423,
+      "original_he": "ושלשחן",
+      "suggested_he": "ושלשתן",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות פענוח בהחלפת תי״ו בחי״ת בתיבת ושלשתן",
+      "detection_source": "corpus_hapax",
+      "suggested_nikud": "וּשְׁלָשְׁתָּן"
+    },
+    "chanukah-5684-01:3:428:433:דברנו": {
+      "char_start": 428,
+      "char_end": 433,
+      "original_he": "דברנו",
+      "suggested_he": "דברינו",
+      "kind": "missing_or_extra_letter",
+      "note_he": "נשמטה יו״ד הרבים מתיבת דברינו הנדרשת להתאמה עם הפועל ונסתייעו",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "דְּבָרֵינוּ"
+    },
+    "chanukah-5684-03:2:81:85:ועקב": {
+      "char_start": 81,
+      "char_end": 85,
+      "original_he": "ועקב",
+      "suggested_he": "יעקב",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות בהחלפת יו״ד בווי״ו בשם יעקב הנמשל לאש בפסוק",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "יַעֲקֹב"
+    },
+    "vayeshev-5671-03:1:248:254:לקולין": {
+      "char_start": 248,
+      "char_end": 254,
+      "original_he": "לקולין",
+      "suggested_he": "למקולין",
+      "kind": "missing_or_extra_letter",
+      "note_he": "השמטת מ״ם בציטוט המדרש וצריך לומר למקולין",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "לְמַקּוּלִין"
+    },
+    "vayeshev-5672-01:2:569:575:מלאכים": {
+      "char_start": 569,
+      "char_end": 575,
+      "original_he": "מלאכים",
+      "suggested_he": "מלכים",
+      "kind": "citation_ref_typo",
+      "note_he": "טעות דפוס בשם ההלכות ברמב״ם וצריך להיות הלכות מלכים",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "מְלָכִים"
+    },
+    "vayeshev-5672-01:7:1136:1142:ובההיא": {
+      "char_start": 1136,
+      "char_end": 1142,
+      "original_he": "ובההיא",
+      "suggested_he": "ובההוא",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות בלשון התרגום בהחלפת ווי״ו ביו״ד בתיבת ובההוא",
+      "detection_source": "citation_compare",
+      "suggested_nikud": "וּבְהַהוּא"
+    },
+    "vayeshev-5672-01:8:9:14:אמרצו": {
+      "char_start": 9,
+      "char_end": 14,
+      "original_he": "אמרצו",
+      "suggested_he": "אמרנו",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת נו״ן בצד״י בתיבת אמרנו",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "אָמַרְנוּ"
+    },
+    "vayeshev-5672-05:1:856:859:ו\"ל": {
+      "char_start": 856,
+      "char_end": 859,
+      "original_he": "ו\"ל",
+      "suggested_he": "י\"ל",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בראשי התיבות יש לומר",
+      "detection_source": "sefaria_berel"
+    },
+    "vayeshev-5672-06:1:998:1009:ומגזירותוהם": {
+      "char_start": 998,
+      "char_end": 1009,
+      "original_he": "ומגזירותוהם",
+      "suggested_he": "ומגזירותיהם",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתיבת ומגזירותיהם",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "וּמִגְּזֵירוֹתֵיהֶם"
+    },
+    "vayeshev-5673-01:10:1827:1829:זי": {
+      "char_start": 1827,
+      "char_end": 1829,
+      "original_he": "זי",
+      "suggested_he": "זו",
+      "kind": "ocr_letter_swap",
+      "note_he": "החלפת ויו ביו״ד בתיבת זו המתייחסת למדה",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "זוֹ"
+    },
+    "vayeshev-5673-01:3:515:519:דמום": {
+      "char_start": 515,
+      "char_end": 519,
+      "original_he": "דמום",
+      "suggested_he": "דמים",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בציטוט הגמרא שופך דמים",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "דָּמִים"
+    },
+    "vayeshev-5673-03:1:1142:1148:רקוביו": {
+      "char_start": 1142,
+      "char_end": 1148,
+      "original_he": "רקוביו",
+      "suggested_he": "רקובין",
+      "kind": "ocr_letter_swap",
+      "note_he": "חילוף נו״ן סופית בווי״ו בסוף תיבת רקובין כבמדרש וכסיום עומדין",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "רְקוּבִין"
+    },
+    "vayeshev-5673-03:1:259:265:חליפית": {
+      "char_start": 259,
+      "char_end": 265,
+      "original_he": "חליפית",
+      "suggested_he": "חליפות",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת וי״ו ביו״ד בציטוט הפסוק חליפות וצבא",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "חֲלִיפוֹת"
+    },
+    "vayeshev-5673-03:1:698:702:תנוח": {
+      "char_start": 698,
+      "char_end": 702,
+      "original_he": "תנוח",
+      "suggested_he": "תניח",
+      "kind": "ocr_letter_swap",
+      "note_he": "החלפת יו״ד בווי״ו בתיבת תניח הנדרשת בבנין הפעיל לעצם זכר",
+      "detection_source": "citation_compare",
+      "suggested_nikud": "תַּנִּיחַ"
+    },
+    "vayeshev-5673-04:1:1682:1687:חזזית": {
+      "char_start": 1682,
+      "char_end": 1687,
+      "original_he": "חזזית",
+      "suggested_he": "תזזית",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת תי״ו בחי״ת בציטוט מדרש רוח תזזית",
+      "detection_source": "citation_compare",
+      "suggested_nikud": "תְּזָזִית"
+    },
+    "vayeshev-5673-04:3:77:81:תתרו": {
+      "char_start": 77,
+      "char_end": 81,
+      "original_he": "תתרו",
+      "suggested_he": "חתרו",
+      "kind": "ocr_letter_swap",
+      "note_he": "חילוף חי״ת בתי״ו בתיבת חתרו",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "חָתְרוּ"
+    },
+    "vayeshev-5674-01:5:768:771:ענם": {
+      "char_start": 768,
+      "char_end": 771,
+      "original_he": "ענם",
+      "suggested_he": "עצם",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת צד״י בנו״ן בתיבת עצם",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "עֶצֶם"
+    },
+    "vayeshev-5674-01:6:308:312:נהיא": {
+      "char_start": 308,
+      "char_end": 312,
+      "original_he": "נהיא",
+      "suggested_he": "והיא",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת ו״ו בנו״ן בציטוט מדניאל והיא משניא",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "וְהִיא"
+    },
+    "vayeshev-5674-01:8:602:605:עתת": {
+      "char_start": 602,
+      "char_end": 605,
+      "original_he": "עתת",
+      "suggested_he": "עתה",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת ה״א בתי״ו בתיבת עתה",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "עַתָּה"
+    },
+    "vayeshev-5674-03:1:41:46:אנתנו": {
+      "char_start": 41,
+      "char_end": 46,
+      "original_he": "אנתנו",
+      "suggested_he": "אנחנו",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת חי״ת בתי״ו בתיבת המקרא אנחנו",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "אֲנַחְנוּ"
+    },
+    "vayeshev-5674-04:1:2849:2853:ועקב": {
+      "char_start": 2849,
+      "char_end": 2853,
+      "original_he": "ועקב",
+      "suggested_he": "יעקב",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בשם יעקב אבינו",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "יַעֲקֹב"
+    },
+    "vayeshev-5674-04:1:3244:3251:שנביאתו": {
+      "char_start": 3244,
+      "char_end": 3251,
+      "original_he": "שנביאתו",
+      "suggested_he": "שנבואתו",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות בהחלפת ווי״ו ביו״ד בתיבת שנבואתו שהפכה במשמעותה לנביאה",
+      "detection_source": "corpus_hapax",
+      "suggested_nikud": "שֶׁנְּבוּאָתוֹ"
+    },
+    "vayeshev-5674-04:1:3425:3431:שימותך": {
+      "char_start": 3425,
+      "char_end": 3431,
+      "original_he": "שימותך",
+      "suggested_he": "שימיתוך",
+      "kind": "wrong_word_print",
+      "note_he": "שיבוש דפוס בתיבת שימיתוך כנוסח רש״י המפורש במקור",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "שֶׁיְּמִיתוּךָ"
+    },
+    "vayeshev-5674-04:1:792:795:האי": {
+      "char_start": 792,
+      "char_end": 795,
+      "original_he": "האי",
+      "suggested_he": "החי",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת חי״ת באל״ף בביטוי אבר מן החי",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "הַחַי"
+    },
+    "vayeshev-5675-01:3:299:304:ראוון": {
+      "char_start": 299,
+      "char_end": 304,
+      "original_he": "ראוון",
+      "suggested_he": "ראוין",
+      "kind": "ocr_letter_swap",
+      "note_he": "חילוף יו״ד בווי״ו בתיבת ראוין",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "רְאוּיִן"
+    },
+    "vayeshev-5675-01:4:776:779:ארם": {
+      "char_start": 776,
+      "char_end": 779,
+      "original_he": "ארם",
+      "suggested_he": "ארס",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות פענוח בהחלפת סמ״ך במ״ם סופית בביטוי הטיל ארס",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "אֶרֶס"
+    },
+    "vayeshev-5675-03:1:128:130:פם": {
+      "char_start": 128,
+      "char_end": 130,
+      "original_he": "פם",
+      "suggested_he": "פס",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת סמ״ך במ״ם סופית בתיבת פס",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "פַּס"
+    },
+    "vayeshev-5675-03:2:13:21:דיעקאע\"ה": {
+      "char_start": 13,
+      "char_end": 21,
+      "original_he": "דיעקאע\"ה",
+      "suggested_he": "דיעקב אע\"ה",
+      "kind": "joined_or_split_word",
+      "note_he": "השמטת אות וחיבור תיבות בצירוף דיעקב אע״ה",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "דְּיַעֲקֹב אע\"ה"
+    },
+    "vayeshev-5675-06:1:736:740:יחיד": {
+      "char_start": 736,
+      "char_end": 740,
+      "original_he": "יחיד",
+      "suggested_he": "יחוד",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות בהחלפת ווי״ו ביו״ד בתיבת יחוד כעדות הגמרא בסנהדרין",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "יִחוּד"
+    },
+    "vayeshev-5675-08:7:135:141:להדחוח": {
+      "char_start": 135,
+      "char_end": 141,
+      "original_he": "להדחוח",
+      "suggested_he": "להדחות",
+      "kind": "ocr_letter_swap",
+      "note_he": "שיבוש בהחלפת תי״ו בחי״ת בסוף תיבת להדחות",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "לְהַדְחוֹת"
+    },
+    "vayeshev-5675-09:2:462:469:איטימום": {
+      "char_start": 462,
+      "char_end": 469,
+      "original_he": "איטימום",
+      "suggested_he": "איטימוס",
+      "kind": "ocr_letter_swap",
+      "note_he": "חילוף סמ״ך במ״ם סופית בתיבת המדרש איטימוס",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "אִיטִימוֹס"
+    },
+    "vayeshev-5676-01:10:266:269:שחי": {
+      "char_start": 266,
+      "char_end": 269,
+      "original_he": "שחי",
+      "suggested_he": "שאי",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות בהחלפת אל״ף בחי״ת בצירוף שאי אפשר",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "שֶׁאִי"
+    },
+    "vayeshev-5676-02:2:884:889:מהיתו": {
+      "char_start": 884,
+      "char_end": 889,
+      "original_he": "מהיתו",
+      "suggested_he": "מהותו",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת וי״ו ביו״ד בתיבת מהותו",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "מַהוּתוֹ"
+    },
+    "vayeshev-5676-02:3:947:954:תלעומות": {
+      "char_start": 947,
+      "char_end": 954,
+      "original_he": "תלעומות",
+      "suggested_he": "תעלומות",
+      "kind": "wrong_word_print",
+      "note_he": "חילוף סדר האותיות למ״ד ועי״ן בדפוס וצריך להיות תעלומות",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "תַּעֲלוּמוֹת"
+    },
+    "vayeshev-5677-01:14:344:348:כחית": {
+      "char_start": 344,
+      "char_end": 348,
+      "original_he": "כחית",
+      "suggested_he": "כחות",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת ויו ביו״ד בתיבת כחות",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "כֹּחוֹת"
+    },
+    "vayeshev-5677-01:5:410:412:חל": {
+      "char_start": 410,
+      "char_end": 412,
+      "original_he": "חל",
+      "suggested_he": "חיל",
+      "kind": "missing_or_extra_letter",
+      "note_he": "נשמטה יו״ד בציטוט המקרא מן הפסוק ויעש חיל",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "חַיִל"
+    },
+    "vayeshev-5677-01:6:625:630:ככתיב": {
+      "char_start": 625,
+      "char_end": 630,
+      "original_he": "ככתיב",
+      "suggested_he": "כדכתיב",
+      "kind": "missing_or_extra_letter",
+      "note_he": "נשמטה אות דל״ת מתיבת כדכתיב ונותרה תיבה משובשת",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "כְּדִכְתִיב"
+    },
+    "vayeshev-5677-01:8:226:231:ונמרו": {
+      "char_start": 226,
+      "char_end": 231,
+      "original_he": "ונמרו",
+      "suggested_he": "ולימרו",
+      "kind": "wrong_word_print",
+      "note_he": "שיבוש דפוס בביטוי הארמי ולימרו אינהו לנפשייהו",
+      "detection_source": "corpus_hapax",
+      "suggested_nikud": "וְלֵימְרוּ"
+    },
+    "vayeshev-5677-02:1:471:477:דנביאת": {
+      "char_start": 471,
+      "char_end": 477,
+      "original_he": "דנביאת",
+      "suggested_he": "דנביאות",
+      "kind": "missing_or_extra_letter",
+      "note_he": "חסרה אות ווי״ו בתיבת דנביאות כמו שנכתב בהמשך המשפט נביאות",
+      "detection_source": "corpus_hapax",
+      "suggested_nikud": "דִּנְבִיאוּת"
+    },
+    "vayeshev-5677-02:2:349:354:אינין": {
+      "char_start": 349,
+      "char_end": 354,
+      "original_he": "אינין",
+      "suggested_he": "אינון",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת וי״ו ביו״ד בתיבת אינון המצוטטת מהזוהר",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "אִינּוּן"
+    },
+    "vayeshev-5677-02:2:580:587:תלעומות": {
+      "char_start": 580,
+      "char_end": 587,
+      "original_he": "תלעומות",
+      "suggested_he": "תעלומות",
+      "kind": "wrong_word_print",
+      "note_he": "שיכול אותיות בשם הספר תעלומות חכמה המובא במקור",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "תַּעֲלוּמוֹת"
+    },
+    "vayeshev-5678-01:14:294:301:בבריחתי": {
+      "char_start": 294,
+      "char_end": 301,
+      "original_he": "בבריחתי",
+      "suggested_he": "בבריחתו",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות בהחלפת ווי״ו ביו״ד כי המדובר בגוף שלישי בבריחת יעקב",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "בִּבְרִיחָתוֹ"
+    },
+    "vayeshev-5678-01:17:1673:1676:אוך": {
+      "char_start": 1673,
+      "char_end": 1676,
+      "original_he": "אוך",
+      "suggested_he": "איך",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתיבת איך בדברי הגמרא",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "אֵיךְ"
+    },
+    "vayeshev-5678-01:8:614:619:ממנות": {
+      "char_start": 614,
+      "char_end": 619,
+      "original_he": "ממנות",
+      "suggested_he": "ממונות",
+      "kind": "missing_or_extra_letter",
+      "note_he": "השמטת וי״ו בציטוט מאמר חז״ל בדיני ממונות",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "מָמוֹנוֹת"
+    },
+    "vayeshev-5678-01:9:65:71:ועבדים": {
+      "char_start": 65,
+      "char_end": 71,
+      "original_he": "ועבדים",
+      "suggested_he": "ועבדום",
+      "kind": "ocr_letter_swap",
+      "note_he": "חילוף ווי״ו ביו״ד בציטוט הכתוב ועבדום במנין ארבע הגזירות",
+      "detection_source": "citation_compare",
+      "suggested_nikud": "וַעֲבָדוּם"
+    },
+    "vayeshev-5679-02:2:242:245:מקם": {
+      "char_start": 242,
+      "char_end": 245,
+      "original_he": "מקם",
+      "suggested_he": "מקום",
+      "kind": "missing_or_extra_letter",
+      "note_he": "השמטת וי״ו בטעות דפוס וצריך לומר מקום",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "מָקוֹם"
+    },
+    "vayeshev-5679-03:2:154:159:שאותא": {
+      "char_start": 154,
+      "char_end": 159,
+      "original_he": "שאותא",
+      "suggested_he": "שאיתא",
+      "kind": "ocr_letter_swap",
+      "note_he": "חילוף יו״ד בווי״ו בתיבה הארמית שאיתא",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "שֶׁאִיתָא"
+    },
+    "vayeshev-5679-04:1:704:709:ואינו": {
+      "char_start": 704,
+      "char_end": 709,
+      "original_he": "ואינו",
+      "suggested_he": "ואיני",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בציטוט המדרש ואיני חושש",
+      "detection_source": "citation_compare",
+      "suggested_nikud": "וְאֵינִי"
+    },
+    "vayeshev-5679-06:2:866:872:באלקית": {
+      "char_start": 866,
+      "char_end": 872,
+      "original_he": "באלקית",
+      "suggested_he": "באלקות",
+      "kind": "ocr_letter_swap",
+      "note_he": "החלפת ויו ביו״ד בתיבת באלקות כי הלשון באלקית משובשת ואינה שם עצם",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "בֶּאֱלֹקוּת"
+    },
+    "vayeshev-5679-07:2:41:46:הודוע": {
+      "char_start": 41,
+      "char_end": 46,
+      "original_he": "הודוע",
+      "suggested_he": "הודיע",
+      "kind": "ocr_letter_swap",
+      "note_he": "שיבוש בהחלפת יו״ד בווי״ו בתיבת הודיע",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "הוֹדִיעַ"
+    },
+    "vayeshev-5681-01:12:69:75:צדוקים": {
+      "char_start": 69,
+      "char_end": 75,
+      "original_he": "צדוקים",
+      "suggested_he": "צדיקים",
+      "kind": "ocr_letter_swap",
+      "note_he": "חילוף יו״ד בווי״ו המשבש את התיבה צדיקים",
+      "detection_source": "citation_compare",
+      "suggested_nikud": "צַדִּיקִים"
+    },
+    "vayeshev-5681-01:2:483:488:מהוקש": {
+      "char_start": 483,
+      "char_end": 488,
+      "original_he": "מהוקש",
+      "suggested_he": "מהיקש",
+      "kind": "ocr_letter_swap",
+      "note_he": "חילוף יו״ד בווי״ו בביטוי מהיקש הטבע",
+      "detection_source": "corpus_hapax",
+      "suggested_nikud": "מֵהֵיקֵּשׁ"
+    },
+    "vayeshev-5681-01:4:112:116:דרכי": {
+      "char_start": 112,
+      "char_end": 116,
+      "original_he": "דרכי",
+      "suggested_he": "דרכו",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת ווי״ו ביו״ד בלשון המדרש דרכו של עולם",
+      "detection_source": "citation_compare",
+      "suggested_nikud": "דַּרְכּוֹ"
+    },
+    "vayeshev-5683-01:4:504:509:לנמרי": {
+      "char_start": 504,
+      "char_end": 509,
+      "original_he": "לנמרי",
+      "suggested_he": "לגמרי",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת גימ״ל בנו״ן בתיבת לגמרי",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "לְגַמְרֵי"
+    },
+    "vayeshev-5683-01:4:86:90:אחכם": {
+      "char_start": 86,
+      "char_end": 90,
+      "original_he": "אחכם",
+      "suggested_he": "אתכם",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת תי״ו בחי״ת בתיבת אתכם המצוטטת מהמקרא",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "אֶתְכֶם"
+    },
+    "vayeshev-5683-02:3:319:322:הבא": {
+      "char_start": 319,
+      "char_end": 322,
+      "original_he": "הבא",
+      "suggested_he": "הובא",
+      "kind": "missing_or_extra_letter",
+      "note_he": "חסרה אות ו״ו בדפוס בתיבת הובא",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "הוּבָא"
+    }
+  }
+}

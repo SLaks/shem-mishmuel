@@ -240,6 +240,18 @@
           "phrase_he": "מה עבידתייהו",
           "gloss_he": "מה תפקידם ופעולתם הייחודית של הרועים ושל הנסיכים"
         }
+      ],
+      "typos": [
+        {
+          "char_start": 521,
+          "char_end": 528,
+          "original_he": "הכניסתם",
+          "suggested_he": "הכנסתם",
+          "kind": "missing_or_extra_letter",
+          "note_he": "יו״ד יתירה בטעות דפוס וצריך לומר הכנסתם",
+          "detection_source": "corpus_hapax",
+          "suggested_nikud": "הַכְנָסָתָם"
+        }
       ]
     },
     {
@@ -310,7 +322,19 @@
           }
         ]
       },
-      "step_he": "שמונת הנסיכים כהגבהת הלב וממשלת השכל למעלה משבע המידות"
+      "step_he": "שמונת הנסיכים כהגבהת הלב וממשלת השכל למעלה משבע המידות",
+      "typos": [
+        {
+          "char_start": 17,
+          "char_end": 23,
+          "original_he": "להכנים",
+          "suggested_he": "להכניס",
+          "kind": "ocr_letter_swap",
+          "note_he": "טעות דפוס בהחלפת סמ״ך במ״ם סופית בתיבת להכניס",
+          "detection_source": "sefaria_berel",
+          "suggested_nikud": "לְהַכְנִיס"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -457,6 +481,28 @@
           "phrase_he": "חכמה כח מה",
           "gloss_he": "רמז קבלי שהחכמה האלוקית מושגת מכוח ביטול האדם והרגשת מה אנו"
         }
+      ],
+      "typos": [
+        {
+          "char_start": 462,
+          "char_end": 466,
+          "original_he": "ירוא",
+          "suggested_he": "ירא",
+          "kind": "missing_or_extra_letter",
+          "note_he": "אות ויו יתרה בתיבת הפסוק ירא מספר יהושע",
+          "detection_source": "hybrid_verified",
+          "suggested_nikud": "יְרֹא"
+        },
+        {
+          "char_start": 508,
+          "char_end": 513,
+          "original_he": "נקרוא",
+          "suggested_he": "נקרא",
+          "kind": "missing_or_extra_letter",
+          "note_he": "אות ו״ו מיותרת בדפוס בתיבת נקרא",
+          "detection_source": "sefaria_berel",
+          "suggested_nikud": "נִקְרָא"
+        }
       ]
     },
     {
@@ -602,7 +648,19 @@
           }
         ]
       },
-      "step_he": "שמונת נרות חנוכה כהפיכת עזות יוון לעוז הקדושה שמעל הטבע"
+      "step_he": "שמונת נרות חנוכה כהפיכת עזות יוון לעוז הקדושה שמעל הטבע",
+      "typos": [
+        {
+          "char_start": 125,
+          "char_end": 131,
+          "original_he": "שבחוות",
+          "suggested_he": "שבחיות",
+          "kind": "ocr_letter_swap",
+          "note_he": "טעות דפוס בהחלפת יו״ד ווי״ו בתיבת שבחיות ונכתב שבחוות",
+          "detection_source": "hybrid_verified",
+          "suggested_nikud": "שֶׁבַּחַיּוֹת"
+        }
+      ]
     }
   ],
   "citations": [

@@ -647,7 +647,19 @@
         "k1",
         "k2"
       ],
-      "step_he": "ביאור להשכיחם תורתך כפגיעה ברשימו של אנכי והתגברות השכחה"
+      "step_he": "ביאור להשכיחם תורתך כפגיעה ברשימו של אנכי והתגברות השכחה",
+      "typos": [
+        {
+          "char_start": 57,
+          "char_end": 61,
+          "original_he": "כחבו",
+          "suggested_he": "כתבו",
+          "kind": "ocr_letter_swap",
+          "note_he": "טעות דפוס בהחלפת תי״ו בחי״ת בציטוט המדרש כתבו",
+          "detection_source": "hybrid_verified",
+          "suggested_nikud": "כִּתְבוּ"
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -1045,7 +1057,49 @@
         ]
       },
       "resolves_kushya_ids": [],
-      "step_he": "זכיית ישראל לדורות בהארת שני הדיברות על ידי הנרות וההודאה"
+      "step_he": "זכיית ישראל לדורות בהארת שני הדיברות על ידי הנרות וההודאה",
+      "typos": [
+        {
+          "char_start": 472,
+          "char_end": 478,
+          "original_he": "כבשלמה",
+          "suggested_he": "כשלמה",
+          "kind": "missing_or_extra_letter",
+          "note_he": "אות בי״ת יתירה בתיבת כשלמה המצוטטת מהמדרש ומהפסוק",
+          "detection_source": "hybrid_verified",
+          "suggested_nikud": "כַּשַּׂלְמָה"
+        },
+        {
+          "char_start": 479,
+          "char_end": 485,
+          "original_he": "והבהוק",
+          "suggested_he": "והבהיק",
+          "kind": "ocr_letter_swap",
+          "note_he": "חילוף יו״ד בווי״ו בתיבת והבהיק כפי הנוסח המפורש במדרש",
+          "detection_source": "citation_compare",
+          "suggested_nikud": "וְהִבְהִיק"
+        },
+        {
+          "char_start": 719,
+          "char_end": 724,
+          "original_he": "דבוקת",
+          "suggested_he": "דבקות",
+          "kind": "wrong_word_print",
+          "note_he": "שיבוש דפוס בשיכול אותיות ווי״ו וקו״ף במקום תיבת דבקות",
+          "detection_source": "corpus_hapax",
+          "suggested_nikud": "דְּבֵקוּת"
+        },
+        {
+          "char_start": 730,
+          "char_end": 736,
+          "original_he": "באלקית",
+          "suggested_he": "באלקות",
+          "kind": "ocr_letter_swap",
+          "note_he": "טעות דפוס בהחלפת ו״ו ביו״ד בתיבת באלקות",
+          "detection_source": "sefaria_berel",
+          "suggested_nikud": "בֶּאֱלֹקוּת"
+        }
+      ]
     }
   ],
   "citations": [

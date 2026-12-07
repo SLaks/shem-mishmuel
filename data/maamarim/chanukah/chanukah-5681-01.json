@@ -766,6 +766,18 @@
           "phrase_he": "בתי טייטראות",
           "gloss_he": "בתי שעשועים והצגות של אומות העולם המסמלים תרבות יוון"
         }
+      ],
+      "typos": [
+        {
+          "char_start": 21,
+          "char_end": 26,
+          "original_he": "בומין",
+          "suggested_he": "בימין",
+          "kind": "ocr_letter_swap",
+          "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתיבת בימין",
+          "detection_source": "hybrid_verified",
+          "suggested_nikud": "בְּיָמִין"
+        }
       ]
     },
     {
@@ -939,6 +951,18 @@
           "char_end": 866,
           "phrase_he": "רעותא דליבא",
           "gloss_he": "ביטוי בארמית שפירושו רצון הלב והתעוררות פנימית אמיתית"
+        }
+      ],
+      "typos": [
+        {
+          "char_start": 591,
+          "char_end": 598,
+          "original_he": "התעוררת",
+          "suggested_he": "התעוררות",
+          "kind": "missing_or_extra_letter",
+          "note_he": "נשמטה אות ווי״ו בתיבת התעוררות ונותרה צורה משובשת",
+          "detection_source": "sefaria_api_diff",
+          "suggested_nikud": "הִתְעוֹרְרוּת"
         }
       ]
     }

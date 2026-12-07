@@ -1,0 +1,18 @@
+{
+  "run_dir": "local_db\\runs\\typo_pass_01",
+  "applied_at": "2026-12-07T12:57:45.663090+00:00",
+  "canary_total": 18,
+  "canary_false_accepts": 0,
+  "canary_false_accept_rate": 0.0,
+  "accepted_typos": 138,
+  "rejected_real_candidates": 3,
+  "typos_by_kind": {
+    "citation_ref_typo": 3,
+    "joined_or_split_word": 1,
+    "missing_or_extra_letter": 25,
+    "ocr_letter_swap": 101,
+    "wrong_word_print": 8
+  },
+  "applied_nikud_fixes": 63,
+  "shards_written": 91
+}

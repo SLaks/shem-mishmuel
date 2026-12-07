@@ -226,6 +226,37 @@
           "phrase_he": "בלתי חמש מוצאות הפה",
           "gloss_he": "קול פשוט של הבל הלב בלי חיתוך אותיות הדיבור באברי הפה"
         }
+      ],
+      "typos": [
+        {
+          "char_start": 16,
+          "char_end": 19,
+          "original_he": "כ\"ז",
+          "suggested_he": "כ\"ב",
+          "kind": "citation_ref_typo",
+          "note_he": "טעות דפוס בציון הפרשה במדרש בראשית רבה וצריך להיות כ״ב",
+          "detection_source": "sefaria_berel"
+        },
+        {
+          "char_start": 254,
+          "char_end": 258,
+          "original_he": "לכחך",
+          "suggested_he": "לכתך",
+          "kind": "ocr_letter_swap",
+          "note_he": "טעות דפוס בהחלפת תי״ו בחי״ת בתיבת לכתך מהפסוק בירמיהו",
+          "detection_source": "citation_compare",
+          "suggested_nikud": "לֶכְתֵּךְ"
+        },
+        {
+          "char_start": 638,
+          "char_end": 645,
+          "original_he": "התעיררת",
+          "suggested_he": "התעוררות",
+          "kind": "ocr_letter_swap",
+          "note_he": "שיבוש אותיות בתיבת התעוררות בהחלפת וי״ו ביו״ד והשמטת וי״ו נוספת",
+          "detection_source": "corpus_hapax",
+          "suggested_nikud": "הִתְעוֹרְרוּת"
+        }
       ]
     }
   ],

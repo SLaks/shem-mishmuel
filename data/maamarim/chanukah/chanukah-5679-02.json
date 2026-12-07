@@ -368,6 +368,28 @@
           "phrase_he": "מרישא דכל דרגין",
           "gloss_he": "מראש כל המדרגות הרוחניות היא ספירת הכתר העליונה"
         }
+      ],
+      "typos": [
+        {
+          "char_start": 245,
+          "char_end": 249,
+          "original_he": "דקום",
+          "suggested_he": "דקים",
+          "kind": "ocr_letter_swap",
+          "note_he": "חילוף יו״ד בווי״ו בלשון רש״י עצים דקים",
+          "detection_source": "hybrid_verified",
+          "suggested_nikud": "דַּקִּים"
+        },
+        {
+          "char_start": 580,
+          "char_end": 586,
+          "original_he": "אשוריו",
+          "suggested_he": "אשריו",
+          "kind": "missing_or_extra_letter",
+          "note_he": "אות ו״ו מיותרת בציטוט מבראשית רבה וצריך להיות אשריו",
+          "detection_source": "hybrid_verified",
+          "suggested_nikud": "אַשְׁרָיו"
+        }
       ]
     },
     {
@@ -528,6 +550,28 @@
           "char_end": 504,
           "phrase_he": "ערקין לנוקבא דתהומא רבא",
           "gloss_he": "בורחים כוחות הטומאה אל עומק נקב התהום הגדול"
+        }
+      ],
+      "typos": [
+        {
+          "char_start": 170,
+          "char_end": 176,
+          "original_he": "שבומות",
+          "suggested_he": "שבימות",
+          "kind": "ocr_letter_swap",
+          "note_he": "חילוף יו״ד בווי״ו בתיבת שבימות החול",
+          "detection_source": "corpus_hapax",
+          "suggested_nikud": "שֶׁבִּימוֹת"
+        },
+        {
+          "char_start": 591,
+          "char_end": 596,
+          "original_he": "חניכה",
+          "suggested_he": "חנוכה",
+          "kind": "ocr_letter_swap",
+          "note_he": "חילוף ווי״ו ביו״ד בתיבת חנוכה",
+          "detection_source": "sefaria_berel",
+          "suggested_nikud": "חֲנוּכָּה"
         }
       ]
     },

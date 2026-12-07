@@ -204,6 +204,18 @@
           "phrase_he": "דמינייהו שיתא יומין מתברכין",
           "gloss_he": "ארמית: שמתוך השבת מתברכים כל ששת ימי המעשה שלאחריה"
         }
+      ],
+      "typos": [
+        {
+          "char_start": 413,
+          "char_end": 418,
+          "original_he": "נגבהה",
+          "suggested_he": "נגבה",
+          "kind": "missing_or_extra_letter",
+          "note_he": "אות ה״א מיותרת בסוף תיבת נגבה",
+          "detection_source": "sefaria_berel",
+          "suggested_nikud": "נִגְבַּהּ"
+        }
       ]
     },
     {
@@ -271,7 +283,19 @@
         ]
       },
       "resolves_kushya_ids": [],
-      "step_he": "יישום היסוד להיתר מלאכה בפורים כחיזוק קיומנו בגלות המר"
+      "step_he": "יישום היסוד להיתר מלאכה בפורים כחיזוק קיומנו בגלות המר",
+      "typos": [
+        {
+          "char_start": 157,
+          "char_end": 161,
+          "original_he": "ימום",
+          "suggested_he": "ימים",
+          "kind": "ocr_letter_swap",
+          "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתיבת ימים",
+          "detection_source": "sefaria_berel",
+          "suggested_nikud": "יָמִים"
+        }
+      ]
     }
   ],
   "citations": [
