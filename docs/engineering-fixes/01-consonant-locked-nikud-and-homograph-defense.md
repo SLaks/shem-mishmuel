@@ -38,6 +38,7 @@ Vocalizing 1920s Piotrków Rabbinic Hebrew (*Shem MiShmuel*) directly via LLMs o
    - Once Dicta returns pointed text for the hinted copy, the vowels are projected back onto the original consonants of `source_raw` (for instance mapping vowels from hinted `שַׁלְוָה`/`שַׁלְוָוה` back onto 4-letter `שלוה` -> `שַׁלְוָה`, and dropping the trailing vowels of `הָיָה` back onto `הי'`).
    - `SKIP_GERESH_EXACT` explicitly keeps Divine Names (`ה'`, `לה'`, `וה'`, `ד'`, `אד'`) and bibliographic abbreviations (`פ'`, `סי'`, `תוס'`, `פי'`) unpointed.
    - `difflib.SequenceMatcher` alignment (`enforce_exact_consonants`) guarantees the hard invariant `strip_nikud(source_nikud) == strip_nikud(source_raw)` across every segment.
+   - **Combined Dicta Separator Splitting (`apply_dicta_response_to_raw`)**: Dicta's API emits punctuation+space tokens such as `", "`, `". "`, or `", ("` as a single `sep: True` item whose `.strip()` is non-empty. Previously, splitting token groups only on `w.strip() == ""` glued adjacent words (`נבנית, ויש`) into one unaligned group, leaving ~10–15% of clause-boundary words unpointed during *Parshat Miketz* ingestion (`154` retry items). Splitting any token containing whitespace on `(\s+)` aligns every punctuation-adjacent word cleanly (`tests/python/test_nikud_and_rt.py`).
 
 ### Key Scripts, Functions & Data Artifacts
 

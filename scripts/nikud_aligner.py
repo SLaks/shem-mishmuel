@@ -617,10 +617,16 @@ def apply_dicta_response_to_raw(
         w = tok.get("word", "")
         if not w:
             continue
-        if w.strip() == "":
-            if cur_g:
-                groups.append(cur_g)
-                cur_g = []
+        if any(ch.isspace() for ch in w):
+            for part in re.split(r"(\s+)", w):
+                if not part:
+                    continue
+                if part.isspace():
+                    if cur_g:
+                        groups.append(cur_g)
+                        cur_g = []
+                else:
+                    cur_g.append({**tok, "word": part})
         else:
             cur_g.append(tok)
     if cur_g:

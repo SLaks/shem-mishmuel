@@ -197,6 +197,26 @@ class TestRasheiTevosResolver(unittest.TestCase):
         expanded = rtr.expand_unambiguous_acronyms_for_search(txt)
         self.assertEqual(expanded, "אמר הקדוש ברוך הוא יעקב אבינו בעולם הזה")
 
+    def test_apply_dicta_response_splits_combined_separator_tokens(self) -> None:
+        raw = "נבנית, ויש. (עמוקה, (ועוד - טעם"
+        _, recs = na.prepare_dicta_hint(raw)
+        tokens = [
+            {"word": "נבנית", "sep": False, "options": ["נִבְנֵית"]},
+            {"word": ", ", "sep": True},
+            {"word": "ויש", "sep": False, "options": ["וְ|יֵשׁ"]},
+            {"word": ". (", "sep": True},
+            {"word": "עמוקה", "sep": False, "options": ["עֲמֻקָּה"]},
+            {"word": ", (", "sep": True},
+            {"word": "ועוד", "sep": False, "options": ["וְ|עוֹד"]},
+            {"word": " - ", "sep": True},
+            {"word": "טעם", "sep": False, "options": ["טַעַם"]},
+        ]
+        out = na.apply_dicta_response_to_raw(raw, recs, tokens, overrides={})
+        self.assertEqual(na.strip_nikud(out), na.strip_nikud(raw))
+        for tok in out.split():
+            if tok != "-":
+                self.assertTrue(na.has_vowel(tok), f"Expected nikud on {tok!r} in {out!r}")
+
 
 if __name__ == "__main__":
     unittest.main()
