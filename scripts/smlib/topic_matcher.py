@@ -55,6 +55,7 @@ class TopicMatchConfig:
     merge_jaccard_min: float = 0.60
     merge_synonym_jaccard_min: float = 0.55
     merge_embed_cos_min: float = 0.85
+    merge_embed_jaccard_min: float = 0.45
     related_embed_weight: float = 0.45
     related_lexical_weight: float = 0.35
     related_synonym_weight: float = 0.20
@@ -230,7 +231,7 @@ def topic_similarity(
         should_merge = True
     elif syn_shared and syn_jac >= 0.50 and title_jac >= config.merge_synonym_jaccard_min and (n_shared >= 3 or (n_shared >= 2 and abs(len(st_a) - len(st_b)) <= 1)):
         should_merge = True
-    elif embed_cos is not None and embed_cos >= config.merge_embed_cos_min and (n_shared >= 2 or (n_shared >= 1 and bool(syn_shared) and syn_jac >= 0.50)):
+    elif embed_cos is not None and embed_cos >= config.merge_embed_cos_min and title_jac >= config.merge_embed_jaccard_min and n_shared >= 2:
         should_merge = True
 
     if embed_cos is not None:

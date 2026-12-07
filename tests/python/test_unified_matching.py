@@ -172,6 +172,25 @@ class TestUnifiedTopicMatcher(unittest.TestCase):
         self.assertTrue(hits[0]["title_he"])
         self.assertTrue(hits[0]["keywords_he"])
 
+    def test_dense_embed_merge_guard(self) -> None:
+        good_a = tm.extract_topic_signature("נטילת מידת העזות מיוון לקדושה")
+        good_b = tm.extract_topic_signature("קידוש מידת העזות ('וממכותיך ארפאך')")
+        good_score, good_merge = tm.topic_similarity(good_a, good_b, embed_cos=0.90)
+        self.assertTrue(good_merge)
+        self.assertGreaterEqual(good_score, 0.40)
+
+        false_pairs = [
+            ("הקדמת שבת למילה", "תנחומי התינוק בליל שבת"),
+            ("ארבעה בגדי לבן בשבת", "כתונת פסים וארבע צרות"),
+            ("מעשה חיצוני לשם שמים", "קיום חלומות יוסף לשם שמים"),
+        ]
+        for term_a, term_b in false_pairs:
+            sig_a = tm.extract_topic_signature(term_a)
+            sig_b = tm.extract_topic_signature(term_b)
+            score, should_merge = tm.topic_similarity(sig_a, sig_b, embed_cos=0.90)
+            self.assertFalse(should_merge, f"Unexpected dense merge for {term_a!r} vs {term_b!r}")
+            self.assertGreaterEqual(score, 0.40)
+
 
 class TestUnifiedCitationMatcherAndDenseSearch(unittest.TestCase):
     def test_aramaic_skeleton_and_calibrated_thresholds(self) -> None:
