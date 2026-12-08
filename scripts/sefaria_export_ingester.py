@@ -19,6 +19,7 @@ Plus `links/links0..17.csv` and `misc/topic_graph.csv` (+ topic-ref links when a
 from __future__ import annotations
 
 import argparse
+from contextlib import ExitStack
 import csv
 import hashlib
 import json
@@ -41,7 +42,7 @@ import fetch_tanach_and_refs as ftr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 from smlib import net as smnet  # noqa: E402
 from smlib.catalog import STREAM_LABELS_HE, classify_stream  # noqa: E402
-from smlib.io import atomic_write_json, atomic_write_text  # noqa: E402
+from smlib.io import atomic_write_json, atomic_write_text, open_sqlite  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
 from smlib.works_registry import get_works_registry  # noqa: E402
 
@@ -427,11 +428,12 @@ def index_export_phase(*, skip_links: bool = False) -> dict[str, Any]:
     """Index downloaded `Sefaria-Export` works, links CSVs, and topic files into `local_db/sefaria.sqlite`."""
     if not DB_PATH.exists():
         raise FileNotFoundError(f"Missing SQLite database at {DB_PATH}")
-    con = sqlite3.connect(str(DB_PATH))
-    con.execute("PRAGMA journal_mode=WAL")
-    con.execute("PRAGMA synchronous=NORMAL")
-    ftr.ensure_db_schema(con)
-    ensure_topic_tables(con)
+    with ExitStack() as stack:
+        con = stack.enter_context(open_sqlite(DB_PATH))
+        con.execute("PRAGMA journal_mode=WAL")
+        con.execute("PRAGMA synchronous=NORMAL")
+        ftr.ensure_db_schema(con)
+        ensure_topic_tables(con)
 
     # First purge any polluted/blacklisted rows cleanly
     ftr.purge_polluted_sefaria_rows(con)
@@ -571,7 +573,6 @@ def index_export_phase(*, skip_links: bool = False) -> dict[str, Any]:
 
     cov = compute_corpus_coverage(con)
     atomic_write_json(COVERAGE_PATH, cov)
-    con.close()
     print(
         f"[Sefaria-Export index] works={works_indexed}, new_segs={segs_added}, "
         f"topic_edges={topic_edges}, topic_refs={topic_ref_cnt}, link_pairs_processed={links_added}, "
@@ -583,7 +584,7 @@ def index_export_phase(*, skip_links: bool = False) -> dict[str, Any]:
 def write_coverage_report() -> dict[str, Any]:
     if not DB_PATH.exists():
         raise FileNotFoundError(f"Missing SQLite database at {DB_PATH}")
-    with sqlite3.connect(str(DB_PATH)) as con:
+    with open_sqlite(DB_PATH, readonly=True) as con:
         cov = compute_corpus_coverage(con)
     atomic_write_json(COVERAGE_PATH, cov)
     print(json.dumps(cov, ensure_ascii=False, indent=2))

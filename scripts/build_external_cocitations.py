@@ -27,6 +27,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 import hebrew_ref_resolver as hrr  # noqa: E402
 from smlib.hebrew_norm import parse_hebrew_gematria  # noqa: E402
 from smlib.hebrew_text import DIACRITICS_RE  # noqa: E402
+from smlib.io import open_sqlite  # noqa: E402
 from smlib.work_matcher import canonical_work_key as _smlib_canonical_work_key  # noqa: E402
 
 NER_MODEL_ID = "Sefaria/berel-linker-ner"
@@ -246,14 +247,14 @@ def build_all(con: sqlite3.Connection) -> dict[str, int]:
 
     # Carry forward active siman headers within each base doc
     grouped_docs: dict[str, list[tuple[int, str, str, str, str, str]]] = {}
-    for ext_ref, prov, work_he, cat, he_txt, he_cons, _wc, he_ref in ext_rows:
+    for ext_ref, prov, work_he, _cat, he_txt, _he_cons, _wc, he_ref in ext_rows:
         base_doc, chunk_no = _parse_ext_chunk_id(ext_ref)
         grouped_docs.setdefault(base_doc, []).append((chunk_no, ext_ref, prov, work_he, he_txt, he_ref))
 
     meta_rows: list[tuple[str, str, str, int, int, str]] = []
     preferred_ext_set: set[str] = set()
 
-    for base_doc, items in grouped_docs.items():
+    for items in grouped_docs.values():
         items.sort(key=lambda t: t[0])
         active_hdr = ""
         for _cno, ext_ref, prov, work_he, he_txt, he_ref in items:
@@ -291,7 +292,7 @@ def build_all(con: sqlite3.Connection) -> dict[str, int]:
     cocite_rows: list[tuple[str, str, str]] = []
     seen_pairs: set[tuple[str, str]] = set()
 
-    for ext_ref, prov, work_he, cat, he_txt, _he_cons, _wc, _hr in ext_rows:
+    for ext_ref, _prov, _work_he, _cat, he_txt, _he_cons, _wc, _hr in ext_rows:
         if ext_ref not in preferred_ext_set:
             continue
         plain = _NIKUD_RE.sub("", re.sub(r"<[^>]+>", " ", he_txt or ""))
@@ -398,7 +399,7 @@ def build_all(con: sqlite3.Connection) -> dict[str, int]:
 
 def download_ner_model(model_id: str = NER_MODEL_ID) -> int:
     """Download `Sefaria/berel-linker-ner` into the local HuggingFace cache (requires network)."""
-    from transformers import AutoModelForTokenClassification, AutoTokenizer  # type: ignore
+    from transformers import AutoModelForTokenClassification, AutoTokenizer
 
     print(f"Downloading {model_id} into local HuggingFace cache...", flush=True)
     AutoTokenizer.from_pretrained(model_id)
@@ -451,8 +452,8 @@ def run_ner_cocitation_mining(
     Resolves `מקור` spans via `external_source_resolver.hebrew_display_to_sefaria_refs()`
     against existing classical DB anchors and inserts verified `cocitations`/`external_cocitations`.
     """
-    import torch  # type: ignore
-    from transformers import AutoModelForTokenClassification, AutoTokenizer  # type: ignore
+    import torch
+    from transformers import AutoModelForTokenClassification, AutoTokenizer
     import external_source_resolver as esr  # noqa: E402
 
     ensure_external_cocitation_tables(con)
@@ -523,6 +524,8 @@ def run_ner_cocitation_mining(
     torch.set_num_threads(max(1, min(12, torch.get_num_threads())))
     tok = AutoTokenizer.from_pretrained(model_id, local_files_only=True)
     mdl = AutoModelForTokenClassification.from_pretrained(model_id, local_files_only=True)
+    if not callable(tok) or mdl is None:
+        raise RuntimeError(f"Failed to load NER model or tokenizer: {model_id}")
     mdl.eval()
     id2label = getattr(mdl.config, "id2label", None) or {}
     b_ids: set[int] = set()
@@ -570,23 +573,23 @@ def run_ner_cocitation_mining(
             span_e: int = 0
             span_scores: list[float] = []
 
-            def _flush() -> None:
+            def _flush(cur_w_txt: str, cur_owner_i: int) -> None:
                 nonlocal span_s, span_e, span_scores
                 if span_s is not None and span_e > span_s and span_scores:
                     mean_sc = sum(span_scores) / len(span_scores)
-                    raw_sp = w_txt[span_s:span_e].strip(" .,;:()[]{}\"'")
+                    raw_sp = cur_w_txt[span_s:span_e].strip(" .,;:()[]{}\"'")
                     if mean_sc >= 0.55 and len(raw_sp) >= 4:
-                        spans_by_owner[owner_i].append(raw_sp)
+                        spans_by_owner[cur_owner_i].append(raw_sp)
                 span_s = None
                 span_e = 0
                 span_scores = []
 
-            for pid, psc, (cs, ce) in zip(pred_ids[b_i], top_probs[b_i], offsets_batch[b_i]):
+            for pid, psc, (cs, ce) in zip(pred_ids[b_i], top_probs[b_i], offsets_batch[b_i], strict=True):
                 if cs == 0 and ce == 0:
-                    _flush()
+                    _flush(w_txt, owner_i)
                     continue
                 if pid in b_ids:
-                    _flush()
+                    _flush(w_txt, owner_i)
                     span_s = cs
                     span_e = ce
                     span_scores = [float(psc)]
@@ -596,8 +599,8 @@ def run_ner_cocitation_mining(
                     span_e = ce
                     span_scores.append(float(psc))
                 else:
-                    _flush()
-            _flush()
+                    _flush(w_txt, owner_i)
+            _flush(w_txt, owner_i)
         if (start + batch_size) % 640 < batch_size or (start + len(batch_w)) >= len(win_inputs):
             done_w = min(start + len(batch_w), len(win_inputs))
             print(f"  [NER] {done_w}/{len(win_inputs)} windows ({done_w / max(1, len(win_inputs)):.1%})", flush=True)
@@ -685,19 +688,18 @@ def main() -> int:
     if not DB_PATH.exists():
         print(f"Missing SQLite database: {DB_PATH}")
         return 1
-    con = sqlite3.connect(str(DB_PATH))
-    if args.build:
-        res = build_all(con)
-        print(json.dumps(res, indent=2))
-    if args.with_ner:
-        ner_res = run_ner_cocitation_mining(con, limit_passages=args.limit_ner)
-        print(json.dumps(ner_res, indent=2))
-    if args.stats and not args.build and not args.with_ner:
-        ensure_external_cocitation_tables(con)
-        tot_meta = con.execute("SELECT COUNT(*), COALESCE(SUM(is_duplicate), 0), COALESCE(SUM(CASE WHEN siman_header_he != '' THEN 1 ELSE 0 END), 0) FROM external_segments_meta").fetchone()
-        tot_co = con.execute("SELECT COUNT(*) FROM external_cocitations").fetchone()[0]
-        print(f"external_segments_meta={tot_meta[0]} | duplicates={tot_meta[1]} | with_header={tot_meta[2]} | external_cocitations={tot_co}")
-    con.close()
+    with open_sqlite(DB_PATH) as con:
+        if args.build:
+            res = build_all(con)
+            print(json.dumps(res, indent=2))
+        if args.with_ner:
+            ner_res = run_ner_cocitation_mining(con, limit_passages=args.limit_ner)
+            print(json.dumps(ner_res, indent=2))
+        if args.stats and not args.build and not args.with_ner:
+            ensure_external_cocitation_tables(con)
+            tot_meta = con.execute("SELECT COUNT(*), COALESCE(SUM(is_duplicate), 0), COALESCE(SUM(CASE WHEN siman_header_he != '' THEN 1 ELSE 0 END), 0) FROM external_segments_meta").fetchone()
+            tot_co = con.execute("SELECT COUNT(*) FROM external_cocitations").fetchone()[0]
+            print(f"external_segments_meta={tot_meta[0]} | duplicates={tot_meta[1]} | with_header={tot_meta[2]} | external_cocitations={tot_co}")
     return 0
 
 

@@ -17,10 +17,10 @@ Decouples online fetching (`--fetch`, BypassSandbox=true) from offline SQLite in
 from __future__ import annotations
 
 import argparse
+from contextlib import ExitStack
 import hashlib
 import json
 import re
-import sqlite3
 import sys
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -33,12 +33,11 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import build_external_cocitations as bec  # noqa: E402
-import expand_parallel_corpus as epc  # noqa: E402
 import external_source_resolver as esr  # noqa: E402
 import fetch_tanach_and_refs as ftr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 from smlib import net as smnet  # noqa: E402
-from smlib.io import atomic_write_json  # noqa: E402
+from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
 from smlib.works_registry import WorkEntry, get_works_registry  # noqa: E402
 
@@ -175,10 +174,11 @@ def index_gap_works() -> dict[str, int]:
     if not DB_PATH.exists():
         raise FileNotFoundError(f"Missing SQLite database at {DB_PATH}")
     reg = get_works_registry()
-    con = sqlite3.connect(str(DB_PATH))
-    con.execute("PRAGMA journal_mode=WAL")
-    con.execute("PRAGMA synchronous=NORMAL")
-    esr.ensure_external_tables(con)
+    with ExitStack() as stack:
+        con = stack.enter_context(open_sqlite(DB_PATH))
+        con.execute("PRAGMA journal_mode=WAL")
+        con.execute("PRAGMA synchronous=NORMAL")
+        esr.ensure_external_tables(con)
 
     existing_refs = {r[0] for r in con.execute("SELECT ext_ref FROM external_segments").fetchall()}
     existing_fts = {r[0] for r in con.execute("SELECT ext_ref FROM external_segments_fts").fetchall()}
@@ -301,7 +301,6 @@ def index_gap_works() -> dict[str, int]:
 
     bec_stats = bec.build_all(con)
     tot_ext = con.execute("SELECT COUNT(*) FROM external_segments").fetchone()[0]
-    con.close()
     print(
         f"[gap_fill index] added={len(seg_rows)} new external segments (total={tot_ext:,}, "
         f"skipped_dups={skipped_dups}, skipped_homonyms={skipped_homonyms}); "

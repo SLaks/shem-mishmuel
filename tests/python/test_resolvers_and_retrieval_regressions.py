@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import dataclasses
 import json
+import os
 import sqlite3
 import subprocess
 import sys
@@ -100,6 +101,7 @@ class TestExternalAndSefariaCacheIntegrity(unittest.TestCase):
             with (
                 mock.patch.object(ftr, "TANACH_DIR", tan_dir),
                 mock.patch("smlib.logging_utils.DEFAULT_ISSUES_PATH", issues_log),
+                mock.patch.dict(os.environ, {"SM_ISSUES_LOG_PATH": str(issues_log)}),
                 mock.patch.object(ftr, "http_get_json", side_effect=fake_get),
             ):
                 with self.assertRaises(RuntimeError):
@@ -232,7 +234,7 @@ class TestHebrewRefResolverRegressions(unittest.TestCase):
 
 class TestSemanticEmbeddingsRegressions(unittest.TestCase):
     def test_meta_validation_sync_and_union_all_fallback_with_warning(self) -> None:
-        import numpy as np  # type: ignore
+        import numpy as np
 
         dim = 4
         cfg = se.EmbeddingSearchConfig(embed_dim=dim, block_size=16, min_keep_raw=0.0, min_keep_debiased=0.0, debias_alpha=0.0)
@@ -298,7 +300,7 @@ class TestParallelRetrieverRegressions(unittest.TestCase):
     def test_retrieval_config_frozen_and_channel_helpers(self) -> None:
         self.assertIsInstance(pr.DEFAULT_RETRIEVAL_CONFIG, pr.RetrievalConfig)
         with self.assertRaises(dataclasses.FrozenInstanceError):
-            pr.DEFAULT_RETRIEVAL_CONFIG.target_k = 99  # type: ignore[misc]
+            pr.DEFAULT_RETRIEVAL_CONFIG.target_k = 99  # ty: ignore[invalid-assignment]
 
         con = sqlite3.connect(":memory:")
         try:
@@ -556,8 +558,11 @@ class TestClusteringBatchingAndRequiredRunDir(unittest.TestCase):
                 json.dumps({"title": "חיבור לדוגמא", "url": "https://he.wikisource.org/1", "text": "אלה הדברים אשר דבר משה אל כל ישראל בעבר הירדן במדבר בערבה"}, ensure_ascii=False),
                 encoding="utf-8",
             )
+            unresolved_path = troot / "unresolved_sources.json"
             with (
                 mock.patch.object(esr, "DB_PATH", db_path),
+                mock.patch.object(esr.ftr, "DB_PATH", db_path),
+                mock.patch.object(esr, "UNRESOLVED_PATH", unresolved_path),
                 mock.patch.object(esr, "EXT_CACHE_DIR", ext_dir),
                 mock.patch.object(esr, "WIKI_DIR", wiki_dir),
                 mock.patch.object(esr, "JEWISHBOOKS_DIR", empty_dir),
@@ -572,12 +577,7 @@ class TestClusteringBatchingAndRequiredRunDir(unittest.TestCase):
             ):
                 esr.index_external_caches_into_sqlite()
                 self.assertTrue((ext_dir / ".sqlite_index_fingerprint.json").exists())
-                with mock.patch.object(esr, "sqlite3") as mock_sql:
-                    # Only connection check runs; no chunking/write queries are needed when fingerprint matches
-                    mock_sql.connect.side_effect = sqlite3.connect
-                    res = esr.index_external_caches_into_sqlite()
-                    self.assertEqual(res, 0)
-                    # Second call with mocked _chunk_external_text ensures it never re-chunks on match
+                # Second call with mocked _chunk_external_text ensures it never re-chunks on match
                 with mock.patch.object(esr, "_chunk_external_text", side_effect=AssertionError("should skip re-index")):
                     self.assertEqual(esr.index_external_caches_into_sqlite(), 0)
 

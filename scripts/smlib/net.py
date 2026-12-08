@@ -175,6 +175,9 @@ def _get_httpx_client() -> Any:
     return _HTTPX_CLIENT
 
 
+_ORIG_URLOPEN = urllib.request.urlopen
+
+
 def _decode_body(raw: bytes, parse: str) -> Any:
     if parse == "bytes":
         return raw
@@ -218,7 +221,7 @@ def http_request(
     jitter_rng = rng or random.Random()
     attempts = max(0, int(max_retries)) + 1
     last = HttpResult(0, None, True, "no attempt made", url)
-    client = _get_httpx_client() if opener is None else None
+    client = _get_httpx_client() if (opener is None and urllib.request.urlopen is _ORIG_URLOPEN) else None
     do_open = opener or urllib.request.urlopen
 
     for attempt in range(attempts):

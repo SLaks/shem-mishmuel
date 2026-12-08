@@ -47,22 +47,17 @@ from hebrew_ref_data import (  # noqa: E402
     CORPUS_META,
     EXACT_REF_OVERRIDES,
     BAVLI_TRACTATES_HE,
-    TANACH_BOOKS_HE,
+    TANACH_BOOKS_HE as TANACH_BOOKS_HE,
     SHARED_TITLES_HE,
-    MISHNEH_TORAH_HILCHOT_HE,
     COMMENTATOR_PREFIXES_HE,
-    SHEM_MISHMUEL_NODES_HE,
     CANONICAL_PREFIX_HE,
-    BOOK_ORDER_META,
-    EXTERNAL_HE_BOOK_META,
-    SORTED_CANONICAL_PREFIXES,
-    SORTED_CANONICAL_PREFIX_KEYS,
+    EXTERNAL_HE_BOOK_META as EXTERNAL_HE_BOOK_META,
     SORTED_BOOK_META_PREFIXES,
     SORTED_BAVLI_PREFIXES,
     SORTED_TANACH_BOOKS,
-    SORTED_EXTERNAL_HE_BOOK_META,
 )
 from smlib.hebrew_norm import int_to_hebrew_gematria as _smlib_int_to_hebrew_gematria  # noqa: E402
+from smlib.io import open_sqlite  # noqa: E402
 from smlib.logging_utils import SkipCounter, get_logger, record_pipeline_issue  # noqa: E402
 from smlib.work_matcher import norm_work_title, resolve_external_book_meta  # noqa: E402
 
@@ -266,33 +261,31 @@ def _load_sqlite_he_refs() -> int:
     """Load exact `sefaria_ref -> he_ref` pairs from the local SQLite cache (read-only). Returns count."""
     n = 0
     try:
-        conn = sqlite3.connect(f"{DB_PATH.resolve().as_uri()}?mode=ro", uri=True)
+        with open_sqlite(DB_PATH, readonly=True) as conn:
+            try:
+                has_shr = conn.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='seg_he_refs'"
+                ).fetchone()
+                if has_shr:
+                    for sref, href in conn.execute("SELECT sefaria_ref, he_ref FROM seg_he_refs"):
+                        if sref and href and not ASCII_ALPHA_RE.search(href):
+                            _EXACT_HE_REFS[sref] = href
+                            n += 1
+                cols = {r[1] for r in conn.execute("PRAGMA table_info(segments)").fetchall()}
+                if "he_ref" in cols:
+                    for sref, href in conn.execute("SELECT sefaria_ref, he_ref FROM segments WHERE he_ref != ''"):
+                        if sref and href and not ASCII_ALPHA_RE.search(href):
+                            _EXACT_HE_REFS[sref] = href
+                            n += 1
+            except sqlite3.Error as exc:
+                LOG.warning("SQLite he_ref query failed on %s (loaded %d rows before error): %s", DB_PATH, n, exc)
+                record_pipeline_issue(ISSUE_STAGE, "sqlite_query_failed", f"he_ref query failed on {DB_PATH}: {exc}",
+                                      log_path=ISSUES_LOG_PATH, db_path=str(DB_PATH), rows_loaded=n)
     except sqlite3.Error as exc:
         LOG.warning("Cannot open %s read-only: %s", DB_PATH, exc)
         record_pipeline_issue(ISSUE_STAGE, "sqlite_open_failed", f"Cannot open {DB_PATH}: {exc}",
                               log_path=ISSUES_LOG_PATH, db_path=str(DB_PATH))
         return 0
-    try:
-        has_shr = conn.execute(
-            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='seg_he_refs'"
-        ).fetchone()
-        if has_shr:
-            for sref, href in conn.execute("SELECT sefaria_ref, he_ref FROM seg_he_refs"):
-                if sref and href and not ASCII_ALPHA_RE.search(href):
-                    _EXACT_HE_REFS[sref] = href
-                    n += 1
-        cols = {r[1] for r in conn.execute("PRAGMA table_info(segments)").fetchall()}
-        if "he_ref" in cols:
-            for sref, href in conn.execute("SELECT sefaria_ref, he_ref FROM segments WHERE he_ref != ''"):
-                if sref and href and not ASCII_ALPHA_RE.search(href):
-                    _EXACT_HE_REFS[sref] = href
-                    n += 1
-    except sqlite3.Error as exc:
-        LOG.warning("SQLite he_ref query failed on %s (loaded %d rows before error): %s", DB_PATH, n, exc)
-        record_pipeline_issue(ISSUE_STAGE, "sqlite_query_failed", f"he_ref query failed on {DB_PATH}: {exc}",
-                              log_path=ISSUES_LOG_PATH, db_path=str(DB_PATH), rows_loaded=n)
-    finally:
-        conn.close()
     return n
 
 
@@ -850,17 +843,22 @@ def _run_self_test() -> int:
         err = validate_display_ref_completeness(sref, got)
         if got != expected or err:
             failures.append(f"  FAIL {sref}: got={got!r}, expected={expected!r}, err={err}")
-    assert citation_category_for_ref("Ruth Rabbah 5:6", "tanach") == "midrash_aggadah"
-    assert citation_category_for_ref("Esther Rabbah 1:10", "tanach") == "midrash_aggadah"
-    assert resolve_book_meta("Bereishit Rabbah 84:3")[1] == "bereshit-rabbah"
-    assert resolve_book_meta("Bereshit Rabbah 89:6")[1] == "bereshit-rabbah"
-    assert resolve_book_meta("Shem MiShmuel, Passover 12:3")[0] == "shem_mishmuel"
-    assert resolve_book_meta("Wikisource:פיוט מעוז צור", "rishonim")[1] == "piyut-maoz-tzur"
-    assert resolve_book_meta("Dicta:ספר אלמוני פלמוני", "rishonim")[1].startswith("ext-")
-    assert is_non_classical_ref("Sermons Unto My People, Chanuka, Purim, and Special Shabbatot 2:1")
-    assert is_non_classical_ref("Moreh Nevukhei HaZeman, Gate 11; Inquiry of the Ancestors 7:25")
-    assert is_non_classical_ref("Ein Yaakov (Glick Edition), Yoma 3:20")
-    assert not is_non_classical_ref("Ein Yaakov, Bava Metzia 10:1")
+    _checks = [
+        ("Ruth Rabbah 5:6 category", citation_category_for_ref("Ruth Rabbah 5:6", "tanach") == "midrash_aggadah"),
+        ("Esther Rabbah 1:10 category", citation_category_for_ref("Esther Rabbah 1:10", "tanach") == "midrash_aggadah"),
+        ("Bereishit Rabbah slug", resolve_book_meta("Bereishit Rabbah 84:3")[1] == "bereshit-rabbah"),
+        ("Bereshit Rabbah slug", resolve_book_meta("Bereshit Rabbah 89:6")[1] == "bereshit-rabbah"),
+        ("Shem MiShmuel corpus", resolve_book_meta("Shem MiShmuel, Passover 12:3")[0] == "shem_mishmuel"),
+        ("Wikisource Maoz Tzur slug", resolve_book_meta("Wikisource:פיוט מעוז צור", "rishonim")[1] == "piyut-maoz-tzur"),
+        ("Dicta ext slug", resolve_book_meta("Dicta:ספר אלמוני פלמוני", "rishonim")[1].startswith("ext-")),
+        ("Non-classical Sermons", is_non_classical_ref("Sermons Unto My People, Chanuka, Purim, and Special Shabbatot 2:1")),
+        ("Non-classical Moreh", is_non_classical_ref("Moreh Nevukhei HaZeman, Gate 11; Inquiry of the Ancestors 7:25")),
+        ("Non-classical Ein Yaakov Glick", is_non_classical_ref("Ein Yaakov (Glick Edition), Yoma 3:20")),
+        ("Classical Ein Yaakov", not is_non_classical_ref("Ein Yaakov, Bava Metzia 10:1")),
+    ]
+    for _label, _ok in _checks:
+        if not _ok:
+            failures.append(f"  FAIL {_label}")
     if failures:
         print("SELF-TEST FAILED:\n" + "\n".join(failures))
         return 1

@@ -13,10 +13,12 @@ Usage (``--run-dir`` is required; there is no default run directory):
 from __future__ import annotations
 
 import argparse
+from contextlib import ExitStack, contextmanager
 import json
 import re
 import sqlite3
 import sys
+from collections.abc import Generator
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -67,7 +69,7 @@ class RunPaths:
     resolved_path: Path
 
     @classmethod
-    def from_run_dir(cls, run_dir: str | Path) -> "RunPaths":
+    def from_run_dir(cls, run_dir: str | Path) -> RunPaths:
         rd = Path(run_dir)
         return cls(
             run_dir=rd,
@@ -93,12 +95,14 @@ def _resolve_paths(run_dir: str | Path | None) -> RunPaths:
     return RunPaths.from_run_dir(RUN_DIR)
 
 
-def _connect_existing_db(db_path: Path) -> sqlite3.Connection:
-    """`sqlite3.connect` silently creates an empty DB for a missing path; fail loudly instead."""
+@contextmanager
+def _connect_existing_db(db_path: Path) -> Generator[sqlite3.Connection, None, None]:
+    """Fail loudly if `db_path` does not exist, then delegate to `smlib.io.open_sqlite`."""
     if not Path(db_path).is_file():
         record_pipeline_issue(STAGE, "sqlite_missing", f"Local Sefaria SQLite not found: {db_path}", db_path=str(db_path))
         raise FileNotFoundError(f"Local Sefaria SQLite not found: {db_path}")
-    return sqlite3.connect(str(db_path))
+    with smio.open_sqlite(db_path, readonly=True) as conn:
+        yield conn
 
 MAX_RETRY_BYTES = 39_000
 
@@ -432,7 +436,7 @@ def run_check_extract(run_dir: str | Path | None = None) -> int:
         r_num = 0
         for item in by_mid_retry.values():
             cand = ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in (cur + [item]))
-            if cur and len(f"[\n{cand}\n]\n".encode("utf-8")) > MAX_RETRY_BYTES:
+            if cur and len(f"[\n{cand}\n]\n".encode()) > MAX_RETRY_BYTES:
                 r_num += 1
                 _write_retry_batch(retry_dir / f"retry_cbatch_{r_num:02d}.json", cur)
                 cur = [item]
@@ -448,17 +452,14 @@ def run_check_extract(run_dir: str | Path | None = None) -> int:
         return 2
 
     # Compute missing_srefs.json against SQLite!
-    conn = _connect_existing_db(DB_PATH)
-    try:
+    with _connect_existing_db(DB_PATH) as conn:
         existing_segs = {r[0] for r in conn.execute("SELECT sefaria_ref FROM segments").fetchall()}
-    finally:
-        conn.close()
     existing_prefixes = _existing_ref_prefixes(existing_segs)
 
     all_srefs: set[str] = set()
     total_ext_cits = 0
-    for mid, segs_dict in normalized_by_mid.items():
-        for s_idx, sobj in segs_dict.items():
+    for segs_dict in normalized_by_mid.values():
+        for sobj in segs_dict.values():
             for c in sobj["cits"]:
                 total_ext_cits += 1
                 sr = c["sref"]
@@ -521,8 +522,9 @@ def run_resolve_refs(
     skips = SkipCounter("resolve_refs", logger=log)
 
     hrr._load_local_cache(force=True)
-    conn = _connect_existing_db(DB_PATH)
-    db_rows = conn.execute("SELECT sefaria_ref, sefaria_url, category, he_text, he_ref FROM segments").fetchall()
+    with ExitStack() as stack:
+        conn = stack.enter_context(_connect_existing_db(DB_PATH))
+        db_rows = conn.execute("SELECT sefaria_ref, sefaria_url, category, he_text, he_ref FROM segments").fetchall()
     db_by_ref = {r[0]: r for r in db_rows}
 
     # Index prefix -> subsegments (e.g. "Rashi on Shabbat 130a" -> ["Rashi on Shabbat 130a:12:1", ...])
@@ -718,6 +720,7 @@ def run_resolve_refs(
     label_errors: list[str] = []
     missing_report: list[dict[str, str]] = []
     ext_matcher = esr.LocalMultiProviderMatcher()
+    stack.callback(ext_matcher.close)
 
     for mid, segs_dict in sorted(norm_data.items()):
         resolved_all[mid] = {}
@@ -861,8 +864,6 @@ def run_resolve_refs(
 
             resolved_all[mid][s_key] = {**sobj, "cits": new_cits}
 
-    ext_matcher.close()
-    conn.close()
     smio.atomic_write_json(paths.resolved_path, resolved_all, indent=None)
     smio.atomic_write_json(
         paths.run_dir / "resolve_refs_report.json",

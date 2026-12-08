@@ -21,7 +21,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import sqlite3
 import sys
 from pathlib import Path
 from typing import Any
@@ -37,7 +36,7 @@ import repair_nikud_and_homographs as rnh  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
 from smlib.audits_store import load_audits_doc  # noqa: E402
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
-from smlib.io import atomic_write_json  # noqa: E402
+from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
 
 
 DATA_DIR = ROOT / "data"
@@ -50,8 +49,6 @@ SQLITE_PATH = ROOT / "local_db" / "sefaria.sqlite"
 
 
 def run_repair(rebuild_indexes: bool = True) -> int:
-    conn = sqlite3.connect(str(SQLITE_PATH))
-    cur = conn.cursor()
     lic_resolver = slr.SourceLicenseResolver()
 
     audits_doc = load_audits_doc(AUDITS_DIR, root=ROOT)
@@ -64,36 +61,36 @@ def run_repair(rebuild_indexes: bool = True) -> int:
     iv_before = 0
     iv_after = 0
 
-    for sp in sorted(SHARDS_DIR.rglob("*.json")):
-        doc = json.loads(sp.read_text(encoding="utf-8"))
-        mid = doc["maamar_id"]
-        shard_docs[mid] = doc
+    with open_sqlite(SQLITE_PATH, readonly=True) as conn:
+        cur = conn.cursor()
+        for sp in sorted(SHARDS_DIR.rglob("*.json")):
+            doc = json.loads(sp.read_text(encoding="utf-8"))
+            mid = doc["maamar_id"]
+            shard_docs[mid] = doc
 
-        iv_before += sum(1 for c in doc.get("citations", []) if c["citation_id"].startswith("cit-iv-"))
-        ch_cit = ccb.process_shard_chains_and_diyuk(
-            doc,
-            sqlite_cur=cur,
-            audits_by_id=audits_by_id,
-            lic_resolver=lic_resolver,
-        )
-        iv_after += sum(1 for c in doc.get("citations", []) if c["citation_id"].startswith("cit-iv-"))
+            iv_before += sum(1 for c in doc.get("citations", []) if c["citation_id"].startswith("cit-iv-"))
+            ch_cit = ccb.process_shard_chains_and_diyuk(
+                doc,
+                sqlite_cur=cur,
+                audits_by_id=audits_by_id,
+                lic_resolver=lic_resolver,
+            )
+            iv_after += sum(1 for c in doc.get("citations", []) if c["citation_id"].startswith("cit-iv-"))
 
-        by_seg: dict[int, list[dict[str, Any]]] = {}
-        for c in doc.get("citations") or []:
-            by_seg.setdefault(int(c["seg_index"]), []).append(c)
-        ch_punct = False
-        for seg in doc.get("segments", []):
-            if mec.repair_segment_editorial_punct(seg, by_seg.get(int(seg["seg_index"]), [])):
-                ch_punct = True
-                punct_segs_repaired += 1
+            by_seg: dict[int, list[dict[str, Any]]] = {}
+            for c in doc.get("citations") or []:
+                by_seg.setdefault(int(c["seg_index"]), []).append(c)
+            ch_punct = False
+            for seg in doc.get("segments", []):
+                if mec.repair_segment_editorial_punct(seg, by_seg.get(int(seg["seg_index"]), [])):
+                    ch_punct = True
+                    punct_segs_repaired += 1
 
-        ch_lic = slr.enrich_shard_licenses(doc, lic_resolver)
-        ch_nk = rnh.apply_post_merge_overlay_to_doc(doc, cur)
-        if ch_cit or ch_punct or ch_lic or ch_nk:
-            changed_shards += 1
-            changed_shard_writes.append((sp, doc))
-
-    conn.close()
+            ch_lic = slr.enrich_shard_licenses(doc, lic_resolver)
+            ch_nk = rnh.apply_post_merge_overlay_to_doc(doc, cur)
+            if ch_cit or ch_punct or ch_lic or ch_nk:
+                changed_shards += 1
+                changed_shard_writes.append((sp, doc))
 
     if rebuild_indexes:
         used_cit_aids = {

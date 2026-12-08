@@ -19,7 +19,6 @@ import argparse
 import copy
 import json
 import re
-import sqlite3
 import sys
 from collections import defaultdict
 from datetime import datetime, timezone
@@ -32,7 +31,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import parallel_retriever as pr  # noqa: E402
-from smlib.io import atomic_write_json  # noqa: E402
+from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
 from smlib.works_registry import get_works_registry  # noqa: E402
 
 DATA_DIR = ROOT / "data"
@@ -86,7 +85,7 @@ def ref_matches_gold(cand_ref: str, gold_ref: str) -> bool:
         return False
     if c == g:
         return True
-    if c.startswith(g + ":") or g.startswith(c + ":") or c.startswith(g + "#") or g.startswith(c + "#"):
+    if c.startswith((g + ":", g + "#")) or g.startswith((c + ":", c + "#")):
         return True
     # Range tolerance (e.g. "Zohar 1:174a-174b" vs "Zohar 1:174a" or "Zohar, Yitro 22:1-3" vs "Zohar, Yitro 22:2")
     if _base_ref_prefix(c) == _base_ref_prefix(g) and (":" in c and ":" in g or "#" in c and "#" in g):
@@ -273,7 +272,7 @@ def evaluate_recall(
     shards = load_all_shards(limit_maamarim=limit_maamarim)
     # Strip existing parallels on base evaluation copies so valid_parallels are NOT masked out by excluded_refs
     base_units: list[dict[str, Any]] = []
-    for mid, doc in sorted(shards.items()):
+    for _mid, doc in sorted(shards.items()):
         cp = copy.deepcopy(doc)
         cp["parallels"] = []
         base_units.append(cp)
@@ -297,13 +296,10 @@ def evaluate_recall(
 
     emb_info = {"model_name": "none", "embed_dim": 0}
     if DB_PATH.exists():
-        con = sqlite3.connect(str(DB_PATH))
-        try:
+        with open_sqlite(DB_PATH, readonly=True) as con:
             cfg = se.get_db_embedding_config(con) if use_dense and se.has_embeddings(con) else None
             if cfg is not None:
                 emb_info = {"model_name": cfg.model_name, "embed_dim": int(cfg.embed_dim)}
-        finally:
-            con.close()
 
     eval_rows: list[dict[str, Any]] = []
     for case in override_cases + parallel_cases + masked_cases:
@@ -343,9 +339,9 @@ def evaluate_recall(
         cand_ref = (bi.get("candidate_sefaria_ref") or "").strip()
         if not cand_ref or not sm_ref:
             continue
-        for mid, doc in shards.items():
+        for m_id, doc in shards.items():
             if doc.get("provenance", {}).get("sefaria_ref") and sm_ref.startswith(doc["provenance"]["sefaria_ref"]):
-                rejected_by_mid[mid].add(cand_ref)
+                rejected_by_mid[m_id].add(cand_ref)
 
     hn_total_slots = 0
     hn_hits = 0

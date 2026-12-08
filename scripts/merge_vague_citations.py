@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import argparse
+from collections.abc import Mapping
+from contextlib import ExitStack
 import hashlib
 import json
 import re
-import sqlite3
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -32,7 +33,8 @@ from smlib.catalog import (  # noqa: E402
     classify_citation_usage,
     compute_sort_key,
 )
-from smlib.corpus_commit import rebuild_and_commit_corpus_indexes, rebuild_sources_index  # noqa: E402
+from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
+from smlib.io import open_sqlite  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -118,7 +120,7 @@ def load_blind_verdicts(verdicts_dir: Path = VERDICTS_DIR) -> dict[str, dict[str
     return verdicts
 
 
-def rebuild_sources_index(shard_docs: dict[str, dict[str, Any]]) -> dict[str, Any]:
+def rebuild_sources_index(shard_docs: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]:
     """Rebuild data/indexes/sources.json consistently across citations and parallels."""
     reverse_sources: dict[tuple[str, str, str, int], dict[str, dict[str, Any]]] = defaultdict(dict)
 
@@ -141,7 +143,7 @@ def rebuild_sources_index(shard_docs: dict[str, dict[str, Any]]) -> dict[str, An
                 "sefaria_ref": s_ref,
                 "sefaria_url": s_url,
                 "display_ref_he": disp_he,
-                "sort_key": ASSEMBLE.compute_sort_key(s_ref),
+                "sort_key": compute_sort_key(s_ref),
                 "canonical_snippet_he": snippet_he[:180],
                 "appearances": [],
             }
@@ -160,7 +162,7 @@ def rebuild_sources_index(shard_docs: dict[str, dict[str, Any]]) -> dict[str, An
 
     for mid, doc in sorted(shard_docs.items()):
         sec_id = doc["section_id"]
-        sec_meta = ASSEMBLE.SECTION_META_BY_ID.get(sec_id, {"title_he": sec_id})
+        sec_meta = SECTION_META_BY_ID.get(sec_id, {"title_he": sec_id})
         sec_title_he = sec_meta["title_he"]
         yr_he = doc["year"]["hebrew"]
         hdr_he = doc["title"]["header_he"]
@@ -227,7 +229,7 @@ def rebuild_sources_index(shard_docs: dict[str, dict[str, Any]]) -> dict[str, An
             )
 
     # Deduplicate same book_slug within a corpus if distinct canonical entries share a slug
-    corpora_groups: dict[str, dict[str, tuple[str, int, list[dict[str, Any]]]]] = defaultdict(dict)
+    corpora_groups: dict[str, dict[str, tuple[str, int, dict[str, dict[str, Any]]]]] = defaultdict(dict)
     for (corp_id, bk_slug, bk_he, bk_ord), loc_dict in reverse_sources.items():
         if bk_slug not in corpora_groups[corp_id]:
             corpora_groups[corp_id][bk_slug] = (bk_he, bk_ord, dict(loc_dict))
@@ -246,7 +248,7 @@ def rebuild_sources_index(shard_docs: dict[str, dict[str, Any]]) -> dict[str, An
         if not slug_map:
             continue
         bks_sorted = sorted(
-            [(bk_slug, bk_he, bk_ord, sorted(loci.values(), key=lambda l: l["sort_key"])) for bk_slug, (bk_he, bk_ord, loci) in slug_map.items()],
+            [(bk_slug, bk_he, bk_ord, sorted(loci.values(), key=lambda loc: loc["sort_key"])) for bk_slug, (bk_he, bk_ord, loci) in slug_map.items()],
             key=lambda x: (x[2], x[1]),
         )
         built_books = [
@@ -369,17 +371,19 @@ def main() -> int:
         stage="merge_vague_citations",
     )
 
-    conn = sqlite3.connect(str(SQLITE_PATH))
-    cur = conn.cursor()
+    with ExitStack() as stack:
+        conn = stack.enter_context(open_sqlite(SQLITE_PATH, readonly=True))
+        cur = conn.cursor()
 
-    def fetch_seg(sref: str) -> tuple[str, str, str | None, str]:
-        row = cur.execute(
-            "SELECT sefaria_url, he_text, category, COALESCE(NULLIF(he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=segments.sefaria_ref)) FROM segments WHERE sefaria_ref=?",
-            (sref,),
-        ).fetchone()
-        gate(row is not None, "merge_vague_citations", "missing_sqlite_segment", f"Missing SQLite segment: {sref}")
-        assert row is not None
-        return row[0], row[1], row[2], clean_display_ref_he(row[3], sref)
+        def fetch_seg(sref: str) -> tuple[str, str, str | None, str]:
+            row = cur.execute(
+                "SELECT sefaria_url, he_text, category, COALESCE(NULLIF(he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=segments.sefaria_ref)) FROM segments WHERE sefaria_ref=?",
+                (sref,),
+            ).fetchone()
+            gate(row is not None, "merge_vague_citations", "missing_sqlite_segment", f"Missing SQLite segment: {sref}")
+            if row is None:
+                raise RuntimeError(f"Unreachable: missing SQLite segment {sref}")
+            return row[0], row[1], row[2], clean_display_ref_he(row[3], sref)
 
     # Load all shards; strip prior cit-vag-* idempotently ONLY within this run's scope!
     scoped_mids = (
@@ -399,7 +403,7 @@ def main() -> int:
 
     def _is_in_run_audit_scope(aid: str) -> bool:
         if scoped_mids is None:
-            return aid.startswith("aud-cit-vag-") or aid.startswith("aud-canary-vag-")
+            return aid.startswith(("aud-cit-vag-", "aud-canary-vag-"))
         if aid in {f"aud-cit-{vid}" for vid in inv_by_id} or aid in {f"aud-{blind_meta[bid]['vague_id']}" for bid in canary_bids}:
             return True
         if aid.startswith("aud-cit-vag-"):
@@ -413,6 +417,7 @@ def main() -> int:
     counts = {"accepted_sefaria": 0, "accepted_girsa": 0, "rejected_blind": 0, "external_circle": 0, "external_provider_resolved": 0, "canary_rejected": 0}
     extra_meta_by_cid: dict[str, dict[str, Any]] = {}
     ext_matcher = esr.LocalMultiProviderMatcher()
+    stack.callback(ext_matcher.close)
 
     for vid, inv_it in sorted(inv_by_id.items()):
         dec = authored_by_id[vid]
@@ -491,7 +496,7 @@ def main() -> int:
                         "blind_inputs": {
                             "shem_mishmuel_ref": sm_ref,
                             "candidate_sefaria_ref": ext_res["sefaria_ref"],
-                            "input_payload_sha256": hashlib.sha256(f"{cid}:{ext_res['sefaria_ref']}".encode("utf-8")).hexdigest(),
+                            "input_payload_sha256": hashlib.sha256(f"{cid}:{ext_res['sefaria_ref']}".encode()).hexdigest(),
                         },
                         "deterministic_checks": {
                             "ref_exists_in_local_sefaria_db": prov == "sefaria",
@@ -549,7 +554,7 @@ def main() -> int:
                     "blind_inputs": {
                         "shem_mishmuel_ref": sm_ref,
                         "candidate_sefaria_ref": f"External:{ext_he}",
-                        "input_payload_sha256": hashlib.sha256(f"{cid}:{ext_he}".encode("utf-8")).hexdigest(),
+                        "input_payload_sha256": hashlib.sha256(f"{cid}:{ext_he}".encode()).hexdigest(),
                     },
                     "deterministic_checks": {
                         "ref_exists_in_local_sefaria_db": False,
@@ -694,9 +699,6 @@ def main() -> int:
             }
         )
         counts["canary_rejected"] += 1
-
-    ext_matcher.close()
-    conn.close()
 
     # Sort citations in each shard, enrich licenses, validate anchors in memory, & commit atomically
     lic_resolver = slr.SourceLicenseResolver()

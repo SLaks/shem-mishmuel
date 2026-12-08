@@ -17,11 +17,11 @@ Steps:
 from __future__ import annotations
 
 import argparse
+from contextlib import ExitStack
 import hashlib
 import json
 import math
 import re
-import sqlite3
 import sys
 import urllib.parse
 from collections import Counter, defaultdict
@@ -42,7 +42,7 @@ from smlib.hebrew_text import (  # noqa: E402
     norm_search_consonants,
     strip_diacritics,
 )
-from smlib.io import atomic_write_json  # noqa: E402
+from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
 from smlib.watchdog import ProgressWatchdog  # noqa: E402
 
@@ -561,10 +561,17 @@ def flatten_text_with_refs(data: dict[str, Any]) -> list[tuple[str, str, str, st
         r = n
         o = ""
         while r > 0:
-            if r == 15: o += "טו"; break
-            if r == 16: o += "טז"; break
+            if r == 15:
+                o += "טו"
+                break
+            if r == 16:
+                o += "טז"
+                break
             for v, c in vals:
-                if r >= v: o += c; r -= v; break
+                if r >= v:
+                    o += c
+                    r -= v
+                    break
         return f"{o}׳" if len(o) == 1 else f"{o[:-1]}״{o[-1]}"
 
     def rec(val: Any, ref: str, href: str) -> None:
@@ -937,8 +944,9 @@ def main() -> int:
     print(f"   Loaded {len(fetched_texts)} non-empty Sefaria text sections.", flush=True)
 
     print("4. Indexing harvested segments into local_db/sefaria.sqlite + seg_he_refs...", flush=True)
-    conn = sqlite3.connect(str(DB_PATH))
-    cur = conn.cursor()
+    with ExitStack() as stack:
+        conn = stack.enter_context(open_sqlite(DB_PATH))
+        cur = conn.cursor()
     cur.execute(
         """
         CREATE TABLE IF NOT EXISTS seg_he_refs (
@@ -1057,7 +1065,6 @@ def main() -> int:
     if new_he_refs:
         cur.executemany("INSERT OR IGNORE INTO seg_he_refs VALUES (?,?)", new_he_refs)
     conn.commit()
-    conn.close()
     print(f"   Added {len(new_segments)} new segments, {len(new_fts)} FTS rows, and {len(new_he_refs)} he_refs to sefaria.sqlite (cand_pool={len(cand_pool):,}).")
 
     print("5. Building BM25 inverted index over cand_pool and ranking top 5 candidates per vague item...")
@@ -1122,7 +1129,7 @@ def main() -> int:
         ctx_toks = [w for w in norm_search_tokens(it["context_he"]) if len(w) >= 2 and w not in GENERIC_CUE_TOKENS]
 
         # Weight anchor content tokens 4.0 and surrounding context tokens 0.75
-        q_weights: Counter[str] = Counter()
+        q_weights: dict[str, float] = defaultdict(float)
         for w in anc_toks:
             q_weights[w] += 4.0
         for w in ctx_toks:
@@ -1134,7 +1141,7 @@ def main() -> int:
         anc_bigrams = {(anc_toks[i], anc_toks[i + 1]) for i in range(len(anc_toks) - 1)}
         anc_trigrams = {(anc_toks[i], anc_toks[i + 1], anc_toks[i + 2]) for i in range(len(anc_toks) - 2)}
 
-        bm25_scores: Counter[str] = Counter()
+        bm25_scores: dict[str, float] = defaultdict(float)
         for w, qw in q_weights.items():
             if df.get(w, 0) > n_docs * 0.25:
                 continue
@@ -1153,7 +1160,8 @@ def main() -> int:
 
         # Ensure high-prior family hits & direct search wrapper hits don't get crowded out
         fam = it["cue_family"]
-        pool_refs: list[str] = [sref for sref, _ in bm25_scores.most_common(180)]
+        bm25_top = sorted(bm25_scores.items(), key=lambda kv: -kv[1])
+        pool_refs: list[str] = [sref for sref, _ in bm25_top[:180]]
         seen_pool = set(pool_refs)
         vid_direct_hits = direct_hits_by_vid.get(vid, set())
         for dref in vid_direct_hits:
@@ -1161,21 +1169,21 @@ def main() -> int:
                 pool_refs.append(dref)
                 seen_pool.add(dref)
         if fam == "arizal_lurianic":
-            for sref, _ in bm25_scores.most_common(1500):
+            for sref, _ in bm25_top[:1500]:
                 if sref not in seen_pool and any(b in sref for b in LURIANIC_BOOKS):
                     pool_refs.append(sref)
                     seen_pool.add(sref)
                     if len(pool_refs) >= 240:
                         break
         elif fam == "kabbalah_chachmei_haemet":
-            for sref, _ in bm25_scores.most_common(1500):
+            for sref, _ in bm25_top[:1500]:
                 if sref not in seen_pool and (any(b in sref for b in KABBALAH_BOOKS) or cand_pool[sref][1] == "zohar_kabbalah"):
                     pool_refs.append(sref)
                     seen_pool.add(sref)
                     if len(pool_refs) >= 240:
                         break
         elif fam in ("mefarshim", "rishonim_acharonim"):
-            for sref, _ in bm25_scores.most_common(1500):
+            for sref, _ in bm25_top[:1500]:
                 if sref not in seen_pool and any(b in sref for b in MEFARSHIM_BOOKS):
                     pool_refs.append(sref)
                     seen_pool.add(sref)

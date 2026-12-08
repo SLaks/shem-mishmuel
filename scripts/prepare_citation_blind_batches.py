@@ -19,7 +19,6 @@ import json
 import math
 import random
 import re
-import sqlite3
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -35,7 +34,7 @@ import rashei_tevos_resolver as rtr  # noqa: E402
 import verify_and_resolve_extractions as vre  # noqa: E402
 from smlib.batching import derive_run_seed  # noqa: E402
 from smlib.hebrew_text import DIACRITICS_RE, HTML_TAG_RE, clean_html, strip_diacritics  # noqa: E402
-from smlib.io import atomic_write_json, atomic_write_text  # noqa: E402
+from smlib.io import atomic_write_json, atomic_write_text, open_sqlite  # noqa: E402
 
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 
@@ -86,11 +85,9 @@ def main() -> int:
     tok_index = json.loads(tokens_index_path.read_text(encoding="utf-8"))
     resolved_all = json.loads(resolved_path.read_text(encoding="utf-8"))
 
-    conn = sqlite3.connect(str(DB_PATH))
-    db_rows = conn.execute("SELECT sefaria_ref, he_text, category FROM segments").fetchall()
-    conn.close()
+    with open_sqlite(DB_PATH, readonly=True) as conn:
+        db_rows = conn.execute("SELECT sefaria_ref, he_text, category FROM segments").fetchall()
     db_texts = {r[0]: r[1] for r in db_rows}
-    db_cats = {r[0]: r[2] for r in db_rows}
 
     # Build negative decoy pool from real classical texts across categories
     decoy_pool = [

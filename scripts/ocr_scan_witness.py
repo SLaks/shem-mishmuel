@@ -16,19 +16,20 @@ Supported raw OCR formats:
 
 from __future__ import annotations
 
-import difflib
-import html
 import json
 import os
 import re
 import shutil
 import subprocess
 import tempfile
-import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+
+from bs4 import BeautifulSoup
+import defusedxml.ElementTree as ET
+from rapidfuzz.distance import Levenshtein
 
 from smlib.hebrew_norm import norm_quotes
 from smlib.hebrew_text import HEBREW_LETTER_RE, clean_he, strip_diacritics
@@ -41,14 +42,8 @@ _PLAIN_HEB_RE = re.compile(r"^[\u05D0-\u05EA]+$")
 _LEAD_TRIM = ".,;:!?()[]{}<>\"'״׳”’“‘-–—/"
 _TRAIL_TRIM = ".,;:!?()[]{}<>\"״”’“‘-–—/"
 
-_HOCR_SPAN_RE = re.compile(
-    r"<span\b([^>]*\bclass=['\"][^'\"]*\bocrx_word\b[^'\"]*['\"][^>]*)>(.*?)</span>",
-    re.I | re.S,
-)
-_HOCR_ATTR_RE = re.compile(r"""(\w+(?:-\w+)*)\s*=\s*(?:"([^"]*)"|'([^']*)')""")
 _HOCR_BBOX_RE = re.compile(r"\bbbox\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)")
 _HOCR_WCONF_RE = re.compile(r"\bx_wconf\s+(\d+(?:\.\d+)?)")
-_TAG_STRIP_RE = re.compile(r"<[^>]+>")
 
 
 @dataclass(frozen=True)
@@ -140,11 +135,11 @@ def _parse_page_num_from_filename(path: Path, fallback: int = 1) -> int:
 
 
 def parse_alto_xml(xml_text: str, *, default_page_num: int = 1) -> list[OcrWordBox]:
-    """Parse ALTO XML (NLI/LOC v2–v4) into ordered `OcrWordBox` tokens."""
+    """Parse ALTO XML (NLI/LOC v2–v4) safely via `defusedxml` into ordered `OcrWordBox` tokens."""
     root = ET.fromstring(xml_text)
     words: list[OcrWordBox] = []
 
-    def _walk(elem: ET.Element, page_num: int) -> None:
+    def _walk(elem: Any, page_num: int) -> None:
         lname = _xml_local_name(elem.tag)
         if lname == "Page":
             p_raw = elem.attrib.get("PHYSICAL_IMG_NR") or elem.attrib.get("ID")
@@ -157,7 +152,11 @@ def parse_alto_xml(xml_text: str, *, default_page_num: int = 1) -> list[OcrWordB
                 y = _safe_int(elem.attrib.get("VPOS"))
                 w = _safe_int(elem.attrib.get("WIDTH"))
                 h = _safe_int(elem.attrib.get("HEIGHT"))
-                bbox = (x, y, x + max(1, w), y + max(1, h)) if None not in (x, y, w, h) else None
+                bbox: tuple[int, int, int, int] | None = (
+                    (x, y, x + max(1, w), y + max(1, h))
+                    if (x is not None and y is not None and w is not None and h is not None)
+                    else None
+                )
                 wc = _safe_float(elem.attrib.get("WC"))
                 if wc is not None and wc > 1.0:
                     wc = wc / 100.0
@@ -223,9 +222,9 @@ def _words_from_choice_json_obj(doc: Any, *, default_page_num: int = 1) -> list[
         raw_bb = it.get("bbox")
         bbox: tuple[int, int, int, int] | None = None
         if isinstance(raw_bb, (list, tuple)) and len(raw_bb) == 4:
-            vals = [_safe_int(v) for v in raw_bb]
-            if all(v is not None for v in vals):
-                bbox = (vals[0], vals[1], vals[2], vals[3])  # type: ignore[assignment]
+            v0, v1, v2, v3 = (_safe_int(v) for v in raw_bb)
+            if v0 is not None and v1 is not None and v2 is not None and v3 is not None:
+                bbox = (v0, v1, v2, v3)
         wconf = _safe_float(it.get("conf") if "conf" in it else it.get("word_conf"))
         if wconf is not None and wconf > 1.0:
             wconf = wconf / 100.0
@@ -245,7 +244,7 @@ def _words_from_choice_json_obj(doc: Any, *, default_page_num: int = 1) -> list[
 
 
 def parse_hocr_or_tesseract_choices(content: str, *, default_page_num: int = 1) -> list[OcrWordBox]:
-    """Parse either hOCR HTML (`ocrx_word`) or Tesseract LSTM choice-lattice JSON."""
+    """Parse either hOCR HTML (`ocrx_word`) via `BeautifulSoup`/`lxml` or Tesseract choice JSON."""
     stripped = (content or "").lstrip()
     if not stripped:
         return []
@@ -253,34 +252,40 @@ def parse_hocr_or_tesseract_choices(content: str, *, default_page_num: int = 1) 
         doc = json.loads(stripped)
         return _words_from_choice_json_obj(doc, default_page_num=default_page_num)
 
+    soup = BeautifulSoup(stripped, "lxml")
     words: list[OcrWordBox] = []
-    # Check if top-level page number appears in an ocr_page title
-    pnum = default_page_num
+    fallback_pnum = default_page_num
     mpage = re.search(r"ppageno\s+(\d+)", stripped)
     if mpage:
-        pnum = int(mpage.group(1)) + 1
+        fallback_pnum = int(mpage.group(1)) + 1
 
-    for m in _HOCR_SPAN_RE.finditer(stripped):
-        attrs_raw, inner_html = m.group(1), m.group(2)
-        attrs = {k.lower(): (v1 if v1 != "" else v2) for k, v1, v2 in _HOCR_ATTR_RE.findall(attrs_raw)}
-        title_str = html.unescape(attrs.get("title", ""))
-        bbox = None
+    for span in soup.select("span.ocrx_word"):
+        txt = span.get_text().strip()
+        if not txt:
+            continue
+        pnum = fallback_pnum
+        page_el = span.find_parent(class_="ocr_page")
+        if page_el is not None:
+            pt = str(page_el.get("title") or "")
+            mp_local = re.search(r"ppageno\s+(\d+)", pt)
+            if mp_local:
+                pnum = int(mp_local.group(1)) + 1
+        title_str = str(span.get("title") or "")
+        bbox: tuple[int, int, int, int] | None = None
         mb = _HOCR_BBOX_RE.search(title_str)
         if mb:
-            bbox = tuple(int(mb.group(i)) for i in range(1, 5))  # type: ignore[assignment]
-        wconf = None
+            bbox = (int(mb.group(1)), int(mb.group(2)), int(mb.group(3)), int(mb.group(4)))
+        wconf: float | None = None
         mc = _HOCR_WCONF_RE.search(title_str)
         if mc:
             wconf = float(mc.group(1)) / 100.0
         choices_tuple: tuple[tuple[OcrCharChoice, ...], ...] = ()
-        if "data-choices" in attrs and attrs["data-choices"].strip():
+        raw_choices = span.get("data-choices")
+        if isinstance(raw_choices, str) and raw_choices.strip():
             try:
-                choices_tuple = _parse_char_choices_payload(json.loads(html.unescape(attrs["data-choices"])))
+                choices_tuple = _parse_char_choices_payload(json.loads(raw_choices))
             except json.JSONDecodeError:
                 choices_tuple = ()
-        txt = html.unescape(_TAG_STRIP_RE.sub("", inner_html)).strip()
-        if not txt:
-            continue
         words.append(
             OcrWordBox(
                 text=txt,
@@ -312,9 +317,11 @@ def parse_google_vision_json(doc: dict[str, Any], *, start_page: int = 1) -> lis
     if isinstance(doc.get("fullTextAnnotation"), dict):
         annotations.append(doc["fullTextAnnotation"])
     elif isinstance(doc.get("responses"), list):
-        for resp in doc["responses"]:
-            if isinstance(resp, dict) and isinstance(resp.get("fullTextAnnotation"), dict):
-                annotations.append(resp["fullTextAnnotation"])
+        annotations.extend(
+            resp["fullTextAnnotation"]
+            for resp in doc["responses"]
+            if isinstance(resp, dict) and isinstance(resp.get("fullTextAnnotation"), dict)
+        )
     elif isinstance(doc.get("pages"), list):
         annotations.append(doc)
 
@@ -420,7 +427,7 @@ def extract_witness_text(path: Path) -> str:
         return clean_he(_flatten_json_text(doc))
     if suf == ".pdf":
         try:
-            import pypdf  # type: ignore
+            import pypdf
 
             reader = pypdf.PdfReader(str(path))
             return clean_he("\n".join((p.extract_text() or "") for p in reader.pages))
@@ -464,7 +471,7 @@ class WitnessIndex:
                     self.trigrams[(w0, w1, w2)].append(i)
 
     @classmethod
-    def from_text(cls, text: str, *, label: str = "second_witness") -> "WitnessIndex":
+    def from_text(cls, text: str, *, label: str = "second_witness") -> WitnessIndex:
         return cls([w for w in (text or "").split() if w], label=label)
 
     def locate_best_window(self, seg_norm: list[str]) -> tuple[int, int] | None:
@@ -512,6 +519,13 @@ def load_witness_directory(witness_dir: Path) -> list[WitnessIndex]:
     return out
 
 
+def _word_opcodes(seq_a: list[str], seq_b: list[str]) -> list[tuple[str, int, int, int, int]]:
+    return [
+        (str(op.tag), int(op.src_start), int(op.src_end), int(op.dest_start), int(op.dest_end))
+        for op in Levenshtein.opcodes(seq_a, seq_b)
+    ]
+
+
 def _aligned_window_similarity(opcodes: list[tuple[str, int, int, int, int]], raw_len: int) -> float:
     """Measure similarity over the aligned target span ignoring unaligned leading/trailing window padding."""
     eq_len = sum(i2 - i1 for tag, i1, i2, _j1, _j2 in opcodes if tag == "equal")
@@ -542,8 +556,7 @@ def diff_segment_against_witness(
     ws, we = win
     win_cmp = witness.norm_words[ws:we]
     win_raw = witness.raw_words[ws:we]
-    sm = difflib.SequenceMatcher(None, raw_cmp, win_cmp, autojunk=False)
-    opcodes = sm.get_opcodes()
+    opcodes = _word_opcodes(raw_cmp, win_cmp)
     ratio = _aligned_window_similarity(opcodes, len(raw_cmp))
     if ratio < cfg.min_window_similarity:
         return []
@@ -602,8 +615,7 @@ def align_ocr_words_to_segment(
         return {}
     ws, we = win
     win_cmp = ocr_index.witness_index.norm_words[ws:we]
-    sm = difflib.SequenceMatcher(None, raw_cmp, win_cmp, autojunk=False)
-    opcodes = sm.get_opcodes()
+    opcodes = _word_opcodes(raw_cmp, win_cmp)
     if _aligned_window_similarity(opcodes, len(raw_cmp)) < cfg.min_ocr_align_similarity:
         return {}
 
@@ -782,7 +794,7 @@ def extract_cropped_line_image(
             ly1 = max(ly1, cy1)
 
     try:
-        from PIL import Image  # type: ignore
+        from PIL import Image
     except ImportError:
         log.warning("Pillow (PIL) is not installed; skipping line crop for %s", out_path.name)
         return None

@@ -13,11 +13,10 @@ Preserves:
 from __future__ import annotations
 
 import argparse
-import hashlib
+from contextlib import nullcontext
 import json
 import re
 import shutil
-import sqlite3
 import sys
 from pathlib import Path
 from typing import Any
@@ -32,11 +31,11 @@ import citation_zone_matcher as czm  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import repair_nikud_and_homographs as rnh  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
-import unresolved_sources_store as uss  # noqa: E402
 from smlib.audits_store import load_audits_doc  # noqa: E402
 from smlib.blind import enforce_canary_gate, gate  # noqa: E402
 from smlib.catalog import classify_citation_usage  # noqa: E402
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
+from smlib.io import open_sqlite  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -182,7 +181,6 @@ def _strip_intro_for_quote(
             if len(sw) >= 4 and sw[0] in _PROCLITICS_SET:
                 src_stems.add(sw[1:])
 
-        span_slice_raw = raw_full[tokens[w0]["cs"] : tokens[w1]["ce"]] if raw_full else " ".join(tokens[k]["raw"] for k in range(w0, w1 + 1))
         has_explicit_marker = any(
             mk in raw_full[max(0, cs - 12) : min(len(raw_full), ce + 14)]
             for mk in ('עכ"ל', 'עכ"ד', 'וז"ל', 'ז"ל')
@@ -404,14 +402,14 @@ def repair_segment_editorial_punct(seg: dict[str, Any], seg_cits: list[dict[str,
             nested_starts.append(rp)
         elif txt == "‘" and nested_starts:
             ns = nested_starts.pop()
-            w_hits = [t["w"] for t in tokens if t["ce"] > ns and t["cs"] < rp]
+            w_hits = [int(t["w"]) for t in tokens if int(t["ce"]) > ns and int(t["cs"]) < rp]
             if len(w_hits) >= 2:
                 extra_nested.append([w_hits[0], w_hits[-1]])
         elif txt in ("”", "“"):
             continue
         elif txt == "?":
             # Find owning token index and apply indirect-question veto
-            w_hit = next((t["w"] for t in tokens if t["cs"] <= rp <= t["ce"]), None)
+            w_hit = next((int(t["w"]) for t in tokens if int(t["cs"]) <= rp <= int(t["ce"])), None)
             if w_hit is not None and _should_veto_qmark(raw, tokens, w_hit):
                 is_sub_end = (rp + rl) in sub_end_positions
                 if is_sub_end:
@@ -929,8 +927,7 @@ def main() -> int:
     changed_shard_writes: list[tuple[Path, dict[str, Any]]] = []
     ed_counts = {"segs_with_punct": 0, "total_punct_edits": 0, "segs_split": 0, "total_subs": 0}
     sqlite_p = ROOT / "local_db" / "sefaria.sqlite"
-    nk_con = sqlite3.connect(str(sqlite_p)) if sqlite_p.exists() else None
-    try:
+    with (open_sqlite(sqlite_p, readonly=True) if sqlite_p.exists() else nullcontext(None)) as nk_con:
         for mid, doc in sorted(shard_docs.items()):
             if mid in scoped_mids:
                 kept_vag = [c for c in doc.get("citations", []) if c["citation_id"].startswith("cit-vag-")]
@@ -992,9 +989,6 @@ def main() -> int:
                 hl_changed = ch.annotate_shard_citations(doc) > 0
                 if lic_changed or hl_changed:
                     changed_shard_writes.append((shard_paths[mid], doc))
-    finally:
-        if nk_con is not None:
-            nk_con.close()
 
     # Build updated audits in memory before touching disk
     audits_doc = load_audits_doc(AUDITS_DIR, root=ROOT)

@@ -23,7 +23,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import sqlite3
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -40,6 +39,7 @@ from smlib.blind import gate  # noqa: E402
 from smlib.catalog import SECTION_META_BY_ID  # noqa: E402
 from smlib.corpus_commit import commit_corpus_files, rebuild_sources_index  # noqa: E402
 from smlib.hebrew_text import norm_search_consonants  # noqa: E402
+from smlib.io import open_sqlite  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -69,98 +69,97 @@ def _make_4grams(norm_text: str) -> str:
 def migrate_and_clean_sqlite() -> int:
     """Clean blacklisted rows, insert I Samuel 2:9, and populate segments.he_ref."""
     hrr._load_local_cache(force=True)
-    conn = sqlite3.connect(str(DB_PATH))
-    cur = conn.cursor()
+    with open_sqlite(DB_PATH) as conn:
+        cur = conn.cursor()
 
-    cur.execute(
-        """
-        CREATE TABLE IF NOT EXISTS seg_he_refs (
-            sefaria_ref TEXT PRIMARY KEY,
-            he_ref TEXT NOT NULL
+        cur.execute(
+            """
+            CREATE TABLE IF NOT EXISTS seg_he_refs (
+                sefaria_ref TEXT PRIMARY KEY,
+                he_ref TEXT NOT NULL
+            )
+            """
         )
-        """
-    )
-    cols = {r[1] for r in cur.execute("PRAGMA table_info(segments)").fetchall()}
-    if "he_ref" not in cols:
-        cur.execute("ALTER TABLE segments ADD COLUMN he_ref TEXT NOT NULL DEFAULT ''")
+        cols = {r[1] for r in cur.execute("PRAGMA table_info(segments)").fetchall()}
+        if "he_ref" not in cols:
+            cur.execute("ALTER TABLE segments ADD COLUMN he_ref TEXT NOT NULL DEFAULT ''")
 
-    # 1. Delete non-classical works from segments, FTS, seg_he_refs, and cocitations
-    all_seg_refs = [r[0] for r in cur.execute("SELECT sefaria_ref FROM segments").fetchall()]
-    blacklisted_refs = [r for r in all_seg_refs if hrr.is_non_classical_ref(r)]
-    if blacklisted_refs:
-        for sr in blacklisted_refs:
-            cur.execute("DELETE FROM segments WHERE sefaria_ref=?", (sr,))
-            cur.execute("DELETE FROM segments_fts WHERE sefaria_ref=?", (sr,))
-            cur.execute("DELETE FROM seg_he_refs WHERE sefaria_ref=?", (sr,))
-            cur.execute("DELETE FROM cocitations WHERE anchor_ref=? OR target_ref=?", (sr, sr))
+        # 1. Delete non-classical works from segments, FTS, seg_he_refs, and cocitations
+        all_seg_refs = [r[0] for r in cur.execute("SELECT sefaria_ref FROM segments").fetchall()]
+        blacklisted_refs = [r for r in all_seg_refs if hrr.is_non_classical_ref(r)]
+        if blacklisted_refs:
+            for sr in blacklisted_refs:
+                cur.execute("DELETE FROM segments WHERE sefaria_ref=?", (sr,))
+                cur.execute("DELETE FROM segments_fts WHERE sefaria_ref=?", (sr,))
+                cur.execute("DELETE FROM seg_he_refs WHERE sefaria_ref=?", (sr,))
+                cur.execute("DELETE FROM cocitations WHERE anchor_ref=? OR target_ref=?", (sr, sr))
 
-    # Also scrub any stray blacklisted cocitation edges
-    all_cocites = cur.execute("SELECT anchor_ref, target_ref FROM cocitations").fetchall()
-    bad_edges = [(a, t) for a, t in all_cocites if hrr.is_non_classical_ref(a) or hrr.is_non_classical_ref(t)]
-    if bad_edges:
-        cur.executemany("DELETE FROM cocitations WHERE anchor_ref=? AND target_ref=?", bad_edges)
+        # Also scrub any stray blacklisted cocitation edges
+        all_cocites = cur.execute("SELECT anchor_ref, target_ref FROM cocitations").fetchall()
+        bad_edges = [(a, t) for a, t in all_cocites if hrr.is_non_classical_ref(a) or hrr.is_non_classical_ref(t)]
+        if bad_edges:
+            cur.executemany("DELETE FROM cocitations WHERE anchor_ref=? AND target_ref=?", bad_edges)
 
-    # 2. Ensure I Samuel 2:9 is indexed in segments, segments_fts, and seg_he_refs
-    sam_ref = "I Samuel 2:9"
-    sam_url = "https://www.sefaria.org/I_Samuel_2.9"
-    sam_cons = norm_search_consonants(I_SAMUEL_2_9_TEXT)
-    sam_shingles = _make_4grams(sam_cons)
-    sam_he_ref = "שמואל א ב׳:ט׳"
-    cur.execute(
-        """
-        INSERT OR REPLACE INTO segments
-        (sefaria_ref, sefaria_url, book_he, author_he, category, intellectual_stream,
-         stream_label_he, he_text, he_consonants, word_count, he_ref)
-        VALUES (?,?,?,?,?,?,?,?,?,?,?)
-        """,
-        (
-            sam_ref,
-            sam_url,
-            "שמואל א",
-            "",
-            "tanach",
-            "chazal",
-            "מקרא וחז\"ל",
-            I_SAMUEL_2_9_TEXT,
-            sam_cons,
-            len(sam_cons.split()),
-            sam_he_ref,
-        ),
-    )
-    cur.execute("DELETE FROM segments_fts WHERE sefaria_ref=?", (sam_ref,))
-    cur.execute(
-        "INSERT INTO segments_fts (sefaria_ref, he_consonants, shingles_4gram) VALUES (?,?,?)",
-        (sam_ref, sam_cons, sam_shingles),
-    )
-    cur.execute("INSERT OR REPLACE INTO seg_he_refs (sefaria_ref, he_ref) VALUES (?,?)", (sam_ref, sam_he_ref))
-
-    # 3. Populate clean Hebrew book_he, category, and he_ref across all classical rows
-    rows = cur.execute("SELECT sefaria_ref, book_he, category, he_ref FROM segments").fetchall()
-    seg_updates: list[tuple[str, str, str, str]] = []
-    shr_upserts: list[tuple[str, str]] = []
-
-    for sr, cur_bk_he, cur_cat, cur_he_ref in rows:
-        corp_id, _slug, meta_bk_he, _ord = hrr.resolve_book_meta(sr, cur_cat)
-        new_cat = corp_id
-        new_bk_he = meta_bk_he if hrr.ASCII_ALPHA_RE.search(cur_bk_he) or corp_id in ("midrash_aggadah", "midrash_halacha", "tanach", "bavli") else cur_bk_he
-        new_he_ref = hrr.resolve_hebrew_ref(sr, cur_he_ref, allow_book_fallback=True)
-        if new_bk_he != cur_bk_he or new_cat != cur_cat or new_he_ref != cur_he_ref:
-            seg_updates.append((new_bk_he, new_cat, new_he_ref, sr))
-        shr_upserts.append((sr, new_he_ref))
-
-    if seg_updates:
-        cur.executemany(
-            "UPDATE segments SET book_he=?, category=?, he_ref=? WHERE sefaria_ref=?",
-            seg_updates,
+        # 2. Ensure I Samuel 2:9 is indexed in segments, segments_fts, and seg_he_refs
+        sam_ref = "I Samuel 2:9"
+        sam_url = "https://www.sefaria.org/I_Samuel_2.9"
+        sam_cons = norm_search_consonants(I_SAMUEL_2_9_TEXT)
+        sam_shingles = _make_4grams(sam_cons)
+        sam_he_ref = "שמואל א ב׳:ט׳"
+        cur.execute(
+            """
+            INSERT OR REPLACE INTO segments
+            (sefaria_ref, sefaria_url, book_he, author_he, category, intellectual_stream,
+             stream_label_he, he_text, he_consonants, word_count, he_ref)
+            VALUES (?,?,?,?,?,?,?,?,?,?,?)
+            """,
+            (
+                sam_ref,
+                sam_url,
+                "שמואל א",
+                "",
+                "tanach",
+                "chazal",
+                "מקרא וחז\"ל",
+                I_SAMUEL_2_9_TEXT,
+                sam_cons,
+                len(sam_cons.split()),
+                sam_he_ref,
+            ),
         )
-    cur.executemany("INSERT OR REPLACE INTO seg_he_refs (sefaria_ref, he_ref) VALUES (?,?)", shr_upserts)
-    conn.commit()
+        cur.execute("DELETE FROM segments_fts WHERE sefaria_ref=?", (sam_ref,))
+        cur.execute(
+            "INSERT INTO segments_fts (sefaria_ref, he_consonants, shingles_4gram) VALUES (?,?,?)",
+            (sam_ref, sam_cons, sam_shingles),
+        )
+        cur.execute("INSERT OR REPLACE INTO seg_he_refs (sefaria_ref, he_ref) VALUES (?,?)", (sam_ref, sam_he_ref))
 
-    bad_sqlite = cur.execute("SELECT COUNT(*) FROM segments WHERE he_ref = '' OR book_he = ''").fetchone()[0]
-    total_sqlite = cur.execute("SELECT COUNT(*) FROM segments").fetchone()[0]
-    all_chk = cur.execute("SELECT sefaria_ref, book_he, he_ref FROM segments").fetchall()
-    alpha_err = [r for r in all_chk if hrr.ASCII_ALPHA_RE.search(r[1]) or hrr.ASCII_ALPHA_RE.search(r[2])]
-    conn.close()
+        # 3. Populate clean Hebrew book_he, category, and he_ref across all classical rows
+        rows = cur.execute("SELECT sefaria_ref, book_he, category, he_ref FROM segments").fetchall()
+        seg_updates: list[tuple[str, str, str, str]] = []
+        shr_upserts: list[tuple[str, str]] = []
+
+        for sr, cur_bk_he, cur_cat, cur_he_ref in rows:
+            corp_id, _slug, meta_bk_he, _ord = hrr.resolve_book_meta(sr, cur_cat)
+            new_cat = corp_id
+            new_bk_he = meta_bk_he if hrr.ASCII_ALPHA_RE.search(cur_bk_he) or corp_id in ("midrash_aggadah", "midrash_halacha", "tanach", "bavli") else cur_bk_he
+            new_he_ref = hrr.resolve_hebrew_ref(sr, cur_he_ref, allow_book_fallback=True)
+            if new_bk_he != cur_bk_he or new_cat != cur_cat or new_he_ref != cur_he_ref:
+                seg_updates.append((new_bk_he, new_cat, new_he_ref, sr))
+            shr_upserts.append((sr, new_he_ref))
+
+        if seg_updates:
+            cur.executemany(
+                "UPDATE segments SET book_he=?, category=?, he_ref=? WHERE sefaria_ref=?",
+                seg_updates,
+            )
+        cur.executemany("INSERT OR REPLACE INTO seg_he_refs (sefaria_ref, he_ref) VALUES (?,?)", shr_upserts)
+        conn.commit()
+
+        bad_sqlite = cur.execute("SELECT COUNT(*) FROM segments WHERE he_ref = '' OR book_he = ''").fetchone()[0]
+        total_sqlite = cur.execute("SELECT COUNT(*) FROM segments").fetchone()[0]
+        all_chk = cur.execute("SELECT sefaria_ref, book_he, he_ref FROM segments").fetchall()
+        alpha_err = [r for r in all_chk if hrr.ASCII_ALPHA_RE.search(r[1]) or hrr.ASCII_ALPHA_RE.search(r[2])]
 
     gate(
         bad_sqlite == 0 and not alpha_err,
@@ -180,22 +179,22 @@ def main() -> int:
     hrr._load_local_cache(force=True)
 
     # Fetch replacement rows directly from cleaned SQLite DB
-    conn = sqlite3.connect(str(DB_PATH))
-    repl_data: dict[str, tuple[str, str, str, str, str]] = {}
-    for cid, (new_sref, new_disp_he, new_cat) in NON_CLASSICAL_REPLACEMENTS.items():
-        row = conn.execute(
-            "SELECT sefaria_url, he_text FROM segments WHERE sefaria_ref=?",
-            (new_sref,),
-        ).fetchone()
-        gate(
-            row is not None,
-            "repair_citation_labels",
-            "missing_sqlite_ref",
-            f"Missing replacement ref in SQLite: {new_sref}",
-        )
-        assert row is not None
-        repl_data[cid] = (new_sref, new_disp_he, new_cat, row[0], row[1][:360])
-    conn.close()
+    with open_sqlite(DB_PATH, readonly=True) as conn:
+        repl_data: dict[str, tuple[str, str, str, str, str]] = {}
+        for cid, (new_sref, new_disp_he, new_cat) in NON_CLASSICAL_REPLACEMENTS.items():
+            row = conn.execute(
+                "SELECT sefaria_url, he_text FROM segments WHERE sefaria_ref=?",
+                (new_sref,),
+            ).fetchone()
+            gate(
+                row is not None,
+                "repair_citation_labels",
+                "missing_sqlite_ref",
+                f"Missing replacement ref in SQLite: {new_sref}",
+            )
+            if row is None:
+                raise RuntimeError(f"Unreachable: missing SQLite ref {new_sref}")
+            repl_data[cid] = (new_sref, new_disp_he, new_cat, row[0], row[1][:360])
 
     # Load audits & update the 4 replaced -fts audits
     audits_doc = load_audits_doc(AUDITS_DIR, root=ROOT)
@@ -205,7 +204,8 @@ def main() -> int:
         aid = f"aud-{cid}"
         aud = audits_by_id.get(aid)
         gate(aud is not None, "repair_citation_labels", "missing_audit", f"Missing audit {aid}")
-        assert aud is not None
+        if aud is None:
+            raise RuntimeError(f"Unreachable: missing audit {aid}")
         aud["blind_inputs"]["candidate_sefaria_ref"] = new_sref
         aud["blind_inputs"]["input_payload_sha256"] = hashlib.sha256(f"{cid}:{new_sref}".encode()).hexdigest()
         updated_audits += 1

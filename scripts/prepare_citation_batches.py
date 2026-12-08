@@ -16,9 +16,9 @@ Features:
 from __future__ import annotations
 
 import argparse
+from contextlib import ExitStack
 import json
 import re
-import sqlite3
 import sys
 import time
 from pathlib import Path
@@ -32,7 +32,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 import citation_zone_matcher as czm  # noqa: E402
 from smlib.batching import pack_batches  # noqa: E402
 from smlib.blind import gate  # noqa: E402
-from smlib.io import atomic_write_json  # noqa: E402
+from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
 
 SHARDS_DIR = ROOT / "data" / "maamarim"
 TOC_PATH = ROOT / "data" / "toc.json"
@@ -125,8 +125,9 @@ def main() -> int:
     elif (run_dir / "range_plan.json").exists():
         target_secs = {t["section_id"].lower() for t in json.loads((run_dir / "range_plan.json").read_text(encoding="utf-8")).get("targets", []) if t.get("section_id")}
 
-    conn = sqlite3.connect(str(DB_PATH))
-    db_texts = dict(conn.execute("SELECT sefaria_ref, he_text FROM segments").fetchall())
+    with ExitStack() as stack:
+        conn = stack.enter_context(open_sqlite(DB_PATH, readonly=True))
+        db_texts = dict(conn.execute("SELECT sefaria_ref, he_text FROM segments").fetchall())
 
     # Iterate shards in canonical ToC order so batches follow book structure
     toc = json.loads(TOC_PATH.read_text(encoding="utf-8"))
@@ -270,8 +271,6 @@ def main() -> int:
         )
         if idx_m % 24 == 0 or idx_m == len(ordered_mids):
             print(f"  Scanned {idx_m}/{len(ordered_mids)} maamarim ({time.time() - t0:.1f}s)...")
-
-    conn.close()
 
     # Save segment_tokens_index.json
     atomic_write_json(tokens_index_path, tokens_index, indent=None)

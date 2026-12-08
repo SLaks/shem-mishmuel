@@ -23,7 +23,6 @@ import hashlib
 import json
 import random
 import re
-import sqlite3
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -36,7 +35,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 from smlib.batching import derive_run_seed  # noqa: E402
 from smlib.hebrew_text import DIACRITICS_RE, HTML_TAG_RE, clean_html, strip_diacritics  # noqa: E402
-from smlib.io import atomic_write_json  # noqa: E402
+from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
 
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 MAX_BLIND_BYTES = 42_000
@@ -66,7 +65,6 @@ def main() -> int:
 
     run_dir = Path(args.run_dir)
     pkts = json.loads((run_dir / "deterministic_packets.json").read_text(encoding="utf-8"))
-    pkts_by_id = {p["maamar_id"]: p for p in pkts}
 
     authored_by_id: dict[str, dict[str, Any]] = {}
     auth_dir = run_dir / "authored"
@@ -77,18 +75,17 @@ def main() -> int:
                 if mid:
                     authored_by_id[mid] = it
 
-    conn = sqlite3.connect(str(DB_PATH))
-    db_texts = dict(conn.execute("SELECT sefaria_ref, he_text FROM segments").fetchall())
-    if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments'").fetchone():
-        db_texts.update(dict(conn.execute("SELECT ext_ref, he_text FROM external_segments").fetchall()))
-    if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='shem_mishmuel_corpus'").fetchone():
-        db_texts.update(dict(conn.execute("SELECT unit_ref, he_text FROM shem_mishmuel_corpus").fetchall()))
-    decoy_stream_rows = conn.execute(
-        """SELECT sefaria_ref, he_text FROM segments
-           WHERE word_count BETWEEN 30 AND 140 AND category NOT IN ('tanach', 'bavli')
-             AND intellectual_stream IN ('parshanut_aggadah', 'lomdus_halacha', 'maharal', 'kabbalah_rishonim', 'kotzk_gur_peshischa', 'izhbitz_radzin_lublin', 'classic_chassidus')"""
-    ).fetchall()
-    conn.close()
+    with open_sqlite(DB_PATH, readonly=True) as conn:
+        db_texts = dict(conn.execute("SELECT sefaria_ref, he_text FROM segments").fetchall())
+        if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments'").fetchone():
+            db_texts.update(dict(conn.execute("SELECT ext_ref, he_text FROM external_segments").fetchall()))
+        if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='shem_mishmuel_corpus'").fetchone():
+            db_texts.update(dict(conn.execute("SELECT unit_ref, he_text FROM shem_mishmuel_corpus").fetchall()))
+        decoy_stream_rows = conn.execute(
+            """SELECT sefaria_ref, he_text FROM segments
+               WHERE word_count BETWEEN 30 AND 140 AND category NOT IN ('tanach', 'bavli')
+                 AND intellectual_stream IN ('parshanut_aggadah', 'lomdus_halacha', 'maharal', 'kabbalah_rishonim', 'kotzk_gur_peshischa', 'izhbitz_radzin_lublin', 'classic_chassidus')"""
+        ).fetchall()
 
     det_audits: list[dict[str, Any]] = []
     internal_mapping: dict[str, dict[str, Any]] = {}

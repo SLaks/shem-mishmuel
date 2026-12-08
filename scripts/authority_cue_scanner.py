@@ -11,6 +11,7 @@ and gating every rescued citation through stateless `blind-mashgiach` with negat
 from __future__ import annotations
 
 import argparse
+from contextlib import ExitStack
 import hashlib
 import json
 import random
@@ -36,14 +37,13 @@ import merge_vague_citations as mvc  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 import repair_nikud_and_homographs as rnh  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
-import unresolved_sources_store as uss  # noqa: E402
 from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore  # noqa: E402
 from smlib.audits_store import load_audits_doc  # noqa: E402
 from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
 from smlib.blind import enforce_canary_gate  # noqa: E402
 from smlib.catalog import classify_citation_usage  # noqa: E402
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
-from smlib.io import atomic_write_json  # noqa: E402
+from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -406,7 +406,7 @@ def bootstrap_registry() -> dict[str, Any]:
     non_source_set = set(auth_by_id.get("non_source_selfrefs", {}).get("aliases_he", []))
     discovered_candidates: dict[str, int] = defaultdict(int)
 
-    for _mid, (_sp, doc) in shards.items():
+    for _sp, doc in shards.values():
         segs = {int(s["seg_index"]): s["source_raw"] for s in doc.get("segments", [])}
         for cit in doc.get("citations") or []:
             if cit.get("category") == "tanach" or cit.get("source_text_available") is False:
@@ -753,105 +753,104 @@ def scan_uncovered_cues(
             alias_lookup[_norm_cue(al)] = auth
 
     shards = _load_shard_docs()
-    con = sqlite3.connect(str(SQLITE_PATH))
-    ext_matcher = esr.LocalMultiProviderMatcher()
+    with ExitStack() as stack:
+        con = stack.enter_context(open_sqlite(SQLITE_PATH, readonly=True))
+        ext_matcher = esr.LocalMultiProviderMatcher()
+        stack.callback(ext_matcher.close)
 
-    run_dir.mkdir(parents=True, exist_ok=True)
-    batches_dir = run_dir / "cue_author_batches"
-    batches_dir.mkdir(parents=True, exist_ok=True)
-    for f in batches_dir.glob("*.json"):
-        f.unlink()
+        run_dir.mkdir(parents=True, exist_ok=True)
+        batches_dir = run_dir / "cue_author_batches"
+        batches_dir.mkdir(parents=True, exist_ok=True)
+        for f in batches_dir.glob("*.json"):
+            f.unlink()
 
-    cue_items: list[dict[str, Any]] = []
-    cue_seq = 0
+        cue_items: list[dict[str, Any]] = []
+        cue_seq = 0
 
-    shard_items = sorted(shards.items())
-    for s_pos, (mid, (_sp, doc)) in enumerate(shard_items, 1):
-        if s_pos % 40 == 0 or s_pos == len(shard_items):
-            print(f"  [cue-scan] {s_pos}/{len(shard_items)} shards ({len(cue_items)} uncovered cues so far)", flush=True)
-        cits_by_seg: dict[int, list[dict[str, Any]]] = defaultdict(list)
-        for c in doc.get("citations") or []:
-            cits_by_seg[int(c["seg_index"])].append(c)
+        shard_items = sorted(shards.items())
+        for s_pos, (mid, (_sp, doc)) in enumerate(shard_items, 1):
+            if s_pos % 40 == 0 or s_pos == len(shard_items):
+                print(f"  [cue-scan] {s_pos}/{len(shard_items)} shards ({len(cue_items)} uncovered cues so far)", flush=True)
+            cits_by_seg: dict[int, list[dict[str, Any]]] = defaultdict(list)
+            for c in doc.get("citations") or []:
+                cits_by_seg[int(c["seg_index"])].append(c)
 
-        for seg in doc.get("segments", []):
-            si = int(seg["seg_index"])
-            raw = seg.get("source_raw", "")
-            subs = list((seg.get("editorial") or {}).get("sub_segments") or [])
-            scits = cits_by_seg.get(si, [])
+            for seg in doc.get("segments", []):
+                si = int(seg["seg_index"])
+                raw = seg.get("source_raw", "")
+                subs = list((seg.get("editorial") or {}).get("sub_segments") or [])
+                scits = cits_by_seg.get(si, [])
 
-            # Find all active multi-word (3, 2) and single-word (1) cue matches in this segment
-            raw_toks = [(m.start(), m.end(), m.group(0)) for m in re.finditer(r"\S+", raw)]
-            found_cues: list[tuple[int, int, str, dict[str, Any]]] = []
-            consumed_tok_idxs: set[int] = set()
-            n_rt = len(raw_toks)
-            for i in range(n_rt):
-                if i in consumed_tok_idxs:
-                    continue
-                for span_len in (3, 2, 1):
-                    if i + span_len > n_rt:
+                # Find all active multi-word (3, 2) and single-word (1) cue matches in this segment
+                raw_toks = [(m.start(), m.end(), m.group(0)) for m in re.finditer(r"\S+", raw)]
+                found_cues: list[tuple[int, int, str, dict[str, Any]]] = []
+                consumed_tok_idxs: set[int] = set()
+                n_rt = len(raw_toks)
+                for i in range(n_rt):
+                    if i in consumed_tok_idxs:
                         continue
-                    phrase_norm = " ".join(_norm_cue(raw_toks[i + k][2]) for k in range(span_len))
-                    if not phrase_norm:
+                    for span_len in (3, 2, 1):
+                        if i + span_len > n_rt:
+                            continue
+                        phrase_norm = " ".join(_norm_cue(raw_toks[i + k][2]) for k in range(span_len))
+                        if not phrase_norm:
+                            continue
+                        auth = alias_lookup.get(phrase_norm)
+                        if auth is not None:
+                            ts = raw_toks[i][0]
+                            te = raw_toks[i + span_len - 1][1]
+                            rtok = raw[ts:te]
+                            found_cues.append((ts, te, rtok, auth))
+                            for k in range(span_len):
+                                consumed_tok_idxs.add(i + k)
+                            break
+
+                all_cue_starts = [x[0] for x in found_cues]
+                seen_sub_clauses: set[tuple[int, int]] = set()
+                for cs, ce, rtok, auth in found_cues:
+                    if _norm_cue(rtok) in non_citational_cues:
                         continue
-                    auth = alias_lookup.get(phrase_norm)
-                    if auth is not None:
-                        ts = raw_toks[i][0]
-                        te = raw_toks[i + span_len - 1][1]
-                        rtok = raw[ts:te]
-                        found_cues.append((ts, te, rtok, auth))
-                        for k in range(span_len):
-                            consumed_tok_idxs.add(i + k)
-                        break
+                    if _cue_is_covered(cs, ce, auth["category"], scits, raw):
+                        continue
+                    cl_cs, cl_ce = _extract_clause_span(raw, cs, subs, all_cue_starts)
+                    if (cl_cs // 12, cl_ce // 12) in seen_sub_clauses:
+                        continue
+                    seen_sub_clauses.add((cl_cs // 12, cl_ce // 12))
 
-            all_cue_starts = [x[0] for x in found_cues]
-            seen_sub_clauses: set[tuple[int, int]] = set()
-            for cs, ce, rtok, auth in found_cues:
-                if _norm_cue(rtok) in non_citational_cues:
-                    continue
-                if _cue_is_covered(cs, ce, auth["category"], scits, raw):
-                    continue
-                cl_cs, cl_ce = _extract_clause_span(raw, cs, subs, all_cue_starts)
-                if (cl_cs // 12, cl_ce // 12) in seen_sub_clauses:
-                    continue
-                seen_sub_clauses.add((cl_cs // 12, cl_ce // 12))
-
-                clause_raw = raw[cl_cs:cl_ce]
-                c_toks = [
-                    {"w": idx, "cs": cl_cs + m.start(), "ce": cl_cs + m.end(), "raw": m.group(0)}
-                    for idx, m in enumerate(re.finditer(r"\S+", clause_raw))
-                ]
-                if len(c_toks) < 2:
-                    continue
-                cands = _search_candidates_for_clause(
-                    con,
-                    clause_raw,
-                    auth.get("sefaria_book_prefixes", []),
-                    ext_matcher,
-                    memory_shingles,
-                    allow_dense=use_dense,
-                    auth_alias=rtok,
-                    auth_category=auth["category"],
-                )
-                if rejected_cue_refs:
-                    cands = [c for c in cands if str(c.get("sefaria_ref") or "") not in rejected_cue_refs]
-                cue_seq += 1
-                cue_items.append({
-                    "cue_id": f"cue-{mid}-s{si:02d}-{cue_seq:03d}",
-                    "maamar_id": mid,
-                    "seg_index": si,
-                    "authority_id": auth["authority_id"],
-                    "category": auth["category"],
-                    "cue_token": rtok,
-                    "clause_cs": cl_cs,
-                    "clause_ce": cl_ce,
-                    "clause_he": clause_raw,
-                    "tokens": [[t["w"], t["raw"]] for t in c_toks],
-                    "token_spans": [[t["cs"], t["ce"]] for t in c_toks],
-                    "candidates": cands,
-                })
-
-    ext_matcher.close()
-    con.close()
+                    clause_raw = raw[cl_cs:cl_ce]
+                    c_toks = [
+                        {"w": idx, "cs": cl_cs + m.start(), "ce": cl_cs + m.end(), "raw": m.group(0)}
+                        for idx, m in enumerate(re.finditer(r"\S+", clause_raw))
+                    ]
+                    if len(c_toks) < 2:
+                        continue
+                    cands = _search_candidates_for_clause(
+                        con,
+                        clause_raw,
+                        auth.get("sefaria_book_prefixes", []),
+                        ext_matcher,
+                        memory_shingles,
+                        allow_dense=use_dense,
+                        auth_alias=rtok,
+                        auth_category=auth["category"],
+                    )
+                    if rejected_cue_refs:
+                        cands = [c for c in cands if str(c.get("sefaria_ref") or "") not in rejected_cue_refs]
+                    cue_seq += 1
+                    cue_items.append({
+                        "cue_id": f"cue-{mid}-s{si:02d}-{cue_seq:03d}",
+                        "maamar_id": mid,
+                        "seg_index": si,
+                        "authority_id": auth["authority_id"],
+                        "category": auth["category"],
+                        "cue_token": rtok,
+                        "clause_cs": cl_cs,
+                        "clause_ce": cl_ce,
+                        "clause_he": clause_raw,
+                        "tokens": [[t["w"], t["raw"]] for t in c_toks],
+                        "token_spans": [[t["cs"], t["ce"]] for t in c_toks],
+                        "candidates": cands,
+                    })
 
     # Save inventory with full token spans, and pack slim worker batches <= 41.5 KB
     inv_path = run_dir / "cue_inventory.json"
@@ -889,11 +888,13 @@ def prepare_cue_blind(run_dir: Path, canary_seed: int | None = None) -> int:
             authored[row["cue_id"]] = row
 
     shards = _load_shard_docs()
-    con = sqlite3.connect(str(SQLITE_PATH))
-    cur = con.cursor()
-    ext_matcher = esr.LocalMultiProviderMatcher()
+    with ExitStack() as stack2:
+        con = stack2.enter_context(open_sqlite(SQLITE_PATH, readonly=True))
+        cur = con.cursor()
+        ext_matcher = esr.LocalMultiProviderMatcher()
+        stack2.callback(ext_matcher.close)
 
-    blind_dir = run_dir / "cue_blind_batches"
+        blind_dir = run_dir / "cue_blind_batches"
     blind_dir.mkdir(parents=True, exist_ok=True)
     for f in blind_dir.glob("*.json"):
         f.unlink()
@@ -979,7 +980,7 @@ def prepare_cue_blind(run_dir: Path, canary_seed: int | None = None) -> int:
             "source_anchor": {"char_start": cs, "char_end": ce, "exact_text": ex},
             "citation_mode": dec.get("citation_mode") or "paraphrase",
             "ngram_overlap": round(ov, 3),
-            "payload_hash": hashlib.sha256(f"{bid}:{sref}:{ex}".encode("utf-8")).hexdigest(),
+            "payload_hash": hashlib.sha256(f"{bid}:{sref}:{ex}".encode()).hexdigest(),
         }
         blind_items.append({
             "blind_id": bid,
@@ -1001,7 +1002,7 @@ def prepare_cue_blind(run_dir: Path, canary_seed: int | None = None) -> int:
                     "shem_mishmuel_ref": sm_ref,
                     "candidate_sefaria_ref": dec_ref,
                     "ngram_overlap": 0.02,
-                    "payload_hash": hashlib.sha256(f"{cbid}:{dec_ref}:{ex}".encode("utf-8")).hexdigest(),
+                    "payload_hash": hashlib.sha256(f"{cbid}:{dec_ref}:{ex}".encode()).hexdigest(),
                 }
                 blind_items.append({
                     "blind_id": cbid,
@@ -1009,9 +1010,6 @@ def prepare_cue_blind(run_dir: Path, canary_seed: int | None = None) -> int:
                     "candidate_ref_he": hrr.resolve_hebrew_ref(dec_ref, dec_ref),
                     "candidate_text_he": dec_txt[:560],
                 })
-
-    ext_matcher.close()
-    con.close()
 
     rng.shuffle(blind_items)
     atomic_write_json(run_dir / "cue_blind_key.json", {"blind_items_meta": blind_meta})
@@ -1142,10 +1140,12 @@ def merge_cue_rescan(
     audits_doc = load_audits_doc(AUDITS_DIR, root=ROOT)
     audits_by_id = {a["audit_id"]: a for a in audits_doc["audits"]}
 
-    con = sqlite3.connect(str(SQLITE_PATH))
-    cur = con.cursor()
-    ext_matcher = esr.LocalMultiProviderMatcher()
-    lic_resolver = slr.SourceLicenseResolver()
+    with ExitStack() as stack3:
+        con = stack3.enter_context(open_sqlite(SQLITE_PATH, readonly=True))
+        cur = con.cursor()
+        ext_matcher = esr.LocalMultiProviderMatcher()
+        stack3.callback(ext_matcher.close)
+        lic_resolver = slr.SourceLicenseResolver()
     extra_meta_by_cid: dict[str, dict[str, Any]] = {}
     counts = {"accepted": 0, "external_resolved": 0, "external_circle": 0, "rejected": 0, "non_citational": 0}
 
@@ -1328,7 +1328,7 @@ def merge_cue_rescan(
 
     # 3. Post-merge chain/inner-verse/diyuk/punct/license enrichment across all shards & index rebuild
     used_cit_aids: set[str] = set()
-    for mid, doc in sorted(shard_docs.items()):
+    for _mid, doc in sorted(shard_docs.items()):
         ccb.process_shard_chains_and_diyuk(doc, sqlite_cur=cur, audits_by_id=audits_by_id, lic_resolver=lic_resolver)
         by_seg: dict[int, list[dict[str, Any]]] = defaultdict(list)
         for c in doc.get("citations") or []:
@@ -1339,9 +1339,6 @@ def merge_cue_rescan(
         slr.enrich_shard_licenses(doc, lic_resolver)
         for c in doc.get("citations") or []:
             used_cit_aids.add(c["verification"]["audit_id"])
-
-    ext_matcher.close()
-    con.close()
 
     kept_audits = [
         a for aid, a in sorted(audits_by_id.items())
