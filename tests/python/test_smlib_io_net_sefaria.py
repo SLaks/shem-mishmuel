@@ -43,7 +43,7 @@ class FakeResponse:
     def getcode(self) -> int:
         return self.status
 
-    def __enter__(self) -> "FakeResponse":
+    def __enter__(self) -> FakeResponse:
         return self
 
     def __exit__(self, *exc: Any) -> None:
@@ -175,8 +175,8 @@ class TestLoggingUtils(unittest.TestCase):
         with self.assertLogs(sk.logger, level="WARNING"):
             sk.log_summary()
         rec = sk.flush(stage="index", log_path=self.log_path)
-        self.assertIsNotNone(rec)
-        self.assertEqual(rec["by_reason"], {"bad_json": 3, "missing_he": 1})  # type: ignore[index]
+        assert rec is not None
+        self.assertEqual(rec["by_reason"], {"bad_json": 3, "missing_he": 1})
         self.assertEqual(sk.total, 0)
 
     def test_get_logger_idempotent(self) -> None:
@@ -193,7 +193,9 @@ class TestRetryAfterAndLimiter(unittest.TestCase):
         self.assertIsNone(net.parse_retry_after(None))
         self.assertIsNone(net.parse_retry_after("soon"))
         now = datetime(2026, 1, 1, 12, 0, 0, tzinfo=timezone.utc)
-        self.assertAlmostEqual(net.parse_retry_after("Thu, 01 Jan 2026 12:00:30 GMT", now=now), 30.0)
+        ra = net.parse_retry_after("Thu, 01 Jan 2026 12:00:30 GMT", now=now)
+        assert ra is not None
+        self.assertAlmostEqual(ra, 30.0)
         self.assertEqual(net.parse_retry_after("Thu, 01 Jan 2026 11:00:00 GMT", now=now), 0.0)
 
     def test_token_bucket_burst_then_spacing_per_host(self) -> None:
@@ -367,8 +369,13 @@ class TestSefariaClient(unittest.TestCase):
     def client(self, http: FakeHttp, **kw: Any) -> sc.SefariaClient:
         return sc.SefariaClient(self.cache, http_get=http, **kw)
 
+    def cache_file(self, cl: sc.SefariaClient, ref: str) -> Path:
+        p = cl.cache_path(ref)
+        assert p is not None
+        return p
+
     def read_env(self, cl: sc.SefariaClient, ref: str) -> dict[str, Any]:
-        return json.loads(cl.cache_path(ref).read_text(encoding="utf-8"))  # type: ignore[union-attr]
+        return json.loads(self.cache_file(cl, ref).read_text(encoding="utf-8"))
 
     def test_positive_fetch_writes_envelope_and_serves_from_cache(self) -> None:
         http = FakeHttp([net.HttpResult(200, GEN_OK, False, "", "u")])
@@ -395,7 +402,7 @@ class TestSefariaClient(unittest.TestCase):
         r = cl.get_text_result("Genesis 1:1")
         self.assertIsNone(r.payload)
         self.assertTrue(r.transient)
-        self.assertFalse(cl.cache_path("Genesis 1:1").exists())  # type: ignore[union-attr]
+        self.assertFalse(self.cache_file(cl, "Genesis 1:1").exists())
         self.assertIsNotNone(cl.get_text("Genesis 1:1"))
 
     def test_definitive_404_is_negative_cached(self) -> None:
@@ -447,20 +454,20 @@ class TestSefariaClient(unittest.TestCase):
 
     def test_legacy_raw_v1_cache_is_read_without_network(self) -> None:
         cl = self.client(FakeHttp([]))
-        cl.cache_path("Genesis 1:1").write_text(json.dumps(GEN_OK), encoding="utf-8")  # type: ignore[union-attr]
+        self.cache_file(cl, "Genesis 1:1").write_text(json.dumps(GEN_OK), encoding="utf-8")
         p = cl.get_text("Genesis 1:1")
         self.assertIsNotNone(p)
 
     def test_legacy_http_status_wrapper_is_read(self) -> None:
         cl = self.client(FakeHttp([]))
         wrapped = {"requested_ref": "Genesis 1:1", "http_status": 200, "data": GEN_OK}
-        cl.cache_path("Genesis 1:1").write_text(json.dumps(wrapped), encoding="utf-8")  # type: ignore[union-attr]
+        self.cache_file(cl, "Genesis 1:1").write_text(json.dumps(wrapped), encoding="utf-8")
         self.assertIsNotNone(cl.get_text("Genesis 1:1"))
 
     def test_legacy_error_marker_is_a_miss_and_refetched(self) -> None:
         http = FakeHttp([net.HttpResult(200, GEN_OK, False, "", "u")])
         cl = self.client(http)
-        cl.cache_path("Genesis 1:1").write_text(json.dumps({"error": "empty_or_error", "ref": "Genesis 1:1"}), encoding="utf-8")  # type: ignore[union-attr]
+        self.cache_file(cl, "Genesis 1:1").write_text(json.dumps({"error": "empty_or_error", "ref": "Genesis 1:1"}), encoding="utf-8")
         self.assertIsNotNone(cl.get_text("Genesis 1:1"))
         self.assertEqual(len(http.urls), 1)
         self.assertEqual(self.read_env(cl, "Genesis 1:1")["complete"], True)
@@ -481,7 +488,7 @@ class TestSefariaClient(unittest.TestCase):
     def test_corrupt_cache_file_is_a_miss(self) -> None:
         http = FakeHttp([net.HttpResult(200, GEN_OK, False, "", "u")])
         cl = self.client(http)
-        cl.cache_path("Genesis 1:1").write_text("{not json", encoding="utf-8")  # type: ignore[union-attr]
+        self.cache_file(cl, "Genesis 1:1").write_text("{not json", encoding="utf-8")
         self.assertIsNotNone(cl.get_text("Genesis 1:1"))
 
     def test_empty_ref_raises(self) -> None:

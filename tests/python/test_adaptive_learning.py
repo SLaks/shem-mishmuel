@@ -4,11 +4,13 @@ from __future__ import annotations
 
 from collections import Counter
 import json
+import os
 from pathlib import Path
 import sqlite3
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS_DIR = ROOT / "scripts"
@@ -321,8 +323,9 @@ class TestTypoSelfHealingIntegration(unittest.TestCase):
             (run_dir / "typo_blind_verdicts" / "tbverdict_01.json").write_text(
                 json.dumps([{"bid": "b-can", "v": "accepted"}]), encoding="utf-8"
             )
-            with self.assertRaises(GateError):
-                plc.ingest_typo_run(run_dir, learning_path=lp)
+            with mock.patch.dict(os.environ, {"SM_ISSUES_LOG_PATH": str(tdir / "issues.jsonl")}):
+                with self.assertRaises(GateError):
+                    plc.ingest_typo_run(run_dir, learning_path=lp)
             self.assertFalse(lp.exists())
 
             # Fix canary verdict -> passes gate -> writes lp cleanly

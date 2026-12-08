@@ -995,13 +995,13 @@ def is_exempt_gershayim_token(raw: str, start: int, end: int, norm_tok: str) -> 
     right_ctx = raw[end : min(len(raw), end + 20)]
 
     # 1. Talmud / Zohar folio citations: `(כ"ג:)`, `(מ"ד.)`, `ח"א פ"ח.`
-    if before_1 == "(" and (after_slice.startswith(":)") or after_slice.startswith(".)") or after_slice.startswith(":")):
+    if before_1 == "(" and after_slice.startswith((":)", ".)", ":")):
         if hebrew_numeral_value(norm_tok) is not None:
             return True, "folio"
-    if after_slice.startswith(".)") or after_slice.startswith(":)"):
+    if after_slice.startswith((".)", ":)")):
         if hebrew_numeral_value(norm_tok) is not None and norm_tok != 'נ"א':
             return True, "folio"
-    if after_slice.startswith(".") or after_slice.startswith(":"):
+    if after_slice.startswith((".", ":")):
         if any(marker in left_ctx for marker in ('זוה"ק', 'ח"א', 'ח"ב', 'ח"ג', 'ש"ס', "גמ'")):
             if hebrew_numeral_value(norm_tok) is not None:
                 return True, "folio"
@@ -1370,13 +1370,17 @@ def expand_unambiguous_acronyms_for_search(text: str) -> str:
 
 
 def _run_self_test() -> None:
+    def _check(cond: bool, msg: Any = "") -> None:
+        if not cond:
+            raise AssertionError(str(msg))
+
     tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
     for node in ast.walk(tree):
         if isinstance(node, ast.Dict):
             seen_keys: set[str] = set()
             for k in node.keys:
                 if isinstance(k, ast.Constant) and isinstance(k.value, str):
-                    assert k.value not in seen_keys, f"Duplicate dict key in resolver: {k.value}"
+                    _check(k.value not in seen_keys, f"Duplicate dict key in resolver: {k.value}")
                     seen_keys.add(k.value)
 
     sample = (
@@ -1387,41 +1391,41 @@ def _run_self_test() -> None:
     )
     items = extract_rashei_tevos(sample, maamar_id="self-test", seg_index=1, contextual_overrides={})
     by_abbr = {it["abbr"]: it["expanded_he"] for it in items}
-    assert by_abbr.get('וא"כ') == 'ואם כן', by_abbr
-    assert by_abbr.get('וכ"ז') == 'וכל זה', by_abbr
-    assert by_abbr.get('טו"ר') == 'טוב ורע', by_abbr
-    assert by_abbr.get("ר'") == 'רבי', by_abbr
-    assert by_abbr.get('לעוה"ז') == 'לעולם הזה', by_abbr
-    assert by_abbr.get('בעוה"ז') == 'בעולם הזה', by_abbr
-    assert by_abbr.get('וברש"י') == 'ובפירוש רש"י (רבי שלמה יצחקי)', by_abbr
-    assert by_abbr.get('וברמב"ם') == 'ובדברי הרמב"ם (רבי משה בן מימון)', by_abbr
-    assert by_abbr.get("פ'") == 'פרשת', by_abbr
-    assert by_abbr.get('האר"י') == 'האר"י הקדוש (רבי יצחק לוריא)', by_abbr
-    assert by_abbr.get('ובהאריז"ל') == 'ובדברי האריז"ל (רבי יצחק לוריא ז"ל)', by_abbr
-    assert by_abbr.get('פ"ט') == 'פרק ט׳', by_abbr
-    assert by_abbr.get("מהל'") == 'מהלכות', by_abbr
-    assert by_abbr.get("אפי'") == 'אפילו', by_abbr
-    assert by_abbr.get("וכו'") == 'וכולי', by_abbr
-    assert 'כ"ג' not in by_abbr, f"Folio (כ\"ג:) leaked into {by_abbr}"
-    assert 'מ"ד' not in by_abbr, f"Folio (מ\"ד.) leaked into {by_abbr}"
+    _check(by_abbr.get('וא"כ') == 'ואם כן', by_abbr)
+    _check(by_abbr.get('וכ"ז') == 'וכל זה', by_abbr)
+    _check(by_abbr.get('טו"ר') == 'טוב ורע', by_abbr)
+    _check(by_abbr.get("ר'") == 'רבי', by_abbr)
+    _check(by_abbr.get('לעוה"ז') == 'לעולם הזה', by_abbr)
+    _check(by_abbr.get('בעוה"ז') == 'בעולם הזה', by_abbr)
+    _check(by_abbr.get('וברש"י') == 'ובפירוש רש"י (רבי שלמה יצחקי)', by_abbr)
+    _check(by_abbr.get('וברמב"ם') == 'ובדברי הרמב"ם (רבי משה בן מימון)', by_abbr)
+    _check(by_abbr.get("פ'") == 'פרשת', by_abbr)
+    _check(by_abbr.get('האר"י') == 'האר"י הקדוש (רבי יצחק לוריא)', by_abbr)
+    _check(by_abbr.get('ובהאריז"ל') == 'ובדברי האריז"ל (רבי יצחק לוריא ז"ל)', by_abbr)
+    _check(by_abbr.get('פ"ט') == 'פרק ט׳', by_abbr)
+    _check(by_abbr.get("מהל'") == 'מהלכות', by_abbr)
+    _check(by_abbr.get("אפי'") == 'אפילו', by_abbr)
+    _check(by_abbr.get("וכו'") == 'וכולי', by_abbr)
+    _check('כ"ג' not in by_abbr, f"Folio (כ\"ג:) leaked into {by_abbr}")
+    _check('מ"ד' not in by_abbr, f"Folio (מ\"ד.) leaked into {by_abbr}")
     for it in items:
         ex = it["expanded_he"]
-        assert " / " not in ex, f"Unexpected slash in {it}"
-        assert "לבעולם" not in ex and "האמר רבי" not in ex and "הרבי משה" not in ex, it
-        assert sample[it["char_start"]:it["char_end"]] == it["abbr"], it
+        _check(" / " not in ex, f"Unexpected slash in {it}")
+        _check("לבעולם" not in ex and "האמר רבי" not in ex and "הרבי משה" not in ex, it)
+        _check(sample[it["char_start"]:it["char_end"]] == it["abbr"], it)
 
     extra_cases = (
-        ('התחלקות מלכות ב"ד ובנין ביהמ"ק, אין ב"ד בא עד שיתיאשו, עיברו ב"ד את החודש, '
-         'המד"א ויצא חוטר, בספר יצירה וכבד בנפש זו"נ, בעל ואשירה הם זו"נ דקליפה, ר"ב מפרשיסחא.')
+        'התחלקות מלכות ב"ד ובנין ביהמ"ק, אין ב"ד בא עד שיתיאשו, עיברו ב"ד את החודש, '
+        'המד"א ויצא חוטר, בספר יצירה וכבד בנפש זו"נ, בעל ואשירה הם זו"נ דקליפה, ר"ב מפרשיסחא.'
     )
     extra_items = extract_rashei_tevos(extra_cases, maamar_id="self-test", seg_index=2, contextual_overrides={})
     extra_map = [(it["abbr"], it["expanded_he"]) for it in extra_items]
     bd_exps = [exp for abbr, exp in extra_map if abbr == 'ב"ד']
-    assert bd_exps == ['בית דוד', 'בן דוד', 'בית דין'], bd_exps
+    _check(bd_exps == ['בית דוד', 'בן דוד', 'בית דין'], bd_exps)
     zun_exps = [exp for abbr, exp in extra_map if abbr == 'זו"נ']
-    assert zun_exps == ['זכר ונקבה', 'זעיר אנפין ונוקבא'], zun_exps
-    assert ('המד"א', 'הדא מה דאת אמר (זהו שנאמר בפסוק)') in extra_map, extra_map
-    assert ('ר"ב', 'רבי שמחה בונם מפרשיסחא') in extra_map, extra_map
+    _check(zun_exps == ['זכר ונקבה', 'זעיר אנפין ונוקבא'], zun_exps)
+    _check(('המד"א', 'הדא מה דאת אמר (זהו שנאמר בפסוק)') in extra_map, extra_map)
+    _check(('ר"ב', 'רבי שמחה בונם מפרשיסחא') in extra_map, extra_map)
 
     print("rashei_tevos_resolver self-test PASSED (all assertions green).")
 

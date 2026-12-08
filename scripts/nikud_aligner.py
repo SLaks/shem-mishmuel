@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from smlib import hebrew_text as ht
+from smlib.blind import gate
 
 HEBREW_LETTER_RE = ht.HEBREW_LETTER_RE
 # Legacy class (deletes maqaf/paseq/sof-pasuq/nun-hafukha). Kept only as a public name for
@@ -232,7 +233,7 @@ def matches_printer_vowels(raw_token: str, candidate: str) -> bool:
     c_cl = cluster_hebrew(candidate)
     if len(r_cl) != len(c_cl):
         return False
-    for (rc, rm), (cc, cm) in zip(r_cl, c_cl):
+    for (rc, rm), (cc, cm) in zip(r_cl, c_cl, strict=True):
         if rc != cc:
             return False
         if rm:
@@ -312,7 +313,7 @@ def project_nikud_onto_raw(raw_token: str, pointed_token: str) -> str | None:
     r_chars = [c for c, _ in r_cl]
     # Fast exact path
     if r_chars == [c for c, _ in p_cl]:
-        exact_cl = _sanitize_double_vowels([(rc, pm if pm else rm) for (rc, rm), (_, pm) in zip(r_cl, p_cl)])
+        exact_cl = _sanitize_double_vowels([(rc, pm if pm else rm) for (rc, rm), (_, pm) in zip(r_cl, p_cl, strict=True)])
         cand = "".join(rc + mk for rc, mk in exact_cl)
         if has_vowel(cand) and strip_nikud(cand) == strip_nikud(raw_token) and matches_printer_vowels(raw_token, cand):
             return cand
@@ -408,7 +409,14 @@ def project_nikud_onto_raw(raw_token: str, pointed_token: str) -> str | None:
     ci, cj = n, m
     while ci > 0 or cj > 0:
         b = back[ci][cj]
-        assert b is not None
+        if b is None:
+            gate(
+                False,
+                "nikud_aligner",
+                "dp_backpointer_missing",
+                "Missing DP backpointer on reachable state",
+            )
+            raise RuntimeError("Missing DP backpointer on reachable state")
         pi, pj, op, payload = b
         steps.append((pi, op, payload))
         ci, cj = pi, pj
@@ -647,7 +655,7 @@ def apply_dicta_response_to_raw(
 
     out_pieces: list[str] = []
     pos = 0
-    for (rs, re_end, rtok, _, is_g), span_items in zip(recs, aligned_groups):
+    for (rs, re_end, rtok, _, is_g), span_items in zip(recs, aligned_groups, strict=True):
         out_pieces.append(raw_text[pos:rs])
         pos = re_end
         if should_skip_token_nikud(rtok):
@@ -674,6 +682,11 @@ def apply_dicta_response_to_raw(
     return cand if strip_nikud(cand) == strip_nikud(raw_text) else raw_text
 
 
+def _check(cond: bool, msg: Any = "") -> None:
+    if not cond:
+        raise AssertionError(str(msg))
+
+
 def _run_self_test() -> int:
     tests = [
         ("רוגזו", "רׇגְזוֹ", "רוֹגְזוֹ"),
@@ -695,33 +708,33 @@ def _run_self_test() -> int:
     ]
     for raw, pointed, expected in tests:
         got = project_nikud_onto_raw(raw, pointed)
-        assert got == expected, f"Mismatch for ({raw!r}, {pointed!r}): got {got!r}, want {expected!r}"
-    assert should_skip_token_nikud("(יח:)") is True
+        _check(got == expected, f"Mismatch for ({raw!r}, {pointed!r}): got {got!r}, want {expected!r}")
+    _check(should_skip_token_nikud("(יח:)") is True, "should_skip_token_nikud")
 
     # Printer vowel guard must reject wrong homograph option
-    assert project_nikud_onto_raw("בהֵלך", "בִּהֶלְךָ") is None
-    assert project_nikud_onto_raw("לעֵד,", "לְעַד,") is None
+    _check(project_nikud_onto_raw("בהֵלך", "בִּהֶלְךָ") is None, "printer vowel guard 1")
+    _check(project_nikud_onto_raw("לעֵד,", "לְעַד,") is None, "printer vowel guard 2")
 
     # Geresh expand & retruncate tests
-    assert expand_geresh_for_hint("בחי'") == ("בחינת", True)
-    assert expand_geresh_for_hint("אפי'") == ("אפילו", True)
-    assert expand_geresh_for_hint("הי'") == ("היה", True)
-    assert expand_geresh_for_hint("ה'") == ("ה'", False)
-    assert expand_geresh_for_hint("הפי'") == ("הפי'", False)
-    assert retruncate_pointed_geresh("בחי'", "בְּחִינַת") == "בְּחִי'"
-    assert retruncate_pointed_geresh("אפי'", "אֲפִילּוּ") == "אֲפִי'"
-    assert retruncate_pointed_geresh("הי'", "הָיָה") == "הָיָ'"
-    assert retruncate_pointed_geresh("שיהי'", "שֶׁיִּהְיֶה") == "שֶׁיִּהְיֶ'"
-    assert retruncate_pointed_geresh("ראי'", "רְאָיָה") == "רְאָיָ'"
+    _check(expand_geresh_for_hint("בחי'") == ("בחינת", True), "expand בחי'")
+    _check(expand_geresh_for_hint("אפי'") == ("אפילו", True), "expand אפי'")
+    _check(expand_geresh_for_hint("הי'") == ("היה", True), "expand הי'")
+    _check(expand_geresh_for_hint("ה'") == ("ה'", False), "expand ה'")
+    _check(expand_geresh_for_hint("הפי'") == ("הפי'", False), "expand הפי'")
+    _check(retruncate_pointed_geresh("בחי'", "בְּחִינַת") == "בְּחִי'", "retruncate בחי'")
+    _check(retruncate_pointed_geresh("אפי'", "אֲפִילּוּ") == "אֲפִי'", "retruncate אפי'")
+    _check(retruncate_pointed_geresh("הי'", "הָיָה") == "הָיָ'", "retruncate הי'")
+    _check(retruncate_pointed_geresh("שיהי'", "שֶׁיִּהְיֶה") == "שֶׁיִּהְיֶ'", "retruncate שיהי'")
+    _check(retruncate_pointed_geresh("ראי'", "רְאָיָה") == "רְאָיָ'", "retruncate ראי'")
 
     # Maqaf separation, dual -ayim sanitization, Masoretic dechiq preservation, proclitic root projection
-    assert clean_sefaria_for_alignment("אֶת־דִּבָּתָם רָעָה").split() == ["אֶת", "דִּבָּתָם", "רָעָה"]
-    assert project_nikud_onto_raw("מירושלים", "מִירוּשָׁלִָם") == "מִירוּשָׁלַיִם"
-    assert project_nikud_onto_raw("מירושלים", "מִירוּשָׁלִָים") == "מִירוּשָׁלַיִם"
-    assert project_nikud_onto_raw("ראש", "רֹּאשׁ") == "רֹּאשׁ"
-    assert project_proclitic_root_nikud("שהפירו", "הֵפֵרוּ") == "שֶׁהֵפֵירוּ"
-    assert project_proclitic_root_nikud("ששתל", "שָׁתַל") == "שֶׁשָּׁתַל"
-    assert project_proclitic_root_nikud("ונפזר", "נְפַזֵּר") == "וּנְפַזֵּר"
+    _check(clean_sefaria_for_alignment("אֶת־דִּבָּתָם רָעָה").split() == ["אֶת", "דִּבָּתָם", "רָעָה"], "clean_sefaria maqaf")
+    _check(project_nikud_onto_raw("מירושלים", "מִירוּשָׁלִָם") == "מִירוּשָׁלַיִם", "yerushalayim 1")
+    _check(project_nikud_onto_raw("מירושלים", "מִירוּשָׁלִָים") == "מִירוּשָׁלַיִם", "yerushalayim 2")
+    _check(project_nikud_onto_raw("ראש", "רֹּאשׁ") == "רֹּאשׁ", "rosh dechiq")
+    _check(project_proclitic_root_nikud("שהפירו", "הֵפֵרוּ") == "שֶׁהֵפֵירוּ", "proclitic שהפירו")
+    _check(project_proclitic_root_nikud("ששתל", "שָׁתַל") == "שֶׁשָּׁתַל", "proclitic ששתל")
+    _check(project_proclitic_root_nikud("ונפזר", "נְפַזֵּר") == "וּנְפַזֵּר", "proclitic ונפזר")
     print("nikud_aligner self-test PASSED (all assertions green).")
     return 0
 

@@ -13,20 +13,22 @@ Single source of truth for Hebrew diacritic/punctuation sanitization:
 - `clean_he(s: str | None) -> str` (normalizes HTML, NBSP, zero-width controls while preserving *maqaf* and nikud)
 
 ## `smlib.io`
-Crash-safe and Windows lock-tolerant file I/O:
+Crash-safe, fast-serialized JSON, SQLite lifecycle, and Windows lock-tolerant file I/O:
 - `atomic_replace_file(src: str | os.PathLike[str], dst: str | os.PathLike[str], *, retries: int = 8, base_delay: float = 0.04) -> None`: retries `os.replace` on Windows `PermissionError` (`winerror in (5, 32)`).
 - `atomic_write_text(path, content, *, encoding="utf-8", retries=8) -> Path`: writes temp sibling in destination directory, flushes, swaps via `atomic_replace_file`, cleans temp on error.
-- `atomic_write_json(path, obj, *, ensure_ascii=False, indent=2, sort_keys=False, trailing_newline=False, retries=8) -> Path`: serializes in memory first so unserializable data never touches disk.
+- `atomic_write_json(path, obj, *, ensure_ascii=False, indent=2, sort_keys=False, trailing_newline=False, retries=8, pre_serialized=None) -> Path`: uses `orjson` fast compact dumps when `indent is None` and `ensure_ascii=False` (stdlib `json` fallback), serializing in memory before touching disk.
+- `fast_loads(raw: str | bytes) -> Any`: parses JSON via `orjson` when installed, falling back cleanly to stdlib `json.loads`.
+- `open_sqlite(path, *, timeout=30.0, busy_timeout_ms=5000, readonly=False) -> Generator[sqlite3.Connection, None, None]`: context manager that configures `PRAGMA busy_timeout`, supports read-only URI opens (`?mode=ro`), and always closes connections in `finally` (unlike `with sqlite3.connect(...)`, which only commits/rolls back).
 
 ## `smlib.logging_utils`
 Structured logging and auditability:
 - `DEFAULT_ISSUES_PATH = ROOT / "local_db" / "logs" / "pipeline_issues.jsonl"`
 - `get_logger(name: str) -> logging.Logger`: single idempotent stderr handler honoring `SM_LOG_LEVEL`.
-- `record_pipeline_issue(stage: str, code: str, message: str, *, log_path=None, **extra) -> dict[str, Any]`: thread-safe JSONL append with UTC timestamp.
+- `record_pipeline_issue(stage: str, code: str, message: str, *, log_path=None, **extra) -> dict[str, Any]`: thread-safe JSONL append with UTC timestamp; honors `SM_ISSUES_LOG_PATH` env override when `log_path is None` (used for test isolation).
 - `SkipCounter(name: str, *, logger=None, max_examples=5)`: accumulates skipped-item counts (`add(reason, example=..., n=1)`), summarizes with `log_summary()`, and records to JSONL via `flush(stage, code=..., log_path=...)`.
 
 ## `smlib.net`
-Resilient stdlib HTTP client and per-host token bucket:
+Resilient HTTP client (`httpx.Client` connection pooling in production, auto-falling back to `urllib.request.urlopen` when monkeypatched in tests) and per-host token bucket:
 - `HttpResult(status, data, transient, error="", url="")` with `@property ok -> bool` (`200 <= status < 300 and not error`) and `@property definitive_failure -> bool` (`not transient and 400 <= status < 500`).
 - `HostRateLimiter(rate_per_sec=2.0, burst=4, per_host=None, clock=time.monotonic, sleep=time.sleep)`: thread-safe `.acquire(url_or_host)`.
 - `parse_retry_after(value, *, now=None) -> float | None`
@@ -54,7 +56,7 @@ Single source of truth for corpus taxonomy and ordering:
 Non-`assert` verification gates (enforced even under `python -O`):
 - `GateError(RuntimeError)` with `.stage`, `.code`, `.message`, `.details`.
 - `gate(condition: bool, stage: str, code: str, message: str, *, log_path=None, **extra) -> None`: logs via `record_pipeline_issue` and raises `GateError` if False.
-- `enforce_canary_gate(total_decoys, false_accepts, *, max_rate=0.03, stage="blind", log_path=None) -> float`
+- `enforce_canary_gate(total_decoys, false_accepts, *, max_rate=0.03, min_decoys=0, stage="blind", log_path=None) -> float`: verifies false-accept rate `< max_rate` and (when `min_decoys > 0`) `total_decoys >= min_decoys` (`missing_canary_decoys` gate error if zero decoys bypass verification).
 - `load_verdicts_deterministic(verdict_dir, *, pattern="*.json", dedupe_by_id=True) -> list[dict]`: loads `non_retry` sorted first, then `retry` overrides.
 - `load_verdicts_map(verdict_dir, *, pattern="*.json") -> dict[str, dict]`
 - `inject_canary_decoys(real_items, sampler, *, run_id, stage="blind", ratio=0.06, min_decoys=4, shuffle=True) -> tuple[list[T], int]`
@@ -136,3 +138,10 @@ Non-`assert` verification gates (enforced even under `python -O`):
 - `AdaptiveLearningStore.load(path=None)` / `.save()`: atomic JSON persistence with corruption recovery, per-run idempotency (`has_applied_run`, `mark_run_applied`), hysteresis promotion/auto-demotion (`record_observation`, `get_active_set`, `get_active_payloads`), immutable human overrides (`pin`, `revoke`), and channel precision/drift tracking (`record_channel_metric`, `detect_channel_drift`, `summary_report`).
 - `record_typo_run_feedback(...)`: records Stage 1 + Stage 2 typo/nikud outcomes strictly post-Canary while skipping `is_canary` / `tid.startswith("canary")` decoys and respecting `protected_geresh`.
 - **Unit-test isolation**: Always pass an explicit temp `learning_path` or `use_learning=False` in offline tests; production write hooks run only when operating on real repo data after `enforce_canary_gate` passes.
+
+---
+
+## `smlib.watchdog`
+Hang-detection heartbeats, slow-item warnings, and hard stage/item deadlines:
+- `WatchdogTimeoutError(RuntimeError)` with `.stage`, `.item_id`, `.elapsed_s`.
+- `ProgressWatchdog(stage, total=None, *, heartbeat_s=15.0, warn_item_s=15.0, max_item_s=None, max_stage_s=None, logger=None)`: tracks stage start and per-item timing (`start_item`, `finish_item`, `tick`, `check_stage_deadline`) with non-TTY heartbeat flushes.

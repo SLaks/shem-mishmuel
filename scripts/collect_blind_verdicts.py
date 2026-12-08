@@ -228,9 +228,9 @@ def collect_verdicts(
             if step.get("tool_calls"):
                 _collect_strings_from_obj(step["tool_calls"], text_blobs)
 
-            for blob in text_blobs:
-                for vid, obj in extract_verdicts_from_text(blob, kind):
-                    verdicts_by_id[vid] = obj
+            verdicts_by_id.update(
+                {vid: obj for blob in text_blobs for vid, obj in extract_verdicts_from_text(blob, kind)}
+            )
 
     expected_ids: set[str] | None = _load_expected_ids(key_path) if key_path else None
     if expected_ids is not None:
@@ -352,13 +352,17 @@ def run_self_test() -> int:
             batches_dir=batches_dir,
             prefix="pbverdict",
         )
-        assert stats["collected"] == 3 and stats["expected"] == 3, stats
-        assert not stats["missing_ids"], stats
+        def _check(cond: bool, msg: Any = "") -> None:
+            if not cond:
+                raise AssertionError(str(msg))
+
+        _check(stats["collected"] == 3 and stats["expected"] == 3, stats)
+        _check(not stats["missing_ids"], stats)
         f1 = json.loads((out_dir / "pbverdict_01.json").read_text(encoding="utf-8"))
         f2 = json.loads((out_dir / "pbverdict_02.json").read_text(encoding="utf-8"))
-        assert len(f1) == 2 and f1[0]["scores"]["total"] == 9, f1  # retry superseded step 1
-        assert len(f2) == 1 and f2[0]["id"] == "pb-0002", f2
-        assert not (out_dir / "pbverdict_extra.json").exists()
+        _check(len(f1) == 2 and f1[0]["scores"]["total"] == 9, f1)  # retry superseded step 1
+        _check(len(f2) == 1 and f2[0]["id"] == "pb-0002", f2)
+        _check(not (out_dir / "pbverdict_extra.json").exists(), "unexpected extra verdict file")
     print("collect_blind_verdicts.py self-test PASSED!")
     return 0
 

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 import sys
 import tempfile
@@ -307,7 +308,10 @@ class TestValidatorsCanaryAndOralSchema(unittest.TestCase):
                 ),
                 encoding="utf-8",
             )
-            with self.assertRaises(GateError):
+            with (
+                mock.patch.dict(os.environ, {"SM_ISSUES_LOG_PATH": str(Path(tmp) / "issues.jsonl")}),
+                self.assertRaises(GateError),
+            ):
                 ruc.mode_commit_overrides(run_dir, ruc.DEFAULT_HUNTER_CONFIG)
 
             # Now test confirmed_oral_tradition round-trip & schema validation

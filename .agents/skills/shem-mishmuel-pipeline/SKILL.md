@@ -120,7 +120,7 @@ uv run python scripts/parallel_retriever.py --run-dir local_db/runs/<run_id> --p
 uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage parallel-blind --run-dir local_db/runs/<run_id>
 uv run python scripts/parallel_retriever.py --run-dir local_db/runs/<run_id> --merge
 ```
-Canary Decoy false-accept rate MUST remain strictly `< 3%` on both Stage 1 and Stage 2 or merge aborts. *(If running Option B strictly read-only `blind-mashgiach`, extract verdicts from transcript via `uv run python scripts/collect_blind_verdicts.py --transcript <transcript.jsonl> --out-dir <verdicts_dir> --kind parallel_blind --key <key.json> --batches-dir <batches_dir> --prefix pbverdict`.)*
+Canary Decoy false-accept rate MUST remain strictly `< 3%` (and non-empty stages must satisfy `min_decoys > 0`) on both Stage 1 and Stage 2 or merge aborts. *(If running Option B strictly read-only `blind-mashgiach`, extract verdicts from transcript via `uv run python scripts/collect_blind_verdicts.py --transcript <transcript.jsonl> --out-dir <verdicts_dir> --kind parallel_blind --key <key.json> --batches-dir <batches_dir> --prefix pbverdict`.)*
 
 ### Step 6: Incremental Merge (`assemble_and_merge.py`) & Post-Merge Steps (6B & 6C)
 ```powershell
@@ -176,5 +176,5 @@ uv run python scripts/verify_docs.py
 ```
 
 ## Engineering Fixes Knowledge Base & Python Development Standards
-- Before modifying Python scripts, validators, retrievers, or tests, follow `.agents/skills/shem-mishmuel-python-dev/SKILL.md` ([Python Dev Guide](../shem-mishmuel-python-dev/SKILL.md)), use `scripts/smlib/` primitives, pass explicit `--run-dir` on all run-scoped CLIs, and run both `uv run python -m unittest discover -s tests/python` and `uv run python -O -m unittest discover -s tests/python`.
+- Before modifying Python scripts, validators, retrievers, or tests, follow `.agents/skills/shem-mishmuel-python-dev/SKILL.md` ([Python Dev Guide](../shem-mishmuel-python-dev/SKILL.md)), use `scripts/smlib/` primitives (`open_sqlite`, `SkipCounter`, `gate`), pass explicit `--run-dir` on all run-scoped CLIs, and run `uv run ruff check`, `uv run ty check`, `uv run pytest -n auto`, and both `unittest` + `python -O -m unittest discover -s tests/python`.
 - Consult `docs/engineering-fixes/INDEX.md` ([Engineering Fixes Index](../../../../docs/engineering-fixes/INDEX.md)) for architectural decisions and regression safeguards.

@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS_DIR = ROOT / "scripts"
@@ -197,35 +198,35 @@ class TestCitationHighlighter(unittest.TestCase):
     def test_find_diyuk_span_upgrades(self) -> None:
         gen_ex = "וַיְכֻלּ֛וּ הַשָּׁמַ֥יִם וְהָאָ֖רֶץ וְכׇל־צְבָאָֽם׃"
         d1 = ch.find_diyuk_span(gen_ex, "ויכלו מלשון התכללות")
-        self.assertIsNotNone(d1)
+        assert d1 is not None
         self.assertEqual(gen_ex[d1[0] : d1[1]], "וַיְכֻלּ֛וּ")
 
         rashi_ex = "מעמק חברון. וַהֲלֹא חֶבְרוֹן בָּהָר, אֶלָּא מֵעֵצָה עֲמֻקָּה שֶׁל אוֹתוֹ צַדִּיק"
         d2 = ch.find_diyuk_span(rashi_ex, "לשון עצה העמוקה")
-        self.assertIsNotNone(d2)
+        assert d2 is not None
         self.assertEqual(rashi_ex[d2[0] : d2[1]], "מֵעֵצָה עֲמֻקָּה")
 
         sof_ex = "וכל שמונת ימי חנוכה הנרות האלו קודש ואין לנו רשות להשתמש בהן"
         d3 = ch.find_diyuk_span(sof_ex, "קודש ולא קדושים")
-        self.assertIsNotNone(d3)
+        assert d3 is not None
         self.assertEqual(sof_ex[d3[0] : d3[1]], "קודש")
 
         sa_ex = 'בכ"ה בכסליו (מתחילים) שמונת ימי חנוכה ואסורים בהספד ותענית'
         d4 = ch.find_diyuk_span(sa_ex, "תוספת תיבת מתחילין")
-        self.assertIsNotNone(d4)
+        assert d4 is not None
         self.assertEqual(sa_ex[d4[0] : d4[1]], "מתחילים")
 
         # Word boundary must prevent matching 'נס' inside 'נכנס', while catching standalone 'נֵ֔ס' after maqaf
         isa_ex = "נִכְנַס אֶל הָעִיר וְעַל הַר־נִשְׁפֶּה שְֽׂאוּ־נֵ֔ס הָרִ֥ימוּ ק֖וֹל"
         d5 = ch.find_diyuk_span(isa_ex, "נס לשון הגבהה")
-        self.assertIsNotNone(d5)
+        assert d5 is not None
         self.assertEqual(isa_ex[d5[0] : d5[1]], "נֵ֔ס")
 
         # Proximity preference when diyuk word appears multiple times
         dup_ex = "וְאָמַר לוֹ זֶה נֵס רִאשׁוֹן... וּמִפְּנֵי מָה כָּתַב נֵס שֵׁנִי כְּדֵי לְהוֹדִיעַ עִקַּר הַנֵּס"
         q_sp = [[dup_ex.index("כְּדֵי"), dup_ex.index("הַנֵּס") + 6]]
         d6 = ch.find_diyuk_span(dup_ex, "נס לשון", quote_spans=q_sp)
-        self.assertIsNotNone(d6)
+        assert d6 is not None
         self.assertGreater(d6[0], dup_ex.index("כְּדֵי") - 1)
 
     def test_overrides_fingerprint_and_validation(self) -> None:
@@ -252,7 +253,8 @@ class TestCitationHighlighter(unittest.TestCase):
         self.assertTrue(any("whole_excerpt_coverage" in e for e in errs_all))
 
         # Stale fingerprint ignored on annotate_citation; matching fingerprint applied
-        cit = {
+        diyuk_check: dict[str, Any] = {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": False}
+        cit: dict[str, Any] = {
             "citation_id": "cit-ov-1",
             "seg_index": 1,
             "source_anchor": {"char_start": 0, "char_end": 18, "exact_text": 'פירש"י מעצה עמוקה'},
@@ -266,7 +268,7 @@ class TestCitationHighlighter(unittest.TestCase):
             "source_text_available": True,
             "source_provider": "sefaria",
             "source_license": "Public Domain",
-            "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": False},
+            "diyuk_check": diyuk_check,
             "verification": {"status": "verified_paraphrase", "method": "context_free_verifier_agent", "confidence": 0.9, "audit_id": "aud-1"},
         }
         stale_ov = {"entries": {"test-maamar-01::cit-ov-1::0": {"excerpt_sha256": "000000000000", "quote_substrings": [sub]}}}
@@ -312,7 +314,7 @@ class TestCitationHighlighter(unittest.TestCase):
                 "הִנֵּה מְפֹרָשׁ בַּמִּדְרָשׁ רַבָּה שֶׁבְּשָׁעָה שֶׁהַצַּדִּיק מִתְעוֹרֵר לַעֲבוֹדַת הַבּוֹרֵא "
                 "בִּמְסִירַת נֶפֶשׁ גְּמוּרָה נִמְשָׁךְ אוֹר עֶלְיוֹן לְכָל הָעוֹלָמוֹת וּמְאִירִים הַדְּרָכִים."
             )
-            cit = {
+            cit: dict[str, Any] = {
                 "citation_id": "cit-p-1",
                 "seg_index": 1,
                 "source_anchor": {"char_start": 68, "char_end": 91, "exact_text": "שאין סומא מוליד סומא"},

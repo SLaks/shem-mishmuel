@@ -8,14 +8,14 @@ Deterministic Unit Test Suite for Topic Matching, Citation Chains,
 
 from __future__ import annotations
 
-import json
 import sqlite3
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from typing import Any
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
@@ -55,8 +55,8 @@ class TestTopicMatchingUpgrades(unittest.TestCase):
         self.assertFalse(ftr.verify_fetched_ref_matches_requested("Zohar 2:85a", bad))
         self.assertTrue(ftr.verify_fetched_ref_matches_requested("Zohar 2:85a", good))
 
-        bad_comm = {"indexTitle": "Tosafot on Pesachim", "he": ["אומר ר\"י"]}
-        good_comm = {"indexTitle": "Tosafot on Shabbat", "he": ["אומר ר\"י"]}
+        bad_comm = {"indexTitle": "Tosafot on Pesachim", "he": ['אומר ר"י']}
+        good_comm = {"indexTitle": "Tosafot on Shabbat", "he": ['אומר ר"י']}
         self.assertFalse(ftr.verify_fetched_ref_matches_requested("Tosafot on Shabbat 22a", bad_comm))
         self.assertTrue(ftr.verify_fetched_ref_matches_requested("Tosafot on Shabbat 22a", good_comm))
 
@@ -97,7 +97,7 @@ class TestTopicMatchingUpgrades(unittest.TestCase):
 
     def test_citation_chain_builder_dedup_and_unavailable_intermediaries(self) -> None:
         raw_seg = (
-            "כמו שכתב אבני נזר וז\"ל והנה ויאמר יצחק אל יעקב גשה נא ואמשך בני. "
+            'כמו שכתב אבני נזר וז"ל והנה ויאמר יצחק אל יעקב גשה נא ואמשך בני. '
             "וזו מובא בזוהר בפה א וגם בסוף הדבור בזוהר בפה א יש לומר בזה דווקא גשה נא."
         )
         i_av = raw_seg.index("אבני נזר")
@@ -106,78 +106,84 @@ class TestTopicMatchingUpgrades(unittest.TestCase):
         i_z2 = raw_seg.rindex("בזוהר בפה א")
         i_diyuk = raw_seg.index("דווקא גשה נא")
 
-        shard = {
+        shard_cits: list[dict[str, Any]] = [
+            {
+                "citation_id": "cit-t-01",
+                "seg_index": 1,
+                "source_anchor": {
+                    "char_start": i_av,
+                    "char_end": i_verse + len("ויאמר יצחק אל יעקב גשה נא ואמשך בני"),
+                    "exact_text": raw_seg[i_av : i_verse + len("ויאמר יצחק אל יעקב גשה נא ואמשך בני")],
+                },
+                "category": "acharonim_chassidus",
+                "usage_role": "proof_text",
+                "display_ref_he": "אבני נזר",
+                "sefaria_ref": "External:אבני נזר",
+                "sefaria_url": "",
+                "canonical_excerpt_he": "",
+                "source_text_available": False,
+                "source_provider": "unavailable",
+                "unresolved_source_id": "unres-cit-t-01",
+            },
+            {
+                "citation_id": "cit-t-02",
+                "seg_index": 1,
+                "source_anchor": {"char_start": i_verse, "char_end": i_verse + len("ויאמר יצחק"), "exact_text": "ויאמר יצחק"},
+                "category": "tanach",
+                "usage_role": "diyuk_wording",
+                "display_ref_he": "בראשית כ״ז:כ״א",
+                "sefaria_ref": "Genesis 27:21",
+                "sefaria_url": "https://www.sefaria.org/Genesis.27.21",
+                "canonical_excerpt_he": "ויאמר יצחק אל יעקב גשה נא ואמשך בני",
+                "source_text_available": True,
+                "source_provider": "sefaria",
+            },
+            {
+                "citation_id": "cit-t-03",
+                "seg_index": 1,
+                "source_anchor": {"char_start": i_z1, "char_end": i_z1 + len("בזוהר בפה א"), "exact_text": "בזוהר בפה א"},
+                "category": "zohar_kabbalah",
+                "usage_role": "supporting_illustration",
+                "display_ref_he": "זוהר ח״ב פ״ה ע״א",
+                "sefaria_ref": "Zohar 2:85a",
+                "sefaria_url": "https://www.sefaria.org/Zohar.2.85a",
+                "canonical_excerpt_he": "תא חזי",
+                "source_text_available": True,
+                "source_provider": "sefaria",
+            },
+            {
+                "citation_id": "cit-t-04",
+                "seg_index": 1,
+                "source_anchor": {"char_start": i_z2, "char_end": i_z2 + len("בזוהר בפה א"), "exact_text": "בזוהר בפה א"},
+                "category": "zohar_kabbalah",
+                "usage_role": "supporting_illustration",
+                "display_ref_he": "זוהר ח״ב פ״ה ע״א",
+                "sefaria_ref": "Zohar 2:85a",
+                "sefaria_url": "https://www.sefaria.org/Zohar.2.85a",
+                "canonical_excerpt_he": "תא חזי",
+                "source_text_available": True,
+                "source_provider": "sefaria",
+            },
+        ]
+        shard: dict[str, Any] = {
             "maamar_id": "test-shard-01",
             "section_id": "chanukah",
             "segments": [{"seg_index": 1, "discourse_role": "body", "source_raw": raw_seg}],
-            "citations": [
-                {
-                    "citation_id": "cit-t-01",
-                    "seg_index": 1,
-                    "source_anchor": {"char_start": i_av, "char_end": i_verse + len("ויאמר יצחק אל יעקב גשה נא ואמשך בני"), "exact_text": raw_seg[i_av : i_verse + len("ויאמר יצחק אל יעקב גשה נא ואמשך בני")]},
-                    "category": "acharonim_chassidus",
-                    "usage_role": "proof_text",
-                    "display_ref_he": "אבני נזר",
-                    "sefaria_ref": "External:אבני נזר",
-                    "sefaria_url": "",
-                    "canonical_excerpt_he": "",
-                    "source_text_available": False,
-                    "source_provider": "unavailable",
-                    "unresolved_source_id": "unres-cit-t-01",
-                },
-                {
-                    "citation_id": "cit-t-02",
-                    "seg_index": 1,
-                    "source_anchor": {"char_start": i_verse, "char_end": i_verse + len("ויאמר יצחק"), "exact_text": "ויאמר יצחק"},
-                    "category": "tanach",
-                    "usage_role": "diyuk_wording",
-                    "display_ref_he": "בראשית כ״ז:כ״א",
-                    "sefaria_ref": "Genesis 27:21",
-                    "sefaria_url": "https://www.sefaria.org/Genesis.27.21",
-                    "canonical_excerpt_he": "ויאמר יצחק אל יעקב גשה נא ואמשך בני",
-                    "source_text_available": True,
-                    "source_provider": "sefaria",
-                },
-                {
-                    "citation_id": "cit-t-03",
-                    "seg_index": 1,
-                    "source_anchor": {"char_start": i_z1, "char_end": i_z1 + len("בזוהר בפה א"), "exact_text": "בזוהר בפה א"},
-                    "category": "zohar_kabbalah",
-                    "usage_role": "supporting_illustration",
-                    "display_ref_he": "זוהר ח״ב פ״ה ע״א",
-                    "sefaria_ref": "Zohar 2:85a",
-                    "sefaria_url": "https://www.sefaria.org/Zohar.2.85a",
-                    "canonical_excerpt_he": "תא חזי",
-                    "source_text_available": True,
-                    "source_provider": "sefaria",
-                },
-                {
-                    "citation_id": "cit-t-04",
-                    "seg_index": 1,
-                    "source_anchor": {"char_start": i_z2, "char_end": i_z2 + len("בזוהר בפה א"), "exact_text": "בזוהר בפה א"},
-                    "category": "zohar_kabbalah",
-                    "usage_role": "supporting_illustration",
-                    "display_ref_he": "זוהר ח״ב פ״ה ע״א",
-                    "sefaria_ref": "Zohar 2:85a",
-                    "sefaria_url": "https://www.sefaria.org/Zohar.2.85a",
-                    "canonical_excerpt_he": "תא חזי",
-                    "source_text_available": True,
-                    "source_provider": "sefaria",
-                },
-            ],
+            "citations": shard_cits,
             "parallels": [],
             "mavo": {"core_yesod": {"statement_he": "יסוד"}},
         }
         self.assertGreaterEqual(i_diyuk, 0)
         ccb.process_shard_chains_and_diyuk(shard)
-        self.assertEqual(len(shard["citations"]), 3)
-        self.assertTrue(any(c.get("usage_role") == "opening_catalyst" for c in shard["citations"]))
+        res_cits: list[dict[str, Any]] = shard["citations"]
+        self.assertEqual(len(res_cits), 3)
+        self.assertTrue(any(c.get("usage_role") == "opening_catalyst" for c in res_cits))
 
-        cit_z = next(c for c in shard["citations"] if c["sefaria_ref"] == "Zohar 2:85a")
+        cit_z = next(c for c in res_cits if c["sefaria_ref"] == "Zohar 2:85a")
         self.assertEqual(len(cit_z.get("extra_anchors") or []), 1)
 
-        cit_outer = next(c for c in shard["citations"] if c["citation_id"] == "cit-t-01")
-        cit_inner = next(c for c in shard["citations"] if c["citation_id"] == "cit-t-02")
+        cit_outer = next(c for c in res_cits if c["citation_id"] == "cit-t-01")
+        cit_inner = next(c for c in res_cits if c["citation_id"] == "cit-t-02")
         self.assertEqual(cit_outer["chain_children"][0]["citation_id"], "cit-t-02")
         self.assertEqual(cit_inner["cited_via"][0]["citation_id"], "cit-t-01")
         self.assertFalse(cit_inner["cited_via"][0]["source_text_available"])
@@ -242,7 +248,7 @@ class TestTopicMatchingUpgrades(unittest.TestCase):
     def test_beit_midrash_graph_conforms_to_schema(self) -> None:
         maamar_schema = vd.load_json(ROOT / "schema" / "maamar.schema.json")
         graph_schema = vd.load_json(ROOT / "schema" / "graph.schema.json")
-        shards = {
+        shards: dict[str, dict[str, Any]] = {
             "m-one": {
                 "schema_version": "1.0.0",
                 "maamar_id": "m-one",
@@ -342,14 +348,14 @@ class TestTopicMatchingUpgrades(unittest.TestCase):
                             "sefer_he": "נצח ישראל",
                             "author_he": 'מהר"ל מפראג',
                             "intellectual_stream": "maharal",
-                            "stream_label_he": "מהר\"ל",
+                            "stream_label_he": 'מהר"ל',
                         },
                         "display_ref_he": "נצח ישראל א׳:א׳",
                         "sefaria_ref": "Netzach Yisrael 1:1",
                         "sefaria_url": "https://www.sefaria.org/Netzach_Yisrael.1.1",
                         "target_excerpt_he": "ענין הגאולה והשלווה",
                         "relationship_type": "lineage_root",
-                        "footnote_he": "יסוד המהר\"ל",
+                        "footnote_he": 'יסוד המהר"ל',
                         "shared_anchors": ["Genesis 37:1"],
                         "verification": {
                             "status": "verified",

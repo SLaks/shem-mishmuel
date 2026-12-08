@@ -229,7 +229,7 @@ class TestBuildGraphRegressions(unittest.TestCase):
         text = "אחד שתיים שלוש ועל נגיד עוד מילה ארוכה"
         excerpt = bmg._short_excerpt(text, 0, 19)
         self.assertNotIn("ועל נ", excerpt)
-        self.assertTrue(excerpt.endswith("ועל") or excerpt.endswith("שלוש"))
+        self.assertTrue(excerpt.endswith(("ועל", "שלוש")))
 
     def test_build_graph_populates_canonical_year_across_all_5_layers(self) -> None:
         d1 = _make_schema_shard("vayeshev-5675-01", yr_he='תרע"ה', yr_num=5675)
@@ -441,8 +441,10 @@ class TestCollectBlindAndSplitterAndMisc(unittest.TestCase):
                 self.assertEqual(ccg.run_cleanup(apply=False, strict_targets=True), 1)
 
     def test_legacy_assemble_force_and_atomic_sqlite_swap(self) -> None:
-        import assemble_corpus as ac  # noqa: E402
-        import build_local_db as bldb  # noqa: E402
+        import importlib
+
+        ac = importlib.import_module("assemble_corpus")
+        bldb = importlib.import_module("build_local_db")
 
         self.assertEqual(ac.main([]), 2)
 

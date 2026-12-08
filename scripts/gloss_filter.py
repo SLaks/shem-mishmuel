@@ -240,27 +240,31 @@ def _run_self_test() -> None:
         rts = rtr.extract_rashei_tevos(raw, contextual_overrides={})
         return check_gloss_quality(raw, gs, ge, phrase, gloss, rts)
 
+    def _check(cond: bool, msg: Any = "") -> None:
+        if not cond:
+            raise AssertionError(str(msg))
+
     # Expected rejections
     r1 = _check_one('כך אמר עכתדה"ק ושם', 'עכתדה"ק', 'ראשי תיבות עד כאן תורף דבריו הקדושים')
-    assert "pure_rt_mirror" in r1 and "explicit_rt_label" in r1, r1
+    _check("pure_rt_mirror" in r1 and "explicit_rt_label" in r1, r1)
 
     r2 = _check_one('שלש עבירות ע"ז ג"ע שפ"ד הן', 'ע"ז ג"ע שפ"ד', 'ראשי תיבות עבודה זרה גילוי עריות ושפיכות דמים')
-    assert "pure_rt_mirror" in r2 and "explicit_rt_label" in r2, r2
+    _check("pure_rt_mirror" in r2 and "explicit_rt_label" in r2, r2)
 
     r3 = _check_one('כוחות הסט"א שולטים', 'סט"א', 'סטרא אחרא, הצד החיצוני')
-    assert "partial_rt_overlap" in r3, r3
+    _check("partial_rt_overlap" in r3, r3)
 
     r4 = _check_one('שלחו להו כ"ש אנן דישראל בהדן', 'כ"ש אנן דישראל בהדן', 'כל שכן אנו שישראל עמנו ובזכותם אנו שולטים')
-    assert any(x.startswith("rt_expansion_echo") for x in r4) and any(x.startswith("gershayim_rt_on_edge") for x in r4), r4
+    _check(any(x.startswith("rt_expansion_echo") for x in r4) and any(x.startswith("gershayim_rt_on_edge") for x in r4), r4)
 
     r5 = _check_one('עיברו ב"ד את החודש', 'עיברו ב"ד את החודש', 'הוסיפו בית דין יום אחד לחודש אדר')
-    assert any(x.startswith("rt_expansion_echo") for x in r5), r5
+    _check(any(x.startswith("rt_expansion_echo") for x in r5), r5)
 
     r6 = _check_one('התחלקות מלכות ב"ד ובנין ביהמ"ק', 'מלכות ב"ד', 'מלכות בית דוד המשיחית')
-    assert any(x.startswith("gershayim_rt_on_edge") for x in r6), r6
+    _check(any(x.startswith("gershayim_rt_on_edge") for x in r6), r6)
 
     r7 = _check_one('כך שמענו מכ"ק אבי אדומו"ר זצללה"ה ביום ההוא', 'כ"ק אבי אדומו"ר זצללה"ה', 'כינוי כבוד לאביו של המחבר')
-    assert any(x.startswith("gershayim_rt_on_edge") for x in r7), r7
+    _check(any(x.startswith("gershayim_rt_on_edge") for x in r7), r7)
 
     # Duplicate intra-maamar check
     raw_dup_1 = 'וזהו ירחין דעשו שמזיקים'
@@ -280,16 +284,16 @@ def _run_self_test() -> None:
         },
     ]
     dup_issues = check_maamar_glosses(segs_dup)
-    assert len(dup_issues) == 1 and "duplicate_in_maamar" in dup_issues[0][3], dup_issues
+    _check(len(dup_issues) == 1 and "duplicate_in_maamar" in dup_issues[0][3], dup_issues)
 
     # Expected acceptances
-    assert _check_one('ראשי תיבות חמור שור כלב הם', 'חמור שור כלב', 'ראשי תיבות של המילה חושך הרומזים לשלוש הקליפות הכלליות') == []
-    assert _check_one("כמספר שני שמות הוי' אדנ' העולים צ\"א", "שני שמות הוי' אדנ'", 'שם הויה בגימטריא כ"ו ושם אדנות ס"ה שיחד עולים צ"א') == []
-    assert _check_one('שלחו להו כ"ש אנן דישראל בהדן', 'אנן דישראל בהדן', 'אנו שישראל עמנו ובזכותם אנו שולטים') == []
-    assert _check_one('אמר ר"י ש"מ לדידי קיימא שעתא', 'לדידי קיימא שעתא', 'עבורי עומדת השעה וההזדמנות למצוה') == []
-    assert _check_one("בנולד ביה\"ש לימהלי' ממ\"נ", "לימהלי'", 'שנמול אותו (לשון ארמית)') == []
-    assert _check_one('נכלל בי"ב גבולי אלכסון', 'גבולי אלכסון', 'מושג קבלי מספר יצירה: שנים עשר קצוות המרחב הכוללים את הבריאה') == []
-    assert _check_one('דמהיכי תיתי לומר כן', 'מהיכי תיתי', 'ארמית: מניין יעלה על הדעת לומר כן') == []
+    _check(_check_one('ראשי תיבות חמור שור כלב הם', 'חמור שור כלב', 'ראשי תיבות של המילה חושך הרומזים לשלוש הקליפות הכלליות') == [], "chamor shor")
+    _check(_check_one("כמספר שני שמות הוי' אדנ' העולים צ\"א", "שני שמות הוי' אדנ'", 'שם הויה בגימטריא כ"ו ושם אדנות ס"ה שיחד עולים צ"א') == [], "shemot")
+    _check(_check_one('שלחו להו כ"ש אנן דישראל בהדן', 'אנן דישראל בהדן', 'אנו שישראל עמנו ובזכותם אנו שולטים') == [], "anan deyisrael")
+    _check(_check_one('אמר ר"י ש"מ לדידי קיימא שעתא', 'לדידי קיימא שעתא', 'עבורי עומדת השעה וההזדמנות למצוה') == [], "ledidi kayma")
+    _check(_check_one("בנולד ביה\"ש לימהלי' ממ\"נ", "לימהלי'", 'שנמול אותו (לשון ארמית)') == [], "limehalei")
+    _check(_check_one('נכלל בי"ב גבולי אלכסון', 'גבולי אלכסון', 'מושג קבלי מספר יצירה: שנים עשר קצוות המרחב הכוללים את הבריאה') == [], "gevulei alachson")
+    _check(_check_one('דמהיכי תיתי לומר כן', 'מהיכי תיתי', 'ארמית: מניין יעלה על הדעת לומר כן') == [], "meheichi teiti")
 
     print("gloss_filter self-test PASSED (all assertions green).")
 

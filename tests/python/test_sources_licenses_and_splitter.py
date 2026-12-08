@@ -39,9 +39,9 @@ class TestUnresolvedSourcesStore(unittest.TestCase):
         self.assertEqual(uss.normalize_source_key("  אבני נזר , או״ח ; "), 'אבני נזר , או"ח')
         self.assertEqual(uss.normalize_source_key(""), "מקור-לא-מזוהה")
 
-        w, l, auth, en = uss.parse_work_and_locus("אבני נזר (אנוס על פי הדיבור)")
+        w, locus, auth, en = uss.parse_work_and_locus("אבני נזר (אנוס על פי הדיבור)")
         self.assertEqual(w, "אבני נזר")
-        self.assertEqual(l, "אנוס על פי הדיבור")
+        self.assertEqual(locus, "אנוס על פי הדיבור")
         self.assertIn("סוכטשוב", auth)
         self.assertEqual(en, "Avnei Nezer")
 

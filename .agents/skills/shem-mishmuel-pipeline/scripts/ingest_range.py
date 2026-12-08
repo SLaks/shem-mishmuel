@@ -166,9 +166,8 @@ def ingest_node(target: dict[str, Any]) -> dict[str, int]:
     else:
         data = json.loads(text_cache.read_text(encoding="utf-8"))
 
-    he_chapters: list[list[str]] = data.get("he") or []
-    if he_chapters and isinstance(he_chapters[0], str):
-        he_chapters = [he_chapters]  # type: ignore[list-item]
+    raw_he: list[Any] = data.get("he") or []
+    he_chapters: list[list[str]] = [raw_he] if raw_he and isinstance(raw_he[0], str) else raw_he
 
     ch_start = target.get("chapter_start") or 1
     ch_end = min(target.get("chapter_end") or len(he_chapters), len(he_chapters))

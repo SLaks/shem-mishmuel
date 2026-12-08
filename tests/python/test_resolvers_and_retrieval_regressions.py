@@ -521,25 +521,29 @@ class TestClusteringBatchingAndRequiredRunDir(unittest.TestCase):
                 "source_anchor": {"char_start": 0, "char_end": 19},
             },
         ]
-        with self.assertRaises(GateError):
-            mvc._validate_no_duplicate_citations("miketz-5676-01", exact_dup)
+        with (
+            tempfile.TemporaryDirectory() as td_log,
+            mock.patch.dict(os.environ, {"SM_ISSUES_LOG_PATH": str(Path(td_log) / "issues.jsonl")}),
+        ):
+            with self.assertRaises(GateError):
+                mvc._validate_no_duplicate_citations("miketz-5676-01", exact_dup)
 
-        external_dup = [
-            {
-                "seg_index": 3,
-                "sefaria_ref": "",
-                "display_ref_he": "מדרש פליאה",
-                "source_anchor": {"char_start": 5, "char_end": 20},
-            },
-            {
-                "seg_index": 3,
-                "sefaria_ref": "",
-                "display_ref_he": "מדרש פליאה",
-                "source_anchor": {"char_start": 5, "char_end": 20},
-            },
-        ]
-        with self.assertRaises(GateError):
-            mvc._validate_no_duplicate_citations("miketz-5676-01", external_dup)
+            external_dup = [
+                {
+                    "seg_index": 3,
+                    "sefaria_ref": "",
+                    "display_ref_he": "מדרש פליאה",
+                    "source_anchor": {"char_start": 5, "char_end": 20},
+                },
+                {
+                    "seg_index": 3,
+                    "sefaria_ref": "",
+                    "display_ref_he": "מדרש פליאה",
+                    "source_anchor": {"char_start": 5, "char_end": 20},
+                },
+            ]
+            with self.assertRaises(GateError):
+                mvc._validate_no_duplicate_citations("miketz-5676-01", external_dup)
 
     def test_external_source_cache_fingerprint_skips_unchanged_reindex(self) -> None:
         with tempfile.TemporaryDirectory() as td:

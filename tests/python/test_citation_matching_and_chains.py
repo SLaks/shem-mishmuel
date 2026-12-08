@@ -11,6 +11,7 @@ import sqlite3
 import sys
 import unittest
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS_DIR = ROOT / "scripts"
@@ -201,7 +202,7 @@ class TestCitationChainBuilder(unittest.TestCase):
         raw = "ויאמר ה' אל אברם לך לך. ועוד כתיב לך לך מארצך."
         i1 = raw.index("ויאמר ה' אל אברם לך לך")
         i2 = raw.index("לך לך מארצך")
-        doc = {
+        doc: dict[str, Any] = {
             "maamar_id": "test-dedup-01",
             "segments": [{"seg_index": 1, "source_raw": raw}],
             "citations": [
@@ -226,52 +227,54 @@ class TestCitationChainBuilder(unittest.TestCase):
         changed = ccb.deduplicate_same_segment_citations(doc)
         self.assertTrue(changed)
         self.assertEqual(len(doc["citations"]), 1)
-        kept = doc["citations"][0]
+        kept: dict[str, Any] = doc["citations"][0]
         self.assertEqual(kept["citation_id"], "c1")
-        self.assertEqual(len(kept.get("extra_anchors") or []), 1)
-        self.assertEqual(kept["extra_anchors"][0]["char_start"], i2)
+        extra_anchors: list[dict[str, Any]] = kept.get("extra_anchors") or []
+        self.assertEqual(len(extra_anchors), 1)
+        self.assertEqual(extra_anchors[0]["char_start"], i2)
 
     def test_link_citation_chains_outer_inner_and_idempotency(self) -> None:
         raw = 'כמו שפירש רש"י עה"פ בראשית ברא אלקים בשביל ישראל.'
         i_rashi = raw.index('רש"י')
         i_verse = raw.index("בראשית ברא אלקים")
-        doc = {
+        cits: list[dict[str, Any]] = [
+            {
+                "citation_id": "cit-outer",
+                "seg_index": 1,
+                "sefaria_ref": "Rashi on Genesis 1:1",
+                "display_ref_he": "רש״י על בראשית א׳:א׳",
+                "category": "rishonim",
+                "usage_role": "commentary",
+                "source_anchor": {
+                    "char_start": i_rashi,
+                    "char_end": len(raw) - 1,
+                    "exact_text": raw[i_rashi:-1],
+                },
+                "verification": {"status": "verified", "method": "deterministic_ngram", "audit_id": "a1"},
+            },
+            {
+                "citation_id": "cit-inner",
+                "seg_index": 1,
+                "sefaria_ref": "Genesis 1:1",
+                "display_ref_he": "בראשית א׳:א׳",
+                "category": "tanach",
+                "usage_role": "opening_catalyst",
+                "source_anchor": {
+                    "char_start": i_verse,
+                    "char_end": i_verse + len("בראשית ברא אלקים"),
+                    "exact_text": "בראשית ברא אלקים",
+                },
+                "verification": {"status": "verified", "method": "deterministic_ngram", "audit_id": "a2"},
+            },
+        ]
+        doc: dict[str, Any] = {
             "maamar_id": "test-chain-01",
             "segments": [{"seg_index": 1, "discourse_role": "body", "source_raw": raw}],
-            "citations": [
-                {
-                    "citation_id": "cit-outer",
-                    "seg_index": 1,
-                    "sefaria_ref": "Rashi on Genesis 1:1",
-                    "display_ref_he": "רש״י על בראשית א׳:א׳",
-                    "category": "rishonim",
-                    "usage_role": "commentary",
-                    "source_anchor": {
-                        "char_start": i_rashi,
-                        "char_end": len(raw) - 1,
-                        "exact_text": raw[i_rashi:-1],
-                    },
-                    "verification": {"status": "verified", "method": "deterministic_ngram", "audit_id": "a1"},
-                },
-                {
-                    "citation_id": "cit-inner",
-                    "seg_index": 1,
-                    "sefaria_ref": "Genesis 1:1",
-                    "display_ref_he": "בראשית א׳:א׳",
-                    "category": "tanach",
-                    "usage_role": "opening_catalyst",
-                    "source_anchor": {
-                        "char_start": i_verse,
-                        "char_end": i_verse + len("בראשית ברא אלקים"),
-                        "exact_text": "בראשית ברא אלקים",
-                    },
-                    "verification": {"status": "verified", "method": "deterministic_ngram", "audit_id": "a2"},
-                },
-            ],
+            "citations": cits,
         }
         changed = ccb.link_citation_chains(doc)
         self.assertTrue(changed)
-        by_id = {c["citation_id"]: c for c in doc["citations"]}
+        by_id: dict[str, dict[str, Any]] = {c["citation_id"]: c for c in cits}
         child_ids = [ch["citation_id"] for ch in (by_id["cit-outer"].get("chain_children") or [])]
         self.assertIn("cit-inner", child_ids)
         cited_via_ids = [cv["citation_id"] for cv in (by_id["cit-inner"].get("cited_via") or [])]

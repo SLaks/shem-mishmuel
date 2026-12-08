@@ -71,7 +71,7 @@ class TestNikudAligner(unittest.TestCase):
 
         # Retruncate pointed expansion back onto exact raw consonants
         retrunc = na.retruncate_pointed_geresh("בחי'", "בְּחִינַת")
-        self.assertIsNotNone(retrunc)
+        assert retrunc is not None
         self.assertEqual(na.strip_nikud(retrunc), "בחי'")
         self.assertTrue(na.has_vowel(retrunc))
 
@@ -82,21 +82,21 @@ class TestNikudAligner(unittest.TestCase):
 
         # 2. Doubled vav in modern hint -> single vav in Piotrkow raw (שלווה -> שלוה)
         res_double = na.project_nikud_onto_raw("שלוה", "שַׁלְוָה")
-        self.assertIsNotNone(res_double)
+        assert res_double is not None
         self.assertEqual(na.strip_nikud(res_double), "שלוה")
 
         res_double_hint = na.project_nikud_onto_raw("שלוה", "שַׁלְווָה")
-        self.assertIsNotNone(res_double_hint)
+        assert res_double_hint is not None
         self.assertEqual(na.strip_nikud(res_double_hint), "שלוה")
 
         # 3. Plene vav in raw omitted in defective pointed token
         res_plene = na.project_nikud_onto_raw("כוחו", "כֹּחוֹ")
-        self.assertIsNotNone(res_plene)
+        assert res_plene is not None
         self.assertEqual(na.strip_nikud(res_plene), "כוחו")
 
         # 4. Defective raw vs plene pointed (חורבנו -> חרבנו)
         res_def = na.project_nikud_onto_raw("חרבנו", "חוֹרְבָּנוֹ")
-        self.assertIsNotNone(res_def)
+        assert res_def is not None
         self.assertEqual(na.strip_nikud(res_def), "חרבנו")
 
         # 5. Incompatible consonant skeleton must return None

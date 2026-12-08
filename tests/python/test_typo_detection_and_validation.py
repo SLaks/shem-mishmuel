@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import sys
 import tempfile
 import unittest
@@ -324,7 +325,8 @@ class TestDetectTyposPipeline(unittest.TestCase):
                 return enc
 
         class _FakeModel:
-            def __call__(self, input_ids=None, tokens=None, **kwargs):
+            def __call__(self, input_ids=None, tokens: list[str] | None = None, **kwargs):
+                assert tokens is not None
                 logits_seq = []
                 for tok in tokens:
                     if tok == "חוצונים":
@@ -475,7 +477,10 @@ class TestDetectTyposPipeline(unittest.TestCase):
             (bverdicts_dir / "tbverdict_01.json").write_text(
                 json.dumps({"verdicts": bad_verdicts}, ensure_ascii=False), encoding="utf-8"
             )
-            with self.assertRaises(GateError):
+            with (
+                mock.patch.dict(os.environ, {"SM_ISSUES_LOG_PATH": str(tdir / "issues.jsonl")}),
+                self.assertRaises(GateError),
+            ):
                 dt.apply_verified_typos_and_nikud(
                     run_dir,
                     shards_override=[(shard_p, doc)],
@@ -640,9 +645,9 @@ class TestDetectTyposPipeline(unittest.TestCase):
             (run_dir / "deterministic_packets.json").write_text(
                 json.dumps([{"maamar_id": "miketz-5672-01"}], ensure_ascii=False), encoding="utf-8"
             )
-            sm_counts = Counter({w: 50 for w in raw_mik.split()})
+            sm_counts: Counter[str] = Counter({str(w): 50 for w in raw_mik.split()})
             sm_counts["והנה"] = 1
-            classical_counts = Counter({"והנה": 1, "מכון": 500})
+            classical_counts: Counter[str] = Counter({"והנה": 1, "מכון": 500})
             berel_ovr = {("miketz-5672-01", 1): [0.95] + [0.02] * (len(raw_mik.split()) - 1)}
 
             scan_res = dt.scan_corpus_candidates(
@@ -887,7 +892,8 @@ class TestDetectTyposPipeline(unittest.TestCase):
                 ),
                 encoding="utf-8",
             )
-            self.assertEqual(vso.check_typo_blind_stage(run_dir, log_issues=False), 3)
+            with mock.patch.dict(os.environ, {"SM_ISSUES_LOG_PATH": str(run_dir / "issues.jsonl")}):
+                self.assertEqual(vso.check_typo_blind_stage(run_dir, log_issues=False), 3)
 
             # Retry overrides tb-0002 cleanly -> exit 0
             (run_dir / "typo_blind_verdicts" / "tbverdict_retry_01.json").write_text(
@@ -1030,7 +1036,8 @@ class TestUpgradedChannelsAndNewStrategies(unittest.TestCase):
                 return _FakeEnc(wids, tokens)
 
         class _FakeModel:
-            def __call__(self, input_ids=None, tokens=None, **_kw):
+            def __call__(self, input_ids=None, tokens: list[str] | None = None, **_kw):
+                assert tokens is not None
                 # First subtoken "בפור" gets low error (0.09), suffix "##וש" gets high error (0.92)
                 logits_seq = [
                     [0.0, 2.4] if tok == "##וש" else [2.4, 0.0]
@@ -1250,7 +1257,8 @@ class TestUpgradedChannelsAndNewStrategies(unittest.TestCase):
                 return {"input_ids": [ids]}
 
         class _FakeMlmModel:
-            def __call__(self, input_ids=None, **_kw):
+            def __call__(self, input_ids: list[list[int]] | None = None, **_kw):
+                assert input_ids is not None
                 # Force logit(חיצונים)=6.0 vs logit(חוצונים)=0.0 at [MASK] -> log_odds = 6.0 >= 3.5
                 seq = []
                 for tid in input_ids[0]:
@@ -1291,10 +1299,11 @@ class TestUpgradedChannelsAndNewStrategies(unittest.TestCase):
         raw_i = "מכון משכן שמן נר השפעת שפע שהוא אתה ריחם ה' ערב שבת המכון"
         nk_i = "מְכַוֵּן מִשְׁכַּן שֶׁמִּן נֵר הִשְׁפַּעְתָּ שֶׁפַע שֶׁהוּא אַתָּה רֵיחָם ה' עָרֵב שַׁבָּת הַמָּכוֹן"
         sp_i = [(m.start(), m.end(), m.group(0)) for m in __import__("re").finditer(r"\S+", raw_i)]
+        nk_tokens: list[str] = [str(w) for w in nk_i.split()]
         nk_hits = dt.find_nikud_homograph_anomalies(
             {"seg_index": 1, "source_raw": raw_i},
             sp_i,
-            nk_i.split(),
+            nk_tokens,
         )
         got_fixes = {h["original_he"]: h["suggested_nikud"] for h in nk_hits}
         self.assertEqual(got_fixes.get("מכון"), "מָכוֹן")

@@ -10,6 +10,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from typing import Any
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -303,16 +304,16 @@ class TestSmlibBlindAndCommit(unittest.TestCase):
             write_order: list[Path] = []
             real_atomic = corpus_commit.atomic_write_json
 
-            def _spy_atomic(path: Path, obj: object, **kwargs: object) -> Path:
+            def _spy_atomic(path: Path, obj: object, **kwargs: Any) -> Path:
                 write_order.append(Path(path))
-                return real_atomic(path, obj, **kwargs)  # type: ignore[arg-type]
+                return real_atomic(path, obj, **kwargs)
 
             with mock.patch.object(corpus_commit, "atomic_write_json", side_effect=_spy_atomic):
                 summary = corpus_commit.commit_corpus_files(
                     shard_writes=[(shard_p, {"maamar_id": "vayeshev-5671-01"})],
                     index_writes=[(toc_p, {"old": False, "volumes": []})],
                     manifest_write=(manifest_p, {"schema_version": "1.0.0"}),
-                    pre_checks=[lambda: []],
+                    pre_checks=[list],
                     log_path=log_file,
                 )
 
@@ -442,8 +443,8 @@ class TestSmlibBlindAndCommit(unittest.TestCase):
         import build_compact_packets as bcp  # noqa: E402
 
         matched = bcp.match_catalog("Sefat Emet, Genesis, Miketz 1")
-        self.assertIsNotNone(matched)
-        sefer_he, author_he, stream, stream_he = matched  # type: ignore[misc]
+        assert matched is not None
+        sefer_he, author_he, stream, stream_he = matched
         self.assertEqual(sefer_he, "שפת אמת")
         self.assertEqual(stream, "kotzk_gur_peshischa")
         self.assertTrue(author_he and stream_he)

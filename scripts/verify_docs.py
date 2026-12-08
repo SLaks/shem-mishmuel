@@ -18,7 +18,6 @@ Enforces:
 from __future__ import annotations
 
 import re
-import sys
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -62,9 +61,11 @@ def main() -> int:
         return 1
 
     note_files = sorted(p for p in FIXES_DIR.glob("*.md") if p.name != "INDEX.md")
-    for nf in note_files:
-        if not NUMBERED_NOTE_RE.match(nf.name):
-            errors.append(f"[docs/engineering-fixes/{nf.name}] Filename must match NN-kebab-case.md")
+    errors.extend(
+        f"[docs/engineering-fixes/{nf.name}] Filename must match NN-kebab-case.md"
+        for nf in note_files
+        if not NUMBERED_NOTE_RE.match(nf.name)
+    )
 
     index_text = INDEX_PATH.read_text(encoding="utf-8")
     index_links_seen: set[Path] = set()

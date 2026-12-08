@@ -16,6 +16,7 @@ import time
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from typing import Any
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -308,7 +309,7 @@ class TestSiblingPipelineFixes(unittest.TestCase):
                 "_tokens": {"יוסף", "חלום", "מצרים"},
             }
 
-            def _fake_enrich(_con, _unit, _prof, _pool, _idf, _asm, _lic, strict_flag, *_rest):
+            def _fake_enrich(_con, _unit, _prof, _pool, _idf, _asm, _lic, strict_flag, *_rest, **_kwargs):
                 return ([], 0, 1) if strict_flag else ([dict(fake_cand)], 1, 0)
 
             def _score_hit(_con, add_score_fn, *_args, **_kwargs):
@@ -342,7 +343,7 @@ class TestSiblingPipelineFixes(unittest.TestCase):
         src = script_path.read_text(encoding="utf-8")
         compile(src, str(script_path), "exec", flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
 
-        ns: dict[str, object] = {}
+        ns: dict[str, Any] = {}
         body = src.rsplit("\nawait _execute_wave()", 1)[0]
         exec(compile(body, str(script_path), "exec"), ns)
         mapper = ns["map_batch_to_out_file"]
@@ -384,6 +385,86 @@ class TestStaticCodebaseGuards(unittest.TestCase):
                     msg=f"{p.name} missing shem_mishmuel exclusion",
                 )
                 self.assertIn("Shem MiShmuel", txt)
+
+    def test_no_raw_assert_in_production_python(self) -> None:
+        bad: list[str] = []
+        for p in self._active_py_files():
+            src = p.read_text(encoding="utf-8")
+            try:
+                tree = ast.parse(src, filename=str(p))
+            except SyntaxError:
+                tree = compile(src, str(p), "exec", flags=ast.PyCF_ONLY_AST | ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Assert):
+                    bad.append(f"{p.relative_to(ROOT)}:{node.lineno}")
+        self.assertEqual(bad, [], msg=f"Forbidden raw assert in production scripts (must work under -O): {bad}")
+
+    def test_no_raw_sqlite3_connect_outside_io(self) -> None:
+        io_rel = Path("scripts") / "smlib" / "io.py"
+        bad: list[str] = []
+        for p in self._active_py_files():
+            if p.relative_to(ROOT) == io_rel:
+                continue
+            src = p.read_text(encoding="utf-8")
+            try:
+                tree = ast.parse(src, filename=str(p))
+            except SyntaxError:
+                tree = compile(src, str(p), "exec", flags=ast.PyCF_ONLY_AST | ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Call):
+                    fn = node.func
+                    if (
+                        isinstance(fn, ast.Attribute)
+                        and fn.attr == "connect"
+                        and isinstance(fn.value, ast.Name)
+                        and fn.value.id == "sqlite3"
+                    ):
+                        bad.append(f"{p.relative_to(ROOT)}:{node.lineno}")
+        self.assertEqual(bad, [], msg=f"Use smlib.io.open_sqlite instead of raw sqlite3.connect: {bad}")
+
+    def test_node_catalog_and_temporal_selfrefs_match_toc_schema(self) -> None:
+        import temporal_selfref_resolver as tsr
+        from smlib.catalog import NODE_CATALOG
+
+        toc_schema = json.loads((ROOT / "schema" / "toc.schema.json").read_text(encoding="utf-8"))
+        allowed_types = set(toc_schema["$defs"]["SectionNode"]["properties"]["section_type"]["enum"])
+        slug_re = re.compile(r"^[a-z0-9-]+$")
+        known_sids: set[str] = set()
+        for key, (sid, vid, sec_type, _ord, _title, _aliases) in NODE_CATALOG.items():
+            self.assertRegex(sid, slug_re, msg=f"NODE_CATALOG[{key!r}] invalid section_id {sid!r}")
+            self.assertRegex(vid, slug_re, msg=f"NODE_CATALOG[{key!r}] invalid volume_id {vid!r}")
+            self.assertIn(sec_type, allowed_types, msg=f"NODE_CATALOG[{key!r}] unknown section_type {sec_type!r}")
+            known_sids.add(sid)
+
+        for src_sec, preds in tsr.MOED_PREDECESSORS.items():
+            self.assertIn(src_sec, known_sids, msg=f"Unknown MOED_PREDECESSORS key {src_sec!r}")
+            for p_sec in preds:
+                self.assertIn(p_sec, known_sids, msg=f"Unknown predecessor {p_sec!r} for {src_sec!r}")
+
+    def test_zohar_daf_ranges_monotonic_and_valid(self) -> None:
+        from smlib.work_matcher import ZOHAR_DAF_RANGES
+
+        nested_idrot = {"Zohar, Idra Rabba", "Zohar, Idra Zuta"}
+        for vol, ranges in ZOHAR_DAF_RANGES.items():
+            prev_hi = 0.0
+            for lo, hi, name in ranges:
+                self.assertLess(lo, hi, msg=f"Vol {vol} invalid range ({lo}, {hi}) for {name}")
+                self.assertTrue(name.startswith("Zohar, "), msg=f"Vol {vol} unexpected name {name!r}")
+                if name not in nested_idrot:
+                    self.assertGreaterEqual(lo, prev_hi, msg=f"Vol {vol} overlap at {name}: {lo} < {prev_hi}")
+                    prev_hi = hi
+
+    def test_smlib_init_exports_match_api_reference(self) -> None:
+        import smlib
+
+        api_md = (ROOT / ".agents" / "skills" / "shem-mishmuel-python-dev" / "references" / "smlib-api.md").read_text(
+            encoding="utf-8"
+        )
+        documented = set(re.findall(r"^##\s+`smlib[./](\w+)(?:\.py)?`", api_md, flags=re.MULTILINE))
+        on_disk = {p.stem for p in (ROOT / "scripts" / "smlib").glob("*.py") if p.stem != "__init__"}
+        exported = set(smlib.__all__)
+        self.assertEqual(exported, on_disk)
+        self.assertEqual(exported, documented)
 
 
 if __name__ == "__main__":

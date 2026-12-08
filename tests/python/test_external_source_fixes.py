@@ -153,7 +153,7 @@ class TestFetchTanachAndPollutionPurge(unittest.TestCase):
             def getcode(self) -> int:
                 return 200
 
-            def __enter__(self) -> "_DummyResp":
+            def __enter__(self) -> _DummyResp:
                 return self
 
             def __exit__(self, *args: object) -> None:

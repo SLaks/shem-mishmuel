@@ -24,7 +24,6 @@ class TestStandaloneSelfTests(unittest.TestCase):
             ["scripts/rashei_tevos_resolver.py"],
             ["scripts/collect_blind_verdicts.py", "--self-test"],
             ["scripts/citation_highlighter.py", "--self-test"],
-            ["scripts/test_topic_matching_upgrades.py"],
         ]
         for args in cases:
             with self.subTest(script=args[0]):

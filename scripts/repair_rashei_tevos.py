@@ -47,9 +47,11 @@ CORRUPT_SUBSTRINGS = (
 
 def _context_hint(seg: dict[str, Any], mavo: dict[str, Any]) -> str:
     parts = [seg.get("step_he") or ""]
-    for sb in (seg.get("editorial") or {}).get("sub_segments", []):
-        if sb.get("step_he"):
-            parts.append(sb["step_he"])
+    parts.extend(
+        sb["step_he"]
+        for sb in (seg.get("editorial") or {}).get("sub_segments", [])
+        if sb.get("step_he")
+    )
     if mavo.get("summary_he"):
         parts.append(mavo["summary_he"])
     return " | ".join(p for p in parts if p)[:220]
@@ -94,9 +96,11 @@ def _scan_units_into_inventory(units: list[dict[str, Any]]) -> dict[str, Any]:
                 det_exp, poly_opts, status = rtr.resolve_gershayim_token(raw, start, end, ntok)
                 if det_exp:
                     det_counts[status] += 1
-                    for bad in CORRUPT_SUBSTRINGS:
-                        if bad in det_exp:
-                            corrupt_hits.append(f"{mid}:{sidx} {tok} -> {det_exp}")
+                    corrupt_hits.extend(
+                        f"{mid}:{sidx} {tok} -> {det_exp}"
+                        for bad in CORRUPT_SUBSTRINGS
+                        if bad in det_exp
+                    )
                 elif poly_opts:
                     seq += 1
                     poly_items.append({

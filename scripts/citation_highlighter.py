@@ -249,7 +249,7 @@ def _edit_dist1_info(a: str, b: str) -> tuple[int, str]:
     if la == lb:
         diffs = 0
         pair = ""
-        for ca, cb in zip(a, b):
+        for ca, cb in zip(a, b, strict=True):
             if ca != cb:
                 diffs += 1
                 pair = ca + cb
@@ -372,10 +372,9 @@ def _tokenize(
     track_parens: bool = False,
 ) -> list[_HebToken]:
     src = expand_anchor_rashei_tevos(text, seg_rashei_tevos, anchor_start, anchor_end)
-    paren_ranges: list[tuple[int, int]] = []
-    if track_parens:
-        for pm in _PAREN_RX.finditer(src):
-            paren_ranges.append((pm.start(), pm.end()))
+    paren_ranges: list[tuple[int, int]] = (
+        [(pm.start(), pm.end()) for pm in _PAREN_RX.finditer(src)] if track_parens else []
+    )
 
     def _in_paren(idx: int) -> bool:
         return any(s <= idx < e for s, e in paren_ranges)
@@ -396,10 +395,10 @@ def _tokenize(
         if has_q and bare in DROP_ABBR:
             continue
         if has_q and bare in CONTENT_ABBR:
-            for w in CONTENT_ABBR[bare]:
-                tokens.append(
-                    _norm_hebrew_word(w, start=start, end=end, in_paren=in_paren, has_sentence_break=has_sent_break)
-                )
+            tokens.extend(
+                _norm_hebrew_word(w, start=start, end=end, in_paren=in_paren, has_sentence_break=has_sent_break)
+                for w in CONTENT_ABBR[bare]
+            )
             continue
         if has_q and bare == "הי":
             tokens.append(
@@ -1412,11 +1411,16 @@ def merge_llm_batches(
     }
 
 
+def _check(cond: bool, msg: str) -> None:
+    if not cond:
+        raise AssertionError(msg)
+
+
 def _run_self_test() -> int:
-    """Offline deterministic sanity tests (invoked without -O via test_selftests_bridge.py)."""
+    """Offline deterministic sanity tests (-O-safe)."""
     # 1. Short excerpt skipped
     short_ex = "וַיְכֻלּ֛וּ הַשָּׁמַ֥יִם וְהָאָ֖רֶץ וְכׇל־צְבָאָֽם׃"
-    assert find_quoted_spans(short_ex, "ויכלו השמים וגו'", citation_mode="direct_quote") == []
+    _check(find_quoted_spans(short_ex, "ויכלו השמים וגו'", citation_mode="direct_quote") == [], "short excerpt")
 
     # 2. Whole-excerpt skipped
     sforno_ex = (
@@ -1427,7 +1431,7 @@ def _run_self_test() -> int:
         'הספורנו בפרשת ויגש מ"ו פסוק ה\' וישאו בני ישראל, שהיו צריכין מכאן ואילך להיותם '
         'עם בני ישראל להשתרר עם אלקים ועם אנשים המתקוממים בלכתם עתה אל אדמת נכר עכ"ל'
     )
-    assert find_quoted_spans(sforno_ex, sforno_anc, citation_mode="direct_quote") == []
+    _check(find_quoted_spans(sforno_ex, sforno_anc, citation_mode="direct_quote") == [], "sforno whole excerpt")
 
     # 3. Jeremiah 2:2 typo (לכחך/לכתך) + maqaf
     jer_ex = (
@@ -1435,8 +1439,8 @@ def _run_self_test() -> int:
         "זָכַ֤רְתִּי לָךְ֙ חֶ֣סֶד נְעוּרַ֔יִךְ אַהֲבַ֖ת כְּלוּלֹתָ֑יִךְ לֶכְתֵּ֤ךְ אַֽחֲרַי֙ בַּמִּדְבָּ֔ר בְּאֶ֖רֶץ לֹ֥א זְרוּעָֽה׃"
     )
     jer_sp = find_quoted_spans(jer_ex, "זכרתי לך חסד נעוריך אהבת כלילותיך לכחך אחרי במדבר בארץ לא זרועה", citation_mode="direct_quote")
-    assert len(jer_sp) == 1
-    assert jer_ex[jer_sp[0][0] : jer_sp[0][1]].startswith("זָכַ֤רְתִּי")
+    _check(len(jer_sp) == 1, "jer_sp count")
+    _check(jer_ex[jer_sp[0][0] : jer_sp[0][1]].startswith("זָכַ֤רְתִּי"), "jer_sp prefix")
 
     # 4. RT expansion inside anchor
     ber_ex = (
@@ -1451,7 +1455,7 @@ def _run_self_test() -> int:
     ber_sp = find_quoted_spans(
         ber_ex, 'דלבבכם הפירוש שני לבבות יצ"ט ויצה"ר', seg_rashei_tevos=rt, anchor_start=70, anchor_end=105, citation_mode="paraphrase"
     )
-    assert len(ber_sp) == 1 and ber_ex[ber_sp[0][0] : ber_sp[0][1]] == "בִּשְׁנֵי יְצָרֶיךָ, בְּיֵצֶר טוֹב וּבְיֵצֶר רָע"
+    _check(len(ber_sp) == 1 and ber_ex[ber_sp[0][0] : ber_sp[0][1]] == "בִּשְׁנֵי יְצָרֶיךָ, בְּיֵצֶר טוֹב וּבְיֵצֶר רָע", "ber_sp rt")
 
     # 5. Keri/Ketiv bracket balancing & false-positive defense
     esther_ex = (
@@ -1459,30 +1463,30 @@ def _run_self_test() -> int:
         "עֲלֵיהֶם֙ וְלֹ֣א יַעֲב֔וֹר לִהְי֣וֹת עֹשִׂ֗ים אֵ֣ת שְׁנֵ֤י הַיָּמִים֙ הָאֵ֔לֶּה כִּכְתָבָ֖ם וְכִזְמַנָּ֑ם בְּכׇל־שָׁנָ֖ה וְשָׁנָֽה׃"
     )
     est_sp = find_quoted_spans(esther_ex, "קיימו וקבלו", citation_mode="direct_quote")
-    assert len(est_sp) == 1 and esther_ex[est_sp[0][0] : est_sp[0][1]] == "קִיְּמ֣וּ (וקבל) [וְקִבְּל֣וּ]"
+    _check(len(est_sp) == 1 and esther_ex[est_sp[0][0] : est_sp[0][1]] == "קִיְּמ֣וּ (וקבל) [וְקִבְּל֣וּ]", "est_sp keri")
 
     ran_ex = (
         "שתי נרות מזרחיים דולקין מדשן את המזרחי ומניח את המערבי דולק שממנו מדליק את המנורה בין הערבים "
         "מצאו שכבה מדשנו ומדליקו ממזבח העולה, והילכך לעולם נר מערבי דולק להדליק ממנו האחרים כמו בין הערבים שהי' עושה בשעת הנס."
     )
-    assert find_quoted_spans(ran_ex, "מדברי הר\"ן הי' דולק והולך לעולם", citation_mode="paraphrase") == []
+    _check(find_quoted_spans(ran_ex, "מדברי הר\"ן הי' דולק והולך לעולם", citation_mode="paraphrase") == [], "ran negative")
 
     # 6. Upgraded diyuk tests
     rashi_ex = "מעמק חברון. וַהֲלֹא חֶבְרוֹן בָּהָר, אֶלָּא מֵעֵצָה עֲמֻקָּה שֶׁל אוֹתוֹ צַדִּיק"
     d_rashi = find_diyuk_span(rashi_ex, "לשון עצה העמוקה")
-    assert d_rashi is not None and rashi_ex[d_rashi[0] : d_rashi[1]] == "מֵעֵצָה עֲמֻקָּה"
+    _check(d_rashi is not None and rashi_ex[d_rashi[0] : d_rashi[1]] == "מֵעֵצָה עֲמֻקָּה", "d_rashi")
 
     sof_ex = "וכל שמונת ימי חנוכה הנרות האלו קודש ואין לנו רשות להשתמש בהן"
     d_sof = find_diyuk_span(sof_ex, "קודש ולא קדושים")
-    assert d_sof is not None and sof_ex[d_sof[0] : d_sof[1]] == "קודש"
+    _check(d_sof is not None and sof_ex[d_sof[0] : d_sof[1]] == "קודש", "d_sof")
 
     sa_ex = 'בכ"ה בכסליו (מתחילים) שמונת ימי חנוכה ואסורים בהספד ותענית'
     d_sa = find_diyuk_span(sa_ex, "תוספת תיבת מתחילין")
-    assert d_sa is not None and sa_ex[d_sa[0] : d_sa[1]] == "מתחילים"
+    _check(d_sa is not None and sa_ex[d_sa[0] : d_sa[1]] == "מתחילים", "d_sa")
 
     # 7. Verbatim substring resolver
     spans, errs = resolve_substrings_to_spans(jer_ex, ["זָכַ֤רְתִּי לָךְ֙ חֶ֣סֶד נְעוּרַ֔יִךְ"])
-    assert not errs and len(spans) == 1
+    _check(not errs and len(spans) == 1, "resolve_substrings_to_spans")
     print("citation_highlighter self-test passed!")
     return 0
 

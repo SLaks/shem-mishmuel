@@ -374,13 +374,13 @@ class SourceLicenseResolver:
         # Try alias expansion before prefix scan
         search_refs = [sref]
         for alias, canon in SEFARIA_BOOK_ALIASES.items():
-            if sref == alias or sref.startswith(alias + " ") or sref.startswith(alias + ","):
+            if sref == alias or sref.startswith((alias + " ", alias + ",")):
                 search_refs.append(canon + sref[len(alias) :])
 
         sorted_books = sorted(self.sef_by_book, key=len, reverse=True)
         for sr in search_refs:
             for b in sorted_books:
-                if sr == b or sr.startswith(b + " ") or sr.startswith(b + ","):
+                if sr == b or sr.startswith((b + " ", b + ",")):
                     return dict(self.sef_by_book[b])
 
         out: dict[str, str] = {
@@ -447,7 +447,7 @@ class SourceLicenseResolver:
             meta = self.dicta_by_title.get(raw_title) or self.dicta_by_slug.get(raw_title)
             if not meta:
                 for cand_t in sorted(set(self.dicta_by_title) | set(self.dicta_by_slug), key=len, reverse=True):
-                    if raw_after == cand_t or raw_after.startswith(cand_t + " ") or raw_after.startswith(cand_t + ","):
+                    if raw_after == cand_t or raw_after.startswith((cand_t + " ", cand_t + ",")):
                         meta = self.dicta_by_title.get(cand_t) or self.dicta_by_slug.get(cand_t)
                         break
             meta = meta or {}
@@ -475,7 +475,7 @@ class SourceLicenseResolver:
             ometa = self.otzaria_by_title.get(raw_title)
             if not ometa:
                 for cand_t in sorted(self.otzaria_by_title, key=len, reverse=True):
-                    if raw_after == cand_t or raw_after.startswith(cand_t + " ") or raw_after.startswith(cand_t + ","):
+                    if raw_after == cand_t or raw_after.startswith((cand_t + " ", cand_t + ",")):
                         ometa = self.otzaria_by_title[cand_t]
                         break
             ometa = ometa or {}

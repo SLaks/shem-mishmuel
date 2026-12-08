@@ -96,27 +96,27 @@ class TestWorksRegistry(unittest.TestCase):
 
         # Maharsha Aggadah (parshanut_aggadah), Maharsha Halachot (lomdus_halacha), vs Maharal (maharal)
         maharsha = reg.lookup_sefaria("Chiddushei Aggadot on Shabbat 21b")
-        self.assertIsNotNone(maharsha)
+        assert maharsha is not None
         self.assertEqual(maharsha.intellectual_stream, "parshanut_aggadah")
 
         maharsha_hal = reg.lookup_sefaria("Chiddushei Halachot on Shabbat 21b")
-        self.assertIsNotNone(maharsha_hal)
+        assert maharsha_hal is not None
         self.assertEqual(maharsha_hal.intellectual_stream, "lomdus_halacha")
 
         maharal = reg.lookup_sefaria("Chidushei Agadot, Shabbat 21b")
-        self.assertIsNotNone(maharal)
+        assert maharal is not None
         self.assertEqual(maharal.intellectual_stream, "maharal")
 
         derekh = reg.lookup_sefaria("Derekh Chayyim 1:1")
-        self.assertIsNotNone(derekh)
+        assert derekh is not None
         self.assertEqual(derekh.intellectual_stream, "maharal")
 
         shela = reg.lookup_sefaria("Shenei Luchot HaBrit, Torah Shebikhtav, Vayeshev 1")
-        self.assertIsNotNone(shela)
+        assert shela is not None
         self.assertEqual(shela.intellectual_stream, "kabbalah_rishonim")
 
         nefesh = reg.lookup_sefaria("Nefesh HaChayim 1:1")
-        self.assertIsNotNone(nefesh)
+        assert nefesh is not None
         self.assertEqual(nefesh.intellectual_stream, "mussar_machshavah")
 
         torat_emet = reg.lookup_external(
@@ -125,7 +125,7 @@ class TestWorksRegistry(unittest.TestCase):
             work_he="תורת אמת",
             repo_path="DictaToOtzaria/ערוך/ספרים/אוצריא/חסידות/ספרי חסידות נוספים/תורת אמת.txt",
         )
-        self.assertIsNotNone(torat_emet)
+        assert torat_emet is not None
         self.assertEqual(torat_emet.court_id, "galicia_hungary")
         self.assertEqual(torat_emet.author_death_year, 1825)
         self.assertIsNone(reg.lookup_external("otzaria", "Otzaria:סידור תורת אמת#1", work_he="סידור תורת אמת"))
@@ -140,7 +140,7 @@ class TestWorksRegistry(unittest.TestCase):
 
         # Pre-1926 published contemporaries are public domain, though blocked for lineage_root by death_year >= maamar_year_ce
         mb = reg.lookup_sefaria("Mishnah Berurah 670:1")
-        self.assertIsNotNone(mb)
+        assert mb is not None
         self.assertFalse(mb.is_post_1926_or_copyrighted(cutoff_year=1926))
         self.assertEqual(mb.published_year, 1907)
         self.assertGreaterEqual(mb.author_death_year or 0, 1915)

@@ -117,8 +117,7 @@ def format_report(store: AdaptiveLearningStore) -> str:
             for ln, c in lists.items()
         ]
         lines.append(f"[{pname}] applied_runs={len(runs)} {runs}")
-        for lp in list_parts:
-            lines.append(f"  - {lp}")
+        lines.extend(f"  - {lp}" for lp in list_parts)
         if channels:
             for ch_name, ch_rec in channels.items():
                 acc = int(ch_rec.get("accepted", 0))
@@ -131,11 +130,10 @@ def format_report(store: AdaptiveLearningStore) -> str:
     if alerts:
         lines.append("")
         lines.append(f"DRIFT ALERTS ({len(alerts)}):")
-        for al in alerts:
-            lines.append(
-                f"  ! {al['pipeline']}/{al['channel']}: precision={al['precision']:.1%} "
-                f"({al['positive']}/{al['total']} positive)"
-            )
+        lines.extend(
+            f"  ! {al['pipeline']}/{al['channel']}: precision={al['precision']:.1%} ({al['positive']}/{al['total']} positive)"
+            for al in alerts
+        )
     else:
         lines.append("")
         lines.append("Drift alerts: none")

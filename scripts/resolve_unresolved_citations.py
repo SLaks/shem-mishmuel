@@ -41,7 +41,7 @@ import source_license_resolver as slr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402
 from smlib import hebrew_text as ht  # noqa: E402
 from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore  # noqa: E402
-from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
+from smlib.batching import pack_batches  # noqa: E402
 from smlib.blind import enforce_canary_gate, gate, inject_canary_decoys, load_verdicts_map  # noqa: E402
 from smlib.io import atomic_write_json  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
@@ -389,7 +389,7 @@ def mode_harvest(run_dir: Path, cfg: HunterConfig, *, skip_resolved_overrides: b
             w_cache_k = (disp, tuple(eff_req_refs))
             if w_cache_k not in work_consistent_cits_cache:
                 wc_rows: list[tuple[str, str, str, str]] = []
-                for _m, s_doc in shard_docs.items():
+                for s_doc in shard_docs.values():
                     for c_it in s_doc.get("citations", []):
                         if not c_it.get("source_text_available"):
                             continue
@@ -1092,26 +1092,26 @@ def mode_prepare_blind_s1(run_dir: Path, cfg: HunterConfig) -> int:
         if not top_cands:
             continue
         sm_he = (ent.get("surrounding_context_he") or ent.get("anchor_text") or "").strip()
-        for c in top_cands:
-            real_records.append(
-                {
-                    "uid": ent["unresolved_id"],
-                    "sm_he": sm_he,
-                    "disp_he": ent["display_ref_he"],
-                    "anchor": ent.get("anchor_text", ""),
-                    "category": ent.get("category", "rishonim"),
-                    "requested_refs": ent.get("requested_refs") or [],
-                    "source_table": c["source_table"],
-                    "ref_key": c["ref_key"],
-                    "provider": c["provider"],
-                    "url": c["url"],
-                    "work_he": c.get("work_he", ""),
-                    "he_ref_hint": c.get("he_ref_hint", ""),
-                    "tgt_he": c["excerpt_he"],
-                    "combined_rrf_score": c.get("combined_rrf_score", c.get("rrf_score", 0.0)),
-                    "is_canary": False,
-                }
-            )
+        real_records.extend(
+            {
+                "uid": ent["unresolved_id"],
+                "sm_he": sm_he,
+                "disp_he": ent["display_ref_he"],
+                "anchor": ent.get("anchor_text", ""),
+                "category": ent.get("category", "rishonim"),
+                "requested_refs": ent.get("requested_refs") or [],
+                "source_table": c["source_table"],
+                "ref_key": c["ref_key"],
+                "provider": c["provider"],
+                "url": c["url"],
+                "work_he": c.get("work_he", ""),
+                "he_ref_hint": c.get("he_ref_hint", ""),
+                "tgt_he": c["excerpt_he"],
+                "combined_rrf_score": c.get("combined_rrf_score", c.get("rrf_score", 0.0)),
+                "is_canary": False,
+            }
+            for c in top_cands
+        )
 
     matcher = esr.LocalMultiProviderMatcher()
     try:
