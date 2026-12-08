@@ -120,7 +120,7 @@ class TestAtomicIO(unittest.TestCase):
             calls["n"] += 1
             if calls["n"] <= 2:
                 err = PermissionError(13, "Access is denied")
-                err.winerror = 5  # type: ignore[attr-defined]
+                setattr(err, "winerror", 5)  # noqa: B010
                 raise err
             real_replace(src, dst)
 
