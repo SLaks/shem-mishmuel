@@ -128,7 +128,11 @@ class TestTopicMatchingUpgrades(unittest.TestCase):
             {
                 "citation_id": "cit-t-02",
                 "seg_index": 1,
-                "source_anchor": {"char_start": i_verse, "char_end": i_verse + len("ויאמר יצחק"), "exact_text": "ויאמר יצחק"},
+                "source_anchor": {
+                    "char_start": i_verse,
+                    "char_end": i_verse + len("ויאמר יצחק"),
+                    "exact_text": "ויאמר יצחק",
+                },
                 "category": "tanach",
                 "usage_role": "diyuk_wording",
                 "display_ref_he": "בראשית כ״ז:כ״א",
@@ -141,7 +145,11 @@ class TestTopicMatchingUpgrades(unittest.TestCase):
             {
                 "citation_id": "cit-t-03",
                 "seg_index": 1,
-                "source_anchor": {"char_start": i_z1, "char_end": i_z1 + len("בזוהר בפה א"), "exact_text": "בזוהר בפה א"},
+                "source_anchor": {
+                    "char_start": i_z1,
+                    "char_end": i_z1 + len("בזוהר בפה א"),
+                    "exact_text": "בזוהר בפה א",
+                },
                 "category": "zohar_kabbalah",
                 "usage_role": "supporting_illustration",
                 "display_ref_he": "זוהר ח״ב פ״ה ע״א",
@@ -154,7 +162,11 @@ class TestTopicMatchingUpgrades(unittest.TestCase):
             {
                 "citation_id": "cit-t-04",
                 "seg_index": 1,
-                "source_anchor": {"char_start": i_z2, "char_end": i_z2 + len("בזוהר בפה א"), "exact_text": "בזוהר בפה א"},
+                "source_anchor": {
+                    "char_start": i_z2,
+                    "char_end": i_z2 + len("בזוהר בפה א"),
+                    "exact_text": "בזוהר בפה א",
+                },
                 "category": "zohar_kabbalah",
                 "usage_role": "supporting_illustration",
                 "display_ref_he": "זוהר ח״ב פ״ה ע״א",

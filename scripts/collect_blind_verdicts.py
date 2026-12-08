@@ -302,7 +302,15 @@ def run_self_test() -> int:
         )
         (batches_dir / "pbbatch_02.json").write_text(
             json.dumps(
-                [{"id": "pb-0002", "sm_ref": "Shem MiShmuel, Chanukah 1:2", "sm_txt": "קטע שני", "tgt_ref": "Maharal", "tgt_txt": "נר מצוה"}],
+                [
+                    {
+                        "id": "pb-0002",
+                        "sm_ref": "Shem MiShmuel, Chanukah 1:2",
+                        "sm_txt": "קטע שני",
+                        "tgt_ref": "Maharal",
+                        "tgt_txt": "נר מצוה",
+                    }
+                ],
                 ensure_ascii=False,
             ),
             encoding="utf-8",
@@ -319,11 +327,41 @@ def run_self_test() -> int:
         )
 
         # 2. Transcript with bundled replies, a retry override, and a truncated_fields entry
-        v1_old = {"id": "pb-0001", "src_claim_he": "טענה ישנה שגויה", "tgt_claim_he": "טענת מקור ישנה", "scores": {"shared_anchor": 1, "conceptual_depth": 1, "pedagogical_value": 1, "total": 3}, "notes": "ישן"}
-        v1_new = {"id": "pb-0001", "src_claim_he": "ביקש יעקב לישב בשלוה וקפץ עליו רוגזו של יוסף", "tgt_claim_he": "רש\"י מבאר שביקש יעקב שלוה בעולם הזה", "scores": {"shared_anchor": 2, "conceptual_depth": 4, "pedagogical_value": 3, "total": 9}, "notes": "הקבלה מדויקת"}
-        v_cnry = {"id": "pb-cnry-001", "src_claim_he": "יעקב ביקש לישב בשלוה", "tgt_claim_he": "מדבר בענין תיבת נח והמבול", "scores": {"shared_anchor": 0, "conceptual_depth": 0, "pedagogical_value": 0, "total": 0}, "notes": "אין שום קשר"}
-        v2 = {"id": "pb-0002", "src_claim_he": "אור הנרות מברר ניצוצות", "tgt_claim_he": "המהר\"ל מבאר ענין נר מצוה ותורה אור", "scores": {"shared_anchor": 2, "conceptual_depth": 3, "pedagogical_value": 2, "total": 7}, "notes": "מאיר את היסוד"}
-        v_extra = {"id": "pb-9999", "src_claim_he": "מחוץ למפתח", "tgt_claim_he": "לא צריך להישמר", "scores": {"shared_anchor": 1, "conceptual_depth": 1, "pedagogical_value": 1, "total": 3}, "notes": "חוץ"}
+        v1_old = {
+            "id": "pb-0001",
+            "src_claim_he": "טענה ישנה שגויה",
+            "tgt_claim_he": "טענת מקור ישנה",
+            "scores": {"shared_anchor": 1, "conceptual_depth": 1, "pedagogical_value": 1, "total": 3},
+            "notes": "ישן",
+        }
+        v1_new = {
+            "id": "pb-0001",
+            "src_claim_he": "ביקש יעקב לישב בשלוה וקפץ עליו רוגזו של יוסף",
+            "tgt_claim_he": 'רש"י מבאר שביקש יעקב שלוה בעולם הזה',
+            "scores": {"shared_anchor": 2, "conceptual_depth": 4, "pedagogical_value": 3, "total": 9},
+            "notes": "הקבלה מדויקת",
+        }
+        v_cnry = {
+            "id": "pb-cnry-001",
+            "src_claim_he": "יעקב ביקש לישב בשלוה",
+            "tgt_claim_he": "מדבר בענין תיבת נח והמבול",
+            "scores": {"shared_anchor": 0, "conceptual_depth": 0, "pedagogical_value": 0, "total": 0},
+            "notes": "אין שום קשר",
+        }
+        v2 = {
+            "id": "pb-0002",
+            "src_claim_he": "אור הנרות מברר ניצוצות",
+            "tgt_claim_he": 'המהר"ל מבאר ענין נר מצוה ותורה אור',
+            "scores": {"shared_anchor": 2, "conceptual_depth": 3, "pedagogical_value": 2, "total": 7},
+            "notes": "מאיר את היסוד",
+        }
+        v_extra = {
+            "id": "pb-9999",
+            "src_claim_he": "מחוץ למפתח",
+            "tgt_claim_he": "לא צריך להישמר",
+            "scores": {"shared_anchor": 1, "conceptual_depth": 1, "pedagogical_value": 1, "total": 3},
+            "notes": "חוץ",
+        }
 
         step1_compact = {"step_index": 1, "content": json.dumps([v1_old, v_extra], ensure_ascii=False)}
         step2_trunc = {"step_index": 2, "truncated_fields": ["content"], "content": "<SYSTEM_MESSAGE>truncated..."}
@@ -336,11 +374,13 @@ def run_self_test() -> int:
         }
 
         transcript.write_text(
-            "\n".join([json.dumps(step1_compact, ensure_ascii=False), json.dumps(step2_trunc, ensure_ascii=False)]) + "\n",
+            "\n".join([json.dumps(step1_compact, ensure_ascii=False), json.dumps(step2_trunc, ensure_ascii=False)])
+            + "\n",
             encoding="utf-8",
         )
         transcript_full.write_text(
-            "\n".join([json.dumps(step1_compact, ensure_ascii=False), json.dumps(step2_full, ensure_ascii=False)]) + "\n",
+            "\n".join([json.dumps(step1_compact, ensure_ascii=False), json.dumps(step2_full, ensure_ascii=False)])
+            + "\n",
             encoding="utf-8",
         )
 
@@ -352,6 +392,7 @@ def run_self_test() -> int:
             batches_dir=batches_dir,
             prefix="pbverdict",
         )
+
         def _check(cond: bool, msg: Any = "") -> None:
             if not cond:
                 raise AssertionError(str(msg))

@@ -125,7 +125,9 @@ def format_report(store: AdaptiveLearningStore) -> str:
                 rej = int(ch_rec.get("rejected", 0))
                 tot = acc + nk + rej
                 prec = ((acc + nk) / tot) if tot else 0.0
-                lines.append(f"  * channel {ch_name}: accepted={acc}, nikud_only={nk}, rejected={rej}, precision={prec:.1%}")
+                lines.append(
+                    f"  * channel {ch_name}: accepted={acc}, nikud_only={nk}, rejected={rej}, precision={prec:.1%}"
+                )
     alerts = rep.get("drift_alerts") or []
     if alerts:
         lines.append("")
@@ -145,8 +147,7 @@ def _validate_pipeline_list(pipeline: str, list_name: str) -> None:
         raise ValueError(f"Unknown pipeline {pipeline!r}; valid: {sorted(PIPELINE_POLICIES)}")
     if list_name not in PIPELINE_POLICIES[pipeline]:
         raise ValueError(
-            f"Unknown list {list_name!r} for pipeline {pipeline!r}; "
-            f"valid: {sorted(PIPELINE_POLICIES[pipeline])}"
+            f"Unknown list {list_name!r} for pipeline {pipeline!r}; valid: {sorted(PIPELINE_POLICIES[pipeline])}"
         )
 
 

@@ -50,7 +50,7 @@ TRIMS: dict[tuple[str, int, str], tuple[str, str]] = {
         "לדידי קיימא שעתא",
         "עבורי עומדת השעה וההזדמנות למצוה",
     ),
-    ("vayeshev-5675-08", 5, "נולד ביה\"ש לימהלי' ממ\"נ"): (
+    ("vayeshev-5675-08", 5, 'נולד ביה"ש לימהלי\' ממ"נ'): (
         "לימהלי'",
         "שנמול אותו (לשון ארמית)",
     ),
@@ -231,9 +231,7 @@ def run_cleanup(*, apply: bool, strict_targets: bool = False) -> int:
             raw = seg["source_raw"]
 
             old_rts = seg.get("rashei_tevos", [])
-            new_rts = rtr.extract_rashei_tevos(
-                raw, maamar_id=mid, seg_index=sidx, contextual_overrides=overrides
-            )
+            new_rts = rtr.extract_rashei_tevos(raw, maamar_id=mid, seg_index=sidx, contextual_overrides=overrides)
             if new_rts != old_rts:
                 old_by_span = {(r["char_start"], r["char_end"], r["abbr"]): r["expanded_he"] for r in old_rts}
                 new_by_span = {(r["char_start"], r["char_end"], r["abbr"]): r["expanded_he"] for r in new_rts}
@@ -299,17 +297,15 @@ def run_cleanup(*, apply: bool, strict_targets: bool = False) -> int:
                 if pkey:
                     seen_gl_keys.add(pkey)
 
-                new_glosses.append({
-                    "char_start": gs,
-                    "char_end": ge,
-                    "phrase_he": ph,
-                    "gloss_he": gtxt,
-                })
-                ov_rts = [
-                    rt["abbr"]
-                    for rt in new_rts
-                    if max(gs, rt["char_start"]) < min(ge, rt["char_end"])
-                ]
+                new_glosses.append(
+                    {
+                        "char_start": gs,
+                        "char_end": ge,
+                        "phrase_he": ph,
+                        "gloss_he": gtxt,
+                    }
+                )
+                ov_rts = [rt["abbr"] for rt in new_rts if max(gs, rt["char_start"]) < min(ge, rt["char_end"])]
                 if ov_rts:
                     remaining_rt_overlaps.append((mid, sidx, ph, ov_rts))
 
@@ -369,7 +365,9 @@ def main() -> int:
     grp = ap.add_mutually_exclusive_group(required=True)
     grp.add_argument("--dry-run", action="store_true", help="Report exact changes without writing files")
     grp.add_argument("--apply", action="store_true", help="Write cleaned shards and refresh manifest timestamp")
-    ap.add_argument("--strict-targets", action="store_true", help="Fail if hardcoded cleanup targets were already cleaned")
+    ap.add_argument(
+        "--strict-targets", action="store_true", help="Fail if hardcoded cleanup targets were already cleaned"
+    )
     args = ap.parse_args()
     return run_cleanup(apply=bool(args.apply), strict_targets=bool(args.strict_targets))
 

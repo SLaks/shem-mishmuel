@@ -49,8 +49,8 @@ OTZARIA_CATALOG_PATH = ROOT / "local_db" / "external_sources" / "catalogs" / "ot
 WIKISOURCE_GAP_ROOTS: tuple[tuple[str, str], ...] = (
     ("קול שמחה", "kotzk_gur_peshischa"),
     ("בוצינא דנהורא", "classic_chassidus"),
-    ("טעמי המצות לרדב\"ז", "kabbalah_rishonim"),
-    ("לקוטי תורה (אריז\"ל)", "kabbalah_rishonim"),
+    ('טעמי המצות לרדב"ז', "kabbalah_rishonim"),
+    ('לקוטי תורה (אריז"ל)', "kabbalah_rishonim"),
 )
 
 
@@ -145,7 +145,7 @@ def fetch_gap_works(*, dry_run: bool = False, max_workers: int = 6) -> dict[str,
                     wiki_ok += 1
                 else:
                     for cand_t in esr._search_wikisource(root_title)[:2]:
-                        if "אדמו\"ר הזקן" in cand_t or "תניא" in cand_t:
+                        if 'אדמו"ר הזקן' in cand_t or "תניא" in cand_t:
                             continue
                         if esr._fetch_wikisource_page(cand_t):
                             wiki_ok += 1
@@ -159,7 +159,10 @@ def fetch_gap_works(*, dry_run: bool = False, max_workers: int = 6) -> dict[str,
         log.debug("ChabadLibrary probe skipped: %s", e)
         cl_cnt = 0
 
-    print(f"[gap_fill fetch] Otzaria downloaded={ok_otz}/{len(pending)}, Wikisource pages={wiki_ok}, ChabadLibrary={cl_cnt}", flush=True)
+    print(
+        f"[gap_fill fetch] Otzaria downloaded={ok_otz}/{len(pending)}, Wikisource pages={wiki_ok}, ChabadLibrary={cl_cnt}",
+        flush=True,
+    )
     return {
         "otzaria_downloaded": ok_otz,
         "otzaria_total": len(targets),
@@ -315,9 +318,15 @@ def index_gap_works() -> dict[str, int]:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Exact-path Otzaria, Wikisource & ChabadLibrary Chassidic/Halachic gap fill")
-    ap.add_argument("--fetch", action="store_true", help="Download missing registry Otzaria paths & Wikisource/ChabadLibrary gaps")
-    ap.add_argument("--index", action="store_true", help="Index cached gap texts into external_segments + external_cocitations")
+    ap = argparse.ArgumentParser(
+        description="Exact-path Otzaria, Wikisource & ChabadLibrary Chassidic/Halachic gap fill"
+    )
+    ap.add_argument(
+        "--fetch", action="store_true", help="Download missing registry Otzaria paths & Wikisource/ChabadLibrary gaps"
+    )
+    ap.add_argument(
+        "--index", action="store_true", help="Index cached gap texts into external_segments + external_cocitations"
+    )
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 

@@ -100,15 +100,14 @@ class TestCitationHighlighter(unittest.TestCase):
             "לְהִשְׂתָּרֵר עִם אֱלֹהִים וְעִם אֲנָשִׁים הַמִּתְקוֹמְמִים בְּלֶכְתָּם עַתָּה אֶל אַדְמַת נֵכָר."
         )
         sforno_anc = (
-            'הספורנו בפרשת ויגש מ"ו פסוק ה\' וישאו בני ישראל, שהיו צריכין מכאן ואילך להיותם '
+            "הספורנו בפרשת ויגש מ\"ו פסוק ה' וישאו בני ישראל, שהיו צריכין מכאן ואילך להיותם "
             'עם בני ישראל להשתרר עם אלקים ועם אנשים המתקוממים בלכתם עתה אל אדמת נכר עכ"ל'
         )
         self.assertEqual(ch.find_quoted_spans(sforno_ex, sforno_anc, citation_mode="direct_quote"), [])
 
         # Jeremiah 2:2 typo (לכחך/לכתך) + maqaf
         jer_ex = (
-            "הָלֹ֡ךְ וְֽקָרָ֩אתָ֩ בְאׇזְנֵ֨י יְרוּשָׁלַ֜͏ִם לֵאמֹ֗ר כֹּ֚ה אָמַ֣ר יְהֹוָ֔ה "
-            "זָכַ֤רְתִּי לָךְ֙ חֶ֣סֶד נְעוּרַ֔יִךְ אַהֲבַ֖ת כְּלוּלֹתָ֑יִךְ לֶכְתֵּ֤ךְ אַֽחֲרַי֙ בַּמִּדְבָּ֔ר בְּאֶ֖רֶץ לֹ֥א זְרוּעָֽה׃"
+            "הָלֹ֡ךְ וְֽקָרָ֩אתָ֩ בְאׇזְנֵ֨י יְרוּשָׁלַ֜͏ִם לֵאמֹ֗ר כֹּ֚ה אָמַ֣ר יְהֹוָ֔ה זָכַ֤רְתִּי לָךְ֙ חֶ֣סֶד נְעוּרַ֔יִךְ אַהֲבַ֖ת כְּלוּלֹתָ֑יִךְ לֶכְתֵּ֤ךְ אַֽחֲרַי֙ בַּמִּדְבָּ֔ר בְּאֶ֖רֶץ לֹ֥א זְרוּעָֽה׃"
         )
         jer_sp = ch.find_quoted_spans(
             jer_ex, "זכרתי לך חסד נעוריך אהבת כלילותיך לכחך אחרי במדבר בארץ לא זרועה", citation_mode="direct_quote"
@@ -119,26 +118,17 @@ class TestCitationHighlighter(unittest.TestCase):
         self.assertTrue(hit.endswith("זְרוּעָֽה"))
 
         # Piotrkow apocopation, parenthetical bridging, Keri/Ketiv brackets
-        rashi_ex = (
-            "ועשית כל מלאכתך. כְּשֶׁתָּבֹא שַׁבָּת יְהֵא בְעֵינֶיךָ כְּאִלּוּ כָּל מְלַאכְתְּךָ עֲשׂוּיָה, "
-            "שֶׁלֹּא תְהַרְהֵר אַחַר מְלָאכָה (שם):"
-        )
+        rashi_ex = "ועשית כל מלאכתך. כְּשֶׁתָּבֹא שַׁבָּת יְהֵא בְעֵינֶיךָ כְּאִלּוּ כָּל מְלַאכְתְּךָ עֲשׂוּיָה, שֶׁלֹּא תְהַרְהֵר אַחַר מְלָאכָה (שם):"
         rashi_sp = ch.find_quoted_spans(rashi_ex, "כל מלאכתך עשוי'", citation_mode="paraphrase")
         self.assertEqual(len(rashi_sp), 1)
         self.assertEqual(rashi_ex[rashi_sp[0][0] : rashi_sp[0][1]], "כָּל מְלַאכְתְּךָ עֲשׂוּיָה")
 
-        ex34 = (
-            "נֹצֵ֥ר*(בספרי תימן נֹצֵ֥ר בנו״ן רגילה) חֶ֙סֶד֙ לָאֲלָפִ֔ים נֹשֵׂ֥א עָוֺ֛ן וָפֶ֖שַׁע "
-            "וְחַטָּאָ֑ה וְנַקֵּה֙ לֹ֣א יְנַקֶּ֔ה פֹּקֵ֣ד ׀ עֲוֺ֣ן אָב֗וֹת עַל־בָּנִים֙"
-        )
+        ex34 = "נֹצֵ֥ר*(בספרי תימן נֹצֵ֥ר בנו״ן רגילה) חֶ֙סֶד֙ לָאֲלָפִ֔ים נֹשֵׂ֥א עָוֺ֛ן וָפֶ֖שַׁע וְחַטָּאָ֑ה וְנַקֵּה֙ לֹ֣א יְנַקֶּ֔ה פֹּקֵ֣ד ׀ עֲוֺ֣ן אָב֗וֹת עַל־בָּנִים֙"
         ex34_sp = ch.find_quoted_spans(ex34, "נוצר חסד", citation_mode="direct_quote")
         self.assertEqual(len(ex34_sp), 1)
         self.assertTrue(ex34[ex34_sp[0][0] : ex34_sp[0][1]].startswith("נֹצֵ֥ר"))
 
-        esther_ex = (
-            "קִיְּמ֣וּ (וקבל) [וְקִבְּל֣וּ] הַיְּהוּדִים֩ ׀ עֲלֵיהֶ֨ם ׀ וְעַל־זַרְעָ֜ם וְעַ֨ל כׇּל־הַנִּלְוִ֤ים "
-            "עֲלֵיהֶם֙ וְלֹ֣א יַעֲב֔וֹר לִהְי֣וֹת עֹשִׂ֗ים"
-        )
+        esther_ex = "קִיְּמ֣וּ (וקבל) [וְקִבְּל֣וּ] הַיְּהוּדִים֩ ׀ עֲלֵיהֶ֨ם ׀ וְעַל־זַרְעָ֜ם וְעַ֨ל כׇּל־הַנִּלְוִ֤ים עֲלֵיהֶם֙ וְלֹ֣א יַעֲב֔וֹר לִהְי֣וֹת עֹשִׂ֗ים"
         est_sp = ch.find_quoted_spans(esther_ex, "קיימו וקבלו", citation_mode="direct_quote")
         self.assertEqual(len(est_sp), 1)
         self.assertEqual(esther_ex[est_sp[0][0] : est_sp[0][1]], "קִיְּמ֣וּ (וקבל) [וְקִבְּל֣וּ]")
@@ -170,7 +160,9 @@ class TestCitationHighlighter(unittest.TestCase):
             "המליך אות ל' וקשר לו כתר וצר בו מאזנים בעולם ותשרי בשנה וכבד בנפש. "
             "המליך אות ע' וקשר לו כתר וצר בו גדי בעולם וטבת בשנה והמסס בנפש...."
         )
-        sy_anc = 'בספר יצירה פ"ה מ"י המליך אות ע\' ברוגז וקשר לו כתר וצרפן זה בזה וצר בהם גדי בעולם וטבת בשנה וכבד בנפש זו"נ'
+        sy_anc = (
+            'בספר יצירה פ"ה מ"י המליך אות ע\' ברוגז וקשר לו כתר וצרפן זה בזה וצר בהם גדי בעולם וטבת בשנה וכבד בנפש זו"נ'
+        )
         sy_sp = ch.find_quoted_spans(sy_ex, sy_anc, citation_mode="direct_quote")
         self.assertGreaterEqual(len(sy_sp), 1)
         joined = " ".join(sy_ex[s:e] for s, e in sy_sp)
@@ -183,14 +175,16 @@ class TestCitationHighlighter(unittest.TestCase):
             "מצאו שכבה מדשנו ומדליקו ממזבח העולה, והילכך לעולם נר מערבי דולק להדליק ממנו האחרים."
         )
         self.assertEqual(
-            ch.find_quoted_spans(ran_ex, 'מדברי הר"ן הי\' דולק והולך לעולם', citation_mode="paraphrase"), []
+            ch.find_quoted_spans(ran_ex, "מדברי הר\"ן הי' דולק והולך לעולם", citation_mode="paraphrase"), []
         )
         shab_ex = (
             "תָּנוּ רַבָּנַן: מִצְוַת חֲנוּכָּה נֵר אִישׁ וּבֵיתוֹ... אָמַר עוּלָּא: פְּלִיגִי בַּהּ תְּרֵי אָמוֹרָאֵי בְּמַעְרְבָא, "
             "חַד אָמַר טַעְמָא דְּבֵית שַׁמַּאי כְּנֶגֶד פָּרֵי הַחַג, וְטַעְמָא דְּבֵית הִלֵּל דְּמַעֲלִין בַּקֹּדֶשׁ וְאֵין"
         )
         shab_sp = ch.find_quoted_spans(
-            shab_ex, 'דטעמא דב"ש כנגד פרי החג, וטעמא דב"ה משום דמעלין בקודש ואין מורידין', citation_mode="composite_quote"
+            shab_ex,
+            'דטעמא דב"ש כנגד פרי החג, וטעמא דב"ה משום דמעלין בקודש ואין מורידין',
+            citation_mode="composite_quote",
         )
         self.assertTrue(shab_sp)
         self.assertFalse(shab_ex[shab_sp[-1][0] : shab_sp[-1][1]].endswith("וְאֵין"))
@@ -269,9 +263,16 @@ class TestCitationHighlighter(unittest.TestCase):
             "source_provider": "sefaria",
             "source_license": "Public Domain",
             "diyuk_check": diyuk_check,
-            "verification": {"status": "verified_paraphrase", "method": "context_free_verifier_agent", "confidence": 0.9, "audit_id": "aud-1"},
+            "verification": {
+                "status": "verified_paraphrase",
+                "method": "context_free_verifier_agent",
+                "confidence": 0.9,
+                "audit_id": "aud-1",
+            },
         }
-        stale_ov = {"entries": {"test-maamar-01::cit-ov-1::0": {"excerpt_sha256": "000000000000", "quote_substrings": [sub]}}}
+        stale_ov = {
+            "entries": {"test-maamar-01::cit-ov-1::0": {"excerpt_sha256": "000000000000", "quote_substrings": [sub]}}
+        }
         ch.annotate_citation(cit, None, maamar_id="test-maamar-01", overrides=stale_ov)
         self.assertNotIn("quote_spans", cit)
 
@@ -328,8 +329,17 @@ class TestCitationHighlighter(unittest.TestCase):
                 "source_text_available": True,
                 "source_provider": "sefaria",
                 "source_license": "Public Domain",
-                "diyuk_check": {"has_verbal_diyuk": True, "diyuk_phrase_he": "ביטוי מיוחד", "diyuk_phrase_in_sefaria": True},
-                "verification": {"status": "verified_paraphrase", "method": "context_free_verifier_agent", "confidence": 0.9, "audit_id": "aud-1"},
+                "diyuk_check": {
+                    "has_verbal_diyuk": True,
+                    "diyuk_phrase_he": "ביטוי מיוחד",
+                    "diyuk_phrase_in_sefaria": True,
+                },
+                "verification": {
+                    "status": "verified_paraphrase",
+                    "method": "context_free_verifier_agent",
+                    "confidence": 0.9,
+                    "audit_id": "aud-1",
+                },
             }
             shard_path = maamar_dir / "test-maamar-01.json"
             shard_path.write_text(json.dumps(_minimal_valid_shard([cit]), ensure_ascii=False), encoding="utf-8")

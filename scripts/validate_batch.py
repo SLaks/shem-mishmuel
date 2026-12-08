@@ -118,7 +118,9 @@ def validate_split(in_items: list[Any], out_items: list[Any]) -> tuple[int, list
     errors: list[str] = []
     warnings: list[str] = []
     exp_by_k = {it["k"]: it for it in in_items if isinstance(it, dict) and it.get("k")}
-    out_by_k = _check_id_parity(list(exp_by_k.keys()), out_items, lambda x: x.get("k") or x.get("chapter_key"), "split", errors)
+    out_by_k = _check_id_parity(
+        list(exp_by_k.keys()), out_items, lambda x: x.get("k") or x.get("chapter_key"), "split", errors
+    )
 
     for k, src in exp_by_k.items():
         out = out_by_k.get(k)
@@ -212,7 +214,9 @@ def validate_option_c(in_items: list[Any], out_items: list[Any]) -> tuple[int, l
     errors: list[str] = []
     warnings: list[str] = []
     exp_by_id = {it["id"]: it for it in in_items if isinstance(it, dict) and it.get("id")}
-    out_by_id = _check_id_parity(list(exp_by_id.keys()), out_items, lambda x: x.get("id") or x.get("maamar_id"), "option_c", errors)
+    out_by_id = _check_id_parity(
+        list(exp_by_id.keys()), out_items, lambda x: x.get("id") or x.get("maamar_id"), "option_c", errors
+    )
 
     for mid, src in exp_by_id.items():
         out = out_by_id.get(mid)
@@ -228,7 +232,11 @@ def validate_option_c(in_items: list[Any], out_items: list[Any]) -> tuple[int, l
                 errors.append(f"[{mid}] Invalid/short/vocalized hdr ({len(hdr)} chars)")
 
             sub_hdr = out.get("sub") or out.get("subtitle_he")
-            if sub_hdr is not None and str(sub_hdr).strip() and not _is_valid_unpointed_he(str(sub_hdr), min_len=4, max_len=200):
+            if (
+                sub_hdr is not None
+                and str(sub_hdr).strip()
+                and not _is_valid_unpointed_he(str(sub_hdr), min_len=4, max_len=200)
+            ):
                 errors.append(f"[{mid}] Invalid sub/subtitle_he (contains nikud or ASCII)")
 
             mavo = out.get("mavo")
@@ -263,7 +271,11 @@ def validate_option_c(in_items: list[Any], out_items: list[Any]) -> tuple[int, l
                                 errors.append(f"[{mid}] Invalid/short/pointed mavo.k[{ki}].q")
                                 break
                             klbl = kitem.get("lbl") or kitem.get("label_he")
-                            if klbl is not None and str(klbl).strip() and not _is_valid_unpointed_he(str(klbl), min_len=2, max_len=120):
+                            if (
+                                klbl is not None
+                                and str(klbl).strip()
+                                and not _is_valid_unpointed_he(str(klbl), min_len=2, max_len=120)
+                            ):
                                 errors.append(f"[{mid}] Invalid/pointed mavo.k[{ki}].lbl")
                                 break
                 elif body_count >= 2:
@@ -298,8 +310,14 @@ def validate_option_c(in_items: list[Any], out_items: list[Any]) -> tuple[int, l
                             continue
                         cid = str(sp.get("cid") or "")
                         sref = str(sp.get("sref") or sp.get("sefaria_ref") or "")
-                        if (not cid and not sref) or (cid and cid not in allowed_cids) or (sref and sref not in allowed_srefs):
-                            errors.append(f"[{mid}] Hallucinated parallel ref/cid in pars[{pi}]: cid={cid!r}, sref={sref!r}")
+                        if (
+                            (not cid and not sref)
+                            or (cid and cid not in allowed_cids)
+                            or (sref and sref not in allowed_srefs)
+                        ):
+                            errors.append(
+                                f"[{mid}] Hallucinated parallel ref/cid in pars[{pi}]: cid={cid!r}, sref={sref!r}"
+                            )
                         if cid:
                             if cid in seen_p_cids:
                                 errors.append(f"[{mid}] Duplicate parallel cid {cid!r} in pars[{pi}]")
@@ -357,7 +375,9 @@ def validate_option_c(in_items: list[Any], out_items: list[Any]) -> tuple[int, l
                 errors.append(f"[{mid}:seg{s_i}] Missing segment in output")
                 continue
 
-            errors.extend(f"[{mid}:seg{s_i}] Forbidden legacy field '{fk}'" for fk in FORBIDDEN_BIUR_KEYS if fk in seg_out)
+            errors.extend(
+                f"[{mid}:seg{s_i}] Forbidden legacy field '{fk}'" for fk in FORBIDDEN_BIUR_KEYS if fk in seg_out
+            )
 
             if mode == "full":
                 role = seg_out.get("r") or seg_out.get("discourse_role")
@@ -369,7 +389,9 @@ def validate_option_c(in_items: list[Any], out_items: list[Any]) -> tuple[int, l
             raw_forms, tok_count = _reconstruct_option_c_seg_texts(seg_in)
             if not is_hdr:
                 step = (seg_out.get("step") or seg_out.get("step_he") or "").strip()
-                if not _is_valid_unpointed_he(step, min_len=4, max_len=140) or any(step == rf.strip() for rf in raw_forms):
+                if not _is_valid_unpointed_he(step, min_len=4, max_len=140) or any(
+                    step == rf.strip() for rf in raw_forms
+                ):
                     errors.append(f"[{mid}:seg{s_i}] Missing, vocalized, ASCII, or verbatim step")
                 elif _word_count(step) > 15:
                     warnings.append(f"[{mid}:seg{s_i}] step is {_word_count(step)} words (target 4-12)")
@@ -397,7 +419,9 @@ def validate_option_c(in_items: list[Any], out_items: list[Any]) -> tuple[int, l
                         if not bad_split:
                             sub_steps = seg_out.get("sub_steps")
                             if not isinstance(sub_steps, list) or len(sub_steps) != len(splits) + 1:
-                                errors.append(f"[{mid}:seg{s_i}] sub_steps must have length {len(splits) + 1} matching splits")
+                                errors.append(
+                                    f"[{mid}:seg{s_i}] sub_steps must have length {len(splits) + 1} matching splits"
+                                )
                             elif any(not _is_valid_unpointed_he(ss, min_len=4, max_len=140) for ss in sub_steps):
                                 errors.append(f"[{mid}:seg{s_i}] Invalid/vocalized item inside sub_steps")
 
@@ -416,16 +440,22 @@ def validate_option_c(in_items: list[Any], out_items: list[Any]) -> tuple[int, l
                             errors.append(f"[{mid}:seg{s_i}] gl[{gi}] must be [phrase, gloss]")
                             break
                         if not ph or (raw_forms and not any(ph in rf for rf in raw_forms)):
-                            errors.append(f"[{mid}:seg{s_i}] gl[{gi}] phrase not found verbatim in segment: {ph[:30]!r}")
+                            errors.append(
+                                f"[{mid}:seg{s_i}] gl[{gi}] phrase not found verbatim in segment: {ph[:30]!r}"
+                            )
                         elif not _is_valid_unpointed_he(gtxt, min_len=3, max_len=140):
-                            errors.append(f"[{mid}:seg{s_i}] gl[{gi}] gloss explanation must be 3..140 unpointed Hebrew chars")
+                            errors.append(
+                                f"[{mid}:seg{s_i}] gl[{gi}] gloss explanation must be 3..140 unpointed Hebrew chars"
+                            )
                         else:
                             rf_match = next((rf for rf in raw_forms if ph in rf), None)
                             if rf_match is not None:
                                 gs_pos = rf_match.find(ph)
                                 ge_pos = gs_pos + len(ph)
                                 if rf_match not in rt_cache_by_form:
-                                    rt_cache_by_form[rf_match] = rtr.extract_rashei_tevos(rf_match, contextual_overrides={})
+                                    rt_cache_by_form[rf_match] = rtr.extract_rashei_tevos(
+                                        rf_match, contextual_overrides={}
+                                    )
                                 rt_spans = rt_cache_by_form[rf_match]
                                 gl_reasons = gf.check_gloss_quality(rf_match, gs_pos, ge_pos, ph, gtxt, rt_spans)
                                 if gl_reasons:
@@ -439,9 +469,7 @@ def validate_option_c(in_items: list[Any], out_items: list[Any]) -> tuple[int, l
                                 seen_gl_spans_seg.append((gs_pos, ge_pos))
                             pkey = gf.normalize_gloss_phrase_key(ph)
                             if pkey and pkey in seen_gl_keys:
-                                errors.append(
-                                    f"[{mid}:seg{s_i}] gl[{gi}] duplicate gloss phrase in maamar: {ph!r}"
-                                )
+                                errors.append(f"[{mid}:seg{s_i}] gl[{gi}] duplicate gloss phrase in maamar: {ph!r}")
                             elif pkey:
                                 seen_gl_keys.add(pkey)
 
@@ -452,7 +480,9 @@ def validate_parallel(in_items: list[Any], out_items: list[Any]) -> tuple[int, l
     errors: list[str] = []
     warnings: list[str] = []
     exp_by_id = {it["id"]: it for it in in_items if isinstance(it, dict) and it.get("id")}
-    out_by_id = _check_id_parity(list(exp_by_id.keys()), out_items, lambda x: x.get("id") or x.get("maamar_id"), "parallel", errors)
+    out_by_id = _check_id_parity(
+        list(exp_by_id.keys()), out_items, lambda x: x.get("id") or x.get("maamar_id"), "parallel", errors
+    )
 
     for mid, src in exp_by_id.items():
         out = out_by_id.get(mid)
@@ -543,7 +573,12 @@ def validate_parallel_blind(in_items: list[Any], out_items: list[Any]) -> tuple[
         if not isinstance(sc, dict):
             errors.append(f"[{bid}] Missing 'scores' object")
             continue
-        sa, cd, pv, tot = sc.get("shared_anchor"), sc.get("conceptual_depth"), sc.get("pedagogical_value"), sc.get("total")
+        sa, cd, pv, tot = (
+            sc.get("shared_anchor"),
+            sc.get("conceptual_depth"),
+            sc.get("pedagogical_value"),
+            sc.get("total"),
+        )
         if not all(_is_int(x) for x in (sa, cd, pv, tot)):
             errors.append(f"[{bid}] All score fields must be integers: {sc!r}")
             continue
@@ -574,14 +609,20 @@ def validate_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int, list
                 bid = str(sub.get("bid") or sub.get("blind_id"))
                 exp_cls[bid] = str(sub.get("cls") or "cit")
 
-    out_by_id = _check_id_parity(list(exp_cls.keys()), out_items, lambda x: x.get("bid") or x.get("blind_id"), "blind", errors)
+    out_by_id = _check_id_parity(
+        list(exp_cls.keys()), out_items, lambda x: x.get("bid") or x.get("blind_id"), "blind", errors
+    )
 
     for bid, cls in exp_cls.items():
         v = out_by_id.get(bid)
         if not v:
             continue
-        _validate_claim_he(v.get("src_claim") or v.get("independent_source_claim_he"), bid, "src_claim", errors, warnings)
-        _validate_claim_he(v.get("tgt_claim") or v.get("independent_target_claim_he"), bid, "tgt_claim", errors, warnings)
+        _validate_claim_he(
+            v.get("src_claim") or v.get("independent_source_claim_he"), bid, "src_claim", errors, warnings
+        )
+        _validate_claim_he(
+            v.get("tgt_claim") or v.get("independent_target_claim_he"), bid, "tgt_claim", errors, warnings
+        )
         verd = v.get("v") or v.get("verdict") or ""
         if cls in ("cit", "citation"):
             if verd not in ("accepted", "accepted_with_girsa_note", "marked_unconfirmed", "rejected"):
@@ -658,8 +699,20 @@ def validate_vague_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int
         v = out_by_id.get(bid)
         if not v:
             continue
-        _validate_claim_he(v.get("independent_source_claim_he") or v.get("src_claim"), bid, "independent_source_claim_he", errors, warnings)
-        _validate_claim_he(v.get("independent_target_claim_he") or v.get("tgt_claim"), bid, "independent_target_claim_he", errors, warnings)
+        _validate_claim_he(
+            v.get("independent_source_claim_he") or v.get("src_claim"),
+            bid,
+            "independent_source_claim_he",
+            errors,
+            warnings,
+        )
+        _validate_claim_he(
+            v.get("independent_target_claim_he") or v.get("tgt_claim"),
+            bid,
+            "independent_target_claim_he",
+            errors,
+            warnings,
+        )
         verd = v.get("verdict") or v.get("v") or ""
         if verd not in ("accepted", "accepted_with_girsa_note", "marked_unconfirmed", "rejected"):
             errors.append(f"[{bid}] Invalid verdict {verd!r}")
@@ -713,8 +766,20 @@ def validate_cue_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int, 
         v = out_by_id.get(bid)
         if not v:
             continue
-        _validate_claim_he(v.get("independent_source_claim_he") or v.get("src_claim") or v.get("src_claim_he"), bid, "independent_source_claim_he", errors, warnings)
-        _validate_claim_he(v.get("independent_target_claim_he") or v.get("tgt_claim") or v.get("tgt_claim_he"), bid, "independent_target_claim_he", errors, warnings)
+        _validate_claim_he(
+            v.get("independent_source_claim_he") or v.get("src_claim") or v.get("src_claim_he"),
+            bid,
+            "independent_source_claim_he",
+            errors,
+            warnings,
+        )
+        _validate_claim_he(
+            v.get("independent_target_claim_he") or v.get("tgt_claim") or v.get("tgt_claim_he"),
+            bid,
+            "independent_target_claim_he",
+            errors,
+            warnings,
+        )
         verd = v.get("verdict") or v.get("v") or ""
         if verd not in ("accepted", "accepted_with_girsa_note", "marked_unconfirmed", "rejected"):
             errors.append(f"[{bid}] Invalid verdict {verd!r}")
@@ -726,14 +791,28 @@ def validate_selfref_blind(in_items: list[Any], out_items: list[Any]) -> tuple[i
     errors: list[str] = []
     warnings: list[str] = []
     exp_ids = [str(it["blind_id"]) for it in in_items if isinstance(it, dict) and it.get("blind_id")]
-    out_by_id = _check_id_parity(exp_ids, out_items, lambda x: x.get("blind_id") or x.get("bid"), "selfref_blind", errors)
+    out_by_id = _check_id_parity(
+        exp_ids, out_items, lambda x: x.get("blind_id") or x.get("bid"), "selfref_blind", errors
+    )
 
     for bid in exp_ids:
         v = out_by_id.get(bid)
         if not v:
             continue
-        _validate_claim_he(v.get("src_claim_he") or v.get("src_claim") or v.get("independent_source_claim_he"), bid, "src_claim_he", errors, warnings)
-        _validate_claim_he(v.get("tgt_claim_he") or v.get("tgt_claim") or v.get("independent_target_claim_he"), bid, "tgt_claim_he", errors, warnings)
+        _validate_claim_he(
+            v.get("src_claim_he") or v.get("src_claim") or v.get("independent_source_claim_he"),
+            bid,
+            "src_claim_he",
+            errors,
+            warnings,
+        )
+        _validate_claim_he(
+            v.get("tgt_claim_he") or v.get("tgt_claim") or v.get("independent_target_claim_he"),
+            bid,
+            "tgt_claim_he",
+            errors,
+            warnings,
+        )
         verd = v.get("verdict") or v.get("v") or ""
         if verd not in ("accepted", "rejected"):
             errors.append(f"[{bid}] Invalid verdict {verd!r} (must be accepted|rejected)")
@@ -745,7 +824,9 @@ def validate_nikud_homograph(in_items: list[Any], out_items: list[Any]) -> tuple
     errors: list[str] = []
     warnings: list[str] = []
     exp_by_id = {str(it["item_id"]): it for it in in_items if isinstance(it, dict) and it.get("item_id")}
-    out_by_id = _check_id_parity(list(exp_by_id.keys()), out_items, lambda x: x.get("item_id"), "nikud_homograph", errors)
+    out_by_id = _check_id_parity(
+        list(exp_by_id.keys()), out_items, lambda x: x.get("item_id"), "nikud_homograph", errors
+    )
 
     for iid, src in exp_by_id.items():
         ans = out_by_id.get(iid)
@@ -769,7 +850,7 @@ def validate_nikud_homograph(in_items: list[Any], out_items: list[Any]) -> tuple
 
         raw_tok = str(src.get("raw_tok") or "")
         proj = na.project_nikud_onto_raw(raw_tok, chosen_str)
-        if proj is None and raw_tok.endswith(("'", "\u05F3")):
+        if proj is None and raw_tok.endswith(("'", "\u05f3")):
             proj = na.retruncate_pointed_geresh(raw_tok, chosen_str)
         if not proj or not na.has_vowel(proj) or not na.matches_printer_vowels(raw_tok, proj):
             errors.append(f"[{iid}] Vocalization {chosen_str!r} fails consonant/vowel lock against raw {raw_tok!r}")
@@ -781,7 +862,9 @@ def validate_cbatch(in_items: list[Any], out_items: list[Any]) -> tuple[int, lis
     errors: list[str] = []
     warnings: list[str] = []
     exp_by_id = {str(it["id"]): it for it in in_items if isinstance(it, dict) and it.get("id")}
-    out_by_id = _check_id_parity(list(exp_by_id.keys()), out_items, lambda x: x.get("id") or x.get("maamar_id"), "cbatch", errors)
+    out_by_id = _check_id_parity(
+        list(exp_by_id.keys()), out_items, lambda x: x.get("id") or x.get("maamar_id"), "cbatch", errors
+    )
 
     for mid, src in exp_by_id.items():
         out = out_by_id.get(mid)
@@ -935,7 +1018,9 @@ def validate_unresolved_blind(in_items: list[Any], out_items: list[Any]) -> tupl
         elif env.get("bid") or env.get("blind_id"):
             exp_ids.append(str(env.get("bid") or env.get("blind_id")))
 
-    out_by_id = _check_id_parity(exp_ids, out_items, lambda x: x.get("bid") or x.get("blind_id"), "unresolved_blind", errors)
+    out_by_id = _check_id_parity(
+        exp_ids, out_items, lambda x: x.get("bid") or x.get("blind_id"), "unresolved_blind", errors
+    )
 
     for bid in exp_ids:
         v = out_by_id.get(bid)
@@ -1004,7 +1089,9 @@ def validate_typo_triage(in_items: list[Any], out_items: list[Any]) -> tuple[int
             if not _is_valid_unpointed_he(sugg_he, min_len=1, max_len=120):
                 errors.append(f"[{tid}] Invalid/pointed/ASCII suggested_he: {sugg_he!r}")
             elif strip_diacritics(sugg_he) == strip_diacritics(orig_he):
-                errors.append(f"[{tid}] suggested_he {sugg_he!r} must differ consonantally from original_he {orig_he!r}")
+                errors.append(
+                    f"[{tid}] suggested_he {sugg_he!r} must differ consonantally from original_he {orig_he!r}"
+                )
             kind = ans.get("kind")
             if kind not in VALID_TYPO_KINDS:
                 errors.append(f"[{tid}] Invalid typo kind {kind!r}")
@@ -1017,7 +1104,9 @@ def validate_typo_triage(in_items: list[Any], out_items: list[Any]) -> tuple[int
                 if ASCII_ALPHA_RE.search(snk):
                     errors.append(f"[{tid}] ASCII leaked into suggested_nikud: {snk!r}")
                 elif sugg_he and strip_diacritics(snk) != strip_diacritics(sugg_he):
-                    errors.append(f"[{tid}] suggested_nikud {snk!r} drifted consonantally from suggested_he {sugg_he!r}")
+                    errors.append(
+                        f"[{tid}] suggested_nikud {snk!r} drifted consonantally from suggested_he {sugg_he!r}"
+                    )
                 elif (nk_err := _has_forbidden_nikud_marks(snk, sugg_he or orig_he)) is not None:
                     errors.append(f"[{tid}] suggested_nikud: {nk_err}: {snk!r}")
         elif decision == "nikud_only":
@@ -1032,7 +1121,11 @@ def validate_typo_triage(in_items: list[Any], out_items: list[Any]) -> tuple[int
             elif (nk_err := _has_forbidden_nikud_marks(fixed_nk, orig_he)) is not None:
                 errors.append(f"[{tid}] fixed_nikud: {nk_err}: {fixed_nk!r}")
             note_he = ans.get("note_he")
-            if note_he is not None and str(note_he).strip() and not _is_valid_unpointed_he(str(note_he), min_len=4, max_len=160):
+            if (
+                note_he is not None
+                and str(note_he).strip()
+                and not _is_valid_unpointed_he(str(note_he), min_len=4, max_len=160)
+            ):
                 errors.append(f"[{tid}] Invalid/pointed/ASCII note_he in nikud_only: {note_he!r}")
         else:
             reason_he = ans.get("reason_he")
@@ -1040,7 +1133,9 @@ def validate_typo_triage(in_items: list[Any], out_items: list[Any]) -> tuple[int
                 if not _is_valid_unpointed_he(str(reason_he), min_len=3, max_len=140):
                     errors.append(f"[{tid}] Invalid/pointed/ASCII reason_he: {reason_he!r}")
                 elif _word_count(reason_he) > 12:
-                    warnings.append(f"[{tid}] false_positive reason_he is {_word_count(reason_he)} words (target <= 12)")
+                    warnings.append(
+                        f"[{tid}] false_positive reason_he is {_word_count(reason_he)} words (target <= 12)"
+                    )
 
     return len(exp_by_id), errors, warnings
 

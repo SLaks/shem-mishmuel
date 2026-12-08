@@ -99,10 +99,13 @@ def _resolve_paths(run_dir: str | Path | None) -> RunPaths:
 def _connect_existing_db(db_path: Path) -> Generator[sqlite3.Connection, None, None]:
     """Fail loudly if `db_path` does not exist, then delegate to `smlib.io.open_sqlite`."""
     if not Path(db_path).is_file():
-        record_pipeline_issue(STAGE, "sqlite_missing", f"Local Sefaria SQLite not found: {db_path}", db_path=str(db_path))
+        record_pipeline_issue(
+            STAGE, "sqlite_missing", f"Local Sefaria SQLite not found: {db_path}", db_path=str(db_path)
+        )
         raise FileNotFoundError(f"Local Sefaria SQLite not found: {db_path}")
     with smio.open_sqlite(db_path, readonly=True) as conn:
         yield conn
+
 
 MAX_RETRY_BYTES = 39_000
 
@@ -116,7 +119,9 @@ def ref_aliases(sref: str) -> list[str]:
     return ftr.ref_aliases(sref)
 
 
-def snap_word_span(tokens: list[dict[str, Any]], w0: int, w1: int, sw: str = "", ew: str = "") -> tuple[int, int] | None:
+def snap_word_span(
+    tokens: list[dict[str, Any]], w0: int, w1: int, sw: str = "", ew: str = ""
+) -> tuple[int, int] | None:
     n = len(tokens)
     if n == 0 or not isinstance(w0, int) or not isinstance(w1, int):
         return None
@@ -155,7 +160,16 @@ def center_excerpt(target_he: str, query_text: str, max_len: int = 560) -> str:
 
 def configure_run_dir(run_dir: Path) -> None:
     """Set the module-level run paths (kept for backward compatibility with older callers)."""
-    global RUN_DIR, BATCHES_DIR, RETRY_DIR, EXTRACTED_DIR, TOKENS_INDEX_PATH, NORMALIZED_PATH, MISSING_SREFS_PATH, REF_MAP_PATH, RESOLVED_PATH
+    global \
+        RUN_DIR, \
+        BATCHES_DIR, \
+        RETRY_DIR, \
+        EXTRACTED_DIR, \
+        TOKENS_INDEX_PATH, \
+        NORMALIZED_PATH, \
+        MISSING_SREFS_PATH, \
+        REF_MAP_PATH, \
+        RESOLVED_PATH
     p = RunPaths.from_run_dir(run_dir)
     RUN_DIR = p.run_dir
     BATCHES_DIR = p.batches_dir
@@ -182,11 +196,19 @@ def load_all_extracted(run_dir: str | Path | None = None) -> dict[tuple[str, int
         except (OSError, UnicodeDecodeError, json.JSONDecodeError) as e:
             # Segments from an unreadable file surface as `missing_segment_in_extracted` -> retry batches.
             print(f"ERROR parsing {ef.name}: {e}")
-            record_pipeline_issue(STAGE, "extracted_file_unreadable", f"{ef.name}: {e}", run_dir=str(paths.run_dir), file=str(ef))
+            record_pipeline_issue(
+                STAGE, "extracted_file_unreadable", f"{ef.name}: {e}", run_dir=str(paths.run_dir), file=str(ef)
+            )
             continue
         if not isinstance(arr, list):
             print(f"ERROR: {ef.name} is not a JSON list")
-            record_pipeline_issue(STAGE, "extracted_file_not_list", f"{ef.name} is not a JSON list", run_dir=str(paths.run_dir), file=str(ef))
+            record_pipeline_issue(
+                STAGE,
+                "extracted_file_not_list",
+                f"{ef.name} is not a JSON list",
+                run_dir=str(paths.run_dir),
+                file=str(ef),
+            )
             continue
         for item in arr:
             if not isinstance(item, dict):
@@ -226,7 +248,9 @@ def _existing_ref_prefixes(existing_segs: set[str]) -> set[str]:
 def run_check_extract(run_dir: str | Path | None = None) -> int:
     paths = _resolve_paths(run_dir)
     if not paths.tokens_index_path.is_file():
-        record_pipeline_issue(STAGE, "tokens_index_missing", f"Missing {paths.tokens_index_path}", run_dir=str(paths.run_dir))
+        record_pipeline_issue(
+            STAGE, "tokens_index_missing", f"Missing {paths.tokens_index_path}", run_dir=str(paths.run_dir)
+        )
         raise FileNotFoundError(f"Missing segment token index: {paths.tokens_index_path}")
     tok_index = json.loads(paths.tokens_index_path.read_text(encoding="utf-8"))
     by_seg = load_all_extracted(paths.run_dir)
@@ -354,7 +378,7 @@ def run_check_extract(run_dir: str | Path | None = None) -> int:
             sent_dots = [int(x) for x in (ext.get("sent_dots") or []) if isinstance(x, int) and 0 <= x < W]
             colons = [int(x) for x in (ext.get("colons") or []) if isinstance(x, int) and 0 <= x < W]
             quotes_clean: list[list[int]] = []
-            for qp in (ext.get("quotes") or []):
+            for qp in ext.get("quotes") or []:
                 if isinstance(qp, list) and len(qp) == 2:
                     qs = snap_word_span(tokens, qp[0], qp[1])
                     if qs:
@@ -510,10 +534,17 @@ def run_resolve_refs(
 ) -> int:
     paths = _resolve_paths(run_dir)
     if not paths.normalized_path.is_file():
-        record_pipeline_issue(STAGE, "normalized_missing", f"Missing {paths.normalized_path} (run check-extract first)", run_dir=str(paths.run_dir))
+        record_pipeline_issue(
+            STAGE,
+            "normalized_missing",
+            f"Missing {paths.normalized_path} (run check-extract first)",
+            run_dir=str(paths.run_dir),
+        )
         raise FileNotFoundError(f"Missing {paths.normalized_path}; run --stage check-extract first")
     norm_data = json.loads(paths.normalized_path.read_text(encoding="utf-8"))
-    ref_map = json.loads(paths.ref_map_path.read_text(encoding="utf-8")) if paths.ref_map_path.exists() else {"resolved": {}}
+    ref_map = (
+        json.loads(paths.ref_map_path.read_text(encoding="utf-8")) if paths.ref_map_path.exists() else {"resolved": {}}
+    )
     map_res = ref_map.get("resolved", {})
     eff_lp = _effective_learning_path(paths.run_dir, learning_path=learning_path, use_learning=use_learning)
     store = AdaptiveLearningStore.load(eff_lp) if eff_lp and eff_lp.exists() else None
@@ -635,7 +666,10 @@ def run_resolve_refs(
                 cand_cat = hrr.citation_category_for_ref(fsr, row[2])
                 if cand_cat == "shem_mishmuel":
                     continue
-                if cand_cat in ("acharonim_chassidus", "chassidus_acharonim") and req_cat not in ("acharonim_chassidus", "chassidus_acharonim"):
+                if cand_cat in ("acharonim_chassidus", "chassidus_acharonim") and req_cat not in (
+                    "acharonim_chassidus",
+                    "chassidus_acharonim",
+                ):
                     continue
                 ov = czm.asymmetric_word_overlap(exact_text, row[3])
                 if ov >= 0.85:
@@ -716,7 +750,14 @@ def run_resolve_refs(
         return None
 
     resolved_all: dict[str, dict[str, Any]] = {}
-    stats = {"total": 0, "sqlite_resolved": 0, "external": 0, "ext_provider_resolved": 0, "rescued_or_sub": 0, "dropped_missing": 0}
+    stats = {
+        "total": 0,
+        "sqlite_resolved": 0,
+        "external": 0,
+        "ext_provider_resolved": 0,
+        "rescued_or_sub": 0,
+        "dropped_missing": 0,
+    }
     label_errors: list[str] = []
     missing_report: list[dict[str, str]] = []
     ext_matcher = esr.LocalMultiProviderMatcher()
@@ -739,7 +780,13 @@ def run_resolve_refs(
                         stats["dropped_missing"] += 1
                         continue
                     cat = "zohar_kabbalah" if ("הארי" in ext_title or 'האר"י' in ext_title) else "acharonim_chassidus"
-                    if "סמ\"ג" in ext_title or "ספר מצות גדול" in ext_title or "ספר מצוות גדול" in ext_title or "אבודרהם" in ext_title or "רשב" in ext_title:
+                    if (
+                        'סמ"ג' in ext_title
+                        or "ספר מצות גדול" in ext_title
+                        or "ספר מצוות גדול" in ext_title
+                        or "אבודרהם" in ext_title
+                        or "רשב" in ext_title
+                    ):
                         cat = "rishonim"
                     elif "פסיקתא" in ext_title or "ילקוט" in ext_title or "מדרש" in ext_title:
                         cat = "midrash_aggadah"
@@ -825,7 +872,9 @@ def run_resolve_refs(
                         )
                         stats["external"] += 1
                         continue
-                    missing_report.append({"mid": mid, "seg": s_key, "sref": sref, "ex": ex[:70], "reason": "not_in_sqlite"})
+                    missing_report.append(
+                        {"mid": mid, "seg": s_key, "sref": sref, "ex": ex[:70], "reason": "not_in_sqlite"}
+                    )
                     stats["dropped_missing"] += 1
                     continue
 

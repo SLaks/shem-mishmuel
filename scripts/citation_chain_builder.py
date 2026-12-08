@@ -43,8 +43,25 @@ _DIYUK_CUE_RE = re.compile(
 _QUOTED_PHRASE_RE = re.compile(r'["״]([^"״]{3,42})["״]')
 
 _TRIVIAL_DIYUK_WORDS = czm.STOPWORDS_HE | {
-    "שנאמר", "כתיב", "דכתיב", "איתא", "מפורש", "ענין", "עניין", "דווקא", "דוקא",
-    "ולא", "הלא", "מאי", "למה", "כתב", "נאמר", "אמר", "לשון", "והלשון", "תיבת",
+    "שנאמר",
+    "כתיב",
+    "דכתיב",
+    "איתא",
+    "מפורש",
+    "ענין",
+    "עניין",
+    "דווקא",
+    "דוקא",
+    "ולא",
+    "הלא",
+    "מאי",
+    "למה",
+    "כתב",
+    "נאמר",
+    "אמר",
+    "לשון",
+    "והלשון",
+    "תיבת",
 }
 
 _AUTO_DIYUK_BOILERPLATE_RE = re.compile(
@@ -76,9 +93,7 @@ _EXTRA_TANACH_ALIASES_HE: dict[str, str] = {
     "מלכים ב": "II Kings",
 }
 _HE_TO_EN_TANACH = {
-    _he_b: _en_b
-    for _en_b, (_he_b, _ord_b) in hrr.TANACH_BOOKS_HE.items()
-    if not _en_b.startswith(("1 ", "2 "))
+    _he_b: _en_b for _en_b, (_he_b, _ord_b) in hrr.TANACH_BOOKS_HE.items() if not _en_b.startswith(("1 ", "2 "))
 }
 _HE_TO_EN_TANACH.update(_EXTRA_TANACH_ALIASES_HE)
 _HE_TO_EN_TANACH_SORTED = sorted(_HE_TO_EN_TANACH.items(), key=lambda kv: -len(kv[0]))
@@ -432,25 +447,19 @@ def _are_chained_outer_inner(
     o_sref = (outer.get("sefaria_ref") or "").strip()
     i_sref = (inner.get("sefaria_ref") or "").strip()
     base_of_o = _base_ref_of_commentary(o_sref)
-    if base_of_o and (
-        i_sref == base_of_o
-        or i_sref.startswith(base_of_o + ":")
-        or base_of_o.startswith(i_sref + ":")
-    ):
+    if base_of_o and (i_sref == base_of_o or i_sref.startswith(base_of_o + ":") or base_of_o.startswith(i_sref + ":")):
         return True
 
     # 3. Close sequential intermediary window (outer appears within 48 chars before inner)
     secondary_cats = {"acharonim_chassidus", "zohar_kabbalah", "maharal", "rishonim"}
     primary_cats = {"tanach", "bavli", "yerushalmi", "mishnah_tosefta", "midrash_aggadah", "midrash_halacha"}
-    is_outer_cand = (
-        outer.get("source_text_available") is False
-        or outer.get("category") in secondary_cats
-    )
+    is_outer_cand = outer.get("source_text_available") is False or outer.get("category") in secondary_cats
     if is_outer_cand and inner.get("category") in primary_cats and 0 <= (i_cs - o_ce) <= 48:
         gap = seg_raw[o_ce:i_cs]
-        if "." not in gap and "?" not in gap and any(
-            cue in gap
-            for cue in ("שכתב", "שמפרש", "בשם", "דאיתא", "שנאמר", "בפ'", "בס'", "על", "ד", "במאמר")
+        if (
+            "." not in gap
+            and "?" not in gap
+            and any(cue in gap for cue in ("שכתב", "שמפרש", "בשם", "דאיתא", "שנאמר", "בפ'", "בס'", "על", "ד", "במאמר"))
         ):
             return True
 
@@ -583,7 +592,7 @@ def _phrase_in_canonical(phrase_he: str, excerpt_he: str) -> bool:
             return True
 
     # Conceptual/explanatory diyuk phrasing (e.g. "ויכלו מלשון התכללות", "נס לשון הגבהה", "כשנכנסו מיותר")
-    if any(mk in phrase_he for mk in ("מלשון", "לשון", " - ", "ולא ", "מיותר", "ע\"כ", "מדוע", "למה ")):
+    if any(mk in phrase_he for mk in ("מלשון", "לשון", " - ", "ולא ", "מיותר", 'ע"כ', "מדוע", "למה ")):
         first_toks = [czm.skeleton_vav_yod(_strip_single_proclitic(w)) for w in p_words_raw[:2] if len(w) >= 2]
         e_set = set(e_stems)
         if any(ft in e_set for ft in first_toks if ft not in czm.STOPWORDS_HE):
@@ -633,7 +642,10 @@ def _center_excerpt_for_anchor(target_he: str, query_text: str, max_len: int = 6
         return txt[:max_len]
     q_bi = [f"{q_words[i]} {q_words[i + 1]}" for i in range(len(q_words) - 1)]
     q_set = set(q_words)
-    words_in_t = [(m.start(), czm.skeleton_vav_yod(_strip_single_proclitic(czm.norm_cons(m.group(0))))) for m in re.finditer(r"\S+", txt)]
+    words_in_t = [
+        (m.start(), czm.skeleton_vav_yod(_strip_single_proclitic(czm.norm_cons(m.group(0)))))
+        for m in re.finditer(r"\S+", txt)
+    ]
     best_pos = 0
     best_score = -1
     for pos_c, w_c in words_in_t:
@@ -794,9 +806,7 @@ def _find_verse_subspan_in_anchor(
 ) -> tuple[int, int, str, float] | None:
     """Locate a contiguous sub-span inside `anc` matching >=2 non-stopword tokens of `verse_he`."""
     v_tokens = [
-        czm.skeleton_vav_yod(_strip_single_proclitic(w))
-        for w in czm.norm_cons(verse_he).split()
-        if len(w) >= 2
+        czm.skeleton_vav_yod(_strip_single_proclitic(w)) for w in czm.norm_cons(verse_he).split() if len(w) >= 2
     ]
     v_nonstop = {w for w in v_tokens if w not in czm.STOPWORDS_HE and len(w) >= 3}
     if len(v_nonstop) < 2:
@@ -937,7 +947,9 @@ def harvest_inner_tanach_citations(
                     continue
 
                 # If this Tanach ref already exists in the same segment, add to its extra_anchors
-                existing_same = next((c for c in all_current if c["seg_index"] == si and c["sefaria_ref"] == vref), None)
+                existing_same = next(
+                    (c for c in all_current if c["seg_index"] == si and c["sefaria_ref"] == vref), None
+                )
                 if existing_same is not None:
                     eas = existing_same.setdefault("extra_anchors", [])
                     eas.append({"char_start": cs, "char_end": ce, "exact_text": ex})
@@ -1102,6 +1114,11 @@ def process_shard_chains_and_diyuk(
     if any((ch0, ch1, ch2, ch3, ch4)):
         doc["citations"] = sorted(
             doc.get("citations") or [],
-            key=lambda c: (int(c["seg_index"]), int(c["source_anchor"]["char_end"]), int(c["source_anchor"]["char_start"]), c.get("sefaria_ref", "")),
+            key=lambda c: (
+                int(c["seg_index"]),
+                int(c["source_anchor"]["char_end"]),
+                int(c["source_anchor"]["char_start"]),
+                c.get("sefaria_ref", ""),
+            ),
         )
     return any((ch0, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8))

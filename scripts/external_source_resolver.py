@@ -172,11 +172,11 @@ WIKISOURCE_TITLE_HINTS: dict[str, list[str]] = {
     'ספר מצוות גדול (סמ"ג), הלכות חנוכה': ["ספר מצוות גדול"],
     "ספר העיטור": ["ספר העיטור"],
     "פני יהושע על שבת כ״א ע״ב": ["פני יהושע על שבת כ״א ע״ב", "פני יהושע על שבת כא ב", "פני יהושע/שבת"],
-    "מלחמת השם על שבת ט׳ ע״ב": ["מלחמת השם (רמב\"ן)/שבת"],
+    "מלחמת השם על שבת ט׳ ע״ב": ['מלחמת השם (רמב"ן)/שבת'],
     'חידושי הר"ן על שבת כ״ב ע״ב': ['חידושי הר"ן על שבת כ״ב ע״ב', 'חידושי הר"ן/שבת'],
     'ריטב"א על שבת כ״א ע״ב': ['חידושי הריטב"א על שבת', 'ריטב"א/שבת'],
-    "שאגת אריה נ״ג": ["שאגת אריה נג", "שו\"ת שאגת אריה"],
-    'ב"ח, אורח חיים תר״ע': ['בית חדש על אורח חיים תרע', 'ב"ח/אורח חיים'],
+    "שאגת אריה נ״ג": ["שאגת אריה נג", 'שו"ת שאגת אריה'],
+    'ב"ח, אורח חיים תר״ע': ["בית חדש על אורח חיים תרע", 'ב"ח/אורח חיים'],
     "דרישה, יורה דעה רס״ה": ["דרישה על יורה דעה רסה"],
     "מכילתא דרבי ישמעאל, מסכתא דפסחא ט׳": ["מכילתא דרבי ישמעאל/בא/ט", "מכילתא דרבי ישמעאל"],
     "מכילתא דרבי ישמעאל, מסכתא דבחדש ז׳": ["מכילתא דרבי ישמעאל/יתרו/בחודש/ז", "מכילתא דרבי ישמעאל"],
@@ -304,7 +304,7 @@ JEWISHBOOKS_TITLE_HINTS: dict[str, list[str]] = {
     "דרישה": ["דרישה/יורה דעה", "דרישה"],
     'ריטב"א על שבת כ״א ע״ב': ['ריטב"א/שבת', 'ריטב"א'],
     'ריטב"א': ['ריטב"א/שבת', 'ריטב"א'],
-    "רמב\"ם, הלכות חובל ומזיק ז׳:ז׳": ['רמב"ם/חובל ומזיק', 'רמב"ם'],
+    'רמב"ם, הלכות חובל ומזיק ז׳:ז׳': ['רמב"ם/חובל ומזיק', 'רמב"ם'],
     'ספר מצוות גדול (סמ"ג), הלכות חנוכה': ["ספר מצוות גדול/עשין", "ספר מצוות גדול/מצוות עשה", "ספר מצוות גדול"],
     'ספר מצוות גדול (סמ"ג)': ["ספר מצוות גדול/עשין", "ספר מצוות גדול/מצוות עשה", "ספר מצוות גדול"],
 }
@@ -405,7 +405,15 @@ def _download_dicta_zip_text(
     if raw_bytes[:2] == b"PK" or url.lower().endswith(".zip"):
         try:
             return status, _extract_zip_text(raw_bytes)
-        except (zipfile.BadZipFile, zipfile.LargeZipFile, OSError, EOFError, ValueError, RuntimeError, NotImplementedError) as e:
+        except (
+            zipfile.BadZipFile,
+            zipfile.LargeZipFile,
+            OSError,
+            EOFError,
+            ValueError,
+            RuntimeError,
+            NotImplementedError,
+        ) as e:
             log.warning("Unreadable Dicta archive %s: %s", url, e)
             SKIPS.add("dicta_bad_zip", example=url)
             return status, ""
@@ -452,14 +460,30 @@ def _read_json_cache(path: Path, reason: str) -> Any:
 _CACHE_MISS = object()
 
 
-_CONTENT_TPL_NAMES = frozenset({
-    "ממ", "מרכז", "מודגש", "הדגשה", "ציטוט", "שיר", "פיוט", "שורה",
-    "בית", "טור", "קטע", "טקסט", "פסוק", "ציטוטון", "מסגרת",
-    'הג"ה', "קטן", "יישור לשמאל", "יישור לימין",
-})
-_CONTENT_TPL_RE = re.compile(
-    r"\{\{(?:" + "|".join(_CONTENT_TPL_NAMES) + r")\|([^{}]+)\}\}"
+_CONTENT_TPL_NAMES = frozenset(
+    {
+        "ממ",
+        "מרכז",
+        "מודגש",
+        "הדגשה",
+        "ציטוט",
+        "שיר",
+        "פיוט",
+        "שורה",
+        "בית",
+        "טור",
+        "קטע",
+        "טקסט",
+        "פסוק",
+        "ציטוטון",
+        "מסגרת",
+        'הג"ה',
+        "קטן",
+        "יישור לשמאל",
+        "יישור לימין",
+    }
 )
+_CONTENT_TPL_RE = re.compile(r"\{\{(?:" + "|".join(_CONTENT_TPL_NAMES) + r")\|([^{}]+)\}\}")
 
 
 def _unwrap_content_template(m: re.Match[str]) -> str:
@@ -689,7 +713,9 @@ def legacy_resolved_path(run_dir: Path | None = None) -> Path | None:
     return None
 
 
-def recover_legacy_citation_context(run_dir: Path | None = None) -> tuple[dict[tuple[str, int, int, int], list[str]], dict[str, str]]:
+def recover_legacy_citation_context(
+    run_dir: Path | None = None,
+) -> tuple[dict[tuple[str, int, int, int], list[str]], dict[str, str]]:
     """Recover original `requested_refs` & `pipeline_origin` from local run artifacts (zero LLM tokens).
 
     Scoped to `run_dir` (or an explicit `SEF_LEGACY_RESOLVED`); when neither is available the
@@ -732,7 +758,9 @@ def recover_legacy_citation_context(run_dir: Path | None = None) -> tuple[dict[t
     return req_by_anchor, vag_notes
 
 
-def collect_target_items_from_corpus(run_dir: Path | None = None) -> tuple[dict[str, dict[str, Any]], list[dict[str, Any]]]:
+def collect_target_items_from_corpus(
+    run_dir: Path | None = None,
+) -> tuple[dict[str, dict[str, Any]], list[dict[str, Any]]]:
     """Scan shards (optionally scoped to `run_dir`) for all unavailable/placeholder citations."""
     scoped_mids: set[str] | None = None
     if run_dir:
@@ -875,7 +903,10 @@ def _fetch_wikisource_page(title: str) -> dict[str, Any] | None:
                 continue
             found = True
             canon_title = pinfo.get("title") or title
-            canon_url = pinfo.get("fullurl") or f"https://he.wikisource.org/wiki/{urllib.parse.quote(canon_title.replace(' ', '_'))}"
+            canon_url = (
+                pinfo.get("fullurl")
+                or f"https://he.wikisource.org/wiki/{urllib.parse.quote(canon_title.replace(' ', '_'))}"
+            )
             page_text = _strip_mediawiki_plaintext_chrome(pinfo.get("extract") or "")
             break
         page_missing = (not found) and bool(pages) and all(_mw_page_missing(p, i) for p, i in pages.items())
@@ -1313,7 +1344,9 @@ def _fetch_otzaria_catalog() -> list[dict[str, Any]]:
             if st == 200 and isinstance(tree, dict) and isinstance(tree.get("tree"), list):
                 is_truncated = bool(tree.get("truncated"))
                 if is_truncated:
-                    log.warning("GitHub Otzaria tree for %s/%s was truncated; skipping complete-catalog cache.", owner, branch)
+                    log.warning(
+                        "GitHub Otzaria tree for %s/%s was truncated; skipping complete-catalog cache.", owner, branch
+                    )
                     SKIPS.add("github_tree_truncated", example=f"{owner}/otzaria-library:{branch}")
                 for item in tree["tree"]:
                     p = item.get("path") or ""
@@ -1352,7 +1385,12 @@ def _looks_like_antibot_html(body: str) -> bool:
 
 
 def _strip_html_to_text(raw_html: str) -> str:
-    s = re.sub(r"<(?:script|style|nav|header|footer)[^>]*>.*?</(?:script|style|nav|header|footer)>", " ", raw_html or "", flags=re.IGNORECASE | re.DOTALL)
+    s = re.sub(
+        r"<(?:script|style|nav|header|footer)[^>]*>.*?</(?:script|style|nav|header|footer)>",
+        " ",
+        raw_html or "",
+        flags=re.IGNORECASE | re.DOTALL,
+    )
     s = re.sub(r"</?(?:p|br|div|li|tr|h[1-6])[^>]*>", "\n", s, flags=re.IGNORECASE)
     s = HTML_RE.sub(" ", s)
     s = html.unescape(s)
@@ -1443,7 +1481,9 @@ def _fetch_opensiddur_targets() -> int:
                 if st == 200 and isinstance(data, dict) and isinstance(data.get("tree"), list):
                     is_truncated = bool(data.get("truncated"))
                     if is_truncated:
-                        log.warning("GitHub OpenSiddur tree for %s/%s was truncated; skipping complete-tree cache.", repo, br)
+                        log.warning(
+                            "GitHub OpenSiddur tree for %s/%s was truncated; skipping complete-tree cache.", repo, br
+                        )
                         SKIPS.add("github_tree_truncated", example=f"{repo}:{br}")
                     for it in data["tree"]:
                         p = it.get("path") or ""
@@ -1518,7 +1558,9 @@ def _fetch_daat_targets() -> int:
         dest = DAAT_DIR / f"{safe_slug(cu)}.json"
         if dest.exists():
             continue
-        res = net.http_get_bytes(cu, headers={**HEADERS, "Accept": "text/html, */*"}, timeout=25, max_retries=2, rate_limiter=RATE_LIMITER)
+        res = net.http_get_bytes(
+            cu, headers={**HEADERS, "Accept": "text/html, */*"}, timeout=25, max_retries=2, rate_limiter=RATE_LIMITER
+        )
         if not res.ok or not isinstance(res.data, (bytes, bytearray)):
             continue
         raw_b = bytes(res.data)
@@ -1558,7 +1600,9 @@ def _fetch_chabadlibrary_targets() -> int:
         if st_l == 200 and isinstance(b_l, str) and not _looks_like_antibot_html(b_l):
             cleaned = _strip_html_to_text(b_l)
             if len(cleaned) >= 200:
-                atomic_write_json(dest, {"title": "אור תורה למגיד ממעזריטש", "url": link, "text": cleaned[:500_000]}, indent=None)
+                atomic_write_json(
+                    dest, {"title": "אור תורה למגיד ממעזריטש", "url": link, "text": cleaned[:500_000]}, indent=None
+                )
                 dl += 1
                 break
     return dl
@@ -1578,9 +1622,9 @@ def _sefaria_search_filters_for(display_ref_he: str, requested_refs: list[str]) 
         return ["Midrash/Aggadah/Midrash Tanchuma"]
     if "שער הכוונות" in disp or "שער הפסוקים" in disp or "פרי עץ חיים" in disp or "ליקוטי תורה" in disp:
         return ["Kabbalah/Arizal"]
-    if "רמב\"ן" in disp or "ramban" in req_all:
+    if 'רמב"ן' in disp or "ramban" in req_all:
         return ["Tanakh/Rishonim on Tanakh/Ramban"]
-    if "מהר\"ל" in disp or "נר מצוה" in disp or "נצח ישראל" in disp or "גבורות" in disp:
+    if 'מהר"ל' in disp or "נר מצוה" in disp or "נצח ישראל" in disp or "גבורות" in disp:
         return ["Jewish Thought/Maharal"]
     if "תחנון" in disp or "מוסף" in disp or "סידור" in disp or "siddur" in req_all:
         return ["Liturgy/Siddur"]
@@ -1597,11 +1641,16 @@ def run_fetch_only(items: list[dict[str, Any]]) -> int:
     # 1. Collect unique ASCII Sefaria refs (including reverse-mapped Hebrew refs) and run fetch_tanach_and_refs rescue
     req_srefs: list[str] = []
     for it in items:
-        cand_list = list(it["requested_refs"]) + hebrew_display_to_sefaria_refs(it["display_ref_he"], it["requested_refs"])
+        cand_list = list(it["requested_refs"]) + hebrew_display_to_sefaria_refs(
+            it["display_ref_he"], it["requested_refs"]
+        )
         req_srefs.extend(
             rr
             for rr in cand_list
-            if rr and hrr.strip_external_ref_prefix(rr)[0] is None and not hrr.is_non_classical_ref(rr) and re.search(r"[A-Za-z]", rr)
+            if rr
+            and hrr.strip_external_ref_prefix(rr)[0] is None
+            and not hrr.is_non_classical_ref(rr)
+            and re.search(r"[A-Za-z]", rr)
         )
     req_srefs = sorted(set(req_srefs))
 
@@ -1732,7 +1781,9 @@ def run_fetch_only(items: list[dict[str, Any]]) -> int:
                         "provider": "wikisource_he",
                         "query": label,
                         "status": "no_confident_match" if found_titles else "not_found",
-                        "detail": f"Wikisource pages checked: {', '.join(found_titles[:3])}" if found_titles else "No matching page on Hebrew Wikisource.",
+                        "detail": f"Wikisource pages checked: {', '.join(found_titles[:3])}"
+                        if found_titles
+                        else "No matching page on Hebrew Wikisource.",
                     }
                 )
 
@@ -1753,7 +1804,13 @@ def run_fetch_only(items: list[dict[str, Any]]) -> int:
 
     for label in sorted(unique_works):
         l_norm = _norm_for_work_check(label)
-        if any(l_norm == _norm_for_work_check(w) or l_norm.startswith(_norm_for_work_check(w) + " ") for w in ORAL_FAMILY_WORKS) and "אבני נזר" not in l_norm:
+        if (
+            any(
+                l_norm == _norm_for_work_check(w) or l_norm.startswith(_norm_for_work_check(w) + " ")
+                for w in ORAL_FAMILY_WORKS
+            )
+            and "אבני נזר" not in l_norm
+        ):
             continue
         jb_cands = list(JEWISHBOOKS_TITLE_HINTS.get(label, []))
         w_base = label.split(",")[0].strip()
@@ -1776,7 +1833,9 @@ def run_fetch_only(items: list[dict[str, Any]]) -> int:
                         "provider": "jewishbooks",
                         "query": label,
                         "status": "no_confident_match" if found_jb else "not_found",
-                        "detail": f"JewishBooks pages checked: {', '.join(found_jb[:3])}" if found_jb else "No matching page on wiki.jewishbooks.org.il.",
+                        "detail": f"JewishBooks pages checked: {', '.join(found_jb[:3])}"
+                        if found_jb
+                        else "No matching page on wiki.jewishbooks.org.il.",
                     }
                 )
 
@@ -1790,11 +1849,26 @@ def run_fetch_only(items: list[dict[str, Any]]) -> int:
         if w_norm in {_norm_for_work_check(ow) for ow in ORAL_FAMILY_WORKS} and "אבני נזר" not in w_norm:
             continue
         for tok in (w_norm, _norm_for_work_check(it["display_ref_he"]).split(",")[0]):
-            if len(tok) >= 4 and tok not in ("זוהר הקדוש", "דברי חז\"ל", "ספרי קבלה", "ספרי קבלה וחסידות", "סידורים"):
+            if len(tok) >= 4 and tok not in ("זוהר הקדוש", 'דברי חז"ל', "ספרי קבלה", "ספרי קבלה וחסידות", "סידורים"):
                 work_search_terms.add(tok)
     # Add specific helpful book tokens
     work_search_terms.update(OTZARIA_EXPLICIT_TARGETS)
-    work_search_terms.update({"יוסיפון", "פני יהושע", "שאגת אריה", "העיטור", "ספר מצוות גדול", "אבני נזר", "אגלי טל", "עשרה מאמרות", "חקור דין", "מגלה עמוקות", "תעלומות חכמה", "קול שמחה"})
+    work_search_terms.update(
+        {
+            "יוסיפון",
+            "פני יהושע",
+            "שאגת אריה",
+            "העיטור",
+            "ספר מצוות גדול",
+            "אבני נזר",
+            "אגלי טל",
+            "עשרה מאמרות",
+            "חקור דין",
+            "מגלה עמוקות",
+            "תעלומות חכמה",
+            "קול שמחה",
+        }
+    )
 
     dicta_books = _fetch_dicta_catalog()
     dicta_dl = 0
@@ -1802,14 +1876,21 @@ def run_fetch_only(items: list[dict[str, Any]]) -> int:
     for bk in dicta_books:
         if not isinstance(bk, dict):
             continue
-        title = (bk.get("displayName") or bk.get("title") or bk.get("bookName") or bk.get("heTitle") or bk.get("name") or "").strip()
+        title = (
+            bk.get("displayName") or bk.get("title") or bk.get("bookName") or bk.get("heTitle") or bk.get("name") or ""
+        ).strip()
         txt_url = (bk.get("textFileURL") or bk.get("url") or "").strip()
         if not title or not txt_url or not _title_matches_work(title, work_search_terms):
             continue
         dest = DICTA_DIR / f"{safe_slug(title)}.json"
         if not dest.exists() and dicta_dl < 40:
             st_d, raw_txt = _download_dicta_zip_text(txt_url, timeout=35)
-            if st_d == 200 and isinstance(raw_txt, str) and len(raw_txt) >= 100 and not raw_txt.startswith("PK\x03\x04"):
+            if (
+                st_d == 200
+                and isinstance(raw_txt, str)
+                and len(raw_txt) >= 100
+                and not raw_txt.startswith("PK\x03\x04")
+            ):
                 atomic_write_json(
                     dest,
                     {
@@ -1847,7 +1928,9 @@ def run_fetch_only(items: list[dict[str, Any]]) -> int:
         if not dest.exists() and otz_dl < 120:
             owner = bk.get("owner", "Otzaria")
             branch = bk.get("branch", "main")
-            raw_url = f"https://raw.githubusercontent.com/{owner}/otzaria-library/{branch}/{urllib.parse.quote(path_rel)}"
+            raw_url = (
+                f"https://raw.githubusercontent.com/{owner}/otzaria-library/{branch}/{urllib.parse.quote(path_rel)}"
+            )
             st_o, raw_txt = http_get_json_or_text(raw_url, accept="text/plain, */*", timeout=25)
             if st_o == 200 and isinstance(raw_txt, str) and len(raw_txt) >= 100:
                 blob_url = f"https://github.com/{owner}/otzaria-library/blob/{branch}/{urllib.parse.quote(path_rel)}"
@@ -1864,9 +1947,7 @@ def run_fetch_only(items: list[dict[str, Any]]) -> int:
     os_dl = _fetch_opensiddur_targets()
     daat_dl = _fetch_daat_targets()
     cl_dl = _fetch_chabadlibrary_targets()
-    print(
-        f"[Additional Open Corpora] benyehuda={by_dl}, opensiddur={os_dl}, daat={daat_dl}, chabadlibrary={cl_dl}."
-    )
+    print(f"[Additional Open Corpora] benyehuda={by_dl}, opensiddur={os_dl}, daat={daat_dl}, chabadlibrary={cl_dl}.")
 
     # Record Dicta/Otzaria/Open-Corpus check status across items
     for cid, it in unique_items_by_cid.items():
@@ -2036,7 +2117,9 @@ def index_external_caches_into_sqlite(*, force: bool = False) -> int:
         ensure_external_tables(conn)
         existing_work_chunks: dict[tuple[str, str], tuple[list[str], int, dict[int, int]]] = {}
         existing_refs: set[str] = set()
-        for er, prov, _whe, htxt in conn.execute("SELECT ext_ref, provider, work_he, he_text FROM external_segments").fetchall():
+        for er, prov, _whe, htxt in conn.execute(
+            "SELECT ext_ref, provider, work_he, he_text FROM external_segments"
+        ).fetchall():
             existing_refs.add(er)
             body = er.split(":", 1)[1] if ":" in er else er
             if "#" in body:
@@ -2116,7 +2199,9 @@ def index_external_caches_into_sqlite(*, force: bool = False) -> int:
                     continue
                 existing_refs.add(ext_ref)
                 he_ref = f"{clean_title} (קטע {hrr.int_to_hebrew_gematria(idx)})" if len(chunks) > 1 else clean_title
-                rows_seg.append((ext_ref, provider, url, clean_title, clean_title, cat, chunk_txt, cons, len(cons.split()), he_ref))
+                rows_seg.append(
+                    (ext_ref, provider, url, clean_title, clean_title, cat, chunk_txt, cons, len(cons.split()), he_ref)
+                )
                 if ext_ref not in existing_fts:
                     existing_fts.add(ext_ref)
                     rows_fts.append((ext_ref, clean_title, cons, ftr.make_4grams(cons)))
@@ -2153,7 +2238,9 @@ def index_external_caches_into_sqlite(*, force: bool = False) -> int:
                         doc["title"],
                         doc.get("url", "https://wiki.jewishbooks.org.il/"),
                         doc["text"],
-                        cat="acharonim_chassidus" if "אבני נזר" in doc["title"] or "אגלי טל" in doc["title"] else "rishonim",
+                        cat="acharonim_chassidus"
+                        if "אבני נזר" in doc["title"] or "אגלי טל" in doc["title"]
+                        else "rishonim",
                         doc_uid=pf.name,
                         refresh_existing=force,
                     )
@@ -2195,7 +2282,14 @@ def index_external_caches_into_sqlite(*, force: bool = False) -> int:
         for d_path, prov, pref, def_url, def_cat, use_os_title in (
             (BENYEHUDA_DIR, "benyehuda", "BenYehuda", "https://benyehuda.org/", "rishonim", False),
             (OPENSIDDUR_DIR, "opensiddur", "OpenSiddur", "https://opensiddur.org/", "liturgy", True),
-            (CHABADLIB_DIR, "chabadlibrary", "ChabadLibrary", "https://chabadlibrary.org.il/", "acharonim_chassidus", False),
+            (
+                CHABADLIB_DIR,
+                "chabadlibrary",
+                "ChabadLibrary",
+                "https://chabadlibrary.org.il/",
+                "acharonim_chassidus",
+                False,
+            ),
             (DAAT_DIR, "daat", "Daat", "https://www.daat.ac.il/", "rishonim", False),
             (TASHMA_DIR, "tashma", "Tashma", "https://tashma.co.il/", "rishonim", False),
         ):
@@ -2207,7 +2301,9 @@ def index_external_caches_into_sqlite(*, force: bool = False) -> int:
                         SKIPS.add("external_cache_json_unreadable", example=f"{cf.name}: {exc}")
                         continue
                     if doc.get("text") and doc.get("title"):
-                        t_use = _opensiddur_he_title(doc["title"], doc.get("path", "")) if use_os_title else doc["title"]
+                        t_use = (
+                            _opensiddur_he_title(doc["title"], doc.get("path", "")) if use_os_title else doc["title"]
+                        )
                         _add_doc(
                             prov,
                             pref,
@@ -2221,13 +2317,19 @@ def index_external_caches_into_sqlite(*, force: bool = False) -> int:
         if stale_refs_to_delete:
             unique_stale = list(dict.fromkeys(stale_refs_to_delete))
             stale_params = [(sr_del,) for sr_del in unique_stale]
-            stale_fts_rids = [
-                (rid,)
-                for sr_del in unique_stale
-                for rid in existing_fts_rowids.get(sr_del, ())
-            ]
-            has_meta = conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments_meta'").fetchone() is not None
-            has_ecoc = conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_cocitations'").fetchone() is not None
+            stale_fts_rids = [(rid,) for sr_del in unique_stale for rid in existing_fts_rowids.get(sr_del, ())]
+            has_meta = (
+                conn.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments_meta'"
+                ).fetchone()
+                is not None
+            )
+            has_ecoc = (
+                conn.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_cocitations'"
+                ).fetchone()
+                is not None
+            )
             conn.execute("CREATE TEMP TABLE IF NOT EXISTS _stale_ext_refs (ext_ref TEXT PRIMARY KEY)")
             conn.execute("DELETE FROM _stale_ext_refs")
             conn.executemany("INSERT OR IGNORE INTO _stale_ext_refs (ext_ref) VALUES (?)", stale_params)
@@ -2235,7 +2337,9 @@ def index_external_caches_into_sqlite(*, force: bool = False) -> int:
             if stale_fts_rids:
                 conn.executemany("DELETE FROM external_segments_fts WHERE rowid = ?", stale_fts_rids)
             if has_meta:
-                conn.execute("DELETE FROM external_segments_meta WHERE ext_ref IN (SELECT ext_ref FROM _stale_ext_refs)")
+                conn.execute(
+                    "DELETE FROM external_segments_meta WHERE ext_ref IN (SELECT ext_ref FROM _stale_ext_refs)"
+                )
             if has_ecoc:
                 conn.execute("DELETE FROM external_cocitations WHERE ext_ref IN (SELECT ext_ref FROM _stale_ext_refs)")
             conn.execute("DROP TABLE IF EXISTS _stale_ext_refs")
@@ -2316,10 +2420,7 @@ def select_high_idf_terms(text: str, stem_idf: dict[str, float], max_terms: int 
     if not terms or not stem_idf:
         return terms[:max_terms]
     default_idf = max(stem_idf.values(), default=8.0) + 1.0
-    scored = [
-        (stem_idf.get(strip_hebrew_proclitic_stem(t), default_idf), -idx, t)
-        for idx, t in enumerate(terms)
-    ]
+    scored = [(stem_idf.get(strip_hebrew_proclitic_stem(t), default_idf), -idx, t) for idx, t in enumerate(terms)]
     scored.sort(reverse=True)
     return [t for _sc, _neg_i, t in scored[:max_terms]]
 
@@ -2354,7 +2455,9 @@ def find_cocitation_candidates(
         return []
 
     has_coc = bool(conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='cocitations'").fetchone())
-    has_ecoc = bool(conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_cocitations'").fetchone())
+    has_ecoc = bool(
+        conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_cocitations'").fetchone()
+    )
     if not has_coc and not has_ecoc:
         return []
 
@@ -2397,7 +2500,9 @@ def find_cocitation_candidates(
         for _anc, er, whe, prov, ecat in erows:
             if not er:
                 continue
-            ok_w, _ = is_work_consistent(display_ref_he, eff_req_refs, er, whe or "", ecat or category, prov or "otzaria")
+            ok_w, _ = is_work_consistent(
+                display_ref_he, eff_req_refs, er, whe or "", ecat or category, prov or "otzaria"
+            )
             if ok_w:
                 key = ("external_segments", er)
                 support[key] = support.get(key, 0) + 1
@@ -2517,7 +2622,9 @@ class LocalMultiProviderMatcher:
         ]
 
         self.dup_ext_refs: set[str] = set()
-        if self.conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments_meta'").fetchone():
+        if self.conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments_meta'"
+        ).fetchone():
             self.dup_ext_refs = {
                 r[0] for r in self.conn.execute("SELECT ext_ref FROM external_segments_meta WHERE is_duplicate = 1")
             }
@@ -2592,7 +2699,9 @@ class LocalMultiProviderMatcher:
         ext_unique = list(dict.fromkeys(ext_works))
         keep_specific = ("תלמוד בבלי", 'רש"י', 'מהר"ל', 'מהר"ל מפראג', 'ספרי מהר"ל', 'פירוש רש"י')
         force_specific = any(disp_norm == t or disp_norm.startswith((t + ",", t + " ")) for t in keep_specific)
-        is_generic = (not force_specific) and (disp_norm in generic_labels or (len(sef_unique) > 45 and len(ext_unique) > 100))
+        is_generic = (not force_specific) and (
+            disp_norm in generic_labels or (len(sef_unique) > 45 and len(ext_unique) > 100)
+        )
         res = (sef_unique, ext_unique, not is_generic)
         self._work_bucket_cache[ck] = res
         return list(sef_unique), list(ext_unique), not is_generic
@@ -2611,7 +2720,12 @@ class LocalMultiProviderMatcher:
                 eff_refs.append(m)
         cand_refs: list[str] = []
         for rr in eff_refs:
-            if rr and hrr.strip_external_ref_prefix(rr)[0] is None and not hrr.is_non_classical_ref(rr) and re.search(r"[A-Za-z]", rr):
+            if (
+                rr
+                and hrr.strip_external_ref_prefix(rr)[0] is None
+                and not hrr.is_non_classical_ref(rr)
+                and re.search(r"[A-Za-z]", rr)
+            ):
                 cand_refs.extend(ftr.ref_aliases(rr))
 
         out_refs: list[str] = []
@@ -2657,7 +2771,12 @@ class LocalMultiProviderMatcher:
                 eff_all.append(mr)
         cand_refs: list[str] = []
         for rr in eff_all:
-            if rr and hrr.strip_external_ref_prefix(rr)[0] is None and not hrr.is_non_classical_ref(rr) and re.search(r"[A-Za-z]", rr):
+            if (
+                rr
+                and hrr.strip_external_ref_prefix(rr)[0] is None
+                and not hrr.is_non_classical_ref(rr)
+                and re.search(r"[A-Za-z]", rr)
+            ):
                 cand_refs.extend(ftr.ref_aliases(rr))
 
         pool: list[str] = []
@@ -2751,7 +2870,12 @@ class LocalMultiProviderMatcher:
                             "SELECT ext_ref FROM external_segments_fts WHERE he_consonants MATCH ? LIMIT 60", (aq,)
                         ):
                             row_e = self.ext_by_ref.get(er)
-                            if row_e and row_e[2] in ext_work_set and er not in self.dup_ext_refs and er not in hits_ext_seen:
+                            if (
+                                row_e
+                                and row_e[2] in ext_work_set
+                                and er not in self.dup_ext_refs
+                                and er not in hits_ext_seen
+                            ):
                                 hits_ext_seen.add(er)
                                 hits_refs_ext.append(er)
                     except sqlite3.Error as exc:
@@ -2847,7 +2971,8 @@ class LocalMultiProviderMatcher:
                         SKIPS.add("scoped_fts_query_skipped", example=str(exc))
                     try:
                         for (er,) in self.conn.execute(
-                            "SELECT ext_ref FROM external_segments_fts WHERE shingles_4gram MATCH ? LIMIT ?", (gram_q, limit)
+                            "SELECT ext_ref FROM external_segments_fts WHERE shingles_4gram MATCH ? LIMIT ?",
+                            (gram_q, limit),
                         ):
                             if er not in self.dup_ext_refs and er not in hits_ext_seen:
                                 hits_ext_seen.add(er)
@@ -2875,7 +3000,9 @@ class LocalMultiProviderMatcher:
         scored_out.sort(key=lambda x: (-x[7], -x[8], PROVIDER_PREFERENCE.get(x[0], 99)))
         return scored_out
 
-    def _center_excerpt(self, raw_he: str, quote_text: str, max_len: int = 560, anchor_char_pos: int | None = None) -> str:
+    def _center_excerpt(
+        self, raw_he: str, quote_text: str, max_len: int = 560, anchor_char_pos: int | None = None
+    ) -> str:
         return hn.center_excerpt(raw_he, quote_text, max_len=max_len, anchor_char_pos=anchor_char_pos)
 
     def resolve(
@@ -2897,7 +3024,11 @@ class LocalMultiProviderMatcher:
 
         # 1. Check manual curated overrides
         ovr = self.by_uid.get(uid) or self.by_skey.get(skey)
-        if isinstance(ovr, dict) and (ovr.get("canonical_excerpt_he") or "").strip() and not uss.is_placeholder_excerpt(ovr.get("canonical_excerpt_he")):
+        if (
+            isinstance(ovr, dict)
+            and (ovr.get("canonical_excerpt_he") or "").strip()
+            and not uss.is_placeholder_excerpt(ovr.get("canonical_excerpt_he"))
+        ):
             prov = ovr.get("source_provider") or "curated_print"
             disp_out = (ovr.get("display_ref_he") or display_ref_he).strip()
             s_url = (ovr.get("source_url") or ovr.get("sefaria_url") or "").strip()
@@ -2923,7 +3054,21 @@ class LocalMultiProviderMatcher:
         req_all = " ".join(_norm_for_work_check(r) for r in eff_req_refs)
         is_short_liturgical = any(
             k in disp_norm or k in req_all
-            for k in ("הגדה", "haggadah", "סידור", "siddur", "תפילה", "על הנסים", "הנרות הללו", "מעוז צור", "מגיד", "הלל", "מוסף", "תחנון", "ברכת המזון")
+            for k in (
+                "הגדה",
+                "haggadah",
+                "סידור",
+                "siddur",
+                "תפילה",
+                "על הנסים",
+                "הנרות הללו",
+                "מעוז צור",
+                "מגיד",
+                "הלל",
+                "מוסף",
+                "תחנון",
+                "ברכת המזון",
+            )
         )
         q_words = extract_content_words(exact_text)
         can_auto_verify = len(q_words) >= (2 if is_short_liturgical else 3)
@@ -2974,7 +3119,12 @@ class LocalMultiProviderMatcher:
                         used_ctx = True
             if ov < 0.30 or hits < 2:
                 return
-            exc = self._center_excerpt(cleaned_txt, exact_text if not used_ctx else f"{exact_text} {surrounding_context_he}", 560, anchor_char_pos=anc_pos)
+            exc = self._center_excerpt(
+                cleaned_txt,
+                exact_text if not used_ctx else f"{exact_text} {surrounding_context_he}",
+                560,
+                anchor_char_pos=anc_pos,
+            )
             if ov >= 0.32 and len(leads) < 6:
                 leads.append(
                     {
@@ -3001,7 +3151,12 @@ class LocalMultiProviderMatcher:
         # 2. Direct & parent-prefix Sefaria SQLite matches for requested_refs (with optional context assist on explicit loci)
         cand_refs: list[str] = []
         for rr in eff_req_refs:
-            if rr and hrr.strip_external_ref_prefix(rr)[0] is None and not hrr.is_non_classical_ref(rr) and re.search(r"[A-Za-z]", rr):
+            if (
+                rr
+                and hrr.strip_external_ref_prefix(rr)[0] is None
+                and not hrr.is_non_classical_ref(rr)
+                and re.search(r"[A-Za-z]", rr)
+            ):
                 cand_refs.extend(ftr.ref_aliases(rr))
         for cr in list(dict.fromkeys(cand_refs)):
             if cr in self.sef_by_ref and cr not in self.container_sef_refs:
@@ -3013,7 +3168,9 @@ class LocalMultiProviderMatcher:
                     u, c, ht, hr, bk = self.sef_by_ref[sr]
                     _consider("sefaria", sr, u, bk, ht, hr, c, allow_context_assist=True)
             if ":" in cr:
-                sub_parent = [sr for sr in self.sef_sub_prefix.get(cr.rsplit(":", 1)[0], []) if sr not in self.container_sef_refs]
+                sub_parent = [
+                    sr for sr in self.sef_sub_prefix.get(cr.rsplit(":", 1)[0], []) if sr not in self.container_sef_refs
+                ]
                 if len(sub_parent) <= 250:
                     for sr in sub_parent:
                         u, c, ht, hr, bk = self.sef_by_ref[sr]
@@ -3021,8 +3178,14 @@ class LocalMultiProviderMatcher:
 
         # 3 & 4(a). Work-scoped IDF-ordered FTS5 + 4-gram shingle search (`segments_fts` FIRST, then `external_segments_fts`)
         q_terms_fts = extract_query_terms_for_fts(exact_text)
-        raw_q_words = [w for w in czm.norm_cons(expand_quote_for_matching(exact_text)).split() if len(w) >= 2 and w not in czm.STOPWORDS_HE]
-        if len(q_terms_fts) >= (2 if is_short_liturgical else 3) or len(raw_q_words) >= (2 if is_short_liturgical else 3):
+        raw_q_words = [
+            w
+            for w in czm.norm_cons(expand_quote_for_matching(exact_text)).split()
+            if len(w) >= 2 and w not in czm.STOPWORDS_HE
+        ]
+        if len(q_terms_fts) >= (2 if is_short_liturgical else 3) or len(raw_q_words) >= (
+            2 if is_short_liturgical else 3
+        ):
             for f_prov, f_ref, f_u, f_whe, f_ht, f_hr, f_cat, _ov, _hc in self.scoped_fts_search(
                 exact_text,
                 display_ref_he,
@@ -3035,7 +3198,9 @@ class LocalMultiProviderMatcher:
 
         # 4(b). Work-scoped Aramaic/liturgical inverted scan (full work scan up to 40,000 when work-specific)
         if best_match is None and can_auto_verify:
-            wd_res = ProgressWatchdog("ext_step4b", total=1, heartbeat_s=30.0, warn_item_s=10.0, max_item_s=max_resolve_seconds, logger=log)
+            wd_res = ProgressWatchdog(
+                "ext_step4b", total=1, heartbeat_s=30.0, warn_item_s=10.0, max_item_s=max_resolve_seconds, logger=log
+            )
             wd_res.start_item(citation_id)
             sef_bks_m, ext_wks_m, is_specific_work = self.matching_work_buckets(display_ref_he, eff_req_refs, category)
             vy_strip = str.maketrans("", "", "וי")
@@ -3054,7 +3219,11 @@ class LocalMultiProviderMatcher:
             raw_checked = 0
             rescue_scanned = 0
             for bk_prefix, bk_cat, bk_he, srefs in self.sef_by_book:
-                if rescue_scanned >= scan_cap or raw_checked >= max_raw_checks or wd_res.check_item_deadline(citation_id):
+                if (
+                    rescue_scanned >= scan_cap
+                    or raw_checked >= max_raw_checks
+                    or wd_res.check_item_deadline(citation_id)
+                ):
                     break
                 if hrr.is_non_classical_ref(bk_prefix):
                     continue
@@ -3062,7 +3231,11 @@ class LocalMultiProviderMatcher:
                 if not ok_w:
                     continue
                 for fsr in srefs:
-                    if rescue_scanned >= scan_cap or raw_checked >= max_raw_checks or (raw_checked % 1024 == 0 and wd_res.check_item_deadline(citation_id)):
+                    if (
+                        rescue_scanned >= scan_cap
+                        or raw_checked >= max_raw_checks
+                        or (raw_checked % 1024 == 0 and wd_res.check_item_deadline(citation_id))
+                    ):
                         break
                     if fsr in self.container_sef_refs:
                         continue
@@ -3078,14 +3251,22 @@ class LocalMultiProviderMatcher:
                 ext_scanned = 0
                 raw_ext_checked = 0
                 for _prank, prov, work_he, er_list in self.ext_by_work:
-                    if ext_scanned >= scan_cap or raw_ext_checked >= max_raw_checks or wd_res.check_item_deadline(citation_id):
+                    if (
+                        ext_scanned >= scan_cap
+                        or raw_ext_checked >= max_raw_checks
+                        or wd_res.check_item_deadline(citation_id)
+                    ):
                         break
                     sample_er = er_list[0]
                     ok_w, _ = is_work_consistent(display_ref_he, eff_req_refs, sample_er, work_he, category, prov)
                     if not ok_w:
                         continue
                     for er in er_list:
-                        if ext_scanned >= scan_cap or raw_ext_checked >= max_raw_checks or (raw_ext_checked % 1024 == 0 and wd_res.check_item_deadline(citation_id)):
+                        if (
+                            ext_scanned >= scan_cap
+                            or raw_ext_checked >= max_raw_checks
+                            or (raw_ext_checked % 1024 == 0 and wd_res.check_item_deadline(citation_id))
+                        ):
                             break
                         if er in self.dup_ext_refs:
                             continue
@@ -3261,7 +3442,9 @@ def run_apply(
     audits_doc = load_audits_doc(AUDITS_DIR, root=ROOT)
     audits_by_id = {a["audit_id"]: a for a in audits_doc.get("audits", [])}
 
-    wd_apply = ProgressWatchdog("ext_apply", total=len(items) if items else None, heartbeat_s=15.0, warn_item_s=10.0, logger=log)
+    wd_apply = ProgressWatchdog(
+        "ext_apply", total=len(items) if items else None, heartbeat_s=15.0, warn_item_s=10.0, logger=log
+    )
     promoted: list[dict[str, Any]] = []
     extra_meta_by_cid: dict[str, dict[str, Any]] = {}
     changed_mids: set[str] = set()
@@ -3296,7 +3479,7 @@ def run_apply(
                     if mapped not in req_refs:
                         req_refs.append(mapped)
 
-                seg_raw = (segs_by_idx.get(cit["seg_index"], {}).get("source_raw") or "")
+                seg_raw = segs_by_idx.get(cit["seg_index"], {}).get("source_raw") or ""
                 ctx_slice = seg_raw[anc["char_start"] : min(len(seg_raw), anc["char_end"] + 140)] if seg_raw else ""
 
                 res = matcher.resolve(
@@ -3398,8 +3581,7 @@ def run_apply(
             changed_mids.add(mid)
 
     changed_shard_writes = [
-        (SHARDS_DIR / shard_docs[mid]["section_id"] / f"{mid}.json", shard_docs[mid])
-        for mid in sorted(changed_mids)
+        (SHARDS_DIR / shard_docs[mid]["section_id"] / f"{mid}.json", shard_docs[mid]) for mid in sorted(changed_mids)
     ]
     commit_res = _rebuild_sources_and_manifest(
         shard_docs,
@@ -3430,6 +3612,7 @@ def run_apply(
     if promoted:
         print("Promoted breakdown:")
         from collections import Counter
+
         print("  By provider:", dict(Counter(p["provider"] for p in promoted)))
     return 0
 
@@ -3438,16 +3621,37 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Multi-provider external source resolution for Shem MiShmuel")
     ap.add_argument("--scan-corpus", action="store_true", help="Scan all data/maamarim shards")
     ap.add_argument("--run-dir", default=None, help="Optional run directory scope")
-    ap.add_argument("--fetch-only", action="store_true", help="Fetch missing texts into local_db/external_sources and cited_refs")
-    ap.add_argument("--apply", action="store_true", help="Index offline caches, promote deterministic matches, strip placeholders, and rebuild unresolved_sources.json")
-    ap.add_argument("--fetch-jewishbooks", action="store_true", help="Fetch Avnei Nezer and seed works from wiki.jewishbooks.org.il without rescanning citations")
-    ap.add_argument("--jewishbooks-work", action="append", default=[], help="Additional work title(s) to fetch from wiki.jewishbooks.org.il")
-    ap.add_argument("--index-only", action="store_true", help="Index cached external sources into local_db/sefaria.sqlite without modifying data/ shards")
+    ap.add_argument(
+        "--fetch-only", action="store_true", help="Fetch missing texts into local_db/external_sources and cited_refs"
+    )
+    ap.add_argument(
+        "--apply",
+        action="store_true",
+        help="Index offline caches, promote deterministic matches, strip placeholders, and rebuild unresolved_sources.json",
+    )
+    ap.add_argument(
+        "--fetch-jewishbooks",
+        action="store_true",
+        help="Fetch Avnei Nezer and seed works from wiki.jewishbooks.org.il without rescanning citations",
+    )
+    ap.add_argument(
+        "--jewishbooks-work",
+        action="append",
+        default=[],
+        help="Additional work title(s) to fetch from wiki.jewishbooks.org.il",
+    )
+    ap.add_argument(
+        "--index-only",
+        action="store_true",
+        help="Index cached external sources into local_db/sefaria.sqlite without modifying data/ shards",
+    )
     ap.add_argument("--skip-index", action="store_true", help="Skip cache re-indexing during --apply")
     args = ap.parse_args()
 
     if args.fetch_jewishbooks or args.jewishbooks_work:
-        targets = list(dict.fromkeys(list(JEWISHBOOKS_SEED_WORKS) + [w.strip() for w in args.jewishbooks_work if w.strip()]))
+        targets = list(
+            dict.fromkeys(list(JEWISHBOOKS_SEED_WORKS) + [w.strip() for w in args.jewishbooks_work if w.strip()])
+        )
         total_pages = 0
         for work in targets:
             pages = fetch_jewishbooks_work(work, max_pages=1500)

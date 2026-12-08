@@ -30,7 +30,13 @@ ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
-from build_compact_packets import CLASSICAL_CAT_PRIORITY, EXTERNAL_PRINT_CUES, asymmetric_quote_overlap, format_he_ref, norm_cons  # noqa: E402
+from build_compact_packets import (
+    CLASSICAL_CAT_PRIORITY,
+    EXTERNAL_PRINT_CUES,
+    asymmetric_quote_overlap,
+    format_he_ref,
+    norm_cons,
+)  # noqa: E402
 import build_beit_midrash_graph as bbmg  # noqa: E402
 import citation_chain_builder as ccb  # noqa: E402
 import citation_highlighter as ch  # noqa: E402
@@ -97,7 +103,9 @@ def find_pointed_diyuk_substring(anc_text: str, canonical_excerpt_he: str) -> st
     Finds a 2-4 word consonant match from `anc_text` inside `canonical_excerpt_he` and returns
     the exact pointed substring from `canonical_excerpt_he` so UI gold highlighting matches verbatim.
     """
-    anc_words = [w for w in NON_HEB_RE.sub(" ", strip_nikud(anc_text)).split() if len(w) >= 2 and w not in {"וגו", "וכו"}]
+    anc_words = [
+        w for w in NON_HEB_RE.sub(" ", strip_nikud(anc_text)).split() if len(w) >= 2 and w not in {"וגו", "וכו"}
+    ]
     exc_tokens = re.findall(r"\S+", canonical_excerpt_he)
     exc_cons = [NON_HEB_RE.sub("", strip_nikud(t)) for t in exc_tokens]
     for win in (4, 3, 2):
@@ -118,7 +126,9 @@ def ref_matches_display_he(sref: str, disp_he: str) -> bool:
     return _smlib_ref_matches_display_he(sref, disp_he)
 
 
-def sync_opening_anchor(oa_raw: dict[str, Any], built_citations: list[dict[str, Any]], sec_id: str, dh_he: str) -> dict[str, str]:
+def sync_opening_anchor(
+    oa_raw: dict[str, Any], built_citations: list[dict[str, Any]], sec_id: str, dh_he: str
+) -> dict[str, str]:
     """
     Guarantees `display_ref_he`, `sefaria_ref`, and `sefaria_url` in `mavo.opening_anchor`
     ALWAYS refer to the exact same source AND agree with matching citations (`0` mismatches).
@@ -221,12 +231,14 @@ def _build_sub_segments_from_splits(
         if sb_i < len(boundaries) - 2:
             re_pos = toks[boundaries[sb_i + 1]]["cs"]
         st_he = strip_nikud(str(sub_steps[sb_i])).strip()
-        subs.append({
-            "sub_index": sb_i + 1,
-            "raw_start": rs,
-            "raw_end": re_pos,
-            "step_he": st_he,
-        })
+        subs.append(
+            {
+                "sub_index": sb_i + 1,
+                "raw_start": rs,
+                "raw_end": re_pos,
+                "step_he": st_he,
+            }
+        )
     return subs
 
 
@@ -381,7 +393,11 @@ def record_core_citation_feedback(
                 sa, cd, pv = int(sc_raw[0]), int(sc_raw[1]), int(sc_raw[2])
             else:
                 sc_d = v.get("scores") or {}
-                sa, cd, pv = int(sc_d.get("shared_anchor", 0)), int(sc_d.get("conceptual_depth", 0)), int(sc_d.get("pedagogical_value", 0))
+                sa, cd, pv = (
+                    int(sc_d.get("shared_anchor", 0)),
+                    int(sc_d.get("conceptual_depth", 0)),
+                    int(sc_d.get("pedagogical_value", 0)),
+                )
             tot = max(0, min(2, sa)) + max(0, min(5, cd)) + max(0, min(3, pv))
             ok = verdict_raw == "accepted" and cd >= 2 and pv >= 2 and tot >= 6
             ch_outcome = "accepted" if ok else "rejected"
@@ -398,7 +414,11 @@ def record_core_citation_feedback(
                 )
                 recorded += 1
             if sm_ref and sref:
-                mid = obj_id.split("-")[1] if obj_id.startswith("par-") and len(obj_id.split("-")) >= 3 else sm_ref.split(":")[0]
+                mid = (
+                    obj_id.split("-")[1]
+                    if obj_id.startswith("par-") and len(obj_id.split("-")) >= 3
+                    else sm_ref.split(":")[0]
+                )
                 store.record_observation(
                     "parallel",
                     "rejected_pairs",
@@ -516,7 +536,11 @@ def compile_run_shards(
         obj_id = meta["object_id"]
         aid = f"aud-{obj_id}"
         if meta["connection_class"] == "citation":
-            final_v = verdict_raw if verdict_raw in ("accepted", "accepted_with_girsa_note", "marked_unconfirmed") else "rejected"
+            final_v = (
+                verdict_raw
+                if verdict_raw in ("accepted", "accepted_with_girsa_note", "marked_unconfirmed")
+                else "rejected"
+            )
             g_note = v.get("girsa") or v.get("girsa_note_he") or ""
             diyuk_ok = bool(v.get("diyuk_ok", v.get("diyuk_phrase_in_sefaria", True)))
             new_audits.append(
@@ -551,14 +575,23 @@ def compile_run_shards(
                 }
             )
             if final_v != "rejected":
-                accepted_objects[obj_id] = {"audit_id": aid, "verdict": final_v, "girsa_note_he": g_note, "diyuk_in_sefaria": diyuk_ok}
+                accepted_objects[obj_id] = {
+                    "audit_id": aid,
+                    "verdict": final_v,
+                    "girsa_note_he": g_note,
+                    "diyuk_in_sefaria": diyuk_ok,
+                }
         else:
             sc_raw = v.get("sc")
             if isinstance(sc_raw, list) and len(sc_raw) == 3:
                 sa, cd, pv = int(sc_raw[0]), int(sc_raw[1]), int(sc_raw[2])
             else:
                 sc_d = v.get("scores") or {}
-                sa, cd, pv = int(sc_d.get("shared_anchor", 0)), int(sc_d.get("conceptual_depth", 0)), int(sc_d.get("pedagogical_value", 0))
+                sa, cd, pv = (
+                    int(sc_d.get("shared_anchor", 0)),
+                    int(sc_d.get("conceptual_depth", 0)),
+                    int(sc_d.get("pedagogical_value", 0)),
+                )
             sa, cd, pv = max(0, min(2, sa)), max(0, min(5, cd)), max(0, min(3, pv))
             tot = sa + cd + pv
             ok = verdict_raw == "accepted" and cd >= 2 and pv >= 2 and tot >= 6
@@ -604,7 +637,9 @@ def compile_run_shards(
     real_blind_total = sum(1 for meta in internal_mapping.values() if not meta.get("is_canary"))
     if canary_total > 0 or real_blind_total > 0:
         false_accept_rate = (canary_accepted / canary_total) if canary_total > 0 else 0.0
-        print(f"Canary Decoy Calibration: {canary_total - canary_accepted}/{canary_total} rejected (false-accept={false_accept_rate:.1%}).")
+        print(
+            f"Canary Decoy Calibration: {canary_total - canary_accepted}/{canary_total} rejected (false-accept={false_accept_rate:.1%})."
+        )
         enforce_canary_gate(
             canary_total,
             canary_accepted,
@@ -627,7 +662,9 @@ def compile_run_shards(
             auth = authored_by_id.get(mid, {})
             num_segs = len(pkt["segments"])
 
-            hdr_he = strip_nikud(auth.get("hdr") or auth.get("header_he") or f"מאמר {pkt['occasion']['label_he']}").strip()
+            hdr_he = strip_nikud(
+                auth.get("hdr") or auth.get("header_he") or f"מאמר {pkt['occasion']['label_he']}"
+            ).strip()
             sub_he = strip_nikud(auth.get("sub") or auth.get("subtitle_he") or "").strip()
             mavo_in = auth.get("mavo") or {}
             sum_he = mavo_in.get("sum") or mavo_in.get("summary_he") or hdr_he
@@ -641,7 +678,9 @@ def compile_run_shards(
                 valid_kids.add(kid)
                 r_seg = max(1, min(num_segs, int(k.get("in") or k.get("raised_in_seg") or min(2, num_segs))))
                 outs = k.get("out") or k.get("resolved_in_segs") or [num_segs]
-                res_segs = sorted({max(1, min(num_segs, int(x))) for x in outs if isinstance(x, (int, float))}) or [num_segs]
+                res_segs = sorted({max(1, min(num_segs, int(x))) for x in outs if isinstance(x, (int, float))}) or [
+                    num_segs
+                ]
                 built_kushyos.append(
                     {
                         "kushya_id": kid,
@@ -674,7 +713,9 @@ def compile_run_shards(
                     "resolves_kushya_ids": res_ids,
                     "source_raw": s_raw,
                     "source_nikud": enforce_exact_consonants(s_raw, seg["source_nikud"]),
-                    "rashei_tevos": rtr.extract_rashei_tevos(s_raw, maamar_id=mid, seg_index=s_idx, contextual_overrides=rt_overrides),
+                    "rashei_tevos": rtr.extract_rashei_tevos(
+                        s_raw, maamar_id=mid, seg_index=s_idx, contextual_overrides=rt_overrides
+                    ),
                 }
                 if not is_yr_hdr:
                     step_val = strip_nikud(str(b_info.get("step") or b_info.get("step_he") or "")).strip()
@@ -702,9 +743,21 @@ def compile_run_shards(
                 cid = f"cit-{mid}-{c_i:02d}"
                 ov = cit.get("ngram_overlap", 0.0)
                 if cit.get("unconfirmed_external"):
-                    v_status, v_method, aid, g_note, diyuk_ok = "unconfirmed_marked_circle", "deterministic_ngram", f"aud-{cid}", "", False
+                    v_status, v_method, aid, g_note, diyuk_ok = (
+                        "unconfirmed_marked_circle",
+                        "deterministic_ngram",
+                        f"aud-{cid}",
+                        "",
+                        False,
+                    )
                 elif ov >= 0.85:
-                    v_status, v_method, aid, g_note, diyuk_ok = "verified_exact", "deterministic_ngram", f"aud-{cid}", "", True
+                    v_status, v_method, aid, g_note, diyuk_ok = (
+                        "verified_exact",
+                        "deterministic_ngram",
+                        f"aud-{cid}",
+                        "",
+                        True,
+                    )
                 else:
                     acc = accepted_objects.get(cid)
                     if not acc:
@@ -714,12 +767,17 @@ def compile_run_shards(
                     g_note = acc.get("girsa_note_he") or ""
                     diyuk_ok = acc.get("diyuk_in_sefaria", True)
                     v_status = (
-                        "unconfirmed_marked_circle" if acc["verdict"] == "marked_unconfirmed"
-                        else "verified_girsa_variant" if (acc["verdict"] == "accepted_with_girsa_note" or g_note)
+                        "unconfirmed_marked_circle"
+                        if acc["verdict"] == "marked_unconfirmed"
+                        else "verified_girsa_variant"
+                        if (acc["verdict"] == "accepted_with_girsa_note" or g_note)
                         else "verified_paraphrase"
                     )
                 u_role, diyuk_ph = classify_citation_usage(
-                    c_i, segs_map[cit["seg_index"]], cit["source_anchor"]["char_start"], cit["source_anchor"]["exact_text"]
+                    c_i,
+                    segs_map[cit["seg_index"]],
+                    cit["source_anchor"]["char_start"],
+                    cit["source_anchor"]["exact_text"],
                 )
                 cit_sref = cit["sefaria_ref"]
                 if hrr.is_non_classical_ref(cit_sref):
@@ -730,14 +788,20 @@ def compile_run_shards(
                     else hrr.resolve_hebrew_ref(cit_sref, cit.get("display_ref_he", ""))
                 )
                 cit_cat = hrr.citation_category_for_ref(cit_sref, cit["category"])
-                is_unavail = bool(cit.get("unconfirmed_external")) or v_status == "unconfirmed_marked_circle" or cit.get("source_text_available") is False
+                is_unavail = (
+                    bool(cit.get("unconfirmed_external"))
+                    or v_status == "unconfirmed_marked_circle"
+                    or cit.get("source_text_available") is False
+                )
                 prov = "unavailable" if is_unavail else (cit.get("source_provider") or "sefaria")
                 cit_obj: dict[str, Any] = {
                     "citation_id": cid,
                     "seg_index": cit["seg_index"],
                     "source_anchor": cit["source_anchor"],
                     "category": cit_cat,
-                    "citation_mode": "explicit_locus" if cit.get("unconfirmed_external") else ("direct_quote" if ov >= 0.85 else "paraphrase"),
+                    "citation_mode": "explicit_locus"
+                    if cit.get("unconfirmed_external")
+                    else ("direct_quote" if ov >= 0.85 else "paraphrase"),
                     "usage_role": u_role,
                     "display_ref_he": disp_he,
                     "sefaria_ref": cit_sref,
@@ -748,7 +812,11 @@ def compile_run_shards(
                     "diyuk_check": {
                         "has_verbal_diyuk": bool(g_note or diyuk_ph),
                         "diyuk_phrase_in_sefaria": diyuk_ok if not is_unavail else False,
-                        **({"diyuk_phrase_he": diyuk_ph} if (diyuk_ph and not is_unavail and diyuk_ph in cit["canonical_excerpt_he"]) else {}),
+                        **(
+                            {"diyuk_phrase_he": diyuk_ph}
+                            if (diyuk_ph and not is_unavail and diyuk_ph in cit["canonical_excerpt_he"])
+                            else {}
+                        ),
                         **({"girsa_variant_note_he": g_note} if g_note else {}),
                     },
                     "verification": {
@@ -783,12 +851,16 @@ def compile_run_shards(
                     continue
                 sref = spar.get("sref") or spar.get("sefaria_ref") or ""
                 cid_par = spar.get("cid") or ""
-                cp = (cand_par_by_ref.get(sref) if sref else None) or (cand_par_by_cid.get(cid_par) if cid_par else None)
+                cp = (cand_par_by_ref.get(sref) if sref else None) or (
+                    cand_par_by_cid.get(cid_par) if cid_par else None
+                )
                 if not cp:
                     continue
                 if not sref:
                     sref = cp["sefaria_ref"]
-                raw_seg_num = spar.get("s") or spar.get("seg_index") or cp.get("seg_index") or cp.get("default_seg_index") or 1
+                raw_seg_num = (
+                    spar.get("s") or spar.get("seg_index") or cp.get("seg_index") or cp.get("default_seg_index") or 1
+                )
                 s_idx = max(1, min(num_segs, int(raw_seg_num)))
                 rel = spar.get("rel") or spar.get("relationship_type")
                 if rel not in VALID_RELS:
@@ -809,7 +881,9 @@ def compile_run_shards(
                     "parallel_id": pid,
                     "tier": final_tier,
                     "seg_index": s_idx,
-                    "dibur_hamatchil_he": spar.get("dh") or spar.get("dibur_hamatchil_he") or pkt["dibur_hamatchil_he"][:40],
+                    "dibur_hamatchil_he": spar.get("dh")
+                    or spar.get("dibur_hamatchil_he")
+                    or pkt["dibur_hamatchil_he"][:40],
                     "target_work": {
                         "sefer_he": cp["sefer_he"],
                         "author_he": cp["author_he"],
@@ -836,9 +910,15 @@ def compile_run_shards(
                 if cp.get("target_maamar_id"):
                     par_entry["target_maamar_id"] = cp["target_maamar_id"]
                 if final_tier == "iyun":
-                    par_entry["guiding_question_he"] = spar.get("gq") or spar.get("guiding_question_he") or f"כיצד מאירים דברי ה'{cp['sefer_he']}' את יסוד המאמר?"
+                    par_entry["guiding_question_he"] = (
+                        spar.get("gq")
+                        or spar.get("guiding_question_he")
+                        or f"כיצד מאירים דברי ה'{cp['sefer_he']}' את יסוד המאמר?"
+                    )
                 else:
-                    par_entry["one_line_note_he"] = spar.get("note") or spar.get("one_line_note_he") or final_fn.split(".")[0][:120]
+                    par_entry["one_line_note_he"] = (
+                        spar.get("note") or spar.get("one_line_note_he") or final_fn.split(".")[0][:120]
+                    )
                 built_parallels.append(par_entry)
 
             oa_in = mavo_in.get("oa") or mavo_in.get("opening_anchor_he") or {}
@@ -847,7 +927,9 @@ def compile_run_shards(
             yesod_in = mavo_in.get("yesod") or mavo_in.get("core_yesod") or {}
             core_yesod: dict[str, Any] = {
                 "statement_he": yesod_in.get("st") or yesod_in.get("statement_he") or one_line_he,
-                "intellectual_roots": yesod_in.get("roots") or yesod_in.get("intellectual_roots") or ["תורת סוכטשוב וקוצק"],
+                "intellectual_roots": yesod_in.get("roots")
+                or yesod_in.get("intellectual_roots")
+                or ["תורת סוכטשוב וקוצק"],
             }
             br_in = yesod_in.get("bridge") or yesod_in.get("halacha_to_chassidus_bridge")
             if isinstance(br_in, dict):
@@ -856,7 +938,9 @@ def compile_run_shards(
                 if ht and ct:
                     core_yesod["halacha_to_chassidus_bridge"] = {
                         "halachic_topic_he": ht,
-                        "source_ref_he": br_in.get("src") or br_in.get("source_ref_he") or opening_anchor["display_ref_he"],
+                        "source_ref_he": br_in.get("src")
+                        or br_in.get("source_ref_he")
+                        or opening_anchor["display_ref_he"],
                         "conceptual_translation_he": ct,
                     }
 
@@ -910,6 +994,7 @@ def compile_run_shards(
 
             tops_in = auth.get("tops") if "tops" in auth else auth.get("topics", [])
             raw_topics_out.extend((mid, t_raw) for t_raw in tops_in or [])
+
     if DB_PATH.exists():
         with open_sqlite(DB_PATH, readonly=True) as conn_ov:
             _compile_with_cur(conn_ov.cursor())
@@ -1081,20 +1166,27 @@ def upgrade_and_rebuild_global_indexes(
                             },
                             "verdict": "accepted",
                         }
-                        doc["citations"].append({
-                            "citation_id": cid,
-                            "seg_index": s_idx,
-                            "source_anchor": {"char_start": cs_trim, "char_end": ce_trim, "exact_text": phrase_raw},
-                            "category": canon_cat,
-                            "citation_mode": "direct_quote",
-                            "usage_role": "proof_text",
-                            "display_ref_he": disp_he,
-                            "sefaria_ref": r_sref,
-                            "sefaria_url": f"https://www.sefaria.org/{r_sref.replace(' ', '_').replace(':', '.')}",
-                            "canonical_excerpt_he": r_he[:360],
-                            "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": True},
-                            "verification": {"status": "verified_exact", "method": "deterministic_ngram", "confidence": best_ov, "audit_id": aid},
-                        })
+                        doc["citations"].append(
+                            {
+                                "citation_id": cid,
+                                "seg_index": s_idx,
+                                "source_anchor": {"char_start": cs_trim, "char_end": ce_trim, "exact_text": phrase_raw},
+                                "category": canon_cat,
+                                "citation_mode": "direct_quote",
+                                "usage_role": "proof_text",
+                                "display_ref_he": disp_he,
+                                "sefaria_ref": r_sref,
+                                "sefaria_url": f"https://www.sefaria.org/{r_sref.replace(' ', '_').replace(':', '.')}",
+                                "canonical_excerpt_he": r_he[:360],
+                                "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": True},
+                                "verification": {
+                                    "status": "verified_exact",
+                                    "method": "deterministic_ngram",
+                                    "confidence": best_ov,
+                                    "audit_id": aid,
+                                },
+                            }
+                        )
                         break
 
                 if not added_on_seg:
@@ -1127,23 +1219,34 @@ def upgrade_and_rebuild_global_indexes(
                                 },
                                 "verdict": "marked_unconfirmed",
                             }
-                            doc["citations"].append({
-                                "citation_id": cid,
-                                "seg_index": s_idx,
-                                "source_anchor": {"char_start": m_ext.start(), "char_end": m_ext.end(), "exact_text": m_ext.group(0)},
-                                "category": cat_code,
-                                "citation_mode": "explicit_locus",
-                                "usage_role": "proof_text",
-                                "display_ref_he": disp_he,
-                                "sefaria_ref": f"External:{disp_he}",
-                                "sefaria_url": "",
-                                "canonical_excerpt_he": "",
-                                "source_text_available": False,
-                                "source_provider": "unavailable",
-                                "unresolved_source_id": f"unres-{cid}",
-                                "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": False},
-                                "verification": {"status": "unconfirmed_marked_circle", "method": "deterministic_ngram", "confidence": 0.5, "audit_id": aid},
-                            })
+                            doc["citations"].append(
+                                {
+                                    "citation_id": cid,
+                                    "seg_index": s_idx,
+                                    "source_anchor": {
+                                        "char_start": m_ext.start(),
+                                        "char_end": m_ext.end(),
+                                        "exact_text": m_ext.group(0),
+                                    },
+                                    "category": cat_code,
+                                    "citation_mode": "explicit_locus",
+                                    "usage_role": "proof_text",
+                                    "display_ref_he": disp_he,
+                                    "sefaria_ref": f"External:{disp_he}",
+                                    "sefaria_url": "",
+                                    "canonical_excerpt_he": "",
+                                    "source_text_available": False,
+                                    "source_provider": "unavailable",
+                                    "unresolved_source_id": f"unres-{cid}",
+                                    "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": False},
+                                    "verification": {
+                                        "status": "unconfirmed_marked_circle",
+                                        "method": "deterministic_ngram",
+                                        "confidence": 0.5,
+                                        "audit_id": aid,
+                                    },
+                                }
+                            )
                             break
 
             # Upgrade citations (usage_role + pointed diyuk_phrase_he + canonical Hebrew display_ref_he & category)
@@ -1163,11 +1266,16 @@ def upgrade_and_rebuild_global_indexes(
                     cit["sefaria_url"] = ""
                     cit["unresolved_source_id"] = cit.get("unresolved_source_id") or f"unres-{cit['citation_id']}"
                 u_role, diyuk_ph = classify_citation_usage(
-                    c_i, segs_map[cit["seg_index"]], cit["source_anchor"]["char_start"], cit["source_anchor"]["exact_text"]
+                    c_i,
+                    segs_map[cit["seg_index"]],
+                    cit["source_anchor"]["char_start"],
+                    cit["source_anchor"]["exact_text"],
                 )
                 cit["usage_role"] = u_role
                 if u_role == "diyuk_wording" and not is_unavail_c and cit.get("canonical_excerpt_he"):
-                    pt_match = find_pointed_diyuk_substring(cit["source_anchor"]["exact_text"], cit["canonical_excerpt_he"])
+                    pt_match = find_pointed_diyuk_substring(
+                        cit["source_anchor"]["exact_text"], cit["canonical_excerpt_he"]
+                    )
                     if pt_match:
                         cit["diyuk_check"]["has_verbal_diyuk"] = True
                         cit["diyuk_check"]["diyuk_phrase_he"] = pt_match
@@ -1188,10 +1296,19 @@ def upgrade_and_rebuild_global_indexes(
 
             # Fix opening_anchor label/link sync + preserve curated composite refs!
             is_v2 = doc.get("schema_version", "1.0.0").startswith("2.") or mid in v2_topics_by_mid
-            leg_oa = doc["mavo"]["opening_anchor"] if is_v2 else (legacy_authored.get(mid, {}).get("mavo", {}).get("opening_anchor_he") or doc["mavo"]["opening_anchor"])
+            leg_oa = (
+                doc["mavo"]["opening_anchor"]
+                if is_v2
+                else (
+                    legacy_authored.get(mid, {}).get("mavo", {}).get("opening_anchor_he")
+                    or doc["mavo"]["opening_anchor"]
+                )
+            )
             synced_oa = sync_opening_anchor(leg_oa, doc["citations"], sec_id, doc["title"]["dibur_hamatchil_he"])
             if not hrr.is_curated_composite_ref_he(synced_oa["sefaria_ref"], synced_oa.get("display_ref_he", "")):
-                synced_oa["display_ref_he"] = hrr.resolve_hebrew_ref(synced_oa["sefaria_ref"], synced_oa.get("display_ref_he", ""))
+                synced_oa["display_ref_he"] = hrr.resolve_hebrew_ref(
+                    synced_oa["sefaria_ref"], synced_oa.get("display_ref_he", "")
+                )
             doc["mavo"]["opening_anchor"] = synced_oa
             rnh.apply_post_merge_overlay_to_doc(doc, conn_fts.cursor())
             dt.apply_persisted_nikud_overrides_to_shard(doc, nikud_ctx_overrides)
@@ -1211,8 +1328,22 @@ def upgrade_and_rebuild_global_indexes(
             term = strip_nikud(t.get("term_he") or "").strip()
             if term and (mid, term) not in seen_mid_term:
                 seen_mid_term.add((mid, term))
-                s_idxs = sorted({max(1, min(num_segs, int(x))) for x in (t.get("seg_indices") or [1]) if isinstance(x, (int, float))}) or [1]
-                raw_topic_Stream.append((mid, term, t.get("facet_id") or "avodas_hashem_and_nefesh", s_idxs, t.get("angle_summary_he") or doc["title"]["header_he"]))
+                s_idxs = sorted(
+                    {
+                        max(1, min(num_segs, int(x)))
+                        for x in (t.get("seg_indices") or [1])
+                        if isinstance(x, (int, float))
+                    }
+                ) or [1]
+                raw_topic_Stream.append(
+                    (
+                        mid,
+                        term,
+                        t.get("facet_id") or "avodas_hashem_and_nefesh",
+                        s_idxs,
+                        t.get("angle_summary_he") or doc["title"]["header_he"],
+                    )
+                )
 
     extra_v2_topics: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for mid, t in extra_topics:
@@ -1223,7 +1354,9 @@ def upgrade_and_rebuild_global_indexes(
         if term and (mid, term) not in seen_mid_term:
             seen_mid_term.add((mid, term))
             s_in = t.get("segs") if "segs" in t else t.get("seg_indices", [1])
-            s_idxs = sorted({max(1, min(num_segs, int(x))) for x in (s_in or [1]) if isinstance(x, (int, float))}) or [1]
+            s_idxs = sorted({max(1, min(num_segs, int(x))) for x in (s_in or [1]) if isinstance(x, (int, float))}) or [
+                1
+            ]
             facet_val = t.get("facet") or t.get("facet_id") or "avodas_hashem_and_nefesh"
             ang_val = t.get("ang") or t.get("angle_summary_he") or term
             raw_topic_Stream.append((mid, term, facet_val, s_idxs, ang_val))
@@ -1239,9 +1372,7 @@ def upgrade_and_rebuild_global_indexes(
         for mid_k, new_items in extra_v2_topics.items():
             existing_list = v2_topics_by_mid.setdefault(mid_k, [])
             existing_terms = {
-                strip_nikud(str(item.get("term_he") or "")).strip()
-                for item in existing_list
-                if isinstance(item, dict)
+                strip_nikud(str(item.get("term_he") or "")).strip() for item in existing_list if isinstance(item, dict)
             }
             for item in new_items:
                 t_norm = strip_nikud(str(item.get("term_he") or "")).strip()
@@ -1251,8 +1382,12 @@ def upgrade_and_rebuild_global_indexes(
         atomic_write_json(v2_topics_path, v2_topics_by_mid)
 
     valid_facets = {
-        "yosf_and_shvatim", "ner_chanukah_and_yavan", "shabbos_and_zmanim",
-        "avodas_hashem_and_nefesh", "metaphysics_and_briah", "halacha_and_lomdus",
+        "yosf_and_shvatim",
+        "ner_chanukah_and_yavan",
+        "shabbos_and_zmanim",
+        "avodas_hashem_and_nefesh",
+        "metaphysics_and_briah",
+        "halacha_and_lomdus",
     }
 
     raw_topic_dicts: list[dict[str, Any]] = []
@@ -1306,7 +1441,9 @@ def upgrade_and_rebuild_global_indexes(
                     "blind_inputs": {
                         "shem_mishmuel_ref": sdoc["provenance"]["sefaria_ref"],
                         "candidate_sefaria_ref": f"Topic:{cl['term_he']}",
-                        "input_payload_sha256": hashlib.sha256(f"{occ['maamar_id']}:{cl['term_he']}".encode()).hexdigest(),
+                        "input_payload_sha256": hashlib.sha256(
+                            f"{occ['maamar_id']}:{cl['term_he']}".encode()
+                        ).hexdigest(),
                     },
                     "deterministic_checks": {
                         "ref_exists_in_local_sefaria_db": True,
@@ -1331,15 +1468,19 @@ def upgrade_and_rebuild_global_indexes(
             thm_slug = f"auto-theme-{cl['topic_id']}"
             if any(t["theme_id"] == thm_slug for t in themes_list):
                 continue
-            occ_sorted = sorted(
-                cl["occurrences"], key=lambda o: all_shards[o["maamar_id"]][1]["year"]["numeric"]
-            )[:5]
+            occ_sorted = sorted(cl["occurrences"], key=lambda o: all_shards[o["maamar_id"]][1]["year"]["numeric"])[:5]
             pathway = []
             for st_idx, o in enumerate(occ_sorted, 1):
                 sdoc = all_shards[o["maamar_id"]][1]
                 sec_meta = SECTION_META_BY_ID.get(sdoc["section_id"], {})
-                role_code = "foundational_yesod" if st_idx == 1 else ("avodah_culmination" if st_idx == len(occ_sorted) else "deepening_mechanism")
-                role_lbl = "הנחת היסוד" if st_idx == 1 else ("תכלית העבודה" if st_idx == len(occ_sorted) else "העמקת הסברא")
+                role_code = (
+                    "foundational_yesod"
+                    if st_idx == 1
+                    else ("avodah_culmination" if st_idx == len(occ_sorted) else "deepening_mechanism")
+                )
+                role_lbl = (
+                    "הנחת היסוד" if st_idx == 1 else ("תכלית העבודה" if st_idx == len(occ_sorted) else "העמקת הסברא")
+                )
                 pathway.append(
                     {
                         "step": st_idx,
@@ -1361,7 +1502,9 @@ def upgrade_and_rebuild_global_indexes(
                     "executive_synthesis_he": cl["glossary_definition_he"],
                     "chronological_evolution_note_he": f"מסלול הכולל {len(pathway)} מאמרים משנת {pathway[0]['year_he']} ועד שנת {pathway[-1]['year_he']}.",
                     "related_topic_ids": [cl["topic_id"]] + cl["related_topic_ids"][:2],
-                    "shared_canonical_anchors": [{"sefaria_ref": first_oa["sefaria_ref"], "display_ref_he": first_oa["display_ref_he"]}],
+                    "shared_canonical_anchors": [
+                        {"sefaria_ref": first_oa["sefaria_ref"], "display_ref_he": first_oa["display_ref_he"]}
+                    ],
                     "study_pathway": pathway,
                     "verification": {
                         "status": "verified",
@@ -1417,7 +1560,9 @@ def upgrade_and_rebuild_global_indexes(
         )
 
     # Save updated shards & accumulate ToC + Reverse Sources
-    toc_by_vol_sec_yr: dict[str, dict[str, dict[int, list[dict[str, Any]]]]] = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
+    toc_by_vol_sec_yr: dict[str, dict[str, dict[int, list[dict[str, Any]]]]] = defaultdict(
+        lambda: defaultdict(lambda: defaultdict(list))
+    )
     year_maamarim: dict[int, list[str]] = defaultdict(list)
     occasion_buckets: dict[str, list[str]] = defaultdict(list)
     reverse_sources: dict[tuple[str, str, str, int], dict[str, dict[str, Any]]] = defaultdict(dict)
@@ -1439,7 +1584,10 @@ def upgrade_and_rebuild_global_indexes(
 
         sec_id = doc["section_id"]
         vol_id = doc["volume_id"]
-        sec_meta = SECTION_META_BY_ID.get(sec_id, {"title_he": sec_id, "order": 99, "section_type": "parsha", "sefaria_book_ref": f"Shem MiShmuel, {sec_id}"})
+        sec_meta = SECTION_META_BY_ID.get(
+            sec_id,
+            {"title_he": sec_id, "order": 99, "section_type": "parsha", "sefaria_book_ref": f"Shem MiShmuel, {sec_id}"},
+        )
         sec_title_he = sec_meta["title_he"]
         yr_num = doc["year"]["numeric"]
         num_s = len(doc["segments"])
@@ -1573,8 +1721,18 @@ def upgrade_and_rebuild_global_indexes(
         if not secs_map:
             continue
         built_secs = []
-        for sec_id, yr_map in sorted(secs_map.items(), key=lambda kv: SECTION_META_BY_ID.get(kv[0], {}).get("order", 99)):
-            smeta = SECTION_META_BY_ID.get(sec_id, {"section_type": "parsha", "title_he": sec_id, "sefaria_book_ref": f"Shem MiShmuel, {sec_id}", "order": 99})
+        for sec_id, yr_map in sorted(
+            secs_map.items(), key=lambda kv: SECTION_META_BY_ID.get(kv[0], {}).get("order", 99)
+        ):
+            smeta = SECTION_META_BY_ID.get(
+                sec_id,
+                {
+                    "section_type": "parsha",
+                    "title_he": sec_id,
+                    "sefaria_book_ref": f"Shem MiShmuel, {sec_id}",
+                    "order": 99,
+                },
+            )
             yr_groups = []
             for yr_num in sorted(yr_map.keys()):
                 entries = sorted(yr_map[yr_num], key=lambda e: e["sequence_in_year"])
@@ -1670,7 +1828,9 @@ def upgrade_and_rebuild_global_indexes(
             "group_category": "zmani_shabbos",
             "label_he": "ערב שבת ומוצאי שבת קודש",
             "description_he": "מאמרי ערב שבת ומוצאי שבת קודש.",
-            "maamar_ids": sorted(set(occasion_buckets.get("erev_shabbos", []) + occasion_buckets.get("motzaei_shabbos", []))),
+            "maamar_ids": sorted(
+                set(occasion_buckets.get("erev_shabbos", []) + occasion_buckets.get("motzaei_shabbos", []))
+            ),
         },
         {
             "bucket_id": "brit_milah_vayeshev",
@@ -1725,7 +1885,10 @@ def upgrade_and_rebuild_global_indexes(
         if not slug_map:
             continue
         bks_sorted = sorted(
-            [(bk_slug, bk_he, bk_ord, sorted(loci.values(), key=lambda loc: loc["sort_key"])) for bk_slug, (bk_he, bk_ord, loci) in slug_map.items()],
+            [
+                (bk_slug, bk_he, bk_ord, sorted(loci.values(), key=lambda loc: loc["sort_key"]))
+                for bk_slug, (bk_he, bk_ord, loci) in slug_map.items()
+            ],
             key=lambda x: (x[2], x[1]),
         )
         built_books = [
@@ -1738,21 +1901,45 @@ def upgrade_and_rebuild_global_indexes(
 
     # Write `topics.json` (strip private `_clean` / `_toks` helper keys)
     facets_list = [
-        {"facet_id": "yosf_and_shvatim", "label_he": "יוסף הצדיק, יעקב והשבטים", "description_he": "סוד אחדות השבטים, ירידת יוסף למצרים וביקש יעקב לישב בשלוה."},
-        {"facet_id": "ner_chanukah_and_yavan", "label_he": "נס חנוכה, המנורה ומלכות יוון", "description_he": "אור הגנוז, פך השמן החתום, הלל והודאה והמערכה מול חכמת יוון."},
-        {"facet_id": "shabbos_and_zmanim", "label_he": "שבת, ראשי חדשים ומועדים", "description_he": "נר שבת ונר חנוכה, ראש חודש, ארבע פרשיות ומועדי השנה."},
-        {"facet_id": "halacha_and_lomdus", "label_he": "גדרי הלכה ולמדנות בחסידות", "description_he": "גדרי הלכה בסוגיות הש\"ס ומסורת ה'אבני נזר' בתורת החסידות."},
-        {"facet_id": "avodas_hashem_and_nefesh", "label_he": "עבודת ה' וכוחות הנפש", "description_he": "מוחין ולב, מסירות נפש, הוד ותמימות, וחינוך הבנים לתורה."},
-        {"facet_id": "metaphysics_and_briah", "label_he": "סוד הבריאה והנהגת העולמות", "description_he": "טבע ולמעלה מן הטבע, שבע ושמונה, ובירור ניצוצות הקדושה."},
+        {
+            "facet_id": "yosf_and_shvatim",
+            "label_he": "יוסף הצדיק, יעקב והשבטים",
+            "description_he": "סוד אחדות השבטים, ירידת יוסף למצרים וביקש יעקב לישב בשלוה.",
+        },
+        {
+            "facet_id": "ner_chanukah_and_yavan",
+            "label_he": "נס חנוכה, המנורה ומלכות יוון",
+            "description_he": "אור הגנוז, פך השמן החתום, הלל והודאה והמערכה מול חכמת יוון.",
+        },
+        {
+            "facet_id": "shabbos_and_zmanim",
+            "label_he": "שבת, ראשי חדשים ומועדים",
+            "description_he": "נר שבת ונר חנוכה, ראש חודש, ארבע פרשיות ומועדי השנה.",
+        },
+        {
+            "facet_id": "halacha_and_lomdus",
+            "label_he": "גדרי הלכה ולמדנות בחסידות",
+            "description_he": "גדרי הלכה בסוגיות הש\"ס ומסורת ה'אבני נזר' בתורת החסידות.",
+        },
+        {
+            "facet_id": "avodas_hashem_and_nefesh",
+            "label_he": "עבודת ה' וכוחות הנפש",
+            "description_he": "מוחין ולב, מסירות נפש, הוד ותמימות, וחינוך הבנים לתורה.",
+        },
+        {
+            "facet_id": "metaphysics_and_briah",
+            "label_he": "סוד הבריאה והנהגת העולמות",
+            "description_he": "טבע ולמעלה מן הטבע, שבע ושמונה, ובירור ניצוצות הקדושה.",
+        },
     ]
     public_topics = sorted(
-        [
-            {k: v for k, v in cl.items() if not k.startswith("_")}
-            for cl in canonical_clusters
-        ],
+        [{k: v for k, v in cl.items() if not k.startswith("_")} for cl in canonical_clusters],
         key=lambda t: (-len(t["occurrences"]), t["term_he"]),
     )
-    atomic_write_json(DATA_DIR / "indexes" / "topics.json", {"schema_version": "1.0.0", "facets": facets_list, "topics": public_topics})
+    atomic_write_json(
+        DATA_DIR / "indexes" / "topics.json",
+        {"schema_version": "1.0.0", "facets": facets_list, "topics": public_topics},
+    )
 
     # Write `themes.json`
     atomic_write_json(DATA_DIR / "themes.json", {"schema_version": "1.0.0", "themes": themes_list})
@@ -1798,11 +1985,11 @@ def upgrade_and_rebuild_global_indexes(
             "title_he": "שם משמואל",
             "author_he": "רבי שמואל בורנשטיין מסוכטשוב (בעל ה'שם משמואל')",
             "dynasty_he": "פשיסחא – קוצק – סוכטשוב",
-            "years_active_he": "תר\"ע–תרפ\"ו",
+            "years_active_he": 'תר"ע–תרפ"ו',
             "description_he": "מהדורת עיון מנוקדת, מבוארת ומקושרת.",
         },
         "provenance": {
-            "primary_source": "ספר שם משמואל, דפוס ראשון פיוטרקוב תרפ\"ז–תרצ\"ד (מתוך מאגר ספריא הפתוח)",
+            "primary_source": 'ספר שם משמואל, דפוס ראשון פיוטרקוב תרפ"ז–תרצ"ד (מתוך מאגר ספריא הפתוח)',
             "sefaria_index_title": "Shem MiShmuel",
             "nikud_pipeline": "דיקטה נקדן רבני + שער בקרת אותיות קשיח (0 שינויי כתיב)",
             "license_note": "Public Domain (נחלת הכלל)",
@@ -1879,12 +2066,14 @@ def merge_option_c_existing(run_dir: Path) -> list[tuple[str, dict[str, Any]]]:
         old_top_doc = json.loads(topics_path.read_text(encoding="utf-8"))
         for top in old_top_doc.get("topics", []):
             for occ in top.get("occurrences", []):
-                old_topics_by_mid[occ["maamar_id"]].append({
-                    "term": top["term_he"],
-                    "facet": top["facet_id"],
-                    "segs": list(occ.get("seg_indices") or [1]),
-                    "ang": occ.get("angle_summary_he") or top["term_he"],
-                })
+                old_topics_by_mid[occ["maamar_id"]].append(
+                    {
+                        "term": top["term_he"],
+                        "facet": top["facet_id"],
+                        "segs": list(occ.get("seg_indices") or [1]),
+                        "ang": occ.get("angle_summary_he") or top["term_he"],
+                    }
+                )
 
     # Map `(old_mid, old_seg_index) -> (new_mid, new_seg_index)` for lossless topic seg remapping
     seg_remap = {
@@ -1940,18 +2129,24 @@ def merge_option_c_existing(run_dir: Path) -> list[tuple[str, dict[str, Any]]]:
                 valid_kids.add(kid)
                 r_seg = max(1, min(num_segs, int(k.get("in") or k.get("raised_in_seg") or min(2, num_segs))))
                 outs = k.get("out") or k.get("resolved_in_segs") or [num_segs]
-                res_segs = sorted({max(1, min(num_segs, int(x))) for x in outs if isinstance(x, (int, float))}) or [num_segs]
-                built_kushyos.append({
-                    "kushya_id": kid,
-                    "label_he": k.get("lbl") or k.get("label_he") or f"קושיא {k_i}",
-                    "question_he": k.get("q") or k.get("question_he") or hdr_he,
-                    "raised_in_seg": r_seg,
-                    "resolved_in_segs": res_segs,
-                })
+                res_segs = sorted({max(1, min(num_segs, int(x))) for x in outs if isinstance(x, (int, float))}) or [
+                    num_segs
+                ]
+                built_kushyos.append(
+                    {
+                        "kushya_id": kid,
+                        "label_he": k.get("lbl") or k.get("label_he") or f"קושיא {k_i}",
+                        "question_he": k.get("q") or k.get("question_he") or hdr_he,
+                        "raised_in_seg": r_seg,
+                        "resolved_in_segs": res_segs,
+                    }
+                )
             yesod_in = mavo_in.get("yesod") or mavo_in.get("core_yesod") or {}
             core_yesod: dict[str, Any] = {
                 "statement_he": yesod_in.get("st") or yesod_in.get("statement_he") or sum_he[:160],
-                "intellectual_roots": yesod_in.get("roots") or yesod_in.get("intellectual_roots") or ["תורת סוכטשוב וקוצק"],
+                "intellectual_roots": yesod_in.get("roots")
+                or yesod_in.get("intellectual_roots")
+                or ["תורת סוכטשוב וקוצק"],
             }
             oa_in = mavo_in.get("oa") or mavo_in.get("opening_anchor_he") or doc["mavo"]["opening_anchor"]
             synced_oa = sync_opening_anchor(oa_in, doc["citations"], sec_id, doc["title"]["dibur_hamatchil_he"])
@@ -1987,10 +2182,7 @@ def merge_option_c_existing(run_dir: Path) -> list[tuple[str, dict[str, Any]]]:
                     seg["discourse_role"] = role
                 if valid_kids:
                     rk_raw = b_obj.get("rk") if "rk" in b_obj else b_obj.get("resolves_kushya_ids", [])
-                    norm_rk = [
-                        f"k{int(rk)}" if isinstance(rk, (int, float)) else str(rk)
-                        for rk in (rk_raw or [])
-                    ]
+                    norm_rk = [f"k{int(rk)}" if isinstance(rk, (int, float)) else str(rk) for rk in (rk_raw or [])]
                     seg["resolves_kushya_ids"] = [rk for rk in norm_rk if rk in valid_kids]
                 else:
                     seg["resolves_kushya_ids"] = []
@@ -2022,7 +2214,11 @@ def merge_option_c_existing(run_dir: Path) -> list[tuple[str, dict[str, Any]]]:
                 sub_steps = b_obj.get("sub_steps") or []
                 for idx_sb, sb in enumerate(subs):
                     sb.pop("biur_he", None)
-                    sb_step = strip_nikud(str(sub_steps[idx_sb])).strip() if idx_sb < len(sub_steps) else seg.get("step_he", "")
+                    sb_step = (
+                        strip_nikud(str(sub_steps[idx_sb])).strip()
+                        if idx_sb < len(sub_steps)
+                        else seg.get("step_he", "")
+                    )
                     sb["step_he"] = (sb_step or seg.get("step_he", ""))[:140]
 
         # Collect Option C topics (`full` authored OR `delta_gloss` remapped from v1)
@@ -2040,17 +2236,21 @@ def merge_option_c_existing(run_dir: Path) -> list[tuple[str, dict[str, Any]]]:
         else:
             o_mid = new_to_old_mids.get(mid, mid)
             for ot in old_topics_by_mid.get(o_mid, []):
-                mapped_segs = sorted({
-                    seg_remap[(o_mid, int(os_i))][1]
-                    for os_i in ot["segs"]
-                    if (o_mid, int(os_i)) in seg_remap and seg_remap[(o_mid, int(os_i))][0] == mid
-                }) or [1]
-                tops_for_mid.append({
-                    "term_he": ot["term"],
-                    "facet_id": ot["facet"],
-                    "seg_indices": mapped_segs,
-                    "angle_summary_he": ot["ang"],
-                })
+                mapped_segs = sorted(
+                    {
+                        seg_remap[(o_mid, int(os_i))][1]
+                        for os_i in ot["segs"]
+                        if (o_mid, int(os_i)) in seg_remap and seg_remap[(o_mid, int(os_i))][0] == mid
+                    }
+                ) or [1]
+                tops_for_mid.append(
+                    {
+                        "term_he": ot["term"],
+                        "facet_id": ot["facet"],
+                        "seg_indices": mapped_segs,
+                        "angle_summary_he": ot["ang"],
+                    }
+                )
         v2_topics_by_mid[mid] = tops_for_mid
         for s_obj in doc.get("segments") or []:
             seg_subs = (s_obj.get("editorial") or {}).get("sub_segments")
@@ -2083,7 +2283,9 @@ def merge_option_c_existing(run_dir: Path) -> list[tuple[str, dict[str, Any]]]:
     atomic_write_json(ROOT / "local_db" / "rashei_tevos_contextual_overrides.json", rt_out)
     atomic_write_text(DATA_DIR / "themes.json", (run_dir / "migrated_themes.json").read_text(encoding="utf-8"))
     atomic_write_json(v2_topics_path, v2_topics_by_mid)
-    print(f"Merged Option C corpus shards into data/ ({sum(len(m) for m in compiled_by_sec.values())} shards across {sorted(compiled_by_sec.keys())}).")
+    print(
+        f"Merged Option C corpus shards into data/ ({sum(len(m) for m in compiled_by_sec.values())} shards across {sorted(compiled_by_sec.keys())})."
+    )
     return extra_topics
 
 
@@ -2091,7 +2293,9 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Incrementally assemble & merge Shem MiShmuel ranges into data/")
     ap.add_argument("--run-dir", default=None, help="Path to local_db/runs/<run_id> to compile and merge")
     ap.add_argument("--rebuild-existing", action="store_true", help="Upgrade & re-index all existing shards in data/")
-    ap.add_argument("--merge-option-c", action="store_true", help="Merge split/Option-C existing corpus migration from --run-dir")
+    ap.add_argument(
+        "--merge-option-c", action="store_true", help="Merge split/Option-C existing corpus migration from --run-dir"
+    )
     ap.add_argument("--learning-path", default=None, help="Optional override path to pipeline_learning.json")
     ap.add_argument("--ignore-learning", action="store_true", help="Disable writing adaptive learning store")
     args = ap.parse_args()

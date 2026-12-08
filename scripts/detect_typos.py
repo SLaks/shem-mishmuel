@@ -216,6 +216,7 @@ def resolve_typo_nikud_extra_path(run_dir: Path) -> Path:
     legacy = run_dir / "nikud_fixes_extra.json"
     return legacy if legacy.exists() else p
 
+
 OCR_CONFUSION_GROUPS: tuple[str, ...] = (
     "ויזן",
     "דרך",
@@ -237,20 +238,77 @@ for _fch, _mch in FINAL_TO_MEDIAL.items():
     OCR_CONFUSION_MAP.setdefault(_fch, set()).add(_mch)
     OCR_CONFUSION_MAP.setdefault(_mch, set()).add(_fch)
 
-CITATION_CUE_STOPWORDS = frozenset({
-    "הנה", "והנה", "אמר", "ואמר", "כתיב", "דכתיב", "שנאמר", "כמו", "שכתוב",
-    "איתא", "דאיתא", "הוא", "היא", "היה", "הם", "אשר", "את", "אל", "על", "מן",
-    "כי", "לא", "גם", "כל", "אלא", "אבל", "רק", "זה", "זאת", "אלו", "כך",
-})
+CITATION_CUE_STOPWORDS = frozenset(
+    {
+        "הנה",
+        "והנה",
+        "אמר",
+        "ואמר",
+        "כתיב",
+        "דכתיב",
+        "שנאמר",
+        "כמו",
+        "שכתוב",
+        "איתא",
+        "דאיתא",
+        "הוא",
+        "היא",
+        "היה",
+        "הם",
+        "אשר",
+        "את",
+        "אל",
+        "על",
+        "מן",
+        "כי",
+        "לא",
+        "גם",
+        "כל",
+        "אלא",
+        "אבל",
+        "רק",
+        "זה",
+        "זאת",
+        "אלו",
+        "כך",
+    }
+)
 
 _GERESH_TYPO_WATCHLIST: frozenset[str] = frozenset({"אבו'", "בחו'"})
 
-_PIOTRKOW_ELISION_EXTRA_BASES: frozenset[str] = frozenset({
-    "הי'", "יהי'", "עלי'", "אלי'", "תי'", "שני'", "ידי'", "פני'", "עיני'",
-    "אחרי'", "לפני'", "מיני'", "חיי'", "תחי'", "ראי'", "שרי'", "תלוי'",
-    "גלוי'", "פנוי'", "בנוי'", "רצוי'", "שנוי'", "קרוי'", "מצוי'",
-    "דאי'", "מאי'", "מיש'", "ואמרי'", "אמרי'",
-})
+_PIOTRKOW_ELISION_EXTRA_BASES: frozenset[str] = frozenset(
+    {
+        "הי'",
+        "יהי'",
+        "עלי'",
+        "אלי'",
+        "תי'",
+        "שני'",
+        "ידי'",
+        "פני'",
+        "עיני'",
+        "אחרי'",
+        "לפני'",
+        "מיני'",
+        "חיי'",
+        "תחי'",
+        "ראי'",
+        "שרי'",
+        "תלוי'",
+        "גלוי'",
+        "פנוי'",
+        "בנוי'",
+        "רצוי'",
+        "שנוי'",
+        "קרוי'",
+        "מצוי'",
+        "דאי'",
+        "מאי'",
+        "מיש'",
+        "ואמרי'",
+        "אמרי'",
+    }
+)
 
 _VALID_PIOTRKOW_GERESH_BASES: frozenset[str] = (
     frozenset(na.EXPLICIT_GERESH_EXPANSIONS.keys())
@@ -262,62 +320,315 @@ _VALID_PIOTRKOW_GERESH_BASES: frozenset[str] = (
 _GERESH_PROCLITIC_PREFIXES: tuple[str, ...] = tuple(
     sorted(
         {
-            "ו", "ה", "ב", "כ", "ל", "מ", "ש", "ד",
-            "וה", "וב", "וכ", "ול", "ומ", "וש", "וד",
-            "שה", "שב", "שכ", "של", "שמ", "שד",
-            "דה", "דב", "דכ", "דל", "דמ",
-            "בה", "כה", "לה", "מה", "כש",
-            "וכש", "כשה", "ובב", "שבב", "מהב",
+            "ו",
+            "ה",
+            "ב",
+            "כ",
+            "ל",
+            "מ",
+            "ש",
+            "ד",
+            "וה",
+            "וב",
+            "וכ",
+            "ול",
+            "ומ",
+            "וש",
+            "וד",
+            "שה",
+            "שב",
+            "שכ",
+            "של",
+            "שמ",
+            "שד",
+            "דה",
+            "דב",
+            "דכ",
+            "דל",
+            "דמ",
+            "בה",
+            "כה",
+            "לה",
+            "מה",
+            "כש",
+            "וכש",
+            "כשה",
+            "ובב",
+            "שבב",
+            "מהב",
         },
         key=len,
         reverse=True,
     )
 )
 
-_PROCLITIC_STACK_RE = re.compile(
-    r"^(?:ו?[דש]?[בכלמ]?ה?|כש[הבכלמ]?|וכש[הבכלמ]?|מה[בכל]?|מב[ה]?)(.+)$"
+_PROCLITIC_STACK_RE = re.compile(r"^(?:ו?[דש]?[בכלמ]?ה?|כש[הבכלמ]?|וכש[הבכלמ]?|מה[בכל]?|מב[ה]?)(.+)$")
+
+_COLLOCATION_STOPWORDS: frozenset[str] = frozenset(
+    {
+        "את",
+        "של",
+        "על",
+        "אל",
+        "מן",
+        "עם",
+        "כל",
+        "כי",
+        "אם",
+        "או",
+        "גם",
+        "רק",
+        "אך",
+        "לא",
+        "אין",
+        "יש",
+        "הוא",
+        "היא",
+        "הם",
+        "הן",
+        "היה",
+        "זה",
+        "זאת",
+        "אלו",
+        "אשר",
+        "כמו",
+        "כן",
+        "כך",
+        "אבל",
+        "עוד",
+        "מה",
+        "מי",
+        "בו",
+        "בה",
+        "לו",
+        "לה",
+        "בהם",
+        "להם",
+        "לפי",
+        "ענין",
+        "דבר",
+        "הנה",
+        "והנה",
+        "וזה",
+        "שזה",
+        "ואין",
+        "ולא",
+        "וגם",
+        "שכל",
+        "ואת",
+        "ועל",
+        "אלא",
+        "הרי",
+    }
 )
 
-_COLLOCATION_STOPWORDS: frozenset[str] = frozenset({
-    "את", "של", "על", "אל", "מן", "עם", "כל", "כי", "אם", "או", "גם", "רק",
-    "אך", "לא", "אין", "יש", "הוא", "היא", "הם", "הן", "היה", "זה", "זאת",
-    "אלו", "אשר", "כמו", "כן", "כך", "אבל", "עוד", "מה", "מי", "בו", "בה",
-    "לו", "לה", "בהם", "להם", "לפי", "ענין", "דבר", "הנה", "והנה", "וזה",
-    "שזה", "ואין", "ולא", "וגם", "שכל", "ואת", "ועל", "אלא", "הרי",
-})
+LEGITIMATE_REDUPLICATIONS: frozenset[str] = frozenset(
+    {
+        "יום",
+        "איש",
+        "שנה",
+        "חודש",
+        "בבוקר",
+        "פעם",
+        "מעט",
+        "קימעא",
+        "מאד",
+        "מאוד",
+        "סוף",
+        "לך",
+        "למעלה",
+        "למטה",
+        "חבילות",
+        "טרף",
+        "מנא",
+        "הן",
+        "אלו",
+        "ואלו",
+        "שכלתי",
+        "עורי",
+        "ששה",
+        "גילדי",
+        "לבי",
+        "קדש",
+        "קדוש",
+        "אמן",
+        "ברוך",
+        "דוד",
+        "אברהם",
+        "יעקב",
+        "משה",
+        "שמואל",
+        "יוסף",
+        "אהרן",
+        "כל",
+        "כולם",
+        "זה",
+        "זו",
+        "אחד",
+        "שנים",
+        "עשרה",
+        "מאה",
+        "אלף",
+        "סביב",
+        "הלוך",
+        "דרור",
+        "כבוד",
+        "נעים",
+        "שלום",
+        "צדיק",
+        "רשע",
+        "חיה",
+        "רצוא",
+        "כה",
+        "שם",
+        "פה",
+        "מטה",
+        "מעלה",
+        "ראשונה",
+        "לאט",
+        "רגע",
+        "עדה",
+        "לפי",
+        "אין",
+        "הרבה",
+    }
+)
 
-LEGITIMATE_REDUPLICATIONS: frozenset[str] = frozenset({
-    "יום", "איש", "שנה", "חודש", "בבוקר", "פעם", "מעט", "קימעא", "מאד", "מאוד",
-    "סוף", "לך", "למעלה", "למטה", "חבילות", "טרף", "מנא", "הן", "אלו", "ואלו",
-    "שכלתי", "עורי", "ששה", "גילדי", "לבי", "קדש", "קדוש", "אמן", "ברוך",
-    "דוד", "אברהם", "יעקב", "משה", "שמואל", "יוסף", "אהרן", "כל", "כולם",
-    "זה", "זו", "אחד", "שנים", "עשרה", "מאה", "אלף", "סביב", "הלוך", "דרור",
-    "כבוד", "נעים", "שלום", "צדיק", "רשע", "חיה", "רצוא", "כה", "שם", "פה",
-    "מטה", "מעלה", "ראשונה", "לאט", "רגע", "עדה", "לפי", "אין", "הרבה",
-})
+_BIBLIO_GENERIC_WORDS: frozenset[str] = frozenset(
+    {
+        "הלכות",
+        "פרשת",
+        "פרשה",
+        "מסכת",
+        "פרק",
+        "ספר",
+        "מדרש",
+        "רבה",
+        "תלמוד",
+        "בבלי",
+        "ירושלמי",
+        "משנה",
+        "תורה",
+        "רמבם",
+        "זוהר",
+        "הקדוש",
+        "שולחן",
+        "ערוך",
+        "חלק",
+        "סימן",
+        "סעיף",
+        "דף",
+        "עמוד",
+        "קטן",
+        "גדול",
+        "אות",
+        "אורח",
+        "חיים",
+        "יורה",
+        "דעה",
+        "אבן",
+        "העזר",
+        "חושן",
+        "משפט",
+        "בראשית",
+        "שמות",
+        "ויקרא",
+        "במדבר",
+        "דברים",
+        "וישב",
+        "מקץ",
+        "חנוכה",
+    }
+)
 
-_BIBLIO_GENERIC_WORDS: frozenset[str] = frozenset({
-    "הלכות", "פרשת", "פרשה", "מסכת", "פרק", "ספר", "מדרש", "רבה", "תלמוד",
-    "בבלי", "ירושלמי", "משנה", "תורה", "רמבם", "זוהר", "הקדוש", "שולחן",
-    "ערוך", "חלק", "סימן", "סעיף", "דף", "עמוד", "קטן", "גדול", "אות",
-    "אורח", "חיים", "יורה", "דעה", "אבן", "העזר", "חושן", "משפט", "בראשית",
-    "שמות", "ויקרא", "במדבר", "דברים", "וישב", "מקץ", "חנוכה",
-})
+_BIBLIO_CUE_PRECEDERS: frozenset[str] = frozenset(
+    {
+        "ה'",
+        "ה׳",
+        "בה'",
+        "בה׳",
+        "מה'",
+        "מה׳",
+        "הל'",
+        "הל׳",
+        "מהל'",
+        "מהל׳",
+        "הלכות",
+        "בהלכות",
+        "מהלכות",
+        "מס'",
+        "מס׳",
+        "במס'",
+        "במס׳",
+        "ובמס'",
+        "ובמס׳",
+        "מסכת",
+        "במסכת",
+        "ובמסכת",
+        "ומסכת",
+        'ש"ס',
+        "ש״ס",
+        'בש"ס',
+        "בש״ס",
+        'כבש"ס',
+        "כבש״ס",
+        "גמ'",
+        "גמ׳",
+        "בגמ'",
+        "בגמ׳",
+        "גמרא",
+        "בגמרא",
+        "ובגמרא",
+        'רמב"ם',
+        "רמב״ם",
+        'ברמב"ם',
+        "ברמב״ם",
+        'וברמב"ם',
+        "וברמב״ם",
+        "בטור",
+        'בשו"ע',
+        'שו"ע',
+        "פ'",
+        "פ׳",
+        "בפ'",
+        "בפ׳",
+        "פרשת",
+        "בפרשת",
+        "ופרק",
+        "ובפרק",
+        "פרק",
+        "בפרק",
+        "פרשה",
+        "מדרש",
+        "במדרש",
+        "ובמדרש",
+        "זוהר",
+        'זוה"ק',
+        'בזוה"ק',
+        "ובסוף",
+        "בסוף",
+        "סוף",
+        "בריש",
+        "ריש",
+        "בתלמוד",
+    }
+)
 
-_BIBLIO_CUE_PRECEDERS: frozenset[str] = frozenset({
-    "ה'", "ה׳", "בה'", "בה׳", "מה'", "מה׳", "הל'", "הל׳", "מהל'", "מהל׳",
-    "הלכות", "בהלכות", "מהלכות", "מס'", "מס׳", "במס'", "במס׳", "ובמס'", "ובמס׳",
-    "מסכת", "במסכת", "ובמסכת", "ומסכת", 'ש"ס', 'ש״ס', 'בש"ס', 'בש״ס', 'כבש"ס',
-    'כבש״ס', "גמ'", "גמ׳", "בגמ'", "בגמ׳", "גמרא", "בגמרא", "ובגמרא", 'רמב"ם',
-    'רמב״ם', 'ברמב"ם', 'ברמב״ם', 'וברמב"ם', 'וברמב״ם', "בטור", 'בשו"ע', 'שו"ע',
-    "פ'", "פ׳", "בפ'", "בפ׳", "פרשת", "בפרשת", "ופרק", "ובפרק", "פרק", "בפרק",
-    "פרשה", "מדרש", "במדרש", "ובמדרש", "זוהר", 'זוה"ק', 'בזוה"ק', "ובסוף", "בסוף",
-    "סוף", "בריש", "ריש", "בתלמוד",
-})
-
-_GEMATRIA_LOCATOR_CUES: frozenset[str] = frozenset({
-    "פ'", "פ׳", "בפ'", "בפ׳", "פרק", "דף", "סי'", "סי׳", "סימן", "סעיף", "אות",
-})
+_GEMATRIA_LOCATOR_CUES: frozenset[str] = frozenset(
+    {
+        "פ'",
+        "פ׳",
+        "בפ'",
+        "בפ׳",
+        "פרק",
+        "דף",
+        "סי'",
+        "סי׳",
+        "סימן",
+        "סעיף",
+        "אות",
+    }
+)
 
 
 @dataclass(frozen=True)
@@ -362,7 +673,7 @@ class TypoDetectionConfig:
 DEFAULT_CONFIG = TypoDetectionConfig()
 
 _LEAD_TRIM_CHARS = ".,;:!?()[]{}<>\"'״׳”’“‘-–—/"
-_TRAIL_PUNCT_CHARS = ".,;:!?()[]{}<>\"״”’“‘-–—/"
+_TRAIL_PUNCT_CHARS = '.,;:!?()[]{}<>"״”’“‘-–—/'
 
 
 def trim_token_span(raw: str, ws_start: int, ws_end: int) -> tuple[int, int, str]:
@@ -374,7 +685,7 @@ def trim_token_span(raw: str, ws_start: int, ws_end: int) -> tuple[int, int, str
         ch = raw[e - 1]
         if ch in _TRAIL_PUNCT_CHARS:
             e -= 1
-        elif ch in ("'", "\u05F3"):
+        elif ch in ("'", "\u05f3"):
             # Keep geresh only when attached right after a Hebrew letter (e.g. הי', וכו')
             if e - 2 >= s and HEBREW_LETTER_RE.match(raw[e - 2]):
                 break
@@ -683,7 +994,7 @@ def score_berel_windows_for_tokens(
         cleaned = strip_diacritics(clean_html(w)).strip()
         if not cleaned:
             continue
-        parts = [p for p in cleaned.replace("\u05BE", " ").split() if p]
+        parts = [p for p in cleaned.replace("\u05be", " ").split() if p]
         if not parts:
             continue
         for p in parts:
@@ -872,7 +1183,12 @@ def load_contextual_nikud_overrides(path: Path = CONTEXTUAL_OVERRIDES_PATH) -> d
         doc = json.loads(path.read_text(encoding="utf-8"))
         raw_ov = doc.get("overrides", {})
     except (OSError, ValueError) as exc:
-        gate(False, "detect_typos", "corrupt_nikud_overrides", f"Corrupt contextual nikud overrides JSON in {path}: {exc}")
+        gate(
+            False,
+            "detect_typos",
+            "corrupt_nikud_overrides",
+            f"Corrupt contextual nikud overrides JSON in {path}: {exc}",
+        )
         raise
     gate(
         isinstance(raw_ov, dict),
@@ -924,7 +1240,10 @@ def apply_persisted_typo_overrides_to_shard(
             if sugg_nk is not None:
                 if strip_diacritics(str(sugg_nk)) != strip_diacritics(sugg_he) or _has_double_vowel(str(sugg_nk)):
                     continue
-            if any(not (int(pe["raw_pos"]) + int(pe["replace_len"]) <= ts or int(pe["raw_pos"]) >= te) for pe in replace_edits):
+            if any(
+                not (int(pe["raw_pos"]) + int(pe["replace_len"]) <= ts or int(pe["raw_pos"]) >= te)
+                for pe in replace_edits
+            ):
                 continue
             if (ts, te) not in by_span:
                 applied_cnt += 1
@@ -1103,9 +1422,7 @@ def _build_or_load_vocab_stats(
                 classical_counts[w] += 1
 
     # Compact cache: keep all SM words, all shard words, classical >= 3, and SM bigrams >= 3
-    compact_classical = {
-        w: c for w, c in classical_counts.items() if c >= 3 or w in shard_words_set or w in sm_counts
-    }
+    compact_classical = {w: c for w, c in classical_counts.items() if c >= 3 or w in shard_words_set or w in sm_counts}
     compact_bigrams = {k: c for k, c in sm_bigrams_full.items() if c >= 3}
     atomic_write_json(
         cache_p,
@@ -1124,7 +1441,9 @@ def _build_or_load_vocab_stats(
 
 
 def _norm_live_compare_word(w: str) -> str:
-    return strip_diacritics(w).replace("\u05F4", '"').replace("\u05F3", "'").strip(_LEAD_TRIM_CHARS + _TRAIL_PUNCT_CHARS)
+    return (
+        strip_diacritics(w).replace("\u05f4", '"').replace("\u05f3", "'").strip(_LEAD_TRIM_CHARS + _TRAIL_PUNCT_CHARS)
+    )
 
 
 def diff_segment_against_live_sefaria(
@@ -1180,7 +1499,9 @@ def diff_segment_against_live_sefaria(
                 ts, te = raw_spans[i1][0], raw_spans[i2 - 1][1]
             orig_slice = raw[ts:te]
             live_slice = " ".join(live_toks[j1:j2]).strip(_LEAD_TRIM_CHARS + _TRAIL_PUNCT_CHARS)
-            if strip_diacritics(orig_slice).replace("\u05F4", '"').replace("\u05F3", "'") == strip_diacritics(live_slice).replace("\u05F4", '"').replace("\u05F3", "'"):
+            if strip_diacritics(orig_slice).replace("\u05f4", '"').replace("\u05f3", "'") == strip_diacritics(
+                live_slice
+            ).replace("\u05f4", '"').replace("\u05f3", "'"):
                 continue
             diffs.append(
                 {
@@ -1300,18 +1621,16 @@ def find_citation_anchor_anomalies(
         if sqlite_cur is not None and sref:
             if sref not in full_seg_cache:
                 try:
-                    row = sqlite_cur.execute("SELECT he_text FROM segments WHERE sefaria_ref = ? LIMIT 1", (sref,)).fetchone()
+                    row = sqlite_cur.execute(
+                        "SELECT he_text FROM segments WHERE sefaria_ref = ? LIMIT 1", (sref,)
+                    ).fetchone()
                     full_seg_cache[sref] = clean_html(str(row[0] or "")) if row and row[0] else ""
                 except sqlite3.Error:
                     full_seg_cache[sref] = ""
             full_text = full_seg_cache[sref]
 
         combined_excerpt = f"{excerpt} {full_text}".strip() if full_text else excerpt
-        ex_words = {
-            w
-            for w in re.findall(r"[\u05D0-\u05EA]+", norm_search_consonants(combined_excerpt))
-            if len(w) >= 2
-        }
+        ex_words = {w for w in re.findall(r"[\u05D0-\u05EA]+", norm_search_consonants(combined_excerpt)) if len(w) >= 2}
         ex_stems = set(ex_words)
         for w in ex_words:
             if len(w) >= 4 and w[0] in "והבכלמש":
@@ -1351,7 +1670,12 @@ def find_citation_anchor_anomalies(
                     continue
 
                 # 1. Universal bibliographic book/tractate cue check (anchor + up to 3 leading cue tokens)
-                if PLAIN_HEB_RE.match(orig) and exp_work_words and len(orig) >= 4 and orig not in CITATION_CUE_STOPWORDS:
+                if (
+                    PLAIN_HEB_RE.match(orig)
+                    and exp_work_words
+                    and len(orig) >= 4
+                    and orig not in CITATION_CUE_STOPWORDS
+                ):
                     orig_variants = [orig]
                     if len(orig) >= 5 and orig[0] in "ובהכלמשד":
                         orig_variants.append(orig[1:])
@@ -1366,8 +1690,16 @@ def find_citation_anchor_anomalies(
                                 matched_ocr = is_ocr_e1
                                 break
                         if matched_work:
-                            prev1_norm = na.normalize_geresh(trim_token_span(raw, *tok_spans[t_idx - 1][:2])[2]) if t_idx >= 1 else ""
-                            prev2_norm = na.normalize_geresh(trim_token_span(raw, *tok_spans[t_idx - 2][:2])[2]) if t_idx >= 2 else ""
+                            prev1_norm = (
+                                na.normalize_geresh(trim_token_span(raw, *tok_spans[t_idx - 1][:2])[2])
+                                if t_idx >= 1
+                                else ""
+                            )
+                            prev2_norm = (
+                                na.normalize_geresh(trim_token_span(raw, *tok_spans[t_idx - 2][:2])[2])
+                                if t_idx >= 2
+                                else ""
+                            )
                             cue_near = prev1_norm in _BIBLIO_CUE_PRECEDERS or prev2_norm in _BIBLIO_CUE_PRECEDERS
                             sm_c_w = int(sm_counts.get(orig, 0))
                             if cue_near or (matched_ocr and sm_c_w <= 5):
@@ -1396,7 +1728,9 @@ def find_citation_anchor_anomalies(
                         g_pref = 'פ"'
                         g_body = norm_o[2:]
                         is_folio_ctx = True
-                    elif (norm_o not in rtr.YEAR_SET) and (re.search(r'["\'״׳]', orig) or re.match(r"^\([^\)]+[.:]\)", rtok)):
+                    elif (norm_o not in rtr.YEAR_SET) and (
+                        re.search(r'["\'״׳]', orig) or re.match(r"^\([^\)]+[.:]\)", rtok)
+                    ):
                         # Numeral after explicit locator cue (`פ'`, `פרק`, `דף`, `סי'`) or paren Talmud folio `(כ"ז.)`
                         prev1 = norm_quotes(trim_token_span(raw, *tok_spans[t_idx - 1][:2])[2]) if t_idx >= 1 else ""
                         has_locator = (prev1 in _GEMATRIA_LOCATOR_CUES) or bool(re.match(r"^\([^\)]+[.:]\)", rtok))
@@ -1412,7 +1746,13 @@ def find_citation_anchor_anomalies(
                             if len(g_body) == len(exp_gem):
                                 diffs_g = [k for k in range(len(exp_gem)) if g_body[k] != exp_gem[k]]
                                 if len(diffs_g) == 1 and _is_ocr_confused_pair(g_body[diffs_g[0]], exp_gem[diffs_g[0]]):
-                                    sugg_gem = (f"{g_pref}{exp_gem}" if g_pref else int_to_hebrew_gematria(ref_primary, punctuate=('"' in norm_o or "'" in norm_o)))
+                                    sugg_gem = (
+                                        f"{g_pref}{exp_gem}"
+                                        if g_pref
+                                        else int_to_hebrew_gematria(
+                                            ref_primary, punctuate=('"' in norm_o or "'" in norm_o)
+                                        )
+                                    )
                                     seen_tok_cit.add(t_idx)
                                     anomalies.append(
                                         {
@@ -1483,7 +1823,11 @@ def find_citation_anchor_anomalies(
 
                 b_prob = berel_scores[t_idx] if t_idx < len(berel_scores) else 0.0
                 # Filter pure vav/yod ktiv-malei/chaser spelling variants unless BEREL fires strong error
-                if len(orig) != len(best_ex_nbr) and skeleton_vav_yod(orig) == skeleton_vav_yod(best_ex_nbr) and b_prob < cfg.berel_corrob_threshold:
+                if (
+                    len(orig) != len(best_ex_nbr)
+                    and skeleton_vav_yod(orig) == skeleton_vav_yod(best_ex_nbr)
+                    and b_prob < cfg.berel_corrob_threshold
+                ):
                     continue
 
                 sm_c = int(sm_counts.get(orig, 0))
@@ -1652,10 +1996,7 @@ def score_mlm_logodds_for_segment(
         evaluated += 1
         win_lo = max(0, idx - 45)
         win_hi = min(len(tok_words), idx + 46)
-        ctx_words = [
-            mask_tok if j == idx else strip_diacritics(tok_words[j])
-            for j in range(win_lo, win_hi)
-        ]
+        ctx_words = [mask_tok if j == idx else strip_diacritics(tok_words[j]) for j in range(win_lo, win_hi)]
         enc = tokenizer(" ".join(ctx_words), truncation=True, max_length=cfg.max_length, return_tensors="pt")
         in_ids = enc["input_ids"][0]
         seq_list = in_ids.tolist() if hasattr(in_ids, "tolist") else list(in_ids)
@@ -1738,7 +2079,11 @@ def find_collocation_ocr_anomalies(
         if te <= ts or not PLAIN_HEB_RE.match(orig) or len(orig) < 3 or orig in _COLLOCATION_STOPWORDS:
             continue
         orig_sm = int(sm_counts.get(orig, 0))
-        min_alt_req = cfg.collocation_min_alt_bigram if orig_sm <= cfg.collocation_max_orig_sm else cfg.collocation_common_min_alt_bigram
+        min_alt_req = (
+            cfg.collocation_min_alt_bigram
+            if orig_sm <= cfg.collocation_max_orig_sm
+            else cfg.collocation_common_min_alt_bigram
+        )
         max_orig_bg = cfg.collocation_max_orig_bigram if orig_sm <= cfg.collocation_max_orig_sm else 0
 
         adj_pairs: list[tuple[str, str, bool]] = []
@@ -1809,10 +2154,28 @@ def find_collocation_ocr_anomalies(
     return anomalies
 
 
-_CONSTRUCT_COMPLEMENT_NOUNS: frozenset[str] = frozenset({
-    "שפע", "אור", "חכמה", "בינה", "דעת", "קדושה", "חיים", "ברכה", "חסד",
-    "שכינה", "אלקות", "תורה", "ישראל", "עולם", "מלכות", "רוח", "נפש", "טובה",
-})
+_CONSTRUCT_COMPLEMENT_NOUNS: frozenset[str] = frozenset(
+    {
+        "שפע",
+        "אור",
+        "חכמה",
+        "בינה",
+        "דעת",
+        "קדושה",
+        "חיים",
+        "ברכה",
+        "חסד",
+        "שכינה",
+        "אלקות",
+        "תורה",
+        "ישראל",
+        "עולם",
+        "מלכות",
+        "רוח",
+        "נפש",
+        "טובה",
+    }
+)
 
 _CONSTRUCT_PREPS: frozenset[str] = frozenset({"ב", "ל", "מ", "על", 'ע"י', "מצד", "בחי'", "בחינת", "סוד", "ענין", "דרך"})
 
@@ -1868,7 +2231,7 @@ def find_nikud_homograph_anomalies(
         reason = ""
 
         # 1. מְכַוֵּן -> מָכוֹן near Sanctuary / dwelling construct cues
-        if orig == "מכון" and ("\u05B0" in cur_nk or "\u05B5" in cur_nk):
+        if orig == "מכון" and ("\u05b0" in cur_nk or "\u05b5" in cur_nk):
             ctx_m = _window_bare(i, -3, 3)
             if ctx_m & {"משכן", "לשבתו", "לשבתך", "שבתו", "כסאו", "מקדש", "בית", "עולם"}:
                 fix_nk = "מָכוֹן"
@@ -1876,7 +2239,7 @@ def find_nikud_homograph_anomalies(
                 reason = "מכון במשמעות מקום ומעון ולא הפועל מכוון"
 
         # 2. שֶׁמִּן -> שֶׁמֶן near oil / Chanukah menorah cues
-        elif orig == "שמן" and "\u05B4" in cur_nk:
+        elif orig == "שמן" and "\u05b4" in cur_nk:
             ctx_s = _window_bare(i, -4, 4)
             if ctx_s & {"נר", "חנוכה", "פך", "זית", "טהור", "מנורה", "הדלקה", "הדליק", "משחה", "שמנים"}:
                 fix_nk = "שֶׁמֶן"
@@ -1888,8 +2251,12 @@ def find_nikud_homograph_anomalies(
             len(orig) >= 5
             and orig.startswith("ה")
             and orig.endswith("ת")
-            and cur_nk.endswith(("\u05EA\u05BC\u05B8", "\u05EA\u05B8"))
-            and (next_w in _CONSTRUCT_COMPLEMENT_NOUNS or next_bare in _CONSTRUCT_COMPLEMENT_NOUNS or prev_w in _CONSTRUCT_PREPS)
+            and cur_nk.endswith(("\u05ea\u05bc\u05b8", "\u05ea\u05b8"))
+            and (
+                next_w in _CONSTRUCT_COMPLEMENT_NOUNS
+                or next_bare in _CONSTRUCT_COMPLEMENT_NOUNS
+                or prev_w in _CONSTRUCT_PREPS
+            )
         ):
             # Replace final kamatz on final ת with unvoweled ת (specific high-risk construct patterns)
             known_constructs = {
@@ -1906,13 +2273,17 @@ def find_nikud_homograph_anomalies(
                 reason = "שם בסמיכות ולא פועל נוכח עבר"
 
         # 4. אַתָּה -> אִתָּהּ immediately after `שהוא` / `הוא`
-        elif orig == "אתה" and cur_nk.startswith(("\u05D0\u05B7", "\u05D0\u05B8")) and prev_norm in {"הוא", "שהוא", "והוא", "היא", "שהיא", "להיות"}:
+        elif (
+            orig == "אתה"
+            and cur_nk.startswith(("\u05d0\u05b7", "\u05d0\u05b8"))
+            and prev_norm in {"הוא", "שהוא", "והוא", "היא", "שהיא", "להיות"}
+        ):
             fix_nk = "אִתָּהּ"
             rule_id = "itah_preposition"
             reason = "אִתָּהּ במשמעות עמה ולא כינוי נוכח אַתָּה"
 
         # 5. רֵיחָם -> רִיחֵם before Divine / Israel / עַל cues
-        elif orig == "ריחם" and "\u05B4" not in cur_nk and ("\u05B8" in cur_nk or "\u05B7" in cur_nk):
+        elif orig == "ריחם" and "\u05b4" not in cur_nk and ("\u05b8" in cur_nk or "\u05b7" in cur_nk):
             ctx_r = {norm_quotes(x) for x in _window_bare(i, -3, 3)}
             if ctx_r & {"ה'", 'הקב"ה', "עלינו", "עליהם", "עליו", "ישראל", "בניו", "שריחם"}:
                 fix_nk = "רִיחֵם"
@@ -1920,25 +2291,39 @@ def find_nikud_homograph_anomalies(
                 reason = "ריחם לשון רחמים ולא רֵיחָם"
 
         # 6. נֶפַח -> נַפָּח near blacksmith / fire cues
-        elif orig == "נפח" and cur_nk.startswith("נ\u05B6") and (_window_bare(i, -4, 4) & {"אש", "ברזל", "כור", "אומן", "חנות", "מלאכה"}):
+        elif (
+            orig == "נפח"
+            and cur_nk.startswith("נ\u05b6")
+            and (_window_bare(i, -4, 4) & {"אש", "ברזל", "כור", "אומן", "חנות", "מלאכה"})
+        ):
             fix_nk = "נַפָּח"
             rule_id = "napach_smith"
             reason = "נפח בעל מלאכה ולא נֶפַח"
 
         # 7. זְהָבִי -> זַהָבִי near goldsmith cues
-        elif orig == "זהבי" and cur_nk.startswith("ז\u05B0") and (_window_bare(i, -4, 4) & {"כסף", "אומן", "מלאכה", "חנות", "צורף"}):
+        elif (
+            orig == "זהבי"
+            and cur_nk.startswith("ז\u05b0")
+            and (_window_bare(i, -4, 4) & {"כסף", "אומן", "מלאכה", "חנות", "צורף"})
+        ):
             fix_nk = "זַהָבִי"
             rule_id = "zahavi_goldsmith"
             reason = "זהבי תכשיט של זהב או צורף זהב"
 
         # 8. עָרֵב -> עֶרֶב before Shabbat / festival
-        elif orig == "ערב" and "\u05B8" in cur_nk and next_norm in {"שבת", "פסח", "חג", 'יו"ט', 'ר"ה', 'יוה"כ', "סוכות"}:
+        elif (
+            orig == "ערב" and "\u05b8" in cur_nk and next_norm in {"שבת", "פסח", "חג", 'יו"ט', 'ר"ה', 'יוה"כ', "סוכות"}
+        ):
             fix_nk = "עֶרֶב"
             rule_id = "erev_holiday"
             reason = "ערב שבת או חג בסמיכות ולא עָרֵב"
 
         # 9. שָׁם -> שֵׁם immediately before Divine / honor construct
-        elif orig == "שם" and cur_nk in ("ש\u05C1\u05B8ם", "ש\u05B8ם") and next_norm in {"ה'", "הוי'", "שמים", "כבוד", "קודש", "אלקים", "קדשו"}:
+        elif (
+            orig == "שם"
+            and cur_nk in ("ש\u05c1\u05b8ם", "ש\u05b8ם")
+            and next_norm in {"ה'", "הוי'", "שמים", "כבוד", "קודש", "אלקים", "קדשו"}
+        ):
             fix_nk = "שֵׁם"
             rule_id = "shem_construct"
             reason = "שֵׁם ה׳ או שֵׁם שמים בסמיכות ולא תואר המקום שָׁם"
@@ -2075,14 +2460,24 @@ def scan_corpus_candidates(
                 continue
 
     # Load optional independent second witnesses & raw OCR choice-lattices (Strategy F)
-    eff_witness_dir = witness_dir if witness_dir is not None else (run_dir / "typo_witnesses" if (run_dir / "typo_witnesses").is_dir() else None)
+    eff_witness_dir = (
+        witness_dir
+        if witness_dir is not None
+        else (run_dir / "typo_witnesses" if (run_dir / "typo_witnesses").is_dir() else None)
+    )
     witnesses = osw.load_witness_directory(eff_witness_dir) if eff_witness_dir is not None else []
 
-    eff_ocr_dir = ocr_dir if ocr_dir is not None else (run_dir / "typo_ocr" if (run_dir / "typo_ocr").is_dir() else None)
+    eff_ocr_dir = (
+        ocr_dir if ocr_dir is not None else (run_dir / "typo_ocr" if (run_dir / "typo_ocr").is_dir() else None)
+    )
     ocr_words = osw.load_ocr_directory(eff_ocr_dir) if eff_ocr_dir is not None else []
     ocr_index = osw.OcrPageIndex(ocr_words) if ocr_words else None
 
-    eff_pages_dir = page_images_dir if page_images_dir is not None else (run_dir / "typo_pages" if (run_dir / "typo_pages").is_dir() else None)
+    eff_pages_dir = (
+        page_images_dir
+        if page_images_dir is not None
+        else (run_dir / "typo_pages" if (run_dir / "typo_pages").is_dir() else None)
+    )
 
     # Count recurring rashei_tevos across full corpus so small-slice imports keep frequency context
     rt_freq: Counter[str] = Counter()
@@ -2140,8 +2535,16 @@ def scan_corpus_candidates(
             seg_keys_map[(mid, s_idx)].append(key)
             orig_he = raw[ts:te]
             cur_nk = nk_words[tok_idx] if len(nk_words) == len(tok_spans) and tok_idx < len(nk_words) else orig_he
-            cur_nk_clean = strip_outer_punct(cur_nk)[1] if strip_diacritics(strip_outer_punct(cur_nk)[1]) == strip_diacritics(orig_he) else cur_nk
-            nk_ctx_tokens = nk_words[max(0, tok_idx - 7) : min(len(nk_words), tok_idx + 8)] if len(nk_words) == len(tok_spans) else []
+            cur_nk_clean = (
+                strip_outer_punct(cur_nk)[1]
+                if strip_diacritics(strip_outer_punct(cur_nk)[1]) == strip_diacritics(orig_he)
+                else cur_nk
+            )
+            nk_ctx_tokens = (
+                nk_words[max(0, tok_idx - 7) : min(len(nk_words), tok_idx + 8)]
+                if len(nk_words) == len(tok_spans)
+                else []
+            )
             candidates_map[key] = {
                 "maamar_id": mid,
                 "seg_index": s_idx,
@@ -2203,8 +2606,12 @@ def scan_corpus_candidates(
                 api_diffs = diff_segment_against_live_sefaria(seg, live_he_by_sec) if live_he_by_sec else []
                 for df in api_diffs:
                     bp = b_scores[df["tok_idx"]] if df["tok_idx"] < len(b_scores) else 0.0
-                    cand = _ensure_cand(mid, s_idx, df["char_start"], df["char_end"], df["tok_idx"], raw, nk_words, tok_spans, bp)
-                    _add_channel_and_neighbor(cand, "sefaria_api_diff", word=df["api_suggested_he"], edit_kind="api_diff")
+                    cand = _ensure_cand(
+                        mid, s_idx, df["char_start"], df["char_end"], df["tok_idx"], raw, nk_words, tok_spans, bp
+                    )
+                    _add_channel_and_neighbor(
+                        cand, "sefaria_api_diff", word=df["api_suggested_he"], edit_kind="api_diff"
+                    )
                     cand["signals"]["api_diff"] = df["api_suggested_he"]
 
                 # Channel D: Universal Bibliographic Cue / Gematria / Excerpt diff
@@ -2213,17 +2620,21 @@ def scan_corpus_candidates(
                 )
                 for ca in cit_anoms:
                     bp = b_scores[ca["tok_idx"]] if ca["tok_idx"] < len(b_scores) else 0.0
-                    cand = _ensure_cand(mid, s_idx, ca["char_start"], ca["char_end"], ca["tok_idx"], raw, nk_words, tok_spans, bp)
-                    _add_channel_and_neighbor(cand, "citation_compare", word=ca["neighbor"], edit_kind=ca["reason"], ocr_pair=True)
+                    cand = _ensure_cand(
+                        mid, s_idx, ca["char_start"], ca["char_end"], ca["tok_idx"], raw, nk_words, tok_spans, bp
+                    )
+                    _add_channel_and_neighbor(
+                        cand, "citation_compare", word=ca["neighbor"], edit_kind=ca["reason"], ocr_pair=True
+                    )
                     cand["signals"]["overlapping_citation_ref"] = ca["cit_ref"]
                     cand["signals"]["overlapping_citation_excerpt"] = ca["cit_excerpt"]
 
                 # Strategy E: Dittography & stray-character anomalies
-                for da in find_dittography_and_stray_anomalies(
-                    seg, tok_spans, extra_reduplications=learned_redups
-                ):
+                for da in find_dittography_and_stray_anomalies(seg, tok_spans, extra_reduplications=learned_redups):
                     bp = b_scores[da["tok_idx"]] if da["tok_idx"] < len(b_scores) else 0.0
-                    cand = _ensure_cand(mid, s_idx, da["char_start"], da["char_end"], da["tok_idx"], raw, nk_words, tok_spans, bp)
+                    cand = _ensure_cand(
+                        mid, s_idx, da["char_start"], da["char_end"], da["tok_idx"], raw, nk_words, tok_spans, bp
+                    )
                     _add_channel_and_neighbor(
                         cand,
                         "dittography",
@@ -2236,8 +2647,12 @@ def scan_corpus_candidates(
                 for wit in witnesses:
                     for wd in osw.diff_segment_against_witness(raw, wit):
                         bp = b_scores[wd["tok_idx"]] if wd["tok_idx"] < len(b_scores) else 0.0
-                        cand = _ensure_cand(mid, s_idx, wd["char_start"], wd["char_end"], wd["tok_idx"], raw, nk_words, tok_spans, bp)
-                        _add_channel_and_neighbor(cand, "ocr_witness", word=wd["witness_he"], edit_kind="witness_diff", ocr_pair=True)
+                        cand = _ensure_cand(
+                            mid, s_idx, wd["char_start"], wd["char_end"], wd["tok_idx"], raw, nk_words, tok_spans, bp
+                        )
+                        _add_channel_and_neighbor(
+                            cand, "ocr_witness", word=wd["witness_he"], edit_kind="witness_diff", ocr_pair=True
+                        )
                         cand["signals"]["witness_diff"] = {
                             "label": wd["witness_label"],
                             "witness_he": wd["witness_he"],
@@ -2261,7 +2676,9 @@ def scan_corpus_candidates(
                         if ev.get("suspicious") and ev.get("best_alt"):
                             bp = b_scores[t_idx_o] if t_idx_o < len(b_scores) else 0.0
                             cand = _ensure_cand(mid, s_idx, ts_o, te_o, t_idx_o, raw, nk_words, tok_spans, bp)
-                            _add_channel_and_neighbor(cand, "ocr_lattice", word=ev["best_alt"], edit_kind="ocr_lattice", ocr_pair=True)
+                            _add_channel_and_neighbor(
+                                cand, "ocr_lattice", word=ev["best_alt"], edit_kind="ocr_lattice", ocr_pair=True
+                            )
 
                 # Strategy G: Masked-LM log-odds OCR swap detection
                 for mh in mlm_hits_by_seg.get((mid, s_idx), []):
@@ -2273,22 +2690,30 @@ def scan_corpus_candidates(
                         continue
                     bp = b_scores[t_idx_m] if t_idx_m < len(b_scores) else 0.0
                     cand = _ensure_cand(mid, s_idx, ts_m, te_m, t_idx_m, raw, nk_words, tok_spans, bp)
-                    _add_channel_and_neighbor(cand, "mlm_logodds", word=mh["neighbor"], edit_kind="mlm_logodds", ocr_pair=True)
+                    _add_channel_and_neighbor(
+                        cand, "mlm_logodds", word=mh["neighbor"], edit_kind="mlm_logodds", ocr_pair=True
+                    )
                     cand["signals"]["mlm_log_odds"] = mh["log_odds"]
 
                 # Strategy H: 68-volume Shem MiShmuel bigram collocation OCR sieve
-                for ca in find_collocation_ocr_anomalies(raw, tok_spans, sm_counts, classical_counts, sm_bigrams, cfg=cfg):
+                for ca in find_collocation_ocr_anomalies(
+                    raw, tok_spans, sm_counts, classical_counts, sm_bigrams, cfg=cfg
+                ):
                     bp = b_scores[ca["tok_idx"]] if ca["tok_idx"] < len(b_scores) else 0.0
-                    cand = _ensure_cand(mid, s_idx, ca["char_start"], ca["char_end"], ca["tok_idx"], raw, nk_words, tok_spans, bp)
-                    _add_channel_and_neighbor(cand, "sm_collocation", word=ca["neighbor"], edit_kind="collocation_ocr", ocr_pair=True)
+                    cand = _ensure_cand(
+                        mid, s_idx, ca["char_start"], ca["char_end"], ca["tok_idx"], raw, nk_words, tok_spans, bp
+                    )
+                    _add_channel_and_neighbor(
+                        cand, "sm_collocation", word=ca["neighbor"], edit_kind="collocation_ocr", ocr_pair=True
+                    )
                     cand["signals"]["collocation_hint"] = ca["collocation_hint"]
 
                 # Strategy I: Dedicated nikud homograph sanity channel
-                for nha in find_nikud_homograph_anomalies(
-                    seg, tok_spans, nk_words, suppressed_rules=learned_supp_homo
-                ):
+                for nha in find_nikud_homograph_anomalies(seg, tok_spans, nk_words, suppressed_rules=learned_supp_homo):
                     bp = b_scores[nha["tok_idx"]] if nha["tok_idx"] < len(b_scores) else 0.0
-                    cand = _ensure_cand(mid, s_idx, nha["char_start"], nha["char_end"], nha["tok_idx"], raw, nk_words, tok_spans, bp)
+                    cand = _ensure_cand(
+                        mid, s_idx, nha["char_start"], nha["char_end"], nha["tok_idx"], raw, nk_words, tok_spans, bp
+                    )
                     _add_channel_and_neighbor(cand, "nikud_homograph")
                     cand["signals"]["nikud_homograph_hint"] = {
                         "rule": nha["rule"],
@@ -2335,7 +2760,9 @@ def scan_corpus_candidates(
                                 min_sm=cfg.neighbor_min_sm_count,
                                 min_classical=cfg.neighbor_min_classical_count,
                             )
-                        if c_neighbors and not _is_valid_proclitic_stack(orig, sm_counts, classical_counts, c_neighbors, cfg):
+                        if c_neighbors and not _is_valid_proclitic_stack(
+                            orig, sm_counts, classical_counts, c_neighbors, cfg
+                        ):
                             c_hit = True
                     elif (
                         is_plain
@@ -2361,13 +2788,22 @@ def scan_corpus_candidates(
                                 or nb["classical_count"] >= cfg.recurring_ocr_neighbor_min_classical
                             )
                         ]
-                        if ocr_ratio_nbrs and not _is_valid_proclitic_stack(orig, sm_counts, classical_counts, ocr_ratio_nbrs, cfg):
+                        if ocr_ratio_nbrs and not _is_valid_proclitic_stack(
+                            orig, sm_counts, classical_counts, ocr_ratio_nbrs, cfg
+                        ):
                             c_neighbors = ocr_ratio_nbrs
                             c_hit = True
 
                     # Split-word fragment check
                     span_end_eff = te
-                    if not c_hit and is_plain and 1 <= len(orig) <= 4 and sm_c == 0 and cl_c <= 2 and t_idx + 1 < len(tok_spans):
+                    if (
+                        not c_hit
+                        and is_plain
+                        and 1 <= len(orig) <= 4
+                        and sm_c == 0
+                        and cl_c <= 2
+                        and t_idx + 1 < len(tok_spans)
+                    ):
                         _, next_te, next_orig = trim_token_span(raw, tok_spans[t_idx + 1][0], tok_spans[t_idx + 1][1])
                         if PLAIN_HEB_RE.match(next_orig) and 1 <= len(next_orig) <= 5:
                             joined = orig + next_orig
@@ -2394,19 +2830,32 @@ def scan_corpus_candidates(
 
                     # Channel A (BEREL) with upgraded Piotrków acronym + geresh + learned known-good filtering
                     acr_ocr_nbr = _find_ocr_acronym_neighbor(rtr.normalize_tok(orig), rt_freq)
-                    is_exempt_abbr = ((ts, te) in rt_by_span or _is_valid_piotrkow_geresh(orig, extra_valid_geresh=learned_geresh)) and (acr_ocr_nbr is None)
+                    is_exempt_abbr = (
+                        (ts, te) in rt_by_span or _is_valid_piotrkow_geresh(orig, extra_valid_geresh=learned_geresh)
+                    ) and (acr_ocr_nbr is None)
                     eff_berel_thresh = (
                         cfg.berel_common_word_threshold
                         if (is_plain and sm_c >= cfg.berel_common_word_min_sm)
                         else cfg.berel_triage_threshold
                     )
                     a_high = (not is_exempt_abbr) and (orig not in learned_known_good) and (b_prob >= eff_berel_thresh)
-                    a_corrob = (not is_exempt_abbr) and (b_prob >= cfg.berel_corrob_threshold) and (
-                        (mid, s_idx, ts, te) in candidates_map
-                        or (c_hit and orig not in learned_known_good)
-                        or learned_hit
-                        or (acr_ocr_nbr is not None)
-                        or (orig not in learned_known_good and is_plain and len(orig) >= 4 and sm_c <= 3 and cl_c <= 50 and bool(generate_edit1_neighbors(orig, sm_counts, classical_counts)))
+                    a_corrob = (
+                        (not is_exempt_abbr)
+                        and (b_prob >= cfg.berel_corrob_threshold)
+                        and (
+                            (mid, s_idx, ts, te) in candidates_map
+                            or (c_hit and orig not in learned_known_good)
+                            or learned_hit
+                            or (acr_ocr_nbr is not None)
+                            or (
+                                orig not in learned_known_good
+                                and is_plain
+                                and len(orig) >= 4
+                                and sm_c <= 3
+                                and cl_c <= 50
+                                and bool(generate_edit1_neighbors(orig, sm_counts, classical_counts))
+                            )
+                        )
                     )
 
                     if a_high or a_corrob or c_hit or learned_hit:
@@ -2456,7 +2905,9 @@ def scan_corpus_candidates(
                                 continue
                             anc = cit.get("source_anchor") or {}
                             if anc.get("char_start", 0) <= cts and cte <= anc.get("char_end", 0):
-                                cand["signals"]["overlapping_citation_ref"] = cit.get("display_ref_he") or cit.get("sefaria_ref")
+                                cand["signals"]["overlapping_citation_ref"] = cit.get("display_ref_he") or cit.get(
+                                    "sefaria_ref"
+                                )
                                 if cit.get("canonical_excerpt_he"):
                                     cand["signals"]["overlapping_citation_excerpt"] = cit["canonical_excerpt_he"][:280]
                                 break
@@ -2471,7 +2922,10 @@ def scan_corpus_candidates(
     )
     ordered: list[dict[str, Any]] = []
     for c in ordered_raw:
-        if skip_curated and (c["maamar_id"], c["seg_index"], c["char_start"], c["char_end"], c["original_he"]) in curated_spans:
+        if (
+            skip_curated
+            and (c["maamar_id"], c["seg_index"], c["char_start"], c["char_end"], c["original_he"]) in curated_spans
+        ):
             skipped_curated += 1
             continue
         ordered.append(c)
@@ -2653,7 +3107,9 @@ def prepare_blind_batches(
             for w in re.findall(r"[\u05D0-\u05EA]+", seg.get("source_raw", "")):
                 all_vocab[w] += 1
 
-    def _collect_clean_pool(source_shards: list[tuple[Path, dict[str, Any]]], min_freq: int, allow_multi_per_seg: bool = False) -> list[dict[str, Any]]:
+    def _collect_clean_pool(
+        source_shards: list[tuple[Path, dict[str, Any]]], min_freq: int, allow_multi_per_seg: bool = False
+    ) -> list[dict[str, Any]]:
         pool: list[dict[str, Any]] = []
         seen_spans: set[tuple[str, int, int, int]] = set()
         for _sp, doc in source_shards:
@@ -2857,7 +3313,9 @@ def _vocalize_phrase_via_dicta(phrase_he: str) -> str | None:
         if not res.ok or not isinstance(res.data, list):
             continue
         pointed_raw = "".join(
-            na.clean_dicta_option(it["options"][0]) if (not it.get("sep") and it.get("options")) else str(it.get("word", ""))
+            na.clean_dicta_option(it["options"][0])
+            if (not it.get("sep") and it.get("options"))
+            else str(it.get("word", ""))
             for it in res.data
             if isinstance(it, dict)
         )
@@ -2929,7 +3387,8 @@ def apply_verified_typos_and_nikud(
         false_accepts = sum(
             1
             for it in key_items
-            if it.get("is_canary") and (verdicts_map[it["bid"]].get("v") or verdicts_map[it["bid"]].get("verdict")) == "accepted"
+            if it.get("is_canary")
+            and (verdicts_map[it["bid"]].get("v") or verdicts_map[it["bid"]].get("verdict")) == "accepted"
         )
         canary_rate = enforce_canary_gate(
             total_decoys,
@@ -2946,7 +3405,11 @@ def apply_verified_typos_and_nikud(
 
     # Load nikud_only fixes (from triage + optional extra list) before computing target scope
     nikud_prop_path = resolve_typo_nikud_proposed_path(run_dir)
-    nikud_items = list(json.loads(nikud_prop_path.read_text(encoding="utf-8")).get("items", [])) if nikud_prop_path.exists() else []
+    nikud_items = (
+        list(json.loads(nikud_prop_path.read_text(encoding="utf-8")).get("items", []))
+        if nikud_prop_path.exists()
+        else []
+    )
     extra_path = resolve_typo_nikud_extra_path(run_dir)
     if extra_path.exists():
         nikud_items.extend(json.loads(extra_path.read_text(encoding="utf-8")).get("items", []))
@@ -2974,11 +3437,7 @@ def apply_verified_typos_and_nikud(
             if nf.get("maamar_id"):
                 scoped_mids.add(str(nf["maamar_id"]))
 
-    shard_map = {
-        doc["maamar_id"]: (sp, doc)
-        for sp, doc in all_shards_list
-        if doc["maamar_id"] in scoped_mids
-    }
+    shard_map = {doc["maamar_id"]: (sp, doc) for sp, doc in all_shards_list if doc["maamar_id"] in scoped_mids}
     pointed_lookup = _build_corpus_pointed_lookup(all_shards_list)
 
     use_sqlite_db = (shards_override is None or sqlite_path != SQLITE_PATH) and sqlite_path.exists()
@@ -3125,7 +3584,7 @@ def apply_verified_typos_and_nikud(
                     rp + rlen <= ts or rp >= te,
                     "typo_apply",
                     "punct_collision",
-                    f"Typo [{ts}:{te}] collides with replace_len>0 punct_edit [{rp}:{rp+rlen}] in {mid} seg {s_idx}",
+                    f"Typo [{ts}:{te}] collides with replace_len>0 punct_edit [{rp}:{rp + rlen}] in {mid} seg {s_idx}",
                 )
             prev_end = te
             ov_key = f"{mid}:{s_idx}:{ts}:{te}:{tp['original_he']}"
@@ -3190,7 +3649,9 @@ def apply_verified_typos_and_nikud(
             continue
 
         gate(
-            na.has_vowel(new_tok) and not _has_double_vowel(new_tok) and strip_diacritics(new_tok) == strip_diacritics(orig_rtok),
+            na.has_vowel(new_tok)
+            and not _has_double_vowel(new_tok)
+            and strip_diacritics(new_tok) == strip_diacritics(orig_rtok),
             "typo_apply",
             "invalid_nikud_fix",
             f"Invalid fixed_nikud {new_tok!r} for {orig_rtok!r} in {mid}:{s_idx}",
@@ -3214,7 +3675,7 @@ def apply_verified_typos_and_nikud(
         typo_overrides_path,
         {
             "schema_version": "1.0.0",
-            "description": "Curated diplomatic print/OCR typo annotations (צ\"ל) verified across Shem MiShmuel.",
+            "description": 'Curated diplomatic print/OCR typo annotations (צ"ל) verified across Shem MiShmuel.',
             "overrides": dict(sorted(persisted_typos.items())),
         },
     )
@@ -3235,9 +3696,7 @@ def apply_verified_typos_and_nikud(
     # Record verified triage + blind outcomes strictly AFTER Canary gate passed
     learning_updates: dict[str, Any] = {}
     eff_lrn_path = (
-        learning_path
-        if learning_path is not None
-        else (DEFAULT_LEARNING_PATH if shards_override is None else None)
+        learning_path if learning_path is not None else (DEFAULT_LEARNING_PATH if shards_override is None else None)
     )
     if eff_lrn_path is not None:
         cand_path_lrn = resolve_typo_candidates_path(run_dir)
@@ -3289,25 +3748,77 @@ def apply_verified_typos_and_nikud(
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Multi-channel Rabbinic print typo detector & diplomatic annotation pipeline")
-    ap.add_argument("--download-model", action="store_true", help="Download Sefaria/BEREL_3.0-hebrew-error-detector into HF cache")
-    ap.add_argument("--fetch-sefaria-live", action="store_true", help="Fetch live Sefaria section text(s) into --run-dir")
-    ap.add_argument("--scan", action="store_true", help="Run all 4 offline typo channels on scoped shards and emit triage batches")
-    ap.add_argument("--prepare-blind", action="store_true", help="Strip rationale, inject Canary Decoys, emit blind batches")
-    ap.add_argument("--apply", action="store_true", help="Verify Canary gate and apply blind-accepted typos + nikud fixes")
-    ap.add_argument("--vocalize-suggestions", action="store_true", help="Allow Dicta Nakdan fallback for missing suggested_nikud during --apply")
-    ap.add_argument("--section", action="append", default=None, help="Repeatable target section filter (e.g. miketz, chanukah)")
+    ap = argparse.ArgumentParser(
+        description="Multi-channel Rabbinic print typo detector & diplomatic annotation pipeline"
+    )
+    ap.add_argument(
+        "--download-model", action="store_true", help="Download Sefaria/BEREL_3.0-hebrew-error-detector into HF cache"
+    )
+    ap.add_argument(
+        "--fetch-sefaria-live", action="store_true", help="Fetch live Sefaria section text(s) into --run-dir"
+    )
+    ap.add_argument(
+        "--scan", action="store_true", help="Run all 4 offline typo channels on scoped shards and emit triage batches"
+    )
+    ap.add_argument(
+        "--prepare-blind", action="store_true", help="Strip rationale, inject Canary Decoys, emit blind batches"
+    )
+    ap.add_argument(
+        "--apply", action="store_true", help="Verify Canary gate and apply blind-accepted typos + nikud fixes"
+    )
+    ap.add_argument(
+        "--vocalize-suggestions",
+        action="store_true",
+        help="Allow Dicta Nakdan fallback for missing suggested_nikud during --apply",
+    )
+    ap.add_argument(
+        "--section", action="append", default=None, help="Repeatable target section filter (e.g. miketz, chanukah)"
+    )
     ap.add_argument("--maamar-ids", default=None, help="Comma-separated maamar_id list to scope scan/apply")
-    ap.add_argument("--all-shards", action="store_true", help="Override run-dir auto-scoping and scan/apply across all shards in data/")
-    ap.add_argument("--recheck-curated", action="store_true", help="Re-emit candidates even if already verified in local_db/typo_overrides.json")
-    ap.add_argument("--witness-dir", type=Path, default=None, help="Directory of independent .txt/.json/.pdf witness texts for --scan")
-    ap.add_argument("--ocr-dir", type=Path, default=None, help="Directory of raw ALTO/hOCR/Vision/Tesseract-choice OCR files for --scan")
-    ap.add_argument("--page-images-dir", type=Path, default=None, help="Directory of scanned page images for --crop-lines")
-    ap.add_argument("--crop-lines", action="store_true", help="Extract cropped line strip PNGs for aligned OCR candidates")
-    ap.add_argument("--use-mlm", action="store_true", help="Enable opt-in Masked-LM log-odds OCR swap detection during --scan")
-    ap.add_argument("--mlm-model", default=None, help="Override Masked-LM HuggingFace model ID (default: dicta-il/dictabert)")
-    ap.add_argument("--ignore-learning", action="store_true", help="Disable self-healing adaptive known-good/OCR-pair rules on --scan")
-    ap.add_argument("--run-dir", type=Path, help="Run directory (required for --fetch-sefaria-live, --scan, --prepare-blind, --apply)")
+    ap.add_argument(
+        "--all-shards",
+        action="store_true",
+        help="Override run-dir auto-scoping and scan/apply across all shards in data/",
+    )
+    ap.add_argument(
+        "--recheck-curated",
+        action="store_true",
+        help="Re-emit candidates even if already verified in local_db/typo_overrides.json",
+    )
+    ap.add_argument(
+        "--witness-dir",
+        type=Path,
+        default=None,
+        help="Directory of independent .txt/.json/.pdf witness texts for --scan",
+    )
+    ap.add_argument(
+        "--ocr-dir",
+        type=Path,
+        default=None,
+        help="Directory of raw ALTO/hOCR/Vision/Tesseract-choice OCR files for --scan",
+    )
+    ap.add_argument(
+        "--page-images-dir", type=Path, default=None, help="Directory of scanned page images for --crop-lines"
+    )
+    ap.add_argument(
+        "--crop-lines", action="store_true", help="Extract cropped line strip PNGs for aligned OCR candidates"
+    )
+    ap.add_argument(
+        "--use-mlm", action="store_true", help="Enable opt-in Masked-LM log-odds OCR swap detection during --scan"
+    )
+    ap.add_argument(
+        "--mlm-model", default=None, help="Override Masked-LM HuggingFace model ID (default: dicta-il/dictabert)"
+    )
+    ap.add_argument(
+        "--ignore-learning",
+        action="store_true",
+        help="Disable self-healing adaptive known-good/OCR-pair rules on --scan",
+    )
+    ap.add_argument(
+        "--run-dir",
+        type=Path,
+        help="Run directory (required for --fetch-sefaria-live, --scan, --prepare-blind, --apply)",
+    )
     args = ap.parse_args()
 
     if args.download_model:
@@ -3328,11 +3839,7 @@ def main() -> int:
             all_shards=args.all_shards,
         )
     if args.scan:
-        scan_cfg = (
-            TypoDetectionConfig(mlm_model_id=args.mlm_model)
-            if args.mlm_model
-            else DEFAULT_CONFIG
-        )
+        scan_cfg = TypoDetectionConfig(mlm_model_id=args.mlm_model) if args.mlm_model else DEFAULT_CONFIG
         scan_corpus_candidates(
             args.run_dir,
             cfg=scan_cfg,

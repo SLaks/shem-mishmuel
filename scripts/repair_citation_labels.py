@@ -120,7 +120,7 @@ def migrate_and_clean_sqlite() -> int:
                 "",
                 "tanach",
                 "chazal",
-                "מקרא וחז\"ל",
+                'מקרא וחז"ל',
                 I_SAMUEL_2_9_TEXT,
                 sam_cons,
                 len(sam_cons.split()),
@@ -142,7 +142,12 @@ def migrate_and_clean_sqlite() -> int:
         for sr, cur_bk_he, cur_cat, cur_he_ref in rows:
             corp_id, _slug, meta_bk_he, _ord = hrr.resolve_book_meta(sr, cur_cat)
             new_cat = corp_id
-            new_bk_he = meta_bk_he if hrr.ASCII_ALPHA_RE.search(cur_bk_he) or corp_id in ("midrash_aggadah", "midrash_halacha", "tanach", "bavli") else cur_bk_he
+            new_bk_he = (
+                meta_bk_he
+                if hrr.ASCII_ALPHA_RE.search(cur_bk_he)
+                or corp_id in ("midrash_aggadah", "midrash_halacha", "tanach", "bavli")
+                else cur_bk_he
+            )
             new_he_ref = hrr.resolve_hebrew_ref(sr, cur_he_ref, allow_book_fallback=True)
             if new_bk_he != cur_bk_he or new_cat != cur_cat or new_he_ref != cur_he_ref:
                 seg_updates.append((new_bk_he, new_cat, new_he_ref, sr))
@@ -324,7 +329,9 @@ def main() -> int:
     print(f"\nRepair summary across {len(shard_docs)} shards (+ {updated_audits} audits):")
     for k, v in stats.items():
         print(f"  {k}: {v}")
-    print(f"Sources index rebuilt: {len(sources_doc['corpora'])} corpora, {sum(len(c['books']) for c in sources_doc['corpora'])} books.")
+    print(
+        f"Sources index rebuilt: {len(sources_doc['corpora'])} corpora, {sum(len(c['books']) for c in sources_doc['corpora'])} books."
+    )
     for line in diff_samples:
         print(" ", line)
     return 0

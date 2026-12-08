@@ -98,7 +98,10 @@ class TestScopedFtsLocusAndCocitation(unittest.TestCase):
             ftr.upsert_sqlite_segments(con, rows)
             con.close()
 
-            with mock.patch.object(esr, "DB_PATH", db_p), mock.patch.object(esr, "OVERRIDES_PATH", Path(tmp) / "none.json"):
+            with (
+                mock.patch.object(esr, "DB_PATH", db_p),
+                mock.patch.object(esr, "OVERRIDES_PATH", Path(tmp) / "none.json"),
+            ):
                 matcher = esr.LocalMultiProviderMatcher()
                 try:
                     hits = matcher.scoped_fts_search(
@@ -115,7 +118,7 @@ class TestScopedFtsLocusAndCocitation(unittest.TestCase):
 
     def test_hierarchical_ref_repair_and_cocitation_triangulation(self) -> None:
         repaired = esr.repair_malformed_sefaria_refs(
-            "ספר מצוות גדול (סמ\"ג), הלכות חנוכה",
+            'ספר מצוות גדול (סמ"ג), הלכות חנוכה',
             [
                 "Sefer Mitzvot Gadol, Positive Commandments Commandments",
                 "Sha'ar HaKavanot Inyan Rosh Chodesh",
@@ -134,25 +137,36 @@ class TestScopedFtsLocusAndCocitation(unittest.TestCase):
             ftr.upsert_sqlite_segments(
                 con,
                 [
-                    ("Daniel 2:21", "יָהֵב חָכְמְתָא לְחַכִּימִין", "tanach", "דניאל", "תנ\"ך", "דניאל ב׳:כ״א"),
-                    ("Rashi on Daniel 2:21:1", "למבקשי בינה ודעת מוסיף חכמה", "tanach", "רש\"י על דניאל", "רש\"י", "רש\"י על דניאל ב׳:כ״א"),
+                    ("Daniel 2:21", "יָהֵב חָכְמְתָא לְחַכִּימִין", "tanach", "דניאל", 'תנ"ך', "דניאל ב׳:כ״א"),
+                    (
+                        "Rashi on Daniel 2:21:1",
+                        "למבקשי בינה ודעת מוסיף חכמה",
+                        "tanach",
+                        'רש"י על דניאל',
+                        'רש"י',
+                        'רש"י על דניאל ב׳:כ״א',
+                    ),
                 ],
             )
-            con.execute("INSERT INTO cocitations (anchor_ref, target_ref, category) VALUES ('Daniel 2:21', 'Rashi on Daniel 2:21:1', 'tanach')")
+            con.execute(
+                "INSERT INTO cocitations (anchor_ref, target_ref, category) VALUES ('Daniel 2:21', 'Rashi on Daniel 2:21:1', 'tanach')"
+            )
             con.execute(
                 "CREATE TABLE external_cocitations (anchor_ref TEXT NOT NULL, ext_ref TEXT NOT NULL, category TEXT NOT NULL DEFAULT '', PRIMARY KEY (anchor_ref, ext_ref))"
             )
             con.execute(
                 "INSERT INTO external_segments VALUES ('Otzaria:רשב\"א תענית#1', 'otzaria', 'https://example.org/r', 'חידושי הרשב\"א על תענית', 'רשב\"א', 'rishonim', 'צדיקים עדיפי מישרים', 'צדיקים עדיפי מישרים', 3, 'תענית טו')"
             )
-            con.execute("INSERT INTO external_cocitations VALUES ('Taanit 15a:1', 'Otzaria:רשב\"א תענית#1', 'rishonim')")
+            con.execute(
+                "INSERT INTO external_cocitations VALUES ('Taanit 15a:1', 'Otzaria:רשב\"א תענית#1', 'rishonim')"
+            )
             con.commit()
 
-            coc_rashi = esr.find_cocitation_candidates(con, ["Daniel 2:21"], "פירוש רש\"י", [], "rishonim")
+            coc_rashi = esr.find_cocitation_candidates(con, ["Daniel 2:21"], 'פירוש רש"י', [], "rishonim")
             self.assertEqual(coc_rashi[0][:2], ("segments", "Rashi on Daniel 2:21:1"))
 
-            coc_rashba = esr.find_cocitation_candidates(con, ["Taanit 15a:1"], "חידושי הרשב\"א", [], "rishonim")
-            self.assertEqual(coc_rashba[0][:2], ("external_segments", "Otzaria:רשב\"א תענית#1"))
+            coc_rashba = esr.find_cocitation_candidates(con, ["Taanit 15a:1"], 'חידושי הרשב"א', [], "rishonim")
+            self.assertEqual(coc_rashba[0][:2], ("external_segments", 'Otzaria:רשב"א תענית#1'))
             con.close()
 
 
@@ -288,8 +302,18 @@ class TestValidatorsCanaryAndOralSchema(unittest.TestCase):
                 json.dumps(
                     {
                         "by_bid": {
-                            "ub2-0001": {"uid": "unres-x", "is_canary": True, "source_table": "segments", "ref_key": "A 1"},
-                            "ub2-0002": {"uid": "unres-y", "is_canary": True, "source_table": "segments", "ref_key": "A 2"},
+                            "ub2-0001": {
+                                "uid": "unres-x",
+                                "is_canary": True,
+                                "source_table": "segments",
+                                "ref_key": "A 1",
+                            },
+                            "ub2-0002": {
+                                "uid": "unres-y",
+                                "is_canary": True,
+                                "source_table": "segments",
+                                "ref_key": "A 2",
+                            },
                         }
                     },
                     ensure_ascii=False,
@@ -300,8 +324,18 @@ class TestValidatorsCanaryAndOralSchema(unittest.TestCase):
                 json.dumps(
                     {
                         "verdicts": [
-                            {"bid": "ub2-0001", "src_claim": "טענה א " * 4, "tgt_claim": "טענה ב " * 4, "v": "accepted"},
-                            {"bid": "ub2-0002", "src_claim": "טענה ג " * 4, "tgt_claim": "טענה ד " * 4, "v": "rejected"},
+                            {
+                                "bid": "ub2-0001",
+                                "src_claim": "טענה א " * 4,
+                                "tgt_claim": "טענה ב " * 4,
+                                "v": "accepted",
+                            },
+                            {
+                                "bid": "ub2-0002",
+                                "src_claim": "טענה ג " * 4,
+                                "tgt_claim": "טענה ד " * 4,
+                                "v": "rejected",
+                            },
                         ]
                     },
                     ensure_ascii=False,
@@ -343,14 +377,14 @@ class TestValidatorsCanaryAndOralSchema(unittest.TestCase):
                         {
                             "seg_index": 1,
                             "sefaria_segment_ref": "Shem MiShmuel, Chanukah 1:1",
-                            "source_raw": "שמעתי מכ\"ק אאמו\"ר זצללה\"ה בענין נר חנוכה",
+                            "source_raw": 'שמעתי מכ"ק אאמו"ר זצללה"ה בענין נר חנוכה',
                         }
                     ],
                     "citations": [
                         {
                             "citation_id": "cit-test-01",
                             "seg_index": 1,
-                            "source_anchor": {"char_start": 0, "char_end": 20, "exact_text": "שמעתי מכ\"ק אאמו\"ר"},
+                            "source_anchor": {"char_start": 0, "char_end": 20, "exact_text": 'שמעתי מכ"ק אאמו"ר'},
                             "display_ref_he": "אבני נזר",
                             "category": "acharonim_chassidus",
                             "citation_mode": "paraphrase",
@@ -365,7 +399,12 @@ class TestValidatorsCanaryAndOralSchema(unittest.TestCase):
             unres_out = Path(tmp) / "unresolved.json"
             doc = uss.rebuild_unresolved_sources_from_shards(
                 shards,
-                toc_meta_by_mid={"chanukah-5671-01": {"section_title_he": "חנוכה", "shard_path": "data/maamarim/chanukah/chanukah-5671-01.json"}},
+                toc_meta_by_mid={
+                    "chanukah-5671-01": {
+                        "section_title_he": "חנוכה",
+                        "shard_path": "data/maamarim/chanukah/chanukah-5671-01.json",
+                    }
+                },
                 out_path=unres_out,
                 overrides_path=ovr_p,
                 write=True,
@@ -380,17 +419,46 @@ class TestValidatorsCanaryAndOralSchema(unittest.TestCase):
 class TestRetrievalMappingAndSlicingFixes(unittest.TestCase):
     def test_is_work_consistent_bavli_midrash_maharal_and_bach(self) -> None:
         self.assertTrue(esr.is_work_consistent("תלמוד בבלי", [], "Shabbat 87a:1", "שבת", "bavli", "sefaria")[0])
-        self.assertTrue(esr.is_work_consistent("מדרש חז\"ל", [], "Midrash Tanchuma, Pinchas 16:1", "מדרש תנחומא", "midrash_aggadah", "sefaria")[0])
-        self.assertTrue(esr.is_work_consistent("מהר\"ל", [], "Gur Aryeh on Bamidbar 10:10:1", "גור אריה", "maharal", "sefaria")[0])
-        self.assertTrue(esr.is_work_consistent("ב\"ח, אורח חיים תר״ע", [], "Bach, Orach Chayim 670", "ב\"ח", "halakha", "sefaria")[0])
-        self.assertFalse(esr.is_work_consistent("ב\"ח, אורח חיים תר״ע", [], "Rabbeinu Bahya, Bereshit 6:9:3", "רבינו בחיי", "tanakh", "sefaria")[0])
-        self.assertFalse(esr.is_work_consistent("ב\"ח, אורח חיים תר״ע", [], "Mivchar HaPeninim 32:7", "מבחר הפנינים", "musar", "sefaria")[0])
-        self.assertFalse(esr.is_work_consistent("ב\"ח, אורח חיים תר״ע", [], "Siddur Ashkenaz, Weekday, Shacharit, Pesukei Dezimra, Yishtabach 1", "סידור אשכנז", "liturgy", "sefaria")[0])
-        self.assertFalse(esr.is_work_consistent("תלמוד בבלי", [], "Otzaria:אבני נזר#1", "אבני נזר", "bavli", "otzaria")[0])
-        self.assertFalse(esr.is_work_consistent('מדרש חז"ל', [], "Otzaria:אבני נזר#1", "אבני נזר", "midrash_aggadah", "otzaria")[0])
+        self.assertTrue(
+            esr.is_work_consistent(
+                'מדרש חז"ל', [], "Midrash Tanchuma, Pinchas 16:1", "מדרש תנחומא", "midrash_aggadah", "sefaria"
+            )[0]
+        )
+        self.assertTrue(
+            esr.is_work_consistent('מהר"ל', [], "Gur Aryeh on Bamidbar 10:10:1", "גור אריה", "maharal", "sefaria")[0]
+        )
+        self.assertTrue(
+            esr.is_work_consistent('ב"ח, אורח חיים תר״ע', [], "Bach, Orach Chayim 670", 'ב"ח', "halakha", "sefaria")[0]
+        )
+        self.assertFalse(
+            esr.is_work_consistent(
+                'ב"ח, אורח חיים תר״ע', [], "Rabbeinu Bahya, Bereshit 6:9:3", "רבינו בחיי", "tanakh", "sefaria"
+            )[0]
+        )
+        self.assertFalse(
+            esr.is_work_consistent(
+                'ב"ח, אורח חיים תר״ע', [], "Mivchar HaPeninim 32:7", "מבחר הפנינים", "musar", "sefaria"
+            )[0]
+        )
+        self.assertFalse(
+            esr.is_work_consistent(
+                'ב"ח, אורח חיים תר״ע',
+                [],
+                "Siddur Ashkenaz, Weekday, Shacharit, Pesukei Dezimra, Yishtabach 1",
+                "סידור אשכנז",
+                "liturgy",
+                "sefaria",
+            )[0]
+        )
+        self.assertFalse(
+            esr.is_work_consistent("תלמוד בבלי", [], "Otzaria:אבני נזר#1", "אבני נזר", "bavli", "otzaria")[0]
+        )
+        self.assertFalse(
+            esr.is_work_consistent('מדרש חז"ל', [], "Otzaria:אבני נזר#1", "אבני נזר", "midrash_aggadah", "otzaria")[0]
+        )
 
     def test_hebrew_display_to_sefaria_refs_bach_and_shaaar_hapesukim(self) -> None:
-        bach_refs = esr.hebrew_display_to_sefaria_refs("ב\"ח, אורח חיים תר״ע", [])
+        bach_refs = esr.hebrew_display_to_sefaria_refs('ב"ח, אורח חיים תר״ע', [])
         self.assertIn("Bach, Orach Chayim 670", bach_refs)
         self.assertIn("Bach, Orach Chaim 670", bach_refs)
 
@@ -419,7 +487,10 @@ class TestRetrievalMappingAndSlicingFixes(unittest.TestCase):
             )
             con.close()
 
-            with mock.patch.object(esr, "DB_PATH", db_p), mock.patch.object(esr, "OVERRIDES_PATH", Path(tmp) / "none.json"):
+            with (
+                mock.patch.object(esr, "DB_PATH", db_p),
+                mock.patch.object(esr, "OVERRIDES_PATH", Path(tmp) / "none.json"),
+            ):
                 matcher = esr.LocalMultiProviderMatcher()
                 try:
                     self.assertIn("Sefer Test, Part", matcher.container_sef_refs)
@@ -438,7 +509,10 @@ class TestRetrievalMappingAndSlicingFixes(unittest.TestCase):
             con = sqlite3.connect(str(db_p))
             ftr.ensure_db_schema(con)
             con.close()
-            with mock.patch.object(esr, "DB_PATH", db_p), mock.patch.object(esr, "OVERRIDES_PATH", Path(tmp) / "none.json"):
+            with (
+                mock.patch.object(esr, "DB_PATH", db_p),
+                mock.patch.object(esr, "OVERRIDES_PATH", Path(tmp) / "none.json"),
+            ):
                 matcher = esr.LocalMultiProviderMatcher()
                 try:
                     centered = matcher._center_excerpt(full_text, "מתרשלים בעבודה", max_len=280)
@@ -448,9 +522,21 @@ class TestRetrievalMappingAndSlicingFixes(unittest.TestCase):
 
     def test_select_unique_top_candidates_deduplicates_excerpts(self) -> None:
         items = [
-            (0.95, {"source_table": "segments", "ref_key": "Bach, Orach Chayim 670"}, "עיקר הגזירה היתה על שהתרשלו בעבודה " * 4),
-            (0.90, {"source_table": "segments", "ref_key": "Bach, Orach Chaim 670"}, "עִיקָר הַגְּזֵירָה הָיְתָה עַל שֶׁהִתְרַשְּׁלוּ בָּעֲבוֹדָה " * 4),
-            (0.80, {"source_table": "segments", "ref_key": "Bach, Orach Chayim 671"}, "דין הדלקת נר חנוכה בפתח ביתו מבחוץ " * 4),
+            (
+                0.95,
+                {"source_table": "segments", "ref_key": "Bach, Orach Chayim 670"},
+                "עיקר הגזירה היתה על שהתרשלו בעבודה " * 4,
+            ),
+            (
+                0.90,
+                {"source_table": "segments", "ref_key": "Bach, Orach Chaim 670"},
+                "עִיקָר הַגְּזֵירָה הָיְתָה עַל שֶׁהִתְרַשְּׁלוּ בָּעֲבוֹדָה " * 4,
+            ),
+            (
+                0.80,
+                {"source_table": "segments", "ref_key": "Bach, Orach Chayim 671"},
+                "דין הדלקת נר חנוכה בפתח ביתו מבחוץ " * 4,
+            ),
         ]
         top = ruc.select_unique_top_candidates(items, limit=2)
         self.assertEqual([t["ref_key"] for t in top], ["Bach, Orach Chayim 670", "Bach, Orach Chayim 671"])

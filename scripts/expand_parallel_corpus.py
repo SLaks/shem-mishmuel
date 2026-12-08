@@ -66,9 +66,7 @@ PW_IDX_DIR = PW_DIR / "_indexes"
 SM_FULL_DIR = RAW_DIR / "shem_mishmuel_full"
 DATA_MAAMARIM = ROOT / "data" / "maamarim"
 
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; ShemMiShmuelResearch/2.0; +https://sefaria.org)"
-}
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; ShemMiShmuelResearch/2.0; +https://sefaria.org)"}
 RATE_LIMITER = smnet.HostRateLimiter()
 
 HTML_RE = HTML_TAG_RE
@@ -88,7 +86,12 @@ TARGET_PARALLEL_WORKS: list[tuple[str, list[str], str | None, int]] = [
     ("kli_yakar_genesis", ["Kli Yakar on Genesis"], r"(?:^| )(?:1|37|38|39|40)(?::|$|\s)", 14),
     ("ramban_genesis", ["Ramban on Genesis"], r"(?:^| )(?:1|15|37|38|39|40|49)(?::|$|\s)", 14),
     ("sforno_genesis", ["Sforno on Genesis"], r"(?:^| )(?:1|15|37|38|39|40)(?::|$|\s)", 14),
-    ("rabbeinu_bahya_bereshit", ["Rabbeinu Bahya, Bereshit", "Rabeinu Bahya, Bereshit"], r"Vayeshev|Miketz|Bereshit|Vayishlach", 14),
+    (
+        "rabbeinu_bahya_bereshit",
+        ["Rabbeinu Bahya, Bereshit", "Rabeinu Bahya, Bereshit"],
+        r"Vayeshev|Miketz|Bereshit|Vayishlach",
+        14,
+    ),
     ("akeidat_yitzchak", ["Akeidat Yitzchak"], None, 24),
     ("panim_yafot", ["Panim Yafot", "Panim Yafot on Torah"], r"Bereshit|Vayeshev|Miketz", 10),
     ("alshich_genesis", ["Torat Moshe on Genesis", "Alshich on Genesis"], r"(?:^| )(?:37|38|39|40)(?::|$|\s)", 12),
@@ -102,10 +105,20 @@ TARGET_PARALLEL_WORKS: list[tuple[str, list[str], str | None, int]] = [
     ("beer_hagolah_maharal", ["Be'er HaGolah"], None, 15),
     ("tiferet_yisrael", ["Tiferet Yisrael"], None, 35),
     ("gevurot_hashem", ["Gevurot Hashem"], None, 30),
-    ("sefer_hachinukh", ["Sefer HaChinukh"], r"\b(?:1|2|16|21|24|25|26|31|32|95|102|116|130|296|311|325|330|419|420|488|545|613)\b", 30),
+    (
+        "sefer_hachinukh",
+        ["Sefer HaChinukh"],
+        r"\b(?:1|2|16|21|24|25|26|31|32|95|102|116|130|296|311|325|330|419|420|488|545|613)\b",
+        30,
+    ),
     # Chassidus missing/sparse chapters
     ("noam_elimelech", ["Noam Elimelech"], r"Bereshit|Vayeshev|Miketz|Chayei|Likkut", 16),
-    ("sefat_emet_gen_chan", ["Sefat Emet, Genesis", "Sefat Emet on Torah, Genesis"], r"Vayeshev|Miketz|Chanukah|Bereshit", 20),
+    (
+        "sefat_emet_gen_chan",
+        ["Sefat Emet, Genesis", "Sefat Emet on Torah, Genesis"],
+        r"Vayeshev|Miketz|Chanukah|Bereshit",
+        20,
+    ),
     ("sefat_emet_chanukah", ["Sefat Emet, Chanukah", "Sefat Emet, Festivals, Chanukah"], None, 15),
     ("kedushat_levi", ["Kedushat Levi"], r"Vayeshev|Miketz|Chanukah|Purim|Bereshit", 18),
     ("mei_hashiloach", ["Mei HaShiloach"], r"Vayeshev|Miketz|Chanukah|Bereshit|Shabbat", 18),
@@ -129,8 +142,18 @@ LITURGY_AND_RESCUE_WORKS: list[tuple[str, list[str], str | None, int]] = [
 ]
 
 LITURGY_AND_RESCUE_DIRECT_REFS: list[str] = [
-    "Zohar 1:2b", "Zohar 1:59b", "Zohar 1:122a", "Zohar 1:137b", "Zohar 1:171b", "Zohar 1:174b",
-    "Zohar 1:180a", "Zohar 1:235b", "Zohar 2:34a", "Zohar 2:85a", "Zohar 3:46b", "Zohar 3:95a",
+    "Zohar 1:2b",
+    "Zohar 1:59b",
+    "Zohar 1:122a",
+    "Zohar 1:137b",
+    "Zohar 1:171b",
+    "Zohar 1:174b",
+    "Zohar 1:180a",
+    "Zohar 1:235b",
+    "Zohar 2:34a",
+    "Zohar 2:85a",
+    "Zohar 3:46b",
+    "Zohar 3:95a",
     "Pesach Haggadah, Maggid",
     "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving, Al HaNissim",
     "Siddur Ashkenaz, Festivals, Chanukah, Candle Lighting, Ma'oz Tzur",
@@ -182,7 +205,7 @@ def classify_stream(sefaria_ref: str, book_he: str = "", category: str = "") -> 
 
 def auth_he_for_cat(cat_l: str) -> str:
     if "midrash" in cat_l:
-        return "חז\"ל"
+        return 'חז"ל'
     if "talmud" in cat_l or "bavli" in cat_l:
         return "תלמוד בבלי"
     return "ראשונים / קבלה"
@@ -245,7 +268,9 @@ def fetch_cocitations_phase(dry_run: bool = False) -> None:
         if not fpath.exists() and sr not in already_db:
             todo.append(sr)
 
-    safe_print(f"[cocitations] {len(verified_refs)} verified corpus refs ({len(already_db)} in DB) -> {len(todo)} uncached to fetch.")
+    safe_print(
+        f"[cocitations] {len(verified_refs)} verified corpus refs ({len(already_db)} in DB) -> {len(todo)} uncached to fetch."
+    )
     if dry_run or not todo:
         return
 
@@ -265,13 +290,15 @@ def fetch_cocitations_phase(dry_run: bool = False) -> None:
                     he = clean_he(str(he or ""))
                 if tref and he and is_curated_cocite_target(tref, cat):
                     ct = lk.get("collectiveTitle") or {}
-                    kept.append({
-                        "anchor_ref": sr,
-                        "ref": tref,
-                        "category": cat,
-                        "book_he": (ct.get("he") if isinstance(ct, dict) else "") or "",
-                        "he": he,
-                    })
+                    kept.append(
+                        {
+                            "anchor_ref": sr,
+                            "ref": tref,
+                            "category": cat,
+                            "book_he": (ct.get("he") if isinstance(ct, dict) else "") or "",
+                            "he": he,
+                        }
+                    )
             atomic_write_json(fpath, kept, indent=None)
             return sr, status, len(kept)
         elif status in (400, 404):
@@ -290,7 +317,9 @@ def fetch_cocitations_phase(dry_run: bool = False) -> None:
             if st == 0:
                 err_cnt += 1
             if done % 100 == 0 or done == len(todo):
-                safe_print(f"  [cocitations] {done}/{len(todo)} done (curated links kept: {ok_links}, errors: {err_cnt})")
+                safe_print(
+                    f"  [cocitations] {done}/{len(todo)} done (curated links kept: {ok_links}, errors: {err_cnt})"
+                )
 
 
 def extract_index_leaves(node: dict[str, Any], prefix: str = "") -> list[dict[str, str]]:
@@ -388,13 +417,20 @@ def _fetch_work_spec_list(
                 retries=2,
                 timeout=25,
             )
-            if st == 200 and isinstance(txt_data, dict) and not txt_data.get("error") and verify_sefaria_title_match(lf_ref, txt_data):
+            if (
+                st == 200
+                and isinstance(txt_data, dict)
+                and not txt_data.get("error")
+                and verify_sefaria_title_match(lf_ref, txt_data)
+            ):
                 atomic_write_json(fpath, txt_data, indent=None)
                 fetched_cnt += 1
             elif st in (400, 404) or (st == 200 and isinstance(txt_data, dict)):
                 atomic_write_json(fpath, {"error": f"status_{st}_or_mismatch", "requested_ref": lf_ref}, indent=None)
             time.sleep(0.15)
-        safe_print(f"  [work fetched] {slug} ({chosen_title or cand_titles[0]}): {fetched_cnt}/{len(leaves)} leaf files")
+        safe_print(
+            f"  [work fetched] {slug} ({chosen_title or cand_titles[0]}): {fetched_cnt}/{len(leaves)} leaf files"
+        )
 
 
 def fetch_liturgy_and_rescue_phase(dry_run: bool = False) -> None:
@@ -412,7 +448,9 @@ def fetch_liturgy_and_rescue_phase(dry_run: bool = False) -> None:
         if cfile.exists():
             try:
                 old_obj = json.loads(cfile.read_text(encoding="utf-8"))
-                if old_obj.get("http_status") == 200 and ftr.verify_fetched_ref_matches_requested(sref, old_obj.get("data")):
+                if old_obj.get("http_status") == 200 and ftr.verify_fetched_ref_matches_requested(
+                    sref, old_obj.get("data")
+                ):
                     ok_dir += 1
                     continue
             except Exception:
@@ -435,7 +473,9 @@ def fetch_liturgy_and_rescue_phase(dry_run: bool = False) -> None:
                 {"requested_ref": sref, "http_status": st, "error_or_mismatch": True},
                 indent=None,
             )
-    safe_print(f"[liturgy_and_rescue] Guarded direct rescue refs verified: {ok_dir}/{len(LITURGY_AND_RESCUE_DIRECT_REFS)}")
+    safe_print(
+        f"[liturgy_and_rescue] Guarded direct rescue refs verified: {ok_dir}/{len(LITURGY_AND_RESCUE_DIRECT_REFS)}"
+    )
 
 
 def fetch_parallel_works_phase(dry_run: bool = False) -> None:
@@ -476,10 +516,13 @@ def fetch_parallel_works_phase(dry_run: bool = False) -> None:
     todo_maharsha = [r for r in dynamic_maharsha_refs if not (mdir / f"{safe_name(r)}.json").exists()]
     if todo_maharsha:
         safe_print(f"  [maharsha] Fetching {len(todo_maharsha)} cited Talmud daf commentaries...")
+
         def _m_worker(mref: str) -> int:
             fpath = mdir / f"{safe_name(mref)}.json"
             enc = urllib.parse.quote(mref.replace(" ", "_"))
-            st, td = http_get_json(f"https://www.sefaria.org/api/texts/{enc}?commentary=0&context=0&pad=0", retries=2, timeout=20)
+            st, td = http_get_json(
+                f"https://www.sefaria.org/api/texts/{enc}?commentary=0&context=0&pad=0", retries=2, timeout=20
+            )
             if st == 200 and isinstance(td, dict) and not td.get("error") and verify_sefaria_title_match(mref, td):
                 atomic_write_json(fpath, td, indent=None)
                 return 1
@@ -511,7 +554,9 @@ def fetch_shem_mishmuel_phase(dry_run: bool = False) -> None:
             continue
         todo.append((node_name, sec_id, sec_slug))
 
-    safe_print(f"[shem_mishmuel_full] Reused {reused} local nodes; {len(todo)}/{len(NODE_CATALOG)} nodes remaining to fetch.")
+    safe_print(
+        f"[shem_mishmuel_full] Reused {reused} local nodes; {len(todo)}/{len(NODE_CATALOG)} nodes remaining to fetch."
+    )
     if dry_run or not todo:
         return
 
@@ -668,9 +713,7 @@ def _index_all_with_con(con: sqlite3.Connection) -> None:
         con.execute("DELETE FROM segments WHERE sefaria_ref IN (SELECT ref FROM _polluted_refs)")
         con.execute("DELETE FROM seg_he_refs WHERE sefaria_ref IN (SELECT ref FROM _polluted_refs)")
         bad_rowids = [
-            (rid,)
-            for rid, sr in con.execute("SELECT rowid, sefaria_ref FROM segments_fts").fetchall()
-            if sr in p_set
+            (rid,) for rid, sr in con.execute("SELECT rowid, sefaria_ref FROM segments_fts").fetchall() if sr in p_set
         ]
         if bad_rowids:
             con.executemany("DELETE FROM segments_fts WHERE rowid = ?", bad_rowids)
@@ -727,11 +770,18 @@ def _index_all_with_con(con: sqlite3.Connection) -> None:
                 cocite_inserted += 1
                 if he:
                     cocite_segs_added += upsert_segment_row(
-                        con, existing_seg_refs, existing_fts_refs, t_ref, he,
-                        book_he_hint=item.get("book_he", ""), cat_hint=cat,
+                        con,
+                        existing_seg_refs,
+                        existing_fts_refs,
+                        t_ref,
+                        he,
+                        book_he_hint=item.get("book_he", ""),
+                        cat_hint=cat,
                     )
     con.commit()
-    safe_print(f"[cocitations index] Processed {cocite_inserted} link pairs; added {cocite_segs_added} new target segments.")
+    safe_print(
+        f"[cocitations index] Processed {cocite_inserted} link pairs; added {cocite_segs_added} new target segments."
+    )
 
     # 4. Index parallel_works leaf files
     pw_segs_added = 0
@@ -827,8 +877,21 @@ def _index_all_with_con(con: sqlite3.Connection) -> None:
                             year_he, year_num, occasion_he, sefaria_url, he_text, he_consonants, word_count, he_ref)
                            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                         (
-                            unit_ref, sec_id, title_he, vol_id, ch_idx, seg_idxs[0], seg_idxs[-1],
-                            yr_he, yr_num, occ["label_he"], surl, full_txt, cons, wc, disp_he,
+                            unit_ref,
+                            sec_id,
+                            title_he,
+                            vol_id,
+                            ch_idx,
+                            seg_idxs[0],
+                            seg_idxs[-1],
+                            yr_he,
+                            yr_num,
+                            occ["label_he"],
+                            surl,
+                            full_txt,
+                            cons,
+                            wc,
+                            disp_he,
                         ),
                     )
                     existing_sm_refs.add(unit_ref)
@@ -865,10 +928,20 @@ def _index_all_with_con(con: sqlite3.Connection) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Expand parallel Sefaria & 9-volume Shem MiShmuel corpus in SQLite")
-    ap.add_argument("--fetch", action="store_true", help="Fetch uncached Sefaria cocitations, parallel works, and 68 Shem MiShmuel nodes (requires network)")
-    ap.add_argument("--index", action="store_true", help="Index cached raw JSONs into local_db/sefaria.sqlite (sandbox-safe)")
-    ap.add_argument("--fetch-export", action="store_true", help="Fetch Sefaria-Export GCS works, links*.csv, and topic graphs")
-    ap.add_argument("--index-export", action="store_true", help="Index cached Sefaria-Export GCS works/links/topics into SQLite")
+    ap.add_argument(
+        "--fetch",
+        action="store_true",
+        help="Fetch uncached Sefaria cocitations, parallel works, and 68 Shem MiShmuel nodes (requires network)",
+    )
+    ap.add_argument(
+        "--index", action="store_true", help="Index cached raw JSONs into local_db/sefaria.sqlite (sandbox-safe)"
+    )
+    ap.add_argument(
+        "--fetch-export", action="store_true", help="Fetch Sefaria-Export GCS works, links*.csv, and topic graphs"
+    )
+    ap.add_argument(
+        "--index-export", action="store_true", help="Index cached Sefaria-Export GCS works/links/topics into SQLite"
+    )
     ap.add_argument("--coverage-report", action="store_true", help="Write local_db/corpus_coverage.json")
     ap.add_argument("--dry-run", action="store_true", help="Print fetch plan counts without making network requests")
     ap.add_argument("--only-cocitations", action="store_true")

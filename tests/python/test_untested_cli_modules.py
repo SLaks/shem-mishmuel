@@ -113,7 +113,9 @@ class TestPreviouslyUntestedCliModules(unittest.TestCase):
             in_p.write_text(json.dumps([{"id": "x1"}]), encoding="utf-8")
             out_p.write_text("{bad json", encoding="utf-8")
 
-            with mock.patch.object(sys, "argv", ["validate_batch.py", "--kind", "blind", "--in", str(in_p), "--out", str(out_p)]):
+            with mock.patch.object(
+                sys, "argv", ["validate_batch.py", "--kind", "blind", "--in", str(in_p), "--out", str(out_p)]
+            ):
                 rc = vb.main()
             self.assertEqual(rc, 1)
 
@@ -128,14 +130,20 @@ class TestPreviouslyUntestedCliModules(unittest.TestCase):
         self.assertEqual(yr, ('תרע"ה', 5675))
         self.assertIn("shabbos_chanukah", occ["tags"])
 
-        res = subprocess.run([sys.executable, str(SCRIPTS_DIR / "maamar_splitter.py"), "--help"], capture_output=True, text=True)
+        res = subprocess.run(
+            [sys.executable, str(SCRIPTS_DIR / "maamar_splitter.py"), "--help"], capture_output=True, text=True
+        )
         self.assertEqual(res.returncode, 0)
         self.assertIn("--run-dir", res.stdout)
 
     def test_detect_typos_and_parallel_retriever_helpers_and_cli_help(self) -> None:
-        res_dt = subprocess.run([sys.executable, str(SCRIPTS_DIR / "detect_typos.py"), "--help"], capture_output=True, text=True)
+        res_dt = subprocess.run(
+            [sys.executable, str(SCRIPTS_DIR / "detect_typos.py"), "--help"], capture_output=True, text=True
+        )
         self.assertEqual(res_dt.returncode, 0)
-        res_pr = subprocess.run([sys.executable, str(SCRIPTS_DIR / "parallel_retriever.py"), "--help"], capture_output=True, text=True)
+        res_pr = subprocess.run(
+            [sys.executable, str(SCRIPTS_DIR / "parallel_retriever.py"), "--help"], capture_output=True, text=True
+        )
         self.assertEqual(res_pr.returncode, 0)
 
         self.assertEqual(dt.trim_token_span('("מילה")', 0, 8)[2], "מילה")

@@ -163,8 +163,12 @@ class TestSmlibBlindAndCommit(unittest.TestCase):
             blind.gate(True, "test_stage", "ok_check", "Should pass", log_path=log_file)
             rate = blind.enforce_canary_gate(50, 1, max_rate=0.03, stage="test_blind", log_path=log_file)
             self.assertAlmostEqual(rate, 0.02)
-            self.assertEqual(blind.enforce_canary_gate(10, 0, max_rate=0.0, stage="vague_blind", log_path=log_file), 0.0)
-            self.assertEqual(blind.enforce_canary_gate(0, 0, max_rate=0.03, stage="empty_blind", log_path=log_file), 0.0)
+            self.assertEqual(
+                blind.enforce_canary_gate(10, 0, max_rate=0.0, stage="vague_blind", log_path=log_file), 0.0
+            )
+            self.assertEqual(
+                blind.enforce_canary_gate(0, 0, max_rate=0.03, stage="empty_blind", log_path=log_file), 0.0
+            )
             self.assertFalse(log_file.exists())
 
             # Failing canary gate (>= 3%) raises GateError and appends JSONL record
@@ -242,8 +246,12 @@ class TestSmlibBlindAndCommit(unittest.TestCase):
         def _sampler(rng: object, count: int) -> list[dict[str, object]]:
             return [{"id": f"canary-{i}", "is_canary": True} for i in range(count)]
 
-        mixed_a, seed_a = blind.inject_canary_decoys(real, _sampler, run_id="vayigash-1", stage="cit_blind", ratio=0.10, min_decoys=4)
-        mixed_b, seed_b = blind.inject_canary_decoys(real, _sampler, run_id="vayigash-1", stage="cit_blind", ratio=0.10, min_decoys=4)
+        mixed_a, seed_a = blind.inject_canary_decoys(
+            real, _sampler, run_id="vayigash-1", stage="cit_blind", ratio=0.10, min_decoys=4
+        )
+        mixed_b, seed_b = blind.inject_canary_decoys(
+            real, _sampler, run_id="vayigash-1", stage="cit_blind", ratio=0.10, min_decoys=4
+        )
         self.assertEqual(seed_a, seed_b)
         self.assertEqual(mixed_a, mixed_b)
         self.assertEqual(len(mixed_a), 24)
@@ -412,7 +420,9 @@ class TestSmlibBlindAndCommit(unittest.TestCase):
                 )
             self.assertFalse(shard_p.exists())
             self.assertEqual(
-                json.loads(toc_p.read_text(encoding="utf-8"))["volumes"][0]["sections"][0]["years"][0]["maamarim"][0]["stats"]["citation_count"],
+                json.loads(toc_p.read_text(encoding="utf-8"))["volumes"][0]["sections"][0]["years"][0]["maamarim"][0][
+                    "stats"
+                ]["citation_count"],
                 0,
             )
 
@@ -431,7 +441,9 @@ class TestSmlibBlindAndCommit(unittest.TestCase):
             self.assertEqual(summary["counts"], {"deterministic": 1, "blind_agent": 0, "unconfirmed_marked": 0})
             self.assertTrue(shard_p.exists())
             toc_after = json.loads(toc_p.read_text(encoding="utf-8"))
-            self.assertEqual(toc_after["volumes"][0]["sections"][0]["years"][0]["maamarim"][0]["stats"]["citation_count"], 1)
+            self.assertEqual(
+                toc_after["volumes"][0]["sections"][0]["years"][0]["maamarim"][0]["stats"]["citation_count"], 1
+            )
             man_after = json.loads(manifest_p.read_text(encoding="utf-8"))
             self.assertEqual(man_after["verification_summary"]["local_db_indexed_segments"], 1234)
             self.assertNotIn("total_citations", man_after["verification_summary"])
@@ -466,7 +478,9 @@ class TestSmlibBlindAndCommit(unittest.TestCase):
                     "is_year_header": False,
                     "source_raw": txt,
                     "_split_hints": [100, 200] if idx in (5, 8, 12, 16) else [],
-                    "_toks_compact": " ".join(f"{w_i}:{w}" for w_i, w in enumerate(txt.split())) if idx in (5, 8, 12, 16) else "",
+                    "_toks_compact": " ".join(f"{w_i}:{w}" for w_i, w in enumerate(txt.split()))
+                    if idx in (5, 8, 12, 16)
+                    else "",
                 }
             )
         pkt = {
@@ -478,8 +492,8 @@ class TestSmlibBlindAndCommit(unittest.TestCase):
             "candidate_citations": [
                 {
                     "seg_index": (i % 18) + 2,
-                    "display_ref_he": f"בראשית מ״א:{i+1}",
-                    "sefaria_ref": f"Genesis 41:{i+1}",
+                    "display_ref_he": f"בראשית מ״א:{i + 1}",
+                    "sefaria_ref": f"Genesis 41:{i + 1}",
                     "source_anchor": {"exact_text": "ויהי מקץ שנתים ימים ופרעה חולם והנה עומד על היאור " * 3},
                     "unconfirmed_external": False,
                 }
@@ -488,11 +502,11 @@ class TestSmlibBlindAndCommit(unittest.TestCase):
             "candidate_parallels": [
                 {
                     "cand_id": f"cand-{i:02d}",
-                    "sefaria_ref": f"Sefat Emet, Genesis, Miketz {i+1}",
+                    "sefaria_ref": f"Sefat Emet, Genesis, Miketz {i + 1}",
                     "seg_index": 2,
                     "sefer_he": "שפת אמת",
                     "intellectual_stream": "kotzk_gur_peshischa",
-                    "display_ref_he": f"שפת אמת מקץ {i+1}",
+                    "display_ref_he": f"שפת אמת מקץ {i + 1}",
                     "target_excerpt_he": "ענין מקץ שנתים ימים שיש קץ לחושך ומתגלה אור חדש " * 10,
                 }
                 for i in range(6)

@@ -23,7 +23,7 @@ class TestNikudAligner(unittest.TestCase):
     def test_strip_nikud_and_clean_sefaria_maqaf_boundary(self) -> None:
         # Engineering Fix 03: maqaf (U+05BE), paseq (U+05C0), sof-pasuq (U+05C3)
         # must become spaces BEFORE cantillation stripping so words do not glue together.
-        verse = "יָשֶׁת־חֹשֶׁךְ\u05C0סִתְרֽוֹ\u05C3"
+        verse = "יָשֶׁת־חֹשֶׁךְ\u05c0סִתְרֽוֹ\u05c3"
         cleaned = na.clean_sefaria_for_alignment(verse)
         self.assertEqual(na.strip_nikud(cleaned), "ישת חשך סתרו")
 
@@ -34,7 +34,7 @@ class TestNikudAligner(unittest.TestCase):
     def test_cluster_hebrew_edge_cases(self) -> None:
         self.assertEqual(na.cluster_hebrew(""), [])
         # Leading orphan diacritic is ignored if no base char precedes it
-        self.assertEqual(na.cluster_hebrew("\u05B8בָּ"), [("ב", "\u05BC\u05B8")])
+        self.assertEqual(na.cluster_hebrew("\u05b8בָּ"), [("ב", "\u05bc\u05b8")])
         clusters = na.cluster_hebrew('הקב"ה')
         self.assertEqual([c for c, _ in clusters], ["ה", "ק", "ב", '"', "ה"])
 
@@ -104,16 +104,16 @@ class TestNikudAligner(unittest.TestCase):
 
     def test_sanitize_double_vowels_preserves_rosh_and_fixes_ayim(self) -> None:
         # Masoretic רֹּאשׁ has dagesh (\u05BC) + cholam (\u05B9) — dagesh is non-vowel, must be kept!
-        rosh = na.cluster_hebrew("ר\u05BC\u05B9אש\u05C1")
+        rosh = na.cluster_hebrew("ר\u05bc\u05b9אש\u05c1")
         san_rosh = na._sanitize_double_vowels(rosh)
-        self.assertEqual("".join(c + m for c, m in san_rosh), "ר\u05BC\u05B9אש\u05C1")
+        self.assertEqual("".join(c + m for c, m in san_rosh), "ר\u05bc\u05b9אש\u05c1")
 
         # Dual -ayim spelling: לִָים -> לַיִם
-        ayim = na.cluster_hebrew("יְרוּשָׁל\u05B8\u05B4ים")
+        ayim = na.cluster_hebrew("יְרוּשָׁל\u05b8\u05b4ים")
         san_ayim = na._sanitize_double_vowels(ayim)
         out_ayim = "".join(c + m for c, m in san_ayim)
         self.assertEqual(na.strip_nikud(out_ayim), "ירושלים")
-        self.assertIn("ל\u05B7י\u05B4", out_ayim)
+        self.assertIn("ל\u05b7י\u05b4", out_ayim)
 
     def test_matches_printer_vowels_enforces_explicit_marks(self) -> None:
         # If raw already has an explicit vowel mark, candidate must preserve it
@@ -187,7 +187,7 @@ class TestRasheiTevosResolver(unittest.TestCase):
     def test_contextual_override_precedence(self) -> None:
         raw = 'אמר ר"י בשם חז"ל'
         pos = raw.index('ר"י')
-        overrides = {f"m1:3:{pos}:ר\"י": "רבי יהודה"}
+        overrides = {f'm1:3:{pos}:ר"י': "רבי יהודה"}
         spans = rtr.extract_rashei_tevos(raw, maamar_id="m1", seg_index=3, contextual_overrides=overrides)
         by_abbr = {s["abbr"]: s["expanded_he"] for s in spans}
         self.assertEqual(by_abbr['ר"י'], "רבי יהודה")
@@ -228,7 +228,7 @@ class TestRasheiTevosResolver(unittest.TestCase):
         self.assertEqual(by_abbr['ובג"כ'], "ובגין כך")
         self.assertEqual(by_abbr['מל"ל'], "מותר להשתמש לאורה")
         self.assertEqual(by_abbr['בחוה"מ'], "בחול המועד")
-        self.assertIn("הריב\"ש", by_abbr['הריב"ש'])
+        self.assertIn('הריב"ש', by_abbr['הריב"ש'])
         _, opts_osh, status_osh = rtr.resolve_gershayim_token(raw, 0, 3, 'וע"ש')
         self.assertEqual(status_osh, "polysemous")
         self.assertIn("ועיין שם", opts_osh or [])

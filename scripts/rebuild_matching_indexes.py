@@ -95,7 +95,9 @@ def rebuild_indexes(
 
                 embed_fn = se.encode_topics_for_matching
             except Exception as exc:
-                log.warning("Could not load semantic_embeddings for topic clustering (%s); using lexical/synonym only.", exc)
+                log.warning(
+                    "Could not load semantic_embeddings for topic clustering (%s); using lexical/synonym only.", exc
+                )
         new_topics = cluster_topics(old_topics, embed_fn=embed_fn, preserve_ids=True)
         merged_groups = [(t["term_he"], t.get("aliases_he", [])) for t in new_topics if t.get("aliases_he")]
         if not dry_run:

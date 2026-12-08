@@ -72,9 +72,7 @@ MOED_PREDECESSORS: dict[str, list[str]] = {
 
 # Build Parsha sequence (Bereshit .. V'Zot HaBerachah) from NODE_CATALOG dynamically
 _PARSHA_SEQUENCE: list[str] = [
-    meta[0]
-    for _name, meta in sorted(NODE_CATALOG.items(), key=lambda kv: kv[1][3])
-    if meta[2] == "parsha"
+    meta[0] for _name, meta in sorted(NODE_CATALOG.items(), key=lambda kv: kv[1][3]) if meta[2] == "parsha"
 ]
 _PARSHA_PREV: dict[str, str] = {}
 for _i, _sid in enumerate(_PARSHA_SEQUENCE):
@@ -95,44 +93,46 @@ for _sid, _vid, _stype, _ord, _title_he, _aliases in NODE_CATALOG.values():
             _SECTION_ALIAS_PAIRS.append((ca, _sid))
 
 # Additional classical Rabbinic abbreviations for Parshiyos & Moadim across the full calendar
-_SECTION_ALIAS_PAIRS.extend([
-    ('ר"ה', "rosh-hashanah"),
-    ("ראש השנה", "rosh-hashanah"),
-    ('עיוה"כ', "yom-kippur"),
-    ('יוה"כ', "yom-kippur"),
-    ('יו"כ', "yom-kippur"),
-    ("יום כפור", "yom-kippur"),
-    ("יום הכיפורים", "yom-kippur"),
-    ("שבת תשובה", "shabbat-shuvah"),
-    ("שבת שובה", "shabbat-shuvah"),
-    ('שמע"צ', "shemini-atzeret"),
-    ('שמח"ת', "shemini-atzeret"),
-    ('הו"ר', "hoshana-rabbah"),
-    ("חג הסוכות", "sukkot"),
-    ("חג המצות", "pesach"),
-    ("ליל הסדר", "pesach"),
-    ('שש"פ', "pesach"),
-    ("שבת הגדול", "tzav"),
-    ("שבועות", "shavuot"),
-    ("מתן תורה", "shavuot"),
-    ("פורים", "purim"),
-    ("חנוכה", "chanukah"),
-    ("חיי שרה", "chayei-sara"),
-    ("לך לך", "lech-lecha"),
-    ("ואתחנן", "vaeschanan"),
-    ("ויקרא", "vayikra"),
-    ("שמיני", "shemini"),
-    ("אחרי מות", "acharei-mos"),
-    ("בחקותי", "bechukosai"),
-    ("בהעלותך", "behaalotecha"),
-    ("שלח לך", "shelach"),
-    ("שלח", "shelach"),
-    ("כי תשא", "ki-sisa"),
-    ("כי תצא", "ki-seitzei"),
-    ("כי תבוא", "ki-savo"),
-    ("נצבים", "nitzavim"),
-    ("וזאת הברכה", "vezos-haberachah"),
-])
+_SECTION_ALIAS_PAIRS.extend(
+    [
+        ('ר"ה', "rosh-hashanah"),
+        ("ראש השנה", "rosh-hashanah"),
+        ('עיוה"כ', "yom-kippur"),
+        ('יוה"כ', "yom-kippur"),
+        ('יו"כ', "yom-kippur"),
+        ("יום כפור", "yom-kippur"),
+        ("יום הכיפורים", "yom-kippur"),
+        ("שבת תשובה", "shabbat-shuvah"),
+        ("שבת שובה", "shabbat-shuvah"),
+        ('שמע"צ', "shemini-atzeret"),
+        ('שמח"ת', "shemini-atzeret"),
+        ('הו"ר', "hoshana-rabbah"),
+        ("חג הסוכות", "sukkot"),
+        ("חג המצות", "pesach"),
+        ("ליל הסדר", "pesach"),
+        ('שש"פ', "pesach"),
+        ("שבת הגדול", "tzav"),
+        ("שבועות", "shavuot"),
+        ("מתן תורה", "shavuot"),
+        ("פורים", "purim"),
+        ("חנוכה", "chanukah"),
+        ("חיי שרה", "chayei-sara"),
+        ("לך לך", "lech-lecha"),
+        ("ואתחנן", "vaeschanan"),
+        ("ויקרא", "vayikra"),
+        ("שמיני", "shemini"),
+        ("אחרי מות", "acharei-mos"),
+        ("בחקותי", "bechukosai"),
+        ("בהעלותך", "behaalotecha"),
+        ("שלח לך", "shelach"),
+        ("שלח", "shelach"),
+        ("כי תשא", "ki-sisa"),
+        ("כי תצא", "ki-seitzei"),
+        ("כי תבוא", "ki-savo"),
+        ("נצבים", "nitzavim"),
+        ("וזאת הברכה", "vezos-haberachah"),
+    ]
+)
 _SECTION_ALIAS_PAIRS.sort(key=lambda kv: len(kv[0]), reverse=True)
 
 _EXTERNAL_MENTION_GUARD_RE = re.compile(
@@ -174,13 +174,55 @@ BEIT_ABBA_CUE_RE = re.compile(
     r'(?:אבי\s+אדמו["״]ר(?:\s+זצוק["״]ל)?|אאמו["״]ר(?:\s+זצוק["״]ל)?|'
     r'מפי\s+אבא\s+מארי|אבא\s+מארי(?:\s+ז["״]ל)?|אבני\s+נזר|אגלי\s+טל)'
 )
-_BEIT_ABBA_STOP_STEMS = frozenset({
-    "אדמור", "אאמור", "אבי", "אבא", "מארי", "זצל", "זצוקל", "עכל", "וכו",
-    "אבני", "נזר", "אגלי", "שמעתי", "אמר", "אומר", "פירש", "ביאר", "באר",
-    "כתב", "הגיד", "כמו", "שכתוב", "שנאמר", "בזה", "היינו", "ענין", "עניין",
-    "אלא", "אבל", "שהרי", "כיון", "מכל", "מקום", "אפשר", "לומר", "נראה",
-    "דבר", "יודע", "בענין", "להבין", "דהנה", "והנה", "שיש", "מזה", "לפי",
-})
+_BEIT_ABBA_STOP_STEMS = frozenset(
+    {
+        "אדמור",
+        "אאמור",
+        "אבי",
+        "אבא",
+        "מארי",
+        "זצל",
+        "זצוקל",
+        "עכל",
+        "וכו",
+        "אבני",
+        "נזר",
+        "אגלי",
+        "שמעתי",
+        "אמר",
+        "אומר",
+        "פירש",
+        "ביאר",
+        "באר",
+        "כתב",
+        "הגיד",
+        "כמו",
+        "שכתוב",
+        "שנאמר",
+        "בזה",
+        "היינו",
+        "ענין",
+        "עניין",
+        "אלא",
+        "אבל",
+        "שהרי",
+        "כיון",
+        "מכל",
+        "מקום",
+        "אפשר",
+        "לומר",
+        "נראה",
+        "דבר",
+        "יודע",
+        "בענין",
+        "להבין",
+        "דהנה",
+        "והנה",
+        "שיש",
+        "מזה",
+        "לפי",
+    }
+)
 _MINHASH_MASK = (1 << 64) - 1
 _MINHASH_SEEDS: tuple[tuple[int, int], ...] = tuple(
     (
@@ -289,7 +331,7 @@ def extract_self_ref_cues(unit_text: str, current_section_id: str) -> list[Tempo
         matched_sec = re.sub(r"\s+", " ", m.group(1)).strip()
         near_win = plain[max(0, m.start() - 48) : min(len(plain), m.end() + 24)]
         has_action = bool(_AUTHOR_ACTION_RE.search(near_win))
-        if not has_action and not any(k in near_win for k in ("כבר", "לעיל", "במאמר", "כמ\"ש", "כמ״ש")):
+        if not has_action and not any(k in near_win for k in ("כבר", "לעיל", "במאמר", 'כמ"ש', "כמ״ש")):
             continue
         for al_he, sid in _SECTION_ALIAS_PAIRS:
             if matched_sec == al_he:
@@ -337,9 +379,7 @@ def resolve_self_refs_for_unit(
     across ALL 68 sections using cue-guided section filtering + rare-IDF stem overlap.
     Returns candidate dicts ordered by descending relevance score.
     """
-    has_tbl = conn.execute(
-        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='shem_mishmuel_corpus'"
-    ).fetchone()
+    has_tbl = conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='shem_mishmuel_corpus'").fetchone()
     if not has_tbl:
         return []
 
@@ -404,7 +444,11 @@ def resolve_self_refs_for_unit(
                     continue
                 if year_num > 0 and t_yr > year_num:
                     continue
-                if is_same_year and section_ord_map.get(t_sec, 0) >= cur_sec_ord and t_sec not in MOED_PREDECESSORS.get(section_id, []):
+                if (
+                    is_same_year
+                    and section_ord_map.get(t_sec, 0) >= cur_sec_ord
+                    and t_sec not in MOED_PREDECESSORS.get(section_id, [])
+                ):
                     continue
             elif cue.kind == "named_section":
                 if t_sec not in cue.target_sections:
@@ -618,7 +662,11 @@ def _prepare_candidates_with_con(
                     continue
                 if subs and not any(int(sb["raw_start"]) <= cs and ce <= int(sb["raw_end"]) for sb in subs):
                     continue
-                enc_sb = next((sb for sb in subs if int(sb["raw_start"]) <= cs and ce <= int(sb["raw_end"])), None) if subs else None
+                enc_sb = (
+                    next((sb for sb in subs if int(sb["raw_start"]) <= cs and ce <= int(sb["raw_end"])), None)
+                    if subs
+                    else None
+                )
                 sb_start = int(enc_sb["raw_start"]) if enc_sb else 0
                 sb_end = int(enc_sb["raw_end"]) if enc_sb else len(raw)
 
@@ -659,23 +707,27 @@ def _prepare_candidates_with_con(
                         same_target_ref = f"{prov_ref}:{best_same[1]}" if prov_ref else mid
                         if f"{mid}:{si}|{same_target_ref}" not in rejected_selfref_pairs:
                             seq += 1
-                            candidates_out.append({
-                                "sref_id": f"sref-{mid}-s{si:02d}-{seq:03d}",
-                                "maamar_id": mid,
-                                "seg_index": si,
-                                "source_anchor": {"char_start": cs, "char_end": ce, "exact_text": cue.exact_text},
-                                "cue_kind": "same_maamar",
-                                "follow_he": combined_window,
-                                "target_unit_ref": same_target_ref,
-                                "target_maamar_id": mid,
-                                "target_seg_index": best_same[1],
-                                "display_ref_he": f"לעיל במאמר זה (אות {hrr_gematria(best_same[1])})" if best_same[1] else "לעיל במאמר זה",
-                                "sefaria_url": doc["provenance"]["sefaria_url"],
-                                "target_excerpt_he": best_same[2],
-                                "resolution_method": "same_maamar_scan",
-                                "shared_source_refs": shared_cits,
-                                "score": round(best_same[0], 3),
-                            })
+                            candidates_out.append(
+                                {
+                                    "sref_id": f"sref-{mid}-s{si:02d}-{seq:03d}",
+                                    "maamar_id": mid,
+                                    "seg_index": si,
+                                    "source_anchor": {"char_start": cs, "char_end": ce, "exact_text": cue.exact_text},
+                                    "cue_kind": "same_maamar",
+                                    "follow_he": combined_window,
+                                    "target_unit_ref": same_target_ref,
+                                    "target_maamar_id": mid,
+                                    "target_seg_index": best_same[1],
+                                    "display_ref_he": f"לעיל במאמר זה (אות {hrr_gematria(best_same[1])})"
+                                    if best_same[1]
+                                    else "לעיל במאמר זה",
+                                    "sefaria_url": doc["provenance"]["sefaria_url"],
+                                    "target_excerpt_he": best_same[2],
+                                    "resolution_method": "same_maamar_scan",
+                                    "shared_source_refs": shared_cits,
+                                    "score": round(best_same[0], 3),
+                                }
+                            )
                             continue
 
                 # Filter valid chronologically prior units across ALL 68 sections
@@ -698,7 +750,11 @@ def _prepare_candidates_with_con(
                     elif cue.kind == "prev_parsha":
                         if cue.target_sections and t_sec not in cue.target_sections:
                             continue
-                        if is_same_year and section_ord_map.get(t_sec, 0) >= cur_ord and t_sec not in MOED_PREDECESSORS.get(sec_id, []):
+                        if (
+                            is_same_year
+                            and section_ord_map.get(t_sec, 0) >= cur_ord
+                            and t_sec not in MOED_PREDECESSORS.get(sec_id, [])
+                        ):
                             continue
                     elif cue.kind == "named_section":
                         if t_sec not in cue.target_sections:
@@ -709,7 +765,11 @@ def _prepare_candidates_with_con(
                         # For במק"א / generic_self: allow all chronologically earlier sections!
                         if is_same_year and t_sec == sec_id and t_ch_i >= cur_ch:
                             continue
-                        if is_same_year and section_ord_map.get(t_sec, 0) > cur_ord and t_sec not in MOED_PREDECESSORS.get(sec_id, []):
+                        if (
+                            is_same_year
+                            and section_ord_map.get(t_sec, 0) > cur_ord
+                            and t_sec not in MOED_PREDECESSORS.get(sec_id, [])
+                        ):
                             continue
                     valid_refs.add(u_ref)
 
@@ -720,6 +780,7 @@ def _prepare_candidates_with_con(
                 if use_dense:
                     try:
                         import semantic_embeddings as se
+
                         dense_scores = {
                             rk: dsc
                             for dsc, rk in se.search_shem_mishmuel_dense(
@@ -767,9 +828,7 @@ def _prepare_candidates_with_con(
 
                 scored_cands.sort(key=lambda x: -x[0])
                 filtered_cands = [
-                    (sc, uref)
-                    for sc, uref in scored_cands
-                    if f"{mid}:{si}|{uref}" not in rejected_selfref_pairs
+                    (sc, uref) for sc, uref in scored_cands if f"{mid}:{si}|{uref}" not in rejected_selfref_pairs
                 ]
                 if not filtered_cands:
                     continue
@@ -808,6 +867,7 @@ def _prepare_candidates_with_con(
 
 def hrr_gematria(n: int) -> str:
     import hebrew_ref_resolver as hrr
+
     return hrr.int_to_hebrew_gematria(n)
 
 
@@ -839,7 +899,9 @@ def prepare_selfref_blind(run_dir: Path, canary_seed: int | None = None) -> int:
     items = cand_doc.get("items", [])
     shards, _ = _load_assembled_map()
     with open_sqlite(SQLITE_PATH, readonly=True) as con:
-        pool = con.execute("SELECT unit_ref, section_title_he, he_text, he_ref FROM shem_mishmuel_corpus WHERE word_count >= 35 LIMIT 400").fetchall()
+        pool = con.execute(
+            "SELECT unit_ref, section_title_he, he_text, he_ref FROM shem_mishmuel_corpus WHERE word_count >= 35 LIMIT 400"
+        ).fetchall()
 
     blind_dir = run_dir / "selfref_blind_batches"
     blind_dir.mkdir(parents=True, exist_ok=True)
@@ -861,24 +923,28 @@ def prepare_selfref_blind(run_dir: Path, canary_seed: int | None = None) -> int:
         ce = it["source_anchor"]["char_end"]
         sm_ctx = seg["source_raw"][max(0, cs - 120) : min(len(seg["source_raw"]), ce + 220)]
         blind_meta[bid] = {"is_canary": False, "sref_id": it["sref_id"]}
-        blind_items.append({
-            "blind_id": bid,
-            "sm_passage_he": sm_ctx,
-            "candidate_ref_he": it["display_ref_he"],
-            "candidate_text_he": it["target_excerpt_he"],
-        })
+        blind_items.append(
+            {
+                "blind_id": bid,
+                "sm_passage_he": sm_ctx,
+                "candidate_ref_he": it["display_ref_he"],
+                "candidate_text_he": it["target_excerpt_he"],
+            }
+        )
 
         if seq % 9 == 0 and pool:
             dec = rng.choice(pool)
             if dec[0] != it["target_unit_ref"]:
                 cbid = f"srb-canary-{seq:04d}"
                 blind_meta[cbid] = {"is_canary": True, "sref_id": f"canary-{it['sref_id']}"}
-                blind_items.append({
-                    "blind_id": cbid,
-                    "sm_passage_he": sm_ctx,
-                    "candidate_ref_he": dec[3] or f"שם משמואל, {dec[1]}",
-                    "candidate_text_he": (dec[2] or "")[:560],
-                })
+                blind_items.append(
+                    {
+                        "blind_id": cbid,
+                        "sm_passage_he": sm_ctx,
+                        "candidate_ref_he": dec[3] or f"שם משמואל, {dec[1]}",
+                        "candidate_text_he": (dec[2] or "")[:560],
+                    }
+                )
 
     rng.shuffle(blind_items)
     atomic_write_json(run_dir / "selfref_blind_key.json", {"blind_items_meta": blind_meta})
@@ -887,7 +953,9 @@ def prepare_selfref_blind(run_dir: Path, canary_seed: int | None = None) -> int:
     for b_idx, b in enumerate(batches, 1):
         atomic_write_json(blind_dir / f"srbbatch_{b_idx:02d}.json", b, indent=None)
 
-    print(f"Prepared {len(blind_items)} self-ref blind pairs ({sum(1 for m in blind_meta.values() if m['is_canary'])} canaries) -> {len(batches)} batches")
+    print(
+        f"Prepared {len(blind_items)} self-ref blind pairs ({sum(1 for m in blind_meta.values() if m['is_canary'])} canaries) -> {len(batches)} batches"
+    )
     return 0
 
 
@@ -1041,7 +1109,10 @@ def merge_selfref_verdicts(
             for cand in ordered:
                 c_s = int(cand["source_anchor"]["char_start"])
                 c_e = int(cand["source_anchor"]["char_end"])
-                if any(max(c_s, int(k["source_anchor"]["char_start"])) < min(c_e, int(k["source_anchor"]["char_end"])) for k in chosen_seg):
+                if any(
+                    max(c_s, int(k["source_anchor"]["char_start"])) < min(c_e, int(k["source_anchor"]["char_end"]))
+                    for k in chosen_seg
+                ):
                     continue
                 chosen_seg.append(cand)
             kept_srefs.extend(chosen_seg)
@@ -1067,7 +1138,9 @@ def merge_selfref_verdicts(
         )
         store.save()
 
-    print(f"Merged self_refs across {len(shards)} shards: accepted={accepted}, rejected={rejected}, canaries_rejected={len(canary_bids)}")
+    print(
+        f"Merged self_refs across {len(shards)} shards: accepted={accepted}, rejected={rejected}, canaries_rejected={len(canary_bids)}"
+    )
     return 0
 
 
@@ -1087,7 +1160,7 @@ def extract_beit_abba_spans(text: str, *, max_chars: int = 280) -> list[tuple[st
             sp = plain.rfind(" ", m.start() + 90, end)
             if sp != -1:
                 end = sp
-        span = re.sub(r"\s+", " ", plain[m.start():end]).strip()
+        span = re.sub(r"\s+", " ", plain[m.start() : end]).strip()
         if len(span) >= 35:
             cue = re.sub(r"\s+", " ", m.group(0)).strip()
             out.append((cue, span))
@@ -1097,11 +1170,7 @@ def extract_beit_abba_spans(text: str, *, max_chars: int = 280) -> list[tuple[st
 
 def _beit_abba_features(span_he: str) -> tuple[list[str], set[str]]:
     """Return `(stems, shingle_features)` for MinHash LSH clustering."""
-    words = [
-        _strip_prefix_stem(w)
-        for w in _norm_words(span_he)
-        if len(w) >= 3
-    ]
+    words = [_strip_prefix_stem(w) for w in _norm_words(span_he) if len(w) >= 3]
     stems = [w for w in words if w not in _BEIT_ABBA_STOP_STEMS and len(w) >= 3]
     feats: set[str] = set()
     for i in range(len(stems)):
@@ -1118,8 +1187,7 @@ def _minhash64_signature(features: set[str]) -> tuple[int, ...]:
     if not features:
         return tuple(_MINHASH_MASK for _ in range(64))
     base_hashes = [
-        int.from_bytes(hashlib.blake2b(f.encode("utf-8"), digest_size=8).digest(), "little")
-        for f in sorted(features)
+        int.from_bytes(hashlib.blake2b(f.encode("utf-8"), digest_size=8).digest(), "little") for f in sorted(features)
     ]
     sig: list[int] = []
     for a, b in _MINHASH_SEEDS:
@@ -1159,21 +1227,23 @@ def cluster_beit_abba_echoes(con: sqlite3.Connection) -> list[dict[str, Any]]:
             unique_stems = set(stems)
             if len(unique_stems) < 4 or len(feats) < 6:
                 continue
-            spans.append({
-                "idx": len(spans),
-                "unit_ref": uref,
-                "section_id": sec_id,
-                "section_title_he": sec_he or "",
-                "chapter": int(ch or 0),
-                "year_he": yr_he or "",
-                "year_num": int(yr_num or 0),
-                "he_ref": href or "",
-                "cue_he": cue,
-                "span_he": span,
-                "stems": unique_stems,
-                "feats": feats,
-                "sig": _minhash64_signature(feats),
-            })
+            spans.append(
+                {
+                    "idx": len(spans),
+                    "unit_ref": uref,
+                    "section_id": sec_id,
+                    "section_title_he": sec_he or "",
+                    "chapter": int(ch or 0),
+                    "year_he": yr_he or "",
+                    "year_num": int(yr_num or 0),
+                    "he_ref": href or "",
+                    "cue_he": cue,
+                    "span_he": span,
+                    "stems": unique_stems,
+                    "feats": feats,
+                    "sig": _minhash64_signature(feats),
+                }
+            )
 
     # 32 bands x 2 rows (and 16x4 fallback) MinHash LSH candidate generation
     buckets: dict[tuple[int, int, int], list[int]] = defaultdict(list)
@@ -1225,7 +1295,11 @@ def cluster_beit_abba_echoes(con: sqlite3.Connection) -> list[dict[str, Any]]:
                 union_sz = len(sa["feats"] | sb["feats"]) or 1
                 jacc = inter / union_sz
                 sig_matches = sum(1 for k in range(64) if sa["sig"][k] == sb["sig"][k])
-                if jacc >= 0.14 or (len(shared_stems) >= 4 and inter >= 5) or (jacc >= 0.10 and sig_matches >= 10 and len(shared_stems) >= 4):
+                if (
+                    jacc >= 0.14
+                    or (len(shared_stems) >= 4 and inter >= 5)
+                    or (jacc >= 0.10 and sig_matches >= 10 and len(shared_stems) >= 4)
+                ):
                     _union(ai, bi)
 
     comps: dict[int, list[dict[str, Any]]] = defaultdict(list)
@@ -1246,8 +1320,7 @@ def cluster_beit_abba_echoes(con: sqlite3.Connection) -> list[dict[str, Any]]:
             for st in m["stems"]:
                 stem_counts[st] += 1
         shared_stems = [
-            st for st, cnt in sorted(stem_counts.items(), key=lambda kv: (-kv[1], -len(kv[0]), kv[0]))
-            if cnt >= 2
+            st for st, cnt in sorted(stem_counts.items(), key=lambda kv: (-kv[1], -len(kv[0]), kv[0])) if cnt >= 2
         ][:8]
         if len(shared_stems) < 3:
             continue
@@ -1259,27 +1332,29 @@ def cluster_beit_abba_echoes(con: sqlite3.Connection) -> list[dict[str, Any]]:
         cid_hash = hashlib.sha1("|".join(m["unit_ref"] for m in uniq).encode("utf-8")).hexdigest()[:10]
         cid = f"bae-{cid_hash}"
         parshiyos = {m["section_id"] for m in uniq}
-        clusters.append({
-            "cluster_id": cid,
-            "representative_he": rep["span_he"],
-            "shared_stems": shared_stems,
-            "member_count": len(uniq),
-            "parshiyos_count": len(parshiyos),
-            "members": [
-                {
-                    "unit_ref": m["unit_ref"],
-                    "section_id": m["section_id"],
-                    "section_title_he": m["section_title_he"],
-                    "chapter": m["chapter"],
-                    "year_he": m["year_he"],
-                    "year_num": m["year_num"],
-                    "he_ref": m["he_ref"],
-                    "cue_he": m["cue_he"],
-                    "span_he": m["span_he"],
-                }
-                for m in uniq
-            ],
-        })
+        clusters.append(
+            {
+                "cluster_id": cid,
+                "representative_he": rep["span_he"],
+                "shared_stems": shared_stems,
+                "member_count": len(uniq),
+                "parshiyos_count": len(parshiyos),
+                "members": [
+                    {
+                        "unit_ref": m["unit_ref"],
+                        "section_id": m["section_id"],
+                        "section_title_he": m["section_title_he"],
+                        "chapter": m["chapter"],
+                        "year_he": m["year_he"],
+                        "year_num": m["year_num"],
+                        "he_ref": m["he_ref"],
+                        "cue_he": m["cue_he"],
+                        "span_he": m["span_he"],
+                    }
+                    for m in uniq
+                ],
+            }
+        )
 
     clusters.sort(key=lambda c: (-c["parshiyos_count"], -c["member_count"], c["cluster_id"]))
 
@@ -1365,7 +1440,9 @@ def main() -> int:
         print(f"Built {len(clusters)} beit_abba_echo clusters in {SQLITE_PATH}")
         did = True
     if args.prepare_candidates:
-        prepare_inline_selfref_candidates(Path(args.run_dir), use_dense=not args.no_dense, learning_path=lp, use_learning=not args.ignore_learning)
+        prepare_inline_selfref_candidates(
+            Path(args.run_dir), use_dense=not args.no_dense, learning_path=lp, use_learning=not args.ignore_learning
+        )
         did = True
     if args.prepare_blind:
         prepare_selfref_blind(Path(args.run_dir))

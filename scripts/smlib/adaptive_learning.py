@@ -260,11 +260,7 @@ class AdaptiveLearningStore:
         bucket = self.doc.get("pipelines", {}).get(pipeline, {}).get(list_name, {})
         if not isinstance(bucket, dict):
             return set()
-        return {
-            k
-            for k, ent in bucket.items()
-            if isinstance(ent, dict) and ent.get("status") in ("promoted", "pinned")
-        }
+        return {k for k, ent in bucket.items() if isinstance(ent, dict) and ent.get("status") in ("promoted", "pinned")}
 
     def get_active_payloads(self, pipeline: str, list_name: str) -> dict[str, dict[str, Any]]:
         bucket = self.doc.get("pipelines", {}).get(pipeline, {}).get(list_name, {})
@@ -408,7 +404,16 @@ def record_typo_run_feedback(
     counts = {"processed": 0, "promoted": 0, "demoted": 0}
     active_ocr_pairs = store.get_active_set("typo", "learned_ocr_pairs")
 
-    def _track(list_name: str, key: str, *, outcome: str, source_id: str, example: str = "", payload: dict[str, Any] | None = None, prot: set[str] | frozenset[str] = frozenset()) -> None:
+    def _track(
+        list_name: str,
+        key: str,
+        *,
+        outcome: str,
+        source_id: str,
+        example: str = "",
+        payload: dict[str, Any] | None = None,
+        prot: set[str] | frozenset[str] = frozenset(),
+    ) -> None:
         prev_st, new_st = store.record_observation(
             "typo",
             list_name,
@@ -446,7 +451,9 @@ def record_typo_run_feedback(
                 b_val = bv.get("v") or bv.get("verdict")
                 if b_val == "accepted":
                     final_outcome = "accepted"
-                    sugg_he = str(bv.get("suggested_he") or kit.get("proposed_he") or tv.get("suggested_he") or "").strip()
+                    sugg_he = str(
+                        bv.get("suggested_he") or kit.get("proposed_he") or tv.get("suggested_he") or ""
+                    ).strip()
                 elif b_val == "rejected":
                     final_outcome = "rejected"
         elif decision == "nikud_only":
@@ -461,7 +468,7 @@ def record_typo_run_feedback(
         for ch in chans:
             store.record_channel_metric("typo", ch, outcome=final_outcome)
 
-        norm_g = orig.replace("\u05F3", "'")
+        norm_g = orig.replace("\u05f3", "'")
         if norm_g.endswith("'"):
             obs = "reject" if final_outcome == "rejected" else "accept"
             _track("known_good_geresh", norm_g, outcome=obs, source_id=mid, example=ctx, prot=protected_geresh)
@@ -482,7 +489,9 @@ def record_typo_run_feedback(
                 _track("suppressed_homograph_rules", rule_key, outcome="accept", source_id=mid, example=ctx)
 
         if " " not in orig:
-            if final_outcome == "rejected" and (set(chans) & {"sefaria_berel", "corpus_hapax", "sm_collocation", "mlm_logodds"}):
+            if final_outcome == "rejected" and (
+                set(chans) & {"sefaria_berel", "corpus_hapax", "sm_collocation", "mlm_logodds"}
+            ):
                 _track("known_good_words", orig, outcome="reject", source_id=mid, example=ctx)
                 if orig in active_ocr_pairs:
                     _track("learned_ocr_pairs", orig, outcome="reject", source_id=mid, example=ctx)

@@ -51,26 +51,109 @@ _WS_RE = re.compile(r"\s+")
 FINAL_LETTER_TRANS = str.maketrans({"ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ"})
 
 _GEM_VALUES: dict[str, int] = {
-    "א": 1, "ב": 2, "ג": 3, "ד": 4, "ה": 5, "ו": 6, "ז": 7, "ח": 8, "ט": 9,
-    "י": 10, "כ": 20, "ך": 20, "ל": 30, "מ": 40, "ם": 40, "נ": 50, "ן": 50,
-    "ס": 60, "ע": 70, "פ": 80, "ף": 80, "צ": 90, "ץ": 90,
-    "ק": 100, "ר": 200, "ש": 300, "ת": 400,
+    "א": 1,
+    "ב": 2,
+    "ג": 3,
+    "ד": 4,
+    "ה": 5,
+    "ו": 6,
+    "ז": 7,
+    "ח": 8,
+    "ט": 9,
+    "י": 10,
+    "כ": 20,
+    "ך": 20,
+    "ל": 30,
+    "מ": 40,
+    "ם": 40,
+    "נ": 50,
+    "ן": 50,
+    "ס": 60,
+    "ע": 70,
+    "פ": 80,
+    "ף": 80,
+    "צ": 90,
+    "ץ": 90,
+    "ק": 100,
+    "ר": 200,
+    "ש": 300,
+    "ת": 400,
 }
 
 _GEM_FORMAT_VALS: tuple[tuple[int, str], ...] = (
-    (400, "ת"), (300, "ש"), (200, "ר"), (100, "ק"),
-    (90, "צ"), (80, "פ"), (70, "ע"), (60, "ס"), (50, "נ"),
-    (40, "מ"), (30, "ל"), (20, "כ"), (10, "י"),
-    (9, "ט"), (8, "ח"), (7, "ז"), (6, "ו"), (5, "ה"),
-    (4, "ד"), (3, "ג"), (2, "ב"), (1, "א"),
+    (400, "ת"),
+    (300, "ש"),
+    (200, "ר"),
+    (100, "ק"),
+    (90, "צ"),
+    (80, "פ"),
+    (70, "ע"),
+    (60, "ס"),
+    (50, "נ"),
+    (40, "מ"),
+    (30, "ל"),
+    (20, "כ"),
+    (10, "י"),
+    (9, "ט"),
+    (8, "ח"),
+    (7, "ז"),
+    (6, "ו"),
+    (5, "ה"),
+    (4, "ד"),
+    (3, "ג"),
+    (2, "ב"),
+    (1, "א"),
 )
 
-_DEFAULT_STOPWORDS: frozenset[str] = frozenset({
-    "את", "של", "על", "אל", "כי", "אם", "או", "גם", "רק", "כל", "לא", "אין",
-    "יש", "הוא", "היא", "הם", "הן", "היה", "הי'", "להיות", "כמו", "כן", "אבל",
-    "אך", "עוד", "מה", "מי", "אשר", "בו", "בה", "לו", "לה", "לפי", "ענין",
-    "דבר", "הנה", "נראה", "וכו", "וכו'", "וגו", "וגו'", "אמר", "כתיב", "דכתיב", "שנאמר",
-})
+_DEFAULT_STOPWORDS: frozenset[str] = frozenset(
+    {
+        "את",
+        "של",
+        "על",
+        "אל",
+        "כי",
+        "אם",
+        "או",
+        "גם",
+        "רק",
+        "כל",
+        "לא",
+        "אין",
+        "יש",
+        "הוא",
+        "היא",
+        "הם",
+        "הן",
+        "היה",
+        "הי'",
+        "להיות",
+        "כמו",
+        "כן",
+        "אבל",
+        "אך",
+        "עוד",
+        "מה",
+        "מי",
+        "אשר",
+        "בו",
+        "בה",
+        "לו",
+        "לה",
+        "לפי",
+        "ענין",
+        "דבר",
+        "הנה",
+        "נראה",
+        "וכו",
+        "וכו'",
+        "וגו",
+        "וגו'",
+        "אמר",
+        "כתיב",
+        "דכתיב",
+        "שנאמר",
+    }
+)
 
 
 @lru_cache(maxsize=4)
@@ -102,15 +185,17 @@ def fold_final_letters(text: str | None) -> str:
 @lru_cache(maxsize=1)
 def _compiled_maps() -> dict[str, Any]:
     lex = load_matching_lexicon()
-    div_map: dict[str, str] = dict(lex.get("divine_name_tokens") or {
-        "אלקים": "אלהים", "אלוקים": "אלהים", "ה'": "יהוה", "ה׳": "יהוה",
-    })
-    piot_map: dict[str, str] = {
-        norm_quotes(k): v for k, v in (lex.get("piotrkow_contractions") or {}).items()
-    }
-    abbr_map: dict[str, str] = {
-        norm_quotes(k): v for k, v in (lex.get("search_abbreviations") or {}).items()
-    }
+    div_map: dict[str, str] = dict(
+        lex.get("divine_name_tokens")
+        or {
+            "אלקים": "אלהים",
+            "אלוקים": "אלהים",
+            "ה'": "יהוה",
+            "ה׳": "יהוה",
+        }
+    )
+    piot_map: dict[str, str] = {norm_quotes(k): v for k, v in (lex.get("piotrkow_contractions") or {}).items()}
+    abbr_map: dict[str, str] = {norm_quotes(k): v for k, v in (lex.get("search_abbreviations") or {}).items()}
     aram_map: dict[str, str] = dict(lex.get("aramaic_hebrew_equivalents") or {})
     stop_raw = set(lex.get("stopwords_he") or _DEFAULT_STOPWORDS)
     stop_cons: set[str] = set()
@@ -119,14 +204,14 @@ def _compiled_maps() -> dict[str, Any]:
         c = re.sub(r"[^\u05D0-\u05EA]", "", norm_search_consonants(sw))
         if c:
             stop_cons.add(c)
-    intro_phrases = tuple(sorted((norm_quotes(p) for p in (lex.get("intro_strip_phrases") or ())), key=len, reverse=True))
+    intro_phrases = tuple(
+        sorted((norm_quotes(p) for p in (lex.get("intro_strip_phrases") or ())), key=len, reverse=True)
+    )
 
     # Build compiled longest-first token patterns (safe Hebrew word boundaries)
     piot_sorted = sorted(piot_map.keys(), key=len, reverse=True)
     piot_re = (
-        re.compile(
-            r"(?<![\u05D0-\u05EA])(" + "|".join(re.escape(k) for k in piot_sorted) + r")(?![\u05D0-\u05EA])"
-        )
+        re.compile(r"(?<![\u05D0-\u05EA])(" + "|".join(re.escape(k) for k in piot_sorted) + r")(?![\u05D0-\u05EA])")
         if piot_sorted
         else None
     )
@@ -144,9 +229,7 @@ def _compiled_maps() -> dict[str, Any]:
     div_norm_map = {norm_quotes(k): v for k, v in div_map.items()}
     div_sorted = sorted(div_norm_map.keys(), key=len, reverse=True)
     div_re = (
-        re.compile(
-            r"(?<![\u05D0-\u05EA])(" + "|".join(re.escape(k) for k in div_sorted) + r")(?![\u05D0-\u05EA\"'])"
-        )
+        re.compile(r"(?<![\u05D0-\u05EA])(" + "|".join(re.escape(k) for k in div_sorted) + r")(?![\u05D0-\u05EA\"'])")
         if div_sorted
         else None
     )
@@ -165,9 +248,7 @@ def _compiled_maps() -> dict[str, Any]:
 
 
 STOPWORDS_HE: frozenset[str] = _compiled_maps()["stopwords"]
-STOPWORDS_SKEL: frozenset[str] = frozenset(
-    _INTERNAL_VAV_YOD_RE.sub("", w) if len(w) >= 3 else w for w in STOPWORDS_HE
-)
+STOPWORDS_SKEL: frozenset[str] = frozenset(_INTERNAL_VAV_YOD_RE.sub("", w) if len(w) >= 3 else w for w in STOPWORDS_HE)
 
 
 def expand_piotrkow_contractions(text: str | None) -> str:
@@ -193,12 +274,27 @@ def expand_search_abbreviations(text: str | None, *, include_aramaic: bool = Tru
     if pat is not None:
         mp = cm["abbr_map"]
         # Legacy compatibility: `ב"ה` / `קוב"ה` etc. only suppressed if caller asks include_aramaic=False
-        aram_only = {'קוב"ה', 'קב"ה', 'ת"ר', 'ת"ש', 'קמ"ל', 'ה"נ', 'ב"ה', 'מנ"ל', 'ה"מ', 'ש"מ', 'א"ל', 'וא"ל', 'ס"ד', 'מ"ד', 'למ"ד', 'דמ"ד'}
+        aram_only = {
+            'קוב"ה',
+            'קב"ה',
+            'ת"ר',
+            'ת"ש',
+            'קמ"ל',
+            'ה"נ',
+            'ב"ה',
+            'מנ"ל',
+            'ה"מ',
+            'ש"מ',
+            'א"ל',
+            'וא"ל',
+            'ס"ד',
+            'מ"ד',
+            'למ"ד',
+            'דמ"ד',
+        }
         s = pat.sub(
             lambda m: (
-                m.group(1)
-                if (not include_aramaic and m.group(1) in aram_only)
-                else mp.get(m.group(1), m.group(1))
+                m.group(1) if (not include_aramaic and m.group(1) in aram_only) else mp.get(m.group(1), m.group(1))
             ),
             s,
         )
@@ -252,12 +348,34 @@ def skeleton_vav_yod(text: str | None) -> str:
     return " ".join(w for w in words if w)
 
 
-_DOUBLE_PROCLITICS = frozenset({
-    "וה", "וב", "ול", "ומ", "וש", "וכ", "וד",
-    "שב", "של", "שמ", "שה", "שכ",
-    "דב", "דל", "דמ", "דה", "דכ",
-    "כב", "בה", "לה", "מה", "מב", "מל", "כש",
-})
+_DOUBLE_PROCLITICS = frozenset(
+    {
+        "וה",
+        "וב",
+        "ול",
+        "ומ",
+        "וש",
+        "וכ",
+        "וד",
+        "שב",
+        "של",
+        "שמ",
+        "שה",
+        "שכ",
+        "דב",
+        "דל",
+        "דמ",
+        "דה",
+        "דכ",
+        "כב",
+        "בה",
+        "לה",
+        "מה",
+        "מב",
+        "מל",
+        "כש",
+    }
+)
 _SINGLE_PROCLITICS = frozenset({"ה", "ו", "ב", "ל", "מ", "ש", "כ", "ד"})
 
 
@@ -284,11 +402,33 @@ def core_hebrew_stem(word: str, *, fold_finals: bool = False) -> str:
         w = w[1:]
     for pref in ("הת", "מת", "נת", "תת", "מש", "הש"):
         if len(w) - len(pref) >= 4 and w.startswith(pref):
-            w = w[len(pref):]
+            w = w[len(pref) :]
             break
     else:
         w = strip_proclitics(w, max_strip=2, min_stem_len=3)
-    sufs = ("יהון", "יכון", "יהו", "יים", "יהם", "יהן", "יכם", "יכן", "ות", "ים", "ין", "יה", "הם", "הן", "כם", "כן", "נו", "ו", "ה", "י", "א")
+    sufs = (
+        "יהון",
+        "יכון",
+        "יהו",
+        "יים",
+        "יהם",
+        "יהן",
+        "יכם",
+        "יכן",
+        "ות",
+        "ים",
+        "ין",
+        "יה",
+        "הם",
+        "הן",
+        "כם",
+        "כן",
+        "נו",
+        "ו",
+        "ה",
+        "י",
+        "א",
+    )
     if fold_finals:
         sufs = tuple(fold_final_letters(sf) for sf in sufs)
     for suf in sufs:
@@ -466,21 +606,19 @@ def center_excerpt(
     else:
         if isinstance(query_text_or_tokens, str):
             q_norm_toks = [
-                w for w in norm_search_text(query_text_or_tokens, expand_abbr=True).split()
+                w
+                for w in norm_search_text(query_text_or_tokens, expand_abbr=True).split()
                 if len(w) >= 2 and w not in STOPWORDS_HE
             ]
         else:
             q_norm_toks = [
-                w for t in query_text_or_tokens
+                w
+                for t in query_text_or_tokens
                 for w in norm_search_text(str(t), expand_abbr=True).split()
                 if len(w) >= 2 and w not in STOPWORDS_HE
             ]
         q_words = [skeleton_word_clean(w) or w for w in q_norm_toks]
-        q_cores = {
-            st
-            for w in q_norm_toks
-            if len(st := core_hebrew_stem(w)) >= 3
-        }
+        q_cores = {st for w in q_norm_toks if len(st := core_hebrew_stem(w)) >= 3}
         if not q_words and not q_cores:
             return txt[:max_len]
         q_bi = [f"{q_words[i]} {q_words[i + 1]}" for i in range(len(q_words) - 1)]
@@ -507,9 +645,7 @@ def center_excerpt(
             win_skel = " ".join(win_skel_toks)
             win_cores = {core_hebrew_stem(wt) for wt in win_toks if len(wt) >= 3}
             score = (
-                3 * sum(1 for bg in q_bi if bg in win_skel)
-                + 2 * len(q_set & win_skel_set)
-                + len(q_cores & win_cores)
+                3 * sum(1 for bg in q_bi if bg in win_skel) + 2 * len(q_set & win_skel_set) + len(q_cores & win_cores)
             )
             if score > best_score:
                 best_score = score

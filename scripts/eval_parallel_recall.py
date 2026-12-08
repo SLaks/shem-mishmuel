@@ -145,16 +145,22 @@ def _build_override_cases(shards: dict[str, dict[str, Any]]) -> list[dict[str, A
             "",
             ov.get("category") or "",
         )
-        if reg.is_post_1926_or_copyrighted(sref, ov.get("display_ref_he") or "", source_table=("segments" if stbl == "sefaria" else "external_segments")):
+        if reg.is_post_1926_or_copyrighted(
+            sref,
+            ov.get("display_ref_he") or "",
+            source_table=("segments" if stbl == "sefaria" else "external_segments"),
+        ):
             continue
-        cases.append({
-            "case_id": uid,
-            "maamar_id": mid,
-            "query_id": mid,
-            "gold_ref": sref,
-            "stream": stream,
-            "split": "override_citations",
-        })
+        cases.append(
+            {
+                "case_id": uid,
+                "maamar_id": mid,
+                "query_id": mid,
+                "gold_ref": sref,
+                "stream": stream,
+                "split": "override_citations",
+            }
+        )
     return cases
 
 
@@ -166,19 +172,23 @@ def _build_parallel_cases(shards: dict[str, dict[str, Any]]) -> list[dict[str, A
             sref = (par.get("sefaria_ref") or "").strip()
             tw = par.get("target_work") or {}
             whe = tw.get("sefer_he") or ""
-            stbl = "shem_mishmuel_corpus" if tw.get("intellectual_stream") == "intra_shem_mishmuel" else (
-                "segments" if (par.get("source_provider") or "sefaria") == "sefaria" else "external_segments"
+            stbl = (
+                "shem_mishmuel_corpus"
+                if tw.get("intellectual_stream") == "intra_shem_mishmuel"
+                else ("segments" if (par.get("source_provider") or "sefaria") == "sefaria" else "external_segments")
             )
             if stbl != "shem_mishmuel_corpus" and reg.is_post_1926_or_copyrighted(sref, whe, source_table=stbl):
                 continue
-            cases.append({
-                "case_id": par["parallel_id"],
-                "maamar_id": mid,
-                "query_id": mid,
-                "gold_ref": sref,
-                "stream": tw.get("intellectual_stream") or "kabbalah_rishonim",
-                "split": "valid_parallels",
-            })
+            cases.append(
+                {
+                    "case_id": par["parallel_id"],
+                    "maamar_id": mid,
+                    "query_id": mid,
+                    "gold_ref": sref,
+                    "stream": tw.get("intellectual_stream") or "kabbalah_rishonim",
+                    "split": "valid_parallels",
+                }
+            )
     return cases
 
 
@@ -236,14 +246,16 @@ def _build_stratified_citation_cases(
         sref = (cit.get("sefaria_ref") or "").strip()
         q_id = f"{mid}__maskcit_{idx:03d}"
         masked_units.append(build_masked_unit_for_citation(shards[mid], sref, q_id))
-        cases.append({
-            "case_id": cit.get("citation_id") or q_id,
-            "maamar_id": mid,
-            "query_id": q_id,
-            "gold_ref": sref,
-            "stream": stream,
-            "split": "masked_inline_citations",
-        })
+        cases.append(
+            {
+                "case_id": cit.get("citation_id") or q_id,
+                "maamar_id": mid,
+                "query_id": q_id,
+                "gold_ref": sref,
+                "stream": stream,
+                "split": "masked_inline_citations",
+            }
+        )
     return cases, masked_units
 
 
@@ -320,14 +332,16 @@ def evaluate_recall(
                 break
 
         best_rank = rank_12 if rank_12 is not None else rank_50
-        eval_rows.append({
-            **case,
-            "hit_50": rank_50 is not None or rank_12 is not None,
-            "hit_12": rank_12 is not None,
-            "rank_50": rank_50,
-            "rank_12": rank_12,
-            "best_rank": best_rank,
-        })
+        eval_rows.append(
+            {
+                **case,
+                "hit_50": rank_50 is not None or rank_12 is not None,
+                "hit_12": rank_12 is not None,
+                "rank_50": rank_50,
+                "rank_12": rank_12,
+                "best_rank": best_rank,
+            }
+        )
 
     # Hard negatives: rejected audits per maamar appearing in base_units Top-12 slate
     rejected_by_mid: dict[str, set[str]] = defaultdict(set)
@@ -387,7 +401,9 @@ def print_comparison(cur: dict[str, Any], base: dict[str, Any]) -> None:
     print("\n=== Recall Comparison vs Baseline ===")
     print(f"Baseline: {base.get('model_tag')} ({base.get('generated_at', '')[:19]})")
     print(f"Current : {cur.get('model_tag')} ({cur.get('generated_at', '')[:19]})")
-    print(f"{'Bucket/Stream':30s} {'N':>5s} {'R@50':>8s} {'dR@50':>8s} {'R@12':>8s} {'dR@12':>8s} {'MRR':>8s} {'dMRR':>8s}")
+    print(
+        f"{'Bucket/Stream':30s} {'N':>5s} {'R@50':>8s} {'dR@50':>8s} {'R@12':>8s} {'dR@12':>8s} {'MRR':>8s} {'dMRR':>8s}"
+    )
     print("-" * 92)
 
     def _row(label: str, c: dict[str, Any], b: dict[str, Any]) -> None:
@@ -419,7 +435,9 @@ def print_comparison(cur: dict[str, Any], base: dict[str, Any]) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser(description="Non-leaking parallel retrieval evaluation harness")
     ap.add_argument("--out", help="Write evaluation JSON report to this path")
-    ap.add_argument("--no-dense", action="store_true", help="Disable dense vector search (lexical + anchor channels only)")
+    ap.add_argument(
+        "--no-dense", action="store_true", help="Disable dense vector search (lexical + anchor channels only)"
+    )
     ap.add_argument("--compare", help="Optional baseline JSON report path to compare against")
     ap.add_argument("--limit-maamarim", type=int, default=0, help="Optional cap on maamarim for quick smoke runs")
     ap.add_argument("--max-masked-cits", type=int, default=100)
@@ -445,7 +463,9 @@ def main() -> int:
         f"R@12={ov['recall_at_12']:.3f} | MRR={ov['mrr']:.3f} | HardNeg@12={hn['hard_neg_rate_at_12']:.4f}"
     )
     for st, m in sorted(rep["by_stream"].items()):
-        print(f"  {st:26s} N={m['count']:4d} R@50={m['recall_at_50']:.3f} R@12={m['recall_at_12']:.3f} MRR={m['mrr']:.3f}")
+        print(
+            f"  {st:26s} N={m['count']:4d} R@50={m['recall_at_50']:.3f} R@12={m['recall_at_12']:.3f} MRR={m['mrr']:.3f}"
+        )
 
     if args.compare:
         comp_p = Path(args.compare)

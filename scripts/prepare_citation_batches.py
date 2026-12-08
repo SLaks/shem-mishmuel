@@ -43,8 +43,28 @@ MAX_BATCH_LINES = 350
 LONG_SEG_MIN_WORDS = 135
 
 DANGLING_END_WORDS = {
-    "אמר", "ואמר", "אמרו", "ואמרו", "של", "על", "אל", "את", "כי", "אלא", "מה", "כדי",
-    "ולא", "הלא", "שלא", "בלא", "הנה", "בו", "בה", "לו", "לה", "לפי",
+    "אמר",
+    "ואמר",
+    "אמרו",
+    "ואמרו",
+    "של",
+    "על",
+    "אל",
+    "את",
+    "כי",
+    "אלא",
+    "מה",
+    "כדי",
+    "ולא",
+    "הלא",
+    "שלא",
+    "בלא",
+    "הנה",
+    "בו",
+    "בה",
+    "לו",
+    "לה",
+    "לפי",
 }
 
 BIUR_CUE_RE = re.compile(
@@ -54,24 +74,45 @@ BIUR_CUE_RE = re.compile(
 
 
 RHETORIC_SPLIT_CUES = (
-    "והנה", "אמנם", "אך", "ולפי האמור", "ונראה לפרש", "ונראה לומר", "ובזה יובן",
-    "והענין הוא", "ומעתה", "ויש לומר", "ולפ\"ז", "ולפי\"ז", "ובאמת", "וממוצא",
+    "והנה",
+    "אמנם",
+    "אך",
+    "ולפי האמור",
+    "ונראה לפרש",
+    "ונראה לומר",
+    "ובזה יובן",
+    "והענין הוא",
+    "ומעתה",
+    "ויש לומר",
+    'ולפ"ז',
+    'ולפי"ז',
+    "ובאמת",
+    "וממוצא",
 )
 
 
-def propose_paragraph_splits(raw: str, tokens: list[dict[str, Any]], zones: list[dict[str, Any]], min_words: int = 135) -> list[int]:
+def propose_paragraph_splits(
+    raw: str, tokens: list[dict[str, Any]], zones: list[dict[str, Any]], min_words: int = 135
+) -> list[int]:
     """Deterministically propose clean source word split indices at Rabbinic transition cues outside citation zones."""
     w_cnt = len(tokens)
     if w_cnt < min_words:
         return []
-    zone_spans = [(z["start_w"], z["end_w"]) for z in zones if z.get("cue_kind") in ("rashi", "ramban", "rambam", "midrash", "bavli", "zohar", "tanach")]
+    zone_spans = [
+        (z["start_w"], z["end_w"])
+        for z in zones
+        if z.get("cue_kind") in ("rashi", "ramban", "rambam", "midrash", "bavli", "zohar", "tanach")
+    ]
     cands: list[int] = []
     prev_w = 0
     for idx in range(24, w_cnt - 24):
         prev_raw = tokens[idx - 1]["raw"]
         if not prev_raw.endswith((",", ".", ":", ";")):
             continue
-        window = " ".join(czm.strip_nikud(tokens[j]["raw"]).replace("״", '"').replace("׳", "'").strip(",.;:") for j in range(idx, min(w_cnt, idx + 3)))
+        window = " ".join(
+            czm.strip_nikud(tokens[j]["raw"]).replace("״", '"').replace("׳", "'").strip(",.;:")
+            for j in range(idx, min(w_cnt, idx + 3))
+        )
         if any(window == c or window.startswith(c + " ") for c in RHETORIC_SPLIT_CUES):
             if idx - prev_w >= 28:
                 in_zone = any(zs < idx <= ze for zs, ze in zone_spans)
@@ -121,9 +162,17 @@ def main() -> int:
     if args.sections:
         target_secs = {s.strip().lower() for s in args.sections.split(",") if s.strip()}
     elif (run_dir / "deterministic_packets.json").exists():
-        target_mids = {p["maamar_id"] for p in json.loads((run_dir / "deterministic_packets.json").read_text(encoding="utf-8")) if p.get("maamar_id")}
+        target_mids = {
+            p["maamar_id"]
+            for p in json.loads((run_dir / "deterministic_packets.json").read_text(encoding="utf-8"))
+            if p.get("maamar_id")
+        }
     elif (run_dir / "range_plan.json").exists():
-        target_secs = {t["section_id"].lower() for t in json.loads((run_dir / "range_plan.json").read_text(encoding="utf-8")).get("targets", []) if t.get("section_id")}
+        target_secs = {
+            t["section_id"].lower()
+            for t in json.loads((run_dir / "range_plan.json").read_text(encoding="utf-8")).get("targets", [])
+            if t.get("section_id")
+        }
 
     with ExitStack() as stack:
         conn = stack.enter_context(open_sqlite(DB_PATH, readonly=True))
@@ -159,7 +208,12 @@ def main() -> int:
 
     for idx_m, (mid, spath) in enumerate(ordered_mids, 1):
         doc = json.loads(spath.read_text(encoding="utf-8"))
-        gate(doc["maamar_id"] == mid, "prepare_citation_batches", "maamar_id_mismatch", f"{spath}: {doc.get('maamar_id')} != {mid}")
+        gate(
+            doc["maamar_id"] == mid,
+            "prepare_citation_batches",
+            "maamar_id_mismatch",
+            f"{spath}: {doc.get('maamar_id')} != {mid}",
+        )
         stats["maamarim"] += 1
 
         cits_by_seg: dict[int, list[dict[str, Any]]] = {}
@@ -175,7 +229,12 @@ def main() -> int:
             seg_cits = cits_by_seg.get(s_idx, [])
 
             if seg["discourse_role"] == "year_header" and len(raw) < 40:
-                gate(len(seg_cits) == 0, "prepare_citation_batches", "header_citation", f"Unexpected citation on short year_header {mid}:{s_idx}")
+                gate(
+                    len(seg_cits) == 0,
+                    "prepare_citation_batches",
+                    "header_citation",
+                    f"Unexpected citation on short year_header {mid}:{s_idx}",
+                )
                 stats["skipped_headers"] += 1
                 continue
 
@@ -211,13 +270,21 @@ def main() -> int:
 
                 sref = c["sefaria_ref"]
                 tgt_txt = db_texts.get(sref, c.get("canonical_excerpt_he", ""))
-                ov = czm.asymmetric_word_overlap(anc["exact_text"], tgt_txt) if not sref.startswith("External:") else 1.0
+                ov = (
+                    czm.asymmetric_word_overlap(anc["exact_text"], tgt_txt) if not sref.startswith("External:") else 1.0
+                )
                 # Find overlapping zones
                 z_hits = [z for z in zones if z["end_w"] >= w0 and z["start_w"] <= w1]
-                z_ok = any(czm.compatible_zone_for_ref(z, sref, ov) for z in z_hits) if not sref.startswith("External:") else True
+                z_ok = (
+                    any(czm.compatible_zone_for_ref(z, sref, ov) for z in z_hits)
+                    if not sref.startswith("External:")
+                    else True
+                )
                 trunc = is_truncated_trailing(anc["exact_text"])
 
-                if not z_ok or (not sref.startswith("External:") and ov < 0.35 and c.get("citation_mode") == "direct_quote"):
+                if not z_ok or (
+                    not sref.startswith("External:") and ov < 0.35 and c.get("citation_mode") == "direct_quote"
+                ):
                     tag = "suspect_crosswired"
                     stats["existing_suspect"] += 1
                 elif trunc:

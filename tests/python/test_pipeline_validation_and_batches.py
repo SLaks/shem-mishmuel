@@ -155,10 +155,10 @@ class TestValidateBatch(unittest.TestCase):
 class TestCollectBlindVerdicts(unittest.TestCase):
     def test_extract_verdicts_from_text_mixed_formats(self) -> None:
         text = (
-            'Here are the results:\n```json\n'
+            "Here are the results:\n```json\n"
             '[{"bid": "b1", "v": "accepted"}]\n'
-            '```\n'
-            'And wrapped:\n'
+            "```\n"
+            "And wrapped:\n"
             '{"verdicts": [{"bid": "b2", "v": "rejected"}]}\n'
             'Malformed {broken json ignored} trailing {"bid": "b3", "v": "marked_unconfirmed"}'
         )
@@ -249,7 +249,9 @@ class TestAssembleAndMerge(unittest.TestCase):
 
             db_path = troot / "local_db" / "sefaria.sqlite"
             con = sqlite3.connect(str(db_path))
-            con.execute("CREATE TABLE segments (sefaria_ref TEXT PRIMARY KEY, he_ref TEXT, category TEXT, he_text TEXT)")
+            con.execute(
+                "CREATE TABLE segments (sefaria_ref TEXT PRIMARY KEY, he_ref TEXT, category TEXT, he_text TEXT)"
+            )
             con.execute("CREATE VIRTUAL TABLE segments_fts USING fts5(sefaria_ref, he_consonants)")
             con.commit()
             con.close()
@@ -265,8 +267,19 @@ class TestAssembleAndMerge(unittest.TestCase):
                 "occasion": {"tags": ["shabbat_chanukah"], "label_he": "מקץ"},
                 "title": {"header_he": "בענין מקץ ושבת חנוכה", "dibur_hamatchil_he": "במדרש הן יהרוס"},
                 "provenance": {"sefaria_ref": "Shem MiShmuel, Miketz 1"},
-                "mavo": {"opening_anchor": {"sefaria_ref": "Genesis 41:1", "display_ref_he": "בראשית מ״א:א׳"}, "summary_he": "סיכום קצר של המאמר."},
-                "segments": [{"seg_index": 1, "is_year_header": False, "source_raw": "אין שום ציטוט כאן", "source_nikud": "אֵין שׁוּם צִיטּוּט כָּאן", "step_he": "פתיחת המאמר"}],
+                "mavo": {
+                    "opening_anchor": {"sefaria_ref": "Genesis 41:1", "display_ref_he": "בראשית מ״א:א׳"},
+                    "summary_he": "סיכום קצר של המאמר.",
+                },
+                "segments": [
+                    {
+                        "seg_index": 1,
+                        "is_year_header": False,
+                        "source_raw": "אין שום ציטוט כאן",
+                        "source_nikud": "אֵין שׁוּם צִיטּוּט כָּאן",
+                        "step_he": "פתיחת המאמר",
+                    }
+                ],
                 "citations": [],
                 "parallels": [],
                 "theme_memberships": [],
@@ -299,12 +312,24 @@ class TestAssembleAndMerge(unittest.TestCase):
             ):
                 aam.upgrade_and_rebuild_global_indexes(
                     extra_audits=[],
-                    extra_topics=[("miketz-5671-01", {"term": "אור החנוכה בגלות", "facet": "ner_chanukah_and_yavan", "segs": [1], "ang": "זווית"})],
+                    extra_topics=[
+                        (
+                            "miketz-5671-01",
+                            {
+                                "term": "אור החנוכה בגלות",
+                                "facet": "ner_chanukah_and_yavan",
+                                "segs": [1],
+                                "ang": "זווית",
+                            },
+                        )
+                    ],
                 )
 
             themes_out = json.loads((data_dir / "themes.json").read_text(encoding="utf-8"))
             self.assertTrue(themes_out["themes"][0]["related_topic_ids"])
-            v2_topics = json.loads((troot / "local_db" / "authored" / "v2_topics_by_mid.json").read_text(encoding="utf-8"))
+            v2_topics = json.loads(
+                (troot / "local_db" / "authored" / "v2_topics_by_mid.json").read_text(encoding="utf-8")
+            )
             self.assertIn("miketz-5671-01", v2_topics)
 
     def test_parallel_retriever_exposes_pipeline_scripts_on_sys_path(self) -> None:

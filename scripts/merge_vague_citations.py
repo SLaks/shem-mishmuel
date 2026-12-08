@@ -168,7 +168,10 @@ def rebuild_sources_index(shard_docs: Mapping[str, Mapping[str, Any]]) -> dict[s
         hdr_he = doc["title"]["header_he"]
 
         for cit in doc.get("citations", []):
-            if cit["verification"]["status"] == "unconfirmed_marked_circle" or cit.get("source_text_available") is False:
+            if (
+                cit["verification"]["status"] == "unconfirmed_marked_circle"
+                or cit.get("source_text_available") is False
+            ):
                 continue
             s_ref = cit["sefaria_ref"]
             bk_key = match_canonical_book(s_ref, cit.get("category", ""))
@@ -248,7 +251,10 @@ def rebuild_sources_index(shard_docs: Mapping[str, Mapping[str, Any]]) -> dict[s
         if not slug_map:
             continue
         bks_sorted = sorted(
-            [(bk_slug, bk_he, bk_ord, sorted(loci.values(), key=lambda loc: loc["sort_key"])) for bk_slug, (bk_he, bk_ord, loci) in slug_map.items()],
+            [
+                (bk_slug, bk_he, bk_ord, sorted(loci.values(), key=lambda loc: loc["sort_key"]))
+                for bk_slug, (bk_he, bk_ord, loci) in slug_map.items()
+            ],
             key=lambda x: (x[2], x[1]),
         )
         built_books = [
@@ -314,7 +320,9 @@ def record_vague_run_feedback(
         if sref:
             store.record_observation("vague", "rejected_vague_refs", sref, outcome=obs, source_id=mid, run_id=run_id)
         if cue and sref:
-            store.record_observation("vague", "rejected_cue_targets", f"{cue}|{sref}", outcome=obs, source_id=mid, run_id=run_id)
+            store.record_observation(
+                "vague", "rejected_cue_targets", f"{cue}|{sref}", outcome=obs, source_id=mid, run_id=run_id
+            )
             work_pref = sref.split(",")[0].strip()
             if accepted and work_pref:
                 store.record_observation(
@@ -332,8 +340,14 @@ def record_vague_run_feedback(
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Merge blind-verified vague-reference citations non-destructively and rebuild indexes.")
-    ap.add_argument("--run-dir", required=True, help="Run directory containing vague_refs_inventory.json, vague_authored/, and vague_blind_verdicts/")
+    ap = argparse.ArgumentParser(
+        description="Merge blind-verified vague-reference citations non-destructively and rebuild indexes."
+    )
+    ap.add_argument(
+        "--run-dir",
+        required=True,
+        help="Run directory containing vague_refs_inventory.json, vague_authored/, and vague_blind_verdicts/",
+    )
     args = ap.parse_args()
 
     run_dir = Path(args.run_dir)
@@ -387,9 +401,7 @@ def main() -> int:
 
     # Load all shards; strip prior cit-vag-* idempotently ONLY within this run's scope!
     scoped_mids = (
-        set(inv_raw.get("target_maamar_ids") or [x["maamar_id"] for x in inv_raw["items"]])
-        if run_dir
-        else None
+        set(inv_raw.get("target_maamar_ids") or [x["maamar_id"] for x in inv_raw["items"]]) if run_dir else None
     )
     shard_paths: dict[str, Path] = {}
     shard_docs: dict[str, dict[str, Any]] = {}
@@ -404,7 +416,9 @@ def main() -> int:
     def _is_in_run_audit_scope(aid: str) -> bool:
         if scoped_mids is None:
             return aid.startswith(("aud-cit-vag-", "aud-canary-vag-"))
-        if aid in {f"aud-cit-{vid}" for vid in inv_by_id} or aid in {f"aud-{blind_meta[bid]['vague_id']}" for bid in canary_bids}:
+        if aid in {f"aud-cit-{vid}" for vid in inv_by_id} or aid in {
+            f"aud-{blind_meta[bid]['vague_id']}" for bid in canary_bids
+        }:
             return True
         if aid.startswith("aud-cit-vag-"):
             return any(aid.startswith(f"aud-cit-vag-{m}-") for m in scoped_mids)
@@ -414,7 +428,14 @@ def main() -> int:
     base_audits = [a for a in audits_doc["audits"] if not _is_in_run_audit_scope(a["audit_id"])]
 
     new_audits: list[dict[str, Any]] = []
-    counts = {"accepted_sefaria": 0, "accepted_girsa": 0, "rejected_blind": 0, "external_circle": 0, "external_provider_resolved": 0, "canary_rejected": 0}
+    counts = {
+        "accepted_sefaria": 0,
+        "accepted_girsa": 0,
+        "rejected_blind": 0,
+        "external_circle": 0,
+        "external_provider_resolved": 0,
+        "canary_rejected": 0,
+    }
     extra_meta_by_cid: dict[str, dict[str, Any]] = {}
     ext_matcher = esr.LocalMultiProviderMatcher()
     stack.callback(ext_matcher.close)
@@ -445,7 +466,9 @@ def main() -> int:
             ext_he = dec["external_title_he"].strip()
             sm_ref = f"{doc['provenance']['sefaria_ref']}:{seg_idx}"
             cat = "zohar_kabbalah" if ("הארי" in ext_he or 'האר"י' in ext_he) else "acharonim_chassidus"
-            u_role, _ = classify_citation_usage(len(doc["citations"]) + 1, seg_obj, anc["char_start"], anc["exact_text"])
+            u_role, _ = classify_citation_usage(
+                len(doc["citations"]) + 1, seg_obj, anc["char_start"], anc["exact_text"]
+            )
             ext_res = ext_matcher.resolve(cid, ext_he, anc["exact_text"], [ext_he], cat)
             if ext_res["resolved"]:
                 prov = ext_res["source_provider"]
@@ -474,7 +497,11 @@ def main() -> int:
                 if ext_res.get("source_url"):
                     ext_cit_entry["source_url"] = ext_res["source_url"]
                 existing_match = next(
-                    (ex for ex in doc["citations"] if ex["seg_index"] == seg_idx and ccb._should_merge_same_seg_citations(ex, ext_cit_entry)),
+                    (
+                        ex
+                        for ex in doc["citations"]
+                        if ex["seg_index"] == seg_idx and ccb._should_merge_same_seg_citations(ex, ext_cit_entry)
+                    ),
                     None,
                 )
                 if existing_match is not None:
@@ -496,7 +523,9 @@ def main() -> int:
                         "blind_inputs": {
                             "shem_mishmuel_ref": sm_ref,
                             "candidate_sefaria_ref": ext_res["sefaria_ref"],
-                            "input_payload_sha256": hashlib.sha256(f"{cid}:{ext_res['sefaria_ref']}".encode()).hexdigest(),
+                            "input_payload_sha256": hashlib.sha256(
+                                f"{cid}:{ext_res['sefaria_ref']}".encode()
+                            ).hexdigest(),
                         },
                         "deterministic_checks": {
                             "ref_exists_in_local_sefaria_db": prov == "sefaria",
@@ -567,7 +596,12 @@ def main() -> int:
             counts["external_circle"] += 1
             continue
 
-        gate(res == "sefaria_match", "merge_vague_citations", "unexpected_resolution", f"Unexpected resolution {res} on {vid}")
+        gate(
+            res == "sefaria_match",
+            "merge_vague_citations",
+            "unexpected_resolution",
+            f"Unexpected resolution {res} on {vid}",
+        )
         bid = real_bid_by_vid[vid]
         meta = blind_meta[bid]
         v = verdicts[bid]
@@ -599,7 +633,8 @@ def main() -> int:
                     "verifier_model_tier": "blind-mashgiach",
                     "independent_source_claim_he": v["independent_source_claim_he"].strip(),
                     "independent_target_claim_he": v["independent_target_claim_he"].strip(),
-                    "notes": g_note or (
+                    "notes": g_note
+                    or (
                         "Accepted by stateless context-free verifier."
                         if verd == "accepted"
                         else "Rejected by stateless context-free verifier."
@@ -655,7 +690,11 @@ def main() -> int:
             },
         }
         existing_match = next(
-            (ex for ex in doc["citations"] if ex["seg_index"] == seg_idx and ccb._should_merge_same_seg_citations(ex, new_vag_entry)),
+            (
+                ex
+                for ex in doc["citations"]
+                if ex["seg_index"] == seg_idx and ccb._should_merge_same_seg_citations(ex, new_vag_entry)
+            ),
             None,
         )
         if existing_match is not None:
@@ -709,7 +748,12 @@ def main() -> int:
         hl_changed = ch.annotate_shard_citations(doc) > 0
         if scoped_mids is None or mid in scoped_mids:
             doc["citations"].sort(
-                key=lambda c: (c["seg_index"], c["source_anchor"]["char_end"], c["source_anchor"]["char_start"], c["sefaria_ref"])
+                key=lambda c: (
+                    c["seg_index"],
+                    c["source_anchor"]["char_end"],
+                    c["source_anchor"]["char_start"],
+                    c["sefaria_ref"],
+                )
             )
             _validate_no_duplicate_citations(mid, doc["citations"])
         if scoped_mids is None or mid in scoped_mids or lic_changed or hl_changed:
@@ -739,7 +783,9 @@ def main() -> int:
     vstore.save()
     cnts = commit_summary["counts"]
     print("Merged vague citations successfully:", counts)
-    print(f"Manifest counts: deterministic={cnts['deterministic']}, blind_agent={cnts['blind_agent']}, unconfirmed_circle={cnts['unconfirmed_marked']}")
+    print(
+        f"Manifest counts: deterministic={cnts['deterministic']}, blind_agent={cnts['blind_agent']}, unconfirmed_circle={cnts['unconfirmed_marked']}"
+    )
     return 0
 
 

@@ -65,11 +65,11 @@ def resolve_spec(range_spec: str, year_bounds: tuple[int, int] | None) -> list[d
         # 1. Volume-level selector: volume:bereishis, volume:moadim, etc.
         if raw_part.lower().startswith("volume:"):
             vol_target = raw_part.split(":", 1)[1].strip().lower()
-            matched = [
-                k for k, v in NODE_CATALOG.items() if v[1] == vol_target
-            ]
+            matched = [k for k, v in NODE_CATALOG.items() if v[1] == vol_target]
             if not matched:
-                raise ValueError(f"Unknown volume '{vol_target}'. Valid: bereishis, shemos, vayikra, bamidbar, devarim, moadim")
+                raise ValueError(
+                    f"Unknown volume '{vol_target}'. Valid: bereishis, shemos, vayikra, bamidbar, devarim, moadim"
+                )
             for k in matched:
                 sec_id, vol_id, stype, ord_v, title_he, _ = NODE_CATALOG[k]
                 sig = (k, None, None, None)
@@ -114,7 +114,9 @@ def resolve_spec(range_spec: str, year_bounds: tuple[int, int] | None) -> list[d
                             "sefaria_book_ref": f"Shem MiShmuel, {k}",
                             "section_id": sec_id,
                             "volume_id": vol_id,
-                            "section_type": "arba_parshiyos" if "parshas_" in v_cfg["occasion_tag"] or v_slug == "arba-parshiyos" else stype,
+                            "section_type": "arba_parshiyos"
+                            if "parshas_" in v_cfg["occasion_tag"] or v_slug == "arba-parshiyos"
+                            else stype,
                             "order": ord_v,
                             "title_he": title_he,
                             "chapter_start": None,
@@ -141,9 +143,7 @@ def resolve_spec(range_spec: str, year_bounds: tuple[int, int] | None) -> list[d
 
         sef_key = match_sefaria_node(node_part)
         if not sef_key:
-            raise ValueError(
-                f"Could not resolve range token {raw_part!r} against Sefaria Shem MiShmuel catalog."
-            )
+            raise ValueError(f"Could not resolve range token {raw_part!r} against Sefaria Shem MiShmuel catalog.")
         sec_id, vol_id, stype, ord_v, title_he, _ = NODE_CATALOG[sef_key]
         sig = (sef_key, ch_start, ch_end, None)
         if sig not in seen_keys:

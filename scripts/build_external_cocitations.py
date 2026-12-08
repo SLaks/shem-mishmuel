@@ -56,17 +56,15 @@ _ZOHAR_DAF_RE = re.compile(
 )
 _RAMBAM_CITE_RE = re.compile(
     r'(?:רמב["״]ם|משנה\s+תורה)\s*(?:הלכות|הל["׳\'])\s+'
-    r'([\u05D0-\u05EA\"״\'׳\s]{2,26}?)\s+'
+    r"([\u05D0-\u05EA\"״\'׳\s]{2,26}?)\s+"
     r'(?:פרק\s+|פ["׳\']\s*)?([\u05D0-\u05EA]{1,2})(?:[\s,.:]+(?:הלכה\s+|ה["׳\']\s*)?([\u05D0-\u05EA]{1,2}))?'
 )
 _MISHNAH_CITE_RE = re.compile(
     r'(?:משנה\s+|תנן\s+(?:ב|פ["׳\'])?)'
-    r'([\u05D0-\u05EA\"״\'׳]{2,14})\s+'
+    r"([\u05D0-\u05EA\"״\'׳]{2,14})\s+"
     r'(?:פרק\s+|פ["׳\']\s*)?([\u05D0-\u05EA]{1,2})[\s,.:]+(?:משנה\s+|מ["׳\']\s*)?([\u05D0-\u05EA]{1,2})'
 )
-_RASHI_CITE_RE = re.compile(
-    r'(?:ברש["״]י|ורש["״]י|רש["״]י)\s+(?:על\s+|ד["״]ה\s+)?([^\.,;:\n()\[\]]{4,32})'
-)
+_RASHI_CITE_RE = re.compile(r'(?:ברש["״]י|ורש["״]י|רש["״]י)\s+(?:על\s+|ד["״]ה\s+)?([^\.,;:\n()\[\]]{4,32})')
 
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 
@@ -96,7 +94,22 @@ _SIMAN_HEADER_RE = re.compile(
 )
 
 _GEM_ONES = {"א": 1, "ב": 2, "ג": 3, "ד": 4, "ה": 5, "ו": 6, "ז": 7, "ח": 8, "ט": 9}
-_GEM_TENS = {"י": 10, "כ": 20, "ך": 20, "ל": 30, "מ": 40, "ם": 40, "נ": 50, "ן": 50, "ס": 60, "ע": 70, "פ": 80, "ף": 80, "צ": 90, "ץ": 90}
+_GEM_TENS = {
+    "י": 10,
+    "כ": 20,
+    "ך": 20,
+    "ל": 30,
+    "מ": 40,
+    "ם": 40,
+    "נ": 50,
+    "ן": 50,
+    "ס": 60,
+    "ע": 70,
+    "פ": 80,
+    "ף": 80,
+    "צ": 90,
+    "ץ": 90,
+}
 _GEM_HUNDREDS = {"ק": 100, "ר": 200, "ש": 300, "ת": 400}
 
 
@@ -148,12 +161,12 @@ def ensure_external_cocitation_tables(con: sqlite3.Connection) -> None:
             PRIMARY KEY (anchor_ref, ext_ref)
         )"""
     )
-    con.execute(
-        "CREATE INDEX IF NOT EXISTS idx_ext_cocite_anchor ON external_cocitations(anchor_ref)"
-    )
+    con.execute("CREATE INDEX IF NOT EXISTS idx_ext_cocite_anchor ON external_cocitations(anchor_ref)")
 
 
-def _build_anchor_patterns(con: sqlite3.Connection) -> tuple[
+def _build_anchor_patterns(
+    con: sqlite3.Connection,
+) -> tuple[
     dict[str, str],
     dict[str, str],
     set[str],
@@ -170,19 +183,19 @@ def _build_anchor_patterns(con: sqlite3.Connection) -> tuple[
     tanach_he_to_en.setdefault("תהילים", "Psalms")
     tanach_he_to_en.setdefault("ישעיה", "Isaiah")
     tanach_he_to_en.setdefault("ירמיה", "Jeremiah")
-    tanach_he_to_en.setdefault("שמו\"א", "I Samuel")
-    tanach_he_to_en.setdefault("שמו\"ב", "II Samuel")
-    tanach_he_to_en.setdefault("מל\"א", "I Kings")
-    tanach_he_to_en.setdefault("מל\"ב", "II Kings")
+    tanach_he_to_en.setdefault('שמו"א', "I Samuel")
+    tanach_he_to_en.setdefault('שמו"ב', "II Samuel")
+    tanach_he_to_en.setdefault('מל"א', "I Kings")
+    tanach_he_to_en.setdefault('מל"ב', "II Kings")
 
     bavli_he_to_en = {he_t: en for en, he_t in hrr.BAVLI_TRACTATES_HE.items()}
     bavli_he_to_en.setdefault("שבת", "Shabbat")
-    bavli_he_to_en.setdefault("ר\"ה", "Rosh Hashanah")
-    bavli_he_to_en.setdefault("מו\"ק", "Moed Katan")
-    bavli_he_to_en.setdefault("ב\"ק", "Bava Kamma")
-    bavli_he_to_en.setdefault("ב\"מ", "Bava Metzia")
-    bavli_he_to_en.setdefault("ב\"ב", "Bava Batra")
-    bavli_he_to_en.setdefault("ע\"ז", "Avodah Zarah")
+    bavli_he_to_en.setdefault('ר"ה', "Rosh Hashanah")
+    bavli_he_to_en.setdefault('מו"ק', "Moed Katan")
+    bavli_he_to_en.setdefault('ב"ק', "Bava Kamma")
+    bavli_he_to_en.setdefault('ב"מ', "Bava Metzia")
+    bavli_he_to_en.setdefault('ב"ב', "Bava Batra")
+    bavli_he_to_en.setdefault('ע"ז', "Avodah Zarah")
 
     existing_seg_refs = {r[0] for r in con.execute("SELECT sefaria_ref FROM segments").fetchall()}
     existing_anchors: dict[str, str] = {}
@@ -266,7 +279,9 @@ def build_all(con: sqlite3.Connection) -> dict[str, int]:
             is_dup = 0
             pref_ref = ""
             # Strict Sefaria > Dicta preference when Sefaria holds substantial coverage of the same work
-            if prov == "dicta_library" and sef_work_words.get(cwk, 0) >= max(500, 0.35 * ext_work_words.get((cwk, prov), 0)):
+            if prov == "dicta_library" and sef_work_words.get(cwk, 0) >= max(
+                500, 0.35 * ext_work_words.get((cwk, prov), 0)
+            ):
                 is_dup = 1
                 pref_ref = sef_work_rep.get(cwk, "")
             elif cwk in ext_work_best_prov:
@@ -466,10 +481,7 @@ def run_ner_cocitation_mining(
             existing_anc.setdefault(r.rsplit(":", 1)[0], r)
         existing_anc.setdefault(r, r)
 
-    done_keys = {
-        (r[0], r[1])
-        for r in con.execute("SELECT source_table, ref_key FROM ner_cocite_processed").fetchall()
-    }
+    done_keys = {(r[0], r[1]) for r in con.execute("SELECT source_table, ref_key FROM ner_cocite_processed").fetchall()}
 
     priority_streams = (
         "sochatchov_avnei_nezer",
@@ -618,7 +630,9 @@ def run_ner_cocitation_mining(
         for sp in uniq_spans:
             cands = esr.hebrew_display_to_sefaria_refs(sp)
             if not cands:
-                sp_stripped = re.sub(r"^(?:וב|וכ|ול|ומ|וש|וד|ב|כ|ל|מ|ו|ש|ד)(?=[\u05D0-\u05EA])", "", sp, count=1).strip()
+                sp_stripped = re.sub(
+                    r"^(?:וב|וכ|ול|ומ|וש|וד|ב|כ|ל|מ|ו|ש|ד)(?=[\u05D0-\u05EA])", "", sp, count=1
+                ).strip()
                 if sp_stripped and len(sp_stripped) >= 4:
                     cands = esr.hebrew_display_to_sefaria_refs(sp_stripped)
             matched_ref = ""
@@ -672,9 +686,13 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Build external_segments_meta headers/dedup and external_cocitations")
     ap.add_argument("--build", action="store_true", help="Rebuild external_segments_meta & external_cocitations")
     ap.add_argument("--with-ner", action="store_true", help="Mine citation spans with local Sefaria/berel-linker-ner")
-    ap.add_argument("--download-ner-model", action="store_true", help="Download Sefaria/berel-linker-ner into local HF cache")
+    ap.add_argument(
+        "--download-ner-model", action="store_true", help="Download Sefaria/berel-linker-ner into local HF cache"
+    )
     ap.add_argument("--limit-ner", type=int, default=3500, help="Max uncheckpointed priority passages for NER pass")
-    ap.add_argument("--stats", action="store_true", help="Print counts for external_segments_meta & external_cocitations")
+    ap.add_argument(
+        "--stats", action="store_true", help="Print counts for external_segments_meta & external_cocitations"
+    )
     args = ap.parse_args()
 
     if not any([args.build, args.with_ner, args.download_ner_model, args.stats]):
@@ -697,9 +715,13 @@ def main() -> int:
             print(json.dumps(ner_res, indent=2))
         if args.stats and not args.build and not args.with_ner:
             ensure_external_cocitation_tables(con)
-            tot_meta = con.execute("SELECT COUNT(*), COALESCE(SUM(is_duplicate), 0), COALESCE(SUM(CASE WHEN siman_header_he != '' THEN 1 ELSE 0 END), 0) FROM external_segments_meta").fetchone()
+            tot_meta = con.execute(
+                "SELECT COUNT(*), COALESCE(SUM(is_duplicate), 0), COALESCE(SUM(CASE WHEN siman_header_he != '' THEN 1 ELSE 0 END), 0) FROM external_segments_meta"
+            ).fetchone()
             tot_co = con.execute("SELECT COUNT(*) FROM external_cocitations").fetchone()[0]
-            print(f"external_segments_meta={tot_meta[0]} | duplicates={tot_meta[1]} | with_header={tot_meta[2]} | external_cocitations={tot_co}")
+            print(
+                f"external_segments_meta={tot_meta[0]} | duplicates={tot_meta[1]} | with_header={tot_meta[2]} | external_cocitations={tot_co}"
+            )
     return 0
 
 

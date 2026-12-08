@@ -50,7 +50,11 @@ class TestVerifyTitleMatchExtended(unittest.TestCase):
             ("Passover Haggadah", "Pesach Haggadah", "Pesach Haggadah"),
             ("Milchamot Hashem on Shabbat 9b", "Milchemet Hashem on Shabbat 11a", "Milchemet Hashem on Shabbat"),
             ("Ma'oz Tzur 4", "Siddur Ashkenaz, Festivals, Chanukah, Candle Lighting, Maoz Tzur 4", "Siddur Ashkenaz"),
-            ("Siddur Ashkenaz, Weekday, Shacharit, Tachanun", "Siddur Sefard, Weekday Shacharit, Tachanun", "Siddur Sefard"),
+            (
+                "Siddur Ashkenaz, Weekday, Shacharit, Tachanun",
+                "Siddur Sefard, Weekday Shacharit, Tachanun",
+                "Siddur Sefard",
+            ),
             ("Siddur Ashkenaz, Kabbalat Shabbat, Lekha Dodi", "Kabbalat Shabbat, Lekha Dodi", "Kabbalat Shabbat"),
             ("Yoreh De'ah 265", "Shulchan Arukh, Yoreh De'ah 265", "Shulchan Arukh, Yoreh De'ah"),
             ("Shemot 3:2", "Exodus 3:2", "Exodus"),
@@ -108,16 +112,34 @@ class TestFetchTanachAndPollutionPurge(unittest.TestCase):
             ftr.upsert_sqlite_segments(
                 conn,
                 [
-                    ("Zohar 2:85a", "רבי חזקיה פתח במאמר דזוהר הקדוש פתיחה", "kabbalah", "זוהר", "זוהר", "זוהר ב׳ פ״ה א׳"),
-                    ("Derishah, Yoreh Deah 265", "סימן רסה מה שכתוב בטור", "halakha", "שולחן ערוך יורה דעה", "שולחן ערוך", "דרישה"),
-                    ("Genesis 1:1", "בְּרֵאשִׁית בָּרָא אֱלֹהִים", "tanach", "בראשית", "תנ\"ך", "בראשית א׳:א׳"),
+                    (
+                        "Zohar 2:85a",
+                        "רבי חזקיה פתח במאמר דזוהר הקדוש פתיחה",
+                        "kabbalah",
+                        "זוהר",
+                        "זוהר",
+                        "זוהר ב׳ פ״ה א׳",
+                    ),
+                    (
+                        "Derishah, Yoreh Deah 265",
+                        "סימן רסה מה שכתוב בטור",
+                        "halakha",
+                        "שולחן ערוך יורה דעה",
+                        "שולחן ערוך",
+                        "דרישה",
+                    ),
+                    ("Genesis 1:1", "בְּרֵאשִׁית בָּרָא אֱלֹהִים", "tanach", "בראשית", 'תנ"ך', "בראשית א׳:א׳"),
                 ],
             )
-            conn.execute("INSERT INTO cocitations (anchor_ref, target_ref, category) VALUES ('Genesis 1:1', 'Zohar 2:85a', 'kabbalah')")
+            conn.execute(
+                "INSERT INTO cocitations (anchor_ref, target_ref, category) VALUES ('Genesis 1:1', 'Zohar 2:85a', 'kabbalah')"
+            )
             conn.execute(
                 "CREATE TABLE external_cocitations (anchor_ref TEXT NOT NULL, ext_ref TEXT NOT NULL, category TEXT NOT NULL DEFAULT '', PRIMARY KEY (anchor_ref, ext_ref))"
             )
-            conn.execute("INSERT INTO external_cocitations (anchor_ref, ext_ref, category) VALUES ('Zohar 2:85a', 'Otzaria:x#1', 'kabbalah')")
+            conn.execute(
+                "INSERT INTO external_cocitations (anchor_ref, ext_ref, category) VALUES ('Zohar 2:85a', 'Otzaria:x#1', 'kabbalah')"
+            )
             conn.commit()
 
             with mock.patch.object(ftr, "CITED_REFS_DIR", cited_dir):
@@ -178,8 +200,12 @@ class TestExternalSourceResolverUpgrades(unittest.TestCase):
         z_refs = esr.hebrew_display_to_sefaria_refs("זוהר הקדוש ח״ב דף פ״ה ע״א")
         self.assertIn("Zohar 2:85a", z_refs)
         self.assertIn("Zohar, Yitro", z_refs)
-        self.assertIn("Mikdash Melekh, RaMaZ Commentary on Zohar", esr.hebrew_display_to_sefaria_refs('פירוש הרמ"ז על הזוהר'))
-        self.assertIn("Ezra ben Solomon on Song of Songs", esr.hebrew_display_to_sefaria_refs('פירוש הרמב"ן על שיר השירים'))
+        self.assertIn(
+            "Mikdash Melekh, RaMaZ Commentary on Zohar", esr.hebrew_display_to_sefaria_refs('פירוש הרמ"ז על הזוהר')
+        )
+        self.assertIn(
+            "Ezra ben Solomon on Song of Songs", esr.hebrew_display_to_sefaria_refs('פירוש הרמב"ן על שיר השירים')
+        )
         self.assertIn("Mivchar HaPeninim", esr.hebrew_display_to_sefaria_refs("מאמר קדמונים (שאלת חכם חצי תשובה)"))
         self.assertIn("Ner Mitzvah", esr.hebrew_display_to_sefaria_refs('מהר"ל, נר מצוה'))
 
@@ -195,23 +221,44 @@ class TestExternalSourceResolverUpgrades(unittest.TestCase):
     def test_is_work_consistent_guards(self) -> None:
         # Block Alter Rebbe Likkutei Torah when Arizal Likkutei Torah is cited
         ok_bad, _ = esr.is_work_consistent(
-            'ליקוטי תורה להאריז"ל', [], "Likkutei Torah, Devarim 1:1", "ליקוטי תורה לאדמו\"ר הזקן", "chassidus", "sefaria"
+            'ליקוטי תורה להאריז"ל',
+            [],
+            "Likkutei Torah, Devarim 1:1",
+            'ליקוטי תורה לאדמו"ר הזקן',
+            "chassidus",
+            "sefaria",
         )
         self.assertFalse(ok_bad)
 
         ok_good, _ = esr.is_work_consistent(
-            'ליקוטי תורה להאריז"ל', [], "Wikisource:ספר לקוטי תורה (האר\"י)", "ספר לקוטי תורה (האר\"י)", "kabbalah", "wikisource_he"
+            'ליקוטי תורה להאריז"ל',
+            [],
+            'Wikisource:ספר לקוטי תורה (האר"י)',
+            'ספר לקוטי תורה (האר"י)',
+            "kabbalah",
+            "wikisource_he",
         )
         self.assertTrue(ok_good)
 
         # Bare "ran" substring must not match unrelated English book title
-        ok_ran_bad, _ = esr.is_work_consistent('חידושי הר"ן על שבת כ"ב ע"ב', [], "Parashat Derakhim", "פרשת דרכים", "chassidus", "sefaria")
+        ok_ran_bad, _ = esr.is_work_consistent(
+            'חידושי הר"ן על שבת כ"ב ע"ב', [], "Parashat Derakhim", "פרשת דרכים", "chassidus", "sefaria"
+        )
         self.assertFalse(ok_ran_bad)
-        ok_ran_good, _ = esr.is_work_consistent('חידושי הר"ן על שבת כ"ב ע"ב', [], "Chiddushei HaRan on Shabbat 22b:1", "חידושי הר\"ן", "rishonim", "sefaria")
+        ok_ran_good, _ = esr.is_work_consistent(
+            'חידושי הר"ן על שבת כ"ב ע"ב', [], "Chiddushei HaRan on Shabbat 22b:1", 'חידושי הר"ן', "rishonim", "sefaria"
+        )
         self.assertTrue(ok_ran_good)
 
         # Compound Ramban / Song of Songs resolves to Ezra ben Solomon via book_he
-        ok_song, _ = esr.is_work_consistent('פירוש הרמב"ן על שיר השירים', [], "Ezra ben Solomon on Song of Songs 2:7:1", "עזרא בן שלמה על שיר השירים", "tanach", "sefaria")
+        ok_song, _ = esr.is_work_consistent(
+            'פירוש הרמב"ן על שיר השירים',
+            [],
+            "Ezra ben Solomon on Song of Songs 2:7:1",
+            "עזרא בן שלמה על שיר השירים",
+            "tanach",
+            "sefaria",
+        )
         self.assertTrue(ok_song)
 
     def test_surrounding_context_assist_only_on_explicit_locus_short_anchor(self) -> None:
@@ -234,7 +281,10 @@ class TestExternalSourceResolverUpgrades(unittest.TestCase):
             )
             conn.close()
 
-            with mock.patch.object(esr, "DB_PATH", db_p), mock.patch.object(esr, "OVERRIDES_PATH", Path(tmp) / "none.json"):
+            with (
+                mock.patch.object(esr, "DB_PATH", db_p),
+                mock.patch.object(esr, "OVERRIDES_PATH", Path(tmp) / "none.json"),
+            ):
                 m = esr.LocalMultiProviderMatcher()
                 try:
                     # 1-word short anchor alone fails without context
@@ -276,10 +326,30 @@ class TestLicensesAndUnresolvedStore(unittest.TestCase):
             (cat_dir / "otzaria_catalog.json").write_text(
                 json.dumps(
                     [
-                        {"title": "ספר מJewishBooks", "path": "wikiJewishBooksToOtzaria/א.txt", "owner": "Otzaria", "branch": "main"},
-                        {"title": "ספר ויקי", "path": "wikisourceToOtzaria/ב.txt", "owner": "Otzaria", "branch": "main"},
-                        {"title": "יום ליבשה", "path": "Ben-YehudaToOtzaria/ג.txt", "owner": "Otzaria", "branch": "main"},
-                        {"title": "ספר תורת אמת", "path": "ToratEmetToOtzaria/ד.txt", "owner": "Otzaria", "branch": "main"},
+                        {
+                            "title": "ספר מJewishBooks",
+                            "path": "wikiJewishBooksToOtzaria/א.txt",
+                            "owner": "Otzaria",
+                            "branch": "main",
+                        },
+                        {
+                            "title": "ספר ויקי",
+                            "path": "wikisourceToOtzaria/ב.txt",
+                            "owner": "Otzaria",
+                            "branch": "main",
+                        },
+                        {
+                            "title": "יום ליבשה",
+                            "path": "Ben-YehudaToOtzaria/ג.txt",
+                            "owner": "Otzaria",
+                            "branch": "main",
+                        },
+                        {
+                            "title": "ספר תורת אמת",
+                            "path": "ToratEmetToOtzaria/ד.txt",
+                            "owner": "Otzaria",
+                            "branch": "main",
+                        },
                     ],
                     ensure_ascii=False,
                 ),
@@ -314,7 +384,7 @@ class TestLicensesAndUnresolvedStore(unittest.TestCase):
                     self.assertTrue(info_p.get("source_license_url", "").startswith("https://"))
 
     def test_classification_and_display_ref_en(self) -> None:
-        r_oral = uss.classify_unavailability("אבני נזר", "שמעתי מכ\"ק אבי אדומו\"ר", [], [], [])[0]
+        r_oral = uss.classify_unavailability("אבני נזר", 'שמעתי מכ"ק אבי אדומו"ר', [], [], [])[0]
         self.assertEqual(r_oral, "oral_or_family_tradition")
 
         r_gen = uss.classify_unavailability("תלמוד בבלי", "דאמרי אינשי", ["תלמוד בבלי"], [], [])[0]

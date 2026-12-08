@@ -151,9 +151,7 @@ def commit_corpus_files(
     indexes = _normalize_write_spec(
         index_writes, label="index_writes", seen_paths=seen_paths, stage=stage, log_path=log_path
     )
-    manifest = _normalize_manifest_spec(
-        manifest_write, seen_paths=seen_paths, stage=stage, log_path=log_path
-    )
+    manifest = _normalize_manifest_spec(manifest_write, seen_paths=seen_paths, stage=stage, log_path=log_path)
 
     # 1. Run all caller pre-checks before touching disk
     for idx, check_fn in enumerate(pre_checks):
@@ -304,7 +302,10 @@ def rebuild_sources_index(
         hdr_he = doc["title"]["header_he"]
 
         for cit in doc.get("citations", []):
-            if cit["verification"]["status"] == "unconfirmed_marked_circle" or cit.get("source_text_available") is False:
+            if (
+                cit["verification"]["status"] == "unconfirmed_marked_circle"
+                or cit.get("source_text_available") is False
+            ):
                 continue
             s_ref = cit["sefaria_ref"]
             bk_key = match_book_fn(s_ref, cit.get("category", ""))

@@ -81,7 +81,7 @@ EXTERNAL_PRINT_CUES: list[tuple[re.Pattern[str], str, str, str]] = [
     (re.compile(r"בס['׳]\s+פנים\s+יפות|בפנים\s+יפות"), "פנים יפות (רבי פנחס הלוי הורוויץ)", "acharonim_chassidus", ""),
     (re.compile(r"במדרש\s+רות"), "רות רבה", "midrash_aggadah", ""),
     (re.compile(r"באבודרהם"), "ספר אבודרהם", "rishonim", ""),
-    (re.compile(r"בסמ\"ג|הסמ\"ג"), "ספר מצוות גדול (סמ\"ג)", "rishonim", ""),
+    (re.compile(r"בסמ\"ג|הסמ\"ג"), 'ספר מצוות גדול (סמ"ג)', "rishonim", ""),
 ]
 
 STOPWORDS = set(STOPWORDS_HE) | {"בו", "בה", "לו", "לה", "לפי", "ענין", "דבר", "אמר", "כתוב", "כתיב", "הנה", "נראה"}
@@ -107,30 +107,41 @@ def extract_rashei_tevos(raw: str) -> list[dict[str, Any]]:
     return rtr.extract_rashei_tevos(raw)
 
 
-def parse_year_and_occasion(seg1: str, active_year: tuple[str, int], section_id: str, section_type: str) -> tuple[tuple[str, int], dict[str, Any]]:
+def parse_year_and_occasion(
+    seg1: str, active_year: tuple[str, int], section_id: str, section_type: str
+) -> tuple[tuple[str, int], dict[str, Any]]:
     yr_he, yr_num = active_year
     for k_he, k_num in YEAR_MAP.items():
         if k_he in seg1 or k_he.replace('"', "״") in seg1:
             yr_he, yr_num = k_he, k_num
             break
 
-    tags = [f"parshas_{section_id.replace('-', '_')}" if section_type == "parsha" else f"moed_{section_id.replace('-', '_')}"]
+    tags = [
+        f"parshas_{section_id.replace('-', '_')}"
+        if section_type == "parsha"
+        else f"moed_{section_id.replace('-', '_')}"
+    ]
     if "שבת חנוכה" in seg1 or (section_id == "vayeshev" and "חנוכה" in seg1):
         tags.append("shabbos_chanukah")
-    if "ר\"ח טבת" in seg1 or "ראש חודש טבת" in seg1:
+    if 'ר"ח טבת' in seg1 or "ראש חודש טבת" in seg1:
         tags.append("rosh_chodesh_tevet")
     if "זאת חנוכה" in seg1:
         tags.append("zot_chanukah")
-    if "מוצש\"ק" in seg1 or "למוצש\"ק" in seg1:
+    if 'מוצש"ק' in seg1 or 'למוצש"ק' in seg1:
         tags.append("motzaei_shabbos")
-    if "עש\"ק" in seg1 or "ערב שבת" in seg1:
+    if 'עש"ק' in seg1 or "ערב שבת" in seg1:
         tags.append("erev_shabbos")
     if "מילה" in seg1:
         tags.append("brit_milah")
     for d_idx, d_let in enumerate(["א", "ב", "ג", "ד", "ה", "ו", "ז", "ח"], 1):
         if re.search(rf"ליל\s+{d_let}['׳]", seg1):
             tags.append(f"ner_{d_idx}_chanukah")
-    for ap_he, ap_tag in [("שקלים", "parshas_shekalim"), ("זכור", "parshas_zachor"), ("פרה", "parshas_parah"), ("החודש", "parshas_hachodesh")]:
+    for ap_he, ap_tag in [
+        ("שקלים", "parshas_shekalim"),
+        ("זכור", "parshas_zachor"),
+        ("פרה", "parshas_parah"),
+        ("החודש", "parshas_hachodesh"),
+    ]:
         if re.search(rf"(?:פרשת|שבת|פ')\s*{ap_he}", seg1):
             tags.append("arba_parshiyos")
             tags.append(ap_tag)
@@ -205,7 +216,13 @@ def ensure_sqlite_updated() -> None:
         new_edges: list[tuple[str, str, str]] = []
 
         def _queue_seg(tref: str, he_txt: str, cat: str, idx_title: str, he_ref_hint: str = "") -> None:
-            if not tref or not he_txt or tref in existing_refs or tref.startswith("Shem MiShmuel") or hrr.is_non_classical_ref(tref):
+            if (
+                not tref
+                or not he_txt
+                or tref in existing_refs
+                or tref.startswith("Shem MiShmuel")
+                or hrr.is_non_classical_ref(tref)
+            ):
                 return
             cons = norm_cons(he_txt)
             if not cons:
@@ -227,12 +244,14 @@ def ensure_sqlite_updated() -> None:
                     cat_norm = "chassidus_acharonim"
             else:
                 corp_id, _slug, sefer_he, _ord = hrr.resolve_book_meta(tref, cat or idx_title)
-                author_he = "חז\"ל / מפרשים"
+                author_he = 'חז"ל / מפרשים'
                 cat_norm = corp_id
                 stream = "kabbalah_rishonim"
                 stream_he = "מקורות"
             url = f"https://www.sefaria.org/{tref.replace(' ', '_').replace(':', '.')}"
-            new_segs.append((tref, url, sefer_he, author_he, cat_norm, stream, stream_he, he_txt, cons, len(cons.split()), he_ref))
+            new_segs.append(
+                (tref, url, sefer_he, author_he, cat_norm, stream, stream_he, he_txt, cons, len(cons.split()), he_ref)
+            )
             new_he_refs.append((tref, he_ref))
 
         for cf in sorted(COCITE_DIR.glob("cocite_*.json")):
@@ -252,7 +271,9 @@ def ensure_sqlite_updated() -> None:
                 cat = it.get("category") or "Chasidut"
                 if tref and aref and not hrr.is_non_classical_ref(tref):
                     new_edges.append((aref, tref, cat))
-                _queue_seg(tref, he_txt, cat, it.get("index_title") or "", it.get("sourceHeRef") or it.get("heRef") or "")
+                _queue_seg(
+                    tref, he_txt, cat, it.get("index_title") or "", it.get("sourceHeRef") or it.get("heRef") or ""
+                )
 
         for lf in sorted(RAW_DIR.glob("shem_mishmuel_*_links.json")):
             try:
@@ -273,6 +294,7 @@ def ensure_sqlite_updated() -> None:
 
         vague_texts_dir = RAW_DIR / "vague_sources" / "texts"
         if vague_texts_dir.exists():
+
             def _flatten_vague_doc(val: Any, ref: str, href: str, cat: str, idx_title: str) -> None:
                 if isinstance(val, str):
                     txt_clean = clean_html(val)
@@ -312,11 +334,7 @@ def ensure_sqlite_updated() -> None:
                 new_segs,
             )
             conn.executemany("INSERT OR IGNORE INTO seg_he_refs VALUES (?,?)", new_he_refs)
-            new_fts_rows = [
-                (r[0], r[8], make_4grams(r[8]))
-                for r in new_segs
-                if r[0] not in existing_fts_refs
-            ]
+            new_fts_rows = [(r[0], r[8], make_4grams(r[8])) for r in new_segs if r[0] not in existing_fts_refs]
             if new_fts_rows:
                 conn.executemany(
                     "INSERT INTO segments_fts(sefaria_ref, he_consonants, shingles_4gram) VALUES (?,?,?)",
@@ -414,17 +432,16 @@ def _build_lean_author_item(pkt: dict[str, Any], max_item_bytes: int = 43_500) -
 
     # Progressive trim 3: replace indexed toks with raw txt if still oversized
     raw_by_s = {s["seg_index"]: s["source_raw"] for s in pkt["segments"]}
-    item["segs"] = [
-        {"s": seg["s"], "txt": raw_by_s[seg["s"]]} if "toks" in seg else seg
-        for seg in segs_payload
-    ]
+    item["segs"] = [{"s": seg["s"], "txt": raw_by_s[seg["s"]]} if "toks" in seg else seg for seg in segs_payload]
     return item
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Build SQLite hybrid index & compact <=38KB authoring batches")
     ap.add_argument("--plan", required=True, help="Path to range_plan.json")
-    ap.add_argument("--repack-only", action="store_true", help="Repack author_batches from existing deterministic_packets.json")
+    ap.add_argument(
+        "--repack-only", action="store_true", help="Repack author_batches from existing deterministic_packets.json"
+    )
     args = ap.parse_args()
 
     plan_path = Path(args.plan)
@@ -552,9 +569,7 @@ def _build_packets_with_conn(conn: sqlite3.Connection, plan: dict[str, Any], run
     full_packets: list[dict[str, Any]] = []
     split_units_path = run_dir / "split_units.json"
     split_units = (
-        json.loads(split_units_path.read_text(encoding="utf-8")).get("units", [])
-        if split_units_path.exists()
-        else []
+        json.loads(split_units_path.read_text(encoding="utf-8")).get("units", []) if split_units_path.exists() else []
     )
 
     # Helper to load cached links by chapter for a section
@@ -597,7 +612,11 @@ def _build_packets_with_conn(conn: sqlite3.Connection, plan: dict[str, Any], run
         for lk in links_list:
             sref = lk.get("ref") or ""
             cat_raw = lk.get("category") or ""
-            if not sref or hrr.is_non_classical_ref(sref) or cat_raw not in ("Tanakh", "Talmud", "Midrash", "Kabbalah", "Commentary"):
+            if (
+                not sref
+                or hrr.is_non_classical_ref(sref)
+                or cat_raw not in ("Tanakh", "Talmud", "Midrash", "Kabbalah", "Commentary")
+            ):
                 continue
             aref_sm = lk.get("anchorRef") or ""
             m_seg = re.search(r":(\d+)$", aref_sm)
@@ -620,23 +639,28 @@ def _build_packets_with_conn(conn: sqlite3.Connection, plan: dict[str, Any], run
             if z_res is None:
                 continue
             cat_map = {
-                "Tanakh": "tanach", "Talmud": "bavli", "Midrash": "midrash_aggadah",
-                "Kabbalah": "zohar_kabbalah", "Commentary": "rishonim",
+                "Tanakh": "tanach",
+                "Talmud": "bavli",
+                "Midrash": "midrash_aggadah",
+                "Kabbalah": "zohar_kabbalah",
+                "Commentary": "rishonim",
             }
             cited_anchors_for_iaf.append(sref)
             cit_cat = hrr.citation_category_for_ref(sref, cat_map.get(cat_raw, "rishonim"))
             disp_he = hrr.resolve_hebrew_ref(sref, flatten_he(lk.get("sourceHeRef") or lk.get("heRef") or ""))
-            cand_cits.append({
-                "seg_index": s_idx,
-                "source_anchor": {"char_start": z_res[0], "char_end": z_res[1], "exact_text": z_res[2]},
-                "category": cit_cat,
-                "display_ref_he": disp_he,
-                "sefaria_ref": sref,
-                "sefaria_url": f"https://www.sefaria.org/{sref.replace(' ', '_').replace(':', '.')}",
-                "canonical_excerpt_he": he_exc[:360],
-                "ngram_overlap": z_res[3],
-                "unconfirmed_external": False,
-            })
+            cand_cits.append(
+                {
+                    "seg_index": s_idx,
+                    "source_anchor": {"char_start": z_res[0], "char_end": z_res[1], "exact_text": z_res[2]},
+                    "category": cit_cat,
+                    "display_ref_he": disp_he,
+                    "sefaria_ref": sref,
+                    "sefaria_url": f"https://www.sefaria.org/{sref.replace(' ', '_').replace(':', '.')}",
+                    "canonical_excerpt_he": he_exc[:360],
+                    "ngram_overlap": z_res[3],
+                    "unconfirmed_external": False,
+                }
+            )
 
         for bseg in built_segs:
             if bseg.get("is_year_header"):
@@ -652,17 +676,19 @@ def _build_packets_with_conn(conn: sqlite3.Connection, plan: dict[str, Any], run
                 cited_anchors_for_iaf.append(r_sref)
                 row_he_ref = conn.execute("SELECT he_ref FROM segments WHERE sefaria_ref=?", (r_sref,)).fetchone()
                 r_he_ref = row_he_ref[0] if row_he_ref else ""
-                cand_cits.append({
-                    "seg_index": s_idx,
-                    "source_anchor": {"char_start": fh["cs"], "char_end": fh["ce"], "exact_text": fh["exact_text"]},
-                    "category": fh["category"],
-                    "display_ref_he": format_he_ref(r_sref, r_he_ref),
-                    "sefaria_ref": r_sref,
-                    "sefaria_url": f"https://www.sefaria.org/{r_sref.replace(' ', '_').replace(':', '.')}",
-                    "canonical_excerpt_he": fh["he_excerpt"][:360],
-                    "ngram_overlap": fh["overlap"],
-                    "unconfirmed_external": False,
-                })
+                cand_cits.append(
+                    {
+                        "seg_index": s_idx,
+                        "source_anchor": {"char_start": fh["cs"], "char_end": fh["ce"], "exact_text": fh["exact_text"]},
+                        "category": fh["category"],
+                        "display_ref_he": format_he_ref(r_sref, r_he_ref),
+                        "sefaria_ref": r_sref,
+                        "sefaria_url": f"https://www.sefaria.org/{r_sref.replace(' ', '_').replace(':', '.')}",
+                        "canonical_excerpt_he": fh["he_excerpt"][:360],
+                        "ngram_overlap": fh["overlap"],
+                        "unconfirmed_external": False,
+                    }
+                )
 
         for bseg in built_segs:
             if bseg.get("is_year_header"):
@@ -673,19 +699,25 @@ def _build_packets_with_conn(conn: sqlite3.Connection, plan: dict[str, Any], run
                 m_ext = pat.search(s_raw)
                 if m_ext and (s_idx, disp_he) not in seen_cit_refs:
                     seen_cit_refs.add((s_idx, disp_he))
-                    cand_cits.append({
-                        "seg_index": s_idx,
-                        "source_anchor": {"char_start": m_ext.start(), "char_end": m_ext.end(), "exact_text": m_ext.group(0)},
-                        "category": cat_code,
-                        "display_ref_he": disp_he,
-                        "sefaria_ref": f"External:{disp_he}",
-                        "sefaria_url": "",
-                        "canonical_excerpt_he": "",
-                        "ngram_overlap": 0.0,
-                        "unconfirmed_external": True,
-                        "source_text_available": False,
-                        "source_provider": "unavailable",
-                    })
+                    cand_cits.append(
+                        {
+                            "seg_index": s_idx,
+                            "source_anchor": {
+                                "char_start": m_ext.start(),
+                                "char_end": m_ext.end(),
+                                "exact_text": m_ext.group(0),
+                            },
+                            "category": cat_code,
+                            "display_ref_he": disp_he,
+                            "sefaria_ref": f"External:{disp_he}",
+                            "sefaria_url": "",
+                            "canonical_excerpt_he": "",
+                            "ngram_overlap": 0.0,
+                            "unconfirmed_external": True,
+                            "source_text_available": False,
+                            "source_provider": "unavailable",
+                        }
+                    )
         return cand_cits, cited_anchors_for_iaf
 
     def _fallback_tfidf_parallels(
@@ -731,19 +763,21 @@ def _build_packets_with_conn(conn: sqlite3.Connection, plan: dict[str, Any], run
             selected_trefs.add(tref)
             seen_books.add(sefer_he)
             seen_streams.add(stream)
-            cand_pars.append({
-                "cand_id": f"tf-{len(cand_pars) + 1:02d}",
-                "sefaria_ref": tref,
-                "sefaria_url": f"https://www.sefaria.org/{tref.replace(' ', '_').replace(':', '.')}",
-                "sefer_he": sefer_he,
-                "author_he": author_he,
-                "intellectual_stream": stream,
-                "stream_label_he": stream_he,
-                "display_ref_he": disp_he,
-                "seg_index": 2 if len(built_segs) > 1 else 1,
-                "target_excerpt_he": he_raw_t[:420],
-                "hybrid_score": round(sc_val, 4),
-            })
+            cand_pars.append(
+                {
+                    "cand_id": f"tf-{len(cand_pars) + 1:02d}",
+                    "sefaria_ref": tref,
+                    "sefaria_url": f"https://www.sefaria.org/{tref.replace(' ', '_').replace(':', '.')}",
+                    "sefer_he": sefer_he,
+                    "author_he": author_he,
+                    "intellectual_stream": stream,
+                    "stream_label_he": stream_he,
+                    "display_ref_he": disp_he,
+                    "seg_index": 2 if len(built_segs) > 1 else 1,
+                    "target_excerpt_he": he_raw_t[:420],
+                    "hybrid_score": round(sc_val, 4),
+                }
+            )
             return True
 
         for sc_val, tref in scored_pars:
@@ -786,145 +820,154 @@ def _build_packets_with_conn(conn: sqlite3.Connection, plan: dict[str, Any], run
             dh_he = " ".join(first_body["raw"].split()[:10])[:68]
             raw_list = [s["raw"] for s in u["segments"]]
             maamar_cons = norm_cons(" ".join(raw_list))
-            full_packets.append({
-                "maamar_id": u["maamar_id"],
-                "volume_id": u["volume_id"],
-                "section_id": sec_id,
-                "section_type": u["section_type"],
-                "section_title_he": u["section_title_he"],
-                "section_order": u["section_order"],
-                "sefaria_book_ref": u["sefaria_book_ref"],
-                "sequence_in_year": u["sequence_in_year"],
-                "year": u["year"],
-                "occasion": u["occasion"],
-                "dibur_hamatchil_he": dh_he,
-                "sefaria_ref": u["sefaria_ref"],
-                "sefaria_url": u["sefaria_url"],
-                "source_chapter_ref": u["source_chapter_ref"],
-                "maamar_index_in_chapter": u["maamar_index_in_chapter"],
-                "chapter_maamar_count": u["chapter_maamar_count"],
-                "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
-                "word_count": len(maamar_cons.split()),
-                "segments": built_segs,
-                "candidate_citations": cand_cits,
-                "candidate_parallels": _fallback_tfidf_parallels(raw_list, cited_iaf, built_segs),
-            })
-            wd_pkts.end_item(mid_u, extra=f"cits={len(cand_cits)}")
-    else:
-      for tgt in plan["targets"]:
-        sec_id = tgt["section_id"]
-        sec_slug = safe_slug(sec_id)
-        links_by_ch = _load_section_links(sec_slug)
-
-        # Load chapters from either section-level cache (`shem_mishmuel_<sec>_text.json` + `_nikud.json`)
-        # or per-chapter `nakdan_<sec>_<ch>.json` files!
-        chapters_loaded: list[dict[str, Any]] = []
-        per_ch_files = sorted(NAKDAN_DIR.glob(f"nakdan_{sec_slug}_*.json"))
-        sec_text_file = RAW_DIR / f"shem_mishmuel_{sec_slug}_text.json"
-        sec_nikud_file = NAKDAN_DIR / f"shem_mishmuel_{sec_slug}_nikud.json"
-
-        if per_ch_files:
-            chapters_loaded = [json.loads(nf.read_text(encoding="utf-8")) for nf in per_ch_files]
-        elif sec_text_file.exists() and sec_nikud_file.exists():
-            t_json = json.loads(sec_text_file.read_text(encoding="utf-8"))
-            he_chs = t_json.get("he") or []
-            if he_chs and isinstance(he_chs[0], str):
-                he_chs = [he_chs]
-            nk_chs = json.loads(sec_nikud_file.read_text(encoding="utf-8"))
-            for c_idx, raw_list in enumerate(he_chs, 1):
-                nk_list = nk_chs[c_idx - 1] if c_idx <= len(nk_chs) else raw_list
-                chapters_loaded.append(
-                    {
-                        "chapter": c_idx,
-                        "sefaria_ref": f"{tgt['sefaria_book_ref']} {c_idx}",
-                        "raw": [flatten_he(s) for s in raw_list],
-                        "nikud": [flatten_he(s) for s in nk_list],
-                    }
-                )
-
-        active_year = ('תרע"א', 5671)
-        seq_by_year: Counter[int] = Counter()
-        hdr_filter = re.compile(tgt["header_filter_regex"]) if tgt.get("header_filter_regex") else None
-
-        for nd in chapters_loaded:
-            ch_num = int(nd["chapter"])
-            if tgt.get("chapter_start") and ch_num < tgt["chapter_start"]:
-                continue
-            if tgt.get("chapter_end") and ch_num > tgt["chapter_end"]:
-                continue
-
-            raw_segs: list[str] = nd["raw"]
-            nikud_segs: list[str] = nd["nikud"]
-            if not raw_segs:
-                continue
-
-            active_year, occ = parse_year_and_occasion(raw_segs[0], active_year, sec_id, tgt["section_type"])
-            yr_he, yr_num = active_year
-
-            # Apply virtual occasion filter (e.g. Arba Parshiyos) AFTER updating active_year!
-            if hdr_filter and not (hdr_filter.search(raw_segs[0]) or (len(raw_segs) > 1 and hdr_filter.search(raw_segs[1][:120]))):
-                continue
-            if tgt.get("virtual_occasion_tag") and tgt["virtual_occasion_tag"] not in occ["tags"]:
-                occ["tags"].append(tgt["virtual_occasion_tag"])
-
-            if tgt.get("year_min") and yr_num < tgt["year_min"]:
-                continue
-            if tgt.get("year_max") and yr_num > tgt["year_max"]:
-                continue
-
-            seq_by_year[yr_num] += 1
-            seq = seq_by_year[yr_num]
-            mid = f"{sec_id}-{yr_num}-{seq:02d}"
-            era_code, era_he = era_for_year(yr_num)
-
-            dh_seg = raw_segs[1] if len(raw_segs) > 1 and len(raw_segs[0]) < 45 else raw_segs[0]
-            dh_he = " ".join(dh_seg.split()[:10])[:68]
-
-            built_segs = []
-            padded_nikud = [
-                nikud_segs[idx_seg] if idx_seg < len(nikud_segs) else r_txt
-                for idx_seg, r_txt in enumerate(raw_segs)
-            ]
-            for s_i, (r_txt, n_txt) in enumerate(zip(raw_segs, padded_nikud, strict=True), 1):
-                built_segs.append(
-                    {
-                        "seg_index": s_i,
-                        "sefaria_segment_ref": f"{nd['sefaria_ref']}:{s_i}",
-                        "source_raw": r_txt,
-                        "source_nikud": n_txt,
-                        "is_year_header": (s_i == 1 and len(r_txt.strip()) < 45 and len(raw_segs) >= 2),
-                        "rashei_tevos": extract_rashei_tevos(r_txt),
-                    }
-                )
-
-            cand_cits, cited_anchors_for_iaf = _extract_unit_citations(
-                built_segs, links_by_ch.get(str(ch_num), []), orig_seg_to_new=None
-            )
-            maamar_cons = norm_cons(" ".join(raw_segs))
-            cand_pars = _fallback_tfidf_parallels(raw_segs, cited_anchors_for_iaf, built_segs)
-
             full_packets.append(
                 {
-                    "maamar_id": mid,
-                    "volume_id": tgt["volume_id"],
+                    "maamar_id": u["maamar_id"],
+                    "volume_id": u["volume_id"],
                     "section_id": sec_id,
-                    "section_type": tgt["section_type"],
-                    "section_title_he": tgt["title_he"],
-                    "section_order": tgt["order"],
-                    "sefaria_book_ref": tgt["sefaria_book_ref"],
-                    "sequence_in_year": seq,
-                    "year": {"hebrew": yr_he, "numeric": yr_num, "historical_era": era_code, "era_label_he": era_he},
-                    "occasion": occ,
+                    "section_type": u["section_type"],
+                    "section_title_he": u["section_title_he"],
+                    "section_order": u["section_order"],
+                    "sefaria_book_ref": u["sefaria_book_ref"],
+                    "sequence_in_year": u["sequence_in_year"],
+                    "year": u["year"],
+                    "occasion": u["occasion"],
                     "dibur_hamatchil_he": dh_he,
-                    "sefaria_ref": nd["sefaria_ref"],
-                    "sefaria_url": f"https://www.sefaria.org/{nd['sefaria_ref'].replace(' ', '_')}",
+                    "sefaria_ref": u["sefaria_ref"],
+                    "sefaria_url": u["sefaria_url"],
+                    "source_chapter_ref": u["source_chapter_ref"],
+                    "maamar_index_in_chapter": u["maamar_index_in_chapter"],
+                    "chapter_maamar_count": u["chapter_maamar_count"],
                     "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
                     "word_count": len(maamar_cons.split()),
                     "segments": built_segs,
                     "candidate_citations": cand_cits,
-                    "candidate_parallels": cand_pars,
+                    "candidate_parallels": _fallback_tfidf_parallels(raw_list, cited_iaf, built_segs),
                 }
             )
+            wd_pkts.end_item(mid_u, extra=f"cits={len(cand_cits)}")
+    else:
+        for tgt in plan["targets"]:
+            sec_id = tgt["section_id"]
+            sec_slug = safe_slug(sec_id)
+            links_by_ch = _load_section_links(sec_slug)
+
+            # Load chapters from either section-level cache (`shem_mishmuel_<sec>_text.json` + `_nikud.json`)
+            # or per-chapter `nakdan_<sec>_<ch>.json` files!
+            chapters_loaded: list[dict[str, Any]] = []
+            per_ch_files = sorted(NAKDAN_DIR.glob(f"nakdan_{sec_slug}_*.json"))
+            sec_text_file = RAW_DIR / f"shem_mishmuel_{sec_slug}_text.json"
+            sec_nikud_file = NAKDAN_DIR / f"shem_mishmuel_{sec_slug}_nikud.json"
+
+            if per_ch_files:
+                chapters_loaded = [json.loads(nf.read_text(encoding="utf-8")) for nf in per_ch_files]
+            elif sec_text_file.exists() and sec_nikud_file.exists():
+                t_json = json.loads(sec_text_file.read_text(encoding="utf-8"))
+                he_chs = t_json.get("he") or []
+                if he_chs and isinstance(he_chs[0], str):
+                    he_chs = [he_chs]
+                nk_chs = json.loads(sec_nikud_file.read_text(encoding="utf-8"))
+                for c_idx, raw_list in enumerate(he_chs, 1):
+                    nk_list = nk_chs[c_idx - 1] if c_idx <= len(nk_chs) else raw_list
+                    chapters_loaded.append(
+                        {
+                            "chapter": c_idx,
+                            "sefaria_ref": f"{tgt['sefaria_book_ref']} {c_idx}",
+                            "raw": [flatten_he(s) for s in raw_list],
+                            "nikud": [flatten_he(s) for s in nk_list],
+                        }
+                    )
+
+            active_year = ('תרע"א', 5671)
+            seq_by_year: Counter[int] = Counter()
+            hdr_filter = re.compile(tgt["header_filter_regex"]) if tgt.get("header_filter_regex") else None
+
+            for nd in chapters_loaded:
+                ch_num = int(nd["chapter"])
+                if tgt.get("chapter_start") and ch_num < tgt["chapter_start"]:
+                    continue
+                if tgt.get("chapter_end") and ch_num > tgt["chapter_end"]:
+                    continue
+
+                raw_segs: list[str] = nd["raw"]
+                nikud_segs: list[str] = nd["nikud"]
+                if not raw_segs:
+                    continue
+
+                active_year, occ = parse_year_and_occasion(raw_segs[0], active_year, sec_id, tgt["section_type"])
+                yr_he, yr_num = active_year
+
+                # Apply virtual occasion filter (e.g. Arba Parshiyos) AFTER updating active_year!
+                if hdr_filter and not (
+                    hdr_filter.search(raw_segs[0]) or (len(raw_segs) > 1 and hdr_filter.search(raw_segs[1][:120]))
+                ):
+                    continue
+                if tgt.get("virtual_occasion_tag") and tgt["virtual_occasion_tag"] not in occ["tags"]:
+                    occ["tags"].append(tgt["virtual_occasion_tag"])
+
+                if tgt.get("year_min") and yr_num < tgt["year_min"]:
+                    continue
+                if tgt.get("year_max") and yr_num > tgt["year_max"]:
+                    continue
+
+                seq_by_year[yr_num] += 1
+                seq = seq_by_year[yr_num]
+                mid = f"{sec_id}-{yr_num}-{seq:02d}"
+                era_code, era_he = era_for_year(yr_num)
+
+                dh_seg = raw_segs[1] if len(raw_segs) > 1 and len(raw_segs[0]) < 45 else raw_segs[0]
+                dh_he = " ".join(dh_seg.split()[:10])[:68]
+
+                built_segs = []
+                padded_nikud = [
+                    nikud_segs[idx_seg] if idx_seg < len(nikud_segs) else r_txt
+                    for idx_seg, r_txt in enumerate(raw_segs)
+                ]
+                for s_i, (r_txt, n_txt) in enumerate(zip(raw_segs, padded_nikud, strict=True), 1):
+                    built_segs.append(
+                        {
+                            "seg_index": s_i,
+                            "sefaria_segment_ref": f"{nd['sefaria_ref']}:{s_i}",
+                            "source_raw": r_txt,
+                            "source_nikud": n_txt,
+                            "is_year_header": (s_i == 1 and len(r_txt.strip()) < 45 and len(raw_segs) >= 2),
+                            "rashei_tevos": extract_rashei_tevos(r_txt),
+                        }
+                    )
+
+                cand_cits, cited_anchors_for_iaf = _extract_unit_citations(
+                    built_segs, links_by_ch.get(str(ch_num), []), orig_seg_to_new=None
+                )
+                maamar_cons = norm_cons(" ".join(raw_segs))
+                cand_pars = _fallback_tfidf_parallels(raw_segs, cited_anchors_for_iaf, built_segs)
+
+                full_packets.append(
+                    {
+                        "maamar_id": mid,
+                        "volume_id": tgt["volume_id"],
+                        "section_id": sec_id,
+                        "section_type": tgt["section_type"],
+                        "section_title_he": tgt["title_he"],
+                        "section_order": tgt["order"],
+                        "sefaria_book_ref": tgt["sefaria_book_ref"],
+                        "sequence_in_year": seq,
+                        "year": {
+                            "hebrew": yr_he,
+                            "numeric": yr_num,
+                            "historical_era": era_code,
+                            "era_label_he": era_he,
+                        },
+                        "occasion": occ,
+                        "dibur_hamatchil_he": dh_he,
+                        "sefaria_ref": nd["sefaria_ref"],
+                        "sefaria_url": f"https://www.sefaria.org/{nd['sefaria_ref'].replace(' ', '_')}",
+                        "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+                        "word_count": len(maamar_cons.split()),
+                        "segments": built_segs,
+                        "candidate_citations": cand_cits,
+                        "candidate_parallels": cand_pars,
+                    }
+                )
 
     return full_packets
 

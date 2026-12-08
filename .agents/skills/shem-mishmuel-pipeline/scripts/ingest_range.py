@@ -52,9 +52,19 @@ NIKUD_RE = ht.DIACRITICS_RE
 HTML_TAG_RE = ht.HTML_TAG_RE
 
 GERESH_HINTS = {
-    "הי'": "היה", "והי'": "והיה", "שהי'": "שהיה", "יהי'": "יהיה", "שיהי'": "שיהיה",
-    "בחי'": "בחינת", "ובחי'": "ובחינת", "ראוי'": "ראויה", "עלי'": "עליה",
-    "אלי'": "אליה", "עשי'": "עשיה", "הוי'": "הויה", "ברי'": "בריאה",
+    "הי'": "היה",
+    "והי'": "והיה",
+    "שהי'": "שהיה",
+    "יהי'": "יהיה",
+    "שיהי'": "שיהיה",
+    "בחי'": "בחינת",
+    "ובחי'": "ובחינת",
+    "ראוי'": "ראויה",
+    "עלי'": "עליה",
+    "אלי'": "אליה",
+    "עשי'": "עשיה",
+    "הוי'": "הויה",
+    "ברי'": "בריאה",
 }
 
 
@@ -203,7 +213,9 @@ def ingest_node(target: dict[str, Any]) -> dict[str, int]:
 
     failed_nakdan_segs = 0
     for ch_num in range(ch_start, ch_end + 1):
-        ch_ref = f"{book_ref} {ch_num}" if len(he_chapters) > 1 or target["sefaria_node"] != "Introduction" else book_ref
+        ch_ref = (
+            f"{book_ref} {ch_num}" if len(he_chapters) > 1 or target["sefaria_node"] != "Introduction" else book_ref
+        )
         nak_file = NAKDAN_DIR / f"nakdan_{sec_slug}_{ch_num:03d}.json"
         if nak_file.exists():
             cached_nk = json.loads(nak_file.read_text(encoding="utf-8"))
@@ -249,7 +261,7 @@ def ingest_node(target: dict[str, Any]) -> dict[str, int]:
             try:
                 all_lks = http_get_json(f"{SEFARIA_API}/links/{urllib.parse.quote(aref)}?with_text=1")
                 kept = []
-                for x in (all_lks if isinstance(all_lks, list) else []):
+                for x in all_lks if isinstance(all_lks, list) else []:
                     if not isinstance(x, dict) or not x.get("he"):
                         continue
                     tref = x.get("ref") or ""

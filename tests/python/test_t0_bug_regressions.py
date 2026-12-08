@@ -39,7 +39,7 @@ def _make_schema_shard(
     yr_he: str = 'תרע"ה',
     yr_num: int = 5675,
     header_he: str = 'לשנת תרע"ה',
-    seg_raw: str = 'וישב יעקב בארץ מגורי אביו משל למלך שבנו הרחיק ללכת ועל נגיד עוד ענין גדול.',
+    seg_raw: str = "וישב יעקב בארץ מגורי אביו משל למלך שבנו הרחיק ללכת ועל נגיד עוד ענין גדול.",
 ) -> dict:
     """Build a minimal maamar shard strictly conforming to `schema/maamar.schema.json`."""
     raw = seg_raw
@@ -72,7 +72,7 @@ def _make_schema_shard(
             "category": "rishonim",
             "citation_mode": "paraphrase",
             "usage_role": "proof_text",
-            "display_ref_he": "רמב\"ם הלכות שבת א׳:א׳",
+            "display_ref_he": 'רמב"ם הלכות שבת א׳:א׳',
             "sefaria_ref": "Mishneh Torah, Sabbath 1:1",
             "sefaria_url": "https://www.sefaria.org/Mishneh_Torah%2C_Sabbath.1.1",
             "canonical_excerpt_he": "שביתת עשור מלאכה היא מצוות עשה.",
@@ -340,11 +340,15 @@ class TestValidateDataAndBatchRegressions(unittest.TestCase):
         self.assertEqual(vb.VALIDATORS["rtbatch"], (vb.validate_rtbatch, "items"))
 
         in_cb = [{"id": "m1", "segs": [{"s": 1, "wc": 3}]}]
-        out_cb_ok = [{"id": "m1", "segs": [{"s": 1, "cits": [{"w": [0, 1], "sref": "Genesis 1:1", "m": "direct_quote"}]}]}]
+        out_cb_ok = [
+            {"id": "m1", "segs": [{"s": 1, "cits": [{"w": [0, 1], "sref": "Genesis 1:1", "m": "direct_quote"}]}]}
+        ]
         n_cb, errs_cb, _ = vb.validate_cbatch(in_cb, out_cb_ok)
         self.assertEqual((n_cb, errs_cb), (1, []))
 
-        out_cb_bad = [{"id": "m1", "segs": [{"s": 1, "cits": [{"w": [0, 1], "sref": "Genesis 1:1", "m": "explicit_verbatim"}]}]}]
+        out_cb_bad = [
+            {"id": "m1", "segs": [{"s": 1, "cits": [{"w": [0, 1], "sref": "Genesis 1:1", "m": "explicit_verbatim"}]}]}
+        ]
         _, errs_cb_bad, _ = vb.validate_cbatch(in_cb, out_cb_bad)
         self.assertTrue(any("invalid mode" in e for e in errs_cb_bad))
 
@@ -358,7 +362,9 @@ class TestCollectBlindAndSplitterAndMisc(unittest.TestCase):
     def test_collect_blind_verdicts_supports_cue_and_selfref_kinds(self) -> None:
         self.assertIs(cbv.KIND_MATCHERS["cue_blind"], cbv._is_standard_blind_obj)
         self.assertIs(cbv.KIND_MATCHERS["selfref_blind"], cbv._is_standard_blind_obj)
-        payload = json.dumps({"verdicts": [{"blind_id": "cb-001", "verdict": "ACCEPT"}, {"bid": "sr-001", "v": "REJECT"}]})
+        payload = json.dumps(
+            {"verdicts": [{"blind_id": "cb-001", "verdict": "ACCEPT"}, {"bid": "sr-001", "v": "REJECT"}]}
+        )
         self.assertEqual(len(cbv.extract_verdicts_from_text(payload, "cue_blind")), 2)
         self.assertEqual(len(cbv.extract_verdicts_from_text(payload, "selfref_blind")), 2)
 
@@ -366,7 +372,7 @@ class TestCollectBlindAndSplitterAndMisc(unittest.TestCase):
         _, occ_hr = ms.parse_year_and_occasion('שנת תרע"ה', ('תרע"ה', 5675), "hoshana-rabbah", "moed")
         self.assertIn("hoshana_rabba", occ_hr["tags"])
 
-        _, occ_ps = ms.parse_year_and_occasion('ליל א\' דפסח תרע"ו', ('תרע"ו', 5676), "pesach", "moed")
+        _, occ_ps = ms.parse_year_and_occasion("ליל א' דפסח תרע\"ו", ('תרע"ו', 5676), "pesach", "moed")
         self.assertIn("pesach", occ_ps["tags"])
 
         _, occ_va = ms.parse_year_and_occasion('שבת נחמו תרע"ז', ('תרע"ז', 5677), "vaeschanan", "parsha")

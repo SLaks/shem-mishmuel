@@ -83,7 +83,9 @@ def validate_confirmed_oral_entry(uid: str, entry: Any) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser(description="Apply curated manual external source text fixes")
     ap.add_argument("--override-file", default=str(DEFAULT_OVERRIDE_PATH), help="Path to overrides JSON")
-    ap.add_argument("--dry-run", action="store_true", help="Validate overrides and preview matches without writing data/")
+    ap.add_argument(
+        "--dry-run", action="store_true", help="Validate overrides and preview matches without writing data/"
+    )
     args = ap.parse_args()
 
     ovr_path = Path(args.override_file)
@@ -190,7 +192,10 @@ def main() -> int:
         if unres_p.exists():
             cur_unres = json.loads(unres_p.read_text(encoding="utf-8"))
             for ent in cur_unres.get("entries", []):
-                if ent.get("unresolved_id") in confirmed_oral_uids and ent.get("resolution_status") != "confirmed_oral_tradition":
+                if (
+                    ent.get("unresolved_id") in confirmed_oral_uids
+                    and ent.get("resolution_status") != "confirmed_oral_tradition"
+                ):
                     oral_needs_update = True
                     break
         else:
@@ -216,8 +221,7 @@ def main() -> int:
             changed_mids.add(mid)
 
     changed_shard_writes = [
-        (SHARDS_DIR / shard_docs[mid]["section_id"] / f"{mid}.json", shard_docs[mid])
-        for mid in sorted(changed_mids)
+        (SHARDS_DIR / shard_docs[mid]["section_id"] / f"{mid}.json", shard_docs[mid]) for mid in sorted(changed_mids)
     ]
 
     def _build_unresolved(

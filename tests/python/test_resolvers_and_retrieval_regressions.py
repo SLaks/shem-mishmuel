@@ -83,7 +83,9 @@ class TestExternalAndSefariaCacheIntegrity(unittest.TestCase):
                     self.assertEqual(res, ["אבני נזר/א"])
                 self.assertEqual(list(jb_dir.glob("subpages_*.json")), [])
 
-        self.assertNotIn("citation_completeness_96", (SCRIPTS_DIR / "external_source_resolver.py").read_text(encoding="utf-8"))
+        self.assertNotIn(
+            "citation_completeness_96", (SCRIPTS_DIR / "external_source_resolver.py").read_text(encoding="utf-8")
+        )
 
     def test_fetch_single_tanach_book_rejects_partial_and_logs_issue(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -145,7 +147,9 @@ class TestExternalAndSefariaCacheIntegrity(unittest.TestCase):
                     self.assertIsNone(fvsc.fetch_text_cached("Nonexistent Book 1:1"))
                     self.assertIsNone(fvsc.fetch_text_cached("Nonexistent Book 1:1"))
                     self.assertEqual(m_get.call_count, 1)
-                c404 = json.loads((txt_dir / f"{fvsc.safe_name('Nonexistent Book 1:1')}.json").read_text(encoding="utf-8"))
+                c404 = json.loads(
+                    (txt_dir / f"{fvsc.safe_name('Nonexistent Book 1:1')}.json").read_text(encoding="utf-8")
+                )
                 self.assertEqual((c404["ok"], c404["status"], c404["error"]), (False, 404, "not_found"))
 
                 # 3. HTTP 200 + {"error": ...} -> negative cached marker
@@ -237,7 +241,9 @@ class TestSemanticEmbeddingsRegressions(unittest.TestCase):
         import numpy as np
 
         dim = 4
-        cfg = se.EmbeddingSearchConfig(embed_dim=dim, block_size=16, min_keep_raw=0.0, min_keep_debiased=0.0, debias_alpha=0.0)
+        cfg = se.EmbeddingSearchConfig(
+            embed_dim=dim, block_size=16, min_keep_raw=0.0, min_keep_debiased=0.0, debias_alpha=0.0
+        )
         q_vec = np.asarray([[1.0, 0.0, 0.0, 0.0]], dtype=np.float32)
         v_chunk = np.asarray([1.0, 0.0, 0.0, 0.0], dtype=np.float16).tobytes()
         v_base = np.asarray([0.8, 0.2, 0.0, 0.0], dtype=np.float16).tobytes()
@@ -330,12 +336,12 @@ class TestParallelRetrieverRegressions(unittest.TestCase):
                 (
                     "Ramban on Genesis 1:1",
                     "https://www.sefaria.org/Ramban_on_Genesis.1.1",
-                    "רמב\"ן",
-                    "רמב\"ן",
+                    'רמב"ן',
+                    'רמב"ן',
                     "tanach",
                     "parshanut_aggadah",
                     "בראשית ברא אלהים את השמים וגו והנה ענין הבריאה והגאולה ואחדות הנשמה בעולם הזה",
-                    "רמב\"ן בראשית א׳:א׳",
+                    'רמב"ן בראשית א׳:א׳',
                     16,
                 ),
             )
@@ -382,8 +388,17 @@ class TestParallelRetrieverRegressions(unittest.TestCase):
                 "year": {"hebrew": 'תרע"ה', "numeric": 5675},
                 "title": {"header_he": 'לשנת תרע"ה'},
                 "provenance": {"source_chapter_ref": "Shem MiShmuel, Vayeshev 2"},
-                "mavo": {"core_yesod": {"statement_he": "שלווה שליחות גאולה"}, "kushyos": [{"question_he": "מדוע ברא?"}]},
-                "segments": [{"seg_index": 1, "discourse_role": "kushya", "source_raw": "בראשית שלווה שליחות גאולה נשמה מנוחה קדושה"}],
+                "mavo": {
+                    "core_yesod": {"statement_he": "שלווה שליחות גאולה"},
+                    "kushyos": [{"question_he": "מדוע ברא?"}],
+                },
+                "segments": [
+                    {
+                        "seg_index": 1,
+                        "discourse_role": "kushya",
+                        "source_raw": "בראשית שלווה שליחות גאולה נשמה מנוחה קדושה",
+                    }
+                ],
                 "citations": [{"sefaria_ref": "Genesis 1:1", "category": "tanach", "citation_category": "tanach"}],
             }
             prof = {
@@ -409,7 +424,7 @@ class TestParallelRetrieverRegressions(unittest.TestCase):
                     add_score,
                     prof,
                     unit,
-                    "כמ\"ש בפרשת תולדות",
+                    'כמ"ש בפרשת תולדות',
                     "",
                     [],
                     has_sm_table=True,
@@ -435,7 +450,9 @@ class TestParallelRetrieverRegressions(unittest.TestCase):
                 cfg=pr.DEFAULT_RETRIEVAL_CONFIG,
             )
             self.assertGreaterEqual(kept, 1)
-            selected, _sparse = pr._select_mmr_slate(1, "vayeshev-5675-01", unit, prof, enriched, target_k=4, cfg=pr.DEFAULT_RETRIEVAL_CONFIG)
+            selected, _sparse = pr._select_mmr_slate(
+                1, "vayeshev-5675-01", unit, prof, enriched, target_k=4, cfg=pr.DEFAULT_RETRIEVAL_CONFIG
+            )
             self.assertGreaterEqual(len(selected), 1)
             self.assertNotIn("_tokens", selected[0])
         finally:
@@ -454,8 +471,7 @@ class TestClusteringBatchingAndRequiredRunDir(unittest.TestCase):
 
     def test_pack_batches_with_item_counter_envelopes(self) -> None:
         envelopes = [
-            {"group": f"g{i}", "items": [{"id": f"{i}-a"}, {"id": f"{i}-b"}, {"id": f"{i}-c"}]}
-            for i in range(4)
+            {"group": f"g{i}", "items": [{"id": f"{i}-a"}, {"id": f"{i}-b"}, {"id": f"{i}-c"}]} for i in range(4)
         ]
         # Each envelope has 1 wrapper dict, 3 logical items -> tail merge counts logical items via item_counter
         batches = smbatch.pack_batches(
@@ -559,7 +575,14 @@ class TestClusteringBatchingAndRequiredRunDir(unittest.TestCase):
             con.close()
 
             (wiki_dir / "page_001.json").write_text(
-                json.dumps({"title": "חיבור לדוגמא", "url": "https://he.wikisource.org/1", "text": "אלה הדברים אשר דבר משה אל כל ישראל בעבר הירדן במדבר בערבה"}, ensure_ascii=False),
+                json.dumps(
+                    {
+                        "title": "חיבור לדוגמא",
+                        "url": "https://he.wikisource.org/1",
+                        "text": "אלה הדברים אשר דבר משה אל כל ישראל בעבר הירדן במדבר בערבה",
+                    },
+                    ensure_ascii=False,
+                ),
                 encoding="utf-8",
             )
             unresolved_path = troot / "unresolved_sources.json"
@@ -651,7 +674,9 @@ class TestClusteringBatchingAndRequiredRunDir(unittest.TestCase):
                 mock.patch.object(
                     esr,
                     "_rebuild_sources_and_manifest",
-                    return_value={"unresolved_doc": {"summary": {"total_unresolved_citations": 2, "unique_sources": 1}}},
+                    return_value={
+                        "unresolved_doc": {"summary": {"total_unresolved_citations": 2, "unique_sources": 1}}
+                    },
                 ),
             ):
                 esr.run_apply(shard_docs, [], run_dir=run_dir, skip_index=True)
@@ -671,17 +696,36 @@ class TestClusteringBatchingAndRequiredRunDir(unittest.TestCase):
         good_txt = "ואמרו חכמים על פתילות ושמנים שאין מדליקין בהם בשבת מדליקין בהם בחנוכה מפני קדושת הנס"
         bad_txt = "דיני שבת ואבלות בעיר אחרת שאין בה מניין"
         m.sef_by_ref = {
-            "Sefat Emet, Genesis, For Chanuka 1:1": ("https://www.sefaria.org/Sefat_Emet", "chassidus_acharonim", good_txt, "שפת אמת", "שפת אמת"),
-            "Sefat Emet, Genesis, For Chanuka 1:2": ("https://www.sefaria.org/Sefat_Emet2", "chassidus_acharonim", bad_txt, "שפת אמת", "שפת אמת"),
+            "Sefat Emet, Genesis, For Chanuka 1:1": (
+                "https://www.sefaria.org/Sefat_Emet",
+                "chassidus_acharonim",
+                good_txt,
+                "שפת אמת",
+                "שפת אמת",
+            ),
+            "Sefat Emet, Genesis, For Chanuka 1:2": (
+                "https://www.sefaria.org/Sefat_Emet2",
+                "chassidus_acharonim",
+                bad_txt,
+                "שפת אמת",
+                "שפת אמת",
+            ),
         }
         m.sef_cons_by_ref = {
             "Sefat Emet, Genesis, For Chanuka 1:1": good_txt,
             "Sefat Emet, Genesis, For Chanuka 1:2": bad_txt,
         }
         m.sef_by_book = [
-            ("Sefat Emet", "chassidus_acharonim", "שפת אמת", ["Sefat Emet, Genesis, For Chanuka 1:2", "Sefat Emet, Genesis, For Chanuka 1:1"])
+            (
+                "Sefat Emet",
+                "chassidus_acharonim",
+                "שפת אמת",
+                ["Sefat Emet, Genesis, For Chanuka 1:2", "Sefat Emet, Genesis, For Chanuka 1:1"],
+            )
         ]
-        m.sef_by_book_name = {"שפת אמת": ["Sefat Emet, Genesis, For Chanuka 1:2", "Sefat Emet, Genesis, For Chanuka 1:1"]}
+        m.sef_by_book_name = {
+            "שפת אמת": ["Sefat Emet, Genesis, For Chanuka 1:2", "Sefat Emet, Genesis, For Chanuka 1:1"]
+        }
         m.ext_by_ref = {}
         m.ext_cons_by_ref = {}
         m.ext_by_work = []
@@ -708,9 +752,9 @@ class TestClusteringBatchingAndRequiredRunDir(unittest.TestCase):
 
     def test_clean_wikitext_strips_headings_edit_footer_and_jb_templates(self) -> None:
         raw = (
-            "זהב זה אברהם. {{הג\"ה| {{קטן| דברי הרב }} }}\n"
-            "{{יישור לשמאל|הד\"ו}}\n"
-            "מפרשים: יפה תואר | מהרז\"ו | מתנות כהונה\n"
+            'זהב זה אברהם. {{הג"ה| {{קטן| דברי הרב }} }}\n'
+            '{{יישור לשמאל|הד"ו}}\n'
+            'מפרשים: יפה תואר | מהרז"ו | מתנות כהונה\n'
             "== פרשה נ ==\n"
             "א. [ עריכה ] שמות רבה"
         )
@@ -721,14 +765,13 @@ class TestClusteringBatchingAndRequiredRunDir(unittest.TestCase):
         self.assertNotIn("==", cleaned)
         self.assertNotIn("{{", cleaned)
         self.assertNotIn("[ עריכה ]", cleaned)
-        self.assertNotIn("מהרז\"ו", cleaned)
+        self.assertNotIn('מהרז"ו', cleaned)
 
         # Also verifies MediaWiki explaintext=1 extracts get chrome-stripped in _fetch_wikisource_page
         with tempfile.TemporaryDirectory() as tmp:
             wiki_dir = Path(tmp) / "wikisource"
             extract_body = (
-                "זהב זה אברהם " * 25
-                + "\nמפרשים: יפה תואר | מהרז\"ו | רש\"י\n\n== פרשה נ ==\nא. [ עריכה ] שמות רבה"
+                "זהב זה אברהם " * 25 + '\nמפרשים: יפה תואר | מהרז"ו | רש"י\n\n== פרשה נ ==\nא. [ עריכה ] שמות רבה'
             )
             api_resp = (
                 200,
@@ -754,7 +797,7 @@ class TestClusteringBatchingAndRequiredRunDir(unittest.TestCase):
             assert fetched is not None
             self.assertNotIn("==", fetched["text"])
             self.assertNotIn("[ עריכה ]", fetched["text"])
-            self.assertNotIn("מהרז\"ו", fetched["text"])
+            self.assertNotIn('מהרז"ו', fetched["text"])
 
     def test_index_external_caches_force_refreshes_small_markup_edits(self) -> None:
         from smlib.io import open_sqlite
@@ -774,7 +817,15 @@ class TestClusteringBatchingAndRequiredRunDir(unittest.TestCase):
 
             wiki_file = wiki_dir / "page_sample.json"
             wiki_file.write_text(
-                json.dumps({"title": "מדרש לדוגמא", "url": "https://he.wikisource.org/wiki/x", "text": dirty_txt, "clean_v": 2}, ensure_ascii=False),
+                json.dumps(
+                    {
+                        "title": "מדרש לדוגמא",
+                        "url": "https://he.wikisource.org/wiki/x",
+                        "text": dirty_txt,
+                        "clean_v": 2,
+                    },
+                    ensure_ascii=False,
+                ),
                 encoding="utf-8",
             )
             empty_dir = troot / "none"
@@ -795,17 +846,43 @@ class TestClusteringBatchingAndRequiredRunDir(unittest.TestCase):
             ]
             with open_sqlite(db_p) as con:
                 ftr.ensure_db_schema(con)
-            with patches[0], patches[1], patches[2], patches[3], patches[4], patches[5], patches[6], patches[7], patches[8], patches[9], patches[10], patches[11], patches[12]:
+            with (
+                patches[0],
+                patches[1],
+                patches[2],
+                patches[3],
+                patches[4],
+                patches[5],
+                patches[6],
+                patches[7],
+                patches[8],
+                patches[9],
+                patches[10],
+                patches[11],
+                patches[12],
+            ):
                 esr.index_external_caches_into_sqlite(force=True)
                 wiki_file.write_text(
-                    json.dumps({"title": "מדרש לדוגמא", "url": "https://he.wikisource.org/wiki/x", "text": clean_txt, "clean_v": 2}, ensure_ascii=False),
+                    json.dumps(
+                        {
+                            "title": "מדרש לדוגמא",
+                            "url": "https://he.wikisource.org/wiki/x",
+                            "text": clean_txt,
+                            "clean_v": 2,
+                        },
+                        ensure_ascii=False,
+                    ),
                     encoding="utf-8",
                 )
                 esr.index_external_caches_into_sqlite(force=True)
 
             with open_sqlite(db_p, readonly=True) as con:
-                row = con.execute("SELECT he_text FROM external_segments WHERE ext_ref='Wikisource:מדרש לדוגמא#1'").fetchone()
-                fts_row = con.execute("SELECT he_consonants FROM external_segments_fts WHERE ext_ref='Wikisource:מדרש לדוגמא#1'").fetchone()
+                row = con.execute(
+                    "SELECT he_text FROM external_segments WHERE ext_ref='Wikisource:מדרש לדוגמא#1'"
+                ).fetchone()
+                fts_row = con.execute(
+                    "SELECT he_consonants FROM external_segments_fts WHERE ext_ref='Wikisource:מדרש לדוגמא#1'"
+                ).fetchone()
             self.assertIsNotNone(row)
             if row is None or fts_row is None:
                 self.fail("Expected external_segments and external_segments_fts rows")
@@ -825,8 +902,20 @@ class TestClusteringBatchingAndRequiredRunDir(unittest.TestCase):
         m.sef_prefix_index = {}
         sm_txt = "וידוע מדת זאת כי הוא כנישו דכל נהורין והיינו ענין חנוכה והאורה העליונה"
         m.sef_by_ref = {
-            "Shem MiShmuel, Chanukah 17:2": ("https://www.sefaria.org/Shem_MiShmuel", "shem_mishmuel", sm_txt, "שם משמואל", "שם משמואל"),
-            "Gevurot Hashem 19:1": ("https://www.sefaria.org/Gevurot_Hashem.19.1", "maharal", "בענינים העקרים אין לומר שהיה שום דבר מקרה כלל בעולם", "גבורות ה'", "גבורות ה'"),
+            "Shem MiShmuel, Chanukah 17:2": (
+                "https://www.sefaria.org/Shem_MiShmuel",
+                "shem_mishmuel",
+                sm_txt,
+                "שם משמואל",
+                "שם משמואל",
+            ),
+            "Gevurot Hashem 19:1": (
+                "https://www.sefaria.org/Gevurot_Hashem.19.1",
+                "maharal",
+                "בענינים העקרים אין לומר שהיה שום דבר מקרה כלל בעולם",
+                "גבורות ה'",
+                "גבורות ה'",
+            ),
         }
         m.sef_cons_by_ref = {k: v[2] for k, v in m.sef_by_ref.items()}
         m.sef_by_book = []
@@ -843,7 +932,19 @@ class TestClusteringBatchingAndRequiredRunDir(unittest.TestCase):
             mock.patch.object(
                 m,
                 "scoped_fts_search",
-                return_value=[("sefaria", "Shem MiShmuel, Chanukah 17:2", "https://x", "שם משמואל", sm_txt, "שם משמואל", "shem_mishmuel", 0.99, 6)],
+                return_value=[
+                    (
+                        "sefaria",
+                        "Shem MiShmuel, Chanukah 17:2",
+                        "https://x",
+                        "שם משמואל",
+                        sm_txt,
+                        "שם משמואל",
+                        "shem_mishmuel",
+                        0.99,
+                        6,
+                    )
+                ],
             ),
             mock.patch.dict("sys.modules", {"semantic_embeddings": None}),
         ):

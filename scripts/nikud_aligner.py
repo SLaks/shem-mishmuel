@@ -30,23 +30,102 @@ ANY_NIKUD_RE = re.compile(r"[\u05B0-\u05BC\u05C1\u05C2\u05C7]")
 CHOLAM_OR_KUBUTZ_RE = re.compile(r"[\u05B9\u05BA\u05C7\u05BB]")
 CHIRIK_TZERE_SEGOL_RE = re.compile(r"[\u05B4\u05B5\u05B6]")
 
-GERESH_CHARS = ("'", "\u05F3")
-GERSHAYIM_CHARS = ('"', "\u05F4")
-PUNCT_TRIM = ".,;:!?()[]{}\"\u05F4'\u05F3\u201d\u201c\u05BE\u2013\u2014-"
+GERESH_CHARS = ("'", "\u05f3")
+GERSHAYIM_CHARS = ('"', "\u05f4")
+PUNCT_TRIM = ".,;:!?()[]{}\"\u05f4'\u05f3\u201d\u201c\u05be\u2013\u2014-"
 
 # Ambiguous/bibliographic geresh tokens and Divine Names that must stay unpointed.
 SKIP_GERESH_EXACT: set[str] = {
-    "ה'", "לה'", "שה'", "מה'", "בה'", "וה'",
-    "ד'", "הד'", "שד'", "לד'", "מד'", "וד'", "שהד'",
-    "אד'", "ואד'", "אדנ'", "הוי'", "אהי'", "שאהי'", "ואהי'",
-    "כו'", "וכו'", "וגו'", "וג'",
-    "פ'", "בפ'", "ובפ'", "ס'", "בס'", "סי'", "מס'", "במס'", "בגמ'",
-    "פר'", "בדאו'", "בחו'", "מהל'", "שנא'", "שכ'", "ועי'", "קו'", "וכקו'", "נזיר'", "מדר'",
-    "תוס'", "התוס'", "בתוס'", "ובתוס'", "שהתוס'", "ותוס'", "ולתוס'", "דתוס'",
-    "פי'", "הפי'", "שפי'", "ופי'", "והפי'", "שהפי'", "בפי'", "לפי'", "כפי'", "וכפי'",
-    "א'", "ב'", "ג'", "ז'", "ח'", "ט'", "ע'", "נ'", "מ'", "ק'", "ר'",
-    "הב'", "הג'", "הע'", "מג'", "שז'", "לז'", "שג'", "דג'", "לג'", "מא'",
-    "בר'", "לר'", "ור'", "שר'", "וע'", "והכ'", "פרחי'",
+    "ה'",
+    "לה'",
+    "שה'",
+    "מה'",
+    "בה'",
+    "וה'",
+    "ד'",
+    "הד'",
+    "שד'",
+    "לד'",
+    "מד'",
+    "וד'",
+    "שהד'",
+    "אד'",
+    "ואד'",
+    "אדנ'",
+    "הוי'",
+    "אהי'",
+    "שאהי'",
+    "ואהי'",
+    "כו'",
+    "וכו'",
+    "וגו'",
+    "וג'",
+    "פ'",
+    "בפ'",
+    "ובפ'",
+    "ס'",
+    "בס'",
+    "סי'",
+    "מס'",
+    "במס'",
+    "בגמ'",
+    "פר'",
+    "בדאו'",
+    "בחו'",
+    "מהל'",
+    "שנא'",
+    "שכ'",
+    "ועי'",
+    "קו'",
+    "וכקו'",
+    "נזיר'",
+    "מדר'",
+    "תוס'",
+    "התוס'",
+    "בתוס'",
+    "ובתוס'",
+    "שהתוס'",
+    "ותוס'",
+    "ולתוס'",
+    "דתוס'",
+    "פי'",
+    "הפי'",
+    "שפי'",
+    "ופי'",
+    "והפי'",
+    "שהפי'",
+    "בפי'",
+    "לפי'",
+    "כפי'",
+    "וכפי'",
+    "א'",
+    "ב'",
+    "ג'",
+    "ז'",
+    "ח'",
+    "ט'",
+    "ע'",
+    "נ'",
+    "מ'",
+    "ק'",
+    "ר'",
+    "הב'",
+    "הג'",
+    "הע'",
+    "מג'",
+    "שז'",
+    "לז'",
+    "שג'",
+    "דג'",
+    "לג'",
+    "מא'",
+    "בר'",
+    "לר'",
+    "ור'",
+    "שר'",
+    "וע'",
+    "והכ'",
+    "פרחי'",
 }
 
 EXPLICIT_GERESH_EXPANSIONS: dict[str, str] = {
@@ -95,11 +174,11 @@ def clean_sefaria_for_alignment(text: str) -> str:
 
 
 def normalize_geresh(tok: str) -> str:
-    return tok.replace("\u05F3", "'").replace("\u05F4", '"')
+    return tok.replace("\u05f3", "'").replace("\u05f4", '"')
 
 
 def has_vowel(s: str) -> bool:
-    return bool(VOWEL_ONLY_RE.search(s) or "\u05D5\u05BC" in s)
+    return bool(VOWEL_ONLY_RE.search(s) or "\u05d5\u05bc" in s)
 
 
 def cluster_hebrew(text: str) -> list[tuple[str, str]]:
@@ -124,7 +203,7 @@ def should_skip_token_nikud(raw_token: str) -> bool:
     """Return True if token is punctuation, numeral, acronym (\"), folio ref, or bibliographic geresh."""
     if re.match(r"^\([א-ת]{1,3}[.:]\)[,;:]?$", raw_token.strip()):
         return True
-    core = raw_token.lstrip(PUNCT_TRIM).rstrip(".,;:!?()[]{}\"\u05F4\u201d\u201c\u05BE\u2013\u2014-")
+    core = raw_token.lstrip(PUNCT_TRIM).rstrip('.,;:!?()[]{}"\u05f4\u201d\u201c\u05be\u2013\u2014-')
     lets = HEBREW_LETTER_RE.findall(core)
     if len(lets) < 2:
         return True
@@ -247,7 +326,7 @@ def _strip_cholam_kubutz(marks: str) -> tuple[str, str | None]:
     removed: str | None = None
     kept: list[str] = []
     for ch in marks:
-        if ch in ("\u05B9", "\u05BA", "\u05C7", "\u05BB") and removed is None:
+        if ch in ("\u05b9", "\u05ba", "\u05c7", "\u05bb") and removed is None:
             removed = ch
         else:
             kept.append(ch)
@@ -255,8 +334,8 @@ def _strip_cholam_kubutz(marks: str) -> tuple[str, str | None]:
 
 
 def _strip_chirik_from_patach(marks: str) -> tuple[str, bool]:
-    if "\u05B7" in marks and "\u05B4" in marks:
-        return marks.replace("\u05B4", "", 1), True
+    if "\u05b7" in marks and "\u05b4" in marks:
+        return marks.replace("\u05b4", "", 1), True
     return marks, False
 
 
@@ -286,12 +365,12 @@ def _sanitize_double_vowels(clusters: list[tuple[str, str]]) -> list[tuple[str, 
             continue
         non_vowels = VOWEL_ONLY_RE.sub("", marks)
         # Dual -ayim pattern: kamatz/patach + chirik before bare yod (e.g. לִָים -> לַיִם)
-        if ("\u05B8" in vowels or "\u05B7" in vowels) and "\u05B4" in vowels:
+        if ("\u05b8" in vowels or "\u05b7" in vowels) and "\u05b4" in vowels:
             if i + 1 < n and out[i + 1][0] == "י" and not VOWEL_ONLY_RE.search(out[i + 1][1]):
-                out[i] = (c, non_vowels + "\u05B7")
-                out[i + 1] = ("י", out[i + 1][1] + "\u05B4")
+                out[i] = (c, non_vowels + "\u05b7")
+                out[i + 1] = ("י", out[i + 1][1] + "\u05b4")
                 continue
-        non_shva = [v for v in vowels if v != "\u05B0"]
+        non_shva = [v for v in vowels if v != "\u05b0"]
         chosen_v = non_shva[0] if non_shva else vowels[0]
         out[i] = (c, non_vowels + chosen_v)
     return out
@@ -313,7 +392,9 @@ def project_nikud_onto_raw(raw_token: str, pointed_token: str) -> str | None:
     r_chars = [c for c, _ in r_cl]
     # Fast exact path
     if r_chars == [c for c, _ in p_cl]:
-        exact_cl = _sanitize_double_vowels([(rc, pm if pm else rm) for (rc, rm), (_, pm) in zip(r_cl, p_cl, strict=True)])
+        exact_cl = _sanitize_double_vowels(
+            [(rc, pm if pm else rm) for (rc, rm), (_, pm) in zip(r_cl, p_cl, strict=True)]
+        )
         cand = "".join(rc + mk for rc, mk in exact_cl)
         if has_vowel(cand) and strip_nikud(cand) == strip_nikud(raw_token) and matches_printer_vowels(raw_token, cand):
             return cand
@@ -358,7 +439,7 @@ def project_nikud_onto_raw(raw_token: str, pointed_token: str) -> str | None:
                     if c2 < dp[i + 1][j]:
                         dp[i + 1][j] = c2
                         back[i + 1][j] = (i, j, "plene_vav", None)
-                elif CHOLAM_OR_KUBUTZ_RE.search(prev_pm) or "\u05B8" in prev_pm or "\u05BC" in prev_pm:
+                elif CHOLAM_OR_KUBUTZ_RE.search(prev_pm) or "\u05b8" in prev_pm or "\u05bc" in prev_pm:
                     c2 = cost + 0.3
                     if c2 < dp[i + 1][j]:
                         dp[i + 1][j] = c2
@@ -372,8 +453,10 @@ def project_nikud_onto_raw(raw_token: str, pointed_token: str) -> str | None:
                     if c2 < dp[i + 1][j]:
                         dp[i + 1][j] = c2
                         back[i + 1][j] = (i, j, "plene_yod", None)
-                elif CHIRIK_TZERE_SEGOL_RE.search(prev_pm) or ("\u05B7" in prev_pm and "\u05B4" in prev_pm) or (
-                    "\u05B8" in prev_pm and i + 1 < n and r_chars[i + 1] == "ו"
+                elif (
+                    CHIRIK_TZERE_SEGOL_RE.search(prev_pm)
+                    or ("\u05b7" in prev_pm and "\u05b4" in prev_pm)
+                    or ("\u05b8" in prev_pm and i + 1 < n and r_chars[i + 1] == "ו")
                 ):
                     c2 = cost + 0.3
                     if c2 < dp[i + 1][j]:
@@ -381,7 +464,13 @@ def project_nikud_onto_raw(raw_token: str, pointed_token: str) -> str | None:
                         back[i + 1][j] = (i, j, "plene_yod", None)
 
             # 6. Pointed has doubled 'וו' or 'יי' (from modern spelling hint) vs single 'ו'/'י' in raw
-            if i < n and j + 1 < m and r_chars[i] in ("ו", "י") and p_cl[j][0] == r_chars[i] and p_cl[j + 1][0] == r_chars[i]:
+            if (
+                i < n
+                and j + 1 < m
+                and r_chars[i] in ("ו", "י")
+                and p_cl[j][0] == r_chars[i]
+                and p_cl[j + 1][0] == r_chars[i]
+            ):
                 c2 = cost + 0.25
                 if c2 < dp[i + 1][j + 2]:
                     dp[i + 1][j + 2] = c2
@@ -432,12 +521,14 @@ def project_nikud_onto_raw(raw_token: str, pointed_token: str) -> str | None:
             continue
         elif op == "collapse_double":
             m1, m2 = payload
-            if "\u05BB" in m1 or "\u05BB" in m2:
-                out_clusters.append((r_chars[r_idx], "\u05BC"))
-            elif "\u05B9" in m1 or "\u05B9" in m2:
-                out_clusters.append((r_chars[r_idx], "\u05B9"))
+            if "\u05bb" in m1 or "\u05bb" in m2:
+                out_clusters.append((r_chars[r_idx], "\u05bc"))
+            elif "\u05b9" in m1 or "\u05b9" in m2:
+                out_clusters.append((r_chars[r_idx], "\u05b9"))
             else:
-                out_clusters.append((r_chars[r_idx], _merge_vav_marks(m1.replace("\u05BC", ""), m2.replace("\u05BC", "")) or m2 or m1))
+                out_clusters.append(
+                    (r_chars[r_idx], _merge_vav_marks(m1.replace("\u05bc", ""), m2.replace("\u05bc", "")) or m2 or m1)
+                )
         elif op == "plene_vav":
             if not out_clusters:
                 return None
@@ -447,13 +538,13 @@ def project_nikud_onto_raw(raw_token: str, pointed_token: str) -> str | None:
                 out_clusters.append(("ו", ""))
                 continue
             new_prev_m, rem = _strip_cholam_kubutz(prev_m)
-            if rem in ("\u05B9", "\u05BA", "\u05C7"):
+            if rem in ("\u05b9", "\u05ba", "\u05c7"):
                 out_clusters[-1] = (prev_c, new_prev_m)
-                out_clusters.append(("ו", "\u05B9"))
-            elif rem == "\u05BB":
+                out_clusters.append(("ו", "\u05b9"))
+            elif rem == "\u05bb":
                 out_clusters[-1] = (prev_c, new_prev_m)
-                out_clusters.append(("ו", "\u05BC"))
-            elif "\u05B8" in prev_m or "\u05BC" in prev_m:
+                out_clusters.append(("ו", "\u05bc"))
+            elif "\u05b8" in prev_m or "\u05bc" in prev_m:
                 # Consonant with existing dagesh/vowel followed by quiescent ו: keep bare ו if valid
                 out_clusters.append(("ו", ""))
             else:
@@ -464,23 +555,23 @@ def project_nikud_onto_raw(raw_token: str, pointed_token: str) -> str | None:
             prev_c, prev_m = out_clusters[-1]
             if prev_c == "י":
                 # Raw has doubled 'יי' (e.g., היינו -> הַיְנוּ or דיין -> דַּיָּן)
-                if "\u05BC" in prev_m and VOWEL_ONLY_RE.search(prev_m):
+                if "\u05bc" in prev_m and VOWEL_ONLY_RE.search(prev_m):
                     # Move consonant vowel from first י to second י? Keep דַּיָּן pattern: יָּ + י or י + יָּ
                     out_clusters.append(("י", ""))
                 elif CHIRIK_TZERE_SEGOL_RE.search(prev_m):
                     out_clusters.append(("י", ""))
-                elif "\u05B0" in prev_m or "\u05B7" in prev_m or "\u05B8" in prev_m:
+                elif "\u05b0" in prev_m or "\u05b7" in prev_m or "\u05b8" in prev_m:
                     out_clusters.append(("י", ""))
                 else:
                     return None
-            elif "\u05B7" in prev_m and "\u05B4" in prev_m:
+            elif "\u05b7" in prev_m and "\u05b4" in prev_m:
                 # Dual -ayim pattern like יְרוּשָׁלִַם -> יְרוּשָׁלַיִם
                 new_prev_m, _ = _strip_chirik_from_patach(prev_m)
                 out_clusters[-1] = (prev_c, new_prev_m)
-                out_clusters.append(("י", "\u05B4"))
+                out_clusters.append(("י", "\u05b4"))
             elif CHIRIK_TZERE_SEGOL_RE.search(prev_m):
                 out_clusters.append(("י", ""))
-            elif "\u05B8" in prev_m:
+            elif "\u05b8" in prev_m:
                 out_clusters.append(("י", ""))
             elif prev_m == "" and len(out_clusters) >= 2:
                 return None
@@ -491,12 +582,12 @@ def project_nikud_onto_raw(raw_token: str, pointed_token: str) -> str | None:
             if not out_clusters:
                 return None
             prev_c, prev_m = out_clusters[-1]
-            if "\u05BC" in payload and "\u05B9" not in payload:
-                out_clusters[-1] = (prev_c, prev_m + "\u05BB")
-            elif "\u05B9" in payload:
+            if "\u05bc" in payload and "\u05b9" not in payload:
+                out_clusters[-1] = (prev_c, prev_m + "\u05bb")
+            elif "\u05b9" in payload:
                 # Closed unstressed or open cholam: place cholam/qamatz-qatan on preceding consonant
                 clean_pm = re.sub(r"[\u05B9\u05BA\u05C7\u05BB]", "", prev_m)
-                out_clusters[-1] = (prev_c, clean_pm + "\u05C7" if "ח" in prev_c else clean_pm + "\u05B9")
+                out_clusters[-1] = (prev_c, clean_pm + "\u05c7" if "ח" in prev_c else clean_pm + "\u05b9")
             else:
                 return None
 
@@ -516,37 +607,37 @@ def _vocalize_single_proclitic(proclitic: str, stem_clusters: list[tuple[str, st
     if not stem_clusters:
         return None
     fc, fm = stem_clusters[0]
-    first_has_shva = "\u05B0" in fm
+    first_has_shva = "\u05b0" in fm
     if proclitic == "ש":
-        if "\u05BC" not in fm and fc not in ("א", "ה", "ח", "ע", "ר"):
-            stem_clusters[0] = (fc, "\u05BC" + fm)
-        return "שׁ\u05B6"
+        if "\u05bc" not in fm and fc not in ("א", "ה", "ח", "ע", "ר"):
+            stem_clusters[0] = (fc, "\u05bc" + fm)
+        return "שׁ\u05b6"
     if proclitic == "ו":
         if fc == "י" and first_has_shva:
-            stem_clusters[0] = (fc, fm.replace("\u05B0", ""))
-            return "ו\u05B4"
-        if fc in ("ב", "ו", "מ", "פ") or first_has_shva or ("\u05B0" in fm):
-            return "ו\u05BC"
-        return "ו\u05B0"
+            stem_clusters[0] = (fc, fm.replace("\u05b0", ""))
+            return "ו\u05b4"
+        if fc in ("ב", "ו", "מ", "פ") or first_has_shva or ("\u05b0" in fm):
+            return "ו\u05bc"
+        return "ו\u05b0"
     if proclitic in ("ב", "ל", "כ"):
-        base = f"{proclitic}\u05BC" if proclitic in ("ב", "כ") else proclitic
+        base = f"{proclitic}\u05bc" if proclitic in ("ב", "כ") else proclitic
         if first_has_shva:
-            return base + "\u05B4"
-        return base + "\u05B0"
+            return base + "\u05b4"
+        return base + "\u05b0"
     if proclitic == "מ":
         if fc in ("א", "ה", "ח", "ע", "ר"):
-            return "מ\u05B5"
-        if "\u05BC" not in fm:
-            stem_clusters[0] = (fc, "\u05BC" + fm)
-        return "מ\u05B4"
+            return "מ\u05b5"
+        if "\u05bc" not in fm:
+            stem_clusters[0] = (fc, "\u05bc" + fm)
+        return "מ\u05b4"
     if proclitic == "ה":
         if fc in ("א", "ה", "ח", "ע", "ר"):
-            return "ה\u05B8"
-        if "\u05BC" not in fm:
-            stem_clusters[0] = (fc, "\u05BC" + fm)
-        return "ה\u05B7"
+            return "ה\u05b8"
+        if "\u05bc" not in fm:
+            stem_clusters[0] = (fc, "\u05bc" + fm)
+        return "ה\u05b7"
     if proclitic == "ד":
-        return "דּ\u05B0"
+        return "דּ\u05b0"
     return None
 
 
@@ -667,7 +758,9 @@ def apply_dicta_response_to_raw(
             ki = opt_idxs[0]
             for raw_o in span_items[ki]["options"][:4]:
                 o_str = raw_o[0] if isinstance(raw_o, list) else raw_o
-                cand = "".join(clean_dicta_option(str(o_str)) if k == ki else it.get("word", "") for k, it in enumerate(span_items))
+                cand = "".join(
+                    clean_dicta_option(str(o_str)) if k == ki else it.get("word", "") for k, it in enumerate(span_items)
+                )
                 proj = retruncate_pointed_geresh(rtok, cand) if is_g else project_nikud_onto_raw(rtok, cand)
                 if proj:
                     chosen = proj

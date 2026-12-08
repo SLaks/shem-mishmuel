@@ -45,21 +45,29 @@ class TestAdaptiveLearningStoreCore(unittest.TestCase):
             store = AdaptiveLearningStore.load(lp)
 
             # Policy for typo.known_good_words: reject, min_count=2, min_distinct_sources=2, min_rate=0.90
-            prev, new = store.record_observation("typo", "known_good_words", "קושטא", outcome="reject", source_id="m1", run_id="r1")
+            prev, new = store.record_observation(
+                "typo", "known_good_words", "קושטא", outcome="reject", source_id="m1", run_id="r1"
+            )
             self.assertEqual((prev, new), ("observing", "observing"))
             self.assertNotIn("קושטא", store.get_active_set("typo", "known_good_words"))
 
             # Same source again -> still only 1 distinct source -> not promoted yet
-            prev, new = store.record_observation("typo", "known_good_words", "קושטא", outcome="reject", source_id="m1", run_id="r1")
+            prev, new = store.record_observation(
+                "typo", "known_good_words", "קושטא", outcome="reject", source_id="m1", run_id="r1"
+            )
             self.assertEqual(new, "observing")
 
             # Second distinct source -> promoted!
-            prev, new = store.record_observation("typo", "known_good_words", "קושטא", outcome="reject", source_id="m2", run_id="r2")
+            prev, new = store.record_observation(
+                "typo", "known_good_words", "קושטא", outcome="reject", source_id="m2", run_id="r2"
+            )
             self.assertEqual((prev, new), ("observing", "promoted"))
             self.assertIn("קושטא", store.get_active_set("typo", "known_good_words"))
 
             # Hysteresis / auto-demotion when later run accepts it as a real typo (drops rate to 2/3 = 0.67 < 0.90)
-            prev, new = store.record_observation("typo", "known_good_words", "קושטא", outcome="accept", source_id="m3", run_id="r3")
+            prev, new = store.record_observation(
+                "typo", "known_good_words", "קושטא", outcome="accept", source_id="m3", run_id="r3"
+            )
             self.assertEqual((prev, new), ("promoted", "observing"))
             self.assertNotIn("קושטא", store.get_active_set("typo", "known_good_words"))
 
@@ -208,8 +216,20 @@ class TestTypoSelfHealingIntegration(unittest.TestCase):
             }
             blind_key_items = [
                 {"bid": "b-can", "tid": "canary-decoy-1", "is_canary": True},
-                {"bid": "b-1", "tid": "t-ocr-1", "maamar_id": "bereshis-5671-01", "proposed_he": "בסנה", "is_canary": False},
-                {"bid": "b-2", "tid": "t-ocr-2", "maamar_id": "bereshis-5671-02", "proposed_he": "בסנה", "is_canary": False},
+                {
+                    "bid": "b-1",
+                    "tid": "t-ocr-1",
+                    "maamar_id": "bereshis-5671-01",
+                    "proposed_he": "בסנה",
+                    "is_canary": False,
+                },
+                {
+                    "bid": "b-2",
+                    "tid": "t-ocr-2",
+                    "maamar_id": "bereshis-5671-02",
+                    "proposed_he": "בסנה",
+                    "is_canary": False,
+                },
             ]
             blind_verdicts = {
                 "b-can": {"bid": "b-can", "v": "rejected"},
@@ -255,7 +275,9 @@ class TestTypoSelfHealingIntegration(unittest.TestCase):
             empty_sqlite = tdir / "empty.sqlite"
             con = sqlite3.connect(str(empty_sqlite))
             con.execute("CREATE TABLE segments (sefaria_ref TEXT, category TEXT, he_text TEXT, he_consonants TEXT)")
-            con.execute("CREATE TABLE cited_refs (sefaria_ref TEXT, sefaria_url TEXT, work_he TEXT, category TEXT, he_text TEXT)")
+            con.execute(
+                "CREATE TABLE cited_refs (sefaria_ref TEXT, sefaria_url TEXT, work_he TEXT, category TEXT, he_text TEXT)"
+            )
             con.commit()
             con.close()
 
@@ -351,9 +373,27 @@ class TestRemainingSixPipelinesSelfHealing(unittest.TestCase):
             lp = Path(td) / "learning.json"
             store = AdaptiveLearningStore.load(lp)
             proposed = {
-                "b-can": {"maamar_id": "m1", "cand": {"kind": "canary_decoy", "sefaria_ref": "Genesis 99:1", "channels": ["cocitation"], "shared_anchors": ["Rashi 1"]}},
-                "b-rej": {"maamar_id": "m1", "cand": {"sefaria_ref": "Genesis 1:1", "channels": ["dense_e5"], "shared_anchors": ["BadAnchor"]}},
-                "b-acc": {"maamar_id": "m2", "cand": {"sefaria_ref": "Genesis 2:1", "channels": ["cocitation"], "shared_anchors": ["GoodAnchor"]}},
+                "b-can": {
+                    "maamar_id": "m1",
+                    "cand": {
+                        "kind": "canary_decoy",
+                        "sefaria_ref": "Genesis 99:1",
+                        "channels": ["cocitation"],
+                        "shared_anchors": ["Rashi 1"],
+                    },
+                },
+                "b-rej": {
+                    "maamar_id": "m1",
+                    "cand": {"sefaria_ref": "Genesis 1:1", "channels": ["dense_e5"], "shared_anchors": ["BadAnchor"]},
+                },
+                "b-acc": {
+                    "maamar_id": "m2",
+                    "cand": {
+                        "sefaria_ref": "Genesis 2:1",
+                        "channels": ["cocitation"],
+                        "shared_anchors": ["GoodAnchor"],
+                    },
+                },
             }
             verdicts = {
                 "b-can": {"scores": {"shared_anchor": 0, "conceptual_depth": 0, "pedagogical_value": 0, "total": 0}},
@@ -374,17 +414,38 @@ class TestRemainingSixPipelinesSelfHealing(unittest.TestCase):
                 "בדרך האמת והתורה והעבודה בבית יעקב"
             )
             con = sqlite3.connect(":memory:")
-            con.execute("CREATE TABLE segments (sefaria_ref TEXT, sefaria_url TEXT, book_he TEXT, author_he TEXT, category TEXT, intellectual_stream TEXT, he_text TEXT, he_consonants TEXT, he_ref TEXT, version_title TEXT)")
-            con.execute("INSERT INTO segments VALUES ('Genesis 1:1', 'http://ex/1', 'בראשית', 'תורה', 'tanach', 'tanach', 'בראשית ברא אלהים את השמים ואת הארץ', 'בראשית ברא אלהים את השמים ואת הארץ', 'בראשית א׳:א׳', '')")
+            con.execute(
+                "CREATE TABLE segments (sefaria_ref TEXT, sefaria_url TEXT, book_he TEXT, author_he TEXT, category TEXT, intellectual_stream TEXT, he_text TEXT, he_consonants TEXT, he_ref TEXT, version_title TEXT)"
+            )
+            con.execute(
+                "INSERT INTO segments VALUES ('Genesis 1:1', 'http://ex/1', 'בראשית', 'תורה', 'tanach', 'tanach', 'בראשית ברא אלהים את השמים ואת הארץ', 'בראשית ברא אלהים את השמים ואת הארץ', 'בראשית א׳:א׳', '')"
+            )
             con.execute(
                 "INSERT INTO segments VALUES ('Genesis 2:1', 'http://ex/2', 'בראשית', 'תורה', 'tanach', 'tanach', ?, ?, 'בראשית ב׳:א׳', '')",
                 (good_txt, good_txt),
             )
             pool = {
-                ("segments", "Genesis 1:1"): {"score": 5.0, "dense_cos": 0.0, "channels": {"dense_e5"}, "cocite_anchors": [], "cocite_anchor_labels": []},
-                ("segments", "Genesis 2:1"): {"score": 4.0, "dense_cos": 0.0, "channels": {"cocitation"}, "shared_anchors": ["BadAnchor"], "cocite_anchors": ["BadAnchor"], "cocite_anchor_labels": ["עוגן"]},
+                ("segments", "Genesis 1:1"): {
+                    "score": 5.0,
+                    "dense_cos": 0.0,
+                    "channels": {"dense_e5"},
+                    "cocite_anchors": [],
+                    "cocite_anchor_labels": [],
+                },
+                ("segments", "Genesis 2:1"): {
+                    "score": 4.0,
+                    "dense_cos": 0.0,
+                    "channels": {"cocitation"},
+                    "shared_anchors": ["BadAnchor"],
+                    "cocite_anchors": ["BadAnchor"],
+                    "cocite_anchor_labels": ["עוגן"],
+                },
             }
-            unit = {"maamar_id": "m1", "section_id": "miketz", "segments": [{"seg_index": 1, "source_raw": "יוסף הצדיק במצרים והעבודה"}]}
+            unit = {
+                "maamar_id": "m1",
+                "section_id": "miketz",
+                "segments": [{"seg_index": 1, "source_raw": "יוסף הצדיק במצרים והעבודה"}],
+            }
             prof = pr.build_unit_profile(unit)
             enriched, _kept, dropped = pr._apply_prefilter_and_enrich(
                 con,
@@ -445,7 +506,9 @@ class TestRemainingSixPipelinesSelfHealing(unittest.TestCase):
                 "bid-can": {"verdict": "rejected"},
                 "bid-1": {"verdict": "accepted"},
             }
-            res = mvc.record_vague_run_feedback(store, "vague_r1", inv_by_id, authored, bmeta, {"v1": "bid-1"}, verdicts)
+            res = mvc.record_vague_run_feedback(
+                store, "vague_r1", inv_by_id, authored, bmeta, {"v1": "bid-1"}, verdicts
+            )
             self.assertEqual(res["processed"], 1)
             self.assertNotIn("BadCanary 1", store.doc["pipelines"]["vague"]["rejected_vague_refs"])
 
@@ -459,8 +522,20 @@ class TestRemainingSixPipelinesSelfHealing(unittest.TestCase):
                 store,
                 "cue_r1",
                 inv_by_id={
-                    "c1": {"cue_id": "c1", "maamar_id": "m1", "cue_token": 'רש"י', "category": "commentary", "clause_he": 'פרש"י'},
-                    "c2": {"cue_id": "c2", "maamar_id": "m2", "cue_token": "הרב", "category": "halacha", "clause_he": "הרב חוזר"},
+                    "c1": {
+                        "cue_id": "c1",
+                        "maamar_id": "m1",
+                        "cue_token": 'רש"י',
+                        "category": "commentary",
+                        "clause_he": 'פרש"י',
+                    },
+                    "c2": {
+                        "cue_id": "c2",
+                        "maamar_id": "m2",
+                        "cue_token": "הרב",
+                        "category": "halacha",
+                        "clause_he": "הרב חוזר",
+                    },
                 },
                 authored={
                     "c1": {"cue_id": "c1", "resolution": "sefaria_match"},
@@ -468,7 +543,12 @@ class TestRemainingSixPipelinesSelfHealing(unittest.TestCase):
                 },
                 blind_meta={
                     "bc": {"is_canary": True, "cue_id": "cc", "candidate_sefaria_ref": "Canary 1"},
-                    "b1": {"is_canary": False, "cue_id": "c1", "maamar_id": "m1", "candidate_sefaria_ref": "Rashi on Genesis 1:1:1"},
+                    "b1": {
+                        "is_canary": False,
+                        "cue_id": "c1",
+                        "maamar_id": "m1",
+                        "candidate_sefaria_ref": "Rashi on Genesis 1:1:1",
+                    },
                 },
                 verdicts={
                     "bc": {"verdict": "rejected"},
@@ -509,13 +589,21 @@ class TestRemainingSixPipelinesSelfHealing(unittest.TestCase):
                 store,
                 "hun_r1",
                 s2_records=[
-                    ({"uid": "u-can", "ref_key": "CanaryWork 1", "provider": "ozar", "is_canary": True}, {"v": "rejected"}),
-                    ({"uid": "u1", "ref_key": "Avnei Nezer 99:1", "provider": "otzaria", "is_canary": False}, {"v": "rejected"}),
+                    (
+                        {"uid": "u-can", "ref_key": "CanaryWork 1", "provider": "ozar", "is_canary": True},
+                        {"v": "rejected"},
+                    ),
+                    (
+                        {"uid": "u1", "ref_key": "Avnei Nezer 99:1", "provider": "otzaria", "is_canary": False},
+                        {"v": "rejected"},
+                    ),
                 ],
             )
             self.assertEqual(hun_res["recorded"], 2)
             self.assertIn("u1|Avnei Nezer 99:1", store.get_active_set("unresolved_hunter", "rejected_unresolved_pairs"))
-            self.assertNotIn("u-can|CanaryWork 1", store.doc["pipelines"]["unresolved_hunter"]["rejected_unresolved_pairs"])
+            self.assertNotIn(
+                "u-can|CanaryWork 1", store.doc["pipelines"]["unresolved_hunter"]["rejected_unresolved_pairs"]
+            )
 
             # Pipeline 7: core_citation + Option-C parallel in assemble_and_merge
             norm_ex = czm.norm_cons("בְּרֵאשִׁית בָּרָא")
@@ -523,9 +611,27 @@ class TestRemainingSixPipelinesSelfHealing(unittest.TestCase):
                 store,
                 "core_r1",
                 internal_mapping={
-                    "bc": {"is_canary": True, "connection_class": "citation", "object_id": "c0", "candidate_sefaria_ref": "Canary 2:2", "shem_mishmuel_ref": "m1:1"},
-                    "b1": {"is_canary": False, "connection_class": "citation", "object_id": "cit-m1-01", "candidate_sefaria_ref": "Genesis 99:9", "shem_mishmuel_ref": "m1:1"},
-                    "p1": {"is_canary": False, "connection_class": "parallel", "object_id": "par-m1-01", "candidate_sefaria_ref": "BadPar 3:3", "shem_mishmuel_ref": "m1:1"},
+                    "bc": {
+                        "is_canary": True,
+                        "connection_class": "citation",
+                        "object_id": "c0",
+                        "candidate_sefaria_ref": "Canary 2:2",
+                        "shem_mishmuel_ref": "m1:1",
+                    },
+                    "b1": {
+                        "is_canary": False,
+                        "connection_class": "citation",
+                        "object_id": "cit-m1-01",
+                        "candidate_sefaria_ref": "Genesis 99:9",
+                        "shem_mishmuel_ref": "m1:1",
+                    },
+                    "p1": {
+                        "is_canary": False,
+                        "connection_class": "parallel",
+                        "object_id": "par-m1-01",
+                        "candidate_sefaria_ref": "BadPar 3:3",
+                        "shem_mishmuel_ref": "m1:1",
+                    },
                 },
                 verdicts_by_bid={
                     "bc": {"v": "rejected"},

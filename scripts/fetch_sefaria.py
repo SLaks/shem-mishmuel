@@ -297,7 +297,14 @@ def discover_chassidus_and_maharal_refs() -> list[str]:
                 if len(leaves) == 1 and "ner mitzvah" in book.lower():
                     refs.append(leaves[0]["ref_prefix"])
                 elif "gur aryeh" in book.lower():
-                    refs.extend(["Gur Aryeh on Bereishit 37", "Gur Aryeh on Bereishit 38", "Gur Aryeh on Bereishit 39", "Gur Aryeh on Bereishit 40"])
+                    refs.extend(
+                        [
+                            "Gur Aryeh on Bereishit 37",
+                            "Gur Aryeh on Bereishit 38",
+                            "Gur Aryeh on Bereishit 39",
+                            "Gur Aryeh on Bereishit 40",
+                        ]
+                    )
                 else:
                     for leaf in leaves:
                         rp = leaf["ref_prefix"]

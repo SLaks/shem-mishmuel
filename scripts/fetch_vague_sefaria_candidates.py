@@ -69,16 +69,108 @@ NON_HEB_RE = re.compile(r"[^\u05D0-\u05EA\s]")
 
 BOOKS_TO_INDEX: list[tuple[str, list[str]]] = [
     # (Sefaria index title, leaf ref keywords to auto-fetch)
-    ("Sha'ar HaPesukim", ["ecclesiastes", "bereishit", "bereshit", "vayeshev", "miketz", "vayetzei", "toldot", "lech lecha", "chayei sarah", "vaera", "va'era", "shemot", "yitro", "kedoshim", "vayechi", "balak", "judges", "kings i", "psalms"]),
-    ("Sefer HaLikkutim", ["bereishit", "bereshit", "vayeshev", "miketz", "shemot", "vaera", "vayikra", "chukat", "chukat", "kohelet", "ecclesiastes", "shoftim", "judges", "tehillim", "psalms"]),
-    ("Pri Etz Chaim", ["chanukah", "hanukkah", "shabbat", "sabbath", "teffilin", "tefillin", "rosh chodesh", "new month", "shema", "kiddush", "moed", "moadim", "prayer", "afternoon"]),
-    ("Sha'ar HaKavanot", ["chanukah", "hanukkah", "shabbat", "sabbath", "tefillin", "shema", "pesach", "passover", "evening prayers", "afternoon prayers"]),
+    (
+        "Sha'ar HaPesukim",
+        [
+            "ecclesiastes",
+            "bereishit",
+            "bereshit",
+            "vayeshev",
+            "miketz",
+            "vayetzei",
+            "toldot",
+            "lech lecha",
+            "chayei sarah",
+            "vaera",
+            "va'era",
+            "shemot",
+            "yitro",
+            "kedoshim",
+            "vayechi",
+            "balak",
+            "judges",
+            "kings i",
+            "psalms",
+        ],
+    ),
+    (
+        "Sefer HaLikkutim",
+        [
+            "bereishit",
+            "bereshit",
+            "vayeshev",
+            "miketz",
+            "shemot",
+            "vaera",
+            "vayikra",
+            "chukat",
+            "chukat",
+            "kohelet",
+            "ecclesiastes",
+            "shoftim",
+            "judges",
+            "tehillim",
+            "psalms",
+        ],
+    ),
+    (
+        "Pri Etz Chaim",
+        [
+            "chanukah",
+            "hanukkah",
+            "shabbat",
+            "sabbath",
+            "teffilin",
+            "tefillin",
+            "rosh chodesh",
+            "new month",
+            "shema",
+            "kiddush",
+            "moed",
+            "moadim",
+            "prayer",
+            "afternoon",
+        ],
+    ),
+    (
+        "Sha'ar HaKavanot",
+        [
+            "chanukah",
+            "hanukkah",
+            "shabbat",
+            "sabbath",
+            "tefillin",
+            "shema",
+            "pesach",
+            "passover",
+            "evening prayers",
+            "afternoon prayers",
+        ],
+    ),
     ("Sha'ar HaGilgulim", ["introduction", "1", "2", "11", "22", "29", "32", "36", "37", "38"]),
     ("Etz Chaim", ["gate 39", "gate 40", "gate 42", "gate 47", "gate 48", "gate 49", "gate 50", "שער"]),
     ("Sefer Yetzirah", ["5"]),
     ("Tikkunei Zohar", ["introduction", "tikkun", "13", "21"]),
     ("Zohar Chadash", ["midrash haneelam", "bereshit", "vayeshev"]),
-    ("Zohar", ["bereshit", "lech lecha", "chayei sarah", "vayetzei", "vayeshev", "miketz", "vayechi", "beshalach", "terumah", "vayakhel", "pekudei", "kedoshim", "emor", "pinchas"]),
+    (
+        "Zohar",
+        [
+            "bereshit",
+            "lech lecha",
+            "chayei sarah",
+            "vayetzei",
+            "vayeshev",
+            "miketz",
+            "vayechi",
+            "beshalach",
+            "terumah",
+            "vayakhel",
+            "pekudei",
+            "kedoshim",
+            "emor",
+            "pinchas",
+        ],
+    ),
     ("Pardes Rimmonim", ["8", "23"]),
     ("Beit Yosef", ["orachchaim", "orach chaim", "670", "673", "695", "38", "262"]),
     ("Tur", ["orach chaim", "670", "695"]),
@@ -87,7 +179,10 @@ BOOKS_TO_INDEX: list[tuple[str, list[str]]] = [
     ("Levush Malkhut", ["670", "695"]),
     ("Kli Yakar", ["exodus 3", "genesis 21", "genesis 37", "genesis 38"]),
     ("Or HaChaim", ["exodus 3", "genesis 21", "genesis 37", "genesis 38", "genesis 26"]),
-    ("Rabbeinu Bahya", ["bereshit 2", "bereshit 21", "bereshit 37", "shemot 3", "genesis 2", "genesis 21", "genesis 37", "exodus 3"]),
+    (
+        "Rabbeinu Bahya",
+        ["bereshit 2", "bereshit 21", "bereshit 37", "shemot 3", "genesis 2", "genesis 21", "genesis 37", "exodus 3"],
+    ),
     ("Chizkuni", ["genesis 37", "exodus 3"]),
     ("Sforno", ["genesis 37", "exodus 3"]),
     ("Ba'al HaTurim", ["genesis 21", "genesis 37", "exodus 3"]),
@@ -127,9 +222,27 @@ BOOKS_TO_INDEX: list[tuple[str, list[str]]] = [
     ("Tiferet Yisrael", ["1", "2", "15", "25", "40"]),
     ("Netivot Olam", ["torah", "avodah", "emuna", "ahavat", "anava"]),
     ("Sefer HaChinukh", ["1", "16", "21", "419"]),
-    ("Sefat Emet", ["bereshit", "shemot", "vayikra", "bamidbar", "devarim", "chanuka", "purim", "pesach", "shavuot", "sukkot", "rosh hashanah"]),
+    (
+        "Sefat Emet",
+        [
+            "bereshit",
+            "shemot",
+            "vayikra",
+            "bamidbar",
+            "devarim",
+            "chanuka",
+            "purim",
+            "pesach",
+            "shavuot",
+            "sukkot",
+            "rosh hashanah",
+        ],
+    ),
     ("Mei HaShiloach", ["bereshit", "shemot", "vayikra", "bamidbar", "devarim", "chanukah", "purim", "pesach"]),
-    ("Pri Tzadik", ["bereshit", "shemot", "vayikra", "bamidbar", "devarim", "chanukah", "purim", "pesach", "shavuot", "sukkot"]),
+    (
+        "Pri Tzadik",
+        ["bereshit", "shemot", "vayikra", "bamidbar", "devarim", "chanukah", "purim", "pesach", "shavuot", "sukkot"],
+    ),
     ("Kedushat Levi", ["bereshit", "shemot", "vayikra", "bamidbar", "devarim", "chanukah", "purim", "pesach"]),
     ("Bnei Yissaschar", ["shabbat", "rosh chodesh", "kislev", "adar", "nisan", "sivan", "tishrei"]),
     ("Tiferet Shlomo", ["bereshit", "shemot", "vayikra", "bamidbar", "devarim", "moadim"]),
@@ -309,7 +422,7 @@ MOTIF_SEARCHES: list[tuple[str, str]] = [
     ("tzadikim_gerim_baolam_hazeh", "הצדיקים הם גרים בעולם הזה"),
     ("danuhu_mechuyav_misha_shvatim", "מכירת יוסף דנוהו שהוא מחויב"),
     ("ever_min_hachai_kodem_sheteitzei", "אבר מן החי קודם שתצא נפשה"),
-    ("kuf_lamed_shana_dor_hamabul", "דור המבול ק\"ל שנה אדם הראשון מכירת יוסף"),
+    ("kuf_lamed_shana_dor_hamabul", 'דור המבול ק"ל שנה אדם הראשון מכירת יוסף'),
     ("shloshah_sarim_kaneh_veshet", "שר המשקים שר האופים שר הטבחים קנה ושט וורידין"),
     ("yosef_tzadik_lehashiram", "צדיק יסוד עולם להיישירם יוסף"),
     ("krias_yam_suf_mechirat_yosef", "קריעת ים סוף בזכות מכירת יוסף"),
@@ -320,7 +433,7 @@ MOTIF_SEARCHES: list[tuple[str, str]] = [
     ("chacham_roeh_et_hanolad", "חכם עדיף מנביא רואה את הנולד"),
     ("etz_hachaim_natuah_bemakom_chaim", "עץ החיים נטוע במקום חיים"),
     ("yitzchak_nismat_ketz_chai", "נשמת יצחק נתעבר ביוסף קץ חי"),
-    ("arba_bigdei_lavan_shabbat", "ארבעה בגדי לבן שבת האר\"י"),
+    ("arba_bigdei_lavan_shabbat", 'ארבעה בגדי לבן שבת האר"י'),
     ("yosef_pagam_bayesod_baal_asherah", "בעל ואשירה זכר ונקבה דקליפה"),
     ("tiferet_pnimiyut_haketer", "תפארת פנימיות הכתר"),
     ("yemina_usmala_uveinayhu_kalah", "ימינא ושמאלא ובינייהו כלה"),
@@ -367,17 +480,39 @@ def strip_nikud(s: str) -> str:
 
 
 ABBR_NORM = {
-    'הקב"ה': "הקדוש ברוך הוא", 'שהקב"ה': "שהקדוש ברוך הוא",
-    'עוה"ב': "עולם הבא", 'לעוה"ב': "לעולם הבא",
-    'עוה"ז': "עולם הזה", 'בעוה"ז': "בעולם הזה",
-    'נ"ח': "נר חנוכה", 'מ"מ': "מכל מקום", 'י"ל': "יש לומר",
-    'ע"י': "על ידי", 'וע"י': "ועל ידי", 'ע"כ': "על כן", 'וע"כ': "ועל כן",
-    'ק"ש': "קריאת שמע", 'ר"ת': "רבינו תם", 'שפ"ד': "שפיכות דמים",
-    'ע"ז': "עבודה זרה", 'ג"ע': "גילוי עריות", 'יו"ט': "יום טוב",
-    'כמ"ש': "כמו שכתוב", 'א"ר': "אמר רבי", 'חז"ל': "חכמינו זכרונם לברכה",
-    'ז"ל': "זכרונם לברכה", 'ס"ם': "סמאל", 'בהמ"ק': "בית המקדש", 'ביהמ"ק': "בית המקדש",
-    'כה"ג': "כהן גדול", 'אדה"ר': "אדם הראשון", 'ב"ש': "בית שמאי", 'ב"ה': "בית הלל",
-    'ר"ח': "ראש חודש", 'ש"ק': "שבת קודש", 'אמה"ח': "אבר מן החי",
+    'הקב"ה': "הקדוש ברוך הוא",
+    'שהקב"ה': "שהקדוש ברוך הוא",
+    'עוה"ב': "עולם הבא",
+    'לעוה"ב': "לעולם הבא",
+    'עוה"ז': "עולם הזה",
+    'בעוה"ז': "בעולם הזה",
+    'נ"ח': "נר חנוכה",
+    'מ"מ': "מכל מקום",
+    'י"ל': "יש לומר",
+    'ע"י': "על ידי",
+    'וע"י': "ועל ידי",
+    'ע"כ': "על כן",
+    'וע"כ': "ועל כן",
+    'ק"ש': "קריאת שמע",
+    'ר"ת': "רבינו תם",
+    'שפ"ד': "שפיכות דמים",
+    'ע"ז': "עבודה זרה",
+    'ג"ע': "גילוי עריות",
+    'יו"ט': "יום טוב",
+    'כמ"ש': "כמו שכתוב",
+    'א"ר': "אמר רבי",
+    'חז"ל': "חכמינו זכרונם לברכה",
+    'ז"ל': "זכרונם לברכה",
+    'ס"ם': "סמאל",
+    'בהמ"ק': "בית המקדש",
+    'ביהמ"ק': "בית המקדש",
+    'כה"ג': "כהן גדול",
+    'אדה"ר': "אדם הראשון",
+    'ב"ש': "בית שמאי",
+    'ב"ה': "בית הלל",
+    'ר"ח': "ראש חודש",
+    'ש"ק': "שבת קודש",
+    'אמה"ח': "אבר מן החי",
 }
 
 
@@ -420,11 +555,13 @@ def summarize_schema_nodes(node: dict[str, Any], prefix: str = "") -> list[dict[
         for child in node["nodes"]:
             out.extend(summarize_schema_nodes(child, full_en))
     elif full_en:
-        out.append({
-            "ref_prefix": full_en,
-            "he": he_title,
-            "depth": str(node.get("depth") or 2),
-        })
+        out.append(
+            {
+                "ref_prefix": full_en,
+                "he": he_title,
+                "depth": str(node.get("depth") or 2),
+            }
+        )
     return out
 
 
@@ -528,17 +665,23 @@ def search_sefaria_cached(key: str, query: str, offline_only: bool = False) -> l
                     ref = src.get("ref") or h.get("_id") or ""
                     he_ref = src.get("heRef") or ""
                     cats = src.get("categories") or []
-                    hl = ((h.get("highlight") or {}).get("naive_lemmatizer") or (h.get("highlight") or {}).get("exact") or [""])[0]
+                    hl = (
+                        (h.get("highlight") or {}).get("naive_lemmatizer")
+                        or (h.get("highlight") or {}).get("exact")
+                        or [""]
+                    )[0]
                     # Strip Sefaria ID trailing version tag if present
                     ref_clean = ref.split(" (")[0].strip()
                     if ref_clean and "Shem MiShmuel" not in ref_clean and not hrr.is_non_classical_ref(ref_clean):
-                        hits_out.append({
-                            "ref": ref_clean,
-                            "heRef": he_ref,
-                            "categories": cats,
-                            "score": h.get("_score") or 0.0,
-                            "highlight": clean_he(hl),
-                        })
+                        hits_out.append(
+                            {
+                                "ref": ref_clean,
+                                "heRef": he_ref,
+                                "categories": cats,
+                                "score": h.get("_score") or 0.0,
+                                "highlight": clean_he(hl),
+                            }
+                        )
                 break
         except Exception:
             continue
@@ -557,7 +700,30 @@ def flatten_text_with_refs(data: dict[str, Any]) -> list[tuple[str, str, str, st
     results: list[tuple[str, str, str, str]] = []
 
     def int_to_gem(n: int) -> str:
-        vals = [(400,"ת"),(300,"ש"),(200,"ר"),(100,"ק"),(90,"צ"),(80,"פ"),(70,"ע"),(60,"ס"),(50,"נ"),(40,"מ"),(30,"ל"),(20,"כ"),(10,"י"),(9,"ט"),(8,"ח"),(7,"ז"),(6,"ו"),(5,"ה"),(4,"ד"),(3,"ג"),(2,"ב"),(1,"א")]
+        vals = [
+            (400, "ת"),
+            (300, "ש"),
+            (200, "ר"),
+            (100, "ק"),
+            (90, "צ"),
+            (80, "פ"),
+            (70, "ע"),
+            (60, "ס"),
+            (50, "נ"),
+            (40, "מ"),
+            (30, "ל"),
+            (20, "כ"),
+            (10, "י"),
+            (9, "ט"),
+            (8, "ח"),
+            (7, "ז"),
+            (6, "ו"),
+            (5, "ה"),
+            (4, "ד"),
+            (3, "ג"),
+            (2, "ב"),
+            (1, "א"),
+        ]
         r = n
         o = ""
         while r > 0:
@@ -597,13 +763,62 @@ def center_excerpt(he_text: str, query_tokens: set[str], max_len: int = 320) -> 
 
 
 GENERIC_CUE_WORDS = [
-    "איתא", "ידוע", "מבואר", "והקשו", "הקשו", "קשה", "תמהו", "מקשו", "דחקו",
-    "כתבו", "כתב", "פירשו", "אמרו", "הסכימו", "דברי", "בדברי", "עפי", "עפ",
-    "בספרים", "בספה", "הק", "בספר", "חכמי", "האמת", "בעלי", "המקובלים",
-    "במקובלים", "מקובלים", "בכתבי", "הארי", "והארי", "האריזל", "בלקוטי",
-    "בליקוטי", "התורה", "מהאריזל", "מהארי", "המפרשים", "המפורשים", "במפרשים",
-    "הראשונים", "האחרונים", "קושית", "בקושיית", "כידוע", "כמבואר", "כמש",
-    "עכתד", "זל", "זצל", "זצללהה", "וע", "וצל", "היינו", "שנאמר", "כתיב",
+    "איתא",
+    "ידוע",
+    "מבואר",
+    "והקשו",
+    "הקשו",
+    "קשה",
+    "תמהו",
+    "מקשו",
+    "דחקו",
+    "כתבו",
+    "כתב",
+    "פירשו",
+    "אמרו",
+    "הסכימו",
+    "דברי",
+    "בדברי",
+    "עפי",
+    "עפ",
+    "בספרים",
+    "בספה",
+    "הק",
+    "בספר",
+    "חכמי",
+    "האמת",
+    "בעלי",
+    "המקובלים",
+    "במקובלים",
+    "מקובלים",
+    "בכתבי",
+    "הארי",
+    "והארי",
+    "האריזל",
+    "בלקוטי",
+    "בליקוטי",
+    "התורה",
+    "מהאריזל",
+    "מהארי",
+    "המפרשים",
+    "המפורשים",
+    "במפרשים",
+    "הראשונים",
+    "האחרונים",
+    "קושית",
+    "בקושיית",
+    "כידוע",
+    "כמבואר",
+    "כמש",
+    "עכתד",
+    "זל",
+    "זצל",
+    "זצללהה",
+    "וע",
+    "וצל",
+    "היינו",
+    "שנאמר",
+    "כתיב",
 ]
 GENERIC_CUE_TOKENS: set[str] = set()
 for _gw in GENERIC_CUE_WORDS:
@@ -620,9 +835,28 @@ def extract_anchor_content_tokens(anchor_text: str, cue: str) -> list[str]:
 
 def int_to_gem_simple(n: int) -> str:
     vals = [
-        (400, "ת"), (300, "ש"), (200, "ר"), (100, "ק"), (90, "צ"), (80, "פ"), (70, "ע"),
-        (60, "ס"), (50, "נ"), (40, "מ"), (30, "ל"), (20, "כ"), (10, "י"), (9, "ט"),
-        (8, "ח"), (7, "ז"), (6, "ו"), (5, "ה"), (4, "ד"), (3, "ג"), (2, "ב"), (1, "א"),
+        (400, "ת"),
+        (300, "ש"),
+        (200, "ר"),
+        (100, "ק"),
+        (90, "צ"),
+        (80, "פ"),
+        (70, "ע"),
+        (60, "ס"),
+        (50, "נ"),
+        (40, "מ"),
+        (30, "ל"),
+        (20, "כ"),
+        (10, "י"),
+        (9, "ט"),
+        (8, "ח"),
+        (7, "ז"),
+        (6, "ו"),
+        (5, "ה"),
+        (4, "ד"),
+        (3, "ג"),
+        (2, "ב"),
+        (1, "א"),
     ]
     r = n
     o = ""
@@ -641,77 +875,80 @@ def int_to_gem_simple(n: int) -> str:
     return f"{o}׳" if len(o) == 1 else f"{o[:-1]}״{o[-1]}"
 
 
-BOOK_HE_FALLBACKS: list[tuple[str, str]] = sorted([
-    ("Sha'ar HaPesukim", "שער הפסוקים"),
-    ("Sha'ar HaKavanot", "שער הכוונות"),
-    ("Sha'ar HaGilgulim", "שער הגלגולים"),
-    ("Pri Etz Chaim", "פרי עץ חיים"),
-    ("Sefer HaLikkutim", "ספר הליקוטים"),
-    ("Etz Chaim", "עץ חיים"),
-    ("Sefer Yetzirah", "ספר יצירה"),
-    ("Tikkunei Zohar", "תיקוני זוהר"),
-    ("Zohar Chadash", "זוהר חדש"),
-    ("Zohar", "זוהר הקדוש"),
-    ("Pardes Rimmonim", "פרדס רימונים"),
-    ("Beit Yosef", "בית יוסף"),
-    ("Tur", "טור"),
-    ("Turei Zahav on Shulchan Arukh, Orach Chayim", "טורי זהב על שולחן ערוך אורח חיים"),
-    ("Magen Avraham", "מגן אברהם"),
-    ("Shulchan Arukh, Orach Chayim", "שולחן ערוך אורח חיים"),
-    ("Hasagot HaRa'avad on Mishneh Torah", "השגות הראב\"ד על משנה תורה"),
-    ("Mishneh Torah", "רמב\"ם משנה תורה"),
-    ("Or HaChaim", "אור החיים"),
-    ("Kli Yakar", "כלי יקר"),
-    ("Sforno", "ספורנו"),
-    ("Rabbeinu Bahya", "רבינו בחיי"),
-    ("Ba'al HaTurim", "בעל הטורים"),
-    ("Daat Zekenim", "דעת זקנים"),
-    ("Chizkuni", "חזקוני"),
-    ("Torat HaAdam", "תורת האדם"),
-    ("Chovot HaLevavot", "חובות הלבבות"),
-    ("Duties of the Heart", "חובות הלבבות"),
-    ("Sefer HaIkkarim", "ספר העיקרים"),
-    ("Akeidat Yitzchak", "עקידת יצחק"),
-    ("Gevurot Hashem", "גבורות ה'"),
-    ("Chiddushei Agadot", "חידושי אגדות מהר\"ל"),
-    ("Ner Mitzvah", "נר מצוה"),
-    ("Gur Aryeh", "גור אריה"),
-    ("Tiferet Yisrael", "תפארת ישראל"),
-    ("Netzach Yisrael", "נצח ישראל"),
-    ("Avodat Yisrael", "עבודת ישראל"),
-    ("Beit Yaakov", "בית יעקב"),
-    ("Be'er Mayim Chaim", "באר מים חיים"),
-    ("Peri Tzadik", "פרי צדיק"),
-    ("Tiferet Shlomo", "תפארת שלמה"),
-    ("Ohev Yisrael", "אוהב ישראל"),
-    ("Bnei Yissaschar", "בני יששכר"),
-    ("Shenei Luchot HaBerit", "שני לוחות הברית (של\"ה)"),
-    ("Shenei Luchot HaBrit", "שני לוחות הברית (של\"ה)"),
-    ("Resisei Layla", "רסיסי לילה"),
-    ("Derekh Mitzvotekha", "דרך מצותיך"),
-    ("Tanya", "תניא"),
-    ("Torah Or", "תורה אור"),
-    ("Likkutei Torah", "ליקוטי תורה"),
-    ("Ramban", "רמב\"ן"),
-    ("Meshech Chokhmah", "משך חכמה"),
-    ("Haamek Davar", "העמק דבר"),
-    ("Panim Yafot", "פנים יפות"),
-    ("Kuzari", "ספר הכוזרי"),
-    ("Derashot HaRan", "דרשות הר\"ן"),
-    ("Mesillat Yesharim", "מסילת ישרים"),
-    ("Derekh Hashem", "דרך ה'"),
-    ("Da'at Tevunot", "דעת תבונות"),
-    ("Nefesh HaChayim", "נפש החיים"),
-    ("Tomer Devorah", "תומר דבורה"),
-    ("Derekh Chayim", "דרך חיים"),
-    ("Netivot Olam", "נתיבות עולם"),
-    ("Sefer HaChinukh", "ספר החינוך"),
-    ("Sefat Emet", "שפת אמת"),
-    ("Mei HaShiloach", "מי השילוח"),
-    ("Pri Tzadik", "פרי צדיק"),
-    ("Kedushat Levi", "קדושת לוי"),
-    ("Sod Yesharim", "סוד ישרים"),
-], key=lambda x: -len(x[0]))
+BOOK_HE_FALLBACKS: list[tuple[str, str]] = sorted(
+    [
+        ("Sha'ar HaPesukim", "שער הפסוקים"),
+        ("Sha'ar HaKavanot", "שער הכוונות"),
+        ("Sha'ar HaGilgulim", "שער הגלגולים"),
+        ("Pri Etz Chaim", "פרי עץ חיים"),
+        ("Sefer HaLikkutim", "ספר הליקוטים"),
+        ("Etz Chaim", "עץ חיים"),
+        ("Sefer Yetzirah", "ספר יצירה"),
+        ("Tikkunei Zohar", "תיקוני זוהר"),
+        ("Zohar Chadash", "זוהר חדש"),
+        ("Zohar", "זוהר הקדוש"),
+        ("Pardes Rimmonim", "פרדס רימונים"),
+        ("Beit Yosef", "בית יוסף"),
+        ("Tur", "טור"),
+        ("Turei Zahav on Shulchan Arukh, Orach Chayim", "טורי זהב על שולחן ערוך אורח חיים"),
+        ("Magen Avraham", "מגן אברהם"),
+        ("Shulchan Arukh, Orach Chayim", "שולחן ערוך אורח חיים"),
+        ("Hasagot HaRa'avad on Mishneh Torah", 'השגות הראב"ד על משנה תורה'),
+        ("Mishneh Torah", 'רמב"ם משנה תורה'),
+        ("Or HaChaim", "אור החיים"),
+        ("Kli Yakar", "כלי יקר"),
+        ("Sforno", "ספורנו"),
+        ("Rabbeinu Bahya", "רבינו בחיי"),
+        ("Ba'al HaTurim", "בעל הטורים"),
+        ("Daat Zekenim", "דעת זקנים"),
+        ("Chizkuni", "חזקוני"),
+        ("Torat HaAdam", "תורת האדם"),
+        ("Chovot HaLevavot", "חובות הלבבות"),
+        ("Duties of the Heart", "חובות הלבבות"),
+        ("Sefer HaIkkarim", "ספר העיקרים"),
+        ("Akeidat Yitzchak", "עקידת יצחק"),
+        ("Gevurot Hashem", "גבורות ה'"),
+        ("Chiddushei Agadot", 'חידושי אגדות מהר"ל'),
+        ("Ner Mitzvah", "נר מצוה"),
+        ("Gur Aryeh", "גור אריה"),
+        ("Tiferet Yisrael", "תפארת ישראל"),
+        ("Netzach Yisrael", "נצח ישראל"),
+        ("Avodat Yisrael", "עבודת ישראל"),
+        ("Beit Yaakov", "בית יעקב"),
+        ("Be'er Mayim Chaim", "באר מים חיים"),
+        ("Peri Tzadik", "פרי צדיק"),
+        ("Tiferet Shlomo", "תפארת שלמה"),
+        ("Ohev Yisrael", "אוהב ישראל"),
+        ("Bnei Yissaschar", "בני יששכר"),
+        ("Shenei Luchot HaBerit", 'שני לוחות הברית (של"ה)'),
+        ("Shenei Luchot HaBrit", 'שני לוחות הברית (של"ה)'),
+        ("Resisei Layla", "רסיסי לילה"),
+        ("Derekh Mitzvotekha", "דרך מצותיך"),
+        ("Tanya", "תניא"),
+        ("Torah Or", "תורה אור"),
+        ("Likkutei Torah", "ליקוטי תורה"),
+        ("Ramban", 'רמב"ן'),
+        ("Meshech Chokhmah", "משך חכמה"),
+        ("Haamek Davar", "העמק דבר"),
+        ("Panim Yafot", "פנים יפות"),
+        ("Kuzari", "ספר הכוזרי"),
+        ("Derashot HaRan", 'דרשות הר"ן'),
+        ("Mesillat Yesharim", "מסילת ישרים"),
+        ("Derekh Hashem", "דרך ה'"),
+        ("Da'at Tevunot", "דעת תבונות"),
+        ("Nefesh HaChayim", "נפש החיים"),
+        ("Tomer Devorah", "תומר דבורה"),
+        ("Derekh Chayim", "דרך חיים"),
+        ("Netivot Olam", "נתיבות עולם"),
+        ("Sefer HaChinukh", "ספר החינוך"),
+        ("Sefat Emet", "שפת אמת"),
+        ("Mei HaShiloach", "מי השילוח"),
+        ("Pri Tzadik", "פרי צדיק"),
+        ("Kedushat Levi", "קדושת לוי"),
+        ("Sod Yesharim", "סוד ישרים"),
+    ],
+    key=lambda x: -len(x[0]),
+)
 
 
 def fallback_he_ref(sref: str) -> str:
@@ -719,7 +956,7 @@ def fallback_he_ref(sref: str) -> str:
         return "שער הפסוקים, ספר קהלת ח׳–ט׳"
     for pref, he_name in BOOK_HE_FALLBACKS:
         if sref.startswith(pref):
-            tail = sref[len(pref):].strip(", ")
+            tail = sref[len(pref) :].strip(", ")
             nums = [int_to_gem_simple(int(n)) for n in re.findall(r"\d+", tail)]
             if nums:
                 return f"{he_name} {':'.join(nums)}"
@@ -833,12 +1070,24 @@ def main() -> int:
     ap.add_argument("--run-dir", default=None, help="Run directory containing vague_refs_inventory.json")
     ap.add_argument("--inventory", default=None, help="Explicit inventory JSON path override")
     ap.add_argument("--shortlist", default=None, help="Explicit shortlist JSON path override")
-    ap.add_argument("--offline-only", action="store_true", help="Never perform network requests; rank from local cache & SQLite only")
+    ap.add_argument(
+        "--offline-only",
+        action="store_true",
+        help="Never perform network requests; rank from local cache & SQLite only",
+    )
     args = ap.parse_args()
 
     run_dir = Path(args.run_dir) if args.run_dir else None
-    inv_path = Path(args.inventory) if args.inventory else (run_dir / "vague_refs_inventory.json" if run_dir else INVENTORY_PATH)
-    shortlist_path = Path(args.shortlist) if args.shortlist else (run_dir / "vague_candidates_shortlist.json" if run_dir else SHORTLIST_PATH)
+    inv_path = (
+        Path(args.inventory)
+        if args.inventory
+        else (run_dir / "vague_refs_inventory.json" if run_dir else INVENTORY_PATH)
+    )
+    shortlist_path = (
+        Path(args.shortlist)
+        if args.shortlist
+        else (run_dir / "vague_candidates_shortlist.json" if run_dir else SHORTLIST_PATH)
+    )
 
     for d in (VAGUE_RAW_DIR, IDX_DIR, TXT_DIR, SRCH_DIR):
         d.mkdir(parents=True, exist_ok=True)
@@ -905,7 +1154,10 @@ def main() -> int:
                     matched_leaves += 1
             print(f"  {b}: {len(leaves)} leaf nodes ({matched_leaves} matched)", flush=True)
 
-    print(f"2. Fetching/loading {len(all_motif_pairs)} motif search lists ({len(dynamic_queries)} dynamic item queries)...", flush=True)
+    print(
+        f"2. Fetching/loading {len(all_motif_pairs)} motif search lists ({len(dynamic_queries)} dynamic item queries)...",
+        flush=True,
+    )
     search_hits_by_motif: dict[str, list[dict[str, Any]]] = {}
     section_refs_from_search: set[str] = set()
     with ThreadPoolExecutor(max_workers=6) as pool:
@@ -968,29 +1220,100 @@ def main() -> int:
 
     def classify_simple(ref: str, cat_raw: str) -> tuple[str, str, str, str, str]:
         cl = cat_raw.lower()
-        if any(x in ref for x in (
-            "Sha'ar", "Pri Etz Chaim", "Etz Chaim", "Sefer HaLikkutim", "Sefer HaLikutim",
-            "Zohar", "Tikkunei", "Sefer Yetzirah", "Pardes Rimmonim", "Tomer Devorah", "Seder Zemirot", "Siddur"
-        )) or cl == "kabbalah":
-            return (ref.split(",")[0], "מקובלים / האריז\"ל", "zohar_kabbalah", "kabbalah_rishonim", "זוהר וקבלה")
-        if any(x in ref for x in (
-            "Beit Yosef", "Tur", "Turei Zahav", "Magen Avraham", "Shulchan Arukh", "Mishneh Torah",
-            "Hasagot HaRa'avad", "Rashi", "Rashbam", "Radak", "Metzudat", "Ramban", "Torat HaAdam",
-            "Sforno", "Or HaChaim", "Kli Yakar", "Meshech Chokhmah", "Haamek Davar", "Panim Yafot",
-            "Rabbeinu Bahya", "Rabeinu Bahya", "Ba'al HaTurim", "Baal HaTurim", "Daat Zekenim",
-            "Chizkuni", "Maharsha", "Ran", "Ra'avad", "Abudraham", "Akeidat Yitzchak",
-            "Chovot HaLevavot", "Duties of the Heart", "Sefer HaIkkarim", "Kuzari", "Derashot HaRan",
-            "Sefer HaChinukh", "Mesillat Yesharim", "Derekh Hashem", "Da'at Tevunot", "Nefesh HaChayim", "Levush"
-        )) or cl in ("halakhah", "commentary", "jewish thought", "musar"):
-            return (ref.split(",")[0].split(" on ")[0], "ראשונים ופוסקים", "rishonim", "kabbalah_rishonim", "ראשונים ופוסקים")
-        if "maharal" in cl or any(x in ref for x in ("Ner Mitzvah", "Gur Aryeh", "Gevurot Hashem", "Chiddushei Agadot", "Netzach Yisrael", "Tiferet Yisrael", "Derekh Chayim", "Netivot Olam")):
-            return (ref.split(",")[0], "מהר\"ל מפראג", "maharal", "maharal", "תורת המהר\"ל מפראג")
+        if (
+            any(
+                x in ref
+                for x in (
+                    "Sha'ar",
+                    "Pri Etz Chaim",
+                    "Etz Chaim",
+                    "Sefer HaLikkutim",
+                    "Sefer HaLikutim",
+                    "Zohar",
+                    "Tikkunei",
+                    "Sefer Yetzirah",
+                    "Pardes Rimmonim",
+                    "Tomer Devorah",
+                    "Seder Zemirot",
+                    "Siddur",
+                )
+            )
+            or cl == "kabbalah"
+        ):
+            return (ref.split(",")[0], 'מקובלים / האריז"ל', "zohar_kabbalah", "kabbalah_rishonim", "זוהר וקבלה")
+        if any(
+            x in ref
+            for x in (
+                "Beit Yosef",
+                "Tur",
+                "Turei Zahav",
+                "Magen Avraham",
+                "Shulchan Arukh",
+                "Mishneh Torah",
+                "Hasagot HaRa'avad",
+                "Rashi",
+                "Rashbam",
+                "Radak",
+                "Metzudat",
+                "Ramban",
+                "Torat HaAdam",
+                "Sforno",
+                "Or HaChaim",
+                "Kli Yakar",
+                "Meshech Chokhmah",
+                "Haamek Davar",
+                "Panim Yafot",
+                "Rabbeinu Bahya",
+                "Rabeinu Bahya",
+                "Ba'al HaTurim",
+                "Baal HaTurim",
+                "Daat Zekenim",
+                "Chizkuni",
+                "Maharsha",
+                "Ran",
+                "Ra'avad",
+                "Abudraham",
+                "Akeidat Yitzchak",
+                "Chovot HaLevavot",
+                "Duties of the Heart",
+                "Sefer HaIkkarim",
+                "Kuzari",
+                "Derashot HaRan",
+                "Sefer HaChinukh",
+                "Mesillat Yesharim",
+                "Derekh Hashem",
+                "Da'at Tevunot",
+                "Nefesh HaChayim",
+                "Levush",
+            )
+        ) or cl in ("halakhah", "commentary", "jewish thought", "musar"):
+            return (
+                ref.split(",")[0].split(" on ")[0],
+                "ראשונים ופוסקים",
+                "rishonim",
+                "kabbalah_rishonim",
+                "ראשונים ופוסקים",
+            )
+        if "maharal" in cl or any(
+            x in ref
+            for x in (
+                "Ner Mitzvah",
+                "Gur Aryeh",
+                "Gevurot Hashem",
+                "Chiddushei Agadot",
+                "Netzach Yisrael",
+                "Tiferet Yisrael",
+                "Derekh Chayim",
+                "Netivot Olam",
+            )
+        ):
+            return (ref.split(",")[0], 'מהר"ל מפראג', "maharal", "maharal", 'תורת המהר"ל מפראג')
         if cl == "tanakh":
-            return (ref.split()[0], "תנ\"ך", "tanach", "kabbalah_rishonim", "תנ\"ך")
+            return (ref.split()[0], 'תנ"ך', "tanach", "kabbalah_rishonim", 'תנ"ך')
         if cl == "talmud":
             return (ref.split()[0], "תלמוד בבלי", "bavli", "kabbalah_rishonim", "תלמוד בבלי")
         if cl == "midrash":
-            return (ref.split(",")[0], "חז\"ל", "midrash_aggadah", "kabbalah_rishonim", "מדרשי חז\"ל")
+            return (ref.split(",")[0], 'חז"ל', "midrash_aggadah", "kabbalah_rishonim", 'מדרשי חז"ל')
         return (ref.split(",")[0], "ספרי המחשבה והחסידות", "chassidus_acharonim", "classic_chassidus", "ספרי חסידות")
 
     # Local in-memory store for ranking: ref -> (he_ref, cat, he_text, norm_tok_seq, norm_tok_counter)
@@ -1023,7 +1346,9 @@ def main() -> int:
                 existing_refs.add(sref)
                 url = f"https://www.sefaria.org/{sref.strip().replace(' ', '_').replace(':', '.')}"
                 ws = cons.split()
-                new_segments.append((sref, url, book_he, author_he, cat, stream, stream_lbl, he_txt, cons, len(ws), resolved_href))
+                new_segments.append(
+                    (sref, url, book_he, author_he, cat, stream, stream_lbl, he_txt, cons, len(ws), resolved_href)
+                )
             if sref not in existing_fts_refs:
                 existing_fts_refs.add(sref)
                 ws = cons.split()
@@ -1049,7 +1374,19 @@ def main() -> int:
             existing_refs.add(k89)
             cur.execute(
                 "INSERT OR IGNORE INTO segments (sefaria_ref, sefaria_url, book_he, author_he, category, intellectual_stream, stream_label_he, he_text, he_consonants, word_count, he_ref) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-                (k89, combined_url, "שער הפסוקים", "רבי חיים ויטאל (מהרח\"ו משם האריז\"ל)", "zohar_kabbalah", "kabbalah_rishonim", "זוהר וקבלה", combined_he, combined_cons, len(ws89), combined_href),
+                (
+                    k89,
+                    combined_url,
+                    "שער הפסוקים",
+                    'רבי חיים ויטאל (מהרח"ו משם האריז"ל)',
+                    "zohar_kabbalah",
+                    "kabbalah_rishonim",
+                    "זוהר וקבלה",
+                    combined_he,
+                    combined_cons,
+                    len(ws89),
+                    combined_href,
+                ),
             )
         if k89 not in existing_fts_refs:
             existing_fts_refs.add(k89)
@@ -1065,7 +1402,9 @@ def main() -> int:
     if new_he_refs:
         cur.executemany("INSERT OR IGNORE INTO seg_he_refs VALUES (?,?)", new_he_refs)
     conn.commit()
-    print(f"   Added {len(new_segments)} new segments, {len(new_fts)} FTS rows, and {len(new_he_refs)} he_refs to sefaria.sqlite (cand_pool={len(cand_pool):,}).")
+    print(
+        f"   Added {len(new_segments)} new segments, {len(new_fts)} FTS rows, and {len(new_he_refs)} he_refs to sefaria.sqlite (cand_pool={len(cand_pool):,})."
+    )
 
     print("5. Building BM25 inverted index over cand_pool and ranking top 5 candidates per vague item...")
     postings: dict[str, list[str]] = defaultdict(list)
@@ -1101,23 +1440,87 @@ def main() -> int:
     def bm25_tf(tf: int, dl: int) -> float:
         return (tf * (K1 + 1.0)) / (tf + K1 * (1.0 - B_NORM + B_NORM * (dl / avgdl)))
 
-    LURIANIC_BOOKS = ("Sha'ar HaPesukim", "Sefer HaLikkutim", "Sefer HaLikutim", "Pri Etz Chaim", "Sha'ar HaKavanot", "Sha'ar HaGilgulim", "Etz Chaim", "Siddur")
-    KABBALAH_BOOKS = LURIANIC_BOOKS + ("Zohar", "Sefer Yetzirah", "Tikkunei Zohar", "Pardes Rimmonim", "Tomer Devorah", "Shenei Luchot")
+    LURIANIC_BOOKS = (
+        "Sha'ar HaPesukim",
+        "Sefer HaLikkutim",
+        "Sefer HaLikutim",
+        "Pri Etz Chaim",
+        "Sha'ar HaKavanot",
+        "Sha'ar HaGilgulim",
+        "Etz Chaim",
+        "Siddur",
+    )
+    KABBALAH_BOOKS = LURIANIC_BOOKS + (
+        "Zohar",
+        "Sefer Yetzirah",
+        "Tikkunei Zohar",
+        "Pardes Rimmonim",
+        "Tomer Devorah",
+        "Shenei Luchot",
+    )
     MEFARSHIM_BOOKS = (
-        "Rashi", "Rashbam", "Ramban", "Tosafot", "Ran", "Radak", "Metzudat", "Beit Yosef",
-        "Tur", "Turei Zahav", "Magen Avraham", "Shulchan Arukh", "Mishneh Torah", "Hasagot HaRa'avad",
-        "Torat HaAdam", "Or HaChaim", "Kli Yakar", "Sforno", "Rabbeinu Bahya", "Rabeinu Bahya",
-        "Ba'al HaTurim", "Baal HaTurim", "Daat Zekenim", "Chizkuni", "Akeidat Yitzchak",
-        "Meshech Chokhmah", "Haamek Davar", "Panim Yafot", "Kuzari", "Derashot HaRan",
-        "Sefer HaChinukh", "Mesillat Yesharim", "Derekh Hashem", "Da'at Tevunot", "Nefesh HaChayim",
-        "Chovot HaLevavot", "Duties of the Heart", "Sefer HaIkkarim", "Maharsha", "Ner Mitzvah",
-        "Gevurot Hashem", "Gur Aryeh", "Chiddushei Agadot", "Netzach Yisrael", "Tiferet Yisrael",
-        "Derekh Chayim", "Netivot Olam",
+        "Rashi",
+        "Rashbam",
+        "Ramban",
+        "Tosafot",
+        "Ran",
+        "Radak",
+        "Metzudat",
+        "Beit Yosef",
+        "Tur",
+        "Turei Zahav",
+        "Magen Avraham",
+        "Shulchan Arukh",
+        "Mishneh Torah",
+        "Hasagot HaRa'avad",
+        "Torat HaAdam",
+        "Or HaChaim",
+        "Kli Yakar",
+        "Sforno",
+        "Rabbeinu Bahya",
+        "Rabeinu Bahya",
+        "Ba'al HaTurim",
+        "Baal HaTurim",
+        "Daat Zekenim",
+        "Chizkuni",
+        "Akeidat Yitzchak",
+        "Meshech Chokhmah",
+        "Haamek Davar",
+        "Panim Yafot",
+        "Kuzari",
+        "Derashot HaRan",
+        "Sefer HaChinukh",
+        "Mesillat Yesharim",
+        "Derekh Hashem",
+        "Da'at Tevunot",
+        "Nefesh HaChayim",
+        "Chovot HaLevavot",
+        "Duties of the Heart",
+        "Sefer HaIkkarim",
+        "Maharsha",
+        "Ner Mitzvah",
+        "Gevurot Hashem",
+        "Gur Aryeh",
+        "Chiddushei Agadot",
+        "Netzach Yisrael",
+        "Tiferet Yisrael",
+        "Derekh Chayim",
+        "Netivot Olam",
     )
     CHASSIDIC_HOMILETIC = (
-        "Beit Yaakov", "Be'er Mayim Chaim", "Peri Tzadik", "Pri Tzadik", "Tiferet Shlomo",
-        "Avodat Yisrael", "Ohev Yisrael", "Resisei Layla", "Mei HaShiloach", "Sefat Emet",
-        "Kedushat Levi", "Bnei Yissaschar", "Sod Yesharim",
+        "Beit Yaakov",
+        "Be'er Mayim Chaim",
+        "Peri Tzadik",
+        "Pri Tzadik",
+        "Tiferet Shlomo",
+        "Avodat Yisrael",
+        "Ohev Yisrael",
+        "Resisei Layla",
+        "Mei HaShiloach",
+        "Sefat Emet",
+        "Kedushat Levi",
+        "Bnei Yissaschar",
+        "Sod Yesharim",
     )
 
     shortlist_items: list[dict[str, Any]] = []
@@ -1177,7 +1580,9 @@ def main() -> int:
                         break
         elif fam == "kabbalah_chachmei_haemet":
             for sref, _ in bm25_top[:1500]:
-                if sref not in seen_pool and (any(b in sref for b in KABBALAH_BOOKS) or cand_pool[sref][1] == "zohar_kabbalah"):
+                if sref not in seen_pool and (
+                    any(b in sref for b in KABBALAH_BOOKS) or cand_pool[sref][1] == "zohar_kabbalah"
+                ):
                     pool_refs.append(sref)
                     seen_pool.add(sref)
                     if len(pool_refs) >= 240:
@@ -1190,7 +1595,9 @@ def main() -> int:
                     if len(pool_refs) >= 240:
                         break
 
-        anc_stem_bigrams = {(_proclitic_stem(anc_toks[i]), _proclitic_stem(anc_toks[i + 1])) for i in range(len(anc_toks) - 1)}
+        anc_stem_bigrams = {
+            (_proclitic_stem(anc_toks[i]), _proclitic_stem(anc_toks[i + 1])) for i in range(len(anc_toks) - 1)
+        }
 
         ranked: list[tuple[float, str]] = []
         for sref in pool_refs:
@@ -1200,7 +1607,9 @@ def main() -> int:
             # Anchor IDF coverage (with proclitic-stem credit) + exact/stem bigram & trigram matches
             d_stem_set = set(d_cnt.keys()) | {_proclitic_stem(x) for x in d_cnt}
             shared_anc_idf = sum(
-                idf.get(w, 0.5) if w in d_cnt else (0.7 * idf.get(w, 0.5) if (w in d_stem_set or _proclitic_stem(w) in d_stem_set) else 0.0)
+                idf.get(w, 0.5)
+                if w in d_cnt
+                else (0.7 * idf.get(w, 0.5) if (w in d_stem_set or _proclitic_stem(w) in d_stem_set) else 0.0)
                 for w in anc_set
             )
             cov_bonus = 25.0 * (shared_anc_idf / anc_idf_sum)
@@ -1232,7 +1641,13 @@ def main() -> int:
                 elif cat == "zohar_kabbalah":
                     prior += 12.0
             elif fam in ("mefarshim", "rishonim_acharonim"):
-                if any(b in sref for b in MEFARSHIM_BOOKS) or cat in ("rishonim", "maharal", "bavli", "midrash_aggadah", "tanach"):
+                if any(b in sref for b in MEFARSHIM_BOOKS) or cat in (
+                    "rishonim",
+                    "maharal",
+                    "bavli",
+                    "midrash_aggadah",
+                    "tanach",
+                ):
                     prior += 18.0
                 elif any(b in sref for b in CHASSIDIC_HOMILETIC):
                     prior -= 14.0
@@ -1240,7 +1655,9 @@ def main() -> int:
                 if cat in ("chassidus_acharonim", "maharal", "zohar_kabbalah", "rishonim"):
                     prior += 4.0
 
-            if len(he_txt) < 28 or any(bad in sref for bad in ("Glick", "Sermons Unto", "Contemporary", "Learning to Read")):
+            if len(he_txt) < 28 or any(
+                bad in sref for bad in ("Glick", "Sermons Unto", "Contemporary", "Learning to Read")
+            ):
                 prior -= 18.0
 
             # Avoid recommending standalone Ecclesiastes 8 heading when combined 8-9 is available
@@ -1263,28 +1680,34 @@ def main() -> int:
                 surl = "https://www.sefaria.org/Sha'ar_HaPesukim,_Book_of_Ecclesiastes.8"
             else:
                 surl = f"https://www.sefaria.org/{sref.strip().replace(' ', '_').replace(':', '.')}"
-            top_cands.append({
-                "sefaria_ref": sref,
-                "he_ref": hrr.resolve_hebrew_ref(sref, href or fallback_he_ref(sref), allow_book_fallback=True) or href or fallback_he_ref(sref),
-                "category": cat,
-                "sefaria_url": surl,
-                "score": round(sc, 2),
-                "centered_excerpt_he": center_excerpt(he_txt, q_all_set, 340),
-                "full_he": he_txt[:1200],
-            })
+            top_cands.append(
+                {
+                    "sefaria_ref": sref,
+                    "he_ref": hrr.resolve_hebrew_ref(sref, href or fallback_he_ref(sref), allow_book_fallback=True)
+                    or href
+                    or fallback_he_ref(sref),
+                    "category": cat,
+                    "sefaria_url": surl,
+                    "score": round(sc, 2),
+                    "centered_excerpt_he": center_excerpt(he_txt, q_all_set, 340),
+                    "full_he": he_txt[:1200],
+                }
+            )
             if len(top_cands) >= 5:
                 break
 
-        shortlist_items.append({
-            "vague_id": vid,
-            "maamar_id": it["maamar_id"],
-            "seg_index": it["seg_index"],
-            "cue": cue,
-            "cue_family": fam,
-            "source_anchor": it["source_anchor"],
-            "context_he": it["context_he"],
-            "candidates": top_cands,
-        })
+        shortlist_items.append(
+            {
+                "vague_id": vid,
+                "maamar_id": it["maamar_id"],
+                "seg_index": it["seg_index"],
+                "cue": cue,
+                "cue_family": fam,
+                "source_anchor": it["source_anchor"],
+                "context_he": it["context_he"],
+                "candidates": top_cands,
+            }
+        )
 
     atomic_write_json(shortlist_path, {"total_items": len(shortlist_items), "items": shortlist_items})
     print(f"SUCCESS! Wrote {shortlist_path} with BM25+n-gram ranked candidates for {len(shortlist_items)} items.")

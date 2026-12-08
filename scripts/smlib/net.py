@@ -157,7 +157,7 @@ def parse_retry_after(value: str | None, *, now: datetime | None = None) -> floa
 
 
 def _backoff_delay(attempt: int, base: float, cap: float, rng: random.Random) -> float:
-    return min(cap, base * (2 ** attempt)) + rng.uniform(0.0, base)
+    return min(cap, base * (2**attempt)) + rng.uniform(0.0, base)
 
 
 _HTTPX_CLIENT_LOCK = threading.Lock()

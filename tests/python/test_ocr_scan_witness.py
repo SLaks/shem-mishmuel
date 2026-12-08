@@ -37,7 +37,7 @@ def _make_local_shard(raw: str, nikud: str) -> dict:
         "section_id": "chanukah",
         "sequence_in_year": 1,
         "year": {
-            "hebrew": "תרע\"ה",
+            "hebrew": 'תרע"ה',
             "numeric": 5675,
             "historical_era": "wwi_refugee_lodz",
             "era_label_he": "גלות פולין במלחמת העולם הראשונה",
@@ -58,7 +58,7 @@ def _make_local_shard(raw: str, nikud: str) -> dict:
                 "focus_quote_he": "מאי חנוכה",
             },
             "kushyos": [],
-            "core_yesod": {"statement_he": "אור החנוכה.", "intellectual_roots": ["מהר\"ל"]},
+            "core_yesod": {"statement_he": "אור החנוכה.", "intellectual_roots": ['מהר"ל']},
             "avodah_takeaway_he": "להאיר בתורה.",
         },
         "segments": [
@@ -230,7 +230,10 @@ class TestWitnessDiffAndScanIntegration(unittest.TestCase):
             txt_p = tdir / "bnei_braq_ed.txt"
             txt_p.write_text("הקדמה ארוכה מאוד ויש לומר כי האדם מכון משכן חיצונים וכחות רעות מאוד", encoding="utf-8")
             js_p = tdir / "alt.json"
-            js_p.write_text(json.dumps({"he": [["ויש לומר כי האדם מכון משכן חיצונים וכחות רעות מאוד"]]}, ensure_ascii=False), encoding="utf-8")
+            js_p.write_text(
+                json.dumps({"he": [["ויש לומר כי האדם מכון משכן חיצונים וכחות רעות מאוד"]]}, ensure_ascii=False),
+                encoding="utf-8",
+            )
             pdf_p = tdir / "missing_lib.pdf"
             pdf_p.write_bytes(b"%PDF-1.4 dummy")
 
@@ -281,7 +284,9 @@ class TestWitnessDiffAndScanIntegration(unittest.TestCase):
                         [{"char": "ם", "prob": 0.99}],
                     ]
                 page_words.append(entry)
-            (ocr_dir / "page_0001.json").write_text(json.dumps({"page": 1, "words": page_words}, ensure_ascii=False), encoding="utf-8")
+            (ocr_dir / "page_0001.json").write_text(
+                json.dumps({"page": 1, "words": page_words}, ensure_ascii=False), encoding="utf-8"
+            )
             (pages_dir / "page_0001.png").write_bytes(b"FAKEPNG")
 
             saved_boxes: list[tuple[int, int, int, int]] = []
@@ -310,7 +315,18 @@ class TestWitnessDiffAndScanIntegration(unittest.TestCase):
                     run_dir,
                     berel_scores_override={("chanukah-5675-02", 1): [0.02] * len(raw.split())},
                     shards_override=[(sp, doc)],
-                    sm_counts_override=Counter({"חיצונים": 200, "האדם": 50, "בונה": 50, "מכון": 50, "משכן": 50, "וכחות": 50, "רעות": 50, "בעולם": 50}),
+                    sm_counts_override=Counter(
+                        {
+                            "חיצונים": 200,
+                            "האדם": 50,
+                            "בונה": 50,
+                            "מכון": 50,
+                            "משכן": 50,
+                            "וכחות": 50,
+                            "רעות": 50,
+                            "בעולם": 50,
+                        }
+                    ),
                     classical_counts_override=Counter({"חיצונים": 400}),
                     crop_lines=True,
                 )

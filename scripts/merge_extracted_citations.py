@@ -48,33 +48,147 @@ PERSIST_KEY_PATH = ROOT / "local_db" / "citation_completeness_key.json"
 PERSIST_VERDICTS_DIR = ROOT / "local_db" / "blind_verdicts"
 
 INTRO_CUE_TOKENS = {
-    'ברש"י', 'וברש"י', 'פרש"י', 'ופרש"י', 'פירש"י', 'ופירש"י', 'בפירש"י', 'שפירש"י', 'כפירש"י', 'רש"י',
-    'ברמב"ן', 'וברמב"ן', 'הרמב"ן', 'דרמב"ן', 'רמב"ן', "בתוס'", "ובתוס'", "תוס'",
-    'ברמב"ם', 'וברמב"ם', 'הרמב"ם', 'דרמב"ם', 'רמב"ם',
-    "במדרש", "ובמדרש", "המדרש", "מדרש", 'במד"ר', 'ובמד"ר', 'במ"ר', 'ובמ"ר', 'בב"ר', 'ובב"ר', 'שמו"ר', 'ויק"ר', 'במדב"ר',
-    'בש"ס', 'ובש"ס', "בגמרא", "ובגמרא", "גמרא", "בירושלמי", "ובירושלמי",
-    "כתיב", "דכתיב", "וכתיב", "שנאמר", "ושנאמר", 'כמ"ש', 'וכמ"ש', 'דכמ"ש',
-    "בפסוק", "ובפסוק", 'וז"ל', 'ז"ל', 'בזוה"ק', 'ובזוה"ק', 'זוה"ק', "בזוהר", "ובזוהר", "זוהר",
-    'בתקה"ז', 'ובתקה"ז', 'תקה"ז', 'באריז"ל', 'בהאריז"ל', 'האריז"ל',
-    "ואיתא", "איתא", "שאיתא", "דאיתא", "דתניא", "תניא", 'ת"ר', "דתנן", "תנן",
-    "ובסוף", "בסוף", "ה'", "מהל'", "בהל'", "הלכות", "פרק", 'פ"ט', 'פ"ה', 'מ"י',
-    "פרשה", "פרשת", "פר'", "פ'", 'ד"ה', "בספר", "ספר", "במאמר", "מאמר", "בליקוטי", "ליקוטי",
-    "סי'", "סימן", "דף", "ע\"א", "ע\"ב", "רמז", "אות", 'ח"א', 'ח"ב', 'ח"ג', "רבה", "משנה", "במשנה",
-    "שם", "לעיל", "בפנים", "יצירה", "עזרא", "כתבי",
-    "תשובה", "מלאכים", "מלכים", "מגילה", "חנוכה", "שבת", "ברכות", "יומא",
+    'ברש"י',
+    'וברש"י',
+    'פרש"י',
+    'ופרש"י',
+    'פירש"י',
+    'ופירש"י',
+    'בפירש"י',
+    'שפירש"י',
+    'כפירש"י',
+    'רש"י',
+    'ברמב"ן',
+    'וברמב"ן',
+    'הרמב"ן',
+    'דרמב"ן',
+    'רמב"ן',
+    "בתוס'",
+    "ובתוס'",
+    "תוס'",
+    'ברמב"ם',
+    'וברמב"ם',
+    'הרמב"ם',
+    'דרמב"ם',
+    'רמב"ם',
+    "במדרש",
+    "ובמדרש",
+    "המדרש",
+    "מדרש",
+    'במד"ר',
+    'ובמד"ר',
+    'במ"ר',
+    'ובמ"ר',
+    'בב"ר',
+    'ובב"ר',
+    'שמו"ר',
+    'ויק"ר',
+    'במדב"ר',
+    'בש"ס',
+    'ובש"ס',
+    "בגמרא",
+    "ובגמרא",
+    "גמרא",
+    "בירושלמי",
+    "ובירושלמי",
+    "כתיב",
+    "דכתיב",
+    "וכתיב",
+    "שנאמר",
+    "ושנאמר",
+    'כמ"ש',
+    'וכמ"ש',
+    'דכמ"ש',
+    "בפסוק",
+    "ובפסוק",
+    'וז"ל',
+    'ז"ל',
+    'בזוה"ק',
+    'ובזוה"ק',
+    'זוה"ק',
+    "בזוהר",
+    "ובזוהר",
+    "זוהר",
+    'בתקה"ז',
+    'ובתקה"ז',
+    'תקה"ז',
+    'באריז"ל',
+    'בהאריז"ל',
+    'האריז"ל',
+    "ואיתא",
+    "איתא",
+    "שאיתא",
+    "דאיתא",
+    "דתניא",
+    "תניא",
+    'ת"ר',
+    "דתנן",
+    "תנן",
+    "ובסוף",
+    "בסוף",
+    "ה'",
+    "מהל'",
+    "בהל'",
+    "הלכות",
+    "פרק",
+    'פ"ט',
+    'פ"ה',
+    'מ"י',
+    "פרשה",
+    "פרשת",
+    "פר'",
+    "פ'",
+    'ד"ה',
+    "בספר",
+    "ספר",
+    "במאמר",
+    "מאמר",
+    "בליקוטי",
+    "ליקוטי",
+    "סי'",
+    "סימן",
+    "דף",
+    'ע"א',
+    'ע"ב',
+    "רמז",
+    "אות",
+    'ח"א',
+    'ח"ב',
+    'ח"ג',
+    "רבה",
+    "משנה",
+    "במשנה",
+    "שם",
+    "לעיל",
+    "בפנים",
+    "יצירה",
+    "עזרא",
+    "כתבי",
+    "תשובה",
+    "מלאכים",
+    "מלכים",
+    "מגילה",
+    "חנוכה",
+    "שבת",
+    "ברכות",
+    "יומא",
 }
 
 TRAILING_META_TOKENS = {
-    'עכ"ל', 'עכ"ד', 'עי"ש', 'עיי"ש', 'ע"ש', "וכו'", "וגו'", "וכולי", "בלבד",
+    'עכ"ל',
+    'עכ"ד',
+    'עי"ש',
+    'עיי"ש',
+    'ע"ש',
+    "וכו'",
+    "וגו'",
+    "וכולי",
+    "בלבד",
 }
 
 _PROCLITICS_SET = set("מבלכהושד")
-_QUOTE_CONT_RE = re.compile(
-    r'^\s*(?:עפ"י|על\s+פי|ע"פ|ע"י|על\s+ידי|באופן|מפני|מחמת|לפי|כפי|במה\s+ש)'
-)
-_INDIRECT_Q_FRAME_RE = re.compile(
-    r"(?:ו?יש\s+(?:לפרש|לבאר)|להבין|לבאר)\s+(?:מה|מהו|למה|מאי|איך|מדוע)"
-)
+_QUOTE_CONT_RE = re.compile(r'^\s*(?:עפ"י|על\s+פי|ע"פ|ע"י|על\s+ידי|באופן|מפני|מחמת|לפי|כפי|במה\s+ש)')
+_INDIRECT_Q_FRAME_RE = re.compile(r"(?:ו?יש\s+(?:לפרש|לבאר)|להבין|לבאר)\s+(?:מה|מהו|למה|מאי|איך|מדוע)")
 
 
 def load_blind_verdicts(verdicts_dir: Path) -> dict[str, dict[str, Any]]:
@@ -124,7 +238,23 @@ def _token_matches_source(raw_tok: str, src_stems: set[str]) -> bool:
 def _is_wrapper_token(raw_t: str) -> bool:
     if raw_t in INTRO_CUE_TOKENS or raw_t in TRAILING_META_TOKENS:
         return True
-    if raw_t in ("וכתב", "כתב", "שכתב", "אמר", "דאמר", "שאמר", "ובמדרש", "נאמר", "שנאמר", "בשינוי", "לשון", "מעט", "הצריך", "לענינינו", "לעניינינו"):
+    if raw_t in (
+        "וכתב",
+        "כתב",
+        "שכתב",
+        "אמר",
+        "דאמר",
+        "שאמר",
+        "ובמדרש",
+        "נאמר",
+        "שנאמר",
+        "בשינוי",
+        "לשון",
+        "מעט",
+        "הצריך",
+        "לענינינו",
+        "לעניינינו",
+    ):
         return True
     # Acronym / locator / gematria token like מ"ד, פ"ה, מ"י, ט', י"ג
     if re.match(r"^(?:[פדמבלכהו])?[\u05D0-\u05EA]{1,3}[\"'][א-ת]{0,2}$", raw_t):
@@ -172,19 +302,18 @@ def _strip_intro_for_quote(
     # Check source alignment & constrained paraphrase / indirect-speech gate
     if source_text_he.strip():
         src_norm_tokens = [
-            czm.skeleton_vav_yod(w)
-            for w in czm.norm_cons(czm.expand_aramaic_abbrs(source_text_he)).split()
-            if w
+            czm.skeleton_vav_yod(w) for w in czm.norm_cons(czm.expand_aramaic_abbrs(source_text_he)).split() if w
         ]
         src_stems = set(src_norm_tokens)
         for sw in src_norm_tokens:
             if len(sw) >= 4 and sw[0] in _PROCLITICS_SET:
                 src_stems.add(sw[1:])
 
-        has_explicit_marker = any(
-            mk in raw_full[max(0, cs - 12) : min(len(raw_full), ce + 14)]
-            for mk in ('עכ"ל', 'עכ"ד', 'וז"ל', 'ז"ל')
-        ) if raw_full else False
+        has_explicit_marker = (
+            any(mk in raw_full[max(0, cs - 12) : min(len(raw_full), ce + 14)] for mk in ('עכ"ל', 'עכ"ד', 'וז"ל', 'ז"ל'))
+            if raw_full
+            else False
+        )
 
         # Bounded source-guided edge trim on leftover bibliographic/wrapper tokens only
         while w0 < w1 and not _token_matches_source(tokens[w0]["raw"], src_stems):
@@ -205,9 +334,9 @@ def _strip_intro_for_quote(
         # Content-word overlap gate (don't quote paraphrases mislabeled as direct_quote)
         span_toks = [tokens[k]["raw"] for k in range(w0, w1 + 1)]
         content_toks = [
-            t for t in span_toks
-            if len(czm.norm_cons(_clean_tok_for_quote(t))) >= 3
-            and _clean_tok_for_quote(t) not in czm.STOPWORDS_HE
+            t
+            for t in span_toks
+            if len(czm.norm_cons(_clean_tok_for_quote(t))) >= 3 and _clean_tok_for_quote(t) not in czm.STOPWORDS_HE
         ]
         if len(content_toks) >= 3 and not has_explicit_marker:
             hits = sum(1 for t in content_toks if _token_matches_source(t, src_stems))
@@ -270,7 +399,8 @@ def _finalize_quote_punct_edits(
 
     quote_spans: list[tuple[int, int, str]] = []
     dir_quotes = [
-        c for c in final_seg_cits
+        c
+        for c in final_seg_cits
         if c.get("citation_mode") == "direct_quote"
         and (c.get("verification") or {}).get("status") != "unconfirmed_marked_circle"
         and (c["source_anchor"]["char_end"] - c["source_anchor"]["char_start"]) >= 12
@@ -294,7 +424,9 @@ def _finalize_quote_punct_edits(
                 q_ce -= 1
             if _rt_overlaps(q_cs, q_cs, rt_spans) or _rt_overlaps(q_ce, q_ce, rt_spans):
                 continue
-            if sub_segments and not any(int(sb["raw_start"]) <= q_cs and q_ce <= int(sb["raw_end"]) for sb in sub_segments):
+            if sub_segments and not any(
+                int(sb["raw_start"]) <= q_cs and q_ce <= int(sb["raw_end"]) for sb in sub_segments
+            ):
                 continue
             if q_ce - q_cs >= 8:
                 raw_q_ranges.append((q_cs, q_ce))
@@ -310,7 +442,7 @@ def _finalize_quote_punct_edits(
             continue
         quote_spans.append((q_cs, q_ce, "nested" if is_nested else "outer"))
 
-    for qw in (extra_nested_quotes or []):
+    for qw in extra_nested_quotes or []:
         if not isinstance(qw, list) or len(qw) != 2:
             continue
         w0, w1 = qw
@@ -361,7 +493,9 @@ def _finalize_quote_punct_edits(
             continue
         if rp < prev_end:
             continue
-        if sub_segments and not any(int(sb["raw_start"]) <= rp and rp + rl <= int(sb["raw_end"]) for sb in sub_segments):
+        if sub_segments and not any(
+            int(sb["raw_start"]) <= rp and rp + rl <= int(sb["raw_end"]) for sb in sub_segments
+        ):
             continue
         clean_edits.append(pe)
         prev_end = rp + rl
@@ -379,8 +513,7 @@ def repair_segment_editorial_punct(seg: dict[str, Any], seg_cits: list[dict[str,
         return False
     raw = seg.get("source_raw", "")
     tokens = [
-        {"w": idx, "cs": m.start(), "ce": m.end(), "raw": m.group(0)}
-        for idx, m in enumerate(re.finditer(r"\S+", raw))
+        {"w": idx, "cs": m.start(), "ce": m.end(), "raw": m.group(0)} for idx, m in enumerate(re.finditer(r"\S+", raw))
     ]
     if len(tokens) < 5:
         return False
@@ -460,8 +593,7 @@ def build_editorial_for_segment(
     raw_splits = sobj.get("splits") or []
     if raw_splits:
         forbidden_char_spans = [
-            (c["source_anchor"]["char_start"], c["source_anchor"]["char_end"])
-            for c in final_seg_cits
+            (c["source_anchor"]["char_start"], c["source_anchor"]["char_end"]) for c in final_seg_cits
         ] + rt_spans
         prev_sw = 0
         for item_sp in raw_splits:
@@ -581,7 +713,11 @@ def build_editorial_for_segment(
                         "step_he": step_p,
                     }
                 )
-        ok_subs = len(sub_segments) >= 2 and sub_segments[-1]["raw_end"] <= len(raw) and raw[sub_segments[-1]["raw_end"]:].strip() == ""
+        ok_subs = (
+            len(sub_segments) >= 2
+            and sub_segments[-1]["raw_end"] <= len(raw)
+            and raw[sub_segments[-1]["raw_end"] :].strip() == ""
+        )
         if ok_subs:
             for idx_k in range(len(sub_segments) - 1):
                 if raw[sub_segments[idx_k]["raw_end"] : sub_segments[idx_k + 1]["raw_start"]].strip() != "":
@@ -613,7 +749,11 @@ def build_editorial_for_segment(
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Merge blind-verified citations and editorial overlays non-destructively.")
-    ap.add_argument("--run-dir", required=True, help="Run directory containing resolved_citations.json, blind_internal_key.json, and blind_verdicts/")
+    ap.add_argument(
+        "--run-dir",
+        required=True,
+        help="Run directory containing resolved_citations.json, blind_internal_key.json, and blind_verdicts/",
+    )
     args = ap.parse_args()
 
     run_dir = Path(args.run_dir)
@@ -674,7 +814,14 @@ def main() -> int:
     new_audits: list[dict[str, Any]] = list(key_doc["deterministic_audits"])
     extra_meta_by_cid: dict[str, dict[str, Any]] = {}
 
-    stats = {"det": len(key_doc["det_records"]), "ext": len(key_doc["ext_records"]), "blind_acc": 0, "blind_girsa": 0, "blind_rej": 0, "canary_rej": len(canary_bids)}
+    stats = {
+        "det": len(key_doc["det_records"]),
+        "ext": len(key_doc["ext_records"]),
+        "blind_acc": 0,
+        "blind_girsa": 0,
+        "blind_rej": 0,
+        "canary_rej": len(canary_bids),
+    }
 
     # 1. Deterministic exact records
     for rec in key_doc["det_records"]:
@@ -682,8 +829,12 @@ def main() -> int:
         cit = cit_lookup[(mid, s_idx, c_idx)]
         doc = shard_docs[mid]
         seg_obj = next(s for s in doc["segments"] if s["seg_index"] == s_idx)
-        u_role, _ = classify_citation_usage(len(merged_new_by_mid_seg.get((mid, s_idx), [])) + 1, seg_obj, cit["cs"], cit["exact_text"])
-        prov = cit.get("source_provider") or ("sefaria" if not hrr.strip_external_ref_prefix(cit["sefaria_ref"])[0] else "curated_print")
+        u_role, _ = classify_citation_usage(
+            len(merged_new_by_mid_seg.get((mid, s_idx), [])) + 1, seg_obj, cit["cs"], cit["exact_text"]
+        )
+        prov = cit.get("source_provider") or (
+            "sefaria" if not hrr.strip_external_ref_prefix(cit["sefaria_ref"])[0] else "curated_print"
+        )
         det_entry: dict[str, Any] = {
             "citation_id": rec["object_id"],
             "seg_index": s_idx,
@@ -715,7 +866,9 @@ def main() -> int:
         cit = cit_lookup[(mid, s_idx, c_idx)]
         doc = shard_docs[mid]
         seg_obj = next(s for s in doc["segments"] if s["seg_index"] == s_idx)
-        u_role, _ = classify_citation_usage(len(merged_new_by_mid_seg.get((mid, s_idx), [])) + 1, seg_obj, cit["cs"], cit["exact_text"])
+        u_role, _ = classify_citation_usage(
+            len(merged_new_by_mid_seg.get((mid, s_idx), [])) + 1, seg_obj, cit["cs"], cit["exact_text"]
+        )
         cid = rec["object_id"]
         uid = f"unres-{cid}"
         entry: dict[str, Any] = {
@@ -828,7 +981,8 @@ def main() -> int:
                     "verifier_model_tier": "blind-mashgiach",
                     "independent_source_claim_he": src_claim,
                     "independent_target_claim_he": tgt_claim,
-                    "notes": girsa_note or (
+                    "notes": girsa_note
+                    or (
                         "Accepted by stateless context-free verifier."
                         if eff_verd != "rejected"
                         else "Rejected by stateless context-free verifier."
@@ -844,7 +998,9 @@ def main() -> int:
 
         doc = shard_docs[mid]
         seg_obj = next(s for s in doc["segments"] if s["seg_index"] == s_idx)
-        u_role, _ = classify_citation_usage(len(merged_new_by_mid_seg.get((mid, s_idx), [])) + 1, seg_obj, cit["cs"], cit["exact_text"])
+        u_role, _ = classify_citation_usage(
+            len(merged_new_by_mid_seg.get((mid, s_idx), [])) + 1, seg_obj, cit["cs"], cit["exact_text"]
+        )
 
         diyuk_phrase = (cit.get("diyuk") or "").strip()
         diyuk_obj: dict[str, Any] = {
@@ -927,7 +1083,7 @@ def main() -> int:
     changed_shard_writes: list[tuple[Path, dict[str, Any]]] = []
     ed_counts = {"segs_with_punct": 0, "total_punct_edits": 0, "segs_split": 0, "total_subs": 0}
     sqlite_p = ROOT / "local_db" / "sefaria.sqlite"
-    with (open_sqlite(sqlite_p, readonly=True) if sqlite_p.exists() else nullcontext(None)) as nk_con:
+    with open_sqlite(sqlite_p, readonly=True) if sqlite_p.exists() else nullcontext(None) as nk_con:
         for mid, doc in sorted(shard_docs.items()):
             if mid in scoped_mids:
                 kept_vag = [c for c in doc.get("citations", []) if c["citation_id"].startswith("cit-vag-")]
@@ -943,15 +1099,25 @@ def main() -> int:
                     seg_new = merged_new_by_mid_seg.get((mid, s_idx), [])
 
                     seg_final = list(seg_vag)
-                    seen_spans = {(c["source_anchor"]["char_start"], c["source_anchor"]["char_end"], c["sefaria_ref"]) for c in seg_final}
-                    seen_coords = {(c["source_anchor"]["char_start"], c["source_anchor"]["char_end"]): c for c in seg_final}
+                    seen_spans = {
+                        (c["source_anchor"]["char_start"], c["source_anchor"]["char_end"], c["sefaria_ref"])
+                        for c in seg_final
+                    }
+                    seen_coords = {
+                        (c["source_anchor"]["char_start"], c["source_anchor"]["char_end"]): c for c in seg_final
+                    }
 
                     for nc in seg_new:
                         cs, ce = nc["source_anchor"]["char_start"], nc["source_anchor"]["char_end"]
                         sr = nc["sefaria_ref"]
                         if (cs, ce, sr) in seen_spans:
                             continue
-                        if any(vc["sefaria_ref"] == sr and vc["source_anchor"]["char_end"] >= cs and vc["source_anchor"]["char_start"] <= ce for vc in seg_vag):
+                        if any(
+                            vc["sefaria_ref"] == sr
+                            and vc["source_anchor"]["char_end"] >= cs
+                            and vc["source_anchor"]["char_start"] <= ce
+                            for vc in seg_vag
+                        ):
                             continue
                         if (cs, ce) in seen_coords:
                             continue
@@ -976,7 +1142,12 @@ def main() -> int:
                     final_maamar_cits.extend(seg_final)
 
                 final_maamar_cits.sort(
-                    key=lambda c: (c["seg_index"], c["source_anchor"]["char_end"], c["source_anchor"]["char_start"], c["sefaria_ref"])
+                    key=lambda c: (
+                        c["seg_index"],
+                        c["source_anchor"]["char_end"],
+                        c["source_anchor"]["char_start"],
+                        c["sefaria_ref"],
+                    )
                 )
                 doc["citations"] = final_maamar_cits
                 if nk_con is not None:
@@ -1000,13 +1171,16 @@ def main() -> int:
     }
     new_audit_ids = {a["audit_id"] for a in new_audits}
     preserved_audits = [
-        a for a in audits_doc["audits"]
+        a
+        for a in audits_doc["audits"]
         if (
             a["connection_class"] != "citation"
             or a["audit_id"].startswith("aud-cit-vag-")
             or a["audit_id"].startswith("aud-canary-vag-")
             or a["audit_id"] in outside_used_cit_aids
-            or (not is_legacy_run and a["audit_id"].startswith("aud-cit-canary-") and a["audit_id"] not in new_audit_ids)
+            or (
+                not is_legacy_run and a["audit_id"].startswith("aud-cit-canary-") and a["audit_id"] not in new_audit_ids
+            )
         )
     ]
     by_aid: dict[str, dict[str, Any]] = {}

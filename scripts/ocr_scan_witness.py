@@ -40,7 +40,7 @@ log = get_logger("ocr_scan_witness")
 
 _PLAIN_HEB_RE = re.compile(r"^[\u05D0-\u05EA]+$")
 _LEAD_TRIM = ".,;:!?()[]{}<>\"'״׳”’“‘-–—/"
-_TRAIL_TRIM = ".,;:!?()[]{}<>\"״”’“‘-–—/"
+_TRAIL_TRIM = '.,;:!?()[]{}<>"״”’“‘-–—/'
 
 _HOCR_BBOX_RE = re.compile(r"\bbbox\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)")
 _HOCR_WCONF_RE = re.compile(r"\bx_wconf\s+(\d+(?:\.\d+)?)")
@@ -93,7 +93,7 @@ def _trim_word_span(raw: str, ws_s: int, ws_e: int) -> tuple[int, int, str]:
         ch = raw[e - 1]
         if ch in _TRAIL_TRIM:
             e -= 1
-        elif ch in ("'", "\u05F3"):
+        elif ch in ("'", "\u05f3"):
             if e - 2 >= s and HEBREW_LETTER_RE.match(raw[e - 2]):
                 break
             e -= 1
@@ -394,9 +394,7 @@ def load_ocr_directory(ocr_dir: Path) -> list[OcrWordBox]:
             elif suf == ".json":
                 txt = fp.read_text(encoding="utf-8")
                 doc = json.loads(txt)
-                if isinstance(doc, dict) and (
-                    "fullTextAnnotation" in doc or "responses" in doc or "pages" in doc
-                ):
+                if isinstance(doc, dict) and ("fullTextAnnotation" in doc or "responses" in doc or "pages" in doc):
                     out.extend(parse_google_vision_json(doc, start_page=pnum))
                 else:
                     out.extend(_words_from_choice_json_obj(doc, default_page_num=pnum))
@@ -632,7 +630,9 @@ def align_ocr_words_to_segment(
     return mapping
 
 
-def _word_freq_score(word: str, sm_counts: Counter[str] | dict[str, int], classical_counts: Counter[str] | dict[str, int]) -> int:
+def _word_freq_score(
+    word: str, sm_counts: Counter[str] | dict[str, int], classical_counts: Counter[str] | dict[str, int]
+) -> int:
     return int(sm_counts.get(word, 0)) * 12 + int(classical_counts.get(word, 0))
 
 
@@ -657,10 +657,7 @@ def score_ocr_alternates_for_word(
 
     # Align character choices to `orig_plain` (trimming outer punct choices if needed)
     if box.char_choices:
-        he_steps = [
-            step for step in box.char_choices
-            if step and HEBREW_LETTER_RE.match(step[0].char)
-        ]
+        he_steps = [step for step in box.char_choices if step and HEBREW_LETTER_RE.match(step[0].char)]
         steps_to_use = box.char_choices if len(box.char_choices) == len(orig_plain) else he_steps
         if len(steps_to_use) == len(orig_plain):
             for pos, step in enumerate(steps_to_use):
@@ -716,19 +713,16 @@ def score_ocr_alternates_for_word(
     if not alternates and box.word_conf is None and box.bbox is None:
         return None
 
-    alternates.sort(
-        key=lambda a: (-(a["sm_count"] * 12 + a["classical_count"]), -a["p2"], a["alt_word"])
-    )
+    alternates.sort(key=lambda a: (-(a["sm_count"] * 12 + a["classical_count"]), -a["p2"], a["alt_word"]))
     best_alt = alternates[0] if alternates else None
     suspicious = False
     if best_alt is not None:
         alt_score = best_alt["sm_count"] * 12 + best_alt["classical_count"]
         strong_corpus = (
-            best_alt["sm_count"] >= cfg.min_alt_sm_count
-            or best_alt["classical_count"] >= cfg.min_alt_classical_count
+            best_alt["sm_count"] >= cfg.min_alt_sm_count or best_alt["classical_count"] >= cfg.min_alt_classical_count
         )
         freq_ratio_ok = alt_score >= cfg.min_alt_freq_ratio * max(1, orig_score)
-        low_conf_ok = (box.word_conf is not None and box.word_conf < cfg.low_word_conf and alt_score > orig_score)
+        low_conf_ok = box.word_conf is not None and box.word_conf < cfg.low_word_conf and alt_score > orig_score
         if (strong_corpus and freq_ratio_ok) or (strong_corpus and low_conf_ok):
             suspicious = True
 
@@ -747,7 +741,14 @@ def score_ocr_alternates_for_word(
 def _find_page_image(page_images_dir: Path, page_num: int) -> Path | None:
     if not page_images_dir.is_dir():
         return None
-    stems = (f"page_{page_num:04d}", f"page_{page_num:03d}", f"page_{page_num}", f"{page_num:04d}", f"{page_num:03d}", str(page_num))
+    stems = (
+        f"page_{page_num:04d}",
+        f"page_{page_num:03d}",
+        f"page_{page_num}",
+        f"{page_num:04d}",
+        f"{page_num:03d}",
+        str(page_num),
+    )
     exts = (".png", ".jpg", ".jpeg", ".tif", ".tiff", ".webp")
     for stem in stems:
         for ext in exts:
@@ -853,4 +854,6 @@ def run_tesseract_choices_on_image(
         hocr_p = out_base.with_suffix(".hocr")
         if res.returncode != 0 or not hocr_p.exists():
             return []
-        return parse_hocr_or_tesseract_choices(hocr_p.read_text(encoding="utf-8", errors="replace"), default_page_num=page_num)
+        return parse_hocr_or_tesseract_choices(
+            hocr_p.read_text(encoding="utf-8", errors="replace"), default_page_num=page_num
+        )

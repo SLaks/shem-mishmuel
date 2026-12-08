@@ -97,7 +97,16 @@ class TestSiblingPipelineFixes(unittest.TestCase):
                 encoding="utf-8",
             )
             res = subprocess.run(
-                [sys.executable, "scripts/validate_batch.py", "--kind", "rtbatch", "--in", str(in_p), "--out", str(out_p)],
+                [
+                    sys.executable,
+                    "scripts/validate_batch.py",
+                    "--kind",
+                    "rtbatch",
+                    "--in",
+                    str(in_p),
+                    "--out",
+                    str(out_p),
+                ],
                 cwd=str(ROOT),
                 capture_output=True,
                 text=True,
@@ -140,7 +149,7 @@ class TestSiblingPipelineFixes(unittest.TestCase):
 
             raw = 'הנה כמ"ש בספרים'
             pos = raw.index('כמ"ש')
-            ov_key = f"miketz-5671-01:1:{pos}:כמ\"ש"
+            ov_key = f'miketz-5671-01:1:{pos}:כמ"ש'
             ov_p.write_text(json.dumps({"overrides": {ov_key: "כמו שכתוב"}}, ensure_ascii=False), encoding="utf-8")
             (shards_dir / "miketz-5671-01.json").write_text(
                 json.dumps(
@@ -256,15 +265,23 @@ class TestSiblingPipelineFixes(unittest.TestCase):
             con.execute(
                 "CREATE TABLE segments (sefaria_ref TEXT PRIMARY KEY, he_ref TEXT, category TEXT, stream TEXT, work_he TEXT, author_he TEXT, source_url TEXT, he_text TEXT, word_count INTEGER)"
             )
-            con.execute(
-                "CREATE VIRTUAL TABLE segments_fts USING fts5(sefaria_ref UNINDEXED, he_consonants)"
-            )
+            con.execute("CREATE VIRTUAL TABLE segments_fts USING fts5(sefaria_ref UNINDEXED, he_consonants)")
             con.execute("CREATE TABLE citations (shem_mishmuel_ref TEXT, anchor_ref TEXT)")
             con.execute("CREATE TABLE cocitations (anchor_ref TEXT, other_ref TEXT, other_category TEXT)")
             he_src = " ".join(["יוסף הצדיק הנה חלום האורה במצרים ענין מיוחד מאוד בדורותינו הקדושים"] * 2)
             con.execute(
                 "INSERT INTO segments VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                ("Genesis 41:1", "בראשית מא:א", "tanach", "chumash", "בראשית", "", "https://www.sefaria.org/Genesis.41.1", he_src, 24),
+                (
+                    "Genesis 41:1",
+                    "בראשית מא:א",
+                    "tanach",
+                    "chumash",
+                    "בראשית",
+                    "",
+                    "https://www.sefaria.org/Genesis.41.1",
+                    he_src,
+                    24,
+                ),
             )
             con.commit()
             con.close()
@@ -274,7 +291,7 @@ class TestSiblingPipelineFixes(unittest.TestCase):
                 "section_id": "miketz",
                 "year": 5671,
                 "occasion": {"label_he": "מקץ"},
-                "title": {"dibur_hamatchil_he": "ויהי מקץ", "header_he": "שנת תרע\"א"},
+                "title": {"dibur_hamatchil_he": "ויהי מקץ", "header_he": 'שנת תרע"א'},
                 "mavo": {"summary_he": "ענין חלום יוסף", "core_yesod": {"statement_he": "הארה במצרים"}},
                 "segments": [{"seg_index": 1, "source_raw": he_src}],
                 "citations": [],
@@ -317,7 +334,9 @@ class TestSiblingPipelineFixes(unittest.TestCase):
 
             run_dir = tdir / "run_miketz"
             run_dir.mkdir(parents=True)
-            (run_dir / "range_plan.json").write_text(json.dumps({"targets": [{"section_id": "miketz"}]}), encoding="utf-8")
+            (run_dir / "range_plan.json").write_text(
+                json.dumps({"targets": [{"section_id": "miketz"}]}), encoding="utf-8"
+            )
             self.assertEqual(pr._load_run_section_ids(run_dir), {"miketz"})
 
             buf = io.StringIO()
@@ -349,7 +368,9 @@ class TestSiblingPipelineFixes(unittest.TestCase):
         mapper = ns["map_batch_to_out_file"]
         out_dir = Path("/tmp/out")
         self.assertEqual(mapper(Path("/tmp/in/batch_01.json"), out_dir, "authored"), out_dir / "authored_01.json")
-        self.assertEqual(mapper(Path("/tmp/in/pbbatch_s2_03.json"), out_dir, "pbverdict_s2"), out_dir / "pbverdict_s2_03.json")
+        self.assertEqual(
+            mapper(Path("/tmp/in/pbbatch_s2_03.json"), out_dir, "pbverdict_s2"), out_dir / "pbverdict_s2_03.json"
+        )
         self.assertEqual(mapper(Path("/tmp/in/tbatch_02.json"), out_dir, "tverdict"), out_dir / "tverdict_02.json")
 
 
@@ -361,7 +382,7 @@ class TestStaticCodebaseGuards(unittest.TestCase):
 
     def test_no_unsanitized_canary_run_dir_audit_ids(self) -> None:
         bad: list[str] = []
-        pat = re.compile(r'aud-[^\n]*run_dir\.name')
+        pat = re.compile(r"aud-[^\n]*run_dir\.name")
         for p in self._active_py_files():
             txt = p.read_text(encoding="utf-8", errors="replace")
             for idx, line in enumerate(txt.splitlines(), 1):
@@ -381,7 +402,8 @@ class TestStaticCodebaseGuards(unittest.TestCase):
             with self.subTest(file=str(p.relative_to(ROOT))):
                 self.assertIn("word_count <= 2500", txt)
                 self.assertTrue(
-                    "category != 'shem_mishmuel'" in txt or "IN ('tanach','bavli','midrash_aggadah','zohar_kabbalah','rishonim')" in txt,
+                    "category != 'shem_mishmuel'" in txt
+                    or "IN ('tanach','bavli','midrash_aggadah','zohar_kabbalah','rishonim')" in txt,
                     msg=f"{p.name} missing shem_mishmuel exclusion",
                 )
                 self.assertIn("Shem MiShmuel", txt)

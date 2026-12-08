@@ -29,7 +29,9 @@ import validate_data as vd  # noqa: E402
 from smlib.blind import GateError  # noqa: E402
 
 
-def _make_minimal_valid_shard(source_raw: str, source_nikud: str, typos: list[dict] | None = None, punct_edits: list[dict] | None = None) -> dict:
+def _make_minimal_valid_shard(
+    source_raw: str, source_nikud: str, typos: list[dict] | None = None, punct_edits: list[dict] | None = None
+) -> dict:
     seg: dict = {
         "seg_index": 1,
         "sefaria_segment_ref": "Shem MiShmuel, Chanukah 1:1",
@@ -50,7 +52,7 @@ def _make_minimal_valid_shard(source_raw: str, source_nikud: str, typos: list[di
         "section_id": "chanukah",
         "sequence_in_year": 1,
         "year": {
-            "hebrew": "תרע\"ה",
+            "hebrew": 'תרע"ה',
             "numeric": 5675,
             "historical_era": "wwi_refugee_lodz",
             "era_label_he": "גלות פולין במלחמת העולם הראשונה",
@@ -76,7 +78,7 @@ def _make_minimal_valid_shard(source_raw: str, source_nikud: str, typos: list[di
             "kushyos": [],
             "core_yesod": {
                 "statement_he": "אור החנוכה מכניע את כוחות החיצוניות.",
-                "intellectual_roots": ["מהר\"ל"],
+                "intellectual_roots": ['מהר"ל'],
             },
             "avodah_takeaway_he": "להאיר באור התורה.",
         },
@@ -100,7 +102,7 @@ def _validate_typos_in_segment(seg: dict, errs: vd.ValidationErrorList) -> None:
         if raw[ts:te] != tp["original_he"]:
             errs.add(f"seg.typo[{tp_i}]", "Typo slice mismatch")
         sugg_he = (tp.get("suggested_he") or "").strip()
-        if not sugg_he or not any("\u05D0" <= ch <= "\u05EA" for ch in sugg_he) or vd.NIKUD_RE.search(sugg_he):
+        if not sugg_he or not any("\u05d0" <= ch <= "\u05ea" for ch in sugg_he) or vd.NIKUD_RE.search(sugg_he):
             errs.add(f"seg.typo[{tp_i}]", "suggested_he invalid")
         elif vd.strip_nikud(sugg_he) == vd.strip_nikud(tp["original_he"]):
             errs.add(f"seg.typo[{tp_i}]", "suggested_he identical to original_he")
@@ -168,7 +170,7 @@ class TestSchemaAndValidateDataTypos(unittest.TestCase):
                 "char_end": idx + 2,
                 "original_he": "כן ח",
                 "suggested_he": "כן חח",
-                "suggested_nikud": "כֵּן חַ\u05B8ח",
+                "suggested_nikud": "כֵּן חַ\u05b8ח",
                 "kind": "ocr_letter_swap",
                 "note_he": "ASCII note invalid",
             },
@@ -218,7 +220,13 @@ class TestValidateBatchTypos(unittest.TestCase):
         self.assertEqual(warns, [])
 
         bad = [
-            {"tid": "typo-0001", "decision": "confirmed_typo", "suggested_he": "חוצונים", "kind": "bad_kind", "note_he": "קצר"},
+            {
+                "tid": "typo-0001",
+                "decision": "confirmed_typo",
+                "suggested_he": "חוצונים",
+                "kind": "bad_kind",
+                "note_he": "קצר",
+            },
             {"tid": "typo-0002", "decision": "nikud_only", "fixed_nikud": "מָכִין"},  # drifted consonants
         ]
         _, errs_bad, _ = vb.validate_typo_triage(in_items, bad)
@@ -309,7 +317,9 @@ class TestDetectTyposPipeline(unittest.TestCase):
                 return self._wids
 
         class _FakeTokenizer:
-            def __call__(self, win_words, is_split_into_words=True, truncation=True, max_length=256, return_tensors="pt"):
+            def __call__(
+                self, win_words, is_split_into_words=True, truncation=True, max_length=256, return_tensors="pt"
+            ):
                 # [None] + subtokens + [None]; simulate 2 subtokens per word to verify first-subtoken selection
                 wids = [None]
                 tokens = ["[CLS]"]
@@ -358,8 +368,7 @@ class TestDetectTyposPipeline(unittest.TestCase):
                 "הישר ולקבוע מיהא בלבו משכן חוצונים ילהיפוך ולכבד את התורה הקדושה תמיד."
             )
             nikud = " ".join(
-                "בְּדָבָר" if w not in ("מלאכים", "חוצונים", "ילהיפוך", "מיהא", "ה'") else w
-                for w in raw.split()
+                "בְּדָבָר" if w not in ("מלאכים", "חוצונים", "ילהיפוך", "מיהא", "ה'") else w for w in raw.split()
             )
             # Build consonant-matched nikud quickly
             nikud = raw.replace("חוצונים", "חוּצּוּנִים").replace("ילהיפוך", "יִלְּהִיפּוּךְ").replace("מכון", "מְכַוֵּן")
@@ -377,11 +386,16 @@ class TestDetectTyposPipeline(unittest.TestCase):
                     "category": "rishonim",
                     "citation_mode": "explicit_locus",
                     "usage_role": "proof_text",
-                    "display_ref_he": "רמב\"ם הלכות מלכים",
+                    "display_ref_he": 'רמב"ם הלכות מלכים',
                     "sefaria_ref": "Mishneh Torah, Kings and Wars 1:1",
                     "sefaria_url": "https://www.sefaria.org/Mishneh_Torah,_Kings_and_Wars.1.1",
                     "canonical_excerpt_he": "אין מעמידין מלך אלא על פי בית דין של שבעים ואחד",
-                    "verification": {"status": "verified_exact", "method": "deterministic_ngram", "confidence": 0.95, "audit_id": "aud-1"},
+                    "verification": {
+                        "status": "verified_exact",
+                        "method": "deterministic_ngram",
+                        "confidence": 0.95,
+                        "audit_id": "aud-1",
+                    },
                 }
             ]
             # Extra valid words across other segments to populate clean Canary pool
@@ -399,7 +413,21 @@ class TestDetectTyposPipeline(unittest.TestCase):
             )
             shard_p.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
 
-            sm_counts = Counter({"חיצונים": 250, "ולהיפוך": 180, "מלכים": 120, "תורה": 40, "שלום": 40, "שלוה": 40, "חכמה": 40, "חומה": 40, "עולם": 40, "עולת": 40, "מיהא": 1})
+            sm_counts = Counter(
+                {
+                    "חיצונים": 250,
+                    "ולהיפוך": 180,
+                    "מלכים": 120,
+                    "תורה": 40,
+                    "שלום": 40,
+                    "שלוה": 40,
+                    "חכמה": 40,
+                    "חומה": 40,
+                    "עולם": 40,
+                    "עולת": 40,
+                    "מיהא": 1,
+                }
+            )
             classical_counts = Counter({"מיהא": 800, "חיצונים": 200, "ולהיפוך": 100})
             for w in raw2.split():
                 sm_counts[w] += 20
@@ -407,8 +435,12 @@ class TestDetectTyposPipeline(unittest.TestCase):
             run_dir = tdir / "run_01"
             run_dir.mkdir(parents=True, exist_ok=True)
             # Pre-seed parallel_retriever-style candidates.json to verify zero filename collision
-            sentinel_parallel = {"chanukah-5675-02": [{"cid": "par-cand-1", "sefaria_ref": "Shem MiShmuel, Vayeshev 1:1"}]}
-            (run_dir / "candidates.json").write_text(json.dumps(sentinel_parallel, ensure_ascii=False), encoding="utf-8")
+            sentinel_parallel = {
+                "chanukah-5675-02": [{"cid": "par-cand-1", "sefaria_ref": "Shem MiShmuel, Vayeshev 1:1"}]
+            }
+            (run_dir / "candidates.json").write_text(
+                json.dumps(sentinel_parallel, ensure_ascii=False), encoding="utf-8"
+            )
 
             berel_ovr = {
                 ("chanukah-5675-02", 1): [0.05] * len(raw.split()),
@@ -555,7 +587,7 @@ class TestDetectTyposPipeline(unittest.TestCase):
             self.assertIn("הַיָּשָׁר", ctx_ov["overrides"].values())
 
     def test_citation_anchor_catches_eruvin_ocr_swap(self) -> None:
-        raw = "וכבש\"ס עירוכין דף כ\"א ע\"א מפורש שם"
+        raw = 'וכבש"ס עירוכין דף כ"א ע"א מפורש שם'
         tok_spans = [(m.start(), m.end(), m.group(0)) for m in __import__("re").finditer(r"\S+", raw)]
         seg = {"seg_index": 2, "source_raw": raw}
         citations = [
@@ -577,7 +609,10 @@ class TestDetectTyposPipeline(unittest.TestCase):
             {},
         )
         self.assertTrue(
-            any(a["original_he"] == "עירוכין" and a["neighbor"] == "עירובין" and a["reason"] == "biblio_ref_mismatch" for a in anomalies)
+            any(
+                a["original_he"] == "עירוכין" and a["neighbor"] == "עירובין" and a["reason"] == "biblio_ref_mismatch"
+                for a in anomalies
+            )
         )
 
     def test_68_section_live_urls_and_1d_introduction_diff(self) -> None:
@@ -769,6 +804,7 @@ class TestDetectTyposPipeline(unittest.TestCase):
             sys.path.insert(0, pipe_scripts)
         import assemble_and_merge as aam  # noqa: E402
         import verify_stage_outputs as vso  # noqa: E402
+
         self.assertTrue(hasattr(aam.dt, "apply_persisted_typo_overrides_to_shard"))
         self.assertTrue(hasattr(aam.dt, "apply_persisted_nikud_overrides_to_shard"))
 
@@ -1039,10 +1075,7 @@ class TestUpgradedChannelsAndNewStrategies(unittest.TestCase):
             def __call__(self, input_ids=None, tokens: list[str] | None = None, **_kw):
                 assert tokens is not None
                 # First subtoken "בפור" gets low error (0.09), suffix "##וש" gets high error (0.92)
-                logits_seq = [
-                    [0.0, 2.4] if tok == "##וש" else [2.4, 0.0]
-                    for tok in tokens
-                ]
+                logits_seq = [[0.0, 2.4] if tok == "##וש" else [2.4, 0.0] for tok in tokens]
                 return SimpleNamespace(logits=[logits_seq])
 
         with mock.patch.dict(sys.modules, {"torch": _FakeTorch}):
@@ -1058,7 +1091,7 @@ class TestUpgradedChannelsAndNewStrategies(unittest.TestCase):
         # Verify geresh/proclitic suppression vs watchlist ("אבו'", "בחו'") & OCR-swapped acronym ("יא\"כ" -> "וא\"כ")
         with tempfile.TemporaryDirectory() as td:
             tdir = Path(td)
-            raw = 'הי\' כשהי\' ועלי\' שהי\' בחו\' אבו\' יעק"א יא"כ דברי תורה'
+            raw = "הי' כשהי' ועלי' שהי' בחו' אבו' יעק\"א יא\"כ דברי תורה"
             doc = _make_minimal_valid_shard(raw, raw)
             rt_s = raw.index('יעק"א')
             ya_s = raw.index('יא"כ')
@@ -1109,14 +1142,14 @@ class TestUpgradedChannelsAndNewStrategies(unittest.TestCase):
             sm_counts = Counter(
                 {
                     "האדם": 100,
-                    "היה": 200,      # stem for וכשהיה -> suppressed by proclitic filter
+                    "היה": 200,  # stem for וכשהיה -> suppressed by proclitic filter
                     "הולך": 60,
                     "לעולם": 200,
-                    "עירוכין": 1,   # cl=54 vs 2626 -> >= 40x recurring OCR rule
+                    "עירוכין": 1,  # cl=54 vs 2626 -> >= 40x recurring OCR rule
                     "עירובין": 35,
-                    "התעוררות": 120, # 2-edit OCR neighbor for התעיררת
-                    "מתיחס": 45,    # 2-edit OCR neighbor for מתיתם (ת->ח, ם->ס)
-                    "בשהיה": 250,   # proclitic false neighbor check
+                    "התעוררות": 120,  # 2-edit OCR neighbor for התעיררת
+                    "מתיחס": 45,  # 2-edit OCR neighbor for מתיתם (ת->ח, ם->ס)
+                    "בשהיה": 250,  # proclitic false neighbor check
                 }
             )
             classical_counts = Counter(
@@ -1193,7 +1226,7 @@ class TestUpgradedChannelsAndNewStrategies(unittest.TestCase):
             # Universal book matcher catches סנהדרים -> סנהדרין
             self.assertIn(("סנהדרים", "סנהדרין", "biblio_ref_mismatch"), reasons)
             # Gematria OCR mismatch catches כ"ז (27) vs כ"ו (26) (ו/ז OCR swap)
-            self.assertIn(('כ"ז', 'כ״ו', "gematria_ref_mismatch"), reasons)
+            self.assertIn(('כ"ז', "כ״ו", "gematria_ref_mismatch"), reasons)
             # SQLite lookup provides ישלים, ktiv-chaser filter suppresses ישלם (len 4 vs 5, BEREL=0.0)
             self.assertFalse(any(a["original_he"] == "ישלם" for a in anoms))
             # Equal-length vav/yod substitution חוצונים -> חיצונים is NEVER suppressed

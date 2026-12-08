@@ -66,8 +66,39 @@ _SEED_AUTHORITIES: list[dict[str, Any]] = [
     {
         "authority_id": "maharal",
         "category": "maharal",
-        "aliases_he": ['מהר"ל', 'המהר"ל', 'במהר"ל', 'ובמהר"ל', 'דמהר"ל', 'למהר"ל', "מהרל", "גור אריה", "בגור אריה", "נר מצוה", "בנר מצוה", "נצח ישראל", "בנצח ישראל", "תפארת ישראל", "גבורות ה'", "באר הגולה"],
-        "sefaria_book_prefixes": ["Ner Mitzvah%", "Netzach Yisrael%", "Gevurot Hashem%", "Tiferet Yisrael%", "Chidushei Agadot%", "Chiddushei Agadot%", "Chiddushei Aggadot%", "Chidushei Aggadot%", "Gur Aryeh%", "Be'er HaGolah, %", "Derech Chaim%", "Or Chadash%", "Netivot Olam%"],
+        "aliases_he": [
+            'מהר"ל',
+            'המהר"ל',
+            'במהר"ל',
+            'ובמהר"ל',
+            'דמהר"ל',
+            'למהר"ל',
+            "מהרל",
+            "גור אריה",
+            "בגור אריה",
+            "נר מצוה",
+            "בנר מצוה",
+            "נצח ישראל",
+            "בנצח ישראל",
+            "תפארת ישראל",
+            "גבורות ה'",
+            "באר הגולה",
+        ],
+        "sefaria_book_prefixes": [
+            "Ner Mitzvah%",
+            "Netzach Yisrael%",
+            "Gevurot Hashem%",
+            "Tiferet Yisrael%",
+            "Chidushei Agadot%",
+            "Chiddushei Agadot%",
+            "Chiddushei Aggadot%",
+            "Chidushei Aggadot%",
+            "Gur Aryeh%",
+            "Be'er HaGolah, %",
+            "Derech Chaim%",
+            "Or Chadash%",
+            "Netivot Olam%",
+        ],
         "status": "active",
     },
     {
@@ -87,28 +118,109 @@ _SEED_AUTHORITIES: list[dict[str, Any]] = [
     {
         "authority_id": "zohar",
         "category": "zohar_kabbalah",
-        "aliases_he": ['זוה"ק', 'בזוה"ק', 'ובזוה"ק', 'בזה"ק', 'ובזה"ק', 'דבזוה"ק', 'שבזוה"ק', "בזוהר", "ובזוהר", "זוהר"],
+        "aliases_he": [
+            'זוה"ק',
+            'בזוה"ק',
+            'ובזוה"ק',
+            'בזה"ק',
+            'ובזה"ק',
+            'דבזוה"ק',
+            'שבזוה"ק',
+            "בזוהר",
+            "ובזוהר",
+            "זוהר",
+        ],
         "sefaria_book_prefixes": ["Zohar%", "Zohar Chadash%", "Tikkunei Zohar%"],
         "status": "active",
     },
     {
         "authority_id": "ari",
         "category": "zohar_kabbalah",
-        "aliases_he": ['אריז"ל', 'האריז"ל', 'בהאריז"ל', 'מהאריז"ל', 'דאריז"ל', 'האר"י', 'בהאר"י', 'כתבי האר"י', 'כתבי האריז"ל', 'שער הכוונות', 'שער הפסוקים', 'פע"ח', 'בפע"ח', 'פרי עץ חיים', 'עץ חיים'],
+        "aliases_he": [
+            'אריז"ל',
+            'האריז"ל',
+            'בהאריז"ל',
+            'מהאריז"ל',
+            'דאריז"ל',
+            'האר"י',
+            'בהאר"י',
+            'כתבי האר"י',
+            'כתבי האריז"ל',
+            "שער הכוונות",
+            "שער הפסוקים",
+            'פע"ח',
+            'בפע"ח',
+            "פרי עץ חיים",
+            "עץ חיים",
+        ],
         "sefaria_book_prefixes": ["Sha'ar %", "Pri Etz Chaim%", "Etz Chaim%", "Sefer HaLikkutim%"],
         "status": "active",
     },
     {
         "authority_id": "midrash",
         "category": "midrash_aggadah",
-        "aliases_he": ["במדרש", "ובמדרש", "כבמדרש", "דבמדרש", "שבמדרש", "המדרש", 'במד"ר', 'ובמד"ר', 'במ"ר', 'ובמ"ר', 'במדר"ר', 'בב"ר', 'ובב"ר', 'שמו"ר', 'ויק"ר', 'במדב"ר', 'דב"ר', "בתנחומא", "ובתנחומא", "בפסיקתא", "ובפסיקתא", "בילקוט", "ובילקוט", 'ילק"ש', 'שוח"ט', 'בפרדר"א'],
-        "sefaria_book_prefixes": ["Bereshit Rabbah%", "Shemot Rabbah%", "Vayikra Rabbah%", "Bamidbar Rabbah%", "Devarim Rabbah%", "Midrash Tanchuma%", "Pesikta%", "Pirkei DeRabbi Eliezer%", "Yalkut Shimoni%", "Midrash Tehillim%", "Eichah Rabbah%", "Esther Rabbah%", "Shir HaShirim Rabbah%", "Kohelet Rabbah%", "Ruth Rabbah%"],
+        "aliases_he": [
+            "במדרש",
+            "ובמדרש",
+            "כבמדרש",
+            "דבמדרש",
+            "שבמדרש",
+            "המדרש",
+            'במד"ר',
+            'ובמד"ר',
+            'במ"ר',
+            'ובמ"ר',
+            'במדר"ר',
+            'בב"ר',
+            'ובב"ר',
+            'שמו"ר',
+            'ויק"ר',
+            'במדב"ר',
+            'דב"ר',
+            "בתנחומא",
+            "ובתנחומא",
+            "בפסיקתא",
+            "ובפסיקתא",
+            "בילקוט",
+            "ובילקוט",
+            'ילק"ש',
+            'שוח"ט',
+            'בפרדר"א',
+        ],
+        "sefaria_book_prefixes": [
+            "Bereshit Rabbah%",
+            "Shemot Rabbah%",
+            "Vayikra Rabbah%",
+            "Bamidbar Rabbah%",
+            "Devarim Rabbah%",
+            "Midrash Tanchuma%",
+            "Pesikta%",
+            "Pirkei DeRabbi Eliezer%",
+            "Yalkut Shimoni%",
+            "Midrash Tehillim%",
+            "Eichah Rabbah%",
+            "Esther Rabbah%",
+            "Shir HaShirim Rabbah%",
+            "Kohelet Rabbah%",
+            "Ruth Rabbah%",
+        ],
         "status": "active",
     },
     {
         "authority_id": "rashi",
         "category": "rishonim",
-        "aliases_he": ['רש"י', 'ברש"י', 'וברש"י', 'כברש"י', 'פירש"י', 'ופירש"י', 'בפירש"י', 'שפירש"י', 'כפירש"י', 'דרש"י'],
+        "aliases_he": [
+            'רש"י',
+            'ברש"י',
+            'וברש"י',
+            'כברש"י',
+            'פירש"י',
+            'ופירש"י',
+            'בפירש"י',
+            'שפירש"י',
+            'כפירש"י',
+            'דרש"י',
+        ],
         "sefaria_book_prefixes": ["Rashi on %"],
         "status": "active",
     },
@@ -129,7 +241,7 @@ _SEED_AUTHORITIES: list[dict[str, Any]] = [
     {
         "authority_id": "bavli",
         "category": "bavli",
-        "aliases_he": ['בש"ס', 'ובש"ס', 'כבש"ס', 'הש"ס', 'בגמרא', 'ובגמרא', "בגמ'", "ובגמ'"],
+        "aliases_he": ['בש"ס', 'ובש"ס', 'כבש"ס', 'הש"ס', "בגמרא", "ובגמרא", "בגמ'", "ובגמ'"],
         "sefaria_book_prefixes": list(f"{t} %" for t in hrr.BAVLI_TRACTATES_HE.keys()),
         "status": "active",
     },
@@ -255,8 +367,21 @@ _SEED_AUTHORITIES: list[dict[str, Any]] = [
 ]
 
 _FRAMING_CUES_HE = (
-    'כמ"ש', 'וכמ"ש', "שכתב", "כתב", "בדברי", "בשם", "כפירוש", "עפ\"י", "עפי\"מ",
-    "איתא", "שאיתא", "דאיתא", "מפורש", "מבואר", "הובא",
+    'כמ"ש',
+    'וכמ"ש',
+    "שכתב",
+    "כתב",
+    "בדברי",
+    "בשם",
+    "כפירוש",
+    'עפ"י',
+    'עפי"מ',
+    "איתא",
+    "שאיתא",
+    "דאיתא",
+    "מפורש",
+    "מבואר",
+    "הובא",
 )
 _SYNTACTIC_DISCOVERY_RE = re.compile(
     r'(?:כמ["״]ש|שכתב|בדברי|בשם|איתא\s+ב|שאיתא\s+ב|מפורש\s+ב|מבואר\s+ב|הובא\s+ב)\s*'
@@ -321,8 +446,7 @@ def bootstrap_registry() -> dict[str, Any]:
     reg = load_registry()
     seed_ids = {item["authority_id"] for item in _SEED_AUTHORITIES}
     preserved_curated = [
-        item for item in (reg.get("authorities") or [])
-        if item.get("status") in ("curated", "non_source")
+        item for item in (reg.get("authorities") or []) if item.get("status") in ("curated", "non_source")
     ]
     auth_by_id: dict[str, dict[str, Any]] = {}
     for item in _SEED_AUTHORITIES + preserved_curated:
@@ -364,7 +488,13 @@ def bootstrap_registry() -> dict[str, Any]:
                 slug = bk.get("book_slug", "")
                 loci = bk.get("loci", [])
                 pref = _book_prefix_from_ref(loci[0]["sefaria_ref"]) if loci else ""
-                if t_he and len(t_he) >= 4 and pref and pref not in prefix_to_id and cid not in ("tanach", "bavli", "yerushalmi", "mishnah_tosefta"):
+                if (
+                    t_he
+                    and len(t_he) >= 4
+                    and pref
+                    and pref not in prefix_to_id
+                    and cid not in ("tanach", "bavli", "yerushalmi", "mishnah_tosefta")
+                ):
                     if t_he not in alias_to_id:
                         aid = f"auto_{re.sub(r'[^a-z0-9]+', '_', slug).strip('_') or 'work'}"
                         if aid not in auth_by_id:
@@ -395,11 +525,35 @@ def bootstrap_registry() -> dict[str, Any]:
                     words.add(w)
         auth_title_words[aid] = words
 
-    _ALL_RT_KEYS = set(rtr.DEFINITE_ENTRIES.keys()) | set(rtr.NOUN_ENTRIES.keys()) | set(rtr._SAFE_SEARCH_EXPANSIONS.keys())
+    _ALL_RT_KEYS = (
+        set(rtr.DEFINITE_ENTRIES.keys()) | set(rtr.NOUN_ENTRIES.keys()) | set(rtr._SAFE_SEARCH_EXPANSIONS.keys())
+    )
     _BLACKLIST_DISCOURSE_RT = _ALL_RT_KEYS - {
-        'תקה"ז', 'זוה"ק', 'זוה"ח', 'אריז"ל', 'רש"י', 'רמב"ן', 'רמב"ם', 'אוה"ח',
-        'של"ה', 'מהר"ל', 'מהרש"א', 'רד"ק', 'ראב"ע', 'במד"ר', 'בב"ר', 'שמו"ר',
-        'ויק"ר', 'במדב"ר', 'דב"ר', 'ילק"ש', 'שוח"ט', 'פרדר"א', 'פע"ח', 'ב"י', 'ט"ז',
+        'תקה"ז',
+        'זוה"ק',
+        'זוה"ח',
+        'אריז"ל',
+        'רש"י',
+        'רמב"ן',
+        'רמב"ם',
+        'אוה"ח',
+        'של"ה',
+        'מהר"ל',
+        'מהרש"א',
+        'רד"ק',
+        'ראב"ע',
+        'במד"ר',
+        'בב"ר',
+        'שמו"ר',
+        'ויק"ר',
+        'במדב"ר',
+        'דב"ר',
+        'ילק"ש',
+        'שוח"ט',
+        'פרדר"א',
+        'פע"ח',
+        'ב"י',
+        'ט"ז',
     }
 
     shards = _load_shard_docs()
@@ -465,7 +619,9 @@ def bootstrap_registry() -> dict[str, Any]:
         ],
     }
     atomic_write_json(REGISTRY_PATH, out_reg)
-    print(f"Bootstrapped authority registry: {len(out_reg['authorities'])} authorities, {len(out_reg['candidate_cues'])} unseen candidate cues -> {REGISTRY_PATH}")
+    print(
+        f"Bootstrapped authority registry: {len(out_reg['authorities'])} authorities, {len(out_reg['candidate_cues'])} unseen candidate cues -> {REGISTRY_PATH}"
+    )
     return out_reg
 
 
@@ -484,7 +640,11 @@ def build_citation_memory() -> dict[str, Any]:
                 continue
             for anc in [cit["source_anchor"]] + list(cit.get("extra_anchors") or []):
                 norm = czm.norm_cons(czm.expand_aramaic_abbrs(anc["exact_text"]))
-                words = [czm.skeleton_vav_yod(_strip_proclitic(w)) for w in norm.split() if len(w) >= 2 and w not in czm.STOPWORDS_HE]
+                words = [
+                    czm.skeleton_vav_yod(_strip_proclitic(w))
+                    for w in norm.split()
+                    if len(w) >= 2 and w not in czm.STOPWORDS_HE
+                ]
                 if len(words) < 3:
                     continue
                 for n in (4, 3):
@@ -493,12 +653,14 @@ def build_citation_memory() -> dict[str, Any]:
                         if (shingle, sref) in seen_pairs:
                             continue
                         seen_pairs.add((shingle, sref))
-                        entries[shingle].append({
-                            "sefaria_ref": sref,
-                            "category": cit.get("category", "midrash_aggadah"),
-                            "display_ref_he": cit.get("display_ref_he", sref),
-                            "maamar_id": mid,
-                        })
+                        entries[shingle].append(
+                            {
+                                "sefaria_ref": sref,
+                                "category": cit.get("category", "midrash_aggadah"),
+                                "display_ref_he": cit.get("display_ref_he", sref),
+                                "maamar_id": mid,
+                            }
+                        )
 
     # Keep sharp shingles pointing to <= 3 distinct works
     compact = {k: v[:3] for k, v in entries.items() if len(v) <= 3}
@@ -532,12 +694,18 @@ def _cue_is_covered(
                     # A bare inner Tanach citation after a non-Tanach cue (e.g. המהר"ל: בבל... צלמו של נבוכדנצר)
                     # only covers the cue if the anchor starts immediately (<= 6 chars) or category matches.
                     c_cat = c.get("category", "")
-                    if auth_cat == c_cat or auth_cat in ("bavli", "midrash_aggadah", "zohar_kabbalah", "maharal", "rishonim") and (acs - ce <= 6 or c_cat not in ("tanach",)):
+                    if (
+                        auth_cat == c_cat
+                        or auth_cat in ("bavli", "midrash_aggadah", "zohar_kabbalah", "maharal", "rishonim")
+                        and (acs - ce <= 6 or c_cat not in ("tanach",))
+                    ):
                         return True
     return False
 
 
-def _extract_clause_span(seg_raw: str, cs: int, subs: list[dict[str, Any]], all_cue_starts: list[int]) -> tuple[int, int]:
+def _extract_clause_span(
+    seg_raw: str, cs: int, subs: list[dict[str, Any]], all_cue_starts: list[int]
+) -> tuple[int, int]:
     sub = next((sb for sb in subs if int(sb["raw_start"]) <= cs < int(sb["raw_end"])), None)
     sub_start = int(sub["raw_start"]) if sub else 0
     sub_end = int(sub["raw_end"]) if sub else len(seg_raw)
@@ -585,7 +753,9 @@ def _search_candidates_for_clause(
 
     cand_map: dict[str, dict[str, Any]] = {}
 
-    def _add_cand(sref: str, he_text: str, score: float, via: str, prov: str = "sefaria", disp_override: str = "") -> None:
+    def _add_cand(
+        sref: str, he_text: str, score: float, via: str, prov: str = "sefaria", disp_override: str = ""
+    ) -> None:
         if not sref or hrr.is_non_classical_ref(sref):
             return
         ex = ccb._center_excerpt_for_anchor(he_text, expanded_clause, max_len=580)
@@ -652,10 +822,15 @@ def _search_candidates_for_clause(
     if allow_dense and prefixes:
         try:
             import semantic_embeddings as se  # lazy import so stdlib-only callers never fail
-            dense_hits = se.search_book_scoped_dense(con, expanded_clause, prefixes, top_k=10, min_score=None, use_fast_index=True)
+
+            dense_hits = se.search_book_scoped_dense(
+                con, expanded_clause, prefixes, top_k=10, min_score=None, use_fast_index=True
+            )
             for sc, stbl, rkey in dense_hits:
                 if stbl == "segments":
-                    row = cur.execute("SELECT rowid, he_text, word_count FROM segments WHERE sefaria_ref=?", (rkey,)).fetchone()
+                    row = cur.execute(
+                        "SELECT rowid, he_text, word_count FROM segments WHERE sefaria_ref=?", (rkey,)
+                    ).fetchone()
                     if row and int(row[2] or 0) <= 2500:
                         rid, htxt, _wc = row
                         # Check neighbor segments (rid-1..rid+1) for multi-paragraph paraphrases like Kuzari 2:60-62
@@ -770,7 +945,10 @@ def scan_uncovered_cues(
         shard_items = sorted(shards.items())
         for s_pos, (mid, (_sp, doc)) in enumerate(shard_items, 1):
             if s_pos % 40 == 0 or s_pos == len(shard_items):
-                print(f"  [cue-scan] {s_pos}/{len(shard_items)} shards ({len(cue_items)} uncovered cues so far)", flush=True)
+                print(
+                    f"  [cue-scan] {s_pos}/{len(shard_items)} shards ({len(cue_items)} uncovered cues so far)",
+                    flush=True,
+                )
             cits_by_seg: dict[int, list[dict[str, Any]]] = defaultdict(list)
             for c in doc.get("citations") or []:
                 cits_by_seg[int(c["seg_index"])].append(c)
@@ -837,20 +1015,22 @@ def scan_uncovered_cues(
                     if rejected_cue_refs:
                         cands = [c for c in cands if str(c.get("sefaria_ref") or "") not in rejected_cue_refs]
                     cue_seq += 1
-                    cue_items.append({
-                        "cue_id": f"cue-{mid}-s{si:02d}-{cue_seq:03d}",
-                        "maamar_id": mid,
-                        "seg_index": si,
-                        "authority_id": auth["authority_id"],
-                        "category": auth["category"],
-                        "cue_token": rtok,
-                        "clause_cs": cl_cs,
-                        "clause_ce": cl_ce,
-                        "clause_he": clause_raw,
-                        "tokens": [[t["w"], t["raw"]] for t in c_toks],
-                        "token_spans": [[t["cs"], t["ce"]] for t in c_toks],
-                        "candidates": cands,
-                    })
+                    cue_items.append(
+                        {
+                            "cue_id": f"cue-{mid}-s{si:02d}-{cue_seq:03d}",
+                            "maamar_id": mid,
+                            "seg_index": si,
+                            "authority_id": auth["authority_id"],
+                            "category": auth["category"],
+                            "cue_token": rtok,
+                            "clause_cs": cl_cs,
+                            "clause_ce": cl_ce,
+                            "clause_he": clause_raw,
+                            "tokens": [[t["w"], t["raw"]] for t in c_toks],
+                            "token_spans": [[t["cs"], t["ce"]] for t in c_toks],
+                            "candidates": cands,
+                        }
+                    )
 
     # Save inventory with full token spans, and pack slim worker batches <= 41.5 KB
     inv_path = run_dir / "cue_inventory.json"
@@ -874,7 +1054,9 @@ def scan_uncovered_cues(
         bp = batches_dir / f"cabatch_{b_idx:02d}.json"
         atomic_write_json(bp, b, indent=None)
 
-    print(f"Scanned {len(cue_items)} uncovered authority cues across {len(shards)} shards -> {len(batches)} batches in {batches_dir}")
+    print(
+        f"Scanned {len(cue_items)} uncovered authority cues across {len(shards)} shards -> {len(batches)} batches in {batches_dir}"
+    )
     return 0
 
 
@@ -982,12 +1164,14 @@ def prepare_cue_blind(run_dir: Path, canary_seed: int | None = None) -> int:
             "ngram_overlap": round(ov, 3),
             "payload_hash": hashlib.sha256(f"{bid}:{sref}:{ex}".encode()).hexdigest(),
         }
-        blind_items.append({
-            "blind_id": bid,
-            "sm_passage_he": ex,
-            "candidate_ref_he": disp_he,
-            "candidate_text_he": target_ex,
-        })
+        blind_items.append(
+            {
+                "blind_id": bid,
+                "sm_passage_he": ex,
+                "candidate_ref_he": disp_he,
+                "candidate_text_he": target_ex,
+            }
+        )
 
         # Add ~10% shuffled negative Canary Decoys
         if real_seq % 9 == 0 and canary_pool:
@@ -1004,12 +1188,14 @@ def prepare_cue_blind(run_dir: Path, canary_seed: int | None = None) -> int:
                     "ngram_overlap": 0.02,
                     "payload_hash": hashlib.sha256(f"{cbid}:{dec_ref}:{ex}".encode()).hexdigest(),
                 }
-                blind_items.append({
-                    "blind_id": cbid,
-                    "sm_passage_he": ex,
-                    "candidate_ref_he": hrr.resolve_hebrew_ref(dec_ref, dec_ref),
-                    "candidate_text_he": dec_txt[:560],
-                })
+                blind_items.append(
+                    {
+                        "blind_id": cbid,
+                        "sm_passage_he": ex,
+                        "candidate_ref_he": hrr.resolve_hebrew_ref(dec_ref, dec_ref),
+                        "candidate_text_he": dec_txt[:560],
+                    }
+                )
 
     rng.shuffle(blind_items)
     atomic_write_json(run_dir / "cue_blind_key.json", {"blind_items_meta": blind_meta})
@@ -1018,7 +1204,9 @@ def prepare_cue_blind(run_dir: Path, canary_seed: int | None = None) -> int:
     for b_idx, b in enumerate(batches, 1):
         atomic_write_json(blind_dir / f"cbbatch_{b_idx:02d}.json", b, indent=None)
 
-    print(f"Prepared {len(blind_items)} cue blind pairs ({sum(1 for m in blind_meta.values() if m['is_canary'])} canaries) -> {len(batches)} batches")
+    print(
+        f"Prepared {len(blind_items)} cue blind pairs ({sum(1 for m in blind_meta.values() if m['is_canary'])} canaries) -> {len(batches)} batches"
+    )
     return 0
 
 
@@ -1124,7 +1312,9 @@ def merge_cue_rescan(
                 verdicts[bid] = r
 
     canary_bids = [bid for bid, m in blind_meta.items() if m["is_canary"]]
-    false_acc = [bid for bid in canary_bids if verdicts.get(bid, {}).get("verdict") in ("accepted", "accepted_with_girsa_note")]
+    false_acc = [
+        bid for bid in canary_bids if verdicts.get(bid, {}).get("verdict") in ("accepted", "accepted_with_girsa_note")
+    ]
     enforce_canary_gate(
         len(canary_bids),
         len(false_acc),
@@ -1159,10 +1349,28 @@ def merge_cue_rescan(
                 "audit_id": aid,
                 "connection_class": "citation",
                 "target_object_id": meta["cue_id"],
-                "context_isolation_guarantee": {"fresh_stateless_session": True, "generator_cot_excluded": True, "generator_rationale_excluded_in_stage1": True, "target_text_fetched_from_local_db": True},
-                "blind_inputs": {"shem_mishmuel_ref": meta["shem_mishmuel_ref"], "candidate_sefaria_ref": meta["candidate_sefaria_ref"], "input_payload_sha256": meta["payload_hash"]},
-                "deterministic_checks": {"ref_exists_in_local_sefaria_db": True, "anchor_substring_exact": False, "ngram_jaccard_overlap": float(meta["ngram_overlap"])},
-                "blind_agent_evaluation": {"verifier_model_tier": "blind-mashgiach", "independent_source_claim_he": v.get("independent_source_claim_he", ""), "independent_target_claim_he": v.get("independent_target_claim_he", ""), "notes": "Negative Canary Decoy correctly rejected."},
+                "context_isolation_guarantee": {
+                    "fresh_stateless_session": True,
+                    "generator_cot_excluded": True,
+                    "generator_rationale_excluded_in_stage1": True,
+                    "target_text_fetched_from_local_db": True,
+                },
+                "blind_inputs": {
+                    "shem_mishmuel_ref": meta["shem_mishmuel_ref"],
+                    "candidate_sefaria_ref": meta["candidate_sefaria_ref"],
+                    "input_payload_sha256": meta["payload_hash"],
+                },
+                "deterministic_checks": {
+                    "ref_exists_in_local_sefaria_db": True,
+                    "anchor_substring_exact": False,
+                    "ngram_jaccard_overlap": float(meta["ngram_overlap"]),
+                },
+                "blind_agent_evaluation": {
+                    "verifier_model_tier": "blind-mashgiach",
+                    "independent_source_claim_he": v.get("independent_source_claim_he", ""),
+                    "independent_target_claim_he": v.get("independent_target_claim_he", ""),
+                    "notes": "Negative Canary Decoy correctly rejected.",
+                },
                 "verdict": "rejected",
             }
             continue
@@ -1172,10 +1380,28 @@ def merge_cue_rescan(
             "audit_id": aid,
             "connection_class": "citation",
             "target_object_id": cid,
-            "context_isolation_guarantee": {"fresh_stateless_session": True, "generator_cot_excluded": True, "generator_rationale_excluded_in_stage1": True, "target_text_fetched_from_local_db": True},
-            "blind_inputs": {"shem_mishmuel_ref": meta["shem_mishmuel_ref"], "candidate_sefaria_ref": meta["candidate_sefaria_ref"], "input_payload_sha256": meta["payload_hash"]},
-            "deterministic_checks": {"ref_exists_in_local_sefaria_db": True, "anchor_substring_exact": True, "ngram_jaccard_overlap": float(meta["ngram_overlap"])},
-            "blind_agent_evaluation": {"verifier_model_tier": "blind-mashgiach", "independent_source_claim_he": v.get("independent_source_claim_he", ""), "independent_target_claim_he": v.get("independent_target_claim_he", ""), "notes": (v.get("girsa_note_he") or "Accepted by stateless context-free verifier.")},
+            "context_isolation_guarantee": {
+                "fresh_stateless_session": True,
+                "generator_cot_excluded": True,
+                "generator_rationale_excluded_in_stage1": True,
+                "target_text_fetched_from_local_db": True,
+            },
+            "blind_inputs": {
+                "shem_mishmuel_ref": meta["shem_mishmuel_ref"],
+                "candidate_sefaria_ref": meta["candidate_sefaria_ref"],
+                "input_payload_sha256": meta["payload_hash"],
+            },
+            "deterministic_checks": {
+                "ref_exists_in_local_sefaria_db": True,
+                "anchor_substring_exact": True,
+                "ngram_jaccard_overlap": float(meta["ngram_overlap"]),
+            },
+            "blind_agent_evaluation": {
+                "verifier_model_tier": "blind-mashgiach",
+                "independent_source_claim_he": v.get("independent_source_claim_he", ""),
+                "independent_target_claim_he": v.get("independent_target_claim_he", ""),
+                "notes": (v.get("girsa_note_he") or "Accepted by stateless context-free verifier."),
+            },
             "verdict": verd,
         }
         if verd not in ("accepted", "accepted_with_girsa_note"):
@@ -1188,13 +1414,19 @@ def merge_cue_rescan(
         he_text = ""
         sqlite_cat = ""
         disp_he = meta.get("display_ref_he") or sref
-        row = cur.execute("SELECT sefaria_url, he_text, category, COALESCE(NULLIF(he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=segments.sefaria_ref)) FROM segments WHERE sefaria_ref=?", (sref,)).fetchone()
+        row = cur.execute(
+            "SELECT sefaria_url, he_text, category, COALESCE(NULLIF(he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=segments.sefaria_ref)) FROM segments WHERE sefaria_ref=?",
+            (sref,),
+        ).fetchone()
         if row and row[1]:
             s_url, he_text, sqlite_cat, d_row = row
             disp_he = hrr.resolve_hebrew_ref(sref, d_row or sref)
             prov_name = "sefaria"
         else:
-            erow = cur.execute("SELECT provider, source_url, work_he, he_text, category, he_ref FROM external_segments WHERE ext_ref=?", (sref,)).fetchone()
+            erow = cur.execute(
+                "SELECT provider, source_url, work_he, he_text, category, he_ref FROM external_segments WHERE ext_ref=?",
+                (sref,),
+            ).fetchone()
             if erow and erow[3]:
                 prov_name, s_url, work_he, he_text, sqlite_cat, e_href = erow
                 disp_he = (e_href or work_he or sref).strip()
@@ -1205,7 +1437,9 @@ def merge_cue_rescan(
         seg_obj = next(s for s in doc["segments"] if s["seg_index"] == meta["seg_index"])
         anc = meta["source_anchor"]
         subs = (seg_obj.get("editorial") or {}).get("sub_segments") or []
-        if subs and not any(int(sb["raw_start"]) <= int(anc["char_start"]) and int(anc["char_end"]) <= int(sb["raw_end"]) for sb in subs):
+        if subs and not any(
+            int(sb["raw_start"]) <= int(anc["char_start"]) and int(anc["char_end"]) <= int(sb["raw_end"]) for sb in subs
+        ):
             continue
         u_role, _ = classify_citation_usage(len(doc["citations"]) + 1, seg_obj, anc["char_start"], anc["exact_text"])
         cmode = meta["citation_mode"]
@@ -1225,7 +1459,9 @@ def merge_cue_rescan(
             **({"source_url": s_url} if prov_name != "sefaria" and s_url else {}),
             "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": prov_name == "sefaria"},
             "verification": {
-                "status": "verified_girsa_variant" if verd == "accepted_with_girsa_note" else ("verified_exact" if cmode == "direct_quote" else "verified_paraphrase"),
+                "status": "verified_girsa_variant"
+                if verd == "accepted_with_girsa_note"
+                else ("verified_exact" if cmode == "direct_quote" else "verified_paraphrase"),
                 "method": "context_free_verifier_agent",
                 "confidence": 0.90,
                 "audit_id": aid,
@@ -1272,56 +1508,107 @@ def merge_cue_rescan(
         ext_res = ext_matcher.resolve(cid, ext_title, ex, [ext_title], inv_it["category"])
         sm_ref = f"{doc['provenance']['sefaria_ref']}:{si}"
         if ext_res.get("resolved"):
-            doc["citations"].append({
-                "citation_id": cid,
-                "seg_index": si,
-                "source_anchor": {"char_start": cs, "char_end": ce, "exact_text": ex},
-                "category": ext_res["category"],
-                "citation_mode": "paraphrase",
-                "usage_role": u_role,
-                "display_ref_he": ext_res["display_ref_he"],
-                "sefaria_ref": ext_res["sefaria_ref"],
-                "sefaria_url": ext_res["sefaria_url"],
-                "canonical_excerpt_he": ext_res["canonical_excerpt_he"],
-                "source_text_available": True,
-                "source_provider": ext_res["source_provider"],
-                **({"source_url": ext_res["source_url"]} if ext_res.get("source_url") else {}),
-                "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": ext_res["source_provider"] == "sefaria"},
-                "verification": {"status": "verified_exact", "method": "deterministic_ngram", "confidence": 0.86, "audit_id": aid},
-            })
+            doc["citations"].append(
+                {
+                    "citation_id": cid,
+                    "seg_index": si,
+                    "source_anchor": {"char_start": cs, "char_end": ce, "exact_text": ex},
+                    "category": ext_res["category"],
+                    "citation_mode": "paraphrase",
+                    "usage_role": u_role,
+                    "display_ref_he": ext_res["display_ref_he"],
+                    "sefaria_ref": ext_res["sefaria_ref"],
+                    "sefaria_url": ext_res["sefaria_url"],
+                    "canonical_excerpt_he": ext_res["canonical_excerpt_he"],
+                    "source_text_available": True,
+                    "source_provider": ext_res["source_provider"],
+                    **({"source_url": ext_res["source_url"]} if ext_res.get("source_url") else {}),
+                    "diyuk_check": {
+                        "has_verbal_diyuk": False,
+                        "diyuk_phrase_in_sefaria": ext_res["source_provider"] == "sefaria",
+                    },
+                    "verification": {
+                        "status": "verified_exact",
+                        "method": "deterministic_ngram",
+                        "confidence": 0.86,
+                        "audit_id": aid,
+                    },
+                }
+            )
             audits_by_id[aid] = {
-                "audit_id": aid, "connection_class": "citation", "target_object_id": cid,
-                "context_isolation_guarantee": {"fresh_stateless_session": True, "generator_cot_excluded": True, "generator_rationale_excluded_in_stage1": True, "target_text_fetched_from_local_db": True},
-                "blind_inputs": {"shem_mishmuel_ref": sm_ref, "candidate_sefaria_ref": ext_res["sefaria_ref"], "input_payload_sha256": hashlib.sha256(f"{cid}:{ext_res['sefaria_ref']}".encode()).hexdigest()},
-                "deterministic_checks": {"ref_exists_in_local_sefaria_db": ext_res["source_provider"] == "sefaria", "anchor_substring_exact": True, "ngram_jaccard_overlap": float(ext_res.get("overlap", 0.85))},
+                "audit_id": aid,
+                "connection_class": "citation",
+                "target_object_id": cid,
+                "context_isolation_guarantee": {
+                    "fresh_stateless_session": True,
+                    "generator_cot_excluded": True,
+                    "generator_rationale_excluded_in_stage1": True,
+                    "target_text_fetched_from_local_db": True,
+                },
+                "blind_inputs": {
+                    "shem_mishmuel_ref": sm_ref,
+                    "candidate_sefaria_ref": ext_res["sefaria_ref"],
+                    "input_payload_sha256": hashlib.sha256(f"{cid}:{ext_res['sefaria_ref']}".encode()).hexdigest(),
+                },
+                "deterministic_checks": {
+                    "ref_exists_in_local_sefaria_db": ext_res["source_provider"] == "sefaria",
+                    "anchor_substring_exact": True,
+                    "ngram_jaccard_overlap": float(ext_res.get("overlap", 0.85)),
+                },
                 "verdict": "accepted",
             }
             counts["external_resolved"] += 1
         else:
             uid = f"unres-{cid}"
-            doc["citations"].append({
-                "citation_id": cid,
-                "seg_index": si,
-                "source_anchor": {"char_start": cs, "char_end": ce, "exact_text": ex},
-                "category": inv_it["category"],
-                "citation_mode": "paraphrase",
-                "usage_role": u_role,
-                "display_ref_he": ext_title,
-                "sefaria_ref": f"External:{ext_title}",
-                "sefaria_url": "",
-                "canonical_excerpt_he": "",
-                "source_text_available": False,
-                "source_provider": "unavailable",
-                "unresolved_source_id": uid,
-                "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": False},
-                "verification": {"status": "unconfirmed_marked_circle", "method": "deterministic_ngram", "confidence": 0.5, "audit_id": aid},
-            })
-            extra_meta_by_cid[cid] = {"requested_refs": [ext_title], "candidate_leads": ext_res.get("candidate_leads") or [], "pipeline_origin": "cue_rescan_pipeline"}
+            doc["citations"].append(
+                {
+                    "citation_id": cid,
+                    "seg_index": si,
+                    "source_anchor": {"char_start": cs, "char_end": ce, "exact_text": ex},
+                    "category": inv_it["category"],
+                    "citation_mode": "paraphrase",
+                    "usage_role": u_role,
+                    "display_ref_he": ext_title,
+                    "sefaria_ref": f"External:{ext_title}",
+                    "sefaria_url": "",
+                    "canonical_excerpt_he": "",
+                    "source_text_available": False,
+                    "source_provider": "unavailable",
+                    "unresolved_source_id": uid,
+                    "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": False},
+                    "verification": {
+                        "status": "unconfirmed_marked_circle",
+                        "method": "deterministic_ngram",
+                        "confidence": 0.5,
+                        "audit_id": aid,
+                    },
+                }
+            )
+            extra_meta_by_cid[cid] = {
+                "requested_refs": [ext_title],
+                "candidate_leads": ext_res.get("candidate_leads") or [],
+                "pipeline_origin": "cue_rescan_pipeline",
+            }
             audits_by_id[aid] = {
-                "audit_id": aid, "connection_class": "citation", "target_object_id": cid,
-                "context_isolation_guarantee": {"fresh_stateless_session": True, "generator_cot_excluded": True, "generator_rationale_excluded_in_stage1": True, "target_text_fetched_from_local_db": True},
-                "blind_inputs": {"shem_mishmuel_ref": sm_ref, "candidate_sefaria_ref": f"External:{ext_title}", "input_payload_sha256": hashlib.sha256(f"{cid}:{ext_title}".encode()).hexdigest()},
-                "deterministic_checks": {"ref_exists_in_local_sefaria_db": False, "anchor_substring_exact": True, "ngram_jaccard_overlap": 0.0},
+                "audit_id": aid,
+                "connection_class": "citation",
+                "target_object_id": cid,
+                "context_isolation_guarantee": {
+                    "fresh_stateless_session": True,
+                    "generator_cot_excluded": True,
+                    "generator_rationale_excluded_in_stage1": True,
+                    "target_text_fetched_from_local_db": True,
+                },
+                "blind_inputs": {
+                    "shem_mishmuel_ref": sm_ref,
+                    "candidate_sefaria_ref": f"External:{ext_title}",
+                    "input_payload_sha256": hashlib.sha256(f"{cid}:{ext_title}".encode()).hexdigest(),
+                },
+                "deterministic_checks": {
+                    "ref_exists_in_local_sefaria_db": False,
+                    "anchor_substring_exact": True,
+                    "ngram_jaccard_overlap": 0.0,
+                },
                 "verdict": "marked_unconfirmed",
             }
             counts["external_circle"] += 1
@@ -1341,7 +1628,8 @@ def merge_cue_rescan(
             used_cit_aids.add(c["verification"]["audit_id"])
 
     kept_audits = [
-        a for aid, a in sorted(audits_by_id.items())
+        a
+        for aid, a in sorted(audits_by_id.items())
         if a.get("connection_class") != "citation" or "canary" in aid or aid in used_cit_aids
     ]
     audits_doc["audits"] = kept_audits
@@ -1398,7 +1686,9 @@ def main() -> int:
         build_citation_memory()
         did = True
     if args.scan_uncovered and run_dir is not None:
-        scan_uncovered_cues(run_dir, use_dense=not args.no_dense, learning_path=lp, use_learning=not args.ignore_learning)
+        scan_uncovered_cues(
+            run_dir, use_dense=not args.no_dense, learning_path=lp, use_learning=not args.ignore_learning
+        )
         did = True
     if args.prepare_blind and run_dir is not None:
         prepare_cue_blind(run_dir)

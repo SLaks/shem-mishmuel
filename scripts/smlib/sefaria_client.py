@@ -187,7 +187,7 @@ def norm_book_family(text: str) -> str:
         t = t.replace(a, b)
     for pref in _FAMILY_PREFIXES:
         if t.startswith(pref):
-            t = t[len(pref):].strip()
+            t = t[len(pref) :].strip()
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]+", "", t)).strip()
 
 
@@ -266,7 +266,9 @@ def verify_title_match(requested_ref: str, returned_ref: str, returned_title: st
 
     # Liturgy containment: allow subpieces inside Siddur/Machzor/Kabbalat Shabbat,
     # never allow Siddur/liturgy requests to silently resolve to Talmud/Mishnah tractates.
-    is_liturgy_req = any(k in req_norm for k in ("siddur", "machzor", "kabbalat shabbat", "haggadah", *_LITURGY_SUBPIECES))
+    is_liturgy_req = any(
+        k in req_norm for k in ("siddur", "machzor", "kabbalat shabbat", "haggadah", *_LITURGY_SUBPIECES)
+    )
     if is_liturgy_req:
         if prim_fam in {"shabbat", "berakhot", "pesachim", "taanit", "rosh hashana"} and not any(
             k in got_norm for k in ("siddur", "machzor", "kabbalat shabbat", "haggadah")
@@ -296,7 +298,9 @@ def verify_title_match(requested_ref: str, returned_ref: str, returned_title: st
 
     # Guard against distinct named section fallback after first comma (e.g., Chanukah -> Tzitzit,
     # Shemot -> Bereshit) while permitting Siddur/Mishneh Torah/Duties/Sefer Mitzvot aliases.
-    exempt_comma = any(k in req_fam for k in ("siddur", "machzor", "haggadah", "mishneh torah", "duties of the heart", "sefer mitzvot"))
+    exempt_comma = any(
+        k in req_fam for k in ("siddur", "machzor", "haggadah", "mishneh torah", "duties of the heart", "sefer mitzvot")
+    )
     if "," in req and returned_ref and "," in returned_ref and not exempt_comma:
         req_sub = _light_norm(req.split(",", 1)[1])
         ret_sub = _light_norm(returned_ref.split(",", 1)[1])
@@ -493,7 +497,9 @@ class SefariaClient:
             return TextResult(None, res.status, False, reason)
         if not res.ok or not isinstance(res.data, dict):
             # Unexpected (e.g. 3xx without redirect, non-dict JSON): do not cache.
-            return TextResult(None, res.status, False, f"unexpected_response: {res.error or type(res.data).__name__}", transient=True)
+            return TextResult(
+                None, res.status, False, f"unexpected_response: {res.error or type(res.data).__name__}", transient=True
+            )
 
         reason = self._validate_payload(ref, res.data)
         if reason:

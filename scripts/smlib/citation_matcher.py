@@ -40,30 +40,115 @@ __all__ = [
     "calibrated_dense_min_score",
 ]
 
-_INTRO_STRIP_WORDS = frozenset({
-    "כמו", "שכתוב", 'כמ"ש', 'וכמ"ש', "שנאמר", "ושנאמר", "דכתיב", "כתיב", "וכתיב",
-    "איתא", "דאיתא", "תניא", "דתניא", "תנו", "רבנן", 'ת"ר', "אמר", "אמרו",
-    "במדרש", "ובמדרש", 'במד"ר', 'בזוה"ק', 'ובזוה"ק', "בזוהר", "בגמרא", "בגמ'",
-    'בש"ס', 'וברש"י', 'ברש"י', "רש\"י", 'ברמב"ן', 'וברמב"ן', "וראה", "ודע",
-    "דאמרינן", "ואמרו", "וז\"ל", "ע\"ש", "שם", "לעיל", "להלן", "מבואר", "דמבואר",
-})
-_TRAILING_STRIP_WORDS = frozenset({
-    "וגו'", "וגו׳", "וגו", "וגומר", "וכו'", "וכו׳", "וכו", "וכולי",
-    'עכ"ל', 'עכ"ד', 'עכת"ד', 'עכדה"ק', 'עיי"ש', 'עי"ש', 'יע"ש', "ועוד", "שם",
-})
+_INTRO_STRIP_WORDS = frozenset(
+    {
+        "כמו",
+        "שכתוב",
+        'כמ"ש',
+        'וכמ"ש',
+        "שנאמר",
+        "ושנאמר",
+        "דכתיב",
+        "כתיב",
+        "וכתיב",
+        "איתא",
+        "דאיתא",
+        "תניא",
+        "דתניא",
+        "תנו",
+        "רבנן",
+        'ת"ר',
+        "אמר",
+        "אמרו",
+        "במדרש",
+        "ובמדרש",
+        'במד"ר',
+        'בזוה"ק',
+        'ובזוה"ק',
+        "בזוהר",
+        "בגמרא",
+        "בגמ'",
+        'בש"ס',
+        'וברש"י',
+        'ברש"י',
+        'רש"י',
+        'ברמב"ן',
+        'וברמב"ן',
+        "וראה",
+        "ודע",
+        "דאמרינן",
+        "ואמרו",
+        'וז"ל',
+        'ע"ש',
+        "שם",
+        "לעיל",
+        "להלן",
+        "מבואר",
+        "דמבואר",
+    }
+)
+_TRAILING_STRIP_WORDS = frozenset(
+    {
+        "וגו'",
+        "וגו׳",
+        "וגו",
+        "וגומר",
+        "וכו'",
+        "וכו׳",
+        "וכו",
+        "וכולי",
+        'עכ"ל',
+        'עכ"ד',
+        'עכת"ד',
+        'עכדה"ק',
+        'עיי"ש',
+        'עי"ש',
+        'יע"ש',
+        "ועוד",
+        "שם",
+    }
+)
 _AUTHOR_CUE_ACRONYMS_RE = re.compile(
     r"(?:^|(?<=\s))[ושבהלכמ]?(?:מהר[\"״]ל|מהרש[\"״]א|רמב[\"״]ן|רמב[\"״]ם|רשב[\"״]א|ריטב[\"״]א|"
     r"רש[\"״]י|הר[\"״]ן|הרמ[\"״]ע|הרמ[\"״]ז|זוה[\"״]ק|אריז[\"״]ל|האר[\"״]י|סמ[\"״]ג|ב[\"״]ח|ז[\"״]ל|עיי[\"״]ש)"
     r"(?=$|[\s.,;:?!()\[\]])"
 )
 _POST_CUE_MARKERS: tuple[str, ...] = (
-    'כמ"ש', 'וכמ"ש', "כמבואר", "כדאיתא", "כבמדרש", "כנודע", 'עיי"ש', 'עי"ש',
-    "ביוסיפון", "יוסיפון", "לעד", 'ז"ל',
+    'כמ"ש',
+    'וכמ"ש',
+    "כמבואר",
+    "כדאיתא",
+    "כבמדרש",
+    "כנודע",
+    'עיי"ש',
+    'עי"ש',
+    "ביוסיפון",
+    "יוסיפון",
+    "לעד",
+    'ז"ל',
 )
 _PRE_CUE_MARKERS: tuple[str, ...] = (
-    "כתב", "פירש", 'פרש"י', 'וברש"י', 'ברש"י', 'ברמב"ן', 'וברמב"ן', 'ברשב"א', 'וברשב"א',
-    "במדרש", "ובמדרש", 'בזוה"ק', 'ובזוה"ק', "איתא", "דאיתא", "מבואר", "כמבואר",
-    'מהר"ל', 'במהר"ל', 'בסמ"ג', 'הב"ח',
+    "כתב",
+    "פירש",
+    'פרש"י',
+    'וברש"י',
+    'ברש"י',
+    'ברמב"ן',
+    'וברמב"ן',
+    'ברשב"א',
+    'וברשב"א',
+    "במדרש",
+    "ובמדרש",
+    'בזוה"ק',
+    'ובזוה"ק',
+    "איתא",
+    "דאיתא",
+    "מבואר",
+    "כמבואר",
+    'מהר"ל',
+    'במהר"ל',
+    'בסמ"ג',
+    'הב"ח',
 )
 _PHONETIC_TRANS = str.maketrans({"ע": "א", "ש": "ס", "ט": "ת", "כ": "ק"})
 _PHONETIC_STOPWORDS_SKEL = frozenset(fold_final_letters(s).translate(_PHONETIC_TRANS) for s in STOPWORDS_SKEL)
@@ -308,14 +393,9 @@ def compute_strict_overlap(
     q_unique = list(dict.fromkeys(q_words))
     q_set = set(q_unique)
     q_aram_set = {
-        aramaic_stem_norm(w)
-        for w in norm_search_text(q_expanded).split()
-        if len(w) >= 2 and w not in STOPWORDS_HE
+        aramaic_stem_norm(w) for w in norm_search_text(q_expanded).split() if len(w) >= 2 and w not in STOPWORDS_HE
     }
-    q_stem_set = {
-        strip_proclitics(w, max_strip=2, min_stem_len=3)
-        for w in q_unique
-    }
+    q_stem_set = {strip_proclitics(w, max_strip=2, min_stem_len=3) for w in q_unique}
 
     matched: list[tuple[int, int, int, str]] = []
     for t_idx, m in enumerate(re.finditer(r"\S+", candidate_he or "")):
@@ -453,7 +533,18 @@ def find_anchor_span_in_segment(
 
             if is_compatible_fn is not None and not is_compatible_fn(score):
                 continue
-            if cue_kind in ("rashi", "ramban", "tosafot", "rambam", "midrash", "yerushalmi", "bavli", "zohar", "maharal", "tanach"):
+            if cue_kind in (
+                "rashi",
+                "ramban",
+                "tosafot",
+                "rambam",
+                "midrash",
+                "yerushalmi",
+                "bavli",
+                "zohar",
+                "maharal",
+                "tanach",
+            ):
                 score += 0.04
             if score > best_score:
                 best_score = score

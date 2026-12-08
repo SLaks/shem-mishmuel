@@ -19,8 +19,21 @@ import rashei_tevos_resolver as rtr  # noqa: E402
 from smlib import batching, hebrew_norm, hebrew_text  # noqa: E402
 
 HEBREW_LETTERS = [chr(c) for c in range(0x05D0, 0x05EB)]
-HEBREW_MARKS = ["\u05B0", "\u05B1", "\u05B4", "\u05B5", "\u05B6", "\u05B7", "\u05B8", "\u05B9", "\u05BB", "\u05BC", "\u05C1", "\u05C2"]
-HEBREW_SEPS = ["\u05BE", "\u05C0", "\u05C3", " "]
+HEBREW_MARKS = [
+    "\u05b0",
+    "\u05b1",
+    "\u05b4",
+    "\u05b5",
+    "\u05b6",
+    "\u05b7",
+    "\u05b8",
+    "\u05b9",
+    "\u05bb",
+    "\u05bc",
+    "\u05c1",
+    "\u05c2",
+]
+HEBREW_SEPS = ["\u05be", "\u05c0", "\u05c3", " "]
 HEBREW_CORPUS_CHARS = st.sampled_from(HEBREW_LETTERS + HEBREW_MARKS + HEBREW_SEPS + ["'", '"', "a", "1"])
 HEBREW_TEXT_ST = st.text(HEBREW_CORPUS_CHARS, min_size=0, max_size=80)
 
@@ -32,10 +45,10 @@ class TestPropertyInvariants(unittest.TestCase):
         stripped = hebrew_text.strip_diacritics(txt)
         self.assertEqual(hebrew_text.strip_diacritics(stripped), stripped)
         self.assertFalse(hebrew_text.has_diacritics(stripped))
-        self.assertEqual(stripped.count("\u05BE"), txt.count("\u05BE"))
+        self.assertEqual(stripped.count("\u05be"), txt.count("\u05be"))
         self.assertEqual(
-            [ch for ch in stripped if "\u05D0" <= ch <= "\u05EA"],
-            [ch for ch in txt if "\u05D0" <= ch <= "\u05EA"],
+            [ch for ch in stripped if "\u05d0" <= ch <= "\u05ea"],
+            [ch for ch in txt if "\u05d0" <= ch <= "\u05ea"],
         )
 
     @settings(max_examples=50, deadline=None)
@@ -44,14 +57,16 @@ class TestPropertyInvariants(unittest.TestCase):
         normed = hebrew_text.norm_search_consonants(txt)
         self.assertEqual(hebrew_text.norm_search_consonants(normed), normed)
         self.assertFalse(hebrew_text.has_diacritics(normed))
-        for sep in ("\u05BE", "\u05C0", "\u05C3", "\u05C6"):
+        for sep in ("\u05be", "\u05c0", "\u05c3", "\u05c6"):
             self.assertNotIn(sep, normed)
         self.assertEqual(normed, " ".join(normed.split()))
 
     @settings(max_examples=50, deadline=None)
     @given(
         items=st.lists(
-            st.fixed_dictionaries({"id": st.integers(min_value=0, max_value=999), "txt": st.text(min_size=1, max_size=40)}),
+            st.fixed_dictionaries(
+                {"id": st.integers(min_value=0, max_value=999), "txt": st.text(min_size=1, max_size=40)}
+            ),
             min_size=0,
             max_size=30,
         )

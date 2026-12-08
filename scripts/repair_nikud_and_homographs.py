@@ -117,7 +117,9 @@ def build_segment_hint(raw_text: str, context_hint_he: str) -> tuple[str, list[d
             if not any(y in nbrs for y in ("מלכות", "תורה", "יחוד", "גזירות", "הרשעים", "שיעבוד", "כשור", "מרימי")):
                 hint_tok = f"{lead}עוול{trail}"
                 hint_reason = "ctx_avel"
-        elif clean_core in ("שלוה", "בשלוה") and any(k in raw_stripped[max(0, idx - 4) : idx + 4] for k in ("לישב", "בשלוה", "ואין", "והם")):
+        elif clean_core in ("שלוה", "בשלוה") and any(
+            k in raw_stripped[max(0, idx - 4) : idx + 4] for k in ("לישב", "בשלוה", "ואין", "והם")
+        ):
             hint_tok = f"{lead}{'בשלווה' if clean_core == 'בשלוה' else 'שלווה'}{trail}"
             hint_reason = "static_shalvah"
         elif clean_core in MODERN_DOUBLED_PAIRS:
@@ -219,7 +221,13 @@ def _decode_dicta_analyses(word_with_pipes: str, analyses: Any) -> dict[str, str
         if pos_nib in (0xD, 0xA):
             pos_tags.append("VERB")
         elif pos_nib == 0x1:
-            if binyan_top and (mask & 0xFFFF000000000000) in (0x2000000000000, 0x8000000000000, 0x18000000000000, 0x28000000000000, 0x38000000000000):
+            if binyan_top and (mask & 0xFFFF000000000000) in (
+                0x2000000000000,
+                0x8000000000000,
+                0x18000000000000,
+                0x28000000000000,
+                0x38000000000000,
+            ):
                 pos_tags.extend(["VERB", "PTCP"])
             else:
                 pos_tags.append("ADJ")
@@ -256,7 +264,14 @@ def _extract_opt_and_morph(raw_o: Any, span_item: dict[str, Any] | None = None) 
     meta: dict[str, str] = {}
     if isinstance(raw_o, dict):
         o_str = str(raw_o.get("w") or raw_o.get("word") or raw_o.get("nikud") or "")
-        for k_src, k_dst in (("morph", "morph"), ("pos", "pos"), ("tag", "morph"), ("lex", "lex"), ("lemma", "lex"), ("prefixes", "prefixes")):
+        for k_src, k_dst in (
+            ("morph", "morph"),
+            ("pos", "pos"),
+            ("tag", "morph"),
+            ("lex", "lex"),
+            ("lemma", "lex"),
+            ("prefixes", "prefixes"),
+        ):
             val = raw_o.get(k_src)
             if val:
                 meta[k_dst] = str(val)
@@ -377,8 +392,7 @@ def map_dicta_to_records_with_morph(
         for raw_o in raw_opts[:6]:
             o_str, m_meta = _extract_opt_and_morph(raw_o, span_items[k_idx])
             full_cand = "".join(
-                na.clean_dicta_option(o_str) if k == k_idx else it.get("word", "")
-                for k, it in enumerate(span_items)
+                na.clean_dicta_option(o_str) if k == k_idx else it.get("word", "") for k, it in enumerate(span_items)
             )
             out = (
                 na.retruncate_pointed_geresh(rec["raw_tok"], full_cand)
@@ -394,7 +408,9 @@ def map_dicta_to_records_with_morph(
     return all_tok_opts, all_tok_morph
 
 
-def map_dicta_to_records(hint_text: str, records: list[dict[str, Any]], dicta_res: list[dict[str, Any]]) -> list[list[str]]:
+def map_dicta_to_records(
+    hint_text: str, records: list[dict[str, Any]], dicta_res: list[dict[str, Any]]
+) -> list[list[str]]:
     """Backward-compatible wrapper returning aligned candidate option strings per record."""
     opts, _ = map_dicta_to_records_with_morph(hint_text, records, dicta_res)
     return opts
@@ -429,12 +445,14 @@ def cmd_fetch_dicta(limit: int = 0, refresh_morph: bool = False) -> int:
         cpath, doc = item
         mid = doc["maamar_id"]
         seg_payloads: list[tuple[int, str, list[dict[str, Any]]]] = []
-        mavo_txt = " ".join([
-            doc.get("mavo", {}).get("summary_he", ""),
-            doc.get("mavo", {}).get("core_yesod", {}).get("statement_he", ""),
-            doc.get("mavo", {}).get("avodah_takeaway_he", ""),
-            " ".join(k.get("question_he", "") for k in doc.get("mavo", {}).get("kushyos", [])),
-        ])
+        mavo_txt = " ".join(
+            [
+                doc.get("mavo", {}).get("summary_he", ""),
+                doc.get("mavo", {}).get("core_yesod", {}).get("statement_he", ""),
+                doc.get("mavo", {}).get("avodah_takeaway_he", ""),
+                " ".join(k.get("question_he", "") for k in doc.get("mavo", {}).get("kushyos", [])),
+            ]
+        )
         for seg in doc["segments"]:
             sub_steps = " ".join(sb.get("step_he", "") for sb in (seg.get("editorial") or {}).get("sub_segments", []))
             gl_txt = " ".join(g.get("gloss_he", "") for g in seg.get("glosses_he", []))
@@ -475,7 +493,11 @@ def cmd_fetch_dicta(limit: int = 0, refresh_morph: bool = False) -> int:
                 for s_idx, st_i, en_i, recs in seg_slices:
                     seg_opts = chunk_opts[st_i:en_i]
                     seg_morph = chunk_morph[st_i:en_i]
-                    seg_results[str(s_idx)] = {"raw_toks": [r["raw_tok"] for r in recs], "opts": seg_opts, "morph": seg_morph}
+                    seg_results[str(s_idx)] = {
+                        "raw_toks": [r["raw_tok"] for r in recs],
+                        "opts": seg_opts,
+                        "morph": seg_morph,
+                    }
                     total_toks += len(seg_opts)
                 batch_mapped_ok = True
             except Exception:
@@ -501,6 +523,7 @@ def cmd_fetch_dicta(limit: int = 0, refresh_morph: bool = False) -> int:
 
 
 # ----------------- Layers 1-3 Deterministic Resolution -----------------
+
 
 def norm_match_key(tok: str) -> str:
     s = na.strip_nikud(tok).strip(na.PUNCT_TRIM)
@@ -556,7 +579,9 @@ def _fetch_citation_source_text(
             if 0 <= e_i - s_i <= 12:
                 parts = []
                 for k in range(s_i, e_i + 1):
-                    r2 = sqlite_cur.execute("SELECT he_text FROM segments WHERE sefaria_ref=?", (f"{base_p}{k}",)).fetchone()
+                    r2 = sqlite_cur.execute(
+                        "SELECT he_text FROM segments WHERE sefaria_ref=?", (f"{base_p}{k}",)
+                    ).fetchone()
                     if r2 and r2[0]:
                         parts.append(r2[0])
                 if parts:
@@ -653,7 +678,9 @@ def _align_anchor_to_sefaria(
         w_val = k_weights.get(rk, 0.5)
         for b in range(B):
             exact_hit = sub_keys[b] == rk
-            root_hit = (not exact_hit) and len(na.strip_nikud(raw_toks[a]).strip(na.PUNCT_TRIM)) >= 4 and sub_roots[b] == rr
+            root_hit = (
+                (not exact_hit) and len(na.strip_nikud(raw_toks[a]).strip(na.PUNCT_TRIM)) >= 4 and sub_roots[b] == rr
+            )
             if not (exact_hit or root_hit):
                 continue
             local_sc = (2.0 + w_val) if exact_hit else (1.1 + 0.5 * w_val)
@@ -688,7 +715,8 @@ def overlay_sefaria_citations(
     """Layer 3: overlay pointed Sefaria words inside verified citations[].source_anchor and extra_anchors."""
     s_idx = seg["seg_index"]
     cits = [
-        c for c in doc.get("citations", [])
+        c
+        for c in doc.get("citations", [])
         if c["seg_index"] == s_idx and c["verification"]["status"] != "unconfirmed_marked_circle"
     ]
     if not cits:
@@ -711,7 +739,8 @@ def overlay_sefaria_citations(
             cs = int(anc["char_start"])
             ce = int(anc["char_end"])
             anchor_indices = [
-                idx for idx, (ts, te, rtok) in enumerate(tok_spans)
+                idx
+                for idx, (ts, te, rtok) in enumerate(tok_spans)
                 if te > cs and ts < ce and not na.should_skip_token_nikud(rtok)
             ]
             if not anchor_indices:
@@ -727,13 +756,44 @@ def overlay_sefaria_citations(
                     layer_tags[idx] = "sefaria_overlay"
 
 
-_HAYNU_PAST_1PL_CUES = {"אנו", "אנחנו", "לשעבר", "עבדים", "במצרים", "שם", "כחולמים", "בעינינו", "חיים", "עומדים", "שהיינו"}
+_HAYNU_PAST_1PL_CUES = {
+    "אנו",
+    "אנחנו",
+    "לשעבר",
+    "עבדים",
+    "במצרים",
+    "שם",
+    "כחולמים",
+    "בעינינו",
+    "חיים",
+    "עומדים",
+    "שהיינו",
+}
 _MADAI_CUES = {"בבל", "יון", "פרס", "מלכות", "מלכיות", "אחשורוש", "אדום", "גליות", "גלות", "לעז", "לגע", "לשפד"}
 _VASHTI_CUES = {"אחשורוש", "המלך", "סעודת", "משתה", "מלכה", "המלכה", "ומעשה", "בסעודת"}
 _CHAYOS_ANIMAL_CUES = {
-    "בהמה", "בהמות", "עוף", "עופות", "צורת", "פני", "אריה", "שור", "נשר",
-    "ארבע", "ארבעה", "מרכבה", "אופנים", "שרפים", "חית", "שדה", "רעות", "טמאות", "טהורות",
-    "מלאכים", "יחזקאל", "כסא",
+    "בהמה",
+    "בהמות",
+    "עוף",
+    "עופות",
+    "צורת",
+    "פני",
+    "אריה",
+    "שור",
+    "נשר",
+    "ארבע",
+    "ארבעה",
+    "מרכבה",
+    "אופנים",
+    "שרפים",
+    "חית",
+    "שדה",
+    "רעות",
+    "טמאות",
+    "טהורות",
+    "מלאכים",
+    "יחזקאל",
+    "כסא",
 }
 _CHAYOS_AMBIG_CUES = {"קדושות", "עליונות", "פנימיות", "תחתונות"}
 _CHIYUS_PROCLITICS: dict[str, str] = {
@@ -773,8 +833,8 @@ def apply_collocation_guardrails(
             continue
 
         # Fix patach חַיּוּת -> חִיּוּת everywhere
-        if "\u05D7\u05B7\u05D9\u05BC\u05D5\u05BC" in choices[i] or "\u05D7\u05B7\u05D9\u05D5\u05BC" in choices[i]:
-            choices[i] = choices[i].replace("\u05D7\u05B7", "\u05D7\u05B4")
+        if "\u05d7\u05b7\u05d9\u05bc\u05d5\u05bc" in choices[i] or "\u05d7\u05b7\u05d9\u05d5\u05bc" in choices[i]:
+            choices[i] = choices[i].replace("\u05d7\u05b7", "\u05d7\u05b4")
             layer_tags[i] = "colloc_chiyus"
 
         # 0a. Chassidic register חיות -> חִיּוּת except animal/ambiguous contexts
@@ -820,7 +880,9 @@ def apply_collocation_guardrails(
                 continue
 
         if w == "מדי":
-            nbrs = {na.strip_nikud(x).replace('"', "").replace("'", "") for x in stripped[max(0, i - 8) : min(n, i + 9)]}
+            nbrs = {
+                na.strip_nikud(x).replace('"', "").replace("'", "") for x in stripped[max(0, i - 8) : min(n, i + 9)]
+            }
             if nbrs & _MADAI_CUES:
                 choices[i] = f"{lead}מָדַי{trail}"
                 layer_tags[i] = "colloc_madai"
@@ -841,8 +903,13 @@ def apply_collocation_guardrails(
                 continue
 
         _echad_verb_map = {
-            "לאחד": "לְאַחֵד", "ולאחד": "וּלְאַחֵד", "שלאחד": "שֶׁלְּאַחֵד",
-            "מאחד": "מְאַחֵד", "ומאחד": "וּמְאַחֵד", "שמאחד": "שֶׁמְּאַחֵד", "המאחד": "הַמְאַחֵד",
+            "לאחד": "לְאַחֵד",
+            "ולאחד": "וּלְאַחֵד",
+            "שלאחד": "שֶׁלְּאַחֵד",
+            "מאחד": "מְאַחֵד",
+            "ומאחד": "וּמְאַחֵד",
+            "שמאחד": "שֶׁמְּאַחֵד",
+            "המאחד": "הַמְאַחֵד",
         }
         if w in _echad_verb_map and i + 1 < n and stripped[i + 1] in ("את", "אותו", "אותם", "אותן", "אותנו"):
             choices[i] = f"{lead}{_echad_verb_map[w]}{trail}"
@@ -872,8 +939,8 @@ def apply_collocation_guardrails(
 
         # 2. חושך -> always חוֹשֶׁךְ with shin dot (\u05C1), never חוֹשֵׂךְ with sin dot (\u05C2)
         if w in ("חושך", "החושך", "וחושך", "בחושך", "דחושך", "שחושך", "מהחושך", "והחושך"):
-            if "\u05E9\u05C2" in choices[i] or not na.has_vowel(choices[i]):
-                shin_opt = next((o for o in opts if "\u05E9\u05C1" in o and "הׇ" not in o), None)
+            if "\u05e9\u05c2" in choices[i] or not na.has_vowel(choices[i]):
+                shin_opt = next((o for o in opts if "\u05e9\u05c1" in o and "הׇ" not in o), None)
                 if shin_opt:
                     choices[i] = shin_opt
                 else:
@@ -893,8 +960,24 @@ def apply_collocation_guardrails(
 
         # 2b. יונים / יוונים -> always Greeks (יְוָנִים), never doves (יוֹנִים)
         if w in (
-            "יונים", "היונים", "ביונים", "ליונים", "מהיונים", "והיונים", "שהיונים", "דיונים", "להיונים",
-            "יוונים", "היוונים", "ביוונים", "ליוונים", "מהיוונים", "והיוונים", "שהיוונים", "דיוונים", "להיוונים",
+            "יונים",
+            "היונים",
+            "ביונים",
+            "ליונים",
+            "מהיונים",
+            "והיונים",
+            "שהיונים",
+            "דיונים",
+            "להיונים",
+            "יוונים",
+            "היוונים",
+            "ביוונים",
+            "ליוונים",
+            "מהיוונים",
+            "והיוונים",
+            "שהיוונים",
+            "דיוונים",
+            "להיוונים",
         ):
             yv_opt = next((o for o in opts if "יְוָ" in o or "יְּוָ" in o), None)
             if yv_opt:
@@ -968,6 +1051,7 @@ def apply_collocation_guardrails(
 
 # ----------------- 9-Rule Morphological Clash Sieve (Layer 4) -----------------
 
+
 def _skeleton_signature(pointed: str) -> str:
     """Reduce pointed form to punctuation-free consonant+shin/sin+major-vowel signature."""
     p = na.clean_dicta_option(pointed).strip(na.PUNCT_TRIM)
@@ -977,16 +1061,16 @@ def _skeleton_signature(pointed: str) -> str:
             continue
         norm_m = []
         for ch in m:
-            if ch == "\u05BC" and c != "ו":
+            if ch == "\u05bc" and c != "ו":
                 continue
-            if ch in ("\u05B7", "\u05B2"):
-                norm_m.append("\u05B8")
-            elif ch in ("\u05C7", "\u05B3"):
-                norm_m.append("\u05B9")
-            elif ch == "\u05B6":
-                norm_m.append("\u05B5")
-            elif ch == "\u05B1":
-                norm_m.append("\u05B0")
+            if ch in ("\u05b7", "\u05b2"):
+                norm_m.append("\u05b8")
+            elif ch in ("\u05c7", "\u05b3"):
+                norm_m.append("\u05b9")
+            elif ch == "\u05b6":
+                norm_m.append("\u05b5")
+            elif ch == "\u05b1":
+                norm_m.append("\u05b0")
             else:
                 norm_m.append(ch)
         out.append(c + "".join(sorted(set(norm_m))))
@@ -994,40 +1078,177 @@ def _skeleton_signature(pointed: str) -> str:
 
 
 SAFE_SIN_STEMS = (
-    "ישׂראל", "עשׂו", "משׂכיל", "שׂכל", "שׂמח", "שׂמאל", "מעשׂה", "נעשׂה", "עושׂ", "עשׂר",
-    "עשׂיר", "נשׂיא", "נושׂא", "שׂרף", "שׂורף", "שׂריפ", "שׂכר", "שׂטן", "שׂנא", "שׂונא",
-    "שׂדה", "שׂפה", "שׂפת", "בשׂר", "שׂעיר", "משׂא", "נשׂגב", "השׂג", "משׂיג", "שׂחוק",
-    "חפשׂ", "חיפושׂ", "מחפשׂ", "עשׂי'", "שׂר", "שׂרו",
+    "ישׂראל",
+    "עשׂו",
+    "משׂכיל",
+    "שׂכל",
+    "שׂמח",
+    "שׂמאל",
+    "מעשׂה",
+    "נעשׂה",
+    "עושׂ",
+    "עשׂר",
+    "עשׂיר",
+    "נשׂיא",
+    "נושׂא",
+    "שׂרף",
+    "שׂורף",
+    "שׂריפ",
+    "שׂכר",
+    "שׂטן",
+    "שׂנא",
+    "שׂונא",
+    "שׂדה",
+    "שׂפה",
+    "שׂפת",
+    "בשׂר",
+    "שׂעיר",
+    "משׂא",
+    "נשׂגב",
+    "השׂג",
+    "משׂיג",
+    "שׂחוק",
+    "חפשׂ",
+    "חיפושׂ",
+    "מחפשׂ",
+    "עשׂי'",
+    "שׂר",
+    "שׂרו",
 )
 SAFE_SHIN_STEMS = (
-    "שׁם", "שׁל", "אשׁר", "שׁמות", "ישׁ", "לשׁון", "נשׁמה", "שׁמים", "שׁלום", "קדשׁ", "קדושׁ",
-    "שׁפע", "שׁבת", "שׁנה", "שׁני", "שׁעור", "שׁעה", "נפשׁ", "ראשׁ", "אישׁ", "מועשׁ", "שׁאר",
-    "פרשׁ", "פירשׁ", "מפורשׁ", "שׁוב", "תשׁוב", "שׁום", "משׁיח", "שׁבע", "שׁשׁ", "שׁכם", "ישׁוע", "רשׁע", "שׁמו",
+    "שׁם",
+    "שׁל",
+    "אשׁר",
+    "שׁמות",
+    "ישׁ",
+    "לשׁון",
+    "נשׁמה",
+    "שׁמים",
+    "שׁלום",
+    "קדשׁ",
+    "קדושׁ",
+    "שׁפע",
+    "שׁבת",
+    "שׁנה",
+    "שׁני",
+    "שׁעור",
+    "שׁעה",
+    "נפשׁ",
+    "ראשׁ",
+    "אישׁ",
+    "מועשׁ",
+    "שׁאר",
+    "פרשׁ",
+    "פירשׁ",
+    "מפורשׁ",
+    "שׁוב",
+    "תשׁוב",
+    "שׁום",
+    "משׁיח",
+    "שׁבע",
+    "שׁשׁ",
+    "שׁכם",
+    "ישׁוע",
+    "רשׁע",
+    "שׁמו",
 )
 SAFE_YAM_CORES = {"הים", "לים", "בים", "מים", "שמים", "מרים", "וקים", "קים", "חיים"}
 TRAP_HOMOGRAPH_CORES = {
-    "עול", "הורד", "חרבנו", "פנוים", "רוח", "מות", "שוה", "חלב",
-    "הלך", "בהלך", "לעד", "אנשא", "העשוקים", "עשוקים", "בשום", "בשוא",
+    "עול",
+    "הורד",
+    "חרבנו",
+    "פנוים",
+    "רוח",
+    "מות",
+    "שוה",
+    "חלב",
+    "הלך",
+    "בהלך",
+    "לעד",
+    "אנשא",
+    "העשוקים",
+    "עשוקים",
+    "בשום",
+    "בשוא",
 }
 
 _DIRECT_OBJ_CUES = {"את", "אותו", "אותם", "אותן", "אותנו", "עצמו", "עצמם", "עצמינו", "עצמנו"}
-_NON_VERB_L_M_STOPS = {"לכל", "מכל", "לפי", "מפי", "ליד", "מיד", "למען", "מפני", "לגבי", "לעומת", "מכח", "לצורך", "מבחינת", "לבחינת"}
+_NON_VERB_L_M_STOPS = {
+    "לכל",
+    "מכל",
+    "לפי",
+    "מפי",
+    "ליד",
+    "מיד",
+    "למען",
+    "מפני",
+    "לגבי",
+    "לעומת",
+    "מכח",
+    "לצורך",
+    "מבחינת",
+    "לבחינת",
+}
 _MODAL_CUES = {"יכול", "יכולה", "צריך", "צריכה", "רוצה", "בא", "עומד", "התחיל", "לעסוק", "עלול", "עתיד", "ראוי"}
-_REL_SUBJECTS = {"אברהם", "יצחק", "יעקב", "יוסף", "משה", "דוד", "אהרן", 'הקב"ה', 'הש"י', "ישראל", "פרעה", "האדם", "התורה"}
+_REL_SUBJECTS = {
+    "אברהם",
+    "יצחק",
+    "יעקב",
+    "יוסף",
+    "משה",
+    "דוד",
+    "אהרן",
+    'הקב"ה',
+    'הש"י',
+    "ישראל",
+    "פרעה",
+    "האדם",
+    "התורה",
+}
 _HAYA_CUES = {"הי'", "היה", "היו", "יהי'", "יהיה", "ותהי", "ויהי"}
 _TEMPORAL_SUB_CUES = {"מעת", "משעה", "כש", "כאשר", "אחר", "טרם"}
 _DATIVE_CUES = {"לו", "לה", "להם", "להן", "לנו", "לך"}
 _SINGULAR_MODIFIERS = {"אחד", "חדש", "גדול", "קטן", "עצם", "עיקר", "כל", "שלו", "אמיתי", "פנימי", "חיצוני", "עליון"}
 _QUOTE_CUE_PREV = {"כתיב", "וכתיב", "דכתיב", "שנאמר", 'כמ"ש', 'וכמ"ש', "נאמר", "מכתיב", "וכתוב", "כדכתיב"}
-_CONSISTENCY_STOP_CORES = {"את", "על", "עם", "אל", "מן", "לו", "שם", "כל", "מה", "זה", "זו", "כן", "כי", "לא", "גם", "עד", "או", "בין"}
+_CONSISTENCY_STOP_CORES = {
+    "את",
+    "על",
+    "עם",
+    "אל",
+    "מן",
+    "לו",
+    "שם",
+    "כל",
+    "מה",
+    "זה",
+    "זו",
+    "כן",
+    "כי",
+    "לא",
+    "גם",
+    "עד",
+    "או",
+    "בין",
+}
 
 
 def _has_positional_shin_sin_flip(chosen_str: str, alt_str: str) -> bool:
-    cl1 = [(c, m) for c, m in na.cluster_hebrew(na.clean_dicta_option(chosen_str).strip(na.PUNCT_TRIM)) if na.HEBREW_LETTER_RE.match(c)]
-    cl2 = [(c, m) for c, m in na.cluster_hebrew(na.clean_dicta_option(alt_str).strip(na.PUNCT_TRIM)) if na.HEBREW_LETTER_RE.match(c)]
+    cl1 = [
+        (c, m)
+        for c, m in na.cluster_hebrew(na.clean_dicta_option(chosen_str).strip(na.PUNCT_TRIM))
+        if na.HEBREW_LETTER_RE.match(c)
+    ]
+    cl2 = [
+        (c, m)
+        for c, m in na.cluster_hebrew(na.clean_dicta_option(alt_str).strip(na.PUNCT_TRIM))
+        if na.HEBREW_LETTER_RE.match(c)
+    ]
     if len(cl1) != len(cl2):
         return False
-    return any(c1 == "\u05E9" and c2 == "\u05E9" and "\u05C1" in m1 and "\u05C2" in m2 for (c1, m1), (c2, m2) in zip(cl1, cl2, strict=True))
+    return any(
+        c1 == "\u05e9" and c2 == "\u05e9" and "\u05c1" in m1 and "\u05c2" in m2
+        for (c1, m1), (c2, m2) in zip(cl1, cl2, strict=True)
+    )
 
 
 def _morph_has(meta: dict[str, str] | None, *keywords: str) -> bool:
@@ -1059,21 +1280,23 @@ def _prefix_count(meta: dict[str, str] | None, pointed: str) -> int:
 def _starts_piel_or_hifil_l_m(pointed: str, prefix_char: str) -> bool:
     """Detect לְאַ../לְהַ../לְ../מְ../מַ.. verbal/participle vocalization."""
     c_str = na.clean_dicta_option(pointed).lstrip(na.PUNCT_TRIM)
-    return c_str.startswith((
-        f"{prefix_char}\u05B0",
-        f"{prefix_char}\u05B7",
-        f"{prefix_char}\u05B4",
-        f"{prefix_char}\u05BB",
-    ))
+    return c_str.startswith(
+        (
+            f"{prefix_char}\u05b0",
+            f"{prefix_char}\u05b7",
+            f"{prefix_char}\u05b4",
+            f"{prefix_char}\u05bb",
+        )
+    )
 
 
 def _starts_noun_prep_l_m(pointed: str, prefix_char: str) -> bool:
     c_str = na.clean_dicta_option(pointed).lstrip(na.PUNCT_TRIM)
     # e.g. מֵאֶחָד / מִקָּרְבָּן / לְאֶחָד
     return (
-        c_str.startswith((f"{prefix_char}\u05B5", f"{prefix_char}\u05B4"))
-        or (prefix_char == "ל" and c_str.startswith("ל\u05B0א\u05B6"))
-        or (prefix_char == "מ" and c_str.startswith("מ\u05B4ק"))
+        c_str.startswith((f"{prefix_char}\u05b5", f"{prefix_char}\u05b4"))
+        or (prefix_char == "ל" and c_str.startswith("ל\u05b0א\u05b6"))
+        or (prefix_char == "מ" and c_str.startswith("מ\u05b4ק"))
     )
 
 
@@ -1096,9 +1319,9 @@ def classify_morph_clash(
         return None, opts
 
     # Existing Trap Class A: -ָם possessive misread on -ים plural
-    if core.endswith("ים") and "\u05B8ם" in chosen and core not in SAFE_YAM_CORES:
+    if core.endswith("ים") and "\u05b8ם" in chosen and core not in SAFE_YAM_CORES:
         cand = list(opts[:4])
-        plur = re.sub("\u05B8(ם)", "\u05B4\\1", chosen)
+        plur = re.sub("\u05b8(ם)", "\u05b4\\1", chosen)
         if plur not in cand and na.project_nikud_onto_raw(raw_tok, plur):
             cand.append(plur)
         return "class_a_plur_poss", cand
@@ -1113,9 +1336,12 @@ def classify_morph_clash(
 
     # Rule 8: Feminine Plural (-וֹת) vs Abstract Singular Noun (-וּת)
     if core.endswith("ות") and len(lets) >= 4:
-        has_ot = any("\u05B9\u05EA" in na.clean_dicta_option(o) for o in cand_opts)
-        has_ut = any("\u05D5\u05BC\u05EA" in na.clean_dicta_option(o) or "\u05BB\u05EA" in na.clean_dicta_option(o) for o in cand_opts)
-        if has_ot and has_ut and ("\u05B9\u05EA" in na.clean_dicta_option(chosen)):
+        has_ot = any("\u05b9\u05ea" in na.clean_dicta_option(o) for o in cand_opts)
+        has_ut = any(
+            "\u05d5\u05bc\u05ea" in na.clean_dicta_option(o) or "\u05bb\u05ea" in na.clean_dicta_option(o)
+            for o in cand_opts
+        )
+        if has_ot and has_ut and ("\u05b9\u05ea" in na.clean_dicta_option(chosen)):
             nbrs = set(stripped[max(0, tok_idx - 2) : min(n, tok_idx + 3)])
             if (nbrs & _SINGULAR_MODIFIERS) or _morph_has(m0, "FEM_PL", "PLURAL"):
                 return "r8_fem_pl_vs_ut", cand_opts
@@ -1127,7 +1353,9 @@ def classify_morph_clash(
     if tok_idx + 1 < n and stripped[tok_idx + 1] in _DIRECT_OBJ_CUES and core not in _NON_VERB_L_M_STOPS:
         eff_core = core[1:] if len(core) >= 5 and core[0] in ("ש", "ה", "ו", "כ") and core[1] in ("מ", "ל") else core
         if eff_core[0] in ("ל", "מ", "ו"):
-            chosen_is_nonverb = _morph_has(m0, "NOUN", "ADJ", "NUM", "PREP") or (eff_core == core and _starts_noun_prep_l_m(chosen, eff_core[0]))
+            chosen_is_nonverb = _morph_has(m0, "NOUN", "ADJ", "NUM", "PREP") or (
+                eff_core == core and _starts_noun_prep_l_m(chosen, eff_core[0])
+            )
             has_verb_alt = any(
                 _morph_has(morph_list[k] if k < len(morph_list) else {}, "VERB", "PTCP")
                 or (eff_core == core and _starts_piel_or_hifil_l_m(o, eff_core[0]))
@@ -1140,22 +1368,36 @@ def classify_morph_clash(
     if tok_idx >= 1 and core[0] in ("ל", "מ", "ו") and core not in _NON_VERB_L_M_STOPS:
         prev_w = stripped[tok_idx - 1]
         if prev_w.startswith("ל") and core.startswith("ו") and len(core) >= 5 and core[1] == "ל":
-            if _morph_has(m0, "NOUN", "ADJ", "NUM") and any(_morph_has(morph_list[k] if k < len(morph_list) else {}, "VERB", "PTCP") for k in range(1, len(cand_opts))):
+            if _morph_has(m0, "NOUN", "ADJ", "NUM") and any(
+                _morph_has(morph_list[k] if k < len(morph_list) else {}, "VERB", "PTCP")
+                for k in range(1, len(cand_opts))
+            ):
                 return "r2_coord_parallel", cand_opts
         if tok_idx + 1 < n and stripped[tok_idx + 1].startswith("ו" + core[0]):
-            if _morph_has(m0, "NOUN", "ADJ", "NUM") and any(_morph_has(morph_list[k] if k < len(morph_list) else {}, "VERB", "PTCP") for k in range(1, len(cand_opts))):
+            if _morph_has(m0, "NOUN", "ADJ", "NUM") and any(
+                _morph_has(morph_list[k] if k < len(morph_list) else {}, "VERB", "PTCP")
+                for k in range(1, len(cand_opts))
+            ):
                 return "r2_coord_parallel", cand_opts
 
     # Rule 3: Modal + ל- OR verbless relative ש- before explicit subject (שֶׁשָּׁתַל אַבְרָהָם)
-    if core.startswith("ל") and tok_idx >= 1 and stripped[tok_idx - 1] in _MODAL_CUES and core not in _NON_VERB_L_M_STOPS:
+    if (
+        core.startswith("ל")
+        and tok_idx >= 1
+        and stripped[tok_idx - 1] in _MODAL_CUES
+        and core not in _NON_VERB_L_M_STOPS
+    ):
         if _morph_has(m0, "NOUN", "ADJ", "NUM") or _starts_noun_prep_l_m(chosen, "ל"):
-            if any(_morph_has(morph_list[k] if k < len(morph_list) else {}, "VERB") or "\u05B0\u05D0\u05B7" in o for k, o in enumerate(cand_opts[1:], 1)):
+            if any(
+                _morph_has(morph_list[k] if k < len(morph_list) else {}, "VERB") or "\u05b0\u05d0\u05b7" in o
+                for k, o in enumerate(cand_opts[1:], 1)
+            ):
                 return "r3_modal_verb", cand_opts
     if core.startswith("ש") and len(lets) >= 4 and tok_idx + 1 < n and stripped[tok_idx + 1] in _REL_SUBJECTS:
         # Check if chosen is noun while a VERB option exists
-        has_alt_verb = any(_morph_has(morph_list[k] if k < len(morph_list) else {}, "VERB") for k in range(1, len(cand_opts))) or (
-            "שֶׁשַּׁתָּל" in na.clean_dicta_option(chosen)
-        )
+        has_alt_verb = any(
+            _morph_has(morph_list[k] if k < len(morph_list) else {}, "VERB") for k in range(1, len(cand_opts))
+        ) or ("שֶׁשַּׁתָּל" in na.clean_dicta_option(chosen))
         if has_alt_verb and not _morph_has(m0, "VERB"):
             return "r3_rel_verb", cand_opts
 
@@ -1164,25 +1406,36 @@ def classify_morph_clash(
         prev_win = stripped[max(0, tok_idx - 2) : tok_idx]
         if any(p in _HAYA_CUES for p in prev_win):
             c_clean = na.clean_dicta_option(chosen).lstrip(na.PUNCT_TRIM)
-            if c_clean.startswith("מ\u05B4") or _morph_has(m0, "PREP+NOUN", "NOUN"):
-                if any(na.clean_dicta_option(o).lstrip(na.PUNCT_TRIM).startswith("מ\u05B0") or _morph_has(morph_list[k] if k < len(morph_list) else {}, "VERB", "PTCP") for k, o in enumerate(cand_opts[1:], 1)):
+            if c_clean.startswith("מ\u05b4") or _morph_has(m0, "PREP+NOUN", "NOUN"):
+                if any(
+                    na.clean_dicta_option(o).lstrip(na.PUNCT_TRIM).startswith("מ\u05b0")
+                    or _morph_has(morph_list[k] if k < len(morph_list) else {}, "VERB", "PTCP")
+                    for k, o in enumerate(cand_opts[1:], 1)
+                ):
                     return "r4_habitual_haya_m", cand_opts
 
     # Rule 5: Pre-שֶׁל noun constraint (שָׂרוֹ שֶׁל עֵשָׂו vs שָׁרוּ שֶׁל)
     if tok_idx + 1 < n and stripped[tok_idx + 1] in ("של", "ד") and tok_idx + 2 < n:
         c_clean = na.clean_dicta_option(chosen).rstrip(na.PUNCT_TRIM)
-        ends_shuruk = c_clean.endswith("\u05D5\u05BC")
-        has_cholam_opt = any(na.clean_dicta_option(o).rstrip(na.PUNCT_TRIM).endswith("\u05D5\u05B9") for o in cand_opts[1:])
-        if (_morph_has(m0, "VERB") or ends_shuruk) and (has_cholam_opt or any(_morph_has(morph_list[k] if k < len(morph_list) else {}, "NOUN") for k in range(1, len(cand_opts)))):
+        ends_shuruk = c_clean.endswith("\u05d5\u05bc")
+        has_cholam_opt = any(
+            na.clean_dicta_option(o).rstrip(na.PUNCT_TRIM).endswith("\u05d5\u05b9") for o in cand_opts[1:]
+        )
+        if (_morph_has(m0, "VERB") or ends_shuruk) and (
+            has_cholam_opt
+            or any(_morph_has(morph_list[k] if k < len(morph_list) else {}, "NOUN") for k in range(1, len(cand_opts)))
+        ):
             return "r5_pre_shel_noun", cand_opts
 
     # Rule 6: נ- subject-person clash (1PL נְבָרֵר vs 3SG NIFAL נִבְרַר)
     if core.startswith(("נ", "ונ")) and len(lets) >= 4:
-        has_1pl = any("\u05E0\u05B0" in na.clean_dicta_option(o) for o in cand_opts)
-        has_3sg = any("\u05E0\u05B4" in na.clean_dicta_option(o) for o in cand_opts)
+        has_1pl = any("\u05e0\u05b0" in na.clean_dicta_option(o) for o in cand_opts)
+        has_3sg = any("\u05e0\u05b4" in na.clean_dicta_option(o) for o in cand_opts)
         if has_1pl and has_3sg:
             prev_win = set(stripped[max(0, tok_idx - 4) : tok_idx])
-            if (prev_win & {"בואו", "אנחנו", "הבה"}) or (prev_win & {"שר", "אבל", "יוסף", "אדם", "הדבר", "הענין", "כי"}):
+            if (prev_win & {"בואו", "אנחנו", "הבה"}) or (
+                prev_win & {"שר", "אבל", "יוסף", "אדם", "הדבר", "הענין", "כי"}
+            ):
                 return "r6_nun_person_clash", cand_opts
 
     # Rule 7: Verbless temporal/subordinate + dative/cognate (מֵעֵת בִּשֵּׂר לוֹ בְּשׂוֹרָה)
@@ -1190,7 +1443,7 @@ def classify_morph_clash(
     after_t = stripped[tok_idx + 1 : min(n, tok_idx + 4)]
     if any(p in _TEMPORAL_SUB_CUES or p.startswith(("כש", "מש")) for p in prev_t):
         if any(a in _DATIVE_CUES for a in after_t):
-            if _morph_has(m0, "NOUN") or ("\u05B8" in chosen and any("\u05B4" in o for o in cand_opts[1:])):
+            if _morph_has(m0, "NOUN") or ("\u05b8" in chosen and any("\u05b4" in o for o in cand_opts[1:])):
                 return "r7_temporal_dative_verb", cand_opts
 
     # Rule 9a: Over-segmented >=3 prefix hallucination (וְשֶׁלְּיַמַּת / שֶׁהַפִּירוֹ)
@@ -1201,13 +1454,13 @@ def classify_morph_clash(
         return "r9a_oversegmented_prefix", cand_opts
 
     # Rule 9b: Bidirectional שׁ / שׂ clash (excluding unambiguous sin/shin stems)
-    if ("\u05E9\u05C2" in chosen and any("\u05E9\u05C1" in x for x in cand_opts[1:4])):
+    if "\u05e9\u05c2" in chosen and any("\u05e9\u05c1" in x for x in cand_opts[1:4]):
         skel = re.sub(r"[\u0591-\u05C0\u05C3-\u05C7]", "", chosen)
         if not any(stem in skel for stem in SAFE_SIN_STEMS):
             return "r9b_sin_to_shin", cand_opts
-    if "\u05E9\u05C1" in chosen and any(_has_positional_shin_sin_flip(chosen, x) for x in cand_opts[1:3]):
+    if "\u05e9\u05c1" in chosen and any(_has_positional_shin_sin_flip(chosen, x) for x in cand_opts[1:3]):
         skel = re.sub(r"[\u0591-\u05C0\u05C3-\u05C7]", "", c_norm)
-        if not (c_norm.startswith("ש\u05C1\u05B6") and "\u05E9\u05C1" not in c_norm[3:] and core != "שכל"):
+        if not (c_norm.startswith("ש\u05c1\u05b6") and "\u05e9\u05c1" not in c_norm[3:] and core != "שכל"):
             if not any(stem in skel for stem in SAFE_SHIN_STEMS):
                 return "r9b_shin_to_sin", cand_opts
 
@@ -1215,7 +1468,9 @@ def classify_morph_clash(
     if core.startswith(("וי", "ות", "וא")) and tok_idx >= 1:
         prev_w = stripped[tok_idx - 1]
         if prev_w in _QUOTE_CUE_PREV or raw_tok.startswith(('"', "”", "“")):
-            if c_norm.startswith("ו\u05B0") and any(na.clean_dicta_option(o).lstrip(na.PUNCT_TRIM).startswith("ו\u05B7") for o in cand_opts[1:]):
+            if c_norm.startswith("ו\u05b0") and any(
+                na.clean_dicta_option(o).lstrip(na.PUNCT_TRIM).startswith("ו\u05b7") for o in cand_opts[1:]
+            ):
                 return "r9c_quote_vav_hahipuch", cand_opts
 
     # Existing Class C: Classic single-vav trap cores
@@ -1267,7 +1522,12 @@ def run_layers_1_to_3(sqlite_conn: sqlite3.Connection) -> tuple[dict[str, dict[i
         doc = json.loads(sp.read_text(encoding="utf-8"))
         mid = doc["maamar_id"]
         cpath = CACHE_DIR / f"{mid}.json"
-        gate(cpath.exists(), "repair_nikud_and_homographs", "missing_dicta_cache", f"Missing Dicta cache for {mid}; run --fetch-dicta first.")
+        gate(
+            cpath.exists(),
+            "repair_nikud_and_homographs",
+            "missing_dicta_cache",
+            f"Missing Dicta cache for {mid}; run --fetch-dicta first.",
+        )
         cache = json.loads(cpath.read_text(encoding="utf-8"))["segments"]
 
         shard_state[mid] = {}
@@ -1279,7 +1539,12 @@ def run_layers_1_to_3(sqlite_conn: sqlite3.Connection) -> tuple[dict[str, dict[i
             raw_words = [t[2] for t in tok_spans]
             old_words = old_nk.split()
             c_seg = cache[str(s_idx)]
-            gate(c_seg["raw_toks"] == raw_words, "repair_nikud_and_homographs", "cache_token_mismatch", f"Token mismatch in cache {mid}:{s_idx}")
+            gate(
+                c_seg["raw_toks"] == raw_words,
+                "repair_nikud_and_homographs",
+                "cache_token_mismatch",
+                f"Token mismatch in cache {mid}:{s_idx}",
+            )
             all_opts: list[list[str]] = c_seg["opts"]
             all_morphs: list[list[dict[str, str]]] = c_seg.get("morph") or [[] for _ in raw_words]
 
@@ -1346,7 +1611,12 @@ def run_layers_1_to_3(sqlite_conn: sqlite3.Connection) -> tuple[dict[str, dict[i
                 if na.has_vowel(ch):
                     stats["pointed_layers_1_3"] += 1
                 else:
-                    if len(old_words) == len(raw_words) and na.has_vowel(old_words[idx]) and na.matches_printer_vowels(raw_words[idx], old_words[idx]) and na.strip_nikud(old_words[idx]) == na.strip_nikud(raw_words[idx]):
+                    if (
+                        len(old_words) == len(raw_words)
+                        and na.has_vowel(old_words[idx])
+                        and na.matches_printer_vowels(raw_words[idx], old_words[idx])
+                        and na.strip_nikud(old_words[idx]) == na.strip_nikud(raw_words[idx])
+                    ):
                         choices[idx] = old_words[idx]
                         layer_tags[idx] = "retained_old"
                         stats["retained_old_fallback"] += 1
@@ -1440,8 +1710,15 @@ def cmd_prepare_homograph_batches() -> int:
                         oov_items.append(entry)
                 elif tag == "dicta_ktm":
                     morph_l = all_morphs[idx] if idx < len(all_morphs) else []
-                    rule_tag, cand_opts = classify_morph_clash(rtok, choices[idx], all_opts[idx], morph_l, stripped, idx, layer_tags)
-                    if rule_tag is None and core in dom_sigs and _skeleton_signature(choices[idx]) != dom_sigs[core] and len({_skeleton_signature(o) for o in all_opts[idx][:4]}) >= 2:
+                    rule_tag, cand_opts = classify_morph_clash(
+                        rtok, choices[idx], all_opts[idx], morph_l, stripped, idx, layer_tags
+                    )
+                    if (
+                        rule_tag is None
+                        and core in dom_sigs
+                        and _skeleton_signature(choices[idx]) != dom_sigs[core]
+                        and len({_skeleton_signature(o) for o in all_opts[idx][:4]}) >= 2
+                    ):
                         rule_tag = "r9d_within_maamar_inconsistency"
                         cand_opts = list(all_opts[idx][:5])
                     if rule_tag:
@@ -1462,14 +1739,19 @@ def cmd_prepare_homograph_batches() -> int:
                         )
 
     all_items = oov_items + homograph_items
-    print(f"Layer 4 queue: {len(oov_items)} unique OOV + {len(homograph_items)} morph-clash checks = {len(all_items)} items.")
+    print(
+        f"Layer 4 queue: {len(oov_items)} unique OOV + {len(homograph_items)} morph-clash checks = {len(all_items)} items."
+    )
     print("  Per-rule counts:", dict(sorted(rule_counts.items())))
 
     batches: list[list[dict[str, Any]]] = []
     cur_b: list[dict[str, Any]] = []
     for it in all_items:
         trial = cur_b + [it]
-        if cur_b and len(json.dumps(trial, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > MAX_BATCH_BYTES:
+        if (
+            cur_b
+            and len(json.dumps(trial, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > MAX_BATCH_BYTES
+        ):
             batches.append(cur_b)
             cur_b = [it]
         else:
@@ -1587,7 +1869,7 @@ def cmd_apply() -> int:
 
         for mid, s_idx, t_idx, orig_rtok in qit["targets"]:
             proj = na.project_nikud_onto_raw(orig_rtok, pointed)
-            if proj is None and orig_rtok.endswith(("'", "\u05F3")):
+            if proj is None and orig_rtok.endswith(("'", "\u05f3")):
                 proj = na.retruncate_pointed_geresh(orig_rtok, pointed)
             if proj and na.has_vowel(proj) and na.matches_printer_vowels(orig_rtok, proj):
                 st = shard_state[mid][s_idx]
@@ -1643,8 +1925,12 @@ def cmd_apply() -> int:
         atomic_write_json(MANIFEST_PATH, m_doc)
 
     ratio = voc_pointed / max(1, voc_total)
-    print(f"Applied Layer 4: OOV applied={applied_oov}, Homographs changed={applied_hom}, Invalid rejected={rejected_invalid}")
-    print(f"Final vocalizable coverage: {voc_pointed}/{voc_total} ({ratio:.2%}); remaining unpointed={len(unpointed_examples)}")
+    print(
+        f"Applied Layer 4: OOV applied={applied_oov}, Homographs changed={applied_hom}, Invalid rejected={rejected_invalid}"
+    )
+    print(
+        f"Final vocalizable coverage: {voc_pointed}/{voc_total} ({ratio:.2%}); remaining unpointed={len(unpointed_examples)}"
+    )
     if unpointed_examples:
         print("Remaining unpointed sample:", unpointed_examples[:20])
     return 0

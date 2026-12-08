@@ -47,11 +47,7 @@ CORRUPT_SUBSTRINGS = (
 
 def _context_hint(seg: dict[str, Any], mavo: dict[str, Any]) -> str:
     parts = [seg.get("step_he") or ""]
-    parts.extend(
-        sb["step_he"]
-        for sb in (seg.get("editorial") or {}).get("sub_segments", [])
-        if sb.get("step_he")
-    )
+    parts.extend(sb["step_he"] for sb in (seg.get("editorial") or {}).get("sub_segments", []) if sb.get("step_he"))
     if mavo.get("summary_he"):
         parts.append(mavo["summary_he"])
     return " | ".join(p for p in parts if p)[:220]
@@ -97,24 +93,24 @@ def _scan_units_into_inventory(units: list[dict[str, Any]]) -> dict[str, Any]:
                 if det_exp:
                     det_counts[status] += 1
                     corrupt_hits.extend(
-                        f"{mid}:{sidx} {tok} -> {det_exp}"
-                        for bad in CORRUPT_SUBSTRINGS
-                        if bad in det_exp
+                        f"{mid}:{sidx} {tok} -> {det_exp}" for bad in CORRUPT_SUBSTRINGS if bad in det_exp
                     )
                 elif poly_opts:
                     seq += 1
-                    poly_items.append({
-                        "item_id": f"rt_{seq:04d}",
-                        "maamar_id": mid,
-                        "seg_index": sidx,
-                        "char_start": start,
-                        "char_end": end,
-                        "abbr": tok,
-                        "norm_abbr": ntok,
-                        "allowed_options": poly_opts,
-                        "raw_context": _marked_raw_window(raw, start, end),
-                        "context_hint": ctx_h,
-                    })
+                    poly_items.append(
+                        {
+                            "item_id": f"rt_{seq:04d}",
+                            "maamar_id": mid,
+                            "seg_index": sidx,
+                            "char_start": start,
+                            "char_end": end,
+                            "abbr": tok,
+                            "norm_abbr": ntok,
+                            "allowed_options": poly_opts,
+                            "raw_context": _marked_raw_window(raw, start, end),
+                            "context_hint": ctx_h,
+                        }
+                    )
                 else:
                     unknown_g2.append((ntok, mid, sidx, start, _marked_raw_window(raw, start, end)))
 
@@ -127,18 +123,20 @@ def _scan_units_into_inventory(units: list[dict[str, Any]]) -> dict[str, Any]:
                     geresh_det_counts[ntok] += 1
                 elif poly_opts:
                     seq += 1
-                    poly_items.append({
-                        "item_id": f"rt_{seq:04d}",
-                        "maamar_id": mid,
-                        "seg_index": sidx,
-                        "char_start": start,
-                        "char_end": end,
-                        "abbr": tok,
-                        "norm_abbr": ntok,
-                        "allowed_options": poly_opts,
-                        "raw_context": _marked_raw_window(raw, start, end),
-                        "context_hint": ctx_h,
-                    })
+                    poly_items.append(
+                        {
+                            "item_id": f"rt_{seq:04d}",
+                            "maamar_id": mid,
+                            "seg_index": sidx,
+                            "char_start": start,
+                            "char_end": end,
+                            "abbr": tok,
+                            "norm_abbr": ntok,
+                            "allowed_options": poly_opts,
+                            "raw_context": _marked_raw_window(raw, start, end),
+                            "context_hint": ctx_h,
+                        }
+                    )
                 else:
                     geresh_skip_counts[ntok] += 1
 
@@ -191,15 +189,17 @@ def collect_run_inventory(run_dir: Path) -> dict[str, Any]:
             ch_segs = he_chapters[ch_num - 1]
             if isinstance(ch_segs, str):
                 ch_segs = [ch_segs]
-            units.append({
-                "maamar_id": f"{sec_id}-ch{ch_num:03d}",
-                "mavo": {},
-                "segments": [
-                    {"seg_index": s_idx, "source_raw": clean_html(str(seg_txt or ""))}
-                    for s_idx, seg_txt in enumerate(ch_segs, 1)
-                    if str(seg_txt or "").strip()
-                ],
-            })
+            units.append(
+                {
+                    "maamar_id": f"{sec_id}-ch{ch_num:03d}",
+                    "mavo": {},
+                    "segments": [
+                        {"seg_index": s_idx, "source_raw": clean_html(str(seg_txt or ""))}
+                        for s_idx, seg_txt in enumerate(ch_segs, 1)
+                        if str(seg_txt or "").strip()
+                    ],
+                }
+            )
     return _scan_units_into_inventory(units)
 
 
@@ -271,7 +271,10 @@ def run_prepare_batches(*, rebuild_all: bool = False) -> int:
         else:
             items.append(it)
     if reused_count:
-        print(f"Reused {reused_count} existing contextual overrides; {len(items)} new polysemous items to review.", flush=True)
+        print(
+            f"Reused {reused_count} existing contextual overrides; {len(items)} new polysemous items to review.",
+            flush=True,
+        )
     if len(items) > 600:
         print(f"WARNING: poly_items={len(items)} exceeds 600 threshold!")
 
@@ -296,13 +299,15 @@ def run_prepare_batches(*, rebuild_all: bool = False) -> int:
             "char_end": it["char_end"],
             "abbr": it["abbr"],
         }
-        lean_items.append({
-            "item_id": it["item_id"],
-            "abbr": it["abbr"],
-            "allowed_options": it["allowed_options"],
-            "raw_context": it["raw_context"],
-            "context_hint": it["context_hint"],
-        })
+        lean_items.append(
+            {
+                "item_id": it["item_id"],
+                "abbr": it["abbr"],
+                "allowed_options": it["allowed_options"],
+                "raw_context": it["raw_context"],
+                "context_hint": it["context_hint"],
+            }
+        )
 
     atomic_write_json(BATCHES_DIR / "rtbatch_meta.json", {"count": len(meta_by_id), "items": meta_by_id})
 
@@ -394,7 +399,7 @@ def run_apply() -> int:
         if any(bad in exp for bad in CORRUPT_SUBSTRINGS):
             bad_rows.append(f"{iid} ({it['abbr']}): corrupt '{exp}'")
             continue
-        if not any("\u05D0" <= ch <= "\u05EA" for ch in exp):
+        if not any("\u05d0" <= ch <= "\u05ea" for ch in exp):
             bad_rows.append(f"{iid} ({it['abbr']}): non-Hebrew '{exp}'")
             continue
         ov_key = f"{it['maamar_id']}:{it['seg_index']}:{it['char_start']}:{it['abbr']}"
@@ -448,7 +453,9 @@ def main() -> int:
     ap.add_argument("--audit", action="store_true")
     ap.add_argument("--run-dir", help="Optional run directory to scope --audit before Step 6 merge")
     ap.add_argument("--prepare-batches", action="store_true")
-    ap.add_argument("--rebuild-all", action="store_true", help="Ignore existing contextual overrides when preparing batches")
+    ap.add_argument(
+        "--rebuild-all", action="store_true", help="Ignore existing contextual overrides when preparing batches"
+    )
     ap.add_argument("--apply", action="store_true")
     args = ap.parse_args()
 

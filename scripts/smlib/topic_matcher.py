@@ -42,14 +42,16 @@ __all__ = [
     "expand_sefaria_topics_for_refs",
 ]
 
-_VALID_FACETS = frozenset({
-    "yosf_and_shvatim",
-    "ner_chanukah_and_yavan",
-    "shabbos_and_zmanim",
-    "avodas_hashem_and_nefesh",
-    "metaphysics_and_briah",
-    "halacha_and_lomdus",
-})
+_VALID_FACETS = frozenset(
+    {
+        "yosf_and_shvatim",
+        "ner_chanukah_and_yavan",
+        "shabbos_and_zmanim",
+        "avodas_hashem_and_nefesh",
+        "metaphysics_and_briah",
+        "halacha_and_lomdus",
+    }
+)
 
 
 @dataclass(frozen=True)
@@ -91,10 +93,14 @@ def _compiled_topic_synonym_groups() -> tuple[tuple[str, str, frozenset[str], fr
         key = str(g.get("canonical_key") or "").strip()
         che = str(g.get("canonical_he") or "").strip()
         raw_terms = [str(t) for t in (g.get("terms") or ()) if t]
-        norm_p = frozenset(norm_search_text(t, expand_abbr=True) for t in raw_terms if norm_search_text(t, expand_abbr=True))
+        norm_p = frozenset(
+            norm_search_text(t, expand_abbr=True) for t in raw_terms if norm_search_text(t, expand_abbr=True)
+        )
         stem_p: set[str] = set()
         for t in raw_terms:
-            toks = tokenize_hebrew(t, expand_abbr=True, stem=True, skeleton=True, aramaic=False, fold_finals=True, drop_stopwords=True)
+            toks = tokenize_hebrew(
+                t, expand_abbr=True, stem=True, skeleton=True, aramaic=False, fold_finals=True, drop_stopwords=True
+            )
             if toks:
                 stem_p.add(" ".join(toks))
         if key:
@@ -233,9 +239,19 @@ def topic_similarity(
         should_merge = True
     elif title_jac >= config.merge_jaccard_min and n_shared >= 2:
         should_merge = True
-    elif syn_shared and syn_jac >= 0.50 and title_jac >= config.merge_synonym_jaccard_min and (n_shared >= 3 or (n_shared >= 2 and abs(len(st_a) - len(st_b)) <= 1)):
+    elif (
+        syn_shared
+        and syn_jac >= 0.50
+        and title_jac >= config.merge_synonym_jaccard_min
+        and (n_shared >= 3 or (n_shared >= 2 and abs(len(st_a) - len(st_b)) <= 1))
+    ):
         should_merge = True
-    elif embed_cos is not None and embed_cos >= config.merge_embed_cos_min and title_jac >= config.merge_embed_jaccard_min and n_shared >= 2:
+    elif (
+        embed_cos is not None
+        and embed_cos >= config.merge_embed_cos_min
+        and title_jac >= config.merge_embed_jaccard_min
+        and n_shared >= 2
+    ):
         should_merge = True
 
     if embed_cos is not None:
@@ -294,17 +310,19 @@ def cluster_topics(
         elif facet not in _VALID_FACETS:
             facet = "avodas_hashem_and_nefesh"
         occs = list(raw_t.get("occurrences") or [])
-        records.append({
-            "raw": raw_t,
-            "topic_id": str(raw_t.get("topic_id") or ""),
-            "term_he": term,
-            "orig_term_he": term,
-            "aliases_he": [str(a) for a in (raw_t.get("aliases_he") or ()) if a],
-            "glossary_definition_he": gloss,
-            "facet_id": facet,
-            "occurrences": occs,
-            "sig": sig,
-        })
+        records.append(
+            {
+                "raw": raw_t,
+                "topic_id": str(raw_t.get("topic_id") or ""),
+                "term_he": term,
+                "orig_term_he": term,
+                "aliases_he": [str(a) for a in (raw_t.get("aliases_he") or ()) if a],
+                "glossary_definition_he": gloss,
+                "facet_id": facet,
+                "occurrences": occs,
+                "sig": sig,
+            }
+        )
 
     # Canonical sort guarantees order-independence across runs
     records.sort(key=lambda r: (r["sig"].normalized_title, r["term_he"], r["topic_id"]))
@@ -430,10 +448,13 @@ def cluster_topics(
                 if ca and ca != canonical_title:
                     aliases_set.add(ca)
 
-        best_glossary = max(
-            (records[i]["glossary_definition_he"] for i in grp),
-            key=lambda g: (len(g), g),
-        ) or canonical_title
+        best_glossary = (
+            max(
+                (records[i]["glossary_definition_he"] for i in grp),
+                key=lambda g: (len(g), g),
+            )
+            or canonical_title
+        )
 
         # Deduplicate occurrences per maamar_id while unioning seg_indices & keeping best centrality/audit
         centrality_rank = {"primary_axis": 3, "core_mechanism": 2, "supporting_motif": 1}
@@ -477,7 +498,9 @@ def cluster_topics(
         if aliases_set:
             obj["aliases_he"] = sorted(aliases_set)
         clusters.append(obj)
-        cluster_sigs.append(extract_topic_signature(canonical_title + " " + " ".join(sorted(aliases_set)), best_glossary))
+        cluster_sigs.append(
+            extract_topic_signature(canonical_title + " " + " ".join(sorted(aliases_set)), best_glossary)
+        )
         cluster_vecs.append(embeddings[rep_idx] if embeddings is not None else None)
 
     # Sort final clusters consistently (occurrence count desc, topic_id asc) before computing related_topic_ids
@@ -527,17 +550,23 @@ def cluster_topics(
 
 
 @lru_cache(maxsize=1)
-def _compiled_mashal_motifs() -> tuple[tuple[str, str, tuple[str, ...], frozenset[str], dict[str, frozenset[str]]], ...]:
+def _compiled_mashal_motifs() -> tuple[
+    tuple[str, str, tuple[str, ...], frozenset[str], dict[str, frozenset[str]]], ...
+]:
     lex = load_matching_lexicon()
     out: list[tuple[str, str, tuple[str, ...], frozenset[str], dict[str, frozenset[str]]]] = []
     for item in lex.get("mashal_motifs") or ():
         mid = str(item.get("motif_id") or "")
         title = str(item.get("title_he") or "")
         raw_kws = tuple(str(k) for k in (item.get("keywords_he") or ()) if k)
-        norm_kws = frozenset(norm_search_text(k, expand_abbr=True) for k in raw_kws if norm_search_text(k, expand_abbr=True))
+        norm_kws = frozenset(
+            norm_search_text(k, expand_abbr=True) for k in raw_kws if norm_search_text(k, expand_abbr=True)
+        )
         stem_kws: dict[str, frozenset[str]] = {}
         for k in raw_kws:
-            toks = frozenset(tokenize_hebrew(k, expand_abbr=True, stem=True, skeleton=True, fold_finals=True, drop_stopwords=True))
+            toks = frozenset(
+                tokenize_hebrew(k, expand_abbr=True, stem=True, skeleton=True, fold_finals=True, drop_stopwords=True)
+            )
             if toks:
                 stem_kws[k] = toks
         if mid:
@@ -567,11 +596,13 @@ def match_mashal_motifs(text: str) -> list[dict[str, Any]]:
                     matched = True
                     break
         if matched:
-            matches.append({
-                "motif_id": mid,
-                "title_he": title,
-                "keywords_he": list(raw_kws),
-            })
+            matches.append(
+                {
+                    "motif_id": mid,
+                    "title_he": title,
+                    "keywords_he": list(raw_kws),
+                }
+            )
     return matches
 
 

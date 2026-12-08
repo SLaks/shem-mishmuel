@@ -29,7 +29,13 @@ if str(SCRIPTS_DIR) not in sys.path:
 from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore  # noqa: E402
 from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
 from smlib.blind import gate  # noqa: E402
-from smlib.hebrew_text import DIACRITICS_RE, HTML_TAG_RE, clean_he as _sm_clean_he, norm_search_consonants, strip_diacritics  # noqa: E402
+from smlib.hebrew_text import (
+    DIACRITICS_RE,
+    HTML_TAG_RE,
+    clean_he as _sm_clean_he,
+    norm_search_consonants,
+    strip_diacritics,
+)  # noqa: E402
 from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
 
 SHORTLIST_PATH = ROOT / "local_db" / "vague_candidates_shortlist.json"
@@ -178,7 +184,8 @@ def load_vague_authored(authored_dir: Path) -> dict[str, dict[str, Any]]:
             if row.get("vague_id"):
                 authored[row["vague_id"]] = row
     non_retry = [
-        af for af in sorted(authored_dir.glob("vauthored_*.json"))
+        af
+        for af in sorted(authored_dir.glob("vauthored_*.json"))
         if af.name != "vauthored_consolidated.json" and not af.name.startswith("vauthored_retry_")
     ]
     retry_files = sorted(authored_dir.glob("vauthored_retry_*.json"))
@@ -265,11 +272,13 @@ def cmd_prepare_author_batches(
         if pinned_ref and pinned_ref in pin_cache:
             ptxt, phref = pin_cache[pinned_ref]
             qtoks = set(norm_tokens(it["source_anchor"]["exact_text"]))
-            cands_out.append({
-                "sefaria_ref": pinned_ref,
-                "he_ref": phref,
-                "centered_excerpt_he": center_excerpt(ptxt, qtoks, 360),
-            })
+            cands_out.append(
+                {
+                    "sefaria_ref": pinned_ref,
+                    "he_ref": phref,
+                    "centered_excerpt_he": center_excerpt(ptxt, qtoks, 360),
+                }
+            )
 
         filtered_cands = filter_vague_candidates_with_learning(
             it["candidates"],
@@ -281,11 +290,13 @@ def cmd_prepare_author_batches(
         )
         for c in filtered_cands:
             sref = c["sefaria_ref"]
-            cands_out.append({
-                "sefaria_ref": sref,
-                "he_ref": strip_nikud(c.get("he_ref") or ""),
-                "centered_excerpt_he": strip_nikud(c["centered_excerpt_he"])[:340],
-            })
+            cands_out.append(
+                {
+                    "sefaria_ref": sref,
+                    "he_ref": strip_nikud(c.get("he_ref") or ""),
+                    "centered_excerpt_he": strip_nikud(c["centered_excerpt_he"])[:340],
+                }
+            )
             if len(cands_out) >= 5:
                 break
 
@@ -300,16 +311,18 @@ def cmd_prepare_author_batches(
             else:
                 ctx = ctx[:220]
 
-        compact_items.append({
-            "vague_id": vid,
-            "maamar_id": it["maamar_id"],
-            "seg_index": it["seg_index"],
-            "cue": strip_nikud(it["cue"]),
-            "cue_family": it["cue_family"],
-            "source_anchor_he": strip_nikud(it["source_anchor"]["exact_text"]),
-            "context_he": ctx,
-            "candidates": cands_out,
-        })
+        compact_items.append(
+            {
+                "vague_id": vid,
+                "maamar_id": it["maamar_id"],
+                "seg_index": it["seg_index"],
+                "cue": strip_nikud(it["cue"]),
+                "cue_family": it["cue_family"],
+                "source_anchor_he": strip_nikud(it["source_anchor"]["exact_text"]),
+                "context_he": ctx,
+                "candidates": cands_out,
+            }
+        )
 
     batches = pack_batches(
         compact_items,
@@ -321,7 +334,12 @@ def cmd_prepare_author_batches(
     for idx, batch in enumerate(batches, 1):
         out_p = author_batch_dir / f"vbatch_{idx:02d}.json"
         b_len = len(json.dumps(batch, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
-        gate(b_len <= 44_000, "select_and_prepare_vague_blind", "batch_too_large", f"{out_p} exceeded 44000 bytes ({b_len})")
+        gate(
+            b_len <= 44_000,
+            "select_and_prepare_vague_blind",
+            "batch_too_large",
+            f"{out_p} exceeded 44000 bytes ({b_len})",
+        )
         atomic_write_json(out_p, batch, indent=None)
         print(f"  Wrote {out_p.name}: {len(batch)} items, {b_len:,} bytes")
 
@@ -487,7 +505,9 @@ def cmd_build_blind_batches(run_dir: Path | None = None) -> int:
             if (src_bi & cbi) or compute_overlap(src_payload["shem_mishmuel_passage_he"], ctxt) >= 0.15:
                 continue
             decoy_verb = center_excerpt(ctxt, set(), 420)
-            phash = hashlib.sha256(f"{src_payload['shem_mishmuel_passage_he']}||{cref}||{decoy_verb}".encode()).hexdigest()
+            phash = hashlib.sha256(
+                f"{src_payload['shem_mishmuel_passage_he']}||{cref}||{decoy_verb}".encode()
+            ).hexdigest()
             c_idx = len(canary_entries) + 1
             c_vid = f"canary-vag-{run_slug}-{c_idx:02d}" if run_slug else f"canary-vag-{c_idx:02d}"
             d_payload = {
@@ -532,7 +552,12 @@ def cmd_build_blind_batches(run_dir: Path | None = None) -> int:
     for idx, batch in enumerate(batches, 1):
         out_p = blind_batch_dir / f"blind_{idx:02d}.json"
         b_len = len(json.dumps(batch, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
-        gate(b_len <= 45_000, "select_and_prepare_vague_blind", "batch_too_large", f"{out_p} exceeded 45000 bytes ({b_len})")
+        gate(
+            b_len <= 45_000,
+            "select_and_prepare_vague_blind",
+            "batch_too_large",
+            f"{out_p} exceeded 45000 bytes ({b_len})",
+        )
         atomic_write_json(out_p, batch, indent=None)
         print(f"  Wrote {out_p.name}: {len(batch)} items, {b_len:,} bytes")
 
@@ -549,7 +574,9 @@ def cmd_build_blind_batches(run_dir: Path | None = None) -> int:
         "blind_items_meta": blind_key_map,
     }
     atomic_write_json(blind_key_path, key_doc)
-    print(f"Built {len(batches)} blind batch(es): {len(real_entries)} real + {len(canary_entries)} canary decoys ({len(canary_entries)/max(1,len(final_packets)):.1%}) -> {blind_batch_dir}.")
+    print(
+        f"Built {len(batches)} blind batch(es): {len(real_entries)} real + {len(canary_entries)} canary decoys ({len(canary_entries) / max(1, len(final_packets)):.1%}) -> {blind_batch_dir}."
+    )
     return 0
 
 

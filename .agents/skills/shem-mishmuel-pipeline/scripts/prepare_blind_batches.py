@@ -164,7 +164,9 @@ def main() -> int:
             w_end = min(len(s_raw), anc["char_end"] + 200)
             sm_win = s_raw[w_start:w_end]
             keep_masora = any(k in sm_win for k in ("נקוד", "שלשלת", "טעם", "פסיק"))
-            tgt_clean = clean_for_blind_llm(db_texts.get(cit["sefaria_ref"], cit["canonical_excerpt_he"]), keep_masora)[:420]
+            tgt_clean = clean_for_blind_llm(db_texts.get(cit["sefaria_ref"], cit["canonical_excerpt_he"]), keep_masora)[
+                :420
+            ]
 
             seq += 1
             bid = f"bp-{seq:04d}"
@@ -207,21 +209,28 @@ def main() -> int:
                 "ngram_overlap": 0.15,
                 "payload_hash": sha256_str(f"{sm_trim}||{tgt_clean}"),
             }
-            grouped_by_passage[sm_trim].append(
-                {"bid": bid, "cls": "par", "sref": sref, "tgt_he": tgt_clean}
-            )
+            grouped_by_passage[sm_trim].append({"bid": bid, "cls": "par", "sref": sref, "tgt_he": tgt_clean})
 
     # 3. Inject >= 12% Multi-Stream Negative Canary Decoys (min 2 when blind items > 0)
     rng = random.Random(derive_run_seed(run_dir.name, "blind"))
-    all_par_targets = [
-        (sref, clean_for_blind_llm(txt)[:480])
-        for sref, txt in decoy_stream_rows
-    ]
+    all_par_targets = [(sref, clean_for_blind_llm(txt)[:480]) for sref, txt in decoy_stream_rows]
     if not all_par_targets:
         all_par_targets = [
             (sref, clean_for_blind_llm(txt)[:480])
             for sref, txt in db_texts.items()
-            if any(sref.startswith(p) for p in ("Sefat Emet", "Kedushat Levi", "Bnei Yissaschar", "Pri Tzadik", "Mei HaShiloach", "Or HaChaim", "Ramban", "Derashot HaRan"))
+            if any(
+                sref.startswith(p)
+                for p in (
+                    "Sefat Emet",
+                    "Kedushat Levi",
+                    "Bnei Yissaschar",
+                    "Pri Tzadik",
+                    "Mei HaShiloach",
+                    "Or HaChaim",
+                    "Ramban",
+                    "Derashot HaRan",
+                )
+            )
         ]
     n_canaries = max(2, round(0.12 * seq)) if seq > 0 and all_par_targets else 0
     for c_idx in range(1, n_canaries + 1):
@@ -239,9 +248,7 @@ def main() -> int:
             "ngram_overlap": 0.02,
             "payload_hash": sha256_str(f"{sm_trim}||{decoy_txt}"),
         }
-        grouped_by_passage[sm_trim].append(
-            {"bid": bid, "cls": "par", "sref": decoy_ref, "tgt_he": decoy_txt}
-        )
+        grouped_by_passage[sm_trim].append({"bid": bid, "cls": "par", "sref": decoy_ref, "tgt_he": decoy_txt})
 
     # Shuffle passage groups so decoys are indistinguishable
     envelopes = [{"sm_he": k, "items": v} for k, v in grouped_by_passage.items()]
@@ -275,7 +282,10 @@ def main() -> int:
     while len(chunks) >= 2 and sum(len(e["items"]) for e in chunks[-1]) <= MIN_TAIL_ITEMS:
         merged = chunks[-2] + chunks[-1]
         merged_n = sum(len(e["items"]) for e in merged)
-        if len(_env_ser(merged).encode("utf-8")) <= MAX_BLIND_TAIL_MERGE_BYTES and merged_n <= MAX_BLIND_ITEMS + MIN_TAIL_ITEMS:
+        if (
+            len(_env_ser(merged).encode("utf-8")) <= MAX_BLIND_TAIL_MERGE_BYTES
+            and merged_n <= MAX_BLIND_ITEMS + MIN_TAIL_ITEMS
+        ):
             chunks[-2] = merged
             chunks.pop()
             continue
@@ -283,7 +293,10 @@ def main() -> int:
         best_diff = 10**9
         for cut in range(1, len(merged)):
             left, right = merged[:cut], merged[cut:]
-            if len(_env_ser(left).encode("utf-8")) <= MAX_BLIND_TAIL_MERGE_BYTES and len(_env_ser(right).encode("utf-8")) <= MAX_BLIND_TAIL_MERGE_BYTES:
+            if (
+                len(_env_ser(left).encode("utf-8")) <= MAX_BLIND_TAIL_MERGE_BYTES
+                and len(_env_ser(right).encode("utf-8")) <= MAX_BLIND_TAIL_MERGE_BYTES
+            ):
                 diff = abs(sum(len(e["items"]) for e in left) - sum(len(e["items"]) for e in right))
                 if diff < best_diff:
                     best_diff = diff

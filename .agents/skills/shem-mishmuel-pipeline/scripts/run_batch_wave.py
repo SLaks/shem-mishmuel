@@ -104,9 +104,13 @@ async def _execute_wave() -> None:
         pending.append((idx, bpath, opath))
 
     phase(f"{stage} ({len(pending)} pending, {skipped} skipped)")
-    log(f"[{stage}] Discovered {len(batch_files)} batches; running {len(pending)} across waves of <= {chunk_size} (model={model}, type={type_name}).")
+    log(
+        f"[{stage}] Discovered {len(batch_files)} batches; running {len(pending)} across waves of <= {chunk_size} (model={model}, type={type_name})."
+    )
     if not pending:
-        print(json.dumps({"stage": stage, "total": len(batch_files), "skipped": skipped, "completed": 0, "results": []}))
+        print(
+            json.dumps({"stage": stage, "total": len(batch_files), "skipped": skipped, "completed": 0, "results": []})
+        )
         return
 
     async def _run_one(item: tuple[int, Path, Path]) -> dict[str, Any]:
@@ -140,7 +144,18 @@ async def _execute_wave() -> None:
     chunk_results = await pipeline(chunks, lambda chunk: parallel(chunk, _run_one))
     flat_results = [row for chunk in chunk_results for row in chunk]
     log(f"[{stage}] Completed {len(flat_results)}/{len(pending)} pending batch(es).")
-    print(json.dumps({"stage": stage, "total": len(batch_files), "skipped": skipped, "completed": len(flat_results), "results": flat_results}, ensure_ascii=False))
+    print(
+        json.dumps(
+            {
+                "stage": stage,
+                "total": len(batch_files),
+                "skipped": skipped,
+                "completed": len(flat_results),
+                "results": flat_results,
+            },
+            ensure_ascii=False,
+        )
+    )
 
 
 await _execute_wave()

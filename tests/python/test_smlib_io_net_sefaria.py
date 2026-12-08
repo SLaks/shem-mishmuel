@@ -87,9 +87,12 @@ class TestAtomicIO(unittest.TestCase):
 
     def test_atomic_write_json_roundtrip_unicode_and_no_temp_left(self) -> None:
         p = self.tmp / "sub" / "out.json"
-        smio.atomic_write_json(p, {"he": "\u05D1\u05E0\u05D9\u05BE\u05D9\u05E9\u05E8\u05D0\u05DC", "n": 1})
-        self.assertEqual(json.loads(p.read_text(encoding="utf-8")), {"he": "\u05D1\u05E0\u05D9\u05BE\u05D9\u05E9\u05E8\u05D0\u05DC", "n": 1})
-        self.assertIn("\u05D1", p.read_text(encoding="utf-8"))  # ensure_ascii=False
+        smio.atomic_write_json(p, {"he": "\u05d1\u05e0\u05d9\u05be\u05d9\u05e9\u05e8\u05d0\u05dc", "n": 1})
+        self.assertEqual(
+            json.loads(p.read_text(encoding="utf-8")),
+            {"he": "\u05d1\u05e0\u05d9\u05be\u05d9\u05e9\u05e8\u05d0\u05dc", "n": 1},
+        )
+        self.assertIn("\u05d1", p.read_text(encoding="utf-8"))  # ensure_ascii=False
         self.assertEqual([x.name for x in p.parent.iterdir()], ["out.json"])
 
     def test_unserializable_object_leaves_existing_file_intact(self) -> None:
@@ -129,7 +132,10 @@ class TestAtomicIO(unittest.TestCase):
 
     def test_replace_gives_up_and_cleans_temp(self) -> None:
         p = self.tmp / "never.json"
-        with mock.patch.object(smio.os, "replace", side_effect=PermissionError("locked")), mock.patch.object(smio.time, "sleep"):
+        with (
+            mock.patch.object(smio.os, "replace", side_effect=PermissionError("locked")),
+            mock.patch.object(smio.time, "sleep"),
+        ):
             with self.assertRaises(PermissionError):
                 smio.atomic_write_json(p, {"x": 1}, indent=None)
         self.assertEqual(list(self.tmp.iterdir()), [])
@@ -152,14 +158,14 @@ class TestLoggingUtils(unittest.TestCase):
 
     def test_record_pipeline_issue_appends_jsonl(self) -> None:
         r1 = lu.record_pipeline_issue("blind", "canary_fail", "too many", log_path=self.log_path, rate=0.05)
-        lu.record_pipeline_issue("author", "missing", "\u05D1\u05E0\u05D9", log_path=self.log_path, path=Path("x"))
+        lu.record_pipeline_issue("author", "missing", "\u05d1\u05e0\u05d9", log_path=self.log_path, path=Path("x"))
         lines = self.log_path.read_text(encoding="utf-8").splitlines()
         self.assertEqual(len(lines), 2)
         first = json.loads(lines[0])
         self.assertEqual((first["stage"], first["code"], first["rate"]), ("blind", "canary_fail", 0.05))
         self.assertEqual(r1["message"], "too many")
         self.assertIn("ts", first)
-        self.assertEqual(json.loads(lines[1])["message"], "\u05D1\u05E0\u05D9")
+        self.assertEqual(json.loads(lines[1])["message"], "\u05d1\u05e0\u05d9")
 
     def test_skip_counter_summary_and_flush(self) -> None:
         sk = lu.SkipCounter("idx", max_examples=2)
@@ -293,11 +299,11 @@ class TestHttpGetJson(unittest.TestCase):
 
     def test_post_json_sends_utf8_body(self) -> None:
         op = ScriptedOpener([ok_json([{"word": "x"}])])
-        res = net.http_post_json("https://nakdan.dicta.org.il/api", {"data": "\u05D0"}, opener=op, sleep=lambda s: None)
+        res = net.http_post_json("https://nakdan.dicta.org.il/api", {"data": "\u05d0"}, opener=op, sleep=lambda s: None)
         self.assertTrue(res.ok)
         req = op.requests[0]
         self.assertEqual(req.get_method(), "POST")
-        self.assertEqual(json.loads(req.data.decode("utf-8")), {"data": "\u05D0"})
+        self.assertEqual(json.loads(req.data.decode("utf-8")), {"data": "\u05d0"})
 
     def test_rate_limiter_is_consulted_per_attempt(self) -> None:
         lim = mock.Mock()
@@ -312,7 +318,7 @@ class TestRefHelpersAndTitleGuard(unittest.TestCase):
         self.assertEqual(sc.encode_sefaria_ref(" Genesis 1:1 "), "Genesis_1:1")
         self.assertEqual(sc.encode_sefaria_ref("Sha'ar HaPesukim, Vayeshev 1"), "Sha%27ar_HaPesukim,_Vayeshev_1")
         self.assertEqual(sc.encode_sefaria_ref("Zohar 2:85a-86b"), "Zohar_2:85a-86b")
-        self.assertTrue(sc.encode_sefaria_ref("\u05D1\u05E8\u05D0\u05E9\u05D9\u05EA 1").startswith("%D7%91"))
+        self.assertTrue(sc.encode_sefaria_ref("\u05d1\u05e8\u05d0\u05e9\u05d9\u05ea 1").startswith("%D7%91"))
 
     def test_web_url(self) -> None:
         self.assertEqual(sc.sefaria_web_url("Genesis 1:1"), "https://www.sefaria.org/Genesis_1.1")
@@ -321,7 +327,9 @@ class TestRefHelpersAndTitleGuard(unittest.TestCase):
         self.assertTrue(sc.verify_title_match("Genesis 1:1", "Genesis 1:1", "Genesis"))
         self.assertTrue(sc.verify_title_match("Rashi on Genesis 1:1:1", "Rashi on Genesis 1:1:1", "Rashi on Genesis"))
         self.assertTrue(sc.verify_title_match("Zohar 2:85a", "Zohar 2:85a", "Zohar"))
-        self.assertTrue(sc.verify_title_match("Chiddushei Agadot on Shabbat 23b", "Chidushei Agadot on Shabbat 23b", ""))
+        self.assertTrue(
+            sc.verify_title_match("Chiddushei Agadot on Shabbat 23b", "Chidushei Agadot on Shabbat 23b", "")
+        )
         self.assertTrue(sc.verify_title_match("Bereishit Rabbah 1:1", "Bereshit Rabbah 1:1", "Bereshit Rabbah"))
         self.assertTrue(sc.verify_title_match("Genesis 1:1", "", ""))  # nothing to compare
 
@@ -350,9 +358,9 @@ class FakeHttp:
 
 GEN_OK = {
     "ref": "Genesis 1:1",
-    "heRef": "<b>\u05D1\u05E8\u05D0\u05E9\u05D9\u05EA</b> \u05D0\u05F3:\u05D0\u05F3",
+    "heRef": "<b>\u05d1\u05e8\u05d0\u05e9\u05d9\u05ea</b> \u05d0\u05f3:\u05d0\u05f3",
     "indexTitle": "Genesis",
-    "he": ["\u05D1\u05BC\u05B0\u05E8\u05B5\u05D0\u05E9\u05C1\u05B4\u05D9\u05EA"],
+    "he": ["\u05d1\u05bc\u05b0\u05e8\u05b5\u05d0\u05e9\u05c1\u05b4\u05d9\u05ea"],
     "license": "Public Domain",
     "heVersionTitle": "Miqra according to the Masorah",
 }
@@ -383,8 +391,11 @@ class TestSefariaClient(unittest.TestCase):
         p = cl.get_text("Genesis 1:1")
         self.assertIsNotNone(p)
         assert p is not None
-        self.assertEqual(p.he_ref, "\u05D1\u05E8\u05D0\u05E9\u05D9\u05EA \u05D0\u05F3:\u05D0\u05F3")
-        self.assertEqual((p.license, p.version_title, p.requested_ref, p.index_title), ("Public Domain", "Miqra according to the Masorah", "Genesis 1:1", "Genesis"))
+        self.assertEqual(p.he_ref, "\u05d1\u05e8\u05d0\u05e9\u05d9\u05ea \u05d0\u05f3:\u05d0\u05f3")
+        self.assertEqual(
+            (p.license, p.version_title, p.requested_ref, p.index_title),
+            ("Public Domain", "Miqra according to the Masorah", "Genesis 1:1", "Genesis"),
+        )
         self.assertTrue(http.urls[0].endswith("/texts/Genesis_1:1?commentary=0&context=0&pad=0"))
         env = self.read_env(cl, "Genesis 1:1")
         self.assertEqual((env["schema_version"], env["status"], env["complete"]), (1, 200, True))
@@ -418,7 +429,9 @@ class TestSefariaClient(unittest.TestCase):
     def test_negative_ttl_expiry_refetches(self) -> None:
         t0 = datetime(2026, 1, 1, tzinfo=timezone.utc)
         clock = {"now": t0}
-        http = FakeHttp([net.HttpResult(404, None, False, "HTTP 404", "u"), net.HttpResult(200, GEN_OK, False, "", "u")])
+        http = FakeHttp(
+            [net.HttpResult(404, None, False, "HTTP 404", "u"), net.HttpResult(200, GEN_OK, False, "", "u")]
+        )
         cl = self.client(http, negative_ttl_days=7, now=lambda: clock["now"])
         self.assertIsNone(cl.get_text("Genesis 1:1"))
         clock["now"] = t0 + timedelta(days=3)
@@ -429,10 +442,12 @@ class TestSefariaClient(unittest.TestCase):
         self.assertEqual(len(http.urls), 2)
 
     def test_sefaria_error_body_and_empty_he_are_negative(self) -> None:
-        http = FakeHttp([
-            net.HttpResult(200, {"error": "Could not find title"}, False, "", "u"),
-            net.HttpResult(200, {"ref": "Genesis 1:1", "indexTitle": "Genesis", "he": [[], ""]}, False, "", "u"),
-        ])
+        http = FakeHttp(
+            [
+                net.HttpResult(200, {"error": "Could not find title"}, False, "", "u"),
+                net.HttpResult(200, {"ref": "Genesis 1:1", "indexTitle": "Genesis", "he": [[], ""]}, False, "", "u"),
+            ]
+        )
         cl = self.client(http)
         r1 = cl.get_text_result("Foo 1:1")
         self.assertTrue(r1.reason.startswith("sefaria_error"))
@@ -441,7 +456,7 @@ class TestSefariaClient(unittest.TestCase):
         self.assertEqual(self.read_env(cl, "Genesis 1:1")["complete"], False)
 
     def test_title_mismatch_guard_inside_get_text(self) -> None:
-        tz = {"ref": "Tikkunei Zohar 70", "indexTitle": "Tikkunei Zohar", "he": ["\u05D0"]}
+        tz = {"ref": "Tikkunei Zohar 70", "indexTitle": "Tikkunei Zohar", "he": ["\u05d0"]}
         http = FakeHttp([net.HttpResult(200, tz, False, "", "u")])
         cl = self.client(http)
         r = cl.get_text_result("Zohar 2:85a")
@@ -467,7 +482,9 @@ class TestSefariaClient(unittest.TestCase):
     def test_legacy_error_marker_is_a_miss_and_refetched(self) -> None:
         http = FakeHttp([net.HttpResult(200, GEN_OK, False, "", "u")])
         cl = self.client(http)
-        self.cache_file(cl, "Genesis 1:1").write_text(json.dumps({"error": "empty_or_error", "ref": "Genesis 1:1"}), encoding="utf-8")
+        self.cache_file(cl, "Genesis 1:1").write_text(
+            json.dumps({"error": "empty_or_error", "ref": "Genesis 1:1"}), encoding="utf-8"
+        )
         self.assertIsNotNone(cl.get_text("Genesis 1:1"))
         self.assertEqual(len(http.urls), 1)
         self.assertEqual(self.read_env(cl, "Genesis 1:1")["complete"], True)

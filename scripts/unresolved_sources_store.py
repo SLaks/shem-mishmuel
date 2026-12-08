@@ -47,25 +47,50 @@ FORBIDDEN_BOGUS_URLS: tuple[str, ...] = (
 )
 
 STOPWORDS_SEARCH = set(STOPWORDS_HE) | {
-    "בו", "בה", "לו", "לה", "לפי", "ענין", "דבר", "אמר", "כתוב", "כתיב", "שנאמר", 'כמ"ש', 'וכמ"ש',
-    "איתא", "דאיתא", "מבואר", "ידוע", "הנה", "נראה", "וכו", "וגו", 'עכ"ד', 'עכ"ל', 'ע"כ',
+    "בו",
+    "בה",
+    "לו",
+    "לה",
+    "לפי",
+    "ענין",
+    "דבר",
+    "אמר",
+    "כתוב",
+    "כתיב",
+    "שנאמר",
+    'כמ"ש',
+    'וכמ"ש',
+    "איתא",
+    "דאיתא",
+    "מבואר",
+    "ידוע",
+    "הנה",
+    "נראה",
+    "וכו",
+    "וגו",
+    'עכ"ד',
+    'עכ"ל',
+    'ע"כ',
 }
 
 # Normalized Hebrew work title -> (author_or_tradition_he, display_ref_en_base)
 KNOWN_WORK_METADATA: dict[str, tuple[str, str]] = {
     "אבני נזר": ('רבי אברהם בורנשטיין מסוכטשוב (בעל ה"אבני נזר", אביו של המחבר)', "Avnei Nezer"),
-    "אבני נזר (מסורת בית אבא)": ('רבי אברהם בורנשטיין מסוכטשוב (בעל ה"אבני נזר", אביו של המחבר)', "Avnei Nezer (Sochatchov Oral Tradition)"),
+    "אבני נזר (מסורת בית אבא)": (
+        'רבי אברהם בורנשטיין מסוכטשוב (בעל ה"אבני נזר", אביו של המחבר)',
+        "Avnei Nezer (Sochatchov Oral Tradition)",
+    ),
     "אבני נזר על התורה": ('רבי אברהם בורנשטיין מסוכטשוב (בעל ה"אבני נזר")', "Avnei Nezer on the Torah"),
     "אבני נזר (הגדה של פסח)": ('רבי אברהם בורנשטיין מסוכטשוב (בעל ה"אבני נזר")', "Avnei Nezer on Passover Haggadah"),
     "אגלי טל": ('רבי אברהם בורנשטיין מסוכטשוב (בעל ה"אבני נזר")', "Eglei Tal"),
-    'אדמו"ר מקוצק': ('רבי מנחם מנדל מורגנשטרן מקוצק (הרבי מקוצק)', "Kotzker Rebbe"),
-    "החוזה מלובלין": ('רבי יעקב יצחק הורוויץ (החוזה מלובלין)', "The Seer of Lublin"),
-    "המגיד ממעזריטש": ('רבי דב בער המגיד ממעזריטש', "Maggid of Mezeritch"),
-    "אור תורה למגיד ממעזריטש": ('רבי דב בער המגיד ממעזריטש', "Ohr Torah (Maggid of Mezeritch)"),
+    'אדמו"ר מקוצק': ("רבי מנחם מנדל מורגנשטרן מקוצק (הרבי מקוצק)", "Kotzker Rebbe"),
+    "החוזה מלובלין": ("רבי יעקב יצחק הורוויץ (החוזה מלובלין)", "The Seer of Lublin"),
+    "המגיד ממעזריטש": ("רבי דב בער המגיד ממעזריטש", "Maggid of Mezeritch"),
+    "אור תורה למגיד ממעזריטש": ("רבי דב בער המגיד ממעזריטש", "Ohr Torah (Maggid of Mezeritch)"),
     "בעל שם טוב": ('רבי ישראל בעל שם טוב (הבעש"ט)', "Baal Shem Tov"),
-    "בוצינא דנהורא": ('רבי ברוך ממעזיבוז', "Butzina DiNehora"),
+    "בוצינא דנהורא": ("רבי ברוך ממעזיבוז", "Butzina DiNehora"),
     "ספר יוסיפון": ("יוסיפון (דברי הימים לימי בית שני)", "Sefer Yosippon"),
-    "פני יהושע": ('רבי יעקב יהושע פלק (בעל הפני יהושע)', "Pnei Yehoshua"),
+    "פני יהושע": ("רבי יעקב יהושע פלק (בעל הפני יהושע)", "Pnei Yehoshua"),
     'חידושי הר"ן': ('רבנו נסים בן ראובן מגירונדי (הר"ן)', "Chiddushei HaRan"),
     'ריטב"א': ('רבנו יום טוב בן אברהם אלאשבילי (הריטב"א)', "Ritva"),
     "מלחמת השם": ('רבנו משה בן נחמן (הרמב"ן) בהגנה על הרי"ף', "Milchemet Hashem (Ramban on Rif)"),
@@ -74,11 +99,11 @@ KNOWN_WORK_METADATA: dict[str, tuple[str, str]] = {
     "דרישה": ('רבי יהושע פלק כץ (בעל ה"סמ"ע")', "Derishah"),
     'ספר מצוות גדול (סמ"ג)': ('רבי משה מקוצי (בעל הסמ"ג)', "Sefer Mitzvot Gadol (Semag)"),
     "ספר מצוות גדול": ('רבי משה מקוצי (בעל הסמ"ג)', "Sefer Mitzvot Gadol (Semag)"),
-    "ספר העיטור": ('רבי יצחק בן אבא מרי ממארסיי (בעל העיטור)', "Sefer HaIttur"),
+    "ספר העיטור": ("רבי יצחק בן אבא מרי ממארסיי (בעל העיטור)", "Sefer HaIttur"),
     'מהר"י וייל': ('רבי יעקב וייל (מהר"י וייל)', "Responsa Mahari Weil"),
     'שו"ת הרשב"א': ('רבי שלמה בן אדרת (הרשב"א)', "Responsa HaRashba"),
     'חידושי הרשב"א': ('רבי שלמה בן אדרת (הרשב"א)', "Chiddushei HaRashba"),
-    "שאגת אריה": ('רבי אריה לייב גינצבורג (בעל השאגת אריה)', "Responsa Sha'agat Aryeh"),
+    "שאגת אריה": ("רבי אריה לייב גינצבורג (בעל השאגת אריה)", "Responsa Sha'agat Aryeh"),
     'ליקוטי תורה להאריז"ל': ('רבי חיים ויטאל משם האריז"ל', "Likkutei Torah (Arizal)"),
     "שער הכוונות": ('רבי חיים ויטאל משם האריז"ל', "Sha'ar HaKavanot"),
     "שער הפסוקים": ('רבי חיים ויטאל משם האריז"ל', "Sha'ar HaPesukim"),
@@ -92,16 +117,16 @@ KNOWN_WORK_METADATA: dict[str, tuple[str, str]] = {
     "עשרה מאמרות": ('רבי מנחם עזריה מפאנו (הרמ"ע מפאנו)', "Asarah Maamarot (Rama MiPano)"),
     "מאמר חקור דין": ('רבי מנחם עזריה מפאנו (הרמ"ע מפאנו)', "Maamar Chikur Din (Rama MiPano)"),
     "ספר חקור דין": ('רבי מנחם עזריה מפאנו (הרמ"ע מפאנו)', "Sefer Chikur Din (Rama MiPano)"),
-    "מגלה עמוקות": ('רבי נתן נטע שפירא מקראקא', "Megalleh Amukkot"),
-    "שערי אורה": ('רבי יוסף גיקטיליה', "Sha'arei Orah"),
+    "מגלה עמוקות": ("רבי נתן נטע שפירא מקראקא", "Megalleh Amukkot"),
+    "שערי אורה": ("רבי יוסף גיקטיליה", "Sha'arei Orah"),
     'טעמי המצות להרדב"ז': ('רבי דוד בן זמרא (הרדב"ז)', "Ta'amei HaMitzvot (Radbaz)"),
     'מצודת דוד להרדב"ז': ('רבי דוד בן זמרא (הרדב"ז)', "Metzudat David (Radbaz)"),
-    "תעלומות חכמה": ('תלעומות חכמה (פירוש על קהלת)', "Taalumot Chokhmah"),
+    "תעלומות חכמה": ("תלעומות חכמה (פירוש על קהלת)", "Taalumot Chokhmah"),
     "זוהר הקדוש": ("תנא רבי שמעון בר יוחאי — ספר הזוהר", "Zohar HaKadosh"),
     "זוהר חדש": ("תנא רבי שמעון בר יוחאי — זוהר חדש", "Zohar Chadash"),
     "הגדה של פסח": ("נוסח הגדה של פסח", "Passover Haggadah"),
     "פיוט מעוז צור": ("פיוט קדמון לחנוכה (מיוחס למרדכי)", "Ma'oz Tzur Piyyut"),
-    "פיוט לכה דודי": ('רבי שלמה הלוי אלקבץ', "Lekha Dodi"),
+    "פיוט לכה דודי": ("רבי שלמה הלוי אלקבץ", "Lekha Dodi"),
     "פיוט יום ליבשה": ("רבי יהודה הלוי", "Piyyut Yom LeYabasha"),
     "פיוט מוסף לשבת שקלים": ("פיוט למוסף שבת שקלים", "Piyyut for Musaf, Shabbat Shekalim"),
     "נוסח הנרות הללו": ("נוסח הדלקת נר חנוכה", "HaNerot Halalu"),
@@ -117,14 +142,20 @@ KNOWN_WORK_METADATA: dict[str, tuple[str, str]] = {
     "מחזור ראש השנה": ("סדר תפילות ראש השנה", "Rosh Hashanah Machzor"),
     "סידורים": ("סידורי התפילה המסורתיים", "Traditional Prayerbooks (Siddurim)"),
     "ספר המדות לאריסטו": ("אריסטו (ספר המדות / אתיקה לניקומאכוס)", "Nicomachean Ethics (Aristotle)"),
-    'פירוש רש"י על בראשית רבה': ("הפירוש המיוחס לרש\"י על בראשית רבה", "Commentary Attributed to Rashi on Bereishit Rabbah"),
-    'פירוש הרמב"ן על שיר השירים': ('המיוחס לרמב"ן על שיר השירים (רבי עזרא מגירונה)', "Commentary Attributed to Ramban on Song of Songs"),
-    "פנים יפות": ('רבי פנחס הלוי הורוויץ (בעל ההפלאה)', "Panim Yafot"),
-    "תפארת שלמה": ('רבי שלמה הכהן מראדומסק (תפארת שלמה)', "Tiferet Shlomo"),
-    "קול שמחה": ('רבי שמחה בונים מפשיסחא', "Kol Simchah"),
+    'פירוש רש"י על בראשית רבה': (
+        'הפירוש המיוחס לרש"י על בראשית רבה',
+        "Commentary Attributed to Rashi on Bereishit Rabbah",
+    ),
+    'פירוש הרמב"ן על שיר השירים': (
+        'המיוחס לרמב"ן על שיר השירים (רבי עזרא מגירונה)',
+        "Commentary Attributed to Ramban on Song of Songs",
+    ),
+    "פנים יפות": ("רבי פנחס הלוי הורוויץ (בעל ההפלאה)", "Panim Yafot"),
+    "תפארת שלמה": ("רבי שלמה הכהן מראדומסק (תפארת שלמה)", "Tiferet Shlomo"),
+    "קול שמחה": ("רבי שמחה בונים מפשיסחא", "Kol Simchah"),
     'חידושי הרי"ם': ('רבי יצחק מאיר אלטר מגור (חידושי הרי"ם)', "Chiddushei HaRim"),
-    "עבודת ישראל": ('המגיד מקוזניץ (עבודת ישראל)', "Avodat Yisrael"),
-    'חידושי אגדות': ('רבי יהודה ליווא מפראג (מהר"ל) / מהרש"א', "Chiddushei Aggadot"),
+    "עבודת ישראל": ("המגיד מקוזניץ (עבודת ישראל)", "Avodat Yisrael"),
+    "חידושי אגדות": ('רבי יהודה ליווא מפראג (מהר"ל) / מהרש"א', "Chiddushei Aggadot"),
     'מהר"ל מפראג': ('רבי יהודה ליווא מפראג (מהר"ל)', "Maharal of Prague"),
     'מהר"ל': ('רבי יהודה ליווא מפראג (מהר"ל)', "Maharal of Prague"),
     'ספרי מהר"ל': ('רבי יהודה ליווא מפראג (מהר"ל)', "Works of Maharal of Prague"),
@@ -133,7 +164,7 @@ KNOWN_WORK_METADATA: dict[str, tuple[str, str]] = {
     "תפארת ישראל": ('רבי יהודה ליווא מפראג (מהר"ל)', "Tiferet Yisrael (Maharal)"),
     "גבורות ה'": ('רבי יהודה ליווא מפראג (מהר"ל)', "Gevurot Hashem (Maharal)"),
     "נתיבות עולם": ('רבי יהודה ליווא מפראג (מהר"ל)', "Netivot Olam (Maharal)"),
-    "בעל הטורים": ('רבי יעקב בן אשר (בעל הטורים)', "Ba'al HaTurim"),
+    "בעל הטורים": ("רבי יעקב בן אשר (בעל הטורים)", "Ba'al HaTurim"),
     'השגות הרמב"ן על ספר המצוות': ('רבנו משה בן נחמן (הרמב"ן)', "Ramban's Hasagot on Sefer HaMitzvot"),
     'אגרות הרמב"ם': ('רבנו משה בן מימון (הרמב"ם)', "Iggerot HaRambam"),
     'רמב"ם': ('רבנו משה בן מימון (הרמב"ם)', "Rambam, Mishneh Torah"),
@@ -153,7 +184,7 @@ KNOWN_WORK_METADATA: dict[str, tuple[str, str]] = {
     "אסתר רבה": ("מדרש אגדה — אסתר רבה", "Esther Rabbah"),
     "מדרש אסתר רבה": ("מדרש אגדה — אסתר רבה", "Esther Rabbah"),
     "מדרש רבה": ("מדרש רבה על התורה והמגילות", "Midrash Rabbah"),
-    'מדרש חז"ל': ("מדרשי חז\"ל", "Midrash Chazal"),
+    'מדרש חז"ל': ('מדרשי חז"ל', "Midrash Chazal"),
     "מדרש אגדה": ("מדרש אגדה", "Midrash Aggadah"),
     "מאמר קדמונים": ("מאמר חכמים קדמונים (מבחר הפנינים)", "Sayings of the Ancients (Mivchar HaPeninim)"),
     "מבחר הפנינים": ("רבי שלמה אבן גבירול (מבחר הפנינים)", "Mivchar HaPeninim"),
@@ -254,7 +285,10 @@ def parse_work_and_locus(
                     work, locator = m_zh.group(1).strip(), m_zh.group(2).strip()
                 else:
                     # 5. Trailing Hebrew numeral/gematria locator (`שאגת אריה נ"ג`, `יומא כ"ח ע"ב`)
-                    m_loc = re.match(r"^(.+?)\s+([\u05D0-\u05EA\"״'׳]+(?::[\u05D0-\u05EA\"״'׳]+)+|[\u05D0-\u05EA]{1,4}[\"״'׳](?:\s+ע[\"״][אב])?)$", disp)
+                    m_loc = re.match(
+                        r"^(.+?)\s+([\u05D0-\u05EA\"״'׳]+(?::[\u05D0-\u05EA\"״'׳]+)+|[\u05D0-\u05EA]{1,4}[\"״'׳](?:\s+ע[\"״][אב])?)$",
+                        disp,
+                    )
                     if m_loc and len(m_loc.group(1).strip()) >= 3:
                         work, locator = m_loc.group(1).strip(), m_loc.group(2).strip()
 
@@ -264,15 +298,17 @@ def parse_work_and_locus(
     author_he = ""
     en_base = ""
     for cand in (disp_clean, work_clean):
-        for k, (auth, en_lbl) in sorted(KNOWN_WORK_METADATA.items(), key=lambda kv: len(_clean_match_prefix(kv[0])), reverse=True):
+        for k, (auth, en_lbl) in sorted(
+            KNOWN_WORK_METADATA.items(), key=lambda kv: len(_clean_match_prefix(kv[0])), reverse=True
+        ):
             kc = _clean_match_prefix(k)
             if cand == kc or cand.startswith((kc + " ", kc + ",")):
                 author_he = auth
                 en_base = en_lbl
                 if len(work) > len(k) and work_clean.startswith(kc) and not locator:
-                    rem = disp[len(k):].strip(" ,")
+                    rem = disp[len(k) :].strip(" ,")
                     if rem:
-                        work = disp[:len(k)].strip()
+                        work = disp[: len(k)].strip()
                         locator = rem
                 break
         if author_he:
@@ -281,7 +317,8 @@ def parse_work_and_locus(
     # Derive English display hint from requested_refs if ASCII English ref exists, else en_base
     display_ref_en = ""
     req_en = [
-        r for r in (requested_refs or [])
+        r
+        for r in (requested_refs or [])
         if r and not r.startswith(hrd.EXTERNAL_REF_PREFIXES) and re.search(r"[A-Za-z]", r)
     ]
     if req_en:
@@ -362,10 +399,8 @@ def classify_unavailability(
     is_halachic_avnei = "אבני נזר" in disp_norm and any(
         k in disp_norm for k in ("יורה דעה", "אורח חיים", "אבן העזר", "חושן משפט", "אגלי טל")
     )
-    if not is_halachic_avnei and any(
-        disp_norm == w or disp_norm.startswith((w + " ", w + " (")) for w in oral_works
-    ):
-        if any(cue in exact for cue in ("שמעתי", "אמר", "הגיד", "כ\"ק", "אבי", "זקיני", "פירש")) or disp_norm in (
+    if not is_halachic_avnei and any(disp_norm == w or disp_norm.startswith((w + " ", w + " (")) for w in oral_works):
+        if any(cue in exact for cue in ("שמעתי", "אמר", "הגיד", 'כ"ק', "אבי", "זקיני", "פירש")) or disp_norm in (
             "אבני נזר",
             "אבני נזר על התורה",
             "אבני נזר (מסורת בית אבא)",
@@ -413,17 +448,80 @@ def classify_unavailability(
         )
 
     known_corpus_works = (
-        "תלמוד בבלי", "תלמוד ירושלמי", 'רש"י', 'רמב"ם', 'רמב"ן', "תוספות", 'מהרש"א', "חידושי אגדות",
-        "חדושי אגדות", "פני יהושע", 'חידושי הר"ן', 'ריטב"א', "מלחמת השם", "בעל הטורים", 'ב"ח', "דרישה",
-        "שאגת אריה", "ספר העיטור", "ספר מצוות גדול", 'סמ"ג', 'מהר"י וייל', 'שו"ת הרשב"א', "חובות הלבבות",
-        'השגות הרמב"ן', 'אגרות הרמב"ם', "יומא", "בראשית רבה", "ויקרא רבה", "שמות רבה", "דברים רבה",
-        "אסתר רבה", "מכילתא", "ספרא", "תנחומא", "פסיקתא", "אוצר מדרשים", "מדרש אגדה", "זוהר",
-        "שער הכוונות", "שער הפסוקים", "פרי עץ חיים", "ליקוטי תורה להאריז", "שערי אורה", "עשרה מאמרות",
-        "חקור דין", "מגלה עמוקות", "תעלומות חכמה", "תפארת שלמה", 'חידושי הרי"ם', "פנים יפות",
-        "עבודת ישראל", "אור תורה", "מאמר קדמונים", "יוסיפון", 'מהר"ל', "נר מצוה", "נצח ישראל",
-        "תפארת ישראל", "גבורות ה'", "הגדה של פסח", "מעוז צור", "לכה דודי", "יום ליבשה", "על הנסים",
-        "הנרות הללו", "הלל", "תחנון", "מוסף", "זמירות שבת", "ברכת המזון", "את צמח דוד",
-        "אגלי טל", "אבני נזר", "רמ\"ז",
+        "תלמוד בבלי",
+        "תלמוד ירושלמי",
+        'רש"י',
+        'רמב"ם',
+        'רמב"ן',
+        "תוספות",
+        'מהרש"א',
+        "חידושי אגדות",
+        "חדושי אגדות",
+        "פני יהושע",
+        'חידושי הר"ן',
+        'ריטב"א',
+        "מלחמת השם",
+        "בעל הטורים",
+        'ב"ח',
+        "דרישה",
+        "שאגת אריה",
+        "ספר העיטור",
+        "ספר מצוות גדול",
+        'סמ"ג',
+        'מהר"י וייל',
+        'שו"ת הרשב"א',
+        "חובות הלבבות",
+        'השגות הרמב"ן',
+        'אגרות הרמב"ם',
+        "יומא",
+        "בראשית רבה",
+        "ויקרא רבה",
+        "שמות רבה",
+        "דברים רבה",
+        "אסתר רבה",
+        "מכילתא",
+        "ספרא",
+        "תנחומא",
+        "פסיקתא",
+        "אוצר מדרשים",
+        "מדרש אגדה",
+        "זוהר",
+        "שער הכוונות",
+        "שער הפסוקים",
+        "פרי עץ חיים",
+        "ליקוטי תורה להאריז",
+        "שערי אורה",
+        "עשרה מאמרות",
+        "חקור דין",
+        "מגלה עמוקות",
+        "תעלומות חכמה",
+        "תפארת שלמה",
+        'חידושי הרי"ם',
+        "פנים יפות",
+        "עבודת ישראל",
+        "אור תורה",
+        "מאמר קדמונים",
+        "יוסיפון",
+        'מהר"ל',
+        "נר מצוה",
+        "נצח ישראל",
+        "תפארת ישראל",
+        "גבורות ה'",
+        "הגדה של פסח",
+        "מעוז צור",
+        "לכה דודי",
+        "יום ליבשה",
+        "על הנסים",
+        "הנרות הללו",
+        "הלל",
+        "תחנון",
+        "מוסף",
+        "זמירות שבת",
+        "ברכת המזון",
+        "את צמח דוד",
+        "אגלי טל",
+        "אבני נזר",
+        'רמ"ז',
     )
     if (
         is_halachic_avnei
@@ -453,7 +551,7 @@ def _extract_search_keywords(work_title_he: str, exact_text: str) -> str:
             kept.append(w_clean)
         if len(kept) >= 5:
             break
-    if work_title_he and work_title_he not in ("דברי חז\"ל", "ספרי קבלה", "ספרי קבלה וחסידות", "סידורים"):
+    if work_title_he and work_title_he not in ('דברי חז"ל', "ספרי קבלה", "ספרי קבלה וחסידות", "סידורים"):
         q = f"{work_title_he} {' '.join(kept[:3])}".strip()
     else:
         q = " ".join(kept[:5]).strip() or work_title_he
@@ -518,11 +616,7 @@ def load_existing_unresolved_meta(path: Path = DEFAULT_UNRESOLVED_PATH) -> dict[
         return {}
     try:
         doc = json.loads(path.read_text(encoding="utf-8"))
-        return {
-            e["citation_id"]: e
-            for e in doc.get("entries", [])
-            if isinstance(e, dict) and e.get("citation_id")
-        }
+        return {e["citation_id"]: e for e in doc.get("entries", []) if isinstance(e, dict) and e.get("citation_id")}
     except Exception:
         return {}
 
@@ -650,7 +744,11 @@ def rebuild_unresolved_sources_from_shards(
                 res_status = "confirmed_oral_tradition"
             elif has_strong_lead:
                 res_status = "needs_blind_verification"
-            elif reason_code in ("oral_or_family_tradition", "not_in_sefaria_or_open_corpora", "general_unspecified_reference"):
+            elif reason_code in (
+                "oral_or_family_tradition",
+                "not_in_sefaria_or_open_corpora",
+                "general_unspecified_reference",
+            ):
                 res_status = "needs_manual_text"
             else:
                 res_status = "open"
@@ -694,7 +792,9 @@ def rebuild_unresolved_sources_from_shards(
                 "checked_providers": checked_providers,
                 "candidate_leads": candidate_leads,
                 "search_links": build_search_links(work_he, disp_he, anc["exact_text"], req_refs),
-                "pipeline_origin": infer_pipeline_origin(cid, extra.get("pipeline_origin") or prior.get("pipeline_origin")),
+                "pipeline_origin": infer_pipeline_origin(
+                    cid, extra.get("pipeline_origin") or prior.get("pipeline_origin")
+                ),
                 "audit_id": cit["verification"]["audit_id"],
                 "resolution_status": res_status,
             }

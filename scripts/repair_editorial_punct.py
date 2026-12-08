@@ -93,17 +93,11 @@ def run_repair(rebuild_indexes: bool = True) -> int:
                 changed_shard_writes.append((sp, doc))
 
     if rebuild_indexes:
-        used_cit_aids = {
-            c["verification"]["audit_id"]
-            for d in shard_docs.values()
-            for c in d.get("citations") or []
-        }
+        used_cit_aids = {c["verification"]["audit_id"] for d in shard_docs.values() for c in d.get("citations") or []}
         kept_audits = [
             a
             for aid, a in sorted(audits_by_id.items())
-            if a.get("connection_class") != "citation"
-            or "canary" in aid
-            or aid in used_cit_aids
+            if a.get("connection_class") != "citation" or "canary" in aid or aid in used_cit_aids
         ]
         audits_doc["audits"] = kept_audits
         rebuild_and_commit_corpus_indexes(

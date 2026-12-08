@@ -111,7 +111,11 @@ def parse_year_and_occasion(
             yr_he = CANONICAL_YEAR_HE.get(k_num, k_he)
             break
 
-    tags = [f"parshas_{section_id.replace('-', '_')}" if section_type == "parsha" else f"moed_{section_id.replace('-', '_')}"]
+    tags = [
+        f"parshas_{section_id.replace('-', '_')}"
+        if section_type == "parsha"
+        else f"moed_{section_id.replace('-', '_')}"
+    ]
 
     # Shabbat boundaries & weekly occasions across ALL 68 sections
     if any(k in s_norm for k in ('מוצש"ק', 'למוצש"ק', 'מוש"ק', "מוצאי שבת")):
@@ -152,10 +156,16 @@ def parse_year_and_occasion(
             tags.append("shabbat_shuva")
     if any(k in s_norm for k in ('עיוה"כ', 'ערב יו"כ', 'ערב יוה"כ', "ערב יום כפור", "ערב יום הכיפורים")):
         tags.append("erev_yom_kippur")
-    if any(k in s_norm for k in ('יוה"כ', 'יו"כ', "יום כפור", "יום הכיפורים", "כל נדרי", "נעילה")) or section_id == "yom-kippur":
+    if (
+        any(k in s_norm for k in ('יוה"כ', 'יו"כ', "יום כפור", "יום הכיפורים", "כל נדרי", "נעילה"))
+        or section_id == "yom-kippur"
+    ):
         if "erev_yom_kippur" not in tags:
             tags.append("yom_kippur")
-    if any(k in s_norm for k in ("סוכות", "סוכה", 'וש"ח סוכות', 'חוה"מ סוכות')) or section_id in ("sukkot", "shabbat-chol-hamoed-sukkot"):
+    if any(k in s_norm for k in ("סוכות", "סוכה", 'וש"ח סוכות', 'חוה"מ סוכות')) or section_id in (
+        "sukkot",
+        "shabbat-chol-hamoed-sukkot",
+    ):
         tags.append("sukkot")
         if "חול המועד" in s_norm or 'חוה"מ' in s_norm or 'וש"ח' in s_norm or section_id == "shabbat-chol-hamoed-sukkot":
             tags.append("chol_hamoed_sukkot")
@@ -179,13 +189,18 @@ def parse_year_and_occasion(
             "חנוכה" in s_norm or section_id in ("chanukah", "vayeshev", "miketz")
         ):
             tags.append(f"ner_{d_idx}_chanukah")
-    if any(k in s_norm for k in ("עשרה בטבת", 'י\' בטבת')):
+    if any(k in s_norm for k in ("עשרה בטבת", "י' בטבת")):
         tags.append("asara_betevet")
     if any(k in s_norm for k in ('ט"ו בשבט', "חמשה עשר בשבט")):
         tags.append("tu_bishvat")
 
     # Arba Parshiyos & Purim
-    for ap_he, ap_tag in [("שקלים", "parshas_shekalim"), ("זכור", "parshas_zachor"), ("פרה", "parshas_parah"), ("החודש", "parshas_hachodesh")]:
+    for ap_he, ap_tag in [
+        ("שקלים", "parshas_shekalim"),
+        ("זכור", "parshas_zachor"),
+        ("פרה", "parshas_parah"),
+        ("החודש", "parshas_hachodesh"),
+    ]:
         if re.search(rf"(?:פרשת|שבת|פ')\s*{ap_he}", s_norm):
             tags.append("arba_parshiyos")
             tags.append(ap_tag)
@@ -201,9 +216,9 @@ def parse_year_and_occasion(
         tags.append("shabbat_hagadol")
     if "ערב פסח" in s_norm or ('ע"פ' in s_norm and ("פסח" in s_norm or "ניסן" in s_norm or section_id == "pesach")):
         tags.append("erev_pesach")
-    if any(k in s_norm for k in ("שביעי של פסח", "שש\"פ", "ליל ז' דפסח")):
+    if any(k in s_norm for k in ("שביעי של פסח", 'שש"פ', "ליל ז' דפסח")):
         tags.append("shevii_shel_pesach")
-    if any(k in s_norm for k in ("אחרון של פסח", "אש\"פ", "ח' דפסח")):
+    if any(k in s_norm for k in ("אחרון של פסח", 'אש"פ', "ח' דפסח")):
         tags.append("acharon_shel_pesach")
     if "פסח שני" in s_norm:
         tags.append("pesach_sheni")
@@ -240,7 +255,9 @@ def is_short_year_header(plain_seg: str) -> bool:
     if len(s) >= 45:
         return False
     return bool(
-        re.search(r'שנת\s+תר|ליל\s+[א-ח][\'׳]|ר["״]ח\s+טבת|זאת\s+חנוכה|למילה|לב["״]מ|מוצש["״]ק|עש["״]ק|חנוכה|שבת|פרשת', s)
+        re.search(
+            r'שנת\s+תר|ליל\s+[א-ח][\'׳]|ר["״]ח\s+טבת|זאת\s+חנוכה|למילה|לב["״]מ|מוצש["״]ק|עש["״]ק|חנוכה|שבת|פרשת', s
+        )
         or len(s.split()) <= 4
     )
 
@@ -306,25 +323,29 @@ def load_section_chapters(sec_id: str, sefaria_book_ref: str) -> list[dict[str, 
             raw_l = [strip_html(s) for s in nd["raw"]]
             nk_l = [strip_html(s) for s in nd["nikud"]]
             html_l = html_chs[ch - 1] if ch <= len(html_chs) else raw_l
-            chapters.append({
-                "chapter": ch,
-                "sefaria_ref": nd.get("sefaria_ref") or f"{sefaria_book_ref} {ch}",
-                "html": html_l,
-                "raw": raw_l,
-                "nikud": nk_l,
-            })
+            chapters.append(
+                {
+                    "chapter": ch,
+                    "sefaria_ref": nd.get("sefaria_ref") or f"{sefaria_book_ref} {ch}",
+                    "html": html_l,
+                    "raw": raw_l,
+                    "nikud": nk_l,
+                }
+            )
     elif html_chs:
         nk_chs = json.loads(sec_nikud_file.read_text(encoding="utf-8")) if sec_nikud_file.exists() else []
         for ch, h_list in enumerate(html_chs, 1):
             raw_l = [strip_html(s) for s in h_list]
             nk_l = [strip_html(s) for s in nk_chs[ch - 1]] if ch <= len(nk_chs) else raw_l
-            chapters.append({
-                "chapter": ch,
-                "sefaria_ref": f"{sefaria_book_ref} {ch}",
-                "html": h_list,
-                "raw": raw_l,
-                "nikud": nk_l,
-            })
+            chapters.append(
+                {
+                    "chapter": ch,
+                    "sefaria_ref": f"{sefaria_book_ref} {ch}",
+                    "html": h_list,
+                    "raw": raw_l,
+                    "nikud": nk_l,
+                }
+            )
     return chapters
 
 
@@ -440,22 +461,24 @@ def cmd_prepare_existing(run_dir: Path) -> int:
                 b_pref = extract_bold_prefix(html_segs[s_i - 1]) if s_i <= len(html_segs) else ""
                 previews.append([s_i, b_pref, compact_seg_preview(plain_segs[s_i - 1])])
 
-        records.append({
-            "chapter_key": key,
-            "section_id": sec_id,
-            "volume_id": info["volume_id"],
-            "chapter": ch_num,
-            "sefaria_ref": info["sefaria_ref"],
-            "year": info["year"],
-            "occ_label": info["occasion"]["label_he"],
-            "occasion": info["occasion"],
-            "has_year_header": has_hdr,
-            "body_start": body_start,
-            "last_seg": max_s,
-            "needs_llm": needs_llm,
-            "proposed_groups": proposed,
-            "previews": previews,
-        })
+        records.append(
+            {
+                "chapter_key": key,
+                "section_id": sec_id,
+                "volume_id": info["volume_id"],
+                "chapter": ch_num,
+                "sefaria_ref": info["sefaria_ref"],
+                "year": info["year"],
+                "occ_label": info["occasion"]["label_he"],
+                "occasion": info["occasion"],
+                "has_year_header": has_hdr,
+                "body_start": body_start,
+                "last_seg": max_s,
+                "needs_llm": needs_llm,
+                "proposed_groups": proposed,
+                "previews": previews,
+            }
+        )
 
     write_split_batches(run_dir, records)
     return 0
@@ -486,7 +509,9 @@ def cmd_prepare_run(plan_path: Path, run_dir: Path) -> int:
             active_year, occ = parse_year_and_occasion(plain_segs[0], active_year, sec_id, tgt["section_type"])
             yr_he, yr_num = active_year
 
-            if hdr_filter and not (hdr_filter.search(plain_segs[0]) or (len(plain_segs) > 1 and hdr_filter.search(plain_segs[1][:120]))):
+            if hdr_filter and not (
+                hdr_filter.search(plain_segs[0]) or (len(plain_segs) > 1 and hdr_filter.search(plain_segs[1][:120]))
+            ):
                 continue
             if tgt.get("virtual_occasion_tag") and tgt["virtual_occasion_tag"] not in occ["tags"]:
                 occ["tags"].append(tgt["virtual_occasion_tag"])
@@ -506,26 +531,28 @@ def cmd_prepare_run(plan_path: Path, run_dir: Path) -> int:
                     previews.append([s_i, b_pref, compact_seg_preview(plain_segs[s_i - 1])])
 
             era_code, era_he = era_for_year(yr_num)
-            records.append({
-                "chapter_key": f"{sec_id}:{ch_num}",
-                "section_id": sec_id,
-                "volume_id": tgt["volume_id"],
-                "section_type": tgt["section_type"],
-                "section_title_he": tgt["title_he"],
-                "section_order": tgt["order"],
-                "sefaria_book_ref": tgt["sefaria_book_ref"],
-                "chapter": ch_num,
-                "sefaria_ref": ch_obj["sefaria_ref"],
-                "year": {"hebrew": yr_he, "numeric": yr_num, "historical_era": era_code, "era_label_he": era_he},
-                "occ_label": occ["label_he"],
-                "occasion": occ,
-                "has_year_header": has_hdr,
-                "body_start": body_start,
-                "last_seg": max_s,
-                "needs_llm": needs_llm,
-                "proposed_groups": proposed,
-                "previews": previews,
-            })
+            records.append(
+                {
+                    "chapter_key": f"{sec_id}:{ch_num}",
+                    "section_id": sec_id,
+                    "volume_id": tgt["volume_id"],
+                    "section_type": tgt["section_type"],
+                    "section_title_he": tgt["title_he"],
+                    "section_order": tgt["order"],
+                    "sefaria_book_ref": tgt["sefaria_book_ref"],
+                    "chapter": ch_num,
+                    "sefaria_ref": ch_obj["sefaria_ref"],
+                    "year": {"hebrew": yr_he, "numeric": yr_num, "historical_era": era_code, "era_label_he": era_he},
+                    "occ_label": occ["label_he"],
+                    "occasion": occ,
+                    "has_year_header": has_hdr,
+                    "body_start": body_start,
+                    "last_seg": max_s,
+                    "needs_llm": needs_llm,
+                    "proposed_groups": proposed,
+                    "previews": previews,
+                }
+            )
 
     write_split_batches(run_dir, records)
     return 0
@@ -587,16 +614,18 @@ def verify_split_outputs(run_dir: Path) -> int:
                 reasons.append(f"incomplete_tail:ended_at_{expected_next - 1}_expected_{last_s}")
 
         if reasons:
-            failed_items.append({
-                "k": k,
-                "ref": rec["sefaria_ref"],
-                "occ": rec["occ_label"],
-                "body_start": b_start,
-                "last_seg": last_s,
-                "proposed": rec["proposed_groups"],
-                "segs": rec["previews"],
-                "retry_reasons": reasons,
-            })
+            failed_items.append(
+                {
+                    "k": k,
+                    "ref": rec["sefaria_ref"],
+                    "occ": rec["occ_label"],
+                    "body_start": b_start,
+                    "last_seg": last_s,
+                    "proposed": rec["proposed_groups"],
+                    "segs": rec["previews"],
+                    "retry_reasons": reasons,
+                }
+            )
         else:
             final_chapters[k] = {**rec, "groups": grps}
 
@@ -682,34 +711,38 @@ def cmd_apply_run(run_dir: Path) -> int:
 
             segs_out = []
             for new_s_idx, orig_s in enumerate(orig_segs, 1):
-                segs_out.append({
-                    "seg_index": new_s_idx,
-                    "orig_seg_index": orig_s,
-                    "sefaria_segment_ref": f"{rec['sefaria_ref']}:{orig_s}",
-                    "raw": ch_obj["raw"][orig_s - 1],
-                    "nikud": ch_obj["nikud"][orig_s - 1],
-                    "is_year_header": (orig_s == 1 and has_hdr),
-                })
+                segs_out.append(
+                    {
+                        "seg_index": new_s_idx,
+                        "orig_seg_index": orig_s,
+                        "sefaria_segment_ref": f"{rec['sefaria_ref']}:{orig_s}",
+                        "raw": ch_obj["raw"][orig_s - 1],
+                        "nikud": ch_obj["nikud"][orig_s - 1],
+                        "is_year_header": (orig_s == 1 and has_hdr),
+                    }
+                )
 
-            units.append({
-                "maamar_id": mid,
-                "volume_id": rec["volume_id"],
-                "section_id": sec_id,
-                "section_type": rec["section_type"],
-                "section_title_he": rec["section_title_he"],
-                "section_order": rec["section_order"],
-                "sefaria_book_ref": rec["sefaria_book_ref"],
-                "sequence_in_year": seq,
-                "chapter": ch_num,
-                "source_chapter_ref": rec["sefaria_ref"],
-                "maamar_index_in_chapter": g_idx,
-                "chapter_maamar_count": ch_cnt,
-                "sefaria_ref": s_ref,
-                "sefaria_url": s_url,
-                "year": rec["year"],
-                "occasion": rec["occasion"],
-                "segments": segs_out,
-            })
+            units.append(
+                {
+                    "maamar_id": mid,
+                    "volume_id": rec["volume_id"],
+                    "section_id": sec_id,
+                    "section_type": rec["section_type"],
+                    "section_title_he": rec["section_title_he"],
+                    "section_order": rec["section_order"],
+                    "sefaria_book_ref": rec["sefaria_book_ref"],
+                    "sequence_in_year": seq,
+                    "chapter": ch_num,
+                    "source_chapter_ref": rec["sefaria_ref"],
+                    "maamar_index_in_chapter": g_idx,
+                    "chapter_maamar_count": ch_cnt,
+                    "sefaria_ref": s_ref,
+                    "sefaria_url": s_url,
+                    "year": rec["year"],
+                    "occasion": rec["occasion"],
+                    "segments": segs_out,
+                }
+            )
 
     out_path = run_dir / "split_units.json"
     atomic_write_json(out_path, {"units": units})
@@ -883,7 +916,14 @@ def cmd_apply_existing(run_dir: Path) -> int:
                 new_parallels.append(p_copy)
 
             # Compute dibur_hamatchil_he for this child maamar
-            first_body = next((s for s in new_segments if not (s["discourse_role"] == "year_header" and len(s["source_raw"].strip()) < 45)), new_segments[0])
+            first_body = next(
+                (
+                    s
+                    for s in new_segments
+                    if not (s["discourse_role"] == "year_header" and len(s["source_raw"].strip()) < 45)
+                ),
+                new_segments[0],
+            )
             dh_he = " ".join(first_body["source_raw"].split()[:10])[:68]
 
             # Build staged migrated shard
@@ -897,7 +937,11 @@ def cmd_apply_existing(run_dir: Path) -> int:
                 "occasion": rec["occasion"],
                 "title": {
                     "header_he": parent_doc["title"]["header_he"] if ch_cnt == 1 else "",
-                    **({"subtitle_he": parent_doc["title"]["subtitle_he"]} if ch_cnt == 1 and parent_doc["title"].get("subtitle_he") else {}),
+                    **(
+                        {"subtitle_he": parent_doc["title"]["subtitle_he"]}
+                        if ch_cnt == 1 and parent_doc["title"].get("subtitle_he")
+                        else {}
+                    ),
                     "dibur_hamatchil_he": parent_doc["title"]["dibur_hamatchil_he"] if ch_cnt == 1 else dh_he,
                 },
                 "provenance": {
@@ -908,7 +952,9 @@ def cmd_apply_existing(run_dir: Path) -> int:
                     "maamar_index_in_chapter": g_idx,
                     "chapter_maamar_count": ch_cnt,
                 },
-                "mavo": parent_doc["mavo"] if ch_cnt == 1 else {
+                "mavo": parent_doc["mavo"]
+                if ch_cnt == 1
+                else {
                     "summary_he": "",
                     "opening_anchor": parent_doc["mavo"]["opening_anchor"],
                     "kushyos": [],
@@ -935,10 +981,14 @@ def cmd_apply_existing(run_dir: Path) -> int:
                     continue
                 subs = (seg.get("editorial") or {}).get("sub_segments")
                 if subs:
-                    segs_for_llm.append({
-                        "s": seg["seg_index"],
-                        "subs": [[sb["sub_index"], seg["source_raw"][sb["raw_start"] : sb["raw_end"]]] for sb in subs],
-                    })
+                    segs_for_llm.append(
+                        {
+                            "s": seg["seg_index"],
+                            "subs": [
+                                [sb["sub_index"], seg["source_raw"][sb["raw_start"] : sb["raw_end"]]] for sb in subs
+                            ],
+                        }
+                    )
                 else:
                     segs_for_llm.append({"s": seg["seg_index"], "txt": seg["source_raw"]})
 
@@ -966,23 +1016,27 @@ def cmd_apply_existing(run_dir: Path) -> int:
                 }
 
             author_batch_items.append(batch_it)
-            full_packets_meta.append({
-                "maamar_id": new_mid,
-                "author_mode": author_mode,
-                "section_id": sec_id,
-                "year": rec["year"],
-                "occasion": rec["occasion"],
-                "segments": [
-                    {
-                        "seg_index": s["seg_index"],
-                        "source_raw": s["source_raw"],
-                        "is_year_header": (s["discourse_role"] == "year_header" and len(s["source_raw"].strip()) < 45),
-                        "sub_count": len((s.get("editorial") or {}).get("sub_segments", [])),
-                    }
-                    for s in new_segments
-                ],
-                "candidate_parallels": [],
-            })
+            full_packets_meta.append(
+                {
+                    "maamar_id": new_mid,
+                    "author_mode": author_mode,
+                    "section_id": sec_id,
+                    "year": rec["year"],
+                    "occasion": rec["occasion"],
+                    "segments": [
+                        {
+                            "seg_index": s["seg_index"],
+                            "source_raw": s["source_raw"],
+                            "is_year_header": (
+                                s["discourse_role"] == "year_header" and len(s["source_raw"].strip()) < 45
+                            ),
+                            "sub_count": len((s.get("editorial") or {}).get("sub_segments", [])),
+                        }
+                        for s in new_segments
+                    ],
+                    "candidate_parallels": [],
+                }
+            )
 
     # Enforce 100% lossless preservation of all contextual RT overrides & segments (survives python -O)
     gate(
@@ -1017,7 +1071,9 @@ def cmd_apply_existing(run_dir: Path) -> int:
                     cdoc = migrated_shards[cmid]
                     c_refs = {c["sefaria_ref"] for c in cdoc["citations"]}
                     ref_hits = len(anchor_refs & c_refs)
-                    txt_words = set(re.findall(r"[\u05D0-\u05EA]{3,}", " ".join(s["source_raw"] for s in cdoc["segments"])))
+                    txt_words = set(
+                        re.findall(r"[\u05D0-\u05EA]{3,}", " ".join(s["source_raw"] for s in cdoc["segments"]))
+                    )
                     w_hits = len(ang_words & txt_words)
                     sc = (ref_hits, w_hits)
                     if sc > best_sc:

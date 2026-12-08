@@ -24,7 +24,7 @@ import citation_zone_matcher as czm  # noqa: E402
 
 class TestCitationZoneMatcher(unittest.TestCase):
     def test_norm_cons_maqaf_and_divine_names(self) -> None:
-        self.assertEqual(czm.norm_cons("יָשֶׁת־חֹשֶׁךְ\u05C0סִתְרוֹ\u05C3"), "ישת חשך סתרו")
+        self.assertEqual(czm.norm_cons("יָשֶׁת־חֹשֶׁךְ\u05c0סִתְרוֹ\u05c3"), "ישת חשך סתרו")
         self.assertEqual(czm.norm_cons("אלקים ודבר ה'"), "אלהים ודבר יהוה")
         self.assertEqual(czm.norm_cons(""), "")
 
@@ -54,7 +54,7 @@ class TestCitationZoneMatcher(unittest.TestCase):
         raw = (
             'בראשית ברא אלקים. וברש"י שם פירש בשביל ישראל. '
             'ובמדרש רבה איתא עץ הדעת. וברמב"ם ה\' מלאכים פ"א כתב כן. '
-            'ונראה לומר בזה הטעם.'
+            "ונראה לומר בזה הטעם."
         )
         zones = czm.partition_citation_zones(raw)
         kinds = [z["cue_kind"] for z in zones]
@@ -69,12 +69,8 @@ class TestCitationZoneMatcher(unittest.TestCase):
 
         # Rambam zone with "ה' מלאכים" (Piotrkow typo for Kings and Wars) enforces treatise specificity
         z_rambam = zones[3]
-        self.assertTrue(
-            czm.compatible_zone_for_ref(z_rambam, "Mishneh Torah, Kings and Wars 1:1", overlap=0.5)
-        )
-        self.assertFalse(
-            czm.compatible_zone_for_ref(z_rambam, "Mishneh Torah, Repentance 1:1", overlap=0.9)
-        )
+        self.assertTrue(czm.compatible_zone_for_ref(z_rambam, "Mishneh Torah, Kings and Wars 1:1", overlap=0.5))
+        self.assertFalse(czm.compatible_zone_for_ref(z_rambam, "Mishneh Torah, Repentance 1:1", overlap=0.9))
 
     def test_trim_char_span(self) -> None:
         raw = 'אמר "בראשית ברא". וגו\''
@@ -103,7 +99,9 @@ class TestCitationZoneMatcher(unittest.TestCase):
         )
         hits = czm.scan_fts_candidates_in_segment(conn, raw, zones, toks)
         conn.close()
-        self.assertTrue(any(h["sefaria_ref"] == "Bereshit Rabbah 45:4" for h in hits), f"Expected Midrash FTS hit, got {hits}")
+        self.assertTrue(
+            any(h["sefaria_ref"] == "Bereshit Rabbah 45:4" for h in hits), f"Expected Midrash FTS hit, got {hits}"
+        )
 
     def test_scan_fts_candidates_skips_container_megablobs(self) -> None:
         raw = 'במדרש כי הקב"ה מתאוה לתפלתן של צדיקים וממתין להם.'
@@ -191,7 +189,9 @@ class TestCitationChainBuilder(unittest.TestCase):
         conn.execute("CREATE TABLE segments (sefaria_ref TEXT, sefaria_url TEXT, he_ref TEXT)")
         conn.execute("CREATE TABLE seg_he_refs (sefaria_ref TEXT, he_ref TEXT)")
         conn.execute("INSERT INTO segments VALUES ('Shabbat 22a:4', 'https://www.sefaria.org/Shabbat.22a.4', '')")
-        conn.execute("INSERT INTO segments VALUES ('Genesis 1:3', 'https://www.sefaria.org/Genesis.1.3', 'בראשית א׳:ג׳')")
+        conn.execute(
+            "INSERT INTO segments VALUES ('Genesis 1:3', 'https://www.sefaria.org/Genesis.1.3', 'בראשית א׳:ג׳')"
+        )
         changed = ccb.normalize_spaced_sefaria_refs(doc, sqlite_cur=conn.cursor(), audits_by_id=None)
         conn.close()
         self.assertTrue(changed)
@@ -283,9 +283,7 @@ class TestCitationChainBuilder(unittest.TestCase):
         # Full pipeline pass must be idempotent on a second run
         ccb.process_shard_chains_and_diyuk(doc, sqlite_cur=None, audits_by_id=None, lic_resolver=None)
         snap = copy.deepcopy(doc)
-        changed_again = ccb.process_shard_chains_and_diyuk(
-            doc, sqlite_cur=None, audits_by_id=None, lic_resolver=None
-        )
+        changed_again = ccb.process_shard_chains_and_diyuk(doc, sqlite_cur=None, audits_by_id=None, lic_resolver=None)
         self.assertFalse(changed_again)
         self.assertEqual(doc, snap)
 

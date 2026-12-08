@@ -59,20 +59,63 @@ RAMBAN_CUES = {'ברמב"ן', 'וברמב"ן', 'דרמב"ן', 'הרמב"ן', 'ר
 TOSAFOT_CUES = {"בתוס'", "ובתוס'", "תוס'"}
 RAMBAM_CUES = {'ברמב"ם', 'וברמב"ם', 'הרמב"ם', 'דרמב"ם', 'רמב"ם', "מהל'", "בהל'", "ובהל'"}
 MIDRASH_CUES = {
-    "במדרש", "ובמדרש", 'במד"ר', 'ובמד"ר', 'במ"ר', 'ובמ"ר', 'במדר"ר', "במכילתא",
-    "בספרי", "בספרא", "בתנחומא", "ובתנחומא", "בפסיקתא", "ובפסיקתא", "בילקוט", "ובילקוט",
-    'ילק"ש', 'שוח"ט', "בפרדר\"א", "באבות דר\"נ",
+    "במדרש",
+    "ובמדרש",
+    'במד"ר',
+    'ובמד"ר',
+    'במ"ר',
+    'ובמ"ר',
+    'במדר"ר',
+    "במכילתא",
+    "בספרי",
+    "בספרא",
+    "בתנחומא",
+    "ובתנחומא",
+    "בפסיקתא",
+    "ובפסיקתא",
+    "בילקוט",
+    "ובילקוט",
+    'ילק"ש',
+    'שוח"ט',
+    'בפרדר"א',
+    'באבות דר"נ',
 }
 BAVLI_CUES = {'בש"ס', 'ובש"ס', "בגמרא", "ובגמרא", "בגמ'", "ובגמ'", 'ת"ר', "דתניא", "תניא", 'חגי"ר', 'חז"ל'}
 YERUSHALMI_CUES = {"בירושלמי", "ובירושלמי", "ירושלמי"}
 MISHNAH_CUES = {"במשנה", "ובמשנה", "במשניות", "דתנן", "תנן", "באבות", "בתוספתא", "ובתוספתא"}
 ZOHAR_CUES = {
-    'בזוה"ק', 'ובזוה"ק', 'זוה"ק', "בזוהר", "ובזוהר", "בתיקונים", 'בת"ז', 'ת"ז',
-    "בזה\"ק", "ובזה\"ק", 'האר"י', 'בהאריז"ל', 'אריז"ל', 'האריז"ל', "בכתבי האריז\"ל",
+    'בזוה"ק',
+    'ובזוה"ק',
+    'זוה"ק',
+    "בזוהר",
+    "ובזוהר",
+    "בתיקונים",
+    'בת"ז',
+    'ת"ז',
+    'בזה"ק',
+    'ובזה"ק',
+    'האר"י',
+    'בהאריז"ל',
+    'אריז"ל',
+    'האריז"ל',
+    'בכתבי האריז"ל',
 }
-MAHARAL_CUES = {'במהר"ל', 'ובמהר"ל', 'המהר"ל', 'מהר"ל', 'בגור אריה', 'בנר מצוה'}
-POSEK_CUES = {"בטור", "ובטור", 'בשו"ע', 'ובשו"ע', 'בט"ז', 'ובט"ז', 'במג"א', 'ובמג"א', 'בסמ"ג', 'ובסמ"ג', 'בב"י', "באבודרהם"}
-TANACH_CUES = {"כתיב", "דכתיב", "וכתיב", "שנאמר", "ושנאמר", "דכתי'", 'כמ"ש', 'וכמ"ש', "דכמ\"ש", "בפסוק", "ובפסוק"}
+MAHARAL_CUES = {'במהר"ל', 'ובמהר"ל', 'המהר"ל', 'מהר"ל', "בגור אריה", "בנר מצוה"}
+POSEK_CUES = {
+    "בטור",
+    "ובטור",
+    'בשו"ע',
+    'ובשו"ע',
+    'בט"ז',
+    'ובט"ז',
+    'במג"א',
+    'ובמג"א',
+    'בסמ"ג',
+    'ובסמ"ג',
+    'בב"י',
+    "באבודרהם",
+}
+TANACH_CUES = {"כתיב", "דכתיב", "וכתיב", "שנאמר", "ושנאמר", "דכתי'", 'כמ"ש', 'וכמ"ש', 'דכמ"ש', "בפסוק", "ובפסוק"}
 
 ALL_CUE_SETS: list[tuple[str, set[str]]] = [
     ("rashi", RASHI_CUES),
@@ -169,7 +212,10 @@ def classify_cue_at(tokens: list[dict[str, Any]], idx: int) -> str | None:
     # Multi-word Rambam locus: "ה' מלכים" / "ה' מלאכים" / "הלכות תשובה" / "סוף ה' מלאכים"
     if qtok in {"ה'", "ובסוף", "בסוף", "הל'", "מהל'", "בהל'", "ובהל'", "הלכות", "בהלכות", "מהלכות"}:
         win = " ".join(_norm_cue_with_quotes(t["raw"]) for t in tokens[idx : min(len(tokens), idx + 3)])
-        if re.search(r"(?:^|\s)(?:ה'|הל'|מהל'|בהל'|ובהל'|הלכות|מהלכות|בהלכות)\s+(?:מלאכים|מלכים|תשובה|חנוכה|מגילה|שבת|יסודי|דעות|תלמוד|תפלה|תפילה|קידוש|חמץ|שופר|לולב|סנהדרין)", win):
+        if re.search(
+            r"(?:^|\s)(?:ה'|הל'|מהל'|בהל'|ובהל'|הלכות|מהלכות|בהלכות)\s+(?:מלאכים|מלכים|תשובה|חנוכה|מגילה|שבת|יסודי|דעות|תלמוד|תפלה|תפילה|קידוש|חמץ|שופר|לולב|סנהדרין)",
+            win,
+        ):
             return "rambam"
     if qtok == "ה'" and idx > 0 and _norm_cue_with_quotes(tokens[idx - 1]["raw"]) in {"ובסוף", "בסוף"}:
         # handled at "ובסוף"
@@ -283,10 +329,16 @@ def compatible_zone_for_ref(zone: dict[str, Any], sref: str, overlap: float = 0.
         return cat in ("midrash_aggadah", "midrash_halacha") or (cat == "tanach" and overlap >= 0.85)
 
     if z_kind == "midrash_or_bavli":
-        return cat in ("midrash_aggadah", "midrash_halacha", "bavli", "yerushalmi", "mishnah_tosefta") or (cat == "tanach" and overlap >= 0.85)
+        return cat in ("midrash_aggadah", "midrash_halacha", "bavli", "yerushalmi", "mishnah_tosefta") or (
+            cat == "tanach" and overlap >= 0.85
+        )
 
     if z_kind == "bavli":
-        return cat in ("bavli", "mishnah_tosefta") or sref.startswith(("Rashi on ", "Tosafot on ", "Ein Yaakov")) or (cat == "tanach" and overlap >= 0.85)
+        return (
+            cat in ("bavli", "mishnah_tosefta")
+            or sref.startswith(("Rashi on ", "Tosafot on ", "Ein Yaakov"))
+            or (cat == "tanach" and overlap >= 0.85)
+        )
 
     if z_kind == "mishnah_tosefta":
         return cat in ("mishnah_tosefta", "bavli") or (cat == "tanach" and overlap >= 0.85)
@@ -298,7 +350,9 @@ def compatible_zone_for_ref(zone: dict[str, Any], sref: str, overlap: float = 0.
         return cat == "maharal" or (cat == "tanach" and overlap >= 0.85)
 
     if z_kind == "posek":
-        return cat in ("rishonim", "acharonim_chassidus") or sref.startswith(("Tur,", "Shulchan Arukh", "Mishneh Torah", "Sefer Mitzvot"))
+        return cat in ("rishonim", "acharonim_chassidus") or sref.startswith(
+            ("Tur,", "Shulchan Arukh", "Mishneh Torah", "Sefer Mitzvot")
+        )
 
     if z_kind == "tanach":
         return cat == "tanach"
@@ -309,7 +363,7 @@ def compatible_zone_for_ref(zone: dict[str, Any], sref: str, overlap: float = 0.
 
 def _strip_edge_tokens(tokens: list[dict[str, Any]], w_start: int, w_end: int) -> tuple[int, int]:
     """Ensure clean start/end token trimming without empty punctuation or whitespace."""
-    while w_start < w_end and not tokens[w_start]["cons"] and tokens[w_start]["raw"] not in ("\"", "'"):
+    while w_start < w_end and not tokens[w_start]["cons"] and tokens[w_start]["raw"] not in ('"', "'"):
         w_start += 1
     while w_end > w_start and not tokens[w_end]["cons"] and not tokens[w_end]["raw"].startswith(("וכו", "וגו")):
         w_end -= 1
@@ -399,7 +453,18 @@ def find_zone_constrained_anchor(
                 if not compatible_zone_for_ref(z, sref, overlap=score):
                     continue
                 # Slightly prefer zones whose cue matches the category explicitly
-                if z["cue_kind"] in ("rashi", "ramban", "tosafot", "rambam", "midrash", "yerushalmi", "bavli", "zohar", "maharal", "tanach"):
+                if z["cue_kind"] in (
+                    "rashi",
+                    "ramban",
+                    "tosafot",
+                    "rambam",
+                    "midrash",
+                    "yerushalmi",
+                    "bavli",
+                    "zohar",
+                    "maharal",
+                    "tanach",
+                ):
                     score += 0.04
                 if score > best_score:
                     best_score = score
@@ -432,13 +497,17 @@ def scan_fts_candidates_in_segment(
     (containing full 39-book Tanach + Bavli + Midrash + Zohar + Rishonim), returning
     merged word-span candidates `w: [start_w, end_w]`.
     """
-    wd = ProgressWatchdog("scan_fts_segment", total=len(zones), heartbeat_s=30.0, warn_item_s=10.0, max_item_s=max_segment_seconds, logger=log)
+    wd = ProgressWatchdog(
+        "scan_fts_segment",
+        total=len(zones),
+        heartbeat_s=30.0,
+        warn_item_s=10.0,
+        max_item_s=max_segment_seconds,
+        logger=log,
+    )
     wd.start_item(f"segment_{len(tokens)}toks")
     candidates_by_zone_ref: dict[tuple[int, str], dict[str, Any]] = {}
-    has_word_count = any(
-        row[1] == "word_count"
-        for row in conn.execute("PRAGMA table_info(segments)").fetchall()
-    )
+    has_word_count = any(row[1] == "word_count" for row in conn.execute("PRAGMA table_info(segments)").fetchall())
     fts_sql = (
         """
         SELECT s.sefaria_ref, s.he_ref, s.category, s.he_text

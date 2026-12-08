@@ -15,20 +15,72 @@ from pathlib import Path
 from typing import Any
 
 import sys
+
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 from smlib.io import atomic_write_json  # noqa: E402
+
 DATA_DIR = ROOT / "data" / "maamarim"
 OUT_PATH = ROOT / "local_db" / "vague_refs_inventory.json"
 
 DANGLING_ENDS = {
-    "אמר", "ואמר", "אמרו", "שאמר", "לאמר", "את", "ואת", "אל", "על", "כל", "של",
-    "כי", "אלא", "אם", "או", "לא", "ולא", "כדי", "שלא", "מה", "מי", "הוא", "היא",
-    "זה", "זו", "עם", "בין", "מן", "עד", "פן", "הרי", "רבי", "ורבי", "רב", "בן",
-    "ש", "ד", "ב", "ל", "כ", "מ", "ה", "ו", "הי", "שהי", "והי", "ולכך", "לכך",
-    "וכי", "ודוק", "עש", "וא", "וכ", "וכו", "וגו",
+    "אמר",
+    "ואמר",
+    "אמרו",
+    "שאמר",
+    "לאמר",
+    "את",
+    "ואת",
+    "אל",
+    "על",
+    "כל",
+    "של",
+    "כי",
+    "אלא",
+    "אם",
+    "או",
+    "לא",
+    "ולא",
+    "כדי",
+    "שלא",
+    "מה",
+    "מי",
+    "הוא",
+    "היא",
+    "זה",
+    "זו",
+    "עם",
+    "בין",
+    "מן",
+    "עד",
+    "פן",
+    "הרי",
+    "רבי",
+    "ורבי",
+    "רב",
+    "בן",
+    "ש",
+    "ד",
+    "ב",
+    "ל",
+    "כ",
+    "מ",
+    "ה",
+    "ו",
+    "הי",
+    "שהי",
+    "והי",
+    "ולכך",
+    "לכך",
+    "וכי",
+    "ודוק",
+    "עש",
+    "וא",
+    "וכ",
+    "וכו",
+    "וגו",
 }
 
 VAGUE_CUE_RE = re.compile(
@@ -52,9 +104,7 @@ LEAD_BACKTRACK_RE = re.compile(
     r"דאיתא|איתא|וכתב[וה]?|שפירשו|ופירשו|ש?דחקו)\s+$"
 )
 
-TRAILING_CUE_RE = re.compile(
-    r"^(?:\s+ז[\"״]ל|\s+עכת?[\"״]ד|\s+עכ[\"״]ל)*\s*(?:[,:\]\)]|אך\b)"
-)
+TRAILING_CUE_RE = re.compile(r"^(?:\s+ז[\"״]ל|\s+עכת?[\"״]ד|\s+עכ[\"״]ל)*\s*(?:[,:\]\)]|אך\b)")
 
 PRE_INTRO_ONLY_RE = re.compile(r"^\s*(?:ו?הדבר\s+ידוע|ו?עוד\s+הדבר\s+ידוע|כידוע)\s*$")
 
@@ -65,11 +115,11 @@ STOP_BREAK_RE = re.compile(
 
 
 def classify_cue_family(cue: str) -> str:
-    if any(x in cue for x in ("אר\"י", "אר״י", "אריז")):
+    if any(x in cue for x in ('אר"י', "אר״י", "אריז")):
         return "arizal_lurianic"
     if any(x in cue for x in ("חכמי האמת", "בעלי האמת", "חכמי הקבלה", "מקובלים")):
         return "kabbalah_chachmei_haemet"
-    if "ספרים" in cue or "ספה\"ק" in cue or "ספה״ק" in cue:
+    if "ספרים" in cue or 'ספה"ק' in cue or "ספה״ק" in cue:
         return "seforim_general"
     if any(x in cue for x in ("ראשונים", "אחרונים")):
         return "rishonim_acharonim"
@@ -164,7 +214,7 @@ def compute_clause_anchor(raw: str, cue_start: int, cue_end: int) -> tuple[int, 
         prev_clean = re.sub(r"[^\u05D0-\u05EA]", "", toks[-2]) if len(toks) >= 2 else ""
         if last_clean == "מה" and prev_clean in ("כח", "ה"):
             break
-        if last_clean in DANGLING_ENDS and last_clean not in ("ש", "ד") and last_tok not in ("ע\"ז", "ג\"כ"):
+        if last_clean in DANGLING_ENDS and last_clean not in ("ש", "ד") and last_tok not in ('ע"ז', 'ג"כ'):
             # Note: allow acronyms except וכו'/וגו'/עכ"ד/ע"ש
             if not any(q in last_tok for q in ('"', "״", "'", "׳")) or last_clean in ("וכו", "וגו"):
                 ce = cs + raw[cs:ce].rfind(last_tok)
@@ -176,7 +226,7 @@ def compute_clause_anchor(raw: str, cue_start: int, cue_end: int) -> tuple[int, 
     # Align cleanly to whole-token boundaries
     while cs > 0 and raw[cs - 1] not in " \t\n([,\"'":
         cs -= 1
-    while ce < len(raw) and raw[ce] not in " \t\n.,;:!?)]}\"":
+    while ce < len(raw) and raw[ce] not in ' \t\n.,;:!?)]}"':
         ce += 1
     while ce > cs and raw[ce - 1] in " \t\n,.;:-[":
         ce -= 1
@@ -186,8 +236,14 @@ def compute_clause_anchor(raw: str, cue_start: int, cue_end: int) -> tuple[int, 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Extract vague source attributions across Shem MiShmuel shards.")
-    ap.add_argument("--run-dir", default=None, help="Run directory (writes <run-dir>/vague_refs_inventory.json and scopes via deterministic_packets.json / range_plan.json)")
-    ap.add_argument("--sections", default=None, help="Optional comma-separated section_id filter (e.g. vayeshev,chanukah)")
+    ap.add_argument(
+        "--run-dir",
+        default=None,
+        help="Run directory (writes <run-dir>/vague_refs_inventory.json and scopes via deterministic_packets.json / range_plan.json)",
+    )
+    ap.add_argument(
+        "--sections", default=None, help="Optional comma-separated section_id filter (e.g. vayeshev,chanukah)"
+    )
     ap.add_argument("--out", default=None, help="Explicit output JSON path override")
     args = ap.parse_args()
 
@@ -204,7 +260,11 @@ def main() -> int:
         if det_p.exists():
             target_mids = {p["maamar_id"] for p in json.loads(det_p.read_text(encoding="utf-8")) if p.get("maamar_id")}
         elif plan_p.exists():
-            target_secs = {t["section_id"].lower() for t in json.loads(plan_p.read_text(encoding="utf-8")).get("targets", []) if t.get("section_id")}
+            target_secs = {
+                t["section_id"].lower()
+                for t in json.loads(plan_p.read_text(encoding="utf-8")).get("targets", [])
+                if t.get("section_id")
+            }
 
     shards = sorted(DATA_DIR.rglob("*.json"))
     scanned_shards = 0
@@ -253,31 +313,35 @@ def main() -> int:
                     None,
                 )
                 if matched_existing:
-                    already_resolved.append({"maamar_id": mid, "seg_index": s_idx, "cue": cue_txt, "existing": matched_existing})
+                    already_resolved.append(
+                        {"maamar_id": mid, "seg_index": s_idx, "cue": cue_txt, "existing": matched_existing}
+                    )
                     continue
 
                 fam = classify_cue_family(cue_txt)
                 family_counts[fam] += 1
                 ctx_s = max(0, min(cs, cue_s) - 45)
                 ctx_e = min(len(raw), max(ce + 60, cue_e + 180))
-                items.append({
-                    "vague_id": f"vag-{mid}-{s_idx:02d}-{len(items) + 1:03d}",
-                    "maamar_id": mid,
-                    "section_id": sec_id,
-                    "seg_index": s_idx,
-                    "shard_path": str(sf.relative_to(ROOT)).replace("\\", "/"),
-                    "cue": cue_txt,
-                    "cue_family": fam,
-                    "cue_char_start": cue_s,
-                    "cue_char_end": cue_e,
-                    "source_anchor": {
-                        "char_start": cs,
-                        "char_end": ce,
-                        "exact_text": exact,
-                    },
-                    "context_he": raw[ctx_s:ctx_e],
-                    "step_he": seg.get("step_he", ""),
-                })
+                items.append(
+                    {
+                        "vague_id": f"vag-{mid}-{s_idx:02d}-{len(items) + 1:03d}",
+                        "maamar_id": mid,
+                        "section_id": sec_id,
+                        "seg_index": s_idx,
+                        "shard_path": str(sf.relative_to(ROOT)).replace("\\", "/"),
+                        "cue": cue_txt,
+                        "cue_family": fam,
+                        "cue_char_start": cue_s,
+                        "cue_char_end": cue_e,
+                        "source_anchor": {
+                            "char_start": cs,
+                            "char_end": ce,
+                            "exact_text": exact,
+                        },
+                        "context_he": raw[ctx_s:ctx_e],
+                        "step_he": seg.get("step_he", ""),
+                    }
+                )
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
@@ -291,7 +355,9 @@ def main() -> int:
         "items": items,
     }
     atomic_write_json(out_path, payload)
-    print(f"Scanned {scanned_shards} shards: {raw_hits} vague cues -> {len(already_resolved)} already resolved, {len(items)} to resolve -> {out_path}")
+    print(
+        f"Scanned {scanned_shards} shards: {raw_hits} vague cues -> {len(already_resolved)} already resolved, {len(items)} to resolve -> {out_path}"
+    )
     print("By family:", dict(family_counts))
     return 0
 

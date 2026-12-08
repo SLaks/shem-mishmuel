@@ -220,6 +220,7 @@ def _stitch_adjacent_context(
         return combined[:sent_end].strip()
     return _trim_at_word_boundary(combined, max_chars)
 
+
 VALID_STREAMS = set(STREAM_LABELS_HE.keys())
 
 BUCKET_FOR_STREAM: dict[str, str] = {
@@ -240,10 +241,47 @@ SELF_REF_RE = re.compile(
     r"כמ[\"״]ש\s+ב|איתא\s+בספרינו)\s+ב?(?:פרשת|פ[\"׳]|מאמר|סדר|יום|חג|שבת)?\s*([^\.,;:\n]{3,28})"
 )
 STOPWORDS = czm.STOPWORDS_HE | {
-    "זה", "זאת", "אלו", "אלה", "הוא", "היא", "הם", "הן", "כי", "אשר", "גם", "כל",
-    "רק", "עוד", "לא", "אין", "יש", "כן", "או", "אם", "על", "אל", "מן", "עם",
-    "הנה", "נראה", "לומר", "כמו", "שנאמר", "כתיב", "איתא", "דאיתא", "בגמרא",
-    "במדרש", "ענין", "להבין", "מבואר", "פירוש", "היינו", "דכתיב", "ובזה",
+    "זה",
+    "זאת",
+    "אלו",
+    "אלה",
+    "הוא",
+    "היא",
+    "הם",
+    "הן",
+    "כי",
+    "אשר",
+    "גם",
+    "כל",
+    "רק",
+    "עוד",
+    "לא",
+    "אין",
+    "יש",
+    "כן",
+    "או",
+    "אם",
+    "על",
+    "אל",
+    "מן",
+    "עם",
+    "הנה",
+    "נראה",
+    "לומר",
+    "כמו",
+    "שנאמר",
+    "כתיב",
+    "איתא",
+    "דאיתא",
+    "בגמרא",
+    "במדרש",
+    "ענין",
+    "להבין",
+    "מבואר",
+    "פירוש",
+    "היינו",
+    "דכתיב",
+    "ובזה",
 }
 
 
@@ -326,7 +364,9 @@ def normalize_source_provider(raw: str | None) -> str:
 
 
 def he_stem_tokens(text: str) -> set[str]:
-    raw_toks = re.findall(r"[\u05D0-\u05EA]{3,}", hn.expand_search_abbreviations(strip_nikud(text or ""), include_aramaic=False))
+    raw_toks = re.findall(
+        r"[\u05D0-\u05EA]{3,}", hn.expand_search_abbreviations(strip_nikud(text or ""), include_aramaic=False)
+    )
     base = {w for w in raw_toks if w not in STOPWORDS}
     stemmed = set(hn.tokenize_hebrew(text, expand_abbr=True, stem=True, skeleton=False, drop_stopwords=True, min_len=3))
     return base | stemmed
@@ -351,7 +391,11 @@ def fts_escape_query(tokens: list[str]) -> str:
 
 def work_family_key_for(stream: str, sefer_he: str, ref_key: str) -> str:
     """Group multiple chapters/volumes of the same sefer via canonical work keys."""
-    return wm.canonical_work_key(sefer_he or ref_key, stream=stream) if not ref_key.startswith("Shem MiShmuel") else wm.canonical_work_key(ref_key, stream=stream)
+    return (
+        wm.canonical_work_key(sefer_he or ref_key, stream=stream)
+        if not ref_key.startswith("Shem MiShmuel")
+        else wm.canonical_work_key(ref_key, stream=stream)
+    )
 
 
 def get_candidate_registry_meta(
@@ -369,13 +413,7 @@ def get_candidate_registry_meta(
     court_id = ent.court_id if ent else None
     register = ent.register if ent else reg.get_register(source_table, ref_key, work_he=work_he, category=category)
     reliability = ent.reliability if ent else "primary"
-    is_excl = bool(
-        ent
-        and (
-            ent.is_circular()
-            or ent.is_post_1926_or_copyrighted()
-        )
-    )
+    is_excl = bool(ent and (ent.is_circular() or ent.is_post_1926_or_copyrighted()))
     return court_id, register, reliability, is_excl
 
 
@@ -404,31 +442,69 @@ def classify_candidate(
             auth_resolved = ent.author_he
             clean_bk = ent.sefer_he or re.sub(r"\s*חלק\s+[א-ת]\s*$", "", w).strip() or w
             lbl = STREAM_LABELS_HE[st]
-            return clean_bk, author_he or auth_resolved, st, lbl, BUCKET_FOR_STREAM[st], work_family_key_for(st, clean_bk, ref_key)
+            return (
+                clean_bk,
+                author_he or auth_resolved,
+                st,
+                lbl,
+                BUCKET_FOR_STREAM[st],
+                work_family_key_for(st, clean_bk, ref_key),
+            )
 
         mapped: tuple[str, str]
         if any(k in w for k in ("אבני נזר", "אגלי טל")):
             mapped = ("sochatchov_avnei_nezer", "רבי אברהם בורנשטיין מסוכטשוב")
-        elif any(k in w for k in ("חידושי הרי\"ם", "חידושי הרים", "שפת אמת", "קול שמחה", "אמת ואמונה")):
+        elif any(k in w for k in ('חידושי הרי"ם', "חידושי הרים", "שפת אמת", "קול שמחה", "אמת ואמונה")):
             mapped = ("kotzk_gur_peshischa", "בית קוצק, פשיסחא וגור")
-        elif any(k in w for k in ("פרי צדיק", "מי השילוח", "צדקת הצדיק", "סוד ישרים", "עבודת ישראל", "רסיסי לילה", "דובר צדק", "מחשבות חרוץ")):
+        elif any(
+            k in w
+            for k in (
+                "פרי צדיק",
+                "מי השילוח",
+                "צדקת הצדיק",
+                "סוד ישרים",
+                "עבודת ישראל",
+                "רסיסי לילה",
+                "דובר צדק",
+                "מחשבות חרוץ",
+            )
+        ):
             mapped = ("izhbitz_radzin_lublin", "איזביצה, ראדזין ולובלין")
-        elif any(k in w for k in ("נועם אלימלך", "דגל מחנה אפרים", "מאור ושמש", "תפארת שלמה", "פרי הארץ", "מגן אבות", "בת עין", "ליקוטי הלכות")):
+        elif any(
+            k in w
+            for k in (
+                "נועם אלימלך",
+                "דגל מחנה אפרים",
+                "מאור ושמש",
+                "תפארת שלמה",
+                "פרי הארץ",
+                "מגן אבות",
+                "בת עין",
+                "ליקוטי הלכות",
+            )
+        ):
             mapped = ("classic_chassidus", author_he or "גדולי החסידות")
-        elif any(k in w for k in ("מהר\"ל", "גבורות", "נצח ישראל", "נתיבות עולם")):
-            mapped = ("maharal", "מהר\"ל מפראג")
+        elif any(k in w for k in ('מהר"ל', "גבורות", "נצח ישראל", "נתיבות עולם")):
+            mapped = ("maharal", 'מהר"ל מפראג')
         elif any(k in w for k in ("נפש החיים", "חובות הלבבות", "מסילת ישרים", "כוזרי")):
             mapped = ("mussar_machshavah", author_he or "בעלי המוסר והמחשבה")
         elif any(k in w for k in ("שאגת אריה", "העיטור", "יראים", "מנחת חינוך", "תוספות")):
             mapped = ("lomdus_halacha", author_he or "רבותינו הראשונים והאחרונים")
-        elif any(k in w for k in ("מהרש\"א", "עיון יעקב")):
+        elif any(k in w for k in ('מהרש"א', "עיון יעקב")):
             mapped = ("parshanut_aggadah", author_he or "מפרשי המקרא והאגדתא")
         else:
             mapped = ("kabbalah_rishonim", author_he or "קבלה וראשונים")
         st, auth_resolved = mapped
         lbl = STREAM_LABELS_HE[st]
         clean_bk = re.sub(r"\s*חלק\s+[א-ת]\s*$", "", w).strip() or w
-        return clean_bk, author_he or auth_resolved, st, lbl, BUCKET_FOR_STREAM[st], work_family_key_for(st, clean_bk, ref_key)
+        return (
+            clean_bk,
+            author_he or auth_resolved,
+            st,
+            lbl,
+            BUCKET_FOR_STREAM[st],
+            work_family_key_for(st, clean_bk, ref_key),
+        )
 
     st, lbl, bk_he, auth_res, _cat = epc.classify_stream(ref_key, work_or_book_he, category)
     if st not in VALID_STREAMS:
@@ -450,11 +526,13 @@ def load_assembled_shard_index() -> tuple[dict[str, list[dict[str, Any]]], dict[
             m = re.search(r":(\d+)$", s.get("sefaria_segment_ref", ""))
             if m:
                 seg_nums.append(int(m.group(1)))
-        by_ch[ch_ref].append({
-            "maamar_id": d["maamar_id"],
-            "start_seg": min(seg_nums) if seg_nums else 1,
-            "end_seg": max(seg_nums) if seg_nums else 999,
-        })
+        by_ch[ch_ref].append(
+            {
+                "maamar_id": d["maamar_id"],
+                "start_seg": min(seg_nums) if seg_nums else 1,
+                "end_seg": max(seg_nums) if seg_nums else 999,
+            }
+        )
     return by_ch, {}
 
 
@@ -474,9 +552,7 @@ for _sec_id, _v, _st, _o, _title_he, _aliases in NODE_CATALOG.values():
     if len(_clean_t) >= 3:
         _ALIAS_TO_SEC.append((_clean_t, _sec_id))
     _ALIAS_TO_SEC.extend(
-        (_al, _sec_id)
-        for _al in _aliases
-        if any("\u05D0" <= _c <= "\u05EA" for _c in _al) and len(_al) >= 3
+        (_al, _sec_id) for _al in _aliases if any("\u05d0" <= _c <= "\u05ea" for _c in _al) and len(_al) >= 3
     )
 
 
@@ -529,7 +605,8 @@ def build_unit_profile(unit: dict[str, Any], max_toks: int = 16) -> dict[str, An
     q_global = " ".join(filter(None, [hdr, summ, kushyos, yesod, " ".join(steps_all), " ".join(raws_all)]))[:1500]
     q_kushya = " ".join(filter(None, [hdr, kushyos, yesod, " ".join(steps_all[:3])]))[:900]
     tok_freq = Counter(
-        w for w in re.findall(r"[\u05D0-\u05EA]{3,}", rtr.expand_unambiguous_acronyms_for_search(strip_nikud(q_global)))
+        w
+        for w in re.findall(r"[\u05D0-\u05EA]{3,}", rtr.expand_unambiguous_acronyms_for_search(strip_nikud(q_global)))
         if w not in STOPWORDS
     )
     top_terms = [w for w, _ in tok_freq.most_common(max_toks)]
@@ -584,11 +661,7 @@ def build_unit_profile(unit: dict[str, Any], max_toks: int = 16) -> dict[str, An
             first_body_raw = s_raw
             break
     opening_text_he = " ".join(filter(None, [oa_disp, first_body_raw[:150]])).strip()
-    unit_segment_refs = {
-        s.get("sefaria_segment_ref", "").strip()
-        for s in segs
-        if s.get("sefaria_segment_ref")
-    }
+    unit_segment_refs = {s.get("sefaria_segment_ref", "").strip() for s in segs if s.get("sefaria_segment_ref")}
 
     # Existing verified parallel refs & source chapter exclusion
     existing_par_refs = {p.get("sefaria_ref", "") for p in unit.get("parallels", []) if p.get("sefaria_ref")}
@@ -631,7 +704,9 @@ def build_unit_profile(unit: dict[str, Any], max_toks: int = 16) -> dict[str, An
     }
 
 
-def _fetch_row_by_ref(con: sqlite3.Connection, source_table: str, ref_key: str) -> tuple[str, str, str, str, str, str, str] | None:
+def _fetch_row_by_ref(
+    con: sqlite3.Connection, source_table: str, ref_key: str
+) -> tuple[str, str, str, str, str, str, str] | None:
     """Return `(source_url, work_he, author_he, category, stream, he_text, he_ref)`."""
     if source_table == "segments":
         row = con.execute(
@@ -762,9 +837,20 @@ def _score_kushya_parshanut_channel(
 ) -> None:
     parsha_prefixes: list[str] = []
     for ch_ref in sorted(prof["cited_tanach"])[:4]:
-        parsha_prefixes.extend(f"{pref}{ch_ref}" for pref in ("Or HaChaim on ", "Kli Yakar on ", "Ramban on ", "Sforno on ", "Haamek Davar on "))
+        parsha_prefixes.extend(
+            f"{pref}{ch_ref}"
+            for pref in ("Or HaChaim on ", "Kli Yakar on ", "Ramban on ", "Sforno on ", "Haamek Davar on ")
+        )
     for daf in sorted(prof["cited_dapim"])[:4]:
-        parsha_prefixes.extend(f"{pref}{daf}" for pref in ("Chidushei Aggadot on ", "Chidushei Halachot on ", "Chidushei Agadot on ", "Chiddushei Agadot on "))
+        parsha_prefixes.extend(
+            f"{pref}{daf}"
+            for pref in (
+                "Chidushei Aggadot on ",
+                "Chidushei Halachot on ",
+                "Chidushei Agadot on ",
+                "Chiddushei Agadot on ",
+            )
+        )
     sec_nodes = _SEC_ID_TO_NODE_NAMES.get(unit.get("section_id", ""), [])
     for nn in sec_nodes[:2]:
         parsha_prefixes.extend(
@@ -781,7 +867,7 @@ def _score_kushya_parshanut_channel(
 
     parsha_rows_seen: set[str] = set()
     for pat in parsha_prefixes:
-        for (sref, he_text) in con.execute(
+        for sref, he_text in con.execute(
             "SELECT sefaria_ref, he_text FROM segments WHERE sefaria_ref >= ? AND sefaria_ref < ? AND word_count >= 16 LIMIT 12",
             (pat, pat + "\uffff"),
         ):
@@ -856,7 +942,9 @@ def _score_beit_abba_and_bm25_channel(
         ).fetchall()
         ext_rank = 0
         for eref, prov, whe, ahe, cat, _rsc in ext_hits:
-            _sefer, _auth, estrm, _lbl, _bkt, _wf = classify_candidate("external_segments", eref, whe or "", ahe or "", cat or "")
+            _sefer, _auth, estrm, _lbl, _bkt, _wf = classify_candidate(
+                "external_segments", eref, whe or "", ahe or "", cat or ""
+            )
             if ext_stream_counts[estrm] >= ext_per_stream_limit:
                 continue
             ext_stream_counts[estrm] += 1
@@ -935,7 +1023,12 @@ def _score_opening_anchor_channel(
                         continue
                     ov = jaccard_tokens(prof.get("opening_tokens", set()), he_stem_tokens(he_txt))
                     if ov >= 0.04:
-                        add_score("segments", sref, "opening_anchor", cfg.opening_anchor_weight + (1.2 / (20 + idx_s)) * 18.0 + ov * 14.0)
+                        add_score(
+                            "segments",
+                            sref,
+                            "opening_anchor",
+                            cfg.opening_anchor_weight + (1.2 / (20 + idx_s)) * 18.0 + ov * 14.0,
+                        )
             except sqlite3.OperationalError:
                 pass
             try:
@@ -958,7 +1051,12 @@ def _score_opening_anchor_channel(
                         continue
                     ov = jaccard_tokens(prof.get("opening_tokens", set()), he_stem_tokens(he_txt))
                     if ov >= 0.04:
-                        add_score("external_segments", eref, "opening_anchor", cfg.opening_anchor_weight + (1.2 / (20 + idx_e)) * 18.0 + ov * 14.0)
+                        add_score(
+                            "external_segments",
+                            eref,
+                            "opening_anchor",
+                            cfg.opening_anchor_weight + (1.2 / (20 + idx_e)) * 18.0 + ov * 14.0,
+                        )
             except sqlite3.OperationalError:
                 pass
 
@@ -1086,7 +1184,12 @@ def _score_halacha_bridge_channel(
                 continue
             ov = jaccard_tokens(hal_ov_set, he_stem_tokens(he_txt))
             if ov >= 0.02:
-                add_score("external_segments", eref, "halacha_bridge", cfg.halacha_bridge_weight + (1.2 / (20 + r_i)) * 18.0 + ov * 12.0)
+                add_score(
+                    "external_segments",
+                    eref,
+                    "halacha_bridge",
+                    cfg.halacha_bridge_weight + (1.2 / (20 + r_i)) * 18.0 + ov * 12.0,
+                )
     except sqlite3.OperationalError:
         pass
     try:
@@ -1107,7 +1210,12 @@ def _score_halacha_bridge_channel(
                 continue
             ov = jaccard_tokens(hal_ov_set, he_stem_tokens(he_txt))
             if ov >= 0.02:
-                add_score("segments", sref, "halacha_bridge", cfg.halacha_bridge_weight + (1.2 / (20 + r_i)) * 16.0 + ov * 12.0)
+                add_score(
+                    "segments",
+                    sref,
+                    "halacha_bridge",
+                    cfg.halacha_bridge_weight + (1.2 / (20 + r_i)) * 16.0 + ov * 12.0,
+                )
     except sqlite3.OperationalError:
         pass
 
@@ -1146,7 +1254,12 @@ def _score_topic_graph_channel(
         for r_i, (sref, n_t) in enumerate(target_rows, 1):
             if sref in excluded_refs:
                 continue
-            add_score("segments", sref, "topic_graph", cfg.topic_graph_weight + min(2.0, float(n_t) * 0.5) + (1.0 / (25 + r_i)) * 10.0)
+            add_score(
+                "segments",
+                sref,
+                "topic_graph",
+                cfg.topic_graph_weight + min(2.0, float(n_t) * 0.5) + (1.0 / (25 + r_i)) * 10.0,
+            )
     except sqlite3.OperationalError:
         pass
 
@@ -1158,7 +1271,11 @@ def _score_dense_e5_channel(
     cfg: RetrievalConfig,
     dense_min_hybrid_raw: float | None = None,
 ) -> None:
-    min_thresh = 0.35 if centroids_active else (dense_min_hybrid_raw if dense_min_hybrid_raw is not None else cfg.dense_min_hybrid_raw)
+    min_thresh = (
+        0.35
+        if centroids_active
+        else (dense_min_hybrid_raw if dense_min_hybrid_raw is not None else cfg.dense_min_hybrid_raw)
+    )
     for r_i, (cos_sc, stbl, rkey, _strm, _wk) in enumerate(dense_ext_rows, 1):
         rrf_pts = (1.6 / (45 + r_i)) * cfg.dense_e5_weight + max(0.0, cos_sc - min_thresh) * 8.0
         add_score(stbl, rkey, "dense_e5", rrf_pts, dense_cos=cos_sc)
@@ -1180,7 +1297,11 @@ def _score_intra_sm_channel(
     if not has_sm_table:
         return
     mid = prof["maamar_id"]
-    min_thresh = 0.35 if centroids_active else (dense_min_hybrid_raw if dense_min_hybrid_raw is not None else cfg.dense_min_hybrid_raw)
+    min_thresh = (
+        0.35
+        if centroids_active
+        else (dense_min_hybrid_raw if dense_min_hybrid_raw is not None else cfg.dense_min_hybrid_raw)
+    )
     for r_i, (cos_sc, _stbl, uref, _strm, _wk) in enumerate(dense_sm_rows, 1):
         add_score(
             "shem_mishmuel_corpus",
@@ -1287,11 +1408,15 @@ def _apply_prefilter_and_enrich(
         key=lambda kv: (-round(kv[1]["score"], 4), _prov_rank_for_key(kv[0][0], kv[0][1]), kv[0][1]),
     )[: cfg.raw_candidate_cap]
 
-    dense_min_solo = cfg.dense_min_solo_centroids if centroids_active else (
-        calibrated_solo_min if calibrated_solo_min is not None else cfg.dense_min_solo_raw
+    dense_min_solo = (
+        cfg.dense_min_solo_centroids
+        if centroids_active
+        else (calibrated_solo_min if calibrated_solo_min is not None else cfg.dense_min_solo_raw)
     )
-    dense_min_hybrid = cfg.dense_min_hybrid_centroids if centroids_active else (
-        calibrated_hybrid_min if calibrated_hybrid_min is not None else cfg.dense_min_hybrid_raw
+    dense_min_hybrid = (
+        cfg.dense_min_hybrid_centroids
+        if centroids_active
+        else (calibrated_hybrid_min if calibrated_hybrid_min is not None else cfg.dense_min_hybrid_raw)
     )
 
     prefilter_pairs = [
@@ -1386,9 +1511,7 @@ def _apply_prefilter_and_enrich(
         if cand_register == "aramaic":
             q_ar = prof.get("aramaic_tokens") or {czm.aramaic_stem_norm(t) for t in prof["full_tokens"]}
             c_ar = {
-                czm.aramaic_stem_norm(w)
-                for w in czm.norm_cons(excerpt).split()
-                if len(w) >= 3 and w not in STOPWORDS
+                czm.aramaic_stem_norm(w) for w in czm.norm_cons(excerpt).split() if len(w) >= 3 and w not in STOPWORDS
             }
             ar_inter = q_ar & c_ar
             ar_idf_ov = sum(stem_idf.get(t, 2.2) for t in ar_inter)
@@ -1406,16 +1529,17 @@ def _apply_prefilter_and_enrich(
             s_dense_solo = dense_min_solo
         max_anchor_iaf = float(meta.get("max_anchor_iaf") or 0.0)
         median_anchor_iaf = float(prof.get("median_anchor_iaf") or 2.5)
-        cross_reg_exempt = (
-            max_anchor_iaf > median_anchor_iaf
-            and d_cos >= (cfg.cross_register_dense_min if centroids_active else dense_min_hybrid)
+        cross_reg_exempt = max_anchor_iaf > median_anchor_iaf and d_cos >= (
+            cfg.cross_register_dense_min if centroids_active else dense_min_hybrid
         )
 
         keep_cand = True
         if strict_prefilter and not cross_reg_exempt:
             if chans & ANCHOR_CHANNELS:
-                if chans == {"cocite_iaf"} and meta["score"] < 7.0 and (
-                    idf_ov < cfg.prefilter_cocite_idf_min or idf_ratio < cfg.prefilter_cocite_ratio_min
+                if (
+                    chans == {"cocite_iaf"}
+                    and meta["score"] < 7.0
+                    and (idf_ov < cfg.prefilter_cocite_idf_min or idf_ratio < cfg.prefilter_cocite_ratio_min)
                 ):
                     keep_cand = False
             elif {"intra_sm_bm25", "intra_sm_dense"} <= chans:
@@ -1423,11 +1547,7 @@ def _apply_prefilter_and_enrich(
                     not emb_ready or (stbl, rkey) not in embedded_keys or d_cos >= dense_min_hybrid
                 )
             elif emb_ready and (d_cos > 0.0 or (stbl, rkey) in embedded_keys):
-                keep_cand = (
-                    (d_cos >= s_dense_solo)
-                    and (idf_ov >= s_idf_min)
-                    and (idf_ratio >= s_ratio_min)
-                )
+                keep_cand = (d_cos >= s_dense_solo) and (idf_ov >= s_idf_min) and (idf_ratio >= s_ratio_min)
             else:
                 keep_cand = (idf_ov >= min(cfg.prefilter_fallback_idf_min, s_idf_min)) and (
                     idf_ratio >= min(cfg.prefilter_fallback_ratio_min, s_ratio_min)
@@ -1439,7 +1559,9 @@ def _apply_prefilter_and_enrich(
         kept_cnt += 1
 
         eff_base_score = float(meta["score"])
-        s_ancs = [str(a).strip() for a in (meta.get("shared_anchors") or meta.get("cocite_anchors") or []) if str(a).strip()]
+        s_ancs = [
+            str(a).strip() for a in (meta.get("shared_anchors") or meta.get("cocite_anchors") or []) if str(a).strip()
+        ]
         if noisy_anchors and s_ancs and all(a in noisy_anchors for a in s_ancs):
             eff_base_score = round(eff_base_score * 0.25, 4)
 
@@ -1641,7 +1763,9 @@ def _retrieve_candidates_with_con(
     use_learning: bool = True,
 ) -> tuple[dict[str, list[dict[str, Any]]], list[dict[str, Any]]]:
     con.row_factory = None
-    has_sm_table = bool(con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='shem_mishmuel_corpus'").fetchone())
+    has_sm_table = bool(
+        con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='shem_mishmuel_corpus'").fetchone()
+    )
 
     cocite_anchor_df: dict[str, int] = dict(
         con.execute("SELECT anchor_ref, COUNT(*) FROM cocitations GROUP BY anchor_ref").fetchall()
@@ -1669,10 +1793,16 @@ def _retrieve_candidates_with_con(
         con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='stream_centroids'").fetchone()
         and con.execute("SELECT COUNT(*) FROM stream_centroids").fetchone()[0] > 0
     )
-    has_ext_meta = bool(con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments_meta'").fetchone())
-    has_ext_cocite = bool(con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_cocitations'").fetchone())
+    has_ext_meta = bool(
+        con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments_meta'").fetchone()
+    )
+    has_ext_cocite = bool(
+        con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_cocitations'").fetchone()
+    )
     if require_embeddings and not emb_ready:
-        raise RuntimeError("--require-embeddings set, but `passage_embeddings` is empty. Run `python scripts/semantic_embeddings.py --build` first.")
+        raise RuntimeError(
+            "--require-embeddings set, but `passage_embeddings` is empty. Run `python scripts/semantic_embeddings.py --build` first."
+        )
 
     calibrated_hybrid_min: float | None = None
     calibrated_solo_min: float | None = None
@@ -1688,7 +1818,11 @@ def _retrieve_candidates_with_con(
     eff_lrn_path = (
         Path(learning_path)
         if learning_path is not None
-        else (DEFAULT_LEARNING_PATH if Path(DB_PATH).resolve() == (ROOT / "local_db" / "sefaria.sqlite").resolve() else None)
+        else (
+            DEFAULT_LEARNING_PATH
+            if Path(DB_PATH).resolve() == (ROOT / "local_db" / "sefaria.sqlite").resolve()
+            else None
+        )
     )
     if use_learning and eff_lrn_path is not None and eff_lrn_path.exists():
         _p_lrn = AdaptiveLearningStore.load(eff_lrn_path)
@@ -1704,9 +1838,7 @@ def _retrieve_candidates_with_con(
     if emb_ready and profiles:
         if emb_cfg is None:
             emb_cfg = se.get_db_embedding_config(con)
-        embedded_keys = {
-            (r[0], r[1]) for r in con.execute("SELECT source_table, ref_key FROM passage_embeddings")
-        }
+        embedded_keys = {(r[0], r[1]) for r in con.execute("SELECT source_table, ref_key FROM passage_embeddings")}
         q_full_vecs = se.encode_queries([p["q_global"] for p in profiles], config=emb_cfg, prompt_kind="parallels")
         q_thesis_vecs = se.encode_queries([p["q_kushya"] for p in profiles], config=emb_cfg, prompt_kind="parallels")
         excl_per_q = [p["cited_refs"] | p["existing_par_refs"] for p in profiles]
@@ -1764,12 +1896,13 @@ def _retrieve_candidates_with_con(
             if not rkey or rkey in _excl_refs or hrr.is_non_classical_ref(rkey):
                 return
             if stbl != "shem_mishmuel_corpus" and (
-                reg.is_circular(rkey, source_table=stbl)
-                or reg.is_post_1926_or_copyrighted(rkey, source_table=stbl)
+                reg.is_circular(rkey, source_table=stbl) or reg.is_post_1926_or_copyrighted(rkey, source_table=stbl)
             ):
                 return
-            if stbl == "shem_mishmuel_corpus" and _prof["own_ch_ref"] and (
-                rkey.startswith(_prof["own_ch_ref"] + ":") or rkey == _prof["own_ch_ref"]
+            if (
+                stbl == "shem_mishmuel_corpus"
+                and _prof["own_ch_ref"]
+                and (rkey.startswith(_prof["own_ch_ref"] + ":") or rkey == _prof["own_ch_ref"])
             ):
                 return
             ent = _pool.setdefault(
@@ -1798,20 +1931,43 @@ def _retrieve_candidates_with_con(
                 ent["self_ref_cue_he"] = self_ref_cue
 
         fts_q = fts_escape_query(prof["top_terms"])
-        unit_plain_all = strip_nikud(" ".join((s.get("source_raw") or s.get("raw") or "") for s in unit.get("segments", [])))
+        unit_plain_all = strip_nikud(
+            " ".join((s.get("source_raw") or s.get("raw") or "") for s in unit.get("segments", []))
+        )
 
         _score_cocitation_channel(
-            con, _add_score, expanded_cites, excluded_refs, cocite_anchor_df, total_cocite_anchors, has_ext_cocite, has_ext_meta, cfg
+            con,
+            _add_score,
+            expanded_cites,
+            excluded_refs,
+            cocite_anchor_df,
+            total_cocite_anchors,
+            has_ext_cocite,
+            has_ext_meta,
+            cfg,
         )
         _score_kushya_parshanut_channel(con, _add_score, prof, unit, excluded_refs, cfg)
         _score_opening_anchor_channel(con, _add_score, prof, excluded_refs, has_ext_meta, cfg)
-        _score_calendar_anchored_channel(con, _add_score, prof, unit, excluded_refs, has_ext_meta, cfg, cal_cache=cal_cache)
+        _score_calendar_anchored_channel(
+            con, _add_score, prof, unit, excluded_refs, has_ext_meta, cfg, cal_cache=cal_cache
+        )
         _score_halacha_bridge_channel(con, _add_score, prof, excluded_refs, has_ext_meta, cfg)
         _score_topic_graph_channel(con, _add_score, prof, excluded_refs, cfg)
         _score_beit_abba_and_bm25_channel(con, _add_score, fts_q, unit_plain_all, has_ext_meta, cfg)
-        _score_dense_e5_channel(_add_score, dense_ext_results[idx], centroids_active, cfg, dense_min_hybrid_raw=calibrated_hybrid_min)
+        _score_dense_e5_channel(
+            _add_score, dense_ext_results[idx], centroids_active, cfg, dense_min_hybrid_raw=calibrated_hybrid_min
+        )
         _score_intra_sm_channel(
-            con, _add_score, prof, unit, unit_plain_all, fts_q, dense_sm_results[idx], has_sm_table, centroids_active, cfg,
+            con,
+            _add_score,
+            prof,
+            unit,
+            unit_plain_all,
+            fts_q,
+            dense_sm_results[idx],
+            has_sm_table,
+            centroids_active,
+            cfg,
             dense_min_hybrid_raw=calibrated_hybrid_min,
         )
 
@@ -1973,13 +2129,18 @@ def cmd_retrieve(
     atomic_write_json(run_dir / "candidates.json", cands_by_mid)
     tot = sum(len(v) for v in cands_by_mid.values())
     stream_cov = Counter(c["intellectual_stream"] for v in cands_by_mid.values() for c in v)
-    print(f"Retrieved {tot} candidate parallels across {len(cands_by_mid)} maamarim -> {run_dir / 'candidates.json'}", flush=True)
+    print(
+        f"Retrieved {tot} candidate parallels across {len(cands_by_mid)} maamarim -> {run_dir / 'candidates.json'}",
+        flush=True,
+    )
     for st, cnt in stream_cov.most_common():
         print(f"  {st}: {cnt}")
 
     if sparse_items:
         nb = _write_compact_batches(sparse_items, run_dir / "propose_batches", "pbatch", MAX_PROPOSE_BATCH_BYTES)
-        print(f"Emitted {nb} Channel-6 propose batch(es) for {len(sparse_items)} sparse maamarim -> {run_dir / 'propose_batches'}")
+        print(
+            f"Emitted {nb} Channel-6 propose batch(es) for {len(sparse_items)} sparse maamarim -> {run_dir / 'propose_batches'}"
+        )
     return 0
 
 
@@ -2021,17 +2182,28 @@ def cmd_ground_proposals(run_dir: Path, fetch_proposed: bool = False) -> int:
                     matched_row: tuple[str, str] | None = None  # (source_table, ref_key)
                     # 1. Exact ref lookup in segments / shem_mishmuel_corpus
                     if pref_ref and pref_ref not in seen_refs and not hrr.is_non_classical_ref(pref_ref):
-                        r1 = con.execute("SELECT sefaria_ref FROM segments WHERE sefaria_ref = ? AND word_count >= 14", (pref_ref,)).fetchone()
+                        r1 = con.execute(
+                            "SELECT sefaria_ref FROM segments WHERE sefaria_ref = ? AND word_count >= 14", (pref_ref,)
+                        ).fetchone()
                         if r1:
                             matched_row = ("segments", r1[0])
                         else:
-                            r2 = con.execute("SELECT unit_ref FROM shem_mishmuel_corpus WHERE unit_ref = ?", (pref_ref,)).fetchone()
+                            r2 = con.execute(
+                                "SELECT unit_ref FROM shem_mishmuel_corpus WHERE unit_ref = ?", (pref_ref,)
+                            ).fetchone()
                             if r2:
                                 matched_row = ("shem_mishmuel_corpus", r2[0])
                             elif fetch_proposed:
                                 enc = urllib.parse.quote(pref_ref.replace(" ", "_").replace(":", "."))
-                                st, td = epc.http_get_json(f"https://www.sefaria.org/api/texts/{enc}?commentary=0&context=0&pad=0")
-                                if st == 200 and isinstance(td, dict) and not td.get("error") and epc.verify_sefaria_title_match(pref_ref, td):
+                                st, td = epc.http_get_json(
+                                    f"https://www.sefaria.org/api/texts/{enc}?commentary=0&context=0&pad=0"
+                                )
+                                if (
+                                    st == 200
+                                    and isinstance(td, dict)
+                                    and not td.get("error")
+                                    and epc.verify_sefaria_title_match(pref_ref, td)
+                                ):
                                     txt = epc.clean_he(join_jagged_text(td.get("he")))
                                     if epc.upsert_segment_row(con, existing_seg_refs, existing_fts_refs, pref_ref, txt):
                                         matched_row = ("segments", pref_ref)
@@ -2047,7 +2219,11 @@ def cmd_ground_proposals(run_dir: Path, fetch_proposed: bool = False) -> int:
                                 (fq,),
                             ).fetchall()
                             for sref, bk in rows:
-                                if sref not in seen_refs and (not work_hint or strip_nikud(work_hint) in strip_nikud(bk) or work_hint.lower() in sref.lower()):
+                                if sref not in seen_refs and (
+                                    not work_hint
+                                    or strip_nikud(work_hint) in strip_nikud(bk)
+                                    or work_hint.lower() in sref.lower()
+                                ):
                                     matched_row = ("segments", sref)
                                     break
 
@@ -2093,30 +2269,32 @@ def cmd_ground_proposals(run_dir: Path, fetch_proposed: bool = False) -> int:
 
                     excerpt = vae.center_excerpt(epc.clean_he(he_text), prof["q_global"], max_len=540)
                     cid = f"cand-prop-{grounded_added + 1:04d}"
-                    cur_list.append({
-                        "cand_id": cid,
-                        "source_table": stbl,
-                        "sefaria_ref": rkey,
-                        "sefaria_url": s_url,
-                        "source_url": ext_url,
-                        "target_maamar_id": t_mid,
-                        "source_provider": prov,
-                        "source_license": lic.get("source_license", "See Source Edition"),
-                        "source_license_url": lic.get("source_license_url", ""),
-                        "source_version_title": lic.get("source_version_title", ""),
-                        "source_version_url": lic.get("source_version_url", ""),
-                        "sefer_he": sefer_he,
-                        "author_he": auth_res,
-                        "intellectual_stream": stream,
-                        "stream_label_he": stream_lbl,
-                        "bucket": bucket,
-                        "work_family_key": w_fam,
-                        "display_ref_he": disp_he,
-                        "target_excerpt_he": excerpt,
-                        "seg_index": 2 if len(unit["segments"]) > 1 else 1,
-                        "base_score": 2.0,
-                        "channels": ["propose_grounded"],
-                    })
+                    cur_list.append(
+                        {
+                            "cand_id": cid,
+                            "source_table": stbl,
+                            "sefaria_ref": rkey,
+                            "sefaria_url": s_url,
+                            "source_url": ext_url,
+                            "target_maamar_id": t_mid,
+                            "source_provider": prov,
+                            "source_license": lic.get("source_license", "See Source Edition"),
+                            "source_license_url": lic.get("source_license_url", ""),
+                            "source_version_title": lic.get("source_version_title", ""),
+                            "source_version_url": lic.get("source_version_url", ""),
+                            "sefer_he": sefer_he,
+                            "author_he": auth_res,
+                            "intellectual_stream": stream,
+                            "stream_label_he": stream_lbl,
+                            "bucket": bucket,
+                            "work_family_key": w_fam,
+                            "display_ref_he": disp_he,
+                            "target_excerpt_he": excerpt,
+                            "seg_index": 2 if len(unit["segments"]) > 1 else 1,
+                            "base_score": 2.0,
+                            "channels": ["propose_grounded"],
+                        }
+                    )
                     seen_refs.add(rkey)
                     seen_fams.add(w_fam)
                     grounded_added += 1
@@ -2128,7 +2306,9 @@ def cmd_ground_proposals(run_dir: Path, fetch_proposed: bool = False) -> int:
 
 
 def cmd_prepare_author_batches(run_dir: Path) -> int:
-    cands_by_mid: dict[str, list[dict[str, Any]]] = json.loads((run_dir / "candidates.json").read_text(encoding="utf-8"))
+    cands_by_mid: dict[str, list[dict[str, Any]]] = json.loads(
+        (run_dir / "candidates.json").read_text(encoding="utf-8")
+    )
     items: list[dict[str, Any]] = []
 
     for sp in sorted(SHARDS_DIR.rglob("*.json")):
@@ -2141,33 +2321,34 @@ def cmd_prepare_author_batches(run_dir: Path) -> int:
         for s in d["segments"]:
             if s["discourse_role"] == "year_header" and len(s["source_raw"].strip()) < 45:
                 continue
-            segs_short.append([
-                s["seg_index"],
-                s.get("step_he", ""),
-                s["source_raw"][:220],
-            ])
-        existing_summary = [
-            f"{p['target_work']['sefer_he']} ({p['display_ref_he']})"
-            for p in d.get("parallels", [])
-        ]
-        items.append({
-            "id": mid,
-            "hdr": d["title"]["header_he"],
-            "yesod": d["mavo"]["core_yesod"]["statement_he"],
-            "existing": existing_summary,
-            "segs": segs_short[:8],
-            "cands": [
-                {
-                    "cid": c["cand_id"],
-                    "seg": c["seg_index"],
-                    "sefer": c["sefer_he"],
-                    "stream": c["intellectual_stream"],
-                    "ref": c["display_ref_he"],
-                    "txt": c["target_excerpt_he"],
-                }
-                for c in cands
-            ],
-        })
+            segs_short.append(
+                [
+                    s["seg_index"],
+                    s.get("step_he", ""),
+                    s["source_raw"][:220],
+                ]
+            )
+        existing_summary = [f"{p['target_work']['sefer_he']} ({p['display_ref_he']})" for p in d.get("parallels", [])]
+        items.append(
+            {
+                "id": mid,
+                "hdr": d["title"]["header_he"],
+                "yesod": d["mavo"]["core_yesod"]["statement_he"],
+                "existing": existing_summary,
+                "segs": segs_short[:8],
+                "cands": [
+                    {
+                        "cid": c["cand_id"],
+                        "seg": c["seg_index"],
+                        "sefer": c["sefer_he"],
+                        "stream": c["intellectual_stream"],
+                        "ref": c["display_ref_he"],
+                        "txt": c["target_excerpt_he"],
+                    }
+                    for c in cands
+                ],
+            }
+        )
 
     nb = _write_compact_batches(items, run_dir / "parallel_author_batches", "pabatch", MAX_AUTHOR_BATCH_BYTES)
     print(f"Prepared {nb} parallel_author_batches for {len(items)} maamarim -> {run_dir / 'parallel_author_batches'}")
@@ -2262,11 +2443,13 @@ def _inject_grouped_canaries(
             excl_refs.add(d_ref)
             cid = f"{id_prefix}-{c_made:03d}"
             d_head = _fetch_section_head(active_con, "segments", d_ref, max_chars=140)
-            groups[gk].append({
-                "id": cid,
-                "tgt_ref": d_ref,
-                "tgt_txt": _format_framed_target(d_head, d_txt, max_locus_chars=680),
-            })
+            groups[gk].append(
+                {
+                    "id": cid,
+                    "tgt_ref": d_ref,
+                    "tgt_txt": _format_framed_target(d_head, d_txt, max_locus_chars=680),
+                }
+            )
             internal_key[cid] = {
                 "kind": "canary_decoy",
                 "stage": stage,
@@ -2278,11 +2461,11 @@ def _inject_grouped_canaries(
 
 
 def cmd_prepare_blind_batches(run_dir: Path, canary_ratio: float = 0.14) -> int:
-    cands_by_mid: dict[str, list[dict[str, Any]]] = json.loads((run_dir / "candidates.json").read_text(encoding="utf-8"))
+    cands_by_mid: dict[str, list[dict[str, Any]]] = json.loads(
+        (run_dir / "candidates.json").read_text(encoding="utf-8")
+    )
     cand_lookup: dict[tuple[str, str], dict[str, Any]] = {
-        (mid, c["cand_id"]): c
-        for mid, clist in cands_by_mid.items()
-        for c in clist
+        (mid, c["cand_id"]): c for mid, clist in cands_by_mid.items() for c in clist
     }
     shards_by_mid = _load_shards_by_mid(with_paths=False)
 
@@ -2326,7 +2509,11 @@ def cmd_prepare_blind_batches(run_dir: Path, canary_ratio: float = 0.14) -> int:
                         continue
                     # Dense-only structural agreement gate
                     c_chans = set(cand.get("channels") or [])
-                    if c_chans == {"dense_e5"} and not cand.get("shared_anchors") and float(cand.get("idf_overlap") or 0.0) < 14.0:
+                    if (
+                        c_chans == {"dense_e5"}
+                        and not cand.get("shared_anchors")
+                        and float(cand.get("idf_overlap") or 0.0) < 14.0
+                    ):
                         dense_struct_dropped += 1
                         continue
                     per_mid_cnt[mid] += 1
@@ -2346,7 +2533,9 @@ def cmd_prepare_blind_batches(run_dir: Path, canary_ratio: float = 0.14) -> int:
                         if (s_idx > 1 and opening_catalyst and opening_catalyst[:40] not in sm_body[:80])
                         else sm_body
                     )
-                    tgt_head = _fetch_section_head(con, cand.get("source_table", "segments"), cand["sefaria_ref"], max_chars=140)
+                    tgt_head = _fetch_section_head(
+                        con, cand.get("source_table", "segments"), cand["sefaria_ref"], max_chars=140
+                    )
                     tgt_txt = _format_framed_target(tgt_head, cand["target_excerpt_he"], max_locus_chars=680)
 
                     proposed_real[blind_id] = {
@@ -2362,11 +2551,13 @@ def cmd_prepare_blind_batches(run_dir: Path, canary_ratio: float = 0.14) -> int:
                         "cand": cand,
                     }
                     gk = (sm_ref, sm_txt)
-                    groups[gk].append({
-                        "id": blind_id,
-                        "tgt_ref": cand["sefaria_ref"],
-                        "tgt_txt": tgt_txt,
-                    })
+                    groups[gk].append(
+                        {
+                            "id": blind_id,
+                            "tgt_ref": cand["sefaria_ref"],
+                            "tgt_txt": tgt_txt,
+                        }
+                    )
                     group_shard_meta[gk] = (shard, s_idx)
                     internal_key[blind_id] = {
                         "kind": "real",
@@ -2453,7 +2644,9 @@ def cmd_prepare_blind_stage2(run_dir: Path, canary_ratio: float = 0.14, canary_a
     s1_dir = run_dir / "parallel_blind_verdicts_s1"
     s1_files: list[Path] = []
     if s1_dir.exists():
-        s1_files = [f for f in sorted(s1_dir.glob("pbverdict_s1_*.json")) if not f.name.startswith("pbverdict_s1_retry_")]
+        s1_files = [
+            f for f in sorted(s1_dir.glob("pbverdict_s1_*.json")) if not f.name.startswith("pbverdict_s1_retry_")
+        ]
         s1_files.extend(sorted(s1_dir.glob("pbverdict_s1_retry_*.json")))
     s1_verdicts: dict[str, dict[str, Any]] = {}
     _load_verdicts_from_files(s1_files, s1_verdicts)
@@ -2482,7 +2675,9 @@ def cmd_prepare_blind_stage2(run_dir: Path, canary_ratio: float = 0.14, canary_a
             s1_cnry_fa += 1
     s1_real_tot_key = sum(1 for m in internal_key.values() if m.get("kind") != "canary_decoy")
     s1_fa_rate = (s1_cnry_fa / s1_cnry_tot) if s1_cnry_tot > 0 else 0.0
-    print(f"Stage 1 Canary Check: {s1_cnry_fa}/{s1_cnry_tot} false-accepts ({s1_fa_rate:.2%}; gate < {canary_abort_threshold:.1%})")
+    print(
+        f"Stage 1 Canary Check: {s1_cnry_fa}/{s1_cnry_tot} false-accepts ({s1_fa_rate:.2%}; gate < {canary_abort_threshold:.1%})"
+    )
     try:
         enforce_canary_gate(
             s1_cnry_tot,
@@ -2496,7 +2691,9 @@ def cmd_prepare_blind_stage2(run_dir: Path, canary_ratio: float = 0.14, canary_a
         return 3
 
     shards_by_mid = _load_shards_by_mid(with_paths=False)
-    proposed_real: dict[str, dict[str, Any]] = json.loads((run_dir / "proposed_parallels.json").read_text(encoding="utf-8"))
+    proposed_real: dict[str, dict[str, Any]] = json.loads(
+        (run_dir / "proposed_parallels.json").read_text(encoding="utf-8")
+    )
 
     s1_settled: list[dict[str, Any]] = []
     real_autoreject_cnt = 0
@@ -2527,11 +2724,13 @@ def cmd_prepare_blind_stage2(run_dir: Path, canary_ratio: float = 0.14, canary_a
 
         sm_ref, sm_txt, item_in = input_items[bid]
         gk = (sm_ref, sm_txt)
-        s2_groups[gk].append({
-            "id": bid,
-            "tgt_ref": item_in["tgt_ref"],
-            "tgt_txt": item_in["tgt_txt"],
-        })
+        s2_groups[gk].append(
+            {
+                "id": bid,
+                "tgt_ref": item_in["tgt_ref"],
+                "tgt_txt": item_in["tgt_txt"],
+            }
+        )
         prop = proposed_real.get(bid, {})
         mid = prop.get("maamar_id") or meta.get("maamar_id", "")
         s_idx = int(prop.get("seg_index") or 1)
@@ -2643,8 +2842,7 @@ def _evaluate_canary_gate(
     canary_total = sum(1 for k in key_map.values() if k.get("kind") == "canary_decoy")
     real_total = sum(1 for k in key_map.values() if k.get("kind") != "canary_decoy")
     missing_canaries = [
-        bid for bid, key_meta in key_map.items()
-        if key_meta.get("kind") == "canary_decoy" and bid not in verdicts
+        bid for bid, key_meta in key_map.items() if key_meta.get("kind") == "canary_decoy" and bid not in verdicts
     ]
     if missing_canaries:
         record_pipeline_issue(
@@ -2653,7 +2851,9 @@ def _evaluate_canary_gate(
             f"Blind Canary Gate ({label}) missing {len(missing_canaries)} canary verdict(s): {missing_canaries[:5]}",
             issue_type="missing_canary_verdicts",
         )
-        print(f"Blind Canary Check ({label}): MISSING {len(missing_canaries)} canary verdict(s) ({missing_canaries[:5]})")
+        print(
+            f"Blind Canary Check ({label}): MISSING {len(missing_canaries)} canary verdict(s) ({missing_canaries[:5]})"
+        )
         return False
 
     canary_fa = 0
@@ -2669,7 +2869,9 @@ def _evaluate_canary_gate(
         if cd_v >= 2 and tot_v >= 6:
             canary_fa += 1
     fa_rate = (canary_fa / canary_total) if canary_total > 0 else 0.0
-    print(f"Blind Canary Check ({label}): {canary_fa}/{canary_total} false-accepts ({fa_rate:.2%}; gate < {threshold:.1%})")
+    print(
+        f"Blind Canary Check ({label}): {canary_fa}/{canary_total} false-accepts ({fa_rate:.2%}; gate < {threshold:.1%})"
+    )
     try:
         enforce_canary_gate(
             canary_total,
@@ -2695,9 +2897,7 @@ def record_parallel_run_feedback(
     """Record Canary-verified parallel blind accept/reject decisions into `store`."""
     if store.has_applied_run("parallel", run_id):
         return {"skipped_already_applied": True, "run_id": run_id}
-    canary_bids = {
-        bid for bid, km in (internal_key or {}).items() if km.get("kind") == "canary_decoy"
-    } | {
+    canary_bids = {bid for bid, km in (internal_key or {}).items() if km.get("kind") == "canary_decoy"} | {
         bid for bid, km in (s2_key or {}).items() if km.get("kind") == "canary_decoy"
     }
     processed = 0
@@ -2723,13 +2923,17 @@ def record_parallel_run_feedback(
         for ch in cand.get("channels") or []:
             store.record_channel_metric("parallel", str(ch), outcome=ch_out)
         if mid and rkey:
-            store.record_observation("parallel", "rejected_pairs", f"{mid}|{rkey}", outcome=obs, source_id=mid, run_id=run_id)
+            store.record_observation(
+                "parallel", "rejected_pairs", f"{mid}|{rkey}", outcome=obs, source_id=mid, run_id=run_id
+            )
         if rkey:
             store.record_observation("parallel", "noisy_target_refs", rkey, outcome=obs, source_id=mid, run_id=run_id)
         for anc in cand.get("shared_anchors") or []:
             st_anc = str(anc).strip()
             if st_anc:
-                store.record_observation("parallel", "noisy_shared_anchors", st_anc, outcome=obs, source_id=mid, run_id=run_id)
+                store.record_observation(
+                    "parallel", "noisy_shared_anchors", st_anc, outcome=obs, source_id=mid, run_id=run_id
+                )
         processed += 1
 
     store.mark_run_applied("parallel", run_id)
@@ -2745,8 +2949,12 @@ def cmd_merge(
 ) -> int:
     import assemble_and_merge as aam  # noqa: E402
 
-    proposed_real: dict[str, dict[str, Any]] = json.loads((run_dir / "proposed_parallels.json").read_text(encoding="utf-8"))
-    internal_key: dict[str, dict[str, Any]] = json.loads((run_dir / "blind_internal_key.json").read_text(encoding="utf-8"))
+    proposed_real: dict[str, dict[str, Any]] = json.loads(
+        (run_dir / "proposed_parallels.json").read_text(encoding="utf-8")
+    )
+    internal_key: dict[str, dict[str, Any]] = json.loads(
+        (run_dir / "blind_internal_key.json").read_text(encoding="utf-8")
+    )
     s2_key_path = run_dir / "blind_internal_key_s2.json"
     s2_key: dict[str, dict[str, Any]] = (
         json.loads(s2_key_path.read_text(encoding="utf-8")).get("items", {}) if s2_key_path.exists() else {}
@@ -2758,13 +2966,12 @@ def cmd_merge(
     if (v_dir / "pbverdict_s1_autoreject.json").exists():
         ordered_vfiles.append(v_dir / "pbverdict_s1_autoreject.json")
     ordered_vfiles.extend(
-        f for f in sorted(v_dir.glob("pbverdict_*.json"))
-        if f.name != "pbverdict_s1_autoreject.json"
-        and not f.name.startswith(("pbverdict_retry_", "pbverdict_s2_"))
+        f
+        for f in sorted(v_dir.glob("pbverdict_*.json"))
+        if f.name != "pbverdict_s1_autoreject.json" and not f.name.startswith(("pbverdict_retry_", "pbverdict_s2_"))
     )
     ordered_vfiles.extend(
-        f for f in sorted(v_dir.glob("pbverdict_s2_*.json"))
-        if not f.name.startswith("pbverdict_s2_retry_")
+        f for f in sorted(v_dir.glob("pbverdict_s2_*.json")) if not f.name.startswith("pbverdict_s2_retry_")
     )
     ordered_vfiles.extend(sorted(v_dir.glob("pbverdict_retry_*.json")))
     ordered_vfiles.extend(sorted(v_dir.glob("pbverdict_s2_retry_*.json")))
@@ -2772,14 +2979,16 @@ def cmd_merge(
 
     # 1. Canary Decoy False-Accept Abort Gate (< 3% on Stage 1 and, when present, Stage 2)
     if not _evaluate_canary_gate(
-        internal_key, verdicts, label="Stage 1" if s2_key else "Single-Stage",
-        stage_tag="parallel_blind_merge", threshold=canary_abort_threshold
+        internal_key,
+        verdicts,
+        label="Stage 1" if s2_key else "Single-Stage",
+        stage_tag="parallel_blind_merge",
+        threshold=canary_abort_threshold,
     ):
         print("ABORTING MERGE: Canary false-accept rate >= 3%!")
         return 3
     if s2_key and not _evaluate_canary_gate(
-        s2_key, verdicts, label="Stage 2",
-        stage_tag="parallel_blind_merge_s2", threshold=canary_abort_threshold
+        s2_key, verdicts, label="Stage 2", stage_tag="parallel_blind_merge_s2", threshold=canary_abort_threshold
     ):
         print("ABORTING MERGE: Stage 2 Canary false-accept rate >= 3%!")
         return 3
@@ -2796,9 +3005,7 @@ def cmd_merge(
     reg = get_works_registry()
 
     # Record Canary verdicts into audits (schema-compliant AuditRecord, both Stage 1 & Stage 2)
-    canary_items = [
-        (bid, km) for bid, km in internal_key.items() if km.get("kind") == "canary_decoy"
-    ] + [
+    canary_items = [(bid, km) for bid, km in internal_key.items() if km.get("kind") == "canary_decoy"] + [
         (bid, km) for bid, km in s2_key.items() if km.get("kind") == "canary_decoy"
     ]
     for bid, key_meta in canary_items:
@@ -2814,38 +3021,48 @@ def cmd_merge(
             pv_v = int(sc.get("pedagogical_value", 0))
             tot_v = int(sc.get("total", sa_v + cd_v + pv_v))
             is_fa = cd_v >= 2 and tot_v >= 6
-            src_c = strip_nikud(vr.get("src_claim_he") or vr.get("src_claim") or "קטע מוסווה במבחן סמוי").strip() or "קטע מוסווה"
-            tgt_c = strip_nikud(vr.get("tgt_claim_he") or vr.get("tgt_claim") or vr.get("thesis_he") or "מקור אקראי").strip() or "מקור אקראי"
+            src_c = (
+                strip_nikud(vr.get("src_claim_he") or vr.get("src_claim") or "קטע מוסווה במבחן סמוי").strip()
+                or "קטע מוסווה"
+            )
+            tgt_c = (
+                strip_nikud(
+                    vr.get("tgt_claim_he") or vr.get("tgt_claim") or vr.get("thesis_he") or "מקור אקראי"
+                ).strip()
+                or "מקור אקראי"
+            )
             tier_lbl = str(vr.get("_verifier_tier") or "blind-mashgiach")
-            audits_list.append({
-                "audit_id": aid,
-                "connection_class": "parallel_footnote",
-                "target_object_id": bid,
-                "context_isolation_guarantee": {
-                    "fresh_stateless_session": True,
-                    "generator_cot_excluded": True,
-                    "generator_rationale_excluded_in_stage1": True,
-                    "target_text_fetched_from_local_db": True,
-                },
-                "blind_inputs": {
-                    "shem_mishmuel_ref": f"Canary.Decoy@{key_meta['maamar_id']}",
-                    "candidate_sefaria_ref": key_meta.get("tgt_ref", ""),
-                    "input_payload_sha256": hashlib.sha256(bid.encode()).hexdigest(),
-                },
-                "deterministic_checks": {
-                    "ref_exists_in_local_sefaria_db": True,
-                    "anchor_substring_exact": False,
-                    "ngram_jaccard_overlap": 0.0,
-                },
-                "blind_agent_evaluation": {
-                    "verifier_model_tier": tier_lbl,
-                    "independent_source_claim_he": src_c,
-                    "independent_target_claim_he": tgt_c,
-                    "scores": {k: int(v) for k, v in sc.items() if isinstance(v, (int, float))},
-                    "notes": f"Canary decoy ({key_meta.get('stream', '')}) -> {'FALSE_ACCEPT' if is_fa else 'rejected'}",
-                },
-                "verdict": "accepted" if is_fa else "rejected",
-            })
+            audits_list.append(
+                {
+                    "audit_id": aid,
+                    "connection_class": "parallel_footnote",
+                    "target_object_id": bid,
+                    "context_isolation_guarantee": {
+                        "fresh_stateless_session": True,
+                        "generator_cot_excluded": True,
+                        "generator_rationale_excluded_in_stage1": True,
+                        "target_text_fetched_from_local_db": True,
+                    },
+                    "blind_inputs": {
+                        "shem_mishmuel_ref": f"Canary.Decoy@{key_meta['maamar_id']}",
+                        "candidate_sefaria_ref": key_meta.get("tgt_ref", ""),
+                        "input_payload_sha256": hashlib.sha256(bid.encode()).hexdigest(),
+                    },
+                    "deterministic_checks": {
+                        "ref_exists_in_local_sefaria_db": True,
+                        "anchor_substring_exact": False,
+                        "ngram_jaccard_overlap": 0.0,
+                    },
+                    "blind_agent_evaluation": {
+                        "verifier_model_tier": tier_lbl,
+                        "independent_source_claim_he": src_c,
+                        "independent_target_claim_he": tgt_c,
+                        "scores": {k: int(v) for k, v in sc.items() if isinstance(v, (int, float))},
+                        "notes": f"Canary decoy ({key_meta.get('stream', '')}) -> {'FALSE_ACCEPT' if is_fa else 'rejected'}",
+                    },
+                    "verdict": "accepted" if is_fa else "rejected",
+                }
+            )
 
     # 3. Merge accepted Two-Tier parallels into shards
     accepted_cnt = 0
@@ -2868,7 +3085,10 @@ def cmd_merge(
         cd_sc = int(sc.get("conceptual_depth", 0))
         pv_sc = int(sc.get("pedagogical_value", 0))
         tot_sc = int(sc.get("total", sa_sc + cd_sc + pv_sc))
-        src_c = strip_nikud(vr.get("src_claim_he") or vr.get("src_claim") or prop["dibur_hamatchil_he"]).strip() or prop["dibur_hamatchil_he"]
+        src_c = (
+            strip_nikud(vr.get("src_claim_he") or vr.get("src_claim") or prop["dibur_hamatchil_he"]).strip()
+            or prop["dibur_hamatchil_he"]
+        )
         thesis_he = strip_nikud(vr.get("tgt_claim_he") or vr.get("tgt_claim") or vr.get("thesis_he") or "").strip()
 
         req_tier = prop["tier"]
@@ -2909,8 +3129,14 @@ def cmd_merge(
         existing_audit_ids.add(aid)
 
         # Enforce chronology, post-1926 exclusion, oral anthology & link-only guards at merge time
-        prov_tbl = "shem_mishmuel_corpus" if cand["intellectual_stream"] == "intra_shem_mishmuel" else (
-            "segments" if normalize_source_provider(cand.get("source_provider")) == "sefaria" else "external_segments"
+        prov_tbl = (
+            "shem_mishmuel_corpus"
+            if cand["intellectual_stream"] == "intra_shem_mishmuel"
+            else (
+                "segments"
+                if normalize_source_provider(cand.get("source_provider")) == "sefaria"
+                else "external_segments"
+            )
         )
         reg_ent = reg.lookup_any(prov_tbl, cand["sefaria_ref"], work_he=cand["sefer_he"])
         if prov_tbl != "shem_mishmuel_corpus" and (
@@ -2924,7 +3150,7 @@ def cmd_merge(
             continue
 
         rel_type = prop["relationship_type"] if prop["relationship_type"] in VALID_RELS else "parallel_synthesis"
-        cand_rel = (reg_ent.reliability if reg_ent else cand.get("reliability") or "primary")
+        cand_rel = reg_ent.reliability if reg_ent else cand.get("reliability") or "primary"
         if rel_type == "lineage_root":
             if cand_rel == "oral_tradition":
                 rel_type = "parallel_synthesis"
@@ -2996,35 +3222,37 @@ def cmd_merge(
         slr.enrich_shard_licenses(doc, resolver=lic_resolver)
         dirty_mids.add(mid)
 
-        audits_list.append({
-            "audit_id": aid,
-            "connection_class": "parallel_footnote",
-            "target_object_id": pid,
-            "context_isolation_guarantee": {
-                "fresh_stateless_session": True,
-                "generator_cot_excluded": True,
-                "generator_rationale_excluded_in_stage1": True,
-                "target_text_fetched_from_local_db": True,
-            },
-            "blind_inputs": {
-                "shem_mishmuel_ref": f"{doc['provenance']['sefaria_ref']} (קטע {prop['seg_index']})",
-                "candidate_sefaria_ref": cand["sefaria_ref"],
-                "input_payload_sha256": hashlib.sha256(f"{bid}:{cand['sefaria_ref']}".encode()).hexdigest(),
-            },
-            "deterministic_checks": {
-                "ref_exists_in_local_sefaria_db": True,
-                "anchor_substring_exact": True,
-                "ngram_jaccard_overlap": 1.0,
-            },
-            "blind_agent_evaluation": {
-                "verifier_model_tier": str(vr.get("_verifier_tier") or "blind-mashgiach"),
-                "independent_source_claim_he": src_c,
-                "independent_target_claim_he": thesis_he or cand["display_ref_he"],
-                "scores": clean_scores,
-                "notes": strip_nikud(vr.get("notes") or f"Blind tier={final_tier} ({rel_type})"),
-            },
-            "verdict": "accepted",
-        })
+        audits_list.append(
+            {
+                "audit_id": aid,
+                "connection_class": "parallel_footnote",
+                "target_object_id": pid,
+                "context_isolation_guarantee": {
+                    "fresh_stateless_session": True,
+                    "generator_cot_excluded": True,
+                    "generator_rationale_excluded_in_stage1": True,
+                    "target_text_fetched_from_local_db": True,
+                },
+                "blind_inputs": {
+                    "shem_mishmuel_ref": f"{doc['provenance']['sefaria_ref']} (קטע {prop['seg_index']})",
+                    "candidate_sefaria_ref": cand["sefaria_ref"],
+                    "input_payload_sha256": hashlib.sha256(f"{bid}:{cand['sefaria_ref']}".encode()).hexdigest(),
+                },
+                "deterministic_checks": {
+                    "ref_exists_in_local_sefaria_db": True,
+                    "anchor_substring_exact": True,
+                    "ngram_jaccard_overlap": 1.0,
+                },
+                "blind_agent_evaluation": {
+                    "verifier_model_tier": str(vr.get("_verifier_tier") or "blind-mashgiach"),
+                    "independent_source_claim_he": src_c,
+                    "independent_target_claim_he": thesis_he or cand["display_ref_he"],
+                    "scores": clean_scores,
+                    "notes": strip_nikud(vr.get("notes") or f"Blind tier={final_tier} ({rel_type})"),
+                },
+                "verdict": "accepted",
+            }
+        )
         accepted_cnt += 1
 
     # Normalize any legacy provider strings, save updated shards & audits, and rebuild indexes
@@ -3053,7 +3281,11 @@ def cmd_merge(
     eff_lrn_path = (
         Path(learning_path)
         if learning_path is not None
-        else (DEFAULT_LEARNING_PATH if Path(DB_PATH).resolve() == (ROOT / "local_db" / "sefaria.sqlite").resolve() else None)
+        else (
+            DEFAULT_LEARNING_PATH
+            if Path(DB_PATH).resolve() == (ROOT / "local_db" / "sefaria.sqlite").resolve()
+            else None
+        )
     )
     if use_learning and eff_lrn_path is not None:
         pstore = AdaptiveLearningStore.load(eff_lrn_path)
@@ -3097,9 +3329,15 @@ def main() -> int:
     grp.add_argument("--prepare-blind-stage2", action="store_true")
     grp.add_argument("--merge", action="store_true")
     ap.add_argument("--require-embeddings", action="store_true")
-    ap.add_argument("--no-strict-prefilter", action="store_true", help="Disable deterministic candidate pre-filtering before MMR")
-    ap.add_argument("--backfill-zero-parallels", action="store_true", help="Restrict --retrieve to maamarim with 0 parallels")
-    ap.add_argument("--scope-to-run", action="store_true", help="Restrict --retrieve to sections in <run_dir>/range_plan.json")
+    ap.add_argument(
+        "--no-strict-prefilter", action="store_true", help="Disable deterministic candidate pre-filtering before MMR"
+    )
+    ap.add_argument(
+        "--backfill-zero-parallels", action="store_true", help="Restrict --retrieve to maamarim with 0 parallels"
+    )
+    ap.add_argument(
+        "--scope-to-run", action="store_true", help="Restrict --retrieve to sections in <run_dir>/range_plan.json"
+    )
     ap.add_argument("--s2-canary-ratio", type=float, default=0.14, help="Canary ratio for Stage 2 blind batches")
     ap.add_argument("--auto-tighten-from", help="Optional prior run_dir containing auto_tightened_thresholds.json")
     args = ap.parse_args()

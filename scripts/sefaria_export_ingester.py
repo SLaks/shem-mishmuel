@@ -112,7 +112,9 @@ MODERN_EXPORT_EXCLUDES: tuple[str, ...] = (
 LINKS_CSVS: tuple[str, ...] = tuple(f"links/links{i}.csv" for i in range(18))
 
 
-def _is_excluded_export_work(gcs_name: str, title: str, he_title: str = "", raw_meta: dict[str, Any] | None = None) -> bool:
+def _is_excluded_export_work(
+    gcs_name: str, title: str, he_title: str = "", raw_meta: dict[str, Any] | None = None
+) -> bool:
     low_all = f"{gcs_name} {title} {he_title}".lower()
     if any(ex in low_all for ex in MODERN_EXPORT_EXCLUDES):
         return True
@@ -188,29 +190,23 @@ def discover_export_targets(*, use_cache: bool = True) -> dict[str, Any]:
             if _is_excluded_export_work(name, title):
                 continue
             seen_names.add(name)
-            works.append({
-                "gcs_name": name,
-                "title": title,
-                "prefix": pfx,
-                "size": str(obj.get("size") or "0"),
-            })
+            works.append(
+                {
+                    "gcs_name": name,
+                    "title": title,
+                    "prefix": pfx,
+                    "size": str(obj.get("size") or "0"),
+                }
+            )
 
     misc_objs = list_gcs_objects("misc/", limiter=limiter)
-    misc_files = [
-        str(o.get("name") or "")
-        for o in misc_objs
-        if "topic" in str(o.get("name") or "").lower()
-    ]
+    misc_files = [str(o.get("name") or "") for o in misc_objs if "topic" in str(o.get("name") or "").lower()]
     if "misc/topic_graph.csv" not in misc_files:
         misc_files.append("misc/topic_graph.csv")
 
     links_objs = list_gcs_objects("links/", limiter=limiter)
     link_files = sorted(
-        {
-            str(o.get("name") or "")
-            for o in links_objs
-            if str(o.get("name") or "").endswith(".csv")
-        }
+        {str(o.get("name") or "") for o in links_objs if str(o.get("name") or "").endswith(".csv")}
     ) or list(LINKS_CSVS)
 
     manifest = {
@@ -231,17 +227,12 @@ def fetch_export_phase(*, dry_run: bool = False, skip_links: bool = False, max_w
     MISC_DIR.mkdir(parents=True, exist_ok=True)
 
     works_to_dl = [
-        w for w in manifest.get("works", [])
-        if not (WORKS_DIR / f"{_slug_for_gcs(w['gcs_name'])}.json").exists()
+        w for w in manifest.get("works", []) if not (WORKS_DIR / f"{_slug_for_gcs(w['gcs_name'])}.json").exists()
     ]
-    links_to_dl = [] if skip_links else [
-        lf for lf in manifest.get("link_files", [])
-        if not (LINKS_DIR / Path(lf).name).exists()
-    ]
-    misc_to_dl = [
-        mf for mf in manifest.get("misc_files", [])
-        if not (MISC_DIR / Path(mf).name).exists()
-    ]
+    links_to_dl = (
+        [] if skip_links else [lf for lf in manifest.get("link_files", []) if not (LINKS_DIR / Path(lf).name).exists()]
+    )
+    misc_to_dl = [mf for mf in manifest.get("misc_files", []) if not (MISC_DIR / Path(mf).name).exists()]
 
     log.info(
         "Sefaria-Export fetch plan: works=%d (to_dl=%d), links=%d (to_dl=%d), misc=%d (to_dl=%d)",
@@ -270,7 +261,9 @@ def fetch_export_phase(*, dry_run: bool = False, skip_links: bool = False, max_w
         res = smnet.http_get_json(url, timeout=60.0, rate_limiter=limiter, max_retries=3)
         if not res.ok or not isinstance(res.data, dict):
             return False
-        if _is_excluded_export_work(gname, str(res.data.get("title") or w["title"]), str(res.data.get("heTitle") or ""), res.data):
+        if _is_excluded_export_work(
+            gname, str(res.data.get("title") or w["title"]), str(res.data.get("heTitle") or ""), res.data
+        ):
             return False
         out_p = WORKS_DIR / f"{_slug_for_gcs(gname)}.json"
         atomic_write_json(out_p, {"gcs_name": gname, "prefix": w["prefix"], "merged": res.data}, indent=None)
@@ -369,14 +362,18 @@ def compute_corpus_coverage(con: sqlite3.Connection) -> dict[str, Any]:
     reg = get_works_registry()
     ext_by_stream: Counter[str] = Counter()
     if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments'").fetchone():
-        has_meta = bool(con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments_meta'").fetchone())
+        has_meta = bool(
+            con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments_meta'").fetchone()
+        )
         q = (
             "SELECT e.ext_ref, e.work_he FROM external_segments e LEFT JOIN external_segments_meta m ON m.ext_ref = e.ext_ref WHERE COALESCE(m.is_duplicate, 0) = 0"
             if has_meta
             else "SELECT ext_ref, work_he FROM external_segments"
         )
         for eref, whe in con.execute(q):
-            ent = reg.lookup_external("otzaria" if eref.startswith("Otzaria:") else eref.split(":", 1)[0].lower(), eref, work_he=whe or "")
+            ent = reg.lookup_external(
+                "otzaria" if eref.startswith("Otzaria:") else eref.split(":", 1)[0].lower(), eref, work_he=whe or ""
+            )
             st = ent.intellectual_stream if ent else "kabbalah_rishonim"
             ext_by_stream[st] += 1
 
@@ -490,12 +487,16 @@ def index_export_phase(*, skip_links: bool = False) -> dict[str, Any]:
 
     # Reclassify all segments using updated works_registry
     reclass: list[tuple[str, str, str]] = []
-    for sref, old_st, bk_he, cat in con.execute("SELECT sefaria_ref, intellectual_stream, book_he, category FROM segments"):
+    for sref, old_st, bk_he, cat in con.execute(
+        "SELECT sefaria_ref, intellectual_stream, book_he, category FROM segments"
+    ):
         nst, nlbl, _b, _a, _c = classify_stream(sref, bk_he, cat)
         if nst != old_st:
             reclass.append((nst, nlbl, sref))
     if reclass:
-        con.executemany("UPDATE segments SET intellectual_stream = ?, stream_label_he = ? WHERE sefaria_ref = ?", reclass)
+        con.executemany(
+            "UPDATE segments SET intellectual_stream = ?, stream_label_he = ? WHERE sefaria_ref = ?", reclass
+        )
         con.commit()
 
     # Topic graph & topic_refs from misc/
@@ -513,7 +514,9 @@ def index_export_phase(*, skip_links: bool = False) -> dict[str, Any]:
                         lt = row[2].strip() if len(row) >= 3 and row[2].strip() else "related-to"
                         batch_tg.append((row[0].strip(), row[1].strip(), lt))
             if batch_tg:
-                con.executemany("INSERT OR IGNORE INTO topic_graph(from_topic, to_topic, link_type) VALUES (?, ?, ?)", batch_tg)
+                con.executemany(
+                    "INSERT OR IGNORE INTO topic_graph(from_topic, to_topic, link_type) VALUES (?, ?, ?)", batch_tg
+                )
                 topic_edges = len(batch_tg)
         for tr_csv in sorted(MISC_DIR.glob("*topic*links*.csv")) + sorted(MISC_DIR.glob("*topic*refs*.csv")):
             batch_tr: list[tuple[str, str]] = []
@@ -551,7 +554,7 @@ def index_export_phase(*, skip_links: bool = False) -> dict[str, Any]:
                         continue
                     if reg.is_post_1926_or_copyrighted(c1) or reg.is_post_1926_or_copyrighted(c2):
                         continue
-                    conn_type = (row[2].strip() if len(row) >= 3 and row[2].strip() else "reference")
+                    conn_type = row[2].strip() if len(row) >= 3 and row[2].strip() else "reference"
                     if c1 in existing_seg_refs:
                         link_batch.append((c2, c1, conn_type))
                     if c2 in existing_seg_refs:
@@ -593,8 +596,14 @@ def write_coverage_report() -> dict[str, Any]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Whole-Work Sefaria-Export GCS Ingester & Corpus Coverage Auditor")
-    ap.add_argument("--fetch-export", action="store_true", help="Discover and download Sefaria-Export merged.json, links*.csv, and topic_graph.csv")
-    ap.add_argument("--index-export", action="store_true", help="Index cached Sefaria-Export data into local_db/sefaria.sqlite")
+    ap.add_argument(
+        "--fetch-export",
+        action="store_true",
+        help="Discover and download Sefaria-Export merged.json, links*.csv, and topic_graph.csv",
+    )
+    ap.add_argument(
+        "--index-export", action="store_true", help="Index cached Sefaria-Export data into local_db/sefaria.sqlite"
+    )
     ap.add_argument("--coverage-report", action="store_true", help="Compute and write local_db/corpus_coverage.json")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--skip-links", action="store_true")

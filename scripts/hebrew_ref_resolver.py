@@ -73,7 +73,7 @@ def strip_external_ref_prefix(sefaria_ref: str) -> tuple[str | None, str]:
     s = (sefaria_ref or "").strip()
     for pref in EXTERNAL_REF_PREFIXES:
         if s.startswith(pref):
-            return pref[:-1], s[len(pref):].strip()
+            return pref[:-1], s[len(pref) :].strip()
     return None, s
 
 
@@ -121,24 +121,44 @@ class DisplayRefRule(NamedTuple):
 _DISPLAY_EXEMPT_PREFIXES: tuple[str, ...] = ("Siddur Ashkenaz,", "Siddur Sefard,", "Machzor ", "Pesach Haggadah")
 
 DISPLAY_REF_RULES: tuple[DisplayRefRule, ...] = (
-    DisplayRefRule((), "Rabbah", 0, 0, ("רבה",),
-                   "Midrash Rabbah missing 'רבה' in display_ref_he '{disp}' for '{sref}'"),
-    DisplayRefRule(("Mishneh Torah, ",), None, 0, 1, ("הלכות", "הקדמה", "סדר התפילות"),
-                   "Mishneh Torah ref '{sref}' missing hilchot/chelek in '{disp}'"),
-    DisplayRefRule((
-        "Zohar, ",
-        "Midrash Tanchuma, ",
-        "Midrash Tanchuma Buber, ",
-        "Shulchan Arukh, ",
-        "Tur, ",
-        "Chiddushei HaRim on Torah, ",
-        "Gevurot Hashem, ",
-        "Sha'ar HaPesukim, ",
-        "Sha'ar HaKavanot, ",
-        "Pri Etz Chaim, ",
-    ), None, 0, 1, (), "Multi-part ref '{sref}' missing hierarchy comma in '{disp}'"),
-    DisplayRefRule(("Sefat Emet, ",), None, 2, 2, (),
-                   "Sefat Emet 3-part ref '{sref}' missing volume/parsha comma hierarchy in '{disp}'"),
+    DisplayRefRule(
+        (), "Rabbah", 0, 0, ("רבה",), "Midrash Rabbah missing 'רבה' in display_ref_he '{disp}' for '{sref}'"
+    ),
+    DisplayRefRule(
+        ("Mishneh Torah, ",),
+        None,
+        0,
+        1,
+        ("הלכות", "הקדמה", "סדר התפילות"),
+        "Mishneh Torah ref '{sref}' missing hilchot/chelek in '{disp}'",
+    ),
+    DisplayRefRule(
+        (
+            "Zohar, ",
+            "Midrash Tanchuma, ",
+            "Midrash Tanchuma Buber, ",
+            "Shulchan Arukh, ",
+            "Tur, ",
+            "Chiddushei HaRim on Torah, ",
+            "Gevurot Hashem, ",
+            "Sha'ar HaPesukim, ",
+            "Sha'ar HaKavanot, ",
+            "Pri Etz Chaim, ",
+        ),
+        None,
+        0,
+        1,
+        (),
+        "Multi-part ref '{sref}' missing hierarchy comma in '{disp}'",
+    ),
+    DisplayRefRule(
+        ("Sefat Emet, ",),
+        None,
+        2,
+        2,
+        (),
+        "Sefat Emet 3-part ref '{sref}' missing volume/parsha comma hierarchy in '{disp}'",
+    ),
 )
 
 
@@ -279,12 +299,23 @@ def _load_sqlite_he_refs() -> int:
                             n += 1
             except sqlite3.Error as exc:
                 LOG.warning("SQLite he_ref query failed on %s (loaded %d rows before error): %s", DB_PATH, n, exc)
-                record_pipeline_issue(ISSUE_STAGE, "sqlite_query_failed", f"he_ref query failed on {DB_PATH}: {exc}",
-                                      log_path=ISSUES_LOG_PATH, db_path=str(DB_PATH), rows_loaded=n)
+                record_pipeline_issue(
+                    ISSUE_STAGE,
+                    "sqlite_query_failed",
+                    f"he_ref query failed on {DB_PATH}: {exc}",
+                    log_path=ISSUES_LOG_PATH,
+                    db_path=str(DB_PATH),
+                    rows_loaded=n,
+                )
     except sqlite3.Error as exc:
         LOG.warning("Cannot open %s read-only: %s", DB_PATH, exc)
-        record_pipeline_issue(ISSUE_STAGE, "sqlite_open_failed", f"Cannot open {DB_PATH}: {exc}",
-                              log_path=ISSUES_LOG_PATH, db_path=str(DB_PATH))
+        record_pipeline_issue(
+            ISSUE_STAGE,
+            "sqlite_open_failed",
+            f"Cannot open {DB_PATH}: {exc}",
+            log_path=ISSUES_LOG_PATH,
+            db_path=str(DB_PATH),
+        )
         return 0
     return n
 
@@ -309,7 +340,9 @@ def _load_local_cache(force: bool = False) -> None:
 
     if RAW_DIR.exists():
         # Index JSON trees (both root index_*.json and vague_sources/indexes/*.json)
-        idx_files = sorted(RAW_DIR.glob("index_*.json")) + sorted((RAW_DIR / "vague_sources" / "indexes").glob("*.json"))
+        idx_files = sorted(RAW_DIR.glob("index_*.json")) + sorted(
+            (RAW_DIR / "vague_sources" / "indexes").glob("*.json")
+        )
         stats["index_files"] = len(idx_files)
         for jf in idx_files:
             ok, data = _read_cache_json(jf, skips)
@@ -319,7 +352,9 @@ def _load_local_cache(force: bool = False) -> None:
                 _walk_schema_node(data["schema"])
 
         # Text JSON payloads (corpus/*.json + vague_sources/texts/*.json)
-        txt_files = sorted((RAW_DIR / "corpus").glob("*.json")) + sorted((RAW_DIR / "vague_sources" / "texts").glob("*.json"))
+        txt_files = sorted((RAW_DIR / "corpus").glob("*.json")) + sorted(
+            (RAW_DIR / "vague_sources" / "texts").glob("*.json")
+        )
         stats["text_files"] = len(txt_files)
         for tf in txt_files:
             ok, data = _read_cache_json(tf, skips)
@@ -338,7 +373,9 @@ def _load_local_cache(force: bool = False) -> None:
                         _EXACT_HE_REFS.setdefault(ev, hv)
 
         # Link & cocitation JSON payloads (`sourceHeRef` / `heRef` / `collectiveTitle.he`)
-        link_files = sorted(RAW_DIR.glob("shem_mishmuel_*_links.json")) + sorted((RAW_DIR / "cocitations").glob("*.json"))
+        link_files = sorted(RAW_DIR.glob("shem_mishmuel_*_links.json")) + sorted(
+            (RAW_DIR / "cocitations").glob("*.json")
+        )
         stats["link_files"] = len(link_files)
         for lf in link_files:
             ok, raw = _read_cache_json(lf, skips)
@@ -380,15 +417,17 @@ def _normalize_hebrew_ref(raw_he: str, sefaria_ref: str = "") -> str:
         s = pat.sub(repl, s)
     for en_pref, he_title in _HE_TITLE_COMMA_RULES:
         if sefaria_ref.startswith(en_pref) and s.startswith(he_title + " ") and not s.startswith(he_title + ", "):
-            s = f"{he_title}, " + s[len(he_title) + 1:]
+            s = f"{he_title}, " + s[len(he_title) + 1 :]
     # Replace Sefaria colon between a non-numeral word and a Hebrew numeral while keeping פרק:פסוק colons
     s = re.sub(r"(^|[\s,])([^\s,:׳״]+):(?=[\u05D0-\u05EA])", r"\1\2 ", s)
     # Use consistent typographic en-dash in Hebrew numeral ranges (e.g. א׳:כ׳–ב׳:כ״ח, נ״א:תשל״ד–תשמ״ג)
     s = re.sub(
         r"([\u05D0-\u05EA׳״]+)-([\u05D0-\u05EA׳״]+)",
-        lambda m: f"{m.group(1)}–{m.group(2)}"
-        if ("׳" in m.group(1) or "״" in m.group(1) or "׳" in m.group(2) or "״" in m.group(2))
-        else m.group(0),
+        lambda m: (
+            f"{m.group(1)}–{m.group(2)}"
+            if ("׳" in m.group(1) or "״" in m.group(1) or "׳" in m.group(2) or "״" in m.group(2))
+            else m.group(0)
+        ),
         s,
     )
     # Clean trailing commas/double spaces
@@ -447,7 +486,18 @@ def _resolve_prefix_he(en_prefix: str) -> str | None:
                 elif re.match(r"^Part\s+(\d+)$", rp):
                     rem_he.append(f"חלק {int_to_hebrew_gematria(int(rp.split()[-1]))}")
                 elif re.match(r"^Gate\s+(I+|IV|V|VI*|IX|X|\d+)$", rp):
-                    roman_map = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "IX": 9, "X": 10}
+                    roman_map = {
+                        "I": 1,
+                        "II": 2,
+                        "III": 3,
+                        "IV": 4,
+                        "V": 5,
+                        "VI": 6,
+                        "VII": 7,
+                        "VIII": 8,
+                        "IX": 9,
+                        "X": 10,
+                    }
                     g_tok = rp.split()[-1]
                     g_num = int(g_tok) if g_tok.isdigit() else roman_map.get(g_tok, 1)
                     rem_he.append(f"שער {int_to_hebrew_gematria(g_num)}")
@@ -471,7 +521,11 @@ def _resolve_prefix_he(en_prefix: str) -> str | None:
                 return f"{head_he}, {', '.join(rem_he)}"
 
     # Longest exact boundary match in cached _PREFIX_HE_MAP
-    prefix_keys = _SORTED_PREFIX_HE_KEYS if len(_SORTED_PREFIX_HE_KEYS) == len(_PREFIX_HE_MAP) else sorted(_PREFIX_HE_MAP.keys(), key=len, reverse=True)
+    prefix_keys = (
+        _SORTED_PREFIX_HE_KEYS
+        if len(_SORTED_PREFIX_HE_KEYS) == len(_PREFIX_HE_MAP)
+        else sorted(_PREFIX_HE_MAP.keys(), key=len, reverse=True)
+    )
     for k in prefix_keys:
         if clean_p == k:
             v = _PREFIX_HE_MAP[k]
@@ -485,7 +539,7 @@ def _try_resolve_bavli(sefaria_ref: str) -> str | None:
     for tr_en, tr_he in SORTED_BAVLI_PREFIXES:
         if not sefaria_ref.startswith(tr_en):
             continue
-        rest = sefaria_ref[len(tr_en):].strip()
+        rest = sefaria_ref[len(tr_en) :].strip()
         m_single = re.match(r"^(\d+)([ab])(?:[:\s]+\d+(?:\s*[-–]\s*\d+)?)?$", rest)
         if m_single:
             daf = int_to_hebrew_gematria(int(m_single.group(1)))
@@ -531,11 +585,11 @@ def _try_resolve_tanach_or_avot(sefaria_ref: str) -> str | None:
     """Format direct Tanakh books and Pirkei Avot with canonical titles."""
     for bk_en, (bk_he, _) in SORTED_TANACH_BOOKS:
         if sefaria_ref.startswith(bk_en + " "):
-            rest = sefaria_ref[len(bk_en):].strip()
+            rest = sefaria_ref[len(bk_en) :].strip()
             if re.match(r"^\d+(?::\d+)*(?:\s*[-–]\s*\d+(?::\d+)*)?$", rest):
                 return f"{bk_he} {format_sec_nums_he(rest)}"
     if sefaria_ref.startswith("Pirkei Avot "):
-        rest = sefaria_ref[len("Pirkei Avot "):].strip()
+        rest = sefaria_ref[len("Pirkei Avot ") :].strip()
         if re.match(r"^\d+(?::\d+)*$", rest):
             return f"פרקי אבות {format_sec_nums_he(rest)}"
     return None
@@ -566,7 +620,9 @@ def validate_display_ref_completeness(sefaria_ref: str, display_ref_he: str) -> 
         return f"English ASCII letters remain in display_ref_he '{disp}' for '{sref}'"
     if DOUBLE_SPACE_RE.search(disp):
         return f"Double spaces in display_ref_he '{disp}' for '{sref}'"
-    if strip_external_ref_prefix(sref)[0] is not None or sref.startswith(("Siddur Ashkenaz,", "Siddur Sefard,", "Machzor ", "Pesach Haggadah")):
+    if strip_external_ref_prefix(sref)[0] is not None or sref.startswith(
+        ("Siddur Ashkenaz,", "Siddur Sefard,", "Machzor ", "Pesach Haggadah")
+    ):
         return None
     if is_non_classical_ref(sref):
         return f"Blacklisted non-classical work in sefaria_ref '{sref}'"
@@ -575,18 +631,20 @@ def validate_display_ref_completeness(sefaria_ref: str, display_ref_he: str) -> 
     if sref.startswith("Mishneh Torah, "):
         if "," not in disp or ("הלכות" not in disp and "הקדמה" not in disp and "סדר התפילות" not in disp):
             return f"Mishneh Torah ref '{sref}' missing hilchot/chelek in '{disp}'"
-    if sref.startswith((
-        "Zohar, ",
-        "Midrash Tanchuma, ",
-        "Midrash Tanchuma Buber, ",
-        "Shulchan Arukh, ",
-        "Tur, ",
-        "Chiddushei HaRim on Torah, ",
-        "Gevurot Hashem, ",
-        "Sha'ar HaPesukim, ",
-        "Sha'ar HaKavanot, ",
-        "Pri Etz Chaim, ",
-    )):
+    if sref.startswith(
+        (
+            "Zohar, ",
+            "Midrash Tanchuma, ",
+            "Midrash Tanchuma Buber, ",
+            "Shulchan Arukh, ",
+            "Tur, ",
+            "Chiddushei HaRim on Torah, ",
+            "Gevurot Hashem, ",
+            "Sha'ar HaPesukim, ",
+            "Sha'ar HaKavanot, ",
+            "Pri Etz Chaim, ",
+        )
+    ):
         if "," not in disp:
             return f"Multi-part ref '{sref}' missing hierarchy comma in '{disp}'"
     if sref.startswith("Sefat Emet, ") and sref.count(",") >= 2:
@@ -687,8 +745,6 @@ def slugify_book(prefix: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", prefix.lower()).strip("-") or "source"
 
 
-
-
 def resolve_book_meta(sefaria_ref: str, fallback_category: str = "") -> tuple[str, str, str, int]:
     """
     Map a Sefaria ref onto canonical `(corpus_id, book_slug, book_title_he, canonical_order)`
@@ -715,12 +771,13 @@ def resolve_book_meta(sefaria_ref: str, fallback_category: str = "") -> tuple[st
         return corp_fb, h_slug, bk_clean, 550
     for pref, (corp_id, slug_ovr, bk_he, bk_ord) in SORTED_BOOK_META_PREFIXES:
         if sref == pref or (
-            sref.startswith(pref) and (pref.endswith(" ") or (len(sref) > len(pref) and sref[len(pref)] in (" ", ",", ":")))
+            sref.startswith(pref)
+            and (pref.endswith(" ") or (len(sref) > len(pref) and sref[len(pref)] in (" ", ",", ":")))
         ):
             if pref in ("Mishneh Torah",):
                 return corp_id, slug_ovr or "mishneh-torah", bk_he, bk_ord
             if pref in ("Jerusalem Talmud ", "Mishnah "):
-                tract_en = sref[len(pref):].split(",")[0].strip()
+                tract_en = sref[len(pref) :].split(",")[0].strip()
                 tract_en = re.split(r"\s+\d", tract_en)[0].strip()
                 tract_he = BAVLI_TRACTATES_HE.get(tract_en) or _resolve_prefix_he(f"{pref}{tract_en}") or bk_he
                 if pref == "Jerusalem Talmud " and tract_he.startswith("ירושלמי "):
@@ -827,7 +884,7 @@ def _run_self_test() -> int:
         ("Ma'oz Tzur 4", "פיוט מעוז צור ד׳"),
         ("Taalumot Chokhmah on Ecclesiastes 9:1", "תעלומות חכמה על קהלת ט׳:א׳"),
         ("Zohar, Vayera 12:1", "זוהר הקדוש, וירא י״ב:א׳"),
-        ("External:ספר מצוות גדול (סמ\"ג)", "ספר מצוות גדול (סמ\"ג)"),
+        ('External:ספר מצוות גדול (סמ"ג)', 'ספר מצוות גדול (סמ"ג)'),
         ("Wikisource:פיוט מעוז צור", "פיוט מעוז צור"),
         ("Dicta:פני יהושע על שבת כ״א ע״ב", "פני יהושע על שבת כ״א ע״ב"),
         ("Duties of the Heart, Fifth Treatise on Devotion of All Deeds 5", "חובות הלבבות, שער יחוד המעשה ה׳"),
@@ -849,9 +906,15 @@ def _run_self_test() -> int:
         ("Bereishit Rabbah slug", resolve_book_meta("Bereishit Rabbah 84:3")[1] == "bereshit-rabbah"),
         ("Bereshit Rabbah slug", resolve_book_meta("Bereshit Rabbah 89:6")[1] == "bereshit-rabbah"),
         ("Shem MiShmuel corpus", resolve_book_meta("Shem MiShmuel, Passover 12:3")[0] == "shem_mishmuel"),
-        ("Wikisource Maoz Tzur slug", resolve_book_meta("Wikisource:פיוט מעוז צור", "rishonim")[1] == "piyut-maoz-tzur"),
+        (
+            "Wikisource Maoz Tzur slug",
+            resolve_book_meta("Wikisource:פיוט מעוז צור", "rishonim")[1] == "piyut-maoz-tzur",
+        ),
         ("Dicta ext slug", resolve_book_meta("Dicta:ספר אלמוני פלמוני", "rishonim")[1].startswith("ext-")),
-        ("Non-classical Sermons", is_non_classical_ref("Sermons Unto My People, Chanuka, Purim, and Special Shabbatot 2:1")),
+        (
+            "Non-classical Sermons",
+            is_non_classical_ref("Sermons Unto My People, Chanuka, Purim, and Special Shabbatot 2:1"),
+        ),
         ("Non-classical Moreh", is_non_classical_ref("Moreh Nevukhei HaZeman, Gate 11; Inquiry of the Ancestors 7:25")),
         ("Non-classical Ein Yaakov Glick", is_non_classical_ref("Ein Yaakov (Glick Edition), Yoma 3:20")),
         ("Classical Ein Yaakov", not is_non_classical_ref("Ein Yaakov, Bava Metzia 10:1")),

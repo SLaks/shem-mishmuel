@@ -70,12 +70,55 @@ _DIYUK_TAIL_SPLIT_RX = re.compile(
     r"\s+(?:מלשון|לשון|פירוש|מדוע|שמשמע|כלומר|ואילו|ולא|בלי|בלא|כי|מיותר|ע[\"״]כ|מול|קודם|-|–)(?:\s+|$)"
 )
 _DIYUK_TRAILING_META = frozenset({"המפסיקים", "מיותר", "להדליק", "נרות"})
-_DIYUK_SINGLE_SKIP = frozenset({
-    "את", "של", "על", "אל", "מן", "כי", "לא", "לו", "לי", "לה", "בו", "בה",
-    "או", "גם", "כל", "עם", "הוא", "היא", "הם", "הן", "אשר", "אלא", "אבל",
-    "כמו", "כך", "כן", "מה", "מי", "יש", "אין", "אם", "עד", "רק", "עוד",
-    "פני", "לפני", "אחר", "תחת", "בין", "תוך", "לפי", "היה", "היו", "די", "פי",
-})
+_DIYUK_SINGLE_SKIP = frozenset(
+    {
+        "את",
+        "של",
+        "על",
+        "אל",
+        "מן",
+        "כי",
+        "לא",
+        "לו",
+        "לי",
+        "לה",
+        "בו",
+        "בה",
+        "או",
+        "גם",
+        "כל",
+        "עם",
+        "הוא",
+        "היא",
+        "הם",
+        "הן",
+        "אשר",
+        "אלא",
+        "אבל",
+        "כמו",
+        "כך",
+        "כן",
+        "מה",
+        "מי",
+        "יש",
+        "אין",
+        "אם",
+        "עד",
+        "רק",
+        "עוד",
+        "פני",
+        "לפני",
+        "אחר",
+        "תחת",
+        "בין",
+        "תוך",
+        "לפי",
+        "היה",
+        "היו",
+        "די",
+        "פי",
+    }
+)
 
 CONTENT_ABBR: dict[str, tuple[str, ...]] = {
     "הקבה": ("הקדוש", "ברוך", "הוא"),
@@ -102,40 +145,215 @@ CONTENT_ABBR: dict[str, tuple[str, ...]] = {
     "שהש": ("שיר", "השירים"),
 }
 
-DROP_ABBR = frozenset({
-    "עש", "עכל", "וכו", "וגו", "וכולי", "עיש", "כמש", "עפי", "עי", "עפ",
-    "עכ", "ממ", "אעפ", "אעפכ", "רל", "שנ", "שנא", "דכתי", "ההד", "כלו",
-})
+DROP_ABBR = frozenset(
+    {
+        "עש",
+        "עכל",
+        "וכו",
+        "וגו",
+        "וכולי",
+        "עיש",
+        "כמש",
+        "עפי",
+        "עי",
+        "עפ",
+        "עכ",
+        "ממ",
+        "אעפ",
+        "אעפכ",
+        "רל",
+        "שנ",
+        "שנא",
+        "דכתי",
+        "ההד",
+        "כלו",
+    }
+)
 
-STOP_WORDS = frozenset({
-    "את", "של", "על", "אל", "מן", "כי", "לא", "לו", "לי", "לה", "בו", "בה",
-    "או", "גם", "כל", "עם", "זה", "זו", "זאת", "הוא", "היא", "הם", "הן",
-    "אשר", "אלא", "אבל", "כמו", "כך", "כן", "מה", "מי", "יש", "אין", "אם",
-    "עד", "רק", "עוד", "פני", "לפני", "אחר", "תחת", "בין", "תוך", "לפי",
-    "היה", "היו", "יהיה", "להיות", "אמר", "אמרו", "אומר", "נאמר", "שנאמר",
-    "כתיב", "דכתיב", "כתוב", "שכתוב", "מאי", "דא", "הא", "דהא", "הכי",
-    "ליה", "להו", "ביה", "מניה", "כד", "דלא", "ולא", "וכי", "והא", "היינו",
-    "כדי", "מפני", "לכן", "לפיכך", "כאשר", "מתוך", "אינו", "אינה", "אינם",
-    "פי", "ידי", "שום", "שלא", "ואין", "שיש", "אותו", "אותה", "אותם",
-    "שלו", "שלהם", "בהם", "להם", "לנו", "אלו", "הללו", "כבר", "הנה", "הרי",
-    "די", "ד", "אצל", "ממנו", "ממנה", "עליו", "עליהם", "אליו", "אליהם",
-})
+STOP_WORDS = frozenset(
+    {
+        "את",
+        "של",
+        "על",
+        "אל",
+        "מן",
+        "כי",
+        "לא",
+        "לו",
+        "לי",
+        "לה",
+        "בו",
+        "בה",
+        "או",
+        "גם",
+        "כל",
+        "עם",
+        "זה",
+        "זו",
+        "זאת",
+        "הוא",
+        "היא",
+        "הם",
+        "הן",
+        "אשר",
+        "אלא",
+        "אבל",
+        "כמו",
+        "כך",
+        "כן",
+        "מה",
+        "מי",
+        "יש",
+        "אין",
+        "אם",
+        "עד",
+        "רק",
+        "עוד",
+        "פני",
+        "לפני",
+        "אחר",
+        "תחת",
+        "בין",
+        "תוך",
+        "לפי",
+        "היה",
+        "היו",
+        "יהיה",
+        "להיות",
+        "אמר",
+        "אמרו",
+        "אומר",
+        "נאמר",
+        "שנאמר",
+        "כתיב",
+        "דכתיב",
+        "כתוב",
+        "שכתוב",
+        "מאי",
+        "דא",
+        "הא",
+        "דהא",
+        "הכי",
+        "ליה",
+        "להו",
+        "ביה",
+        "מניה",
+        "כד",
+        "דלא",
+        "ולא",
+        "וכי",
+        "והא",
+        "היינו",
+        "כדי",
+        "מפני",
+        "לכן",
+        "לפיכך",
+        "כאשר",
+        "מתוך",
+        "אינו",
+        "אינה",
+        "אינם",
+        "פי",
+        "ידי",
+        "שום",
+        "שלא",
+        "ואין",
+        "שיש",
+        "אותו",
+        "אותה",
+        "אותם",
+        "שלו",
+        "שלהם",
+        "בהם",
+        "להם",
+        "לנו",
+        "אלו",
+        "הללו",
+        "כבר",
+        "הנה",
+        "הרי",
+        "די",
+        "ד",
+        "אצל",
+        "ממנו",
+        "ממנה",
+        "עליו",
+        "עליהם",
+        "אליו",
+        "אליהם",
+    }
+)
 
-TRAILING_DANGLING = frozenset({
-    "של", "את", "על", "אל", "מן", "אלא", "כי", "אשר", "כדי", "מפני", "לפי",
-    "כאשר", "בין", "תחת", "אצל", "עם", "או", "גם", "אבל", "די", "פי", "ידי",
-    "שנאמר", "דכתיב", "כתיב", "וכתיב", "כמו", "לכן", "לפיכך", "לא", "ולא",
-    "אין", "ואין",
-})
+TRAILING_DANGLING = frozenset(
+    {
+        "של",
+        "את",
+        "על",
+        "אל",
+        "מן",
+        "אלא",
+        "כי",
+        "אשר",
+        "כדי",
+        "מפני",
+        "לפי",
+        "כאשר",
+        "בין",
+        "תחת",
+        "אצל",
+        "עם",
+        "או",
+        "גם",
+        "אבל",
+        "די",
+        "פי",
+        "ידי",
+        "שנאמר",
+        "דכתיב",
+        "כתיב",
+        "וכתיב",
+        "כמו",
+        "לכן",
+        "לפיכך",
+        "לא",
+        "ולא",
+        "אין",
+        "ואין",
+    }
+)
 
-LEADING_META = frozenset({
-    "שנאמר", "דכתיב", "כתיב", "וכתיב", "שכתוב", "כדכתיב", "וכן", "והנה",
-    "אלא", "כי", "של",
-})
+LEADING_META = frozenset(
+    {
+        "שנאמר",
+        "דכתיב",
+        "כתיב",
+        "וכתיב",
+        "שכתוב",
+        "כדכתיב",
+        "וכן",
+        "והנה",
+        "אלא",
+        "כי",
+        "של",
+    }
+)
 
-PHONETIC_PAIRS = frozenset({
-    "אע", "עא", "סש", "שס", "טת", "תט", "כק", "קכ", "הא", "אה", "חכ", "כח",
-})
+PHONETIC_PAIRS = frozenset(
+    {
+        "אע",
+        "עא",
+        "סש",
+        "שס",
+        "טת",
+        "תט",
+        "כק",
+        "קכ",
+        "הא",
+        "אה",
+        "חכ",
+        "כח",
+    }
+)
 
 NON_ARTICLE_H3 = frozenset({"הוא", "היא", "היה", "הנה", "הוי", "הרי", "הדא"})
 
@@ -218,9 +436,7 @@ def _norm_hebrew_word(
     if not letters:
         return _HebToken("", "", "", (), False, False, raw, start, end, in_paren, has_sentence_break)
     if letters in ("יהוה", "יי") or (has_quote and _YHWH_QUOTED_RX.match(letters)):
-        return _HebToken(
-            "יהוה", "יהוה", "YHWH", ("YHWH",), False, False, raw, start, end, in_paren, has_sentence_break
-        )
+        return _HebToken("יהוה", "יהוה", "YHWH", ("YHWH",), False, False, raw, start, end, in_paren, has_sentence_break)
     l_norm = _ELOK_RX.sub(r"\1אלה", letters)
     fin = l_norm.translate(_FINAL_TRANS)
     skel = _to_skel(fin)
@@ -308,12 +524,7 @@ def _word_sim(a: _HebToken, b: _HebToken) -> tuple[float, bool]:
         if dist == 1:
             if min(len(a_stem), len(b_stem)) >= 5:
                 return (1.8, True)
-            if (
-                len(a_stem) == len(b_stem)
-                and len(a_stem) >= 4
-                and a_stem[0] == b_stem[0]
-                and a_stem[-1] == b_stem[-1]
-            ):
+            if len(a_stem) == len(b_stem) and len(a_stem) >= 4 and a_stem[0] == b_stem[0] and a_stem[-1] == b_stem[-1]:
                 return (1.8, True)
             if (
                 len(a_stem) == 3
@@ -410,7 +621,9 @@ def _tokenize(
                 _norm_hebrew_word("יהיה", start=start, end=end, in_paren=in_paren, has_sentence_break=has_sent_break)
             )
             continue
-        tokens.append(_norm_hebrew_word(raw, start=start, end=end, in_paren=in_paren, has_sentence_break=has_sent_break))
+        tokens.append(
+            _norm_hebrew_word(raw, start=start, end=end, in_paren=in_paren, has_sentence_break=has_sent_break)
+        )
     return tokens
 
 
@@ -635,9 +848,7 @@ def find_quoted_spans(
             prev["matched_words"] += cur["matched_words"]
             prev["strong_matches"] += cur["strong_matches"]
             prev["score"] += cur["score"]
-            prev["span_words"] = sum(
-                1 for k in range(prev["ex_first"], prev["ex_last"] + 1) if not ex_toks[k].in_paren
-            )
+            prev["span_words"] = sum(1 for k in range(prev["ex_first"], prev["ex_last"] + 1) if not ex_toks[k].in_paren)
         else:
             merged.append(cur)
 
@@ -663,7 +874,7 @@ def find_quoted_spans(
 
 
 def _build_diyuk_word_pattern(word_he: str) -> str:
-    letters = [c for c in strip_diacritics(word_he) if "\u05D0" <= c <= "\u05EA"]
+    letters = [c for c in strip_diacritics(word_he) if "\u05d0" <= c <= "\u05ea"]
     if not letters:
         return ""
     if len(letters) >= 4 and letters[0] == "ה":
@@ -711,8 +922,7 @@ def find_diyuk_span(
     if core_head and core_head != cleaned:
         core_words = [w for w in re.split(r"[\s\u05BE]+", core_head) if _HAS_HEB_RX.search(w)]
         if len(core_words) >= 2 or (
-            len(core_words) == 1
-            and _NON_HEB_RX.sub("", strip_diacritics(core_words[0])) not in _DIYUK_SINGLE_SKIP
+            len(core_words) == 1 and _NON_HEB_RX.sub("", strip_diacritics(core_words[0])) not in _DIYUK_SINGLE_SKIP
         ):
             candidates.append(core_head)
 
@@ -757,6 +967,7 @@ def find_diyuk_span(
             continue
         if len(matches) == 1 or not quote_spans:
             return matches[0]
+
         # Prefer match overlapping or closest to the matched quoted phrase
         def _dist(sp: list[int]) -> tuple[int, int]:
             s, e = sp
@@ -1105,11 +1316,14 @@ def apply_corpus(
                     diyuk_with_span += 1
                     key0 = _override_key(mid, str(cit.get("citation_id") or ""), 0)
                     if key0 in ov_entries and (ov_entries[key0].get("diyuk_substring") or "").strip():
-                        if find_diyuk_span(
-                            cit["canonical_excerpt_he"],
-                            dc["diyuk_phrase_he"],
-                            quote_spans=cit.get("quote_spans"),
-                        ) is None:
+                        if (
+                            find_diyuk_span(
+                                cit["canonical_excerpt_he"],
+                                dc["diyuk_phrase_he"],
+                                quote_spans=cit.get("quote_spans"),
+                            )
+                            is None
+                        ):
                             diyuk_from_ov += 1
             for ea in cit.get("extra_anchors") or []:
                 ea_ex = (ea.get("excerpt_he") or cit["canonical_excerpt_he"]).strip()
@@ -1184,11 +1398,7 @@ def prepare_llm_batches(
                 citation_mode=mode,
                 config=config,
             )
-            need_q0 = (
-                not det_q
-                and ex_words >= config.min_excerpt_words
-                and (an_words / max(1, ex_words)) <= 0.78
-            )
+            need_q0 = not det_q and ex_words >= config.min_excerpt_words and (an_words / max(1, ex_words)) <= 0.78
             dp = ((cit.get("diyuk_check") or {}).get("diyuk_phrase_he") or "").strip()
             det_d = find_diyuk_span(raw_ex, dp, quote_spans=det_q) if dp else None
             need_d0 = bool(dp and det_d is None)
@@ -1203,21 +1413,23 @@ def prepare_llm_batches(
                     need_d0 = False
 
             if need_q0 or need_d0:
-                items.append({
-                    "key": key0,
-                    "maamar_id": mid,
-                    "citation_id": cid,
-                    "anchor_idx": 0,
-                    "display_ref_he": cit.get("display_ref_he") or "",
-                    "citation_mode": mode,
-                    "anchor_text": anc_text,
-                    "anchor_expanded_he": expand_anchor_rashei_tevos(anc_text, seg_rt, anc_s, anc_e),
-                    "excerpt_he": raw_ex,
-                    "excerpt_sha256": fp0,
-                    "need_quote": need_q0,
-                    "need_diyuk": need_d0,
-                    "diyuk_phrase_he": dp if need_d0 else "",
-                })
+                items.append(
+                    {
+                        "key": key0,
+                        "maamar_id": mid,
+                        "citation_id": cid,
+                        "anchor_idx": 0,
+                        "display_ref_he": cit.get("display_ref_he") or "",
+                        "citation_mode": mode,
+                        "anchor_text": anc_text,
+                        "anchor_expanded_he": expand_anchor_rashei_tevos(anc_text, seg_rt, anc_s, anc_e),
+                        "excerpt_he": raw_ex,
+                        "excerpt_sha256": fp0,
+                        "need_quote": need_q0,
+                        "need_diyuk": need_d0,
+                        "diyuk_phrase_he": dp if need_d0 else "",
+                    }
+                )
 
             # Extra anchors (index >= 1) with independent misses
             for idx, ea in enumerate(cit.get("extra_anchors") or [], 1):
@@ -1238,32 +1450,30 @@ def prepare_llm_batches(
                     citation_mode=mode,
                     config=config,
                 )
-                need_qe = (
-                    not det_ea
-                    and ea_ex_w >= config.min_excerpt_words
-                    and (ea_an_w / max(1, ea_ex_w)) <= 0.78
-                )
+                need_qe = not det_ea and ea_ex_w >= config.min_excerpt_words and (ea_an_w / max(1, ea_ex_w)) <= 0.78
                 fp_e = excerpt_fingerprint(ea_ex)
                 key_e = _override_key(mid, cid, idx)
                 ov_e = ov_entries.get(key_e)
                 if isinstance(ov_e, dict) and ov_e.get("excerpt_sha256") == fp_e and "quote_substrings" in ov_e:
                     need_qe = False
                 if need_qe:
-                    items.append({
-                        "key": key_e,
-                        "maamar_id": mid,
-                        "citation_id": cid,
-                        "anchor_idx": idx,
-                        "display_ref_he": cit.get("display_ref_he") or "",
-                        "citation_mode": mode,
-                        "anchor_text": ea_text,
-                        "anchor_expanded_he": expand_anchor_rashei_tevos(ea_text, seg_rt, ea_s, ea_e),
-                        "excerpt_he": ea_ex,
-                        "excerpt_sha256": fp_e,
-                        "need_quote": True,
-                        "need_diyuk": False,
-                        "diyuk_phrase_he": "",
-                    })
+                    items.append(
+                        {
+                            "key": key_e,
+                            "maamar_id": mid,
+                            "citation_id": cid,
+                            "anchor_idx": idx,
+                            "display_ref_he": cit.get("display_ref_he") or "",
+                            "citation_mode": mode,
+                            "anchor_text": ea_text,
+                            "anchor_expanded_he": expand_anchor_rashei_tevos(ea_text, seg_rt, ea_s, ea_e),
+                            "excerpt_he": ea_ex,
+                            "excerpt_sha256": fp_e,
+                            "need_quote": True,
+                            "need_diyuk": False,
+                            "diyuk_phrase_he": "",
+                        }
+                    )
 
     batches = pack_batches(
         items,
@@ -1428,17 +1638,16 @@ def _run_self_test() -> int:
         "לְהִשְׂתָּרֵר עִם אֱלֹהִים וְעִם אֲנָשִׁים הַמִּתְקוֹמְמִים בְּלֶכְתָּם עַתָּה אֶל אַדְמַת נֵכָר."
     )
     sforno_anc = (
-        'הספורנו בפרשת ויגש מ"ו פסוק ה\' וישאו בני ישראל, שהיו צריכין מכאן ואילך להיותם '
+        "הספורנו בפרשת ויגש מ\"ו פסוק ה' וישאו בני ישראל, שהיו צריכין מכאן ואילך להיותם "
         'עם בני ישראל להשתרר עם אלקים ועם אנשים המתקוממים בלכתם עתה אל אדמת נכר עכ"ל'
     )
     _check(find_quoted_spans(sforno_ex, sforno_anc, citation_mode="direct_quote") == [], "sforno whole excerpt")
 
     # 3. Jeremiah 2:2 typo (לכחך/לכתך) + maqaf
-    jer_ex = (
-        "הָלֹ֡ךְ וְֽקָרָ֩אתָ֩ בְאׇזְנֵ֨י יְרוּשָׁלַ֜͏ִם לֵאמֹ֗ר כֹּ֚ה אָמַ֣ר יְהֹוָ֔ה "
-        "זָכַ֤רְתִּי לָךְ֙ חֶ֣סֶד נְעוּרַ֔יִךְ אַהֲבַ֖ת כְּלוּלֹתָ֑יִךְ לֶכְתֵּ֤ךְ אַֽחֲרַי֙ בַּמִּדְבָּ֔ר בְּאֶ֖רֶץ לֹ֥א זְרוּעָֽה׃"
+    jer_ex = "הָלֹ֡ךְ וְֽקָרָ֩אתָ֩ בְאׇזְנֵ֨י יְרוּשָׁלַ֜͏ִם לֵאמֹ֗ר כֹּ֚ה אָמַ֣ר יְהֹוָ֔ה זָכַ֤רְתִּי לָךְ֙ חֶ֣סֶד נְעוּרַ֔יִךְ אַהֲבַ֖ת כְּלוּלֹתָ֑יִךְ לֶכְתֵּ֤ךְ אַֽחֲרַי֙ בַּמִּדְבָּ֔ר בְּאֶ֖רֶץ לֹ֥א זְרוּעָֽה׃"
+    jer_sp = find_quoted_spans(
+        jer_ex, "זכרתי לך חסד נעוריך אהבת כלילותיך לכחך אחרי במדבר בארץ לא זרועה", citation_mode="direct_quote"
     )
-    jer_sp = find_quoted_spans(jer_ex, "זכרתי לך חסד נעוריך אהבת כלילותיך לכחך אחרי במדבר בארץ לא זרועה", citation_mode="direct_quote")
     _check(len(jer_sp) == 1, "jer_sp count")
     _check(jer_ex[jer_sp[0][0] : jer_sp[0][1]].startswith("זָכַ֤רְתִּי"), "jer_sp prefix")
 
@@ -1453,7 +1662,12 @@ def _run_self_test() -> int:
         {"char_start": 99, "char_end": 105, "abbr": 'ויצה"ר', "expanded_he": "ויצר הרע"},
     ]
     ber_sp = find_quoted_spans(
-        ber_ex, 'דלבבכם הפירוש שני לבבות יצ"ט ויצה"ר', seg_rashei_tevos=rt, anchor_start=70, anchor_end=105, citation_mode="paraphrase"
+        ber_ex,
+        'דלבבכם הפירוש שני לבבות יצ"ט ויצה"ר',
+        seg_rashei_tevos=rt,
+        anchor_start=70,
+        anchor_end=105,
+        citation_mode="paraphrase",
     )
     _check(len(ber_sp) == 1 and ber_ex[ber_sp[0][0] : ber_sp[0][1]] == "בִּשְׁנֵי יְצָרֶיךָ, בְּיֵצֶר טוֹב וּבְיֵצֶר רָע", "ber_sp rt")
 
@@ -1469,7 +1683,9 @@ def _run_self_test() -> int:
         "שתי נרות מזרחיים דולקין מדשן את המזרחי ומניח את המערבי דולק שממנו מדליק את המנורה בין הערבים "
         "מצאו שכבה מדשנו ומדליקו ממזבח העולה, והילכך לעולם נר מערבי דולק להדליק ממנו האחרים כמו בין הערבים שהי' עושה בשעת הנס."
     )
-    _check(find_quoted_spans(ran_ex, "מדברי הר\"ן הי' דולק והולך לעולם", citation_mode="paraphrase") == [], "ran negative")
+    _check(
+        find_quoted_spans(ran_ex, "מדברי הר\"ן הי' דולק והולך לעולם", citation_mode="paraphrase") == [], "ran negative"
+    )
 
     # 6. Upgraded diyuk tests
     rashi_ex = "מעמק חברון. וַהֲלֹא חֶבְרוֹן בָּהָר, אֶלָּא מֵעֵצָה עֲמֻקָּה שֶׁל אוֹתוֹ צַדִּיק"
@@ -1494,12 +1710,18 @@ def _run_self_test() -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Precompute quoted-phrase and diyuk spans on Shem MiShmuel citations.")
     mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--apply-corpus", action="store_true", help="Compute and persist spans onto data/maamarim/**/*.json")
+    mode.add_argument(
+        "--apply-corpus", action="store_true", help="Compute and persist spans onto data/maamarim/**/*.json"
+    )
     mode.add_argument("--prepare-llm-batches", action="store_true", help="Write hlbatch_*.json into --run-dir")
-    mode.add_argument("--merge-llm-batches", action="store_true", help="Merge hlout_*.json from --run-dir into overrides")
+    mode.add_argument(
+        "--merge-llm-batches", action="store_true", help="Merge hlout_*.json from --run-dir into overrides"
+    )
     mode.add_argument("--self-test", action="store_true", help="Run offline deterministic unit checks")
     parser.add_argument("--run-dir", type=Path, help="Explicit run directory (required for prepare/merge)")
-    parser.add_argument("--dry-run", action="store_true", help="For --apply-corpus: compute stats without writing shards")
+    parser.add_argument(
+        "--dry-run", action="store_true", help="For --apply-corpus: compute stats without writing shards"
+    )
     args = parser.parse_args()
 
     if args.self_test:

@@ -14,18 +14,20 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 from smlib import hebrew_text as ht  # noqa: E402
 
-MAQAF = "\u05BE"
-PASEQ = "\u05C0"
-SOF_PASUQ = "\u05C3"
-NUN_HAFUKHA = "\u05C6"
+MAQAF = "\u05be"
+PASEQ = "\u05c0"
+SOF_PASUQ = "\u05c3"
+NUN_HAFUKHA = "\u05c6"
 
 # "בְּנֵי־יִשְׂרָאֵל" (pointed, maqaf-joined)
-BNEI_YISRAEL_POINTED = "\u05D1\u05BC\u05B0\u05E0\u05B5\u05D9" + MAQAF + "\u05D9\u05B4\u05E9\u05C2\u05B0\u05E8\u05B8\u05D0\u05B5\u05DC"
-BNEI = "\u05D1\u05E0\u05D9"
-YISRAEL = "\u05D9\u05E9\u05E8\u05D0\u05DC"
+BNEI_YISRAEL_POINTED = (
+    "\u05d1\u05bc\u05b0\u05e0\u05b5\u05d9" + MAQAF + "\u05d9\u05b4\u05e9\u05c2\u05b0\u05e8\u05b8\u05d0\u05b5\u05dc"
+)
+BNEI = "\u05d1\u05e0\u05d9"
+YISRAEL = "\u05d9\u05e9\u05e8\u05d0\u05dc"
 # "וַיֹּ֥אמֶר" with tipcha (U+0596) and meteg-like cantillation
-VAYOMER_TAAMIM = "\u05D5\u05B7\u05D9\u05BC\u05B9\u0596\u05D0\u05DE\u05B6\u05E8"
-VAYOMER = "\u05D5\u05D9\u05D0\u05DE\u05E8"
+VAYOMER_TAAMIM = "\u05d5\u05b7\u05d9\u05bc\u05b9\u0596\u05d0\u05de\u05b6\u05e8"
+VAYOMER = "\u05d5\u05d9\u05d0\u05de\u05e8"
 
 
 class TestStripDiacritics(unittest.TestCase):
@@ -40,11 +42,11 @@ class TestStripDiacritics(unittest.TestCase):
         self.assertEqual(ht.strip_diacritics(s), VAYOMER + " " + PASEQ + " " + YISRAEL + SOF_PASUQ + NUN_HAFUKHA)
 
     def test_qamats_qatan_rafe_upper_dot_removed(self) -> None:
-        s = "\u05DB\u05C7\u05DC" + "\u05BF" + "\u05C4"
-        self.assertEqual(ht.strip_diacritics(s), "\u05DB\u05DC")
+        s = "\u05db\u05c7\u05dc" + "\u05bf" + "\u05c4"
+        self.assertEqual(ht.strip_diacritics(s), "\u05db\u05dc")
 
     def test_geresh_gershayim_untouched(self) -> None:
-        s = "\u05E8\u05E9\u05F4\u05D9 \u05E4\u05F3"
+        s = "\u05e8\u05e9\u05f4\u05d9 \u05e4\u05f3"
         self.assertEqual(ht.strip_diacritics(s), s)
 
     def test_none_and_empty(self) -> None:
@@ -80,7 +82,7 @@ class TestHasDiacritics(unittest.TestCase):
 
     def test_pointed_detected(self) -> None:
         self.assertTrue(ht.has_diacritics(BNEI_YISRAEL_POINTED))
-        self.assertTrue(ht.has_diacritics("\u05D0\u0591"))
+        self.assertTrue(ht.has_diacritics("\u05d0\u0591"))
 
     def test_empty(self) -> None:
         self.assertFalse(ht.has_diacritics(""))

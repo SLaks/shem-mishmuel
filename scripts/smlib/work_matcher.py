@@ -121,6 +121,7 @@ _VOL_CHUMASH_TO_RABBAH: dict[str, tuple[str, str, str, int]] = {
 
 def _hrd() -> Any:
     import hebrew_ref_data as hrd  # type: ignore[import-not-found]
+
     return hrd
 
 
@@ -140,10 +141,10 @@ def norm_work_title(text: str | None, *, skeleton: bool = False) -> str:
         return s.lower()
     no_q = re.sub(r"[\"'״׳()\[\],.:;\-–—]+", " ", s.lower())
     no_q = re.sub(r"\s+", " ", no_q).strip()
-    for pref in ("ספר ", "פירוש ", "שו\"ת ", "שוט ", "חיבור ", "חבור "):
+    for pref in ("ספר ", "פירוש ", 'שו"ת ', "שוט ", "חיבור ", "חבור "):
         if no_q.startswith(pref) and len(no_q) > len(pref) + 3:
             no_q = no_q[len(pref) :].strip()
-    return skeleton_vav_yod(no_q) if any("\u05D0" <= c <= "\u05EA" for c in no_q) else no_q
+    return skeleton_vav_yod(no_q) if any("\u05d0" <= c <= "\u05ea" for c in no_q) else no_q
 
 
 def _norm_check_str(s: str | None) -> str:
@@ -191,7 +192,7 @@ def _compiled_sefer_aliases() -> tuple[
                     short_quoted_rows.append((al_with_q, item))
                 continue
             exact_rows.append((al_q, item))
-            if any("\u05D0" <= c <= "\u05EA" for c in al_q):
+            if any("\u05d0" <= c <= "\u05ea" for c in al_q):
                 sk = skeleton_vav_yod(al_q)
                 if sk and len(sk) >= 3:
                     skel_rows.append((sk, item))
@@ -228,21 +229,32 @@ def _he_maps() -> tuple[dict[str, str], dict[str, str], dict[str, str], dict[str
             clean_en = en_p.removeprefix("Parashat ").strip()
             he_parsha.setdefault(he_p, clean_en)
             he_parsha.setdefault(bare_he, clean_en)
-        elif en_p not in ("Bereshit", "Bereishit", "Genesis", "Exodus", "Leviticus", "Numbers", "Deuteronomy", "Shemini"):
+        elif en_p not in (
+            "Bereshit",
+            "Bereishit",
+            "Genesis",
+            "Exodus",
+            "Leviticus",
+            "Numbers",
+            "Deuteronomy",
+            "Shemini",
+        ):
             he_parsha.setdefault(he_p, en_p)
-    he_parsha.update({
-        "בראשית": "Bereshit",
-        "שמות": "Shemot",
-        "ויקרא": "Vayikra",
-        "במדבר": "Bamidbar",
-        "דברים": "Devarim",
-        "כי תצא": "Ki Teitzei",
-        "שלח לך": "Sh'lach",
-        "שלח": "Sh'lach",
-        "שמיני": "Shmini",
-        "נשא": "Nasso",
-        "האזינו": "Ha'azinu",
-    })
+    he_parsha.update(
+        {
+            "בראשית": "Bereshit",
+            "שמות": "Shemot",
+            "ויקרא": "Vayikra",
+            "במדבר": "Bamidbar",
+            "דברים": "Devarim",
+            "כי תצא": "Ki Teitzei",
+            "שלח לך": "Sh'lach",
+            "שלח": "Sh'lach",
+            "שמיני": "Shmini",
+            "נשא": "Nasso",
+            "האזינו": "Ha'azinu",
+        }
+    )
     for en_node, (_sec_id, vol_id, stype, _ov, title_he, aliases) in NODE_CATALOG.items():
         if stype == "parsha":
             en_clean = en_node
@@ -265,20 +277,22 @@ def _he_maps() -> tuple[dict[str, str], dict[str, str], dict[str, str], dict[str
             words = short_he.split()
             if len(words) >= 3 and words[0] == "הלכות":
                 rambam_hilchot.setdefault(" ".join(words[:2]), full_en)
-    rambam_hilchot.update({
-        "הלכות חנוכה": "Mishneh Torah, Scroll of Esther and Hanukkah",
-        "הלכות מגילה": "Mishneh Torah, Scroll of Esther and Hanukkah",
-        "הלכות מלאכים": "Mishneh Torah, Kings and Wars",
-        "הלכות מלכים": "Mishneh Torah, Kings and Wars",
-        "הלכות מלוה ולוה": "Mishneh Torah, Creditor and Debtor",
-        "הלכות תפלה": "Mishneh Torah, Prayer and the Priestly Blessing",
-        "הלכות עכו\"ם": "Mishneh Torah, Foreign Worship and Customs of the Nations",
-        "הלכות ע\"ז": "Mishneh Torah, Foreign Worship and Customs of the Nations",
-        "הלכות יסוה\"ת": "Mishneh Torah, Foundations of the Torah",
-        "הלכות סנהדרין": "Mishneh Torah, The Sanhedrin and the Penalties within Their Jurisdiction",
-        "הלכות רוצח": "Mishneh Torah, Murderer and the Preservation of Life",
-        "הלכות ביכורים": "Mishneh Torah, First Fruits and other Gifts to Priests Outside the Sanctuary",
-    })
+    rambam_hilchot.update(
+        {
+            "הלכות חנוכה": "Mishneh Torah, Scroll of Esther and Hanukkah",
+            "הלכות מגילה": "Mishneh Torah, Scroll of Esther and Hanukkah",
+            "הלכות מלאכים": "Mishneh Torah, Kings and Wars",
+            "הלכות מלכים": "Mishneh Torah, Kings and Wars",
+            "הלכות מלוה ולוה": "Mishneh Torah, Creditor and Debtor",
+            "הלכות תפלה": "Mishneh Torah, Prayer and the Priestly Blessing",
+            'הלכות עכו"ם': "Mishneh Torah, Foreign Worship and Customs of the Nations",
+            'הלכות ע"ז': "Mishneh Torah, Foreign Worship and Customs of the Nations",
+            'הלכות יסוה"ת': "Mishneh Torah, Foundations of the Torah",
+            "הלכות סנהדרין": "Mishneh Torah, The Sanhedrin and the Penalties within Their Jurisdiction",
+            "הלכות רוצח": "Mishneh Torah, Murderer and the Preservation of Life",
+            "הלכות ביכורים": "Mishneh Torah, First Fruits and other Gifts to Priests Outside the Sanctuary",
+        }
+    )
 
     midrash_rabbah: dict[str, str] = {
         "בראשית רבה": "Bereshit Rabbah",
@@ -315,8 +329,8 @@ def derive_hilchot_keyword_map() -> list[tuple[tuple[str, ...], tuple[str, ...]]
                 by_en[en_short].add(" ".join(kws[:2]))
     by_en.setdefault("Kings and Wars", set()).update({"מלאכים", "מלכים"})
     by_en.setdefault("Scroll of Esther and Hanukkah", set()).update({"חנוכה", "מגילה"})
-    by_en.setdefault("Foundations of the Torah", set()).update({"יסודי", "יסוה\"ת"})
-    by_en.setdefault("Foreign Worship and Customs of the Nations", set()).update({"עכו\"ם", "עכום", "עבודה זרה"})
+    by_en.setdefault("Foundations of the Torah", set()).update({"יסודי", 'יסוה"ת'})
+    by_en.setdefault("Foreign Worship and Customs of the Nations", set()).update({'עכו"ם', "עכום", "עבודה זרה"})
     out: list[tuple[tuple[str, ...], tuple[str, ...]]] = []
     # Sort more specific multi-word keywords first
     for en_short, kw_set in sorted(by_en.items(), key=lambda kv: -max(len(x) for x in kv[1])):
@@ -324,15 +338,31 @@ def derive_hilchot_keyword_map() -> list[tuple[tuple[str, ...], tuple[str, ...]]
     return out
 
 
-_GENERIC_COMMENTARY_LHS = frozenset({
-    "פירוש", "פי", "באור", "ביאור", "חדושי", "חידושי", "חדוש", "חידוש",
-    "לקוטי", "ליקוטי", "הערות", "הגהות", "מדרש", "מאמר", "ספר", "קונטרס",
-})
+_GENERIC_COMMENTARY_LHS = frozenset(
+    {
+        "פירוש",
+        "פי",
+        "באור",
+        "ביאור",
+        "חדושי",
+        "חידושי",
+        "חדוש",
+        "חידוש",
+        "לקוטי",
+        "ליקוטי",
+        "הערות",
+        "הגהות",
+        "מדרש",
+        "מאמר",
+        "ספר",
+        "קונטרס",
+    }
+)
 
 
 def _strip_leading_generic_he_title(text: str, *, with_quotes: bool) -> str:
     s = text.strip()
-    prefixes = ('ספר ', 'פירוש ', 'חיבור ', 'חבור ')
+    prefixes = ("ספר ", "פירוש ", "חיבור ", "חבור ")
     for pref in prefixes:
         if s.startswith(pref) and len(s) > len(pref) + 3:
             s = s[len(pref) :].strip()
@@ -358,7 +388,7 @@ def _match_lexicon_sefer_item(cleaned_with_q: str, cleaned_no_punct: str) -> dic
                 if wk == "zohar" and ("חדש" in cand_nq or "zohar chadash" in cand_nq):
                     continue
                 return item
-        if any("\u05D0" <= c <= "\u05EA" for c in cand_nq):
+        if any("\u05d0" <= c <= "\u05ea" for c in cand_nq):
             cand_sk = skeleton_vav_yod(cand_nq)
             if cand_sk:
                 for al_sk, item in skel_rows:
@@ -408,8 +438,12 @@ def canonical_work_key(
         return "shem_mishmuel"
 
     cleaned = norm_work_title(raw, skeleton=False)
-    cleaned_with_q = _strip_leading_generic_he_title(_clean_punct_keep_words(cleaned, strip_quotes=False), with_quotes=True)
-    cleaned_no_punct = _strip_leading_generic_he_title(_clean_punct_keep_words(cleaned, strip_quotes=True), with_quotes=False)
+    cleaned_with_q = _strip_leading_generic_he_title(
+        _clean_punct_keep_words(cleaned, strip_quotes=False), with_quotes=True
+    )
+    cleaned_no_punct = _strip_leading_generic_he_title(
+        _clean_punct_keep_words(cleaned, strip_quotes=True), with_quotes=False
+    )
 
     # Check homonym exclusions first (`סידור תורת אמת`, `שולחן ערוך באר הגולה`)
     if "סידור תורת אמת" in cleaned or "גן הבשמים" in cleaned:
@@ -433,7 +467,9 @@ def canonical_work_key(
     elif raw.startswith(tuple(k for k in CANONICAL_BOOK_ORDER)):
         ent = reg.lookup_sefaria(raw)
     else:
-        ent = reg.lookup_sefaria("", book_he=reg_query) or reg.lookup_external("otzaria", reg_query, work_he=reg_query, repo_path=repo_path)
+        ent = reg.lookup_sefaria("", book_he=reg_query) or reg.lookup_external(
+            "otzaria", reg_query, work_he=reg_query, repo_path=repo_path
+        )
     if ent is not None:
         return ent.work_id
 
@@ -459,7 +495,10 @@ def resolve_external_book_meta(raw_ref: str, fallback_category: str = "") -> tup
         return None
 
     # Special rule: `מדרש רבה על <פרשה>` -> specific Midrash Rabbah volume!
-    m_mrp = re.match(r"^(?:ספר\s+)?מדרש\s+רבה\s+(?:על\s+|פרשת\s+)?([\u05D0-\u05EA\s\"׳״]+?)(?:#\d+)?$", norm_quotes(strip_diacritics(body)))
+    m_mrp = re.match(
+        r"^(?:ספר\s+)?מדרש\s+רבה\s+(?:על\s+|פרשת\s+)?([\u05D0-\u05EA\s\"׳״]+?)(?:#\d+)?$",
+        norm_quotes(strip_diacritics(body)),
+    )
     if m_mrp:
         par_he = m_mrp.group(1).strip()
         _, _, _, parsha_to_vol, _, _ = _he_maps()
@@ -480,7 +519,9 @@ def resolve_external_book_meta(raw_ref: str, fallback_category: str = "") -> tup
                 return corp_m, slug_m, bk_m, ord_m
 
     # Check matching-lexicon `sefer_aliases` with quote/plene normalization, token boundary & `X על Y` guard
-    body_with_q = _strip_leading_generic_he_title(_clean_punct_keep_words(body_clean, strip_quotes=False), with_quotes=True)
+    body_with_q = _strip_leading_generic_he_title(
+        _clean_punct_keep_words(body_clean, strip_quotes=False), with_quotes=True
+    )
     body_q = _strip_leading_generic_he_title(_clean_punct_keep_words(body_clean, strip_quotes=True), with_quotes=False)
     lex_hit = _match_lexicon_sefer_item(body_with_q, body_q)
     if lex_hit is not None:
@@ -575,12 +616,21 @@ _PREFIX_REPLS: tuple[tuple[str, str], ...] = (
     ("Taalumot Chokhmah", "Ta'alumot Chokhmah"),
     ("Ta'alumot Chokhmah", "Taalumot Chochmah"),
     ("Siddur Ashkenaz, Weekday, Shacharit, Amidah, Modim", "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving"),
-    ("Siddur Ashkenaz, Berachot, Birkat HaMazon", "Siddur Ashkenaz, Berachot, Birkat Hanehenin, Eating, Brachot Achronot"),
+    (
+        "Siddur Ashkenaz, Berachot, Birkat HaMazon",
+        "Siddur Ashkenaz, Berachot, Birkat Hanehenin, Eating, Brachot Achronot",
+    ),
     ("Siddur Ashkenaz, Shabbat, Zemirot, Mah Yedidut", "Siddur Sefard, Shabbat, Zemirot"),
-    ("Siddur Ashkenaz, Weekday, Shacharit, Vehu Rachum", "Siddur Ashkenaz, Weekday, Shacharit, Preparatory Prayers, Vehu Rachum"),
+    (
+        "Siddur Ashkenaz, Weekday, Shacharit, Vehu Rachum",
+        "Siddur Ashkenaz, Weekday, Shacharit, Preparatory Prayers, Vehu Rachum",
+    ),
     ("Mishneh Torah, Substituted Offerings ", "Mishneh Torah, Substitution "),
     ("Mishneh Torah, Wounding and Damaging ", "Mishneh Torah, One Who Injures a Person or Property "),
-    ("Mishneh Torah, Vessels of the Sanctuary ", "Mishneh Torah, Vessels of the Sanctuary and Those Who Serve Therein "),
+    (
+        "Mishneh Torah, Vessels of the Sanctuary ",
+        "Mishneh Torah, Vessels of the Sanctuary and Those Who Serve Therein ",
+    ),
     ("Derech Chaim", "Derekh Chayyim"),
     ("Derekh Chayyim", "Derech Chaim"),
     ("Shenei Luchot HaBerit", "Shenei Luchot HaBrit"),
@@ -596,7 +646,7 @@ def ref_aliases(sref: str) -> list[str]:
     cands = [s]
     for a, b in _PREFIX_REPLS:
         if s.startswith(a):
-            cands.append(b + s[len(a):])
+            cands.append(b + s[len(a) :])
     m_z = re.match(r"^Zohar\s+([123])[:\.](\d+[ab])(?::(\d+))?$", s)
     if m_z:
         vol, daf, seg = m_z.group(1), m_z.group(2), m_z.group(3)
@@ -660,16 +710,22 @@ _MIDRASH_PARSHA_CHAPTERS: dict[tuple[str, str], list[str]] = {
 }
 
 _CROSS_WORK_HE_TO_SEFARIA: list[tuple[str, list[str]]] = [
-    ("פירוש הרמ\"ז על הזוהר", ["Mikdash Melekh, RaMaZ Commentary on Zohar"]),
-    ("פירוש הרמ\"ז", ["Mikdash Melekh, RaMaZ Commentary on Zohar"]),
-    ("פירוש הרמב\"ן על שיר השירים", ["Ezra ben Solomon on Song of Songs"]),
+    ('פירוש הרמ"ז על הזוהר', ["Mikdash Melekh, RaMaZ Commentary on Zohar"]),
+    ('פירוש הרמ"ז', ["Mikdash Melekh, RaMaZ Commentary on Zohar"]),
+    ('פירוש הרמב"ן על שיר השירים', ["Ezra ben Solomon on Song of Songs"]),
     ("מאמר קדמונים", ["Mivchar HaPeninim", "Mivchar HaPeninim 1:3"]),
     ("תפארת שלמה", ["Tiferet Shlomo"]),
-    ("חידושי הרי\"ם על התורה", ["Chiddushei HaRim on Torah"]),
-    ("חידושי הרי\"ם", ["Chiddushei HaRim on Torah"]),
-    ("אגרות הרמב\"ם", ["Iggerot HaRambam", "Teshuvot HaRambam"]),
-    ("השגות הרמב\"ן על ספר המצוות", ["Hasagot HaRamban on Sefer HaMitzvot, Shorashim"]),
-    ("חובות הלבבות", ["Duties of the Heart, Fifth Treatise on Devotion of All Deeds", "Duties of the Heart, Second Treatise on Examination 5"]),
+    ('חידושי הרי"ם על התורה', ["Chiddushei HaRim on Torah"]),
+    ('חידושי הרי"ם', ["Chiddushei HaRim on Torah"]),
+    ('אגרות הרמב"ם', ["Iggerot HaRambam", "Teshuvot HaRambam"]),
+    ('השגות הרמב"ן על ספר המצוות', ["Hasagot HaRamban on Sefer HaMitzvot, Shorashim"]),
+    (
+        "חובות הלבבות",
+        [
+            "Duties of the Heart, Fifth Treatise on Devotion of All Deeds",
+            "Duties of the Heart, Second Treatise on Examination 5",
+        ],
+    ),
     ("עשרה מאמרות", ["Asarah Maamarot", "Asarah Maamarot, Ma'amar Chikur Din"]),
     ("מאמר חקור דין", ["Asarah Maamarot, Ma'amar Chikur Din"]),
     ("ספר חקור דין", ["Asarah Maamarot, Ma'amar Chikur Din"]),
@@ -678,11 +734,17 @@ _CROSS_WORK_HE_TO_SEFARIA: list[tuple[str, list[str]]] = [
     ("פנים יפות", ["Panim Yafot"]),
     ("עבודת ישראל", ["Avodat Yisrael"]),
     ("תעלומות חכמה", ["Taalumot Chokhmah", "Taalumot Chochmah"]),
-    ("ספר מצוות גדול (סמ\"ג)", ["Sefer Mitzvot Gadol, Positive Commandments", "Sefer Mitzvot Gadol, Rabbinic Commandments, Chanukah"]),
-    ("ספר מצוות גדול", ["Sefer Mitzvot Gadol, Positive Commandments", "Sefer Mitzvot Gadol, Rabbinic Commandments, Chanukah"]),
-    ("סמ\"ג", ["Sefer Mitzvot Gadol, Positive Commandments", "Sefer Mitzvot Gadol, Rabbinic Commandments, Chanukah"]),
+    (
+        'ספר מצוות גדול (סמ"ג)',
+        ["Sefer Mitzvot Gadol, Positive Commandments", "Sefer Mitzvot Gadol, Rabbinic Commandments, Chanukah"],
+    ),
+    (
+        "ספר מצוות גדול",
+        ["Sefer Mitzvot Gadol, Positive Commandments", "Sefer Mitzvot Gadol, Rabbinic Commandments, Chanukah"],
+    ),
+    ('סמ"ג', ["Sefer Mitzvot Gadol, Positive Commandments", "Sefer Mitzvot Gadol, Rabbinic Commandments, Chanukah"]),
     ("ספר העיטור", ["Sefer HaIttur"]),
-    ("ב\"ח", ["Bach, Orach Chayim", "Bach, Orach Chaim", "Bach, Yoreh De'ah"]),
+    ('ב"ח', ["Bach, Orach Chayim", "Bach, Orach Chaim", "Bach, Yoreh De'ah"]),
     ("בית חדש", ["Bach, Orach Chayim", "Bach, Orach Chaim", "Bach, Yoreh De'ah"]),
     ("שער הכוונות", ["Sha'ar HaKavanot"]),
     ("שער הפסוקים", ["Sha'ar HaPesukim"]),
@@ -692,23 +754,32 @@ _CROSS_WORK_HE_TO_SEFARIA: list[tuple[str, list[str]]] = [
     ("אוצר מדרשים", ["Otzar Midrashim"]),
     ("מדרש אגדה", ["Midrash Aggadah"]),
     ("פסיקתא רבתי", ["Pesikta Rabbati"]),
-    ("פיוט מעוז צור", ["Siddur Ashkenaz, Festivals, Chanukah, Candle Lighting, Ma'oz Tzur", "Siddur Sefard, Chanukah, Ma'oz Tzur"]),
-    ("ברכת המזון (נוסח אשכנז)", ["Siddur Ashkenaz, Berachot, Birkat Hanehenin, Eating, Brachot Achronot", "Siddur Ashkenaz, Berachot, Birkat HaMazon"]),
+    (
+        "פיוט מעוז צור",
+        ["Siddur Ashkenaz, Festivals, Chanukah, Candle Lighting, Ma'oz Tzur", "Siddur Sefard, Chanukah, Ma'oz Tzur"],
+    ),
+    (
+        "ברכת המזון (נוסח אשכנז)",
+        [
+            "Siddur Ashkenaz, Berachot, Birkat Hanehenin, Eating, Brachot Achronot",
+            "Siddur Ashkenaz, Berachot, Birkat HaMazon",
+        ],
+    ),
     ("זמירות שבת", ["Siddur Sefard, Shabbat, Zemirot", "Zemirot Shabbat"]),
     ("תפילת מוסף למועדים", ["Siddur Ashkenaz, Festivals, Musaf for Festivals, Amidah, Kedushat HaYom"]),
     ("תפילת תחנון", ["Siddur Ashkenaz, Weekday, Shacharit, Tachanun", "Siddur Sefard, Weekday Shacharit, Tachanun"]),
     ("תפילת על הנסים", ["Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving, Al HaNissim"]),
     ("סידור, על הנסים", ["Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving, Al HaNissim"]),
-    ("מהר\"ל, נר מצוה", ["Ner Mitzvah"]),
+    ('מהר"ל, נר מצוה', ["Ner Mitzvah"]),
     ("מהר\"ל, גבורות ה'", ["Gevurot Hashem"]),
-    ("מהר\"ל, נצח ישראל", ["Netzach Yisrael"]),
-    ("מהר\"ל, תפארת ישראל", ["Tiferet Yisrael"]),
-    ("מהר\"ל, נתיבות עולם", ["Netivot Olam"]),
-    ("מהר\"ל, דרך חיים", ["Derech Chaim", "Derekh Chayyim"]),
-    ("מהר\"ל, באר הגולה", ["Be'er HaGolah"]),
-    ("מהר\"ל, אור חדש", ["Ohr Chadash", "Or Chadash"]),
-    ("מהר\"ל, גור אריה", ["Gur Aryeh"]),
-    ("מהר\"ל, חידושי אגדות", ["Chidushei Agadot"]),
+    ('מהר"ל, נצח ישראל', ["Netzach Yisrael"]),
+    ('מהר"ל, תפארת ישראל', ["Tiferet Yisrael"]),
+    ('מהר"ל, נתיבות עולם', ["Netivot Olam"]),
+    ('מהר"ל, דרך חיים', ["Derech Chaim", "Derekh Chayyim"]),
+    ('מהר"ל, באר הגולה', ["Be'er HaGolah"]),
+    ('מהר"ל, אור חדש', ["Ohr Chadash", "Or Chadash"]),
+    ('מהר"ל, גור אריה', ["Gur Aryeh"]),
+    ('מהר"ל, חידושי אגדות', ["Chidushei Agadot"]),
     ("נר מצוה", ["Ner Mitzvah"]),
     ("נצח ישראל", ["Netzach Yisrael"]),
     ("תפארת ישראל", ["Tiferet Yisrael"]),
@@ -722,7 +793,7 @@ _CROSS_WORK_HE_TO_SEFARIA: list[tuple[str, list[str]]] = [
     ("מאור ושמש", ["Maor VaShemesh"]),
     ("בני יששכר", ["Bnei Yissaschar"]),
     ("שני לוחות הברית", ["Shenei Luchot HaBerit", "Shenei Luchot HaBrit"]),
-    ("של\"ה", ["Shenei Luchot HaBerit", "Shenei Luchot HaBrit"]),
+    ('של"ה', ["Shenei Luchot HaBerit", "Shenei Luchot HaBrit"]),
     ("אור החיים", ["Or HaChaim"]),
     ("כלי יקר", ["Kli Yakar"]),
     ("ספורנו", ["Sforno"]),
@@ -738,9 +809,9 @@ def _parse_he_locators(rest: str, *, is_talmud: bool = False) -> list[str]:
     r = norm_quotes(rest).strip(" .,:;-")
     if not r:
         return []
-    if is_talmud and re.match(r'^פ[\"׳]?[\u05D0-\u05EA]{1,2}$', r):
+    if is_talmud and re.match(r"^פ[\"׳]?[\u05D0-\u05EA]{1,2}$", r):
         return []
-    m_daf = re.match(r'^([\u05D0-\u05EA\"\']+)\s+ע[\"\']?([אב])(?::(.+))?$', r)
+    m_daf = re.match(r"^([\u05D0-\u05EA\"\']+)\s+ע[\"\']?([אב])(?::(.+))?$", r)
     if m_daf:
         dn = parse_hebrew_gematria(m_daf.group(1))
         if dn:
@@ -751,13 +822,13 @@ def _parse_he_locators(rest: str, *, is_talmud: bool = False) -> list[str]:
                 if all(nums):
                     tail_s = ":" + ":".join(str(x) for x in nums if x)
             return [f"{dn}{side}{tail_s}"]
-    m_ph = re.match(r'^(?:פרק\s+|פ[\"\']?)([\u05D0-\u05EA\"\']+)\s+(?:הלכה\s+|ה[\"\']?)([\u05D0-\u05EA\"\']+)$', r)
+    m_ph = re.match(r"^(?:פרק\s+|פ[\"\']?)([\u05D0-\u05EA\"\']+)\s+(?:הלכה\s+|ה[\"\']?)([\u05D0-\u05EA\"\']+)$", r)
     if m_ph:
         p_n = parse_hebrew_gematria(m_ph.group(1))
         h_n = parse_hebrew_gematria(m_ph.group(2))
         if p_n and h_n:
             return [f"{p_n}:{h_n}"]
-    m_pr = re.match(r'^פרק\s+([\u05D0-\u05EA\"\']+)$', r)
+    m_pr = re.match(r"^פרק\s+([\u05D0-\u05EA\"\']+)$", r)
     if m_pr:
         pn = parse_hebrew_gematria(m_pr.group(1))
         if pn:
@@ -780,7 +851,7 @@ def _parse_he_locators(rest: str, *, is_talmud: bool = False) -> list[str]:
 def repair_malformed_sefaria_refs(display_ref_he: str, requested_refs: Sequence[str] | None = None) -> list[str]:
     """Repair known malformed Sefaria refs (`Positive Commandments Commandments`, Kitvei HaAri commas, etc.)."""
     repaired: list[str] = []
-    for raw in (requested_refs or ()):
+    for raw in requested_refs or ():
         rr = (raw or "").strip()
         if not rr or _EXT_PREFIX_RE.match(rr):
             continue
@@ -810,10 +881,12 @@ def repair_malformed_sefaria_refs(display_ref_he: str, requested_refs: Sequence[
     if ("ליקוטי תורה" in disp_sq or "לקוטי תורה" in disp_sq) and ("ארי" in disp_sq or "ויטאל" in disp_sq):
         repaired.extend(["Sefer HaLikutim", "Sha'ar HaPesukim", "Sha'ar HaKavanot"])
     if "תחנון" in disp_sq:
-        repaired.extend([
-            "Siddur Ashkenaz, Weekday, Shacharit, Tachanun",
-            "Siddur Sefard, Weekday Shacharit, Tachanun",
-        ])
+        repaired.extend(
+            [
+                "Siddur Ashkenaz, Weekday, Shacharit, Tachanun",
+                "Siddur Sefard, Weekday Shacharit, Tachanun",
+            ]
+        )
     return list(dict.fromkeys(r for r in repaired if r))
 
 
@@ -821,8 +894,7 @@ def hebrew_display_to_sefaria_refs(display_ref_he: str, requested_refs: Sequence
     """Translate any Hebrew citation display ref into candidate Sefaria English refs (all 83 Hilchot, all 54 Parshiyot, Bavli, Tanach, Zohar, Rishonim)."""
     he_bavli, he_tanach, he_parsha, parsha_to_vol, rambam_hilchot, midrash_rabbah = _he_maps()
     inputs = [display_ref_he] + [
-        rr for rr in (requested_refs or ())
-        if rr and not _EXT_PREFIX_RE.match(rr) and not re.search(r"[A-Za-z]", rr)
+        rr for rr in (requested_refs or ()) if rr and not _EXT_PREFIX_RE.match(rr) and not re.search(r"[A-Za-z]", rr)
     ]
     out: list[str] = []
 
@@ -844,7 +916,7 @@ def hebrew_display_to_sefaria_refs(display_ref_he: str, requested_refs: Sequence
             continue
 
         # 2. Zohar Parsha (`זוהר הקדוש, שלח לך`)
-        m_zp = re.match(r'^זוהר\s+הקדוש,\s*(.+)$', s)
+        m_zp = re.match(r"^זוהר\s+הקדוש,\s*(.+)$", s)
         if m_zp:
             tail = m_zp.group(1).strip()
             if "מדרש הנעלם" in tail:
@@ -862,7 +934,7 @@ def hebrew_display_to_sefaria_refs(display_ref_he: str, requested_refs: Sequence
         # 3. Cross-work titles
         for he_pref, srefs_c in _CROSS_WORK_HE_TO_SEFARIA:
             if s == he_pref or s.startswith((he_pref + " ", he_pref + ",")):
-                rem = s[len(he_pref):].strip(" ,")
+                rem = s[len(he_pref) :].strip(" ,")
                 locs = _parse_he_locators(rem)
                 for base_sr in srefs_c:
                     out.append(base_sr)
@@ -873,16 +945,23 @@ def hebrew_display_to_sefaria_refs(display_ref_he: str, requested_refs: Sequence
                 if 'השגות הרמב"ן' in s:
                     m_sh = re.search(r"שורש\s+([\u05D0-\u05EA\"\']+)", rem)
                     if m_sh and parse_hebrew_gematria(m_sh.group(1)):
-                        out.append(f"Hasagot HaRamban on Sefer HaMitzvot, Shorashim {parse_hebrew_gematria(m_sh.group(1))}")
+                        out.append(
+                            f"Hasagot HaRamban on Sefer HaMitzvot, Shorashim {parse_hebrew_gematria(m_sh.group(1))}"
+                        )
                 break
 
         # 4. Bach / Shulchan Arukh section + siman (`ב"ח, אורח חיים תר"ע`, `שו"ע או"ח תרע"א`)
-        m_code = re.match(r'^(ב["\']?ח|שולחן ערוך|שלחן ערוך|שו["\']?ע|טור|בית יוסף|ט["\']?ז|מג["\']?א)(?:,\s*|\s+)(.+)$', s)
+        m_code = re.match(
+            r'^(ב["\']?ח|שולחן ערוך|שלחן ערוך|שו["\']?ע|טור|בית יוסף|ט["\']?ז|מג["\']?א)(?:,\s*|\s+)(.+)$', s
+        )
         if m_code:
             wk_tok, code_tail = m_code.group(1), m_code.group(2).strip()
             wk_prefixes = {
-                'ב"ח': ("Bach, ",), 'בח': ("Bach, ",),
-                "שולחן ערוך": ("Shulchan Arukh, ",), "שלחן ערוך": ("Shulchan Arukh, ",), 'שו"ע': ("Shulchan Arukh, ",),
+                'ב"ח': ("Bach, ",),
+                "בח": ("Bach, ",),
+                "שולחן ערוך": ("Shulchan Arukh, ",),
+                "שלחן ערוך": ("Shulchan Arukh, ",),
+                'שו"ע': ("Shulchan Arukh, ",),
                 "טור": ("Tur, ",),
                 "בית יוסף": ("Beit Yosef, ",),
                 'ט"ז': ("Turei Zahav on Shulchan Arukh, ",),
@@ -899,7 +978,7 @@ def hebrew_display_to_sefaria_refs(display_ref_he: str, requested_refs: Sequence
                 ('חו"מ', ("Choshen Mishpat",)),
             ):
                 if code_tail == ch_he or code_tail.startswith((ch_he + " ", ch_he + ",")):
-                    c_locs = _parse_he_locators(code_tail[len(ch_he):].strip(" ,"))
+                    c_locs = _parse_he_locators(code_tail[len(ch_he) :].strip(" ,"))
                     for wp in wk_prefixes:
                         for ch_en in ch_en_list:
                             base = f"{wp}{ch_en}".strip(", ")
@@ -910,7 +989,7 @@ def hebrew_display_to_sefaria_refs(display_ref_he: str, requested_refs: Sequence
 
         # 5. Kitvei HaAri specific parsha & derush sections
         if s.startswith("שער הפסוקים"):
-            rem_sp = s[len("שער הפסוקים"):].strip(" ,")
+            rem_sp = s[len("שער הפסוקים") :].strip(" ,")
             for lc in _parse_he_locators(rem_sp):
                 out.append(f"Sha'ar HaPesukim, Parashat {lc}")
                 if lc in ("Shmini", "Shemini"):
@@ -928,15 +1007,12 @@ def hebrew_display_to_sefaria_refs(display_ref_he: str, requested_refs: Sequence
         # 6. Midrash Rabbah (including Parsha-scoped `מדרש רבה, ויקהל`)
         for mr_he, mr_en in sorted(midrash_rabbah.items(), key=lambda kv: -len(kv[0])):
             if s == mr_he or s.startswith((mr_he + " ", mr_he + ",")):
-                rem = s[len(mr_he):].strip(" ,")
+                rem = s[len(mr_he) :].strip(" ,")
                 locs = _parse_he_locators(rem)
                 if locs:
                     for lc in locs:
                         out.append(f"{mr_en}, {lc}" if lc[0].isalpha() else f"{mr_en} {lc}")
-                        out.extend(
-                            f"{mr_en} {ch_num}"
-                            for ch_num in _MIDRASH_PARSHA_CHAPTERS.get((mr_en, lc), [])
-                        )
+                        out.extend(f"{mr_en} {ch_num}" for ch_num in _MIDRASH_PARSHA_CHAPTERS.get((mr_en, lc), []))
                 out.append(mr_en)
 
         # 7. Rambam Mishneh Torah (ALL 83 Hilchot!)
@@ -944,14 +1020,17 @@ def hebrew_display_to_sefaria_refs(display_ref_he: str, requested_refs: Sequence
             rem_r = re.sub(r'^(?:רמב"ם|משנה תורה)[,\s]+', "", s).strip()
             for hh_he, hh_en in sorted(rambam_hilchot.items(), key=lambda kv: -len(kv[0])):
                 if rem_r == hh_he or rem_r.startswith(hh_he + " "):
-                    loc_r = _parse_he_locators(rem_r[len(hh_he):].strip())
+                    loc_r = _parse_he_locators(rem_r[len(hh_he) :].strip())
                     if loc_r:
                         out.extend(f"{hh_en} {lc}" for lc in loc_r)
                     out.append(hh_en)
                     break
 
         # 8. Torah & Chumash commentators across ALL 5 Chumashim & 54 Parshiyot
-        m_rn = re.match(r'^(?:פירוש\s+)?(רמב"ן|ספורנו|אור החיים|כלי יקר|רבנו בחיי|רבינו בחיי|בעל הטורים|אלשיך)(?:,\s*|\s+על\s+)(.+)$', s)
+        m_rn = re.match(
+            r'^(?:פירוש\s+)?(רמב"ן|ספורנו|אור החיים|כלי יקר|רבנו בחיי|רבינו בחיי|בעל הטורים|אלשיך)(?:,\s*|\s+על\s+)(.+)$',
+            s,
+        )
         if m_rn:
             comm_en = {
                 'רמב"ן': "Ramban on ",
@@ -968,13 +1047,21 @@ def hebrew_display_to_sefaria_refs(display_ref_he: str, requested_refs: Sequence
                 par_tok = rem_rn.split(",", 1)[1].strip() if "," in rem_rn else ""
                 for lc in _parse_he_locators(par_tok):
                     vol_id = parsha_to_vol.get(lc)
-                    chum_en = {"bereishis": "Genesis", "shemos": "Exodus", "vayikra": "Leviticus", "bamidbar": "Numbers", "devarim": "Deuteronomy"}.get(vol_id or "")
+                    chum_en = {
+                        "bereishis": "Genesis",
+                        "shemos": "Exodus",
+                        "vayikra": "Leviticus",
+                        "bamidbar": "Numbers",
+                        "devarim": "Deuteronomy",
+                    }.get(vol_id or "")
                     if chum_en:
-                        out.append(f"{comm_en.rstrip(', ')}{' on ' if not comm_en.endswith(('on ', ', ')) else ''}{chum_en}")
+                        out.append(
+                            f"{comm_en.rstrip(', ')}{' on ' if not comm_en.endswith(('on ', ', ')) else ''}{chum_en}"
+                        )
             else:
                 for bk_he, bk_en in he_tanach.items():
                     if rem_rn == bk_he or rem_rn.startswith(bk_he + " "):
-                        locs = _parse_he_locators(rem_rn[len(bk_he):].strip())
+                        locs = _parse_he_locators(rem_rn[len(bk_he) :].strip())
                         out.extend(f"{comm_en}{bk_en} {lc}" for lc in locs) if locs else out.append(f"{comm_en}{bk_en}")
 
         # 9. Rashi on Tanach or Talmud
@@ -983,11 +1070,11 @@ def hebrew_display_to_sefaria_refs(display_ref_he: str, requested_refs: Sequence
             target_r = m_rashi.group(1).strip()
             for tr_he, tr_en in he_bavli.items():
                 if target_r == tr_he or target_r.startswith(tr_he + " "):
-                    locs = _parse_he_locators(target_r[len(tr_he):].strip(), is_talmud=True)
+                    locs = _parse_he_locators(target_r[len(tr_he) :].strip(), is_talmud=True)
                     out.extend(f"Rashi on {tr_en} {lc}" for lc in locs) if locs else out.append(f"Rashi on {tr_en}")
             for bk_he, bk_en in he_tanach.items():
                 if target_r == bk_he or target_r.startswith((bk_he + " ", bk_he + ",")):
-                    rem_b = target_r[len(bk_he):].strip(" ,")
+                    rem_b = target_r[len(bk_he) :].strip(" ,")
                     locs = _parse_he_locators(rem_b)
                     out.extend(f"Rashi on {bk_en} {lc}" for lc in locs if lc and lc[0].isdigit())
                     out.append(f"Rashi on {bk_en}")
@@ -995,56 +1082,64 @@ def hebrew_display_to_sefaria_refs(display_ref_he: str, requested_refs: Sequence
         # 10. Direct Tanach verses (`תהלים קי"ח:ה'`, `בראשית ל"ז:א'`)
         for bk_he, bk_en in sorted(he_tanach.items(), key=lambda kv: -len(kv[0])):
             if s.startswith(bk_he + " "):
-                locs = _parse_he_locators(s[len(bk_he):].strip())
+                locs = _parse_he_locators(s[len(bk_he) :].strip())
                 if locs and any(lc[0].isdigit() for lc in locs):
                     out.extend(f"{bk_en} {lc}" for lc in locs)
                 break
 
         # 11. Midrash Tanchuma
-        m_tan = re.match(r'^(?:מדרש\s+)?תנחומא,\s*(.+)$', s)
+        m_tan = re.match(r"^(?:מדרש\s+)?תנחומא,\s*(.+)$", s)
         if m_tan:
             t_tail = m_tan.group(1).strip()
             p_part, _, n_part = t_tail.partition(" ")
             en_p = he_parsha.get(t_tail) or he_parsha.get(p_part)
             if en_p:
                 locs = _parse_he_locators(n_part)
-                out.extend(f"Midrash Tanchuma, {en_p} {lc}" for lc in locs) if locs else out.append(f"Midrash Tanchuma, {en_p}")
+                out.extend(f"Midrash Tanchuma, {en_p} {lc}" for lc in locs) if locs else out.append(
+                    f"Midrash Tanchuma, {en_p}"
+                )
                 if en_p == "Ha'azinu":
-                    out.extend(f"Midrash Tanchuma, Haazinu {lc}" for lc in locs) if locs else out.append("Midrash Tanchuma, Haazinu")
+                    out.extend(f"Midrash Tanchuma, Haazinu {lc}" for lc in locs) if locs else out.append(
+                        "Midrash Tanchuma, Haazinu"
+                    )
 
         # 12. Bavli & Yerushalmi tractates
-        m_yr = re.match(r'^תלמוד ירושלמי,\s*(?:מסכת\s+)?(.+)$', s)
+        m_yr = re.match(r"^תלמוד ירושלמי,\s*(?:מסכת\s+)?(.+)$", s)
         if m_yr:
             rem_y = m_yr.group(1).strip()
             for tr_he, tr_en in he_bavli.items():
                 if rem_y == tr_he or rem_y.startswith(tr_he + " "):
-                    locs = _parse_he_locators(rem_y[len(tr_he):].strip())
-                    out.extend(f"Jerusalem Talmud {tr_en} {lc}" for lc in locs) if locs else out.append(f"Jerusalem Talmud {tr_en}")
+                    locs = _parse_he_locators(rem_y[len(tr_he) :].strip())
+                    out.extend(f"Jerusalem Talmud {tr_en} {lc}" for lc in locs) if locs else out.append(
+                        f"Jerusalem Talmud {tr_en}"
+                    )
         else:
-            bav_tail = re.sub(r'^תלמוד בבלי,\s*(?:מסכת\s+)?', "", s).strip()
+            bav_tail = re.sub(r"^תלמוד בבלי,\s*(?:מסכת\s+)?", "", s).strip()
             for tr_he, tr_en in he_bavli.items():
                 if bav_tail == tr_he or bav_tail.startswith(tr_he + " "):
-                    locs = _parse_he_locators(bav_tail[len(tr_he):].strip(), is_talmud=True)
+                    locs = _parse_he_locators(bav_tail[len(tr_he) :].strip(), is_talmud=True)
                     out.extend(f"{tr_en} {lc}" for lc in locs) if locs else out.append(tr_en)
                     break
 
         # 13. Bavli commentaries
         for c_pat, c_en_pref in (
             (r'^מהרש"א,\s*(?:חידושי|חדושי)\s+אגדות\s+(.+)$', "Chiddushei Agadot on "),
-            (r'^(?:חידושי|חדושי)\s+אגדות\s+(?:על\s+)?(.+)$', "Chiddushei Agadot on "),
-            (r'^תוספות\s+על\s+(.+)$', "Tosafot on "),
-            (r'^פני יהושע\s+על\s+(.+)$', "Pnei Yehoshua on "),
+            (r"^(?:חידושי|חדושי)\s+אגדות\s+(?:על\s+)?(.+)$", "Chiddushei Agadot on "),
+            (r"^תוספות\s+על\s+(.+)$", "Tosafot on "),
+            (r"^פני יהושע\s+על\s+(.+)$", "Pnei Yehoshua on "),
             (r'^חידושי הר"ן\s+על\s+(.+)$', "Chiddushei HaRan on "),
             (r'^ריטב"א\s+על\s+(.+)$', "Ritva on "),
-            (r'^מלחמת השם\s+על\s+(.+)$', "Milchemet Hashem on "),
+            (r"^מלחמת השם\s+על\s+(.+)$", "Milchemet Hashem on "),
         ):
             m_cm = re.match(c_pat, s)
             if m_cm:
                 rem_c = m_cm.group(1).strip().removeprefix("מסכת ").strip()
                 for tr_he, tr_en in he_bavli.items():
                     if rem_c == tr_he or rem_c.startswith(tr_he + " "):
-                        locs = _parse_he_locators(rem_c[len(tr_he):].strip(), is_talmud=True)
-                        out.extend(f"{c_en_pref}{tr_en} {lc}" for lc in locs) if locs else out.append(f"{c_en_pref}{tr_en}")
+                        locs = _parse_he_locators(rem_c[len(tr_he) :].strip(), is_talmud=True)
+                        out.extend(f"{c_en_pref}{tr_en} {lc}" for lc in locs) if locs else out.append(
+                            f"{c_en_pref}{tr_en}"
+                        )
                         break
 
     for cand in repair_malformed_sefaria_refs(display_ref_he, requested_refs):
@@ -1104,7 +1199,7 @@ def is_work_consistent(
     # 2. Zohar vs Tikkunei Zohar separation
     if "תיקוני" in disp_norm or "tikkunei" in req_all:
         return ("tikkunei" in cand_ref_l or "תיקוני" in cand_work_l), False
-    if "זוהר" in disp_norm or "זוה\"ק" in disp_norm or "zohar" in req_all:
+    if "זוהר" in disp_norm or 'זוה"ק' in disp_norm or "zohar" in req_all:
         if "tikkunei" in cand_ref_l or "תיקוני" in cand_work_l:
             return False, False
         return ("zohar" in cand_ref_l or "זוהר" in cand_work_l), False
@@ -1126,7 +1221,10 @@ def is_work_consistent(
         or disp_sq.startswith("בח ")
     )
     if is_bach_query:
-        if any(neg in cand_ref_l or neg in cand_work_sq for neg in ("bahya", "rabbeinu bahya", "רבינו בחיי", "בחיי", "mivchar", "מבחר")):
+        if any(
+            neg in cand_ref_l or neg in cand_work_sq
+            for neg in ("bahya", "rabbeinu bahya", "רבינו בחיי", "בחיי", "mivchar", "מבחר")
+        ):
             return False, False
         is_bach_cand = (
             'ב"ח' in cand_work_l
@@ -1140,17 +1238,31 @@ def is_work_consistent(
         return is_bach_cand, False
 
     # 2d. Maharal explicit guard (exclude Maharsha Chiddushei Aggadot)
-    is_maharal_query = (
-        "מהרל" in disp_sq
-        or any(
-            k in disp_norm or k in req_all
-            for k in (
-                'מהר"ל', "maharal", "נר מצוה", "ner mitzvah", "נצח ישראל", "netzach yisrael",
-                "תפארת ישראל", "tiferet yisrael", "גבורות ה'", "gevurot hashem",
-                "נתיבות עולם", "netivot olam", "גור אריה", "gur aryeh",
-                "באר הגולה", "be'er hagolah", "אור חדש", "ohr chadash", "or chadash",
-                "דרך חיים", "derech chaim", "derekh chayyim",
-            )
+    is_maharal_query = "מהרל" in disp_sq or any(
+        k in disp_norm or k in req_all
+        for k in (
+            'מהר"ל',
+            "maharal",
+            "נר מצוה",
+            "ner mitzvah",
+            "נצח ישראל",
+            "netzach yisrael",
+            "תפארת ישראל",
+            "tiferet yisrael",
+            "גבורות ה'",
+            "gevurot hashem",
+            "נתיבות עולם",
+            "netivot olam",
+            "גור אריה",
+            "gur aryeh",
+            "באר הגולה",
+            "be'er hagolah",
+            "אור חדש",
+            "ohr chadash",
+            "or chadash",
+            "דרך חיים",
+            "derech chaim",
+            "derekh chayyim",
         )
     )
     if is_maharal_query:
@@ -1161,30 +1273,81 @@ def is_work_consistent(
         ):
             return False, False
         is_maharal_cand = any(
-            tp in cand_ref_l or tp in cand_work_l or _strip_quotes_lower(tp) in cand_ref_sq or _strip_quotes_lower(tp) in cand_work_sq
+            tp in cand_ref_l
+            or tp in cand_work_l
+            or _strip_quotes_lower(tp) in cand_ref_sq
+            or _strip_quotes_lower(tp) in cand_work_sq
             for tp in (
-                "maharal", 'מהר"ל', "מהרל", "נר מצוה", "ner mitzvah", "נצח ישראל", "netzach yisrael",
-                "תפארת ישראל", "tiferet yisrael", "גבורות", "gevurot", "נתיבות עולם", "netivot olam",
-                "גור אריה", "gur aryeh", "דרך חיים", "derech chaim", "derekh chayyim",
-                "באר הגולה", "be'er hagolah", "אור חדש", "ohr chadash", "or chadash",
-                "דרשות מהר", "drashot maharal", "דרוש על התורה", "derush al hatorah",
-                "דרשת שבת הגדול", "derashat shabbat hagadol", "חידושי אגדות למהר",
+                "maharal",
+                'מהר"ל',
+                "מהרל",
+                "נר מצוה",
+                "ner mitzvah",
+                "נצח ישראל",
+                "netzach yisrael",
+                "תפארת ישראל",
+                "tiferet yisrael",
+                "גבורות",
+                "gevurot",
+                "נתיבות עולם",
+                "netivot olam",
+                "גור אריה",
+                "gur aryeh",
+                "דרך חיים",
+                "derech chaim",
+                "derekh chayyim",
+                "באר הגולה",
+                "be'er hagolah",
+                "אור חדש",
+                "ohr chadash",
+                "or chadash",
+                "דרשות מהר",
+                "drashot maharal",
+                "דרוש על התורה",
+                "derush al hatorah",
+                "דרשת שבת הגדול",
+                "derashat shabbat hagadol",
+                "חידושי אגדות למהר",
             )
         )
         return is_maharal_cand, False
 
     # 3. Compound / attributed specific work markers (must precede generic author stems)
     specific_markers: tuple[tuple[tuple[str, ...], tuple[str, ...]], ...] = (
-        (('פירוש רש"י על בראשית רבה',), ("rashi on bereishit rabbah", "rashi on bereshit rabbah", 'רש"י על בראשית רבה', "רשי על בראשית רבה")),
-        (('פירוש הרמב"ן על שיר השירים',), ("ezra ben solomon on song of songs", "עזרא בן שלמה", "song of songs", "שיר השירים")),
+        (
+            ('פירוש רש"י על בראשית רבה',),
+            ("rashi on bereishit rabbah", "rashi on bereshit rabbah", 'רש"י על בראשית רבה', "רשי על בראשית רבה"),
+        ),
+        (
+            ('פירוש הרמב"ן על שיר השירים',),
+            ("ezra ben solomon on song of songs", "עזרא בן שלמה", "song of songs", "שיר השירים"),
+        ),
         (('השגות הרמב"ן',), ("hasagot haramban", "השגות הרמבן", 'השגות הרמב"ן')),
-        (('אגרות הרמב"ם', "אגרות הרמבם"), ("iggerot harambam", "teshuvot harambam", "אגרות הרמבם", 'אגרות הרמב"ם', 'שו"ת הרמב"ם')),
+        (
+            ('אגרות הרמב"ם', "אגרות הרמבם"),
+            ("iggerot harambam", "teshuvot harambam", "אגרות הרמבם", 'אגרות הרמב"ם', 'שו"ת הרמב"ם'),
+        ),
         (('פירוש הרמ"ז', 'הרמ"ז על הזוהר', "פירוש הרמז"), ("mikdash melekh", "ramaz", "מקדש מלך", "רמז", 'רמ"ז')),
         (("מאמר קדמונים",), ("mivchar hapeninim", "מבחר הפנינים", "מאמר קדמונים")),
         (("תוספות", "tosafot"), ("tosafot", "תוספות")),
-        (('מהרש"א', "maharsha", "חדושי אגדות", "חידושי אגדות", "חדושי הלכות"), ("maharsha", "chidushei agadot", "chiddushei agadot", "chiddushei halachot", 'מהרש"א', "חדושי אגדות", "חידושי אגדות", "חדושי הלכות")),
+        (
+            ('מהרש"א', "maharsha", "חדושי אגדות", "חידושי אגדות", "חדושי הלכות"),
+            (
+                "maharsha",
+                "chidushei agadot",
+                "chiddushei agadot",
+                "chiddushei halachot",
+                'מהרש"א',
+                "חדושי אגדות",
+                "חידושי אגדות",
+                "חדושי הלכות",
+            ),
+        ),
         (("פני יהושע", "pnei yehoshua", "penei yehoshua"), ("pnei yehoshua", "penei yehoshua", "פני יהושע")),
-        (('הר"ן', "chiddushei haran", "haran"), ("chiddushei haran", "haran", "ran on ", "חידושי הרן", 'חידושי הר"ן', 'הר"ן', 'ר"ן', "דרשות הרן")),
+        (
+            ('הר"ן', "chiddushei haran", "haran"),
+            ("chiddushei haran", "haran", "ran on ", "חידושי הרן", 'חידושי הר"ן', 'הר"ן', 'ר"ן', "דרשות הרן"),
+        ),
         (('ריטב"א', "הריטבא", "ritva"), ("ritva", 'ריטב"א', "ריטבא", "הריטבא")),
         (("מלחמת השם", "milchamot", "milchemet"), ("milchemet", "milchamot", "מלחמת")),
         (('רש"י', "rashi"), ("rashi", "רשי", 'רש"י')),
@@ -1212,7 +1375,10 @@ def is_work_consistent(
         (("שער הכוונות", "sha'ar hakavanot"), ("sha'ar hakavanot", "שער הכוונות")),
         (("שער הפסוקים", "sha'ar hapesukim"), ("sha'ar hapesukim", "שער הפסוקים")),
         (("פרי עץ חיים", "pri etz chaim"), ("pri etz chaim", "פרי עץ חיים")),
-        (("ליקוטי תורה להאריז", "לקוטי תורה להאריז"), ("likkutei torah", "ליקוטי תורה", "לקוטי תורה", "sefer halikutim", "ספר הליקוטים", "sha'ar", "שער")),
+        (
+            ("ליקוטי תורה להאריז", "לקוטי תורה להאריז"),
+            ("likkutei torah", "ליקוטי תורה", "לקוטי תורה", "sefer halikutim", "ספר הליקוטים", "sha'ar", "שער"),
+        ),
         (("שערי אורה", "sha'arei orah", "shaarei orah"), ("sha'arei orah", "shaarei orah", "שערי אורה")),
         (("עשרה מאמרות",), ("asarah maamarot", "עשרה מאמרות")),
         (("חקור דין",), ("chikur din", "חקור דין")),
@@ -1225,11 +1391,17 @@ def is_work_consistent(
         (("יום ליבשה",), ("יום ליבשה", "yabasha")),
         (("מוסף לשבת שקלים", "שבת שקלים"), ("שבת שקלים", "גדי קישור", "שקלים", "קליר", "shekalim", "kalir")),
         (("זמירות שבת", "מה ידידות"), ("zemirot", "זמירות", "מה ידידות", "yedidut", "siddur", "סידור")),
-        (("על הנסים", "al hanissim", "מודים"), ("thanksgiving", "al hanissim", "על הנסים", "על הניסים", "siddur", "סידור")),
+        (
+            ("על הנסים", "al hanissim", "מודים"),
+            ("thanksgiving", "al hanissim", "על הנסים", "על הניסים", "siddur", "סידור"),
+        ),
         (("הלל", "hallel"), ("hallel", "הלל", "psalms", "תהלים", "siddur")),
         (("תחנון", "tachanun"), ("tachanun", "תחנון", "siddur", "סידור")),
         (("מוסף", "musaf"), ("musaf", "מוסף", "siddur", "סידור")),
-        (("ברכת המזון", "birkat hamazon", "brachot achronot", "על המחיה"), ("birkat hamazon", "brachot achronot", "ברכת המזון", "מעין שלוש", "על המחיה", "siddur")),
+        (
+            ("ברכת המזון", "birkat hamazon", "brachot achronot", "על המחיה"),
+            ("birkat hamazon", "brachot achronot", "ברכת המזון", "מעין שלוש", "על המחיה", "siddur"),
+        ),
         (("הנרות הללו", "hanerot halalu"), ("hanerot", "הנרות הללו", "siddur")),
         (("ספר המדות לאריסטו", "אריסטו"), ("aristotle", "nicomachean", "המדות לאריסטו")),
         (('שולחן ערוך האר"י', 'שלחן ערוך האר"י'), ('שולחן ערוך האר"י', 'שלחן ערוך האר"י', "shulchan arukh haari")),
@@ -1240,7 +1412,10 @@ def is_work_consistent(
     for src_pats, tgt_pats in specific_markers:
         if any(p in disp_norm or p in req_all or _strip_quotes_lower(p) in disp_sq for p in src_pats):
             matched = any(
-                tp in cand_ref_l or tp in cand_work_l or _strip_quotes_lower(tp) in cand_ref_sq or _strip_quotes_lower(tp) in cand_work_sq
+                tp in cand_ref_l
+                or tp in cand_work_l
+                or _strip_quotes_lower(tp) in cand_ref_sq
+                or _strip_quotes_lower(tp) in cand_work_sq
                 for tp in tgt_pats
             )
             return matched, False
@@ -1249,12 +1424,28 @@ def is_work_consistent(
     if "תלמוד בבלי" in disp_norm:
         return cand_provider == "sefaria" and cand_cat in ("bavli", "talmud"), True
     if any(g in disp_norm for g in ("מדרש רבה", 'מדרש חז"ל', "מדרש אגדה")) or disp_norm == "מדרש":
-        is_midrash = (cand_provider == "sefaria" and cand_cat in ("midrash", "midrash_aggadah", "midrash_halacha")) or any(
-            k in cand_ref_l or k in cand_work_l for k in ("rabbah", "tanchuma", "pesikta", "yalkut", "רבה", "מדרש", "תנחומא")
+        is_midrash = (
+            cand_provider == "sefaria" and cand_cat in ("midrash", "midrash_aggadah", "midrash_halacha")
+        ) or any(
+            k in cand_ref_l or k in cand_work_l
+            for k in ("rabbah", "tanchuma", "pesikta", "yalkut", "רבה", "מדרש", "תנחומא")
         )
         return is_midrash, True
     if any(g in disp_sq for g in ("כתבי האריזל", "כתבי הארי")) or disp_sq == "הארי":
-        is_ari = any(k in cand_ref_l or k in cand_work_sq for k in ("sha'ar", "etz chaim", "pri etz chaim", "likkutei torah", "שער ", "עץ חיים", "לקוטי תורה", "ליקוטי תורה", "ארי"))
+        is_ari = any(
+            k in cand_ref_l or k in cand_work_sq
+            for k in (
+                "sha'ar",
+                "etz chaim",
+                "pri etz chaim",
+                "likkutei torah",
+                "שער ",
+                "עץ חיים",
+                "לקוטי תורה",
+                "ליקוטי תורה",
+                "ארי",
+            )
+        )
         return is_ari, True
     if any(g in disp_norm for g in ('דברי חז"ל', "ספרי קבלה", "ספרי חסידות", "סידורים")):
         return True, True
@@ -1265,7 +1456,11 @@ def is_work_consistent(
     if wk_disp not in ("unknown",) and wk_disp == wk_cand:
         return True, False
 
-    w_tokens = [w for w in re.findall(r"[\u05D0-\u05EA]{3,}", disp_sq) if w not in ("על", "ספר", "פירוש", "הלכות", "פרשת", "מדרש")]
+    w_tokens = [
+        w
+        for w in re.findall(r"[\u05D0-\u05EA]{3,}", disp_sq)
+        if w not in ("על", "ספר", "פירוש", "הלכות", "פרשת", "מדרש")
+    ]
     if w_tokens and any(wt in cand_work_sq or wt in cand_ref_sq for wt in w_tokens[:2]):
         return True, False
     return False, False

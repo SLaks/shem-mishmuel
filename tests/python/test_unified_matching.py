@@ -88,8 +88,14 @@ class TestUnifiedWorkMatcherAndRegistry(unittest.TestCase):
         self.assertNotIn("ירושלמי ירושלמי", bk_yer)
 
         # Bach vs Rabbeinu Bahya homonym guard
-        self.assertFalse(wm.is_work_consistent('ב"ח, אורח חיים תר"ע', [], "Rabbeinu Bahya, Bereshit 1:1", "רבינו בחיי", "rishonim", "sefaria")[0])
-        self.assertTrue(wm.is_work_consistent('ב"ח, אורח חיים תר"ע', [], "Bach, Orach Chayim 670", 'ב"ח', "rishonim", "otzaria")[0])
+        self.assertFalse(
+            wm.is_work_consistent(
+                'ב"ח, אורח חיים תר"ע', [], "Rabbeinu Bahya, Bereshit 1:1", "רבינו בחיי", "rishonim", "sefaria"
+            )[0]
+        )
+        self.assertTrue(
+            wm.is_work_consistent('ב"ח, אורח חיים תר"ע', [], "Bach, Orach Chayim 670", 'ב"ח', "rishonim", "otzaria")[0]
+        )
         # Numeral ט"ז must not trigger ת"ז (Tikkunei Zohar)
         self.assertNotEqual(wm.canonical_work_key('שולחן ערוך אורח חיים פרק ט"ז'), "tikkunei_zohar")
 
@@ -110,42 +116,64 @@ class TestUnifiedTopicMatcher(unittest.TestCase):
                 "facet_id": "yosf_and_shvatim",
                 "term_he": "ניסיון יוסף ואשת פוטיפר",
                 "glossary_definition_he": "עמידת יוסף בניסיון אשת פוטיפר.",
-                "occurrences": [{"maamar_id": "m1", "seg_indices": [1], "centrality": "primary_axis", "angle_summary_he": "פוטיפר"}],
+                "occurrences": [
+                    {"maamar_id": "m1", "seg_indices": [1], "centrality": "primary_axis", "angle_summary_he": "פוטיפר"}
+                ],
             },
             {
                 "topic_id": "t2",
                 "facet_id": "yosf_and_shvatim",
                 "term_he": "נסיון יוסף וקריעת ים סוף",
                 "glossary_definition_he": "זכות ניסיון יוסף בקריעת ים סוף.",
-                "occurrences": [{"maamar_id": "m2", "seg_indices": [2], "centrality": "primary_axis", "angle_summary_he": "ים סוף"}],
+                "occurrences": [
+                    {"maamar_id": "m2", "seg_indices": [2], "centrality": "primary_axis", "angle_summary_he": "ים סוף"}
+                ],
             },
             {
                 "topic_id": "t3",
                 "facet_id": "shabbos_and_zmanim",
                 "term_he": "נר חנוכה מבחוץ ובשמאל",
                 "glossary_definition_he": "מצוות נר חנוכה על פתח הבית מבחוץ ובשמאל.",
-                "occurrences": [{"maamar_id": "m3", "seg_indices": [1], "centrality": "primary_axis", "angle_summary_he": "פתח מבחוץ"}],
+                "occurrences": [
+                    {
+                        "maamar_id": "m3",
+                        "seg_indices": [1],
+                        "centrality": "primary_axis",
+                        "angle_summary_he": "פתח מבחוץ",
+                    }
+                ],
             },
             {
                 "topic_id": "t4",
                 "facet_id": "shabbos_and_zmanim",
                 "term_he": "נר חנוכה בפתח מבחוץ למטה מעשרה ומשמאל",
                 "glossary_definition_he": "דין הדלקת נר חנוכה למטה מעשרה ובשמאל.",
-                "occurrences": [{"maamar_id": "m4", "seg_indices": [3], "centrality": "primary_axis", "angle_summary_he": "למטה מעשרה"}],
+                "occurrences": [
+                    {
+                        "maamar_id": "m4",
+                        "seg_indices": [3],
+                        "centrality": "primary_axis",
+                        "angle_summary_he": "למטה מעשרה",
+                    }
+                ],
             },
             {
                 "topic_id": "t5",
                 "facet_id": "avodas_hashem_and_nefesh",
                 "term_he": "פגם המוח והלב ביוון",
                 "glossary_definition_he": "פגם יוון בשכל וברגש.",
-                "occurrences": [{"maamar_id": "m5", "seg_indices": [1], "centrality": "primary_axis", "angle_summary_he": "פגם"}],
+                "occurrences": [
+                    {"maamar_id": "m5", "seg_indices": [1], "centrality": "primary_axis", "angle_summary_he": "פגם"}
+                ],
             },
             {
                 "topic_id": "t6",
                 "facet_id": "avodas_hashem_and_nefesh",
                 "term_he": "אחדות המוח והלב",
                 "glossary_definition_he": "התאחדות המוחין והלב בעבודת ה'.",
-                "occurrences": [{"maamar_id": "m6", "seg_indices": [1], "centrality": "primary_axis", "angle_summary_he": "אחדות"}],
+                "occurrences": [
+                    {"maamar_id": "m6", "seg_indices": [1], "centrality": "primary_axis", "angle_summary_he": "אחדות"}
+                ],
             },
         ]
         fwd = tm.cluster_topics(topics)
@@ -194,7 +222,7 @@ class TestUnifiedTopicMatcher(unittest.TestCase):
 
 class TestUnifiedCitationMatcherAndDenseSearch(unittest.TestCase):
     def test_aramaic_skeleton_and_calibrated_thresholds(self) -> None:
-        ov = cm.asymmetric_word_overlap("איתא בזוה\"ק קודשא בריך הוא ואורייתא", "הקדוש ברוך הוא ותורה הקדושה")
+        ov = cm.asymmetric_word_overlap('איתא בזוה"ק קודשא בריך הוא ואורייתא', "הקדוש ברוך הוא ותורה הקדושה")
         self.assertGreaterEqual(ov, 0.65)
         cfg_ein = se.config_for_profile("ein-mishpat-ai-1.7b")
         cfg_e5 = se.config_for_profile("e5-small")
@@ -241,7 +269,9 @@ class TestUnifiedCitationMatcherAndDenseSearch(unittest.TestCase):
                 self.assertAlmostEqual(sm_hits[0][0], 0.48, places=2)
 
                 with mock.patch.object(se, "encode_queries", return_value=np.array([v_an], dtype=np.float32)):
-                    an_hits = se.search_citation_fast_dense(con, ["שאלת אבני נזר"], ext_work_names=["אבני נזר"], top_k=5)
+                    an_hits = se.search_citation_fast_dense(
+                        con, ["שאלת אבני נזר"], ext_work_names=["אבני נזר"], top_k=5
+                    )
                 self.assertEqual(len(an_hits), 1)
                 self.assertIn("אבני נזר", an_hits[0][2])
 

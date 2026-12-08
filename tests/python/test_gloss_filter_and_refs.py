@@ -27,15 +27,13 @@ class TestGlossFilter(unittest.TestCase):
 
         # Pure RT mirror + explicit RT label
         gs1 = raw.index('עכתדה"ק')
-        r1 = gf.check_gloss_quality(
-            raw, gs1, gs1 + len('עכתדה"ק'), 'עכתדה"ק', 'ראשי תיבות עד כאן תורף דבריו', rts
-        )
+        r1 = gf.check_gloss_quality(raw, gs1, gs1 + len('עכתדה"ק'), 'עכתדה"ק', "ראשי תיבות עד כאן תורף דבריו", rts)
         self.assertIn("pure_rt_mirror", r1)
         self.assertIn("explicit_rt_label", r1)
 
         # Partial RT overlap: glossing "סט\"א" when RT span is "הסט\"א"
         gs2 = raw.index('סט"א')
-        r2 = gf.check_gloss_quality(raw, gs2, gs2 + len('סט"א'), 'סט"א', 'הצד החיצוני והרע', rts)
+        r2 = gf.check_gloss_quality(raw, gs2, gs2 + len('סט"א'), 'סט"א', "הצד החיצוני והרע", rts)
         self.assertIn("partial_rt_overlap", r2)
 
         # RT expansion echo + gershayim RT on edge
@@ -43,25 +41,21 @@ class TestGlossFilter(unittest.TestCase):
         rts3 = rtr.extract_rashei_tevos(raw3, contextual_overrides={})
         ph3 = 'כ"ש אנן דישראל בהדן'
         gs3 = raw3.index(ph3)
-        r3 = gf.check_gloss_quality(
-            raw3, gs3, gs3 + len(ph3), ph3, 'כל שכן אנו שישראל עמנו', rts3
-        )
+        r3 = gf.check_gloss_quality(raw3, gs3, gs3 + len(ph3), ph3, "כל שכן אנו שישראל עמנו", rts3)
         self.assertTrue(any(x.startswith("rt_expansion_echo") for x in r3))
         self.assertTrue(any(x.startswith("gershayim_rt_on_edge") for x in r3))
 
     def test_legitimate_glosses_including_non_rt_notarikon(self) -> None:
-        raw = 'ראשי תיבות חמור שור כלב הם'
+        raw = "ראשי תיבות חמור שור כלב הם"
         rts = rtr.extract_rashei_tevos(raw, contextual_overrides={})
-        ph = 'חמור שור כלב'
+        ph = "חמור שור כלב"
         gs = raw.index(ph)
         # Contains "ראשי תיבות" in gloss_he, but phrase has NO quotes and NO overlapping RT!
-        res = gf.check_gloss_quality(
-            raw, gs, gs + len(ph), ph, 'ראשי תיבות של המילה חושך הרומזים לקליפות', rts
-        )
+        res = gf.check_gloss_quality(raw, gs, gs + len(ph), ph, "ראשי תיבות של המילה חושך הרומזים לקליפות", rts)
         self.assertEqual(res, [])
 
     def test_resolve_and_filter_glosses_cap_minlen_overlap_and_dedup(self) -> None:
-        raw = 'ירחין דעשו שמזיקים ולכן אנן דישראל בהדן וגבולי אלכסון ומהיכי תיתי ועוד מונח חמישי'
+        raw = "ירחין דעשו שמזיקים ולכן אנן דישראל בהדן וגבולי אלכסון ומהיכי תיתי ועוד מונח חמישי"
         rts = rtr.extract_rashei_tevos(raw, contextual_overrides={})
         seen: set[str] = set()
         gl_in = [
@@ -78,10 +72,8 @@ class TestGlossFilter(unittest.TestCase):
         self.assertEqual([k["phrase_he"] for k in kept], ["ירחין דעשו", "אנן דישראל בהדן", "גבולי אלכסון"])
 
         # Second segment with proclitic-prefixed duplicate "מירחין דעשו"
-        raw2 = 'חודש טבת מירחין דעשו הוא'
-        kept2, dropped2 = gf.resolve_and_filter_glosses(
-            raw2, [["מירחין דעשו", "חודשי החורף"]], [], seen_keys=seen
-        )
+        raw2 = "חודש טבת מירחין דעשו הוא"
+        kept2, dropped2 = gf.resolve_and_filter_glosses(raw2, [["מירחין דעשו", "חודשי החורף"]], [], seen_keys=seen)
         self.assertEqual(kept2, [])
         self.assertEqual(len(dropped2), 1)
         self.assertIn("duplicate_in_maamar", dropped2[0]["reasons"])
@@ -116,14 +108,22 @@ class TestHebrewRefResolver(unittest.TestCase):
         self.assertIsNotNone(hrr.validate_display_ref_completeness("Genesis 1:1", "Genesis א:א"))
         self.assertIsNotNone(hrr.validate_display_ref_completeness("Genesis 1:1", "בראשית  א׳:א׳"))
         self.assertIsNotNone(hrr.validate_display_ref_completeness("Bereshit Rabbah 1:1", "בראשית א׳:א׳"))
-        self.assertIsNotNone(hrr.validate_display_ref_completeness("Mishneh Torah, Laws of Repentance 1:1", "רמב״ם, תשובה א׳:א׳"))
+        self.assertIsNotNone(
+            hrr.validate_display_ref_completeness("Mishneh Torah, Laws of Repentance 1:1", "רמב״ם, תשובה א׳:א׳")
+        )
         self.assertIsNotNone(hrr.validate_display_ref_completeness("Zohar, Bereshit 1a", "זוהר בראשית"))
-        self.assertIsNotNone(hrr.validate_display_ref_completeness("Sefat Emet, Genesis, Vayeshev 1", "שפת אמת, וישב א׳"))
+        self.assertIsNotNone(
+            hrr.validate_display_ref_completeness("Sefat Emet, Genesis, Vayeshev 1", "שפת אמת, וישב א׳")
+        )
 
         # Valid complete refs
         self.assertIsNone(hrr.validate_display_ref_completeness("Bereshit Rabbah 1:1", "בראשית רבה א׳:א׳"))
-        self.assertIsNone(hrr.validate_display_ref_completeness("Mishneh Torah, Repentance 1:1", "משנה תורה, הלכות תשובה א׳:א׳"))
-        self.assertIsNone(hrr.validate_display_ref_completeness("Sefat Emet, Genesis, Vayeshev 1", "שפת אמת, בראשית, וישב א׳"))
+        self.assertIsNone(
+            hrr.validate_display_ref_completeness("Mishneh Torah, Repentance 1:1", "משנה תורה, הלכות תשובה א׳:א׳")
+        )
+        self.assertIsNone(
+            hrr.validate_display_ref_completeness("Sefat Emet, Genesis, Vayeshev 1", "שפת אמת, בראשית, וישב א׳")
+        )
 
     def test_resolve_hebrew_ref_canonical_and_error_cases(self) -> None:
         self.assertEqual(hrr.resolve_hebrew_ref("Genesis 37:4-11"), "בראשית ל״ז:ד׳–י״א")

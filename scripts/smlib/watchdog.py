@@ -111,7 +111,9 @@ class ProgressWatchdog:
 
         if dur >= self.warn_item_s:
             self.slow_items.append((iid, round(dur, 3)))
-            self.logger.warning("[%s] Slow item %s took %.2fs (warn threshold %.2fs)", self.stage, iid, dur, self.warn_item_s)
+            self.logger.warning(
+                "[%s] Slow item %s took %.2fs (warn threshold %.2fs)", self.stage, iid, dur, self.warn_item_s
+            )
 
         is_boundary = self.completed == 1 or (self.total is not None and self.completed >= self.total)
         if is_boundary or (now - self.last_heartbeat) >= self.heartbeat_s:

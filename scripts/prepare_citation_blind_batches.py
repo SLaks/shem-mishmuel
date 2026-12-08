@@ -46,9 +46,31 @@ NIKUD_TAAMIM_RE = DIACRITICS_RE
 HTML_RE = HTML_TAG_RE
 
 INTRO_WORDS = {
-    "כתיב", "דכתיב", "וכתיב", "שנאמר", "ושנאמר", "כמש", "וכמש", "בפסוק", "ובפסוק",
-    "ברשי", "וברשי", "פרשי", "ופרשי", "במדרש", "ובמדרש", "בשס", "ובשס", "בגמרא", "ובגמרא",
-    "אמר", "דאמר", "ואמר", "וזל", "ובזה", "עוד",
+    "כתיב",
+    "דכתיב",
+    "וכתיב",
+    "שנאמר",
+    "ושנאמר",
+    "כמש",
+    "וכמש",
+    "בפסוק",
+    "ובפסוק",
+    "ברשי",
+    "וברשי",
+    "פרשי",
+    "ופרשי",
+    "במדרש",
+    "ובמדרש",
+    "בשס",
+    "ובשס",
+    "בגמרא",
+    "ובגמרא",
+    "אמר",
+    "דאמר",
+    "ואמר",
+    "וזל",
+    "ובזה",
+    "עוד",
 }
 
 
@@ -71,7 +93,11 @@ def content_word_count(exact_text: str) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Prepare deterministic + Blind Mashgiach verification batches.")
-    ap.add_argument("--run-dir", required=True, help="Run directory containing resolved_citations.json and segment_tokens_index.json")
+    ap.add_argument(
+        "--run-dir",
+        required=True,
+        help="Run directory containing resolved_citations.json and segment_tokens_index.json",
+    )
     args = ap.parse_args()
 
     run_dir = Path(args.run_dir)
@@ -93,8 +119,7 @@ def main() -> int:
     decoy_pool = [
         (sref, txt)
         for sref, txt, cat in db_rows
-        if cat in ("tanach", "bavli", "midrash_aggadah", "rishonim", "zohar_kabbalah")
-        and len(txt) >= 35
+        if cat in ("tanach", "bavli", "midrash_aggadah", "rishonim", "zohar_kabbalah") and len(txt) >= 35
     ]
 
     det_audits: list[dict[str, Any]] = []
@@ -149,7 +174,9 @@ def main() -> int:
                             "verdict": "marked_unconfirmed",
                         }
                     )
-                    ext_records.append({"object_id": obj_id, "mid": mid, "seg_index": s_idx, "cit_idx": c_idx, "audit_id": aid})
+                    ext_records.append(
+                        {"object_id": obj_id, "mid": mid, "seg_index": s_idx, "cit_idx": c_idx, "audit_id": aid}
+                    )
                     continue
 
                 # Deterministic exact check: >= 0.80 overlap, direct_quote, >= 3 content words, no diyuk, no girsa note
@@ -186,7 +213,9 @@ def main() -> int:
                             "verdict": "accepted",
                         }
                     )
-                    det_records.append({"object_id": obj_id, "mid": mid, "seg_index": s_idx, "cit_idx": c_idx, "audit_id": aid})
+                    det_records.append(
+                        {"object_id": obj_id, "mid": mid, "seg_index": s_idx, "cit_idx": c_idx, "audit_id": aid}
+                    )
                     continue
 
                 # Route to stateless Blind Mashgiach (with girsa hint `g` stripped!)
@@ -327,7 +356,7 @@ def main() -> int:
     )
 
     print(
-        f"Prepared {seq} blind citation items ({n_canaries} Canary Decoys, {n_canaries/max(1, seq):.1%}) "
+        f"Prepared {seq} blind citation items ({n_canaries} Canary Decoys, {n_canaries / max(1, seq):.1%}) "
         f"across {b_num} single-read batches (max_bytes={max_bytes:,}); "
         f"auto-verified {len(det_records)} exact + {len(ext_records)} external circle items at 0 tokens."
     )

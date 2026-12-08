@@ -151,28 +151,41 @@ class TestAuditsStore(unittest.TestCase):
         known = {"chanukah", "vayeshev"}
         self.assertEqual(
             audits_store.audit_section_for_record(
-                {"audit_id": "aud-cit-cue-chanukah-5671-02-s01-001", "target_object_id": "cit-cue-chanukah-5671-02-s01-001"},
+                {
+                    "audit_id": "aud-cit-cue-chanukah-5671-02-s01-001",
+                    "target_object_id": "cit-cue-chanukah-5671-02-s01-001",
+                },
                 known_sections=known,
             ),
             "chanukah",
         )
         self.assertEqual(
             audits_store.audit_section_for_record(
-                {"audit_id": "aud-cit-iv-vayeshev-5673-01-s01-01", "target_object_id": "cit-iv-vayeshev-5673-01-s01-01"},
+                {
+                    "audit_id": "aud-cit-iv-vayeshev-5673-01-s01-01",
+                    "target_object_id": "cit-iv-vayeshev-5673-01-s01-01",
+                },
                 known_sections=known,
             ),
             "vayeshev",
         )
         self.assertEqual(
             audits_store.audit_section_for_record(
-                {"audit_id": "aud-cit-vag-chanukah-5671-01-04-001", "target_object_id": "cit-vag-chanukah-5671-01-04-001"},
+                {
+                    "audit_id": "aud-cit-vag-chanukah-5671-01-04-001",
+                    "target_object_id": "cit-vag-chanukah-5671-01-04-001",
+                },
                 known_sections=known,
             ),
             "chanukah",
         )
         self.assertEqual(
             audits_store.audit_section_for_record(
-                {"audit_id": "aud-cit-canary-cue-chanukah-5671-01", "target_object_id": "x", "connection_class": "citation"},
+                {
+                    "audit_id": "aud-cit-canary-cue-chanukah-5671-01",
+                    "target_object_id": "x",
+                    "connection_class": "citation",
+                },
                 known_sections=known,
             ),
             "global",
@@ -200,8 +213,16 @@ class TestAuditsStore(unittest.TestCase):
             sample_doc = {
                 "schema_version": "1.0.0",
                 "audits": [
-                    {"audit_id": "aud-par-chanukah-5671-01-01", "target_object_id": "par-chanukah-5671-01-01", "connection_class": "parallel_footnote"},
-                    {"audit_id": "aud-par-vayeshev-5672-01-02", "target_object_id": "par-vayeshev-5672-01-02", "connection_class": "parallel_footnote"},
+                    {
+                        "audit_id": "aud-par-chanukah-5671-01-01",
+                        "target_object_id": "par-chanukah-5671-01-01",
+                        "connection_class": "parallel_footnote",
+                    },
+                    {
+                        "audit_id": "aud-par-vayeshev-5672-01-02",
+                        "target_object_id": "par-vayeshev-5672-01-02",
+                        "connection_class": "parallel_footnote",
+                    },
                     {"audit_id": "aud-thm-001", "target_object_id": "t1", "connection_class": "theme_cluster"},
                 ],
             }
@@ -526,7 +547,9 @@ class TestEmbeddingsAndExportIngester(unittest.TestCase):
         con.execute("CREATE TABLE segments (sefaria_ref TEXT PRIMARY KEY, he_text TEXT)")
         con.execute("INSERT INTO segments VALUES ('Sefat Emet, Chanukah 1:1', 'זהו פתיחת המאמר בענין חנוכה')")
         con.execute("INSERT INTO segments VALUES ('Sefat Emet, Chanukah 1:2', 'פתגמא המשך קצר בתוך המאמר')")
-        grouped = se._group_section_bounded_passages(con, "Sefat Emet, Chanukah 1:1", "זהו פתיחת המאמר בענין חנוכה", max_chars=800, min_self_words=40)
+        grouped = se._group_section_bounded_passages(
+            con, "Sefat Emet, Chanukah 1:1", "זהו פתיחת המאמר בענין חנוכה", max_chars=800, min_self_words=40
+        )
         con.close()
         self.assertIn("פתיחת המאמר", grouped)
         self.assertIn("פתגמא המשך", grouped)
@@ -541,7 +564,11 @@ class TestEmbeddingsAndExportIngester(unittest.TestCase):
         )
         self.assertEqual(len(flat), 2)
         self.assertTrue(all(href and "קדושת לוי" in href for _r, href, _t in flat))
-        self.assertTrue(sei._is_excluded_export_work("json/Chasidut/Pachad Yitzchak/Hebrew/merged.json", "Pachad Yitzchak, Chanukah"))
+        self.assertTrue(
+            sei._is_excluded_export_work(
+                "json/Chasidut/Pachad Yitzchak/Hebrew/merged.json", "Pachad Yitzchak, Chanukah"
+            )
+        )
 
 
 if __name__ == "__main__":

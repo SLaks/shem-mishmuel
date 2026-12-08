@@ -102,13 +102,10 @@ def pack_batches(
         single_bytes, single_lines = _encoded_metrics([item], ser)
         if single_bytes >= hard_cap_bytes:
             raise ValueError(
-                f"Single item at index {idx} serializes to {single_bytes} bytes "
-                f"(>= hard_cap_bytes {hard_cap_bytes})"
+                f"Single item at index {idx} serializes to {single_bytes} bytes (>= hard_cap_bytes {hard_cap_bytes})"
             )
         if max_lines is not None and single_lines > max_lines:
-            raise ValueError(
-                f"Single item at index {idx} serializes to {single_lines} lines (> max_lines {max_lines})"
-            )
+            raise ValueError(f"Single item at index {idx} serializes to {single_lines} lines (> max_lines {max_lines})")
 
         if not cur:
             cur = [item]

@@ -146,9 +146,9 @@ PROVIDER_CATALOG_META: dict[str, dict[str, str]] = {
         "attribution_url": "https://alhatorah.org/",
     },
     "chabadlibrary": {
-        "name_he": "ספריית חב\"ד (ChabadLibrary)",
+        "name_he": 'ספריית חב"ד (ChabadLibrary)',
         "name_en": "ChabadLibrary Digital Texts",
-        "license_summary_he": "טקסטים מוקלדים מספרי חסידות קלאסיים באתר ספריית חב\"ד (נחלת הכלל / עיון לא-מסחרי).",
+        "license_summary_he": 'טקסטים מוקלדים מספרי חסידות קלאסיים באתר ספריית חב"ד (נחלת הכלל / עיון לא-מסחרי).',
         "license_summary_en": "Typed classical Hasidic print editions from ChabadLibrary (Public Domain / non-commercial Torah study).",
         "license_url": "https://chabadlibrary.org.il/",
         "attribution_url": "https://chabadlibrary.org.il/",
@@ -465,7 +465,9 @@ class SourceLicenseResolver:
                 "source_license": "CC BY-SA 4.0",
                 "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
                 "source_version_title": " · ".join(parts),
-                "source_version_url": _clean_url(source_url) or _clean_url(meta.get("url")) or "https://library.dicta.org.il/",
+                "source_version_url": _clean_url(source_url)
+                or _clean_url(meta.get("url"))
+                or "https://library.dicta.org.il/",
             }
             return res
 
@@ -508,14 +510,18 @@ class SourceLicenseResolver:
                 "source_license": lic,
                 "source_license_url": license_url_for(lic, "https://github.com/Otzaria/otzaria-library"),
                 "source_version_title": ver,
-                "source_version_url": _clean_url(source_url) or ometa.get("url") or "https://github.com/Otzaria/otzaria-library",
+                "source_version_url": _clean_url(source_url)
+                or ometa.get("url")
+                or "https://github.com/Otzaria/otzaria-library",
             }
 
         if prov in ("curated_print", "hebrewbooks"):
             res = {
                 "source_license": "Public Domain",
                 "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-                "source_version_title": "HebrewBooks Digitized Print" if prov == "hebrewbooks" else "Classical Print Edition",
+                "source_version_title": "HebrewBooks Digitized Print"
+                if prov == "hebrewbooks"
+                else "Classical Print Edition",
             }
             vurl = _clean_url(source_url)
             if vurl:
@@ -534,7 +540,7 @@ class SourceLicenseResolver:
             return {
                 "source_license": "ChabadLibrary / Non-Commercial Study",
                 "source_license_url": "https://chabadlibrary.org.il/",
-                "source_version_title": "ChabadLibrary Digital Edition (ספריית חב\"ד)",
+                "source_version_title": 'ChabadLibrary Digital Edition (ספריית חב"ד)',
                 "source_version_url": _clean_url(source_url) or "https://chabadlibrary.org.il/",
             }
 

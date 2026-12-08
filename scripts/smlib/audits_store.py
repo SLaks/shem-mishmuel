@@ -31,12 +31,8 @@ INDEX_FILENAME = "index.json"
 GLOBAL_FILENAME = "global.json"
 LEGACY_MONOLITHIC_FILENAME = "audits.json"
 
-_AUDIT_ID_SECTION_RE = re.compile(
-    r"^(?:aud|audit)-(?:cit(?:-(?:cue|iv|vag))?|par|sref)-([a-z0-9-]+?)-\d{4}-\d{2}\b"
-)
-_TARGET_ID_SECTION_RE = re.compile(
-    r"^(?:cit(?:-(?:cue|iv|vag))?|par|sref)-([a-z0-9-]+?)-\d{4}-\d{2}\b"
-)
+_AUDIT_ID_SECTION_RE = re.compile(r"^(?:aud|audit)-(?:cit(?:-(?:cue|iv|vag))?|par|sref)-([a-z0-9-]+?)-\d{4}-\d{2}\b")
+_TARGET_ID_SECTION_RE = re.compile(r"^(?:cit(?:-(?:cue|iv|vag))?|par|sref)-([a-z0-9-]+?)-\d{4}-\d{2}\b")
 
 
 def audit_section_for_record(audit: dict[str, Any], known_sections: set[str] | None = None) -> str:
