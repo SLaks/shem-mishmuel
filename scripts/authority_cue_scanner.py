@@ -37,6 +37,7 @@ import rashei_tevos_resolver as rtr  # noqa: E402
 import repair_nikud_and_homographs as rnh  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402
+from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore  # noqa: E402
 from smlib.audits_store import load_audits_doc  # noqa: E402
 from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
 from smlib.blind import enforce_canary_gate  # noqa: E402
@@ -709,12 +710,40 @@ def _search_candidates_for_clause(
     return sorted(chosen.values(), key=lambda x: -x["score"])[:6]
 
 
-def scan_uncovered_cues(run_dir: Path, use_dense: bool = True) -> int:
+def _effective_learning_path(
+    run_dir: Path | None,
+    learning_path: Path | None = None,
+    use_learning: bool = True,
+) -> Path | None:
+    if not use_learning:
+        return None
+    if learning_path is not None:
+        return Path(learning_path)
+    if run_dir is not None:
+        try:
+            if Path(run_dir).resolve().is_relative_to(ROOT.resolve()):
+                return DEFAULT_LEARNING_PATH
+        except OSError:
+            pass
+    return None
+
+
+def scan_uncovered_cues(
+    run_dir: Path,
+    use_dense: bool = True,
+    *,
+    learning_path: Path | None = None,
+    use_learning: bool = True,
+) -> int:
     reg = load_registry()
     if not reg.get("authorities"):
         reg = bootstrap_registry()
     mem = json.loads(MEMORY_PATH.read_text(encoding="utf-8")) if MEMORY_PATH.exists() else {"shingles": {}}
     memory_shingles = mem.get("shingles", {})
+    eff_lp = _effective_learning_path(run_dir, learning_path=learning_path, use_learning=use_learning)
+    store = AdaptiveLearningStore.load(eff_lp) if eff_lp and eff_lp.exists() else None
+    non_citational_cues = store.get_active_set("authority_cue", "non_citational_cues") if store else set()
+    rejected_cue_refs = store.get_active_set("authority_cue", "rejected_cue_refs") if store else set()
 
     alias_lookup: dict[str, dict[str, Any]] = {}
     for auth in reg.get("authorities", []):
@@ -777,6 +806,8 @@ def scan_uncovered_cues(run_dir: Path, use_dense: bool = True) -> int:
             all_cue_starts = [x[0] for x in found_cues]
             seen_sub_clauses: set[tuple[int, int]] = set()
             for cs, ce, rtok, auth in found_cues:
+                if _norm_cue(rtok) in non_citational_cues:
+                    continue
                 if _cue_is_covered(cs, ce, auth["category"], scits, raw):
                     continue
                 cl_cs, cl_ce = _extract_clause_span(raw, cs, subs, all_cue_starts)
@@ -801,6 +832,8 @@ def scan_uncovered_cues(run_dir: Path, use_dense: bool = True) -> int:
                     auth_alias=rtok,
                     auth_category=auth["category"],
                 )
+                if rejected_cue_refs:
+                    cands = [c for c in cands if str(c.get("sefaria_ref") or "") not in rejected_cue_refs]
                 cue_seq += 1
                 cue_items.append({
                     "cue_id": f"cue-{mid}-s{si:02d}-{cue_seq:03d}",
@@ -991,7 +1024,88 @@ def prepare_cue_blind(run_dir: Path, canary_seed: int | None = None) -> int:
     return 0
 
 
-def merge_cue_rescan(run_dir: Path) -> int:
+def record_cue_rescan_feedback(
+    store: AdaptiveLearningStore,
+    run_id: str,
+    *,
+    inv_by_id: dict[str, dict[str, Any]],
+    authored: dict[str, dict[str, Any]],
+    blind_meta: dict[str, dict[str, Any]],
+    verdicts: dict[str, dict[str, Any]],
+    force_replay: bool = False,
+) -> dict[str, Any]:
+    """Record post-Canary authority-cue triage and blind verdicts into `store`."""
+    if store.has_applied_run("authority_cue", run_id) and not force_replay:
+        return {"skipped": True, "reason": "already_applied"}
+
+    recorded = 0
+    for cid_key, inv_it in sorted(inv_by_id.items()):
+        dec = authored.get(cid_key)
+        if not dec:
+            continue
+        res = str(dec.get("resolution") or "")
+        cue_norm = _norm_cue(str(inv_it.get("cue_token") or ""))
+        if not cue_norm:
+            continue
+        if res == "non_citational":
+            store.record_observation(
+                "authority_cue",
+                "non_citational_cues",
+                cue_norm,
+                outcome="reject",
+                source_id=str(inv_it.get("maamar_id") or ""),
+                run_id=run_id,
+                example=str(inv_it.get("clause_he") or "")[:120],
+            )
+            recorded += 1
+        elif res in ("sefaria_match", "external_print"):
+            store.record_observation(
+                "authority_cue",
+                "non_citational_cues",
+                cue_norm,
+                outcome="accept",
+                source_id=str(inv_it.get("maamar_id") or ""),
+                run_id=run_id,
+                example=str(inv_it.get("clause_he") or "")[:120],
+            )
+            recorded += 1
+
+    for bid, meta in sorted(blind_meta.items()):
+        if meta.get("is_canary"):
+            continue
+        v = verdicts.get(bid)
+        if not v:
+            continue
+        verd = str(v.get("verdict") or v.get("v") or "rejected")
+        is_acc = verd in ("accepted", "accepted_with_girsa_note")
+        ch_outcome = "accepted" if is_acc else "rejected"
+        obs_outcome = "accept" if is_acc else "reject"
+        sref = str(meta.get("candidate_sefaria_ref") or "").strip()
+        inv_it = inv_by_id.get(str(meta.get("cue_id") or ""), {})
+        cat = str(inv_it.get("category") or "unknown")
+        store.record_channel_metric("authority_cue", f"cue:{cat}", outcome=ch_outcome)
+        if sref:
+            store.record_observation(
+                "authority_cue",
+                "rejected_cue_refs",
+                sref,
+                outcome=obs_outcome,
+                source_id=str(meta.get("maamar_id") or meta.get("shem_mishmuel_ref") or ""),
+                run_id=run_id,
+                example=str(inv_it.get("cue_token") or ""),
+            )
+            recorded += 1
+
+    store.mark_run_applied("authority_cue", run_id)
+    return {"skipped": False, "recorded": recorded}
+
+
+def merge_cue_rescan(
+    run_dir: Path,
+    *,
+    learning_path: Path | None = None,
+    use_learning: bool = True,
+) -> int:
     inv = json.loads((run_dir / "cue_inventory.json").read_text(encoding="utf-8"))
     inv_by_id = {it["cue_id"]: it for it in inv.get("items", [])}
 
@@ -1246,6 +1360,18 @@ def merge_cue_rescan(run_dir: Path) -> int:
     )
 
     bootstrap_registry()
+    eff_lp = _effective_learning_path(run_dir, learning_path=learning_path, use_learning=use_learning)
+    if eff_lp is not None:
+        store = AdaptiveLearningStore.load(eff_lp)
+        record_cue_rescan_feedback(
+            store,
+            run_dir.name,
+            inv_by_id=inv_by_id,
+            authored=authored,
+            blind_meta=blind_meta,
+            verdicts=verdicts,
+        )
+        store.save()
     print("Cue rescan merge complete:", counts)
     return 0
 
@@ -1258,12 +1384,15 @@ def main() -> int:
     ap.add_argument("--prepare-blind", action="store_true")
     ap.add_argument("--merge", action="store_true")
     ap.add_argument("--no-dense", action="store_true", help="Disable E5 dense candidate search during scan")
+    ap.add_argument("--learning-path", default=None, help="Optional override path to pipeline_learning.json")
+    ap.add_argument("--ignore-learning", action="store_true", help="Disable reading/writing adaptive learning store")
     ap.add_argument("--run-dir", default=None, help="Explicit working directory under local_db/runs/<run_id>")
     args = ap.parse_args()
 
     if (args.scan_uncovered or args.prepare_blind or args.merge) and not args.run_dir:
         ap.error("--run-dir is required for --scan-uncovered, --prepare-blind, and --merge")
     run_dir = Path(args.run_dir) if args.run_dir else None
+    lp = Path(args.learning_path) if args.learning_path else None
     did = False
     if args.bootstrap_registry:
         bootstrap_registry()
@@ -1272,13 +1401,13 @@ def main() -> int:
         build_citation_memory()
         did = True
     if args.scan_uncovered and run_dir is not None:
-        scan_uncovered_cues(run_dir, use_dense=not args.no_dense)
+        scan_uncovered_cues(run_dir, use_dense=not args.no_dense, learning_path=lp, use_learning=not args.ignore_learning)
         did = True
     if args.prepare_blind and run_dir is not None:
         prepare_cue_blind(run_dir)
         did = True
     if args.merge and run_dir is not None:
-        merge_cue_rescan(run_dir)
+        merge_cue_rescan(run_dir, learning_path=lp, use_learning=not args.ignore_learning)
         did = True
     if not did:
         ap.print_help()

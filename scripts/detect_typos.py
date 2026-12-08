@@ -46,6 +46,11 @@ import hebrew_ref_data as hrd  # noqa: E402
 import nikud_aligner as na  # noqa: E402
 import ocr_scan_witness as osw  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
+from smlib.adaptive_learning import (  # noqa: E402
+    DEFAULT_LEARNING_PATH,
+    AdaptiveLearningStore,
+    record_typo_run_feedback,
+)
 from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
 from smlib.blind import (  # noqa: E402
     enforce_canary_gate,
@@ -505,10 +510,18 @@ _VALID_PROCLITIC_STACKS: frozenset[str] = frozenset(
 )
 
 
-def _is_valid_piotrkow_geresh(orig: str) -> bool:
+def _is_valid_piotrkow_geresh(
+    orig: str,
+    *,
+    extra_valid_geresh: set[str] | frozenset[str] = frozenset(),
+) -> bool:
     """Return True if `orig` is a known valid Piotrków single-geresh abbreviation or apocopation."""
     norm = na.normalize_geresh(orig or "")
-    if not norm.endswith("'") or norm in _GERESH_TYPO_WATCHLIST:
+    if not norm.endswith("'"):
+        return False
+    if norm in extra_valid_geresh:
+        return True
+    if norm in _GERESH_TYPO_WATCHLIST:
         return False
     if norm in _VALID_PIOTRKOW_GERESH_BASES:
         return True
@@ -1478,11 +1491,14 @@ _CANTILLATION_RAW_RE = re.compile(r"[\u0591-\u05AF]")
 def find_dittography_and_stray_anomalies(
     seg: dict[str, Any],
     tok_spans: list[tuple[int, int, str]],
+    *,
+    extra_reduplications: set[str] | frozenset[str] = frozenset(),
 ) -> list[dict[str, Any]]:
     """Strategy E: Detect accidental word duplication (dittography), glued punctuation, and stray raw chars."""
     raw = seg.get("source_raw", "")
     anomalies: list[dict[str, Any]] = []
     seen_spans: set[tuple[int, int]] = set()
+    valid_redup = LEGITIMATE_REDUPLICATIONS | frozenset(extra_reduplications)
 
     # 1. Consecutive accidental word repetition (dittography)
     for i in range(len(tok_spans) - 1):
@@ -1494,7 +1510,7 @@ def find_dittography_and_stray_anomalies(
             continue
         if orig1 != orig2 or not PLAIN_HEB_RE.match(orig1) or len(orig1) < 2:
             continue
-        if orig1 in LEGITIMATE_REDUPLICATIONS:
+        if orig1 in valid_redup:
             continue
         between = raw[te1:ts2]
         if not between or not re.fullmatch(r"\s+", between):
@@ -1789,6 +1805,8 @@ def find_nikud_homograph_anomalies(
     seg: dict[str, Any],
     tok_spans: list[tuple[int, int, str]],
     nk_words: list[str],
+    *,
+    suppressed_rules: set[str] | frozenset[str] = frozenset(),
 ) -> list[dict[str, Any]]:
     """Strategy I: Precision rule sieve for high-risk Rabbinic nikud homograph mispointings."""
     if not tok_spans or len(tok_spans) != len(nk_words):
@@ -1902,6 +1920,8 @@ def find_nikud_homograph_anomalies(
             reason = "שֵׁם ה׳ או שֵׁם שמים בסמיכות ולא תואר המקום שָׁם"
 
         if fix_nk and fix_nk != cur_nk and strip_diacritics(fix_nk) == orig and not _has_double_vowel(fix_nk):
+            if f"{rule_id}:{orig}" in suppressed_rules:
+                continue
             anomalies.append(
                 {
                     "tok_idx": i,
@@ -1972,6 +1992,8 @@ def scan_corpus_candidates(
     page_images_dir: Path | None = None,
     crop_lines: bool = False,
     use_mlm: bool = False,
+    learning_path: Path | None = None,
+    use_learning: bool = True,
 ) -> dict[str, Any]:
     """Run all offline/witness/ML typo & homograph channels on scoped shards and pack triage batches."""
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -1979,6 +2001,25 @@ def scan_corpus_candidates(
     triage_dir.mkdir(parents=True, exist_ok=True)
     for old_b in triage_dir.glob("tbatch_*.json"):
         old_b.unlink()
+
+    eff_learning_path = (
+        learning_path
+        if learning_path is not None
+        else (DEFAULT_LEARNING_PATH if (use_learning and shards_override is None) else None)
+    )
+    if use_learning and eff_learning_path is not None:
+        _lstore = AdaptiveLearningStore.load(eff_learning_path)
+        learned_known_good = _lstore.get_active_set("typo", "known_good_words")
+        learned_geresh = _lstore.get_active_set("typo", "known_good_geresh")
+        learned_redups = _lstore.get_active_set("typo", "known_good_reduplications")
+        learned_supp_homo = _lstore.get_active_set("typo", "suppressed_homograph_rules")
+        learned_ocr_pairs = _lstore.get_active_payloads("typo", "learned_ocr_pairs")
+    else:
+        learned_known_good = set()
+        learned_geresh = set()
+        learned_redups = set()
+        learned_supp_homo = set()
+        learned_ocr_pairs = {}
 
     target_shards, all_shards_list = _load_scoped_shards(
         run_dir,
@@ -2151,7 +2192,9 @@ def scan_corpus_candidates(
                     cand["signals"]["overlapping_citation_excerpt"] = ca["cit_excerpt"]
 
                 # Strategy E: Dittography & stray-character anomalies
-                for da in find_dittography_and_stray_anomalies(seg, tok_spans):
+                for da in find_dittography_and_stray_anomalies(
+                    seg, tok_spans, extra_reduplications=learned_redups
+                ):
                     bp = b_scores[da["tok_idx"]] if da["tok_idx"] < len(b_scores) else 0.0
                     cand = _ensure_cand(mid, s_idx, da["char_start"], da["char_end"], da["tok_idx"], raw, nk_words, tok_spans, bp)
                     _add_channel_and_neighbor(
@@ -2214,7 +2257,9 @@ def scan_corpus_candidates(
                     cand["signals"]["collocation_hint"] = ca["collocation_hint"]
 
                 # Strategy I: Dedicated nikud homograph sanity channel
-                for nha in find_nikud_homograph_anomalies(seg, tok_spans, nk_words):
+                for nha in find_nikud_homograph_anomalies(
+                    seg, tok_spans, nk_words, suppressed_rules=learned_supp_homo
+                ):
                     bp = b_scores[nha["tok_idx"]] if nha["tok_idx"] < len(b_scores) else 0.0
                     cand = _ensure_cand(mid, s_idx, nha["char_start"], nha["char_end"], nha["tok_idx"], raw, nk_words, tok_spans, bp)
                     _add_channel_and_neighbor(cand, "nikud_homograph")
@@ -2302,20 +2347,39 @@ def scan_corpus_candidates(
                                 c_hit = True
                                 c_neighbors = [{"word": joined, "edit_kind": "merge_split", "ocr_pair": False}]
 
-                    # Channel A (BEREL) with upgraded Piotrków acronym + geresh filtering
+                    # Learned recurring OCR pair recall trigger (auto-promoted across verified runs)
+                    sugg_learned = (
+                        str((learned_ocr_pairs.get(orig) or {}).get("suggested_he") or "").strip()
+                        if (is_plain and orig in learned_ocr_pairs)
+                        else ""
+                    )
+                    if sugg_learned and sugg_learned == orig:
+                        sugg_learned = ""
+                    if sugg_learned:
+                        if not c_hit:
+                            c_hit = True
+                            c_neighbors = [{"word": sugg_learned, "edit_kind": "learned_ocr_pair", "ocr_pair": True}]
+                        elif not any(nb.get("word") == sugg_learned for nb in c_neighbors):
+                            c_neighbors.insert(0, {"word": sugg_learned, "edit_kind": "learned_ocr_pair", "ocr_pair": True})
+
+                    # Suppress hapax-only noise if consistently verified false_positive across >=2 sources
+                    if c_hit and orig in learned_known_good and not sugg_learned:
+                        c_hit = False
+
+                    # Channel A (BEREL) with upgraded Piotrków acronym + geresh + learned known-good filtering
                     acr_ocr_nbr = _find_ocr_acronym_neighbor(rtr.normalize_tok(orig), rt_freq)
-                    is_exempt_abbr = ((ts, te) in rt_by_span or _is_valid_piotrkow_geresh(orig)) and (acr_ocr_nbr is None)
+                    is_exempt_abbr = ((ts, te) in rt_by_span or _is_valid_piotrkow_geresh(orig, extra_valid_geresh=learned_geresh)) and (acr_ocr_nbr is None)
                     eff_berel_thresh = (
                         cfg.berel_common_word_threshold
                         if (is_plain and sm_c >= cfg.berel_common_word_min_sm)
                         else cfg.berel_triage_threshold
                     )
-                    a_high = (not is_exempt_abbr) and (b_prob >= eff_berel_thresh)
+                    a_high = (not is_exempt_abbr) and (orig not in learned_known_good) and (b_prob >= eff_berel_thresh)
                     a_corrob = (not is_exempt_abbr) and (b_prob >= cfg.berel_corrob_threshold) and (
-                        c_hit
-                        or (mid, s_idx, ts, te) in candidates_map
+                        (mid, s_idx, ts, te) in candidates_map
+                        or (c_hit and orig not in learned_known_good)
                         or (acr_ocr_nbr is not None)
-                        or (is_plain and len(orig) >= 4 and sm_c <= 3 and cl_c <= 50 and bool(generate_edit1_neighbors(orig, sm_counts, classical_counts)))
+                        or (orig not in learned_known_good and is_plain and len(orig) >= 4 and sm_c <= 3 and cl_c <= 50 and bool(generate_edit1_neighbors(orig, sm_counts, classical_counts)))
                     )
 
                     if a_high or a_corrob or c_hit:
@@ -2324,6 +2388,15 @@ def scan_corpus_candidates(
                             _add_channel_and_neighbor(cand, "sefaria_berel")
                         if c_hit:
                             _add_channel_and_neighbor(cand, "corpus_hapax")
+                        if sugg_learned:
+                            cand["signals"]["learned_ocr_suggested_he"] = sugg_learned
+                            _add_channel_and_neighbor(
+                                cand,
+                                "learned_ocr_pair",
+                                word=sugg_learned,
+                                edit_kind="learned_ocr_pair",
+                                ocr_pair=True,
+                            )
                         elif a_high and acr_ocr_nbr and not cand["signals"]["suggested_neighbors"]:
                             c_neighbors = [{"word": acr_ocr_nbr, "edit_kind": "sub", "ocr_pair": True}]
                         elif a_high and is_plain and not cand["signals"]["suggested_neighbors"]:
@@ -2443,6 +2516,7 @@ def prepare_blind_batches(
     sections: list[str] | None = None,
     maamar_ids: list[str] | None = None,
     all_shards: bool = False,
+    learning_path: Path | None = None,
 ) -> dict[str, Any]:
     """Strip triage metadata, inject clean-word Canary Decoys, and emit blind verifier batches."""
     cand_path = resolve_typo_candidates_path(run_dir)
@@ -2790,6 +2864,7 @@ def apply_verified_typos_and_nikud(
     sections: list[str] | None = None,
     maamar_ids: list[str] | None = None,
     all_shards: bool = False,
+    learning_path: Path | None = None,
 ) -> dict[str, Any]:
     """Enforce Canary gate, write persistent overrides, and update scoped shards with verified typos & nikud fixes."""
     key_doc = json.loads((run_dir / "typo_blind_key.json").read_text(encoding="utf-8"))
@@ -3092,6 +3167,39 @@ def apply_verified_typos_and_nikud(
         m_doc["generated_at"] = datetime.now(timezone.utc).isoformat()
         atomic_write_json(manifest_path, m_doc)
 
+    # Record verified triage + blind outcomes strictly AFTER Canary gate passed
+    learning_updates: dict[str, Any] = {}
+    eff_lrn_path = (
+        learning_path
+        if learning_path is not None
+        else (DEFAULT_LEARNING_PATH if shards_override is None else None)
+    )
+    if eff_lrn_path is not None:
+        cand_path_lrn = resolve_typo_candidates_path(run_dir)
+        triage_dir_lrn = resolve_typo_triage_authored_dir(run_dir)
+        cands_lrn = (
+            json.loads(cand_path_lrn.read_text(encoding="utf-8")).get("candidates", [])
+            if cand_path_lrn.exists()
+            else []
+        )
+        tverdicts_lrn = (
+            load_verdicts_map(triage_dir_lrn, pattern="tverdict_*.json")
+            if (cands_lrn and triage_dir_lrn.is_dir())
+            else {}
+        )
+        if cands_lrn and tverdicts_lrn:
+            lstore = AdaptiveLearningStore.load(eff_lrn_path)
+            learning_updates = record_typo_run_feedback(
+                lstore,
+                run_dir.name,
+                candidates=cands_lrn,
+                triage_verdicts=tverdicts_lrn,
+                blind_key_items=key_items,
+                blind_verdicts=verdicts_map,
+                protected_geresh=_GERESH_TYPO_WATCHLIST,
+            )
+            lstore.save()
+
     summary = {
         "run_dir": str(run_dir.relative_to(ROOT)) if run_dir.is_relative_to(ROOT) else str(run_dir),
         "applied_at": datetime.now(timezone.utc).isoformat(),
@@ -3104,6 +3212,7 @@ def apply_verified_typos_and_nikud(
         "typos_by_kind": dict(sorted(kind_counts.items())),
         "applied_nikud_fixes": applied_nikud_fixes,
         "shards_written": modified_shards,
+        **({"learning_updates": learning_updates} if learning_updates else {}),
     }
     atomic_write_json(run_dir / "typo_apply_summary.json", summary, indent=2)
     atomic_write_json(audit_log_path, summary, indent=2)
@@ -3132,6 +3241,7 @@ def main() -> int:
     ap.add_argument("--crop-lines", action="store_true", help="Extract cropped line strip PNGs for aligned OCR candidates")
     ap.add_argument("--use-mlm", action="store_true", help="Enable opt-in Masked-LM log-odds OCR swap detection during --scan")
     ap.add_argument("--mlm-model", default=None, help="Override Masked-LM HuggingFace model ID (default: dicta-il/dictabert)")
+    ap.add_argument("--ignore-learning", action="store_true", help="Disable self-healing adaptive known-good/OCR-pair rules on --scan")
     ap.add_argument("--run-dir", type=Path, help="Run directory (required for --fetch-sefaria-live, --scan, --prepare-blind, --apply)")
     args = ap.parse_args()
 
@@ -3170,6 +3280,7 @@ def main() -> int:
             page_images_dir=args.page_images_dir,
             crop_lines=args.crop_lines,
             use_mlm=args.use_mlm,
+            use_learning=not args.ignore_learning,
         )
         return 0
     if args.prepare_blind:

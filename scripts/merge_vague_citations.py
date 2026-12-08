@@ -21,6 +21,7 @@ import citation_highlighter as ch  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import select_and_prepare_vague_blind as spvb  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
+from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore  # noqa: E402
 from smlib.audits_store import load_audits_doc  # noqa: E402
 from smlib.blind import enforce_canary_gate, gate  # noqa: E402
 from smlib.catalog import (  # noqa: E402
@@ -276,6 +277,56 @@ def _validate_no_duplicate_citations(mid: str, citations: list[dict[str, Any]]) 
         key = (c["seg_index"], c["source_anchor"]["char_start"], c["source_anchor"]["char_end"], ref_key)
         gate(key not in seen_anchors, "merge_vague_citations", "duplicate_anchor", f"Duplicate anchor {key} in {mid}")
         seen_anchors.add(key)
+
+
+def record_vague_run_feedback(
+    store: AdaptiveLearningStore,
+    run_id: str,
+    inv_by_id: dict[str, dict[str, Any]],
+    authored_by_id: dict[str, dict[str, Any]],
+    blind_meta: dict[str, dict[str, Any]],
+    real_bid_by_vid: dict[str, str],
+    verdicts: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    """Record Canary-verified vague-attribution verdicts into `store` (skipping Canaries)."""
+    if store.has_applied_run("vague", run_id):
+        return {"skipped_already_applied": True, "run_id": run_id}
+    processed = 0
+    for vid, inv_it in sorted(inv_by_id.items()):
+        dec = authored_by_id.get(vid)
+        if not dec or dec.get("resolution") != "sefaria_match":
+            continue
+        bid = real_bid_by_vid.get(vid)
+        if not bid or bid not in blind_meta or blind_meta[bid].get("is_canary"):
+            continue
+        v = verdicts.get(bid)
+        if not v:
+            continue
+        verd = v.get("verdict") or v.get("v")
+        accepted = verd in ("accepted", "accepted_with_girsa_note")
+        obs = "accept" if accepted else "reject"
+        sref = str(blind_meta[bid].get("candidate_sefaria_ref") or "").strip()
+        cue = spvb.strip_nikud(str(inv_it.get("cue") or "")).strip()
+        mid = str(inv_it.get("maamar_id") or "")
+        store.record_channel_metric("vague", "sefaria_match", outcome=("accepted" if accepted else "rejected"))
+        if sref:
+            store.record_observation("vague", "rejected_vague_refs", sref, outcome=obs, source_id=mid, run_id=run_id)
+        if cue and sref:
+            store.record_observation("vague", "rejected_cue_targets", f"{cue}|{sref}", outcome=obs, source_id=mid, run_id=run_id)
+            work_pref = sref.split(",")[0].strip()
+            if accepted and work_pref:
+                store.record_observation(
+                    "vague",
+                    "learned_cue_work_priors",
+                    cue,
+                    outcome="accept",
+                    source_id=mid,
+                    run_id=run_id,
+                    payload={"work_prefix": work_pref},
+                )
+        processed += 1
+    store.mark_run_applied("vague", run_id)
+    return {"skipped_already_applied": False, "run_id": run_id, "processed": processed}
 
 
 def main() -> int:
@@ -673,6 +724,17 @@ def main() -> int:
         verify_citation_audits=True,
         stage="merge_vague_citations",
     )
+    vstore = AdaptiveLearningStore.load(DEFAULT_LEARNING_PATH)
+    record_vague_run_feedback(
+        vstore,
+        run_dir.name,
+        inv_by_id,
+        authored_by_id,
+        blind_meta,
+        real_bid_by_vid,
+        verdicts,
+    )
+    vstore.save()
     cnts = commit_summary["counts"]
     print("Merged vague citations successfully:", counts)
     print(f"Manifest counts: deterministic={cnts['deterministic']}, blind_agent={cnts['blind_agent']}, unconfirmed_circle={cnts['unconfirmed_marked']}")

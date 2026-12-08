@@ -43,6 +43,7 @@ import rashei_tevos_resolver as rtr  # noqa: E402
 import repair_nikud_and_homographs as rnh  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402
+from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore  # noqa: E402
 from smlib.audits_store import load_audits_doc, save_sharded_audits  # noqa: E402
 from smlib.topic_matcher import cluster_topics  # noqa: E402
 from smlib.catalog import (  # noqa: E402
@@ -344,7 +345,118 @@ def _canary_audit_id(run_dir_name: str, object_id: str) -> str:
     return f"aud-{run_slug}-{obj_slug}"
 
 
-def compile_run_shards(run_dir: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[tuple[str, dict[str, Any]]]]:
+def _effective_learning_path(
+    run_dir: Path | None,
+    learning_path: Path | None = None,
+    use_learning: bool = True,
+) -> Path | None:
+    if not use_learning:
+        return None
+    if learning_path is not None:
+        return Path(learning_path)
+    if run_dir is not None:
+        try:
+            if Path(run_dir).resolve().is_relative_to(ROOT.resolve()):
+                return DEFAULT_LEARNING_PATH
+        except OSError:
+            pass
+    return None
+
+
+def record_core_citation_feedback(
+    store: AdaptiveLearningStore,
+    run_id: str,
+    *,
+    internal_mapping: dict[str, dict[str, Any]],
+    verdicts_by_bid: dict[str, dict[str, Any]],
+    anchor_by_obj_id: dict[str, str] | None = None,
+    force_replay: bool = False,
+) -> dict[str, Any]:
+    """Record post-Canary core citation & Option-C parallel blind verdicts into `store`."""
+    if store.has_applied_run("core_citation", run_id) and not force_replay:
+        return {"skipped": True, "reason": "already_applied"}
+
+    recorded = 0
+    for bid, meta in sorted(internal_mapping.items()):
+        if meta.get("is_canary"):
+            continue
+        v = verdicts_by_bid.get(bid, {})
+        verdict_raw = str(v.get("v") or v.get("verdict") or "rejected")
+        cclass = str(meta.get("connection_class") or "citation")
+        sref = str(meta.get("candidate_sefaria_ref") or "").strip()
+        sm_ref = str(meta.get("shem_mishmuel_ref") or "").strip()
+        obj_id = str(meta.get("object_id") or "")
+
+        if cclass == "citation":
+            is_acc = verdict_raw in ("accepted", "accepted_with_girsa_note", "marked_unconfirmed")
+            ch_outcome = "accepted" if is_acc else "rejected"
+            obs_outcome = "accept" if is_acc else "reject"
+            store.record_channel_metric("core_citation", "blind_citation", outcome=ch_outcome)
+            if sref:
+                store.record_observation(
+                    "core_citation",
+                    "rejected_citation_refs",
+                    sref,
+                    outcome=obs_outcome,
+                    source_id=sm_ref or obj_id,
+                    run_id=run_id,
+                )
+                recorded += 1
+                anchor_norm = (anchor_by_obj_id or {}).get(obj_id, "")
+                if anchor_norm:
+                    store.record_observation(
+                        "core_citation",
+                        "rejected_citation_pairs",
+                        f"{anchor_norm}|{sref}",
+                        outcome=obs_outcome,
+                        source_id=sm_ref or obj_id,
+                        run_id=run_id,
+                    )
+                    recorded += 1
+        else:
+            sc_raw = v.get("sc")
+            if isinstance(sc_raw, list) and len(sc_raw) == 3:
+                sa, cd, pv = int(sc_raw[0]), int(sc_raw[1]), int(sc_raw[2])
+            else:
+                sc_d = v.get("scores") or {}
+                sa, cd, pv = int(sc_d.get("shared_anchor", 0)), int(sc_d.get("conceptual_depth", 0)), int(sc_d.get("pedagogical_value", 0))
+            tot = max(0, min(2, sa)) + max(0, min(5, cd)) + max(0, min(3, pv))
+            ok = verdict_raw == "accepted" and cd >= 2 and pv >= 2 and tot >= 6
+            ch_outcome = "accepted" if ok else "rejected"
+            obs_outcome = "accept" if ok else "reject"
+            store.record_channel_metric("parallel", "option_c_parallel", outcome=ch_outcome)
+            if sref:
+                store.record_observation(
+                    "parallel",
+                    "noisy_target_refs",
+                    sref,
+                    outcome=obs_outcome,
+                    source_id=sm_ref or obj_id,
+                    run_id=run_id,
+                )
+                recorded += 1
+            if sm_ref and sref:
+                mid = obj_id.split("-")[1] if obj_id.startswith("par-") and len(obj_id.split("-")) >= 3 else sm_ref.split(":")[0]
+                store.record_observation(
+                    "parallel",
+                    "rejected_pairs",
+                    f"{mid}|{sref}",
+                    outcome=obs_outcome,
+                    source_id=mid,
+                    run_id=run_id,
+                )
+                recorded += 1
+
+    store.mark_run_applied("core_citation", run_id)
+    return {"skipped": False, "recorded": recorded}
+
+
+def compile_run_shards(
+    run_dir: Path,
+    *,
+    learning_path: Path | None = None,
+    use_learning: bool = True,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[tuple[str, dict[str, Any]]]]:
     """
     Compiles newly authored & blind-verified Option-C packets in `run_dir` into validated shard dicts,
     new audit records, and raw topic occurrences. Enforces `< 3%` Canary Decoy gate!
@@ -830,6 +942,25 @@ def compile_run_shards(run_dir: Path) -> tuple[list[dict[str, Any]], list[dict[s
     finally:
         if conn_ov is not None:
             conn_ov.close()
+
+    eff_lp = _effective_learning_path(run_dir, learning_path=learning_path, use_learning=use_learning)
+    if eff_lp is not None:
+        anchor_by_obj: dict[str, str] = {}
+        for pkt in pkts:
+            for c_i, cit in enumerate(pkt.get("deterministic_citations") or [], 1):
+                cid = f"cit-{pkt['maamar_id']}-{c_i:02d}"
+                ex = str((cit.get("source_anchor") or {}).get("exact_text") or "")
+                if ex:
+                    anchor_by_obj[cid] = norm_cons(ex)
+        store = AdaptiveLearningStore.load(eff_lp)
+        record_core_citation_feedback(
+            store,
+            run_dir.name,
+            internal_mapping=internal_mapping,
+            verdicts_by_bid=verdicts_by_bid,
+            anchor_by_obj_id=anchor_by_obj,
+        )
+        store.save()
 
     return built_shards, new_audits, raw_topics_out
 
@@ -1943,6 +2074,8 @@ def main() -> int:
     ap.add_argument("--run-dir", default=None, help="Path to local_db/runs/<run_id> to compile and merge")
     ap.add_argument("--rebuild-existing", action="store_true", help="Upgrade & re-index all existing shards in data/")
     ap.add_argument("--merge-option-c", action="store_true", help="Merge split/Option-C existing corpus migration from --run-dir")
+    ap.add_argument("--learning-path", default=None, help="Optional override path to pipeline_learning.json")
+    ap.add_argument("--ignore-learning", action="store_true", help="Disable writing adaptive learning store")
     args = ap.parse_args()
 
     if not args.run_dir and not args.rebuild_existing:
@@ -1950,12 +2083,17 @@ def main() -> int:
 
     extra_audits: list[dict[str, Any]] = []
     extra_topics: list[tuple[str, dict[str, Any]]] = []
+    lp = Path(args.learning_path) if args.learning_path else None
     if args.merge_option_c:
         if not args.run_dir:
             ap.error("--merge-option-c requires --run-dir")
         extra_topics = merge_option_c_existing(Path(args.run_dir))
     elif args.run_dir:
-        _, extra_audits, extra_topics = compile_run_shards(Path(args.run_dir))
+        _, extra_audits, extra_topics = compile_run_shards(
+            Path(args.run_dir),
+            learning_path=lp,
+            use_learning=not args.ignore_learning,
+        )
 
     upgrade_and_rebuild_global_indexes(extra_audits, extra_topics)
     return 0

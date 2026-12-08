@@ -33,10 +33,11 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import citation_zone_matcher as czm  # noqa: E402
+from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore  # noqa: E402
 from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
 from smlib.blind import enforce_canary_gate  # noqa: E402
 from smlib.catalog import NODE_CATALOG  # noqa: E402
-from smlib.hebrew_text import DIACRITICS_RE  # noqa: E402
+from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics  # noqa: E402
 from smlib.io import atomic_write_json  # noqa: E402
 
 DATA_DIR = ROOT / "data"
@@ -499,12 +500,44 @@ def _find_shared_citation_refs(doc: dict[str, Any], seg_idx: int, cue_ce: int, f
     return out
 
 
-def prepare_inline_selfref_candidates(run_dir: Path, use_dense: bool = True) -> int:
+def _effective_learning_path(
+    run_dir: Path | None,
+    learning_path: Path | None = None,
+    use_learning: bool = True,
+) -> Path | None:
+    if not use_learning:
+        return None
+    if learning_path is not None:
+        return Path(learning_path)
+    if run_dir is not None:
+        try:
+            if Path(run_dir).resolve().is_relative_to(ROOT.resolve()):
+                return DEFAULT_LEARNING_PATH
+        except OSError:
+            pass
+    return None
+
+
+def _norm_selfref_phrase(text: str) -> str:
+    return " ".join(strip_diacritics(text or "").split())
+
+
+def prepare_inline_selfref_candidates(
+    run_dir: Path,
+    use_dense: bool = True,
+    *,
+    learning_path: Path | None = None,
+    use_learning: bool = True,
+) -> int:
     """
     Extract inline self-reference spans across all shards, resolve chronological candidates via
     same-maamar scan + shared-source pivot + Dense E5 + rare-IDF stem scoring, and pack blind batches.
     """
     run_dir.mkdir(parents=True, exist_ok=True)
+    eff_lp = _effective_learning_path(run_dir, learning_path=learning_path, use_learning=use_learning)
+    store = AdaptiveLearningStore.load(eff_lp) if eff_lp and eff_lp.exists() else None
+    non_selfref_phrases = store.get_active_set("selfref", "non_selfref_phrases") if store else set()
+    rejected_selfref_pairs = store.get_active_set("selfref", "rejected_selfref_pairs") if store else set()
     shards, ref_to_shard = _load_assembled_map()
     con = sqlite3.connect(str(SQLITE_PATH))
 
@@ -560,6 +593,8 @@ def prepare_inline_selfref_candidates(run_dir: Path, use_dense: bool = True) -> 
                 cs, ce = cue.char_start, cue.char_end
                 if ce <= cs or not cue.exact_text.strip():
                     continue
+                if _norm_selfref_phrase(cue.exact_text) in non_selfref_phrases:
+                    continue
                 if subs and not any(int(sb["raw_start"]) <= cs and ce <= int(sb["raw_end"]) for sb in subs):
                     continue
                 enc_sb = next((sb for sb in subs if int(sb["raw_start"]) <= cs and ce <= int(sb["raw_end"])), None) if subs else None
@@ -600,25 +635,27 @@ def prepare_inline_selfref_candidates(run_dir: Path, use_dense: bool = True) -> 
                         if mw >= 0.32 and (best_same is None or mw > best_same[0]):
                             best_same = (mw, psi, prev_seg["source_raw"][:480])
                     if best_same:
-                        seq += 1
-                        candidates_out.append({
-                            "sref_id": f"sref-{mid}-s{si:02d}-{seq:03d}",
-                            "maamar_id": mid,
-                            "seg_index": si,
-                            "source_anchor": {"char_start": cs, "char_end": ce, "exact_text": cue.exact_text},
-                            "cue_kind": "same_maamar",
-                            "follow_he": combined_window,
-                            "target_unit_ref": f"{prov_ref}:{best_same[1]}" if prov_ref else mid,
-                            "target_maamar_id": mid,
-                            "target_seg_index": best_same[1],
-                            "display_ref_he": f"לעיל במאמר זה (אות {hrr_gematria(best_same[1])})" if best_same[1] else "לעיל במאמר זה",
-                            "sefaria_url": doc["provenance"]["sefaria_url"],
-                            "target_excerpt_he": best_same[2],
-                            "resolution_method": "same_maamar_scan",
-                            "shared_source_refs": shared_cits,
-                            "score": round(best_same[0], 3),
-                        })
-                        continue
+                        same_target_ref = f"{prov_ref}:{best_same[1]}" if prov_ref else mid
+                        if f"{mid}:{si}|{same_target_ref}" not in rejected_selfref_pairs:
+                            seq += 1
+                            candidates_out.append({
+                                "sref_id": f"sref-{mid}-s{si:02d}-{seq:03d}",
+                                "maamar_id": mid,
+                                "seg_index": si,
+                                "source_anchor": {"char_start": cs, "char_end": ce, "exact_text": cue.exact_text},
+                                "cue_kind": "same_maamar",
+                                "follow_he": combined_window,
+                                "target_unit_ref": same_target_ref,
+                                "target_maamar_id": mid,
+                                "target_seg_index": best_same[1],
+                                "display_ref_he": f"לעיל במאמר זה (אות {hrr_gematria(best_same[1])})" if best_same[1] else "לעיל במאמר זה",
+                                "sefaria_url": doc["provenance"]["sefaria_url"],
+                                "target_excerpt_he": best_same[2],
+                                "resolution_method": "same_maamar_scan",
+                                "shared_source_refs": shared_cits,
+                                "score": round(best_same[0], 3),
+                            })
+                            continue
 
                 # Filter valid chronologically prior units across ALL 68 sections
                 valid_refs: set[str] = set()
@@ -701,9 +738,14 @@ def prepare_inline_selfref_candidates(run_dir: Path, use_dense: bool = True) -> 
                             scored_cands.append((tot, u_ref))
 
                 scored_cands.sort(key=lambda x: -x[0])
-                if not scored_cands:
+                filtered_cands = [
+                    (sc, uref)
+                    for sc, uref in scored_cands
+                    if f"{mid}:{si}|{uref}" not in rejected_selfref_pairs
+                ]
+                if not filtered_cands:
                     continue
-                top_sc, top_ref = scored_cands[0]
+                top_sc, top_ref = filtered_cands[0]
                 row = unit_by_ref[top_ref]
                 t_mid, t_seg = _resolve_target_shard(top_ref, ref_to_shard, shards, row)
                 method = "shared_source_plus_e5" if (t_mid and t_mid in shared_mids) else "temporal_e5_hybrid"
@@ -823,7 +865,71 @@ def prepare_selfref_blind(run_dir: Path, canary_seed: int | None = None) -> int:
     return 0
 
 
-def merge_selfref_verdicts(run_dir: Path) -> int:
+def record_selfref_feedback(
+    store: AdaptiveLearningStore,
+    run_id: str,
+    *,
+    by_sid: dict[str, dict[str, Any]],
+    blind_meta: dict[str, dict[str, Any]],
+    verdicts: dict[str, dict[str, Any]],
+    force_replay: bool = False,
+) -> dict[str, Any]:
+    """Record post-Canary self-reference blind verdicts into `store`."""
+    if store.has_applied_run("selfref", run_id) and not force_replay:
+        return {"skipped": True, "reason": "already_applied"}
+
+    recorded = 0
+    for bid, meta in sorted(blind_meta.items()):
+        if meta.get("is_canary"):
+            continue
+        v = verdicts.get(bid)
+        if not v:
+            continue
+        it = by_sid.get(str(meta.get("sref_id") or ""))
+        if not it:
+            continue
+        is_acc = v.get("verdict") == "accepted"
+        ch_outcome = "accepted" if is_acc else "rejected"
+        obs_outcome = "accept" if is_acc else "reject"
+        cue_kind = str(it.get("cue_kind") or "selfref")
+        store.record_channel_metric("selfref", cue_kind, outcome=ch_outcome)
+        phrase = _norm_selfref_phrase(str((it.get("source_anchor") or {}).get("exact_text") or ""))
+        mid = str(it.get("maamar_id") or "")
+        si = int(it.get("seg_index") or 0)
+        tref = str(it.get("target_unit_ref") or "").strip()
+        if phrase:
+            store.record_observation(
+                "selfref",
+                "non_selfref_phrases",
+                phrase,
+                outcome=obs_outcome,
+                source_id=mid,
+                run_id=run_id,
+                example=cue_kind,
+            )
+            recorded += 1
+        if mid and tref:
+            store.record_observation(
+                "selfref",
+                "rejected_selfref_pairs",
+                f"{mid}:{si}|{tref}",
+                outcome=obs_outcome,
+                source_id=mid,
+                run_id=run_id,
+                example=phrase,
+            )
+            recorded += 1
+
+    store.mark_run_applied("selfref", run_id)
+    return {"skipped": False, "recorded": recorded}
+
+
+def merge_selfref_verdicts(
+    run_dir: Path,
+    *,
+    learning_path: Path | None = None,
+    use_learning: bool = True,
+) -> int:
     cand_doc = json.loads((run_dir / "selfref_candidates.json").read_text(encoding="utf-8"))
     by_sid = {it["sref_id"]: it for it in cand_doc.get("items", [])}
     blind_meta = json.loads((run_dir / "selfref_blind_key.json").read_text(encoding="utf-8"))["blind_items_meta"]
@@ -922,6 +1028,18 @@ def merge_selfref_verdicts(run_dir: Path) -> int:
         else:
             doc.pop("self_refs", None)
         atomic_write_json(sp, doc)
+
+    eff_lp = _effective_learning_path(run_dir, learning_path=learning_path, use_learning=use_learning)
+    if eff_lp is not None:
+        store = AdaptiveLearningStore.load(eff_lp)
+        record_selfref_feedback(
+            store,
+            run_dir.name,
+            by_sid=by_sid,
+            blind_meta=blind_meta,
+            verdicts=verdicts,
+        )
+        store.save()
 
     print(f"Merged self_refs across {len(shards)} shards: accepted={accepted}, rejected={rejected}, canaries_rejected={len(canary_bids)}")
     return 0
@@ -1206,25 +1324,28 @@ def main() -> int:
     ap.add_argument("--merge", action="store_true")
     ap.add_argument("--build-beit-abba-echoes", action="store_true")
     ap.add_argument("--no-dense", action="store_true")
+    ap.add_argument("--learning-path", default=None, help="Optional override path to pipeline_learning.json")
+    ap.add_argument("--ignore-learning", action="store_true", help="Disable reading/writing adaptive learning store")
     ap.add_argument("--run-dir", help="Explicit working directory under local_db/runs/<run_id>")
     args = ap.parse_args()
 
     if (args.prepare_candidates or args.prepare_blind or args.merge) and not args.run_dir:
         ap.error("--run-dir is required for --prepare-candidates, --prepare-blind, and --merge")
 
+    lp = Path(args.learning_path) if args.learning_path else None
     did = False
     if args.build_beit_abba_echoes:
         clusters = build_beit_abba_echo_clusters()
         print(f"Built {len(clusters)} beit_abba_echo clusters in {SQLITE_PATH}")
         did = True
     if args.prepare_candidates:
-        prepare_inline_selfref_candidates(Path(args.run_dir), use_dense=not args.no_dense)
+        prepare_inline_selfref_candidates(Path(args.run_dir), use_dense=not args.no_dense, learning_path=lp, use_learning=not args.ignore_learning)
         did = True
     if args.prepare_blind:
         prepare_selfref_blind(Path(args.run_dir))
         did = True
     if args.merge:
-        merge_selfref_verdicts(Path(args.run_dir))
+        merge_selfref_verdicts(Path(args.run_dir), learning_path=lp, use_learning=not args.ignore_learning)
         did = True
     if not did:
         ap.print_help()

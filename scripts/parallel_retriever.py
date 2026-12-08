@@ -55,6 +55,7 @@ from smlib import hebrew_norm as hn  # noqa: E402
 from smlib import topic_matcher as tm  # noqa: E402
 from smlib import work_matcher as wm  # noqa: E402
 import verify_and_resolve_extractions as vae  # noqa: E402
+from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore  # noqa: E402
 from smlib.audits_store import load_audits_doc, save_sharded_audits  # noqa: E402
 from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
 from smlib.blind import GateError, enforce_canary_gate  # noqa: E402
@@ -1212,6 +1213,9 @@ def _apply_prefilter_and_enrich(
     centroids_active: bool,
     embedded_keys: set[tuple[str, str]],
     cfg: RetrievalConfig,
+    rejected_pairs: set[str] | frozenset[str] = frozenset(),
+    noisy_refs: set[str] | frozenset[str] = frozenset(),
+    noisy_anchors: set[str] | frozenset[str] = frozenset(),
 ) -> tuple[list[dict[str, Any]], int, int]:
     enriched: list[dict[str, Any]] = []
     seen_ext_text_sigs: set[tuple[str, str]] = set()
@@ -1226,6 +1230,9 @@ def _apply_prefilter_and_enrich(
     dense_min_hybrid = cfg.dense_min_hybrid_centroids if centroids_active else cfg.dense_min_hybrid_raw
 
     for (stbl, rkey), meta in ranked_raw:
+        if rkey in noisy_refs or f"{unit['maamar_id']}|{rkey}" in rejected_pairs:
+            dropped_cnt += 1
+            continue
         row = _fetch_row_by_ref(con, stbl, rkey)
         if not row:
             continue
@@ -1302,7 +1309,10 @@ def _apply_prefilter_and_enrich(
         chans = meta["channels"]
         c_exc_toks = he_stem_tokens(excerpt)
         inter = prof["full_tokens"] & c_exc_toks
-        idf_ov = sum(stem_idf.get(t, 2.0) for t in inter)
+        idf_ov = sum(
+            (stem_idf.get(t, 2.0) * 0.25 if t in noisy_anchors else stem_idf.get(t, 2.0))
+            for t in inter
+        )
         # Conditional Aramaic stemming strictly for `register == "aramaic"` (never applied to Hebrew Chassidic works)
         if cand_register == "aramaic":
             q_ar = prof.get("aramaic_tokens") or {czm.aramaic_stem_norm(t) for t in prof["full_tokens"]}
@@ -1359,6 +1369,11 @@ def _apply_prefilter_and_enrich(
             continue
         kept_cnt += 1
 
+        eff_base_score = float(meta["score"])
+        s_ancs = [str(a).strip() for a in (meta.get("shared_anchors") or meta.get("cocite_anchors") or []) if str(a).strip()]
+        if noisy_anchors and s_ancs and all(a in noisy_anchors for a in s_ancs):
+            eff_base_score = round(eff_base_score * 0.25, 4)
+
         lic_info = lic_resolver.resolve(prov, sefaria_ref=rkey, source_url=ext_url, sefaria_url=s_url)
         cand_rec: dict[str, Any] = {
             "source_table": stbl,
@@ -1381,7 +1396,7 @@ def _apply_prefilter_and_enrich(
             "display_ref_he": disp_he,
             "target_excerpt_he": excerpt,
             "seg_index": best_seg,
-            "base_score": meta["score"],
+            "base_score": eff_base_score,
             "dense_cos": round(d_cos, 4),
             "idf_overlap": round(idf_ov, 2),
             "idf_overlap_ratio": round(idf_ratio, 4),
@@ -1517,6 +1532,8 @@ def retrieve_candidates_for_units(
     cfg: RetrievalConfig = DEFAULT_RETRIEVAL_CONFIG,
     use_dense: bool = True,
     out_pools: dict[str, list[dict[str, Any]]] | None = None,
+    learning_path: Path | None = None,
+    use_learning: bool = True,
 ) -> tuple[dict[str, list[dict[str, Any]]], list[dict[str, Any]]]:
     """
     Run all 6 retrieval channels + empirically calibrated pre-filter + MMR stream-quota
@@ -1561,6 +1578,20 @@ def retrieve_candidates_for_units(
         raise RuntimeError("--require-embeddings set, but `passage_embeddings` is empty. Run `python scripts/semantic_embeddings.py --build` first.")
 
     embedded_keys: set[tuple[str, str]] = set()
+    eff_lrn_path = (
+        Path(learning_path)
+        if learning_path is not None
+        else (DEFAULT_LEARNING_PATH if Path(DB_PATH).resolve() == (ROOT / "local_db" / "sefaria.sqlite").resolve() else None)
+    )
+    if use_learning and eff_lrn_path is not None and eff_lrn_path.exists():
+        _p_lrn = AdaptiveLearningStore.load(eff_lrn_path)
+        rejected_pairs = _p_lrn.get_active_set("parallel", "rejected_pairs")
+        noisy_refs = _p_lrn.get_active_set("parallel", "noisy_target_refs")
+        noisy_anchors = _p_lrn.get_active_set("parallel", "noisy_shared_anchors")
+    else:
+        rejected_pairs = set()
+        noisy_refs = set()
+        noisy_anchors = set()
     dense_ext_results: list[list[tuple[float, str, str, str, str]]] = [[] for _ in profiles]
     dense_sm_results: list[list[tuple[float, str, str, str, str]]] = [[] for _ in profiles]
     if emb_ready and profiles:
@@ -1671,8 +1702,28 @@ def retrieve_candidates_for_units(
             con, _add_score, prof, unit, unit_plain_all, fts_q, dense_sm_results[idx], has_sm_table, centroids_active, cfg
         )
 
+        learn_kwargs: dict[str, Any] = {}
+        if rejected_pairs or noisy_refs or noisy_anchors:
+            learn_kwargs = {
+                "rejected_pairs": rejected_pairs,
+                "noisy_refs": noisy_refs,
+                "noisy_anchors": noisy_anchors,
+            }
+
         enriched, kept_i, dropped_i = _apply_prefilter_and_enrich(
-            con, unit, prof, pool, stem_idf, assembled_by_ch, lic_resolver, strict_prefilter, emb_ready, centroids_active, embedded_keys, cfg
+            con,
+            unit,
+            prof,
+            pool,
+            stem_idf,
+            assembled_by_ch,
+            lic_resolver,
+            strict_prefilter,
+            emb_ready,
+            centroids_active,
+            embedded_keys,
+            cfg,
+            **learn_kwargs,
         )
         prefilter_kept_cnt += kept_i
         prefilter_dropped_cnt += dropped_i
@@ -1693,7 +1744,19 @@ def retrieve_candidates_for_units(
         selected, sparse_item = _select_mmr_slate(idx, mid, unit, prof, enriched, target_k, cfg)
         if strict_prefilter and not selected and pool:
             widened_enriched, _, _ = _apply_prefilter_and_enrich(
-                con, unit, prof, pool, stem_idf, assembled_by_ch, lic_resolver, False, emb_ready, centroids_active, embedded_keys, cfg
+                con,
+                unit,
+                prof,
+                pool,
+                stem_idf,
+                assembled_by_ch,
+                lic_resolver,
+                False,
+                emb_ready,
+                centroids_active,
+                embedded_keys,
+                cfg,
+                **learn_kwargs,
             )
             widened_selected, widened_sparse = _select_mmr_slate(
                 idx, mid, unit, prof, widened_enriched, max(target_k, 10), cfg
@@ -2496,7 +2559,65 @@ def _evaluate_canary_gate(
     return True
 
 
-def cmd_merge(run_dir: Path, canary_abort_threshold: float = 0.03) -> int:
+def record_parallel_run_feedback(
+    store: AdaptiveLearningStore,
+    run_id: str,
+    proposed_real: dict[str, dict[str, Any]],
+    verdicts: dict[str, dict[str, Any]],
+    *,
+    internal_key: dict[str, dict[str, Any]] | None = None,
+    s2_key: dict[str, dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Record Canary-verified parallel blind accept/reject decisions into `store`."""
+    if store.has_applied_run("parallel", run_id):
+        return {"skipped_already_applied": True, "run_id": run_id}
+    canary_bids = {
+        bid for bid, km in (internal_key or {}).items() if km.get("kind") == "canary_decoy"
+    } | {
+        bid for bid, km in (s2_key or {}).items() if km.get("kind") == "canary_decoy"
+    }
+    processed = 0
+    for bid, prop in proposed_real.items():
+        if bid in canary_bids:
+            continue
+        vr = verdicts.get(bid)
+        if not vr:
+            continue
+        cand = prop.get("cand") or {}
+        if cand.get("kind") == "canary_decoy":
+            continue
+        sc = vr.get("scores") or {}
+        cd_sc = int(sc.get("conceptual_depth", 0))
+        pv_sc = int(sc.get("pedagogical_value", 0))
+        tot_sc = int(sc.get("total", int(sc.get("shared_anchor", 0)) + cd_sc + pv_sc))
+        accepted = pv_sc >= 2 and cd_sc >= 2 and tot_sc >= 6
+        obs = "accept" if accepted else "reject"
+        ch_out = "accepted" if accepted else "rejected"
+
+        mid = str(prop.get("maamar_id") or "")
+        rkey = str(cand.get("sefaria_ref") or "")
+        for ch in cand.get("channels") or []:
+            store.record_channel_metric("parallel", str(ch), outcome=ch_out)
+        if mid and rkey:
+            store.record_observation("parallel", "rejected_pairs", f"{mid}|{rkey}", outcome=obs, source_id=mid, run_id=run_id)
+        if rkey:
+            store.record_observation("parallel", "noisy_target_refs", rkey, outcome=obs, source_id=mid, run_id=run_id)
+        for anc in cand.get("shared_anchors") or []:
+            st_anc = str(anc).strip()
+            if st_anc:
+                store.record_observation("parallel", "noisy_shared_anchors", st_anc, outcome=obs, source_id=mid, run_id=run_id)
+        processed += 1
+
+    store.mark_run_applied("parallel", run_id)
+    return {"skipped_already_applied": False, "run_id": run_id, "processed": processed}
+
+
+def cmd_merge(
+    run_dir: Path,
+    canary_abort_threshold: float = 0.03,
+    *,
+    learning_path: Path | None = None,
+) -> int:
     import assemble_and_merge as aam  # noqa: E402
 
     proposed_real: dict[str, dict[str, Any]] = json.loads((run_dir / "proposed_parallels.json").read_text(encoding="utf-8"))
@@ -2796,6 +2917,18 @@ def cmd_merge(run_dir: Path, canary_abort_threshold: float = 0.03) -> int:
 
     # Invoke global index rebuild
     aam.upgrade_and_rebuild_global_indexes([], [])
+
+    # Record verified parallel feedback strictly after both Stage 1 & Stage 2 Canary gates passed
+    pstore = AdaptiveLearningStore.load(learning_path if learning_path is not None else DEFAULT_LEARNING_PATH)
+    record_parallel_run_feedback(
+        pstore,
+        run_dir.name,
+        proposed_real,
+        verdicts,
+        internal_key=internal_key,
+        s2_key=s2_key,
+    )
+    pstore.save()
     print(
         f"Merged parallels cleanly: accepted={accepted_cnt} (demoted iyun->ayen_od={demoted_cnt}), rejected={rejected_cnt}."
     )

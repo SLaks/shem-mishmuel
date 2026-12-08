@@ -23,6 +23,7 @@ Import as `from smlib import hebrew_text` after putting `scripts/` on `sys.path`
 from __future__ import annotations
 
 __all__ = [
+    "adaptive_learning",
     "batching",
     "blind",
     "catalog",

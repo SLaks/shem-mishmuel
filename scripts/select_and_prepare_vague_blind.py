@@ -27,6 +27,7 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore  # noqa: E402
 from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
 from smlib.blind import gate  # noqa: E402
 from smlib.hebrew_text import DIACRITICS_RE, HTML_TAG_RE, clean_he as _sm_clean_he, norm_search_consonants, strip_diacritics  # noqa: E402
@@ -189,13 +190,53 @@ def load_vague_authored(authored_dir: Path) -> dict[str, dict[str, Any]]:
     return authored
 
 
-def cmd_prepare_author_batches(run_dir: Path | None = None) -> int:
+def filter_vague_candidates_with_learning(
+    candidates: list[dict[str, Any]],
+    cue_raw: str,
+    *,
+    rejected_refs: set[str] | frozenset[str] = frozenset(),
+    rejected_cue_targets: set[str] | frozenset[str] = frozenset(),
+    cue_priors: dict[str, dict[str, Any]] | None = None,
+    pinned_ref: str | None = None,
+) -> list[dict[str, Any]]:
+    """Filter consistently rejected vague candidates and boost learned work priors."""
+    cue_norm = strip_nikud(cue_raw or "").strip()
+    prior_pref = str((cue_priors or {}).get(cue_norm, {}).get("work_prefix") or "").strip()
+    prior_hits: list[dict[str, Any]] = []
+    other_hits: list[dict[str, Any]] = []
+    for c in candidates:
+        sref = str(c.get("sefaria_ref") or "").strip()
+        if not sref or (pinned_ref and sref == pinned_ref):
+            continue
+        if sref in rejected_refs or f"{cue_norm}|{sref}" in rejected_cue_targets:
+            continue
+        if prior_pref and sref.startswith(prior_pref):
+            prior_hits.append(c)
+        else:
+            other_hits.append(c)
+    return prior_hits + other_hits
+
+
+def cmd_prepare_author_batches(
+    run_dir: Path | None = None,
+    *,
+    learning_path: Path | None = None,
+    use_learning: bool = True,
+) -> int:
     base_dir = run_dir if run_dir else (ROOT / "local_db")
     shortlist_path = base_dir / "vague_candidates_shortlist.json"
     author_batch_dir = base_dir / "vague_author_batches"
 
     shortlist_doc = json.loads(shortlist_path.read_text(encoding="utf-8"))
     items = shortlist_doc.get("items", [])
+
+    if use_learning:
+        _vstore = AdaptiveLearningStore.load(learning_path if learning_path is not None else DEFAULT_LEARNING_PATH)
+        rej_vrefs = _vstore.get_active_set("vague", "rejected_vague_refs")
+        rej_cues = _vstore.get_active_set("vague", "rejected_cue_targets")
+        cue_priors = _vstore.get_active_payloads("vague", "learned_cue_work_priors")
+    else:
+        rej_vrefs, rej_cues, cue_priors = set(), set(), {}
 
     author_batch_dir.mkdir(parents=True, exist_ok=True)
     for old_f in author_batch_dir.glob("*.json"):
@@ -232,10 +273,16 @@ def cmd_prepare_author_batches(run_dir: Path | None = None) -> int:
                 "centered_excerpt_he": center_excerpt(ptxt, qtoks, 360),
             })
 
-        for c in it["candidates"]:
+        filtered_cands = filter_vague_candidates_with_learning(
+            it["candidates"],
+            it["cue"],
+            rejected_refs=rej_vrefs,
+            rejected_cue_targets=rej_cues,
+            cue_priors=cue_priors,
+            pinned_ref=pinned_ref,
+        )
+        for c in filtered_cands:
             sref = c["sefaria_ref"]
-            if pinned_ref and sref == pinned_ref:
-                continue
             cands_out.append({
                 "sefaria_ref": sref,
                 "he_ref": strip_nikud(c.get("he_ref") or ""),

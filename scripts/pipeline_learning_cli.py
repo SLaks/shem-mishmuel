@@ -1,0 +1,222 @@
+"""
+Adaptive Pipeline Learning Store CLI (`local_db/pipeline_learning.json`).
+
+Supports reporting learned patterns and channel precision metrics across all 7
+verification pipelines, ingesting historical Canary-verified typo runs, and
+applying manual human `pin` / `revoke` overrides.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = ROOT / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import detect_typos as dt  # noqa: E402
+from smlib.adaptive_learning import (  # noqa: E402
+    DEFAULT_LEARNING_PATH,
+    PIPELINE_POLICIES,
+    AdaptiveLearningStore,
+    record_typo_run_feedback,
+)
+from smlib.blind import enforce_canary_gate, gate, load_verdicts_map  # noqa: E402
+
+
+def ingest_typo_run(
+    run_dir: Path,
+    *,
+    learning_path: Path = DEFAULT_LEARNING_PATH,
+    force_replay: bool = False,
+    max_canary_rate: float = 0.03,
+) -> dict[str, Any]:
+    """Verify Canary decoy gate for `run_dir` and record Stage 1+2 typo feedback."""
+    cand_path = dt.resolve_typo_candidates_path(run_dir)
+    key_path = run_dir / "typo_blind_key.json"
+    triage_dir = dt.resolve_typo_triage_authored_dir(run_dir)
+    blind_dir = dt.resolve_typo_blind_verdicts_dir(run_dir)
+
+    gate(cand_path.is_file(), "typo_learning_ingest", "missing_candidates", f"Missing {cand_path}")
+    gate(triage_dir.is_dir(), "typo_learning_ingest", "missing_triage_dir", f"Missing {triage_dir}")
+    gate(key_path.is_file(), "typo_learning_ingest", "missing_blind_key", f"Missing {key_path}")
+
+    candidates = json.loads(cand_path.read_text(encoding="utf-8")).get("candidates", [])
+    triage_verdicts = load_verdicts_map(triage_dir, pattern="tverdict_*.json")
+    key_items = json.loads(key_path.read_text(encoding="utf-8")).get("items", [])
+
+    if key_items:
+        gate(blind_dir.is_dir(), "typo_learning_ingest", "missing_blind_dir", f"Missing {blind_dir}")
+        blind_verdicts = load_verdicts_map(blind_dir, pattern="tbverdict_*.json")
+        gate(
+            all(it["bid"] in blind_verdicts for it in key_items),
+            "typo_learning_ingest",
+            "incomplete_blind_verdicts",
+            f"Missing blind verdicts in {blind_dir} for {run_dir.name}",
+        )
+        total_decoys = sum(1 for it in key_items if it.get("is_canary"))
+        false_accepts = sum(
+            1
+            for it in key_items
+            if it.get("is_canary")
+            and (blind_verdicts[it["bid"]].get("v") or blind_verdicts[it["bid"]].get("verdict")) == "accepted"
+        )
+        canary_rate = enforce_canary_gate(
+            total_decoys,
+            false_accepts,
+            max_rate=max_canary_rate,
+            stage="typo_learning_ingest",
+        )
+    else:
+        blind_verdicts = {}
+        total_decoys = 0
+        false_accepts = 0
+        canary_rate = 0.0
+
+    store = AdaptiveLearningStore.load(learning_path)
+    stats = record_typo_run_feedback(
+        store,
+        run_dir.name,
+        candidates=candidates,
+        triage_verdicts=triage_verdicts,
+        blind_key_items=key_items,
+        blind_verdicts=blind_verdicts,
+        protected_geresh=dt._GERESH_TYPO_WATCHLIST,
+        force_replay=force_replay,
+    )
+    store.save()
+    return {
+        "run_id": run_dir.name,
+        "learning_path": str(learning_path),
+        "canary_total": total_decoys,
+        "canary_false_accepts": false_accepts,
+        "canary_false_accept_rate": round(canary_rate, 6),
+        **stats,
+    }
+
+
+def format_report(store: AdaptiveLearningStore) -> str:
+    """Format a concise human-readable report of learned rules and channel metrics."""
+    rep = store.summary_report()
+    lines = [
+        f"Adaptive Pipeline Learning Store: {rep['path']}",
+        f"Updated at: {rep.get('updated_at') or 'never'}",
+        "",
+    ]
+    for pname, pinfo in rep["pipelines"].items():
+        runs = pinfo.get("applied_runs") or []
+        lists = pinfo.get("lists") or {}
+        channels = pinfo.get("channels") or {}
+        list_parts = [
+            f"{ln}(promoted={c['promoted']}, pinned={c['pinned']}, observing={c['observing']}, revoked={c['revoked']})"
+            for ln, c in lists.items()
+        ]
+        lines.append(f"[{pname}] applied_runs={len(runs)} {runs}")
+        for lp in list_parts:
+            lines.append(f"  - {lp}")
+        if channels:
+            for ch_name, ch_rec in channels.items():
+                acc = int(ch_rec.get("accepted", 0))
+                nk = int(ch_rec.get("nikud_only", 0))
+                rej = int(ch_rec.get("rejected", 0))
+                tot = acc + nk + rej
+                prec = ((acc + nk) / tot) if tot else 0.0
+                lines.append(f"  * channel {ch_name}: accepted={acc}, nikud_only={nk}, rejected={rej}, precision={prec:.1%}")
+    alerts = rep.get("drift_alerts") or []
+    if alerts:
+        lines.append("")
+        lines.append(f"DRIFT ALERTS ({len(alerts)}):")
+        for al in alerts:
+            lines.append(
+                f"  ! {al['pipeline']}/{al['channel']}: precision={al['precision']:.1%} "
+                f"({al['positive']}/{al['total']} positive)"
+            )
+    else:
+        lines.append("")
+        lines.append("Drift alerts: none")
+    return "\n".join(lines)
+
+
+def _validate_pipeline_list(pipeline: str, list_name: str) -> None:
+    if pipeline not in PIPELINE_POLICIES:
+        raise ValueError(f"Unknown pipeline {pipeline!r}; valid: {sorted(PIPELINE_POLICIES)}")
+    if list_name not in PIPELINE_POLICIES[pipeline]:
+        raise ValueError(
+            f"Unknown list {list_name!r} for pipeline {pipeline!r}; "
+            f"valid: {sorted(PIPELINE_POLICIES[pipeline])}"
+        )
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Inspect and manage local_db/pipeline_learning.json")
+    ap.add_argument("--learning-path", default=str(DEFAULT_LEARNING_PATH), help="Path to pipeline_learning.json")
+    ap.add_argument("--report", action="store_true", help="Print adaptive learning status report")
+    ap.add_argument("--json", action="store_true", help="Emit JSON output for --report / actions")
+    ap.add_argument("--ingest-typo-run", default=None, help="Path to historical Canary-verified typo run dir")
+    ap.add_argument("--force-replay", action="store_true", help="Replay run feedback even if already recorded")
+    ap.add_argument("--pin", nargs=3, metavar=("PIPELINE", "LIST", "KEY"), help="Pin a key active permanently")
+    ap.add_argument("--revoke", nargs=3, metavar=("PIPELINE", "LIST", "KEY"), help="Revoke a key permanently")
+    ap.add_argument("--payload-json", default=None, help="Optional JSON object payload for --pin")
+    ap.add_argument("--note", default="", help="Optional provenance note for --pin / --revoke")
+    args = ap.parse_args(argv)
+
+    lp = Path(args.learning_path)
+    did = False
+    out_payload: dict[str, Any] = {}
+
+    if args.ingest_typo_run:
+        did = True
+        out_payload["ingest_typo_run"] = ingest_typo_run(
+            Path(args.ingest_typo_run),
+            learning_path=lp,
+            force_replay=args.force_replay,
+        )
+
+    if args.pin:
+        did = True
+        pname, lname, key = args.pin
+        _validate_pipeline_list(pname, lname)
+        extra_payload = json.loads(args.payload_json) if args.payload_json else None
+        if extra_payload is not None and not isinstance(extra_payload, dict):
+            raise ValueError("--payload-json must decode to a JSON object")
+        store = AdaptiveLearningStore.load(lp)
+        entry = store.pin(pname, lname, key, payload=extra_payload, note=args.note)
+        store.save()
+        out_payload["pin"] = {"pipeline": pname, "list": lname, "key": key, "entry": entry}
+
+    if args.revoke:
+        did = True
+        pname, lname, key = args.revoke
+        _validate_pipeline_list(pname, lname)
+        store = AdaptiveLearningStore.load(lp)
+        entry = store.revoke(pname, lname, key, note=args.note)
+        store.save()
+        out_payload["revoke"] = {"pipeline": pname, "list": lname, "key": key, "entry": entry}
+
+    if args.report:
+        did = True
+        store = AdaptiveLearningStore.load(lp)
+        if args.json:
+            out_payload["report"] = store.summary_report()
+        else:
+            if out_payload:
+                print(json.dumps(out_payload, ensure_ascii=False, indent=2))
+            print(format_report(store))
+            return 0
+
+    if not did:
+        ap.print_help()
+        return 1
+
+    if args.json or out_payload:
+        print(json.dumps(out_payload, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

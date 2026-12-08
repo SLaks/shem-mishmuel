@@ -33,6 +33,7 @@ import hebrew_ref_resolver as hrr  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402,F401  (kept: historical public import surface)
 from smlib import io as smio  # noqa: E402
+from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore  # noqa: E402
 from smlib.logging_utils import SkipCounter, get_logger, record_pipeline_issue  # noqa: E402
 
 log = get_logger("verify_and_resolve_extractions")
@@ -482,7 +483,30 @@ def run_check_extract(run_dir: str | Path | None = None) -> int:
     return 0
 
 
-def run_resolve_refs(run_dir: str | Path | None = None) -> int:
+def _effective_learning_path(
+    run_dir: Path | None,
+    learning_path: Path | None = None,
+    use_learning: bool = True,
+) -> Path | None:
+    if not use_learning:
+        return None
+    if learning_path is not None:
+        return Path(learning_path)
+    if run_dir is not None:
+        try:
+            if Path(run_dir).resolve().is_relative_to(ROOT.resolve()):
+                return DEFAULT_LEARNING_PATH
+        except OSError:
+            pass
+    return None
+
+
+def run_resolve_refs(
+    run_dir: str | Path | None = None,
+    *,
+    learning_path: Path | None = None,
+    use_learning: bool = True,
+) -> int:
     paths = _resolve_paths(run_dir)
     if not paths.normalized_path.is_file():
         record_pipeline_issue(STAGE, "normalized_missing", f"Missing {paths.normalized_path} (run check-extract first)", run_dir=str(paths.run_dir))
@@ -490,6 +514,10 @@ def run_resolve_refs(run_dir: str | Path | None = None) -> int:
     norm_data = json.loads(paths.normalized_path.read_text(encoding="utf-8"))
     ref_map = json.loads(paths.ref_map_path.read_text(encoding="utf-8")) if paths.ref_map_path.exists() else {"resolved": {}}
     map_res = ref_map.get("resolved", {})
+    eff_lp = _effective_learning_path(paths.run_dir, learning_path=learning_path, use_learning=use_learning)
+    store = AdaptiveLearningStore.load(eff_lp) if eff_lp and eff_lp.exists() else None
+    rejected_citation_refs = store.get_active_set("core_citation", "rejected_citation_refs") if store else set()
+    rejected_citation_pairs = store.get_active_set("core_citation", "rejected_citation_pairs") if store else set()
     skips = SkipCounter("resolve_refs", logger=log)
 
     hrr._load_local_cache(force=True)
@@ -591,7 +619,12 @@ def run_resolve_refs(run_dir: str | Path | None = None) -> int:
                 skips.add("fts_query_error", example=f"{req_sref}: {e}")
                 fts_rows = []
             fts_best = None
+            norm_anchor = czm.norm_cons(exact_text) if hasattr(czm, "norm_cons") else ""
             for (fsr,) in fts_rows:
+                if fsr in rejected_citation_refs:
+                    continue
+                if norm_anchor and f"{norm_anchor}|{fsr}" in rejected_citation_pairs:
+                    continue
                 if fsr not in db_by_ref or hrr.is_non_classical_ref(fsr) or str(fsr).startswith("Shem MiShmuel"):
                     continue
                 row = db_by_ref[fsr]
@@ -857,12 +890,15 @@ def main(argv: list[str] | None = None) -> int:
         required=True,
         help="Run directory containing extract_batches/ and extracted/ (required; no default run)",
     )
+    ap.add_argument("--learning-path", default=None, help="Optional override path to pipeline_learning.json")
+    ap.add_argument("--ignore-learning", action="store_true", help="Disable reading adaptive learning store")
     args = ap.parse_args(argv)
     run_dir = Path(args.run_dir)
     configure_run_dir(run_dir)
     if args.stage == "check-extract":
         return run_check_extract(run_dir)
-    return run_resolve_refs(run_dir)
+    lp = Path(args.learning_path) if args.learning_path else None
+    return run_resolve_refs(run_dir, learning_path=lp, use_learning=not args.ignore_learning)
 
 
 if __name__ == "__main__":

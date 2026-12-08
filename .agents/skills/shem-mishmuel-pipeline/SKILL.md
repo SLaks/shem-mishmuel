@@ -159,6 +159,15 @@ uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs
 ```
 *(Add `--vocalize-suggestions` to `--apply` when any newly accepted lexical typo lacks a corpus/SQLite pointed attestation and requires Dicta Nakdan vocalization; persists to `local_db/typo_overrides.json` and `local_db/nikud_contextual_overrides.json` so `source_raw` stays immutable.)*
 
+### Self-Healing Adaptive Learning Across Verification Pipelines
+All `7` blind-verified pipelines (`typo`, `parallel`, `vague`, `authority_cue`, `selfref`, `unresolved_hunter`, and `core_citation`) automatically read learned allowlists/denylists/priors during candidate generation and update `local_db/pipeline_learning.json` via `smlib.adaptive_learning` **strictly after Canary decoy gates pass (`< 3%` false-accepts)** (pass `--ignore-learning` on CLI stages to bypass). Inspect learned state, channel drift alerts, or apply human overrides with:
+```powershell
+uv run python scripts/pipeline_learning_cli.py --report
+uv run python scripts/pipeline_learning_cli.py --pin <pipeline> <list_name> <key> --note "reason"
+uv run python scripts/pipeline_learning_cli.py --revoke <pipeline> <list_name> <key> --note "reason"
+```
+Commit updates to `local_db/pipeline_learning.json` in separate **data** Git commits per `AGENTS.md` Rule 2.
+
 ### Step 7: End-to-End Validation
 Run the deterministic schema, consonant, nikud (`>= 97%`), per-paragraph `step_he`, anti-RT-mirror `glosses_he` (`scripts/gloss_filter.py`), Two-Tier parallel, and cross-index gates plus docs check:
 ```powershell

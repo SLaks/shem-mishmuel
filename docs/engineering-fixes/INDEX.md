@@ -112,6 +112,9 @@ Every topic document follows a uniform two-tier structure:
 - **[31 — Pipeline Accuracy, Coverage & Workflow Fan-Out Improvements](./31-pipeline-accuracy-coverage-and-workflow-fanout.md)**  
   Wires `repair_nikud_and_homographs.apply_post_merge_overlay_to_doc()` into [assemble_and_merge.py](../../.agents/skills/shem-mishmuel-pipeline/scripts/assemble_and_merge.py) (`compile_run_shards` and `upgrade_and_rebuild_global_indexes`, safe with `sqlite_cur=None` and overridden by persisted contextual fixes), adds pre-merge `repair_rashei_tevos.py --audit --run-dir <run>` over `split_units.json` / `range_plan.json`, adds automatic zero-candidate strict-prefilter fallback plus `--scope-to-run` and post-merge zero-parallel notices in [scripts/parallel_retriever.py](../../scripts/parallel_retriever.py), and introduces [run_batch_wave.py](../../.agents/skills/shem-mishmuel-pipeline/scripts/run_batch_wave.py) so `run_workflow` wakes the coordinator once per wave instead of once per worker (`AGENTS.md`, `SKILL.md`).
 
+- **[32 — Self-Healing Adaptive Pipeline Learning Across All 7 Verification Pipelines](./32-self-healing-adaptive-pipeline-learning.md)**  
+  Introduces [scripts/smlib/adaptive_learning.py](../../scripts/smlib/adaptive_learning.py) (`AdaptiveLearningStore` backed by `local_db/pipeline_learning.json`) and [scripts/pipeline_learning_cli.py](../../scripts/pipeline_learning_cli.py), wiring read-time candidate filtering/priors and strictly post-Canary (`< 3%` decoy false-accept gate) write-back across all `7` verification pipelines (`typo`, `parallel`, `vague`, `authority_cue`, `selfref`, `unresolved_hunter`, and `core_citation`) with distinct-source hysteresis, auto-demotion, protected watchlists, human `pin`/`revoke` overrides, channel-drift alerts, and temp-path test isolation ([tests/python/test_adaptive_learning.py](../../tests/python/test_adaptive_learning.py)).
+
 ---
 
 ## How to Maintain This Directory

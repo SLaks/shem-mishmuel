@@ -127,3 +127,12 @@ Non-`assert` verification gates (enforced even under `python -O`):
 - `CitationMatchConfig` (`skeleton_weight=0.96`, `aramaic_weight=0.91`, `phonetic_weight=0.85`, profile-calibrated `ein_mishpat_*` and `e5_*` min thresholds), `DEFAULT_CITATION_CONFIG`.
 - `expand_quote_for_matching(exact_text)`, `extract_content_words(text, *, strip_author_cues=False)`, `extract_query_terms_for_fts(text)`, `extract_directional_claim_window(...)`.
 - `asymmetric_word_overlap(phrase_text, target_he)`, `compute_strict_overlap(quote_text, candidate_he)`, `find_anchor_span_in_segment(source_raw, quote_text)`, `calibrated_dense_min_score(config_or_name, *, task="citation")`.
+
+---
+
+## `smlib/adaptive_learning.py` (Post-Canary Self-Healing Learning Store)
+
+- `DEFAULT_LEARNING_PATH` (`local_db/pipeline_learning.json`), `RulePolicy(mode, min_count, min_distinct_sources, min_rate)`, `PIPELINE_POLICIES` across all `7` verification pipelines (`typo`, `parallel`, `vague`, `authority_cue`, `selfref`, `unresolved_hunter`, `core_citation`).
+- `AdaptiveLearningStore.load(path=None)` / `.save()`: atomic JSON persistence with corruption recovery, per-run idempotency (`has_applied_run`, `mark_run_applied`), hysteresis promotion/auto-demotion (`record_observation`, `get_active_set`, `get_active_payloads`), immutable human overrides (`pin`, `revoke`), and channel precision/drift tracking (`record_channel_metric`, `detect_channel_drift`, `summary_report`).
+- `record_typo_run_feedback(...)`: records Stage 1 + Stage 2 typo/nikud outcomes strictly post-Canary while skipping `is_canary` / `tid.startswith("canary")` decoys and respecting `protected_geresh`.
+- **Unit-test isolation**: Always pass an explicit temp `learning_path` or `use_learning=False` in offline tests; production write hooks run only when operating on real repo data after `enforce_canary_gate` passes.
