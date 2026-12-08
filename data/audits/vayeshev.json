@@ -181,19 +181,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:1-12:2",
-        "candidate_sefaria_ref": "External:מהר\"ל",
+        "candidate_sefaria_ref": "Gevurot Hashem 19:1",
         "input_payload_sha256": "8779f3bfaf72fa2a49208a61a00304a9a1ec1f2675616f865eb0d957b2518a88"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.0
+        "ngram_jaccard_overlap": 0.833
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-vayeshev-5673-05-s01-105",
