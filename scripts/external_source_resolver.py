@@ -2051,7 +2051,10 @@ def index_external_caches_into_sqlite(*, force: bool = False) -> int:
             prev_refs.append(er)
             prev_crcs[c_idx] = zlib.crc32((htxt or "").encode("utf-8"))
             existing_work_chunks[(prov, ref_stem)] = (prev_refs, prev_len + len(htxt or ""), prev_crcs)
-        existing_fts = {r[0] for r in conn.execute("SELECT ext_ref FROM external_segments_fts").fetchall()}
+        existing_fts_rowids: dict[str, list[int]] = {}
+        for fts_rid, fts_ref in conn.execute("SELECT rowid, ext_ref FROM external_segments_fts"):
+            existing_fts_rowids.setdefault(fts_ref, []).append(int(fts_rid))
+        existing_fts = set(existing_fts_rowids)
 
         rows_seg: list[tuple[Any, ...]] = []
         rows_fts: list[tuple[str, str, str, str]] = []
@@ -2216,18 +2219,26 @@ def index_external_caches_into_sqlite(*, force: bool = False) -> int:
                         )
 
         if stale_refs_to_delete:
+            unique_stale = list(dict.fromkeys(stale_refs_to_delete))
+            stale_params = [(sr_del,) for sr_del in unique_stale]
+            stale_fts_rids = [
+                (rid,)
+                for sr_del in unique_stale
+                for rid in existing_fts_rowids.get(sr_del, ())
+            ]
             has_meta = conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments_meta'").fetchone() is not None
             has_ecoc = conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_cocitations'").fetchone() is not None
-            for sr_del in stale_refs_to_delete:
-                conn.execute("DELETE FROM external_segments WHERE ext_ref = ?", (sr_del,))
-                conn.execute(
-                    "DELETE FROM external_segments_fts WHERE rowid IN (SELECT rowid FROM external_segments_fts WHERE ext_ref = ?)",
-                    (sr_del,),
-                )
-                if has_meta:
-                    conn.execute("DELETE FROM external_segments_meta WHERE ext_ref = ?", (sr_del,))
-                if has_ecoc:
-                    conn.execute("DELETE FROM external_cocitations WHERE ext_ref = ?", (sr_del,))
+            conn.execute("CREATE TEMP TABLE IF NOT EXISTS _stale_ext_refs (ext_ref TEXT PRIMARY KEY)")
+            conn.execute("DELETE FROM _stale_ext_refs")
+            conn.executemany("INSERT OR IGNORE INTO _stale_ext_refs (ext_ref) VALUES (?)", stale_params)
+            conn.execute("DELETE FROM external_segments WHERE ext_ref IN (SELECT ext_ref FROM _stale_ext_refs)")
+            if stale_fts_rids:
+                conn.executemany("DELETE FROM external_segments_fts WHERE rowid = ?", stale_fts_rids)
+            if has_meta:
+                conn.execute("DELETE FROM external_segments_meta WHERE ext_ref IN (SELECT ext_ref FROM _stale_ext_refs)")
+            if has_ecoc:
+                conn.execute("DELETE FROM external_cocitations WHERE ext_ref IN (SELECT ext_ref FROM _stale_ext_refs)")
+            conn.execute("DROP TABLE IF EXISTS _stale_ext_refs")
 
         if rows_seg:
             conn.executemany(
