@@ -2482,7 +2482,8 @@ class LocalMultiProviderMatcher:
         self.sef_sub_prefix = self.sef_prefix_index  # backward-compatible alias
         sef_book_buckets: dict[str, tuple[str, str, list[str]]] = {}
         for sref, url, cat, he_txt, he_cons, he_ref, bk_he in self.conn.execute(
-            "SELECT sefaria_ref, sefaria_url, category, he_text, he_consonants, he_ref, book_he FROM segments"
+            "SELECT sefaria_ref, sefaria_url, category, he_text, he_consonants, he_ref, book_he "
+            "FROM segments WHERE category != 'shem_mishmuel' AND sefaria_ref NOT LIKE 'Shem MiShmuel%'"
         ):
             bk_val = (bk_he or "").strip() or sref.split(",")[0]
             self.sef_by_ref[sref] = (url, cat, he_txt, he_ref, bk_val)
@@ -2522,13 +2523,15 @@ class LocalMultiProviderMatcher:
             }
 
         self.ext_by_ref: dict[str, tuple[str, str, str, str, str]] = {}
+        self.ext_cat_by_ref: dict[str, str] = {}
         self.ext_cons_by_ref: dict[str, str] = {}
         self.ext_by_work_name: dict[str, list[str]] = {}
         ext_work_buckets: dict[tuple[int, str, str], list[str]] = {}
-        for er, prov, url, work_he, he_txt, he_cons, he_ref in self.conn.execute(
-            "SELECT ext_ref, provider, source_url, work_he, he_text, he_consonants, he_ref FROM external_segments"
+        for er, prov, url, work_he, cat_ext, he_txt, he_cons, he_ref in self.conn.execute(
+            "SELECT ext_ref, provider, source_url, work_he, category, he_text, he_consonants, he_ref FROM external_segments"
         ):
             self.ext_by_ref[er] = (prov, url, work_he, he_txt, he_ref)
+            self.ext_cat_by_ref[er] = cat_ext or "rishonim"
             self.ext_cons_by_ref[er] = he_cons or ""
             self.ext_by_work_name.setdefault(work_he, []).append(er)
             prank = PROVIDER_PREFERENCE.get(prov, 99)
@@ -2945,8 +2948,11 @@ class LocalMultiProviderMatcher:
             cat_raw: str,
             *,
             allow_context_assist: bool = False,
+            leads_only: bool = False,
         ) -> None:
             nonlocal best_match
+            if cat_raw == "shem_mishmuel" or ref.startswith("Shem MiShmuel"):
+                return
             ok_work, extra_strict = is_work_consistent(display_ref_he, eff_req_refs, ref, work_he, cat_raw, prov)
             if not ok_work:
                 return
@@ -2979,6 +2985,8 @@ class LocalMultiProviderMatcher:
                         "excerpt_preview_he": exc[:200],
                     }
                 )
+            if leads_only:
+                return
             if used_ctx:
                 cand_tuple = (ov, hits, prov, ref, url, work_he, exc, he_ref_hint)
                 if best_match is None or _cand_rank_key(cand_tuple) > _cand_rank_key(best_match):
@@ -3088,9 +3096,10 @@ class LocalMultiProviderMatcher:
                                 continue
                         _p, u, _w, ht, hr = self.ext_by_ref[er]
                         ext_scanned += 1
-                        _consider(prov, er, u, work_he, ht, hr, category)
+                        ext_cat = (getattr(self, "ext_cat_by_ref", None) or {}).get(er, "rishonim")
+                        _consider(prov, er, u, work_he, ht, hr, ext_cat)
 
-        # 4(c). Optional local dense rescue passes (calibrated profile threshold + fast citation index)
+        # 4(c). Optional local dense rescue passes (leads-only for review; never auto-promoted unverified)
         if best_match is None and can_auto_verify and len(exact_text.strip()) >= 12:
             try:
                 import semantic_embeddings as sem_emb
@@ -3112,10 +3121,11 @@ class LocalMultiProviderMatcher:
                 for src_tbl, rk in dense_hits:
                     if src_tbl == "segments" and rk in self.sef_by_ref and not hrr.is_non_classical_ref(rk):
                         u, c, ht, hr, bk = self.sef_by_ref[rk]
-                        _consider("sefaria", rk, u, bk, ht, hr, c)
+                        _consider("sefaria", rk, u, bk, ht, hr, c, leads_only=True)
                     elif src_tbl == "external_segments" and rk in self.ext_by_ref:
                         prov, u, work_he, ht, hr = self.ext_by_ref[rk]
-                        _consider(prov, rk, u, work_he, ht, hr, category)
+                        ext_cat = (getattr(self, "ext_cat_by_ref", None) or {}).get(rk, "rishonim")
+                        _consider(prov, rk, u, work_he, ht, hr, ext_cat, leads_only=True)
             except Exception as exc:
                 SKIPS.add("dense_rescue_skipped", example=str(exc))
 

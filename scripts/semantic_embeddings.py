@@ -1063,8 +1063,15 @@ def cmd_stats() -> int:
 
 # ---- Library APIs for `parallel_retriever.py` ----
 
-_CACHED_MODEL_KEY: str = ""
-_CACHED_MODEL: Any = None
+_CACHED_MODELS: dict[str, Any] = {}
+
+
+def _get_cached_model(config: EmbeddingSearchConfig) -> Any:
+    model = _CACHED_MODELS.get(config.model_name)
+    if model is None:
+        model = _load_model(config=config, local_files_only=True)
+        _CACHED_MODELS[config.model_name] = model
+    return model
 
 
 def encode_queries(
@@ -1074,7 +1081,6 @@ def encode_queries(
     prompt_kind: str = "parallels",
 ) -> Any:
     """Encode Hebrew query strings into L2-normalized float32 matrix `(N, embed_dim)`."""
-    global _CACHED_MODEL, _CACHED_MODEL_KEY
     np, torch, _st = _import_ml()
     active_cfg = config
     if active_cfg is None:
@@ -1085,16 +1091,14 @@ def encode_queries(
             active_cfg = DEFAULT_CONFIG
     if not texts:
         return np.zeros((0, active_cfg.embed_dim), dtype=np.float32)
-    if _CACHED_MODEL is None or _CACHED_MODEL_KEY != active_cfg.model_name:
-        _CACHED_MODEL = _load_model(config=active_cfg, local_files_only=True)
-        _CACHED_MODEL_KEY = active_cfg.model_name
+    model = _get_cached_model(active_cfg)
     prepared = [
         ("query: " + clean_passage_text(t, max_chars=900)) if active_cfg.use_e5_prefix else clean_passage_text(t, max_chars=900)
         for t in texts
     ]
-    p_name = _resolve_prompt_name(_CACHED_MODEL, prompt_kind=prompt_kind) if not active_cfg.use_e5_prefix else None
+    p_name = _resolve_prompt_name(model, prompt_kind=prompt_kind) if not active_cfg.use_e5_prefix else None
     with torch.inference_mode():
-        vecs = _encode_text_batch(_CACHED_MODEL, prepared, batch_size=32, prompt_name=p_name)
+        vecs = _encode_text_batch(model, prepared, batch_size=32, prompt_name=p_name)
     return np.asarray(vecs, dtype=np.float32)
 
 
@@ -2320,18 +2324,15 @@ def rerank_citation_candidates_ein_mishpat(
     uncached = [(k, t) for k, t in uncached if t]
     if uncached:
         uncached.sort(key=lambda x: len(x[1]))
-        global _CACHED_MODEL, _CACHED_MODEL_KEY
-        if _CACHED_MODEL is None or _CACHED_MODEL_KEY != cfg.model_name:
-            _CACHED_MODEL = _load_model(config=cfg, local_files_only=True)
-            _CACHED_MODEL_KEY = cfg.model_name
-        p_name = _resolve_prompt_name(_CACHED_MODEL, prompt_kind="document") if not cfg.use_e5_prefix else None
+        model = _get_cached_model(cfg)
+        p_name = _resolve_prompt_name(model, prompt_kind="document") if not cfg.use_e5_prefix else None
         t0 = time.time()
         print(f"Lazy reranker ({cfg.model_name}): encoding {len(uncached)} uncached candidate(s)...", flush=True)
         for i in range(0, len(uncached), batch_size):
             batch = uncached[i : i + batch_size]
             texts = [("passage: " + t) if cfg.use_e5_prefix else t for _, t in batch]
             with _inference_context():
-                vecs = _encode_text_batch(_CACHED_MODEL, texts, batch_size=batch_size, prompt_name=p_name)
+                vecs = _encode_text_batch(model, texts, batch_size=batch_size, prompt_name=p_name)
             vecs_f32 = np.asarray(vecs, dtype=np.float32)
             vecs_f16 = vecs_f32.astype(np.float16)
             ins_rows = []
@@ -2446,14 +2447,11 @@ def encode_topics_for_matching(
     active_cfg = config or DEFAULT_CONFIG
     try:
         np, torch, _st = _import_ml()
-        global _CACHED_MODEL, _CACHED_MODEL_KEY
-        if _CACHED_MODEL is None or _CACHED_MODEL_KEY != active_cfg.model_name:
-            _CACHED_MODEL = _load_model(config=active_cfg, local_files_only=True)
-            _CACHED_MODEL_KEY = active_cfg.model_name
+        model = _get_cached_model(active_cfg)
         prepared = [("query: " + t) if active_cfg.use_e5_prefix else t for t in clean]
-        p_name = _resolve_prompt_name(_CACHED_MODEL, prompt_kind="related") if not active_cfg.use_e5_prefix else None
+        p_name = _resolve_prompt_name(model, prompt_kind="related") if not active_cfg.use_e5_prefix else None
         with torch.inference_mode():
-            vecs = _encode_text_batch(_CACHED_MODEL, prepared, batch_size=batch_size, prompt_name=p_name)
+            vecs = _encode_text_batch(model, prepared, batch_size=batch_size, prompt_name=p_name)
         arr = np.asarray(vecs, dtype=np.float32)
         norms = np.linalg.norm(arr, axis=1, keepdims=True)
         arr = arr / np.maximum(norms, 1e-8)

@@ -663,6 +663,7 @@ class TestClusteringBatchingAndRequiredRunDir(unittest.TestCase):
         m.conn = sqlite3.connect(":memory:")
         m.by_uid = {}
         m.by_skey = {}
+        m._work_bucket_cache = {}
         m.dup_ext_refs = set()
         m.container_sef_refs = set()
         m.sef_sub_prefix = {}
@@ -811,6 +812,91 @@ class TestClusteringBatchingAndRequiredRunDir(unittest.TestCase):
             self.assertEqual(row[0], clean_txt)
             self.assertNotIn("==", row[0])
             self.assertIn("פרק זהב", fts_row[0])
+
+    def test_matcher_blocks_shem_mishmuel_self_match_and_keeps_dense_leads_only(self) -> None:
+        m = esr.LocalMultiProviderMatcher.__new__(esr.LocalMultiProviderMatcher)
+        m.conn = sqlite3.connect(":memory:")
+        m.by_uid = {}
+        m.by_skey = {}
+        m._work_bucket_cache = {}
+        m.dup_ext_refs = set()
+        m.container_sef_refs = set()
+        m.sef_sub_prefix = {}
+        m.sef_prefix_index = {}
+        sm_txt = "וידוע מדת זאת כי הוא כנישו דכל נהורין והיינו ענין חנוכה והאורה העליונה"
+        m.sef_by_ref = {
+            "Shem MiShmuel, Chanukah 17:2": ("https://www.sefaria.org/Shem_MiShmuel", "shem_mishmuel", sm_txt, "שם משמואל", "שם משמואל"),
+            "Gevurot Hashem 19:1": ("https://www.sefaria.org/Gevurot_Hashem.19.1", "maharal", "בענינים העקרים אין לומר שהיה שום דבר מקרה כלל בעולם", "גבורות ה'", "גבורות ה'"),
+        }
+        m.sef_cons_by_ref = {k: v[2] for k, v in m.sef_by_ref.items()}
+        m.sef_by_book = []
+        m.sef_by_book_name = {}
+        m.ext_by_ref = {}
+        m.ext_cat_by_ref = {}
+        m.ext_cons_by_ref = {}
+        m.ext_by_work = []
+        m.ext_by_work_name = {}
+        m.stem_idf = {}
+
+        # 1. Self-match against Shem MiShmuel via FTS must never resolve
+        with (
+            mock.patch.object(
+                m,
+                "scoped_fts_search",
+                return_value=[("sefaria", "Shem MiShmuel, Chanukah 17:2", "https://x", "שם משמואל", sm_txt, "שם משמואל", "shem_mishmuel", 0.99, 6)],
+            ),
+            mock.patch.dict("sys.modules", {"semantic_embeddings": None}),
+        ):
+            res_self = m.resolve(
+                "cit-self-01",
+                "ספרי קבלה",
+                "וידוע מדת זאת כי הוא כנישו דכל נהורין",
+                ["External:ספרי קבלה"],
+                "acharonim_chassidus",
+            )
+        self.assertFalse(res_self["resolved"])
+        self.assertEqual(res_self["candidate_leads"], [])
+
+        # 2. Step 4(c) dense-only hit populates candidate_leads without auto-promoting resolved=True
+        fake_sem = mock.MagicMock()
+        fake_sem.search_citation_rescue_dense.return_value = [("segments", "Gevurot Hashem 19:1")]
+        fake_sem.has_citation_fast_embeddings.return_value = False
+        with (
+            mock.patch.object(m, "scoped_fts_search", return_value=[]),
+            mock.patch.dict("sys.modules", {"semantic_embeddings": fake_sem}),
+        ):
+            res_dense = m.resolve(
+                "cit-dense-01",
+                'מהר"ל',
+                "בענינים העקרים אין לומר שהיה שום דבר מקרה",
+                ['External:מהר"ל'],
+                "maharal",
+            )
+        m.conn.close()
+        self.assertFalse(res_dense["resolved"])
+        self.assertEqual(len(res_dense["candidate_leads"]), 1)
+        self.assertEqual(res_dense["candidate_leads"][0]["ref"], "Gevurot Hashem 19:1")
+
+    def test_semantic_embeddings_get_cached_model_retains_multiple_models(self) -> None:
+        cfg_a = se.config_for_profile("ein-mishpat-ai-1.7b")
+        cfg_b = se.config_for_profile("e5-small")
+        loaded_names: list[str] = []
+
+        def _fake_load(*, config, local_files_only=True):
+            loaded_names.append(config.model_name)
+            return f"model::{config.model_name}"
+
+        with (
+            mock.patch.dict(se._CACHED_MODELS, {}, clear=True),
+            mock.patch.object(se, "_load_model", side_effect=_fake_load),
+        ):
+            m1 = se._get_cached_model(cfg_a)
+            m2 = se._get_cached_model(cfg_b)
+            m1_again = se._get_cached_model(cfg_a)
+            m2_again = se._get_cached_model(cfg_b)
+        self.assertEqual(m1, m1_again)
+        self.assertEqual(m2, m2_again)
+        self.assertEqual(loaded_names, [cfg_a.model_name, cfg_b.model_name])
 
 
 if __name__ == "__main__":
