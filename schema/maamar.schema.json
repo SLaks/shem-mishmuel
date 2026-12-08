@@ -484,7 +484,8 @@
             "joined_or_split_word",
             "wrong_word_print",
             "citation_ref_typo",
-            "stray_char"
+            "stray_char",
+            "dittography"
           ]
         },
         "note_he": { "type": "string", "minLength": 4 },
@@ -495,6 +496,11 @@
             "sefaria_api_diff",
             "corpus_hapax",
             "citation_compare",
+            "dittography",
+            "sm_collocation",
+            "mlm_logodds",
+            "ocr_witness",
+            "ocr_lattice",
             "hybrid_verified"
           ]
         }

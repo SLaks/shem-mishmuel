@@ -40,6 +40,7 @@ VALID_TYPO_KINDS = {
     "wrong_word_print",
     "citation_ref_typo",
     "stray_char",
+    "dittography",
 }
 FORBIDDEN_BIUR_KEYS = ("b", "w", "biur_he", "elucidation_woven_he")
 

@@ -142,11 +142,13 @@ uv run python scripts/external_source_resolver.py --apply --run-dir local_db/run
 ```
 
 ### Step 6D: Diplomatic Print-Typo Detection & Homograph Repair (`detect_typos.py`)
-Run 4-channel typo scanning (`Sefaria/BEREL_3.0-hebrew-error-detector`, live Sefaria API jagged-text diff, 68-volume SM + 715K SQLite hapax/OCR/split sieve, and verified citation-anchor diff), Canary-audited blind verification, and homograph nikud repair automatically scoped to `--run-dir`:
+Run 9-channel typo & homograph scanning (Channels A–D: multi-subtoken BEREL 3.0 with Piotrkow geresh/acronym filtering, live Sefaria API jagged-text diff, 68-volume SM + 715K SQLite hapax/recurring-OCR/proclitic-stack/2-edit OCR sieve, and universal bibliographic-cue/gematria/full-excerpt diff; plus Strategies E–I: dittography & stray-character scan, optional second-witness `.txt`/`.json`/`.pdf` & raw ALTO/hOCR/Google Vision choice-lattice OCR alignment + `--crop-lines` PNG extraction via `scripts/ocr_scan_witness.py`, opt-in `--use-mlm` Masked-LM log-odds, 68-volume SM bigram collocation OCR sieve, and dedicated Rabbinic nikud homograph rules), Canary-audited blind verification, and persistent override replay automatically scoped to `--run-dir`:
 ```powershell
 uv run python scripts/detect_typos.py --download-model                             # BypassSandbox=true once
 uv run python scripts/detect_typos.py --fetch-sefaria-live --run-dir local_db/runs/<run_id>  # BypassSandbox=true
 uv run python scripts/detect_typos.py --scan --run-dir local_db/runs/<run_id>
+# Optional enhancements on --scan (or auto-discovered under --run-dir/typo_witnesses, typo_ocr, typo_pages):
+#   --witness-dir <dir> --ocr-dir <dir> --page-images-dir <dir> --crop-lines --use-mlm --mlm-model dicta-il/dictabert
 # Run typo-triage (Model: flash, --kind typo_triage) -> typo_triage_authored/tverdict_*.json
 uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage typo-triage --run-dir local_db/runs/<run_id>
 uv run python scripts/detect_typos.py --prepare-blind --run-dir local_db/runs/<run_id>

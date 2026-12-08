@@ -218,9 +218,9 @@ Classify every print/OCR typo candidate in `<IN_FILE>` and write `{"verdicts": [
 Do NOT read any files in `scripts/`, `schema/`, `data/`, or `local_db/` other than `<IN_FILE>`.
 
 Rules:
-- Read `<IN_FILE>` once. Each entry has `tid`, `original_he`, `current_nikud`, `context_raw`, `context_nikud`, `channels`, `signals`, and optional `overlapping_citation_ref` / `overlapping_citation_excerpt`.
+- Read `<IN_FILE>` once. Each entry has `tid`, `original_he`, `current_nikud`, `context_raw`, `context_nikud`, `channels`, `signals` (including `suggested_neighbors` and optional `ocr_evidence`, `collocation_hint`, `mlm_log_odds`, `nikud_homograph_hint`, `witness_diff`), and optional `overlapping_citation_ref` / `overlapping_citation_excerpt`.
 - Emit ONE JSON object per `tid` choosing strictly one of three `decision` values:
-  1. `"confirmed_typo"`: Clear print/OCR consonantal corruption (`suggested_he` strictly unpointed and consonantally different from `original_he`, optional pointed `suggested_nikud`, `kind` in `ocr_letter_swap|missing_or_extra_letter|joined_or_split_word|wrong_word_print|citation_ref_typo|stray_char`, and unpointed Hebrew `note_he`, >= 4 chars, zero ASCII).
+  1. `"confirmed_typo"`: Clear print/OCR consonantal corruption (`suggested_he` strictly unpointed and consonantally different from `original_he`, optional pointed `suggested_nikud`, `kind` in `ocr_letter_swap|missing_or_extra_letter|joined_or_split_word|wrong_word_print|citation_ref_typo|stray_char|dittography`, and unpointed Hebrew `note_he`, >= 4 chars, zero ASCII).
   2. `"nikud_only"`: Consonants in `original_he` are valid, ONLY nikud pointing in `current_nikud` is a homograph error (`fixed_nikud` pointed and consonant-locked to `original_he`, unpointed `note_he`).
   3. `"false_positive"`: Original Hebrew/Aramaic word, ktiv chaser, Rabbinic geresh abbreviation (`הי'`, `בחי'`), or proper name is valid (`reason_he` unpointed Hebrew).
 
@@ -266,7 +266,7 @@ Rules:
 - Read `<IN_FILE>` once. Each entry has `bid`, `maamar_id`, `seg_index`, `original_he`, `proposed_he`, `context_raw`, and optional `citation_ref_he` / `citation_excerpt_he`.
 - Evaluate strictly from context whether `original_he` inside `context_raw` is genuinely corrupt OR valid Rabbinic/Aramaic/Piotrków ktiv chaser. Reject valid words even when `proposed_he` looks plausible.
 - `context_reading_he`: 6-20 unpointed Hebrew words (zero nikud, zero ASCII) summarizing the local clause around the marked word.
-- If `v == "accepted"`: provide unpointed `suggested_he` (consonantally different from `original_he`), valid `kind` (`ocr_letter_swap|missing_or_extra_letter|joined_or_split_word|wrong_word_print|citation_ref_typo|stray_char`), and unpointed `note_he` (>= 4 chars).
+- If `v == "accepted"`: provide unpointed `suggested_he` (consonantally different from `original_he`), valid `kind` (`ocr_letter_swap|missing_or_extra_letter|joined_or_split_word|wrong_word_print|citation_ref_typo|stray_char|dittography`), and unpointed `note_he` (>= 4 chars).
 - If `v == "rejected"`: provide concise unpointed `notes` (<= 10 words).
 
 Golden 2-item output format (strictly UNPOINTED Hebrew, zero ASCII letters):

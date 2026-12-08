@@ -656,16 +656,26 @@ class TestDetectTyposPipeline(unittest.TestCase):
             cands = json.loads((run_dir / "typo_candidates.json").read_text(encoding="utf-8"))["candidates"]
             self.assertTrue(all(c["maamar_id"] == "miketz-5672-01" for c in cands))
 
-            # Triage classifies candidate as nikud_only -> zero real confirmed typos -> 0 blind batches
+            # Triage classifies every candidate cleanly -> zero real confirmed typos -> 0 blind batches
             triage_dir = run_dir / "typo_triage_authored"
             triage_dir.mkdir(parents=True, exist_ok=True)
             m_pos = raw_mik.index("מכון")
             tverdicts = [
-                {
-                    "tid": cands[0]["tid"],
-                    "decision": "false_positive",
-                    "reason_he": "מילת פתיחה תקינה לחלוטין",
-                }
+                (
+                    {
+                        "tid": c["tid"],
+                        "decision": "nikud_only",
+                        "fixed_nikud": "מָכוֹן",
+                        "note_he": "מכון במשמעות מקום ולא מכוון",
+                    }
+                    if c["original_he"] == "מכון"
+                    else {
+                        "tid": c["tid"],
+                        "decision": "false_positive",
+                        "reason_he": "מילת פתיחה תקינה לחלוטין",
+                    }
+                )
+                for c in cands
             ]
             (triage_dir / "tverdict_01.json").write_text(json.dumps(tverdicts, ensure_ascii=False), encoding="utf-8")
 
@@ -914,6 +924,385 @@ class TestDetectTyposPipeline(unittest.TestCase):
                     encoding="utf-8",
                 )
                 self.assertEqual(vso.scan_post_merge(run_dir, require_typo_pass=True, log_issues=False), 0)
+
+
+class TestUpgradedChannelsAndNewStrategies(unittest.TestCase):
+    def setUp(self) -> None:
+        self.maamar_schema = json.loads((ROOT / "schema" / "maamar.schema.json").read_text(encoding="utf-8"))
+
+    def test_schema_and_validators_accept_dittography_and_new_sources(self) -> None:
+        raw = "מלכות מלכות בית חשמונאי קדושה"
+        nikud = "מַלְכוּת מַלְכוּת בֵּית חַשְׁמוֹנַאי קְדוֹשָׁה"
+        for src in ("dittography", "sm_collocation", "mlm_logodds", "ocr_witness", "ocr_lattice"):
+            tp = {
+                "char_start": 0,
+                "char_end": len("מלכות מלכות"),
+                "original_he": "מלכות מלכות",
+                "suggested_he": "מלכות",
+                "kind": "dittography",
+                "note_he": "כפילות תיבה בדפוס במקום מלכות",
+                "detection_source": src,
+            }
+            shard = _make_minimal_valid_shard(raw, nikud, typos=[tp])
+            errs = vd.ValidationErrorList()
+            vd.validate_against_schema(shard, self.maamar_schema, self.maamar_schema, "maamar", errs)
+            self.assertEqual(errs.errors, [], msg=f"Failed schema for detection_source={src}: {errs.errors}")
+
+        in_t = [{"tid": "typo-0001", "original_he": "מלכות מלכות", "current_nikud": "מַלְכוּת מַלְכוּת"}]
+        out_t = [
+            {
+                "tid": "typo-0001",
+                "decision": "confirmed_typo",
+                "suggested_he": "מלכות",
+                "kind": "dittography",
+                "note_he": "כפילות תיבה בשגגת הדפוס",
+            }
+        ]
+        _, errs_t, _ = vb.validate_typo_triage(in_t, out_t)
+        self.assertEqual(errs_t, [])
+
+        in_b = [{"bid": "tb-0001", "original_he": "מלכות מלכות"}]
+        out_b = [
+            {
+                "bid": "tb-0001",
+                "context_reading_he": "המאמר מדבר על מלכות בית חשמונאי בימי הבית",
+                "v": "accepted",
+                "suggested_he": "מלכות",
+                "kind": "dittography",
+                "note_he": "כפילות תיבה בטעות בדפוס",
+            }
+        ]
+        _, errs_b, _ = vb.validate_typo_blind(in_b, out_b)
+        self.assertEqual(errs_b, [])
+
+    def test_channel_a_subtoken_maxpool_geresh_and_ocr_acronym(self) -> None:
+        class _FakeVec:
+            def __init__(self, vals):
+                self._vals = vals
+
+            def tolist(self):
+                return self._vals
+
+        class _FakeTorch:
+            @staticmethod
+            @contextmanager
+            def no_grad():
+                yield
+
+            @staticmethod
+            def softmax(logits, dim=-1):
+                row = []
+                for pair in logits[0]:
+                    exps = [math.exp(pair[0]), math.exp(pair[1])]
+                    s = sum(exps)
+                    row.append([exps[0] / s, exps[1] / s])
+
+                class _Arr:
+                    def __init__(self, r):
+                        self.r = r
+
+                    def __getitem__(self, item):
+                        return _FakeVec([p[item[2]] for p in self.r])
+
+                return _Arr(row)
+
+        class _FakeEnc(dict):
+            def __init__(self, wids, tokens):
+                super().__init__(input_ids=wids, tokens=tokens)
+                self._wids = wids
+
+            def word_ids(self, batch_index=0):
+                return self._wids
+
+        class _FakeTokenizer:
+            def __call__(self, win_words, **_kw):
+                wids = [None]
+                tokens = ["[CLS]"]
+                for i, w in enumerate(win_words):
+                    if w == "בפורוש":
+                        wids.extend([i, i])
+                        tokens.extend(["בפור", "##וש"])
+                    else:
+                        wids.append(i)
+                        tokens.append(w)
+                wids.append(None)
+                tokens.append("[SEP]")
+                return _FakeEnc(wids, tokens)
+
+        class _FakeModel:
+            def __call__(self, input_ids=None, tokens=None, **_kw):
+                # First subtoken "בפור" gets low error (0.09), suffix "##וש" gets high error (0.92)
+                logits_seq = [
+                    [0.0, 2.4] if tok == "##וש" else [2.4, 0.0]
+                    for tok in tokens
+                ]
+                return SimpleNamespace(logits=[logits_seq])
+
+        with mock.patch.dict(sys.modules, {"torch": _FakeTorch}):
+            scores = dt.score_berel_windows_for_tokens(
+                ["דבר", "בפורוש", "גדול"],
+                _FakeTokenizer(),
+                _FakeModel(),
+                error_label_id=1,
+            )
+        self.assertGreater(scores[1], 0.88)
+        self.assertLess(scores[0], 0.15)
+
+        # Verify geresh/proclitic suppression vs watchlist ("אבו'", "בחו'") & OCR-swapped acronym ("יא\"כ" -> "וא\"כ")
+        with tempfile.TemporaryDirectory() as td:
+            tdir = Path(td)
+            raw = 'הי\' כשהי\' ועלי\' שהי\' בחו\' אבו\' יעק"א יא"כ דברי תורה'
+            doc = _make_minimal_valid_shard(raw, raw)
+            rt_s = raw.index('יעק"א')
+            ya_s = raw.index('יא"כ')
+            doc["segments"][0]["rashei_tevos"] = [
+                {"char_start": rt_s, "char_end": rt_s + len('יעק"א'), "abbr": 'יעק"א', "expanded_he": "יעקב אבינו"},
+                {"char_start": ya_s, "char_end": ya_s + len('יא"כ'), "abbr": 'יא"כ', "expanded_he": "אם כן"},
+            ]
+            # Add corpus frequency shard so rt_freq['וא"כ'] >= 20
+            rt_doc = _make_minimal_valid_shard('וא"כ', 'וא"כ')
+            rt_doc["maamar_id"] = "chanukah-5675-99"
+            rt_doc["segments"][0]["rashei_tevos"] = [
+                {"char_start": 0, "char_end": 4, "abbr": 'וא"כ', "expanded_he": "ואם כן"}
+            ] * 25
+            shard_p = tdir / "chanukah-5675-02.json"
+            shard_p.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+            rt_p = tdir / "chanukah-5675-99.json"
+            rt_p.write_text(json.dumps(rt_doc, ensure_ascii=False), encoding="utf-8")
+
+            run_dir = tdir / "run_a"
+            berel_ovr = {("chanukah-5675-02", 1): [0.99] * 8 + [0.05, 0.05]}
+            sm_counts = Counter({"תורה": 30, "דברי": 30, "בפירוש": 30, "הוא": 50})
+            dt.scan_corpus_candidates(
+                run_dir,
+                berel_scores_override=berel_ovr,
+                shards_override=[(shard_p, doc), (rt_p, rt_doc)],
+                maamar_ids=["chanukah-5675-02"],
+                sm_counts_override=sm_counts,
+                classical_counts_override=Counter(),
+            )
+            cands = json.loads((run_dir / "typo_candidates.json").read_text(encoding="utf-8"))["candidates"]
+            flagged = {c["original_he"]: c for c in cands}
+            for valid_abbr in ("הי'", "כשהי'", "ועלי'", "שהי'", 'יעק"א'):
+                self.assertNotIn(valid_abbr, flagged)
+            self.assertIn("בחו'", flagged)
+            self.assertIn("אבו'", flagged)
+            self.assertIn('יא"כ', flagged)
+            self.assertIn('וא"כ', [n["word"] for n in flagged['יא"כ']["signals"]["suggested_neighbors"]])
+
+    def test_channel_c_proclitic_filter_recurring_ocr_ratio_and_edit2_fallback(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            tdir = Path(td)
+            raw = "האדם וכשהיה הולך בענין עירוכין של התעיררת מתיתם לעולם"
+            doc = _make_minimal_valid_shard(raw, raw)
+            sp = tdir / "chanukah-5675-02.json"
+            sp.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+            run_dir = tdir / "run_c"
+
+            sm_counts = Counter(
+                {
+                    "האדם": 100,
+                    "היה": 200,      # stem for וכשהיה -> suppressed by proclitic filter
+                    "הולך": 60,
+                    "לעולם": 200,
+                    "עירוכין": 1,   # cl=54 vs 2626 -> >= 40x recurring OCR rule
+                    "עירובין": 35,
+                    "התעוררות": 120, # 2-edit OCR neighbor for התעיררת
+                    "מתיחס": 45,    # 2-edit OCR neighbor for מתיתם (ת->ח, ם->ס)
+                    "בשהיה": 250,   # proclitic false neighbor check
+                }
+            )
+            classical_counts = Counter(
+                {
+                    "היה": 3000,
+                    "עירוכין": 54,
+                    "עירובין": 2626,
+                    "התעוררות": 900,
+                    "מתיחס": 700,
+                }
+            )
+            berel_ovr = {("chanukah-5675-02", 1): [0.02] * len(raw.split())}
+            dt.scan_corpus_candidates(
+                run_dir,
+                berel_scores_override=berel_ovr,
+                shards_override=[(sp, doc)],
+                sm_counts_override=sm_counts,
+                classical_counts_override=classical_counts,
+            )
+            cands = json.loads((run_dir / "typo_candidates.json").read_text(encoding="utf-8"))["candidates"]
+            by_w = {c["original_he"]: [n["word"] for n in c["signals"]["suggested_neighbors"]] for c in cands}
+            self.assertNotIn("וכשהיה", by_w)
+            self.assertIn("עירוכין", by_w)
+            self.assertIn("עירובין", by_w["עירוכין"])
+            self.assertIn("התעיררת", by_w)
+            self.assertIn("התעוררות", by_w["התעיררת"])
+            self.assertIn("מתיתם", by_w)
+            self.assertIn("מתיחס", by_w["מתיתם"])
+
+    def test_channel_d_universal_book_gematria_sqlite_and_ktiv_filter(self) -> None:
+        import sqlite3
+
+        with tempfile.TemporaryDirectory() as td:
+            tdir = Path(td)
+            db_p = tdir / "mini.sqlite"
+            con = sqlite3.connect(str(db_p))
+            con.execute("CREATE TABLE segments (sefaria_ref TEXT PRIMARY KEY, he_text TEXT)")
+            con.execute(
+                "INSERT INTO segments VALUES (?, ?)",
+                ("Sanhedrin 26a:1", "אמר רב יהודה אמר רב לעולם ישלים אדם פרשיותיו"),
+            )
+            con.commit()
+            con.close()
+
+            raw = 'ובמסכת סנהדרים דף כ"ז ע"א איתא לעולם ישלם אדם חוצונים וגו\''
+            tok_spans = [(m.start(), m.end(), m.group(0)) for m in __import__("re").finditer(r"\S+", raw)]
+            seg = {"seg_index": 1, "source_raw": raw}
+            citations = [
+                {
+                    "seg_index": 1,
+                    "source_text_available": True,
+                    "sefaria_ref": "Sanhedrin 26a:1",
+                    "display_ref_he": "סנהדרין כ״ו ע״א",
+                    "canonical_excerpt_he": "שלא מצינו חיצונים בפרשה",
+                    "source_anchor": {
+                        "char_start": raw.index("סנהדרים"),
+                        "char_end": raw.index("וגו'") + 4,
+                    },
+                    "verification": {"status": "verified_exact"},
+                }
+            ]
+            con = sqlite3.connect(str(db_p))
+            anoms = dt.find_citation_anchor_anomalies(
+                seg,
+                citations,
+                tok_spans,
+                [0.0] * len(tok_spans),
+                {"ישלם": 40, "חוצונים": 0},
+                {},
+                sqlite_cur=con.cursor(),
+            )
+            con.close()
+            reasons = {(a["original_he"], a["neighbor"], a["reason"]) for a in anoms}
+            # Universal book matcher catches סנהדרים -> סנהדרין
+            self.assertIn(("סנהדרים", "סנהדרין", "biblio_ref_mismatch"), reasons)
+            # Gematria OCR mismatch catches כ"ז (27) vs כ"ו (26) (ו/ז OCR swap)
+            self.assertIn(('כ"ז', 'כ״ו', "gematria_ref_mismatch"), reasons)
+            # SQLite lookup provides ישלים, ktiv-chaser filter suppresses ישלם (len 4 vs 5, BEREL=0.0)
+            self.assertFalse(any(a["original_he"] == "ישלם" for a in anoms))
+            # Equal-length vav/yod substitution חוצונים -> חיצונים is NEVER suppressed
+            self.assertIn(("חוצונים", "חיצונים", "quote_edit1_in_excerpt"), reasons)
+
+    def test_strategy_e_dittography_and_stray_chars(self) -> None:
+        raw = "ונעשה מלכות מלכות בית חשמונאי יום יום קימעא קימעא כבוד, כבוד שלו.ם אבxג וְטָעַם"
+        tok_spans = [(m.start(), m.end(), m.group(0)) for m in __import__("re").finditer(r"\S+", raw)]
+        anoms = dt.find_dittography_and_stray_anomalies({"seg_index": 1, "source_raw": raw}, tok_spans)
+        by_orig = {a["original_he"]: a for a in anoms}
+        self.assertIn("מלכות מלכות", by_orig)
+        self.assertEqual(by_orig["מלכות מלכות"]["neighbor"], "מלכות")
+        self.assertIn("שלו.ם", by_orig)
+        self.assertIn("אבxג", by_orig)
+        # Valid reduplications, punct-separated repeats, and clean single Piotrków nikud must NOT fire
+        self.assertNotIn("יום יום", by_orig)
+        self.assertNotIn("קימעא קימעא", by_orig)
+        self.assertNotIn("כבוד, כבוד", by_orig)
+        self.assertNotIn("וְטָעַם", by_orig)
+
+    def test_strategy_g_mocked_mlm_logodds_and_strategy_h_collocations_and_strategy_i_homographs(self) -> None:
+        # Strategy G (mocked MLM log-odds)
+        vocab = {"[PAD]": 0, "[MASK]": 1, "חוצונים": 2, "חיצונים": 3, "הוא": 4, "משכן": 5}
+
+        class _FakeMlmTorch:
+            @staticmethod
+            @contextmanager
+            def no_grad():
+                yield
+
+            @staticmethod
+            def log_softmax(logits, dim=-1):
+                class _Row:
+                    def __getitem__(self, item):
+                        # item = (0, mask_pos) -> return dict-like list
+                        pos = item[1]
+                        vec = logits[0][pos]
+                        m = max(vec)
+                        exps = [math.exp(x - m) for x in vec]
+                        z = sum(exps)
+                        lp = [math.log(e / z) for e in exps]
+
+                        class _LP:
+                            def tolist(self):
+                                return lp
+
+                        return _LP()
+
+                return _Row()
+
+        class _FakeMlmTok:
+            mask_token = "[MASK]"
+            mask_token_id = 1
+            unk_token_id = 999
+
+            def convert_tokens_to_ids(self, t):
+                return vocab.get(t, 999)
+
+            def __call__(self, text, **_kw):
+                ids = [vocab.get(w, 0) for w in text.split()]
+                return {"input_ids": [ids]}
+
+        class _FakeMlmModel:
+            def __call__(self, input_ids=None, **_kw):
+                # Force logit(חיצונים)=6.0 vs logit(חוצונים)=0.0 at [MASK] -> log_odds = 6.0 >= 3.5
+                seq = []
+                for tid in input_ids[0]:
+                    row = [0.0] * 6
+                    if tid == 1:
+                        row[3] = 6.0
+                        row[2] = 0.0
+                    seq.append(row)
+                return SimpleNamespace(logits=[seq])
+
+        with mock.patch.dict(sys.modules, {"torch": _FakeMlmTorch}):
+            mlm_hits = dt.score_mlm_logodds_for_segment(
+                ["הוא", "משכן", "חוצונים"],
+                {"חיצונים": 200},
+                {},
+                _FakeMlmTok(),
+                _FakeMlmModel(),
+            )
+        self.assertEqual(len(mlm_hits), 1)
+        self.assertEqual(mlm_hits[0]["original_he"], "חוצונים")
+        self.assertEqual(mlm_hits[0]["neighbor"], "חיצונים")
+        self.assertGreaterEqual(mlm_hits[0]["log_odds"], 3.5)
+
+        # Strategy H (68-vol SM bigram collocation OCR sieve)
+        raw_h = "משכן חוצונים וכחות של הוא"
+        sp_h = [(m.start(), m.end(), m.group(0)) for m in __import__("re").finditer(r"\S+", raw_h)]
+        col_hits = dt.find_collocation_ocr_anomalies(
+            raw_h,
+            sp_h,
+            sm_counts={"חוצונים": 1, "חיצונים": 200, "וכחות": 50},
+            classical_counts={},
+            sm_bigrams={"משכן חיצונים": 8, "משכן חוצונים": 0},
+        )
+        self.assertEqual(len(col_hits), 1)
+        self.assertEqual((col_hits[0]["original_he"], col_hits[0]["neighbor"]), ("חוצונים", "חיצונים"))
+
+        # Strategy I (dedicated Rabbinic nikud homograph rules)
+        raw_i = "מכון משכן שמן נר השפעת שפע שהוא אתה ריחם ה' ערב שבת המכון"
+        nk_i = "מְכַוֵּן מִשְׁכַּן שֶׁמִּן נֵר הִשְׁפַּעְתָּ שֶׁפַע שֶׁהוּא אַתָּה רֵיחָם ה' עָרֵב שַׁבָּת הַמָּכוֹן"
+        sp_i = [(m.start(), m.end(), m.group(0)) for m in __import__("re").finditer(r"\S+", raw_i)]
+        nk_hits = dt.find_nikud_homograph_anomalies(
+            {"seg_index": 1, "source_raw": raw_i},
+            sp_i,
+            nk_i.split(),
+        )
+        got_fixes = {h["original_he"]: h["suggested_nikud"] for h in nk_hits}
+        self.assertEqual(got_fixes.get("מכון"), "מָכוֹן")
+        self.assertEqual(got_fixes.get("שמן"), "שֶׁמֶן")
+        self.assertEqual(got_fixes.get("השפעת"), "הַשְׁפָּעַת")
+        self.assertEqual(got_fixes.get("אתה"), "אִתָּהּ")
+        self.assertEqual(got_fixes.get("ריחם"), "רִיחֵם")
+        self.assertEqual(got_fixes.get("ערב"), "עֶרֶב")
 
 
 if __name__ == "__main__":
