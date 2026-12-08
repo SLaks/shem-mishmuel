@@ -32,7 +32,7 @@ All pipeline and maintenance scripts under `scripts/` and `.agents/skills/shem-m
    - **Never import from `scripts/legacy/`**: Legacy pilot scripts (`assemble_corpus.py`, `build_local_db.py`, `enrich_and_repack.py`, `prepare_blind_packets.py`) are quarantined under `scripts/legacy/` (and destructive rebuilds require `--force`).
 
 5. **Virtual Environment (`uv`), Testing & Pre-Commit Verification Gates**
-   - Manage the `.venv` virtual environment and dependencies (`pyproject.toml` / `uv.lock`) with `uv` (`uv sync --locked` after dependency changes) and execute Python commands via `uv run python ...`.
+   - ALWAYS manage the `.venv` virtual environment and dependencies (`pyproject.toml` / `uv.lock`) with `uv`, and ALWAYS execute every Python command (including ML/NLP/OCR/test/verification scripts) via `uv run python ...` — NEVER fall back to bare system `python`. `.venv` includes all repository dependencies (`numpy`, CPU `torch`, `transformers`, `sentence-transformers`, `huggingface-hub`, `pillow`, `pypdf`); run `uv sync --locked` if `.venv` is missing or out of sync, and declare any new third-party dependency in `pyproject.toml` followed by `uv sync` to update `uv.lock`.
    - Place all Python unit/regression tests in `tests/python/` and keep them offline and independent of real `data/` mutations (use `tempfile.TemporaryDirectory` + `unittest.mock`).
    - Validate test shard/graph fixtures against real schemas in `schema/*.schema.json` using `validate_data.validate_against_schema`.
    - Keep inline script self-tests (e.g., `--self-test`) runnable via `tests/python/test_selftests_bridge.py` under standard Python so `-O` test runs still verify assertions inside standalone modules.
