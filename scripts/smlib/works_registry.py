@@ -118,14 +118,15 @@ class WorksRegistry:
         works_raw = doc.get("works") or []
         entries: list[WorkEntry] = []
         for w in works_raw:
-            bindings: list[tuple[str, str, str]] = []
-            for b in w.get("provider_bindings") or []:
-                if isinstance(b, dict):
-                    bindings.append((
-                        str(b.get("provider") or "").strip().lower(),
-                        str(b.get("sefaria_index") or "").strip(),
-                        str(b.get("repo_path") or "").strip(),
-                    ))
+            bindings: list[tuple[str, str, str]] = [
+                (
+                    str(b.get("provider") or "").strip().lower(),
+                    str(b.get("sefaria_index") or "").strip(),
+                    str(b.get("repo_path") or "").strip(),
+                )
+                for b in (w.get("provider_bindings") or [])
+                if isinstance(b, dict)
+            ]
             entries.append(
                 WorkEntry(
                     work_id=str(w["work_id"]),
@@ -155,8 +156,7 @@ class WorksRegistry:
         alias_skel_pairs: list[tuple[str, WorkEntry]] = []
 
         for w in self.works:
-            for p in w.sefaria_prefixes:
-                pref_pairs.append((p, w))
+            pref_pairs.extend((p, w) for p in w.sefaria_prefixes)
             for prov, s_idx, r_path in w.provider_bindings:
                 if prov and r_path:
                     self._by_repo_path[(prov, r_path.strip())] = w

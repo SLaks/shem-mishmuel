@@ -29,14 +29,14 @@ _WRITE_LOCK = threading.Lock()
 def get_logger(name: str) -> logging.Logger:
     """Return a logger with a single stderr handler (idempotent). Level from `SM_LOG_LEVEL` (default INFO)."""
     logger = logging.getLogger(name)
-    if not getattr(logger, "_smlib_configured", False):
+    if not any(h.get_name() == "smlib_stderr" for h in logger.handlers):
         handler = logging.StreamHandler(stream=sys.stderr)
+        handler.set_name("smlib_stderr")
         handler.setFormatter(logging.Formatter(_LOG_FORMAT))
         logger.addHandler(handler)
         level_name = os.environ.get("SM_LOG_LEVEL", "INFO").upper()
         logger.setLevel(getattr(logging, level_name, logging.INFO))
         logger.propagate = False
-        logger._smlib_configured = True  # type: ignore[attr-defined]
     return logger
 
 
@@ -50,20 +50,28 @@ def record_pipeline_issue(
 ) -> dict[str, Any]:
     """Append an issue record to the pipeline issues JSONL log and return the record.
 
-    Record keys: `ts` (UTC ISO-8601), `stage`, `code`, `message`, plus any `extra` kwargs
-    (non-JSON-serializable values are stringified).
+    Record keys: `ts` (UTC ISO-8601), `stage`, `code`, `message`, `issue_type`, `severity`,
+    plus any `extra` kwargs (non-JSON-serializable values are stringified).
+    Honors `SM_ISSUES_LOG_PATH` when `log_path is None`.
     """
+    now_iso = datetime.now(timezone.utc).isoformat(timespec="seconds")
     record: dict[str, Any] = {
-        "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "ts": now_iso,
+        "logged_at": now_iso,
         "stage": str(stage),
         "code": str(code),
+        "issue_type": str(extra.get("issue_type") or code),
+        "severity": str(extra.get("severity") or "investigate"),
         "message": str(message),
     }
     for k, v in extra.items():
+        if k in ("issue_type", "severity"):
+            continue
         if k in record:
             k = f"extra_{k}"
         record[k] = v
-    path = Path(log_path) if log_path is not None else DEFAULT_ISSUES_PATH
+    env_override = os.environ.get("SM_ISSUES_LOG_PATH", "").strip()
+    path = Path(log_path) if log_path is not None else (Path(env_override) if env_override else DEFAULT_ISSUES_PATH)
     line = json.dumps(record, ensure_ascii=False, default=str)
     with _WRITE_LOCK:
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -108,19 +116,26 @@ class SkipCounter:
     def __bool__(self) -> bool:
         return self.total > 0
 
-    def summary(self) -> dict[str, Any]:
+    def _snapshot(self, *, reset: bool = False) -> dict[str, Any]:
         with self._lock:
-            return {
+            snap = {
                 "name": self.name,
                 "total": sum(self.counts.values()),
                 "by_reason": dict(sorted(self.counts.items())),
                 "examples": {k: list(v) for k, v in sorted(self.examples.items())},
             }
+            if reset:
+                self.counts.clear()
+                self.examples.clear()
+            return snap
+
+    def summary(self) -> dict[str, Any]:
+        return self._snapshot(reset=False)
 
     def log_summary(self, level: int = logging.WARNING) -> None:
-        if not self:
+        s = self._snapshot(reset=False)
+        if not s["total"]:
             return
-        s = self.summary()
         parts = ", ".join(f"{k}={v}" for k, v in s["by_reason"].items())
         self.logger.log(level, "[%s] skipped %d item(s): %s", self.name, s["total"], parts)
 
@@ -133,10 +148,10 @@ class SkipCounter:
         reset: bool = True,
     ) -> dict[str, Any] | None:
         """Write one pipeline issue summarizing skips (no-op when nothing was skipped)."""
-        if not self:
+        s = self._snapshot(reset=reset)
+        if not s["total"]:
             return None
-        s = self.summary()
-        rec = record_pipeline_issue(
+        return record_pipeline_issue(
             stage or self.name,
             code,
             f"{self.name}: skipped {s['total']} item(s)",
@@ -144,8 +159,3 @@ class SkipCounter:
             by_reason=s["by_reason"],
             examples=s["examples"],
         )
-        if reset:
-            with self._lock:
-                self.counts.clear()
-                self.examples.clear()
-        return rec

@@ -23,6 +23,7 @@ from .hebrew_norm import (
     norm_quotes,
     norm_search_text,
     skeleton_vav_yod,
+    skeleton_word_clean,
     strip_proclitics,
 )
 
@@ -65,6 +66,7 @@ _PRE_CUE_MARKERS: tuple[str, ...] = (
     'מהר"ל', 'במהר"ל', 'בסמ"ג', 'הב"ח',
 )
 _PHONETIC_TRANS = str.maketrans({"ע": "א", "ש": "ס", "ט": "ת", "כ": "ק"})
+_PHONETIC_STOPWORDS_SKEL = frozenset(fold_final_letters(s).translate(_PHONETIC_TRANS) for s in STOPWORDS_SKEL)
 
 
 @dataclass(frozen=True)
@@ -122,9 +124,10 @@ def extract_content_words(text: str | None, *, strip_author_cues: bool = False) 
     cons = norm_search_text(base)
     out: list[str] = []
     for w in cons.split():
-        sk = skeleton_vav_yod(w)
-        if len(w) >= 2 and w not in STOPWORDS_HE and sk and sk not in STOPWORDS_SKEL:
-            out.append(sk)
+        if len(w) >= 2 and w not in STOPWORDS_HE:
+            sk = skeleton_word_clean(w)
+            if sk and sk not in STOPWORDS_SKEL:
+                out.append(sk)
     return out
 
 
@@ -138,10 +141,7 @@ def extract_query_terms_for_fts(
     base = expand_quote_for_matching(text)
     base = _AUTHOR_CUE_ACRONYMS_RE.sub(" ", base)
     cons = norm_search_text(base)
-    terms: list[str] = []
-    for w in cons.split():
-        if len(w) >= 2 and w not in STOPWORDS_HE:
-            terms.append(w)
+    terms: list[str] = [w for w in cons.split() if len(w) >= 2 and w not in STOPWORDS_HE]
     unique = list(dict.fromkeys(terms))
     if idf_lookup is not None and unique:
         unique.sort(key=lambda t: (-idf_lookup.get(t, 4.0 + min(3.0, len(t) * 0.4)), -len(t), t))
@@ -289,8 +289,7 @@ def asymmetric_word_overlap(
     if use_phonetic:
         ph_q = _phonetic_norm(q_skel)
         ph_t = _phonetic_norm(t_skel)
-        ph_stop = frozenset(_phonetic_norm(s) for s in STOPWORDS_SKEL)
-        ph_sc = _word_overlap_core(ph_q, ph_t, ph_stop)
+        ph_sc = _word_overlap_core(ph_q, ph_t, _PHONETIC_STOPWORDS_SKEL)
         best = max(best, config.phonetic_weight * ph_sc)
 
     return round(min(1.0, best), 3)
@@ -323,7 +322,7 @@ def compute_strict_overlap(
         c_tok = norm_search_text(m.group(0))
         if not c_tok:
             continue
-        sk = skeleton_vav_yod(c_tok)
+        sk = skeleton_word_clean(c_tok) if " " not in c_tok else skeleton_vav_yod(c_tok)
         ask = aramaic_stem_norm(c_tok)
         pst = strip_proclitics(sk, max_strip=2, min_stem_len=3)
         if sk in q_set:
@@ -418,14 +417,14 @@ def find_anchor_span_in_segment(
     best_score = 0.0
     best_range: tuple[int, int] | None = None
 
-    # Precompute token stem sets once
-    tok_skels: list[list[str]] = []
-    tok_arams: list[list[str]] = []
-    for t in tokens:
-        exp_c = norm_search_text(expand_search_abbreviations(t["raw"], include_aramaic=True))
+    # Precompute token stem sets once strictly inside the active zone [z_sw..z_ew]
+    tok_skels: dict[int, list[str]] = {}
+    tok_arams: dict[int, list[str]] = {}
+    for k in range(z_sw, z_ew + 1):
+        exp_c = norm_search_text(expand_search_abbreviations(tokens[k]["raw"], include_aramaic=True))
         ws = [w for w in exp_c.split() if len(w) >= 2]
-        tok_skels.append([skeleton_vav_yod(w) for w in ws])
-        tok_arams.append([aramaic_stem_norm(w) for w in ws])
+        tok_skels[k] = [skeleton_word_clean(w) for w in ws]
+        tok_arams[k] = [aramaic_stem_norm(w) for w in ws]
 
     for win in range(3, max_win + 1):
         for wi in range(z_sw, z_ew - win + 2):
@@ -492,9 +491,9 @@ def calibrated_dense_min_score(
         dim = int(getattr(cfg_or_dim, "embed_dim", 384) or 384)
         model_name = str(getattr(cfg_or_dim, "model_name", "") or "").lower()
         if task == "citation" and hasattr(cfg_or_dim, "citation_min_score"):
-            return float(getattr(cfg_or_dim, "citation_min_score"))
+            return float(cfg_or_dim.citation_min_score)
         if task == "selfref" and hasattr(cfg_or_dim, "selfref_min_score"):
-            return float(getattr(cfg_or_dim, "selfref_min_score"))
+            return float(cfg_or_dim.selfref_min_score)
 
     is_ein_mishpat = dim >= 1024 or "ein-mishpat" in model_name
     if task == "selfref":

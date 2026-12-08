@@ -16,7 +16,7 @@ from collections import defaultdict
 from collections.abc import Callable, Iterable, Mapping
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 from .audits_store import LEGACY_MONOLITHIC_FILENAME, build_sharded_audit_writes
 from .blind import GateError, gate
@@ -48,8 +48,10 @@ def _normalize_write_spec(
 
     raw_pairs: list[tuple[Path, Any]] = []
     if isinstance(spec, Mapping):
-        for k, v in sorted(spec.items(), key=lambda kv: str(Path(kv[0])).replace("\\", "/")):
-            raw_pairs.append((Path(k), v))
+        spec_map = cast(Mapping[PathLike, Any], spec)
+        spec_items = [(Path(k), v) for k, v in spec_map.items()]
+        spec_items.sort(key=lambda kv: str(kv[0]).replace("\\", "/"))
+        raw_pairs.extend(spec_items)
     else:
         for pair in spec:
             gate(
@@ -178,11 +180,15 @@ def commit_corpus_files(
                 error_count=len(result),
             )
 
-    # 2. Pre-validate JSON serialization of every payload in memory before writing any file
+    # 2. Pre-validate JSON serialization of every payload in memory (serialize once, write once)
     all_targets = list(shards) + list(indexes) + ([manifest] if manifest is not None else [])
+    serialized_by_path: dict[Path, str] = {}
+    nl_suffix = "\n" if trailing_newline else ""
     for path, payload in all_targets:
         try:
-            json.dumps(payload, ensure_ascii=ensure_ascii, indent=indent, sort_keys=sort_keys)
+            serialized_by_path[path] = (
+                json.dumps(payload, ensure_ascii=ensure_ascii, indent=indent, sort_keys=sort_keys) + nl_suffix
+            )
         except (TypeError, ValueError) as exc:
             raise GateError(
                 f"[{stage}:serialization_failed] Non-serializable JSON payload for {path}: {exc}",
@@ -192,31 +198,31 @@ def commit_corpus_files(
             ) from exc
 
     # 3. Atomic writes strictly ordered: shards -> indexes -> manifest.json last
-    written_shards: list[Path] = []
-    for path, payload in shards:
-        written_shards.append(
-            atomic_write_json(
-                path,
-                payload,
-                ensure_ascii=ensure_ascii,
-                indent=indent,
-                sort_keys=sort_keys,
-                trailing_newline=trailing_newline,
-            )
+    written_shards: list[Path] = [
+        atomic_write_json(
+            path,
+            payload,
+            ensure_ascii=ensure_ascii,
+            indent=indent,
+            sort_keys=sort_keys,
+            trailing_newline=trailing_newline,
+            pre_serialized=serialized_by_path[path],
         )
+        for path, payload in shards
+    ]
 
-    written_indexes: list[Path] = []
-    for path, payload in indexes:
-        written_indexes.append(
-            atomic_write_json(
-                path,
-                payload,
-                ensure_ascii=ensure_ascii,
-                indent=indent,
-                sort_keys=sort_keys,
-                trailing_newline=trailing_newline,
-            )
+    written_indexes: list[Path] = [
+        atomic_write_json(
+            path,
+            payload,
+            ensure_ascii=ensure_ascii,
+            indent=indent,
+            sort_keys=sort_keys,
+            trailing_newline=trailing_newline,
+            pre_serialized=serialized_by_path[path],
         )
+        for path, payload in indexes
+    ]
 
     written_manifest: Path | None = None
     if manifest is not None:
@@ -227,6 +233,7 @@ def commit_corpus_files(
             indent=indent,
             sort_keys=sort_keys,
             trailing_newline=trailing_newline,
+            pre_serialized=serialized_by_path[manifest[0]],
         )
 
     return {
@@ -413,14 +420,13 @@ def rebuild_and_commit_corpus_indexes(
     log_path: PathLike | None = None,
     sources_builder: Callable[[Mapping[str, Mapping[str, Any]]], dict[str, Any]] | None = None,
     unresolved_builder: Callable[..., dict[str, Any]] | None = None,
-    manifest_licenses_builder: Callable[[Mapping[str, Any]], Any] | None = None,
+    manifest_licenses_builder: Callable[..., Any] | None = None,
 ) -> dict[str, Any]:
     """Compute toc, sources, unresolved_sources, audits, and manifest in memory, validate, and commit atomically."""
     d_dir = Path(data_dir)
     toc_path = d_dir / "toc.json"
     sources_path = d_dir / "indexes" / "sources.json"
     unresolved_path = d_dir / "unresolved_sources.json"
-    audits_path = d_dir / "audits" / "audits.json"
     manifest_path = d_dir / "manifest.json"
     graph_path = d_dir / "indexes" / "graph.json"
 
@@ -488,10 +494,13 @@ def rebuild_and_commit_corpus_indexes(
         )
         index_writes.extend(audit_writes.items())
 
+    licenses_fn: Callable[..., Any]
     if manifest_licenses_builder is None:
         import source_license_resolver as slr
 
-        manifest_licenses_builder = slr.build_manifest_source_licenses
+        licenses_fn = slr.build_manifest_source_licenses
+    else:
+        licenses_fn = manifest_licenses_builder
 
     manifest_doc = json.loads(manifest_path.read_text(encoding="utf-8"))
     manifest_doc["generated_at"] = datetime.now(timezone.utc).isoformat()
@@ -503,7 +512,7 @@ def rebuild_and_commit_corpus_indexes(
         eps["audits_global"] = "data/audits/global.json"
     if graph_path.exists():
         eps["beit_midrash_graph"] = "data/indexes/graph.json"
-    manifest_doc.setdefault("provenance", {})["source_licenses"] = manifest_licenses_builder(shard_docs)
+    manifest_doc.setdefault("provenance", {})["source_licenses"] = licenses_fn(shard_docs)
     vs = manifest_doc.setdefault("verification_summary", {})
     vs.pop("total_citations", None)
     vs["citations_verified_deterministic"] = det_total
@@ -539,8 +548,7 @@ def rebuild_and_commit_corpus_indexes(
     )
     if audits_doc is not None:
         legacy_monolith = d_dir / "audits" / LEGACY_MONOLITHIC_FILENAME
-        if legacy_monolith.exists():
-            legacy_monolith.unlink()
+        legacy_monolith.unlink(missing_ok=True)
     result.update(
         {
             "counts": {

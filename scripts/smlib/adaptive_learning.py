@@ -14,6 +14,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+import shutil
 from typing import Any
 
 from .io import atomic_write_json
@@ -147,7 +148,7 @@ class AdaptiveLearningStore:
                 metrics[pname] = {}
 
     @classmethod
-    def load(cls, path: Path | str | None = None) -> "AdaptiveLearningStore":
+    def load(cls, path: Path | str | None = None) -> AdaptiveLearningStore:
         target = Path(path) if path is not None else DEFAULT_LEARNING_PATH
         if target.exists():
             try:
@@ -155,7 +156,13 @@ class AdaptiveLearningStore:
                 if isinstance(raw, dict):
                     return cls(target, raw)
             except Exception as exc:
-                log.warning("Could not parse %s (%s); starting fresh store.", target, exc)
+                ts_tag = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+                bak = target.with_name(f"{target.stem}.corrupt.{ts_tag}.bak")
+                try:
+                    shutil.copy2(target, bak)
+                except OSError:
+                    pass
+                log.warning("Could not parse %s (%s); backed up to %s and starting fresh store.", target, exc, bak)
         return cls(target, _empty_doc())
 
     def save(self) -> Path:
@@ -207,10 +214,14 @@ class AdaptiveLearningStore:
             }
             bucket[norm_key] = entry
 
+        acc_cur = entry.get("accepts", 0)
+        rej_cur = entry.get("rejects", 0)
+        acc_int = acc_cur if isinstance(acc_cur, int) and not isinstance(acc_cur, bool) else 0
+        rej_int = rej_cur if isinstance(rej_cur, int) and not isinstance(rej_cur, bool) else 0
         if outcome == "accept":
-            entry["accepts"] = int(entry.get("accepts", 0)) + 1
+            entry["accepts"] = acc_int + 1
         else:
-            entry["rejects"] = int(entry.get("rejects", 0)) + 1
+            entry["rejects"] = rej_int + 1
 
         src = str(source_id or "").strip() or (f"run:{run_id}" if run_id else "unknown")
         srcs = entry.setdefault("distinct_sources", [])
@@ -287,7 +298,8 @@ class AdaptiveLearningStore:
             bucket[norm_key] = entry
         entry["status"] = "pinned"
         if payload:
-            cur_p = entry.get("payload") if isinstance(entry.get("payload"), dict) else {}
+            raw_p = entry.get("payload")
+            cur_p: dict[str, Any] = dict(raw_p) if isinstance(raw_p, dict) else {}
             cur_p.update(payload)
             entry["payload"] = cur_p
         if note:

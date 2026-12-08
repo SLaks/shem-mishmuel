@@ -6,6 +6,8 @@ import logging
 import time
 from typing import Any
 
+from .logging_utils import get_logger
+
 __all__ = ["ProgressWatchdog", "WatchdogTimeoutError"]
 
 
@@ -39,7 +41,7 @@ class ProgressWatchdog:
         self.warn_item_s = warn_item_s
         self.max_item_s = max_item_s
         self.max_stage_s = max_stage_s
-        self.logger = logger or logging.getLogger(f"watchdog.{stage}")
+        self.logger = logger or get_logger(f"watchdog.{stage}")
 
         self.stage_start = time.monotonic()
         self.last_heartbeat = self.stage_start

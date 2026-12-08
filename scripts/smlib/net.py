@@ -13,10 +13,10 @@
 
 from __future__ import annotations
 
+from collections.abc import Collection
 import email.utils
 import json
 import random
-import socket
 import threading
 import time
 import urllib.error
@@ -25,6 +25,11 @@ import urllib.request
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any, Callable
+
+try:
+    import httpx as _httpx
+except ImportError:  # pragma: no cover - stdlib fallback
+    _httpx = None  # type: ignore[assignment]
 
 __all__ = [
     "DEFAULT_HEADERS",
@@ -83,7 +88,12 @@ class HostRateLimiter:
             raise ValueError("rate_per_sec must be > 0")
         self.rate = float(rate_per_sec)
         self.burst = max(1, int(burst))
-        self.per_host = {k.lower(): (float(r), max(1, int(b))) for k, (r, b) in (per_host or {}).items()}
+        validated_per_host: dict[str, tuple[float, int]] = {}
+        for k, (r, b) in (per_host or {}).items():
+            if float(r) <= 0:
+                raise ValueError(f"per_host rate for {k!r} must be > 0, got {r}")
+            validated_per_host[k.lower()] = (float(r), max(1, int(b)))
+        self.per_host = validated_per_host
         self._clock = clock
         self._sleep = sleep
         self._lock = threading.Lock()
@@ -150,6 +160,21 @@ def _backoff_delay(attempt: int, base: float, cap: float, rng: random.Random) ->
     return min(cap, base * (2 ** attempt)) + rng.uniform(0.0, base)
 
 
+_HTTPX_CLIENT_LOCK = threading.Lock()
+_HTTPX_CLIENT: Any = None
+
+
+def _get_httpx_client() -> Any:
+    global _HTTPX_CLIENT
+    if _httpx is None:
+        return None
+    if _HTTPX_CLIENT is None:
+        with _HTTPX_CLIENT_LOCK:
+            if _HTTPX_CLIENT is None:
+                _HTTPX_CLIENT = _httpx.Client(follow_redirects=True)
+    return _HTTPX_CLIENT
+
+
 def _decode_body(raw: bytes, parse: str) -> Any:
     if parse == "bytes":
         return raw
@@ -168,6 +193,7 @@ def http_request(
     parse: str = "json",
     timeout: float = 20.0,
     max_retries: int = 3,
+    allow_statuses: Collection[int] = (),
     rate_limiter: HostRateLimiter | None = None,
     opener: Callable[..., Any] | None = None,
     backoff_base: float = 0.5,
@@ -180,48 +206,85 @@ def http_request(
     HTTP/network failures; inspect `HttpResult.ok` / `.transient` / `.definitive_failure`.
 
     `parse`: "json" (default), "text", or "bytes".
-    `opener(request, timeout=...)` defaults to `urllib.request.urlopen`.
+    `opener(request, timeout=...)` overrides transport (defaults to pooled `httpx.Client`,
+    falling back to `urllib.request.urlopen`).
     """
     if parse not in ("json", "text", "bytes"):
         raise ValueError(f"Unsupported parse mode: {parse!r}")
-    do_open = opener or urllib.request.urlopen
+    allowed_set = frozenset(int(s) for s in allow_statuses)
     hdrs = {**DEFAULT_HEADERS, **(headers or {})}
     if parse != "json" and "Accept" not in (headers or {}):
         hdrs["Accept"] = "*/*"
     jitter_rng = rng or random.Random()
     attempts = max(0, int(max_retries)) + 1
     last = HttpResult(0, None, True, "no attempt made", url)
+    client = _get_httpx_client() if opener is None else None
+    do_open = opener or urllib.request.urlopen
 
     for attempt in range(attempts):
         if rate_limiter is not None:
             rate_limiter.acquire(url)
         retry_after: float | None = None
         try:
-            req = urllib.request.Request(url, data=data, headers=hdrs, method=method)
-            with do_open(req, timeout=timeout) as resp:
-                status = int(getattr(resp, "status", None) or resp.getcode() or 200)
-                raw = resp.read()
-            try:
-                return HttpResult(status, _decode_body(raw, parse), False, "", url)
-            except (ValueError, UnicodeDecodeError) as e:
-                # Truncated / HTML error page instead of JSON: retry, never cache.
-                last = HttpResult(status, None, True, f"invalid_json: {e}", url)
-        except urllib.error.HTTPError as he:
-            code = int(he.code)
-            body: Any = None
-            try:
-                raw_err = he.read()
-                body = _decode_body(raw_err, parse) if raw_err else None
-            except Exception:  # noqa: BLE001 - error bodies are best-effort
-                body = None
-            if code in TRANSIENT_STATUSES:
-                retry_after = parse_retry_after(he.headers.get("Retry-After") if he.headers else None)
-                last = HttpResult(code, body, True, f"HTTP {code}", url)
+            if client is not None and _httpx is not None:
+                resp_hx = client.request(method, url, content=data, headers=hdrs, timeout=timeout)
+                status = int(resp_hx.status_code)
+                raw = resp_hx.content
+                if 200 <= status < 300 or status in allowed_set:
+                    try:
+                        return HttpResult(status, _decode_body(raw, parse), False, "", url)
+                    except (ValueError, UnicodeDecodeError) as e:
+                        last = HttpResult(status, None, True, f"invalid_json: {e}", url)
+                else:
+                    body_hx: Any = None
+                    try:
+                        body_hx = _decode_body(raw, parse) if raw else None
+                    except Exception:  # noqa: BLE001 - error bodies are best-effort
+                        body_hx = None
+                    if status in TRANSIENT_STATUSES:
+                        retry_after = parse_retry_after(resp_hx.headers.get("Retry-After"))
+                        last = HttpResult(status, body_hx, True, f"HTTP {status}", url)
+                    else:
+                        return HttpResult(status, body_hx, False, f"HTTP {status}", url)
             else:
-                return HttpResult(code, body, False, f"HTTP {code}", url)
-        except (urllib.error.URLError, socket.timeout, TimeoutError, ConnectionError, OSError) as e:
+                req = urllib.request.Request(url, data=data, headers=hdrs, method=method)
+                with do_open(req, timeout=timeout) as resp:
+                    status = int(getattr(resp, "status", None) or resp.getcode() or 200)
+                    raw = resp.read()
+                try:
+                    return HttpResult(status, _decode_body(raw, parse), False, "", url)
+                except (ValueError, UnicodeDecodeError) as e:
+                    # Truncated / HTML error page instead of JSON: retry, never cache.
+                    last = HttpResult(status, None, True, f"invalid_json: {e}", url)
+        except urllib.error.HTTPError as he:
+            try:
+                code = int(he.code)
+                body: Any = None
+                try:
+                    raw_err = he.read()
+                    body = _decode_body(raw_err, parse) if raw_err else None
+                except Exception:  # noqa: BLE001 - error bodies are best-effort
+                    body = None
+                if code in allowed_set:
+                    return HttpResult(code, body, False, "", url)
+                if code in TRANSIENT_STATUSES:
+                    retry_after = parse_retry_after(he.headers.get("Retry-After") if he.headers else None)
+                    last = HttpResult(code, body, True, f"HTTP {code}", url)
+                else:
+                    return HttpResult(code, body, False, f"HTTP {code}", url)
+            finally:
+                try:
+                    he.close()
+                except Exception:  # noqa: BLE001
+                    pass
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
             reason = getattr(e, "reason", e)
             last = HttpResult(0, None, True, f"{type(e).__name__}: {reason}", url)
+        except Exception as e:
+            if _httpx is not None and isinstance(e, _httpx.HTTPError):
+                last = HttpResult(0, None, True, f"{type(e).__name__}: {e}", url)
+            else:
+                raise
 
         if attempt + 1 < attempts:
             if retry_after is not None:

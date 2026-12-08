@@ -11,7 +11,52 @@ dependencies = [
     "huggingface-hub",
     "pillow",
     "pypdf",
+    "jsonschema>=4.23",
+    "rapidfuzz>=3.10",
+    "mwparserfromhell>=0.6",
+    "defusedxml>=0.7",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",
+    "httpx>=0.28",
+    "orjson>=3.10",
 ]
+
+[dependency-groups]
+dev = [
+    "ruff",
+    "ty",
+    "pytest",
+    "pytest-cov",
+    "pytest-xdist",
+    "hypothesis",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+exclude = ["scripts/legacy", ".venv", "node_modules", "data", "local_db"]
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "S101", "PIE", "PERF", "UP"]
+ignore = ["E501", "E402", "UP007", "UP017", "UP035"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/python/*.py" = ["S101", "PERF"]
+"scripts/test_topic_matching_upgrades.py" = ["S101", "PERF"]
+".agents/skills/shem-mishmuel-pipeline/scripts/run_batch_wave.py" = ["F821"]
+"scripts/hebrew_ref_resolver.py" = ["F403", "F405"]
+
+[tool.ty.environment]
+python-version = "3.11"
+extra-paths = ["scripts", ".agents/skills/shem-mishmuel-pipeline/scripts"]
+
+[tool.ty.src]
+include = ["scripts", ".agents/skills/shem-mishmuel-pipeline/scripts", "tests/python"]
+exclude = ["scripts/legacy", ".agents/skills/shem-mishmuel-pipeline/scripts/run_batch_wave.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/python"]
+pythonpath = ["scripts", ".agents/skills/shem-mishmuel-pipeline/scripts"]
 
 [[tool.uv.index]]
 name = "pytorch-cpu"

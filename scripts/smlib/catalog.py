@@ -109,7 +109,7 @@ NODE_CATALOG: dict[str, tuple[str, str, str, int, str, list[str]]] = {
     # Moadim
     "Erev Rosh Hashanah": ("erev-rosh-hashanah", "moadim", "chag", 1, "ערב ראש השנה (זכור ברית)", ["זכור ברית", "ערב ראש השנה"]),
     "Rosh Hashanah": ("rosh-hashanah", "moadim", "chag", 2, "ראש השנה", ['ראש השנה', 'ר"ה']),
-    "Shabbat Shuva": ("shabbat-shuvah", "moadim", "shabbat_meyuchedet", 3, "שבת שובה", ["שבת תשובה", "שבת שובה", "shabbos shuvah"]),
+    "Shabbat Shuva": ("shabbat-shuvah", "moadim", "shabbos_meyuchad", 3, "שבת שובה", ["שבת תשובה", "שבת שובה", "shabbos shuvah"]),
     "Yom Kippur": ("yom-kippur", "moadim", "chag", 4, "יום הכיפורים", ['יום כיפורים', 'יום הכיפורים', 'יוה"כ']),
     "Sukkot": ("sukkot", "moadim", "chag", 5, "חג הסוכות", ["סוכות", "succos", "sukkos"]),
     "Shabbat Chol HaMoed Sukkot": ("shabbat-chol-hamoed-sukkot", "moadim", "chag", 6, "שבת חול המועד סוכות", ["שבת חול המועד סוכות"]),

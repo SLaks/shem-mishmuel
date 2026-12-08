@@ -8,22 +8,36 @@ A reader never observes a half-written file: either the old or the new content i
 
 from __future__ import annotations
 
+from collections.abc import Generator
+from contextlib import contextmanager
 import json
 import os
+import sqlite3
 import tempfile
 import time
 from pathlib import Path
 from typing import Any
 
-__all__ = ["atomic_replace_file", "atomic_write_text", "atomic_write_json"]
+try:
+    import orjson as _orjson
+except ImportError:  # pragma: no cover - stdlib fallback
+    _orjson = None  # type: ignore[assignment]
+
+__all__ = [
+    "atomic_replace_file",
+    "atomic_write_text",
+    "atomic_write_json",
+    "fast_loads",
+    "open_sqlite",
+]
 
 
 def atomic_replace_file(
     src: str | os.PathLike[str],
     dst: str | os.PathLike[str],
     *,
-    retries: int = 3,
-    retry_delay: float = 0.05,
+    retries: int = 8,
+    retry_delay: float = 0.04,
 ) -> None:
     """Atomically move `src` over `dst`, retrying on transient `PermissionError`.
 
@@ -46,8 +60,8 @@ def atomic_write_text(
     text: str,
     *,
     encoding: str = "utf-8",
-    retries: int = 3,
-    retry_delay: float = 0.05,
+    retries: int = 8,
+    retry_delay: float = 0.04,
     newline: str | None = None,
 ) -> Path:
     """Write `text` to `path` atomically (same-directory temp file + replace). Returns the path.
@@ -59,13 +73,20 @@ def atomic_write_text(
     dst = Path(path)
     dst.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp_name = tempfile.mkstemp(prefix=f".{dst.name}.", suffix=".tmp", dir=str(dst.parent))
+    fd_owned = True
     try:
         with os.fdopen(fd, "w", encoding=encoding, newline=newline) as fh:
+            fd_owned = False
             fh.write(text)
             fh.flush()
             os.fsync(fh.fileno())
         atomic_replace_file(tmp_name, dst, retries=retries, retry_delay=retry_delay)
     except BaseException:
+        if fd_owned:
+            try:
+                os.close(fd)
+            except OSError:
+                pass
         try:
             os.unlink(tmp_name)
         except OSError:
@@ -82,10 +103,52 @@ def atomic_write_json(
     indent: int | None = 2,
     sort_keys: bool = False,
     trailing_newline: bool = False,
+    retries: int = 8,
+    retry_delay: float = 0.04,
+    pre_serialized: str | None = None,
 ) -> Path:
     """Serialize `obj` as JSON (UTF-8) and write it atomically. Serialization happens before
     any file is touched, so a non-serializable object never truncates the destination."""
-    text = json.dumps(obj, ensure_ascii=ensure_ascii, indent=indent, sort_keys=sort_keys)
-    if trailing_newline:
-        text += "\n"
-    return atomic_write_text(path, text)
+    if pre_serialized is not None:
+        text = pre_serialized
+    else:
+        if _orjson is not None and indent is None and not ensure_ascii:
+            opt = _orjson.OPT_SORT_KEYS if sort_keys else 0
+            text = _orjson.dumps(obj, option=opt).decode("utf-8")
+        else:
+            text = json.dumps(obj, ensure_ascii=ensure_ascii, indent=indent, sort_keys=sort_keys)
+        if trailing_newline:
+            text += "\n"
+    return atomic_write_text(path, text, retries=retries, retry_delay=retry_delay)
+
+
+def fast_loads(raw: str | bytes) -> Any:
+    """Parse JSON via `orjson` when available, falling back cleanly to stdlib `json.loads`."""
+    if _orjson is not None:
+        return _orjson.loads(raw)
+    if isinstance(raw, (bytes, bytearray)):
+        raw = raw.decode("utf-8")
+    return json.loads(raw)
+
+
+@contextmanager
+def open_sqlite(
+    path: str | os.PathLike[str],
+    *,
+    timeout: float = 30.0,
+    busy_timeout_ms: int = 5000,
+    readonly: bool = False,
+) -> Generator[sqlite3.Connection, None, None]:
+    """Open a SQLite connection and guarantee `.close()` on exit (unlike `with sqlite3.connect`)."""
+    p = Path(path)
+    if readonly and str(path) != ":memory:":
+        uri = f"{p.resolve().as_uri()}?mode=ro"
+        con = sqlite3.connect(uri, uri=True, timeout=timeout)
+    else:
+        con = sqlite3.connect(str(path), timeout=timeout)
+    try:
+        if busy_timeout_ms > 0:
+            con.execute(f"PRAGMA busy_timeout = {int(busy_timeout_ms)}")
+        yield con
+    finally:
+        con.close()

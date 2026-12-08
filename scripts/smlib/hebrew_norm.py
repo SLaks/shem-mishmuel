@@ -29,6 +29,7 @@ __all__ = [
     "expand_search_abbreviations",
     "norm_search_text",
     "skeleton_vav_yod",
+    "skeleton_word_clean",
     "strip_proclitics",
     "core_hebrew_stem",
     "aramaic_stem_norm",
@@ -163,12 +164,6 @@ def _compiled_maps() -> dict[str, Any]:
     }
 
 
-def _init_stopword_sets() -> tuple[frozenset[str], frozenset[str], frozenset[str]]:
-    sw = _compiled_maps()["stopwords"]
-    skel = frozenset(_INTERNAL_VAV_YOD_RE.sub("", w) if len(w) >= 3 else w for w in sw)
-    return sw, skel, frozenset()
-
-
 STOPWORDS_HE: frozenset[str] = _compiled_maps()["stopwords"]
 STOPWORDS_SKEL: frozenset[str] = frozenset(
     _INTERNAL_VAV_YOD_RE.sub("", w) if len(w) >= 3 else w for w in STOPWORDS_HE
@@ -245,13 +240,15 @@ def norm_search_text(
     return s
 
 
+def skeleton_word_clean(word: str) -> str:
+    """Fast internal vav/yod strip for an already-normalized consonantal Hebrew token."""
+    return _INTERNAL_VAV_YOD_RE.sub("", word) if len(word) >= 3 else word
+
+
 def skeleton_vav_yod(text: str | None) -> str:
     """Strip internal vav/yod on Hebrew words >= 3 chars while preserving maqaf spaces and 2-char words."""
     cons = norm_search_text(text)
-    words = [
-        _INTERNAL_VAV_YOD_RE.sub("", w) if len(w) >= 3 else w
-        for w in cons.split()
-    ]
+    words = [skeleton_word_clean(w) for w in cons.split()]
     return " ".join(w for w in words if w)
 
 
@@ -478,8 +475,12 @@ def center_excerpt(
                 for w in norm_search_text(str(t), expand_abbr=True).split()
                 if len(w) >= 2 and w not in STOPWORDS_HE
             ]
-        q_words = [skeleton_vav_yod(w) or w for w in q_norm_toks]
-        q_cores = {core_hebrew_stem(w) for w in q_norm_toks if len(core_hebrew_stem(w)) >= 3}
+        q_words = [skeleton_word_clean(w) or w for w in q_norm_toks]
+        q_cores = {
+            st
+            for w in q_norm_toks
+            if len(st := core_hebrew_stem(w)) >= 3
+        }
         if not q_words and not q_cores:
             return txt[:max_len]
         q_bi = [f"{q_words[i]} {q_words[i + 1]}" for i in range(len(q_words) - 1)]
@@ -490,7 +491,7 @@ def center_excerpt(
         for m in re.finditer(r"\S+", txt):
             pos_c = m.start()
             w_norm = norm_search_text(m.group(0))
-            w_c = skeleton_vav_yod(w_norm)
+            w_c = skeleton_word_clean(w_norm) if " " not in w_norm else skeleton_vav_yod(w_norm)
             w_core = core_hebrew_stem(w_norm)
             if w_c not in q_set and (not w_core or w_core not in q_cores):
                 continue
@@ -501,8 +502,9 @@ def center_excerpt(
             seen_buckets.add(bucket)
             win_cons = norm_search_text(txt[cand_s : cand_s + max_len])
             win_toks = win_cons.split()
-            win_skel_set = {skeleton_vav_yod(wt) for wt in win_toks}
-            win_skel = " ".join(skeleton_vav_yod(wt) for wt in win_toks)
+            win_skel_toks = [skeleton_word_clean(wt) for wt in win_toks]
+            win_skel_set = set(win_skel_toks)
+            win_skel = " ".join(win_skel_toks)
             win_cores = {core_hebrew_stem(wt) for wt in win_toks if len(wt) >= 3}
             score = (
                 3 * sum(1 for bg in q_bi if bg in win_skel)

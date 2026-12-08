@@ -71,7 +71,7 @@ class TextPayload:
         return join_jagged_text(self.he)
 
     @classmethod
-    def from_v1(cls, requested_ref: str, data: dict[str, Any]) -> "TextPayload":
+    def from_v1(cls, requested_ref: str, data: dict[str, Any]) -> TextPayload:
         return cls(
             he=data.get("he"),
             he_ref=clean_html(data.get("heRef") or ""),

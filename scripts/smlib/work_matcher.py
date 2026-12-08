@@ -12,9 +12,8 @@ import re
 from functools import lru_cache
 from typing import Any, Iterable, Sequence
 
-from .catalog import CANONICAL_BOOK_ORDER, CORPUS_META, NODE_CATALOG
+from .catalog import CANONICAL_BOOK_ORDER, NODE_CATALOG
 from .hebrew_norm import (
-    fold_final_letters,
     load_matching_lexicon,
     norm_quotes,
     norm_search_text,
@@ -85,7 +84,6 @@ ZOHAR_DAF_RANGES: dict[int, list[tuple[float, float, str]]] = {
         (107.5, 112.5, "Zohar, Behar"),
         (112.5, 115.5, "Zohar, Bechukotai"),
         (117.0, 121.5, "Zohar, Bamidbar"),
-        (117.0, 148.0, "Zohar, Bamidbar"),
         (121.5, 148.0, "Zohar, Nasso"),
         (127.5, 145.0, "Zohar, Idra Rabba"),
         (148.0, 156.5, "Zohar, Beha'alotcha"),
@@ -475,7 +473,7 @@ def resolve_external_book_meta(raw_ref: str, fallback_category: str = "") -> tup
     for pref_he, meta_t in hrd.SORTED_EXTERNAL_HE_BOOK_META:
         pn = _norm_check_str(pref_he)
         for cand in (body_clean, body_nosp):
-            if cand == pn or cand.startswith(pn + " ") or cand.startswith(pn + ","):
+            if cand == pn or cand.startswith((pn + " ", pn + ",")):
                 corp_m, slug_m, bk_m, ord_m = meta_t
                 if corp_m == "acharonim_chassidus":
                     corp_m = "chassidus_acharonim"
@@ -608,7 +606,7 @@ def ref_aliases(sref: str) -> list[str]:
     elif s == "Sefer Mitzvot Gadol":
         cands.append("Sefer Mitzvot Gadol, Positive Commandments")
     extra: list[str] = []
-    for cand in list(cands):
+    for cand in cands:
         if "Orach Chaim" in cand:
             extra.append(cand.replace("Orach Chaim", "Orach Chayim"))
         if "Orach Chayim" in cand:
@@ -803,8 +801,10 @@ def repair_malformed_sefaria_refs(display_ref_he: str, requested_refs: Sequence[
                         repaired.append("Sha'ar HaPesukim, Exodus")
         m_mr = re.match(r"^(Bereshit Rabbah),\s*(.+)$", rr)
         if m_mr:
-            for ch_num in _MIDRASH_PARSHA_CHAPTERS.get((m_mr.group(1), m_mr.group(2).strip()), []):
-                repaired.append(f"{m_mr.group(1)} {ch_num}")
+            repaired.extend(
+                f"{m_mr.group(1)} {ch_num}"
+                for ch_num in _MIDRASH_PARSHA_CHAPTERS.get((m_mr.group(1), m_mr.group(2).strip()), [])
+            )
 
     disp_sq = _strip_quotes_lower(display_ref_he)
     if ("ליקוטי תורה" in disp_sq or "לקוטי תורה" in disp_sq) and ("ארי" in disp_sq or "ויטאל" in disp_sq):
@@ -861,14 +861,13 @@ def hebrew_display_to_sefaria_refs(display_ref_he: str, requested_refs: Sequence
 
         # 3. Cross-work titles
         for he_pref, srefs_c in _CROSS_WORK_HE_TO_SEFARIA:
-            if s == he_pref or s.startswith(he_pref + " ") or s.startswith(he_pref + ","):
+            if s == he_pref or s.startswith((he_pref + " ", he_pref + ",")):
                 rem = s[len(he_pref):].strip(" ,")
                 locs = _parse_he_locators(rem)
                 for base_sr in srefs_c:
                     out.append(base_sr)
                     if locs and not re.search(r"\d$", base_sr):
-                        for lc in locs:
-                            out.append(f"{base_sr} {lc}")
+                        out.extend(f"{base_sr} {lc}" for lc in locs)
                 if "חובות הלבבות" in s and any(lc.startswith("5") for lc in locs):
                     out.append("Duties of the Heart, Second Treatise on Examination 5")
                 if 'השגות הרמב"ן' in s:
@@ -899,7 +898,7 @@ def hebrew_display_to_sefaria_refs(display_ref_he: str, requested_refs: Sequence
                 ("חושן משפט", ("Choshen Mishpat",)),
                 ('חו"מ', ("Choshen Mishpat",)),
             ):
-                if code_tail == ch_he or code_tail.startswith(ch_he + " ") or code_tail.startswith(ch_he + ","):
+                if code_tail == ch_he or code_tail.startswith((ch_he + " ", ch_he + ",")):
                     c_locs = _parse_he_locators(code_tail[len(ch_he):].strip(" ,"))
                     for wp in wk_prefixes:
                         for ch_en in ch_en_list:
@@ -928,14 +927,16 @@ def hebrew_display_to_sefaria_refs(display_ref_he: str, requested_refs: Sequence
 
         # 6. Midrash Rabbah (including Parsha-scoped `מדרש רבה, ויקהל`)
         for mr_he, mr_en in sorted(midrash_rabbah.items(), key=lambda kv: -len(kv[0])):
-            if s == mr_he or s.startswith(mr_he + " ") or s.startswith(mr_he + ","):
+            if s == mr_he or s.startswith((mr_he + " ", mr_he + ",")):
                 rem = s[len(mr_he):].strip(" ,")
                 locs = _parse_he_locators(rem)
                 if locs:
                     for lc in locs:
                         out.append(f"{mr_en}, {lc}" if lc[0].isalpha() else f"{mr_en} {lc}")
-                        for ch_num in _MIDRASH_PARSHA_CHAPTERS.get((mr_en, lc), []):
-                            out.append(f"{mr_en} {ch_num}")
+                        out.extend(
+                            f"{mr_en} {ch_num}"
+                            for ch_num in _MIDRASH_PARSHA_CHAPTERS.get((mr_en, lc), [])
+                        )
                 out.append(mr_en)
 
         # 7. Rambam Mishneh Torah (ALL 83 Hilchot!)
@@ -985,12 +986,10 @@ def hebrew_display_to_sefaria_refs(display_ref_he: str, requested_refs: Sequence
                     locs = _parse_he_locators(target_r[len(tr_he):].strip(), is_talmud=True)
                     out.extend(f"Rashi on {tr_en} {lc}" for lc in locs) if locs else out.append(f"Rashi on {tr_en}")
             for bk_he, bk_en in he_tanach.items():
-                if target_r == bk_he or target_r.startswith(bk_he + " ") or target_r.startswith(bk_he + ","):
+                if target_r == bk_he or target_r.startswith((bk_he + " ", bk_he + ",")):
                     rem_b = target_r[len(bk_he):].strip(" ,")
                     locs = _parse_he_locators(rem_b)
-                    for lc in locs:
-                        if lc and lc[0].isdigit():
-                            out.append(f"Rashi on {bk_en} {lc}")
+                    out.extend(f"Rashi on {bk_en} {lc}" for lc in locs if lc and lc[0].isdigit())
                     out.append(f"Rashi on {bk_en}")
 
         # 10. Direct Tanach verses (`תהלים קי"ח:ה'`, `בראשית ל"ז:א'`)
@@ -1095,7 +1094,7 @@ def is_work_consistent(
     # 1. Oral / family Chassidic traditions
     for ow in _ORAL_FAMILY_WORKS:
         ow_n = _norm_check_str(ow)
-        if disp_norm == ow_n or disp_norm.startswith(ow_n + " ") or disp_norm.startswith(ow_n + " ("):
+        if disp_norm == ow_n or disp_norm.startswith((ow_n + " ", ow_n + " (")):
             if ow_n in cand_work_l or ow_n in cand_ref_l:
                 return True, True
             if "אבני נזר" in ow_n and ("avnei nezer" in cand_ref_l or "אגלי טל" in cand_work_l):

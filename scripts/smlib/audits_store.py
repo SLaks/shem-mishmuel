@@ -20,6 +20,9 @@ from pathlib import Path
 from typing import Any
 
 from .io import atomic_write_json
+from .logging_utils import get_logger
+
+log = get_logger("smlib.audits_store")
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "data"
@@ -94,6 +97,7 @@ def load_audits_doc(
     *,
     manifest: dict[str, Any] | None = None,
     root: Path | None = None,
+    strict: bool = False,
 ) -> dict[str, Any]:
     """
     Load unified `{"schema_version": ..., "audits": [...]}` from sharded `data/audits/index.json`
@@ -109,6 +113,9 @@ def load_audits_doc(
         for rel in rel_files:
             fp = base_root / rel
             if not fp.exists():
+                if strict:
+                    raise FileNotFoundError(f"Missing audit shard listed in {idx_path}: {fp}")
+                log.warning("Audit shard listed in %s does not exist: %s", idx_path, fp)
                 continue
             sub_doc = json.loads(fp.read_text(encoding="utf-8"))
             all_audits.extend(sub_doc.get("audits") or [])
@@ -205,6 +212,5 @@ def save_sharded_audits(
         atomic_write_json(fp, payload)
     if remove_legacy_monolith:
         legacy_p = audits_dir / LEGACY_MONOLITHIC_FILENAME
-        if legacy_p.exists():
-            legacy_p.unlink()
+        legacy_p.unlink(missing_ok=True)
     return writes[audits_dir / INDEX_FILENAME]

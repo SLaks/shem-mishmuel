@@ -8,6 +8,7 @@ hybrid dense/lexical/synonym relatedness scoring, Mashal motif detection, and Se
 
 from __future__ import annotations
 
+import math
 import re
 import sqlite3
 from collections import Counter, defaultdict
@@ -25,7 +26,10 @@ from .hebrew_norm import (
     tokenize_hebrew,
 )
 from .hebrew_text import strip_diacritics
+from .logging_utils import get_logger
 from .work_matcher import expand_anchor_refs
+
+log = get_logger("smlib.topic_matcher")
 
 __all__ = [
     "TopicMatchConfig",
@@ -250,7 +254,14 @@ def topic_similarity(
 
 
 def _cosine_dot(vec_a: Sequence[float], vec_b: Sequence[float]) -> float:
-    return float(sum(a * b for a, b in zip(vec_a, vec_b)))
+    dot = sum(a * b for a, b in zip(vec_a, vec_b, strict=False))
+    na = math.sqrt(sum(a * a for a in vec_a))
+    nb = math.sqrt(sum(b * b for b in vec_b))
+    if na <= 0.0 or nb <= 0.0:
+        return 0.0
+    if abs(na - 1.0) <= 1e-4 and abs(nb - 1.0) <= 1e-4:
+        return float(dot)
+    return float(dot / (na * nb))
 
 
 def cluster_topics(
@@ -306,24 +317,34 @@ def cluster_topics(
             vecs = embed_fn(texts)
             if vecs is not None and len(vecs) == n:
                 embeddings = vecs
-        except Exception:
+        except Exception as exc:
+            log.warning("Topic embed_fn failed (%s); falling back to lexical/synonym clustering.", exc)
             embeddings = None
 
     # Build merge adjacency list via inverted stem/root pre-filtering (O(N * avg_bucket))
     by_token: dict[str, list[int]] = defaultdict(list)
+    by_norm_title: dict[str, list[int]] = defaultdict(list)
     for idx, rec in enumerate(records):
         sig: TopicSignature = rec["sig"]
+        by_norm_title[sig.normalized_title].append(idx)
         for tok in sig.title_stems | sig.canonical_roots:
             by_token[tok].append(idx)
 
     adj: list[set[int]] = [set() for _ in range(n)]
     pair_sims: dict[tuple[int, int], float] = {}
     candidate_pairs: set[tuple[int, int]] = set()
+    for idxs in by_norm_title.values():
+        if len(idxs) >= 2:
+            for pos_i in range(len(idxs)):
+                a = idxs[pos_i]
+                for pos_j in range(pos_i + 1, len(idxs)):
+                    b = idxs[pos_j]
+                    candidate_pairs.add((a, b) if a < b else (b, a))
     for idxs in by_token.values():
         if len(idxs) > 40:
-            # Skip overly broad tokens (e.g., parsha names) for merge-candidate generation,
-            # though exact canonical matches still pair via title_stems.
-            pass
+            # Skip overly broad tokens (e.g., parsha names) to avoid quadratic blowup;
+            # exact normalized-title matches are already paired via by_norm_title above.
+            continue
         for pos_i in range(len(idxs)):
             a = idxs[pos_i]
             for pos_j in range(pos_i + 1, len(idxs)):
@@ -377,8 +398,7 @@ def cluster_topics(
             else:
                 rejected_outliers.append(idx)
         final_groups.append(sorted(kept_grp))
-        for out_i in sorted(rejected_outliers):
-            final_groups.append([out_i])
+        final_groups.extend([out_i] for out_i in sorted(rejected_outliers))
 
     # Assemble clustered topic objects
     use_existing_ids = preserve_ids and all(re.match(r"^[a-z0-9-]+$", r["topic_id"]) for r in records)
@@ -472,6 +492,16 @@ def cluster_topics(
         for occ in cl["occurrences"]:
             mid_to_cidxs[occ["maamar_id"]].append(c_i)
 
+    base_sim_cache: dict[tuple[int, int], float] = {}
+    for c_i in range(len(clusters)):
+        v_a = cluster_vecs[c_i]
+        sig_a = cluster_sigs[c_i]
+        for o_i in range(c_i + 1, len(clusters)):
+            v_b = cluster_vecs[o_i]
+            ecos = _cosine_dot(v_a, v_b) if (v_a is not None and v_b is not None) else None
+            base_sim, _ = topic_similarity(sig_a, cluster_sigs[o_i], embed_cos=ecos, config=config)
+            base_sim_cache[(c_i, o_i)] = base_sim
+
     for c_i, cl in enumerate(clusters):
         co_scores: Counter[int] = Counter()
         for occ in cl["occurrences"]:
@@ -479,14 +509,11 @@ def cluster_topics(
                 if other_i != c_i:
                     co_scores[other_i] += 1
         scored_rels: list[tuple[float, str]] = []
-        v_a = cluster_vecs[c_i]
-        sig_a = cluster_sigs[c_i]
         for o_i, o_cl in enumerate(clusters):
             if o_i == c_i:
                 continue
-            v_b = cluster_vecs[o_i]
-            ecos = _cosine_dot(v_a, v_b) if (v_a is not None and v_b is not None) else None
-            base_sim, _ = topic_similarity(sig_a, cluster_sigs[o_i], embed_cos=ecos, config=config)
+            pair_k = (c_i, o_i) if c_i < o_i else (o_i, c_i)
+            base_sim = base_sim_cache[pair_k]
             co_boost = config.related_cooccur_weight * min(1.0, co_scores[o_i] / 2.0)
             tot = base_sim + co_boost
             if cl["facet_id"] == o_cl["facet_id"] and tot > 0:
@@ -589,7 +616,7 @@ def expand_sefaria_topics_for_refs(
         t_ph = ",".join("?" for _ in seeds)
         try:
             rel_rows = con.execute(
-                f"SELECT to_topic FROM topic_graph WHERE from_topic IN ({t_ph}) ORDER BY CAST(link_type AS REAL) DESC LIMIT ?",
+                f"SELECT to_topic FROM topic_graph WHERE from_topic IN ({t_ph}) ORDER BY to_topic ASC LIMIT ?",
                 tuple(seeds) + (max_expanded_topics - len(topics),),
             ).fetchall()
             for (rt,) in rel_rows:

@@ -27,7 +27,7 @@ class TestSmlibCatalog(unittest.TestCase):
 
         for sef_key, (sec_id, vol_id, stype, order, title_he, aliases) in catalog.NODE_CATALOG.items():
             self.assertIn(vol_id, catalog.VOLUME_META, f"Unknown volume_id {vol_id} on {sef_key}")
-            self.assertIn(stype, {"parsha", "chag", "shabbat_meyuchedet"})
+            self.assertIn(stype, {"parsha", "chag", "shabbos_meyuchad"})
             self.assertGreaterEqual(order, 0)
             self.assertTrue(title_he.strip())
             self.assertIsInstance(aliases, list)

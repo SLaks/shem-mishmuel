@@ -75,11 +75,14 @@ def enforce_canary_gate(
     false_accepts: int,
     *,
     max_rate: float = 0.03,
+    min_decoys: int = 0,
     stage: str = "blind",
     log_path: str | os.PathLike[str] | None = None,
 ) -> float:
     """Verify negative Canary Decoy false-acceptance rate is `< max_rate` (or `== 0` if `max_rate == 0`).
 
+    When `min_decoys > 0`, also requires `total_decoys >= min_decoys` so non-empty blind
+    batches cannot silently pass with zero Canary decoys.
     Returns the observed false-acceptance rate `false_accepts / total_decoys` (`0.0` when `total_decoys == 0`).
     """
     gate(
@@ -89,7 +92,8 @@ def enforce_canary_gate(
         and not isinstance(false_accepts, bool)
         and total_decoys >= 0
         and 0 <= false_accepts <= total_decoys
-        and max_rate >= 0.0,
+        and max_rate >= 0.0
+        and min_decoys >= 0,
         stage,
         "invalid_canary_counts",
         f"Invalid Canary counts/threshold: false_accepts={false_accepts}, total_decoys={total_decoys}, max_rate={max_rate}",
@@ -98,6 +102,16 @@ def enforce_canary_gate(
         false_accepts=false_accepts,
         max_rate=max_rate,
     )
+    if min_decoys > 0:
+        gate(
+            total_decoys >= min_decoys,
+            stage,
+            "missing_canary_decoys",
+            f"Canary gate requires >= {min_decoys} decoy(s), found {total_decoys}",
+            log_path=log_path,
+            total_decoys=total_decoys,
+            min_decoys=min_decoys,
+        )
     rate = (false_accepts / total_decoys) if total_decoys > 0 else 0.0
     passed = (false_accepts == 0) if max_rate == 0.0 else (rate < max_rate)
     gate(
@@ -152,29 +166,33 @@ def load_verdicts_deterministic(
     non_retry = sorted((p for p in matched if "retry" not in p.stem.lower()), key=lambda p: p.name)
     retry = sorted((p for p in matched if "retry" in p.stem.lower()), key=lambda p: p.name)
 
-    ordered: list[dict[str, Any]] = []
-    pos_by_id: dict[str, int] = {}
+    by_id: dict[str, dict[str, Any]] = {}
+    unkeyed: list[tuple[int, dict[str, Any]]] = []
+    ordered_raw: list[dict[str, Any]] = []
 
     for vf in non_retry + retry:
         data = json.loads(vf.read_text(encoding="utf-8"))
         rows = _unwrap_verdict_rows(data, vf)
         if not dedupe_by_id:
-            ordered.extend(rows)
+            ordered_raw.extend(rows)
             continue
         for row in rows:
             vid = _extract_item_id(row)
             if vid is None:
-                ordered.append(row)
+                unkeyed.append((len(by_id) + len(unkeyed), row))
                 continue
-            if vid in pos_by_id:
-                # Remove superseded entry and append latest override at current deterministic position
-                old_idx = pos_by_id.pop(vid)
-                ordered.pop(old_idx)
-                pos_by_id = {k: (idx - 1 if idx > old_idx else idx) for k, idx in pos_by_id.items()}
-            pos_by_id[vid] = len(ordered)
-            ordered.append(row)
+            if vid in by_id:
+                del by_id[vid]
+            by_id[vid] = row
 
-    return ordered
+    if not dedupe_by_id:
+        return ordered_raw
+    if not unkeyed:
+        return list(by_id.values())
+    merged = list(by_id.values())
+    for idx, row in unkeyed:
+        merged.insert(min(idx, len(merged)), row)
+    return merged
 
 
 def load_verdicts_map(
