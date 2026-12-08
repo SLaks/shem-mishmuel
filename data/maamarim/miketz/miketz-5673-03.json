@@ -105,6 +105,18 @@
           "phrase_he": "דלא אשתכח בהו פרודא",
           "gloss_he": "שאינו נמצא בהם שום פירוד ומחלוקת"
         }
+      ],
+      "typos": [
+        {
+          "char_start": 251,
+          "char_end": 257,
+          "original_he": "באילון",
+          "suggested_he": "באילין",
+          "kind": "ocr_letter_swap",
+          "note_he": "טעות דפוס בארמית בהחלפת יו״ד בווי״ו בתיבת באילין",
+          "detection_source": "sefaria_berel",
+          "suggested_nikud": "בְּאִילֵּין"
+        }
       ]
     },
     {
@@ -714,7 +726,19 @@
             "step_he": "הבחנה בין פנימיות הכתר שבטהרה לחיצוניותו שבקליפה"
           }
         ]
-      }
+      },
+      "typos": [
+        {
+          "char_start": 469,
+          "char_end": 474,
+          "original_he": "חשובת",
+          "suggested_he": "חשיבות",
+          "kind": "wrong_word_print",
+          "note_he": "שיבוש דפוס בתיבת חשיבות בצמד חשיבות ומעלת",
+          "detection_source": "sefaria_berel",
+          "suggested_nikud": "חֲשִׁיבוּת"
+        }
+      ]
     },
     {
       "seg_index": 7,

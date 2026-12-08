@@ -241,6 +241,26 @@
       ],
       "typos": [
         {
+          "char_start": 441,
+          "char_end": 445,
+          "original_he": "וכמה",
+          "suggested_he": "וכמו",
+          "kind": "ocr_letter_swap",
+          "note_he": "טעות דפוס בתיבת וכמו בהחלפת וי״ו בה״א",
+          "detection_source": "sm_collocation",
+          "suggested_nikud": "וּכְמוֹ"
+        },
+        {
+          "char_start": 650,
+          "char_end": 655,
+          "original_he": "המיאן",
+          "suggested_he": "המיאון",
+          "kind": "missing_or_extra_letter",
+          "note_he": "חסרה אות ויו בתיבת המיאון לפי ההקשר",
+          "detection_source": "corpus_hapax",
+          "suggested_nikud": "הַמֵּיאוּן"
+        },
+        {
           "char_start": 998,
           "char_end": 1009,
           "original_he": "ומגזירותוהם",

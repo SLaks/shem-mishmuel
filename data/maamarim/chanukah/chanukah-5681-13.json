@@ -158,6 +158,16 @@
           "note_he": "השמטת יו״ד בסוף תיבת דרכתי המצוטטת מהפסוק בזכריה",
           "detection_source": "hybrid_verified",
           "suggested_nikud": "דָרַכְתִּי"
+        },
+        {
+          "char_start": 337,
+          "char_end": 342,
+          "original_he": "שפורש",
+          "suggested_he": "שפירש",
+          "kind": "ocr_letter_swap",
+          "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בפועל הפעיל שפירש",
+          "detection_source": "sm_collocation",
+          "suggested_nikud": "שֶׁפֵּירֵשׁ"
         }
       ]
     }

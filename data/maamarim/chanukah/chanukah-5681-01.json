@@ -963,6 +963,16 @@
           "note_he": "נשמטה אות ווי״ו בתיבת התעוררות ונותרה צורה משובשת",
           "detection_source": "sefaria_api_diff",
           "suggested_nikud": "הִתְעוֹרְרוּת"
+        },
+        {
+          "char_start": 867,
+          "char_end": 873,
+          "original_he": "וחביבת",
+          "suggested_he": "וחביבות",
+          "kind": "missing_or_extra_letter",
+          "note_he": "חסרה אות ויו בתיבת וחביבות כפי שנכתב בסמוך",
+          "detection_source": "corpus_hapax",
+          "suggested_nikud": "וַחֲבִיבוּת"
         }
       ]
     }
