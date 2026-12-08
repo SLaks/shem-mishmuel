@@ -40,6 +40,7 @@ import sqlite3
 import sys
 import urllib.parse
 import zipfile
+import zlib
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -297,6 +298,15 @@ JEWISHBOOKS_TITLE_HINTS: dict[str, list[str]] = {
     "אבני נזר (הגדה של פסח)": ["אבני נזר"],
     "אבני נזר (מסורת בית אבא)": ["אבני נזר"],
     "אגלי טל": ["אגלי טל"],
+    'ב"ח, אורח חיים תר״ע': ['ב"ח/אורח חיים', 'ב"ח'],
+    'ב"ח': ['ב"ח/אורח חיים', 'ב"ח'],
+    "דרישה, יורה דעה רס״ה": ["דרישה/יורה דעה", "דרישה"],
+    "דרישה": ["דרישה/יורה דעה", "דרישה"],
+    'ריטב"א על שבת כ״א ע״ב': ['ריטב"א/שבת', 'ריטב"א'],
+    'ריטב"א': ['ריטב"א/שבת', 'ריטב"א'],
+    "רמב\"ם, הלכות חובל ומזיק ז׳:ז׳": ['רמב"ם/חובל ומזיק', 'רמב"ם'],
+    'ספר מצוות גדול (סמ"ג), הלכות חנוכה': ["ספר מצוות גדול/עשין", "ספר מצוות גדול/מצוות עשה", "ספר מצוות גדול"],
+    'ספר מצוות גדול (סמ"ג)': ["ספר מצוות גדול/עשין", "ספר מצוות גדול/מצוות עשה", "ספר מצוות גדול"],
 }
 
 
@@ -445,6 +455,7 @@ _CACHE_MISS = object()
 _CONTENT_TPL_NAMES = frozenset({
     "ממ", "מרכז", "מודגש", "הדגשה", "ציטוט", "שיר", "פיוט", "שורה",
     "בית", "טור", "קטע", "טקסט", "פסוק", "ציטוטון", "מסגרת",
+    'הג"ה', "קטן", "יישור לשמאל", "יישור לימין",
 })
 _CONTENT_TPL_RE = re.compile(
     r"\{\{(?:" + "|".join(_CONTENT_TPL_NAMES) + r")\|([^{}]+)\}\}"
@@ -480,6 +491,19 @@ def _extract_tpl_text_mw(tpl: Any) -> str:
     return "\n".join(parts)
 
 
+def _strip_mediawiki_plaintext_chrome(text: str) -> str:
+    """Strip MediaWiki headings, edit buttons, and Wikisource commentary footers from plain text."""
+    s = html.unescape(text or "").replace("'''", "").replace("''", "")
+    s = re.sub(r"\[\s*עריכה\s*\]", " ", s)
+    s = re.sub(r"(?m)^[ \t]*מפרשים:[^\n]*\|[^\n]*$", " ", s)
+    s = re.sub(r"מפרשים:\s*[^=\n]*\|[^=\n]*(?=\s*==|$)", " ", s)
+    s = re.sub(r"={2,}\s*([^=\n]+?)\s*={2,}", r"\1", s)
+    s = re.sub(r"^=+\s*|\s*=+$", " ", s, flags=re.MULTILINE)
+    s = re.sub(r"={2,}", " ", s)
+    s = re.sub(r"[ \t]+", " ", s)
+    return re.sub(r"\n{3,}", "\n\n", s).strip()
+
+
 def _clean_wikitext_regex_fallback(wt: str) -> str:
     s = wt or ""
     s = re.sub(r"<noinclude>.*?</noinclude>", " ", s, flags=re.DOTALL)
@@ -496,10 +520,7 @@ def _clean_wikitext_regex_fallback(wt: str) -> str:
         s = nxt
     for _ in range(3):
         s = re.sub(r"\{\{[^{}]*\}\}", " ", s)
-    s = html.unescape(s).replace("'''", "").replace("''", "")
-    s = re.sub(r"^=+\s*|\s*=+$", " ", s, flags=re.MULTILINE)
-    s = re.sub(r"[ \t]+", " ", s)
-    return re.sub(r"\n{3,}", "\n\n", s).strip()
+    return _strip_mediawiki_plaintext_chrome(s)
 
 
 def clean_wikitext(wt: str) -> str:
@@ -549,10 +570,7 @@ def clean_wikitext(wt: str) -> str:
                     pass
         s = code.strip_code(normalize=True, collapse=False)
         s = HTML_RE.sub(" ", s)
-        s = html.unescape(s).replace("'''", "").replace("''", "")
-        s = re.sub(r"^=+\s*|\s*=+$", " ", s, flags=re.MULTILINE)
-        s = re.sub(r"[ \t]+", " ", s)
-        return re.sub(r"\n{3,}", "\n\n", s).strip()
+        return _strip_mediawiki_plaintext_chrome(s)
     except Exception as exc:
         SKIPS.add("clean_wikitext_fallback", example=str(exc))
         return _clean_wikitext_regex_fallback(raw)
@@ -858,7 +876,7 @@ def _fetch_wikisource_page(title: str) -> dict[str, Any] | None:
             found = True
             canon_title = pinfo.get("title") or title
             canon_url = pinfo.get("fullurl") or f"https://he.wikisource.org/wiki/{urllib.parse.quote(canon_title.replace(' ', '_'))}"
-            page_text = (pinfo.get("extract") or "").strip()
+            page_text = _strip_mediawiki_plaintext_chrome(pinfo.get("extract") or "")
             break
         page_missing = (not found) and bool(pages) and all(_mw_page_missing(p, i) for p, i in pages.items())
 
@@ -1731,7 +1749,7 @@ def run_fetch_only(items: list[dict[str, Any]]) -> int:
     for seed_w in JEWISHBOOKS_SEED_WORKS:
         if seed_w not in jb_queries_done:
             jb_queries_done.add(seed_w)
-            jb_pages_ok += len(fetch_jewishbooks_work(seed_w, max_pages=500))
+            jb_pages_ok += len(fetch_jewishbooks_work(seed_w, max_pages=1500))
 
     for label in sorted(unique_works):
         l_norm = _norm_for_work_check(label)
@@ -1747,7 +1765,7 @@ def run_fetch_only(items: list[dict[str, Any]]) -> int:
             if t_cand in jb_queries_done:
                 continue
             jb_queries_done.add(t_cand)
-            res_jb = fetch_jewishbooks_work(t_cand, max_pages=250)
+            res_jb = fetch_jewishbooks_work(t_cand, max_pages=1000)
             if res_jb:
                 jb_pages_ok += len(res_jb)
                 found_jb.extend(res_jb)
@@ -2016,14 +2034,23 @@ def index_external_caches_into_sqlite(*, force: bool = False) -> int:
 
     with open_sqlite(DB_PATH) as conn:
         ensure_external_tables(conn)
-        existing_work_chunks: dict[tuple[str, str], tuple[list[str], int]] = {}
+        existing_work_chunks: dict[tuple[str, str], tuple[list[str], int, dict[int, int]]] = {}
         existing_refs: set[str] = set()
         for er, prov, _whe, htxt in conn.execute("SELECT ext_ref, provider, work_he, he_text FROM external_segments").fetchall():
             existing_refs.add(er)
-            ref_stem = er.split(":", 1)[1].rsplit("#", 1)[0] if ":" in er else er.rsplit("#", 1)[0]
-            prev_refs, prev_len = existing_work_chunks.get((prov, ref_stem), ([], 0))
+            body = er.split(":", 1)[1] if ":" in er else er
+            if "#" in body:
+                ref_stem, idx_s = body.rsplit("#", 1)
+                try:
+                    c_idx = int(idx_s)
+                except ValueError:
+                    c_idx = 0
+            else:
+                ref_stem, c_idx = body, 0
+            prev_refs, prev_len, prev_crcs = existing_work_chunks.get((prov, ref_stem), ([], 0, {}))
             prev_refs.append(er)
-            existing_work_chunks[(prov, ref_stem)] = (prev_refs, prev_len + len(htxt or ""))
+            prev_crcs[c_idx] = zlib.crc32((htxt or "").encode("utf-8"))
+            existing_work_chunks[(prov, ref_stem)] = (prev_refs, prev_len + len(htxt or ""), prev_crcs)
         existing_fts = {r[0] for r in conn.execute("SELECT ext_ref FROM external_segments_fts").fetchall()}
 
         rows_seg: list[tuple[Any, ...]] = []
@@ -2046,8 +2073,6 @@ def index_external_caches_into_sqlite(*, force: bool = False) -> int:
             clean_title = re.sub(r"\(\s*\)", "", clean_title)
             clean_title = re.sub(r"\s+", " ", clean_title).strip() or title
             chunks = _chunk_external_text(text)
-            if not chunks:
-                return
             uid_key = doc_uid or url or title
             reg_key = (ref_prefix, clean_title)
             prev_uid = assigned_ref_titles.get(reg_key)
@@ -2063,13 +2088,22 @@ def index_external_caches_into_sqlite(*, force: bool = False) -> int:
             total_new_len = sum(len(c) for c in chunks)
             prev_info = existing_work_chunks.get((provider, ref_title))
             if prev_info and refresh_existing:
-                prev_refs, prev_len = prev_info
-                if len(prev_refs) != len(chunks) or abs(prev_len - total_new_len) > 20:
+                prev_refs, prev_len, prev_crcs = prev_info
+                changed = len(prev_refs) != len(chunks)
+                if not changed:
+                    if force:
+                        new_crcs = {i: zlib.crc32(c.encode("utf-8")) for i, c in enumerate(chunks, 1)}
+                        changed = prev_crcs != new_crcs
+                    else:
+                        changed = abs(prev_len - total_new_len) > 20
+                if changed:
                     stale_refs_to_delete.extend(prev_refs)
                     for pr_ref in prev_refs:
                         existing_refs.discard(pr_ref)
                         existing_fts.discard(pr_ref)
                     existing_work_chunks.pop((provider, ref_title), None)
+            if not chunks:
+                return
             for idx, chunk_txt in enumerate(chunks, 1):
                 ext_ref = f"{ref_prefix}:{ref_title}#{idx}"
                 if ext_ref in existing_refs:
@@ -2099,7 +2133,7 @@ def index_external_caches_into_sqlite(*, force: bool = False) -> int:
                         doc.get("url", "https://he.wikisource.org"),
                         doc["text"],
                         doc_uid=pf.name,
-                        refresh_existing=(int(doc.get("clean_v") or 0) >= 2),
+                        refresh_existing=True if force else (int(doc.get("clean_v") or 0) >= 2),
                     )
 
         if JEWISHBOOKS_DIR.exists():
@@ -2118,6 +2152,7 @@ def index_external_caches_into_sqlite(*, force: bool = False) -> int:
                         doc["text"],
                         cat="acharonim_chassidus" if "אבני נזר" in doc["title"] or "אגלי טל" in doc["title"] else "rishonim",
                         doc_uid=pf.name,
+                        refresh_existing=force,
                     )
 
         if DICTA_DIR.exists():
@@ -3394,7 +3429,7 @@ def main() -> int:
         targets = list(dict.fromkeys(list(JEWISHBOOKS_SEED_WORKS) + [w.strip() for w in args.jewishbooks_work if w.strip()]))
         total_pages = 0
         for work in targets:
-            pages = fetch_jewishbooks_work(work, max_pages=600)
+            pages = fetch_jewishbooks_work(work, max_pages=1500)
             total_pages += len(pages)
             print(f"[JewishBooks Wiki] '{work}': cached/fetched {len(pages)} page(s).")
         print(f"[JewishBooks Wiki] Total pages ready: {total_pages}.")

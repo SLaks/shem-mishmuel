@@ -705,6 +705,113 @@ class TestClusteringBatchingAndRequiredRunDir(unittest.TestCase):
         self.assertTrue(res["resolved"])
         self.assertEqual(res["sefaria_ref"], "Sefat Emet, Genesis, For Chanuka 1:1")
 
+    def test_clean_wikitext_strips_headings_edit_footer_and_jb_templates(self) -> None:
+        raw = (
+            "זהב זה אברהם. {{הג\"ה| {{קטן| דברי הרב }} }}\n"
+            "{{יישור לשמאל|הד\"ו}}\n"
+            "מפרשים: יפה תואר | מהרז\"ו | מתנות כהונה\n"
+            "== פרשה נ ==\n"
+            "א. [ עריכה ] שמות רבה"
+        )
+        cleaned = esr.clean_wikitext(raw)
+        self.assertIn("דברי הרב", cleaned)
+        self.assertIn('הד"ו', cleaned)
+        self.assertIn("פרשה נ", cleaned)
+        self.assertNotIn("==", cleaned)
+        self.assertNotIn("{{", cleaned)
+        self.assertNotIn("[ עריכה ]", cleaned)
+        self.assertNotIn("מהרז\"ו", cleaned)
+
+        # Also verifies MediaWiki explaintext=1 extracts get chrome-stripped in _fetch_wikisource_page
+        with tempfile.TemporaryDirectory() as tmp:
+            wiki_dir = Path(tmp) / "wikisource"
+            extract_body = (
+                "זהב זה אברהם " * 25
+                + "\nמפרשים: יפה תואר | מהרז\"ו | רש\"י\n\n== פרשה נ ==\nא. [ עריכה ] שמות רבה"
+            )
+            api_resp = (
+                200,
+                {
+                    "query": {
+                        "pages": {
+                            "123": {
+                                "pageid": 123,
+                                "title": "מדרש לדוגמא",
+                                "fullurl": "https://he.wikisource.org/wiki/test",
+                                "extract": extract_body,
+                            }
+                        }
+                    }
+                },
+            )
+            with (
+                mock.patch.object(esr, "WIKI_DIR", wiki_dir),
+                mock.patch.object(esr, "http_get_json_or_text", return_value=api_resp),
+            ):
+                fetched = esr._fetch_wikisource_page("מדרש לדוגמא")
+            self.assertIsNotNone(fetched)
+            assert fetched is not None
+            self.assertNotIn("==", fetched["text"])
+            self.assertNotIn("[ עריכה ]", fetched["text"])
+            self.assertNotIn("מהרז\"ו", fetched["text"])
+
+    def test_index_external_caches_force_refreshes_small_markup_edits(self) -> None:
+        from smlib.io import open_sqlite
+
+        with tempfile.TemporaryDirectory() as tmp:
+            troot = Path(tmp)
+            db_p = troot / "sefaria.sqlite"
+            ext_dir = troot / "external_sources"
+            wiki_dir = ext_dir / "wikisource_he"
+            jb_dir = ext_dir / "jewishbooks"
+            wiki_dir.mkdir(parents=True, exist_ok=True)
+            jb_dir.mkdir(parents=True, exist_ok=True)
+
+            dirty_txt = "== פרק == זהב זה אברהם ונס חנוכה מאיר לעולם כולו בימים ההם בזמן הזה"
+            clean_txt = "פרק זהב זה אברהם ונס חנוכה מאיר לעולם כולו בימים ההם בזמן הזה"
+            self.assertLessEqual(abs(len(dirty_txt) - len(clean_txt)), 20)
+
+            wiki_file = wiki_dir / "page_sample.json"
+            wiki_file.write_text(
+                json.dumps({"title": "מדרש לדוגמא", "url": "https://he.wikisource.org/wiki/x", "text": dirty_txt, "clean_v": 2}, ensure_ascii=False),
+                encoding="utf-8",
+            )
+            empty_dir = troot / "none"
+            patches = [
+                mock.patch.object(esr, "DB_PATH", db_p),
+                mock.patch.object(esr, "EXT_CACHE_DIR", ext_dir),
+                mock.patch.object(esr, "WIKI_DIR", wiki_dir),
+                mock.patch.object(esr, "JEWISHBOOKS_DIR", jb_dir),
+                mock.patch.object(esr, "DICTA_DIR", empty_dir),
+                mock.patch.object(esr, "OTZARIA_DIR", empty_dir),
+                mock.patch.object(esr, "BENYEHUDA_DIR", empty_dir),
+                mock.patch.object(esr, "OPENSIDDUR_DIR", empty_dir),
+                mock.patch.object(esr, "CHABADLIB_DIR", empty_dir),
+                mock.patch.object(esr, "DAAT_DIR", empty_dir),
+                mock.patch.object(esr, "TASHMA_DIR", empty_dir),
+                mock.patch.object(esr, "CATALOGS_DIR", empty_dir),
+                mock.patch.object(esr.ftr, "CITED_REFS_DIR", empty_dir),
+            ]
+            with open_sqlite(db_p) as con:
+                ftr.ensure_db_schema(con)
+            with patches[0], patches[1], patches[2], patches[3], patches[4], patches[5], patches[6], patches[7], patches[8], patches[9], patches[10], patches[11], patches[12]:
+                esr.index_external_caches_into_sqlite(force=True)
+                wiki_file.write_text(
+                    json.dumps({"title": "מדרש לדוגמא", "url": "https://he.wikisource.org/wiki/x", "text": clean_txt, "clean_v": 2}, ensure_ascii=False),
+                    encoding="utf-8",
+                )
+                esr.index_external_caches_into_sqlite(force=True)
+
+            with open_sqlite(db_p, readonly=True) as con:
+                row = con.execute("SELECT he_text FROM external_segments WHERE ext_ref='Wikisource:מדרש לדוגמא#1'").fetchone()
+                fts_row = con.execute("SELECT he_consonants FROM external_segments_fts WHERE ext_ref='Wikisource:מדרש לדוגמא#1'").fetchone()
+            self.assertIsNotNone(row)
+            if row is None or fts_row is None:
+                self.fail("Expected external_segments and external_segments_fts rows")
+            self.assertEqual(row[0], clean_txt)
+            self.assertNotIn("==", row[0])
+            self.assertIn("פרק זהב", fts_row[0])
+
 
 if __name__ == "__main__":
     unittest.main()
