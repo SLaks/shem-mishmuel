@@ -16,12 +16,13 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, TypeGuard
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import citation_zone_matcher as czm  # noqa: E402
 import gloss_filter as gf  # noqa: E402
 import nikud_aligner as na  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
@@ -62,7 +63,7 @@ def _word_count(text: Any) -> int:
     return len(str(text or "").strip().split())
 
 
-def _is_int(val: Any) -> bool:
+def _is_int(val: Any) -> TypeGuard[int]:
     return isinstance(val, int) and not isinstance(val, bool)
 
 
@@ -152,10 +153,41 @@ def validate_split(in_items: list[Any], out_items: list[Any]) -> tuple[int, list
     return len(exp_by_k), errors, warnings
 
 
+def _validate_claim_he(
+    val: Any,
+    bid: str,
+    field_label: str,
+    errors: list[str],
+    warnings: list[str],
+    *,
+    max_len: int | None = None,
+    warn_range: tuple[int, int] | None = None,
+) -> None:
+    s = str(val or "").strip()
+    if not _is_valid_unpointed_he(s, min_len=8, max_len=max_len):
+        errors.append(f"[{bid}] Invalid, short, pointed, or ASCII {field_label}")
+    elif warn_range is not None:
+        wc = _word_count(s)
+        lo, hi = warn_range
+        if not (lo <= wc <= hi):
+            warnings.append(f"[{bid}] {field_label} is {wc} words (target {lo}-{hi})")
+
+
+def _has_forbidden_nikud_marks(pointed: str, base_he: str) -> str | None:
+    new_meta = set(na.CANTILLATION_AND_META_RE.findall(pointed)) - set(na.CANTILLATION_AND_META_RE.findall(base_he))
+    if new_meta:
+        codes = ", ".join(f"U+{ord(ch):04X}" for ch in sorted(new_meta))
+        return f"Stray cantillation/meta mark(s): {codes}"
+    if _has_double_vowel_mark(pointed):
+        return "Multiple vowel marks on single consonant"
+    return None
+
+
 def _reconstruct_option_c_seg_texts(seg_in: dict[str, Any]) -> tuple[list[str], int | None]:
     """Return `(candidate_raw_forms, token_count_if_toks)` for verbatim gloss checks."""
     if isinstance(seg_in.get("txt"), str):
-        return [seg_in["txt"]], None
+        txt = seg_in["txt"]
+        return [txt], len(czm.tokenize_raw(txt))
     if isinstance(seg_in.get("subs"), list):
         sub_parts = [str(sub[1]) for sub in seg_in["subs"] if isinstance(sub, list) and len(sub) >= 2]
         forms = list(sub_parts)
@@ -187,9 +219,7 @@ def validate_option_c(in_items: list[Any], out_items: list[Any]) -> tuple[int, l
         if not out:
             continue
 
-        for fk in FORBIDDEN_BIUR_KEYS:
-            if fk in out:
-                errors.append(f"[{mid}] Forbidden legacy field '{fk}' at top level")
+        errors.extend(f"[{mid}] Forbidden legacy field '{fk}' at top level" for fk in FORBIDDEN_BIUR_KEYS if fk in out)
 
         mode = src.get("mode", "full")
         if mode == "full":
@@ -218,7 +248,25 @@ def validate_option_c(in_items: list[Any], out_items: list[Any]) -> tuple[int, l
                 if not _is_valid_unpointed_he(avd, min_len=15, max_len=None):
                     errors.append(f"[{mid}] Invalid or short mavo.avodah (< 15 chars, nikud, or ASCII)")
                 body_count = sum(1 for s in src.get("segs", []) if not s.get("hdr_only"))
-                if body_count >= 2 and (not isinstance(k_list, list) or not k_list):
+                if k_list is not None:
+                    if not isinstance(k_list, list):
+                        errors.append(f"[{mid}] mavo.k must be a list")
+                    else:
+                        if body_count >= 2 and not k_list:
+                            errors.append(f"[{mid}] Missing non-empty mavo.k (kushyos) on multi-segment maamar")
+                        for ki, kitem in enumerate(k_list):
+                            if not isinstance(kitem, dict):
+                                errors.append(f"[{mid}] mavo.k[{ki}] must be an object")
+                                break
+                            kq = (kitem.get("q") or kitem.get("question_he") or "").strip()
+                            if not _is_valid_unpointed_he(kq, min_len=6, max_len=None):
+                                errors.append(f"[{mid}] Invalid/short/pointed mavo.k[{ki}].q")
+                                break
+                            klbl = kitem.get("lbl") or kitem.get("label_he")
+                            if klbl is not None and str(klbl).strip() and not _is_valid_unpointed_he(str(klbl), min_len=2, max_len=120):
+                                errors.append(f"[{mid}] Invalid/pointed mavo.k[{ki}].lbl")
+                                break
+                elif body_count >= 2:
                     errors.append(f"[{mid}] Missing non-empty mavo.k (kushyos) on multi-segment maamar")
 
             tops = out.get("tops") if "tops" in out else out.get("topics")
@@ -235,13 +283,15 @@ def validate_option_c(in_items: list[Any], out_items: list[Any]) -> tuple[int, l
                         break
 
             c_pars = src.get("c_pars") or []
-            if c_pars:
-                allowed_cids = {str(p.get("cid")) for p in c_pars if p.get("cid")}
-                allowed_srefs = {str(p.get("sref")) for p in c_pars if p.get("sref")}
-                pars_out = out.get("pars") if "pars" in out else out.get("selected_parallels", [])
+            allowed_cids = {str(p.get("cid")) for p in c_pars if p.get("cid")}
+            allowed_srefs = {str(p.get("sref")) for p in c_pars if p.get("sref")}
+            pars_out = out.get("pars") if "pars" in out else out.get("selected_parallels")
+            if pars_out is not None or c_pars:
                 if not isinstance(pars_out, list):
                     errors.append(f"[{mid}] 'pars' must be a list")
                 else:
+                    seen_p_cids: set[str] = set()
+                    seen_p_srefs: set[str] = set()
                     for pi, sp in enumerate(pars_out):
                         if not isinstance(sp, dict):
                             errors.append(f"[{mid}] pars[{pi}] must be an object")
@@ -250,6 +300,14 @@ def validate_option_c(in_items: list[Any], out_items: list[Any]) -> tuple[int, l
                         sref = str(sp.get("sref") or sp.get("sefaria_ref") or "")
                         if (not cid and not sref) or (cid and cid not in allowed_cids) or (sref and sref not in allowed_srefs):
                             errors.append(f"[{mid}] Hallucinated parallel ref/cid in pars[{pi}]: cid={cid!r}, sref={sref!r}")
+                        if cid:
+                            if cid in seen_p_cids:
+                                errors.append(f"[{mid}] Duplicate parallel cid {cid!r} in pars[{pi}]")
+                            seen_p_cids.add(cid)
+                        if sref:
+                            if sref in seen_p_srefs:
+                                errors.append(f"[{mid}] Duplicate parallel sref {sref!r} in pars[{pi}]")
+                            seen_p_srefs.add(sref)
                         tier = sp.get("tier", "iyun")
                         if tier not in ("iyun", "ayen_od"):
                             errors.append(f"[{mid}] Invalid parallel tier {tier!r} in pars[{pi}]")
@@ -272,12 +330,22 @@ def validate_option_c(in_items: list[Any], out_items: list[Any]) -> tuple[int, l
         if not isinstance(segs_out, list):
             errors.append(f"[{mid}] Missing 'segs' list")
             continue
-        by_s = {}
+        by_s: dict[int, dict[str, Any]] = {}
         for x in segs_out:
-            if isinstance(x, dict) and (x.get("s") is not None or x.get("seg_index") is not None):
-                s_key = int(x.get("s") if x.get("s") is not None else x.get("seg_index"))
-                by_s[s_key] = x
+            if not isinstance(x, dict):
+                errors.append(f"[{mid}] Each segment entry must be an object")
+                continue
+            s_raw = x.get("s") if "s" in x else x.get("seg_index")
+            if not _is_int(s_raw):
+                errors.append(f"[{mid}] Segment entry missing integer 's': {s_raw!r}")
+                continue
+            s_key = int(s_raw)
+            if s_key in by_s:
+                errors.append(f"[{mid}] Duplicate segment s={s_key}")
+                continue
+            by_s[s_key] = x
         seen_gl_keys: set[str] = set()
+        rt_cache_by_form: dict[str, list[dict[str, Any]]] = {}
 
         for seg_in in src.get("segs", []):
             s_i = int(seg_in["s"])
@@ -289,9 +357,7 @@ def validate_option_c(in_items: list[Any], out_items: list[Any]) -> tuple[int, l
                 errors.append(f"[{mid}:seg{s_i}] Missing segment in output")
                 continue
 
-            for fk in FORBIDDEN_BIUR_KEYS:
-                if fk in seg_out:
-                    errors.append(f"[{mid}:seg{s_i}] Forbidden legacy field '{fk}'")
+            errors.extend(f"[{mid}:seg{s_i}] Forbidden legacy field '{fk}'" for fk in FORBIDDEN_BIUR_KEYS if fk in seg_out)
 
             if mode == "full":
                 role = seg_out.get("r") or seg_out.get("discourse_role")
@@ -340,6 +406,7 @@ def validate_option_c(in_items: list[Any], out_items: list[Any]) -> tuple[int, l
                 if not isinstance(gl_list, list) or len(gl_list) > 4:
                     errors.append(f"[{mid}:seg{s_i}] gl must be a list of <= 4 glosses")
                 else:
+                    seen_gl_spans_seg: list[tuple[int, int]] = []
                     for gi, git in enumerate(gl_list):
                         if isinstance(git, list) and len(git) >= 2:
                             ph, gtxt = str(git[0]), str(git[1])
@@ -357,12 +424,19 @@ def validate_option_c(in_items: list[Any], out_items: list[Any]) -> tuple[int, l
                             if rf_match is not None:
                                 gs_pos = rf_match.find(ph)
                                 ge_pos = gs_pos + len(ph)
-                                rt_spans = rtr.extract_rashei_tevos(rf_match, contextual_overrides={})
+                                if rf_match not in rt_cache_by_form:
+                                    rt_cache_by_form[rf_match] = rtr.extract_rashei_tevos(rf_match, contextual_overrides={})
+                                rt_spans = rt_cache_by_form[rf_match]
                                 gl_reasons = gf.check_gloss_quality(rf_match, gs_pos, ge_pos, ph, gtxt, rt_spans)
                                 if gl_reasons:
                                     errors.append(
                                         f"[{mid}:seg{s_i}] gl[{gi}] mirrors/overlaps rashei_tevos ({', '.join(gl_reasons)}): {ph!r}"
                                     )
+                                if any(not (ge_pos <= os_p or gs_pos >= oe_p) for os_p, oe_p in seen_gl_spans_seg):
+                                    errors.append(
+                                        f"[{mid}:seg{s_i}] gl[{gi}] phrase span [{gs_pos}:{ge_pos}] overlaps earlier gloss in segment"
+                                    )
+                                seen_gl_spans_seg.append((gs_pos, ge_pos))
                             pkey = gf.normalize_gloss_phrase_key(ph)
                             if pkey and pkey in seen_gl_keys:
                                 errors.append(
@@ -443,9 +517,7 @@ def validate_parallel_blind(in_items: list[Any], out_items: list[Any]) -> tuple[
         if not isinstance(entry, dict):
             continue
         if isinstance(entry.get("items"), list):
-            for sub in entry["items"]:
-                if isinstance(sub, dict) and sub.get("id"):
-                    exp_ids.append(str(sub["id"]))
+            exp_ids.extend(str(sub["id"]) for sub in entry["items"] if isinstance(sub, dict) and sub.get("id"))
         elif entry.get("id"):
             exp_ids.append(str(entry["id"]))
 
@@ -508,13 +580,9 @@ def validate_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int, list
         v = out_by_id.get(bid)
         if not v:
             continue
-        src_c = (v.get("src_claim") or v.get("independent_source_claim_he") or "").strip()
-        tgt_c = (v.get("tgt_claim") or v.get("independent_target_claim_he") or "").strip()
+        _validate_claim_he(v.get("src_claim") or v.get("independent_source_claim_he"), bid, "src_claim", errors, warnings)
+        _validate_claim_he(v.get("tgt_claim") or v.get("independent_target_claim_he"), bid, "tgt_claim", errors, warnings)
         verd = v.get("v") or v.get("verdict") or ""
-        if len(src_c) < 8 or ASCII_ALPHA_RE.search(src_c):
-            errors.append(f"[{bid}] Blank/short/ASCII src_claim")
-        if len(tgt_c) < 8 or ASCII_ALPHA_RE.search(tgt_c):
-            errors.append(f"[{bid}] Blank/short/ASCII tgt_claim")
         if cls in ("cit", "citation"):
             if verd not in ("accepted", "accepted_with_girsa_note", "marked_unconfirmed", "rejected"):
                 errors.append(f"[{bid}] Invalid citation verdict {verd!r}")
@@ -527,6 +595,20 @@ def validate_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int, list
             has_dict = isinstance(sc_dict, dict) and _is_int(sc_dict.get("total"))
             if not (has_arr or has_dict):
                 errors.append(f"[{bid}] Missing parallel scores ('sc' [3 ints] or 'scores.total')")
+            elif has_arr:
+                sa, cd, pv = sc_arr
+                if not (0 <= sa <= 2 and 0 <= cd <= 5 and 0 <= pv <= 3):
+                    errors.append(f"[{bid}] Parallel sc out of bounds (sa 0..2, cd 0..5, pv 0..3): {sc_arr!r}")
+            elif isinstance(sc_dict, dict):
+                tot = sc_dict.get("total")
+                if not (0 <= tot <= 10):
+                    errors.append(f"[{bid}] scores.total out of bounds (0..10): {tot!r}")
+                elif all(k in sc_dict for k in ("shared_anchor", "conceptual_depth", "pedagogical_value")):
+                    sa, cd, pv = sc_dict["shared_anchor"], sc_dict["conceptual_depth"], sc_dict["pedagogical_value"]
+                    if not all(_is_int(x) for x in (sa, cd, pv)):
+                        errors.append(f"[{bid}] Score components must be ints: {sc_dict!r}")
+                    elif not (0 <= sa <= 2 and 0 <= cd <= 5 and 0 <= pv <= 3) or tot != sa + cd + pv:
+                        errors.append(f"[{bid}] Invalid score components or sum mismatch: {sc_dict!r}")
 
     return len(exp_cls), errors, warnings
 
@@ -550,7 +632,7 @@ def validate_vague_author(in_items: list[Any], out_items: list[Any]) -> tuple[in
             allowed_refs = {str(c.get("sefaria_ref")) for c in src.get("candidates", []) if c.get("sefaria_ref")}
             if not sel:
                 errors.append(f"[{vid}] Missing selected_sefaria_ref")
-            elif allowed_refs and sel not in allowed_refs:
+            elif sel not in allowed_refs:
                 errors.append(f"[{vid}] selected_sefaria_ref {sel!r} not in input candidates")
             note = str(dec.get("attribution_note_he") or "").strip()
             if len(note) < 8 or ASCII_ALPHA_RE.search(note):
@@ -576,13 +658,9 @@ def validate_vague_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int
         v = out_by_id.get(bid)
         if not v:
             continue
-        src_c = str(v.get("independent_source_claim_he") or v.get("src_claim") or "").strip()
-        tgt_c = str(v.get("independent_target_claim_he") or v.get("tgt_claim") or "").strip()
+        _validate_claim_he(v.get("independent_source_claim_he") or v.get("src_claim"), bid, "independent_source_claim_he", errors, warnings)
+        _validate_claim_he(v.get("independent_target_claim_he") or v.get("tgt_claim"), bid, "independent_target_claim_he", errors, warnings)
         verd = v.get("verdict") or v.get("v") or ""
-        if len(src_c) < 8 or ASCII_ALPHA_RE.search(src_c):
-            errors.append(f"[{bid}] Blank/short/ASCII independent_source_claim_he")
-        if len(tgt_c) < 8 or ASCII_ALPHA_RE.search(tgt_c):
-            errors.append(f"[{bid}] Blank/short/ASCII independent_target_claim_he")
         if verd not in ("accepted", "accepted_with_girsa_note", "marked_unconfirmed", "rejected"):
             errors.append(f"[{bid}] Invalid verdict {verd!r}")
 
@@ -615,7 +693,7 @@ def validate_cue_author(in_items: list[Any], out_items: list[Any]) -> tuple[int,
             allowed_refs = {str(c.get("sefaria_ref")) for c in src.get("candidates", []) if c.get("sefaria_ref")}
             if not sel:
                 errors.append(f"[{cid}] Missing selected_sefaria_ref")
-            elif allowed_refs and sel not in allowed_refs:
+            elif sel not in allowed_refs:
                 errors.append(f"[{cid}] selected_sefaria_ref {sel!r} not in input candidates")
         elif res == "external_print":
             ext_t = str(dec.get("external_title_he") or "").strip()
@@ -635,13 +713,9 @@ def validate_cue_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int, 
         v = out_by_id.get(bid)
         if not v:
             continue
-        src_c = str(v.get("independent_source_claim_he") or v.get("src_claim") or v.get("src_claim_he") or "").strip()
-        tgt_c = str(v.get("independent_target_claim_he") or v.get("tgt_claim") or v.get("tgt_claim_he") or "").strip()
+        _validate_claim_he(v.get("independent_source_claim_he") or v.get("src_claim") or v.get("src_claim_he"), bid, "independent_source_claim_he", errors, warnings)
+        _validate_claim_he(v.get("independent_target_claim_he") or v.get("tgt_claim") or v.get("tgt_claim_he"), bid, "independent_target_claim_he", errors, warnings)
         verd = v.get("verdict") or v.get("v") or ""
-        if len(src_c) < 8 or ASCII_ALPHA_RE.search(src_c):
-            errors.append(f"[{bid}] Blank/short/ASCII independent_source_claim_he")
-        if len(tgt_c) < 8 or ASCII_ALPHA_RE.search(tgt_c):
-            errors.append(f"[{bid}] Blank/short/ASCII independent_target_claim_he")
         if verd not in ("accepted", "accepted_with_girsa_note", "marked_unconfirmed", "rejected"):
             errors.append(f"[{bid}] Invalid verdict {verd!r}")
 
@@ -658,13 +732,9 @@ def validate_selfref_blind(in_items: list[Any], out_items: list[Any]) -> tuple[i
         v = out_by_id.get(bid)
         if not v:
             continue
-        src_c = str(v.get("src_claim_he") or v.get("src_claim") or v.get("independent_source_claim_he") or "").strip()
-        tgt_c = str(v.get("tgt_claim_he") or v.get("tgt_claim") or v.get("independent_target_claim_he") or "").strip()
+        _validate_claim_he(v.get("src_claim_he") or v.get("src_claim") or v.get("independent_source_claim_he"), bid, "src_claim_he", errors, warnings)
+        _validate_claim_he(v.get("tgt_claim_he") or v.get("tgt_claim") or v.get("independent_target_claim_he"), bid, "tgt_claim_he", errors, warnings)
         verd = v.get("verdict") or v.get("v") or ""
-        if len(src_c) < 8 or ASCII_ALPHA_RE.search(src_c):
-            errors.append(f"[{bid}] Blank/short/ASCII src_claim_he")
-        if len(tgt_c) < 8 or ASCII_ALPHA_RE.search(tgt_c):
-            errors.append(f"[{bid}] Blank/short/ASCII tgt_claim_he")
         if verd not in ("accepted", "rejected"):
             errors.append(f"[{bid}] Invalid verdict {verd!r} (must be accepted|rejected)")
 
@@ -857,9 +927,11 @@ def validate_unresolved_blind(in_items: list[Any], out_items: list[Any]) -> tupl
         if not isinstance(env, dict):
             continue
         if isinstance(env.get("items"), list):
-            for sub in env["items"]:
-                if isinstance(sub, dict) and (sub.get("bid") or sub.get("blind_id")):
-                    exp_ids.append(str(sub.get("bid") or sub.get("blind_id")))
+            exp_ids.extend(
+                str(sub.get("bid") or sub.get("blind_id"))
+                for sub in env["items"]
+                if isinstance(sub, dict) and (sub.get("bid") or sub.get("blind_id"))
+            )
         elif env.get("bid") or env.get("blind_id"):
             exp_ids.append(str(env.get("bid") or env.get("blind_id")))
 
@@ -946,8 +1018,8 @@ def validate_typo_triage(in_items: list[Any], out_items: list[Any]) -> tuple[int
                     errors.append(f"[{tid}] ASCII leaked into suggested_nikud: {snk!r}")
                 elif sugg_he and strip_diacritics(snk) != strip_diacritics(sugg_he):
                     errors.append(f"[{tid}] suggested_nikud {snk!r} drifted consonantally from suggested_he {sugg_he!r}")
-                elif _has_double_vowel_mark(snk):
-                    errors.append(f"[{tid}] Multiple vowel marks on single consonant in suggested_nikud: {snk!r}")
+                elif (nk_err := _has_forbidden_nikud_marks(snk, sugg_he or orig_he)) is not None:
+                    errors.append(f"[{tid}] suggested_nikud: {nk_err}: {snk!r}")
         elif decision == "nikud_only":
             fixed_nk = str(ans.get("fixed_nikud") or "").strip()
             cur_nk = str(src.get("current_nikud") or "").strip()
@@ -957,8 +1029,8 @@ def validate_typo_triage(in_items: list[Any], out_items: list[Any]) -> tuple[int
                 errors.append(f"[{tid}] fixed_nikud {fixed_nk!r} drifted consonantally from original_he {orig_he!r}")
             elif fixed_nk == cur_nk:
                 errors.append(f"[{tid}] fixed_nikud {fixed_nk!r} is identical to current_nikud")
-            elif _has_double_vowel_mark(fixed_nk):
-                errors.append(f"[{tid}] Multiple vowel marks on single consonant in fixed_nikud: {fixed_nk!r}")
+            elif (nk_err := _has_forbidden_nikud_marks(fixed_nk, orig_he)) is not None:
+                errors.append(f"[{tid}] fixed_nikud: {nk_err}: {fixed_nk!r}")
             note_he = ans.get("note_he")
             if note_he is not None and str(note_he).strip() and not _is_valid_unpointed_he(str(note_he), min_len=4, max_len=160):
                 errors.append(f"[{tid}] Invalid/pointed/ASCII note_he in nikud_only: {note_he!r}")

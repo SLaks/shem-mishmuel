@@ -94,36 +94,47 @@ async def _execute_wave() -> None:
     for idx, bpath in enumerate(batch_files, 1):
         opath = map_batch_to_out_file(bpath, out_dir, out_prefix, strip_prefix=strip_prefix)
         if skip_existing and opath.exists() and opath.stat().st_size > 2:
-            skipped += 1
-            continue
+            try:
+                json.loads(opath.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                pass
+            else:
+                skipped += 1
+                continue
         pending.append((idx, bpath, opath))
 
     phase(f"{stage} ({len(pending)} pending, {skipped} skipped)")
     log(f"[{stage}] Discovered {len(batch_files)} batches; running {len(pending)} across waves of <= {chunk_size} (model={model}, type={type_name}).")
     if not pending:
-        print(json.dumps({"stage": stage, "total": len(batch_files), "skipped": skipped, "completed": 0, "outputs": []}))
+        print(json.dumps({"stage": stage, "total": len(batch_files), "skipped": skipped, "completed": 0, "results": []}))
         return
 
     async def _run_one(item: tuple[int, Path, Path]) -> dict[str, Any]:
         idx, bpath, opath = item
+        opath_posix = opath.as_posix()
         prompt = (
-            prompt_template.replace("{IN_FILE}", str(bpath))
-            .replace("{OUT_FILE}", str(opath))
+            prompt_template.replace("{IN_FILE}", bpath.as_posix())
+            .replace("{OUT_FILE}", opath_posix)
             .replace("{VALIDATE_KIND}", validate_kind)
         )
         prompt += (
-            f"\n\nWhen `{opath}` is written and verified, call `finish` with "
-            f'`{{"out_file": "{opath}", "items": <count>, "status": "ok"}}`.'
+            f"\n\nWhen `{opath_posix}` is written and verified, call `finish` with "
+            f'`{{"out_file": "{opath_posix}", "items": <count>, "status": "ok"}}`.'
         )
-        res = await agent(
-            prompt=prompt,
-            schema=RESULT_SCHEMA,
-            role=f"{stage} {idx:02d}",
-            type_name=type_name,
-            workspace=workspace,
-            model=model,
-        )
-        return dict(res or {"out_file": str(opath), "status": "ok"})
+        try:
+            res = await agent(
+                prompt=prompt,
+                schema=RESULT_SCHEMA,
+                role=f"{stage} {idx:02d}",
+                type_name=type_name,
+                workspace=workspace,
+                model=model,
+            )
+            return dict(res or {"out_file": opath_posix, "status": "ok"})
+        except Exception as exc:
+            err_msg = f"{type(exc).__name__}: {exc}"
+            log(f"[{stage}] Batch {bpath.name} failed: {err_msg}")
+            return {"out_file": opath_posix, "status": "error", "error": err_msg}
 
     chunks = chunk_list(pending, chunk_size)
     chunk_results = await pipeline(chunks, lambda chunk: parallel(chunk, _run_one))

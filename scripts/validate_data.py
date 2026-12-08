@@ -22,6 +22,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from jsonschema import Draft202012Validator, FormatChecker
+
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
@@ -84,7 +86,7 @@ def _validate_excerpt_spans(
     excerpt_text: str,
     loc: str,
     field_name: str,
-    errs: "ValidationErrorList",
+    errs: ValidationErrorList,
 ) -> None:
     if not excerpt_text or any(ord(ch) > 0xFFFF for ch in excerpt_text):
         errs.add(loc, f"{field_name} targets empty or non-BMP excerpt")
@@ -124,15 +126,21 @@ class ValidationErrorList:
         self.errors.append(f"[{loc}] {msg}")
 
 
-def validate_against_schema(
-    instance: Any,
-    schema: dict[str, Any],
-    root_schema: dict[str, Any],
-    path: str,
-    errs: ValidationErrorList,
-) -> None:
+_FORMAT_CHECKER = FormatChecker()
+_VALIDATOR_CACHE: dict[int, tuple[dict[str, Any], Any]] = {}
+_STRICT_CHECKED_IDS: set[int] = set()
+
+
+def _check_strict_schema_dialect(schema: Any, root_schema: dict[str, Any], path: str, visiting: set[int] | None = None) -> None:
     if not isinstance(schema, dict):
         raise ValueError(f"[{path}] Schema node must be a dict, got {type(schema).__name__}")
+
+    if visiting is None:
+        visiting = set()
+    sid = id(schema)
+    if sid in _STRICT_CHECKED_IDS or sid in visiting:
+        return
+    visiting.add(sid)
 
     unknown_kws = set(schema.keys()) - SUPPORTED_SCHEMA_KEYWORDS
     if unknown_kws:
@@ -145,13 +153,14 @@ def validate_against_schema(
                 f"[{path}] Unsupported sibling constraint keyword(s) alongside '$ref': {sorted(sibling_constraints)}"
             )
         ref = schema["$ref"]
-        if not isinstance(ref, str) or not ref.startswith("#/"):
-            errs.add(path, f"Unsupported external $ref: {ref}")
-            return
-        target: Any = root_schema
-        for part in ref[2:].split("/"):
-            target = target[part]
-        validate_against_schema(instance, target, root_schema, path, errs)
+        if isinstance(ref, str) and ref.startswith("#/") and isinstance(root_schema, dict):
+            target: Any = root_schema
+            try:
+                for part in ref[2:].split("/"):
+                    target = target[part]
+                _check_strict_schema_dialect(target, root_schema, path, visiting)
+            except (KeyError, TypeError):
+                pass
         return
 
     expected_type = schema.get("type")
@@ -160,76 +169,57 @@ def validate_against_schema(
             raise ValueError(f"[{path}] Unsupported JSON Schema 'type': {expected_type!r}")
 
     if expected_type == "object":
-        if not isinstance(instance, dict):
-            errs.add(path, f"Expected object, got {type(instance).__name__}")
-            return
-        for req in schema.get("required", []):
-            if req not in instance:
-                errs.add(path, f"Missing required property '{req}'")
-        props = schema.get("properties", {})
+        for k, sub in schema.get("properties", {}).items():
+            _check_strict_schema_dialect(sub, root_schema, f"{path}.{k}", visiting)
         addl = schema.get("additionalProperties", True)
         if not isinstance(addl, (bool, dict)):
             raise ValueError(f"[{path}] Unsupported additionalProperties type: {type(addl).__name__}")
-        for k, v in instance.items():
-            subpath = f"{path}.{k}"
-            if k in props:
-                validate_against_schema(v, props[k], root_schema, subpath, errs)
-            elif addl is False:
-                errs.add(path, f"Unexpected additional property '{k}'")
-            elif isinstance(addl, dict):
-                validate_against_schema(v, addl, root_schema, subpath, errs)
-
+        if isinstance(addl, dict):
+            _check_strict_schema_dialect(addl, root_schema, f"{path}.*", visiting)
     elif expected_type == "array":
-        if not isinstance(instance, list):
-            errs.add(path, f"Expected array, got {type(instance).__name__}")
-            return
-        if "minItems" in schema and len(instance) < schema["minItems"]:
-            errs.add(path, f"Array length {len(instance)} < minItems {schema['minItems']}")
-        if "maxItems" in schema and len(instance) > schema["maxItems"]:
-            errs.add(path, f"Array length {len(instance)} > maxItems {schema['maxItems']}")
         item_schema = schema.get("items")
         if isinstance(item_schema, dict):
-            for idx, item in enumerate(instance):
-                validate_against_schema(item, item_schema, root_schema, f"{path}[{idx}]", errs)
+            _check_strict_schema_dialect(item_schema, root_schema, f"{path}[]", visiting)
         elif item_schema is not None:
             raise ValueError(f"[{path}] Unsupported 'items' schema type: {type(item_schema).__name__}")
 
-    elif expected_type == "string":
-        if not isinstance(instance, str):
-            errs.add(path, f"Expected string, got {type(instance).__name__}")
-            return
-        if "minLength" in schema and len(instance) < schema["minLength"]:
-            errs.add(path, f"String length {len(instance)} < minLength {schema['minLength']}")
-        if "pattern" in schema and not re.search(schema["pattern"], instance):
-            errs.add(path, f"String '{instance}' does not match pattern {schema['pattern']}")
+    _STRICT_CHECKED_IDS.add(sid)
 
-    elif expected_type == "integer":
-        if isinstance(instance, bool) or not isinstance(instance, int):
-            errs.add(path, f"Expected integer, got {type(instance).__name__}")
-            return
-        if "minimum" in schema and instance < schema["minimum"]:
-            errs.add(path, f"Value {instance} < minimum {schema['minimum']}")
-        if "maximum" in schema and instance > schema["maximum"]:
-            errs.add(path, f"Value {instance} > maximum {schema['maximum']}")
 
-    elif expected_type == "number":
-        if isinstance(instance, bool) or not isinstance(instance, (int, float)):
-            errs.add(path, f"Expected number, got {type(instance).__name__}")
-            return
-        if "minimum" in schema and instance < schema["minimum"]:
-            errs.add(path, f"Value {instance} < minimum {schema['minimum']}")
-        if "maximum" in schema and instance > schema["maximum"]:
-            errs.add(path, f"Value {instance} > maximum {schema['maximum']}")
+def _format_jsonschema_path(base_path: str, rel_path: Any) -> str:
+    out = base_path
+    for part in rel_path:
+        if isinstance(part, int):
+            out += f"[{part}]"
+        else:
+            out += f".{part}"
+    return out
 
-    elif expected_type == "boolean":
-        if not isinstance(instance, bool):
-            errs.add(path, f"Expected boolean, got {type(instance).__name__}")
-            return
 
-    if "const" in schema and instance != schema["const"]:
-        errs.add(path, f"Expected const {schema['const']!r}, got {instance!r}")
-    if "enum" in schema and instance not in schema["enum"]:
-        errs.add(path, f"Value {instance!r} not in enum {schema['enum']}")
+def validate_against_schema(
+    instance: Any,
+    schema: dict[str, Any],
+    root_schema: dict[str, Any],
+    path: str,
+    errs: ValidationErrorList,
+) -> None:
+    _check_strict_schema_dialect(schema, root_schema, path)
+
+    if schema is root_schema:
+        cached = _VALIDATOR_CACHE.get(id(root_schema))
+        if cached is not None and cached[0] is root_schema:
+            validator = cached[1]
+        else:
+            validator = Draft202012Validator(root_schema, format_checker=_FORMAT_CHECKER)
+            _VALIDATOR_CACHE[id(root_schema)] = (root_schema, validator)
+    else:
+        subschema = dict(schema)
+        if isinstance(root_schema, dict) and "$defs" in root_schema and "$defs" not in subschema:
+            subschema["$defs"] = root_schema["$defs"]
+        validator = Draft202012Validator(subschema, format_checker=_FORMAT_CHECKER)
+
+    for err in sorted(validator.iter_errors(instance), key=lambda e: [str(p) for p in e.absolute_path]):
+        errs.add(_format_jsonschema_path(path, err.absolute_path), err.message)
 
 
 def load_json(path: Path) -> Any:
@@ -333,7 +323,6 @@ def main() -> int:
     themes = load_json(DATA_DIR / "themes.json")
     audits_dir = DATA_DIR / "audits"
     audits_index_path = audits_dir / AUDITS_INDEX_FILENAME
-    audits_doc = load_audits_doc(audits_dir, manifest=manifest, root=ROOT)
     unres_rel = manifest.get("entrypoints", {}).get("unresolved_sources", "data/unresolved_sources.json")
     unres_path = ROOT / unres_rel
     unresolved_doc: dict[str, Any] = {"entries": [], "summary": {}}
@@ -353,6 +342,7 @@ def main() -> int:
     validate_against_schema(topics, schemas["topics"], schemas["topics"], "topics", errs)
     validate_against_schema(sources, schemas["sources"], schemas["sources"], "sources", errs)
     validate_against_schema(themes, schemas["themes"], schemas["themes"], "themes", errs)
+    all_audits_list: list[dict[str, Any]] = []
     if audits_index_path.exists():
         aud_idx_doc = load_json(audits_index_path)
         shard_audit_sum = 0
@@ -363,14 +353,18 @@ def main() -> int:
                 continue
             sub_aud = load_json(shard_p)
             validate_against_schema(sub_aud, schemas["audits"], schemas["audits"], f"audits({rel_file})", errs)
-            shard_audit_sum += len(sub_aud.get("audits") or [])
+            shard_audits = sub_aud.get("audits") or []
+            shard_audit_sum += len(shard_audits)
+            all_audits_list.extend(shard_audits)
         if int(aud_idx_doc.get("total_audits") or 0) != shard_audit_sum:
             errs.add(
                 "audits.index",
                 f"total_audits={aud_idx_doc.get('total_audits')} != shard sum {shard_audit_sum}",
             )
     else:
+        audits_doc = load_audits_doc(audits_dir, manifest=manifest, root=ROOT)
         validate_against_schema(audits_doc, schemas["audits"], schemas["audits"], "audits", errs)
+        all_audits_list = list(audits_doc.get("audits") or [])
 
     graph_doc: dict[str, Any] | None = None
     graph_rel = manifest.get("entrypoints", {}).get("beit_midrash_graph")
@@ -385,8 +379,18 @@ def main() -> int:
     if graph_doc is not None and "graph" in schemas:
         validate_against_schema(graph_doc, schemas["graph"], schemas["graph"], "graph", errs)
 
-    audits_by_id = {a["audit_id"]: a for a in audits_doc.get("audits", [])}
-    themes_by_id = {t["theme_id"]: t for t in themes.get("themes", [])}
+    audits_by_id: dict[str, dict[str, Any]] = {}
+    for a in all_audits_list:
+        aid_k = a["audit_id"]
+        if aid_k in audits_by_id:
+            errs.add(f"audits({aid_k})", f"Duplicate audit_id '{aid_k}'")
+        audits_by_id[aid_k] = a
+    themes_by_id: dict[str, dict[str, Any]] = {}
+    for t in themes.get("themes", []):
+        tid_k = t["theme_id"]
+        if tid_k in themes_by_id:
+            errs.add(f"themes({tid_k})", f"Duplicate theme_id '{tid_k}'")
+        themes_by_id[tid_k] = t
     unresolved_by_id = {
         e["unresolved_id"]: e
         for e in unresolved_doc.get("entries", [])
@@ -405,8 +409,12 @@ def main() -> int:
     total_extra_excerpts = 0
     total_delayed_target_mids: list[tuple[str, str, str]] = []
 
+    expected_shard_paths: set[Path] = set()
+    total_sections_count = 0
+    total_segments_count = 0
     for vol in toc.get("volumes", []):
         for sec in vol.get("sections", []):
+            total_sections_count += 1
             for yr in sec.get("years", []):
                 for entry in yr.get("maamarim", []):
                     mid = entry["maamar_id"]
@@ -414,8 +422,12 @@ def main() -> int:
                     if not shard_path.exists():
                         errs.add(f"toc:{mid}", f"Shard file missing: {shard_path}")
                         continue
+                    expected_shard_paths.add(shard_path.resolve())
+                    if mid in maamarim_by_id:
+                        errs.add(f"toc:{mid}", f"Duplicate maamar_id '{mid}' in ToC")
                     maamar = load_json(shard_path)
                     maamarim_by_id[mid] = maamar
+                    total_segments_count += len(maamar.get("segments", []))
                     validate_against_schema(
                         maamar, schemas["maamar"], schemas["maamar"], f"maamar({mid})", errs
                     )
@@ -511,7 +523,7 @@ def main() -> int:
                                 f"Nikud consonant drift!\n  raw:       {raw[:80]}\n  unpointed: {unpointed[:80]}",
                             )
                         else:
-                            for rtok, ntok in zip(raw.split(), seg["source_nikud"].split()):
+                            for rtok, ntok in zip(raw.split(), seg["source_nikud"].split(), strict=False):
                                 if not na.should_skip_token_nikud(rtok):
                                     shard_voc_tokens += 1
                                     corpus_voc_tokens += 1
@@ -543,10 +555,10 @@ def main() -> int:
                         for rt in seg["rashei_tevos"]:
                             total_rt_entries += 1
                             rs, re_pos = rt["char_start"], rt["char_end"]
-                            if rs < prev_rt_end or re_pos <= rs:
+                            if rs < prev_rt_end or re_pos <= rs or re_pos > len(raw):
                                 errs.add(
                                     f"maamar({mid}).seg[{sidx}].rt({rt['abbr']})",
-                                    f"Overlapping or unsorted rashei_tevos range [{rs}:{re_pos}] after {prev_rt_end}",
+                                    f"Overlapping, unsorted, or out-of-bounds rashei_tevos range [{rs}:{re_pos}] after {prev_rt_end}",
                                 )
                             prev_rt_end = max(prev_rt_end, re_pos)
                             rt_span_set.add((rs, re_pos))
@@ -687,7 +699,7 @@ def main() -> int:
                                 if rp < prev_ed_end:
                                     errs.add(f"maamar({mid}).seg[{sidx}].editorial", f"Unsorted/overlapping punct_edit at {rp} < {prev_ed_end}")
                                 prev_ed_end = rp + rlen
-                                if re.search(r"[\u05D0-\u05EA\u0591-\u05C7\"']", ptxt):
+                                if NIKUD_RE.search(ptxt) or re.search(r"[\u05D0-\u05EA\"']", ptxt):
                                     errs.add(f"maamar({mid}).seg[{sidx}].editorial", f"Forbidden Hebrew letter/nikud/ASCII quote in punct_edit {ptxt!r}")
                                 if ptxt == "“" and rlen == 0:
                                     pre_slice = raw[max(0, rp - 12) : rp].rstrip(".,;: ")
@@ -731,6 +743,8 @@ def main() -> int:
                     seen_norm_seg_refs: set[tuple[int, str]] = set()
                     for cit in maamar["citations"]:
                         cid = cit["citation_id"]
+                        if cid in all_citations_by_id:
+                            errs.add(f"maamar({mid}).cit({cid})", f"Duplicate citation_id '{cid}'")
                         all_citations_by_id[cid] = (mid, cit)
                         norm_ref_k = (int(cit["seg_index"]), re.sub(r"\s+(\d+)$", r":\1", cit["sefaria_ref"].strip()))
                         if norm_ref_k in seen_norm_seg_refs:
@@ -839,6 +853,9 @@ def main() -> int:
                                 total_extra_excerpts += 1
                                 if uss.is_placeholder_excerpt(cur_anc["excerpt_he"]):
                                     errs.add(f"maamar({mid}).cit({cid})", f"Forbidden placeholder in Anchor[{a_idx}].excerpt_he")
+                            if cs_a < 0 or ce_a <= cs_a or ce_a > len(seg["source_raw"]):
+                                errs.add(f"maamar({mid}).cit({cid})", f"Anchor[{a_idx}] [{cs_a}:{ce_a}] out of bounds for len {len(seg['source_raw'])}")
+                                continue
                             sliced = seg["source_raw"][cs_a:ce_a]
                             if sliced != cur_anc["exact_text"]:
                                 errs.add(
@@ -850,7 +867,7 @@ def main() -> int:
                                     f"maamar({mid}).cit({cid})",
                                     f"Overlapping anchors inside extra_anchors at [{cs_a}:{ce_a}]",
                                 )
-                            prev_end = ce_a
+                            prev_end = max(prev_end, ce_a)
                             if seg_subs and not any(sb["raw_start"] <= cs_a and ce_a <= sb["raw_end"] for sb in seg_subs):
                                 errs.add(
                                     f"maamar({mid}).cit({cid})",
@@ -923,6 +940,8 @@ def main() -> int:
                     maamar_year_ce = (maamar_yr_num - 3760) if maamar_yr_num > 4000 else None
                     for par in maamar["parallels"]:
                         pid = par["parallel_id"]
+                        if pid in all_parallels_by_id:
+                            errs.add(f"maamar({mid}).par({pid})", f"Duplicate parallel_id '{pid}'")
                         all_parallels_by_id[pid] = (mid, par)
                         tier = par.get("tier")
                         if tier not in ("iyun", "ayen_od"):
@@ -931,7 +950,7 @@ def main() -> int:
                             errs.add(f"maamar({mid}).par({pid})", "Blank footnote_he")
                         if tier == "iyun" and not (par.get("guiding_question_he") or "").strip():
                             errs.add(f"maamar({mid}).par({pid})", "Tier 1 (iyun) parallel missing guiding_question_he")
-                        if tier == "ayen_od" and not ((par.get("one_line_note_he") or "").strip() or par["footnote_he"].strip()):
+                        if tier == "ayen_od" and not (par.get("one_line_note_he") or "").strip():
                             errs.add(f"maamar({mid}).par({pid})", "Tier 2 (ayen_od) parallel missing one_line_note_he")
                         bs = par.get("verification", {}).get("blind_scores", {})
                         cd_sc = bs.get("conceptual_depth", 0)
@@ -1045,7 +1064,12 @@ def main() -> int:
                         errs.add(f"sources.{loc['sefaria_ref']}", f"Unknown maamar_id {app['maamar_id']}")
 
     for cid, (_, cit) in all_citations_by_id.items():
-        if cit["verification"]["status"] != "unconfirmed_marked_circle" and cid not in indexed_refs:
+        cit_unavail = (
+            cit.get("source_text_available") is False
+            or cit["verification"]["status"] == "unconfirmed_marked_circle"
+            or cit.get("source_provider") == "unavailable"
+        )
+        if not cit_unavail and cid not in indexed_refs:
             errs.add("sources.json", f"Citation '{cid}' missing from reverse source index")
     for pid, (mid, par) in all_parallels_by_id.items():
         t_mid = par.get("target_maamar_id")
@@ -1080,6 +1104,28 @@ def main() -> int:
     for mid, srid, t_mid in total_delayed_target_mids:
         if t_mid not in maamarim_by_id:
             errs.add(f"maamar({mid}).self_ref({srid})", f"Unknown target_maamar_id '{t_mid}'")
+
+    maamarim_dir = DATA_DIR / "maamarim"
+    if maamarim_dir.exists():
+        for sp in sorted(maamarim_dir.rglob("*.json")):
+            if sp.resolve() not in expected_shard_paths:
+                errs.add("data.maamarim", f"Orphan shard not referenced in ToC: {sp.relative_to(ROOT).as_posix()}")
+
+    ver_sum = manifest.get("verification_summary") or {}
+    actual_tier1 = sum(1 for _, p in all_parallels_by_id.values() if p.get("tier") == "iyun")
+    actual_tier2 = sum(1 for _, p in all_parallels_by_id.values() if p.get("tier") == "ayen_od")
+    summary_checks = [
+        ("total_sections", total_sections_count),
+        ("total_maamarim", len(maamarim_by_id)),
+        ("total_segments", total_segments_count),
+        ("parallels_verified_blind_agent", len(all_parallels_by_id)),
+        ("parallels_tier1_iyun", actual_tier1),
+        ("parallels_tier2_ayen_od", actual_tier2),
+        ("themes_verified_blind_agent", len(themes_by_id)),
+    ]
+    for sum_k, actual_v in summary_checks:
+        if sum_k in ver_sum and ver_sum[sum_k] != actual_v:
+            errs.add("manifest.verification_summary", f"{sum_k}={ver_sum[sum_k]} != actual {actual_v}")
 
     if corpus_voc_tokens > 0 and (corpus_pointed_tokens / corpus_voc_tokens) < 0.97:
         errs.add(

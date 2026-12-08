@@ -30,8 +30,8 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import citation_zone_matcher as czm  # noqa: E402
-import hebrew_ref_resolver as hrr  # noqa: E402
 from smlib.batching import pack_batches  # noqa: E402
+from smlib.blind import gate  # noqa: E402
 from smlib.io import atomic_write_json  # noqa: E402
 
 SHARDS_DIR = ROOT / "data" / "maamarim"
@@ -68,7 +68,6 @@ def propose_paragraph_splits(raw: str, tokens: list[dict[str, Any]], zones: list
     cands: list[int] = []
     prev_w = 0
     for idx in range(24, w_cnt - 24):
-        tok_clean = czm.strip_nikud(tokens[idx]["raw"]).replace("״", '"').replace("׳", "'")
         prev_raw = tokens[idx - 1]["raw"]
         if not prev_raw.endswith((",", ".", ":", ";")):
             continue
@@ -159,7 +158,7 @@ def main() -> int:
 
     for idx_m, (mid, spath) in enumerate(ordered_mids, 1):
         doc = json.loads(spath.read_text(encoding="utf-8"))
-        assert doc["maamar_id"] == mid
+        gate(doc["maamar_id"] == mid, "prepare_citation_batches", "maamar_id_mismatch", f"{spath}: {doc.get('maamar_id')} != {mid}")
         stats["maamarim"] += 1
 
         cits_by_seg: dict[int, list[dict[str, Any]]] = {}
@@ -175,7 +174,7 @@ def main() -> int:
             seg_cits = cits_by_seg.get(s_idx, [])
 
             if seg["discourse_role"] == "year_header" and len(raw) < 40:
-                assert len(seg_cits) == 0, f"Unexpected citation on short year_header {mid}:{s_idx}"
+                gate(len(seg_cits) == 0, "prepare_citation_batches", "header_citation", f"Unexpected citation on short year_header {mid}:{s_idx}")
                 stats["skipped_headers"] += 1
                 continue
 

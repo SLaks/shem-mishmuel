@@ -46,7 +46,6 @@ import maamar_splitter as ms  # noqa: E402
 from smlib import net as smnet  # noqa: E402
 from smlib.catalog import (  # noqa: E402
     NODE_CATALOG,
-    STREAM_LABELS_HE,
     STREAM_PREFIX_RULES,
     classify_stream as _catalog_classify_stream,
 )
@@ -56,7 +55,7 @@ from smlib.hebrew_text import (  # noqa: E402
     clean_he as _sm_clean_he,
     norm_search_consonants,
 )
-from smlib.io import atomic_write_json  # noqa: E402
+from smlib.io import atomic_write_json, atomic_write_text, open_sqlite  # noqa: E402
 from smlib.sefaria_client import verify_title_match  # noqa: E402
 
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
@@ -70,6 +69,7 @@ DATA_MAAMARIM = ROOT / "data" / "maamarim"
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; ShemMiShmuelResearch/2.0; +https://sefaria.org)"
 }
+RATE_LIMITER = smnet.HostRateLimiter()
 
 HTML_RE = HTML_TAG_RE
 NIKUD_RE = DIACRITICS_RE
@@ -236,9 +236,8 @@ def fetch_cocitations_phase(dry_run: bool = False) -> None:
 
     already_db: set[str] = set()
     if DB_PATH.exists():
-        con = sqlite3.connect(str(DB_PATH))
-        already_db = {r[0] for r in con.execute("SELECT DISTINCT anchor_ref FROM cocitations")}
-        con.close()
+        with open_sqlite(DB_PATH, readonly=True) as con:
+            already_db = {r[0] for r in con.execute("SELECT DISTINCT anchor_ref FROM cocitations")}
 
     todo: list[str] = []
     for sr in sorted(verified_refs):
@@ -507,7 +506,7 @@ def fetch_shem_mishmuel_phase(dry_run: bool = False) -> None:
         legacy_f = RAW_DIR / f"shem_mishmuel_{sec_slug}_text.json"
         if legacy_f.exists():
             if not dry_run:
-                dest.write_text(legacy_f.read_text(encoding="utf-8"), encoding="utf-8")
+                atomic_write_text(dest, legacy_f.read_text(encoding="utf-8"))
             reused += 1
             continue
         todo.append((node_name, sec_id, sec_slug))
@@ -645,7 +644,11 @@ def index_all_phase() -> None:
         raise FileNotFoundError(f"Missing SQLite database at {DB_PATH}")
     if ftr.CITED_REFS_DIR.exists():
         ftr.index_cached_cited_refs()
-    con = sqlite3.connect(str(DB_PATH))
+    with open_sqlite(DB_PATH) as con:
+        _index_all_with_con(con)
+
+
+def _index_all_with_con(con: sqlite3.Connection) -> None:
     con.execute("PRAGMA journal_mode=WAL")
     con.execute("PRAGMA synchronous=NORMAL")
 
@@ -854,7 +857,6 @@ def index_all_phase() -> None:
     tot_fts = con.execute("SELECT COUNT(*) FROM segments_fts").fetchone()[0]
     tot_coc = con.execute("SELECT COUNT(*) FROM cocitations").fetchone()[0]
     tot_sm = con.execute("SELECT COUNT(*) FROM shem_mishmuel_corpus").fetchone()[0]
-    con.close()
     safe_print(
         f"[shem_mishmuel_corpus] Added {sm_added} new units (total {tot_sm}).\n"
         f"SQLite summary: segments={tot_segs}, segments_fts={tot_fts}, cocitations={tot_coc}, shem_mishmuel_corpus={tot_sm}"

@@ -19,9 +19,7 @@ import argparse
 import difflib
 import hashlib
 import json
-import math
 import re
-import sqlite3
 import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
@@ -45,16 +43,13 @@ import source_license_resolver as slr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402
 from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore  # noqa: E402
 from smlib.audits_store import load_audits_doc, save_sharded_audits  # noqa: E402
+from smlib.blind import enforce_canary_gate  # noqa: E402
 from smlib.topic_matcher import cluster_topics  # noqa: E402
 from smlib.catalog import (  # noqa: E402
-    CANONICAL_BOOK_ORDER,
-    CANONICAL_CONCEPT_ROOTS,
     CORPUS_META,
     HISTORICAL_NOTES_HE,
-    NODE_CATALOG,
     ROLE_HE_MAP,
     SECTION_META_BY_ID,
-    TOPIC_STOP_PREFIXES,
     VALID_RELS,
     VALID_ROLES,
     VOLUME_META,
@@ -62,7 +57,10 @@ from smlib.catalog import (  # noqa: E402
     compute_sort_key,
 )
 from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics  # noqa: E402
-from smlib.io import atomic_write_json, atomic_write_text  # noqa: E402
+from smlib.io import atomic_write_json, atomic_write_text, open_sqlite  # noqa: E402
+from smlib.logging_utils import SkipCounter, get_logger  # noqa: E402
+
+log = get_logger("assemble_and_merge")
 
 DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 DATA_DIR = ROOT / "data"
@@ -94,46 +92,6 @@ def enforce_exact_consonants(raw: str, pointed: str) -> str:
     return res if strip_nikud(res) == raw_base else raw
 
 
-def resolve_clause_weave(raw: str, weave_pairs: list[list[str]]) -> list[dict[str, Any]] | None:
-    """
-    Expands compact `[["anchor_prefix", "biur_clause"], ...]` into exact `[char_start, char_end]`
-    `elucidation_woven_he` spans guaranteed to reconstruct 100% of `raw`, or returns None if
-    any anchor cannot be monotonically aligned.
-    """
-    if not weave_pairs or not isinstance(weave_pairs, list):
-        return None
-    starts: list[int] = []
-    search_from = 0
-    for idx, pair in enumerate(weave_pairs):
-        if not isinstance(pair, list) or len(pair) < 2:
-            return None
-        anc = str(pair[0]).strip()
-        if idx == 0:
-            starts.append(0)
-            search_from = min(len(raw), max(1, len(anc)))
-            continue
-        pos = raw.find(anc, search_from)
-        if pos == -1:
-            # Try first 2 words of anchor
-            short_anc = " ".join(anc.split()[:2])
-            pos = raw.find(short_anc, search_from) if short_anc else -1
-        if pos <= starts[-1]:
-            return None
-        starts.append(pos)
-        search_from = pos + 1
-
-    out: list[dict[str, Any]] = []
-    for idx, pair in enumerate(weave_pairs):
-        s_pos = starts[idx]
-        e_pos = starts[idx + 1] if idx + 1 < len(starts) else len(raw)
-        # Trim trailing spaces into next gap cleanly while keeping gap whitespace-only
-        while e_pos > s_pos and raw[e_pos - 1].isspace():
-            e_pos -= 1
-        out.append({"kind": "source_bold", "text": raw[s_pos:e_pos], "source_char_range": [s_pos, e_pos]})
-        out.append({"kind": "biur_plain", "text": str(pair[1]).strip()})
-    return out
-
-
 def find_pointed_diyuk_substring(anc_text: str, canonical_excerpt_he: str) -> str | None:
     """
     Finds a 2-4 word consonant match from `anc_text` inside `canonical_excerpt_he` and returns
@@ -151,13 +109,6 @@ def find_pointed_diyuk_substring(anc_text: str, canonical_excerpt_he: str) -> st
                 if exc_cons[j : j + win] == sub:
                     return " ".join(exc_tokens[j : j + win])
     return None
-
-
-def canonical_topic_signature(term_he: str) -> tuple[str, frozenset[str], str | None, str | None]:
-    from smlib.topic_matcher import extract_topic_signature
-
-    sig = extract_topic_signature(term_he)
-    return (sig.normalized_title, sig.title_stems, sig.canon_he, sig.canon_facet)
 
 
 def ref_matches_display_he(sref: str, disp_he: str) -> bool:
@@ -219,8 +170,13 @@ def sync_opening_anchor(oa_raw: dict[str, Any], built_citations: list[dict[str, 
             "focus_quote_he": quote_req or first_c["source_anchor"]["exact_text"][:90],
         }
 
-    default_ref = "Shabbat 21b:11" if sec_id == "chanukah" else "Genesis 37:1"
-    default_he = "שבת כ״א ע״ב" if sec_id == "chanukah" else "בראשית ל״ז:א׳"
+    _section_defaults = {
+        "chanukah": ("Shabbat 21b:11", "שבת כ״א ע״ב"),
+        "vayeshev": ("Genesis 37:1", "בראשית ל״ז:א׳"),
+        "miketz": ("Genesis 41:1", "בראשית מ״א:א׳"),
+        "vayigash": ("Genesis 44:18", "בראשית מ״ד:י״ח"),
+    }
+    default_ref, default_he = _section_defaults.get(sec_id, ("Genesis 1:1", "בראשית א׳:א׳"))
     return {
         "display_ref_he": default_he,
         "sefaria_ref": default_ref,
@@ -322,8 +278,14 @@ def _align_sub_segments_to_citations(
         while right_next < int(nxt_sub["raw_end"]) and raw[right_next].isspace():
             right_next += 1
 
-        def _valid(a_end: int, b_start: int) -> bool:
-            if a_end <= int(cur_sub["raw_start"]) or b_start >= int(nxt_sub["raw_end"]) or a_end > b_start:
+        def _valid(
+            a_end: int,
+            b_start: int,
+            *,
+            cur_start: int = int(cur_sub["raw_start"]),
+            nxt_end: int = int(nxt_sub["raw_end"]),
+        ) -> bool:
+            if a_end <= cur_start or b_start >= nxt_end or a_end > b_start:
                 return False
             if raw[a_end:b_start].strip() != "":
                 return False
@@ -639,21 +601,26 @@ def compile_run_shards(
                     "blind_target_thesis_he": tgt_claim,
                 }
 
-    if canary_total > 0:
-        false_accept_rate = canary_accepted / canary_total
+    real_blind_total = sum(1 for meta in internal_mapping.values() if not meta.get("is_canary"))
+    if canary_total > 0 or real_blind_total > 0:
+        false_accept_rate = (canary_accepted / canary_total) if canary_total > 0 else 0.0
         print(f"Canary Decoy Calibration: {canary_total - canary_accepted}/{canary_total} rejected (false-accept={false_accept_rate:.1%}).")
-        if false_accept_rate > 0.03:
-            raise RuntimeError(f"ABORT: Canary Decoy false-accept rate {false_accept_rate:.1%} exceeds 3% threshold!")
+        enforce_canary_gate(
+            canary_total,
+            canary_accepted,
+            max_rate=0.03,
+            min_decoys=(1 if real_blind_total > 0 else 0),
+            stage="assemble_blind",
+        )
 
     rt_overrides = rtr.load_contextual_overrides()
     typo_overrides = dt.load_typo_overrides()
     nikud_ctx_overrides = dt.load_contextual_nikud_overrides()
     built_shards: list[dict[str, Any]] = []
     raw_topics_out: list[tuple[str, dict[str, Any]]] = []
-    conn_ov = sqlite3.connect(str(DB_PATH)) if DB_PATH.exists() else None
-    cur_ov = conn_ov.cursor() if conn_ov is not None else None
 
-    try:
+    def _compile_with_cur(cur_ov: Any) -> None:
+        nonlocal built_shards, raw_topics_out
         for pkt in pkts:
             mid = pkt["maamar_id"]
             sec_id = pkt["section_id"]
@@ -806,6 +773,7 @@ def compile_run_shards(
                     )
 
             cand_par_by_ref = {cp["sefaria_ref"]: cp for cp in pkt["candidate_parallels"]}
+            cand_par_by_cid = {cp["cid"]: cp for cp in pkt["candidate_parallels"] if cp.get("cid")}
             raw_pars = auth.get("pars") if "pars" in auth else auth.get("selected_parallels", [])
             built_parallels = []
             for p_i, spar in enumerate(raw_pars or [], 1):
@@ -814,10 +782,14 @@ def compile_run_shards(
                 if not acc:
                     continue
                 sref = spar.get("sref") or spar.get("sefaria_ref") or ""
-                cp = cand_par_by_ref.get(sref)
+                cid_par = spar.get("cid") or ""
+                cp = (cand_par_by_ref.get(sref) if sref else None) or (cand_par_by_cid.get(cid_par) if cid_par else None)
                 if not cp:
                     continue
-                s_idx = max(1, min(num_segs, int(spar.get("s") or spar.get("seg_index") or cp["default_seg_index"])))
+                if not sref:
+                    sref = cp["sefaria_ref"]
+                raw_seg_num = spar.get("s") or spar.get("seg_index") or cp.get("seg_index") or cp.get("default_seg_index") or 1
+                s_idx = max(1, min(num_segs, int(raw_seg_num)))
                 rel = spar.get("rel") or spar.get("relationship_type")
                 if rel not in VALID_RELS:
                     rel = "parallel_synthesis"
@@ -937,17 +909,18 @@ def compile_run_shards(
             built_shards.append(shard_doc)
 
             tops_in = auth.get("tops") if "tops" in auth else auth.get("topics", [])
-            for t_raw in tops_in or []:
-                raw_topics_out.append((mid, t_raw))
-    finally:
-        if conn_ov is not None:
-            conn_ov.close()
+            raw_topics_out.extend((mid, t_raw) for t_raw in tops_in or [])
+    if DB_PATH.exists():
+        with open_sqlite(DB_PATH, readonly=True) as conn_ov:
+            _compile_with_cur(conn_ov.cursor())
+    else:
+        _compile_with_cur(None)
 
     eff_lp = _effective_learning_path(run_dir, learning_path=learning_path, use_learning=use_learning)
     if eff_lp is not None:
         anchor_by_obj: dict[str, str] = {}
         for pkt in pkts:
-            for c_i, cit in enumerate(pkt.get("deterministic_citations") or [], 1):
+            for c_i, cit in enumerate(pkt.get("candidate_citations") or [], 1):
                 cid = f"cit-{pkt['maamar_id']}-{c_i:02d}"
                 ex = str((cit.get("source_anchor") or {}).get("exact_text") or "")
                 if ex:
@@ -1004,122 +977,88 @@ def upgrade_and_rebuild_global_indexes(
     rt_overrides = rtr.load_contextual_overrides()
     typo_overrides = dt.load_typo_overrides()
     nikud_ctx_overrides = dt.load_contextual_nikud_overrides()
-    conn_fts = sqlite3.connect(str(DB_PATH))
     cue_pat = re.compile(
         r"(?:\b(?:כתיב|דכתיב|שנאמר|במדרש|במ\"ר|בש\"ס|בגמרא|ברש\"י)\s+([^.,:;]{12,75})|"
         r"(בכ\"ה בכסלו יומי דחנוכה|מאי חנוכה|הנרות הללו קודש הם|כבתה אין זקוק לה|פוחת והולך|מוסיף והולך|מזוזה בימין ונר חנוכה בשמאל|פתילות ושמנים שאין מדליקין))"
     )
+    fts_skips = SkipCounter("assemble_fts_backfill", logger=log)
 
     all_shards: dict[str, tuple[Path, dict[str, Any]]] = {}
-    for sp in sorted((DATA_DIR / "maamarim").rglob("*.json")):
-        doc = json.loads(sp.read_text(encoding="utf-8"))
-        mid = doc["maamar_id"]
-        sec_id = doc["section_id"]
-        segs_map = {s["seg_index"]: s for s in doc["segments"]}
+    with open_sqlite(DB_PATH, readonly=True) as conn_fts:
+        for sp in sorted((DATA_DIR / "maamarim").rglob("*.json")):
+            doc = json.loads(sp.read_text(encoding="utf-8"))
+            mid = doc["maamar_id"]
+            sec_id = doc["section_id"]
+            segs_map = {s["seg_index"]: s for s in doc["segments"]}
 
-        # Deterministically backfill exact local FTS5 citations (>=0.85) & explicit ○ circle refs on un-cited segments
-        covered_segs = {c["seg_index"] for c in doc["citations"]}
-        next_c_num = len(doc["citations"]) + 1
-        for bseg in doc["segments"]:
-            s_idx = bseg["seg_index"]
-            bseg["rashei_tevos"] = rtr.extract_rashei_tevos(
-                bseg["source_raw"], maamar_id=mid, seg_index=s_idx, contextual_overrides=rt_overrides
-            )
-            if s_idx in covered_segs:
-                continue
-            s_raw = bseg["source_raw"]
-            added_on_seg = False
-            for m_q in cue_pat.finditer(s_raw):
-                grp = 1 if m_q.group(1) else 2
-                phrase_raw = m_q.group(grp).strip()
-                q_words = [w for w in norm_cons(phrase_raw).split() if len(w) >= 2 and w not in {"וגו", "וכו"}]
-                if len(q_words) < 3:
+            # Deterministically backfill exact local FTS5 citations (>=0.85) & explicit ○ circle refs on un-cited segments
+            covered_segs = {c["seg_index"] for c in doc["citations"]}
+            next_c_num = len(doc["citations"]) + 1
+            for bseg in doc["segments"]:
+                s_idx = bseg["seg_index"]
+                bseg["rashei_tevos"] = rtr.extract_rashei_tevos(
+                    bseg["source_raw"], maamar_id=mid, seg_index=s_idx, contextual_overrides=rt_overrides
+                )
+                if s_idx in covered_segs:
                     continue
-                fts_q = " ".join(f'"{w}"' for w in q_words[:4])
-                try:
-                    rows = conn_fts.execute(
-                        """
-                        SELECT s.sefaria_ref, s.he_ref, s.category, s.he_text
-                        FROM segments_fts f
-                        JOIN segments s ON s.sefaria_ref = f.sefaria_ref
-                        WHERE f.he_consonants MATCH ?
-                          AND s.word_count <= 2500
-                          AND s.category IN ('tanach','bavli','midrash_aggadah','zohar_kabbalah','rishonim')
-                          AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%'
-                        LIMIT 25
-                        """,
-                        (fts_q,),
-                    ).fetchall()
-                except Exception:
-                    rows = []
-                best_hit = None
-                best_key = (0.0, -99)
-                for r_sref, r_he_ref, r_cat, r_he in rows:
-                    if not r_he or len(r_he) > 20000:
+                s_raw = bseg["source_raw"]
+                added_on_seg = False
+                for m_q in cue_pat.finditer(s_raw):
+                    grp = 1 if m_q.group(1) else 2
+                    raw_span = m_q.group(grp)
+                    lead_ws = len(raw_span) - len(raw_span.lstrip())
+                    trail_ws = len(raw_span) - len(raw_span.rstrip())
+                    cs_trim = m_q.start(grp) + lead_ws
+                    ce_trim = m_q.end(grp) - trail_ws
+                    phrase_raw = s_raw[cs_trim:ce_trim]
+                    q_words = [w for w in norm_cons(phrase_raw).split() if len(w) >= 2 and w not in {"וגו", "וכו"}]
+                    if len(q_words) < 3 or ce_trim <= cs_trim:
                         continue
-                    if r_cat == "shem_mishmuel" or str(r_sref).startswith("Shem MiShmuel"):
-                        continue
-                    if hrr.is_non_classical_ref(r_sref):
-                        continue
-                    ov = asymmetric_quote_overlap(phrase_raw, r_he)
-                    canon_cat = hrr.citation_category_for_ref(r_sref, r_cat)
-                    score_key = (ov, -CLASSICAL_CAT_PRIORITY.get(canon_cat, 50))
-                    if score_key > best_key:
-                        best_key = score_key
-                        best_hit = (r_sref, r_he_ref, canon_cat, r_he, ov)
-                if best_hit and best_hit[4] >= 0.85:
-                    r_sref, r_he_ref, canon_cat, r_he, best_ov = best_hit
-                    cid = f"cit-{mid}-fts{next_c_num:02d}"
-                    aid = f"aud-{cid}"
-                    next_c_num += 1
-                    covered_segs.add(s_idx)
-                    added_on_seg = True
-                    existing_audits[aid] = {
-                        "audit_id": aid,
-                        "connection_class": "citation",
-                        "target_object_id": cid,
-                        "context_isolation_guarantee": {
-                            "fresh_stateless_session": True,
-                            "generator_cot_excluded": True,
-                            "generator_rationale_excluded_in_stage1": True,
-                            "target_text_fetched_from_local_db": True,
-                        },
-                        "blind_inputs": {
-                            "shem_mishmuel_ref": f"{doc['provenance']['sefaria_ref']}:{s_idx}",
-                            "candidate_sefaria_ref": r_sref,
-                            "input_payload_sha256": hashlib.sha256(f"{cid}:{r_sref}".encode()).hexdigest(),
-                        },
-                        "deterministic_checks": {
-                            "ref_exists_in_local_sefaria_db": True,
-                            "anchor_substring_exact": True,
-                            "ngram_jaccard_overlap": best_ov,
-                        },
-                        "verdict": "accepted",
-                    }
-                    doc["citations"].append({
-                        "citation_id": cid,
-                        "seg_index": s_idx,
-                        "source_anchor": {"char_start": m_q.start(grp), "char_end": m_q.end(grp), "exact_text": phrase_raw},
-                        "category": canon_cat,
-                        "citation_mode": "direct_quote",
-                        "usage_role": "proof_text",
-                        "display_ref_he": format_he_ref(r_sref, r_he_ref),
-                        "sefaria_ref": r_sref,
-                        "sefaria_url": f"https://www.sefaria.org/{r_sref.replace(' ', '_').replace(':', '.')}",
-                        "canonical_excerpt_he": r_he[:360],
-                        "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": True},
-                        "verification": {"status": "verified_exact", "method": "deterministic_ngram", "confidence": best_ov, "audit_id": aid},
-                    })
-                    break
-
-            if not added_on_seg:
-                for pat, disp_he, cat_code, fb_url in EXTERNAL_PRINT_CUES:
-                    m_ext = pat.search(s_raw)
-                    if m_ext:
-                        cid = f"cit-{mid}-ext{next_c_num:02d}"
+                    fts_q = " ".join(f'"{w}"' for w in q_words[:4])
+                    try:
+                        rows = conn_fts.execute(
+                            """
+                            SELECT s.sefaria_ref, s.he_ref, s.category, s.he_text
+                            FROM segments_fts f
+                            JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+                            WHERE f.he_consonants MATCH ?
+                              AND s.word_count <= 2500
+                              AND s.category IN ('tanach','bavli','midrash_aggadah','zohar_kabbalah','rishonim')
+                              AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%'
+                            LIMIT 25
+                            """,
+                            (fts_q,),
+                        ).fetchall()
+                    except Exception as exc:
+                        fts_skips.add("fts_query_error", example=f"{mid}:{s_idx}: {exc}")
+                        rows = []
+                    best_hit = None
+                    best_key = (0.0, -99)
+                    for r_sref, r_he_ref, r_cat, r_he in rows:
+                        if not r_he or len(r_he) > 20000:
+                            continue
+                        if r_cat == "shem_mishmuel" or str(r_sref).startswith("Shem MiShmuel"):
+                            continue
+                        if hrr.is_non_classical_ref(r_sref):
+                            continue
+                        ov = asymmetric_quote_overlap(phrase_raw, r_he)
+                        canon_cat = hrr.citation_category_for_ref(r_sref, r_cat)
+                        score_key = (ov, -CLASSICAL_CAT_PRIORITY.get(canon_cat, 50))
+                        if score_key > best_key:
+                            best_key = score_key
+                            best_hit = (r_sref, r_he_ref, canon_cat, r_he, ov)
+                    if best_hit and best_hit[4] >= 0.85:
+                        r_sref, r_he_ref, canon_cat, r_he, best_ov = best_hit
+                        try:
+                            disp_he = format_he_ref(r_sref, r_he_ref)
+                        except ValueError as exc:
+                            fts_skips.add("unmapped_he_ref", example=f"{r_sref}: {exc}")
+                            continue
+                        cid = f"cit-{mid}-fts{next_c_num:02d}"
                         aid = f"aud-{cid}"
                         next_c_num += 1
                         covered_segs.add(s_idx)
+                        added_on_seg = True
                         existing_audits[aid] = {
                             "audit_id": aid,
                             "connection_class": "citation",
@@ -1132,87 +1071,133 @@ def upgrade_and_rebuild_global_indexes(
                             },
                             "blind_inputs": {
                                 "shem_mishmuel_ref": f"{doc['provenance']['sefaria_ref']}:{s_idx}",
-                                "candidate_sefaria_ref": f"External:{disp_he}",
-                                "input_payload_sha256": hashlib.sha256(f"{cid}:{disp_he}".encode()).hexdigest(),
+                                "candidate_sefaria_ref": r_sref,
+                                "input_payload_sha256": hashlib.sha256(f"{cid}:{r_sref}".encode()).hexdigest(),
                             },
                             "deterministic_checks": {
-                                "ref_exists_in_local_sefaria_db": False,
+                                "ref_exists_in_local_sefaria_db": True,
                                 "anchor_substring_exact": True,
-                                "ngram_jaccard_overlap": 0.0,
+                                "ngram_jaccard_overlap": best_ov,
                             },
-                            "verdict": "marked_unconfirmed",
+                            "verdict": "accepted",
                         }
                         doc["citations"].append({
                             "citation_id": cid,
                             "seg_index": s_idx,
-                            "source_anchor": {"char_start": m_ext.start(), "char_end": m_ext.end(), "exact_text": m_ext.group(0)},
-                            "category": cat_code,
-                            "citation_mode": "explicit_locus",
+                            "source_anchor": {"char_start": cs_trim, "char_end": ce_trim, "exact_text": phrase_raw},
+                            "category": canon_cat,
+                            "citation_mode": "direct_quote",
                             "usage_role": "proof_text",
                             "display_ref_he": disp_he,
-                            "sefaria_ref": f"External:{disp_he}",
-                            "sefaria_url": "",
-                            "canonical_excerpt_he": "",
-                            "source_text_available": False,
-                            "source_provider": "unavailable",
-                            "unresolved_source_id": f"unres-{cid}",
-                            "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": False},
-                            "verification": {"status": "unconfirmed_marked_circle", "method": "deterministic_ngram", "confidence": 0.5, "audit_id": aid},
+                            "sefaria_ref": r_sref,
+                            "sefaria_url": f"https://www.sefaria.org/{r_sref.replace(' ', '_').replace(':', '.')}",
+                            "canonical_excerpt_he": r_he[:360],
+                            "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": True},
+                            "verification": {"status": "verified_exact", "method": "deterministic_ngram", "confidence": best_ov, "audit_id": aid},
                         })
                         break
 
-        # Upgrade citations (usage_role + pointed diyuk_phrase_he + canonical Hebrew display_ref_he & category)
-        for c_i, cit in enumerate(doc["citations"], 1):
-            cit["category"] = hrr.citation_category_for_ref(cit["sefaria_ref"], cit["category"])
-            if not hrr.is_curated_composite_ref_he(cit["sefaria_ref"], cit.get("display_ref_he", "")):
-                cit["display_ref_he"] = hrr.resolve_hebrew_ref(cit["sefaria_ref"], cit.get("display_ref_he", ""))
-            is_unavail_c = (
-                cit.get("source_text_available") is False
-                or cit["verification"]["status"] == "unconfirmed_marked_circle"
-                or uss.is_placeholder_excerpt(cit.get("canonical_excerpt_he"))
-            )
-            if is_unavail_c:
-                cit["source_text_available"] = False
-                cit["source_provider"] = "unavailable"
-                cit["canonical_excerpt_he"] = ""
-                cit["sefaria_url"] = ""
-                cit["unresolved_source_id"] = cit.get("unresolved_source_id") or f"unres-{cit['citation_id']}"
-            u_role, diyuk_ph = classify_citation_usage(
-                c_i, segs_map[cit["seg_index"]], cit["source_anchor"]["char_start"], cit["source_anchor"]["exact_text"]
-            )
-            cit["usage_role"] = u_role
-            if u_role == "diyuk_wording" and not is_unavail_c and cit.get("canonical_excerpt_he"):
-                pt_match = find_pointed_diyuk_substring(cit["source_anchor"]["exact_text"], cit["canonical_excerpt_he"])
-                if pt_match:
-                    cit["diyuk_check"]["has_verbal_diyuk"] = True
-                    cit["diyuk_check"]["diyuk_phrase_he"] = pt_match
+                if not added_on_seg:
+                    for pat, disp_he, cat_code, _fb_url in EXTERNAL_PRINT_CUES:
+                        m_ext = pat.search(s_raw)
+                        if m_ext:
+                            cid = f"cit-{mid}-ext{next_c_num:02d}"
+                            aid = f"aud-{cid}"
+                            next_c_num += 1
+                            covered_segs.add(s_idx)
+                            existing_audits[aid] = {
+                                "audit_id": aid,
+                                "connection_class": "citation",
+                                "target_object_id": cid,
+                                "context_isolation_guarantee": {
+                                    "fresh_stateless_session": True,
+                                    "generator_cot_excluded": True,
+                                    "generator_rationale_excluded_in_stage1": True,
+                                    "target_text_fetched_from_local_db": True,
+                                },
+                                "blind_inputs": {
+                                    "shem_mishmuel_ref": f"{doc['provenance']['sefaria_ref']}:{s_idx}",
+                                    "candidate_sefaria_ref": f"External:{disp_he}",
+                                    "input_payload_sha256": hashlib.sha256(f"{cid}:{disp_he}".encode()).hexdigest(),
+                                },
+                                "deterministic_checks": {
+                                    "ref_exists_in_local_sefaria_db": False,
+                                    "anchor_substring_exact": True,
+                                    "ngram_jaccard_overlap": 0.0,
+                                },
+                                "verdict": "marked_unconfirmed",
+                            }
+                            doc["citations"].append({
+                                "citation_id": cid,
+                                "seg_index": s_idx,
+                                "source_anchor": {"char_start": m_ext.start(), "char_end": m_ext.end(), "exact_text": m_ext.group(0)},
+                                "category": cat_code,
+                                "citation_mode": "explicit_locus",
+                                "usage_role": "proof_text",
+                                "display_ref_he": disp_he,
+                                "sefaria_ref": f"External:{disp_he}",
+                                "sefaria_url": "",
+                                "canonical_excerpt_he": "",
+                                "source_text_available": False,
+                                "source_provider": "unavailable",
+                                "unresolved_source_id": f"unres-{cid}",
+                                "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": False},
+                                "verification": {"status": "unconfirmed_marked_circle", "method": "deterministic_ngram", "confidence": 0.5, "audit_id": aid},
+                            })
+                            break
 
-        for s_obj in doc.get("segments") or []:
-            seg_subs = (s_obj.get("editorial") or {}).get("sub_segments")
-            if seg_subs:
-                seg_cits_s = [c for c in doc["citations"] if c["seg_index"] == s_obj["seg_index"]]
-                s_obj["editorial"]["sub_segments"] = _align_sub_segments_to_citations(
-                    s_obj["source_raw"], seg_subs, seg_cits_s
+            # Upgrade citations (usage_role + pointed diyuk_phrase_he + canonical Hebrew display_ref_he & category)
+            for c_i, cit in enumerate(doc["citations"], 1):
+                cit["category"] = hrr.citation_category_for_ref(cit["sefaria_ref"], cit["category"])
+                if not hrr.is_curated_composite_ref_he(cit["sefaria_ref"], cit.get("display_ref_he", "")):
+                    cit["display_ref_he"] = hrr.resolve_hebrew_ref(cit["sefaria_ref"], cit.get("display_ref_he", ""))
+                is_unavail_c = (
+                    cit.get("source_text_available") is False
+                    or cit["verification"]["status"] == "unconfirmed_marked_circle"
+                    or uss.is_placeholder_excerpt(cit.get("canonical_excerpt_he"))
                 )
+                if is_unavail_c:
+                    cit["source_text_available"] = False
+                    cit["source_provider"] = "unavailable"
+                    cit["canonical_excerpt_he"] = ""
+                    cit["sefaria_url"] = ""
+                    cit["unresolved_source_id"] = cit.get("unresolved_source_id") or f"unres-{cit['citation_id']}"
+                u_role, diyuk_ph = classify_citation_usage(
+                    c_i, segs_map[cit["seg_index"]], cit["source_anchor"]["char_start"], cit["source_anchor"]["exact_text"]
+                )
+                cit["usage_role"] = u_role
+                if u_role == "diyuk_wording" and not is_unavail_c and cit.get("canonical_excerpt_he"):
+                    pt_match = find_pointed_diyuk_substring(cit["source_anchor"]["exact_text"], cit["canonical_excerpt_he"])
+                    if pt_match:
+                        cit["diyuk_check"]["has_verbal_diyuk"] = True
+                        cit["diyuk_check"]["diyuk_phrase_he"] = pt_match
 
-        ch.annotate_shard_citations(doc)
+            for s_obj in doc.get("segments") or []:
+                seg_subs = (s_obj.get("editorial") or {}).get("sub_segments")
+                if seg_subs:
+                    seg_cits_s = [c for c in doc["citations"] if c["seg_index"] == s_obj["seg_index"]]
+                    s_obj["editorial"]["sub_segments"] = _align_sub_segments_to_citations(
+                        s_obj["source_raw"], seg_subs, seg_cits_s
+                    )
 
-        # Canonical Hebrew display_ref_he on parallels
-        for par in doc["parallels"]:
-            par["display_ref_he"] = hrr.resolve_hebrew_ref(par["sefaria_ref"], par.get("display_ref_he", ""))
+            ch.annotate_shard_citations(doc)
 
-        # Fix opening_anchor label/link sync + preserve curated composite refs!
-        is_v2 = doc.get("schema_version", "1.0.0").startswith("2.") or mid in v2_topics_by_mid
-        leg_oa = doc["mavo"]["opening_anchor"] if is_v2 else (legacy_authored.get(mid, {}).get("mavo", {}).get("opening_anchor_he") or doc["mavo"]["opening_anchor"])
-        synced_oa = sync_opening_anchor(leg_oa, doc["citations"], sec_id, doc["title"]["dibur_hamatchil_he"])
-        if not hrr.is_curated_composite_ref_he(synced_oa["sefaria_ref"], synced_oa.get("display_ref_he", "")):
-            synced_oa["display_ref_he"] = hrr.resolve_hebrew_ref(synced_oa["sefaria_ref"], synced_oa.get("display_ref_he", ""))
-        doc["mavo"]["opening_anchor"] = synced_oa
-        rnh.apply_post_merge_overlay_to_doc(doc, conn_fts.cursor())
-        dt.apply_persisted_nikud_overrides_to_shard(doc, nikud_ctx_overrides)
-        dt.apply_persisted_typo_overrides_to_shard(doc, typo_overrides)
-        all_shards[mid] = (sp, doc)
-    conn_fts.close()
+            # Canonical Hebrew display_ref_he on parallels
+            for par in doc["parallels"]:
+                par["display_ref_he"] = hrr.resolve_hebrew_ref(par["sefaria_ref"], par.get("display_ref_he", ""))
+
+            # Fix opening_anchor label/link sync + preserve curated composite refs!
+            is_v2 = doc.get("schema_version", "1.0.0").startswith("2.") or mid in v2_topics_by_mid
+            leg_oa = doc["mavo"]["opening_anchor"] if is_v2 else (legacy_authored.get(mid, {}).get("mavo", {}).get("opening_anchor_he") or doc["mavo"]["opening_anchor"])
+            synced_oa = sync_opening_anchor(leg_oa, doc["citations"], sec_id, doc["title"]["dibur_hamatchil_he"])
+            if not hrr.is_curated_composite_ref_he(synced_oa["sefaria_ref"], synced_oa.get("display_ref_he", "")):
+                synced_oa["display_ref_he"] = hrr.resolve_hebrew_ref(synced_oa["sefaria_ref"], synced_oa.get("display_ref_he", ""))
+            doc["mavo"]["opening_anchor"] = synced_oa
+            rnh.apply_post_merge_overlay_to_doc(doc, conn_fts.cursor())
+            dt.apply_persisted_nikud_overrides_to_shard(doc, nikud_ctx_overrides)
+            dt.apply_persisted_typo_overrides_to_shard(doc, typo_overrides)
+            all_shards[mid] = (sp, doc)
+    fts_skips.log_summary()
 
     # Canonicalize Topics across ALL shards (merging near-synonymous stems!)
     raw_topic_Stream: list[tuple[str, str, str, list[int], str]] = []
@@ -1251,7 +1236,18 @@ def upgrade_and_rebuild_global_indexes(
                 }
             )
     if extra_v2_topics:
-        v2_topics_by_mid.update(extra_v2_topics)
+        for mid_k, new_items in extra_v2_topics.items():
+            existing_list = v2_topics_by_mid.setdefault(mid_k, [])
+            existing_terms = {
+                strip_nikud(str(item.get("term_he") or "")).strip()
+                for item in existing_list
+                if isinstance(item, dict)
+            }
+            for item in new_items:
+                t_norm = strip_nikud(str(item.get("term_he") or "")).strip()
+                if t_norm and t_norm not in existing_terms:
+                    existing_terms.add(t_norm)
+                    existing_list.append(item)
         atomic_write_json(v2_topics_path, v2_topics_by_mid)
 
     valid_facets = {
@@ -1592,10 +1588,22 @@ def upgrade_and_rebuild_global_indexes(
                         "maamarim": entries,
                     }
                 )
+            raw_stype = smeta["section_type"]
+            norm_stype = "shabbos_meyuchad" if raw_stype == "shabbat_meyuchedet" else raw_stype
+            valid_stypes = (
+                "parsha",
+                "chag",
+                "arba_parshiyos",
+                "shabbos_meyuchad",
+                "rosh_chodesh",
+                "haggadah",
+                "bein_hametzarim",
+                "likutim",
+            )
             built_secs.append(
                 {
                     "section_id": sec_id,
-                    "section_type": smeta["section_type"] if smeta["section_type"] in ("parsha", "chag", "rosh_chodesh", "shabbat_meyuchedet", "arba_parshiyos") else "parsha",
+                    "section_type": norm_stype if norm_stype in valid_stypes else "parsha",
                     "title_he": smeta["title_he"],
                     "sefaria_book_ref": smeta["sefaria_book_ref"],
                     "order": max(1, smeta["order"]),
@@ -1717,7 +1725,7 @@ def upgrade_and_rebuild_global_indexes(
         if not slug_map:
             continue
         bks_sorted = sorted(
-            [(bk_slug, bk_he, bk_ord, sorted(loci.values(), key=lambda l: l["sort_key"])) for bk_slug, (bk_he, bk_ord, loci) in slug_map.items()],
+            [(bk_slug, bk_he, bk_ord, sorted(loci.values(), key=lambda loc: loc["sort_key"])) for bk_slug, (bk_he, bk_ord, loci) in slug_map.items()],
             key=lambda x: (x[2], x[1]),
         )
         built_books = [
@@ -1759,11 +1767,14 @@ def upgrade_and_rebuild_global_indexes(
     )
 
     # Write `manifest.json`
-    conn = sqlite3.connect(str(DB_PATH))
-    local_db_cnt = conn.execute("SELECT COUNT(*) FROM segments").fetchone()[0]
-    conn.close()
+    with open_sqlite(DB_PATH, readonly=True) as conn:
+        local_db_cnt = conn.execute("SELECT COUNT(*) FROM segments").fetchone()[0]
 
-    rejected_cnt = sum(1 for a in existing_audits.values() if a["verdict"] == "rejected")
+    rejected_cnt = sum(
+        1
+        for a in existing_audits.values()
+        if a.get("connection_class") == "parallel_footnote" and a.get("verdict") == "rejected"
+    )
     distinct_sections = {d["section_id"] for _, d in all_shards.values()}
 
     # Rebuild `unresolved_sources.json` & Beit Midrash Knowledge Graph (`data/indexes/graph.json`)
@@ -1809,7 +1820,7 @@ def upgrade_and_rebuild_global_indexes(
             "parallels_verified_blind_agent": blind_pars,
             "parallels_tier1_iyun": tier1_iyun_pars,
             "parallels_tier2_ayen_od": tier2_ayen_pars,
-            "parallels_rejected_by_verifier": max(rejected_cnt, 146),
+            "parallels_rejected_by_verifier": rejected_cnt,
             "themes_verified_blind_agent": len(themes_list),
         },
         "entrypoints": {
@@ -1968,7 +1979,6 @@ def merge_option_c_existing(run_dir: Path) -> list[tuple[str, dict[str, Any]]]:
             seg.pop("elucidation_woven_he", None)
             s_i = seg["seg_index"]
             s_raw = seg["source_raw"]
-            is_yr_hdr = seg["discourse_role"] == "year_header" and len(s_raw.strip()) < 45
             b_obj = by_s.get(s_i, {})
 
             if mode == "full" and b_obj:
@@ -1987,6 +1997,8 @@ def merge_option_c_existing(run_dir: Path) -> list[tuple[str, dict[str, Any]]]:
                 kp = b_obj.get("kp") or b_obj.get("kinyan_prompt_he")
                 if kp:
                     seg["kinyan_prompt_he"] = kp
+
+            is_yr_hdr = seg["discourse_role"] == "year_header" and len(s_raw.strip()) < 45
 
             if not is_yr_hdr:
                 st_he = strip_nikud(str(b_obj.get("step") or b_obj.get("step_he") or "")).strip()
@@ -2016,13 +2028,15 @@ def merge_option_c_existing(run_dir: Path) -> list[tuple[str, dict[str, Any]]]:
         # Collect Option C topics (`full` authored OR `delta_gloss` remapped from v1)
         tops_for_mid: list[dict[str, Any]] = []
         if mode == "full":
-            for tp in auth.get("tops") or auth.get("topics") or []:
-                tops_for_mid.append({
+            tops_for_mid.extend(
+                {
                     "term_he": strip_nikud(tp.get("term") or tp.get("term_he") or "").strip(),
                     "facet_id": tp.get("facet") or tp.get("facet_id") or "avodas_hashem_and_nefesh",
                     "seg_indices": tp.get("segs") or tp.get("seg_indices") or [1],
                     "angle_summary_he": tp.get("ang") or tp.get("angle_summary_he") or doc["title"]["header_he"],
-                })
+                }
+                for tp in (auth.get("tops") or auth.get("topics") or [])
+            )
         else:
             o_mid = new_to_old_mids.get(mid, mid)
             for ot in old_topics_by_mid.get(o_mid, []):
@@ -2051,14 +2065,18 @@ def merge_option_c_existing(run_dir: Path) -> list[tuple[str, dict[str, Any]]]:
         dt.apply_persisted_typo_overrides_to_shard(doc, typo_overrides)
         compiled_by_sec[sec_id][mid] = doc
 
-    # Atomic replacement per migrated section (removes obsolete pre-split shards cleanly)
+    # Atomic replacement per migrated section (write new shards first, then remove obsolete pre-split shards)
     for sec_id, docs_map in compiled_by_sec.items():
         sec_out_dir = DATA_DIR / "maamarim" / sec_id
         sec_out_dir.mkdir(parents=True, exist_ok=True)
-        for old_f in sec_out_dir.glob("*.json"):
-            old_f.unlink()
+        written_names: set[str] = set()
         for mid, doc in sorted(docs_map.items()):
-            atomic_write_json(sec_out_dir / f"{mid}.json", doc)
+            fname = f"{mid}.json"
+            atomic_write_json(sec_out_dir / fname, doc)
+            written_names.add(fname)
+        for old_f in sec_out_dir.glob("*.json"):
+            if old_f.name not in written_names:
+                old_f.unlink()
 
     # Write migrated contextual RT overrides, themes, and v2 topic store
     rt_out = json.loads((run_dir / "migrated_rt_overrides.json").read_text(encoding="utf-8"))

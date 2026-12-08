@@ -37,10 +37,14 @@ import citation_zone_matcher as czm  # noqa: E402
 import fetch_tanach_and_refs as ftr  # noqa: E402
 import prepare_citation_batches as pcb  # noqa: E402
 from smlib.batching import pack_batches  # noqa: E402
-from smlib.catalog import CHASSIDIC_MAHARAL_CATALOG, YEAR_MAP  # noqa: E402
-from smlib.hebrew_text import DIACRITICS_RE, HTML_TAG_RE  # noqa: E402
-from smlib.io import atomic_write_json  # noqa: E402
+from smlib.catalog import CHASSIDIC_MAHARAL_CATALOG, YEAR_MAP, era_for_year  # noqa: E402
+from smlib.hebrew_norm import STOPWORDS_HE, int_to_hebrew_gematria  # noqa: E402
+from smlib.hebrew_text import clean_html, norm_search_consonants  # noqa: E402
+from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
+from smlib.logging_utils import SkipCounter, get_logger  # noqa: E402
 from smlib.watchdog import ProgressWatchdog  # noqa: E402
+
+LOGGER = get_logger("build_compact_packets")
 
 CLASSICAL_CAT_PRIORITY: dict[str, int] = {
     "tanach": 0,
@@ -62,21 +66,7 @@ DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 
 MAX_BATCH_BYTES = 38_000
 
-NIKUD_RE = DIACRITICS_RE
 NON_HEB_RE = re.compile(r"[^\u05D0-\u05EA\s]")
-HTML_RE = HTML_TAG_RE
-
-ABBR_LEXICON: dict[str, str] = {
-    'הקב"ה': "הקדוש ברוך הוא", 'שהקב"ה': "שהקדוש ברוך הוא", 'להקב"ה': "להקדוש ברוך הוא",
-    'השי"ת': "השם יתברך", 'ית"ש': "יתברך שמו", 'חז"ל': "חכמינו זכרונם לברכה",
-    'ז"ל': "זכרונם לברכה", 'רש"י': "רבי שלמה יצחקי", 'ברש"י': "ברבי שלמה יצחקי",
-    'רמב"ן': "רבי משה בן נחמן", 'הרמב"ן': "הרבי משה בן נחמן", 'המהר"ל': "המורנו הרב ליווא מפראג",
-    'במהר"ל': "במורנו הרב ליווא מפראג", 'אאמו"ר': "אדוני אבי מורי ורבי", 'כ"ק': "כבוד קדושת",
-    'מוצש"ק': "מוצאי שבת קודש", 'ר"ח': "ראש חודש", 'יו"ט': "יום טוב", 'ע"י': "על ידי",
-    'כמ"ש': "כמו שכתוב / כמו שאמרו", 'וכמ"ש': "וכמו שכתוב / כמו שאמרו", 'י"ל': "יש לומר",
-    'משא"כ': "מה שאין כן", 'א"ר': "אמר רבי", 'ב"ש': "בית שמאי", 'ב"ה': "בית הלל",
-    'אדה"ר': "אדם הראשון", 'ביהמ"ק': "בית המקדש", 'זוה"ק': "זוהר הקדוש", 'בזוה"ק': "בזוהר הקדוש",
-}
 
 SORTED_CATALOG_PREFIXES = sorted(
     ((pref, *vals) for pref, vals in CHASSIDIC_MAHARAL_CATALOG.items()),
@@ -94,44 +84,16 @@ EXTERNAL_PRINT_CUES: list[tuple[re.Pattern[str], str, str, str]] = [
     (re.compile(r"בסמ\"ג|הסמ\"ג"), "ספר מצוות גדול (סמ\"ג)", "rishonim", ""),
 ]
 
-STOPWORDS = {
-    "של", "על", "אל", "את", "זה", "זו", "זאת", "כי", "אם", "או", "גם", "רק", "כל", "לא", "אין",
-    "יש", "הוא", "היא", "הם", "הן", "היה", "להיות", "כמו", "כן", "אבל", "אך", "עוד", "מה", "מי",
-    "אשר", "בו", "בה", "לו", "לה", "לפי", "ענין", "דבר", "אמר", "כתוב", "כתיב", "הנה", "נראה",
-}
+STOPWORDS = set(STOPWORDS_HE) | {"בו", "בה", "לו", "לה", "לפי", "ענין", "דבר", "אמר", "כתוב", "כתיב", "הנה", "נראה"}
 
 
 def norm_cons(s: str) -> str:
-    s = HTML_RE.sub("", s)
-    s = s.replace("&nbsp;", " ").replace("&thinsp;", " ")
-    s = NIKUD_RE.sub("", s).replace("־", " ")
-    s = s.replace("אלקים", "אלהים").replace("ה'", "יהוה").replace("ה׳", "יהוה")
-    return re.sub(r"\s+", " ", NON_HEB_RE.sub(" ", s)).strip()
+    cleaned = norm_search_consonants(clean_html(s))
+    cleaned = cleaned.replace("אלקים", "אלהים").replace("ה'", "יהוה").replace("ה׳", "יהוה")
+    return re.sub(r"\s+", " ", NON_HEB_RE.sub(" ", cleaned)).strip()
 
 
-def int_to_gematria(n: int) -> str:
-    if n <= 0:
-        return str(n)
-    vals = [
-        (400, "ת"), (300, "ש"), (200, "ר"), (100, "ק"), (90, "צ"), (80, "פ"), (70, "ע"),
-        (60, "ס"), (50, "נ"), (40, "מ"), (30, "ל"), (20, "כ"), (10, "י"), (9, "ט"),
-        (8, "ח"), (7, "ז"), (6, "ו"), (5, "ה"), (4, "ד"), (3, "ג"), (2, "ב"), (1, "א"),
-    ]
-    rem = n
-    out = ""
-    while rem > 0:
-        if rem == 15:
-            out += "טו"
-            break
-        if rem == 16:
-            out += "טז"
-            break
-        for v, ch in vals:
-            if rem >= v:
-                out += ch
-                rem -= v
-                break
-    return f"{out}׳" if len(out) == 1 else f"{out[:-1]}״{out[-1]}"
+int_to_gematria = int_to_hebrew_gematria
 
 
 def format_he_ref(sref: str, fallback_he: str = "") -> str:
@@ -180,196 +142,192 @@ def parse_year_and_occasion(seg1: str, active_year: tuple[str, int], section_id:
     return (yr_he, yr_num), {"tags": sorted(set(tags)), "label_he": lbl}
 
 
-def era_for_year(yr_num: int) -> tuple[str, str]:
-    if yr_num <= 5674:
-        return ("pre_wwi_sochatchov", "לפני מלה\"ע א׳ – סוכטשוב (תר\"ע–תרע\"ד)")
-    if yr_num <= 5678:
-        return ("wwi_refugee_lodz", "שנות המלחמה העולמית – לודז׳ (תרע\"ה–תרע\"ח)")
-    return ("post_wwi_poland_otwock", "לאחר המלחמה – פולין (תרע\"ט–תרפ\"ו)")
-
-
 def flatten_he(val: Any) -> str:
     if isinstance(val, str):
-        return HTML_RE.sub("", val).replace("&nbsp;", " ").replace("&thinsp;", " ").strip()
+        return clean_html(val)
     if isinstance(val, list):
         return " ".join(flatten_he(x) for x in val if x).strip()
     return ""
 
 
 def make_4grams(cons: str) -> str:
-    words = cons.split()
+    words = [w for w in cons.split() if len(w) >= 2]
     if len(words) < 4:
         return "_".join(words) if words else ""
     return " ".join("_".join(words[i : i + 4]) for i in range(len(words) - 3))
 
 
-def ensure_sqlite_updated() -> sqlite3.Connection:
+def ensure_sqlite_updated() -> None:
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(str(DB_PATH))
-    conn.executescript(
-        """
-        CREATE TABLE IF NOT EXISTS segments (
-            sefaria_ref TEXT PRIMARY KEY,
-            sefaria_url TEXT NOT NULL,
-            book_he TEXT NOT NULL,
-            author_he TEXT NOT NULL,
-            category TEXT NOT NULL,
-            intellectual_stream TEXT NOT NULL,
-            stream_label_he TEXT NOT NULL,
-            he_text TEXT NOT NULL,
-            he_consonants TEXT NOT NULL,
-            word_count INTEGER NOT NULL,
-            he_ref TEXT NOT NULL DEFAULT ''
-        );
-        CREATE TABLE IF NOT EXISTS seg_he_refs (
-            sefaria_ref TEXT PRIMARY KEY,
-            he_ref TEXT NOT NULL
-        );
-        CREATE VIRTUAL TABLE IF NOT EXISTS segments_fts USING fts5(
-            sefaria_ref UNINDEXED,
-            he_consonants,
-            shingles_4gram
-        );
-        CREATE TABLE IF NOT EXISTS cocitations (
-            anchor_ref TEXT NOT NULL,
-            target_ref TEXT NOT NULL,
-            category TEXT NOT NULL,
-            PRIMARY KEY (anchor_ref, target_ref)
-        );
-        """
-    )
+    skips = SkipCounter("build_compact_packets", logger=LOGGER)
+    with open_sqlite(DB_PATH) as conn:
+        conn.executescript(
+            """
+            CREATE TABLE IF NOT EXISTS segments (
+                sefaria_ref TEXT PRIMARY KEY,
+                sefaria_url TEXT NOT NULL,
+                book_he TEXT NOT NULL,
+                author_he TEXT NOT NULL,
+                category TEXT NOT NULL,
+                intellectual_stream TEXT NOT NULL,
+                stream_label_he TEXT NOT NULL,
+                he_text TEXT NOT NULL,
+                he_consonants TEXT NOT NULL,
+                word_count INTEGER NOT NULL,
+                he_ref TEXT NOT NULL DEFAULT ''
+            );
+            CREATE TABLE IF NOT EXISTS seg_he_refs (
+                sefaria_ref TEXT PRIMARY KEY,
+                he_ref TEXT NOT NULL
+            );
+            CREATE VIRTUAL TABLE IF NOT EXISTS segments_fts USING fts5(
+                sefaria_ref UNINDEXED,
+                he_consonants,
+                shingles_4gram
+            );
+            CREATE TABLE IF NOT EXISTS cocitations (
+                anchor_ref TEXT NOT NULL,
+                target_ref TEXT NOT NULL,
+                category TEXT NOT NULL,
+                PRIMARY KEY (anchor_ref, target_ref)
+            );
+            """
+        )
 
-    seg_cols = {r[1] for r in conn.execute("PRAGMA table_info(segments)").fetchall()}
-    if "he_ref" not in seg_cols:
-        conn.execute("ALTER TABLE segments ADD COLUMN he_ref TEXT NOT NULL DEFAULT ''")
+        seg_cols = {r[1] for r in conn.execute("PRAGMA table_info(segments)").fetchall()}
+        if "he_ref" not in seg_cols:
+            conn.execute("ALTER TABLE segments ADD COLUMN he_ref TEXT NOT NULL DEFAULT ''")
 
-    existing_refs = {r[0] for r in conn.execute("SELECT sefaria_ref FROM segments")}
-    existing_fts_refs = {r[0] for r in conn.execute("SELECT sefaria_ref FROM segments_fts")}
-    new_segs: list[tuple[Any, ...]] = []
-    new_he_refs: list[tuple[str, str]] = []
-    new_edges: list[tuple[str, str, str]] = []
+        existing_refs = {r[0] for r in conn.execute("SELECT sefaria_ref FROM segments")}
+        existing_fts_refs = {r[0] for r in conn.execute("SELECT sefaria_ref FROM segments_fts")}
+        new_segs: list[tuple[Any, ...]] = []
+        new_he_refs: list[tuple[str, str]] = []
+        new_edges: list[tuple[str, str, str]] = []
 
-    def _queue_seg(tref: str, he_txt: str, cat: str, idx_title: str, he_ref_hint: str = "") -> None:
-        if not tref or not he_txt or tref in existing_refs or tref.startswith("Shem MiShmuel") or hrr.is_non_classical_ref(tref):
-            return
-        cons = norm_cons(he_txt)
-        if not cons:
-            return
-        try:
-            he_ref = hrr.resolve_hebrew_ref(tref, he_ref_hint, allow_book_fallback=True)
-        except Exception:
-            return
-        existing_refs.add(tref)
-        cat_meta = match_catalog(tref)
-        if cat_meta:
-            sefer_he, author_he, stream, stream_he = cat_meta
-            if stream == "maharal":
-                cat_norm = "maharal"
-            elif stream == "kabbalah_rishonim":
-                cat_norm = hrr.resolve_book_meta(tref, cat or idx_title)[0]
+        def _queue_seg(tref: str, he_txt: str, cat: str, idx_title: str, he_ref_hint: str = "") -> None:
+            if not tref or not he_txt or tref in existing_refs or tref.startswith("Shem MiShmuel") or hrr.is_non_classical_ref(tref):
+                return
+            cons = norm_cons(he_txt)
+            if not cons:
+                return
+            try:
+                he_ref = hrr.resolve_hebrew_ref(tref, he_ref_hint, allow_book_fallback=True)
+            except (ValueError, KeyError, TypeError) as exc:
+                skips.add("resolve_he_ref", example=f"{tref}: {exc}")
+                return
+            existing_refs.add(tref)
+            cat_meta = match_catalog(tref)
+            if cat_meta:
+                sefer_he, author_he, stream, stream_he = cat_meta
+                if stream == "maharal":
+                    cat_norm = "maharal"
+                elif stream == "kabbalah_rishonim":
+                    cat_norm = hrr.resolve_book_meta(tref, cat or idx_title)[0]
+                else:
+                    cat_norm = "chassidus_acharonim"
             else:
-                cat_norm = "chassidus_acharonim"
-        else:
-            corp_id, _slug, sefer_he, _ord = hrr.resolve_book_meta(tref, cat or idx_title)
-            author_he = "חז\"ל / מפרשים"
-            cat_norm = corp_id
-            stream = "kabbalah_rishonim"
-            stream_he = "מקורות"
-        url = f"https://www.sefaria.org/{tref.replace(' ', '_').replace(':', '.')}"
-        new_segs.append((tref, url, sefer_he, author_he, cat_norm, stream, stream_he, he_txt, cons, len(cons.split()), he_ref))
-        new_he_refs.append((tref, he_ref))
+                corp_id, _slug, sefer_he, _ord = hrr.resolve_book_meta(tref, cat or idx_title)
+                author_he = "חז\"ל / מפרשים"
+                cat_norm = corp_id
+                stream = "kabbalah_rishonim"
+                stream_he = "מקורות"
+            url = f"https://www.sefaria.org/{tref.replace(' ', '_').replace(':', '.')}"
+            new_segs.append((tref, url, sefer_he, author_he, cat_norm, stream, stream_he, he_txt, cons, len(cons.split()), he_ref))
+            new_he_refs.append((tref, he_ref))
 
-    for cf in sorted(COCITE_DIR.glob("cocite_*.json")):
-        try:
-            raw_c = json.loads(cf.read_text(encoding="utf-8"))
-        except Exception:
-            continue
-        items = raw_c if isinstance(raw_c, list) else raw_c.get("links", [])
-        aref_top = raw_c.get("anchor_ref", "") if isinstance(raw_c, dict) else ""
-        for it in items:
-            if not isinstance(it, dict):
+        for cf in sorted(COCITE_DIR.glob("cocite_*.json")):
+            try:
+                raw_c = json.loads(cf.read_text(encoding="utf-8"))
+            except (OSError, ValueError) as exc:
+                skips.add("corrupt_cocite_json", example=f"{cf.name}: {exc}")
                 continue
-            tref = it.get("ref") or ""
-            aref = it.get("anchor_ref") or aref_top
-            he_txt = flatten_he(it.get("he"))
-            cat = it.get("category") or "Chasidut"
-            if tref and aref and not hrr.is_non_classical_ref(tref):
-                new_edges.append((aref, tref, cat))
-            _queue_seg(tref, he_txt, cat, it.get("index_title") or "", it.get("sourceHeRef") or it.get("heRef") or "")
+            items = raw_c if isinstance(raw_c, list) else raw_c.get("links", [])
+            aref_top = raw_c.get("anchor_ref", "") if isinstance(raw_c, dict) else ""
+            for it in items:
+                if not isinstance(it, dict):
+                    continue
+                tref = it.get("ref") or ""
+                aref = it.get("anchor_ref") or aref_top
+                he_txt = flatten_he(it.get("he"))
+                cat = it.get("category") or "Chasidut"
+                if tref and aref and not hrr.is_non_classical_ref(tref):
+                    new_edges.append((aref, tref, cat))
+                _queue_seg(tref, he_txt, cat, it.get("index_title") or "", it.get("sourceHeRef") or it.get("heRef") or "")
 
-    for lf in sorted(RAW_DIR.glob("shem_mishmuel_*_links.json")):
-        try:
-            raw_l = json.loads(lf.read_text(encoding="utf-8"))
-        except Exception:
-            continue
-        flat_l = raw_l if isinstance(raw_l, list) else [x for sub in raw_l.values() for x in sub]
-        for lk in flat_l:
-            if isinstance(lk, dict):
-                _queue_seg(
-                    lk.get("ref") or "",
-                    flatten_he(lk.get("he")),
-                    lk.get("category") or "",
-                    lk.get("index_title") or "",
-                    lk.get("sourceHeRef") or lk.get("heRef") or "",
-                )
-
-    vague_texts_dir = RAW_DIR / "vague_sources" / "texts"
-    if vague_texts_dir.exists():
-        def _flatten_vague_doc(val: Any, ref: str, href: str, cat: str, idx_title: str) -> None:
-            if isinstance(val, str):
-                txt_clean = HTML_RE.sub("", val).replace("&nbsp;", " ").replace("&thinsp;", " ").strip()
-                if len(txt_clean) >= 12:
-                    _queue_seg(ref, txt_clean, cat, idx_title, href)
-            elif isinstance(val, list):
-                for idx_v, sub_v in enumerate(val, 1):
-                    sep = ":" if re.search(r"\d+$", ref) else " "
-                    hsep = ":" if re.search(r"[א-ת][׳״]?$", href) else " "
-                    _flatten_vague_doc(
-                        sub_v,
-                        f"{ref}{sep}{idx_v}",
-                        f"{href}{hsep}{int_to_gematria(idx_v)}" if href else "",
-                        cat,
-                        idx_title,
+        for lf in sorted(RAW_DIR.glob("shem_mishmuel_*_links.json")):
+            try:
+                raw_l = json.loads(lf.read_text(encoding="utf-8"))
+            except (OSError, ValueError) as exc:
+                skips.add("corrupt_links_json", example=f"{lf.name}: {exc}")
+                continue
+            flat_l = raw_l if isinstance(raw_l, list) else [x for sub in raw_l.values() for x in sub]
+            for lk in flat_l:
+                if isinstance(lk, dict):
+                    _queue_seg(
+                        lk.get("ref") or "",
+                        flatten_he(lk.get("he")),
+                        lk.get("category") or "",
+                        lk.get("index_title") or "",
+                        lk.get("sourceHeRef") or lk.get("heRef") or "",
                     )
 
-        for tf in sorted(vague_texts_dir.glob("*.json")):
-            try:
-                tdoc = json.loads(tf.read_text(encoding="utf-8"))
-            except Exception:
-                continue
-            if not isinstance(tdoc, dict) or tdoc.get("error") or not tdoc.get("he"):
-                continue
-            base_ref = (tdoc.get("ref") or tdoc.get("sectionRef") or "").strip()
-            if not base_ref or base_ref.startswith("Shem MiShmuel") or hrr.is_non_classical_ref(base_ref):
-                continue
-            base_he = (tdoc.get("heRef") or tdoc.get("heSectionRef") or "").strip()
-            cats = tdoc.get("categories") or []
-            cat = cats[0] if cats else (tdoc.get("type") or "")
-            _flatten_vague_doc(tdoc.get("he"), base_ref, base_he, cat, tdoc.get("indexTitle") or "")
+        vague_texts_dir = RAW_DIR / "vague_sources" / "texts"
+        if vague_texts_dir.exists():
+            def _flatten_vague_doc(val: Any, ref: str, href: str, cat: str, idx_title: str) -> None:
+                if isinstance(val, str):
+                    txt_clean = clean_html(val)
+                    if len(txt_clean) >= 12:
+                        _queue_seg(ref, txt_clean, cat, idx_title, href)
+                elif isinstance(val, list):
+                    for idx_v, sub_v in enumerate(val, 1):
+                        sep = ":" if re.search(r"\d+[ab]?$", ref) else " "
+                        hsep = ":" if re.search(r"[א-ת][׳״]?$", href) else " "
+                        _flatten_vague_doc(
+                            sub_v,
+                            f"{ref}{sep}{idx_v}",
+                            f"{href}{hsep}{int_to_gematria(idx_v)}" if href else "",
+                            cat,
+                            idx_title,
+                        )
 
-    if new_segs:
-        conn.executemany(
-            "INSERT OR IGNORE INTO segments (sefaria_ref, sefaria_url, book_he, author_he, category, intellectual_stream, stream_label_he, he_text, he_consonants, word_count, he_ref) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-            new_segs,
-        )
-        conn.executemany("INSERT OR IGNORE INTO seg_he_refs VALUES (?,?)", new_he_refs)
-        new_fts_rows = [
-            (r[0], r[8], make_4grams(r[8]))
-            for r in new_segs
-            if r[0] not in existing_fts_refs
-        ]
-        if new_fts_rows:
+            for tf in sorted(vague_texts_dir.glob("*.json")):
+                try:
+                    tdoc = json.loads(tf.read_text(encoding="utf-8"))
+                except (OSError, ValueError) as exc:
+                    skips.add("corrupt_vague_json", example=f"{tf.name}: {exc}")
+                    continue
+                if not isinstance(tdoc, dict) or tdoc.get("error") or not tdoc.get("he"):
+                    continue
+                base_ref = (tdoc.get("ref") or tdoc.get("sectionRef") or "").strip()
+                if not base_ref or base_ref.startswith("Shem MiShmuel") or hrr.is_non_classical_ref(base_ref):
+                    continue
+                base_he = (tdoc.get("heRef") or tdoc.get("heSectionRef") or "").strip()
+                cats = tdoc.get("categories") or []
+                cat = cats[0] if cats else (tdoc.get("type") or "")
+                _flatten_vague_doc(tdoc.get("he"), base_ref, base_he, cat, tdoc.get("indexTitle") or "")
+
+        if new_segs:
             conn.executemany(
-                "INSERT INTO segments_fts(sefaria_ref, he_consonants, shingles_4gram) VALUES (?,?,?)",
-                new_fts_rows,
+                "INSERT OR IGNORE INTO segments (sefaria_ref, sefaria_url, book_he, author_he, category, intellectual_stream, stream_label_he, he_text, he_consonants, word_count, he_ref) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                new_segs,
             )
-    if new_edges:
-        conn.executemany("INSERT OR IGNORE INTO cocitations VALUES (?,?,?)", new_edges)
-    conn.commit()
-    conn.close()
+            conn.executemany("INSERT OR IGNORE INTO seg_he_refs VALUES (?,?)", new_he_refs)
+            new_fts_rows = [
+                (r[0], r[8], make_4grams(r[8]))
+                for r in new_segs
+                if r[0] not in existing_fts_refs
+            ]
+            if new_fts_rows:
+                conn.executemany(
+                    "INSERT INTO segments_fts(sefaria_ref, he_consonants, shingles_4gram) VALUES (?,?,?)",
+                    new_fts_rows,
+                )
+        if new_edges:
+            conn.executemany("INSERT OR IGNORE INTO cocitations VALUES (?,?,?)", new_edges)
+        conn.commit()
+    skips.log_summary()
     ftr.index_cached_tanach()
     ftr.index_cached_cited_refs()
-    return sqlite3.connect(str(DB_PATH))
 
 
 def match_catalog(tref: str) -> tuple[str, str, str, str] | None:
@@ -495,9 +453,7 @@ def main() -> int:
             seg["_split_hints"] = pcb.propose_paragraph_splits(seg["source_raw"], toks_full, zones, min_words=90)
             seg["_toks_compact"] = " ".join(f"{t['w']}:{t['raw']}" for t in toks_full)
 
-    (run_dir / "segment_tokens_index.json").write_text(
-        json.dumps(segment_tokens_index, ensure_ascii=False), encoding="utf-8"
-    )
+    atomic_write_json(run_dir / "segment_tokens_index.json", segment_tokens_index, indent=None)
 
     if not args.repack_only:
         atomic_write_json(
@@ -539,7 +495,25 @@ def main() -> int:
 
 
 def _build_packets_from_sqlite(plan: dict[str, Any], run_dir: Path) -> list[dict[str, Any]]:
-    conn = ensure_sqlite_updated()
+    ensure_sqlite_updated()
+    with open_sqlite(DB_PATH) as conn:
+        full_packets = _build_packets_with_conn(conn, plan, run_dir)
+    # Try enriching candidate_parallels with the 6-channel Dense+Hybrid retriever across all 9 streams
+    try:
+        import parallel_retriever as pr  # noqa: E402
+
+        rich_cands, _ = pr.retrieve_candidates_for_units(full_packets, run_dir=run_dir, require_embeddings=False)
+        for pkt in full_packets:
+            rich = rich_cands.get(pkt["maamar_id"])
+            if rich:
+                pkt["candidate_parallels"] = rich
+    except Exception as e:
+        LOGGER.warning("Using built-in TF-IDF parallel candidates: %s", e)
+        print(f"[build_compact_packets] Note: using built-in TF-IDF parallel candidates ({e})")
+    return full_packets
+
+
+def _build_packets_with_conn(conn: sqlite3.Connection, plan: dict[str, Any], run_dir: Path) -> list[dict[str, Any]]:
 
     # Preload whitelisted classical Chassidic/Maharal TF-IDF vectors + IAF co-citation weights
     classical_docs: dict[str, tuple[str, tuple[str, str, str, str], Counter[str]]] = {}
@@ -608,6 +582,18 @@ def _build_packets_from_sqlite(plan: dict[str, Any], run_dir: Path) -> list[dict
         cand_cits: list[dict[str, Any]] = []
         cited_anchors_for_iaf: list[str] = []
         seen_cit_refs: set[tuple[int, str]] = set()
+        seg_analysis_cache: dict[int, tuple[list[Any], list[Any]]] = {}
+
+        def _get_seg_analysis(idx: int) -> tuple[list[Any], list[Any]]:
+            cached = seg_analysis_cache.get(idx)
+            if cached is None:
+                s_raw_val = built_segs[idx - 1]["source_raw"]
+                t_val = czm.tokenize_raw(s_raw_val)
+                z_val = czm.partition_citation_zones(s_raw_val, t_val)
+                cached = (t_val, z_val)
+                seg_analysis_cache[idx] = cached
+            return cached
+
         for lk in links_list:
             sref = lk.get("ref") or ""
             cat_raw = lk.get("category") or ""
@@ -629,8 +615,7 @@ def _build_packets_from_sqlite(plan: dict[str, Any], run_dir: Path) -> list[dict
             if not he_exc:
                 continue
             seg_raw = built_segs[s_idx - 1]["source_raw"]
-            toks_seg = czm.tokenize_raw(seg_raw)
-            zones_seg = czm.partition_citation_zones(seg_raw, toks_seg)
+            toks_seg, zones_seg = _get_seg_analysis(s_idx)
             z_res = czm.find_zone_constrained_anchor(seg_raw, he_exc, sref, zones_seg, toks_seg)
             if z_res is None:
                 continue
@@ -658,8 +643,7 @@ def _build_packets_from_sqlite(plan: dict[str, Any], run_dir: Path) -> list[dict
                 continue
             s_idx = bseg["seg_index"]
             s_raw = bseg["source_raw"]
-            toks_seg = czm.tokenize_raw(s_raw)
-            zones_seg = czm.partition_citation_zones(s_raw, toks_seg)
+            toks_seg, zones_seg = _get_seg_analysis(s_idx)
             for fh in czm.scan_fts_candidates_in_segment(conn, s_raw, zones_seg, toks_seg):
                 r_sref = fh["sefaria_ref"]
                 if (s_idx, r_sref) in seen_cit_refs or fh["overlap"] < 0.72:
@@ -712,14 +696,14 @@ def _build_packets_from_sqlite(plan: dict[str, Any], run_dir: Path) -> list[dict
         m_tf = Counter(m_toks)
         m_vec = {w: (1.0 + math.log(c)) * idf.get(w, 1.0) for w, c in m_tf.items()}
         m_norm = math.sqrt(sum(v * v for v in m_vec.values())) or 1.0
-        cocite_scores: Counter[str] = Counter()
+        cocite_scores: dict[str, float] = defaultdict(float)
         for aref in cited_anchors_for_iaf:
             targets_for_a = cocite_targets_by_anchor.get(aref, [])
             if targets_for_a:
                 iaf = math.log(1.0 + (n_docs / (len(targets_for_a) + 1.0)))
                 for tref in targets_for_a:
                     cocite_scores[tref] += iaf
-        dot_accum: Counter[str] = Counter()
+        dot_accum: dict[str, float] = defaultdict(float)
         for w, m_wt in m_vec.items():
             for tref, t_wt in postings.get(w, ()):
                 dot_accum[tref] += m_wt * t_wt
@@ -776,7 +760,7 @@ def _build_packets_from_sqlite(plan: dict[str, Any], run_dir: Path) -> list[dict
     if split_units:
         sec_links_cache: dict[str, dict[str, list[dict[str, Any]]]] = {}
         wd_pkts = ProgressWatchdog("build_packets", total=len(split_units), heartbeat_s=10.0, warn_item_s=15.0)
-        for u_idx, u in enumerate(split_units, 1):
+        for u in split_units:
             mid_u = u["maamar_id"]
             wd_pkts.start_item(mid_u)
             sec_id = u["section_id"]
@@ -840,8 +824,7 @@ def _build_packets_from_sqlite(plan: dict[str, Any], run_dir: Path) -> list[dict
         sec_nikud_file = NAKDAN_DIR / f"shem_mishmuel_{sec_slug}_nikud.json"
 
         if per_ch_files:
-            for nf in per_ch_files:
-                chapters_loaded.append(json.loads(nf.read_text(encoding="utf-8")))
+            chapters_loaded = [json.loads(nf.read_text(encoding="utf-8")) for nf in per_ch_files]
         elif sec_text_file.exists() and sec_nikud_file.exists():
             t_json = json.loads(sec_text_file.read_text(encoding="utf-8"))
             he_chs = t_json.get("he") or []
@@ -898,198 +881,27 @@ def _build_packets_from_sqlite(plan: dict[str, Any], run_dir: Path) -> list[dict
             dh_he = " ".join(dh_seg.split()[:10])[:68]
 
             built_segs = []
-            for s_i, (r_txt, n_txt) in enumerate(zip(raw_segs, nikud_segs), 1):
+            padded_nikud = [
+                nikud_segs[idx_seg] if idx_seg < len(nikud_segs) else r_txt
+                for idx_seg, r_txt in enumerate(raw_segs)
+            ]
+            for s_i, (r_txt, n_txt) in enumerate(zip(raw_segs, padded_nikud, strict=True), 1):
                 built_segs.append(
                     {
                         "seg_index": s_i,
                         "sefaria_segment_ref": f"{nd['sefaria_ref']}:{s_i}",
                         "source_raw": r_txt,
                         "source_nikud": n_txt,
+                        "is_year_header": (s_i == 1 and len(r_txt.strip()) < 45 and len(raw_segs) >= 2),
                         "rashei_tevos": extract_rashei_tevos(r_txt),
                     }
                 )
 
-            # Tier 1 + Tier 2 + Tier 3 (explicit unconfirmed circle) citations
-            cand_cits: list[dict[str, Any]] = []
-            cited_anchors_for_iaf: list[str] = []
-            seen_cit_refs: set[tuple[int, str]] = set()
-
-            for lk in links_by_ch.get(str(ch_num), []):
-                sref = lk.get("ref") or ""
-                cat_raw = lk.get("category") or ""
-                if not sref or hrr.is_non_classical_ref(sref) or cat_raw not in ("Tanakh", "Talmud", "Midrash", "Kabbalah", "Commentary"):
-                    continue
-                aref_sm = lk.get("anchorRef") or ""
-                m_seg = re.search(r":(\d+)$", aref_sm)
-                s_idx = int(m_seg.group(1)) if m_seg else (2 if len(built_segs) > 1 else 1)
-                s_idx = max(1, min(len(built_segs), s_idx))
-                if (s_idx, sref) in seen_cit_refs:
-                    continue
-                seen_cit_refs.add((s_idx, sref))
-                he_exc = flatten_he(lk.get("he"))
-                if not he_exc:
-                    continue
-
-                seg_raw = built_segs[s_idx - 1]["source_raw"]
-                toks_seg = czm.tokenize_raw(seg_raw)
-                zones_seg = czm.partition_citation_zones(seg_raw, toks_seg)
-                z_res = czm.find_zone_constrained_anchor(seg_raw, he_exc, sref, zones_seg, toks_seg)
-                if z_res is None:
-                    continue
-                best_span = (z_res[0], z_res[1], z_res[2])
-                best_ov = z_res[3]
-
-                cat_map = {
-                    "Tanakh": "tanach", "Talmud": "bavli", "Midrash": "midrash_aggadah",
-                    "Kabbalah": "zohar_kabbalah", "Commentary": "rishonim",
-                }
-                cited_anchors_for_iaf.append(sref)
-                cit_cat = hrr.citation_category_for_ref(sref, cat_map.get(cat_raw, "rishonim"))
-                disp_he = hrr.resolve_hebrew_ref(sref, flatten_he(lk.get("sourceHeRef") or lk.get("heRef") or ""))
-                cand_cits.append(
-                    {
-                        "seg_index": s_idx,
-                        "source_anchor": {"char_start": best_span[0], "char_end": best_span[1], "exact_text": best_span[2]},
-                        "category": cit_cat,
-                        "display_ref_he": disp_he,
-                        "sefaria_ref": sref,
-                        "sefaria_url": f"https://www.sefaria.org/{sref.replace(' ', '_').replace(':', '.')}",
-                        "canonical_excerpt_he": he_exc[:360],
-                        "ngram_overlap": best_ov,
-                        "unconfirmed_external": False,
-                    }
-                )
-
-            # Tier 2: Cue-partitioned Local SQLite `segments_fts` fallback across ALL segments (finds inlaid verses & Chazal quotes too!)
-            for bseg in built_segs:
-                s_idx = bseg["seg_index"]
-                s_raw = bseg["source_raw"]
-                toks_seg = czm.tokenize_raw(s_raw)
-                zones_seg = czm.partition_citation_zones(s_raw, toks_seg)
-                for fh in czm.scan_fts_candidates_in_segment(conn, s_raw, zones_seg, toks_seg):
-                    r_sref = fh["sefaria_ref"]
-                    if (s_idx, r_sref) in seen_cit_refs or fh["overlap"] < 0.72:
-                        continue
-                    seen_cit_refs.add((s_idx, r_sref))
-                    cited_anchors_for_iaf.append(r_sref)
-                    row_he_ref = conn.execute("SELECT he_ref FROM segments WHERE sefaria_ref=?", (r_sref,)).fetchone()
-                    r_he_ref = row_he_ref[0] if row_he_ref else ""
-                    cand_cits.append(
-                        {
-                            "seg_index": s_idx,
-                            "source_anchor": {"char_start": fh["cs"], "char_end": fh["ce"], "exact_text": fh["exact_text"]},
-                            "category": fh["category"],
-                            "display_ref_he": format_he_ref(r_sref, r_he_ref),
-                            "sefaria_ref": r_sref,
-                            "sefaria_url": f"https://www.sefaria.org/{r_sref.replace(' ', '_').replace(':', '.')}",
-                            "canonical_excerpt_he": fh["he_excerpt"][:360],
-                            "ngram_overlap": fh["overlap"],
-                            "unconfirmed_external": False,
-                        }
-                    )
-
-            # Tier 3: Detect explicit named external works (Avnei Nezer, Panim Yafot, etc.) -> ○ circle marker
-            segs_with_cit = {c["seg_index"] for c in cand_cits}
-            for bseg in built_segs:
-                s_idx = bseg["seg_index"]
-                s_raw = bseg["source_raw"]
-                for pat, disp_he, cat_code, fallback_url in EXTERNAL_PRINT_CUES:
-                    m_ext = pat.search(s_raw)
-                    if m_ext and (s_idx, disp_he) not in seen_cit_refs and s_idx not in segs_with_cit:
-                        seen_cit_refs.add((s_idx, disp_he))
-                        cand_cits.append(
-                            {
-                                "seg_index": s_idx,
-                                "source_anchor": {"char_start": m_ext.start(), "char_end": m_ext.end(), "exact_text": m_ext.group(0)},
-                                "category": cat_code,
-                                "display_ref_he": disp_he,
-                                "sefaria_ref": f"External:{disp_he}",
-                                "sefaria_url": "",
-                                "canonical_excerpt_he": "",
-                                "ngram_overlap": 0.0,
-                                "unconfirmed_external": True,
-                                "source_text_available": False,
-                                "source_provider": "unavailable",
-                            }
-                        )
-
-            # Score candidate parallels via IAF-weighted Co-Citation + TF-IDF cosine threshold!
+            cand_cits, cited_anchors_for_iaf = _extract_unit_citations(
+                built_segs, links_by_ch.get(str(ch_num), []), orig_seg_to_new=None
+            )
             maamar_cons = norm_cons(" ".join(raw_segs))
-            m_toks = [w for w in maamar_cons.split() if len(w) >= 3 and w not in STOPWORDS]
-            m_tf = Counter(m_toks)
-            m_vec = {w: (1.0 + math.log(c)) * idf.get(w, 1.0) for w, c in m_tf.items()}
-            m_norm = math.sqrt(sum(v * v for v in m_vec.values())) or 1.0
-
-            cocite_scores: Counter[str] = Counter()
-            for aref in cited_anchors_for_iaf:
-                targets_for_a = cocite_targets_by_anchor.get(aref, [])
-                if targets_for_a:
-                    # Inverse Anchor Frequency: rare shared Midrash/Gemara weighs 4x-6x more than generic Shabbat 21b!
-                    iaf = math.log(1.0 + (n_docs / (len(targets_for_a) + 1.0)))
-                    for tref in targets_for_a:
-                        cocite_scores[tref] += iaf
-
-            dot_accum: Counter[str] = Counter()
-            for w, m_wt in m_vec.items():
-                for tref, t_wt in postings.get(w, ()):
-                    dot_accum[tref] += m_wt * t_wt
-
-            candidate_trefs = set(dot_accum.keys()) | set(cocite_scores.keys())
-            scored_pars: list[tuple[float, str]] = []
-            for tref in candidate_trefs:
-                if tref not in classical_docs:
-                    continue
-                cos = dot_accum.get(tref, 0.0) / (m_norm * doc_norms[tref])
-                hybrid = cos + 0.045 * cocite_scores.get(tref, 0.0)
-                if cos >= 0.085 or (cocite_scores.get(tref, 0.0) >= 3.0 and cos >= 0.055):
-                    scored_pars.append((hybrid, tref))
-
-            scored_pars.sort(reverse=True)
-            cand_pars = []
-            seen_books: set[str] = set()
-            seen_streams: set[str] = set()
-            selected_trefs: set[str] = set()
-
-            def _try_add_parallel(sc_val: float, tref: str, require_new_stream: bool) -> bool:
-                he_raw_t, (sefer_he, author_he, stream, stream_he), _ = classical_docs[tref]
-                if tref in selected_trefs or sefer_he in seen_books:
-                    return False
-                if require_new_stream and stream in seen_streams:
-                    return False
-                try:
-                    disp_he = format_he_ref(tref, sefer_he)
-                except ValueError:
-                    return False
-                selected_trefs.add(tref)
-                seen_books.add(sefer_he)
-                seen_streams.add(stream)
-                cand_pars.append(
-                    {
-                        "sefaria_ref": tref,
-                        "sefaria_url": f"https://www.sefaria.org/{tref.replace(' ', '_').replace(':', '.')}",
-                        "sefer_he": sefer_he,
-                        "author_he": author_he,
-                        "intellectual_stream": stream,
-                        "stream_label_he": stream_he,
-                        "display_ref_he": disp_he,
-                        "default_seg_index": 2 if len(built_segs) > 1 else 1,
-                        "target_excerpt_he": he_raw_t[:340],
-                        "hybrid_score": round(sc_val, 4),
-                    }
-                )
-                return True
-
-            # Pass 1: maximize stream diversity across distinct intellectual streams (<= 1 per book)
-            for sc_val, tref in scored_pars:
-                _try_add_parallel(sc_val, tref, require_new_stream=True)
-                if len(cand_pars) >= 4:
-                    break
-            # Pass 2: fill remaining slots up to 4 from highest-scoring unseen books
-            if len(cand_pars) < 4:
-                for sc_val, tref in scored_pars:
-                    _try_add_parallel(sc_val, tref, require_new_stream=False)
-                    if len(cand_pars) >= 4:
-                        break
+            cand_pars = _fallback_tfidf_parallels(raw_segs, cited_anchors_for_iaf, built_segs)
 
             full_packets.append(
                 {
@@ -1114,19 +926,6 @@ def _build_packets_from_sqlite(plan: dict[str, Any], run_dir: Path) -> list[dict
                 }
             )
 
-    conn.close()
-
-    # Try enriching candidate_parallels with the 6-channel Dense+Hybrid retriever across all 9 streams
-    try:
-        import parallel_retriever as pr  # noqa: E402
-
-        rich_cands, _ = pr.retrieve_candidates_for_units(full_packets, run_dir=run_dir, require_embeddings=False)
-        for pkt in full_packets:
-            rich = rich_cands.get(pkt["maamar_id"])
-            if rich:
-                pkt["candidate_parallels"] = rich
-    except Exception as e:
-        print(f"[build_compact_packets] Note: using built-in TF-IDF parallel candidates ({e})")
     return full_packets
 
 

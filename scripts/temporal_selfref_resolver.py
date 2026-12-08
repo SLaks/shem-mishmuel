@@ -23,7 +23,6 @@ import sqlite3
 import sys
 from collections import defaultdict
 from dataclasses import dataclass
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -38,7 +37,7 @@ from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
 from smlib.blind import enforce_canary_gate  # noqa: E402
 from smlib.catalog import NODE_CATALOG  # noqa: E402
 from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics  # noqa: E402
-from smlib.io import atomic_write_json  # noqa: E402
+from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -52,23 +51,23 @@ _PUNCT_RE = re.compile(r"[^א-ת0-9\s]+")
 
 # Chronological Yom Tov / Moed predecessor map spanning all 68 Shem MiShmuel sections
 MOED_PREDECESSORS: dict[str, list[str]] = {
-    "erev-rosh-hashanah": ["nitzavim", "vayeilech", "ki-tavo"],
+    "erev-rosh-hashanah": ["nitzavim", "vayeilech", "ki-savo"],
     "rosh-hashanah": ["erev-rosh-hashanah", "vayeilech", "nitzavim"],
-    "shabbat-shuva": ["rosh-hashanah", "erev-rosh-hashanah", "vayeilech", "haazinu"],
-    "yom-kippur": ["shabbat-shuva", "rosh-hashanah", "haazinu", "erev-rosh-hashanah"],
-    "sukkot": ["yom-kippur", "shabbat-shuva", "rosh-hashanah", "haazinu"],
-    "shabbat-chol-hamoed-sukkot": ["sukkot", "yom-kippur", "shabbat-shuva"],
-    "hoshana-rabba": ["sukkot", "shabbat-chol-hamoed-sukkot", "yom-kippur"],
-    "shemini-atzeret": ["hoshana-rabba", "sukkot", "shabbat-chol-hamoed-sukkot"],
+    "shabbat-shuvah": ["rosh-hashanah", "erev-rosh-hashanah", "vayeilech", "haazinu"],
+    "yom-kippur": ["shabbat-shuvah", "rosh-hashanah", "haazinu", "erev-rosh-hashanah"],
+    "sukkot": ["yom-kippur", "shabbat-shuvah", "rosh-hashanah", "haazinu"],
+    "shabbat-chol-hamoed-sukkot": ["sukkot", "yom-kippur", "shabbat-shuvah"],
+    "hoshana-rabbah": ["sukkot", "shabbat-chol-hamoed-sukkot", "yom-kippur"],
+    "shemini-atzeret": ["hoshana-rabbah", "sukkot", "shabbat-chol-hamoed-sukkot"],
     "chanukah": ["vayeshev", "vayishlach", "vayetzei"],
     "miketz": ["chanukah", "vayeshev"],
     "vayigash": ["miketz", "chanukah"],
-    "purim": ["ki-tisa", "tetzaveh", "vayakhel", "terumah"],
-    "passover": ["tzav", "metzora", "shmini", "vayikra"],
-    "shavuot": ["bamidbar", "bechukotai", "naso"],
+    "purim": ["ki-sisa", "tetzaveh", "vayakhel", "terumah"],
+    "pesach": ["tzav", "metzora", "shemini", "vayikra"],
+    "shavuot": ["bamidbar", "bechukosai", "nasso"],
     "vayechi": ["vayigash", "miketz"],
-    "devarim": ["masei", "matot"],
-    "bereshit": ["vzot-haberachah", "shemini-atzeret", "sukkot"],
+    "devarim": ["masei", "matos"],
+    "bereishis": ["vezos-haberachah", "shemini-atzeret", "sukkot"],
 }
 
 # Build Parsha sequence (Bereshit .. V'Zot HaBerachah) from NODE_CATALOG dynamically
@@ -86,7 +85,7 @@ for _i, _sid in enumerate(_PARSHA_SEQUENCE):
 
 # Section alias map for explicit named references across ALL 68 sections
 _SECTION_ALIAS_PAIRS: list[tuple[str, str]] = []
-for _nname, (_sid, _vid, _stype, _ord, _title_he, _aliases) in NODE_CATALOG.items():
+for _sid, _vid, _stype, _ord, _title_he, _aliases in NODE_CATALOG.values():
     clean_t = _NIKUD_RE.sub("", _title_he).replace("פרשת ", "").strip()
     if clean_t:
         _SECTION_ALIAS_PAIRS.append((clean_t, _sid))
@@ -104,35 +103,35 @@ _SECTION_ALIAS_PAIRS.extend([
     ('יו"כ', "yom-kippur"),
     ("יום כפור", "yom-kippur"),
     ("יום הכיפורים", "yom-kippur"),
-    ("שבת תשובה", "shabbat-shuva"),
-    ("שבת שובה", "shabbat-shuva"),
+    ("שבת תשובה", "shabbat-shuvah"),
+    ("שבת שובה", "shabbat-shuvah"),
     ('שמע"צ', "shemini-atzeret"),
     ('שמח"ת', "shemini-atzeret"),
-    ('הו"ר', "hoshana-rabba"),
+    ('הו"ר', "hoshana-rabbah"),
     ("חג הסוכות", "sukkot"),
-    ("חג המצות", "passover"),
-    ("ליל הסדר", "passover"),
-    ('שש"פ', "passover"),
+    ("חג המצות", "pesach"),
+    ("ליל הסדר", "pesach"),
+    ('שש"פ', "pesach"),
     ("שבת הגדול", "tzav"),
     ("שבועות", "shavuot"),
     ("מתן תורה", "shavuot"),
     ("פורים", "purim"),
     ("חנוכה", "chanukah"),
-    ("חיי שרה", "chayei-sarah"),
+    ("חיי שרה", "chayei-sara"),
     ("לך לך", "lech-lecha"),
-    ("ואתחנן", "vaetchanan"),
+    ("ואתחנן", "vaeschanan"),
     ("ויקרא", "vayikra"),
-    ("שמיני", "shmini"),
-    ("אחרי מות", "achrei-mot"),
-    ("בחקותי", "bechukotai"),
-    ("בהעלותך", "behaalotcha"),
-    ("שלח לך", "shlach"),
-    ("שלח", "shlach"),
-    ("כי תשא", "ki-tisa"),
-    ("כי תצא", "ki-teitzei"),
-    ("כי תבוא", "ki-tavo"),
+    ("שמיני", "shemini"),
+    ("אחרי מות", "acharei-mos"),
+    ("בחקותי", "bechukosai"),
+    ("בהעלותך", "behaalotecha"),
+    ("שלח לך", "shelach"),
+    ("שלח", "shelach"),
+    ("כי תשא", "ki-sisa"),
+    ("כי תצא", "ki-seitzei"),
+    ("כי תבוא", "ki-savo"),
     ("נצבים", "nitzavim"),
-    ("וזאת הברכה", "vzot-haberachah"),
+    ("וזאת הברכה", "vezos-haberachah"),
 ])
 _SECTION_ALIAS_PAIRS.sort(key=lambda kv: len(kv[0]), reverse=True)
 
@@ -231,7 +230,7 @@ def extract_self_ref_cues(unit_text: str, current_section_id: str) -> list[Tempo
     plain_chars: list[str] = []
     plain_to_raw: list[int] = []
     for ri, ch in enumerate(raw):
-        if "\u0591" <= ch <= "\u05C7":
+        if _NIKUD_RE.match(ch):
             continue
         plain_chars.append(ch)
         plain_to_raw.append(ri)
@@ -539,13 +538,35 @@ def prepare_inline_selfref_candidates(
     non_selfref_phrases = store.get_active_set("selfref", "non_selfref_phrases") if store else set()
     rejected_selfref_pairs = store.get_active_set("selfref", "rejected_selfref_pairs") if store else set()
     shards, ref_to_shard = _load_assembled_map()
-    con = sqlite3.connect(str(SQLITE_PATH))
+    with open_sqlite(SQLITE_PATH, readonly=True) as con:
+        all_units = con.execute(
+            """SELECT unit_ref, section_id, section_title_he, chapter, start_seg, end_seg,
+                      year_he, year_num, sefaria_url, he_text, he_consonants, word_count, he_ref
+               FROM shem_mishmuel_corpus WHERE word_count >= 25"""
+        ).fetchall()
+        return _prepare_candidates_with_con(
+            con,
+            run_dir=run_dir,
+            use_dense=use_dense,
+            non_selfref_phrases=non_selfref_phrases,
+            rejected_selfref_pairs=rejected_selfref_pairs,
+            shards=shards,
+            ref_to_shard=ref_to_shard,
+            all_units=all_units,
+        )
 
-    all_units = con.execute(
-        """SELECT unit_ref, section_id, section_title_he, chapter, start_seg, end_seg,
-                  year_he, year_num, sefaria_url, he_text, he_consonants, word_count, he_ref
-           FROM shem_mishmuel_corpus WHERE word_count >= 25"""
-    ).fetchall()
+
+def _prepare_candidates_with_con(
+    con: sqlite3.Connection,
+    *,
+    run_dir: Path,
+    use_dense: bool,
+    non_selfref_phrases: set[str],
+    rejected_selfref_pairs: set[str],
+    shards: dict[str, tuple[Path, dict[str, Any]]],
+    ref_to_shard: dict[str, tuple[str, int]],
+    all_units: list[tuple[Any, ...]],
+) -> int:
     unit_by_ref = {r[0]: r for r in all_units}
     section_ord_map = {meta[0]: meta[3] for meta in NODE_CATALOG.values()}
 
@@ -695,13 +716,20 @@ def prepare_inline_selfref_candidates(
                 if not valid_refs:
                     continue
 
-                # Signal 2: Dense E5 over chronologically valid units
                 dense_scores: dict[str, float] = {}
                 if use_dense:
                     try:
                         import semantic_embeddings as se
-                        for dsc, rk in se.search_shem_mishmuel_dense(con, combined_window or raw[max(sb_start, cs - 40) : min(sb_end, ce + 200)], allowed_refs=valid_refs, top_k=16, min_score=None):
-                            dense_scores[rk] = dsc
+                        dense_scores = {
+                            rk: dsc
+                            for dsc, rk in se.search_shem_mishmuel_dense(
+                                con,
+                                combined_window or raw[max(sb_start, cs - 40) : min(sb_end, ce + 200)],
+                                allowed_refs=valid_refs,
+                                top_k=16,
+                                min_score=None,
+                            )
+                        }
                     except Exception:
                         pass
 
@@ -773,7 +801,6 @@ def prepare_inline_selfref_candidates(
                     item["target_seg_index"] = t_seg or 1
                 candidates_out.append(item)
 
-    con.close()
     atomic_write_json(run_dir / "selfref_candidates.json", {"items": candidates_out})
     print(f"Extracted {len(candidates_out)} self-reference candidates -> {run_dir / 'selfref_candidates.json'}")
     return 0
@@ -811,9 +838,8 @@ def prepare_selfref_blind(run_dir: Path, canary_seed: int | None = None) -> int:
     cand_doc = json.loads((run_dir / "selfref_candidates.json").read_text(encoding="utf-8"))
     items = cand_doc.get("items", [])
     shards, _ = _load_assembled_map()
-    con = sqlite3.connect(str(SQLITE_PATH))
-    pool = con.execute("SELECT unit_ref, section_title_he, he_text, he_ref FROM shem_mishmuel_corpus WHERE word_count >= 35 LIMIT 400").fetchall()
-    con.close()
+    with open_sqlite(SQLITE_PATH, readonly=True) as con:
+        pool = con.execute("SELECT unit_ref, section_title_he, he_text, he_ref FROM shem_mishmuel_corpus WHERE word_count >= 35 LIMIT 400").fetchall()
 
     blind_dir = run_dir / "selfref_blind_batches"
     blind_dir.mkdir(parents=True, exist_ok=True)
@@ -1009,7 +1035,7 @@ def merge_selfref_verdicts(
         for sr in raw_srefs:
             by_seg[int(sr["seg_index"])].append(sr)
         kept_srefs: list[dict[str, Any]] = []
-        for s_idx, group in sorted(by_seg.items()):
+        for _s_idx, group in sorted(by_seg.items()):
             ordered = sorted(group, key=lambda x: (-float(x["confidence"]), x["source_anchor"]["char_start"]))
             chosen_seg: list[dict[str, Any]] = []
             for cand in ordered:
@@ -1313,7 +1339,7 @@ def cluster_beit_abba_echoes(con: sqlite3.Connection) -> list[dict[str, Any]]:
 
 def build_beit_abba_echo_clusters(db_path: Path = SQLITE_PATH) -> list[dict[str, Any]]:
     """Connect to `db_path`, rebuild `beit_abba_echo_clusters`, and close cleanly."""
-    with sqlite3.connect(str(db_path)) as con:
+    with open_sqlite(db_path) as con:
         return cluster_beit_abba_echoes(con)
 
 

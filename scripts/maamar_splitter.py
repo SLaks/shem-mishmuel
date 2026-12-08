@@ -40,9 +40,13 @@ if str(ROOT / "scripts") not in sys.path:
 
 from smlib.batching import pack_batches  # noqa: E402
 from smlib.blind import gate  # noqa: E402
-from smlib.catalog import CANONICAL_YEAR_HE, NODE_CATALOG, YEAR_MAP, era_for_year, section_title_he  # noqa: E402
+from smlib.catalog import CANONICAL_YEAR_HE, YEAR_MAP, era_for_year, section_title_he  # noqa: E402
+from smlib.hebrew_norm import norm_quotes as _sm_norm_quotes  # noqa: E402
+from smlib.hebrew_text import clean_html  # noqa: E402
 from smlib.io import atomic_write_json  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
+
+_YEAR_MAP_SORTED: list[tuple[str, int]] = sorted(YEAR_MAP.items(), key=lambda kv: len(kv[0]), reverse=True)
 
 RAW_DIR = ROOT / "local_db" / "sefaria_raw"
 NAKDAN_DIR = RAW_DIR / "nakdan"
@@ -77,7 +81,7 @@ FRESH_TOPIC_OPEN_RE = re.compile(
 
 
 def strip_html(s: str) -> str:
-    return HTML_RE.sub("", s or "").replace("&nbsp;", " ").replace("&thinsp;", " ").strip()
+    return clean_html(s)
 
 
 def safe_slug(s: str) -> str:
@@ -92,7 +96,7 @@ def extract_bold_prefix(html_seg: str) -> str:
 
 
 def norm_quotes(s: str) -> str:
-    return (s or "").replace("״", '"').replace("׳", "'").strip()
+    return _sm_norm_quotes(s).strip()
 
 
 def parse_year_and_occasion(
@@ -101,7 +105,7 @@ def parse_year_and_occasion(
     yr_he, yr_num = active_year
     s_norm = norm_quotes(seg1)
     # Prefer longest key match first so תרע"ו matches before תר"ע, and normalize chronograms to canonical שנה
-    for k_he, k_num in sorted(YEAR_MAP.items(), key=lambda kv: len(kv[0]), reverse=True):
+    for k_he, k_num in _YEAR_MAP_SORTED:
         if k_he in s_norm:
             yr_num = k_num
             yr_he = CANONICAL_YEAR_HE.get(k_num, k_he)
@@ -195,7 +199,7 @@ def parse_year_and_occasion(
     # Pesach, Sefirah, Shavuot, Bein HaMetzarim & Nechemta
     if "שבת הגדול" in s_norm:
         tags.append("shabbat_hagadol")
-    if any(k in s_norm for k in ("ערב פסח", 'ע"פ')):
+    if "ערב פסח" in s_norm or ('ע"פ' in s_norm and ("פסח" in s_norm or "ניסן" in s_norm or section_id == "pesach")):
         tags.append("erev_pesach")
     if any(k in s_norm for k in ("שביעי של פסח", "שש\"פ", "ליל ז' דפסח")):
         tags.append("shevii_shel_pesach")
@@ -356,18 +360,19 @@ def write_split_batches(run_dir: Path, chapter_records: list[dict[str, Any]]) ->
     batches_dir = run_dir / "split_batches"
     atomic_write_json(run_dir / "split_plan.json", chapter_records)
 
-    multi_items = []
-    for rec in chapter_records:
-        if rec["needs_llm"]:
-            multi_items.append({
-                "k": rec["chapter_key"],
-                "ref": rec["sefaria_ref"],
-                "occ": rec["occ_label"],
-                "body_start": rec["body_start"],
-                "last_seg": rec["last_seg"],
-                "proposed": rec["proposed_groups"],
-                "segs": rec["previews"],
-            })
+    multi_items = [
+        {
+            "k": rec["chapter_key"],
+            "ref": rec["sefaria_ref"],
+            "occ": rec["occ_label"],
+            "body_start": rec["body_start"],
+            "last_seg": rec["last_seg"],
+            "proposed": rec["proposed_groups"],
+            "segs": rec["previews"],
+        }
+        for rec in chapter_records
+        if rec["needs_llm"]
+    ]
 
     b_idx = _pack_batches_with_tail_merge(
         multi_items, batches_dir, "sbatch", MAX_SPLIT_BATCH_BYTES, tail_merge_bytes=44_000, min_tail=2
@@ -750,7 +755,6 @@ def cmd_apply_existing(run_dir: Path) -> int:
 
     for rec in chapters:
         sec_id = rec["section_id"]
-        ch_num = rec["chapter"]
         ch_ref = rec["sefaria_ref"]
         yr_num = rec["year"]["numeric"]
         groups: list[list[int]] = rec["groups"]

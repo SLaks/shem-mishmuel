@@ -16,6 +16,7 @@ from typing import Any
 
 import citation_zone_matcher as czm
 import hebrew_ref_resolver as hrr
+from smlib.hebrew_norm import parse_hebrew_gematria
 from smlib.logging_utils import get_logger
 
 log = get_logger("citation_chain_builder")
@@ -74,36 +75,24 @@ _EXTRA_TANACH_ALIASES_HE: dict[str, str] = {
     "מלכים א": "I Kings",
     "מלכים ב": "II Kings",
 }
-_HE_TO_EN_TANACH: dict[str, str] = {}
-for _en_b, (_he_b, _ord_b) in hrr.TANACH_BOOKS_HE.items():
-    if _en_b.startswith(("1 ", "2 ")):
-        continue
-    _HE_TO_EN_TANACH[_he_b] = _en_b
-for _k_he, _v_en in _EXTRA_TANACH_ALIASES_HE.items():
-    _HE_TO_EN_TANACH[_k_he] = _v_en
+_HE_TO_EN_TANACH = {
+    _he_b: _en_b
+    for _en_b, (_he_b, _ord_b) in hrr.TANACH_BOOKS_HE.items()
+    if not _en_b.startswith(("1 ", "2 "))
+}
+_HE_TO_EN_TANACH.update(_EXTRA_TANACH_ALIASES_HE)
 _HE_TO_EN_TANACH_SORTED = sorted(_HE_TO_EN_TANACH.items(), key=lambda kv: -len(kv[0]))
 
 _PROCLITICS = set("מבלכהושד")
 
 
 def _parse_hebrew_gematria_int(tok: str) -> int | None:
-    clean = re.sub(r"[^א-ת]", "", tok or "")
-    if not clean:
+    raw = (tok or "").strip()
+    if not raw:
         return None
-    if clean.isdigit():
-        return int(clean)
-    vals = {
-        "א": 1, "ב": 2, "ג": 3, "ד": 4, "ה": 5, "ו": 6, "ז": 7, "ח": 8, "ט": 9,
-        "י": 10, "כ": 20, "ך": 20, "ל": 30, "מ": 40, "ם": 40, "נ": 50, "ן": 50,
-        "ס": 60, "ע": 70, "פ": 80, "ף": 80, "צ": 90, "ץ": 90, "ק": 100, "ר": 200,
-        "ש": 300, "ת": 400,
-    }
-    total = 0
-    for ch in clean:
-        if ch not in vals:
-            return None
-        total += vals[ch]
-    return total if total > 0 else None
+    if raw.isdigit():
+        return int(raw)
+    return parse_hebrew_gematria(raw)
 
 
 def _parse_he_tanach_ref(raw_inner: str) -> str | None:
@@ -373,8 +362,7 @@ def deduplicate_same_segment_citations(doc: dict[str, Any]) -> bool:
         for g in grp:
             if g.get("source_anchor"):
                 raw_anchors.append(g["source_anchor"])
-            for ex in g.get("extra_anchors") or []:
-                raw_anchors.append(ex)
+            raw_anchors.extend(g.get("extra_anchors") or [])
 
         seg = segs_by_idx.get(int(primary["seg_index"]))
         seg_raw = (seg or {}).get("source_raw", "")
@@ -703,17 +691,16 @@ def trim_tail_swallow_anchors(doc: dict[str, Any], sqlite_cur: sqlite3.Cursor | 
         seg_raw = seg.get("source_raw", "")
         subs = (seg.get("editorial") or {}).get("sub_segments") or []
 
-        def _same_sub(cs: int, ce: int) -> bool:
-            if not subs:
+        def _same_sub(cs: int, ce: int, subs_val: list[Any] = subs) -> bool:
+            if not subs_val:
                 return True
-            return any(int(sb["raw_start"]) <= cs and ce <= int(sb["raw_end"]) for sb in subs)
+            return any(int(sb["raw_start"]) <= cs and ce <= int(sb["raw_end"]) for sb in subs_val)
 
         # Collect all (cit, anchor_dict) pairs
         entries: list[tuple[dict[str, Any], dict[str, Any]]] = []
         for c in seg_cits:
             entries.append((c, c["source_anchor"]))
-            for ea in c.get("extra_anchors") or []:
-                entries.append((c, ea))
+            entries.extend((c, ea) for ea in (c.get("extra_anchors") or []))
 
         for outer_c, outer_anc in entries:
             o_cs, o_ce = int(outer_anc["char_start"]), int(outer_anc["char_end"])
@@ -1014,7 +1001,7 @@ def harvest_inner_tanach_citations(
                     "blind_inputs": {
                         "shem_mishmuel_ref": sm_ref,
                         "candidate_sefaria_ref": vref,
-                        "input_payload_sha256": hashlib.sha256(f"{cid}:{vref}:{ex}".encode("utf-8")).hexdigest(),
+                        "input_payload_sha256": hashlib.sha256(f"{cid}:{vref}:{ex}".encode()).hexdigest(),
                     },
                     "deterministic_checks": {
                         "ref_exists_in_local_sefaria_db": True,

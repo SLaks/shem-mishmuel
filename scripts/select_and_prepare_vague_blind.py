@@ -17,7 +17,6 @@ import json
 import math
 import random
 import re
-import sqlite3
 import sys
 from pathlib import Path
 from typing import Any
@@ -31,7 +30,7 @@ from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore
 from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
 from smlib.blind import gate  # noqa: E402
 from smlib.hebrew_text import DIACRITICS_RE, HTML_TAG_RE, clean_he as _sm_clean_he, norm_search_consonants, strip_diacritics  # noqa: E402
-from smlib.io import atomic_write_json  # noqa: E402
+from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
 
 SHORTLIST_PATH = ROOT / "local_db" / "vague_candidates_shortlist.json"
 INVENTORY_PATH = ROOT / "local_db" / "vague_refs_inventory.json"
@@ -246,17 +245,16 @@ def cmd_prepare_author_batches(
         print(f"Prepared 0 author batch(es) (0 unresolved items in {shortlist_path}).")
         return 0
 
-    conn = sqlite3.connect(str(DB_PATH))
-    cur = conn.cursor()
     pin_cache: dict[str, tuple[str, str]] = {}
-    for pref in set(PINNED_REFS.values()):
-        row = cur.execute(
-            "SELECT s.he_text, COALESCE(h.he_ref, '') FROM segments s LEFT JOIN seg_he_refs h ON s.sefaria_ref=h.sefaria_ref WHERE s.sefaria_ref=?",
-            (pref,),
-        ).fetchone()
-        if row:
-            pin_cache[pref] = (row[0], row[1] or "שער הפסוקים, ספר קהלת ח׳–ט׳")
-    conn.close()
+    with open_sqlite(DB_PATH, readonly=True) as conn:
+        cur = conn.cursor()
+        for pref in set(PINNED_REFS.values()):
+            row = cur.execute(
+                "SELECT s.he_text, COALESCE(h.he_ref, '') FROM segments s LEFT JOIN seg_he_refs h ON s.sefaria_ref=h.sefaria_ref WHERE s.sefaria_ref=?",
+                (pref,),
+            ).fetchone()
+            if row:
+                pin_cache[pref] = (row[0], row[1] or "שער הפסוקים, ספר קהלת ח׳–ט׳")
 
     compact_items: list[dict[str, Any]] = []
     for it in items:
@@ -373,7 +371,7 @@ def cmd_build_blind_batches(run_dir: Path | None = None) -> int:
             "authored_summary": {"total": 0, "sefaria_match": 0, "external_print": 0, "unresolved": 0},
             "blind_items_meta": {},
         }
-        blind_key_path.write_text(json.dumps(key_doc, ensure_ascii=False, indent=2), encoding="utf-8")
+        atomic_write_json(blind_key_path, key_doc)
         print(f"Built 0 blind batch(es) (0 unresolved items) -> {blind_key_path}.")
         return 0
 
@@ -384,87 +382,86 @@ def cmd_build_blind_batches(run_dir: Path | None = None) -> int:
         print(f"ERROR: Missing {len(missing)} authored items: {missing[:10]}")
         return 2
 
-    conn = sqlite3.connect(str(DB_PATH))
-    cur = conn.cursor()
+    with open_sqlite(DB_PATH, readonly=True) as conn:
+        cur = conn.cursor()
 
-    def fetch_sqlite_text(sref: str) -> str | None:
-        row = cur.execute("SELECT he_text FROM segments WHERE sefaria_ref=?", (sref,)).fetchone()
-        return row[0] if row else None
+        def fetch_sqlite_text(sref: str) -> str | None:
+            row = cur.execute("SELECT he_text FROM segments WHERE sefaria_ref=?", (sref,)).fetchone()
+            return row[0] if row else None
 
-    shard_cache: dict[str, dict[str, Any]] = {}
-    real_entries: list[tuple[dict[str, Any], dict[str, Any]]] = []
-    ext_cnt = 0
-    unres_cnt = 0
+        shard_cache: dict[str, dict[str, Any]] = {}
+        real_entries: list[tuple[dict[str, Any], dict[str, Any]]] = []
+        ext_cnt = 0
+        unres_cnt = 0
 
-    for vid, inv_it in sorted(shortlist_by_id.items()):
-        dec = authored[vid]
-        res = dec["resolution"]
-        if res == "external_print":
-            ext_cnt += 1
-            if not (dec.get("external_title_he") and dec.get("attribution_note_he")):
-                print(f"ERROR: {vid} external_print missing external_title_he or attribution_note_he")
+        for vid, inv_it in sorted(shortlist_by_id.items()):
+            dec = authored[vid]
+            res = dec["resolution"]
+            if res == "external_print":
+                ext_cnt += 1
+                if not (dec.get("external_title_he") and dec.get("attribution_note_he")):
+                    print(f"ERROR: {vid} external_print missing external_title_he or attribution_note_he")
+                    return 2
+                continue
+            if res == "unresolved":
+                unres_cnt += 1
+                continue
+            if res != "sefaria_match":
+                print(f"ERROR: Invalid resolution {res!r} on {vid}")
                 return 2
-            continue
-        if res == "unresolved":
-            unres_cnt += 1
-            continue
-        if res != "sefaria_match":
-            print(f"ERROR: Invalid resolution {res!r} on {vid}")
-            return 2
 
-        sel_ref = (dec.get("selected_sefaria_ref") or "").strip()
-        if not sel_ref:
-            print(f"ERROR: {vid} sefaria_match missing selected_sefaria_ref")
-            return 2
-        if not (dec.get("attribution_note_he") or "").strip():
-            print(f"ERROR: {vid} sefaria_match missing attribution_note_he")
-            return 2
+            sel_ref = (dec.get("selected_sefaria_ref") or "").strip()
+            if not sel_ref:
+                print(f"ERROR: {vid} sefaria_match missing selected_sefaria_ref")
+                return 2
+            if not (dec.get("attribution_note_he") or "").strip():
+                print(f"ERROR: {vid} sefaria_match missing attribution_note_he")
+                return 2
 
-        db_he = fetch_sqlite_text(sel_ref)
-        if not db_he:
-            print(f"ERROR: {sel_ref!r} not found in local sefaria.sqlite!")
-            return 2
+            db_he = fetch_sqlite_text(sel_ref)
+            if not db_he:
+                print(f"ERROR: {sel_ref!r} not found in local sefaria.sqlite!")
+                return 2
 
-        sm_ref, raw_seg = shard_ref_lookup(inv_it["maamar_id"], inv_it["seg_index"], shard_cache)
-        anc = inv_it["source_anchor"]
-        passage_he = center_source_passage(raw_seg, anc["char_start"], anc["char_end"], 340)
-        qtoks = set(norm_tokens(anc["exact_text"]))
-        verbatim_he = center_excerpt(db_he, qtoks, 650)
-        phash = hashlib.sha256(f"{passage_he}||{sel_ref}||{verbatim_he}".encode("utf-8")).hexdigest()
+            sm_ref, raw_seg = shard_ref_lookup(inv_it["maamar_id"], inv_it["seg_index"], shard_cache)
+            anc = inv_it["source_anchor"]
+            passage_he = center_source_passage(raw_seg, anc["char_start"], anc["char_end"], 340)
+            qtoks = set(norm_tokens(anc["exact_text"]))
+            verbatim_he = center_excerpt(db_he, qtoks, 650)
+            phash = hashlib.sha256(f"{passage_he}||{sel_ref}||{verbatim_he}".encode()).hexdigest()
 
-        blind_payload = {
-            "blind_id": "",  # populated after shuffling with canaries
-            "connection_class": "citation",
-            "shem_mishmuel_passage_he": passage_he,
-            "target_sefaria_ref": sel_ref,
-            "target_verbatim_he": verbatim_he,
-        }
-        meta = {
-            "vague_id": vid,
-            "is_canary": False,
-            "maamar_id": inv_it["maamar_id"],
-            "seg_index": inv_it["seg_index"],
-            "shem_mishmuel_ref": sm_ref,
-            "candidate_sefaria_ref": sel_ref,
-            "ngram_overlap": compute_overlap(anc["exact_text"], verbatim_he),
-            "payload_hash": phash,
-        }
-        real_entries.append((blind_payload, meta))
+            blind_payload = {
+                "blind_id": "",  # populated after shuffling with canaries
+                "connection_class": "citation",
+                "shem_mishmuel_passage_he": passage_he,
+                "target_sefaria_ref": sel_ref,
+                "target_verbatim_he": verbatim_he,
+            }
+            meta = {
+                "vague_id": vid,
+                "is_canary": False,
+                "maamar_id": inv_it["maamar_id"],
+                "seg_index": inv_it["seg_index"],
+                "shem_mishmuel_ref": sm_ref,
+                "candidate_sefaria_ref": sel_ref,
+                "ngram_overlap": compute_overlap(anc["exact_text"], verbatim_he),
+                "payload_hash": phash,
+            }
+            real_entries.append((blind_payload, meta))
 
-    # Build >= 12% of total items as topical negative Canary Decoys sampled across all classical DB categories
-    n_canaries = max(4, math.ceil(0.15 * len(real_entries))) if real_entries else 0
-    canary_pool = cur.execute(
-        """
-        SELECT sefaria_ref, he_text FROM segments
-        WHERE sefaria_ref NOT LIKE 'Shem MiShmuel%'
-          AND sefaria_ref NOT LIKE 'External:%'
-          AND category IN ('tanach', 'bavli', 'midrash_aggadah', 'rishonim', 'zohar_kabbalah', 'maharal', 'chassidus_acharonim')
-          AND word_count BETWEEN 25 AND 120
-        ORDER BY sefaria_ref
-        LIMIT 2500
-        """
-    ).fetchall()
-    conn.close()
+        # Build >= 12% of total items as topical negative Canary Decoys sampled across all classical DB categories
+        n_canaries = max(4, math.ceil(0.15 * len(real_entries))) if real_entries else 0
+        canary_pool = cur.execute(
+            """
+            SELECT sefaria_ref, he_text FROM segments
+            WHERE sefaria_ref NOT LIKE 'Shem MiShmuel%'
+              AND sefaria_ref NOT LIKE 'External:%'
+              AND category IN ('tanach', 'bavli', 'midrash_aggadah', 'rishonim', 'zohar_kabbalah', 'maharal', 'chassidus_acharonim')
+              AND word_count BETWEEN 25 AND 120
+            ORDER BY sefaria_ref
+            LIMIT 2500
+            """
+        ).fetchall()
 
     rng = random.Random(derive_run_seed(run_dir.name if run_dir else "default", "vague_blind"))
     shuffled_cands = list(canary_pool)
@@ -490,7 +487,7 @@ def cmd_build_blind_batches(run_dir: Path | None = None) -> int:
             if (src_bi & cbi) or compute_overlap(src_payload["shem_mishmuel_passage_he"], ctxt) >= 0.15:
                 continue
             decoy_verb = center_excerpt(ctxt, set(), 420)
-            phash = hashlib.sha256(f"{src_payload['shem_mishmuel_passage_he']}||{cref}||{decoy_verb}".encode("utf-8")).hexdigest()
+            phash = hashlib.sha256(f"{src_payload['shem_mishmuel_passage_he']}||{cref}||{decoy_verb}".encode()).hexdigest()
             c_idx = len(canary_entries) + 1
             c_vid = f"canary-vag-{run_slug}-{c_idx:02d}" if run_slug else f"canary-vag-{c_idx:02d}"
             d_payload = {

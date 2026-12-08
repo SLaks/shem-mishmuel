@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import nikud_aligner as na  # noqa: E402
 from smlib import net as smnet  # noqa: E402
 from smlib.blind import gate  # noqa: E402
-from smlib.io import atomic_write_json  # noqa: E402
+from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
 
 log = get_logger("repair_nikud_and_homographs")
@@ -331,7 +331,7 @@ def map_dicta_to_records_with_morph(
 
     all_tok_opts: list[list[str]] = []
     all_tok_morph: list[list[dict[str, str]]] = []
-    for rec, span_items in zip(records, aligned_groups):
+    for rec, span_items in zip(records, aligned_groups, strict=True):
         if na.should_skip_token_nikud(rec["raw_tok"]) or not span_items:
             all_tok_opts.append([])
             all_tok_morph.append([])
@@ -467,7 +467,7 @@ def cmd_fetch_dicta(limit: int = 0, refresh_morph: bool = False) -> int:
                 d_res = post_dicta(endpoint, batch_text, addmorph=True)
                 flat_recs: list[dict[str, Any]] = []
                 seg_slices: list[tuple[int, int, int, list[dict[str, Any]]]] = []
-                for s_idx, htxt, recs in ch:
+                for s_idx, _htxt, recs in ch:
                     st_i = len(flat_recs)
                     flat_recs.extend(recs)
                     seg_slices.append((s_idx, st_i, len(flat_recs), recs))
@@ -482,7 +482,7 @@ def cmd_fetch_dicta(limit: int = 0, refresh_morph: bool = False) -> int:
                 batch_mapped_ok = False
 
             if not batch_mapped_ok:
-                for s_idx, htxt, recs in ch:
+                for s_idx, _htxt, recs in ch:
                     d_res = post_dicta(endpoint, htxt, addmorph=True)
                     opts, morph = map_dicta_to_records_with_morph(htxt, recs, d_res)
                     seg_results[str(s_idx)] = {"raw_toks": [r["raw_tok"] for r in recs], "opts": opts, "morph": morph}
@@ -588,9 +588,9 @@ def _align_anchor_to_sefaria(
         if not is_tanach or not raw_keys[0]:
             return []
         rk, rr = raw_keys[0], raw_roots[0]
-        hits = [st for st, sk in zip(sef_toks, sef_keys) if sk == rk]
+        hits = [st for st, sk in zip(sef_toks, sef_keys, strict=True) if sk == rk]
         if not hits and len(na.strip_nikud(raw_toks[0]).strip(na.PUNCT_TRIM)) >= 4:
-            hits = [st for st, sr in zip(sef_toks, sef_roots) if sr == rr]
+            hits = [st for st, sr in zip(sef_toks, sef_roots, strict=True) if sr == rr]
         if not hits:
             return []
         cands: list[str] = []
@@ -611,7 +611,7 @@ def _align_anchor_to_sefaria(
     for sk in sef_keys:
         freq[sk] += 1
     k_weights: dict[str, float] = {}
-    for rk, rt in zip(raw_keys, raw_toks):
+    for rk, rt in zip(raw_keys, raw_toks, strict=True):
         cons = na.strip_nikud(rt).strip(na.PUNCT_TRIM)
         if cons in _OVERLAY_STOPWORDS or len(cons) <= 2:
             k_weights[rk] = 0.15
@@ -1027,7 +1027,7 @@ def _has_positional_shin_sin_flip(chosen_str: str, alt_str: str) -> bool:
     cl2 = [(c, m) for c, m in na.cluster_hebrew(na.clean_dicta_option(alt_str).strip(na.PUNCT_TRIM)) if na.HEBREW_LETTER_RE.match(c)]
     if len(cl1) != len(cl2):
         return False
-    return any(c1 == "\u05E9" and c2 == "\u05E9" and "\u05C1" in m1 and "\u05C2" in m2 for (c1, m1), (c2, m2) in zip(cl1, cl2))
+    return any(c1 == "\u05E9" and c2 == "\u05E9" and "\u05C1" in m1 and "\u05C2" in m2 for (c1, m1), (c2, m2) in zip(cl1, cl2, strict=True))
 
 
 def _morph_has(meta: dict[str, str] | None, *keywords: str) -> bool:
@@ -1059,20 +1059,19 @@ def _prefix_count(meta: dict[str, str] | None, pointed: str) -> int:
 def _starts_piel_or_hifil_l_m(pointed: str, prefix_char: str) -> bool:
     """Detect לְאַ../לְהַ../לְ../מְ../מַ.. verbal/participle vocalization."""
     c_str = na.clean_dicta_option(pointed).lstrip(na.PUNCT_TRIM)
-    return (
-        c_str.startswith(f"{prefix_char}\u05B0")
-        or c_str.startswith(f"{prefix_char}\u05B7")
-        or c_str.startswith(f"{prefix_char}\u05B4")
-        or c_str.startswith(f"{prefix_char}\u05BB")
-    )
+    return c_str.startswith((
+        f"{prefix_char}\u05B0",
+        f"{prefix_char}\u05B7",
+        f"{prefix_char}\u05B4",
+        f"{prefix_char}\u05BB",
+    ))
 
 
 def _starts_noun_prep_l_m(pointed: str, prefix_char: str) -> bool:
     c_str = na.clean_dicta_option(pointed).lstrip(na.PUNCT_TRIM)
     # e.g. מֵאֶחָד / מִקָּרְבָּן / לְאֶחָד
     return (
-        c_str.startswith(f"{prefix_char}\u05B5")
-        or c_str.startswith(f"{prefix_char}\u05B4")
+        c_str.startswith((f"{prefix_char}\u05B5", f"{prefix_char}\u05B4"))
         or (prefix_char == "ל" and c_str.startswith("ל\u05B0א\u05B6"))
         or (prefix_char == "מ" and c_str.startswith("מ\u05B4ק"))
     )
@@ -1178,7 +1177,7 @@ def classify_morph_clash(
             return "r5_pre_shel_noun", cand_opts
 
     # Rule 6: נ- subject-person clash (1PL נְבָרֵר vs 3SG NIFAL נִבְרַר)
-    if (core.startswith("נ") or core.startswith("ונ")) and len(lets) >= 4:
+    if core.startswith(("נ", "ונ")) and len(lets) >= 4:
         has_1pl = any("\u05E0\u05B0" in na.clean_dicta_option(o) for o in cand_opts)
         has_3sg = any("\u05E0\u05B4" in na.clean_dicta_option(o) for o in cand_opts)
         if has_1pl and has_3sg:
@@ -1189,7 +1188,7 @@ def classify_morph_clash(
     # Rule 7: Verbless temporal/subordinate + dative/cognate (מֵעֵת בִּשֵּׂר לוֹ בְּשׂוֹרָה)
     prev_t = set(stripped[max(0, tok_idx - 3) : tok_idx])
     after_t = stripped[tok_idx + 1 : min(n, tok_idx + 4)]
-    if any(p in _TEMPORAL_SUB_CUES or p.startswith("כש") or p.startswith("מש") for p in prev_t):
+    if any(p in _TEMPORAL_SUB_CUES or p.startswith(("כש", "מש")) for p in prev_t):
         if any(a in _DATIVE_CUES for a in after_t):
             if _morph_has(m0, "NOUN") or ("\u05B8" in chosen and any("\u05B4" in o for o in cand_opts[1:])):
                 return "r7_temporal_dative_verb", cand_opts
@@ -1268,7 +1267,7 @@ def run_layers_1_to_3(sqlite_conn: sqlite3.Connection) -> tuple[dict[str, dict[i
         doc = json.loads(sp.read_text(encoding="utf-8"))
         mid = doc["maamar_id"]
         cpath = CACHE_DIR / f"{mid}.json"
-        assert cpath.exists(), f"Missing Dicta cache for {mid}; run --fetch-dicta first."
+        gate(cpath.exists(), "repair_nikud_and_homographs", "missing_dicta_cache", f"Missing Dicta cache for {mid}; run --fetch-dicta first.")
         cache = json.loads(cpath.read_text(encoding="utf-8"))["segments"]
 
         shard_state[mid] = {}
@@ -1280,7 +1279,7 @@ def run_layers_1_to_3(sqlite_conn: sqlite3.Connection) -> tuple[dict[str, dict[i
             raw_words = [t[2] for t in tok_spans]
             old_words = old_nk.split()
             c_seg = cache[str(s_idx)]
-            assert c_seg["raw_toks"] == raw_words, f"Token mismatch in cache {mid}:{s_idx}"
+            gate(c_seg["raw_toks"] == raw_words, "repair_nikud_and_homographs", "cache_token_mismatch", f"Token mismatch in cache {mid}:{s_idx}")
             all_opts: list[list[str]] = c_seg["opts"]
             all_morphs: list[list[dict[str, str]]] = c_seg.get("morph") or [[] for _ in raw_words]
 
@@ -1376,9 +1375,8 @@ def cmd_prepare_homograph_batches() -> int:
     for f in BATCH_DIR.glob("*.json"):
         f.unlink()
 
-    conn = sqlite3.connect(str(SQLITE_PATH))
-    shard_state, stats = run_layers_1_to_3(conn)
-    conn.close()
+    with open_sqlite(SQLITE_PATH) as conn:
+        shard_state, stats = run_layers_1_to_3(conn)
     print("Layers 1-3 stats:", stats)
 
     # Rule 9d pre-pass: detect within-maamar minority outliers among dicta_ktm tokens
@@ -1386,7 +1384,7 @@ def cmd_prepare_homograph_batches() -> int:
     for mid, segs in shard_state.items():
         cnt_by_core: dict[str, Counter[str]] = defaultdict(Counter)
         for st in segs.values():
-            for rtok, ch, tg in zip(st["raw_words"], st["choices"], st["layer_tags"]):
+            for rtok, ch, tg in zip(st["raw_words"], st["choices"], st["layer_tags"], strict=True):
                 if tg != "dicta_ktm":
                     continue
                 core = na.strip_nikud(rtok).strip(na.PUNCT_TRIM)
@@ -1498,7 +1496,7 @@ def cmd_prepare_homograph_batches() -> int:
 def reconstruct_segment_nikud(raw: str, tok_spans: list[tuple[int, int, str]], choices: list[str]) -> str:
     parts: list[str] = []
     pos = 0
-    for (rs, re_end, _), pt in zip(tok_spans, choices):
+    for (rs, re_end, _), pt in zip(tok_spans, choices, strict=True):
         parts.append(raw[pos:rs])
         parts.append(pt)
         pos = re_end
@@ -1538,24 +1536,22 @@ def apply_post_merge_overlay_to_doc(doc: dict[str, Any], sqlite_cur: sqlite3.Cur
 
 def cmd_overlay_only() -> int:
     """Re-run Sefaria citation overlay + collocations onto existing shards without regenerating Layer 4."""
-    conn = sqlite3.connect(str(SQLITE_PATH))
-    cur = conn.cursor()
     updated = 0
     shards = sorted(SHARDS_DIR.rglob("*.json"))
-    for sp in shards:
-        doc = json.loads(sp.read_text(encoding="utf-8"))
-        if apply_post_merge_overlay_to_doc(doc, cur):
-            atomic_write_json(sp, doc)
-            updated += 1
-    conn.close()
+    with open_sqlite(SQLITE_PATH, readonly=True) as conn:
+        cur = conn.cursor()
+        for sp in shards:
+            doc = json.loads(sp.read_text(encoding="utf-8"))
+            if apply_post_merge_overlay_to_doc(doc, cur):
+                atomic_write_json(sp, doc)
+                updated += 1
     print(f"Overlay-only complete: {updated}/{len(shards)} shards updated.")
     return 0
 
 
 def cmd_apply() -> int:
-    conn = sqlite3.connect(str(SQLITE_PATH))
-    shard_state, stats = run_layers_1_to_3(conn)
-    conn.close()
+    with open_sqlite(SQLITE_PATH) as conn:
+        shard_state, stats = run_layers_1_to_3(conn)
 
     queue_by_id: dict[str, dict[str, Any]] = {}
     for bp in sorted(BATCH_DIR.glob("nhbatch_*.json")):
@@ -1632,7 +1628,7 @@ def cmd_apply() -> int:
             st = shard_state[mid][s_idx]
             new_nk = reconstruct_segment_nikud(seg["source_raw"], st["tok_spans"], st["choices"])
             seg["source_nikud"] = new_nk
-            for rtok, ntok in zip(st["raw_words"], st["choices"]):
+            for rtok, ntok in zip(st["raw_words"], st["choices"], strict=True):
                 if not na.should_skip_token_nikud(rtok):
                     voc_total += 1
                     if na.has_vowel(ntok):

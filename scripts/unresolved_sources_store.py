@@ -28,6 +28,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import hebrew_ref_data as hrd  # noqa: E402
+from smlib.hebrew_norm import STOPWORDS_HE  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 DEFAULT_UNRESOLVED_PATH = DATA_DIR / "unresolved_sources.json"
@@ -45,11 +46,9 @@ FORBIDDEN_BOGUS_URLS: tuple[str, ...] = (
     "https://www.sefaria.org/texts/",
 )
 
-STOPWORDS_SEARCH = {
-    "של", "על", "אל", "את", "זה", "זו", "זאת", "כי", "אם", "או", "גם", "רק", "כל", "לא", "אין",
-    "יש", "הוא", "היא", "הם", "הן", "היה", "כמו", "כן", "אבל", "אך", "עוד", "מה", "מי", "אשר",
-    "בו", "בה", "לו", "לה", "לפי", "ענין", "דבר", "אמר", "כתוב", "כתיב", "שנאמר", "כמ\"ש", "וכמ\"ש",
-    "איתא", "דאיתא", "מבואר", "ידוע", "הנה", "נראה", "וכו", "וגו", "עכ\"ד", "עכ\"ל", "ע\"כ",
+STOPWORDS_SEARCH = set(STOPWORDS_HE) | {
+    "בו", "בה", "לו", "לה", "לפי", "ענין", "דבר", "אמר", "כתוב", "כתיב", "שנאמר", 'כמ"ש', 'וכמ"ש',
+    "איתא", "דאיתא", "מבואר", "ידוע", "הנה", "נראה", "וכו", "וגו", 'עכ"ד', 'עכ"ל', 'ע"כ',
 }
 
 # Normalized Hebrew work title -> (author_or_tradition_he, display_ref_en_base)
@@ -267,7 +266,7 @@ def parse_work_and_locus(
     for cand in (disp_clean, work_clean):
         for k, (auth, en_lbl) in sorted(KNOWN_WORK_METADATA.items(), key=lambda kv: len(_clean_match_prefix(kv[0])), reverse=True):
             kc = _clean_match_prefix(k)
-            if cand == kc or cand.startswith(kc + " ") or cand.startswith(kc + ","):
+            if cand == kc or cand.startswith((kc + " ", kc + ",")):
                 author_he = auth
                 en_base = en_lbl
                 if len(work) > len(k) and work_clean.startswith(kc) and not locator:
@@ -364,7 +363,7 @@ def classify_unavailability(
         k in disp_norm for k in ("יורה דעה", "אורח חיים", "אבן העזר", "חושן משפט", "אגלי טל")
     )
     if not is_halachic_avnei and any(
-        disp_norm == w or disp_norm.startswith(w + " ") or disp_norm.startswith(w + " (") for w in oral_works
+        disp_norm == w or disp_norm.startswith((w + " ", w + " (")) for w in oral_works
     ):
         if any(cue in exact for cue in ("שמעתי", "אמר", "הגיד", "כ\"ק", "אבי", "זקיני", "פירש")) or disp_norm in (
             "אבני נזר",

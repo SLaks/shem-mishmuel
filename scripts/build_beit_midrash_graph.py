@@ -32,7 +32,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 from smlib.hebrew_text import DIACRITICS_RE  # noqa: E402
-from smlib.io import atomic_write_json  # noqa: E402
+from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
 from smlib.topic_matcher import match_mashal_motifs  # noqa: E402
 from smlib.work_matcher import canonical_work_key, ref_aliases  # noqa: E402
 
@@ -110,7 +110,7 @@ def _build_kushya_matrix(shard_docs: dict[str, dict[str, Any]]) -> list[dict[str
             disp = (c.get("display_ref_he") or sref).strip()
             if not sref or sref.startswith("External:"):
                 continue
-            canon_ref = ref_aliases(sref)[0] if ref_aliases(sref) else sref
+            canon_ref = min(ref_aliases(sref)) if ref_aliases(sref) else sref
             if canon_ref in seen_in_maamar:
                 continue
             seen_in_maamar.add(canon_ref)
@@ -285,9 +285,7 @@ def _build_lineage_triads(shard_docs: dict[str, dict[str, Any]]) -> list[dict[st
                 if sa not in shared:
                     shared.append(sa)
         if not shared:
-            for c in (doc.get("citations") or [])[:4]:
-                if c.get("sefaria_ref"):
-                    shared.append(c["sefaria_ref"])
+            shared.extend(c["sefaria_ref"] for c in (doc.get("citations") or [])[:4] if c.get("sefaria_ref"))
 
         out.append({
             "triad_id": _slug_id("trd", mid),
@@ -355,61 +353,64 @@ def _build_rare_pair_bridges(
     rare_list.sort(key=lambda t: (-t[1], -t[0], t[2]))
     top_pairs = rare_list[:50]
 
-    con = sqlite3.connect(str(db_path)) if db_path.exists() else None
-    has_ext_cocite = bool(
-        con and con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_cocitations'").fetchone()
-    )
-    out: list[dict[str, Any]] = []
-    for idf_sc, _occ_n, (ra, rb), occs in top_pairs:
-        ext_bridges: list[dict[str, Any]] = []
-        if con is not None:
-            for t_ref, bk_he, strm in con.execute(
-                """SELECT c1.target_ref, COALESCE(s.book_he, c1.target_ref), COALESCE(s.intellectual_stream, 'classic_chassidus')
-                   FROM cocitations c1
-                   JOIN cocitations c2 ON c1.target_ref = c2.target_ref
-                   LEFT JOIN segments s ON s.sefaria_ref = c1.target_ref
-                   WHERE c1.anchor_ref = ? AND c2.anchor_ref = ?
-                   LIMIT 5""",
-                (ra, rb),
-            ):
-                ext_bridges.append({
-                    "target_ref": t_ref,
-                    "target_work_he": bk_he or t_ref,
-                    "target_stream": strm or "classic_chassidus",
-                    "source_provider": "sefaria",
-                    "relationship_note_he": f"מציין את שני המקורות יחד ({disp_for_ref[ra]} ו{disp_for_ref[rb]}).",
-                })
-            if has_ext_cocite and len(ext_bridges) < 5:
-                for e_ref, whe, prov in con.execute(
-                    """SELECT ec1.ext_ref, COALESCE(e.work_he, ec1.ext_ref), COALESCE(e.provider, 'otzaria')
-                       FROM external_cocitations ec1
-                       JOIN external_cocitations ec2 ON ec1.ext_ref = ec2.ext_ref
-                       JOIN external_segments e ON e.ext_ref = ec1.ext_ref
-                       WHERE ec1.anchor_ref = ? AND ec2.anchor_ref = ?
-                       LIMIT 4""",
+    def _collect_with_conn(con: sqlite3.Connection | None) -> list[dict[str, Any]]:
+        has_ext_cocite = bool(
+            con and con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_cocitations'").fetchone()
+        )
+        out: list[dict[str, Any]] = []
+        for idf_sc, _occ_n, (ra, rb), occs in top_pairs:
+            ext_bridges: list[dict[str, Any]] = []
+            if con is not None:
+                for t_ref, bk_he, strm in con.execute(
+                    """SELECT c1.target_ref, COALESCE(s.book_he, c1.target_ref), COALESCE(s.intellectual_stream, 'classic_chassidus')
+                       FROM cocitations c1
+                       JOIN cocitations c2 ON c1.target_ref = c2.target_ref
+                       LEFT JOIN segments s ON s.sefaria_ref = c1.target_ref
+                       WHERE c1.anchor_ref = ? AND c2.anchor_ref = ?
+                       LIMIT 5""",
                     (ra, rb),
                 ):
                     ext_bridges.append({
-                        "target_ref": e_ref,
-                        "target_work_he": whe,
-                        "target_stream": "sochatchov_avnei_nezer" if "אבני נזר" in whe or "אגלי טל" in whe else "lomdus_halacha",
-                        "source_provider": prov,
-                        "relationship_note_he": f"הקבלה בספרות הלומדות המקשרת בין {disp_for_ref[ra]} ל{disp_for_ref[rb]}.",
+                        "target_ref": t_ref,
+                        "target_work_he": bk_he or t_ref,
+                        "target_stream": strm or "classic_chassidus",
+                        "source_provider": "sefaria",
+                        "relationship_note_he": f"מציין את שני המקורות יחד ({disp_for_ref[ra]} ו{disp_for_ref[rb]}).",
                     })
+                if has_ext_cocite and len(ext_bridges) < 5:
+                    for e_ref, whe, prov in con.execute(
+                        """SELECT ec1.ext_ref, COALESCE(e.work_he, ec1.ext_ref), COALESCE(e.provider, 'otzaria')
+                           FROM external_cocitations ec1
+                           JOIN external_cocitations ec2 ON ec1.ext_ref = ec2.ext_ref
+                           JOIN external_segments e ON e.ext_ref = ec1.ext_ref
+                           WHERE ec1.anchor_ref = ? AND ec2.anchor_ref = ?
+                           LIMIT 4""",
+                        (ra, rb),
+                    ):
+                        ext_bridges.append({
+                            "target_ref": e_ref,
+                            "target_work_he": whe,
+                            "target_stream": "sochatchov_avnei_nezer" if "אבני נזר" in whe or "אגלי טל" in whe else "lomdus_halacha",
+                            "source_provider": prov,
+                            "relationship_note_he": f"הקבלה בספרות הלומדות המקשרת בין {disp_for_ref[ra]} ל{disp_for_ref[rb]}.",
+                        })
 
-        out.append({
-            "bridge_id": _slug_id("rpb", f"{ra}__{rb}"),
-            "ref_a": ra,
-            "display_a_he": disp_for_ref[ra],
-            "ref_b": rb,
-            "display_b_he": disp_for_ref[rb],
-            "pair_idf_score": round(idf_sc, 3),
-            "maamar_occurrences": occs,
-            "external_bridges": ext_bridges[:6],
-        })
-    if con is not None:
-        con.close()
-    return out
+            out.append({
+                "bridge_id": _slug_id("rpb", f"{ra}__{rb}"),
+                "ref_a": ra,
+                "display_a_he": disp_for_ref[ra],
+                "ref_b": rb,
+                "display_b_he": disp_for_ref[rb],
+                "pair_idf_score": round(idf_sc, 3),
+                "maamar_occurrences": occs,
+                "external_bridges": ext_bridges[:6],
+            })
+        return out
+
+    if db_path.exists():
+        with open_sqlite(db_path, readonly=True) as con:
+            return _collect_with_conn(con)
+    return _collect_with_conn(None)
 
 
 _HALACHA_CANONICAL_KEYS: frozenset[str] = frozenset({
@@ -535,26 +536,24 @@ def _build_beit_abba_echoes(
                 ref_to_shard_seg[sref] = (mid, title_he, pid, yr_he, s_idx, seg.get("source_raw", ""))
 
     out: list[dict[str, Any]] = []
-    con: sqlite3.Connection | None = None
+    if not db_path.exists():
+        return []
     try:
-        con = sqlite3.connect(str(db_path))
-        tbl = con.execute(
-            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='beit_abba_echo_clusters'"
-        ).fetchone()
-        if not tbl:
-            return []
-        rows = con.execute(
-            """
-            SELECT cluster_id, representative_he, stems_json, member_count, parshiyos_count, members_json
-            FROM beit_abba_echo_clusters
-            ORDER BY parshiyos_count DESC, member_count DESC, cluster_id
-            """
-        ).fetchall()
+        with open_sqlite(db_path, readonly=True) as con:
+            tbl = con.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='beit_abba_echo_clusters'"
+            ).fetchone()
+            if not tbl:
+                return []
+            rows = con.execute(
+                """
+                SELECT cluster_id, representative_he, stems_json, member_count, parshiyos_count, members_json
+                FROM beit_abba_echo_clusters
+                ORDER BY parshiyos_count DESC, member_count DESC, cluster_id
+                """
+            ).fetchall()
     except sqlite3.Error:
         return []
-    finally:
-        if con is not None:
-            con.close()
 
     for cid, rep_he, stems_raw, m_cnt, p_cnt, mem_raw in rows:
         try:

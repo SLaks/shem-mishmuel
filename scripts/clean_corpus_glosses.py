@@ -35,6 +35,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 import gloss_filter as gf  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
+from smlib.blind import gate  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -260,10 +261,20 @@ def run_cleanup(*, apply: bool, strict_targets: bool = False) -> int:
                     win_lo = max(0, gs - 2)
                     win_hi = min(len(raw), ge + 2)
                     rel_pos = raw[win_lo:win_hi].find(new_ph)
-                    assert rel_pos >= 0, f"Trim target {new_ph!r} not found in {mid} s{sidx} [{win_lo}:{win_hi}]"
+                    gate(
+                        rel_pos >= 0,
+                        "clean_corpus_glosses",
+                        "trim_target_missing",
+                        f"Trim target {new_ph!r} not found in {mid} s{sidx} [{win_lo}:{win_hi}]",
+                    )
                     gs = win_lo + rel_pos
                     ge = gs + len(new_ph)
-                    assert raw[gs:ge] == new_ph
+                    gate(
+                        raw[gs:ge] == new_ph,
+                        "clean_corpus_glosses",
+                        "trim_slice_mismatch",
+                        f"Trim slice mismatch in {mid} s{sidx}: {raw[gs:ge]!r} != {new_ph!r}",
+                    )
                     ph = new_ph
                     gtxt = new_gtxt
                     trimmed += 1
