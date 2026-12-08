@@ -3,10 +3,12 @@
 
 from __future__ import annotations
 
+import ast
 import io
 import json
 import logging
 import re
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -24,7 +26,10 @@ for p in (SCRIPTS_DIR, PIPELINE_SCRIPTS_DIR):
         sys.path.insert(0, str(p))
 
 import assemble_and_merge as aam  # noqa: E402
+import detect_typos as dt  # noqa: E402
+import parallel_retriever as pr  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
+import repair_nikud_and_homographs as rnh  # noqa: E402
 import repair_rashei_tevos as rrt  # noqa: E402
 from smlib.watchdog import ProgressWatchdog, WatchdogTimeoutError  # noqa: E402
 
@@ -177,6 +182,174 @@ class TestSiblingPipelineFixes(unittest.TestCase):
                 meta = json.loads((b_dir / "rtbatch_meta.json").read_text(encoding="utf-8"))
                 self.assertEqual(meta["count"], 0)
                 self.assertEqual(rrt.run_apply(), 0)
+
+    def test_post_merge_homograph_guardrail_offline_and_override_precedence(self) -> None:
+        doc = {
+            "maamar_id": "miketz-5671-01",
+            "segments": [
+                {
+                    "seg_index": 1,
+                    "source_raw": "כי האור מאיר בתוך החושך בעולם",
+                    "source_nikud": "כִּי הָאוֹר מֵאִיר בְּתוֹךְ הַחוֹשֵׂךְ בָּעוֹלָם",
+                }
+            ],
+            "citations": [],
+        }
+        changed = rnh.apply_post_merge_overlay_to_doc(doc, None)
+        self.assertTrue(changed)
+        self.assertIn("הַחוֹשֶׁךְ", doc["segments"][0]["source_nikud"])
+        self.assertNotIn("חוֹשֵׂךְ", doc["segments"][0]["source_nikud"])
+
+        dt.apply_persisted_nikud_overrides_to_shard(
+            doc,
+            {"miketz-5671-01:1:4:החושך": "הַחוֹשֵׂךְ"},
+        )
+        self.assertIn("הַחוֹשֵׂךְ", doc["segments"][0]["source_nikud"])
+
+    def test_repair_rashei_tevos_run_dir_audit_catches_unknown_pre_merge(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            tdir = Path(td)
+            run_dir = tdir / "run_miketz"
+            raw_dir = tdir / "sefaria_raw"
+            run_dir.mkdir(parents=True)
+            raw_dir.mkdir(parents=True)
+
+            (run_dir / "range_plan.json").write_text(
+                json.dumps({"targets": [{"section_id": "miketz", "chapter_start": 1, "chapter_end": 1}]}),
+                encoding="utf-8",
+            )
+            (raw_dir / "shem_mishmuel_miketz_text.json").write_text(
+                json.dumps({"he": [['בדבר שמוזכר בא"מ הנה כן']]}, ensure_ascii=False),
+                encoding="utf-8",
+            )
+            buf_fail = io.StringIO()
+            with mock.patch.object(rrt, "SEFARIA_RAW_DIR", raw_dir), redirect_stdout(buf_fail):
+                rc_fail = rrt.run_audit(run_dir=run_dir)
+            self.assertEqual(rc_fail, 1, msg=buf_fail.getvalue())
+            self.assertIn('א"מ', buf_fail.getvalue())
+
+            (run_dir / "split_units.json").write_text(
+                json.dumps(
+                    {
+                        "units": [
+                            {
+                                "maamar_id": "miketz-5671-01",
+                                "segments": [{"seg_index": 1, "raw": 'אמר רש"י ז"ל בספר בראשית'}],
+                            }
+                        ]
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            buf_ok = io.StringIO()
+            with redirect_stdout(buf_ok):
+                rc_ok = rrt.run_audit(run_dir=run_dir)
+            self.assertEqual(rc_ok, 0, msg=buf_ok.getvalue())
+
+    def test_parallel_retriever_widens_on_zero_strict_prefilter_and_loads_run_sections(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            tdir = Path(td)
+            db_p = tdir / "test.sqlite"
+            con = sqlite3.connect(str(db_p))
+            con.execute(
+                "CREATE TABLE segments (sefaria_ref TEXT PRIMARY KEY, he_ref TEXT, category TEXT, stream TEXT, work_he TEXT, author_he TEXT, source_url TEXT, he_text TEXT, word_count INTEGER)"
+            )
+            con.execute(
+                "CREATE VIRTUAL TABLE segments_fts USING fts5(sefaria_ref UNINDEXED, he_consonants)"
+            )
+            con.execute("CREATE TABLE citations (shem_mishmuel_ref TEXT, anchor_ref TEXT)")
+            con.execute("CREATE TABLE cocitations (anchor_ref TEXT, other_ref TEXT, other_category TEXT)")
+            he_src = " ".join(["יוסף הצדיק הנה חלום האורה במצרים ענין מיוחד מאוד בדורותינו הקדושים"] * 2)
+            con.execute(
+                "INSERT INTO segments VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                ("Genesis 41:1", "בראשית מא:א", "tanach", "chumash", "בראשית", "", "https://www.sefaria.org/Genesis.41.1", he_src, 24),
+            )
+            con.commit()
+            con.close()
+
+            unit = {
+                "maamar_id": "miketz-5671-01",
+                "section_id": "miketz",
+                "year": 5671,
+                "occasion": {"label_he": "מקץ"},
+                "title": {"dibur_hamatchil_he": "ויהי מקץ", "header_he": "שנת תרע\"א"},
+                "mavo": {"summary_he": "ענין חלום יוסף", "core_yesod": {"statement_he": "הארה במצרים"}},
+                "segments": [{"seg_index": 1, "source_raw": he_src}],
+                "citations": [],
+                "parallels": [],
+            }
+            fake_cand = {
+                "source_table": "segments",
+                "sefaria_ref": "Genesis 41:1",
+                "sefaria_url": "https://www.sefaria.org/Genesis.41.1",
+                "source_url": "",
+                "target_maamar_id": "",
+                "source_provider": "sefaria",
+                "source_license": "Public Domain",
+                "source_license_url": "",
+                "source_version_title": "",
+                "source_version_url": "",
+                "sefer_he": "בראשית",
+                "author_he": "",
+                "display_ref_he": "בראשית מ״א:א׳",
+                "intellectual_stream": "chumash",
+                "stream_label_he": "חומש",
+                "bucket": "A",
+                "work_family_key": "genesis",
+                "reliability": 1.0,
+                "target_excerpt_he": he_src,
+                "seg_index": 1,
+                "base_score": 4.2,
+                "dense_cos": 0.0,
+                "idf_overlap": 2.0,
+                "idf_overlap_ratio": 0.5,
+                "channels": ["cocitation"],
+                "_tokens": {"יוסף", "חלום", "מצרים"},
+            }
+
+            def _fake_enrich(_con, _unit, _prof, _pool, _idf, _asm, _lic, strict_flag, *_rest):
+                return ([], 0, 1) if strict_flag else ([dict(fake_cand)], 1, 0)
+
+            def _score_hit(_con, add_score_fn, *_args, **_kwargs):
+                add_score_fn("segments", "Genesis 41:1", "cocitation", 4.2)
+
+            run_dir = tdir / "run_miketz"
+            run_dir.mkdir(parents=True)
+            (run_dir / "range_plan.json").write_text(json.dumps({"targets": [{"section_id": "miketz"}]}), encoding="utf-8")
+            self.assertEqual(pr._load_run_section_ids(run_dir), {"miketz"})
+
+            buf = io.StringIO()
+            with (
+                mock.patch.object(pr, "DB_PATH", db_p),
+                mock.patch.object(pr, "_score_cocitation_channel", side_effect=_score_hit),
+                mock.patch.object(pr, "_score_kushya_parshanut_channel"),
+                mock.patch.object(pr, "_score_opening_anchor_channel"),
+                mock.patch.object(pr, "_score_calendar_anchored_channel"),
+                mock.patch.object(pr, "_score_halacha_bridge_channel"),
+                mock.patch.object(pr, "_score_topic_graph_channel"),
+                mock.patch.object(pr, "_score_beit_abba_and_bm25_channel"),
+                mock.patch.object(pr, "_score_intra_sm_channel"),
+                mock.patch.object(pr, "_apply_prefilter_and_enrich", side_effect=_fake_enrich),
+                redirect_stdout(buf),
+            ):
+                res_map, _ = pr.retrieve_candidates_for_units([unit], use_dense=False, strict_prefilter=True)
+            self.assertEqual(len(res_map["miketz-5671-01"]), 1)
+            self.assertIn("[prefilter-fallback] miketz-5671-01", buf.getvalue())
+
+    def test_run_batch_wave_compiles_with_top_level_await_and_maps_outputs(self) -> None:
+        script_path = PIPELINE_SCRIPTS_DIR / "run_batch_wave.py"
+        src = script_path.read_text(encoding="utf-8")
+        compile(src, str(script_path), "exec", flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+
+        ns: dict[str, object] = {}
+        body = src.rsplit("\nawait _execute_wave()", 1)[0]
+        exec(compile(body, str(script_path), "exec"), ns)
+        mapper = ns["map_batch_to_out_file"]
+        out_dir = Path("/tmp/out")
+        self.assertEqual(mapper(Path("/tmp/in/batch_01.json"), out_dir, "authored"), out_dir / "authored_01.json")
+        self.assertEqual(mapper(Path("/tmp/in/pbbatch_s2_03.json"), out_dir, "pbverdict_s2"), out_dir / "pbverdict_s2_03.json")
+        self.assertEqual(mapper(Path("/tmp/in/tbatch_02.json"), out_dir, "tverdict"), out_dir / "tverdict_02.json")
 
 
 class TestStaticCodebaseGuards(unittest.TestCase):

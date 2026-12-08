@@ -10,7 +10,7 @@ All corpus shards use `schema_version: "2.0.0"` under the Option C editorial mod
 ## Pre-Flight Session & Token-Efficiency Rules
 
 1. **Session Split & Cache Preservation**: Complete code/schema/UI changes and commit them in Session 1 before starting bulk corpus runs in a fresh low-context Session 2 (or run `/compact` right before spawning subagent waves). Execute long CPU/network tasks (`expand_parallel_corpus.py --fetch`, `semantic_embeddings.py --build`) before accumulating heavy context, and avoid mid-session `enter_plan_mode`/`exit_plan_mode` bounces at high context.
-2. **Zero Polling & Large Parallel Waves**: Never call `schedule()` to check on running subagents or background commands. Dispatch `10–15` subagents in a single turn (max 1 batch per worker) and end the turn with zero tool calls to let reactive wakeups deliver completions.
+2. **Zero Polling & Large Parallel Waves**: Never call `schedule()` to check on running subagents or background commands. For homogeneous multi-batch waves (`>= 4` batches across `split`, `option_c`, `parallel`, `parallel_blind_s1`, `parallel_blind_s2`, `blind`, `vague_author`, `vague_blind`, `typo_triage`, `typo_blind`, or `rtbatch`), prefer `run_workflow` with `.agents/skills/shem-mishmuel-pipeline/scripts/run_batch_wave.py` so workers execute concurrently in waves of `10–15` and wake the coordinator **once per wave** instead of once per worker (~70–85% coordinator token reduction). When dispatching `invoke_subagent` directly, dispatch `10–15` workers in a single turn and end the turn with zero tool calls to let reactive wakeups deliver completions.
 3. **3-Turn Worker Budget & Pre-Built Self-Validator**: Always copy the exact prompt + 1-item golden example from [subagent-prompts.md](./references/subagent-prompts.md) (including *"Do NOT read any files in `scripts/`, `schema/`, `data/`, or `local_db/` other than your assigned `<IN_FILE>`"*). Every batch worker runs `uv run python scripts/validate_batch.py --kind <kind> --in <in> --out <out>` in one command instead of writing inline PowerShell checks.
 4. **Zero Verdict Re-Typing (Option A Default)**: Grant `blind-mashgiach` write access scoped by instruction to its assigned `verdicts_*.json` / `pbverdict_*.json` file and require a 1-line `send_message` confirmation (`"Wrote <file> (<N> items)"`) + `"Done."`. Epistemic isolation is enforced by fresh stateless context, `>= 12%` shuffled Canary Decoys, and reading ONLY `<IN_FILE>`. (Option B read-only fallback: emit JSON once inside `send_message` and extract via `scripts/collect_blind_verdicts.py`.)
 5. **Virtual Environment (`uv`)**: Run all pipeline and verification Python scripts via `uv run python ...` (after `uv sync --locked` if `.venv` is not yet initialized).
@@ -45,8 +45,9 @@ Fetch uncached chapter texts, Sefaria links, co-citations (using the expanded 95
 ```powershell
 uv run python .agents/skills/shem-mishmuel-pipeline/scripts/ingest_range.py --plan local_db/runs/<run_id>/range_plan.json
 uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage ingest --run-dir local_db/runs/<run_id>
+uv run python scripts/repair_rashei_tevos.py --audit --run-dir local_db/runs/<run_id>
 ```
-If exit code is 2, inspect `retry_ingest.json` and retry until exit code is 0.
+If `verify_stage_outputs.py` returns exit code 2, inspect `retry_ingest.json` and retry until exit code is 0. Running `repair_rashei_tevos.py --audit --run-dir` immediately after ingest surfaces any unknown parsha acronyms early before downstream splitting or assembly.
 
 ### Step 2B: Multi-Maamar Chapter Splitting (`maamar_splitter.py`)
 Sefaria chapters often bundle multiple distinct discourses under a single year header. Split multi-segment chapters cleanly into individual maamarim:
@@ -101,8 +102,9 @@ uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs
 **B. Standalone Two-Stage Parallel Retrieval & Verification (`parallel_retriever.py`):**
 ```powershell
 # 1. Pre-filtered 6-channel candidate retrieval + parallel authoring (Model: inherit)
+#    (Automatically widens strict_prefilter for any maamar that yields 0 candidates)
 uv run python scripts/parallel_retriever.py --run-dir local_db/runs/<run_id> --retrieve
-# (Or add --backfill-zero-parallels to target existing shards with 0 parallels)
+# (Or backfill any shard still at 0 parallels after Stage 2 with --backfill-zero-parallels --scope-to-run)
 uv run python scripts/parallel_retriever.py --run-dir local_db/runs/<run_id> --prepare-author-batches
 # Run shem-author (Model: inherit, --kind parallel) -> parallel_authored/pauthored_*.json
 uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage parallel-author --run-dir local_db/runs/<run_id>
@@ -124,8 +126,8 @@ Canary Decoy false-accept rate MUST remain strictly `< 3%` on both Stage 1 and S
 ```powershell
 uv run python .agents/skills/shem-mishmuel-pipeline/scripts/assemble_and_merge.py --run-dir local_db/runs/<run_id>
 ```
-*(Both `--run-dir` and `--rebuild-existing` automatically replay persistent `local_db/typo_overrides.json` diplomatic typo annotations and `local_db/nikud_contextual_overrides.json` contextual homograph fixes, run `citation_chain_builder.py` for multi-hop citation chains, same-segment `extra_anchors`, `opening_catalyst` resync, and verbal diyuk verification, rebuild `data/indexes/graph.json` via `build_beit_midrash_graph.py`, and register `beit_midrash_graph` in `manifest.json`.)*
-Then execute Step 6B vague-attribution resolution & Step 6C external-source resolution scoped to `--run-dir` (using `references/subagent-prompts.md` + `scripts/validate_batch.py` for `--kind vague_author` / `vague_blind`):
+*(Both `--run-dir` and `--rebuild-existing` automatically apply `repair_nikud_and_homographs.apply_post_merge_overlay_to_doc` for Sefaria citation nikud overlays and deterministic Rabbinic homograph guardrails such as shin-dotted `חוֹשֶׁךְ`, replay persistent `local_db/typo_overrides.json` diplomatic typo annotations and `local_db/nikud_contextual_overrides.json` contextual homograph fixes, align `sub_segments` cleanly outside citation anchors, run `citation_chain_builder.py` for multi-hop citation chains, same-segment `extra_anchors`, `opening_anchor` resync, and verbal diyuk verification, rebuild `data/indexes/graph.json` via `build_beit_midrash_graph.py`, and register `beit_midrash_graph` in `manifest.json`.)*
+Then execute Step 6B vague-attribution resolution & Step 6C external-source resolution scoped to `--run-dir` (using `references/subagent-prompts.md` + `scripts/validate_batch.py` for `--kind vague_author` / `vague_blind`; run `--fetch-only --run-dir` outside sandbox when new external print works appear before `--apply --run-dir`):
 ```powershell
 uv run python scripts/extract_vague_refs.py --run-dir local_db/runs/<run_id>
 uv run python scripts/fetch_vague_sefaria_candidates.py --run-dir local_db/runs/<run_id>
@@ -135,6 +137,7 @@ uv run python scripts/select_and_prepare_vague_blind.py --run-dir local_db/runs/
 uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage vague-author --run-dir local_db/runs/<run_id>
 uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage vague-blind --run-dir local_db/runs/<run_id>
 uv run python scripts/merge_vague_citations.py --run-dir local_db/runs/<run_id>
+uv run python scripts/external_source_resolver.py --fetch-only --run-dir local_db/runs/<run_id>   # BypassSandbox=true when new print works appear
 uv run python scripts/external_source_resolver.py --apply --run-dir local_db/runs/<run_id>
 ```
 

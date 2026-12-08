@@ -40,6 +40,7 @@ import detect_typos as dt  # noqa: E402
 import gloss_filter as gf  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
+import repair_nikud_and_homographs as rnh  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402
 from smlib.audits_store import load_audits_doc, save_sharded_audits  # noqa: E402
@@ -537,291 +538,298 @@ def compile_run_shards(run_dir: Path) -> tuple[list[dict[str, Any]], list[dict[s
     nikud_ctx_overrides = dt.load_contextual_nikud_overrides()
     built_shards: list[dict[str, Any]] = []
     raw_topics_out: list[tuple[str, dict[str, Any]]] = []
+    conn_ov = sqlite3.connect(str(DB_PATH)) if DB_PATH.exists() else None
+    cur_ov = conn_ov.cursor() if conn_ov is not None else None
 
-    for pkt in pkts:
-        mid = pkt["maamar_id"]
-        sec_id = pkt["section_id"]
-        auth = authored_by_id.get(mid, {})
-        num_segs = len(pkt["segments"])
+    try:
+        for pkt in pkts:
+            mid = pkt["maamar_id"]
+            sec_id = pkt["section_id"]
+            auth = authored_by_id.get(mid, {})
+            num_segs = len(pkt["segments"])
 
-        hdr_he = strip_nikud(auth.get("hdr") or auth.get("header_he") or f"מאמר {pkt['occasion']['label_he']}").strip()
-        sub_he = strip_nikud(auth.get("sub") or auth.get("subtitle_he") or "").strip()
-        mavo_in = auth.get("mavo") or {}
-        sum_he = mavo_in.get("sum") or mavo_in.get("summary_he") or hdr_he
-        one_line_he = auth.get("sum1") or auth.get("one_line_summary_he") or sum_he[:140]
+            hdr_he = strip_nikud(auth.get("hdr") or auth.get("header_he") or f"מאמר {pkt['occasion']['label_he']}").strip()
+            sub_he = strip_nikud(auth.get("sub") or auth.get("subtitle_he") or "").strip()
+            mavo_in = auth.get("mavo") or {}
+            sum_he = mavo_in.get("sum") or mavo_in.get("summary_he") or hdr_he
+            one_line_he = auth.get("sum1") or auth.get("one_line_summary_he") or sum_he[:140]
 
-        raw_k = mavo_in.get("k") if "k" in mavo_in else mavo_in.get("kushyos", [])
-        built_kushyos = []
-        valid_kids = set()
-        for k_i, k in enumerate(raw_k or [], 1):
-            kid = f"k{k_i}"
-            valid_kids.add(kid)
-            r_seg = max(1, min(num_segs, int(k.get("in") or k.get("raised_in_seg") or min(2, num_segs))))
-            outs = k.get("out") or k.get("resolved_in_segs") or [num_segs]
-            res_segs = sorted({max(1, min(num_segs, int(x))) for x in outs if isinstance(x, (int, float))}) or [num_segs]
-            built_kushyos.append(
-                {
-                    "kushya_id": kid,
-                    "label_he": k.get("lbl") or k.get("label_he") or f"קושיא {k_i}",
-                    "question_he": k.get("q") or k.get("question_he") or hdr_he,
-                    "raised_in_seg": r_seg,
-                    "resolved_in_segs": res_segs,
+            raw_k = mavo_in.get("k") if "k" in mavo_in else mavo_in.get("kushyos", [])
+            built_kushyos = []
+            valid_kids = set()
+            for k_i, k in enumerate(raw_k or [], 1):
+                kid = f"k{k_i}"
+                valid_kids.add(kid)
+                r_seg = max(1, min(num_segs, int(k.get("in") or k.get("raised_in_seg") or min(2, num_segs))))
+                outs = k.get("out") or k.get("resolved_in_segs") or [num_segs]
+                res_segs = sorted({max(1, min(num_segs, int(x))) for x in outs if isinstance(x, (int, float))}) or [num_segs]
+                built_kushyos.append(
+                    {
+                        "kushya_id": kid,
+                        "label_he": k.get("lbl") or k.get("label_he") or f"קושיא {k_i}",
+                        "question_he": k.get("q") or k.get("question_he") or hdr_he,
+                        "raised_in_seg": r_seg,
+                        "resolved_in_segs": res_segs,
+                    }
+                )
+
+            segs_in = auth.get("segs") if "segs" in auth else auth.get("segments_biur", [])
+            biur_by_idx = {(b.get("s") or b.get("seg_index")): b for b in (segs_in or []) if isinstance(b, dict)}
+
+            built_segments = []
+            seen_gl_keys: set[str] = set()
+            for seg in pkt["segments"]:
+                s_idx = seg["seg_index"]
+                b_info = biur_by_idx.get(s_idx, {})
+                s_raw = seg["source_raw"]
+                is_yr_hdr = len(s_raw.strip()) < 45 and (s_idx == 1 or seg.get("is_year_header"))
+                role = b_info.get("r") or b_info.get("discourse_role")
+                if role not in VALID_ROLES:
+                    role = "year_header" if is_yr_hdr else "development"
+                rk_raw = b_info.get("rk") if "rk" in b_info else b_info.get("resolves_kushya_ids", [])
+                res_ids = [rk for rk in (rk_raw or []) if rk in valid_kids]
+                seg_obj: dict[str, Any] = {
+                    "seg_index": s_idx,
+                    "sefaria_segment_ref": seg["sefaria_segment_ref"],
+                    "discourse_role": role,
+                    "resolves_kushya_ids": res_ids,
+                    "source_raw": s_raw,
+                    "source_nikud": enforce_exact_consonants(s_raw, seg["source_nikud"]),
+                    "rashei_tevos": rtr.extract_rashei_tevos(s_raw, maamar_id=mid, seg_index=s_idx, contextual_overrides=rt_overrides),
                 }
-            )
+                if not is_yr_hdr:
+                    step_val = strip_nikud(str(b_info.get("step") or b_info.get("step_he") or "")).strip()
+                    if not step_val or step_val == s_raw.strip():
+                        step_val = strip_nikud(hdr_he)[:120]
+                    seg_obj["step_he"] = step_val[:140]
+                gl_resolved = _resolve_glosses(
+                    s_raw, b_info.get("gl"), rt_spans=seg_obj["rashei_tevos"], seen_keys=seen_gl_keys
+                )
+                if gl_resolved:
+                    seg_obj["glosses_he"] = gl_resolved
+                seg_toks = (tokens_by_mid.get(mid) or {}).get(str(s_idx), [])
+                subs = _build_sub_segments_from_splits(s_raw, seg_toks, b_info.get("splits"), b_info.get("sub_steps"))
+                if subs:
+                    seg_obj["editorial"] = {"sub_segments": subs}
+                kp = b_info.get("kp") or b_info.get("kinyan_prompt_he")
+                if kp:
+                    seg_obj["kinyan_prompt_he"] = kp
+                built_segments.append(seg_obj)
 
-        segs_in = auth.get("segs") if "segs" in auth else auth.get("segments_biur", [])
-        biur_by_idx = {(b.get("s") or b.get("seg_index")): b for b in (segs_in or []) if isinstance(b, dict)}
+            segs_map = {s["seg_index"]: s for s in built_segments}
 
-        built_segments = []
-        seen_gl_keys: set[str] = set()
-        for seg in pkt["segments"]:
-            s_idx = seg["seg_index"]
-            b_info = biur_by_idx.get(s_idx, {})
-            s_raw = seg["source_raw"]
-            is_yr_hdr = len(s_raw.strip()) < 45 and (s_idx == 1 or seg.get("is_year_header"))
-            role = b_info.get("r") or b_info.get("discourse_role")
-            if role not in VALID_ROLES:
-                role = "year_header" if is_yr_hdr else "development"
-            rk_raw = b_info.get("rk") if "rk" in b_info else b_info.get("resolves_kushya_ids", [])
-            res_ids = [rk for rk in (rk_raw or []) if rk in valid_kids]
-            seg_obj: dict[str, Any] = {
-                "seg_index": s_idx,
-                "sefaria_segment_ref": seg["sefaria_segment_ref"],
-                "discourse_role": role,
-                "resolves_kushya_ids": res_ids,
-                "source_raw": s_raw,
-                "source_nikud": enforce_exact_consonants(s_raw, seg["source_nikud"]),
-                "rashei_tevos": rtr.extract_rashei_tevos(s_raw, maamar_id=mid, seg_index=s_idx, contextual_overrides=rt_overrides),
-            }
-            if not is_yr_hdr:
-                step_val = strip_nikud(str(b_info.get("step") or b_info.get("step_he") or "")).strip()
-                if not step_val or step_val == s_raw.strip():
-                    step_val = strip_nikud(hdr_he)[:120]
-                seg_obj["step_he"] = step_val[:140]
-            gl_resolved = _resolve_glosses(
-                s_raw, b_info.get("gl"), rt_spans=seg_obj["rashei_tevos"], seen_keys=seen_gl_keys
-            )
-            if gl_resolved:
-                seg_obj["glosses_he"] = gl_resolved
-            seg_toks = (tokens_by_mid.get(mid) or {}).get(str(s_idx), [])
-            subs = _build_sub_segments_from_splits(s_raw, seg_toks, b_info.get("splits"), b_info.get("sub_steps"))
-            if subs:
-                seg_obj["editorial"] = {"sub_segments": subs}
-            kp = b_info.get("kp") or b_info.get("kinyan_prompt_he")
-            if kp:
-                seg_obj["kinyan_prompt_he"] = kp
-            built_segments.append(seg_obj)
+            built_citations = []
+            for c_i, cit in enumerate(pkt["candidate_citations"], 1):
+                cid = f"cit-{mid}-{c_i:02d}"
+                ov = cit.get("ngram_overlap", 0.0)
+                if cit.get("unconfirmed_external"):
+                    v_status, v_method, aid, g_note, diyuk_ok = "unconfirmed_marked_circle", "deterministic_ngram", f"aud-{cid}", "", False
+                elif ov >= 0.85:
+                    v_status, v_method, aid, g_note, diyuk_ok = "verified_exact", "deterministic_ngram", f"aud-{cid}", "", True
+                else:
+                    acc = accepted_objects.get(cid)
+                    if not acc:
+                        continue
+                    aid = acc["audit_id"]
+                    v_method = "context_free_verifier_agent"
+                    g_note = acc.get("girsa_note_he") or ""
+                    diyuk_ok = acc.get("diyuk_in_sefaria", True)
+                    v_status = (
+                        "unconfirmed_marked_circle" if acc["verdict"] == "marked_unconfirmed"
+                        else "verified_girsa_variant" if (acc["verdict"] == "accepted_with_girsa_note" or g_note)
+                        else "verified_paraphrase"
+                    )
+                u_role, diyuk_ph = classify_citation_usage(
+                    c_i, segs_map[cit["seg_index"]], cit["source_anchor"]["char_start"], cit["source_anchor"]["exact_text"]
+                )
+                cit_sref = cit["sefaria_ref"]
+                if hrr.is_non_classical_ref(cit_sref):
+                    continue
+                disp_he = (
+                    cit["display_ref_he"]
+                    if hrr.is_curated_composite_ref_he(cit_sref, cit.get("display_ref_he", ""))
+                    else hrr.resolve_hebrew_ref(cit_sref, cit.get("display_ref_he", ""))
+                )
+                cit_cat = hrr.citation_category_for_ref(cit_sref, cit["category"])
+                is_unavail = bool(cit.get("unconfirmed_external")) or v_status == "unconfirmed_marked_circle" or cit.get("source_text_available") is False
+                prov = "unavailable" if is_unavail else (cit.get("source_provider") or "sefaria")
+                cit_obj: dict[str, Any] = {
+                    "citation_id": cid,
+                    "seg_index": cit["seg_index"],
+                    "source_anchor": cit["source_anchor"],
+                    "category": cit_cat,
+                    "citation_mode": "explicit_locus" if cit.get("unconfirmed_external") else ("direct_quote" if ov >= 0.85 else "paraphrase"),
+                    "usage_role": u_role,
+                    "display_ref_he": disp_he,
+                    "sefaria_ref": cit_sref,
+                    "sefaria_url": "" if (is_unavail or prov != "sefaria") else cit["sefaria_url"],
+                    "canonical_excerpt_he": "" if is_unavail else cit["canonical_excerpt_he"],
+                    "source_text_available": not is_unavail,
+                    "source_provider": prov,
+                    "diyuk_check": {
+                        "has_verbal_diyuk": bool(g_note or diyuk_ph),
+                        "diyuk_phrase_in_sefaria": diyuk_ok if not is_unavail else False,
+                        **({"diyuk_phrase_he": diyuk_ph} if (diyuk_ph and not is_unavail and diyuk_ph in cit["canonical_excerpt_he"]) else {}),
+                        **({"girsa_variant_note_he": g_note} if g_note else {}),
+                    },
+                    "verification": {
+                        "status": v_status,
+                        "method": v_method,
+                        "confidence": 0.5 if v_status == "unconfirmed_marked_circle" else round(max(0.85, ov), 2),
+                        "audit_id": aid,
+                    },
+                }
+                if is_unavail:
+                    cit_obj["unresolved_source_id"] = f"unres-{cid}"
+                elif cit.get("source_url"):
+                    cit_obj["source_url"] = cit["source_url"]
+                built_citations.append(cit_obj)
 
-        segs_map = {s["seg_index"]: s for s in built_segments}
+            for b_seg in built_segments:
+                seg_subs = (b_seg.get("editorial") or {}).get("sub_segments")
+                if seg_subs:
+                    seg_cits_s = [c for c in built_citations if c["seg_index"] == b_seg["seg_index"]]
+                    b_seg["editorial"]["sub_segments"] = _align_sub_segments_to_citations(
+                        b_seg["source_raw"], seg_subs, seg_cits_s
+                    )
 
-        built_citations = []
-        for c_i, cit in enumerate(pkt["candidate_citations"], 1):
-            cid = f"cit-{mid}-{c_i:02d}"
-            ov = cit.get("ngram_overlap", 0.0)
-            if cit.get("unconfirmed_external"):
-                v_status, v_method, aid, g_note, diyuk_ok = "unconfirmed_marked_circle", "deterministic_ngram", f"aud-{cid}", "", False
-            elif ov >= 0.85:
-                v_status, v_method, aid, g_note, diyuk_ok = "verified_exact", "deterministic_ngram", f"aud-{cid}", "", True
-            else:
-                acc = accepted_objects.get(cid)
+            cand_par_by_ref = {cp["sefaria_ref"]: cp for cp in pkt["candidate_parallels"]}
+            raw_pars = auth.get("pars") if "pars" in auth else auth.get("selected_parallels", [])
+            built_parallels = []
+            for p_i, spar in enumerate(raw_pars or [], 1):
+                pid = f"par-{mid}-{p_i:02d}"
+                acc = accepted_objects.get(pid)
                 if not acc:
                     continue
-                aid = acc["audit_id"]
-                v_method = "context_free_verifier_agent"
-                g_note = acc.get("girsa_note_he") or ""
-                diyuk_ok = acc.get("diyuk_in_sefaria", True)
-                v_status = (
-                    "unconfirmed_marked_circle" if acc["verdict"] == "marked_unconfirmed"
-                    else "verified_girsa_variant" if (acc["verdict"] == "accepted_with_girsa_note" or g_note)
-                    else "verified_paraphrase"
-                )
-            u_role, diyuk_ph = classify_citation_usage(
-                c_i, segs_map[cit["seg_index"]], cit["source_anchor"]["char_start"], cit["source_anchor"]["exact_text"]
-            )
-            cit_sref = cit["sefaria_ref"]
-            if hrr.is_non_classical_ref(cit_sref):
-                continue
-            disp_he = (
-                cit["display_ref_he"]
-                if hrr.is_curated_composite_ref_he(cit_sref, cit.get("display_ref_he", ""))
-                else hrr.resolve_hebrew_ref(cit_sref, cit.get("display_ref_he", ""))
-            )
-            cit_cat = hrr.citation_category_for_ref(cit_sref, cit["category"])
-            is_unavail = bool(cit.get("unconfirmed_external")) or v_status == "unconfirmed_marked_circle" or cit.get("source_text_available") is False
-            prov = "unavailable" if is_unavail else (cit.get("source_provider") or "sefaria")
-            cit_obj: dict[str, Any] = {
-                "citation_id": cid,
-                "seg_index": cit["seg_index"],
-                "source_anchor": cit["source_anchor"],
-                "category": cit_cat,
-                "citation_mode": "explicit_locus" if cit.get("unconfirmed_external") else ("direct_quote" if ov >= 0.85 else "paraphrase"),
-                "usage_role": u_role,
-                "display_ref_he": disp_he,
-                "sefaria_ref": cit_sref,
-                "sefaria_url": "" if (is_unavail or prov != "sefaria") else cit["sefaria_url"],
-                "canonical_excerpt_he": "" if is_unavail else cit["canonical_excerpt_he"],
-                "source_text_available": not is_unavail,
-                "source_provider": prov,
-                "diyuk_check": {
-                    "has_verbal_diyuk": bool(g_note or diyuk_ph),
-                    "diyuk_phrase_in_sefaria": diyuk_ok if not is_unavail else False,
-                    **({"diyuk_phrase_he": diyuk_ph} if (diyuk_ph and not is_unavail and diyuk_ph in cit["canonical_excerpt_he"]) else {}),
-                    **({"girsa_variant_note_he": g_note} if g_note else {}),
-                },
-                "verification": {
-                    "status": v_status,
-                    "method": v_method,
-                    "confidence": 0.5 if v_status == "unconfirmed_marked_circle" else round(max(0.85, ov), 2),
-                    "audit_id": aid,
-                },
-            }
-            if is_unavail:
-                cit_obj["unresolved_source_id"] = f"unres-{cid}"
-            elif cit.get("source_url"):
-                cit_obj["source_url"] = cit["source_url"]
-            built_citations.append(cit_obj)
+                sref = spar.get("sref") or spar.get("sefaria_ref") or ""
+                cp = cand_par_by_ref.get(sref)
+                if not cp:
+                    continue
+                s_idx = max(1, min(num_segs, int(spar.get("s") or spar.get("seg_index") or cp["default_seg_index"])))
+                rel = spar.get("rel") or spar.get("relationship_type")
+                if rel not in VALID_RELS:
+                    rel = "parallel_synthesis"
+                draft_fn = (spar.get("fn") or spar.get("footnote_he") or "").strip()
+                blind_thesis = acc["blind_target_thesis_he"]
+                # Phase-B Footnote Fidelity Check: verify draft_fn shares substantive stems with target/blind_thesis
+                tgt_tokens = set(NON_HEB_RE.sub(" ", strip_nikud(cp["target_excerpt_he"] + " " + blind_thesis)).split())
+                fn_tokens = {w for w in NON_HEB_RE.sub(" ", strip_nikud(draft_fn)).split() if len(w) >= 3}
+                final_fn = draft_fn if (draft_fn and len(fn_tokens & tgt_tokens) >= 2) else blind_thesis
 
-        for b_seg in built_segments:
-            seg_subs = (b_seg.get("editorial") or {}).get("sub_segments")
-            if seg_subs:
-                seg_cits_s = [c for c in built_citations if c["seg_index"] == b_seg["seg_index"]]
-                b_seg["editorial"]["sub_segments"] = _align_sub_segments_to_citations(
-                    b_seg["source_raw"], seg_subs, seg_cits_s
-                )
-
-        cand_par_by_ref = {cp["sefaria_ref"]: cp for cp in pkt["candidate_parallels"]}
-        raw_pars = auth.get("pars") if "pars" in auth else auth.get("selected_parallels", [])
-        built_parallels = []
-        for p_i, spar in enumerate(raw_pars or [], 1):
-            pid = f"par-{mid}-{p_i:02d}"
-            acc = accepted_objects.get(pid)
-            if not acc:
-                continue
-            sref = spar.get("sref") or spar.get("sefaria_ref") or ""
-            cp = cand_par_by_ref.get(sref)
-            if not cp:
-                continue
-            s_idx = max(1, min(num_segs, int(spar.get("s") or spar.get("seg_index") or cp["default_seg_index"])))
-            rel = spar.get("rel") or spar.get("relationship_type")
-            if rel not in VALID_RELS:
-                rel = "parallel_synthesis"
-            draft_fn = (spar.get("fn") or spar.get("footnote_he") or "").strip()
-            blind_thesis = acc["blind_target_thesis_he"]
-            # Phase-B Footnote Fidelity Check: verify draft_fn shares substantive stems with target/blind_thesis
-            tgt_tokens = set(NON_HEB_RE.sub(" ", strip_nikud(cp["target_excerpt_he"] + " " + blind_thesis)).split())
-            fn_tokens = {w for w in NON_HEB_RE.sub(" ", strip_nikud(draft_fn)).split() if len(w) >= 3}
-            final_fn = draft_fn if (draft_fn and len(fn_tokens & tgt_tokens) >= 2) else blind_thesis
-
-            req_tier = spar.get("tier") or "iyun"
-            cd_sc = acc["scores"]["conceptual_depth"]
-            tot_sc = acc["scores"]["total"]
-            final_tier = "iyun" if (req_tier == "iyun" and cd_sc >= 3 and tot_sc >= 7) else "ayen_od"
-            prov_name = cp.get("source_provider") or "sefaria"
-            par_entry: dict[str, Any] = {
-                "parallel_id": pid,
-                "tier": final_tier,
-                "seg_index": s_idx,
-                "dibur_hamatchil_he": spar.get("dh") or spar.get("dibur_hamatchil_he") or pkt["dibur_hamatchil_he"][:40],
-                "target_work": {
-                    "sefer_he": cp["sefer_he"],
-                    "author_he": cp["author_he"],
-                    "intellectual_stream": cp["intellectual_stream"],
-                    "stream_label_he": cp["stream_label_he"],
-                },
-                "display_ref_he": hrr.resolve_hebrew_ref(sref, cp.get("display_ref_he", "")),
-                "sefaria_ref": sref,
-                "sefaria_url": "" if prov_name != "sefaria" else cp["sefaria_url"],
-                "source_provider": prov_name,
-                "source_license": cp.get("source_license") or "See Source Edition",
-                "target_excerpt_he": cp["target_excerpt_he"],
-                "relationship_type": rel,
-                "footnote_he": final_fn,
-                "verification": {
-                    "status": "verified",
-                    "audit_id": acc["audit_id"],
-                    "blind_scores": acc["scores"],
-                    "blind_target_thesis_he": blind_thesis,
-                },
-            }
-            if cp.get("source_url"):
-                par_entry["source_url"] = cp["source_url"]
-            if cp.get("target_maamar_id"):
-                par_entry["target_maamar_id"] = cp["target_maamar_id"]
-            if final_tier == "iyun":
-                par_entry["guiding_question_he"] = spar.get("gq") or spar.get("guiding_question_he") or f"כיצד מאירים דברי ה'{cp['sefer_he']}' את יסוד המאמר?"
-            else:
-                par_entry["one_line_note_he"] = spar.get("note") or spar.get("one_line_note_he") or final_fn.split(".")[0][:120]
-            built_parallels.append(par_entry)
-
-        oa_in = mavo_in.get("oa") or mavo_in.get("opening_anchor_he") or {}
-        opening_anchor = sync_opening_anchor(oa_in, built_citations, sec_id, pkt["dibur_hamatchil_he"])
-
-        yesod_in = mavo_in.get("yesod") or mavo_in.get("core_yesod") or {}
-        core_yesod: dict[str, Any] = {
-            "statement_he": yesod_in.get("st") or yesod_in.get("statement_he") or one_line_he,
-            "intellectual_roots": yesod_in.get("roots") or yesod_in.get("intellectual_roots") or ["תורת סוכטשוב וקוצק"],
-        }
-        br_in = yesod_in.get("bridge") or yesod_in.get("halacha_to_chassidus_bridge")
-        if isinstance(br_in, dict):
-            ht = br_in.get("topic") or br_in.get("halachic_topic_he")
-            ct = br_in.get("trans") or br_in.get("conceptual_translation_he")
-            if ht and ct:
-                core_yesod["halacha_to_chassidus_bridge"] = {
-                    "halachic_topic_he": ht,
-                    "source_ref_he": br_in.get("src") or br_in.get("source_ref_he") or opening_anchor["display_ref_he"],
-                    "conceptual_translation_he": ct,
+                req_tier = spar.get("tier") or "iyun"
+                cd_sc = acc["scores"]["conceptual_depth"]
+                tot_sc = acc["scores"]["total"]
+                final_tier = "iyun" if (req_tier == "iyun" and cd_sc >= 3 and tot_sc >= 7) else "ayen_od"
+                prov_name = cp.get("source_provider") or "sefaria"
+                par_entry: dict[str, Any] = {
+                    "parallel_id": pid,
+                    "tier": final_tier,
+                    "seg_index": s_idx,
+                    "dibur_hamatchil_he": spar.get("dh") or spar.get("dibur_hamatchil_he") or pkt["dibur_hamatchil_he"][:40],
+                    "target_work": {
+                        "sefer_he": cp["sefer_he"],
+                        "author_he": cp["author_he"],
+                        "intellectual_stream": cp["intellectual_stream"],
+                        "stream_label_he": cp["stream_label_he"],
+                    },
+                    "display_ref_he": hrr.resolve_hebrew_ref(sref, cp.get("display_ref_he", "")),
+                    "sefaria_ref": sref,
+                    "sefaria_url": "" if prov_name != "sefaria" else cp["sefaria_url"],
+                    "source_provider": prov_name,
+                    "source_license": cp.get("source_license") or "See Source Edition",
+                    "target_excerpt_he": cp["target_excerpt_he"],
+                    "relationship_type": rel,
+                    "footnote_he": final_fn,
+                    "verification": {
+                        "status": "verified",
+                        "audit_id": acc["audit_id"],
+                        "blind_scores": acc["scores"],
+                        "blind_target_thesis_he": blind_thesis,
+                    },
                 }
+                if cp.get("source_url"):
+                    par_entry["source_url"] = cp["source_url"]
+                if cp.get("target_maamar_id"):
+                    par_entry["target_maamar_id"] = cp["target_maamar_id"]
+                if final_tier == "iyun":
+                    par_entry["guiding_question_he"] = spar.get("gq") or spar.get("guiding_question_he") or f"כיצד מאירים דברי ה'{cp['sefer_he']}' את יסוד המאמר?"
+                else:
+                    par_entry["one_line_note_he"] = spar.get("note") or spar.get("one_line_note_he") or final_fn.split(".")[0][:120]
+                built_parallels.append(par_entry)
 
-        shard_prov: dict[str, Any] = {
-            "sefaria_ref": pkt["sefaria_ref"],
-            "sefaria_url": pkt["sefaria_url"],
-            "source_version_title": pkt["source_version_title"],
-        }
-        if pkt.get("source_chapter_ref"):
-            shard_prov["source_chapter_ref"] = pkt["source_chapter_ref"]
-        if pkt.get("maamar_index_in_chapter") is not None:
-            shard_prov["maamar_index_in_chapter"] = pkt["maamar_index_in_chapter"]
-        if pkt.get("chapter_maamar_count") is not None:
-            shard_prov["chapter_maamar_count"] = pkt["chapter_maamar_count"]
+            oa_in = mavo_in.get("oa") or mavo_in.get("opening_anchor_he") or {}
+            opening_anchor = sync_opening_anchor(oa_in, built_citations, sec_id, pkt["dibur_hamatchil_he"])
 
-        shard_doc = {
-            "schema_version": "2.0.0",
-            "maamar_id": mid,
-            "volume_id": pkt["volume_id"],
-            "section_id": sec_id,
-            "sequence_in_year": pkt["sequence_in_year"],
-            "year": pkt["year"],
-            "occasion": pkt["occasion"],
-            "title": {
-                "header_he": hdr_he,
-                **({"subtitle_he": sub_he} if sub_he else {}),
-                "dibur_hamatchil_he": pkt["dibur_hamatchil_he"],
-            },
-            "provenance": shard_prov,
-            "mavo": {
-                "summary_he": sum_he,
-                "opening_anchor": opening_anchor,
-                "kushyos": built_kushyos,
-                "core_yesod": core_yesod,
-                "avodah_takeaway_he": mavo_in.get("avodah") or mavo_in.get("avodah_takeaway_he") or one_line_he,
-            },
-            "segments": built_segments,
-            "citations": built_citations,
-            "parallels": built_parallels,
-            "theme_memberships": [],
-        }
+            yesod_in = mavo_in.get("yesod") or mavo_in.get("core_yesod") or {}
+            core_yesod: dict[str, Any] = {
+                "statement_he": yesod_in.get("st") or yesod_in.get("statement_he") or one_line_he,
+                "intellectual_roots": yesod_in.get("roots") or yesod_in.get("intellectual_roots") or ["תורת סוכטשוב וקוצק"],
+            }
+            br_in = yesod_in.get("bridge") or yesod_in.get("halacha_to_chassidus_bridge")
+            if isinstance(br_in, dict):
+                ht = br_in.get("topic") or br_in.get("halachic_topic_he")
+                ct = br_in.get("trans") or br_in.get("conceptual_translation_he")
+                if ht and ct:
+                    core_yesod["halacha_to_chassidus_bridge"] = {
+                        "halachic_topic_he": ht,
+                        "source_ref_he": br_in.get("src") or br_in.get("source_ref_he") or opening_anchor["display_ref_he"],
+                        "conceptual_translation_he": ct,
+                    }
 
-        dt.apply_persisted_nikud_overrides_to_shard(shard_doc, nikud_ctx_overrides)
-        dt.apply_persisted_typo_overrides_to_shard(shard_doc, typo_overrides)
+            shard_prov: dict[str, Any] = {
+                "sefaria_ref": pkt["sefaria_ref"],
+                "sefaria_url": pkt["sefaria_url"],
+                "source_version_title": pkt["source_version_title"],
+            }
+            if pkt.get("source_chapter_ref"):
+                shard_prov["source_chapter_ref"] = pkt["source_chapter_ref"]
+            if pkt.get("maamar_index_in_chapter") is not None:
+                shard_prov["maamar_index_in_chapter"] = pkt["maamar_index_in_chapter"]
+            if pkt.get("chapter_maamar_count") is not None:
+                shard_prov["chapter_maamar_count"] = pkt["chapter_maamar_count"]
 
-        sec_dir = DATA_DIR / "maamarim" / sec_id
-        sec_dir.mkdir(parents=True, exist_ok=True)
-        atomic_write_json(sec_dir / f"{mid}.json", shard_doc)
-        built_shards.append(shard_doc)
+            shard_doc = {
+                "schema_version": "2.0.0",
+                "maamar_id": mid,
+                "volume_id": pkt["volume_id"],
+                "section_id": sec_id,
+                "sequence_in_year": pkt["sequence_in_year"],
+                "year": pkt["year"],
+                "occasion": pkt["occasion"],
+                "title": {
+                    "header_he": hdr_he,
+                    **({"subtitle_he": sub_he} if sub_he else {}),
+                    "dibur_hamatchil_he": pkt["dibur_hamatchil_he"],
+                },
+                "provenance": shard_prov,
+                "mavo": {
+                    "summary_he": sum_he,
+                    "opening_anchor": opening_anchor,
+                    "kushyos": built_kushyos,
+                    "core_yesod": core_yesod,
+                    "avodah_takeaway_he": mavo_in.get("avodah") or mavo_in.get("avodah_takeaway_he") or one_line_he,
+                },
+                "segments": built_segments,
+                "citations": built_citations,
+                "parallels": built_parallels,
+                "theme_memberships": [],
+            }
 
-        tops_in = auth.get("tops") if "tops" in auth else auth.get("topics", [])
-        for t_raw in tops_in or []:
-            raw_topics_out.append((mid, t_raw))
+            rnh.apply_post_merge_overlay_to_doc(shard_doc, cur_ov)
+            dt.apply_persisted_nikud_overrides_to_shard(shard_doc, nikud_ctx_overrides)
+            dt.apply_persisted_typo_overrides_to_shard(shard_doc, typo_overrides)
+
+            sec_dir = DATA_DIR / "maamarim" / sec_id
+            sec_dir.mkdir(parents=True, exist_ok=True)
+            atomic_write_json(sec_dir / f"{mid}.json", shard_doc)
+            built_shards.append(shard_doc)
+
+            tops_in = auth.get("tops") if "tops" in auth else auth.get("topics", [])
+            for t_raw in tops_in or []:
+                raw_topics_out.append((mid, t_raw))
+    finally:
+        if conn_ov is not None:
+            conn_ov.close()
 
     return built_shards, new_audits, raw_topics_out
 
@@ -1069,6 +1077,7 @@ def upgrade_and_rebuild_global_indexes(
         if not hrr.is_curated_composite_ref_he(synced_oa["sefaria_ref"], synced_oa.get("display_ref_he", "")):
             synced_oa["display_ref_he"] = hrr.resolve_hebrew_ref(synced_oa["sefaria_ref"], synced_oa.get("display_ref_he", ""))
         doc["mavo"]["opening_anchor"] = synced_oa
+        rnh.apply_post_merge_overlay_to_doc(doc, conn_fts.cursor())
         dt.apply_persisted_nikud_overrides_to_shard(doc, nikud_ctx_overrides)
         dt.apply_persisted_typo_overrides_to_shard(doc, typo_overrides)
         all_shards[mid] = (sp, doc)

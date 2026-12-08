@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from collections import Counter
 from datetime import datetime, timezone
@@ -24,10 +25,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import rashei_tevos_resolver as rtr  # noqa: E402
 from smlib.blind import gate  # noqa: E402
+from smlib.hebrew_text import clean_html  # noqa: E402
 from smlib.io import atomic_write_json  # noqa: E402
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
+SEFARIA_RAW_DIR = ROOT / "local_db" / "sefaria_raw"
 BATCHES_DIR = ROOT / "local_db" / "rt_disambig_batches"
 AUTHORED_DIR = ROOT / "local_db" / "rt_disambig_authored"
 MAX_BATCH_BYTES = 36_000
@@ -58,8 +61,7 @@ def _marked_raw_window(raw: str, start: int, end: int) -> str:
     return f"{raw[lo:start]}[[{raw[start:end]}]]{raw[end:hi]}"
 
 
-def collect_corpus_inventory() -> dict[str, Any]:
-    shards = sorted(SHARDS_DIR.rglob("*.json"))
+def _scan_units_into_inventory(units: list[dict[str, Any]]) -> dict[str, Any]:
     g2_counts = Counter()
     exempt_counts = Counter()
     det_counts = Counter()
@@ -70,13 +72,12 @@ def collect_corpus_inventory() -> dict[str, Any]:
     corrupt_hits: list[str] = []
 
     seq = 0
-    for p in shards:
-        doc = json.loads(p.read_text(encoding="utf-8"))
+    for doc in units:
         mid = doc["maamar_id"]
         mavo = doc.get("mavo") or {}
-        for seg in doc["segments"]:
-            sidx = seg["seg_index"]
-            raw = seg["source_raw"]
+        for seg in doc.get("segments", []):
+            sidx = int(seg["seg_index"])
+            raw = seg.get("source_raw") if seg.get("source_raw") is not None else (seg.get("raw") or "")
             ctx_h = _context_hint(seg, mavo)
 
             for m in rtr.GERSHAYIM_RE.finditer(raw):
@@ -138,7 +139,7 @@ def collect_corpus_inventory() -> dict[str, Any]:
                     geresh_skip_counts[ntok] += 1
 
     return {
-        "shards": len(shards),
+        "shards": len(units),
         "g2_total": sum(g2_counts.values()),
         "g2_unique": len(g2_counts),
         "exempt_counts": exempt_counts,
@@ -151,8 +152,55 @@ def collect_corpus_inventory() -> dict[str, Any]:
     }
 
 
-def run_audit() -> int:
-    inv = collect_corpus_inventory()
+def collect_corpus_inventory() -> dict[str, Any]:
+    shards = sorted(SHARDS_DIR.rglob("*.json"))
+    units = [json.loads(p.read_text(encoding="utf-8")) for p in shards]
+    return _scan_units_into_inventory(units)
+
+
+def collect_run_inventory(run_dir: Path) -> dict[str, Any]:
+    """Audit raw segments for a pre-merge run directory (`split_units.json` or `range_plan.json`)."""
+    split_units_path = run_dir / "split_units.json"
+    if split_units_path.exists():
+        split_doc = json.loads(split_units_path.read_text(encoding="utf-8"))
+        return _scan_units_into_inventory(list(split_doc.get("units") or []))
+
+    plan_path = run_dir / "range_plan.json"
+    if not plan_path.exists():
+        raise FileNotFoundError(f"Neither split_units.json nor range_plan.json exists in {run_dir}")
+
+    plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    units: list[dict[str, Any]] = []
+    for target in plan.get("targets") or []:
+        sec_id = str(target.get("section_id") or "")
+        sec_slug = re.sub(r"[^a-z0-9_]+", "_", sec_id.lower()).strip("_")
+        text_cache = SEFARIA_RAW_DIR / f"shem_mishmuel_{sec_slug}_text.json"
+        if not text_cache.exists():
+            continue
+        raw_doc = json.loads(text_cache.read_text(encoding="utf-8"))
+        he_chapters = raw_doc.get("he") or []
+        if he_chapters and isinstance(he_chapters[0], str):
+            he_chapters = [he_chapters]
+        ch_start = int(target.get("chapter_start") or 1)
+        ch_end = min(int(target.get("chapter_end") or len(he_chapters)), len(he_chapters))
+        for ch_num in range(ch_start, ch_end + 1):
+            ch_segs = he_chapters[ch_num - 1]
+            if isinstance(ch_segs, str):
+                ch_segs = [ch_segs]
+            units.append({
+                "maamar_id": f"{sec_id}-ch{ch_num:03d}",
+                "mavo": {},
+                "segments": [
+                    {"seg_index": s_idx, "source_raw": clean_html(str(seg_txt or ""))}
+                    for s_idx, seg_txt in enumerate(ch_segs, 1)
+                    if str(seg_txt or "").strip()
+                ],
+            })
+    return _scan_units_into_inventory(units)
+
+
+def run_audit(run_dir: Path | None = None) -> int:
+    inv = collect_run_inventory(run_dir) if run_dir is not None else collect_corpus_inventory()
     poly_by_tok = Counter(it["norm_abbr"] for it in inv["poly_items"])
     unk_by_tok = Counter(u[0] for u in inv["unknown_g2"])
 
@@ -394,13 +442,14 @@ def run_apply() -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description="Corpus-wide Rashei Tevos audit, batch prep, and application.")
     ap.add_argument("--audit", action="store_true")
+    ap.add_argument("--run-dir", help="Optional run directory to scope --audit before Step 6 merge")
     ap.add_argument("--prepare-batches", action="store_true")
     ap.add_argument("--rebuild-all", action="store_true", help="Ignore existing contextual overrides when preparing batches")
     ap.add_argument("--apply", action="store_true")
     args = ap.parse_args()
 
     if args.audit:
-        return run_audit()
+        return run_audit(run_dir=Path(args.run_dir) if args.run_dir else None)
     if args.prepare_batches:
         return run_prepare_batches(rebuild_all=bool(args.rebuild_all))
     if args.apply:

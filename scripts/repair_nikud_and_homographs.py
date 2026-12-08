@@ -523,36 +523,46 @@ _OVERLAY_STOPWORDS = {"את", "על", "אל", "כל", "כי", "לא", "הוא", 
 
 def _fetch_citation_source_text(
     cit: dict[str, Any],
-    sqlite_cur: sqlite3.Cursor,
+    sqlite_cur: sqlite3.Cursor | None,
 ) -> str:
     """Fetch canonical vocalized Hebrew text for a verified citation (single ref, range, or external)."""
     sref = re.sub(r"\s+(\d+)$", r":\1", (cit.get("sefaria_ref") or "").strip())
     if not sref:
         return ""
     prov = cit.get("source_provider") or "sefaria"
-    if prov != "sefaria":
-        erow = sqlite_cur.execute("SELECT he_text FROM external_segments WHERE ext_ref=?", (sref,)).fetchone()
-        if erow and erow[0] and na.has_vowel(erow[0]):
-            return erow[0]
+    if sqlite_cur is None:
         ex_c = cit.get("canonical_excerpt_he") or ""
         return ex_c if na.has_vowel(ex_c) else ""
 
-    row = sqlite_cur.execute("SELECT he_text FROM segments WHERE sefaria_ref=?", (sref,)).fetchone()
-    if row and row[0]:
-        return row[0]
+    if prov != "sefaria":
+        try:
+            erow = sqlite_cur.execute("SELECT he_text FROM external_segments WHERE ext_ref=?", (sref,)).fetchone()
+            if erow and erow[0] and na.has_vowel(erow[0]):
+                return erow[0]
+        except sqlite3.Error:
+            pass
+        ex_c = cit.get("canonical_excerpt_he") or ""
+        return ex_c if na.has_vowel(ex_c) else ""
 
-    # Stitch simple verse/halacha ranges like "Genesis 37:2-3"
-    m_rng = re.match(r"^(.+:?)(\d+)-(\d+)$", sref)
-    if m_rng:
-        base_p, s_i, e_i = m_rng.group(1), int(m_rng.group(2)), int(m_rng.group(3))
-        if 0 <= e_i - s_i <= 12:
-            parts = []
-            for k in range(s_i, e_i + 1):
-                r2 = sqlite_cur.execute("SELECT he_text FROM segments WHERE sefaria_ref=?", (f"{base_p}{k}",)).fetchone()
-                if r2 and r2[0]:
-                    parts.append(r2[0])
-            if parts:
-                return " ".join(parts)
+    try:
+        row = sqlite_cur.execute("SELECT he_text FROM segments WHERE sefaria_ref=?", (sref,)).fetchone()
+        if row and row[0]:
+            return row[0]
+
+        # Stitch simple verse/halacha ranges like "Genesis 37:2-3"
+        m_rng = re.match(r"^(.+:?)(\d+)-(\d+)$", sref)
+        if m_rng:
+            base_p, s_i, e_i = m_rng.group(1), int(m_rng.group(2)), int(m_rng.group(3))
+            if 0 <= e_i - s_i <= 12:
+                parts = []
+                for k in range(s_i, e_i + 1):
+                    r2 = sqlite_cur.execute("SELECT he_text FROM segments WHERE sefaria_ref=?", (f"{base_p}{k}",)).fetchone()
+                    if r2 and r2[0]:
+                        parts.append(r2[0])
+                if parts:
+                    return " ".join(parts)
+    except sqlite3.Error:
+        pass
 
     ex_c = cit.get("canonical_excerpt_he") or ""
     return ex_c if na.has_vowel(ex_c) else ""
@@ -1503,7 +1513,7 @@ def reconstruct_segment_nikud(raw: str, tok_spans: list[tuple[int, int, str]], c
     return out
 
 
-def apply_post_merge_overlay_to_doc(doc: dict[str, Any], sqlite_cur: sqlite3.Cursor) -> bool:
+def apply_post_merge_overlay_to_doc(doc: dict[str, Any], sqlite_cur: sqlite3.Cursor | None) -> bool:
     """Apply Sefaria citation overlay + collocation guardrails onto an already-vocalized Maamar shard."""
     changed = False
     for seg in doc.get("segments", []):
@@ -1516,7 +1526,8 @@ def apply_post_merge_overlay_to_doc(doc: dict[str, Any], sqlite_cur: sqlite3.Cur
         choices = list(nk_spans)
         tags = ["skip" if na.should_skip_token_nikud(t[2]) else "existing" for t in tok_spans]
         all_opts = [[] for _ in tok_spans]
-        overlay_sefaria_citations(doc, seg, tok_spans, sqlite_cur, choices, tags)
+        if sqlite_cur is not None:
+            overlay_sefaria_citations(doc, seg, tok_spans, sqlite_cur, choices, tags)
         apply_collocation_guardrails([t[2] for t in tok_spans], all_opts, choices, tags)
         new_nk = reconstruct_segment_nikud(raw, tok_spans, choices)
         if new_nk != old_nk:

@@ -1691,6 +1691,20 @@ def retrieve_candidates_for_units(
             out_pools[mid] = ranked_raw_snap
 
         selected, sparse_item = _select_mmr_slate(idx, mid, unit, prof, enriched, target_k, cfg)
+        if strict_prefilter and not selected and pool:
+            widened_enriched, _, _ = _apply_prefilter_and_enrich(
+                con, unit, prof, pool, stem_idf, assembled_by_ch, lic_resolver, False, emb_ready, centroids_active, embedded_keys, cfg
+            )
+            widened_selected, widened_sparse = _select_mmr_slate(
+                idx, mid, unit, prof, widened_enriched, max(target_k, 10), cfg
+            )
+            if widened_selected:
+                selected = widened_selected
+                sparse_item = widened_sparse
+                print(
+                    f"  [prefilter-fallback] {mid}: 0 candidates under strict prefilter; widened to {len(selected)} candidate(s).",
+                    flush=True,
+                )
         candidates_by_mid[mid] = selected
         if sparse_item is not None:
             sparse_propose_items.append(sparse_item)
@@ -1741,16 +1755,29 @@ def _write_compact_batches(
     return len(batches)
 
 
+def _load_run_section_ids(run_dir: Path) -> set[str] | None:
+    plan_p = run_dir / "range_plan.json"
+    if not plan_p.exists():
+        return None
+    plan = json.loads(plan_p.read_text(encoding="utf-8"))
+    secs = {str(t["section_id"]).strip() for t in (plan.get("targets") or []) if t.get("section_id")}
+    return secs or None
+
+
 def cmd_retrieve(
     run_dir: Path,
     require_embeddings: bool = False,
     strict_prefilter: bool = True,
     backfill_zero_parallels: bool = False,
+    scope_to_run: bool = False,
 ) -> int:
     run_dir.mkdir(parents=True, exist_ok=True)
+    run_sections = _load_run_section_ids(run_dir) if scope_to_run else None
     units: list[dict[str, Any]] = []
     for sp in sorted(SHARDS_DIR.rglob("*.json")):
         doc = json.loads(sp.read_text(encoding="utf-8"))
+        if run_sections is not None and doc.get("section_id") not in run_sections:
+            continue
         if backfill_zero_parallels and doc.get("parallels"):
             continue
         units.append(doc)
@@ -2772,6 +2799,19 @@ def cmd_merge(run_dir: Path, canary_abort_threshold: float = 0.03) -> int:
     print(
         f"Merged parallels cleanly: accepted={accepted_cnt} (demoted iyun->ayen_od={demoted_cnt}), rejected={rejected_cnt}."
     )
+    run_sections = _load_run_section_ids(run_dir)
+    zero_mids = sorted(
+        mid
+        for mid, (_sp, doc) in shards_by_mid.items()
+        if not doc.get("parallels") and (run_sections is None or doc.get("section_id") in run_sections)
+    )
+    if zero_mids:
+        print(
+            f"NOTE: {len(zero_mids)} shard(s) still have 0 accepted parallels ({', '.join(zero_mids[:8])}). "
+            f"Backfill with: uv run python scripts/parallel_retriever.py --run-dir {run_dir} "
+            f"--retrieve --backfill-zero-parallels --scope-to-run",
+            flush=True,
+        )
     return 0
 
 
@@ -2789,6 +2829,7 @@ def main() -> int:
     ap.add_argument("--require-embeddings", action="store_true")
     ap.add_argument("--no-strict-prefilter", action="store_true", help="Disable deterministic candidate pre-filtering before MMR")
     ap.add_argument("--backfill-zero-parallels", action="store_true", help="Restrict --retrieve to maamarim with 0 parallels")
+    ap.add_argument("--scope-to-run", action="store_true", help="Restrict --retrieve to sections in <run_dir>/range_plan.json")
     ap.add_argument("--s2-canary-ratio", type=float, default=0.14, help="Canary ratio for Stage 2 blind batches")
     ap.add_argument("--auto-tighten-from", help="Optional prior run_dir containing auto_tightened_thresholds.json")
     args = ap.parse_args()
@@ -2808,6 +2849,7 @@ def main() -> int:
             require_embeddings=args.require_embeddings,
             strict_prefilter=not args.no_strict_prefilter,
             backfill_zero_parallels=args.backfill_zero_parallels,
+            scope_to_run=args.scope_to_run,
         )
     if args.ground_proposals:
         return cmd_ground_proposals(run_dir, fetch_proposed=False)
