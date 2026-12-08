@@ -28,6 +28,7 @@ from smlib import citation_matcher as cm  # noqa: E402
 from smlib import hebrew_norm as hn  # noqa: E402
 from smlib import hebrew_text as ht  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
+from smlib.watchdog import ProgressWatchdog  # noqa: E402
 from smlib.work_matcher import derive_hilchot_keyword_map  # noqa: E402
 
 log = get_logger("citation_zone_matcher")
@@ -423,12 +424,16 @@ def scan_fts_candidates_in_segment(
     source_raw: str,
     zones: list[dict[str, Any]],
     tokens: list[dict[str, Any]],
+    *,
+    max_segment_seconds: float | None = 12.0,
 ) -> list[dict[str, Any]]:
     """
     Deterministically scan each zone with 4-word FTS5 queries against `local_db/sefaria.sqlite`
     (containing full 39-book Tanach + Bavli + Midrash + Zohar + Rishonim), returning
     merged word-span candidates `w: [start_w, end_w]`.
     """
+    wd = ProgressWatchdog("scan_fts_segment", total=len(zones), heartbeat_s=30.0, warn_item_s=10.0, max_item_s=max_segment_seconds, logger=log)
+    wd.start_item(f"segment_{len(tokens)}toks")
     candidates_by_zone_ref: dict[tuple[int, str], dict[str, Any]] = {}
     has_word_count = any(
         row[1] == "word_count"
@@ -456,10 +461,14 @@ def scan_fts_candidates_in_segment(
     fts_cache: dict[str, list[tuple[str, str, str, str]]] = {}
 
     for z in zones:
+        if wd.check_item_deadline():
+            break
         z_sw, z_ew = z["start_w"], z["end_w"]
         step = 2 if z.get("cue_kind") in ("opening", "discourse") else 1
         # Collect content tokens in zone
         for i in range(z_sw, z_ew + 1, step):
+            if wd.check_item_deadline():
+                break
             # Build 4-word expanded window starting at token i
             win_end = min(z_ew, i + 5)
             phrase_raw = source_raw[tokens[i]["cs"] : tokens[win_end]["ce"]]

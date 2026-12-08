@@ -15,6 +15,7 @@ Modules:
 - `smlib.batching`          UTF-8 byte-capped batch packing, tail-merging, and run-seed derivation.
 - `smlib.blind`             Non-`assert` canary/pipeline gates, deterministic verdict loading, decoy injection.
 - `smlib.corpus_commit`     Pre-validated, ordered atomic corpus commit (`shards -> indexes -> manifest`).
+- `smlib.watchdog`          Hang-detection heartbeats, slow-item warnings, and self-healing deadlines.
 
 Import as `from smlib import hebrew_text` after putting `scripts/` on `sys.path`.
 """
@@ -34,6 +35,7 @@ __all__ = [
     "net",
     "sefaria_client",
     "topic_matcher",
+    "watchdog",
     "work_matcher",
     "works_registry",
 ]

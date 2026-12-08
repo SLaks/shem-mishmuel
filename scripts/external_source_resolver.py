@@ -65,6 +65,7 @@ from smlib.hebrew_text import DIACRITICS_RE as NIKUD_RE  # noqa: E402
 from smlib.hebrew_text import clean_he  # noqa: E402,F401  (re-exported as `esr.clean_he`)
 from smlib.io import atomic_write_json, atomic_write_text  # noqa: E402
 from smlib.logging_utils import SkipCounter, get_logger  # noqa: E402
+from smlib.watchdog import ProgressWatchdog  # noqa: E402
 
 log = get_logger("external_source_resolver")
 SKIPS = SkipCounter("external_source_resolver", logger=log)
@@ -2333,7 +2334,7 @@ def index_external_caches_into_sqlite(*, force: bool = False) -> int:
     conn.close()
     fp_path.parent.mkdir(parents=True, exist_ok=True)
     atomic_write_json(fp_path, cur_fp, indent=None)
-    print(f"Indexed external segments: +{len(rows_seg)} new (total external_segments={total_ext:,}).")
+    print(f"Indexed external segments: +{len(rows_seg)} new (total external_segments={total_ext:,}).", flush=True)
     return 0
 
 
@@ -2918,6 +2919,8 @@ class LocalMultiProviderMatcher:
         requested_refs: list[str],
         category: str,
         surrounding_context_he: str = "",
+        *,
+        max_resolve_seconds: float | None = 15.0,
     ) -> dict[str, Any]:
         uid = f"unres-{citation_id}"
         skey = uss.normalize_source_key(display_ref_he)
@@ -3060,6 +3063,8 @@ class LocalMultiProviderMatcher:
 
         # 4(b). Work-scoped Aramaic/liturgical inverted scan (full work scan up to 40,000 when work-specific)
         if best_match is None and can_auto_verify:
+            wd_res = ProgressWatchdog("ext_step4b", total=1, heartbeat_s=30.0, warn_item_s=10.0, max_item_s=max_resolve_seconds, logger=log)
+            wd_res.start_item(citation_id)
             sef_bks_m, ext_wks_m, is_specific_work = self.matching_work_buckets(display_ref_he, eff_req_refs, category)
             vy_strip = str.maketrans("", "", "וי")
             q_prefilter_stems = [
@@ -3077,7 +3082,7 @@ class LocalMultiProviderMatcher:
             raw_checked = 0
             rescue_scanned = 0
             for bk_prefix, bk_cat, bk_he, srefs in self.sef_by_book:
-                if rescue_scanned >= scan_cap or raw_checked >= max_raw_checks:
+                if rescue_scanned >= scan_cap or raw_checked >= max_raw_checks or wd_res.check_item_deadline(citation_id):
                     break
                 if hrr.is_non_classical_ref(bk_prefix):
                     continue
@@ -3085,7 +3090,7 @@ class LocalMultiProviderMatcher:
                 if not ok_w:
                     continue
                 for fsr in srefs:
-                    if rescue_scanned >= scan_cap or raw_checked >= max_raw_checks:
+                    if rescue_scanned >= scan_cap or raw_checked >= max_raw_checks or (raw_checked % 1024 == 0 and wd_res.check_item_deadline(citation_id)):
                         break
                     if fsr in self.container_sef_refs:
                         continue
@@ -3101,14 +3106,14 @@ class LocalMultiProviderMatcher:
                 ext_scanned = 0
                 raw_ext_checked = 0
                 for _prank, prov, work_he, er_list in self.ext_by_work:
-                    if ext_scanned >= scan_cap or raw_ext_checked >= max_raw_checks:
+                    if ext_scanned >= scan_cap or raw_ext_checked >= max_raw_checks or wd_res.check_item_deadline(citation_id):
                         break
                     sample_er = er_list[0]
                     ok_w, _ = is_work_consistent(display_ref_he, eff_req_refs, sample_er, work_he, category, prov)
                     if not ok_w:
                         continue
                     for er in er_list:
-                        if ext_scanned >= scan_cap or raw_ext_checked >= max_raw_checks:
+                        if ext_scanned >= scan_cap or raw_ext_checked >= max_raw_checks or (raw_ext_checked % 1024 == 0 and wd_res.check_item_deadline(citation_id)):
                             break
                         if er in self.dup_ext_refs:
                             continue
@@ -3283,6 +3288,7 @@ def run_apply(
     audits_by_id = {a["audit_id"]: a for a in audits_doc.get("audits", [])}
 
     matcher = LocalMultiProviderMatcher()
+    wd_apply = ProgressWatchdog("ext_apply", total=len(items) if items else None, heartbeat_s=15.0, warn_item_s=10.0, logger=log)
     promoted: list[dict[str, Any]] = []
     extra_meta_by_cid: dict[str, dict[str, Any]] = {}
     changed_mids: set[str] = set()
@@ -3302,6 +3308,7 @@ def run_apply(
                 continue
 
             cid = cit["citation_id"]
+            wd_apply.start_item(cid)
             anc = cit["source_anchor"]
             req_refs: list[str] = []
             for r in req_by_anchor.get((mid, cit["seg_index"], anc["char_start"], anc["char_end"]), []):
@@ -3325,6 +3332,7 @@ def run_apply(
                 cit["category"],
                 surrounding_context_he=ctx_slice,
             )
+            wd_apply.end_item(cid, extra=f"resolved={bool(res.get('resolved'))}")
             aid = cit["verification"]["audit_id"]
             aud = audits_by_id.get(aid)
 

@@ -630,16 +630,18 @@ def _search_candidates_for_clause(
             like_sql = " OR ".join("s.sefaria_ref LIKE ?" for _ in prefixes)
             params = [fts_q] + [p if p.endswith("%") else f"{p}%" for p in prefixes]
             rows = cur.execute(
-                f"SELECT s.sefaria_ref, s.he_text, bm25(segments_fts) AS r FROM segments_fts f JOIN segments s ON f.sefaria_ref = s.sefaria_ref WHERE segments_fts MATCH ? AND s.word_count <= 2500 AND ({like_sql}) ORDER BY r LIMIT 30",
+                f"SELECT s.sefaria_ref, s.he_text, bm25(segments_fts) AS r FROM segments_fts f JOIN segments s ON f.sefaria_ref = s.sefaria_ref WHERE segments_fts MATCH ? AND s.word_count <= 2500 AND s.category != 'shem_mishmuel' AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%' AND ({like_sql}) ORDER BY r LIMIT 30",
                 params,
             ).fetchall()
         else:
             rows = cur.execute(
-                "SELECT s.sefaria_ref, s.he_text, bm25(segments_fts) AS r FROM segments_fts f JOIN segments s ON f.sefaria_ref = s.sefaria_ref WHERE segments_fts MATCH ? AND s.word_count <= 2500 ORDER BY r LIMIT 30",
+                "SELECT s.sefaria_ref, s.he_text, bm25(segments_fts) AS r FROM segments_fts f JOIN segments s ON f.sefaria_ref = s.sefaria_ref WHERE segments_fts MATCH ? AND s.word_count <= 2500 AND s.category != 'shem_mishmuel' AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%' ORDER BY r LIMIT 30",
                 (fts_q,),
             ).fetchall()
         q_set = set(norm_words)
         for idx, (sref, htxt, _rank) in enumerate(rows):
+            if not htxt or len(htxt) > 20000 or str(sref).startswith("Shem MiShmuel"):
+                continue
             t_set = {czm.skeleton_vav_yod(_strip_proclitic(w)) for w in czm.norm_cons(htxt).split() if len(w) >= 2}
             ov = len(q_set & t_set) / max(1, len(q_set))
             sc_fts = min(0.97, 0.54 + 0.38 * ov + 0.06 * max(0.0, 1.0 - idx / 30.0))

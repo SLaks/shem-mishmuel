@@ -44,6 +44,7 @@ from smlib.hebrew_text import (  # noqa: E402
 )
 from smlib.io import atomic_write_json  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
+from smlib.watchdog import ProgressWatchdog  # noqa: E402
 
 log = get_logger("fetch_vague_sefaria_candidates")
 
@@ -895,9 +896,9 @@ def main() -> int:
                 if any(kw in rp_low for kw in combined_kws) or len(leaves) <= 3:
                     discovered_refs.add(rp)
                     matched_leaves += 1
-            print(f"  {b}: {len(leaves)} leaf nodes ({matched_leaves} matched)")
+            print(f"  {b}: {len(leaves)} leaf nodes ({matched_leaves} matched)", flush=True)
 
-    print(f"2. Fetching/loading {len(all_motif_pairs)} motif search lists ({len(dynamic_queries)} dynamic item queries)...")
+    print(f"2. Fetching/loading {len(all_motif_pairs)} motif search lists ({len(dynamic_queries)} dynamic item queries)...", flush=True)
     search_hits_by_motif: dict[str, list[dict[str, Any]]] = {}
     section_refs_from_search: set[str] = set()
     with ThreadPoolExecutor(max_workers=6) as pool:
@@ -921,17 +922,21 @@ def main() -> int:
                 direct_hits_by_vid[vid].add(re.sub(r":\d+$", "", r))
 
     all_text_refs = sorted(discovered_refs | section_refs_from_search)
-    print(f"3. Fetching/loading {len(all_text_refs)} Sefaria text sections into local cache...")
+    print(f"3. Fetching/loading {len(all_text_refs)} Sefaria text sections into local cache...", flush=True)
+    wd_fetch = ProgressWatchdog("vague_fetch", total=len(all_text_refs), heartbeat_s=15.0, warn_item_s=20.0, logger=log)
     fetched_texts: list[dict[str, Any]] = []
     with ThreadPoolExecutor(max_workers=8) as pool:
         tfuts = {pool.submit(fetch_text_cached, r, args.offline_only): r for r in all_text_refs}
         for fut in as_completed(tfuts):
+            ref_k = tfuts[fut]
+            wd_fetch.start_item(ref_k)
             res = fut.result()
             if res and res.get("he"):
                 fetched_texts.append(res)
-    print(f"   Loaded {len(fetched_texts)} non-empty Sefaria text sections.")
+            wd_fetch.end_item(ref_k)
+    print(f"   Loaded {len(fetched_texts)} non-empty Sefaria text sections.", flush=True)
 
-    print("4. Indexing harvested segments into local_db/sefaria.sqlite + seg_he_refs...")
+    print("4. Indexing harvested segments into local_db/sefaria.sqlite + seg_he_refs...", flush=True)
     conn = sqlite3.connect(str(DB_PATH))
     cur = conn.cursor()
     cur.execute(

@@ -190,19 +190,47 @@ def run_audit() -> int:
     return 0
 
 
-def run_prepare_batches() -> int:
+def _load_existing_contextual_overrides() -> dict[str, str]:
+    """Load persisted contextual Rashei Tevos overrides `{maamar_id:seg:pos:abbr: exp}`."""
+    if not rtr.CONTEXTUAL_OVERRIDES_PATH.exists():
+        return {}
+    try:
+        doc = json.loads(rtr.CONTEXTUAL_OVERRIDES_PATH.read_text(encoding="utf-8"))
+        raw_map = doc.get("overrides") or {}
+        return {str(k): str(v) for k, v in raw_map.items() if str(k).strip() and str(v).strip()}
+    except Exception:
+        return {}
+
+
+def run_prepare_batches(*, rebuild_all: bool = False) -> int:
     inv = collect_corpus_inventory()
     if inv["unknown_g2"] or inv["corrupt_hits"]:
         print("ERROR: Cannot prepare batches while unknown_g2 or corrupt_hits remain. Run --audit.")
         return 1
 
-    items = inv["poly_items"]
+    all_poly = inv["poly_items"]
+    existing_overrides = {} if rebuild_all else _load_existing_contextual_overrides()
+    items: list[dict[str, Any]] = []
+    reused_count = 0
+    for it in all_poly:
+        ov_key = f"{it['maamar_id']}:{it['seg_index']}:{it['char_start']}:{it['abbr']}"
+        if ov_key in existing_overrides:
+            reused_count += 1
+        else:
+            items.append(it)
+    if reused_count:
+        print(f"Reused {reused_count} existing contextual overrides; {len(items)} new polysemous items to review.", flush=True)
     if len(items) > 600:
         print(f"WARNING: poly_items={len(items)} exceeds 600 threshold!")
 
     BATCHES_DIR.mkdir(parents=True, exist_ok=True)
     for old in BATCHES_DIR.glob("rtbatch_*.json"):
         old.unlink()
+
+    if not items:
+        atomic_write_json(BATCHES_DIR / "rtbatch_meta.json", {"count": 0, "items": {}})
+        print("Prepared 0 batches (all polysemous items already covered by contextual overrides).", flush=True)
+        return 0
 
     # Persist full item metadata locally; ship lean prompt items to subagents (<= 36 KB per batch)
     meta_by_id: dict[str, dict[str, Any]] = {}
@@ -283,28 +311,29 @@ def run_apply() -> int:
             for it in bdoc["items"]:
                 expected_items[it["item_id"]] = it
 
-    authored_files = sorted(AUTHORED_DIR.glob("rtauthored_*.json"))
-    if not authored_files:
-        print("ERROR: No rtauthored_*.json files found in local_db/rt_disambig_authored/.")
-        return 1
-
+    overrides: dict[str, str] = _load_existing_contextual_overrides()
     resolutions: dict[str, str] = {}
-    for af in authored_files:
-        adoc = json.loads(af.read_text(encoding="utf-8"))
-        rows = adoc if isinstance(adoc, list) else adoc.get("items", adoc.get("resolutions", []))
-        for row in rows:
-            iid = row.get("item_id") or row.get("id") or ""
-            exp = (row.get("expanded_he") or row.get("exp") or "").strip()
-            if iid in expected_items and exp:
-                resolutions[iid] = exp
+    if expected_items:
+        authored_files = sorted(AUTHORED_DIR.glob("rtauthored_*.json"))
+        if not authored_files:
+            print("ERROR: No rtauthored_*.json files found in local_db/rt_disambig_authored/.")
+            return 1
 
-    missing = sorted(set(expected_items) - set(resolutions))
-    if missing:
-        print(f"ERROR: Missing {len(missing)} authored item_ids: {missing[:15]}")
-        return 1
+        for af in authored_files:
+            adoc = json.loads(af.read_text(encoding="utf-8"))
+            rows = adoc if isinstance(adoc, list) else adoc.get("items", adoc.get("resolutions", []))
+            for row in rows:
+                iid = row.get("item_id") or row.get("id") or ""
+                exp = (row.get("expanded_he") or row.get("exp") or "").strip()
+                if iid in expected_items and exp:
+                    resolutions[iid] = exp
+
+        missing = sorted(set(expected_items) - set(resolutions))
+        if missing:
+            print(f"ERROR: Missing {len(missing)} authored item_ids: {missing[:15]}")
+            return 1
 
     bad_rows = []
-    overrides: dict[str, str] = {}
     for iid, exp in sorted(resolutions.items()):
         it = expected_items[iid]
         if "/" in exp and "דפוס:" not in exp:
@@ -366,13 +395,14 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Corpus-wide Rashei Tevos audit, batch prep, and application.")
     ap.add_argument("--audit", action="store_true")
     ap.add_argument("--prepare-batches", action="store_true")
+    ap.add_argument("--rebuild-all", action="store_true", help="Ignore existing contextual overrides when preparing batches")
     ap.add_argument("--apply", action="store_true")
     args = ap.parse_args()
 
     if args.audit:
         return run_audit()
     if args.prepare_batches:
-        return run_prepare_batches()
+        return run_prepare_batches(rebuild_all=bool(args.rebuild_all))
     if args.apply:
         return run_apply()
     ap.print_help()

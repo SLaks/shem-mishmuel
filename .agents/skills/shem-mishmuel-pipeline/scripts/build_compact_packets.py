@@ -40,6 +40,7 @@ from smlib.batching import pack_batches  # noqa: E402
 from smlib.catalog import CHASSIDIC_MAHARAL_CATALOG, YEAR_MAP  # noqa: E402
 from smlib.hebrew_text import DIACRITICS_RE, HTML_TAG_RE  # noqa: E402
 from smlib.io import atomic_write_json  # noqa: E402
+from smlib.watchdog import ProgressWatchdog  # noqa: E402
 
 CLASSICAL_CAT_PRIORITY: dict[str, int] = {
     "tanach": 0,
@@ -774,9 +775,10 @@ def _build_packets_from_sqlite(plan: dict[str, Any], run_dir: Path) -> list[dict
 
     if split_units:
         sec_links_cache: dict[str, dict[str, list[dict[str, Any]]]] = {}
+        wd_pkts = ProgressWatchdog("build_packets", total=len(split_units), heartbeat_s=10.0, warn_item_s=15.0)
         for u_idx, u in enumerate(split_units, 1):
-            if u_idx == 1 or u_idx % 10 == 0 or u_idx == len(split_units):
-                print(f"  [packets] {u_idx}/{len(split_units)} units processed...", flush=True)
+            mid_u = u["maamar_id"]
+            wd_pkts.start_item(mid_u)
             sec_id = u["section_id"]
             if sec_id not in sec_links_cache:
                 sec_links_cache[sec_id] = _load_section_links(safe_slug(sec_id))
@@ -823,6 +825,7 @@ def _build_packets_from_sqlite(plan: dict[str, Any], run_dir: Path) -> list[dict
                 "candidate_citations": cand_cits,
                 "candidate_parallels": _fallback_tfidf_parallels(raw_list, cited_iaf, built_segs),
             })
+            wd_pkts.end_item(mid_u, extra=f"cits={len(cand_cits)}")
     else:
       for tgt in plan["targets"]:
         sec_id = tgt["section_id"]

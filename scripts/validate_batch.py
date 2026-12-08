@@ -1063,7 +1063,8 @@ def main() -> int:
     out_path = Path(args.out_path)
     validator_fn, out_wrapper = VALIDATORS[args.kind]
 
-    in_items, in_err = _load_json_list(in_path)
+    in_wrapper = "items" if args.kind == "rtbatch" else None
+    in_items, in_err = _load_json_list(in_path, wrapper_key=in_wrapper)
     if in_err or in_items is None:
         print(f"ERROR: {in_err}")
         return 1

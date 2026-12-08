@@ -828,8 +828,9 @@ def _score_beit_abba_and_bm25_channel(
                FROM top_seg t
                JOIN segments s ON s.sefaria_ref = t.sefaria_ref
                WHERE s.word_count >= 18
+                 AND s.word_count <= 2500
                  AND s.intellectual_stream != 'intra_shem_mishmuel'
-                 AND s.category NOT IN ('tanach', 'bavli')
+                 AND s.category NOT IN ('tanach', 'bavli', 'shem_mishmuel')
                ORDER BY t.rank_sc""",
             (fts_q,),
         ).fetchall()
@@ -868,7 +869,10 @@ def _score_opening_anchor_channel(
                            )
                            SELECT s.sefaria_ref, s.he_text FROM top_oa t
                            JOIN segments s ON s.sefaria_ref = t.sefaria_ref
-                           WHERE s.word_count >= 18 AND s.category NOT IN ('tanach', 'bavli')
+                           WHERE s.word_count >= 18
+                             AND s.word_count <= 2500
+                             AND s.intellectual_stream != 'intra_shem_mishmuel'
+                             AND s.category NOT IN ('tanach', 'bavli', 'shem_mishmuel')
                            LIMIT 30""",
                         (fq,),
                     ).fetchall(),
@@ -1763,7 +1767,7 @@ def cmd_retrieve(
     atomic_write_json(run_dir / "candidates.json", cands_by_mid)
     tot = sum(len(v) for v in cands_by_mid.values())
     stream_cov = Counter(c["intellectual_stream"] for v in cands_by_mid.values() for c in v)
-    print(f"Retrieved {tot} candidate parallels across {len(cands_by_mid)} maamarim -> {run_dir / 'candidates.json'}")
+    print(f"Retrieved {tot} candidate parallels across {len(cands_by_mid)} maamarim -> {run_dir / 'candidates.json'}", flush=True)
     for st, cnt in stream_cov.most_common():
         print(f"  {st}: {cnt}")
 

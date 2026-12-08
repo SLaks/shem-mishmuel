@@ -272,6 +272,70 @@ def _build_sub_segments_from_splits(
     return subs
 
 
+def _align_sub_segments_to_citations(
+    raw: str,
+    subs: list[dict[str, Any]],
+    seg_cits: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Shift `sub_segments` boundaries so no citation anchor (`source_anchor` / `extra_anchors`) crosses a split."""
+    if len(subs) < 2 or not seg_cits:
+        return subs
+    cit_anchors = [
+        (int(anc["char_start"]), int(anc["char_end"]))
+        for cit in seg_cits
+        for anc in ([cit["source_anchor"]] + list(cit.get("extra_anchors") or []))
+    ]
+    if not cit_anchors:
+        return subs
+
+    for i in range(len(subs) - 1):
+        cur_sub = subs[i]
+        nxt_sub = subs[i + 1]
+        cur_end = int(cur_sub["raw_end"])
+        nxt_start = int(nxt_sub["raw_start"])
+        crossing = [(cs, ce) for cs, ce in cit_anchors if cs < nxt_start and ce > cur_end]
+        if not crossing:
+            continue
+
+        grp_lo = min(cs for cs, _ in crossing)
+        grp_hi = max(ce for _, ce in crossing)
+
+        cand_left = grp_lo
+        while cand_left > int(cur_sub["raw_start"]) and not raw[cand_left - 1].isspace():
+            cand_left -= 1
+        left_end = cand_left
+        while left_end > int(cur_sub["raw_start"]) and raw[left_end - 1].isspace():
+            left_end -= 1
+        left_next = cand_left
+        while left_next < int(nxt_sub["raw_end"]) and raw[left_next].isspace():
+            left_next += 1
+
+        cand_right = grp_hi
+        while cand_right < int(nxt_sub["raw_end"]) and not raw[cand_right].isspace():
+            cand_right += 1
+        right_end = cand_right
+        while right_end > int(cur_sub["raw_start"]) and raw[right_end - 1].isspace():
+            right_end -= 1
+        right_next = cand_right
+        while right_next < int(nxt_sub["raw_end"]) and raw[right_next].isspace():
+            right_next += 1
+
+        def _valid(a_end: int, b_start: int) -> bool:
+            if a_end <= int(cur_sub["raw_start"]) or b_start >= int(nxt_sub["raw_end"]) or a_end > b_start:
+                return False
+            if raw[a_end:b_start].strip() != "":
+                return False
+            return not any(cs < b_start and ce > a_end for cs, ce in cit_anchors)
+
+        if _valid(left_end, left_next):
+            cur_sub["raw_end"] = left_end
+            nxt_sub["raw_start"] = left_next
+        elif _valid(right_end, right_next):
+            cur_sub["raw_end"] = right_end
+            nxt_sub["raw_start"] = right_next
+    return subs
+
+
 def _canary_audit_id(run_dir_name: str, object_id: str) -> str:
     """Format a schema-compliant canary `audit_id` (`^aud-[a-z0-9-]+$`) from a run directory name."""
     run_slug = re.sub(r"[^a-z0-9-]+", "-", run_dir_name.lower()).strip("-") or "run"
@@ -617,6 +681,14 @@ def compile_run_shards(run_dir: Path) -> tuple[list[dict[str, Any]], list[dict[s
                 cit_obj["source_url"] = cit["source_url"]
             built_citations.append(cit_obj)
 
+        for b_seg in built_segments:
+            seg_subs = (b_seg.get("editorial") or {}).get("sub_segments")
+            if seg_subs:
+                seg_cits_s = [c for c in built_citations if c["seg_index"] == b_seg["seg_index"]]
+                b_seg["editorial"]["sub_segments"] = _align_sub_segments_to_citations(
+                    b_seg["source_raw"], seg_subs, seg_cits_s
+                )
+
         cand_par_by_ref = {cp["sefaria_ref"]: cp for cp in pkt["candidate_parallels"]}
         raw_pars = auth.get("pars") if "pars" in auth else auth.get("selected_parallels", [])
         built_parallels = []
@@ -832,7 +904,9 @@ def upgrade_and_rebuild_global_indexes(
                         FROM segments_fts f
                         JOIN segments s ON s.sefaria_ref = f.sefaria_ref
                         WHERE f.he_consonants MATCH ?
+                          AND s.word_count <= 2500
                           AND s.category IN ('tanach','bavli','midrash_aggadah','zohar_kabbalah','rishonim')
+                          AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%'
                         LIMIT 25
                         """,
                         (fts_q,),
@@ -842,6 +916,10 @@ def upgrade_and_rebuild_global_indexes(
                 best_hit = None
                 best_key = (0.0, -99)
                 for r_sref, r_he_ref, r_cat, r_he in rows:
+                    if not r_he or len(r_he) > 20000:
+                        continue
+                    if r_cat == "shem_mishmuel" or str(r_sref).startswith("Shem MiShmuel"):
+                        continue
                     if hrr.is_non_classical_ref(r_sref):
                         continue
                     ov = asymmetric_quote_overlap(phrase_raw, r_he)
@@ -969,6 +1047,14 @@ def upgrade_and_rebuild_global_indexes(
                 if pt_match:
                     cit["diyuk_check"]["has_verbal_diyuk"] = True
                     cit["diyuk_check"]["diyuk_phrase_he"] = pt_match
+
+        for s_obj in doc.get("segments") or []:
+            seg_subs = (s_obj.get("editorial") or {}).get("sub_segments")
+            if seg_subs:
+                seg_cits_s = [c for c in doc["citations"] if c["seg_index"] == s_obj["seg_index"]]
+                s_obj["editorial"]["sub_segments"] = _align_sub_segments_to_citations(
+                    s_obj["source_raw"], seg_subs, seg_cits_s
+                )
 
         ch.annotate_shard_citations(doc)
 
@@ -1812,6 +1898,14 @@ def merge_option_c_existing(run_dir: Path) -> list[tuple[str, dict[str, Any]]]:
                     "angle_summary_he": ot["ang"],
                 })
         v2_topics_by_mid[mid] = tops_for_mid
+        for s_obj in doc.get("segments") or []:
+            seg_subs = (s_obj.get("editorial") or {}).get("sub_segments")
+            if seg_subs:
+                seg_cits_s = [c for c in doc["citations"] if c["seg_index"] == s_obj["seg_index"]]
+                s_obj["editorial"]["sub_segments"] = _align_sub_segments_to_citations(
+                    s_obj["source_raw"], seg_subs, seg_cits_s
+                )
+
         ch.annotate_shard_citations(doc)
         dt.apply_persisted_nikud_overrides_to_shard(doc, nikud_ctx_overrides)
         dt.apply_persisted_typo_overrides_to_shard(doc, typo_overrides)

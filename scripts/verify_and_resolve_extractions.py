@@ -579,6 +579,9 @@ def run_resolve_refs(run_dir: str | Path | None = None) -> int:
                     FROM segments_fts f
                     JOIN segments s ON s.sefaria_ref = f.sefaria_ref
                     WHERE f.he_consonants MATCH ?
+                      AND s.word_count <= 2500
+                      AND s.category != 'shem_mishmuel'
+                      AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%'
                     LIMIT 250
                     """,
                     (fts_q,),
@@ -589,10 +592,14 @@ def run_resolve_refs(run_dir: str | Path | None = None) -> int:
                 fts_rows = []
             fts_best = None
             for (fsr,) in fts_rows:
-                if fsr not in db_by_ref or hrr.is_non_classical_ref(fsr):
+                if fsr not in db_by_ref or hrr.is_non_classical_ref(fsr) or str(fsr).startswith("Shem MiShmuel"):
                     continue
                 row = db_by_ref[fsr]
+                if not row[3] or len(row[3]) > 20000:
+                    continue
                 cand_cat = hrr.citation_category_for_ref(fsr, row[2])
+                if cand_cat == "shem_mishmuel":
+                    continue
                 if cand_cat in ("acharonim_chassidus", "chassidus_acharonim") and req_cat not in ("acharonim_chassidus", "chassidus_acharonim"):
                     continue
                 ov = czm.asymmetric_word_overlap(exact_text, row[3])
