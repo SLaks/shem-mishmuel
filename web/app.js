@@ -341,7 +341,10 @@ const UI_STRINGS = {
     selfRefDrawerTitle: (refUi) => `הפניה עצמית בספר: ${refUi}`,
     selfRefTargetLabel: "מובא קודם לכן בספר:",
     selfRefAnchorExcerptLabel: (segG) => `לשון ההפניה בשם משמואל (אות ${segG}):`,
+    selfRefSummaryLabel: "סיכום המאמר שאליו מופנה הקישור:",
+    selfRefTargetParagraphStepLabel: (segG) => `תוכן הפסקה הרלוונטית (אות ${segG}):`,
     selfRefOpenHere: "פתח מאמר זה בשם משמואל ←",
+    selfRefOpenParagraph: (segG) => `עבור לפסקה הרלוונטית במאמר (אות ${segG}) ←`,
     selfRefOpenSefaria: "פתח את המאמר המוקדם בספריא ↗",
     selfRefSameMaamarLabel: "הפניה לפסקה קודמת במאמר זה:",
     selfRefSharedSourcesLabel: "מקורות משותפים בין המאמרים:",
@@ -649,7 +652,10 @@ const UI_STRINGS = {
     selfRefDrawerTitle: (refUi) => `Author Self-Reference: ${refUi}`,
     selfRefTargetLabel: "Earlier Discourse Excerpt in Shem MiShmuel:",
     selfRefAnchorExcerptLabel: (_segG, segN) => `Back-Reference Cue (Segment ${segN}):`,
+    selfRefSummaryLabel: "Target Discourse Summary:",
+    selfRefTargetParagraphStepLabel: (_segG, segN) => `Relevant Paragraph (Segment ${segN}):`,
     selfRefOpenHere: "Open Earlier Discourse in Shem MiShmuel →",
+    selfRefOpenParagraph: (_segG, segN) => `Go to Relevant Paragraph (Segment ${segN}) →`,
     selfRefOpenSefaria: "Open Earlier Discourse on Sefaria ↗",
     selfRefSameMaamarLabel: "Refers to an earlier passage in this discourse:",
     selfRefSharedSourcesLabel: "Shared Primary Sources:",
@@ -3750,24 +3756,23 @@ function renderAnnotatedMakorHtml(
       innerHtml = `<a class="cit-phrase${unconfClass}" href="${esc(resolveCitHref(primaryCit, primaryAnchorIdx))}" data-cit-id="${esc(primaryCit.citation_id)}" data-cit-ids="${esc(allIds)}" data-anchor-idx="${primaryAnchorIdx}" title="${esc(tipText)}">${innerHtml}</a>`;
     } else if (activeSr) {
       const sr = activeSr.sr;
-      const targetMid = sr.target_maamar_id && state.tocById[sr.target_maamar_id] ? sr.target_maamar_id : null;
-      const srHref = targetMid
-        ? buildMaamarUrl(targetMid, { seg: sr.target_seg_index || 1 })
-        : router.buildUrl(
-            getReaderBaseRoute({
-              maamarId: state.currentMaamarId,
-              seg: seg.seg_index,
-              selfref: sr.self_ref_id,
-              footnote: null,
-              anchor: null,
-              audit: null,
-              parallel: null,
-              kushya: state.highlightedKushyaId,
-              revealed: serializeRevealedSet(state.kinyanRevealed),
-            })
-          );
+      const targetToc = sr.target_maamar_id && state.tocById[sr.target_maamar_id] ? state.tocById[sr.target_maamar_id] : null;
+      const srHref = router.buildUrl(
+        getReaderBaseRoute({
+          maamarId: state.currentMaamarId,
+          seg: seg.seg_index,
+          selfref: sr.self_ref_id,
+          footnote: null,
+          anchor: null,
+          audit: null,
+          parallel: null,
+          kushya: state.highlightedKushyaId,
+          revealed: serializeRevealedSet(state.kinyanRevealed),
+        })
+      );
+      const srTip = targetToc ? `${targetToc.header_he} (${sr.display_ref_he})` : sr.display_ref_he;
       const badgeHtml = bEnd === activeSr.ce ? '<span class="self-ref-inline-badge" aria-hidden="true">↩</span>' : "";
-      innerHtml = `<a class="self-ref-link" href="${esc(srHref)}" data-selfref-id="${esc(sr.self_ref_id)}" title="${esc(sr.display_ref_he)}">${innerHtml}${badgeHtml}</a>`;
+      innerHtml = `<a class="self-ref-link" href="${esc(srHref)}" data-selfref-id="${esc(sr.self_ref_id)}" title="${esc(srTip)}">${innerHtml}${badgeHtml}</a>`;
     }
 
     html += innerHtml;
@@ -5407,7 +5412,15 @@ function renderSelfRefDrawer(sr) {
   titleEl.textContent = dict.selfRefDrawerTitle(sr.display_ref_he || sr.target_unit_ref);
 
   const targetMid = sr.target_maamar_id && state.tocById[sr.target_maamar_id] ? sr.target_maamar_id : null;
-  const internalHref = targetMid ? buildMaamarUrl(targetMid, { seg: sr.target_seg_index || 1 }) : "";
+  const targetToc = targetMid ? state.tocById[targetMid] : null;
+  const targetSegIdx = Number(sr.target_seg_index) || 1;
+  const targetSegG = intToGematria(targetSegIdx);
+  const internalHref = targetMid ? buildMaamarUrl(targetMid, { seg: targetSegIdx }) : "";
+  const cachedTarget = targetMid ? state.maamarCache[targetMid] : null;
+  const assembledSummary = cachedTarget?.mavo?.summary_he || targetToc?.one_line_summary_he || "";
+  const targetSegStep = cachedTarget
+    ? (cachedTarget.segments || []).find((s) => Number(s.seg_index) === targetSegIdx)?.step_he || ""
+    : "";
   const extUrl = safeHttpUrl(sr.sefaria_url);
   const segG = intToGematria(sr.seg_index);
   const shared = Array.isArray(sr.shared_source_refs) ? sr.shared_source_refs : [];
@@ -5417,6 +5430,29 @@ function renderSelfRefDrawer(sr) {
       <span class="occ-chip" dir="rtl">${esc(sr.display_ref_he)}</span>
       <span class="seg-role-tag" ${dirAttr}>${esc(dict.methodBlindAgent)}</span>
     </div>
+
+    ${
+      targetToc
+        ? `<div class="drawer-box yesod-card" data-selfref-assembled-box="1" style="margin-bottom:0.9rem;">
+             <div dir="rtl" style="font-family:var(--font-makor);font-weight:700;font-size:1.08rem;color:var(--ink-primary);margin-bottom:0.2rem;">
+               ${esc(targetToc.header_he)}
+             </div>
+             <div dir="rtl" style="font-size:0.84rem;color:var(--ink-muted);margin-bottom:0.45rem;">
+               ${esc([targetToc.section_title_he, targetToc.year_he, targetToc.occasion_label_he].filter(Boolean).join(" · "))}
+             </div>
+             ${
+               assembledSummary
+                 ? `<div ${dirAttr} style="font-weight:700;font-size:0.86rem;margin-bottom:0.2rem;">${esc(dict.selfRefSummaryLabel)}</div>
+                    <div data-selfref-summary-body dir="rtl" style="font-size:0.94rem;line-height:1.68;">${esc(assembledSummary)}</div>`
+                 : `<div data-selfref-summary-body dir="rtl" style="font-size:0.94rem;line-height:1.68;"></div>`
+             }
+             <div data-selfref-seg-step style="margin-top:0.55rem;padding-top:0.45rem;border-top:1px solid var(--border-subtle, rgba(0,0,0,0.08));${targetSegStep ? "" : "display:none;"}">
+               <div ${dirAttr} style="font-weight:700;font-size:0.84rem;margin-bottom:0.15rem;">${esc(dict.selfRefTargetParagraphStepLabel(targetSegG, targetSegIdx))}</div>
+               <div data-selfref-seg-step-body dir="rtl" style="font-size:0.91rem;color:var(--ink-secondary);">${esc(targetSegStep)}</div>
+             </div>
+           </div>`
+        : ""
+    }
 
     <div ${dirAttr} style="font-weight:700;margin-bottom:0.35rem;font-size:0.92rem;">
       ${esc(sr.cue_kind === "same_maamar" ? dict.selfRefSameMaamarLabel : dict.selfRefTargetLabel)}
@@ -5442,7 +5478,7 @@ function renderSelfRefDrawer(sr) {
     <div ${dirAttr} style="margin:1.1rem 0;display:flex;gap:0.55rem;flex-wrap:wrap;">
       ${
         internalHref
-          ? `<a class="kinyan-reveal-btn" ${dirAttr} href="${esc(internalHref)}">${esc(dict.selfRefOpenHere)}</a>`
+          ? `<a class="kinyan-reveal-btn" ${dirAttr} href="${esc(internalHref)}">${esc(dict.selfRefOpenParagraph(targetSegG, targetSegIdx))}</a>`
           : ""
       }
       ${
@@ -5452,6 +5488,27 @@ function renderSelfRefDrawer(sr) {
       }
     </div>
   `;
+
+  if (targetToc && !cachedTarget && targetToc.shard_path) {
+    loadData(targetToc.shard_path)
+      .then((tDoc) => {
+        if (!tDoc) return;
+        state.maamarCache[targetMid] = tDoc;
+        if (state.activeDrawerSelfRefId !== sr.self_ref_id) return;
+        const bodyEl = document.querySelector("#drawer-body [data-selfref-summary-body]");
+        if (bodyEl && tDoc.mavo?.summary_he) {
+          bodyEl.textContent = tDoc.mavo.summary_he;
+        }
+        const tSeg = (tDoc.segments || []).find((s) => Number(s.seg_index) === targetSegIdx);
+        const stepWrap = document.querySelector("#drawer-body [data-selfref-seg-step]");
+        const stepBody = document.querySelector("#drawer-body [data-selfref-seg-step-body]");
+        if (stepWrap && stepBody && tSeg?.step_he) {
+          stepBody.textContent = tSeg.step_he;
+          stepWrap.style.display = "";
+        }
+      })
+      .catch(() => {});
+  }
 
   openDrawerDom(false);
 }
@@ -7048,9 +7105,17 @@ function bindGlobalEvents() {
           const srid = srTarget.dataset.selfrefId;
           const sr = (state.currentMaamar.self_refs || []).find((s) => s.self_ref_id === srid);
           if (!sr) return;
-          const rawEx = sr.target_excerpt_he || "";
+          const targetMid = sr.target_maamar_id && state.tocById[sr.target_maamar_id] ? sr.target_maamar_id : null;
+          const targetToc = targetMid ? state.tocById[targetMid] : null;
+          const cachedTarget = targetMid ? state.maamarCache[targetMid] : null;
+          const popTitle = targetToc ? targetToc.header_he : sr.display_ref_he;
+          const rawEx =
+            cachedTarget?.mavo?.summary_he ||
+            targetToc?.one_line_summary_he ||
+            sr.target_excerpt_he ||
+            "";
           const snippet = rawEx.length > 260 ? `${rawEx.slice(0, 260)}…` : rawEx;
-          previewPop.innerHTML = `<div class="preview-popover-title" ${uiDirAttr()}>${esc(sr.display_ref_he)}</div><div class="preview-popover-body" dir="rtl">${esc(snippet)}</div>`;
+          previewPop.innerHTML = `<div class="preview-popover-title" ${uiDirAttr()}>${esc(popTitle)}</div><div class="preview-popover-body" dir="rtl">${esc(snippet)}</div>`;
           const r = srTarget.getBoundingClientRect();
           previewPop.style.left = `${Math.max(12, Math.min(window.innerWidth - 372, r.left))}px`;
           previewPop.style.top = `${Math.max(66, r.top - 105)}px`;

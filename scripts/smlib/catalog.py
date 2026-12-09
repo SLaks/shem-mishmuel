@@ -16,6 +16,8 @@ from typing import Any
 
 __all__ = [
     "NODE_CATALOG",
+    "LITURGICAL_CALENDAR_ORDER",
+    "MOVABLE_SAME_YEAR_NEIGHBORS",
     "VIRTUAL_SLICES",
     "VOLUME_META",
     "SECTION_META_BY_ID",
@@ -36,6 +38,7 @@ __all__ = [
     "TOPIC_STOP_PREFIXES",
     "CANONICAL_CONCEPT_ROOTS",
     "section_title_he",
+    "is_chronologically_prior_sm",
     "era_for_year",
     "compute_sort_key",
     "classify_stream",
@@ -169,6 +172,128 @@ NODE_CATALOG: dict[str, tuple[str, str, str, int, str, list[str]]] = {
     "Passover": ("pesach", "moadim", "chag", 11, "פסח והגדה", ["פסח", "pesach", "passover", "haggadah"]),
     "Shavuot": ("shavuot", "moadim", "chag", 12, "חג השבועות", ["שבועות", "shavuos"]),
 }
+
+# True Jewish liturgical calendar order (Tishrei -> Elul) across all 68 sections.
+# Unlike `order_in_vol` (which resets 1..12 per Chumash/Moadim volume), this preserves
+# same-year chronology (e.g., Tishrei Moadim -> Bereishis -> Chanukah -> Miketz -> Elul).
+LITURGICAL_CALENDAR_ORDER: dict[str, int] = {
+    "introduction": 0,
+    # Tishrei Moadim (start of Jewish year 567X)
+    "erev-rosh-hashanah": 1,
+    "rosh-hashanah": 2,
+    "shabbat-shuvah": 3,
+    "yom-kippur": 4,
+    "sukkot": 5,
+    "shabbat-chol-hamoed-sukkot": 6,
+    "hoshana-rabbah": 7,
+    "shemini-atzeret": 8,
+    # Bereishis
+    "bereishis": 10,
+    "noach": 11,
+    "lech-lecha": 12,
+    "vayera": 13,
+    "chayei-sara": 14,
+    "toldos": 15,
+    "vayetzei": 16,
+    "vayishlach": 17,
+    "vayeshev": 18,
+    "chanukah": 19,
+    "miketz": 20,
+    "vayigash": 21,
+    "vayechi": 22,
+    # Shemos
+    "shemos": 23,
+    "vaera": 24,
+    "bo": 25,
+    "beshalach": 26,
+    "yisro": 27,
+    "mishpatim": 28,
+    "terumah": 29,
+    "tetzaveh": 30,
+    "purim": 31,
+    "ki-sisa": 32,
+    "vayakhel": 33,
+    "pekudei": 34,
+    # Vayikra
+    "vayikra": 35,
+    "tzav": 36,
+    "pesach": 37,
+    "shemini": 38,
+    "tazria": 39,
+    "metzora": 40,
+    "acharei-mos": 41,
+    "kedoshim": 42,
+    "emor": 43,
+    "behar": 44,
+    "bechukosai": 45,
+    # Bamidbar
+    "bamidbar": 46,
+    "shavuot": 47,
+    "nasso": 48,
+    "behaalotecha": 49,
+    "shelach": 50,
+    "korach": 51,
+    "chukas": 52,
+    "balak": 53,
+    "pinchas": 54,
+    "matos": 55,
+    "masei": 56,
+    # Devarim
+    "devarim": 57,
+    "vaeschanan": 58,
+    "eikev": 59,
+    "reeh": 60,
+    "shoftim": 61,
+    "ki-seitzei": 62,
+    "ki-savo": 63,
+    "nitzavim": 64,
+    "vayeilech": 65,
+    "haazinu": 66,
+    "vezos-haberachah": 67,
+    "likutim": 99,
+}
+
+MOVABLE_SAME_YEAR_NEIGHBORS: dict[str, tuple[str, ...]] = {
+    "chanukah": ("vayeshev", "miketz"),
+    "miketz": ("vayeshev", "chanukah"),
+    "purim": ("tetzaveh", "ki-sisa", "vayakhel", "pekudei", "vayikra"),
+    "ki-sisa": ("purim", "tetzaveh"),
+    "vayakhel": ("purim", "ki-sisa"),
+    "pekudei": ("purim", "vayakhel"),
+    "pesach": ("tzav", "shemini", "tazria", "metzora"),
+    "shemini": ("pesach", "tzav"),
+    "shavuot": ("bechukosai", "bamidbar", "nasso"),
+    "nasso": ("shavuot", "bamidbar"),
+    "shabbat-shuvah": ("rosh-hashanah", "erev-rosh-hashanah", "vayeilech", "haazinu"),
+}
+
+
+def is_chronologically_prior_sm(
+    src_year: int,
+    src_sec: str,
+    src_ch: int,
+    src_seg: int,
+    tgt_year: int,
+    tgt_sec: str,
+    tgt_ch: int,
+    tgt_seg: int,
+) -> bool:
+    """Return True iff target `(year, section, ch, seg)` precedes source chronologically."""
+    if src_year <= 0 or tgt_year <= 0:
+        return False
+    if tgt_year < src_year:
+        return True
+    if tgt_year > src_year:
+        return False
+    if tgt_sec == src_sec:
+        if tgt_ch != src_ch:
+            return tgt_ch < src_ch
+        return tgt_seg < src_seg
+    src_ord = LITURGICAL_CALENDAR_ORDER.get(src_sec, 50)
+    tgt_ord = LITURGICAL_CALENDAR_ORDER.get(tgt_sec, 50)
+    if tgt_ord < src_ord:
+        return True
+    return tgt_sec in MOVABLE_SAME_YEAR_NEIGHBORS.get(src_sec, ())
 
 # Virtual liturgical slices embedded inside Torah Parshiyos in Piotrkow / Sefaria
 VIRTUAL_SLICES: dict[str, dict[str, Any]] = {

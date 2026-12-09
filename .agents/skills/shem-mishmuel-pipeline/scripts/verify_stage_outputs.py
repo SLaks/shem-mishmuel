@@ -159,6 +159,8 @@ def write_summary_markdown() -> None:
         "missing_or_invalid_blind_verdict": "Blind verifier omitted a blind_id or returned blank claims / invalid scores.",
         "missing_or_invalid_vague_author": "Vague-attribution authoring output missed an item, returned invalid resolution/ref, or had blank attribution note.",
         "missing_or_invalid_vague_blind": "Vague-attribution blind verifier omitted a blind_id or returned blank claims / invalid verdict.",
+        "missing_or_invalid_selfref_author": "Self-ref author selector omitted an sref_id or returned an invalid pick / reason.",
+        "missing_or_invalid_selfref_blind": "Self-ref blind verifier omitted a blind_id or returned blank claims / invalid verdict.",
         "missing_or_invalid_typo_triage": "Typo triage output missed a candidate tid or failed decision/nikud/unpointed validation.",
         "missing_or_invalid_typo_blind": "Typo blind verifier omitted a bid, returned invalid unpointed claims/kind, or tripped Canary gate.",
         "rejected_sefaria_autolink": "Blind Mashgiach caught and rejected an inaccurate upstream Sefaria link.",
@@ -944,10 +946,195 @@ def check_vague_blind_stage(run_dir: Path, log_issues: bool = True) -> int:
     return 0
 
 
+def check_selfref_author_stage(run_dir: Path, log_issues: bool = True) -> int:
+    """Validate all Step 6E self-ref author selections (`selfref_authored/srauthored_*.json`)."""
+    in_dir = run_dir / "selfref_author_batches"
+    if not in_dir.is_dir():
+        print(
+            f"SELFREF-AUTHOR CHECK FAILED: Missing {in_dir} "
+            f"(run temporal_selfref_resolver.py --prepare-author-batches --run-dir {run_dir} first)."
+        )
+        return 2
+    batch_files = sorted(in_dir.glob("srabatch_*.json"))
+    in_items: list[dict[str, Any]] = []
+    for bf in batch_files:
+        in_items.extend(x for x in json.loads(bf.read_text(encoding="utf-8")) if isinstance(x, dict))
+
+    retry_dir = run_dir / "retry_selfref_author_batches"
+    if retry_dir.exists():
+        for f in retry_dir.glob("*.json"):
+            f.unlink()
+    if not in_items:
+        print("SELFREF-AUTHOR CHECK PASSED: 0 self-ref items to select.")
+        return 0
+
+    authored_dir = run_dir / "selfref_authored"
+    authored: dict[str, dict[str, Any]] = {}
+    if authored_dir.exists():
+        non_retry = [f for f in sorted(authored_dir.glob("srauthored_*.json")) if not f.name.startswith("srauthored_retry_")]
+        retry_f = sorted(authored_dir.glob("srauthored_retry_*.json"))
+        for af in non_retry + retry_f:
+            try:
+                raw = json.loads(af.read_text(encoding="utf-8"))
+                rows = raw if isinstance(raw, list) else raw.get("selections", [])
+                for row in rows:
+                    if isinstance(row, dict) and row.get("sref_id"):
+                        authored[str(row["sref_id"])] = row
+            except Exception as exc:
+                print(f"Malformed JSON in {af}: {exc}")
+
+    failed_items: list[dict[str, Any]] = []
+    issues: list[dict[str, Any]] = []
+    for it in in_items:
+        sid = str(it["sref_id"])
+        dec = authored.get(sid)
+        reasons: list[str] = []
+        if dec is None:
+            reasons.append("missing_sref_id")
+        else:
+            _, v_errs, _ = vb.validate_selfref_author([it], [dec])
+            reasons.extend(v_errs)
+        if reasons:
+            issues.append(
+                {
+                    "stage": "selfref-author",
+                    "severity": "retry_required",
+                    "issue_type": "missing_or_invalid_selfref_author",
+                    "target_id": sid,
+                    "detail": "; ".join(reasons),
+                }
+            )
+            copy_it = dict(it)
+            copy_it["retry_reasons"] = reasons
+            failed_items.append(copy_it)
+
+    if log_issues and issues:
+        append_issues(issues)
+        write_summary_markdown()
+
+    if failed_items:
+        n_rb = _pack_retry_batches(failed_items, retry_dir, "retry_srabatch", MAX_AUTHOR_RETRY_BYTES)
+        print(f"SELFREF-AUTHOR CHECK FAILED: {len(failed_items)} item(s) need retry -> {retry_dir} ({n_rb} batch(es)).")
+        return 2
+
+    print(f"SELFREF-AUTHOR CHECK PASSED: All {len(in_items)} self-ref selection(s) valid.")
+    return 0
+
+
+def check_selfref_blind_stage(run_dir: Path, log_issues: bool = True) -> int:
+    """Validate Step 6E blind self-ref verdicts (`selfref_blind_verdicts/srbverdict_*.json`) and Canary < 3%."""
+    key_path = run_dir / "selfref_blind_key.json"
+    if not key_path.exists():
+        print(
+            f"SELFREF-BLIND CHECK FAILED: Missing {key_path} "
+            f"(run temporal_selfref_resolver.py --prepare-blind --run-dir {run_dir} first)."
+        )
+        return 2
+    key_doc = json.loads(key_path.read_text(encoding="utf-8"))
+    blind_meta: dict[str, dict[str, Any]] = key_doc.get("blind_items_meta", {})
+
+    retry_dir = run_dir / "retry_selfref_blind_batches"
+    if retry_dir.exists():
+        for f in retry_dir.glob("*.json"):
+            f.unlink()
+    if not blind_meta:
+        print("SELFREF-BLIND CHECK PASSED: 0 self-ref blind item(s) to verify.")
+        return 0
+
+    orig_by_bid: dict[str, dict[str, Any]] = {}
+    for bf in sorted((run_dir / "selfref_blind_batches").glob("srbbatch_*.json")):
+        for item in json.loads(bf.read_text(encoding="utf-8")):
+            if isinstance(item, dict) and item.get("blind_id"):
+                orig_by_bid[str(item["blind_id"])] = item
+
+    verdicts_by_bid: dict[str, dict[str, Any]] = {}
+    v_dir = run_dir / "selfref_blind_verdicts"
+    if v_dir.exists():
+        non_retry = [f for f in sorted(v_dir.glob("srbverdict_*.json")) if not f.name.startswith("srbverdict_retry_")]
+        retry_v = sorted(v_dir.glob("srbverdict_retry_*.json"))
+        for vf in non_retry + retry_v:
+            try:
+                vdata = json.loads(vf.read_text(encoding="utf-8"))
+                vlist = vdata if isinstance(vdata, list) else vdata.get("verdicts", [])
+                for v in vlist:
+                    bid = v.get("blind_id") or v.get("bid")
+                    if bid:
+                        verdicts_by_bid[str(bid)] = v
+            except Exception as exc:
+                print(f"Malformed JSON in {vf}: {exc}")
+
+    failed_items: list[dict[str, Any]] = []
+    missing_unmapped = 0
+    issues: list[dict[str, Any]] = []
+    for bid, meta in sorted(blind_meta.items()):
+        v = verdicts_by_bid.get(bid)
+        reasons: list[str] = []
+        if not v:
+            reasons.append("missing_selfref_blind_verdict")
+        elif bid in orig_by_bid:
+            _, v_errs, _ = vb.validate_selfref_blind([orig_by_bid[bid]], [v])
+            reasons.extend(v_errs)
+        else:
+            verd = v.get("verdict") or v.get("v") or ""
+            if verd not in ("accepted", "rejected"):
+                reasons.append(f"invalid_verdict:{verd}")
+
+        if reasons:
+            issues.append(
+                {
+                    "stage": "selfref-blind",
+                    "severity": "retry_required",
+                    "issue_type": "missing_or_invalid_selfref_blind",
+                    "target_id": f"{bid} ({meta.get('sref_id', '')})",
+                    "detail": "; ".join(reasons),
+                }
+            )
+            if bid in orig_by_bid:
+                failed_items.append(orig_by_bid[bid])
+            else:
+                missing_unmapped += 1
+
+    if log_issues and issues:
+        append_issues(issues)
+        write_summary_markdown()
+
+    if failed_items or missing_unmapped > 0:
+        n_rb = _pack_retry_batches(failed_items, retry_dir, "retry_srbbatch", MAX_BLIND_RETRY_BYTES, clean_dir=False)
+        total_fail = len(failed_items) + missing_unmapped
+        print(f"SELFREF-BLIND CHECK FAILED: {total_fail} verdict(s) missing/invalid -> {retry_dir} ({n_rb} batch(es)).")
+        return 2
+
+    canary_tot = sum(1 for meta in blind_meta.values() if meta.get("is_canary"))
+    real_tot = len(blind_meta) - canary_tot
+    canary_fa = sum(
+        1
+        for bid, meta in blind_meta.items()
+        if meta.get("is_canary") and (verdicts_by_bid[bid].get("verdict") or verdicts_by_bid[bid].get("v")) == "accepted"
+    )
+    try:
+        enforce_canary_gate(
+            canary_tot,
+            canary_fa,
+            max_rate=0.03,
+            min_decoys=(1 if real_tot > 0 else 0),
+            stage="selfref_blind",
+        )
+    except GateError as exc:
+        print(f"SELFREF-BLIND GATE FAILED: {exc}")
+        return 3
+
+    print(
+        f"SELFREF-BLIND CHECK PASSED: All {len(blind_meta)} self-ref blind verdict(s) valid "
+        f"(Canary FA: {canary_fa}/{canary_tot})."
+    )
+    return 0
+
+
 def scan_post_merge(
     run_dir: Path | None = None,
     require_vague_pass: bool = False,
     require_typo_pass: bool = False,
+    require_selfref_pass: bool = False,
     log_issues: bool = True,
 ) -> int:
     """
@@ -1243,8 +1430,10 @@ def scan_post_merge(
             print(f"  - {ue}")
         return 2
 
-    if (require_vague_pass or require_typo_pass) and not run_dir:
-        print("POST-MERGE GATE FAILED: --run-dir is required when --require-vague-pass or --require-typo-pass is set.")
+    if (require_vague_pass or require_typo_pass or require_selfref_pass) and not run_dir:
+        print(
+            "POST-MERGE GATE FAILED: --run-dir is required when --require-vague-pass, --require-typo-pass, or --require-selfref-pass is set."
+        )
         return 2
 
     if require_vague_pass and run_dir:
@@ -1307,6 +1496,28 @@ def scan_post_merge(
                     f"({missing_scope[:5]}) in {apply_p}!"
                 )
                 return 2
+
+    if require_selfref_pass and run_dir:
+        sr_cand_p = run_dir / "selfref_candidates.json"
+        sr_unres_p = run_dir / "unresolved_self_refs.json"
+        if not sr_cand_p.exists() or not sr_unres_p.exists():
+            print(
+                f"POST-MERGE GATE FAILED: Missing Step 6E self-reference artifacts in {run_dir} "
+                f"(candidates={sr_cand_p.exists()}, unresolved={sr_unres_p.exists()})!\n"
+                f"Run:\n"
+                f"  python scripts/temporal_selfref_resolver.py --prepare-candidates --scope-to-run --run-dir {run_dir}\n"
+                f"  python scripts/temporal_selfref_resolver.py --prepare-author-batches --run-dir {run_dir}\n"
+                f"  python scripts/temporal_selfref_resolver.py --prepare-blind --run-dir {run_dir}\n"
+                f"  python scripts/temporal_selfref_resolver.py --merge --scope-to-run --run-dir {run_dir}"
+            )
+            return 2
+        sr_cand_doc = json.loads(sr_cand_p.read_text(encoding="utf-8"))
+        if sr_cand_doc.get("items") and not (run_dir / "selfref_blind_key.json").exists():
+            print(
+                f"POST-MERGE GATE FAILED: {sr_cand_p} has {len(sr_cand_doc['items'])} self-ref candidate(s), "
+                f"but selfref_blind_key.json is missing in {run_dir}!"
+            )
+            return 2
     return 0
 
 
@@ -1972,6 +2183,8 @@ def main() -> int:
             "parallel-blind",
             "vague-author",
             "vague-blind",
+            "selfref-author",
+            "selfref-blind",
             "typo-triage",
             "typo-blind",
             "post-merge",
@@ -1988,6 +2201,11 @@ def main() -> int:
         "--require-typo-pass",
         action="store_true",
         help="In post-merge, fail (exit 2) if run is missing Step 6D typo scan/blind/apply artifacts",
+    )
+    ap.add_argument(
+        "--require-selfref-pass",
+        action="store_true",
+        help="In post-merge, fail (exit 2) if run is missing Step 6E selfref candidates/blind/unresolved artifacts",
     )
     ap.add_argument(
         "--no-log",
@@ -2008,6 +2226,8 @@ def main() -> int:
             "parallel-blind",
             "vague-author",
             "vague-blind",
+            "selfref-author",
+            "selfref-blind",
             "typo-triage",
             "typo-blind",
         )
@@ -2015,8 +2235,12 @@ def main() -> int:
     ):
         ap.error(f"--run-dir is required for --stage {args.stage}")
 
-    if args.stage == "post-merge" and (args.require_vague_pass or args.require_typo_pass) and not args.run_dir:
-        ap.error("--run-dir is required when --require-vague-pass or --require-typo-pass is set")
+    if (
+        args.stage == "post-merge"
+        and (args.require_vague_pass or args.require_typo_pass or args.require_selfref_pass)
+        and not args.run_dir
+    ):
+        ap.error("--run-dir is required when --require-vague-pass, --require-typo-pass, or --require-selfref-pass is set")
 
     if args.stage == "corpus-coverage":
         return check_corpus_coverage_stage(log_issues=not args.no_log)
@@ -2041,6 +2265,10 @@ def main() -> int:
         return check_vague_author_stage(Path(args.run_dir), log_issues=not args.no_log)
     if args.stage == "vague-blind":
         return check_vague_blind_stage(Path(args.run_dir), log_issues=not args.no_log)
+    if args.stage == "selfref-author":
+        return check_selfref_author_stage(Path(args.run_dir), log_issues=not args.no_log)
+    if args.stage == "selfref-blind":
+        return check_selfref_blind_stage(Path(args.run_dir), log_issues=not args.no_log)
     if args.stage == "typo-triage":
         return check_typo_triage_stage(Path(args.run_dir), log_issues=not args.no_log)
     if args.stage == "typo-blind":
@@ -2049,6 +2277,7 @@ def main() -> int:
         Path(args.run_dir) if args.run_dir else None,
         require_vague_pass=args.require_vague_pass,
         require_typo_pass=args.require_typo_pass,
+        require_selfref_pass=args.require_selfref_pass,
         log_issues=not args.no_log,
     )
 

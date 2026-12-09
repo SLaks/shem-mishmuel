@@ -1523,6 +1523,48 @@ def main() -> int:
         "Sod Yesharim",
     )
 
+    def _external_bmak_match(cue_txt: str, sref_val: str, cat_val: str) -> bool:
+        c_plain = strip_diacritics(cue_txt or "")
+        if "זוה" in c_plain:
+            return any(b in sref_val for b in ("Zohar", "Tikkunei Zohar")) or cat_val == "zohar_kabbalah"
+        if "מדרש" in c_plain or 'מד"ר' in c_plain or "מד״ר" in c_plain:
+            return any(b in sref_val for b in ("Rabbah", "Tanchuma", "Midrash")) or cat_val == "midrash_aggadah"
+        if 'רש"י' in c_plain or "רש״י" in c_plain:
+            return "Rashi" in sref_val
+        if 'רמב"ן' in c_plain or "רמב״ן" in c_plain:
+            return "Ramban" in sref_val
+        if 'רמב"ם' in c_plain or "רמב״ם" in c_plain:
+            return any(b in sref_val for b in ("Mishneh Torah", "Guide for the Perplexed", "Sefer HaMitzvot"))
+        if "גמרא" in c_plain or 'ש"ס' in c_plain or "ש״ס" in c_plain:
+            return cat_val == "bavli"
+        if "ירושלמי" in c_plain:
+            return "Jerusalem Talmud" in sref_val or cat_val == "yerushalmi"
+        if 'מהר"ל' in c_plain or "מהר״ל" in c_plain:
+            return cat_val == "maharal" or any(
+                b in sref_val
+                for b in (
+                    "Netzach Yisrael",
+                    "Tiferet Yisrael",
+                    "Gevurot Hashem",
+                    "Gur Aryeh",
+                    "Chiddushei Agadot",
+                    "Ner Mitzvah",
+                )
+            )
+        if 'אר"י' in c_plain or "אר״י" in c_plain or "אריז" in c_plain:
+            return any(b in sref_val for b in LURIANIC_BOOKS)
+        if "תוס" in c_plain:
+            return "Tosafot" in sref_val
+        if "ספורנו" in c_plain:
+            return "Sforno" in sref_val
+        if "אור החיים" in c_plain:
+            return "Or HaChaim" in sref_val
+        if "אלשיך" in c_plain:
+            return "Alshich" in sref_val
+        if 'של"ה' in c_plain or "של״ה" in c_plain:
+            return "Shenei Luchot" in sref_val
+        return False
+
     shortlist_items: list[dict[str, Any]] = []
     for it in items:
         vid = it["vague_id"]
@@ -1594,6 +1636,13 @@ def main() -> int:
                     seen_pool.add(sref)
                     if len(pool_refs) >= 240:
                         break
+        elif fam == "external_work_bmak":
+            for sref, _ in bm25_top[:1500]:
+                if sref not in seen_pool and _external_bmak_match(cue, sref, cand_pool[sref][1]):
+                    pool_refs.append(sref)
+                    seen_pool.add(sref)
+                    if len(pool_refs) >= 240:
+                        break
 
         anc_stem_bigrams = {
             (_proclitic_stem(anc_toks[i]), _proclitic_stem(anc_toks[i + 1])) for i in range(len(anc_toks) - 1)
@@ -1654,6 +1703,11 @@ def main() -> int:
             elif fam == "seforim_general":
                 if cat in ("chassidus_acharonim", "maharal", "zohar_kabbalah", "rishonim"):
                     prior += 4.0
+            elif fam == "external_work_bmak":
+                if _external_bmak_match(cue, sref, cat):
+                    prior += 24.0
+                else:
+                    prior -= 12.0
 
             if len(he_txt) < 28 or any(
                 bad in sref for bad in ("Glick", "Sermons Unto", "Contemporary", "Learning to Read")

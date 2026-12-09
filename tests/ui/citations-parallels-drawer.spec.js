@@ -345,22 +345,52 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     await expect(markEl).toBeVisible();
     expect(stripNk(await markEl.innerText())).toContain("ויכלו");
 
-    // Inline author self-reference link (כבר ביארנו / כבר דברנו)
-    const srMaamar = flatToc.map((e) => loadMaamar(e.maamar_id)).find((m) => (m.self_refs || []).length > 0);
-    if (srMaamar) {
-      const sr = srMaamar.self_refs[0];
-      await page.goto(`/maamar/${srMaamar.maamar_id}`);
-      await waitForReaderReady(page, srMaamar.title.header_he);
-      const segRegion = page.getByRole("region", { name: new RegExp(`אות `) }).nth(Math.max(0, sr.seg_index - 1));
+    // Inline author self-reference link (כבר ביארנו / כבר דברנו / במק"א):
+    // All self-ref links open the summary popup/drawer consistently; assembled targets
+    // show their title + summary and link to the relevant paragraph.
+    const allWithSelfRefs = flatToc.map((e) => loadMaamar(e.maamar_id)).filter((m) => (m.self_refs || []).length > 0);
+    const assembledSrMaamar = allWithSelfRefs.find((m) =>
+      (m.self_refs || []).some((sr) => sr.target_maamar_id && flatToc.some((e) => e.maamar_id === sr.target_maamar_id))
+    );
+    if (assembledSrMaamar) {
+      const sr = assembledSrMaamar.self_refs.find(
+        (x) => x.target_maamar_id && flatToc.some((e) => e.maamar_id === x.target_maamar_id)
+      );
+      const targetDoc = loadMaamar(sr.target_maamar_id);
+      await page.goto(`/maamar/${assembledSrMaamar.maamar_id}`);
+      await waitForReaderReady(page, assembledSrMaamar.title.header_he);
       const srLink = page.locator(`a.self-ref-link[data-selfref-id="${sr.self_ref_id}"]`).first();
       await srLink.click();
-      if (sr.target_maamar_id) {
-        await expect(page).toHaveURL(new RegExp(`/maamar/${sr.target_maamar_id}`));
-      } else {
-        const srDrawer = page.getByRole("dialog", { name: /הפניה עצמית בספר:/ });
-        await expect(srDrawer).toBeVisible();
-        await expect(srDrawer.getByText(sr.target_excerpt_he.trim().slice(0, 36))).toBeVisible();
-      }
+      await expect(page).toHaveURL(
+        new RegExp(`/maamar/${assembledSrMaamar.maamar_id}(?:/\\d+)?\\?.*selfref=${sr.self_ref_id}`)
+      );
+      const srDrawer = page.getByRole("dialog", { name: /הפניה עצמית בספר:/ });
+      await expect(srDrawer).toBeVisible();
+      await expect(srDrawer.getByText(targetDoc.title.header_he)).toBeVisible();
+      await expect(srDrawer.getByText(targetDoc.mavo.summary_he.slice(0, 40))).toBeVisible();
+      const targetSeg = sr.target_seg_index || 1;
+      const paraLink = srDrawer.getByRole("link", { name: /עבור לפסקה הרלוונטית במאמר/ });
+      await expect(paraLink).toBeVisible();
+      await paraLink.click();
+      await expect(page).toHaveURL(
+        new RegExp(`/maamar/${sr.target_maamar_id}(?:/${targetSeg}\\b|\\?.*seg=${targetSeg}\\b)`)
+      );
+    }
+
+    const unassembledSrMaamar = allWithSelfRefs.find((m) =>
+      (m.self_refs || []).some((sr) => !sr.target_maamar_id || !flatToc.some((e) => e.maamar_id === sr.target_maamar_id))
+    );
+    if (unassembledSrMaamar) {
+      const sr = unassembledSrMaamar.self_refs.find(
+        (x) => !x.target_maamar_id || !flatToc.some((e) => e.maamar_id === x.target_maamar_id)
+      );
+      await page.goto(`/maamar/${unassembledSrMaamar.maamar_id}`);
+      await waitForReaderReady(page, unassembledSrMaamar.title.header_he);
+      const srLink = page.locator(`a.self-ref-link[data-selfref-id="${sr.self_ref_id}"]`).first();
+      await srLink.click();
+      const srDrawer = page.getByRole("dialog", { name: /הפניה עצמית בספר:/ });
+      await expect(srDrawer).toBeVisible();
+      await expect(srDrawer.getByText(sr.target_excerpt_he.trim().slice(0, 36))).toBeVisible();
     }
   });
 

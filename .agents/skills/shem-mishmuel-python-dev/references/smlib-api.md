@@ -45,8 +45,8 @@ Cached Sefaria v1 text retrieval (`CACHE_SCHEMA_VERSION = 1`):
 
 ## `smlib.catalog`
 Single source of truth for corpus taxonomy and ordering:
-- Constants: `NODE_CATALOG`, `VIRTUAL_SLICES`, `VOLUME_META`, `SECTION_META_BY_ID`, `CANONICAL_BOOK_ORDER`, `SORTED_BOOK_PREFIXES`, `BAVLI_BOOK_PREFIXES`, `CORPUS_META`, `HISTORICAL_NOTES_HE`, `CANONICAL_YEAR_HE`, `YEAR_MAP`, `ROLE_HE_MAP`, `VALID_ROLES`, `VALID_RELS`, `STREAM_LABELS_HE`, `STREAM_PREFIX_RULES`, `BOOK_META`, `CHASSIDIC_MAHARAL_CATALOG`, `TOPIC_STOP_PREFIXES`, `CANONICAL_CONCEPT_ROOTS`.
-- Functions: `section_title_he(section_id)`, `era_for_year(yr_num)`, `compute_sort_key(ref)`, `classify_stream(sefaria_ref, book_he="", category="")`, `classify_citation_usage(c_idx, seg_obj, anc_start, anc_text)`.
+- Constants: `NODE_CATALOG`, `LITURGICAL_CALENDAR_ORDER`, `MOVABLE_SAME_YEAR_NEIGHBORS`, `VIRTUAL_SLICES`, `VOLUME_META`, `SECTION_META_BY_ID`, `CANONICAL_BOOK_ORDER`, `SORTED_BOOK_PREFIXES`, `BAVLI_BOOK_PREFIXES`, `CORPUS_META`, `HISTORICAL_NOTES_HE`, `CANONICAL_YEAR_HE`, `YEAR_MAP`, `ROLE_HE_MAP`, `VALID_ROLES`, `VALID_RELS`, `STREAM_LABELS_HE`, `STREAM_PREFIX_RULES`, `BOOK_META`, `CHASSIDIC_MAHARAL_CATALOG`, `TOPIC_STOP_PREFIXES`, `CANONICAL_CONCEPT_ROOTS`.
+- Functions: `section_title_he(section_id)`, `is_chronologically_prior_sm(...)`, `era_for_year(yr_num)`, `compute_sort_key(ref)`, `classify_stream(sefaria_ref, book_he="", category="")`, `classify_citation_usage(c_idx, seg_obj, anc_start, anc_text)`.
 
 ## `smlib.batching`
 - `pack_batches(items, *, target_bytes=40_000, max_bytes=44_800, hard_cap_bytes=46_080, serializer=None, min_tail_items=2, max_lines=None, max_items=None, item_counter=None) -> list[list[T]]`: byte-bounded greedy packer with tail merge/rebalance, hard ceiling strictly `< 46,080` bytes (`read_file` limit), and `item_counter` for nested passage envelopes.

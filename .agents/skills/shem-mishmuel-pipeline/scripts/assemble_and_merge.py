@@ -46,6 +46,7 @@ import hebrew_ref_resolver as hrr  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 import repair_nikud_and_homographs as rnh  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
+import temporal_selfref_resolver as tsr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402
 from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore  # noqa: E402
 from smlib.audits_store import load_audits_doc, save_sharded_audits  # noqa: E402
@@ -242,19 +243,35 @@ def _build_sub_segments_from_splits(
     return subs
 
 
+def _trim_summary_line(text: str, max_len: int = 240) -> str:
+    s = " ".join((text or "").split())
+    if len(s) <= max_len:
+        return s
+    cut = s[:max_len]
+    sp = cut.rfind(" ")
+    if sp >= int(max_len * 0.55):
+        cut = cut[:sp]
+    return cut.rstrip(" ,;:-") + "…"
+
+
 def _align_sub_segments_to_citations(
     raw: str,
     subs: list[dict[str, Any]],
     seg_cits: list[dict[str, Any]],
+    seg_self_refs: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
-    """Shift `sub_segments` boundaries so no citation anchor (`source_anchor` / `extra_anchors`) crosses a split."""
-    if len(subs) < 2 or not seg_cits:
+    """Shift `sub_segments` boundaries so no citation or self-reference anchor crosses a split."""
+    if len(subs) < 2 or (not seg_cits and not seg_self_refs):
         return subs
     cit_anchors = [
         (int(anc["char_start"]), int(anc["char_end"]))
         for cit in seg_cits
         for anc in ([cit["source_anchor"]] + list(cit.get("extra_anchors") or []))
     ]
+    for sr in seg_self_refs or []:
+        anc = sr.get("source_anchor")
+        if anc and "char_start" in anc and "char_end" in anc:
+            cit_anchors.append((int(anc["char_start"]), int(anc["char_end"])))
     if not cit_anchors:
         return subs
 
@@ -668,7 +685,7 @@ def compile_run_shards(
             sub_he = strip_nikud(auth.get("sub") or auth.get("subtitle_he") or "").strip()
             mavo_in = auth.get("mavo") or {}
             sum_he = mavo_in.get("sum") or mavo_in.get("summary_he") or hdr_he
-            one_line_he = auth.get("sum1") or auth.get("one_line_summary_he") or sum_he[:140]
+            one_line_he = auth.get("sum1") or auth.get("one_line_summary_he") or _trim_summary_line(sum_he, 240)
 
             raw_k = mavo_in.get("k") if "k" in mavo_in else mavo_in.get("kushyos", [])
             built_kushyos = []
@@ -832,12 +849,29 @@ def compile_run_shards(
                     cit_obj["source_url"] = cit["source_url"]
                 built_citations.append(cit_obj)
 
+            existing_shard_path = DATA_DIR / "maamarim" / sec_id / f"{mid}.json"
+            preserved_self_refs: list[dict[str, Any]] = []
+            if existing_shard_path.exists():
+                try:
+                    prev_doc = json.loads(existing_shard_path.read_text(encoding="utf-8"))
+                    segs_raw_by_idx = {b["seg_index"]: b["source_raw"] for b in built_segments}
+                    for psr in prev_doc.get("self_refs") or []:
+                        p_si = psr.get("seg_index")
+                        anc = psr.get("source_anchor") or {}
+                        cs_p, ce_p = int(anc.get("char_start", -1)), int(anc.get("char_end", -1))
+                        raw_p = segs_raw_by_idx.get(p_si, "")
+                        if 0 <= cs_p < ce_p <= len(raw_p) and raw_p[cs_p:ce_p] == anc.get("exact_text"):
+                            preserved_self_refs.append(psr)
+                except (OSError, ValueError, TypeError):
+                    preserved_self_refs = []
+
             for b_seg in built_segments:
                 seg_subs = (b_seg.get("editorial") or {}).get("sub_segments")
                 if seg_subs:
                     seg_cits_s = [c for c in built_citations if c["seg_index"] == b_seg["seg_index"]]
+                    seg_srefs_s = [sr for sr in preserved_self_refs if sr.get("seg_index") == b_seg["seg_index"]]
                     b_seg["editorial"]["sub_segments"] = _align_sub_segments_to_citations(
-                        b_seg["source_raw"], seg_subs, seg_cits_s
+                        b_seg["source_raw"], seg_subs, seg_cits_s, seg_srefs_s
                     )
 
             cand_par_by_ref = {cp["sefaria_ref"]: cp for cp in pkt["candidate_parallels"]}
@@ -980,6 +1014,7 @@ def compile_run_shards(
                 "segments": built_segments,
                 "citations": built_citations,
                 "parallels": built_parallels,
+                **({"self_refs": preserved_self_refs} if preserved_self_refs else {}),
                 "theme_memberships": [],
             }
 
@@ -1284,8 +1319,9 @@ def upgrade_and_rebuild_global_indexes(
                 seg_subs = (s_obj.get("editorial") or {}).get("sub_segments")
                 if seg_subs:
                     seg_cits_s = [c for c in doc["citations"] if c["seg_index"] == s_obj["seg_index"]]
+                    seg_srefs_s = [sr for sr in (doc.get("self_refs") or []) if sr.get("seg_index") == s_obj["seg_index"]]
                     s_obj["editorial"]["sub_segments"] = _align_sub_segments_to_citations(
-                        s_obj["source_raw"], seg_subs, seg_cits_s
+                        s_obj["source_raw"], seg_subs, seg_cits_s, seg_srefs_s
                     )
 
             ch.annotate_shard_citations(doc)
@@ -1576,6 +1612,8 @@ def upgrade_and_rebuild_global_indexes(
     tier2_ayen_pars = 0
     lic_resolver = slr.SourceLicenseResolver()
 
+    tsr.backfill_assembled_selfref_targets({m: d for m, (_p, d) in all_shards.items()})
+
     for mid, (sp, doc) in sorted(all_shards.items()):
         doc["theme_memberships"] = maamar_theme_map.get(mid, [])
         ccb.process_shard_chains_and_diyuk(doc)
@@ -1606,7 +1644,7 @@ def upgrade_and_rebuild_global_indexes(
             "occasion_label_he": doc["occasion"]["label_he"],
             "header_he": doc["title"]["header_he"],
             "dibur_hamatchil_he": doc["title"]["dibur_hamatchil_he"],
-            "one_line_summary_he": doc["mavo"]["summary_he"][:150],
+            "one_line_summary_he": _trim_summary_line(doc["mavo"]["summary_he"], 240),
             "sefaria_ref": doc["provenance"]["sefaria_ref"],
             "shard_path": shard_rel,
             "stats": {
@@ -2256,8 +2294,9 @@ def merge_option_c_existing(run_dir: Path) -> list[tuple[str, dict[str, Any]]]:
             seg_subs = (s_obj.get("editorial") or {}).get("sub_segments")
             if seg_subs:
                 seg_cits_s = [c for c in doc["citations"] if c["seg_index"] == s_obj["seg_index"]]
+                seg_srefs_s = [sr for sr in (doc.get("self_refs") or []) if sr.get("seg_index") == s_obj["seg_index"]]
                 s_obj["editorial"]["sub_segments"] = _align_sub_segments_to_citations(
-                    s_obj["source_raw"], seg_subs, seg_cits_s
+                    s_obj["source_raw"], seg_subs, seg_cits_s, seg_srefs_s
                 )
 
         ch.annotate_shard_citations(doc)

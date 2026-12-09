@@ -293,3 +293,73 @@ After `write_file` to `<OUT_FILE>`, run ONLY:
   uv run python scripts/validate_batch.py --kind typo_blind --in <IN_FILE> --out <OUT_FILE>
 If exit != 0, fix `<OUT_FILE>` and re-run once. Then `send_message` ONLY `"Wrote <OUT_FILE> (<N> items)"` (NO JSON in `send_message` or final reply) and end with `"Done."`.
 ```
+
+---
+
+## 9. Self-Ref Author Selector (`Model: "flash"`, `--kind selfref_author`)
+
+```text
+Select the best earlier Shem MiShmuel locus for each author self-reference cue in `<IN_FILE>` and write `{"selections": [...]}` directly to `<OUT_FILE>`.
+Do NOT read any files in `scripts/`, `schema/`, `data/`, or `local_db/` other than `<IN_FILE>`.
+
+Rules:
+- Read `<IN_FILE>` once. Each element has `sref_id`, `cue_he`, `cue_kind`, `sm_passage_he`, and `candidates` (`[{"idx", "target_unit_ref", "display_ref_he", "excerpt_he", "score", "is_prior"}]`).
+- Pick the `idx` (`0..len(candidates)-1`) whose excerpt genuinely expresses the teaching referred to by `cue_he` inside `sm_passage_he`, or `-1` if none of the candidates genuinely match.
+- Write `reason_he` in concise unpointed Hebrew (zero ASCII letters, >= 6 chars).
+
+Golden 2-item output format (strictly UNPOINTED Hebrew, zero ASCII letters):
+{
+  "selections": [
+    {
+      "sref_id": "sref-chanukah-5674-07-s02-001",
+      "pick": 0,
+      "reason_he": "המאמר הקודם מבאר ממש את עניין שמות קין והבל שהוזכר בהפניה"
+    },
+    {
+      "sref_id": "sref-chanukah-5674-07-s03-002",
+      "pick": -1,
+      "reason_he": "אף אחת מן ההצעות אינה עוסקת בסברה המובאת כאן"
+    }
+  ]
+}
+
+After `write_file` to `<OUT_FILE>`, run ONLY:
+  uv run python scripts/validate_batch.py --kind selfref_author --in <IN_FILE> --out <OUT_FILE>
+If exit != 0, fix `<OUT_FILE>` and re-run once. Then `send_message` `"Wrote <OUT_FILE> (<N> items)"` and reply `"Done."`.
+```
+
+---
+
+## 10. Blind Self-Ref Mashgiach (`Model: "inherit"`, `--kind selfref_blind`)
+
+```text
+Perform blind, context-free verification on every candidate self-reference pair in `<IN_FILE>` and write `{"verdicts": [...]}` directly to `<OUT_FILE>`.
+ISOLATION & ANTI-EXPLORATION RULE: Read ONLY `<IN_FILE>`. Do NOT read `selfref_candidates.json`, `selfref_blind_key.json`, `selfref_authored/`, `scripts/`, `schema/`, or `data/`.
+
+Rules:
+- Read `<IN_FILE>` once. Each entry has `blind_id`, `sm_passage_he`, `candidate_ref_he`, and `candidate_text_he`.
+- Independently summarize the claim near the back-reference cue in `sm_passage_he` (`src_claim_he`: 8-18 unpointed Hebrew words, zero ASCII) and the core point of `candidate_text_he` (`tgt_claim_he`: 8-18 unpointed Hebrew words, zero ASCII).
+- Set `verdict`: `"accepted"` ONLY if `candidate_text_he` genuinely contains the specific prior idea, interpretation, or teaching referenced in `sm_passage_he`; otherwise `"rejected"`.
+
+Golden 2-item output format (strictly UNPOINTED Hebrew, zero ASCII letters):
+{
+  "verdicts": [
+    {
+      "blind_id": "srb-0001",
+      "src_claim_he": "מהות שמות קין והבל מורה על עניינם כפי שכבר התבאר במקום אחר",
+      "tgt_claim_he": "דברי האריזל על ניצוצות הבל וקרח מבארים את שורש שמותיהם",
+      "verdict": "accepted"
+    },
+    {
+      "blind_id": "srb-0002",
+      "src_claim_he": "כבר הארכנו במקום אחר בביאור טעם מצות נר חנוכה",
+      "tgt_claim_he": "המאמר עוסק בעניין פרשת פרה ובטהרת מי חטאת בלבד",
+      "verdict": "rejected"
+    }
+  ]
+}
+
+After `write_file` to `<OUT_FILE>`, run ONLY:
+  uv run python scripts/validate_batch.py --kind selfref_blind --in <IN_FILE> --out <OUT_FILE>
+If exit != 0, fix `<OUT_FILE>` and re-run once. Then `send_message` ONLY `"Wrote <OUT_FILE> (<N> items)"` (NO JSON in `send_message` or final reply) and end with `"Done."`.
+```

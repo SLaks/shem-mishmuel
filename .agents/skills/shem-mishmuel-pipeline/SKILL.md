@@ -27,6 +27,7 @@ All corpus shards use `schema_version: "2.0.0"` under the Option C editorial mod
 | Parallel Blind Stage 2 Deep Judge | `parallel_blind_batches_s2/pbbatch_s2_*.json` (`24–30` items, `<= 42 KB` / `44.8 KB`) | `inherit` | `10–15` | `parallel_blind` |
 | Citation Blind Verifier | `blind_batches/blind_*.json` (`<= 42 KB`, `<= 30` items) | `flash` / `inherit` | `10–15` | `blind` |
 | Vague Author / Vague Blind (Step 6B) | `vbatch_*.json` / `vague_blind_batches/blind_*.json` (`<= 42 KB`) | `inherit` / `flash` | `10–15` | `vague_author` / `vague_blind` |
+| Self-Ref Author / Blind (Step 6E) | `selfref_author_batches/srabatch_*.json` / `selfref_blind_batches/srbbatch_*.json` (`<= 42 KB`) | `flash` / `inherit` | `10–15` | `selfref_author` / `selfref_blind` |
 | Typo Triage (Step 6D) | `typo_triage_batches/tbatch_*.json` (`<= 36 KB`, tail-merged `<= 44 KB`) | `flash` | `10–15` | `typo_triage` |
 | Typo Blind Judge (Step 6D) | `typo_blind_batches/tbbatch_*.json` (`<= 44 KB`, `<= 26` items) | `inherit` | `10–15` | `typo_blind` |
 
@@ -126,7 +127,7 @@ Canary Decoy false-accept rate MUST remain strictly `< 3%` (and non-empty stages
 ```powershell
 uv run python .agents/skills/shem-mishmuel-pipeline/scripts/assemble_and_merge.py --run-dir local_db/runs/<run_id>
 ```
-*(Both `--run-dir` and `--rebuild-existing` automatically apply `repair_nikud_and_homographs.apply_post_merge_overlay_to_doc` for Sefaria citation nikud overlays and deterministic Rabbinic homograph guardrails such as shin-dotted `חוֹשֶׁךְ`, replay persistent `local_db/typo_overrides.json` diplomatic typo annotations and `local_db/nikud_contextual_overrides.json` contextual homograph fixes, align `sub_segments` cleanly outside citation anchors, run `citation_chain_builder.py` for multi-hop citation chains, same-segment `extra_anchors`, `opening_anchor` resync, and verbal diyuk verification, rebuild `data/indexes/graph.json` via `build_beit_midrash_graph.py`, and register `beit_midrash_graph` in `manifest.json`.)*
+*(Both `--run-dir` and `--rebuild-existing` automatically apply `repair_nikud_and_homographs.apply_post_merge_overlay_to_doc` for Sefaria citation nikud overlays and deterministic Rabbinic homograph guardrails such as shin-dotted `חוֹשֶׁךְ`, replay persistent `local_db/typo_overrides.json` diplomatic typo annotations and `local_db/nikud_contextual_overrides.json` contextual homograph fixes, align `sub_segments` cleanly outside citation and `self_refs` anchors, backfill `target_maamar_id` and `target_seg_index` across all assembled shards via `temporal_selfref_resolver.backfill_assembled_selfref_targets`, run `citation_chain_builder.py` for multi-hop citation chains, same-segment `extra_anchors`, `opening_anchor` resync, and verbal diyuk verification, rebuild `data/indexes/graph.json` via `build_beit_midrash_graph.py`, and register `beit_midrash_graph` in `manifest.json`.)*
 Then execute Step 6B vague-attribution resolution & Step 6C external-source resolution scoped to `--run-dir` (using `references/subagent-prompts.md` + `scripts/validate_batch.py` for `--kind vague_author` / `vague_blind`; run `--fetch-only --run-dir` outside sandbox when new external print works appear before `--apply --run-dir`):
 ```powershell
 uv run python scripts/extract_vague_refs.py --run-dir local_db/runs/<run_id>
@@ -155,9 +156,23 @@ uv run python scripts/detect_typos.py --prepare-blind --run-dir local_db/runs/<r
 # Run typo-blind-mashgiach (Model: inherit, --kind typo_blind) -> typo_blind_verdicts/tbverdict_*.json
 uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage typo-blind --run-dir local_db/runs/<run_id>
 uv run python scripts/detect_typos.py --apply --run-dir local_db/runs/<run_id>
-uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage post-merge --run-dir local_db/runs/<run_id> --require-vague-pass --require-typo-pass
 ```
 *(Add `--vocalize-suggestions` to `--apply` when any newly accepted lexical typo lacks a corpus/SQLite pointed attestation and requires Dicta Nakdan vocalization; persists to `local_db/typo_overrides.json` and `local_db/nikud_contextual_overrides.json` so `source_raw` stays immutable.)*
+
+### Step 6E: Inline Author Self-References (`מה שהגדנו במק"א`) & Target Backfill (`temporal_selfref_resolver.py`)
+Extract chronological & inline self-references (`מה שהגדנו במק"א`, `עפי"מ שאמרנו במק"א`, `כבר הגדנו`, `אשתקד`, `בש"ק`) across prior years and earlier pieces in the same year (with all-years fallback excluding self), select from top-5 candidates (`Model: "flash"`, `--kind selfref_author`), verify via Canary-audited `blind-mashgiach` (`Model: "inherit"`, `--kind selfref_blind`), replay `local_db/selfref_overrides.json`, backfill `target_maamar_id` + exact `target_seg_index`, and emit `unresolved_self_refs.json`:
+```powershell
+uv run python scripts/temporal_selfref_resolver.py --prepare-candidates --scope-to-run --run-dir local_db/runs/<run_id>
+uv run python scripts/temporal_selfref_resolver.py --prepare-author-batches --run-dir local_db/runs/<run_id>
+# Run shem-author (Model: flash, --kind selfref_author) -> selfref_authored/srauthored_*.json
+uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage selfref-author --run-dir local_db/runs/<run_id>
+uv run python scripts/temporal_selfref_resolver.py --prepare-blind --run-dir local_db/runs/<run_id>
+# Run blind-mashgiach (Model: inherit, --kind selfref_blind) -> selfref_blind_verdicts/srbverdict_*.json
+uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage selfref-blind --run-dir local_db/runs/<run_id>
+uv run python scripts/temporal_selfref_resolver.py --merge --scope-to-run --run-dir local_db/runs/<run_id>
+uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py --stage post-merge --run-dir local_db/runs/<run_id> --require-vague-pass --require-typo-pass --require-selfref-pass
+```
+*(After importing any standalone new range without running Step 6E on older sections, run `uv run python scripts/temporal_selfref_resolver.py --backfill-targets` — also invoked automatically during Step 6 `assemble_and_merge.py` — so older `self_refs` and `intra_shem_mishmuel` parallels link automatically to newly assembled `target_maamar_id` and exact `target_seg_index`.)*
 
 ### Self-Healing Adaptive Learning Across Verification Pipelines
 All `7` blind-verified pipelines (`typo`, `parallel`, `vague`, `authority_cue`, `selfref`, `unresolved_hunter`, and `core_citation`) automatically read learned allowlists/denylists/priors during candidate generation and update `local_db/pipeline_learning.json` via `smlib.adaptive_learning` **strictly after Canary decoy gates pass (`< 3%` false-accepts)** (pass `--ignore-learning` on CLI stages to bypass). Inspect learned state, channel drift alerts, or apply human overrides with:

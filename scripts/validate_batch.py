@@ -787,6 +787,29 @@ def validate_cue_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int, 
     return len(exp_ids), errors, warnings
 
 
+def validate_selfref_author(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    exp_by_id = {str(it["sref_id"]): it for it in in_items if isinstance(it, dict) and it.get("sref_id")}
+    out_by_id = _check_id_parity(
+        list(exp_by_id.keys()), out_items, lambda x: x.get("sref_id"), "selfref_author", errors
+    )
+
+    for sid, src in exp_by_id.items():
+        dec = out_by_id.get(sid)
+        if not dec:
+            continue
+        cands = src.get("candidates") or []
+        pick = dec.get("pick")
+        if not _is_int(pick) or pick < -1 or pick >= len(cands):
+            errors.append(f"[{sid}] Invalid pick {pick!r} (expected -1 or 0..{max(0, len(cands) - 1)})")
+        reason = str(dec.get("reason_he") or "").strip()
+        if len(reason) < 6 or ASCII_ALPHA_RE.search(reason):
+            errors.append(f"[{sid}] Blank, short, or ASCII reason_he")
+
+    return len(exp_by_id), errors, warnings
+
+
 def validate_selfref_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
@@ -1211,6 +1234,7 @@ VALIDATORS = {
     "vague_blind": (validate_vague_blind, "verdicts"),
     "cue_author": (validate_cue_author, None),
     "cue_blind": (validate_cue_blind, "verdicts"),
+    "selfref_author": (validate_selfref_author, "selections"),
     "selfref_blind": (validate_selfref_blind, "verdicts"),
     "nikud_homograph": (validate_nikud_homograph, None),
     "hyde_expand": (validate_hyde_expand, None),
