@@ -17,7 +17,6 @@ Steps:
 from __future__ import annotations
 
 import argparse
-from contextlib import ExitStack
 import hashlib
 import json
 import math
@@ -1196,212 +1195,211 @@ def main() -> int:
     print(f"   Loaded {len(fetched_texts)} non-empty Sefaria text sections.", flush=True)
 
     print("4. Indexing harvested segments into local_db/sefaria.sqlite + seg_he_refs...", flush=True)
-    with ExitStack() as stack:
-        conn = stack.enter_context(open_sqlite(DB_PATH))
+    with open_sqlite(DB_PATH) as conn:
         cur = conn.cursor()
-    cur.execute(
-        """
-        CREATE TABLE IF NOT EXISTS seg_he_refs (
-            sefaria_ref TEXT PRIMARY KEY,
-            he_ref TEXT NOT NULL
+        cur.execute(
+            """
+            CREATE TABLE IF NOT EXISTS seg_he_refs (
+                sefaria_ref TEXT PRIMARY KEY,
+                he_ref TEXT NOT NULL
+            )
+            """
         )
-        """
-    )
-    seg_cols = {r[1] for r in cur.execute("PRAGMA table_info(segments)").fetchall()}
-    if "he_ref" not in seg_cols:
-        cur.execute("ALTER TABLE segments ADD COLUMN he_ref TEXT NOT NULL DEFAULT ''")
-    existing_refs = {r[0] for r in cur.execute("SELECT sefaria_ref FROM segments")}
-    existing_fts_refs = {r[0] for r in cur.execute("SELECT sefaria_ref FROM segments_fts")}
-    existing_he_refs = {r[0]: r[1] for r in cur.execute("SELECT sefaria_ref, he_ref FROM seg_he_refs")}
+        seg_cols = {r[1] for r in cur.execute("PRAGMA table_info(segments)").fetchall()}
+        if "he_ref" not in seg_cols:
+            cur.execute("ALTER TABLE segments ADD COLUMN he_ref TEXT NOT NULL DEFAULT ''")
+        existing_refs = {r[0] for r in cur.execute("SELECT sefaria_ref FROM segments")}
+        existing_fts_refs = {r[0] for r in cur.execute("SELECT sefaria_ref FROM segments_fts")}
+        existing_he_refs = {r[0]: r[1] for r in cur.execute("SELECT sefaria_ref, he_ref FROM seg_he_refs")}
 
-    new_segments: list[tuple[Any, ...]] = []
-    new_fts: list[tuple[str, str, str]] = []
-    new_he_refs: list[tuple[str, str]] = []
+        new_segments: list[tuple[Any, ...]] = []
+        new_fts: list[tuple[str, str, str]] = []
+        new_he_refs: list[tuple[str, str]] = []
 
-    def classify_simple(ref: str, cat_raw: str) -> tuple[str, str, str, str, str]:
-        cl = cat_raw.lower()
-        if (
-            any(
+        def classify_simple(ref: str, cat_raw: str) -> tuple[str, str, str, str, str]:
+            cl = cat_raw.lower()
+            if (
+                any(
+                    x in ref
+                    for x in (
+                        "Sha'ar",
+                        "Pri Etz Chaim",
+                        "Etz Chaim",
+                        "Sefer HaLikkutim",
+                        "Sefer HaLikutim",
+                        "Zohar",
+                        "Tikkunei",
+                        "Sefer Yetzirah",
+                        "Pardes Rimmonim",
+                        "Tomer Devorah",
+                        "Seder Zemirot",
+                        "Siddur",
+                    )
+                )
+                or cl == "kabbalah"
+            ):
+                return (ref.split(",")[0], 'מקובלים / האריז"ל', "zohar_kabbalah", "kabbalah_rishonim", "זוהר וקבלה")
+            if any(
                 x in ref
                 for x in (
-                    "Sha'ar",
-                    "Pri Etz Chaim",
-                    "Etz Chaim",
-                    "Sefer HaLikkutim",
-                    "Sefer HaLikutim",
-                    "Zohar",
-                    "Tikkunei",
-                    "Sefer Yetzirah",
-                    "Pardes Rimmonim",
-                    "Tomer Devorah",
-                    "Seder Zemirot",
-                    "Siddur",
+                    "Beit Yosef",
+                    "Tur",
+                    "Turei Zahav",
+                    "Magen Avraham",
+                    "Shulchan Arukh",
+                    "Mishneh Torah",
+                    "Hasagot HaRa'avad",
+                    "Rashi",
+                    "Rashbam",
+                    "Radak",
+                    "Metzudat",
+                    "Ramban",
+                    "Torat HaAdam",
+                    "Sforno",
+                    "Or HaChaim",
+                    "Kli Yakar",
+                    "Meshech Chokhmah",
+                    "Haamek Davar",
+                    "Panim Yafot",
+                    "Rabbeinu Bahya",
+                    "Rabeinu Bahya",
+                    "Ba'al HaTurim",
+                    "Baal HaTurim",
+                    "Daat Zekenim",
+                    "Chizkuni",
+                    "Maharsha",
+                    "Ran",
+                    "Ra'avad",
+                    "Abudraham",
+                    "Akeidat Yitzchak",
+                    "Chovot HaLevavot",
+                    "Duties of the Heart",
+                    "Sefer HaIkkarim",
+                    "Kuzari",
+                    "Derashot HaRan",
+                    "Sefer HaChinukh",
+                    "Mesillat Yesharim",
+                    "Derekh Hashem",
+                    "Da'at Tevunot",
+                    "Nefesh HaChayim",
+                    "Levush",
                 )
-            )
-            or cl == "kabbalah"
-        ):
-            return (ref.split(",")[0], 'מקובלים / האריז"ל', "zohar_kabbalah", "kabbalah_rishonim", "זוהר וקבלה")
-        if any(
-            x in ref
-            for x in (
-                "Beit Yosef",
-                "Tur",
-                "Turei Zahav",
-                "Magen Avraham",
-                "Shulchan Arukh",
-                "Mishneh Torah",
-                "Hasagot HaRa'avad",
-                "Rashi",
-                "Rashbam",
-                "Radak",
-                "Metzudat",
-                "Ramban",
-                "Torat HaAdam",
-                "Sforno",
-                "Or HaChaim",
-                "Kli Yakar",
-                "Meshech Chokhmah",
-                "Haamek Davar",
-                "Panim Yafot",
-                "Rabbeinu Bahya",
-                "Rabeinu Bahya",
-                "Ba'al HaTurim",
-                "Baal HaTurim",
-                "Daat Zekenim",
-                "Chizkuni",
-                "Maharsha",
-                "Ran",
-                "Ra'avad",
-                "Abudraham",
-                "Akeidat Yitzchak",
-                "Chovot HaLevavot",
-                "Duties of the Heart",
-                "Sefer HaIkkarim",
-                "Kuzari",
-                "Derashot HaRan",
-                "Sefer HaChinukh",
-                "Mesillat Yesharim",
-                "Derekh Hashem",
-                "Da'at Tevunot",
-                "Nefesh HaChayim",
-                "Levush",
-            )
-        ) or cl in ("halakhah", "commentary", "jewish thought", "musar"):
-            return (
-                ref.split(",")[0].split(" on ")[0],
-                "ראשונים ופוסקים",
-                "rishonim",
-                "kabbalah_rishonim",
-                "ראשונים ופוסקים",
-            )
-        if "maharal" in cl or any(
-            x in ref
-            for x in (
-                "Ner Mitzvah",
-                "Gur Aryeh",
-                "Gevurot Hashem",
-                "Chiddushei Agadot",
-                "Netzach Yisrael",
-                "Tiferet Yisrael",
-                "Derekh Chayim",
-                "Netivot Olam",
-            )
-        ):
-            return (ref.split(",")[0], 'מהר"ל מפראג', "maharal", "maharal", 'תורת המהר"ל מפראג')
-        if cl == "tanakh":
-            return (ref.split()[0], 'תנ"ך', "tanach", "kabbalah_rishonim", 'תנ"ך')
-        if cl == "talmud":
-            return (ref.split()[0], "תלמוד בבלי", "bavli", "kabbalah_rishonim", "תלמוד בבלי")
-        if cl == "midrash":
-            return (ref.split(",")[0], 'חז"ל', "midrash_aggadah", "kabbalah_rishonim", 'מדרשי חז"ל')
-        return (ref.split(",")[0], "ספרי המחשבה והחסידות", "chassidus_acharonim", "classic_chassidus", "ספרי חסידות")
-
-    # Local in-memory store for ranking: ref -> (he_ref, cat, he_text, norm_tok_seq, norm_tok_counter)
-    cand_pool: dict[str, tuple[str, str, str, list[str], Counter[str]]] = {}
-
-    for sref, cat, he_txt in cur.execute("SELECT sefaria_ref, category, he_text FROM segments"):
-        if "Shem MiShmuel" in sref or len(he_txt) < 12 or hrr.is_non_classical_ref(sref):
-            continue
-        href = existing_he_refs.get(sref) or fallback_he_ref(sref)
-        toks = norm_search_tokens(he_txt)
-        if toks:
-            cand_pool[sref] = (href, cat, he_txt, toks, Counter(toks))
-
-    for tdoc in fetched_texts:
-        for sref, href, cat_raw, he_txt in flatten_text_with_refs(tdoc):
-            if not sref or "Shem MiShmuel" in sref or hrr.is_non_classical_ref(sref):
-                continue
-            final_href = href or fallback_he_ref(sref)
-            resolved_href = hrr.resolve_hebrew_ref(sref, final_href, allow_book_fallback=True)
-            if resolved_href and sref not in existing_he_refs:
-                existing_he_refs[sref] = resolved_href
-                new_he_refs.append((sref, resolved_href))
-            cons = re.sub(r"\s+", " ", NON_HEB_RE.sub(" ", norm_search_consonants(he_txt))).strip()
-            toks = norm_search_tokens(he_txt)
-            if not cons or not toks:
-                continue
-            book_he, author_he, cat, stream, stream_lbl = classify_simple(sref, cat_raw)
-            cand_pool[sref] = (resolved_href or final_href, cat, he_txt, toks, Counter(toks))
-            if sref not in existing_refs:
-                existing_refs.add(sref)
-                url = f"https://www.sefaria.org/{sref.strip().replace(' ', '_').replace(':', '.')}"
-                ws = cons.split()
-                new_segments.append(
-                    (sref, url, book_he, author_he, cat, stream, stream_lbl, he_txt, cons, len(ws), resolved_href)
-                )
-            if sref not in existing_fts_refs:
-                existing_fts_refs.add(sref)
-                ws = cons.split()
-                shingles = " ".join("_".join(ws[i : i + 4]) for i in range(max(0, len(ws) - 3)))
-                new_fts.append((sref, cons, shingles))
-
-    # Synthesize combined span entry for Sha'ar HaPesukim, Book of Ecclesiastes 8-9
-    k8 = "Sha'ar HaPesukim, Book of Ecclesiastes 8"
-    k9 = "Sha'ar HaPesukim, Book of Ecclesiastes 9"
-    k89 = "Sha'ar HaPesukim, Book of Ecclesiastes 8-9"
-    if k8 in cand_pool and k9 in cand_pool:
-        combined_he = f"{cand_pool[k8][2]} {cand_pool[k9][2]}".strip()
-        combined_toks = norm_search_tokens(combined_he)
-        combined_cons = re.sub(r"\s+", " ", NON_HEB_RE.sub(" ", norm_search_consonants(combined_he))).strip()
-        combined_href = "שער הפסוקים, ספר קהלת ח׳–ט׳"
-        combined_url = "https://www.sefaria.org/Sha'ar_HaPesukim,_Book_of_Ecclesiastes.8"
-        cand_pool[k89] = (combined_href, "zohar_kabbalah", combined_he, combined_toks, Counter(combined_toks))
-        existing_he_refs[k89] = combined_href
-        cur.execute("INSERT OR REPLACE INTO seg_he_refs VALUES (?, ?)", (k89, combined_href))
-        ws89 = combined_cons.split()
-        sh89 = " ".join("_".join(ws89[i : i + 4]) for i in range(max(0, len(ws89) - 3)))
-        if k89 not in existing_refs:
-            existing_refs.add(k89)
-            cur.execute(
-                "INSERT OR IGNORE INTO segments (sefaria_ref, sefaria_url, book_he, author_he, category, intellectual_stream, stream_label_he, he_text, he_consonants, word_count, he_ref) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-                (
-                    k89,
-                    combined_url,
-                    "שער הפסוקים",
-                    'רבי חיים ויטאל (מהרח"ו משם האריז"ל)',
-                    "zohar_kabbalah",
+            ) or cl in ("halakhah", "commentary", "jewish thought", "musar"):
+                return (
+                    ref.split(",")[0].split(" on ")[0],
+                    "ראשונים ופוסקים",
+                    "rishonim",
                     "kabbalah_rishonim",
-                    "זוהר וקבלה",
-                    combined_he,
-                    combined_cons,
-                    len(ws89),
-                    combined_href,
-                ),
-            )
-        if k89 not in existing_fts_refs:
-            existing_fts_refs.add(k89)
-            cur.execute("INSERT INTO segments_fts VALUES (?,?,?)", (k89, combined_cons, sh89))
+                    "ראשונים ופוסקים",
+                )
+            if "maharal" in cl or any(
+                x in ref
+                for x in (
+                    "Ner Mitzvah",
+                    "Gur Aryeh",
+                    "Gevurot Hashem",
+                    "Chiddushei Agadot",
+                    "Netzach Yisrael",
+                    "Tiferet Yisrael",
+                    "Derekh Chayim",
+                    "Netivot Olam",
+                )
+            ):
+                return (ref.split(",")[0], 'מהר"ל מפראג', "maharal", "maharal", 'תורת המהר"ל מפראג')
+            if cl == "tanakh":
+                return (ref.split()[0], 'תנ"ך', "tanach", "kabbalah_rishonim", 'תנ"ך')
+            if cl == "talmud":
+                return (ref.split()[0], "תלמוד בבלי", "bavli", "kabbalah_rishonim", "תלמוד בבלי")
+            if cl == "midrash":
+                return (ref.split(",")[0], 'חז"ל', "midrash_aggadah", "kabbalah_rishonim", 'מדרשי חז"ל')
+            return (ref.split(",")[0], "ספרי המחשבה והחסידות", "chassidus_acharonim", "classic_chassidus", "ספרי חסידות")
 
-    if new_segments:
-        cur.executemany(
-            "INSERT OR IGNORE INTO segments (sefaria_ref, sefaria_url, book_he, author_he, category, intellectual_stream, stream_label_he, he_text, he_consonants, word_count, he_ref) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-            new_segments,
-        )
-    if new_fts:
-        cur.executemany("INSERT INTO segments_fts VALUES (?,?,?)", new_fts)
-    if new_he_refs:
-        cur.executemany("INSERT OR IGNORE INTO seg_he_refs VALUES (?,?)", new_he_refs)
-    conn.commit()
+        # Local in-memory store for ranking: ref -> (he_ref, cat, he_text, norm_tok_seq, norm_tok_counter)
+        cand_pool: dict[str, tuple[str, str, str, list[str], Counter[str]]] = {}
+
+        for sref, cat, he_txt in cur.execute("SELECT sefaria_ref, category, he_text FROM segments"):
+            if "Shem MiShmuel" in sref or len(he_txt) < 12 or hrr.is_non_classical_ref(sref):
+                continue
+            href = existing_he_refs.get(sref) or fallback_he_ref(sref)
+            toks = norm_search_tokens(he_txt)
+            if toks:
+                cand_pool[sref] = (href, cat, he_txt, toks, Counter(toks))
+
+        for tdoc in fetched_texts:
+            for sref, href, cat_raw, he_txt in flatten_text_with_refs(tdoc):
+                if not sref or "Shem MiShmuel" in sref or hrr.is_non_classical_ref(sref):
+                    continue
+                final_href = href or fallback_he_ref(sref)
+                resolved_href = hrr.resolve_hebrew_ref(sref, final_href, allow_book_fallback=True)
+                if resolved_href and sref not in existing_he_refs:
+                    existing_he_refs[sref] = resolved_href
+                    new_he_refs.append((sref, resolved_href))
+                cons = re.sub(r"\s+", " ", NON_HEB_RE.sub(" ", norm_search_consonants(he_txt))).strip()
+                toks = norm_search_tokens(he_txt)
+                if not cons or not toks:
+                    continue
+                book_he, author_he, cat, stream, stream_lbl = classify_simple(sref, cat_raw)
+                cand_pool[sref] = (resolved_href or final_href, cat, he_txt, toks, Counter(toks))
+                if sref not in existing_refs:
+                    existing_refs.add(sref)
+                    url = f"https://www.sefaria.org/{sref.strip().replace(' ', '_').replace(':', '.')}"
+                    ws = cons.split()
+                    new_segments.append(
+                        (sref, url, book_he, author_he, cat, stream, stream_lbl, he_txt, cons, len(ws), resolved_href)
+                    )
+                if sref not in existing_fts_refs:
+                    existing_fts_refs.add(sref)
+                    ws = cons.split()
+                    shingles = " ".join("_".join(ws[i : i + 4]) for i in range(max(0, len(ws) - 3)))
+                    new_fts.append((sref, cons, shingles))
+
+        # Synthesize combined span entry for Sha'ar HaPesukim, Book of Ecclesiastes 8-9
+        k8 = "Sha'ar HaPesukim, Book of Ecclesiastes 8"
+        k9 = "Sha'ar HaPesukim, Book of Ecclesiastes 9"
+        k89 = "Sha'ar HaPesukim, Book of Ecclesiastes 8-9"
+        if k8 in cand_pool and k9 in cand_pool:
+            combined_he = f"{cand_pool[k8][2]} {cand_pool[k9][2]}".strip()
+            combined_toks = norm_search_tokens(combined_he)
+            combined_cons = re.sub(r"\s+", " ", NON_HEB_RE.sub(" ", norm_search_consonants(combined_he))).strip()
+            combined_href = "שער הפסוקים, ספר קהלת ח׳–ט׳"
+            combined_url = "https://www.sefaria.org/Sha'ar_HaPesukim,_Book_of_Ecclesiastes.8"
+            cand_pool[k89] = (combined_href, "zohar_kabbalah", combined_he, combined_toks, Counter(combined_toks))
+            existing_he_refs[k89] = combined_href
+            cur.execute("INSERT OR REPLACE INTO seg_he_refs VALUES (?, ?)", (k89, combined_href))
+            ws89 = combined_cons.split()
+            sh89 = " ".join("_".join(ws89[i : i + 4]) for i in range(max(0, len(ws89) - 3)))
+            if k89 not in existing_refs:
+                existing_refs.add(k89)
+                cur.execute(
+                    "INSERT OR IGNORE INTO segments (sefaria_ref, sefaria_url, book_he, author_he, category, intellectual_stream, stream_label_he, he_text, he_consonants, word_count, he_ref) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                    (
+                        k89,
+                        combined_url,
+                        "שער הפסוקים",
+                        'רבי חיים ויטאל (מהרח"ו משם האריז"ל)',
+                        "zohar_kabbalah",
+                        "kabbalah_rishonim",
+                        "זוהר וקבלה",
+                        combined_he,
+                        combined_cons,
+                        len(ws89),
+                        combined_href,
+                    ),
+                )
+            if k89 not in existing_fts_refs:
+                existing_fts_refs.add(k89)
+                cur.execute("INSERT INTO segments_fts VALUES (?,?,?)", (k89, combined_cons, sh89))
+
+        if new_segments:
+            cur.executemany(
+                "INSERT OR IGNORE INTO segments (sefaria_ref, sefaria_url, book_he, author_he, category, intellectual_stream, stream_label_he, he_text, he_consonants, word_count, he_ref) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                new_segments,
+            )
+        if new_fts:
+            cur.executemany("INSERT INTO segments_fts VALUES (?,?,?)", new_fts)
+        if new_he_refs:
+            cur.executemany("INSERT OR IGNORE INTO seg_he_refs VALUES (?,?)", new_he_refs)
+        conn.commit()
     print(
         f"   Added {len(new_segments)} new segments, {len(new_fts)} FTS rows, and {len(new_he_refs)} he_refs to sefaria.sqlite (cand_pool={len(cand_pool):,})."
     )
