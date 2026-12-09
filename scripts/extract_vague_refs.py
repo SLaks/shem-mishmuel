@@ -118,8 +118,11 @@ STOP_BREAK_RE = re.compile(
 )
 
 
+EXTERNAL_BMAK_RE = re.compile(r"(?:במק[\"״׳']א|במקום\s+אחר)")
+
+
 def classify_cue_family(cue: str) -> str:
-    if "במק" in cue or "במקום אחר" in cue:
+    if EXTERNAL_BMAK_RE.search(cue):
         return "external_work_bmak"
     if any(x in cue for x in ('אר"י', "אר״י", "אריז")):
         return "arizal_lurianic"

@@ -488,6 +488,56 @@ class TestStaticCodebaseGuards(unittest.TestCase):
         self.assertEqual(exported, on_disk)
         self.assertEqual(exported, documented)
 
+    def test_no_premature_exitstack_or_sqlite_close_before_use(self) -> None:
+        watched_names = {"con", "conn", "cur", "stack", "stack2", "stack3", "ext_matcher", "fetch_seg"}
+        bad: list[str] = []
+
+        def _is_resource_with(node: ast.With) -> bool:
+            w_txt = " ".join(ast.unparse(it.context_expr) for it in node.items)
+            return any(tok in w_txt for tok in ("ExitStack", "open_sqlite", "_connect_existing_db"))
+
+        def _scan_stmt_list(rel_path: Path, stmts: list[ast.stmt]) -> None:
+            for idx, st in enumerate(stmts):
+                if isinstance(st, ast.With) and _is_resource_with(st):
+                    bound: set[str] = set()
+                    for n in ast.walk(st):
+                        if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store) and n.id in watched_names:
+                            bound.add(n.id)
+                        elif isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name in watched_names:
+                            bound.add(n.name)
+                    if bound:
+                        rebound: set[str] = set()
+                        for later in stmts[idx + 1 :]:
+                            for n in ast.walk(later):
+                                if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load):
+                                    if n.id in bound and n.id not in rebound:
+                                        bad.append(f"{rel_path}:{n.lineno} uses {n.id!r} closed at line {st.lineno}")
+                            for n in ast.walk(later):
+                                if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store) and n.id in bound:
+                                    rebound.add(n.id)
+                for child in ast.iter_child_nodes(st):
+                    body = getattr(child, "body", None)
+                    if isinstance(body, list):
+                        _scan_stmt_list(rel_path, body)
+                    orelse = getattr(child, "orelse", None)
+                    if isinstance(orelse, list):
+                        _scan_stmt_list(rel_path, orelse)
+                    finalbody = getattr(child, "finalbody", None)
+                    if isinstance(finalbody, list):
+                        _scan_stmt_list(rel_path, finalbody)
+
+        for p in self._active_py_files():
+            src = p.read_text(encoding="utf-8")
+            try:
+                tree = ast.parse(src, filename=str(p))
+            except SyntaxError:
+                tree = compile(src, str(p), "exec", flags=ast.PyCF_ONLY_AST | ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+            for node in ast.walk(tree):
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    _scan_stmt_list(p.relative_to(ROOT), node.body)
+
+        self.assertEqual(bad, [], msg=f"Premature ExitStack/SQLite close before use: {bad}")
+
 
 if __name__ == "__main__":
     unittest.main()

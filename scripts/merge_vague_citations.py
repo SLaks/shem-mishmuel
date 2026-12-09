@@ -382,8 +382,44 @@ def main() -> int:
         len(canary_bids),
         canary_false_accepts,
         max_rate=0.0,
+        min_decoys=1 if real_bid_by_vid else 0,
         stage="merge_vague_citations",
     )
+
+    run_cids = {f"cit-{vid}" for vid in inv_by_id}
+    run_aids = {f"aud-cit-{vid}" for vid in inv_by_id} | {f"aud-{blind_meta[bid]['vague_id']}" for bid in canary_bids}
+    scoped_mids = {x["maamar_id"] for x in inv_by_id.values()} if run_dir else None
+
+    shard_paths: dict[str, Path] = {}
+    shard_docs: dict[str, dict[str, Any]] = {}
+    for sp in sorted(SHARDS_DIR.rglob("*.json")):
+        doc = json.loads(sp.read_text(encoding="utf-8"))
+        mid = doc["maamar_id"]
+        if scoped_mids is None:
+            doc["citations"] = [c for c in doc.get("citations", []) if not c["citation_id"].startswith("cit-vag-")]
+        elif mid in scoped_mids:
+            doc["citations"] = [c for c in doc.get("citations", []) if c["citation_id"] not in run_cids]
+        shard_paths[mid] = sp
+        shard_docs[mid] = doc
+
+    def _is_in_run_audit_scope(aid: str) -> bool:
+        if scoped_mids is None:
+            return aid.startswith(("aud-cit-vag-", "aud-canary-vag-"))
+        return aid in run_aids
+
+    audits_doc = load_audits_doc(AUDITS_DIR, root=ROOT)
+    base_audits = [a for a in audits_doc["audits"] if not _is_in_run_audit_scope(a["audit_id"])]
+
+    new_audits: list[dict[str, Any]] = []
+    counts = {
+        "accepted_sefaria": 0,
+        "accepted_girsa": 0,
+        "rejected_blind": 0,
+        "external_circle": 0,
+        "external_provider_resolved": 0,
+        "canary_rejected": 0,
+    }
+    extra_meta_by_cid: dict[str, dict[str, Any]] = {}
 
     with ExitStack() as stack:
         conn = stack.enter_context(open_sqlite(SQLITE_PATH, readonly=True))
@@ -399,116 +435,138 @@ def main() -> int:
                 raise RuntimeError(f"Unreachable: missing SQLite segment {sref}")
             return row[0], row[1], row[2], clean_display_ref_he(row[3], sref)
 
-    # Load all shards; strip prior cit-vag-* idempotently ONLY within this run's scope!
-    scoped_mids = (
-        set(inv_raw.get("target_maamar_ids") or [x["maamar_id"] for x in inv_raw["items"]]) if run_dir else None
-    )
-    shard_paths: dict[str, Path] = {}
-    shard_docs: dict[str, dict[str, Any]] = {}
-    for sp in sorted(SHARDS_DIR.rglob("*.json")):
-        doc = json.loads(sp.read_text(encoding="utf-8"))
-        mid = doc["maamar_id"]
-        if scoped_mids is None or mid in scoped_mids:
-            doc["citations"] = [c for c in doc.get("citations", []) if not c["citation_id"].startswith("cit-vag-")]
-        shard_paths[mid] = sp
-        shard_docs[mid] = doc
+        ext_matcher = esr.LocalMultiProviderMatcher()
+        stack.callback(ext_matcher.close)
 
-    def _is_in_run_audit_scope(aid: str) -> bool:
-        if scoped_mids is None:
-            return aid.startswith(("aud-cit-vag-", "aud-canary-vag-"))
-        if aid in {f"aud-cit-{vid}" for vid in inv_by_id} or aid in {
-            f"aud-{blind_meta[bid]['vague_id']}" for bid in canary_bids
-        }:
-            return True
-        if aid.startswith("aud-cit-vag-"):
-            return any(aid.startswith(f"aud-cit-vag-{m}-") for m in scoped_mids)
-        return False
-
-    audits_doc = load_audits_doc(AUDITS_DIR, root=ROOT)
-    base_audits = [a for a in audits_doc["audits"] if not _is_in_run_audit_scope(a["audit_id"])]
-
-    new_audits: list[dict[str, Any]] = []
-    counts = {
-        "accepted_sefaria": 0,
-        "accepted_girsa": 0,
-        "rejected_blind": 0,
-        "external_circle": 0,
-        "external_provider_resolved": 0,
-        "canary_rejected": 0,
-    }
-    extra_meta_by_cid: dict[str, dict[str, Any]] = {}
-    ext_matcher = esr.LocalMultiProviderMatcher()
-    stack.callback(ext_matcher.close)
-
-    for vid, inv_it in sorted(inv_by_id.items()):
-        dec = authored_by_id[vid]
-        res = dec["resolution"]
-        mid = inv_it["maamar_id"]
-        seg_idx = inv_it["seg_index"]
-        doc = shard_docs[mid]
-        segs_by_idx = {s["seg_index"]: s for s in doc["segments"]}
-        seg_obj = segs_by_idx[seg_idx]
-        anc = inv_it["source_anchor"]
-        gate(
-            seg_obj["source_raw"][anc["char_start"] : anc["char_end"]] == anc["exact_text"],
-            "merge_vague_citations",
-            "anchor_slice_mismatch",
-            f"Anchor slice mismatch on {vid} ({mid}:{seg_idx})",
-        )
-
-        if res == "unresolved":
-            continue
-
-        cid = f"cit-{vid}"
-        aid = f"aud-cit-{vid}"
-
-        if res == "external_print":
-            ext_he = dec["external_title_he"].strip()
-            sm_ref = f"{doc['provenance']['sefaria_ref']}:{seg_idx}"
-            cat = "zohar_kabbalah" if ("הארי" in ext_he or 'האר"י' in ext_he) else "acharonim_chassidus"
-            u_role, _ = classify_citation_usage(
-                len(doc["citations"]) + 1, seg_obj, anc["char_start"], anc["exact_text"]
+        for vid, inv_it in sorted(inv_by_id.items()):
+            dec = authored_by_id[vid]
+            res = dec["resolution"]
+            mid = inv_it["maamar_id"]
+            seg_idx = inv_it["seg_index"]
+            doc = shard_docs[mid]
+            segs_by_idx = {s["seg_index"]: s for s in doc["segments"]}
+            seg_obj = segs_by_idx[seg_idx]
+            anc = inv_it["source_anchor"]
+            gate(
+                seg_obj["source_raw"][anc["char_start"] : anc["char_end"]] == anc["exact_text"],
+                "merge_vague_citations",
+                "anchor_slice_mismatch",
+                f"Anchor slice mismatch on {vid} ({mid}:{seg_idx})",
             )
-            ext_res = ext_matcher.resolve(cid, ext_he, anc["exact_text"], [ext_he], cat)
-            if ext_res["resolved"]:
-                prov = ext_res["source_provider"]
-                ext_cit_entry: dict[str, Any] = {
-                    "citation_id": cid,
-                    "seg_index": seg_idx,
-                    "source_anchor": anc,
-                    "category": ext_res["category"],
-                    "citation_mode": dec.get("citation_mode") or "paraphrase",
-                    "usage_role": u_role,
-                    "display_ref_he": ext_res["display_ref_he"],
-                    "sefaria_ref": ext_res["sefaria_ref"],
-                    "sefaria_url": ext_res["sefaria_url"],
-                    "canonical_excerpt_he": ext_res["canonical_excerpt_he"],
-                    "source_text_available": True,
-                    "source_provider": prov,
-                    "attribution_note_he": dec["attribution_note_he"],
-                    "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": prov == "sefaria"},
-                    "verification": {
-                        "status": "verified_exact",
-                        "method": "deterministic_ngram",
-                        "confidence": round(max(0.85, float(ext_res.get("overlap", 0.85))), 2),
-                        "audit_id": aid,
-                    },
-                }
-                if ext_res.get("source_url"):
-                    ext_cit_entry["source_url"] = ext_res["source_url"]
-                existing_match = next(
-                    (
-                        ex
-                        for ex in doc["citations"]
-                        if ex["seg_index"] == seg_idx and ccb._should_merge_same_seg_citations(ex, ext_cit_entry)
-                    ),
-                    None,
+
+            if res == "unresolved":
+                continue
+
+            cid = f"cit-{vid}"
+            aid = f"aud-cit-{vid}"
+
+            if res == "external_print":
+                ext_he = dec["external_title_he"].strip()
+                sm_ref = f"{doc['provenance']['sefaria_ref']}:{seg_idx}"
+                cat = "zohar_kabbalah" if ("הארי" in ext_he or 'האר"י' in ext_he) else "acharonim_chassidus"
+                u_role, _ = classify_citation_usage(
+                    len(doc["citations"]) + 1, seg_obj, anc["char_start"], anc["exact_text"]
                 )
-                if existing_match is not None:
-                    if not (existing_match.get("attribution_note_he") or "").strip():
-                        existing_match["attribution_note_he"] = ext_cit_entry["attribution_note_he"]
-                else:
-                    doc["citations"].append(ext_cit_entry)
+                ext_res = ext_matcher.resolve(cid, ext_he, anc["exact_text"], [ext_he], cat)
+                if ext_res["resolved"]:
+                    prov = ext_res["source_provider"]
+                    ext_cit_entry: dict[str, Any] = {
+                        "citation_id": cid,
+                        "seg_index": seg_idx,
+                        "source_anchor": anc,
+                        "category": ext_res["category"],
+                        "citation_mode": dec.get("citation_mode") or "paraphrase",
+                        "usage_role": u_role,
+                        "display_ref_he": ext_res["display_ref_he"],
+                        "sefaria_ref": ext_res["sefaria_ref"],
+                        "sefaria_url": ext_res["sefaria_url"],
+                        "canonical_excerpt_he": ext_res["canonical_excerpt_he"],
+                        "source_text_available": True,
+                        "source_provider": prov,
+                        "attribution_note_he": dec["attribution_note_he"],
+                        "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": prov == "sefaria"},
+                        "verification": {
+                            "status": "verified_exact",
+                            "method": "deterministic_ngram",
+                            "confidence": round(max(0.85, float(ext_res.get("overlap", 0.85))), 2),
+                            "audit_id": aid,
+                        },
+                    }
+                    if ext_res.get("source_url"):
+                        ext_cit_entry["source_url"] = ext_res["source_url"]
+                    existing_match = next(
+                        (
+                            ex
+                            for ex in doc["citations"]
+                            if ex["seg_index"] == seg_idx and ccb._should_merge_same_seg_citations(ex, ext_cit_entry)
+                        ),
+                        None,
+                    )
+                    if existing_match is not None:
+                        if not (existing_match.get("attribution_note_he") or "").strip():
+                            existing_match["attribution_note_he"] = ext_cit_entry["attribution_note_he"]
+                    else:
+                        doc["citations"].append(ext_cit_entry)
+                    new_audits.append(
+                        {
+                            "audit_id": aid,
+                            "connection_class": "citation",
+                            "target_object_id": cid,
+                            "context_isolation_guarantee": {
+                                "fresh_stateless_session": True,
+                                "generator_cot_excluded": True,
+                                "generator_rationale_excluded_in_stage1": True,
+                                "target_text_fetched_from_local_db": True,
+                            },
+                            "blind_inputs": {
+                                "shem_mishmuel_ref": sm_ref,
+                                "candidate_sefaria_ref": ext_res["sefaria_ref"],
+                                "input_payload_sha256": hashlib.sha256(
+                                    f"{cid}:{ext_res['sefaria_ref']}".encode()
+                                ).hexdigest(),
+                            },
+                            "deterministic_checks": {
+                                "ref_exists_in_local_sefaria_db": prov == "sefaria",
+                                "anchor_substring_exact": True,
+                                "ngram_jaccard_overlap": float(ext_res.get("overlap", 0.85)),
+                            },
+                            "verdict": "accepted",
+                        }
+                    )
+                    counts["external_provider_resolved"] += 1
+                    continue
+
+                uid = f"unres-{cid}"
+                doc["citations"].append(
+                    {
+                        "citation_id": cid,
+                        "seg_index": seg_idx,
+                        "source_anchor": anc,
+                        "category": cat,
+                        "citation_mode": dec.get("citation_mode") or "paraphrase",
+                        "usage_role": u_role,
+                        "display_ref_he": ext_he,
+                        "sefaria_ref": f"External:{ext_he}",
+                        "sefaria_url": "",
+                        "canonical_excerpt_he": "",
+                        "source_text_available": False,
+                        "source_provider": "unavailable",
+                        "unresolved_source_id": uid,
+                        "attribution_note_he": dec["attribution_note_he"],
+                        "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": False},
+                        "verification": {
+                            "status": "unconfirmed_marked_circle",
+                            "method": "deterministic_ngram",
+                            "confidence": 0.5,
+                            "audit_id": aid,
+                        },
+                    }
+                )
+                extra_meta_by_cid[cid] = {
+                    "requested_refs": [ext_he],
+                    "candidate_leads": ext_res.get("candidate_leads") or [],
+                    "pipeline_origin": "vague_pipeline",
+                }
                 new_audits.append(
                     {
                         "audit_id": aid,
@@ -522,53 +580,32 @@ def main() -> int:
                         },
                         "blind_inputs": {
                             "shem_mishmuel_ref": sm_ref,
-                            "candidate_sefaria_ref": ext_res["sefaria_ref"],
-                            "input_payload_sha256": hashlib.sha256(
-                                f"{cid}:{ext_res['sefaria_ref']}".encode()
-                            ).hexdigest(),
+                            "candidate_sefaria_ref": f"External:{ext_he}",
+                            "input_payload_sha256": hashlib.sha256(f"{cid}:{ext_he}".encode()).hexdigest(),
                         },
                         "deterministic_checks": {
-                            "ref_exists_in_local_sefaria_db": prov == "sefaria",
+                            "ref_exists_in_local_sefaria_db": False,
                             "anchor_substring_exact": True,
-                            "ngram_jaccard_overlap": float(ext_res.get("overlap", 0.85)),
+                            "ngram_jaccard_overlap": 0.0,
                         },
-                        "verdict": "accepted",
+                        "verdict": "marked_unconfirmed",
                     }
                 )
-                counts["external_provider_resolved"] += 1
+                counts["external_circle"] += 1
                 continue
 
-            uid = f"unres-{cid}"
-            doc["citations"].append(
-                {
-                    "citation_id": cid,
-                    "seg_index": seg_idx,
-                    "source_anchor": anc,
-                    "category": cat,
-                    "citation_mode": dec.get("citation_mode") or "paraphrase",
-                    "usage_role": u_role,
-                    "display_ref_he": ext_he,
-                    "sefaria_ref": f"External:{ext_he}",
-                    "sefaria_url": "",
-                    "canonical_excerpt_he": "",
-                    "source_text_available": False,
-                    "source_provider": "unavailable",
-                    "unresolved_source_id": uid,
-                    "attribution_note_he": dec["attribution_note_he"],
-                    "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": False},
-                    "verification": {
-                        "status": "unconfirmed_marked_circle",
-                        "method": "deterministic_ngram",
-                        "confidence": 0.5,
-                        "audit_id": aid,
-                    },
-                }
+            gate(
+                res == "sefaria_match",
+                "merge_vague_citations",
+                "unexpected_resolution",
+                f"Unexpected resolution {res} on {vid}",
             )
-            extra_meta_by_cid[cid] = {
-                "requested_refs": [ext_he],
-                "candidate_leads": ext_res.get("candidate_leads") or [],
-                "pipeline_origin": "vague_pipeline",
-            }
+            bid = real_bid_by_vid[vid]
+            meta = blind_meta[bid]
+            v = verdicts[bid]
+            verd = v["verdict"]
+            g_note = (v.get("girsa_note_he") or "").strip()
+
             new_audits.append(
                 {
                     "audit_id": aid,
@@ -581,127 +618,90 @@ def main() -> int:
                         "target_text_fetched_from_local_db": True,
                     },
                     "blind_inputs": {
-                        "shem_mishmuel_ref": sm_ref,
-                        "candidate_sefaria_ref": f"External:{ext_he}",
-                        "input_payload_sha256": hashlib.sha256(f"{cid}:{ext_he}".encode()).hexdigest(),
+                        "shem_mishmuel_ref": meta["shem_mishmuel_ref"],
+                        "candidate_sefaria_ref": meta["candidate_sefaria_ref"],
+                        "input_payload_sha256": meta["payload_hash"],
                     },
                     "deterministic_checks": {
-                        "ref_exists_in_local_sefaria_db": False,
+                        "ref_exists_in_local_sefaria_db": True,
                         "anchor_substring_exact": True,
-                        "ngram_jaccard_overlap": 0.0,
+                        "ngram_jaccard_overlap": float(meta["ngram_overlap"]),
                     },
-                    "verdict": "marked_unconfirmed",
+                    "blind_agent_evaluation": {
+                        "verifier_model_tier": "blind-mashgiach",
+                        "independent_source_claim_he": v["independent_source_claim_he"].strip(),
+                        "independent_target_claim_he": v["independent_target_claim_he"].strip(),
+                        "notes": g_note
+                        or (
+                            "Accepted by stateless context-free verifier."
+                            if verd == "accepted"
+                            else "Rejected by stateless context-free verifier."
+                        ),
+                    },
+                    "verdict": verd,
                 }
             )
-            counts["external_circle"] += 1
-            continue
 
-        gate(
-            res == "sefaria_match",
-            "merge_vague_citations",
-            "unexpected_resolution",
-            f"Unexpected resolution {res} on {vid}",
-        )
-        bid = real_bid_by_vid[vid]
-        meta = blind_meta[bid]
-        v = verdicts[bid]
-        verd = v["verdict"]
-        g_note = (v.get("girsa_note_he") or "").strip()
+            if verd == "rejected":
+                counts["rejected_blind"] += 1
+                continue
 
-        new_audits.append(
-            {
-                "audit_id": aid,
-                "connection_class": "citation",
-                "target_object_id": cid,
-                "context_isolation_guarantee": {
-                    "fresh_stateless_session": True,
-                    "generator_cot_excluded": True,
-                    "generator_rationale_excluded_in_stage1": True,
-                    "target_text_fetched_from_local_db": True,
-                },
-                "blind_inputs": {
-                    "shem_mishmuel_ref": meta["shem_mishmuel_ref"],
-                    "candidate_sefaria_ref": meta["candidate_sefaria_ref"],
-                    "input_payload_sha256": meta["payload_hash"],
-                },
-                "deterministic_checks": {
-                    "ref_exists_in_local_sefaria_db": True,
-                    "anchor_substring_exact": True,
-                    "ngram_jaccard_overlap": float(meta["ngram_overlap"]),
-                },
-                "blind_agent_evaluation": {
-                    "verifier_model_tier": "blind-mashgiach",
-                    "independent_source_claim_he": v["independent_source_claim_he"].strip(),
-                    "independent_target_claim_he": v["independent_target_claim_he"].strip(),
-                    "notes": g_note
-                    or (
-                        "Accepted by stateless context-free verifier."
-                        if verd == "accepted"
-                        else "Rejected by stateless context-free verifier."
-                    ),
-                },
-                "verdict": verd,
+            sel_ref = meta["candidate_sefaria_ref"]
+            s_url, he_text, sqlite_cat, disp_he = fetch_seg(sel_ref)
+            qtoks = set(spvb.norm_tokens(anc["exact_text"]))
+            excerpt = spvb.center_excerpt(he_text, qtoks, 650)
+            cmode = dec.get("citation_mode") or "paraphrase"
+            u_role, _ = classify_citation_usage(
+                len(doc["citations"]) + 1, seg_obj, anc["char_start"], anc["exact_text"]
+            )
+
+            diyuk_obj: dict[str, Any] = {
+                "has_verbal_diyuk": False,
+                "diyuk_phrase_in_sefaria": bool(v.get("diyuk_phrase_in_sefaria", True)),
             }
-        )
+            if verd == "accepted_with_girsa_note" and g_note:
+                diyuk_obj["girsa_variant_note_he"] = g_note
+                ver_status = "verified_girsa_variant"
+                conf = 0.88
+                counts["accepted_girsa"] += 1
+            else:
+                ver_status = "verified_exact" if cmode == "direct_quote" else "verified_paraphrase"
+                conf = 0.92
+                counts["accepted_sefaria"] += 1
 
-        if verd == "rejected":
-            counts["rejected_blind"] += 1
-            continue
-
-        sel_ref = meta["candidate_sefaria_ref"]
-        s_url, he_text, sqlite_cat, disp_he = fetch_seg(sel_ref)
-        qtoks = set(spvb.norm_tokens(anc["exact_text"]))
-        excerpt = spvb.center_excerpt(he_text, qtoks, 650)
-        cmode = dec.get("citation_mode") or "paraphrase"
-        u_role, _ = classify_citation_usage(len(doc["citations"]) + 1, seg_obj, anc["char_start"], anc["exact_text"])
-
-        diyuk_obj: dict[str, Any] = {
-            "has_verbal_diyuk": False,
-            "diyuk_phrase_in_sefaria": bool(v.get("diyuk_phrase_in_sefaria", True)),
-        }
-        if verd == "accepted_with_girsa_note" and g_note:
-            diyuk_obj["girsa_variant_note_he"] = g_note
-            ver_status = "verified_girsa_variant"
-            conf = 0.88
-            counts["accepted_girsa"] += 1
-        else:
-            ver_status = "verified_exact" if cmode == "direct_quote" else "verified_paraphrase"
-            conf = 0.92
-            counts["accepted_sefaria"] += 1
-
-        new_vag_entry = {
-            "citation_id": cid,
-            "seg_index": seg_idx,
-            "source_anchor": anc,
-            "category": citation_category_for_ref(sel_ref, sqlite_cat),
-            "citation_mode": cmode,
-            "usage_role": u_role,
-            "display_ref_he": disp_he,
-            "sefaria_ref": sel_ref,
-            "sefaria_url": s_url,
-            "canonical_excerpt_he": excerpt,
-            "attribution_note_he": dec["attribution_note_he"],
-            "diyuk_check": diyuk_obj,
-            "verification": {
-                "status": ver_status,
-                "method": "context_free_verifier_agent",
-                "confidence": conf,
-                "audit_id": aid,
-            },
-        }
-        existing_match = next(
-            (
-                ex
-                for ex in doc["citations"]
-                if ex["seg_index"] == seg_idx and ccb._should_merge_same_seg_citations(ex, new_vag_entry)
-            ),
-            None,
-        )
-        if existing_match is not None:
-            if not (existing_match.get("attribution_note_he") or "").strip():
-                existing_match["attribution_note_he"] = dec["attribution_note_he"]
-            continue
-        doc["citations"].append(new_vag_entry)
+            new_vag_entry = {
+                "citation_id": cid,
+                "seg_index": seg_idx,
+                "source_anchor": anc,
+                "category": citation_category_for_ref(sel_ref, sqlite_cat),
+                "citation_mode": cmode,
+                "usage_role": u_role,
+                "display_ref_he": disp_he,
+                "sefaria_ref": sel_ref,
+                "sefaria_url": s_url,
+                "canonical_excerpt_he": excerpt,
+                "attribution_note_he": dec["attribution_note_he"],
+                "diyuk_check": diyuk_obj,
+                "verification": {
+                    "status": ver_status,
+                    "method": "context_free_verifier_agent",
+                    "confidence": conf,
+                    "audit_id": aid,
+                },
+            }
+            existing_match = next(
+                (
+                    ex
+                    for ex in doc["citations"]
+                    if ex["seg_index"] == seg_idx and ccb._should_merge_same_seg_citations(ex, new_vag_entry)
+                ),
+                None,
+            )
+            if existing_match is not None:
+                if not (existing_match.get("attribution_note_he") or "").strip():
+                    existing_match["attribution_note_he"] = dec["attribution_note_he"]
+                continue
+            doc["citations"].append(new_vag_entry)
 
     for bid in canary_bids:
         meta = blind_meta[bid]

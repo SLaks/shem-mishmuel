@@ -1312,7 +1312,13 @@ def main() -> int:
                 return (ref.split()[0], "תלמוד בבלי", "bavli", "kabbalah_rishonim", "תלמוד בבלי")
             if cl == "midrash":
                 return (ref.split(",")[0], 'חז"ל', "midrash_aggadah", "kabbalah_rishonim", 'מדרשי חז"ל')
-            return (ref.split(",")[0], "ספרי המחשבה והחסידות", "chassidus_acharonim", "classic_chassidus", "ספרי חסידות")
+            return (
+                ref.split(",")[0],
+                "ספרי המחשבה והחסידות",
+                "chassidus_acharonim",
+                "classic_chassidus",
+                "ספרי חסידות",
+            )
 
         # Local in-memory store for ranking: ref -> (he_ref, cat, he_text, norm_tok_seq, norm_tok_counter)
         cand_pool: dict[str, tuple[str, str, str, list[str], Counter[str]]] = {}

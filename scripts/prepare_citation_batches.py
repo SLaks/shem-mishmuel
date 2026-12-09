@@ -16,7 +16,6 @@ Features:
 from __future__ import annotations
 
 import argparse
-from contextlib import ExitStack
 import json
 import re
 import sys
@@ -174,170 +173,171 @@ def main() -> int:
             if t.get("section_id")
         }
 
-    with ExitStack() as stack:
-        conn = stack.enter_context(open_sqlite(DB_PATH, readonly=True))
+    with open_sqlite(DB_PATH, readonly=True) as conn:
         db_texts = dict(conn.execute("SELECT sefaria_ref, he_text FROM segments").fetchall())
 
-    # Iterate shards in canonical ToC order so batches follow book structure
-    toc = json.loads(TOC_PATH.read_text(encoding="utf-8"))
-    ordered_mids: list[tuple[str, Path]] = []
-    for vol in toc.get("volumes", []):
-        for sec in vol.get("sections", []):
-            sec_id = (sec.get("section_id") or "").lower()
-            if target_secs is not None and sec_id not in target_secs:
-                continue
-            for yr in sec.get("years", []):
-                for entry in yr.get("maamarim", []):
-                    if target_mids is not None and entry["maamar_id"] not in target_mids:
+        # Iterate shards in canonical ToC order so batches follow book structure
+        toc = json.loads(TOC_PATH.read_text(encoding="utf-8"))
+        ordered_mids: list[tuple[str, Path]] = []
+        for vol in toc.get("volumes", []):
+            for sec in vol.get("sections", []):
+                sec_id = (sec.get("section_id") or "").lower()
+                if target_secs is not None and sec_id not in target_secs:
+                    continue
+                for yr in sec.get("years", []):
+                    for entry in yr.get("maamarim", []):
+                        if target_mids is not None and entry["maamar_id"] not in target_mids:
+                            continue
+                        ordered_mids.append((entry["maamar_id"], ROOT / entry["shard_path"]))
+
+        tokens_index: dict[str, dict[str, Any]] = {}
+        batch_items: list[dict[str, Any]] = []
+
+        stats = {
+            "maamarim": 0,
+            "body_segs": 0,
+            "skipped_headers": 0,
+            "long_segs": 0,
+            "kept_vag": 0,
+            "existing_ok": 0,
+            "existing_suspect": 0,
+            "fts_hints": 0,
+        }
+
+        for idx_m, (mid, spath) in enumerate(ordered_mids, 1):
+            doc = json.loads(spath.read_text(encoding="utf-8"))
+            gate(
+                doc["maamar_id"] == mid,
+                "prepare_citation_batches",
+                "maamar_id_mismatch",
+                f"{spath}: {doc.get('maamar_id')} != {mid}",
+            )
+            stats["maamarim"] += 1
+
+            cits_by_seg: dict[int, list[dict[str, Any]]] = {}
+            for cit in doc.get("citations", []):
+                cits_by_seg.setdefault(cit["seg_index"], []).append(cit)
+
+            seg_payloads: list[dict[str, Any]] = []
+            tokens_index[mid] = {"shard_path": str(spath.relative_to(ROOT)).replace("\\", "/"), "segments": {}}
+
+            for seg in doc["segments"]:
+                s_idx = seg["seg_index"]
+                raw = seg["source_raw"]
+                seg_cits = cits_by_seg.get(s_idx, [])
+
+                if seg["discourse_role"] == "year_header" and len(raw) < 40:
+                    gate(
+                        len(seg_cits) == 0,
+                        "prepare_citation_batches",
+                        "header_citation",
+                        f"Unexpected citation on short year_header {mid}:{s_idx}",
+                    )
+                    stats["skipped_headers"] += 1
+                    continue
+
+                stats["body_segs"] += 1
+                tokens = czm.tokenize_raw(raw)
+                zones = czm.partition_citation_zones(raw, tokens)
+                w_cnt = len(tokens)
+                is_long = w_cnt >= LONG_SEG_MIN_WORDS
+                if is_long:
+                    stats["long_segs"] += 1
+
+                split_hints = propose_paragraph_splits(raw, tokens, zones, LONG_SEG_MIN_WORDS) if is_long else []
+                step_str = (seg.get("step_he") or "").strip()
+
+                tokens_index[mid]["segments"][str(s_idx)] = {
+                    "tokens": tokens,
+                    "split_hints": split_hints,
+                    "rashei_tevos": [[rt["char_start"], rt["char_end"]] for rt in seg.get("rashei_tevos", [])],
+                    "zones": zones,
+                }
+
+                vag_list: list[list[Any]] = []
+                hints_list: list[list[Any]] = []
+                seen_hint_keys: set[tuple[int, int, str]] = set()
+
+                for c in seg_cits:
+                    anc = c["source_anchor"]
+                    w0, w1 = char_span_to_word_range(tokens, anc["char_start"], anc["char_end"])
+                    if c["citation_id"].startswith("cit-vag-"):
+                        vag_list.append([w0, w1, c["sefaria_ref"]])
+                        stats["kept_vag"] += 1
                         continue
-                    ordered_mids.append((entry["maamar_id"], ROOT / entry["shard_path"]))
 
-    tokens_index: dict[str, dict[str, Any]] = {}
-    batch_items: list[dict[str, Any]] = []
+                    sref = c["sefaria_ref"]
+                    tgt_txt = db_texts.get(sref, c.get("canonical_excerpt_he", ""))
+                    ov = (
+                        czm.asymmetric_word_overlap(anc["exact_text"], tgt_txt)
+                        if not sref.startswith("External:")
+                        else 1.0
+                    )
+                    # Find overlapping zones
+                    z_hits = [z for z in zones if z["end_w"] >= w0 and z["start_w"] <= w1]
+                    z_ok = (
+                        any(czm.compatible_zone_for_ref(z, sref, ov) for z in z_hits)
+                        if not sref.startswith("External:")
+                        else True
+                    )
+                    trunc = is_truncated_trailing(anc["exact_text"])
 
-    stats = {
-        "maamarim": 0,
-        "body_segs": 0,
-        "skipped_headers": 0,
-        "long_segs": 0,
-        "kept_vag": 0,
-        "existing_ok": 0,
-        "existing_suspect": 0,
-        "fts_hints": 0,
-    }
+                    if not z_ok or (
+                        not sref.startswith("External:") and ov < 0.35 and c.get("citation_mode") == "direct_quote"
+                    ):
+                        tag = "suspect_crosswired"
+                        stats["existing_suspect"] += 1
+                    elif trunc:
+                        tag = "suspect_truncated"
+                        stats["existing_suspect"] += 1
+                    else:
+                        tag = "ok_hint"
+                        stats["existing_ok"] += 1
 
-    for idx_m, (mid, spath) in enumerate(ordered_mids, 1):
-        doc = json.loads(spath.read_text(encoding="utf-8"))
-        gate(
-            doc["maamar_id"] == mid,
-            "prepare_citation_batches",
-            "maamar_id_mismatch",
-            f"{spath}: {doc.get('maamar_id')} != {mid}",
-        )
-        stats["maamarim"] += 1
+                    hk = (w0, w1, sref)
+                    if hk not in seen_hint_keys:
+                        seen_hint_keys.add(hk)
+                        hints_list.append([w0, w1, sref, ov, tag])
 
-        cits_by_seg: dict[int, list[dict[str, Any]]] = {}
-        for cit in doc.get("citations", []):
-            cits_by_seg.setdefault(cit["seg_index"], []).append(cit)
-
-        seg_payloads: list[dict[str, Any]] = []
-        tokens_index[mid] = {"shard_path": str(spath.relative_to(ROOT)).replace("\\", "/"), "segments": {}}
-
-        for seg in doc["segments"]:
-            s_idx = seg["seg_index"]
-            raw = seg["source_raw"]
-            seg_cits = cits_by_seg.get(s_idx, [])
-
-            if seg["discourse_role"] == "year_header" and len(raw) < 40:
-                gate(
-                    len(seg_cits) == 0,
-                    "prepare_citation_batches",
-                    "header_citation",
-                    f"Unexpected citation on short year_header {mid}:{s_idx}",
-                )
-                stats["skipped_headers"] += 1
-                continue
-
-            stats["body_segs"] += 1
-            tokens = czm.tokenize_raw(raw)
-            zones = czm.partition_citation_zones(raw, tokens)
-            w_cnt = len(tokens)
-            is_long = w_cnt >= LONG_SEG_MIN_WORDS
-            if is_long:
-                stats["long_segs"] += 1
-
-            split_hints = propose_paragraph_splits(raw, tokens, zones, LONG_SEG_MIN_WORDS) if is_long else []
-            step_str = (seg.get("step_he") or "").strip()
-
-            tokens_index[mid]["segments"][str(s_idx)] = {
-                "tokens": tokens,
-                "split_hints": split_hints,
-                "rashei_tevos": [[rt["char_start"], rt["char_end"]] for rt in seg.get("rashei_tevos", [])],
-                "zones": zones,
-            }
-
-            vag_list: list[list[Any]] = []
-            hints_list: list[list[Any]] = []
-            seen_hint_keys: set[tuple[int, int, str]] = set()
-
-            for c in seg_cits:
-                anc = c["source_anchor"]
-                w0, w1 = char_span_to_word_range(tokens, anc["char_start"], anc["char_end"])
-                if c["citation_id"].startswith("cit-vag-"):
-                    vag_list.append([w0, w1, c["sefaria_ref"]])
-                    stats["kept_vag"] += 1
-                    continue
-
-                sref = c["sefaria_ref"]
-                tgt_txt = db_texts.get(sref, c.get("canonical_excerpt_he", ""))
-                ov = (
-                    czm.asymmetric_word_overlap(anc["exact_text"], tgt_txt) if not sref.startswith("External:") else 1.0
-                )
-                # Find overlapping zones
-                z_hits = [z for z in zones if z["end_w"] >= w0 and z["start_w"] <= w1]
-                z_ok = (
-                    any(czm.compatible_zone_for_ref(z, sref, ov) for z in z_hits)
-                    if not sref.startswith("External:")
-                    else True
-                )
-                trunc = is_truncated_trailing(anc["exact_text"])
-
-                if not z_ok or (
-                    not sref.startswith("External:") and ov < 0.35 and c.get("citation_mode") == "direct_quote"
-                ):
-                    tag = "suspect_crosswired"
-                    stats["existing_suspect"] += 1
-                elif trunc:
-                    tag = "suspect_truncated"
-                    stats["existing_suspect"] += 1
-                else:
-                    tag = "ok_hint"
-                    stats["existing_ok"] += 1
-
-                hk = (w0, w1, sref)
-                if hk not in seen_hint_keys:
+                # Add deterministic FTS5 zone-constrained hints (skipping External & already-covered exact refs)
+                existing_srefs = {c["sefaria_ref"] for c in seg_cits}
+                fts_hits = czm.scan_fts_candidates_in_segment(conn, raw, zones, tokens)
+                for fh in fts_hits:
+                    if fh["sefaria_ref"] in existing_srefs:
+                        continue
+                    fw0, fw1 = fh["w"]
+                    hk = (fw0, fw1, fh["sefaria_ref"])
+                    if hk in seen_hint_keys:
+                        continue
                     seen_hint_keys.add(hk)
-                    hints_list.append([w0, w1, sref, ov, tag])
+                    hints_list.append([fw0, fw1, fh["sefaria_ref"], fh["overlap"], "fts_tanach_chazal"])
+                    stats["fts_hints"] += 1
 
-            # Add deterministic FTS5 zone-constrained hints (skipping External & already-covered exact refs)
-            existing_srefs = {c["sefaria_ref"] for c in seg_cits}
-            fts_hits = czm.scan_fts_candidates_in_segment(conn, raw, zones, tokens)
-            for fh in fts_hits:
-                if fh["sefaria_ref"] in existing_srefs:
-                    continue
-                fw0, fw1 = fh["w"]
-                hk = (fw0, fw1, fh["sefaria_ref"])
-                if hk in seen_hint_keys:
-                    continue
-                seen_hint_keys.add(hk)
-                hints_list.append([fw0, fw1, fh["sefaria_ref"], fh["overlap"], "fts_tanach_chazal"])
-                stats["fts_hints"] += 1
+                hints_list.sort(key=lambda x: (x[0], x[1], x[2]))
 
-            hints_list.sort(key=lambda x: (x[0], x[1], x[2]))
+                seg_obj: dict[str, Any] = {
+                    "s": s_idx,
+                    "wc": w_cnt,
+                    "w": " ".join(f"{t['w']}:{t['raw']}" for t in tokens),
+                    "vag": vag_list,
+                    "hints": hints_list,
+                    "is_long": is_long,
+                }
+                if split_hints:
+                    seg_obj["split_hints"] = split_hints
+                if step_str:
+                    seg_obj["step_hint"] = step_str
+                seg_payloads.append(seg_obj)
 
-            seg_obj: dict[str, Any] = {
-                "s": s_idx,
-                "wc": w_cnt,
-                "w": " ".join(f"{t['w']}:{t['raw']}" for t in tokens),
-                "vag": vag_list,
-                "hints": hints_list,
-                "is_long": is_long,
-            }
-            if split_hints:
-                seg_obj["split_hints"] = split_hints
-            if step_str:
-                seg_obj["step_hint"] = step_str
-            seg_payloads.append(seg_obj)
-
-        batch_items.append(
-            {
-                "id": mid,
-                "oa": doc["mavo"]["opening_anchor"]["sefaria_ref"],
-                "segs": seg_payloads,
-            }
-        )
-        if idx_m % 24 == 0 or idx_m == len(ordered_mids):
-            print(f"  Scanned {idx_m}/{len(ordered_mids)} maamarim ({time.time() - t0:.1f}s)...")
+            batch_items.append(
+                {
+                    "id": mid,
+                    "oa": doc["mavo"]["opening_anchor"]["sefaria_ref"],
+                    "segs": seg_payloads,
+                }
+            )
+            if idx_m % 24 == 0 or idx_m == len(ordered_mids):
+                print(f"  Scanned {idx_m}/{len(ordered_mids)} maamarim ({time.time() - t0:.1f}s)...")
 
     # Save segment_tokens_index.json
     atomic_write_json(tokens_index_path, tokens_index, indent=None)

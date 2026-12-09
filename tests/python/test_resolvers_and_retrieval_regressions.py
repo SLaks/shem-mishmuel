@@ -13,6 +13,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from typing import Any
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -998,6 +999,280 @@ class TestClusteringBatchingAndRequiredRunDir(unittest.TestCase):
         self.assertEqual(m1, m1_again)
         self.assertEqual(m2, m2_again)
         self.assertEqual(loaded_names, [cfg_a.model_name, cfg_b.model_name])
+
+    def test_merge_vague_citations_preserves_prior_vague_citations_and_handles_empty_blind(self) -> None:
+        import merge_vague_citations as mvc
+        from smlib.io import atomic_write_json, open_sqlite
+
+        def _make_vague_shard(mid: str, sec_id: str, segs: list[tuple[int, str]], cits: list[dict[str, Any]]) -> dict:
+            return {
+                "schema_version": "2.0.0",
+                "maamar_id": mid,
+                "volume_id": "moadim" if sec_id == "chanukah" else "bereishis",
+                "section_id": sec_id,
+                "sequence_in_year": 1,
+                "year": {
+                    "hebrew": 'תרע"ט',
+                    "numeric": 5679,
+                    "historical_era": "pre_wwi_sochatchov",
+                    "era_label_he": "ס",
+                },
+                "occasion": {"tags": ["chanukah"], "label_he": "חנוכה"},
+                "title": {"header_he": f"כותרת {mid}", "dibur_hamatchil_he": "ד״ה"},
+                "provenance": {"sefaria_ref": f"Shem MiShmuel, {sec_id} 1", "sefaria_url": "https://www.sefaria.org/x"},
+                "mavo": {
+                    "summary_he": "סיכום לדוגמה",
+                    "opening_anchor": {
+                        "sefaria_ref": "Genesis 1:1",
+                        "display_ref_he": "בראשית א׳:א׳",
+                        "sefaria_url": "https://www.sefaria.org/Genesis.1.1",
+                    },
+                    "kushyos": [],
+                    "core_yesod": {"statement_he": "יסוד", "intellectual_roots": []},
+                    "avodah_takeaway_he": "עבודה",
+                },
+                "segments": [
+                    {
+                        "seg_index": si,
+                        "discourse_role": "yesod",
+                        "sefaria_segment_ref": f"Shem MiShmuel, {sec_id} 1:{si}",
+                        "source_raw": raw,
+                        "source_nikud": raw,
+                        "step_he": f"שלב {si}",
+                    }
+                    for si, raw in segs
+                ],
+                "citations": cits,
+                "parallels": [],
+                "theme_memberships": [],
+            }
+
+        with tempfile.TemporaryDirectory() as td:
+            troot = Path(td)
+            data_dir = troot / "data"
+            shards_dir = data_dir / "maamarim"
+            audits_dir = data_dir / "audits"
+            audits_dir.mkdir(parents=True, exist_ok=True)
+            db_path = troot / "sefaria.sqlite"
+            learning_path = troot / "pipeline_learning.json"
+
+            with open_sqlite(db_path) as con:
+                con.execute(
+                    "CREATE TABLE segments (sefaria_ref TEXT PRIMARY KEY, sefaria_url TEXT, book_he TEXT, author_he TEXT, category TEXT, intellectual_stream TEXT, stream_label_he TEXT, he_text TEXT, he_consonants TEXT, word_count INTEGER, he_ref TEXT DEFAULT '')"
+                )
+                con.execute("CREATE TABLE seg_he_refs (sefaria_ref TEXT PRIMARY KEY, he_ref TEXT NOT NULL)")
+                con.execute(
+                    "INSERT INTO segments VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                    (
+                        "Zohar 1:16a:1",
+                        "https://www.sefaria.org/Zohar.1.16a.1",
+                        "זוהר",
+                        "זוהר",
+                        "zohar_kabbalah",
+                        "kabbalah_rishonim",
+                        "זוהר וקבלה",
+                        "דהאי מאן דנפיק מחשוכא לנהורא לא מצי למיחזי נהורא סגיאה בבת אחת",
+                        "דהאי מאן דנפיק מחשוכא לנהורא לא מצי למיחזי נהורא סגיאה בבת אחת",
+                        13,
+                        "זוהר א׳:ט״ז א׳",
+                    ),
+                )
+                con.commit()
+
+            old_cit_a = {
+                "citation_id": "cit-vag-chanukah-5679-03-01-001",
+                "seg_index": 1,
+                "source_anchor": {"char_start": 0, "char_end": 12, "exact_text": "כידוע בספרים"},
+                "category": "zohar_kabbalah",
+                "citation_mode": "paraphrase",
+                "usage_role": "supporting_proof",
+                "display_ref_he": "זוהר א׳",
+                "sefaria_ref": "Zohar 1:16a:1",
+                "sefaria_url": "https://www.sefaria.org/Zohar.1.16a.1",
+                "canonical_excerpt_he": "דהאי מאן",
+                "attribution_note_he": "מקור קודם",
+                "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": True},
+                "verification": {
+                    "status": "verified_paraphrase",
+                    "method": "context_free_verifier_agent",
+                    "confidence": 0.92,
+                    "audit_id": "aud-cit-vag-chanukah-5679-03-01-001",
+                },
+            }
+            old_cit_b = {
+                **old_cit_a,
+                "citation_id": "cit-vag-miketz-5673-01-01-002",
+                "verification": {
+                    **old_cit_a["verification"],
+                    "audit_id": "aud-cit-vag-miketz-5673-01-01-002",
+                },
+            }
+
+            raw_seg2 = 'כמשל הזוה"ק במק"א שהיוצא ממקום חושך אי אפשר להאיר עליו אור גדול בפעם אחת'
+            shard_a_path = shards_dir / "chanukah" / "chanukah-5679-03.json"
+            shard_b_path = shards_dir / "miketz" / "miketz-5673-01.json"
+            atomic_write_json(
+                shard_a_path,
+                _make_vague_shard(
+                    "chanukah-5679-03",
+                    "chanukah",
+                    [(1, "כידוע בספרים ענין האור"), (2, raw_seg2)],
+                    [old_cit_a],
+                ),
+            )
+            atomic_write_json(
+                shard_b_path,
+                _make_vague_shard(
+                    "miketz-5673-01",
+                    "miketz",
+                    [(1, "כידוע בספרים ענין הנס")],
+                    [old_cit_b],
+                ),
+            )
+
+            # Case 1: Filtered run with 1 sefaria_match + 1 canary decoy; target_maamar_ids lists BOTH shards!
+            run1 = troot / "run_match"
+            (run1 / "vague_authored").mkdir(parents=True)
+            (run1 / "vague_blind_verdicts").mkdir(parents=True)
+            vid_new = "vag-chanukah-5679-03-02-017"
+            atomic_write_json(
+                run1 / "vague_refs_inventory.json",
+                {
+                    "target_maamar_ids": ["chanukah-5679-03", "miketz-5673-01"],
+                    "items": [
+                        {
+                            "vague_id": vid_new,
+                            "maamar_id": "chanukah-5679-03",
+                            "seg_index": 2,
+                            "source_anchor": {"char_start": 0, "char_end": len(raw_seg2), "exact_text": raw_seg2},
+                        }
+                    ],
+                },
+            )
+            atomic_write_json(
+                run1 / "vague_authored" / "vauthored_01.json",
+                [
+                    {
+                        "vague_id": vid_new,
+                        "resolution": "sefaria_match",
+                        "selected_sefaria_ref": "Zohar 1:16a:1",
+                        "attribution_note_he": "משל היוצא ממקום חושך מובא בזוהר הקדוש",
+                    }
+                ],
+            )
+            atomic_write_json(
+                run1 / "vague_blind_key.json",
+                {
+                    "blind_items_meta": {
+                        "vb-001": {
+                            "vague_id": vid_new,
+                            "is_canary": False,
+                            "maamar_id": "chanukah-5679-03",
+                            "seg_index": 2,
+                            "shem_mishmuel_ref": "Shem MiShmuel, chanukah 1:2",
+                            "candidate_sefaria_ref": "Zohar 1:16a:1",
+                            "ngram_overlap": 0.5,
+                            "payload_hash": "h1",
+                        },
+                        "vb-002": {
+                            "vague_id": "canary-vag-01",
+                            "is_canary": True,
+                            "maamar_id": "chanukah-5679-03",
+                            "seg_index": 2,
+                            "shem_mishmuel_ref": "Shem MiShmuel, chanukah 1:2",
+                            "candidate_sefaria_ref": "Genesis 1:1",
+                            "ngram_overlap": 0.0,
+                            "payload_hash": "h2",
+                        },
+                    }
+                },
+            )
+            atomic_write_json(
+                run1 / "vague_blind_verdicts" / "verdicts_01.json",
+                {
+                    "verdicts": [
+                        {
+                            "blind_id": "vb-001",
+                            "independent_source_claim_he": "היוצא מחושך אינו יכול לקבל אור גדול בבת אחת",
+                            "independent_target_claim_he": "היוצא מחושך לאור אינו יכול לראות אור גדול בבת אחת",
+                            "verdict": "accepted",
+                        },
+                        {
+                            "blind_id": "vb-002",
+                            "independent_source_claim_he": "היוצא מחושך אינו יכול לקבל אור גדול בבת אחת",
+                            "independent_target_claim_he": "הכתוב מספר על בריאת השמים והארץ בראשית",
+                            "verdict": "rejected",
+                        },
+                    ]
+                },
+            )
+
+            def _fake_commit(**kwargs: Any) -> dict[str, Any]:
+                for sp, doc in kwargs["changed_shard_writes"]:
+                    atomic_write_json(sp, doc)
+                return {"counts": {"deterministic": 0, "blind_agent": 1, "unconfirmed_marked": 0}}
+
+            with (
+                mock.patch.object(mvc, "DATA_DIR", data_dir),
+                mock.patch.object(mvc, "SHARDS_DIR", shards_dir),
+                mock.patch.object(mvc, "AUDITS_DIR", audits_dir),
+                mock.patch.object(mvc, "SQLITE_PATH", db_path),
+                mock.patch.object(mvc, "DEFAULT_LEARNING_PATH", learning_path),
+                mock.patch.object(mvc, "load_audits_doc", return_value={"audits": []}),
+                mock.patch.object(mvc, "rebuild_and_commit_corpus_indexes", side_effect=_fake_commit),
+                mock.patch.object(mvc.ch, "annotate_shard_citations", return_value=0),
+                mock.patch.object(mvc.slr, "SourceLicenseResolver", return_value=mock.MagicMock()),
+                mock.patch.object(mvc.slr, "enrich_shard_licenses", return_value=False),
+                mock.patch.object(sys, "argv", ["merge_vague_citations.py", "--run-dir", str(run1)]),
+            ):
+                rc1 = mvc.main()
+            self.assertEqual(rc1, 0)
+
+            a_cits = {c["citation_id"] for c in json.loads(shard_a_path.read_text(encoding="utf-8"))["citations"]}
+            b_cits = {c["citation_id"] for c in json.loads(shard_b_path.read_text(encoding="utf-8"))["citations"]}
+            self.assertEqual(a_cits, {"cit-vag-chanukah-5679-03-01-001", f"cit-{vid_new}"})
+            self.assertEqual(b_cits, {"cit-vag-miketz-5673-01-01-002"})
+
+            # Case 2: All authored items unresolved -> 0 blind batches / 0 canaries still succeeds cleanly
+            run2 = troot / "run_empty_blind"
+            (run2 / "vague_authored").mkdir(parents=True)
+            (run2 / "vague_blind_verdicts").mkdir(parents=True)
+            atomic_write_json(
+                run2 / "vague_refs_inventory.json",
+                {
+                    "target_maamar_ids": ["chanukah-5679-03", "miketz-5673-01"],
+                    "items": [
+                        {
+                            "vague_id": vid_new,
+                            "maamar_id": "chanukah-5679-03",
+                            "seg_index": 2,
+                            "source_anchor": {"char_start": 0, "char_end": len(raw_seg2), "exact_text": raw_seg2},
+                        }
+                    ],
+                },
+            )
+            atomic_write_json(
+                run2 / "vague_authored" / "vauthored_01.json",
+                [{"vague_id": vid_new, "resolution": "unresolved", "attribution_note_he": "לא נמצא מקור"}],
+            )
+            atomic_write_json(run2 / "vague_blind_key.json", {"blind_items_meta": {}})
+            with (
+                mock.patch.object(mvc, "DATA_DIR", data_dir),
+                mock.patch.object(mvc, "SHARDS_DIR", shards_dir),
+                mock.patch.object(mvc, "AUDITS_DIR", audits_dir),
+                mock.patch.object(mvc, "SQLITE_PATH", db_path),
+                mock.patch.object(mvc, "DEFAULT_LEARNING_PATH", learning_path),
+                mock.patch.object(mvc, "load_audits_doc", return_value={"audits": []}),
+                mock.patch.object(mvc, "rebuild_and_commit_corpus_indexes", side_effect=_fake_commit),
+                mock.patch.object(mvc.ch, "annotate_shard_citations", return_value=0),
+                mock.patch.object(mvc.slr, "SourceLicenseResolver", return_value=mock.MagicMock()),
+                mock.patch.object(mvc.slr, "enrich_shard_licenses", return_value=False),
+                mock.patch.object(sys, "argv", ["merge_vague_citations.py", "--run-dir", str(run2)]),
+            ):
+                rc2 = mvc.main()
+            self.assertEqual(rc2, 0)
+            b_cits_after = {c["citation_id"] for c in json.loads(shard_b_path.read_text(encoding="utf-8"))["citations"]}
+            self.assertEqual(b_cits_after, {"cit-vag-miketz-5673-01-01-002"})
 
 
 if __name__ == "__main__":

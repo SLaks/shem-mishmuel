@@ -17,7 +17,6 @@ Decouples online fetching (`--fetch`, BypassSandbox=true) from offline SQLite in
 from __future__ import annotations
 
 import argparse
-from contextlib import ExitStack
 import hashlib
 import json
 import re
@@ -177,133 +176,138 @@ def index_gap_works() -> dict[str, int]:
     if not DB_PATH.exists():
         raise FileNotFoundError(f"Missing SQLite database at {DB_PATH}")
     reg = get_works_registry()
-    with ExitStack() as stack:
-        con = stack.enter_context(open_sqlite(DB_PATH))
+    with open_sqlite(DB_PATH) as con:
         con.execute("PRAGMA journal_mode=WAL")
         con.execute("PRAGMA synchronous=NORMAL")
         esr.ensure_external_tables(con)
 
-    existing_refs = {r[0] for r in con.execute("SELECT ext_ref FROM external_segments").fetchall()}
-    existing_fts = {r[0] for r in con.execute("SELECT ext_ref FROM external_segments_fts").fetchall()}
-    existing_hashes: set[str] = {
-        hashlib.md5((r[0] or "")[:180].encode("utf-8")).hexdigest()[:12]
-        for r in con.execute("SELECT he_consonants FROM external_segments").fetchall()
-    }
+        existing_refs = {r[0] for r in con.execute("SELECT ext_ref FROM external_segments").fetchall()}
+        existing_fts = {r[0] for r in con.execute("SELECT ext_ref FROM external_segments_fts").fetchall()}
+        existing_hashes: set[str] = {
+            hashlib.md5((r[0] or "")[:180].encode("utf-8")).hexdigest()[:12]
+            for r in con.execute("SELECT he_consonants FROM external_segments").fetchall()
+        }
 
-    target_repo_paths = {rp: w for w, rp in reg.iter_otzaria_targets()}
-    seg_rows: list[tuple[Any, ...]] = []
-    fts_rows: list[tuple[str, str, str, str]] = []
-    skipped_homonyms = 0
-    skipped_dups = 0
+        target_repo_paths = {rp: w for w, rp in reg.iter_otzaria_targets()}
+        seg_rows: list[tuple[Any, ...]] = []
+        fts_rows: list[tuple[str, str, str, str]] = []
+        skipped_homonyms = 0
+        skipped_dups = 0
 
-    if esr.OTZARIA_DIR.exists():
-        for of in sorted(esr.OTZARIA_DIR.glob("*.json")):
-            try:
-                doc = json.loads(of.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError):
-                continue
-            if not isinstance(doc, dict):
-                continue
-            txt = str(doc.get("text") or "").strip()
-            title = str(doc.get("title") or "").strip()
-            rpath = str(doc.get("repo_path") or "").strip()
-            if not txt or not title:
-                continue
-
-            w_ent = target_repo_paths.get(rpath) if rpath else None
-            if w_ent is None and rpath:
-                w_ent = reg.lookup_external("otzaria", title, work_he=title, repo_path=rpath)
-            elif w_ent is None and not rpath:
-                w_ent = reg.lookup_external("otzaria", title, work_he=title)
-            if w_ent is not None and (w_ent.is_circular() or w_ent.is_post_1926_or_copyrighted()):
-                skipped_homonyms += 1
-                continue
-            # Reject known unverified Otzaria homonym downloads when repo_path isn't bound
-            if not rpath and any(h in title for h in ("יהודה הלוי", "סידור תורת אמת", "גן הבשמים")):
-                skipped_homonyms += 1
-                continue
-
-            clean_title = re.sub(r"[A-Za-z_\-]+", " ", title).strip() or title
-            work_he = w_ent.sefer_he if w_ent else clean_title
-            author_he = w_ent.author_he if (w_ent and w_ent.author_he) else clean_title
-            cat = w_ent.category if w_ent else "acharonim_chassidus"
-            url = str(doc.get("url") or "https://github.com/Otzaria/otzaria-library")
-
-            chunks = esr._chunk_external_text(txt)
-            for idx, ch in enumerate(chunks, 1):
-                ext_ref = f"Otzaria:{clean_title}#{idx}"
-                if ext_ref in existing_refs:
+        if esr.OTZARIA_DIR.exists():
+            for of in sorted(esr.OTZARIA_DIR.glob("*.json")):
+                try:
+                    doc = json.loads(of.read_text(encoding="utf-8"))
+                except (OSError, json.JSONDecodeError):
                     continue
-                cons = ftr.norm_consonants(ch)
-                if not cons or len(cons.split()) < 8:
+                if not isinstance(doc, dict):
                     continue
-                c_hash = hashlib.md5(cons[:180].encode("utf-8")).hexdigest()[:12]
-                if c_hash in existing_hashes:
-                    skipped_dups += 1
+                txt = str(doc.get("text") or "").strip()
+                title = str(doc.get("title") or "").strip()
+                rpath = str(doc.get("repo_path") or "").strip()
+                if not txt or not title:
                     continue
-                existing_refs.add(ext_ref)
-                existing_hashes.add(c_hash)
-                he_ref = f"{clean_title} (קטע {hrr.int_to_hebrew_gematria(idx)})" if len(chunks) > 1 else clean_title
-                seg_rows.append((ext_ref, "otzaria", url, work_he, author_he, cat, ch, cons, len(cons.split()), he_ref))
-                if ext_ref not in existing_fts:
-                    existing_fts.add(ext_ref)
-                    fts_rows.append((ext_ref, work_he, cons, ftr.make_4grams(cons)))
 
-    # Also ensure Wikisource & ChabadLibrary files downloaded during gap fill are indexed
-    for src_dir, prov, pref, def_url in (
-        (esr.WIKI_DIR, "wikisource_he", "Wikisource", "https://he.wikisource.org"),
-        (esr.CHABADLIB_DIR, "chabadlibrary", "ChabadLibrary", "https://chabadlibrary.org.il/"),
-    ):
-        if not src_dir.exists():
-            continue
-        for pf in sorted(src_dir.glob("*.json")):
-            try:
-                doc = json.loads(pf.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError):
-                continue
-            if not isinstance(doc, dict):
-                continue
-            txt = str(doc.get("text") or "").strip()
-            title = str(doc.get("title") or "").strip()
-            if not txt or not title:
-                continue
-            w_ent = reg.lookup_external(prov, title, work_he=title)
-            if w_ent is not None and (w_ent.is_circular() or w_ent.is_post_1926_or_copyrighted()):
-                continue
-            clean_title = re.sub(r"[A-Za-z_\-]+", " ", title).strip() or title
-            work_he = w_ent.sefer_he if w_ent else clean_title
-            author_he = w_ent.author_he if (w_ent and w_ent.author_he) else clean_title
-            cat = w_ent.category if w_ent else "acharonim_chassidus"
-            url = str(doc.get("url") or def_url)
-            chunks = esr._chunk_external_text(txt)
-            for idx, ch in enumerate(chunks, 1):
-                ext_ref = f"{pref}:{clean_title}#{idx}"
-                if ext_ref in existing_refs:
+                w_ent = target_repo_paths.get(rpath) if rpath else None
+                if w_ent is None and rpath:
+                    w_ent = reg.lookup_external("otzaria", title, work_he=title, repo_path=rpath)
+                elif w_ent is None and not rpath:
+                    w_ent = reg.lookup_external("otzaria", title, work_he=title)
+                if w_ent is not None and (w_ent.is_circular() or w_ent.is_post_1926_or_copyrighted()):
+                    skipped_homonyms += 1
                     continue
-                cons = ftr.norm_consonants(ch)
-                if not cons or len(cons.split()) < 8:
+                # Reject known unverified Otzaria homonym downloads when repo_path isn't bound
+                if not rpath and any(h in title for h in ("יהודה הלוי", "סידור תורת אמת", "גן הבשמים")):
+                    skipped_homonyms += 1
                     continue
-                existing_refs.add(ext_ref)
-                he_ref = f"{clean_title} (קטע {hrr.int_to_hebrew_gematria(idx)})" if len(chunks) > 1 else clean_title
-                seg_rows.append((ext_ref, prov, url, work_he, author_he, cat, ch, cons, len(cons.split()), he_ref))
-                if ext_ref not in existing_fts:
-                    existing_fts.add(ext_ref)
-                    fts_rows.append((ext_ref, work_he, cons, ftr.make_4grams(cons)))
 
-    if seg_rows:
-        con.executemany(
-            "INSERT OR IGNORE INTO external_segments (ext_ref, provider, source_url, work_he, author_he, category, he_text, he_consonants, word_count, he_ref) VALUES (?,?,?,?,?,?,?,?,?,?)",
-            seg_rows,
-        )
-    if fts_rows:
-        con.executemany(
-            "INSERT INTO external_segments_fts (ext_ref, work_he, he_consonants, shingles_4gram) VALUES (?,?,?,?)",
-            fts_rows,
-        )
-    con.commit()
+                clean_title = re.sub(r"[A-Za-z_\-]+", " ", title).strip() or title
+                work_he = w_ent.sefer_he if w_ent else clean_title
+                author_he = w_ent.author_he if (w_ent and w_ent.author_he) else clean_title
+                cat = w_ent.category if w_ent else "acharonim_chassidus"
+                url = str(doc.get("url") or "https://github.com/Otzaria/otzaria-library")
 
-    bec_stats = bec.build_all(con)
-    tot_ext = con.execute("SELECT COUNT(*) FROM external_segments").fetchone()[0]
+                chunks = esr._chunk_external_text(txt)
+                for idx, ch in enumerate(chunks, 1):
+                    ext_ref = f"Otzaria:{clean_title}#{idx}"
+                    if ext_ref in existing_refs:
+                        continue
+                    cons = ftr.norm_consonants(ch)
+                    if not cons or len(cons.split()) < 8:
+                        continue
+                    c_hash = hashlib.md5(cons[:180].encode("utf-8")).hexdigest()[:12]
+                    if c_hash in existing_hashes:
+                        skipped_dups += 1
+                        continue
+                    existing_refs.add(ext_ref)
+                    existing_hashes.add(c_hash)
+                    he_ref = (
+                        f"{clean_title} (קטע {hrr.int_to_hebrew_gematria(idx)})" if len(chunks) > 1 else clean_title
+                    )
+                    seg_rows.append(
+                        (ext_ref, "otzaria", url, work_he, author_he, cat, ch, cons, len(cons.split()), he_ref)
+                    )
+                    if ext_ref not in existing_fts:
+                        existing_fts.add(ext_ref)
+                        fts_rows.append((ext_ref, work_he, cons, ftr.make_4grams(cons)))
+
+        # Also ensure Wikisource & ChabadLibrary files downloaded during gap fill are indexed
+        for src_dir, prov, pref, def_url in (
+            (esr.WIKI_DIR, "wikisource_he", "Wikisource", "https://he.wikisource.org"),
+            (esr.CHABADLIB_DIR, "chabadlibrary", "ChabadLibrary", "https://chabadlibrary.org.il/"),
+        ):
+            if not src_dir.exists():
+                continue
+            for pf in sorted(src_dir.glob("*.json")):
+                try:
+                    doc = json.loads(pf.read_text(encoding="utf-8"))
+                except (OSError, json.JSONDecodeError):
+                    continue
+                if not isinstance(doc, dict):
+                    continue
+                txt = str(doc.get("text") or "").strip()
+                title = str(doc.get("title") or "").strip()
+                if not txt or not title:
+                    continue
+                w_ent = reg.lookup_external(prov, title, work_he=title)
+                if w_ent is not None and (w_ent.is_circular() or w_ent.is_post_1926_or_copyrighted()):
+                    continue
+                clean_title = re.sub(r"[A-Za-z_\-]+", " ", title).strip() or title
+                work_he = w_ent.sefer_he if w_ent else clean_title
+                author_he = w_ent.author_he if (w_ent and w_ent.author_he) else clean_title
+                cat = w_ent.category if w_ent else "acharonim_chassidus"
+                url = str(doc.get("url") or def_url)
+                chunks = esr._chunk_external_text(txt)
+                for idx, ch in enumerate(chunks, 1):
+                    ext_ref = f"{pref}:{clean_title}#{idx}"
+                    if ext_ref in existing_refs:
+                        continue
+                    cons = ftr.norm_consonants(ch)
+                    if not cons or len(cons.split()) < 8:
+                        continue
+                    existing_refs.add(ext_ref)
+                    he_ref = (
+                        f"{clean_title} (קטע {hrr.int_to_hebrew_gematria(idx)})" if len(chunks) > 1 else clean_title
+                    )
+                    seg_rows.append((ext_ref, prov, url, work_he, author_he, cat, ch, cons, len(cons.split()), he_ref))
+                    if ext_ref not in existing_fts:
+                        existing_fts.add(ext_ref)
+                        fts_rows.append((ext_ref, work_he, cons, ftr.make_4grams(cons)))
+
+        if seg_rows:
+            con.executemany(
+                "INSERT OR IGNORE INTO external_segments (ext_ref, provider, source_url, work_he, author_he, category, he_text, he_consonants, word_count, he_ref) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                seg_rows,
+            )
+        if fts_rows:
+            con.executemany(
+                "INSERT INTO external_segments_fts (ext_ref, work_he, he_consonants, shingles_4gram) VALUES (?,?,?,?)",
+                fts_rows,
+            )
+        con.commit()
+
+        bec_stats = bec.build_all(con)
+        tot_ext = con.execute("SELECT COUNT(*) FROM external_segments").fetchone()[0]
     print(
         f"[gap_fill index] added={len(seg_rows)} new external segments (total={tot_ext:,}, "
         f"skipped_dups={skipped_dups}, skipped_homonyms={skipped_homonyms}); "

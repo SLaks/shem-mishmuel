@@ -19,7 +19,6 @@ Plus `links/links0..17.csv` and `misc/topic_graph.csv` (+ topic-ref links when a
 from __future__ import annotations
 
 import argparse
-from contextlib import ExitStack
 import csv
 import hashlib
 import json
@@ -425,156 +424,155 @@ def index_export_phase(*, skip_links: bool = False) -> dict[str, Any]:
     """Index downloaded `Sefaria-Export` works, links CSVs, and topic files into `local_db/sefaria.sqlite`."""
     if not DB_PATH.exists():
         raise FileNotFoundError(f"Missing SQLite database at {DB_PATH}")
-    with ExitStack() as stack:
-        con = stack.enter_context(open_sqlite(DB_PATH))
+    with open_sqlite(DB_PATH) as con:
         con.execute("PRAGMA journal_mode=WAL")
         con.execute("PRAGMA synchronous=NORMAL")
         ftr.ensure_db_schema(con)
         ensure_topic_tables(con)
 
-    # First purge any polluted/blacklisted rows cleanly
-    ftr.purge_polluted_sefaria_rows(con)
-    existing_seg_refs = {r[0] for r in con.execute("SELECT sefaria_ref FROM segments")}
-    existing_fts_refs = {r[0] for r in con.execute("SELECT sefaria_ref FROM segments_fts")}
+        # First purge any polluted/blacklisted rows cleanly
+        ftr.purge_polluted_sefaria_rows(con)
+        existing_seg_refs = {r[0] for r in con.execute("SELECT sefaria_ref FROM segments")}
+        existing_fts_refs = {r[0] for r in con.execute("SELECT sefaria_ref FROM segments_fts")}
 
-    works_indexed = 0
-    segs_added = 0
-    if WORKS_DIR.exists():
-        work_files = sorted(WORKS_DIR.glob("*.json"))
-        for idx, wf in enumerate(work_files, 1):
-            try:
-                wrapper = json.loads(wf.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError):
-                continue
-            gcs_name = str(wrapper.get("gcs_name") or "")
-            merged = wrapper.get("merged") or wrapper
-            if not isinstance(merged, dict):
-                continue
-            title = str(merged.get("title") or "").strip()
-            he_title = str(merged.get("heTitle") or "").strip()
-            text_node = merged.get("text")
-            if not title or not text_node:
-                continue
-            if _is_excluded_export_work(gcs_name, title, he_title, merged):
-                continue
-            cats = merged.get("categories") or []
-            cat_hint = "/".join(str(c) for c in cats if c)
-            works_indexed += 1
-            for sref, href, txt in flatten_merged_text(text_node, title, he_title):
-                if _is_excluded_export_work(gcs_name, sref, he_title):
-                    continue
-                resolved_href = href
+        works_indexed = 0
+        segs_added = 0
+        if WORKS_DIR.exists():
+            work_files = sorted(WORKS_DIR.glob("*.json"))
+            for idx, wf in enumerate(work_files, 1):
                 try:
-                    # Only keep refs whose Hebrew display ref can be resolved cleanly
-                    if not resolved_href or resolved_href == he_title:
-                        resolved_href = hrr.resolve_hebrew_ref(sref, href or he_title, allow_book_fallback=True)
-                except Exception:
+                    wrapper = json.loads(wf.read_text(encoding="utf-8"))
+                except (OSError, json.JSONDecodeError):
                     continue
-                segs_added += epc.upsert_segment_row(
-                    con,
-                    existing_seg_refs,
-                    existing_fts_refs,
-                    sref,
-                    txt,
-                    he_ref=resolved_href or href or he_title,
-                    book_he_hint=he_title,
-                    cat_hint=cat_hint,
-                )
-            if idx % 20 == 0:
-                con.commit()
-                print(f"  [export index] {idx}/{len(work_files)} works processed (+{segs_added} segs)", flush=True)
-        con.commit()
+                gcs_name = str(wrapper.get("gcs_name") or "")
+                merged = wrapper.get("merged") or wrapper
+                if not isinstance(merged, dict):
+                    continue
+                title = str(merged.get("title") or "").strip()
+                he_title = str(merged.get("heTitle") or "").strip()
+                text_node = merged.get("text")
+                if not title or not text_node:
+                    continue
+                if _is_excluded_export_work(gcs_name, title, he_title, merged):
+                    continue
+                cats = merged.get("categories") or []
+                cat_hint = "/".join(str(c) for c in cats if c)
+                works_indexed += 1
+                for sref, href, txt in flatten_merged_text(text_node, title, he_title):
+                    if _is_excluded_export_work(gcs_name, sref, he_title):
+                        continue
+                    resolved_href = href
+                    try:
+                        # Only keep refs whose Hebrew display ref can be resolved cleanly
+                        if not resolved_href or resolved_href == he_title:
+                            resolved_href = hrr.resolve_hebrew_ref(sref, href or he_title, allow_book_fallback=True)
+                    except Exception:
+                        continue
+                    segs_added += epc.upsert_segment_row(
+                        con,
+                        existing_seg_refs,
+                        existing_fts_refs,
+                        sref,
+                        txt,
+                        he_ref=resolved_href or href or he_title,
+                        book_he_hint=he_title,
+                        cat_hint=cat_hint,
+                    )
+                if idx % 20 == 0:
+                    con.commit()
+                    print(f"  [export index] {idx}/{len(work_files)} works processed (+{segs_added} segs)", flush=True)
+            con.commit()
 
-    # Reclassify all segments using updated works_registry
-    reclass: list[tuple[str, str, str]] = []
-    for sref, old_st, bk_he, cat in con.execute(
-        "SELECT sefaria_ref, intellectual_stream, book_he, category FROM segments"
-    ):
-        nst, nlbl, _b, _a, _c = classify_stream(sref, bk_he, cat)
-        if nst != old_st:
-            reclass.append((nst, nlbl, sref))
-    if reclass:
-        con.executemany(
-            "UPDATE segments SET intellectual_stream = ?, stream_label_he = ? WHERE sefaria_ref = ?", reclass
-        )
-        con.commit()
-
-    # Topic graph & topic_refs from misc/
-    topic_edges = 0
-    topic_ref_cnt = 0
-    if MISC_DIR.exists():
-        tg_csv = MISC_DIR / "topic_graph.csv"
-        if tg_csv.exists():
-            batch_tg: list[tuple[str, str, str]] = []
-            with tg_csv.open("r", encoding="utf-8", errors="replace", newline="") as f:
-                reader = csv.reader(f)
-                _hdr = next(reader, None)
-                for row in reader:
-                    if len(row) >= 2 and row[0].strip() and row[1].strip():
-                        lt = row[2].strip() if len(row) >= 3 and row[2].strip() else "related-to"
-                        batch_tg.append((row[0].strip(), row[1].strip(), lt))
-            if batch_tg:
-                con.executemany(
-                    "INSERT OR IGNORE INTO topic_graph(from_topic, to_topic, link_type) VALUES (?, ?, ?)", batch_tg
-                )
-                topic_edges = len(batch_tg)
-        for tr_csv in sorted(MISC_DIR.glob("*topic*links*.csv")) + sorted(MISC_DIR.glob("*topic*refs*.csv")):
-            batch_tr: list[tuple[str, str]] = []
-            with tr_csv.open("r", encoding="utf-8", errors="replace", newline="") as f:
-                reader = csv.reader(f)
-                _hdr = next(reader, None)
-                for row in reader:
-                    if len(row) >= 2:
-                        slug, r = row[0].strip(), row[1].strip()
-                        if slug and r and r in existing_seg_refs:
-                            batch_tr.append((slug, r))
-            if batch_tr:
-                con.executemany("INSERT OR IGNORE INTO topic_refs(topic_slug, ref) VALUES (?, ?)", batch_tr)
-                topic_ref_cnt += len(batch_tr)
-        con.commit()
-
-    # Links CSV -> cocitations touching indexed classical segments
-    links_added = 0
-    if not skip_links and LINKS_DIR.exists():
-        reg = get_works_registry()
-        link_batch: list[tuple[str, str, str]] = []
-        for lcsv in sorted(LINKS_DIR.glob("links*.csv")):
-            with lcsv.open("r", encoding="utf-8", errors="replace", newline="") as f:
-                reader = csv.reader(f)
-                _hdr = next(reader, None)
-                for row in reader:
-                    if len(row) < 2:
-                        continue
-                    c1, c2 = row[0].strip(), row[1].strip()
-                    if not c1 or not c2 or c1 == c2:
-                        continue
-                    if c1 not in existing_seg_refs and c2 not in existing_seg_refs:
-                        continue
-                    if hrr.is_non_classical_ref(c1) or hrr.is_non_classical_ref(c2):
-                        continue
-                    if reg.is_post_1926_or_copyrighted(c1) or reg.is_post_1926_or_copyrighted(c2):
-                        continue
-                    conn_type = row[2].strip() if len(row) >= 3 and row[2].strip() else "reference"
-                    if c1 in existing_seg_refs:
-                        link_batch.append((c2, c1, conn_type))
-                    if c2 in existing_seg_refs:
-                        link_batch.append((c1, c2, conn_type))
-                    if len(link_batch) >= 25_000:
-                        con.executemany(
-                            "INSERT OR IGNORE INTO cocitations(anchor_ref, target_ref, category) VALUES (?, ?, ?)",
-                            link_batch,
-                        )
-                        links_added += len(link_batch)
-                        link_batch.clear()
-        if link_batch:
+        # Reclassify all segments using updated works_registry
+        reclass: list[tuple[str, str, str]] = []
+        for sref, old_st, bk_he, cat in con.execute(
+            "SELECT sefaria_ref, intellectual_stream, book_he, category FROM segments"
+        ):
+            nst, nlbl, _b, _a, _c = classify_stream(sref, bk_he, cat)
+            if nst != old_st:
+                reclass.append((nst, nlbl, sref))
+        if reclass:
             con.executemany(
-                "INSERT OR IGNORE INTO cocitations(anchor_ref, target_ref, category) VALUES (?, ?, ?)",
-                link_batch,
+                "UPDATE segments SET intellectual_stream = ?, stream_label_he = ? WHERE sefaria_ref = ?", reclass
             )
-            links_added += len(link_batch)
-        con.commit()
+            con.commit()
 
-    cov = compute_corpus_coverage(con)
+        # Topic graph & topic_refs from misc/
+        topic_edges = 0
+        topic_ref_cnt = 0
+        if MISC_DIR.exists():
+            tg_csv = MISC_DIR / "topic_graph.csv"
+            if tg_csv.exists():
+                batch_tg: list[tuple[str, str, str]] = []
+                with tg_csv.open("r", encoding="utf-8", errors="replace", newline="") as f:
+                    reader = csv.reader(f)
+                    _hdr = next(reader, None)
+                    for row in reader:
+                        if len(row) >= 2 and row[0].strip() and row[1].strip():
+                            lt = row[2].strip() if len(row) >= 3 and row[2].strip() else "related-to"
+                            batch_tg.append((row[0].strip(), row[1].strip(), lt))
+                if batch_tg:
+                    con.executemany(
+                        "INSERT OR IGNORE INTO topic_graph(from_topic, to_topic, link_type) VALUES (?, ?, ?)", batch_tg
+                    )
+                    topic_edges = len(batch_tg)
+            for tr_csv in sorted(MISC_DIR.glob("*topic*links*.csv")) + sorted(MISC_DIR.glob("*topic*refs*.csv")):
+                batch_tr: list[tuple[str, str]] = []
+                with tr_csv.open("r", encoding="utf-8", errors="replace", newline="") as f:
+                    reader = csv.reader(f)
+                    _hdr = next(reader, None)
+                    for row in reader:
+                        if len(row) >= 2:
+                            slug, r = row[0].strip(), row[1].strip()
+                            if slug and r and r in existing_seg_refs:
+                                batch_tr.append((slug, r))
+                if batch_tr:
+                    con.executemany("INSERT OR IGNORE INTO topic_refs(topic_slug, ref) VALUES (?, ?)", batch_tr)
+                    topic_ref_cnt += len(batch_tr)
+            con.commit()
+
+        # Links CSV -> cocitations touching indexed classical segments
+        links_added = 0
+        if not skip_links and LINKS_DIR.exists():
+            reg = get_works_registry()
+            link_batch: list[tuple[str, str, str]] = []
+            for lcsv in sorted(LINKS_DIR.glob("links*.csv")):
+                with lcsv.open("r", encoding="utf-8", errors="replace", newline="") as f:
+                    reader = csv.reader(f)
+                    _hdr = next(reader, None)
+                    for row in reader:
+                        if len(row) < 2:
+                            continue
+                        c1, c2 = row[0].strip(), row[1].strip()
+                        if not c1 or not c2 or c1 == c2:
+                            continue
+                        if c1 not in existing_seg_refs and c2 not in existing_seg_refs:
+                            continue
+                        if hrr.is_non_classical_ref(c1) or hrr.is_non_classical_ref(c2):
+                            continue
+                        if reg.is_post_1926_or_copyrighted(c1) or reg.is_post_1926_or_copyrighted(c2):
+                            continue
+                        conn_type = row[2].strip() if len(row) >= 3 and row[2].strip() else "reference"
+                        if c1 in existing_seg_refs:
+                            link_batch.append((c2, c1, conn_type))
+                        if c2 in existing_seg_refs:
+                            link_batch.append((c1, c2, conn_type))
+                        if len(link_batch) >= 25_000:
+                            con.executemany(
+                                "INSERT OR IGNORE INTO cocitations(anchor_ref, target_ref, category) VALUES (?, ?, ?)",
+                                link_batch,
+                            )
+                            links_added += len(link_batch)
+                            link_batch.clear()
+            if link_batch:
+                con.executemany(
+                    "INSERT OR IGNORE INTO cocitations(anchor_ref, target_ref, category) VALUES (?, ?, ?)",
+                    link_batch,
+                )
+                links_added += len(link_batch)
+            con.commit()
+
+        cov = compute_corpus_coverage(con)
     atomic_write_json(COVERAGE_PATH, cov)
     print(
         f"[Sefaria-Export index] works={works_indexed}, new_segs={segs_added}, "

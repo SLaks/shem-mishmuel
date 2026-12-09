@@ -556,286 +556,250 @@ def run_resolve_refs(
     with ExitStack() as stack:
         conn = stack.enter_context(_connect_existing_db(DB_PATH))
         db_rows = conn.execute("SELECT sefaria_ref, sefaria_url, category, he_text, he_ref FROM segments").fetchall()
-    db_by_ref = {r[0]: r for r in db_rows}
+        db_by_ref = {r[0]: r for r in db_rows}
 
-    # Index prefix -> subsegments (e.g. "Rashi on Shabbat 130a" -> ["Rashi on Shabbat 130a:12:1", ...])
-    # Also index space-separated Talmud/Tosafot indexing from earlier builds (`Ketubot 3b 1`)
-    sub_by_prefix: dict[str, list[str]] = {}
-    for sref in db_by_ref:
-        if ":" in sref:
-            base = sref.rsplit(":", 1)[0]
-            sub_by_prefix.setdefault(base, []).append(sref)
-            if ":" in base:
-                base2 = base.rsplit(":", 1)[0]
-                sub_by_prefix.setdefault(base2, []).append(sref)
-        parts_sp = sref.rsplit(" ", 1)
-        if len(parts_sp) == 2 and parts_sp[1].split(":")[0].isdigit():
-            sub_by_prefix.setdefault(parts_sp[0], []).append(sref)
+        # Index prefix -> subsegments (e.g. "Rashi on Shabbat 130a" -> ["Rashi on Shabbat 130a:12:1", ...])
+        # Also index space-separated Talmud/Tosafot indexing from earlier builds (`Ketubot 3b 1`)
+        sub_by_prefix: dict[str, list[str]] = {}
+        for sref in db_by_ref:
+            if ":" in sref:
+                base = sref.rsplit(":", 1)[0]
+                sub_by_prefix.setdefault(base, []).append(sref)
+                if ":" in base:
+                    base2 = base.rsplit(":", 1)[0]
+                    sub_by_prefix.setdefault(base2, []).append(sref)
+            parts_sp = sref.rsplit(" ", 1)
+            if len(parts_sp) == 2 and parts_sp[1].split(":")[0].isdigit():
+                sub_by_prefix.setdefault(parts_sp[0], []).append(sref)
 
-    def resolve_to_sqlite_row(req_sref: str, exact_text: str, cmode: str) -> tuple[str, tuple[Any, ...], float] | None:
-        cands_order = ref_aliases(req_sref)
-        m_info = map_res.get(req_sref)
-        if isinstance(m_info, dict) and m_info.get("canon_ref"):
-            cands_order.extend(ref_aliases(m_info["canon_ref"]))
+        def resolve_to_sqlite_row(
+            req_sref: str, exact_text: str, cmode: str
+        ) -> tuple[str, tuple[Any, ...], float] | None:
+            cands_order = ref_aliases(req_sref)
+            m_info = map_res.get(req_sref)
+            if isinstance(m_info, dict) and m_info.get("canon_ref"):
+                cands_order.extend(ref_aliases(m_info["canon_ref"]))
 
-        # Multi-verse span synthesis (e.g. Exodus 20:2-3 -> join Exodus 20:2..20:3 from SQLite)
-        for cr in list(dict.fromkeys(cands_order)):
-            m_rng = re.match(r"^(.+?\s+\d+):(\d+)-(\d+)$", cr)
-            if m_rng:
-                bk_ch, v1_s, v2_s = m_rng.group(1), m_rng.group(2), m_rng.group(3)
-                v1, v2 = int(v1_s), int(v2_s)
-                if 0 < (v2 - v1) <= 15:
-                    parts_rows = [db_by_ref.get(f"{bk_ch}:{vi}") for vi in range(v1, v2 + 1)]
-                    found_rows = [pr for pr in parts_rows if pr is not None]
-                    if len(found_rows) >= 2:
-                        joined_txt = " ".join(pr[3] for pr in found_rows)
-                        ov = czm.asymmetric_word_overlap(exact_text, joined_txt)
-                        base_row = found_rows[0]
-                        synth_row = (cr, base_row[1], base_row[2], joined_txt, "")
-                        return cr, synth_row, ov
+            # Multi-verse span synthesis (e.g. Exodus 20:2-3 -> join Exodus 20:2..20:3 from SQLite)
+            for cr in list(dict.fromkeys(cands_order)):
+                m_rng = re.match(r"^(.+?\s+\d+):(\d+)-(\d+)$", cr)
+                if m_rng:
+                    bk_ch, v1_s, v2_s = m_rng.group(1), m_rng.group(2), m_rng.group(3)
+                    v1, v2 = int(v1_s), int(v2_s)
+                    if 0 < (v2 - v1) <= 15:
+                        parts_rows = [db_by_ref.get(f"{bk_ch}:{vi}") for vi in range(v1, v2 + 1)]
+                        found_rows = [pr for pr in parts_rows if pr is not None]
+                        if len(found_rows) >= 2:
+                            joined_txt = " ".join(pr[3] for pr in found_rows)
+                            ov = czm.asymmetric_word_overlap(exact_text, joined_txt)
+                            base_row = found_rows[0]
+                            synth_row = (cr, base_row[1], base_row[2], joined_txt, "")
+                            return cr, synth_row, ov
 
-        best_sub: tuple[str, tuple[Any, ...], float] | None = None
-        best_from_parent = False
+            best_sub: tuple[str, tuple[Any, ...], float] | None = None
+            best_from_parent = False
 
-        for cr in list(dict.fromkeys(cands_order)):
-            if hrr.is_non_classical_ref(cr):
-                continue
-            subs = sub_by_prefix.get(cr)
-            from_parent_here = False
-            # Check parent segment prefix when numbered segment suffix (e.g. `:9`) wasn't exact in Sefaria
-            if not subs and cr not in db_by_ref and ":" in cr:
-                p1 = cr.rsplit(":", 1)[0]
-                subs = sub_by_prefix.get(p1)
-                if not subs and ":" in p1:
-                    subs = sub_by_prefix.get(p1.rsplit(":", 1)[0])
+            for cr in list(dict.fromkeys(cands_order)):
+                if hrr.is_non_classical_ref(cr):
+                    continue
+                subs = sub_by_prefix.get(cr)
+                from_parent_here = False
+                # Check parent segment prefix when numbered segment suffix (e.g. `:9`) wasn't exact in Sefaria
+                if not subs and cr not in db_by_ref and ":" in cr:
+                    p1 = cr.rsplit(":", 1)[0]
+                    subs = sub_by_prefix.get(p1)
+                    if not subs and ":" in p1:
+                        subs = sub_by_prefix.get(p1.rsplit(":", 1)[0])
+                    if subs:
+                        from_parent_here = True
                 if subs:
-                    from_parent_here = True
-            if subs:
-                for sr in subs:
-                    row = db_by_ref[sr]
+                    for sr in subs:
+                        row = db_by_ref[sr]
+                        ov = czm.asymmetric_word_overlap(exact_text, row[3])
+                        if best_sub is None or ov > best_sub[2]:
+                            best_sub = (sr, row, ov)
+                            best_from_parent = from_parent_here
+                if cr in db_by_ref:
+                    row = db_by_ref[cr]
                     ov = czm.asymmetric_word_overlap(exact_text, row[3])
-                    if best_sub is None or ov > best_sub[2]:
-                        best_sub = (sr, row, ov)
-                        best_from_parent = from_parent_here
-            if cr in db_by_ref:
-                row = db_by_ref[cr]
-                ov = czm.asymmetric_word_overlap(exact_text, row[3])
-                if best_sub is None or ov > best_sub[2] + 0.05:
-                    best_sub = (cr, row, ov)
-                    best_from_parent = False
+                    if best_sub is None or ov > best_sub[2] + 0.05:
+                        best_sub = (cr, row, ov)
+                        best_from_parent = False
 
-        if best_sub and best_sub[2] >= 0.35:
+            if best_sub and best_sub[2] >= 0.35:
+                return best_sub
+
+            # FTS5 off-by-one / sibling verse rescue for verbatim quotes
+            q_cons = czm.norm_cons(rtr.expand_unambiguous_acronyms_for_search(exact_text))
+            sig_words = [w for w in q_cons.split() if len(w) >= 2 and w not in czm.STOPWORDS_HE]
+            req_cat = hrr.citation_category_for_ref(req_sref)
+            if len(sig_words) >= 3:
+                fts_q = " ".join(f'"{w}"' for w in sig_words[:4])
+                try:
+                    fts_rows = conn.execute(
+                        """
+                        SELECT s.sefaria_ref
+                        FROM segments_fts f
+                        JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+                        WHERE f.he_consonants MATCH ?
+                          AND s.word_count <= 2500
+                          AND s.category != 'shem_mishmuel'
+                          AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%'
+                        LIMIT 250
+                        """,
+                        (fts_q,),
+                    ).fetchall()
+                except sqlite3.Error as e:
+                    # Malformed FTS5 query (odd token) or missing FTS table: skip the rescue, but count it.
+                    skips.add("fts_query_error", example=f"{req_sref}: {e}")
+                    fts_rows = []
+                fts_best = None
+                norm_anchor = czm.norm_cons(exact_text) if hasattr(czm, "norm_cons") else ""
+                for (fsr,) in fts_rows:
+                    if fsr in rejected_citation_refs:
+                        continue
+                    if norm_anchor and f"{norm_anchor}|{fsr}" in rejected_citation_pairs:
+                        continue
+                    if fsr not in db_by_ref or hrr.is_non_classical_ref(fsr) or str(fsr).startswith("Shem MiShmuel"):
+                        continue
+                    row = db_by_ref[fsr]
+                    if not row[3] or len(row[3]) > 20000:
+                        continue
+                    cand_cat = hrr.citation_category_for_ref(fsr, row[2])
+                    if cand_cat == "shem_mishmuel":
+                        continue
+                    if cand_cat in ("acharonim_chassidus", "chassidus_acharonim") and req_cat not in (
+                        "acharonim_chassidus",
+                        "chassidus_acharonim",
+                    ):
+                        continue
+                    ov = czm.asymmetric_word_overlap(exact_text, row[3])
+                    if ov >= 0.85:
+                        cat_p = czm.CLASSICAL_CAT_PRIORITY.get(cand_cat, 50)
+                        same_cat_bonus = 1 if (req_cat == "tanach" and cand_cat == "tanach") else 0
+                        cand_tuple = (same_cat_bonus, ov, -cat_p, fsr, row)
+                        if fts_best is None or cand_tuple > fts_best:
+                            fts_best = cand_tuple
+                if fts_best:
+                    return fts_best[3], fts_best[4], fts_best[1]
+
+            if best_sub and best_from_parent and best_sub[2] < 0.15:
+                return None
+
             return best_sub
 
-        # FTS5 off-by-one / sibling verse rescue for verbatim quotes
-        q_cons = czm.norm_cons(rtr.expand_unambiguous_acronyms_for_search(exact_text))
-        sig_words = [w for w in q_cons.split() if len(w) >= 2 and w not in czm.STOPWORDS_HE]
-        req_cat = hrr.citation_category_for_ref(req_sref)
-        if len(sig_words) >= 3:
-            fts_q = " ".join(f'"{w}"' for w in sig_words[:4])
+        def map_to_external_fallback(sref: str) -> tuple[str, str] | None:
+            """Convert genuine named classical, liturgical, or Vilna-Zohar refs absent from SQLite into clean Hebrew External refs."""
+            sr = (sref or "").strip().rstrip(".,;: ")
+            if not sr or hrr.is_non_classical_ref(sr):
+                return None
+
+            liturgy_map: list[tuple[str, str]] = [
+                ("Al HaNissim", "תפילת על הנסים"),
+                ("Ma'oz Tzur", "פיוט מעוז צור"),
+                ("Maoz Tzur", "פיוט מעוז צור"),
+                ("Hanerot Halalu", "נוסח הנרות הללו"),
+                ("Hallel", "תפילת הלל"),
+                ("Arami Oved Avi", "הגדה של פסח (אנוס על פי הדיבור)"),
+                ("Pesach Haggadah", "הגדה של פסח"),
+                ("Passover Haggadah", "הגדה של פסח"),
+                ("Lekha Dodi", "פיוט לכה דודי"),
+                ("Zemirot", "זמירות שבת"),
+                ("Musaf for Festivals", "תפילת מוסף למועדים"),
+                ("Musaf for Rosh Chodesh", "תפילת מוסף לראש חודש"),
+                ("Musaf", "תפילת מוסף לשבת"),
+                ("Brachot Achronot", "ברכת המזון (נוסח אשכנז)"),
+                ("Kedushat HaYom", "קידוש וברכת היום"),
+                ("Sanctity of the Day", "קידוש וברכת היום"),
+                ("Kiddush", "קידוש לשבת"),
+                ("Zikhronot", "זכרונות לראש השנה"),
+                ("Zichronot", "זכרונות לראש השנה"),
+                ("Tachanun", "תפילת תחנון"),
+                ("David", "ברכת את צמח דוד (תפילת שמונה עשרה)"),
+                ("Modim", "ברכת מודים (תפילת שמונה עשרה)"),
+                ("Thanksgiving", "ברכת מודים (תפילת שמונה עשרה)"),
+                ("Candle Lighting", "סדר הדלקת נר חנוכה"),
+                ("Machzor Rosh Hashanah", "מחזור ראש השנה"),
+                ("Siddur Sefard", "סידור נוסח ספרד"),
+                ("Siddur Ashkenaz", "סידור נוסח אשכנז"),
+            ]
+            if sr.startswith(
+                ("Siddur ", "Machzor ", "Pesach Haggadah", "Passover Haggadah", "Ma'oz Tzur", "Maoz Tzur")
+            ):
+                for needle, he_lbl in liturgy_map:
+                    if needle in sr:
+                        return he_lbl, "rishonim"
+
+            if sr.startswith("Sefer Mitzvot Gadol"):
+                return 'ספר מצוות גדול (סמ"ג), הלכות חנוכה', "rishonim"
+            if sr.startswith("Duties of the Heart"):
+                return "חובות הלבבות, שער יחוד המעשה ה׳", "rishonim"
+            m_z = re.match(r"^Zohar\s+(\d+):(\d+)([ab])$", sr)
+            if m_z:
+                v_h = hrr.int_to_hebrew_gematria(int(m_z.group(1)))
+                d_h = hrr.int_to_hebrew_gematria(int(m_z.group(2)))
+                a_h = "ע״א" if m_z.group(3) == "a" else "ע״ב"
+                return f"זוהר הקדוש ח״{v_h.rstrip('׳')} דף {d_h} {a_h}", "zohar_kabbalah"
+            if sr == "Zohar":
+                return "זוהר הקדוש", "zohar_kabbalah"
+
+            # Any other classical work resolvable via hebrew_ref_resolver with zero ASCII letters
             try:
-                fts_rows = conn.execute(
-                    """
-                    SELECT s.sefaria_ref
-                    FROM segments_fts f
-                    JOIN segments s ON s.sefaria_ref = f.sefaria_ref
-                    WHERE f.he_consonants MATCH ?
-                      AND s.word_count <= 2500
-                      AND s.category != 'shem_mishmuel'
-                      AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%'
-                    LIMIT 250
-                    """,
-                    (fts_q,),
-                ).fetchall()
-            except sqlite3.Error as e:
-                # Malformed FTS5 query (odd token) or missing FTS table: skip the rescue, but count it.
-                skips.add("fts_query_error", example=f"{req_sref}: {e}")
-                fts_rows = []
-            fts_best = None
-            norm_anchor = czm.norm_cons(exact_text) if hasattr(czm, "norm_cons") else ""
-            for (fsr,) in fts_rows:
-                if fsr in rejected_citation_refs:
-                    continue
-                if norm_anchor and f"{norm_anchor}|{fsr}" in rejected_citation_pairs:
-                    continue
-                if fsr not in db_by_ref or hrr.is_non_classical_ref(fsr) or str(fsr).startswith("Shem MiShmuel"):
-                    continue
-                row = db_by_ref[fsr]
-                if not row[3] or len(row[3]) > 20000:
-                    continue
-                cand_cat = hrr.citation_category_for_ref(fsr, row[2])
-                if cand_cat == "shem_mishmuel":
-                    continue
-                if cand_cat in ("acharonim_chassidus", "chassidus_acharonim") and req_cat not in (
-                    "acharonim_chassidus",
-                    "chassidus_acharonim",
-                ):
-                    continue
-                ov = czm.asymmetric_word_overlap(exact_text, row[3])
-                if ov >= 0.85:
-                    cat_p = czm.CLASSICAL_CAT_PRIORITY.get(cand_cat, 50)
-                    same_cat_bonus = 1 if (req_cat == "tanach" and cand_cat == "tanach") else 0
-                    cand_tuple = (same_cat_bonus, ov, -cat_p, fsr, row)
-                    if fts_best is None or cand_tuple > fts_best:
-                        fts_best = cand_tuple
-            if fts_best:
-                return fts_best[3], fts_best[4], fts_best[1]
-
-        if best_sub and best_from_parent and best_sub[2] < 0.15:
+                resolved_he = hrr.resolve_hebrew_ref(sr)
+                if resolved_he and not hrr.ASCII_ALPHA_RE.search(resolved_he):
+                    cat = hrr.citation_category_for_ref(sr)
+                    return resolved_he, cat
+            except (KeyError, ValueError, TypeError, IndexError, AttributeError) as e:
+                skips.add("external_fallback_label_error", example=f"{sr}: {type(e).__name__}: {e}")
             return None
 
-        return best_sub
+        resolved_all: dict[str, dict[str, Any]] = {}
+        stats = {
+            "total": 0,
+            "sqlite_resolved": 0,
+            "external": 0,
+            "ext_provider_resolved": 0,
+            "rescued_or_sub": 0,
+            "dropped_missing": 0,
+        }
+        label_errors: list[str] = []
+        missing_report: list[dict[str, str]] = []
+        ext_matcher = esr.LocalMultiProviderMatcher()
+        stack.callback(ext_matcher.close)
 
-    def map_to_external_fallback(sref: str) -> tuple[str, str] | None:
-        """Convert genuine named classical, liturgical, or Vilna-Zohar refs absent from SQLite into clean Hebrew External refs."""
-        sr = (sref or "").strip().rstrip(".,;: ")
-        if not sr or hrr.is_non_classical_ref(sr):
-            return None
+        for mid, segs_dict in sorted(norm_data.items()):
+            resolved_all[mid] = {}
+            for s_key, sobj in sorted(segs_dict.items(), key=lambda kv: int(kv[0])):
+                new_cits: list[dict[str, Any]] = []
+                for cit in sobj["cits"]:
+                    stats["total"] += 1
+                    sref = cit["sref"]
+                    ex = cit["exact_text"]
+                    cmode = cit["m"]
 
-        liturgy_map: list[tuple[str, str]] = [
-            ("Al HaNissim", "תפילת על הנסים"),
-            ("Ma'oz Tzur", "פיוט מעוז צור"),
-            ("Maoz Tzur", "פיוט מעוז צור"),
-            ("Hanerot Halalu", "נוסח הנרות הללו"),
-            ("Hallel", "תפילת הלל"),
-            ("Arami Oved Avi", "הגדה של פסח (אנוס על פי הדיבור)"),
-            ("Pesach Haggadah", "הגדה של פסח"),
-            ("Passover Haggadah", "הגדה של פסח"),
-            ("Lekha Dodi", "פיוט לכה דודי"),
-            ("Zemirot", "זמירות שבת"),
-            ("Musaf for Festivals", "תפילת מוסף למועדים"),
-            ("Musaf for Rosh Chodesh", "תפילת מוסף לראש חודש"),
-            ("Musaf", "תפילת מוסף לשבת"),
-            ("Brachot Achronot", "ברכת המזון (נוסח אשכנז)"),
-            ("Kedushat HaYom", "קידוש וברכת היום"),
-            ("Sanctity of the Day", "קידוש וברכת היום"),
-            ("Kiddush", "קידוש לשבת"),
-            ("Zikhronot", "זכרונות לראש השנה"),
-            ("Zichronot", "זכרונות לראש השנה"),
-            ("Tachanun", "תפילת תחנון"),
-            ("David", "ברכת את צמח דוד (תפילת שמונה עשרה)"),
-            ("Modim", "ברכת מודים (תפילת שמונה עשרה)"),
-            ("Thanksgiving", "ברכת מודים (תפילת שמונה עשרה)"),
-            ("Candle Lighting", "סדר הדלקת נר חנוכה"),
-            ("Machzor Rosh Hashanah", "מחזור ראש השנה"),
-            ("Siddur Sefard", "סידור נוסח ספרד"),
-            ("Siddur Ashkenaz", "סידור נוסח אשכנז"),
-        ]
-        if sr.startswith(("Siddur ", "Machzor ", "Pesach Haggadah", "Passover Haggadah", "Ma'oz Tzur", "Maoz Tzur")):
-            for needle, he_lbl in liturgy_map:
-                if needle in sr:
-                    return he_lbl, "rishonim"
-
-        if sr.startswith("Sefer Mitzvot Gadol"):
-            return 'ספר מצוות גדול (סמ"ג), הלכות חנוכה', "rishonim"
-        if sr.startswith("Duties of the Heart"):
-            return "חובות הלבבות, שער יחוד המעשה ה׳", "rishonim"
-        m_z = re.match(r"^Zohar\s+(\d+):(\d+)([ab])$", sr)
-        if m_z:
-            v_h = hrr.int_to_hebrew_gematria(int(m_z.group(1)))
-            d_h = hrr.int_to_hebrew_gematria(int(m_z.group(2)))
-            a_h = "ע״א" if m_z.group(3) == "a" else "ע״ב"
-            return f"זוהר הקדוש ח״{v_h.rstrip('׳')} דף {d_h} {a_h}", "zohar_kabbalah"
-        if sr == "Zohar":
-            return "זוהר הקדוש", "zohar_kabbalah"
-
-        # Any other classical work resolvable via hebrew_ref_resolver with zero ASCII letters
-        try:
-            resolved_he = hrr.resolve_hebrew_ref(sr)
-            if resolved_he and not hrr.ASCII_ALPHA_RE.search(resolved_he):
-                cat = hrr.citation_category_for_ref(sr)
-                return resolved_he, cat
-        except (KeyError, ValueError, TypeError, IndexError, AttributeError) as e:
-            skips.add("external_fallback_label_error", example=f"{sr}: {type(e).__name__}: {e}")
-        return None
-
-    resolved_all: dict[str, dict[str, Any]] = {}
-    stats = {
-        "total": 0,
-        "sqlite_resolved": 0,
-        "external": 0,
-        "ext_provider_resolved": 0,
-        "rescued_or_sub": 0,
-        "dropped_missing": 0,
-    }
-    label_errors: list[str] = []
-    missing_report: list[dict[str, str]] = []
-    ext_matcher = esr.LocalMultiProviderMatcher()
-    stack.callback(ext_matcher.close)
-
-    for mid, segs_dict in sorted(norm_data.items()):
-        resolved_all[mid] = {}
-        for s_key, sobj in sorted(segs_dict.items(), key=lambda kv: int(kv[0])):
-            new_cits: list[dict[str, Any]] = []
-            for cit in sobj["cits"]:
-                stats["total"] += 1
-                sref = cit["sref"]
-                ex = cit["exact_text"]
-                cmode = cit["m"]
-
-                if sref.startswith("External:"):
-                    ext_title = sref[len("External:") :].strip()
-                    if hrr.ASCII_ALPHA_RE.search(ext_title) or not ext_title:
-                        missing_report.append({"mid": mid, "seg": s_key, "sref": sref, "reason": "bad_external_title"})
-                        stats["dropped_missing"] += 1
-                        continue
-                    cat = "zohar_kabbalah" if ("הארי" in ext_title or 'האר"י' in ext_title) else "acharonim_chassidus"
-                    if (
-                        'סמ"ג' in ext_title
-                        or "ספר מצות גדול" in ext_title
-                        or "ספר מצוות גדול" in ext_title
-                        or "אבודרהם" in ext_title
-                        or "רשב" in ext_title
-                    ):
-                        cat = "rishonim"
-                    elif "פסיקתא" in ext_title or "ילקוט" in ext_title or "מדרש" in ext_title:
-                        cat = "midrash_aggadah"
-
-                    ext_res = ext_matcher.resolve(f"ext-{mid}-s{s_key}", ext_title, ex, [sref], cat)
-                    if ext_res["resolved"]:
-                        new_cits.append(
-                            {
-                                **cit,
-                                "sefaria_ref": ext_res["sefaria_ref"],
-                                "sefaria_url": ext_res["sefaria_url"],
-                                "source_url": ext_res.get("source_url", ""),
-                                "display_ref_he": ext_res["display_ref_he"],
-                                "category": ext_res["category"],
-                                "canonical_excerpt_he": ext_res["canonical_excerpt_he"],
-                                "overlap": ext_res["overlap"],
-                                "is_external": False,
-                                "source_text_available": True,
-                                "source_provider": ext_res["source_provider"],
-                            }
+                    if sref.startswith("External:"):
+                        ext_title = sref[len("External:") :].strip()
+                        if hrr.ASCII_ALPHA_RE.search(ext_title) or not ext_title:
+                            missing_report.append(
+                                {"mid": mid, "seg": s_key, "sref": sref, "reason": "bad_external_title"}
+                            )
+                            stats["dropped_missing"] += 1
+                            continue
+                        cat = (
+                            "zohar_kabbalah" if ("הארי" in ext_title or 'האר"י' in ext_title) else "acharonim_chassidus"
                         )
-                        stats["ext_provider_resolved"] += 1
-                        continue
+                        if (
+                            'סמ"ג' in ext_title
+                            or "ספר מצות גדול" in ext_title
+                            or "ספר מצוות גדול" in ext_title
+                            or "אבודרהם" in ext_title
+                            or "רשב" in ext_title
+                        ):
+                            cat = "rishonim"
+                        elif "פסיקתא" in ext_title or "ילקוט" in ext_title or "מדרש" in ext_title:
+                            cat = "midrash_aggadah"
 
-                    new_cits.append(
-                        {
-                            **cit,
-                            "sefaria_ref": f"External:{ext_title}",
-                            "sefaria_url": "",
-                            "display_ref_he": ext_title,
-                            "category": cat,
-                            "canonical_excerpt_he": "",
-                            "overlap": 0.0,
-                            "is_external": True,
-                            "source_text_available": False,
-                            "source_provider": "unavailable",
-                            "requested_sref": sref,
-                            "candidate_leads": ext_res.get("candidate_leads", []),
-                        }
-                    )
-                    stats["external"] += 1
-                    continue
-
-                hit = resolve_to_sqlite_row(sref, ex, cmode)
-                if not hit:
-                    ext_fb = map_to_external_fallback(sref)
-                    if ext_fb:
-                        ext_title, ext_cat = ext_fb
-                        ext_res = ext_matcher.resolve(f"ext-{mid}-s{s_key}", ext_title, ex, [sref], ext_cat)
+                        ext_res = ext_matcher.resolve(f"ext-{mid}-s{s_key}", ext_title, ex, [sref], cat)
                         if ext_res["resolved"]:
                             new_cits.append(
                                 {
@@ -854,13 +818,14 @@ def run_resolve_refs(
                             )
                             stats["ext_provider_resolved"] += 1
                             continue
+
                         new_cits.append(
                             {
                                 **cit,
                                 "sefaria_ref": f"External:{ext_title}",
                                 "sefaria_url": "",
                                 "display_ref_he": ext_title,
-                                "category": ext_cat,
+                                "category": cat,
                                 "canonical_excerpt_he": "",
                                 "overlap": 0.0,
                                 "is_external": True,
@@ -872,46 +837,89 @@ def run_resolve_refs(
                         )
                         stats["external"] += 1
                         continue
-                    missing_report.append(
-                        {"mid": mid, "seg": s_key, "sref": sref, "ex": ex[:70], "reason": "not_in_sqlite"}
+
+                    hit = resolve_to_sqlite_row(sref, ex, cmode)
+                    if not hit:
+                        ext_fb = map_to_external_fallback(sref)
+                        if ext_fb:
+                            ext_title, ext_cat = ext_fb
+                            ext_res = ext_matcher.resolve(f"ext-{mid}-s{s_key}", ext_title, ex, [sref], ext_cat)
+                            if ext_res["resolved"]:
+                                new_cits.append(
+                                    {
+                                        **cit,
+                                        "sefaria_ref": ext_res["sefaria_ref"],
+                                        "sefaria_url": ext_res["sefaria_url"],
+                                        "source_url": ext_res.get("source_url", ""),
+                                        "display_ref_he": ext_res["display_ref_he"],
+                                        "category": ext_res["category"],
+                                        "canonical_excerpt_he": ext_res["canonical_excerpt_he"],
+                                        "overlap": ext_res["overlap"],
+                                        "is_external": False,
+                                        "source_text_available": True,
+                                        "source_provider": ext_res["source_provider"],
+                                    }
+                                )
+                                stats["ext_provider_resolved"] += 1
+                                continue
+                            new_cits.append(
+                                {
+                                    **cit,
+                                    "sefaria_ref": f"External:{ext_title}",
+                                    "sefaria_url": "",
+                                    "display_ref_he": ext_title,
+                                    "category": ext_cat,
+                                    "canonical_excerpt_he": "",
+                                    "overlap": 0.0,
+                                    "is_external": True,
+                                    "source_text_available": False,
+                                    "source_provider": "unavailable",
+                                    "requested_sref": sref,
+                                    "candidate_leads": ext_res.get("candidate_leads", []),
+                                }
+                            )
+                            stats["external"] += 1
+                            continue
+                        missing_report.append(
+                            {"mid": mid, "seg": s_key, "sref": sref, "ex": ex[:70], "reason": "not_in_sqlite"}
+                        )
+                        stats["dropped_missing"] += 1
+                        continue
+
+                    fin_sref, row, ov = hit
+                    if fin_sref != sref:
+                        stats["rescued_or_sub"] += 1
+                    s_url, s_cat, he_text, he_ref_db = row[1], row[2], row[3], row[4]
+
+                    try:
+                        disp_he = hrr.resolve_hebrew_ref(fin_sref, he_ref_db)
+                        err = hrr.validate_display_ref_completeness(fin_sref, disp_he)
+                        if err:
+                            label_errors.append(f"{fin_sref}: {err}")
+                    except Exception as e:
+                        label_errors.append(f"{fin_sref}: {e}")
+                        disp_he = ""
+
+                    canon_cat = hrr.citation_category_for_ref(fin_sref, s_cat)
+                    excerpt = center_excerpt(he_text, ex, 560)
+                    new_cits.append(
+                        {
+                            **cit,
+                            "sefaria_ref": fin_sref,
+                            "sefaria_url": s_url,
+                            "source_url": s_url,
+                            "display_ref_he": disp_he,
+                            "category": canon_cat,
+                            "canonical_excerpt_he": excerpt,
+                            "overlap": round(ov, 3),
+                            "is_external": False,
+                            "source_text_available": True,
+                            "source_provider": "sefaria",
+                        }
                     )
-                    stats["dropped_missing"] += 1
-                    continue
+                    stats["sqlite_resolved"] += 1
 
-                fin_sref, row, ov = hit
-                if fin_sref != sref:
-                    stats["rescued_or_sub"] += 1
-                s_url, s_cat, he_text, he_ref_db = row[1], row[2], row[3], row[4]
-
-                try:
-                    disp_he = hrr.resolve_hebrew_ref(fin_sref, he_ref_db)
-                    err = hrr.validate_display_ref_completeness(fin_sref, disp_he)
-                    if err:
-                        label_errors.append(f"{fin_sref}: {err}")
-                except Exception as e:
-                    label_errors.append(f"{fin_sref}: {e}")
-                    disp_he = ""
-
-                canon_cat = hrr.citation_category_for_ref(fin_sref, s_cat)
-                excerpt = center_excerpt(he_text, ex, 560)
-                new_cits.append(
-                    {
-                        **cit,
-                        "sefaria_ref": fin_sref,
-                        "sefaria_url": s_url,
-                        "source_url": s_url,
-                        "display_ref_he": disp_he,
-                        "category": canon_cat,
-                        "canonical_excerpt_he": excerpt,
-                        "overlap": round(ov, 3),
-                        "is_external": False,
-                        "source_text_available": True,
-                        "source_provider": "sefaria",
-                    }
-                )
-                stats["sqlite_resolved"] += 1
-
-            resolved_all[mid][s_key] = {**sobj, "cits": new_cits}
+                resolved_all[mid][s_key] = {**sobj, "cits": new_cits}
 
     smio.atomic_write_json(paths.resolved_path, resolved_all, indent=None)
     smio.atomic_write_json(

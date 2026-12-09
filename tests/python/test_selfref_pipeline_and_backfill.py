@@ -248,6 +248,10 @@ class TestSelfRefPipelineAndBackfill(unittest.TestCase):
         assert m_ext is not None
         self.assertIn("זוה", m_ext.group(0))
         self.assertEqual(evr.classify_cue_family(m_ext.group(0)), "external_work_bmak")
+        self.assertEqual(evr.classify_cue_family("במקובלים"), "kabbalah_chachmei_haemet")
+        self.assertEqual(evr.classify_cue_family("בספרי המקובלים"), "kabbalah_chachmei_haemet")
+        self.assertEqual(evr.classify_cue_family('כמשל הזוה"ק במק"א'), "external_work_bmak")
+        self.assertEqual(evr.classify_cue_family("הזוהר במקום אחר"), "external_work_bmak")
 
     def test_liturgical_calendar_order_and_all_years_fallback(self) -> None:
         catalog_secs = {meta[0] for meta in NODE_CATALOG.values()}
@@ -319,7 +323,12 @@ class TestSelfRefPipelineAndBackfill(unittest.TestCase):
                         "sefaria_url": "https://www.sefaria.org/Genesis.4.1",
                         "canonical_excerpt_he": "והאדם ידע",
                         "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": True},
-                        "verification": {"status": "verified_exact", "method": "deterministic_ngram", "confidence": 0.95, "audit_id": "aud-cit-1"},
+                        "verification": {
+                            "status": "verified_exact",
+                            "method": "deterministic_ngram",
+                            "confidence": 0.95,
+                            "audit_id": "aud-cit-1",
+                        },
                     }
                 ],
             )
@@ -390,9 +399,7 @@ class TestSelfRefPipelineAndBackfill(unittest.TestCase):
             self.assertEqual(vso.check_selfref_author_stage(run_dir, log_issues=False), 0)
 
             # Blind preparation + validation + merge
-            self.assertEqual(
-                tsr.prepare_selfref_blind(run_dir, canary_seed=42, shards_dir=shards_dir, db_path=dbp), 0
-            )
+            self.assertEqual(tsr.prepare_selfref_blind(run_dir, canary_seed=42, shards_dir=shards_dir, db_path=dbp), 0)
             key_doc = json.loads((run_dir / "selfref_blind_key.json").read_text(encoding="utf-8"))
             blind_meta = key_doc["blind_items_meta"]
             self.assertGreaterEqual(sum(1 for m in blind_meta.values() if m["is_canary"]), 1)
@@ -474,7 +481,12 @@ class TestSelfRefPipelineAndBackfill(unittest.TestCase):
                     "target_excerpt_he": "אש יש בו שני מיני פעולות ששורף את הקש",
                     "dibur_hamatchil_he": "אש",
                     "footnote_he": "השוואה פנימית",
-                    "verification": {"status": "blind_verified", "method": "blind_agent", "confidence": 0.9, "audit_id": "aud-par-1"},
+                    "verification": {
+                        "status": "blind_verified",
+                        "method": "blind_agent",
+                        "confidence": 0.9,
+                        "audit_id": "aud-par-1",
+                    },
                 }
             ]
             docs_map = {
@@ -489,7 +501,7 @@ class TestSelfRefPipelineAndBackfill(unittest.TestCase):
             self.assertEqual(ch_after["parallels"][0]["target_maamar_id"], "miketz-5676-08")
 
     def test_sub_segment_alignment_protects_self_refs(self) -> None:
-        raw = "תחילת הפסקה הארוכה. וענין זה הוא עפי\"מ שהגדנו במק\"א שצריך בירור. וסיום הפסקה."
+        raw = 'תחילת הפסקה הארוכה. וענין זה הוא עפי"מ שהגדנו במק"א שצריך בירור. וסיום הפסקה.'
         # Split starts inside `שהגדנו במק"א`
         subs = [
             {"sub_index": 1, "raw_start": 0, "raw_end": 44, "step_he": "חלק א"},
