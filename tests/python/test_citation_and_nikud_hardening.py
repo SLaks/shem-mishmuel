@@ -154,13 +154,27 @@ class TestCitationWitnessAndChainRefinements(unittest.TestCase):
                 "היו באותו הנס - שגזרו יוונים על כל בתולות הנשואות להיבעל לטפסר תחלה ועל יד אשה נעשה הנס:",
                 'רש"י על שבת כ״ג ע״א:ב׳:א׳',
             )
-            # Distractor Acharon quoting verbatim must NEVER hijack Rashi on Shabbat 23a:2:1
+            # Distractor Acharonim/Ralbag must NEVER hijack Rashi on Shabbat 23a:2:1
             _insert_seg(
                 conn,
                 "Arukh HaShulchan, Orach Chaim 670:8",
                 "mishnah_tosefta",
                 "וגזירתם תבעל לטפסר תחילה ועל ידי אשה נעשה הנס",
                 "ערוך השולחן, אורח חיים תר״ע:ח׳",
+            )
+            _insert_seg(
+                conn,
+                "Midrash Pinchas 3:27",
+                "acharonim_chassidus",
+                "וגזירתם תבעל לטפסר תחילה ועל ידי אשה נעשה הנס",
+                "מדרש פנחס ג׳:כ״ז",
+            )
+            _insert_seg(
+                conn,
+                "Ohr Sameach on Mishneh Torah, Divorce 11:26:1",
+                "mishnah_tosefta",
+                "שתבעל לטפסר תחילה ועל ידי אשה נעשה הנס",
+                "אור שמח",
             )
             cur = conn.cursor()
 

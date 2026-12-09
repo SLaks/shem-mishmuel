@@ -28,6 +28,7 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import citation_chain_builder as ccb  # noqa: E402
 import citation_zone_matcher as czm  # noqa: E402
 import external_source_resolver as esr  # noqa: E402
 import fetch_tanach_and_refs as ftr  # noqa: E402
@@ -707,20 +708,28 @@ def run_resolve_refs(
                         "chassidus_acharonim",
                     ):
                         continue
+                    if rare_missing and not ccb._is_primary_classical_witness(fsr, row[2] or "", cand_cat):
+                        continue
                     ov = czm.asymmetric_word_overlap(exact_text, row[3])
-                    min_ov = 0.90 if rare_missing else 0.85
-                    if ov >= min_ov:
-                        if rare_missing:
-                            row_cons = czm.norm_cons(row[3])
-                            if not any(rm in row_cons for rm in rare_missing):
-                                continue
-                        cat_p = czm.CLASSICAL_CAT_PRIORITY.get(cand_cat, 50)
-                        same_cat_bonus = 1 if (req_cat == "tanach" and cand_cat == "tanach") else 0
-                        cand_tuple = (same_cat_bonus, ov, -cat_p, fsr, row)
-                        if fts_best is None or cand_tuple > fts_best:
-                            fts_best = cand_tuple
+                    if rare_missing:
+                        row_cons = czm.norm_cons(row[3])
+                        if not any(rm in row_cons for rm in rare_missing):
+                            continue
+                        row_stems = ccb._stem_set_for_text(row[3])
+                        q_sig = [w for w in sig_words if len(w) >= 3]
+                        matched_cnt = sum(1 for qw in q_sig if ccb._word_matches_stems(qw, row_stems))
+                        min_ov = max(0.35, (best_sub[2] - 0.05) if best_sub else 0.35)
+                        if matched_cnt < 2 or ov < min_ov:
+                            continue
+                    elif ov < 0.85:
+                        continue
+                    cat_p = czm.CLASSICAL_CAT_PRIORITY.get(cand_cat, 50)
+                    same_cat_bonus = 1 if (req_cat == "tanach" and cand_cat == "tanach") else 0
+                    cand_tuple = (same_cat_bonus, ov, -cat_p, fsr, row)
+                    if fts_best is None or cand_tuple > fts_best:
+                        fts_best = cand_tuple
                 if fts_best:
-                    if not best_sub or fts_best[1] > best_sub[2] + 0.15 or best_sub[2] < 0.35:
+                    if not best_sub or rare_missing or fts_best[1] > best_sub[2] + 0.15 or best_sub[2] < 0.35:
                         return fts_best[3], fts_best[4], fts_best[1]
 
             if best_sub and best_sub[2] >= 0.35:

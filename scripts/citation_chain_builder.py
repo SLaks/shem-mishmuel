@@ -1135,50 +1135,34 @@ def _word_matches_stems(word: str, target_stems: set[str]) -> bool:
     return False
 
 
-_ACHARONIM_HALAKHAH_PREFIXES = (
-    "Arukh HaShulchan",
-    "Meshekh Chokhmah",
-    "Keli Chemdah",
-    "Kaf HaChayim",
-    "Mishnah Berurah",
-    "Ben Ish Hai",
-    "Shulchan Arukh",
-    "Magen Avraham",
-    "Turei Zahav",
-    "Pri Megadim",
-    "Chatam Sofer",
-    "Noda BiYehudah",
-    "Chida",
-    "Siftei Chakhamim",
-    "Metzudat",
-    "Malbim",
-    "Or HaChaim",
-    "Alshich",
-    "Abarbanel",
-    "Kli Yakar",
-    "Gur Aryeh",
-    "Maharal",
-    "Chidushei",
-    "Haflaah",
+_CLASSICAL_RISHONIM_PREFIXES = (
+    "Rashi on ",
+    "Tosafot on ",
+    "Ramban on ",
+    "Rashbam on ",
+    "Ibn Ezra on ",
+    "Radak on ",
+    "Sforno on ",
+    "Mishneh Torah",
+    "Tur, ",
+    "Sefer HaChinukh",
 )
 
 
 def _is_primary_classical_witness(sref: str, raw_sql_cat: str, cand_cat: str) -> bool:
-    """Allow witness promotion only onto genuine primary/classical or Rishonim sources (never Acharonim)."""
-    if "Acharonim" in (raw_sql_cat or "") or "Chassidus" in (raw_sql_cat or ""):
+    """Allow witness promotion only onto genuine primary/classical strata or major Rishonim."""
+    low_sql = (raw_sql_cat or "").lower()
+    if any(k in low_sql for k in ("acharonim", "chassidus", "shem_mishmuel", "maharal")):
         return False
-    if sref.startswith(_ACHARONIM_HALAKHAH_PREFIXES):
-        return False
-    return cand_cat in (
-        "tanach",
-        "bavli",
-        "yerushalmi",
-        "mishnah_tosefta",
-        "midrash_aggadah",
-        "midrash_halacha",
-        "zohar_kabbalah",
-        "rishonim",
-    )
+    if cand_cat in ("tanach", "bavli", "yerushalmi", "midrash_halacha", "zohar_kabbalah"):
+        return True
+    if cand_cat == "mishnah_tosefta":
+        return sref.startswith(("Mishnah ", "Tosefta ", "Pirkei Avot", "Avot"))
+    if cand_cat == "midrash_aggadah":
+        return not sref.startswith("Midrash Pinchas")
+    if cand_cat == "rishonim":
+        return sref.startswith(_CLASSICAL_RISHONIM_PREFIXES)
+    return False
 
 
 def repair_wrong_witness_citations(
@@ -1218,9 +1202,7 @@ def repair_wrong_witness_citations(
 
         missing_rare: list[tuple[str, str]] = []
         for qw in q_words:
-            sk = czm.skeleton_vav_yod(qw)
-            sk_np = czm.skeleton_vav_yod(qw[1:]) if len(qw) >= 4 and qw[0] in _PROCLITICS else ""
-            if sk in cur_stems or (sk_np and sk_np in cur_stems):
+            if _word_matches_stems(qw, cur_stems):
                 continue
             probe = qw
             try:
