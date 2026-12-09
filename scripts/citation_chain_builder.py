@@ -1125,13 +1125,15 @@ def _word_matches_stems(word: str, target_stems: set[str]) -> bool:
     sk = czm.skeleton_vav_yod(word)
     if sk in target_stems:
         return True
-    if len(word) >= 4 and word[0] in _PROCLITICS and czm.skeleton_vav_yod(word[1:]) in target_stems:
+    sk_np = czm.skeleton_vav_yod(word[1:]) if len(word) >= 4 and word[0] in _PROCLITICS else ""
+    if sk_np and sk_np in target_stems:
         return True
-    # Also allow root substring match for prefixed/inflected forms of 3+ consonant stems (e.g. תבעל vs להיבעל)
-    if len(sk) >= 4 and sk[0] in "תאמיהנ":
-        root3 = sk[1:]
-        if len(root3) >= 3 and any(ts.endswith(root3) or root3 in ts for ts in target_stems if len(ts) >= 4):
-            return True
+    # Also allow root substring match for prefixed/inflected forms of 3+ consonant stems (e.g. שתבעל / תבעל vs להיבעל)
+    for base in (sk, sk_np):
+        if len(base) >= 4 and base[0] in "תאמיהנ":
+            root3 = base[1:]
+            if len(root3) >= 3 and any(ts.endswith(root3) or root3 in ts for ts in target_stems if len(ts) >= 4):
+                return True
     return False
 
 
@@ -1250,7 +1252,7 @@ def repair_wrong_witness_citations(
                 continue
         cands = list(cands_seen.values())
 
-        best_cand: tuple[int, float, int, str, str, str, str, str] | None = None
+        best_cand: tuple[int, float, int, int, str, str, str, str, str] | None = None
         for fsr, furl, fcat_raw, ftext, fhref in cands:
             if not ftext or fsr == cit.get("sefaria_ref"):
                 continue
@@ -1270,14 +1272,15 @@ def repair_wrong_witness_citations(
             if cand_ov < max(0.25, cur_ov - 0.05):
                 continue
             cat_p = czm.CLASSICAL_CAT_PRIORITY.get(cand_cat, 50)
-            score_t = (cand_matched, cand_ov, -cat_p, fsr, furl, cand_cat, ftext, fhref or "")
+            is_daf_ref = 1 if re.search(r"\b\d+[ab]:", fsr) else 0
+            score_t = (cand_matched, cand_ov, is_daf_ref, -cat_p, fsr, furl, cand_cat, ftext, fhref or "")
             if best_cand is None or score_t > best_cand:
                 best_cand = score_t
 
         if not best_cand:
             continue
 
-        _, cand_ov, _, new_ref, new_url, new_cat, new_text, new_href = best_cand
+        _, cand_ov, _, _, new_ref, new_url, new_cat, new_text, new_href = best_cand
         cit["sefaria_ref"] = new_ref
         if new_url:
             cit["sefaria_url"] = new_url

@@ -154,6 +154,13 @@ class TestCitationWitnessAndChainRefinements(unittest.TestCase):
                 "היו באותו הנס - שגזרו יוונים על כל בתולות הנשואות להיבעל לטפסר תחלה ועל יד אשה נעשה הנס:",
                 'רש"י על שבת כ״ג ע״א:ב׳:א׳',
             )
+            _insert_seg(
+                conn,
+                "Rashi on Shabbat 45:2:1",
+                "rishonim",
+                "היו באותו הנס - שגזרו יוונים על כל בתולות הנשואות להיבעל לטפסר תחלה ועל יד אשה נעשה הנס:",
+                'רש"י על שבת מ״ה:ב׳:א׳',
+            )
             # Distractor Acharonim/Ralbag must NEVER hijack Rashi on Shabbat 23a:2:1
             _insert_seg(
                 conn,
