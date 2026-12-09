@@ -442,15 +442,15 @@
       "display_ref_he": "בראשית רבה פ״ז:ה׳",
       "sefaria_ref": "Bereshit Rabbah 87:5",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_87.5",
-      "canonical_excerpt_he": "...לְאַבְרָהָם (בראשית כב, ב): קַח נָא אֶת בִּנְךָ, אֶשָׁמַע לִיךְ וְשֶׁמָּא אֶבָּחֵר לְעוֹלָה וְאֶפָּסֵל מִן הַקָּרְבָּן. דָּבָר אַחֵר, וַיֹּאמֶר אֶל אֵשֶׁת אֲדֹנָיו, אָמַר לָהּ לָמוּד הַקָּדוֹשׁ בָּרוּךְ הוּא לִהְיוֹת נִגְלֶה עַל אוֹהֲבֵי בֵּית אַבָּא בַּלַּיְלָה, אַבְרָהָם (בראשית טו, א): אַחַר הַדְּבָרִים הָאֵלֶּה הָיָה דְבַר ה' אֶל אַבְרָם בַּמַּחֲזֶה. יִצְחָק (בראשית כו, כד): וַיֵּרָא ה' אֵלָיו בַּלַּיְלָה הַהוּא. יַעֲקֹב (בראשית כח, יב): וַיַּחֲלֹם וְהִנֵּה סֻלָּם, אֶשָּׁמַע לִיךְ וְשֶׁמָּא יִגָּלֶה עָלַי הַקָּדוֹשׁ בָּרוּךְ הוּא וְיִמְצָא אוֹתִי...",
+      "canonical_excerpt_he": "...נָא אֶת בִּנְךָ, אֶשָׁמַע לִיךְ וְשֶׁמָּא אֶבָּחֵר לְעוֹלָה וְאֶפָּסֵל מִן הַקָּרְבָּן. דָּבָר אַחֵר, וַיֹּאמֶר אֶל אֵשֶׁת אֲדֹנָיו, אָמַר לָהּ לָמוּד הַקָּדוֹשׁ בָּרוּךְ הוּא לִהְיוֹת נִגְלֶה עַל אוֹהֲבֵי בֵּית אַבָּא בַּלַּיְלָה, אַבְרָהָם (בראשית טו, א): אַחַר הַדְּבָרִים הָאֵלֶּה הָיָה דְבַר ה' אֶל אַבְרָם בַּמַּחֲזֶה. יִצְחָק (בראשית כו, כד): וַיֵּרָא ה' אֵלָיו בַּלַּיְלָה הַהוּא. יַעֲקֹב (בראשית כח, יב): וַיַּחֲלֹם וְהִנֵּה סֻלָּם, אֶשָּׁמַע לִיךְ וְשֶׁמָּא יִגָּלֶה עָלַי הַקָּדוֹשׁ בָּרוּךְ הוּא וְיִמְצָא אוֹתִי טָמֵא. דָּבָר אַחֵר, הֵן אֲדֹנִי,...",
       "diyuk_check": {
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": true,
         "diyuk_phrase_he": "קַח נָא אֶת בִּנְךָ,",
         "girsa_variant_note_he": "שינויי לשון קלים ('אשמע ליך', 'למוד הקב״ה', 'אוהבי' לעומת 'אשמע לך', 'למוד הוא הקב״ה', 'אהובי'), וסיום הטענה השנייה ('ושמא יגלה... וימצא אותי טמא') נקטע בסוף הקטע שבספריא.",
         "diyuk_span": [
-          31,
-          50
+          3,
+          18
         ]
       },
       "verification": {
@@ -479,16 +479,6 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "quote_spans": [
-        [
-          3,
-          265
-        ],
-        [
-          477,
-          559
-        ]
       ]
     },
     {
@@ -541,6 +531,44 @@
           106,
           158
         ]
+      ]
+    },
+    {
+      "citation_id": "cit-cue-vayeshev-5671-06-s01-096",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 402,
+        "char_end": 507,
+        "exact_text": "תפארת שלמה בפסוק ואתה לא כן נתן לך ה' אלקיך היינו שנותן לך מתנה זו שתוכל לומר לא כן בלי שום טעם והתווכחות"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "תפארת שלמה",
+      "sefaria_ref": "External:תפארת שלמה",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayeshev-5671-06-s01-096",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayeshev-5671-06-s01-096"
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5671-01-s09-04",
+          "sefaria_ref": "Deuteronomy 18:14",
+          "display_he": "דברים י״ח:י״ד",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
       ]
     },
     {
@@ -633,44 +661,6 @@
           215,
           537
         ]
-      ]
-    },
-    {
-      "citation_id": "cit-cue-vayeshev-5671-06-s01-096",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 402,
-        "char_end": 507,
-        "exact_text": "תפארת שלמה בפסוק ואתה לא כן נתן לך ה' אלקיך היינו שנותן לך מתנה זו שתוכל לומר לא כן בלי שום טעם והתווכחות"
-      },
-      "category": "acharonim_chassidus",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "תפארת שלמה",
-      "sefaria_ref": "External:תפארת שלמה",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-vayeshev-5671-06-s01-096",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
-      },
-      "verification": {
-        "status": "unconfirmed_marked_circle",
-        "method": "deterministic_ngram",
-        "confidence": 0.5,
-        "audit_id": "aud-cit-cue-vayeshev-5671-06-s01-096"
-      },
-      "chain_children": [
-        {
-          "citation_id": "cit-vayeshev-5671-01-s09-04",
-          "sefaria_ref": "Deuteronomy 18:14",
-          "display_he": "דברים י״ח:י״ד",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
       ]
     }
   ],

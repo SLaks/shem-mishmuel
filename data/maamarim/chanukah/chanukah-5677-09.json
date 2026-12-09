@@ -277,7 +277,7 @@
             "text": ":"
           },
           {
-            "raw_pos": 441,
+            "raw_pos": 436,
             "replace_len": 0,
             "text": "”"
           },
@@ -305,6 +305,16 @@
             "raw_pos": 903,
             "replace_len": 0,
             "text": "."
+          },
+          {
+            "raw_pos": 914,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 925,
+            "replace_len": 0,
+            "text": "“"
           },
           {
             "raw_pos": 993,
@@ -413,8 +423,8 @@
       "citation_mode": "direct_quote",
       "usage_role": "opening_catalyst",
       "display_ref_he": "תוספות על שבת כ״א ע״ב:י׳:א׳",
-      "sefaria_ref": "Tosafot on Shabbat 21b 10:1",
-      "sefaria_url": "https://www.sefaria.org/Tosafot_on_Shabbat_21b_10.1",
+      "sefaria_ref": "Tosafot on Shabbat 21b:10:1",
+      "sefaria_url": "https://www.sefaria.org/Tosafot_on_Shabbat_21b.10.1",
       "canonical_excerpt_he": "שהיה מונח בחותמו של כ\"ג - אם כבר גזרו על הנכרים להיות כזבים (נדה פ\"ד דף לד.) צ\"ל שהיה מונח בחותם בקרקע שלא הסיטו הכלי:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
@@ -480,6 +490,53 @@
           "char_end": 1357,
           "exact_text": "והא דמגילה"
         }
+      ]
+    },
+    {
+      "citation_id": "cit-cue-chanukah-5677-09-s02-044",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 409,
+        "char_end": 475,
+        "exact_text": "שעל בית חוניו נתנבא ישעי', והי' ביום ההוא יהי' מזבח לה' בארץ מצרים"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "מנחות ק״ט ע״ב",
+      "sefaria_ref": "Menachot 109b:16",
+      "sefaria_url": "https://www.sefaria.org/Menachot_109b.16",
+      "canonical_excerpt_he": "בִּקְּשׁוּ אֶחָיו הַכֹּהֲנִים לְהׇרְגוֹ, סָח לָהֶם כׇּל הַמְאוֹרָע, בִּקְּשׁוּ לַהֲרוֹג אֶת חוֹנְיוֹ, רָץ מִפְּנֵיהֶם, וְרָצוּ אַחֲרָיו, רָץ לְבֵית הַמֶּלֶךְ, וְרָצוּ אַחֲרָיו, כׇּל הָרוֹאֶה אוֹתוֹ אוֹמֵר: זֶה הוּא, זֶה הוּא, הָלַךְ לַאֲלֶכְּסַנְדְּרִיָּא שֶׁל מִצְרַיִם, וּבָנָה שָׁם מִזְבֵּחַ, וְהֶעֱלָה עָלָיו לְשֵׁם שָׁמַיִם, שֶׁנֶּאֱמַר: ״(וְהָיָה) בַּיּוֹם הַהוּא יִהְיֶה מִזְבֵּחַ לַה׳ בְּתוֹךְ אֶרֶץ מִצְרָיִם וּמַצֵּבָה אֵצֶל גְּבוּלָהּ לַה׳״.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-chanukah-5677-09-s02-044"
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-chanukah-5677-08-s02-05",
+          "sefaria_ref": "Isaiah 19:19",
+          "display_he": "ישעיהו י״ט:י״ט",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "quote_spans": [
+        [
+          354,
+          417
+        ]
       ]
     },
     {
@@ -709,53 +766,6 @@
         [
           103,
           223
-        ]
-      ]
-    },
-    {
-      "citation_id": "cit-cue-chanukah-5677-09-s02-044",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 409,
-        "char_end": 475,
-        "exact_text": "שעל בית חוניו נתנבא ישעי', והי' ביום ההוא יהי' מזבח לה' בארץ מצרים"
-      },
-      "category": "bavli",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "מנחות ק״ט ע״ב",
-      "sefaria_ref": "Menachot 109b:16",
-      "sefaria_url": "https://www.sefaria.org/Menachot_109b.16",
-      "canonical_excerpt_he": "בִּקְּשׁוּ אֶחָיו הַכֹּהֲנִים לְהׇרְגוֹ, סָח לָהֶם כׇּל הַמְאוֹרָע, בִּקְּשׁוּ לַהֲרוֹג אֶת חוֹנְיוֹ, רָץ מִפְּנֵיהֶם, וְרָצוּ אַחֲרָיו, רָץ לְבֵית הַמֶּלֶךְ, וְרָצוּ אַחֲרָיו, כׇּל הָרוֹאֶה אוֹתוֹ אוֹמֵר: זֶה הוּא, זֶה הוּא, הָלַךְ לַאֲלֶכְּסַנְדְּרִיָּא שֶׁל מִצְרַיִם, וּבָנָה שָׁם מִזְבֵּחַ, וְהֶעֱלָה עָלָיו לְשֵׁם שָׁמַיִם, שֶׁנֶּאֱמַר: ״(וְהָיָה) בַּיּוֹם הַהוּא יִהְיֶה מִזְבֵּחַ לַה׳ בְּתוֹךְ אֶרֶץ מִצְרָיִם וּמַצֵּבָה אֵצֶל גְּבוּלָהּ לַה׳״.",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.9,
-        "audit_id": "aud-cit-cue-chanukah-5677-09-s02-044"
-      },
-      "chain_children": [
-        {
-          "citation_id": "cit-chanukah-5677-08-s02-05",
-          "sefaria_ref": "Isaiah 19:19",
-          "display_he": "ישעיהו י״ט:י״ט",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
-      "quote_spans": [
-        [
-          354,
-          417
         ]
       ]
     }

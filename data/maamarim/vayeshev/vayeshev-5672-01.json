@@ -1627,14 +1627,14 @@
             "text": "“"
           },
           {
-            "raw_pos": 353,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
             "raw_pos": 355,
             "replace_len": 0,
             "text": ":"
+          },
+          {
+            "raw_pos": 356,
+            "replace_len": 0,
+            "text": "”"
           },
           {
             "raw_pos": 368,
@@ -1918,15 +1918,15 @@
       "display_ref_he": "בראשית רבה פ״ד:ג׳",
       "sefaria_ref": "Bereshit Rabbah 84:3",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.3",
-      "canonical_excerpt_he": "...ט, כג): לְמַסַּת נְקִיִּם יִלְעָג, אָמַר רַב אַחָא בְּשָׁעָה שֶׁהַצַּדִּיקִים יוֹשְׁבִים בְּשַׁלְוָה וּמְבַקְּשִׁים לֵישֵׁב בְּשַׁלְוָה בָּעוֹלָם הַזֶּה הַשָּׂטָן בָּא וּמְקַטְרֵג, אָמַר, לֹא דַיָין שֶׁהוּא מְתֻקָּן לָהֶם לָעוֹלָם הַבָּא אֶלָּא שֶׁהֵם מְבַקְּשִׁים לֵישֵׁב בְּשַׁלְוָה בָּעוֹלָם הַזֶּה. תֵּדַע לָךְ שֶׁהוּא כֵּן, יַעֲקֹב אָבִינוּ עַל יְדֵי שֶׁבִּקֵּשׁ לֵישֵׁב בְּשַׁלְוָה בָּעוֹלָם הַזֶּה נִזְדַּוֵּוג לוֹ שִׂטְנוֹ שֶׁל יוֹסֵף. וַיֵּשֶׁב יַעֲקֹב (איוב ג, כו): לֹא שָׁלַוְתִּי וְלֹא שָׁקַטְתִּי, לֹא שָׁלַוְתִּי מֵעֵשָׂו, וְלֹא שָׁקַטְתִּי...",
+      "canonical_excerpt_he": "...אָמַר לוֹ מַהוּ דִּכְתִיב: אִם שׁוֹט יָמִית פִּתְאֹם, אָמַר רַבִּי גְּזוֹר דִּיסַב מְאָה מַגְלְבִין וְהוּא יְהִיבִין מְאָה דִּינָרִים, דֵּין סָכוֹם לְדֵין וְדֵין סָכוֹם לְדֵין וְלָא מַפְקִין מִידֵיהּ כְּלוּם, כָּעִנְיָן הַזֶּה מַלְעִיג עַל הַמֻּכֶּה. (איוב ט, כג): לְמַסַּת נְקִיִּם יִלְעָג, אָמַר רַב אַחָא בְּשָׁעָה שֶׁהַצַּדִּיקִים יוֹשְׁבִים בְּשַׁלְוָה וּמְבַקְּשִׁים לֵישֵׁב בְּשַׁלְוָה בָּעוֹלָם הַזֶּה הַשָּׂטָן בָּא וּמְקַטְרֵג, אָמַר, לֹא דַיָין שֶׁהוּא מְתֻקָּן לָהֶם לָעוֹלָם הַבָּא אֶלָּא שֶׁהֵם מְבַקְּשִׁים לֵישֵׁב בְּשַׁלְוָה בָּעוֹלָם הַזֶּה....",
       "diyuk_check": {
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": true,
         "diyuk_phrase_he": "שֶׁהַצַּדִּיקִים יוֹשְׁבִים",
         "girsa_variant_note_he": "בבראשית רבה פ\"ד ג' שבספריא הנוסח בשני המקומות הוא 'בשלוה' ('יושבים בשלוה ומבקשים לישב בשלוה'), ולא 'יושבים שלוה' בלא בי\"ת.",
         "diyuk_span": [
-          64,
-          91
+          321,
+          348
         ]
       },
       "verification": {
@@ -1947,8 +1947,8 @@
           "exact_text": "שהצדיקים יושבים \"שלוה\"",
           "quote_spans": [
             [
-              64,
-              103
+              321,
+              360
             ]
           ]
         },
@@ -1958,16 +1958,16 @@
           "exact_text": "ומבקשים לישב \"בשלוה\"",
           "quote_spans": [
             [
-              104,
-              138
+              361,
+              395
             ]
           ]
         }
       ],
       "quote_spans": [
         [
-          48,
-          155
+          305,
+          412
         ]
       ]
     },
@@ -2408,6 +2408,35 @@
       ]
     },
     {
+      "citation_id": "cit-cue-vayeshev-5672-01-s05-097",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 1524,
+        "char_end": 1573,
+        "exact_text": "הרמב\"ן שהאבות הי' כמו מלכי ארץ חשובים וספינים מאד"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רמב\"ן על בראשית",
+      "sefaria_ref": "External:רמב\"ן על בראשית",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayeshev-5672-01-s05-097",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayeshev-5672-01-s05-097"
+      }
+    },
+    {
       "citation_id": "cit-vayeshev-5672-01-s05-10",
       "seg_index": 5,
       "source_anchor": {
@@ -2651,6 +2680,35 @@
           386
         ]
       ]
+    },
+    {
+      "citation_id": "cit-cue-vayeshev-5672-01-s07-098",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 268,
+        "char_end": 290,
+        "exact_text": "האר\"י אלמלא חטאו ישראל"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "כתבי האר\"י",
+      "sefaria_ref": "External:כתבי האר\"י",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayeshev-5672-01-s07-098",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayeshev-5672-01-s07-098"
+      }
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s07-02",
@@ -3649,64 +3707,6 @@
       "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_version_title": "Sefaria Vocalized Edition",
       "source_version_url": "https://www.sefaria.org/"
-    },
-    {
-      "citation_id": "cit-cue-vayeshev-5672-01-s05-097",
-      "seg_index": 5,
-      "source_anchor": {
-        "char_start": 1524,
-        "char_end": 1573,
-        "exact_text": "הרמב\"ן שהאבות הי' כמו מלכי ארץ חשובים וספינים מאד"
-      },
-      "category": "rishonim",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "רמב\"ן על בראשית",
-      "sefaria_ref": "External:רמב\"ן על בראשית",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-vayeshev-5672-01-s05-097",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
-      },
-      "verification": {
-        "status": "unconfirmed_marked_circle",
-        "method": "deterministic_ngram",
-        "confidence": 0.5,
-        "audit_id": "aud-cit-cue-vayeshev-5672-01-s05-097"
-      }
-    },
-    {
-      "citation_id": "cit-cue-vayeshev-5672-01-s07-098",
-      "seg_index": 7,
-      "source_anchor": {
-        "char_start": 268,
-        "char_end": 290,
-        "exact_text": "האר\"י אלמלא חטאו ישראל"
-      },
-      "category": "zohar_kabbalah",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "כתבי האר\"י",
-      "sefaria_ref": "External:כתבי האר\"י",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-vayeshev-5672-01-s07-098",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
-      },
-      "verification": {
-        "status": "unconfirmed_marked_circle",
-        "method": "deterministic_ngram",
-        "confidence": 0.5,
-        "audit_id": "aud-cit-cue-vayeshev-5672-01-s07-098"
-      }
     }
   ],
   "parallels": [

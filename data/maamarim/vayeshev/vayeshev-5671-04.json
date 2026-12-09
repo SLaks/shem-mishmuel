@@ -860,6 +860,39 @@
       "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%AA%D7%A0%D7%9A/%D7%90%D7%97%D7%A8%D7%95%D7%A0%D7%99%D7%9D/%D7%A4%D7%A0%D7%99%D7%9D%20%D7%99%D7%A4%D7%95%D7%AA%20%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA.txt"
     },
     {
+      "citation_id": "cit-cue-vayeshev-5671-04-s01-095",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 734,
+        "char_end": 739,
+        "exact_text": "המדרש"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "ויקרא רבה ל״ד:ח׳",
+      "sefaria_ref": "Vayikra Rabbah 34:8",
+      "sefaria_url": "https://www.sefaria.org/Vayikra_Rabbah_34.8",
+      "canonical_excerpt_he": "...וַתִּשְׂבַּע וַתֹּתַר, אָמַר רַבִּי יִצְחָק אֲנַן שַׁמְעִינַן מִינָהּ תַּרְתֵּי, אוֹ בְּרָכָה שׁוֹרָה בְּיָדוֹ שֶׁל אוֹתוֹ צַדִּיק, אוֹ בְּרָכָה שׁוֹרָה בְּמֵעֶיהָ שֶׁל אוֹתָהּ צַדֶּקֶת, אֶלָּא מִן מַה דִּכְתִיב: וַתֹּאכַל וַתִּשְׂבַּע וַתּוֹתַר, אָנוּ יוֹדְעִין שֶׁבְּרָכָה שׁוֹרָה בְּתוֹךְ מֵעֶיהָ שֶׁל אוֹתָהּ צַדֶּקֶת. אָמַר רַבִּי יִצְחָק, לִמְדָתְךָ תּוֹרָה דֶּרֶךְ אֶרֶץ שֶׁכְּשֶׁיְהֵא אָדָם עוֹשֶׂה מִצְוָה יְהֵא עוֹשֶׂה אוֹתָהּ בְּלֵב שָׂמֵחַ, שֶׁאִלּוּ הָיָה רְאוּבֵן יוֹדֵעַ שֶׁהַקָּדוֹשׁ בָּרוּךְ הוּא מַכְתִּיב עָלָיו (בראשית לז, כא): וַיִּשְׁמַע רְאוּבֵן וַיַּצִּלֵהוּ מִיָּדָם, הָיָה טוֹעֲנוֹ וּמוֹלִיכוֹ אֵצֶל אָבִיו, וְאִלּוּ הָיָה...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-cue-vayeshev-5671-04-s01-095"
+      },
+      "source_url": "https://www.sefaria.org/Vayikra_Rabbah_34.8",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01635.html"
+    },
+    {
       "citation_id": "cit-vayeshev-5671-01-s07-03",
       "seg_index": 2,
       "source_anchor": {
@@ -891,13 +924,6 @@
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
-          "citation_id": "cit-vayeshev-5671-01-s07-02",
-          "sefaria_ref": "Rashi on Genesis 37:2:3",
-          "display_he": "רש\"י על בראשית ל״ז:ב׳:ג׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
           "citation_id": "cit-vayeshev-5671-01-s07-01",
           "sefaria_ref": "Ramban on Genesis 37:2:2",
           "display_he": "רמב\"ן על בראשית ל״ז:ב׳:ב׳",
@@ -909,61 +935,6 @@
         [
           105,
           140
-        ]
-      ]
-    },
-    {
-      "citation_id": "cit-vayeshev-5671-01-s07-02",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 36,
-        "char_end": 82,
-        "exact_text": "רש\"י שפי' והוא נער את בני בלהה וגו' שהי' מקרבן"
-      },
-      "category": "rishonim",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "רש\"י על בראשית ל״ז:ב׳:ג׳",
-      "sefaria_ref": "Rashi on Genesis 37:2:3",
-      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_37.2.3",
-      "canonical_excerpt_he": "את בני בלהה. כְּלוֹמַר וְרָגִיל אֵצֶל בְּנֵי בִלְהָה, לְפִי שֶׁהָיוּ אֶחָיו מְבַזִּין אוֹתָן וְהוּא מְקָרְבָן:",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5671-01-s07-02"
-      },
-      "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
-      "cited_via": [
-        {
-          "citation_id": "cit-vayeshev-5671-01-s07-01",
-          "sefaria_ref": "Ramban on Genesis 37:2:2",
-          "display_he": "רמב\"ן על בראשית ל״ז:ב׳:ב׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "chain_children": [
-        {
-          "citation_id": "cit-vayeshev-5671-01-s07-03",
-          "sefaria_ref": "Genesis 37:2",
-          "display_he": "בראשית ל״ז:ב׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          0,
-          11
         ]
       ]
     },
@@ -1002,13 +973,6 @@
           "display_he": "בראשית ל״ז:ב׳",
           "source_text_available": true,
           "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-vayeshev-5671-01-s07-02",
-          "sefaria_ref": "Rashi on Genesis 37:2:3",
-          "display_he": "רש\"י על בראשית ל״ז:ב׳:ג׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
         }
       ],
       "quote_spans": [
@@ -1025,39 +989,6 @@
           544
         ]
       ]
-    },
-    {
-      "citation_id": "cit-cue-vayeshev-5671-04-s01-095",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 734,
-        "char_end": 739,
-        "exact_text": "המדרש"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "ויקרא רבה ל״ד:ח׳",
-      "sefaria_ref": "Vayikra Rabbah 34:8",
-      "sefaria_url": "https://www.sefaria.org/Vayikra_Rabbah_34.8",
-      "canonical_excerpt_he": "...וַתִּשְׂבַּע וַתֹּתַר, אָמַר רַבִּי יִצְחָק אֲנַן שַׁמְעִינַן מִינָהּ תַּרְתֵּי, אוֹ בְּרָכָה שׁוֹרָה בְּיָדוֹ שֶׁל אוֹתוֹ צַדִּיק, אוֹ בְּרָכָה שׁוֹרָה בְּמֵעֶיהָ שֶׁל אוֹתָהּ צַדֶּקֶת, אֶלָּא מִן מַה דִּכְתִיב: וַתֹּאכַל וַתִּשְׂבַּע וַתּוֹתַר, אָנוּ יוֹדְעִין שֶׁבְּרָכָה שׁוֹרָה בְּתוֹךְ מֵעֶיהָ שֶׁל אוֹתָהּ צַדֶּקֶת. אָמַר רַבִּי יִצְחָק, לִמְדָתְךָ תּוֹרָה דֶּרֶךְ אֶרֶץ שֶׁכְּשֶׁיְהֵא אָדָם עוֹשֶׂה מִצְוָה יְהֵא עוֹשֶׂה אוֹתָהּ בְּלֵב שָׂמֵחַ, שֶׁאִלּוּ הָיָה רְאוּבֵן יוֹדֵעַ שֶׁהַקָּדוֹשׁ בָּרוּךְ הוּא מַכְתִּיב עָלָיו (בראשית לז, כא): וַיִּשְׁמַע רְאוּבֵן וַיַּצִּלֵהוּ מִיָּדָם, הָיָה טוֹעֲנוֹ וּמוֹלִיכוֹ אֵצֶל אָבִיו, וְאִלּוּ הָיָה...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-cue-vayeshev-5671-04-s01-095"
-      },
-      "source_url": "https://www.sefaria.org/Vayikra_Rabbah_34.8",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01635.html"
     }
   ],
   "parallels": [

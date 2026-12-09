@@ -218,14 +218,14 @@
             "text": "."
           },
           {
-            "raw_pos": 280,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
             "raw_pos": 298,
             "replace_len": 0,
             "text": ":"
+          },
+          {
+            "raw_pos": 299,
+            "replace_len": 0,
+            "text": "”"
           },
           {
             "raw_pos": 348,
@@ -823,6 +823,35 @@
       ]
     },
     {
+      "citation_id": "cit-cue-vayeshev-5675-09-s01-122",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 538,
+        "char_end": 549,
+        "exact_text": "כמ\"ש הרמב\"ן"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רמב\"ן על התורה",
+      "sefaria_ref": "External:רמב\"ן על התורה",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-vayeshev-5675-09-s01-122",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-vayeshev-5675-09-s01-122"
+      }
+    },
+    {
       "citation_id": "cit-vayeshev-5675-03-s08-10",
       "seg_index": 1,
       "source_anchor": {
@@ -905,7 +934,7 @@
       ],
       "quote_spans": [
         [
-          153,
+          160,
           237
         ]
       ]
@@ -943,8 +972,8 @@
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5675-03-s09-01",
-          "sefaria_ref": "Bereshit Rabbah 48:7",
-          "display_he": "בראשית רבה מ״ח:ז׳",
+          "sefaria_ref": "Tanna DeBei Eliyahu Rabbah 17:1",
+          "display_he": "תנא דבי אליהו רבה י״ז:א׳",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
@@ -967,10 +996,10 @@
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה מ״ח:ז׳",
-      "sefaria_ref": "Bereshit Rabbah 48:7",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_48.7",
-      "canonical_excerpt_he": "...לְבָנֶיךָ, מָה אַתָּה יוֹשֵׁב וּשְׁכִינָה עוֹמֶדֶת, כָּךְ בָּנֶיךָ יוֹשְׁבִין וּשְׁכִינָה עוֹמֶדֶת עַל גַּבָּן, כְּשֶׁיִּשְׂרָאֵל נִכְנָסִים לְבָתֵּי כְנֵסִיּוֹת וּלְבָתֵּי מִדְרָשׁוֹת וְקוֹרִין קְרִיאַת שְׁמַע וְהֵן יוֹשְׁבִים לִכְבוֹדִי וַאֲנִי עַל גַּבָּן, שֶׁנֶּאֱמַר (תהלים פב, א): אֱלֹהִים נִצָּב בַּעֲדַת אֵל. אָמַר רַבִּי חַגַּי בְּשֵׁם רַבִּי יִצְחָק עוֹמֵד אֵין כְּתִיב כָּאן אֶלָּא נִצָּב, אֱטִימוֹס, כְּמָה דְתֵימָא (שמות לג, כא): וְנִצַּבְתָּ עַל הַצּוּר. כְּתִיב (ישעיה סה, כד): וְהָיָה טֶרֶם יִקְרָאוּ וַאֲנִי אֶעֱנֶה, רַבִּי שְׁמוּאֵל בַּר...",
+      "display_ref_he": "תנא דבי אליהו רבה י״ז:א׳",
+      "sefaria_ref": "Tanna DeBei Eliyahu Rabbah 17:1",
+      "sefaria_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Rabbah_17.1",
+      "canonical_excerpt_he": "...(ירמיה ב) הלוך וקראת באזני ירושלים לאמר וגו'. לפיכך עשה הקב\"ה את ישראל קדש בעולם מה הקדש הזה כל האוכל ממנו מתחייב מיתה לשמים כך הם ישראל שנאמר (ירמיה ב) קדש ישראל לה' וגו'. ומהו ביום חתנתו וביום שמחת לבו כשעמדו ישראל על הר סיני לקבל את התורה היה הקב\"ה צופה ובא ואמר בלבבו שמא לא יקבלו ישראל את תורתי עליהן כדרך שלא קבלו עליהן העכו\"ם ויתחתם גזר דין עליהן ויאבדו מן העולם הזה והעולם הבא ח\"ו. אבל אח\"כ כיון שקבלו עליהן עול מלכות שמים בשמחה אף הקדוש ב\"ה ממקום כבודו ותפארתו משמי השמים העליונים ירד עליהן ואמר להן (ישעיה מט) התשכח אשה עולה וגו' ואומר (תהלים קלז)...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
@@ -982,32 +1011,37 @@
         "audit_id": "aud-cit-vayeshev-5675-03-s09-01"
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "OYW (segmentation according to Warsaw 1880)",
+      "source_version_url": "http://mobile.tora.ws/",
       "extra_anchors": [
+        {
+          "char_start": 192,
+          "char_end": 229,
+          "exact_text": "ובתנדב\"א שקבלו עליהן מלכות שמים בשמחה",
+          "quote_spans": [
+            [
+              407,
+              439
+            ]
+          ]
+        },
         {
           "char_start": 427,
           "char_end": 469,
           "exact_text": "ובא רבי בשם ר' יצחק ופירש יותר נצב איטימום",
-          "excerpt_he": "וְהוּא ישֵׁב פֶּתַח הָאֹהֶל כְּחֹם הַיּוֹם (בראשית יח, א), רַבִּי בֶּרֶכְיָה מִשּׁוּם רַבִּי לֵוִי אָמַר יָשַׁב כְּתִיב, בִּקֵּשׁ לַעֲמֹד, אָמַר לוֹ הַקָּדוֹשׁ בָּרוּךְ הוּא שֵׁב, אַתָּה סִימָן לְבָנֶיךָ, מָה אַתָּה יוֹשֵׁב וּשְׁכִינָה עוֹמֶדֶת, כָּךְ בָּנֶיךָ יוֹשְׁבִין וּשְׁכִינָה עוֹמֶדֶת עַל גַּבָּן, כְּשֶׁיִּשְׂרָאֵל נִכְנָסִים לְבָתֵּי כְנֵסִיּוֹת וּלְבָתֵּי מִדְרָשׁוֹת וְקוֹרִין קְרִיאַת שְׁמַע וְהֵן יוֹשְׁבִים לִכְבוֹדִי וַאֲנִי עַל גַּבָּן, שֶׁנֶּאֱמַר (תהלים פב, א): אֱלֹהִים נִצָּב בַּעֲדַת אֵל. אָמַר רַבִּי חַגַּי בְּשֵׁם רַבִּי יִצְחָק עוֹמֵד אֵין כְּתִיב כָּאן אֶלָּא נִצָּב, אֱטִימוֹס, כְּמָה דְתֵימָא (שמות לג, כא): וְנִצַּבְתָּ...",
-          "quote_spans": [
-            [
-              517,
-              553
-            ]
-          ]
+          "excerpt_he": "...והיו מה\"ש מרננים אחריהם ואומרים בודאי יש בהם כאלו כמעשה אברהם יצחק ויעקב לפי שלא שינו שמם ולשונם לכך נאמר בעטרה שעטרה לו אמו: ד\"א מהו בעטרה וגו' כשיצאו ממצרים למדבר על חררה אחת יצאו ולא הרהרו אחר דרכיו של הקב\"ה ולא אמרו שום דבר אלא היו תמימי דרך בדבר ואם רוצה אתה ללמוד וחפץ אתה בדברי תורה צא ולמד מירמיה מה שאמר בהן ביוצאי מצרים (ירמיה ב) הלוך וקראת באזני ירושלים לאמר וגו'. לפיכך עשה הקב\"ה את ישראל קדש בעולם מה הקדש הזה כל האוכל ממנו מתחייב מיתה לשמים כך הם ישראל שנאמר (ירמיה ב) קדש ישראל לה' וגו'. ומהו ביום חתנתו וביום שמחת לבו כשעמדו ישראל על הר סיני לקבל את התורה היה הקב\"ה צופה ובא ואמר בלבבו שמא לא יקבלו ישראל את תורתי עליהן כדרך שלא קבלו..."
         },
         {
           "char_start": 714,
           "char_end": 754,
           "exact_text": "בקש לעמוד אמר לו הקב\"ה שב אתה סימן לבניך",
-          "excerpt_he": "...רַבִּי בֶּרֶכְיָה מִשּׁוּם רַבִּי לֵוִי אָמַר יָשַׁב כְּתִיב, בִּקֵּשׁ לַעֲמֹד, אָמַר לוֹ הַקָּדוֹשׁ בָּרוּךְ הוּא שֵׁב, אַתָּה סִימָן לְבָנֶיךָ, מָה אַתָּה יוֹשֵׁב וּשְׁכִינָה עוֹמֶדֶת, כָּךְ בָּנֶיךָ יוֹשְׁבִין וּשְׁכִינָה עוֹמֶדֶת עַל גַּבָּן, כְּשֶׁיִּשְׂרָאֵל נִכְנָסִים לְבָתֵּי כְנֵסִיּוֹת וּלְבָתֵּי מִדְרָשׁוֹת וְקוֹרִין קְרִיאַת שְׁמַע וְהֵן יוֹשְׁבִים לִכְבוֹדִי וַאֲנִי עַל גַּבָּן, שֶׁנֶּאֱמַר (תהלים פב, א): אֱלֹהִים נִצָּב בַּעֲדַת אֵל. אָמַר רַבִּי חַגַּי בְּשֵׁם רַבִּי יִצְחָק עוֹמֵד אֵין כְּתִיב כָּאן אֶלָּא נִצָּב, אֱטִימוֹס, כְּמָה דְתֵימָא (שמות לג, כא): וְנִצַּבְתָּ עַל הַצּוּר. כְּתִיב (ישעיה סה, כד): וְהָיָה טֶרֶם...",
+          "excerpt_he": "...המגפה אשר יגוף ה' את כל העמים אשר צבאו על ירושלים המק בשרו והוא עומד על רגליו ועיניו תמקנה בחוריהן ולשונו תמק בפיהם כך נעשה לחזקיהו מלך יהודה ולדורו כיצד שנאמר (ישעיה לז) ויצא מלאך ה' ויך במחנה אשור מאה ושמונים וחמשה אלף וגו' וקבע להם נחמה שהיא מדה טובה בעולם שנאמר (ישעיה מ) נחמו נחמו עמי יאמר אלקיכם וגו'. משלו משל למה\"ד למלך בשר ודם שכעס על אשתו והיה לו ממנה בן כמו שנים עשר חודש ובכל יום מכניסין אותו לפניו והיה מגפפו ומחבקו ומנשקו ואוחזו בשתי ידיו ומושיבו בין ברכיו ואומר לו אלמלא רחמי שרבים עליך כבר הוצאתי את אמך מתוך ביתי כך אמר הקדוש ברוך הוא לישראל שנאמר (הושע ו) מה אעשה לך אפרים מה אעשה לך יהודה וגו' ואומר (הושע יא) לא אעשה חרון אפי לא...",
           "quote_spans": [
             [
-              65,
-              147
+              540,
+              554
             ]
           ]
         }
@@ -1023,45 +1057,8 @@
       ],
       "quote_spans": [
         [
-          214,
-          230
-        ]
-      ]
-    },
-    {
-      "citation_id": "cit-vayeshev-5675-03-s09-03",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 192,
-        "char_end": 229,
-        "exact_text": "ובתנדב\"א שקבלו עליהן מלכות שמים בשמחה"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "תנא דבי אליהו רבה י״ז:א׳",
-      "sefaria_ref": "Tanna DeBei Eliyahu Rabbah 17:1",
-      "sefaria_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Rabbah_17.1",
-      "canonical_excerpt_he": "...התורה היה הקב\"ה צופה ובא ואמר בלבבו שמא לא יקבלו ישראל את תורתי עליהן כדרך שלא קבלו עליהן העכו\"ם ויתחתם גזר דין עליהן ויאבדו מן העולם הזה והעולם הבא ח\"ו. אבל אח\"כ כיון שקבלו עליהן עול מלכות שמים בשמחה אף הקדוש ב\"ה ממקום כבודו ותפארתו משמי השמים העליונים ירד עליהן ואמר להן (ישעיה מט) התשכח אשה עולה וגו' ואומר (תהלים קלז) אם אשכחך ירושלים תשכח ימיני תדבק לשוני לחכי אם לא אזכרכי וגו'. וכיון שקבלו ישראל עול מלכות שמים בשמחה ואמרו כל אשר דבר ה' נעשה ונשמע מיד אמר הקב\"ה למשה שיאמר לישראל שיעשו לו משכן שנאמר (שמות כה) דבר אל בנ\"י וגו' ועשו לי מקדש ושכנתי בתוכם...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5675-03-s09-03"
-      },
-      "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "OYW (segmentation according to Warsaw 1880)",
-      "source_version_url": "http://mobile.tora.ws/",
-      "quote_spans": [
-        [
-          171,
-          203
+          413,
+          433
         ]
       ]
     },
@@ -1126,35 +1123,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
-      "citation_id": "cit-cue-vayeshev-5675-09-s01-122",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 538,
-        "char_end": 549,
-        "exact_text": "כמ\"ש הרמב\"ן"
-      },
-      "category": "rishonim",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "רמב\"ן על התורה",
-      "sefaria_ref": "External:רמב\"ן על התורה",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-vayeshev-5675-09-s01-122",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
-      },
-      "verification": {
-        "status": "unconfirmed_marked_circle",
-        "method": "deterministic_ngram",
-        "confidence": 0.5,
-        "audit_id": "aud-cit-cue-vayeshev-5675-09-s01-122"
-      }
     }
   ],
   "parallels": [

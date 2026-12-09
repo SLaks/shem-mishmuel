@@ -977,7 +977,7 @@
       "display_ref_he": "סוכה נ״ה ע״ב",
       "sefaria_ref": "Sukkah 55b",
       "sefaria_url": "https://www.sefaria.org/Sukkah_55b",
-      "canonical_excerpt_he": "...לְמָחָר, אֶלָּא חוֹזְרִין חֲלִילָה. אָמַר רַבִּי (אֶלְעָזָר): הָנֵי שִׁבְעִים פָּרִים כְּנֶגֶד מִי — כְּנֶגֶד שִׁבְעִים אוּמּוֹת. פַּר יְחִידִי לָמָּה — כְּנֶגֶד אוּמָּה יְחִידָה. מָשָׁל לְמֶלֶךְ בָּשָׂר וָדָם שֶׁאָמַר לַעֲבָדָיו: עֲשׂוּ לִי סְעוּדָה גְּדוֹלָה. לְיוֹם אַחֲרוֹן אָמַר לְאוֹהֲבוֹ: עֲשֵׂה לִי סְעוּדָה קְטַנָּה כְּדֵי שֶׁאֵהָנֶה מִמְּךָ. אָמַר רַבִּי יוֹחָנָן: אוֹי לָהֶם לַגּוֹיִים, שֶׁאִבְּדוּ — וְאֵין יוֹדְעִין מַה שֶּׁאִבְּדוּ. בִּזְמַן שֶׁבֵּית הַמִּקְדָּשׁ קַיָּים, מִזְבֵּחַ מְכַפֵּר עֲלֵיהֶן. וְעַכְשָׁיו, מִי מְכַפֵּר עֲלֵיהֶן?!...",
+      "canonical_excerpt_he": "...רַבָּנַן: מַאי לֹא שִׁלְּשׁוּ — בְּפָרֵי הַחַג. וּמַאי קָא מַשְׁמַע לַן! הָא קָא מַשְׁמַע לַן: מִי שֶׁהִקְרִיב פָּרִים הַיּוֹם — לֹא יַקְרִיב לְמָחָר, אֶלָּא חוֹזְרִין חֲלִילָה. אָמַר רַבִּי (אֶלְעָזָר): הָנֵי שִׁבְעִים פָּרִים כְּנֶגֶד מִי — כְּנֶגֶד שִׁבְעִים אוּמּוֹת. פַּר יְחִידִי לָמָּה — כְּנֶגֶד אוּמָּה יְחִידָה. מָשָׁל לְמֶלֶךְ בָּשָׂר וָדָם שֶׁאָמַר לַעֲבָדָיו: עֲשׂוּ לִי סְעוּדָה גְּדוֹלָה. לְיוֹם אַחֲרוֹן אָמַר לְאוֹהֲבוֹ: עֲשֵׂה לִי סְעוּדָה קְטַנָּה כְּדֵי שֶׁאֵהָנֶה מִמְּךָ. אָמַר רַבִּי יוֹחָנָן: אוֹי לָהֶם לַגּוֹיִים, שֶׁאִבְּדוּ —...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
@@ -995,8 +995,8 @@
       "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
       "quote_spans": [
         [
-          104,
-          131
+          246,
+          273
         ]
       ]
     },
@@ -1146,6 +1146,96 @@
         [
           0,
           185
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-cue-chanukah-5674-01-s03-021",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 307,
+        "char_end": 370,
+        "exact_text": "למדה תורה דרך ארץ שאם יהי' לאדם אכסנאי ביום ראשון מאכילו פטומות"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "מדרש תנחומא, פנחס",
+      "sefaria_ref": "External:מדרש תנחומא, פנחס",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-chanukah-5674-01-s03-021",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-chanukah-5674-01-s03-021"
+      },
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-chanukah-5674-01-s03-022",
+          "sefaria_ref": "Rashi on Numbers 29:36:1",
+          "display_he": "רש\"י על במדבר כ״ט:ל״ו:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-cue-chanukah-5674-01-s03-022",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 298,
+        "char_end": 375,
+        "exact_text": "ברש\"י שם למדה תורה דרך ארץ שאם יהי' לאדם אכסנאי ביום ראשון מאכילו פטומות וכו'"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "רש\"י על במדבר כ״ט:ל״ו:א׳",
+      "sefaria_ref": "Rashi on Numbers 29:36:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Numbers_29.36.1",
+      "canonical_excerpt_he": "פר אחד איל אחד. אֵלּוּ כְנֶגֶד יִשְׂרָאֵל, הִתְעַכְּבוּ לִי מְעַט עוֹד, וּלְשׁוֹן חִבָּה הוּא זֶה, כְּבָנִים הַנִּפְטָרִים מֵאֲבִיהֶם וְהוּא אוֹמֵר לָהֶם קָשָׁה עָלַי פְּרֵדַתְכֶם, עַכְּבוּ עוֹד יוֹם אֶחָד, מָשָׁל לְמֶלֶךְ שֶׁעָשָׂה סְעוּדָה כוּ', כִּדְאִיתָא בְמַסֶּכֶת סֻכָּה (שם); וּבְמִדְרַשׁ רַבִּי תַנְחוּמָא: לִמְּדָה תוֹרָה דֶּרֶךְ אֶרֶץ שֶׁמִּי שֶׁיֵּשׁ לוֹ אַכְסְנַאי יוֹם רִאשׁוֹן יַאֲכִילֶנּוּ פְּטוּמוֹת, לְמָחָר יַאֲכִילֶנּוּ דָּגִים, לְמָחָר בְּשַׂר בְּהֵמָה, לְמָחָר מַאֲכִילוֹ קִטְנִית, לְמָחָר מַאֲכִילוֹ יָרָק, פּוֹחֵת וְהוֹלֵךְ כְּפָרֵי הֶחָג:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-chanukah-5674-01-s03-022"
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-cue-chanukah-5674-01-s03-021",
+          "sefaria_ref": "External:מדרש תנחומא, פנחס",
+          "display_he": "מדרש תנחומא, פנחס",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-cit-cue-chanukah-5674-01-s03-021"
+        }
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann -- corrected vocalization",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+      "quote_spans": [
+        [
+          316,
+          345
+        ],
+        [
+          367,
+          416
         ]
       ]
     },
@@ -1427,9 +1517,9 @@
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "שבת כ״א ע״ב",
-      "sefaria_ref": "Shabbat 21b:6",
-      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.6",
-      "canonical_excerpt_he": "אָמַר עוּלָּא: פְּלִיגִי בַּהּ תְּרֵי אָמוֹרָאֵי בְּמַעְרְבָא, רַבִּי יוֹסֵי בַּר אָבִין וְרַבִּי יוֹסֵי בַּר זְבִידָא. חַד אָמַר טַעְמָא דְּבֵית שַׁמַּאי כְּנֶגֶד יָמִים הַנִּכְנָסִין, וְטַעְמָא דְּבֵית הִלֵּל כְּנֶגֶד יָמִים הַיּוֹצְאִין. וְחַד אָמַר טַעְמָא דְּבֵית שַׁמַּאי כְּנֶגֶד פָּרֵי הַחַג, וְטַעְמָא דְּבֵית הִלֵּל דְּמַעֲלִין בַּקֹּדֶשׁ וְאֵין מוֹרִידִין.",
+      "sefaria_ref": "Shabbat 21b:5",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.5",
+      "canonical_excerpt_he": "תָּנוּ רַבָּנַן: מִצְוַת חֲנוּכָּה, נֵר אִישׁ וּבֵיתוֹ. וְהַמְהַדְּרִין, נֵר לְכׇל אֶחָד וְאֶחָד. וְהַמְהַדְּרִין מִן הַמְהַדְּרִין, בֵּית שַׁמַּאי אוֹמְרִים: יוֹם רִאשׁוֹן מַדְלִיק שְׁמֹנָה, מִכָּאן וְאֵילָךְ פּוֹחֵת וְהוֹלֵךְ. וּבֵית הִלֵּל אוֹמְרִים: יוֹם רִאשׁוֹן מַדְלִיק אַחַת, מִכָּאן וְאֵילָךְ מוֹסִיף וְהוֹלֵךְ.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
@@ -1447,8 +1537,12 @@
       "source_version_url": "https://www.sefaria.org",
       "quote_spans": [
         [
-          287,
-          299
+          133,
+          147
+        ],
+        [
+          210,
+          227
         ]
       ]
     },
@@ -1648,96 +1742,6 @@
           31,
           57
         ]
-      ]
-    },
-    {
-      "citation_id": "cit-cue-chanukah-5674-01-s03-022",
-      "seg_index": 3,
-      "source_anchor": {
-        "char_start": 298,
-        "char_end": 375,
-        "exact_text": "ברש\"י שם למדה תורה דרך ארץ שאם יהי' לאדם אכסנאי ביום ראשון מאכילו פטומות וכו'"
-      },
-      "category": "rishonim",
-      "citation_mode": "paraphrase",
-      "usage_role": "kushya_target",
-      "display_ref_he": "רש\"י על במדבר כ״ט:ל״ו:א׳",
-      "sefaria_ref": "Rashi on Numbers 29:36:1",
-      "sefaria_url": "https://www.sefaria.org/Rashi_on_Numbers_29.36.1",
-      "canonical_excerpt_he": "פר אחד איל אחד. אֵלּוּ כְנֶגֶד יִשְׂרָאֵל, הִתְעַכְּבוּ לִי מְעַט עוֹד, וּלְשׁוֹן חִבָּה הוּא זֶה, כְּבָנִים הַנִּפְטָרִים מֵאֲבִיהֶם וְהוּא אוֹמֵר לָהֶם קָשָׁה עָלַי פְּרֵדַתְכֶם, עַכְּבוּ עוֹד יוֹם אֶחָד, מָשָׁל לְמֶלֶךְ שֶׁעָשָׂה סְעוּדָה כוּ', כִּדְאִיתָא בְמַסֶּכֶת סֻכָּה (שם); וּבְמִדְרַשׁ רַבִּי תַנְחוּמָא: לִמְּדָה תוֹרָה דֶּרֶךְ אֶרֶץ שֶׁמִּי שֶׁיֵּשׁ לוֹ אַכְסְנַאי יוֹם רִאשׁוֹן יַאֲכִילֶנּוּ פְּטוּמוֹת, לְמָחָר יַאֲכִילֶנּוּ דָּגִים, לְמָחָר בְּשַׂר בְּהֵמָה, לְמָחָר מַאֲכִילוֹ קִטְנִית, לְמָחָר מַאֲכִילוֹ יָרָק, פּוֹחֵת וְהוֹלֵךְ כְּפָרֵי הֶחָג:",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.9,
-        "audit_id": "aud-cit-cue-chanukah-5674-01-s03-022"
-      },
-      "chain_children": [
-        {
-          "citation_id": "cit-cue-chanukah-5674-01-s03-021",
-          "sefaria_ref": "External:מדרש תנחומא, פנחס",
-          "display_he": "מדרש תנחומא, פנחס",
-          "source_text_available": false,
-          "source_provider": "unavailable",
-          "unresolved_source_id": "unres-cit-cue-chanukah-5674-01-s03-021"
-        }
-      ],
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann -- corrected vocalization",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
-      "quote_spans": [
-        [
-          316,
-          345
-        ],
-        [
-          367,
-          416
-        ]
-      ]
-    },
-    {
-      "citation_id": "cit-cue-chanukah-5674-01-s03-021",
-      "seg_index": 3,
-      "source_anchor": {
-        "char_start": 307,
-        "char_end": 370,
-        "exact_text": "למדה תורה דרך ארץ שאם יהי' לאדם אכסנאי ביום ראשון מאכילו פטומות"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "paraphrase",
-      "usage_role": "kushya_target",
-      "display_ref_he": "מדרש תנחומא, פנחס",
-      "sefaria_ref": "External:מדרש תנחומא, פנחס",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-chanukah-5674-01-s03-021",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
-      },
-      "verification": {
-        "status": "unconfirmed_marked_circle",
-        "method": "deterministic_ngram",
-        "confidence": 0.5,
-        "audit_id": "aud-cit-cue-chanukah-5674-01-s03-021"
-      },
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-chanukah-5674-01-s03-022",
-          "sefaria_ref": "Rashi on Numbers 29:36:1",
-          "display_he": "רש\"י על במדבר כ״ט:ל״ו:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
       ]
     }
   ],
