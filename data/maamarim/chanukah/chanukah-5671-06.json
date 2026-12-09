@@ -1144,5 +1144,47 @@
       "centrality": "flagship",
       "distinctive_contribution_he": "ההדלקה מסלקת את המסך המבדיל ומגלה את המנורה העליונה הדולקת לעולם"
     }
+  ],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-chanukah-5671-06-s02-005",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 501,
+        "char_end": 505,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 1:9-10:1",
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.1.9-10",
+      "target_excerpt_he": "להבין ענין כבתה אין זקוק לה שלא מצינו כה\"ג בכל המצות, ונראה דהנה בזוה\"ק פ' בשלח ואתם תחרישון לא תתערון מלה דבעתיקא תליא מילתא, והפי' שמעתי מכ\"ק אבי אדומו\"ר זצ\"ל הרכ\"מ ששם בעתיקא מחמת גובה המקום אין בכח האדם לעורר בתפילה, וזה לשון עתיקא שנעתק מהגיע שם התעוררת האדם ע\"כ, והנה ידוע דבחנוכה מאיר אור רם ונשא וגבה מאד, וצריך להבין איך אנו יכולין לעורר זה בהדלקתנו הנרות, אך י\"ל דלמעלה תמיד שופע אור ההוא משעה שהדליק אהרן את המנורה כדבעינן למימר לקמן, אך יש מסכים רבים המסתירים שלא יאיר",
+      "resolution_method": "blind_verified",
+      "confidence": 0.85,
+      "target_maamar_id": "chanukah-5671-06",
+      "target_seg_index": 1,
+      "shared_source_refs": [
+        "Leviticus 16:17",
+        "Jerusalem Talmud Yoma 1:5:6"
+      ]
+    },
+    {
+      "self_ref_id": "sref-chanukah-5671-06-s02-006",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1108,
+        "char_end": 1112,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 1:9-10:1",
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.1.9-10",
+      "target_excerpt_he": "להבין ענין כבתה אין זקוק לה שלא מצינו כה\"ג בכל המצות, ונראה דהנה בזוה\"ק פ' בשלח ואתם תחרישון לא תתערון מלה דבעתיקא תליא מילתא, והפי' שמעתי מכ\"ק אבי אדומו\"ר זצ\"ל הרכ\"מ ששם בעתיקא מחמת גובה המקום אין בכח האדם לעורר בתפילה, וזה לשון עתיקא שנעתק מהגיע שם התעוררת האדם ע\"כ, והנה ידוע דבחנוכה מאיר אור רם ונשא וגבה מאד, וצריך להבין איך אנו יכולין לעורר זה בהדלקתנו הנרות, אך י\"ל דלמעלה תמיד שופע אור ההוא משעה שהדליק אהרן את המנורה כדבעינן למימר לקמן, אך יש מסכים רבים המסתירים שלא יאיר",
+      "resolution_method": "blind_verified",
+      "confidence": 0.85,
+      "target_maamar_id": "chanukah-5671-06",
+      "target_seg_index": 1
+    }
   ]
 }

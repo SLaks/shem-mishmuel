@@ -1014,5 +1014,28 @@
       "guiding_question_he": "מה בין הסבר ספר החינוך את דרשת ונטמתם בם כטמטום מעינות השכל לבין פירוש השם משמואל כטמטום הלב בפני הארת הרצון העליון?"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-chanukah-5673-01-s03-021",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 37,
+        "char_end": 41,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 9:2",
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.9",
+      "target_excerpt_he": "בימי מתתיהו וכו' כשעמדה מלכות יון הרשעה על עמך ישראל להשכיחם תורתך ולהעבירם מחקי רצונך, וכ\"ק אבי אדומו\"ר זצללה\"ה דקדק מלשון מחקי שביותר היו היוונים מתנגדים לחקים שהם בלי טעם אלא למעלה מהטעם והרשעים הללו שהי' בהם חכמת הפלסופים וכמ\"ש הרמב\"ן שחשב הוא ותלמידיו הרשעים שכל שאיננו משיג בשכלו איננו אמת ע\"כ הי' מתנגדים ביותר לחקים עכ\"ד, ונראה להוסיף בה דברים ולדקדק עוד מלשון חקי רצונך כאלו החקים תלוים ברצון ולשון להשכיחם תורתך, והיינו דהנה ענין רצון הוא למעלה מהטעם וכמאמר החכם אין טעם",
+      "resolution_method": "blind_verified",
+      "confidence": 0.85,
+      "target_maamar_id": "chanukah-5673-01",
+      "target_seg_index": 2,
+      "shared_source_refs": [
+        "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving 7"
+      ]
+    }
+  ]
 }

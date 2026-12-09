@@ -1496,5 +1496,25 @@
       "centrality": "flagship",
       "distinctive_contribution_he": "הכרת שפלות המצב אינה מביאה לייאוש אלא להתפרצות של אהבה, הלל והודאה המטהרים את האדם."
     }
+  ],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-chanukah-5678-02-s04-102",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 521,
+        "char_end": 525,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 44:3",
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.44",
+      "target_excerpt_he": "והנה עם מה שהיונים החשיכו עיניהם של ישראל גרמו עוד שכל דרך איש הי' ישר בעיניו ולא ראו את מומי ונגעי עצמם, כי כך היא המדה שכל איש שהוא יותר שפל נדמה לו שהוא יוצא ביותר ידי חובתו להשי\"ת וכשנצחום נפקחו עיניהם לראות עד כמה נתרחקו ללכת אורחות עקלקלות, ונתעורר בקרבם רגש אהבה להתחיל מחדש בעבודה, וזהו ענין חנוכה שכל ענין חינוך הוא התחלת הדבר בהתלהבות ורגש, וכך הוא לדורות במצות נ\"ח שאור הנרות מדחה החושך מלב ישראל וכל הרוצה לראות רואה, ומבין על מצבו, עד כמה ירד פלאים, וממילא נתעורר רגש",
+      "resolution_method": "blind_verified",
+      "confidence": 0.85,
+      "target_maamar_id": "chanukah-5678-02",
+      "target_seg_index": 3
+    }
   ]
 }

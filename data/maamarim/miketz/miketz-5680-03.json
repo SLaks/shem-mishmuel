@@ -905,5 +905,43 @@
       "guiding_question_he": "במה מקביל הפרי צדיק לתמיהת בעל השם משמואל על עונש החשמונאים למרות הסכמת ישראל?"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-miketz-5680-03-s04-346",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 206,
+        "char_end": 210,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 11:15-18:3",
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.11.15-18",
+      "target_excerpt_he": "ומעתה יש ליתן טעם על החשמונאים שנטלו לעצמן המלוכה, דהנה הם קדשו ש\"ש בפרהסיא ונעשה ע\"י נס גדול מאד עד שנקבע זכר לדורות, ע\"כ זכו נמי למעלות המלוכה כנ\"ל, ואין ענין הכהונה שבחשאי מתנגד להם, וגם זאת שעשו מלחמה שהוא מדת הדין, ובהכרח לומר שזכו למעלה גבוה מאד, למעלה מחלוקת המדות, ואין ענין הכהונה שוב עומד לנגדם בנטילת המלכות, ולא מיגרע גרעו בענין זה משאר שבטים, אשר לפי דברינו הנ\"ל אינם באיסור זה אפי' למ\"ד אין מושחין כהנים מלכים משום לא יסור וכו', ואפי' לדעת הרמב\"ן שגם שאר השבטים בכלל",
+      "resolution_method": "blind_verified",
+      "confidence": 0.85,
+      "target_maamar_id": "miketz-5680-03",
+      "target_seg_index": 3
+    },
+    {
+      "self_ref_id": "sref-miketz-5680-03-s04-347",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 327,
+        "char_end": 331,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 11:15-18:3",
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.11.15-18",
+      "target_excerpt_he": "ומעתה יש ליתן טעם על החשמונאים שנטלו לעצמן המלוכה, דהנה הם קדשו ש\"ש בפרהסיא ונעשה ע\"י נס גדול מאד עד שנקבע זכר לדורות, ע\"כ זכו נמי למעלות המלוכה כנ\"ל, ואין ענין הכהונה שבחשאי מתנגד להם, וגם זאת שעשו מלחמה שהוא מדת הדין, ובהכרח לומר שזכו למעלה גבוה מאד, למעלה מחלוקת המדות, ואין ענין הכהונה שוב עומד לנגדם בנטילת המלכות, ולא מיגרע גרעו בענין זה משאר שבטים, אשר לפי דברינו הנ\"ל אינם באיסור זה אפי' למ\"ד אין מושחין כהנים מלכים משום לא יסור וכו', ואפי' לדעת הרמב\"ן שגם שאר השבטים בכלל",
+      "resolution_method": "blind_verified",
+      "confidence": 0.85,
+      "target_maamar_id": "miketz-5680-03",
+      "target_seg_index": 3
+    }
+  ]
 }

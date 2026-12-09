@@ -870,5 +870,25 @@
       "guiding_question_he": "מדוע נאמרה לשון אחדות בפתרון הפרות והשבלים הטובות ולא ברעות?"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-miketz-5678-02-s02-320",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 97,
+        "char_end": 110,
+        "exact_text": "כבר אמרנו בזה"
+      },
+      "cue_kind": "generic_self",
+      "target_unit_ref": "Shem MiShmuel, Miketz 2:12",
+      "display_ref_he": "שם משמואל, מקץ ב׳:י״ב",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_2.12",
+      "target_excerpt_he": "מה שבפתרון פרות הטובות ושבלים הטובות אמר חלום אחד הוא, ובפרות הרעות ושבלים הרעות לא סיים חלום אחד הוא, ויראה שמפני זה דקדקו במדרש שמ\"ב שנה הי' צריך להיות שנות רעב, ויש לומר עוד דשבע שני שבע באים מסטרא דקדושה מקום האחדות ע\"כ נאמר בהם חלום אחד הוא היינו שבא ממקום האחדות, כי בזה נקבצו כל נצוצות הקדושות למצרים כדי שישראל יעלום ביציאתם ממצרים, וכמו שרמזו ז\"ל כל כסף וזהב שבעולם יוסף לקטו והביאו למצרים וכשעלו ממצרים נטלוהו עמהם, וע\"כ הי' השני שבע רק מסטרא דקדושה וממקום גבוה דוקא, אבל שבע שני הרעב שהוא מהסט\"א לא נאמר בהם אחד:",
+      "resolution_method": "blind_verified",
+      "confidence": 0.891,
+      "target_maamar_id": "miketz-5672-05",
+      "target_seg_index": 1
+    }
+  ]
 }

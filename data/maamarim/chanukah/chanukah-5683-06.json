@@ -2270,5 +2270,31 @@
       "centrality": "core",
       "distinctive_contribution_he": "תקנת נרות, הלל והודאה משיבה לישראל את אורות יעקב, יוסף ודוד שנלחמו בהם היוונים בגזירות שבת, מילה וחודש."
     }
+  ],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-chanukah-5683-06-s02-193",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 77,
+        "char_end": 86,
+        "exact_text": "כבר דברנו"
+      },
+      "cue_kind": "generic_self",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 60",
+      "display_ref_he": "שם משמואל, חנוכה ס׳",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_60",
+      "target_excerpt_he": "ליל ו' קבעום ועשאום ימים טובים בהלל והודאה, בסמ\"ג קבעום היינו הנרות, וכבר הגדנו דהא דעשאן ימים טובים נמי אנרות קאי, שמאיר בהם מאור שנברא ביום ראשון כמו בכל יו\"ט שבזוה\"ק שמאיר בו מאור שנברא ביום ראשון, דאל\"ה לא הי' שייך לקרותם ימים טובים אחר שמותרים במלאכה וכבש\"ס מגילה דמלאכה לא קבילו עלייהו ע\"כ לא כתיב יו\"ט, וממוצא הדברים ששלשה דברים תקנו, נרות, הלל, והודאה: ונראה לפרש דהנה כתיב וחושך ע\"פ תהום, ובמדרש חושך זו מלכות יון שהחשיכו עיניהם של ישראל בגזירתם, ואח\"כ ביום הראשון נברא האור, וביום השני יהי רקיע להבדיל בין מים למים, וביום השלישי יקוו המים אל מקום אחד, ותדשא הארץ, ונראה דהנה ברמ\"ז דר\"ת חשך הוא, חמור, שור כלב, וידוע בזוה\"ק דמהרכבת קליפת שור",
+      "resolution_method": "blind_verified",
+      "confidence": 0.98,
+      "target_maamar_id": "chanukah-5680-07",
+      "target_seg_index": 2,
+      "shared_source_refs": [
+        "Bereshit Rabbah 2:4",
+        "Mikdash Melekh, RaMaZ Commentary on Zohar 2:192b:18",
+        "Genesis 16:12",
+        "Targum Jonathan on Genesis 16:12"
+      ]
+    }
   ]
 }

@@ -1202,5 +1202,25 @@
       "centrality": "flagship",
       "distinctive_contribution_he": "המצווה וקבלת עול מלכות שמים כתכלית ולא כאמצעי"
     }
+  ],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-vayeshev-5675-09-s02-426",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 755,
+        "char_end": 760,
+        "exact_text": "וכנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 7:8-9:1",
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.7.8-9",
+      "target_excerpt_he": "במדרש והוא יושב פתח האוהל וגו' ר' ברכי' משם ר' לוי ישב כתיב ביקש לעמוד אמר לו הקב\"ה שב אתה סימן לבניך מה אתה יושב ושכינה עומדת כך בניך יושבים ושכינה עומדת ע\"ג כשישראל נכנסין לבתי כנסיות ולבתי מדרשות וקורין ק\"ש והן יושבין לכבודי ואני על גבן שנאמר אלקים נצב בעדת אל, נראה לפרש עפ\"י דברי המדרש פ' בשלח עד שאמרו ישראל את השירה על הים כביכול עומד שנאמר עמד וימודד ארץ וכשאמרו ישראל את השירה על הים כביכול יושב הה\"ד נכון כסאך מאז אז ישיר משה עכ\"ד, והפי' כמו להבדיל באדם כשהוא טרח ומשתדל",
+      "resolution_method": "blind_verified",
+      "confidence": 0.85,
+      "target_maamar_id": "vayeshev-5675-09",
+      "target_seg_index": 1
+    }
   ]
 }

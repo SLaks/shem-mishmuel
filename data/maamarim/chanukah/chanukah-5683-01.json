@@ -1442,5 +1442,28 @@
       "centrality": "core",
       "distinctive_contribution_he": "מדוע לא תיקנו חכמים שבעה ימים דומיא דמנורת המקדש אלא שמונה דווקא."
     }
+  ],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-chanukah-5683-01-s05-191",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 551,
+        "char_end": 555,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 73:2",
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.73",
+      "target_excerpt_he": "הנה במנורה הי' שבעה נרות ובחנוכה שמונה, ולא תקנו דומיא דמנורה משום דהנס הי' שמונה ימים, אך גם זה בוודאי לא הי' במקרה שיהיו נזקקים לנס שמונה ימים, ונראה דהנה כתיב לעתיד והקימוני עליו שבעה רועים ושמונה נסיכי אדם, ובהרב ז\"ל דאלו מקבילים לאלו לפי דרכו ז\"ל, ובעניותן יש לומר דהנה ענין שבעה רועים ושמונה נסיכי אדם יש להבין מה עבידתייהו, ומהו ההפרש בין הרועים להנסיכים, ונראה דתעודת הרועים להכניס בלב ישראל שהיו נמשכים אחר השו\"ת כצאן הנמשכים אחר הרועה מעצמם בלי התבוננות רק מצד אמונה, וכ",
+      "resolution_method": "blind_verified",
+      "confidence": 0.85,
+      "target_maamar_id": "chanukah-5683-01",
+      "target_seg_index": 2,
+      "shared_source_refs": [
+        "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving 6"
+      ]
+    }
   ]
 }

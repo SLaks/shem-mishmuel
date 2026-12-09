@@ -857,5 +857,25 @@
       "one_line_note_he": "במאמר אחר (חנוכה ע״ז) מבאר השם משמואל את היפוך הצדדים מנקודת מבטו של בעל הבית הפנימי."
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-chanukah-5676-04-s03-067",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 515,
+        "char_end": 519,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 31:2",
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.31",
+      "target_excerpt_he": "מזוזה בימין ונ\"ח בשמאל, ובבעל העיטור הביא הנוסחא ובעה\"ב בטלית מצויצת ביניהם, ויש להבין ציצית מה עביד הכא, ונראה דהנה אמרו ז\"ל כל שלא אמר אמת ויציב שחרית ואמת ואמונה ערבית לא יצא ידי חובתו ואיתא בספרים הרמז שחרית הוא בעת שהשכל בהיר וערבית הוא בעת קטנות המוחין, ובשחרית צריכין להתאמץ בהשגה עד שיהי' האלקית כאלו רואה בעיניו בבחי' ראי' וזה אמת ויציב, מלשון יציבא מילתא, ובלילה להיות איתן באמונה שאף שהשכל איננו בהיר יהי' בבחי' אמונה, ומ\"מ אמרו ז\"ל כדי להזכיר מדת יום בלילה ומדת לילה ב",
+      "resolution_method": "blind_verified",
+      "confidence": 0.85,
+      "target_maamar_id": "chanukah-5676-04",
+      "target_seg_index": 2
+    }
+  ]
 }

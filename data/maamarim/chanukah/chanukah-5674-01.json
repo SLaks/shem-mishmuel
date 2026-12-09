@@ -1896,5 +1896,25 @@
       "centrality": "core",
       "distinctive_contribution_he": "הקבלת פרי החג להכנעת הקליפות לעומת ריבוי האור הפנימי במנורה."
     }
+  ],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-chanukah-5674-01-s05-043",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 393,
+        "char_end": 397,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 18:4",
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.18",
+      "target_excerpt_he": "אך נראה דענין פרי החג היות ישראל הי' עומדים בימים הנוראים בדין, והי' מרוחקים, וכמו שכתב הרבי ר' בונם זצללה\"ה שמרחוק ה' נראה לי זה סוד ר\"ה, וכאשר יוצאין זכאין ומתקרבין ישראל אחר היותם מרוחקים כמ\"ש וימינו תחבקני שזה סוכות, מזה נתוסף אהבה ושמחה לישראל עד מאד, הרבה יותר ממי שלא הי' לו ריחוק מעולם, ובזה מובן שסוכות הוא זמן שמחתנו יותר מכל המועדים, והנה ידוע דברי הרמב\"ן בפסוק אם תעירו ואם תעוררו את האהבה עד שתחפץ, שכאשר בא לאדם אהבה להשי\"ת יניחנו בחפץ של מצוה, זה בתורה וזה בתפלה וז",
+      "resolution_method": "blind_verified",
+      "confidence": 0.85,
+      "target_maamar_id": "chanukah-5674-01",
+      "target_seg_index": 4
+    }
   ]
 }

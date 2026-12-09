@@ -2108,5 +2108,25 @@
       "centrality": "flagship",
       "distinctive_contribution_he": "הקבלת ראשי חדשים לשבטי ישראל על פי הטור ומקומו המיוחד של חודש טבת."
     }
+  ],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-chanukah-5672-07-s06-018",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 80,
+        "char_end": 84,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 7:4-9:5",
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.7.4-9",
+      "target_excerpt_he": "ומעתה דברי הספר יצירה מבואר שהמליך את אות ע' ברוגז היינו אות ע' ע\"י עין טובה מתהפך מרע לטוב מעון לענו [ויצדק הלשון המליך עפ\"י דברי הש\"ס נדרים לאו מלכא אנא דקא מתהנית מנאי ולא קא אהני מנך, הרי כי מטבע המלך להיטב לזולתו אף בלי תקות השלמת גמול והוא מדת עין טובה כמובן] ועי\"ז שהוא נמשך אחר הש\"י הוא מרגיז יצה\"ט על יצה\"ר ומהפך הרוגז דאתלטיא מעילא ותתא ע\"י שהוא דן את יצרו וכופהו לשוב בתשובה, לרוגז דאיתברכא מעילא ותתא, וזהו חדש טבת דלפי קבלת האר\"י ז\"ל הוא עין ימין דז\"א, ועין ימין הוא",
+      "resolution_method": "blind_verified",
+      "confidence": 0.85,
+      "target_maamar_id": "chanukah-5672-07",
+      "target_seg_index": 5
+    }
   ]
 }

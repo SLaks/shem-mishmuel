@@ -1228,5 +1228,25 @@
       "centrality": "core",
       "distinctive_contribution_he": "ארבעת חלקי נר המצוה כמייחדים את ד' אותיות הוי\"ה באדם כנגד פילוסופיית יוון שניתקה את השכל מדיבור ומעשה."
     }
+  ],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-chanukah-5676-01-s03-063",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 365,
+        "char_end": 369,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 28:2",
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.28",
+      "target_excerpt_he": "הרגיל בנר הויין לי' בנים ת\"ח, הזהיר במזוזה וכו' ומהרש\"א דקדק למה בנר נקיט לשון הרגיל ובמזוזה לשון הזהיר, ונראה דהנה בלקוטי התורה מהאריז\"ל בראשית ד\"ה ולמה, וז\"ל כי יש באדם ד' דברים מחשבה ואח\"כ מהרהר להוציא משפתים זה המחשבה וזה קרוב לדיבור ואחריו הדיבור ואחריו מעשה והיינו נגד ד' עולמות, וכנגדם אמר הכתוב אז ראה מחשבה ויספרה הרהור הכינה דיבור וגם חקרה מעשה עכ\"ל, ונראה דהיות ידוע שד' עולמות הם נגד אותיות הוי' יוד באצילות וכו' א\"כ מחשבה הרהור דיבור ומעשה שהם נגד ארבע העולמות נמי מא",
+      "resolution_method": "blind_verified",
+      "confidence": 0.85,
+      "target_maamar_id": "chanukah-5676-01",
+      "target_seg_index": 2
+    }
   ]
 }

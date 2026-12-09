@@ -6015,12 +6015,12 @@
   ],
   "self_refs": [
     {
-      "self_ref_id": "sref-vayeshev-5678-01-s04-109",
+      "self_ref_id": "sref-vayeshev-5678-01-s04-455",
       "seg_index": 4,
       "source_anchor": {
         "char_start": 238,
-        "char_end": 247,
-        "exact_text": "כבר דברנו"
+        "char_end": 251,
+        "exact_text": "כבר דברנו בזה"
       },
       "cue_kind": "generic_self",
       "target_unit_ref": "Shem MiShmuel, Vayeshev 2:1-8",
@@ -6033,7 +6033,7 @@
       "target_seg_index": 2
     },
     {
-      "self_ref_id": "sref-vayeshev-5678-01-s09-110",
+      "self_ref_id": "sref-vayeshev-5678-01-s09-457",
       "seg_index": 9,
       "source_anchor": {
         "char_start": 361,
@@ -6049,6 +6049,24 @@
       "confidence": 0.85,
       "target_maamar_id": "vayeshev-5678-01",
       "target_seg_index": 6
+    },
+    {
+      "self_ref_id": "sref-vayeshev-5678-01-s17-463",
+      "seg_index": 17,
+      "source_anchor": {
+        "char_start": 185,
+        "char_end": 195,
+        "exact_text": "לעיל הגדנו"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 10:1-19:7",
+      "display_ref_he": "לעיל במאמר זה (אות ז׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.10.1-19",
+      "target_excerpt_he": "אך נראה עפי\"מ שהגדנו בשבתים הקודמים כי יעקב ועשו נולדו בבטן אחת דוגמת עץ החיים ועץ הדעת טו\"ר שיצאו משורש אחד, והיינו שעץ החיים הוא ענין עשה טוב, ועץ הדטו\"ר הוא ענין סור מרע, ועהדטו\"ר נמי לא לרע נברא אלא לזכות ע\"י למעלות רמות ונשאות ע\"י הריחוק ממנו, וכמו שזוכין ע\"י עשה טוב, כן נמי זוכין ע\"י סור מרע, ולא עוד אלא שנקל יותר לזכות ע\"י סור מרע מע\"י עשה טוב, כי אדם קרוץ מחומר קשה מאד שיהי' העשה טוב בתכלית שלימות, וע\"י סור מרע והבריחה ממנו באין לעומתו בקדושה עליונה, וכך הי' יצירת יעק",
+      "resolution_method": "blind_verified",
+      "confidence": 0.85,
+      "target_maamar_id": "vayeshev-5678-01",
+      "target_seg_index": 7
     }
   ]
 }

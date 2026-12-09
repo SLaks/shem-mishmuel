@@ -2496,5 +2496,45 @@
       "target_maamar_id": "miketz-5681-01"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-miketz-5674-01-s06-252",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 12,
+        "char_end": 32,
+        "exact_text": "עפ\"י מה שאמרנו במק\"א"
+      },
+      "cue_kind": "generic_self",
+      "target_unit_ref": "Shem MiShmuel, Shoftim 2:7-13",
+      "display_ref_he": "שם משמואל, שופטים ב׳:ז׳–י״ג",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Shoftim_2.7-13",
+      "target_excerpt_he": "ואמרת אשימה עלי מלך, להבין מדוע נחשב לחטא מה ששאלו להם מלך בימי שמואל, ומהו ההפרש בין שופט למלך שלכאורה שניהם ענין אחד להם שלחמו מלחמת ה' והושיעו את ישראל מיד שוסיהם, וגם שפטו את ישראל כמבואר בכתוב (ירמי' כ\"א י\"ב) בית דוד דינו לבוקר משפט, ונראה דהנה אמרו ז\"ל שלש מצות נצטוו ישראל בביאתם לארץ, למנות עליהם מלך, ולהכרית זרעו של עמלק, ולבנות להם בית הבחירה, ויש להתבונן למה מינוי המלך קודם להכרתת זרעו של עמלק, ולמה לא נכרת זרעו של עמלק ע\"י אחד השופטים: ונראה דהנה משפט איהו רחמי ומלכותא איהי דינא כאמרם דינא דמלכותא דינא, וע\"כ השופט איהו מרכבה למדת משפט שהוא רחמים והוא משך רחמים רבים על ישראל ובזה הצילם מכף כל שוסיהם, ובמדרש תנחומא ושפטו את העם משפט",
+      "resolution_method": "blind_verified",
+      "confidence": 0.85
+    },
+    {
+      "self_ref_id": "sref-miketz-5674-01-s10-257",
+      "seg_index": 10,
+      "source_anchor": {
+        "char_start": 56,
+        "char_end": 60,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 5:1-11:9",
+      "display_ref_he": "לעיל במאמר זה (אות ט׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.5.1-11",
+      "target_excerpt_he": "והנה ידוע שיוסף הוא שבת, ע\"כ נמצא ביוסף נמי שני ענינים אלו בעצם, והיינו מלך ושופט שהוא ענין ממשלה לבד לשמירה כנ\"ל, אך אחיו לא עלה על דעתם שיהי' מעלתו כ\"כ גדולה אף שידעו ממנו שהוא איש צדיק שומר הברית כי אנשים צדיקים וחכמים כמוהם בודאי הי' להם טביעת עין בתואר הפנים וכמו שאמרו ז\"ל סימן לעבירה הדרוקן, עאכו\"כ שמדה טובה מרובה שניכר באור הפנים מי שהוא שומר הברית, אך הם חשבוהו שכמו שהוא שומר הברית לעומתו אין דבר רע יכול לדבוק בו, ועל כל הכלל כולו יצא שבסיבתו כלל ישראל יהי' נשמר שלא י",
+      "resolution_method": "blind_verified",
+      "confidence": 0.85,
+      "target_maamar_id": "miketz-5674-01",
+      "target_seg_index": 9,
+      "shared_source_refs": [
+        "Likkutei Maamarim, Upon Completion of Talmud 11",
+        "Vayikra Rabbah 32:5"
+      ]
+    }
+  ]
 }

@@ -4729,12 +4729,34 @@
   ],
   "self_refs": [
     {
-      "self_ref_id": "sref-vayeshev-5680-01-s02-115",
-      "seg_index": 2,
+      "self_ref_id": "sref-vayeshev-5680-01-s05-482",
+      "seg_index": 5,
       "source_anchor": {
-        "char_start": 419,
-        "char_end": 428,
-        "exact_text": "כבר דברנו"
+        "char_start": 106,
+        "char_end": 110,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 12:2",
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.12",
+      "target_excerpt_he": "בענין מכירת יוסף הכל תמהו היתכן שלצדיקים קדושי עליון כמותם שהקב\"ה כרת עמם ברית כאמרם ז\"ל בפסוק וזכרתי להם ברית ראשונים, יבוא על ידם חטא מכירת אחיהם, הגם שבמדרש שהכל הי' מהשי\"ת גם אהבתם גם שנאתם, כשרצית נתת בלבם לאהוב וכשרצית נתת בלבם לשנוא, מ\"מ עדיין יש להבין א\"כ למה נענשו ע\"ז עונש חמור עשרה הרוגי מלכות כידוע בזוה\"ק, ואין הקב\"ה בא בטרוניא עם בריותיו, ועוד למה היתה כזאת הלוא כתיב רגלי חסידיו ישמור, וכאן הי' להיפוך, וכבר דברנו בזה, ולא נשנה אלא בשביל דבר שנתחדש בה:",
+      "resolution_method": "blind_verified",
+      "confidence": 0.85,
+      "target_maamar_id": "vayeshev-5680-01",
+      "target_seg_index": 2,
+      "shared_source_refs": [
+        "Genesis 37:2",
+        "Bereshit Rabbah 84:7"
+      ]
+    },
+    {
+      "self_ref_id": "sref-vayeshev-5680-01-s08-484",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 73,
+        "char_end": 77,
+        "exact_text": "כנ\"ל"
       },
       "cue_kind": "generic_self",
       "target_unit_ref": "Shem MiShmuel, Vayeshev 5:1-6",
@@ -4744,7 +4766,11 @@
       "resolution_method": "blind_verified",
       "confidence": 0.85,
       "target_maamar_id": "vayeshev-5675-01",
-      "target_seg_index": 2
+      "target_seg_index": 2,
+      "shared_source_refs": [
+        "Exodus 21:13",
+        "Genesis 37:2"
+      ]
     }
   ]
 }

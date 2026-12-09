@@ -1918,7 +1918,7 @@
   ],
   "self_refs": [
     {
-      "self_ref_id": "sref-chanukah-5678-03-s03-034",
+      "self_ref_id": "sref-chanukah-5678-03-s03-103",
       "seg_index": 3,
       "source_anchor": {
         "char_start": 168,
@@ -1939,6 +1939,42 @@
         "Deuteronomy 25:1",
         "Exodus 6:6"
       ]
+    },
+    {
+      "self_ref_id": "sref-chanukah-5678-03-s04-104",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 751,
+        "char_end": 755,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 45:2",
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.45",
+      "target_excerpt_he": "כתיב (זכרי' ט' י\"ג) כי דרכתי לי יהודה קשת מלאתי אפרים ועוררתי בניך ציון על בניך יון ושמתיך כחרב גבור, וברש\"י סוף שיון יטול המלוכה מיד מלכי פרס וירעו להם ואני אדריך יהודה להיות לי כקשת מלחמה וילחמו ביוונים בימי חשמונאים עכ\"ל, משמע שמלחמת היוונים מתייחסת בראש וראשון לקשת ואח\"כ לחרב, ונראה עפי\"מ שהגיד כ\"ק אבי אדומו\"ר זצללה\"ה בהא דכתיב ביעקב בחרבי ובקשתי וברש\"י בחכמתי ותפילתי, שתפלה נקראת קשת, והטעם שכמו הקשת כמסת שהוא דורך ומושך החץ לאחור הוא הולך מלפנים למרחוק ביותר, כן הוא עני",
+      "resolution_method": "blind_verified",
+      "confidence": 0.85,
+      "target_maamar_id": "chanukah-5678-03",
+      "target_seg_index": 2
+    },
+    {
+      "self_ref_id": "sref-chanukah-5678-03-s05-106",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 387,
+        "char_end": 391,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "generic_self",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 3",
+      "display_ref_he": "שם משמואל, חנוכה ג׳",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_3",
+      "target_excerpt_he": "ליל ג' כשנכנסו יוונים להיכל טמאו כל השמנים שבהיכל, וכשגברו מלכות בית חשמונאי ונצחום בדקו ולא מצאו אלא פך אחד של שמן שהי' מונח בחותמו של כה\"ג, הנה שמן הוא חכמה כבהש\"ס מפני ששמן זית מצוי להם לפיכך חכמה מצוי' בהם, וכתיב ראשית חכמה יראת ה', והיינו כי חכמה הבאה לאדם היא רק שפע אלקי, וזולתה איננה נקרא חכמה רק דרך השאלה, כדכתיב כי השם יתן חכמה מפיו דעת ותבונה, וע\"כ אי אפשר לאדם לקבל החכמה מהש\"י רק ע\"י יראה שהוא עומד מרחוק כדכתיב מרחוק ה' נראה לי, וכמ\"ש במשה רבינו ע\"ה אסורה נא ואראה את המראה וגו' ופירשו המפורשים במלת אסורה לעמוד מרחוק היינו להתרחק עוד יותר עי\"כ ואראה את המראה, ויראה הוא אותיות ראי', היינו באותה מדה שיש בו מדת יראה זוכה לבחי' ראי' וחכ",
+      "resolution_method": "blind_verified",
+      "confidence": 0.85,
+      "target_maamar_id": "chanukah-5672-02",
+      "target_seg_index": 2
     }
   ]
 }

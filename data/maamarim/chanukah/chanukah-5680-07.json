@@ -2483,12 +2483,33 @@
   ],
   "self_refs": [
     {
-      "self_ref_id": "sref-chanukah-5680-07-s04-043",
+      "self_ref_id": "sref-chanukah-5680-07-s02-145",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 63,
+        "char_end": 72,
+        "exact_text": "כבר הגדנו"
+      },
+      "cue_kind": "generic_self",
+      "target_unit_ref": "Shem MiShmuel, Miketz 7:20",
+      "display_ref_he": "שם משמואל, מקץ ז׳:כ׳",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_7.20",
+      "target_excerpt_he": "ועשאום ימים טובים בהלל והודאה, ויש להבין כי יו\"ט הוא רק באיסור מלאכה כבש\"ס מגילה מלאכה לא קבילו עלייהו דמעיקרא כתיב יו\"ט ולבסוף משתה ושמחה כתיב יו\"ט לא כתיב עיי\"ש, הרי דיו\"ט הוא רק באיסור מלאכה, ולמה נקראו ימי חנוכה ימים טובים מפני שנוהג בהם הלל והודאה בלי איסור מלאכה, ונראה דהנה בזוה\"ק דביו\"ט מאיר מאור שנברא ביום הראשון הגנוז לצדיקים לעת\"ל, והא דנגנז משום הרשעים שאינן כדאי להשתמש בו, וכבר פרשנו משום שהי' נוטלין אותו לחיצוניות, וע\"כ אינו מאיר אלא ביום שנאסר בו מלאכה, שלעומת השמירה ממלאכה האור ההוא נמי משומר ממגע נכרי, אך בחנוכה שמצוה להניחו ברה\"ר להאיר את גבול החיצונים שהוא רה\"ר, וכבר פרשנו שבזה מגרשין את החיצונים אף מגבול רשותם וכענין שבת דכ",
+      "resolution_method": "blind_verified",
+      "confidence": 0.85,
+      "target_maamar_id": "miketz-5676-05",
+      "target_seg_index": 1,
+      "shared_source_refs": [
+        "Megillah 5b"
+      ]
+    },
+    {
+      "self_ref_id": "sref-chanukah-5680-07-s04-147",
       "seg_index": 4,
       "source_anchor": {
         "char_start": 193,
-        "char_end": 202,
-        "exact_text": "כבר דברנו"
+        "char_end": 206,
+        "exact_text": "כבר דברנו בזה"
       },
       "cue_kind": "generic_self",
       "target_unit_ref": "Shem MiShmuel, Chanukah 1:8",
@@ -2503,6 +2524,49 @@
         "Psalms 30:1",
         "Psalms 30:5",
         "Isaiah 25:5"
+      ]
+    },
+    {
+      "self_ref_id": "sref-chanukah-5680-07-s05-149",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 182,
+        "char_end": 186,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 60:3",
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.60",
+      "target_excerpt_he": "ונראה לפרש דהנה כתיב וחושך ע\"פ תהום, ובמדרש חושך זו מלכות יון שהחשיכו עיניהם של ישראל בגזירתם, ואח\"כ ביום הראשון נברא האור, וביום השני יהי רקיע להבדיל בין מים למים, וביום השלישי יקוו המים אל מקום אחד, ותדשא הארץ, ונראה דהנה ברמ\"ז דר\"ת חשך הוא, חמור, שור כלב, וידוע בזוה\"ק דמהרכבת קליפת שור וחמור יוצא כלב, וידוע עוד דלעומתם בקדושה המכניע את שלש קליפות טמאות אלו הם מדות אברהם יצחק ויעקב, אברהם מדתו חסד קו ימין לעומת קליפת חמור, ע\"כ כתיב בי' רמז לדבר ויחבוש את חמורו, יצחק מדת גבו",
+      "resolution_method": "blind_verified",
+      "confidence": 0.85,
+      "target_maamar_id": "chanukah-5680-07",
+      "target_seg_index": 3,
+      "shared_source_refs": [
+        "Ezekiel 1:10",
+        "Rosh Hashanah 26a:14"
+      ]
+    },
+    {
+      "self_ref_id": "sref-chanukah-5680-07-s05-150",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 657,
+        "char_end": 661,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 60:3",
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.60",
+      "target_excerpt_he": "ונראה לפרש דהנה כתיב וחושך ע\"פ תהום, ובמדרש חושך זו מלכות יון שהחשיכו עיניהם של ישראל בגזירתם, ואח\"כ ביום הראשון נברא האור, וביום השני יהי רקיע להבדיל בין מים למים, וביום השלישי יקוו המים אל מקום אחד, ותדשא הארץ, ונראה דהנה ברמ\"ז דר\"ת חשך הוא, חמור, שור כלב, וידוע בזוה\"ק דמהרכבת קליפת שור וחמור יוצא כלב, וידוע עוד דלעומתם בקדושה המכניע את שלש קליפות טמאות אלו הם מדות אברהם יצחק ויעקב, אברהם מדתו חסד קו ימין לעומת קליפת חמור, ע\"כ כתיב בי' רמז לדבר ויחבוש את חמורו, יצחק מדת גבו",
+      "resolution_method": "blind_verified",
+      "confidence": 0.85,
+      "target_maamar_id": "chanukah-5680-07",
+      "target_seg_index": 3,
+      "shared_source_refs": [
+        "Micah 7:20"
       ]
     }
   ]

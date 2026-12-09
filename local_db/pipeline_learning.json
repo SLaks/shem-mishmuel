@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-08T14:09:22+00:00",
+  "updated_at": "2026-12-09T14:28:39+00:00",
   "applied_runs": {
     "typo": [
       "typo_pass_01",
@@ -9,7 +9,9 @@
     "parallel": [],
     "vague": [],
     "authority_cue": [],
-    "selfref": [],
+    "selfref": [
+      "bmak_210"
+    ],
     "unresolved_hunter": [],
     "core_citation": []
   },
@@ -12859,8 +12861,2084 @@
       "rejected_cue_refs": {}
     },
     "selfref": {
-      "non_selfref_phrases": {},
-      "rejected_selfref_pairs": {}
+      "non_selfref_phrases": {
+        "כנ\"ל": {
+          "status": "observing",
+          "accepts": 48,
+          "rejects": 9,
+          "distinct_sources": [
+            "chanukah-5671-06",
+            "chanukah-5672-07",
+            "chanukah-5673-01",
+            "chanukah-5673-08",
+            "chanukah-5673-12",
+            "chanukah-5674-01",
+            "chanukah-5674-04",
+            "chanukah-5674-09",
+            "chanukah-5676-01",
+            "chanukah-5676-04",
+            "chanukah-5676-05",
+            "chanukah-5676-07",
+            "chanukah-5678-02",
+            "chanukah-5678-03",
+            "chanukah-5680-03",
+            "chanukah-5680-04",
+            "chanukah-5680-07",
+            "chanukah-5683-01",
+            "miketz-5672-01",
+            "miketz-5673-04",
+            "miketz-5674-01",
+            "miketz-5674-02",
+            "miketz-5676-01",
+            "miketz-5676-03",
+            "miketz-5677-01",
+            "miketz-5678-01",
+            "miketz-5679-01",
+            "miketz-5680-01",
+            "miketz-5680-03",
+            "miketz-5681-01",
+            "vayeshev-5672-01",
+            "vayeshev-5673-01",
+            "vayeshev-5675-03",
+            "vayeshev-5676-01",
+            "vayeshev-5677-01",
+            "vayeshev-5679-01",
+            "vayeshev-5680-01"
+          ],
+          "examples": [
+            "same_maamar",
+            "generic_self"
+          ],
+          "last_run": "bmak_210"
+        },
+        "בש\"ק": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-03"
+          ],
+          "examples": [
+            "prev_parsha"
+          ],
+          "last_run": "bmak_210"
+        },
+        "מה שאמרנו": {
+          "status": "observing",
+          "accepts": 2,
+          "rejects": 3,
+          "distinct_sources": [
+            "chanukah-5674-04",
+            "miketz-5677-01",
+            "vayeshev-5672-06",
+            "vayeshev-5673-02"
+          ],
+          "examples": [
+            "generic_self"
+          ],
+          "last_run": "bmak_210"
+        },
+        "כבר אמרנו": {
+          "status": "observing",
+          "accepts": 8,
+          "rejects": 3,
+          "distinct_sources": [
+            "chanukah-5674-05",
+            "miketz-5672-04",
+            "miketz-5678-03",
+            "miketz-5680-01",
+            "vayeshev-5673-01",
+            "vayeshev-5675-01",
+            "vayeshev-5675-03",
+            "vayeshev-5677-01",
+            "vayeshev-5677-03",
+            "vayeshev-5681-01"
+          ],
+          "examples": [
+            "generic_self"
+          ],
+          "last_run": "bmak_210"
+        },
+        "עפ\"י מה שהגדנו במק\"א": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-07"
+          ],
+          "examples": [
+            "generic_self"
+          ],
+          "last_run": "bmak_210"
+        },
+        "כבר פרשנו": {
+          "status": "observing",
+          "accepts": 8,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-06",
+            "chanukah-5678-03",
+            "chanukah-5680-04",
+            "chanukah-5681-05",
+            "vayeshev-5671-01",
+            "vayeshev-5675-06",
+            "vayeshev-5679-01",
+            "vayeshev-5681-01"
+          ],
+          "examples": [
+            "generic_self"
+          ],
+          "last_run": "bmak_210"
+        },
+        "אתמול": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-07"
+          ],
+          "examples": [
+            "prior_maamar"
+          ],
+          "last_run": "bmak_210"
+        },
+        "שכבר הגדנו": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5677-02"
+          ],
+          "examples": [
+            "generic_self"
+          ],
+          "last_run": "bmak_210"
+        },
+        "כבר הגדנו": {
+          "status": "observing",
+          "accepts": 10,
+          "rejects": 2,
+          "distinct_sources": [
+            "chanukah-5678-05",
+            "chanukah-5679-05",
+            "chanukah-5680-07",
+            "chanukah-5680-08",
+            "chanukah-5681-10",
+            "miketz-5679-01",
+            "miketz-5681-01",
+            "vayeshev-5674-04",
+            "vayeshev-5679-01",
+            "vayeshev-5679-02",
+            "vayeshev-5681-01",
+            "vayeshev-5682-01"
+          ],
+          "examples": [
+            "generic_self"
+          ],
+          "last_run": "bmak_210"
+        },
+        "כבר דברנו בזה": {
+          "status": "observing",
+          "accepts": 8,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5679-03",
+            "chanukah-5680-07",
+            "chanukah-5684-03",
+            "miketz-5678-01",
+            "miketz-5679-01",
+            "miketz-5681-01",
+            "vayeshev-5678-01",
+            "vayeshev-5679-01"
+          ],
+          "examples": [
+            "generic_self"
+          ],
+          "last_run": "bmak_210"
+        },
+        "כמו שהגדנו": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5679-07",
+            "vayeshev-5678-02"
+          ],
+          "examples": [
+            "generic_self"
+          ],
+          "last_run": "bmak_210"
+        },
+        "כבר דקדקנו": {
+          "status": "observing",
+          "accepts": 4,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5680-08",
+            "miketz-5673-03",
+            "miketz-5673-04",
+            "miketz-5678-01"
+          ],
+          "examples": [
+            "generic_self"
+          ],
+          "last_run": "bmak_210"
+        },
+        "דברנו בזה": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5681-02"
+          ],
+          "examples": [
+            "generic_self"
+          ],
+          "last_run": "bmak_210"
+        },
+        "עם מה שהגדנו במק\"א": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5681-04"
+          ],
+          "examples": [
+            "generic_self"
+          ],
+          "last_run": "bmak_210"
+        },
+        "ביום הראשון": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5681-05"
+          ],
+          "examples": [
+            "prior_maamar"
+          ],
+          "last_run": "bmak_210"
+        },
+        "הגדנו כבר במק\"א": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5681-05"
+          ],
+          "examples": [
+            "generic_self"
+          ],
+          "last_run": "bmak_210"
+        },
+        "וכנ\"ל": {
+          "status": "observing",
+          "accepts": 3,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5681-09",
+            "miketz-5677-01",
+            "vayeshev-5675-09",
+            "vayeshev-5683-01"
+          ],
+          "examples": [
+            "same_maamar",
+            "generic_self"
+          ],
+          "last_run": "bmak_210"
+        },
+        "שכבר דברנו": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5681-13",
+            "vayeshev-5673-04"
+          ],
+          "examples": [
+            "generic_self"
+          ],
+          "last_run": "bmak_210"
+        },
+        "כבר דברנו": {
+          "status": "observing",
+          "accepts": 4,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5683-06",
+            "miketz-5672-04",
+            "vayeshev-5676-02",
+            "vayeshev-5681-01"
+          ],
+          "examples": [
+            "generic_self"
+          ],
+          "last_run": "bmak_210"
+        },
+        "כבר כתבנו במקום אחר": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5672-01"
+          ],
+          "examples": [
+            "generic_self"
+          ],
+          "last_run": "bmak_210"
+        },
+        "עפ\"י מה שאמרנו במק\"א": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5674-01"
+          ],
+          "examples": [
+            "generic_self"
+          ],
+          "last_run": "bmak_210"
+        },
+        "עפ\"י מה שאמרנו": {
+          "status": "observing",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5676-01",
+            "vayeshev-5673-01"
+          ],
+          "examples": [
+            "generic_self"
+          ],
+          "last_run": "bmak_210"
+        },
+        "שכבר אמרנו": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5677-01"
+          ],
+          "examples": [
+            "generic_self"
+          ],
+          "last_run": "bmak_210"
+        },
+        "בליל ב'": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5677-01"
+          ],
+          "examples": [
+            "prior_maamar"
+          ],
+          "last_run": "bmak_210"
+        },
+        "כמ\"ש לעיל": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5677-01"
+          ],
+          "examples": [
+            "generic_self"
+          ],
+          "last_run": "bmak_210"
+        },
+        "פירשנו כבר": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5677-01"
+          ],
+          "examples": [
+            "generic_self"
+          ],
+          "last_run": "bmak_210"
+        },
+        "כמו שכתבנו": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5677-02"
+          ],
+          "examples": [
+            "generic_self"
+          ],
+          "last_run": "bmak_210"
+        },
+        "במאמרים הקודמים": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5677-04"
+          ],
+          "examples": [
+            "prior_maamar"
+          ],
+          "last_run": "bmak_210"
+        },
+        "כבר אמרנו בזה": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5678-02"
+          ],
+          "examples": [
+            "generic_self"
+          ],
+          "last_run": "bmak_210"
+        },
+        "כבר כתבנו במק\"א": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-01"
+          ],
+          "examples": [
+            "generic_self"
+          ],
+          "last_run": "bmak_210"
+        },
+        "עפ\"י מה שכתבנו במק\"א": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-02"
+          ],
+          "examples": [
+            "generic_self"
+          ],
+          "last_run": "bmak_210"
+        },
+        "כמו שאמרנו כבר": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayeshev-5673-02"
+          ],
+          "examples": [
+            "generic_self"
+          ],
+          "last_run": "bmak_210"
+        },
+        "כמו שאמרנו לעיל": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5677-01"
+          ],
+          "examples": [
+            "same_maamar"
+          ],
+          "last_run": "bmak_210"
+        },
+        "הבאנו לעיל": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5678-01"
+          ],
+          "examples": [
+            "same_maamar"
+          ],
+          "last_run": "bmak_210"
+        },
+        "לעיל הגדנו": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5678-01"
+          ],
+          "examples": [
+            "same_maamar"
+          ],
+          "last_run": "bmak_210"
+        },
+        "ובמק\"א": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayeshev-5680-01"
+          ],
+          "examples": [
+            "generic_self"
+          ],
+          "last_run": "bmak_210"
+        }
+      },
+      "rejected_selfref_pairs": {
+        "chanukah-5671-06:2|Shem MiShmuel, Chanukah 1:9-10:1": {
+          "status": "observing",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5671-06"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5672-07:6|Shem MiShmuel, Chanukah 7:4-9:5": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-07"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5673-01:3|Shem MiShmuel, Chanukah 9:2": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5673-01"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5673-08:2|Shem MiShmuel, Chanukah 7:4-9": {
+          "status": "observing",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5673-08"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5673-08:2|Shem MiShmuel, Vayeshev 3:19-20": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5673-08"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5673-12:2|Shem MiShmuel, Chanukah 62": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5673-12"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5674-01:5|Shem MiShmuel, Chanukah 18:4": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-01"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5674-03:4|Shem MiShmuel, Vayeshev 4:13": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-03"
+          ],
+          "examples": [
+            "בש\"ק"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5674-04:5|Shem MiShmuel, Chanukah 21:1-6": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-04"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5674-04:6|Shem MiShmuel, Chanukah 21:4": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-04"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5674-04:8|Shem MiShmuel, Chanukah 21:1-6": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-04"
+          ],
+          "examples": [
+            "מה שאמרנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5674-05:3|Shem MiShmuel, Chanukah 7:4-9": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5674-05"
+          ],
+          "examples": [
+            "כבר אמרנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5674-07:2|Shem MiShmuel, Bereshit 5:11-12": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-07"
+          ],
+          "examples": [
+            "עפ\"י מה שהגדנו במק\"א"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5674-09:4|Shem MiShmuel, Chanukah 25:3-7:2": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-09"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5676-01:3|Shem MiShmuel, Chanukah 28:2": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-01"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5676-04:3|Shem MiShmuel, Chanukah 31:2": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-04"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5676-05:4|Shem MiShmuel, Chanukah 32:2": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-05"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5676-06:2|Shem MiShmuel, Miketz 4:1-7": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-06"
+          ],
+          "examples": [
+            "כבר פרשנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5676-07:2|Shem MiShmuel, Chanukah 33": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-07"
+          ],
+          "examples": [
+            "אתמול"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5676-07:2|Shem MiShmuel, Ki Tavo 6:9-20": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-07"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5677-02:2|Shem MiShmuel, Shemot 7:1-6": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5677-02"
+          ],
+          "examples": [
+            "שכבר הגדנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5678-02:4|Shem MiShmuel, Chanukah 44:3": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5678-02"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5678-03:3|Shem MiShmuel, Chanukah 10": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5678-03"
+          ],
+          "examples": [
+            "כבר פרשנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5678-03:4|Shem MiShmuel, Chanukah 45:2": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5678-03"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5678-03:5|Shem MiShmuel, Miketz 5:12-15": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5678-03"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5678-05:3|Shem MiShmuel, Chanukah 44": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5678-05"
+          ],
+          "examples": [
+            "כבר הגדנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5679-03:2|Shem MiShmuel, Chanukah 18": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5679-03"
+          ],
+          "examples": [
+            "כבר דברנו בזה"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5679-05:3|Shem MiShmuel, Miketz 4:1-7": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5679-05"
+          ],
+          "examples": [
+            "כבר הגדנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5679-07:2|Shem MiShmuel, Chanukah 46": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5679-07"
+          ],
+          "examples": [
+            "כמו שהגדנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5680-03:1|Shem MiShmuel, Chanukah 25:1-2": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5680-03"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5680-04:7|Shem MiShmuel, Chanukah 58:1-8:3": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5680-04"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5680-04:8|Shem MiShmuel, Chanukah 53": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5680-04"
+          ],
+          "examples": [
+            "כבר פרשנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5680-07:2|Shem MiShmuel, Chanukah 58:1-8": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5680-07"
+          ],
+          "examples": [
+            "כבר הגדנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5680-07:4|Shem MiShmuel, Chanukah 1:8": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5680-07"
+          ],
+          "examples": [
+            "כבר דברנו בזה"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5680-07:5|Shem MiShmuel, Chanukah 60:3": {
+          "status": "observing",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5680-07"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5680-08:2|Shem MiShmuel, Chanukah 36": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5680-08"
+          ],
+          "examples": [
+            "כבר דקדקנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5680-08:8|Shem MiShmuel, Vayechi 7:19-26": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5680-08"
+          ],
+          "examples": [
+            "כבר הגדנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5681-02:2|Shem MiShmuel, Chanukah 4": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5681-02"
+          ],
+          "examples": [
+            "דברנו בזה"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5681-04:3|Shem MiShmuel, Chanukah 57:4-5": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5681-04"
+          ],
+          "examples": [
+            "עם מה שהגדנו במק\"א"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5681-05:2|Shem MiShmuel, Chanukah 32": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5681-05"
+          ],
+          "examples": [
+            "ביום הראשון"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5681-05:2|Shem MiShmuel, Shemini Atzeret and Simchat Torah 21": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5681-05"
+          ],
+          "examples": [
+            "הגדנו כבר במק\"א"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5681-05:4|Shem MiShmuel, Chanukah 33": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5681-05"
+          ],
+          "examples": [
+            "כבר פרשנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5681-09:3|Shem MiShmuel, Chanukah 70:4-6:2": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5681-09"
+          ],
+          "examples": [
+            "וכנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5681-10:2|Shem MiShmuel, Chanukah 33": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5681-10"
+          ],
+          "examples": [
+            "כבר הגדנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5681-13:1|Shem MiShmuel, Chanukah 24": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5681-13"
+          ],
+          "examples": [
+            "שכבר דברנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5683-01:5|Shem MiShmuel, Chanukah 73:2": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5683-01"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5683-06:2|Shem MiShmuel, Chanukah 66": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5683-06"
+          ],
+          "examples": [
+            "כבר דברנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "chanukah-5684-03:1|Shem MiShmuel, Chanukah 45": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5684-03"
+          ],
+          "examples": [
+            "כבר דברנו בזה"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5672-01:5|Shem MiShmuel, Vayeshev 1:11": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5672-01"
+          ],
+          "examples": [
+            "כבר כתבנו במקום אחר"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5672-01:5|Shem MiShmuel, Miketz 2:1-6:2": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5672-01"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5672-04:1|Shem MiShmuel, Miketz 2:1-6": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5672-04"
+          ],
+          "examples": [
+            "כבר אמרנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5672-04:2|Shem MiShmuel, Miketz 2:8-11": {
+          "status": "observing",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5672-04"
+          ],
+          "examples": [
+            "כבר אמרנו",
+            "כבר דברנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5673-03:7|Shem MiShmuel, Miketz 1:7": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5673-03"
+          ],
+          "examples": [
+            "כבר דקדקנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5673-04:1|Shem MiShmuel, Miketz 1:1-4": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5673-04"
+          ],
+          "examples": [
+            "כבר דקדקנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5673-04:3|Shem MiShmuel, Miketz 4:17-24:2": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5673-04"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5673-04:6|Shem MiShmuel, Miketz 4:17-24:3": {
+          "status": "observing",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5673-04"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5674-01:6|Shem MiShmuel, Sukkot 3:31-32": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5674-01"
+          ],
+          "examples": [
+            "עפ\"י מה שאמרנו במק\"א"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5674-01:10|Shem MiShmuel, Miketz 5:1-11:9": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5674-01"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5674-02:1|Shem MiShmuel, Miketz 5:12-15": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5674-02"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5676-01:7|Shem MiShmuel, Vayeshev 4:1-11": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5676-01"
+          ],
+          "examples": [
+            "עפ\"י מה שאמרנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5676-01:9|Shem MiShmuel, Miketz 7:1-11:6": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5676-01"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5676-03:3|Shem MiShmuel, Miketz 7:12-17": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5676-03"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5677-01:8|Shem MiShmuel, Miketz 8:1-13": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5677-01"
+          ],
+          "examples": [
+            "שכבר אמרנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5677-01:9|Shem MiShmuel, Miketz 8:1-13": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5677-01"
+          ],
+          "examples": [
+            "בליל ב'",
+            "מה שאמרנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5677-01:9|Shem MiShmuel, Miketz 8:1-12:8": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5677-01"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5677-01:10|Shem MiShmuel, Miketz 8:1-13": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 2,
+          "distinct_sources": [
+            "miketz-5677-01"
+          ],
+          "examples": [
+            "מה שאמרנו",
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5677-01:11|Shem MiShmuel, Miketz 8:1-13": {
+          "status": "observing",
+          "accepts": 2,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5677-01"
+          ],
+          "examples": [
+            "כמ\"ש לעיל",
+            "פירשנו כבר",
+            "וכנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5677-02:1|Shem MiShmuel, Miketz 8:1-13": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5677-02"
+          ],
+          "examples": [
+            "כמו שכתבנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5677-04:1|Shem MiShmuel, Miketz 8:1-13": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5677-04"
+          ],
+          "examples": [
+            "במאמרים הקודמים"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5678-01:2|Shem MiShmuel, Miketz 8:1-13": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5678-01"
+          ],
+          "examples": [
+            "כבר דברנו בזה"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5678-01:12|Shem MiShmuel, Miketz 1:1-4": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5678-01"
+          ],
+          "examples": [
+            "כבר דקדקנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5678-01:14|Shem MiShmuel, Miketz 9:1-19:11": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5678-01"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5678-01:17|Shem MiShmuel, Vayeshev 10:1-19": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5678-01"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5678-02:2|Shem MiShmuel, Miketz 9:20-25": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5678-02"
+          ],
+          "examples": [
+            "כבר אמרנו בזה"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5678-03:1|Shem MiShmuel, Miketz 9:20-25": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5678-03"
+          ],
+          "examples": [
+            "כבר אמרנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5679-01:2|Shem MiShmuel, Miketz 6:1-6": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5679-01"
+          ],
+          "examples": [
+            "כבר דברנו בזה"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5679-01:6|Shem MiShmuel, Miketz 10:5": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5679-01"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5679-01:10|Shem MiShmuel, Purim 3:1-6": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5679-01"
+          ],
+          "examples": [
+            "כבר הגדנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5679-01:12|Shem MiShmuel, Miketz 10:11": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5679-01"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5679-01:13|Shem MiShmuel, Miketz 10:11": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5679-01"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5680-01:5|Shem MiShmuel, Chanukah 33": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5680-01"
+          ],
+          "examples": [
+            "כבר אמרנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5680-01:6|Shem MiShmuel, Miketz 11:1-13:5": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5680-01"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5680-01:9|Shem MiShmuel, Miketz 11:1-13:5": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5680-01"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5680-01:10|Shem MiShmuel, Miketz 11:1-13:5": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5680-01"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5680-03:4|Shem MiShmuel, Miketz 11:15-18:3": {
+          "status": "observing",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5680-03"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5681-01:2|Shem MiShmuel, Miketz 10": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5681-01"
+          ],
+          "examples": [
+            "כבר דברנו בזה"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5681-01:9|Shem MiShmuel, Miketz 12:1-12:8": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5681-01"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "miketz-5681-01:12|Shem MiShmuel, Miketz 9:1-19": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5681-01"
+          ],
+          "examples": [
+            "כבר הגדנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5671-01:2|Shem MiShmuel, Bereshit 1:1-6": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5671-01"
+          ],
+          "examples": [
+            "כבר פרשנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5672-01:7|Shem MiShmuel, Vayeshev 2:1-8:5": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5672-01"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5672-06:1|Shem MiShmuel, Shemini Atzeret and Simchat Torah 17:9-23": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5672-06"
+          ],
+          "examples": [
+            "מה שאמרנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5673-01:3|Shem MiShmuel, Ha'Azinu 5:9-22": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-01"
+          ],
+          "examples": [
+            "כבר כתבנו במק\"א"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5673-01:7|Shem MiShmuel, Vayeshev 3:1-12:3": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-01"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5673-01:10|Shem MiShmuel, Vayeshev 1:11": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-01"
+          ],
+          "examples": [
+            "כבר אמרנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5673-01:10|Shem MiShmuel, Vayeshev 3:13-15": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-01"
+          ],
+          "examples": [
+            "עפ\"י מה שאמרנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5673-02:1|Shem MiShmuel, Vayeshev 3:13-15": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 2,
+          "distinct_sources": [
+            "vayeshev-5673-02"
+          ],
+          "examples": [
+            "עפ\"י מה שכתבנו במק\"א",
+            "כמו שאמרנו כבר",
+            "מה שאמרנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5673-04:1|Shem MiShmuel, Toldot 4:1-5": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayeshev-5673-04"
+          ],
+          "examples": [
+            "שכבר דברנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5674-04:1|Shem MiShmuel, Vayeshev 4:12": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5674-04"
+          ],
+          "examples": [
+            "כבר הגדנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5675-01:2|Shem MiShmuel, Vayeshev 3:1-12": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayeshev-5675-01"
+          ],
+          "examples": [
+            "כבר אמרנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5675-03:1|Shem MiShmuel, Toldot 6:4-8": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5675-03"
+          ],
+          "examples": [
+            "כבר אמרנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5675-03:3|Shem MiShmuel, Vayeshev 5:11-15:1": {
+          "status": "observing",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5675-03"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5675-06:1|Shem MiShmuel, Kedoshim 7:1-9": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5675-06"
+          ],
+          "examples": [
+            "כבר פרשנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5675-09:2|Shem MiShmuel, Vayeshev 7:8-9:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5675-09"
+          ],
+          "examples": [
+            "וכנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5676-01:7|Shem MiShmuel, Vayeshev 8:1-10:6": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayeshev-5676-01"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5676-02:3|Shem MiShmuel, Vayeshev 4:1-11": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5676-02"
+          ],
+          "examples": [
+            "כבר דברנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5677-01:6|Shem MiShmuel, Vayeshev 3:1-12": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5677-01"
+          ],
+          "examples": [
+            "כבר אמרנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5677-01:7|Shem MiShmuel, Vayeshev 9:1-14:5": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5677-01"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5677-01:9|Shem MiShmuel, Vayeshev 9:1-14:6": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5677-01"
+          ],
+          "examples": [
+            "כמו שאמרנו לעיל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5677-01:11|Shem MiShmuel, Vayeshev 9:1-14:10": {
+          "status": "observing",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5677-01"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5677-03:1|Shem MiShmuel, Vayeshev 3:1-12": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5677-03"
+          ],
+          "examples": [
+            "כבר אמרנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5678-01:4|Shem MiShmuel, Vayeshev 15:1-7": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5678-01"
+          ],
+          "examples": [
+            "כבר דברנו בזה"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5678-01:9|Shem MiShmuel, Vayeshev 10:1-19:6": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5678-01"
+          ],
+          "examples": [
+            "הבאנו לעיל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5678-01:17|Shem MiShmuel, Vayeshev 10:1-19:7": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5678-01"
+          ],
+          "examples": [
+            "לעיל הגדנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5678-02:2|Shem MiShmuel, Vayeshev 10:20-27": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayeshev-5678-02"
+          ],
+          "examples": [
+            "כמו שהגדנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5679-01:2|Shem MiShmuel, Vayeshev 11:1-6": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5679-01"
+          ],
+          "examples": [
+            "כבר דברנו בזה"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5679-01:5|Shem MiShmuel, Vayeshev 11:1-6": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5679-01"
+          ],
+          "examples": [
+            "כבר פרשנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5679-01:9|Shem MiShmuel, Vayeshev 11:1-13:5": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5679-01"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5679-01:9|Shem MiShmuel, Vayeshev 11:1-13:8": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5679-01"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5679-01:11|Shem MiShmuel, Vayeshev 11:7-13": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5679-01"
+          ],
+          "examples": [
+            "כבר הגדנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5679-02:2|Shem MiShmuel, Vayeshev 3:1-12": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayeshev-5679-02"
+          ],
+          "examples": [
+            "כבר הגדנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5680-01:5|Shem MiShmuel, Vayeshev 12:2": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5680-01"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5680-01:6|Shem MiShmuel, Nitzavim 6": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayeshev-5680-01"
+          ],
+          "examples": [
+            "ובמק\"א"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5680-01:8|Shem MiShmuel, Vayeshev 3:1-12": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5680-01"
+          ],
+          "examples": [
+            "כנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5681-01:2|Shem MiShmuel, Vayishlach 7:18-24": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5681-01"
+          ],
+          "examples": [
+            "כבר דברנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5681-01:11|Shem MiShmuel, Vayeshev 4:12": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5681-01"
+          ],
+          "examples": [
+            "כבר פרשנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5681-01:11|Shem MiShmuel, Vayeshev 12": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5681-01"
+          ],
+          "examples": [
+            "כבר אמרנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5681-01:12|Shem MiShmuel, Vayeshev 3:1-12": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayeshev-5681-01"
+          ],
+          "examples": [
+            "כבר הגדנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5682-01:2|Shem MiShmuel, Vayeshev 4:1-11": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5682-01"
+          ],
+          "examples": [
+            "כבר הגדנו"
+          ],
+          "last_run": "bmak_210"
+        },
+        "vayeshev-5683-01:5|Shem MiShmuel, Vayeshev 15:1-7:4": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5683-01"
+          ],
+          "examples": [
+            "וכנ\"ל"
+          ],
+          "last_run": "bmak_210"
+        }
+      }
     },
     "unresolved_hunter": {
       "rejected_unresolved_pairs": {},
@@ -12912,7 +14990,28 @@
     "parallel": {},
     "vague": {},
     "authority_cue": {},
-    "selfref": {},
+    "selfref": {
+      "same_maamar": {
+        "accepted": 45,
+        "nikud_only": 0,
+        "rejected": 5
+      },
+      "generic_self": {
+        "accepted": 69,
+        "nikud_only": 0,
+        "rejected": 19
+      },
+      "prev_parsha": {
+        "accepted": 1,
+        "nikud_only": 0,
+        "rejected": 0
+      },
+      "prior_maamar": {
+        "accepted": 3,
+        "nikud_only": 0,
+        "rejected": 1
+      }
+    },
     "unresolved_hunter": {},
     "core_citation": {}
   }

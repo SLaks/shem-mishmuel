@@ -1439,5 +1439,25 @@
       "one_line_note_he": "בעל כד הקמח מבאר את חלקו של הצדיק היחיד והישרים בפסוק אור זרוע לצדיק."
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-chanukah-5676-05-s04-071",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 1387,
+        "char_end": 1391,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 32:2",
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.32",
+      "target_excerpt_he": "בש\"ס תענית (ט\"ו.) לא הכל לאורה ולא הכל לשמחה צדיקים לאורה וישרים לשמחה, צדיקים לאורה דכתיב אור זריע לצדיק וישרים לשמחה דכתיב ולישרי לב שמחה, וברש\"י דישרים עדיפי מצדיקים, וברשב\"א כתב דצדיקים עדיפי, ויש לומר שיהי' כל דברי חכמים קיימים, דהנה ידוע דמדת יוסף היא צדיק יסוד עולם שומר הברית, ויעקב נקרא ישורון מלשון ישר והוא ישרת השכל היפוך עמלק כמו שהגדנו כבר בשם כ\"ק אבי אדמו\"ר זצללה\"ה, ומובן אשר האוחזים במדת יעקב הם נכללים בשם יעקב והאוחזים במדת יוסף נקראים בשם יוסף, ובכן אור זרוע ל",
+      "resolution_method": "blind_verified",
+      "confidence": 0.85,
+      "target_maamar_id": "chanukah-5676-05",
+      "target_seg_index": 2
+    }
+  ]
 }

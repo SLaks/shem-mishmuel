@@ -1116,5 +1116,25 @@
       "target_maamar_id": "miketz-5672-07"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-chanukah-5681-09-s03-188",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 417,
+        "char_end": 422,
+        "exact_text": "וכנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 70:4-6:2",
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.70.4-6",
+      "target_excerpt_he": "ובזה י\"ל הענין חנוכה שעשו, דהנה כתיב חנוך לנער עפ\"י דרכו גם כי יזקין לא יסור ממנה, אף דכשהוא לא יסיר ממה שעשה עד הנה בלתי תוספות הוא כמצות אנשים מלומדה, הפירוש הוא שכל מה שאדם עושה בעת החינוך לעולם הוא בחיות והתלהבות, ומזה לא יסור שלעולם יהי' עשייתו בחיות והתלהבות נמרץ, ובודאי כשאיננו מוסיף והולך אי אפשר שיהי' כל כך בהתלהבות כמו בעת ההתחלה, שהרי זה איננו חדש אצלו, ובהכרח שיהי' היום בתוספות מעלה מאתמול עד שיהי' בכל יום ויום כחדשים, ואז נקרא שאיננו סר מהחינוך שכמו אתמול כך היום",
+      "resolution_method": "blind_verified",
+      "confidence": 0.85,
+      "target_maamar_id": "chanukah-5681-09",
+      "target_seg_index": 2
+    }
+  ]
 }
