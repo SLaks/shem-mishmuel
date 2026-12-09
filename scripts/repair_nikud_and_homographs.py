@@ -1120,10 +1120,6 @@ def apply_collocation_guardrails(
             choices[i] = f"{lead}הַמָּעוֹר{trail}"
             layer_tags[i] = "colloc_hamaor"
             continue
-        if w == "המפורשים" and (set(stripped[max(0, i - 2) : min(n, i + 3)]) & {"כתבו", "שכתבו", "הקשו", "פירשו", "ופירשו", "אמרו", "ביארו", "דברי", "דחקו", "תתרו", "ותרצו"}):
-            choices[i] = f"{lead}הַמְפָרְשִׁים{trail}"
-            layer_tags[i] = "colloc_mefarshim"
-            continue
         if w == "שבאשר" and not (i >= 1 and stripped[i - 1] in ("שבט", "נחלת", "ברכת", "חלק", "דגל")):
             choices[i] = f"{lead}שֶׁבַּאֲשֶׁר{trail}"
             layer_tags[i] = "colloc_shebaasher"

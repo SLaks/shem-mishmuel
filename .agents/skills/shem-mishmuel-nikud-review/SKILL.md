@@ -116,7 +116,7 @@ Findings verified across the initial 15-shard stratified audit (`69` errors acro
 | `קִדּוּשֵׁי עֶלְיוֹן` | `קְדוֹשֵׁי עֶלְיוֹן` | Noun vs. construct adjective idiom | `14` | Deterministic Rabbinic idiom guardrail |
 | `לְהִדָּחוֹת` (`הַחִיצוֹנִים` / `אֶת`) | `לְהַדְחוֹת` | Passive *nifal* vs. active *hifil* | `11` | Layer 4 Rule 1b (active/passive transitivity before `אֶת` or definite obj) |
 | `שֶׁבְּאָשֵׁר` (since/inasmuch) | `שֶׁבַּאֲשֶׁר` | Proper noun vs. conjunction | `8` | Deterministic Rabbinic idiom / clause-initial conjunction check |
-| `הַמְפוֹרָשִׁים` | `הַמְפָרְשִׁים` | Passive *pual* vs. active *piel* participle | `7` | Deterministic collocation guardrail (`כָּתְבוּ`/`הִקְשׁוּ`/`פֵּרְשׁוּ`) |
+| `הַמְפוֹרָשִׁים` | `צ״ל הַמְפָרְשִׁים` (typo) | Piotrków `ו`-insertion print variant vs. *piel* participle | `7` | Consonant-locked in `source_nikud`; route to Step 6D typo marking (`צ״ל`), never drop `ו` in nikud |
 | `בְּרִית הַמְעֻוָּר` | `בְּרִית הַמָּעוֹר` | *Sefer Yetzirah* idiom homograph | `7` | Deterministic idiom guardrail (`בְּרִית הַמָּעוֹר`) |
 | `כֹּחוֹת חִיצוֹנִיּוּת` / `בַפְּנִימִיּוֹת` | `חִיצוֹנִיּוֹת` / `פְּנִימִיּוּת` | Reverse `-וּת`/`-וֹת` number/POS | `7` + `1` | Layer 4 Rule 8b (plural noun/adj agreement vs. singular abstract) |
 | `הָוֵי עֹז` | `הֱוֵי עַז` | *Avot* 5:20 Aramaic/adjective homograph | `4` | Deterministic citation/idiom guardrail + Sefaria overlay |
