@@ -43,6 +43,9 @@ DATA_DIR = ROOT / "data"
 
 NIKUD_RE = DIACRITICS_RE
 TRAILING_META_Q_RE = re.compile(r'(?:עכ["״]ל|עכ["״]ד|וכו[\'׳]?|וגו[\'׳]?|עי["״]?ש)$')
+LEADING_INTRO_Q_RE = re.compile(
+    r'^(?:שכתוב|כבמדרש|דמדרש|שבמדרש|כבזוה["״]ק|שבזוה["״]ק|עפימ["״]ש|עפמ["״]ש|שאמרו|ואמרו|דאמרו|ששנינו|כדאיתא|דכתיב|וכתיב|שנאמר|כמ["״]ש|וכמ["״]ש)(?:[\s,:;.]|$)'
+)
 AUTO_BOILERPLATE_GIRSA_RE = re.compile(r"^במאמר מודגש הדיוק המילולי .* ואילו בנוסח .* הסטנדרטי")
 CORRUPT_RT_PREFIXES = ("האמר רבי", "לבעולם", "הרבי משה", "ברבי שלמה", "המורנו הרב", "במורנו הרב")
 HOMOGRAPH_TRAP_PATTERNS = [
@@ -766,6 +769,13 @@ def main() -> int:
                                         errs.add(
                                             f"maamar({mid}).seg[{sidx}].editorial",
                                             f"Closing quote at {rp} placed after trailing meta token in {pre_slice!r}",
+                                        )
+                                if ptxt == "”" and rlen == 0:
+                                    post_slice = raw[rp : min(len(raw), rp + 28)].lstrip()
+                                    if LEADING_INTRO_Q_RE.match(post_slice):
+                                        errs.add(
+                                            f"maamar({mid}).seg[{sidx}].editorial",
+                                            f"Opening quote at {rp} swallows citation introducer in {post_slice!r}",
                                         )
                                 for rs, re_pos in rt_span_set:
                                     if not (rp + rlen <= rs or rp >= re_pos):

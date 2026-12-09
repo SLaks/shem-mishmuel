@@ -626,15 +626,49 @@ def run_resolve_refs(
                         best_sub = (cr, row, ov)
                         best_from_parent = False
 
-            if best_sub and best_sub[2] >= 0.35:
+            def _missing_rare_words_for_best() -> list[str]:
+                if not best_sub or best_sub[2] >= 0.90:
+                    return []
+                q_c = czm.norm_cons(rtr.expand_unambiguous_acronyms_for_search(exact_text))
+                cand_words = [w for w in q_c.split() if len(w) >= 3 and w not in czm.STOPWORDS_HE]
+                if not cand_words:
+                    return []
+                best_txt = best_sub[1][3] or ""
+                best_stems = set()
+                for bw in czm.norm_cons(czm.expand_aramaic_abbrs(best_txt)).split():
+                    if bw:
+                        best_stems.add(czm.skeleton_vav_yod(bw))
+                        if len(bw) >= 4 and bw[0] in "מבלכהושד":
+                            best_stems.add(czm.skeleton_vav_yod(bw[1:]))
+                rare_hits: list[str] = []
+                for cw in cand_words:
+                    sk = czm.skeleton_vav_yod(cw)
+                    sk_np = czm.skeleton_vav_yod(cw[1:]) if len(cw) >= 4 and cw[0] in "מבלכהושד" else ""
+                    if sk in best_stems or (sk_np and sk_np in best_stems):
+                        continue
+                    probe_w = cw[1:] if (len(cw) >= 4 and cw[0] in "מבלכהושד") else cw
+                    try:
+                        cnt_rows = conn.execute(
+                            "SELECT 1 FROM segments_fts WHERE he_consonants MATCH ? LIMIT 80",
+                            (f'"{probe_w}"',),
+                        ).fetchall()
+                        if 0 < len(cnt_rows) < 80:
+                            rare_hits.append(probe_w)
+                    except sqlite3.Error:
+                        continue
+                return rare_hits
+
+            rare_missing = _missing_rare_words_for_best() if (best_sub and best_sub[2] >= 0.35) else []
+            if best_sub and best_sub[2] >= 0.35 and not rare_missing:
                 return best_sub
 
-            # FTS5 off-by-one / sibling verse rescue for verbatim quotes
+            # FTS5 off-by-one / sibling verse / rare-word lexical rescue for verbatim quotes
             q_cons = czm.norm_cons(rtr.expand_unambiguous_acronyms_for_search(exact_text))
             sig_words = [w for w in q_cons.split() if len(w) >= 2 and w not in czm.STOPWORDS_HE]
             req_cat = hrr.citation_category_for_ref(req_sref)
-            if len(sig_words) >= 3:
-                fts_q = " ".join(f'"{w}"' for w in sig_words[:4])
+            if len(sig_words) >= 3 or rare_missing:
+                fts_terms = list(dict.fromkeys(rare_missing))[:2] if rare_missing else sig_words[:4]
+                fts_q = " ".join(f'"{w}"' for w in fts_terms)
                 try:
                     fts_rows = conn.execute(
                         """
@@ -674,14 +708,23 @@ def run_resolve_refs(
                     ):
                         continue
                     ov = czm.asymmetric_word_overlap(exact_text, row[3])
-                    if ov >= 0.85:
+                    min_ov = 0.90 if rare_missing else 0.85
+                    if ov >= min_ov:
+                        if rare_missing:
+                            row_cons = czm.norm_cons(row[3])
+                            if not any(rm in row_cons for rm in rare_missing):
+                                continue
                         cat_p = czm.CLASSICAL_CAT_PRIORITY.get(cand_cat, 50)
                         same_cat_bonus = 1 if (req_cat == "tanach" and cand_cat == "tanach") else 0
                         cand_tuple = (same_cat_bonus, ov, -cat_p, fsr, row)
                         if fts_best is None or cand_tuple > fts_best:
                             fts_best = cand_tuple
                 if fts_best:
-                    return fts_best[3], fts_best[4], fts_best[1]
+                    if not best_sub or fts_best[1] > best_sub[2] + 0.15 or best_sub[2] < 0.35:
+                        return fts_best[3], fts_best[4], fts_best[1]
+
+            if best_sub and best_sub[2] >= 0.35:
+                return best_sub
 
             if best_sub and best_from_parent and best_sub[2] < 0.15:
                 return None

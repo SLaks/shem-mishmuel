@@ -156,8 +156,8 @@ INTRO_CUE_TOKENS = {
     'ח"ב',
     'ח"ג',
     "רבה",
-    "משנה",
     "במשנה",
+    "משנה",
     "שם",
     "לעיל",
     "בפנים",
@@ -167,11 +167,116 @@ INTRO_CUE_TOKENS = {
     "תשובה",
     "מלאכים",
     "מלכים",
-    "מגילה",
     "חנוכה",
+    "שכתוב",
+    "כתוב",
+    "כבמדרש",
+    "דמדרש",
+    "שבמדרש",
+    'כבזוה"ק',
+    'שבזוה"ק',
+    'עפימ"ש',
+    'עפמ"ש',
+    "שאמרו",
+    "ואמרו",
+    "דאמרו",
+    "ששנינו",
+    "שנינו",
+    "בשנינו",
+    "בגמ'",
+    "ובגמ'",
+    "כדאיתא",
+    "כמפורש",
+    "וכמפורש",
+    'כמש"נ',
+    'וכמש"נ',
+    'ארז"ל',
+    'וארז"ל',
+    'חכז"ל',
+    'מ"ש',
+    'ומ"ש',
+    'שמ"ש',
+    'שברש"י',
+    'כברש"י',
+}
+
+_BOOK_LOCATOR_TOKENS = {
+    "בראשית",
+    "שמות",
+    "ויקרא",
+    "במדבר",
+    "דברים",
+    "אבות",
+    "באבות",
+    "יבמות",
+    "ביבמות",
+    "כתובות",
+    "סוכה",
+    "מגילה",
+    "במגילה",
+    "איכה",
+    "בהפתיחתא",
+    "פתיחתא",
+    "תהלים",
+    "תהילים",
+    "משלי",
+    "ישעיה",
+    "ישעיהו",
+    "ירמיה",
+    "ירמיהו",
+    "יחזקאל",
+    "זכריה",
+    "דברי",
+    "שיר",
+    "קהלת",
+    "איוב",
+    "דניאל",
+    "בחקותי",
+    "בחוקותי",
+    "לך",
+    "וישב",
+    "מקץ",
+    "ויגש",
+    "ויחי",
+    "יתרו",
+    "בשלח",
+    "תרומה",
+    "תצוה",
+    "וישלח",
+    "נח",
+    "וירא",
+    "חיי",
+    "תולדות",
+    "ויצא",
     "שבת",
     "ברכות",
     "יומא",
+}
+
+_CORE_INTRO_STEMS = {
+    "כתוב",
+    "כתב",
+    "כתיב",
+    "אמר",
+    "אמרו",
+    "שנינו",
+    "תניא",
+    "תנן",
+    "מדרש",
+    'זוה"ק',
+    "זוהר",
+    "גמ'",
+    "גמרא",
+    'רש"י',
+    "פסוק",
+    "איתא",
+    'עפימ"ש',
+    'כמ"ש',
+    'מ"ש',
+    "שנאמר",
+    "נאמר",
+    "מפורש",
+    'ארז"ל',
 }
 
 TRAILING_META_TOKENS = {
@@ -256,8 +361,15 @@ def _is_wrapper_token(raw_t: str) -> bool:
         "לעניינינו",
     ):
         return True
-    # Acronym / locator / gematria token like מ"ד, פ"ה, מ"י, ט', י"ג
-    if re.match(r"^(?:[פדמבלכהו])?[\u05D0-\u05EA]{1,3}[\"'][א-ת]{0,2}$", raw_t):
+    # Strip 1-2 leading proclitics (ו, ש, ד, כ, ב, ל, מ) and match against core introducer stems
+    for k in (1, 2):
+        if len(raw_t) > k + 2 and all(ch in "ושדכבלמ" for ch in raw_t[:k]):
+            if raw_t[k:] in _CORE_INTRO_STEMS or raw_t[k:] in INTRO_CUE_TOKENS:
+                return True
+    # Acronym / locator / gematria token like מ"ד, פ"ה, מ"י, ט', י"ג (exclude 3-letter geresh-truncated verbs like והי')
+    if '"' in raw_t and re.match(r"^(?:[פדמבלכהו])?[\u05D0-\u05EA]{1,3}\"[\u05D0-\u05EA]{0,2}$", raw_t):
+        return True
+    if "'" in raw_t and raw_t not in ("הי'", "והי'", "יהי'", "אהי'", "בני'") and re.match(r"^(?:[פדמבלכהו])?[\u05D0-\u05EA]{1,2}'$", raw_t):
         return True
     return False
 
@@ -280,10 +392,11 @@ def _strip_intro_for_quote(
         return None
     w0, w1 = tok_idxs[0], tok_idxs[-1]
 
-    # Left introducer & locator strip
+    # Left introducer & locator strip (book/parsha locators stripped pre-source only when no source_text_he)
+    orig_w0 = w0
     while w0 < w1:
         raw_t = _clean_tok_for_quote(tokens[w0]["raw"])
-        if _is_wrapper_token(raw_t):
+        if _is_wrapper_token(raw_t) or (not source_text_he.strip() and w0 > orig_w0 and raw_t in _BOOK_LOCATOR_TOKENS):
             w0 += 1
         else:
             break
@@ -318,7 +431,7 @@ def _strip_intro_for_quote(
         # Bounded source-guided edge trim on leftover bibliographic/wrapper tokens only
         while w0 < w1 and not _token_matches_source(tokens[w0]["raw"], src_stems):
             rt = _clean_tok_for_quote(tokens[w0]["raw"])
-            if _is_wrapper_token(rt) or rt in ("על", "בן", "בר", "רב", "רבי", "בשם", "המדרש", "הגמרא"):
+            if _is_wrapper_token(rt) or rt in _BOOK_LOCATOR_TOKENS or rt in ("על", "בן", "בר", "רב", "רבי", "בשם", "המדרש", "הגמרא"):
                 w0 += 1
             else:
                 break

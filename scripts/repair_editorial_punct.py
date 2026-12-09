@@ -50,6 +50,7 @@ SQLITE_PATH = ROOT / "local_db" / "sefaria.sqlite"
 
 def run_repair(rebuild_indexes: bool = True) -> int:
     lic_resolver = slr.SourceLicenseResolver()
+    ctx_overrides = rnh.load_contextual_overrides()
 
     audits_doc = load_audits_doc(AUDITS_DIR, root=ROOT)
     audits_by_id: dict[str, dict[str, Any]] = {a["audit_id"]: a for a in audits_doc["audits"]}
@@ -87,7 +88,7 @@ def run_repair(rebuild_indexes: bool = True) -> int:
                     punct_segs_repaired += 1
 
             ch_lic = slr.enrich_shard_licenses(doc, lic_resolver)
-            ch_nk = rnh.apply_post_merge_overlay_to_doc(doc, cur)
+            ch_nk = rnh.apply_post_merge_overlay_to_doc(doc, cur, ctx_overrides=ctx_overrides)
             if ch_cit or ch_punct or ch_lic or ch_nk:
                 changed_shards += 1
                 changed_shard_writes.append((sp, doc))

@@ -68,6 +68,12 @@ MODERN_DOUBLED_PAIRS: dict[str, list[str]] = {
     "חרבנו": ["חורבנו"],
     "מרוים": ["מרווים"],
     "מונים": ["מוניים"],
+    "יון": ["יוון"],
+    "ביון": ["ביוון"],
+    "ליון": ["ליוון"],
+    "מיון": ["מיוון"],
+    "הפלסופים": ["הפילוסופים"],
+    "פלסופים": ["פילוסופים"],
 }
 
 
@@ -678,8 +684,12 @@ def _align_anchor_to_sefaria(
         w_val = k_weights.get(rk, 0.5)
         for b in range(B):
             exact_hit = sub_keys[b] == rk
-            root_hit = (
-                (not exact_hit) and len(na.strip_nikud(raw_toks[a]).strip(na.PUNCT_TRIM)) >= 4 and sub_roots[b] == rr
+            root_hit = (not exact_hit) and (
+                (
+                    len(na.strip_nikud(raw_toks[a]).strip(na.PUNCT_TRIM)) >= 4
+                    and (sub_roots[b] == rr or sub_keys[b] == rr)
+                )
+                or (len(na.strip_nikud(sub_sef[b]).strip(na.PUNCT_TRIM)) >= 4 and sub_roots[b] == rk)
             )
             if not (exact_hit or root_hit):
                 continue
@@ -1047,6 +1057,163 @@ def apply_collocation_guardrails(
                 pn = "וּפְנוּיִם" if w == "ופנוים" else "פְּנוּיִם"
                 choices[i] = f"{lead}{pn}{trail}"
                 layer_tags[i] = "colloc_penuyim"
+            continue
+
+        # 6. מַקְבִּיל / מַקְבִּילִין vs. illegal keepktivmale מְקַבֵּיל / מִקְּבִילִין
+        if w in ("מקביל", "ומקביל", "שמקביל", "המקביל", "מקבילין", "מקבילים"):
+            after = stripped[i + 1 : min(n, i + 3)]
+            before = stripped[max(0, i - 2) : i]
+            recv_cues = {"עולבן", "עלבון", "עולבונו", "שכר", "פני", "פנים", "תורה", "מתנה", "שפע", "מעשר"}
+            is_parallel = any(x.startswith(("ל", "כנגד", "נגד", "לעומת")) for x in after[:1]) or (
+                not (set(after) & recv_cues)
+                and not (set(before) & recv_cues)
+                and ("מְקַבֵּיל" in choices[i] or "מִקְּבִיל" in choices[i])
+            )
+            if is_parallel:
+                mk_map = {
+                    "מקביל": "מַקְבִּיל",
+                    "ומקביל": "וּמַקְבִּיל",
+                    "שמקביל": "שֶׁמַּקְבִּיל",
+                    "המקביל": "הַמַּקְבִּיל",
+                    "מקבילין": "מַקְבִּילִין",
+                    "מקבילים": "מַקְבִּילִים",
+                }
+                choices[i] = f"{lead}{mk_map[w]}{trail}"
+                layer_tags[i] = "colloc_makbil"
+            continue
+
+        # 7. לְהַדְחוֹת (active hifil) vs. לְהִדָּחוֹת (passive nifal)
+        if w in ("להדחות", "ולהדחות", "שלהדחות") and "לְהִדָּחוֹת" in choices[i]:
+            hd_map = {"להדחות": "לְהַדְחוֹת", "ולהדחות": "וּלְהַדְחוֹת", "שלהדחות": "שֶׁלְּהַדְחוֹת"}
+            choices[i] = f"{lead}{hd_map[w]}{trail}"
+            layer_tags[i] = "colloc_lehadchos"
+            continue
+
+        # 8. Illegal hifil segol + tsere-yod (`הֶ...ֵי...ם` -> `הִ...ִי...ם`, e.g. הֶכְנֵיעָם / הֶשֵּׂיאָם)
+        if "\u05b5\u05d9" in choices[i] and re.search(r"ה\u05b6(?:[\u05D0-\u05EA][\u05B0-\u05C7]*){1,2}\u05b5\u05d9", choices[i]):
+            fixed_hif = re.sub(
+                r"(ה)\u05b6((?:[\u05D0-\u05EA][\u05B0-\u05C7]*){1,2})\u05b5(\u05d9)",
+                lambda m: f"{m.group(1)}\u05b4{m.group(2)}\u05b4{m.group(3)}",
+                choices[i],
+            )
+            if na.strip_nikud(fixed_hif) == na.strip_nikud(rtok):
+                choices[i] = fixed_hif
+                layer_tags[i] = "colloc_hifil_iy"
+            continue
+
+        # 9. Reverse -וּת / -וֹת: plural nouns + חִיצוֹנִיּוֹת, and abstract בִּפְנִימִיּוּת
+        if w == "חיצוניות" and i >= 1 and stripped[i - 1] in ("כחות", "כוחות", "מדות", "מידות", "קליפות", "מדרגות", "בחינות", "דברים", "ענינים"):
+            choices[i] = f"{lead}חִיצוֹנִיּוֹת{trail}"
+            layer_tags[i] = "colloc_chitzoniyot"
+            continue
+        if w in ("בפנימיות", "ובפנימיות") and ("יּוֹת" in choices[i] or "פְנִימִיּוֹת" in choices[i]):
+            choices[i] = f"{lead}{'וּבִפְנִימִיּוּת' if w == 'ובפנימיות' else 'בִּפְנִימִיּוּת'}{trail}"
+            layer_tags[i] = "colloc_penimiyut"
+            continue
+
+        # 10. Invariant Rabbinic idioms & proper-noun collocations
+        if w == "קדושי" and i + 1 < n and stripped[i + 1] == "עליון":
+            choices[i] = f"{lead}קְדוֹשֵׁי{trail}"
+            layer_tags[i] = "colloc_kedoshei"
+            continue
+        if w == "המעור" and i >= 1 and stripped[i - 1] == "ברית":
+            choices[i] = f"{lead}הַמָּעוֹר{trail}"
+            layer_tags[i] = "colloc_hamaor"
+            continue
+        if w == "המפורשים" and (set(stripped[max(0, i - 2) : min(n, i + 3)]) & {"כתבו", "שכתבו", "הקשו", "פירשו", "ופירשו", "אמרו", "ביארו", "דברי", "דחקו", "תתרו", "ותרצו"}):
+            choices[i] = f"{lead}הַמְפָרְשִׁים{trail}"
+            layer_tags[i] = "colloc_mefarshim"
+            continue
+        if w == "שבאשר" and not (i >= 1 and stripped[i - 1] in ("שבט", "נחלת", "ברכת", "חלק", "דגל")):
+            choices[i] = f"{lead}שֶׁבַּאֲשֶׁר{trail}"
+            layer_tags[i] = "colloc_shebaasher"
+            continue
+        if w == "העדר" and not (set(stripped[max(0, i - 3) : min(n, i + 4)]) & {"צאן", "הצאן", "רועה", "כבשים", "בקר"}):
+            choices[i] = f"{lead}הֶעְדֵּר{trail}"
+            layer_tags[i] = "colloc_heeder"
+            continue
+        if w in ("המן", "בהמן") and (set(stripped[max(0, i - 3) : min(n, i + 4)]) & {"גזירת", "ימי", "מפלת", "פורים", "מרדכי", "אסתר", "עמלק", "אחשורוש", "כחו", "כוחו", "ובבבל", "בבבל", "בלבו", "ויאמר", "יוונים"}):
+            choices[i] = f"{lead}{'בְּהָמָן' if w == 'בהמן' else 'הָמָן'}{trail}"
+            layer_tags[i] = "colloc_haman"
+            continue
+        if w == "הוי" and i + 1 < n and stripped[i + 1] == "עז":
+            choices[i] = f"{lead}הֱוֵי{trail}"
+            layer_tags[i] = "colloc_hevei_az"
+            rl, _, rt2 = strip_outer_punct(raw_words[i + 1])
+            choices[i + 1] = f"{rl}עַז{rt2}"
+            layer_tags[i + 1] = "colloc_hevei_az"
+            continue
+        if w == "ידועין" and "יִדּוּעִין" in choices[i]:
+            choices[i] = f"{lead}יְדוּעִין{trail}"
+            layer_tags[i] = "colloc_yeduin"
+            continue
+        if w in ("הפלסופים", "פלסופים"):
+            choices[i] = f"{lead}{'הַפִּלְסוֹפִים' if w == 'הפלסופים' else 'פִּלְסוֹפִים'}{trail}"
+            layer_tags[i] = "colloc_filsofim"
+            continue
+        if w == "הרשימו" and (set(stripped[max(0, i - 3) : min(n, i + 4)]) & {"נשאר", "נשארת", "נשארו", "ממנו", "מהם", "מזה", "דאור", "דקדושה", "האור", 'מ"מ'}):
+            choices[i] = f"{lead}הָרְשִׁימוּ{trail}"
+            layer_tags[i] = "colloc_hareshimu"
+            continue
+        if w == "שכלי" and i >= 1 and stripped[i - 1] in ("ענין", "פגם", "דבר", "כח", "כוח", "מושג", "שכל", "חכמה"):
+            choices[i] = f"{lead}שִׂכְלִי{trail}"
+            layer_tags[i] = "colloc_sichli"
+            continue
+        if w == "המשל" and i + 1 < n and stripped[i + 1] in ("ופחד", "פחד"):
+            choices[i] = f"{lead}הַמְשֵׁל{trail}"
+            layer_tags[i] = "colloc_hamshel"
+            continue
+        if w == "בחיי" and i >= 1 and stripped[i - 1] in ("רבינו", "רבנו", 'ר"ב'):
+            choices[i] = f"{lead}בַּחְיֵי{trail}"
+            layer_tags[i] = "colloc_bachyei"
+            continue
+        if w == "ביון" and (set(stripped) & {"יון", "יונים", "יוונים", "בבל", "מדי", "חנוכה"}):
+            choices[i] = f"{lead}בְּיָוָן{trail}"
+            layer_tags[i] = "colloc_beyavan"
+            continue
+        if w in ("דמחכמה", "מחכמה") and i + 1 < n and stripped[i + 1] == "עלאה":
+            choices[i] = f"{lead}{'דְּמֵחָכְמָה' if w == 'דמחכמה' else 'מֵחָכְמָה'}{trail}"
+            layer_tags[i] = "colloc_chochma_ilaah"
+            continue
+        if w == "כמה" and i + 1 < n and stripped[i + 1] in ("שנאמר", "שכתוב", "דכתיב", "שכבר"):
+            choices[i] = f"{lead}כְּמָה{trail}"
+            layer_tags[i] = "colloc_kemah"
+            continue
+        if w in ("והנשא", "ונשא") and i >= 1 and stripped[i - 1] in ("רם", "הרם"):
+            choices[i] = f"{lead}{'וְהַנִּשָּׂא' if w == 'והנשא' else 'וְנִשָּׂא'}{trail}"
+            layer_tags[i] = "colloc_venisa"
+            continue
+        if w == "מתאוה" and i + 1 < n and stripped[i + 1] in ("זו", "הזאת", "כזו"):
+            choices[i] = f"{lead}מִתַּאֲוָה{trail}"
+            layer_tags[i] = "colloc_mitaavah"
+            continue
+        if w == "שידע" and i + 1 < n and stripped[i + 1].startswith(("וישכיל", "וידע", "ויבין", "ויראה")):
+            choices[i] = f"{lead}שֶׁיֵּדַע{trail}"
+            layer_tags[i] = "colloc_sheyeda"
+            continue
+        if w in ("שכפאן", "כפאן"):
+            choices[i] = f"{lead}{'שֶׁכְּפָאָן' if w == 'שכפאן' else 'כְּפָאָן'}{trail}"
+            layer_tags[i] = "colloc_kefaan"
+            continue
+        if w == "למול" and i >= 1 and stripped[i - 1] in ("שכפאן", "כפאן"):
+            choices[i] = f"{lead}לָמוּל{trail}"
+            layer_tags[i] = "colloc_lamul"
+            continue
+        if w in ("לאחיו", "ואחיו") and (set(stripped[max(0, i - 4) : min(n, i + 5)]) & {"יוסף", "להתוודע", "השבטים", "אותם", "שהם"}):
+            choices[i] = f"{lead}{'לְאֶחָיו' if w == 'לאחיו' else 'וְאֶחָיו'}{trail}"
+            layer_tags[i] = "colloc_echav"
+            continue
+        if w == "שעשו" and (set(stripped) & {"עשו", "יעקב", "אדום"}) and i + 1 < n:
+            prev_w = stripped[i - 1] if i >= 1 else ""
+            nxt_w = stripped[i + 1]
+            esav_3ms = {
+                "הוא", "הי'", "היה", "בחר", "נולד", "נוצר", "יצא", "יהי'", "יהיה",
+                "מתנגד", "לא", "בראשו", "שהי'", "לעומת",
+            }
+            if nxt_w in esav_3ms and (prev_w != "מה" or (i + 2 < n and stripped[i + 2] == "נוצר")):
+                choices[i] = f"{lead}שֶׁעֵשָׂו{trail}"
+                layer_tags[i] = "colloc_sheesav"
+            continue
 
 
 # ----------------- 9-Rule Morphological Clash Sieve (Layer 4) -----------------
@@ -1334,7 +1501,7 @@ def classify_morph_clash(
     m0 = morph_list[0] if morph_list else {}
     n = len(stripped)
 
-    # Rule 8: Feminine Plural (-וֹת) vs Abstract Singular Noun (-וּת)
+        # Rule 8: Feminine Plural (-וֹת) vs Abstract Singular Noun (-וּת) and reverse
     if core.endswith("ות") and len(lets) >= 4:
         has_ot = any("\u05b9\u05ea" in na.clean_dicta_option(o) for o in cand_opts)
         has_ut = any(
@@ -1345,6 +1512,10 @@ def classify_morph_clash(
             nbrs = set(stripped[max(0, tok_idx - 2) : min(n, tok_idx + 3)])
             if (nbrs & _SINGULAR_MODIFIERS) or _morph_has(m0, "FEM_PL", "PLURAL"):
                 return "r8_fem_pl_vs_ut", cand_opts
+        # Rule 8b: Reverse -וּת chosen after plural nouns (e.g. כֹּחוֹת חִיצוֹנִיּוּת -> חִיצוֹנִיּוֹת)
+        if has_ot and has_ut and ("\u05bc\u05ea" in na.clean_dicta_option(chosen)):
+            if tok_idx >= 1 and stripped[tok_idx - 1].endswith("ות"):
+                return "r8b_ut_after_plural", cand_opts
 
     if len(sigs) < 2:
         return None, cand_opts
@@ -1363,6 +1534,15 @@ def classify_morph_clash(
             )
             if chosen_is_nonverb and has_verb_alt and not _morph_has(m0, "VERB"):
                 return "r1_direct_obj_verb", cand_opts
+
+    # Rule 1b: Passive nifal infinitive (`לְהִ...`) before direct object vs. active hifil (`לְהַ...`)
+    if core.startswith(("לה", "ולה", "שלה")) and tok_idx + 1 < n:
+        c_cln = na.clean_dicta_option(chosen).lstrip(na.PUNCT_TRIM)
+        if ("לְהִ" in c_cln or "ל\u05bc\u05b0ה\u05b4" in c_cln) and (
+            stripped[tok_idx + 1] in _DIRECT_OBJ_CUES or stripped[tok_idx + 1].startswith("ה")
+        ):
+            if any("לְהַ" in na.clean_dicta_option(o) for o in cand_opts[1:]):
+                return "r1b_nifal_vs_hifil_obj", cand_opts
 
     # Rule 2: Coordinated parallelism (ל-X ול-Y / מ-X ומ-Y / X ו-Y)
     if tok_idx >= 1 and core[0] in ("ל", "מ", "ו") and core not in _NON_VERB_L_M_STOPS:
@@ -1458,9 +1638,10 @@ def classify_morph_clash(
         skel = re.sub(r"[\u0591-\u05C0\u05C3-\u05C7]", "", chosen)
         if not any(stem in skel for stem in SAFE_SIN_STEMS):
             return "r9b_sin_to_shin", cand_opts
-    if "\u05e9\u05c1" in chosen and any(_has_positional_shin_sin_flip(chosen, x) for x in cand_opts[1:3]):
+    if "\u05e9\u05c1" in chosen and any(_has_positional_shin_sin_flip(chosen, x) for x in cand_opts[1:4]):
         skel = re.sub(r"[\u0591-\u05C0\u05C3-\u05C7]", "", c_norm)
-        if not (c_norm.startswith("ש\u05c1\u05b6") and "\u05e9\u05c1" not in c_norm[3:] and core != "שכל"):
+        is_she_prefix_only = c_norm.startswith("ש\u05c1\u05b6") and "\u05e9\u05c1" not in c_norm[3:]
+        if not (is_she_prefix_only and core not in ("שכל", "שכלי")):
             if not any(stem in skel for stem in SAFE_SHIN_STEMS):
                 return "r9b_shin_to_sin", cand_opts
 
@@ -1472,6 +1653,67 @@ def classify_morph_clash(
                 na.clean_dicta_option(o).lstrip(na.PUNCT_TRIM).startswith("ו\u05b7") for o in cand_opts[1:]
             ):
                 return "r9c_quote_vav_hahipuch", cand_opts
+
+    # Rule 10: Illegal keepktivmale tsere-yod (`ֵי`) vs. chirik-yod (`ִי`) + hifil הֶ...ֵי...ם
+    if "\u05b5\u05d9" in c_norm:
+        has_chirik_alt = any(
+            "\u05b4\u05d9" in na.clean_dicta_option(o)
+            or (
+                k < len(morph_list)
+                and m0.get("lex")
+                and morph_list[k].get("lex")
+                and morph_list[k].get("lex") != m0.get("lex")
+            )
+            for k, o in enumerate(cand_opts[1:], 1)
+        )
+        if has_chirik_alt and (
+            re.search(r"ה\u05b6[\u05D0-\u05EA][\u05B0-\u05C7]*\u05b5\u05d9", c_norm)
+            or "\u05de\u05b0\u05e7\u05b7\u05d1\u05bc\u05b5\u05d9\u05dc" in c_norm
+            or _morph_has(m0, "NOUN")
+            and any(_morph_has(morph_list[k] if k < len(morph_list) else {}, "VERB") for k in range(1, len(cand_opts)))
+        ):
+            return "r10_tsere_yod_vs_chirik_yod", cand_opts
+
+    # Rule 11: Masculine VERB/PTCP before feminine demonstrative (`זוֹ`/`הַזֹּאת`) vs. PREP+NOUN
+    if tok_idx + 1 < n and stripped[tok_idx + 1] in ("זו", "הזאת", "כזו"):
+        if _morph_has(m0, "VERB", "PTCP") and any(
+            _morph_has(morph_list[k] if k < len(morph_list) else {}, "NOUN") for k in range(1, len(cand_opts))
+        ):
+            return "r11_fem_dem_pos_clash", cand_opts
+
+    # Rule 12: Coordinated verb tense parallelism (`שֶׁ-` + past 3ms + `וְ-` + future 3ms)
+    if core.startswith("ש") and tok_idx + 1 < n and stripped[tok_idx + 1].startswith(("וי", "ות")):
+        if "\u05b8" in c_norm and any("\u05b5" in na.clean_dicta_option(o) for o in cand_opts[1:]):
+            return "r12_tense_parallel_clash", cand_opts
+
+    # Rule 13: Intra-segment stem/lemma consistency (`בִּיוֵן`/`דְּמֵחֲכָמָה`/`שֶׁעָשׂוּ`)
+    bare_core = core[1:] if len(core) >= 4 and core[0] in "ושדהלכמב" else core
+    if len(bare_core) >= 3 and sum(1 for sw in stripped if bare_core in sw) >= 2:
+        lex0 = m0.get("lex") or ""
+        if lex0 and any(
+            k < len(morph_list) and morph_list[k].get("lex") and morph_list[k].get("lex") != lex0
+            for k in range(1, len(cand_opts))
+        ):
+            return "r13_intra_seg_lemma_clash", cand_opts
+
+    # Rule 14: `-וֹ` vs. `-וּ` verb/possessive clash, `אַתֶּם`/`אִתָּם`, and unpointed medial `א`
+    if core.endswith("ו") and len(lets) >= 3:
+        ends_cholam = c_norm.rstrip(na.PUNCT_TRIM).endswith("\u05d5\u05b9")
+        ends_shuruk = c_norm.rstrip(na.PUNCT_TRIM).endswith("\u05d5\u05bc")
+        if ends_cholam and any(na.clean_dicta_option(o).rstrip(na.PUNCT_TRIM).endswith("\u05d5\u05bc") for o in cand_opts[1:]):
+            if _morph_has(m0, "NOUN") and any(
+                _morph_has(morph_list[k] if k < len(morph_list) else {}, "VERB") for k in range(1, len(cand_opts))
+            ):
+                return "r14_o_vs_u_pos_clash", cand_opts
+        if ends_shuruk and any(na.clean_dicta_option(o).rstrip(na.PUNCT_TRIM).endswith("\u05d5\u05b9") for o in cand_opts[1:]):
+            if tok_idx >= 1 and stripped[tok_idx - 1] in ("מה", "כל", "עד"):
+                return "r14_o_vs_u_pos_clash", cand_opts
+    if core == "אתם" and (set(stripped[max(0, tok_idx - 3) : min(n, tok_idx + 4)]) & {"יוסף", "בנימין", "חשבו", "עצמם", "אחיו"}):
+        return "r14_atem_vs_itam", cand_opts
+    if re.search(r"[\u05D0-\u05EA]\u05b7\u05d0[\u05D0-\u05EA]", c_norm) and any(
+        re.search(r"[\u05D0-\u05EA][\u05b8\u05b7]\u05d0[\u05b8\u05b7]", na.clean_dicta_option(o)) for o in cand_opts[1:]
+    ):
+        return "r14_unpointed_medial_alef", cand_opts
 
     # Existing Class C: Classic single-vav trap cores
     if core in TRAP_HOMOGRAPH_CORES:
@@ -1793,8 +2035,15 @@ def reconstruct_segment_nikud(raw: str, tok_spans: list[tuple[int, int, str]], c
     return out
 
 
-def apply_post_merge_overlay_to_doc(doc: dict[str, Any], sqlite_cur: sqlite3.Cursor | None) -> bool:
-    """Apply Sefaria citation overlay + collocation guardrails onto an already-vocalized Maamar shard."""
+def apply_post_merge_overlay_to_doc(
+    doc: dict[str, Any],
+    sqlite_cur: sqlite3.Cursor | None,
+    ctx_overrides: dict[str, str] | None = None,
+) -> bool:
+    """Apply Sefaria citation overlay, collocation guardrails, and contextual overrides onto an already-vocalized Maamar shard."""
+    if ctx_overrides is None:
+        ctx_overrides = load_contextual_overrides()
+    mid = doc.get("maamar_id", "")
     changed = False
     for seg in doc.get("segments", []):
         raw = seg.get("source_raw", "")
@@ -1809,6 +2058,17 @@ def apply_post_merge_overlay_to_doc(doc: dict[str, Any], sqlite_cur: sqlite3.Cur
         if sqlite_cur is not None:
             overlay_sefaria_citations(doc, seg, tok_spans, sqlite_cur, choices, tags)
         apply_collocation_guardrails([t[2] for t in tok_spans], all_opts, choices, tags)
+        if ctx_overrides and mid:
+            s_idx = seg.get("seg_index")
+            for idx, (_, _, rtok) in enumerate(tok_spans):
+                if tags[idx] in ("skip", "sefaria_overlay"):
+                    continue
+                ckey = f"{mid}:{s_idx}:{idx}:{na.strip_nikud(rtok)}"
+                if ckey in ctx_overrides:
+                    proj = na.project_nikud_onto_raw(rtok, ctx_overrides[ckey])
+                    if proj and na.has_vowel(proj) and na.matches_printer_vowels(rtok, proj):
+                        choices[idx] = proj
+                        tags[idx] = "ctx_override"
         new_nk = reconstruct_segment_nikud(raw, tok_spans, choices)
         if new_nk != old_nk:
             seg["source_nikud"] = new_nk
@@ -1820,11 +2080,12 @@ def cmd_overlay_only() -> int:
     """Re-run Sefaria citation overlay + collocations onto existing shards without regenerating Layer 4."""
     updated = 0
     shards = sorted(SHARDS_DIR.rglob("*.json"))
+    ctx_overrides = load_contextual_overrides()
     with open_sqlite(SQLITE_PATH, readonly=True) as conn:
         cur = conn.cursor()
         for sp in shards:
             doc = json.loads(sp.read_text(encoding="utf-8"))
-            if apply_post_merge_overlay_to_doc(doc, cur):
+            if apply_post_merge_overlay_to_doc(doc, cur, ctx_overrides=ctx_overrides):
                 atomic_write_json(sp, doc)
                 updated += 1
     print(f"Overlay-only complete: {updated}/{len(shards)} shards updated.")
