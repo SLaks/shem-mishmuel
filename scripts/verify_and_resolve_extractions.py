@@ -667,7 +667,7 @@ def run_resolve_refs(
             sig_words = [w for w in q_cons.split() if len(w) >= 2 and w not in czm.STOPWORDS_HE]
             req_cat = hrr.citation_category_for_ref(req_sref)
             if len(sig_words) >= 3 or rare_missing:
-                fts_terms = list(dict.fromkeys(rare_missing))[:2] if rare_missing else sig_words[:4]
+                fts_terms = [rare_missing[0]] if rare_missing else sig_words[:4]
                 fts_q = " ".join(f'"{w}"' for w in fts_terms)
                 try:
                     fts_rows = conn.execute(

@@ -154,11 +154,19 @@ class TestCitationWitnessAndChainRefinements(unittest.TestCase):
                 "היו באותו הנס - שגזרו יוונים על כל בתולות הנשואות להיבעל לטפסר תחלה ועל יד אשה נעשה הנס:",
                 'רש"י על שבת כ״ג ע״א:ב׳:א׳',
             )
+            # Distractor Acharon quoting verbatim must NEVER hijack Rashi on Shabbat 23a:2:1
+            _insert_seg(
+                conn,
+                "Arukh HaShulchan, Orach Chaim 670:8",
+                "mishnah_tosefta",
+                "וגזירתם תבעל לטפסר תחילה ועל ידי אשה נעשה הנס",
+                "ערוך השולחן, אורח חיים תר״ע:ח׳",
+            )
             cur = conn.cursor()
 
-            raw1 = "וג\"ע מפורש בגזירותיהם תבעל לטפסר תחילה ושפ\"ד הי' מדתם"
-            cs1 = raw1.index("תבעל לטפסר תחילה")
-            ce1 = cs1 + len("תבעל לטפסר תחילה")
+            raw1 = "וג\"ע מפורש וגזירתם תבעל לטפסר תחילה ושפ\"ד הי' מדתם"
+            cs1 = raw1.index("וגזירתם תבעל לטפסר תחילה")
+            ce1 = cs1 + len("וגזירתם תבעל לטפסר תחילה")
             doc1: dict[str, Any] = {
                 "maamar_id": "chanukah-5681-04",
                 "provenance": {"sefaria_ref": "Shem MiShmuel, Chanukah 66"},
@@ -167,7 +175,7 @@ class TestCitationWitnessAndChainRefinements(unittest.TestCase):
                     {
                         "citation_id": "cit-chanukah-5681-04-s03-06",
                         "seg_index": 3,
-                        "source_anchor": {"char_start": cs1, "char_end": ce1, "exact_text": "תבעל לטפסר תחילה"},
+                        "source_anchor": {"char_start": cs1, "char_end": ce1, "exact_text": "וגזירתם תבעל לטפסר תחילה"},
                         "category": "bavli",
                         "citation_mode": "paraphrase",
                         "usage_role": "proof_text",

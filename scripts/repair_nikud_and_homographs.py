@@ -1102,18 +1102,22 @@ def apply_collocation_guardrails(
             continue
 
         # 9. Reverse -וּת / -וֹת: plural nouns + חִיצוֹנִיּוֹת, and abstract בִּפְנִימִיּוּת
-        if w == "חיצוניות" and i >= 1 and stripped[i - 1] in ("כחות", "כוחות", "מדות", "מידות", "קליפות", "מדרגות", "בחינות", "דברים", "ענינים"):
-            choices[i] = f"{lead}חִיצוֹנִיּוֹת{trail}"
-            layer_tags[i] = "colloc_chitzoniyot"
-            continue
+        if w == "חיצוניות" and i >= 1:
+            _pl_nouns = {"כחות", "כוחות", "מדות", "מידות", "קליפות", "מדרגות", "בחינות", "דברים", "ענינים"}
+            pw = stripped[i - 1]
+            if pw in _pl_nouns or (len(pw) >= 5 and pw[0] in "ושדכבלמה" and pw[1:] in _pl_nouns):
+                choices[i] = f"{lead}חִיצוֹנִיּוֹת{trail}"
+                layer_tags[i] = "colloc_chitzoniyot"
+                continue
         if w in ("בפנימיות", "ובפנימיות") and ("יּוֹת" in choices[i] or "פְנִימִיּוֹת" in choices[i]):
             choices[i] = f"{lead}{'וּבִפְנִימִיּוּת' if w == 'ובפנימיות' else 'בִּפְנִימִיּוּת'}{trail}"
             layer_tags[i] = "colloc_penimiyut"
             continue
 
         # 10. Invariant Rabbinic idioms & proper-noun collocations
-        if w == "קדושי" and i + 1 < n and stripped[i + 1] == "עליון":
-            choices[i] = f"{lead}קְדוֹשֵׁי{trail}"
+        if w in ("קדושי", "וקדושי", "כקדושי", "שקדושי") and i + 1 < n and stripped[i + 1] == "עליון":
+            kd_map = {"קדושי": "קְדוֹשֵׁי", "וקדושי": "וּקְדוֹשֵׁי", "כקדושי": "כִּקְדוֹשֵׁי", "שקדושי": "שֶׁקְּדוֹשֵׁי"}
+            choices[i] = f"{lead}{kd_map[w]}{trail}"
             layer_tags[i] = "colloc_kedoshei"
             continue
         if w == "המעור" and i >= 1 and stripped[i - 1] == "ברית":
@@ -1143,8 +1147,16 @@ def apply_collocation_guardrails(
             choices[i] = f"{lead}יְדוּעִין{trail}"
             layer_tags[i] = "colloc_yeduin"
             continue
-        if w in ("הפלסופים", "פלסופים"):
-            choices[i] = f"{lead}{'הַפִּלְסוֹפִים' if w == 'הפלסופים' else 'פִּלְסוֹפִים'}{trail}"
+        if w in ("הפלסופים", "פלסופים", "ופלסופים", "הפלסופין", "פלסופין", "ופלסופין"):
+            fl_map = {
+                "הפלסופים": "הַפִּלְסוֹפִים",
+                "פלסופים": "פִּלְסוֹפִים",
+                "ופלסופים": "וּפִלְסוֹפִים",
+                "הפלסופין": "הַפִּלְסוֹפִין",
+                "פלסופין": "פִּלְסוֹפִין",
+                "ופלסופין": "וּפִלְסוֹפִין",
+            }
+            choices[i] = f"{lead}{fl_map[w]}{trail}"
             layer_tags[i] = "colloc_filsofim"
             continue
         if w == "הרשימו" and (set(stripped[max(0, i - 3) : min(n, i + 4)]) & {"נשאר", "נשארת", "נשארו", "ממנו", "מהם", "מזה", "דאור", "דקדושה", "האור", 'מ"מ'}):

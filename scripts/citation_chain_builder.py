@@ -1135,6 +1135,52 @@ def _word_matches_stems(word: str, target_stems: set[str]) -> bool:
     return False
 
 
+_ACHARONIM_HALAKHAH_PREFIXES = (
+    "Arukh HaShulchan",
+    "Meshekh Chokhmah",
+    "Keli Chemdah",
+    "Kaf HaChayim",
+    "Mishnah Berurah",
+    "Ben Ish Hai",
+    "Shulchan Arukh",
+    "Magen Avraham",
+    "Turei Zahav",
+    "Pri Megadim",
+    "Chatam Sofer",
+    "Noda BiYehudah",
+    "Chida",
+    "Siftei Chakhamim",
+    "Metzudat",
+    "Malbim",
+    "Or HaChaim",
+    "Alshich",
+    "Abarbanel",
+    "Kli Yakar",
+    "Gur Aryeh",
+    "Maharal",
+    "Chidushei",
+    "Haflaah",
+)
+
+
+def _is_primary_classical_witness(sref: str, raw_sql_cat: str, cand_cat: str) -> bool:
+    """Allow witness promotion only onto genuine primary/classical or Rishonim sources (never Acharonim)."""
+    if "Acharonim" in (raw_sql_cat or "") or "Chassidus" in (raw_sql_cat or ""):
+        return False
+    if sref.startswith(_ACHARONIM_HALAKHAH_PREFIXES):
+        return False
+    return cand_cat in (
+        "tanach",
+        "bavli",
+        "yerushalmi",
+        "mishnah_tosefta",
+        "midrash_aggadah",
+        "midrash_halacha",
+        "zohar_kabbalah",
+        "rishonim",
+    )
+
+
 def repair_wrong_witness_citations(
     doc: dict[str, Any],
     sqlite_cur: sqlite3.Cursor | None = None,
@@ -1197,28 +1243,30 @@ def repair_wrong_witness_citations(
 
         cur_matched = sum(1 for qw in q_words if _word_matches_stems(qw, cur_stems))
         cur_ov = czm.asymmetric_word_overlap(exact_text, cur_full)
-        cur_cat = cit.get("category") or ""
 
         rare_probes = [p for _, p in missing_rare]
-        fts_terms = rare_probes[:2]
-        fts_q = " ".join(f'"{t}"' for t in fts_terms)
-        try:
-            cands = sqlite_cur.execute(
-                """
-                SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text,
-                       COALESCE(NULLIF(s.he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=s.sefaria_ref))
-                FROM segments_fts f
-                JOIN segments s ON s.sefaria_ref = f.sefaria_ref
-                WHERE f.he_consonants MATCH ?
-                  AND s.word_count <= 2500
-                  AND s.category != 'shem_mishmuel'
-                  AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%'
-                LIMIT 50
-                """,
-                (fts_q,),
-            ).fetchall()
-        except sqlite3.Error:
-            continue
+        cands_seen: dict[str, tuple[str, str, str, str, str]] = {}
+        for rp in rare_probes[:3]:
+            try:
+                rows_rp = sqlite_cur.execute(
+                    """
+                    SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text,
+                           COALESCE(NULLIF(s.he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=s.sefaria_ref))
+                    FROM segments_fts f
+                    JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+                    WHERE f.he_consonants MATCH ?
+                      AND s.word_count <= 2500
+                      AND s.category != 'shem_mishmuel'
+                      AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%'
+                    LIMIT 50
+                    """,
+                    (f'"{rp}"',),
+                ).fetchall()
+                for row_rp in rows_rp:
+                    cands_seen.setdefault(row_rp[0], row_rp)
+            except sqlite3.Error:
+                continue
+        cands = list(cands_seen.values())
 
         best_cand: tuple[int, float, int, str, str, str, str, str] | None = None
         for fsr, furl, fcat_raw, ftext, fhref in cands:
@@ -1227,21 +1275,17 @@ def repair_wrong_witness_citations(
             if hrr.is_non_classical_ref(fsr):
                 continue
             cand_cat = hrr.citation_category_for_ref(fsr, fcat_raw)
-            if cand_cat in ("shem_mishmuel", "acharonim_chassidus", "chassidus_acharonim", "maharal") and cur_cat not in (
-                "acharonim_chassidus",
-                "chassidus_acharonim",
-                "maharal",
-            ):
+            if not _is_primary_classical_witness(fsr, fcat_raw or "", cand_cat):
                 continue
             cand_stems = _stem_set_for_text(ftext)
             if not any(_word_matches_stems(qw, cand_stems) for qw, _ in missing_rare):
                 continue
             cand_matched = sum(1 for qw in q_words if _word_matches_stems(qw, cand_stems))
             cand_ov = czm.asymmetric_word_overlap(exact_text, ftext)
-            # Require at least as many matched content words, >= 2 matches, and strong overlap
+            # Require at least as many matched content words, >= 2 matches, and non-trivial overlap
             if cand_matched < max(2, cur_matched):
                 continue
-            if cand_ov < max(0.40, cur_ov - 0.05):
+            if cand_ov < max(0.25, cur_ov - 0.05):
                 continue
             cat_p = czm.CLASSICAL_CAT_PRIORITY.get(cand_cat, 50)
             score_t = (cand_matched, cand_ov, -cat_p, fsr, furl, cand_cat, ftext, fhref or "")
