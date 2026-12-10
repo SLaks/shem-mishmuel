@@ -1319,7 +1319,9 @@ def upgrade_and_rebuild_global_indexes(
                 seg_subs = (s_obj.get("editorial") or {}).get("sub_segments")
                 if seg_subs:
                     seg_cits_s = [c for c in doc["citations"] if c["seg_index"] == s_obj["seg_index"]]
-                    seg_srefs_s = [sr for sr in (doc.get("self_refs") or []) if sr.get("seg_index") == s_obj["seg_index"]]
+                    seg_srefs_s = [
+                        sr for sr in (doc.get("self_refs") or []) if sr.get("seg_index") == s_obj["seg_index"]
+                    ]
                     s_obj["editorial"]["sub_segments"] = _align_sub_segments_to_citations(
                         s_obj["source_raw"], seg_subs, seg_cits_s, seg_srefs_s
                     )

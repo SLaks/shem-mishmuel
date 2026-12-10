@@ -1090,7 +1090,9 @@ def apply_collocation_guardrails(
             continue
 
         # 8. Illegal hifil segol + tsere-yod (`הֶ...ֵי...ם` -> `הִ...ִי...ם`, e.g. הֶכְנֵיעָם / הֶשֵּׂיאָם)
-        if "\u05b5\u05d9" in choices[i] and re.search(r"ה\u05b6(?:[\u05D0-\u05EA][\u05B0-\u05C7]*){1,2}\u05b5\u05d9", choices[i]):
+        if "\u05b5\u05d9" in choices[i] and re.search(
+            r"ה\u05b6(?:[\u05D0-\u05EA][\u05B0-\u05C7]*){1,2}\u05b5\u05d9", choices[i]
+        ):
             fixed_hif = re.sub(
                 r"(ה)\u05b6((?:[\u05D0-\u05EA][\u05B0-\u05C7]*){1,2})\u05b5(\u05d9)",
                 lambda m: f"{m.group(1)}\u05b4{m.group(2)}\u05b4{m.group(3)}",
@@ -1115,7 +1117,11 @@ def apply_collocation_guardrails(
             continue
 
         # 10. Invariant Rabbinic idioms & proper-noun collocations
-        if w in ("קדושי", "וקדושי", "כקדושי", "שקדושי", "בקדושי", "לקדושי", "דקדושי", "מקדושי") and i + 1 < n and stripped[i + 1] in ("עליון", "ישראל"):
+        if (
+            w in ("קדושי", "וקדושי", "כקדושי", "שקדושי", "בקדושי", "לקדושי", "דקדושי", "מקדושי")
+            and i + 1 < n
+            and stripped[i + 1] in ("עליון", "ישראל")
+        ):
             kd_map = {
                 "קדושי": "קְדוֹשֵׁי",
                 "וקדושי": "וּקְדוֹשֵׁי",
@@ -1141,7 +1147,26 @@ def apply_collocation_guardrails(
             choices[i] = f"{lead}הֶעְדֵּר{trail}"
             layer_tags[i] = "colloc_heeder"
             continue
-        if w in ("המן", "בהמן") and (set(stripped[max(0, i - 3) : min(n, i + 4)]) & {"גזירת", "ימי", "מפלת", "פורים", "מרדכי", "אסתר", "עמלק", "אחשורוש", "כחו", "כוחו", "ובבבל", "בבבל", "בלבו", "ויאמר", "יוונים"}):
+        if w in ("המן", "בהמן") and (
+            set(stripped[max(0, i - 3) : min(n, i + 4)])
+            & {
+                "גזירת",
+                "ימי",
+                "מפלת",
+                "פורים",
+                "מרדכי",
+                "אסתר",
+                "עמלק",
+                "אחשורוש",
+                "כחו",
+                "כוחו",
+                "ובבבל",
+                "בבבל",
+                "בלבו",
+                "ויאמר",
+                "יוונים",
+            }
+        ):
             choices[i] = f"{lead}{'בְּהָמָן' if w == 'בהמן' else 'הָמָן'}{trail}"
             layer_tags[i] = "colloc_haman"
             continue
@@ -1168,7 +1193,10 @@ def apply_collocation_guardrails(
             choices[i] = f"{lead}{fl_map[w]}{trail}"
             layer_tags[i] = "colloc_filsofim"
             continue
-        if w == "הרשימו" and (set(stripped[max(0, i - 3) : min(n, i + 4)]) & {"נשאר", "נשארת", "נשארו", "ממנו", "מהם", "מזה", "דאור", "דקדושה", "האור", 'מ"מ'}):
+        if w == "הרשימו" and (
+            set(stripped[max(0, i - 3) : min(n, i + 4)])
+            & {"נשאר", "נשארת", "נשארו", "ממנו", "מהם", "מזה", "דאור", "דקדושה", "האור", 'מ"מ'}
+        ):
             choices[i] = f"{lead}הָרְשִׁימוּ{trail}"
             layer_tags[i] = "colloc_hareshimu"
             continue
@@ -1216,7 +1244,9 @@ def apply_collocation_guardrails(
             choices[i] = f"{lead}לָמוּל{trail}"
             layer_tags[i] = "colloc_lamul"
             continue
-        if w in ("לאחיו", "ואחיו") and (set(stripped[max(0, i - 4) : min(n, i + 5)]) & {"יוסף", "להתוודע", "השבטים", "אותם", "שהם"}):
+        if w in ("לאחיו", "ואחיו") and (
+            set(stripped[max(0, i - 4) : min(n, i + 5)]) & {"יוסף", "להתוודע", "השבטים", "אותם", "שהם"}
+        ):
             choices[i] = f"{lead}{'לְאֶחָיו' if w == 'לאחיו' else 'וְאֶחָיו'}{trail}"
             layer_tags[i] = "colloc_echav"
             continue
@@ -1224,8 +1254,20 @@ def apply_collocation_guardrails(
             prev_w = stripped[i - 1] if i >= 1 else ""
             nxt_w = stripped[i + 1]
             esav_3ms = {
-                "הוא", "הי'", "היה", "בחר", "נולד", "נוצר", "יצא", "יהי'", "יהיה",
-                "מתנגד", "לא", "בראשו", "שהי'", "לעומת",
+                "הוא",
+                "הי'",
+                "היה",
+                "בחר",
+                "נולד",
+                "נוצר",
+                "יצא",
+                "יהי'",
+                "יהיה",
+                "מתנגד",
+                "לא",
+                "בראשו",
+                "שהי'",
+                "לעומת",
             }
             if nxt_w in esav_3ms and (prev_w != "מה" or (i + 2 < n and stripped[i + 2] == "נוצר")):
                 choices[i] = f"{lead}שֶׁעֵשָׂו{trail}"
@@ -1518,7 +1560,7 @@ def classify_morph_clash(
     m0 = morph_list[0] if morph_list else {}
     n = len(stripped)
 
-        # Rule 8: Feminine Plural (-וֹת) vs Abstract Singular Noun (-וּת) and reverse
+    # Rule 8: Feminine Plural (-וֹת) vs Abstract Singular Noun (-וּת) and reverse
     if core.endswith("ות") and len(lets) >= 4:
         has_ot = any("\u05b9\u05ea" in na.clean_dicta_option(o) for o in cand_opts)
         has_ut = any(
@@ -1717,15 +1759,21 @@ def classify_morph_clash(
     if core.endswith("ו") and len(lets) >= 3:
         ends_cholam = c_norm.rstrip(na.PUNCT_TRIM).endswith("\u05d5\u05b9")
         ends_shuruk = c_norm.rstrip(na.PUNCT_TRIM).endswith("\u05d5\u05bc")
-        if ends_cholam and any(na.clean_dicta_option(o).rstrip(na.PUNCT_TRIM).endswith("\u05d5\u05bc") for o in cand_opts[1:]):
+        if ends_cholam and any(
+            na.clean_dicta_option(o).rstrip(na.PUNCT_TRIM).endswith("\u05d5\u05bc") for o in cand_opts[1:]
+        ):
             if _morph_has(m0, "NOUN") and any(
                 _morph_has(morph_list[k] if k < len(morph_list) else {}, "VERB") for k in range(1, len(cand_opts))
             ):
                 return "r14_o_vs_u_pos_clash", cand_opts
-        if ends_shuruk and any(na.clean_dicta_option(o).rstrip(na.PUNCT_TRIM).endswith("\u05d5\u05b9") for o in cand_opts[1:]):
+        if ends_shuruk and any(
+            na.clean_dicta_option(o).rstrip(na.PUNCT_TRIM).endswith("\u05d5\u05b9") for o in cand_opts[1:]
+        ):
             if tok_idx >= 1 and stripped[tok_idx - 1] in ("מה", "כל", "עד"):
                 return "r14_o_vs_u_pos_clash", cand_opts
-    if core == "אתם" and (set(stripped[max(0, tok_idx - 3) : min(n, tok_idx + 4)]) & {"יוסף", "בנימין", "חשבו", "עצמם", "אחיו"}):
+    if core == "אתם" and (
+        set(stripped[max(0, tok_idx - 3) : min(n, tok_idx + 4)]) & {"יוסף", "בנימין", "חשבו", "עצמם", "אחיו"}
+    ):
         return "r14_atem_vs_itam", cand_opts
     if re.search(r"[\u05D0-\u05EA]\u05b7\u05d0[\u05D0-\u05EA]", c_norm) and any(
         re.search(r"[\u05D0-\u05EA][\u05b8\u05b7]\u05d0[\u05b8\u05b7]", na.clean_dicta_option(o)) for o in cand_opts[1:]

@@ -1347,8 +1347,7 @@ def backfill_known_distinctive_citations(
                     continue
                 all_cur = cits + new_cits
                 already_cov = any(
-                    int(c["seg_index"]) == si
-                    and max(cs, int(a["char_start"])) < min(ce, int(a["char_end"]))
+                    int(c["seg_index"]) == si and max(cs, int(a["char_start"])) < min(ce, int(a["char_end"]))
                     for c in all_cur
                     for a in [c["source_anchor"]] + list(c.get("extra_anchors") or [])
                 )
@@ -1572,9 +1571,7 @@ def trim_kushya_anchors_and_recenter(
             m_kush = _KUSHYA_ANCHOR_SPLIT_RE.search(ex)
             if m_kush:
                 tail_words = [
-                    w
-                    for w in czm.norm_cons(ex[m_kush.start() :]).split()
-                    if len(w) >= 3 and w not in czm.STOPWORDS_HE
+                    w for w in czm.norm_cons(ex[m_kush.start() :]).split() if len(w) >= 3 and w not in czm.STOPWORDS_HE
                 ]
                 tail_hits = sum(1 for w in tail_words if _word_matches_stems(w, full_stems))
                 if m_kush.start() >= 10 and tail_hits / max(1, len(tail_words)) < 0.65:

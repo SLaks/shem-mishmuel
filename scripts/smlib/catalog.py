@@ -295,6 +295,7 @@ def is_chronologically_prior_sm(
         return True
     return tgt_sec in MOVABLE_SAME_YEAR_NEIGHBORS.get(src_sec, ())
 
+
 # Virtual liturgical slices embedded inside Torah Parshiyos in Piotrkow / Sefaria
 VIRTUAL_SLICES: dict[str, dict[str, Any]] = {
     "arba-parshiyos": {

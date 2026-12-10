@@ -971,7 +971,9 @@ def check_selfref_author_stage(run_dir: Path, log_issues: bool = True) -> int:
     authored_dir = run_dir / "selfref_authored"
     authored: dict[str, dict[str, Any]] = {}
     if authored_dir.exists():
-        non_retry = [f for f in sorted(authored_dir.glob("srauthored_*.json")) if not f.name.startswith("srauthored_retry_")]
+        non_retry = [
+            f for f in sorted(authored_dir.glob("srauthored_*.json")) if not f.name.startswith("srauthored_retry_")
+        ]
         retry_f = sorted(authored_dir.glob("srauthored_retry_*.json"))
         for af in non_retry + retry_f:
             try:
@@ -1109,7 +1111,8 @@ def check_selfref_blind_stage(run_dir: Path, log_issues: bool = True) -> int:
     canary_fa = sum(
         1
         for bid, meta in blind_meta.items()
-        if meta.get("is_canary") and (verdicts_by_bid[bid].get("verdict") or verdicts_by_bid[bid].get("v")) == "accepted"
+        if meta.get("is_canary")
+        and (verdicts_by_bid[bid].get("verdict") or verdicts_by_bid[bid].get("v")) == "accepted"
     )
     try:
         enforce_canary_gate(
@@ -2240,7 +2243,9 @@ def main() -> int:
         and (args.require_vague_pass or args.require_typo_pass or args.require_selfref_pass)
         and not args.run_dir
     ):
-        ap.error("--run-dir is required when --require-vague-pass, --require-typo-pass, or --require-selfref-pass is set")
+        ap.error(
+            "--run-dir is required when --require-vague-pass, --require-typo-pass, or --require-selfref-pass is set"
+        )
 
     if args.stage == "corpus-coverage":
         return check_corpus_coverage_stage(log_issues=not args.no_log)

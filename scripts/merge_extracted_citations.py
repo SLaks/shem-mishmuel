@@ -369,7 +369,11 @@ def _is_wrapper_token(raw_t: str) -> bool:
     # Acronym / locator / gematria token like מ"ד, פ"ה, מ"י, ט', י"ג (exclude 3-letter geresh-truncated verbs like והי')
     if '"' in raw_t and re.match(r"^(?:[פדמבלכהו])?[\u05D0-\u05EA]{1,3}\"[\u05D0-\u05EA]{0,2}$", raw_t):
         return True
-    if "'" in raw_t and raw_t not in ("הי'", "והי'", "יהי'", "אהי'", "בני'") and re.match(r"^(?:[פדמבלכהו])?[\u05D0-\u05EA]{1,2}'$", raw_t):
+    if (
+        "'" in raw_t
+        and raw_t not in ("הי'", "והי'", "יהי'", "אהי'", "בני'")
+        and re.match(r"^(?:[פדמבלכהו])?[\u05D0-\u05EA]{1,2}'$", raw_t)
+    ):
         return True
     return False
 
@@ -431,7 +435,11 @@ def _strip_intro_for_quote(
         # Bounded source-guided edge trim on leftover bibliographic/wrapper tokens only
         while w0 < w1 and not _token_matches_source(tokens[w0]["raw"], src_stems):
             rt = _clean_tok_for_quote(tokens[w0]["raw"])
-            if _is_wrapper_token(rt) or rt in _BOOK_LOCATOR_TOKENS or rt in ("על", "בן", "בר", "רב", "רבי", "בשם", "המדרש", "הגמרא"):
+            if (
+                _is_wrapper_token(rt)
+                or rt in _BOOK_LOCATOR_TOKENS
+                or rt in ("על", "בן", "בר", "רב", "רבי", "בשם", "המדרש", "הגמרא")
+            ):
                 w0 += 1
             else:
                 break

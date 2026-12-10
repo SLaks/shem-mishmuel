@@ -188,7 +188,9 @@ _SELF_V_STEMS = (
 )
 _BMAK_EXPR = r"(?<![א-ת])(?:ו?(?:במק[\"״׳']א|במ[\"״]א|במקו[\"״]א|במקום\s+אחר|במקומות\s+אחרים))(?![א-ת])"
 _MID_MOD = r"(?:\s+(?:בזה|כבר|גם|שם|לעיל|אצלינו|אצלנו|זאת|זה|דבר\s+זה)){0,3}"
-_LEAD_CONJ = r"(?:(?:עפ[\"״]י|עפי[\"״]מ|על\s+פי)\s+)?(?:(?:עם|את)\s+)?(?:מה\s+ש|כמו\s+ש|כאשר\s+|כפי\s+ש|שכבר\s+|כבר\s+|אשר\s+)"
+_LEAD_CONJ = (
+    r"(?:(?:עפ[\"״]י|עפי[\"״]מ|על\s+פי)\s+)?(?:(?:עם|את)\s+)?(?:מה\s+ש|כמו\s+ש|כאשר\s+|כפי\s+ש|שכבר\s+|כבר\s+|אשר\s+)"
+)
 
 _AUTHOR_ACTION_RE = re.compile(
     rf"(?:"
@@ -1024,9 +1026,7 @@ def _prepare_candidates_with_con(
     unit_by_ref = {r[0]: r for r in all_units}
     units_by_sec_ch: dict[tuple[str, int], list[tuple[int, int, str]]] = defaultdict(list)
     for row in all_units:
-        units_by_sec_ch[(str(row[1]), int(row[3] or 0))].append(
-            (int(row[4] or 1), int(row[5] or 999), str(row[0]))
-        )
+        units_by_sec_ch[(str(row[1]), int(row[3] or 0))].append((int(row[4] or 1), int(row[5] or 999), str(row[0])))
     has_fts = _sqlite_table_exists(con, "shem_mishmuel_corpus_fts")
 
     # Build IDF stems across all Shem MiShmuel units
@@ -1129,9 +1129,7 @@ def _prepare_candidates_with_con(
                         if f"{mid}:{si}|{same_target_ref}" not in rejected_selfref_pairs:
                             seq += 1
                             disp_same = (
-                                f"לעיל במאמר זה (אות {hrr_gematria(best_same[1])})"
-                                if best_same[1]
-                                else "לעיל במאמר זה"
+                                f"לעיל במאמר זה (אות {hrr_gematria(best_same[1])})" if best_same[1] else "לעיל במאמר זה"
                             )
                             cand_same = {
                                 "rank": 1,
@@ -1230,9 +1228,8 @@ def _prepare_candidates_with_con(
                     shared_mids |= ref_to_sh_mids.get(sref_c, set())
                 shared_mids.discard(mid)
                 cocite_refs = _cocited_sm_units(con, shared_cits, units_by_sec_ch)
-                local_bae_refs = (
-                    bae_cluster_refs
-                    | _beit_abba_echo_boost_refs(con, prov_ref, combined_window, allowed_refs=all_non_self)
+                local_bae_refs = bae_cluster_refs | _beit_abba_echo_boost_refs(
+                    con, prov_ref, combined_window, allowed_refs=all_non_self
                 )
 
                 fallback_q = raw[max(sb_start, cs - 40) : min(sb_end, ce + 200)]
@@ -1311,7 +1308,9 @@ def _prepare_candidates_with_con(
                     continue
 
                 top_slate: list[dict[str, Any]] = []
-                for rank_idx, (c_sc, c_ref, c_meth, c_prior) in enumerate(combined_scored[: config.top_k_candidates], 1):
+                for rank_idx, (c_sc, c_ref, c_meth, c_prior) in enumerate(
+                    combined_scored[: config.top_k_candidates], 1
+                ):
                     c_row = unit_by_ref[c_ref]
                     c_mid, c_seg = _resolve_target_shard(c_ref, ref_to_shard, shards, c_row)
                     c_disp = c_row[12] or f"שם משמואל, {c_row[2]} ({c_row[6]})"
@@ -1671,9 +1670,7 @@ def record_selfref_feedback(
     return {"skipped": False, "recorded": recorded}
 
 
-_SM_NODE_TO_SEC: dict[str, str] = {
-    sef_key: meta[0] for sef_key, meta in NODE_CATALOG.items()
-}
+_SM_NODE_TO_SEC: dict[str, str] = {sef_key: meta[0] for sef_key, meta in NODE_CATALOG.items()}
 _SORTED_SM_NODE_KEYS: list[str] = sorted(_SM_NODE_TO_SEC.keys(), key=len, reverse=True)
 _SM_REF_LOC_RE = re.compile(r"^(\d+)(?::(\d+)(?:-(\d+))?)?$")
 
@@ -1854,7 +1851,9 @@ def backfill_assembled_selfref_targets(shard_docs: dict[str, dict[str, Any]]) ->
                 if len(probe) >= 24 and probe in snorm:
                     m_sc = max(m_sc, 10.0)
             if q_stems:
-                all_m_stems = set().union(*shard_seg_stems.get(m_id, {}).values()) if shard_seg_stems.get(m_id) else set()
+                all_m_stems = (
+                    set().union(*shard_seg_stems.get(m_id, {}).values()) if shard_seg_stems.get(m_id) else set()
+                )
                 m_sc = max(m_sc, len(q_stems & all_m_stems) / max(1, len(q_stems)))
             if m_sc > best_sc:
                 best_sc = m_sc
@@ -2459,7 +2458,9 @@ def main() -> int:
     if (
         args.prepare_candidates or args.prepare_author_batches or args.prepare_blind or args.merge
     ) and not args.run_dir:
-        ap.error("--run-dir is required for --prepare-candidates, --prepare-author-batches, --prepare-blind, and --merge")
+        ap.error(
+            "--run-dir is required for --prepare-candidates, --prepare-author-batches, --prepare-blind, and --merge"
+        )
 
     lp = Path(args.learning_path) if args.learning_path else None
     did = False

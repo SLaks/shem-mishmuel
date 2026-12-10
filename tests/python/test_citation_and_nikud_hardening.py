@@ -26,8 +26,7 @@ import validate_data as vd  # noqa: E402
 
 def _make_toks(raw: str) -> list[dict[str, Any]]:
     return [
-        {"w": idx, "cs": m.start(), "ce": m.end(), "raw": m.group(0)}
-        for idx, m in enumerate(re.finditer(r"\S+", raw))
+        {"w": idx, "cs": m.start(), "ce": m.end(), "raw": m.group(0)} for idx, m in enumerate(re.finditer(r"\S+", raw))
     ]
 
 
@@ -132,7 +131,7 @@ class TestQuoteIntroducerStripping(unittest.TestCase):
     def test_validate_data_catches_leading_introducer_in_quote(self) -> None:
         self.assertIsNotNone(vd.LEADING_INTRO_Q_RE.match("שכתוב ואני אהי' לה חומת אש סביב"))
         self.assertIsNotNone(vd.LEADING_INTRO_Q_RE.match("כבמדרש בראשית וחושך זה יון"))
-        self.assertIsNotNone(vd.LEADING_INTRO_Q_RE.match('עפימ"ש והי\' בית יעקב'))
+        self.assertIsNotNone(vd.LEADING_INTRO_Q_RE.match("עפימ\"ש והי' בית יעקב"))
         self.assertIsNone(vd.LEADING_INTRO_Q_RE.match("ואני אהי' לה חומת אש סביב"))
 
 
@@ -185,7 +184,7 @@ class TestCitationWitnessAndChainRefinements(unittest.TestCase):
             )
             cur = conn.cursor()
 
-            raw1 = "וג\"ע מפורש וגזירתם תבעל לטפסר תחילה ושפ\"ד הי' מדתם"
+            raw1 = 'וג"ע מפורש וגזירתם תבעל לטפסר תחילה ושפ"ד הי\' מדתם'
             cs1 = raw1.index("וגזירתם תבעל לטפסר תחילה")
             ce1 = cs1 + len("וגזירתם תבעל לטפסר תחילה")
             doc1: dict[str, Any] = {
@@ -307,7 +306,9 @@ class TestCitationWitnessAndChainRefinements(unittest.TestCase):
             self.assertTrue(ccb.canonicalize_zohar_and_repeated_quotes(doc_z, cur))
             self.assertEqual(doc_z["citations"][0]["sefaria_ref"], "Zohar, Yitro 22:2")
 
-            raw_br = "ויש לדקדק דסתם נפח הוא חורש ברזל, ולמה המשיל את יעקב לחורש ברזל שהוא גרוע משל זהבי שהמשיל בו את יוסף"
+            raw_br = (
+                "ויש לדקדק דסתם נפח הוא חורש ברזל, ולמה המשיל את יעקב לחורש ברזל שהוא גרוע משל זהבי שהמשיל בו את יוסף"
+            )
             cs = raw_br.index("נפח")
             doc_br: dict[str, Any] = {
                 "maamar_id": "vayeshev-5676-01",
@@ -349,8 +350,8 @@ class TestNikudCollocationsAndMorphRules(unittest.TestCase):
     def test_collocation_guardrails_fix_all_systemic_traps(self) -> None:
         # 1. מקביל / להדחות / הכניעם / חיצוניות / פנימיות
         out = self._run_colloc(
-            ["והוא", "מקביל", "לגוף", "שענין", "נ\"ח", "להדחות", "את", "החיצונים", "שבחכמתו", "הכניעם"],
-            ["וְהוּא", "מְקַבֵּיל", "לְגוּף", "שֶׁעִנְיַן", "נ\"ח", "לְהִדָּחוֹת", "אֶת", "הַחִיצוֹנִים", "שֶׁבְּחׇכְמָתוֹ", "הֶכְנֵיעָם"],
+            ["והוא", "מקביל", "לגוף", "שענין", 'נ"ח', "להדחות", "את", "החיצונים", "שבחכמתו", "הכניעם"],
+            ["וְהוּא", "מְקַבֵּיל", "לְגוּף", "שֶׁעִנְיַן", 'נ"ח', "לְהִדָּחוֹת", "אֶת", "הַחִיצוֹנִים", "שֶׁבְּחׇכְמָתוֹ", "הֶכְנֵיעָם"],
         )
         self.assertEqual(out[1], "מַקְבִּיל")
         self.assertEqual(out[5], "לְהַדְחוֹת")
@@ -375,8 +376,40 @@ class TestNikudCollocationsAndMorphRules(unittest.TestCase):
         self.assertEqual(out3[5], "הֶעְדֵּר")
 
         out4 = self._run_colloc(
-            ["גזירת", "המן", "נשאר", "הרשימו", "ענין", "שכלי", "יון", "הי'", "ביון", "מתאוה", "זו", "שידע", "וישכיל", "שכפאן", "למול"],
-            ["גְּזֵירַת", "הַמָּן", "נִשְׁאַר", "הִרְשִׁימוּ", "עִנְיַן", "שֶׁכְּלִי", "יָוָן", "הָיָ'", "בִּיוֵן", "מִתְאַוֶּה", "זוֹ", "שֶׁיָּדַע", "וְיַשְׂכִּיל", "שֶׁכְּפַאן", "לִמּוֹל"],
+            [
+                "גזירת",
+                "המן",
+                "נשאר",
+                "הרשימו",
+                "ענין",
+                "שכלי",
+                "יון",
+                "הי'",
+                "ביון",
+                "מתאוה",
+                "זו",
+                "שידע",
+                "וישכיל",
+                "שכפאן",
+                "למול",
+            ],
+            [
+                "גְּזֵירַת",
+                "הַמָּן",
+                "נִשְׁאַר",
+                "הִרְשִׁימוּ",
+                "עִנְיַן",
+                "שֶׁכְּלִי",
+                "יָוָן",
+                "הָיָ'",
+                "בִּיוֵן",
+                "מִתְאַוֶּה",
+                "זוֹ",
+                "שֶׁיָּדַע",
+                "וְיַשְׂכִּיל",
+                "שֶׁכְּפַאן",
+                "לִמּוֹל",
+            ],
         )
         self.assertEqual(out4[1], "הָמָן")
         self.assertEqual(out4[3], "הָרְשִׁימוּ")
