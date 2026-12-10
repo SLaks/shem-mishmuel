@@ -3700,10 +3700,14 @@ function renderAnnotatedMakorHtml(
       innerHtml = esc(pointed.slice(pS, pE));
     }
 
+    const activeCits = normCits.filter((nc) => nc.cs <= bStart && bEnd <= nc.ce);
+    const activeSr = normSelfRefs.find((nsr) => nsr.cs <= bStart && bEnd <= nsr.ce);
+    const inSelfRef = activeCits.length === 0 && Boolean(activeSr);
+
     const tp = typoSpans.find((tItem) => tItem.ts <= bStart && bEnd <= tItem.te);
     let addTypoTab = false;
     if (tp) {
-      addTypoTab = !seenTypoTab.has(tp._typoId);
+      addTypoTab = !inSelfRef && !seenTypoTab.has(tp._typoId);
       if (addTypoTab) seenTypoTab.add(tp._typoId);
       const displaySugg = state.showNikud && tp.suggested_nikud ? tp.suggested_nikud : tp.suggested_he;
       const inlineCorrHtml =
@@ -3716,7 +3720,7 @@ function renderAnnotatedMakorHtml(
     const rt = rtSpans.find((r) => r.char_start <= bStart && bEnd <= r.char_end);
     let addRtTab = false;
     if (rt) {
-      addRtTab = !seenRtTab.has(rt._rtId) && (!tp || (!addTypoTab && rt.char_end <= tp.te));
+      addRtTab = !inSelfRef && !seenRtTab.has(rt._rtId) && (!tp || (!addTypoTab && rt.char_end <= tp.te));
       if (addTypoTab || addRtTab) seenRtTab.add(rt._rtId);
       const typoOverlapClass = tp ? " rt-has-typo" : "";
       const inlineExpHtml =
@@ -3729,6 +3733,7 @@ function renderAnnotatedMakorHtml(
     const gloss = glossSpans.find((g) => g.gs <= bStart && bEnd <= g.ge);
     if (gloss) {
       const addGlossTab =
+        !inSelfRef &&
         !seenGlossTab.has(gloss._glossId) &&
         (!tp || (!addTypoTab && gloss.ge <= tp.te)) &&
         (!rt || (!addRtTab && gloss.ge <= rt.char_end));
@@ -3737,8 +3742,6 @@ function renderAnnotatedMakorHtml(
       innerHtml = `<span class="term-gloss${overlapClass}"${addGlossTab ? ' tabindex="0"' : ""} title="" data-gloss-id="${esc(gloss._glossId)}" data-gloss-phrase="${esc(gloss.phrase_he)}" data-gloss="${esc(gloss.gloss_he)}">${innerHtml}</span>`;
     }
 
-    const activeCits = normCits.filter((nc) => nc.cs <= bStart && bEnd <= nc.ce);
-    const activeSr = normSelfRefs.find((nsr) => nsr.cs <= bStart && bEnd <= nsr.ce);
     if (activeCits.length > 0) {
       const primaryPair = activeCits
         .slice()
@@ -7058,7 +7061,7 @@ function bindGlobalEvents() {
     sheetEl.addEventListener("pointerover", (e) => {
       if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
       const trigger = e.target.closest?.(".rt-abbr, .term-gloss, .text-typo");
-      if (trigger) {
+      if (trigger && !trigger.closest(".self-ref-link")) {
         hidePreview();
         if (!activePopoverPinned) {
           showInlinePopover(trigger, { pin: false, point: { x: e.clientX, y: e.clientY } });
@@ -7137,9 +7140,10 @@ function bindGlobalEvents() {
         hidePreview();
       }
       const fromTrigger = e.target.closest?.(".rt-abbr, .term-gloss, .text-typo");
-      if (fromTrigger) {
+      if (fromTrigger && !fromTrigger.closest(".self-ref-link")) {
         if (!activePopoverPinned) {
-          const toTrigger = e.relatedTarget?.closest?.(".rt-abbr, .term-gloss, .text-typo");
+          const rawToTrigger = e.relatedTarget?.closest?.(".rt-abbr, .term-gloss, .text-typo");
+          const toTrigger = rawToTrigger && !rawToTrigger.closest(".self-ref-link") ? rawToTrigger : null;
           if (!toTrigger) {
             hideRtPopover();
           }
@@ -7161,7 +7165,7 @@ function bindGlobalEvents() {
     sheetEl.addEventListener("focusin", (e) => {
       if (activePopoverPinned) return;
       const trigger = e.target.closest?.(".rt-abbr, .term-gloss, .text-typo");
-      if (trigger && trigger.matches(":focus-visible")) {
+      if (trigger && !trigger.closest(".self-ref-link") && trigger.matches(":focus-visible")) {
         showInlinePopover(trigger, { pin: false });
       }
     });
@@ -7169,8 +7173,9 @@ function bindGlobalEvents() {
     sheetEl.addEventListener("focusout", (e) => {
       if (activePopoverPinned) return;
       const fromTrigger = e.target.closest?.(".rt-abbr, .term-gloss, .text-typo");
-      if (!fromTrigger) return;
-      const toTrigger = e.relatedTarget?.closest?.(".rt-abbr, .term-gloss, .text-typo");
+      if (!fromTrigger || fromTrigger.closest(".self-ref-link")) return;
+      const rawToTrigger = e.relatedTarget?.closest?.(".rt-abbr, .term-gloss, .text-typo");
+      const toTrigger = rawToTrigger && !rawToTrigger.closest(".self-ref-link") ? rawToTrigger : null;
       if (!toTrigger) {
         hideRtPopover();
       }
@@ -7279,7 +7284,7 @@ function bindGlobalEvents() {
       }
 
       const trigger = e.target.closest?.(".rt-abbr, .term-gloss, .text-typo");
-      if (trigger) {
+      if (trigger && !trigger.closest(".self-ref-link")) {
         if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) {
           return;
         }
@@ -7315,7 +7320,7 @@ function bindGlobalEvents() {
     sheetEl.addEventListener("keydown", (e) => {
       if (e.key !== "Enter" && e.key !== " ") return;
       const trigger = e.target.closest?.(".rt-abbr, .term-gloss, .text-typo");
-      if (trigger) {
+      if (trigger && !trigger.closest(".self-ref-link")) {
         e.preventDefault();
         e.stopPropagation();
         showInlinePopover(trigger, { pin: true });
