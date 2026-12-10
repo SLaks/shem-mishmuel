@@ -1477,14 +1477,14 @@
       "editorial": {
         "punct_edits": [
           {
-            "raw_pos": 50,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
             "raw_pos": 60,
             "replace_len": 0,
             "text": ":"
+          },
+          {
+            "raw_pos": 61,
+            "replace_len": 0,
+            "text": "”"
           },
           {
             "raw_pos": 115,
@@ -2623,8 +2623,8 @@
         },
         {
           "citation_id": "cit-vayeshev-5679-01-s05-06",
-          "sefaria_ref": "Esther 1:11",
-          "display_he": "אסתר א׳:י״א",
+          "sefaria_ref": "Tzror HaMor on Torah, Exodus 31:13:1",
+          "display_he": "צרור המור על התורה, שמות ל״א:י״ג:א׳",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
@@ -2638,28 +2638,28 @@
         "char_end": 395,
         "exact_text": "בסעודת אחשורוש וממעשה ושתי"
       },
-      "category": "tanach",
+      "category": "mishnah_tosefta",
       "citation_mode": "implicit_allusion",
       "usage_role": "proof_text",
-      "display_ref_he": "אסתר א׳:י״א",
-      "sefaria_ref": "Esther 1:11",
-      "sefaria_url": "https://www.sefaria.org/Esther_1.11",
-      "canonical_excerpt_he": "לְ֠הָבִ֠יא אֶת־וַשְׁתִּ֧י הַמַּלְכָּ֛ה לִפְנֵ֥י הַמֶּ֖לֶךְ בְּכֶ֣תֶר מַלְכ֑וּת לְהַרְא֨וֹת הָֽעַמִּ֤ים וְהַשָּׂרִים֙ אֶת־יׇפְיָ֔הּ כִּֽי־טוֹבַ֥ת מַרְאֶ֖ה הִֽיא׃",
+      "display_ref_he": "צרור המור על התורה, שמות ל״א:י״ג:א׳",
+      "sefaria_ref": "Tzror HaMor on Torah, Exodus 31:13:1",
+      "sefaria_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah%2C_Exodus_31.13.1",
+      "canonical_excerpt_he": "...להורות על ג' שבתות הרמוזים בפרשת ויכולו. ושם הארכתי בהם ובענין ג' סעודות. ולפי הפשט נראה שרמז שבתותי על שתי שבתות המיוחדים בשנה. והם שבת הגדול ושבת בנתים. וזהו אך את שבתותי תשמורו כי אות היא ביני וביניכם. ר\"ל שהם אות על קדושת הגוף ועל קדושת הנפש. שבת הגדול הוא רמז לגאולת הגוף שבו נגאלו ממצרים. שבת בנתים הוא רמז על גאולת הנפש. כי לפי חטאתם ורוע הכנתם ממצרים וממעשה העגל. לא נגאלו גאולה אמיתית עד יוה\"כ. ולכן ושמרתם את השבת הידוע. הוא רמז לשבת הגדול. ולפי שגאולת מצרים היתה בלילה. ומכת מצרים היתה במדת כה אמר ה'. שהיא פחד לילה. אמר לשון נקבה מחלליה מות יומת....",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "verified_girsa_variant",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5679-01-s05-06"
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah%2C_Exodus_31.13.1",
       "cited_via": [
         {
           "citation_id": "cit-cue-vayeshev-5679-01-s05-135",
@@ -2669,12 +2669,6 @@
           "source_provider": "unavailable",
           "unresolved_source_id": "unres-cit-cue-vayeshev-5679-01-s05-135"
         }
-      ],
-      "quote_spans": [
-        [
-          0,
-          58
-        ]
       ]
     },
     {

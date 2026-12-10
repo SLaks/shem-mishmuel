@@ -569,7 +569,7 @@
             "text": "."
           },
           {
-            "raw_pos": 458,
+            "raw_pos": 467,
             "replace_len": 0,
             "text": "”"
           },
@@ -1528,6 +1528,45 @@
       ]
     },
     {
+      "citation_id": "cit-cue-vayeshev-5677-02-s01-128",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 471,
+        "char_end": 603,
+        "exact_text": "דנביאת התורה שהיא נצחית נתנבא בלשון זה שמורה על נצחית, ושאר נביאות שהי' לשעתן בלבד נתנבא בלשון כה כשאר נביאים שהי' נביאתן לשעתן בלבד"
+      },
+      "category": "maharal",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "גור אריה על במדבר ל׳:ב׳:ה׳",
+      "sefaria_ref": "Gur Aryeh on Bamidbar 30:2:5",
+      "sefaria_url": "https://www.sefaria.org/Gur_Aryeh_on_Bamidbar_30.2.5",
+      "canonical_excerpt_he": "...רבינו עליו השלום היה מתנבא באספקלריא המאירה (יבמות מט ע\"ב), היה מתנבא ב\"זה הדבר\". ו\"כה\" אינו משמע על דבר הרמוז, והוא בא על המכוון מן הענין, לא \"זה הדבר\" בפירוש. ולפי ששאר הנביאים היו מתנבאים באספקלריא שאינה מאירה (שם), מתנבאים בלשון \"כה\". ואינו מספיק, דלפי זה לא היה על משה כלל להתנבאות בלשון \"כה\", שהוא מעוט ממדריגתו, ולמה היה מתנבא ב\"כה\", שהיא על נבואה שאינה באספקלריא המאירה: ונראה, כי ענין זה הוא תולה בנבואת משה רבינו עליו השלום ומדריגתו, כי הנבואות הם שתים; האחת הוא שנתנבאו בה כל הנביאים על מעשה ה' והנהגתו בעולם, לכל אשר נעשה בעולם. והמדריגה של משה היה כולל זה, וכולל גם כן להתנבאות על המצות והתורה שצוה לו השם יתברך מפיו. וזאת המדריגה היא...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-cue-vayeshev-5677-02-s01-128"
+      },
+      "source_url": "https://www.sefaria.org/Gur_Aryeh_on_Bamidbar_30.2.5",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Gur Aryeh, Machon Yerushalyim, 1989-1995",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001106286/NLI",
+      "quote_spans": [
+        [
+          169,
+          181
+        ]
+      ]
+    },
+    {
       "citation_id": "cit-vayeshev-5677-01-s15-07",
       "seg_index": 1,
       "source_anchor": {
@@ -2137,31 +2176,25 @@
       "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "רמב\"ן על שמות כ״ה:ל׳:א׳",
-      "sefaria_ref": "Ramban on Exodus 25:30:1",
-      "sefaria_url": "https://www.sefaria.org/Ramban_on_Exodus_25.30.1",
-      "canonical_excerpt_he": "לֶחֶם פָּנִים שֶׁיֵּשׁ לוֹ פָּנִים רוֹאִים לְכָאן וּלְכָאן לְצִדֵּי הַבַּיִת מִזֶּה וּמִזֶּה וְנוֹתֵן אָרְכּוֹ לְרָחְבּוֹ שֶׁל שֻׁלְחָן וְכוֹתָלָיו זְקוּפִין כְּנֶגֶד שְׂפַת הַשֻּׁלְחָן, לְשׁוֹן רַשִׁ\"י (רש\"י על שמות כ\"ה:כ\"ט). וּלְשׁוֹן הַמִּשְׁנָה (במנחות צו.) בֶּן זוֹמָא אוֹמֵר לֶחֶם פָּנִים, שֶׁהָיוּ לוֹ פָּנִים. אֲבָל כָּל זֶה יִהְיֶה לְדִבְרֵי הָאוֹמֵר (שם צד:) כֵּיצַד עוֹשִׂין אוֹתוֹ כְּמִין תֵּבָה פְּרוּצָה, אֲבָל לְדִבְרֵי הָאוֹמֵר (שם) כְּמִין סְפִינָה רוֹקֶדֶת, אֵינוֹ כֵן. וְר\"א אָמַר (אבן עזרא על שמות כ\"ה:ל') שֶׁנִּקְרָא לֶחֶם פָּנִים...",
+      "display_ref_he": "אברבנאל על התורה, דברים ל״ד:י״א:א׳",
+      "sefaria_ref": "Abarbanel on Torah, Deuteronomy 34:11:1",
+      "sefaria_url": "https://www.sefaria.org/Abarbanel_on_Torah%2C_Deuteronomy_34.11.1",
+      "canonical_excerpt_he": "...אם יהיה השנים האלה טל ומטר כ\"א לפי דברי ובהמשך הענין כל אותו הזמן נתפרסם הדבר ובגוים נשמע כמ\"ש אם יש גוי וממלכה אשר לא שלח וגומר וענין הר כרמל היה מפורסם מאד לעיני החולקים עליו נביאי הבעל ארבע מאות ונ' ונביאי האשרה ד' מאות איש ונגד כל ישראל וכן שמש בגבעון דום הוא לעיני כל ישראל. וחז\"ל אמרו שראו אותו מסוף העולם ועד סופו והכתוב מפליג בו ולא היה כיום ההוא לפניו ולאחריו לשמוע ה' בקול איש וגו' וקריעת הירדן נעשה לכל ישראל לא ליחידים בלבד וכתוב בה ויהי כשמוע כל מלכי האמורי אשר בעבר הירדן ימה וכל מלכי כנען אשר הוביש ה' את מי הירדן וגומר וזה כלו ממה שיורה שדעת...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "verified_girsa_variant",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
         "audit_id": "aud-cit-vayeshev-5677-01-s17-03"
       },
       "source_provider": "sefaria",
-      "source_license": "CC0",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/",
-      "quote_spans": [
-        [
-          0,
-          13
-        ]
-      ]
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Abarbanel_on_Torah%2C_Deuteronomy_34.11.1"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s17-04",
@@ -2441,10 +2474,10 @@
       "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "kushya_target",
-      "display_ref_he": "רמב\"ן על דברים י״ט:י״ג:א׳",
-      "sefaria_ref": "Ramban on Deuteronomy 19:13:1",
-      "sefaria_url": "https://www.sefaria.org/Ramban_on_Deuteronomy_19.13.1",
-      "canonical_excerpt_he": "לֹא תָחוֹס עֵינְךָ עָלָיו, שֶׁלֹּא תֹאמַר הָרִאשׁוֹן כְּבָר נֶהֱרַג לָמָּה אָנוּ הוֹרְגִין אֶת זֶה וְנִמְצְאוּ שְׁנַיִם הֲרוּגִין, לְשׁוֹן רַשִׁ\"י (רש\"י על דברים י\"ט:י\"ג) מִסִּפְרֵי (שופטים קפז). וְהַטַּעַם שֶׁלֹּא תֹאמַר, כַּאֲשֶׁר נָחוּס עַל דַּם הֶהָרוּג טוֹב שֶׁנָּחוּס עַל דַּם הַחַי. וְהַנָּכוֹן כִּי הַכָּתוּב יְצַוֶּה בְּחַיָּבֵי הַמִּיתוֹת וּבִעַרְתָּ הָרָע מִקִּרְבֶּךָ, וְהִיא מִצְוַת עֲשֵׂה, אֲבָל בִּמְרֻבֵּי הַתַּקָּלוֹת יַזְהִיר עוֹד בְּמִצְוַת לֹא תַעֲשֶׂה שֶׁלֹּא יִנָּצְלוּ מִיָּדֵנוּ, לֹא מִפְּנֵי מוֹרָאָם וְלֹא שֶׁנִּתֵּן לָהֶם רַחֲמִים....",
+      "display_ref_he": "רבנו בחיי, דברים י״ט:י״ג:א׳",
+      "sefaria_ref": "Rabbeinu Bahya, Devarim 19:13:1",
+      "sefaria_url": "https://www.sefaria.org/Rabbeinu_Bahya%2C_Devarim_19.13.1",
+      "canonical_excerpt_he": "לא תחוס עינך עליו. שלא תתננו ביד גואל הדם, שלא תאמר הראשון כבר נהרג מה בצע כי נהרוג את השני לפי שהרחמנות במקום הזה הוא אכזריות על הנבראים.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
@@ -2865,45 +2898,6 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
-    },
-    {
-      "citation_id": "cit-cue-vayeshev-5677-02-s01-128",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 471,
-        "char_end": 603,
-        "exact_text": "דנביאת התורה שהיא נצחית נתנבא בלשון זה שמורה על נצחית, ושאר נביאות שהי' לשעתן בלבד נתנבא בלשון כה כשאר נביאים שהי' נביאתן לשעתן בלבד"
-      },
-      "category": "maharal",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "גור אריה על במדבר ל׳:ב׳:ה׳",
-      "sefaria_ref": "Gur Aryeh on Bamidbar 30:2:5",
-      "sefaria_url": "https://www.sefaria.org/Gur_Aryeh_on_Bamidbar_30.2.5",
-      "canonical_excerpt_he": "...רבינו עליו השלום היה מתנבא באספקלריא המאירה (יבמות מט ע\"ב), היה מתנבא ב\"זה הדבר\". ו\"כה\" אינו משמע על דבר הרמוז, והוא בא על המכוון מן הענין, לא \"זה הדבר\" בפירוש. ולפי ששאר הנביאים היו מתנבאים באספקלריא שאינה מאירה (שם), מתנבאים בלשון \"כה\". ואינו מספיק, דלפי זה לא היה על משה כלל להתנבאות בלשון \"כה\", שהוא מעוט ממדריגתו, ולמה היה מתנבא ב\"כה\", שהיא על נבואה שאינה באספקלריא המאירה: ונראה, כי ענין זה הוא תולה בנבואת משה רבינו עליו השלום ומדריגתו, כי הנבואות הם שתים; האחת הוא שנתנבאו בה כל הנביאים על מעשה ה' והנהגתו בעולם, לכל אשר נעשה בעולם. והמדריגה של משה היה כולל זה, וכולל גם כן להתנבאות על המצות והתורה שצוה לו השם יתברך מפיו. וזאת המדריגה היא...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-cue-vayeshev-5677-02-s01-128"
-      },
-      "source_url": "https://www.sefaria.org/Gur_Aryeh_on_Bamidbar_30.2.5",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Gur Aryeh, Machon Yerushalyim, 1989-1995",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001106286/NLI",
-      "quote_spans": [
-        [
-          169,
-          181
-        ]
-      ]
     }
   ],
   "parallels": [

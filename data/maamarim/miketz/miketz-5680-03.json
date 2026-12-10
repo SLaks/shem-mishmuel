@@ -169,6 +169,16 @@
             "text": "“"
           },
           {
+            "raw_pos": 279,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 309,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 315,
             "replace_len": 0,
             "text": "”"
@@ -388,12 +398,42 @@
             "text": "“"
           },
           {
+            "raw_pos": 211,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 238,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 414,
             "replace_len": 0,
             "text": "”"
           },
           {
             "raw_pos": 447,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 697,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 712,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 1085,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1102,
             "replace_len": 0,
             "text": "“"
           }
@@ -751,6 +791,47 @@
       ]
     },
     {
+      "citation_id": "cit-mem-miketz-5680-03-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 279,
+        "char_end": 309,
+        "exact_text": "כהנים על שם לא יסור שבט מיהודה"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "כתם פז על ספר הזהר קע״ה:ד׳",
+      "sefaria_ref": "Ketem Paz on Zohar 175:4",
+      "sefaria_url": "https://www.sefaria.org/Ketem_Paz_on_Zohar_175.4",
+      "canonical_excerpt_he": "...בלשון עמידה וקיום כן נאמר במלכו' דוד שורש יש\"י אשר עומד כי לא יסור שבט מיהודה ומחוקק מבין רגליו עד כי יבוא שלה ואז יובילו ש\"י למורא ואליו גוים ידרושו ולא לחות הנכריות והבן זה כי על כן נכתב בלשון עמידה שמשמעה ענין הפסקה וקיום. ת\"ח משלחן דלחם הפנים יחזור להביא ג\"כ ראיה למה שהקדים שצריך לעשות למטה דוגמא וכסא והכנה על אשר יחול השפע והברכה מלמעלה כי על סוד זה ג\"כ היו נותנים על השלחן לחם הפנים תמיד כדי שלא יפסק מלמעלה וככר ידעת כיצד היו מסדרין לחם הפנים כדאיתא במנחות פ' שתי הלחם ד' כהנים נכנסים שנים בידם שני הדרים ושנים בידם ב' בזיכין וארבעה מקדימין לפניהם...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-miketz-5680-03-s01-01"
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ketem_Paz_on_Zohar_175.4",
+      "chain_children": [
+        {
+          "citation_id": "cit-miketz-5680-03-05",
+          "sefaria_ref": "Deuteronomy 17:20",
+          "display_he": "דברים י״ז:כ׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
+    },
+    {
       "citation_id": "cit-miketz-5680-03-05",
       "seg_index": 1,
       "source_anchor": {
@@ -786,7 +867,16 @@
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-mem-miketz-5680-03-s01-01",
+          "sefaria_ref": "Ketem Paz on Zohar 175:4",
+          "display_he": "כתם פז על ספר הזהר קע״ה:ד׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-miketz-5680-03-08",
@@ -824,7 +914,14 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "extra_anchors": [
+        {
+          "char_start": 211,
+          "char_end": 238,
+          "exact_text": "שקידש ש\"ש בפרהסיא נקרא כולו"
+        }
+      ]
     },
     {
       "citation_id": "cit-miketz-5680-03-09",
@@ -863,6 +960,70 @@
           80
         ]
       ]
+    },
+    {
+      "citation_id": "cit-mem-miketz-5680-03-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 697,
+        "char_end": 712,
+        "exact_text": "למען יאריך ימים"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "דברים י״ז:כ׳",
+      "sefaria_ref": "Deuteronomy 17:20",
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_17.20",
+      "canonical_excerpt_he": "לְבִלְתִּ֤י רוּם־לְבָבוֹ֙ מֵֽאֶחָ֔יו וּלְבִלְתִּ֛י ס֥וּר מִן־הַמִּצְוָ֖ה יָמִ֣ין וּשְׂמֹ֑אול לְמַ֩עַן֩ יַאֲרִ֨יךְ יָמִ֧ים עַל־מַמְלַכְתּ֛וֹ ה֥וּא וּבָנָ֖יו בְּקֶ֥רֶב יִשְׂרָאֵֽל׃ {ס}",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-miketz-5680-03-s02-01"
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-mem-miketz-5680-03-s02-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1085,
+        "char_end": 1102,
+        "exact_text": "יורו משפטיך ליעקב"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "דברים ל״ג:י׳",
+      "sefaria_ref": "Deuteronomy 33:10",
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_33.10",
+      "canonical_excerpt_he": "יוֹר֤וּ מִשְׁפָּטֶ֙יךָ֙ לְיַֽעֲקֹ֔ב וְתוֹרָתְךָ֖ לְיִשְׂרָאֵ֑ל יָשִׂ֤ימוּ קְטוֹרָה֙ בְּאַפֶּ֔ךָ וְכָלִ֖יל עַֽל־מִזְבְּחֶֽךָ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-miketz-5680-03-s02-02"
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-miketz-5680-03-11",

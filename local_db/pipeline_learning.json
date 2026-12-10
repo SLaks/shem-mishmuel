@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-09T14:28:39+00:00",
+  "updated_at": "2026-12-10T04:52:39+00:00",
   "applied_runs": {
     "typo": [
       "typo_pass_01",
@@ -13,7 +13,10 @@
       "bmak_210"
     ],
     "unresolved_hunter": [],
-    "core_citation": []
+    "core_citation": [],
+    "nikud": [
+      "contextual_override_sync"
+    ]
   },
   "pipelines": {
     "typo": {
@@ -14946,7 +14949,3586 @@
     },
     "core_citation": {
       "rejected_citation_refs": {},
-      "rejected_citation_pairs": {}
+      "rejected_citation_pairs": {},
+      "learned_quote_witnesses": {},
+      "learned_witness_upgrades": {}
+    },
+    "nikud": {
+      "learned_bigram_overrides": {
+        "next:אחר:לא->אַחֵר": {
+          "status": "promoted",
+          "accepts": 4,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5672-01",
+            "miketz-5674-01",
+            "vayeshev-5671-08",
+            "vayeshev-5681-01"
+          ],
+          "examples": [
+            "שלגבי אדם אחר לא הי'",
+            "אמרנו שלאיש אחר לא הי'",
+            "לגבי אינש אחר לא הי'"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "אחר",
+            "neighbor_cons": "לא",
+            "target_pointed": "אַחֵר"
+          }
+        },
+        "next:אשיב:עד->אָשִׁיב": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-02",
+            "chanukah-5678-04",
+            "miketz-5674-01"
+          ],
+          "examples": [
+            "ואשיגם ולא אשיב עד כלותם,"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "אשיב",
+            "neighbor_cons": "עד",
+            "target_pointed": "אָשִׁיב"
+          }
+        },
+        "next:בזה:העולם->בְּזֶה": {
+          "status": "observing",
+          "accepts": 2,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayeshev-5672-01",
+            "vayeshev-5676-01",
+            "vayeshev-5678-01"
+          ],
+          "examples": [
+            "שפעלו בעודם בזה העולם, וכן",
+            "יעקב עדיין בזה העולם עד",
+            "שעדיין הוא בזה העולם מורה"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "בזה",
+            "neighbor_cons": "העולם",
+            "target_pointed": "בְּזֶה"
+          }
+        },
+        "next:ביום:הראשון->בַּיּוֹם": {
+          "status": "observing",
+          "accepts": 10,
+          "rejects": 3,
+          "distinct_sources": [
+            "chanukah-5672-04",
+            "chanukah-5673-11",
+            "chanukah-5677-01",
+            "chanukah-5677-04",
+            "chanukah-5680-01",
+            "chanukah-5680-04",
+            "chanukah-5680-07",
+            "chanukah-5681-05",
+            "chanukah-5685-01",
+            "miketz-5676-05",
+            "chanukah-5672-05",
+            "chanukah-5674-01",
+            "chanukah-5679-01"
+          ],
+          "examples": [
+            "מאור שנברא ביום הראשון:",
+            "נר הנדלק ביום הראשון נשאר",
+            "והאהבה יתירה ביום הראשון ביתר"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "ביום",
+            "neighbor_cons": "הראשון",
+            "target_pointed": "בַּיּוֹם"
+          }
+        },
+        "next:ביום:ראשון->בְּיוֹם": {
+          "status": "promoted",
+          "accepts": 10,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5671-01",
+            "chanukah-5672-04",
+            "chanukah-5674-01",
+            "chanukah-5674-09",
+            "chanukah-5677-01",
+            "chanukah-5679-01",
+            "chanukah-5680-04",
+            "chanukah-5680-07",
+            "chanukah-5685-01",
+            "miketz-5676-02"
+          ],
+          "examples": [
+            "היום, ולכך ביום ראשון נר",
+            "מאור שנברא ביום ראשון שנאמר",
+            "וב\"ה אומרים ביום ראשון מדליק"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "ביום",
+            "neighbor_cons": "ראשון",
+            "target_pointed": "בְּיוֹם"
+          }
+        },
+        "next:בית:חשמונאי->בֵּית": {
+          "status": "promoted",
+          "accepts": 30,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-02",
+            "chanukah-5672-03",
+            "chanukah-5673-10",
+            "chanukah-5674-02",
+            "chanukah-5674-03",
+            "chanukah-5674-06",
+            "chanukah-5674-08",
+            "chanukah-5676-01",
+            "chanukah-5677-02",
+            "chanukah-5677-07",
+            "chanukah-5679-01",
+            "chanukah-5679-07",
+            "chanukah-5679-08",
+            "chanukah-5680-02",
+            "chanukah-5680-08",
+            "chanukah-5681-01",
+            "chanukah-5681-03",
+            "chanukah-5681-06",
+            "chanukah-5681-08",
+            "chanukah-5681-09",
+            "chanukah-5681-10",
+            "chanukah-5681-11",
+            "chanukah-5684-03",
+            "miketz-5672-04",
+            "miketz-5674-06",
+            "miketz-5677-01",
+            "miketz-5677-04",
+            "miketz-5677-06",
+            "miketz-5680-01",
+            "vayeshev-5682-01"
+          ],
+          "examples": [
+            "וכשגברו מלכות בית חשמונאי ונצחום",
+            "קדושה, וכשגברו בית חשמונאי ונצחום",
+            "כשגברו מלכות בית חשמונאי ונצחום"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "בית",
+            "neighbor_cons": "חשמונאי",
+            "target_pointed": "בֵּית"
+          }
+        },
+        "next:בלשון:זה->בִּלְשׁוֹן": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-09",
+            "vayeshev-5677-02"
+          ],
+          "examples": [
+            "ומשה שהתנבא בלשון זה נכלל",
+            "נצחית נתנבא בלשון זה שמורה"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "בלשון",
+            "neighbor_cons": "זה",
+            "target_pointed": "בִּלְשׁוֹן"
+          }
+        },
+        "next:במדרש:יוסף->בַּמִּדְרָשׁ": {
+          "status": "observing",
+          "accepts": 3,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5677-04",
+            "vayeshev-5673-01",
+            "vayeshev-5680-01",
+            "miketz-5671-02"
+          ],
+          "examples": [
+            "במדרש יוסף משלו",
+            "במדרש יוסף בן",
+            "ונראה דהנה במדרש יוסף בן"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "במדרש",
+            "neighbor_cons": "יוסף",
+            "target_pointed": "בַּמִּדְרָשׁ"
+          }
+        },
+        "next:בפה:ועין->בְּפֶה": {
+          "status": "observing",
+          "accepts": 2,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5673-10",
+            "chanukah-5679-08"
+          ],
+          "examples": [
+            "מיפת כח בפה ועין שהי'",
+            "בצד מה בפה ועין, וע\"כ",
+            "מצות אלה בפה ועין כנ\"ל,"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "בפה",
+            "neighbor_cons": "ועין",
+            "target_pointed": "בְּפֶה"
+          }
+        },
+        "next:בשמיני:של->בַּשְּׁמִינִי": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5677-10",
+            "chanukah-5680-10"
+          ],
+          "examples": [
+            "עצרת כמו בשמיני של חנוכה,",
+            "החסדים, וזהו בשמיני של חנוכה"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "בשמיני",
+            "neighbor_cons": "של",
+            "target_pointed": "בַּשְּׁמִינִי"
+          }
+        },
+        "next:בשנה:שהוא->בַּשָּׁנָה": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-07",
+            "chanukah-5673-08"
+          ],
+          "examples": [
+            "כנ\"ל, וטבת בשנה שהוא חודש",
+            "בקדושה וטבת בשנה שהוא ראש"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "בשנה",
+            "neighbor_cons": "שהוא",
+            "target_pointed": "בַּשָּׁנָה"
+          }
+        },
+        "next:דבר:של->דָּבָר": {
+          "status": "promoted",
+          "accepts": 4,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-01",
+            "vayeshev-5679-03",
+            "vayeshev-5680-01",
+            "vayeshev-5681-01"
+          ],
+          "examples": [
+            "הוא שמץ דבר של ע\"ז",
+            "יצא מפיו דבר של בטלה",
+            "מפי יעקב דבר של בטלה"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "דבר",
+            "neighbor_cons": "של",
+            "target_pointed": "דָּבָר"
+          }
+        },
+        "next:השפעת:אור->הַשְׁפָּעַת": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5677-01",
+            "chanukah-5683-02"
+          ],
+          "examples": [
+            "שהוא לעורר השפעת אור החכמה",
+            "סיבה להעדר השפעת אור אלקי"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "השפעת",
+            "neighbor_cons": "אור",
+            "target_pointed": "הַשְׁפָּעַת"
+          }
+        },
+        "next:השפעת:החכמה->הַשְׁפָּעַת": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5677-01",
+            "chanukah-5683-01",
+            "chanukah-5683-04"
+          ],
+          "examples": [
+            "כאשר מעוררין השפעת החכמה ביום",
+            "שבעה כי השפעת החכמה הוא",
+            "מנורה באמצעותה השפעת החכמה כאמרם"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "השפעת",
+            "neighbor_cons": "החכמה",
+            "target_pointed": "הַשְׁפָּעַת"
+          }
+        },
+        "next:וביום:השלישי->וּבַיּוֹם": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5680-07",
+            "vayeshev-5675-11"
+          ],
+          "examples": [
+            "מים למים, וביום השלישי יקוו",
+            "כ\"כ בהתגלות וביום השלישי מתגלה"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "וביום",
+            "neighbor_cons": "השלישי",
+            "target_pointed": "וּבַיּוֹם"
+          }
+        },
+        "next:וביום:השמיני->וּבַיּוֹם": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5673-12",
+            "chanukah-5680-10",
+            "chanukah-5685-01"
+          ],
+          "examples": [
+            "גבוה מאד, וביום השמיני מאיר",
+            "מי\"ג מדות וביום השמיני הוא",
+            "מוסיף והולך וביום השמיני מדליק"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "וביום",
+            "neighbor_cons": "השמיני",
+            "target_pointed": "וּבַיּוֹם"
+          }
+        },
+        "next:וביום:השני->וּבַיּוֹם": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5677-01",
+            "chanukah-5680-07"
+          ],
+          "examples": [
+            "נרצה בשמים, וביום השני שלא",
+            "נברא האור, וביום השני יהי"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "וביום",
+            "neighbor_cons": "השני",
+            "target_pointed": "וּבַיּוֹם"
+          }
+        },
+        "next:ובמדרש:ויהי->וּבַמִּדְרָשׁ": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5679-06",
+            "vayeshev-5679-04"
+          ],
+          "examples": [
+            "ונהירו דאנפין, ובמדרש ויהי כאשר",
+            "לעמוד בנסיון, ובמדרש ויהי ה'"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "ובמדרש",
+            "neighbor_cons": "ויהי",
+            "target_pointed": "וּבַמִּדְרָשׁ"
+          }
+        },
+        "next:ובמדרש:פרשה->וּבַמִּדְרָשׁ": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5679-02",
+            "vayeshev-5673-01"
+          ],
+          "examples": [
+            "לחדוותא דשמעתתא, ובמדרש פרשה ט'",
+            "אהובי עליון, ובמדרש פרשה ע\"ד"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "ובמדרש",
+            "neighbor_cons": "פרשה",
+            "target_pointed": "וּבַמִּדְרָשׁ"
+          }
+        },
+        "next:ובמדרש:ריש->וּבַמִּדְרָשׁ": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5674-07",
+            "vayeshev-5678-04",
+            "vayeshev-5681-01"
+          ],
+          "examples": [
+            "י\"ב מזלות ובמדרש ריש שמות",
+            "על פניו, ובמדרש ריש משפטים",
+            "קדושי עליון ובמדרש ריש שמות"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "ובמדרש",
+            "neighbor_cons": "ריש",
+            "target_pointed": "וּבַמִּדְרָשׁ"
+          }
+        },
+        "next:ובמדרש:שהי->וּבַמִּדְרָשׁ": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5674-01",
+            "vayeshev-5676-01",
+            "vayeshev-5679-01"
+          ],
+          "examples": [
+            "של נבוכדנצר, ובמדרש שהי' שם",
+            "שלם וגו' ובמדרש שהי' שלם",
+            "וממעשה ושתי, ובמדרש שהי' הכוונה"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "ובמדרש",
+            "neighbor_cons": "שהי",
+            "target_pointed": "וּבַמִּדְרָשׁ"
+          }
+        },
+        "next:ובסגנון:זה->וּבְסִגְנוֹן": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5678-01",
+            "vayeshev-5680-01"
+          ],
+          "examples": [
+            "הכנה עכת\"ד, ובסגנון זה י\"ל",
+            "ובסגנון זה יש"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "ובסגנון",
+            "neighbor_cons": "זה",
+            "target_pointed": "וּבְסִגְנוֹן"
+          }
+        },
+        "next:והשיב:להם->וְהֵשִׁיב": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5679-05",
+            "chanukah-5680-08"
+          ],
+          "examples": [
+            "ועושה מרזיחין, והשיב להם הקב\"ה",
+            "ועושה מרזיחין, והשיב להם השי\"ת"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "והשיב",
+            "neighbor_cons": "להם",
+            "target_pointed": "וְהֵשִׁיב"
+          }
+        },
+        "next:וזה:עצמו->וְזֶה": {
+          "status": "promoted",
+          "accepts": 22,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-01",
+            "chanukah-5672-03",
+            "chanukah-5672-08",
+            "chanukah-5674-03",
+            "chanukah-5674-04",
+            "chanukah-5676-04",
+            "chanukah-5677-03",
+            "chanukah-5677-08",
+            "chanukah-5678-01",
+            "chanukah-5679-06",
+            "chanukah-5680-04",
+            "chanukah-5680-08",
+            "chanukah-5680-10",
+            "chanukah-5683-07",
+            "miketz-5672-01",
+            "miketz-5677-03",
+            "miketz-5678-01",
+            "vayeshev-5672-01",
+            "vayeshev-5675-02",
+            "vayeshev-5675-03",
+            "vayeshev-5678-01",
+            "vayeshev-5678-02"
+          ],
+          "examples": [
+            "בלשון מחקרים, וזה עצמו טעם",
+            "להיות מלך, וזה עצמו נוכל",
+            "משרע\"ה בזה, וזה עצמו הי'"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "וזה",
+            "neighbor_cons": "עצמו",
+            "target_pointed": "וְזֶה"
+          }
+        },
+        "next:וזהו:עצמו->וְזֶהוּ": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5677-03",
+            "chanukah-5678-02",
+            "vayeshev-5677-01"
+          ],
+          "examples": [
+            "רב חושך, וזהו עצמו הי'",
+            "נמי משתכח, וזהו עצמו כמו",
+            "וכמלה בישא, וזהו עצמו הביאו"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "וזהו",
+            "neighbor_cons": "עצמו",
+            "target_pointed": "וְזֶהוּ"
+          }
+        },
+        "next:וכדומה:אך->וְכַדּוֹמֶה": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5679-04",
+            "chanukah-5680-01"
+          ],
+          "examples": [
+            "בלעם והמן וכדומה, אך כ\"ז",
+            "כתובה לזכרים וכדומה, אך באמת"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "וכדומה",
+            "neighbor_cons": "אך",
+            "target_pointed": "וְכַדּוֹמֶה"
+          }
+        },
+        "next:חרש:ברזל->חָרַשׁ": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5676-01",
+            "vayeshev-5683-01"
+          ],
+          "examples": [
+            "לנפח שהוא חרש ברזל הנעשה",
+            "לנפח שהוא חרש ברזל ויוסף"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "חרש",
+            "neighbor_cons": "ברזל",
+            "target_pointed": "חָרַשׁ"
+          }
+        },
+        "next:כנישו:דכל->כְּנִישׁוּ": {
+          "status": "observing",
+          "accepts": 2,
+          "rejects": 8,
+          "distinct_sources": [
+            "chanukah-5673-12",
+            "miketz-5681-01",
+            "chanukah-5676-06",
+            "miketz-5677-04",
+            "miketz-5678-03",
+            "vayeshev-5678-02",
+            "vayeshev-5679-04",
+            "vayeshev-5680-01",
+            "vayeshev-5681-01"
+          ],
+          "examples": [
+            "כי הוא כנישו דכל נהורין",
+            "מיוסף הצדיק כנישו דכל נהורין:",
+            "יוסף שהוא כנישו דכל נהורין"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "כנישו",
+            "neighbor_cons": "דכל",
+            "target_pointed": "כְּנִישׁוּ"
+          }
+        },
+        "next:כענין:שכתוב->כְּעִנְיָן": {
+          "status": "observing",
+          "accepts": 5,
+          "rejects": 11,
+          "distinct_sources": [
+            "chanukah-5678-04",
+            "chanukah-5679-06",
+            "chanukah-5680-06",
+            "miketz-5678-01",
+            "vayeshev-5683-02",
+            "chanukah-5673-11",
+            "chanukah-5676-02",
+            "chanukah-5678-03",
+            "chanukah-5679-04",
+            "chanukah-5680-10",
+            "chanukah-5683-06",
+            "miketz-5676-01",
+            "vayeshev-5677-03",
+            "vayeshev-5678-03",
+            "vayeshev-5679-06"
+          ],
+          "examples": [
+            "חילול התורה כענין שכתוב את",
+            "שפרצו, הוא כענין שכתוב עיר",
+            "בנרות חנוכה כענין שכתוב אחפש"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "כענין",
+            "neighbor_cons": "שכתוב",
+            "target_pointed": "כְּעִנְיָן"
+          }
+        },
+        "next:לבו:של->לִבּוֹ": {
+          "status": "promoted",
+          "accepts": 5,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5673-10",
+            "chanukah-5674-03",
+            "chanukah-5681-06",
+            "vayeshev-5676-01",
+            "vayeshev-5678-01"
+          ],
+          "examples": [
+            "דברים שמושכין לבו של אדם",
+            "עבירה מטמטמת לבו של אדם,",
+            "ביתו היינו לבו של אדם"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "לבו",
+            "neighbor_cons": "של",
+            "target_pointed": "לִבּוֹ"
+          }
+        },
+        "next:לגלות:מצרים->לְגָלוּת": {
+          "status": "observing",
+          "accepts": 5,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayeshev-5673-01",
+            "vayeshev-5674-04",
+            "vayeshev-5675-01",
+            "vayeshev-5678-01",
+            "vayeshev-5681-01"
+          ],
+          "examples": [
+            "הי' סיבה לגלות מצרים שהוא",
+            "הכנה טובה לגלות מצרים:",
+            "לתת מקום לגלות מצרים, ונתקיים"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "לגלות",
+            "neighbor_cons": "מצרים",
+            "target_pointed": "לְגָלוּת"
+          }
+        },
+        "next:להיות:אלא->לִהְיוֹת": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-06",
+            "chanukah-5680-01"
+          ],
+          "examples": [
+            "ושכך ראוי להיות, אלא מפאת",
+            "שכך צריך להיות, אלא מחמת"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "להיות",
+            "neighbor_cons": "אלא",
+            "target_pointed": "לִהְיוֹת"
+          }
+        },
+        "next:להיות:מוסיף->לִהְיוֹת": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-05",
+            "chanukah-5680-01",
+            "chanukah-5681-09"
+          ],
+          "examples": [
+            "ולזה צריך להיות מוסיף והולך:",
+            "אלא צריך להיות מוסיף והולך,",
+            "בחיות חדש להיות מוסיף והולך,"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "להיות",
+            "neighbor_cons": "מוסיף",
+            "target_pointed": "לִהְיוֹת"
+          }
+        },
+        "next:לטמאות:את->לְטַמְּאוֹת": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-08",
+            "chanukah-5680-02"
+          ],
+          "examples": [
+            "לכן יכלו לטמאות את כל",
+            "היוונים שהתכוונו לטמאות את פנימיות"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "לטמאות",
+            "neighbor_cons": "את",
+            "target_pointed": "לְטַמְּאוֹת"
+          }
+        },
+        "next:לסבול:את->לִסְבּוֹל": {
+          "status": "promoted",
+          "accepts": 6,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5671-02",
+            "chanukah-5679-01",
+            "chanukah-5680-06",
+            "chanukah-5680-08",
+            "vayeshev-5676-01",
+            "vayeshev-5677-02"
+          ],
+          "examples": [
+            "עמידה וכח לסבול את הגלות",
+            "שאינה יכולה לסבול את כחות",
+            "שפלה ונכנעה לסבול את עול"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "לסבול",
+            "neighbor_cons": "את",
+            "target_pointed": "לִסְבּוֹל"
+          }
+        },
+        "next:לסבול:ומסתלקת->לִסְבּוֹל": {
+          "status": "promoted",
+          "accepts": 5,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-02",
+            "chanukah-5677-02",
+            "chanukah-5680-08",
+            "vayeshev-5674-01",
+            "vayeshev-5679-01"
+          ],
+          "examples": [
+            "אינה יכולה לסבול ומסתלקת, על",
+            "אינה יכולה לסבול ומסתלקת, דוגמא",
+            "אינה יכולה לסבול ומסתלקת עכ\"ד,"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "לסבול",
+            "neighbor_cons": "ומסתלקת",
+            "target_pointed": "לִסְבּוֹל"
+          }
+        },
+        "next:מאור:שנברא->מֵאוֹר": {
+          "status": "observing",
+          "accepts": 5,
+          "rejects": 2,
+          "distinct_sources": [
+            "chanukah-5672-04",
+            "chanukah-5679-01",
+            "chanukah-5680-04",
+            "chanukah-5680-07",
+            "miketz-5676-05"
+          ],
+          "examples": [
+            "מקבל הארה מאור שנברא ביום",
+            "מאיר אז מאור שנברא ביום",
+            "בהם הארה מאור שנברא ביום"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "מאור",
+            "neighbor_cons": "שנברא",
+            "target_pointed": "מֵאוֹר"
+          }
+        },
+        "next:מהם:את->מֵהֶם": {
+          "status": "promoted",
+          "accepts": 10,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-02",
+            "chanukah-5676-07",
+            "chanukah-5679-05",
+            "chanukah-5680-08",
+            "chanukah-5683-02",
+            "miketz-5672-09",
+            "miketz-5676-03",
+            "miketz-5681-01",
+            "vayeshev-5672-01",
+            "vayeshev-5673-04"
+          ],
+          "examples": [
+            "למול והסיר מהם את טומאת",
+            "ונצחום, ולקחו מהם את מעט",
+            "ונצחום, ולקחו מהם את כח"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "מהם",
+            "neighbor_cons": "את",
+            "target_pointed": "מֵהֶם"
+          }
+        },
+        "next:מומי:עצמו->מוּמֵי": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5673-03",
+            "chanukah-5678-02"
+          ],
+          "examples": [
+            "ביכולתו להכיר מומי עצמו כעין",
+            "ורואה את מומי עצמו ומתעורר"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "מומי",
+            "neighbor_cons": "עצמו",
+            "target_pointed": "מוּמֵי"
+          }
+        },
+        "next:מועטין:את->מוּעָטִין": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-03",
+            "vayeshev-5682-01"
+          ],
+          "examples": [
+            "כן הרגו מועטין את המרובין,",
+            "בני יעקב מועטין את המרובים"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "מועטין",
+            "neighbor_cons": "את",
+            "target_pointed": "מוּעָטִין"
+          }
+        },
+        "next:מותר:השמן->מוֹתַר": {
+          "status": "observing",
+          "accepts": 2,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5674-09",
+            "chanukah-5679-02"
+          ],
+          "examples": [
+            "יש לשאול מותר השמן שבנר",
+            "אפי' להאוסרים מותר השמן שבנר,",
+            "זקנים אם מותר השמן אסור"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "מותר",
+            "neighbor_cons": "השמן",
+            "target_pointed": "מוֹתַר"
+          }
+        },
+        "next:מזה:עצמו->מִזֶּה": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-04",
+            "miketz-5673-03",
+            "vayeshev-5673-05"
+          ],
+          "examples": [
+            "בהשגתו אלא מזה עצמו יבוא",
+            "הי' להם מזה עצמו להבין",
+            "ושוחד אלא מזה עצמו שבשרהו"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "מזה",
+            "neighbor_cons": "עצמו",
+            "target_pointed": "מִזֶּה"
+          }
+        },
+        "next:מין:את->מִין": {
+          "status": "promoted",
+          "accepts": 4,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-02",
+            "chanukah-5677-06",
+            "miketz-5678-01",
+            "vayeshev-5673-04"
+          ],
+          "examples": [
+            "באונס מצא מין את מינו,",
+            "לטובה שמצא מין את מינו,",
+            "כי מצא מין את מינו"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "מין",
+            "neighbor_cons": "את",
+            "target_pointed": "מִין"
+          }
+        },
+        "next:ממנו:את->מִמֶּנּוּ": {
+          "status": "promoted",
+          "accepts": 7,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5673-08",
+            "miketz-5677-01",
+            "miketz-5678-01",
+            "vayeshev-5673-04",
+            "vayeshev-5673-05",
+            "vayeshev-5676-01",
+            "vayeshev-5679-05"
+          ],
+          "examples": [
+            "לזה להוציא ממנו את הימים",
+            "יעקב בלקחם ממנו את בנימין,",
+            "ממקומו וליטול ממנו את הר"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "ממנו",
+            "neighbor_cons": "את",
+            "target_pointed": "מִמֶּנּוּ"
+          }
+        },
+        "next:מעלה:ומטה->מַעְלָה": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-03",
+            "chanukah-5674-09"
+          ],
+          "examples": [
+            "ד' רוחות מעלה ומטה ואינו",
+            "פנים ואחור מעלה ומטה ונקודה"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "מעלה",
+            "neighbor_cons": "ומטה",
+            "target_pointed": "מַעְלָה"
+          }
+        },
+        "next:מצד:עצמו->מִצַּד": {
+          "status": "promoted",
+          "accepts": 5,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5673-02",
+            "chanukah-5674-04",
+            "chanukah-5683-03",
+            "vayeshev-5676-01",
+            "vayeshev-5678-01"
+          ],
+          "examples": [
+            "בו ההתעוררת מצד עצמו כנ\"ל",
+            "בזיון למצוה מצד עצמו, מ\"מ",
+            "בשרי שהבשר מצד עצמו יהי'"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "מצד",
+            "neighbor_cons": "עצמו",
+            "target_pointed": "מִצַּד"
+          }
+        },
+        "next:מצות:הנרות->מִצְוַת": {
+          "status": "promoted",
+          "accepts": 7,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5675-02",
+            "chanukah-5677-08",
+            "chanukah-5679-06",
+            "chanukah-5680-04",
+            "chanukah-5681-04",
+            "miketz-5674-01",
+            "vayeshev-5683-03"
+          ],
+          "examples": [
+            "למה מכנה מצות הנרות בלשון",
+            "קבעום הוא מצות הנרות, ועשאום",
+            "קבעום הוא מצות הנרות שהלשון"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "מצות",
+            "neighbor_cons": "הנרות",
+            "target_pointed": "מִצְוַת"
+          }
+        },
+        "next:משה:במתנת->מֹשֶׁה": {
+          "status": "observing",
+          "accepts": 3,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5679-06",
+            "miketz-5678-03",
+            "vayeshev-5677-02",
+            "vayeshev-5674-04"
+          ],
+          "examples": [
+            "אומרים ישמח משה במתנת חלקו,",
+            "שחרית ישמח משה במתנת חלקו,",
+            "כמש\"א ישמח משה במתנת חלקו,"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "משה",
+            "neighbor_cons": "במתנת",
+            "target_pointed": "מֹשֶׁה"
+          }
+        },
+        "next:משה:רבינו->מֹשֶׁה": {
+          "status": "observing",
+          "accepts": 3,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5672-03",
+            "chanukah-5672-08",
+            "chanukah-5680-04"
+          ],
+          "examples": [
+            "אמרו ז\"ל משה רבינו כה\"ג",
+            "להשיגה רק משה רבינו ע\"ה",
+            "אמרו לו משה רבינו תעשה"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "משה",
+            "neighbor_cons": "רבינו",
+            "target_pointed": "מֹשֶׁה"
+          }
+        },
+        "next:משה:שנתנבא->מֹשֶׁה": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-09",
+            "vayeshev-5674-04",
+            "vayeshev-5677-02"
+          ],
+          "examples": [
+            "מוסיף עליהם משה שנתנבא בלשון",
+            "מוסיף עליהם משה שנתנבא בזה"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "משה",
+            "neighbor_cons": "שנתנבא",
+            "target_pointed": "מֹשֶׁה"
+          }
+        },
+        "next:משקין:שר->מַשְׁקִין": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5674-05",
+            "vayeshev-5683-02"
+          ],
+          "examples": [
+            "כל מיני משקין, שר האופים"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "משקין",
+            "neighbor_cons": "שר",
+            "target_pointed": "מַשְׁקִין"
+          }
+        },
+        "next:נצמח:מפאת->נִצְמָח": {
+          "status": "observing",
+          "accepts": 2,
+          "rejects": 2,
+          "distinct_sources": [
+            "chanukah-5673-01",
+            "vayeshev-5673-01",
+            "chanukah-5679-06",
+            "vayeshev-5678-03"
+          ],
+          "examples": [
+            "מדת השכחה נצמח מפאת התרחקות",
+            "גיאות באדם נצמח מפאת נפשו",
+            "דהמע\"ה שהי' נצמח מפאת הכנעה"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "נצמח",
+            "neighbor_cons": "מפאת",
+            "target_pointed": "נִצְמָח"
+          }
+        },
+        "next:נקרא:זאת->נִקְרָא": {
+          "status": "promoted",
+          "accepts": 4,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-07",
+            "chanukah-5677-10",
+            "chanukah-5681-10",
+            "chanukah-5683-07"
+          ],
+          "examples": [
+            "כי ברית נקרא זאת, כמ\"ש",
+            "הענין ששמיני נקרא זאת חנוכה,",
+            "חנוכה, וע\"כ נקרא זאת חנוכה"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "נקרא",
+            "neighbor_cons": "זאת",
+            "target_pointed": "נִקְרָא"
+          }
+        },
+        "next:נשים:נכריות->נָשִׁים": {
+          "status": "promoted",
+          "accepts": 7,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-06",
+            "chanukah-5676-07",
+            "chanukah-5679-05",
+            "chanukah-5679-08",
+            "chanukah-5681-05",
+            "chanukah-5681-10",
+            "miketz-5673-01"
+          ],
+          "examples": [
+            "דהוא חטא נשים נכריות שלקחו",
+            "שהוא חטא נשים נכריות שלקחו",
+            "בבבל בלקיחת נשים נכריות, דהבא"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "נשים",
+            "neighbor_cons": "נכריות",
+            "target_pointed": "נָשִׁים"
+          }
+        },
+        "next:עולה:למעלה->עוֹלֶה": {
+          "status": "promoted",
+          "accepts": 4,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-03",
+            "chanukah-5678-03",
+            "miketz-5675-02",
+            "vayeshev-5678-01"
+          ],
+          "examples": [
+            "כלהב אש עולה למעלה בכל",
+            "מדה הוא עולה למעלה, והנה",
+            "כך הוא עולה למעלה למעלה,"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "עולה",
+            "neighbor_cons": "למעלה",
+            "target_pointed": "עוֹלֶה"
+          }
+        },
+        "next:עלי:בחנוכה->עֲלִיָּ": {
+          "status": "observing",
+          "accepts": 5,
+          "rejects": 2,
+          "distinct_sources": [
+            "chanukah-5673-02",
+            "chanukah-5674-02",
+            "chanukah-5683-02",
+            "miketz-5674-06",
+            "vayeshev-5672-01",
+            "miketz-5673-06",
+            "miketz-5680-01"
+          ],
+          "examples": [
+            "יש להם עלי' בחנוכה, בהקדם",
+            "יש להם עלי' בחנוכה, והיינו",
+            "יש להם עלי' בחנוכה, והטעם"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "עלי",
+            "neighbor_cons": "בחנוכה",
+            "target_pointed": "עֲלִיָּ"
+          }
+        },
+        "next:עלי:בשבת->עֲלִיָּ": {
+          "status": "promoted",
+          "accepts": 9,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5673-02",
+            "chanukah-5674-02",
+            "chanukah-5683-02",
+            "miketz-5673-06",
+            "miketz-5674-06",
+            "miketz-5680-01",
+            "vayeshev-5672-01",
+            "vayeshev-5676-01",
+            "vayeshev-5679-01"
+          ],
+          "examples": [
+            "שאין להם עלי' בשבת יש",
+            "שאין להם עלי' בשבת, אבל",
+            "שאין להם עלי' בשבת מ\"מ"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "עלי",
+            "neighbor_cons": "בשבת",
+            "target_pointed": "עֲלִיָּ"
+          }
+        },
+        "next:עשרה:אחיו->עֲשָׂרָה": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5671-08",
+            "vayeshev-5674-02",
+            "vayeshev-5674-05"
+          ],
+          "examples": [
+            "דבה על עשרה אחיו, ולכאורה",
+            "דבה על עשרה אחיו, וכל",
+            "דבה על עשרה אחיו ותיקן"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "עשרה",
+            "neighbor_cons": "אחיו",
+            "target_pointed": "עֲשָׂרָה"
+          }
+        },
+        "next:פנים:של->פָּנִים": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5674-03",
+            "vayeshev-5677-01"
+          ],
+          "examples": [
+            "כביכול כאלו פנים של מעלה",
+            "בעולם כביכול פנים של מעלה"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "פנים",
+            "neighbor_cons": "של",
+            "target_pointed": "פָּנִים"
+          }
+        },
+        "next:רוח:ונשמה->רוּחַ": {
+          "status": "promoted",
+          "accepts": 5,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-01",
+            "chanukah-5679-06",
+            "chanukah-5685-01",
+            "miketz-5674-01",
+            "miketz-5674-03"
+          ],
+          "examples": [
+            "משכן נפש רוח ונשמה נפש",
+            "נגד נפש רוח ונשמה, הגזירה",
+            "כל הנפש רוח ונשמה כדי"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "רוח",
+            "neighbor_cons": "ונשמה",
+            "target_pointed": "רוּחַ"
+          }
+        },
+        "next:שאור:הנרות->שֶׁאוֹר": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-05",
+            "chanukah-5678-02"
+          ],
+          "examples": [
+            "כנ\"ל, ובה\"א שאור הנרות להסתכל",
+            "במצות נ\"ח שאור הנרות מדחה"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "שאור",
+            "neighbor_cons": "הנרות",
+            "target_pointed": "שֶׁאוֹר"
+          }
+        },
+        "next:שבאדם:הוא->שֶׁבָּאָדָם": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-06",
+            "vayeshev-5675-03"
+          ],
+          "examples": [
+            "ורגש הנפש שבאדם הוא המאסף",
+            "שרביעית דם שבאדם הוא ממוצע"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "שבאדם",
+            "neighbor_cons": "הוא",
+            "target_pointed": "שֶׁבָּאָדָם"
+          }
+        },
+        "next:שבאדם:הם->שֶׁבָּאָדָם": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5677-05",
+            "chanukah-5679-08",
+            "chanukah-5680-06"
+          ],
+          "examples": [
+            "אברים הגשמיים שבאדם הם ביכולתם",
+            "והעין והלשון שבאדם הם מתייחסים",
+            "שבודאי עונות שבאדם הם המפריעים"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "שבאדם",
+            "neighbor_cons": "הם",
+            "target_pointed": "שֶׁבָּאָדָם"
+          }
+        },
+        "next:שבאדם:והעינים->שֶׁבָּאָדָם": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5680-08",
+            "miketz-5677-01",
+            "vayeshev-5680-01"
+          ],
+          "examples": [
+            "הוא ג\"ע שבאדם והעינים הם"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "שבאדם",
+            "neighbor_cons": "והעינים",
+            "target_pointed": "שֶׁבָּאָדָם"
+          }
+        },
+        "next:שבהיכל:הוא->שֶׁבַּהֵיכָל": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5673-01",
+            "chanukah-5675-01",
+            "chanukah-5679-06"
+          ],
+          "examples": [
+            "השירים, ושמן שבהיכל הוא בחי'",
+            "במק\"א, ושמנים שבהיכל הוא בחי'",
+            "טמאו השמנים שבהיכל הוא דבר"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "שבהיכל",
+            "neighbor_cons": "הוא",
+            "target_pointed": "שֶׁבַּהֵיכָל"
+          }
+        },
+        "next:שבהיכל:שהוא->שֶׁבַּהֵיכָל": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-08",
+            "chanukah-5679-08",
+            "miketz-5673-03"
+          ],
+          "examples": [
+            "כל השמנים שבהיכל שהוא פנימית,",
+            "את השמנים שבהיכל שהוא בחי'",
+            "בכוונה השמנים שבהיכל שהוא רומז"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "שבהיכל",
+            "neighbor_cons": "שהוא",
+            "target_pointed": "שֶׁבַּהֵיכָל"
+          }
+        },
+        "next:שבהיכל:ששמן->שֶׁבַּהֵיכָל": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5678-04",
+            "chanukah-5680-02",
+            "chanukah-5681-01"
+          ],
+          "examples": [
+            "כל השמנים שבהיכל, ששמן הוא"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "שבהיכל",
+            "neighbor_cons": "ששמן",
+            "target_pointed": "שֶׁבַּהֵיכָל"
+          }
+        },
+        "next:שבחלום:פרעה->שֶׁבַּחֲלוֹם": {
+          "status": "observing",
+          "accepts": 3,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5673-09",
+            "chanukah-5679-01",
+            "miketz-5681-01",
+            "chanukah-5683-02"
+          ],
+          "examples": [
+            "פרות הרעות שבחלום פרעה שלא",
+            "פרות הרעות שבחלום פרעה שאכלו",
+            "פרות הרעות שבחלום פרעה, וזה"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "שבחלום",
+            "neighbor_cons": "פרעה",
+            "target_pointed": "שֶׁבַּחֲלוֹם"
+          }
+        },
+        "next:שביום:הראשון->שֶׁבַּיּוֹם": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5680-01",
+            "chanukah-5685-01"
+          ],
+          "examples": [
+            "טעמא דב\"ש שביום הראשון מדליק",
+            "קושית הב\"י שביום הראשון הי'"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "שביום",
+            "neighbor_cons": "הראשון",
+            "target_pointed": "שֶׁבַּיּוֹם"
+          }
+        },
+        "next:שבימים:ההם->שֶׁבַּיָּמִים": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5673-08",
+            "chanukah-5674-07"
+          ],
+          "examples": [
+            "את היוונים שבימים ההם מסייע",
+            "שמזל חודש שבימים ההם הוא"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "שבימים",
+            "neighbor_cons": "ההם",
+            "target_pointed": "שֶׁבַּיָּמִים"
+          }
+        },
+        "next:שבמדרש:למה->שֶׁבַּמִּדְרָשׁ": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5680-10",
+            "vayeshev-5675-01"
+          ],
+          "examples": [
+            "נהפוך הוא שבמדרש למה נקרא",
+            "לידם, וזהו שבמדרש למה תתעינו"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "שבמדרש",
+            "neighbor_cons": "למה",
+            "target_pointed": "שֶׁבַּמִּדְרָשׁ"
+          }
+        },
+        "next:שבמדרש:ריש->שֶׁבַּמִּדְרָשׁ": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5683-06",
+            "miketz-5681-01",
+            "vayeshev-5680-01"
+          ],
+          "examples": [
+            "ולעומת יעקאע\"ה שבמדרש ריש ויצא",
+            "לומר שזהו שבמדרש ריש וישב",
+            "שבטי י\"ק שבמדרש ריש שמות"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "שבמדרש",
+            "neighbor_cons": "ריש",
+            "target_pointed": "שֶׁבַּמִּדְרָשׁ"
+          }
+        },
+        "next:שהוא:יעקב->שֶׁהוּא": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5681-04",
+            "vayeshev-5674-04"
+          ],
+          "examples": [
+            "רגל השלישי שהוא יעקב, כי",
+            "במציאת העולם שהוא יעקב ולו"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "שהוא",
+            "neighbor_cons": "יעקב",
+            "target_pointed": "שֶׁהוּא"
+          }
+        },
+        "next:שחיטה:הי->שְׁחִיטָה": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-01",
+            "vayeshev-5679-02"
+          ],
+          "examples": [
+            "שנהג אצלו שחיטה הי' ככל",
+            "בו מצות שחיטה הי' בו"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "שחיטה",
+            "neighbor_cons": "הי",
+            "target_pointed": "שְׁחִיטָה"
+          }
+        },
+        "next:שטנו:של->שְׂטָנוֹ": {
+          "status": "observing",
+          "accepts": 7,
+          "rejects": 5,
+          "distinct_sources": [
+            "miketz-5678-01",
+            "miketz-5679-01",
+            "miketz-5681-01",
+            "vayeshev-5675-05",
+            "vayeshev-5676-01",
+            "vayeshev-5678-01",
+            "vayeshev-5683-01",
+            "chanukah-5676-05",
+            "chanukah-5676-06",
+            "vayeshev-5674-03"
+          ],
+          "examples": [
+            "פירש\"י משנולד שטנו של עשו",
+            "ויוסף נקרא שטנו של אותו",
+            "שיוסף נקרא שטנו של עשו"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "שטנו",
+            "neighbor_cons": "של",
+            "target_pointed": "שְׂטָנוֹ"
+          }
+        },
+        "next:שין:דלת->שִׁין": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-02",
+            "chanukah-5676-04",
+            "miketz-5674-01"
+          ],
+          "examples": [
+            "לבר דאיהו שין דלת יוד",
+            "מזוזה השם שין דלת יוד",
+            "נשלם שם שין דלת יוד"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "שין",
+            "neighbor_cons": "דלת",
+            "target_pointed": "שִׁין"
+          }
+        },
+        "next:שכל:אבריו->שֶׁכׇּל": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-07",
+            "vayeshev-5680-01"
+          ],
+          "examples": [
+            "הש\"ס נדה שכל אבריו מרגישין",
+            "הוא בענין שכל אבריו מרגישים,"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "שכל",
+            "neighbor_cons": "אבריו",
+            "target_pointed": "שֶׁכׇּל"
+          }
+        },
+        "next:שכל:אחד->שֶׁכׇּל": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5679-05",
+            "miketz-5679-01",
+            "vayeshev-5671-01"
+          ],
+          "examples": [
+            "אכילת קדשים שכל אחד אוכל",
+            "למטה, באופן שכל אחד יש",
+            "קלקלו השבטים שכל אחד הי'"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "שכל",
+            "neighbor_cons": "אחד",
+            "target_pointed": "שֶׁכׇּל"
+          }
+        },
+        "next:שכל:אנושי->שֵׂכֶל": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5671-01",
+            "chanukah-5672-02",
+            "chanukah-5680-01"
+          ],
+          "examples": [
+            "ולהתנהג עפ\"י שכל אנושי, ואף",
+            "בנוי על שכל אנושי שבמה",
+            "הוא רק שכל אנושי בלבד,"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "שכל",
+            "neighbor_cons": "אנושי",
+            "target_pointed": "שֵׂכֶל"
+          }
+        },
+        "next:שכל:יום->שֶׁכׇּל": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5671-01",
+            "chanukah-5676-02"
+          ],
+          "examples": [
+            "מוסיף והולך שכל יום נעשה",
+            "כזה, אלא שכל יום עושה"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "שכל",
+            "neighbor_cons": "יום",
+            "target_pointed": "שֶׁכׇּל"
+          }
+        },
+        "next:שכל:ימי->שֶׁכׇּל": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5685-01",
+            "miketz-5672-06",
+            "vayeshev-5673-03"
+          ],
+          "examples": [
+            "יומי דחנוכה שכל ימי חנוכה",
+            "האר\"י ז\"ל שכל ימי חנוכה",
+            "לאלומתי, היינו שכל ימי החול"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "שכל",
+            "neighbor_cons": "ימי",
+            "target_pointed": "שֶׁכׇּל"
+          }
+        },
+        "next:שכל:מה->שֶׁכׇּל": {
+          "status": "promoted",
+          "accepts": 14,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-05",
+            "chanukah-5673-09",
+            "chanukah-5676-04",
+            "chanukah-5676-05",
+            "chanukah-5679-08",
+            "chanukah-5680-01",
+            "chanukah-5680-10",
+            "chanukah-5681-08",
+            "chanukah-5681-09",
+            "miketz-5672-01",
+            "miketz-5674-02",
+            "miketz-5678-01",
+            "vayeshev-5673-03",
+            "vayeshev-5683-01"
+          ],
+          "examples": [
+            "ותלמידיו הרשעים שכל מה שאינו",
+            "הגיאות והעזות שכל מה שבא",
+            "אחר מעלה שכל מה שאדם"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "שכל",
+            "neighbor_cons": "מה",
+            "target_pointed": "שֶׁכׇּל"
+          }
+        },
+        "next:שכל:ענין->שֶׁכׇּל": {
+          "status": "promoted",
+          "accepts": 6,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5678-02",
+            "chanukah-5681-11",
+            "miketz-5673-07",
+            "miketz-5680-01",
+            "vayeshev-5678-01",
+            "vayeshev-5679-06"
+          ],
+          "examples": [
+            "ענין חנוכה שכל ענין חינוך",
+            "קידוש החודש שכל ענין ישראל",
+            "ויש לומר שכל ענין זה"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "שכל",
+            "neighbor_cons": "ענין",
+            "target_pointed": "שֶׁכׇּל"
+          }
+        },
+        "next:שכל:ענינם->שֶׁכׇּל": {
+          "status": "promoted",
+          "accepts": 6,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5673-09",
+            "chanukah-5676-04",
+            "chanukah-5681-03",
+            "chanukah-5681-08",
+            "miketz-5673-04",
+            "vayeshev-5675-08"
+          ],
+          "examples": [
+            "וע\"כ ביוונים שכל ענינם הי'",
+            "ובימי יוונים שכל ענינם הי'",
+            "וע\"כ היוונים שכל ענינם הי'"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "שכל",
+            "neighbor_cons": "ענינם",
+            "target_pointed": "שֶׁכׇּל"
+          }
+        },
+        "next:שכל:שאיננו->שֶׁכֹּל": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5673-01",
+            "chanukah-5680-01"
+          ],
+          "examples": [
+            "ותלמידיו הרשעים שכל שאיננו משיג",
+            "וחביריו הרשעים שכל שאיננו משיג"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "שכל",
+            "neighbor_cons": "שאיננו",
+            "target_pointed": "שֶׁכֹּל"
+          }
+        },
+        "next:שכל:שמונה->שֶׁכׇּל": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-03",
+            "chanukah-5681-02",
+            "chanukah-5683-01"
+          ],
+          "examples": [
+            "שפיר מובן שכל שמונה ימים",
+            "קו' הב\"י שכל שמונה הי'",
+            "ימים כידוע שכל שמונה מורה"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "שכל",
+            "neighbor_cons": "שמונה",
+            "target_pointed": "שֶׁכׇּל"
+          }
+        },
+        "next:שערי:ג\"ע->שַׁעֲרֵי": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5680-08",
+            "miketz-5677-01",
+            "vayeshev-5680-01"
+          ],
+          "examples": [
+            "והעינים הם שערי ג\"ע, א\"כ",
+            "והעינים הם שערי ג\"ע, וכן",
+            "והעינים הם שערי ג\"ע, מתקן"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "שערי",
+            "neighbor_cons": "ג\"ע",
+            "target_pointed": "שַׁעֲרֵי"
+          }
+        },
+        "next:שעשה:לו->שֶׁעָשָׂה": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5678-02",
+            "vayeshev-5683-02"
+          ],
+          "examples": [
+            "ואם לא שעשה לו יעקב",
+            "היינו משום שעשה לו טובה,"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "שעשה",
+            "neighbor_cons": "לו",
+            "target_pointed": "שֶׁעָשָׂה"
+          }
+        },
+        "next:שקוי:אור->שֶׁקַּוֵּי": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5683-02",
+            "vayeshev-5672-01"
+          ],
+          "examples": [
+            "מסתלקים אלא שקוי אור האלקי",
+            "ממנו היינו שקוי אור הש\"י"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "next",
+            "core_cons": "שקוי",
+            "neighbor_cons": "אור",
+            "target_pointed": "שֶׁקַּוֵּי"
+          }
+        },
+        "prev:אשיב:ולא->אָשִׁיב": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-02",
+            "chanukah-5678-04",
+            "miketz-5674-01"
+          ],
+          "examples": [
+            "ואשיגם ולא אשיב עד כלותם,"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "אשיב",
+            "neighbor_cons": "ולא",
+            "target_pointed": "אָשִׁיב"
+          }
+        },
+        "prev:בגלות:להיות->בְּגָלוּת": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5671-03",
+            "vayeshev-5673-01"
+          ],
+          "examples": [
+            "צריכין להיות בגלות מצרים דווקא",
+            "כי להיות בגלות תחת יד"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "בגלות",
+            "neighbor_cons": "להיות",
+            "target_pointed": "בְּגָלוּת"
+          }
+        },
+        "prev:בטלה:של->בַּטָּלָה": {
+          "status": "observing",
+          "accepts": 5,
+          "rejects": 4,
+          "distinct_sources": [
+            "vayeshev-5673-01",
+            "vayeshev-5675-01",
+            "vayeshev-5679-03",
+            "vayeshev-5680-01",
+            "vayeshev-5681-01"
+          ],
+          "examples": [
+            "בדיבור של בטלה, ובשביל זה",
+            "דיבור של בטלה אלא זה,",
+            "דיבור של בטלה נמי לא"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "בטלה",
+            "neighbor_cons": "של",
+            "target_pointed": "בַּטָּלָה"
+          }
+        },
+        "prev:ביום:שנברא->בַּיּוֹם": {
+          "status": "observing",
+          "accepts": 6,
+          "rejects": 5,
+          "distinct_sources": [
+            "chanukah-5672-04",
+            "chanukah-5677-04",
+            "chanukah-5680-04",
+            "chanukah-5680-07",
+            "chanukah-5681-05",
+            "miketz-5676-05",
+            "chanukah-5679-01",
+            "miketz-5676-02"
+          ],
+          "examples": [
+            "מאור שנברא ביום הראשון:",
+            "לאור שנברא ביום הראשון הגנוז",
+            "מאור שנברא ביום הראשון דכתיב"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "ביום",
+            "neighbor_cons": "שנברא",
+            "target_pointed": "בַּיּוֹם"
+          }
+        },
+        "prev:במוח:שהוא->בְּמוֹחַ": {
+          "status": "observing",
+          "accepts": 3,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5679-07",
+            "chanukah-5680-08",
+            "miketz-5677-01",
+            "chanukah-5675-03"
+          ],
+          "examples": [
+            "נ\"ח שהוא במוח החכמה יש",
+            "ישראל שהוא במוח ולב כנ\"ל",
+            "הלב שהוא במוח המחשבה, ולא"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "במוח",
+            "neighbor_cons": "שהוא",
+            "target_pointed": "בְּמוֹחַ"
+          }
+        },
+        "prev:בענים:נחמתם->בְּעׇנְיָם": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-01",
+            "chanukah-5677-03"
+          ],
+          "examples": [
+            "הי' נחמתם בענים, ופתאום נהפך",
+            "זאת נחמתם בענים על העדר"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "בענים",
+            "neighbor_cons": "נחמתם",
+            "target_pointed": "בְּעׇנְיָם"
+          }
+        },
+        "prev:בשנה:וטבת->בַּשָּׁנָה": {
+          "status": "observing",
+          "accepts": 3,
+          "rejects": 2,
+          "distinct_sources": [
+            "chanukah-5672-07",
+            "chanukah-5673-08",
+            "chanukah-5681-12"
+          ],
+          "examples": [
+            "כנ\"ל, וטבת בשנה שהוא חודש",
+            "בקדושה וטבת בשנה שהוא ראש",
+            "וכו', וטבת בשנה עפ\"מ שידוע"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "בשנה",
+            "neighbor_cons": "וטבת",
+            "target_pointed": "בַּשָּׁנָה"
+          }
+        },
+        "prev:בשערו:מתקן->בִּשְׂעָרוֹ": {
+          "status": "observing",
+          "accepts": 2,
+          "rejects": 2,
+          "distinct_sources": [
+            "vayeshev-5680-01",
+            "vayeshev-5681-01",
+            "vayeshev-5673-01"
+          ],
+          "examples": [
+            "ג\"ע, מתקן בשערו פגם בשכל,",
+            "ושכל, מתקן בשערו הוא בשכל,",
+            "בעקיבו מתקן בשערו, הי' רועה"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "בשערו",
+            "neighbor_cons": "מתקן",
+            "target_pointed": "בִּשְׂעָרוֹ"
+          }
+        },
+        "prev:ובמדרש:וגו->וּבַמִּדְרָשׁ": {
+          "status": "promoted",
+          "accepts": 4,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-07",
+            "chanukah-5680-07",
+            "miketz-5681-01",
+            "vayeshev-5676-01"
+          ],
+          "examples": [
+            "תשמרו וגו', ובמדרש בפסוק ואחר",
+            "ממזרח וגו' ובמדרש בוא והאיר",
+            "ימים וגו' ובמדרש בשביל שאמר"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "ובמדרש",
+            "neighbor_cons": "וגו",
+            "target_pointed": "וּבַמִּדְרָשׁ"
+          }
+        },
+        "prev:ובמדרש:מצרים->וּבַמִּדְרָשׁ": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5678-01",
+            "vayeshev-5681-01"
+          ],
+          "examples": [
+            "מארץ מצרים, ובמדרש הטעם כענין",
+            "גלות מצרים, ובמדרש למה תתענו"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "ובמדרש",
+            "neighbor_cons": "מצרים",
+            "target_pointed": "וּבַמִּדְרָשׁ"
+          }
+        },
+        "prev:ובמדרש:נבוכדנצר->וּבַמִּדְרָשׁ": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5683-04",
+            "vayeshev-5674-01"
+          ],
+          "examples": [
+            "של נבוכדנצר ובמדרש פ' ל\"ד",
+            "של נבוכדנצר, ובמדרש שהי' שם"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "ובמדרש",
+            "neighbor_cons": "נבוכדנצר",
+            "target_pointed": "וּבַמִּדְרָשׁ"
+          }
+        },
+        "prev:ובמדרש:עליון->וּבַמִּדְרָשׁ": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-01",
+            "vayeshev-5681-01"
+          ],
+          "examples": [
+            "אהובי עליון, ובמדרש פרשה ע\"ד",
+            "קדושי עליון ובמדרש ריש שמות"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "ובמדרש",
+            "neighbor_cons": "עליון",
+            "target_pointed": "וּבַמִּדְרָשׁ"
+          }
+        },
+        "prev:ובפה:בעין->וּבַפֶּה": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5673-10",
+            "chanukah-5676-07"
+          ],
+          "examples": [
+            "שפגם בעין ובפה, וירא ויגד",
+            "פגם בעין ובפה דכתיב וירא"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "ובפה",
+            "neighbor_cons": "בעין",
+            "target_pointed": "וּבַפֶּה"
+          }
+        },
+        "prev:והשיב:מרזיחין->וְהֵשִׁיב": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5679-05",
+            "chanukah-5680-08"
+          ],
+          "examples": [
+            "ועושה מרזיחין, והשיב להם הקב\"ה",
+            "ועושה מרזיחין, והשיב להם השי\"ת"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "והשיב",
+            "neighbor_cons": "מרזיחין",
+            "target_pointed": "וְהֵשִׁיב"
+          }
+        },
+        "prev:חרש:שהוא->חָרַשׁ": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5676-01",
+            "vayeshev-5683-01"
+          ],
+          "examples": [
+            "לנפח שהוא חרש ברזל הנעשה",
+            "לנפח שהוא חרש ברזל ויוסף"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "חרש",
+            "neighbor_cons": "שהוא",
+            "target_pointed": "חָרַשׁ"
+          }
+        },
+        "prev:ינשאו:לא->יִנָּשְׂאוּ": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-01",
+            "chanukah-5684-02"
+          ],
+          "examples": [
+            "משוחררת לא ינשאו ולא יתארסו",
+            "וגיורת לא ינשאו עד חודש"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "ינשאו",
+            "neighbor_cons": "לא",
+            "target_pointed": "יִנָּשְׂאוּ"
+          }
+        },
+        "prev:לבו:זדון->לִבּוֹ": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5676-01",
+            "vayeshev-5678-01",
+            "vayeshev-5678-03"
+          ],
+          "examples": [
+            "אך זדון לבו של עשו",
+            "בעשו זדון לבו השיאו להגביה"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "לבו",
+            "neighbor_cons": "זדון",
+            "target_pointed": "לִבּוֹ"
+          }
+        },
+        "prev:לגלות:סיבה->לְגָלוּת": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-01",
+            "vayeshev-5675-01"
+          ],
+          "examples": [
+            "הי' סיבה לגלות מצרים שהוא",
+            "הי' סיבה לגלות:"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "לגלות",
+            "neighbor_cons": "סיבה",
+            "target_pointed": "לְגָלוּת"
+          }
+        },
+        "prev:להיות:יכול->לִהְיוֹת": {
+          "status": "promoted",
+          "accepts": 12,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-03",
+            "chanukah-5673-06",
+            "chanukah-5674-09",
+            "chanukah-5680-06",
+            "miketz-5672-01",
+            "miketz-5672-04",
+            "miketz-5673-02",
+            "miketz-5673-04",
+            "miketz-5674-01",
+            "miketz-5674-06",
+            "vayeshev-5676-01",
+            "vayeshev-5677-01"
+          ],
+          "examples": [
+            "הי' יכול להיות לוי וכהן",
+            "ביטול יכול להיות שיהי' לשמה",
+            "באמת יכול להיות מרכבה לבחי'"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "להיות",
+            "neighbor_cons": "יכול",
+            "target_pointed": "לִהְיוֹת"
+          }
+        },
+        "prev:להיות:צריך->לִהְיוֹת": {
+          "status": "promoted",
+          "accepts": 17,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-05",
+            "chanukah-5673-01",
+            "chanukah-5673-03",
+            "chanukah-5673-04",
+            "chanukah-5673-06",
+            "chanukah-5674-01",
+            "chanukah-5674-06",
+            "chanukah-5680-01",
+            "chanukah-5680-03",
+            "chanukah-5680-06",
+            "chanukah-5683-03",
+            "miketz-5672-05",
+            "vayeshev-5672-01",
+            "vayeshev-5673-01",
+            "vayeshev-5673-05",
+            "vayeshev-5674-01",
+            "vayeshev-5676-01"
+          ],
+          "examples": [
+            "ולזה צריך להיות מוסיף והולך:",
+            "והטעם צריך להיות בהיפוך אלא",
+            "שבשבת צריך להיות כל מלאכתך"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "להיות",
+            "neighbor_cons": "צריך",
+            "target_pointed": "לִהְיוֹת"
+          }
+        },
+        "prev:להיות:ראוי->לִהְיוֹת": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-06",
+            "vayeshev-5672-01",
+            "vayeshev-5678-01"
+          ],
+          "examples": [
+            "ושכך ראוי להיות, אלא מפאת",
+            "זה ראוי להיות בעוה\"ז בישיבה",
+            "הי' ראוי להיות בזרעו של"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "להיות",
+            "neighbor_cons": "ראוי",
+            "target_pointed": "לִהְיוֹת"
+          }
+        },
+        "prev:לסבול:יכול->לִסְבּוֹל": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5684-02",
+            "vayeshev-5672-03",
+            "vayeshev-5676-01"
+          ],
+          "examples": [
+            "הי' יכול לסבול אור החוזר",
+            "שאינו יכול לסבול העולה שעשה",
+            "שאינו יכול לסבול את אור"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "לסבול",
+            "neighbor_cons": "יכול",
+            "target_pointed": "לִסְבּוֹל"
+          }
+        },
+        "prev:לסבול:יכולה->לִסְבּוֹל": {
+          "status": "promoted",
+          "accepts": 6,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-02",
+            "chanukah-5677-02",
+            "chanukah-5679-01",
+            "chanukah-5680-08",
+            "vayeshev-5674-01",
+            "vayeshev-5679-01"
+          ],
+          "examples": [
+            "אינה יכולה לסבול ומסתלקת, על",
+            "אינה יכולה לסבול ומסתלקת, דוגמא",
+            "שאינה יכולה לסבול את כחות"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "לסבול",
+            "neighbor_cons": "יכולה",
+            "target_pointed": "לִסְבּוֹל"
+          }
+        },
+        "prev:לעולם:בא->לָעוֹלָם": {
+          "status": "observing",
+          "accepts": 4,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5676-02",
+            "vayeshev-5674-01",
+            "vayeshev-5677-01",
+            "vayeshev-5677-02"
+          ],
+          "examples": [
+            "שלא בא לעולם בש\"ס קידושין",
+            "עצמו בא לעולם לתקן חטא",
+            "כבר בא לעולם, דומה לזה"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "לעולם",
+            "neighbor_cons": "בא",
+            "target_pointed": "לָעוֹלָם"
+          }
+        },
+        "prev:מאור:הארה->מֵאוֹר": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-04",
+            "chanukah-5680-04",
+            "chanukah-5680-07"
+          ],
+          "examples": [
+            "מקבל הארה מאור שנברא ביום",
+            "בהם הארה מאור שנברא ביום"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "מאור",
+            "neighbor_cons": "הארה",
+            "target_pointed": "מֵאוֹר"
+          }
+        },
+        "prev:מהטבע:למעלה->מֵהַטֶּבַע": {
+          "status": "promoted",
+          "accepts": 12,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5673-12",
+            "chanukah-5674-05",
+            "chanukah-5674-07",
+            "chanukah-5677-08",
+            "chanukah-5680-10",
+            "chanukah-5681-02",
+            "chanukah-5681-11",
+            "chanukah-5683-07",
+            "vayeshev-5671-07",
+            "vayeshev-5675-03",
+            "vayeshev-5675-06",
+            "vayeshev-5676-01"
+          ],
+          "examples": [
+            "הוא למעלה מהטבע שלהטבע מתיחס",
+            "שהם למעלה מהטבע, וע\"ז הי'",
+            "קפיצה למעלה מהטבע וממדריגתם, איזה"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "מהטבע",
+            "neighbor_cons": "למעלה",
+            "target_pointed": "מֵהַטֶּבַע"
+          }
+        },
+        "prev:מהם:ודחו->מֵהֶם": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5683-02",
+            "vayeshev-5672-01"
+          ],
+          "examples": [
+            "השם ודחו מהם את החושך,",
+            "ה' ודחו מהם את החושך"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "מהם",
+            "neighbor_cons": "ודחו",
+            "target_pointed": "מֵהֶם"
+          }
+        },
+        "prev:מהם:ולקחו->מֵהֶם": {
+          "status": "promoted",
+          "accepts": 4,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5673-10",
+            "chanukah-5676-07",
+            "chanukah-5679-05",
+            "chanukah-5679-08"
+          ],
+          "examples": [
+            "ונצחום ולקחו מהם מעלתם זה,",
+            "ונצחום, ולקחו מהם את מעט",
+            "ונצחום, ולקחו מהם את כח"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "מהם",
+            "neighbor_cons": "ולקחו",
+            "target_pointed": "מֵהֶם"
+          }
+        },
+        "prev:מזה:אלא->מִזֶּה": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-04",
+            "vayeshev-5673-05"
+          ],
+          "examples": [
+            "בהשגתו אלא מזה עצמו יבוא",
+            "ושוחד אלא מזה עצמו שבשרהו"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "מזה",
+            "neighbor_cons": "אלא",
+            "target_pointed": "מִזֶּה"
+          }
+        },
+        "prev:מצות:מחמת->מִצְוַת": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5680-01",
+            "chanukah-5680-04"
+          ],
+          "examples": [
+            "וע\"כ מחמת מצות ק\"ש כדאי",
+            "חנוכה מחמת מצות הנרות דפרסומי"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "מצות",
+            "neighbor_cons": "מחמת",
+            "target_pointed": "מִצְוַת"
+          }
+        },
+        "prev:מצות:סוגי->מִצְוֹת": {
+          "status": "promoted",
+          "accepts": 6,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-07",
+            "chanukah-5678-05",
+            "chanukah-5679-08",
+            "miketz-5677-01",
+            "miketz-5677-02",
+            "vayeshev-5683-03"
+          ],
+          "examples": [
+            "לשתי סוגי מצות בפה ובעין",
+            "שתי סוגי מצות שבחנוכה שבעינים",
+            "שתי סוגי מצות בעין ובלשון"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "מצות",
+            "neighbor_cons": "סוגי",
+            "target_pointed": "מִצְוֹת"
+          }
+        },
+        "prev:משה:ישמח->מֹשֶׁה": {
+          "status": "observing",
+          "accepts": 3,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5679-06",
+            "miketz-5678-03",
+            "vayeshev-5677-02",
+            "vayeshev-5674-04"
+          ],
+          "examples": [
+            "אומרים ישמח משה במתנת חלקו,",
+            "שחרית ישמח משה במתנת חלקו,",
+            "כמש\"א ישמח משה במתנת חלקו,"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "משה",
+            "neighbor_cons": "ישמח",
+            "target_pointed": "מֹשֶׁה"
+          }
+        },
+        "prev:משה:עליהם->מֹשֶׁה": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-09",
+            "vayeshev-5674-04",
+            "vayeshev-5677-02"
+          ],
+          "examples": [
+            "מוסיף עליהם משה שנתנבא בלשון",
+            "מוסיף עליהם משה שנתנבא בזה"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "משה",
+            "neighbor_cons": "עליהם",
+            "target_pointed": "מֹשֶׁה"
+          }
+        },
+        "prev:משקין:מיני->מַשְׁקִין": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5678-01",
+            "vayeshev-5674-05",
+            "vayeshev-5683-02"
+          ],
+          "examples": [
+            "כל מיני משקין לעומת שר",
+            "כל מיני משקין, שר האופים"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "משקין",
+            "neighbor_cons": "מיני",
+            "target_pointed": "מַשְׁקִין"
+          }
+        },
+        "prev:נפשו:כי->נַפְשׁוֹ": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-03",
+            "vayeshev-5678-01"
+          ],
+          "examples": [
+            "שבשמים כי נפשו חלק אלקי",
+            "כלל, כי נפשו הקדושה בטבעו"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "נפשו",
+            "neighbor_cons": "כי",
+            "target_pointed": "נַפְשׁוֹ"
+          }
+        },
+        "prev:נשים:חטא->נָשִׁים": {
+          "status": "promoted",
+          "accepts": 5,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-06",
+            "chanukah-5676-07",
+            "chanukah-5679-08",
+            "chanukah-5681-05",
+            "chanukah-5681-10"
+          ],
+          "examples": [
+            "דהוא חטא נשים נכריות שלקחו",
+            "שהוא חטא נשים נכריות שלקחו",
+            "שהוא חטא נשים נכריות בבבל,"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "נשים",
+            "neighbor_cons": "חטא",
+            "target_pointed": "נָשִׁים"
+          }
+        },
+        "prev:עלי:להם->עֲלִיָּ": {
+          "status": "observing",
+          "accepts": 10,
+          "rejects": 4,
+          "distinct_sources": [
+            "chanukah-5671-01",
+            "chanukah-5673-02",
+            "chanukah-5674-02",
+            "chanukah-5681-05",
+            "chanukah-5683-02",
+            "miketz-5673-06",
+            "miketz-5674-06",
+            "miketz-5680-01",
+            "vayeshev-5672-01",
+            "vayeshev-5679-01"
+          ],
+          "examples": [
+            "שיהי' להם עלי' ובחנוכה יש",
+            "יש להם עלי' בחנוכה, בהקדם",
+            "יש להם עלי' בחנוכה, והיינו"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "עלי",
+            "neighbor_cons": "להם",
+            "target_pointed": "עֲלִיָּ"
+          }
+        },
+        "prev:עלי:לו->עֲלִיָּ": {
+          "status": "promoted",
+          "accepts": 4,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5673-02",
+            "miketz-5681-02",
+            "vayeshev-5672-01",
+            "vayeshev-5676-01"
+          ],
+          "examples": [
+            "יש לו עלי' בחנוכה היינו",
+            "יש לו עלי' מצד שבת",
+            "יהי' לו עלי' באמצעות האדם"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "עלי",
+            "neighbor_cons": "לו",
+            "target_pointed": "עֲלִיָּ"
+          }
+        },
+        "prev:עשרה:על->עֲשָׂרָה": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5671-08",
+            "vayeshev-5674-02",
+            "vayeshev-5674-05"
+          ],
+          "examples": [
+            "דבה על עשרה אחיו, ולכאורה",
+            "דבה על עשרה אחיו, וכל",
+            "דבה על עשרה אחיו ותיקן"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "עשרה",
+            "neighbor_cons": "על",
+            "target_pointed": "עֲשָׂרָה"
+          }
+        },
+        "prev:רוח:בו->רוּחַ": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-06",
+            "vayeshev-5673-04"
+          ],
+          "examples": [
+            "יש בו רוח עצב וקרירות,",
+            "שנכנס בו רוח חזזית וכו'"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "רוח",
+            "neighbor_cons": "בו",
+            "target_pointed": "רוּחַ"
+          }
+        },
+        "prev:רוח:בנפש->רוּחַ": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-01",
+            "chanukah-5679-06"
+          ],
+          "examples": [
+            "נבחן בנפש רוח ונשמה שהם",
+            "מישראל בנפש רוח ונשמה, שוב"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "רוח",
+            "neighbor_cons": "בנפש",
+            "target_pointed": "רוּחַ"
+          }
+        },
+        "prev:רוח:נפש->רוּחַ": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-01",
+            "chanukah-5679-06",
+            "miketz-5674-03"
+          ],
+          "examples": [
+            "משכן נפש רוח ונשמה נפש",
+            "נגד נפש רוח ונשמה, הגזירה",
+            "הזוהר נפש רוח ונשמה, נפש"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "רוח",
+            "neighbor_cons": "נפש",
+            "target_pointed": "רוּחַ"
+          }
+        },
+        "prev:שאת:ביתר->שְׂאֵת": {
+          "status": "promoted",
+          "accepts": 5,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5677-01",
+            "chanukah-5680-01",
+            "miketz-5672-01",
+            "miketz-5674-07",
+            "vayeshev-5674-01"
+          ],
+          "examples": [
+            "הראשון ביתר שאת כמשפט כל",
+            "בישראל ביתר שאת כידוע מסדרן",
+            "הגדולה ביתר שאת מאחר שעובדא"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "שאת",
+            "neighbor_cons": "ביתר",
+            "target_pointed": "שְׂאֵת"
+          }
+        },
+        "prev:שבאדם:בחי->שֶׁבָּאָדָם": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-01",
+            "vayeshev-5680-01"
+          ],
+          "examples": [
+            "כל בחי' שבאדם עצמו, זוכין",
+            "שלשה בחי' שבאדם גוף ונפש"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "שבאדם",
+            "neighbor_cons": "בחי",
+            "target_pointed": "שֶׁבָּאָדָם"
+          }
+        },
+        "prev:שבאדם:ג\"ע->שֶׁבָּאָדָם": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5680-08",
+            "miketz-5677-01",
+            "vayeshev-5680-01"
+          ],
+          "examples": [
+            "הוא ג\"ע שבאדם והעינים הם"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "שבאדם",
+            "neighbor_cons": "ג\"ע",
+            "target_pointed": "שֶׁבָּאָדָם"
+          }
+        },
+        "prev:שבהיכל:השמנים->שֶׁבַּהֵיכָל": {
+          "status": "promoted",
+          "accepts": 27,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-02",
+            "chanukah-5672-08",
+            "chanukah-5673-01",
+            "chanukah-5674-02",
+            "chanukah-5674-03",
+            "chanukah-5674-06",
+            "chanukah-5674-08",
+            "chanukah-5675-01",
+            "chanukah-5677-02",
+            "chanukah-5677-06",
+            "chanukah-5678-04",
+            "chanukah-5679-06",
+            "chanukah-5679-08",
+            "chanukah-5680-02",
+            "chanukah-5680-08",
+            "chanukah-5681-01",
+            "chanukah-5681-05",
+            "chanukah-5684-03",
+            "miketz-5671-04",
+            "miketz-5673-01",
+            "miketz-5673-03",
+            "miketz-5674-07",
+            "miketz-5676-03",
+            "miketz-5678-01",
+            "miketz-5680-01",
+            "vayeshev-5674-01",
+            "vayeshev-5679-01"
+          ],
+          "examples": [
+            "כל השמנים שבהיכל וטומאה הוא",
+            "כל השמנים שבהיכל שהוא פנימית,",
+            "כל השמנים שבהיכל דהנה היכל"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "שבהיכל",
+            "neighbor_cons": "השמנים",
+            "target_pointed": "שֶׁבַּהֵיכָל"
+          }
+        },
+        "prev:שבחלום:הרעות->שֶׁבַּחֲלוֹם": {
+          "status": "observing",
+          "accepts": 3,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5673-09",
+            "chanukah-5679-01",
+            "miketz-5681-01",
+            "chanukah-5683-02"
+          ],
+          "examples": [
+            "פרות הרעות שבחלום פרעה שלא",
+            "פרות הרעות שבחלום פרעה שאכלו",
+            "פרות הרעות שבחלום פרעה, וזה"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "שבחלום",
+            "neighbor_cons": "הרעות",
+            "target_pointed": "שֶׁבַּחֲלוֹם"
+          }
+        },
+        "prev:שבחנוכה:לדורות->שֶׁבַּחֲנוּכָּה": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5680-03",
+            "chanukah-5683-02"
+          ],
+          "examples": [
+            "בזה לדורות שבחנוכה הוא זמן",
+            "נשאר לדורות שבחנוכה אור האלקי"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "שבחנוכה",
+            "neighbor_cons": "לדורות",
+            "target_pointed": "שֶׁבַּחֲנוּכָּה"
+          }
+        },
+        "prev:שבחשאי:דבר->שֶׁבַּחֲשַׁאי": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-08",
+            "chanukah-5683-04"
+          ],
+          "examples": [
+            "הוא דבר שבחשאי, ומאחר שהגוים",
+            "על דבר שבחשאי, וזה לעומת"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "שבחשאי",
+            "neighbor_cons": "דבר",
+            "target_pointed": "שֶׁבַּחֲשַׁאי"
+          }
+        },
+        "prev:שבלב:הנעלם->שֶׁבַּלֵּב": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5674-05",
+            "vayeshev-5675-01"
+          ],
+          "examples": [
+            "יגלה הנעלם שבלב, ובזה תיקן",
+            "את הנעלם שבלב, וברית המעור"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "שבלב",
+            "neighbor_cons": "הנעלם",
+            "target_pointed": "שֶׁבַּלֵּב"
+          }
+        },
+        "prev:שבמדרש:וזה->שֶׁבַּמִּדְרָשׁ": {
+          "status": "promoted",
+          "accepts": 4,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5683-06",
+            "chanukah-5684-02",
+            "vayeshev-5674-03",
+            "vayeshev-5674-05"
+          ],
+          "examples": [
+            "צדיק, וזה שבמדרש ריש וישלח",
+            "החנוכה, וזה שבמדרש שלך לעולם",
+            "לשוב, וזה שבמדרש מי מורידן"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "שבמדרש",
+            "neighbor_cons": "וזה",
+            "target_pointed": "שֶׁבַּמִּדְרָשׁ"
+          }
+        },
+        "prev:שבנר:השמן->שֶׁבַּנֵּר": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-09",
+            "chanukah-5679-02"
+          ],
+          "examples": [
+            "מותר השמן שבנר שהוא תשמישי",
+            "מותר השמן שבנר, וא\"כ בשבת"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "שבנר",
+            "neighbor_cons": "השמן",
+            "target_pointed": "שֶׁבַּנֵּר"
+          }
+        },
+        "prev:שבעולם:ממון->שֶׁבָּעוֹלָם": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5672-01",
+            "vayeshev-5674-05",
+            "vayeshev-5679-02"
+          ],
+          "examples": [
+            "בכל ממון שבעולם, והרמב\"ן תירץ",
+            "בכל ממון שבעולם וייקר פדיון"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "שבעולם",
+            "neighbor_cons": "ממון",
+            "target_pointed": "שֶׁבָּעוֹלָם"
+          }
+        },
+        "prev:שבראש:המוח->שֶׁבָּרֹאשׁ": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5679-07",
+            "vayeshev-5680-01"
+          ],
+          "examples": [
+            "בבחי' המוח שבראש לא הי'",
+            "ליחות המוח שבראש, וע\"כ מתייחסים"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "שבראש",
+            "neighbor_cons": "המוח",
+            "target_pointed": "שֶׁבָּרֹאשׁ"
+          }
+        },
+        "prev:שבשמים:לאביהם->שֶׁבַּשָּׁמַיִם": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5673-01",
+            "chanukah-5677-02",
+            "chanukah-5679-08"
+          ],
+          "examples": [
+            "הרצון לאביהם שבשמים למעלה מהטעם",
+            "אחד לאביהם שבשמים, ולעומת התאחדות",
+            "אחד לאביהם שבשמים:"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "שבשמים",
+            "neighbor_cons": "לאביהם",
+            "target_pointed": "שֶׁבַּשָּׁמַיִם"
+          }
+        },
+        "prev:שבשמים:לאביהן->שֶׁבַּשָּׁמַיִם": {
+          "status": "promoted",
+          "accepts": 7,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-03",
+            "chanukah-5677-01",
+            "chanukah-5677-02",
+            "chanukah-5679-08",
+            "miketz-5673-01",
+            "miketz-5677-03",
+            "vayeshev-5675-01"
+          ],
+          "examples": [
+            "משתוקק לאביהן שבשמים כי נפשו",
+            "עצומה לאביהן שבשמים, וכן בכל",
+            "כ\"כ לאביהן שבשמים, ולעומת כניסת"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "שבשמים",
+            "neighbor_cons": "לאביהן",
+            "target_pointed": "שֶׁבַּשָּׁמַיִם"
+          }
+        },
+        "prev:שהשיב:וכמו->שֶׁהֵשִׁיב": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5681-03",
+            "miketz-5675-01",
+            "vayeshev-5671-01"
+          ],
+          "examples": [
+            "מתים, וכמו שהשיב רע\"ק לפפוס",
+            "מאומה, וכמו שהשיב יעק\"א ע\"ה",
+            "שוות, וכמו שהשיב המהר\"ל דפירוד"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "שהשיב",
+            "neighbor_cons": "וכמו",
+            "target_pointed": "שֶׁהֵשִׁיב"
+          }
+        },
+        "prev:שכל:היוונים->שֶׁכׇּל": {
+          "status": "promoted",
+          "accepts": 4,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-03",
+            "chanukah-5681-03",
+            "chanukah-5681-08",
+            "chanukah-5683-04"
+          ],
+          "examples": [
+            "מענין היוונים שכל כוונתם הי'",
+            "וע\"כ היוונים שכל ענינם הי'",
+            "את היוונים שכל ענינם הי'"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "שכל",
+            "neighbor_cons": "היוונים",
+            "target_pointed": "שֶׁכׇּל"
+          }
+        },
+        "prev:שכל:היינו->שֶׁכׇּל": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-03",
+            "chanukah-5680-01",
+            "vayeshev-5673-03"
+          ],
+          "examples": [
+            "כה, היינו שכל החני' שלהם",
+            "שמים, היינו שכל מה שישראל",
+            "לאלומתי, היינו שכל ימי החול"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "שכל",
+            "neighbor_cons": "היינו",
+            "target_pointed": "שֶׁכׇּל"
+          }
+        },
+        "prev:שכל:המדה->שֶׁכׇּל": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-05",
+            "chanukah-5678-02"
+          ],
+          "examples": [
+            "הוא המדה שכל מה שבורח",
+            "היא המדה שכל איש שהוא"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "שכל",
+            "neighbor_cons": "המדה",
+            "target_pointed": "שֶׁכׇּל"
+          }
+        },
+        "prev:שכל:הנ\"ל->שֶׁכׇּל": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-04",
+            "chanukah-5678-04"
+          ],
+          "examples": [
+            "הנחה הנ\"ל שכל שאינו נוהג",
+            "לאיש הנ\"ל שכל המלוכה שעל"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "שכל",
+            "neighbor_cons": "הנ\"ל",
+            "target_pointed": "שֶׁכׇּל"
+          }
+        },
+        "prev:שכל:הרשעים->שֶׁכֹּל": {
+          "status": "observing",
+          "accepts": 3,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5672-02",
+            "chanukah-5673-01",
+            "chanukah-5680-01",
+            "chanukah-5672-05"
+          ],
+          "examples": [
+            "ותלמידיו הרשעים שכל שאינו משיג",
+            "ותלמידיו הרשעים שכל שאיננו משיג",
+            "וחביריו הרשעים שכל שאיננו משיג"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "שכל",
+            "neighbor_cons": "הרשעים",
+            "target_pointed": "שֶׁכֹּל"
+          }
+        },
+        "prev:שכל:והולך->שֶׁכׇּל": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5671-01",
+            "chanukah-5672-05"
+          ],
+          "examples": [
+            "מוסיף והולך שכל יום נעשה",
+            "מוסיף והולך שכל כמה שקליפת"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "שכל",
+            "neighbor_cons": "והולך",
+            "target_pointed": "שֶׁכׇּל"
+          }
+        },
+        "prev:שכל:ישראל->שֶׁכׇּל": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5681-08",
+            "vayeshev-5675-06"
+          ],
+          "examples": [
+            "זכו ישראל שכל עשייתם אפי'",
+            "אבל ישראל שכל חיותם למעלה"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "שכל",
+            "neighbor_cons": "ישראל",
+            "target_pointed": "שֶׁכׇּל"
+          }
+        },
+        "prev:שכל:לומר->שֶׁכׇּל": {
+          "status": "observing",
+          "accepts": 3,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5677-01",
+            "chanukah-5679-08",
+            "miketz-5673-07",
+            "chanukah-5681-03"
+          ],
+          "examples": [
+            "יש לומר שכל דבר קדושה",
+            "והעיזו לומר שכל מה שאינם",
+            "ויש לומר שכל ענין זה"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "שכל",
+            "neighbor_cons": "לומר",
+            "target_pointed": "שֶׁכׇּל"
+          }
+        },
+        "prev:שני:ביום->שֵׁנִי": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-01",
+            "chanukah-5674-09",
+            "chanukah-5680-07"
+          ],
+          "examples": [
+            "והאהבה ביום שני א\"א להיות",
+            "ומדליקו ביום שני, וכו', אבל",
+            "נברא ביום שני רקיע המבדיל"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "שני",
+            "neighbor_cons": "ביום",
+            "target_pointed": "שֵׁנִי"
+          }
+        },
+        "prev:שערי:הם->שַׁעֲרֵי": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5680-08",
+            "miketz-5677-01",
+            "vayeshev-5680-01"
+          ],
+          "examples": [
+            "והעינים הם שערי ג\"ע, א\"כ",
+            "והעינים הם שערי ג\"ע, וכן",
+            "והעינים הם שערי ג\"ע, מתקן"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "שערי",
+            "neighbor_cons": "הם",
+            "target_pointed": "שַׁעֲרֵי"
+          }
+        },
+        "prev:שעשה:לא->שֶׁעָשָׂה": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-03",
+            "vayeshev-5678-02"
+          ],
+          "examples": [
+            "היינו לא שעשה כן לפרקים",
+            "ואם לא שעשה לו יעקב"
+          ],
+          "last_run": "contextual_override_sync",
+          "payload": {
+            "direction": "prev",
+            "core_cons": "שעשה",
+            "neighbor_cons": "לא",
+            "target_pointed": "שֶׁעָשָׂה"
+          }
+        }
+      },
+      "suppressed_morph_rules": {}
     }
   },
   "channel_metrics": {
@@ -15013,6 +18595,7 @@
       }
     },
     "unresolved_hunter": {},
-    "core_citation": {}
+    "core_citation": {},
+    "nikud": {}
   }
 }

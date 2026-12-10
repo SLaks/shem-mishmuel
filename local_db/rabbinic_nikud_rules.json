@@ -1,0 +1,420 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Declarative prefix-free Rabbinic/Chassidic nikud collocation guardrails. Proclitic variants and vocalization are computed automatically by smlib.hebrew_norm, and every rule is strictly consonant-lock checked at load time.",
+  "rules": [
+    {
+      "rule_id": "colloc_chiyus",
+      "stem": "חיות",
+      "target_pointed": "חִיּוּת",
+      "allow_proclitics": true,
+      "skip_if_sefaria_overlay": true,
+      "forbid_window": {
+        "radius": 4,
+        "match_proclitics": false,
+        "tokens": [
+          "בהמה", "בהמות", "עוף", "עופות", "צורת", "פני", "אריה", "שור", "נשר",
+          "ארבע", "ארבעה", "מרכבה", "אופנים", "שרפים", "חית", "שדה", "רעות",
+          "טמאות", "טהורות", "מלאכים", "יחזקאל", "כסא",
+          "קדושות", "עליונות", "פנימיות", "תחתונות", "ליצן"
+        ],
+        "animal_tokens": [
+          "בהמה", "בהמות", "עוף", "עופות", "צורת", "פני", "אריה", "שור", "נשר",
+          "ארבע", "ארבעה", "מרכבה", "אופנים", "שרפים", "חית", "שדה", "רעות",
+          "טמאות", "טהורות", "מלאכים", "יחזקאל", "כסא"
+        ],
+        "if_animal_chosen_contains": "חַיּ",
+        "animal_tag": "colloc_chayos_animal"
+      }
+    },
+    {
+      "rule_id": "colloc_dibas",
+      "stem": "דבתם",
+      "target_pointed": "דִּבָּתָם",
+      "allow_proclitics": false,
+      "post_fix_next": {"when_token": "רעה", "pointed": "רָעָה"}
+    },
+    {
+      "rule_id": "colloc_vayikneihu",
+      "stem": "ויקנהו",
+      "target_pointed": "וַיִּקְנֵהוּ",
+      "allow_proclitics": false,
+      "require_next": ["פוטיפר"]
+    },
+    {
+      "rule_id": "colloc_vayinafash",
+      "stem": "וינפש",
+      "target_pointed": "וַיִּנָּפַשׁ",
+      "allow_proclitics": false,
+      "require_window": {
+        "radius": 5,
+        "match_proclitics": true,
+        "stems": ["שבת", "וישבות", "ששת", "ימים", "יום", "שביעי"]
+      }
+    },
+    {
+      "rule_id": "colloc_unefazer",
+      "stem": "ונפזר",
+      "target_pointed": "וּנְפַזֵּר",
+      "allow_proclitics": false,
+      "require_window": {
+        "radius": 2,
+        "match_proclitics": false,
+        "stems": ["בואו", "עצמינו", "עצמנו"]
+      }
+    },
+    {
+      "rule_id": "colloc_madai",
+      "stem": "מדי",
+      "target_pointed": "מָדַי",
+      "allow_proclitics": false,
+      "require_window": {
+        "radius": 8,
+        "strip_quotes": true,
+        "match_proclitics": false,
+        "stems": ["בבל", "יון", "פרס", "מלכות", "מלכיות", "אחשורוש", "אדום", "גליות", "גלות", "לעז", "לגע", "לשפד"]
+      }
+    },
+    {
+      "rule_id": "colloc_vashti",
+      "stem": "ושתי",
+      "target_pointed": "וַשְׁתִּי",
+      "allow_proclitics": false,
+      "require_window": {
+        "radius": 5,
+        "match_proclitics": true,
+        "stems": ["אחשורוש", "מלך", "סעודת", "משתה", "מלכה", "מעשה", "בסעודת"]
+      }
+    },
+    {
+      "rule_id": "colloc_haynu",
+      "stem": "היינו",
+      "target_pointed": "הַיְינוּ",
+      "allowed_prefixes": ["", "ו"],
+      "forbid_window": {
+        "radius": 3,
+        "match_proclitics": false,
+        "tokens": ["אנו", "אנחנו", "לשעבר", "עבדים", "במצרים", "שם", "כחולמים", "בעינינו", "חיים", "עומדים", "שהיינו"]
+      }
+    },
+    {
+      "rule_id": "colloc_echad_verb",
+      "stem": "לאחד",
+      "target_pointed": "לְאַחֵד",
+      "allowed_prefixes": ["", "ו", "ש"],
+      "require_next": ["את", "אותו", "אותם", "אותן", "אותנו"]
+    },
+    {
+      "rule_id": "colloc_echad_verb",
+      "stem": "מאחד",
+      "target_pointed": "מְאַחֵד",
+      "allowed_prefixes": ["", "ו", "ש", "ה"],
+      "require_next": ["את", "אותו", "אותם", "אותן", "אותנו"]
+    },
+    {
+      "rule_id": "colloc_shalva",
+      "stem": "שלוה",
+      "target_pointed": "שַׁלְוָה",
+      "allow_proclitics": true,
+      "prefer_dicta_substrings": ["שַׁלְוָ", "שַּׁלְוָ"]
+    },
+    {
+      "rule_id": "colloc_choshech",
+      "stem": "חושך",
+      "target_pointed": "חוֹשֶׁךְ",
+      "allow_proclitics": true,
+      "require_chosen_sin_or_unpointed": true,
+      "prefer_dicta_substrings": ["שׁ"],
+      "forbid_dicta_substrings": ["הׇ"]
+    },
+    {
+      "rule_id": "colloc_yevanim",
+      "stem": "יונים",
+      "target_pointed": "יְוָנִים",
+      "allow_proclitics": true,
+      "prefer_dicta_substrings": ["יְוָ", "יְּוָ"]
+    },
+    {
+      "rule_id": "colloc_yevanim",
+      "stem": "יוונים",
+      "target_pointed": "יְוָונִים",
+      "allow_proclitics": true,
+      "prefer_dicta_substrings": ["יְוָ", "יְּוָ"]
+    },
+    {
+      "rule_id": "colloc_avel",
+      "stem": "עול",
+      "target_pointed": "עָוֶל",
+      "allow_proclitics": false,
+      "prefer_dicta_substrings": ["עָוֶל"],
+      "require_prev_window": {"radius": 3, "tokens": ["מה"]},
+      "require_next_window": {"radius": 3, "tokens": ["מצאו"]},
+      "post_fix_prev": {"radius": 2, "when_token": "מה", "pointed": "מֶה"}
+    },
+    {
+      "rule_id": "colloc_ol",
+      "stem": "עול",
+      "target_pointed": "עוֹל",
+      "allowed_prefixes": ["", "ל", "ה"],
+      "prefer_dicta_substrings": ["עוֹל"],
+      "require_any_window": {
+        "prev_radius": 3,
+        "prev_tokens": ["כשור", "מרימי", "מקבלין", "מקבלים", "קבלת", "לקבל", "מתחת"],
+        "next_radius": 3,
+        "next_tokens": ["מלכות", "תורה", "יחוד", "גזירות", "גזירותיהם", "הרשעים", "שיעבוד"]
+      }
+    },
+    {
+      "rule_id": "colloc_hurad",
+      "stem": "הורד",
+      "target_pointed": "הוּרַד",
+      "allow_proclitics": false,
+      "prefer_dicta_substrings": ["הוּרַד"],
+      "require_window": {"radius": 2, "match_proclitics": false, "stems": ["ויוסף", "יוסף", "מצרימה"]}
+    },
+    {
+      "rule_id": "colloc_penuyim",
+      "stem": "פנוים",
+      "target_pointed": "פְּנוּיִם",
+      "allowed_prefixes": ["", "ו"],
+      "require_next_window": {"radius": 2, "tokens": ["לעסוק", "בתורה", "בעבודה", "מטרדות"]}
+    },
+    {
+      "rule_id": "colloc_makbil",
+      "stem": "מקביל",
+      "target_pointed": "מַקְבִּיל",
+      "allowed_prefixes": ["", "ו", "ש", "ה"],
+      "forbid_window": {
+        "radius": 2,
+        "match_proclitics": false,
+        "tokens": ["עולבן", "עלבון", "עולבונו", "שכר", "פני", "פנים", "תורה", "מתנה", "שפע", "מעשר"]
+      },
+      "require_parallel_cue": {
+        "next_prefixes": ["ל", "כנגד", "נגד", "לעומת"],
+        "chosen_contains": ["מְקַבֵּיל", "מִקְּבִיל"]
+      }
+    },
+    {
+      "rule_id": "colloc_makbil",
+      "stem": "מקבילין",
+      "target_pointed": "מַקְבִּילִין",
+      "allowed_prefixes": ["", "ו", "ש", "ה"],
+      "forbid_window": {
+        "radius": 2,
+        "match_proclitics": false,
+        "tokens": ["עולבן", "עלבון", "עולבונו", "שכר", "פני", "פנים", "תורה", "מתנה", "שפע", "מעשר"]
+      },
+      "require_parallel_cue": {
+        "next_prefixes": ["ל", "כנגד", "נגד", "לעומת"],
+        "chosen_contains": ["מְקַבֵּיל", "מִקְּבִיל"]
+      }
+    },
+    {
+      "rule_id": "colloc_makbil",
+      "stem": "מקבילים",
+      "target_pointed": "מַקְבִּילִים",
+      "allowed_prefixes": ["", "ו", "ש", "ה"],
+      "forbid_window": {
+        "radius": 2,
+        "match_proclitics": false,
+        "tokens": ["עולבן", "עלבון", "עולבונו", "שכר", "פני", "פנים", "תורה", "מתנה", "שפע", "מעשר"]
+      },
+      "require_parallel_cue": {
+        "next_prefixes": ["ל", "כנגד", "נגד", "לעומת"],
+        "chosen_contains": ["מְקַבֵּיל", "מִקְּבִיל"]
+      }
+    },
+    {
+      "rule_id": "colloc_lehadchos",
+      "stem": "להדחות",
+      "target_pointed": "לְהַדְחוֹת",
+      "allowed_prefixes": ["", "ו", "ש"],
+      "require_chosen_contains": ["לְהִדָּחוֹת"]
+    },
+    {
+      "rule_id": "colloc_chitzoniyot",
+      "stem": "חיצוניות",
+      "target_pointed": "חִיצוֹנִיּוֹת",
+      "allow_proclitics": false,
+      "require_prev_stems_proclitic": ["כחות", "כוחות", "מדות", "מידות", "קליפות", "מדרגות", "בחינות", "דברים", "ענינים"]
+    },
+    {
+      "rule_id": "colloc_penimiyut",
+      "stem": "בפנימיות",
+      "target_pointed": "בִּפְנִימִיּוּת",
+      "allowed_prefixes": ["", "ו"],
+      "require_chosen_contains": ["יּוֹת", "פְנִימִיּוֹת"]
+    },
+    {
+      "rule_id": "colloc_kedoshei",
+      "stem": "קדושי",
+      "target_pointed": "קְדוֹשֵׁי",
+      "allow_proclitics": true,
+      "require_next": ["עליון", "ישראל"]
+    },
+    {
+      "rule_id": "colloc_hamaor",
+      "stem": "המעור",
+      "target_pointed": "הַמָּעוֹר",
+      "allow_proclitics": false,
+      "require_prev": ["ברית"]
+    },
+    {
+      "rule_id": "colloc_shebaasher",
+      "stem": "שבאשר",
+      "target_pointed": "שֶׁבַּאֲשֶׁר",
+      "allow_proclitics": false,
+      "forbid_prev": ["שבט", "נחלת", "ברכת", "חלק", "דגל"]
+    },
+    {
+      "rule_id": "colloc_heeder",
+      "stem": "העדר",
+      "target_pointed": "הֶעְדֵּר",
+      "allow_proclitics": false,
+      "forbid_window": {"radius": 3, "match_proclitics": false, "tokens": ["צאן", "הצאן", "רועה", "כבשים", "בקר"]}
+    },
+    {
+      "rule_id": "colloc_haman",
+      "stem": "המן",
+      "target_pointed": "הָמָן",
+      "allowed_prefixes": ["", "ב"],
+      "require_window": {
+        "radius": 3,
+        "match_proclitics": false,
+        "stems": ["גזירת", "ימי", "מפלת", "פורים", "מרדכי", "אסתר", "עמלק", "אחשורוש", "כחו", "כוחו", "ובבבל", "בבבל", "בלבו", "ויאמר", "יוונים"]
+      }
+    },
+    {
+      "rule_id": "colloc_hevei_az",
+      "stem": "הוי",
+      "target_pointed": "הֱוֵי",
+      "allow_proclitics": false,
+      "require_next": ["עז"],
+      "post_fix_next": {"when_token": "עז", "pointed": "עַז"}
+    },
+    {
+      "rule_id": "colloc_yeduin",
+      "stem": "ידועין",
+      "target_pointed": "יְדוּעִין",
+      "allow_proclitics": false,
+      "require_chosen_contains": ["יִדּוּעִין"]
+    },
+    {
+      "rule_id": "colloc_filsofim",
+      "stem": "פלסופים",
+      "target_pointed": "פִּלְסוֹפִים",
+      "allowed_prefixes": ["", "ה", "ו"]
+    },
+    {
+      "rule_id": "colloc_filsofim",
+      "stem": "פלסופין",
+      "target_pointed": "פִּלְסוֹפִין",
+      "allowed_prefixes": ["", "ה", "ו"]
+    },
+    {
+      "rule_id": "colloc_hareshimu",
+      "stem": "הרשימו",
+      "target_pointed": "הָרְשִׁימוּ",
+      "allow_proclitics": false,
+      "require_window": {
+        "radius": 3,
+        "match_proclitics": false,
+        "stems": ["נשאר", "נשארת", "נשארו", "ממנו", "מהם", "מזה", "דאור", "דקדושה", "האור", "מ\"מ"]
+      }
+    },
+    {
+      "rule_id": "colloc_sichli",
+      "stem": "שכלי",
+      "target_pointed": "שִׂכְלִי",
+      "allow_proclitics": false,
+      "require_prev": ["ענין", "פגם", "דבר", "כח", "כוח", "מושג", "שכל", "חכמה"]
+    },
+    {
+      "rule_id": "colloc_hamshel",
+      "stem": "המשל",
+      "target_pointed": "הַמְשֵׁל",
+      "allow_proclitics": false,
+      "require_next": ["ופחד", "פחד"]
+    },
+    {
+      "rule_id": "colloc_bachyei",
+      "stem": "בחיי",
+      "target_pointed": "בַּחְיֵי",
+      "allow_proclitics": false,
+      "require_prev": ["רבינו", "רבנו", "ר\"ב"]
+    },
+    {
+      "rule_id": "colloc_beyavan",
+      "stem": "יון",
+      "target_pointed": "יָוָן",
+      "allowed_prefixes": ["ב"],
+      "require_segment_tokens": ["יון", "יונים", "יוונים", "בבל", "מדי", "חנוכה"]
+    },
+    {
+      "rule_id": "colloc_chochma_ilaah",
+      "stem": "מחכמה",
+      "target_pointed": "מֵחָכְמָה",
+      "allowed_prefixes": ["", "ד"],
+      "require_next": ["עלאה"]
+    },
+    {
+      "rule_id": "colloc_kemah",
+      "stem": "כמה",
+      "target_pointed": "כְּמָה",
+      "allow_proclitics": false,
+      "require_next": ["שנאמר", "שכתוב", "דכתיב", "שכבר"]
+    },
+    {
+      "rule_id": "colloc_venisa",
+      "stem": "נשא",
+      "target_pointed": "נִשָּׂא",
+      "allowed_prefixes": ["ו", "וה"],
+      "require_prev": ["רם", "הרם"]
+    },
+    {
+      "rule_id": "colloc_mitaavah",
+      "stem": "מתאוה",
+      "target_pointed": "מִתַּאֲוָה",
+      "allow_proclitics": false,
+      "require_next": ["זו", "הזאת", "כזו"]
+    },
+    {
+      "rule_id": "colloc_sheyeda",
+      "stem": "שידע",
+      "target_pointed": "שֶׁיֵּדַע",
+      "allow_proclitics": false,
+      "require_next_prefixes": ["וישכיל", "וידע", "ויבין", "ויראה"]
+    },
+    {
+      "rule_id": "colloc_kefaan",
+      "stem": "כפאן",
+      "target_pointed": "כְּפָאָן",
+      "allowed_prefixes": ["", "ש"]
+    },
+    {
+      "rule_id": "colloc_lamul",
+      "stem": "למול",
+      "target_pointed": "לָמוּל",
+      "allow_proclitics": false,
+      "require_prev_stems_proclitic": ["כפאן"]
+    },
+    {
+      "rule_id": "colloc_echav",
+      "stem": "אחיו",
+      "target_pointed": "אֶחָיו",
+      "allowed_prefixes": ["ל", "ו"],
+      "require_window": {"radius": 4, "match_proclitics": false, "stems": ["יוסף", "להתוודע", "השבטים", "אותם", "שהם"]}
+    },
+    {
+      "rule_id": "colloc_sheesav",
+      "stem": "שעשו",
+      "target_pointed": "שֶׁעֵשָׂו",
+      "allow_proclitics": false,
+      "require_segment_tokens": ["עשו", "יעקב", "אדום"],
+      "require_next": [
+        "הוא", "הי'", "היה", "בחר", "נולד", "נוצר", "יצא", "יהי'", "יהיה",
+        "מתנגד", "לא", "בראשו", "שהי'", "לעומת"
+      ],
+      "forbid_prev_unless_next2": {"prev": "מה", "next2": "נוצר"}
+    }
+  ]
+}

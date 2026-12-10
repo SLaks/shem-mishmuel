@@ -99,7 +99,40 @@
       ]
     }
   ],
-  "citations": [],
+  "citations": [
+    {
+      "citation_id": "cit-mem-miketz-5677-02-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 201,
+        "char_end": 219,
+        "exact_text": "מורידן למצרים יוסף"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית רבה פ״ד:ה׳",
+      "sefaria_ref": "Bereshit Rabbah 84:5",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.5",
+      "canonical_excerpt_he": "...כָּךְ אָמְרוּ חֲכָמִים (בראשית לז, ב): אֵלֶּה תֹּלְדוֹת יַעֲקֹב יוֹסֵף, הַתּוֹלָדוֹת הַלָּלוּ לֹא בָּאוּ אֶלָּא בִּזְכוּתוֹ שֶׁל יוֹסֵף וּבִשְׁבִילוֹ, כְּלוּם הָלַךְ יַעֲקֹב אֵצֶל לָבָן אֶלָּא בִּשְׁבִיל רָחֵל, הַתּוֹלָדוֹת הַלָּלוּ הָיוּ מַמְתִּינוֹת עַד שֶׁנּוֹלַד יוֹסֵף, הֲדָא הוּא דִכְתִיב (בראשית לז, ב): וַיְהִי כַּאֲשֶׁר יָלְדָה רָחֵל אֶת יוֹסֵף, כֵּיוָן שֶׁנּוֹלַד שִׂטְנוֹ שֶׁל אוֹתוֹ רָשָׁע (בראשית ל, כה): וַיֹּאמֶר יַעֲקֹב אֶל לָבָן שַׁלְחֵנִי וְאֵלְכָה. מִי מוֹרִידָן לְמִצְרַיִם, יוֹסֵף. מִי מְכַלְכְּלָן, יוֹסֵף. הַיָּם לֹא נִקְרַע אֶלָּא...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-miketz-5677-02-s01-01"
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+    }
+  ],
   "parallels": [
     {
       "parallel_id": "par-miketz-5677-02-01",

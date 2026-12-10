@@ -279,6 +279,16 @@
         ],
         "punct_edits": [
           {
+            "raw_pos": 200,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 219,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 563,
             "replace_len": 0,
             "text": "”"
@@ -358,6 +368,38 @@
           76
         ]
       ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-mem-miketz-5672-09-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 200,
+        "char_end": 219,
+        "exact_text": "וירד יהודה מאת אחיו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ח:א׳",
+      "sefaria_ref": "Genesis 38:1",
+      "sefaria_url": "https://www.sefaria.org/Genesis_38.1",
+      "canonical_excerpt_he": "וַֽיְהִי֙ בָּעֵ֣ת הַהִ֔וא וַיֵּ֥רֶד יְהוּדָ֖ה מֵאֵ֣ת אֶחָ֑יו וַיֵּ֛ט עַד־אִ֥ישׁ עֲדֻלָּמִ֖י וּשְׁמ֥וֹ חִירָֽה׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-miketz-5672-09-s02-01"
+      },
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",

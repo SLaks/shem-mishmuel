@@ -546,7 +546,7 @@
             "text": "”"
           },
           {
-            "raw_pos": 1076,
+            "raw_pos": 1070,
             "replace_len": 0,
             "text": "“"
           },
@@ -1347,6 +1347,16 @@
             "raw_pos": 216,
             "replace_len": 1,
             "text": "."
+          },
+          {
+            "raw_pos": 359,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 376,
+            "replace_len": 0,
+            "text": "“"
           },
           {
             "raw_pos": 412,
@@ -3825,6 +3835,38 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-mem-vayeshev-5674-01-s07-01",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 359,
+        "char_end": 376,
+        "exact_text": "ראה טפת קרי מימיו"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה ע״ט:א׳",
+      "sefaria_ref": "Bereshit Rabbah 79:1",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_79.1",
+      "canonical_excerpt_he": "...וְלֹא תֶחֱטָא, אָבִינוּ יַעֲקֹב בֶּן אַרְבָּעָה וּשְׁמוֹנִים שָׁנָה הָיָה וְלֹא רָאָה טִפַּת קֶרִי מִיָּמָיו, (איוב ה, כה): וְיָדַעְתָּ כִּי רַב זַרְעֶךָ וְצֶאֱצָאֶיךָ כְּעֵשֶׂב הַשָּׂדֶה, אָמַר רַבִּי יוּדָן לֹא נִפְטַר אָבִינוּ יַעֲקֹב מִן הָעוֹלָם עַד שֶׁרָאָה שִׁשִּׁים רִבּוֹא מִבְּנֵי בָנָיו, (איוב ה, כו): תָּבוֹא בְכֶלַח אֱלֵי קָבֶר כַּעֲלוֹת גָּדִישׁ בְּעִתּוֹ, רַבִּי יִצְחָק וְרַבָּנָן, רַבִּי יִצְחָק אָמַר תָּבוֹא לַח אֱלֵי קָבֶר. וְרַבָּנָן אָמְרֵי תָּבוֹא בְּכֹלָא אֱלֵי קָבֶר, מָלֵא שֶׁאֵינוֹ חָסֵר כְּלוּם, שֶׁנֶּאֱמַר: וַיָּבֹא יַעֲקֹב...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayeshev-5674-01-s07-01"
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s07-04",

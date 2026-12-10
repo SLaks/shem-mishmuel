@@ -252,7 +252,7 @@
             "text": "”"
           },
           {
-            "raw_pos": 247,
+            "raw_pos": 240,
             "replace_len": 0,
             "text": "“"
           },
@@ -280,6 +280,16 @@
             "raw_pos": 405,
             "replace_len": 1,
             "text": "."
+          },
+          {
+            "raw_pos": 422,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 440,
+            "replace_len": 0,
+            "text": "“"
           },
           {
             "raw_pos": 540,
@@ -1015,7 +1025,7 @@
             "text": "”"
           },
           {
-            "raw_pos": 993,
+            "raw_pos": 986,
             "replace_len": 0,
             "text": "“"
           },
@@ -1312,6 +1322,38 @@
           141
         ]
       ]
+    },
+    {
+      "citation_id": "cit-mem-vayeshev-5683-01-s03-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 422,
+        "char_end": 440,
+        "exact_text": "שמבקשים לישב בשלוה"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י על בראשית ל״ז:ב׳:א׳",
+      "sefaria_ref": "Rashi on Genesis 37:2:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_37.2.1",
+      "canonical_excerpt_he": "...שֶׁל יַעֲקֹב לֹא עָבַד אֵצֶל לָבָן אֶלָּא בְרָחֵל, וְשֶׁהָיָה זִיו אִיקוֹנִין שֶׁל יוֹסֵף דּוֹמֶה לוֹ, וְכָל מַה שֶּׁאֵרַע לְיַעֲקֹב אֵרַע לְיוֹסֵף: זֶה נִשְׂטַם וְזֶה נִשְׂטַם, זֶה אָחִיו מְבַקֵּשׁ לְהָרְגוֹ וְזֶה אֶחָיו מְבַקְּשִׁים לְהָרְגוֹ, וְכֵן הַרְבֵּה בִּבְ\"רַ. וְעוֹד נִדְרָשׁ בּוֹ וישב, בִּקֵּשׁ יַעֲקֹב לֵישֵׁב בְּשַׁלְוָה, קָפַץ עָלָיו רָגְזוֹ שֶׁל יוֹסֵף – צַדִּיקִים מְבַקְּשִׁים לֵישֵׁב בְּשַׁלְוָה, אָמַר הַקָּבָּ\"ה לֹא דַיָּן לַצַּדִּיקִים מַה שֶּׁמְּתֻקָּן לָהֶם לָעוֹלָם הַבָּא, אֶלָּא שֶׁמְּבַקְּשִׁים לֵישֵׁב בְּשַׁלְוָה בָּעוֹלָם הַזֶּה:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayeshev-5683-01-s03-01"
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s03-04",

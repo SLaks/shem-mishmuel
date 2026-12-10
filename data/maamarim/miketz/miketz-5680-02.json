@@ -185,6 +185,16 @@
             "text": "“"
           },
           {
+            "raw_pos": 40,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 55,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 199,
             "replace_len": 0,
             "text": "”"
@@ -267,6 +277,56 @@
               155
             ]
           ]
+        }
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-mem-miketz-5680-02-s01-01",
+          "sefaria_ref": "Rashi on Genesis 43:34:3",
+          "display_he": "רש\"י על בראשית מ״ג:ל״ד:ג׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-mem-miketz-5680-02-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 40,
+        "char_end": 55,
+        "exact_text": "אותו יום לא שתו"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י על בראשית מ״ג:ל״ד:ג׳",
+      "sefaria_ref": "Rashi on Genesis 43:34:3",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_43.34.3",
+      "canonical_excerpt_he": "וישכרו עמו. וּמִיּוֹם שֶׁמְּכָרוּהוּ לֹא שָׁתוּ יַיִן וְלֹא הוּא שָׁתָה יַיִן, וְאוֹתוֹ הַיּוֹם שָׁתוּ (בראשית רבה):",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-miketz-5680-02-s01-01"
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+      "chain_children": [
+        {
+          "citation_id": "cit-miketz-5680-02-01",
+          "sefaria_ref": "Genesis 43:34",
+          "display_he": "בראשית מ״ג:ל״ד",
+          "source_text_available": true,
+          "source_provider": "sefaria"
         }
       ]
     },

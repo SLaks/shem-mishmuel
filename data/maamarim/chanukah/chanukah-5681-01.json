@@ -664,6 +664,16 @@
             "text": "."
           },
           {
+            "raw_pos": 159,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 184,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 282,
             "replace_len": 1,
             "text": "."
@@ -902,7 +912,7 @@
             "text": "."
           },
           {
-            "raw_pos": 748,
+            "raw_pos": 769,
             "replace_len": 0,
             "text": "”"
           },
@@ -1790,6 +1800,13 @@
           188,
           227
         ]
+      ],
+      "extra_anchors": [
+        {
+          "char_start": 159,
+          "char_end": 184,
+          "exact_text": "וכשגברו מלכות בית חשמונאי"
+        }
       ]
     },
     {
@@ -2010,6 +2027,35 @@
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
+      "citation_id": "cit-cue-chanukah-5681-01-s06-072",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 232,
+        "char_end": 343,
+        "exact_text": "כמ\"ש מהר\"ל, אי אפשר שיהי' עבודה דומיא דעבודת המקדש, אלא נרות הרומזים לאור התורה שהתפשטה אז אפי' במקומות הנמוכין"
+      },
+      "category": "maharal",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "מהר\"ל, נר מצוה",
+      "sefaria_ref": "External:מהר\"ל, נר מצוה",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-chanukah-5681-01-s06-072",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-chanukah-5681-01-s06-072"
+      }
+    },
+    {
       "citation_id": "cit-chanukah-5681-01-s06-04",
       "seg_index": 6,
       "source_anchor": {
@@ -2045,35 +2091,6 @@
           85
         ]
       ]
-    },
-    {
-      "citation_id": "cit-cue-chanukah-5681-01-s06-072",
-      "seg_index": 6,
-      "source_anchor": {
-        "char_start": 232,
-        "char_end": 343,
-        "exact_text": "כמ\"ש מהר\"ל, אי אפשר שיהי' עבודה דומיא דעבודת המקדש, אלא נרות הרומזים לאור התורה שהתפשטה אז אפי' במקומות הנמוכין"
-      },
-      "category": "maharal",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "מהר\"ל, נר מצוה",
-      "sefaria_ref": "External:מהר\"ל, נר מצוה",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-chanukah-5681-01-s06-072",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
-      },
-      "verification": {
-        "status": "unconfirmed_marked_circle",
-        "method": "deterministic_ngram",
-        "confidence": 0.5,
-        "audit_id": "aud-cit-cue-chanukah-5681-01-s06-072"
-      }
     }
   ],
   "parallels": [

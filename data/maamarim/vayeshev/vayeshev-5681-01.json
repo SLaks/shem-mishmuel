@@ -389,14 +389,14 @@
       "editorial": {
         "punct_edits": [
           {
-            "raw_pos": 44,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
             "raw_pos": 50,
             "replace_len": 0,
             "text": ":"
+          },
+          {
+            "raw_pos": 51,
+            "replace_len": 0,
+            "text": "”"
           },
           {
             "raw_pos": 79,
@@ -716,7 +716,7 @@
             "text": "“"
           },
           {
-            "raw_pos": 864,
+            "raw_pos": 868,
             "replace_len": 0,
             "text": "”"
           },
@@ -846,6 +846,16 @@
             "raw_pos": 26,
             "replace_len": 0,
             "text": ":"
+          },
+          {
+            "raw_pos": 112,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 128,
+            "replace_len": 0,
+            "text": "“"
           },
           {
             "raw_pos": 174,
@@ -1432,7 +1442,7 @@
             "text": "."
           },
           {
-            "raw_pos": 355,
+            "raw_pos": 365,
             "replace_len": 0,
             "text": "”"
           },
@@ -2110,6 +2120,39 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-cue-vayeshev-5681-01-s02-153",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 103,
+        "char_end": 173,
+        "exact_text": "המדרש דכל ענין מכירת יוסף הי' תחבולה מהשי\"ת למען יתגלגל מזה גלות מצרים"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "מדרש תנחומא, וישב ד׳:ד׳",
+      "sefaria_ref": "Midrash Tanchuma, Vayeshev 4:4",
+      "sefaria_url": "https://www.sefaria.org/Midrash_Tanchuma,_Vayeshev_4.4",
+      "canonical_excerpt_he": "...נִכְתַּב עָלָיו אַרְבַּע אוֹנָאוֹת. פַּסִּים, פ' פּוֹטִיפַר, ס' סוֹחֲרִים, י' יִשְׁמְעֵאלִים, מ' מִדְיָנִים. בִּשְׁבִיל כְּתֹנֶת פַּסִּים גָּרַם לְכָל הַשְּׁבָטִים לֵירֵד לְמִצְרָיִם. וְאָמַר רַבִּי יוּדָן, הָיָה הַקָּדוֹשׁ בָּרוּךְ הוּא מְבַקֵּשׁ לְקַיֵּם גְּזֵרַת יָדֹעַ תֵּדַע, וְהֵבִיא עֲלִילָה לְכָל דְּבָרִים אֵלּוּ, כְּדֵי שֶׁיֶּאֱהַב יַעֲקֹב אֶת יוֹסֵף וְיִשְׂנְאוּהוּ אֶחָיו וְיִמְכְּרוּ אוֹתוֹ לַיִּשְׁמְעֵאלִים וְיוֹרִידוּהוּ לְמִצְרַיִם וְיִשְׁמַע יַעֲקֹב שֶׁיּוֹסֵף חַי בְּמִצְרַיִם וְיֵרֵד עִם הַשְּׁבָטִים וְיִשְׁתַּעְבְּדוּ שָׁם. הֱוֵי, וְיוֹסֵף הוּרַד מִצְרָיְמָה, אַל תִּקְרֵי הוּרַד אֶלָּא הוֹרִיד אֶת אָבִיו וְהַשְּׁבָטִים...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-cue-vayeshev-5681-01-s02-153"
+      },
+      "source_url": "https://www.sefaria.org/Midrash_Tanchuma,_Vayeshev_4.4",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Midrash Tanchuma -- Torat Emet",
+      "source_version_url": "http://www.toratemetfreeware.com/online/a_root.html"
     },
     {
       "citation_id": "cit-iv-vayeshev-5681-01-s02-01",
@@ -3045,6 +3088,56 @@
           439,
           478
         ]
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-mem-vayeshev-5681-01-s05-01",
+          "sefaria_ref": "Rashi on Bereshit Rabbah 84:17:6",
+          "display_he": "רש\"י על בראשית רבה פ״ד:י״ז:ו׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-mem-vayeshev-5681-01-s05-01",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 112,
+        "char_end": 128,
+        "exact_text": "שהוציא עלינו דבה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י על בראשית רבה פ״ד:י״ז:ו׳",
+      "sefaria_ref": "Rashi on Bereshit Rabbah 84:17:6",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Bereshit_Rabbah_84.17.6",
+      "canonical_excerpt_he": "כנען שחטא לא לעבד נתקלל אף זה שהוציא עלינו דבה נמכרנו לעבד:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayeshev-5681-01-s05-01"
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Midrash Rabbah, Vilna, 1878",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001987091/NLI",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5681-01-s05-01",
+          "sefaria_ref": "Bereshit Rabbah 84:17",
+          "display_he": "בראשית רבה פ״ד:י״ז",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
       ]
     },
     {
@@ -3207,6 +3300,54 @@
         [
           161,
           185
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-cue-vayeshev-5681-01-s10-154",
+      "seg_index": 10,
+      "source_anchor": {
+        "char_start": 90,
+        "char_end": 201,
+        "exact_text": "וברש\"י שהי' תמה מה חטאו ישראל יותר מכל אומה ולשון שיהיו נרדים בעבודת פרך אבל עכשיו אני רואה שהם ראויין לכך עכ\"ל"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י על שמות ב׳:י״ד:ד׳",
+      "sefaria_ref": "Rashi on Exodus 2:14:4",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Exodus_2.14.4",
+      "canonical_excerpt_he": "אכן נודע הדבר. כְּמַשְׁמָעוֹ. וּמִדְרָשׁוֹ, נוֹדַע לִי הַדָּבָר שֶׁהָיִיתִי תָּמֵהַּ עָלָיו, מֶה חָטְאוּ יִשְׂרָאֵל מִכָּל שִׁבְעִים אֻמּוֹת לִהְיוֹת נִרְדִּים בַּעֲבוֹדַת פֶּרֶךְ, אֲבָל רוֹאֶה אֲנִי שֶׁהֵם רְאוּיִים לְכָךְ (שמות רבה א'):",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בנוסח המקור כתוב מכל שבעים אומות ורואה אני ללא המילה עכשיו"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayeshev-5681-01-s10-154"
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-vayeshev-5681-01-s10-01",
+          "sefaria_ref": "Exodus 2:14",
+          "display_he": "שמות ב׳:י״ד",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
+      "quote_spans": [
+        [
+          64,
+          223
         ]
       ]
     },
@@ -3947,6 +4088,18 @@
           436,
           472
         ]
+      ],
+      "extra_anchors": [
+        {
+          "char_start": 756,
+          "char_end": 779,
+          "exact_text": "תולין עיניהם בבנות הארץ"
+        },
+        {
+          "char_start": 800,
+          "char_end": 819,
+          "exact_text": "מזלזלים בבני השפחות"
+        }
       ]
     },
     {
@@ -4426,87 +4579,6 @@
           378
         ]
       ]
-    },
-    {
-      "citation_id": "cit-cue-vayeshev-5681-01-s10-154",
-      "seg_index": 10,
-      "source_anchor": {
-        "char_start": 90,
-        "char_end": 201,
-        "exact_text": "וברש\"י שהי' תמה מה חטאו ישראל יותר מכל אומה ולשון שיהיו נרדים בעבודת פרך אבל עכשיו אני רואה שהם ראויין לכך עכ\"ל"
-      },
-      "category": "rishonim",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "רש\"י על שמות ב׳:י״ד:ד׳",
-      "sefaria_ref": "Rashi on Exodus 2:14:4",
-      "sefaria_url": "https://www.sefaria.org/Rashi_on_Exodus_2.14.4",
-      "canonical_excerpt_he": "אכן נודע הדבר. כְּמַשְׁמָעוֹ. וּמִדְרָשׁוֹ, נוֹדַע לִי הַדָּבָר שֶׁהָיִיתִי תָּמֵהַּ עָלָיו, מֶה חָטְאוּ יִשְׂרָאֵל מִכָּל שִׁבְעִים אֻמּוֹת לִהְיוֹת נִרְדִּים בַּעֲבוֹדַת פֶּרֶךְ, אֲבָל רוֹאֶה אֲנִי שֶׁהֵם רְאוּיִים לְכָךְ (שמות רבה א'):",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בנוסח המקור כתוב מכל שבעים אומות ורואה אני ללא המילה עכשיו"
-      },
-      "verification": {
-        "status": "verified_girsa_variant",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.9,
-        "audit_id": "aud-cit-cue-vayeshev-5681-01-s10-154"
-      },
-      "chain_children": [
-        {
-          "citation_id": "cit-vayeshev-5681-01-s10-01",
-          "sefaria_ref": "Exodus 2:14",
-          "display_he": "שמות ב׳:י״ד",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
-      "quote_spans": [
-        [
-          64,
-          223
-        ]
-      ]
-    },
-    {
-      "citation_id": "cit-cue-vayeshev-5681-01-s02-153",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 103,
-        "char_end": 173,
-        "exact_text": "המדרש דכל ענין מכירת יוסף הי' תחבולה מהשי\"ת למען יתגלגל מזה גלות מצרים"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "paraphrase",
-      "usage_role": "kushya_target",
-      "display_ref_he": "מדרש תנחומא, וישב ד׳:ד׳",
-      "sefaria_ref": "Midrash Tanchuma, Vayeshev 4:4",
-      "sefaria_url": "https://www.sefaria.org/Midrash_Tanchuma,_Vayeshev_4.4",
-      "canonical_excerpt_he": "...נִכְתַּב עָלָיו אַרְבַּע אוֹנָאוֹת. פַּסִּים, פ' פּוֹטִיפַר, ס' סוֹחֲרִים, י' יִשְׁמְעֵאלִים, מ' מִדְיָנִים. בִּשְׁבִיל כְּתֹנֶת פַּסִּים גָּרַם לְכָל הַשְּׁבָטִים לֵירֵד לְמִצְרָיִם. וְאָמַר רַבִּי יוּדָן, הָיָה הַקָּדוֹשׁ בָּרוּךְ הוּא מְבַקֵּשׁ לְקַיֵּם גְּזֵרַת יָדֹעַ תֵּדַע, וְהֵבִיא עֲלִילָה לְכָל דְּבָרִים אֵלּוּ, כְּדֵי שֶׁיֶּאֱהַב יַעֲקֹב אֶת יוֹסֵף וְיִשְׂנְאוּהוּ אֶחָיו וְיִמְכְּרוּ אוֹתוֹ לַיִּשְׁמְעֵאלִים וְיוֹרִידוּהוּ לְמִצְרַיִם וְיִשְׁמַע יַעֲקֹב שֶׁיּוֹסֵף חַי בְּמִצְרַיִם וְיֵרֵד עִם הַשְּׁבָטִים וְיִשְׁתַּעְבְּדוּ שָׁם. הֱוֵי, וְיוֹסֵף הוּרַד מִצְרָיְמָה, אַל תִּקְרֵי הוּרַד אֶלָּא הוֹרִיד אֶת אָבִיו וְהַשְּׁבָטִים...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-cue-vayeshev-5681-01-s02-153"
-      },
-      "source_url": "https://www.sefaria.org/Midrash_Tanchuma,_Vayeshev_4.4",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Midrash Tanchuma -- Torat Emet",
-      "source_version_url": "http://www.toratemetfreeware.com/online/a_root.html"
     }
   ],
   "parallels": [

@@ -190,7 +190,7 @@
             "text": "”"
           },
           {
-            "raw_pos": 105,
+            "raw_pos": 100,
             "replace_len": 0,
             "text": "“"
           },
@@ -220,7 +220,7 @@
             "text": "."
           },
           {
-            "raw_pos": 406,
+            "raw_pos": 412,
             "replace_len": 0,
             "text": "”"
           },
@@ -752,6 +752,16 @@
       ],
       "editorial": {
         "punct_edits": [
+          {
+            "raw_pos": 22,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 50,
+            "replace_len": 0,
+            "text": "“"
+          },
           {
             "raw_pos": 101,
             "replace_len": 0,
@@ -1875,34 +1885,28 @@
         "char_end": 385,
         "exact_text": "דן את יצרו וכופהו לשוב בתשובה"
       },
-      "category": "bavli",
+      "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "מגילה ט״ו ע״ב",
-      "sefaria_ref": "Megillah 15b:4",
-      "sefaria_url": "https://www.sefaria.org/Megillah_15b.4",
-      "canonical_excerpt_he": "״וּלְרוּחַ מִשְׁפָּט״ — זֶה הַדָּן אֶת יִצְרוֹ. ״וְלַיּוֹשֵׁב עַל הַמִּשְׁפָּט״ — זֶה הַדָּן דִּין אֱמֶת לַאֲמִתּוֹ. ״וְלִגְבוּרָה״ — זֶה הַמִּתְגַּבֵּר עַל יִצְרוֹ. ״מְשִׁיבֵי מִלְחָמָה״ — שֶׁנּוֹשְׂאִין וְנוֹתְנִין בְּמִלְחַמְתָּהּ שֶׁל תּוֹרָה. ״שָׁעְרָה״ — [אֵלּוּ תַּלְמִידֵי חֲכָמִים] שֶׁמַּשְׁכִּימִין וּמַעֲרִיבִין בְּבָתֵּי כְנֵסִיּוֹת וּבְבָתֵּי מִדְרָשׁוֹת.",
+      "display_ref_he": "ספר מצוות גדול (סמ\"ג), מצוות עשה פ״ג:א׳",
+      "sefaria_ref": "Sefer Mitzvot Gadol, Positive Commandments 83:1",
+      "sefaria_url": "https://www.sefaria.org/Sefer_Mitzvot_Gadol,_Positive_Commandments_83.1",
+      "canonical_excerpt_he": "...י״ד] ומי שמכרוהו ב״ד יש לו לרבו ליתן לו שפחה כנענית. [בדף ט״ו] וכופהו על זה כדי שיוליד לו ממנה עבדים והרי היא מותרת לו אליבא דרב שהלכה כמותו באיסורי [שם דף כ״א]. [שם] ואפי׳ היה כהן מותרת לו כל ימי עבודתו שנא׳ אם אדוניו יתן לו אשה וגו׳. [בדף י״ד וט״ו] והמוכר עצמו אסור בשפחה כנענית. ואף מכרוהו ב״ד אסור בשפחה כנענית עד שתהיה לו אשה ישראלית ובנים אבל אין לו אשה ובנים אין רבו מוסר לו שפחה כנענית שנא׳ אם בגפו יבא בגפו יצא כך דרשו רבותינו [שם דף כ׳] על פי הקבלה׳ [דף י״ד] המוכר עצמו אינו נרצע אבל מכרוהו ב״ד ועבד שש ולא רצה לצאת הרי הוא נרצע ועובד עד שנת היובל...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "verified_girsa_variant",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5672-06-s08-05"
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
-      "quote_spans": [
-        [
-          28,
-          61
-        ]
-      ]
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Munkatch, 1901",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002023637"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s08-07",

@@ -347,7 +347,7 @@
             "text": "“"
           },
           {
-            "raw_pos": 333,
+            "raw_pos": 338,
             "replace_len": 0,
             "text": "”"
           },
@@ -863,7 +863,16 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/terms",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ein_Yaakov,_Sotah_7.21"
+      "source_version_url": "https://www.sefaria.org/Ein_Yaakov,_Sotah_7.21",
+      "chain_children": [
+        {
+          "citation_id": "cit-mem-miketz-5673-04-s02-01",
+          "sefaria_ref": "Sotah 36b:10",
+          "display_he": "סוטה ל״ו ע״ב",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-miketz-5673-04-07",
@@ -902,6 +911,59 @@
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "William Davidson Edition - Vocalized Aramaic",
       "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+    },
+    {
+      "citation_id": "cit-mem-miketz-5673-04-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 113,
+        "char_end": 136,
+        "exact_text": "יהודה שקידש ש\"ש בפרהסיא"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "סוטה ל״ו ע״ב",
+      "sefaria_ref": "Sotah 36b:10",
+      "sefaria_url": "https://www.sefaria.org/Sotah_36b.10",
+      "canonical_excerpt_he": "אָמַר רַב חָנָא בַּר בִּיזְנָא אָמַר רַבִּי שִׁמְעוֹן חֲסִידָא: יוֹסֵף שֶׁקִּידֵּשׁ שֵׁם שָׁמַיִם בַּסֵּתֶר — הוֹסִיפוּ עָלָיו אוֹת אַחַת מִשְּׁמוֹ שֶׁל הַקָּדוֹשׁ בָּרוּךְ הוּא, יְהוּדָה שֶׁקִּידֵּשׁ שֵׁם שָׁמַיִם בְּפַרְהֶסְיָא — נִקְרָא כּוּלּוֹ עַל שְׁמוֹ שֶׁל הַקָּדוֹשׁ בָּרוּךְ הוּא.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-miketz-5673-04-s02-01"
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "extra_anchors": [
+        {
+          "char_start": 141,
+          "char_end": 167,
+          "exact_text": "ונקרא כולו על שמו של הקב\"ה"
+        },
+        {
+          "char_start": 391,
+          "char_end": 418,
+          "exact_text": "יהודה קידש ש\"ש בפרהסיא נקרא"
+        }
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-miketz-5673-04-06",
+          "sefaria_ref": "Ein Yaakov, Sotah 7:21",
+          "display_he": "עין יעקב, סוטה ל״ו ב ז׳:כ״א",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-miketz-5673-04-10",
@@ -1244,6 +1306,38 @@
           432
         ]
       ]
+    },
+    {
+      "citation_id": "cit-mem-miketz-5673-04-s05-01",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 20,
+        "char_end": 53,
+        "exact_text": "תסיבנה אלומותיכם ותשתחוין לאלומתי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ז:ז׳",
+      "sefaria_ref": "Genesis 37:7",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.7",
+      "canonical_excerpt_he": "וְ֠הִנֵּ֠ה אֲנַ֜חְנוּ מְאַלְּמִ֤ים אֲלֻמִּים֙ בְּת֣וֹךְ הַשָּׂדֶ֔ה וְהִנֵּ֛ה קָ֥מָה אֲלֻמָּתִ֖י וְגַם־נִצָּ֑בָה וְהִנֵּ֤ה תְסֻבֶּ֙ינָה֙ אֲלֻמֹּ֣תֵיכֶ֔ם וַתִּֽשְׁתַּחֲוֶ֖יןָ לַאֲלֻמָּתִֽי׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-miketz-5673-04-s05-01"
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-miketz-5673-04-01",

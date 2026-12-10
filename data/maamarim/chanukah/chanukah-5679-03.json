@@ -346,7 +346,7 @@
             "text": "”"
           },
           {
-            "raw_pos": 37,
+            "raw_pos": 31,
             "replace_len": 0,
             "text": "“"
           },
@@ -742,7 +742,7 @@
             "text": "”"
           },
           {
-            "raw_pos": 172,
+            "raw_pos": 166,
             "replace_len": 0,
             "text": "“"
           },
@@ -1151,6 +1151,39 @@
       ]
     },
     {
+      "citation_id": "cit-cue-chanukah-5679-03-s02-052",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 185,
+        "char_end": 194,
+        "exact_text": "כברש\"י שם"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "רש\"י על במדבר כ״ט:י״ח:א׳",
+      "sefaria_ref": "Rashi on Numbers 29:18:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Numbers_29.18.1",
+      "canonical_excerpt_he": "ומנחתם ונסכיהם לפרים. פָּרֵי הֶחָג שִׁבְעִים הֵם כְּנֶגֶד שִׁבְעִים אֻמּוֹת, וּמִתְמַעֲטִים וְהוֹלְכִים, סִימָן כְּלָיָה הִיא לָהֶם, וּבִימֵי הַמִּקְדָּשׁ הָיוּ מְגִנִּים עֲלֵיהֶם מִן הַיִּסּוּרִין (סוכה נ\"ה):",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-cue-chanukah-5679-03-s02-052"
+      },
+      "source_url": "https://www.sefaria.org/Rashi_on_Numbers_29.18.1",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann -- corrected vocalization",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+    },
+    {
       "citation_id": "cit-chanukah-5679-03-s02-04",
       "seg_index": 2,
       "source_anchor": {
@@ -1512,38 +1545,28 @@
         "char_end": 491,
         "exact_text": "ומפורש ביחזקאל הקרבנות והפרשת תרומות ומעשרות"
       },
-      "category": "tanach",
+      "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "יחזקאל מ״ה:י״ג–י״ז",
-      "sefaria_ref": "Ezekiel 45:13-17",
-      "sefaria_url": "https://www.sefaria.org/Ezekiel_45.13",
-      "canonical_excerpt_he": "זֹ֥את הַתְּרוּמָ֖ה אֲשֶׁ֣ר תָּרִ֑ימוּ שִׁשִּׁ֤ית הָאֵיפָה֙ מֵחֹ֣מֶר הַחִטִּ֔ים וְשִׁשִּׁיתֶם֙ הָאֵיפָ֔ה מֵחֹ֖מֶר הַשְּׂעֹרִֽים׃ וְחֹ֨ק הַשֶּׁ֜מֶן הַבַּ֣ת הַשֶּׁ֗מֶן מַעְשַׂ֤ר הַבַּת֙ מִן־הַכֹּ֔ר עֲשֶׂ֥רֶת הַבַּתִּ֖ים חֹ֑מֶר כִּֽי־עֲשֶׂ֥רֶת הַבַּתִּ֖ים חֹֽמֶר׃ וְשֶׂה־אַחַ֨ת מִן־הַצֹּ֤אן מִן־הַמָּאתַ֙יִם֙ מִמַּשְׁקֵ֣ה יִשְׂרָאֵ֔ל לְמִנְחָ֖ה וּלְעוֹלָ֣ה וְלִשְׁלָמִ֑ים לְכַפֵּ֣ר עֲלֵיהֶ֔ם נְאֻ֖ם אֲדֹנָ֥י יֱהֹוִֽה׃ {פ} כֹּ֚ל הָעָ֣ם הָאָ֔רֶץ יִהְי֖וּ אֶל־הַתְּרוּמָ֣ה הַזֹּ֑את לַנָּשִׂ֖יא בְּיִשְׂרָאֵֽל׃ וְעַֽל־הַנָּשִׂ֣יא יִֽהְיֶ֗ה הָעוֹל֣וֹת וְהַמִּנְחָה֮...",
+      "display_ref_he": "מאירי על פסחים ז׳ ע״ב:ב׳",
+      "sefaria_ref": "Meiri on Pesachim 7b:2",
+      "sefaria_url": "https://www.sefaria.org/Meiri_on_Pesachim_7b.2",
+      "canonical_excerpt_he": "...חנוכה אלא שמתרצים שמאחר שצריך ליתן שמן שיעור שתכלה רגל מן השוק הרי הוא כאין עשייתה גמר מלאכתה ואין זה מתישב שהרי ההדלקה הוא המצוה ואם כבתה אין זקוק לה ואף שופר היה ראוי לדבריהם לברך בעל ואם מפני שהיא נמשכת אחר סדר הברכות הרי אותן שעל סדר ברכות אינן טעונות ברכת שופר כלל ואותן שמיושב מיהא עשייתן גמר מלאכתן וכן קשה לדבריהם קריאת ההלל ואם קריאתו המשך אף מגילה כן וכן תרומות ומעשרות נאמר בתוספתא של ברכות שהם בלמ\"ד ותפלה של ראש למי שסח נעשית בעל והיה ראוי לפי כלל זה בלמ\"ד וכן של זבח ושל פסח מפורש בתוספתא שהם בלמ\"ד וכן במילת גרים ועבדים מפורש במסכת שבת שהיא...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "verified_girsa_variant",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5679-03-s05-02"
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "quote_spans": [
-        [
-          0,
-          37
-        ],
-        [
-          330,
-          387
-        ]
-      ]
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Meiri_on_Pesachim_7b.2"
     },
     {
       "citation_id": "cit-chanukah-5679-03-s05-03",
@@ -1923,39 +1946,6 @@
           "source_provider": "sefaria"
         }
       ]
-    },
-    {
-      "citation_id": "cit-cue-chanukah-5679-03-s02-052",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 185,
-        "char_end": 194,
-        "exact_text": "כברש\"י שם"
-      },
-      "category": "rishonim",
-      "citation_mode": "paraphrase",
-      "usage_role": "kushya_target",
-      "display_ref_he": "רש\"י על במדבר כ״ט:י״ח:א׳",
-      "sefaria_ref": "Rashi on Numbers 29:18:1",
-      "sefaria_url": "https://www.sefaria.org/Rashi_on_Numbers_29.18.1",
-      "canonical_excerpt_he": "ומנחתם ונסכיהם לפרים. פָּרֵי הֶחָג שִׁבְעִים הֵם כְּנֶגֶד שִׁבְעִים אֻמּוֹת, וּמִתְמַעֲטִים וְהוֹלְכִים, סִימָן כְּלָיָה הִיא לָהֶם, וּבִימֵי הַמִּקְדָּשׁ הָיוּ מְגִנִּים עֲלֵיהֶם מִן הַיִּסּוּרִין (סוכה נ\"ה):",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-cue-chanukah-5679-03-s02-052"
-      },
-      "source_url": "https://www.sefaria.org/Rashi_on_Numbers_29.18.1",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann -- corrected vocalization",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
     }
   ],
   "parallels": [

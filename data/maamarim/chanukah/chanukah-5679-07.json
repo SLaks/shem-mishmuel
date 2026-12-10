@@ -248,7 +248,7 @@
             "text": "."
           },
           {
-            "raw_pos": 593,
+            "raw_pos": 605,
             "replace_len": 0,
             "text": "”"
           },
@@ -271,6 +271,16 @@
             "raw_pos": 742,
             "replace_len": 1,
             "text": "."
+          },
+          {
+            "raw_pos": 755,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 779,
+            "replace_len": 0,
+            "text": "“"
           },
           {
             "raw_pos": 953,
@@ -1085,6 +1095,38 @@
       ]
     },
     {
+      "citation_id": "cit-mem-chanukah-5679-07-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 755,
+        "char_end": 779,
+        "exact_text": "מלכות בית חשמונאי ונצחום"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שבת כ״א ע״ב",
+      "sefaria_ref": "Shabbat 21b:10",
+      "sefaria_url": "https://www.sefaria.org/Shabbat_21b.10",
+      "canonical_excerpt_he": "...חֲנוּכָּה? דְּתָנוּ רַבָּנַן: בְּכ״ה בְּכִסְלֵיו יוֹמֵי דַחֲנוּכָּה תְּמָנְיָא אִינּוּן דְּלָא לְמִסְפַּד בְּהוֹן וּדְלָא לְהִתְעַנּוֹת בְּהוֹן. שֶׁכְּשֶׁנִּכְנְסוּ יְוָוֽנִים לַהֵיכָל טִמְּאוּ כׇּל הַשְּׁמָנִים שֶׁבַּהֵיכָל. וּכְשֶׁגָּבְרָה מַלְכוּת בֵּית חַשְׁמוֹנַאי וְנִצְּחוּם, בָּדְקוּ וְלֹא מָצְאוּ אֶלָּא פַּךְ אֶחָד שֶׁל שֶׁמֶן שֶׁהָיָה מוּנָּח בְּחוֹתָמוֹ שֶׁל כֹּהֵן גָּדוֹל, וְלֹא הָיָה בּוֹ אֶלָּא לְהַדְלִיק יוֹם אֶחָד. נַעֲשָׂה בּוֹ נֵס וְהִדְלִיקוּ מִמֶּנּוּ שְׁמוֹנָה יָמִים. לְשָׁנָה אַחֶרֶת קְבָעוּם וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-chanukah-5679-07-s02-01"
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org"
+    },
+    {
       "citation_id": "cit-chanukah-5679-07-s02-07",
       "seg_index": 2,
       "source_anchor": {
@@ -1262,6 +1304,68 @@
           157
         ]
       ]
+    },
+    {
+      "citation_id": "cit-cue-chanukah-5679-07-s03-057",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 459,
+        "char_end": 481,
+        "exact_text": "בזוה\"ק דראי' היא בחכמה"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש",
+      "sefaria_ref": "External:זוהר הקדוש",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-chanukah-5679-07-s03-057",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-chanukah-5679-07-s03-057"
+      }
+    },
+    {
+      "citation_id": "cit-cue-chanukah-5679-07-s04-058",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 65,
+        "char_end": 93,
+        "exact_text": "שבזוה\"ק שאין מועיל להם תשובה"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "הזוהר הקדוש - זוהר חדש (קטע תנ״ז)",
+      "sefaria_ref": "Otzaria:הזוהר הקדוש - זוהר חדש (קטע תנ״ז)",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "...הַשַּׁבָּת, וְשׁוֹקְטִין וְנוֹחִין. דְּאָמַר רַב הוּנָּא, אֵין לְךָ רָשָׁע מִיִּשְׂרָאֵל שֶׁאֵין לוֹ מַעֲשִׂים טוֹבִים, דְּמַעַלְיָיא לְהוֹ לְעָלְמָא דְאָתֵי. וְאֵימָתַי מַעַלְיָיא לְהוֹ. בְּיוֹם הַשַּׁבָּת. לִהְיוֹת כֻּלָּם מוּכְתָּרִים בְּכֶתֶר שַׁבָּת. אָמַר רִבִּי יוֹסֵי, וְכִי הָרְשָׁעִים שֶׁחִלְּלוּ שַׁבָּת בְּפַרְהֶסְיָא, יֵשׁ לָהֶם מַעֲלָה בְּכֶתֶר שַׁבָּת. אָמַר לֵיהּ, אֵין. דְּהָא תְּנַן, (שמות טז) וַיְהִי בַּיּוֹם הַשִּׁשִּׁי לָקְטוּ לֶחֶם מִשְׁנֶה לְכָךְ נִדּוֹנִים הָרְשָׁעִים בַּיּוֹם הַשִּׁשִּׁי מִשְׁנֶה, לְהַרְוִיחַ לָהֶם בְּיוֹם...",
+      "source_text_available": true,
+      "source_provider": "otzaria",
+      "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OraytaToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%A7%D7%91%D7%9C%D7%94/%D7%96%D7%95%D7%94%D7%A8/%D7%94%D7%96%D7%95%D7%94%D7%A8%20%D7%94%D7%A7%D7%93%D7%95%D7%A9%20-%20%D7%96%D7%95%D7%94%D7%A8%20%D7%97%D7%93%D7%A9.txt",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.86,
+        "audit_id": "aud-cit-cue-chanukah-5679-07-s04-058"
+      },
+      "source_license": "Otzaria Open Library (Source Licenses / CC BY-NC-SA 4.0)",
+      "source_license_url": "https://github.com/Otzaria/otzaria-library",
+      "source_version_title": "Otzaria Open Jewish Library",
+      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OraytaToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%A7%D7%91%D7%9C%D7%94/%D7%96%D7%95%D7%94%D7%A8/%D7%94%D7%96%D7%95%D7%94%D7%A8%20%D7%94%D7%A7%D7%93%D7%95%D7%A9%20-%20%D7%96%D7%95%D7%94%D7%A8%20%D7%97%D7%93%D7%A9.txt"
     },
     {
       "citation_id": "cit-chanukah-5679-07-s04-02",
@@ -1613,68 +1717,6 @@
           112
         ]
       ]
-    },
-    {
-      "citation_id": "cit-cue-chanukah-5679-07-s03-057",
-      "seg_index": 3,
-      "source_anchor": {
-        "char_start": 459,
-        "char_end": 481,
-        "exact_text": "בזוה\"ק דראי' היא בחכמה"
-      },
-      "category": "zohar_kabbalah",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "זוהר הקדוש",
-      "sefaria_ref": "External:זוהר הקדוש",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-chanukah-5679-07-s03-057",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
-      },
-      "verification": {
-        "status": "unconfirmed_marked_circle",
-        "method": "deterministic_ngram",
-        "confidence": 0.5,
-        "audit_id": "aud-cit-cue-chanukah-5679-07-s03-057"
-      }
-    },
-    {
-      "citation_id": "cit-cue-chanukah-5679-07-s04-058",
-      "seg_index": 4,
-      "source_anchor": {
-        "char_start": 65,
-        "char_end": 93,
-        "exact_text": "שבזוה\"ק שאין מועיל להם תשובה"
-      },
-      "category": "zohar_kabbalah",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "הזוהר הקדוש - זוהר חדש (קטע תנ״ז)",
-      "sefaria_ref": "Otzaria:הזוהר הקדוש - זוהר חדש (קטע תנ״ז)",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "...הַשַּׁבָּת, וְשׁוֹקְטִין וְנוֹחִין. דְּאָמַר רַב הוּנָּא, אֵין לְךָ רָשָׁע מִיִּשְׂרָאֵל שֶׁאֵין לוֹ מַעֲשִׂים טוֹבִים, דְּמַעַלְיָיא לְהוֹ לְעָלְמָא דְאָתֵי. וְאֵימָתַי מַעַלְיָיא לְהוֹ. בְּיוֹם הַשַּׁבָּת. לִהְיוֹת כֻּלָּם מוּכְתָּרִים בְּכֶתֶר שַׁבָּת. אָמַר רִבִּי יוֹסֵי, וְכִי הָרְשָׁעִים שֶׁחִלְּלוּ שַׁבָּת בְּפַרְהֶסְיָא, יֵשׁ לָהֶם מַעֲלָה בְּכֶתֶר שַׁבָּת. אָמַר לֵיהּ, אֵין. דְּהָא תְּנַן, (שמות טז) וַיְהִי בַּיּוֹם הַשִּׁשִּׁי לָקְטוּ לֶחֶם מִשְׁנֶה לְכָךְ נִדּוֹנִים הָרְשָׁעִים בַּיּוֹם הַשִּׁשִּׁי מִשְׁנֶה, לְהַרְוִיחַ לָהֶם בְּיוֹם...",
-      "source_text_available": true,
-      "source_provider": "otzaria",
-      "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OraytaToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%A7%D7%91%D7%9C%D7%94/%D7%96%D7%95%D7%94%D7%A8/%D7%94%D7%96%D7%95%D7%94%D7%A8%20%D7%94%D7%A7%D7%93%D7%95%D7%A9%20-%20%D7%96%D7%95%D7%94%D7%A8%20%D7%97%D7%93%D7%A9.txt",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.86,
-        "audit_id": "aud-cit-cue-chanukah-5679-07-s04-058"
-      },
-      "source_license": "Otzaria Open Library (Source Licenses / CC BY-NC-SA 4.0)",
-      "source_license_url": "https://github.com/Otzaria/otzaria-library",
-      "source_version_title": "Otzaria Open Jewish Library",
-      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OraytaToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%A7%D7%91%D7%9C%D7%94/%D7%96%D7%95%D7%94%D7%A8/%D7%94%D7%96%D7%95%D7%94%D7%A8%20%D7%94%D7%A7%D7%93%D7%95%D7%A9%20-%20%D7%96%D7%95%D7%94%D7%A8%20%D7%97%D7%93%D7%A9.txt"
     }
   ],
   "parallels": [

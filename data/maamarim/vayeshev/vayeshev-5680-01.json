@@ -300,14 +300,14 @@
       "editorial": {
         "punct_edits": [
           {
-            "raw_pos": 54,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
             "raw_pos": 64,
             "replace_len": 0,
             "text": ":"
+          },
+          {
+            "raw_pos": 65,
+            "replace_len": 0,
+            "text": "”"
           },
           {
             "raw_pos": 93,
@@ -501,6 +501,16 @@
             "text": "."
           },
           {
+            "raw_pos": 384,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 401,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 444,
             "replace_len": 1,
             "text": "."
@@ -658,7 +668,7 @@
             "text": "”"
           },
           {
-            "raw_pos": 326,
+            "raw_pos": 322,
             "replace_len": 0,
             "text": "“"
           },
@@ -1463,9 +1473,29 @@
       "editorial": {
         "punct_edits": [
           {
+            "raw_pos": 116,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 133,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 133,
             "replace_len": 1,
             "text": "."
+          },
+          {
+            "raw_pos": 177,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 199,
+            "replace_len": 0,
+            "text": "“"
           },
           {
             "raw_pos": 324,
@@ -1493,7 +1523,7 @@
             "text": "."
           },
           {
-            "raw_pos": 530,
+            "raw_pos": 533,
             "replace_len": 0,
             "text": "”"
           },
@@ -1528,7 +1558,7 @@
             "text": "."
           },
           {
-            "raw_pos": 821,
+            "raw_pos": 824,
             "replace_len": 0,
             "text": "”"
           },
@@ -1543,12 +1573,22 @@
             "text": "."
           },
           {
+            "raw_pos": 975,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1001,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 1130,
             "replace_len": 0,
             "text": "”"
           },
           {
-            "raw_pos": 1169,
+            "raw_pos": 1165,
             "replace_len": 0,
             "text": "“"
           },
@@ -2581,6 +2621,38 @@
           43
         ]
       ]
+    },
+    {
+      "citation_id": "cit-mem-vayeshev-5680-01-s04-01",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 384,
+        "char_end": 401,
+        "exact_text": "ויפוזו זרועי ידיו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית מ״ט:כ״ד",
+      "sefaria_ref": "Genesis 49:24",
+      "sefaria_url": "https://www.sefaria.org/Genesis_49.24",
+      "canonical_excerpt_he": "וַתֵּ֤שֶׁב בְּאֵיתָן֙ קַשְׁתּ֔וֹ וַיָּפֹ֖זּוּ זְרֹעֵ֣י יָדָ֑יו מִידֵי֙ אֲבִ֣יר יַעֲקֹ֔ב מִשָּׁ֥ם רֹעֶ֖ה אֶ֥בֶן יִשְׂרָאֵֽל׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayeshev-5680-01-s04-01"
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s05-01",
@@ -3657,6 +3729,45 @@
       }
     },
     {
+      "citation_id": "cit-mem-vayeshev-5680-01-s10-01",
+      "seg_index": 10,
+      "source_anchor": {
+        "char_start": 116,
+        "char_end": 133,
+        "exact_text": "כולל כל חלקי האדם"
+      },
+      "category": "maharal",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "נצח ישראל ד׳:ו׳",
+      "sefaria_ref": "Netzach Yisrael 4:6",
+      "sefaria_url": "https://www.sefaria.org/Netzach_Yisrael_4.6",
+      "canonical_excerpt_he": "...אבל מקדש שני, שלא היה כל כך במעלה, לא היה בית המקדש שני דומה לאדם שהוא שלם מצד כל כוחותיו, רק שהוא דומה לאדם שיש בו הנפש, לא במה שיש לו הכוחות המחולקים וכל אחד הוא במעלתו ובשלימותו, רק מצד שיש לו הנפש. ומפני זה, כמו שחרב מקדש ראשון על ידי ג' אלו חטאים המטמאים ג' כוחות שבאדם, כך חרב בית המקדש שני על ידי שנאת חנם. כי הנפש הפך לו שנאת חנם, כי הנפש היא אחת כמו שאמרנו, והוא מקשר וכולל הכוחות כולם. כי כוחות הנפש הם הרבה מאד, וכח הנפש כוללת כלם, וזהו עצם הנפש שהוא כולל כל חלקי נפש אשר הם מחולקים. ולפיכך שנאת חנם, אשר הוא החילוק והפירוד, הוא הפך עצם הנפש, אשר...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayeshev-5680-01-s10-01"
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Netzach Yisrael, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 1997",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001741131/NLI",
+      "extra_anchors": [
+        {
+          "char_start": 177,
+          "char_end": 199,
+          "exact_text": "שהוא כולל כל חלקי האדם"
+        }
+      ]
+    },
+    {
       "citation_id": "cit-vayeshev-5680-01-s10-03",
       "seg_index": 10,
       "source_anchor": {
@@ -3848,6 +3959,38 @@
           135
         ]
       ]
+    },
+    {
+      "citation_id": "cit-mem-vayeshev-5680-01-s10-02",
+      "seg_index": 10,
+      "source_anchor": {
+        "char_start": 975,
+        "char_end": 1001,
+        "exact_text": "שהביא את דבתם רעה אל אביהם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "בראשית ל״ז:ב׳",
+      "sefaria_ref": "Genesis 37:2",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.2",
+      "canonical_excerpt_he": "אֵ֣לֶּה ׀ תֹּלְד֣וֹת יַעֲקֹ֗ב יוֹסֵ֞ף בֶּן־שְׁבַֽע־עֶשְׂרֵ֤ה שָׁנָה֙ הָיָ֨ה רֹעֶ֤ה אֶת־אֶחָיו֙ בַּצֹּ֔אן וְה֣וּא נַ֗עַר אֶת־בְּנֵ֥י בִלְהָ֛ה וְאֶת־בְּנֵ֥י זִלְפָּ֖ה נְשֵׁ֣י אָבִ֑יו וַיָּבֵ֥א יוֹסֵ֛ף אֶת־דִּבָּתָ֥ם רָעָ֖ה אֶל־אֲבִיהֶֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayeshev-5680-01-s10-02"
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s10-09",
