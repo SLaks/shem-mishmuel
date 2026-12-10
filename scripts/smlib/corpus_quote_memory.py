@@ -1,0 +1,348 @@
+"""Auto-Mined Corpus Citation Memory (`scripts/smlib/corpus_quote_memory.py`).
+
+Pure Python stdlib. Mines all assembled Maamar shards (`data/maamarim/**/*.json`)
+for verified_exact direct quotes (plus promoted `AdaptiveLearningStore` entries
+under `core_citation.learned_quote_witnesses`) whose distinctive normalized token
+ngrams resolve unambiguously (`0` conflicting refs) to one canonical `sefaria_ref`.
+
+Replaces hardcoded single-quote tuples in `citation_chain_builder.py` and
+regenerates `local_db/corpus_quote_memory.json` automatically during corpus commits.
+"""
+
+from __future__ import annotations
+
+import argparse
+from collections import defaultdict
+from contextlib import nullcontext
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+import re
+import sqlite3
+import sys
+from typing import Any
+
+if __package__ in (None, ""):
+    _SCRIPTS_DIR = Path(__file__).resolve().parents[1]
+    if str(_SCRIPTS_DIR) not in sys.path:
+        sys.path.insert(0, str(_SCRIPTS_DIR))
+    from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore
+    from smlib.hebrew_norm import (
+        STOPWORDS_HE,
+        expand_search_abbreviations,
+        norm_search_text,
+        skeleton_word_clean,
+        strip_proclitics,
+    )
+    from smlib.io import atomic_write_json, open_sqlite
+    from smlib.logging_utils import get_logger
+else:
+    from .adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore
+    from .hebrew_norm import (
+        STOPWORDS_HE,
+        expand_search_abbreviations,
+        norm_search_text,
+        skeleton_word_clean,
+        strip_proclitics,
+    )
+    from .io import atomic_write_json, open_sqlite
+    from .logging_utils import get_logger
+
+__all__ = [
+    "DEFAULT_MEMORY_PATH",
+    "build_corpus_quote_memory",
+    "load_corpus_quote_memory",
+    "find_memory_quote_matches",
+]
+
+ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_SHARDS_DIR = ROOT / "data" / "maamarim"
+DEFAULT_MEMORY_PATH = ROOT / "local_db" / "corpus_quote_memory.json"
+DEFAULT_SQLITE_PATH = ROOT / "local_db" / "sefaria.sqlite"
+SCHEMA_VERSION = "1.0.0"
+
+log = get_logger("smlib.corpus_quote_memory")
+
+_WS_TOK_RE = re.compile(r"\S+")
+
+
+def _content_stem(word: str) -> str:
+    """Reduce one Hebrew word to a proclitic-stripped vav/yod skeleton."""
+    norm = norm_search_text(expand_search_abbreviations(word))
+    if not norm:
+        return ""
+    w = norm.split()[0]
+    st = strip_proclitics(w, max_strip=2, min_stem_len=3)
+    return skeleton_word_clean(st) or st
+
+
+def _tokenize_with_spans(text: str) -> list[tuple[int, int, str, str]]:
+    """Return `[(char_start, char_end, raw_tok, content_stem_or_empty), ...]`."""
+    out: list[tuple[int, int, str, str]] = []
+    for m in _WS_TOK_RE.finditer(text or ""):
+        raw = m.group(0)
+        norm = norm_search_text(expand_search_abbreviations(raw))
+        if not norm or norm in STOPWORDS_HE:
+            out.append((m.start(), m.end(), raw, ""))
+            continue
+        w = norm.split()[0]
+        if len(w) < 3:
+            out.append((m.start(), m.end(), raw, ""))
+            continue
+        stem = _content_stem(w)
+        out.append((m.start(), m.end(), raw, stem))
+    return out
+
+
+def _stem_equiv(a: str, b: str) -> bool:
+    if a == b:
+        return True
+    # Allow shared 3+ char verbal root (e.g. תבעל vs היבעל -> בעל)
+    for x in (a, b):
+        if len(x) >= 4 and x[0] in ("ת", "א", "מ", "י", "ה", "נ"):
+            root = x[1:]
+            other = b if x == a else a
+            if len(root) >= 3 and (other == root or other.endswith(root)):
+                return True
+    return False
+
+
+def _sqlite_rare_df(sqlite_cur: sqlite3.Cursor | None, stem: str, cache: dict[str, int]) -> int:
+    if sqlite_cur is None or not stem or len(stem) < 3:
+        return 9999
+    if stem in cache:
+        return cache[stem]
+    try:
+        rows = sqlite_cur.execute(
+            "SELECT 1 FROM segments_fts WHERE he_consonants MATCH ? LIMIT 60",
+            (f'"{stem}"',),
+        ).fetchall()
+        df = len(rows)
+    except sqlite3.Error:
+        df = 9999
+    cache[stem] = df
+    return df
+
+
+def build_corpus_quote_memory(
+    *,
+    shards_dir: Path = DEFAULT_SHARDS_DIR,
+    shard_docs: dict[str, dict[str, Any]] | None = None,
+    sqlite_path: Path | None = DEFAULT_SQLITE_PATH,
+    sqlite_cur: sqlite3.Cursor | None = None,
+    learning_path: Path | None = DEFAULT_LEARNING_PATH,
+    out_path: Path | None = DEFAULT_MEMORY_PATH,
+    write: bool = True,
+) -> dict[str, Any]:
+    """Mine unambiguous verified direct-quote phrases across all shards into a compact JSON index."""
+    docs: dict[str, dict[str, Any]] = {}
+    if shard_docs is not None:
+        docs = {str(k): dict(v) for k, v in shard_docs.items()}
+    elif shards_dir.exists():
+        for sp in sorted(shards_dir.rglob("*.json")):
+            try:
+                doc = json.loads(sp.read_text(encoding="utf-8"))
+                mid = str(doc.get("maamar_id") or sp.stem)
+                docs[mid] = doc
+            except Exception as exc:
+                log.debug("Skipping unreadable shard %s: %s", sp, exc)
+
+    # Map signature tuple -> {sefaria_ref: {"mids": set, "roles": list, "sample": str}}
+    sig_stats: dict[tuple[str, ...], dict[str, dict[str, Any]]] = defaultdict(dict)
+    for mid, doc in sorted(docs.items()):
+        for cit in doc.get("citations") or []:
+            ver = cit.get("verification") or {}
+            if ver.get("status") != "verified_exact":
+                continue
+            if cit.get("source_provider", "sefaria") != "sefaria" or not cit.get("source_text_available", True):
+                continue
+            if cit.get("citation_mode") != "direct_quote":
+                continue
+            sref = str(cit.get("sefaria_ref") or "").strip()
+            if not sref:
+                continue
+            role = str(cit.get("usage_role") or "proof_text")
+            for anc in [cit.get("source_anchor")] + list(cit.get("extra_anchors") or []):
+                if not isinstance(anc, dict):
+                    continue
+                ex = str(anc.get("exact_text") or "").strip()
+                if not ex:
+                    continue
+                toks = [st for _, _, _, st in _tokenize_with_spans(ex) if st]
+                if len(toks) < 2:
+                    continue
+                # Extract 2..4 word contiguous content windows capped to avoid bloat
+                for n in (3, 4):
+                    for i in range(max(0, len(toks) - n + 1)):
+                        sig = tuple(toks[i : i + n])
+                        if len(set(sig)) < 2:
+                            continue
+                        rec = sig_stats[sig].setdefault(sref, {"mids": set(), "roles": [], "sample": ex[:160]})
+                        rec["mids"].add(mid)
+                        rec["roles"].append(role)
+                if len(toks) == 2 and len(set(toks)) == 2:
+                    sig2 = tuple(toks)
+                    rec2 = sig_stats[sig2].setdefault(sref, {"mids": set(), "roles": [], "sample": ex[:160]})
+                    rec2["mids"].add(mid)
+                    rec2["roles"].append(role)
+
+    df_cache: dict[str, int] = {}
+    entries: list[dict[str, Any]] = []
+    seen_sigs: set[tuple[str, ...]] = set()
+    use_own_db = sqlite_cur is None and sqlite_path is not None and sqlite_path.exists()
+    db_ctx = open_sqlite(sqlite_path, readonly=True) if use_own_db and sqlite_path is not None else nullcontext(None)
+    with db_ctx as own_conn:
+        cur = sqlite_cur if sqlite_cur is not None else (own_conn.cursor() if own_conn is not None else None)
+        for sig, by_ref in sorted(sig_stats.items(), key=lambda kv: (-len(kv[0]), kv[0])):
+            if len(by_ref) != 1:
+                continue  # Conflicting refs across corpus -> skip
+            sref, info = next(iter(by_ref.items()))
+            mid_cnt = len(info["mids"])
+            min_df = min((_sqlite_rare_df(cur, st, df_cache) for st in sig), default=9999)
+            # Keep if repeated across >= 2 maamarim OR (rare lexical token df < 40 and >= 3 content words or 2 rare)
+            qualifies = False
+            if len(sig) >= 3 and (mid_cnt >= 2 or min_df < 40):
+                qualifies = True
+            elif len(sig) == 2 and min_df < 30 and mid_cnt >= 2:
+                qualifies = True
+            if not qualifies:
+                continue
+            # Prefer shortest 3-word signature over longer 4-word extensions if same ref already covered
+            if len(sig) == 4 and (sig[:3] in seen_sigs or sig[1:] in seen_sigs):
+                continue
+            seen_sigs.add(sig)
+            top_role = max(set(info["roles"]), key=info["roles"].count)
+            entries.append(
+                {
+                    "stems": list(sig),
+                    "sefaria_ref": sref,
+                    "default_role": top_role,
+                    "distinct_maamarim": mid_cnt,
+                    "min_sqlite_df": min_df if min_df < 9999 else None,
+                    "sample_he": info["sample"],
+                }
+            )
+
+    # Merge promoted entries from AdaptiveLearningStore (`core_citation.learned_quote_witnesses`)
+    if learning_path is not None and learning_path.exists():
+        try:
+            store = AdaptiveLearningStore.load(learning_path)
+            learned_map = store.get_active_payloads("core_citation", "learned_quote_witnesses")
+            for _k, payload in sorted(learned_map.items()):
+                if not isinstance(payload, dict):
+                    continue
+                stems = [str(s) for s in (payload.get("stems") or []) if s]
+                sref = str(payload.get("sefaria_ref") or "").strip()
+                if len(stems) >= 2 and sref and tuple(stems) not in seen_sigs:
+                    seen_sigs.add(tuple(stems))
+                    entries.append(
+                        {
+                            "stems": stems,
+                            "sefaria_ref": sref,
+                            "default_role": str(payload.get("default_role") or "proof_text"),
+                            "distinct_maamarim": int(payload.get("distinct_maamarim") or 2),
+                            "min_sqlite_df": payload.get("min_sqlite_df"),
+                            "sample_he": str(payload.get("sample_he") or "")[:160],
+                        }
+                    )
+        except Exception as exc:
+            log.debug("Could not merge learned_quote_witnesses: %s", exc)
+
+    entries.sort(key=lambda e: (-len(e["stems"]), -e["distinct_maamarim"], e["sefaria_ref"], e["stems"]))
+    mem_doc = {
+        "schema_version": SCHEMA_VERSION,
+        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "entry_count": len(entries),
+        "entries": entries,
+    }
+    if write and out_path is not None:
+        atomic_write_json(out_path, mem_doc, indent=2)
+    return mem_doc
+
+
+def load_corpus_quote_memory(memory_path: Path | None = DEFAULT_MEMORY_PATH) -> dict[str, Any]:
+    """Load `corpus_quote_memory.json` cleanly, returning an empty structure if missing."""
+    if memory_path is None or not Path(memory_path).exists():
+        return {"schema_version": SCHEMA_VERSION, "entry_count": 0, "entries": []}
+    try:
+        doc = json.loads(Path(memory_path).read_text(encoding="utf-8"))
+        if isinstance(doc, dict) and isinstance(doc.get("entries"), list):
+            return doc
+    except Exception as exc:
+        log.warning("Failed reading corpus quote memory %s: %s", memory_path, exc)
+    return {"schema_version": SCHEMA_VERSION, "entry_count": 0, "entries": []}
+
+
+def find_memory_quote_matches(raw_text: str, memory_doc: dict[str, Any]) -> list[tuple[int, int, str, str]]:
+    """Find non-overlapping verified quote-memory spans inside `raw_text`.
+
+    Returns `[(char_start, char_end, sefaria_ref, default_role), ...]`.
+    """
+    entries = memory_doc.get("entries") or []
+    if not raw_text or not entries:
+        return []
+
+    toks = _tokenize_with_spans(raw_text)
+    content_toks = [(i, cs, ce, raw, st) for i, (cs, ce, raw, st) in enumerate(toks) if st]
+    if len(content_toks) < 2:
+        return []
+
+    # Index by second content stem too, because inflection/prefixes most commonly alter the opening verb (`תבעל`/`להיבעל`)
+    by_anchor_stem: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for ent in entries:
+        stems = ent.get("stems") or []
+        if len(stems) >= 2:
+            by_anchor_stem[stems[1]].append(ent)
+
+    hits: list[tuple[int, int, str, str]] = []
+    for c_pos, (_ti, _cs, _ce, _raw, st1) in enumerate(content_toks):
+        cands = by_anchor_stem.get(st1)
+        if not cands or c_pos == 0:
+            continue
+        for ent in cands:
+            stems = ent["stems"]
+            n = len(stems)
+            if c_pos - 1 + n > len(content_toks):
+                continue
+            window = [content_toks[c_pos - 1 + k] for k in range(n)]
+            # Require content tokens to be reasonably close in segment token indices (no cross-paragraph matches)
+            if window[-1][0] - window[0][0] > n + 3:
+                continue
+            if not _stem_equiv(window[0][4], stems[0]):
+                continue
+            if all(_stem_equiv(window[k][4], stems[k]) for k in range(1, n)):
+                cs_span = window[0][1]
+                ce_span = window[-1][2]
+                while cs_span < ce_span and raw_text[cs_span] in "([\"״”’":
+                    cs_span += 1
+                while ce_span > cs_span and raw_text[ce_span - 1] in ".,;:?!)]\"״“‘":
+                    ce_span -= 1
+                if ce_span > cs_span:
+                    hits.append((cs_span, ce_span, ent["sefaria_ref"], ent.get("default_role", "proof_text")))
+
+    # Deduplicate overlapping hits preferring longer spans
+    hits.sort(key=lambda h: (-(h[1] - h[0]), h[0]))
+    accepted: list[tuple[int, int, str, str]] = []
+    for h in hits:
+        if any(max(h[0], a[0]) < min(h[1], a[1]) for a in accepted):
+            continue
+        accepted.append(h)
+    accepted.sort(key=lambda h: h[0])
+    return accepted
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Build auto-mined Corpus Citation Memory index")
+    ap.add_argument("--build", action="store_true", help="Mine shards and write local_db/corpus_quote_memory.json")
+    ap.add_argument("--out", default=str(DEFAULT_MEMORY_PATH))
+    args = ap.parse_args()
+    if args.build:
+        res = build_corpus_quote_memory(out_path=Path(args.out))
+        print(f"Built corpus quote memory: {res['entry_count']} unambiguous entries -> {args.out}")
+        return 0
+    ap.print_help()
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

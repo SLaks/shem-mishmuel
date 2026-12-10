@@ -28,6 +28,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 import citation_highlighter as ch  # noqa: E402
 import citation_zone_matcher as czm  # noqa: E402
+import hebrew_ref_data as hrd  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
 import repair_nikud_and_homographs as rnh  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
@@ -35,6 +36,13 @@ from smlib.audits_store import load_audits_doc  # noqa: E402
 from smlib.blind import enforce_canary_gate, gate  # noqa: E402
 from smlib.catalog import classify_citation_usage  # noqa: E402
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
+from smlib.hebrew_norm import (  # noqa: E402
+    canonical_prefix_free_stem,
+    matches_with_proclitics,
+    norm_quotes,
+    strip_proclitic_prefix,
+)
+from smlib.hebrew_text import strip_diacritics  # noqa: E402
 from smlib.io import open_sqlite  # noqa: E402
 
 DATA_DIR = ROOT / "data"
@@ -47,249 +55,153 @@ MANIFEST_PATH = DATA_DIR / "manifest.json"
 PERSIST_KEY_PATH = ROOT / "local_db" / "citation_completeness_key.json"
 PERSIST_VERDICTS_DIR = ROOT / "local_db" / "blind_verdicts"
 
-INTRO_CUE_TOKENS = {
-    'ברש"י',
-    'וברש"י',
-    'פרש"י',
-    'ופרש"י',
-    'פירש"י',
-    'ופירש"י',
-    'בפירש"י',
-    'שפירש"י',
-    'כפירש"י',
-    'רש"י',
-    'ברמב"ן',
-    'וברמב"ן',
-    'הרמב"ן',
-    'דרמב"ן',
-    'רמב"ן',
-    "בתוס'",
-    "ובתוס'",
-    "תוס'",
-    'ברמב"ם',
-    'וברמב"ם',
-    'הרמב"ם',
-    'דרמב"ם',
-    'רמב"ם',
-    "במדרש",
-    "ובמדרש",
-    "המדרש",
-    "מדרש",
-    'במד"ר',
-    'ובמד"ר',
-    'במ"ר',
-    'ובמ"ר',
-    'בב"ר',
-    'ובב"ר',
-    'שמו"ר',
-    'ויק"ר',
-    'במדב"ר',
-    'בש"ס',
-    'ובש"ס',
-    "בגמרא",
-    "ובגמרא",
-    "גמרא",
-    "בירושלמי",
-    "ובירושלמי",
-    "כתיב",
-    "דכתיב",
-    "וכתיב",
-    "שנאמר",
-    "ושנאמר",
-    'כמ"ש',
-    'וכמ"ש',
-    'דכמ"ש',
-    "בפסוק",
-    "ובפסוק",
-    'וז"ל',
-    'ז"ל',
-    'בזוה"ק',
-    'ובזוה"ק',
-    'זוה"ק',
-    "בזוהר",
-    "ובזוהר",
-    "זוהר",
-    'בתקה"ז',
-    'ובתקה"ז',
-    'תקה"ז',
-    'באריז"ל',
-    'בהאריז"ל',
-    'האריז"ל',
-    "ואיתא",
-    "איתא",
-    "שאיתא",
-    "דאיתא",
-    "דתניא",
-    "תניא",
-    'ת"ר',
-    "דתנן",
-    "תנן",
-    "ובסוף",
-    "בסוף",
-    "ה'",
-    "מהל'",
-    "בהל'",
-    "הלכות",
-    "פרק",
-    'פ"ט',
-    'פ"ה',
-    'מ"י',
-    "פרשה",
-    "פרשת",
-    "פר'",
-    "פ'",
-    'ד"ה',
-    "בספר",
-    "ספר",
-    "במאמר",
-    "מאמר",
-    "בליקוטי",
-    "ליקוטי",
-    "סי'",
-    "סימן",
-    "דף",
-    'ע"א',
-    'ע"ב',
-    "רמז",
-    "אות",
-    'ח"א',
-    'ח"ב',
-    'ח"ג',
-    "רבה",
-    "במשנה",
-    "משנה",
-    "שם",
-    "לעיל",
-    "בפנים",
-    "יצירה",
-    "עזרא",
-    "כתבי",
-    "תשובה",
-    "מלאכים",
-    "מלכים",
-    "חנוכה",
-    "שכתוב",
-    "כתוב",
-    "כבמדרש",
-    "דמדרש",
-    "שבמדרש",
-    'כבזוה"ק',
-    'שבזוה"ק',
-    'עפימ"ש',
-    'עפמ"ש',
-    "שאמרו",
-    "ואמרו",
-    "דאמרו",
-    "ששנינו",
-    "שנינו",
-    "בשנינו",
-    "בגמ'",
-    "ובגמ'",
-    "כדאיתא",
-    "כמפורש",
-    "וכמפורש",
-    'כמש"נ',
-    'וכמש"נ',
-    'ארז"ל',
-    'וארז"ל',
-    'חכז"ל',
-    'מ"ש',
-    'ומ"ש',
-    'שמ"ש',
-    'שברש"י',
-    'כברש"י',
-}
+# Unambiguous citation introducer stems (matched automatically with 0-3 proclitic prefixes via smlib.hebrew_norm).
+_ALWAYS_INTRO_STEMS: frozenset[str] = frozenset(
+    {
+        "כתיב",
+        "שנאמר",
+        "נאמר",
+        "שנינו",
+        "איתא",
+        'כמ"ש',
+        'עפימ"ש',
+        'עפמ"ש',
+        'מ"ש',
+        'כמש"נ',
+        'ארז"ל',
+        'חכז"ל',
+        'ז"ל',
+        'זוה"ק',
+        'תקה"ז',
+        'רש"י',
+        'פירש"י',
+        'פרש"י',
+        'רמב"ן',
+        'רמב"ם',
+        'ש"ס',
+        'מד"ר',
+        'מ"ר',
+        'ב"ר',
+        'שמו"ר',
+        'ויק"ר',
+        'במדב"ר',
+        "גמ'",
+        'ד"ה',
+        'שמ"ש',
+        'אריז"ל',
+        "תניא",
+        'ת"ר',
+        "תנן",
+        "תוס'",
+        "ירושלמי",
+        "מפורש",
+    }
+)
 
-_BOOK_LOCATOR_TOKENS = {
-    "בראשית",
-    "שמות",
-    "ויקרא",
-    "במדבר",
-    "דברים",
-    "אבות",
-    "באבות",
-    "יבמות",
-    "ביבמות",
-    "כתובות",
-    "סוכה",
-    "מגילה",
-    "במגילה",
-    "איכה",
-    "בהפתיחתא",
-    "פתיחתא",
-    "תהלים",
-    "תהילים",
-    "משלי",
-    "ישעיה",
-    "ישעיהו",
-    "ירמיה",
-    "ירמיהו",
-    "יחזקאל",
-    "זכריה",
-    "דברי",
-    "שיר",
-    "קהלת",
-    "איוב",
-    "דניאל",
-    "בחקותי",
-    "בחוקותי",
-    "לך",
-    "וישב",
-    "מקץ",
-    "ויגש",
-    "ויחי",
-    "יתרו",
-    "בשלח",
-    "תרומה",
-    "תצוה",
-    "וישלח",
-    "נח",
-    "וירא",
-    "חיי",
-    "תולדות",
-    "ויצא",
-    "שבת",
-    "ברכות",
-    "יומא",
-}
+# Discourse/bibliographic stems treated as wrappers in anchor trimming (and as leading-intro errors when prefixed).
+_CONTEXT_INTRO_STEMS: frozenset[str] = frozenset(
+    {
+        "כתוב",
+        "כתב",
+        "אמר",
+        "אמרו",
+        "מדרש",
+        "זוהר",
+        "גמרא",
+        "פסוק",
+        "סוף",
+        "הלכות",
+        "פרק",
+        "פרשה",
+        "פרשת",
+        "ספר",
+        "מאמר",
+        "ליקוטי",
+        "סימן",
+        "דף",
+        "רמז",
+        "אות",
+        "רבה",
+        "משנה",
+        "שם",
+        "לעיל",
+        "בפנים",
+        "יצירה",
+        "עזרא",
+        "כתבי",
+        "תשובה",
+        "מלאכים",
+        "מלכים",
+        "חנוכה",
+        "ה'",
+        "פ'",
+        "פר'",
+        "מהל'",
+        "בהל'",
+        "סי'",
+        'פ"ט',
+        'פ"ה',
+        'מ"י',
+        'ע"א',
+        'ע"ב',
+        'ח"א',
+        'ח"ב',
+        'ח"ג',
+    }
+)
 
-_CORE_INTRO_STEMS = {
-    "כתוב",
-    "כתב",
-    "כתיב",
-    "אמר",
-    "אמרו",
-    "שנינו",
-    "תניא",
-    "תנן",
-    "מדרש",
-    'זוה"ק',
-    "זוהר",
-    "גמ'",
-    "גמרא",
-    'רש"י',
-    "פסוק",
-    "איתא",
-    'עפימ"ש',
-    'כמ"ש',
-    'מ"ש',
-    "שנאמר",
-    "נאמר",
-    "מפורש",
-    'ארז"ל',
-}
+CANONICAL_INTRO_STEMS: frozenset[str] = _ALWAYS_INTRO_STEMS | _CONTEXT_INTRO_STEMS
+# Kept as backwards-compatible export referencing the unified prefix-free set.
+INTRO_CUE_TOKENS: frozenset[str] = CANONICAL_INTRO_STEMS
+_EXTRA_LOCATOR_WORDS: frozenset[str] = frozenset({"פתיחתא", "אבות", "נח"})
 
-TRAILING_META_TOKENS = {
-    'עכ"ל',
-    'עכ"ד',
-    'עי"ש',
-    'עיי"ש',
-    'ע"ש',
-    "וכו'",
-    "וגו'",
-    "וכולי",
-    "בלבד",
-}
+
+def _build_book_locator_stems() -> frozenset[str]:
+    """Derive canonical book/parsha/commentator locator stems from single-source-of-truth tables."""
+    raw_terms: list[str] = [
+        *[str(_he) for _he, _ord in hrd.TANACH_BOOKS_HE.values()],
+        *[str(_he) for _he in hrd.BAVLI_TRACTATES_HE.values()],
+        *[str(_he) for _he in hrd.COMMENTATOR_PREFIXES_HE.values()],
+        *[str(_he) for _he in hrd.SHEM_MISHMUEL_NODES_HE.values()],
+    ]
+    reg_path = ROOT / "local_db" / "authority_cues_registry.json"
+    if reg_path.exists():
+        try:
+            reg = json.loads(reg_path.read_text(encoding="utf-8"))
+            for ent in reg.get("authorities") or []:
+                if ent.get("status") != "non_source":
+                    raw_terms.extend(str(a) for a in (ent.get("aliases_he") or []))
+        except Exception:
+            pass
+    stems: set[str] = set(_EXTRA_LOCATOR_WORDS)
+    for term in raw_terms:
+        cleaned = norm_quotes(strip_diacritics(term)).replace("(", " ").replace(")", " ")
+        for tok in cleaned.split():
+            tok = tok.strip(".,;:?!\"'׳״")
+            if len(tok) >= 2 and not tok.isdigit():
+                stems.add(canonical_prefix_free_stem(tok, min_core_len=2))
+                stems.add(tok)
+    return frozenset(stems)
+
+
+_BOOK_LOCATOR_TOKENS: frozenset[str] = _build_book_locator_stems()
+TRAILING_META_TOKENS: frozenset[str] = frozenset({'עכ"ל', 'עכ"ד', 'עי"ש', 'עיי"ש', 'ע"ש', "וכו'", "וגו'", "וכולי", "בלבד"})
+
+
+_NO_PROCLITIC_WRAPPER_STEMS: frozenset[str] = frozenset({"שם", "דף", "אות", "סוף"})
+
+
+def is_leading_intro_token(token: str) -> bool:
+    """Single source of truth for detecting a leading citation introducer before an opening quote mark."""
+    clean = norm_quotes(strip_diacritics(token or "")).strip(".,;:?!()[]\"'׳״”’“‘ \t\n")
+    if not clean:
+        return False
+    if matches_with_proclitics(clean, _ALWAYS_INTRO_STEMS):
+        return True
+    hit = strip_proclitic_prefix(clean, _CONTEXT_INTRO_STEMS)
+    if hit is None or not hit[0]:
+        return False
+    return len(hit[1]) >= 3 and hit[1] not in _NO_PROCLITIC_WRAPPER_STEMS
 
 _PROCLITICS_SET = set("מבלכהושד")
 _QUOTE_CONT_RE = re.compile(r'^\s*(?:עפ"י|על\s+פי|ע"פ|ע"י|על\s+ידי|באופן|מפני|מחמת|לפי|כפי|במה\s+ש)')
@@ -341,31 +253,10 @@ def _token_matches_source(raw_tok: str, src_stems: set[str]) -> bool:
 
 
 def _is_wrapper_token(raw_t: str) -> bool:
-    if raw_t in INTRO_CUE_TOKENS or raw_t in TRAILING_META_TOKENS:
+    if matches_with_proclitics(raw_t, CANONICAL_INTRO_STEMS) or raw_t in TRAILING_META_TOKENS:
         return True
-    if raw_t in (
-        "וכתב",
-        "כתב",
-        "שכתב",
-        "אמר",
-        "דאמר",
-        "שאמר",
-        "ובמדרש",
-        "נאמר",
-        "שנאמר",
-        "בשינוי",
-        "לשון",
-        "מעט",
-        "הצריך",
-        "לענינינו",
-        "לעניינינו",
-    ):
+    if raw_t in ("בשינוי", "לשון", "מעט", "הצריך", "לענינינו", "לעניינינו"):
         return True
-    # Strip 1-2 leading proclitics (ו, ש, ד, כ, ב, ל, מ) and match against core introducer stems
-    for k in (1, 2):
-        if len(raw_t) > k + 2 and all(ch in "ושדכבלמ" for ch in raw_t[:k]):
-            if raw_t[k:] in _CORE_INTRO_STEMS or raw_t[k:] in INTRO_CUE_TOKENS:
-                return True
     # Acronym / locator / gematria token like מ"ד, פ"ה, מ"י, ט', י"ג (exclude 3-letter geresh-truncated verbs like והי')
     if '"' in raw_t and re.match(r"^(?:[פדמבלכהו])?[\u05D0-\u05EA]{1,3}\"[\u05D0-\u05EA]{0,2}$", raw_t):
         return True
@@ -389,7 +280,7 @@ def _strip_intro_for_quote(
     Find token boundaries `[q_cs, q_ce]` of genuine direct quotation inside `[cs, ce]`:
       1. Strip left introducer/locator tokens & right meta-markers (`עכ"ל`, `וכו'`, `וגו'`, `עי"ש`).
       2. Enforce constrained verbatim fidelity gate (never wrap pure paraphrases or indirect `ש-`/`ד-` discourse).
-      3. Apply bounded source-guided trimming strictly on unmatched bibliographic/wrapper edge tokens.
+      3. Snap leading/trailing unaligned wrapper tokens using Smith-Waterman alignment against `source_text_he`.
     """
     tok_idxs = [t["w"] for t in tokens if t["ce"] > cs and t["cs"] < ce]
     if not tok_idxs:
@@ -400,7 +291,9 @@ def _strip_intro_for_quote(
     orig_w0 = w0
     while w0 < w1:
         raw_t = _clean_tok_for_quote(tokens[w0]["raw"])
-        if _is_wrapper_token(raw_t) or (not source_text_he.strip() and w0 > orig_w0 and raw_t in _BOOK_LOCATOR_TOKENS):
+        if _is_wrapper_token(raw_t) or (
+            not source_text_he.strip() and w0 > orig_w0 and matches_with_proclitics(raw_t, _BOOK_LOCATOR_TOKENS)
+        ):
             w0 += 1
         else:
             break
@@ -432,13 +325,33 @@ def _strip_intro_for_quote(
             else False
         )
 
+        # Alignment-first boundary snap via Smith-Waterman alignment (for multi-word introducer wrappers)
+        cur_cs_sub = max(cs, tokens[w0]["cs"])
+        cur_ce_sub = min(ce, tokens[w1]["ce"])
+        sub_txt = (raw_full[cur_cs_sub:cur_ce_sub] if raw_full else " ".join(tokens[k]["raw"] for k in range(w0, w1 + 1)))
+        al_bounds = ch.aligned_anchor_bounds(sub_txt, source_text_he)
+        if al_bounds is not None:
+            al_cs, al_ce = cur_cs_sub + al_bounds[0], cur_cs_sub + al_bounds[1]
+            while w0 < w1 and tokens[w0]["ce"] <= al_cs and not _token_matches_source(tokens[w0]["raw"], src_stems):
+                rt = _clean_tok_for_quote(tokens[w0]["raw"])
+                if _is_wrapper_token(rt) or matches_with_proclitics(rt, _BOOK_LOCATOR_TOKENS) or rt in ("על", "בן", "בר", "רב", "רבי", "בשם", "של"):
+                    w0 += 1
+                else:
+                    break
+            while w1 > w0 and tokens[w1]["cs"] >= al_ce and not _token_matches_source(tokens[w1]["raw"], src_stems):
+                rt = _clean_tok_for_quote(tokens[w1]["raw"])
+                if rt in TRAILING_META_TOKENS or _is_wrapper_token(rt):
+                    w1 -= 1
+                else:
+                    break
+
         # Bounded source-guided edge trim on leftover bibliographic/wrapper tokens only
         while w0 < w1 and not _token_matches_source(tokens[w0]["raw"], src_stems):
             rt = _clean_tok_for_quote(tokens[w0]["raw"])
             if (
                 _is_wrapper_token(rt)
-                or rt in _BOOK_LOCATOR_TOKENS
-                or rt in ("על", "בן", "בר", "רב", "רבי", "בשם", "המדרש", "הגמרא")
+                or matches_with_proclitics(rt, _BOOK_LOCATOR_TOKENS)
+                or rt in ("על", "בן", "בר", "רב", "רבי", "בשם")
             ):
                 w0 += 1
             else:
@@ -449,6 +362,9 @@ def _strip_intro_for_quote(
                 w1 -= 1
             else:
                 break
+        # Final invariant: never leave a leading citation introducer inside the opening quote
+        while w0 < w1 and is_leading_intro_token(tokens[w0]["raw"]):
+            w0 += 1
         if w1 - w0 < 1:
             return None
 

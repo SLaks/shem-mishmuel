@@ -873,6 +873,30 @@ def find_quoted_spans(
     return out
 
 
+def aligned_anchor_bounds(
+    anchor_text: str,
+    source_text: str,
+    *,
+    config: HighlightConfig = DEFAULT_CONFIG,
+) -> tuple[int, int] | None:
+    """Return `(char_start, char_end)` in `anchor_text` covering tokens aligned to `source_text`."""
+    if not anchor_text or not source_text:
+        return None
+    if any(ord(ch) > 0xFFFF for ch in anchor_text) or any(ord(ch) > 0xFFFF for ch in source_text):
+        return None
+    ex_toks = _tokenize(source_text, track_parens=True)
+    an_toks = _tokenize(anchor_text, track_parens=False)
+    if len(an_toks) < 2 or len(ex_toks) < 2:
+        return None
+    sim_matrix = [[_word_sim(at, et) for et in ex_toks] for at in an_toks]
+    used_an = [False] * len(an_toks)
+    used_ex = [False] * len(ex_toks)
+    hit = _align_once(an_toks, ex_toks, used_an, used_ex, sim_matrix, config)
+    if hit is None or hit["matched_words"] < 2:
+        return None
+    return an_toks[hit["an_first"]].start, an_toks[hit["an_last"]].end
+
+
 def _build_diyuk_word_pattern(word_he: str) -> str:
     letters = [c for c in strip_diacritics(word_he) if "\u05d0" <= c <= "\u05ea"]
     if not letters:

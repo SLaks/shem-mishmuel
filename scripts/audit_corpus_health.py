@@ -1,0 +1,443 @@
+#!/usr/bin/env python3
+"""Cross-Corpus Citation & Nikud Health Telemetry, Consistency Sieve & Typo Queue Router.
+
+Reads all assembled shards (`data/maamarim/**/*.json`) and `local_db/sefaria.sqlite`
+to surface zero-LLM structural drift signals across imports:
+  1. Cross-Corpus Citation Consistency Sieve:
+     - Quote-signature drift: identical >=3-word direct quotes pointing to >=2 distinct refs.
+     - Singleton coarse Zohar daf refs (`Zohar 2:85a`) awaiting Parsha:section canonicalization.
+     - `verified_girsa_variant` citations containing a rare SQLite token missing from their
+       target ref while an earlier/primary-classical rival matches it (`smlib.chronology`).
+     - Citations whose `canonical_excerpt_he` lacks high-IDF anchor words present in the full ref.
+  2. Global Corpus Nikud Consistency Sieve:
+     - Bigram frequency table across all 100K+ pointed tokens flagging minority outliers
+       (`<= 2` occurrences vs `>= 90%` dominant vocalization across `>= 5` distinct maamarim).
+  3. Dicta Cache Coverage Check (`local_db/nakdan_ktivmale_cache/<maamar_id>.json`).
+  4. Consonant-Mismatch Print-Typo Router (`route_nikud_consonant_mismatches_to_typo_queue`),
+     emitting `ו`/`י` or adjacent-letter print variant findings into
+     `local_db/nikud_routed_typo_candidates.json` for Step 6D `detect_typos.py --scan`.
+"""
+
+from __future__ import annotations
+
+import argparse
+from collections import defaultdict
+from contextlib import nullcontext
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+import re
+import sqlite3
+import sys
+from typing import Any
+
+from rapidfuzz.distance import Levenshtein
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = ROOT / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import citation_chain_builder as ccb  # noqa: E402
+import citation_zone_matcher as czm  # noqa: E402
+import hebrew_ref_resolver as hrr  # noqa: E402
+from smlib.chronology import is_chronologically_eligible_upgrade  # noqa: E402
+from smlib.corpus_quote_memory import _tokenize_with_spans  # noqa: E402
+from smlib.hebrew_norm import norm_quotes  # noqa: E402
+from smlib.hebrew_text import strip_diacritics  # noqa: E402
+from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
+from smlib.logging_utils import get_logger  # noqa: E402
+
+log = get_logger("audit_corpus_health")
+
+DATA_DIR = ROOT / "data"
+SHARDS_DIR = DATA_DIR / "maamarim"
+LOCAL_DB = ROOT / "local_db"
+SQLITE_PATH = LOCAL_DB / "sefaria.sqlite"
+CACHE_DIR = LOCAL_DB / "nakdan_ktivmale_cache"
+DEFAULT_REPORT_PATH = LOCAL_DB / "logs" / "corpus_health_report.json"
+DEFAULT_ROUTED_TYPOS_PATH = LOCAL_DB / "nikud_routed_typo_candidates.json"
+
+_ZOHAR_COARSE_RE = re.compile(r"^Zohar\s+[123]:\d+[ab]$")
+_EDGE_PUNCT = ".,;:?!()[]\"'׳״”’“‘–—-"
+
+
+def _strip_edge(tok: str) -> str:
+    return norm_quotes(strip_diacritics(tok or "")).strip(_EDGE_PUNCT)
+
+
+def _is_one_edit_vav_yod_or_swap(a: str, b: str) -> bool:
+    """True if unpointed `a` and `b` differ by a single `ו`/`י` insertion/deletion or 1-edit substitution/swap."""
+    ca = _strip_edge(a)
+    cb = _strip_edge(b)
+    if not ca or not cb or ca == cb:
+        return False
+    # Single vav/yod insertion or omission (e.g. המפורשים vs המפרשים)
+    if len(ca) - len(cb) == 1:
+        for i, ch in enumerate(ca):
+            if ch in ("ו", "י") and ca[:i] + ca[i + 1 :] == cb:
+                return True
+    if len(cb) - len(ca) == 1:
+        for i, ch in enumerate(cb):
+            if ch in ("ו", "י") and cb[:i] + cb[i + 1 :] == ca:
+                return True
+    return Levenshtein.distance(ca, cb) <= 1
+
+
+def route_nikud_consonant_mismatches_to_typo_queue(
+    findings: list[dict[str, Any]],
+    *,
+    out_path: Path = DEFAULT_ROUTED_TYPOS_PATH,
+    write: bool = True,
+) -> list[dict[str, Any]]:
+    """Route consonant-locked nikud rejections (1-edit `ו`/`י` or swap print variants) to Step 6D queue.
+
+    Each input finding expects `maamar_id`, `seg_index`, `tok_idx`, `raw_tok`,
+    `proposed_pointed`, and optional `reason`. Returns the merged queued items list.
+    """
+    existing_by_key: dict[str, dict[str, Any]] = {}
+    if out_path.exists():
+        try:
+            prev_doc = json.loads(out_path.read_text(encoding="utf-8"))
+            for it in prev_doc.get("items") or []:
+                k = f"{it['maamar_id']}:{it['seg_index']}:{it['tok_idx']}:{it['original_he']}"
+                existing_by_key[k] = it
+        except Exception as exc:
+            log.debug("Could not read prior routed typo queue %s: %s", out_path, exc)
+
+    for f in findings:
+        mid = str(f.get("maamar_id") or "").strip()
+        raw_tok = str(f.get("raw_tok") or "").strip()
+        prop_pointed = str(f.get("proposed_pointed") or "").strip()
+        if not mid or not raw_tok or not prop_pointed:
+            continue
+        si = int(f.get("seg_index", 0))
+        ti = int(f.get("tok_idx", 0))
+        raw_cons = _strip_edge(raw_tok)
+        prop_cons = _strip_edge(prop_pointed)
+        if not raw_cons or not prop_cons or raw_cons == prop_cons:
+            continue
+        if not _is_one_edit_vav_yod_or_swap(raw_cons, prop_cons):
+            continue
+        k = f"{mid}:{si}:{ti}:{raw_cons}"
+        existing_by_key[k] = {
+            "maamar_id": mid,
+            "seg_index": si,
+            "tok_idx": ti,
+            "original_he": raw_cons,
+            "suggested_he": prop_cons,
+            "suggested_pointed_he": prop_pointed.strip(_EDGE_PUNCT),
+            "reason": str(f.get("reason") or "nikud_audit_consonant_variant"),
+            "routed_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        }
+
+    items = sorted(existing_by_key.values(), key=lambda x: (x["maamar_id"], x["seg_index"], x["tok_idx"]))
+    if write:
+        atomic_write_json(
+            out_path,
+            {
+                "schema_version": "1.0.0",
+                "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "total_items": len(items),
+                "items": items,
+            },
+            indent=2,
+        )
+    return items
+
+
+def audit_global_nikud_consistency(
+    shard_docs: dict[str, dict[str, Any]],
+    *,
+    min_dominant_maamarim: int = 5,
+    min_dominant_share: float = 0.90,
+    max_minority_count: int = 2,
+) -> list[dict[str, Any]]:
+    """Flag minority bigram vocalizations contradicted by >=90% usage across >=5 maamarim."""
+    # Map (dir, nbr_cons, core_cons) -> {pointed_core: [(mid, si, ti, raw_tok, ctx), ...]}
+    bigram_occ: dict[tuple[str, str, str], dict[str, list[tuple[str, int, int, str, str]]]] = defaultdict(
+        lambda: defaultdict(list)
+    )
+    for mid, doc in sorted(shard_docs.items()):
+        for seg in doc.get("segments", []):
+            si = int(seg.get("seg_index", 0))
+            r_toks = [m.group(0) for m in re.finditer(r"\S+", seg.get("source_raw", ""))]
+            n_toks = [m.group(0) for m in re.finditer(r"\S+", seg.get("source_nikud", ""))]
+            if len(r_toks) != len(n_toks):
+                continue
+            cleaned = [_strip_edge(t) for t in r_toks]
+            for ti, rc in enumerate(cleaned):
+                if len(rc) < 2:
+                    continue
+                pc = n_toks[ti].strip(_EDGE_PUNCT)
+                if not pc or strip_diacritics(pc) != rc:
+                    continue
+                ctx = " ".join(r_toks[max(0, ti - 2) : min(len(r_toks), ti + 3)])
+                if ti + 1 < len(cleaned) and len(cleaned[ti + 1]) >= 2:
+                    bigram_occ[("next", cleaned[ti + 1], rc)][pc].append((mid, si, ti, r_toks[ti], ctx))
+                if ti >= 1 and len(cleaned[ti - 1]) >= 2:
+                    bigram_occ[("prev", cleaned[ti - 1], rc)][pc].append((mid, si, ti, r_toks[ti], ctx))
+
+    outliers: list[dict[str, Any]] = []
+    seen_pos: set[tuple[str, int, int, str]] = set()
+    for (direction, nbr_cons, _core_cons), forms in sorted(bigram_occ.items()):
+        if len(forms) < 2:
+            continue
+        ranked = sorted(forms.items(), key=lambda kv: (-len(kv[1]), -len({x[0] for x in kv[1]}), kv[0]))
+        dom_form, dom_occs = ranked[0]
+        dom_mids = {x[0] for x in dom_occs}
+        if len(dom_mids) < min_dominant_maamarim:
+            continue
+        total_cnt = sum(len(v) for v in forms.values())
+        dom_share = len(dom_occs) / max(1, total_cnt)
+        if dom_share < min_dominant_share:
+            continue
+        for min_form, min_occs in ranked[1:]:
+            if len(min_occs) > max_minority_count:
+                continue
+            for mid, si, ti, rtok, ctx in min_occs:
+                pos_k = (mid, si, ti, min_form)
+                if pos_k in seen_pos:
+                    continue
+                seen_pos.add(pos_k)
+                outliers.append(
+                    {
+                        "maamar_id": mid,
+                        "seg_index": si,
+                        "tok_idx": ti,
+                        "direction": direction,
+                        "neighbor_cons": nbr_cons,
+                        "raw_tok": rtok,
+                        "minority_pointed": min_form,
+                        "dominant_pointed": dom_form,
+                        "dominant_share": round(dom_share, 3),
+                        "dominant_maamarim": len(dom_mids),
+                        "context_he": ctx,
+                    }
+                )
+    outliers.sort(key=lambda o: (-o["dominant_maamarim"], o["maamar_id"], o["seg_index"], o["tok_idx"]))
+    return outliers
+
+
+def audit_cross_corpus_citations(
+    shard_docs: dict[str, dict[str, Any]],
+    sqlite_cur: sqlite3.Cursor | None = None,
+    *,
+    max_rare_witness_checks: int = 120,
+) -> dict[str, Any]:
+    """Check cross-maamar citation drift, singleton coarse Zohar refs, rare-word misses & IDF excerpt coverage."""
+    sig_refs: dict[tuple[str, ...], dict[str, list[dict[str, str]]]] = defaultdict(lambda: defaultdict(list))
+    coarse_zohar: list[dict[str, str]] = []
+    excerpt_idf_misses: list[dict[str, Any]] = []
+    girsa_rare_rivals: list[dict[str, Any]] = []
+    idf_cache: dict[str, float] = {}
+    rare_checks_done = 0
+
+    for mid, doc in sorted(shard_docs.items()):
+        for cit in doc.get("citations") or []:
+            if cit.get("source_provider", "sefaria") != "sefaria" or not cit.get("source_text_available", True):
+                continue
+            cid = str(cit.get("citation_id") or "")
+            sref = str(cit.get("sefaria_ref") or "").strip()
+            ex = str((cit.get("source_anchor") or {}).get("exact_text") or "").strip()
+            if _ZOHAR_COARSE_RE.match(sref):
+                coarse_zohar.append({"maamar_id": mid, "citation_id": cid, "sefaria_ref": sref, "exact_text": ex[:80]})
+
+            if cit.get("citation_mode") == "direct_quote" and (cit.get("verification") or {}).get("status") == "verified_exact":
+                toks = [st for _, _, _, st in _tokenize_with_spans(ex) if st]
+                if len(toks) >= 3:
+                    for i in range(len(toks) - 2):
+                        sig = tuple(toks[i : i + 3])
+                        if len(set(sig)) >= 2:
+                            sig_refs[sig][sref].append({"maamar_id": mid, "citation_id": cid, "exact_text": ex[:90]})
+
+            if sqlite_cur is not None:
+                full_txt = ccb._fetch_full_source_text(cit, sqlite_cur)
+                if full_txt and len(full_txt) > 560:
+                    full_stems = ccb._stem_set_for_text(full_txt)
+                    matched_q = [
+                        w
+                        for w in czm.norm_cons(czm.expand_aramaic_abbrs(ex)).split()
+                        if len(w) >= 3 and w not in czm.STOPWORDS_HE and ccb._word_matches_stems(w, full_stems)
+                    ]
+                    if matched_q:
+                        hi = [w for w in matched_q if ccb._token_idf_weight(sqlite_cur, w, idf_cache) >= 5.65]
+                        if hi:
+                            ex_stems = ccb._stem_set_for_text(cit.get("canonical_excerpt_he") or "")
+                            missing_hi = [w for w in hi if not ccb._word_matches_stems(w, ex_stems)]
+                            if missing_hi:
+                                excerpt_idf_misses.append(
+                                    {
+                                        "maamar_id": mid,
+                                        "citation_id": cid,
+                                        "sefaria_ref": sref,
+                                        "missing_high_idf_words": missing_hi[:5],
+                                    }
+                                )
+
+                ver_st = (cit.get("verification") or {}).get("status")
+                if ver_st == "verified_girsa_variant" and not cid.startswith("cit-vag-") and rare_checks_done < max_rare_witness_checks:
+                    rare_checks_done += 1
+                    if full_txt:
+                        cur_stems = ccb._stem_set_for_text(full_txt)
+                        q_words = [
+                            w
+                            for w in czm.norm_cons(czm.expand_aramaic_abbrs(ex)).split()
+                            if len(w) >= 3 and w not in czm.STOPWORDS_HE
+                        ]
+                        for qw in q_words:
+                            if ccb._word_matches_stems(qw, cur_stems):
+                                continue
+                            probe = ccb._strip_single_proclitic(qw) if len(qw) >= 4 else qw
+                            try:
+                                rows_rp = sqlite_cur.execute(
+                                    """
+                                    SELECT s.sefaria_ref, s.category, s.he_text
+                                    FROM segments_fts f
+                                    JOIN segments s ON s.sefaria_ref = f.sefaria_ref
+                                    WHERE f.he_consonants MATCH ?
+                                      AND s.word_count <= 2500
+                                      AND s.category != 'shem_mishmuel'
+                                    LIMIT 40
+                                    """,
+                                    (f'"{probe}"',),
+                                ).fetchall()
+                            except sqlite3.Error:
+                                continue
+                            if 0 < len(rows_rp) < 40:
+                                cur_cat = cit.get("category") or ""
+                                eligible = [
+                                    r[0]
+                                    for r in rows_rp
+                                    if r[0] != sref
+                                    and not hrr.is_non_classical_ref(r[0])
+                                    and is_chronologically_eligible_upgrade(sref, cur_cat, r[0], r[1] or "")
+                                    and czm.asymmetric_word_overlap(ex, r[2] or "") >= 0.40
+                                ]
+                                if eligible:
+                                    girsa_rare_rivals.append(
+                                        {
+                                            "maamar_id": mid,
+                                            "citation_id": cid,
+                                            "current_ref": sref,
+                                            "missing_rare_word": qw,
+                                            "rival_refs": eligible[:3],
+                                        }
+                                    )
+                                    break
+
+    drift_entries: list[dict[str, Any]] = []
+    seen_ref_pairs: set[tuple[str, ...]] = set()
+    for sig, by_ref in sorted(sig_refs.items()):
+        if len(by_ref) < 2:
+            continue
+        ref_key = tuple(sorted(by_ref.keys()))
+        if ref_key in seen_ref_pairs:
+            continue
+        seen_ref_pairs.add(ref_key)
+        drift_entries.append(
+            {
+                "signature": " ".join(sig),
+                "refs": {r: len(v) for r, v in sorted(by_ref.items())},
+                "sample_citations": [v[0] for v in by_ref.values()][:3],
+            }
+        )
+
+    return {
+        "cross_maamar_citation_drift_count": len(drift_entries),
+        "cross_maamar_citation_drift": drift_entries[:50],
+        "coarse_zohar_ref_count": len(coarse_zohar),
+        "coarse_zohar_refs": coarse_zohar[:30],
+        "excerpt_high_idf_miss_count": len(excerpt_idf_misses),
+        "excerpt_high_idf_misses": excerpt_idf_misses[:30],
+        "girsa_variant_rare_rival_count": len(girsa_rare_rivals),
+        "girsa_variant_rare_rivals": girsa_rare_rivals[:30],
+    }
+
+
+def run_corpus_health_audit(
+    *,
+    shards_dir: Path = SHARDS_DIR,
+    sqlite_path: Path = SQLITE_PATH,
+    cache_dir: Path = CACHE_DIR,
+    report_path: Path | None = DEFAULT_REPORT_PATH,
+    write: bool = True,
+) -> dict[str, Any]:
+    """Execute full citation + nikud + Dicta cache health telemetry across assembled shards."""
+    shard_docs: dict[str, dict[str, Any]] = {}
+    if shards_dir.exists():
+        for sp in sorted(shards_dir.rglob("*.json")):
+            try:
+                doc = json.loads(sp.read_text(encoding="utf-8"))
+                mid = str(doc.get("maamar_id") or sp.stem)
+                shard_docs[mid] = doc
+            except Exception as exc:
+                log.debug("Skipping unreadable shard %s: %s", sp, exc)
+
+    missing_cache = sorted(mid for mid in shard_docs if not (cache_dir / f"{mid}.json").exists())
+    nikud_outliers = audit_global_nikud_consistency(shard_docs)
+
+    use_db = sqlite_path.exists()
+    db_ctx = open_sqlite(sqlite_path, readonly=True) if use_db else nullcontext(None)
+    with db_ctx as conn:
+        cur = conn.cursor() if conn is not None else None
+        citation_report = audit_cross_corpus_citations(shard_docs, sqlite_cur=cur)
+
+    routed_typos_cnt = 0
+    if DEFAULT_ROUTED_TYPOS_PATH.exists():
+        try:
+            routed_typos_cnt = len(json.loads(DEFAULT_ROUTED_TYPOS_PATH.read_text(encoding="utf-8")).get("items") or [])
+        except Exception:
+            routed_typos_cnt = 0
+
+    report: dict[str, Any] = {
+        "schema_version": "1.0.0",
+        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "shards_scanned": len(shard_docs),
+        "dicta_cache": {
+            "total_shards": len(shard_docs),
+            "cached_shards": len(shard_docs) - len(missing_cache),
+            "missing_count": len(missing_cache),
+            "missing_maamarim": missing_cache,
+            "coverage_ratio": round((len(shard_docs) - len(missing_cache)) / max(1, len(shard_docs)), 4),
+        },
+        "citations": citation_report,
+        "nikud": {
+            "minority_bigram_outlier_count": len(nikud_outliers),
+            "minority_bigram_outliers": nikud_outliers[:80],
+            "routed_typo_queue_count": routed_typos_cnt,
+        },
+    }
+    if write and report_path is not None:
+        atomic_write_json(report_path, report, indent=2)
+    return report
+
+
+def print_health_summary(report: dict[str, Any]) -> None:
+    """Print concise human-readable corpus health telemetry summary."""
+    dc = report["dicta_cache"]
+    cr = report["citations"]
+    nk = report["nikud"]
+    print("\nCORPUS HEALTH TELEMETRY REPORT:")
+    print(f"  Shards scanned:              {report['shards_scanned']}")
+    print(f"  Dicta cache coverage:        {dc['cached_shards']}/{dc['total_shards']} ({dc['coverage_ratio']:.1%})")
+    print(f"  Coarse Zohar daf refs:       {cr['coarse_zohar_ref_count']}")
+    print(f"  Cross-maamar citation drift: {cr['cross_maamar_citation_drift_count']}")
+    print(f"  Girsa rare-word rivals:      {cr['girsa_variant_rare_rival_count']}")
+    print(f"  Excerpt high-IDF misses:     {cr['excerpt_high_idf_miss_count']}")
+    print(f"  Nikud minority bigrams:      {nk['minority_bigram_outlier_count']}")
+    print(f"  Nikud->typo queued items:    {nk['routed_typo_queue_count']}")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Audit corpus-wide citation & nikud consistency telemetry")
+    ap.add_argument("--report", action="store_true", help="Write local_db/logs/corpus_health_report.json")
+    ap.add_argument("--out", default=str(DEFAULT_REPORT_PATH))
+    args = ap.parse_args()
+    rep = run_corpus_health_audit(report_path=Path(args.out), write=bool(args.report))
+    print_health_summary(rep)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

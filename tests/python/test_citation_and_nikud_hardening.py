@@ -129,10 +129,10 @@ class TestQuoteIntroducerStripping(unittest.TestCase):
         self.assertEqual(raw[q_cs:q_ce], "בראשית ברא אלקים את השמים ואת הארץ")
 
     def test_validate_data_catches_leading_introducer_in_quote(self) -> None:
-        self.assertIsNotNone(vd.LEADING_INTRO_Q_RE.match("שכתוב ואני אהי' לה חומת אש סביב"))
-        self.assertIsNotNone(vd.LEADING_INTRO_Q_RE.match("כבמדרש בראשית וחושך זה יון"))
-        self.assertIsNotNone(vd.LEADING_INTRO_Q_RE.match("עפימ\"ש והי' בית יעקב"))
-        self.assertIsNone(vd.LEADING_INTRO_Q_RE.match("ואני אהי' לה חומת אש סביב"))
+        self.assertTrue(vd.has_leading_intro_quote("שכתוב ואני אהי' לה חומת אש סביב"))
+        self.assertTrue(vd.has_leading_intro_quote("כבמדרש בראשית וחושך זה יון"))
+        self.assertTrue(vd.has_leading_intro_quote('עפימ"ש והי\' בית יעקב'))
+        self.assertFalse(vd.has_leading_intro_quote("ואני אהי' לה חומת אש סביב"))
 
 
 class TestCitationWitnessAndChainRefinements(unittest.TestCase):

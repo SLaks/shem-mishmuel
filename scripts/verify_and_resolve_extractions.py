@@ -37,6 +37,7 @@ import rashei_tevos_resolver as rtr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402,F401  (kept: historical public import surface)
 from smlib import io as smio  # noqa: E402
 from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore  # noqa: E402
+from smlib.chronology import classify_witness_chronology, is_primary_classical_witness  # noqa: E402
 from smlib.logging_utils import SkipCounter, get_logger, record_pipeline_issue  # noqa: E402
 
 log = get_logger("verify_and_resolve_extractions")
@@ -551,6 +552,9 @@ def run_resolve_refs(
     store = AdaptiveLearningStore.load(eff_lp) if eff_lp and eff_lp.exists() else None
     rejected_citation_refs = store.get_active_set("core_citation", "rejected_citation_refs") if store else set()
     rejected_citation_pairs = store.get_active_set("core_citation", "rejected_citation_pairs") if store else set()
+    learned_witness_upgrades = (
+        store.get_active_payloads("core_citation", "learned_witness_upgrades") if store else {}
+    )
     skips = SkipCounter("resolve_refs", logger=log)
 
     hrr._load_local_cache(force=True)
@@ -573,9 +577,20 @@ def run_resolve_refs(
             if len(parts_sp) == 2 and parts_sp[1].split(":")[0].isdigit():
                 sub_by_prefix.setdefault(parts_sp[0], []).append(sref)
 
+        comparative_by_key: dict[tuple[str, str], dict[str, Any]] = {}
+
         def resolve_to_sqlite_row(
             req_sref: str, exact_text: str, cmode: str
         ) -> tuple[str, tuple[Any, ...], float] | None:
+            # 0. Honor promoted witness upgrades from AdaptiveLearningStore first
+            norm_ex_key = czm.norm_cons(exact_text)
+            if norm_ex_key and f"{req_sref}|{norm_ex_key}" in learned_witness_upgrades:
+                up_meta = learned_witness_upgrades[f"{req_sref}|{norm_ex_key}"]
+                up_ref = str(up_meta.get("upgraded_ref") or "").strip()
+                if up_ref and up_ref in db_by_ref:
+                    up_row = db_by_ref[up_ref]
+                    return up_ref, up_row, czm.asymmetric_word_overlap(exact_text, up_row[3])
+
             cands_order = ref_aliases(req_sref)
             m_info = map_res.get(req_sref)
             if isinstance(m_info, dict) and m_info.get("canon_ref"):
@@ -708,7 +723,7 @@ def run_resolve_refs(
                         "chassidus_acharonim",
                     ):
                         continue
-                    if rare_missing and not ccb._is_primary_classical_witness(fsr, row[2] or "", cand_cat):
+                    if rare_missing and not is_primary_classical_witness(fsr, row[2] or "", cand_cat):
                         continue
                     ov = czm.asymmetric_word_overlap(exact_text, row[3])
                     if rare_missing:
@@ -723,14 +738,29 @@ def run_resolve_refs(
                             continue
                     elif ov < 0.85:
                         continue
+                    cand_tier, _ = classify_witness_chronology(fsr, row[2] or cand_cat)
                     cat_p = czm.CLASSICAL_CAT_PRIORITY.get(cand_cat, 50)
                     same_cat_bonus = 1 if (req_cat == "tanach" and cand_cat == "tanach") else 0
-                    cand_tuple = (same_cat_bonus, ov, -cat_p, fsr, row)
+                    cand_tuple = (same_cat_bonus, ov, -cand_tier, -cat_p, fsr, row)
                     if fts_best is None or cand_tuple > fts_best:
                         fts_best = cand_tuple
                 if fts_best:
                     if not best_sub or rare_missing or fts_best[1] > best_sub[2] + 0.15 or best_sub[2] < 0.35:
-                        return fts_best[3], fts_best[4], fts_best[1]
+                        if best_sub and rare_missing and fts_best[4] != best_sub[0] and best_sub[2] >= 0.45:
+                            comparative_by_key[(fts_best[4], norm_ex_key)] = {
+                                "mode": "comparative_witness_ab",
+                                "candidate_b_ref": best_sub[0],
+                                "candidate_b_text": center_excerpt(best_sub[1][3], exact_text, 400),
+                                "missing_rare_tokens": rare_missing,
+                            }
+                        return fts_best[4], fts_best[5], fts_best[1]
+                    if rare_missing and fts_best[4] != best_sub[0]:
+                        comparative_by_key[(best_sub[0], norm_ex_key)] = {
+                            "mode": "comparative_witness_ab",
+                            "candidate_b_ref": fts_best[4],
+                            "candidate_b_text": center_excerpt(fts_best[5][3], exact_text, 400),
+                            "missing_rare_tokens": rare_missing,
+                        }
 
             if best_sub and best_sub[2] >= 0.35:
                 return best_sub
@@ -954,21 +984,23 @@ def run_resolve_refs(
 
                     canon_cat = hrr.citation_category_for_ref(fin_sref, s_cat)
                     excerpt = center_excerpt(he_text, ex, 560)
-                    new_cits.append(
-                        {
-                            **cit,
-                            "sefaria_ref": fin_sref,
-                            "sefaria_url": s_url,
-                            "source_url": s_url,
-                            "display_ref_he": disp_he,
-                            "category": canon_cat,
-                            "canonical_excerpt_he": excerpt,
-                            "overlap": round(ov, 3),
-                            "is_external": False,
-                            "source_text_available": True,
-                            "source_provider": "sefaria",
-                        }
-                    )
+                    entry_out: dict[str, Any] = {
+                        **cit,
+                        "sefaria_ref": fin_sref,
+                        "sefaria_url": s_url,
+                        "source_url": s_url,
+                        "display_ref_he": disp_he,
+                        "category": canon_cat,
+                        "canonical_excerpt_he": excerpt,
+                        "overlap": round(ov, 3),
+                        "is_external": False,
+                        "source_text_available": True,
+                        "source_provider": "sefaria",
+                    }
+                    comp = comparative_by_key.get((fin_sref, czm.norm_cons(ex)))
+                    if comp is not None:
+                        entry_out["comparative_rival"] = comp
+                    new_cits.append(entry_out)
                     stats["sqlite_resolved"] += 1
 
                 resolved_all[mid][s_key] = {**sobj, "cits": new_cits}

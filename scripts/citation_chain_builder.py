@@ -10,14 +10,25 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import math
 import re
 import sqlite3
 from typing import Any
 
 import citation_zone_matcher as czm
 import hebrew_ref_resolver as hrr
+from smlib.chronology import (
+    classify_witness_chronology,
+    is_chronologically_eligible_upgrade,
+    is_primary_classical_witness,
+)
+from smlib.corpus_quote_memory import (
+    find_memory_quote_matches,
+    load_corpus_quote_memory,
+)
 from smlib.hebrew_norm import parse_hebrew_gematria
 from smlib.logging_utils import get_logger
+from smlib.work_matcher import zohar_daf_to_parsha_refs
 
 log = get_logger("citation_chain_builder")
 
@@ -69,15 +80,8 @@ _AUTO_DIYUK_BOILERPLATE_RE = re.compile(
 )
 
 _SPACED_REF_NUM_RE = re.compile(r"^(.+\s+\d+[ab]?)\s+(\d+(?::\d+)?(?:[-–]\d+)?)$")
-_ZOHAR_DAF_REF_RE = re.compile(r"^Zohar\s+[123]:\d+[ab]$")
+_ZOHAR_DAF_REF_RE = re.compile(r"^Zohar\s+([123]):(\d+[ab])$")
 _KUSHYA_ANCHOR_SPLIT_RE = re.compile(r"(?:^|[,\s]+)(?:ולמה|ומדוע|כי אי אפשר|ויש לדקדק)\s+")
-_KNOWN_DISTINCTIVE_QUOTES: tuple[tuple[re.Pattern[str], str, str], ...] = (
-    (
-        re.compile(r"(?:להי?בעל|תבעל)\s+לטפסר\s+תחי?לה"),
-        "Rashi on Shabbat 23a:2:1",
-        "proof_text",
-    ),
-)
 _RANGE_SUFFIX_RE = re.compile(r"^(.*?)[\s:]+(\d+)(?:[-–](\d+))?$")
 _HE_PARENS_REF_RE = re.compile(r"\(([^()]{3,34})\):?\s*([^.,:;!?()]{8,90})?")
 
@@ -1137,34 +1141,9 @@ def _word_matches_stems(word: str, target_stems: set[str]) -> bool:
     return False
 
 
-_CLASSICAL_RISHONIM_PREFIXES = (
-    "Rashi on ",
-    "Tosafot on ",
-    "Ramban on ",
-    "Rashbam on ",
-    "Ibn Ezra on ",
-    "Radak on ",
-    "Sforno on ",
-    "Mishneh Torah",
-    "Tur, ",
-    "Sefer HaChinukh",
-)
-
-
 def _is_primary_classical_witness(sref: str, raw_sql_cat: str, cand_cat: str) -> bool:
     """Allow witness promotion only onto genuine primary/classical strata or major Rishonim."""
-    low_sql = (raw_sql_cat or "").lower()
-    if any(k in low_sql for k in ("acharonim", "chassidus", "shem_mishmuel", "maharal")):
-        return False
-    if cand_cat in ("tanach", "bavli", "yerushalmi", "midrash_halacha", "zohar_kabbalah"):
-        return True
-    if cand_cat == "mishnah_tosefta":
-        return sref.startswith(("Mishnah ", "Tosefta ", "Pirkei Avot", "Avot"))
-    if cand_cat == "midrash_aggadah":
-        return not sref.startswith("Midrash Pinchas")
-    if cand_cat == "rishonim":
-        return sref.startswith(_CLASSICAL_RISHONIM_PREFIXES)
-    return False
+    return is_primary_classical_witness(sref, raw_sql_cat, cand_cat)
 
 
 def repair_wrong_witness_citations(
@@ -1227,6 +1206,9 @@ def repair_wrong_witness_citations(
 
         cur_matched = sum(1 for qw in q_words if _word_matches_stems(qw, cur_stems))
         cur_ov = czm.asymmetric_word_overlap(exact_text, cur_full)
+        cur_ref = (cit.get("sefaria_ref") or "").strip()
+        cur_sql_row = sqlite_cur.execute("SELECT category FROM segments WHERE sefaria_ref=?", (cur_ref,)).fetchone()
+        cur_sql_cat = (cur_sql_row[0] if cur_sql_row else "") or cit.get("category") or ""
 
         rare_probes = [p for _, p in missing_rare]
         cands_seen: dict[str, tuple[str, str, str, str, str]] = {}
@@ -1252,14 +1234,14 @@ def repair_wrong_witness_citations(
                 continue
         cands = list(cands_seen.values())
 
-        best_cand: tuple[int, float, int, int, str, str, str, str, str] | None = None
+        best_cand: tuple[int, float, int, int, int, str, str, str, str, str] | None = None
         for fsr, furl, fcat_raw, ftext, fhref in cands:
-            if not ftext or fsr == cit.get("sefaria_ref"):
+            if not ftext or fsr == cur_ref:
                 continue
             if hrr.is_non_classical_ref(fsr):
                 continue
             cand_cat = hrr.citation_category_for_ref(fsr, fcat_raw)
-            if not _is_primary_classical_witness(fsr, fcat_raw or "", cand_cat):
+            if not is_chronologically_eligible_upgrade(cur_ref, cur_sql_cat, fsr, fcat_raw or cand_cat):
                 continue
             cand_stems = _stem_set_for_text(ftext)
             if not any(_word_matches_stems(qw, cand_stems) for qw, _ in missing_rare):
@@ -1271,16 +1253,17 @@ def repair_wrong_witness_citations(
                 continue
             if cand_ov < max(0.25, cur_ov - 0.05):
                 continue
+            cand_tier, _ = classify_witness_chronology(fsr, fcat_raw or cand_cat)
             cat_p = czm.CLASSICAL_CAT_PRIORITY.get(cand_cat, 50)
             is_daf_ref = 1 if re.search(r"\b\d+[ab]:", fsr) else 0
-            score_t = (cand_matched, cand_ov, is_daf_ref, -cat_p, fsr, furl, cand_cat, ftext, fhref or "")
+            score_t = (cand_matched, cand_ov, is_daf_ref, -cand_tier, -cat_p, fsr, furl, cand_cat, ftext, fhref or "")
             if best_cand is None or score_t > best_cand:
                 best_cand = score_t
 
         if not best_cand:
             continue
 
-        _, cand_ov, _, _, new_ref, new_url, new_cat, new_text, new_href = best_cand
+        _, cand_ov, _, _, _, new_ref, new_url, new_cat, new_text, new_href = best_cand
         cit["sefaria_ref"] = new_ref
         if new_url:
             cit["sefaria_url"] = new_url
@@ -1320,12 +1303,17 @@ def backfill_known_distinctive_citations(
     sqlite_cur: sqlite3.Cursor | None = None,
     audits_by_id: dict[str, dict[str, Any]] | None = None,
     lic_resolver: Any = None,
+    *,
+    memory_doc: dict[str, Any] | None = None,
 ) -> bool:
     """
-    Backfill verified high-IDF corpus-memory citations (such as `תבעל לטפסר תחילה` ->
-    `Rashi on Shabbat 23a:2:1`) onto segments where they appear uncited.
+    Backfill verified high-IDF corpus-memory citations (auto-mined into `corpus_quote_memory.json`
+    plus promoted `AdaptiveLearningStore` witnesses) onto segments where they appear uncited.
     """
     if sqlite_cur is None:
+        return False
+    mem = memory_doc if memory_doc is not None else load_corpus_quote_memory()
+    if not (mem.get("entries") or []):
         return False
     mid = doc["maamar_id"]
     cits = list(doc.get("citations") or [])
@@ -1340,115 +1328,158 @@ def backfill_known_distinctive_citations(
             continue
         subs = (seg.get("editorial") or {}).get("sub_segments") or []
 
-        for rx, target_ref, default_role in _KNOWN_DISTINCTIVE_QUOTES:
-            for m in rx.finditer(raw):
-                cs, ce = m.start(), m.end()
-                if subs and not any(int(sb["raw_start"]) <= cs and ce <= int(sb["raw_end"]) for sb in subs):
-                    continue
-                all_cur = cits + new_cits
-                already_cov = any(
-                    int(c["seg_index"]) == si and max(cs, int(a["char_start"])) < min(ce, int(a["char_end"]))
-                    for c in all_cur
-                    for a in [c["source_anchor"]] + list(c.get("extra_anchors") or [])
-                )
-                if already_cov:
-                    continue
-                row = sqlite_cur.execute(
-                    """
-                    SELECT sefaria_url, category, he_text,
-                           COALESCE(NULLIF(he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=segments.sefaria_ref))
-                    FROM segments WHERE sefaria_ref=?
-                    """,
-                    (target_ref,),
-                ).fetchone()
-                if not row or not row[2]:
-                    continue
-                t_url, t_cat_raw, t_he, t_href = row
-                ex = raw[cs:ce]
-                existing_same = next(
-                    (c for c in all_cur if int(c["seg_index"]) == si and c.get("sefaria_ref") == target_ref),
-                    None,
-                )
-                if existing_same is not None:
-                    eas = existing_same.setdefault("extra_anchors", [])
-                    eas.append({"char_start": cs, "char_end": ce, "exact_text": ex})
-                    deduped = _merge_non_overlapping_anchors([existing_same["source_anchor"]] + eas)
-                    existing_same["source_anchor"] = deduped[0]
-                    if len(deduped) > 1:
-                        existing_same["extra_anchors"] = deduped[1:]
-                    else:
-                        existing_same.pop("extra_anchors", None)
-                    changed = True
-                    continue
-
-                seq = 1
-                cid = f"cit-mem-{mid}-s{si:02d}-{seq:02d}"
-                while cid in existing_ids:
-                    seq += 1
-                    cid = f"cit-mem-{mid}-s{si:02d}-{seq:02d}"
-                existing_ids.add(cid)
-                aid = f"aud-{cid}"
-
-                cand_cat = hrr.citation_category_for_ref(target_ref, t_cat_raw)
-                disp_he = hrr.resolve_hebrew_ref(target_ref, t_href or "")
-                excerpt_he = _center_excerpt_for_anchor(t_he, ex, max_len=560)
-                sm_ref = f"{doc['provenance']['sefaria_ref']}:{si}"
-
-                new_cit: dict[str, Any] = {
-                    "citation_id": cid,
-                    "seg_index": si,
-                    "source_anchor": {"char_start": cs, "char_end": ce, "exact_text": ex},
-                    "category": cand_cat,
-                    "citation_mode": "direct_quote",
-                    "usage_role": default_role,
-                    "display_ref_he": disp_he,
-                    "sefaria_ref": target_ref,
-                    "sefaria_url": t_url,
-                    "canonical_excerpt_he": excerpt_he,
-                    "source_text_available": True,
-                    "source_provider": "sefaria",
-                    "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": True},
-                    "verification": {
-                        "status": "verified_exact",
-                        "method": "deterministic_ngram",
-                        "confidence": 0.95,
-                        "audit_id": aid,
-                    },
-                }
-                if lic_resolver is not None:
-                    lic_meta = lic_resolver.resolve("sefaria", sefaria_ref=target_ref, sefaria_url=t_url)
-                    for lk in ("source_license", "source_license_url", "source_version_title", "source_version_url"):
-                        if lic_meta.get(lk):
-                            new_cit[lk] = lic_meta[lk]
-                if audits_by_id is not None:
-                    audits_by_id[aid] = {
-                        "audit_id": aid,
-                        "connection_class": "citation",
-                        "target_object_id": cid,
-                        "context_isolation_guarantee": {
-                            "fresh_stateless_session": True,
-                            "generator_cot_excluded": True,
-                            "generator_rationale_excluded_in_stage1": True,
-                            "target_text_fetched_from_local_db": True,
-                        },
-                        "blind_inputs": {
-                            "shem_mishmuel_ref": sm_ref,
-                            "candidate_sefaria_ref": target_ref,
-                            "input_payload_sha256": hashlib.sha256(f"{cid}:{target_ref}:{ex}".encode()).hexdigest(),
-                        },
-                        "deterministic_checks": {
-                            "ref_exists_in_local_sefaria_db": True,
-                            "anchor_substring_exact": True,
-                            "ngram_jaccard_overlap": 0.95,
-                        },
-                        "verdict": "accepted",
-                    }
-                new_cits.append(new_cit)
+        for cs, ce, target_ref, default_role in find_memory_quote_matches(raw, mem):
+            if subs and not any(int(sb["raw_start"]) <= cs and ce <= int(sb["raw_end"]) for sb in subs):
+                continue
+            all_cur = cits + new_cits
+            already_cov = any(
+                int(c["seg_index"]) == si and max(cs, int(a["char_start"])) < min(ce, int(a["char_end"]))
+                for c in all_cur
+                for a in [c["source_anchor"]] + list(c.get("extra_anchors") or [])
+            )
+            if already_cov:
+                continue
+            row = sqlite_cur.execute(
+                """
+                SELECT sefaria_url, category, he_text,
+                       COALESCE(NULLIF(he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=segments.sefaria_ref))
+                FROM segments WHERE sefaria_ref=?
+                """,
+                (target_ref,),
+            ).fetchone()
+            if not row or not row[2]:
+                continue
+            t_url, t_cat_raw, t_he, t_href = row
+            ex = raw[cs:ce]
+            # Deterministic stem-coverage gate prevents false positives from corpus quote memory
+            t_stems = _stem_set_for_text(t_he)
+            ex_cw = [w for w in czm.norm_cons(czm.expand_aramaic_abbrs(ex)).split() if len(w) >= 3 and w not in czm.STOPWORDS_HE]
+            if ex_cw and sum(1 for w in ex_cw if _word_matches_stems(w, t_stems)) / len(ex_cw) < 0.65:
+                continue
+            existing_same = next(
+                (c for c in all_cur if int(c["seg_index"]) == si and c.get("sefaria_ref") == target_ref),
+                None,
+            )
+            if existing_same is not None:
+                eas = existing_same.setdefault("extra_anchors", [])
+                eas.append({"char_start": cs, "char_end": ce, "exact_text": ex})
+                deduped = _merge_non_overlapping_anchors([existing_same["source_anchor"]] + eas)
+                existing_same["source_anchor"] = deduped[0]
+                if len(deduped) > 1:
+                    existing_same["extra_anchors"] = deduped[1:]
+                else:
+                    existing_same.pop("extra_anchors", None)
                 changed = True
+                continue
+
+            seq = 1
+            cid = f"cit-mem-{mid}-s{si:02d}-{seq:02d}"
+            while cid in existing_ids:
+                seq += 1
+                cid = f"cit-mem-{mid}-s{si:02d}-{seq:02d}"
+            existing_ids.add(cid)
+            aid = f"aud-{cid}"
+
+            cand_cat = hrr.citation_category_for_ref(target_ref, t_cat_raw)
+            disp_he = hrr.resolve_hebrew_ref(target_ref, t_href or "")
+            excerpt_he = _center_excerpt_for_anchor(t_he, ex, max_len=560)
+            sm_ref = f"{doc['provenance']['sefaria_ref']}:{si}"
+
+            new_cit: dict[str, Any] = {
+                "citation_id": cid,
+                "seg_index": si,
+                "source_anchor": {"char_start": cs, "char_end": ce, "exact_text": ex},
+                "category": cand_cat,
+                "citation_mode": "direct_quote",
+                "usage_role": default_role,
+                "display_ref_he": disp_he,
+                "sefaria_ref": target_ref,
+                "sefaria_url": t_url,
+                "canonical_excerpt_he": excerpt_he,
+                "source_text_available": True,
+                "source_provider": "sefaria",
+                "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": True},
+                "verification": {
+                    "status": "verified_exact",
+                    "method": "deterministic_ngram",
+                    "confidence": 0.95,
+                    "audit_id": aid,
+                },
+            }
+            if lic_resolver is not None:
+                lic_meta = lic_resolver.resolve("sefaria", sefaria_ref=target_ref, sefaria_url=t_url)
+                for lk in ("source_license", "source_license_url", "source_version_title", "source_version_url"):
+                    if lic_meta.get(lk):
+                        new_cit[lk] = lic_meta[lk]
+            if audits_by_id is not None:
+                audits_by_id[aid] = {
+                    "audit_id": aid,
+                    "connection_class": "citation",
+                    "target_object_id": cid,
+                    "context_isolation_guarantee": {
+                        "fresh_stateless_session": True,
+                        "generator_cot_excluded": True,
+                        "generator_rationale_excluded_in_stage1": True,
+                        "target_text_fetched_from_local_db": True,
+                    },
+                    "blind_inputs": {
+                        "shem_mishmuel_ref": sm_ref,
+                        "candidate_sefaria_ref": target_ref,
+                        "input_payload_sha256": hashlib.sha256(f"{cid}:{target_ref}:{ex}".encode()).hexdigest(),
+                    },
+                    "deterministic_checks": {
+                        "ref_exists_in_local_sefaria_db": True,
+                        "anchor_substring_exact": True,
+                        "ngram_jaccard_overlap": 0.95,
+                    },
+                    "verdict": "accepted",
+                }
+            new_cits.append(new_cit)
+            changed = True
 
     if new_cits:
         doc["citations"] = cits + new_cits
     return changed
+
+
+def _resolve_singleton_zohar_daf(
+    sref: str,
+    ex: str,
+    cur_ov: float,
+    sqlite_cur: sqlite3.Cursor,
+) -> tuple[str, str, str, str] | None:
+    """Resolve a coarse `Zohar <vol>:<daf><ab>` ref directly to its Parsha:section row in SQLite."""
+    m = _ZOHAR_DAF_REF_RE.match((sref or "").strip())
+    if not m:
+        return None
+    vol = int(m.group(1))
+    daf_amud = m.group(2)
+    parsha_prefixes = zohar_daf_to_parsha_refs(vol, daf_amud)
+    if not parsha_prefixes:
+        return None
+    best: tuple[float, str, str, str, str] | None = None
+    for pref in parsha_prefixes:
+        try:
+            rows = sqlite_cur.execute(
+                """
+                SELECT s.sefaria_ref, s.sefaria_url, s.he_text,
+                       COALESCE(NULLIF(s.he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=s.sefaria_ref))
+                FROM segments s
+                WHERE s.sefaria_ref LIKE ? AND s.word_count <= 2500
+                """,
+                (f"{pref} %",),
+            ).fetchall()
+        except sqlite3.Error:
+            continue
+        for rsref, rurl, rhe, rhref in rows:
+            if not rhe or _ZOHAR_DAF_REF_RE.match(rsref):
+                continue
+            ov = czm.asymmetric_word_overlap(ex, rhe)
+            if ov >= max(0.45, cur_ov) and (best is None or ov > best[0]):
+                best = (ov, rsref, rurl or "", rhe, rhref or "")
+    if best is None:
+        return None
+    return best[1], best[2], best[3], best[4]
 
 
 def canonicalize_zohar_and_repeated_quotes(
@@ -1459,11 +1490,11 @@ def canonicalize_zohar_and_repeated_quotes(
 ) -> bool:
     """
     Unify coarse daf-level Zohar refs (e.g. `Zohar 2:85a`) and divergent repeated-quote
-    refs inside the same maamar onto the exact Parsha:section / higher-overlap ref when
-    both citations share >= 3 content words in the same category.
+    refs inside the same maamar onto the exact Parsha:section / higher-overlap ref, with
+    direct `Zohar, Parsha` SQLite fallback even for singleton Zohar daf citations.
     """
     cits = doc.get("citations") or []
-    if len(cits) < 2:
+    if not cits:
         return False
     changed = False
 
@@ -1488,10 +1519,14 @@ def canonicalize_zohar_and_repeated_quotes(
             continue
         is_coarse_zohar = bool(_ZOHAR_DAF_REF_RE.match(sref))
         cur_ov = czm.asymmetric_word_overlap(ex, cit.get("canonical_excerpt_he") or "")
-        if not is_coarse_zohar and cur_ov >= 0.45:
+        if not is_coarse_zohar and (cur_ov >= 0.45 or len(cits) < 2):
             continue
 
-        best_peer: dict[str, Any] | None = None
+        new_ref = ""
+        new_url = ""
+        new_disp = ""
+        new_full = ""
+
         for peer in cits:
             if peer is cit or peer.get("source_provider", "sefaria") != "sefaria":
                 continue
@@ -1510,19 +1545,27 @@ def canonicalize_zohar_and_repeated_quotes(
                 continue
             peer_ov = czm.asymmetric_word_overlap(ex, peer_full)
             if peer_ov > cur_ov + 0.15 or (is_coarse_zohar and peer_ov >= 0.45):
-                best_peer = peer
+                new_ref = pref
+                new_url = peer.get("sefaria_url") or ""
+                new_disp = peer.get("display_ref_he") or ""
+                new_full = peer_full
                 break
 
-        if best_peer is None:
+        if not new_ref and is_coarse_zohar and sqlite_cur is not None:
+            singleton_hit = _resolve_singleton_zohar_daf(sref, ex, cur_ov, sqlite_cur)
+            if singleton_hit is not None:
+                new_ref, new_url, new_full, rhref = singleton_hit
+                new_disp = hrr.resolve_hebrew_ref(new_ref, rhref or cit.get("display_ref_he") or "")
+
+        if not new_ref:
             continue
 
-        new_ref = best_peer["sefaria_ref"]
         cit["sefaria_ref"] = new_ref
-        if best_peer.get("sefaria_url"):
-            cit["sefaria_url"] = best_peer["sefaria_url"]
-        cit["display_ref_he"] = best_peer["display_ref_he"]
-        peer_full = _fetch_full_source_text(best_peer, sqlite_cur)
-        cit["canonical_excerpt_he"] = _center_excerpt_for_anchor(peer_full, ex, max_len=560)
+        if new_url:
+            cit["sefaria_url"] = new_url
+        if new_disp:
+            cit["display_ref_he"] = new_disp
+        cit["canonical_excerpt_he"] = _center_excerpt_for_anchor(new_full, ex, max_len=560)
         cit.pop("quote_spans", None)
         if lic_resolver is not None:
             lic_meta = lic_resolver.resolve("sefaria", sefaria_ref=new_ref, sefaria_url=cit.get("sefaria_url", ""))
@@ -1540,6 +1583,24 @@ def canonicalize_zohar_and_repeated_quotes(
     return changed
 
 
+def _token_idf_weight(sqlite_cur: sqlite3.Cursor, word: str, cache: dict[str, float]) -> float:
+    """Compute bounded IDF `log(1 + 728180 / (1 + df))` using SQLite FTS5, with safe fallback."""
+    if word in cache:
+        return cache[word]
+    probe = _strip_single_proclitic(word) if len(word) >= 4 else word
+    try:
+        rows = sqlite_cur.execute(
+            "SELECT 1 FROM segments_fts WHERE he_consonants MATCH ? LIMIT 2500",
+            (f'"{probe}"',),
+        ).fetchall()
+        df = len(rows)
+        w = math.log(1.0 + 728_180.0 / (1.0 + df))
+    except sqlite3.Error:
+        w = 3.0
+    cache[word] = w
+    return w
+
+
 def trim_kushya_anchors_and_recenter(
     doc: dict[str, Any],
     sqlite_cur: sqlite3.Cursor | None = None,
@@ -1547,12 +1608,13 @@ def trim_kushya_anchors_and_recenter(
     """
     Trim trailing analytical *kushya* clauses (`ולמה...`, `ומדוע...`) from paraphrase anchors
     when absent from the target source, and re-center any `canonical_excerpt_he` that missed
-    the anchor's source-matching content tokens (e.g. `Bereshit Rabbah 84:5` `נפח`/`זהבי`).
+    high-IDF source-matching content tokens (e.g. `Bereshit Rabbah 84:5` `נפח`/`זהבי`).
     """
     if sqlite_cur is None:
         return False
     segs_by_idx = {int(s["seg_index"]): s for s in doc.get("segments", [])}
     changed = False
+    idf_cache: dict[str, float] = {}
 
     for cit in doc.get("citations") or []:
         if cit.get("source_provider", "sefaria") != "sefaria" or not cit.get("source_text_available", True):
@@ -1585,29 +1647,29 @@ def trim_kushya_anchors_and_recenter(
                         anc["char_end"] = new_ce
                         anc["exact_text"] = raw[new_cs:new_ce] if raw else ex[: new_ce - new_cs]
                         ex = anc["exact_text"]
+                        focus_ex = ex
                         cit.pop("quote_spans", None)
                         changed = True
 
-        # Check whether canonical_excerpt_he misses source-matching tokens present in full_txt
-        _generic_recenter_skip = {"משל", "המשיל", "אמר", "ואמר", "דאמר", "שאמר", "כתב", "כתיב", "דבר", "דברים"}
+        # Check IDF-weighted coverage of source-matching content tokens in canonical_excerpt_he
         matched_q_words = [
             w
             for w in czm.norm_cons(czm.expand_aramaic_abbrs(focus_ex)).split()
-            if len(w) >= 3
-            and w not in czm.STOPWORDS_HE
-            and w not in _generic_recenter_skip
-            and _word_matches_stems(w, full_stems)
+            if len(w) >= 3 and w not in czm.STOPWORDS_HE and _word_matches_stems(w, full_stems)
         ]
         if not matched_q_words:
             continue
+        weights = {w: _token_idf_weight(sqlite_cur, w, idf_cache) for w in matched_q_words}
+        high_idf_words = [w for w in matched_q_words if weights[w] >= 5.65] or matched_q_words
         cur_ex = cit.get("canonical_excerpt_he") or ""
         cur_ex_stems = _stem_set_for_text(cur_ex)
-        in_cur = sum(1 for w in matched_q_words if _word_matches_stems(w, cur_ex_stems))
-        if in_cur < len(matched_q_words):
-            recentered = _center_excerpt_for_anchor(full_txt, " ".join(matched_q_words), max_len=560)
+        cur_score = sum(weights[w] for w in high_idf_words if _word_matches_stems(w, cur_ex_stems))
+        max_score = sum(weights[w] for w in high_idf_words)
+        if cur_score + 0.01 < max_score:
+            recentered = _center_excerpt_for_anchor(full_txt, " ".join(high_idf_words), max_len=560)
             rec_stems = _stem_set_for_text(recentered)
-            in_rec = sum(1 for w in matched_q_words if _word_matches_stems(w, rec_stems))
-            if in_rec > in_cur and recentered != cur_ex:
+            rec_score = sum(weights[w] for w in high_idf_words if _word_matches_stems(w, rec_stems))
+            if rec_score > cur_score + 0.01 and recentered != cur_ex:
                 cit["canonical_excerpt_he"] = recentered
                 cit.pop("quote_spans", None)
                 if isinstance(cit.get("diyuk_check"), dict):

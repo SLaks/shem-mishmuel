@@ -30,9 +30,11 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import citation_zone_matcher as czm  # noqa: E402
+import merge_extracted_citations as mec  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 import verify_and_resolve_extractions as vre  # noqa: E402
 from smlib.batching import derive_run_seed  # noqa: E402
+from smlib.hebrew_norm import matches_with_proclitics  # noqa: E402
 from smlib.hebrew_text import DIACRITICS_RE, HTML_TAG_RE, clean_html, strip_diacritics  # noqa: E402
 from smlib.io import atomic_write_json, atomic_write_text, open_sqlite  # noqa: E402
 
@@ -45,33 +47,9 @@ MAX_BLIND_ITEMS = 60
 NIKUD_TAAMIM_RE = DIACRITICS_RE
 HTML_RE = HTML_TAG_RE
 
-INTRO_WORDS = {
-    "כתיב",
-    "דכתיב",
-    "וכתיב",
-    "שנאמר",
-    "ושנאמר",
-    "כמש",
-    "וכמש",
-    "בפסוק",
-    "ובפסוק",
-    "ברשי",
-    "וברשי",
-    "פרשי",
-    "ופרשי",
-    "במדרש",
-    "ובמדרש",
-    "בשס",
-    "ובשס",
-    "בגמרא",
-    "ובגמרא",
-    "אמר",
-    "דאמר",
-    "ואמר",
-    "וזל",
-    "ובזה",
-    "עוד",
-}
+INTRO_WORDS: frozenset[str] = frozenset(
+    {czm.norm_cons(s) for s in mec.CANONICAL_INTRO_STEMS if czm.norm_cons(s)} | {"בזה", "עוד"}
+)
 
 
 def sha256_str(s: str) -> str:
@@ -87,7 +65,11 @@ def clean_for_blind_llm(text: str, preserve_masora: bool = False) -> str:
 
 def content_word_count(exact_text: str) -> int:
     expanded = czm.norm_cons(rtr.expand_unambiguous_acronyms_for_search(exact_text))
-    words = [w for w in expanded.split() if len(w) >= 2 and w not in czm.STOPWORDS_HE and w not in INTRO_WORDS]
+    words = [
+        w
+        for w in expanded.split()
+        if len(w) >= 2 and w not in czm.STOPWORDS_HE and not matches_with_proclitics(w, INTRO_WORDS)
+    ]
     return len(words)
 
 
@@ -265,6 +247,14 @@ def main() -> int:
                 }
                 if (cit.get("diyuk") or "").strip():
                     item_payload["diyuk"] = cit["diyuk"].strip()
+                if isinstance(cit.get("comparative_rival"), dict):
+                    comp = cit["comparative_rival"]
+                    item_payload["mode"] = comp.get("mode", "comparative_witness_ab")
+                    item_payload["candidate_b_ref"] = comp.get("candidate_b_ref", "")
+                    item_payload["candidate_b_text"] = clean_for_blind_llm(
+                        comp.get("candidate_b_text", ""), preserve_masora=keep_masora
+                    )[:600]
+                    item_payload["missing_rare_tokens"] = list(comp.get("missing_rare_tokens") or [])
                 grouped_by_passage[sm_win].append(item_payload)
 
     # Inject >= 6% shuffled negative Canary Decoys (mismatched real Sefaria citations on real passages)

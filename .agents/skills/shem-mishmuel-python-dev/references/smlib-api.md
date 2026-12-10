@@ -101,7 +101,7 @@ Non-`assert` verification gates (enforced even under `python -O`):
 - Loaded from shared lexicon `web/matching-lexicon.json`: `load_matching_lexicon()`, `STOPWORDS_HE`, `STOPWORDS_SKEL`, `ARAMAIC_STOPWORDS_SKEL`, `FINAL_LETTER_TRANS`.
 - `norm_quotes(text)`, `fold_final_letters(text)`, `expand_piotrkow_contractions(text)`, `expand_search_abbreviations(text, *, include_aramaic=True)`.
 - `norm_search_text(text, *, expand_abbr=False, normalize_divine=True, fold_finals=False)`: maqaf-safe consonantal normalization unifying Divine-Name spellings and collapsing punctuation to spaces.
-- `skeleton_vav_yod(text)`, `strip_proclitics(word, *, max_strip=2, min_stem_len=3)`, `core_hebrew_stem(word, *, fold_finals=False)`, `aramaic_stem_norm(word)`, `aramaic_skeleton(text)`, `stem_hebrew_word(word, *, aramaic=False, skeleton=True, fold_finals=False)`, `tokenize_hebrew(...)`.
+- `skeleton_vav_yod(text)`, `strip_proclitics(word, *, max_strip=2, min_stem_len=3)`, `is_valid_proclitic_prefix(prefix)`, `canonical_prefix_free_stem(token, *, min_core_len=2)`, `strip_proclitic_prefix(token, known_stems, *, allow_leading_he_drop=True)`, `matches_with_proclitics(token, stems)`, `point_proclitic_prefix(prefix, pointed_stem)`, `deduplicate_proclitic_aliases(aliases, *, known_roots=(), min_core_len=2)`, `core_hebrew_stem(word, *, fold_finals=False)`, `aramaic_stem_norm(word)`, `aramaic_skeleton(text)`, `stem_hebrew_word(word, *, aramaic=False, skeleton=True, fold_finals=False)`, `tokenize_hebrew(...)`.
 - `parse_hebrew_gematria(tok, *, max_val=1000)`, `int_to_hebrew_gematria(n)`, `center_excerpt(raw_he, query_text, *, max_len=560, anchor_char_pos=None)`.
 
 ---
@@ -134,10 +134,24 @@ Non-`assert` verification gates (enforced even under `python -O`):
 
 ## `smlib/adaptive_learning.py` (Post-Canary Self-Healing Learning Store)
 
-- `DEFAULT_LEARNING_PATH` (`local_db/pipeline_learning.json`), `RulePolicy(mode, min_count, min_distinct_sources, min_rate)`, `PIPELINE_POLICIES` across all `7` verification pipelines (`typo`, `parallel`, `vague`, `authority_cue`, `selfref`, `unresolved_hunter`, `core_citation`).
+- `DEFAULT_LEARNING_PATH` (`local_db/pipeline_learning.json`), `RulePolicy(mode, min_count, min_distinct_sources, min_rate)`, `PIPELINE_POLICIES` across all `8` pipelines (`typo`, `parallel`, `vague`, `authority_cue`, `selfref`, `unresolved_hunter`, `core_citation`, `nikud`).
 - `AdaptiveLearningStore.load(path=None)` / `.save()`: atomic JSON persistence with corruption recovery, per-run idempotency (`has_applied_run`, `mark_run_applied`), hysteresis promotion/auto-demotion (`record_observation`, `get_active_set`, `get_active_payloads`), immutable human overrides (`pin`, `revoke`), and channel precision/drift tracking (`record_channel_metric`, `detect_channel_drift`, `summary_report`).
 - `record_typo_run_feedback(...)`: records Stage 1 + Stage 2 typo/nikud outcomes strictly post-Canary while skipping `is_canary` / `tid.startswith("canary")` decoys and respecting `protected_geresh`.
+- `sync_contextual_overrides_to_learning(overrides_path, shards_dir, store, ...)`: extracts surrounding contexts from `local_db/nikud_contextual_overrides.json`, cross-checks corpus-wide bigram agreement + consonant invariance, and auto-promotes recurring patterns into `nikud.learned_bigram_overrides`.
 - **Unit-test isolation**: Always pass an explicit temp `learning_path` or `use_learning=False` in offline tests; production write hooks run only when operating on real repo data after `enforce_canary_gate` passes.
+
+---
+
+## `smlib/chronology.py` (Chronological Witness Tiering & SQLite Migration)
+
+- Canonical tiers: `TIER_TANAKH` (`1`), `TIER_CHAZAL` (`2`), `TIER_GEONIM_ZOHAR` (`3`), `TIER_RISHONIM` (`4`), `TIER_EARLY_ACHARONIM` (`5`), `TIER_LATE_ACHARONIM` (`6`), `TIER_MODERN_OR_SELF` (`7`), `PRIMARY_CLASSICAL_MAX_TIER` (`4`).
+- `classify_witness_chronology(sefaria_ref, sql_category="") -> tuple[int, int | None]`, `is_primary_classical_witness(...)`, `is_chronologically_eligible_upgrade(...)`, and `migrate_sqlite_chronology(db_path=DEFAULT_SQLITE_PATH)`.
+
+---
+
+## `smlib/corpus_quote_memory.py` (Auto-Mined Corpus Citation Memory)
+
+- `DEFAULT_MEMORY_PATH` (`local_db/corpus_quote_memory.json`), `build_corpus_quote_memory(...)`, `load_corpus_quote_memory(memory_path=...)`, `find_memory_quote_matches(raw_text, memory_doc)`.
 
 ---
 

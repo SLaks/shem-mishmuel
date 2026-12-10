@@ -1408,6 +1408,28 @@ def scan_post_merge(
                             }
                         )
 
+    cache_dir = ROOT / "local_db" / "nakdan_ktivmale_cache"
+    all_mids = sorted(sp.stem for sp in (DATA_DIR / "maamarim").rglob("*.json"))
+    missing_cache_mids = [m for m in all_mids if not (cache_dir / f"{m}.json").exists()]
+    if missing_cache_mids and (run_mids is None or any(m in run_mids for m in missing_cache_mids)):
+        scoped_missing = (
+            [m for m in missing_cache_mids if m in run_mids] if run_mids is not None else missing_cache_mids
+        )
+        if scoped_missing:
+            issues.append(
+                {
+                    "stage": "post-merge",
+                    "severity": "investigate",
+                    "issue_type": "missing_dicta_cache",
+                    "target_id": f"{len(scoped_missing)}_shards",
+                    "dedup_key": f"missing_dicta_cache:{len(scoped_missing)}:{scoped_missing[0]}",
+                    "detail": (
+                        f"{len(scoped_missing)} shard(s) lack local_db/nakdan_ktivmale_cache JSON "
+                        f"(first: {scoped_missing[:5]}); Layer 4 morph sieve skipped without Dicta cache."
+                    ),
+                }
+            )
+
     if log_issues:
         added = append_issues(issues)
         write_summary_markdown()

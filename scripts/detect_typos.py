@@ -86,6 +86,7 @@ LOCAL_DB = ROOT / "local_db"
 SQLITE_PATH = LOCAL_DB / "sefaria.sqlite"
 TYPO_OVERRIDES_PATH = LOCAL_DB / "typo_overrides.json"
 CONTEXTUAL_OVERRIDES_PATH = LOCAL_DB / "nikud_contextual_overrides.json"
+ROUTED_NIKUD_TYPOS_PATH = LOCAL_DB / "nikud_routed_typo_candidates.json"
 TYPO_AUDIT_LOG_PATH = LOCAL_DB / "logs" / "typo_audit_summary.json"
 
 HEBREW_ALPHABET = tuple("אבגדהוזחטיךכלםמןנסעףפץצקרשת")
@@ -2512,6 +2513,16 @@ def scan_corpus_candidates(
                     )
                 )
 
+    routed_by_seg: dict[tuple[str, int], list[dict[str, Any]]] = defaultdict(list)
+    if ROUTED_NIKUD_TYPOS_PATH.exists():
+        try:
+            r_doc = json.loads(ROUTED_NIKUD_TYPOS_PATH.read_text(encoding="utf-8"))
+            for rit in r_doc.get("items") or []:
+                if isinstance(rit, dict) and rit.get("maamar_id"):
+                    routed_by_seg[(str(rit["maamar_id"]), int(rit.get("seg_index", 0)))].append(rit)
+        except Exception as exc:
+            log.debug("Could not read %s: %s", ROUTED_NIKUD_TYPOS_PATH, exc)
+
     candidates_map: dict[tuple[str, int, int, int], dict[str, Any]] = {}
     chan_counts: Counter[str] = Counter()
     ocr_idx_by_key: dict[tuple[str, int, int, int], int] = {}
@@ -2720,6 +2731,25 @@ def scan_corpus_candidates(
                         "suggested_nikud": nha["suggested_nikud"],
                         "reason": nha["reason"],
                     }
+
+                # Strategy J: Routed consonant-mismatch variants surfaced by nikud audits
+                for r_it in routed_by_seg.get((mid, s_idx), []):
+                    r_ti = int(r_it.get("tok_idx", -1))
+                    if not (0 <= r_ti < len(tok_spans)):
+                        continue
+                    ts_r, te_r, orig_r = trim_token_span(raw, tok_spans[r_ti][0], tok_spans[r_ti][1])
+                    if te_r <= ts_r:
+                        continue
+                    bp = b_scores[r_ti] if r_ti < len(b_scores) else 0.0
+                    cand = _ensure_cand(mid, s_idx, ts_r, te_r, r_ti, raw, nk_words, tok_spans, bp)
+                    _add_channel_and_neighbor(
+                        cand,
+                        "nikud_audit_route",
+                        word=(str(r_it.get("suggested_he") or "") or None),
+                        edit_kind="vav_yod_variant",
+                        ocr_pair=True,
+                    )
+                    cand["signals"]["nikud_audit_reason"] = str(r_it.get("reason") or "")
 
                 # Channels A (BEREL) & C (Hapax / Recurring-OCR Ratio / Proclitic-Filter / 2-Edit OCR / Medial-Final / Split)
                 for t_idx, (ws_s, ws_e, _rtok) in enumerate(tok_spans):

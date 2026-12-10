@@ -550,6 +550,18 @@ def rebuild_and_commit_corpus_indexes(
     if audits_doc is not None:
         legacy_monolith = d_dir / "audits" / LEGACY_MONOLITHIC_FILENAME
         legacy_monolith.unlink(missing_ok=True)
+    # Refresh auto-mined Corpus Quote Memory whenever committing against a full workspace with sefaria.sqlite
+    workspace_local_db = d_dir.parent / "local_db"
+    if (workspace_local_db / "sefaria.sqlite").exists():
+        from .corpus_quote_memory import build_corpus_quote_memory
+
+        build_corpus_quote_memory(
+            shard_docs=dict(shard_docs),
+            sqlite_path=workspace_local_db / "sefaria.sqlite",
+            learning_path=workspace_local_db / "pipeline_learning.json",
+            out_path=workspace_local_db / "corpus_quote_memory.json",
+            write=True,
+        )
     result.update(
         {
             "counts": {

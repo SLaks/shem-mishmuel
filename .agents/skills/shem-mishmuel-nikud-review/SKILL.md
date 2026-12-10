@@ -16,6 +16,16 @@ Activate this workflow:
 
 ---
 
+## Step 0 — Run Zero-LLM Global Nikud & Cache Telemetry First
+
+Before selecting manual sample shards, run [audit_corpus_health.py](../../../scripts/audit_corpus_health.py) (also invoked by `validate_data.py --report`) to surface **all** global corpus bigram vocalization outliers (`minority_bigram_outliers`) and identify any sections missing `local_db/nakdan_ktivmale_cache/<maamar_id>.json`:
+
+```powershell
+uv run python scripts/audit_corpus_health.py --report
+```
+
+Include high-signal outlier shards alongside your stratified sample below, and backfill missing Dicta Nakdan caches (`uv run python scripts/repair_nikud_and_homographs.py --fetch-dicta`) so Layer 4 `classify_morph_clash()` runs uniformly across 100% of sections.
+
 ## Step 1 — Stratified Corpus Sampling
 
 Select a compact, representative sample of shards spanning sections and historical eras (`5670`–`5686`: pre-WWI Sochatchov, WWI Lodz, post-WWI Otwock), avoiding shards already manually audited in the current session.
@@ -96,11 +106,11 @@ Once the Flash auditors return their findings:
 
 Route each confirmed pattern to the lowest-maintenance, highest-leverage fix layer (preferring general morphological/syntactic rules over one-off overrides):
 
-1. **General Layer 4 Morph-Clash Rules (`classify_morph_clash`)**: Add syntactic/morphological detectors in [repair_nikud_and_homographs.py](../../../scripts/repair_nikud_and_homographs.py) (e.g. passive-vs-active *nifal*/*hifil* before `אֶת` or definite objects, illegal `keepktivmale` *tsere-yod* `ֵי` vs *chirik-yod* `ִי`, reverse `-וּת`/`-וֹת` number agreement, demonstrative gender/POS agreement, coordinated verb tense parallelism, intra-segment/intra-maamar lemma consistency).
-2. **Deterministic Collocation & Idiom Guardrails (`apply_collocation_guardrails`)**: Fix invariant Rabbinic expressions where one reading is virtually always right (`קְדוֹשֵׁי עֶלְיוֹן`, `בְּרִית הַמָּעוֹר`, `הַמְפָרְשִׁים`, `הֱוֵי עַז`, `יְדוּעִין`, `הַמְשֵׁל וָפַחַד`, `רַבֵּינוּ בַּחְיֵי`, `הָרְשִׁימוּ`, `שֶׁבַּאֲשֶׁר`).
-3. **Lexicon Hinting & Overrides**: Update `MODERN_DOUBLED_PAIRS` in [repair_nikud_and_homographs.py](../../../scripts/repair_nikud_and_homographs.py), [rabbinic_nikud_overrides.json](../../../local_db/rabbinic_nikud_overrides.json), or [nikud_contextual_overrides.json](../../../local_db/nikud_contextual_overrides.json) for OOV loanwords, proper nouns, and context-specific exceptions.
-4. **Sefaria Overlay & Phonotactic Validation**: Fix proclitic alignment in `overlay_sefaria_citations()` and add automated phonotactic/consistency checks (e.g. flagging unpointed medial consonants when a fully vocalized alternative exists).
-5. **Regression Tests & Engineering Notes**: Add offline unit tests in `tests/python/`, run the full `uv` verification suite (`ruff check`, `ty check`, `pytest -n auto`, `unittest`, `python -O -m unittest`, `verify_docs.py`), and update `docs/engineering-fixes/` before committing code/docs separately from `data/`.
+1. **General Layer 4 Morph-Clash Rules (`classify_morph_clash`)**: Add syntactic/morphological detectors in [repair_nikud_and_homographs.py](../../../scripts/repair_nikud_and_homographs.py) (e.g. passive-vs-active *nifal*/*hifil* before `אֶת` or definite objects, illegal `keepktivmale` *tsere-yod* `ֵי` vs *chirik-yod* `ִי`, reverse `-וּת`/`-וֹת` number agreement, demonstrative gender/POS agreement, coordinated verb tense parallelism, intra-segment/intra-maamar lemma consistency). Track rule precision via `AdaptiveLearningStore` (`nikud.suppressed_morph_rules` automatically suppresses noisy rules).
+2. **Prefix-Free Declarative Guardrails ([rabbinic_nikud_rules.json](../../../local_db/rabbinic_nikud_rules.json))**: Add invariant Rabbinic expressions **only as prefix-free canonical stems** in `local_db/rabbinic_nikud_rules.json` (never imperative `if`-chains or manually prefixed copies in Python). `smlib.hebrew_norm` handles proclitic expansion and consonant-locked vocalization (`point_proclitic_prefix`) automatically, and load-time validation guarantees `strip_diacritics(target_pointed) == strip_diacritics(stem)`.
+3. **Adaptive Contextual Override Sync & Lexicon Hinting**: Persist context-specific homograph resolutions in [nikud_contextual_overrides.json](../../../local_db/nikud_contextual_overrides.json), then run `uv run python scripts/smlib/adaptive_learning.py --sync-nikud-overrides` so recurring consonant-locked patterns (`>= 2` distinct maamarim, `>= 95%` corpus agreement) auto-promote into transferable `nikud.learned_bigram_overrides` rules for future parshiyos. Use `MODERN_DOUBLED_PAIRS` (canonical base stems) and [rabbinic_nikud_overrides.json](../../../local_db/rabbinic_nikud_overrides.json) only for OOV/loanword stems.
+4. **Auto-Route Consonant-Locked Print Variants into Step 6D (`detect_typos.py`)**: Never silently drop 1-edit `ו`/`י` or adjacent-letter consonant variants (`הַמְפוֹרָשִׁים` -> `הַמְפָרְשִׁים`) found during nikud audits. Route them via `audit_corpus_health.route_nikud_consonant_mismatches_to_typo_queue()` into `local_db/nikud_routed_typo_candidates.json` so Strategy J in `detect_typos.py --scan` annotates them diplomatically (`צ״ל`).
+5. **Regression Tests & Engineering Notes**: Add offline unit tests in `tests/python/`, run the full `uv` verification suite (`ruff check`, `ty check`, `pytest -n auto`, `unittest`, `python -O -m unittest`, `verify_docs.py`), and update `docs/engineering-fixes/` before committing code/docs separately from `data/`/`local_db/`.
 
 ---
 

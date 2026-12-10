@@ -43,6 +43,10 @@ from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
 from smlib.blind import enforce_canary_gate  # noqa: E402
 from smlib.catalog import classify_citation_usage  # noqa: E402
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
+from smlib.hebrew_norm import (  # noqa: E402
+    deduplicate_proclitic_aliases,
+    strip_proclitic_prefix,
+)
 from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
 
 DATA_DIR = ROOT / "data"
@@ -68,18 +72,10 @@ _SEED_AUTHORITIES: list[dict[str, Any]] = [
         "category": "maharal",
         "aliases_he": [
             'מהר"ל',
-            'המהר"ל',
-            'במהר"ל',
-            'ובמהר"ל',
-            'דמהר"ל',
-            'למהר"ל',
             "מהרל",
             "גור אריה",
-            "בגור אריה",
             "נר מצוה",
-            "בנר מצוה",
             "נצח ישראל",
-            "בנצח ישראל",
             "תפארת ישראל",
             "גבורות ה'",
             "באר הגולה",
@@ -104,32 +100,21 @@ _SEED_AUTHORITIES: list[dict[str, Any]] = [
     {
         "authority_id": "kuzari",
         "category": "rishonim",
-        "aliases_he": ["כוזרי", "הכוזרי", "בכוזרי", "ובכוזרי"],
+        "aliases_he": ["כוזרי"],
         "sefaria_book_prefixes": ["Kuzari%"],
         "status": "active",
     },
     {
         "authority_id": "tikkunei_zohar",
         "category": "zohar_kabbalah",
-        "aliases_he": ['תקה"ז', 'בתקה"ז', 'ובתקה"ז', 'בת"ז', 'ובת"ז', "תיקוני זוהר", "בתיקוני זוהר", "בתיקונים"],
+        "aliases_he": ['תקה"ז', 'ת"ז', "תיקוני זוהר", "תיקונים"],
         "sefaria_book_prefixes": ["Tikkunei Zohar%", "Zohar%"],
         "status": "active",
     },
     {
         "authority_id": "zohar",
         "category": "zohar_kabbalah",
-        "aliases_he": [
-            'זוה"ק',
-            'בזוה"ק',
-            'ובזוה"ק',
-            'בזה"ק',
-            'ובזה"ק',
-            'דבזוה"ק',
-            'שבזוה"ק',
-            "בזוהר",
-            "ובזוהר",
-            "זוהר",
-        ],
+        "aliases_he": ['זוה"ק', 'זה"ק', "זוהר"],
         "sefaria_book_prefixes": ["Zohar%", "Zohar Chadash%", "Tikkunei Zohar%"],
         "status": "active",
     },
@@ -138,18 +123,12 @@ _SEED_AUTHORITIES: list[dict[str, Any]] = [
         "category": "zohar_kabbalah",
         "aliases_he": [
             'אריז"ל',
-            'האריז"ל',
-            'בהאריז"ל',
-            'מהאריז"ל',
-            'דאריז"ל',
-            'האר"י',
-            'בהאר"י',
+            'אר"י',
             'כתבי האר"י',
             'כתבי האריז"ל',
             "שער הכוונות",
             "שער הפסוקים",
             'פע"ח',
-            'בפע"ח',
             "פרי עץ חיים",
             "עץ חיים",
         ],
@@ -160,32 +139,21 @@ _SEED_AUTHORITIES: list[dict[str, Any]] = [
         "authority_id": "midrash",
         "category": "midrash_aggadah",
         "aliases_he": [
-            "במדרש",
-            "ובמדרש",
-            "כבמדרש",
-            "דבמדרש",
-            "שבמדרש",
-            "המדרש",
-            'במד"ר',
-            'ובמד"ר',
-            'במ"ר',
-            'ובמ"ר',
-            'במדר"ר',
-            'בב"ר',
-            'ובב"ר',
+            "מדרש",
+            'מד"ר',
+            'מ"ר',
+            'מדר"ר',
+            'ב"ר',
             'שמו"ר',
             'ויק"ר',
             'במדב"ר',
             'דב"ר',
-            "בתנחומא",
-            "ובתנחומא",
-            "בפסיקתא",
-            "ובפסיקתא",
-            "בילקוט",
-            "ובילקוט",
+            "תנחומא",
+            "פסיקתא",
+            "ילקוט",
             'ילק"ש',
             'שוח"ט',
-            'בפרדר"א',
+            'פרדר"א',
         ],
         "sefaria_book_prefixes": [
             "Bereshit Rabbah%",
@@ -209,162 +177,168 @@ _SEED_AUTHORITIES: list[dict[str, Any]] = [
     {
         "authority_id": "rashi",
         "category": "rishonim",
-        "aliases_he": [
-            'רש"י',
-            'ברש"י',
-            'וברש"י',
-            'כברש"י',
-            'פירש"י',
-            'ופירש"י',
-            'בפירש"י',
-            'שפירש"י',
-            'כפירש"י',
-            'דרש"י',
-        ],
+        "aliases_he": ['רש"י', 'פירש"י', 'פרש"י'],
         "sefaria_book_prefixes": ["Rashi on %"],
         "status": "active",
     },
     {
         "authority_id": "ramban",
         "category": "rishonim",
-        "aliases_he": ['רמב"ן', 'ברמב"ן', 'וברמב"ן', 'הרמב"ן', 'דרמב"ן', 'לרמב"ן'],
+        "aliases_he": ['רמב"ן'],
         "sefaria_book_prefixes": ["Ramban on %"],
         "status": "active",
     },
     {
         "authority_id": "rambam",
         "category": "rishonim",
-        "aliases_he": ['רמב"ם', 'ברמב"ם', 'וברמב"ם', 'הרמב"ם', 'דרמב"ם', 'לרמב"ם'],
+        "aliases_he": ['רמב"ם'],
         "sefaria_book_prefixes": ["Mishneh Torah,%", "Guide for the Perplexed%"],
         "status": "active",
     },
     {
         "authority_id": "bavli",
         "category": "bavli",
-        "aliases_he": ['בש"ס', 'ובש"ס', 'כבש"ס', 'הש"ס', "בגמרא", "ובגמרא", "בגמ'", "ובגמ'"],
+        "aliases_he": ['ש"ס', "גמרא", "גמ'"],
         "sefaria_book_prefixes": list(f"{t} %" for t in hrr.BAVLI_TRACTATES_HE.keys()),
         "status": "active",
     },
     {
         "authority_id": "yerushalmi",
         "category": "yerushalmi",
-        "aliases_he": ["בירושלמי", "ובירושלמי", "ירושלמי"],
+        "aliases_he": ["ירושלמי"],
         "sefaria_book_prefixes": ["Jerusalem Talmud %"],
         "status": "active",
     },
     {
         "authority_id": "alshich",
         "category": "acharonim_chassidus",
-        "aliases_he": ["אלשיך", "האלשיך", "באלשיך"],
+        "aliases_he": ["אלשיך"],
         "sefaria_book_prefixes": ["Alshich%"],
         "status": "active",
     },
     {
         "authority_id": "ohr_hachaim",
         "category": "acharonim_chassidus",
-        "aliases_he": ['אוה"ח', 'באוה"ח', "אור החיים", "באור החיים"],
+        "aliases_he": ['אוה"ח', "אור החיים"],
         "sefaria_book_prefixes": ["Ohr HaChaim%"],
         "status": "active",
     },
     {
         "authority_id": "kli_yakar",
         "category": "acharonim_chassidus",
-        "aliases_he": ["כלי יקר", "בכלי יקר"],
+        "aliases_he": ["כלי יקר"],
         "sefaria_book_prefixes": ["Kli Yakar%"],
         "status": "active",
     },
     {
         "authority_id": "sefer_yetzirah",
         "category": "zohar_kabbalah",
-        "aliases_he": ["ספר יצירה", "בספר יצירה", 'בס"י'],
+        "aliases_he": ["ספר יצירה", 'ס"י'],
         "sefaria_book_prefixes": ["Sefer Yetzirah%"],
         "status": "active",
     },
     {
         "authority_id": "tosafot",
         "category": "rishonim",
-        "aliases_he": ["תוס'", "בתוס'", "ובתוס'", "תוספות", "בתוספות"],
+        "aliases_he": ["תוס'", "תוספות"],
         "sefaria_book_prefixes": ["Tosafot on %"],
         "status": "active",
     },
     {
         "authority_id": "maharsha",
         "category": "acharonim_chassidus",
-        "aliases_he": ['מהרש"א', 'במהרש"א', 'המהרש"א'],
+        "aliases_he": ['מהרש"א'],
         "sefaria_book_prefixes": ["Chiddushei Aggadot%", "Chidushei Aggadot%", "Maharsha%"],
         "status": "active",
     },
     {
         "authority_id": "radak",
         "category": "rishonim",
-        "aliases_he": ['רד"ק', 'ברד"ק', 'הרד"ק'],
+        "aliases_he": ['רד"ק'],
         "sefaria_book_prefixes": ["Radak on %"],
         "status": "active",
     },
     {
         "authority_id": "ibn_ezra",
         "category": "rishonim",
-        "aliases_he": ["אבן עזרא", "באבן עזרא", 'ראב"ע', 'בראב"ע'],
+        "aliases_he": ["אבן עזרא", 'ראב"ע'],
         "sefaria_book_prefixes": ["Ibn Ezra on %"],
         "status": "active",
     },
     {
         "authority_id": "targum",
         "category": "midrash_aggadah",
-        "aliases_he": ["בתרגום", "תרגום אונקלוס", "תרגום יונתן"],
+        "aliases_he": ["תרגום", "תרגום אונקלוס", "תרגום יונתן"],
         "sefaria_book_prefixes": ["Onkelos%", "Targum Jonathan%", "Targum%"],
         "status": "active",
     },
     {
         "authority_id": "zohar_chadash",
         "category": "zohar_kabbalah",
-        "aliases_he": ["זוהר חדש", "בזוהר חדש", 'זוה"ח', 'בזוה"ח'],
+        "aliases_he": ["זוהר חדש", 'זוה"ח'],
         "sefaria_book_prefixes": ["Zohar Chadash%", "Zohar%"],
         "status": "active",
     },
     {
         "authority_id": "shelah",
         "category": "acharonim_chassidus",
-        "aliases_he": ['של"ה', 'השל"ה', 'בשל"ה', 'ובשל"ה'],
+        "aliases_he": ['של"ה'],
         "sefaria_book_prefixes": ["Shenei Luchot HaBerit%"],
         "status": "active",
     },
     {
         "authority_id": "bnei_yissaschar",
         "category": "acharonim_chassidus",
-        "aliases_he": ["בני יששכר", "בבני יששכר"],
+        "aliases_he": ["בני יששכר"],
         "sefaria_book_prefixes": ["Bnei Yissaschar%"],
         "status": "active",
     },
     {
         "authority_id": "sefat_emet",
         "category": "acharonim_chassidus",
-        "aliases_he": ["שפת אמת", "בשפת אמת"],
+        "aliases_he": ["שפת אמת"],
         "sefaria_book_prefixes": ["Sefat Emet%"],
         "status": "active",
     },
     {
         "authority_id": "kedushat_levi",
         "category": "acharonim_chassidus",
-        "aliases_he": ["קדושת לוי", "בקדושת לוי"],
+        "aliases_he": ["קדושת לוי"],
         "sefaria_book_prefixes": ["Kedushat Levi%"],
         "status": "active",
     },
     {
         "authority_id": "avnei_nezer",
         "category": "acharonim_chassidus",
-        "aliases_he": ["אבני נזר", "באבני נזר", 'אאמו"ר', 'כ"ק אאמו"ר'],
+        "aliases_he": ["אבני נזר", 'אאמו"ר', 'כ"ק אאמו"ר'],
         "sefaria_book_prefixes": ["Avnei Nezer%", "Eglei Tal%"],
         "status": "active",
     },
     {
         "authority_id": "non_source_selfrefs",
         "category": "non_source",
-        "aliases_he": ["לעיל", "לקמן", 'במק"א', "במקום אחר", "בפנים", 'כנ"ל', 'כמש"ל', 'בש"ק'],
+        "aliases_he": ["לעיל", "לקמן", 'מק"א', "מקום אחר", "בפנים", 'כנ"ל', 'כמש"ל', 'ש"ק'],
         "sefaria_book_prefixes": [],
         "status": "non_source",
     },
 ]
+
+_CANONICAL_KNOWN_ROOTS: frozenset[str] = frozenset(
+    al
+    for item in _SEED_AUTHORITIES
+    for al in item.get("aliases_he", [])
+)
+
+
+def match_authority_alias(
+    phrase: str,
+    alias_lookup: dict[str, dict[str, Any]],
+) -> dict[str, Any] | None:
+    """Resolve a possibly proclitic-prefixed authority phrase against prefix-free `alias_lookup`."""
+    res = strip_proclitic_prefix(_norm_cue(phrase), alias_lookup, allow_leading_he_drop=True)
+    if res is None:
+        return None
+    return alias_lookup.get(res[1])
 
 _FRAMING_CUES_HE = (
     'כמ"ש',
@@ -455,16 +429,19 @@ def bootstrap_registry() -> dict[str, Any]:
             auth_by_id[aid] = {
                 "authority_id": aid,
                 "category": item.get("category", "acharonim_chassidus"),
-                "aliases_he": list(dict.fromkeys(_norm_cue(a) for a in item.get("aliases_he", []) if _norm_cue(a))),
+                "aliases_he": deduplicate_proclitic_aliases(
+                    [_norm_cue(a) for a in item.get("aliases_he", []) if _norm_cue(a)],
+                    known_roots=_CANONICAL_KNOWN_ROOTS,
+                ),
                 "sefaria_book_prefixes": list(dict.fromkeys(item.get("sefaria_book_prefixes", []))),
                 "status": item.get("status", "active"),
             }
         else:
             cur = auth_by_id[aid]
-            for a in item.get("aliases_he", []):
-                na = _norm_cue(a)
-                if na and na not in cur["aliases_he"]:
-                    cur["aliases_he"].append(na)
+            cur["aliases_he"] = deduplicate_proclitic_aliases(
+                list(cur["aliases_he"]) + [_norm_cue(a) for a in item.get("aliases_he", []) if _norm_cue(a)],
+                known_roots=_CANONICAL_KNOWN_ROOTS,
+            )
             for p in item.get("sefaria_book_prefixes", []):
                 if p and p not in cur["sefaria_book_prefixes"]:
                     cur["sefaria_book_prefixes"].append(p)
@@ -495,18 +472,17 @@ def bootstrap_registry() -> dict[str, Any]:
                     and pref not in prefix_to_id
                     and cid not in ("tanach", "bavli", "yerushalmi", "mishnah_tosefta")
                 ):
-                    if t_he not in alias_to_id:
+                    if strip_proclitic_prefix(t_he, alias_to_id.keys()) is None:
                         aid = f"auto_{re.sub(r'[^a-z0-9]+', '_', slug).strip('_') or 'work'}"
                         if aid not in auth_by_id:
                             auth_by_id[aid] = {
                                 "authority_id": aid,
                                 "category": cid if cid != "chassidus_acharonim" else "acharonim_chassidus",
-                                "aliases_he": [t_he, f"ב{t_he}", f"ה{t_he}"],
+                                "aliases_he": [t_he],
                                 "sefaria_book_prefixes": [pref],
                                 "status": "active",
                             }
-                            for al in auth_by_id[aid]["aliases_he"]:
-                                alias_to_id[al] = aid
+                            alias_to_id[t_he] = aid
                             prefix_to_id[pref] = aid
 
     # Build content-word lexicon per authority to prevent promoting unrelated discourse acronyms
@@ -573,10 +549,11 @@ def bootstrap_registry() -> dict[str, Any]:
             lead_win = raw[max(0, cs - 25) : min(len(raw), cs + 40)]
             toks = [_norm_cue(t) for t in lead_win.split() if len(_norm_cue(t)) >= 4]
             for tk in toks[:3]:
-                if tk in non_source_set or '"' not in tk:
+                if '"' not in tk or strip_proclitic_prefix(tk, non_source_set) is not None:
                     continue
-                if tk in alias_to_id:
-                    target_aid = alias_to_id[tk]
+                matched_tk = strip_proclitic_prefix(tk, alias_to_id.keys())
+                if matched_tk is not None:
+                    target_aid = alias_to_id[matched_tk[1]]
                     if (
                         pref not in auth_by_id[target_aid]["sefaria_book_prefixes"]
                         and auth_by_id[target_aid]["status"] == "active"
@@ -585,16 +562,11 @@ def bootstrap_registry() -> dict[str, Any]:
                         auth_by_id[target_aid]["sefaria_book_prefixes"].append(pref)
                 elif pref in prefix_to_id:
                     target_aid = prefix_to_id[pref]
-                    # Only promote if proclitic variant of an existing alias OR its RT expansion matches target authority words
-                    is_proclitic_alias = any(
-                        tk == p + al or (al.startswith("ה") and tk == p + al[1:])
-                        for al in auth_by_id[target_aid]["aliases_he"]
-                        for p in ("ב", "וב", "ה", "וה", "ש", "כש", "ד", "ל")
-                    )
+                    # Only promote genuinely distinct acronyms matching target authority words (never proclitic copies)
                     rt_exp = _expand_rt_for_alias_check(tk)
                     rt_words = {w for w in rt_exp.split() if len(w) >= 3} if rt_exp else set()
                     is_title_match = bool(rt_words & auth_title_words.get(target_aid, set()))
-                    if (is_proclitic_alias or is_title_match) and tk not in alias_to_id:
+                    if is_title_match and strip_proclitic_prefix(tk, alias_to_id.keys()) is None:
                         auth_by_id[target_aid]["aliases_he"].append(tk)
                         alias_to_id[tk] = target_aid
 
@@ -604,12 +576,20 @@ def bootstrap_registry() -> dict[str, Any]:
             for m in _SYNTACTIC_DISCOVERY_RE.finditer(sr):
                 cand = _norm_cue(m.group(1).split()[0])
                 bare_c = cand.lstrip("ובלהכמדש")
-                if len(cand) >= 4 and cand not in alias_to_id and cand not in non_source_set and ('"' in cand):
+                if (
+                    len(cand) >= 4
+                    and '"' in cand
+                    and strip_proclitic_prefix(cand, alias_to_id.keys() | non_source_set) is None
+                ):
                     if bare_c not in _BLACKLIST_DISCOURSE_RT and cand not in _BLACKLIST_DISCOURSE_RT:
                         discovered_candidates[cand] += 1
 
+    known_root_pool = set(_CANONICAL_KNOWN_ROOTS)
+    for ent in auth_by_id.values():
+        ent["aliases_he"] = deduplicate_proclitic_aliases(ent["aliases_he"], known_roots=known_root_pool)
+
     out_reg = {
-        "schema_version": "1.0.0",
+        "schema_version": "2.0.0",
         "updated_at": datetime.now(timezone.utc).isoformat(),
         "authorities": list(auth_by_id.values()),
         "candidate_cues": [
@@ -973,7 +953,7 @@ def scan_uncovered_cues(
                         phrase_norm = " ".join(_norm_cue(raw_toks[i + k][2]) for k in range(span_len))
                         if not phrase_norm:
                             continue
-                        auth = alias_lookup.get(phrase_norm)
+                        auth = match_authority_alias(phrase_norm, alias_lookup)
                         if auth is not None:
                             ts = raw_toks[i][0]
                             te = raw_toks[i + span_len - 1][1]
@@ -986,7 +966,7 @@ def scan_uncovered_cues(
                 all_cue_starts = [x[0] for x in found_cues]
                 seen_sub_clauses: set[tuple[int, int]] = set()
                 for cs, ce, rtok, auth in found_cues:
-                    if _norm_cue(rtok) in non_citational_cues:
+                    if _norm_cue(rtok) in non_citational_cues or strip_proclitic_prefix(_norm_cue(rtok), non_citational_cues) is not None:
                         continue
                     if _cue_is_covered(cs, ce, auth["category"], scits, raw):
                         continue

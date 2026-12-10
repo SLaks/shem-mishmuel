@@ -10,15 +10,30 @@ metrics strictly updated ONLY after Canary-decoy gates pass (< 3% false-accepts)
 
 from __future__ import annotations
 
+import argparse
+from collections import defaultdict
 from dataclasses import dataclass
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+import re
 import shutil
+import sys
 from typing import Any
 
-from .io import atomic_write_json
-from .logging_utils import get_logger
+if __package__ in (None, ""):
+    _SCRIPTS_DIR = Path(__file__).resolve().parents[1]
+    if str(_SCRIPTS_DIR) not in sys.path:
+        sys.path.insert(0, str(_SCRIPTS_DIR))
+    from smlib.hebrew_norm import norm_quotes
+    from smlib.hebrew_text import strip_diacritics
+    from smlib.io import atomic_write_json
+    from smlib.logging_utils import get_logger
+else:
+    from .hebrew_norm import norm_quotes
+    from .hebrew_text import strip_diacritics
+    from .io import atomic_write_json
+    from .logging_utils import get_logger
 
 __all__ = [
     "DEFAULT_LEARNING_PATH",
@@ -27,6 +42,7 @@ __all__ = [
     "AdaptiveLearningStore",
     "load_learning_store",
     "record_typo_run_feedback",
+    "sync_contextual_overrides_to_learning",
 ]
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -79,6 +95,12 @@ PIPELINE_POLICIES: dict[str, dict[str, RulePolicy]] = {
     "core_citation": {
         "rejected_citation_refs": RulePolicy("reject", min_count=3, min_distinct_sources=3, min_rate=0.90),
         "rejected_citation_pairs": RulePolicy("reject", min_count=1, min_distinct_sources=1, min_rate=1.0),
+        "learned_quote_witnesses": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.95),
+        "learned_witness_upgrades": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.90),
+    },
+    "nikud": {
+        "learned_bigram_overrides": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.95),
+        "suppressed_morph_rules": RulePolicy("reject", min_count=3, min_distinct_sources=2, min_rate=0.85),
     },
 }
 
@@ -509,3 +531,194 @@ def record_typo_run_feedback(
 
     store.mark_run_applied("typo", run_id)
     return {"skipped_already_applied": False, "run_id": run_id, **counts}
+
+
+def _strip_edge_punct(tok: str) -> str:
+    return norm_quotes(strip_diacritics(tok or "")).strip(".,;:?!()[]\"'׳״–—-")
+
+
+def sync_contextual_overrides_to_learning(
+    overrides_path: Path,
+    shards_dir: Path,
+    store: AdaptiveLearningStore,
+    *,
+    run_id: str = "contextual_override_sync",
+    force_replay: bool = True,
+) -> dict[str, Any]:
+    """Promote recurring consonant-locked contextual nikud overrides into transferable bigram rules.
+
+    Reads positional keys (`<maamar_id>:<seg_idx>:<tok_idx>:<cons>`) from `overrides_path`,
+    resolves surrounding normalized context stems (`prev_stem`, `core_cons`, `next_stem`) from
+    assembled shards in `shards_dir`, and records each valid pattern into `store` under
+    `nikud.learned_bigram_overrides`. Patterns seen consistently (>= 2 distinct maamarim,
+    >= 95% agreement) auto-promote so future sections receive them without LLM calls.
+    """
+    if not overrides_path.exists() or not shards_dir.exists():
+        return {"processed": 0, "promoted": 0, "skipped_mismatch": 0}
+    if not force_replay and store.has_applied_run("nikud", run_id):
+        return {"skipped_already_applied": True, "run_id": run_id}
+
+    raw_doc = json.loads(overrides_path.read_text(encoding="utf-8"))
+    ctx_map = raw_doc.get("overrides", raw_doc) if isinstance(raw_doc, dict) else {}
+    if not isinstance(ctx_map, dict):
+        return {"processed": 0, "promoted": 0, "skipped_mismatch": 0}
+
+    # Group override entries by maamar_id
+    by_mid: dict[str, list[tuple[int, int, str, str]]] = defaultdict(list)
+    for ckey, pointed in ctx_map.items():
+        if not isinstance(ckey, str) or not isinstance(pointed, str):
+            continue
+        parts = ckey.split(":", 3)
+        if len(parts) != 4 or not parts[1].isdigit() or not parts[2].isdigit():
+            continue
+        mid, si_s, ti_s, cons = parts
+        by_mid[mid].append((int(si_s), int(ti_s), cons, pointed))
+
+    shards_by_mid: dict[str, dict[str, Any]] = {}
+    for sp in sorted(shards_dir.rglob("*.json")):
+        try:
+            doc = json.loads(sp.read_text(encoding="utf-8"))
+            if "maamar_id" in doc:
+                shards_by_mid[doc["maamar_id"]] = doc
+        except Exception as exc:
+            log.debug("Failed reading shard %s: %s", sp, exc)
+
+    # Aggregate bigram observations from contextual overrides using exact edge-punct-stripped neighbor tokens
+    bigram_votes: dict[tuple[str, str, str], dict[str, list[tuple[str, str]]]] = defaultdict(lambda: defaultdict(list))
+    skipped_mismatch = 0
+
+    for mid, items in sorted(by_mid.items()):
+        doc = shards_by_mid.get(mid)
+        if not doc:
+            continue
+        segs = {int(s["seg_index"]): s for s in doc.get("segments", [])}
+        for si, ti, _expected_cons, pointed in items:
+            seg = segs.get(si)
+            if not seg:
+                continue
+            toks = [m.group(0) for m in re.finditer(r"\S+", seg.get("source_raw", ""))]
+            if not (0 <= ti < len(toks)):
+                continue
+            raw_tok = toks[ti]
+            # Verify strict consonant invariance before learning
+            if strip_diacritics(pointed) != strip_diacritics(raw_tok):
+                skipped_mismatch += 1
+                continue
+            core_cons = _strip_edge_punct(raw_tok)
+            pointed_core = pointed.strip(".,;:?!()[]\"'׳״–—-")
+            if not core_cons or len(core_cons) < 2 or strip_diacritics(pointed_core) != core_cons:
+                skipped_mismatch += 1
+                continue
+            ctx_snip = " ".join(toks[max(0, ti - 2) : min(len(toks), ti + 3)])
+            if ti + 1 < len(toks):
+                nxt_cons = _strip_edge_punct(toks[ti + 1])
+                if len(nxt_cons) >= 2:
+                    bigram_votes[("next", core_cons, nxt_cons)][pointed_core].append((mid, ctx_snip))
+            if ti >= 1:
+                prv_cons = _strip_edge_punct(toks[ti - 1])
+                if len(prv_cons) >= 2:
+                    bigram_votes[("prev", core_cons, prv_cons)][pointed_core].append((mid, ctx_snip))
+
+    # Build corpus-wide bigram evidence across all shards so minority exceptions cannot falsely promote
+    corpus_bigram_counts: dict[tuple[str, str, str], dict[str, list[tuple[str, str]]]] = defaultdict(
+        lambda: defaultdict(list)
+    )
+    if bigram_votes:
+        wanted_keys = set(bigram_votes.keys())
+        for mid, doc in sorted(shards_by_mid.items()):
+            for seg in doc.get("segments", []):
+                r_toks = [m.group(0) for m in re.finditer(r"\S+", seg.get("source_raw", ""))]
+                n_toks = [m.group(0) for m in re.finditer(r"\S+", seg.get("source_nikud", ""))]
+                if len(r_toks) != len(n_toks):
+                    continue
+                r_clean = [_strip_edge_punct(t) for t in r_toks]
+                for idx, rc in enumerate(r_clean):
+                    if not rc:
+                        continue
+                    pc = n_toks[idx].strip(".,;:?!()[]\"'׳״–—-")
+                    if not pc or strip_diacritics(pc) != rc:
+                        continue
+                    snip = " ".join(r_toks[max(0, idx - 2) : min(len(r_toks), idx + 3)])
+                    if idx + 1 < len(r_clean) and ("next", rc, r_clean[idx + 1]) in wanted_keys:
+                        corpus_bigram_counts[("next", rc, r_clean[idx + 1])][pc].append((mid, snip))
+                    if idx >= 1 and ("prev", rc, r_clean[idx - 1]) in wanted_keys:
+                        corpus_bigram_counts[("prev", rc, r_clean[idx - 1])][pc].append((mid, snip))
+
+    processed = 0
+    promoted = 0
+    for (direction, core_cons, nbr_cons), pointed_buckets in sorted(bigram_votes.items()):
+        best_pointed, best_occ = max(pointed_buckets.items(), key=lambda kv: len({m for m, _ in kv[1]}))
+        mids_best = sorted({m for m, _ in best_occ})
+        if len(mids_best) < 2:
+            continue
+        key = f"{direction}:{core_cons}:{nbr_cons}->{best_pointed}"
+        # Combine explicit override accepts with corpus-wide observations on identical bigrams
+        merged_buckets: dict[str, dict[str, str]] = {}
+        for p_form, occs in corpus_bigram_counts.get((direction, core_cons, nbr_cons), {}).items():
+            for m_id, snip in occs:
+                merged_buckets.setdefault(p_form, {}).setdefault(m_id, snip)
+        for p_form, occs in pointed_buckets.items():
+            for m_id, snip in occs:
+                merged_buckets.setdefault(p_form, {})[m_id] = snip
+
+        accept_mids = sorted(merged_buckets.get(best_pointed, {}).keys())
+        for mid_a in accept_mids:
+            ex_a = merged_buckets[best_pointed][mid_a]
+            prev_st, new_st = store.record_observation(
+                "nikud",
+                "learned_bigram_overrides",
+                key,
+                outcome="accept",
+                source_id=mid_a,
+                run_id=run_id,
+                example=ex_a,
+                payload={
+                    "direction": direction,
+                    "core_cons": core_cons,
+                    "neighbor_cons": nbr_cons,
+                    "target_pointed": best_pointed,
+                },
+            )
+            processed += 1
+            if prev_st != "promoted" and new_st == "promoted":
+                promoted += 1
+        for other_p, other_map in merged_buckets.items():
+            if other_p == best_pointed:
+                continue
+            for mid_r, ex_r in sorted(other_map.items()):
+                store.record_observation(
+                    "nikud",
+                    "learned_bigram_overrides",
+                    key,
+                    outcome="reject",
+                    source_id=mid_r,
+                    run_id=run_id,
+                    example=ex_r,
+                )
+                processed += 1
+
+    store.mark_run_applied("nikud", run_id)
+    return {"processed": processed, "promoted": promoted, "skipped_mismatch": skipped_mismatch}
+
+
+def _main() -> int:
+    ap = argparse.ArgumentParser(description="Adaptive Learning Store CLI")
+    ap.add_argument("--sync-nikud-overrides", action="store_true", help="Sync contextual nikud overrides to bigram rules")
+    ap.add_argument("--learning-path", default=str(DEFAULT_LEARNING_PATH))
+    args = ap.parse_args()
+    if args.sync_nikud_overrides:
+        store = AdaptiveLearningStore.load(Path(args.learning_path))
+        res = sync_contextual_overrides_to_learning(
+            ROOT / "local_db" / "nikud_contextual_overrides.json",
+            ROOT / "data" / "maamarim",
+            store,
+        )
+        store.save()
+        print("Synced nikud contextual overrides:", res)
+        return 0
+    ap.print_help()
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(_main())

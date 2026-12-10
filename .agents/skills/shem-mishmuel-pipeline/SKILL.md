@@ -143,7 +143,7 @@ uv run python scripts/external_source_resolver.py --apply --run-dir local_db/run
 ```
 
 ### Step 6D: Diplomatic Print-Typo Detection & Homograph Repair (`detect_typos.py`)
-Run 9-channel typo & homograph scanning (Channels A–D: multi-subtoken BEREL 3.0 with Piotrkow geresh/acronym filtering, live Sefaria API jagged-text diff, 68-volume SM + 715K SQLite hapax/recurring-OCR/proclitic-stack/2-edit OCR sieve, and universal bibliographic-cue/gematria/full-excerpt diff; plus Strategies E–I: dittography & stray-character scan, optional second-witness `.txt`/`.json`/`.pdf` & raw ALTO/hOCR/Google Vision choice-lattice OCR alignment + `--crop-lines` PNG extraction via `scripts/ocr_scan_witness.py`, opt-in `--use-mlm` Masked-LM log-odds, 68-volume SM bigram collocation OCR sieve, and dedicated Rabbinic nikud homograph rules), Canary-audited blind verification, and persistent override replay automatically scoped to `--run-dir`:
+Run 10-channel typo & homograph scanning (Channels A–D: multi-subtoken BEREL 3.0 with Piotrkow geresh/acronym filtering, live Sefaria API jagged-text diff, 68-volume SM + 715K SQLite hapax/recurring-OCR/proclitic-stack/2-edit OCR sieve, and universal bibliographic-cue/gematria/full-excerpt diff; plus Strategies E–J: dittography & stray-character scan, optional second-witness `.txt`/`.json`/`.pdf` & raw ALTO/hOCR/Google Vision choice-lattice OCR alignment + `--crop-lines` PNG extraction via `scripts/ocr_scan_witness.py`, opt-in `--use-mlm` Masked-LM log-odds, 68-volume SM bigram collocation OCR sieve, dedicated Rabbinic nikud homograph rules, and `nikud_audit_route` items queued from `local_db/nikud_routed_typo_candidates.json`), Canary-audited blind verification, and persistent override replay automatically scoped to `--run-dir`:
 ```powershell
 uv run python scripts/detect_typos.py --download-model                             # BypassSandbox=true once
 uv run python scripts/detect_typos.py --fetch-sefaria-live --run-dir local_db/runs/<run_id>  # BypassSandbox=true
@@ -174,19 +174,21 @@ uv run python .agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs
 ```
 *(After importing any standalone new range without running Step 6E on older sections, run `uv run python scripts/temporal_selfref_resolver.py --backfill-targets` — also invoked automatically during Step 6 `assemble_and_merge.py` — so older `self_refs` and `intra_shem_mishmuel` parallels link automatically to newly assembled `target_maamar_id` and exact `target_seg_index`.)*
 
-### Self-Healing Adaptive Learning Across Verification Pipelines
-All `7` blind-verified pipelines (`typo`, `parallel`, `vague`, `authority_cue`, `selfref`, `unresolved_hunter`, and `core_citation`) automatically read learned allowlists/denylists/priors during candidate generation and update `local_db/pipeline_learning.json` via `smlib.adaptive_learning` **strictly after Canary decoy gates pass (`< 3%` false-accepts)** (pass `--ignore-learning` on CLI stages to bypass). Inspect learned state, channel drift alerts, or apply human overrides with:
+### Self-Healing Adaptive Learning Across All 8 Verification Pipelines
+All `8` pipelines (`typo`, `parallel`, `vague`, `authority_cue`, `selfref`, `unresolved_hunter`, `core_citation`, and `nikud`) automatically read learned allowlists/denylists/priors/bigrams during candidate generation & overlay repair, refresh auto-mined `local_db/corpus_quote_memory.json` on every corpus commit (`smlib.corpus_commit` + `smlib.corpus_quote_memory`), use SQLite `chronology_tier` (`smlib.chronology`) + `comparative_witness_ab` blind escalation for competing classical witnesses, and update `local_db/pipeline_learning.json` via `smlib.adaptive_learning` **strictly after Canary decoy gates pass (`< 3%` false-accepts)** (pass `--ignore-learning` on CLI stages to bypass). Inspect learned state, channel drift alerts, sync recurring contextual nikud overrides into transferable bigram rules, or apply human overrides with:
 ```powershell
 uv run python scripts/pipeline_learning_cli.py --report
+uv run python scripts/smlib/adaptive_learning.py --sync-nikud-overrides
+uv run python scripts/smlib/corpus_quote_memory.py --build
 uv run python scripts/pipeline_learning_cli.py --pin <pipeline> <list_name> <key> --note "reason"
 uv run python scripts/pipeline_learning_cli.py --revoke <pipeline> <list_name> <key> --note "reason"
 ```
-Commit updates to `local_db/pipeline_learning.json` in separate **data** Git commits per `AGENTS.md` Rule 2.
+Commit updates to `local_db/pipeline_learning.json`, `local_db/authority_cues_registry.json`, `local_db/rabbinic_nikud_rules.json`, and `local_db/corpus_quote_memory.json` in separate **data** Git commits per `AGENTS.md` Rule 2.
 
-### Step 7: End-to-End Validation
-Run the deterministic schema, consonant, nikud (`>= 97%`), per-paragraph `step_he`, anti-RT-mirror `glosses_he` (`scripts/gloss_filter.py`), Two-Tier parallel, and cross-index gates plus docs check:
+### Step 7: End-to-End Validation & Health Telemetry
+Run the deterministic schema, consonant, nikud (`>= 97%`), per-paragraph `step_he`, anti-RT-mirror `glosses_he` (`scripts/gloss_filter.py`), Two-Tier parallel, cross-index gates (plus non-fatal cross-corpus citation drift, Dicta cache coverage, and Global Nikud Consistency Sieve telemetry via `--report`), and docs check:
 ```powershell
-uv run python scripts/validate_data.py
+uv run python scripts/validate_data.py --report
 uv run python scripts/verify_docs.py
 ```
 

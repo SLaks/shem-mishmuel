@@ -16,6 +16,7 @@ Enforces:
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import sys
@@ -30,6 +31,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import gloss_filter as gf  # noqa: E402
+import merge_extracted_citations as mec  # noqa: E402
 import nikud_aligner as na  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 import hebrew_ref_resolver as hrr  # noqa: E402
@@ -43,10 +45,13 @@ DATA_DIR = ROOT / "data"
 
 NIKUD_RE = DIACRITICS_RE
 TRAILING_META_Q_RE = re.compile(r'(?:עכ["״]ל|עכ["״]ד|וכו[\'׳]?|וגו[\'׳]?|עי["״]?ש)$')
-LEADING_INTRO_Q_RE = re.compile(
-    r'^(?:שכתוב|כבמדרש|דמדרש|שבמדרש|כבזוה["״]ק|שבזוה["״]ק|עפימ["״]ש|עפמ["״]ש|שאמרו|ואמרו|דאמרו|ששנינו|כדאיתא|דכתיב|וכתיב|שנאמר|כמ["״]ש|וכמ["״]ש)(?:[\s,:;.]|$)'
-)
 AUTO_BOILERPLATE_GIRSA_RE = re.compile(r"^במאמר מודגש הדיוק המילולי .* ואילו בנוסח .* הסטנדרטי")
+
+
+def has_leading_intro_quote(text: str) -> bool:
+    """Return True if `text` starts with a citation introducer before an opening quote mark."""
+    toks = (text or "").lstrip().split()
+    return bool(toks) and mec.is_leading_intro_token(toks[0])
 CORRUPT_RT_PREFIXES = ("האמר רבי", "לבעולם", "הרבי משה", "ברבי שלמה", "המורנו הרב", "במורנו הרב")
 HOMOGRAPH_TRAP_PATTERNS = [
     ("שֶׁלָּוָה", "Wrong homograph שֶׁלָּוָה ('who borrowed') instead of שַׁלְוָה"),
@@ -305,7 +310,10 @@ def validate_graph_integrity(
                 _check_graph_year(bloc, mid_b, occ.get("year_he", ""))
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Validate Shem MiShmuel data schemas, invariants & referential integrity")
+    ap.add_argument("--report", action="store_true", help="Run non-fatal corpus health telemetry report after validation")
+    args = ap.parse_args(argv)
     errs = ValidationErrorList()
 
     schemas = {
@@ -772,7 +780,7 @@ def main() -> int:
                                         )
                                 if ptxt == "”" and rlen == 0:
                                     post_slice = raw[rp : min(len(raw), rp + 28)].lstrip()
-                                    if LEADING_INTRO_Q_RE.match(post_slice):
+                                    if has_leading_intro_quote(post_slice):
                                         errs.add(
                                             f"maamar({mid}).seg[{sidx}].editorial",
                                             f"Opening quote at {rp} swallows citation introducer in {post_slice!r}",
@@ -1345,6 +1353,11 @@ def main() -> int:
     print(
         f"  Vocalizable coverage:     {corpus_pointed_tokens}/{corpus_voc_tokens} ({corpus_pointed_tokens / max(1, corpus_voc_tokens):.2%})"
     )
+    if args.report:
+        import audit_corpus_health as ach
+
+        rep = ach.run_corpus_health_audit(write=True)
+        ach.print_health_summary(rep)
     return 0
 
 

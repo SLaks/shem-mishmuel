@@ -10,7 +10,9 @@ import re
 import sqlite3
 import sys
 from collections import defaultdict
+from collections.abc import Collection
 from datetime import datetime, timezone
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -19,7 +21,16 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import nikud_aligner as na  # noqa: E402
 from smlib import net as smnet  # noqa: E402
+from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore  # noqa: E402
 from smlib.blind import gate  # noqa: E402
+from smlib.hebrew_norm import (  # noqa: E402
+    is_valid_proclitic_prefix,
+    matches_with_proclitics,
+    norm_quotes,
+    point_proclitic_prefix,
+    strip_proclitic_prefix,
+)
+from smlib.hebrew_text import strip_diacritics  # noqa: E402
 from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
 from smlib.logging_utils import get_logger  # noqa: E402
 
@@ -35,45 +46,31 @@ BATCH_DIR = LOCAL_DB / "nikud_homograph_batches"
 AUTHORED_DIR = LOCAL_DB / "nikud_homograph_authored"
 OVERRIDES_PATH = LOCAL_DB / "rabbinic_nikud_overrides.json"
 CONTEXTUAL_OVERRIDES_PATH = LOCAL_DB / "nikud_contextual_overrides.json"
+RABBINIC_RULES_PATH = LOCAL_DB / "rabbinic_nikud_rules.json"
 
 DICTA_ENDPOINTS = list(na.DICTA_ENDPOINTS)
 
 MAX_CHUNK_CHARS = 2400
 MAX_BATCH_BYTES = 41500
 
-# Modern doubled-letter spellings present in mavo/step_he context that disambiguate classical single-letter raw spellings
+# Prefix-free modern doubled-letter spellings present in mavo/step_he context (expanded cleanly with valid proclitics).
+_CANONICAL_DOUBLED_BASES: dict[str, tuple[str, tuple[str, ...]]] = {
+    "שלוה": ("שלווה", ("", "ב", "ה", "ו", "ל", "מ", "כ", "שה")),
+    "פנוים": ("פנויים", ("", "ו", "ה", "ש")),
+    "ראוים": ("ראויים", ("", "ו", "ה", "ש")),
+    "תלוים": ("תלויים", ("", "ו", "ה", "ש")),
+    "מצוים": ("מצויים", ("", "ו", "ה", "ש")),
+    "מתאוים": ("מתאווים", ("", "ו", "ה", "ש")),
+    "חרבנו": ("חורבנו", ("",)),
+    "מרוים": ("מרווים", ("",)),
+    "מונים": ("מוניים", ("",)),
+    "יון": ("יוון", ("", "ב", "ל", "מ")),
+    "פלסופים": ("פילוסופים", ("", "ה")),
+}
 MODERN_DOUBLED_PAIRS: dict[str, list[str]] = {
-    "שלוה": ["שלווה"],
-    "בשלוה": ["בשלווה"],
-    "השלוה": ["השלווה"],
-    "ושלוה": ["ושלווה"],
-    "לשלוה": ["לשלווה"],
-    "משלוה": ["משלווה"],
-    "כשלוה": ["כשלווה"],
-    "שהשלוה": ["שהשלווה"],
-    "פנוים": ["פנויים"],
-    "ופנוים": ["ופנויים"],
-    "הפנוים": ["הפנויים"],
-    "שפנוים": ["שפנויים"],
-    "ראוים": ["ראויים"],
-    "וראוים": ["וראויים"],
-    "הראוים": ["הראויים"],
-    "תלוים": ["תלויים"],
-    "ותלוים": ["ותלויים"],
-    "מצוים": ["מצויים"],
-    "ומצוים": ["ומצויים"],
-    "מתאוים": ["מתאווים"],
-    "ומתאוים": ["ומתאווים"],
-    "המתאוים": ["המתאווים"],
-    "חרבנו": ["חורבנו"],
-    "מרוים": ["מרווים"],
-    "מונים": ["מוניים"],
-    "יון": ["יוון"],
-    "ביון": ["ביוון"],
-    "ליון": ["ליוון"],
-    "מיון": ["מיוון"],
-    "הפלסופים": ["הפילוסופים"],
-    "פלסופים": ["פילוסופים"],
+    f"{pref}{base}": [f"{pref}{dbl}"]
+    for base, (dbl, prefs) in _CANONICAL_DOUBLED_BASES.items()
+    for pref in prefs
 }
 
 
@@ -766,62 +763,161 @@ def overlay_sefaria_citations(
                     layer_tags[idx] = "sefaria_overlay"
 
 
-_HAYNU_PAST_1PL_CUES = {
-    "אנו",
-    "אנחנו",
-    "לשעבר",
-    "עבדים",
-    "במצרים",
-    "שם",
-    "כחולמים",
-    "בעינינו",
-    "חיים",
-    "עומדים",
-    "שהיינו",
-}
-_MADAI_CUES = {"בבל", "יון", "פרס", "מלכות", "מלכיות", "אחשורוש", "אדום", "גליות", "גלות", "לעז", "לגע", "לשפד"}
-_VASHTI_CUES = {"אחשורוש", "המלך", "סעודת", "משתה", "מלכה", "המלכה", "ומעשה", "בסעודת"}
-_CHAYOS_ANIMAL_CUES = {
-    "בהמה",
-    "בהמות",
-    "עוף",
-    "עופות",
-    "צורת",
-    "פני",
-    "אריה",
-    "שור",
-    "נשר",
-    "ארבע",
-    "ארבעה",
-    "מרכבה",
-    "אופנים",
-    "שרפים",
-    "חית",
-    "שדה",
-    "רעות",
-    "טמאות",
-    "טהורות",
-    "מלאכים",
-    "יחזקאל",
-    "כסא",
-}
-_CHAYOS_AMBIG_CUES = {"קדושות", "עליונות", "פנימיות", "תחתונות"}
-_CHIYUS_PROCLITICS: dict[str, str] = {
-    "חיות": "חִיּוּת",
-    "וחיות": "וְחִיּוּת",
-    "בחיות": "בְּחִיּוּת",
-    "לחיות": "לְחִיּוּת",
-    "מחיות": "מֵחִיּוּת",
-    "החיות": "הַחִיּוּת",
-    "שחיות": "שֶׁחִיּוּת",
-    "דחיות": "דְּחִיּוּת",
-    "כחיות": "כְּחִיּוּת",
-    "ובחיות": "וּבְחִיּוּת",
-    "ולחיות": "וּלְחִיּוּת",
-    "ומהחיות": "וּמֵהַחִיּוּת",
-    "מהחיות": "מֵהַחִיּוּת",
-    "שהחיות": "שֶׁהַחִיּוּת",
-}
+def load_rabbinic_nikud_rules(path: Path | None = None) -> list[dict[str, Any]]:
+    """Load declarative Rabbinic nikud collocation rules and verify strict consonant locking."""
+    target = Path(path) if path is not None else RABBINIC_RULES_PATH
+    if not target.exists():
+        return []
+    raw = json.loads(target.read_text(encoding="utf-8"))
+    rules = list(raw.get("rules") or []) if isinstance(raw, dict) else list(raw)
+    for idx, rule in enumerate(rules):
+        rid = str(rule.get("rule_id") or f"rule_{idx}")
+        stem = str(rule.get("stem") or "")
+        pointed = str(rule.get("target_pointed") or "")
+        if not stem or not pointed:
+            raise ValueError(f"Rabbinic nikud rule {rid!r} missing stem or target_pointed")
+        if strip_diacritics(pointed) != strip_diacritics(stem):
+            raise ValueError(
+                f"Rabbinic nikud rule {rid!r} violates consonant lock: "
+                f"strip_diacritics({pointed!r}) != {stem!r}"
+            )
+    return rules
+
+
+@lru_cache(maxsize=2)
+def _cached_rabbinic_rules(resolved_path: str) -> tuple[dict[str, Any], ...]:
+    return tuple(load_rabbinic_nikud_rules(Path(resolved_path)))
+
+
+def _load_learned_nikud_state(
+    learning_path: Path | None = None,
+) -> tuple[list[dict[str, Any]], set[str]]:
+    lp = Path(learning_path) if learning_path is not None else DEFAULT_LEARNING_PATH
+    if not lp.exists():
+        return [], set()
+    try:
+        store = AdaptiveLearningStore.load(lp)
+    except Exception as exc:
+        log.debug("Could not load nikud adaptive learning state from %s: %s", lp, exc)
+        return [], set()
+    bigrams: list[dict[str, Any]] = []
+    for pay in store.get_active_payloads("nikud", "learned_bigram_overrides").values():
+        if pay.get("core_cons") and pay.get("target_pointed"):
+            if strip_diacritics(str(pay["target_pointed"])) == str(pay["core_cons"]):
+                bigrams.append(pay)
+    suppressed = store.get_active_set("nikud", "suppressed_morph_rules")
+    return bigrams, suppressed
+
+
+def _tok_in_set(tok: str, cues: Collection[str], *, use_proclitics: bool = False, strip_q: bool = False) -> bool:
+    t = tok.replace('"', "").replace("'", "") if strip_q else tok
+    if use_proclitics:
+        return matches_with_proclitics(t, cues)
+    return t in cues
+
+
+def _rule_matches_token(
+    rule: dict[str, Any],
+    w: str,
+    i: int,
+    stripped: list[str],
+    opts: list[str],
+    chosen: str,
+) -> str | None:
+    """Return matched proclitic prefix `''` or non-empty string if `rule` fires at index `i`, else `None`."""
+    stem = str(rule["stem"])
+    allowed_prefs = rule.get("allowed_prefixes")
+    if allowed_prefs is not None:
+        m = strip_proclitic_prefix(w, [stem], allow_leading_he_drop=False)
+        if m is None or m[0] not in allowed_prefs:
+            return None
+        pref = m[0]
+    elif rule.get("allow_proclitics", True):
+        m = strip_proclitic_prefix(w, [stem], allow_leading_he_drop=False)
+        if m is None or not is_valid_proclitic_prefix(m[0]):
+            return None
+        pref = m[0]
+    else:
+        if w != stem:
+            return None
+        pref = ""
+
+    n = len(stripped)
+    if rule.get("require_chosen_sin_or_unpointed"):
+        if "\u05e9\u05c2" not in chosen and na.has_vowel(chosen):
+            return None
+    req_ch = rule.get("require_chosen_contains")
+    if req_ch and not any(sub in chosen for sub in req_ch):
+        return None
+
+    req_prev = rule.get("require_prev")
+    if req_prev and (i < 1 or stripped[i - 1] not in req_prev):
+        return None
+    req_prev_proc = rule.get("require_prev_stems_proclitic")
+    if req_prev_proc and (i < 1 or not matches_with_proclitics(stripped[i - 1], req_prev_proc)):
+        return None
+    forbid_prev = rule.get("forbid_prev")
+    if forbid_prev and i >= 1 and stripped[i - 1] in forbid_prev:
+        return None
+    fp_unless = rule.get("forbid_prev_unless_next2")
+    if fp_unless and i >= 1 and stripped[i - 1] == fp_unless.get("prev"):
+        if not (i + 2 < n and stripped[i + 2] == fp_unless.get("next2")):
+            return None
+
+    req_next = rule.get("require_next")
+    if req_next and (i + 1 >= n or stripped[i + 1] not in req_next):
+        return None
+    req_next_pref = rule.get("require_next_prefixes")
+    if req_next_pref and (i + 1 >= n or not stripped[i + 1].startswith(tuple(req_next_pref))):
+        return None
+
+    req_prev_win = rule.get("require_prev_window")
+    if req_prev_win:
+        r = int(req_prev_win.get("radius", 3))
+        before = set(stripped[max(0, i - r) : i])
+        if not (before & set(req_prev_win.get("tokens") or [])):
+            return None
+    req_next_win = rule.get("require_next_window")
+    if req_next_win:
+        r = int(req_next_win.get("radius", 3))
+        after = set(stripped[i + 1 : min(n, i + 1 + r)])
+        if not (after & set(req_next_win.get("tokens") or [])):
+            return None
+
+    req_win = rule.get("require_window")
+    if req_win:
+        r = int(req_win.get("radius", 4))
+        cues = set(req_win.get("stems") or [])
+        use_p = bool(req_win.get("match_proclitics", False))
+        strip_q = bool(req_win.get("strip_quotes", False))
+        nbrs = stripped[max(0, i - r) : min(n, i + r + 1)]
+        if not any(_tok_in_set(nb, cues, use_proclitics=use_p, strip_q=strip_q) for nb in nbrs):
+            return None
+
+    req_any_win = rule.get("require_any_window")
+    if req_any_win:
+        pr = int(req_any_win.get("prev_radius", 3))
+        nr = int(req_any_win.get("next_radius", 3))
+        before = set(stripped[max(0, i - pr) : i])
+        after = set(stripped[i + 1 : min(n, i + nr + 1)])
+        if not ((before & set(req_any_win.get("prev_tokens") or [])) or (after & set(req_any_win.get("next_tokens") or []))):
+            return None
+
+    req_seg = rule.get("require_segment_tokens")
+    if req_seg and not (set(stripped) & set(req_seg)):
+        return None
+
+    req_par = rule.get("require_parallel_cue")
+    if req_par:
+        after1 = stripped[i + 1 : min(n, i + 2)]
+        np_prefs = tuple(req_par.get("next_prefixes") or [])
+        ch_subs = tuple(req_par.get("chosen_contains") or [])
+        has_np = any(x.startswith(np_prefs) for x in after1)
+        has_ch = any(sub in chosen for sub in ch_subs)
+        if not (has_np or has_ch):
+            return None
+
+    return pref
 
 
 def apply_collocation_guardrails(
@@ -829,10 +925,25 @@ def apply_collocation_guardrails(
     all_opts: list[list[str]],
     choices: list[str],
     layer_tags: list[str],
+    *,
+    rules: list[dict[str, Any]] | None = None,
+    learned_bigrams: list[dict[str, Any]] | None = None,
 ) -> None:
-    """Layer 3: deterministic collocation rules, Tanach/Chazal harmonizer & Chassidic register lexicon."""
+    """Layer 3: structural normalizations, declarative `rabbinic_nikud_rules.json`, and learned bigrams."""
     stripped = [na.strip_nikud(w).strip(na.PUNCT_TRIM) for w in raw_words]
     n = len(raw_words)
+    active_rules = list(rules) if rules is not None else list(_cached_rabbinic_rules(str(RABBINIC_RULES_PATH)))
+    if learned_bigrams is None:
+        learned_bigrams, _ = _load_learned_nikud_state()
+
+    rules_by_stem: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for r in active_rules:
+        rules_by_stem[str(r["stem"])].append(r)
+    rule_stems = set(rules_by_stem.keys())
+
+    bigrams_by_cons: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for bg in learned_bigrams:
+        bigrams_by_cons[str(bg["core_cons"])].append(bg)
 
     for i in range(n):
         w = stripped[i]
@@ -842,254 +953,12 @@ def apply_collocation_guardrails(
         if layer_tags[i] == "skip":
             continue
 
-        # Fix patach חַיּוּת -> חִיּוּת everywhere
+        # Structural 1: Fix patach חַיּוּת -> חִיּוּת everywhere
         if "\u05d7\u05b7\u05d9\u05bc\u05d5\u05bc" in choices[i] or "\u05d7\u05b7\u05d9\u05d5\u05bc" in choices[i]:
             choices[i] = choices[i].replace("\u05d7\u05b7", "\u05d7\u05b4")
             layer_tags[i] = "colloc_chiyus"
 
-        # 0a. Chassidic register חיות -> חִיּוּת except animal/ambiguous contexts
-        if w in _CHIYUS_PROCLITICS and layer_tags[i] != "sefaria_overlay":
-            nbrs = set(stripped[max(0, i - 4) : min(n, i + 5)])
-            if nbrs & _CHAYOS_ANIMAL_CUES:
-                if "חַיּ" in choices[i]:
-                    layer_tags[i] = "colloc_chayos_animal"
-            elif nbrs & _CHAYOS_AMBIG_CUES:
-                pass  # Leave for Layer 4 morph sieve
-            elif "ליצן" not in nbrs:
-                choices[i] = f"{lead}{_CHIYUS_PROCLITICS[w]}{trail}"
-                layer_tags[i] = "colloc_chiyus"
-            continue
-
-        # 0b. Cross-Corpus Tanach / Chazal / Maharal Phrase Harmonizer
-        if w == "דבתם":
-            choices[i] = f"{lead}דִּבָּתָם{trail}"
-            layer_tags[i] = "colloc_dibas"
-            if i + 1 < n and stripped[i + 1] == "רעה":
-                rl, _, rt2 = strip_outer_punct(raw_words[i + 1])
-                choices[i + 1] = f"{rl}רָעָה{rt2}"
-                layer_tags[i + 1] = "colloc_dibas"
-            continue
-
-        if w == "ויקנהו" and i + 1 < n and stripped[i + 1] == "פוטיפר":
-            choices[i] = f"{lead}וַיִּקְנֵהוּ{trail}"
-            layer_tags[i] = "colloc_vayikneihu"
-            continue
-
-        if w == "וינפש":
-            nbrs = set(stripped[max(0, i - 6) : min(n, i + 6)])
-            if nbrs & {"שבת", "בשבת", "השבת", "וישבות", "ששת", "ימים", "וביום", "השביעי"}:
-                choices[i] = f"{lead}וַיִּנָּפַשׁ{trail}"
-                layer_tags[i] = "colloc_vayinafash"
-                continue
-
-        if w == "ונפזר":
-            nbrs = stripped[max(0, i - 2) : min(n, i + 3)]
-            if "בואו" in nbrs or "עצמינו" in nbrs or "עצמנו" in nbrs:
-                choices[i] = f"{lead}וּנְפַזֵּר{trail}"
-                layer_tags[i] = "colloc_unefazer"
-                continue
-
-        if w == "מדי":
-            nbrs = {
-                na.strip_nikud(x).replace('"', "").replace("'", "") for x in stripped[max(0, i - 8) : min(n, i + 9)]
-            }
-            if nbrs & _MADAI_CUES:
-                choices[i] = f"{lead}מָדַי{trail}"
-                layer_tags[i] = "colloc_madai"
-                continue
-
-        if w == "ושתי":
-            nbrs = set(stripped[max(0, i - 6) : min(n, i + 6)])
-            if nbrs & _VASHTI_CUES:
-                choices[i] = f"{lead}וַשְׁתִּי{trail}"
-                layer_tags[i] = "colloc_vashti"
-                continue
-
-        if w in ("היינו", "והיינו"):
-            nbrs = set(stripped[max(0, i - 3) : min(n, i + 4)])
-            if not (nbrs & _HAYNU_PAST_1PL_CUES):
-                choices[i] = f"{lead}{'וְהַיְינוּ' if w == 'והיינו' else 'הַיְינוּ'}{trail}"
-                layer_tags[i] = "colloc_haynu"
-                continue
-
-        _echad_verb_map = {
-            "לאחד": "לְאַחֵד",
-            "ולאחד": "וּלְאַחֵד",
-            "שלאחד": "שֶׁלְּאַחֵד",
-            "מאחד": "מְאַחֵד",
-            "ומאחד": "וּמְאַחֵד",
-            "שמאחד": "שֶׁמְּאַחֵד",
-            "המאחד": "הַמְאַחֵד",
-        }
-        if w in _echad_verb_map and i + 1 < n and stripped[i + 1] in ("את", "אותו", "אותם", "אותן", "אותנו"):
-            choices[i] = f"{lead}{_echad_verb_map[w]}{trail}"
-            layer_tags[i] = "colloc_echad_verb"
-            continue
-
-        # 1. שלוה -> always שַׁלְוָה family (never שֶׁלָּוָה / בְּשֶׁלָּוָה)
-        if w in ("שלוה", "בשלוה", "השלוה", "ושלוה", "לשלוה", "משלוה", "כשלוה", "שהשלוה"):
-            shalva_opt = next((o for o in opts if "שַׁלְוָ" in o or "שַּׁלְוָ" in o), None)
-            if shalva_opt:
-                choices[i] = shalva_opt
-                layer_tags[i] = "colloc_shalva"
-            else:
-                fb_map = {
-                    "שלוה": "שַׁלְוָה",
-                    "בשלוה": "בְּשַׁלְוָה",
-                    "השלוה": "הַשַּׁלְוָה",
-                    "ושלוה": "וְשַׁלְוָה",
-                    "לשלוה": "לְשַׁלְוָה",
-                    "משלוה": "מִשַּׁלְוָה",
-                    "כשלוה": "כְּשַׁלְוָה",
-                    "שהשלוה": "שֶׁהַשַּׁלְוָה",
-                }
-                choices[i] = f"{lead}{fb_map[w]}{trail}"
-                layer_tags[i] = "colloc_shalva"
-            continue
-
-        # 2. חושך -> always חוֹשֶׁךְ with shin dot (\u05C1), never חוֹשֵׂךְ with sin dot (\u05C2)
-        if w in ("חושך", "החושך", "וחושך", "בחושך", "דחושך", "שחושך", "מהחושך", "והחושך"):
-            if "\u05e9\u05c2" in choices[i] or not na.has_vowel(choices[i]):
-                shin_opt = next((o for o in opts if "\u05e9\u05c1" in o and "הׇ" not in o), None)
-                if shin_opt:
-                    choices[i] = shin_opt
-                else:
-                    hs_map = {
-                        "חושך": "חוֹשֶׁךְ",
-                        "החושך": "הַחוֹשֶׁךְ",
-                        "וחושך": "וְחוֹשֶׁךְ",
-                        "בחושך": "בַּחוֹשֶׁךְ",
-                        "דחושך": "דְּחוֹשֶׁךְ",
-                        "שחושך": "שֶׁחוֹשֶׁךְ",
-                        "מהחושך": "מֵהַחוֹשֶׁךְ",
-                        "והחושך": "וְהַחוֹשֶׁךְ",
-                    }
-                    choices[i] = f"{lead}{hs_map[w]}{trail}"
-                layer_tags[i] = "colloc_choshech"
-            continue
-
-        # 2b. יונים / יוונים -> always Greeks (יְוָנִים), never doves (יוֹנִים)
-        if w in (
-            "יונים",
-            "היונים",
-            "ביונים",
-            "ליונים",
-            "מהיונים",
-            "והיונים",
-            "שהיונים",
-            "דיונים",
-            "להיונים",
-            "יוונים",
-            "היוונים",
-            "ביוונים",
-            "ליוונים",
-            "מהיוונים",
-            "והיוונים",
-            "שהיוונים",
-            "דיוונים",
-            "להיוונים",
-        ):
-            yv_opt = next((o for o in opts if "יְוָ" in o or "יְּוָ" in o), None)
-            if yv_opt:
-                choices[i] = yv_opt
-            else:
-                yv_map = {
-                    "יונים": "יְוָנִים",
-                    "היונים": "הַיְּוָנִים",
-                    "ביונים": "בַּיְּוָנִים",
-                    "ליונים": "לַיְּוָנִים",
-                    "מהיונים": "מֵהַיְּוָנִים",
-                    "והיונים": "וְהַיְּוָנִים",
-                    "שהיונים": "שֶׁהַיְּוָנִים",
-                    "דיונים": "דִּיוָנִים",
-                    "להיונים": "לְהַיְּוָנִים",
-                    "יוונים": "יְוָונִים",
-                    "היוונים": "הַיְּוָונִים",
-                    "ביוונים": "בַּיְּוָונִים",
-                    "ליוונים": "לַיְּוָונִים",
-                    "מהיוונים": "מֵהַיְּוָונִים",
-                    "והיוונים": "וְהַיְּוָונִים",
-                    "שהיוונים": "שֶׁהַיְּוָונִים",
-                    "דיוונים": "דִּיוָונִים",
-                    "להיוונים": "לְהַיְּוָונִים",
-                }
-                choices[i] = f"{lead}{yv_map[w]}{trail}"
-            layer_tags[i] = "colloc_yevanim"
-            continue
-
-        # 3. עול -> yoke vs injustice (עָוֶל)
-        if w in ("עול", "לעול", "העול"):
-            after = stripped[i + 1 : min(n, i + 4)]
-            before = stripped[max(0, i - 3) : i]
-            if w == "עול" and "מה" in before and "מצאו" in after:
-                avel_opt = next((o for o in opts if "עָוֶל" in o), None)
-                choices[i] = avel_opt or f"{lead}עָוֶל{trail}"
-                layer_tags[i] = "colloc_avel"
-                for k in range(max(0, i - 2), i):
-                    if stripped[k] == "מה":
-                        kl, _, kt = strip_outer_punct(raw_words[k])
-                        choices[k] = f"{kl}מֶה{kt}"
-                        layer_tags[k] = "colloc_avel"
-            elif any(x in after for x in ("מלכות", "תורה", "יחוד", "גזירות", "גזירותיהם", "הרשעים", "שיעבוד")) or any(
-                x in before for x in ("כשור", "מרימי", "מקבלין", "מקבלים", "קבלת", "לקבל", "מתחת")
-            ):
-                ol_opt = next((o for o in opts if "עוֹל" in o), None)
-                if not ol_opt:
-                    ol_map = {"עול": "עוֹל", "לעול": "לְעוֹל", "העול": "הָעוֹל"}
-                    ol_opt = f"{lead}{ol_map[w]}{trail}"
-                choices[i] = ol_opt
-                layer_tags[i] = "colloc_ol"
-            continue
-
-        # 4. הורד in Joseph Egypt verse -> הוּרַד (never הַוֶּרֶד)
-        if w == "הורד":
-            nbrs = stripped[max(0, i - 2) : min(n, i + 3)]
-            if any(x in nbrs for x in ("ויוסף", "יוסף", "מצרימה")):
-                hurad = next((o for o in opts if "הוּרַד" in o), None)
-                choices[i] = hurad or f"{lead}הוּרַד{trail}"
-                layer_tags[i] = "colloc_hurad"
-            continue
-
-        # 5. פנוים -> פְּנוּיִם (never פְּנוּיָם)
-        if w in ("פנוים", "ופנוים"):
-            after = stripped[i + 1 : min(n, i + 3)]
-            if any(x in after for x in ("לעסוק", "בתורה", "בעבודה", "מטרדות")):
-                pn = "וּפְנוּיִם" if w == "ופנוים" else "פְּנוּיִם"
-                choices[i] = f"{lead}{pn}{trail}"
-                layer_tags[i] = "colloc_penuyim"
-            continue
-
-        # 6. מַקְבִּיל / מַקְבִּילִין vs. illegal keepktivmale מְקַבֵּיל / מִקְּבִילִין
-        if w in ("מקביל", "ומקביל", "שמקביל", "המקביל", "מקבילין", "מקבילים"):
-            after = stripped[i + 1 : min(n, i + 3)]
-            before = stripped[max(0, i - 2) : i]
-            recv_cues = {"עולבן", "עלבון", "עולבונו", "שכר", "פני", "פנים", "תורה", "מתנה", "שפע", "מעשר"}
-            is_parallel = any(x.startswith(("ל", "כנגד", "נגד", "לעומת")) for x in after[:1]) or (
-                not (set(after) & recv_cues)
-                and not (set(before) & recv_cues)
-                and ("מְקַבֵּיל" in choices[i] or "מִקְּבִיל" in choices[i])
-            )
-            if is_parallel:
-                mk_map = {
-                    "מקביל": "מַקְבִּיל",
-                    "ומקביל": "וּמַקְבִּיל",
-                    "שמקביל": "שֶׁמַּקְבִּיל",
-                    "המקביל": "הַמַּקְבִּיל",
-                    "מקבילין": "מַקְבִּילִין",
-                    "מקבילים": "מַקְבִּילִים",
-                }
-                choices[i] = f"{lead}{mk_map[w]}{trail}"
-                layer_tags[i] = "colloc_makbil"
-            continue
-
-        # 7. לְהַדְחוֹת (active hifil) vs. לְהִדָּחוֹת (passive nifal)
-        if w in ("להדחות", "ולהדחות", "שלהדחות") and "לְהִדָּחוֹת" in choices[i]:
-            hd_map = {"להדחות": "לְהַדְחוֹת", "ולהדחות": "וּלְהַדְחוֹת", "שלהדחות": "שֶׁלְּהַדְחוֹת"}
-            choices[i] = f"{lead}{hd_map[w]}{trail}"
-            layer_tags[i] = "colloc_lehadchos"
-            continue
-
-        # 8. Illegal hifil segol + tsere-yod (`הֶ...ֵי...ם` -> `הִ...ִי...ם`, e.g. הֶכְנֵיעָם / הֶשֵּׂיאָם)
+        # Structural 2: Illegal hifil segol + tsere-yod (`הֶ...ֵי...ם` -> `הִ...ִי...ם`)
         if "\u05b5\u05d9" in choices[i] and re.search(
             r"ה\u05b6(?:[\u05D0-\u05EA][\u05B0-\u05C7]*){1,2}\u05b5\u05d9", choices[i]
         ):
@@ -1103,176 +972,93 @@ def apply_collocation_guardrails(
                 layer_tags[i] = "colloc_hifil_iy"
             continue
 
-        # 9. Reverse -וּת / -וֹת: plural nouns + חִיצוֹנִיּוֹת, and abstract בִּפְנִימִיּוּת
-        if w == "חיצוניות" and i >= 1:
-            _pl_nouns = {"כחות", "כוחות", "מדות", "מידות", "קליפות", "מדרגות", "בחינות", "דברים", "ענינים"}
-            pw = stripped[i - 1]
-            if pw in _pl_nouns or (len(pw) >= 5 and pw[0] in "ושדכבלמה" and pw[1:] in _pl_nouns):
-                choices[i] = f"{lead}חִיצוֹנִיּוֹת{trail}"
-                layer_tags[i] = "colloc_chitzoniyot"
-                continue
-        if w in ("בפנימיות", "ובפנימיות") and ("יּוֹת" in choices[i] or "פְנִימִיּוֹת" in choices[i]):
-            choices[i] = f"{lead}{'וּבִפְנִימִיּוּת' if w == 'ובפנימיות' else 'בִּפְנִימִיּוּת'}{trail}"
-            layer_tags[i] = "colloc_penimiyut"
-            continue
+        # Declarative rules from local_db/rabbinic_nikud_rules.json (proclitic-aware & consonant-locked)
+        cand_hit = strip_proclitic_prefix(w, rule_stems, allow_leading_he_drop=False)
+        if cand_hit is not None:
+            matched_stem = cand_hit[1]
+            applied_rule = False
+            for rule in rules_by_stem.get(matched_stem, ()):
+                if rule.get("skip_if_sefaria_overlay") and layer_tags[i] == "sefaria_overlay":
+                    continue
+                forb_win = rule.get("forbid_window")
+                if isinstance(forb_win, dict):
+                    fr = int(forb_win.get("radius", 3))
+                    f_toks = set(forb_win.get("tokens") or [])
+                    nbrs = set(stripped[max(0, i - fr) : min(n, i + fr + 1)])
+                    if nbrs & f_toks:
+                        ani_toks = set(forb_win.get("animal_tokens") or [])
+                        ani_sub = forb_win.get("if_animal_chosen_contains")
+                        if ani_toks and (nbrs & ani_toks) and ani_sub and ani_sub in choices[i]:
+                            layer_tags[i] = str(forb_win.get("animal_tag") or "colloc_chayos_animal")
+                        applied_rule = True
+                        break
+                pref = _rule_matches_token(rule, w, i, stripped, opts, choices[i])
+                if pref is None:
+                    continue
 
-        # 10. Invariant Rabbinic idioms & proper-noun collocations
-        if (
-            w in ("קדושי", "וקדושי", "כקדושי", "שקדושי", "בקדושי", "לקדושי", "דקדושי", "מקדושי")
-            and i + 1 < n
-            and stripped[i + 1] in ("עליון", "ישראל")
-        ):
-            kd_map = {
-                "קדושי": "קְדוֹשֵׁי",
-                "וקדושי": "וּקְדוֹשֵׁי",
-                "כקדושי": "כִּקְדוֹשֵׁי",
-                "שקדושי": "שֶׁקְּדוֹשֵׁי",
-                "בקדושי": "בִּקְדוֹשֵׁי",
-                "לקדושי": "לִקְדוֹשֵׁי",
-                "דקדושי": "דִּקְדוֹשֵׁי",
-                "מקדושי": "מִקְּדוֹשֵׁי",
-            }
-            choices[i] = f"{lead}{kd_map[w]}{trail}"
-            layer_tags[i] = "colloc_kedoshei"
-            continue
-        if w == "המעור" and i >= 1 and stripped[i - 1] == "ברית":
-            choices[i] = f"{lead}הַמָּעוֹר{trail}"
-            layer_tags[i] = "colloc_hamaor"
-            continue
-        if w == "שבאשר" and not (i >= 1 and stripped[i - 1] in ("שבט", "נחלת", "ברכת", "חלק", "דגל")):
-            choices[i] = f"{lead}שֶׁבַּאֲשֶׁר{trail}"
-            layer_tags[i] = "colloc_shebaasher"
-            continue
-        if w == "העדר" and not (set(stripped[max(0, i - 3) : min(n, i + 4)]) & {"צאן", "הצאן", "רועה", "כבשים", "בקר"}):
-            choices[i] = f"{lead}הֶעְדֵּר{trail}"
-            layer_tags[i] = "colloc_heeder"
-            continue
-        if w in ("המן", "בהמן") and (
-            set(stripped[max(0, i - 3) : min(n, i + 4)])
-            & {
-                "גזירת",
-                "ימי",
-                "מפלת",
-                "פורים",
-                "מרדכי",
-                "אסתר",
-                "עמלק",
-                "אחשורוש",
-                "כחו",
-                "כוחו",
-                "ובבבל",
-                "בבבל",
-                "בלבו",
-                "ויאמר",
-                "יוונים",
-            }
-        ):
-            choices[i] = f"{lead}{'בְּהָמָן' if w == 'בהמן' else 'הָמָן'}{trail}"
-            layer_tags[i] = "colloc_haman"
-            continue
-        if w == "הוי" and i + 1 < n and stripped[i + 1] == "עז":
-            choices[i] = f"{lead}הֱוֵי{trail}"
-            layer_tags[i] = "colloc_hevei_az"
-            rl, _, rt2 = strip_outer_punct(raw_words[i + 1])
-            choices[i + 1] = f"{rl}עַז{rt2}"
-            layer_tags[i + 1] = "colloc_hevei_az"
-            continue
-        if w == "ידועין" and "יִדּוּעִין" in choices[i]:
-            choices[i] = f"{lead}יְדוּעִין{trail}"
-            layer_tags[i] = "colloc_yeduin"
-            continue
-        if w in ("הפלסופים", "פלסופים", "ופלסופים", "הפלסופין", "פלסופין", "ופלסופין"):
-            fl_map = {
-                "הפלסופים": "הַפִּלְסוֹפִים",
-                "פלסופים": "פִּלְסוֹפִים",
-                "ופלסופים": "וּפִלְסוֹפִים",
-                "הפלסופין": "הַפִּלְסוֹפִין",
-                "פלסופין": "פִּלְסוֹפִין",
-                "ופלסופין": "וּפִלְסוֹפִין",
-            }
-            choices[i] = f"{lead}{fl_map[w]}{trail}"
-            layer_tags[i] = "colloc_filsofim"
-            continue
-        if w == "הרשימו" and (
-            set(stripped[max(0, i - 3) : min(n, i + 4)])
-            & {"נשאר", "נשארת", "נשארו", "ממנו", "מהם", "מזה", "דאור", "דקדושה", "האור", 'מ"מ'}
-        ):
-            choices[i] = f"{lead}הָרְשִׁימוּ{trail}"
-            layer_tags[i] = "colloc_hareshimu"
-            continue
-        if w == "שכלי" and i >= 1 and stripped[i - 1] in ("ענין", "פגם", "דבר", "כח", "כוח", "מושג", "שכל", "חכמה"):
-            choices[i] = f"{lead}שִׂכְלִי{trail}"
-            layer_tags[i] = "colloc_sichli"
-            continue
-        if w == "המשל" and i + 1 < n and stripped[i + 1] in ("ופחד", "פחד"):
-            choices[i] = f"{lead}הַמְשֵׁל{trail}"
-            layer_tags[i] = "colloc_hamshel"
-            continue
-        if w == "בחיי" and i >= 1 and stripped[i - 1] in ("רבינו", "רבנו", 'ר"ב'):
-            choices[i] = f"{lead}בַּחְיֵי{trail}"
-            layer_tags[i] = "colloc_bachyei"
-            continue
-        if w == "ביון" and (set(stripped) & {"יון", "יונים", "יוונים", "בבל", "מדי", "חנוכה"}):
-            choices[i] = f"{lead}בְּיָוָן{trail}"
-            layer_tags[i] = "colloc_beyavan"
-            continue
-        if w in ("דמחכמה", "מחכמה") and i + 1 < n and stripped[i + 1] == "עלאה":
-            choices[i] = f"{lead}{'דְּמֵחָכְמָה' if w == 'דמחכמה' else 'מֵחָכְמָה'}{trail}"
-            layer_tags[i] = "colloc_chochma_ilaah"
-            continue
-        if w == "כמה" and i + 1 < n and stripped[i + 1] in ("שנאמר", "שכתוב", "דכתיב", "שכבר"):
-            choices[i] = f"{lead}כְּמָה{trail}"
-            layer_tags[i] = "colloc_kemah"
-            continue
-        if w in ("והנשא", "ונשא") and i >= 1 and stripped[i - 1] in ("רם", "הרם"):
-            choices[i] = f"{lead}{'וְהַנִּשָּׂא' if w == 'והנשא' else 'וְנִשָּׂא'}{trail}"
-            layer_tags[i] = "colloc_venisa"
-            continue
-        if w == "מתאוה" and i + 1 < n and stripped[i + 1] in ("זו", "הזאת", "כזו"):
-            choices[i] = f"{lead}מִתַּאֲוָה{trail}"
-            layer_tags[i] = "colloc_mitaavah"
-            continue
-        if w == "שידע" and i + 1 < n and stripped[i + 1].startswith(("וישכיל", "וידע", "ויבין", "ויראה")):
-            choices[i] = f"{lead}שֶׁיֵּדַע{trail}"
-            layer_tags[i] = "colloc_sheyeda"
-            continue
-        if w in ("שכפאן", "כפאן"):
-            choices[i] = f"{lead}{'שֶׁכְּפָאָן' if w == 'שכפאן' else 'כְּפָאָן'}{trail}"
-            layer_tags[i] = "colloc_kefaan"
-            continue
-        if w == "למול" and i >= 1 and stripped[i - 1] in ("שכפאן", "כפאן"):
-            choices[i] = f"{lead}לָמוּל{trail}"
-            layer_tags[i] = "colloc_lamul"
-            continue
-        if w in ("לאחיו", "ואחיו") and (
-            set(stripped[max(0, i - 4) : min(n, i + 5)]) & {"יוסף", "להתוודע", "השבטים", "אותם", "שהם"}
-        ):
-            choices[i] = f"{lead}{'לְאֶחָיו' if w == 'לאחיו' else 'וְאֶחָיו'}{trail}"
-            layer_tags[i] = "colloc_echav"
-            continue
-        if w == "שעשו" and (set(stripped) & {"עשו", "יעקב", "אדום"}) and i + 1 < n:
-            prev_w = stripped[i - 1] if i >= 1 else ""
-            nxt_w = stripped[i + 1]
-            esav_3ms = {
-                "הוא",
-                "הי'",
-                "היה",
-                "בחר",
-                "נולד",
-                "נוצר",
-                "יצא",
-                "יהי'",
-                "יהיה",
-                "מתנגד",
-                "לא",
-                "בראשו",
-                "שהי'",
-                "לעומת",
-            }
-            if nxt_w in esav_3ms and (prev_w != "מה" or (i + 2 < n and stripped[i + 2] == "נוצר")):
-                choices[i] = f"{lead}שֶׁעֵשָׂו{trail}"
-                layer_tags[i] = "colloc_sheesav"
-            continue
+                pref_subs = rule.get("prefer_dicta_substrings") or []
+                forb_subs = rule.get("forbid_dicta_substrings") or []
+                picked_opt = None
+                if pref_subs:
+                    picked_opt = next(
+                        (
+                            o
+                            for o in opts
+                            if any(s in o for s in pref_subs) and not any(b in o for b in forb_subs)
+                        ),
+                        None,
+                    )
+                if picked_opt:
+                    new_pointed = picked_opt
+                else:
+                    pointed_body = point_proclitic_prefix(pref, str(rule["target_pointed"]))
+                    new_pointed = f"{lead}{pointed_body}{trail}"
+                if na.strip_nikud(new_pointed) != na.strip_nikud(rtok):
+                    continue
+                choices[i] = new_pointed
+                layer_tags[i] = str(rule["rule_id"])
+
+                pfn = rule.get("post_fix_next")
+                if isinstance(pfn, dict) and i + 1 < n and stripped[i + 1] == pfn.get("when_token"):
+                    nl, _, nt = strip_outer_punct(raw_words[i + 1])
+                    nxt_p = f"{nl}{pfn['pointed']}{nt}"
+                    if na.strip_nikud(nxt_p) == na.strip_nikud(raw_words[i + 1]):
+                        choices[i + 1] = nxt_p
+                        layer_tags[i + 1] = str(rule["rule_id"])
+
+                pfp = rule.get("post_fix_prev")
+                if isinstance(pfp, dict):
+                    pr = int(pfp.get("radius", 2))
+                    for k in range(max(0, i - pr), i):
+                        if stripped[k] == pfp.get("when_token"):
+                            kl, _, kt = strip_outer_punct(raw_words[k])
+                            prv_p = f"{kl}{pfp['pointed']}{kt}"
+                            if na.strip_nikud(prv_p) == na.strip_nikud(raw_words[k]):
+                                choices[k] = prv_p
+                                layer_tags[k] = str(rule["rule_id"])
+
+                applied_rule = True
+                break
+            if applied_rule:
+                continue
+
+        # Adaptive learned bigram overrides (nikud pipeline in AdaptiveLearningStore)
+        if layer_tags[i] != "sefaria_overlay" and w in bigrams_by_cons:
+            for bg in bigrams_by_cons[w]:
+                direction = bg.get("direction")
+                nbr_c = str(bg.get("neighbor_cons") or bg.get("neighbor_stem") or "")
+                tgt_p = str(bg.get("target_pointed") or "")
+                if not nbr_c or not tgt_p:
+                    continue
+                hit_nbr = (direction == "next" and i + 1 < n and norm_quotes(stripped[i + 1]) == nbr_c) or (
+                    direction == "prev" and i >= 1 and norm_quotes(stripped[i - 1]) == nbr_c
+                )
+                if hit_nbr:
+                    proj = na.project_nikud_onto_raw(rtok, tgt_p)
+                    if proj and na.has_vowel(proj) and na.matches_printer_vowels(rtok, proj):
+                        choices[i] = proj
+                        layer_tags[i] = "colloc_learned_bigram"
+                        break
 
 
 # ----------------- 9-Rule Morphological Clash Sieve (Layer 4) -----------------
@@ -1534,11 +1320,37 @@ def classify_morph_clash(
     stripped: list[str],
     tok_idx: int,
     layer_tags: list[str],
+    *,
+    suppressed_rules: Collection[str] | None = None,
 ) -> tuple[str | None, list[str]]:
     """
-    9-Rule General Morphological Clash Sieve (Layer 4).
-    Returns `(rule_tag, augmented_options)` or `(None, opts)`.
+    General Morphological Clash Sieve (Layer 4).
+    Respects `AdaptiveLearningStore` (`nikud.suppressed_morph_rules`) and returns
+    `(rule_tag, augmented_options)` or `(None, opts)`.
     """
+    rule_tag, cand_opts = _classify_morph_clash_inner(
+        raw_tok, chosen, opts, morph_list, stripped, tok_idx, layer_tags
+    )
+    if rule_tag is None:
+        return None, cand_opts
+    supp = suppressed_rules
+    if supp is None:
+        _, supp = _load_learned_nikud_state()
+    if rule_tag in supp:
+        return None, opts
+    return rule_tag, cand_opts
+
+
+def _classify_morph_clash_inner(
+    raw_tok: str,
+    chosen: str,
+    opts: list[str],
+    morph_list: list[dict[str, str]],
+    stripped: list[str],
+    tok_idx: int,
+    layer_tags: list[str],
+) -> tuple[str | None, list[str]]:
+    """Core rule matcher behind `classify_morph_clash()`."""
     core = na.strip_nikud(raw_tok).strip(na.PUNCT_TRIM)
     lets = na.HEBREW_LETTER_RE.findall(core)
     if len(lets) < 3:

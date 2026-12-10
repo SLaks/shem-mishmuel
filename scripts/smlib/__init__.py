@@ -9,6 +9,7 @@ Modules:
 - `smlib.work_matcher`      Unified Sefer/work identity, external resolution, 83 Hilchot & 54 Parsha mapping, ref aliasing.
 - `smlib.topic_matcher`     Order-independent topic clustering, synonym expansion, hybrid relatedness & mashal/topic graph.
 - `smlib.citation_matcher`  Unified overlap scoring, FTS query extraction, zone anchor alignment & calibrated dense thresholds.
+- `smlib.chronology`        Chronological witness tiering (`TIER_TANAKH`..`TIER_MODERN`) and SQLite migration.
 - `smlib.io`                Atomic text/JSON writes with Windows `PermissionError` retry and `open_sqlite`.
 - `smlib.logging_utils`     Module loggers, `pipeline_issues.jsonl` recording, skip counters.
 - `smlib.net`               Resilient HTTP client (pooled `httpx` / `urllib`, backoff, jitter, Retry-After, per-host limiter).
@@ -17,6 +18,7 @@ Modules:
 - `smlib.batching`          UTF-8 byte-capped batch packing, tail-merging, and run-seed derivation.
 - `smlib.blind`             Non-`assert` canary/pipeline gates, deterministic verdict loading, decoy injection.
 - `smlib.corpus_commit`     Pre-validated, ordered atomic corpus commit (`shards -> indexes -> manifest`).
+- `smlib.corpus_quote_memory` Auto-mined high-consensus corpus citation memory.
 - `smlib.watchdog`          Hang-detection heartbeats, slow-item warnings, and self-healing deadlines.
 
 Import as `from smlib import hebrew_text` after putting `scripts/` on `sys.path`.
@@ -30,8 +32,10 @@ __all__ = [
     "batching",
     "blind",
     "catalog",
+    "chronology",
     "citation_matcher",
     "corpus_commit",
+    "corpus_quote_memory",
     "hebrew_norm",
     "hebrew_text",
     "io",

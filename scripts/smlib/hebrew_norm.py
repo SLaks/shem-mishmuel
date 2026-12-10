@@ -10,9 +10,10 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Collection, Iterable
 from functools import lru_cache
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 
 from .hebrew_text import clean_he, norm_search_consonants, strip_diacritics
 
@@ -31,6 +32,12 @@ __all__ = [
     "skeleton_vav_yod",
     "skeleton_word_clean",
     "strip_proclitics",
+    "is_valid_proclitic_prefix",
+    "canonical_prefix_free_stem",
+    "strip_proclitic_prefix",
+    "matches_with_proclitics",
+    "point_proclitic_prefix",
+    "deduplicate_proclitic_aliases",
     "core_hebrew_stem",
     "aramaic_stem_norm",
     "aramaic_skeleton",
@@ -348,6 +355,7 @@ def skeleton_vav_yod(text: str | None) -> str:
     return " ".join(w for w in words if w)
 
 
+_SINGLE_PROCLITICS = frozenset({"ה", "ו", "ב", "ל", "מ", "ש", "כ", "ד"})
 _DOUBLE_PROCLITICS = frozenset(
     {
         "וה",
@@ -368,15 +376,294 @@ _DOUBLE_PROCLITICS = frozenset(
         "דה",
         "דכ",
         "כב",
+        "כד",
+        "כה",
+        "כמ",
+        "כש",
         "בה",
+        "בכ",
+        "בש",
         "לה",
+        "לכ",
+        "למ",
         "מה",
         "מב",
+        "מד",
         "מל",
-        "כש",
+        "מש",
     }
 )
-_SINGLE_PROCLITICS = frozenset({"ה", "ו", "ב", "ל", "מ", "ש", "כ", "ד"})
+_TRIPLE_PROCLITICS = frozenset(
+    {f"ו{p}" for p in _DOUBLE_PROCLITICS if not p.startswith("ו")}
+    | {f"{a}{b}ה" for a in ("ש", "ד") for b in ("ב", "כ", "ל", "מ")}
+    | {"כשב", "כשה", "כשל", "כשמ", "לכש"}
+)
+_GUTTURALS = frozenset({"א", "ה", "ח", "ע", "ר"})
+_BUMAP = frozenset({"ב", "ו", "מ", "פ"})
+_SHIN_SIN_CONFLICT_LETTERS = frozenset({"א", "ה", "ח", "ע", "ר"})
+
+
+def is_valid_proclitic_prefix(prefix: str) -> bool:
+    """Return True if `prefix` is empty or a valid 1-3 letter Hebrew/Aramaic proclitic stack."""
+    if not prefix:
+        return True
+    if len(prefix) == 1:
+        return prefix in _SINGLE_PROCLITICS
+    if len(prefix) == 2:
+        return prefix in _DOUBLE_PROCLITICS
+    if len(prefix) == 3:
+        return prefix in _TRIPLE_PROCLITICS
+    return False
+
+
+def _hebrew_letter_count(token: str) -> int:
+    return len(re.findall(r"[\u05D0-\u05EA]", token or ""))
+
+
+def _norm_token_for_prefix(token: str) -> str:
+    return norm_quotes(strip_diacritics(token or "")).strip()
+
+
+def canonical_prefix_free_stem(token: str, *, min_core_len: int = 2) -> str:
+    """Strip the longest valid 1-3 letter proclitic prefix preserving internal quotes/geresh.
+
+    If `token` is multi-word (e.g. `"גור אריה"`, `"בגור אריה"`), strips proclitics on the
+    first word while keeping the trailing words intact.
+    """
+    norm = _norm_token_for_prefix(token)
+    if not norm:
+        return ""
+    parts = norm.split()
+    first = parts[0]
+    best = first
+    for plen in (3, 2, 1):
+        if len(first) <= plen:
+            continue
+        pref = first[:plen]
+        rest = first[plen:]
+        if not rest or rest[0] in ('"', "'"):
+            continue
+        if is_valid_proclitic_prefix(pref) and _hebrew_letter_count(rest) >= min_core_len:
+            best = rest
+            break
+    if len(parts) == 1:
+        return best
+    return " ".join([best] + parts[1:])
+
+
+def _match_single_word_proclitic(
+    word: str,
+    known_words: Collection[str],
+    *,
+    allow_leading_he_drop: bool = True,
+) -> tuple[str, str] | None:
+    if not word:
+        return None
+    if word in known_words:
+        return "", word
+    for plen in (1, 2, 3):
+        if len(word) <= plen:
+            continue
+        pref = word[:plen]
+        rest = word[plen:]
+        if not rest or rest[0] in ('"', "'") or not is_valid_proclitic_prefix(pref):
+            continue
+        if rest in known_words:
+            return pref, rest
+        if allow_leading_he_drop and pref[-1] in ("ב", "כ", "ל"):
+            he_rest = "ה" + rest
+            if he_rest in known_words:
+                return pref, he_rest
+    return None
+
+
+def strip_proclitic_prefix(
+    token: str,
+    known_stems: Collection[str],
+    *,
+    allow_leading_he_drop: bool = True,
+) -> tuple[str, str] | None:
+    """Match single- or multi-word `token` against `known_stems` with 0-3 proclitic letters.
+
+    Checks shortest prefix first so an exact unprefixed stem wins over an accidental strip.
+    Also handles `ב/כ/ל` + absorbed definite `ה` when `allow_leading_he_drop=True`.
+    Returns `(prefix, matched_stem)` or `None`.
+    """
+    norm = _norm_token_for_prefix(token)
+    if not norm:
+        return None
+    stem_set = known_stems if isinstance(known_stems, (set, frozenset)) else set(known_stems)
+    if norm in stem_set:
+        return "", norm
+    parts = norm.split()
+    if len(parts) == 1:
+        return _match_single_word_proclitic(norm, stem_set, allow_leading_he_drop=allow_leading_he_drop)
+    tail = " " + " ".join(parts[1:])
+    matching_first_words = {
+        s[: -len(tail)] for s in stem_set if s.endswith(tail) and len(s) > len(tail)
+    }
+    if not matching_first_words:
+        return None
+    res = _match_single_word_proclitic(
+        parts[0], matching_first_words, allow_leading_he_drop=allow_leading_he_drop
+    )
+    if res is None:
+        return None
+    return res[0], res[1] + tail
+
+
+def matches_with_proclitics(token: str, stems: Collection[str]) -> bool:
+    """Return True if `token` matches any entry in `stems` with 0-3 valid proclitic prefixes."""
+    return strip_proclitic_prefix(token, stems) is not None
+
+
+def _split_first_pointed_cluster(pointed: str) -> tuple[str, str, str]:
+    """Split `pointed` into `(first_letter, first_marks, remainder)`."""
+    if not pointed:
+        return "", "", ""
+    c0 = pointed[0]
+    idx = 1
+    marks: list[str] = []
+    while idx < len(pointed) and "\u0591" <= pointed[idx] <= "\u05c7" and pointed[idx] not in ("\u05be", "\u05c0", "\u05c3", "\u05c6"):
+        marks.append(pointed[idx])
+        idx += 1
+    return c0, "".join(marks), pointed[idx:]
+
+
+def point_proclitic_prefix(prefix: str, pointed_stem: str) -> str:
+    """Algorithmically vocalize `prefix` (0-3 proclitic letters) onto `pointed_stem`.
+
+    Strictly verifies consonant lock (`strip_diacritics(out) == prefix + strip_diacritics(pointed_stem)`);
+    raises `ValueError` if any consonant would drift.
+    """
+    if not pointed_stem:
+        raise ValueError("pointed_stem must be non-empty")
+    if not prefix:
+        return pointed_stem
+    if not is_valid_proclitic_prefix(prefix):
+        raise ValueError(f"Invalid proclitic prefix: {prefix!r}")
+
+    expected_cons = prefix + strip_diacritics(pointed_stem)
+    cur = pointed_stem
+
+    for idx_rev, p_ch in enumerate(reversed(prefix)):
+        is_outermost = idx_rev == len(prefix) - 1
+        c0, m0, rest = _split_first_pointed_cluster(cur)
+        has_shva = "\u05b0" in m0
+        has_chataf_segol = "\u05b1" in m0
+        has_chataf_patach = "\u05b2" in m0
+        has_chataf_qamats = "\u05b3" in m0
+
+        if p_ch == "ו":
+            if c0 in _BUMAP or has_shva:
+                p_pointed = "ו\u05bc"
+                # Word-medial BUMAP stops lose initial dagesh kal after shuruk unless doubled.
+                if "\u05bc" in m0 and c0 in ("ב", "כ", "פ", "ת", "ג", "ד"):
+                    cur = c0 + m0.replace("\u05bc", "") + rest
+            elif c0 == "י" and has_shva:
+                p_pointed = "ו\u05b4"
+                cur = c0 + m0.replace("\u05b0", "") + rest
+            else:
+                p_pointed = "ו\u05b0"
+        elif p_ch == "ה":
+            if c0 in ("א", "ר"):
+                p_pointed = "ה\u05b8"
+            elif c0 in ("ה", "ח"):
+                if has_chataf_patach or has_chataf_qamats or "\u05b8" in m0:
+                    p_pointed = "ה\u05b6"
+                else:
+                    p_pointed = "ה\u05b7"
+            elif c0 == "ע":
+                if "\u05b8" in m0 and len(strip_diacritics(cur)) >= 3 and "\u05b9" not in m0:
+                    p_pointed = "ה\u05b6"
+                else:
+                    p_pointed = "ה\u05b8"
+            else:
+                p_pointed = "ה\u05b7"
+                if "\u05bc" not in m0:
+                    cur = c0 + "\u05bc" + m0 + rest
+        elif p_ch == "מ":
+            if c0 in _GUTTURALS:
+                p_pointed = "מ\u05b5"
+            else:
+                p_pointed = "מ\u05b4"
+                if "\u05bc" not in m0:
+                    cur = c0 + "\u05bc" + m0 + rest
+        elif p_ch == "ש":
+            p_pointed = "ש\u05c1\u05b6"
+            if c0 not in _SHIN_SIN_CONFLICT_LETTERS and "\u05bc" not in m0:
+                cur = c0 + "\u05bc" + m0 + rest
+        elif p_ch in ("ב", "כ", "ל", "ד"):
+            dagesh = "\u05bc" if (is_outermost and p_ch in ("ב", "כ", "ד")) else ""
+            if c0 == "י" and has_shva:
+                vowel = "\u05b4"
+                cur = c0 + m0.replace("\u05b0", "") + rest
+            elif has_shva:
+                vowel = "\u05b4"
+                if "\u05bc" in m0 and c0 in ("ב", "ג", "ד", "כ", "פ", "ת"):
+                    cur = c0 + m0.replace("\u05bc", "") + rest
+            elif has_chataf_segol:
+                vowel = "\u05b6"
+            elif has_chataf_patach:
+                vowel = "\u05b7"
+            elif has_chataf_qamats:
+                vowel = "\u05b8"
+            else:
+                vowel = "\u05b0"
+            p_pointed = f"{p_ch}{dagesh}{vowel}"
+        else:
+            raise ValueError(f"Unsupported proclitic char: {p_ch!r}")
+
+        cur = p_pointed + cur
+
+    if strip_diacritics(cur) != expected_cons:
+        raise ValueError(
+            f"point_proclitic_prefix consonant lock failed: {strip_diacritics(cur)!r} != {expected_cons!r}"
+        )
+    return cur
+
+
+def deduplicate_proclitic_aliases(
+    aliases: Iterable[str],
+    *,
+    known_roots: Iterable[str] = (),
+    min_core_len: int = 2,
+) -> list[str]:
+    """Collapse proclitic-prefixed Hebrew aliases into canonical prefix-free forms.
+
+    Uses shortest-stem clustering plus optional `known_roots` so root-initial letters like
+    `מהר"ל` or `מדרש` or `כלי יקר` are never over-stripped, while all proclitic variants
+    (`המהר"ל`, `במהר"ל`, `ובמהר"ל`, `בכלי יקר`, `כבמדרש`) collapse cleanly onto the base form.
+    """
+    cleaned = list(dict.fromkeys(_norm_token_for_prefix(a) for a in aliases if _norm_token_for_prefix(a)))
+    root_pool = {_norm_token_for_prefix(r) for r in known_roots if _norm_token_for_prefix(r)}
+
+    # Sort shortest-first (word count, letter count, raw length, original order) to discover minimal stems.
+    indexed = sorted(
+        enumerate(cleaned),
+        key=lambda item: (len(item[1].split()), _hebrew_letter_count(item[1]), len(item[1]), item[0]),
+    )
+    kept_set: set[str] = set()
+    stem_for_idx: dict[int, str] = {}
+    for orig_idx, al in indexed:
+        # 1. Check if `al` is a prefixed form of an explicit known root or already-kept shorter stem.
+        pool = kept_set | root_pool
+        m = strip_proclitic_prefix(al, pool, allow_leading_he_drop=True)
+        if m is not None and _hebrew_letter_count(m[1]) >= min_core_len:
+            kept_set.add(m[1])
+            stem_for_idx[orig_idx] = m[1]
+            continue
+        kept_set.add(al)
+        stem_for_idx[orig_idx] = al
+
+    out: list[str] = []
+    seen: set[str] = set()
+    for orig_idx in range(len(cleaned)):
+        st = stem_for_idx[orig_idx]
+        if st not in seen:
+            seen.add(st)
+            out.append(st)
+    return out
 
 
 def strip_proclitics(word: str, *, max_strip: int = 2, min_stem_len: int = 3) -> str:
