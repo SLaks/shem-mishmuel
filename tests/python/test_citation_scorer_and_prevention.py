@@ -480,6 +480,49 @@ class CitationScorerAndPreventionTests(unittest.TestCase):
                 self.assertEqual(c_zohar["sefaria_ref"], "Zohar, Emor 22:1")
                 self.assertEqual(c_ritva["sefaria_ref"], "Ritva on Rosh Hashanah 29b:2")
 
+                # Explicit tractate in anchor/clause (`ובסוכה`) must reject non-tractate Machzor Vitry while accepting Sukkah 46a:9
+                seg_mv = "מדמברכין אלולב כל שבעה ובסוכה מייתי עלה הא דמברכין אנר חנוכה והיכן צוני וכו'"
+                c_suk_mv = {
+                    "citation_id": "c-suk-mv",
+                    "seg_index": 2,
+                    "category": "bavli",
+                    "citation_mode": "paraphrase",
+                    "sefaria_ref": "Sukkah 46a:9",
+                    "display_ref_he": "סוכה מו ע\"א",
+                    "source_provider": "sefaria",
+                    "source_anchor": {"char_start": 0, "char_end": len(seg_mv), "exact_text": seg_mv},
+                }
+                s_ok, f_ok = cs_mod.score_work_authority_for_candidate(c_suk_mv, seg_mv, sefaria_ref="Sukkah 46a:9", category="bavli")
+                s_bad, f_bad = cs_mod.score_work_authority_for_candidate(
+                    c_suk_mv,
+                    seg_mv,
+                    sefaria_ref="Machzor Vitry, Laws of the Four Species 381:1",
+                    category="mishnah_tosefta",
+                )
+                self.assertGreaterEqual(s_ok, 0.90)
+                self.assertEqual(f_ok, [])
+                self.assertLess(s_bad, 0.30)
+                self.assertIn("EXPLICIT_WORK_MISMATCH", f_bad)
+
+                # corpus_quote_memory backfill must refuse unattributed TIER_LATE_ACHARONIM works (e.g. Peri Tzadik)
+                mem_doc = {
+                    "entries": [
+                        {
+                            "stems": ["מרכבה", "למדת", "צדיק", "יסוד"],
+                            "sefaria_ref": "Peri Tzadik, Shushan Purim 2:1",
+                            "default_role": "supporting_illustration",
+                        }
+                    ]
+                }
+                doc_mem = {
+                    "maamar_id": "t-mem-filter",
+                    "segments": [{"seg_index": 2, "source_raw": "וכן הוא מרכבה למדת צדיק יסוד עולם"}],
+                    "citations": [],
+                }
+                mem_changed = ccb.backfill_known_distinctive_citations(doc_mem, conn.cursor(), memory_doc=mem_doc)
+                self.assertFalse(mem_changed)
+                self.assertEqual(doc_mem["citations"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

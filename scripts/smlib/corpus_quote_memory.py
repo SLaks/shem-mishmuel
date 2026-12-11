@@ -27,6 +27,7 @@ if __package__ in (None, ""):
     if str(_SCRIPTS_DIR) not in sys.path:
         sys.path.insert(0, str(_SCRIPTS_DIR))
     from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore
+    from smlib.chronology import TIER_LATE_ACHARONIM, classify_witness_chronology
     from smlib.hebrew_norm import (
         STOPWORDS_HE,
         expand_search_abbreviations,
@@ -38,6 +39,7 @@ if __package__ in (None, ""):
     from smlib.logging_utils import get_logger
 else:
     from .adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore
+    from .chronology import TIER_LATE_ACHARONIM, classify_witness_chronology
     from .hebrew_norm import (
         STOPWORDS_HE,
         expand_search_abbreviations,
@@ -161,6 +163,8 @@ def build_corpus_quote_memory(
             sref = str(cit.get("sefaria_ref") or "").strip()
             if not sref:
                 continue
+            if classify_witness_chronology(sref, str(cit.get("category") or ""))[0] >= TIER_LATE_ACHARONIM:
+                continue
             role = str(cit.get("usage_role") or "proof_text")
             for anc in [cit.get("source_anchor")] + list(cit.get("extra_anchors") or []):
                 if not isinstance(anc, dict):
@@ -233,6 +237,8 @@ def build_corpus_quote_memory(
                     continue
                 stems = [str(s) for s in (payload.get("stems") or []) if s]
                 sref = str(payload.get("sefaria_ref") or "").strip()
+                if sref and classify_witness_chronology(sref, "")[0] >= TIER_LATE_ACHARONIM:
+                    continue
                 if len(stems) >= 2 and sref and tuple(stems) not in seen_sigs:
                     seen_sigs.add(tuple(stems))
                     entries.append(

@@ -358,8 +358,8 @@ def _has_talmudic_context_marker(probe: str, he_name: str) -> bool:
     pattern = rf"(?:{'|'.join(re.escape(m) for m in _TALMUDIC_CONTEXT_MARKERS)})\s*(?:ד|ב|דף\s+)?{re.escape(he_name)}|{re.escape(he_name)}\s*\(?[א-ת\"׳']{{1,4}}[:.]\)?"
     if re.search(pattern, probe):
         return True
-    # Also accept `ב<tractate>` + Talmudic citation marker in same clause (`ובסוכה מייתי עלה`)
-    if re.search(rf"(?:^|\s)[ובלכ]?(?:מסכת\s+)?{re.escape(he_name)}(?:\s|$)", probe) and any(
+    # Also accept proclitic-prefixed `<tractate>` (e.g. `ובסוכה`) + Talmudic citation marker in same clause
+    if re.search(rf"(?:^|[\s(\[])[ובכמלהדש]{{0,3}}(?:מסכת\s+)?{re.escape(he_name)}(?:$|[\s)\],.:;])", probe) and any(
         tc in probe for tc in ('ש"ס', "גמ'", "גמרא", "מייתי", "תוס'", 'רש"י', 'ריטב"א', "בפרק", 'פ"ק', 'פ"ב', 'פ"ג', 'פ"ד')
     ):
         return True
@@ -858,23 +858,26 @@ def _score_work_authority_match(
 
     # 4. Explicit tractate mismatch inside anchor/immediate cue (collect ALL matched tractates, no early-break bias)
     target_tract = _extract_bavli_tractate(sref)
-    if target_tract:
-        named_tracts: list[str] = []
-        # Prefer explicit matches in `anc_cons` itself, or in immediate `probe`
-        for he_name, en_name in _TRACTATE_STEMS:
-            if re.search(rf"(?:^|[\s(\[ובכמלהד]){re.escape(he_name)}(?:$|[\s)\],.:;])", probe):
-                if _has_talmudic_context_marker(probe, he_name):
-                    named_tracts.append(en_name)
-        if named_tracts and target_tract not in named_tracts:
-            # If the anchor itself only mentioned the conflicting tractate (e.g. `ובסוכה...`) -> mismatch
-            if any(
-                re.search(rf"(?:^|[\s(\[ובכמלהד]){re.escape(he_name)}(?:$|[\s)\],.:;])", anc_cons)
-                and _has_talmudic_context_marker(anc_cons, he_name)
-                for he_name, en_name in _TRACTATE_STEMS
-                if en_name in named_tracts
-            ) or len(named_tracts) == 1:
-                score = min(score, 0.20)
-                flags.append("EXPLICIT_WORK_MISMATCH")
+    named_tracts: list[str] = []
+    for he_name, en_name in _TRACTATE_STEMS:
+        if re.search(rf"(?:^|[\s(\[])[ובכמלהדש]{{0,3}}{re.escape(he_name)}(?:$|[\s)\],.:;])", probe):
+            if _has_talmudic_context_marker(probe, he_name):
+                named_tracts.append(en_name)
+    if (
+        named_tracts
+        and not sref.startswith("External:")
+        and target_tract not in named_tracts
+        and not any(nt in sref for nt in named_tracts)
+    ):
+        in_anchor = any(
+            re.search(rf"(?:^|[\s(\[])[ובכמלהדש]{{0,3}}{re.escape(he_name)}(?:$|[\s)\],.:;])", anc_cons)
+            and _has_talmudic_context_marker(anc_cons, he_name)
+            for he_name, en_name in _TRACTATE_STEMS
+            if en_name in named_tracts
+        )
+        if in_anchor or (len(named_tracts) == 1 and (target_tract is not None or target_cat not in ("tanach",))):
+            score = min(score, 0.20)
+            flags.append("EXPLICIT_WORK_MISMATCH")
 
     return round(min(1.0, max(0.0, score)), 4), flags
 

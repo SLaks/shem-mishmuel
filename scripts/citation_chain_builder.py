@@ -18,6 +18,7 @@ from typing import Any
 import citation_zone_matcher as czm
 import hebrew_ref_resolver as hrr
 from smlib.chronology import (
+    TIER_LATE_ACHARONIM,
     classify_witness_chronology,
     is_chronologically_eligible_upgrade,
     is_primary_classical_witness,
@@ -1399,6 +1400,8 @@ def backfill_known_distinctive_citations(
         subs = (seg.get("editorial") or {}).get("sub_segments") or []
 
         for cs, ce, target_ref, default_role in find_memory_quote_matches(raw, mem):
+            if classify_witness_chronology(target_ref, "")[0] >= TIER_LATE_ACHARONIM:
+                continue
             if subs and not any(int(sb["raw_start"]) <= cs and ce <= int(sb["raw_end"]) for sb in subs):
                 continue
             all_cur = cits + new_cits
