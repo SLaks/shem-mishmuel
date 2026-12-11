@@ -1,0 +1,1693 @@
+import {
+  useCallback,
+  useMemo,
+  useRef,
+  type FocusEvent,
+  type KeyboardEvent,
+  type MouseEvent,
+  type PointerEvent,
+  type ReactNode,
+} from "react";
+import { getSegmentMistakeCount } from "../../../mistake-store.js";
+import { serializeRevealedSet } from "../../../router.js";
+import {
+  getSegmentHighlights,
+  getSegmentNote,
+  isSegmentBookmarked,
+} from "../../../study-store.js";
+import { getNumberedCitations } from "../../../ui-helpers.js";
+import {
+  REL_LABELS,
+  authorNameUi,
+  courtLabelUi,
+  eraLabelUi,
+  formatOccasionUi,
+  formatRefUi,
+  getUiDir,
+  getUiStrings,
+  providerLabelUi,
+  sectionTitleUi,
+  seferTitleUi,
+  streamLabelUi,
+} from "../../i18n/strings.ts";
+import type { NumberedCitation } from "../../reader/makorSegments.ts";
+import {
+  getAnchorRect,
+  hidePreviewPopover,
+  hideRtPopover,
+  isRtPopoverPinned,
+  pulseGlossGroup,
+  showInlinePopover,
+  showPreviewPopover,
+} from "../../reader/popoverStore.ts";
+import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
+import type {
+  Citation,
+  Maamar,
+  Parallel,
+  SelfRef,
+  ThemeItem,
+} from "../../types/corpus.ts";
+import {
+  cssEscapeId,
+  intToGematria,
+  isSourceTextUnavailable,
+  safeHttpUrl,
+} from "../../utils/format.ts";
+import { ChainChips } from "../common/ChainChips.tsx";
+import { LabeledHebrewCard } from "../common/LabeledHebrewCard.tsx";
+import { SourceLicenseBar } from "../common/SourceLicenseBar.tsx";
+import { InlinePopover } from "./InlinePopover.tsx";
+import { MiniOutline } from "./MiniOutline.tsx";
+import { SegmentCard } from "./SegmentCard.tsx";
+import { SelectionToolbar } from "./SelectionToolbar.tsx";
+import { StudyControlsBar } from "./StudyControlsBar.tsx";
+
+export interface SeferReaderProps {
+  readonly loadingMaamarHeaderHe: string | null;
+  readonly corpusError: string | null;
+  readonly readingProgressPct: number;
+}
+
+function findSubSegForCitation(
+  maamar: Maamar,
+  cit: Citation,
+  showPunct: boolean,
+): number | null {
+  if (!showPunct) return null;
+  const seg = maamar.segments.find((s) => s.seg_index === cit.seg_index);
+  if (
+    seg === undefined ||
+    (seg.discourse_role === "year_header" && seg.source_raw.length < 40)
+  ) {
+    return null;
+  }
+  const subs = seg.editorial?.sub_segments;
+  if (subs === undefined || subs.length < 2) return null;
+  const pos = cit.source_anchor?.char_start ?? 0;
+  const match = subs.find((sub) => pos >= sub.raw_start && pos <= sub.raw_end);
+  return match?.sub_index ?? subs[0]?.sub_index ?? null;
+}
+
+export function SeferReader({
+  loadingMaamarHeaderHe,
+  corpusError,
+  readingProgressPct,
+}: SeferReaderProps): ReactNode {
+  const uiLang = useAppSelector((s) => s.uiLang);
+  const studyMode = useAppSelector((s) => s.studyMode);
+  const showNikud = useAppSelector((s) => s.showNikud);
+  const showPunct = useAppSelector((s) => s.showPunct);
+  const tocAxis = useAppSelector((s) => s.tocAxis);
+  const tocQuery = useAppSelector((s) => s.tocQuery);
+  const tocById = useAppSelector((s) => s.tocById);
+  const flatTocList = useAppSelector((s) => s.flatTocList);
+  const themes = useAppSelector((s) => s.themes);
+  const graph = useAppSelector((s) => s.graph);
+  const maamarCache = useAppSelector((s) => s.maamarCache);
+
+  const currentMaamar = useAppSelector((s) => s.currentMaamar);
+  const currentSegIndex = useAppSelector((s) => s.currentSegIndex);
+  const currentSubSegIndex = useAppSelector((s) => s.currentSubSegIndex);
+  const highlightedKushyaId = useAppSelector((s) => s.highlightedKushyaId);
+  const kinyanRevealed = useAppSelector((s) => s.kinyanRevealed);
+  const openNoteSegs = useAppSelector((s) => s.openNoteSegs);
+  const returnTrail = useAppSelector((s) => s.returnTrail);
+  const iyunStreamFilter = useAppSelector((s) => s.iyunStreamFilter);
+  const iyunCourtFilter = useAppSelector((s) => s.iyunCourtFilter);
+  const studyRevision = useAppSelector((s) => s.studyRevision);
+  const mistakeRevision = useAppSelector((s) => s.mistakeRevision);
+
+  const actions = getAppBridgeActions();
+  const dict = getUiStrings(uiLang);
+  const dir = getUiDir(uiLang);
+
+  const sheetRef = useRef<HTMLElement | null>(null);
+  const previewTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const revealedKey = serializeRevealedSet(kinyanRevealed);
+
+  // Per-maamar memoized citation/parallel/self-ref groupings so SegmentMakor
+  // props never churn on hover, bookmark, note, theme, drawer, or scroll-spy.
+  const numberedCits = useMemo<readonly NumberedCitation[]>(
+    () =>
+      currentMaamar !== null
+        ? (getNumberedCitations(currentMaamar))
+        : [],
+    [currentMaamar],
+  );
+
+  const citsBySeg = useMemo<Readonly<Record<number, readonly NumberedCitation[]>>>(
+    () => {
+      const grouped: Record<number, NumberedCitation[]> = {};
+      for (const c of numberedCits) {
+        const list = grouped[c.seg_index] ?? [];
+        list.push(c);
+        grouped[c.seg_index] = list;
+      }
+      return grouped;
+    },
+    [numberedCits],
+  );
+
+  const tier1Pars = useMemo<readonly Parallel[]>(
+    () =>
+      (currentMaamar?.parallels ?? []).filter(
+        (p) => (p.tier ?? "iyun") === "iyun",
+      ),
+    [currentMaamar],
+  );
+
+  const tier2BySeg = useMemo<Readonly<Record<number, readonly Parallel[]>>>(
+    () => {
+      const grouped: Record<number, Parallel[]> = {};
+      for (const p of currentMaamar?.parallels ?? []) {
+        if (p.tier !== "ayen_od") continue;
+        const k = p.seg_index;
+        const list = grouped[k] ?? [];
+        list.push(p);
+        grouped[k] = list;
+      }
+      return grouped;
+    },
+    [currentMaamar],
+  );
+
+  const selfRefsBySeg = useMemo<Readonly<Record<number, readonly SelfRef[]>>>(
+    () => {
+      const grouped: Record<number, SelfRef[]> = {};
+      for (const sr of currentMaamar?.self_refs ?? []) {
+        const list = grouped[sr.seg_index] ?? [];
+        list.push(sr);
+        grouped[sr.seg_index] = list;
+      }
+      return grouped;
+    },
+    [currentMaamar],
+  );
+
+  const emptyCits = useMemo<readonly NumberedCitation[]>(() => [], []);
+  const emptySelfRefs = useMemo<readonly SelfRef[]>(() => [], []);
+  const emptyTier2 = useMemo<readonly Parallel[]>(() => [], []);
+
+  const buildCitHref = useCallback(
+    (c: NumberedCitation, anchorIdx = 0): string => {
+      if (currentMaamar === null) return "#";
+      return (
+        actions.buildMaamarUrl?.(currentMaamar.maamar_id, {
+          seg: c.seg_index,
+          sub: findSubSegForCitation(currentMaamar, c, showPunct),
+          footnote: String(c._num),
+          anchor: anchorIdx > 0 ? anchorIdx : null,
+          kushya: highlightedKushyaId,
+          revealed: revealedKey,
+        }) ?? "#"
+      );
+    },
+    // `tocAxis`, `tocQuery`, `studyMode`, `revealedKey` read indirectly inside `buildMaamarUrl`
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [
+      actions,
+      currentMaamar,
+      showPunct,
+      studyMode,
+      tocAxis,
+      tocQuery,
+      highlightedKushyaId,
+      revealedKey,
+    ],
+  );
+
+  const subCitHrefMap = useMemo(() => {
+    const map = new Map<
+      number,
+      (cit: NumberedCitation, anchorIdx: number) => string
+    >();
+    if (currentMaamar === null) return map;
+    for (const seg of currentMaamar.segments) {
+      for (const sub of seg.editorial?.sub_segments ?? []) {
+        if (!map.has(sub.sub_index)) {
+          map.set(sub.sub_index, (c, anchorIdx) =>
+            actions.buildMaamarUrl?.(currentMaamar.maamar_id, {
+              seg: c.seg_index,
+              sub: sub.sub_index,
+              footnote: String(c._num),
+              anchor: anchorIdx > 0 ? anchorIdx : null,
+              kushya: highlightedKushyaId,
+              revealed: revealedKey,
+            }) ?? "#",
+          );
+        }
+      }
+    }
+    return map;
+  }, [actions, currentMaamar, highlightedKushyaId, revealedKey]);
+
+  const getSubCitHref = useCallback(
+    (subIndex: number) => subCitHrefMap.get(subIndex) ?? buildCitHref,
+    [subCitHrefMap, buildCitHref],
+  );
+
+  const buildSelfRefHref = useCallback(
+    (sr: SelfRef, segIndex: number): string => {
+      if (currentMaamar === null) return "#";
+      return (
+        actions.buildMaamarUrl?.(currentMaamar.maamar_id, {
+          seg: segIndex,
+          selfref: sr.self_ref_id,
+          kushya: highlightedKushyaId,
+          revealed: revealedKey,
+        }) ?? "#"
+      );
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [actions, currentMaamar, studyMode, tocAxis, tocQuery, highlightedKushyaId, revealedKey],
+  );
+
+  const buildParallelHref = useCallback(
+    (p: Parallel): string => {
+      if (currentMaamar === null) return "#";
+      return (
+        actions.buildMaamarUrl?.(currentMaamar.maamar_id, {
+          seg: p.seg_index,
+          parallel: p.parallel_id,
+          kushya: highlightedKushyaId,
+          revealed: revealedKey,
+        }) ?? "#"
+      );
+    },
+    [actions, currentMaamar, highlightedKushyaId, revealedKey],
+  );
+
+  const clearPreviewTimer = useCallback((): void => {
+    if (previewTimerRef.current !== null) {
+      clearTimeout(previewTimerRef.current);
+      previewTimerRef.current = null;
+    }
+  }, []);
+
+  const hidePreview = useCallback((): void => {
+    clearPreviewTimer();
+    hidePreviewPopover();
+  }, [clearPreviewTimer]);
+
+  const setCitationHover = useCallback((cid: string, active: boolean): void => {
+    const sheet = sheetRef.current;
+    if (sheet === null || cid === "") return;
+    sheet.querySelectorAll<HTMLElement>(".cit-phrase").forEach((ph) => {
+      const ids = (ph.dataset["citIds"] ?? "").split(" ");
+      if (ids.includes(cid)) ph.classList.toggle("cit-hover", active);
+    });
+    sheet.querySelectorAll<HTMLElement>(".cit-sup").forEach((sup) => {
+      if (sup.dataset["citId"] === cid) sup.classList.toggle("cit-hover", active);
+    });
+  }, []);
+
+  const handlePointerOver = useCallback(
+    (e: PointerEvent<HTMLElement>): void => {
+      if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+      const targetEl = e.target as Element | null;
+      if (targetEl === null) return;
+
+      const trigger = targetEl.closest(".rt-abbr, .term-gloss, .text-typo");
+      if (trigger !== null && trigger.closest(".self-ref-link") === null) {
+        hidePreview();
+        if (!isRtPopoverPinned()) {
+          showInlinePopover(trigger, {
+            pin: false,
+            point: { x: e.clientX, y: e.clientY },
+          });
+        }
+        return;
+      }
+
+      const citTarget = targetEl.closest<HTMLElement>(
+        ".cit-phrase[data-cit-id], .cit-sup[data-cit-id], .heara-item[data-cit-id]",
+      );
+      if (citTarget !== null && currentMaamar !== null) {
+        const cid = citTarget.dataset["citId"] ?? "";
+        if (cid !== "") setCitationHover(cid, true);
+        clearPreviewTimer();
+        previewTimerRef.current = setTimeout(() => {
+          const aIdx = Number(citTarget.dataset["anchorIdx"] ?? 0);
+          const cit = (currentMaamar.citations ?? []).find(
+            (c) => c.citation_id === cid,
+          );
+          if (cit === undefined) return;
+          const refUi = formatRefUi(cit.sefaria_ref, cit.display_ref_he);
+          const activeExtra =
+            aIdx > 0 ? cit.extra_anchors?.[aIdx - 1] : undefined;
+          const rawEx =
+            (aIdx > 0 &&
+            activeExtra?.excerpt_he !== undefined &&
+            activeExtra.excerpt_he !== ""
+              ? activeExtra.excerpt_he
+              : cit.canonical_excerpt_he) ?? "";
+          const activeQuoteSpans =
+            aIdx > 0 ? activeExtra?.quote_spans : cit.quote_spans;
+          const activeDiyukSpan = !(
+            aIdx > 0 &&
+            activeExtra?.excerpt_he !== undefined &&
+            activeExtra.excerpt_he !== ""
+          )
+            ? cit.diyuk_check?.diyuk_span
+            : null;
+          const r = citTarget.getBoundingClientRect();
+          showPreviewPopover({
+            visible: true,
+            title: refUi,
+            left: Math.round(
+              Math.max(12, Math.min(window.innerWidth - 372, r.left)),
+            ),
+            top: Math.round(Math.max(66, r.top - 105)),
+            kind: "citation",
+            unavailableText: isSourceTextUnavailable(cit)
+              ? getUiStrings(uiLang).hearaUnavailableHint
+              : null,
+            rawExcerpt: rawEx,
+            quoteSpans: activeQuoteSpans,
+            diyukSpan: activeDiyukSpan,
+            snippetText: "",
+          });
+        }, 200);
+      }
+
+      const srTarget = targetEl.closest<HTMLElement>(
+        ".self-ref-link[data-selfref-id]",
+      );
+      if (srTarget !== null && currentMaamar !== null) {
+        const srid = srTarget.dataset["selfrefId"] ?? "";
+        clearPreviewTimer();
+        previewTimerRef.current = setTimeout(() => {
+          const sr = (currentMaamar.self_refs ?? []).find(
+            (s) => s.self_ref_id === srid,
+          );
+          if (sr === undefined) return;
+          const targetMid =
+            sr.target_maamar_id !== undefined &&
+            sr.target_maamar_id !== "" &&
+            tocById[sr.target_maamar_id] !== undefined
+              ? sr.target_maamar_id
+              : null;
+          const targetToc = targetMid !== null ? tocById[targetMid] : undefined;
+          const cachedTarget =
+            targetMid !== null ? maamarCache[targetMid] : undefined;
+          const popTitle =
+            targetToc?.header_he ?? sr.display_ref_he ?? sr.target_unit_ref ?? "";
+          const rawEx =
+            cachedTarget?.mavo?.summary_he ??
+            targetToc?.one_line_summary_he ??
+            sr.target_excerpt_he ??
+            "";
+          const snippet =
+            rawEx.length > 260 ? `${rawEx.slice(0, 260)}…` : rawEx;
+          const r = srTarget.getBoundingClientRect();
+          showPreviewPopover({
+            visible: true,
+            title: popTitle,
+            left: Math.round(
+              Math.max(12, Math.min(window.innerWidth - 372, r.left)),
+            ),
+            top: Math.round(Math.max(66, r.top - 105)),
+            kind: "selfref",
+            unavailableText: null,
+            rawExcerpt: "",
+            quoteSpans: null,
+            diyukSpan: null,
+            snippetText: snippet,
+          });
+        }, 200);
+      }
+
+      const chip = targetEl.closest<HTMLElement>(
+        ".seg-gloss-chip[data-gloss-id]",
+      );
+      const chipId = chip?.dataset["glossId"] ?? "";
+      if (chipId !== "" && sheetRef.current !== null) {
+        sheetRef.current
+          .querySelectorAll(`[data-gloss-id="${cssEscapeId(chipId)}"]`)
+          .forEach((node) => { node.classList.add("gloss-hover"); });
+      }
+    },
+    [
+      clearPreviewTimer,
+      currentMaamar,
+      hidePreview,
+      maamarCache,
+      setCitationHover,
+      tocById,
+      uiLang,
+    ],
+  );
+
+  const handlePointerOut = useCallback(
+    (e: PointerEvent<HTMLElement>): void => {
+      if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+      const targetEl = e.target as Element | null;
+      const relatedEl = e.relatedTarget as Element | null;
+      if (targetEl === null) return;
+
+      const citLeave = targetEl.closest<HTMLElement>(
+        ".cit-phrase[data-cit-id], .cit-sup[data-cit-id], .heara-item[data-cit-id]",
+      );
+      if (citLeave !== null) {
+        const cid = citLeave.dataset["citId"] ?? "";
+        if (cid !== "") setCitationHover(cid, false);
+        hidePreview();
+      } else if (targetEl.closest(".self-ref-link[data-selfref-id]") !== null) {
+        hidePreview();
+      }
+
+      const fromTrigger = targetEl.closest(
+        ".rt-abbr, .term-gloss, .text-typo",
+      );
+      if (
+        fromTrigger !== null &&
+        fromTrigger.closest(".self-ref-link") === null
+      ) {
+        if (!isRtPopoverPinned()) {
+          const rawTo = relatedEl?.closest(".rt-abbr, .term-gloss, .text-typo");
+          const toTrigger =
+            rawTo?.closest(".self-ref-link") === null
+              ? rawTo
+              : null;
+          if (toTrigger === null) {
+            hideRtPopover();
+          }
+        }
+        return;
+      }
+
+      const fromChip = targetEl.closest<HTMLElement>(
+        ".seg-gloss-chip[data-gloss-id]",
+      );
+      if (fromChip !== null) {
+        const toChip = relatedEl?.closest<HTMLElement>(
+          ".seg-gloss-chip[data-gloss-id]",
+        );
+        const chipId = fromChip.dataset["glossId"] ?? "";
+        if (toChip !== fromChip && chipId !== "" && sheetRef.current !== null) {
+          sheetRef.current
+            .querySelectorAll(`[data-gloss-id="${cssEscapeId(chipId)}"]`)
+            .forEach((node) => { node.classList.remove("gloss-hover"); });
+        }
+      }
+    },
+    [hidePreview, setCitationHover],
+  );
+
+  const handleFocus = useCallback((e: FocusEvent<HTMLElement>): void => {
+    if (isRtPopoverPinned()) return;
+    const trigger = (e.target as Element | null)?.closest(
+      ".rt-abbr, .term-gloss, .text-typo",
+    );
+    if (
+      trigger?.closest(".self-ref-link") === null &&
+      trigger.matches(":focus-visible")
+    ) {
+      showInlinePopover(trigger, { pin: false });
+    }
+  }, []);
+
+  const handleBlur = useCallback((e: FocusEvent<HTMLElement>): void => {
+    if (isRtPopoverPinned()) return;
+    const fromTrigger = (e.target as Element | null)?.closest(
+      ".rt-abbr, .term-gloss, .text-typo",
+    );
+    const insideSelfRef = fromTrigger?.closest(".self-ref-link") ?? null;
+    if (fromTrigger === undefined || fromTrigger === null || insideSelfRef !== null) {
+      return;
+    }
+    const related = e.relatedTarget;
+    const rawTo = related?.closest(".rt-abbr, .term-gloss, .text-typo");
+    const toTrigger =
+      rawTo?.closest(".self-ref-link") === null
+        ? rawTo
+        : null;
+    if (toTrigger === null) {
+      hideRtPopover();
+    }
+  }, []);
+
+  const handleClick = useCallback(
+    (e: MouseEvent<HTMLElement>): void => {
+      const targetEl = e.target as Element | null;
+      if (targetEl === null) return;
+
+      const trigger = targetEl.closest(".rt-abbr, .term-gloss, .text-typo");
+      if (trigger !== null && trigger.closest(".self-ref-link") === null) {
+        if (
+          e.button !== 0 ||
+          e.ctrlKey ||
+          e.metaKey ||
+          e.shiftKey ||
+          e.altKey
+        ) {
+          return;
+        }
+        e.preventDefault();
+        e.stopPropagation();
+        hidePreview();
+        showInlinePopover(trigger, {
+          pin: true,
+          point: { x: e.clientX, y: e.clientY },
+        });
+        return;
+      }
+
+      const chip = targetEl.closest<HTMLElement>(
+        ".seg-gloss-chip[data-gloss-id]",
+      );
+      const chipId = chip?.dataset["glossId"] ?? "";
+      if (chipId !== "" && sheetRef.current !== null) {
+        const inlineEl = sheetRef.current.querySelector(
+          `.term-gloss[data-gloss-id="${cssEscapeId(chipId)}"]`,
+        );
+        if (inlineEl === null) return;
+        const rect = getAnchorRect(inlineEl);
+        const topSafe =
+          (document.querySelector(".top-bar")?.getBoundingClientRect().bottom ??
+            0) + 6;
+        const isVisible =
+          rect.bottom > topSafe && rect.top < window.innerHeight - 12;
+        if (isVisible) {
+          e.stopPropagation();
+          hidePreview();
+          showInlinePopover(inlineEl, {
+            pin: true,
+            point: {
+              x: rect.left + rect.width / 2,
+              y: rect.top + rect.height / 2,
+            },
+          });
+        } else {
+          hideRtPopover();
+          inlineEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          pulseGlossGroup(chipId);
+        }
+      }
+    },
+    [hidePreview],
+  );
+
+  const handleKeyDown = useCallback((e: KeyboardEvent<HTMLElement>): void => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const targetEl = e.target as Element | null;
+    if (targetEl === null) return;
+
+    const trigger = targetEl.closest(".rt-abbr, .term-gloss, .text-typo");
+    if (trigger !== null && trigger.closest(".self-ref-link") === null) {
+      e.preventDefault();
+      e.stopPropagation();
+      showInlinePopover(trigger, { pin: true });
+      return;
+    }
+    const chip = targetEl.closest<HTMLElement>(
+      ".seg-gloss-chip[data-gloss-id]",
+    );
+    if (chip !== null) {
+      e.preventDefault();
+      e.stopPropagation();
+      chip.click();
+    }
+  }, []);
+
+  const handleRevealSeg = useCallback(
+    (sIdx: number) => actions.revealKinyanKey?.(`seg-${String(sIdx)}`),
+    [actions],
+  );
+  const handleToggleBookmark = useCallback(
+    (sIdx: number) => actions.toggleBookmarkSeg?.(sIdx),
+    [actions],
+  );
+  const handleToggleNote = useCallback(
+    (sIdx: number) => actions.toggleNoteSeg?.(sIdx),
+    [actions],
+  );
+  const handleSaveNote = useCallback(
+    (sIdx: number, text: string) => actions.saveNoteSeg?.(sIdx, text),
+    [actions],
+  );
+  const handleDeleteNote = useCallback(
+    (sIdx: number) => actions.deleteNoteSeg?.(sIdx),
+    [actions],
+  );
+  const handleCancelNote = useCallback(
+    (sIdx: number) => actions.cancelNoteSeg?.(sIdx),
+    [actions],
+  );
+  const handleRemoveHighlight = useCallback(
+    (sIdx: number, text: string) => actions.removeHighlightSeg?.(sIdx, text),
+    [actions],
+  );
+  const handleCopySeg = useCallback(
+    (rawText: string, sIdx: number) =>
+      actions.copySegmentWithAttribution?.(rawText, sIdx),
+    [actions],
+  );
+  const handleReportSeg = useCallback(
+    (sIdx: number) => actions.reportMistakeFromSegment?.(sIdx),
+    [actions],
+  );
+
+  const renderSheetBody = (): ReactNode => {
+    if (corpusError !== null) {
+      return (
+        <div className="loading-state" dir={dir}>
+          {dict.loadError(corpusError)}
+        </div>
+      );
+    }
+
+    if (loadingMaamarHeaderHe !== null && currentMaamar === null) {
+      return (
+        <div className="loading-state" dir={dir}>
+          {dict.loadingMaamarPrefix}{" "}
+          <bdi dir="rtl">{loadingMaamarHeaderHe}</bdi>...
+        </div>
+      );
+    }
+
+    if (currentMaamar === null) {
+      return (
+        <div className="loading-state" dir={dir}>
+          {dict.loadingCorpus}
+        </div>
+      );
+    }
+
+    const m = currentMaamar;
+    const relMap = REL_LABELS[uiLang];
+    const tocEntry = tocById[m.maamar_id];
+
+    const kushyos = m.mavo?.kushyos ?? [];
+    const activeKushya = kushyos.find(
+      (k) => k.kushya_id === highlightedKushyaId,
+    );
+    const kushyaSeg = activeKushya?.raised_in_seg ?? null;
+    const tirutzSegs = new Set(activeKushya?.resolved_in_segs ?? []);
+
+    const isKinyan = studyMode === "kinyan";
+    const mavoVeiled = isKinyan && !kinyanRevealed.has("mavo");
+
+    const openingAnchor = m.mavo?.opening_anchor;
+    const openingRefUi =
+      openingAnchor !== undefined
+        ? formatRefUi(openingAnchor.sefaria_ref, openingAnchor.display_ref_he)
+        : "";
+    const openingUrl = safeHttpUrl(openingAnchor?.sefaria_url);
+    const bridge = m.mavo?.core_yesod?.halacha_to_chassidus_bridge ?? null;
+
+    // Collect distinct Iyunim streams & courts
+    const tier1Streams: [string, string][] = [];
+    const seenStreams = new Set<string>();
+    const tier1Courts: [string, string][] = [];
+    const seenCourts = new Set<string>();
+    for (const p of tier1Pars) {
+      const sk = p.target_work.intellectual_stream;
+      if (sk !== undefined && sk !== "" && !seenStreams.has(sk)) {
+        seenStreams.add(sk);
+        tier1Streams.push([sk, streamLabelUi(uiLang, p.target_work)]);
+      }
+      const ck = p.target_work.court_id;
+      if (ck !== undefined && ck !== "" && !seenCourts.has(ck)) {
+        seenCourts.add(ck);
+        tier1Courts.push([ck, courtLabelUi(uiLang, ck)]);
+      }
+    }
+    const activeStreamFilter =
+      iyunStreamFilter === "all" || seenStreams.has(iyunStreamFilter)
+        ? iyunStreamFilter
+        : "all";
+    const activeCourtFilter =
+      iyunCourtFilter === "all" || seenCourts.has(iyunCourtFilter)
+        ? iyunCourtFilter
+        : "all";
+
+    const triad = (graph?.lineage_triads ?? []).find(
+      (tr) => tr.maamar_id === m.maamar_id,
+    );
+    const triadArrow = uiLang === "en" ? "→" : "←";
+
+    const curIdx = flatTocList.findIndex((x) => x.maamar_id === m.maamar_id);
+    const prevM = curIdx > 0 ? flatTocList[curIdx - 1] : undefined;
+    const nextM =
+      curIdx >= 0 && curIdx < flatTocList.length - 1
+        ? flatTocList[curIdx + 1]
+        : undefined;
+
+    const allThemes = themes?.themes ?? [];
+    const memberThemes: {
+      readonly fullT: ThemeItem;
+      readonly distinctive_contribution_he: string;
+    }[] = [];
+    for (const tm of m.theme_memberships ?? []) {
+      const fullT = allThemes.find((th) => th.theme_id === tm.theme_id);
+      if (fullT !== undefined) {
+        memberThemes.push({
+          fullT,
+          distinctive_contribution_he: tm.distinctive_contribution_he ?? "",
+        });
+      }
+    }
+
+    const folioRight = dict.folioSecYear(
+      tocEntry?.section_title_he ?? "",
+      m.year.hebrew,
+      sectionTitleUi(uiLang, m.section_id, tocEntry?.section_title_he ?? ""),
+      m.year.numeric,
+    );
+    const occChipText = formatOccasionUi(
+      uiLang,
+      m.occasion.label_he,
+      m.year.numeric,
+    );
+    const eraChipText = eraLabelUi(
+      uiLang,
+      m.year.historical_era ?? "",
+      m.year.era_label_he ?? "",
+    );
+
+    const chCount = m.provenance?.chapter_maamar_count ?? 0;
+    const chIdx = m.provenance?.maamar_index_in_chapter ?? 0;
+    const lastTrail =
+      returnTrail.length > 0 ? returnTrail[returnTrail.length - 1] : undefined;
+    const pinnedKushya = activeKushya ?? kushyos[0];
+
+    return (
+      <>
+        {lastTrail !== undefined && (
+          <div className="return-trail-bar no-print" dir={dir}>
+            <span>
+              {dict.returnToLabel}{" "}
+              <a
+                href={
+                  actions.buildMaamarUrl?.(lastTrail.maamarId, {
+                    seg: lastTrail.segIndex,
+                    sub: lastTrail.subIndex,
+                  }) ?? `/maamar/${lastTrail.maamarId}`
+                }
+                className="return-trail-btn"
+                data-return-trail="1"
+                dir="rtl"
+                onClick={(e) => {
+                  e.preventDefault();
+                  actions.navigateReturnTrail?.();
+                }}
+              >
+                {lastTrail.titleHe}
+              </a>
+            </span>
+            <button
+              type="button"
+              className="seg-tool-btn"
+              data-clear-trail="1"
+              aria-label={dict.cancelBtn}
+              onClick={() => actions.clearReturnTrail?.()}
+            >
+              ✕
+            </button>
+          </div>
+        )}
+
+        <div className="running-folio-head" dir={dir}>
+          <span dir={dir}>{folioRight}</span>
+          <span className="folio-center-title" dir={dir}>
+            {dict.folioCenterTitle}
+          </span>
+          <span dir={dir}>{occChipText}</span>
+        </div>
+
+        <header className="maamar-title-banner">
+          <div className="maamar-occasion-chips" dir={dir}>
+            <span className="occ-chip" dir={dir}>
+              {occChipText}
+            </span>
+            <span className="occ-chip era" dir={dir}>
+              {eraChipText}
+            </span>
+            {chCount > 1 && chIdx > 0 && (
+              <span className="occ-chip sibling" dir={dir}>
+                {dict.chapterSiblingBadge(chIdx, chCount)}
+              </span>
+            )}
+          </div>
+          <h2 className="maamar-display-title" dir="rtl">
+            {m.title.header_he}
+          </h2>
+          {m.title.subtitle_he !== undefined && m.title.subtitle_he !== "" && (
+            <p className="maamar-display-subtitle" dir="rtl">
+              {m.title.subtitle_he}
+            </p>
+          )}
+        </header>
+
+        {m.mavo !== undefined && (
+          <section className="mavo-box" aria-label={dict.mavoTitle}>
+            <div className="mavo-box-header" dir={dir}>
+              <span className="mavo-box-title" dir={dir}>
+                {dict.mavoTitle}
+              </span>
+              {openingUrl !== "" && (
+                <a
+                  className="mavo-anchor-btn ext-link"
+                  dir={dir}
+                  href={openingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {dict.mavoOpeningAnchor(openingRefUi)}
+                </a>
+              )}
+            </div>
+
+            {mavoVeiled ? (
+              <div className="kinyan-veil-box" dir={dir}>
+                <div
+                  dir={dir}
+                  style={{ marginBottom: "0.5rem", fontFamily: "var(--font-biur)" }}
+                >
+                  <strong>{dict.kinyanVeilLead}</strong> {dict.kinyanVeilBody}
+                </div>
+                <button
+                  type="button"
+                  className="kinyan-reveal-btn"
+                  dir={dir}
+                  data-reveal="mavo"
+                  onClick={() => actions.revealKinyanKey?.("mavo")}
+                >
+                  {dict.kinyanRevealMavo}
+                </button>
+              </div>
+            ) : (
+              <>
+                <p className="mavo-summary-text" dir="rtl">
+                  {m.mavo.summary_he}
+                </p>
+                <div className="mahalach-grid">
+                  {kushyos.length > 0 && (
+                    <div className="kushya-rail">
+                      {kushyos.map((k, kIdx) => {
+                        const badgeLbl =
+                          uiLang === "en"
+                            ? `Question ${String(kIdx + 1)}`
+                            : k.label_he;
+                        const jumpLbl = dict.kushyaJumpHint(
+                          intToGematria(k.raised_in_seg),
+                          k.resolved_in_segs.map(intToGematria).join(", "),
+                          k.raised_in_seg,
+                          k.resolved_in_segs.join(", "),
+                        );
+                        const isActiveKushya =
+                          k.kushya_id === highlightedKushyaId;
+                        const targetSeg =
+                          k.resolved_in_segs[0] ?? k.raised_in_seg;
+                        const kushyaHref =
+                          actions.buildReaderRouteUrl?.({
+                            maamarId: m.maamar_id,
+                            seg: isActiveKushya ? currentSegIndex : targetSeg,
+                            sub: isActiveKushya ? currentSubSegIndex : null,
+                            kushya: isActiveKushya ? null : k.kushya_id,
+                            revealed: serializeRevealedSet(kinyanRevealed),
+                          }) ?? "#";
+                        return (
+                          <a
+                            key={k.kushya_id}
+                            className={`kushya-card${isActiveKushya ? " active" : ""}`}
+                            href={kushyaHref}
+                            data-kid={k.kushya_id}
+                            aria-current={isActiveKushya ? "true" : undefined}
+                            title={dict.kushyaCardTitle}
+                          >
+                            <span className="kushya-badge" dir={dir}>
+                              {badgeLbl}
+                            </span>
+                            <span className="kushya-text" dir="rtl">
+                              {k.question_he}
+                            </span>
+                            <span className="kushya-jump-hint" dir={dir}>
+                              {jumpLbl}
+                            </span>
+                          </a>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {m.mavo.core_yesod !== undefined && (
+                    <LabeledHebrewCard
+                      cardClass="yesod-card"
+                      labelText={dict.coreYesodLabel}
+                      uiLang={uiLang}
+                    >
+                      {m.mavo.core_yesod.statement_he}
+                    </LabeledHebrewCard>
+                  )}
+
+                  {bridge !== null && (
+                    <LabeledHebrewCard
+                      cardClass="bridge-card"
+                      labelText={dict.halachaBridgeLabel}
+                      uiLang={uiLang}
+                    >
+                      <strong>
+                        {bridge.halachic_topic_he ?? ""} (
+                        {bridge.source_ref_he ?? ""}):
+                      </strong>{" "}
+                      {bridge.conceptual_translation_he ?? ""}
+                    </LabeledHebrewCard>
+                  )}
+
+                  {m.mavo.avodah_takeaway_he !== undefined &&
+                    m.mavo.avodah_takeaway_he !== "" && (
+                      <LabeledHebrewCard
+                        cardClass="avodah-card"
+                        labelText={dict.avodahTakeawayLabel}
+                        uiLang={uiLang}
+                      >
+                        {m.mavo.avodah_takeaway_he}
+                      </LabeledHebrewCard>
+                    )}
+                </div>
+              </>
+            )}
+          </section>
+        )}
+
+        {isKinyan && (
+          <div className="kinyan-toolbar-strip no-print" dir={dir}>
+            {pinnedKushya !== undefined ? (
+              <div className="kinyan-pinned-kushya" dir="rtl">
+                <strong>{dict.kinyanPinnedPrefix}</strong>{" "}
+                {pinnedKushya.question_he}
+              </div>
+            ) : (
+              <div className="kinyan-pinned-kushya" dir={dir}>
+                {dict.modeKinyan}
+              </div>
+            )}
+            <div className="kinyan-toolbar-btns">
+              <button
+                type="button"
+                className="subtle-btn"
+                data-kinyan-action="reveal-all"
+                onClick={() => actions.setKinyanAllRevealed?.(true)}
+              >
+                {dict.kinyanRevealAll}
+              </button>
+              <button
+                type="button"
+                className="subtle-btn"
+                data-kinyan-action="reset"
+                onClick={() => actions.setKinyanAllRevealed?.(false)}
+              >
+                {dict.kinyanResetAll}
+              </button>
+            </div>
+          </div>
+        )}
+
+        <div className="segments-stream">
+          {m.segments.map((seg) => {
+            const sIdx = seg.seg_index;
+            const isYearHdr =
+              seg.discourse_role === "year_header" &&
+              seg.source_raw.length < 40;
+            const hlClass =
+              sIdx === kushyaSeg
+                ? "highlighted-kushya"
+                : tirutzSegs.has(sIdx)
+                  ? "highlighted-tirutz"
+                  : "";
+            const opened =
+              studyMode === "elucidated" ||
+              kinyanRevealed.has(`seg-${String(sIdx)}`);
+            const isBookmarked =
+              !isYearHdr &&
+              studyRevision >= 0 &&
+              isSegmentBookmarked(m.maamar_id, sIdx, null);
+            const segMistakeCount =
+              !isYearHdr && mistakeRevision >= 0
+                ? getSegmentMistakeCount(m.maamar_id, sIdx)
+                : 0;
+            const segNote =
+              !isYearHdr && studyRevision >= 0
+                ? getSegmentNote(m.maamar_id, sIdx)
+                : null;
+            const isNoteOpen =
+              !isYearHdr &&
+              openNoteSegs.has(`${m.maamar_id}:${String(sIdx)}`);
+            const segHighlights =
+              !isYearHdr && studyRevision >= 0
+                ? getSegmentHighlights(m.maamar_id, sIdx)
+                : [];
+            const segHref =
+              actions.buildMaamarUrl?.(m.maamar_id, {
+                seg: sIdx,
+                sub: null,
+                kushya: highlightedKushyaId,
+              }) ?? `/maamar/${m.maamar_id}/${String(sIdx)}`;
+
+            return (
+              <SegmentCard
+                key={`${m.maamar_id}-${String(sIdx)}`}
+                maamarId={m.maamar_id}
+                segment={seg}
+                citations={citsBySeg[sIdx] ?? emptyCits}
+                selfRefs={selfRefsBySeg[sIdx] ?? emptySelfRefs}
+                tier2Pars={tier2BySeg[sIdx] ?? emptyTier2}
+                tocById={tocById}
+                uiLang={uiLang}
+                studyMode={studyMode}
+                showNikud={showNikud}
+                showPunct={showPunct}
+                opened={opened}
+                hlClass={hlClass}
+                isActiveSeg={currentSegIndex === sIdx}
+                activeSubSegIndex={
+                  currentSegIndex === sIdx ? currentSubSegIndex : null
+                }
+                isBookmarked={isBookmarked}
+                mistakeCount={segMistakeCount}
+                note={segNote}
+                isNoteOpen={isNoteOpen}
+                highlights={segHighlights}
+                segHref={segHref}
+                buildCitHref={buildCitHref}
+                buildSubCitHref={getSubCitHref}
+                buildSelfRefHref={buildSelfRefHref}
+                buildParallelHref={buildParallelHref}
+                onRevealSeg={handleRevealSeg}
+                onToggleBookmark={handleToggleBookmark}
+                onToggleNoteOpen={handleToggleNote}
+                onSaveNote={handleSaveNote}
+                onDeleteNote={handleDeleteNote}
+                onCancelNote={handleCancelNote}
+                onRemoveHighlight={handleRemoveHighlight}
+                onCopySeg={handleCopySeg}
+                onReportSeg={handleReportSeg}
+              />
+            );
+          })}
+        </div>
+
+        {numberedCits.length > 0 && (
+          <section className="hearot-section" aria-label={dict.hearotHeading}>
+            <div className="sefer-divider-heading" dir={dir}>
+              {dict.hearotHeading}
+            </div>
+            <div className="hearot-two-col">
+              {numberedCits.map((c) => {
+                const isUnconf = isSourceTextUnavailable(c);
+                const refUi = formatRefUi(c.sefaria_ref, c.display_ref_he);
+                const prov = c.source_provider ?? "sefaria";
+                const snipText = (
+                  isUnconf
+                    ? c.source_anchor?.exact_text
+                    : c.canonical_excerpt_he
+                )?.trim() ?? "";
+
+                return (
+                  <a
+                    key={c.citation_id}
+                    className="heara-item"
+                    href={buildCitHref(c, 0)}
+                    data-cit-id={c.citation_id}
+                  >
+                    <div
+                      dir={dir}
+                      style={{
+                        display: "flex",
+                        alignItems: "baseline",
+                        gap: "0.35rem",
+                        flexWrap: "wrap",
+                      }}
+                    >
+                      <span className="heara-num" dir="ltr">
+                        {c._num}.
+                      </span>
+                      <span className="heara-ref" dir="rtl">
+                        {refUi}
+                      </span>
+                      {isUnconf ? (
+                        <span
+                          className="badge-unconfirmed"
+                          dir={dir}
+                          title={dict.badgeUnconfirmedTitle}
+                        >
+                          {dict.badgeUnconfirmed}
+                        </span>
+                      ) : (
+                        <>
+                          <span
+                            className="badge-verified"
+                            dir="ltr"
+                            title={dict.badgeVerifiedTitle}
+                          >
+                            ✓
+                          </span>
+                          {prov !== "sefaria" && (
+                            <span className="heara-provider-tag" dir={dir}>
+                              {providerLabelUi(uiLang, prov)}
+                            </span>
+                          )}
+                        </>
+                      )}
+                    </div>
+
+                    {isUnconf ? (
+                      <>
+                        <div className="heara-unavail-hint" dir={dir}>
+                          {dict.hearaUnavailableHint}
+                        </div>
+                        {snipText !== "" && (
+                          <div
+                            dir="rtl"
+                            style={{
+                              fontFamily: "var(--font-makor)",
+                              color: "var(--ink-muted)",
+                              fontSize: "0.84rem",
+                              marginTop: "0.15rem",
+                            }}
+                          >
+                            ”{snipText.slice(0, 115)}
+                            {snipText.length > 115 ? "..." : ""}“
+                          </div>
+                        )}
+                      </>
+                    ) : (
+                      <div
+                        dir="rtl"
+                        style={{
+                          fontFamily: "var(--font-makor)",
+                          color: "var(--ink-muted)",
+                          fontSize: "0.86rem",
+                          marginTop: "0.15rem",
+                        }}
+                      >
+                        ”{snipText.slice(0, 115)}
+                        {snipText.length > 115 ? "..." : ""}“
+                      </div>
+                    )}
+
+                    {c.attribution_note_he !== undefined &&
+                      c.attribution_note_he !== "" && (
+                        <div
+                          style={{
+                            color: "var(--brand-navy)",
+                            fontSize: "0.8rem",
+                            marginTop: "0.25rem",
+                          }}
+                        >
+                          <span dir={dir} style={{ fontWeight: 700 }}>
+                            {dict.identifiedSourcePrefix}
+                          </span>{" "}
+                          <bdi dir="rtl">{c.attribution_note_he}</bdi>
+                        </div>
+                      )}
+
+                    {c.diyuk_check?.has_verbal_diyuk === true && (
+                      <div
+                        dir={dir}
+                        style={{
+                          marginTop: "0.25rem",
+                          display: "flex",
+                          gap: "0.35rem",
+                          flexWrap: "wrap",
+                          alignItems: "center",
+                        }}
+                      >
+                        <span
+                          className={`diyuk-badge${c.diyuk_check.diyuk_phrase_in_sefaria === true ? " is-verified" : ""}`}
+                          dir="rtl"
+                        >
+                          {c.diyuk_check.diyuk_phrase_in_sefaria === true
+                            ? "✓ "
+                            : "⚠ "}
+                          {dict.verbalDiyukBadge(
+                            c.diyuk_check.diyuk_phrase_he ?? "",
+                          )}
+                        </span>
+                      </div>
+                    )}
+
+                    {((c.cited_via?.length ?? 0) > 0 ||
+                      (c.chain_children?.length ?? 0) > 0) && (
+                      <ChainChips
+                        citation={c}
+                        uiLang={uiLang}
+                        interactive={false}
+                      />
+                    )}
+
+                    {c.diyuk_check?.girsa_variant_note_he !== undefined &&
+                      c.diyuk_check.girsa_variant_note_he !== "" && (
+                        <div
+                          style={{
+                            color: "var(--brand-gold)",
+                            fontSize: "0.8rem",
+                            marginTop: "0.25rem",
+                          }}
+                        >
+                          <span dir={dir} style={{ fontWeight: 700 }}>
+                            {dict.girsaNotePrefix}
+                          </span>{" "}
+                          <bdi dir="rtl">
+                            {c.diyuk_check.girsa_variant_note_he}
+                          </bdi>
+                        </div>
+                      )}
+                  </a>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {tier1Pars.length > 0 && (
+          <section className="iyunim-box" aria-label={dict.iyunimHeading}>
+            <div className="iyunim-box-header" dir={dir}>
+              <span>{dict.iyunimHeading}</span>
+
+              {tier1Streams.length >= 2 && (
+                <div className="iyun-stream-filters no-print" dir={dir}>
+                  <button
+                    type="button"
+                    className={`iyun-filter-btn${activeStreamFilter === "all" ? " active" : ""}`}
+                    data-iyun-stream="all"
+                    aria-pressed={activeStreamFilter === "all"}
+                    dir={dir}
+                    onClick={() => actions.setIyunStreamFilter?.("all")}
+                  >
+                    {dict.iyunFilterAll} ({tier1Pars.length})
+                  </button>
+                  {tier1Streams.map(([sk, slbl]) => (
+                    <button
+                      key={sk}
+                      type="button"
+                      className={`iyun-filter-btn stream-${sk}${activeStreamFilter === sk ? " active" : ""}`}
+                      data-iyun-stream={sk}
+                      aria-pressed={activeStreamFilter === sk}
+                      dir={dir}
+                      onClick={() => actions.setIyunStreamFilter?.(sk)}
+                    >
+                      {slbl}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {tier1Courts.length >= 2 && (
+                <div className="iyun-court-filters no-print" dir={dir}>
+                  <button
+                    type="button"
+                    className={`iyun-filter-btn iyun-court-btn${activeCourtFilter === "all" ? " active" : ""}`}
+                    data-iyun-court="all"
+                    aria-pressed={activeCourtFilter === "all"}
+                    dir={dir}
+                    onClick={() => actions.setIyunCourtFilter?.("all")}
+                  >
+                    {dict.iyunCourtAll}
+                  </button>
+                  {tier1Courts.map(([ck, clbl]) => (
+                    <button
+                      key={ck}
+                      type="button"
+                      className={`iyun-filter-btn iyun-court-btn${activeCourtFilter === ck ? " active" : ""}`}
+                      data-iyun-court={ck}
+                      aria-pressed={activeCourtFilter === ck}
+                      dir={dir}
+                      onClick={() => actions.setIyunCourtFilter?.(ck)}
+                    >
+                      {clbl}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {triad !== undefined && (
+              <div className="triad-diagram" dir={dir}>
+                <div className="triad-diagram-title" dir={dir}>
+                  {dict.lineageTriadHeading}
+                </div>
+                <div className="triad-flow" dir={dir}>
+                  <div className="triad-tier-box" dir={dir}>
+                    <div style={{ fontSize: "0.72rem", color: "var(--ink-muted)" }}>
+                      {dict.triadRootLabel}
+                    </div>
+                    <strong dir="rtl">
+                      {(triad.root_nodes ?? [])
+                        .slice(0, 2)
+                        .map((n) => seferTitleUi(n.target_sefer_he ?? ""))
+                        .join(" · ")}
+                    </strong>
+                  </div>
+                  <span className="triad-arrow">{triadArrow}</span>
+                  <div
+                    className={`triad-tier-box${
+                      (triad.avnei_nezer_nodes?.length ?? 0) > 0 &&
+                      (triad.avnei_nezer_nodes ?? []).every(
+                        (n) => n.source_text_available === false,
+                      )
+                        ? " is-unavailable"
+                        : ""
+                    }`}
+                    dir={dir}
+                  >
+                    <div style={{ fontSize: "0.72rem", color: "var(--ink-muted)" }}>
+                      {dict.triadAvneiNezerLabel}
+                    </div>
+                    <strong dir="rtl">
+                      {(triad.avnei_nezer_nodes ?? [])
+                        .slice(0, 2)
+                        .map(
+                          (n) =>
+                            `${n.source_text_available === false ? "○ " : ""}${formatRefUi(n.sefaria_ref, n.display_ref_he)}`,
+                        )
+                        .join(" · ")}
+                    </strong>
+                  </div>
+                  <span className="triad-arrow">{triadArrow}</span>
+                  <div className="triad-tier-box is-target" dir={dir}>
+                    <div style={{ fontSize: "0.72rem", color: "var(--ink-muted)" }}>
+                      {dict.triadTargetLabel}
+                    </div>
+                    <strong dir="rtl">{triad.title_he}</strong>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {tier1Pars.map((p) => {
+              const streamKey =
+                p.target_work.intellectual_stream ?? "kabbalah_rishonim";
+              const streamLbl = streamLabelUi(uiLang, p.target_work);
+              const courtId = p.target_work.court_id ?? "";
+              const isOral = p.target_work.reliability === "oral_tradition";
+              const pRefUi = formatRefUi(p.sefaria_ref, p.display_ref_he);
+              const authorUi = authorNameUi(
+                uiLang,
+                p.target_work.author_he ?? "",
+              );
+              const seferUi = seferTitleUi(p.target_work.sefer_he);
+              const extHref = safeHttpUrl(p.sefaria_url ?? p.source_url);
+              const openLbl =
+                p.source_provider !== undefined &&
+                p.source_provider !== "" &&
+                p.source_provider !== "sefaria"
+                  ? dict.openExternalSource
+                  : dict.openSeferInSefaria(seferUi);
+              const targetMid =
+                p.target_maamar_id !== undefined &&
+                p.target_maamar_id !== "" &&
+                tocById[p.target_maamar_id] !== undefined
+                  ? p.target_maamar_id
+                  : null;
+              const internalHref =
+                targetMid !== null
+                  ? actions.buildMaamarUrl?.(targetMid) ?? `/maamar/${targetMid}`
+                  : "";
+              const auditId = p.verification?.audit_id ?? "";
+              const auditHref = actions.buildAuditUrl?.(auditId) ?? "#";
+              const hiddenByFilter =
+                (activeStreamFilter !== "all" &&
+                  streamKey !== activeStreamFilter) ||
+                (activeCourtFilter !== "all" && courtId !== activeCourtFilter);
+              const relType = p.relationship_type ?? "";
+              const relLabel = relMap[relType] ?? relType;
+              const blindTotal = p.verification?.blind_scores?.total ?? 0;
+
+              return (
+                <div
+                  key={p.parallel_id}
+                  className={`iyun-card${hiddenByFilter ? " hidden" : ""}`}
+                  data-stream={streamKey}
+                  data-court={courtId !== "" ? courtId : undefined}
+                >
+                  <div className="iyun-meta-row" dir={dir}>
+                    <div dir={dir}>
+                      <strong
+                        dir="rtl"
+                        style={{ fontFamily: "var(--font-makor)", fontSize: "1.08rem" }}
+                      >
+                        {pRefUi}
+                      </strong>
+                      <span
+                        dir={dir}
+                        style={{
+                          color: "var(--ink-muted)",
+                          fontSize: "0.82rem",
+                          marginInlineStart: "0.4rem",
+                        }}
+                      >
+                        ({authorUi})
+                      </span>
+                    </div>
+
+                    <div
+                      dir={dir}
+                      style={{
+                        display: "flex",
+                        gap: "0.4rem",
+                        alignItems: "center",
+                        flexWrap: "wrap",
+                      }}
+                    >
+                      <span className={`stream-pill stream-${streamKey}`} dir={dir}>
+                        {streamLbl}
+                      </span>
+                      {courtId !== "" && (
+                        <span className="court-pill" dir={dir}>
+                          {courtLabelUi(uiLang, courtId)}
+                        </span>
+                      )}
+                      {isOral && (
+                        <span className="oral-tradition-badge" dir={dir}>
+                          {dict.oralTraditionBadge}
+                        </span>
+                      )}
+                      <span className="seg-role-tag" dir={dir}>
+                        {relLabel}
+                      </span>
+                      {p.explicit_author_self_ref === true && (
+                        <span className="self-ref-badge" dir={dir}>
+                          {dict.explicitSelfRefBadge}
+                          {p.self_ref_cue_he !== undefined &&
+                          p.self_ref_cue_he !== ""
+                            ? ` · “${p.self_ref_cue_he}”`
+                            : ""}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {(p.shared_anchors?.length ?? 0) > 0 && (
+                    <div className="citation-chain-bar" dir={dir}>
+                      <span className="chain-role-lbl">
+                        {dict.sharedAnchorsPrefix}
+                      </span>
+                      {(p.shared_anchors ?? []).map((sa) => (
+                        <span key={sa} className="chain-chip" dir="ltr">
+                          {sa}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  {p.guiding_question_he !== undefined &&
+                    p.guiding_question_he !== "" &&
+                    (uiLang === "en" ? (
+                      <div className="iyun-question">
+                        <div className="card-label-head" dir="ltr">
+                          {dict.guidingQuestionPrefix}
+                        </div>
+                        <div dir="rtl">{p.guiding_question_he}</div>
+                      </div>
+                    ) : (
+                      <div className="iyun-question" dir="rtl">
+                        {dict.guidingQuestionPrefix} {p.guiding_question_he}
+                      </div>
+                    ))}
+
+                  <blockquote className="iyun-quote" dir="rtl">
+                    ”{p.target_excerpt_he ?? ""}“
+                  </blockquote>
+
+                  <SourceLicenseBar item={p} uiLang={uiLang} compact />
+
+                  <p className="iyun-body" dir="rtl">
+                    <strong className="biur-dh-bold">
+                      {p.dibur_hamatchil_he ?? ""} —{" "}
+                    </strong>
+                    {p.footnote_he ?? ""}
+                  </p>
+
+                  <div className="iyun-actions no-print" dir={dir}>
+                    {internalHref !== "" && targetMid !== null && (
+                      <a
+                        className="kinyan-reveal-btn"
+                        style={{
+                          padding: "0.2rem 0.6rem",
+                          fontSize: "0.74rem",
+                          textDecoration: "none",
+                        }}
+                        dir={dir}
+                        href={internalHref}
+                        data-nav-mid={targetMid}
+                      >
+                        {dict.openInternalMaamar}
+                      </a>
+                    )}
+                    {extHref !== "" && (
+                      <>
+                        <a
+                          className="ext-link"
+                          dir={dir}
+                          href={extHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {openLbl}
+                        </a>
+                        <span>·</span>
+                      </>
+                    )}
+                    <a
+                      className="subtle-btn"
+                      dir={dir}
+                      style={{ fontSize: "0.72rem", padding: "0.18rem 0.5rem" }}
+                      href={auditHref}
+                      data-par-audit={auditId}
+                    >
+                      {dict.blindReportBtn(blindTotal)}
+                    </a>
+                    <button
+                      type="button"
+                      className="subtle-btn"
+                      dir={dir}
+                      style={{ fontSize: "0.72rem", padding: "0.18rem 0.5rem" }}
+                      data-report-parallel={p.parallel_id}
+                      onClick={() =>
+                        actions.reportMistakeFromParallel?.(p.parallel_id)
+                      }
+                    >
+                      {dict.reportMistakeItemBtn}
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </section>
+        )}
+
+        {memberThemes.length > 0 && (
+          <div style={{ marginTop: "1.75rem" }}>
+            <div className="sefer-divider-heading" dir={dir}>
+              {dict.relatedThemesHeading}
+            </div>
+            <div className="locus-chips">
+              {memberThemes.map(({ fullT, distinctive_contribution_he }) => (
+                <a
+                  key={fullT.theme_id}
+                  className="locus-chip"
+                  dir="rtl"
+                  href={
+                    actions.buildThemesUrl?.(fullT.theme_id) ??
+                    `/themes/${fullT.theme_id}`
+                  }
+                  data-open-theme={fullT.theme_id}
+                >
+                  <strong>✨ {fullT.title_he}</strong>
+                  <div
+                    style={{
+                      color: "var(--ink-muted)",
+                      fontSize: "0.76rem",
+                      marginTop: "0.15rem",
+                    }}
+                  >
+                    {distinctive_contribution_he}
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <footer className="maamar-footer-nav no-print" dir={dir}>
+          <div>
+            {prevM !== undefined && (
+              <a
+                className="subtle-btn"
+                dir={dir}
+                href={
+                  actions.buildMaamarUrl?.(prevM.maamar_id) ??
+                  `/maamar/${prevM.maamar_id}`
+                }
+                rel="prev"
+                data-nav-mid={prevM.maamar_id}
+              >
+                <span dir={dir}>{dict.prevMaamarPrefix}</span>{" "}
+                <bdi dir="rtl">{prevM.header_he.slice(0, 38)}</bdi>
+              </a>
+            )}
+          </div>
+          <div>
+            {nextM !== undefined && (
+              <a
+                className="subtle-btn"
+                dir={dir}
+                href={
+                  actions.buildMaamarUrl?.(nextM.maamar_id) ??
+                  `/maamar/${nextM.maamar_id}`
+                }
+                rel="next"
+                data-nav-mid={nextM.maamar_id}
+              >
+                <span dir={dir}>{dict.nextMaamarPrefix}</span>{" "}
+                <bdi dir="rtl">{nextM.header_he.slice(0, 38)}</bdi>
+                {uiLang === "en" ? " →" : " ←"}
+              </a>
+            )}
+          </div>
+        </footer>
+      </>
+    );
+  };
+
+  return (
+    <main className="reader-stage">
+      <div
+        id="reading-progress-bar"
+        className="reading-progress-bar no-print"
+        aria-hidden="true"
+      >
+        <div
+          id="reading-progress-fill"
+          className="reading-progress-fill"
+          style={{ width: `${String(readingProgressPct)}%` }}
+        />
+      </div>
+
+      <StudyControlsBar />
+      <MiniOutline />
+
+      <article
+        id="sefer-sheet"
+        className="sefer-sheet"
+        ref={sheetRef}
+        onPointerOver={handlePointerOver}
+        onPointerOut={handlePointerOut}
+        onFocus={handleFocus}
+        onBlur={handleBlur}
+        onClick={handleClick}
+        onKeyDown={handleKeyDown}
+      >
+        {renderSheetBody()}
+      </article>
+
+      <InlinePopover />
+      <SelectionToolbar />
+    </main>
+  );
+}

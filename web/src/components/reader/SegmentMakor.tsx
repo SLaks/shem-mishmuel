@@ -1,0 +1,210 @@
+import { Fragment, memo, useMemo, type ReactNode } from "react";
+import {
+  buildAnnotatedMakorNodes,
+  type MakorNode,
+  type NumberedCitation,
+} from "../../reader/makorSegments.ts";
+import type { Segment, SelfRef, TocEntry } from "../../types/corpus.ts";
+
+export interface SegmentMakorProps {
+  readonly segment: Segment;
+  readonly citations: readonly NumberedCitation[];
+  readonly selfRefs: readonly SelfRef[];
+  readonly showNikud: boolean;
+  readonly showPunct: boolean;
+  readonly rangeStart?: number;
+  readonly rangeEnd?: number;
+  readonly tocById: Readonly<Record<string, TocEntry>>;
+  readonly buildCitHref: (cit: NumberedCitation, anchorIdx: number) => string;
+  readonly buildSelfRefHref: (sr: SelfRef, segIndex: number) => string;
+}
+
+function renderMakorNode(node: MakorNode): ReactNode {
+  switch (node.kind) {
+    case "text":
+      return node.text;
+
+    case "cit-sup":
+      return (
+        <a
+          key={node.key}
+          className="cit-sup"
+          dir="ltr"
+          href={node.href}
+          data-cit-id={node.citationId}
+          data-anchor-idx={node.anchorIdx}
+          title={node.title}
+        >
+          {node.num}
+        </a>
+      );
+
+    case "cit-sup-group":
+      return (
+        <span key={node.key} className="cit-sup-group" dir="ltr">
+          {node.items.map((item, idx) => (
+            <Fragment key={item.key}>
+              {idx > 0 && (
+                <span className="cit-sup-sep" aria-hidden="true">
+                  {", "}
+                </span>
+              )}
+              <a
+                className="cit-sup"
+                dir="ltr"
+                href={item.href}
+                data-cit-id={item.citationId}
+                data-anchor-idx={item.anchorIdx}
+                title={item.title}
+              >
+                {item.num}
+              </a>
+            </Fragment>
+          ))}
+        </span>
+      );
+
+    case "typo":
+      return (
+        <span
+          key={node.key}
+          className="text-typo"
+          tabIndex={node.tabIndex}
+          title=""
+          data-typo-id={node.typoId}
+          data-typo-orig={node.orig}
+          data-typo-sugg={node.sugg}
+          data-typo-note={node.note}
+        >
+          {node.children.map(renderMakorNode)}
+          {node.inlineCorr !== null && (
+            <span className="typo-inline-corr" aria-hidden="true">
+              {node.inlineCorr}
+            </span>
+          )}
+        </span>
+      );
+
+    case "rt":
+      return (
+        <span
+          key={node.key}
+          className={`rt-abbr${node.hasTypo ? " rt-has-typo" : ""}`}
+          tabIndex={node.tabIndex}
+          title=""
+          data-rt-id={node.rtId}
+          data-expanded={node.expanded}
+        >
+          {node.children.map(renderMakorNode)}
+          {node.inlineExp !== null && (
+            <span className="rt-inline-exp" aria-hidden="true">
+              {node.inlineExp}
+            </span>
+          )}
+        </span>
+      );
+
+    case "gloss": {
+      const cls = `term-gloss${node.hasRt ? " term-gloss-has-rt" : ""}${node.hasTypo ? " term-gloss-has-typo" : ""}`;
+      return (
+        <span
+          key={node.key}
+          className={cls}
+          tabIndex={node.tabIndex}
+          title=""
+          data-gloss-id={node.glossId}
+          data-gloss-phrase={node.phrase}
+          data-gloss={node.gloss}
+        >
+          {node.children.map(renderMakorNode)}
+        </span>
+      );
+    }
+
+    case "cit-phrase":
+      return (
+        <a
+          key={node.key}
+          className={`cit-phrase${node.isUnconfirmed ? " cit-phrase-unconfirmed" : ""}`}
+          href={node.href}
+          data-cit-id={node.citationId}
+          data-cit-ids={node.citationIds}
+          data-anchor-idx={node.anchorIdx}
+          title={node.title}
+        >
+          {node.children.map(renderMakorNode)}
+        </a>
+      );
+
+    case "self-ref":
+      return (
+        <a
+          key={node.key}
+          className="self-ref-link"
+          href={node.href}
+          data-selfref-id={node.selfRefId}
+          title={node.title}
+        >
+          {node.children.map(renderMakorNode)}
+          {node.showBadge && (
+            <span className="self-ref-inline-badge" aria-hidden="true">
+              ↩
+            </span>
+          )}
+        </a>
+      );
+  }
+}
+
+export const SegmentMakor = memo(function SegmentMakor({
+  segment,
+  citations,
+  selfRefs,
+  showNikud,
+  showPunct,
+  rangeStart,
+  rangeEnd,
+  tocById,
+  buildCitHref,
+  buildSelfRefHref,
+}: SegmentMakorProps): ReactNode {
+  const nodes = useMemo(
+    () =>
+      buildAnnotatedMakorNodes({
+        segment,
+        citations,
+        selfRefs,
+        showNikud,
+        showPunct,
+        ...(rangeStart !== undefined ? { rangeStart } : {}),
+        ...(rangeEnd !== undefined ? { rangeEnd } : {}),
+        tocById,
+        buildCitHref,
+        buildSelfRefHref,
+      }),
+    [
+      segment,
+      citations,
+      selfRefs,
+      showNikud,
+      showPunct,
+      rangeStart,
+      rangeEnd,
+      tocById,
+      buildCitHref,
+      buildSelfRefHref,
+    ],
+  );
+
+  return (
+    <p className="makor-passage" dir="rtl">
+      {nodes.map((node, idx) =>
+        node.kind === "text" ? (
+          <Fragment key={`${node.key}:${String(idx)}`}>{node.text}</Fragment>
+        ) : (
+          renderMakorNode(node)
+        ),
+      )}
+    </p>
+  );
+});

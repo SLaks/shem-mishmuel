@@ -1,0 +1,80 @@
+import type { ReactNode } from "react";
+import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
+import {
+  hideSelectionToolbar,
+  usePopoverSelector,
+} from "../../reader/popoverStore.ts";
+import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
+
+export function SelectionToolbar(): ReactNode {
+  const uiLang = useAppSelector((s) => s.uiLang);
+  const tb = usePopoverSelector((s) => s.selectionToolbar);
+  const actions = getAppBridgeActions();
+  const dict = getUiStrings(uiLang);
+  const dir = getUiDir(uiLang);
+
+  return (
+    <div
+      id="selection-toolbar"
+      className={`selection-toolbar no-print${tb.visible ? "" : " hidden"}`}
+      role="toolbar"
+      aria-label={dict.selectionToolbarAria}
+      dir={dir}
+      style={
+        tb.visible
+          ? { left: `${String(tb.left)}px`, top: `${String(tb.top)}px` }
+          : undefined
+      }
+    >
+      {tb.visible && tb.segIndex !== null && (
+        <>
+          <button
+            type="button"
+            className="selection-toolbar-btn"
+            id="sel-copy-cit"
+            onClick={() => {
+              if (tb.segIndex !== null) {
+                actions.copySegmentWithAttribution?.(
+                  tb.selectedText,
+                  tb.segIndex,
+                );
+              }
+              hideSelectionToolbar();
+            }}
+          >
+            {dict.copyWithCitBtn}
+          </button>
+          <button
+            type="button"
+            className="selection-toolbar-btn"
+            id="sel-add-hl"
+            onClick={() => {
+              if (tb.segIndex !== null) {
+                actions.addHighlightSeg?.(tb.segIndex, tb.selectedText);
+              }
+              hideSelectionToolbar();
+            }}
+          >
+            {dict.highlightBtn}
+          </button>
+          <button
+            type="button"
+            className="selection-toolbar-btn"
+            id="sel-report-mistake"
+            onClick={() => {
+              if (tb.segIndex !== null) {
+                actions.reportMistakeFromSelection?.(
+                  tb.segIndex,
+                  tb.selectedText,
+                );
+              }
+              hideSelectionToolbar();
+            }}
+          >
+            {dict.reportMistakeSelBtn}
+          </button>
+        </>
+      )}
+    </div>
+  );
+}

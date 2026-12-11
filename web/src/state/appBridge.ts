@@ -100,6 +100,7 @@ export interface AppBridgeSnapshot {
   readonly currentSubSegIndex: number | null;
   readonly highlightedKushyaId: string | null;
   readonly kinyanRevealed: ReadonlySet<string>;
+  readonly openNoteSegs: ReadonlySet<string>;
   readonly returnTrail: readonly ReturnTrailEntry[];
   readonly continueReading: LastRead | null;
 
@@ -160,10 +161,16 @@ export interface AppBridgeActions {
       readonly kushya?: string | null;
       readonly parallel?: string | null;
       readonly selfRef?: string | null;
+      readonly selfref?: string | null;
       readonly audit?: string | null;
       readonly footnote?: string | null;
+      readonly anchor?: number | null;
+      readonly revealed?: string | readonly string[] | null;
+      readonly preserveReaderPrefs?: boolean;
     },
   ) => string;
+  readonly buildStudyModeUrl: (mode: StudyMode) => string;
+  readonly buildReaderRouteUrl: (overrides: Record<string, unknown>) => string;
   readonly buildTocAxisUrl: (axis: TocAxis) => string;
   readonly buildTopicsUrl: (subtab: TopicSubtab, q: string) => string;
   readonly buildSourcesUrl: (corpus: string, q: string) => string;
@@ -202,6 +209,7 @@ export interface AppBridgeActions {
   readonly openSearchModal: () => void;
   readonly openStudyHubModal: () => void;
   readonly openMistakeReportFromTopbar: () => void;
+  readonly openMistakeReportFromDrawer: () => void;
   readonly setTocAxis: (axis: TocAxis) => void;
   readonly setTocQuery: (query: string, immediate?: boolean) => void;
   readonly toggleTocGroupCollapse: (key: string) => void;
@@ -210,6 +218,31 @@ export interface AppBridgeActions {
   readonly ensureGraphAndAllMaamarimForTopics: () => Promise<void>;
   readonly ensureGraphForTopics: () => Promise<void>;
   readonly ensureCollectiveMotifsForTopics: () => Promise<void>;
+  readonly toggleFocusMode: () => void;
+  readonly openPrintModal: () => void;
+  readonly openShortcutsModal: () => void;
+  readonly toggleLearned: (maamarId: string) => void;
+  readonly toggleBookmarkSeg: (segIndex: number) => void;
+  readonly toggleNoteSeg: (segIndex: number) => void;
+  readonly saveNoteSeg: (segIndex: number, text: string) => void;
+  readonly deleteNoteSeg: (segIndex: number) => void;
+  readonly cancelNoteSeg: (segIndex: number) => void;
+  readonly copySegmentWithAttribution: (rawText: string, segIndex: number) => void;
+  readonly addHighlightSeg: (segIndex: number, text: string) => void;
+  readonly removeHighlightSeg: (segIndex: number, text: string) => void;
+  readonly reportMistakeFromSegment: (segIndex: number) => void;
+  readonly reportMistakeFromParallel: (parallelId: string) => void;
+  readonly reportMistakeFromSelection: (segIndex: number, text: string) => void;
+  readonly reportMistakeFromPopover: () => void;
+  readonly setIyunStreamFilter: (stream: string) => void;
+  readonly setIyunCourtFilter: (court: string) => void;
+  readonly revealKinyanKey: (key: string) => void;
+  readonly setKinyanAllRevealed: (revealAll: boolean) => void;
+  readonly navigateReturnTrail: () => void;
+  readonly clearReturnTrail: () => void;
+  readonly stepCitationInDrawer: (delta: number) => void;
+  readonly toggleDrawerDock: () => void;
+  readonly closeDrawerByNav: () => void;
   readonly loadDataModule: (relPath: string) => Promise<unknown>;
   readonly getAllDataModuleLoaders: () => readonly (() => Promise<unknown>)[];
   readonly cacheMaamar: (maamarId: string, maamar: Maamar) => void;
@@ -256,6 +289,7 @@ const DEFAULT_SNAPSHOT: AppBridgeSnapshot = {
   currentSubSegIndex: null,
   highlightedKushyaId: null,
   kinyanRevealed: new Set(),
+  openNoteSegs: new Set(),
   returnTrail: [],
   continueReading: null,
 

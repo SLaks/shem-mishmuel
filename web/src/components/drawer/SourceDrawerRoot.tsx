@@ -1,5 +1,4 @@
-import { useEffect, type ReactNode } from "react";
-import { formatRefUi, getUiDir, getUiStrings, seferTitleUi } from "../../i18n/strings.ts";
+import type { ReactNode } from "react";
 import { useAppSelector } from "../../state/appBridge.ts";
 import { isSourceTextUnavailable } from "../../utils/format.ts";
 import { AuditDrawerContent } from "./AuditDrawerContent.tsx";
@@ -9,7 +8,6 @@ import { SelfRefDrawerContent } from "./SelfRefDrawerContent.tsx";
 import { UnavailableCitationContent } from "./UnavailableCitationContent.tsx";
 
 export function SourceDrawerRoot(): ReactNode {
-  const uiLang = useAppSelector((s) => s.uiLang);
   const cit = useAppSelector((s) => s.activeDrawerCit);
   const anchorIdx = useAppSelector((s) => s.activeDrawerAnchorIdx);
   const par = useAppSelector((s) => s.activeDrawerParallel);
@@ -19,35 +17,6 @@ export function SourceDrawerRoot(): ReactNode {
   const unresolvedByCitId = useAppSelector((s) => s.unresolvedByCitId);
 
   const isUnavailable = Boolean(cit && isSourceTextUnavailable(cit));
-
-  useEffect(() => {
-    const dict = getUiStrings(uiLang);
-    const dir = getUiDir(uiLang);
-    const drawer = document.getElementById("source-drawer");
-    const titleEl = document.getElementById("drawer-title");
-
-    if (drawer) {
-      drawer.classList.toggle("is-unavailable", isUnavailable);
-    }
-    if (!titleEl) return;
-
-    let titleText: string | null = null;
-    if (cit) {
-      const refUi = formatRefUi(cit.sefaria_ref, cit.display_ref_he);
-      titleText = isUnavailable ? dict.drawerUnavailTitle(refUi) : dict.drawerCitTitle(refUi);
-    } else if (par) {
-      titleText = dict.drawerParTitle(seferTitleUi(par.target_work.sefer_he));
-    } else if (auditId) {
-      titleText = dict.drawerAuditTitle;
-    } else if (sr) {
-      titleText = dict.selfRefDrawerTitle(sr.display_ref_he || sr.target_unit_ref || "");
-    }
-
-    if (titleText !== null) {
-      titleEl.setAttribute("dir", dir);
-      titleEl.textContent = titleText;
-    }
-  }, [uiLang, cit, par, auditId, sr, isUnavailable]);
 
   if (cit) {
     if (isUnavailable) {

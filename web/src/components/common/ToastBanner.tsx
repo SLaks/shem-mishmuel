@@ -1,14 +1,18 @@
-import { useEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { useAppSelector } from "../../state/appBridge.ts";
 
-export function ToastBanner({ container }: { readonly container: Element | null }): ReactNode {
+export function ToastBanner(): ReactNode {
   const toast = useAppSelector((s) => s.toast);
 
-  useEffect(() => {
-    if (!container) return;
-    container.setAttribute("dir", toast.dir);
-    container.classList.toggle("hidden", !toast.visible);
-  }, [container, toast]);
-
-  return toast.message;
+  return (
+    <div
+      id="toast-banner"
+      className={`toast-banner no-print${toast.visible ? "" : " hidden"}`}
+      role="status"
+      aria-live="polite"
+      dir={toast.dir}
+    >
+      {toast.message}
+    </div>
+  );
 }
