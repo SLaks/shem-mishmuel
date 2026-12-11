@@ -217,4 +217,70 @@ test.describe("Mistake Reporting & AI Prompt Collection UI", () => {
 
     await cleanContext.close();
   });
+
+  test("prepopulates selected text and character/raw offsets when clicking top-bar button, gutter button, or pressing R", async ({
+    page,
+    context,
+  }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto(`/maamar/${FIRST_MAAMAR_ID}`);
+    await waitForReaderReady(page, firstMaamar.title.header_he);
+
+    const seg2 = page.getByRole("region", { name: "אות ב׳" });
+    const modal = page.getByRole("dialog", {
+      name: "דיווח שגיאות ואיסוף תיקונים",
+    });
+    const openMistakesBtn = page.getByRole("button", {
+      name: /דיווח על שגיאות ורשימת תיקונים/,
+    });
+
+    // 1. Seed 1 existing mistake so the queue is non-empty (verifies top-bar click with active selection opens Report tab, not Queue)
+    await seg2.getByRole("button", { name: /דווח שגיאה בקטע/ }).click();
+    await modal.getByRole("button", { name: "שמור לרשימה" }).click();
+    await modal.getByRole("button", { name: "סגור" }).click();
+
+    // 2. Select text in segment 2 and click the TOP-BAR report button
+    const phrase1 = "הָיוּ הַבְּרוּאִים נִמְתָּחִין";
+    await selectSubstringInLocator(page, seg2.locator("p").first(), phrase1);
+    await openMistakesBtn.click();
+
+    await expect(modal).toBeVisible();
+    await expect(
+      modal.getByRole("tab", { name: "דיווח חדש" })
+    ).toHaveAttribute("aria-selected", "true");
+    await expect(
+      modal.getByLabel("טקסט מסומן / ציטוט (אופציונלי)")
+    ).toHaveValue(phrase1);
+    await expect(modal.getByText(/offset \d+–\d+/)).toBeVisible();
+    await expect(modal.getByText(/raw \d+–\d+/)).toBeVisible();
+    await modal.getByRole("button", { name: "שמור לרשימה" }).click();
+    await expect(page.getByRole("status")).toContainText("הדיווח נשמר (סה״כ 2)");
+
+    // Copy AI prompt and verify offsets are exported
+    await modal.getByRole("button", { name: /העתק לפרומפט \(2\)/ }).click();
+    const promptText = await page.evaluate(() => navigator.clipboard.readText());
+    expect(promptText).toMatch(/container=`makor` · offset=`\d+–\d+` · raw=`\d+–\d+`/);
+    await modal.getByRole("button", { name: "סגור" }).click();
+
+    // 3. Select text in segment 2 and click the SEGMENT GUTTER flag button
+    const phrase2 = "אֵין סוּמָא מוֹלִיד";
+    await selectSubstringInLocator(page, seg2.locator("p").first(), phrase2);
+    await seg2.getByRole("button", { name: /דווח שגיאה בקטע/ }).click();
+
+    await expect(modal).toBeVisible();
+    await expect(
+      modal.getByLabel("טקסט מסומן / ציטוט (אופציונלי)")
+    ).toHaveValue(phrase2);
+    await expect(modal.getByText(/raw \d+–\d+/)).toBeVisible();
+    await modal.getByRole("button", { name: "סגור" }).click();
+
+    // 4. Select text in segment 2 and press keyboard shortcut R
+    await selectSubstringInLocator(page, seg2.locator("p").first(), phrase1);
+    await page.keyboard.press("r");
+    await expect(modal).toBeVisible();
+    await expect(
+      modal.getByLabel("טקסט מסומן / ציטוט (אופציונלי)")
+    ).toHaveValue(phrase1);
+    await expect(modal.getByText(/offset \d+–\d+/)).toBeVisible();
+  });
 });

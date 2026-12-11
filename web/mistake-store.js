@@ -83,6 +83,12 @@ function optPositiveInt(val) {
   return Number.isInteger(n) && n >= 1 ? n : null;
 }
 
+function optNonNegInt(val) {
+  if (val === null || val === undefined || val === "") return null;
+  const n = Number(val);
+  return Number.isInteger(n) && n >= 0 ? n : null;
+}
+
 function normalizeLocation(loc) {
   const src = loc && typeof loc === "object" && !Array.isArray(loc) ? loc : {};
   return {
@@ -96,6 +102,126 @@ function normalizeLocation(loc) {
     targetId: optNullableStr(src.targetId),
     targetRef: optNullableStr(src.targetRef),
     targetSnippet: optNullableStr(src.targetSnippet),
+    containerType: optNullableStr(src.containerType),
+    charStart: optNonNegInt(src.charStart),
+    charEnd: optNonNegInt(src.charEnd),
+    rawCharStart: optNonNegInt(src.rawCharStart),
+    rawCharEnd: optNonNegInt(src.rawCharEnd),
+    occurrenceIndex: optPositiveInt(src.occurrenceIndex),
+    occurrenceTotal: optPositiveInt(src.occurrenceTotal),
+    prefix: optNullableStr(src.prefix),
+    suffix: optNullableStr(src.suffix),
+  };
+}
+
+const HEB_DIACRITICS_NO_MAQAF_RE = /[\u0591-\u05BD\u05BF-\u05C7]/;
+const WORD_CHAR_RE = /[\u05D0-\u05EAA-Za-z0-9]/;
+const SPACE_LIKE_RE = /[\s\u05BE\-\u2013\u2014]/;
+
+function buildNormWithMap(text) {
+  const src = String(text || "");
+  let norm = "";
+  const map = [];
+  let prevSpace = true;
+
+  for (let i = 0; i < src.length; i++) {
+    const ch = src[i];
+    if (HEB_DIACRITICS_NO_MAQAF_RE.test(ch)) continue;
+    if (WORD_CHAR_RE.test(ch)) {
+      norm += ch;
+      map.push(i);
+      prevSpace = false;
+    } else if (SPACE_LIKE_RE.test(ch)) {
+      if (!prevSpace) {
+        norm += " ";
+        map.push(i);
+        prevSpace = true;
+      }
+    }
+  }
+  if (norm.endsWith(" ")) {
+    norm = norm.slice(0, -1);
+    map.pop();
+  }
+  return { norm, map };
+}
+
+function commonSuffixLen(a, b) {
+  const max = Math.min(a.length, b.length);
+  let k = 0;
+  while (k < max && a[a.length - 1 - k] === b[b.length - 1 - k]) {
+    k++;
+  }
+  return k;
+}
+
+function commonPrefixLen(a, b) {
+  const max = Math.min(a.length, b.length);
+  let k = 0;
+  while (k < max && a[k] === b[k]) {
+    k++;
+  }
+  return k;
+}
+
+export function locateSelectionInSource(
+  sourceRaw,
+  selectedText,
+  { prefix = "", suffix = "", occurrenceIndex = null } = {}
+) {
+  const rawStr = String(sourceRaw || "");
+  if (!rawStr) return null;
+
+  const { norm: normSrc, map } = buildNormWithMap(rawStr);
+  const { norm: normSel } = buildNormWithMap(selectedText);
+  if (!normSel || !normSrc) return null;
+
+  const matches = [];
+  let pos = 0;
+  while (pos <= normSrc.length - normSel.length) {
+    const idx = normSrc.indexOf(normSel, pos);
+    if (idx < 0) break;
+    matches.push(idx);
+    pos = idx + Math.max(1, normSel.length);
+  }
+  if (!matches.length) return null;
+
+  let chosenIdx = 0;
+  if (matches.length > 1) {
+    const normPrefix = buildNormWithMap(prefix).norm;
+    const normSuffix = buildNormWithMap(suffix).norm;
+    if (normPrefix || normSuffix) {
+      let bestScore = -1;
+      for (let i = 0; i < matches.length; i++) {
+        const start = matches[i];
+        const end = start + normSel.length;
+        const beforeSlice = normSrc.slice(Math.max(0, start - normPrefix.length - 8), start).trimEnd();
+        const afterSlice = normSrc.slice(end, end + normSuffix.length + 8).trimStart();
+        const score =
+          (normPrefix ? commonSuffixLen(beforeSlice, normPrefix) : 0) +
+          (normSuffix ? commonPrefixLen(afterSlice, normSuffix) : 0);
+        if (score > bestScore) {
+          bestScore = score;
+          chosenIdx = i;
+        }
+      }
+      if (bestScore === 0 && occurrenceIndex !== null && occurrenceIndex >= 1 && occurrenceIndex <= matches.length) {
+        chosenIdx = occurrenceIndex - 1;
+      }
+    } else if (occurrenceIndex !== null && occurrenceIndex >= 1 && occurrenceIndex <= matches.length) {
+      chosenIdx = occurrenceIndex - 1;
+    }
+  }
+
+  const normStart = matches[chosenIdx];
+  const normEnd = normStart + normSel.length;
+  const rawCharStart = map[normStart];
+  const rawCharEnd = map[normEnd - 1] + 1;
+  return {
+    rawCharStart,
+    rawCharEnd,
+    occurrenceIndex: chosenIdx + 1,
+    occurrenceTotal: matches.length,
   };
 }
 
@@ -235,16 +361,51 @@ export function formatMistakesForPrompt(mistakes) {
     if (loc.urlPath) {
       lines.push(`   - URL: \`${loc.urlPath}\``);
     }
-    if (loc.targetType || loc.targetId || loc.targetRef || loc.targetSnippet) {
+    if (
+      loc.targetType ||
+      loc.targetId ||
+      loc.targetRef ||
+      loc.targetSnippet ||
+      loc.containerType ||
+      (loc.charStart !== null && loc.charStart !== undefined && loc.charEnd !== null && loc.charEnd !== undefined) ||
+      (loc.rawCharStart !== null && loc.rawCharStart !== undefined && loc.rawCharEnd !== null && loc.rawCharEnd !== undefined) ||
+      (loc.occurrenceIndex !== null && loc.occurrenceIndex !== undefined && loc.occurrenceTotal !== null && loc.occurrenceTotal !== undefined)
+    ) {
       const targetParts = [];
       targetParts.push(`\`${loc.targetType || "item"}\``);
+      if (loc.containerType) targetParts.push(`container=\`${loc.containerType}\``);
+      if (loc.charStart !== null && loc.charStart !== undefined && loc.charEnd !== null && loc.charEnd !== undefined) {
+        targetParts.push(`offset=\`${loc.charStart}–${loc.charEnd}\``);
+      }
+      if (
+        loc.rawCharStart !== null &&
+        loc.rawCharStart !== undefined &&
+        loc.rawCharEnd !== null &&
+        loc.rawCharEnd !== undefined
+      ) {
+        targetParts.push(`raw=\`${loc.rawCharStart}–${loc.rawCharEnd}\``);
+      }
+      if (
+        loc.occurrenceIndex !== null &&
+        loc.occurrenceIndex !== undefined &&
+        loc.occurrenceTotal !== null &&
+        loc.occurrenceTotal !== undefined
+      ) {
+        targetParts.push(`match=\`${loc.occurrenceIndex}/${loc.occurrenceTotal}\``);
+      }
       if (loc.targetId) targetParts.push(`id=\`${loc.targetId}\``);
       if (loc.targetRef) targetParts.push(`ref=\`${loc.targetRef}\``);
       if (loc.targetSnippet) targetParts.push(`current=${JSON.stringify(loc.targetSnippet)}`);
       lines.push(`   - Target: ${targetParts.join(" · ")}`);
     }
     if (m.selectedText) {
-      lines.push(`   - Selected text: ${escapeInlineCode(m.selectedText)}`);
+      let aroundSuffix = "";
+      if (loc.prefix || loc.suffix) {
+        const pre = loc.prefix ? `…${loc.prefix}` : "";
+        const suf = loc.suffix ? `${loc.suffix}…` : "";
+        aroundSuffix = ` (around: ${escapeInlineCode(`${pre}[${m.selectedText}]${suf}`)})`;
+      }
+      lines.push(`   - Selected text: ${escapeInlineCode(m.selectedText)}${aroundSuffix}`);
     }
     if (m.context) {
       // `[\r\n]+` (not `\r?\n+`) so CRLF blank lines collapse to one space instead of two.

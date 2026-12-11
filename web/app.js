@@ -62,6 +62,7 @@ import {
   formatMistakesForPrompt,
   exportMistakesJson,
   importMistakesJson,
+  locateSelectionInSource,
 } from "./mistake-store.js";
 
 const BASE_PATH = import.meta.env.BASE_URL.replace(/\/+$/, "");
@@ -6799,6 +6800,219 @@ function openStudyHubModal() {
   renderStudyHubBody();
 }
 
+let pendingSelectionCapture = null;
+
+function detectSelectionContainer(node) {
+  const el = node?.nodeType === 3 ? node.parentElement : node;
+  if (!el || typeof el.closest !== "function") {
+    return { containerEl: null, containerType: "page" };
+  }
+  const checks = [
+    [".makor-passage", "makor"],
+    [".para-margin-gloss", "margin_gloss"],
+    [".mavo-box", "mavo"],
+    [".iyun-card", "iyun"],
+    [".heara-item", "hearot"],
+    ["#drawer-body", "drawer"],
+    [".segment-block[data-seg]", "segment"],
+  ];
+  for (const [sel, kind] of checks) {
+    const match = el.closest(sel);
+    if (match) return { containerEl: match, containerType: kind };
+  }
+  return { containerEl: el, containerType: "page" };
+}
+
+function captureDomSelection() {
+  if (typeof window === "undefined" || typeof window.getSelection !== "function") return null;
+  const sel = window.getSelection();
+  if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return null;
+  const rawSelStr = sel.toString().trim();
+  if (!rawSelStr) return null;
+
+  const range = sel.getRangeAt(0);
+  const commonEl =
+    range.commonAncestorContainer?.nodeType === 3
+      ? range.commonAncestorContainer.parentElement
+      : range.commonAncestorContainer;
+  if (!commonEl || commonEl.closest?.("#modal-card, input, textarea, select")) {
+    return null;
+  }
+
+  const { containerEl, containerType } = detectSelectionContainer(commonEl);
+  let charStart = null;
+  let charEnd = null;
+  let selectedText = rawSelStr;
+  let prefix = null;
+  let suffix = null;
+  let occurrenceIndex = null;
+  let occurrenceTotal = null;
+
+  if (containerEl) {
+    const walker = document.createTreeWalker(containerEl, NodeFilter.SHOW_TEXT);
+    let containerText = "";
+    let rawStart = null;
+    let rawEnd = null;
+    let lastInsideEnd = null;
+    let node;
+    while ((node = walker.nextNode())) {
+      const parentEl = node.parentElement;
+      if (parentEl?.closest?.(".cit-sup, .rt-inline-exp, .typo-inline-sugg, [aria-hidden='true']")) {
+        continue;
+      }
+      const val = node.nodeValue || "";
+      const nodeStart = containerText.length;
+      const nodeEnd = nodeStart + val.length;
+
+      if (node === range.startContainer) {
+        rawStart = nodeStart + Math.min(val.length, Math.max(0, range.startOffset));
+      } else if (rawStart === null) {
+        try {
+          if (range.comparePoint(node, 0) >= 0) rawStart = nodeStart;
+        } catch {
+          // ignore range boundary errors
+        }
+      }
+
+      if (node === range.endContainer) {
+        rawEnd = nodeStart + Math.min(val.length, Math.max(0, range.endOffset));
+      } else if (rawEnd === null) {
+        try {
+          if (range.comparePoint(node, val.length) <= 0) {
+            lastInsideEnd = nodeEnd;
+          }
+        } catch {
+          // ignore range boundary errors
+        }
+      }
+
+      containerText += val;
+    }
+    if (rawEnd === null && lastInsideEnd !== null) {
+      rawEnd = lastInsideEnd;
+    }
+
+    if (rawStart !== null && rawEnd !== null && rawEnd > rawStart) {
+      const slice = containerText.slice(rawStart, rawEnd);
+      const trimmed = slice.trim();
+      if (trimmed) {
+        const leadWs = slice.length - slice.trimStart().length;
+        const trailWs = slice.length - slice.trimEnd().length;
+        charStart = rawStart + leadWs;
+        charEnd = rawEnd - trailWs;
+        selectedText = containerText.slice(charStart, charEnd);
+        prefix = containerText.slice(Math.max(0, charStart - 28), charStart).replace(/\s+/g, " ").trim() || null;
+        suffix = containerText.slice(charEnd, charEnd + 28).replace(/\s+/g, " ").trim() || null;
+
+        let total = 0;
+        let foundIdx = null;
+        let searchPos = 0;
+        while (searchPos <= containerText.length - selectedText.length) {
+          const hit = containerText.indexOf(selectedText, searchPos);
+          if (hit < 0) break;
+          total++;
+          if (hit === charStart) foundIdx = total;
+          searchPos = hit + Math.max(1, selectedText.length);
+        }
+        if (total > 0) {
+          occurrenceTotal = total;
+          occurrenceIndex = foundIdx || 1;
+        }
+      }
+    }
+  }
+
+  const anchorEl =
+    range.startContainer?.nodeType === 3 ? range.startContainer.parentElement : range.startContainer;
+  const segEl = anchorEl?.closest?.(".segment-block[data-seg]") || commonEl.closest?.(".segment-block[data-seg]");
+  const subEl = anchorEl?.closest?.(".sub-segment-block[data-sub]") || commonEl.closest?.(".sub-segment-block[data-sub]");
+  const isReader = state.activeView === "reader" && Boolean(state.currentMaamar);
+  const segIndex = segEl ? Number(segEl.dataset.seg) || null : isReader ? state.currentSegIndex || null : null;
+  const subIndex = subEl ? Number(subEl.dataset.sub) || null : isReader ? state.currentSubSegIndex || null : null;
+
+  let rawCharStart = null;
+  let rawCharEnd = null;
+  if (isReader && segIndex && containerType === "makor") {
+    const seg = (state.currentMaamar.segments || []).find((s) => s.seg_index === segIndex);
+    if (seg?.source_raw) {
+      const sub =
+        subIndex && Array.isArray(seg.editorial?.sub_segments)
+          ? seg.editorial.sub_segments.find((x) => x.sub_index === subIndex)
+          : null;
+      if (sub) {
+        const mapped = locateSelectionInSource(
+          seg.source_raw.slice(sub.raw_start, sub.raw_end),
+          selectedText,
+          { prefix: prefix || "", suffix: suffix || "", occurrenceIndex }
+        );
+        if (mapped) {
+          rawCharStart = sub.raw_start + mapped.rawCharStart;
+          rawCharEnd = sub.raw_start + mapped.rawCharEnd;
+        }
+      } else {
+        const mapped = locateSelectionInSource(seg.source_raw, selectedText, {
+          prefix: prefix || "",
+          suffix: suffix || "",
+          occurrenceIndex,
+        });
+        if (mapped) {
+          rawCharStart = mapped.rawCharStart;
+          rawCharEnd = mapped.rawCharEnd;
+        }
+      }
+    }
+  }
+
+  const urlPath =
+    isReader && segIndex
+      ? buildMaamarUrl(state.currentMaamar.maamar_id, { seg: segIndex, sub: subIndex })
+      : window.location.pathname + window.location.search;
+
+  return {
+    selectedText,
+    location: {
+      view: state.activeView || "reader",
+      urlPath,
+      maamarId: isReader ? state.currentMaamar?.maamar_id || null : null,
+      maamarHeaderHe: isReader ? state.currentMaamar?.title?.header_he || null : null,
+      segIndex,
+      subIndex,
+      targetType: "selection",
+      containerType,
+      charStart,
+      charEnd,
+      rawCharStart,
+      rawCharEnd,
+      occurrenceIndex,
+      occurrenceTotal,
+      prefix,
+      suffix,
+    },
+  };
+}
+
+function consumeActiveSelection() {
+  const live = captureDomSelection();
+  if (live) {
+    pendingSelectionCapture = null;
+    return live;
+  }
+  if (pendingSelectionCapture && Date.now() - pendingSelectionCapture.ts < 2000) {
+    const cached = pendingSelectionCapture.data;
+    pendingSelectionCapture = null;
+    return cached;
+  }
+  pendingSelectionCapture = null;
+  return null;
+}
+
+function inferCategoryFromContainerType(containerType) {
+  if (containerType === "margin_gloss") return "gloss";
+  if (containerType === "iyun") return "parallel";
+  if (containerType === "hearot") return "citation";
+  return "nikud";
+}
+
 function syncMistakeCountBadge() {
   const badge = document.getElementById("mistakes-count-badge");
   if (!badge) return;
@@ -6930,7 +7144,25 @@ function renderMistakeModalBody() {
     const draft = state.mistakeDraft;
     const loc = draft.location || buildCurrentMistakeLocation();
     const locSummary = formatMistakeLocationSummary(loc);
-    const targetBits = [loc.targetType, loc.targetRef, loc.targetId].filter(Boolean);
+    const targetBits = [loc.targetType, loc.containerType, loc.targetRef, loc.targetId].filter(Boolean);
+    if (loc.charStart !== null && loc.charStart !== undefined && loc.charEnd !== null && loc.charEnd !== undefined) {
+      targetBits.push(`offset ${loc.charStart}–${loc.charEnd}`);
+    }
+    if (
+      loc.rawCharStart !== null &&
+      loc.rawCharStart !== undefined &&
+      loc.rawCharEnd !== null &&
+      loc.rawCharEnd !== undefined
+    ) {
+      targetBits.push(`raw ${loc.rawCharStart}–${loc.rawCharEnd}`);
+    }
+    if (loc.occurrenceIndex && loc.occurrenceTotal) {
+      targetBits.push(`#${loc.occurrenceIndex}/${loc.occurrenceTotal}`);
+    }
+    const aroundLine =
+      loc.prefix || loc.suffix
+        ? `${loc.prefix ? `…${loc.prefix} ` : ""}[${draft.selectedText || "…"}]${loc.suffix ? ` ${loc.suffix}…` : ""}`
+        : "";
     contentHtml = `
       <form id="mistake-report-form" class="mistake-form" ${dirAttr}>
         <div class="mistake-location-card" ${dirAttr}>
@@ -6942,6 +7174,11 @@ function renderMistakeModalBody() {
                    ${targetBits.map((b) => `<span class="chain-chip" dir="auto">${esc(b)}</span>`).join("")}
                    ${loc.targetSnippet ? `<span class="chain-chip" dir="rtl">${esc(loc.targetSnippet)}</span>` : ""}
                  </div>`
+              : ""
+          }
+          ${
+            aroundLine
+              ? `<div class="mistake-item-target" dir="rtl" style="margin-top:0.35rem;">${esc(aroundLine)}</div>`
               : ""
           }
         </div>
@@ -7054,7 +7291,28 @@ function renderMistakeModalBody() {
               const catLabel = getMistakeCategoryLabel(item.category, state.uiLang);
               const locSummary = formatMistakeLocationSummary(item.location);
               const ts = (item.createdAt || "").slice(0, 16).replace("T", " ");
-              const targetMeta = [item.location?.targetRef, item.location?.targetId].filter(Boolean).join(" · ");
+              const itemLoc = item.location || {};
+              const metaParts = [itemLoc.targetRef, itemLoc.targetId].filter(Boolean);
+              if (
+                itemLoc.charStart !== null &&
+                itemLoc.charStart !== undefined &&
+                itemLoc.charEnd !== null &&
+                itemLoc.charEnd !== undefined
+              ) {
+                metaParts.push(`offset ${itemLoc.charStart}–${itemLoc.charEnd}`);
+              }
+              if (
+                itemLoc.rawCharStart !== null &&
+                itemLoc.rawCharStart !== undefined &&
+                itemLoc.rawCharEnd !== null &&
+                itemLoc.rawCharEnd !== undefined
+              ) {
+                metaParts.push(`raw ${itemLoc.rawCharStart}–${itemLoc.rawCharEnd}`);
+              }
+              if (itemLoc.occurrenceIndex && itemLoc.occurrenceTotal) {
+                metaParts.push(`#${itemLoc.occurrenceIndex}/${itemLoc.occurrenceTotal}`);
+              }
+              const targetMeta = metaParts.join(" · ");
               return `
                 <article class="mistake-item-card" ${dirAttr}>
                   <div class="mistake-item-header">
@@ -7609,8 +7867,18 @@ function bindGlobalEvents() {
   document.getElementById("btn-open-search")?.addEventListener("click", openSearchModal);
   document.getElementById("btn-open-study")?.addEventListener("click", openStudyHubModal);
   document.getElementById("btn-open-mistakes")?.addEventListener("click", () => {
+    const sel = consumeActiveSelection();
     closeMobileControls();
-    openMistakeModal();
+    if (sel) {
+      openMistakeModal({
+        tab: "report",
+        category: inferCategoryFromContainerType(sel.location.containerType),
+        selectedText: sel.selectedText,
+        location: sel.location,
+      });
+    } else {
+      openMistakeModal();
+    }
   });
   document.getElementById("btn-open-shortcuts")?.addEventListener("click", openShortcutsModal);
   document.getElementById("btn-focus-mode")?.addEventListener("click", toggleFocusMode);
@@ -7685,13 +7953,31 @@ function bindGlobalEvents() {
   document.getElementById("drawer-body")?.addEventListener("click", (e) => {
     const reportBtn = e.target.closest?.("[data-report-drawer]");
     if (!reportBtn) return;
+    const sel = consumeActiveSelection();
     const defaults = inferOpenDrawerMistakeDefaults();
     if (defaults) {
       openMistakeModal({
         tab: "report",
         category: defaults.category,
-        selectedText: defaults.selectedText,
-        location: defaults.location,
+        selectedText: sel ? sel.selectedText : defaults.selectedText,
+        location: sel
+          ? {
+              ...defaults.location,
+              containerType: sel.location.containerType,
+              charStart: sel.location.charStart,
+              charEnd: sel.location.charEnd,
+              occurrenceIndex: sel.location.occurrenceIndex,
+              occurrenceTotal: sel.location.occurrenceTotal,
+              prefix: sel.location.prefix,
+              suffix: sel.location.suffix,
+            }
+          : defaults.location,
+      });
+    } else if (sel) {
+      openMistakeModal({
+        tab: "report",
+        selectedText: sel.selectedText,
+        location: sel.location,
       });
     } else {
       openMistakeModal({ tab: "report" });
@@ -7800,7 +8086,17 @@ function bindGlobalEvents() {
       setUiLanguage(state.uiLang === "he" ? "en" : "he");
     } else if (e.key.toLowerCase() === "r" && !e.ctrlKey && !e.metaKey && !e.altKey && !state.activeModalType) {
       e.preventDefault();
-      openMistakeModal({ tab: "report" });
+      const sel = consumeActiveSelection();
+      if (sel) {
+        openMistakeModal({
+          tab: "report",
+          category: inferCategoryFromContainerType(sel.location.containerType),
+          selectedText: sel.selectedText,
+          location: sel.location,
+        });
+      } else {
+        openMistakeModal({ tab: "report" });
+      }
     } else if (e.key === "[" && !e.ctrlKey && !e.metaKey && !e.altKey) {
       stepCitationInDrawer(-1);
     } else if (e.key === "]" && !e.ctrlKey && !e.metaKey && !e.altKey) {
@@ -8051,15 +8347,23 @@ function bindGlobalEvents() {
       const reportSegBtn = e.target.closest?.("[data-report-seg]");
       if (reportSegBtn && state.currentMaamar) {
         const sIdx = Number(reportSegBtn.dataset.reportSeg);
+        const sel = consumeActiveSelection();
+        const useSel = sel && (!sel.location.segIndex || sel.location.segIndex === sIdx);
         openMistakeModal({
           tab: "report",
+          category: useSel ? inferCategoryFromContainerType(sel.location.containerType) : undefined,
+          selectedText: useSel ? sel.selectedText : "",
           location: {
+            ...(useSel ? sel.location : {}),
             view: "reader",
             maamarId: state.currentMaamar.maamar_id,
             maamarHeaderHe: state.currentMaamar.title?.header_he || "",
             segIndex: sIdx,
-            urlPath: buildMaamarUrl(state.currentMaamar.maamar_id, { seg: sIdx }),
-            targetType: "segment",
+            urlPath: buildMaamarUrl(state.currentMaamar.maamar_id, {
+              seg: sIdx,
+              sub: useSel ? sel.location.subIndex : null,
+            }),
+            targetType: useSel ? "selection" : "segment",
           },
         });
         return;
@@ -8179,6 +8483,23 @@ function bindGlobalEvents() {
     });
   }
 
+  document.addEventListener(
+    "pointerdown",
+    (e) => {
+      if (
+        e.target.closest?.(
+          "#btn-open-mistakes, [data-report-seg], [data-report-drawer], [data-report-parallel], #sel-report-mistake"
+        )
+      ) {
+        const cap = captureDomSelection();
+        if (cap) {
+          pendingSelectionCapture = { ts: Date.now(), data: cap };
+        }
+      }
+    },
+    true
+  );
+
   const selToolbar = document.getElementById("selection-toolbar");
   document.addEventListener("mouseup", () => {
     setTimeout(() => {
@@ -8191,6 +8512,7 @@ function bindGlobalEvents() {
         selToolbar.classList.add("hidden");
         return;
       }
+      const selCap = captureDomSelection();
       const sIdx = Number(segBlock.dataset.seg);
       const rect = sel.getRangeAt(0).getBoundingClientRect();
       const dict = t();
@@ -8215,12 +8537,13 @@ function bindGlobalEvents() {
         showToast(dict.highlightAddedToast);
       });
       document.getElementById("sel-report-mistake")?.addEventListener("click", () => {
+        pendingSelectionCapture = null;
         selToolbar.classList.add("hidden");
         openMistakeModal({
           tab: "report",
-          category: "nikud",
-          selectedText: text,
-          location: {
+          category: selCap ? inferCategoryFromContainerType(selCap.location.containerType) : "nikud",
+          selectedText: selCap?.selectedText || text,
+          location: selCap?.location || {
             view: "reader",
             maamarId: state.currentMaamar.maamar_id,
             maamarHeaderHe: state.currentMaamar.title?.header_he || "",

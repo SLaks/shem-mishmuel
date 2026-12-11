@@ -11,6 +11,7 @@ import {
   getMistakes,
   getSegmentMistakeCount,
   importMistakesJson,
+  locateSelectionInSource,
   MISTAKE_CATEGORIES,
   removeMistake,
   updateMistake,
@@ -423,4 +424,74 @@ test("exportMistakesJson normalizes records and skips junk", () => {
 test("getMistakeCategoryLabel defaults to Hebrew", () => {
   assert.equal(getMistakeCategoryLabel("typo"), "טעות דפוס / צ״ל");
   assert.equal(getMistakeCategoryLabel(""), "ממשק / אחר");
+});
+
+test("locateSelectionInSource maps vocalized/punctuated selections to raw offsets and disambiguates repeats", () => {
+  const sourceRaw = "וזהו ענין הכתוב ויכלו השמים, ואמרו חז\"ל על ענין הכתוב הזה בפרטיות";
+  const single = locateSelectionInSource(sourceRaw, "וַיְכֻלּוּ הַשָּׁמַיִם");
+  assert.ok(single);
+  assert.equal(sourceRaw.slice(single.rawCharStart, single.rawCharEnd), "ויכלו השמים");
+  assert.equal(single.occurrenceIndex, 1);
+  assert.equal(single.occurrenceTotal, 1);
+
+  const second = locateSelectionInSource(sourceRaw, "עִנְיַן הַכָּתוּב", {
+    prefix: "חזל על",
+    suffix: "הזה",
+  });
+  assert.ok(second);
+  assert.equal(second.occurrenceIndex, 2);
+  assert.equal(second.occurrenceTotal, 2);
+  assert.equal(sourceRaw.slice(second.rawCharStart, second.rawCharEnd), "ענין הכתוב");
+  assert.ok(second.rawCharStart > 30);
+
+  const byIdx = locateSelectionInSource(sourceRaw, "ענין הכתוב", { occurrenceIndex: 1 });
+  assert.ok(byIdx);
+  assert.equal(byIdx.occurrenceIndex, 1);
+  assert.equal(byIdx.rawCharStart, sourceRaw.indexOf("ענין הכתוב"));
+
+  assert.equal(locateSelectionInSource("", "שלום"), null);
+  assert.equal(locateSelectionInSource(sourceRaw, "לא נמצא בכלל"), null);
+});
+
+test("selection offset fields (including zero start) persist in JSON and format into AI prompt", () => {
+  const storage = new MemoryStorage();
+  const rec = addMistake(
+    {
+      category: "nikud",
+      selectedText: "בְּרֵאשִׁית",
+      location: {
+        maamarId: "vayeshev-5671-01",
+        segIndex: 1,
+        targetType: "selection",
+        containerType: "makor",
+        charStart: 0,
+        charEnd: 11,
+        rawCharStart: 0,
+        rawCharEnd: 6,
+        occurrenceIndex: 1,
+        occurrenceTotal: 2,
+        prefix: null,
+        suffix: "בָּרָא אֱלֹהִים",
+      },
+    },
+    storage,
+  );
+  assert.equal(rec.location.charStart, 0);
+  assert.equal(rec.location.rawCharStart, 0);
+
+  const prompt = formatMistakesForPrompt([rec]);
+  assert.match(prompt, /container=`makor`/);
+  assert.match(prompt, /offset=`0–11`/);
+  assert.match(prompt, /raw=`0–6`/);
+  assert.match(prompt, /match=`1\/2`/);
+  assert.match(prompt, /\(around: `\[בְּרֵאשִׁית\]בָּרָא אֱלֹהִים…`\)/);
+
+  const roundTrip = new MemoryStorage();
+  importMistakesJson(exportMistakesJson([rec]), { merge: false }, roundTrip);
+  const loaded = getMistakes(roundTrip)[0];
+  assert.ok(loaded);
+  assert.equal(loaded.location.charStart, 0);
+  assert.equal(loaded.location.rawCharStart, 0);
+  assert.equal(loaded.location.occurrenceTotal, 2);
+  assert.equal(loaded.location.suffix, "בָּרָא אֱלֹהִים");
 });

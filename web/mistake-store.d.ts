@@ -38,6 +38,28 @@ export interface MistakeLocation {
   targetId: string | null;
   targetRef: string | null;
   targetSnippet: string | null;
+  containerType: string | null;
+  charStart: number | null;
+  charEnd: number | null;
+  rawCharStart: number | null;
+  rawCharEnd: number | null;
+  occurrenceIndex: number | null;
+  occurrenceTotal: number | null;
+  prefix: string | null;
+  suffix: string | null;
+}
+
+export interface LocateSourceOptions {
+  readonly prefix?: string | null;
+  readonly suffix?: string | null;
+  readonly occurrenceIndex?: number | null;
+}
+
+export interface LocateSourceResult {
+  rawCharStart: number;
+  rawCharEnd: number;
+  occurrenceIndex: number;
+  occurrenceTotal: number;
 }
 
 export interface MistakeRecord {
@@ -96,6 +118,11 @@ export function updateMistake(
 export function removeMistake(id: string, storage?: MistakeStorage | null): MistakeRecord[];
 export function clearMistakes(storage?: MistakeStorage | null): void;
 export function formatMistakesForPrompt(mistakes: readonly MistakeRecord[]): string;
+export function locateSelectionInSource(
+  sourceRaw: string,
+  selectedText: string,
+  options?: LocateSourceOptions,
+): LocateSourceResult | null;
 export function exportMistakesJson(mistakes: readonly MistakeRecord[]): string;
 /** @throws {Error} `"Invalid mistakes JSON"` on malformed payloads. */
 export function importMistakesJson(
