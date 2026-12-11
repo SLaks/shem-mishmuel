@@ -175,6 +175,8 @@ export interface SourceAnchor {
   readonly char_start: number;
   readonly char_end: number;
   readonly exact_text: string;
+  readonly quote_spans?: readonly (readonly [number, number])[];
+  readonly diyuk_span?: readonly [number, number];
 }
 
 export interface RasheiTevosSpan {
@@ -187,9 +189,12 @@ export interface RasheiTevosSpan {
 export interface TypoCorrectionSpan {
   readonly char_start: number;
   readonly char_end: number;
-  readonly printed_text: string;
+  readonly original_he: string;
   readonly suggested_he: string;
+  readonly suggested_nikud?: string;
+  readonly kind?: string;
   readonly note_he?: string;
+  readonly detection_source?: string;
   readonly confidence?: number;
 }
 
@@ -212,10 +217,10 @@ export interface SegmentEditorial {
 }
 
 export interface TermGloss {
-  readonly term_he: string;
+  readonly phrase_he: string;
   readonly gloss_he: string;
-  readonly char_start?: number;
-  readonly char_end?: number;
+  readonly char_start: number;
+  readonly char_end: number;
 }
 
 export interface Segment {
@@ -225,12 +230,12 @@ export interface Segment {
   readonly source_raw: string;
   readonly source_nikud?: string;
   readonly rashei_tevos?: readonly RasheiTevosSpan[];
-  readonly typo_corrections?: readonly TypoCorrectionSpan[];
+  readonly typos?: readonly TypoCorrectionSpan[];
   readonly editorial?: SegmentEditorial;
   readonly resolves_kushya_ids?: readonly string[];
   readonly step_he?: string;
   readonly kinyan_prompt_he?: string;
-  readonly glosses?: readonly TermGloss[];
+  readonly glosses_he?: readonly TermGloss[];
 }
 
 export interface Kushya {
@@ -287,6 +292,7 @@ export interface Citation {
   readonly citation_id: string;
   readonly seg_index: number;
   readonly source_anchor?: SourceAnchor;
+  readonly extra_anchors?: readonly SourceAnchor[];
   readonly category?: string;
   readonly citation_mode?: string;
   readonly usage_role?: string;
@@ -308,6 +314,11 @@ export interface Citation {
   readonly quote_spans?: readonly (readonly [number, number])[];
   readonly parent_citation_id?: string;
   readonly motif_id?: string;
+  readonly unresolved_source_id?: string;
+  readonly cited_via?: unknown;
+  readonly chain_children?: readonly unknown[];
+  readonly attribution_note_he?: string;
+  readonly collective_witnesses?: readonly unknown[];
   readonly _num?: number;
 }
 

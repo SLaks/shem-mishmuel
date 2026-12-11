@@ -1,0 +1,159 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { test } from "node:test";
+import {
+  buildAnnotatedMakorNodes,
+  buildRawToPointedMap,
+  type MakorNode,
+  type NumberedCitation,
+} from "../../web/src/reader/makorSegments.ts";
+import type { Maamar, Segment } from "../../web/src/types/corpus.ts";
+
+function flattenVisibleText(nodes: readonly MakorNode[]): string {
+  let out = "";
+  for (const n of nodes) {
+    switch (n.kind) {
+      case "text":
+        out += n.text;
+        break;
+      case "cit-sup":
+      case "cit-sup-group":
+        break;
+      case "typo":
+      case "rt":
+      case "gloss":
+      case "cit-phrase":
+      case "self-ref":
+        out += flattenVisibleText(n.children);
+        break;
+    }
+  }
+  return out;
+}
+
+function collectKinds(nodes: readonly MakorNode[], out: string[] = []): string[] {
+  for (const n of nodes) {
+    out.push(n.kind);
+    if ("children" in n) {
+      collectKinds(n.children, out);
+    }
+  }
+  return out;
+}
+
+test("buildRawToPointedMap maps raw consonant offsets to vocalized offsets and preserves maqaf", () => {
+  const raw = "אמר־לו ה'";
+  const pointed = "אָמַר־לוֹ ה׳";
+  const map = buildRawToPointedMap(raw, pointed);
+  assert.equal(map[0], 0);
+  // "אמר" (3 raw chars) -> "אָמַר" (5 pointed chars: א, kamatz, מ, patach, ר)
+  assert.equal(map[3], 5);
+  // maqaf at raw[3] maps to pointed[5] and advances by 1
+  assert.equal(map[4], 6);
+  assert.equal(map[raw.length], pointed.length);
+});
+
+test("buildAnnotatedMakorNodes composes overlapping citation, gloss, rt, and typo layers cleanly", () => {
+  const segment: Segment = {
+    seg_index: 2,
+    source_raw: 'וישב יעקב בארץ מגורי אביו ע"פ המדרש לקולין',
+    source_nikud: 'וַיֵּשֶׁב יַעֲקֹב בְּאֶרֶץ מְגוּרֵי אָבִיו ע"פ הַמִּדְרָשׁ לְקוּלִין',
+    rashei_tevos: [{ char_start: 26, char_end: 29, abbr: 'ע"פ', expanded_he: "על פי" }],
+    glosses_he: [{ char_start: 26, char_end: 36, phrase_he: 'ע"פ המדרש', gloss_he: "על פי דרשת חז״ל" }],
+    typos: [
+      {
+        char_start: 37,
+        char_end: 43,
+        original_he: "לקולין",
+        suggested_he: "למקולין",
+        suggested_nikud: "לְמַקּוּלִין",
+        note_he: "חסר מ״ם",
+      },
+    ],
+    editorial: {
+      punct_edits: [
+        { raw_pos: 25, replace_len: 0, text: "," },
+        { raw_pos: 0, replace_len: 0, text: "”" },
+      ],
+    },
+  };
+  const citations: readonly NumberedCitation[] = [
+    {
+      citation_id: "cit-1",
+      seg_index: 2,
+      _num: 1,
+      display_ref_he: "בראשית ל״ז:א׳",
+      sefaria_ref: "Genesis 37:1",
+      source_anchor: { char_start: 0, char_end: 25, exact_text: "וישב יעקב בארץ מגורי אביו" },
+    },
+    {
+      citation_id: "cit-2",
+      seg_index: 2,
+      _num: 2,
+      display_ref_he: "בראשית רבה",
+      sefaria_ref: "Bereishit Rabbah",
+      source_anchor: { char_start: 5, char_end: 25, exact_text: "יעקב בארץ מגורי אביו" },
+    },
+  ];
+
+  const nodes = buildAnnotatedMakorNodes({
+    segment,
+    citations,
+    showNikud: true,
+    showPunct: true,
+  });
+
+  // Keys are strictly unique across siblings
+  const keys = nodes.map((n) => n.key);
+  assert.equal(new Set(keys).size, keys.length);
+
+  // Two citations ending at index 25 collapse into a cit-sup-group
+  const supGroup = nodes.find((n) => n.kind === "cit-sup-group");
+  assert.ok(supGroup);
+  assert.equal(supGroup.items.length, 2);
+  assert.equal(supGroup.items[0]?.num, 1);
+  assert.equal(supGroup.items[1]?.num, 2);
+
+  // Overlapping gloss + rt contains both layers
+  const kinds = collectKinds(nodes);
+  assert.ok(kinds.includes("cit-phrase"));
+  assert.ok(kinds.includes("gloss"));
+  assert.ok(kinds.includes("rt"));
+  assert.ok(kinds.includes("typo"));
+
+  // Visible text preserves the pointed passage plus inserted punctuation
+  const visible = flattenVisibleText(nodes);
+  assert.ok(visible.startsWith("”וַיֵּשֶׁב"));
+  assert.ok(visible.includes("אָבִיו,"));
+  assert.ok(visible.includes("לְקוּלִין"));
+
+  // Stable across identical calls (deterministic keys)
+  const nodesAgain = buildAnnotatedMakorNodes({
+    segment,
+    citations,
+    showNikud: true,
+    showPunct: true,
+  });
+  assert.deepEqual(nodes, nodesAgain);
+});
+
+test("buildAnnotatedMakorNodes suppresses punct edits when showPunct is false and handles real corpus shard", () => {
+  const rawJson = fs.readFileSync("data/maamarim/vayeshev/vayeshev-5671-01.json", "utf8");
+  const maamar = JSON.parse(rawJson) as Maamar;
+  const seg = maamar.segments[0];
+  assert.ok(seg);
+  const cits: NumberedCitation[] = (maamar.citations ?? [])
+    .filter((c) => c.seg_index === seg.seg_index)
+    .map((c, idx) => ({ ...c, _num: idx + 1 }));
+
+  const nodes = buildAnnotatedMakorNodes({
+    segment: seg,
+    citations: cits,
+    selfRefs: (maamar.self_refs ?? []).filter((sr) => sr.seg_index === seg.seg_index),
+    showNikud: false,
+    showPunct: false,
+  });
+
+  // Without punct_edits or nikud, flattened visible text equals source_raw verbatim
+  assert.equal(flattenVisibleText(nodes), seg.source_raw);
+});
