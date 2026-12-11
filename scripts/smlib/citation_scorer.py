@@ -60,6 +60,7 @@ __all__ = [
     "CitationCorpusContext",
     "score_citation",
     "score_maamar_citations",
+    "score_work_authority_for_candidate",
     "should_auto_accept",
     "audit_segment_completeness",
     "find_cross_maamar_witness_upgrades",
@@ -876,6 +877,33 @@ def _score_work_authority_match(
                 flags.append("EXPLICIT_WORK_MISMATCH")
 
     return round(min(1.0, max(0.0, score)), 4), flags
+
+
+def score_work_authority_for_candidate(
+    cit: dict[str, Any],
+    seg_raw: str,
+    *,
+    sefaria_ref: str | None = None,
+    category: str | None = None,
+    sql_category: str = "",
+    lexical_fidelity: float = 1.0,
+) -> tuple[float, list[str]]:
+    """Evaluate `work_authority_match` for an existing or candidate `(sefaria_ref, category)`."""
+    probe_ref = sefaria_ref if sefaria_ref is not None else str(cit.get("sefaria_ref") or "")
+    probe_cat = category if category is not None else str(cit.get("category") or "")
+    probe_cit = dict(cit)
+    probe_cit["sefaria_ref"] = probe_ref
+    if probe_cat:
+        probe_cit["category"] = probe_cat
+    if sefaria_ref is not None and sefaria_ref != cit.get("sefaria_ref"):
+        # Clear display_ref_he when probing an alternative candidate so stale display metadata cannot mislead.
+        probe_cit["display_ref_he"] = ""
+    ctx = CitationCorpusContext(
+        segments_by_ref={probe_ref: {"sefaria_ref": probe_ref, "category": sql_category or probe_cat}}
+        if probe_ref
+        else {}
+    )
+    return _score_work_authority_match(probe_cit, seg_raw, ctx, lexical_fidelity=lexical_fidelity)
 
 
 def _score_span_boundary_integrity(

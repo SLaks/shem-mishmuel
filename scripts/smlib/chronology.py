@@ -94,6 +94,7 @@ _PREFIX_TIER_OVERRIDES: tuple[tuple[str, int, int], ...] = (
     ("HaKtav VeHaKabalah", TIER_LATE_ACHARONIM, 1865),
     ("Reshimot Shiurim", TIER_MODERN_OR_SELF, 1993),
     ("Mishnat Eretz Yisrael", TIER_MODERN_OR_SELF, 2005),
+    ("Tosefta Kifshutah", TIER_MODERN_OR_SELF, 1983),
     # Early Acharonim (Tier 5)
     ("Shulchan Arukh", TIER_EARLY_ACHARONIM, 1575),
     ("Shulchan Aruch", TIER_EARLY_ACHARONIM, 1575),
@@ -213,6 +214,7 @@ _PREFIX_TIER_OVERRIDES: tuple[tuple[str, int, int], ...] = (
     ("Sha'arei Orah", TIER_RISHONIM, 1305),
     ("Shaarei Orah", TIER_RISHONIM, 1305),
     ("Siddur ", TIER_RISHONIM, 1200),
+    ("Machzor Vitry", TIER_RISHONIM, 1105),
     ("Pesach Haggadah", TIER_RISHONIM, 1000),
     ("Machzor ", TIER_RISHONIM, 1200),
     ("Ma'oz Tzur", TIER_RISHONIM, 1250),

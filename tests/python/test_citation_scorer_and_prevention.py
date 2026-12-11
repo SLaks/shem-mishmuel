@@ -375,6 +375,111 @@ class CitationScorerAndPreventionTests(unittest.TestCase):
             loaded = json.loads(lp.read_text(encoding="utf-8"))
             self.assertIn("Peri Tzadik, Chanukah 9:1", loaded["pipelines"]["core_citation"]["rejected_citation_refs"])
 
+    def test_chronology_and_witness_upgrade_authority_guards(self) -> None:
+        from smlib import chronology as chron
+        from smlib.io import open_sqlite
+
+        tk_tier, tk_yr = chron.classify_witness_chronology("Tosefta Kifshutah on Yevamot 6:8:1", "mishnah_tosefta")
+        self.assertEqual(tk_tier, chron.TIER_MODERN_OR_SELF)
+        self.assertEqual(tk_yr, 1983)
+        mv_tier, mv_yr = chron.classify_witness_chronology("Machzor Vitry, Laws of the Four Species 381:1", "mishnah_tosefta")
+        self.assertEqual(mv_tier, chron.TIER_RISHONIM)
+        self.assertEqual(mv_yr, 1105)
+        self.assertFalse(
+            chron.is_chronologically_eligible_upgrade(
+                "Ritva on Rosh Hashanah 29b:2",
+                "rishonim",
+                "Tosefta Kifshutah on Yevamot 6:8:1",
+                "mishnah_tosefta",
+            )
+        )
+
+        with tempfile.TemporaryDirectory() as td:
+            db_path = Path(td) / "test.sqlite"
+            with open_sqlite(db_path) as conn:
+                conn.executescript(
+                    """
+                    CREATE TABLE segments (
+                        sefaria_ref TEXT PRIMARY KEY,
+                        sefaria_url TEXT,
+                        category TEXT,
+                        he_text TEXT,
+                        he_ref TEXT,
+                        word_count INTEGER
+                    );
+                    CREATE TABLE seg_he_refs (sefaria_ref TEXT PRIMARY KEY, he_ref TEXT);
+                    CREATE VIRTUAL TABLE segments_fts USING fts5(sefaria_ref, he_consonants);
+                    """
+                )
+                rows = [
+                    (
+                        "Zohar, Emor 22:1",
+                        "https://www.sefaria.org/Zohar%2C_Emor.22.1",
+                        "Kabbalah/Zohar",
+                        "תניא דהאי אור קדמאה אתגניז לצדיקיא",
+                        "זוהר, אמור כב:א",
+                        12,
+                    ),
+                    (
+                        "Tosafot on Chagigah 21a:1:1",
+                        "https://www.sefaria.org/Tosafot_on_Chagigah.21a.1.1",
+                        "Rishonim",
+                        "דאמר רבי אלעזר אור שנברא ביום ראשון מאיר לצדיקים",
+                        "תוספות חגיגה כא",
+                        15,
+                    ),
+                    (
+                        "Ritva on Rosh Hashanah 29b:2",
+                        "https://www.sefaria.org/Ritva_on_Rosh_Hashanah.29b.2",
+                        "Rishonim",
+                        "בירושלים היו תוקעין בכל גבוליה",
+                        "ריטבא ראש השנה כט",
+                        10,
+                    ),
+                    (
+                        "Tosefta Kifshutah on Yevamot 6:8:1",
+                        "https://www.sefaria.org/Tosefta_Kifshutah_on_Yevamot.6.8.1",
+                        "Mishnah/Tosefta",
+                        "ועיין בירושלמי דתניא שם",
+                        "תוספתא כפשוטה יבמות",
+                        8,
+                    ),
+                ]
+                for sref, surl, cat, txt, href, wc in rows:
+                    conn.execute("INSERT INTO segments VALUES (?,?,?,?,?,?)", (sref, surl, cat, txt, href, wc))
+                    conn.execute("INSERT INTO seg_he_refs VALUES (?,?)", (sref, href))
+                    conn.execute("INSERT INTO segments_fts VALUES (?,?)", (sref, txt))
+                conn.commit()
+
+                seg_raw_z = 'בזוה"ק פרשת אמור משמע דביו"ט מאיר אור הנברא ביום הראשון לצדיקים ועיין בריטב"א שם'
+                c_zohar = {
+                    "citation_id": "c-zohar",
+                    "seg_index": 2,
+                    "category": "zohar_kabbalah",
+                    "citation_mode": "paraphrase",
+                    "sefaria_ref": "Zohar, Emor 22:1",
+                    "display_ref_he": "זוהר, אמור כב:א",
+                    "source_provider": "sefaria",
+                    "source_anchor": {"char_start": 0, "char_end": 72, "exact_text": seg_raw_z[:72]},
+                    "verification": {"status": "verified_paraphrase", "method": "context_free_verifier_agent", "confidence": 0.9},
+                }
+                c_ritva = {
+                    "citation_id": "c-ritva",
+                    "seg_index": 2,
+                    "category": "rishonim",
+                    "citation_mode": "explicit_locus",
+                    "sefaria_ref": "Ritva on Rosh Hashanah 29b:2",
+                    "display_ref_he": "ריטבא ראש השנה כט",
+                    "source_provider": "sefaria",
+                    "source_anchor": {"char_start": 73, "char_end": len(seg_raw_z), "exact_text": seg_raw_z[73:]},
+                    "verification": {"status": "verified_paraphrase", "method": "context_free_verifier_agent", "confidence": 0.9},
+                }
+                doc = {"maamar_id": "t-witness-guard", "segments": [{"seg_index": 2, "source_raw": seg_raw_z}], "citations": [c_zohar, c_ritva]}
+                changed = ccb.repair_wrong_witness_citations(doc, conn.cursor())
+                self.assertFalse(changed)
+                self.assertEqual(c_zohar["sefaria_ref"], "Zohar, Emor 22:1")
+                self.assertEqual(c_ritva["sefaria_ref"], "Ritva on Rosh Hashanah 29b:2")
+
 
 if __name__ == "__main__":
     unittest.main()

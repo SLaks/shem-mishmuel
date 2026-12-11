@@ -22,6 +22,7 @@ from smlib.chronology import (
     is_chronologically_eligible_upgrade,
     is_primary_classical_witness,
 )
+from smlib.citation_scorer import score_work_authority_for_candidate
 from smlib.corpus_quote_memory import (
     find_memory_quote_matches,
     load_corpus_quote_memory,
@@ -1194,10 +1195,17 @@ def repair_wrong_witness_citations(
     """
     if sqlite_cur is None:
         return False
+    seg_raw_by_idx: dict[int, str] = {
+        int(s["seg_index"]): str(s.get("source_raw") or "")
+        for s in (doc.get("segments") or [])
+        if s.get("seg_index") is not None
+    }
     changed = False
     for cit in doc.get("citations") or []:
         cid = cit.get("citation_id", "")
         if cid.startswith("cit-vag-") or cit.get("source_provider", "sefaria") != "sefaria":
+            continue
+        if cit.get("citation_mode") == "explicit_locus":
             continue
         ver = cit.get("verification") or {}
         if ver.get("status") not in ("verified_girsa_variant", "verified_paraphrase"):
@@ -1244,6 +1252,20 @@ def repair_wrong_witness_citations(
         cur_ref = (cit.get("sefaria_ref") or "").strip()
         cur_sql_row = sqlite_cur.execute("SELECT category FROM segments WHERE sefaria_ref=?", (cur_ref,)).fetchone()
         cur_sql_cat = (cur_sql_row[0] if cur_sql_row else "") or cit.get("category") or ""
+        cur_canon_cat = hrr.citation_category_for_ref(cur_ref, cur_sql_cat) if cur_ref else str(cit.get("category") or "")
+        seg_raw = seg_raw_by_idx.get(int(cit.get("seg_index") or 0), "")
+        cur_auth_score, _ = (
+            score_work_authority_for_candidate(
+                cit,
+                seg_raw,
+                sefaria_ref=cur_ref,
+                category=cur_canon_cat,
+                sql_category=cur_sql_cat,
+                lexical_fidelity=max(cur_ov, 0.85),
+            )
+            if seg_raw
+            else (1.0, [])
+        )
 
         rare_probes = [p for _, p in missing_rare]
         cands_seen: dict[str, tuple[str, str, str, str, str]] = {}
@@ -1276,8 +1298,21 @@ def repair_wrong_witness_citations(
             if hrr.is_non_classical_ref(fsr):
                 continue
             cand_cat = hrr.citation_category_for_ref(fsr, fcat_raw)
+            if cur_canon_cat == "zohar_kabbalah" and cand_cat != "zohar_kabbalah":
+                continue
             if not is_chronologically_eligible_upgrade(cur_ref, cur_sql_cat, fsr, fcat_raw or cand_cat):
                 continue
+            if seg_raw:
+                cand_auth_score, _ = score_work_authority_for_candidate(
+                    cit,
+                    seg_raw,
+                    sefaria_ref=fsr,
+                    category=cand_cat,
+                    sql_category=fcat_raw or cand_cat,
+                    lexical_fidelity=1.0,
+                )
+                if cand_auth_score + 1e-6 < cur_auth_score or (cur_auth_score >= 0.85 and cand_auth_score < 0.85):
+                    continue
             cand_stems = _stem_set_for_text(ftext)
             if not any(_word_matches_stems(qw, cand_stems) for qw, _ in missing_rare):
                 continue
@@ -1531,6 +1566,11 @@ def canonicalize_zohar_and_repeated_quotes(
     cits = doc.get("citations") or []
     if not cits:
         return False
+    seg_raw_by_idx: dict[int, str] = {
+        int(s["seg_index"]): str(s.get("source_raw") or "")
+        for s in (doc.get("segments") or [])
+        if s.get("seg_index") is not None
+    }
     changed = False
 
     def _content_words(txt: str) -> list[str]:
@@ -1580,6 +1620,21 @@ def canonicalize_zohar_and_repeated_quotes(
                 continue
             peer_ov = czm.asymmetric_word_overlap(ex, peer_full)
             if peer_ov > cur_ov + 0.15 or (is_coarse_zohar and peer_ov >= 0.45):
+                if not is_coarse_zohar:
+                    cur_cat_c = str(cit.get("category") or "")
+                    peer_cat_c = str(peer.get("category") or "")
+                    if not is_chronologically_eligible_upgrade(sref, cur_cat_c, pref, peer_cat_c):
+                        continue
+                    seg_raw_c = seg_raw_by_idx.get(int(cit.get("seg_index") or 0), "")
+                    if seg_raw_c:
+                        cur_a, _ = score_work_authority_for_candidate(
+                            cit, seg_raw_c, sefaria_ref=sref, category=cur_cat_c, lexical_fidelity=max(cur_ov, 0.85)
+                        )
+                        peer_a, _ = score_work_authority_for_candidate(
+                            cit, seg_raw_c, sefaria_ref=pref, category=peer_cat_c, lexical_fidelity=max(peer_ov, 0.85)
+                        )
+                        if peer_a + 1e-6 < cur_a:
+                            continue
                 new_ref = pref
                 new_url = peer.get("sefaria_url") or ""
                 new_disp = peer.get("display_ref_he") or ""

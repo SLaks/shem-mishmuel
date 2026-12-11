@@ -169,7 +169,7 @@ Non-`assert` verification gates (enforced even under `python -O`):
 ## `smlib/citation_scorer.py` (Multi-Dimensional Citation Accuracy Scoring)
 
 - `SCORER_VERSION`, `DIMENSIONS`, `ScoringWeights`, `AccuracyThresholds`, `DEFAULT_WEIGHTS`, `DEFAULT_THRESHOLDS`, `CitationCorpusContext` (`.from_sqlite(...)`, `.fetch_ref(...)`, `.idf(...)`).
-- `score_citation(...)`, `score_maamar_citations(...)`, `should_auto_accept(cit, score_obj, ...)`, `audit_segment_completeness(doc)`, `find_cross_maamar_witness_upgrades(docs, ctx)`, `build_remediation_queue(docs, ctx, ...)`.
+- `score_citation(...)`, `score_maamar_citations(...)`, `score_work_authority_for_candidate(...)`, `should_auto_accept(cit, score_obj, ...)`, `audit_segment_completeness(doc)`, `find_cross_maamar_witness_upgrades(docs, ctx)`, `build_remediation_queue(docs, ctx, ...)`.
 
 ---
 
