@@ -21,10 +21,12 @@ All pipeline and maintenance scripts under `scripts/` and `.agents/skills/shem-m
      - Store systemic nikud collocation guardrails as consonant-locked declarative entries in `local_db/rabbinic_nikud_rules.json` (never growing imperative `if`-chains in Python), mine recurring unambiguous quotes automatically via `smlib.corpus_quote_memory`, and feed every pipeline's outcomes (including `nikud` bigram promotion and `core_citation` witness upgrades) back into `AdaptiveLearningStore` (`local_db/pipeline_learning.json`).
    - **Catalog, Batching & Commits (`smlib.catalog`, `smlib.batching`, `smlib.corpus_commit`, `smlib.adaptive_learning`)**: Import canonical taxonomy/metadata from `smlib.catalog` and `hebrew_ref_data.py` (via `hebrew_ref_resolver`), pack subagent batches with `pack_batches` (`hard_cap_bytes <= 46_080` so `read_file` never paginates; pass `item_counter` for nested passage envelopes), derive seeds with `derive_run_seed`, write corpus updates atomically via `commit_corpus_files` / `rebuild_and_commit_corpus_indexes` (`shards -> indexes -> manifest` plus automatic `corpus_quote_memory.json` refresh), and record post-Canary self-healing feedback strictly via `smlib.adaptive_learning.AdaptiveLearningStore` with explicit `learning_path` / `shards_override` test isolation.
 
-2. **Safe Caching Contracts (Never Poison Local Caches)**
+2. **Safe Caching Contracts & Test Cache Isolation (Never Poison or Clobber Local Caches)**
    - **Never negative-cache transient failures**: Only cache HTTP `404`/`400`/`410`, explicit Sefaria/MediaWiki error/missing markers, or complete multi-part responses. Transient HTTP `429`/`5xx`, timeouts, `status == 0`, or omitted MediaWiki `revisions` must leave cache untouched.
    - **Verify completeness on multi-chapter fetches**: Multi-chapter works (e.g., Tanach books in `scripts/fetch_tanach_and_refs.py`) must verify every expected chapter before writing or trusting cache on read (`incomplete_tanach_book`).
    - **No default corrupt fallback values**: Do not invent synthetic defaults (`citation_completeness_96`, partial dummy URLs) when source metadata is missing.
+   - **Never overwrite tracked production caches from non-default/test DBs**: When a loader/context (e.g., `CitationCorpusContext.from_sqlite`) takes a `sqlite_path`, skip reading or writing `DEFAULT_IDF_CACHE_PATH` (`local_db/sefaria_idf_stats.json`) whenever `Path(sqlite_path).resolve() != DEFAULT_SQLITE_PATH.resolve()` unless `idf_cache_path` was explicitly provided. Running tests must leave `git status` completely clean.
+   - **Never bind patchable module paths as eager default arguments**: Avoid `def __init__(self, db_path: Path = DB_PATH)` on classes/functions whose module globals tests override via `mock.patch.object(..., "DB_PATH", ...)`. Use `db_path: Path | None = None` and resolve `DB_PATH` at call time, and pass `db_path=SQLITE_PATH` explicitly when calling across modules so Linux CI (where `local_db/sefaria.sqlite` is absent) never falls through to a missing production DB.
 
 3. **Optimize-Safe (`python -O`) Verification Gates & Strict Validation**
    - **Never use raw `assert` in production scripts**: `python -O` strips all `assert` statements (enforced by Ruff `S101` and AST guard tests). Always call `smlib.blind.gate(...)` or `smlib.blind.enforce_canary_gate(..., min_decoys=...)`, which log to `pipeline_issues.jsonl` and raise `GateError`.
@@ -40,9 +42,10 @@ All pipeline and maintenance scripts under `scripts/` and `.agents/skills/shem-m
    - Place all Python unit/regression/property tests in `tests/python/` and keep them offline and independent of real `data/`, `local_db/sefaria.sqlite`, and `local_db/logs/pipeline_issues.jsonl` (`tests/python/conftest.py` and `tests/python/__init__.py` isolate `SM_ISSUES_LOG_PATH` automatically; use `tempfile.TemporaryDirectory` / `tmp_path` + `unittest.mock`).
    - Validate test shard/graph fixtures against real schemas in `schema/*.schema.json` using `validate_data.validate_against_schema` and preserve permanent AST/schema guards in `tests/python/test_watchdog_and_codebase_guards.py` and `hypothesis` invariants in `tests/python/test_property_invariants.py`.
    - Keep inline script `--self-test` entrypoints `-O`-safe and runnable via `tests/python/test_selftests_bridge.py`.
-   - Before every Python/docs commit, run the full Astral + test verification suite inside `uv` and confirm zero errors or failures:
+   - Before every Python/docs commit, run the full Astral + test verification suite inside `uv` and confirm zero errors or failures (formatting included, matching `.github/workflows/python-tests.yml`):
      ```powershell
      uv sync --locked
+     uv run ruff format --check
      uv run ruff check
      uv run ty check
      uv run pytest -n auto
