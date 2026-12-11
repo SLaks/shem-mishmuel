@@ -3,7 +3,18 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   server: {
-    watch: { ignored: ["**/local_db/**"] },
+    watch: {
+      ignored: [
+        "**/local_db/**",
+        "**/.venv/**",
+        "**/.mypy_cache/**",
+        "**/.ruff_cache/**",
+        "**/.pytest_cache/**",
+        "**/.hypothesis/**",
+        "**/playwright-report/**",
+        "**/test-results/**",
+      ],
+    },
   },
   optimizeDeps: {
     entries: ["index.html"],
