@@ -554,11 +554,16 @@ def scan_fts_candidates_in_segment(
     tokens: list[dict[str, Any]],
     *,
     max_segment_seconds: float | None = 12.0,
+    fts_cache: dict[str, list[tuple[str, str, str, str]]] | None = None,
+    near_distance: int = 12,
 ) -> list[dict[str, Any]]:
     """
     Deterministically scan each zone with 4-word FTS5 queries against `local_db/sefaria.sqlite`
     (containing full 39-book Tanach + Bavli + Midrash + Zohar + Rishonim), returning
     merged word-span candidates `w: [start_w, end_w]`.
+
+    If `fts_cache` is passed across segments, callers must scope it to a single read-only
+    SQLite connection/snapshot so cached FTS results remain consistent.
     """
     wd = ProgressWatchdog(
         "scan_fts_segment",
@@ -590,7 +595,10 @@ def scan_fts_candidates_in_segment(
         LIMIT 16
         """
     )
-    fts_cache: dict[str, list[tuple[str, str, str, str]]] = {}
+    if fts_cache is None:
+        fts_cache = {}
+    elif len(fts_cache) > 50_000:
+        fts_cache.clear()
 
     for z in zones:
         if wd.check_item_deadline():
@@ -614,16 +622,21 @@ def scan_fts_candidates_in_segment(
                 continue
 
             fts_terms = sig_words[:4] if len(sig_words) >= 3 else q_words[:4]
-            fts_q = " ".join(f'"{w}"' for w in fts_terms)
+            quoted_terms = " ".join(f'"{w}"' for w in fts_terms)
+            fts_q = (
+                f"NEAR({quoted_terms}, {int(near_distance)})"
+                if near_distance > 0 and len(fts_terms) >= 2
+                else quoted_terms
+            )
             rows = fts_cache.get(fts_q)
             if rows is None:
                 try:
                     rows = conn.execute(fts_sql, (fts_q,)).fetchall()
+                    fts_cache[fts_q] = rows
                 except sqlite3.Error as e:
-                    # Malformed FTS5 MATCH expression or missing index: treat as "no hits", but log it.
+                    # Malformed FTS5 MATCH expression or transient error: treat as "no hits" without poisoning cache.
                     log.debug("FTS query failed (%s) for %r", e, fts_q)
                     rows = []
-                fts_cache[fts_q] = rows
 
             if not rows:
                 continue

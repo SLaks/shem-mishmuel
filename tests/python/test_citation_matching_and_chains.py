@@ -9,6 +9,7 @@ from __future__ import annotations
 import copy
 import sqlite3
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from typing import Any
@@ -20,6 +21,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 import citation_chain_builder as ccb  # noqa: E402
 import citation_zone_matcher as czm  # noqa: E402
+from smlib import io as smio  # noqa: E402
 
 
 class TestCitationZoneMatcher(unittest.TestCase):
@@ -159,6 +161,93 @@ class TestCitationZoneMatcher(unittest.TestCase):
         refs = {h["sefaria_ref"] for h in hits}
         self.assertIn("Bereshit Rabbah 45:4", refs)
         self.assertNotIn("Shem MiShmuel, Miketz 1:2", refs)
+
+    def test_scan_fts_candidates_near_rejects_distant_noise_and_reuses_cache(self) -> None:
+        raw = 'במדרש כי הקב"ה מתאוה לתפלתן של צדיקים וממתין להם.'
+        toks = czm.tokenize_raw(raw)
+        zones = czm.partition_citation_zones(raw, toks)
+
+        conn = sqlite3.connect(":memory:")
+        conn.execute(
+            "CREATE TABLE segments (sefaria_ref TEXT, he_ref TEXT, category TEXT, he_text TEXT, word_count INTEGER)"
+        )
+        conn.execute("CREATE VIRTUAL TABLE segments_fts USING fts5(sefaria_ref, he_consonants)")
+        filler = " ".join(["דבר"] * 40)
+        distant_txt = f"הקדוש ברוך הוא {filler} מתאוה {filler} לתפלתן של צדיקים"
+        prox_txt = "הקדוש ברוך הוא מתאוה לתפלתן של צדיקים"
+        conn.execute(
+            "INSERT INTO segments VALUES (?, ?, ?, ?, ?)",
+            ("Bereshit Rabbah 99:1", "בראשית רבה צ״ט:א׳", "midrash_aggadah", distant_txt, 90),
+        )
+        conn.execute("INSERT INTO segments_fts VALUES (?, ?)", ("Bereshit Rabbah 99:1", czm.norm_cons(distant_txt)))
+        conn.execute(
+            "INSERT INTO segments VALUES (?, ?, ?, ?, ?)",
+            ("Bereshit Rabbah 45:4", "בראשית רבה מ״ה:ד׳", "midrash_aggadah", prox_txt, 8),
+        )
+        conn.execute("INSERT INTO segments_fts VALUES (?, ?)", ("Bereshit Rabbah 45:4", czm.norm_cons(prox_txt)))
+
+        shared_cache: dict[str, list[tuple[str, str, str, str]]] = {}
+        hits = czm.scan_fts_candidates_in_segment(conn, raw, zones, toks, fts_cache=shared_cache)
+        conn.close()
+        refs = {h["sefaria_ref"] for h in hits}
+        self.assertIn("Bereshit Rabbah 45:4", refs)
+        self.assertNotIn("Bereshit Rabbah 99:1", refs)
+        self.assertTrue(any(k.startswith("NEAR(") for k in shared_cache), f"Expected NEAR queries in {shared_cache}")
+
+    def test_asymmetric_word_overlap_cached_views_consistency(self) -> None:
+        target = "קודשא בריך הוא אסתכל באורייתא וברא עלמא"
+        target_he = "הקדוש ברוך הוא הסתכל בתורה וברא עולם"
+        s1_vals = [czm.asymmetric_word_overlap('קוב"ה אסתכל באורייתא', target) for _ in range(3)]
+        s2_vals = [czm.asymmetric_word_overlap("הקדוש ברוך הוא הסתכל בתורה", target_he) for _ in range(3)]
+        s3_vals = [czm.asymmetric_word_overlap("הקדוש ברוך הוא הסתכל בתורה", target) for _ in range(3)]
+        s4_vals = [czm.asymmetric_word_overlap("מילה זרה לחלוטין שאין לה שייכות", target) for _ in range(3)]
+        self.assertEqual(len(set(s1_vals)), 1)
+        self.assertEqual(len(set(s2_vals)), 1)
+        self.assertEqual(len(set(s3_vals)), 1)
+        self.assertGreaterEqual(s1_vals[0], 0.85)
+        self.assertGreaterEqual(s2_vals[0], 0.85)
+        self.assertGreater(s3_vals[0], 0.50)
+        self.assertEqual(s4_vals, [0.0, 0.0, 0.0])
+
+    def test_ensure_sefaria_indexes_and_open_sqlite_pragmas(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            dbp = Path(tmp) / "idx_test.sqlite"
+            with smio.open_sqlite(dbp, cache_kb=8192) as con:
+                self.assertEqual(con.execute("PRAGMA cache_size").fetchone(), (-8192,))
+                con.executescript(
+                    """
+                    CREATE TABLE segments (
+                        sefaria_ref TEXT PRIMARY KEY,
+                        category TEXT,
+                        intellectual_stream TEXT,
+                        word_count INTEGER
+                    );
+                    CREATE TABLE cocitations (
+                        anchor_ref TEXT NOT NULL,
+                        target_ref TEXT NOT NULL,
+                        category TEXT NOT NULL,
+                        PRIMARY KEY (anchor_ref, target_ref)
+                    );
+                    """
+                )
+                created = smio.ensure_sefaria_indexes(con)
+                self.assertIn("idx_segments_category_wc", created)
+                self.assertIn("idx_segments_stream_wc", created)
+                self.assertIn("idx_segments_ref_nocase", created)
+                self.assertIn("idx_cocite_target", created)
+                self.assertIn("idx_cocite_anchor_cat", created)
+                # Absent optional tables (external_segments, passage_embeddings) are safely skipped
+                self.assertNotIn("idx_ext_segments_wc", created)
+                self.assertNotIn("idx_emb_ref_key", created)
+                # Idempotent second call creates nothing
+                self.assertEqual(smio.ensure_sefaria_indexes(con), [])
+                plan = con.execute(
+                    "EXPLAIN QUERY PLAN SELECT * FROM segments WHERE sefaria_ref LIKE 'Rashi on Genesis%'"
+                ).fetchall()
+                self.assertTrue(any("idx_segments_ref_nocase" in str(row) for row in plan), f"Plan: {plan}")
+
+            with smio.open_sqlite(dbp, readonly=True, cache_kb=4096) as ro:
+                self.assertEqual(ro.execute("PRAGMA cache_size").fetchone(), (-4096,))
 
 
 class TestCitationChainBuilder(unittest.TestCase):

@@ -21,7 +21,8 @@ Crash-safe, fast-serialized JSON, SQLite lifecycle, and Windows lock-tolerant fi
 - `safe_slug(text: str, max_len: int = 80) -> str` and `hashed_slug(text: str, *, max_len: int = 80, empty_prefix: str = "") -> str`: canonical filename sluggers (preserving deterministic SHA-1 cache-key suffixes when `hashed_slug` is used).
 - `file_lock(path, *, timeout_s=30.0, stale_after_s=120.0)`: cross-platform advisory lockfile context manager for shared JSON stores.
 - `get_sqlite_corpus_epoch(db_or_conn) -> int` and `bump_sqlite_corpus_epoch(conn) -> int`: monotonic SQLite `corpus_meta` epoch counter shared by SQLite mutators and downstream epoch-keyed caches.
-- `open_sqlite(path, *, timeout=30.0, busy_timeout_ms=5000, readonly=False) -> Generator[sqlite3.Connection, None, None]`: context manager that configures `PRAGMA busy_timeout`, supports read-only URI opens (`?mode=ro`), and always closes connections in `finally` (unlike `with sqlite3.connect(...)`, which only commits/rolls back).
+- `open_sqlite(path, *, timeout=30.0, busy_timeout_ms=5000, readonly=False, cache_kb=65536) -> Generator[sqlite3.Connection, None, None]`: context manager that configures `PRAGMA busy_timeout`, `PRAGMA cache_size` / `PRAGMA temp_store = MEMORY`, supports read-only URI opens (`?mode=ro`), and always closes connections in `finally` (unlike `with sqlite3.connect(...)`, which only commits/rolls back).
+- `ensure_sefaria_indexes(conn: sqlite3.Connection) -> list[str]`: idempotently creates missing query indexes (`idx_segments_category_wc`, `idx_segments_stream_wc`, `idx_segments_ref_nocase`, `idx_cocite_target`, `idx_cocite_anchor_cat`, `idx_ext_segments_wc`, `idx_emb_ref_key`), safely skipping absent tables/columns and returning newly created index names.
 
 ## `smlib.logging_utils`
 Structured logging and auditability:

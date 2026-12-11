@@ -56,7 +56,13 @@ from smlib.hebrew_text import (  # noqa: E402
     clean_he as _sm_clean_he,
     norm_search_consonants,
 )
-from smlib.io import atomic_write_json, atomic_write_text, bump_sqlite_corpus_epoch, open_sqlite  # noqa: E402
+from smlib.io import (  # noqa: E402
+    atomic_write_json,
+    atomic_write_text,
+    bump_sqlite_corpus_epoch,
+    ensure_sefaria_indexes,
+    open_sqlite,
+)
 from smlib.logging_utils import get_logger  # noqa: E402
 from smlib.sefaria_client import verify_title_match  # noqa: E402
 
@@ -920,6 +926,9 @@ def _index_all_with_con(con: sqlite3.Connection) -> None:
     if sm_added:
         bump_sqlite_corpus_epoch(con)
     con.commit()
+    created_idxs = ensure_sefaria_indexes(con)
+    if created_idxs:
+        safe_print(f"[indexes] Created SQLite indexes: {', '.join(created_idxs)}")
     ext_coc_stats = bec.build_all(con)
     safe_print(
         f"[external_cocitations] meta={ext_coc_stats['meta_rows']} "

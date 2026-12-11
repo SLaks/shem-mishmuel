@@ -7,9 +7,11 @@ constrained anchor span alignment, and embedding-profile-calibrated dense score 
 
 from __future__ import annotations
 
+import functools
 import re
+from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Any, Mapping
+from typing import Any
 
 from .hebrew_norm import (
     ARAMAIC_STOPWORDS_SKEL,
@@ -317,15 +319,21 @@ def extract_directional_claim_window(
     return deduped[:3]
 
 
-def _word_overlap_core(q_str: str, t_str: str, stop_words: frozenset[str] | set[str]) -> float:
+def _word_overlap_core(
+    q_str: str,
+    t_str: str,
+    stop_words: frozenset[str] | set[str],
+    *,
+    t_words: frozenset[str] | set[str] | None = None,
+) -> float:
     q_words = [w for w in q_str.split() if w]
-    t_words = set(t_str.split())
-    if not q_words or not t_words:
+    t_word_set = t_words if t_words is not None else set(t_str.split())
+    if not q_words or not t_word_set:
         return 0.0
     if len(q_words) < 3:
         if len(q_words) == 2 and " ".join(q_words) in t_str:
             return 0.92
-        if len(q_words) == 2 and all(w in t_words for w in q_words):
+        if len(q_words) == 2 and all(w in t_word_set for w in q_words):
             return 0.65
         return 0.0
     if " ".join(q_words) in t_str:
@@ -336,8 +344,35 @@ def _word_overlap_core(q_str: str, t_str: str, stop_words: frozenset[str] | set[
     content_q = [w for w in q_words if len(w) >= 2 and w not in stop_words]
     if not content_q:
         content_q = q_words
-    w_score = sum(1 for w in content_q if w in t_words) / len(content_q)
+    w_score = sum(1 for w in content_q if w in t_word_set) / len(content_q)
     return max(sh_score, 0.85 * w_score if sh_score > 0.25 else 0.7 * w_score)
+
+
+@functools.lru_cache(maxsize=1024)
+def _target_cons_view(canonical_he: str) -> tuple[str, frozenset[str]]:
+    t_cons = norm_search_text(canonical_he)
+    return t_cons, frozenset(t_cons.split())
+
+
+@functools.lru_cache(maxsize=1024)
+def _target_skel_view(canonical_he: str) -> tuple[str, frozenset[str]]:
+    t_cons, _ = _target_cons_view(canonical_he)
+    t_skel = skeleton_vav_yod(t_cons)
+    return t_skel, frozenset(t_skel.split())
+
+
+@functools.lru_cache(maxsize=1024)
+def _target_aram_view(canonical_he: str) -> tuple[str, frozenset[str]]:
+    t_exp = expand_search_abbreviations(canonical_he, include_aramaic=True)
+    t_aram = aramaic_skeleton(t_exp)
+    return t_aram, frozenset(t_aram.split())
+
+
+@functools.lru_cache(maxsize=1024)
+def _target_phonetic_view(canonical_he: str) -> tuple[str, frozenset[str]]:
+    t_skel, _ = _target_skel_view(canonical_he)
+    ph_t = _phonetic_norm(t_skel)
+    return ph_t, frozenset(ph_t.split())
 
 
 def asymmetric_word_overlap(
@@ -351,30 +386,40 @@ def asymmetric_word_overlap(
     """Compute high-coverage asymmetric word/shingle overlap across consonant, skeleton, Aramaic, and phonetic views."""
     if not quote_he or not canonical_he:
         return 0.0
+    t_cons, t_cons_words = _target_cons_view(canonical_he)
+    if not t_cons:
+        return 0.0
     q_exp = expand_quote_for_matching(quote_he)
-    t_exp = expand_search_abbreviations(canonical_he, include_aramaic=True)
     q_cons = norm_search_text(q_exp)
-    t_cons = norm_search_text(canonical_he)
-    if not q_cons or not t_cons:
+    if not q_cons:
         return 0.0
 
-    best = _word_overlap_core(q_cons, t_cons, STOPWORDS_HE)
-    q_skel = skeleton_vav_yod(q_cons)
-    t_skel = skeleton_vav_yod(t_cons)
-    best = max(best, config.skeleton_weight * _word_overlap_core(q_skel, t_skel, STOPWORDS_SKEL))
+    best = _word_overlap_core(q_cons, t_cons, STOPWORDS_HE, t_words=t_cons_words)
+    q_skel: str | None = None
+    if best < config.skeleton_weight:
+        q_skel = skeleton_vav_yod(q_cons)
+        t_skel, t_skel_words = _target_skel_view(canonical_he)
+        best = max(
+            best,
+            config.skeleton_weight * _word_overlap_core(q_skel, t_skel, STOPWORDS_SKEL, t_words=t_skel_words),
+        )
 
-    if use_aramaic:
+    if use_aramaic and best < config.aramaic_weight:
+        t_aram, t_aram_words = _target_aram_view(canonical_he)
         aram_sc = _word_overlap_core(
             aramaic_skeleton(q_exp),
-            aramaic_skeleton(t_exp),
+            t_aram,
             ARAMAIC_STOPWORDS_SKEL,
+            t_words=t_aram_words,
         )
         best = max(best, config.aramaic_weight * aram_sc)
 
-    if use_phonetic:
+    if use_phonetic and best < config.phonetic_weight:
+        if q_skel is None:
+            q_skel = skeleton_vav_yod(q_cons)
         ph_q = _phonetic_norm(q_skel)
-        ph_t = _phonetic_norm(t_skel)
-        ph_sc = _word_overlap_core(ph_q, ph_t, _PHONETIC_STOPWORDS_SKEL)
+        ph_t, ph_t_words = _target_phonetic_view(canonical_he)
+        ph_sc = _word_overlap_core(ph_q, ph_t, _PHONETIC_STOPWORDS_SKEL, t_words=ph_t_words)
         best = max(best, config.phonetic_weight * ph_sc)
 
     return round(min(1.0, best), 3)

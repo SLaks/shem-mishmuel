@@ -40,7 +40,13 @@ from smlib.batching import pack_batches  # noqa: E402
 from smlib.catalog import CHASSIDIC_MAHARAL_CATALOG, YEAR_MAP, era_for_year  # noqa: E402
 from smlib.hebrew_norm import STOPWORDS_HE, expand_divine_name, int_to_hebrew_gematria  # noqa: E402
 from smlib.hebrew_text import clean_html, norm_search_consonants  # noqa: E402
-from smlib.io import atomic_write_json, bump_sqlite_corpus_epoch, open_sqlite, safe_slug  # noqa: E402
+from smlib.io import (  # noqa: E402
+    atomic_write_json,
+    bump_sqlite_corpus_epoch,
+    ensure_sefaria_indexes,
+    open_sqlite,
+    safe_slug,
+)
 from smlib.logging_utils import SkipCounter, get_logger  # noqa: E402
 from smlib.watchdog import ProgressWatchdog  # noqa: E402
 
@@ -344,6 +350,9 @@ def ensure_sqlite_updated() -> None:
         if new_segs or new_edges:
             bump_sqlite_corpus_epoch(conn)
         conn.commit()
+        created_idxs = ensure_sefaria_indexes(conn)
+        if created_idxs:
+            LOGGER.info("Created SQLite indexes: %s", ", ".join(created_idxs))
     skips.log_summary()
     ftr.index_cached_tanach()
     ftr.index_cached_cited_refs()
@@ -564,6 +573,7 @@ def _build_packets_with_conn(conn: sqlite3.Connection, plan: dict[str, Any], run
             cocite_targets_by_anchor[aref].append(tref)
 
     full_packets: list[dict[str, Any]] = []
+    fts_scan_cache: dict[str, list[tuple[str, str, str, str]]] = {}
     split_units_path = run_dir / "split_units.json"
     split_units = (
         json.loads(split_units_path.read_text(encoding="utf-8")).get("units", []) if split_units_path.exists() else []
@@ -665,7 +675,7 @@ def _build_packets_with_conn(conn: sqlite3.Connection, plan: dict[str, Any], run
             s_idx = bseg["seg_index"]
             s_raw = bseg["source_raw"]
             toks_seg, zones_seg = _get_seg_analysis(s_idx)
-            for fh in czm.scan_fts_candidates_in_segment(conn, s_raw, zones_seg, toks_seg):
+            for fh in czm.scan_fts_candidates_in_segment(conn, s_raw, zones_seg, toks_seg, fts_cache=fts_scan_cache):
                 r_sref = fh["sefaria_ref"]
                 if (s_idx, r_sref) in seen_cit_refs or fh["overlap"] < 0.72:
                     continue

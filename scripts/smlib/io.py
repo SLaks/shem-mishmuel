@@ -34,6 +34,7 @@ __all__ = [
     "safe_slug",
     "hashed_slug",
     "open_sqlite",
+    "ensure_sefaria_indexes",
     "get_sqlite_corpus_epoch",
     "bump_sqlite_corpus_epoch",
 ]
@@ -204,6 +205,7 @@ def open_sqlite(
     timeout: float = 30.0,
     busy_timeout_ms: int = 5000,
     readonly: bool = False,
+    cache_kb: int = 65536,
 ) -> Generator[sqlite3.Connection, None, None]:
     """Open a SQLite connection and guarantee `.close()` on exit (unlike `with sqlite3.connect`)."""
     p = Path(path)
@@ -215,9 +217,84 @@ def open_sqlite(
     try:
         if busy_timeout_ms > 0:
             con.execute(f"PRAGMA busy_timeout = {int(busy_timeout_ms)}")
+        if cache_kb > 0 and str(path) != ":memory:":
+            con.execute(f"PRAGMA cache_size = -{int(cache_kb)}")
+            con.execute("PRAGMA temp_store = MEMORY")
         yield con
     finally:
         con.close()
+
+
+_SEFARIA_INDEX_SPECS: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
+    (
+        "idx_segments_category_wc",
+        "segments",
+        ("category", "word_count"),
+        "CREATE INDEX IF NOT EXISTS idx_segments_category_wc ON segments(category, word_count)",
+    ),
+    (
+        "idx_segments_stream_wc",
+        "segments",
+        ("intellectual_stream", "word_count"),
+        "CREATE INDEX IF NOT EXISTS idx_segments_stream_wc ON segments(intellectual_stream, word_count)",
+    ),
+    (
+        "idx_segments_ref_nocase",
+        "segments",
+        ("sefaria_ref",),
+        "CREATE INDEX IF NOT EXISTS idx_segments_ref_nocase ON segments(sefaria_ref COLLATE NOCASE)",
+    ),
+    (
+        "idx_cocite_target",
+        "cocitations",
+        ("target_ref",),
+        "CREATE INDEX IF NOT EXISTS idx_cocite_target ON cocitations(target_ref)",
+    ),
+    (
+        "idx_cocite_anchor_cat",
+        "cocitations",
+        ("anchor_ref", "category"),
+        "CREATE INDEX IF NOT EXISTS idx_cocite_anchor_cat ON cocitations(anchor_ref, category)",
+    ),
+    (
+        "idx_ext_segments_wc",
+        "external_segments",
+        ("word_count",),
+        "CREATE INDEX IF NOT EXISTS idx_ext_segments_wc ON external_segments(word_count)",
+    ),
+    (
+        "idx_emb_ref_key",
+        "passage_embeddings",
+        ("ref_key",),
+        "CREATE INDEX IF NOT EXISTS idx_emb_ref_key ON passage_embeddings(ref_key)",
+    ),
+)
+
+
+def ensure_sefaria_indexes(conn: sqlite3.Connection) -> list[str]:
+    """Idempotently create missing query indexes on `sefaria.sqlite`, skipping absent tables/columns.
+
+    Commits `conn` if one or more new indexes are created, so callers should commit or
+    avoid holding uncommitted write transactions when invoking this helper.
+    """
+    tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+    existing_idx = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='index'").fetchall()}
+    table_cols: dict[str, set[str]] = {}
+    created: list[str] = []
+    for idx_name, tbl_name, req_cols, ddl in _SEFARIA_INDEX_SPECS:
+        if idx_name in existing_idx or tbl_name not in tables:
+            continue
+        cols = table_cols.get(tbl_name)
+        if cols is None:
+            cols = {r[1] for r in conn.execute(f"PRAGMA table_info({tbl_name})").fetchall()}
+            table_cols[tbl_name] = cols
+        if not set(req_cols).issubset(cols):
+            continue
+        conn.execute(ddl)
+        created.append(idx_name)
+    if created:
+        conn.commit()
+    return created
 
 
 def get_sqlite_corpus_epoch(conn_or_path: sqlite3.Connection | str | os.PathLike[str]) -> int:
