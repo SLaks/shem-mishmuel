@@ -14,6 +14,7 @@ and `manifest.json` provenance summaries across:
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import urllib.parse
@@ -21,10 +22,18 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
+from smlib.io import atomic_write_json
+from smlib.logging_utils import get_logger
+
+log = get_logger("source_license_resolver")
+
 ROOT = Path(__file__).resolve().parent.parent
 LOCAL_DB = ROOT / "local_db"
 SEFARIA_RAW_DIR = LOCAL_DB / "sefaria_raw"
+_DEFAULT_SEFARIA_RAW_DIR = SEFARIA_RAW_DIR
 TANACH_DIR = SEFARIA_RAW_DIR / "tanach"
+_DEFAULT_TANACH_DIR = TANACH_DIR
+LICENSE_CACHE_PATH = LOCAL_DB / "license_index_cache.json"
 EXT_DIR = LOCAL_DB / "external_sources"
 DICTA_CATALOG_PATH = EXT_DIR / "catalogs" / "dicta_books.json"
 OTZARIA_DIR = EXT_DIR / "otzaria_texts"
@@ -229,9 +238,45 @@ class SourceLicenseResolver:
         self.dicta_by_slug: dict[str, dict[str, Any]] = {}
         self.otzaria_by_title: dict[str, dict[str, str]] = {}
         self._load_sefaria_raw()
+        self._sorted_books: list[str] = sorted(self.sef_by_book, key=len, reverse=True)
         self._load_external_catalogs()
 
+    @staticmethod
+    def _scandir_manifest_digest(dirs: tuple[Path, ...]) -> str:
+        entries: list[str] = []
+        for base in dirs:
+            if not base.exists():
+                continue
+            for p in sorted(base.rglob("*.json")):
+                try:
+                    st = p.stat()
+                    entries.append(f"{p.relative_to(base)}:{st.st_size}:{st.st_mtime_ns}")
+                except OSError:
+                    continue
+        return hashlib.sha256("\n".join(entries).encode("utf-8")).hexdigest()
+
     def _load_sefaria_raw(self) -> None:
+        use_default_cache = (
+            SEFARIA_RAW_DIR.resolve() == _DEFAULT_SEFARIA_RAW_DIR.resolve()
+            and TANACH_DIR.resolve() == _DEFAULT_TANACH_DIR.resolve()
+        )
+        manifest_digest = ""
+        if use_default_cache:
+            manifest_digest = self._scandir_manifest_digest((SEFARIA_RAW_DIR, TANACH_DIR))
+            if LICENSE_CACHE_PATH.exists():
+                try:
+                    cached = json.loads(LICENSE_CACHE_PATH.read_text(encoding="utf-8"))
+                    if (
+                        isinstance(cached, dict)
+                        and cached.get("schema_version") == 1
+                        and cached.get("manifest_digest") == manifest_digest
+                    ):
+                        self.sef_by_book.update(cached.get("sef_by_book") or {})
+                        self.sef_by_ref.update(cached.get("sef_by_ref") or {})
+                        return
+                except (OSError, json.JSONDecodeError, ValueError) as exc:
+                    log.debug("Failed reading %s (%s); rebuilding.", LICENSE_CACHE_PATH, exc)
+
         if TANACH_DIR.exists():
             for p in sorted(TANACH_DIR.glob("*.json")):
                 bk = p.stem.replace("_", " ").strip()
@@ -239,8 +284,8 @@ class SourceLicenseResolver:
                     data = json.loads(p.read_text(encoding="utf-8"))
                     if isinstance(data, dict) and data.get("book"):
                         bk = str(data["book"]).strip()
-                except Exception:
-                    pass
+                except (OSError, json.JSONDecodeError, ValueError) as exc:
+                    log.debug("Unreadable tanach metadata %s: %s", p, exc)
                 self.sef_by_book[bk] = dict(TANACH_MASORAH_META)
 
         if not SEFARIA_RAW_DIR.exists():
@@ -296,6 +341,21 @@ class SourceLicenseResolver:
                         and meta["source_license"] != "See Sefaria Source Edition"
                     ):
                         self.sef_by_book[b] = meta
+
+        if use_default_cache and manifest_digest:
+            try:
+                atomic_write_json(
+                    LICENSE_CACHE_PATH,
+                    {
+                        "schema_version": 1,
+                        "manifest_digest": manifest_digest,
+                        "sef_by_book": self.sef_by_book,
+                        "sef_by_ref": self.sef_by_ref,
+                    },
+                    indent=None,
+                )
+            except OSError as exc:
+                log.debug("Failed writing %s: %s", LICENSE_CACHE_PATH, exc)
 
     def _load_external_catalogs(self) -> None:
         if DICTA_CATALOG_PATH.exists():
@@ -377,9 +437,8 @@ class SourceLicenseResolver:
             if sref == alias or sref.startswith((alias + " ", alias + ",")):
                 search_refs.append(canon + sref[len(alias) :])
 
-        sorted_books = sorted(self.sef_by_book, key=len, reverse=True)
         for sr in search_refs:
-            for b in sorted_books:
+            for b in self._sorted_books:
                 if sr == b or sr.startswith((b + " ", b + ",")):
                     return dict(self.sef_by_book[b])
 
@@ -442,7 +501,7 @@ class SourceLicenseResolver:
             }
 
         if prov == "dicta_library":
-            raw_after = (sefaria_ref or "").split(":", 1)[-1].strip()
+            raw_after = re.sub(r"#\d+$", "", (sefaria_ref or "").split(":", 1)[-1].strip()).strip()
             raw_title = raw_after.split(",")[0].strip()
             meta = self.dicta_by_title.get(raw_title) or self.dicta_by_slug.get(raw_title)
             if not meta:

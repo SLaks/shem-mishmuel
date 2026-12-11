@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import difflib
+import hashlib
 import json
 import re
 import sqlite3
@@ -430,12 +431,23 @@ def cmd_fetch_dicta(limit: int = 0, refresh_morph: bool = False) -> int:
         cpath = CACHE_DIR / f"{doc['maamar_id']}.json"
         if not cpath.exists():
             todo.append((cpath, doc))
-        elif refresh_morph:
+        else:
             try:
                 old = json.loads(cpath.read_text(encoding="utf-8"))
-                if int(old.get("schema_version", 1)) < 2:
+                old_ver = int(old.get("schema_version", 1))
+                old_segs = old.get("segments") or {}
+                need_fetch = old_ver < 3 if refresh_morph else False
+                if not need_fetch:
+                    for seg in doc.get("segments") or []:
+                        skey = str(seg["seg_index"])
+                        seg_sha = hashlib.sha256((seg.get("source_raw") or "").encode("utf-8")).hexdigest()
+                        cseg = old_segs.get(skey)
+                        if not cseg or (cseg.get("seg_raw_sha256") and cseg.get("seg_raw_sha256") != seg_sha):
+                            need_fetch = True
+                            break
+                if need_fetch:
                     todo.append((cpath, doc))
-            except Exception:
+            except (OSError, json.JSONDecodeError, ValueError):
                 todo.append((cpath, doc))
 
     print(f"Dicta fetch: {len(shard_files)} shards total, {len(todo)} to fetch (refresh_morph={refresh_morph}).")
@@ -454,6 +466,7 @@ def cmd_fetch_dicta(limit: int = 0, refresh_morph: bool = False) -> int:
                 " ".join(k.get("question_he", "") for k in doc.get("mavo", {}).get("kushyos", [])),
             ]
         )
+        raw_by_idx = {int(s["seg_index"]): s.get("source_raw") or "" for s in doc["segments"]}
         for seg in doc["segments"]:
             sub_steps = " ".join(sb.get("step_he", "") for sb in (seg.get("editorial") or {}).get("sub_segments", []))
             gl_txt = " ".join(g.get("gloss_he", "") for g in seg.get("glosses_he", []))
@@ -496,22 +509,29 @@ def cmd_fetch_dicta(limit: int = 0, refresh_morph: bool = False) -> int:
                     seg_morph = chunk_morph[st_i:en_i]
                     seg_results[str(s_idx)] = {
                         "raw_toks": [r["raw_tok"] for r in recs],
+                        "seg_raw_sha256": hashlib.sha256(raw_by_idx.get(s_idx, "").encode("utf-8")).hexdigest(),
                         "opts": seg_opts,
                         "morph": seg_morph,
                     }
                     total_toks += len(seg_opts)
                 batch_mapped_ok = True
-            except Exception:
+            except Exception as exc:
+                log.debug("Dicta batch chunk fallback for %s: %s", mid, exc)
                 batch_mapped_ok = False
 
             if not batch_mapped_ok:
-                for s_idx, _htxt, recs in ch:
-                    d_res = post_dicta(endpoint, htxt, addmorph=True)
-                    opts, morph = map_dicta_to_records_with_morph(htxt, recs, d_res)
-                    seg_results[str(s_idx)] = {"raw_toks": [r["raw_tok"] for r in recs], "opts": opts, "morph": morph}
+                for s_idx, htxt_seg, recs in ch:
+                    d_res = post_dicta(endpoint, htxt_seg, addmorph=True)
+                    opts, morph = map_dicta_to_records_with_morph(htxt_seg, recs, d_res)
+                    seg_results[str(s_idx)] = {
+                        "raw_toks": [r["raw_tok"] for r in recs],
+                        "seg_raw_sha256": hashlib.sha256(raw_by_idx.get(s_idx, "").encode("utf-8")).hexdigest(),
+                        "opts": opts,
+                        "morph": morph,
+                    }
                     total_toks += len(opts)
 
-        atomic_write_json(cpath, {"maamar_id": mid, "schema_version": 2, "segments": seg_results}, indent=None)
+        atomic_write_json(cpath, {"maamar_id": mid, "schema_version": 3, "segments": seg_results}, indent=None)
         return mid, total_toks
 
     done_cnt = 0
@@ -989,8 +1009,7 @@ def apply_collocation_guardrails(
                         ani_sub = forb_win.get("if_animal_chosen_contains")
                         if ani_toks and (nbrs & ani_toks) and ani_sub and ani_sub in choices[i]:
                             layer_tags[i] = str(forb_win.get("animal_tag") or "colloc_chayos_animal")
-                        applied_rule = True
-                        break
+                        continue
                 pref = _rule_matches_token(rule, w, i, stripped, opts, choices[i])
                 if pref is None:
                     continue
@@ -1670,14 +1689,23 @@ def run_layers_1_to_3(
             tok_spans = [(m.start(), m.end(), m.group(0)) for m in re.finditer(r"\S+", raw)]
             raw_words = [t[2] for t in tok_spans]
             old_words = old_nk.split()
+            seg_sha = hashlib.sha256(raw.encode("utf-8")).hexdigest()
             c_seg = cache[str(s_idx)]
+            cached_sha = c_seg.get("seg_raw_sha256")
             gate(
-                c_seg["raw_toks"] == raw_words,
+                c_seg["raw_toks"] == raw_words and (not cached_sha or cached_sha == seg_sha),
                 "repair_nikud_and_homographs",
                 "cache_token_mismatch",
-                f"Token mismatch in cache {mid}:{s_idx}",
+                f"Token or hash mismatch in cache {mid}:{s_idx}",
             )
-            all_opts: list[list[str]] = c_seg["opts"]
+            all_opts: list[list[str]] = [
+                [
+                    o
+                    for o in (opts_i or ())
+                    if strip_diacritics(o).strip(na.PUNCT_TRIM) == strip_diacritics(raw_words[t_i]).strip(na.PUNCT_TRIM)
+                ]
+                for t_i, opts_i in enumerate(c_seg["opts"])
+            ]
             all_morphs: list[list[dict[str, str]]] = c_seg.get("morph") or [[] for _ in raw_words]
 
             choices: list[str] = []
@@ -1842,7 +1870,7 @@ def cmd_prepare_homograph_batches(run_dir: Path | None = None) -> int:
                         }
                         seen_oov_ctx[key] = entry
                         oov_items.append(entry)
-                elif tag == "dicta_ktm":
+                elif tag in ("dicta_ktm", "colloc_learned_bigram"):
                     morph_l = all_morphs[idx] if idx < len(all_morphs) else []
                     rule_tag, cand_opts = classify_morph_clash(
                         rtok, choices[idx], all_opts[idx], morph_l, stripped, idx, layer_tags

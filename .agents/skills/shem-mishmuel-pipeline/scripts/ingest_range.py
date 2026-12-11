@@ -108,10 +108,17 @@ def http_get_json(url: str, retries: int = 3) -> Any:
     return res.data
 
 
+_OVERRIDES_CACHE: dict[str, dict[str, str]] = {}
+
+
 def vocalize_segment(seg_raw: str, retries: int = 3) -> tuple[str, bool]:
     if not seg_raw.strip():
         return (seg_raw, True)
-    overrides = na.load_overrides(ROOT / "local_db" / "rabbinic_nikud_overrides.json")
+    ov_path = ROOT / "local_db" / "rabbinic_nikud_overrides.json"
+    ov_key = str(ov_path)
+    if ov_key not in _OVERRIDES_CACHE:
+        _OVERRIDES_CACHE[ov_key] = na.load_overrides(ov_path)
+    overrides = _OVERRIDES_CACHE[ov_key]
     hinted_text, recs = na.prepare_dicta_hint(seg_raw)
 
     body = {
@@ -170,11 +177,12 @@ def ingest_node(target: dict[str, Any]) -> dict[str, int]:
     enc_ref = urllib.parse.quote(book_ref)
 
     text_cache = RAW_DIR / f"shem_mishmuel_{sec_slug}_text.json"
-    if not text_cache.exists():
+    data = json.loads(text_cache.read_text(encoding="utf-8")) if text_cache.exists() else None
+    if not isinstance(data, dict) or data.get("error") or not data.get("he"):
         data = http_get_json(f"{SEFARIA_API}/texts/{enc_ref}?context=0&pad=0")
+        if not isinstance(data, dict) or data.get("error") or not data.get("he"):
+            raise RuntimeError(f"Sefaria text error for {book_ref}: {data}")
         atomic_write_json(text_cache, data)
-    else:
-        data = json.loads(text_cache.read_text(encoding="utf-8"))
 
     raw_he: list[Any] = data.get("he") or []
     he_chapters: list[list[str]] = [raw_he] if raw_he and isinstance(raw_he[0], str) else raw_he
@@ -187,6 +195,8 @@ def ingest_node(target: dict[str, Any]) -> dict[str, int]:
     fetched_links = 0
     if not links_cache.exists():
         l_data = http_get_json(f"{SEFARIA_API}/links/{enc_ref}?with_text=1")
+        if isinstance(l_data, dict) and l_data.get("error"):
+            raise RuntimeError(f"Sefaria links error for {book_ref}: {l_data}")
         all_links = l_data if isinstance(l_data, list) else []
         atomic_write_json(links_cache, all_links)
         fetched_links = 1
@@ -203,7 +213,7 @@ def ingest_node(target: dict[str, Any]) -> dict[str, int]:
 
     for lk in all_links:
         aref_sm = lk.get("anchorRef") or ""
-        m_ch = re.search(r"\s(\d+)(?::\d+)?$", aref_sm)
+        m_ch = re.search(r"\s(\d+)(?::\d+(?:-\d+)?)?$", aref_sm)
         ch_of_link = int(m_ch.group(1)) if m_ch else 1
         if ch_start <= ch_of_link <= ch_end:
             cat = lk.get("category", "")
@@ -310,6 +320,8 @@ def main() -> int:
     for t in plan["targets"]:
         stats = ingest_node(t)
         print(f"[{t['sefaria_book_ref']}] {stats}")
+    SKIPS.flush()
+    SKIPS.log_summary()
     return 0
 
 

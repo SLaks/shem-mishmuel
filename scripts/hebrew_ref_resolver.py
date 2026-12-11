@@ -23,6 +23,7 @@ import json
 import re
 import sqlite3
 import sys
+import threading
 from pathlib import Path
 from typing import Any, NamedTuple
 
@@ -320,17 +321,26 @@ def _load_sqlite_he_refs() -> int:
     return n
 
 
+_CACHE_LOCK = threading.RLock()
+
+
 def _load_local_cache(force: bool = False) -> None:
     """Lazy-load exact Sefaria Hebrew refs and index schema hierarchies from local cache.
 
     `_CACHE_LOADED` is set only after the load completes (recoverable per-source errors are logged
     and recorded in `pipeline_issues.jsonl`; an unexpected exception leaves it False so the next
     call retries instead of serving a half-built cache). Globs are sorted so `setdefault` winners
-    are deterministic across filesystems. `force=True` reloads on top of existing entries.
+    are deterministic across filesystems. `force=True` clears prior cached maps and reloads atomically.
     """
     global _CACHE_LOADED, _SORTED_PREFIX_HE_KEYS
-    if _CACHE_LOADED and not force:
-        return
+    with _CACHE_LOCK:
+        if _CACHE_LOADED and not force:
+            return
+        if force:
+            _EXACT_HE_REFS.clear()
+            _PREFIX_HE_MAP.clear()
+            _SORTED_PREFIX_HE_KEYS = ()
+            _CACHE_LOADED = False
 
     skips = SkipCounter("hebrew_ref_resolver_cache", logger=LOG)
     stats: dict[str, Any] = {"sqlite_rows": 0, "index_files": 0, "text_files": 0, "link_files": 0}

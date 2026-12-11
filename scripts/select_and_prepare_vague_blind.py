@@ -322,10 +322,13 @@ def cmd_prepare_author_batches(
         grp_key = mid_key or vid
         items_by_group.setdefault(grp_key, []).append(it)
 
+    stale_reg_hits = authored_dir / "vauthored_registry_hits.json"
     if registry_auto_rows:
         authored_dir.mkdir(parents=True, exist_ok=True)
-        atomic_write_json(authored_dir / "vauthored_registry_hits.json", registry_auto_rows, indent=2)
+        atomic_write_json(stale_reg_hits, registry_auto_rows, indent=2)
         print(f"  Auto-authored {len(registry_auto_rows)} item(s) from collective_motif_registry.json (0 tokens).")
+    elif stale_reg_hits.exists():
+        stale_reg_hits.unlink()
 
     compact_items: list[dict[str, Any]] = []
     for grp_items in items_by_group.values():
@@ -431,9 +434,19 @@ def cmd_prepare_author_batches(
     return 0
 
 
+_SHARD_PATH_INDEX: dict[str, Path] = {}
+
+
 def shard_ref_lookup(maamar_id: str, seg_index: int, shard_cache: dict[str, dict[str, Any]]) -> tuple[str, str]:
     if maamar_id not in shard_cache:
-        sp = next(MAAMAR_DIR.rglob(f"{maamar_id}.json"))
+        sp = _SHARD_PATH_INDEX.get(maamar_id)
+        if sp is None or not sp.exists():
+            _SHARD_PATH_INDEX.clear()
+            for p in MAAMAR_DIR.rglob("*.json"):
+                _SHARD_PATH_INDEX[p.stem] = p
+            sp = _SHARD_PATH_INDEX.get(maamar_id)
+        if sp is None:
+            sp = next(MAAMAR_DIR.rglob(f"{maamar_id}.json"))
         shard_cache[maamar_id] = json.loads(sp.read_text(encoding="utf-8"))
     doc = shard_cache[maamar_id]
     for s in doc["segments"]:
@@ -604,17 +617,28 @@ def cmd_build_blind_batches(run_dir: Path | None = None) -> int:
 
         # Build >= 12% of total items as topical negative Canary Decoys sampled across all classical DB categories
         n_canaries = max(4, math.ceil(0.15 * len(real_entries))) if real_entries else 0
-        canary_pool = cur.execute(
-            """
-            SELECT sefaria_ref, he_text FROM segments
-            WHERE sefaria_ref NOT LIKE 'Shem MiShmuel%'
-              AND sefaria_ref NOT LIKE 'External:%'
-              AND category IN ('tanach', 'bavli', 'midrash_aggadah', 'rishonim', 'zohar_kabbalah', 'maharal', 'chassidus_acharonim')
-              AND word_count BETWEEN 25 AND 120
-            ORDER BY sefaria_ref
-            LIMIT 2500
-            """
-        ).fetchall()
+        canary_pool: list[tuple[str, str]] = []
+        for c_cat in (
+            "tanach",
+            "bavli",
+            "midrash_aggadah",
+            "rishonim",
+            "zohar_kabbalah",
+            "maharal",
+            "chassidus_acharonim",
+        ):
+            cat_rows = cur.execute(
+                """
+                SELECT sefaria_ref, he_text FROM segments
+                WHERE sefaria_ref NOT LIKE 'Shem MiShmuel%'
+                  AND sefaria_ref NOT LIKE 'External:%'
+                  AND category = ?
+                  AND word_count BETWEEN 25 AND 120
+                LIMIT 400
+                """,
+                (c_cat,),
+            ).fetchall()
+            canary_pool.extend(cat_rows)
 
     rng = random.Random(derive_run_seed(run_dir.name if run_dir else "default", "vague_blind"))
     shuffled_cands = list(canary_pool)

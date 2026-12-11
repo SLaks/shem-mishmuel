@@ -15,6 +15,7 @@ import os
 import sqlite3
 import tempfile
 import time
+import re
 from pathlib import Path
 from typing import Any
 
@@ -28,8 +29,60 @@ __all__ = [
     "atomic_write_text",
     "atomic_write_json",
     "fast_loads",
+    "file_lock",
+    "safe_slug",
     "open_sqlite",
+    "get_sqlite_corpus_epoch",
+    "bump_sqlite_corpus_epoch",
 ]
+
+
+def safe_slug(text: str, max_len: int = 80) -> str:
+    """Convert any ref or identifier into a portable ASCII/underscore slug cleanly."""
+    slug = re.sub(r"[^a-zA-Z0-9_.-]+", "_", (text or "").strip()).strip("_.-").lower()
+    if max_len > 0 and len(slug) > max_len:
+        slug = slug[:max_len].rstrip("_.-")
+    return slug or "item"
+
+
+@contextmanager
+def file_lock(
+    path: str | os.PathLike[str], *, timeout_s: float = 30.0, stale_after_s: float = 120.0
+) -> Generator[None, None, None]:
+    """Cross-platform advisory lockfile using exclusive `O_CREAT | O_EXCL` creation."""
+    target = Path(path)
+    lock_p = target.parent / f".{target.name}.lock"
+    lock_p.parent.mkdir(parents=True, exist_ok=True)
+    deadline = time.monotonic() + max(0.5, float(timeout_s))
+    acquired = False
+    try:
+        while True:
+            try:
+                fd = os.open(str(lock_p), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                try:
+                    os.write(fd, f"{os.getpid()}\n".encode("ascii"))
+                finally:
+                    os.close(fd)
+                acquired = True
+                break
+            except FileExistsError:
+                try:
+                    age = time.time() - lock_p.stat().st_mtime
+                    if age > stale_after_s:
+                        lock_p.unlink(missing_ok=True)
+                        continue
+                except OSError:
+                    pass
+                if time.monotonic() >= deadline:
+                    raise TimeoutError(f"Timed out waiting for lock {lock_p}") from None
+                time.sleep(0.05)
+        yield
+    finally:
+        if acquired:
+            try:
+                lock_p.unlink(missing_ok=True)
+            except OSError:
+                pass
 
 
 def atomic_replace_file(
@@ -152,3 +205,37 @@ def open_sqlite(
         yield con
     finally:
         con.close()
+
+
+def get_sqlite_corpus_epoch(conn_or_path: sqlite3.Connection | str | os.PathLike[str]) -> int:
+    """Read monotonic `corpus_epoch` integer from SQLite `corpus_meta` (returns 0 if unset)."""
+
+    def _read(c: sqlite3.Connection) -> int:
+        try:
+            tbl = c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='corpus_meta'").fetchone()
+            if not tbl:
+                return 0
+            row = c.execute("SELECT value FROM corpus_meta WHERE key='corpus_epoch'").fetchone()
+            return int(row[0]) if row and str(row[0]).isdigit() else 0
+        except sqlite3.Error:
+            return 0
+
+    if isinstance(conn_or_path, sqlite3.Connection):
+        return _read(conn_or_path)
+    p = Path(conn_or_path)
+    if not p.exists():
+        return 0
+    with open_sqlite(p, readonly=True) as con:
+        return _read(con)
+
+
+def bump_sqlite_corpus_epoch(conn: sqlite3.Connection) -> int:
+    """Idempotently create `corpus_meta` and increment monotonic `corpus_epoch` in SQLite."""
+    conn.execute("CREATE TABLE IF NOT EXISTS corpus_meta (key TEXT PRIMARY KEY, value TEXT)")
+    cur_epoch = get_sqlite_corpus_epoch(conn)
+    new_epoch = cur_epoch + 1
+    conn.execute(
+        "INSERT OR REPLACE INTO corpus_meta (key, value) VALUES ('corpus_epoch', ?)",
+        (str(new_epoch),),
+    )
+    return new_epoch

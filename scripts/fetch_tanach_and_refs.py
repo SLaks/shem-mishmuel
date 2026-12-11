@@ -31,6 +31,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import hebrew_ref_resolver as hrr  # noqa: E402
+from smlib import hebrew_norm as hn  # noqa: E402
 from smlib import hebrew_text as ht  # noqa: E402
 from smlib import net as smnet  # noqa: E402
 from smlib.blind import gate  # noqa: E402
@@ -134,8 +135,7 @@ def clean_raw_keep_punct(text: str) -> str:
 
 def norm_consonants(text: str) -> str:
     # Masoretic punctuation -> spaces, then strip nikud/cantillation (see NIKUD_CANT_RE note above).
-    s = ht.norm_search_consonants(text or "")
-    s = s.replace("אלקים", "אלהים").replace("ה'", "יהוה").replace("ה׳", "יהוה")
+    s = hn.expand_divine_name(ht.norm_search_consonants(text or ""))
     s = NON_HEB_WORDS_RE.sub(" ", s)
     return re.sub(r"\s+", " ", s).strip()
 

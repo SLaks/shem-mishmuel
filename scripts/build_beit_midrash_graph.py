@@ -620,12 +620,15 @@ def _build_beit_abba_echoes(
 
     ref_to_shard_seg: dict[str, tuple[str, str, str, str, int, str]] = {}
     for mid, doc in shard_docs.items():
-        title_he = (doc.get("title_he") or mid).strip()
-        pid = (doc.get("parsha") or {}).get("id") or ""
+        title_he = _maamar_header(doc)
+        pid = (doc.get("section_id") or (doc.get("parsha") or {}).get("id") or "").strip()
         yr_he = (doc.get("year") or {}).get("hebrew") or ""
+        prov_ref = ((doc.get("provenance") or {}).get("sefaria_ref") or "").strip()
         for seg in doc.get("segments") or []:
             s_idx = int(seg.get("seg_index", 1))
-            sref = (seg.get("sefaria_ref") or "").strip()
+            sref = (
+                seg.get("sefaria_segment_ref") or seg.get("sefaria_ref") or (f"{prov_ref}:{s_idx}" if prov_ref else "")
+            ).strip()
             if sref:
                 ref_to_shard_seg[sref] = (mid, title_he, pid, yr_he, s_idx, seg.get("source_raw", ""))
 

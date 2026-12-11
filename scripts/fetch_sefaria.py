@@ -159,12 +159,22 @@ def find_working_nakdan() -> str | None:
     return None
 
 
+_OVERRIDES_CACHE: dict[str, dict[str, str]] = {}
+
+
+def _cached_nikud_overrides() -> dict[str, str]:
+    key = str(ROOT / "local_db" / "rabbinic_nikud_overrides.json")
+    if key not in _OVERRIDES_CACHE:
+        _OVERRIDES_CACHE[key] = na.load_overrides(Path(key))
+    return _OVERRIDES_CACHE[key]
+
+
 def vocalize_text_dicta(nakdan_url: str, raw_text: str) -> str:
     """Vocalize raw_text via Dicta Rabbinic Nakdan with plene/geresh/override projection."""
     if not raw_text.strip():
         return raw_text
 
-    overrides = na.load_overrides(ROOT / "local_db" / "rabbinic_nikud_overrides.json")
+    overrides = _cached_nikud_overrides()
     hint_text, recs = na.prepare_dicta_hint(raw_text)
 
     res = http_post_json(
@@ -388,9 +398,13 @@ def cmd_inspect_and_harvest() -> int:
             else:
                 print(f"  [Nakdan] Vocalizing {len(he_chapters)} chapters of {ref}...")
                 pointed_chapters: list[list[str]] = [[] for _ in range(len(he_chapters))]
+                had_nakdan_err = False
 
-                def vocalize_chapter(ch_idx: int, segs: list[str]) -> tuple[int, list[str]]:
+                def vocalize_chapter(
+                    ch_idx: int, segs: list[str], target_ref: str = ref
+                ) -> tuple[int, list[str], bool]:
                     out_segs: list[str] = []
+                    ch_err = False
                     for s in segs:
                         clean_s = clean_sefaria_html(s)
                         if not clean_s:
@@ -398,9 +412,11 @@ def cmd_inspect_and_harvest() -> int:
                             continue
                         try:
                             out_segs.append(vocalize_text_dicta(nakdan_url, clean_s))
-                        except Exception:
+                        except Exception as exc:
+                            log.warning("Nakdan failed on %s ch=%s: %s", target_ref, ch_idx + 1, exc)
+                            ch_err = True
                             out_segs.append(clean_s)
-                    return ch_idx, out_segs
+                    return ch_idx, out_segs, ch_err
 
                 with ThreadPoolExecutor(max_workers=6) as pool:
                     vfuts = [
@@ -408,11 +424,16 @@ def cmd_inspect_and_harvest() -> int:
                         for i, ch in enumerate(he_chapters)
                     ]
                     for vfut in as_completed(vfuts):
-                        ci, out_s = vfut.result()
+                        ci, out_s, ch_err = vfut.result()
                         pointed_chapters[ci] = out_s
+                        if ch_err:
+                            had_nakdan_err = True
 
-                atomic_write_json(nakdan_out_path, pointed_chapters)
-                print(f"  [Nakdan] Saved vocalized text to {nakdan_out_path.name}")
+                if not had_nakdan_err:
+                    atomic_write_json(nakdan_out_path, pointed_chapters)
+                    print(f"  [Nakdan] Saved vocalized text to {nakdan_out_path.name}")
+                else:
+                    log.warning("Skipped writing Nakdan cache %s due to transient errors.", nakdan_out_path.name)
 
     print("\n=== Step 3: Harvest Chassidus, Maharal & Canonical Texts ===")
     corpus_refs = discover_chassidus_and_maharal_refs()

@@ -1716,7 +1716,11 @@ def run_fetch_only(items: list[dict[str, Any]]) -> int:
             cfile = ftr.CITED_REFS_DIR / f"{ftr.safe_slug(hr)}.json"
             if not cfile.exists():
                 ftr.CITED_REFS_DIR.mkdir(parents=True, exist_ok=True)
-                _, h_st, h_data, _ = ftr.resolve_sefaria_ref_with_rescue(hr)
+                try:
+                    _, h_st, h_data, _ = ftr.resolve_sefaria_ref_with_rescue(hr)
+                except (RuntimeError, OSError, ValueError) as exc:
+                    log.warning("Sefaria rescue fetch failed for %s: %s", hr, exc)
+                    continue
                 is_valid_200 = (
                     h_st == 200
                     and isinstance(h_data, dict)

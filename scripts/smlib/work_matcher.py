@@ -155,6 +155,14 @@ def _strip_quotes_lower(s: str | None) -> str:
     return re.sub(r"[\"'״׳()\[\]]+", "", strip_diacritics(s or "")).strip().lower()
 
 
+def _token_boundary_hit(needle: str, haystack: str) -> bool:
+    if not needle or not haystack:
+        return False
+    if " " not in needle and len(needle) <= 4:
+        return bool(re.search(rf"(?<![\u05d0-\u05eaa-z0-9]){re.escape(needle)}(?![\u05d0-\u05eaa-z0-9])", haystack))
+    return needle in haystack
+
+
 def _clean_punct_keep_words(text: str, *, strip_quotes: bool) -> str:
     s = _norm_check_str(text)
     if strip_quotes:
@@ -464,8 +472,10 @@ def canonical_work_key(
     reg = get_works_registry()
     if provider:
         ent = reg.lookup_external(provider, reg_query, work_he=reg_query, repo_path=repo_path)
-    elif raw.startswith(tuple(k for k in CANONICAL_BOOK_ORDER)):
-        ent = reg.lookup_sefaria(raw)
+    elif raw.startswith(tuple(k for k in CANONICAL_BOOK_ORDER)) or re.search(r"[A-Za-z]", raw):
+        ent = reg.lookup_sefaria(raw) or reg.lookup_external(
+            "otzaria", reg_query, work_he=reg_query, repo_path=repo_path
+        )
     else:
         ent = reg.lookup_sefaria("", book_he=reg_query) or reg.lookup_external(
             "otzaria", reg_query, work_he=reg_query, repo_path=repo_path
@@ -1412,10 +1422,10 @@ def is_work_consistent(
     for src_pats, tgt_pats in specific_markers:
         if any(p in disp_norm or p in req_all or _strip_quotes_lower(p) in disp_sq for p in src_pats):
             matched = any(
-                tp in cand_ref_l
-                or tp in cand_work_l
-                or _strip_quotes_lower(tp) in cand_ref_sq
-                or _strip_quotes_lower(tp) in cand_work_sq
+                _token_boundary_hit(tp, cand_ref_l)
+                or _token_boundary_hit(tp, cand_work_l)
+                or _token_boundary_hit(_strip_quotes_lower(tp), cand_ref_sq)
+                or _token_boundary_hit(_strip_quotes_lower(tp), cand_work_sq)
                 for tp in tgt_pats
             )
             return matched, False

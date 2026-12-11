@@ -25,6 +25,7 @@ from smlib.chronology import (
 )
 from smlib.citation_scorer import score_work_authority_for_candidate
 from smlib.corpus_quote_memory import (
+    DEFAULT_MEMORY_PATH,
     find_memory_quote_matches,
     load_corpus_quote_memory,
 )
@@ -785,6 +786,10 @@ def trim_tail_swallow_anchors(doc: dict[str, Any], sqlite_cur: sqlite3.Cursor | 
                 if new_ce - o_cs >= 4 and _same_sub(o_cs, new_ce):
                     outer_anc["char_end"] = new_ce
                     outer_anc["exact_text"] = seg_raw[o_cs:new_ce]
+                    outer_c.pop("quote_spans", None)
+                    outer_dc = outer_c.get("diyuk_check")
+                    if isinstance(outer_dc, dict):
+                        outer_dc.pop("diyuk_span", None)
                     o_ce = new_ce
                     changed = True
 
@@ -1369,6 +1374,20 @@ def repair_wrong_witness_citations(
     return changed
 
 
+_SHARED_QUOTE_MEMORY_CACHE: tuple[int, dict[str, Any]] | None = None
+
+
+def _cached_quote_memory() -> dict[str, Any]:
+    global _SHARED_QUOTE_MEMORY_CACHE
+    try:
+        mt = DEFAULT_MEMORY_PATH.stat().st_mtime_ns if DEFAULT_MEMORY_PATH.exists() else -1
+    except OSError:
+        mt = -1
+    if _SHARED_QUOTE_MEMORY_CACHE is None or _SHARED_QUOTE_MEMORY_CACHE[0] != mt:
+        _SHARED_QUOTE_MEMORY_CACHE = (mt, load_corpus_quote_memory())
+    return _SHARED_QUOTE_MEMORY_CACHE[1]
+
+
 def backfill_known_distinctive_citations(
     doc: dict[str, Any],
     sqlite_cur: sqlite3.Cursor | None = None,
@@ -1383,7 +1402,7 @@ def backfill_known_distinctive_citations(
     """
     if sqlite_cur is None:
         return False
-    mem = memory_doc if memory_doc is not None else load_corpus_quote_memory()
+    mem = memory_doc if memory_doc is not None else _cached_quote_memory()
     if not (mem.get("entries") or []):
         return False
     mid = doc["maamar_id"]
@@ -1680,6 +1699,9 @@ def canonicalize_zohar_and_repeated_quotes(
     return changed
 
 
+_SHARED_IDF_CACHE: dict[str, float] = {}
+
+
 def _token_idf_weight(sqlite_cur: sqlite3.Cursor, word: str, cache: dict[str, float]) -> float:
     """Compute bounded IDF `log(1 + 728180 / (1 + df))` using SQLite FTS5, with safe fallback."""
     if word in cache:
@@ -1701,6 +1723,8 @@ def _token_idf_weight(sqlite_cur: sqlite3.Cursor, word: str, cache: dict[str, fl
 def trim_kushya_anchors_and_recenter(
     doc: dict[str, Any],
     sqlite_cur: sqlite3.Cursor | None = None,
+    *,
+    idf_cache: dict[str, float] | None = None,
 ) -> bool:
     """
     Trim trailing analytical *kushya* clauses (`ולמה...`, `ומדוע...`) from paraphrase anchors
@@ -1711,7 +1735,8 @@ def trim_kushya_anchors_and_recenter(
         return False
     segs_by_idx = {int(s["seg_index"]): s for s in doc.get("segments", [])}
     changed = False
-    idf_cache: dict[str, float] = {}
+    if idf_cache is None:
+        idf_cache = _SHARED_IDF_CACHE
 
     for cit in doc.get("citations") or []:
         if cit.get("source_provider", "sefaria") != "sefaria" or not cit.get("source_text_available", True):

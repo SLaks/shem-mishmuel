@@ -48,7 +48,10 @@ import repair_nikud_and_homographs as rnh  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
 import temporal_selfref_resolver as tsr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402
-from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore  # noqa: E402
+from smlib.adaptive_learning import (  # noqa: E402
+    AdaptiveLearningStore,
+    resolve_learning_path,
+)
 from smlib.audits_store import load_audits_doc, save_sharded_audits  # noqa: E402
 from smlib.blind import enforce_canary_gate  # noqa: E402
 from smlib.topic_matcher import cluster_topics  # noqa: E402
@@ -341,17 +344,7 @@ def _effective_learning_path(
     learning_path: Path | None = None,
     use_learning: bool = True,
 ) -> Path | None:
-    if not use_learning:
-        return None
-    if learning_path is not None:
-        return Path(learning_path)
-    if run_dir is not None:
-        try:
-            if Path(run_dir).resolve().is_relative_to(ROOT.resolve()):
-                return DEFAULT_LEARNING_PATH
-        except OSError:
-            pass
-    return None
+    return resolve_learning_path(run_dir, learning_path=learning_path, use_learning=use_learning, repo_root=ROOT)
 
 
 def record_core_citation_feedback(
@@ -363,11 +356,17 @@ def record_core_citation_feedback(
     anchor_by_obj_id: dict[str, str] | None = None,
     force_replay: bool = False,
 ) -> dict[str, Any]:
-    """Record post-Canary core citation & Option-C parallel blind verdicts into `store`."""
-    if store.has_applied_run("core_citation", run_id) and not force_replay:
+    """Delegate Option-C citation & parallel blind verdicts to `AdaptiveLearningStore` using distinct run tags."""
+    optc_cit_run = f"optc:{run_id}"
+    optc_par_run = f"optc-par:{run_id}"
+    cit_outcomes: list[dict[str, Any]] = []
+    cit_recorded = 0
+    par_recorded = 0
+    cit_already = store.has_applied_run("core_citation", optc_cit_run) and not force_replay
+    par_already = store.has_applied_run("parallel", optc_par_run) and not force_replay
+    if cit_already and par_already:
         return {"skipped": True, "reason": "already_applied"}
 
-    recorded = 0
     for bid, meta in sorted(internal_mapping.items()):
         if meta.get("is_canary"):
             continue
@@ -378,33 +377,21 @@ def record_core_citation_feedback(
         sm_ref = str(meta.get("shem_mishmuel_ref") or "").strip()
         obj_id = str(meta.get("object_id") or "")
 
-        if cclass == "citation":
+        if cclass == "citation" and not cit_already:
             is_acc = verdict_raw in ("accepted", "accepted_with_girsa_note", "marked_unconfirmed")
-            ch_outcome = "accepted" if is_acc else "rejected"
-            obs_outcome = "accept" if is_acc else "reject"
-            store.record_channel_metric("core_citation", "blind_citation", outcome=ch_outcome)
+            store.record_channel_metric("core_citation", "blind_citation", outcome="accepted" if is_acc else "rejected")
+            anchor_txt = (anchor_by_obj_id or {}).get(obj_id, "") or sm_ref or obj_id
             if sref:
-                store.record_observation(
-                    "core_citation",
-                    "rejected_citation_refs",
-                    sref,
-                    outcome=obs_outcome,
-                    source_id=sm_ref or obj_id,
-                    run_id=run_id,
+                cit_outcomes.append(
+                    {
+                        "maamar_id": sm_ref or obj_id,
+                        "sefaria_ref": sref,
+                        "anchor_text": anchor_txt,
+                        "verdict": "accepted" if is_acc else "rejected",
+                    }
                 )
-                recorded += 1
-                anchor_norm = (anchor_by_obj_id or {}).get(obj_id, "")
-                if anchor_norm:
-                    store.record_observation(
-                        "core_citation",
-                        "rejected_citation_pairs",
-                        f"{anchor_norm}|{sref}",
-                        outcome=obs_outcome,
-                        source_id=sm_ref or obj_id,
-                        run_id=run_id,
-                    )
-                    recorded += 1
-        else:
+                cit_recorded += 1
+        elif cclass != "citation" and not par_already:
             sc_raw = v.get("sc")
             if isinstance(sc_raw, list) and len(sc_raw) == 3:
                 sa, cd, pv = int(sc_raw[0]), int(sc_raw[1]), int(sc_raw[2])
@@ -417,9 +404,8 @@ def record_core_citation_feedback(
                 )
             tot = max(0, min(2, sa)) + max(0, min(5, cd)) + max(0, min(3, pv))
             ok = verdict_raw == "accepted" and cd >= 2 and pv >= 2 and tot >= 6
-            ch_outcome = "accepted" if ok else "rejected"
+            store.record_channel_metric("parallel", "option_c_parallel", outcome="accepted" if ok else "rejected")
             obs_outcome = "accept" if ok else "reject"
-            store.record_channel_metric("parallel", "option_c_parallel", outcome=ch_outcome)
             if sref:
                 store.record_observation(
                     "parallel",
@@ -427,9 +413,9 @@ def record_core_citation_feedback(
                     sref,
                     outcome=obs_outcome,
                     source_id=sm_ref or obj_id,
-                    run_id=run_id,
+                    run_id=optc_par_run,
                 )
-                recorded += 1
+                par_recorded += 1
             if sm_ref and sref:
                 mid = (
                     obj_id.split("-")[1]
@@ -442,12 +428,15 @@ def record_core_citation_feedback(
                     f"{mid}|{sref}",
                     outcome=obs_outcome,
                     source_id=mid,
-                    run_id=run_id,
+                    run_id=optc_par_run,
                 )
-                recorded += 1
+                par_recorded += 1
 
-    store.mark_run_applied("core_citation", run_id)
-    return {"skipped": False, "recorded": recorded}
+    if cit_outcomes and not cit_already:
+        store.record_core_citation_feedback(optc_cit_run, cit_outcomes, force_replay=force_replay)
+    if par_recorded and not par_already:
+        store.mark_run_applied("parallel", optc_par_run)
+    return {"skipped": False, "recorded": cit_recorded + par_recorded}
 
 
 def compile_run_shards(

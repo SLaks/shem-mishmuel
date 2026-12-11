@@ -40,7 +40,7 @@ import source_license_resolver as slr  # noqa: E402
 from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore  # noqa: E402
 from smlib.audits_store import load_audits_doc  # noqa: E402
 from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
-from smlib.blind import enforce_canary_gate  # noqa: E402
+from smlib.blind import enforce_canary_gate, gate, load_verdicts_deterministic  # noqa: E402
 from smlib.catalog import classify_citation_usage  # noqa: E402
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
 from smlib.hebrew_norm import (  # noqa: E402
@@ -48,6 +48,9 @@ from smlib.hebrew_norm import (  # noqa: E402
     strip_proclitic_prefix,
 )
 from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
+from smlib.logging_utils import get_logger  # noqa: E402
+
+log = get_logger("authority_cue_scanner")
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -844,8 +847,8 @@ def _search_candidates_for_clause(
                             combined = " ... ".join(n[1] for n in nbrs)
                         cal_sc = max(0.55, min(0.92, 0.55 + (sc - 0.78) * 2.0))
                         _add_cand(rkey, combined, cal_sc, "scoped_e5")
-        except Exception:
-            pass
+        except Exception as exc:
+            log.debug("Scoped Dense E5 search failed for %s: %s", auth_alias or clause_raw[:30], exc)
 
     # 4. External provider fallback (Otzaria / Wikisource / Dicta Library)
     max_sc = max((c["score"] for c in cand_map.values()), default=0.0)
@@ -1173,10 +1176,20 @@ def prepare_cue_blind(run_dir: Path, canary_seed: int | None = None) -> int:
                 }
             )
 
-            # Add ~10% shuffled negative Canary Decoys
-            if real_seq % 9 == 0 and canary_pool:
-                dec_ref, dec_txt = rng.choice(canary_pool)
-                if _book_prefix_from_ref(dec_ref) != _book_prefix_from_ref(sref):
+            # Add ~10% shuffled negative Canary Decoys (guarantee >= 1 decoy when real_seq > 0)
+            has_any_canary = any(m.get("is_canary") for m in blind_meta.values())
+            if (real_seq % 9 == 0 or not has_any_canary) and canary_pool:
+                src_bk = _book_prefix_from_ref(sref)
+                dec_picked = next(
+                    (
+                        (dr, dt)
+                        for dr, dt in rng.sample(canary_pool, k=min(12, len(canary_pool)))
+                        if _book_prefix_from_ref(dr) != src_bk
+                    ),
+                    None,
+                )
+                if dec_picked is not None:
+                    dec_ref, dec_txt = dec_picked
                     cbid = f"cb-canary-{real_seq:04d}"
                     blind_meta[cbid] = {
                         "is_canary": True,
@@ -1303,15 +1316,13 @@ def merge_cue_rescan(
     blind_key = json.loads((run_dir / "cue_blind_key.json").read_text(encoding="utf-8"))
     blind_meta = blind_key["blind_items_meta"]
     verdicts: dict[str, dict[str, Any]] = {}
-    for vf in sorted((run_dir / "cue_blind_verdicts").glob("cbverdict_*.json")):
-        vd = json.loads(vf.read_text(encoding="utf-8"))
-        rows = vd if isinstance(vd, list) else vd.get("verdicts", [])
-        for r in rows:
-            bid = r.get("blind_id") or r.get("bid")
-            if bid:
-                verdicts[bid] = r
+    for r in load_verdicts_deterministic(run_dir / "cue_blind_verdicts", pattern="cbverdict_*.json"):
+        bid = r.get("blind_id") or r.get("bid")
+        if bid:
+            verdicts[bid] = r
 
     canary_bids = [bid for bid, m in blind_meta.items() if m["is_canary"]]
+    real_count = sum(1 for m in blind_meta.values() if not m["is_canary"])
     false_acc = [
         bid for bid in canary_bids if verdicts.get(bid, {}).get("verdict") in ("accepted", "accepted_with_girsa_note")
     ]
@@ -1319,6 +1330,7 @@ def merge_cue_rescan(
         len(canary_bids),
         len(false_acc),
         max_rate=0.03,
+        min_decoys=(1 if real_count > 0 else 0),
         stage="cue_rescan_merge",
         log_path=LOGS_DIR / "pipeline_issues.jsonl",
     )
@@ -1341,6 +1353,7 @@ def merge_cue_rescan(
 
         # 1. Process blind-verified sefaria_match entries
         for bid, meta in sorted(blind_meta.items()):
+            gate(bid in verdicts, "cue_rescan_merge", "missing_verdict", f"Missing blind verdict for {bid}")
             v = verdicts[bid]
             verd = v.get("verdict") or v.get("v")
             aid = f"aud-cit-{meta['cue_id']}"

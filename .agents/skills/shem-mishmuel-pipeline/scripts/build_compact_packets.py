@@ -38,7 +38,7 @@ import fetch_tanach_and_refs as ftr  # noqa: E402
 import prepare_citation_batches as pcb  # noqa: E402
 from smlib.batching import pack_batches  # noqa: E402
 from smlib.catalog import CHASSIDIC_MAHARAL_CATALOG, YEAR_MAP, era_for_year  # noqa: E402
-from smlib.hebrew_norm import STOPWORDS_HE, int_to_hebrew_gematria  # noqa: E402
+from smlib.hebrew_norm import STOPWORDS_HE, expand_divine_name, int_to_hebrew_gematria  # noqa: E402
 from smlib.hebrew_text import clean_html, norm_search_consonants  # noqa: E402
 from smlib.io import atomic_write_json, open_sqlite  # noqa: E402
 from smlib.logging_utils import SkipCounter, get_logger  # noqa: E402
@@ -88,8 +88,7 @@ STOPWORDS = set(STOPWORDS_HE) | {"בו", "בה", "לו", "לה", "לפי", "ענ
 
 
 def norm_cons(s: str) -> str:
-    cleaned = norm_search_consonants(clean_html(s))
-    cleaned = cleaned.replace("אלקים", "אלהים").replace("ה'", "יהוה").replace("ה׳", "יהוה")
+    cleaned = expand_divine_name(norm_search_consonants(clean_html(s)))
     return re.sub(r"\s+", " ", NON_HEB_RE.sub(" ", cleaned)).strip()
 
 

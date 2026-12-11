@@ -867,9 +867,12 @@ def _score_kushya_parshanut_channel(
 
     parsha_rows_seen: set[str] = set()
     for pat in parsha_prefixes:
+        esc = pat.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
         for sref, he_text in con.execute(
-            "SELECT sefaria_ref, he_text FROM segments WHERE sefaria_ref >= ? AND sefaria_ref < ? AND word_count >= 16 LIMIT 12",
-            (pat, pat + "\uffff"),
+            "SELECT sefaria_ref, he_text FROM segments "
+            "WHERE (sefaria_ref = ? OR sefaria_ref LIKE ? ESCAPE '\\' OR sefaria_ref LIKE ? ESCAPE '\\' OR sefaria_ref LIKE ? ESCAPE '\\') "
+            "AND word_count >= 16 LIMIT 12",
+            (pat, f"{esc}:%", f"{esc},%", f"{esc} %"),
         ):
             if sref in parsha_rows_seen or sref in excluded_refs:
                 continue
@@ -1302,7 +1305,10 @@ def _score_intra_sm_channel(
         if centroids_active
         else (dense_min_hybrid_raw if dense_min_hybrid_raw is not None else cfg.dense_min_hybrid_raw)
     )
+    own_ref = str(prof.get("own_ch_ref") or "").strip()
     for r_i, (cos_sc, _stbl, uref, _strm, _wk) in enumerate(dense_sm_rows, 1):
+        if uref == own_ref:
+            continue
         add_score(
             "shem_mishmuel_corpus",
             uref,
@@ -1320,6 +1326,8 @@ def _score_intra_sm_channel(
                 (fts_q,),
             ).fetchall()
             for r_i, (uref, _rsc) in enumerate(sm_fts, 1):
+                if uref == own_ref:
+                    continue
                 add_score("shem_mishmuel_corpus", uref, "intra_sm_bm25", (1.1 / (25 + r_i)) * 30.0)
         except sqlite3.OperationalError as e:
             log.debug("Intra-SM FTS query skipped: %s", e)
@@ -2483,88 +2491,97 @@ def cmd_prepare_blind_batches(run_dir: Path, canary_ratio: float = 0.14) -> int:
 
     ctx_mgr = open_sqlite(DB_PATH, readonly=True) if DB_PATH.exists() else nullcontext(None)
     with ctx_mgr as con:
+        authored_by_mid: dict[str, dict[str, Any]] = {}
+        authored_pars_by_mid: dict[str, dict[str, dict[str, Any]]] = defaultdict(dict)
         for af in auth_files:
             for item in json.loads(af.read_text(encoding="utf-8")):
-                mid = item.get("id")
+                mid = str(item.get("id") or "")
                 if mid not in shards_by_mid:
                     continue
-                shard = shards_by_mid[mid]
-                segs_map = {s["seg_index"]: s for s in shard["segments"]}
-                first_body_raw = ""
-                for s_it in shard["segments"]:
-                    sr_t = (s_it.get("source_raw") or "").strip()
-                    if sr_t and not (s_it.get("discourse_role") == "year_header" and len(sr_t) < 45):
-                        first_body_raw = strip_nikud(sr_t)
-                        break
-                opening_catalyst = _trim_at_word_boundary(first_body_raw, 150)
-
+                authored_by_mid[mid] = item
                 for par in item.get("pars", []):
-                    cid = par.get("cid")
-                    cand = cand_lookup.get((mid, cid))
-                    if not cand:
-                        continue
-                    # Cap <= 12 candidates per maamar entering blind verification
-                    if per_mid_cnt[mid] >= DEFAULT_RETRIEVAL_CONFIG.max_candidates_entering_blind:
-                        cap_dropped += 1
-                        continue
-                    # Dense-only structural agreement gate
-                    c_chans = set(cand.get("channels") or [])
-                    if (
-                        c_chans == {"dense_e5"}
-                        and not cand.get("shared_anchors")
-                        and float(cand.get("idf_overlap") or 0.0) < 14.0
-                    ):
-                        dense_struct_dropped += 1
-                        continue
-                    per_mid_cnt[mid] += 1
+                    cid = str(par.get("cid") or "")
+                    if cid:
+                        authored_pars_by_mid[mid][cid] = par
 
-                    s_idx = int(par.get("seg") or cand["seg_index"])
-                    if s_idx not in segs_map:
-                        s_idx = cand["seg_index"]
-                    seg_obj = segs_map[s_idx]
+        for mid in authored_by_mid:
+            shard = shards_by_mid[mid]
+            segs_map = {s["seg_index"]: s for s in shard["segments"]}
+            first_body_raw = ""
+            for s_it in shard["segments"]:
+                sr_t = (s_it.get("source_raw") or "").strip()
+                if sr_t and not (s_it.get("discourse_role") == "year_header" and len(sr_t) < 45):
+                    first_body_raw = strip_nikud(sr_t)
+                    break
+            opening_catalyst = _trim_at_word_boundary(first_body_raw, 150)
 
-                    # Strictly nikud-stripped source & target ONLY (no rationale/stream/question!)
-                    blind_id = f"pb-{len(proposed_real) + 1:04d}"
-                    src_raw = strip_nikud(seg_obj["source_raw"])
-                    sm_ref = f"{shard['provenance']['sefaria_ref']} (קטע {s_idx})"
-                    sm_body = _trim_at_word_boundary(src_raw, 740)
-                    sm_txt = (
-                        f"פתיחת המאמר: {opening_catalyst} | {sm_body}".strip()
-                        if (s_idx > 1 and opening_catalyst and opening_catalyst[:40] not in sm_body[:80])
-                        else sm_body
-                    )
-                    tgt_head = _fetch_section_head(
-                        con, cand.get("source_table", "segments"), cand["sefaria_ref"], max_chars=140
-                    )
-                    tgt_txt = _format_framed_target(tgt_head, cand["target_excerpt_he"], max_locus_chars=680)
+            for par in authored_pars_by_mid[mid].values():
+                cid = par.get("cid")
+                cand = cand_lookup.get((mid, cid))
+                if not cand:
+                    continue
+                # Cap <= 12 candidates per maamar entering blind verification
+                if per_mid_cnt[mid] >= DEFAULT_RETRIEVAL_CONFIG.max_candidates_entering_blind:
+                    cap_dropped += 1
+                    continue
+                # Dense-only structural agreement gate
+                c_chans = set(cand.get("channels") or [])
+                if (
+                    c_chans == {"dense_e5"}
+                    and not cand.get("shared_anchors")
+                    and float(cand.get("idf_overlap") or 0.0) < 14.0
+                ):
+                    dense_struct_dropped += 1
+                    continue
+                per_mid_cnt[mid] += 1
 
-                    proposed_real[blind_id] = {
-                        "blind_id": blind_id,
-                        "maamar_id": mid,
-                        "seg_index": s_idx,
-                        "dibur_hamatchil_he": par.get("dh") or " ".join(src_raw.split()[:8]),
-                        "tier": par["tier"],
-                        "relationship_type": par["rel"],
-                        "guiding_question_he": par.get("gq", ""),
-                        "one_line_note_he": par.get("note", ""),
-                        "footnote_he": par["fn"],
-                        "cand": cand,
+                s_idx = int(par.get("seg") or cand["seg_index"])
+                if s_idx not in segs_map:
+                    s_idx = cand["seg_index"]
+                seg_obj = segs_map[s_idx]
+
+                # Strictly nikud-stripped source & target ONLY (no rationale/stream/question!)
+                blind_id = f"pb-{len(proposed_real) + 1:04d}"
+                src_raw = strip_nikud(seg_obj["source_raw"])
+                sm_ref = f"{shard['provenance']['sefaria_ref']} (קטע {s_idx})"
+                sm_body = _trim_at_word_boundary(src_raw, 740)
+                sm_txt = (
+                    f"פתיחת המאמר: {opening_catalyst} | {sm_body}".strip()
+                    if (s_idx > 1 and opening_catalyst and opening_catalyst[:40] not in sm_body[:80])
+                    else sm_body
+                )
+                tgt_head = _fetch_section_head(
+                    con, cand.get("source_table", "segments"), cand["sefaria_ref"], max_chars=140
+                )
+                tgt_txt = _format_framed_target(tgt_head, cand["target_excerpt_he"], max_locus_chars=680)
+
+                proposed_real[blind_id] = {
+                    "blind_id": blind_id,
+                    "maamar_id": mid,
+                    "seg_index": s_idx,
+                    "dibur_hamatchil_he": par.get("dh") or " ".join(src_raw.split()[:8]),
+                    "tier": par["tier"],
+                    "relationship_type": par["rel"],
+                    "guiding_question_he": par.get("gq", ""),
+                    "one_line_note_he": par.get("note", ""),
+                    "footnote_he": par["fn"],
+                    "cand": cand,
+                }
+                gk = (sm_ref, sm_txt)
+                groups[gk].append(
+                    {
+                        "id": blind_id,
+                        "tgt_ref": cand["sefaria_ref"],
+                        "tgt_txt": tgt_txt,
                     }
-                    gk = (sm_ref, sm_txt)
-                    groups[gk].append(
-                        {
-                            "id": blind_id,
-                            "tgt_ref": cand["sefaria_ref"],
-                            "tgt_txt": tgt_txt,
-                        }
-                    )
-                    group_shard_meta[gk] = (shard, s_idx)
-                    internal_key[blind_id] = {
-                        "kind": "real",
-                        "maamar_id": mid,
-                        "tier": par["tier"],
-                        "stream": cand["intellectual_stream"],
-                    }
+                )
+                group_shard_meta[gk] = (shard, s_idx)
+                internal_key[blind_id] = {
+                    "kind": "real",
+                    "maamar_id": mid,
+                    "tier": par["tier"],
+                    "stream": cand["intellectual_stream"],
+                }
 
         # Inject >= 12% shuffled multi-stream Canary Decoys using IDENTICAL framed target formatting
         rng = random.Random(derive_run_seed(run_dir.name, "parallel_blind_s1"))
@@ -2746,8 +2763,9 @@ def cmd_prepare_blind_stage2(run_dir: Path, canary_ratio: float = 0.14, canary_a
 
     v_out_dir = run_dir / "parallel_blind_verdicts"
     v_out_dir.mkdir(parents=True, exist_ok=True)
-    for old_s2_v in v_out_dir.glob("pbverdict_s2_*.json"):
-        old_s2_v.unlink()
+    for old_v in v_out_dir.glob("pbverdict_*.json"):
+        if old_v.name != "pbverdict_s1_autoreject.json":
+            old_v.unlink()
     atomic_write_json(v_out_dir / "pbverdict_s1_autoreject.json", s1_settled)
 
     rng = random.Random(derive_run_seed(run_dir.name, "parallel_blind_s2"))
@@ -2963,17 +2981,19 @@ def cmd_merge(
     v_dir = run_dir / "parallel_blind_verdicts"
     verdicts: dict[str, dict[str, Any]] = {}
     ordered_vfiles: list[Path] = []
+    two_stage_active = bool(s2_key) or (v_dir / "pbverdict_s1_autoreject.json").exists()
     if (v_dir / "pbverdict_s1_autoreject.json").exists():
         ordered_vfiles.append(v_dir / "pbverdict_s1_autoreject.json")
-    ordered_vfiles.extend(
-        f
-        for f in sorted(v_dir.glob("pbverdict_*.json"))
-        if f.name != "pbverdict_s1_autoreject.json" and not f.name.startswith(("pbverdict_retry_", "pbverdict_s2_"))
-    )
+    if not two_stage_active:
+        ordered_vfiles.extend(
+            f
+            for f in sorted(v_dir.glob("pbverdict_*.json"))
+            if f.name != "pbverdict_s1_autoreject.json" and not f.name.startswith(("pbverdict_retry_", "pbverdict_s2_"))
+        )
+        ordered_vfiles.extend(sorted(v_dir.glob("pbverdict_retry_*.json")))
     ordered_vfiles.extend(
         f for f in sorted(v_dir.glob("pbverdict_s2_*.json")) if not f.name.startswith("pbverdict_s2_retry_")
     )
-    ordered_vfiles.extend(sorted(v_dir.glob("pbverdict_retry_*.json")))
     ordered_vfiles.extend(sorted(v_dir.glob("pbverdict_s2_retry_*.json")))
     _load_verdicts_from_files(ordered_vfiles, verdicts)
 
@@ -3139,6 +3159,9 @@ def cmd_merge(
             )
         )
         reg_ent = reg.lookup_any(prov_tbl, cand["sefaria_ref"], work_he=cand["sefer_he"])
+        if cand.get("target_maamar_id") == prop["maamar_id"]:
+            rejected_cnt += 1
+            continue
         if prov_tbl != "shem_mishmuel_corpus" and (
             reg.is_post_1926_or_copyrighted(cand["sefaria_ref"], cand["sefer_he"], source_table=prov_tbl)
             or reg.is_circular(cand["sefaria_ref"], cand["sefer_he"], source_table=prov_tbl)

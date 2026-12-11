@@ -36,7 +36,11 @@ import hebrew_ref_resolver as hrr  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 import unresolved_sources_store as uss  # noqa: E402,F401  (kept: historical public import surface)
 from smlib import io as smio  # noqa: E402
-from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore  # noqa: E402
+from smlib.adaptive_learning import (  # noqa: E402
+    AdaptiveLearningStore,
+    make_core_pair_key,
+    resolve_learning_path,
+)
 from smlib.chronology import classify_witness_chronology, is_primary_classical_witness  # noqa: E402
 from smlib.logging_utils import SkipCounter, get_logger, record_pipeline_issue  # noqa: E402
 
@@ -406,6 +410,7 @@ def run_check_extract(run_dir: str | Path | None = None) -> int:
                     if not isinstance(sw, int) or not (prev_sw < sw < W):
                         reasons.append(f"non_monotonic_or_oob_split_{sp_idx}:{item_sp}")
                         break
+                    split_bad = False
                     for c in norm_cits:
                         cw0, cw1 = c["w"]
                         if cw0 < sw <= cw1:
@@ -415,6 +420,13 @@ def run_check_extract(run_dir: str | Path | None = None) -> int:
                                 sw = cw1 + 1
                             else:
                                 reasons.append(f"split_inside_citation:{sw}_in_{cw0}..{cw1}")
+                                split_bad = True
+                                break
+                    if not split_bad and any(c["w"][0] < sw <= c["w"][1] for c in norm_cits):
+                        reasons.append(f"split_inside_citation_after_snap:{sw}")
+                        split_bad = True
+                    if split_bad:
+                        break
                     if (sw - prev_sw) < 12 or (W - sw) < 12:
                         reasons.append(f"split_too_close_to_edge:{sw}")
                         break
@@ -523,17 +535,7 @@ def _effective_learning_path(
     learning_path: Path | None = None,
     use_learning: bool = True,
 ) -> Path | None:
-    if not use_learning:
-        return None
-    if learning_path is not None:
-        return Path(learning_path)
-    if run_dir is not None:
-        try:
-            if Path(run_dir).resolve().is_relative_to(ROOT.resolve()):
-                return DEFAULT_LEARNING_PATH
-        except OSError:
-            pass
-    return None
+    return resolve_learning_path(run_dir, learning_path=learning_path, use_learning=use_learning, repo_root=ROOT)
 
 
 def run_resolve_refs(
@@ -560,7 +562,22 @@ def run_resolve_refs(
     store = AdaptiveLearningStore.load(eff_lp) if eff_lp and eff_lp.exists() else None
     rejected_citation_refs = store.get_active_set("core_citation", "rejected_citation_refs") if store else set()
     rejected_citation_pairs = store.get_active_set("core_citation", "rejected_citation_pairs") if store else set()
-    learned_witness_upgrades = store.get_active_payloads("core_citation", "learned_witness_upgrades") if store else {}
+    raw_witness_upgrades = store.get_active_payloads("core_citation", "learned_witness_upgrades") if store else {}
+    upgrades_by_old_anchor: dict[tuple[str, str], str] = {}
+    upgrades_by_old: dict[str, str] = {}
+    for u_key, u_meta in raw_witness_upgrades.items():
+        if not isinstance(u_meta, dict):
+            continue
+        old_r = str(u_meta.get("old_ref") or "").strip()
+        new_r = str(u_meta.get("new_ref") or u_meta.get("upgraded_ref") or "").strip()
+        if not old_r and "=>" in u_key:
+            old_r, _, new_r_k = u_key.partition("=>")
+            new_r = new_r or new_r_k.strip()
+        if old_r and new_r:
+            anc_k = czm.norm_cons(str(u_meta.get("anchor_text") or ""))
+            if anc_k:
+                upgrades_by_old_anchor[(old_r, anc_k)] = new_r
+            upgrades_by_old.setdefault(old_r, new_r)
     skips = SkipCounter("resolve_refs", logger=log)
 
     hrr._load_local_cache(force=True)
@@ -590,12 +607,17 @@ def run_resolve_refs(
         ) -> tuple[str, tuple[Any, ...], float] | None:
             # 0. Honor promoted witness upgrades from AdaptiveLearningStore first
             norm_ex_key = czm.norm_cons(exact_text)
-            if norm_ex_key and f"{req_sref}|{norm_ex_key}" in learned_witness_upgrades:
-                up_meta = learned_witness_upgrades[f"{req_sref}|{norm_ex_key}"]
-                up_ref = str(up_meta.get("upgraded_ref") or "").strip()
-                if up_ref and up_ref in db_by_ref:
-                    up_row = db_by_ref[up_ref]
-                    return up_ref, up_row, czm.asymmetric_word_overlap(exact_text, up_row[3])
+            up_ref = ""
+            if norm_ex_key and (req_sref, norm_ex_key) in upgrades_by_old_anchor:
+                up_ref = upgrades_by_old_anchor[(req_sref, norm_ex_key)]
+            elif req_sref in upgrades_by_old and not upgrades_by_old_anchor:
+                up_ref = upgrades_by_old[req_sref]
+            elif norm_ex_key and f"{req_sref}|{norm_ex_key}" in raw_witness_upgrades:
+                up_meta = raw_witness_upgrades[f"{req_sref}|{norm_ex_key}"]
+                up_ref = str(up_meta.get("new_ref") or up_meta.get("upgraded_ref") or "").strip()
+            if up_ref and up_ref in db_by_ref:
+                up_row = db_by_ref[up_ref]
+                return up_ref, up_row, czm.asymmetric_word_overlap(exact_text, up_row[3])
 
             cands_order = ref_aliases(req_sref)
             m_info = map_res.get(req_sref)
@@ -689,7 +711,7 @@ def run_resolve_refs(
             sig_words = [w for w in q_cons.split() if len(w) >= 2 and w not in czm.STOPWORDS_HE]
             req_cat = hrr.citation_category_for_ref(req_sref)
             if len(sig_words) >= 3 or rare_missing:
-                fts_terms = [rare_missing[0]] if rare_missing else sig_words[:4]
+                fts_terms = rare_missing[:3] if rare_missing else sig_words[:4]
                 fts_q = " ".join(f'"{w}"' for w in fts_terms)
                 try:
                     fts_rows = conn.execute(
@@ -714,7 +736,9 @@ def run_resolve_refs(
                 for (fsr,) in fts_rows:
                     if fsr in rejected_citation_refs:
                         continue
-                    if norm_anchor and f"{norm_anchor}|{fsr}" in rejected_citation_pairs:
+                    if make_core_pair_key(exact_text, fsr) in rejected_citation_pairs or (
+                        norm_anchor and f"{norm_anchor}|{fsr}" in rejected_citation_pairs
+                    ):
                         continue
                     if fsr not in db_by_ref or hrr.is_non_classical_ref(fsr) or str(fsr).startswith("Shem MiShmuel"):
                         continue

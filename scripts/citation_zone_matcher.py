@@ -177,8 +177,7 @@ def strip_nikud(text: str) -> str:
 def norm_cons(text: str) -> str:
     """Search key: maqaf/paseq/sof-pasuq/nun-hafukha -> spaces, strip nikud, Divine-Name normalization,
     non-Hebrew -> spaces. Built on `smlib.hebrew_text.norm_search_consonants`."""
-    s = ht.norm_search_consonants(text)
-    s = s.replace("אלקים", "אלהים").replace("ה'", "יהוה").replace("ה׳", "יהוה")
+    s = hn.expand_divine_name(ht.norm_search_consonants(text))
     return re.sub(r"\s+", " ", NON_HEB_RE.sub(" ", s)).strip()
 
 

@@ -665,6 +665,7 @@ def search_sefaria_cached(key: str, query: str, offline_only: bool = False) -> l
         {"query": query, "size": 10, "type": "text", "field": "exact"},
     ]
     hits_out: list[dict[str, Any]] = []
+    had_transient_error = False
     for pl in payloads:
         try:
             res = http_post_json("https://www.sefaria.org/api/search-wrapper", pl, timeout=25)
@@ -693,10 +694,13 @@ def search_sefaria_cached(key: str, query: str, offline_only: bool = False) -> l
                             }
                         )
                 break
-        except Exception:
+        except Exception as exc:
+            had_transient_error = True
+            log.debug("Sefaria search-wrapper failed for %r: %s", query[:40], exc)
             continue
 
-    atomic_write_json(fpath, hits_out)
+    if hits_out or not had_transient_error:
+        atomic_write_json(fpath, hits_out)
     return hits_out
 
 
@@ -1686,7 +1690,7 @@ def main() -> int:
             df[w] += 1
             postings[w].append(sref)
             st = _proclitic_stem(w)
-            if st != w and st not in seen_stems_doc:
+            if st not in seen_stems_doc:
                 seen_stems_doc.add(st)
                 stem_df[st] += 1
                 stem_postings[st].add(sref)
@@ -1888,17 +1892,21 @@ def main() -> int:
             if df.get(w, 0) > n_docs * 0.25:
                 continue
             w_idf = idf.get(w, 0.5)
+            exact_matched_refs: set[str] = set()
             for sref in postings.get(w, ()):
+                exact_matched_refs.add(sref)
                 dl = doc_lens[sref]
                 tf = cand_pool[sref][4][w]
                 bm25_scores[sref] += qw * w_idf * bm25_tf(tf, dl)
-            # Also match proclitic-stripped stems (e.g. בליעל <-> הבליעל, ששלט <-> שלט)
-            for cand_stem in (w, _proclitic_stem(w)):
-                if len(cand_stem) >= 3 and cand_stem in stem_postings and stem_df.get(cand_stem, 0) <= n_docs * 0.15:
-                    st_idf = s_idf.get(cand_stem, 0.5) * 0.65
-                    for sref in stem_postings[cand_stem]:
-                        dl = doc_lens[sref]
-                        bm25_scores[sref] += qw * st_idf * bm25_tf(1, dl)
+            # Match proclitic-stripped stems only for docs not already matched on exact word `w`
+            cand_stem = _proclitic_stem(w)
+            if len(cand_stem) >= 3 and cand_stem in stem_postings and stem_df.get(cand_stem, 0) <= n_docs * 0.15:
+                st_idf = s_idf.get(cand_stem, 0.5) * 0.65
+                for sref in stem_postings[cand_stem]:
+                    if sref in exact_matched_refs:
+                        continue
+                    dl = doc_lens[sref]
+                    bm25_scores[sref] += qw * st_idf * bm25_tf(1, dl)
 
         # Ensure high-prior family hits & direct search wrapper hits don't get crowded out
         bm25_top = sorted(bm25_scores.items(), key=lambda kv: -kv[1])

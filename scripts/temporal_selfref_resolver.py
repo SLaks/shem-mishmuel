@@ -35,7 +35,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 import citation_zone_matcher as czm  # noqa: E402
 from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore  # noqa: E402
 from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
-from smlib.blind import enforce_canary_gate  # noqa: E402
+from smlib.blind import enforce_canary_gate, gate, load_verdicts_deterministic  # noqa: E402
 from smlib.catalog import (  # noqa: E402
     NODE_CATALOG,
     is_chronologically_prior_sm,
@@ -1521,7 +1521,8 @@ def prepare_selfref_blind(
     eff_db = Path(db_path) if db_path is not None else SQLITE_PATH
     with open_sqlite(eff_db, readonly=True) as con:
         pool = con.execute(
-            "SELECT unit_ref, section_title_he, he_text, he_ref FROM shem_mishmuel_corpus WHERE word_count >= 35 LIMIT 400"
+            "SELECT unit_ref, section_title_he, he_text, he_ref "
+            "FROM shem_mishmuel_corpus WHERE word_count >= 35 ORDER BY unit_ref LIMIT 400"
         ).fetchall()
 
     blind_dir = run_dir / "selfref_blind_batches"
@@ -1966,22 +1967,21 @@ def merge_selfref_verdicts(
     chosen_by_sref = key_doc.get("chosen_by_sref") or {}
 
     verdicts: dict[str, dict[str, Any]] = {}
-    for vf in sorted((run_dir / "selfref_blind_verdicts").glob("srbverdict_*.json")):
-        vd = json.loads(vf.read_text(encoding="utf-8"))
-        rows = vd if isinstance(vd, list) else vd.get("verdicts", [])
-        for r in rows:
-            bid = r.get("blind_id") or r.get("bid")
-            if bid:
-                verdicts[bid] = r
+    for r in load_verdicts_deterministic(run_dir / "selfref_blind_verdicts", pattern="srbverdict_*.json"):
+        bid = r.get("blind_id") or r.get("bid")
+        if bid:
+            verdicts[bid] = r
 
     canary_bids = [bid for bid, m in blind_meta.items() if m["is_canary"]]
     real_count = sum(1 for m in blind_meta.values() if not m["is_canary"])
-    false_acc = [bid for bid in canary_bids if verdicts.get(bid, {}).get("verdict") == "accepted"]
+    false_acc = [
+        bid for bid in canary_bids if verdicts.get(bid, {}).get("verdict") in ("accepted", "accepted_with_girsa_note")
+    ]
     enforce_canary_gate(
         len(canary_bids),
         len(false_acc),
         max_rate=0.03,
-        min_decoys=(1 if real_count > 0 and len(canary_bids) > 0 else 0),
+        min_decoys=(1 if real_count > 0 else 0),
         stage="selfref_blind_merge",
         log_path=LOGS_DIR / "pipeline_issues.jsonl",
     )
@@ -2001,9 +2001,10 @@ def merge_selfref_verdicts(
     for bid, meta in sorted(blind_meta.items()):
         if meta["is_canary"]:
             continue
+        gate(bid in verdicts, "selfref_blind_merge", "missing_verdict", f"Missing blind verdict for {bid}")
         v = verdicts[bid]
         it = by_sid[meta["sref_id"]]
-        if v.get("verdict") != "accepted":
+        if v.get("verdict") not in ("accepted", "accepted_with_girsa_note"):
             rejected += 1
             blind_rejected_audit.append(
                 {

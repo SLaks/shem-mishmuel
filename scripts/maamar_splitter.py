@@ -39,7 +39,7 @@ if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 
 from smlib.batching import pack_batches  # noqa: E402
-from smlib.blind import gate  # noqa: E402
+from smlib.blind import gate, load_verdicts_deterministic  # noqa: E402
 from smlib.catalog import CANONICAL_YEAR_HE, YEAR_MAP, era_for_year, section_title_he  # noqa: E402
 from smlib.hebrew_norm import norm_quotes as _sm_norm_quotes  # noqa: E402
 from smlib.hebrew_text import clean_html  # noqa: E402
@@ -568,18 +568,11 @@ def verify_split_outputs(run_dir: Path) -> int:
     authored_by_k: dict[str, list[list[int]]] = {}
     auth_dir = run_dir / "split_authored"
     if auth_dir.exists():
-        files = [f for f in sorted(auth_dir.glob("sauthored_*.json")) if not f.name.startswith("sauthored_retry_")]
-        files.extend(sorted(auth_dir.glob("sauthored_retry_*.json")))
-        for af in files:
-            try:
-                arr = json.loads(af.read_text(encoding="utf-8"))
-                for item in arr:
-                    k = item.get("k") or item.get("chapter_key")
-                    grps = item.get("groups")
-                    if k and isinstance(grps, list):
-                        authored_by_k[k] = grps
-            except Exception as e:
-                print(f"Malformed JSON in {af}: {e}")
+        for item in load_verdicts_deterministic(auth_dir, pattern="sauthored_*.json", dedupe_by_id=False):
+            k = item.get("k") or item.get("chapter_key")
+            grps = item.get("groups")
+            if k and isinstance(grps, list):
+                authored_by_k[k] = grps
 
     failed_items: list[dict[str, Any]] = []
     final_chapters: dict[str, Any] = {}
@@ -684,6 +677,29 @@ def cmd_apply_run(run_dir: Path) -> int:
                 loaded_by_sec_ch[(sec_id, ch_obj["chapter"])] = ch_obj
 
     seq_by_sec_year: Counter[tuple[str, int]] = Counter()
+    replacing_refs = {str(rec.get("sefaria_ref") or "").strip() for rec in chapters if rec.get("sefaria_ref")}
+    for sec_id in sorted({str(rec["section_id"]) for rec in chapters}):
+        sec_dir = SHARDS_DIR / sec_id
+        if not sec_dir.exists():
+            continue
+        for sp in sorted(sec_dir.glob("*.json")):
+            try:
+                ex_doc = json.loads(sp.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            ex_prov = str((ex_doc.get("provenance") or {}).get("sefaria_ref") or "").strip()
+            ex_base = re.sub(r":\d+(?:-\d+)?$", "", ex_prov)
+            if ex_prov in replacing_refs or ex_base in replacing_refs:
+                continue
+            ex_yr = int((ex_doc.get("year") or {}).get("numeric") or 0)
+            ex_seq = int(ex_doc.get("sequence_in_year") or 0)
+            if not ex_seq:
+                m_seq = re.search(r"-(\d+)$", str(ex_doc.get("maamar_id") or ""))
+                if m_seq:
+                    ex_seq = int(m_seq.group(1))
+            if ex_yr and ex_seq > seq_by_sec_year[(sec_id, ex_yr)]:
+                seq_by_sec_year[(sec_id, ex_yr)] = ex_seq
+
     units: list[dict[str, Any]] = []
 
     for rec in chapters:

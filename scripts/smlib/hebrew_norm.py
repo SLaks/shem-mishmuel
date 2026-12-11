@@ -26,6 +26,7 @@ __all__ = [
     "load_matching_lexicon",
     "norm_quotes",
     "fold_final_letters",
+    "expand_divine_name",
     "expand_piotrkow_contractions",
     "expand_search_abbreviations",
     "norm_search_text",
@@ -256,6 +257,19 @@ def _compiled_maps() -> dict[str, Any]:
 
 STOPWORDS_HE: frozenset[str] = _compiled_maps()["stopwords"]
 STOPWORDS_SKEL: frozenset[str] = frozenset(_INTERNAL_VAV_YOD_RE.sub("", w) if len(w) >= 3 else w for w in STOPWORDS_HE)
+
+
+_DIVINE_STANDALONE_RE = re.compile(r"(?<![\u05D0-\u05EA])ה['׳](?![\u05D0-\u05EA\"'])")
+
+
+def expand_divine_name(text: str | None, *, include_elokim: bool = True) -> str:
+    """Replace standalone Divine-Name abbreviations (`ה'`, `ה׳`) without corrupting geresh-elided words."""
+    if not text:
+        return ""
+    s = _DIVINE_STANDALONE_RE.sub("יהוה", text)
+    if include_elokim:
+        s = s.replace("אלקים", "אלהים").replace("אלוקים", "אלהים")
+    return s
 
 
 def expand_piotrkow_contractions(text: str | None) -> str:

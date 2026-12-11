@@ -24,7 +24,7 @@ import select_and_prepare_vague_blind as spvb  # noqa: E402
 import source_license_resolver as slr  # noqa: E402
 from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore  # noqa: E402
 from smlib.audits_store import load_audits_doc  # noqa: E402
-from smlib.blind import enforce_canary_gate, gate  # noqa: E402
+from smlib.blind import enforce_canary_gate, gate, load_verdicts_deterministic  # noqa: E402
 from smlib.catalog import (  # noqa: E402
     CANONICAL_BOOK_ORDER,
     CORPUS_META,
@@ -110,29 +110,24 @@ def clean_display_ref_he(raw_he_ref: str | None, sefaria_ref: str) -> str:
 
 def load_blind_verdicts(verdicts_dir: Path = VERDICTS_DIR) -> dict[str, dict[str, Any]]:
     verdicts: dict[str, dict[str, Any]] = {}
-    if not verdicts_dir.exists():
-        return verdicts
-    for vf in sorted(verdicts_dir.glob("verdicts_*.json")):
-        raw = json.loads(vf.read_text(encoding="utf-8"))
-        rows = raw if isinstance(raw, list) else raw.get("verdicts", [])
-        for row in rows:
-            bid = row.get("blind_id") or row.get("bid")
-            if not bid:
-                continue
-            src_c = (row.get("independent_source_claim_he") or row.get("src_claim") or "").strip()
-            tgt_c = (row.get("independent_target_claim_he") or row.get("tgt_claim") or "").strip()
-            verd = row.get("verdict") or row.get("v") or ""
-            g_note = (row.get("girsa_note_he") or row.get("girsa") or "").strip()
-            diyuk_ok = bool(row.get("diyuk_phrase_in_sefaria", row.get("diyuk_ok", True)))
-            gate(len(src_c) >= 8 and len(tgt_c) >= 8, "merge_vague_citations", "blank_claim", f"Blank claims on {bid}")
-            verdicts[bid] = {
-                "blind_id": bid,
-                "independent_source_claim_he": src_c,
-                "independent_target_claim_he": tgt_c,
-                "verdict": verd,
-                "girsa_note_he": g_note,
-                "diyuk_phrase_in_sefaria": diyuk_ok,
-            }
+    for row in load_verdicts_deterministic(verdicts_dir, pattern="verdicts_*.json"):
+        bid = row.get("blind_id") or row.get("bid")
+        if not bid:
+            continue
+        src_c = (row.get("independent_source_claim_he") or row.get("src_claim") or "").strip()
+        tgt_c = (row.get("independent_target_claim_he") or row.get("tgt_claim") or "").strip()
+        verd = row.get("verdict") or row.get("v") or ""
+        g_note = (row.get("girsa_note_he") or row.get("girsa") or "").strip()
+        diyuk_ok = bool(row.get("diyuk_phrase_in_sefaria", row.get("diyuk_ok", True)))
+        gate(len(src_c) >= 8 and len(tgt_c) >= 8, "merge_vague_citations", "blank_claim", f"Blank claims on {bid}")
+        verdicts[bid] = {
+            "blind_id": bid,
+            "independent_source_claim_he": src_c,
+            "independent_target_claim_he": tgt_c,
+            "verdict": verd,
+            "girsa_note_he": g_note,
+            "diyuk_phrase_in_sefaria": diyuk_ok,
+        }
     return verdicts
 
 
@@ -522,9 +517,7 @@ def main() -> int:
     for sp in sorted(SHARDS_DIR.rglob("*.json")):
         doc = json.loads(sp.read_text(encoding="utf-8"))
         mid = doc["maamar_id"]
-        if scoped_mids is None:
-            doc["citations"] = [c for c in doc.get("citations", []) if not c["citation_id"].startswith("cit-vag-")]
-        elif mid in scoped_mids:
+        if scoped_mids is None or mid in scoped_mids:
             kept_cits: list[dict[str, Any]] = []
             for c in doc.get("citations", []):
                 if c["citation_id"] in run_cids:
@@ -990,7 +983,7 @@ def main() -> int:
         new_audits.append(
             {
                 "audit_id": f"aud-{vid}",
-                "connection_class": "parallel_footnote",
+                "connection_class": "citation",
                 "target_object_id": vid,
                 "context_isolation_guarantee": {
                     "fresh_stateless_session": True,

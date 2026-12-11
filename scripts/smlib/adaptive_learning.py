@@ -25,14 +25,14 @@ if __package__ in (None, ""):
     _SCRIPTS_DIR = Path(__file__).resolve().parents[1]
     if str(_SCRIPTS_DIR) not in sys.path:
         sys.path.insert(0, str(_SCRIPTS_DIR))
-    from smlib.hebrew_norm import norm_quotes
+    from smlib.hebrew_norm import STOPWORDS_HE, norm_quotes
     from smlib.hebrew_text import strip_diacritics
-    from smlib.io import atomic_write_json
+    from smlib.io import atomic_write_json, file_lock
     from smlib.logging_utils import get_logger
 else:
-    from .hebrew_norm import norm_quotes
+    from .hebrew_norm import STOPWORDS_HE, norm_quotes
     from .hebrew_text import strip_diacritics
-    from .io import atomic_write_json
+    from .io import atomic_write_json, file_lock
     from .logging_utils import get_logger
 
 __all__ = [
@@ -41,9 +41,46 @@ __all__ = [
     "PIPELINE_POLICIES",
     "AdaptiveLearningStore",
     "load_learning_store",
+    "make_core_pair_key",
+    "make_witness_upgrade_key",
+    "resolve_learning_path",
     "record_typo_run_feedback",
     "sync_contextual_overrides_to_learning",
 ]
+
+
+def make_core_pair_key(anchor_text: str, sefaria_ref: str) -> str:
+    """Canonical key for `core_citation.rejected_citation_pairs` (`<anchor[:80]>=><sefaria_ref>`)."""
+    anchor = _strip_edge_punct(str(anchor_text or ""))
+    return f"{anchor[:80]}=>{str(sefaria_ref or '').strip()}"
+
+
+def make_witness_upgrade_key(old_ref: str, new_ref: str) -> str:
+    """Canonical key for `core_citation.learned_witness_upgrades` (`<old_ref>=><new_ref>`)."""
+    return f"{str(old_ref or '').strip()}=>{str(new_ref or '').strip()}"
+
+
+def resolve_learning_path(
+    run_dir: Path | None,
+    learning_path: Path | None = None,
+    use_learning: bool = True,
+    *,
+    repo_root: Path | None = None,
+) -> Path | None:
+    """Resolve effective learning JSON path while isolating temp/test `run_dir` outside the repo."""
+    if not use_learning:
+        return None
+    if learning_path is not None:
+        return Path(learning_path)
+    root = repo_root if repo_root is not None else ROOT
+    if run_dir is not None:
+        try:
+            if Path(run_dir).resolve().is_relative_to(root.resolve()):
+                return DEFAULT_LEARNING_PATH
+        except OSError:
+            pass
+    return None
+
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_LEARNING_PATH = ROOT / "local_db" / "pipeline_learning.json"
@@ -208,7 +245,7 @@ class AdaptiveLearningStore:
             verdict = str(row.get("verdict") or "")
             if not sref or not anchor:
                 continue
-            pair_key = f"{anchor[:80]}=>{sref}"
+            pair_key = make_core_pair_key(anchor, sref)
             if verdict in ("rejected", "escalate_rejected", "wrong_source"):
                 self.record_observation(
                     "core_citation",
@@ -262,12 +299,12 @@ class AdaptiveLearningStore:
                     self.record_observation(
                         "core_citation",
                         "learned_witness_upgrades",
-                        f"{old_ref}=>{sref}",
+                        make_witness_upgrade_key(old_ref, sref),
                         outcome="accept",
                         source_id=mid,
                         run_id=run_id,
                         example=anchor[:120],
-                        payload={"old_ref": old_ref, "new_ref": sref},
+                        payload={"old_ref": old_ref, "new_ref": sref, "anchor_text": anchor[:120]},
                     )
                     counts["upgrades"] += 1
         self.mark_run_applied("core_citation", run_id)
@@ -275,7 +312,8 @@ class AdaptiveLearningStore:
 
     def save(self) -> Path:
         self.doc["updated_at"] = _utc_now()
-        return atomic_write_json(self.path, self.doc, indent=2)
+        with file_lock(self.path):
+            return atomic_write_json(self.path, self.doc, indent=2)
 
     def has_applied_run(self, pipeline: str, run_id: str) -> bool:
         if not run_id:
@@ -629,7 +667,7 @@ def sync_contextual_overrides_to_learning(
     store: AdaptiveLearningStore,
     *,
     run_id: str = "contextual_override_sync",
-    force_replay: bool = True,
+    force_replay: bool = False,
 ) -> dict[str, Any]:
     """Promote recurring consonant-locked contextual nikud overrides into transferable bigram rules.
 
@@ -698,11 +736,11 @@ def sync_contextual_overrides_to_learning(
             ctx_snip = " ".join(toks[max(0, ti - 2) : min(len(toks), ti + 3)])
             if ti + 1 < len(toks):
                 nxt_cons = _strip_edge_punct(toks[ti + 1])
-                if len(nxt_cons) >= 2:
+                if len(nxt_cons) >= 3 and nxt_cons not in STOPWORDS_HE:
                     bigram_votes[("next", core_cons, nxt_cons)][pointed_core].append((mid, ctx_snip))
             if ti >= 1:
                 prv_cons = _strip_edge_punct(toks[ti - 1])
-                if len(prv_cons) >= 2:
+                if len(prv_cons) >= 3 and prv_cons not in STOPWORDS_HE:
                     bigram_votes[("prev", core_cons, prv_cons)][pointed_core].append((mid, ctx_snip))
 
     # Build corpus-wide bigram evidence across all shards so minority exceptions cannot falsely promote

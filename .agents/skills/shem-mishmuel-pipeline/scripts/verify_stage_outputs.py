@@ -46,7 +46,7 @@ from smlib.batching import pack_batches  # noqa: E402
 from smlib.blind import GateError, enforce_canary_gate, gate, load_verdicts_map  # noqa: E402
 from smlib.catalog import STREAM_LABELS_HE, VALID_RELS, VALID_ROLES  # noqa: E402
 from smlib.hebrew_text import DIACRITICS_RE  # noqa: E402
-from smlib.io import atomic_write_json, atomic_write_text, open_sqlite  # noqa: E402
+from smlib.io import atomic_write_json, atomic_write_text, file_lock, open_sqlite  # noqa: E402
 
 RAW_DIR = ROOT / "local_db" / "sefaria_raw"
 NAKDAN_DIR = RAW_DIR / "nakdan"
@@ -98,18 +98,19 @@ def load_existing_issue_keys() -> set[str]:
 def append_issues(records: list[dict[str, Any]]) -> int:
     issues_p, _ = _effective_issues_path()
     issues_p.parent.mkdir(parents=True, exist_ok=True)
-    seen = load_existing_issue_keys()
     added = 0
     now_iso = datetime.now(timezone.utc).isoformat()
-    with issues_p.open("a", encoding="utf-8") as f:
-        for rec in records:
-            dk = rec.get("dedup_key") or f"{rec.get('stage')}:{rec.get('issue_type')}:{rec.get('target_id')}"
-            if dk in seen:
-                continue
-            seen.add(dk)
-            payload = {"logged_at": now_iso, "dedup_key": dk, **rec}
-            f.write(json.dumps(payload, ensure_ascii=False) + "\n")
-            added += 1
+    with file_lock(issues_p):
+        seen = load_existing_issue_keys()
+        with issues_p.open("a", encoding="utf-8") as f:
+            for rec in records:
+                dk = rec.get("dedup_key") or f"{rec.get('stage')}:{rec.get('issue_type')}:{rec.get('target_id')}"
+                if dk in seen:
+                    continue
+                seen.add(dk)
+                payload = {"logged_at": now_iso, "dedup_key": dk, **rec}
+                f.write(json.dumps(payload, ensure_ascii=False) + "\n")
+                added += 1
     return added
 
 
@@ -745,13 +746,22 @@ def check_vague_author_stage(run_dir: Path, log_issues: bool = True) -> int:
         print(f"VAGUE-AUTHOR CHECK FAILED: Missing {db_path}")
         return 2
 
+    ext_table_cache: dict[int, bool] = {}
+
     def _ref_in_sqlite(conn_obj: Any, sref_val: str) -> bool:
         if conn_obj.execute("SELECT 1 FROM segments WHERE sefaria_ref = ? LIMIT 1", (sref_val,)).fetchone() is not None:
             return True
-        if (
-            conn_obj.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments'").fetchone()
-            is not None
-        ):
+        cid = id(conn_obj)
+        has_ext = ext_table_cache.get(cid)
+        if has_ext is None:
+            has_ext = (
+                conn_obj.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments'"
+                ).fetchone()
+                is not None
+            )
+            ext_table_cache[cid] = has_ext
+        if has_ext:
             return (
                 conn_obj.execute("SELECT 1 FROM external_segments WHERE ext_ref = ? LIMIT 1", (sref_val,)).fetchone()
                 is not None
