@@ -613,7 +613,25 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.85,
-        "audit_id": "aud-cit-miketz-5671-01-01"
+        "audit_id": "aud-cit-miketz-5671-01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7297,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.57,
+            "relevance": 0.8583,
+            "topic_alignment": 0.6846,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
       },
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -624,9 +642,9 @@
       "citation_id": "cit-miketz-5671-01-04",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 30,
-        "char_end": 56,
-        "exact_text": "הקב\"ה עצתן של שבטים עוד לא"
+        "char_start": 6,
+        "char_end": 62,
+        "exact_text": "הן יהרוס ולא יבנה משהרס הקב\"ה עצתן של שבטים עוד לא נבנית"
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
@@ -634,7 +652,7 @@
       "display_ref_he": "בראשית רבה צ״א:א׳",
       "sefaria_ref": "Bereshit Rabbah 91:1",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_91.1",
-      "canonical_excerpt_he": "וַיַּרְא יַעֲקֹב כִּי יֶשׁ שֶׁבֶר בְּמִצְרָיִם (בראשית מב, א), (תהלים קמו, ה): אַשְׁרֵי שֶׁאֵל יַעֲקֹב בְּעֶזְרוֹ שִׂבְרוֹ עַל ה' אֱלֹהָיו. וַיַּרְא יַעֲקֹב כִּי יֶשׁ שֶׁבֶר בְּמִצְרָיִם, (איוב יב, יד): הֵן יַהֲרוֹס וְלֹא יִבָּנֶה, הָרַס הַקָּדוֹשׁ בָּרוּךְ הוּא עֲצָתָן שֶׁל שְׁבָטִים עוֹד לֹא נִבְנָה, (איוב יב,יד): יִ",
+      "canonical_excerpt_he": "...וַיַּרְא יַעֲקֹב כִּי יֶשׁ שֶׁבֶר בְּמִצְרָיִם, (איוב יב, יד): הֵן יַהֲרוֹס וְלֹא יִבָּנֶה, הָרַס הַקָּדוֹשׁ בָּרוּךְ הוּא עֲצָתָן שֶׁל שְׁבָטִים עוֹד לֹא נִבְנָה, (איוב יב,יד): יִסְגֹּר עַל אִישׁ וְלֹא יִפָּתֵחַ, אֵלּוּ עֲשֶׂרֶת הַשְּׁבָטִים שֶׁהָיוּ נִכְנָסִין וְיוֹצְאִין לְמִצְרַיִם וְלֹא הָיוּ יוֹדְעִים שֶׁיּוֹסֵף קַיָּם, וּלְיַעֲקֹב נִתְגַּלֶּה שֶׁיּוֹסֵף קַיָּם, שֶׁנֶּאֱמַר: וַיַּרְא יַעֲקֹב כִּי יֶשׁ שֶׁבֶר בְּמִצְרָיִם, כִּי יֶשׁ שֶׁבֶר, זֶה הָרָעָב. כִּי יֵשׁ סֵבֶר, זֶה הַשָּׂבָע. כִּי יֶשׁ שֶׁבֶר, (בראשית לט, א): וְיוֹסֵף הוּרַד מִצְרָיְמָה, כִּי יֵשׁ סֵבֶר,...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -645,55 +663,44 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.99,
-        "audit_id": "aud-cit-miketz-5671-01-04"
+        "audit_id": "aud-cit-miketz-5671-01-04",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8582,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7965,
+            "relevance": 0.8647,
+            "topic_alignment": 0.8613,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "quote_spans": [
         [
-          238,
-          290
+          66,
+          153
         ]
       ],
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
-    },
-    {
-      "citation_id": "cit-miketz-5671-01-08",
-      "seg_index": 3,
-      "source_anchor": {
-        "char_start": 150,
-        "char_end": 177,
-        "exact_text": "הגוף, וע\"כ אין בו מצות שמחה"
-      },
-      "category": "acharonim_chassidus",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "פרי צדיק, חנוכה ט׳:א׳",
-      "sefaria_ref": "Peri Tzadik, Chanukah 9:1",
-      "sefaria_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_9.1",
-      "canonical_excerpt_he": "...ואגדות כו' וע\"כ אף שבעצרת שהוא זמן מ\"ת שניתנו לוחות ראשונות יש בו מצות שמחה ואכילה והכל מודים בעצרת דבעינן נמי לכם (כמ\"ש פסחים סח:) מ\"מ ביוהכ\"פ שהוא קדושת היו\"ט לישראל שניתנו בו לוחות אחרונות שכלול בהם כל התושבע\"פ אין בו מצות אכילה ואדרבה הוא יום צום. שכן הוא דרכה של תורה כו' וכבר אמרנו במ\"ש ואל תתאוה לשולחנם של מלכים כו' שבודאי מי שמורגל בפת במלח לא יתאוה לתענוגים. והול\"ל שאל תתאוה למאכלים טובים. רק המכוון לשולחן שלמה המע\"ה שנכתבה סעודתו בד\"ת שהיא אכילה בקדושה. ועז\"א ששולחנך גדול כו' והיינו שהעמל בתושבע\"פ ולא כשלמה המע\"ה שזכה לכל התושבע\"פ בחלום מצד...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.85,
-        "audit_id": "aud-cit-miketz-5671-01-08"
-      },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pri Tzaddik, Lublin, 1901",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001986677",
-      "quote_spans": [
-        [
-          66,
-          78
-        ]
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-miketz-5671-01-s02-01",
+          "sefaria_ref": "Job 12:14",
+          "display_he": "איוב י״ב:י״ד",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
       ]
     },
     {
@@ -721,7 +728,27 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.95,
-        "audit_id": "aud-cit-mem-miketz-5671-01-s03-01"
+        "audit_id": "aud-cit-mem-miketz-5671-01-s03-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7127,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.6083,
+            "relevance": 0.6838,
+            "topic_alignment": 0.7145,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.65,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
       },
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
@@ -731,8 +758,20 @@
         {
           "char_start": 428,
           "char_end": 446,
-          "exact_text": "ונהנים מזיו השכינה"
+          "exact_text": "ונהנים מזיו השכינה",
+          "quote_spans": [
+            [
+              281,
+              312
+            ]
+          ]
         }
+      ],
+      "quote_spans": [
+        [
+          229,
+          266
+        ]
       ]
     },
     {
@@ -740,8 +779,8 @@
       "seg_index": 3,
       "source_anchor": {
         "char_start": 596,
-        "char_end": 630,
-        "exact_text": "יפה שעה אחת של קורת רוח בעוה\"ב, אך"
+        "char_end": 626,
+        "exact_text": "יפה שעה אחת של קורת רוח בעוה\"ב"
       },
       "category": "mishnah_tosefta",
       "citation_mode": "direct_quote",
@@ -760,7 +799,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.99,
-        "audit_id": "aud-cit-miketz-5671-01-09"
+        "audit_id": "aud-cit-miketz-5671-01-09",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9208,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.9071,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "quote_spans": [
         [
@@ -798,7 +855,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.85,
-        "audit_id": "aud-cit-miketz-5671-01-11"
+        "audit_id": "aud-cit-miketz-5671-01-11",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
@@ -845,7 +920,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.96,
-        "audit_id": "aud-cit-iv-miketz-5671-01-s03-01"
+        "audit_id": "aud-cit-iv-miketz-5671-01-s03-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9174,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.8833,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -892,7 +985,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.99,
-        "audit_id": "aud-cit-miketz-5671-01-12"
+        "audit_id": "aud-cit-miketz-5671-01-12",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "quote_spans": [
         [
@@ -930,7 +1041,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 1.0,
-        "audit_id": "aud-cit-miketz-5671-01-02"
+        "audit_id": "aud-cit-miketz-5671-01-02",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "quote_spans": [
         [
@@ -981,7 +1110,31 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.99,
-        "audit_id": "aud-cit-miketz-5671-01-15"
+        "audit_id": "aud-cit-miketz-5671-01-15",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.4288,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.8866,
+            "surrounding_context": 0.3,
+            "work_authority_match": 0.22,
+            "span_boundary_integrity": 0.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.12
+          },
+          "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
+            "EXPLICIT_WORK_MISMATCH",
+            "DANGLING_PREFIX_TAIL",
+            "TRUNCATED_QUOTE_EDGE",
+            "UNATTRIBUTED_LATE_CONCURRENCY"
+          ],
+          "recommended_action": "re_retrieve_classical_or_prune"
+        }
       },
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
@@ -1019,7 +1172,27 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.99,
-        "audit_id": "aud-cit-miketz-5671-01-16"
+        "audit_id": "aud-cit-miketz-5671-01-16",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6947,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.3,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
       },
       "quote_spans": [
         [
@@ -1057,7 +1230,29 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.99,
-        "audit_id": "aud-cit-miketz-5671-01-17"
+        "audit_id": "aud-cit-miketz-5671-01-17",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5337,
+          "weakest_dimension": "chronological_plausibility",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.3,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.65,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.05
+          },
+          "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
+            "TRUNCATED_QUOTE_EDGE",
+            "POST_1926_ANACHRONISM"
+          ],
+          "recommended_action": "re_retrieve_classical_or_prune"
+        }
       },
       "quote_spans": [
         [
@@ -1095,7 +1290,29 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.99,
-        "audit_id": "aud-cit-miketz-5671-01-18"
+        "audit_id": "aud-cit-miketz-5671-01-18",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5428,
+          "weakest_dimension": "chronological_plausibility",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.3,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.3,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.12
+          },
+          "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
+            "TRUNCATED_QUOTE_EDGE",
+            "UNATTRIBUTED_LATE_CONCURRENCY"
+          ],
+          "recommended_action": "re_retrieve_classical_or_prune"
+        }
       },
       "quote_spans": [
         [
@@ -1133,12 +1350,97 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.95,
-        "audit_id": "aud-cit-mem-miketz-5671-01-s04-01"
+        "audit_id": "aud-cit-mem-miketz-5671-01-s04-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5219,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.4333,
+            "relevance": 0.6858,
+            "topic_alignment": 0.2124,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "LEXICAL_COLLAPSE"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
+        }
       },
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Beeri Edition, Koren, Jerusalem, 2019",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH005271179/NLI"
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH005271179/NLI",
+      "quote_spans": [
+        [
+          158,
+          195
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-iv-miketz-5671-01-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 6,
+        "char_end": 23,
+        "exact_text": "הן יהרוס ולא יבנה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "איוב י״ב:י״ד",
+      "sefaria_ref": "Job 12:14",
+      "sefaria_url": "https://www.sefaria.org/Job_12.14",
+      "canonical_excerpt_he": "הֵ֣ן יַ֭הֲרוֹס וְלֹ֣א יִבָּנֶ֑ה יִסְגֹּ֥ר עַל־אִ֝֗ישׁ וְלֹ֣א יִפָּתֵֽחַ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.94,
+        "audit_id": "aud-cit-iv-miketz-5671-01-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9278,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-miketz-5671-01-04",
+          "sefaria_ref": "Bereshit Rabbah 91:1",
+          "display_he": "בראשית רבה צ״א:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     }
   ],
   "parallels": [

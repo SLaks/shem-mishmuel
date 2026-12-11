@@ -430,7 +430,25 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5675-02-s02-01"
+        "audit_id": "aud-cit-chanukah-5675-02-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6966,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.5033,
+            "relevance": 0.8352,
+            "topic_alignment": 0.78,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
@@ -461,7 +479,25 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5675-02-s02-03"
+        "audit_id": "aud-cit-chanukah-5675-02-s02-03",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8936,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.8565,
+            "relevance": 0.9,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
@@ -499,7 +535,28 @@
         "status": "verified_girsa_variant",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
-        "audit_id": "aud-cit-chanukah-5675-02-s03-01"
+        "audit_id": "aud-cit-chanukah-5675-02-s03-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5199,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.4333,
+            "relevance": 0.7369,
+            "topic_alignment": 0.2917,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.4,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "LEXICAL_COLLAPSE",
+            "LITURGY_VARIANT_CONFLICT"
+          ],
+          "recommended_action": "prefer_liturgical_witness"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
@@ -549,22 +606,33 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5675-02-s03-02"
+        "audit_id": "aud-cit-chanukah-5675-02-s03-02",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5489,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.3952,
+            "relevance": 0.508,
+            "topic_alignment": 0.3474,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "LEXICAL_COLLAPSE"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-chanukah-5675-02-s03-03",
-          "sefaria_ref": "Rashi on II Chronicles 8:4:1",
-          "display_he": "רש\"י על דברי הימים ב ח׳:ד׳:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ]
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-chanukah-5675-02-s03-03",
@@ -590,29 +658,31 @@
         "status": "verified_girsa_variant",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
-        "audit_id": "aud-cit-chanukah-5675-02-s03-03"
+        "audit_id": "aud-cit-chanukah-5675-02-s03-03",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7786,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.648,
+            "relevance": 0.9,
+            "topic_alignment": 0.7454,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC0",
       "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_version_title": "Sefaria Vocalized Edition",
       "source_version_url": "https://www.sefaria.org/",
-      "chain_children": [
-        {
-          "citation_id": "cit-chanukah-5675-02-s03-02",
-          "sefaria_ref": "II Chronicles 8:4",
-          "display_he": "דברי הימים ב ח׳:ד׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-chanukah-5675-02-s03-05",
-          "sefaria_ref": "Bereshit Rabbah 56:11",
-          "display_he": "בראשית רבה נ״ו:י״א",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
       "quote_spans": [
         [
           374,
@@ -643,7 +713,25 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5675-02-s03-04"
+        "audit_id": "aud-cit-chanukah-5675-02-s03-04",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6978,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.565,
+            "relevance": 0.6091,
+            "topic_alignment": 0.6807,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
@@ -682,7 +770,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.97,
-        "audit_id": "aud-cit-iv-chanukah-5675-02-s03-01"
+        "audit_id": "aud-cit-iv-chanukah-5675-02-s03-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -728,22 +834,33 @@
         "status": "verified_girsa_variant",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
-        "audit_id": "aud-cit-chanukah-5675-02-s03-05"
+        "audit_id": "aud-cit-chanukah-5675-02-s03-05",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7771,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.7571,
+            "relevance": 0.837,
+            "topic_alignment": 0.8305,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.65,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
       "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
-      "cited_via": [
-        {
-          "citation_id": "cit-chanukah-5675-02-s03-03",
-          "sefaria_ref": "Rashi on II Chronicles 8:4:1",
-          "display_he": "רש\"י על דברי הימים ב ח׳:ד׳:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
       "chain_children": [
         {
           "citation_id": "cit-iv-chanukah-5675-02-s03-01",
@@ -786,7 +903,28 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.86,
-        "audit_id": "aud-cit-cue-chanukah-5675-02-s03-033"
+        "audit_id": "aud-cit-cue-chanukah-5675-02-s03-033",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5428,
+          "weakest_dimension": "chronological_plausibility",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.8438,
+            "relevance": 0.9,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.22,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.12
+          },
+          "action_flags": [
+            "EXPLICIT_WORK_MISMATCH",
+            "UNATTRIBUTED_LATE_CONCURRENCY"
+          ],
+          "recommended_action": "re_retrieve_classical_or_prune"
+        }
       },
       "chain_children": [
         {
@@ -833,7 +971,27 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.97,
-        "audit_id": "aud-cit-iv-chanukah-5675-02-s03-02"
+        "audit_id": "aud-cit-iv-chanukah-5675-02-s03-02",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7871,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.53,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
       },
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",

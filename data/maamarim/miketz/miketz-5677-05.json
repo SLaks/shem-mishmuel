@@ -158,22 +158,36 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.99,
-        "audit_id": "aud-cit-miketz-5677-05-03"
+        "audit_id": "aud-cit-miketz-5677-05-03",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.504,
+          "weakest_dimension": "chronological_plausibility",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.3,
+            "work_authority_match": 0.22,
+            "span_boundary_integrity": 0.65,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.12
+          },
+          "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
+            "EXPLICIT_WORK_MISMATCH",
+            "TRUNCATED_QUOTE_EDGE",
+            "UNATTRIBUTED_LATE_CONCURRENCY"
+          ],
+          "recommended_action": "re_retrieve_classical_or_prune"
+        }
       },
       "quote_spans": [
         [
           281,
           294
         ]
-      ],
-      "chain_children": [
-        {
-          "citation_id": "cit-miketz-5677-05-01",
-          "sefaria_ref": "Zechariah 4:14",
-          "display_he": "זכריה ד׳:י״ד",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
       ],
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
@@ -205,17 +219,28 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 1.0,
-        "audit_id": "aud-cit-miketz-5677-05-01"
-      },
-      "cited_via": [
-        {
-          "citation_id": "cit-miketz-5677-05-03",
-          "sefaria_ref": "Bnei Yissaschar, Kislev and Tevet 4:105:1",
-          "display_he": "בני יששכר, כסלו-טבת ד׳:ק״ה:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
+        "audit_id": "aud-cit-miketz-5677-05-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7871,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.53,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
         }
-      ],
+      },
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
@@ -246,7 +271,27 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.85,
-        "audit_id": "aud-cit-miketz-5677-05-04"
+        "audit_id": "aud-cit-miketz-5677-05-04",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8354,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.65,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "DANGLING_PREFIX_TAIL"
+          ],
+          "recommended_action": "blind_review_span_boundary_integrity"
+        }
       },
       "quote_spans": [
         [

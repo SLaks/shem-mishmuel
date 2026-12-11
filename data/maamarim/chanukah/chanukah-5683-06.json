@@ -913,7 +913,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.97,
-        "audit_id": "aud-cit-chanukah-5683-06-s02-01"
+        "audit_id": "aud-cit-chanukah-5683-06-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
@@ -951,7 +969,27 @@
         "status": "verified_girsa_variant",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
-        "audit_id": "aud-cit-chanukah-5683-06-s02-02"
+        "audit_id": "aud-cit-chanukah-5683-06-s02-02",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6672,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.442,
+            "relevance": 0.8991,
+            "topic_alignment": 0.6383,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "LEXICAL_COLLAPSE"
+          ],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
@@ -988,7 +1026,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.95,
-        "audit_id": "aud-cit-chanukah-5683-06-s02-03"
+        "audit_id": "aud-cit-chanukah-5683-06-s02-03",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.737,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.6098,
+            "relevance": 0.7554,
+            "topic_alignment": 0.7156,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.92
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
       },
       "source_text_available": true,
       "source_provider": "sefaria",
@@ -1027,22 +1083,31 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5683-06-s02-04"
+        "audit_id": "aud-cit-chanukah-5683-06-s02-04",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-chanukah-5683-06-s02-05",
-          "sefaria_ref": "Targum Jonathan on Genesis 16:12",
-          "display_he": "תרגום יונתן על בראשית ט״ז:י״ב",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
       "quote_spans": [
         [
           0,
@@ -1074,22 +1139,34 @@
         "status": "verified_girsa_variant",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
-        "audit_id": "aud-cit-chanukah-5683-06-s02-05"
+        "audit_id": "aud-cit-chanukah-5683-06-s02-05",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.4308,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.425,
+            "relevance": 0.4401,
+            "topic_alignment": 0.1711,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.4,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "LEXICAL_COLLAPSE",
+            "LITURGY_VARIANT_CONFLICT"
+          ],
+          "recommended_action": "prefer_liturgical_witness"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Targum Jonathan on Genesis",
       "source_version_url": "http://toratemetfreeware.com/",
-      "chain_children": [
-        {
-          "citation_id": "cit-chanukah-5683-06-s02-04",
-          "sefaria_ref": "Genesis 16:12",
-          "display_he": "בראשית ט״ז:י״ב",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
       "quote_spans": [
         [
           0,
@@ -1120,22 +1197,31 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5683-06-s02-06"
+        "audit_id": "aud-cit-chanukah-5683-06-s02-06",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.759,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.6098,
+            "relevance": 0.9,
+            "topic_alignment": 0.7375,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "WikiSource Rashi",
-      "source_version_url": "https://he.wikisource.org/wiki/תלמוד_בבלי",
-      "chain_children": [
-        {
-          "citation_id": "cit-chanukah-5683-06-s02-07",
-          "sefaria_ref": "Ezekiel 23:20",
-          "display_he": "יחזקאל כ״ג:כ׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ]
+      "source_version_url": "https://he.wikisource.org/wiki/תלמוד_בבלי"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s02-07",
@@ -1160,22 +1246,31 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5683-06-s02-07"
+        "audit_id": "aud-cit-chanukah-5683-06-s02-07",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9278,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "cited_via": [
-        {
-          "citation_id": "cit-chanukah-5683-06-s02-06",
-          "sefaria_ref": "Rashi on Rosh Hashanah 3a:3:2",
-          "display_he": "רש\"י על ראש השנה ג׳ ע״א:ג׳:ב׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ]
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-chanukah-5683-06-s02-08",
@@ -1200,7 +1295,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.97,
-        "audit_id": "aud-cit-chanukah-5683-06-s02-08"
+        "audit_id": "aud-cit-chanukah-5683-06-s02-08",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9278,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -1231,7 +1344,25 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5683-06-s02-09"
+        "audit_id": "aud-cit-chanukah-5683-06-s02-09",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.546,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.3263,
+            "relevance": 0.588,
+            "topic_alignment": 0.3331,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
@@ -1262,7 +1393,25 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5683-06-s02-10"
+        "audit_id": "aud-cit-chanukah-5683-06-s02-10",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5931,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.3931,
+            "relevance": 0.6492,
+            "topic_alignment": 0.4101,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
@@ -1293,7 +1442,27 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5683-06-s03-01"
+        "audit_id": "aud-cit-chanukah-5683-06-s03-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.4354,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.325,
+            "relevance": 0.5436,
+            "topic_alignment": 0.0891,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "LEXICAL_COLLAPSE"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -1332,7 +1501,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.95,
-        "audit_id": "aud-cit-cue-chanukah-5683-06-s03-086"
+        "audit_id": "aud-cit-cue-chanukah-5683-06-s03-086",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5171,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.3263,
+            "relevance": 0.5153,
+            "topic_alignment": 0.2815,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_topic_alignment"
+        }
       },
       "source_url": "https://www.sefaria.org/Esther_Rabbah_3.13",
       "source_license": "CC-BY-NC",
@@ -1363,7 +1550,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.97,
-        "audit_id": "aud-cit-chanukah-5683-06-s03-04"
+        "audit_id": "aud-cit-chanukah-5683-06-s03-04",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -1402,7 +1607,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.95,
-        "audit_id": "aud-cit-cue-chanukah-5683-06-s03-087"
+        "audit_id": "aud-cit-cue-chanukah-5683-06-s03-087",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.725,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.5529,
+            "relevance": 0.9,
+            "topic_alignment": 0.6713,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
       },
       "source_url": "https://www.sefaria.org/Rashi_on_Exodus_17.8.1",
       "quote_spans": [
@@ -1439,7 +1662,25 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5683-06-s03-06"
+        "audit_id": "aud-cit-chanukah-5683-06-s03-06",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7398,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.5778,
+            "relevance": 0.9,
+            "topic_alignment": 0.6992,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
@@ -1476,7 +1717,25 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5683-06-s04-01"
+        "audit_id": "aud-cit-chanukah-5683-06-s04-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8828,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.8333,
+            "relevance": 0.9052,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -1513,7 +1772,25 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5683-06-s04-02"
+        "audit_id": "aud-cit-chanukah-5683-06-s04-02",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7867,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.6704,
+            "relevance": 0.8611,
+            "topic_alignment": 0.7629,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -1554,7 +1831,25 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5683-06-s04-03"
+        "audit_id": "aud-cit-chanukah-5683-06-s04-03",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6388,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.4775,
+            "relevance": 0.6312,
+            "topic_alignment": 0.479,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
@@ -1605,7 +1900,25 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5683-06-s04-04"
+        "audit_id": "aud-cit-chanukah-5683-06-s04-04",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.809,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7208,
+            "relevance": 0.8092,
+            "topic_alignment": 0.8022,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -1642,7 +1955,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.97,
-        "audit_id": "aud-cit-chanukah-5683-06-s04-05"
+        "audit_id": "aud-cit-chanukah-5683-06-s04-05",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9278,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -1675,7 +2006,27 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.95,
-        "audit_id": "aud-cit-cue-chanukah-5683-06-s04-089"
+        "audit_id": "aud-cit-cue-chanukah-5683-06-s04-089",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5272,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.4725,
+            "relevance": 0.3939,
+            "topic_alignment": 0.2893,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
+        }
       },
       "source_url": "https://www.sefaria.org/Bava_Kamma_17a.10",
       "quote_spans": [
@@ -1712,7 +2063,25 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5683-06-s04-08"
+        "audit_id": "aud-cit-chanukah-5683-06-s04-08",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8444,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7825,
+            "relevance": 0.8677,
+            "topic_alignment": 0.8503,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -1743,7 +2112,27 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5683-06-s04-09"
+        "audit_id": "aud-cit-chanukah-5683-06-s04-09",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7193,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.7208,
+            "relevance": 0.8218,
+            "topic_alignment": 0.8022,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.53,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -1775,7 +2164,25 @@
         "status": "verified_girsa_variant",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
-        "audit_id": "aud-cit-chanukah-5683-06-s04-10"
+        "audit_id": "aud-cit-chanukah-5683-06-s04-10",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8379,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7531,
+            "relevance": 0.9,
+            "topic_alignment": 0.8274,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "Public Domain",
@@ -1812,7 +2219,25 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5683-06-s05-01"
+        "audit_id": "aud-cit-chanukah-5683-06-s05-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8571,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7974,
+            "relevance": 0.8511,
+            "topic_alignment": 0.862,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
@@ -1849,7 +2274,25 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5683-06-s05-02"
+        "audit_id": "aud-cit-chanukah-5683-06-s05-02",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8674,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.8055,
+            "relevance": 0.9,
+            "topic_alignment": 0.8683,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "Public Domain",
@@ -1889,7 +2332,27 @@
         "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
         "confidence": 0.5,
-        "audit_id": "aud-cit-cue-chanukah-5683-06-s05-090"
+        "audit_id": "aud-cit-cue-chanukah-5683-06-s05-090",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
       }
     },
     {
@@ -1915,7 +2378,27 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5683-06-s06-01"
+        "audit_id": "aud-cit-chanukah-5683-06-s06-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.4782,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.2332,
+            "relevance": 0.3791,
+            "topic_alignment": 0.3609,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
@@ -1952,7 +2435,25 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5683-06-s06-02"
+        "audit_id": "aud-cit-chanukah-5683-06-s06-02",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -1992,7 +2493,27 @@
         "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
         "confidence": 0.5,
-        "audit_id": "aud-cit-cue-chanukah-5683-06-s06-091"
+        "audit_id": "aud-cit-cue-chanukah-5683-06-s06-091",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
       }
     },
     {
@@ -2018,7 +2539,25 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5683-06-s06-04"
+        "audit_id": "aud-cit-chanukah-5683-06-s06-04",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8114,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7208,
+            "relevance": 0.8295,
+            "topic_alignment": 0.8022,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -2056,7 +2595,27 @@
         "status": "verified_girsa_variant",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
-        "audit_id": "aud-cit-chanukah-5683-06-s06-05"
+        "audit_id": "aud-cit-chanukah-5683-06-s06-05",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6492,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.6151,
+            "relevance": 0.9041,
+            "topic_alignment": 0.7953,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.4,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "LITURGY_VARIANT_CONFLICT"
+          ],
+          "recommended_action": "prefer_liturgical_witness"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",

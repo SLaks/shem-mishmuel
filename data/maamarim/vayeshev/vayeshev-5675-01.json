@@ -965,7 +965,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5675-01-s02-01"
+        "audit_id": "aud-cit-vayeshev-5675-01-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8448,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7825,
+            "relevance": 0.8177,
+            "topic_alignment": 0.8503,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -1002,7 +1020,27 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 1.0,
-        "audit_id": "aud-cit-vayeshev-5675-01-s02-02"
+        "audit_id": "aud-cit-vayeshev-5675-01-s02-02",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7768,
+          "weakest_dimension": "relevance",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 0.58,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.92
+          },
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
       },
       "source_text_available": true,
       "source_provider": "sefaria",
@@ -1054,7 +1092,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5675-01-s02-03"
+        "audit_id": "aud-cit-vayeshev-5675-01-s02-03",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8016,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7208,
+            "relevance": 0.7986,
+            "topic_alignment": 0.8022,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -1086,7 +1142,27 @@
         "status": "verified_girsa_variant",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
-        "audit_id": "aud-cit-vayeshev-5675-01-s02-04"
+        "audit_id": "aud-cit-vayeshev-5675-01-s02-04",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7484,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.8187,
+            "relevance": 0.8915,
+            "topic_alignment": 0.8786,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.53,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -1117,7 +1193,25 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5675-01-s02-05"
+        "audit_id": "aud-cit-vayeshev-5675-01-s02-05",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7126,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.531,
+            "relevance": 0.9,
+            "topic_alignment": 0.6542,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
@@ -1154,7 +1248,25 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5675-01-s02-06"
+        "audit_id": "aud-cit-vayeshev-5675-01-s02-06",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6788,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.4875,
+            "relevance": 0.8203,
+            "topic_alignment": 0.6202,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "Public Domain",
@@ -1191,7 +1303,27 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5675-01-s02-09"
+        "audit_id": "aud-cit-vayeshev-5675-01-s02-09",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.3846,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.2167,
+            "relevance": 0.3115,
+            "topic_alignment": 0.0706,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -1241,7 +1373,25 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5675-01-s02-10"
+        "audit_id": "aud-cit-vayeshev-5675-01-s02-10",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -1278,7 +1428,25 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5675-01-s02-11"
+        "audit_id": "aud-cit-vayeshev-5675-01-s02-11",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8898,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.825,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -1309,7 +1477,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5675-01-s02-12"
+        "audit_id": "aud-cit-vayeshev-5675-01-s02-12",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -1321,15 +1507,6 @@
           33,
           62
         ]
-      ],
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-vayeshev-5675-01-s02-112",
-          "sefaria_ref": "Rashi on Genesis 49:24:4",
-          "display_he": "רש\"י על בראשית מ״ט:כ״ד:ד׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
       ]
     },
     {
@@ -1355,7 +1532,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5675-01-s02-15"
+        "audit_id": "aud-cit-vayeshev-5675-01-s02-15",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -1401,7 +1596,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5675-01-s02-16"
+        "audit_id": "aud-cit-vayeshev-5675-01-s02-16",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
@@ -1447,7 +1660,27 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5675-01-s03-01"
+        "audit_id": "aud-cit-vayeshev-5675-01-s03-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.3896,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.2167,
+            "relevance": 0.3548,
+            "topic_alignment": 0.0706,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -1485,7 +1718,25 @@
         "status": "verified_girsa_variant",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
-        "audit_id": "aud-cit-vayeshev-5675-01-s03-04"
+        "audit_id": "aud-cit-vayeshev-5675-01-s03-04",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5556,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.333,
+            "relevance": 0.5802,
+            "topic_alignment": 0.413,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
@@ -1531,7 +1782,27 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5675-01-s04-01"
+        "audit_id": "aud-cit-vayeshev-5675-01-s04-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.3804,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.2167,
+            "relevance": 0.2759,
+            "topic_alignment": 0.0706,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -1568,7 +1839,25 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5675-01-s04-02"
+        "audit_id": "aud-cit-vayeshev-5675-01-s04-02",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -1605,7 +1894,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5675-01-s04-03"
+        "audit_id": "aud-cit-vayeshev-5675-01-s04-03",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
@@ -1642,7 +1949,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5675-01-s04-04"
+        "audit_id": "aud-cit-vayeshev-5675-01-s04-04",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9278,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -1673,7 +1998,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5675-01-s04-05"
+        "audit_id": "aud-cit-vayeshev-5675-01-s04-05",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -1710,7 +2053,25 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5675-01-s04-06"
+        "audit_id": "aud-cit-vayeshev-5675-01-s04-06",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8214,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7238,
+            "relevance": 0.9,
+            "topic_alignment": 0.8046,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
@@ -1760,7 +2121,27 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5675-01-s04-07"
+        "audit_id": "aud-cit-vayeshev-5675-01-s04-07",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6313,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.2,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "EXPLICIT_WORK_MISMATCH"
+          ],
+          "recommended_action": "re_retrieve_with_context_constraint"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -1792,7 +2173,27 @@
         "status": "verified_girsa_variant",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
-        "audit_id": "aud-cit-vayeshev-5675-01-s04-08"
+        "audit_id": "aud-cit-vayeshev-5675-01-s04-08",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5084,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.3346,
+            "relevance": 0.6757,
+            "topic_alignment": 0.2166,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "LEXICAL_COLLAPSE"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
@@ -1886,7 +2287,25 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5675-01-s04-10"
+        "audit_id": "aud-cit-vayeshev-5675-01-s04-10",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8351,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7275,
+            "relevance": 1.0,
+            "topic_alignment": 0.8075,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -1923,7 +2342,25 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5675-01-s04-12"
+        "audit_id": "aud-cit-vayeshev-5675-01-s04-12",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.751,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.6083,
+            "relevance": 0.8554,
+            "topic_alignment": 0.7145,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -1954,7 +2391,27 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5675-01-s04-17"
+        "audit_id": "aud-cit-vayeshev-5675-01-s04-17",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.4765,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.325,
+            "relevance": 0.7117,
+            "topic_alignment": 0.1377,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "LEXICAL_COLLAPSE"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
@@ -1991,7 +2448,27 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5675-01-s05-01"
+        "audit_id": "aud-cit-vayeshev-5675-01-s05-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.4116,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.2167,
+            "relevance": 0.3548,
+            "topic_alignment": 0.1204,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -2028,7 +2505,25 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5675-01-s05-02"
+        "audit_id": "aud-cit-vayeshev-5675-01-s05-02",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7302,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.6083,
+            "relevance": 0.6779,
+            "topic_alignment": 0.7145,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -2078,7 +2573,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5675-01-s05-03"
+        "audit_id": "aud-cit-vayeshev-5675-01-s05-03",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -2115,7 +2628,25 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5675-01-s05-05"
+        "audit_id": "aud-cit-vayeshev-5675-01-s05-05",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7375,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.6083,
+            "relevance": 0.7399,
+            "topic_alignment": 0.7145,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -2152,7 +2683,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5675-01-s05-06"
+        "audit_id": "aud-cit-vayeshev-5675-01-s05-06",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -2191,7 +2740,25 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.9,
-        "audit_id": "aud-cit-cue-vayeshev-5675-01-s02-111"
+        "audit_id": "aud-cit-cue-vayeshev-5675-01-s02-111",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.866,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7823,
+            "relevance": 1.0,
+            "topic_alignment": 0.8502,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
@@ -2229,7 +2796,27 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.9,
-        "audit_id": "aud-cit-cue-vayeshev-5675-01-s03-113"
+        "audit_id": "aud-cit-cue-vayeshev-5675-01-s03-113",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6441,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.4886,
+            "relevance": 0.7641,
+            "topic_alignment": 0.6257,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.5,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.92
+          },
+          "action_flags": [
+            "CLAUSE_CROSSING_SPAN"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
       },
       "chain_children": [
         {
@@ -2276,22 +2863,33 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.95,
-        "audit_id": "aud-cit-cue-vayeshev-5675-01-s02-112"
+        "audit_id": "aud-cit-cue-vayeshev-5675-01-s02-112",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.3242,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.18,
+            "relevance": 0.0,
+            "topic_alignment": 0.1371,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
       },
       "source_url": "https://www.sefaria.org/Rashi_on_Genesis_49.24.4",
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084",
-      "chain_children": [
-        {
-          "citation_id": "cit-vayeshev-5675-01-s02-12",
-          "sefaria_ref": "Genesis 49:24",
-          "display_he": "בראשית מ״ט:כ״ד",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ]
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
     },
     {
       "citation_id": "cit-cue-vayeshev-5675-01-s06-114",
@@ -2318,7 +2916,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.95,
-        "audit_id": "aud-cit-cue-vayeshev-5675-01-s06-114"
+        "audit_id": "aud-cit-cue-vayeshev-5675-01-s06-114",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6114,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.3931,
+            "relevance": 0.7122,
+            "topic_alignment": 0.5309,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
       },
       "source_url": "https://www.sefaria.org/Bereshit_Rabbah_100.9",
       "source_license": "CC-BY-NC",

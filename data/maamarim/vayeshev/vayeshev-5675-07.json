@@ -138,7 +138,27 @@
         "status": "verified_girsa_variant",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
-        "audit_id": "aud-cit-vayeshev-5675-02-s07-01"
+        "audit_id": "aud-cit-vayeshev-5675-02-s07-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.644,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.6881,
+            "relevance": 0.9,
+            "topic_alignment": 0.35,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "MULTI_CHAPTER_SPAN"
+          ],
+          "recommended_action": "re_retrieve_with_topic_and_position_constraint"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",

@@ -508,7 +508,27 @@
         "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
         "confidence": 0.5,
-        "audit_id": "aud-cit-chanukah-5677-07-s02-01"
+        "audit_id": "aud-cit-chanukah-5677-07-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
       },
       "source_text_available": false,
       "source_provider": "unavailable",
@@ -537,7 +557,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 1.0,
-        "audit_id": "aud-cit-chanukah-5677-07-s02-02"
+        "audit_id": "aud-cit-chanukah-5677-07-s02-02",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_text_available": true,
       "source_provider": "sefaria",
@@ -576,7 +614,27 @@
         "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
         "confidence": 0.5,
-        "audit_id": "aud-cit-chanukah-5677-07-s02-03"
+        "audit_id": "aud-cit-chanukah-5677-07-s02-03",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
       },
       "source_text_available": false,
       "source_provider": "unavailable",
@@ -606,7 +664,25 @@
         "status": "verified_girsa_variant",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
-        "audit_id": "aud-cit-chanukah-5677-07-s02-04"
+        "audit_id": "aud-cit-chanukah-5677-07-s02-04",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8572,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7667,
+            "relevance": 1.0,
+            "topic_alignment": 0.838,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
@@ -643,7 +719,25 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5677-07-s02-05"
+        "audit_id": "aud-cit-chanukah-5677-07-s02-05",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7849,
+          "weakest_dimension": "relevance",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7208,
+            "relevance": 0.6912,
+            "topic_alignment": 0.8022,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
@@ -680,7 +774,25 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5677-07-s02-07"
+        "audit_id": "aud-cit-chanukah-5677-07-s02-07",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8214,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7238,
+            "relevance": 0.9,
+            "topic_alignment": 0.8046,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-NC",
@@ -717,7 +829,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.97,
-        "audit_id": "aud-cit-chanukah-5677-07-s02-08"
+        "audit_id": "aud-cit-chanukah-5677-07-s02-08",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9278,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "CC-BY-SA",
@@ -733,34 +863,60 @@
         "char_end": 1798,
         "exact_text": "וכל שמונת ימי חנוכה הנרות הללו קודש הם"
       },
-      "category": "bavli",
+      "category": "rishonim",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "מסכת סופרים כ׳:ו׳",
-      "sefaria_ref": "Tractate Soferim 20:6",
-      "sefaria_url": "https://www.sefaria.org/Tractate_Soferim_20.6",
-      "canonical_excerpt_he": "וכיצד מברכין ביום ראשון המדליק מברך שלש והרואה מברך שתים בא\"י אשר קדשנו במצותיו וצונו להדליק נר ואומר הנרות האלו אנו מדליקין על הישועות ועל הניסים ועל הנפלאות אשר עשית לאבותינו ע\"י כהניך הקדושים וכל (מצות) שמונת ימי חנוכה הנרות האלו קודש ואין לנו רשות להשתמש בהן אלא לראותן בלבד כדי להודות לשמך על נפלאותיך ועל נסיך ועל ישועתך בא\"י שהחיינו ואומר שעשה נסים לאבותינו אלו למדליק אבל לרואה אינו אומר ביום ראשון אלא שתים שהחיינו ושעשה מכאן ואילך [המדליק] מברך להדליק ושעשה והרואה אומר (אשר עשה) [שעשה] נסים:",
+      "display_ref_he": "סידור ספרד, חנוכה, סדר הדלקת נרות חנוכה",
+      "sefaria_ref": "Siddur Sefard, Chanukah, Hanerot Halalu 12",
+      "sefaria_url": "https://www.sefaria.org/Siddur_Sefard,_Chanukah,_Hanerot_Halalu_12",
+      "canonical_excerpt_he": "הַנֵּרוֹת הַלָּלוּ אָנוּ מַדְלִיקִין עַל הַנִּסִּים וְעַל הַנִּפְלָאוֹת וְעַל הַתְּשׁוּעוֹת וְעַל הַמִּלְחָמוֹת. שֶׁעָשִׂיתָ לַאֲבוֹתֵינוּ בַּיָּמִים הָהֵם בַּזְּמַן הַזֶּה. עַל יְדֵי כֹּהֲנֶיךָ הַקְּדוֹשִׁים. וְכָל מִצְוַת שְׁמוֹנַת יְמֵי חֲנֻכָּה. הַנֵּרוֹת הַלָּלוּ קֹדֶשׁ הֵם. וְאֵין לָנוּ רְשׁוּת לְהִשְׁתַּמֵּשׁ בָּהֶם. אֶלָּא לִרְאוֹתָם בִּלְבָד. כְּדֵי לְהוֹדוֹת וּלְהַלֵּל לְשִׁמְךָ הַגָּדוֹל עַל נִסֶּיךָ וְעַל נִפְלְאוֹתֶיךָ וְעַל יְשׁוּעָתֶךָ:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "במסכת סופרים הנוסח הוא \"וכל (מצות) שמונת ימי חנוכה הנרות האלו קודש\" (לעומת \"הנרות הללו קודש הם\" בשם משמואל)."
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
-        "audit_id": "aud-cit-chanukah-5677-07-s02-10"
+        "audit_id": "aud-cit-chanukah-5677-07-s02-10",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9241,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.93,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tractate_Soferim_20.6",
+      "source_license": "CC-BY",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_version_title": "The Metsudah siddur, 1981",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002211687",
       "quote_spans": [
         [
-          195,
-          237
+          210,
+          279
         ]
+      ],
+      "source_text_available": true,
+      "collective_witnesses": [
+        {
+          "sefaria_ref": "Tractate Soferim 20:6",
+          "display_ref_he": "מסכת סופרים כ׳:ו׳",
+          "relation_to_primary": "originator",
+          "source_provider": "sefaria"
+        }
       ]
     },
     {
@@ -771,29 +927,47 @@
         "char_end": 1841,
         "exact_text": "קודש הוא מלה בגרמי'"
       },
-      "category": "zohar_kabbalah",
-      "citation_mode": "direct_quote",
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "אור החמה על הזוהר א׳:קי״ג:ט״ז",
-      "sefaria_ref": "Ohr HaChammah on Zohar 1:113:16",
-      "sefaria_url": "https://www.sefaria.org/Ohr_HaChammah_on_Zohar_1.113.16",
-      "canonical_excerpt_he": "...השכינה כביכול ותירץ כי סאיב מקדשא ר\"ל כי יש יכולת בנחש ליכנס אל הקדש לקטרג. ואז בורחת השכינה כי אין הטהרה מתערב' בטומאה וזהו טעם הסתלקות השכינה ע\"י החטאים. ואמ' כי ק\"ו ומה אם ליעקב השלם בחיר האבות אירע כך כ\"ש למטמא עצמו בידים וגו' ונתן טעם למה נק' האיש כזה רע וביאר ת\"ח כד בר נש אסתאב וגו' הענין כי הפסוק אמ' ושבע ילין וגו' אפשר ע\"ד משז\"ל [סוכה נ\"ב] אבר קטן יש באדם מרעיבו שבע ומשביעו רעב. ואמ' כי האדם כשהוא הולך לישן על מטתו הולך שבע ואינו מתאוה אל תאוות היצה\"ר רק דומה בעיניו כאלו הוא שבע. הנה האיש הזה כשישן לא יפקד רע ר\"ל לא ימשך עליו הטומאה הנק' רע שהם...",
+      "display_ref_he": "אברבנאל על התורה, שמות ז׳:ח׳:ט׳",
+      "sefaria_ref": "Abarbanel on Torah, Exodus 7:8:9",
+      "sefaria_url": "https://www.sefaria.org/Abarbanel_on_Torah%2C_Exodus_7.8.9",
+      "canonical_excerpt_he": "...לא אשלח. והיה זה לפי שלא היה עובר עיונם מהמורגש כי הם משערים בגרמי' השמימיים שהיו מנהיגים העולם השפל אבל לא היו מאמינים במציאות שכל נבדל והיתה אמונתם שהעולם קדמון ושהוא כמנהגו נוהג ושא\"א שישתנה הטבע ממנהגו לא כלו ולא חלק ממנו ואפילו לקצר כנף הנמלה או להאריך בכנף החגב ממה שנוצר בטבע שאם היה אפשר החדוש הזה בחלק מחלקי העולם היה איפשרי בעולם בכללו שיתחד' ומזה היו בורחים תכלית הבריחה בראותם שסדר הגלגלי' לא ישתנה והכל תלוי במזל ושמיני ההווים והנפסדים קיימים נצחיים בהנהגת טבעם ואישיהם נעזבים למקרה ולכן כיחשו בה' המחוייב המציאות מעצמו וכ\"ש שיהיה משגיח במה...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "בזוהר: מלה בגרמיה הוא"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
         "status": "verified_girsa_variant",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
-        "audit_id": "aud-cit-chanukah-5677-07-s02-11"
+        "audit_id": "aud-cit-chanukah-5677-07-s02-11",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8068,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.6773,
+            "relevance": 1.0,
+            "topic_alignment": 0.7683,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Ohr Hachama, Peremyshl, 1896-1898",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001148825/NLI"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Abarbanel_on_Torah%2C_Exodus_7.8.9",
+      "source_text_available": true
     },
     {
       "citation_id": "cit-vag-chanukah-5677-07-02-032",
@@ -820,7 +994,29 @@
         "status": "verified_girsa_variant",
         "method": "context_free_verifier_agent",
         "confidence": 0.88,
-        "audit_id": "aud-cit-vag-chanukah-5677-07-02-032"
+        "audit_id": "aud-cit-vag-chanukah-5677-07-02-032",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5403,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.6192,
+            "relevance": 0.9,
+            "topic_alignment": 0.723,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.22,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.35
+          },
+          "action_flags": [
+            "LITURGY_VARIANT_CONFLICT",
+            "EXPLICIT_WORK_MISMATCH",
+            "UNATTRIBUTED_LATE_CONCURRENCY"
+          ],
+          "recommended_action": "re_retrieve_classical_or_prune"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "Public Domain",
@@ -857,7 +1053,25 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5677-07-s02-13"
+        "audit_id": "aud-cit-chanukah-5677-07-s02-13",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8216,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7243,
+            "relevance": 0.9,
+            "topic_alignment": 0.805,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",

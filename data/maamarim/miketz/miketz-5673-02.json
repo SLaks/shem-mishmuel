@@ -437,7 +437,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.99,
-        "audit_id": "aud-cit-miketz-5673-02-01"
+        "audit_id": "aud-cit-miketz-5673-02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8518,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7768,
+            "relevance": 0.8424,
+            "topic_alignment": 0.9257,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "quote_spans": [
         [
@@ -453,41 +471,68 @@
         {
           "char_start": 1318,
           "char_end": 1335,
-          "exact_text": "אסור להשתמש לאורה"
+          "exact_text": "אסור להשתמש לאורה",
+          "quote_spans": [
+            [
+              251,
+              276
+            ]
+          ]
         },
         {
           "char_start": 1512,
           "char_end": 1567,
-          "exact_text": "מ\"ט דרב קסבר כבתה אין זקוק לה ואסור להשתמש לאורה, אמרוה"
+          "exact_text": "מ\"ט דרב קסבר כבתה אין זקוק לה ואסור להשתמש לאורה, אמרוה",
+          "quote_spans": [
+            [
+              193,
+              276
+            ]
+          ]
         },
         {
           "char_start": 1742,
           "char_end": 1759,
-          "exact_text": "מותר להשתמש לאורה"
+          "exact_text": "מותר להשתמש לאורה",
+          "quote_spans": [
+            [
+              241,
+              276
+            ]
+          ]
         },
         {
           "char_start": 2090,
           "char_end": 2112,
-          "exact_text": "כבתה זקוק לה ומ\"מ מותר"
+          "exact_text": "כבתה זקוק לה ומ\"מ מותר",
+          "quote_spans": [
+            [
+              219,
+              239
+            ]
+          ]
         },
         {
           "char_start": 2337,
           "char_end": 2354,
-          "exact_text": "אסור להשתמש לאורה"
+          "exact_text": "אסור להשתמש לאורה",
+          "quote_spans": [
+            [
+              251,
+              276
+            ]
+          ]
         },
         {
           "char_start": 2453,
           "char_end": 2470,
-          "exact_text": "אסור להשתמש לאורה"
-        }
-      ],
-      "cited_via": [
-        {
-          "citation_id": "cit-miketz-5673-02-02",
-          "sefaria_ref": "Tosafot on Shabbat 21a:12:1",
-          "display_he": "תוספות על שבת כ״א ע״א:י״ב:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
+          "exact_text": "אסור להשתמש לאורה",
+          "quote_spans": [
+            [
+              251,
+              276
+            ]
+          ]
         }
       ]
     },
@@ -516,7 +561,25 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.85,
-        "audit_id": "aud-cit-miketz-5673-02-02"
+        "audit_id": "aud-cit-miketz-5673-02-02",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "quote_spans": [
         [
@@ -527,16 +590,7 @@
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Vilna Edition",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
-      "chain_children": [
-        {
-          "citation_id": "cit-miketz-5673-02-01",
-          "sefaria_ref": "Shabbat 21a:12",
-          "display_he": "שבת כ״א ע״א",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ]
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957"
     },
     {
       "citation_id": "cit-miketz-5673-02-03",
@@ -563,7 +617,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.85,
-        "audit_id": "aud-cit-miketz-5673-02-03"
+        "audit_id": "aud-cit-miketz-5673-02-03",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
@@ -601,7 +673,25 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.95,
-        "audit_id": "aud-cit-mem-miketz-5673-02-s01-01"
+        "audit_id": "aud-cit-mem-miketz-5673-02-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9278,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
       },
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
@@ -633,7 +723,27 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.99,
-        "audit_id": "aud-cit-miketz-5673-02-05"
+        "audit_id": "aud-cit-miketz-5673-02-05",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8254,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.93,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.65,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
       },
       "quote_spans": [
         [

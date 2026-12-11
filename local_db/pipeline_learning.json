@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-10T04:52:39+00:00",
+  "updated_at": "2026-12-11T06:10:27+00:00",
   "applied_runs": {
     "typo": [
       "typo_pass_01",
@@ -13,7 +13,9 @@
       "bmak_210"
     ],
     "unresolved_hunter": [],
-    "core_citation": [],
+    "core_citation": [
+      "debate1_remediation_20261211"
+    ],
     "nikud": [
       "contextual_override_sync"
     ]
@@ -12857,7 +12859,10 @@
     "vague": {
       "rejected_vague_refs": {},
       "rejected_cue_targets": {},
-      "learned_cue_work_priors": {}
+      "learned_cue_work_priors": {},
+      "rejected_motif_targets": {},
+      "learned_collective_cues": {},
+      "suppressed_collective_cues": {}
     },
     "authority_cue": {
       "non_citational_cues": {},
@@ -14948,10 +14953,538 @@
       "noisy_hunter_refs": {}
     },
     "core_citation": {
-      "rejected_citation_refs": {},
-      "rejected_citation_pairs": {},
+      "rejected_citation_refs": {
+        "Tosafot on Chagigah 25a:10:1": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 3,
+          "distinct_sources": [
+            "chanukah-5672-04"
+          ],
+          "examples": [
+            "מדמברכין אלולב כל שבעה ובסוכה מייתי עלה הא דמברכין אנר חנוכה והיכן צוני וכו"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "Rashi on Megillah 5b:8:2": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 3,
+          "distinct_sources": [
+            "chanukah-5672-04"
+          ],
+          "examples": [
+            "פירש\"י לא שאסור בעשיית מלאכה"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "Peri Tzadik, Chanukah 9:1": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5671-01"
+          ],
+          "examples": [
+            "הגוף, וע\"כ אין בו מצות שמחה"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "Peri Tzadik, Vayeshev 8:1": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5672-01"
+          ],
+          "examples": [
+            "לה\"ר על אחיו, אך לפי דברי"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "Peri Tzadik, Chanukah 11:1": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5672-01"
+          ],
+          "examples": [
+            "עצמו של נר חנוכה הוא רק"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "Peri Tzadik, Rosh Chodesh Shvat 5:1": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5673-04"
+          ],
+          "examples": [
+            "לעתיד, ע\"י"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "Peri Tzadik, Rosh Chodesh Kislev 1:1": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5673-04"
+          ],
+          "examples": [
+            "ישראל ואנכי אהי' לך למשנה, ואף"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "Peri Tzadik, Beshalach 12:1": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5674-01"
+          ],
+          "examples": [
+            "והנה בשבת זכור ושמור בדיבור אחד"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "Peri Tzadik, Rosh Chodesh Av 1:1": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 2,
+          "distinct_sources": [
+            "miketz-5674-01",
+            "miketz-5679-01"
+          ],
+          "examples": [
+            "לא עלה על דעתם שיהי' בו",
+            "ר\"ח איקרי מועד, כי ר\"ח הוא"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "Peri Tzadik, Rosh Chodesh Adar II 1:1": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 3,
+          "distinct_sources": [
+            "miketz-5674-03"
+          ],
+          "examples": [
+            "וזכו לאור תורה"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "Peri Tzadik, Chanukah 10:1": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5676-01"
+          ],
+          "examples": [
+            "מה שאמרנו בשם"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "Peri Tzadik, The Fifteenth of Av 4:2": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5676-01"
+          ],
+          "examples": [
+            "וכבר דברנו מזה"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "Peri Tzadik, Shushan Purim 2:1": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 3,
+          "distinct_sources": [
+            "miketz-5678-01"
+          ],
+          "examples": [
+            "איש מרכבה למדת צדיק יסוד עולם",
+            "מרכבה למדת צדיק יסוד"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "Peri Tzadik, Nitzavim 16:1": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5678-01"
+          ],
+          "examples": [
+            "משיחים משיח בן יוסף ומשיח בן"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "Peri Tzadik, Nitzavim 11:1": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5679-01"
+          ],
+          "examples": [
+            "עשו נופל אלא ביד בני' של"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "Peri Tzadik, Rosh Chodesh Adar 10:2": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5681-01"
+          ],
+          "examples": [
+            "מנשה ואפרים, מנשה ע\"ש כי נשני"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "Peri Tzadik, Chanukah 25:1": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5681-01"
+          ],
+          "examples": [
+            "מנשה ע\"ש כי נשני אלקים את"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        }
+      },
+      "rejected_citation_pairs": {
+        "מדמברכין אלולב כל שבעה ובסוכה מייתי עלה הא דמברכין אנר חנוכה והיכן צוני וכו=>Tosafot on Chagigah 25a:10:1": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 3,
+          "distinct_sources": [
+            "chanukah-5672-04"
+          ],
+          "examples": [
+            "explicit_tractate_sukkah_mismatch"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "פירש\"י לא שאסור בעשיית מלאכה=>Rashi on Megillah 5b:8:2": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 3,
+          "distinct_sources": [
+            "chanukah-5672-04"
+          ],
+          "examples": [
+            "context_tractate_shabbat_21b"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "הגוף, וע\"כ אין בו מצות שמחה=>Peri Tzadik, Chanukah 9:1": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5671-01"
+          ],
+          "examples": [
+            "unattributed_late_concurrency_ngram"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "לה\"ר על אחיו, אך לפי דברי=>Peri Tzadik, Vayeshev 8:1": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5672-01"
+          ],
+          "examples": [
+            "unattributed_late_concurrency_ngram"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "עצמו של נר חנוכה הוא רק=>Peri Tzadik, Chanukah 11:1": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5672-01"
+          ],
+          "examples": [
+            "unattributed_late_concurrency_ngram"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "לעתיד, ע\"י=>Peri Tzadik, Rosh Chodesh Shvat 5:1": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5673-04"
+          ],
+          "examples": [
+            "unattributed_late_concurrency_ngram"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "ישראל ואנכי אהי' לך למשנה, ואף=>Peri Tzadik, Rosh Chodesh Kislev 1:1": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5673-04"
+          ],
+          "examples": [
+            "unattributed_late_concurrency_ngram"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "והנה בשבת זכור ושמור בדיבור אחד=>Peri Tzadik, Beshalach 12:1": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5674-01"
+          ],
+          "examples": [
+            "unattributed_late_concurrency_ngram"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "לא עלה על דעתם שיהי' בו=>Peri Tzadik, Rosh Chodesh Av 1:1": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5674-01"
+          ],
+          "examples": [
+            "unattributed_late_concurrency_ngram"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "וזכו לאור תורה=>Peri Tzadik, Rosh Chodesh Adar II 1:1": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 3,
+          "distinct_sources": [
+            "miketz-5674-03"
+          ],
+          "examples": [
+            "unattributed_late_concurrency_ngram"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "מה שאמרנו בשם=>Peri Tzadik, Chanukah 10:1": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5676-01"
+          ],
+          "examples": [
+            "unattributed_late_concurrency_ngram"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "וכבר דברנו מזה=>Peri Tzadik, The Fifteenth of Av 4:2": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5676-01"
+          ],
+          "examples": [
+            "unattributed_late_concurrency_ngram"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "איש מרכבה למדת צדיק יסוד עולם=>Peri Tzadik, Shushan Purim 2:1": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5678-01"
+          ],
+          "examples": [
+            "unattributed_late_concurrency_ngram"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "משיחים משיח בן יוסף ומשיח בן=>Peri Tzadik, Nitzavim 16:1": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5678-01"
+          ],
+          "examples": [
+            "unattributed_late_concurrency_ngram"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "ר\"ח איקרי מועד, כי ר\"ח הוא=>Peri Tzadik, Rosh Chodesh Av 1:1": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5679-01"
+          ],
+          "examples": [
+            "unattributed_late_concurrency_ngram"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "עשו נופל אלא ביד בני' של=>Peri Tzadik, Nitzavim 11:1": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5679-01"
+          ],
+          "examples": [
+            "unattributed_late_concurrency_ngram"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "מנשה ואפרים, מנשה ע\"ש כי נשני=>Peri Tzadik, Rosh Chodesh Adar 10:2": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5681-01"
+          ],
+          "examples": [
+            "unattributed_late_concurrency_ngram"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "מנשה ע\"ש כי נשני אלקים את=>Peri Tzadik, Chanukah 25:1": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5681-01"
+          ],
+          "examples": [
+            "unattributed_late_concurrency_ngram"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        },
+        "מרכבה למדת צדיק יסוד=>Peri Tzadik, Shushan Purim 2:1": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 2,
+          "distinct_sources": [
+            "miketz-5678-01"
+          ],
+          "examples": [
+            "unattributed_late_concurrency_ngram"
+          ],
+          "last_run": "debate1_remediation_20261211"
+        }
+      },
       "learned_quote_witnesses": {},
-      "learned_witness_upgrades": {}
+      "learned_witness_upgrades": {
+        "Zohar, Emor 1:3=>Zohar, Emor 22:1": {
+          "status": "observing",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5681-05"
+          ],
+          "examples": [
+            "בזוה\"ק פרשת אמור משמע דביו\"ט מאיר אור הנברא ביום הראשון שנגנז לצדיקים לעת\"ל דכתיב בו כי טוב"
+          ],
+          "last_run": "debate1_remediation_20261211",
+          "payload": {
+            "old_ref": "Zohar, Emor 1:3",
+            "new_ref": "Zohar, Emor 22:1"
+          }
+        },
+        "Zohar, Ki Teitzei 4:4=>Zohar, Ki Teitzei 30:1": {
+          "status": "observing",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-04"
+          ],
+          "examples": [
+            "זוה\"ק סוף תצא"
+          ],
+          "last_run": "debate1_remediation_20261211",
+          "payload": {
+            "old_ref": "Zohar, Ki Teitzei 4:4",
+            "new_ref": "Zohar, Ki Teitzei 30:1"
+          }
+        },
+        "Tractate Soferim 20:6=>Siddur Sefard, Chanukah, Hanerot Halalu 12": {
+          "status": "promoted",
+          "accepts": 7,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5673-06",
+            "chanukah-5673-11",
+            "chanukah-5674-01",
+            "chanukah-5677-08",
+            "chanukah-5679-08",
+            "chanukah-5680-01",
+            "chanukah-5683-07"
+          ],
+          "examples": [
+            "הנרות הללו קודש הם ואין לנו רשות להשתמש בהם וכו",
+            "הנרות הללו קודש הם",
+            "וכל שמונת ימי חנוכה הנרות הללו קודש הם"
+          ],
+          "last_run": "debate1_remediation_20261211",
+          "payload": {
+            "old_ref": "Tractate Soferim 20:6",
+            "new_ref": "Siddur Sefard, Chanukah, Hanerot Halalu 12"
+          }
+        },
+        "Ohr HaChammah on Zohar 1:113:16=>Zohar, Emor 24:13": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5677-08",
+            "chanukah-5683-07"
+          ],
+          "examples": [
+            "קודש הוא מלה בגרמי",
+            "קודש דהוא מלה בגרמי' לבין קדוש שפירושו שנמשך עליו קדושה מקודש כבזוה\"ק"
+          ],
+          "last_run": "debate1_remediation_20261211",
+          "payload": {
+            "old_ref": "Ohr HaChammah on Zohar 1:113:16",
+            "new_ref": "Zohar, Emor 24:13"
+          }
+        },
+        "Abarbanel on Torah, Exodus 7:8:9=>Zohar, Emor 24:13": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5683-07"
+          ],
+          "examples": [
+            "קודש דהוא מלה בגרמי' לבין קדוש שפירושו שנמשך עליו קדושה מקודש כבזוה\"ק"
+          ],
+          "last_run": "debate1_remediation_20261211",
+          "payload": {
+            "old_ref": "Abarbanel on Torah, Exodus 7:8:9",
+            "new_ref": "Zohar, Emor 24:13"
+          }
+        }
+      }
     },
     "nikud": {
       "learned_bigram_overrides": {

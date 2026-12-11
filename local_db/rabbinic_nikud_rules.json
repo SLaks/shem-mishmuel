@@ -415,6 +415,48 @@
         "מתנגד", "לא", "בראשו", "שהי'", "לעומת"
       ],
       "forbid_prev_unless_next2": {"prev": "מה", "next2": "נוצר"}
+    },
+    {
+      "rule_id": "colloc_mispar_construct",
+      "stem": "מספר",
+      "target_pointed": "מִסְפַּר",
+      "allowed_prefixes": ["", "ו", "ה", "ד", "כ", "ב", "ל"],
+      "require_next": ["שבעה", "שמונה", "שבעת", "ששת", "ארבעה", "חמשה", "שלשה", "עשרה", "ימי", "שנות", "ימים"]
+    },
+    {
+      "rule_id": "colloc_mikodesh",
+      "stem": "קודש",
+      "target_pointed": "קוֹדֶשׁ",
+      "allowed_prefixes": ["מ", "ומ"],
+      "require_prev_window": {"radius": 4, "tokens": ["קדושה", "מקדושה", "קדושת", "זמינין"]}
+    },
+    {
+      "rule_id": "colloc_nes_holiday",
+      "stem": "נס",
+      "target_pointed": "נֵס",
+      "allowed_prefixes": ["", "ש", "ל", "ב", "ו", "ה", "כש", "וש", "דש"],
+      "require_next": ["חנוכה", "פורים", "מצרים"]
+    },
+    {
+      "rule_id": "colloc_oveir_al",
+      "stem": "עובר",
+      "target_pointed": "עוֹבֵר",
+      "allowed_prefixes": ["", "ה", "ו", "ש", "וה", "שה"],
+      "require_next": ["על", "עליה", "עלי'", "עליו", "עליהן", "לפני"]
+    },
+    {
+      "rule_id": "colloc_hamraah",
+      "stem": "המראה",
+      "target_pointed": "הַמְרָאָה",
+      "allow_proclitics": false,
+      "require_prev_window": {"radius": 4, "tokens": ["המראתו", "ממרא", "זקן", "סנהדרין"]}
+    },
+    {
+      "rule_id": "colloc_yashvu_past",
+      "stem": "ישבו",
+      "target_pointed": "יָשְׁבוּ",
+      "allow_proclitics": false,
+      "require_prev_window": {"radius": 5, "tokens": ["כשהוצרכו", "שהוצרכו", "סנהדרין", "במקום"]}
     }
   ]
 }
