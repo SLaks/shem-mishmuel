@@ -32,7 +32,7 @@ Eliminates divergence and redundant matching logic across backend retrieval, cit
 3. **Dense Embeddings & Derived Index Builder**:
    - `scripts/semantic_embeddings.py` separates `_import_numpy()` from `_import_ml()` + `_inference_context()`, adds calibrated `selfref_min_score` (`0.40` vs `0.74`), `topic_merge_min_score` (`0.82` vs `0.88`), and `topic_related_min_score` (`0.55` vs `0.78`), indexes `citation_embeddings_fast` by both raw `work_key` and multi-volume `canonical_work_key`, defaults `search_shem_mishmuel_dense` to calibrated `selfref` threshold, supports `use_fast_index=True` in `search_book_scoped_dense`, and exposes offline-safe `encode_topics_for_matching`.
    - `scripts/rebuild_matching_indexes.py` deterministically regenerates `data/indexes/sources.json`, `data/indexes/topics.json` (optionally with `--use-embeddings`), and `data/indexes/graph.json`.
-4. **Frontend Unification ([web/search-matcher.js](../../web/search-matcher.js) & [web/app.js](../../web/app.js))**:
+4. **Frontend Unification ([web/search-matcher.js](../../web/search-matcher.js) & `web/app.js`)**:
    Mirrors `hebrew_norm`, `sefer_aliases`, and `topic_synonym_groups` from `web/matching-lexicon.json` across `matchesTocQuery`, all `5` subtabs of `renderTopicsView` (including `aliases_he`), `renderSourcesView`, and `openSearchModal` (`findFullTextMatch` score ranking and raw character-offset `<mark>` spans).
 
 ### 3. Verification

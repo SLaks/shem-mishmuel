@@ -1,0 +1,213 @@
+import { QueryClient } from "@tanstack/react-query";
+import type {
+  AuditEntry,
+  CollectiveMotifsDocument,
+  GraphDocument,
+  Maamar,
+  Manifest,
+  SourcesDocument,
+  ThemesDocument,
+  TocDocument,
+  TocEntry,
+  TopicsDocument,
+  UnresolvedEntry,
+} from "../types/corpus.ts";
+
+export interface AuditShardIndexDoc {
+  readonly files?: readonly string[];
+  readonly shards?: Readonly<Record<string, unknown>>;
+  readonly audits?: readonly AuditEntry[];
+}
+
+export interface UnresolvedDoc {
+  readonly entries?: readonly UnresolvedEntry[];
+}
+
+const DATA_MODULES = import.meta.glob("/data/**/*.json", { import: "default" });
+
+export function normalizeDataPath(relPath: string): string {
+  const clean = relPath.replace(/^\/+/, "");
+  return `/${clean}`;
+}
+
+export async function loadData<T = unknown>(relPath: string): Promise<T> {
+  const key = normalizeDataPath(relPath);
+  const loader = DATA_MODULES[key];
+  if (loader === undefined) {
+    throw new Error(`Missing data module: ${key}`);
+  }
+  return (await loader()) as T;
+}
+
+export function getAllDataModuleLoaders(): readonly (() => Promise<unknown>)[] {
+  return Object.values(DATA_MODULES);
+}
+
+export function getAllDataModulePaths(): readonly string[] {
+  return Object.keys(DATA_MODULES);
+}
+
+export const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: Infinity,
+      gcTime: Infinity,
+      retry: false,
+      refetchOnWindowFocus: false,
+      refetchOnReconnect: false,
+    },
+  },
+});
+
+export const queryKeys = {
+  manifest: ["corpus", "manifest"] as const,
+  toc: ["corpus", "toc"] as const,
+  topics: ["corpus", "topics"] as const,
+  sources: ["corpus", "sources"] as const,
+  themes: ["corpus", "themes"] as const,
+  graph: (path: string) => ["corpus", "graph", normalizeDataPath(path)] as const,
+  collectiveMotifs: (path: string) =>
+    ["corpus", "collectiveMotifs", normalizeDataPath(path)] as const,
+  unresolved: (path: string) =>
+    ["corpus", "unresolved", normalizeDataPath(path)] as const,
+  auditShard: (path: string) =>
+    ["corpus", "auditShard", normalizeDataPath(path)] as const,
+  maamar: (maamarId: string, shardPath: string) =>
+    ["corpus", "maamar", maamarId, normalizeDataPath(shardPath)] as const,
+  dataFile: (relPath: string) =>
+    ["corpus", "file", normalizeDataPath(relPath)] as const,
+} as const;
+
+export function fetchManifest(): Promise<Manifest> {
+  return queryClient.query({
+    queryKey: queryKeys.manifest,
+    queryFn: () => loadData<Manifest>("data/manifest.json"),
+  });
+}
+
+export function fetchToc(): Promise<TocDocument> {
+  return queryClient.query({
+    queryKey: queryKeys.toc,
+    queryFn: () => loadData<TocDocument>("data/toc.json"),
+  });
+}
+
+export function fetchTopics(): Promise<TopicsDocument> {
+  return queryClient.query({
+    queryKey: queryKeys.topics,
+    queryFn: () => loadData<TopicsDocument>("data/indexes/topics.json"),
+  });
+}
+
+export function fetchSources(): Promise<SourcesDocument> {
+  return queryClient.query({
+    queryKey: queryKeys.sources,
+    queryFn: () => loadData<SourcesDocument>("data/indexes/sources.json"),
+  });
+}
+
+export function fetchThemes(): Promise<ThemesDocument> {
+  return queryClient.query({
+    queryKey: queryKeys.themes,
+    queryFn: () => loadData<ThemesDocument>("data/themes.json"),
+  });
+}
+
+export function fetchGraph(path: string): Promise<GraphDocument> {
+  return queryClient.query({
+    queryKey: queryKeys.graph(path),
+    queryFn: () => loadData<GraphDocument>(path),
+  });
+}
+
+export function fetchCollectiveMotifs(
+  path: string,
+): Promise<CollectiveMotifsDocument> {
+  return queryClient.query({
+    queryKey: queryKeys.collectiveMotifs(path),
+    queryFn: () => loadData<CollectiveMotifsDocument>(path),
+  });
+}
+
+export function fetchUnresolved(path: string): Promise<UnresolvedDoc> {
+  return queryClient.query({
+    queryKey: queryKeys.unresolved(path),
+    queryFn: () => loadData<UnresolvedDoc>(path),
+  });
+}
+
+export function fetchAuditShard(path: string): Promise<AuditShardIndexDoc> {
+  return queryClient.query({
+    queryKey: queryKeys.auditShard(path),
+    queryFn: () => loadData<AuditShardIndexDoc>(path),
+  });
+}
+
+export function fetchMaamar(maamarId: string, shardPath: string): Promise<Maamar> {
+  return queryClient.query({
+    queryKey: queryKeys.maamar(maamarId, shardPath),
+    queryFn: () => loadData<Maamar>(shardPath),
+  });
+}
+
+export interface PrefetchMaamarimOptions {
+  readonly concurrency?: number;
+  readonly existingCache?: Readonly<Record<string, Maamar>>;
+  readonly isAborted?: () => boolean;
+  readonly onLoaded?: (maamarId: string, doc: Maamar) => void;
+  readonly onProgress?: (done: number, total: number) => void;
+}
+
+export async function prefetchAllMaamarim(
+  entries: readonly TocEntry[],
+  options: PrefetchMaamarimOptions = {},
+): Promise<void> {
+  const {
+    concurrency = 12,
+    existingCache,
+    isAborted,
+    onLoaded,
+    onProgress,
+  } = options;
+  const missing =
+    existingCache !== undefined
+      ? entries.filter((e) => existingCache[e.maamar_id] === undefined)
+      : entries;
+  const total = missing.length;
+  if (total === 0) return;
+
+  let done = 0;
+  let idx = 0;
+  onProgress?.(0, total);
+
+  const worker = async (): Promise<void> => {
+    while (idx < total && isAborted?.() !== true) {
+      const entry = missing[idx];
+      idx += 1;
+      if (entry === undefined) continue;
+      const doc = await fetchMaamar(entry.maamar_id, entry.shard_path);
+      if (isAborted?.() === true) return;
+      onLoaded?.(entry.maamar_id, doc);
+      done += 1;
+      onProgress?.(done, total);
+    }
+  };
+
+  await Promise.all(
+    Array.from({ length: Math.min(concurrency, total) }, () => worker()),
+  );
+}
+
+export async function prefetchAllDataModules(): Promise<void> {
+  const paths = getAllDataModulePaths();
+  await Promise.all(
+    paths.map((p) =>
+      queryClient
+        .query({
+          queryKey: queryKeys.dataFile(p),
+          queryFn: () => loadData(p),
+        })
+        .catch(() => undefined),
+    ),
+  );
+}

@@ -1,0 +1,42 @@
+.popover {
+  position: fixed;
+  top: calc(var(--topbar-h, 60px) + 6px);
+  left: 1rem;
+  z-index: 95;
+  width: min(320px, calc(100vw - 1.5rem));
+  background: var(--bg-sheet);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: var(--shadow-drawer);
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+:global([dir="rtl"]) .popover {
+  left: auto;
+  right: 1rem;
+}
+
+.groupLabel {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-bottom: 0.3rem;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.3rem;
+}
+
+.toggleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  cursor: pointer;
+}

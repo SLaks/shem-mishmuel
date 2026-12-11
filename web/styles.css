@@ -1291,116 +1291,6 @@ input[dir="ltr"] {
   text-decoration: none;
 }
 
-.rt-popover {
-  position: fixed;
-  z-index: 80;
-  max-width: min(360px, calc(100vw - 24px));
-  background: var(--ink-primary);
-  color: var(--bg-sheet);
-  font-family: var(--font-ui);
-  font-size: 0.82rem;
-  font-weight: 500;
-  padding: 0.35rem 0.65rem;
-  border-radius: 6px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
-  line-height: 1.45;
-  pointer-events: none;
-  unicode-bidi: plaintext;
-}
-
-.rt-popover.is-gloss {
-  padding: 0.45rem 0.72rem;
-  border-inline-start: 3px solid var(--popover-accent-gloss);
-}
-
-.rt-popover.is-typo {
-  padding: 0.45rem 0.72rem;
-  border-inline-start: 3px solid var(--popover-accent-typo);
-}
-
-.rt-popover-row {
-  display: flex;
-  flex-direction: column;
-  gap: 0.12rem;
-}
-
-.rt-popover-rt-row {
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.35rem;
-}
-
-.rt-popover.is-combined .rt-popover-rt-row {
-  padding-bottom: 0.32rem;
-  margin-bottom: 0.32rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--bg-sheet) 22%, transparent);
-}
-
-.rt-popover.is-combined .rt-popover-typo-row + .rt-popover-rt-row,
-.rt-popover.is-combined .rt-popover-typo-row + .rt-popover-gloss-row {
-  padding-top: 0.32rem;
-  margin-top: 0.32rem;
-  border-top: 1px solid color-mix(in srgb, var(--bg-sheet) 22%, transparent);
-}
-
-.rt-popover-typo-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.35rem;
-}
-
-.rt-popover-typo-tag {
-  font-family: var(--font-ui);
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--popover-accent-typo);
-  flex-shrink: 0;
-}
-
-.rt-popover-typo-sugg {
-  font-family: var(--font-makor);
-  font-size: 0.96rem;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.rt-popover-typo-note {
-  font-family: var(--font-biur);
-  font-size: 0.85rem;
-  font-weight: 400;
-  line-height: 1.45;
-  opacity: 0.94;
-}
-
-.rt-popover-tag {
-  font-family: var(--font-ui);
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--popover-accent-rt);
-  flex-shrink: 0;
-}
-
-.rt-popover-rt-text {
-  font-weight: 600;
-}
-
-.rt-popover-gloss-phrase {
-  font-family: var(--font-makor);
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: var(--popover-accent-gloss);
-  line-height: 1.3;
-}
-
-.rt-popover-gloss-text {
-  font-family: var(--font-biur);
-  font-size: 0.88rem;
-  font-weight: 400;
-  line-height: 1.48;
-}
-
 /* Underlined Cited Phrase */
 .cit-phrase {
   color: inherit;
@@ -3835,37 +3725,7 @@ a.source-license-chip:hover {
   }
 }
 
-/* Display Preferences Popover */
-.display-prefs-popover {
-  position: fixed;
-  top: calc(var(--topbar-h, 60px) + 6px);
-  left: 1rem;
-  z-index: 95;
-  width: min(320px, calc(100vw - 1.5rem));
-  background: var(--bg-sheet);
-  border: 1px solid var(--border-strong);
-  border-radius: 10px;
-  box-shadow: var(--shadow-drawer);
-  padding: 0.9rem 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-[dir="rtl"] .display-prefs-popover {
-  left: auto;
-  right: 1rem;
-}
-.prefs-group-label {
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: var(--ink-muted);
-  margin-bottom: 0.3rem;
-}
-.prefs-segmented {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.3rem;
-}
+/* Shared Option Pill Buttons (used in DisplayPrefsPopover & Modals) */
 .prefs-opt-btn {
   border: 1px solid var(--border-subtle);
   background: var(--bg-raised);
@@ -3880,91 +3740,6 @@ a.source-license-chip:hover {
   background: var(--brand-navy);
   color: #fff;
   border-color: var(--brand-navy);
-}
-.prefs-toggle-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  font-size: 0.84rem;
-  cursor: pointer;
-}
-
-/* Hover Preview Popover */
-.preview-popover {
-  position: fixed;
-  z-index: 98;
-  max-width: min(360px, calc(100vw - 1.5rem));
-  background: var(--bg-sheet);
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  box-shadow: var(--shadow-drawer);
-  padding: 0.65rem 0.8rem;
-  pointer-events: none;
-  font-size: 0.84rem;
-}
-.preview-popover-title {
-  font-weight: 700;
-  color: var(--brand-navy);
-  margin-bottom: 0.25rem;
-}
-.preview-popover-body {
-  font-family: var(--font-makor);
-  color: var(--ink-secondary);
-  line-height: 1.55;
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.preview-popover-body mark.cit-quote-mark,
-.preview-popover-body mark.diyuk-mark {
-  padding: 0 0.12em;
-}
-
-/* Selection Floating Toolbar */
-.selection-toolbar {
-  position: fixed;
-  z-index: 96;
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  background: var(--ink-primary);
-  color: var(--bg-sheet);
-  padding: 0.3rem 0.45rem;
-  border-radius: 8px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
-}
-.selection-toolbar-btn {
-  border: none;
-  background: transparent;
-  color: inherit;
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 0.25rem 0.5rem;
-  border-radius: 5px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.selection-toolbar-btn:hover {
-  background: rgba(255, 255, 255, 0.14);
-}
-
-/* Toast Notification */
-.toast-banner {
-  position: fixed;
-  bottom: 1.25rem;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 120;
-  background: var(--ink-primary);
-  color: var(--bg-sheet);
-  padding: 0.5rem 1rem;
-  border-radius: 999px;
-  font-size: 0.84rem;
-  font-weight: 600;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
 }
 
 /* Full-Text Search, Study Hub, Print Options & Shortcuts Modals */
@@ -4173,34 +3948,6 @@ a.source-license-chip:hover {
     gap: 0.4rem;
     font-size: 0.86rem;
   }
-}
-
-.rt-popover.is-pinned {
-  pointer-events: auto;
-}
-
-.rt-popover-actions {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 0.42rem;
-  padding-top: 0.36rem;
-  border-top: 1px solid color-mix(in srgb, var(--bg-sheet) 22%, transparent);
-}
-
-.rt-popover-report-btn {
-  border: 1px solid color-mix(in srgb, var(--bg-sheet) 35%, transparent);
-  background: color-mix(in srgb, var(--bg-sheet) 12%, transparent);
-  color: var(--bg-sheet);
-  border-radius: 5px;
-  padding: 0.16rem 0.48rem;
-  font-family: var(--font-ui);
-  font-size: 0.74rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.rt-popover-report-btn:hover {
-  background: color-mix(in srgb, var(--bg-sheet) 22%, transparent);
 }
 
 .drawer-report-row {

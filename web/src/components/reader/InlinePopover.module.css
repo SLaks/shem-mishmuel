@@ -1,0 +1,179 @@
+.rtPopover {
+  position: fixed;
+  z-index: 80;
+  max-width: min(360px, calc(100vw - 24px));
+  background: var(--ink-primary);
+  color: var(--bg-sheet);
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  line-height: 1.45;
+  pointer-events: none;
+  unicode-bidi: plaintext;
+}
+
+.rtPopover.isGloss {
+  padding: 0.45rem 0.72rem;
+  border-inline-start: 3px solid var(--popover-accent-gloss);
+}
+
+.rtPopover.isTypo {
+  padding: 0.45rem 0.72rem;
+  border-inline-start: 3px solid var(--popover-accent-typo);
+}
+
+.rtPopoverRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.rtPopoverTypoRow {
+  display: flex;
+}
+
+.rtPopoverGlossRow {
+  display: flex;
+}
+
+.rtPopoverRtRow {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.rtPopover.isCombined .rtPopoverRtRow {
+  padding-bottom: 0.32rem;
+  margin-bottom: 0.32rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--bg-sheet) 22%, transparent);
+}
+
+.rtPopover.isCombined .rtPopoverTypoRow + .rtPopoverRtRow,
+.rtPopover.isCombined .rtPopoverTypoRow + .rtPopoverGlossRow {
+  padding-top: 0.32rem;
+  margin-top: 0.32rem;
+  border-top: 1px solid color-mix(in srgb, var(--bg-sheet) 22%, transparent);
+}
+
+.rtPopoverTypoHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.rtPopoverTypoTag {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--popover-accent-typo);
+  flex-shrink: 0;
+}
+
+.rtPopoverTypoSugg {
+  font-family: var(--font-makor);
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.rtPopoverTypoNote {
+  font-family: var(--font-biur);
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1.45;
+  opacity: 0.94;
+}
+
+.rtPopoverTag {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--popover-accent-rt);
+  flex-shrink: 0;
+}
+
+.rtPopoverRtText {
+  font-weight: 600;
+}
+
+.rtPopoverGlossPhrase {
+  font-family: var(--font-makor);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--popover-accent-gloss);
+  line-height: 1.3;
+}
+
+.rtPopoverGlossText {
+  font-family: var(--font-biur);
+  font-size: 0.88rem;
+  font-weight: 400;
+  line-height: 1.48;
+}
+
+.rtPopover.isPinned {
+  pointer-events: auto;
+}
+
+.rtPopoverActions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.42rem;
+  padding-top: 0.36rem;
+  border-top: 1px solid color-mix(in srgb, var(--bg-sheet) 22%, transparent);
+}
+
+.rtPopoverReportBtn {
+  border: 1px solid color-mix(in srgb, var(--bg-sheet) 35%, transparent);
+  background: color-mix(in srgb, var(--bg-sheet) 12%, transparent);
+  color: var(--bg-sheet);
+  border-radius: 5px;
+  padding: 0.16rem 0.48rem;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rtPopoverReportBtn:hover {
+  background: color-mix(in srgb, var(--bg-sheet) 22%, transparent);
+}
+
+.previewPopover {
+  position: fixed;
+  z-index: 98;
+  max-width: min(360px, calc(100vw - 1.5rem));
+  background: var(--bg-sheet);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  box-shadow: var(--shadow-drawer);
+  padding: 0.65rem 0.8rem;
+  pointer-events: none;
+  font-size: 0.84rem;
+}
+
+.previewPopoverTitle {
+  font-weight: 700;
+  color: var(--brand-navy);
+  margin-bottom: 0.25rem;
+}
+
+.previewPopoverBody {
+  font-family: var(--font-makor);
+  color: var(--ink-secondary);
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.previewPopoverBody :global(mark.cit-quote-mark),
+.previewPopoverBody :global(mark.diyuk-mark) {
+  padding: 0 0.12em;
+}

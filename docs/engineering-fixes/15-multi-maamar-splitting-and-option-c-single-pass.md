@@ -22,7 +22,7 @@ Divides multi-discourse Sefaria year/date chapters (where multiple independent *
 ### 3. Option C Single-Pass Marginal Gloss Schema & Pipeline Updates
 
 - **Schema & Compact Wire Migration ([maamar.schema.json](../../schema/maamar.schema.json), [compact-wire-spec.md](../../.agents/skills/shem-mishmuel-pipeline/references/compact-wire-spec.md), [AUTHOR_SPEC.md](../../local_db/AUTHOR_SPEC.md))**: Replaced `biur_he`, `elucidation_woven_he`, `b_sents`, and `sub_segments[].biur_he` with unpointed Hebrew `step_he` on both segment and `editorial.sub_segments[]` levels plus optional `glosses_he: [{phrase_he, gloss_he}]` (`0`–`2` per paragraph), enforced strictly by [validate_data.py](../../scripts/validate_data.py) and `--stage author` in [verify_stage_outputs.py](../../.agents/skills/shem-mishmuel-pipeline/scripts/verify_stage_outputs.py) (including normalized role-alias mapping and safe `rk` integer/index resolution during `--merge-option-c`).
-- **UI Marginal Gloss Projection & Study Mode Integration ([app.js](../../web/app.js), [styles.css](../../web/styles.css))**:
+- **UI Marginal Gloss Projection & Study Mode Integration (`app.js`, [styles.css](../../web/styles.css))**:
   - Desktop (`>= 960px`): Renders `<aside class="para-margin-gloss" dir="rtl">` inside a dedicated side track alongside each paragraph/sub-paragraph without overlapping body text, paired with `.seg-glosses-strip` below segments carrying surgical phrase glosses.
   - Mobile (`<= 430px`): Stacks `.para-margin-gloss` cleanly as a compact eyebrow above its paragraph with zero horizontal overflow.
   - Mode responsiveness: Hidden completely in Pure Mode (`?mode=pure`, with per-segment reveal controls) and veiled behind active-recall controls in *Kinyan* Mode (`?mode=kinyan`).

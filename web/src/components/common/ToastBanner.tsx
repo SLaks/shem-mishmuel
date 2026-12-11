@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useAppSelector } from "../../state/appBridge.ts";
+import styles from "./ToastBanner.module.css";
 
 export function ToastBanner(): ReactNode {
   const toast = useAppSelector((s) => s.toast);
@@ -7,7 +8,7 @@ export function ToastBanner(): ReactNode {
   return (
     <div
       id="toast-banner"
-      className={`toast-banner no-print${toast.visible ? "" : " hidden"}`}
+      className={`${styles["banner"] ?? ""} no-print${toast.visible ? "" : " hidden"}`}
       role="status"
       aria-live="polite"
       dir={toast.dir}

@@ -3,6 +3,7 @@ import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { usePopoverSelector } from "../../reader/popoverStore.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import { HighlightedExcerpt } from "../common/HighlightedExcerpt.tsx";
+import styles from "./InlinePopover.module.css";
 
 export function InlinePopover(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
@@ -20,22 +21,24 @@ export function InlinePopover(): ReactNode {
   const rowCount = (hasTypo ? 1 : 0) + (hasRt ? 1 : 0) + (hasGloss ? 1 : 0);
 
   const rtCls = [
-    "rt-popover",
+    styles["rtPopover"] ?? "",
     "no-print",
     rt.visible ? "" : "hidden",
-    hasTypo ? "is-typo" : "",
-    hasGloss ? "is-gloss" : "",
-    rowCount > 1 ? "is-combined" : "",
-    rt.pinned ? "is-pinned" : "",
+    hasTypo ? (styles["isTypo"] ?? "") : "",
+    hasGloss ? (styles["isGloss"] ?? "") : "",
+    rowCount > 1 ? (styles["isCombined"] ?? "") : "",
+    rt.pinned ? (styles["isPinned"] ?? "") : "",
   ]
     .filter((c) => c !== "")
     .join(" ");
+
+  const rowCls = styles["rtPopoverRow"] ?? "";
 
   return (
     <>
       <div
         id="preview-popover"
-        className={`preview-popover no-print${preview.visible ? "" : " hidden"}`}
+        className={`${styles["previewPopover"] ?? ""} no-print${preview.visible ? "" : " hidden"}`}
         role="tooltip"
         style={
           preview.visible
@@ -45,10 +48,10 @@ export function InlinePopover(): ReactNode {
       >
         {preview.visible && (
           <>
-            <div className="preview-popover-title" dir={dir}>
+            <div className={styles["previewPopoverTitle"] ?? ""} dir={dir}>
               {preview.title}
             </div>
-            <div className="preview-popover-body" dir="rtl">
+            <div className={styles["previewPopoverBody"] ?? ""} dir="rtl">
               {preview.kind === "citation" ? (
                 preview.unavailableText ?? (
                   <HighlightedExcerpt
@@ -83,44 +86,44 @@ export function InlinePopover(): ReactNode {
           ) : (
             <>
               {hasTypo && (
-                <div className="rt-popover-row rt-popover-typo-row" dir="rtl">
-                  <div className="rt-popover-typo-header">
-                    <span className="rt-popover-typo-tag" dir={dir}>
+                <div className={`${rowCls} ${styles["rtPopoverTypoRow"] ?? ""}`} dir="rtl">
+                  <div className={styles["rtPopoverTypoHeader"] ?? ""}>
+                    <span className={styles["rtPopoverTypoTag"] ?? ""} dir={dir}>
                       {dict.popoverTypoTag}
                     </span>
-                    <span className="rt-popover-typo-sugg">{meta.typoSugg}</span>
+                    <span className={styles["rtPopoverTypoSugg"] ?? ""}>{meta.typoSugg}</span>
                   </div>
                   {meta.typoNote !== "" && (
-                    <span className="rt-popover-typo-note">{meta.typoNote}</span>
+                    <span className={styles["rtPopoverTypoNote"] ?? ""}>{meta.typoNote}</span>
                   )}
                 </div>
               )}
 
               {hasRt && (
-                <div className="rt-popover-row rt-popover-rt-row" dir="rtl">
-                  <span className="rt-popover-tag" dir={dir}>
+                <div className={`${rowCls} ${styles["rtPopoverRtRow"] ?? ""}`} dir="rtl">
+                  <span className={styles["rtPopoverTag"] ?? ""} dir={dir}>
                     {dict.popoverAbbrTag}
                   </span>
-                  <span className="rt-popover-rt-text">{meta.rtText}</span>
+                  <span className={styles["rtPopoverRtText"] ?? ""}>{meta.rtText}</span>
                 </div>
               )}
 
               {hasGloss && (
-                <div className="rt-popover-row rt-popover-gloss-row" dir="rtl">
+                <div className={`${rowCls} ${styles["rtPopoverGlossRow"] ?? ""}`} dir="rtl">
                   {meta.glossPhrase !== "" && (
-                    <span className="rt-popover-gloss-phrase">
+                    <span className={styles["rtPopoverGlossPhrase"] ?? ""}>
                       {meta.glossPhrase}
                     </span>
                   )}
-                  <span className="rt-popover-gloss-text">{meta.glossText}</span>
+                  <span className={styles["rtPopoverGlossText"] ?? ""}>{meta.glossText}</span>
                 </div>
               )}
 
               {rt.pinned && (
-                <div className="rt-popover-actions" dir={dir}>
+                <div className={styles["rtPopoverActions"] ?? ""} dir={dir}>
                   <button
                     type="button"
-                    className="rt-popover-report-btn"
+                    className={styles["rtPopoverReportBtn"] ?? ""}
                     id="btn-popover-report"
                     onClick={(e) => {
                       e.stopPropagation();

@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { findFullTextMatch, stripDiacriticsOnly } from "../../../search-matcher.js";
+import { prefetchAllMaamarim } from "../../data/queries.ts";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
-import type { Maamar } from "../../types/corpus.ts";
 import { intToGematria } from "../../utils/format.ts";
 
 interface SearchMatchItem {
@@ -55,26 +55,19 @@ export function SearchModal(): ReactNode {
 
     const loadAll = async (): Promise<void> => {
       const total = missing.length;
-      let done = 0;
-      let idx = 0;
       setProgress({ done: 0, total });
-
-      const worker = async (): Promise<void> => {
-        while (!isAborted() && idx < missing.length) {
-          const entry = missing[idx];
-          idx += 1;
-          if (!entry || !actions.loadDataModule) continue;
-          const loaded = (await actions.loadDataModule(entry.shard_path)) as Maamar;
-          if (isAborted()) return;
-          actions.cacheMaamar?.(entry.maamar_id, loaded);
-          done += 1;
-          if (done % 12 === 0 || done === total) {
-            setProgress({ done, total });
+      await prefetchAllMaamarim(missing, {
+        concurrency: 12,
+        isAborted,
+        onLoaded: (id, loaded) => {
+          actions.cacheMaamar?.(id, loaded);
+        },
+        onProgress: (done, count) => {
+          if (done % 12 === 0 || done === count) {
+            setProgress({ done, total: count });
           }
-        }
-      };
-
-      await Promise.all(Array.from({ length: 12 }, worker));
+        },
+      });
       if (!isAborted()) {
         setLoadedAll(true);
         setProgress(null);

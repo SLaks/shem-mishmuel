@@ -1,7 +1,7 @@
 # 09 — Reversible Punctuation Overlay, Sub-Segment Splits & 4-Mode DOM Projection
 
 - **Category**: Non-Destructive Editorial Layer & Bidirectional Sefer UI
-- **Key Files**: [maamar.schema.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/schema/maamar.schema.json), [merge_extracted_citations.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/merge_extracted_citations.py), [validate_data.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/validate_data.py), [app.js](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/web/app.js), [index.html](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/index.html), [styles.css](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/web/styles.css)
+- **Key Files**: [maamar.schema.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/schema/maamar.schema.json), [merge_extracted_citations.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/merge_extracted_citations.py), [validate_data.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/validate_data.py), `app.js`, [index.html](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/index.html), [styles.css](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/web/styles.css)
 - **Primary Commits**: `075641b`, `5072ae1`, `92fcd94`, `72a4388`
 
 ---
@@ -30,16 +30,16 @@ The Piotrków 1927–1934 first printing uses continuous comma-spliced 2,000-cha
    - `punct_edits[]`: Stores `{raw_pos, replace_len, text}` edits strictly outside `rt_spans` and strictly free of Hebrew letters/nikud (`^[\u05D0-\u05EA\u0591-\u05C7"']`), replacing trailing Piotrkow commas with `.`/`?`/`:` (`replace_len > 0`) or inserting typographic double/single quotes (`”...“` outer, `’...‘` nested) after stripping cue introducers (`_strip_intro_for_quote`).
    - `sub_segments[]`: Splits segments `>= 150` words into `2+` `raw_start..raw_end` slices paired with per-paragraph marginal `step_he` summaries, **automatically snapping** split points out of citation interiors and guaranteeing terminal `.` or `?` at every split boundary (`955` sub-segments across `228` segments, leaving all segments `100%` reconstructible when concatenated).
    - Live UI toggle (`#btn-toggle-punct`, `פיסוק` / `Punctuation`, `state.showPunct = true` by default) flips cleanly between full editorial punctuation + sub-segment paragraphs and raw unpunctuated Piotrków layout on demand.
-2. **6-Layer Atomic Boundary Sweep & Unified Inline Popover ([app.js](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/web/app.js), [styles.css](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/web/styles.css))**:
+2. **6-Layer Atomic Boundary Sweep & Unified Inline Popover (`app.js`, [styles.css](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/web/styles.css))**:
    - Builds `rawToPointedStart[0..raw.length]` mapping every `source_raw` index to `source_nikud` (or identity when `!state.showNikud`).
    - Collects all interval boundaries across citations (`normCits`), non-overlapping *rashei tevos* (`rtSpans`), non-overlapping term glosses (`glossSpans`), punctuation replacements (`replaceAtStart`), and insertions split into `closeInsertsMap` (closing quotes emitted *before* footnote superscripts) vs. `afterSupInsertsMap` (opening quotes / trailing punctuation emitted *after* superscripts).
    - Iterates sorted atomic slices `[bStart, bEnd]`, nesting `<span class="rt-abbr">` inside `<span class="term-gloss">` inside `<a class="cit-phrase">` (bound to innermost primary citation plus `data-cit-ids` listing all overlapping citation IDs and multi-line tooltips)—making tag crossing mathematically impossible across nested citations, abbreviations, term glosses, and all `4` `Nikud x Punctuation` modes.
    - Prevents double-dotted underlines on the `58` overlapping abbreviation–gloss slices by tagging `.term-gloss.term-gloss-has-rt` (`text-decoration: none` so `.rt-abbr` paints a clean gold dotted underline), suppresses colliding native outer-anchor tooltips with `title=""` on `.rt-abbr` and `.term-gloss`, and guarantees exactly one `tabindex="0"` keyboard stop per `.rt-abbr` and at least one reachable `tabindex="0"` stop per `.term-gloss`.
    - Replaces legacy CSS `.rt-abbr:hover::after` tooltips with a single delegated, viewport-clamped `#rt-popover` (`showInlinePopover` / `hideRtPopover`) supporting mouse/pen hover, click/tap pinning, `:focus-visible` + `Enter`/`Space` keyboard activation, combined two-row `Abbr + Term Gloss` rendering when both overlap, `getClientRects()` line-level anchoring on wrapped multi-line phrases, inverted-theme contrast tokens (`--popover-accent-gloss`, `--popover-accent-rt`), and bidirectional hover/click/scroll-pulse synchronization with the segment's bottom `.seg-glosses-strip` chips via shared `data-gloss-id` attributes.
-3. **BiDi Containment & Complete `External:` Coverage ([app.js](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/web/app.js), [styles.css](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/web/styles.css))**:
+3. **BiDi Containment & Complete `External:` Coverage (`app.js`, [styles.css](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/web/styles.css))**:
    - Every English UI string, button, badge, modal, and dynamic card binds `dir="${uiDir()}"` across `193` `UI_STRINGS` keys while isolating embedded Hebrew spans in `<bdi dir="rtl">`.
    - `EXTERNAL_REF_LABELS_EN` provides clean English titles for all `124` non-Sefaria/external labels across `data/`.
-4. **Hebrew-Always Source Names & ToC Year Names in English UI ([app.js](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/web/app.js))**:
+4. **Hebrew-Always Source Names & ToC Year Names in English UI (`app.js`)**:
    - `formatRefUi()` and `seferTitleUi()` always return the Hebrew source name/reference (`display_ref_he` / `sefer_he`, e.g. `בראשית ב׳:א׳`, `בראשית רבה`, `שפת אמת`) even when `uiLang === "en"`, never translating or transliterating source names (`Genesis`, `Bereshit`, etc.), with `dir="rtl"` on source-reference spans (`.heara-ref`, `.iyun-card` headers, `.occ-chip`, `#sources-content h3`).
    - `UI_STRINGS.en.tocYearPrefix` and `formatOccasionUi()` in Table of Contents cards (`renderMaamarLinkHtml`) always render the Hebrew year name (e.g. `Year תרע"א`) rather than numeric `5671`.
 
@@ -47,7 +47,7 @@ The Piotrków 1927–1934 first printing uses continuous comma-spliced 2,000-cha
 
 - [schema/maamar.schema.json](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/schema/maamar.schema.json) — Draft 2020-12 definition of `segments[].editorial` (`punct_edits[]` & `sub_segments[]`), `step_he`, and `glosses_he[]`.
 - [scripts/merge_extracted_citations.py](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/scripts/merge_extracted_citations.py) — `_strip_intro_for_quote()`, `build_editorial_for_segment()`, and monotonic citation `_num` ordering.
-- [web/app.js](file:///c:/Users/SSL/Development/Vibe/shem-mishmuel/web/app.js) — `renderAnnotatedMakorHtml()`, `renderSegGlossesHtml()`, `showInlinePopover()`, `hideRtPopover()`, `renderSeferSheet()`, `applyStaticUiLanguage()`, `UI_STRINGS`, and `EXTERNAL_REF_LABELS_EN`.
+- `web/app.js` — `renderAnnotatedMakorHtml()`, `renderSegGlossesHtml()`, `showInlinePopover()`, `hideRtPopover()`, `renderSeferSheet()`, `applyStaticUiLanguage()`, `UI_STRINGS`, and `EXTERNAL_REF_LABELS_EN`.
 
 ### Verification & Regression Gates
 

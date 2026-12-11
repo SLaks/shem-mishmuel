@@ -1,7 +1,9 @@
+import { useQuery } from "@tanstack/react-query";
 import { useEffect, type ReactNode } from "react";
+import { fetchMaamar, queryKeys } from "../../data/queries.ts";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
-import type { Maamar, SelfRef } from "../../types/corpus.ts";
+import type { SelfRef } from "../../types/corpus.ts";
 import { intToGematria, safeHttpUrl } from "../../utils/format.ts";
 
 export function SelfRefDrawerContent({ sr }: { readonly sr: SelfRef }): ReactNode {
@@ -17,25 +19,23 @@ export function SelfRefDrawerContent({ sr }: { readonly sr: SelfRef }): ReactNod
   const targetToc = targetMid ? tocById[targetMid] : undefined;
   const cachedTarget = targetMid ? maamarCache[targetMid] : undefined;
 
-  useEffect(() => {
-    if (!targetMid || !targetToc?.shard_path || cachedTarget) return;
-    let active = true;
-    const isActive = (): boolean => active;
-    if (!actions.loadDataModule) return;
-    actions
-      .loadDataModule(targetToc.shard_path)
-      .then((doc) => {
-        if (!isActive() || doc === null || doc === undefined) return;
-        actions.cacheMaamar?.(targetMid, doc as Maamar);
-      })
-      .catch(() => {
-        // ignore target maamar preload errors
-      });
-    return () => {
-      active = false;
-    };
-  }, [targetMid, targetToc, cachedTarget, actions]);
+  const { data: queriedTarget } = useQuery({
+    queryKey:
+      targetMid !== null && targetToc?.shard_path
+        ? queryKeys.maamar(targetMid, targetToc.shard_path)
+        : (["corpus", "maamar", "none"] as const),
+    queryFn: () => fetchMaamar(targetMid ?? "", targetToc?.shard_path ?? ""),
+    enabled: targetMid !== null && Boolean(targetToc?.shard_path),
+    ...(cachedTarget !== undefined ? { initialData: cachedTarget } : {}),
+  });
 
+  useEffect(() => {
+    if (targetMid !== null && queriedTarget !== undefined && cachedTarget === undefined) {
+      actions.cacheMaamar?.(targetMid, queriedTarget);
+    }
+  }, [actions, cachedTarget, queriedTarget, targetMid]);
+
+  const resolvedTarget = cachedTarget ?? queriedTarget;
   const targetSegIdx =
     sr.target_seg_index !== undefined && sr.target_seg_index > 0 ? sr.target_seg_index : 1;
   const targetSegG = intToGematria(targetSegIdx);
@@ -44,9 +44,9 @@ export function SelfRefDrawerContent({ sr }: { readonly sr: SelfRef }): ReactNod
       ? actions.buildMaamarUrl(targetMid, { seg: targetSegIdx })
       : `/maamar/${encodeURIComponent(targetMid)}/${String(targetSegIdx)}`
     : "";
-  const assembledSummary = cachedTarget?.mavo?.summary_he || targetToc?.one_line_summary_he || "";
+  const assembledSummary = resolvedTarget?.mavo?.summary_he || targetToc?.one_line_summary_he || "";
   const targetSegStep =
-    cachedTarget?.segments.find((s) => s.seg_index === targetSegIdx)?.step_he || "";
+    resolvedTarget?.segments.find((s) => s.seg_index === targetSegIdx)?.step_he || "";
   const extUrl = safeHttpUrl(sr.sefaria_url);
   const segG = intToGematria(sr.seg_index);
   const shared = sr.shared_source_refs ?? [];

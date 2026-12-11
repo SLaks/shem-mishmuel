@@ -5,6 +5,7 @@ import {
   usePopoverSelector,
 } from "../../reader/popoverStore.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
+import styles from "./SelectionToolbar.module.css";
 
 export function SelectionToolbar(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
@@ -12,11 +13,12 @@ export function SelectionToolbar(): ReactNode {
   const actions = getAppBridgeActions();
   const dict = getUiStrings(uiLang);
   const dir = getUiDir(uiLang);
+  const btnCls = styles["btn"] ?? "";
 
   return (
     <div
       id="selection-toolbar"
-      className={`selection-toolbar no-print${tb.visible ? "" : " hidden"}`}
+      className={`${styles["toolbar"] ?? ""} no-print${tb.visible ? "" : " hidden"}`}
       role="toolbar"
       aria-label={dict.selectionToolbarAria}
       dir={dir}
@@ -30,7 +32,7 @@ export function SelectionToolbar(): ReactNode {
         <>
           <button
             type="button"
-            className="selection-toolbar-btn"
+            className={btnCls}
             id="sel-copy-cit"
             onClick={() => {
               if (tb.segIndex !== null) {
@@ -46,7 +48,7 @@ export function SelectionToolbar(): ReactNode {
           </button>
           <button
             type="button"
-            className="selection-toolbar-btn"
+            className={btnCls}
             id="sel-add-hl"
             onClick={() => {
               if (tb.segIndex !== null) {
@@ -59,7 +61,7 @@ export function SelectionToolbar(): ReactNode {
           </button>
           <button
             type="button"
-            className="selection-toolbar-btn"
+            className={btnCls}
             id="sel-report-mistake"
             onClick={() => {
               if (tb.segIndex !== null) {

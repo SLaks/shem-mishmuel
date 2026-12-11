@@ -6,6 +6,12 @@ import {
   getLearnedSet,
   importStudyData,
 } from "../../../study-store.js";
+import {
+  getAllDataModulePaths,
+  loadData,
+  queryClient,
+  queryKeys,
+} from "../../data/queries.ts";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { bumpStudyRevision, getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import type { StudyHubTab } from "../../types/corpus.ts";
@@ -65,18 +71,21 @@ export function StudyHubModal(): ReactNode {
   };
 
   const handleCacheOffline = async (): Promise<void> => {
-    const loaders = actions.getAllDataModuleLoaders?.() ?? [];
+    const paths = getAllDataModulePaths();
     let done = 0;
-    const total = loaders.length;
+    const total = paths.length;
     setOfflineStatus(dict.cacheOfflineProgress(0, total));
     let idx = 0;
     const worker = async (): Promise<void> => {
-      while (idx < loaders.length) {
-        const load = loaders[idx];
+      while (idx < paths.length) {
+        const relPath = paths[idx];
         idx += 1;
-        if (!load) continue;
+        if (!relPath) continue;
         try {
-          await load();
+          await queryClient.query({
+            queryKey: queryKeys.dataFile(relPath),
+            queryFn: () => loadData(relPath),
+          });
         } catch {
           // ignore individual failures
         }

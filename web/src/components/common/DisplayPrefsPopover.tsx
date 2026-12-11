@@ -2,9 +2,11 @@ import type { ReactNode } from "react";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import type { Density, FontFamily, Theme } from "../../types/corpus.ts";
+import styles from "./DisplayPrefsPopover.module.css";
 
 export function DisplayPrefsPopover(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
+  const isDisplayPrefsOpen = useAppSelector((s) => s.isDisplayPrefsOpen);
   const curTheme = useAppSelector((s) => s.theme);
   const fontFamily = useAppSelector((s) => s.fontFamily);
   const density = useAppSelector((s) => s.density);
@@ -34,11 +36,24 @@ export function DisplayPrefsPopover(): ReactNode {
     ["spacious", dict.prefsDensitySpacious],
   ];
 
+  const popoverClass = styles["popover"] ?? "";
+  const groupLabelClass = styles["groupLabel"] ?? "";
+  const segmentedClass = styles["segmented"] ?? "";
+  const toggleRowClass = styles["toggleRow"] ?? "";
+
   return (
-    <>
+    <div
+      id="display-prefs-popover"
+      className={`${popoverClass} no-print${isDisplayPrefsOpen ? "" : " hidden"}`}
+      role="dialog"
+      aria-label={dict.displayPrefsTitle}
+      onClick={(e) => {
+        e.stopPropagation();
+      }}
+    >
       <div dir={dir}>
-        <div className="prefs-group-label">{dict.prefsThemeLabel}</div>
-        <div className="prefs-segmented">
+        <div className={groupLabelClass}>{dict.prefsThemeLabel}</div>
+        <div className={segmentedClass}>
           {themes.map(([key, label]) => (
             <button
               key={key}
@@ -57,8 +72,8 @@ export function DisplayPrefsPopover(): ReactNode {
       </div>
 
       <div dir={dir}>
-        <div className="prefs-group-label">{dict.prefsFontLabel}</div>
-        <div className="prefs-segmented">
+        <div className={groupLabelClass}>{dict.prefsFontLabel}</div>
+        <div className={segmentedClass}>
           {fonts.map(([key, label]) => (
             <button
               key={key}
@@ -77,8 +92,8 @@ export function DisplayPrefsPopover(): ReactNode {
       </div>
 
       <div dir={dir}>
-        <div className="prefs-group-label">{dict.prefsDensityLabel}</div>
-        <div className="prefs-segmented">
+        <div className={groupLabelClass}>{dict.prefsDensityLabel}</div>
+        <div className={segmentedClass}>
           {densities.map(([key, label]) => (
             <button
               key={key}
@@ -96,7 +111,7 @@ export function DisplayPrefsPopover(): ReactNode {
         </div>
       </div>
 
-      <label className="prefs-toggle-row" dir={dir}>
+      <label className={toggleRowClass} dir={dir}>
         <span>{dict.prefsInlineRt}</span>
         <input
           type="checkbox"
@@ -108,7 +123,7 @@ export function DisplayPrefsPopover(): ReactNode {
         />
       </label>
 
-      <label className="prefs-toggle-row" dir={dir}>
+      <label className={toggleRowClass} dir={dir}>
         <span>{dict.prefsInlineTypos}</span>
         <input
           type="checkbox"
@@ -120,7 +135,7 @@ export function DisplayPrefsPopover(): ReactNode {
         />
       </label>
 
-      <label className="prefs-toggle-row" dir={dir}>
+      <label className={toggleRowClass} dir={dir}>
         <span>{dict.prefsQuietMarkup}</span>
         <input
           type="checkbox"
@@ -131,6 +146,6 @@ export function DisplayPrefsPopover(): ReactNode {
           }}
         />
       </label>
-    </>
+    </div>
   );
 }

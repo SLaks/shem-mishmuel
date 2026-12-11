@@ -7,7 +7,6 @@ import {
   type MistakeLocation,
 } from "../mistake-store.js";
 import {
-  createRouter,
   parseRevealedParam,
   serializeRevealedSet,
   type ParsedRoute,
@@ -39,6 +38,23 @@ import { TocSidebar } from "./components/toc/TocSidebar.tsx";
 import { SourcesView } from "./components/views/SourcesView.tsx";
 import { ThemesView } from "./components/views/ThemesView.tsx";
 import { TopicsView } from "./components/views/TopicsView.tsx";
+import {
+  fetchAuditShard,
+  fetchCollectiveMotifs,
+  fetchGraph,
+  fetchMaamar,
+  fetchManifest,
+  fetchSources,
+  fetchThemes,
+  fetchToc,
+  fetchTopics,
+  fetchUnresolved,
+  getAllDataModuleLoaders,
+  loadData,
+  prefetchAllMaamarim,
+  type AuditShardIndexDoc,
+} from "./data/queries.ts";
+import { useAppRouter } from "./hooks/useAppRouter.ts";
 import { getUiDir, getUiStrings, seferTitleUi } from "./i18n/strings.ts";
 import {
   getActivePopoverMeta,
@@ -110,18 +126,6 @@ const THEME_COLORS: Readonly<Record<Theme, string>> = {
   dark: "#1b1916",
 };
 
-const DATA_MODULES = import.meta.glob("/data/**/*.json", { import: "default" });
-
-async function loadData<T = unknown>(relPath: string): Promise<T> {
-  const clean = relPath.replace(/^\/+/, "");
-  const key = `/${clean}`;
-  const loader = DATA_MODULES[key];
-  if (loader === undefined) {
-    throw new Error(`Missing data module: ${key}`);
-  }
-  return (await loader()) as T;
-}
-
 function readSavedLang(): UiLang {
   try {
     const v = localStorage.getItem("sm_ui_lang");
@@ -162,16 +166,6 @@ function readSavedEnum<T extends string>(
   } catch {
     return fallback;
   }
-}
-
-interface AuditShardIndexDoc {
-  readonly files?: readonly string[];
-  readonly shards?: Readonly<Record<string, unknown>>;
-  readonly audits?: readonly AuditEntry[];
-}
-
-interface UnresolvedDoc {
-  readonly entries?: readonly UnresolvedEntry[];
 }
 
 interface ControllerState {
@@ -355,7 +349,6 @@ export function App(): ReactNode {
   const focusMode = useAppSelector((s) => s.focusMode);
   const isDrawerDockedPref = useAppSelector((s) => s.isDrawerDocked);
   const activeModalType = useAppSelector((s) => s.activeModalType);
-  const isDisplayPrefsOpen = useAppSelector((s) => s.isDisplayPrefsOpen);
   const isMobileTocOpen = useAppSelector((s) => s.isMobileTocOpen);
 
   const cit = useAppSelector((s) => s.activeDrawerCit);
@@ -381,11 +374,9 @@ export function App(): ReactNode {
   const modalBodyRef = useRef<HTMLDivElement | null>(null);
 
   const ctrlRef = useRef<ControllerState | null>(null);
+  const router = useAppRouter();
 
   useEffect(() => {
-    const basePath = import.meta.env.BASE_URL.replace(/\/+$/, "");
-    const router = createRouter({ basePath });
-
     const initialThemeRaw =
       document.documentElement.getAttribute("data-theme");
     const initialTheme: Theme =
@@ -488,7 +479,6 @@ export function App(): ReactNode {
     ctrlRef.current = st;
 
     let toastTimer: ReturnType<typeof setTimeout> | undefined;
-    let searchNavTimer: ReturnType<typeof setTimeout> | undefined;
     let scrollSpyTimer: ReturnType<typeof setTimeout> | undefined;
     let suppressScrollSpyUntil = 0;
     let routeTransitionDepth = 0;
@@ -801,21 +791,11 @@ export function App(): ReactNode {
     };
 
     const scheduleSearchUrlSync = (): void => {
-      if (searchNavTimer !== undefined) clearTimeout(searchNavTimer);
-      searchNavTimer = setTimeout(() => {
-        void router.navigate(getCurrentStateRoute(), {
-          replace: true,
-          info: { source: "search-input", preserveFocus: true },
-        });
-      }, 150);
+      router.scheduleSearchUrlSync(() => getCurrentStateRoute());
     };
 
     const flushSearchUrlSync = (): void => {
-      if (searchNavTimer !== undefined) clearTimeout(searchNavTimer);
-      void router.navigate(getCurrentStateRoute(), {
-        replace: true,
-        info: { source: "search-input", preserveFocus: true },
-      });
+      router.flushSearchUrlSync(() => getCurrentStateRoute());
     };
 
     const ensureAuditsForSection = async (
@@ -839,7 +819,7 @@ export function App(): ReactNode {
         st.manifest?.entrypoints.audits_shard_pattern ??
         "data/audits/{section_id}.json";
       const relPath = pattern.replace("{section_id}", secKey);
-      const p = loadData<AuditShardIndexDoc>(relPath)
+      const p = fetchAuditShard(relPath)
         .then((audDoc) => {
           for (const a of audDoc.audits ?? []) {
             st.auditsById[a.audit_id] = a;
@@ -881,26 +861,13 @@ export function App(): ReactNode {
     };
 
     const ensureAllMaamarimLoadedForQuestions = async (): Promise<void> => {
-      const missing = st.flatTocList.filter(
-        (e) => st.maamarCache[e.maamar_id] === undefined,
-      );
-      if (missing.length === 0) return;
-      const CONCURRENCY = 12;
-      let idx = 0;
-      const worker = async (): Promise<void> => {
-        while (idx < missing.length) {
-          const entry = missing[idx++];
-          if (entry === undefined) break;
-          st.maamarCache[entry.maamar_id] = await loadData<Maamar>(
-            entry.shard_path,
-          );
-        }
-      };
-      await Promise.all(
-        Array.from({ length: Math.min(CONCURRENCY, missing.length) }, () =>
-          worker(),
-        ),
-      );
+      await prefetchAllMaamarim(st.flatTocList, {
+        concurrency: 12,
+        existingCache: st.maamarCache,
+        onLoaded: (id, m) => {
+          st.maamarCache[id] = m;
+        },
+      });
       patchAppBridgeSnapshot({ maamarCache: { ...st.maamarCache } });
     };
 
@@ -1441,7 +1408,7 @@ export function App(): ReactNode {
             st.maamarCache[maamarId] === undefined
           ) {
             if (mounted) setLoadingMaamarHeaderHe(tocEntry.header_he);
-            const loaded = await loadData<Maamar>(tocEntry.shard_path);
+            const loaded = await fetchMaamar(maamarId, tocEntry.shard_path);
             if (!mounted || navCtx.signal?.aborted === true) return;
             st.maamarCache[maamarId] = loaded;
             setLoadingMaamarHeaderHe(null);
@@ -1965,7 +1932,7 @@ export function App(): ReactNode {
         patchAppBridgeSnapshot({ [pref]: enabled });
       },
       loadDataModule: loadData,
-      getAllDataModuleLoaders: () => Object.values(DATA_MODULES),
+      getAllDataModuleLoaders,
       cacheMaamar: (id, mDoc) => {
         st.maamarCache[id] = mDoc;
         patchAppBridgeSnapshot({ maamarCache: { ...st.maamarCache } });
@@ -2596,10 +2563,7 @@ export function App(): ReactNode {
         }
         const { seg, sub } = detectVisibleReaderPosition();
         if (seg !== st.currentSegIndex || sub !== st.currentSubSegIndex) {
-          void router.navigate(getCurrentStateRoute({ seg, sub }), {
-            replace: true,
-            info: { source: "scroll-sync", preserveFocus: true },
-          });
+          router.syncScrollRoute(() => getCurrentStateRoute({ seg, sub }));
         }
       }, 180);
     };
@@ -2626,11 +2590,11 @@ export function App(): ReactNode {
     void (async () => {
       try {
         const [manifest, toc, topics, sources, themes] = await Promise.all([
-          loadData<Manifest>("data/manifest.json"),
-          loadData<TocDocument>("data/toc.json"),
-          loadData<TopicsDocument>("data/indexes/topics.json"),
-          loadData<SourcesDocument>("data/indexes/sources.json"),
-          loadData<ThemesDocument>("data/themes.json"),
+          fetchManifest(),
+          fetchToc(),
+          fetchTopics(),
+          fetchSources(),
+          fetchThemes(),
         ]);
         if (!isMounted()) return;
         st.manifest = manifest;
@@ -2677,7 +2641,7 @@ export function App(): ReactNode {
         const graphPath = manifest.entrypoints.beit_midrash_graph;
         st.graphReady =
           graphPath !== undefined && graphPath !== ""
-            ? loadData<GraphDocument>(graphPath)
+            ? fetchGraph(graphPath)
                 .then((gDoc) => {
                   st.graph = gDoc;
                   patchAppBridgeSnapshot({ graph: gDoc });
@@ -2690,7 +2654,7 @@ export function App(): ReactNode {
         const collectiveMotifsPath = manifest.entrypoints.collective_motifs;
         st.collectiveMotifsReady =
           collectiveMotifsPath !== undefined && collectiveMotifsPath !== ""
-            ? loadData<CollectiveMotifsDocument>(collectiveMotifsPath)
+            ? fetchCollectiveMotifs(collectiveMotifsPath)
                 .then((cmDoc) => {
                   st.collectiveMotifs = cmDoc;
                   const byId: Record<string, CollectiveMotif> = {};
@@ -2709,7 +2673,7 @@ export function App(): ReactNode {
                 })
             : Promise.resolve();
 
-        st.auditsReady = loadData<AuditShardIndexDoc>(manifest.entrypoints.audits)
+        st.auditsReady = fetchAuditShard(manifest.entrypoints.audits)
           .then(async (audDoc) => {
             if (audDoc.audits !== undefined) {
               for (const a of audDoc.audits) {
@@ -2723,7 +2687,7 @@ export function App(): ReactNode {
               const globalPath =
                 manifest.entrypoints.audits_global ?? "data/audits/global.json";
               try {
-                const gDoc = await loadData<AuditShardIndexDoc>(globalPath);
+                const gDoc = await fetchAuditShard(globalPath);
                 for (const a of gDoc.audits ?? []) {
                   st.auditsById[a.audit_id] = a;
                 }
@@ -2737,7 +2701,7 @@ export function App(): ReactNode {
           .catch(() => undefined);
 
         const unresPath = manifest.entrypoints.unresolved_sources;
-        st.unresolvedReady = loadData<UnresolvedDoc>(unresPath)
+        st.unresolvedReady = fetchUnresolved(unresPath)
           .then((unresDoc) => {
             st.unresolvedById = {};
             st.unresolvedByCitId = {};
@@ -2764,27 +2728,8 @@ export function App(): ReactNode {
           .catch(() => undefined);
 
         // Canonicalize legacy hash URLs
-        const initialParsed = router.getCurrentRoute();
-        const legacyHash = window.location.hash.replace(/^#/, "");
-        if (
-          initialParsed.view === "reader" &&
-          initialParsed.maamarId === null &&
-          !initialParsed.isUnknownPath &&
-          legacyHash !== "" &&
-          st.tocById[legacyHash] !== undefined
-        ) {
-          const canonical = router.buildUrl({
-            view: "reader",
-            maamarId: legacyHash,
-          });
-          window.history.replaceState(null, "", canonical);
-        }
-
-        router.start((route, ctx) => void applyRoute(route, ctx));
-        await applyRoute(router.getCurrentRoute(), {
-          navigationType: "initial",
-          info: { isInitial: true },
-        });
+        router.canonicalizeLegacyHash((id) => st.tocById[id] !== undefined);
+        await router.start((route, ctx) => applyRoute(route, ctx));
       } catch (err) {
         if (isMounted()) {
           setCorpusError(err instanceof Error ? err.message : String(err));
@@ -2796,9 +2741,8 @@ export function App(): ReactNode {
       mounted = false;
       clearPendingSelection();
       if (toastTimer !== undefined) clearTimeout(toastTimer);
-      if (searchNavTimer !== undefined) clearTimeout(searchNavTimer);
       if (scrollSpyTimer !== undefined) clearTimeout(scrollSpyTimer);
-      router.stop();
+      router.router.stop();
       ro?.disconnect();
       mq.removeEventListener("change", onMqChange);
       drawerSwipe?.destroy();
@@ -2810,7 +2754,7 @@ export function App(): ReactNode {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
     };
-  }, []);
+  }, [router]);
 
   // Derive shell overlay/dock/a11y flags cleanly
   const isMobileViewport = viewportWidth <= MOBILE_BREAKPOINT;
@@ -3114,15 +3058,7 @@ export function App(): ReactNode {
         </div>
       </div>
 
-      <div
-        id="display-prefs-popover"
-        className={`display-prefs-popover no-print${isDisplayPrefsOpen ? "" : " hidden"}`}
-        role="dialog"
-        aria-label={dict.displayPrefsTitle}
-        onClick={(e) => { e.stopPropagation(); }}
-      >
-        <DisplayPrefsPopover />
-      </div>
+      <DisplayPrefsPopover />
 
       <ToastBanner />
     </>

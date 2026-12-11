@@ -22,7 +22,7 @@ Replaces fragment-only (`#maamar_id`) URLs with a full path-and-query client-sid
   - Any view serializes `modal=provenance` when the Provenance & Blind Verification dialog is open.
 - **Dual Matcher Support**: Uses native `new URLPattern({ pathname })` where supported (Chromium/Edge/Node 24+) and falls back transparently to matching RegExp patterns when `URLPattern` is unavailable.
 
-### 2. Navigation API Integration & Edge-Case Safeguards ([router.js](../../web/router.js), [app.js](../../web/app.js))
+### 2. Navigation API Integration & Edge-Case Safeguards ([router.js](../../web/router.js), `app.js`)
 
 - **Scroll & Focus Control (`scroll: "manual"`, `focusReset`)**:
   - `window.navigation`'s `navigate` event listener intercepts same-origin non-asset app URLs (`isAppUrl()` excludes `/data/*` and static file extensions) with `scroll: "manual"` so programmatic paragraph/theme scrolling (`scroll-margin-top: 84px` in [styles.css](../../web/styles.css)) and stay-in-place drawer/modal opens never collide with browser scroll restoration.
@@ -36,7 +36,7 @@ Replaces fragment-only (`#maamar_id`) URLs with a full path-and-query client-sid
 - Updated `SeferRequestHandler.translate_path()` in `scripts/serve.py` (later removed in favor of Vite's native `appType: "spa"` fallback; see [Note 20](./20-reading-experience-ergonomics-study-tools-and-bottom-sheets.md)) with path-containment validation and extension-based static asset detection (`STATIC_ASSET_EXTS`) so any non-asset deep link falls back to `index.html` while missing `.js`/`.css`/`.json`/icon files still return HTTP `404`.
 - Updated [deploy-pages.yml](../../.github/workflows/deploy-pages.yml) to mirror `dist/index.html` as `dist/404.html` (via `vite.config.js`) and deploy `dist/` to GitHub Pages.
 
-### 4. Semantic Hyperlink Conversion ([index.html](../../index.html), [app.js](../../web/app.js), [styles.css](../../web/styles.css))
+### 4. Semantic Hyperlink Conversion ([index.html](../../index.html), `app.js`, [styles.css](../../web/styles.css))
 
 - Converted all static navigation buttons and brand triggers (`#brand-home`, `.main-tab`, `#btn-audit-modal`, `.axis-tab`, `.study-mode-btn`, `.subtab-btn`) and all dynamic navigation links/cards (`.toc-maamar-btn`, `.seg-num-pill`, `.sub-seg-pill`, `.kushya-card`, `.cit-sup`, `.cit-phrase`, `.heara-item`, `[data-par-audit]`, `.locus-chip`, `.index-card-link` in Questions/Bridges, `.pill-filter`, `.pathway-step`, and `.theme-title-link`) to semantic `<a href="...">` hyperlinks intercepted natively by `window.navigation` (or delegated click fallback) while keeping right-click, open-in-new-tab, and browser link previews intact.
 - Preserved `<button type="button">` strictly for non-navigation preference toggles (`עב`/`EN`, Nikud, Punctuation, Font +/-, Light/Dark theme), actions (Print), mobile ToC open/close, dialog/drawer `✕` dismiss controls, and in-place Kinyan/Pure disclosure (`[data-reveal]`).
