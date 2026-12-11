@@ -95,6 +95,15 @@ EXACT_HE_REF_OVERRIDES: dict[str, str] = {
 
 def clean_display_ref_he(raw_he_ref: str | None, sefaria_ref: str) -> str:
     """Resolve and normalize canonical Hebrew display_ref_he using shared resolver."""
+    ext_prov, _ = hrr.strip_external_ref_prefix(sefaria_ref)
+    raw_clean = hrr.DOUBLE_SPACE_RE.sub(" ", (raw_he_ref or "").strip())
+    if (
+        ext_prov is not None
+        and raw_clean
+        and not hrr.ASCII_ALPHA_RE.search(raw_clean)
+        and hrr.validate_display_ref_completeness(sefaria_ref, raw_clean) is None
+    ):
+        return raw_clean
     return hrr.resolve_hebrew_ref(sefaria_ref, raw_he_ref or "")
 
 

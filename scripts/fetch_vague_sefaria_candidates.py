@@ -2015,11 +2015,24 @@ def main() -> int:
                 surl = "https://www.sefaria.org/Sha'ar_HaPesukim,_Book_of_Ecclesiastes.8"
             else:
                 surl = canonicalize_source_url(sref, prov, str(meta.get("source_url") or ""))
-            resolved_href = (
-                hrr.resolve_hebrew_ref(sref, href or fallback_he_ref(sref), allow_book_fallback=True)
-                or href
-                or fallback_he_ref(sref)
-            )
+            ext_prov, _ = hrr.strip_external_ref_prefix(sref)
+            href_clean = hrr.DOUBLE_SPACE_RE.sub(" ", (href or "").strip())
+            if (
+                ext_prov is not None
+                and href_clean
+                and not hrr.ASCII_ALPHA_RE.search(href_clean)
+                and hrr.validate_display_ref_completeness(sref, href_clean) is None
+            ):
+                resolved_href = href_clean
+            else:
+                try:
+                    resolved_href = (
+                        hrr.resolve_hebrew_ref(sref, href or fallback_he_ref(sref), allow_book_fallback=True)
+                        or href
+                        or fallback_he_ref(sref)
+                    )
+                except ValueError:
+                    continue
             c_obj: dict[str, Any] = {
                 "sefaria_ref": sref,
                 "he_ref": resolved_href,
