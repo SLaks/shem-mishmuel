@@ -63,3 +63,84 @@ describe("web/search-matcher unified Sefer, Topic, and Citation matching", () =>
     assert.equal(matchesQuery(['פרק י"ז'], 'ב"ח', { domain: "sefer" }), false);
   });
 });
+
+describe("web/search-matcher corner cases", () => {
+  it("treats empty / whitespace queries as match-all and empty haystacks as no-match", () => {
+    assert.equal(matchesQuery(["anything"], ""), true);
+    assert.equal(matchesQuery(["anything"], "   "), true);
+    assert.equal(matchesQuery([], "שבת"), false);
+    assert.equal(matchesQuery(["", null, undefined], "שבת"), false);
+  });
+
+  it("accepts a single string field and matches case-insensitively in English", () => {
+    assert.equal(matchesQuery("Talmud Bavli, Shabbos 21b", "shabbos"), true);
+    assert.equal(matchesQuery("Talmud Bavli", "YERUSHALMI"), false);
+  });
+
+  it("matches across fields, ignoring nikud, maqaf, HTML tags, and final-letter forms", () => {
+    assert.equal(matchesQuery(["<b>וְהִנֵּה</b>", "עַל־כֵּן"], "על כן"), true);
+    assert.equal(matchesQuery(["שלום עליכם"], "שלומ"), true);
+    assert.equal(normSearchHebrew("<i>שָׁלוֹם</i>&nbsp;עוֹלָם"), "שלום עולם");
+  });
+
+  it("normalizes gershayim / geresh punctuation to ASCII quotes before matching", () => {
+    assert.equal(matchesQuery(['מהר"ל'], "מהר״ל", { domain: "sefer" }), true);
+    assert.equal(normSearchHebrew("ר׳ יהודה", { expandAbbr: false }), "ר יהודה");
+  });
+
+  it("stripDiacriticsOnly and normSearchHebrew coerce nullish input to empty strings", () => {
+    assert.equal(stripDiacriticsOnly(null), "");
+    assert.equal(normSearchHebrew(undefined as unknown as string), "");
+    assert.equal(skeletonVavYod(""), "");
+  });
+
+  it("findFullTextMatch rejects too-short queries and empty sources", () => {
+    assert.equal(findFullTextMatch("", "שבת"), null);
+    assert.equal(findFullTextMatch("שבת קודש", "ש"), null);
+    assert.equal(findFullTextMatch("שבת קודש", "  ש  "), null);
+    assert.equal(findFullTextMatch("...", "שבת"), null);
+  });
+
+  it("returns an exact-phrase hit with score 1 whose raw span extends over trailing nikud", () => {
+    const text = "וּבְיוֹם הַשַּׁבָּת קֹדֶשׁ";
+    const hit = findFullTextMatch(text, "השבת");
+    assert.ok(hit);
+    assert.equal(hit.score, 1);
+    const span = text.slice(hit.matchStart, hit.matchEnd);
+    assert.equal(stripDiacriticsOnly(span), "השבת");
+    assert.equal(span, "הַשַּׁבָּת", "span keeps the final letter's vowel marks");
+  });
+
+  it("returns valid in-bounds offsets for every hit and prefers a tight multi-word window", () => {
+    const text = "אור גדול מאד ויש חושך גדול. ואחר כך אור וחושך יחדיו בעולם הזה";
+    const hit = findFullTextMatch(text, "אור חושך");
+    assert.ok(hit);
+    assert.ok(hit.matchStart >= 0 && hit.matchEnd <= text.length && hit.matchEnd > hit.matchStart);
+    assert.ok(hit.score >= 0.7 && hit.score <= 1);
+  });
+
+  it("never returns a span outside the source for adversarial inputs", () => {
+    const inputs = ['""""', "״״״ ׳׳׳", "־־־ ׃׃", "a".repeat(5000), "בְּ".repeat(500)];
+    for (const src of inputs) {
+      for (const q of ["aa", "בב", 'ב"ב', "zz zz"]) {
+        const hit = findFullTextMatch(src, q);
+        if (hit) {
+          assert.ok(hit.matchStart >= 0 && hit.matchEnd <= src.length && hit.matchStart < hit.matchEnd, `${q} in ${src.slice(0, 10)}`);
+        }
+      }
+    }
+  });
+
+  it("expandQueryTerms is total and deterministic for empty and repeated queries", () => {
+    const empty = expandQueryTerms("");
+    assert.equal(empty.normPhrase, "");
+    assert.deepEqual(empty.tokenGroups, []);
+    assert.deepEqual(expandQueryTerms('זוה"ק', { domain: "sefer" }), expandQueryTerms('זוה"ק', { domain: "sefer" }));
+  });
+
+  it("scopes Sefer-alias expansion to Sefer-like domains", () => {
+    const sefer = expandQueryTerms("משנה תורה", { domain: "sefer" });
+    const topic = expandQueryTerms("משנה תורה", { domain: "topic" });
+    assert.ok(sefer.altPhrases.length > topic.altPhrases.length);
+  });
+});

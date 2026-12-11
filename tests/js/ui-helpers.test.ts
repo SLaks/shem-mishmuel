@@ -1,0 +1,276 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+
+import {
+  esc,
+  EXTERNAL_REF_PREFIXES,
+  formatOccasionLabel,
+  formatRefUi,
+  getNumberedCitations,
+  inferAuditSectionFromId,
+  intToGematria,
+  isSourceTextUnavailable,
+  resolveCitationParam,
+  safeHttpUrl,
+  setsEqual,
+  stripExtPrefix,
+} from "../../web/ui-helpers.js";
+
+describe("esc", () => {
+  it("escapes &, <, >, and double quotes (ampersand first, so no double-escaping)", () => {
+    assert.equal(esc('<a href="x">&amp;</a>'), "&lt;a href=&quot;x&quot;&gt;&amp;amp;&lt;/a&gt;");
+  });
+
+  it("coerces null/undefined to an empty string and non-strings via String()", () => {
+    assert.equal(esc(null), "");
+    assert.equal(esc(undefined), "");
+    assert.equal(esc(0), "0");
+    assert.equal(esc(false), "false");
+  });
+
+  it("leaves Hebrew, nikud, maqaf, and single quotes untouched", () => {
+    const he = "וְהִנֵּה־עַל־כֵּן ר' יהודה";
+    assert.equal(esc(he), he);
+  });
+});
+
+describe("intToGematria", () => {
+  it("renders single letters with geresh and multi-letter numbers with gershayim before the last letter", () => {
+    assert.equal(intToGematria(1), "א׳");
+    assert.equal(intToGematria(10), "י׳");
+    assert.equal(intToGematria(400), "ת׳");
+    assert.equal(intToGematria(11), "י״א");
+    assert.equal(intToGematria(613), "תרי״ג");
+  });
+
+  it("uses טו / טז instead of the Divine-Name spellings, including inside larger numbers", () => {
+    assert.equal(intToGematria(15), "ט״ו");
+    assert.equal(intToGematria(16), "ט״ז");
+    assert.equal(intToGematria(115), "קט״ו");
+    assert.equal(intToGematria(316), "שט״ז");
+    assert.equal(intToGematria(17), "י״ז");
+  });
+
+  it("returns an empty string for zero, negatives, NaN, and Infinity", () => {
+    assert.equal(intToGematria(0), "");
+    assert.equal(intToGematria(-5), "");
+    assert.equal(intToGematria(Number.NaN), "");
+    assert.equal(intToGematria(Number.POSITIVE_INFINITY), "");
+    assert.equal(intToGematria(null), "");
+  });
+
+  it("truncates fractions instead of looping forever on the remainder", () => {
+    assert.equal(intToGematria(1.5), "א׳");
+    assert.equal(intToGematria(0.9), "");
+    assert.equal(intToGematria("12"), "י״ב");
+  });
+
+  it("round-trips every value 1..999 to a unique string", () => {
+    const seen = new Set<string>();
+    for (let n = 1; n < 1000; n++) {
+      const g = intToGematria(n);
+      assert.ok(g.length >= 2, `empty gematria for ${String(n)}`);
+      assert.doesNotMatch(g, /יה|יו/, `Divine Name spelling leaked for ${String(n)}`);
+      seen.add(g);
+    }
+    assert.equal(seen.size, 999);
+  });
+});
+
+describe("safeHttpUrl", () => {
+  it("accepts trimmed absolute http(s) URLs case-insensitively", () => {
+    assert.equal(safeHttpUrl("  https://www.sefaria.org/Genesis.1  "), "https://www.sefaria.org/Genesis.1");
+    assert.equal(safeHttpUrl("HTTP://example.com"), "HTTP://example.com");
+  });
+
+  it("rejects javascript:, data:, protocol-relative, relative, and non-string inputs", () => {
+    assert.equal(safeHttpUrl("javascript:alert(1)"), "");
+    assert.equal(safeHttpUrl(" JaVaScRiPt:alert(1)"), "");
+    assert.equal(safeHttpUrl("data:text/html,<script>"), "");
+    assert.equal(safeHttpUrl("//evil.example"), "");
+    assert.equal(safeHttpUrl("/relative/path"), "");
+    assert.equal(safeHttpUrl("https:/missing-slash"), "");
+    assert.equal(safeHttpUrl(""), "");
+    assert.equal(safeHttpUrl(null), "");
+    assert.equal(safeHttpUrl(42), "");
+    assert.equal(safeHttpUrl({ toString: () => "https://x" }), "");
+  });
+});
+
+describe("stripExtPrefix / formatRefUi", () => {
+  it("strips every known external provider prefix", () => {
+    for (const pref of EXTERNAL_REF_PREFIXES) {
+      assert.equal(stripExtPrefix(`${pref}ספר הישר`), "ספר הישר");
+    }
+  });
+
+  it("returns null for Sefaria refs and empty string for empty input", () => {
+    assert.equal(stripExtPrefix("Genesis 1:1"), null);
+    assert.equal(stripExtPrefix("wikisource:lowercase"), null);
+    assert.equal(stripExtPrefix(""), "");
+    assert.equal(stripExtPrefix(null), "");
+  });
+
+  it("prefers the Hebrew display ref, then the stripped external key, then the raw ref", () => {
+    assert.equal(formatRefUi("Genesis 1:1", "בראשית א׳:א׳"), "בראשית א׳:א׳");
+    assert.equal(formatRefUi("Dicta:נועם אלימלך", null), "נועם אלימלך");
+    assert.equal(formatRefUi("Genesis 1:1", ""), "Genesis 1:1");
+    assert.equal(formatRefUi(null, null), "");
+    assert.equal(formatRefUi("External:", undefined), "");
+  });
+});
+
+describe("isSourceTextUnavailable", () => {
+  it("is false for missing citations and for citations with a real excerpt", () => {
+    assert.equal(isSourceTextUnavailable(null), false);
+    assert.equal(isSourceTextUnavailable(undefined), false);
+    assert.equal(isSourceTextUnavailable({ canonical_excerpt_he: "בראשית ברא" }), false);
+  });
+
+  it("is true for each independent unavailability signal", () => {
+    const excerpt = { canonical_excerpt_he: "טקסט" };
+    assert.equal(isSourceTextUnavailable({ ...excerpt, source_text_available: false }), true);
+    assert.equal(isSourceTextUnavailable({ ...excerpt, source_provider: "unavailable" }), true);
+    assert.equal(
+      isSourceTextUnavailable({ ...excerpt, verification: { status: "unconfirmed_marked_circle" } }),
+      true,
+    );
+    assert.equal(isSourceTextUnavailable({ canonical_excerpt_he: "   \n " }), true);
+    assert.equal(isSourceTextUnavailable({ canonical_excerpt_he: null }), true);
+    assert.equal(isSourceTextUnavailable({}), true);
+  });
+
+  it("does not treat source_text_available=null or verification=null as unavailable", () => {
+    assert.equal(
+      isSourceTextUnavailable({ canonical_excerpt_he: "x", source_text_available: null, verification: null }),
+      false,
+    );
+  });
+});
+
+describe("setsEqual", () => {
+  it("compares size and membership irrespective of insertion order", () => {
+    assert.equal(setsEqual(new Set(["a", "b"]), new Set(["b", "a"])), true);
+    assert.equal(setsEqual(new Set(), new Set()), true);
+    assert.equal(setsEqual(new Set(["a"]), new Set(["a", "b"])), false);
+    assert.equal(setsEqual(new Set(["a", "c"]), new Set(["a", "b"])), false);
+    assert.equal(setsEqual(new Set([1]), new Set(["1"])), false);
+  });
+});
+
+describe("getNumberedCitations / resolveCitationParam", () => {
+  const maamar = {
+    citations: [
+      { citation_id: "cit-a" },
+      { citation_id: "cit-b" },
+      { citation_id: "12" },
+    ],
+  };
+
+  it("numbers citations 1-based in order without mutating the source objects", () => {
+    const numbered = getNumberedCitations(maamar);
+    assert.deepEqual(
+      numbered.map((c) => c._num),
+      [1, 2, 3],
+    );
+    assert.equal(Object.hasOwn(maamar.citations[0] ?? {}, "_num"), false);
+    assert.deepEqual(getNumberedCitations(null), []);
+    assert.deepEqual(getNumberedCitations({ citations: null }), []);
+  });
+
+  it("resolves numeric params by footnote number and others by citation_id", () => {
+    const numbered = getNumberedCitations(maamar);
+    assert.equal(resolveCitationParam(numbered, "2")?.citation_id, "cit-b");
+    assert.equal(resolveCitationParam(numbered, 1)?.citation_id, "cit-a");
+    assert.equal(resolveCitationParam(numbered, " cit-a ")?.citation_id, "cit-a");
+    // A purely numeric citation_id is shadowed by footnote-number semantics.
+    assert.equal(resolveCitationParam(numbered, "12"), null);
+  });
+
+  it("returns null for blank, zero, leading-zero, out-of-range, and unknown params", () => {
+    const numbered = getNumberedCitations(maamar);
+    assert.equal(resolveCitationParam(numbered, null), null);
+    assert.equal(resolveCitationParam(numbered, ""), null);
+    assert.equal(resolveCitationParam(numbered, 0), null);
+    assert.equal(resolveCitationParam(numbered, "0"), null);
+    assert.equal(resolveCitationParam(numbered, "01"), null);
+    assert.equal(resolveCitationParam(numbered, "99"), null);
+    assert.equal(resolveCitationParam(numbered, "cit-zzz"), null);
+    assert.equal(resolveCitationParam([], "1"), null);
+  });
+});
+
+describe("inferAuditSectionFromId", () => {
+  it("maps canary, theme, topic, and blank ids to the global shard", () => {
+    assert.equal(inferAuditSectionFromId(""), "global");
+    assert.equal(inferAuditSectionFromId(null), "global");
+    assert.equal(inferAuditSectionFromId("aud-cit-vayeshev-canary-5671-01"), "global");
+    assert.equal(inferAuditSectionFromId("aud-par-x-cnry-0001"), "global");
+    assert.equal(inferAuditSectionFromId("aud-thm-light"), "global");
+    assert.equal(inferAuditSectionFromId("aud-top-concepts-1"), "global");
+  });
+
+  it("extracts the lazy section slug before the year-ordinal suffix for every audit family", () => {
+    assert.equal(inferAuditSectionFromId("aud-cit-vayeshev-5671-01-c3"), "vayeshev");
+    assert.equal(inferAuditSectionFromId("aud-cit-cue-chanukah-5672-03"), "chanukah");
+    assert.equal(inferAuditSectionFromId("aud-cit-iv-lech-lecha-5670-02"), "lech-lecha");
+    assert.equal(inferAuditSectionFromId("audit-cit-vag-miketz-5673-01"), "miketz");
+    assert.equal(inferAuditSectionFromId("aud-par-shekalim-5675-02"), "shekalim");
+    assert.equal(inferAuditSectionFromId("aud-sref-vayigash-5680-11"), "vayigash");
+  });
+
+  it("returns null for unrecognized shapes", () => {
+    assert.equal(inferAuditSectionFromId("aud-foo-vayeshev-5671-01"), null);
+    assert.equal(inferAuditSectionFromId("aud-cit-vayeshev"), null);
+    assert.equal(inferAuditSectionFromId("aud-cit-Vayeshev-5671-01"), null);
+  });
+});
+
+describe("formatOccasionLabel", () => {
+  it("returns the Hebrew label untouched for the Hebrew UI", () => {
+    assert.equal(formatOccasionLabel('שנת תרע"ב. מוצש"ק', 5672, "תרע״ב", "he"), 'שנת תרע"ב. מוצש"ק');
+    assert.equal(formatOccasionLabel("שבת חנוכה", 5672), "שבת חנוכה");
+  });
+
+  it("falls back to a year label (or empty) for blank labels", () => {
+    assert.equal(formatOccasionLabel("", 5672, "", "en"), "Year 5672");
+    assert.equal(formatOccasionLabel("  ", null, "תרע״ב", "en"), "Year תרע״ב");
+    assert.equal(formatOccasionLabel("", null, "", "en"), "");
+  });
+
+  it("handles brit-milah special cases with and without a year", () => {
+    assert.equal(formatOccasionLabel('לב"מ של בני', 5671, "", "en"), "5671 · Brit Milah of the Author's Son");
+    assert.equal(formatOccasionLabel("שלישי למילה", null, "", "en"), "3rd Day After Brit Milah");
+  });
+
+  it("composes year, Chanukah, Rosh Chodesh, Shabbos, and night parts in order", () => {
+    assert.equal(
+      formatOccasionLabel('שנת תרע"ב. מוצש"ק ליל ב\'', 5672, "תרע״ב", "en"),
+      "תרע״ב · Motzaei Shabbos · Night 2",
+    );
+    assert.equal(formatOccasionLabel("וישב ושבת חנוכה", null, "", "en"), "Vayeshev & Shabbos Chanukah");
+    assert.equal(formatOccasionLabel("זאת חנוכה בסעודה", null, "", "en"), "Zot Chanukah (Festive Meal)");
+    assert.equal(formatOccasionLabel("זאת חנוכה", null, "", "en"), "Zot Chanukah");
+    assert.equal(formatOccasionLabel('יום א\' דר"ח טבת', null, "", "en"), "1st Day of Rosh Chodesh Tevet");
+    assert.equal(formatOccasionLabel("יום ב׳ דר״ח טבת", null, "", "en"), "2nd Day of Rosh Chodesh Tevet");
+    assert.equal(formatOccasionLabel("ראש חודש טבת", null, "", "en"), "Rosh Chodesh Tevet");
+    assert.equal(formatOccasionLabel('עש"ק', null, "", "en"), "Erev Shabbos");
+    assert.equal(formatOccasionLabel("שבת הגדול", null, "", "en"), "Shabbos HaGadol");
+    assert.equal(formatOccasionLabel("פרשת שקלים", null, "", "en"), "Parshas Shekalim");
+  });
+
+  it("ignores night letters outside א-ח", () => {
+    assert.equal(formatOccasionLabel("ליל ט'", null, "", "en"), "ליל ט'");
+  });
+
+  it("labels plain Chanukah and year-only labels generically", () => {
+    assert.equal(formatOccasionLabel("חנוכה", 5672, "", "en"), "5672 · Chanukah");
+    assert.equal(formatOccasionLabel('שנת תרע"ב', 5672, "תרע״ב", "en"), "Year תרע״ב");
+    assert.equal(formatOccasionLabel("משהו אחר", null, "", "en"), "משהו אחר");
+  });
+
+  it("does not mistake an occasion for a year-only label when the year is unknown", () => {
+    // Regression: `שנת ... שבת חנוכה` with no known year used to leak the raw Hebrew.
+    assert.equal(formatOccasionLabel('שנת תרע"ב שבת חנוכה', null, "", "en"), "Shabbos Chanukah");
+  });
+});

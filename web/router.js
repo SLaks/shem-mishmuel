@@ -425,6 +425,18 @@ export function createRouter({ basePath = "" } = {}) {
     });
   }
 
+  /**
+   * Run the fallback route handler and always settle: synchronous throws and async
+   * rejections are both swallowed (the executor runs synchronously, so ordering is
+   * unchanged). Without this, a rejecting handler during `popstate` surfaced as an
+   * unhandled promise rejection.
+   */
+  function runFallbackRoute(urlStr, navigationType, info = null) {
+    return new Promise((resolve) => {
+      resolve(invokeFallbackRoute(urlStr, navigationType, info));
+    }).catch(() => {});
+  }
+
   function start(onRoute) {
     stop();
     routeHandler = onRoute;
@@ -470,7 +482,7 @@ export function createRouter({ basePath = "" } = {}) {
     // History API + RegExp fallback for browsers without window.navigation
     if (typeof window !== "undefined") {
       popstateListener = () => {
-        invokeFallbackRoute(window.location.href, "traverse", null);
+        void runFallbackRoute(window.location.href, "traverse", null);
       };
       window.addEventListener("popstate", popstateListener);
     }
@@ -553,9 +565,9 @@ export function createRouter({ basePath = "" } = {}) {
     if (window.history) {
       window.history[replace ? "replaceState" : "pushState"](null, "", navTarget);
     }
-    return Promise.resolve(
-      invokeFallbackRoute(targetUrl.href, replace ? "replace" : "push", info)
-    ).catch(() => {});
+    // Wrap in a promise executor so a handler that throws synchronously is swallowed exactly
+    // like an async rejection (matching the Navigation API path, where `finished` rejects).
+    return runFallbackRoute(targetUrl.href, replace ? "replace" : "push", info);
   }
 
   function getCurrentRoute() {

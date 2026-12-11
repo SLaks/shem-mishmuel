@@ -247,7 +247,8 @@ export function formatMistakesForPrompt(mistakes) {
       lines.push(`   - Selected text: ${escapeInlineCode(m.selectedText)}`);
     }
     if (m.context) {
-      lines.push(`   - Context: ${m.context.replace(/\r?\n+/g, " ")}`);
+      // `[\r\n]+` (not `\r?\n+`) so CRLF blank lines collapse to one space instead of two.
+      lines.push(`   - Context: ${m.context.replace(/[\r\n]+/g, " ")}`);
     }
   });
 

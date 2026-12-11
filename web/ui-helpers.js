@@ -1,0 +1,228 @@
+/**
+ * Pure, zero-DOM UI helpers shared by `app.js`.
+ *
+ * Everything here is deterministic and free of module state so it can be
+ * unit-tested directly under Node.js (`tests/js/ui-helpers.test.ts`).
+ */
+
+export const EXTERNAL_REF_PREFIXES = [
+  "External:",
+  "Wikisource:",
+  "JewishBooks:",
+  "Dicta:",
+  "Otzaria:",
+  "HebrewBooks:",
+  "ChabadLibrary:",
+  "Daat:",
+  "BenYehuda:",
+  "OpenSiddur:",
+  "Tashma:",
+  "Curated:",
+];
+
+export const HEB_NIGHT_MAP = {
+  "א": 1, "ב": 2, "ג": 3, "ד": 4, "ה": 5, "ו": 6, "ז": 7, "ח": 8,
+};
+
+/** HTML-escape text for safe interpolation into element content and quoted attributes. */
+export function esc(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+const GEMATRIA_VALUES = [
+  [400, "ת"], [300, "ש"], [200, "ר"], [100, "ק"],
+  [90, "צ"], [80, "פ"], [70, "ע"], [60, "ס"], [50, "נ"],
+  [40, "מ"], [30, "ל"], [20, "כ"], [10, "י"],
+  [9, "ט"], [8, "ח"], [7, "ז"], [6, "ו"], [5, "ה"],
+  [4, "ד"], [3, "ג"], [2, "ב"], [1, "א"],
+];
+
+/**
+ * Render a positive integer as Hebrew numerals with geresh / gershayim
+ * (`1 -> א׳`, `15 -> ט״ו`, `115 -> קט״ו`). Non-positive, non-finite, and
+ * fractional inputs are truncated; anything below 1 renders as `""`
+ * (fractions previously spun forever in the subtraction loop).
+ */
+export function intToGematria(n) {
+  const num = Number(n);
+  if (!Number.isFinite(num)) return "";
+  let rem = Math.trunc(num);
+  if (rem < 1) return "";
+  let out = "";
+  while (rem > 0) {
+    if (rem === 15) { out += "טו"; break; }
+    if (rem === 16) { out += "טז"; break; }
+    for (const [v, ch] of GEMATRIA_VALUES) {
+      if (rem >= v) { out += ch; rem -= v; break; }
+    }
+  }
+  return out.length === 1 ? `${out}׳` : `${out.slice(0, -1)}״${out.slice(-1)}`;
+}
+
+/** Return the trimmed URL only when it is an absolute `http(s)://` URL; otherwise `""`. */
+export function safeHttpUrl(url) {
+  if (!url || typeof url !== "string") return "";
+  const trimmed = url.trim();
+  return /^https?:\/\//i.test(trimmed) ? trimmed : "";
+}
+
+/**
+ * Strip a known external-provider prefix (`Wikisource:`, `Dicta:` ...).
+ * Returns `""` for empty input and `null` when no known prefix matches.
+ */
+export function stripExtPrefix(sref) {
+  if (!sref) return "";
+  for (const pref of EXTERNAL_REF_PREFIXES) {
+    if (sref.startsWith(pref)) return sref.slice(pref.length);
+  }
+  return null;
+}
+
+/** Prefer the Hebrew display ref; otherwise show the Sefaria ref minus any external prefix. */
+export function formatRefUi(sefariaRef, displayRefHe) {
+  if (displayRefHe) return displayRefHe;
+  if (!sefariaRef) return "";
+  const rawKey = stripExtPrefix(sefariaRef);
+  return rawKey !== null ? rawKey : sefariaRef;
+}
+
+/** True when a citation has no displayable source excerpt (unavailable / marked circle / blank). */
+export function isSourceTextUnavailable(cit) {
+  if (!cit) return false;
+  return Boolean(
+    cit.source_text_available === false ||
+      cit.source_provider === "unavailable" ||
+      cit.verification?.status === "unconfirmed_marked_circle" ||
+      !(cit.canonical_excerpt_he || "").trim()
+  );
+}
+
+/** Shallow set equality (same size and membership). */
+export function setsEqual(a, b) {
+  if (a.size !== b.size) return false;
+  for (const item of a) {
+    if (!b.has(item)) return false;
+  }
+  return true;
+}
+
+/** Attach 1-based footnote numbers (`_num`) to a maamar's citations in document order. */
+export function getNumberedCitations(maamar) {
+  return (maamar?.citations || []).map((c, idx) => ({ ...c, _num: idx + 1 }));
+}
+
+/** Resolve a `?footnote=` URL param as either a 1-based footnote number or a `citation_id`. */
+export function resolveCitationParam(numberedCits, param) {
+  if (!param) return null;
+  const s = String(param).trim();
+  if (/^[1-9]\d*$/.test(s)) {
+    const num = Number(s);
+    return numberedCits.find((c) => c._num === num) || null;
+  }
+  return numberedCits.find((c) => c.citation_id === s) || null;
+}
+
+/**
+ * Infer which per-section audit shard holds `auditId`.
+ * Returns `"global"` for canary / theme / topic audits and `null` when unknown.
+ */
+export function inferAuditSectionFromId(auditId) {
+  const aid = String(auditId || "").trim();
+  if (
+    !aid ||
+    aid.includes("canary") ||
+    aid.includes("-cnry-") ||
+    aid.startsWith("aud-thm-") ||
+    aid.startsWith("aud-top-")
+  ) {
+    return "global";
+  }
+  const m = /^(?:aud|audit)-(?:cit(?:-(?:cue|iv|vag))?|par|sref)-([a-z0-9-]+?)-\d{4}-\d{2}\b/.exec(aid);
+  return m ? m[1] : null;
+}
+
+/**
+ * Translates Hebrew liturgical/year occasion labels (e.g. `שנת תרע"ב. מוצש"ק ליל ב'`,
+ * `יום א' דר"ח טבת`, `זאת חנוכה בסעודה`, `שלישי למילה`) into crisp English UI labels
+ * while keeping Hebrew year names when `yearHe` is provided. Hebrew UI (`lang !== "en"`)
+ * returns `labelHe` untouched.
+ */
+export function formatOccasionLabel(labelHe, yearNum, yearHe = "", lang = "he") {
+  if (lang !== "en") return labelHe;
+  const raw = String(labelHe || "").trim();
+  const yrDisp = yearHe || (yearNum ? String(yearNum) : "");
+  if (!raw) return yrDisp ? `Year ${yrDisp}` : "";
+
+  if (raw.includes('לב"מ של בני')) {
+    return yrDisp ? `${yrDisp} · Brit Milah of the Author's Son` : "Brit Milah of the Author's Son";
+  }
+  if (raw.includes("שלישי למילה")) {
+    return yrDisp ? `${yrDisp} · 3rd Day After Brit Milah` : "3rd Day After Brit Milah";
+  }
+
+  const parts = [];
+  const hasExplicitYear = raw.includes("שנת");
+  const yearPartCount = hasExplicitYear && yrDisp ? 1 : 0;
+  if (yearPartCount) {
+    parts.push(yrDisp);
+  }
+
+  if (raw.includes("וישב ושבת חנוכה")) {
+    parts.push("Vayeshev & Shabbos Chanukah");
+  } else if (raw.includes("שבת חנוכה")) {
+    parts.push("Shabbos Chanukah");
+  }
+
+  if (raw.includes("זאת חנוכה בסעודה")) {
+    parts.push("Zot Chanukah (Festive Meal)");
+  } else if (raw.includes("זאת חנוכה")) {
+    parts.push("Zot Chanukah");
+  }
+
+  if (/יום\s*א['׳]\s*דר["״]ח\s*טבת/.test(raw)) {
+    parts.push("1st Day of Rosh Chodesh Tevet");
+  } else if (/יום\s*ב['׳]\s*דר["״]ח\s*טבת/.test(raw)) {
+    parts.push("2nd Day of Rosh Chodesh Tevet");
+  } else if (/ר["״]ח\s*טבת|ראש\s*חודש\s*טבת/.test(raw)) {
+    parts.push("Rosh Chodesh Tevet");
+  }
+
+  if (/מוצש["״]ק|מוצשב["״]ק|מוש["״]ק/.test(raw)) {
+    parts.push("Motzaei Shabbos");
+  } else if (/עש["״]ק|ערב\s*שבת/.test(raw)) {
+    parts.push("Erev Shabbos");
+  }
+
+  const nightMatch = raw.match(/ליל\s*([א-ח])['׳]/);
+  if (nightMatch && HEB_NIGHT_MAP[nightMatch[1]]) {
+    parts.push(`Night ${HEB_NIGHT_MAP[nightMatch[1]]}`);
+  }
+
+  for (const [hebP, engP] of [
+    ["שקלים", "Parshas Shekalim"],
+    ["זכור", "Parshas Zachor"],
+    ["פרה", "Parshas Parah"],
+    ["החודש", "Parshas HaChodesh"],
+    ["שבת הגדול", "Shabbos HaGadol"],
+    ["שבת חזון", "Shabbos Chazon"],
+    ["שבת נחמו", "Shabbos Nachamu"],
+  ]) {
+    if (raw.includes(hebP)) parts.push(engP);
+  }
+
+  // Only the year itself was recognized (or nothing at all): fall back to a generic label.
+  // (Comparing against `yearPartCount` keeps `שנת ... שבת חנוכה` without a known year from
+  // being mistaken for a year-only label and leaking the raw Hebrew into the English UI.)
+  if (parts.length === yearPartCount) {
+    if (raw.endsWith("חנוכה") && !raw.includes("שבת") && !raw.includes("זאת")) {
+      return yrDisp ? `${yrDisp} · Chanukah` : "Chanukah";
+    }
+    return yrDisp ? `Year ${yrDisp}` : raw;
+  }
+
+  return parts.join(" · ");
+}

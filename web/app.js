@@ -11,6 +11,18 @@ import {
 } from "./router.js";
 import { attachBottomSheetSwipe } from "./bottom-sheet.js";
 import {
+  esc,
+  formatOccasionLabel,
+  formatRefUi,
+  getNumberedCitations,
+  inferAuditSectionFromId,
+  intToGematria,
+  isSourceTextUnavailable,
+  resolveCitationParam,
+  safeHttpUrl,
+  setsEqual,
+} from "./ui-helpers.js";
+import {
   highlightCitationExcerpt,
   buildCenteredExcerptPreview,
 } from "./citation-highlight.js";
@@ -1452,10 +1464,6 @@ const APPEARANCE_ROLE_EN = {
   shared_mashal: "Shared Parable",
 };
 
-const HEB_NIGHT_MAP = {
-  "א": 1, "ב": 2, "ג": 3, "ד": 4, "ה": 5, "ו": 6, "ז": 7, "ח": 8,
-};
-
 /* ==========================================================================
    DIRECTION & UI FORMATTING HELPERS
    ========================================================================== */
@@ -1491,8 +1499,6 @@ function seferTitleUi(seferHe) {
 function authorNameUi(authorHe) {
   return isEn() ? AUTHOR_LABELS_EN[authorHe] || authorHe : authorHe;
 }
-
-const EXTERNAL_REF_PREFIXES = ["External:", "Wikisource:", "JewishBooks:", "Dicta:", "Otzaria:", "HebrewBooks:", "ChabadLibrary:", "Daat:", "BenYehuda:", "OpenSiddur:", "Tashma:", "Curated:"];
 
 const PROVIDER_LABELS = {
   sefaria: { he: "ספריא", en: "Sefaria" },
@@ -1560,144 +1566,17 @@ function enumLabelUi(map, key) {
   return isEn() ? row.en : row.he;
 }
 
-function isSourceTextUnavailable(cit) {
-  if (!cit) return false;
-  return Boolean(
-    cit.source_text_available === false ||
-      cit.source_provider === "unavailable" ||
-      cit.verification?.status === "unconfirmed_marked_circle" ||
-      !(cit.canonical_excerpt_he || "").trim()
-  );
-}
-
-function safeHttpUrl(url) {
-  if (!url || typeof url !== "string") return "";
-  const trimmed = url.trim();
-  return /^https?:\/\//i.test(trimmed) ? trimmed : "";
-}
-
-function stripExtPrefix(sref) {
-  if (!sref) return "";
-  for (const pref of EXTERNAL_REF_PREFIXES) {
-    if (sref.startsWith(pref)) return sref.slice(pref.length);
-  }
-  return null;
-}
-
-function formatRefUi(sefariaRef, displayRefHe) {
-  if (displayRefHe) return displayRefHe;
-  if (!sefariaRef) return "";
-  const rawKey = stripExtPrefix(sefariaRef);
-  return rawKey !== null ? rawKey : sefariaRef;
-}
-
 /**
  * Translates Hebrew liturgical/year occasion labels (e.g. `שנת תרע"ב. מוצש"ק ליל ב'`,
  * `יום א' דר"ח טבת`, `זאת חנוכה בסעודה`, `שלישי למילה`) into crisp English UI labels
  * while keeping Hebrew year names when `yearHe` is provided.
  */
 function formatOccasionUi(labelHe, yearNum, yearHe = "") {
-  if (!isEn()) return labelHe;
-  const raw = String(labelHe || "").trim();
-  const yrDisp = yearHe || (yearNum ? String(yearNum) : "");
-  if (!raw) return yrDisp ? `Year ${yrDisp}` : "";
-
-  if (raw.includes('לב"מ של בני')) {
-    return yrDisp ? `${yrDisp} · Brit Milah of the Author's Son` : "Brit Milah of the Author's Son";
-  }
-  if (raw.includes("שלישי למילה")) {
-    return yrDisp ? `${yrDisp} · 3rd Day After Brit Milah` : "3rd Day After Brit Milah";
-  }
-
-  const parts = [];
-  const hasExplicitYear = raw.includes("שנת");
-  if (hasExplicitYear && yrDisp) {
-    parts.push(yrDisp);
-  }
-
-  if (raw.includes("וישב ושבת חנוכה")) {
-    parts.push("Vayeshev & Shabbos Chanukah");
-  } else if (raw.includes("שבת חנוכה")) {
-    parts.push("Shabbos Chanukah");
-  }
-
-  if (raw.includes("זאת חנוכה בסעודה")) {
-    parts.push("Zot Chanukah (Festive Meal)");
-  } else if (raw.includes("זאת חנוכה")) {
-    parts.push("Zot Chanukah");
-  }
-
-  if (/יום\s*א['׳]\s*דר["״]ח\s*טבת/.test(raw)) {
-    parts.push("1st Day of Rosh Chodesh Tevet");
-  } else if (/יום\s*ב['׳]\s*דר["״]ח\s*טבת/.test(raw)) {
-    parts.push("2nd Day of Rosh Chodesh Tevet");
-  } else if (/ר["״]ח\s*טבת|ראש\s*חודש\s*טבת/.test(raw)) {
-    parts.push("Rosh Chodesh Tevet");
-  }
-
-  if (/מוצש["״]ק|מוצשב["״]ק|מוש["״]ק/.test(raw)) {
-    parts.push("Motzaei Shabbos");
-  } else if (/עש["״]ק|ערב\s*שבת/.test(raw)) {
-    parts.push("Erev Shabbos");
-  }
-
-  const nightMatch = raw.match(/ליל\s*([א-ח])['׳]/);
-  if (nightMatch && HEB_NIGHT_MAP[nightMatch[1]]) {
-    parts.push(`Night ${HEB_NIGHT_MAP[nightMatch[1]]}`);
-  }
-
-  for (const [hebP, engP] of [
-    ["שקלים", "Parshas Shekalim"],
-    ["זכור", "Parshas Zachor"],
-    ["פרה", "Parshas Parah"],
-    ["החודש", "Parshas HaChodesh"],
-    ["שבת הגדול", "Shabbos HaGadol"],
-    ["שבת חזון", "Shabbos Chazon"],
-    ["שבת נחמו", "Shabbos Nachamu"],
-  ]) {
-    if (raw.includes(hebP)) parts.push(engP);
-  }
-
-  if (parts.length === 0 || (parts.length === 1 && hasExplicitYear)) {
-    if (raw.endsWith("חנוכה") && !raw.includes("שבת") && !raw.includes("זאת")) {
-      return yrDisp ? `${yrDisp} · Chanukah` : "Chanukah";
-    }
-    return yrDisp ? `Year ${yrDisp}` : raw;
-  }
-
-  return parts.join(" · ");
+  return formatOccasionLabel(labelHe, yearNum, yearHe, state.uiLang);
 }
 
 function yearDisplayUi(yrHe, yrNum) {
   return isEn() ? (yrNum ? String(yrNum) : yrHe) : yrHe;
-}
-
-function esc(str) {
-  return String(str ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-function intToGematria(n) {
-  const vals = [
-    [400, "ת"], [300, "ש"], [200, "ר"], [100, "ק"],
-    [90, "צ"], [80, "פ"], [70, "ע"], [60, "ס"], [50, "נ"],
-    [40, "מ"], [30, "ל"], [20, "כ"], [10, "י"],
-    [9, "ט"], [8, "ח"], [7, "ז"], [6, "ו"], [5, "ה"],
-    [4, "ד"], [3, "ג"], [2, "ב"], [1, "א"],
-  ];
-  let rem = n;
-  let out = "";
-  while (rem > 0) {
-    if (rem === 15) { out += "טו"; break; }
-    if (rem === 16) { out += "טז"; break; }
-    for (const [v, ch] of vals) {
-      if (rem >= v) { out += ch; rem -= v; break; }
-    }
-  }
-  return out.length === 1 ? `${out}׳` : `${out.slice(0, -1)}״${out.slice(-1)}`;
 }
 
 const DATA_MODULES = import.meta.glob("/data/**/*.json", { import: "default" });
@@ -1744,21 +1623,6 @@ function applyDisplayPrefs() {
   }
   const ws = document.getElementById("workspace");
   if (ws) ws.setAttribute("data-focus", String(state.focusMode));
-}
-
-function inferAuditSectionFromId(auditId) {
-  const aid = String(auditId || "").trim();
-  if (
-    !aid ||
-    aid.includes("canary") ||
-    aid.includes("-cnry-") ||
-    aid.startsWith("aud-thm-") ||
-    aid.startsWith("aud-top-")
-  ) {
-    return "global";
-  }
-  const m = /^(?:aud|audit)-(?:cit(?:-(?:cue|iv|vag))?|par|sref)-([a-z0-9-]+?)-\d{4}-\d{2}\b/.exec(aid);
-  return m ? m[1] : null;
 }
 
 async function ensureAuditsForSection(sectionId) {
@@ -2660,20 +2524,6 @@ function buildThemesUrl(themeId = null) {
   });
 }
 
-function getNumberedCitations(maamar) {
-  return (maamar?.citations || []).map((c, idx) => ({ ...c, _num: idx + 1 }));
-}
-
-function resolveCitationParam(numberedCits, param) {
-  if (!param) return null;
-  const s = String(param).trim();
-  if (/^[1-9]\d*$/.test(s)) {
-    const num = Number(s);
-    return numberedCits.find((c) => c._num === num) || null;
-  }
-  return numberedCits.find((c) => c.citation_id === s) || null;
-}
-
 function findSubSegForCitation(maamar, cit) {
   if (!maamar || !cit || !state.showPunct) return null;
   const seg = (maamar.segments || []).find((s) => s.seg_index === cit.seg_index);
@@ -2759,14 +2609,6 @@ function detectVisibleReaderPosition() {
     subNum = Number(activeSub.dataset.sub) || null;
   }
   return { seg: segNum, sub: subNum };
-}
-
-function setsEqual(a, b) {
-  if (a.size !== b.size) return false;
-  for (const item of a) {
-    if (!b.has(item)) return false;
-  }
-  return true;
 }
 
 function setActiveMainViewDom(viewName) {

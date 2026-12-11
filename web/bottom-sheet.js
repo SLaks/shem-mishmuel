@@ -4,6 +4,12 @@ import TinyGesture from "tinygesture";
  * Attaches swipe-down-to-dismiss behavior to a mobile bottom sheet using TinyGesture.
  * Only activates when `isEnabled()` returns true (e.g. mobile viewport <= 640px)
  * and the drag begins on the header/handle or when the scrollable body is at scrollTop === 0.
+ *
+ * Race safety: the dismiss (195 ms) and snap-back (230 ms) animation timers are tracked so that
+ * `destroy()` cancels a pending dismiss (no `onDismiss` after teardown), a new drag cannot start
+ * while a dismiss is already committed, and a re-grab during snap-back cancels the stale
+ * `resetStyles` timer instead of letting it wipe the new drag's transform mid-gesture.
+ * `GestureClass` is injectable for unit tests.
  */
 export function attachBottomSheetSwipe(
   sheetEl,
@@ -13,11 +19,12 @@ export function attachBottomSheetSwipe(
     handleSelector = ".drawer-header, .modal-header",
     onDismiss,
     isEnabled = () => window.innerWidth <= 640,
+    GestureClass = TinyGesture,
   } = {}
 ) {
   if (!sheetEl || typeof onDismiss !== "function") return null;
 
-  const gesture = new TinyGesture(sheetEl, {
+  const gesture = new GestureClass(sheetEl, {
     mouseSupport: false,
     pressThreshold: 6,
   });
@@ -25,6 +32,16 @@ export function attachBottomSheetSwipe(
   let dragging = false;
   let startedOnHandle = false;
   let currentDy = 0;
+  let destroyed = false;
+  let dismissTimer = null;
+  let snapBackTimer = null;
+
+  const clearSnapBack = () => {
+    if (snapBackTimer !== null) {
+      clearTimeout(snapBackTimer);
+      snapBackTimer = null;
+    }
+  };
 
   const resetStyles = () => {
     sheetEl.style.transition = "";
@@ -38,13 +55,15 @@ export function attachBottomSheetSwipe(
   gesture.on("panstart", (e) => {
     dragging = false;
     currentDy = 0;
+    if (destroyed || dismissTimer !== null) return;
     if (!isEnabled() || sheetEl.classList.contains("hidden")) return;
 
-    const target = e.target;
+    const target = e?.target;
     startedOnHandle = Boolean(handleSelector && target?.closest?.(handleSelector));
     const scrollTop = scrollEl ? scrollEl.scrollTop : 0;
     if (startedOnHandle || scrollTop <= 2) {
       dragging = true;
+      clearSnapBack();
     }
   });
 
@@ -84,9 +103,11 @@ export function attachBottomSheetSwipe(
         backdropEl.style.transition = "opacity 0.2s ease-out";
         backdropEl.style.opacity = "0";
       }
-      setTimeout(() => {
+      clearSnapBack();
+      dismissTimer = setTimeout(() => {
+        dismissTimer = null;
         resetStyles();
-        onDismiss();
+        if (!destroyed) onDismiss();
       }, 195);
     } else {
       sheetEl.style.transition = "transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1)";
@@ -95,7 +116,11 @@ export function attachBottomSheetSwipe(
         backdropEl.style.transition = "opacity 0.22s ease-out";
         backdropEl.style.opacity = "";
       }
-      setTimeout(resetStyles, 230);
+      clearSnapBack();
+      snapBackTimer = setTimeout(() => {
+        snapBackTimer = null;
+        resetStyles();
+      }, 230);
     }
     currentDy = 0;
   };
@@ -109,7 +134,18 @@ export function attachBottomSheetSwipe(
   });
 
   return {
-    destroy: () => gesture.destroy(),
+    destroy: () => {
+      if (destroyed) return;
+      destroyed = true;
+      dragging = false;
+      if (dismissTimer !== null) {
+        clearTimeout(dismissTimer);
+        dismissTimer = null;
+      }
+      clearSnapBack();
+      resetStyles();
+      gesture.destroy();
+    },
     reset: resetStyles,
   };
 }

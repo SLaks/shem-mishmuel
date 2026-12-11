@@ -190,3 +190,237 @@ test("exportMistakesJson and importMistakesJson round-trip, merge, and reject in
     /Invalid mistakes JSON/,
   );
 });
+
+/* --------------------------------------------------------------------------
+   Corner cases: storage failures, corrupt payloads, normalization, formatting
+   -------------------------------------------------------------------------- */
+
+class FailingStorage implements MistakeStorage {
+  readonly #items = new Map<string, string>();
+  failReads = false;
+  failWrites = false;
+
+  getItem(key: string): string | null {
+    if (this.failReads) throw new Error("SecurityError");
+    return this.#items.get(key) ?? null;
+  }
+
+  setItem(key: string, value: string): void {
+    if (this.failWrites) throw new Error("QuotaExceededError");
+    this.#items.set(key, value);
+  }
+}
+
+test("getMistakes tolerates corrupt, non-array, and non-object payloads", () => {
+  const storage = new MemoryStorage();
+  storage.setItem("sm_mistakes_v1", "{not json");
+  assert.deepEqual(getMistakes(storage), []);
+  storage.setItem("sm_mistakes_v1", JSON.stringify({ mistakes: [] }));
+  assert.deepEqual(getMistakes(storage), []);
+  storage.setItem("sm_mistakes_v1", JSON.stringify([null, 5, "x", [1], { id: "err-ok", category: "typo" }]));
+  const list = getMistakes(storage);
+  assert.equal(list.length, 1);
+  assert.equal(list[0]?.id, "err-ok");
+  assert.equal(list[0].location.view, "reader");
+});
+
+test("storage read/write failures never throw out of the store", () => {
+  const storage = new FailingStorage();
+  storage.failWrites = true;
+  const rec = addMistake({ category: "nikud", context: "x" }, storage);
+  assert.ok(rec.id.startsWith("err-"), "the record is still returned for the UI");
+  assert.equal(getMistakeCount(storage), 0, "but nothing is persisted");
+  assert.doesNotThrow(() => {
+    clearMistakes(storage);
+  });
+
+  storage.failWrites = false;
+  addMistake({ category: "nikud" }, storage);
+  storage.failReads = true;
+  assert.deepEqual(getMistakes(storage), []);
+  assert.equal(getSegmentMistakeCount("m", 1, storage), 0);
+});
+
+test("falls back to globalThis.localStorage and then to a no-op store when none exists", () => {
+  const original = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  const fallback = new MemoryStorage();
+  Object.defineProperty(globalThis, "localStorage", { value: fallback, configurable: true, writable: true });
+  try {
+    addMistake({ category: "gloss" });
+    assert.equal(getMistakeCount(), 1);
+    assert.equal(getMistakeCount(fallback), 1);
+
+    Reflect.deleteProperty(globalThis, "localStorage");
+    assert.deepEqual(getMistakes(), []);
+    assert.doesNotThrow(() => addMistake({ category: "gloss" }));
+  } finally {
+    Reflect.deleteProperty(globalThis, "localStorage");
+    if (original) Object.defineProperty(globalThis, "localStorage", original);
+  }
+});
+
+test("location normalization coerces numeric strings and drops invalid indices and blank strings", () => {
+  const storage = new MemoryStorage();
+  const rec = addMistake(
+    {
+      location: {
+        view: "  ",
+        urlPath: "   ",
+        maamarId: "  m-1  ",
+        segIndex: "3" as unknown as number,
+        subIndex: 0,
+        targetType: "",
+      },
+    },
+    storage,
+  );
+  assert.equal(rec.location.view, "reader");
+  assert.equal(rec.location.urlPath, null);
+  assert.equal(rec.location.maamarId, "m-1");
+  assert.equal(rec.location.segIndex, 3);
+  assert.equal(rec.location.subIndex, null);
+  assert.equal(rec.location.targetType, null);
+
+  for (const bad of [-1, 1.5, Number.NaN, "abc"]) {
+    const r = addMistake({ location: { segIndex: bad as number } }, storage);
+    assert.equal(r.location.segIndex, null, `segIndex ${String(bad)}`);
+  }
+  const arrLoc = addMistake({ location: ["x"] as unknown as Record<string, never> }, storage);
+  assert.equal(arrLoc.location.view, "reader");
+});
+
+test("getSegmentMistakeCount rejects blank ids and invalid segment indices", () => {
+  const storage = new MemoryStorage();
+  addMistake({ location: { maamarId: "m", segIndex: 1 } }, storage);
+  addMistake({ location: { maamarId: "m", segIndex: 1 } }, storage);
+  assert.equal(getSegmentMistakeCount("m", 1, storage), 2);
+  assert.equal(getSegmentMistakeCount(" m ", 1, storage), 2);
+  assert.equal(getSegmentMistakeCount("", 1, storage), 0);
+  assert.equal(getSegmentMistakeCount("m", 0, storage), 0);
+  assert.equal(getSegmentMistakeCount("m", Number.NaN, storage), 0);
+});
+
+test("ids are unique even under rapid-fire adds, with and without crypto.randomUUID", () => {
+  const storage = new MemoryStorage();
+  const ids = new Set<string>();
+  for (let i = 0; i < 200; i++) ids.add(addMistake({ context: String(i) }, storage).id);
+  assert.equal(ids.size, 200);
+
+  const original = Object.getOwnPropertyDescriptor(globalThis, "crypto");
+  Object.defineProperty(globalThis, "crypto", { value: {}, configurable: true, writable: true });
+  try {
+    const fallbackIds = new Set<string>();
+    for (let i = 0; i < 50; i++) fallbackIds.add(addMistake({}, storage).id);
+    assert.equal(fallbackIds.size, 50);
+    for (const id of fallbackIds) assert.match(id, /^err-[0-9a-z]+-[0-9a-z]+$/);
+  } finally {
+    if (original) Object.defineProperty(globalThis, "crypto", original);
+  }
+  assert.equal(getMistakeCount(storage), 250, "no add was lost across interleaved writes");
+});
+
+test("updateMistake preserves untouched fields, coerces invalid categories, and refreshes updatedAt", async () => {
+  const storage = new MemoryStorage();
+  const rec = addMistake({ category: "nikud", selectedText: "a", context: "b", location: { maamarId: "m" } }, storage);
+  await new Promise((r) => setTimeout(r, 5));
+  const upd = updateMistake(rec.id, { context: "  new  " }, storage);
+  assert.ok(upd);
+  assert.equal(upd.category, "nikud");
+  assert.equal(upd.selectedText, "a");
+  assert.equal(upd.context, "new");
+  assert.equal(upd.createdAt, rec.createdAt);
+  assert.ok(upd.updatedAt > rec.updatedAt);
+  assert.equal(upd.location.maamarId, "m");
+
+  assert.equal(updateMistake(rec.id, { category: "bogus" }, storage)?.category, "other");
+  assert.equal(updateMistake("", { context: "x" }, storage), null);
+  assert.equal(updateMistake(rec.id, {}, storage)?.context, "new");
+});
+
+test("removeMistake with an unknown id is a no-op", () => {
+  const storage = new MemoryStorage();
+  addMistake({}, storage);
+  assert.equal(removeMistake("err-missing", storage).length, 1);
+  assert.equal(removeMistake("", storage).length, 1);
+});
+
+test("formatMistakesForPrompt uses singular wording and fences backticks safely", () => {
+  const storage = new MemoryStorage();
+  const leading = addMistake({ selectedText: "`start", context: "line1\r\n\r\nline2" }, storage);
+  const triple = addMistake({ selectedText: "a ``` b" }, storage);
+
+  const single = formatMistakesForPrompt([leading]);
+  assert.match(single, /\(1 item\):/);
+  assert.match(single, /- Selected text: `` `start ``/);
+  assert.match(single, /- Context: line1 line2/);
+  assert.match(single, /1\. \*\*\[other\]\*\* View: `reader`/);
+
+  assert.match(formatMistakesForPrompt([triple]), /- Selected text: ````a ``` b````/);
+});
+
+test("formatMistakesForPrompt renders a maamar without segment and a target with only a type", () => {
+  const storage = new MemoryStorage();
+  const rec = addMistake(
+    { category: "parallel", location: { maamarId: "m", targetType: "selfref" } },
+    storage,
+  );
+  const prompt = formatMistakesForPrompt([rec]);
+  assert.match(prompt, /1\. \*\*\[parallel\]\*\* `m`\n/);
+  assert.match(prompt, /- Target: `selfref`\n?/);
+  assert.doesNotMatch(prompt, /Segment/);
+  assert.equal(formatMistakesForPrompt(null as unknown as []), "");
+});
+
+test("import merge keeps newest-first order and lets incoming records win on id collisions", () => {
+  const storage = new MemoryStorage();
+  importMistakesJson(
+    JSON.stringify([
+      { id: "err-old", category: "typo", context: "old", createdAt: "2026-01-01T00:00:00.000Z" },
+      { id: "err-mid", category: "typo", context: "mid", createdAt: "2026-06-01T00:00:00.000Z" },
+    ]),
+    { merge: false },
+    storage,
+  );
+  const res = importMistakesJson(
+    JSON.stringify({
+      mistakes: [
+        { id: "err-mid", category: "gloss", context: "replaced", createdAt: "2026-06-01T00:00:00.000Z" },
+        { id: "err-new", category: "nikud", createdAt: "2026-12-01T00:00:00.000Z" },
+      ],
+    }),
+    {},
+    storage,
+  );
+  assert.deepEqual(res, { imported: 2, total: 3 });
+  const list = getMistakes(storage);
+  assert.deepEqual(
+    list.map((m) => m.id),
+    ["err-new", "err-mid", "err-old"],
+  );
+  assert.equal(list[1]?.context, "replaced");
+  assert.equal(list[1].category, "gloss");
+});
+
+test("import rejects non-container roots and accepts an empty list", () => {
+  const storage = new MemoryStorage();
+  addMistake({}, storage);
+  for (const raw of ["null", "42", '"str"', "{}", JSON.stringify({ mistakes: "x" }), JSON.stringify([null])]) {
+    assert.throws(() => importMistakesJson(raw, {}, storage), /Invalid mistakes JSON/, raw);
+  }
+  assert.equal(getMistakeCount(storage), 1, "failed imports leave existing data intact");
+  assert.deepEqual(importMistakesJson("[]", { merge: false }, storage), { imported: 0, total: 0 });
+});
+
+test("exportMistakesJson normalizes records and skips junk", () => {
+  const parsed = JSON.parse(
+    exportMistakesJson([null, { id: "err-1", category: "bad" }] as unknown as MistakesExport["mistakes"]),
+  ) as MistakesExport;
+  assert.equal(parsed.count, 1);
+  assert.equal(parsed.mistakes[0]?.category, "other");
+  assert.equal((JSON.parse(exportMistakesJson(null as unknown as [])) as MistakesExport).count, 0);
+});
+
+test("getMistakeCategoryLabel defaults to Hebrew", () => {
+  assert.equal(getMistakeCategoryLabel("typo"), "טעות דפוס / צ״ל");
+  assert.equal(getMistakeCategoryLabel(""), "ממשק / אחר");
+});

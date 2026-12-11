@@ -139,6 +139,9 @@ Every topic document follows a uniform two-tier structure:
 - **[40 — Strict TypeScript JS Unit Tests, Typed Module Declarations & Type-Aware ESLint](./40-strict-typescript-unit-tests-and-type-aware-eslint.md)**  
   Ports `tests/js/` to strict TypeScript run directly by `node --test` via native type stripping (Node `>= 22.18`), adds `.d.ts` sidecars for `web/citation-highlight.js`, `web/mistake-store.js`, and `web/search-matcher.js`, a maximally strict TypeScript 6 [tsconfig.json](../../tsconfig.json) (`exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`, `erasableSyntaxOnly`, `verbatimModuleSyntax`, `skipLibCheck: false`), and a type-aware ESLint 10 flat config ([eslint.config.js](../../eslint.config.js)) on `typescript-eslint` `strictTypeChecked` + `stylisticTypeChecked`, enforced by `npm run check` and the `JS Unit Tests` workflow.
 
+- **[41 — Full-Coverage Zero-DOM UI Unit Tests, Router/Bottom-Sheet Race Fixes & `ui-helpers.js` Extraction](./41-full-coverage-ui-unit-tests-and-race-fixes.md)**  
+  Grows `tests/js/` to 168 tests across 7 suites covering every zero-DOM UI module (router under both `URLPattern` and RegExp matchers plus History/Navigation API runtimes, study store, bottom sheet with `mock.timers`, and pure helpers extracted from `app.js` into `web/ui-helpers.js`). Fixes a post-`destroy()` `onDismiss`, a stale snap-back timer wiping a new drag, re-grab during a committed dismiss, synchronous router handler throws and unhandled `popstate` rejections, an `intToGematria` infinite loop on fractions, an occasion-label Hebrew leak, and CRLF double-spacing in mistake prompts.
+
 ---
 
 ## How to Maintain This Directory
