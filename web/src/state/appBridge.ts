@@ -86,7 +86,7 @@ export interface AppBridgeSnapshot {
   readonly auditsById: Readonly<Record<string, AuditEntry>>;
   readonly unresolvedById: Readonly<Record<string, UnresolvedEntry>>;
   readonly unresolvedByCitId: Readonly<Record<string, UnresolvedEntry>>;
-  readonly unresolvedBySourceKey: Readonly<Record<string, UnresolvedEntry>>;
+  readonly unresolvedBySourceKey: Readonly<Record<string, readonly UnresolvedEntry[]>>;
   readonly collectiveMotifsById: Readonly<Record<string, CollectiveMotif>>;
 
   readonly currentMaamarId: string | null;
@@ -144,8 +144,11 @@ export interface AppBridgeActions {
       readonly parallel?: string | null;
       readonly selfRef?: string | null;
       readonly audit?: string | null;
+      readonly footnote?: string | null;
     },
   ) => string;
+  readonly buildAuditUrl: (auditId: string) => string;
+  readonly findChainTargetHref: (node: { readonly citation_id?: string }) => string | null;
   readonly openMistakeModal: (opts?: {
     readonly tab?: MistakeModalTab;
     readonly category?: MistakeCategoryId;

@@ -1774,4 +1774,19 @@ export function yearDisplayUi(lang: UiLang, yrHe: string, yrNum?: number | null)
   return lang === "en" ? (yrNum !== undefined && yrNum !== null && yrNum !== 0 ? String(yrNum) : yrHe) : yrHe;
 }
 
+export function streamLabelUi(
+  lang: UiLang,
+  targetWork?: { readonly intellectual_stream?: string; readonly stream_label_he?: string } | null,
+): string {
+  const s = targetWork?.intellectual_stream || "";
+  if (lang === "en") return STREAM_LABELS_EN[s] || targetWork?.stream_label_he || s;
+  return targetWork?.stream_label_he || STREAM_LABELS_HE[s] || s;
+}
+
+export function courtLabelUi(lang: UiLang, courtId?: string | null): string {
+  if (!courtId) return "";
+  if (lang === "en") return COURT_LABELS_EN[courtId] || courtId;
+  return COURT_LABELS_HE[courtId] || courtId;
+}
+
 export { formatRefUi };

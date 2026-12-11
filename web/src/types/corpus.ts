@@ -175,6 +175,7 @@ export interface SourceAnchor {
   readonly char_start: number;
   readonly char_end: number;
   readonly exact_text: string;
+  readonly excerpt_he?: string;
   readonly quote_spans?: readonly (readonly [number, number])[];
   readonly diyuk_span?: readonly [number, number];
 }
@@ -279,6 +280,15 @@ export interface CitationDiyukCheck {
   readonly diyuk_phrase_in_sefaria?: boolean;
   readonly diyuk_phrase_he?: string;
   readonly diyuk_span?: readonly [number, number];
+  readonly girsa_variant_note_he?: string;
+}
+
+export interface CitationChainNode {
+  readonly citation_id?: string;
+  readonly sefaria_ref?: string;
+  readonly display_he?: string;
+  readonly source_text_available?: boolean | null;
+  readonly source_provider?: string | null;
 }
 
 export interface CitationVerification {
@@ -315,10 +325,10 @@ export interface Citation {
   readonly parent_citation_id?: string;
   readonly motif_id?: string;
   readonly unresolved_source_id?: string;
-  readonly cited_via?: unknown;
-  readonly chain_children?: readonly unknown[];
+  readonly cited_via?: readonly CitationChainNode[];
+  readonly chain_children?: readonly CitationChainNode[];
   readonly attribution_note_he?: string;
-  readonly collective_witnesses?: readonly unknown[];
+  readonly collective_witnesses?: readonly CollectiveMotifWitness[];
   readonly _num?: number;
 }
 
@@ -366,6 +376,9 @@ export interface Parallel {
   readonly one_line_note_he?: string;
   readonly guiding_question_he?: string;
   readonly target_maamar_id?: string;
+  readonly explicit_author_self_ref?: boolean;
+  readonly self_ref_cue_he?: string;
+  readonly shared_anchors?: readonly string[];
   readonly verification?: ParallelVerification;
 }
 
@@ -457,6 +470,7 @@ export interface AuditEntry {
     readonly independent_source_claim_he?: string;
     readonly independent_target_claim_he?: string;
     readonly blind_scores?: BlindScores;
+    readonly scores?: BlindScores;
     readonly notes?: string;
   };
   readonly verdict?: string;
@@ -482,7 +496,9 @@ export interface UnresolvedCandidateLead {
   readonly ref?: string;
   readonly url?: string;
   readonly excerpt_he?: string;
+  readonly excerpt_preview_he?: string;
   readonly score?: number;
+  readonly overlap?: number;
 }
 
 export interface UnresolvedEntry {
@@ -503,11 +519,16 @@ export interface UnresolvedEntry {
   readonly source_key?: string;
   readonly requested_refs?: readonly string[];
   readonly work_title_he?: string;
+  readonly locator_he?: string;
   readonly author_or_tradition_he?: string;
   readonly category?: string;
   readonly citation_mode?: string;
   readonly usage_role?: string;
   readonly step_summary_he?: string;
+  readonly biur_excerpt_he?: string;
+  readonly attribution_note_he?: string;
+  readonly girsa_variant_note_he?: string;
+  readonly diyuk_phrase_he?: string;
   readonly unavailability_reason?: string;
   readonly unavailability_detail_he?: string;
   readonly unavailability_detail_en?: string;
@@ -633,6 +654,7 @@ export interface CollectiveMotifWitness {
   readonly note_he?: string;
   readonly source_provider?: string;
   readonly canonical_excerpt_he?: string;
+  readonly quote_spans?: readonly (readonly [number, number])[];
   readonly era_year?: number;
   readonly stream?: string;
   readonly source_url?: string;

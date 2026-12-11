@@ -50,7 +50,7 @@ import {
   patchAppBridgeSnapshot,
   registerAppBridgeActions,
 } from "./src/state/appBridge.ts";
-import { mountCommit3Islands } from "./src/islands/commit3Mount.tsx";
+import { mountReactIslands } from "./src/islands/commit4Mount.tsx";
 import {
   getMistakeCount,
   getSegmentMistakeCount,
@@ -1638,6 +1638,7 @@ async function ensureAuditsForSection(sectionId) {
         state.auditsById[a.audit_id] = a;
       }
       state.auditShardsLoaded.add(secKey);
+      patchAppBridgeSnapshot({ auditsById: { ...state.auditsById } });
     })
     .catch(() => {
       state.auditShardsLoaded.add(secKey);
@@ -2350,14 +2351,6 @@ function setUiLanguage(lang) {
   }
   if (state.topics) renderTopicsView();
   if (state.themes) renderThemesView();
-
-  const drawer = document.getElementById("source-drawer");
-  if (drawer && !drawer.classList.contains("hidden")) {
-    if (state.activeDrawerCit) renderCitationDrawer(state.activeDrawerCit, state.activeDrawerAnchorIdx || 0);
-    else if (state.activeDrawerParallel) renderParallelDrawer(state.activeDrawerParallel);
-    else if (state.activeDrawerAuditId) renderAuditDrawer(state.activeDrawerAuditId);
-    else if (state.activeDrawerSelfRef) renderSelfRefDrawer(state.activeDrawerSelfRef);
-  }
 }
 
 /* ==========================================================================
@@ -2844,6 +2837,14 @@ function applyRoute(route, navCtx = {}) {
           titleHe: tocEntry?.header_he || state.currentMaamar.header_he || "",
         });
       }
+      patchAppBridgeSnapshot({
+        currentMaamarId: state.currentMaamarId,
+        currentMaamar: state.currentMaamar,
+        currentSegIndex: state.currentSegIndex,
+        currentSubSegIndex: state.currentSubSegIndex,
+        highlightedKushyaId: state.highlightedKushyaId,
+        kinyanRevealed: new Set(state.kinyanRevealed),
+      });
 
       if (sheetChanged || maamarChanged || !document.getElementById("sefer-sheet")?.querySelector(".running-folio-head")) {
         suppressScrollSpyUntil = performance.now() + 350;
@@ -3114,6 +3115,7 @@ async function init() {
               if (m?.motif_id) byId[m.motif_id] = m;
             }
             state.collectiveMotifsById = byId;
+            patchAppBridgeSnapshot({ collectiveMotifsById: byId });
           })
           .catch(() => {
             state.collectiveMotifs = null;
@@ -3142,6 +3144,7 @@ async function init() {
           }
           state.auditShardsLoaded.add("global");
         }
+        patchAppBridgeSnapshot({ auditsById: { ...state.auditsById } });
       })
       .catch(() => {});
 
@@ -3161,6 +3164,11 @@ async function init() {
             state.unresolvedBySourceKey[entry.source_key].push(entry);
           }
         }
+        patchAppBridgeSnapshot({
+          unresolvedById: { ...state.unresolvedById },
+          unresolvedByCitId: { ...state.unresolvedByCitId },
+          unresolvedBySourceKey: { ...state.unresolvedBySourceKey },
+        });
       })
       .catch(() => {});
 
@@ -3213,6 +3221,20 @@ async function init() {
       },
       navigate: (url, opts) => router.navigate(url, opts),
       buildMaamarUrl,
+      buildAuditUrl: (auditId) =>
+        router.buildUrl(
+          getReaderBaseRoute({
+            maamarId: state.currentMaamarId,
+            seg: state.currentSegIndex,
+            sub: state.currentSubSegIndex,
+            audit: auditId,
+            footnote: null,
+            parallel: null,
+            kushya: state.highlightedKushyaId,
+            revealed: serializeRevealedSet(state.kinyanRevealed),
+          })
+        ),
+      findChainTargetHref,
       openMistakeModal,
       buildCurrentMistakeLocation,
       formatMistakeLocationSummary,
@@ -3286,11 +3308,17 @@ async function init() {
       inlineTypos: state.inlineTypos,
       quietMarkup: state.quietMarkup,
       manifest: state.manifest,
+      sources: state.sources,
       flatTocList: state.flatTocList,
       tocById: state.tocById,
       maamarCache: { ...state.maamarCache },
+      auditsById: { ...state.auditsById },
+      unresolvedById: { ...state.unresolvedById },
+      unresolvedByCitId: { ...state.unresolvedByCitId },
+      unresolvedBySourceKey: { ...state.unresolvedBySourceKey },
+      collectiveMotifsById: { ...state.collectiveMotifsById },
     });
-    mountCommit3Islands();
+    mountReactIslands();
 
     // Canonicalize legacy hash URLs (e.g., `/#vayeshev-5673-01` -> `/maamar/vayeshev-5673-01`)
     const initialParsed = router.getCurrentRoute();
@@ -4820,612 +4848,39 @@ function renderSourceLicenseBar(item, compact = false) {
   `;
 }
 
-function buildUnavailableContextHtml(contextHe, anchorHe) {
-  const ctx = String(contextHe || "").trim();
-  const anc = String(anchorHe || "").trim();
-  if (!ctx) return "";
-  if (anc) {
-    const idx = ctx.indexOf(anc);
-    if (idx >= 0) {
-      return (
-        esc(ctx.slice(0, idx)) +
-        `<mark class="unavailable-anchor-hl">${esc(ctx.slice(idx, idx + anc.length))}</mark>` +
-        esc(ctx.slice(idx + anc.length))
-      );
-    }
-  }
-  return esc(ctx);
-}
-
-function fallbackSearchLinksForCit(cit) {
-  const q = String(cit?.display_ref_he || "").trim();
-  if (!q) return [];
-  const enc = encodeURIComponent(q);
-  return [
-    {
-      provider: "sefaria",
-      label_he: "חפש בספריא",
-      label_en: "Search Sefaria",
-      url: `https://www.sefaria.org/search?q=${enc}`,
-    },
-    {
-      provider: "wikisource_he",
-      label_he: "חפש בויקיטקסט",
-      label_en: "Search Hebrew Wikisource",
-      url: `https://he.wikisource.org/w/index.php?search=${enc}`,
-    },
-    {
-      provider: "web_search",
-      label_he: "חיפוש בגוגל",
-      label_en: "Google Search",
-      url: `https://www.google.com/search?q=${encodeURIComponent('"' + q + '"')}`,
-    },
-  ];
-}
-
-function renderUnavailableCitationDrawer(cit, unres) {
-  hideRtPopover();
-  state.activeDrawerCit = cit;
-  state.activeDrawerAnchorIdx = null;
-  state.activeDrawerFootnoteNum = cit._num || null;
-  state.activeDrawerAuditId = null;
-  state.activeDrawerParallelId = null;
-  state.activeDrawerParallel = null;
-  state.activeDrawerSelfRefId = null;
-  state.activeDrawerSelfRef = null;
-
-  const dict = t();
-  const dirAttr = uiDirAttr();
-  const drawer = document.getElementById("source-drawer");
-  const backdrop = document.getElementById("drawer-backdrop");
-  const refUi = formatRefUi(cit.sefaria_ref, cit.display_ref_he);
-
-  drawer.classList.add("is-unavailable");
-  const titleEl = document.getElementById("drawer-title");
-  titleEl.setAttribute("dir", uiDir());
-  titleEl.textContent = dict.drawerUnavailTitle(refUi);
-
-  const detailText = isEn()
-    ? unres?.unavailability_detail_en || dict.unavailFallbackDetail
-    : unres?.unavailability_detail_he || dict.unavailFallbackDetail;
-
-  const anchorText = (cit.source_anchor?.exact_text || "").trim();
-  const contextHe = (unres?.surrounding_context_he || anchorText || "").trim();
-  const contextHtml = buildUnavailableContextHtml(contextHe, anchorText);
-
-  const workLabel = unres?.work_title_he || cit.display_ref_he || "";
-  const locusLabel = unres?.locator_he || "";
-  const authorLabel = unres?.author_or_tradition_he || "";
-  const catLabel = enumLabelUi(CATEGORY_LABELS, unres?.category || cit.category);
-  const modeLabel = enumLabelUi(CITATION_MODE_LABELS, unres?.citation_mode || cit.citation_mode);
-  const roleLabel = enumLabelUi(USAGE_ROLE_LABELS, unres?.usage_role || cit.usage_role);
-  const reqRefs = (
-    unres?.requested_refs?.length
-      ? unres.requested_refs
-      : cit.sefaria_ref
-        ? [cit.sefaria_ref]
-        : []
-  ).filter(Boolean);
-  const catalogId = unres?.unresolved_id || cit.unresolved_source_id || `unres-${cit.citation_id}`;
-
-  const metaRows = [
-    [dict.unavailMetaWork, workLabel, "rtl"],
-    [dict.unavailMetaLocus, locusLabel, "rtl"],
-    [dict.unavailMetaAuthor, authorLabel, "rtl"],
-    [dict.unavailMetaCategory, catLabel, uiDir()],
-    [dict.unavailMetaMode, modeLabel, uiDir()],
-    [dict.unavailMetaRole, roleLabel, uiDir()],
-    [dict.unavailMetaRequestedRefs, reqRefs.join(" · "), "ltr", true],
-    [dict.unavailMetaCatalogId, catalogId, "ltr", true],
-  ].filter(([, val]) => Boolean(val && String(val).trim()));
-
-  const notesList = [
-    unres?.attribution_note_he,
-    unres?.girsa_variant_note_he || cit.diyuk_check?.girsa_variant_note_he,
-    unres?.diyuk_phrase_he ? `${dict.girsaBannerPrefix} ${unres.diyuk_phrase_he}` : "",
-  ].filter((x) => Boolean(x && String(x).trim()));
-
-  const checkedProviders = unres?.checked_providers || [];
-  const leads = unres?.candidate_leads || [];
-  const searchLinks = unres?.search_links?.length ? unres.search_links : fallbackSearchLinksForCit(cit);
-
-  const otherEntriesMap = new Map();
-  if (unres?.source_key && state.unresolvedBySourceKey[unres.source_key]) {
-    for (const o of state.unresolvedBySourceKey[unres.source_key]) {
-      if (o.maamar_id && o.maamar_id !== state.currentMaamarId && !otherEntriesMap.has(o.maamar_id)) {
-        otherEntriesMap.set(o.maamar_id, o);
-      }
-    }
-  }
-  const otherEntries = Array.from(otherEntriesMap.values());
-  const audit = cit.verification?.audit_id ? state.auditsById[cit.verification.audit_id] : null;
-
-  document.getElementById("drawer-body").innerHTML = `
-    <div class="unavailable-source-banner" ${dirAttr}>
-      <div class="unavailable-source-banner-title">
-        <span aria-hidden="true">○</span>
-        <span>${esc(dict.unavailBannerHeading)}</span>
-      </div>
-      <p class="unavailable-source-banner-desc">${esc(detailText)}</p>
-    </div>
-
-    ${
-      contextHtml
-        ? `
-      <div class="drawer-box">
-        <h4 ${dirAttr}>${esc(dict.unavailContextLabel(cit.seg_index))}</h4>
-        <div class="unavailable-context-box" dir="rtl">${contextHtml}</div>
-      </div>
-    `
-        : ""
-    }
-
-    <div class="drawer-box">
-      <h4 ${dirAttr}>${esc(dict.unavailMetaHeading)}</h4>
-      <div class="unavailable-meta-grid">
-        ${metaRows
-          .map(
-            ([label, val, valDir, isCode]) => `
-          <div class="unavailable-meta-row" ${dirAttr}>
-            <span class="unavailable-meta-k">${esc(label)}</span>
-            <span class="unavailable-meta-v" dir="${esc(valDir)}">${
-              isCode ? `<code class="unavailable-code">${esc(val)}</code>` : esc(val)
-            }</span>
-          </div>
-        `
-          )
-          .join("")}
-      </div>
-    </div>
-
-    ${
-      unres?.step_summary_he || unres?.biur_excerpt_he
-        ? `
-      <div class="drawer-box">
-        <h4 ${dirAttr}>${esc(unres?.step_summary_he ? dict.unavailStepLabel : dict.unavailBiurLabel)}</h4>
-        <div dir="rtl" style="font-family:var(--font-biur);font-size:0.98rem;line-height:1.68;color:var(--ink-secondary);">
-          ${esc(unres.step_summary_he || unres.biur_excerpt_he)}
-        </div>
-      </div>
-    `
-        : ""
-    }
-
-    ${
-      notesList.length
-        ? `
-      <div class="drawer-box">
-        <h4 ${dirAttr}>${esc(dict.unavailNotesLabel)}</h4>
-        ${notesList
-          .map((n) => `<div dir="rtl" style="margin-top:0.3rem;color:var(--ink-secondary);">${esc(n)}</div>`)
-          .join("")}
-      </div>
-    `
-        : ""
-    }
-
-    ${
-      cit.cited_via?.length || cit.chain_children?.length
-        ? `<div class="drawer-box">${renderChainChipsHtml(cit, dict, dirAttr, true)}</div>`
-        : ""
-    }
-
-    ${
-      checkedProviders.length
-        ? `
-      <div class="drawer-box">
-        <h4 ${dirAttr}>${esc(dict.unavailProvidersLabel)}</h4>
-        <div class="unavailable-providers-list">
-          ${checkedProviders
-            .map(
-              (cp) => `
-            <div class="provider-pill" ${dirAttr}>
-              <strong>${esc(providerLabelUi(cp.provider))}</strong>
-              <span class="provider-pill-status">· ${esc(enumLabelUi(PROVIDER_CHECK_STATUS_LABELS, cp.status))}</span>
-              ${cp.query ? `<span class="provider-pill-query">· <bdi dir="auto">${esc(cp.query)}</bdi></span>` : ""}
-              ${cp.detail ? `<span class="provider-pill-detail"> (${esc(cp.detail)})</span>` : ""}
-            </div>
-          `
-            )
-            .join("")}
-        </div>
-      </div>
-    `
-        : ""
-    }
-
-    ${
-      leads.length
-        ? `
-      <details class="unavailable-leads-details">
-        <summary ${dirAttr}>${esc(dict.unavailLeadsToggle(leads.length))}</summary>
-        <p class="unavailable-leads-disclaimer" ${dirAttr}>${esc(dict.unavailLeadsDisclaimer)}</p>
-        <div class="unavailable-leads-list">
-          ${leads
-            .map((ld) => {
-              const lUrl = safeHttpUrl(ld.url);
-              const pct = Math.round((ld.overlap || 0) * 100);
-              return `
-                <div class="unavailable-lead-item">
-                  <div ${dirAttr} style="display:flex;justify-content:space-between;align-items:baseline;gap:0.5rem;flex-wrap:wrap;">
-                    <span class="provider-pill">${esc(providerLabelUi(ld.provider))} · ${pct}%</span>
-                    ${
-                      lUrl
-                        ? `<a class="ext-link" dir="ltr" href="${esc(lUrl)}" target="_blank" rel="noopener">${esc(ld.ref)} ↗</a>`
-                        : `<span dir="ltr">${esc(ld.ref)}</span>`
-                    }
-                  </div>
-                  ${
-                    ld.excerpt_preview_he
-                      ? `<div dir="rtl" style="font-family:var(--font-makor);margin-top:0.35rem;font-size:0.86rem;color:var(--ink-muted);">${esc(ld.excerpt_preview_he)}</div>`
-                      : ""
-                  }
-                </div>
-              `;
-            })
-            .join("")}
-        </div>
-      </details>
-    `
-        : ""
-    }
-
-    ${
-      searchLinks.length
-        ? `
-      <div class="drawer-box">
-        <h4 ${dirAttr}>${esc(dict.unavailSearchLabel)}</h4>
-        <div class="unavailable-search-links">
-          ${searchLinks
-            .map((sl) => {
-              const sUrl = safeHttpUrl(sl.url);
-              if (!sUrl) return "";
-              const lbl = isEn() ? sl.label_en || sl.label_he : sl.label_he || sl.label_en;
-              return `<a class="unavailable-search-link ext-link" ${dirAttr} href="${esc(sUrl)}" target="_blank" rel="noopener">${esc(lbl)} ↗</a>`;
-            })
-            .join("")}
-        </div>
-      </div>
-    `
-        : ""
-    }
-
-    ${
-      otherEntries.length
-        ? `
-      <div class="drawer-box">
-        <h4 ${dirAttr}>${esc(dict.unavailOtherAppearances(otherEntries.length))}</h4>
-        <div style="display:flex;flex-direction:column;gap:0.4rem;margin-top:0.4rem;">
-          ${otherEntries
-            .map(
-              (o) => `
-            <a class="heara-item" href="${esc(buildMaamarUrl(o.maamar_id, { seg: o.seg_index }))}">
-              <div dir="rtl" style="font-weight:600;">${esc(o.maamar_header_he)}</div>
-              <div dir="rtl" style="font-size:0.82rem;color:var(--ink-muted);">${esc(o.section_title_he)} · ${esc(o.year_he)}</div>
-            </a>
-          `
-            )
-            .join("")}
-        </div>
-      </div>
-    `
-        : ""
-    }
-
-    ${
-      audit
-        ? `
-      <div class="drawer-box" style="margin-top:0.75rem;border-color:var(--unavail-border);">
-        <h4 ${dirAttr}>${esc(dict.auditReceiptHeader(audit.audit_id))}</h4>
-        <div ${dirAttr}>${esc(dict.auditDetChecksUnavailable)}</div>
-      </div>
-    `
-        : ""
-    }
-
-    <div class="drawer-report-row no-print" ${dirAttr}>
-      <button type="button" class="subtle-btn" data-report-drawer="citation">${esc(dict.reportMistakeItemBtn)}</button>
-    </div>
-  `;
-
-  openDrawerDom(true);
+function syncDrawerBridgeState() {
+  patchAppBridgeSnapshot({
+    activeDrawerCit: state.activeDrawerCit,
+    activeDrawerAnchorIdx: state.activeDrawerAnchorIdx,
+    activeDrawerFootnoteNum: state.activeDrawerFootnoteNum,
+    activeDrawerAuditId: state.activeDrawerAuditId,
+    activeDrawerParallelId: state.activeDrawerParallelId,
+    activeDrawerParallel: state.activeDrawerParallel,
+    activeDrawerSelfRefId: state.activeDrawerSelfRefId,
+    activeDrawerSelfRef: state.activeDrawerSelfRef,
+  });
 }
 
 function renderCitationDrawer(cit, anchorIdx = 0) {
-  if (isSourceTextUnavailable(cit)) {
-    const unres =
-      (cit?.unresolved_source_id && state.unresolvedById[cit.unresolved_source_id]) ||
-      (cit?.citation_id && state.unresolvedByCitId[cit.citation_id]) ||
-      null;
-    renderUnavailableCitationDrawer(cit, unres);
-    return;
-  }
-
   hideRtPopover();
-  const normAnchorIdx = Number(anchorIdx) > 0 && cit.extra_anchors?.[Number(anchorIdx) - 1] ? Number(anchorIdx) : 0;
+  const isUnavail = isSourceTextUnavailable(cit);
+  const normAnchorIdx = !isUnavail && Number(anchorIdx) > 0 && cit.extra_anchors?.[Number(anchorIdx) - 1]
+    ? Number(anchorIdx)
+    : 0;
   state.activeDrawerCit = cit;
-  state.activeDrawerAnchorIdx = normAnchorIdx || null;
+  state.activeDrawerAnchorIdx = isUnavail ? null : normAnchorIdx || null;
   state.activeDrawerFootnoteNum = cit._num || null;
   state.activeDrawerAuditId = null;
   state.activeDrawerParallelId = null;
   state.activeDrawerParallel = null;
   state.activeDrawerSelfRefId = null;
   state.activeDrawerSelfRef = null;
-
-  const dict = t();
-  const dirAttr = uiDirAttr();
-  const drawer = document.getElementById("source-drawer");
-  drawer.classList.remove("is-unavailable");
-  const backdrop = document.getElementById("drawer-backdrop");
-  const refUi = formatRefUi(cit.sefaria_ref, cit.display_ref_he);
-
-  const titleEl = document.getElementById("drawer-title");
-  titleEl.setAttribute("dir", uiDir());
-  titleEl.textContent = dict.drawerCitTitle(refUi);
-
-  const activeAnchor = normAnchorIdx > 0 ? cit.extra_anchors[normAnchorIdx - 1] : cit.source_anchor;
-  const activeExtra = normAnchorIdx > 0 ? cit.extra_anchors?.[normAnchorIdx - 1] : null;
-  const activeRawExcerpt =
-    (normAnchorIdx > 0 && activeExtra?.excerpt_he) ||
-    cit.canonical_excerpt_he ||
-    "";
-  const activeQuoteSpans = normAnchorIdx > 0 ? activeExtra?.quote_spans : cit.quote_spans;
-  const activeDiyukSpan = !(normAnchorIdx > 0 && activeExtra?.excerpt_he)
-    ? cit.diyuk_check?.diyuk_span
-    : null;
-  const snippetHtml = highlightCitationExcerpt(
-    activeRawExcerpt,
-    { quoteSpans: activeQuoteSpans, diyukSpan: activeDiyukSpan },
-    esc
-  );
-
-  let otherAppearances = [];
-  for (const corp of state.sources?.corpora || []) {
-    for (const bk of corp.books || []) {
-      for (const loc of bk.loci || []) {
-        if (loc.sefaria_ref === cit.sefaria_ref) {
-          otherAppearances = loc.appearances.filter((a) => a.maamar_id !== state.currentMaamarId);
-        }
-      }
-    }
-  }
-
-  const audit = state.auditsById[cit.verification.audit_id];
-  const methodBadge =
-    cit.verification.method === "deterministic_ngram" ? dict.methodDeterministic : dict.methodBlindAgent;
-
-  const motifEntry = cit.motif_id ? state.collectiveMotifsById[cit.motif_id] : null;
-  if (cit.motif_id && !motifEntry) {
-    state.collectiveMotifsReady.then(() => {
-      if (state.activeDrawerCit === cit && state.collectiveMotifsById[cit.motif_id]) {
-        renderCitationDrawer(cit, anchorIdx);
-      }
-    });
-  }
-  const inlineWitnesses = Array.isArray(cit.collective_witnesses) ? cit.collective_witnesses : [];
-  const indexWitnessByRef = new Map((motifEntry?.witnesses || []).map((w) => [w.sefaria_ref, w]));
-  const mergedAdditionalWitnesses = inlineWitnesses.map((cw) => {
-    const idxW = indexWitnessByRef.get(cw.sefaria_ref);
-    return {
-      ...idxW,
-      ...cw,
-      canonical_excerpt_he: idxW?.canonical_excerpt_he || cw.canonical_excerpt_he || "",
-      quote_spans: idxW?.quote_spans || cw.quote_spans,
-    };
-  });
-  const totalWitnessCount = 1 + mergedAdditionalWitnesses.length;
-  const motifCrossOccs = (motifEntry?.occurrences || []).filter(
-    (occ) => !(occ.maamar_id === state.currentMaamarId && occ.citation_id === cit.citation_id)
-  );
-
-  document.getElementById("drawer-body").innerHTML = `
-    <div ${dirAttr} style="margin-bottom:1rem;display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;">
-      <span class="occ-chip" dir="rtl">${esc(refUi)}</span>
-      <span class="seg-role-tag" ${dirAttr}>${esc(methodBadge)}</span>
-      ${
-        cit.motif_id || mergedAdditionalWitnesses.length
-          ? `<span class="occ-chip era" ${dirAttr}>${esc(dict.collectiveBadgeLabel(totalWitnessCount))}</span>`
-          : ""
-      }
-    </div>
-
-    <div class="iyun-quote" dir="rtl" style="font-size:1.12rem;line-height:1.85;">
-      ${snippetHtml}
-    </div>
-
-    <div style="margin:0.85rem 0;font-size:0.92rem;color:var(--ink-secondary);">
-      <div ${dirAttr} style="font-weight:700;margin-bottom:0.2rem;">${esc(dict.quoteInSmLabel(intToGematria(cit.seg_index), cit.seg_index))}</div>
-      <div dir="rtl">”${esc(activeAnchor.exact_text)}“</div>
-    </div>
-
-    ${
-      cit.attribution_note_he
-        ? renderLabeledHebrewCard("yesod-card", dict.identifiedSourcePrefix, esc(cit.attribution_note_he))
-        : ""
-    }
-
-    ${
-      cit.diyuk_check?.has_verbal_diyuk
-        ? `<div style="margin:0.55rem 0;" ${dirAttr}>
-             <span class="diyuk-badge${cit.diyuk_check.diyuk_phrase_in_sefaria ? " is-verified" : ""}" dir="rtl">
-               ${cit.diyuk_check.diyuk_phrase_in_sefaria ? "✓ " : "⚠ "}${esc(dict.verbalDiyukBadge(cit.diyuk_check.diyuk_phrase_he || ""))}
-             </span>
-           </div>`
-        : ""
-    }
-
-    ${
-      cit.diyuk_check?.girsa_variant_note_he
-        ? renderLabeledHebrewCard("kinyan-prompt-banner", dict.girsaBannerPrefix, esc(cit.diyuk_check.girsa_variant_note_he))
-        : ""
-    }
-
-    ${
-      cit.cited_via?.length || cit.chain_children?.length
-        ? `<div class="drawer-box">${renderChainChipsHtml(cit, dict, dirAttr, true)}</div>`
-        : ""
-    }
-
-    ${(() => {
-      const primaryUrl = safeHttpUrl(cit.source_url || cit.sefaria_url);
-      const prov = cit.source_provider || "sefaria";
-      const provBadge =
-        prov !== "sefaria"
-          ? `<span class="heara-provider-tag" ${dirAttr} style="margin-inline-end:0.5rem;">${esc(providerLabelUi(prov))}</span>`
-          : "";
-      if (!primaryUrl) {
-        return provBadge ? `<div ${dirAttr} style="margin:1.1rem 0;">${provBadge}</div>` : "";
-      }
-      const btnLabel =
-        prov === "sefaria" ? dict.openFullChapterSefaria : dict.openSourceOnProvider(providerLabelUi(prov));
-      return `
-        <div ${dirAttr} style="margin:1.1rem 0;display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap;">
-          ${provBadge}
-          <a class="kinyan-reveal-btn ext-link" ${dirAttr} href="${esc(primaryUrl)}" target="_blank" rel="noopener">
-            ${esc(btnLabel)}
-          </a>
-        </div>
-      `;
-    })()}
-
-    ${renderSourceLicenseBar(cit)}
-
-    <div class="drawer-report-row no-print" ${dirAttr}>
-      <button type="button" class="subtle-btn" data-report-drawer="citation">${esc(dict.reportMistakeItemBtn)}</button>
-    </div>
-
-    ${
-      mergedAdditionalWitnesses.length
-        ? `
-      <div style="margin-top:1.25rem;border-top:1px solid var(--border-subtle);padding-top:1rem;">
-        <div ${dirAttr} style="font-weight:700;margin-bottom:0.6rem;">${esc(dict.additionalWitnessesLabel(mergedAdditionalWitnesses.length))}</div>
-        <div class="collective-witness-list">
-          ${mergedAdditionalWitnesses
-            .map((w) => {
-              const wRefUi = formatRefUi(w.sefaria_ref, w.display_ref_he);
-              const relLbl = dict.motifRelations?.[w.relation_to_primary] || w.relation_to_primary;
-              const wProv = w.source_provider || "sefaria";
-              const wUrl = safeHttpUrl(w.source_url || w.sefaria_url);
-              const wExcerptHtml = w.canonical_excerpt_he
-                ? highlightCitationExcerpt(w.canonical_excerpt_he, { quoteSpans: w.quote_spans }, esc)
-                : "";
-              return `
-                <div class="collective-witness-card">
-                  <div class="collective-witness-head">
-                    <span class="collective-witness-ref" dir="rtl">${esc(wRefUi)}</span>
-                    <div class="collective-witness-meta" ${dirAttr}>
-                      ${w.era_year ? `<span class="occ-chip era" dir="ltr">${esc(String(w.era_year))}</span>` : ""}
-                      ${relLbl ? `<span class="seg-role-tag" ${dirAttr}>${esc(relLbl)}</span>` : ""}
-                      ${wProv !== "sefaria" ? `<span class="heara-provider-tag" ${dirAttr}>${esc(providerLabelUi(wProv))}</span>` : ""}
-                    </div>
-                  </div>
-                  ${w.note_he ? `<div class="collective-witness-note" dir="rtl">${esc(w.note_he)}</div>` : ""}
-                  ${
-                    wExcerptHtml
-                      ? `<details class="collective-witness-details">
-                           <summary ${dirAttr}>${esc(dict.showExcerptLabel)}</summary>
-                           <div class="iyun-quote collective-witness-excerpt" dir="rtl">${wExcerptHtml}</div>
-                         </details>`
-                      : ""
-                  }
-                  ${
-                    wUrl
-                      ? `<div style="margin-top:0.35rem;" ${dirAttr}>
-                           <a class="ext-link" href="${esc(wUrl)}" target="_blank" rel="noopener">${esc(
-                             wProv === "sefaria" ? dict.openInSefaria : dict.openSourceOnProvider(providerLabelUi(wProv))
-                           )}</a>
-                         </div>`
-                      : ""
-                  }
-                </div>
-              `;
-            })
-            .join("")}
-        </div>
-      </div>`
-        : ""
-    }
-
-    ${
-      motifCrossOccs.length
-        ? `
-      <div style="margin-top:1.25rem;border-top:1px solid var(--border-subtle);padding-top:1rem;">
-        <div ${dirAttr} style="font-weight:700;margin-bottom:0.55rem;">${esc(dict.motifCrossYearsLabel(motifCrossOccs.length))}</div>
-        <div class="locus-chips">
-          ${motifCrossOccs
-            .map((occ) => {
-              const te = state.tocById[occ.maamar_id];
-              const secLbl = te ? sectionTitleUi(te.section_id, occ.section_title_he) : occ.section_title_he;
-              const yrLbl = yearDisplayUi(occ.year_he, occ.year_numeric || te?.year_numeric);
-              return `
-                <a class="locus-chip" href="${esc(buildMaamarUrl(occ.maamar_id, { seg: occ.seg_index, footnote: occ.citation_id }))}">
-                  <div class="chip-meta-en" ${dirAttr}>${esc(secLbl)} · ${esc(yrLbl)}</div>
-                  <div dir="rtl"><strong>${esc(occ.maamar_header_he)}</strong> — ${esc(occ.cue_he)}</div>
-                </a>
-              `;
-            })
-            .join("")}
-        </div>
-      </div>`
-        : ""
-    }
-
-    ${
-      otherAppearances.length
-        ? `
-      <div style="margin-top:1.4rem;border-top:1px solid var(--border-subtle);padding-top:1rem;">
-        <div ${dirAttr} style="font-weight:700;margin-bottom:0.55rem;">${esc(dict.otherAppearancesLabel(otherAppearances.length))}</div>
-        <div class="locus-chips">
-          ${otherAppearances
-            .map((a) => {
-              const te = state.tocById[a.maamar_id];
-              const secLbl = te ? sectionTitleUi(te.section_id, a.section_title_he) : a.section_title_he;
-              const yrLbl = yearDisplayUi(a.year_he, te?.year_numeric);
-              return `
-                <a class="locus-chip" href="${esc(buildMaamarUrl(a.maamar_id, { seg: a.seg_index }))}">
-                  <div class="chip-meta-en" ${dirAttr}>${esc(secLbl)} · ${esc(yrLbl)}</div>
-                  <div dir="rtl">${esc(a.maamar_header_he)}</div>
-                </a>
-              `;
-            })
-            .join("")}
-        </div>
-      </div>`
-        : ""
-    }
-
-    ${
-      audit
-        ? `
-      <div style="margin-top:1.4rem;border-top:1px solid var(--border-subtle);padding-top:1rem;font-size:0.84rem;color:var(--ink-muted);">
-        <div ${dirAttr} style="font-weight:700;">${esc(dict.auditReceiptHeader(audit.audit_id))}</div>
-        <div ${dirAttr}>${esc(
-          cit.source_provider && cit.source_provider !== "sefaria"
-            ? dict.auditDetChecksExternal(
-                providerLabelUi(cit.source_provider),
-                Math.round((audit.deterministic_checks.ngram_jaccard_overlap || 0) * 100)
-              )
-            : dict.auditDetChecks(Math.round((audit.deterministic_checks.ngram_jaccard_overlap || 0) * 100))
-        )}</div>
-        ${
-          audit.blind_agent_evaluation
-            ? `<div style="margin-top:0.35rem;">
-                 <div ${dirAttr} style="font-weight:600;">${esc(dict.auditIndepSummary)}</div>
-                 <div dir="rtl">${esc(audit.blind_agent_evaluation.independent_target_claim_he)}</div>
-               </div>`
-            : ""
-        }
-      </div>`
-        : ""
-    }
-  `;
-
+  syncDrawerBridgeState();
   openDrawerDom(true);
 }
 
 function renderParallelDrawer(par) {
   if (!par) return;
-  document.getElementById("source-drawer")?.classList.remove("is-unavailable");
   hideRtPopover();
   state.activeDrawerParallelId = par.parallel_id;
   state.activeDrawerParallel = par;
@@ -5435,106 +4890,11 @@ function renderParallelDrawer(par) {
   state.activeDrawerAuditId = null;
   state.activeDrawerSelfRefId = null;
   state.activeDrawerSelfRef = null;
-
-  const dict = t();
-  const dirAttr = uiDirAttr();
-  const relMap = REL_LABELS[state.uiLang] || REL_LABELS.he;
-  const drawer = document.getElementById("source-drawer");
-  const backdrop = document.getElementById("drawer-backdrop");
-  const seferUi = seferTitleUi(par.target_work?.sefer_he || "");
-  const authorUi = authorNameUi(par.target_work?.author_he || "");
-  const streamKey = par.target_work?.intellectual_stream || "kabbalah_rishonim";
-  const streamLbl = streamLabelUi(par.target_work);
-  const pRefUi = formatRefUi(par.sefaria_ref, par.display_ref_he);
-  const titleEl = document.getElementById("drawer-title");
-  titleEl.setAttribute("dir", uiDir());
-  titleEl.textContent = dict.drawerParTitle(seferUi);
-
-  const extHref = safeHttpUrl(par.sefaria_url) || safeHttpUrl(par.source_url);
-  const openLbl = par.source_provider && par.source_provider !== "sefaria"
-    ? dict.openExternalSource
-    : dict.openSeferInSefaria(seferUi);
-  const targetMid = par.target_maamar_id && state.tocById[par.target_maamar_id] ? par.target_maamar_id : null;
-  const internalHref = targetMid ? buildMaamarUrl(targetMid) : "";
-  const auditId = par.verification?.audit_id || "";
-  const auditHref = auditId
-    ? router.buildUrl(
-        getReaderBaseRoute({
-          maamarId: state.currentMaamarId,
-          seg: state.currentSegIndex,
-          sub: state.currentSubSegIndex,
-          audit: auditId,
-          footnote: null,
-          parallel: null,
-          kushya: state.highlightedKushyaId,
-          revealed: serializeRevealedSet(state.kinyanRevealed),
-        })
-      )
-    : "";
-
-  const leadPrompt = par.guiding_question_he || par.one_line_note_he || "";
-  const leadLbl = par.guiding_question_he ? dict.guidingQuestionPrefix : dict.oneLineNotePrefix;
-
-  document.getElementById("drawer-body").innerHTML = `
-    <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;margin-bottom:0.85rem;" ${dirAttr}>
-      <span class="stream-pill stream-${esc(streamKey)}" ${dirAttr}>${esc(streamLbl)}</span>
-      ${par.target_work?.court_id ? `<span class="court-pill" ${dirAttr}>${esc(courtLabelUi(par.target_work.court_id))}</span>` : ""}
-      ${par.target_work?.reliability === "oral_tradition" ? `<span class="oral-tradition-badge" ${dirAttr}>${esc(dict.oralTraditionBadge)}</span>` : ""}
-      <span class="seg-role-tag" ${dirAttr}>${esc(relMap[par.relationship_type] || par.relationship_type)}</span>
-      ${
-        par.explicit_author_self_ref
-          ? `<span class="self-ref-badge" ${dirAttr}>${esc(dict.explicitSelfRefBadge)}${par.self_ref_cue_he ? ` · “${esc(par.self_ref_cue_he)}”` : ""}</span>`
-          : ""
-      }
-    </div>
-    ${
-      Array.isArray(par.shared_anchors) && par.shared_anchors.length
-        ? `<div class="citation-chain-bar" ${dirAttr} style="margin-bottom:0.75rem;">
-             <span class="chain-role-lbl">${esc(dict.sharedAnchorsPrefix)}</span>
-             ${par.shared_anchors.map((sa) => `<span class="chain-chip" dir="ltr">${esc(sa)}</span>`).join("")}
-           </div>`
-        : ""
-    }
-
-    <div class="drawer-box">
-      <div dir="rtl" style="font-family:var(--font-makor);font-size:1.15rem;font-weight:700;color:var(--ink-primary);">
-        ${esc(pRefUi)}
-      </div>
-      ${authorUi ? `<div ${dirAttr} style="color:var(--ink-muted);font-size:0.85rem;margin-top:0.2rem;">${esc(authorUi)}</div>` : ""}
-    </div>
-
-    ${
-      leadPrompt
-        ? renderLabeledHebrewCard("yesod-card", leadLbl, esc(leadPrompt))
-        : ""
-    }
-
-    <blockquote class="iyun-quote" dir="rtl" style="margin:0.9rem 0;">”${esc(par.target_excerpt_he)}“</blockquote>
-    ${renderSourceLicenseBar(par, false)}
-
-    <div class="drawer-box" style="margin-top:0.9rem;">
-      <p class="iyun-body" dir="rtl">
-        <strong class="biur-dh-bold">${esc(par.dibur_hamatchil_he)} — </strong>${esc(par.footnote_he)}
-      </p>
-    </div>
-
-    <div class="iyun-actions no-print" ${dirAttr} style="margin-top:1rem;">
-      ${internalHref ? `<a class="kinyan-reveal-btn" style="padding:0.25rem 0.7rem;font-size:0.78rem;text-decoration:none;" ${dirAttr} href="${esc(internalHref)}" data-nav-mid="${esc(targetMid)}">${esc(dict.openInternalMaamar)}</a>` : ""}
-      ${extHref ? `<a class="ext-link" ${dirAttr} href="${esc(extHref)}" target="_blank" rel="noopener">${esc(openLbl)}</a>` : ""}
-      ${
-        auditHref && par.verification?.blind_scores?.total !== undefined
-          ? `<a class="subtle-btn" ${dirAttr} style="font-size:0.74rem;padding:0.2rem 0.55rem;" href="${esc(auditHref)}" data-par-audit="${esc(auditId)}">${esc(dict.blindReportBtn(par.verification.blind_scores.total))}</a>`
-          : ""
-      }
-      <button type="button" class="subtle-btn" ${dirAttr} style="font-size:0.74rem;padding:0.2rem 0.55rem;" data-report-drawer="parallel">${esc(dict.reportMistakeItemBtn)}</button>
-    </div>
-  `;
-
+  syncDrawerBridgeState();
   openDrawerDom(false);
 }
 
 function renderAuditDrawer(auditId) {
-  document.getElementById("source-drawer")?.classList.remove("is-unavailable");
   hideRtPopover();
   state.activeDrawerAuditId = auditId;
   state.activeDrawerCit = null;
@@ -5544,59 +4904,12 @@ function renderAuditDrawer(auditId) {
   state.activeDrawerParallel = null;
   state.activeDrawerSelfRefId = null;
   state.activeDrawerSelfRef = null;
-
-  const dict = t();
-  const dirAttr = uiDirAttr();
-  const audit = state.auditsById[auditId];
-  const drawer = document.getElementById("source-drawer");
-  const backdrop = document.getElementById("drawer-backdrop");
-  const titleEl = document.getElementById("drawer-title");
-  titleEl.setAttribute("dir", uiDir());
-  titleEl.textContent = dict.drawerAuditTitle;
-
-  if (!audit) {
-    document.getElementById("drawer-body").innerHTML = `<p ${dirAttr}>${esc(dict.auditVerifiedFallback(auditId))}</p>`;
-  } else {
-    const ev = audit.blind_agent_evaluation || {};
-    const sc = ev.scores || {};
-    document.getElementById("drawer-body").innerHTML = `
-      <div class="yesod-card" ${dirAttr} style="margin-bottom:1rem;">
-        <strong>${esc(dict.auditIdLabel)}</strong> ${esc(audit.audit_id)}<br/>
-        <strong>${esc(dict.auditIsolationTitle)}</strong> ${esc(dict.auditIsolationBody)}
-      </div>
-      ${
-        ev.independent_source_claim_he
-          ? `<div style="margin-bottom:0.85rem;">
-               <div ${dirAttr} style="font-weight:700;">${esc(dict.auditBlindSourceClaim)}</div>
-               <div dir="rtl">${esc(ev.independent_source_claim_he)}</div>
-             </div>`
-          : ""
-      }
-      ${
-        ev.independent_target_claim_he
-          ? `<div style="margin-bottom:0.85rem;">
-               <div ${dirAttr} style="font-weight:700;">${esc(dict.auditBlindTargetClaim)}</div>
-               <div dir="rtl">${esc(ev.independent_target_claim_he)}</div>
-             </div>`
-          : ""
-      }
-      ${
-        sc.total !== undefined
-          ? `<div class="avodah-card" ${dirAttr}>
-               <strong>${esc(dict.auditScoreTitle(sc.total))}</strong><br/>
-               ${esc(dict.auditScoreBreakdown(sc.shared_anchor, sc.conceptual_depth, sc.pedagogical_value))}
-             </div>`
-          : ""
-      }
-      ${ev.notes ? `<p dir="rtl" style="color:var(--ink-muted);font-size:0.9rem;">${esc(ev.notes)}</p>` : ""}
-    `;
-  }
+  syncDrawerBridgeState();
   openDrawerDom(false);
 }
 
 function renderSelfRefDrawer(sr) {
   if (!sr) return;
-  document.getElementById("source-drawer")?.classList.remove("is-unavailable");
   hideRtPopover();
   state.activeDrawerSelfRefId = sr.self_ref_id;
   state.activeDrawerSelfRef = sr;
@@ -5606,113 +4919,7 @@ function renderSelfRefDrawer(sr) {
   state.activeDrawerAuditId = null;
   state.activeDrawerParallelId = null;
   state.activeDrawerParallel = null;
-
-  const dict = t();
-  const dirAttr = uiDirAttr();
-  const titleEl = document.getElementById("drawer-title");
-  titleEl.setAttribute("dir", uiDir());
-  titleEl.textContent = dict.selfRefDrawerTitle(sr.display_ref_he || sr.target_unit_ref);
-
-  const targetMid = sr.target_maamar_id && state.tocById[sr.target_maamar_id] ? sr.target_maamar_id : null;
-  const targetToc = targetMid ? state.tocById[targetMid] : null;
-  const targetSegIdx = Number(sr.target_seg_index) || 1;
-  const targetSegG = intToGematria(targetSegIdx);
-  const internalHref = targetMid ? buildMaamarUrl(targetMid, { seg: targetSegIdx }) : "";
-  const cachedTarget = targetMid ? state.maamarCache[targetMid] : null;
-  const assembledSummary = cachedTarget?.mavo?.summary_he || targetToc?.one_line_summary_he || "";
-  const targetSegStep = cachedTarget
-    ? (cachedTarget.segments || []).find((s) => Number(s.seg_index) === targetSegIdx)?.step_he || ""
-    : "";
-  const extUrl = safeHttpUrl(sr.sefaria_url);
-  const segG = intToGematria(sr.seg_index);
-  const shared = Array.isArray(sr.shared_source_refs) ? sr.shared_source_refs : [];
-
-  document.getElementById("drawer-body").innerHTML = `
-    <div ${dirAttr} style="margin-bottom:0.9rem;display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;">
-      <span class="occ-chip" dir="rtl">${esc(sr.display_ref_he)}</span>
-      <span class="seg-role-tag" ${dirAttr}>${esc(dict.methodBlindAgent)}</span>
-    </div>
-
-    ${
-      targetToc
-        ? `<div class="drawer-box yesod-card" data-selfref-assembled-box="1" style="margin-bottom:0.9rem;">
-             <div dir="rtl" style="font-family:var(--font-makor);font-weight:700;font-size:1.08rem;color:var(--ink-primary);margin-bottom:0.2rem;">
-               ${esc(targetToc.header_he)}
-             </div>
-             <div dir="rtl" style="font-size:0.84rem;color:var(--ink-muted);margin-bottom:0.45rem;">
-               ${esc([targetToc.section_title_he, targetToc.year_he, targetToc.occasion_label_he].filter(Boolean).join(" · "))}
-             </div>
-             ${
-               assembledSummary
-                 ? `<div ${dirAttr} style="font-weight:700;font-size:0.86rem;margin-bottom:0.2rem;">${esc(dict.selfRefSummaryLabel)}</div>
-                    <div data-selfref-summary-body dir="rtl" style="font-size:0.94rem;line-height:1.68;">${esc(assembledSummary)}</div>`
-                 : `<div data-selfref-summary-body dir="rtl" style="font-size:0.94rem;line-height:1.68;"></div>`
-             }
-             <div data-selfref-seg-step style="margin-top:0.55rem;padding-top:0.45rem;border-top:1px solid var(--border-subtle, rgba(0,0,0,0.08));${targetSegStep ? "" : "display:none;"}">
-               <div ${dirAttr} style="font-weight:700;font-size:0.84rem;margin-bottom:0.15rem;">${esc(dict.selfRefTargetParagraphStepLabel(targetSegG, targetSegIdx))}</div>
-               <div data-selfref-seg-step-body dir="rtl" style="font-size:0.91rem;color:var(--ink-secondary);">${esc(targetSegStep)}</div>
-             </div>
-           </div>`
-        : ""
-    }
-
-    <div ${dirAttr} style="font-weight:700;margin-bottom:0.35rem;font-size:0.92rem;">
-      ${esc(sr.cue_kind === "same_maamar" ? dict.selfRefSameMaamarLabel : dict.selfRefTargetLabel)}
-    </div>
-    <div class="iyun-quote" dir="rtl" style="font-size:1.08rem;line-height:1.85;">
-      ${esc(sr.target_excerpt_he)}
-    </div>
-
-    <div style="margin:0.85rem 0;font-size:0.92rem;color:var(--ink-secondary);">
-      <div ${dirAttr} style="font-weight:700;margin-bottom:0.2rem;">${esc(dict.selfRefAnchorExcerptLabel(segG, sr.seg_index))}</div>
-      <div dir="rtl">”${esc(sr.source_anchor?.exact_text || "")}“</div>
-    </div>
-
-    ${
-      shared.length
-        ? `<div class="citation-chain-bar" ${dirAttr} style="margin-bottom:0.9rem;">
-             <span class="chain-role-lbl">${esc(dict.selfRefSharedSourcesLabel)}</span>
-             ${shared.map((s) => `<span class="chain-chip" dir="ltr">${esc(s)}</span>`).join("")}
-           </div>`
-        : ""
-    }
-
-    <div ${dirAttr} style="margin:1.1rem 0;display:flex;gap:0.55rem;flex-wrap:wrap;">
-      ${
-        internalHref
-          ? `<a class="kinyan-reveal-btn" ${dirAttr} href="${esc(internalHref)}">${esc(dict.selfRefOpenParagraph(targetSegG, targetSegIdx))}</a>`
-          : ""
-      }
-      ${
-        extUrl
-          ? `<a class="subtle-btn ext-link" ${dirAttr} href="${esc(extUrl)}" target="_blank" rel="noopener">${esc(dict.selfRefOpenSefaria)}</a>`
-          : ""
-      }
-      <button type="button" class="subtle-btn" ${dirAttr} data-report-drawer="selfref">${esc(dict.reportMistakeItemBtn)}</button>
-    </div>
-  `;
-
-  if (targetToc && !cachedTarget && targetToc.shard_path) {
-    loadData(targetToc.shard_path)
-      .then((tDoc) => {
-        if (!tDoc) return;
-        state.maamarCache[targetMid] = tDoc;
-        if (state.activeDrawerSelfRefId !== sr.self_ref_id) return;
-        const bodyEl = document.querySelector("#drawer-body [data-selfref-summary-body]");
-        if (bodyEl && tDoc.mavo?.summary_he) {
-          bodyEl.textContent = tDoc.mavo.summary_he;
-        }
-        const tSeg = (tDoc.segments || []).find((s) => Number(s.seg_index) === targetSegIdx);
-        const stepWrap = document.querySelector("#drawer-body [data-selfref-seg-step]");
-        const stepBody = document.querySelector("#drawer-body [data-selfref-seg-step-body]");
-        if (stepWrap && stepBody && tSeg?.step_he) {
-          stepBody.textContent = tSeg.step_he;
-          stepWrap.style.display = "";
-        }
-      })
-      .catch(() => {});
-  }
-
+  syncDrawerBridgeState();
   openDrawerDom(false);
 }
 
@@ -5737,6 +4944,7 @@ function closeDrawerDom() {
   state.activeDrawerParallel = null;
   state.activeDrawerSelfRefId = null;
   state.activeDrawerSelfRef = null;
+  syncDrawerBridgeState();
   const drawer = document.getElementById("source-drawer");
   drawer.classList.add("hidden");
   drawer.classList.remove("is-unavailable");
