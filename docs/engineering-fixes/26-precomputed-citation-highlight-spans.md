@@ -32,5 +32,5 @@ Migrates citation quoted-phrase and verbal-*diyuk* highlighting from a `23.7 KB`
 5. **Verification**:
    - `python scripts/validate_data.py`: `ALL CHECKS PASSED!` (`159` shards, `2,677` citations, `37` extra-anchor excerpts).
    - `python -m unittest discover -s tests/python` and `python -O -m unittest discover -s tests/python`: `157` tests passing (`0` failures), including [test_citation_highlighter.py](../../tests/python/test_citation_highlighter.py) and `--self-test` in [test_selftests_bridge.py](../../tests/python/test_selftests_bridge.py).
-   - `node --test tests/js/citation-highlight.test.js`: `4/4` unit and full-corpus rendering tests passing (`0` text mismatches across all `159` shards).
+   - `node --test tests/js/citation-highlight.test.ts`: `4/4` unit and full-corpus rendering tests passing (`0` text mismatches across all `159` shards).
    - `npm run build` and `npm test` (`42` Playwright live-UI tests including `vayeshev-5673-04` Rashi Gen `37:14:1` quote+diyuk and `chanukah-5672-04` Yerushalmi Megillah `1:5:4` semantic paraphrase): `42/42` passing.

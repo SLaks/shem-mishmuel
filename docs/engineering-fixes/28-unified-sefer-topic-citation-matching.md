@@ -37,5 +37,5 @@ Eliminates divergence and redundant matching logic across backend retrieval, cit
 
 ### 3. Verification
 
-- Added Python regression suite `tests/python/test_unified_matching.py` and Node ESM test suite `tests/js/search-matcher.test.js`.
+- Added Python regression suite `tests/python/test_unified_matching.py` and Node ESM test suite `tests/js/search-matcher.test.ts`.
 - Verified under standard Python (`python`), optimized bytecode (`python -O`), `C:\Python311\python.exe` (with `torch` installed), `scripts/verify_docs.py`, `node --test`, `npm run build`, and `scripts/validate_data.py` after index rebuild.

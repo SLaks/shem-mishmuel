@@ -1,0 +1,32 @@
+name: JS Unit Tests
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: ".node-version"
+          cache: "npm"
+      - run: npm ci
+      - name: Type-check (tsc, strict)
+        run: npm run typecheck
+      - name: Lint (ESLint + typescript-eslint strictTypeChecked)
+        run: npm run lint
+      - name: Run unit tests (node --test, native type stripping)
+        run: npm run test:unit

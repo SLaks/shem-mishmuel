@@ -34,6 +34,6 @@ Upgrades the interactive *Shem MiShmuel* web reader ([index.html](../../index.ht
 
 5. **Verification**:
    - `npm run build` transforms `177` modules into `dist/` (including code-split JSON data chunks with zero `dist/data/` copy and zero duplicate hashed static files).
-   - `node --test tests/js/citation-highlight.test.js` passes all `4` unit and full-corpus rendering tests (`0` failures).
+   - `node --test tests/js/citation-highlight.test.ts` passes all `4` unit and full-corpus rendering tests (`0` failures).
    - Direct Node ES-module `import()` checks confirm built chunks (`manifest-*.js`, `toc-*.js`, `audits-*.js`, `vayeshev-5671-01-*.js`) execute and return exact `.default` payloads, while Vite dev `middlewareMode` transform checks verify all `167` `/data/**/*.json` modules resolve through `import.meta.glob`.
    - `python scripts/verify_docs.py` and `python scripts/validate_data.py` pass after all edits.

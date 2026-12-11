@@ -1,13 +1,13 @@
-import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { describe, it } from "node:test";
 
 import {
-  stripDiacriticsOnly,
+  expandQueryTerms,
+  findFullTextMatch,
+  matchesQuery,
   normSearchHebrew,
   skeletonVavYod,
-  expandQueryTerms,
-  matchesQuery,
-  findFullTextMatch,
+  stripDiacriticsOnly,
 } from "../../web/search-matcher.js";
 
 describe("web/search-matcher unified Sefer, Topic, and Citation matching", () => {
@@ -34,15 +34,11 @@ describe("web/search-matcher unified Sefer, Topic, and Citation matching", () =>
     const qExp = expandQueryTerms("מסירות נפש", { domain: "topic" });
     assert.ok(qExp.altPhrases.length >= 1);
     assert.ok(
-      matchesQuery(
-        ["זאת חנוכה וסוד השמיני", "סגולת היום השמיני בחנוכה", "הארת היום השמיני"],
-        "היום השמיני",
-        { domain: "topic" }
-      )
+      matchesQuery(["זאת חנוכה וסוד השמיני", "סגולת היום השמיני בחנוכה", "הארת היום השמיני"], "היום השמיני", {
+        domain: "topic",
+      }),
     );
-    assert.ok(
-      matchesQuery(["תרבות יוון והתייוונות"], "חכמת יוון", { domain: "topic" })
-    );
+    assert.ok(matchesQuery(["תרבות יוון והתייוונות"], "חכמת יוון", { domain: "topic" }));
   });
 
   it("matches Aramaic/Hebrew equivalents and Divine Name variants in Full-Text Search with valid offsets", () => {
@@ -52,9 +48,10 @@ describe("web/search-matcher unified Sefer, Topic, and Citation matching", () =>
     assert.ok(hit1.matchEnd > hit1.matchStart);
     assert.match(stripDiacriticsOnly(text.slice(hit1.matchStart, hit1.matchEnd)), /זהר|זוהר/);
 
-    const hit2 = findFullTextMatch("נֶאֱמַר לְעוֹלָם הַזֶּה בְּהֶעְלֵם", 'לעוה"ז');
+    const olamHazeh = "נֶאֱמַר לְעוֹלָם הַזֶּה בְּהֶעְלֵם";
+    const hit2 = findFullTextMatch(olamHazeh, 'לעוה"ז');
     assert.ok(hit2 !== null);
-    assert.ok(stripDiacriticsOnly("נֶאֱמַר לְעוֹלָם הַזֶּה בְּהֶעְלֵם".slice(hit2.matchStart, hit2.matchEnd)).includes("עולם"));
+    assert.ok(stripDiacriticsOnly(olamHazeh.slice(hit2.matchStart, hit2.matchEnd)).includes("עולם"));
 
     const hitDiv = findFullTextMatch("שֶׁשֵּׁם ה׳ נִקְרָא עָלָיו בְּפֵרוּשׁ אֱלֹקִים", "שם יהוה אלהים");
     assert.ok(hitDiv !== null);
@@ -63,6 +60,6 @@ describe("web/search-matcher unified Sefer, Topic, and Citation matching", () =>
 
   it("keeps short 2-letter acronyms boundary-safe and returns null on non-matches", () => {
     assert.equal(findFullTextMatch("טקסט קצר בלי קשר לשאילתה", "מאדים ונוגה"), null);
-    assert.equal(matchesQuery(["פרק י\"ז"], 'ב"ח', { domain: "sefer" }), false);
+    assert.equal(matchesQuery(['פרק י"ז'], 'ב"ח', { domain: "sefer" }), false);
   });
 });

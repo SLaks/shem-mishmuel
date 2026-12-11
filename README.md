@@ -26,6 +26,12 @@ npx playwright install chromium   # one-time browser install
 npm test                          # headless Chromium suite (or npm run test:ui / npm run test:headed)
 ```
 
+The zero-DOM module unit tests in `tests/js/` are strict TypeScript executed directly by Node's native type stripping (Node `>= 22.18`; `.node-version` pins `24`). Type-check, lint (ESLint + `typescript-eslint` `strictTypeChecked`), and run them with:
+
+```powershell
+npm run check                     # = npm run typecheck && npm run lint && npm run test:unit
+```
+
 ### 2. Validate Schemas & Domain Invariants
 
 ```powershell

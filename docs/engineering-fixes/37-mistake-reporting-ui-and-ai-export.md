@@ -7,7 +7,7 @@ Adds a bilingual (`he` / `en`) Mistake Reporting & Collection UI across the *She
 ## Details
 
 ### 1. Client-Side Store & AI Prompt Formatter (`web/mistake-store.js`)
-- Isolated as a zero-DOM ES module accepting an optional `storage` handle so all CRUD, normalization, and formatting invariants run directly under `node --test` ([tests/js/mistake-store.test.js](../../tests/js/mistake-store.test.js)).
+- Isolated as a zero-DOM ES module accepting an optional `storage` handle so all CRUD, normalization, and formatting invariants run directly under `node --test` ([tests/js/mistake-store.test.ts](../../tests/js/mistake-store.test.ts)).
 - Defines `8` canonical mistake categories (`nikud`, `rashei_tevos`, `citation`, `typo`, `gloss`, `parallel`, `punctuation`, `other`) with Hebrew and English labels (`MISTAKE_CATEGORIES`, `getMistakeCategoryLabel`).
 - Stores normalized records (`id`, `category`, `selectedText`, `context`, `location`, `createdAt`, `updatedAt`) under `sm_mistakes_v1`, capturing structured location context (`view`, `urlPath`, `maamarId`, `maamarHeaderHe`, `segIndex`, `subIndex`, `targetType`, `targetId`, `targetRef`, `targetSnippet`) while keeping both `selectedText` and `context` strictly optional.
 - `formatMistakesForPrompt()` serializes collected entries into numbered Markdown bullets containing `[category]`, exact `maamar_id` + segment/sub-segment coordinates, relative URL, target ID/ref/snippet, backtick-safe `selectedText`, and optional `context`.
@@ -24,4 +24,4 @@ Adds a bilingual (`he` / `en`) Mistake Reporting & Collection UI across the *She
 - Switching `עב` / `EN` (`setUiLanguage()`) re-renders an open Mistake modal in place while preserving in-progress `state.mistakeDraft` category, quoted text, and context fields.
 - Raises `.modal-backdrop` to `z-index: 90` (above `.source-drawer` at `70` and `.rt-popover` at `80`, below `.toast-banner` at `120`) so opening the Mistake modal directly from an active Citation/Parallel/Self-Ref drawer stacks the modal cleanly above the drawer without pointer interception.
 - Queue clearing uses an inline two-step confirmation bar (`state.mistakeConfirmClear`) instead of `window.confirm()`, and `.mistake-textarea` enforces `16px` font size on viewports `<= 640px` to prevent iOS Safari zoom.
-- Verified with `14` JS unit tests (`tests/js/mistake-store.test.js`, `citation-highlight.test.js`, `search-matcher.test.js`), `vite build`, and the live Playwright UI test suite ([tests/ui/mistake-reporting.spec.js](../../tests/ui/mistake-reporting.spec.js)).
+- Verified with `14` JS unit tests (`tests/js/mistake-store.test.ts`, `citation-highlight.test.ts`, `search-matcher.test.ts`), `vite build`, and the live Playwright UI test suite ([tests/ui/mistake-reporting.spec.js](../../tests/ui/mistake-reporting.spec.js)).
