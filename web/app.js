@@ -29,16 +29,13 @@ import {
 import {
   stripDiacriticsOnly,
   matchesQuery,
-  findFullTextMatch,
 } from "./search-matcher.js";
 import {
   isMaamarLearned,
   toggleMaamarLearned,
-  getLearnedSet,
   getBookmarks,
   isSegmentBookmarked,
   toggleSegmentBookmark,
-  getAllNotes,
   getSegmentNote,
   saveSegmentNote,
   getSegmentHighlights,
@@ -46,22 +43,17 @@ import {
   removeSegmentHighlight,
   getLastRead,
   setLastRead,
-  exportStudyData,
-  importStudyData,
 } from "./study-store.js";
 import {
-  MISTAKE_CATEGORIES,
-  getMistakeCategoryLabel,
-  getMistakes,
+  bumpMistakeRevision,
+  bumpStudyRevision,
+  patchAppBridgeSnapshot,
+  registerAppBridgeActions,
+} from "./src/state/appBridge.ts";
+import { mountCommit3Islands } from "./src/islands/commit3Mount.tsx";
+import {
   getMistakeCount,
   getSegmentMistakeCount,
-  addMistake,
-  updateMistake,
-  removeMistake,
-  clearMistakes,
-  formatMistakesForPrompt,
-  exportMistakesJson,
-  importMistakesJson,
   locateSelectionInSource,
 } from "./mistake-store.js";
 
@@ -1595,13 +1587,12 @@ function stripNikudStr(str) {
 
 let toastTimer = null;
 function showToast(msg) {
-  const el = document.getElementById("toast-banner");
-  if (!el) return;
-  el.textContent = msg;
-  el.setAttribute("dir", uiDir());
-  el.classList.remove("hidden");
+  const dir = uiDir();
+  patchAppBridgeSnapshot({ toast: { message: msg, visible: true, dir } });
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.add("hidden"), 2300);
+  toastTimer = setTimeout(() => {
+    patchAppBridgeSnapshot({ toast: { message: msg, visible: false, dir } });
+  }, 2300);
 }
 
 function applyDisplayPrefs() {
@@ -1813,6 +1804,7 @@ function applyTheme(theme, persist = false) {
       // ignore storage errors
     }
   }
+  patchAppBridgeSnapshot({ theme: normalized });
 }
 
 let activePopoverTrigger = null;
@@ -2346,6 +2338,7 @@ function setUiLanguage(lang) {
     // ignore storage errors in restricted contexts
   }
 
+  patchAppBridgeSnapshot({ uiLang: lang });
   applyStaticUiLanguage();
   updateDocumentTitle();
 
@@ -2364,36 +2357,6 @@ function setUiLanguage(lang) {
     else if (state.activeDrawerParallel) renderParallelDrawer(state.activeDrawerParallel);
     else if (state.activeDrawerAuditId) renderAuditDrawer(state.activeDrawerAuditId);
     else if (state.activeDrawerSelfRef) renderSelfRefDrawer(state.activeDrawerSelfRef);
-  }
-  const modal = document.getElementById("modal-backdrop");
-  if (modal && !modal.classList.contains("hidden")) {
-    if (state.activeModalType === "provenance") {
-      renderProvenanceModal();
-    } else if (state.activeModalType === "study") {
-      openStudyHubModal();
-    } else if (state.activeModalType === "mistakes") {
-      renderMistakeModalBody();
-    } else if (state.activeModalType === "shortcuts") {
-      openShortcutsModal();
-    } else if (state.activeModalType === "print") {
-      openPrintModal();
-    } else if (state.activeModalType === "search") {
-      const heading = document.getElementById("modal-heading");
-      if (heading) {
-        heading.textContent = t().searchModalTitle;
-        heading.setAttribute("dir", uiDir());
-      }
-      const searchInput = document.getElementById("fulltext-search-input");
-      if (searchInput) {
-        searchInput.setAttribute("placeholder", t().searchModalPlaceholder);
-        searchInput.setAttribute("dir", uiDir());
-        searchInput.dispatchEvent(new Event("input"));
-      }
-    }
-  }
-  const prefsPop = document.getElementById("display-prefs-popover");
-  if (prefsPop && !prefsPop.classList.contains("hidden")) {
-    renderDisplayPrefsPopover();
   }
 }
 
@@ -2868,6 +2831,7 @@ function applyRoute(route, navCtx = {}) {
         const loaded = await loadData(tocEntry.shard_path);
         if (navCtx.signal?.aborted) return;
         state.maamarCache[maamarId] = loaded;
+        patchAppBridgeSnapshot({ maamarCache: { ...state.maamarCache } });
       }
 
       if (maamarId && state.maamarCache[maamarId]) {
@@ -3224,6 +3188,109 @@ async function init() {
     }
 
     updateTrustPillText();
+
+    registerAppBridgeActions({
+      closeActiveModal,
+      setStudyHubTab: (tab) => {
+        state.studyHubTab = tab;
+        patchAppBridgeSnapshot({ studyHubTab: tab });
+      },
+      setMistakeModalTab: (tab) => {
+        state.mistakeModalTab = tab;
+        patchAppBridgeSnapshot({ mistakeModalTab: tab });
+      },
+      setMistakeFilterCategory: (category) => {
+        state.mistakeFilterCategory = category;
+        patchAppBridgeSnapshot({ mistakeFilterCategory: category });
+      },
+      setMistakeDraft: (draft) => {
+        state.mistakeDraft = draft;
+        patchAppBridgeSnapshot({ mistakeDraft: draft });
+      },
+      setMistakeConfirmClear: (confirm) => {
+        state.mistakeConfirmClear = confirm;
+        patchAppBridgeSnapshot({ mistakeConfirmClear: confirm });
+      },
+      navigate: (url, opts) => router.navigate(url, opts),
+      buildMaamarUrl,
+      openMistakeModal,
+      buildCurrentMistakeLocation,
+      formatMistakeLocationSummary,
+      syncMistakeCountBadge,
+      rerenderActiveViews: () => {
+        renderToc();
+        if (state.currentMaamar) renderSeferSheet();
+      },
+      showToast,
+      applyTheme,
+      applyDisplayPrefs,
+      setFontFamily: (family) => {
+        state.fontFamily = family;
+        try {
+          localStorage.setItem("sm_font_family", family);
+        } catch {
+          // ignore
+        }
+        applyDisplayPrefs();
+        patchAppBridgeSnapshot({ fontFamily: family });
+      },
+      setDensity: (density) => {
+        state.density = density;
+        try {
+          localStorage.setItem("sm_density", density);
+        } catch {
+          // ignore
+        }
+        applyDisplayPrefs();
+        patchAppBridgeSnapshot({ density });
+      },
+      setInlinePref: (pref, enabled) => {
+        state[pref] = enabled;
+        const keyMap = {
+          inlineRt: "sm_inline_rt",
+          inlineTypos: "sm_inline_typos",
+          quietMarkup: "sm_quiet_markup",
+        };
+        try {
+          localStorage.setItem(keyMap[pref], String(enabled));
+        } catch {
+          // ignore
+        }
+        applyDisplayPrefs();
+        patchAppBridgeSnapshot({ [pref]: enabled });
+      },
+      loadDataModule: loadData,
+      getAllDataModuleLoaders: () => Object.values(DATA_MODULES),
+      cacheMaamar: (id, mDoc) => {
+        state.maamarCache[id] = mDoc;
+        patchAppBridgeSnapshot({ maamarCache: { ...state.maamarCache } });
+      },
+      applyPrintOptions: (opts) => {
+        const b = document.body;
+        b.classList.toggle("print-no-mavo", !opts.includeMavo);
+        b.classList.toggle("print-no-glosses", !opts.includeGlosses);
+        b.classList.toggle("print-no-hearot", !opts.includeHearot);
+        b.classList.toggle("print-no-iyunim", !opts.includeIyunim);
+        b.classList.toggle("print-no-notes", !opts.includeNotes);
+        b.classList.toggle("print-two-col", opts.twoColumn);
+        closeProvenanceModalDom();
+        setTimeout(() => window.print(), 60);
+      },
+    });
+    patchAppBridgeSnapshot({
+      uiLang: state.uiLang,
+      theme: document.documentElement.getAttribute("data-theme") || "light",
+      fontFamily: state.fontFamily,
+      density: state.density,
+      inlineRt: state.inlineRt,
+      inlineTypos: state.inlineTypos,
+      quietMarkup: state.quietMarkup,
+      manifest: state.manifest,
+      flatTocList: state.flatTocList,
+      tocById: state.tocById,
+      maamarCache: { ...state.maamarCache },
+    });
+    mountCommit3Islands();
 
     // Canonicalize legacy hash URLs (e.g., `/#vayeshev-5673-01` -> `/maamar/vayeshev-5673-01`)
     const initialParsed = router.getCurrentRoute();
@@ -6384,82 +6451,7 @@ function renderProvenanceModal() {
   const m = state.manifest;
   if (!m) return;
   state.isProvenanceModalOpen = true;
-  const dict = t();
-  const dirAttr = uiDirAttr();
-  const vs = m.verification_summary;
-  const disclosureText = isEn()
-    ? "Digital Study Edition: Synthesized titles, route-map introductions, difficulty maps, segment elucidations, indexes, and Chassidic parallels were authored with AI subagents and verified against a local Sefaria database by an isolated stateless Context-Free Verification Agent (Blind Mashgiach) calibrated with negative Canary Decoys. Any unconfirmed references are explicitly marked with ○."
-    : m.provenance.ai_disclosure_he;
-
-  const primarySourceLine = isEn()
-    ? dict.modalPrimarySourceVal
-    : `${m.provenance.primary_source} (${m.provenance.license_note})`;
-  const nikudLine = isEn() ? dict.modalNikudVal : m.provenance.nikud_pipeline;
-
-  const sourceLicenses = Array.isArray(m.provenance.source_licenses) ? m.provenance.source_licenses : [];
-  const sourceLicensesHtml = sourceLicenses.length
-    ? `
-      <div style="margin:1rem 0;">
-        <div ${dirAttr} style="font-weight:700;margin-bottom:0.45rem;">${esc(dict.modalSourceLicensesHeading)}</div>
-        <div class="license-attribution-list">
-          ${sourceLicenses
-            .map((sl) => {
-              const nm = isEn() ? sl.name_en || sl.name_he : sl.name_he || sl.name_en;
-              const sum = isEn() ? sl.license_summary_en || sl.license_summary_he : sl.license_summary_he || sl.license_summary_en;
-              const lUrl = safeHttpUrl(sl.license_url);
-              const aUrl = safeHttpUrl(sl.attribution_url);
-              const bkEntries = Object.entries(sl.license_breakdown || {});
-              const bkHtml = bkEntries.length
-                ? `<div class="license-breakdown-row" dir="ltr">${bkEntries
-                    .map(([k, v]) => `<span class="source-license-chip">${esc(k)}: ${v.toLocaleString()}</span>`)
-                    .join("")}</div>`
-                : "";
-              return `
-                <div class="license-attribution-card" ${dirAttr}>
-                  <div class="license-attribution-head">
-                    <strong>${esc(nm)}</strong>
-                    <span class="seg-role-tag">${esc(dict.modalSourceItemsCount(sl.item_count || 0))}</span>
-                  </div>
-                  <div class="license-attribution-summary">${esc(sum)}</div>
-                  ${bkHtml}
-                  <div class="license-attribution-links">
-                    ${lUrl ? `<a class="ext-link" href="${esc(lUrl)}" target="_blank" rel="noopener">${esc(dict.licensePrefix)} ↗</a>` : ""}
-                    ${aUrl ? `<a class="ext-link" href="${esc(aUrl)}" target="_blank" rel="noopener">${esc(nm)} ↗</a>` : ""}
-                  </div>
-                </div>
-              `;
-            })
-            .join("")}
-        </div>
-      </div>
-    `
-    : "";
-
-  document.getElementById("modal-heading").textContent = dict.modalHeading;
-  document.getElementById("modal-heading").setAttribute("dir", uiDir());
-  state.activeModalType = "provenance";
-  document.getElementById("modal-body").innerHTML = `
-    <p ${dirAttr}>${esc(disclosureText)}</p>
-    <div class="yesod-card" ${dirAttr} style="margin:1rem 0;">
-      <strong>${esc(dict.modalSourceLicense)}</strong><br/>
-      ${esc(primarySourceLine)}<br/>
-      <strong>${esc(dict.modalNikudEngine)}</strong> ${esc(nikudLine)}
-    </div>
-    ${sourceLicensesHtml}
-    <div class="hearot-two-col" ${dirAttr} style="margin-top:1rem;">
-      <div class="heara-item" ${dirAttr}><strong>${esc(dict.statTotalMaamarim)}</strong> ${vs.total_maamarim}</div>
-      <div class="heara-item" ${dirAttr}><strong>${esc(dict.statTotalSegments)}</strong> ${vs.total_segments}</div>
-      <div class="heara-item" ${dirAttr}><strong>${esc(dict.statLocalDbSegs)}</strong> ${vs.local_db_indexed_segments.toLocaleString()}</div>
-      <div class="heara-item" ${dirAttr}><strong>${esc(dict.statDetCitations)}</strong> ${vs.citations_verified_deterministic}</div>
-      <div class="heara-item" ${dirAttr}><strong>${esc(dict.statBlindCitations)}</strong> ${vs.citations_verified_blind_agent}</div>
-      <div class="heara-item" ${dirAttr}><strong>${esc(dict.statUnavailableCitations)}</strong> ${vs.citations_unconfirmed_marked ?? 0}</div>
-      <div class="heara-item" ${dirAttr}><strong>${esc(dict.statBlindParallels)}</strong> ${vs.parallels_verified_blind_agent}${vs.parallels_tier1_iyun !== undefined ? ` (${vs.parallels_tier1_iyun} / ${vs.parallels_tier2_ayen_od || 0})` : ""}</div>
-      <div class="heara-item" ${dirAttr}><strong>${esc(dict.statRejectedParallels)}</strong> ${vs.parallels_rejected_by_verifier}</div>
-      <div class="heara-item" ${dirAttr}><strong>${esc(dict.statVerifiedThemes)}</strong> ${vs.themes_verified_blind_agent}</div>
-    </div>
-  `;
-  document.getElementById("modal-backdrop").classList.remove("hidden");
-  syncBodyScrollLock();
+  openModalShell("provenance", t().modalHeading);
 }
 
 function closeProvenanceModalDom() {
@@ -6467,6 +6459,7 @@ function closeProvenanceModalDom() {
   state.activeModalType = null;
   document.getElementById("modal-backdrop").classList.add("hidden");
   syncBodyScrollLock();
+  patchAppBridgeSnapshot({ activeModalType: null });
 }
 
 function closeActiveModal() {
@@ -6486,318 +6479,25 @@ function openModalShell(type, titleText) {
   }
   document.getElementById("modal-backdrop")?.classList.remove("hidden");
   syncBodyScrollLock();
+  patchAppBridgeSnapshot({ activeModalType: type });
 }
 
-async function openSearchModal() {
-  const dict = t();
-  const dirAttr = uiDirAttr();
-  openModalShell("search", dict.searchModalTitle);
-  const body = document.getElementById("modal-body");
-  body.innerHTML = `
-    <input type="search" id="fulltext-search-input" class="search-modal-input" ${dirAttr} placeholder="${esc(dict.searchModalPlaceholder)}" autocomplete="off" />
-    <div id="fulltext-search-status" class="toc-meta-mini" ${dirAttr} style="margin-bottom:0.65rem;"></div>
-    <div id="fulltext-search-results" class="search-results-list"></div>
-  `;
-  const input = document.getElementById("fulltext-search-input");
-  const statusEl = document.getElementById("fulltext-search-status");
-  const resultsEl = document.getElementById("fulltext-search-results");
-  setTimeout(() => input?.focus(), 40);
-
-  let corpusReady = false;
-  const runSearch = () => {
-    const rawQ = (input?.value || "").trim();
-    if (rawQ.length < 2) {
-      resultsEl.innerHTML = "";
-      statusEl.textContent = "";
-      return;
-    }
-    const matches = [];
-    for (const entry of state.flatTocList) {
-      const m = state.maamarCache[entry.maamar_id];
-      if (!m) continue;
-      for (const seg of m.segments || []) {
-        const rawText = seg.source_raw || "";
-        const hitInfo = findFullTextMatch(rawText, rawQ);
-        if (hitInfo) {
-          const start = Math.max(0, hitInfo.matchStart - 45);
-          const end = Math.min(rawText.length, hitInfo.matchEnd + 75);
-          const before = stripDiacriticsOnly(rawText.slice(start, hitInfo.matchStart));
-          const hit = stripDiacriticsOnly(rawText.slice(hitInfo.matchStart, hitInfo.matchEnd));
-          const after = stripDiacriticsOnly(rawText.slice(hitInfo.matchEnd, end));
-          matches.push({
-            score: hitInfo.score,
-            maamarId: m.maamar_id,
-            titleHe: m.title.header_he,
-            segIndex: seg.seg_index,
-            snippetHtml: `${start > 0 ? "..." : ""}${esc(before)}<mark>${esc(hit)}</mark>${esc(after)}${end < rawText.length ? "..." : ""}`,
-          });
-        }
-      }
-    }
-    matches.sort((a, b) => b.score - a.score);
-    const topMatches = matches.slice(0, 80);
-    statusEl.textContent = topMatches.length ? t().searchResultCount(topMatches.length) : t().searchNoResults;
-    resultsEl.innerHTML = topMatches
-      .map(
-        (r) => `
-      <a class="search-result-card" href="${esc(buildMaamarUrl(r.maamarId, { seg: r.segIndex }))}" data-search-jump="1">
-        <div class="search-result-meta" dir="rtl">${esc(r.titleHe)} · ${isEn() ? `Seg. ${r.segIndex}` : intToGematria(r.segIndex)}</div>
-        <div class="search-result-snippet" dir="rtl">${r.snippetHtml}</div>
-      </a>
-    `
-      )
-      .join("");
-  };
-
-  input?.addEventListener("input", () => {
-    if (corpusReady) runSearch();
-  });
-
-  const missing = state.flatTocList.filter((e) => !state.maamarCache[e.maamar_id]);
-  if (missing.length) {
-    let done = 0;
-    const total = missing.length;
-    statusEl.textContent = dict.searchLoadingCorpus(done, total);
-    let idx = 0;
-    const worker = async () => {
-      while (idx < missing.length) {
-        const entry = missing[idx++];
-        state.maamarCache[entry.maamar_id] = await loadData(entry.shard_path);
-        done++;
-        if (done % 12 === 0 || done === total) {
-          statusEl.textContent = dict.searchLoadingCorpus(done, total);
-        }
-      }
-    };
-    await Promise.all(Array.from({ length: 12 }, worker));
-  }
-  corpusReady = true;
-  statusEl.textContent = "";
-  if ((input?.value || "").trim().length >= 2) {
-    runSearch();
-  }
+function openSearchModal() {
+  patchAppBridgeSnapshot({ maamarCache: { ...state.maamarCache } });
+  openModalShell("search", t().searchModalTitle);
 }
 
 function openPrintModal() {
-  const dict = t();
-  const dirAttr = uiDirAttr();
-  openModalShell("print", dict.printModalTitle);
-  const body = document.getElementById("modal-body");
-  body.innerHTML = `
-    <div class="print-options-list" ${dirAttr}>
-      <label class="print-opt-item"><input type="checkbox" id="popt-mavo" checked /> ${esc(dict.printOptMavo)}</label>
-      <label class="print-opt-item"><input type="checkbox" id="popt-glosses" checked /> ${esc(dict.printOptGlosses)}</label>
-      <label class="print-opt-item"><input type="checkbox" id="popt-hearot" checked /> ${esc(dict.printOptHearot)}</label>
-      <label class="print-opt-item"><input type="checkbox" id="popt-iyunim" checked /> ${esc(dict.printOptIyunim)}</label>
-      <label class="print-opt-item"><input type="checkbox" id="popt-notes" checked /> ${esc(dict.printOptNotes)}</label>
-      <label class="print-opt-item"><input type="checkbox" id="popt-twocol" /> ${esc(dict.printOptTwoCol)}</label>
-    </div>
-    <button type="button" id="btn-confirm-print" class="kinyan-reveal-btn">${esc(dict.printDoBtn)}</button>
-  `;
-  document.getElementById("btn-confirm-print")?.addEventListener("click", () => {
-    const b = document.body;
-    b.classList.toggle("print-no-mavo", !document.getElementById("popt-mavo")?.checked);
-    b.classList.toggle("print-no-glosses", !document.getElementById("popt-glosses")?.checked);
-    b.classList.toggle("print-no-hearot", !document.getElementById("popt-hearot")?.checked);
-    b.classList.toggle("print-no-iyunim", !document.getElementById("popt-iyunim")?.checked);
-    b.classList.toggle("print-no-notes", !document.getElementById("popt-notes")?.checked);
-    b.classList.toggle("print-two-col", Boolean(document.getElementById("popt-twocol")?.checked));
-    closeProvenanceModalDom();
-    setTimeout(() => window.print(), 60);
-  });
+  openModalShell("print", t().printModalTitle);
 }
 
 function openShortcutsModal() {
-  const dict = t();
-  const dirAttr = uiDirAttr();
-  openModalShell("shortcuts", dict.shortcutsModalTitle);
-  const rows = isEn()
-    ? [
-        ["Ctrl/Cmd + K", "Full-Text Corpus Search"],
-        ["/", "Focus Table of Contents Search"],
-        ["F", "Toggle Focus Mode (Collapse ToC)"],
-        ["J / K", "Next / Previous Segment"],
-        ["Shift + ← / →", "Next / Previous Maamar"],
-        ["[ / ]", "Previous / Next Citation"],
-        ["V", "Reveal Next Segment (Kinyan Mode)"],
-        ["N / P", "Toggle Nikud / Punctuation"],
-        ["T / L", "Cycle Theme / Switch UI Language"],
-        ["R", "Report a Mistake / Review Queue"],
-        ["?", "Show Keyboard Shortcuts"],
-      ]
-    : [
-        ["Ctrl/Cmd + K", "חיפוש מלא בגוף הספר"],
-        ["/", "מיקוד בחיפוש תוכן העניינים"],
-        ["F", "מצב מיקוד (הסתרת תוכן העניינים)"],
-        ["J / K", "קטע הבא / קטע קודם"],
-        ["Shift + ← / →", "מאמר הבא / מאמר קודם"],
-        ["[ / ]", "מראה מקום קודם / הבא"],
-        ["V", "חשיפת הקטע הבא (מצב קנין)"],
-        ["N / P", "הצג/הסתר ניקוד / פיסוק"],
-        ["T / L", "החלף ערכת צבעים / שפת ממשק"],
-        ["R", "דיווח על שגיאה / רשימת תיקונים"],
-        ["?", "הצג קיצורי מקלדת"],
-      ];
-  document.getElementById("modal-body").innerHTML = `
-    <div class="shortcuts-grid" ${dirAttr}>
-      ${rows.map(([k, lbl]) => `<div class="shortcut-row"><span>${esc(lbl)}</span><kbd class="shortcut-kbd" dir="ltr">${esc(k)}</kbd></div>`).join("")}
-    </div>
-  `;
-}
-
-function renderStudyHubBody() {
-  const dict = t();
-  const dirAttr = uiDirAttr();
-  const body = document.getElementById("modal-body");
-  if (!body) return;
-
-  const tabs = [
-    ["bookmarks", `${dict.studyTabBookmarks} (${getBookmarks().length})`],
-    ["notes", `${dict.studyTabNotes} (${Object.keys(getAllNotes()).length})`],
-    ["learned", `${dict.studyTabLearned} (${getLearnedSet().size}/${state.flatTocList.length})`],
-    ["backup", dict.studyTabBackup],
-  ];
-
-  let contentHtml = "";
-  if (state.studyHubTab === "bookmarks") {
-    const bms = getBookmarks();
-    contentHtml = bms.length
-      ? bms
-          .map(
-            (b) => `
-          <a class="search-result-card" href="${esc(buildMaamarUrl(b.maamarId, { seg: b.segIndex, sub: b.subIndex }))}" data-study-jump="1">
-            <div class="search-result-meta" dir="rtl">${esc(b.titleHe || b.maamarId)} · ${isEn() ? `Seg. ${b.segIndex}` : intToGematria(b.segIndex)}</div>
-            ${b.snippetHe ? `<div class="search-result-snippet" dir="rtl">${esc(b.snippetHe)}</div>` : ""}
-          </a>`
-          )
-          .join("")
-      : `<p ${dirAttr} style="color:var(--ink-muted);">${isEn() ? "No bookmarks yet." : "אין סימניות שמורות עדיין."}</p>`;
-  } else if (state.studyHubTab === "notes") {
-    const notes = Object.values(getAllNotes()).sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""));
-    contentHtml = notes.length
-      ? notes
-          .map(
-            (n) => `
-          <a class="search-result-card" href="${esc(buildMaamarUrl(n.maamarId, { seg: n.segIndex }))}" data-study-jump="1">
-            <div class="search-result-meta" dir="rtl">${esc(n.titleHe || n.maamarId)} · ${isEn() ? `Seg. ${n.segIndex}` : intToGematria(n.segIndex)}</div>
-            <div class="search-result-snippet" dir="rtl">${esc(n.text)}</div>
-          </a>`
-          )
-          .join("")
-      : `<p ${dirAttr} style="color:var(--ink-muted);">${isEn() ? "No personal notes yet." : "אין הערות אישיות עדיין."}</p>`;
-  } else if (state.studyHubTab === "learned") {
-    const learned = getLearnedSet();
-    const pct = state.flatTocList.length ? Math.round((learned.size / state.flatTocList.length) * 100) : 0;
-    contentHtml = `
-      <div class="yesod-card" ${dirAttr} style="margin-bottom:0.85rem;">
-        <strong>${learned.size} / ${state.flatTocList.length} (${pct}%)</strong>
-      </div>
-      <div class="search-results-list">
-        ${Array.from(learned)
-          .map((id) => {
-            const e = state.tocById[id];
-            return e
-              ? `<a class="search-result-card" href="${esc(buildMaamarUrl(id))}" data-study-jump="1"><div class="search-result-meta" dir="rtl">✓ ${esc(e.header_he)}</div></a>`
-              : "";
-          })
-          .join("")}
-      </div>
-    `;
-  } else {
-    contentHtml = `
-      <div style="display:flex;flex-direction:column;gap:0.7rem;" ${dirAttr}>
-        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-          <button type="button" id="btn-export-study" class="subtle-btn">${esc(dict.exportJsonBtn)}</button>
-          <label class="subtle-btn" style="cursor:pointer;">
-            ${esc(dict.importJsonBtn)}
-            <input type="file" id="input-import-study" accept="application/json" style="display:none;" />
-          </label>
-        </div>
-        <button type="button" id="btn-cache-offline" class="kinyan-reveal-btn">${esc(dict.cacheOfflineBtn)}</button>
-        <div id="offline-cache-status" class="toc-meta-mini"></div>
-      </div>
-    `;
-  }
-
-  body.innerHTML = `
-    <div class="study-hub-tabs" role="tablist" ${dirAttr}>
-      ${tabs
-        .map(
-          ([key, lbl]) =>
-            `<button type="button" class="prefs-opt-btn${state.studyHubTab === key ? " active" : ""}" role="tab" aria-selected="${state.studyHubTab === key}" data-study-tab="${key}">${esc(lbl)}</button>`
-        )
-        .join("")}
-    </div>
-    <div class="search-results-list">${contentHtml}</div>
-  `;
-
-  body.querySelectorAll("[data-study-tab]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.studyHubTab = btn.dataset.studyTab;
-      renderStudyHubBody();
-    });
-  });
-
-  document.getElementById("btn-export-study")?.addEventListener("click", () => {
-    const blob = new Blob([exportStudyData()], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `shem-mishmuel-study-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(a.href);
-  });
-
-  document.getElementById("input-import-study")?.addEventListener("change", async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    try {
-      importStudyData(await file.text());
-      renderStudyHubBody();
-      renderToc();
-      if (state.currentMaamar) renderSeferSheet();
-      showToast("✓");
-    } catch {
-      showToast("Invalid JSON");
-    }
-  });
-
-  document.getElementById("btn-cache-offline")?.addEventListener("click", async () => {
-    const loaders = Object.values(DATA_MODULES);
-    let done = 0;
-    const total = loaders.length;
-    const setStatus = (msg) => {
-      const el = document.getElementById("offline-cache-status");
-      if (el) el.textContent = msg;
-    };
-    setStatus(dict.cacheOfflineProgress(0, total));
-    let idx = 0;
-    const worker = async () => {
-      while (idx < loaders.length) {
-        const load = loaders[idx++];
-        try {
-          await load();
-        } catch {
-          // ignore individual failures
-        }
-        done++;
-        if (done % 15 === 0 || done === total) {
-          setStatus(done >= total ? dict.cacheOfflineDone : dict.cacheOfflineProgress(done, total));
-        }
-      }
-    };
-    await Promise.all(Array.from({ length: 12 }, worker));
-    const loadedAssets = performance
-      .getEntriesByType("resource")
-      .map((e) => e.name)
-      .filter((u) => u.startsWith(`${window.location.origin}/assets/`));
-    await Promise.all(loadedAssets.map((u) => fetch(u).catch(() => {})));
-    setStatus(dict.cacheOfflineDone);
-  });
+  openModalShell("shortcuts", t().shortcutsModalTitle);
 }
 
 function openStudyHubModal() {
+  bumpStudyRevision();
   openModalShell("study", t().studyHubTitle);
-  renderStudyHubBody();
 }
 
 let pendingSelectionCapture = null;
@@ -7110,447 +6810,6 @@ function formatMistakeLocationSummary(loc = {}) {
   return viewNames[loc.view] || loc.view || (isEn() ? "Current Page" : "עמוד נוכחי");
 }
 
-function renderMistakeModalBody() {
-  const dict = t();
-  const dirAttr = uiDirAttr();
-  const heading = document.getElementById("modal-heading");
-  if (heading) {
-    heading.textContent = dict.mistakesModalTitle;
-    heading.setAttribute("dir", uiDir());
-  }
-  const body = document.getElementById("modal-body");
-  if (!body) return;
-
-  const allMistakes = getMistakes();
-  if (!state.mistakeDraft) {
-    state.mistakeDraft = {
-      editingId: null,
-      category: "nikud",
-      selectedText: "",
-      context: "",
-      location: buildCurrentMistakeLocation(),
-    };
-  }
-
-  const isEditing = Boolean(state.mistakeDraft.editingId);
-  const reportTabLabel = isEditing ? dict.mistakesTabEdit : dict.mistakesTabReport;
-  const tabs = [
-    ["report", reportTabLabel],
-    ["queue", `${dict.mistakesTabQueue} (${allMistakes.length})`],
-  ];
-
-  let contentHtml = "";
-  if (state.mistakeModalTab === "report") {
-    const draft = state.mistakeDraft;
-    const loc = draft.location || buildCurrentMistakeLocation();
-    const locSummary = formatMistakeLocationSummary(loc);
-    const targetBits = [loc.targetType, loc.containerType, loc.targetRef, loc.targetId].filter(Boolean);
-    if (loc.charStart !== null && loc.charStart !== undefined && loc.charEnd !== null && loc.charEnd !== undefined) {
-      targetBits.push(`offset ${loc.charStart}–${loc.charEnd}`);
-    }
-    if (
-      loc.rawCharStart !== null &&
-      loc.rawCharStart !== undefined &&
-      loc.rawCharEnd !== null &&
-      loc.rawCharEnd !== undefined
-    ) {
-      targetBits.push(`raw ${loc.rawCharStart}–${loc.rawCharEnd}`);
-    }
-    if (loc.occurrenceIndex && loc.occurrenceTotal) {
-      targetBits.push(`#${loc.occurrenceIndex}/${loc.occurrenceTotal}`);
-    }
-    const aroundLine =
-      loc.prefix || loc.suffix
-        ? `${loc.prefix ? `…${loc.prefix} ` : ""}[${draft.selectedText || "…"}]${loc.suffix ? ` ${loc.suffix}…` : ""}`
-        : "";
-    contentHtml = `
-      <form id="mistake-report-form" class="mistake-form" ${dirAttr}>
-        <div class="mistake-location-card" ${dirAttr}>
-          <div class="mistake-location-title">${esc(dict.mistakeLocationLabel)}</div>
-          <div class="mistake-location-summary" dir="rtl">${esc(locSummary)}</div>
-          ${
-            targetBits.length || loc.targetSnippet
-              ? `<div class="mistake-location-meta" ${dirAttr}>
-                   ${targetBits.map((b) => `<span class="chain-chip" dir="auto">${esc(b)}</span>`).join("")}
-                   ${loc.targetSnippet ? `<span class="chain-chip" dir="rtl">${esc(loc.targetSnippet)}</span>` : ""}
-                 </div>`
-              : ""
-          }
-          ${
-            aroundLine
-              ? `<div class="mistake-item-target" dir="rtl" style="margin-top:0.35rem;">${esc(aroundLine)}</div>`
-              : ""
-          }
-        </div>
-
-        <fieldset class="mistake-category-fieldset" ${dirAttr}>
-          <legend class="mistake-field-label">${esc(dict.mistakeCategoryLabel)}</legend>
-          <div class="mistake-category-grid">
-            ${MISTAKE_CATEGORIES.map((cat) => {
-              const checked = draft.category === cat.id;
-              const lbl = isEn() ? cat.labelEn : cat.labelHe;
-              return `
-                <label class="mistake-cat-pill${checked ? " active" : ""}">
-                  <input type="radio" class="sr-only" name="mistake-category" value="${esc(cat.id)}"${checked ? " checked" : ""} />
-                  <span>${esc(lbl)}</span>
-                </label>
-              `;
-            }).join("")}
-          </div>
-        </fieldset>
-
-        <div class="mistake-field-group" ${dirAttr}>
-          <label class="mistake-field-label" for="mistake-selected-input">${esc(dict.mistakeSelectedTextLabel)}</label>
-          <textarea id="mistake-selected-input" class="mistake-textarea" rows="2" dir="auto" placeholder="${esc(dict.mistakeSelectedTextPlaceholder)}">${esc(draft.selectedText || "")}</textarea>
-        </div>
-
-        <div class="mistake-field-group" ${dirAttr}>
-          <label class="mistake-field-label" for="mistake-context-input">${esc(dict.mistakeContextLabel)}</label>
-          <textarea id="mistake-context-input" class="mistake-textarea" rows="3" dir="auto" placeholder="${esc(dict.mistakeContextPlaceholder)}">${esc(draft.context || "")}</textarea>
-        </div>
-
-        <div class="mistake-form-actions" ${dirAttr}>
-          <button type="submit" class="kinyan-reveal-btn">${esc(isEditing ? dict.mistakeUpdateBtn : dict.mistakeSubmitBtn)}</button>
-          ${
-            isEditing
-              ? `<button type="button" id="btn-cancel-mistake-edit" class="subtle-btn">${esc(dict.cancelBtn)}</button>`
-              : ""
-          }
-        </div>
-      </form>
-    `;
-  } else {
-    const presentCats = new Set(allMistakes.map((m) => m.category));
-    if (state.mistakeFilterCategory !== "all" && !presentCats.has(state.mistakeFilterCategory)) {
-      state.mistakeFilterCategory = "all";
-    }
-    const visibleMistakes =
-      state.mistakeFilterCategory === "all"
-        ? allMistakes
-        : allMistakes.filter((m) => m.category === state.mistakeFilterCategory);
-
-    if (!allMistakes.length) {
-      contentHtml = `
-        <div class="mistake-empty-box" ${dirAttr}>
-          <p>${esc(dict.mistakeEmptyState)}</p>
-          <div class="mistake-export-bar" ${dirAttr}>
-            <button type="button" id="btn-mistake-start-report" class="kinyan-reveal-btn">${esc(dict.mistakesTabReport)}</button>
-            <label class="subtle-btn" style="cursor:pointer;">
-              ${esc(dict.mistakeImportJsonBtn)}
-              <input type="file" id="input-import-mistakes" accept="application/json" style="display:none;" />
-            </label>
-          </div>
-        </div>
-      `;
-    } else {
-      const catCounts = {};
-      for (const m of allMistakes) {
-        catCounts[m.category] = (catCounts[m.category] || 0) + 1;
-      }
-      contentHtml = `
-        <div class="mistake-export-bar" ${dirAttr}>
-          <button type="button" id="btn-copy-mistakes-prompt" class="kinyan-reveal-btn">${esc(dict.mistakeCopyPromptBtn(visibleMistakes.length))}</button>
-          <button type="button" id="btn-copy-mistakes-json" class="subtle-btn">${esc(dict.mistakeCopyJsonBtn)}</button>
-          <button type="button" id="btn-export-mistakes-json" class="subtle-btn">${esc(dict.mistakeExportJsonBtn)}</button>
-          <label class="subtle-btn" style="cursor:pointer;">
-            ${esc(dict.mistakeImportJsonBtn)}
-            <input type="file" id="input-import-mistakes" accept="application/json" style="display:none;" />
-          </label>
-          <button type="button" id="btn-clear-mistakes" class="subtle-btn mistake-danger-btn">${esc(dict.mistakeClearAllBtn)}</button>
-        </div>
-
-        ${
-          state.mistakeConfirmClear
-            ? `<div class="mistake-confirm-bar" ${dirAttr}>
-                 <span>${esc(dict.mistakeClearConfirmPrompt(allMistakes.length))}</span>
-                 <div class="mistake-confirm-actions">
-                   <button type="button" id="btn-confirm-clear-mistakes" class="subtle-btn mistake-danger-btn">${esc(dict.mistakeClearConfirmBtn)}</button>
-                   <button type="button" id="btn-cancel-clear-mistakes" class="subtle-btn">${esc(dict.cancelBtn)}</button>
-                 </div>
-               </div>`
-            : ""
-        }
-
-        ${
-          Object.keys(catCounts).length >= 2
-            ? `<div class="mistake-filter-row" ${dirAttr}>
-                 <button type="button" class="prefs-opt-btn${state.mistakeFilterCategory === "all" ? " active" : ""}" data-mistake-filter="all">${esc(dict.mistakeFilterAll)} (${allMistakes.length})</button>
-                 ${MISTAKE_CATEGORIES.filter((c) => catCounts[c.id])
-                   .map(
-                     (c) =>
-                       `<button type="button" class="prefs-opt-btn${state.mistakeFilterCategory === c.id ? " active" : ""}" data-mistake-filter="${esc(c.id)}">${esc(isEn() ? c.labelEn : c.labelHe)} (${catCounts[c.id]})</button>`
-                   )
-                   .join("")}
-               </div>`
-            : ""
-        }
-
-        <div class="mistake-items-list">
-          ${visibleMistakes
-            .map((item) => {
-              const catLabel = getMistakeCategoryLabel(item.category, state.uiLang);
-              const locSummary = formatMistakeLocationSummary(item.location);
-              const ts = (item.createdAt || "").slice(0, 16).replace("T", " ");
-              const itemLoc = item.location || {};
-              const metaParts = [itemLoc.targetRef, itemLoc.targetId].filter(Boolean);
-              if (
-                itemLoc.charStart !== null &&
-                itemLoc.charStart !== undefined &&
-                itemLoc.charEnd !== null &&
-                itemLoc.charEnd !== undefined
-              ) {
-                metaParts.push(`offset ${itemLoc.charStart}–${itemLoc.charEnd}`);
-              }
-              if (
-                itemLoc.rawCharStart !== null &&
-                itemLoc.rawCharStart !== undefined &&
-                itemLoc.rawCharEnd !== null &&
-                itemLoc.rawCharEnd !== undefined
-              ) {
-                metaParts.push(`raw ${itemLoc.rawCharStart}–${itemLoc.rawCharEnd}`);
-              }
-              if (itemLoc.occurrenceIndex && itemLoc.occurrenceTotal) {
-                metaParts.push(`#${itemLoc.occurrenceIndex}/${itemLoc.occurrenceTotal}`);
-              }
-              const targetMeta = metaParts.join(" · ");
-              return `
-                <article class="mistake-item-card" ${dirAttr}>
-                  <div class="mistake-item-header">
-                    <div class="mistake-item-badges">
-                      <span class="mistake-cat-badge">${esc(catLabel)}</span>
-                      ${ts ? `<span class="mistake-item-time" dir="ltr">${esc(ts)}</span>` : ""}
-                    </div>
-                    <div class="mistake-item-actions">
-                      <button type="button" class="seg-tool-btn" data-edit-mistake="${esc(item.id)}" aria-label="${esc(dict.mistakeEditBtn)}">${esc(dict.mistakeEditBtn)}</button>
-                      <button type="button" class="seg-tool-btn mistake-danger-btn" data-delete-mistake="${esc(item.id)}" aria-label="${esc(dict.deleteBtn)}">${esc(dict.deleteBtn)}</button>
-                    </div>
-                  </div>
-                  ${
-                    item.location?.urlPath
-                      ? `<a class="mistake-item-loc" href="${esc(item.location.urlPath)}" data-mistake-jump="1" dir="rtl">${esc(locSummary)}</a>`
-                      : `<div class="mistake-item-loc" dir="rtl">${esc(locSummary)}</div>`
-                  }
-                  ${targetMeta ? `<div class="mistake-item-target" dir="auto">${esc(targetMeta)}</div>` : ""}
-                  ${item.selectedText ? `<div class="mistake-item-quote" dir="rtl">“${esc(item.selectedText)}”</div>` : ""}
-                  ${item.context ? `<div class="mistake-item-context" dir="auto">${esc(item.context)}</div>` : ""}
-                </article>
-              `;
-            })
-            .join("")}
-        </div>
-      `;
-    }
-  }
-
-  body.innerHTML = `
-    <div class="study-hub-tabs" role="tablist" ${dirAttr}>
-      ${tabs
-        .map(
-          ([key, lbl]) =>
-            `<button type="button" class="prefs-opt-btn${state.mistakeModalTab === key ? " active" : ""}" role="tab" aria-selected="${state.mistakeModalTab === key}" data-mistake-tab="${key}">${esc(lbl)}</button>`
-        )
-        .join("")}
-    </div>
-    ${contentHtml}
-  `;
-
-  body.querySelectorAll("[data-mistake-tab]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.mistakeModalTab = btn.dataset.mistakeTab;
-      state.mistakeConfirmClear = false;
-      renderMistakeModalBody();
-    });
-  });
-
-  if (state.mistakeModalTab === "report") {
-    body.querySelectorAll('input[name="mistake-category"]').forEach((radio) => {
-      radio.addEventListener("change", () => {
-        if (!state.mistakeDraft) return;
-        state.mistakeDraft.category = radio.value;
-        body.querySelectorAll(".mistake-cat-pill").forEach((pill) => {
-          const inp = pill.querySelector('input[name="mistake-category"]');
-          pill.classList.toggle("active", Boolean(inp?.checked));
-        });
-      });
-    });
-
-    const selInput = document.getElementById("mistake-selected-input");
-    selInput?.addEventListener("input", () => {
-      if (state.mistakeDraft) state.mistakeDraft.selectedText = selInput.value;
-    });
-
-    const ctxInput = document.getElementById("mistake-context-input");
-    ctxInput?.addEventListener("input", () => {
-      if (state.mistakeDraft) state.mistakeDraft.context = ctxInput.value;
-    });
-    ctxInput?.addEventListener("keydown", (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
-        e.preventDefault();
-        document.getElementById("mistake-report-form")?.requestSubmit();
-      }
-    });
-
-    document.getElementById("mistake-report-form")?.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const draft = state.mistakeDraft || {};
-      const cat =
-        body.querySelector('input[name="mistake-category"]:checked')?.value ||
-        draft.category ||
-        "other";
-      const selectedText = selInput?.value ?? draft.selectedText ?? "";
-      const context = ctxInput?.value ?? draft.context ?? "";
-      if (draft.editingId) {
-        updateMistake(draft.editingId, { category: cat, selectedText, context });
-        showToast(t().mistakeUpdatedToast);
-      } else {
-        addMistake({
-          category: cat,
-          selectedText,
-          context,
-          location: draft.location || buildCurrentMistakeLocation(),
-        });
-        showToast(t().mistakeSavedToast(getMistakeCount()));
-      }
-      state.mistakeDraft = {
-        editingId: null,
-        category: "nikud",
-        selectedText: "",
-        context: "",
-        location: buildCurrentMistakeLocation(),
-      };
-      state.mistakeModalTab = "queue";
-      syncMistakeCountBadge();
-      if (state.currentMaamar) renderSeferSheet();
-      renderMistakeModalBody();
-    });
-
-    document.getElementById("btn-cancel-mistake-edit")?.addEventListener("click", () => {
-      state.mistakeDraft = {
-        editingId: null,
-        category: "nikud",
-        selectedText: "",
-        context: "",
-        location: buildCurrentMistakeLocation(),
-      };
-      state.mistakeModalTab = "queue";
-      renderMistakeModalBody();
-    });
-  } else {
-    document.getElementById("btn-mistake-start-report")?.addEventListener("click", () => {
-      state.mistakeModalTab = "report";
-      renderMistakeModalBody();
-    });
-
-    body.querySelectorAll("[data-mistake-filter]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.mistakeFilterCategory = btn.dataset.mistakeFilter;
-        renderMistakeModalBody();
-      });
-    });
-
-    document.getElementById("btn-copy-mistakes-prompt")?.addEventListener("click", () => {
-      const items =
-        state.mistakeFilterCategory === "all"
-          ? getMistakes()
-          : getMistakes().filter((m) => m.category === state.mistakeFilterCategory);
-      const text = formatMistakesForPrompt(items);
-      if (!navigator.clipboard?.writeText) {
-        showToast(t().mistakeCopyErrorToast);
-        return;
-      }
-      navigator.clipboard
-        .writeText(text)
-        .then(() => showToast(t().mistakeCopiedPromptToast(items.length)))
-        .catch(() => showToast(t().mistakeCopyErrorToast));
-    });
-
-    document.getElementById("btn-copy-mistakes-json")?.addEventListener("click", () => {
-      const items =
-        state.mistakeFilterCategory === "all"
-          ? getMistakes()
-          : getMistakes().filter((m) => m.category === state.mistakeFilterCategory);
-      const text = exportMistakesJson(items);
-      if (!navigator.clipboard?.writeText) {
-        showToast(t().mistakeCopyErrorToast);
-        return;
-      }
-      navigator.clipboard
-        .writeText(text)
-        .then(() => showToast(t().mistakeCopiedJsonToast))
-        .catch(() => showToast(t().mistakeCopyErrorToast));
-    });
-
-    document.getElementById("btn-export-mistakes-json")?.addEventListener("click", () => {
-      const items = getMistakes();
-      const blob = new Blob([exportMistakesJson(items)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `shem-mishmuel-mistakes-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(a.href);
-    });
-
-    document.getElementById("input-import-mistakes")?.addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        const res = importMistakesJson(await file.text(), { merge: true });
-        syncMistakeCountBadge();
-        if (state.currentMaamar) renderSeferSheet();
-        renderMistakeModalBody();
-        showToast(t().mistakeImportedToast(res.imported));
-      } catch {
-        showToast("Invalid JSON");
-      }
-    });
-
-    document.getElementById("btn-clear-mistakes")?.addEventListener("click", () => {
-      state.mistakeConfirmClear = true;
-      renderMistakeModalBody();
-    });
-
-    document.getElementById("btn-cancel-clear-mistakes")?.addEventListener("click", () => {
-      state.mistakeConfirmClear = false;
-      renderMistakeModalBody();
-    });
-
-    document.getElementById("btn-confirm-clear-mistakes")?.addEventListener("click", () => {
-      clearMistakes();
-      state.mistakeConfirmClear = false;
-      syncMistakeCountBadge();
-      if (state.currentMaamar) renderSeferSheet();
-      renderMistakeModalBody();
-      showToast(t().mistakeClearedToast);
-    });
-
-    body.querySelectorAll("[data-edit-mistake]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const item = getMistakes().find((m) => m.id === btn.dataset.editMistake);
-        if (!item) return;
-        state.mistakeDraft = {
-          editingId: item.id,
-          category: item.category,
-          selectedText: item.selectedText || "",
-          context: item.context || "",
-          location: item.location || buildCurrentMistakeLocation(),
-        };
-        state.mistakeModalTab = "report";
-        renderMistakeModalBody();
-      });
-    });
-
-    body.querySelectorAll("[data-delete-mistake]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        removeMistake(btn.dataset.deleteMistake);
-        syncMistakeCountBadge();
-        if (state.currentMaamar) renderSeferSheet();
-        renderMistakeModalBody();
-        showToast(t().mistakeDeletedToast);
-      });
-    });
-  }
-}
-
 function openMistakeModal({ tab, category, selectedText, context, location, editingId } = {}) {
   document.getElementById("selection-toolbar")?.classList.add("hidden");
   document.getElementById("preview-popover")?.classList.add("hidden");
@@ -7578,106 +6837,13 @@ function openMistakeModal({ tab, category, selectedText, context, location, edit
         location: buildCurrentMistakeLocation(location || drawerDefaults?.location || {}),
       };
 
+  bumpMistakeRevision();
+  patchAppBridgeSnapshot({
+    mistakeModalTab: state.mistakeModalTab,
+    mistakeConfirmClear: state.mistakeConfirmClear,
+    mistakeDraft: state.mistakeDraft,
+  });
   openModalShell("mistakes", t().mistakesModalTitle);
-  renderMistakeModalBody();
-}
-
-function renderDisplayPrefsPopover() {
-  const pop = document.getElementById("display-prefs-popover");
-  if (!pop) return;
-  const dict = t();
-  const dirAttr = uiDirAttr();
-  const curTheme = document.documentElement.getAttribute("data-theme") || "light";
-
-  pop.innerHTML = `
-    <div ${dirAttr}>
-      <div class="prefs-group-label">${esc(dict.prefsThemeLabel)}</div>
-      <div class="prefs-segmented">
-        <button type="button" class="prefs-opt-btn${curTheme === "light" ? " active" : ""}" aria-pressed="${curTheme === "light"}" data-pref-theme="light">${esc(dict.prefsThemeLight)}</button>
-        <button type="button" class="prefs-opt-btn${curTheme === "sepia" ? " active" : ""}" aria-pressed="${curTheme === "sepia"}" data-pref-theme="sepia">${esc(dict.prefsThemeSepia)}</button>
-        <button type="button" class="prefs-opt-btn${curTheme === "dark" ? " active" : ""}" aria-pressed="${curTheme === "dark"}" data-pref-theme="dark">${esc(dict.prefsThemeDark)}</button>
-      </div>
-    </div>
-    <div ${dirAttr}>
-      <div class="prefs-group-label">${esc(dict.prefsFontLabel)}</div>
-      <div class="prefs-segmented">
-        <button type="button" class="prefs-opt-btn${state.fontFamily === "sbl" ? " active" : ""}" aria-pressed="${state.fontFamily === "sbl"}" data-pref-font="sbl">SBL Hebrew</button>
-        <button type="button" class="prefs-opt-btn${state.fontFamily === "david" ? " active" : ""}" aria-pressed="${state.fontFamily === "david"}" data-pref-font="david">David Libre</button>
-        <button type="button" class="prefs-opt-btn${state.fontFamily === "frank" ? " active" : ""}" aria-pressed="${state.fontFamily === "frank"}" data-pref-font="frank">Frank Ruhl</button>
-      </div>
-    </div>
-    <div ${dirAttr}>
-      <div class="prefs-group-label">${esc(dict.prefsDensityLabel)}</div>
-      <div class="prefs-segmented">
-        <button type="button" class="prefs-opt-btn${state.density === "compact" ? " active" : ""}" aria-pressed="${state.density === "compact"}" data-pref-density="compact">${esc(dict.prefsDensityCompact)}</button>
-        <button type="button" class="prefs-opt-btn${state.density === "standard" ? " active" : ""}" aria-pressed="${state.density === "standard"}" data-pref-density="standard">${esc(dict.prefsDensityStandard)}</button>
-        <button type="button" class="prefs-opt-btn${state.density === "spacious" ? " active" : ""}" aria-pressed="${state.density === "spacious"}" data-pref-density="spacious">${esc(dict.prefsDensitySpacious)}</button>
-      </div>
-    </div>
-    <label class="prefs-toggle-row" ${dirAttr}>
-      <span>${esc(dict.prefsInlineRt)}</span>
-      <input type="checkbox" id="pref-inline-rt" ${state.inlineRt ? "checked" : ""} />
-    </label>
-    <label class="prefs-toggle-row" ${dirAttr}>
-      <span>${esc(dict.prefsInlineTypos)}</span>
-      <input type="checkbox" id="pref-inline-typos" ${state.inlineTypos ? "checked" : ""} />
-    </label>
-    <label class="prefs-toggle-row" ${dirAttr}>
-      <span>${esc(dict.prefsQuietMarkup)}</span>
-      <input type="checkbox" id="pref-quiet-markup" ${state.quietMarkup ? "checked" : ""} />
-    </label>
-  `;
-
-  pop.querySelectorAll("[data-pref-theme]").forEach((b) =>
-    b.addEventListener("click", () => {
-      const nextTheme = b.dataset.prefTheme;
-      applyTheme(nextTheme, true);
-      pop.querySelectorAll("[data-pref-theme]").forEach((el) => {
-        const isAct = el.dataset.prefTheme === nextTheme;
-        el.classList.toggle("active", isAct);
-        el.setAttribute("aria-pressed", String(isAct));
-      });
-    })
-  );
-  pop.querySelectorAll("[data-pref-font]").forEach((b) =>
-    b.addEventListener("click", () => {
-      state.fontFamily = b.dataset.prefFont;
-      try { localStorage.setItem("sm_font_family", state.fontFamily); } catch {}
-      applyDisplayPrefs();
-      pop.querySelectorAll("[data-pref-font]").forEach((el) => {
-        const isAct = el.dataset.prefFont === state.fontFamily;
-        el.classList.toggle("active", isAct);
-        el.setAttribute("aria-pressed", String(isAct));
-      });
-    })
-  );
-  pop.querySelectorAll("[data-pref-density]").forEach((b) =>
-    b.addEventListener("click", () => {
-      state.density = b.dataset.prefDensity;
-      try { localStorage.setItem("sm_density", state.density); } catch {}
-      applyDisplayPrefs();
-      pop.querySelectorAll("[data-pref-density]").forEach((el) => {
-        const isAct = el.dataset.prefDensity === state.density;
-        el.classList.toggle("active", isAct);
-        el.setAttribute("aria-pressed", String(isAct));
-      });
-    })
-  );
-  document.getElementById("pref-inline-rt")?.addEventListener("change", (e) => {
-    state.inlineRt = Boolean(e.target.checked);
-    try { localStorage.setItem("sm_inline_rt", String(state.inlineRt)); } catch {}
-    applyDisplayPrefs();
-  });
-  document.getElementById("pref-inline-typos")?.addEventListener("change", (e) => {
-    state.inlineTypos = Boolean(e.target.checked);
-    try { localStorage.setItem("sm_inline_typos", String(state.inlineTypos)); } catch {}
-    applyDisplayPrefs();
-  });
-  document.getElementById("pref-quiet-markup")?.addEventListener("change", (e) => {
-    state.quietMarkup = Boolean(e.target.checked);
-    try { localStorage.setItem("sm_quiet_markup", String(state.quietMarkup)); } catch {}
-    applyDisplayPrefs();
-  });
 }
 
 function copyTextWithAttribution(rawText, segIndex) {
@@ -7890,7 +7056,6 @@ function bindGlobalEvents() {
     if (!pop) return;
     const isHidden = pop.classList.contains("hidden");
     if (isHidden) {
-      renderDisplayPrefsPopover();
       pop.classList.remove("hidden");
       btn?.setAttribute("aria-expanded", "true");
     } else {
@@ -7924,6 +7089,7 @@ function bindGlobalEvents() {
     }
     if (e.target.closest?.("#btn-toggle-learned") && state.currentMaamarId) {
       toggleMaamarLearned(state.currentMaamarId);
+      bumpStudyRevision();
       renderMiniOutline();
       renderToc();
     }
@@ -8291,6 +7457,7 @@ function bindGlobalEvents() {
           titleHe: state.currentMaamar.title?.header_he || "",
           snippetHe: stripNikudStr(seg?.source_raw || ""),
         });
+        bumpStudyRevision();
         renderSeferSheet();
         renderToc();
         showToast(added ? t().bookmarkAddedToast : t().bookmarkRemovedToast);
@@ -8313,6 +7480,7 @@ function bindGlobalEvents() {
         const sIdx = Number(saveNoteBtn.dataset.saveNoteSeg);
         const ta = sheetEl.querySelector(`[data-note-input-seg="${sIdx}"]`);
         saveSegmentNote(state.currentMaamar.maamar_id, sIdx, ta?.value || "", state.currentMaamar.title?.header_he || "");
+        bumpStudyRevision();
         state.openNoteSegs.delete(`${state.currentMaamar.maamar_id}:${sIdx}`);
         renderSeferSheet();
         showToast(t().noteSavedToast);
@@ -8323,6 +7491,7 @@ function bindGlobalEvents() {
       if (delNoteBtn && state.currentMaamar) {
         const sIdx = Number(delNoteBtn.dataset.deleteNoteSeg);
         saveSegmentNote(state.currentMaamar.maamar_id, sIdx, "", "");
+        bumpStudyRevision();
         state.openNoteSegs.delete(`${state.currentMaamar.maamar_id}:${sIdx}`);
         renderSeferSheet();
         return;
@@ -8397,6 +7566,7 @@ function bindGlobalEvents() {
       if (delHlBtn && state.currentMaamar) {
         const sIdx = Number(delHlBtn.dataset.delHighlightSeg);
         removeSegmentHighlight(state.currentMaamar.maamar_id, sIdx, delHlBtn.dataset.highlightText || "");
+        bumpStudyRevision();
         renderSeferSheet();
         return;
       }
@@ -8532,6 +7702,7 @@ function bindGlobalEvents() {
       });
       document.getElementById("sel-add-hl")?.addEventListener("click", () => {
         addSegmentHighlight(state.currentMaamar.maamar_id, sIdx, text);
+        bumpStudyRevision();
         selToolbar.classList.add("hidden");
         renderSeferSheet();
         showToast(dict.highlightAddedToast);
