@@ -538,6 +538,50 @@ class TestStaticCodebaseGuards(unittest.TestCase):
 
         self.assertEqual(bad, [], msg=f"Premature ExitStack/SQLite close before use: {bad}")
 
+    def test_no_duplicate_smlib_helper_defs_outside_smlib(self) -> None:
+        forbidden = {"strip_nikud", "http_get_json", "http_post_json", "safe_slug", "_effective_learning_path"}
+        smlib_dir = Path("scripts") / "smlib"
+        bad: list[str] = []
+        for p in self._active_py_files():
+            rel = p.relative_to(ROOT)
+            if rel.parts[:2] == smlib_dir.parts:
+                continue
+            src = p.read_text(encoding="utf-8")
+            try:
+                tree = ast.parse(src, filename=str(p))
+            except SyntaxError:
+                tree = compile(src, str(p), "exec", flags=ast.PyCF_ONLY_AST | ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+            for node in ast.walk(tree):
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name in forbidden:
+                    bad.append(f"{rel}:{node.lineno} defines {node.name}() (use smlib instead)")
+        self.assertEqual(bad, [], msg=f"Duplicate local helpers outside scripts/smlib/: {bad}")
+
+    def test_no_raw_divine_name_replace_outside_smlib(self) -> None:
+        smlib_norm = Path("scripts") / "smlib" / "hebrew_norm.py"
+        bad: list[str] = []
+        for p in self._active_py_files():
+            rel = p.relative_to(ROOT)
+            if rel == smlib_norm or rel.parts[:2] == ("scripts", "smlib"):
+                continue
+            src = p.read_text(encoding="utf-8")
+            try:
+                tree = ast.parse(src, filename=str(p))
+            except SyntaxError:
+                tree = compile(src, str(p), "exec", flags=ast.PyCF_ONLY_AST | ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+            for node in ast.walk(tree):
+                if (
+                    isinstance(node, ast.Call)
+                    and isinstance(node.func, ast.Attribute)
+                    and node.func.attr == "replace"
+                    and len(node.args) >= 2
+                    and isinstance(node.args[0], ast.Constant)
+                    and isinstance(node.args[1], ast.Constant)
+                    and node.args[0].value in ("ה'", "ה׳")
+                    and node.args[1].value == "יהוה"
+                ):
+                    bad.append(f"{rel}:{node.lineno}")
+        self.assertEqual(bad, [], msg=f"Use smlib.hebrew_norm.expand_divine_name instead of raw .replace: {bad}")
+
 
 if __name__ == "__main__":
     unittest.main()
