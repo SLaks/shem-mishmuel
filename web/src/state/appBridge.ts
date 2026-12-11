@@ -6,13 +6,16 @@
 
 import { useSyncExternalStore } from "react";
 import type { MistakeCategoryId, MistakeLocation } from "../../mistake-store.js";
+import type { LastRead } from "../../study-store.js";
 import type {
   ActiveView,
   AuditEntry,
   Citation,
   CollectiveMotif,
+  CollectiveMotifsDocument,
   Density,
   FontFamily,
+  GraphDocument,
   Maamar,
   Manifest,
   MistakeModalTab,
@@ -80,6 +83,8 @@ export interface AppBridgeSnapshot {
   readonly topics: TopicsDocument | null;
   readonly sources: SourcesDocument | null;
   readonly themes: ThemesDocument | null;
+  readonly graph: GraphDocument | null;
+  readonly collectiveMotifs: CollectiveMotifsDocument | null;
   readonly flatTocList: readonly TocEntry[];
   readonly tocById: Readonly<Record<string, TocEntry>>;
   readonly maamarCache: Readonly<Record<string, Maamar>>;
@@ -96,6 +101,7 @@ export interface AppBridgeSnapshot {
   readonly highlightedKushyaId: string | null;
   readonly kinyanRevealed: ReadonlySet<string>;
   readonly returnTrail: readonly ReturnTrailEntry[];
+  readonly continueReading: LastRead | null;
 
   readonly activeDrawerCit: Citation | null;
   readonly activeDrawerAnchorIdx: number | null;
@@ -115,6 +121,16 @@ export interface AppBridgeSnapshot {
   readonly mistakeDraft: MistakeDraft | null;
   readonly mistakeConfirmClear: boolean;
   readonly isDisplayPrefsOpen: boolean;
+  readonly isMobileControlsOpen: boolean;
+  readonly isMobileTocOpen: boolean;
+  readonly mainTabHrefs: {
+    readonly reader: string;
+    readonly topics: string;
+    readonly sources: string;
+    readonly themes: string;
+  };
+  readonly provenanceHref: string;
+  readonly collapsedTocGroups: ReadonlySet<string>;
 
   readonly topicSubtab: TopicSubtab;
   readonly topicQuery: string;
@@ -141,12 +157,17 @@ export interface AppBridgeActions {
       readonly seg?: number | null;
       readonly sub?: number | null;
       readonly citation?: number | string | null;
+      readonly kushya?: string | null;
       readonly parallel?: string | null;
       readonly selfRef?: string | null;
       readonly audit?: string | null;
       readonly footnote?: string | null;
     },
   ) => string;
+  readonly buildTocAxisUrl: (axis: TocAxis) => string;
+  readonly buildTopicsUrl: (subtab: TopicSubtab, q: string) => string;
+  readonly buildSourcesUrl: (corpus: string, q: string) => string;
+  readonly buildThemesUrl: (themeId?: string | null) => string;
   readonly buildAuditUrl: (auditId: string) => string;
   readonly findChainTargetHref: (node: { readonly citation_id?: string }) => string | null;
   readonly openMistakeModal: (opts?: {
@@ -168,6 +189,27 @@ export interface AppBridgeActions {
   readonly setDensity: (density: Density) => void;
   readonly setInlinePref: (pref: "inlineRt" | "inlineTypos" | "quietMarkup", enabled: boolean) => void;
   readonly closeDisplayPrefs: () => void;
+  readonly setUiLanguage: (lang: UiLang) => void;
+  readonly toggleNikud: () => void;
+  readonly togglePunct: () => void;
+  readonly stepFontScale: (delta: number) => void;
+  readonly cycleTheme: () => void;
+  readonly toggleDisplayPrefs: () => void;
+  readonly toggleMobileControls: () => void;
+  readonly closeMobileControls: (opts?: { readonly restoreFocus?: boolean }) => void;
+  readonly toggleMobileToc: () => void;
+  readonly closeMobileToc: (opts?: { readonly restoreFocus?: boolean }) => void;
+  readonly openSearchModal: () => void;
+  readonly openStudyHubModal: () => void;
+  readonly openMistakeReportFromTopbar: () => void;
+  readonly setTocAxis: (axis: TocAxis) => void;
+  readonly setTocQuery: (query: string, immediate?: boolean) => void;
+  readonly toggleTocGroupCollapse: (key: string) => void;
+  readonly setTopicQuery: (query: string, immediate?: boolean) => void;
+  readonly setSourceQuery: (query: string, immediate?: boolean) => void;
+  readonly ensureGraphAndAllMaamarimForTopics: () => Promise<void>;
+  readonly ensureGraphForTopics: () => Promise<void>;
+  readonly ensureCollectiveMotifsForTopics: () => Promise<void>;
   readonly loadDataModule: (relPath: string) => Promise<unknown>;
   readonly getAllDataModuleLoaders: () => readonly (() => Promise<unknown>)[];
   readonly cacheMaamar: (maamarId: string, maamar: Maamar) => void;
@@ -197,6 +239,8 @@ const DEFAULT_SNAPSHOT: AppBridgeSnapshot = {
   topics: null,
   sources: null,
   themes: null,
+  graph: null,
+  collectiveMotifs: null,
   flatTocList: [],
   tocById: {},
   maamarCache: {},
@@ -213,6 +257,7 @@ const DEFAULT_SNAPSHOT: AppBridgeSnapshot = {
   highlightedKushyaId: null,
   kinyanRevealed: new Set(),
   returnTrail: [],
+  continueReading: null,
 
   activeDrawerCit: null,
   activeDrawerAnchorIdx: null,
@@ -232,6 +277,16 @@ const DEFAULT_SNAPSHOT: AppBridgeSnapshot = {
   mistakeDraft: null,
   mistakeConfirmClear: false,
   isDisplayPrefsOpen: false,
+  isMobileControlsOpen: false,
+  isMobileTocOpen: false,
+  mainTabHrefs: {
+    reader: "/",
+    topics: "/topics",
+    sources: "/sources",
+    themes: "/themes",
+  },
+  provenanceHref: "/?modal=provenance",
+  collapsedTocGroups: new Set(),
 
   topicSubtab: "concepts",
   topicQuery: "",

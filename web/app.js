@@ -50,7 +50,7 @@ import {
   patchAppBridgeSnapshot,
   registerAppBridgeActions,
 } from "./src/state/appBridge.ts";
-import { mountReactIslands } from "./src/islands/commit4Mount.tsx";
+import { mountReactIslands } from "./src/islands/commit5Mount.tsx";
 import {
   getMistakeCount,
   getSegmentMistakeCount,
@@ -160,6 +160,9 @@ const state = {
   quietMarkup: savedBoolPref("sm_quiet_markup", false),
   focusMode: savedBoolPref("sm_focus_mode", false),
   isDrawerDocked: savedBoolPref("sm_drawer_docked", false),
+  isMobileControlsOpen: false,
+  isMobileTocOpen: false,
+  isDisplayPrefsOpen: false,
   currentMaamarId: null,
   currentMaamar: null,
   currentSegIndex: null,
@@ -1783,21 +1786,6 @@ function applyTheme(theme, persist = false) {
   if (metaTheme) {
     metaTheme.setAttribute("content", THEME_COLORS[normalized] || THEME_COLORS.light);
   }
-  const dict = t();
-  const iconEl = document.getElementById("theme-toggle-icon");
-  const labelEl = document.getElementById("theme-toggle-label");
-  if (iconEl) {
-    iconEl.textContent = normalized === "dark" ? "☀" : normalized === "sepia" ? "◐" : "☾";
-  }
-  if (labelEl) {
-    labelEl.textContent =
-      normalized === "dark" ? dict.themeLightShort : normalized === "sepia" ? dict.themeSepiaShort : dict.themeDarkShort;
-    labelEl.setAttribute("dir", uiDir());
-  }
-  if (!iconEl && !labelEl) {
-    const btn = document.getElementById("btn-theme-toggle");
-    if (btn) btn.textContent = normalized === "dark" ? "☀" : normalized === "sepia" ? "◐" : "☾";
-  }
   if (persist) {
     try {
       localStorage.setItem("sm_theme", normalized);
@@ -1806,6 +1794,78 @@ function applyTheme(theme, persist = false) {
     }
   }
   patchAppBridgeSnapshot({ theme: normalized });
+}
+
+function cycleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme");
+  const next = cur === "light" ? "sepia" : cur === "sepia" ? "dark" : "light";
+  applyTheme(next, true);
+}
+
+function toggleNikud() {
+  state.showNikud = !state.showNikud;
+  try {
+    localStorage.setItem("sm_show_nikud", String(state.showNikud));
+  } catch {
+    // ignore storage errors
+  }
+  patchAppBridgeSnapshot({ showNikud: state.showNikud });
+  if (state.currentMaamar) renderSeferSheet();
+}
+
+function togglePunct() {
+  state.showPunct = !state.showPunct;
+  try {
+    localStorage.setItem("sm_show_punct", String(state.showPunct));
+  } catch {
+    // ignore storage errors
+  }
+  patchAppBridgeSnapshot({ showPunct: state.showPunct });
+  if (state.currentMaamar) renderSeferSheet();
+}
+
+function stepFontScale(delta) {
+  state.fontScale = Math.max(0.82, Math.min(1.35, +(state.fontScale + delta).toFixed(2)));
+  document.documentElement.style.setProperty("--scale", state.fontScale);
+  try {
+    localStorage.setItem("sm_font_scale", String(state.fontScale));
+  } catch {
+    // ignore storage errors
+  }
+  patchAppBridgeSnapshot({ fontScale: state.fontScale });
+}
+
+function closeDisplayPrefs() {
+  document.getElementById("display-prefs-popover")?.classList.add("hidden");
+  state.isDisplayPrefsOpen = false;
+  patchAppBridgeSnapshot({ isDisplayPrefsOpen: false });
+}
+
+function toggleDisplayPrefs() {
+  const pop = document.getElementById("display-prefs-popover");
+  if (!pop) return;
+  const willOpen = pop.classList.contains("hidden");
+  pop.classList.toggle("hidden", !willOpen);
+  state.isDisplayPrefsOpen = willOpen;
+  patchAppBridgeSnapshot({ isDisplayPrefsOpen: willOpen });
+}
+
+function scheduleSearchUrlSync() {
+  clearTimeout(searchNavTimer);
+  searchNavTimer = setTimeout(() => {
+    router.navigate(getCurrentStateRoute(), {
+      replace: true,
+      info: { source: "search-input", preserveFocus: true },
+    });
+  }, 150);
+}
+
+function flushSearchUrlSync() {
+  clearTimeout(searchNavTimer);
+  router.navigate(getCurrentStateRoute(), {
+    replace: true,
+    info: { source: "search-input", preserveFocus: true },
+  });
 }
 
 let activePopoverTrigger = null;
@@ -2144,26 +2204,17 @@ function syncMobileTocA11y() {
 
 function openMobileControls() {
   closeMobileToc();
-  const panel = document.getElementById("toolbar-actions");
-  const btn = document.getElementById("btn-mobile-controls");
-  if (panel) panel.classList.add("mobile-open");
-  if (btn) {
-    btn.classList.add("active");
-    btn.setAttribute("aria-expanded", "true");
-  }
+  state.isMobileControlsOpen = true;
+  patchAppBridgeSnapshot({ isMobileControlsOpen: true });
 }
 
 function closeMobileControls({ restoreFocus = false } = {}) {
-  const panel = document.getElementById("toolbar-actions");
   const btn = document.getElementById("btn-mobile-controls");
-  const wasOpen = Boolean(panel?.classList.contains("mobile-open"));
-  if (panel) panel.classList.remove("mobile-open");
-  if (btn) {
-    btn.classList.remove("active");
-    btn.setAttribute("aria-expanded", "false");
-    if (restoreFocus && wasOpen && btn.offsetParent !== null) {
-      btn.focus();
-    }
+  const wasOpen = Boolean(state.isMobileControlsOpen);
+  state.isMobileControlsOpen = false;
+  patchAppBridgeSnapshot({ isMobileControlsOpen: false });
+  if (restoreFocus && wasOpen && btn && btn.offsetParent !== null) {
+    btn.focus();
   }
 }
 
@@ -2171,27 +2222,11 @@ function openMobileToc({ focusTarget = "close" } = {}) {
   closeMobileControls();
   const sidebar = document.getElementById("toc-sidebar");
   const backdrop = document.getElementById("toc-backdrop");
-  const btn = document.getElementById("btn-mobile-toc");
-
-  document.querySelectorAll(".axis-tab").forEach((b) => {
-    const active = b.dataset.axis === state.tocAxis;
-    b.classList.toggle("active", active);
-    if (active) b.setAttribute("aria-current", "true");
-    else b.removeAttribute("aria-current");
-  });
-  const tocSearchEl = document.getElementById("toc-search");
-  if (tocSearchEl && tocSearchEl.value !== state.tocQuery && document.activeElement !== tocSearchEl) {
-    tocSearchEl.value = state.tocQuery;
-  }
-  if (state.toc && !document.getElementById("toc-tree")?.children.length) {
-    renderToc();
-  } else {
-    syncTocStickyOffsets();
-  }
+  state.isMobileTocOpen = true;
+  patchAppBridgeSnapshot({ isMobileTocOpen: true });
 
   if (sidebar) sidebar.classList.add("open");
   if (backdrop) backdrop.classList.remove("hidden");
-  if (btn) btn.setAttribute("aria-expanded", "true");
   syncMobileTocA11y();
   syncBodyScrollLock();
 
@@ -2208,38 +2243,15 @@ function closeMobileToc({ restoreFocus = false } = {}) {
   const backdrop = document.getElementById("toc-backdrop");
   const btn = document.getElementById("btn-mobile-toc");
   const wasOpen = Boolean(sidebar?.classList.contains("open"));
+  state.isMobileTocOpen = false;
+  patchAppBridgeSnapshot({ isMobileTocOpen: false });
   if (sidebar) sidebar.classList.remove("open");
   if (backdrop) backdrop.classList.add("hidden");
-  if (btn) btn.setAttribute("aria-expanded", "false");
   syncMobileTocA11y();
   syncBodyScrollLock();
   if (restoreFocus && wasOpen && btn && btn.offsetParent !== null) {
     btn.focus();
   }
-}
-
-/* ==========================================================================
-   STATIC DOM LOCALIZATION & EXPLICIT `dir="ltr"` / `dir="rtl"` BINDING
-   ========================================================================== */
-
-function updateTrustPillText() {
-  const pill = document.getElementById("trust-pill-text");
-  const btn = document.getElementById("btn-audit-modal");
-  if (!pill) return;
-  const dir = uiDir();
-  pill.setAttribute("dir", dir);
-  if (btn) btn.setAttribute("dir", dir);
-
-  if (!state.manifest) {
-    pill.textContent = t().trustDefault;
-    return;
-  }
-  const vs = state.manifest.verification_summary;
-  const totalVerifiedLinks =
-    (vs.citations_verified_deterministic || 0) +
-    (vs.citations_verified_blind_agent || 0) +
-    (vs.parallels_verified_blind_agent || 0);
-  pill.textContent = t().trustSummary(vs.total_maamarim, totalVerifiedLinks);
 }
 
 function applyStaticUiLanguage() {
@@ -2248,28 +2260,10 @@ function applyStaticUiLanguage() {
   document.title = dict.pageTitle;
   document.documentElement.setAttribute("data-ui-lang", state.uiLang);
 
-  document.querySelectorAll(".lang-btn").forEach((btn) => {
-    const active = btn.dataset.lang === state.uiLang;
-    btn.classList.toggle("active", active);
-    btn.setAttribute("aria-pressed", String(active));
-  });
-
-  // Set explicit `dir="ltr"` (when English) or `dir="rtl"` (when Hebrew) on all static UI chrome containers
+  // Explicit `dir` binding on reader/drawer/modal static shells (until Commit 6 takeover)
   const chromeSelectors = [
-    "#brand-home",
-    ".brand-titles",
-    ".main-tabs",
-    ".main-tab",
-    "#toolbar-actions",
-    ".font-controls",
-    ".toc-mobile-bar",
-    ".toc-header",
-    ".toc-axis-tabs",
     ".study-controls-bar",
     ".mode-segmented",
-    ".index-hero",
-    ".index-subtabs",
-    "#source-corpus-pills",
     ".drawer-header",
     "#drawer-title",
     ".modal-header",
@@ -2278,55 +2272,42 @@ function applyStaticUiLanguage() {
     el.setAttribute("dir", dir);
   });
 
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
-    const key = el.dataset.i18n;
-    if (typeof dict[key] === "string") {
-      el.textContent = dict[key];
-      el.setAttribute("dir", dir);
-    }
-  });
-
-  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-    const key = el.dataset.i18nPlaceholder;
-    if (typeof dict[key] === "string") {
-      el.setAttribute("placeholder", dict[key]);
-      el.setAttribute("dir", dir);
-    }
-  });
-
-  document.querySelectorAll("[data-i18n-title]").forEach((el) => {
-    const key = el.dataset.i18nTitle;
-    if (typeof dict[key] === "string") {
-      el.setAttribute("title", dict[key]);
-      if (!el.classList.contains("lang-btn") && el.id !== "lang-switcher") {
+  const scopeSelectors = ["#view-reader", "#source-drawer", "#modal-card", "#display-prefs-popover"];
+  for (const scope of scopeSelectors) {
+    const rootEl = document.querySelector(scope);
+    if (!rootEl) continue;
+    rootEl.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.dataset.i18n;
+      if (typeof dict[key] === "string") {
+        el.textContent = dict[key];
         el.setAttribute("dir", dir);
       }
-    }
-  });
-
-  document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
-    const key = el.dataset.i18nAria;
-    if (typeof dict[key] === "string") {
-      el.setAttribute("aria-label", dict[key]);
-      if (!el.classList.contains("lang-btn") && el.id !== "lang-switcher") {
+    });
+    rootEl.querySelectorAll("[data-i18n-title]").forEach((el) => {
+      const key = el.dataset.i18nTitle;
+      if (typeof dict[key] === "string") {
+        el.setAttribute("title", dict[key]);
         el.setAttribute("dir", dir);
       }
-    }
-  });
-
-  const nikudBtn = document.getElementById("btn-toggle-nikud");
-  const punctBtn = document.getElementById("btn-toggle-punct");
-  if (nikudBtn) {
-    nikudBtn.classList.toggle("active", state.showNikud);
-    nikudBtn.setAttribute("aria-pressed", String(state.showNikud));
+    });
+    rootEl.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+      const key = el.dataset.i18nAria;
+      if (typeof dict[key] === "string") {
+        el.setAttribute("aria-label", dict[key]);
+        el.setAttribute("dir", dir);
+      }
+    });
   }
-  if (punctBtn) {
-    punctBtn.classList.toggle("active", state.showPunct);
-    punctBtn.setAttribute("aria-pressed", String(state.showPunct));
+  const prefsPopEl = document.getElementById("display-prefs-popover");
+  if (prefsPopEl && typeof dict.displayPrefsTitle === "string") {
+    prefsPopEl.setAttribute("aria-label", dict.displayPrefsTitle);
+  }
+  const tocSidebarEl = document.getElementById("toc-sidebar");
+  if (tocSidebarEl && typeof dict.mobileTocTitle === "string") {
+    tocSidebarEl.setAttribute("aria-label", dict.mobileTocTitle);
   }
 
   applyTheme(document.documentElement.getAttribute("data-theme") || "light", false);
-  updateTrustPillText();
   syncTopBarHeight();
 }
 
@@ -2343,14 +2324,7 @@ function setUiLanguage(lang) {
   applyStaticUiLanguage();
   updateDocumentTitle();
 
-  if (state.toc) renderToc();
   if (state.currentMaamar) renderSeferSheet();
-  if (state.sources) {
-    renderSourceCorpusPills();
-    renderSourcesView();
-  }
-  if (state.topics) renderTopicsView();
-  if (state.themes) renderThemesView();
 }
 
 /* ==========================================================================
@@ -2570,13 +2544,8 @@ function detectVisibleReaderPosition() {
 
 function setActiveMainViewDom(viewName) {
   state.activeView = viewName;
+  patchAppBridgeSnapshot({ activeView: viewName });
   document.getElementById("workspace")?.setAttribute("data-active-view", viewName);
-  document.querySelectorAll(".main-tab").forEach((tab) => {
-    const active = tab.dataset.view === viewName;
-    tab.classList.toggle("active", active);
-    if (active) tab.setAttribute("aria-current", "page");
-    else tab.removeAttribute("aria-current");
-  });
   document.querySelectorAll(".view-panel").forEach((p) => {
     p.classList.toggle("active", p.id === `view-${viewName}`);
   });
@@ -2595,22 +2564,17 @@ function syncStaticLinkHrefs() {
   const themesHref = state.lastThemesRoute
     ? router.buildUrl(state.lastThemesRoute)
     : "/themes";
+  const provenanceHref = router.buildUrl(getCurrentStateRoute({ modal: "provenance" }));
 
-  document.querySelectorAll(".main-tab").forEach((tab) => {
-    const v = tab.dataset.view;
-    if (v === "reader") tab.setAttribute("href", readerHref);
-    else if (v === "topics") tab.setAttribute("href", topicsHref);
-    else if (v === "sources") tab.setAttribute("href", sourcesHref);
-    else if (v === "themes") tab.setAttribute("href", themesHref);
+  patchAppBridgeSnapshot({
+    mainTabHrefs: {
+      reader: readerHref,
+      topics: topicsHref,
+      sources: sourcesHref,
+      themes: themesHref,
+    },
+    provenanceHref,
   });
-
-  const auditBtn = document.getElementById("btn-audit-modal");
-  if (auditBtn) {
-    auditBtn.setAttribute(
-      "href",
-      router.buildUrl(getCurrentStateRoute({ modal: "provenance" }))
-    );
-  }
 
   const readerCurId = state.currentMaamarId || getDefaultMaamarId();
   const baseReaderArgs = {
@@ -2623,23 +2587,6 @@ function syncStaticLinkHrefs() {
     kushya: state.highlightedKushyaId,
     modal: state.isProvenanceModalOpen ? "provenance" : null,
   };
-
-  document.querySelectorAll(".axis-tab").forEach((tab) => {
-    const axis = tab.dataset.axis;
-    const active = axis === state.tocAxis;
-    tab.setAttribute(
-      "href",
-      router.buildUrl(
-        getReaderBaseRoute({
-          ...baseReaderArgs,
-          revealed: serializeRevealedSet(state.kinyanRevealed),
-          axis,
-        })
-      )
-    );
-    if (active) tab.setAttribute("aria-current", "true");
-    else tab.removeAttribute("aria-current");
-  });
 
   document.querySelectorAll(".study-mode-btn").forEach((tab) => {
     const mode = tab.dataset.mode;
@@ -2658,17 +2605,6 @@ function syncStaticLinkHrefs() {
     else tab.removeAttribute("aria-current");
   });
 
-  document.querySelectorAll(".subtab-btn").forEach((tab) => {
-    const subtab = tab.dataset.subtab;
-    const active = subtab === state.topicSubtab;
-    tab.setAttribute("href", buildTopicsUrl(subtab, state.topicQuery));
-    if (active) tab.setAttribute("aria-current", "page");
-    else tab.removeAttribute("aria-current");
-  });
-
-  document.querySelectorAll(".toc-maamar-btn[data-mid]").forEach((el) => {
-    el.setAttribute("href", buildMaamarUrl(el.dataset.mid));
-  });
   document.querySelectorAll(".maamar-footer-nav [data-nav-mid]").forEach((el) => {
     el.setAttribute("href", buildMaamarUrl(el.dataset.navMid));
   });
@@ -2677,9 +2613,6 @@ function syncStaticLinkHrefs() {
       "href",
       router.buildUrl(getCurrentStateRoute({ audit: el.dataset.parAudit, footnote: null }))
     );
-  });
-  document.querySelectorAll("#source-corpus-pills .pill-filter[data-corp]").forEach((el) => {
-    el.setAttribute("href", buildSourcesUrl(el.dataset.corp, state.sourceQuery));
   });
 }
 
@@ -2784,7 +2717,6 @@ function applyRoute(route, navCtx = {}) {
           if (state.returnTrail.length > 6) state.returnTrail.shift();
         }
       }
-      const tocChanged = maamarChanged || route.axis !== state.tocAxis || route.q !== state.tocQuery;
       const sheetChanged =
         maamarChanged ||
         route.mode !== state.studyMode ||
@@ -2801,22 +2733,14 @@ function applyRoute(route, navCtx = {}) {
       state.highlightedKushyaId = route.kushya;
       state.kinyanRevealed = nextRevealed;
 
-      document.querySelectorAll(".axis-tab").forEach((b) => {
-        const active = b.dataset.axis === state.tocAxis;
-        b.classList.toggle("active", active);
-      });
       document.querySelectorAll(".study-mode-btn").forEach((b) => {
         const active = b.dataset.mode === state.studyMode;
         b.classList.toggle("active", active);
       });
-      const tocSearchEl = document.getElementById("toc-search");
-      if (tocSearchEl && tocSearchEl.value !== state.tocQuery && document.activeElement !== tocSearchEl) {
-        tocSearchEl.value = state.tocQuery;
-      }
-
-      if (tocChanged || !document.getElementById("toc-tree")?.children.length) {
-        renderToc();
-      }
+      patchAppBridgeSnapshot({
+        tocAxis: state.tocAxis,
+        tocQuery: state.tocQuery,
+      });
 
       if (tocEntry && !state.maamarCache[maamarId]) {
         document.getElementById("sefer-sheet").innerHTML =
@@ -2830,6 +2754,14 @@ function applyRoute(route, navCtx = {}) {
       if (maamarId && state.maamarCache[maamarId]) {
         state.currentMaamar = state.maamarCache[maamarId];
         ensureAuditsForSection(state.currentMaamar.section_id || tocEntry?.section_id);
+        if (maamarChanged) {
+          const priorLastRead = getLastRead();
+          if (priorLastRead?.maamarId && priorLastRead.maamarId !== maamarId) {
+            state.continueReading = priorLastRead;
+          } else if (state.continueReading?.maamarId === maamarId) {
+            state.continueReading = null;
+          }
+        }
         setLastRead({
           maamarId,
           segIndex: route.seg || 1,
@@ -2844,6 +2776,7 @@ function applyRoute(route, navCtx = {}) {
         currentSubSegIndex: state.currentSubSegIndex,
         highlightedKushyaId: state.highlightedKushyaId,
         kinyanRevealed: new Set(state.kinyanRevealed),
+        continueReading: state.continueReading || null,
       });
 
       if (sheetChanged || maamarChanged || !document.getElementById("sefer-sheet")?.querySelector(".running-folio-head")) {
@@ -2972,17 +2905,11 @@ function applyRoute(route, navCtx = {}) {
       state.topicSubtab = route.subtab;
       state.topicQuery = route.q;
       state.lastTopicsRoute = { ...route, view: "topics", modal: null };
-
-      document.querySelectorAll(".subtab-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.subtab === state.topicSubtab);
+      patchAppBridgeSnapshot({
+        topicSubtab: state.topicSubtab,
+        topicQuery: state.topicQuery,
       });
-      const topicSearchEl = document.getElementById("topic-search");
-      if (topicSearchEl && topicSearchEl.value !== state.topicQuery && document.activeElement !== topicSearchEl) {
-        topicSearchEl.value = state.topicQuery;
-      }
 
-      await renderTopicsView(navCtx.signal);
-      if (navCtx.signal?.aborted) return;
       if (prevView !== "topics" && !info?.isInitial) {
         window.scrollTo({ top: 0, behavior: "auto" });
       }
@@ -2996,14 +2923,11 @@ function applyRoute(route, navCtx = {}) {
       state.sourceCorpusFilter = validCorpus;
       state.sourceQuery = route.q;
       state.lastSourcesRoute = { ...route, view: "sources", corpus: validCorpus, modal: null };
+      patchAppBridgeSnapshot({
+        sourceCorpusFilter: state.sourceCorpusFilter,
+        sourceQuery: state.sourceQuery,
+      });
 
-      const sourceSearchEl = document.getElementById("source-search");
-      if (sourceSearchEl && sourceSearchEl.value !== state.sourceQuery && document.activeElement !== sourceSearchEl) {
-        sourceSearchEl.value = state.sourceQuery;
-      }
-
-      renderSourceCorpusPills();
-      renderSourcesView();
       if (prevView !== "sources" && !info?.isInitial) {
         window.scrollTo({ top: 0, behavior: "auto" });
       }
@@ -3011,7 +2935,7 @@ function applyRoute(route, navCtx = {}) {
       closeDrawerDom();
       state.focusedThemeId = route.themeId;
       state.lastThemesRoute = { ...route, view: "themes", modal: null };
-      renderThemesView();
+      patchAppBridgeSnapshot({ focusedThemeId: state.focusedThemeId });
 
       if (route.themeId) {
         const thmEl = document.getElementById(`theme-${route.themeId}`);
@@ -3099,6 +3023,10 @@ async function init() {
       ? loadData(graphPath)
           .then((gDoc) => {
             state.graph = gDoc;
+            patchAppBridgeSnapshot({ graph: gDoc });
+            if (state.currentMaamar && state.activeView === "reader") {
+              renderSeferSheet();
+            }
           })
           .catch(() => {
             state.graph = null;
@@ -3115,7 +3043,7 @@ async function init() {
               if (m?.motif_id) byId[m.motif_id] = m;
             }
             state.collectiveMotifsById = byId;
-            patchAppBridgeSnapshot({ collectiveMotifsById: byId });
+            patchAppBridgeSnapshot({ collectiveMotifs: cmDoc, collectiveMotifsById: byId });
           })
           .catch(() => {
             state.collectiveMotifs = null;
@@ -3195,8 +3123,6 @@ async function init() {
       }
     }
 
-    updateTrustPillText();
-
     registerAppBridgeActions({
       closeActiveModal,
       setStudyHubTab: (tab) => {
@@ -3220,7 +3146,30 @@ async function init() {
         patchAppBridgeSnapshot({ mistakeConfirmClear: confirm });
       },
       navigate: (url, opts) => router.navigate(url, opts),
-      buildMaamarUrl,
+      buildMaamarUrl: (maamarId, opts = {}) =>
+        buildMaamarUrl(maamarId, {
+          ...opts,
+          selfref: opts.selfref ?? opts.selfRef ?? null,
+        }),
+      buildTocAxisUrl: (axis) =>
+        router.buildUrl(
+          getReaderBaseRoute({
+            maamarId: state.currentMaamarId || getDefaultMaamarId(),
+            seg: state.currentSegIndex,
+            sub: state.currentSubSegIndex,
+            footnote: state.activeDrawerFootnoteNum ? String(state.activeDrawerFootnoteNum) : null,
+            audit: state.activeDrawerAuditId,
+            parallel: state.activeDrawerParallelId,
+            selfref: state.activeDrawerSelfRefId,
+            kushya: state.highlightedKushyaId,
+            revealed: serializeRevealedSet(state.kinyanRevealed),
+            modal: state.isProvenanceModalOpen ? "provenance" : null,
+            axis,
+          })
+        ),
+      buildTopicsUrl,
+      buildSourcesUrl,
+      buildThemesUrl,
       buildAuditUrl: (auditId) =>
         router.buildUrl(
           getReaderBaseRoute({
@@ -3240,12 +3189,91 @@ async function init() {
       formatMistakeLocationSummary,
       syncMistakeCountBadge,
       rerenderActiveViews: () => {
-        renderToc();
+        bumpStudyRevision();
         if (state.currentMaamar) renderSeferSheet();
       },
       showToast,
       applyTheme,
       applyDisplayPrefs,
+      closeDisplayPrefs,
+      setUiLanguage,
+      toggleNikud,
+      togglePunct,
+      stepFontScale,
+      cycleTheme,
+      toggleDisplayPrefs,
+      toggleMobileControls: () => {
+        if (state.isMobileControlsOpen) closeMobileControls();
+        else openMobileControls();
+      },
+      closeMobileControls,
+      toggleMobileToc: () => {
+        const sidebar = document.getElementById("toc-sidebar");
+        if (sidebar?.classList.contains("open")) closeMobileToc();
+        else openMobileToc();
+      },
+      closeMobileToc,
+      openSearchModal,
+      openStudyHubModal,
+      openMistakeReportFromTopbar: () => {
+        const sel = consumeActiveSelection();
+        closeMobileControls();
+        if (sel) {
+          openMistakeModal({
+            tab: "report",
+            category: inferCategoryFromContainerType(sel.location.containerType),
+            selectedText: sel.selectedText,
+            location: sel.location,
+          });
+        } else {
+          openMistakeModal();
+        }
+      },
+      setTocAxis: (axis) => {
+        state.tocAxis = axis;
+        patchAppBridgeSnapshot({ tocAxis: axis });
+        syncStaticLinkHrefs();
+      },
+      setTocQuery: (query, immediate = false) => {
+        state.tocQuery = query;
+        patchAppBridgeSnapshot({ tocQuery: query });
+        if (state.activeView === "reader") {
+          if (immediate) flushSearchUrlSync();
+          else scheduleSearchUrlSync();
+        }
+      },
+      toggleTocGroupCollapse: (key) => {
+        const next = new Set(state.collapsedTocGroups);
+        if (next.has(key)) next.delete(key);
+        else next.add(key);
+        state.collapsedTocGroups = next;
+        patchAppBridgeSnapshot({ collapsedTocGroups: next });
+      },
+      setTopicQuery: (query, immediate = false) => {
+        state.topicQuery = query;
+        patchAppBridgeSnapshot({ topicQuery: query });
+        if (state.activeView === "topics") {
+          if (immediate) flushSearchUrlSync();
+          else scheduleSearchUrlSync();
+        }
+      },
+      setSourceQuery: (query, immediate = false) => {
+        state.sourceQuery = query;
+        patchAppBridgeSnapshot({ sourceQuery: query });
+        if (state.activeView === "sources") {
+          if (immediate) flushSearchUrlSync();
+          else scheduleSearchUrlSync();
+        }
+      },
+      ensureGraphAndAllMaamarimForTopics: async () => {
+        await Promise.all([ensureAllMaamarimLoadedForQuestions(), state.graphReady]);
+      },
+      ensureGraphForTopics: async () => {
+        await state.graphReady;
+      },
+      ensureCollectiveMotifsForTopics: async () => {
+        await state.collectiveMotifsReady;
+      },
       setFontFamily: (family) => {
         state.fontFamily = family;
         try {
@@ -3302,13 +3330,21 @@ async function init() {
     patchAppBridgeSnapshot({
       uiLang: state.uiLang,
       theme: document.documentElement.getAttribute("data-theme") || "light",
+      showNikud: state.showNikud,
+      showPunct: state.showPunct,
+      fontScale: state.fontScale,
       fontFamily: state.fontFamily,
       density: state.density,
       inlineRt: state.inlineRt,
       inlineTypos: state.inlineTypos,
       quietMarkup: state.quietMarkup,
+      focusMode: state.focusMode,
+      isDrawerDocked: state.isDrawerDocked,
       manifest: state.manifest,
+      toc: state.toc,
+      topics: state.topics,
       sources: state.sources,
+      themes: state.themes,
       flatTocList: state.flatTocList,
       tocById: state.tocById,
       maamarCache: { ...state.maamarCache },
@@ -3344,242 +3380,6 @@ async function init() {
     document.getElementById("sefer-sheet").innerHTML =
       `<div class="loading-state" ${uiDirAttr()}>${esc(t().loadError(err.message))}</div>`;
   }
-}
-
-/* ==========================================================================
-   MULTI-AXIS TABLE OF CONTENTS
-   ========================================================================== */
-
-function matchesTocQuery(entry, q) {
-  if (!q) return true;
-  return matchesQuery(
-    [
-      entry.header_he,
-      entry.dibur_hamatchil_he,
-      entry.one_line_summary_he,
-      entry.year_he,
-      String(entry.year_numeric || ""),
-      entry.section_title_he,
-      SECTION_LABELS_EN[entry.section_id] || "",
-      entry.occasion_label_he,
-      formatOccasionUi(entry.occasion_label_he, entry.year_numeric, entry.year_he),
-    ],
-    q,
-    { domain: "toc" }
-  );
-}
-
-function renderMaamarLinkHtml(entry) {
-  const isActive = entry.maamar_id === state.currentMaamarId ? "active" : "";
-  const dict = t();
-  const dirAttr = uiDirAttr();
-  const occUi = formatOccasionUi(entry.occasion_label_he || entry.year_he, entry.year_numeric, entry.year_he);
-  const href = buildMaamarUrl(entry.maamar_id);
-  const learned = isMaamarLearned(entry.maamar_id);
-  const bookmarked = getBookmarks().some((b) => b.maamarId === entry.maamar_id);
-  const badgesHtml =
-    learned || bookmarked
-      ? `<span class="toc-status-badges">${learned ? `<span class="toc-learned-mark" title="${esc(dict.learnedBadge)}">✓</span>` : ""}${bookmarked ? `<span class="toc-bookmark-mark" title="${esc(dict.bookmarkBtn)}">🔖</span>` : ""}</span>`
-      : "";
-  return `
-    <a class="toc-maamar-btn ${isActive}" href="${esc(href)}" data-mid="${esc(entry.maamar_id)}"${isActive ? ' aria-current="page"' : ""}>
-      <div class="toc-maamar-top" ${dirAttr}>
-        <span class="toc-occ-pill" ${dirAttr}>${esc(occUi)}</span>
-        <span class="toc-meta-mini" ${dirAttr}>${esc(dict.tocItemMeta(entry.stats.estimated_minutes, entry.stats.citation_count))}</span>
-        ${badgesHtml}
-      </div>
-      <div class="toc-maamar-header" dir="rtl">${esc(entry.header_he)}</div>
-      <div class="toc-maamar-dh" ${dirAttr}>
-        <span ${dirAttr}>${esc(dict.tocDhPrefix)}</span>
-        <bdi dir="rtl">${esc(entry.dibur_hamatchil_he)}</bdi>
-      </div>
-    </a>
-  `;
-}
-
-const TOC_CHEVRON_SVG =
-  '<svg class="toc-collapse-chevron" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-
-function renderTocSectionBlock({ key, title, badgeText, bodyHtml, dirAttr, isSearchActive }) {
-  const collapsed = !isSearchActive && state.collapsedTocGroups.has(key);
-  return `
-    <div class="toc-section-block${collapsed ? " collapsed" : ""}">
-      <button
-        type="button"
-        class="toc-section-header"
-        ${dirAttr}
-        data-toc-collapse="${esc(key)}"
-        aria-expanded="${collapsed ? "false" : "true"}"
-      >
-        <span class="toc-header-main" ${dirAttr}>
-          ${TOC_CHEVRON_SVG}
-          <span class="toc-header-title" ${dirAttr}>${esc(title)}</span>
-        </span>
-        <span class="toc-count-badge" ${dirAttr}>${esc(badgeText)}</span>
-      </button>
-      <div class="toc-section-body"${collapsed ? " hidden" : ""}>
-        ${bodyHtml}
-      </div>
-    </div>
-  `;
-}
-
-function renderTocYearGroup({ key, title, eraShort, itemsHtml, dirAttr, isSearchActive }) {
-  const collapsed = !isSearchActive && state.collapsedTocGroups.has(key);
-  return `
-    <div class="toc-year-group${collapsed ? " collapsed" : ""}">
-      <button
-        type="button"
-        class="toc-year-title toc-year-toggle"
-        ${dirAttr}
-        data-toc-collapse="${esc(key)}"
-        aria-expanded="${collapsed ? "false" : "true"}"
-      >
-        <span class="toc-header-main" ${dirAttr}>
-          ${TOC_CHEVRON_SVG}
-          <span class="toc-header-title" ${dirAttr}>${esc(title)}</span>
-        </span>
-        <span class="era-tag" ${dirAttr}>${esc(eraShort)}</span>
-      </button>
-      <div class="toc-year-body"${collapsed ? " hidden" : ""}>
-        ${itemsHtml}
-      </div>
-    </div>
-  `;
-}
-
-function syncTocStickyOffsets() {
-  const tree = document.getElementById("toc-tree");
-  if (!tree) return;
-  tree.querySelectorAll(".toc-section-block").forEach((block) => {
-    const header = block.querySelector(":scope > .toc-section-header");
-    if (header && header.offsetHeight > 0) {
-      block.style.setProperty("--toc-section-header-h", `${header.offsetHeight}px`);
-    }
-  });
-}
-
-function renderToc() {
-  const container = document.getElementById("toc-tree");
-  if (!container || !state.toc) return;
-  const dict = t();
-  const dirAttr = uiDirAttr();
-  const q = state.tocQuery.trim();
-  const isSearchActive = Boolean(q);
-  let html = "";
-  const lastRead = getLastRead();
-  if (!q && lastRead && lastRead.maamarId && lastRead.maamarId !== state.currentMaamarId && state.tocById[lastRead.maamarId]) {
-    const lrHref = buildMaamarUrl(lastRead.maamarId, { seg: lastRead.segIndex, sub: lastRead.subIndex });
-    html += `
-      <div class="continue-reading-banner" ${dirAttr} style="margin:0.45rem 0.45rem 0.6rem;">
-        <span>${esc(dict.continueReadingLabel)}</span>
-        <a class="continue-reading-link" href="${esc(lrHref)}" dir="rtl">${esc(lastRead.titleHe || lastRead.maamarId)}</a>
-      </div>
-    `;
-  }
-
-  if (state.tocAxis === "parsha") {
-    for (const vol of state.toc.volumes || []) {
-      for (const sec of vol.sections || []) {
-        let secItemsCount = 0;
-        let yearsHtml = "";
-        for (const yr of sec.years || []) {
-          const matching = (yr.maamarim || [])
-            .map((m) => state.tocById[m.maamar_id])
-            .filter((m) => m && matchesTocQuery(m, q));
-          if (!matching.length) continue;
-          secItemsCount += matching.length;
-          const eraShort = isEn()
-            ? eraLabelUi(yr.historical_era, yr.era_label_he)
-            : yr.era_label_he.split("–")[0];
-          yearsHtml += renderTocYearGroup({
-            key: `yr:parsha:${sec.section_id}:${yr.year_numeric}`,
-            title: dict.tocYearPrefix(yr.year_he, yr.year_numeric),
-            eraShort,
-            itemsHtml: matching.map(renderMaamarLinkHtml).join(""),
-            dirAttr,
-            isSearchActive,
-          });
-        }
-        if (secItemsCount > 0) {
-          html += renderTocSectionBlock({
-            key: `sec:parsha:${sec.section_id}`,
-            title: sectionTitleUi(sec.section_id, sec.title_he),
-            badgeText: dict.tocCountMaamarim(secItemsCount),
-            bodyHtml: yearsHtml,
-            dirAttr,
-            isSearchActive,
-          });
-        }
-      }
-    }
-  } else if (state.tocAxis === "year") {
-    for (const cy of state.toc.chronological_years || []) {
-      const matching = (cy.maamar_ids || [])
-        .map((id) => state.tocById[id])
-        .filter((m) => m && matchesTocQuery(m, q));
-      if (!matching.length) continue;
-      const yearSub = isEn()
-        ? HISTORICAL_NOTES_EN[cy.year_numeric] || eraLabelUi(cy.historical_era, cy.historical_note_he)
-        : cy.historical_note_he;
-      const bodyHtml = `
-        <div class="toc-year-title" ${dirAttr}>
-          <span class="era-tag" ${dirAttr}>${esc(yearSub)}</span>
-        </div>
-        ${matching.map(renderMaamarLinkHtml).join("")}
-      `;
-      html += renderTocSectionBlock({
-        key: `sec:year:${cy.year_numeric}`,
-        title: dict.tocYearPrefix(cy.year_he, cy.year_numeric),
-        badgeText: dict.tocCountMaamarim(matching.length),
-        bodyHtml,
-        dirAttr,
-        isSearchActive,
-      });
-    }
-  } else if (state.tocAxis === "occasions") {
-    for (const bucket of state.toc.special_occasions_index || []) {
-      const matching = (bucket.maamar_ids || [])
-        .map((id) => state.tocById[id])
-        .filter((m) => m && matchesTocQuery(m, q));
-      if (!matching.length && q) continue;
-      const enBucket = OCCASION_BUCKET_LABELS_EN[bucket.bucket_id];
-      const bTitle = isEn() && enBucket ? enBucket.label : bucket.label_he;
-      const bDesc = isEn() && enBucket ? enBucket.desc : bucket.description_he;
-      const bodyHtml = `
-        <div class="toc-year-title" ${dirAttr}>
-          <span class="era-tag" ${dirAttr}>${esc(bDesc)}</span>
-        </div>
-        ${
-          matching.length
-            ? matching.map(renderMaamarLinkHtml).join("")
-            : `<div ${dirAttr} style="padding:0.65rem 0.85rem;font-size:0.78rem;color:var(--ink-muted);">${esc(dict.tocFutureParshiyos)}</div>`
-        }
-      `;
-      html += renderTocSectionBlock({
-        key: `sec:occasions:${bucket.bucket_id}`,
-        title: bTitle,
-        badgeText: dict.tocCountMaamarim(matching.length),
-        bodyHtml,
-        dirAttr,
-        isSearchActive,
-      });
-    }
-  } else {
-    const matching = state.flatTocList.filter((m) => matchesTocQuery(m, q));
-    html = renderTocSectionBlock({
-      key: "sec:headers:all",
-      title: dict.tocAllHeaders,
-      badgeText: String(matching.length),
-      bodyHtml: matching.map(renderMaamarLinkHtml).join(""),
-      dirAttr,
-      isSearchActive,
-    });
-  }
-
-  container.innerHTML =
-    html || `<div ${dirAttr} style="padding:1.5rem;text-align:center;color:var(--ink-muted);">${esc(dict.tocNoMatches)}</div>`;
-  syncTocStickyOffsets();
 }
 
 /* ==========================================================================
@@ -4970,684 +4770,7 @@ async function ensureAllMaamarimLoadedForQuestions() {
   await Promise.all(
     Array.from({ length: Math.min(CONCURRENCY, missing.length) }, () => worker())
   );
-}
-
-async function renderTopicsView(signal = null) {
-  const area = document.getElementById("topics-content");
-  if (!area || !state.topics) return;
-  const dict = t();
-  const dirAttr = uiDirAttr();
-  const targetSubtab = state.topicSubtab;
-  const targetQuery = state.topicQuery;
-  const q = targetQuery.trim().toLowerCase();
-
-  if (targetSubtab === "concepts") {
-    const facetsById = {};
-    for (const f of state.topics?.facets || []) facetsById[f.facet_id] = f;
-
-    const cards = (state.topics?.topics || [])
-      .filter(
-        (top) =>
-          !q ||
-          matchesQuery(
-            [
-              top.term_he,
-              ...(top.aliases_he || []),
-              top.glossary_definition_he,
-              FACET_LABELS_EN[top.facet_id] || "",
-            ],
-            q,
-            { domain: "topic" }
-          )
-      )
-      .map((top) => {
-        const facet = facetsById[top.facet_id];
-        const facetText = isEn()
-          ? FACET_LABELS_EN[top.facet_id] || facet?.label_he
-          : facet?.label_he;
-        return `
-          <div class="index-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.35rem;">
-              <h3 dir="rtl">${esc(top.term_he)}</h3>
-              ${facetText ? `<span class="occ-chip era" ${dirAttr}>${esc(facetText)}</span>` : ""}
-            </div>
-            <p class="glossary-def" dir="rtl">${esc(top.glossary_definition_he)}</p>
-            <div class="locus-chips">
-              ${top.occurrences
-                .map((occ) => {
-                  const te = state.tocById[occ.maamar_id];
-                  const secLbl = te ? sectionTitleUi(te.section_id, te.section_title_he) : occ.maamar_id;
-                  const yrLbl = te ? yearDisplayUi(te.year_he, te.year_numeric) : "";
-                  return `
-                    <a class="locus-chip" href="${esc(buildMaamarUrl(occ.maamar_id, { seg: occ.seg_indices[0] }))}">
-                      <div class="chip-meta-en" ${dirAttr}>${esc(te ? `${secLbl} · ${yrLbl}` : occ.maamar_id)}</div>
-                      <div dir="rtl">${esc(occ.angle_summary_he)}</div>
-                    </a>
-                  `;
-                })
-                .join("")}
-            </div>
-          </div>
-        `;
-      })
-      .join("");
-    area.innerHTML = cards || `<p ${dirAttr} style="text-align:center;color:var(--ink-muted);">${esc(dict.noTopicsFound)}</p>`;
-  } else if (targetSubtab === "questions") {
-    area.innerHTML = `<div class="loading-state" ${dirAttr}>${esc(dict.loadingQuestions)}</div>`;
-    await Promise.all([ensureAllMaamarimLoadedForQuestions(), state.graphReady]);
-    if (
-      signal?.aborted ||
-      state.topicSubtab !== targetSubtab ||
-      state.topicQuery !== targetQuery
-    ) {
-      return;
-    }
-
-    const matrixCards = (state.graph?.kushya_matrix || [])
-      .filter(
-        (km) =>
-          !q ||
-          matchesQuery(
-            [
-              km.label_he,
-              km.question_summary_he,
-              ...(km.occurrences || []).flatMap((o) => [o.title_he, o.year_he]),
-            ],
-            q,
-            { domain: "topic" }
-          )
-      )
-      .slice(0, 30)
-      .map(
-        (km) => `
-        <div class="index-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.35rem;">
-            <h3 dir="rtl">${esc(km.label_he)}</h3>
-            <span class="occ-chip era" dir="ltr">${km.occurrences.length}×</span>
-          </div>
-          <p class="glossary-def" dir="rtl">${esc(km.question_summary_he)}</p>
-          <div class="locus-chips">
-            ${km.occurrences
-              .map((occ) => {
-                const secLbl = sectionTitleUi(occ.parsha_id, occ.parsha_id);
-                const yrLbl = yearDisplayUi(occ.year_he, occ.year_num);
-                return `
-                  <a class="locus-chip" href="${esc(buildMaamarUrl(occ.maamar_id, { seg: occ.seg_index }))}">
-                    <div class="chip-meta-en" ${dirAttr}>${esc(`${secLbl} · ${yrLbl}`)}</div>
-                    <div dir="rtl">${esc(occ.title_he)}</div>
-                  </a>
-                `;
-              })
-              .join("")}
-          </div>
-        </div>
-      `
-      )
-      .join("");
-
-    const items = [];
-    for (const entry of state.flatTocList) {
-      const m = state.maamarCache[entry.maamar_id];
-      const secLbl = sectionTitleUi(entry.section_id, entry.section_title_he);
-      const yrLbl = yearDisplayUi(entry.year_he, entry.year_numeric);
-      for (const k of m?.mavo?.kushyos || []) {
-        items.push({
-          kind: dict.kindDiscourseKushya,
-          question: k.question_he,
-          maamar_id: entry.maamar_id,
-          seg: k.raised_in_seg,
-          kushyaId: k.kushya_id,
-          metaUi: `${secLbl} · ${yrLbl}`,
-          headerHe: entry.header_he,
-        });
-      }
-      for (const p of m?.parallels || []) {
-        items.push({
-          kind: dict.kindParallelIyun(seferTitleUi(p.target_work.sefer_he)),
-          question: p.guiding_question_he,
-          maamar_id: entry.maamar_id,
-          seg: p.seg_index,
-          kushyaId: null,
-          metaUi: `${secLbl} · ${yrLbl}`,
-          headerHe: entry.header_he,
-        });
-      }
-    }
-    const filtered = items.filter(
-      (it) => !q || matchesQuery([it.question, it.metaUi, it.headerHe, it.kind], q, { domain: "topic" })
-    );
-    const singleHtml = filtered
-      .map(
-        (it) => `
-        <a class="index-card index-card-link" href="${esc(buildMaamarUrl(it.maamar_id, { seg: it.seg, kushya: it.kushyaId }))}">
-          <div ${dirAttr} style="margin-bottom:0.4rem;">
-            <span class="occ-chip" ${dirAttr} style="display:inline-block;">${esc(it.kind)}</span>
-          </div>
-          <h3 dir="rtl" style="font-size:1.15rem;">${esc(it.question || it.headerHe)}</h3>
-          <div ${dirAttr} style="color:var(--brand-navy);font-size:0.84rem;margin-top:0.35rem;">
-            <span ${dirAttr}>${esc(dict.fromMaamarPrefix)} ${esc(it.metaUi)} — </span>
-            <bdi dir="rtl">${esc(it.headerHe)}</bdi>${isEn() ? " →" : " ←"}
-          </div>
-        </a>
-      `
-      )
-      .join("");
-    area.innerHTML =
-      (matrixCards ? `<h3 class="graph-section-heading" ${dirAttr}>${esc(dict.kushyaMatrixHeading)}</h3>${matrixCards}` : "") +
-      (singleHtml ? `<h3 class="graph-section-heading" ${dirAttr}>${esc(dict.kushyaSingleHeading)}</h3>${singleHtml}` : "") ||
-      `<p ${dirAttr} style="text-align:center;color:var(--ink-muted);">${esc(dict.noTopicsFound)}</p>`;
-  } else if (targetSubtab === "bridges") {
-    area.innerHTML = `<div class="loading-state" ${dirAttr}>${esc(dict.loadingBridges)}</div>`;
-    await Promise.all([ensureAllMaamarimLoadedForQuestions(), state.graphReady]);
-    if (
-      signal?.aborted ||
-      state.topicSubtab !== targetSubtab ||
-      state.topicQuery !== targetQuery
-    ) {
-      return;
-    }
-
-    const halachaClusters = (state.graph?.halacha_bridge_graph || [])
-      .filter(
-        (hb) =>
-          !q ||
-          matchesQuery(
-            [
-              hb.halacha_display_he,
-              hb.halacha_work_he,
-              ...(hb.occurrences || []).flatMap((o) => [o.title_he, o.synthesis_excerpt_he]),
-            ],
-            q,
-            { domain: "sefer" }
-          )
-      )
-      .slice(0, 30)
-      .map(
-        (hb) => `
-        <div class="index-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.35rem;">
-            <h3 dir="rtl">${esc(hb.halacha_display_he)}</h3>
-            <span class="occ-chip era" dir="rtl">${esc(hb.halacha_work_he)} (${hb.occurrences.length})</span>
-          </div>
-          <div class="locus-chips">
-            ${hb.occurrences
-              .slice(0, 8)
-              .map((occ) => {
-                const secLbl = sectionTitleUi(occ.parsha_id, occ.parsha_id);
-                return `
-                  <a class="locus-chip" href="${esc(buildMaamarUrl(occ.maamar_id, { seg: occ.seg_index }))}">
-                    <div class="chip-meta-en" ${dirAttr}>${esc(`${secLbl} · ${occ.year_he}`)}</div>
-                    <div dir="rtl">${esc(occ.title_he)}</div>
-                  </a>
-                `;
-              })
-              .join("")}
-          </div>
-        </div>
-      `
-      )
-      .join("");
-
-    const rarePairsHtml = (state.graph?.rare_pair_bridges || [])
-      .filter(
-        (rp) =>
-          !q ||
-          matchesQuery(
-            [
-              rp.display_a_he,
-              rp.display_b_he,
-              ...(rp.external_bridges || []).map((eb) => eb.target_work_he),
-            ],
-            q,
-            { domain: "sefer" }
-          )
-      )
-      .slice(0, 20)
-      .map(
-        (rp) => `
-        <div class="index-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.35rem;">
-            <h3 dir="rtl">${esc(rp.display_a_he)} + ${esc(rp.display_b_he)}</h3>
-            <span class="occ-chip" dir="ltr">IDF ${Number(rp.pair_idf_score || 0).toFixed(1)}</span>
-          </div>
-          <div class="locus-chips">
-            ${rp.maamar_occurrences
-              .map(
-                (occ) => `
-                <a class="locus-chip" href="${esc(buildMaamarUrl(occ.maamar_id, { seg: occ.seg_index_a }))}">
-                  <div class="chip-meta-en" ${dirAttr}>${esc(`${sectionTitleUi(occ.parsha_id, occ.parsha_id)} · ${occ.year_he}`)}</div>
-                  <div dir="rtl">${esc(occ.title_he)}</div>
-                </a>
-              `
-              )
-              .join("")}
-          </div>
-          ${
-            rp.external_bridges?.length
-              ? `<div class="citation-chain-bar" ${dirAttr} style="margin-top:0.5rem;">
-                   ${rp.external_bridges.map((eb) => `<span class="chain-chip" dir="rtl">${esc(eb.target_work_he)}</span>`).join("")}
-                 </div>`
-              : ""
-          }
-        </div>
-      `
-      )
-      .join("");
-
-    const bridges = [];
-    for (const entry of state.flatTocList) {
-      const m = state.maamarCache[entry.maamar_id];
-      const br = m?.mavo?.core_yesod?.halacha_to_chassidus_bridge;
-      if (br) bridges.push({ entry, br });
-    }
-    const filtered = bridges.filter(
-      ({ br, entry }) =>
-        !q ||
-        matchesQuery(
-          [br.halachic_topic_he, br.conceptual_translation_he, br.source_ref_he, entry.header_he],
-          q,
-          { domain: "all" }
-        )
-    );
-    const mavoBridgesHtml = filtered
-      .map(({ entry, br }) => {
-        const secLbl = sectionTitleUi(entry.section_id, entry.section_title_he);
-        const yrLbl = yearDisplayUi(entry.year_he, entry.year_numeric);
-        return `
-          <a class="index-card index-card-link" href="${esc(buildMaamarUrl(entry.maamar_id, { seg: 2 }))}">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.35rem;">
-              <h3 dir="rtl">${esc(br.halachic_topic_he)}</h3>
-              <span class="occ-chip era" dir="rtl">${esc(br.source_ref_he)}</span>
-            </div>
-            <p class="glossary-def" dir="rtl">${esc(br.conceptual_translation_he)}</p>
-            <div ${dirAttr} style="color:var(--brand-navy);font-size:0.84rem;">
-              <span ${dirAttr}>${esc(dict.bridgeMaamarPrefix)} ${esc(secLbl)} · ${esc(yrLbl)} — </span>
-              <bdi dir="rtl">${esc(entry.header_he)}</bdi>${isEn() ? " →" : " ←"}
-            </div>
-          </a>
-        `;
-      })
-      .join("");
-
-    area.innerHTML =
-      (halachaClusters ? `<h3 class="graph-section-heading" ${dirAttr}>${esc(dict.halachaBridgeGraphHeading)}</h3>${halachaClusters}` : "") +
-      (rarePairsHtml ? `<h3 class="graph-section-heading" ${dirAttr}>${esc(dict.rarePairBridgeHeading)}</h3>${rarePairsHtml}` : "") +
-      mavoBridgesHtml ||
-      `<p ${dirAttr} style="text-align:center;color:var(--ink-muted);">${esc(dict.noTopicsFound)}</p>`;
-  } else if (targetSubtab === "meshalim") {
-    area.innerHTML = `<div class="loading-state" ${dirAttr}>${esc(dict.noGraphDataHint)}</div>`;
-    await state.graphReady;
-    if (signal?.aborted || state.topicSubtab !== targetSubtab || state.topicQuery !== targetQuery) return;
-    const cards = (state.graph?.mashal_index || [])
-      .filter(
-        (ms) =>
-          !q ||
-          matchesQuery(
-            [
-              ms.title_he,
-              ...(ms.keywords_he || []),
-              ...(ms.occurrences || []).map((o) => o.excerpt_he),
-            ],
-            q,
-            { domain: "topic" }
-          )
-      )
-      .map(
-        (ms) => `
-        <div class="index-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.4rem;">
-            <h3 dir="rtl">${esc(ms.title_he)}</h3>
-            <span class="occ-chip era" dir="ltr">${ms.occurrences.length}×</span>
-          </div>
-          ${
-            ms.keywords_he?.length
-              ? `<div class="citation-chain-bar" ${dirAttr} style="margin-bottom:0.55rem;">
-                   ${ms.keywords_he.map((kw) => `<span class="chain-chip" dir="rtl">${esc(kw)}</span>`).join("")}
-                 </div>`
-              : ""
-          }
-          <div class="locus-chips">
-            ${ms.occurrences
-              .slice(0, 12)
-              .map(
-                (occ) => `
-                <a class="locus-chip" href="${esc(buildMaamarUrl(occ.maamar_id, { seg: occ.seg_index }))}">
-                  <div class="chip-meta-en" ${dirAttr}>${esc(`${sectionTitleUi(occ.parsha_id, occ.parsha_id)} · ${occ.year_he}`)}</div>
-                  <div dir="rtl"><strong>${esc(occ.title_he)}</strong> — ${esc(occ.excerpt_he)}</div>
-                </a>
-              `
-              )
-              .join("")}
-          </div>
-        </div>
-      `
-      )
-      .join("");
-    area.innerHTML =
-      (cards ? `<h3 class="graph-section-heading" ${dirAttr}>${esc(dict.mashalIndexHeading)}</h3>${cards}` : "") ||
-      `<p ${dirAttr} style="text-align:center;color:var(--ink-muted);">${esc(dict.noTopicsFound)}</p>`;
-  } else if (targetSubtab === "motifs") {
-    area.innerHTML = `<div class="loading-state" ${dirAttr}>${esc(dict.noGraphDataHint)}</div>`;
-    await state.collectiveMotifsReady;
-    if (signal?.aborted || state.topicSubtab !== targetSubtab || state.topicQuery !== targetQuery) return;
-    const cards = (state.collectiveMotifs?.motifs || [])
-      .filter(
-        (m) =>
-          !q ||
-          matchesQuery(
-            [
-              m.title_he,
-              m.base_locus_he || "",
-              m.base_locus_ref || "",
-              ...(m.witnesses || []).flatMap((w) => [w.display_ref_he, w.work_he, w.note_he || "", w.canonical_excerpt_he || ""]),
-              ...(m.occurrences || []).flatMap((o) => [o.cue_he, o.anchor_exact_he, o.maamar_header_he]),
-            ],
-            q,
-            { domain: "all" }
-          )
-      )
-      .map((m) => {
-        const witnessesHtml = (m.witnesses || [])
-          .map((w) => {
-            const wRefUi = formatRefUi(w.sefaria_ref, w.display_ref_he);
-            const relLbl = dict.motifRelations?.[w.relation_to_primary] || w.relation_to_primary;
-            const wProv = w.source_provider || "sefaria";
-            const wUrl = safeHttpUrl(w.source_url || w.sefaria_url);
-            const exHtml = w.canonical_excerpt_he
-              ? highlightCitationExcerpt(w.canonical_excerpt_he, { quoteSpans: w.quote_spans }, esc)
-              : "";
-            return `
-              <div class="collective-witness-card${w.is_primary ? " is-primary" : ""}">
-                <div class="collective-witness-head">
-                  <span class="collective-witness-ref" dir="rtl">${esc(wRefUi)}</span>
-                  <div class="collective-witness-meta" ${dirAttr}>
-                    ${w.era_year ? `<span class="occ-chip era" dir="ltr">${esc(String(w.era_year))}</span>` : ""}
-                    ${relLbl ? `<span class="seg-role-tag" ${dirAttr}>${esc(relLbl)}</span>` : ""}
-                    ${wProv !== "sefaria" ? `<span class="heara-provider-tag" ${dirAttr}>${esc(providerLabelUi(wProv))}</span>` : ""}
-                  </div>
-                </div>
-                ${w.note_he ? `<div class="collective-witness-note" dir="rtl">${esc(w.note_he)}</div>` : ""}
-                ${
-                  exHtml
-                    ? `<details class="collective-witness-details">
-                         <summary ${dirAttr}>${esc(dict.showExcerptLabel)}</summary>
-                         <div class="iyun-quote collective-witness-excerpt" dir="rtl">${exHtml}</div>
-                       </details>`
-                    : ""
-                }
-                ${
-                  wUrl
-                    ? `<div style="margin-top:0.35rem;" ${dirAttr}>
-                         <a class="ext-link" href="${esc(wUrl)}" target="_blank" rel="noopener">${esc(
-                           wProv === "sefaria" ? dict.openInSefaria : dict.openSourceOnProvider(providerLabelUi(wProv))
-                         )}</a>
-                       </div>`
-                    : ""
-                }
-              </div>
-            `;
-          })
-          .join("");
-        const occsHtml = (m.occurrences || [])
-          .map((occ) => {
-            const te = state.tocById[occ.maamar_id];
-            const secLbl = te ? sectionTitleUi(te.section_id, occ.section_title_he) : occ.section_title_he;
-            const yrLbl = yearDisplayUi(occ.year_he, occ.year_numeric || te?.year_numeric);
-            return `
-              <a class="locus-chip" href="${esc(buildMaamarUrl(occ.maamar_id, { seg: occ.seg_index, footnote: occ.citation_id }))}">
-                <div class="chip-meta-en" ${dirAttr}>${esc(secLbl)} · ${esc(yrLbl)}</div>
-                <div dir="rtl"><strong>${esc(occ.maamar_header_he)}</strong> — ${esc(occ.cue_he)}</div>
-              </a>
-            `;
-          })
-          .join("");
-        return `
-          <div class="index-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.55rem;">
-              <h3 dir="rtl">${esc(m.title_he)}</h3>
-              <div style="display:flex;gap:0.35rem;flex-wrap:wrap;" ${dirAttr}>
-                ${m.base_locus_he ? `<span class="chain-chip" dir="rtl">${esc(m.base_locus_he)}</span>` : ""}
-                <span class="occ-chip" ${dirAttr}>${esc(dict.witnessCountChip((m.witnesses || []).length))}</span>
-                <span class="occ-chip era" dir="ltr">${(m.occurrences || []).length}×</span>
-              </div>
-            </div>
-            <div class="collective-witness-list" style="margin-bottom:0.75rem;">${witnessesHtml}</div>
-            <div class="locus-chips">${occsHtml}</div>
-          </div>
-        `;
-      })
-      .join("");
-    area.innerHTML =
-      (cards ? `<h3 class="graph-section-heading" ${dirAttr}>${esc(dict.collectiveMotifsHeading)}</h3>${cards}` : "") ||
-      `<p ${dirAttr} style="text-align:center;color:var(--ink-muted);">${esc(dict.noMotifsFound)}</p>`;
-  } else {
-    // targetSubtab === "lineage"
-    area.innerHTML = `<div class="loading-state" ${dirAttr}>${esc(dict.noGraphDataHint)}</div>`;
-    await state.graphReady;
-    if (signal?.aborted || state.topicSubtab !== targetSubtab || state.topicQuery !== targetQuery) return;
-    const arrow = isEn() ? "→" : "←";
-    const cards = (state.graph?.lineage_triads || [])
-      .filter(
-        (tr) =>
-          !q ||
-          matchesQuery(
-            [
-              tr.title_he,
-              tr.synthesis_summary_he,
-              ...(tr.root_nodes || []).map((n) => n.target_sefer_he),
-              ...(tr.avnei_nezer_nodes || []).map((n) => n.display_ref_he),
-            ],
-            q,
-            { domain: "all" }
-          )
-      )
-      .map(
-        (tr) => `
-        <div class="index-card">
-          <div class="triad-flow" ${dirAttr} style="margin-bottom:0.55rem;">
-            <div class="triad-tier-box" ${dirAttr}>
-              <div style="font-size:0.72rem;color:var(--ink-muted);">${esc(dict.triadRootLabel)}</div>
-              <strong dir="rtl">${esc((tr.root_nodes || []).slice(0, 2).map((n) => seferTitleUi(n.target_sefer_he)).join(" · "))}</strong>
-            </div>
-            <span class="triad-arrow">${arrow}</span>
-            <div class="triad-tier-box${(tr.avnei_nezer_nodes || []).every((n) => n.source_text_available === false) ? " is-unavailable" : ""}" ${dirAttr}>
-              <div style="font-size:0.72rem;color:var(--ink-muted);">${esc(dict.triadAvneiNezerLabel)}</div>
-              <strong dir="rtl">${esc((tr.avnei_nezer_nodes || []).slice(0, 2).map((n) => `${n.source_text_available === false ? "○ " : ""}${formatRefUi(n.sefaria_ref, n.display_ref_he)}`).join(" · "))}</strong>
-            </div>
-            <span class="triad-arrow">${arrow}</span>
-            <a class="triad-tier-box is-target" style="text-decoration:none;color:inherit;" href="${esc(buildMaamarUrl(tr.maamar_id))}" ${dirAttr}>
-              <div style="font-size:0.72rem;color:var(--ink-muted);">${esc(dict.triadTargetLabel)}</div>
-              <strong dir="rtl">${esc(tr.title_he)}</strong>
-            </a>
-          </div>
-          ${tr.synthesis_summary_he ? `<p class="glossary-def" dir="rtl">${esc(tr.synthesis_summary_he)}</p>` : ""}
-          ${
-            tr.shared_anchors?.length
-              ? `<div class="citation-chain-bar" ${dirAttr}>
-                   <span class="chain-role-lbl">${esc(dict.sharedAnchorsPrefix)}</span>
-                   ${tr.shared_anchors.map((sa) => `<span class="chain-chip" dir="ltr">${esc(sa)}</span>`).join("")}
-                 </div>`
-              : ""
-          }
-        </div>
-      `
-      )
-      .join("");
-    area.innerHTML =
-      (cards ? `<h3 class="graph-section-heading" ${dirAttr}>${esc(dict.lineageTriadHeading)}</h3>${cards}` : "") ||
-      `<p ${dirAttr} style="text-align:center;color:var(--ink-muted);">${esc(dict.noTopicsFound)}</p>`;
-  }
-}
-
-/* ==========================================================================
-   CANONICAL REVERSE SOURCE INDEX VIEW
-   ========================================================================== */
-
-function renderSourceCorpusPills() {
-  const wrap = document.getElementById("source-corpus-pills");
-  if (!wrap || !state.sources) return;
-  const dict = t();
-  const dirAttr = uiDirAttr();
-  wrap.setAttribute("dir", uiDir());
-  const corpora = state.sources?.corpora || [];
-  const allActive = state.sourceCorpusFilter === "all";
-  wrap.innerHTML = [
-    `<a class="pill-filter ${allActive ? "active" : ""}" ${dirAttr} href="${esc(buildSourcesUrl("all", state.sourceQuery))}" data-corp="all"${allActive ? ' aria-current="page"' : ""}>${esc(dict.allSourcesPill)}</a>`,
-    ...corpora.map((c) => {
-      const lbl = isEn() ? CORPUS_LABELS_EN[c.corpus_id] || c.title_he : c.title_he;
-      const isAct = state.sourceCorpusFilter === c.corpus_id;
-      return `<a class="pill-filter ${isAct ? "active" : ""}" ${dirAttr} href="${esc(buildSourcesUrl(c.corpus_id, state.sourceQuery))}" data-corp="${esc(c.corpus_id)}"${isAct ? ' aria-current="page"' : ""}>${esc(lbl)}</a>`;
-    }),
-  ].join("");
-}
-
-function renderSourcesView() {
-  const area = document.getElementById("sources-content");
-  if (!area || !state.sources) return;
-  const dict = t();
-  const dirAttr = uiDirAttr();
-  const q = state.sourceQuery.trim().toLowerCase();
-  let html = "";
-
-  for (const corp of state.sources?.corpora || []) {
-    if (state.sourceCorpusFilter !== "all" && corp.corpus_id !== state.sourceCorpusFilter) continue;
-    let booksHtml = "";
-    for (const bk of corp.books || []) {
-      const loci = (bk.loci || []).filter(
-        (l) =>
-          !q ||
-          matchesQuery(
-            [l.display_ref_he, l.sefaria_ref, l.canonical_snippet_he, bk.title_he],
-            q,
-            { domain: "sefer" }
-          )
-      );
-      if (!loci.length) continue;
-
-      booksHtml += loci
-        .map((loc) => {
-          const locTitleUi = formatRefUi(loc.sefaria_ref, loc.display_ref_he);
-          const locUrl = safeHttpUrl(loc.source_url || loc.sefaria_url);
-          const locProv = loc.source_provider || "sefaria";
-          const locLinkLabel = locProv === "sefaria" ? dict.openInSefaria : dict.openInProvider(providerLabelUi(locProv));
-          const locLic = (loc.source_license || "").trim();
-          const locLicUrl = safeHttpUrl(loc.source_license_url);
-          const locLicChip = locLic
-            ? locLicUrl
-              ? `<a class="source-license-chip" dir="ltr" href="${esc(locLicUrl)}" target="_blank" rel="noopener" title="${esc(loc.source_version_title || locLic)}">${esc(locLic)}</a>`
-              : `<span class="source-license-chip" dir="ltr">${esc(locLic)}</span>`
-            : "";
-          return `
-            <div class="index-card">
-              <div ${dirAttr} style="display:flex;justify-content:space-between;align-items:baseline;gap:0.75rem;flex-wrap:wrap;">
-                <h3 dir="rtl">${esc(locTitleUi)}</h3>
-                <div ${dirAttr} style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
-                  ${locLicChip}
-                  ${
-                    locUrl
-                      ? `<a class="ext-link" ${dirAttr} style="font-size:0.8rem;" href="${esc(locUrl)}" target="_blank" rel="noopener">${esc(locLinkLabel)}</a>`
-                      : ""
-                  }
-                </div>
-              </div>
-              <blockquote class="iyun-quote" dir="rtl" style="margin:0.45rem 0 0.75rem;">”${esc(loc.canonical_snippet_he)}“</blockquote>
-              <div class="locus-chips">
-                ${loc.appearances
-                  .map((app) => {
-                    const roleLbl = isEn()
-                      ? APPEARANCE_ROLE_EN[app.role_in_maamar] || app.role_label_he
-                      : app.role_label_he;
-                    const te = state.tocById[app.maamar_id];
-                    const secLbl = te ? sectionTitleUi(te.section_id, app.section_title_he) : app.section_title_he;
-                    const yrLbl = yearDisplayUi(app.year_he, te?.year_numeric);
-                    return `
-                      <a class="locus-chip" href="${esc(buildMaamarUrl(app.maamar_id, { seg: app.seg_index }))}">
-                        <div class="chip-meta-en" ${dirAttr}>${esc(secLbl)} · ${esc(yrLbl)} (${esc(roleLbl)})</div>
-                        <div dir="rtl">${esc(app.maamar_header_he)}</div>
-                      </a>
-                    `;
-                  })
-                  .join("")}
-              </div>
-            </div>
-          `;
-        })
-        .join("");
-    }
-    if (booksHtml) {
-      const corpHeading = isEn() ? CORPUS_LABELS_EN[corp.corpus_id] || corp.title_he : corp.title_he;
-      html += `
-        <section style="margin-bottom:2.2rem;">
-          <div class="sefer-divider-heading" ${dirAttr} style="font-size:1.3rem;">${esc(corpHeading)}</div>
-          ${booksHtml}
-        </section>
-      `;
-    }
-  }
-
-  area.innerHTML = html || `<p ${dirAttr} style="text-align:center;color:var(--ink-muted);">${esc(dict.noSourcesFound)}</p>`;
-}
-
-/* ==========================================================================
-   THEMATIC CONSTELLATIONS VIEW
-   ========================================================================== */
-
-function renderThemesView() {
-  const area = document.getElementById("themes-content");
-  if (!area || !state.themes) return;
-  const dict = t();
-  const dirAttr = uiDirAttr();
-  area.innerHTML = (state.themes?.themes || [])
-    .map(
-      (thm) => `
-      <article id="theme-${esc(thm.theme_id)}" class="theme-constellation-card${thm.theme_id === state.focusedThemeId ? " is-focused-theme" : ""}">
-        <div ${dirAttr} style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.5rem;">
-          <span class="occ-chip" ${dirAttr}>${esc(dict.themeBadgeCount(thm.study_pathway.length))}</span>
-          <span class="badge-verified" ${dirAttr}>${esc(dict.themeCoherenceBadge(Math.round(thm.verification.coherence_score * 100)))}</span>
-        </div>
-        <h3 dir="rtl" style="font-family:var(--font-makor);font-size:1.45rem;margin:0 0 0.5rem;"><a class="theme-title-link" href="${esc(buildThemesUrl(thm.theme_id))}">${esc(thm.title_he)}</a></h3>
-        <div style="margin-bottom:0.8rem;">
-          ${renderLabeledHebrewCard("kinyan-prompt-banner", dict.themeCoreQuestion, esc(thm.core_question_he))}
-        </div>
-        <p class="glossary-def" dir="rtl">${esc(thm.executive_synthesis_he)}</p>
-        ${
-          thm.chronological_evolution_note_he
-            ? `<div style="margin-bottom:0.9rem;font-size:0.9rem;">
-                 ${renderLabeledHebrewCard("yesod-card", dict.themeChronoEvolution, esc(thm.chronological_evolution_note_he))}
-               </div>`
-            : ""
-        }
-        <div ${dirAttr} style="font-family:var(--font-ui);font-size:0.78rem;font-weight:700;color:var(--ink-muted);">${esc(dict.themePathwayHeading)}</div>
-        <div class="pathway-steps">
-          ${thm.study_pathway
-            .map((st) => {
-              const te = state.tocById[st.maamar_id];
-              const pRole = isEn()
-                ? PATHWAY_ROLE_LABELS_EN[st.pathway_role] || st.pathway_role_label_he
-                : st.pathway_role_label_he;
-              const secLbl = te ? sectionTitleUi(te.section_id, st.section_title_he) : st.section_title_he;
-              const yrLbl = yearDisplayUi(st.year_he, te?.year_numeric);
-              return `
-                <a class="pathway-step" href="${esc(buildMaamarUrl(st.maamar_id))}">
-                  <div ${dirAttr} style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--brand-gold);font-weight:700;gap:0.5rem;flex-wrap:wrap;">
-                    <span ${dirAttr}>${esc(dict.themeStepLabel(st.step, intToGematria(st.step), pRole))}</span>
-                    <span ${dirAttr}>${esc(secLbl)} · ${esc(yrLbl)}</span>
-                  </div>
-                  <div dir="rtl" style="font-family:var(--font-makor);font-weight:700;font-size:1.02rem;margin:0.2rem 0;">
-                    ${esc(te ? te.header_he : st.maamar_id)}
-                  </div>
-                  <div dir="rtl" style="font-family:var(--font-biur);font-size:0.92rem;color:var(--ink-secondary);">
-                    ${esc(st.distinctive_angle_he)}
-                  </div>
-                </a>
-              `;
-            })
-            .join("")}
-        </div>
-      </article>
-    `
-    )
-    .join("");
+  patchAppBridgeSnapshot({ maamarCache: { ...state.maamarCache } });
 }
 
 /* ==========================================================================
@@ -5922,11 +5045,7 @@ function inferCategoryFromContainerType(containerType) {
 }
 
 function syncMistakeCountBadge() {
-  const badge = document.getElementById("mistakes-count-badge");
-  if (!badge) return;
-  const count = getMistakeCount();
-  badge.textContent = String(count);
-  badge.classList.toggle("hidden", count === 0);
+  bumpMistakeRevision();
 }
 
 function inferOpenDrawerMistakeDefaults() {
@@ -6064,213 +5183,12 @@ function copyTextWithAttribution(rawText, segIndex) {
 }
 
 function bindGlobalEvents() {
-  const scheduleSearchUrlSync = () => {
-    clearTimeout(searchNavTimer);
-    searchNavTimer = setTimeout(() => {
-      router.navigate(getCurrentStateRoute(), {
-        replace: true,
-        info: { source: "search-input", preserveFocus: true },
-      });
-    }, 150);
-  };
-
-  const flushSearchUrlSync = () => {
-    clearTimeout(searchNavTimer);
-    router.navigate(getCurrentStateRoute(), {
-      replace: true,
-      info: { source: "search-input", preserveFocus: true },
-    });
-  };
-
-  document.querySelectorAll(".lang-btn").forEach((btn) => {
-    btn.addEventListener("click", () => setUiLanguage(btn.dataset.lang));
-  });
-
-  const tocSearchEl = document.getElementById("toc-search");
-  tocSearchEl.addEventListener("input", (e) => {
-    state.tocQuery = e.target.value;
-    renderToc();
-    if (state.activeView === "reader") scheduleSearchUrlSync();
-  });
-  tocSearchEl.addEventListener("change", () => {
-    if (state.activeView === "reader") flushSearchUrlSync();
-  });
-
-  const toggleNikud = () => {
-    state.showNikud = !state.showNikud;
-    try {
-      localStorage.setItem("sm_show_nikud", String(state.showNikud));
-    } catch {
-      // ignore storage errors
-    }
-    const nikudBtn = document.getElementById("btn-toggle-nikud");
-    if (nikudBtn) {
-      nikudBtn.classList.toggle("active", state.showNikud);
-      nikudBtn.setAttribute("aria-pressed", String(state.showNikud));
-    }
-    if (state.currentMaamar) renderSeferSheet();
-  };
-
-  const togglePunct = () => {
-    state.showPunct = !state.showPunct;
-    try {
-      localStorage.setItem("sm_show_punct", String(state.showPunct));
-    } catch {
-      // ignore storage errors
-    }
-    const punctBtn = document.getElementById("btn-toggle-punct");
-    if (punctBtn) {
-      punctBtn.classList.toggle("active", state.showPunct);
-      punctBtn.setAttribute("aria-pressed", String(state.showPunct));
-    }
-    if (state.currentMaamar) renderSeferSheet();
-  };
-
-  document.getElementById("btn-toggle-nikud").addEventListener("click", toggleNikud);
-  document.getElementById("btn-toggle-punct").addEventListener("click", togglePunct);
-
-  document.getElementById("btn-font-inc").addEventListener("click", () => {
-    state.fontScale = Math.min(1.35, +(state.fontScale + 0.08).toFixed(2));
-    document.documentElement.style.setProperty("--scale", state.fontScale);
-    try {
-      localStorage.setItem("sm_font_scale", String(state.fontScale));
-    } catch {
-      // ignore storage errors
-    }
-  });
-
-  document.getElementById("btn-font-dec").addEventListener("click", () => {
-    state.fontScale = Math.max(0.82, +(state.fontScale - 0.08).toFixed(2));
-    document.documentElement.style.setProperty("--scale", state.fontScale);
-    try {
-      localStorage.setItem("sm_font_scale", String(state.fontScale));
-    } catch {
-      // ignore storage errors
-    }
-  });
-
-  const toggleTheme = () => {
-    const cur = document.documentElement.getAttribute("data-theme");
-    const next = cur === "light" ? "sepia" : cur === "sepia" ? "dark" : "light";
-    applyTheme(next, true);
-  };
-
-  document.getElementById("btn-theme-toggle").addEventListener("click", toggleTheme);
-
-  document.getElementById("btn-mobile-controls")?.addEventListener("click", () => {
-    const panel = document.getElementById("toolbar-actions");
-    if (panel?.classList.contains("mobile-open")) {
-      closeMobileControls();
-    } else {
-      openMobileControls();
-    }
-  });
-
-  document.getElementById("btn-mobile-toc").addEventListener("click", () => {
-    const sidebar = document.getElementById("toc-sidebar");
-    if (sidebar?.classList.contains("open")) {
-      closeMobileToc();
-    } else {
-      openMobileToc();
-    }
-  });
-  document.getElementById("btn-close-toc")?.addEventListener("click", () => closeMobileToc({ restoreFocus: true }));
   document.getElementById("toc-backdrop")?.addEventListener("click", () => closeMobileToc({ restoreFocus: true }));
 
-  const tocTreeEl = document.getElementById("toc-tree");
-  tocTreeEl?.addEventListener("click", (e) => {
-    const collapseBtn = e.target.closest?.("[data-toc-collapse]");
-    if (collapseBtn) {
-      const key = collapseBtn.dataset.tocCollapse;
-      const groupEl = collapseBtn.closest(".toc-year-group, .toc-section-block");
-      const bodyEl = groupEl?.querySelector(":scope > .toc-year-body, :scope > .toc-section-body");
-      if (key && groupEl && bodyEl) {
-        const willCollapse = !groupEl.classList.contains("collapsed");
-        if (willCollapse) state.collapsedTocGroups.add(key);
-        else state.collapsedTocGroups.delete(key);
-        groupEl.classList.toggle("collapsed", willCollapse);
-        collapseBtn.setAttribute("aria-expanded", willCollapse ? "false" : "true");
-        bodyEl.hidden = willCollapse;
-        if (!willCollapse) syncTocStickyOffsets();
-      }
-      return;
-    }
-    if (
-      e.defaultPrevented ||
-      e.button !== 0 ||
-      e.ctrlKey ||
-      e.metaKey ||
-      e.shiftKey ||
-      e.altKey
-    ) {
-      return;
-    }
-    if (e.target.closest?.(".toc-maamar-btn") && window.innerWidth <= MOBILE_BREAKPOINT) {
-      closeMobileToc();
-    }
-  });
-  if (tocTreeEl && typeof ResizeObserver !== "undefined") {
-    new ResizeObserver(() => syncTocStickyOffsets()).observe(tocTreeEl);
-  }
-
-  document.querySelectorAll(".axis-tab").forEach((tab) => {
-    tab.addEventListener("click", (e) => {
-      if (
-        state.activeView !== "reader" &&
-        !e.ctrlKey &&
-        !e.metaKey &&
-        !e.shiftKey &&
-        !e.altKey &&
-        e.button === 0
-      ) {
-        e.preventDefault();
-        state.tocAxis = tab.dataset.axis;
-        document.querySelectorAll(".axis-tab").forEach((b) => {
-          const active = b.dataset.axis === state.tocAxis;
-          b.classList.toggle("active", active);
-          if (active) b.setAttribute("aria-current", "true");
-          else b.removeAttribute("aria-current");
-        });
-        renderToc();
-        syncStaticLinkHrefs();
-      }
-    });
-  });
-
   document.getElementById("btn-print-maamar").addEventListener("click", openPrintModal);
-  document.getElementById("btn-open-search")?.addEventListener("click", openSearchModal);
-  document.getElementById("btn-open-study")?.addEventListener("click", openStudyHubModal);
-  document.getElementById("btn-open-mistakes")?.addEventListener("click", () => {
-    const sel = consumeActiveSelection();
-    closeMobileControls();
-    if (sel) {
-      openMistakeModal({
-        tab: "report",
-        category: inferCategoryFromContainerType(sel.location.containerType),
-        selectedText: sel.selectedText,
-        location: sel.location,
-      });
-    } else {
-      openMistakeModal();
-    }
-  });
   document.getElementById("btn-open-shortcuts")?.addEventListener("click", openShortcutsModal);
   document.getElementById("btn-focus-mode")?.addEventListener("click", toggleFocusMode);
 
-  document.getElementById("btn-display-prefs")?.addEventListener("click", (e) => {
-    e.stopPropagation();
-    const pop = document.getElementById("display-prefs-popover");
-    const btn = document.getElementById("btn-display-prefs");
-    if (!pop) return;
-    const isHidden = pop.classList.contains("hidden");
-    if (isHidden) {
-      pop.classList.remove("hidden");
-      btn?.setAttribute("aria-expanded", "true");
-    } else {
-      pop.classList.add("hidden");
-      btn?.setAttribute("aria-expanded", "false");
-    }
-  });
   document.getElementById("display-prefs-popover")?.addEventListener("click", (e) => {
     e.stopPropagation();
   });
@@ -6299,7 +5217,6 @@ function bindGlobalEvents() {
       toggleMaamarLearned(state.currentMaamarId);
       bumpStudyRevision();
       renderMiniOutline();
-      renderToc();
     }
   });
 
@@ -6399,26 +5316,6 @@ function bindGlobalEvents() {
     onDismiss: closeModalByNav,
   });
 
-  const topicSearchEl = document.getElementById("topic-search");
-  topicSearchEl.addEventListener("input", (e) => {
-    state.topicQuery = e.target.value;
-    renderTopicsView();
-    if (state.activeView === "topics") scheduleSearchUrlSync();
-  });
-  topicSearchEl.addEventListener("change", () => {
-    if (state.activeView === "topics") flushSearchUrlSync();
-  });
-
-  const sourceSearchEl = document.getElementById("source-search");
-  sourceSearchEl.addEventListener("input", (e) => {
-    state.sourceQuery = e.target.value;
-    renderSourcesView();
-    if (state.activeView === "sources") scheduleSearchUrlSync();
-  });
-  sourceSearchEl.addEventListener("change", () => {
-    if (state.activeView === "sources") flushSearchUrlSync();
-  });
-
   document.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
@@ -6428,8 +5325,7 @@ function bindGlobalEvents() {
     if (e.target.matches("input, textarea, select")) {
       if (e.key === "Escape") {
         hideRtPopover();
-        document.getElementById("display-prefs-popover")?.classList.add("hidden");
-        document.getElementById("btn-display-prefs")?.setAttribute("aria-expanded", "false");
+        closeDisplayPrefs();
         document.getElementById("preview-popover")?.classList.add("hidden");
         document.getElementById("selection-toolbar")?.classList.add("hidden");
         closeMobileToc({ restoreFocus: true });
@@ -6455,7 +5351,7 @@ function bindGlobalEvents() {
     } else if (e.key.toLowerCase() === "p" && !e.ctrlKey && !e.metaKey && !e.altKey) {
       togglePunct();
     } else if (e.key.toLowerCase() === "t" && !e.ctrlKey && !e.metaKey && !e.altKey) {
-      toggleTheme();
+      cycleTheme();
     } else if (e.key.toLowerCase() === "l" && !e.ctrlKey && !e.metaKey && !e.altKey) {
       setUiLanguage(state.uiLang === "he" ? "en" : "he");
     } else if (e.key.toLowerCase() === "r" && !e.ctrlKey && !e.metaKey && !e.altKey && !state.activeModalType) {
@@ -6508,8 +5404,7 @@ function bindGlobalEvents() {
       }
     } else if (e.key === "Escape") {
       hideRtPopover();
-      document.getElementById("display-prefs-popover")?.classList.add("hidden");
-      document.getElementById("btn-display-prefs")?.setAttribute("aria-expanded", "false");
+      closeDisplayPrefs();
       document.getElementById("preview-popover")?.classList.add("hidden");
       document.getElementById("selection-toolbar")?.classList.add("hidden");
       closeMobileToc({ restoreFocus: true });
@@ -6667,7 +5562,6 @@ function bindGlobalEvents() {
         });
         bumpStudyRevision();
         renderSeferSheet();
-        renderToc();
         showToast(added ? t().bookmarkAddedToast : t().bookmarkRemovedToast);
         return;
       }
@@ -6937,15 +5831,13 @@ function bindGlobalEvents() {
 
   document.addEventListener("click", (e) => {
     if (!e.target.closest?.("#display-prefs-popover, #btn-display-prefs")) {
-      document.getElementById("display-prefs-popover")?.classList.add("hidden");
-      document.getElementById("btn-display-prefs")?.setAttribute("aria-expanded", "false");
+      closeDisplayPrefs();
     }
     if (!e.target.closest?.(".rt-abbr, .term-gloss, .text-typo, .seg-gloss-chip, #rt-popover")) {
       hideRtPopover();
     }
-    const panel = document.getElementById("toolbar-actions");
     if (
-      panel?.classList.contains("mobile-open") &&
+      state.isMobileControlsOpen &&
       !e.target.closest?.("#toolbar-actions") &&
       !e.target.closest?.("#btn-mobile-controls")
     ) {

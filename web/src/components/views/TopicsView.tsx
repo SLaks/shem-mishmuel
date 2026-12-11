@@ -1,0 +1,1048 @@
+import { useEffect, type ReactNode } from "react";
+import { matchesQuery } from "../../../search-matcher.js";
+import {
+  FACET_LABELS_EN,
+  REL_LABELS,
+  SECTION_LABELS_EN,
+  authorNameUi,
+  formatRefUi,
+  getUiDir,
+  getUiStrings,
+  sectionTitleUi,
+  seferTitleUi,
+  streamLabelUi,
+  yearDisplayUi,
+} from "../../i18n/strings.ts";
+import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
+import type { TopicFacet, TopicSubtab } from "../../types/corpus.ts";
+import { safeHttpUrl } from "../../utils/format.ts";
+import { HighlightedExcerpt } from "../common/HighlightedExcerpt.tsx";
+
+export function TopicsView(): ReactNode {
+  const uiLang = useAppSelector((s) => s.uiLang);
+  const topics = useAppSelector((s) => s.topics);
+  const graph = useAppSelector((s) => s.graph);
+  const collectiveMotifs = useAppSelector((s) => s.collectiveMotifs);
+  const flatTocList = useAppSelector((s) => s.flatTocList);
+  const tocById = useAppSelector((s) => s.tocById);
+  const maamarCache = useAppSelector((s) => s.maamarCache);
+  const topicSubtab = useAppSelector((s) => s.topicSubtab);
+  const topicQuery = useAppSelector((s) => s.topicQuery);
+
+  const actions = getAppBridgeActions();
+  const dict = getUiStrings(uiLang);
+  const dir = getUiDir(uiLang);
+  const q = topicQuery.trim().toLowerCase();
+
+  useEffect(() => {
+    if (topicSubtab === "questions") {
+      void actions.ensureGraphAndAllMaamarimForTopics?.();
+    } else if (
+      topicSubtab === "bridges" ||
+      topicSubtab === "meshalim" ||
+      topicSubtab === "lineage"
+    ) {
+      void actions.ensureGraphForTopics?.();
+    } else if (topicSubtab === "motifs") {
+      void actions.ensureCollectiveMotifsForTopics?.();
+    }
+  }, [actions, topicSubtab]);
+
+  const subtabs: readonly { readonly id: TopicSubtab; readonly label: string }[] =
+    [
+      { id: "concepts", label: dict.subtabConcepts },
+      { id: "questions", label: dict.subtabQuestions },
+      { id: "bridges", label: dict.subtabBridges },
+      { id: "meshalim", label: dict.subtabMeshalim },
+      { id: "lineage", label: dict.subtabLineage },
+      { id: "motifs", label: dict.subtabMotifs },
+    ];
+
+  const renderConcepts = (): ReactNode => {
+    if (topics === null) return null;
+    const facetsById: Record<string, TopicFacet> = {};
+    for (const f of topics.facets) facetsById[f.facet_id] = f;
+
+    const filtered = topics.topics.filter(
+      (top) =>
+        q === "" ||
+        matchesQuery(
+          [
+            top.term_he,
+            ...(top.aliases_he ?? []),
+            top.glossary_definition_he,
+            FACET_LABELS_EN[top.facet_id] ?? "",
+          ],
+          q,
+          { domain: "topic" },
+        ),
+    );
+
+    if (filtered.length === 0) {
+      return (
+        <p dir={dir} style={{ textAlign: "center", color: "var(--ink-muted)" }}>
+          {dict.noTopicsFound}
+        </p>
+      );
+    }
+
+    return filtered.map((top) => {
+      const facet = facetsById[top.facet_id];
+      const facetText =
+        uiLang === "en"
+          ? FACET_LABELS_EN[top.facet_id] ?? facet?.label_he ?? ""
+          : facet?.label_he ?? "";
+
+      return (
+        <div key={top.topic_id} className="index-card">
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: "0.6rem",
+              flexWrap: "wrap",
+              marginBottom: "0.35rem",
+            }}
+          >
+            <h3 dir="rtl">{top.term_he}</h3>
+            {facetText !== "" && (
+              <span className="occ-chip era" dir={dir}>
+                {facetText}
+              </span>
+            )}
+          </div>
+          <p className="glossary-def" dir="rtl">
+            {top.glossary_definition_he}
+          </p>
+          <div className="locus-chips">
+            {top.occurrences.map((occ, idx) => {
+              const te = tocById[occ.maamar_id];
+              const secLbl =
+                te !== undefined
+                  ? sectionTitleUi(
+                      uiLang,
+                      te.section_id ?? "",
+                      te.section_title_he ?? "",
+                    )
+                  : occ.maamar_id;
+              const yrLbl =
+                te !== undefined
+                  ? yearDisplayUi(uiLang, te.year_he ?? "", te.year_numeric)
+                  : "";
+              const href =
+                actions.buildMaamarUrl?.(occ.maamar_id, {
+                  seg: occ.seg_indices[0] ?? null,
+                }) ?? `/maamar/${occ.maamar_id}`;
+              return (
+                <a
+                  key={`${top.topic_id}-${occ.maamar_id}-${String(idx)}`}
+                  className="locus-chip"
+                  href={href}
+                >
+                  <div className="chip-meta-en" dir={dir}>
+                    {te !== undefined ? `${secLbl} · ${yrLbl}` : occ.maamar_id}
+                  </div>
+                  <div dir="rtl">{occ.angle_summary_he ?? ""}</div>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      );
+    });
+  };
+
+  const renderQuestions = (): ReactNode => {
+    const allMaamarimReady =
+      flatTocList.length > 0 &&
+      flatTocList.every((e) => maamarCache[e.maamar_id] !== undefined);
+    if (graph === null || !allMaamarimReady) {
+      return (
+        <div className="loading-state" dir={dir}>
+          {dict.loadingQuestions}
+        </div>
+      );
+    }
+
+    const matrixCards = (graph.kushya_matrix ?? []).filter(
+      (km) =>
+        q === "" ||
+        matchesQuery(
+          [
+            km.label_he,
+            km.question_summary_he ?? "",
+            ...km.occurrences.flatMap((o) => [o.title_he, o.year_he ?? ""]),
+          ],
+          q,
+          { domain: "topic" },
+        ),
+    );
+
+    const singleCards: ReactNode[] = [];
+    for (const entry of flatTocList) {
+      const mDoc = maamarCache[entry.maamar_id];
+      if (mDoc === undefined) continue;
+      const secLbl = sectionTitleUi(
+        uiLang,
+        entry.section_id ?? "",
+        entry.section_title_he ?? "",
+      );
+      const yrLbl = yearDisplayUi(
+        uiLang,
+        entry.year_he ?? "",
+        entry.year_numeric,
+      );
+
+      for (const k of mDoc.mavo?.kushyos ?? []) {
+        if (
+          q !== "" &&
+          !matchesQuery(
+            [
+              k.question_he,
+              k.label_he,
+              entry.header_he,
+              entry.section_title_he ?? "",
+              SECTION_LABELS_EN[entry.section_id ?? ""] ?? "",
+            ],
+            q,
+            { domain: "topic" },
+          )
+        ) {
+          continue;
+        }
+        const href =
+          actions.buildMaamarUrl?.(entry.maamar_id, {
+            seg: k.raised_in_seg,
+            kushya: k.kushya_id,
+          }) ?? `/maamar/${entry.maamar_id}/${String(k.raised_in_seg)}?kushya=${k.kushya_id}`;
+
+        singleCards.push(
+          <a
+            key={`${entry.maamar_id}-${k.kushya_id}`}
+            className="index-card index-card-link"
+            href={href}
+          >
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: "0.5rem",
+                flexWrap: "wrap",
+                marginBottom: "0.35rem",
+              }}
+            >
+              <span className="kushya-badge" dir={dir}>
+                {dict.kindDiscourseKushya}
+              </span>
+              <span className="occ-chip" dir={dir}>
+                {secLbl} · {yrLbl}
+              </span>
+            </div>
+            <h3 dir="rtl" style={{ fontSize: "1.05rem", marginBottom: "0.35rem" }}>
+              {entry.header_he}
+            </h3>
+            <p className="glossary-def" dir="rtl" style={{ marginBottom: 0 }}>
+              {k.question_he}
+            </p>
+          </a>,
+        );
+      }
+
+      for (const p of mDoc.parallels ?? []) {
+        const gq = p.guiding_question_he ?? "";
+        if (gq === "") continue;
+        if (
+          q !== "" &&
+          !matchesQuery(
+            [
+              gq,
+              p.target_work.sefer_he,
+              entry.header_he,
+              entry.section_title_he ?? "",
+            ],
+            q,
+            { domain: "topic" },
+          )
+        ) {
+          continue;
+        }
+        const href =
+          actions.buildMaamarUrl?.(entry.maamar_id, {
+            seg: p.seg_index,
+            parallel: p.parallel_id,
+          }) ?? `/maamar/${entry.maamar_id}/${String(p.seg_index)}?parallel=${p.parallel_id}`;
+        singleCards.push(
+          <a
+            key={`${entry.maamar_id}-${p.parallel_id}`}
+            className="index-card index-card-link"
+            href={href}
+          >
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: "0.5rem",
+                flexWrap: "wrap",
+                marginBottom: "0.35rem",
+              }}
+            >
+              <span className="kushya-badge" dir={dir}>
+                {dict.kindParallelIyun(seferTitleUi(p.target_work.sefer_he))}
+              </span>
+              <span className="occ-chip" dir={dir}>
+                {secLbl} · {yrLbl}
+              </span>
+            </div>
+            <h3 dir="rtl" style={{ fontSize: "1.05rem", marginBottom: "0.35rem" }}>
+              {entry.header_he}
+            </h3>
+            <p className="glossary-def" dir="rtl" style={{ marginBottom: 0 }}>
+              {gq}
+            </p>
+          </a>,
+        );
+      }
+    }
+
+    if (matrixCards.length === 0 && singleCards.length === 0) {
+      return (
+        <p dir={dir} style={{ textAlign: "center", color: "var(--ink-muted)" }}>
+          {dict.noTopicsFound}
+        </p>
+      );
+    }
+
+    return (
+      <>
+        <h3 className="graph-section-heading" dir={dir}>
+          {dict.kushyaMatrixHeading} ({matrixCards.length})
+        </h3>
+        {matrixCards.map((km) => (
+          <div key={km.kushya_id} className="index-card">
+            <h3 dir="rtl">{km.label_he}</h3>
+            {(km.anchor_refs?.length ?? 0) > 0 && (
+              <div className="locus-chips" style={{ marginBottom: "0.5rem" }}>
+                {(km.anchor_refs ?? []).map((ar, idx) => (
+                  <span key={`${km.kushya_id}-ar-${String(idx)}`} className="occ-chip era" dir="rtl">
+                    {formatRefUi(ar.sefaria_ref, ar.display_he)}
+                  </span>
+                ))}
+              </div>
+            )}
+            {km.question_summary_he !== undefined &&
+              km.question_summary_he !== "" && (
+                <p className="glossary-def" dir="rtl">
+                  {km.question_summary_he}
+                </p>
+              )}
+            <div className="locus-chips">
+              {km.occurrences.map((occ, idx) => {
+                const te = tocById[occ.maamar_id];
+                const secLbl =
+                  te !== undefined
+                    ? sectionTitleUi(
+                        uiLang,
+                        te.section_id ?? "",
+                        te.section_title_he ?? "",
+                      )
+                    : occ.parsha_id ?? occ.maamar_id;
+                const yrLbl =
+                  te !== undefined
+                    ? yearDisplayUi(uiLang, te.year_he ?? "", te.year_numeric)
+                    : occ.year_he ?? "";
+                const href =
+                  actions.buildMaamarUrl?.(occ.maamar_id, { seg: occ.seg_index }) ??
+                  `/maamar/${occ.maamar_id}/${String(occ.seg_index)}`;
+                return (
+                  <a
+                    key={`${km.kushya_id}-occ-${occ.maamar_id}-${String(idx)}`}
+                    className="locus-chip"
+                    href={href}
+                  >
+                    <div className="chip-meta-en" dir={dir}>
+                      {secLbl} · {yrLbl}
+                    </div>
+                    <div dir="rtl">{occ.title_he}</div>
+                    {occ.kushya_excerpt_he !== undefined &&
+                      occ.kushya_excerpt_he !== "" && (
+                        <div className="text-muted-sm" dir="rtl">
+                          {occ.kushya_excerpt_he}
+                        </div>
+                      )}
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+
+        <h3
+          className="graph-section-heading"
+          dir={dir}
+          style={{ marginTop: "1.4rem" }}
+        >
+          {dict.kushyaSingleHeading} ({singleCards.length})
+        </h3>
+        {singleCards}
+      </>
+    );
+  };
+
+  const renderBridges = (): ReactNode => {
+    if (graph === null) {
+      return (
+        <div className="loading-state" dir={dir}>
+          {dict.loadingBridges}
+        </div>
+      );
+    }
+
+    const clusters = (graph.halacha_bridge_graph ?? []).filter(
+      (b) =>
+        q === "" ||
+        matchesQuery(
+          [
+            b.halacha_display_he ?? "",
+            b.halacha_work_he ?? "",
+            b.halacha_ref ?? "",
+            ...b.occurrences.flatMap((o) => [
+              o.title_he,
+              o.synthesis_excerpt_he ?? "",
+            ]),
+          ],
+          q,
+          { domain: "topic" },
+        ),
+    );
+
+    const rarePairs = (graph.rare_pair_bridges ?? []).filter(
+      (rp) =>
+        q === "" ||
+        matchesQuery(
+          [
+            rp.display_a_he ?? "",
+            rp.ref_a ?? "",
+            rp.display_b_he ?? "",
+            rp.ref_b ?? "",
+            ...rp.maamar_occurrences.map((o) => o.title_he),
+          ],
+          q,
+          { domain: "topic" },
+        ),
+    );
+
+    if (clusters.length === 0 && rarePairs.length === 0) {
+      return (
+        <p dir={dir} style={{ textAlign: "center", color: "var(--ink-muted)" }}>
+          {dict.noTopicsFound}
+        </p>
+      );
+    }
+
+    return (
+      <>
+        <h3 className="graph-section-heading" dir={dir}>
+          {dict.halachaBridgeGraphHeading} ({clusters.length})
+        </h3>
+        {clusters.map((item) => (
+          <div key={item.bridge_id} className="index-card">
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: "0.6rem",
+                flexWrap: "wrap",
+                marginBottom: "0.35rem",
+              }}
+            >
+              <h3 dir="rtl">
+                {item.halacha_display_he ?? item.halacha_work_he ?? item.halacha_ref ?? ""}
+              </h3>
+              {item.halacha_stream !== undefined && item.halacha_stream !== "" && (
+                <span className="occ-chip era" dir={dir}>
+                  {streamLabelUi(uiLang, { intellectual_stream: item.halacha_stream })}
+                </span>
+              )}
+            </div>
+            <div className="locus-chips">
+              {item.occurrences.map((occ, idx) => {
+                const te = tocById[occ.maamar_id];
+                const secLbl =
+                  te !== undefined
+                    ? sectionTitleUi(
+                        uiLang,
+                        te.section_id ?? "",
+                        te.section_title_he ?? "",
+                      )
+                    : occ.parsha_id ?? occ.maamar_id;
+                const yrLbl =
+                  te !== undefined
+                    ? yearDisplayUi(uiLang, te.year_he ?? "", te.year_numeric)
+                    : occ.year_he ?? "";
+                const href =
+                  actions.buildMaamarUrl?.(occ.maamar_id, { seg: occ.seg_index }) ??
+                  `/maamar/${occ.maamar_id}/${String(occ.seg_index)}`;
+                return (
+                  <a
+                    key={`${item.bridge_id}-occ-${occ.maamar_id}-${String(idx)}`}
+                    className="locus-chip"
+                    href={href}
+                  >
+                    <div className="chip-meta-en" dir={dir}>
+                      {secLbl} · {yrLbl}
+                    </div>
+                    <div dir="rtl">{occ.title_he}</div>
+                    {occ.synthesis_excerpt_he !== undefined &&
+                      occ.synthesis_excerpt_he !== "" && (
+                        <div className="text-muted-sm" dir="rtl">
+                          {occ.synthesis_excerpt_he}
+                        </div>
+                      )}
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+
+        <h3
+          className="graph-section-heading"
+          dir={dir}
+          style={{ marginTop: "1.4rem" }}
+        >
+          {dict.rarePairBridgeHeading} ({rarePairs.length})
+        </h3>
+        {rarePairs.map((rp) => (
+          <div key={rp.bridge_id} className="index-card">
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: "0.6rem",
+                flexWrap: "wrap",
+                marginBottom: "0.35rem",
+              }}
+            >
+              <h3 dir="rtl">
+                {rp.display_a_he ?? rp.ref_a ?? ""} ⇄ {rp.display_b_he ?? rp.ref_b ?? ""}
+              </h3>
+              {rp.pair_idf_score !== undefined && (
+                <span className="occ-chip era" dir="ltr">
+                  IDF {rp.pair_idf_score.toFixed(2)}
+                </span>
+              )}
+            </div>
+            <div className="locus-chips">
+              {rp.maamar_occurrences.map((occ, idx) => {
+                const te = tocById[occ.maamar_id];
+                const secLbl =
+                  te !== undefined
+                    ? sectionTitleUi(
+                        uiLang,
+                        te.section_id ?? "",
+                        te.section_title_he ?? "",
+                      )
+                    : occ.parsha_id ?? occ.maamar_id;
+                const yrLbl =
+                  te !== undefined
+                    ? yearDisplayUi(uiLang, te.year_he ?? "", te.year_numeric)
+                    : occ.year_he ?? "";
+                const href =
+                  actions.buildMaamarUrl?.(occ.maamar_id, {
+                    seg: occ.seg_index_a ?? occ.seg_index_b ?? null,
+                  }) ?? `/maamar/${occ.maamar_id}`;
+                return (
+                  <a
+                    key={`${rp.bridge_id}-occ-${occ.maamar_id}-${String(idx)}`}
+                    className="locus-chip"
+                    href={href}
+                  >
+                    <div className="chip-meta-en" dir={dir}>
+                      {secLbl} · {yrLbl}
+                    </div>
+                    <div dir="rtl">{occ.title_he}</div>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </>
+    );
+  };
+
+  const renderMeshalim = (): ReactNode => {
+    if (graph === null) {
+      return (
+        <div className="loading-state" dir={dir}>
+          {dict.noGraphDataHint}
+        </div>
+      );
+    }
+
+    const filtered = (graph.mashal_index ?? []).filter(
+      (item) =>
+        q === "" ||
+        matchesQuery(
+          [
+            item.title_he,
+            ...(item.keywords_he ?? []),
+            ...item.occurrences.flatMap((o) => [o.title_he, o.excerpt_he ?? ""]),
+          ],
+          q,
+          { domain: "topic" },
+        ),
+    );
+
+    if (filtered.length === 0) {
+      return (
+        <p dir={dir} style={{ textAlign: "center", color: "var(--ink-muted)" }}>
+          {dict.noTopicsFound}
+        </p>
+      );
+    }
+
+    return (
+      <>
+        <h3 className="graph-section-heading" dir={dir}>
+          {dict.mashalIndexHeading} ({filtered.length})
+        </h3>
+        {filtered.map((item) => (
+          <div key={item.mashal_id} className="index-card">
+            <h3 dir="rtl">{item.title_he}</h3>
+            {(item.keywords_he?.length ?? 0) > 0 && (
+              <div className="locus-chips" style={{ marginBottom: "0.55rem" }}>
+                {(item.keywords_he ?? []).slice(0, 8).map((kw) => (
+                  <span key={kw} className="occ-chip" dir="rtl">
+                    {kw}
+                  </span>
+                ))}
+              </div>
+            )}
+            <div className="locus-chips">
+              {item.occurrences.map((occ, idx) => {
+                const te = tocById[occ.maamar_id];
+                const secLbl =
+                  te !== undefined
+                    ? sectionTitleUi(
+                        uiLang,
+                        te.section_id ?? "",
+                        te.section_title_he ?? "",
+                      )
+                    : occ.parsha_id ?? occ.maamar_id;
+                const yrLbl =
+                  te !== undefined
+                    ? yearDisplayUi(uiLang, te.year_he ?? "", te.year_numeric)
+                    : occ.year_he ?? "";
+                const href =
+                  actions.buildMaamarUrl?.(occ.maamar_id, { seg: occ.seg_index }) ??
+                  `/maamar/${occ.maamar_id}/${String(occ.seg_index)}`;
+                return (
+                  <a
+                    key={`${item.mashal_id}-occ-${occ.maamar_id}-${String(idx)}`}
+                    className="locus-chip"
+                    href={href}
+                  >
+                    <div className="chip-meta-en" dir={dir}>
+                      {secLbl} · {yrLbl}
+                    </div>
+                    <div dir="rtl">{occ.title_he}</div>
+                    {occ.excerpt_he !== undefined && occ.excerpt_he !== "" && (
+                      <div className="text-muted-sm" dir="rtl">
+                        {occ.excerpt_he}
+                      </div>
+                    )}
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </>
+    );
+  };
+
+  const renderLineage = (): ReactNode => {
+    if (graph === null) {
+      return (
+        <div className="loading-state" dir={dir}>
+          {dict.noGraphDataHint}
+        </div>
+      );
+    }
+
+    const filtered = (graph.lineage_triads ?? []).filter(
+      (trd) =>
+        q === "" ||
+        matchesQuery(
+          [
+            trd.title_he,
+            trd.synthesis_summary_he ?? "",
+            ...(trd.root_nodes ?? []).flatMap((n) => [
+              n.target_sefer_he ?? "",
+              n.author_he ?? "",
+              n.display_ref_he ?? "",
+            ]),
+            ...(trd.avnei_nezer_nodes ?? []).flatMap((n) => [
+              n.target_sefer_he ?? "",
+              n.display_ref_he ?? "",
+            ]),
+          ],
+          q,
+          { domain: "topic" },
+        ),
+    );
+
+    if (filtered.length === 0) {
+      return (
+        <p dir={dir} style={{ textAlign: "center", color: "var(--ink-muted)" }}>
+          {dict.noTopicsFound}
+        </p>
+      );
+    }
+
+    return (
+      <>
+        <h3 className="graph-section-heading" dir={dir}>
+          {dict.lineageTriadHeading} ({filtered.length})
+        </h3>
+        {filtered.map((trd) => {
+          const te = tocById[trd.maamar_id];
+          const secLbl =
+            te !== undefined
+              ? sectionTitleUi(
+                  uiLang,
+                  te.section_id ?? "",
+                  te.section_title_he ?? "",
+                )
+              : trd.parsha_id ?? trd.maamar_id;
+          const yrLbl =
+            te !== undefined
+              ? yearDisplayUi(uiLang, te.year_he ?? "", te.year_numeric)
+              : trd.year_he ?? "";
+          const targetHref =
+            actions.buildMaamarUrl?.(trd.maamar_id) ?? `/maamar/${trd.maamar_id}`;
+          return (
+            <div key={trd.triad_id} className="triad-diagram">
+              <div className="triad-diagram-title" dir="rtl">
+                {trd.title_he}
+              </div>
+              <div className="triad-flow" dir={dir}>
+                {(trd.root_nodes ?? []).map((rn, idx) => (
+                  <div
+                    key={`${trd.triad_id}-r-${String(idx)}`}
+                    className={`triad-tier-box${rn.source_text_available === false ? " is-unavailable" : ""}`}
+                  >
+                    <div className="chip-meta-en" dir={dir}>
+                      {dict.triadRootLabel}
+                    </div>
+                    <div dir="rtl" style={{ fontWeight: 700 }}>
+                      {seferTitleUi(rn.target_sefer_he ?? "")}
+                    </div>
+                    {rn.author_he !== undefined && rn.author_he !== "" && (
+                      <div className="text-muted-sm" dir={dir}>
+                        {authorNameUi(uiLang, rn.author_he)}
+                      </div>
+                    )}
+                    {rn.display_ref_he !== undefined && rn.display_ref_he !== "" && (
+                      <div className="text-muted-sm" dir="rtl">
+                        {rn.display_ref_he}
+                      </div>
+                    )}
+                  </div>
+                ))}
+
+                <span className="triad-arrow" aria-hidden="true">
+                  ←
+                </span>
+
+                {(trd.avnei_nezer_nodes ?? []).length > 0 ? (
+                  (trd.avnei_nezer_nodes ?? []).map((an, idx) => (
+                    <div
+                      key={`${trd.triad_id}-an-${String(idx)}`}
+                      className={`triad-tier-box${an.source_text_available === false ? " is-unavailable" : ""}`}
+                    >
+                      <div className="chip-meta-en" dir={dir}>
+                        {dict.triadAvneiNezerLabel}
+                      </div>
+                      <div dir="rtl" style={{ fontWeight: 700 }}>
+                        {seferTitleUi(an.target_sefer_he ?? "")}
+                      </div>
+                      {an.display_ref_he !== undefined &&
+                        an.display_ref_he !== "" && (
+                          <div className="text-muted-sm" dir="rtl">
+                            {an.display_ref_he}
+                          </div>
+                        )}
+                    </div>
+                  ))
+                ) : (
+                  <div className="triad-tier-box is-unavailable">
+                    <div className="chip-meta-en" dir={dir}>
+                      {dict.triadAvneiNezerLabel}
+                    </div>
+                    <div className="text-muted-sm" dir={dir}>
+                      —
+                    </div>
+                  </div>
+                )}
+
+                <span className="triad-arrow" aria-hidden="true">
+                  ←
+                </span>
+
+                <a
+                  className="triad-tier-box is-target"
+                  href={targetHref}
+                  style={{ textDecoration: "none", color: "inherit" }}
+                >
+                  <div className="chip-meta-en" dir={dir}>
+                    {dict.triadTargetLabel} · {secLbl} · {yrLbl}
+                  </div>
+                  <div dir="rtl" style={{ fontWeight: 700 }}>
+                    {trd.title_he}
+                  </div>
+                </a>
+              </div>
+              {trd.synthesis_summary_he !== undefined &&
+                trd.synthesis_summary_he !== "" && (
+                  <p
+                    className="glossary-def"
+                    dir="rtl"
+                    style={{ marginTop: "0.6rem", marginBottom: 0 }}
+                  >
+                    {trd.synthesis_summary_he}
+                  </p>
+                )}
+            </div>
+          );
+        })}
+      </>
+    );
+  };
+
+  const renderMotifs = (): ReactNode => {
+    if (collectiveMotifs === null) {
+      return (
+        <div className="loading-state" dir={dir}>
+          {dict.noGraphDataHint}
+        </div>
+      );
+    }
+
+    const filtered = collectiveMotifs.motifs.filter(
+      (m) =>
+        q === "" ||
+        matchesQuery(
+          [
+            m.title_he,
+            m.base_locus_he ?? "",
+            m.base_locus_ref ?? "",
+            ...m.witnesses.flatMap((w) => [
+              w.display_ref_he ?? "",
+              w.work_he,
+              w.note_he ?? "",
+              w.canonical_excerpt_he ?? "",
+            ]),
+            ...m.occurrences.flatMap((o) => [
+              o.anchor_exact_he ?? "",
+              o.cue_he ?? "",
+              tocById[o.maamar_id]?.header_he ?? "",
+            ]),
+          ],
+          q,
+          { domain: "topic" },
+        ),
+    );
+
+    if (filtered.length === 0) {
+      return (
+        <p dir={dir} style={{ textAlign: "center", color: "var(--ink-muted)" }}>
+          {dict.noMotifsFound}
+        </p>
+      );
+    }
+
+    return (
+      <>
+        <h3 className="graph-section-heading" dir={dir}>
+          {dict.collectiveMotifsHeading} ({filtered.length})
+        </h3>
+        {filtered.map((motif) => (
+          <div key={motif.motif_id} className="index-card">
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: "0.5rem",
+                flexWrap: "wrap",
+                marginBottom: "0.45rem",
+              }}
+            >
+              <h3 dir="rtl">{motif.title_he}</h3>
+              <span className="occ-chip era" dir={dir}>
+                {dict.witnessCountChip(motif.witnesses.length)}
+              </span>
+            </div>
+
+            {motif.witnesses.length > 0 && (
+              <div
+                className="collective-witness-list"
+                style={{ marginBottom: "0.75rem" }}
+              >
+                {motif.witnesses.map((w, idx) => {
+                  const relKey = w.relation_to_primary;
+                  const relLabel =
+                    relKey !== undefined && relKey in dict.motifRelations
+                      ? dict.motifRelations[
+                          relKey as keyof typeof dict.motifRelations
+                        ]
+                      : REL_LABELS[uiLang][relKey ?? ""] ?? "";
+                  const safeUrl = safeHttpUrl(w.source_url ?? w.sefaria_url);
+                  return (
+                    <div
+                      key={`${motif.motif_id}-w-${String(idx)}`}
+                      className={`collective-witness-card${w.is_primary === true ? " is-primary" : ""}`}
+                    >
+                      <div className="collective-witness-head">
+                        <span className="collective-witness-ref" dir="rtl">
+                          {formatRefUi(w.sefaria_ref, w.display_ref_he)}
+                        </span>
+                        <span className="collective-witness-meta">
+                          {relLabel !== "" && (
+                            <span className="occ-chip" dir={dir}>
+                              {relLabel}
+                            </span>
+                          )}
+                          {safeUrl !== "" && (
+                            <a
+                              className="sefaria-ext-link"
+                              href={safeUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              dir={dir}
+                            >
+                              {dict.openInSefaria}
+                            </a>
+                          )}
+                        </span>
+                      </div>
+                      {w.note_he !== undefined && w.note_he !== "" && (
+                        <p className="collective-witness-note" dir="rtl">
+                          {w.note_he}
+                        </p>
+                      )}
+                      {w.canonical_excerpt_he !== undefined &&
+                        w.canonical_excerpt_he !== "" && (
+                          <details className="collective-witness-details">
+                            <summary dir={dir}>{dict.showExcerptLabel}</summary>
+                            <div
+                              className="collective-witness-excerpt"
+                              dir="rtl"
+                            >
+                              <HighlightedExcerpt
+                                text={w.canonical_excerpt_he}
+                                quoteSpans={w.quote_spans}
+                              />
+                            </div>
+                          </details>
+                        )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            <div className="locus-chips">
+              {motif.occurrences.map((occ, idx) => {
+                const te = tocById[occ.maamar_id];
+                const secLbl =
+                  te !== undefined
+                    ? sectionTitleUi(
+                        uiLang,
+                        te.section_id ?? "",
+                        te.section_title_he ?? "",
+                      )
+                    : occ.maamar_id;
+                const yrLbl =
+                  te !== undefined
+                    ? yearDisplayUi(uiLang, te.year_he ?? "", te.year_numeric)
+                    : "";
+                const href =
+                  actions.buildMaamarUrl?.(occ.maamar_id, { seg: occ.seg_index }) ??
+                  `/maamar/${occ.maamar_id}/${String(occ.seg_index)}`;
+                return (
+                  <a
+                    key={`${motif.motif_id}-occ-${occ.maamar_id}-${String(idx)}`}
+                    className="locus-chip"
+                    href={href}
+                  >
+                    <div className="chip-meta-en" dir={dir}>
+                      {te !== undefined ? `${secLbl} · ${yrLbl}` : occ.maamar_id}
+                    </div>
+                    <div dir="rtl">
+                      {occ.anchor_exact_he ?? te?.header_he ?? occ.maamar_id}
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </>
+    );
+  };
+
+  let bodyNode: ReactNode;
+  if (topicSubtab === "concepts") bodyNode = renderConcepts();
+  else if (topicSubtab === "questions") bodyNode = renderQuestions();
+  else if (topicSubtab === "bridges") bodyNode = renderBridges();
+  else if (topicSubtab === "meshalim") bodyNode = renderMeshalim();
+  else if (topicSubtab === "lineage") bodyNode = renderLineage();
+  else bodyNode = renderMotifs();
+
+  return (
+    <>
+      <header className="index-hero" dir={dir}>
+        <h2 dir={dir}>{dict.topicsHeroTitle}</h2>
+        <p dir={dir}>{dict.topicsHeroSub}</p>
+        <nav className="index-subtabs" dir={dir}>
+          {subtabs.map((tab) => {
+            const active = topicSubtab === tab.id;
+            return (
+              <a
+                key={tab.id}
+                className={`subtab-btn${active ? " active" : ""}`}
+                data-subtab={tab.id}
+                href={actions.buildTopicsUrl?.(tab.id, topicQuery) ?? `/topics/${tab.id}`}
+                aria-current={active ? "page" : undefined}
+                dir={dir}
+              >
+                {tab.label}
+              </a>
+            );
+          })}
+        </nav>
+        <input
+          type="search"
+          id="topic-search"
+          className="wide-search"
+          placeholder={dict.topicSearchPlaceholder}
+          dir={dir}
+          value={topicQuery}
+          onChange={(e) => actions.setTopicQuery?.(e.target.value, false)}
+          onBlur={(e) => actions.setTopicQuery?.(e.target.value, true)}
+        />
+      </header>
+      <div id="topics-content" className="index-results-area">
+        {bodyNode}
+      </div>
+    </>
+  );
+}

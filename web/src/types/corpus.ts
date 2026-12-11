@@ -154,6 +154,23 @@ export interface TocVolume {
   readonly sections: readonly TocSection[];
 }
 
+export interface TocChronologicalYear {
+  readonly year_he: string;
+  readonly year_numeric: number;
+  readonly historical_era?: string;
+  readonly era_label_he?: string;
+  readonly historical_note_he?: string;
+  readonly maamar_ids: readonly string[];
+}
+
+export interface TocSpecialOccasionEntry {
+  readonly bucket_id: string;
+  readonly group_category?: string;
+  readonly label_he: string;
+  readonly description_he?: string;
+  readonly maamar_ids: readonly string[];
+}
+
 export interface TocOccasionBucket {
   readonly bucket_id: string;
   readonly label_he: string;
@@ -164,6 +181,8 @@ export interface TocOccasionBucket {
 export interface TocDocument {
   readonly schema_version: string;
   readonly volumes: readonly TocVolume[];
+  readonly chronological_years?: readonly TocChronologicalYear[];
+  readonly special_occasions_index?: readonly TocSpecialOccasionEntry[];
   readonly occasion_buckets?: readonly TocOccasionBucket[];
   readonly future_sections?: readonly {
     readonly section_id: string;
@@ -254,9 +273,16 @@ export interface OpeningAnchor {
   readonly focus_quote_he?: string;
 }
 
+export interface HalachaToChassidusBridge {
+  readonly halachic_topic_he?: string;
+  readonly conceptual_translation_he?: string;
+  readonly source_ref_he?: string;
+}
+
 export interface CoreYesod {
   readonly statement_he: string;
   readonly intellectual_roots?: readonly string[];
+  readonly halacha_to_chassidus_bridge?: HalachaToChassidusBridge | null;
 }
 
 export interface HalachaBridge {
@@ -590,6 +616,7 @@ export interface TopicItem {
   readonly topic_id: string;
   readonly facet_id: string;
   readonly term_he: string;
+  readonly aliases_he?: readonly string[];
   readonly glossary_definition_he: string;
   readonly related_topic_ids?: readonly string[];
   readonly occurrences: readonly TopicOccurrence[];
@@ -616,6 +643,7 @@ export interface SourceAppearance {
 export interface SourceLocus {
   readonly sefaria_ref: string;
   readonly sefaria_url?: string;
+  readonly source_url?: string;
   readonly display_ref_he?: string;
   readonly sort_key?: string;
   readonly canonical_snippet_he?: string;
@@ -681,6 +709,8 @@ export interface CollectiveMotif {
   readonly motif_id: string;
   readonly title_he: string;
   readonly cue_family?: string;
+  readonly base_locus_ref?: string;
+  readonly base_locus_he?: string;
   readonly witnesses: readonly CollectiveMotifWitness[];
   readonly occurrences: readonly CollectiveMotifOccurrence[];
 }
@@ -702,4 +732,119 @@ export interface ReturnTrailEntry {
   readonly segIndex: number | null;
   readonly subIndex: number | null;
   readonly titleHe: string;
+}
+
+export interface KushyaMatrixOccurrence {
+  readonly maamar_id: string;
+  readonly title_he: string;
+  readonly parsha_id?: string;
+  readonly year_he?: string;
+  readonly year_num?: number;
+  readonly occasion_he?: string;
+  readonly seg_index: number;
+  readonly kushya_excerpt_he?: string;
+  readonly opening_catalyst_ref?: string;
+}
+
+export interface KushyaMatrixItem {
+  readonly kushya_id: string;
+  readonly label_he: string;
+  readonly anchor_refs?: readonly {
+    readonly sefaria_ref: string;
+    readonly display_he?: string;
+  }[];
+  readonly question_summary_he?: string;
+  readonly occurrences: readonly KushyaMatrixOccurrence[];
+}
+
+export interface HalachaBridgeGraphOccurrence {
+  readonly maamar_id: string;
+  readonly title_he: string;
+  readonly parsha_id?: string;
+  readonly year_he?: string;
+  readonly seg_index: number;
+  readonly source_type?: string;
+  readonly synthesis_excerpt_he?: string;
+  readonly citation_id?: string;
+}
+
+export interface HalachaBridgeGraphItem {
+  readonly bridge_id: string;
+  readonly halacha_ref?: string;
+  readonly halacha_display_he?: string;
+  readonly halacha_work_he?: string;
+  readonly halacha_stream?: string;
+  readonly occurrences: readonly HalachaBridgeGraphOccurrence[];
+}
+
+export interface RarePairOccurrence {
+  readonly maamar_id: string;
+  readonly title_he: string;
+  readonly parsha_id?: string;
+  readonly year_he?: string;
+  readonly seg_index_a?: number;
+  readonly seg_index_b?: number;
+}
+
+export interface RarePairBridgeItem {
+  readonly bridge_id: string;
+  readonly ref_a?: string;
+  readonly display_a_he?: string;
+  readonly ref_b?: string;
+  readonly display_b_he?: string;
+  readonly pair_idf_score?: number;
+  readonly maamar_occurrences: readonly RarePairOccurrence[];
+  readonly external_bridges?: readonly string[];
+}
+
+export interface MashalOccurrence {
+  readonly maamar_id: string;
+  readonly title_he: string;
+  readonly parsha_id?: string;
+  readonly year_he?: string;
+  readonly seg_index: number;
+  readonly excerpt_he?: string;
+}
+
+export interface MashalIndexItem {
+  readonly mashal_id: string;
+  readonly motif_key?: string;
+  readonly title_he: string;
+  readonly keywords_he?: readonly string[];
+  readonly occurrences: readonly MashalOccurrence[];
+}
+
+export interface LineageTriadNode {
+  readonly parallel_id?: string;
+  readonly source_text_available?: boolean;
+  readonly target_sefer_he?: string;
+  readonly author_he?: string;
+  readonly intellectual_stream?: string;
+  readonly sefaria_ref?: string;
+  readonly display_ref_he?: string;
+  readonly relationship_type?: string;
+  readonly seg_index?: number;
+  readonly one_line_note_he?: string;
+}
+
+export interface LineageTriadItem {
+  readonly triad_id: string;
+  readonly maamar_id: string;
+  readonly title_he: string;
+  readonly parsha_id?: string;
+  readonly year_he?: string;
+  readonly root_nodes?: readonly LineageTriadNode[];
+  readonly avnei_nezer_nodes?: readonly LineageTriadNode[];
+  readonly synthesis_summary_he?: string;
+  readonly shared_anchors?: readonly string[];
+}
+
+export interface GraphDocument {
+  readonly schema_version?: string;
+  readonly generated_at?: string;
+  readonly kushya_matrix?: readonly KushyaMatrixItem[];
+  readonly halacha_bridge_graph?: readonly HalachaBridgeGraphItem[];
+  readonly rare_pair_bridges?: readonly RarePairBridgeItem[];
+  readonly mashal_index?: readonly MashalIndexItem[];
+  readonly lineage_triads?: readonly LineageTriadItem[];
 }
