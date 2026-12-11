@@ -776,7 +776,13 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "quote_spans": [
+        [
+          328,
+          359
+        ]
+      ]
     },
     {
       "citation_id": "cit-vag-vayeshev-5678-01-26-077",
@@ -786,14 +792,16 @@
         "char_end": 328,
         "exact_text": "איתא בספה\"ק שחשדוהו למתגאה ומתנשא למלוך עליהם"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "אור החיים על בראשית ל״ז:ח׳:ב׳",
-      "sefaria_ref": "Or HaChaim on Genesis 37:8:2",
-      "sefaria_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis_37.8.2",
-      "canonical_excerpt_he": "עוד יכונו לומר בכפל הדברים על זה הדרך: להיות שאתה חושב למלוך, לזה בא החלום שתמלוך וגו׳, וכמו כן המשול וגו׳, והכונה בזה ״רעיונך על משכבך סליקו״ (דניאל ב:כט).",
-      "attribution_note_he": "באור החיים הקדוש (בראשית לז, ח) מבאר שחשדו אחי יוסף שהוא חושב למלוך עליהם, ולכן בא לו חלום המלוכה בבחינת \"רעיונך על משכבך סליקו\".",
+      "display_ref_he": "ליקוטי הלכות ד׳:ט׳:א׳",
+      "sefaria_ref": "Likutei Halakhot, Yoreh Deah, Laws of Meat and Milk 4:9:1",
+      "sefaria_url": "https://www.sefaria.org/Likutei_Halakhot%2C_Yoreh_Deah%2C_Laws_of_Meat_and_Milk_4.9.1",
+      "canonical_excerpt_he": "ועל-כן השבטים כשפגמו במכירת יוסף שחטו שעיר עזים, כי עקר המחלקת שלהם היה בענין המלכות, שאמרו שיוסף רוצה למלך עליהם שלא כדין, ולפי דעתם נדמה להם שיוסף רוצה למלך רק על-ידי העזות, חס ושלום, והם רצו להתגבר בעזות שלהם נגדו, על-כן שחטו שעיר עזים, שהוא בחינת עזות. וכן יהודה אמר לתמר, \"אנכי אשלח גדי עזים מן הצאן\", כי עקר המלחמה בענין עזות דקדשה ולהפך, חס ושלום, הוא בתאות המשגל, ששם עקר אחיזת העזות דסטרא אחרא, כי בו עז בו תוקפא. ויהודה היה צריך אז לברר העזות דקדשה שמשם עקר מלכות דקדשה, בחינת מלכות דוד ומשיח שיצא ממנו על-ידי-זה, שנאמר עליו, \"ה' בעזך ישמח מלך\", בחינת ויתן עז למלכו וירם קרן משיחו. על-כן אמר אז, \"אנכי אשלח גדי עזים\", 'גדי עזים' דיקא, כי...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "attribution_note_he": "בישמח משה מובא שהשבטים חשדו ביוסף שהתגאה עליהם למלוך ושחלומו בא מרוב מחשבותיו ודבריו",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
@@ -802,48 +810,14 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vag-vayeshev-5678-01-26-077",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.501,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.2636,
-            "relevance": 0.3775,
-            "topic_alignment": 0.483,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 0.92
-          },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
+        "audit_id": "aud-cit-vag-vayeshev-5678-01-26-077-w1"
       },
-      "source_provider": "sefaria",
-      "source_license": "CC0",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/",
-      "chain_children": [
-        {
-          "citation_id": "cit-vayeshev-5678-01-s26-05",
-          "sefaria_ref": "Genesis 37:8",
-          "display_he": "בראשית ל״ז:ח׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          39,
-          86
-        ]
-      ]
+      "source_url": "https://www.sefaria.org/Likutei_Halakhot%2C_Yoreh_Deah%2C_Laws_of_Meat_and_Milk_4.9.1",
+      "motif_id": "motif-bereshit-rabbah-84-chshdhv-tgah-89de12",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Likutei_Halakhot%2C_Yoreh_Deah%2C_Laws_of_Meat_and_Milk_4.9.1"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s26-02",
@@ -1238,7 +1212,13 @@
       "source_license": "CC-BY-NC",
       "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "quote_spans": [
+        [
+          328,
+          359
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s27-01",

@@ -1097,7 +1097,9 @@
       "sefaria_ref": "Pri Etz Chaim, Gate of The New Month, Chanukah, and Purim 4:9",
       "sefaria_url": "https://www.sefaria.org/Pri_Etz_Chaim,_Gate_of_The_New_Month,_Chanukah,_and_Purim_4.9",
       "canonical_excerpt_he": "בענין חנוכה - בברכות, תחלה תכוין, כי הלא יש תוספות קדושה יותר מבחול, כמו שיש בשבת וי\"ט ור\"ח, רק שאינו דומה להם. אמנם נלע\"ד ששמעתי ממורי זלה\"ה, לידע איך בחול איהו בנצח ואיהי בהוד, ובחנוכה ופורים הוי תרוויהו בהוד, ואדרבא נראה כי הוא גרוע מבחול, אך הענין כי בחול יעקב לקח הארת שניהם דידיה ודידה, מן נצח ומן הוד, ואח\"כ נותן חלק ההוד בה אל הנוקבא, נמצא כי היא טפילה אליו. אך בחנוכה ופורים, היא יונקת מן ההוד ע\"י עצמה, שלא על ידו, וזה תוספות קדושה אליה:",
-      "attribution_note_he": "בספר פרי עץ חיים (שער ר\"ח חנוכה ופורים פרק ד', ט') מובא בשם האר\"י ז\"ל כי ימי חנוכה ופורים עומדים בבחינת ספירת ההוד.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "attribution_note_he": "מבואר בכתבי האר״י בפרי עץ חיים ובשער הכוונות וכן במגלה עמוקות שימי חנוכה מאירים בספירת הוד",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
@@ -1106,27 +1108,33 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vag-chanukah-5673-04-03-012",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7278,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.57,
-            "relevance": 0.8688,
-            "topic_alignment": 0.6846,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 0.92
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
+        "audit_id": "aud-cit-vag-chanukah-5673-04-03-012"
       },
-      "source_provider": "sefaria",
+      "source_url": "https://www.sefaria.org/Pri_Etz_Chaim,_Gate_of_The_New_Month,_Chanukah,_and_Purim_4.9",
+      "motif_id": "motif-tikkunei-zohar-57-chnkh-hd-18b53f",
+      "collective_witnesses": [
+        {
+          "sefaria_ref": "Sha'ar HaKavanot Sermons on the Festival of Hanukkah 2",
+          "display_ref_he": "שער הכוונות, דרושי חג חנוכה",
+          "relation_to_primary": "same_lineage",
+          "source_provider": "sefaria",
+          "era_year": 1620,
+          "stream": "kabbalah_rishonim",
+          "source_url": "https://www.sefaria.org/Sha'ar_HaKavanot_Sermons_on_the_Festival_of_Hanukkah_2",
+          "sefaria_url": "https://www.sefaria.org/Sha'ar_HaKavanot_Sermons_on_the_Festival_of_Hanukkah_2",
+          "note_he": "מכתבי האר״י המבאר שבחנוכה שניהם בספירת הוד"
+        },
+        {
+          "sefaria_ref": "Dicta:מגלה עמוקות חלק ב#387",
+          "display_ref_he": "מגלה עמוקות חלק ב (קטע שפ״ז)",
+          "relation_to_primary": "echoes_earlier",
+          "source_provider": "dicta_library",
+          "era_year": 1650,
+          "stream": "rishonim",
+          "source_url": "https://library.dicta.org.il/",
+          "note_he": "מבאר כדברי האר״י שבימי חנוכה ההארה היא בהוד"
+        }
+      ],
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pri Etz Chaim",
@@ -1372,11 +1380,13 @@
       "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "בני יששכר, מאמרי חדשי כסלו וטבת ד׳:פ״ח:ח׳",
-      "sefaria_ref": "Bnei Yissaschar, Kislev and Tevet 4:88:8",
-      "sefaria_url": "https://www.sefaria.org/Bnei_Yissaschar,_Kislev_and_Tevet_4.88.8",
-      "canonical_excerpt_he": "...משארז\"ל לשנ\"ה אחר\"ת קבעום וכו' למה המתינו עד שנה האחרת (עמשש\"ל) וכעת נאמר הגם שנסכים שידעו ברוה\"ק שהנס שנתגלה מאור בגבהי מרומים נקבע לדורות שיתגלה האור בכל שנה עכ\"ז לא לא קבעו הי\"ט בקביעות בשנה הראשונה כי לא ידעו אימתי יקבעו. אם יקבעו שהי\"ט יהי' מתחיל תמיד בכל שנה מן יום האחרון של תקופת תשר\"י שאז היא ליל הארוכ' ביותר ע\"פ תקופת החמ' כי זה הי' עיקר הפלגת הנס כמש\"ל או לא ישתנה סדר ימי זה היו\"ט משארי המועדים הנקבעין לימות הלבנ' ויתחיל היו\"ט הזה תמיד מן יום כ\"ה כסל\"ו כמו שהי' בזמן הנס ולא באו לידיבירור ידיע' הזאת עד לשנ\"ה האחר\"ת אשר זכי הראות ראו אור נצ\"ח והו\"ד מתנוצץ דייקא ביום כ\"ה כסל'ו הגם שלא הי' אז ליל הארוכ'. אז הכירו וידעו כי חפץ הש\"י שלא...",
-      "attribution_note_he": "בספר בני יששכר (מאמרי כסלו וטבת, ד':פ\"ח:ח') עומד על השאלה בדברי הגמרא 'לשנה אחרת קבעום', מדוע המתינו עד שנה האחרת ולא קבעו את החג בשנה הראשונה.",
+      "display_ref_he": "ישמח משה, פרשת וישב ט׳:ה׳",
+      "sefaria_ref": "Yismach Moshe, Vayeshev 9:5",
+      "sefaria_url": "https://www.sefaria.org/Yismach_Moshe,_Vayeshev_9.5",
+      "canonical_excerpt_he": "...מה שיש לדקדק בלשון הגמרא דשבת (דף כ\"א:) בכ\"ה בכסליו יומא דחנוכה תמני אינון וכו', לשנה אחרת קבעום ועשאום ימים טובים בהלל והודאה. דלמה המתינו על שנה אחרת, הוה להו לתקן תיכף אחר הנס שיהיה בכל שנה יום טוב כשיגיע זמן זה. וכן בנוסח על הניסים דחנוכה ולעמך ישראל עשית תשועה גדולה ופורקן כהיום הזה, דתיבת כהיום הזה אין לו ביאור. ועוד יש לדקדק דאמר קודם ולך עשית שם גדול וכו' ולעמך ישראל וכו', הלא השם הגדול נסבב מן הישועה, והוה ליה לסדר מן הקודם אל המאוחר. ועוד דכבר אמר לעיל מסרת גבורים וכו' והיינו הישועה והפורקן, ולמה כפל הדברים. ועוד יש לדקדק דקדוק עצום, דלמה בעל הניסים דפורים לא נסדר רק הנס, ולא נאמר כלל מה שקבעו ותקנו אחר כך, וכאן נאמר מה שתקנו אחר...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "attribution_note_he": "הישמח משה מקשה מדוע המתינו לשנה אחרת ולא תיקנו מיד אחר הנס",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
@@ -1385,37 +1395,42 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vag-chanukah-5673-04-04-014",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6472,
-          "weakest_dimension": "chronological_plausibility",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.6296,
-            "relevance": 0.9,
-            "topic_alignment": 0.7548,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 0.35
-          },
-          "action_flags": [
-            "UNATTRIBUTED_LATE_CONCURRENCY"
-          ],
-          "recommended_action": "re_retrieve_classical_or_prune"
-        }
+        "audit_id": "aud-cit-vag-chanukah-5673-04-04-014"
       },
-      "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Bnei Yisaschar, Piotrkow 1883",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001763733",
+      "source_url": "https://www.sefaria.org/Yismach_Moshe,_Vayeshev_9.5",
+      "motif_id": "motif-shabbat-21b-mtnv-ad-2ae599",
+      "collective_witnesses": [
+        {
+          "sefaria_ref": "Bnei Yissaschar, Kislev and Tevet 4:88:8",
+          "display_ref_he": "בני יששכר, מאמרי חדשי כסלו וטבת ד׳:פ״ח:ח׳",
+          "relation_to_primary": "independent",
+          "source_provider": "sefaria",
+          "era_year": 1866,
+          "stream": "classic_chassidus",
+          "source_url": "https://www.sefaria.org/Bnei_Yissaschar,_Kislev_and_Tevet_4.88.8",
+          "sefaria_url": "https://www.sefaria.org/Bnei_Yissaschar,_Kislev_and_Tevet_4.88.8",
+          "note_he": "מקשה מדוע המתינו עד השנה האחרת ולא קבעו את החג בשנה הראשונה"
+        },
+        {
+          "sefaria_ref": "Ben Yehoyada on Shabbat 21b:4",
+          "display_ref_he": "בן יהוידע על שבת כ״א ע״ב:ד׳",
+          "relation_to_primary": "echoes_earlier",
+          "source_provider": "sefaria",
+          "era_year": 1909,
+          "stream": "lomdus_halacha",
+          "source_url": "https://www.sefaria.org/Ben_Yehoyada_on_Shabbat_21b.4",
+          "sefaria_url": "https://www.sefaria.org/Ben_Yehoyada_on_Shabbat_21b.4",
+          "note_he": "מביא את הקושיה המפורסמת מדוע לא קבעום מן השנה הראשונה"
+        }
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Yismach_Moshe,_Vayeshev_9.5",
       "quote_spans": [
         [
-          34,
-          57
+          131,
+          154
         ]
       ]
     },

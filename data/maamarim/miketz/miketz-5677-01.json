@@ -3125,14 +3125,16 @@
         "char_end": 120,
         "exact_text": "דאיתא בספה\"ק שיש בכאן רמז על חנוכה שהרי כשתצרף אות ח' של טבח עם אותיות והכן"
       },
-      "category": "midrash_aggadah",
+      "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "אליה רבה על שלחן ערוך אורח חיים תר״ע:י׳",
-      "sefaria_ref": "Eliyah Rabbah on Shulchan Arukh, Orach Chayim 670:10",
-      "sefaria_url": "https://www.sefaria.org/Eliyah_Rabbah_on_Shulchan_Arukh%2C_Orach_Chayim_670.10",
-      "canonical_excerpt_he": "[י] [לבוש] וקראום חנוכה וכו'. עוד יש לומר נוטריקון שמונה נרות והלכה כבית הלל (ר' דוד אבודרהם) בפרשת מקץ וטבוח טבח והכן ח' מטבח והכן הם אותיות חנוכה וסמך לסעודות שעושין בחנוכה ואותיות וטבח טבח בגימטריא ארבעים וארבע כמו הנרות של חנוכה (שלטי גיבורים קע\"ז):",
-      "attribution_note_he": "מובא באליה רבה על שלחן ערוך אורח חיים תר״ע י׳ בשם הספרים שצירוף האות ח׳ של טבח עם אותיות והכן עולה אותיות חנוכה.",
+      "display_ref_he": "שפת אמת, בראשית, מקץ י״ב:ג׳",
+      "sefaria_ref": "Sefat Emet, Genesis, Miketz 12:3",
+      "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz_12.3",
+      "canonical_excerpt_he": "...להתקיים בפועל כל שהי' שלום בין השבטים. ובמד' טבח והכן זו שבת כו'. והמפרשים כתבו רמז על חנוכה. והכל אחד כי הכנה לשבת היינו ביטול ימי המעשה להשבת זה בחי' יו\"ט של חנוכה היינו הארה הנמצאת גם בימות החול. כי באמת יש לכל הדברים אחיזה בשורש השבת כנ\"ל שנק' תכלית שמים וארץ. רק כמו שכ' חז\"ל עוה\"ז דומה לפרוזדור בפני עוה\"ב. כן ימות החול הכנה לשבת. וכמו כן לעולם עד שנאמר יכין רשע וצדיק ילבש. וכן למעלה מזה כשמתרומם האדם צריך להיות ביטול והכנה למה שלמעלה הימנו ובאופן זה נברא העולם והאדם לבטל כל המעשים אל התכלית וימי המעשה אל השבת כנ\"ל. ושם חנוכה ג\"כ רמז להארת המנוחה שנמצא ממנה גם בימי המעשה על ידי הביטול כנ\"ל וזהו חנו כה:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "attribution_note_he": "בשפת אמת מביא בשם המפרשים שיש בפסוק וטבוח טבח והכן רמז על חנוכה ומבאר ענין ההכנה לשבת",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
@@ -3141,31 +3143,20 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vag-miketz-5677-01-09-022",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.596,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.3927,
-            "relevance": 0.6836,
-            "topic_alignment": 0.3999,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
+        "audit_id": "aud-cit-vag-miketz-5677-01-09-022"
       },
-      "source_provider": "sefaria",
+      "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz_12.3",
+      "motif_id": "motif-shsh-kan-rmz-chnkh-a111d7",
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Eliya Rabba, Sulzbach 1757",
-      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002086789/NLI"
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213",
+      "quote_spans": [
+        [
+          83,
+          95
+        ]
+      ]
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s09-01",

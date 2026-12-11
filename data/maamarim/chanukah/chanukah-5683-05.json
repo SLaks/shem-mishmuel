@@ -511,6 +511,55 @@
       ]
     },
     {
+      "citation_id": "cit-cue-chanukah-5683-05-s02-085",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 585,
+        "char_end": 638,
+        "exact_text": "כבמדרש שבעה\"ב עומד בפנים והשי\"ת עומד בחוץ וימינו מקרב"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "מדרש",
+      "sefaria_ref": "External:מדרש",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-chanukah-5683-05-s02-085",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-chanukah-5683-05-s02-085",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7906,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 0.72,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
+    },
+    {
       "citation_id": "cit-chanukah-5683-05-s03-01",
       "seg_index": 3,
       "source_anchor": {
@@ -564,55 +613,6 @@
           80
         ]
       ]
-    },
-    {
-      "citation_id": "cit-cue-chanukah-5683-05-s02-085",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 585,
-        "char_end": 638,
-        "exact_text": "כבמדרש שבעה\"ב עומד בפנים והשי\"ת עומד בחוץ וימינו מקרב"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "paraphrase",
-      "usage_role": "kushya_target",
-      "display_ref_he": "מדרש",
-      "sefaria_ref": "External:מדרש",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-chanukah-5683-05-s02-085",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
-      },
-      "verification": {
-        "status": "unconfirmed_marked_circle",
-        "method": "deterministic_ngram",
-        "confidence": 0.5,
-        "audit_id": "aud-cit-cue-chanukah-5683-05-s02-085",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
-            "topic_alignment": 0.74,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
-          },
-          "action_flags": [
-            "UNVERIFIED_EXTERNAL_TEXT"
-          ],
-          "recommended_action": "resolve_external_source_text"
-        }
-      }
     }
   ],
   "parallels": [

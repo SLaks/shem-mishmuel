@@ -578,7 +578,9 @@
       "sefaria_ref": "Gur Aryeh on Bereishit 43:34:1",
       "sefaria_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_43.34.1",
       "canonical_excerpt_he": "לא שתו הם יין והוא לא שתה יין. קשה דלמה שתו עכשיו – כיון שלא ידעו שיוסף הוא – למה שתו עכשיו יין, ודוחק לומר מפני כבוד המלכות של יוסף עשו זה, אם כן צריך אתה לומר כי לא שתו עם איש נכבד עד היום, ועוד – כי יותר כבוד היה להם כשיאמרו מתאבלים אנחנו על אחינו ואין אנו שונים יין, ויש לתרץ כי היו מתמיהים מה היה יוסף רוצה – שהוא שר וחשוב, אתמול החזיק אותנו כמרגלים – ועכשיו שותה עמנו, אלא עדיין אנחנו בעיניו מרגלים, ולפיכך הוא רוצה לשתות עמנו יין, כי נכנס יין יצא סוד (עירובין סה.), ויתפוס אותנו בדבור אחר, כך הוא כוונתו, ואמרו הם – אם לא נשתה יאמר לכך אין אתם רוצים לשתות שיראים אתם כי תגלו סוד שלכם, אדרבא – נשתה עמו יין ונשכר ולא ישמע מאתנו שום דבר ונצא...",
-      "attribution_note_he": "בגור אריה בראשית מ\"ג ל\"ד א' הקשה על פירוש רש\"י מדוע שתו האחים יין והלא עדיין לא ידעו שהוא יוסף.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "attribution_note_he": "בגור אריה ומפרשים נוספים מקשים על דברי רשי מדוע שתו האחים יין והלא עדיין לא ידעו שהוא יוסף",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
@@ -587,27 +589,55 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vag-miketz-5681-02-01-040",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6817,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.4908,
-            "relevance": 0.8562,
-            "topic_alignment": 0.6228,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 0.92
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
+        "audit_id": "aud-cit-vag-miketz-5681-02-01-040"
       },
-      "source_provider": "sefaria",
+      "source_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_43.34.1",
+      "motif_id": "motif-rashi-on-genesis-4-ydav-ha-ca9869",
+      "collective_witnesses": [
+        {
+          "sefaria_ref": "Dicta:מגלה עמוקות חלק א#544",
+          "display_ref_he": "מגלה עמוקות חלק א (קטע תקמ״ד)",
+          "relation_to_primary": "echoes_earlier",
+          "source_provider": "dicta_library",
+          "era_year": 1650,
+          "stream": "rishonim",
+          "source_url": "https://library.dicta.org.il/",
+          "note_he": "מביא הקושיה מדוע שתו אחיו הלא לא ידעו שהוא יוסף"
+        },
+        {
+          "sefaria_ref": "Siftei Chakhamim, Genesis 43:34:1",
+          "display_ref_he": "שפתי חכמים, בראשית מ״ג:ל״ד:א׳",
+          "relation_to_primary": "echoes_earlier",
+          "source_provider": "sefaria",
+          "era_year": 1718,
+          "stream": "kabbalah_rishonim",
+          "source_url": "https://www.sefaria.org/Siftei_Chakhamim%2C_Genesis_43.34.1",
+          "sefaria_url": "https://www.sefaria.org/Siftei_Chakhamim%2C_Genesis_43.34.1",
+          "note_he": "מקשה על רשי למה שתו כיון שלא ידעו שהוא יוסף"
+        },
+        {
+          "sefaria_ref": "Bat Ayin, Miketz 46",
+          "display_ref_he": "בת עין, מקץ מ״ו",
+          "relation_to_primary": "echoes_earlier",
+          "source_provider": "sefaria",
+          "era_year": 1797,
+          "stream": "classic_chassidus",
+          "source_url": "https://www.sefaria.org/Bat_Ayin%2C_Miketz_46",
+          "sefaria_url": "https://www.sefaria.org/Bat_Ayin%2C_Miketz_46",
+          "note_he": "תמה על רשי למה שתו והלא עדיין לא ידעו שהוא יוסף"
+        },
+        {
+          "sefaria_ref": "Maskil LeDavid, Genesis 43:34:1",
+          "display_ref_he": "משכיל לדוד, בראשית מ״ג:ל״ד:א׳",
+          "relation_to_primary": "independent",
+          "source_provider": "sefaria",
+          "era_year": 1800,
+          "stream": "kabbalah_rishonim",
+          "source_url": "https://www.sefaria.org/Maskil_LeDavid%2C_Genesis_43.34.1",
+          "sefaria_url": "https://www.sefaria.org/Maskil_LeDavid%2C_Genesis_43.34.1",
+          "note_he": "מקשה שכיון שלא ידעו שהוא יוסף למה שתו ומתרץ משום מורא מלכות"
+        }
+      ],
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Gur Aryeh, Machon Yerushalyim, 1989-1995",

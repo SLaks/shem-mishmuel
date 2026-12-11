@@ -251,11 +251,13 @@
       "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "רבנו בחיי, בראשית כ״א:ח׳:ד׳",
-      "sefaria_ref": "Rabbeinu Bahya, Bereshit 21:8:4",
-      "sefaria_url": "https://www.sefaria.org/Rabbeinu_Bahya,_Bereshit_21.8.4",
-      "canonical_excerpt_he": "ובמדרש ״ביום הגמל את יצחק״, ביום ה״ג מל את יצחק. ומכאן יש סמך למנהגנו שאנו עושים סעודה ביום המילה, שהרי לפי המדרש הזה עשה אברהם משתה גדול ביום שמיני, למילת יצחק, ומנהג כשר הוא, ועליו אמר דוד (תהילים נ׳:ה׳): ״אספו לי חסידי כרתי בריתי עלי זבח״.",
-      "attribution_note_he": "רבנו בחיי (בראשית כא, ח) מביא מהמדרש שתיבת \"הגמל\" מתפרשת \"ה\"ג מל\", דהיינו ביום השמיני (גימטריא ה\"ג) מל את יצחק, ומכאן סמך ורמז למנהג הסעודה ביום המילה.",
+      "display_ref_he": "תוספות על שבת ק״ל ע״א:י״ג:א׳",
+      "sefaria_ref": "Tosafot on Shabbat 130a:13:1",
+      "sefaria_url": "https://www.sefaria.org/Tosafot_on_Shabbat_130a.13.1",
+      "canonical_excerpt_he": "שש אנכי - במדרש (שוחר טוב) למנצח על השמינית כתיב הנדרש על המילה שהיא בשמיני וכן אמרי' (פר\"א פ' כ\"ט) ויעש אברהם משתה גדול ביום הגמל את יצחק ביום ה\"ג מל את יצחק דהיינו ביום השמיני דמילה כמנין ה\"ג. ר\"ת:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "attribution_note_he": "דברי הראשונים המפרשים ביום הגמל את יצחק כגמטריא של שמונה מופיעים בתוספות ובשאר ראשונים על התורה",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
@@ -264,44 +266,75 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vag-vayeshev-5675-03-11-070",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6553,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.4815,
-            "relevance": 0.6483,
-            "topic_alignment": 0.6156,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
+        "audit_id": "aud-cit-vag-vayeshev-5675-03-11-070"
       },
-      "source_provider": "sefaria",
-      "source_license": "CC0",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/",
-      "chain_children": [
+      "source_url": "https://www.sefaria.org/Tosafot_on_Shabbat_130a.13.1",
+      "motif_id": "motif-genesis-21-8-yash-abrhm-002f99",
+      "collective_witnesses": [
         {
-          "citation_id": "cit-vayeshev-5675-03-s11-01",
-          "sefaria_ref": "Genesis 21:8",
-          "display_he": "בראשית כ״א:ח׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
+          "sefaria_ref": "Rabbeinu Bahya, Bereshit 21:8:2-4",
+          "display_ref_he": "רבנו בחיי, בראשית כ״א:ח׳:ב׳–ד׳",
+          "relation_to_primary": "echoes_earlier",
+          "source_provider": "sefaria",
+          "era_year": 1340,
+          "stream": "parshanut_aggadah",
+          "source_url": "https://www.sefaria.org/Rabbeinu_Bahya%2C_Bereshit_21.8.2-4",
+          "sefaria_url": "https://www.sefaria.org/Rabbeinu_Bahya%2C_Bereshit_21.8.2-4",
+          "note_he": "מביא מדרש זה שביום הג מל היינו יום שמיני למילה"
+        },
+        {
+          "sefaria_ref": "Da'at Zekenim on Genesis 21:8:1",
+          "display_ref_he": "דעת זקנים כ״א:ח׳:א׳",
+          "relation_to_primary": "same_lineage",
+          "source_provider": "sefaria",
+          "era_year": 1700,
+          "stream": "lomdus_halacha",
+          "source_url": "https://www.sefaria.org/Da%27at_Zekenim_on_Genesis_21.8.1",
+          "sefaria_url": "https://www.sefaria.org/Da%27at_Zekenim_on_Genesis_21.8.1",
+          "note_he": "מפרש מבעלי התוספות שביום הג מל היינו לשמונה ימים"
+        },
+        {
+          "sefaria_ref": "Tzror HaMor on Torah, Genesis 21:8:1",
+          "display_ref_he": "צרור המור על התורה, בראשית כ״א:ח׳:א׳",
+          "relation_to_primary": "echoes_earlier",
+          "source_provider": "sefaria",
+          "era_year": 1508,
+          "stream": "parshanut_aggadah",
+          "source_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah%2C_Genesis_21.8.1",
+          "sefaria_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah%2C_Genesis_21.8.1",
+          "note_he": "מביא פירוש זה שביום הג מל הוא יום שמיני למילתו"
+        },
+        {
+          "sefaria_ref": "Kad HaKemach, Circumcision 1:2",
+          "display_ref_he": "כד הקמח א׳:ב׳",
+          "relation_to_primary": "echoes_earlier",
+          "source_provider": "sefaria",
+          "era_year": 1821,
+          "stream": "mussar_machshavah",
+          "source_url": "https://www.sefaria.org/Kad_HaKemach%2C_Circumcision_1.2",
+          "sefaria_url": "https://www.sefaria.org/Kad_HaKemach%2C_Circumcision_1.2",
+          "note_he": "מביא שדרשו ביום הג מל שהוא יום שמיני למילה"
+        },
+        {
+          "sefaria_ref": "Tiferet Yehonatan on Torah, Genesis 21:8:1",
+          "display_ref_he": "תפארת יהונתן על תורה כ״א:ח׳:א׳",
+          "relation_to_primary": "echoes_earlier",
+          "source_provider": "sefaria",
+          "era_year": 1800,
+          "stream": "kabbalah_rishonim",
+          "source_url": "https://www.sefaria.org/Tiferet_Yehonatan_on_Torah%2C_Genesis_21.8.1",
+          "sefaria_url": "https://www.sefaria.org/Tiferet_Yehonatan_on_Torah%2C_Genesis_21.8.1",
+          "note_he": "מפרש הג מל דהיינו מנין שמונה ביום המילה"
         }
       ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Vilna Edition",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957",
       "quote_spans": [
         [
-          7,
-          39
+          100,
+          150
         ]
       ]
     },

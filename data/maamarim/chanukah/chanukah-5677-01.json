@@ -1088,6 +1088,20 @@
           64,
           73
         ]
+      ],
+      "motif_id": "motif-yoma-6b-la-tmah-09ddaf",
+      "collective_witnesses": [
+        {
+          "sefaria_ref": "Chokhmat Shlomo on Shulchan Arukh, Orach Chayim 670:1",
+          "display_ref_he": "חכמת שלמה תר״ע:א׳",
+          "relation_to_primary": "echoes_earlier",
+          "source_provider": "sefaria",
+          "era_year": 1700,
+          "stream": "lomdus_halacha",
+          "source_url": "https://www.sefaria.org/Chokhmat_Shlomo_on_Shulchan_Arukh%2C_Orach_Chayim_670.1",
+          "sefaria_url": "https://www.sefaria.org/Chokhmat_Shlomo_on_Shulchan_Arukh%2C_Orach_Chayim_670.1",
+          "note_he": "מביא בשם המפרשים קושיה זו מדוע הוצרך נס השמן הטהור"
+        }
       ]
     },
     {
@@ -1386,11 +1400,13 @@
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "פרי עץ חיים, שער ר\"ח חנוכה ופורים ד׳:ג׳",
-      "sefaria_ref": "Pri Etz Chaim, Gate of The New Month, Chanukah, and Purim 4:3",
-      "sefaria_url": "https://www.sefaria.org/Pri_Etz_Chaim,_Gate_of_The_New_Month,_Chanukah,_and_Purim_4.3",
-      "canonical_excerpt_he": "...שם מגיע קומתה לבד, ובזה היחוד הוא הוי\"ה אדני. ולפעמים הוא נגד החזה, ואז הוא הוי\"ה אלהים. ולפעמים הוא שוה עד הכתר שלו, ואז הוא הוי\"ה אהי\"ה, וג' יחודים אלו, גי' נר. (עיקר כוונת נר חנוכה הוא, להוריד הארה למטה באלו הימים, כאלו היה הזווג עם בעלה פב\"פ, שוה לו עד הכתר ברמ\"ח אברים, הרי רמ\"ח וב' דרועין, גי' נר. ושם הויה בזווג זה, הוא י\"א ה\"ה ו\"י ה\"ה). והנה בחנוכה היא נגד נה\"י לבד, ואנו ממשיכין לה אור מג' יחודים אלו עליונים, לעשות אותה נר. והנה בחנוכה, זו היה כוונת ההדלקה, שיכוין האדם כשמוריד ידו להדליק, כי היא למעלה מג' טפחים, שהוא כנגד נה\"י, שהם ג' טפחים, ולמטה מי' טפחים, שאינו עולה עד הראש, ואנו ממשיכין לה אור מן הראש. לכן אם הניח אותה בתוך י' יצא,...",
-      "attribution_note_he": "בפרי עץ חיים (שער ר\"ח חנוכה ופורים ד', ג') מבואר סוד שלושת היחודים (הוי\"ה אהי\"ה, הוי\"ה אלהים, הוי\"ה אדני) העולים בגימטריא נ\"ר, שעיקר כוונת נר חנוכה היא להוריד על ידם הארה למטה.",
+      "display_ref_he": "פרי עץ חיים, שער ר\"ח חנוכה ופורים ד׳:ט״ז",
+      "sefaria_ref": "Pri Etz Chaim, Gate of The New Month, Chanukah, and Purim 4:16",
+      "sefaria_url": "https://www.sefaria.org/Pri_Etz_Chaim,_Gate_of_The_New_Month,_Chanukah,_and_Purim_4.16",
+      "canonical_excerpt_he": "בענין נרות חנוכה, כבר בארנו כי נר חנוכה, יכוין ג' יחודים הנ\"ל. וכאן מצאתי כתוב, שיכוין כי הוי\"ה א' שעם אהי\"ה הוא ביודי\"ן, והוי\"ה שעם אלהים הוא בס\"ג. והוי\"ה הג' דאדנ\"י, היא דמ\"ה. ואלו הג' עצמן הם גימטריא להדליק, ע\"ב ס\"ג מ\"ה. גם במלת חנוכה, שארז\"ל חנו כה. וסוד כ\"ה, הוא סוד כ\"ה אותיות של הו' שמות שבמלת נר:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "attribution_note_he": "המקובלים מבססים כוונת נר חנוכה על שלושה ייחודים של שישה שמות העולים בגימטריא נר כמובא בפרי עץ חיים",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
@@ -1399,35 +1415,18 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vag-chanukah-5677-01-02-029",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6093,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.414,
-            "relevance": 0.618,
-            "topic_alignment": 0.5495,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 0.92
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
+        "audit_id": "aud-cit-vag-chanukah-5677-01-02-029"
       },
-      "source_provider": "sefaria",
+      "source_url": "https://www.sefaria.org/Pri_Etz_Chaim,_Gate_of_The_New_Month,_Chanukah,_and_Purim_4.16",
+      "motif_id": "motif-exodus-27-20-ychdm-gmtra-8c0e85",
       "source_license": "Public Domain",
       "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source_version_title": "Pri Etz Chaim",
       "source_version_url": "http://www.hebrew.grimoar.cz/vital/pri_ec_chajim.htm",
       "quote_spans": [
         [
-          142,
-          164
+          47,
+          56
         ]
       ]
     },

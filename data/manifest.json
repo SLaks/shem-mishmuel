@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "dataset_stage": "pilot_sections",
-  "generated_at": "2026-12-11T06:10:24.743410+00:00",
+  "generated_at": "2026-12-11T11:59:16.733344+00:00",
   "work": {
     "title_he": "שם משמואל",
     "author_he": "רבי שמואל בורנשטיין מסוכטשוב (בעל ה'שם משמואל')",
@@ -24,14 +24,14 @@
         "license_summary_en": "Base corpus (Shem MiShmuel first Piotrkow print, Public Domain) and cited texts retain each Sefaria source edition's open license (Public Domain, CC0, CC-BY, CC-BY-SA, CC-BY-NC).",
         "license_url": "https://www.sefaria.org/terms",
         "attribution_url": "https://www.sefaria.org/",
-        "item_count": 3728,
+        "item_count": 3742,
         "license_breakdown": {
           "CC-BY": 77,
-          "CC-BY-NC": 926,
+          "CC-BY-NC": 927,
           "CC-BY-SA": 1210,
-          "CC0": 101,
-          "Public Domain": 979,
-          "See Sefaria Source Edition": 435
+          "CC0": 100,
+          "Public Domain": 983,
+          "See Sefaria Source Edition": 445
         }
       },
       {
@@ -96,9 +96,9 @@
     "total_maamarim": 210,
     "total_segments": 833,
     "local_db_indexed_segments": 728180,
-    "citations_verified_deterministic": 1317,
-    "citations_verified_blind_agent": 1873,
-    "citations_unconfirmed_marked": 155,
+    "citations_verified_deterministic": 1316,
+    "citations_verified_blind_agent": 1888,
+    "citations_unconfirmed_marked": 154,
     "parallels_verified_blind_agent": 583,
     "parallels_tier1_iyun": 352,
     "parallels_tier2_ayen_od": 231,
@@ -115,6 +115,7 @@
     "audits_shard_pattern": "data/audits/{section_id}.json",
     "audits_global": "data/audits/global.json",
     "unresolved_sources": "data/unresolved_sources.json",
-    "beit_midrash_graph": "data/indexes/graph.json"
+    "beit_midrash_graph": "data/indexes/graph.json",
+    "collective_motifs": "data/indexes/collective_motifs.json"
   }
 }

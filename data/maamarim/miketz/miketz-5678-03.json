@@ -421,45 +421,30 @@
       },
       "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
-      "usage_role": "opening_catalyst",
-      "display_ref_he": "בני יששכר, מאמרי כסלו טבת",
-      "sefaria_ref": "External:בני יששכר, מאמרי כסלו טבת",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-vag-miketz-5678-03-01-031",
-      "attribution_note_he": "מבואר בבני יששכר מאמרי כסלו טבת ובבית יוסף אורח חיים סימן תר״ע שגזרו היוונים על שבת חודש ומילה.",
+      "usage_role": "proof_text",
+      "display_ref_he": "שפת אמת, בראשית, לחנוכה י״ב:י״ב",
+      "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 12:12",
+      "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_12.12",
+      "canonical_excerpt_he": "מה שתקנו המצוה על הפתח. כנראה שהיונים ימ\"ש הי' כל מגמתם מול הפתחים שבביהמ\"ק כדאיתא במשנה י\"ג שערים. ועשו י\"ג פרצות בסורג נגד השערים ע\"ש בתוי\"ט. ומול זה תקנו חז\"ל י\"ג השתחויות כשגדרו הפרצות כו'. וגם מה שרצו לבטל חודש שבת מילה. עפ\"י מ\"ש ביום השבת יפתח וביום החדש כו' ומילה הוא עיקר הפתח. ובאמת עיקר הפתח תלוי בשמירה לכן יש בכל פתח דלת ומנעול. וכפי השמירה כך זוכין לפתיחת הפתח. ומסתמא הי' קצת חטא בלבות בנ\"י שהי' בנקל להם פחד המקדש לכן הי' להסט\"א כח לעשות פרצות. ואח\"כ כשגדרו תקנו השתחויות להורות הכנעה לשמור עוד הפתחים לבל לשלוט בהם זר. וזה הלל על שנפתח להם הפתחים כי ע\"י פרצות הרשעים נסתמו השערים וההארות ועתה חזר להם. והודאה על בחי' שמירת הפתח כנ\"ל:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "attribution_note_he": "בשפת אמת מובא שהיוונים רצו לבטל חודש שבת ומילה וכעין זה מופיע בספרים הקדושים",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
-        "method": "deterministic_ngram",
-        "confidence": 0.5,
-        "audit_id": "aud-cit-vag-miketz-5678-03-01-031",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.7906,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.72,
-            "topic_alignment": 0.74,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
-          },
-          "action_flags": [
-            "UNVERIFIED_EXTERNAL_TEXT"
-          ],
-          "recommended_action": "resolve_external_source_text"
-        }
-      }
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vag-miketz-5678-03-01-031"
+      },
+      "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_12.12",
+      "motif_id": "motif-rosh-hashanah-25a-motif-7ebd94",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213"
     },
     {
       "citation_id": "cit-miketz-5678-03-04",

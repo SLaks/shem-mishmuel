@@ -1,13 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-11T06:10:27+00:00",
+  "updated_at": "2026-12-11T11:59:19+00:00",
   "applied_runs": {
     "typo": [
       "typo_pass_01",
       "typo_pass_02"
     ],
     "parallel": [],
-    "vague": [],
+    "vague": [
+      "collective_motifs_pilot"
+    ],
     "authority_cue": [],
     "selfref": [
       "bmak_210"
@@ -12857,12 +12859,2937 @@
       "noisy_shared_anchors": {}
     },
     "vague": {
-      "rejected_vague_refs": {},
-      "rejected_cue_targets": {},
-      "learned_cue_work_priors": {},
-      "rejected_motif_targets": {},
-      "learned_collective_cues": {},
-      "suppressed_collective_cues": {}
+      "rejected_vague_refs": {
+        "Kli Yakar on Genesis 22:4:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Yismach Moshe, Vayeshev 9:5": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Pri Etz Chaim, Gate of The New Month, Chanukah, and Purim 4:9": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5673-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Penei Yehoshua on Shabbat 21b:6": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Megalleh Amukkot on Torah, Yitro 2": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5674-07"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Pri Etz Chaim, Gate of The New Month, Chanukah, and Purim 4:16": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5676-03",
+            "chanukah-5677-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Ohr HaChammah on Zohar 1:179b:8": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5677-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Chiddushei HaRa'ah on Berakhot 30b:7": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5679-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Dicta:מגלה עמוקות חלק ב#387": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5681-01",
+            "chanukah-5673-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Shenei Luchot HaBerit, Torah Shebikhtav, Vayeshev, Miketz, Vayigash, Torah Ohr 48": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Agra DeKala, Miketz 12": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5672-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Tzror HaMor on Torah, Genesis 43:33:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5672-09"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Me'or Einayim, Miketz 2": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5673-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Tiferet Shlomo, on Festivals, Chanukah 17": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5673-06"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Beit HaLevi on Torah, Miketz 1": {
+          "status": "observing",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5675-01",
+            "miketz-5678-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Sefat Emet, Genesis, Miketz 12:3": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5677-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Sefat Emet, Genesis, For Chanuka 12:12": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5678-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Gur Aryeh on Bereishit 43:34:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5681-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Sha'ar HaPesukim, Book of Ecclesiastes 8-9": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Rabbeinu Bahya, Bereshit 47:8:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Likutei Halakhot, Yoreh Deah, Laws of Honouring One's Father and Mother 2:5:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Agra DeKala, Beshalach 7": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Abarbanel on Torah, Genesis 15:1:16": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Tosafot on Shabbat 130a:13:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5675-11"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Chidushei Agadot on Yevamot 100b:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5675-08"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Gevurot Hashem, Introduction to Gevurot Hashem 5": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5677-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Yismach Moshe, Vayeshev 12:1": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayeshev-5678-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Likkutei Torah, Chukat 6:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5679-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Be'er Mayim Chaim, Genesis 45:3:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5681-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Kad HaKemach, Circumcision 1:2": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5675-11"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Keli Chemdah on Torah, Korach 4:13": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Tiferet Yehonatan on Torah, Genesis 21:8:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5675-11"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Rabbeinu Bahya, Bereshit 21:8:2-4": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5675-11"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Petach Einayim on Shabbat 21b:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Mikdash Melekh on Zohar 1:179b:7": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5677-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Shenei Luchot HaBerit, Aseret HaDibrot, Tamid, Ner Mitzva 9": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5676-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Da'at Zekenim on Genesis 21:8:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5675-11"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Dicta:מגלה עמוקות חלק א#544": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5681-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Ben Yehoyada on Shabbat 21b:4": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "HaKtav VeHaKabalah, Genesis 44:2:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5672-09"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Ta'alumot Chokhmah on Ecclesiastes 8:9:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Benayahu on Berakhot 33a:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Tiferet Shlomo, on Festivals, Zot Chanukah 9": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5676-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Tzror HaMor on Torah, Genesis 21:8:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5675-11"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Peri Tzadik, Vayeshev 8:2": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayeshev-5681-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Be'er Mayim Chaim, Exodus 15:5:2": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Maskil LeDavid, Genesis 43:34:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5681-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Nachal Eshkol on Ecclesiastes 8:9:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Chanah Ariel, Chanukah 3:2": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5681-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Peri Tzadik, Noach 2:1": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayeshev-5673-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Sha'ar HaKavanot Sermons on the Festival of Hanukkah 2": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5673-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Chokhmat Shlomo on Shulchan Arukh, Orach Chayim 670:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Bat Ayin, Miketz 46": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5681-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Yismach Moshe, Miketz 3:3": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5672-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Abarbanel on Isaiah 5:17:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Chidushei Chatam Sofer on Shabbat 21b:27": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Levush HaOrah, Genesis 37:2:2": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Bnei Yissaschar, Kislev and Tevet 4:88:8": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Bnei Yissaschar, Kislev and Tevet 3:9:1": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5673-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Yesod VeShoresh HaAvodah, The Twelfth Gate 1:3": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Romemot El on Psalms 49:2:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Poked Akarim 5:2": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Siftei Chakhamim, Genesis 43:34:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5681-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "Likutei Halakhot, Yoreh Deah, Laws of Meat and Milk 4:9:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5678-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        }
+      },
+      "rejected_cue_targets": {
+        "ופירשו המפורשים|Kli Yakar on Genesis 22:4:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "והקשו בספרים|Yismach Moshe, Vayeshev 9:5": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "במקובלים|Pri Etz Chaim, Gate of The New Month, Chanukah, and Purim 4:9": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5673-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "בקושיית המפרשים|Penei Yehoshua on Shabbat 21b:6": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "וחכמי האמת אמרו|Megalleh Amukkot on Torah, Yitro 2": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5674-07"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "איתא בספרים|Pri Etz Chaim, Gate of The New Month, Chanukah, and Purim 4:16": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5676-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "וכידוע במקובלים|Pri Etz Chaim, Gate of The New Month, Chanukah, and Purim 4:16": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5677-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "ודחקו המפורשים|Ohr HaChammah on Zohar 1:179b:8": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5677-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "שהסכימו הראשונים ז\"ל|Chiddushei HaRa'ah on Berakhot 30b:7": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5679-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "ובמקובלים|Dicta:מגלה עמוקות חלק ב#387": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5681-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "קושית כל המפרשים|Shenei Luchot HaBerit, Torah Shebikhtav, Vayeshev, Miketz, Vayigash, Torah Ohr 48": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "כתבו המפורשים|Agra DeKala, Miketz 12": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5672-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "שכתבו המפרשים|Tzror HaMor on Torah, Genesis 43:33:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5672-09"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "ואיתא בספרים|Me'or Einayim, Miketz 2": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5673-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "ואיתא בספרים|Tiferet Shlomo, on Festivals, Chanukah 17": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5673-06"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "ותמהו כל המפרשים|Beit HaLevi on Torah, Miketz 1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5675-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "דאיתא בספה\"ק|Sefat Emet, Genesis, Miketz 12:3": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5677-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "וכל המפרשים נתקשו|Beit HaLevi on Torah, Miketz 1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5678-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "כדאיתא בספה\"ק|Sefat Emet, Genesis, For Chanuka 12:12": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5678-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "תמהו המפרשים|Gur Aryeh on Bereishit 43:34:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5681-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "חכמי האמת|Sha'ar HaPesukim, Book of Ecclesiastes 8-9": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "ואיתא בספרים|Rabbeinu Bahya, Bereshit 47:8:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "שידוע במקובלים|Likutei Halakhot, Yoreh Deah, Laws of Honouring One's Father and Mother 2:5:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "שכתבו המפורשים|Agra DeKala, Beshalach 7": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "המפורשים|Abarbanel on Torah, Genesis 15:1:16": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "שכתבו הראשונים ז\"ל|Tosafot on Shabbat 130a:13:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5675-11"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "קושית הראשונים|Chidushei Agadot on Yevamot 100b:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5675-08"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "שאיתא במפרשים|Gevurot Hashem, Introduction to Gevurot Hashem 5": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5677-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "איתא בספה\"ק|Yismach Moshe, Vayeshev 12:1": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayeshev-5678-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "כמבואר במקובלים|Likkutei Torah, Chukat 6:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5679-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "וידוע במקובלים|Be'er Mayim Chaim, Genesis 45:3:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5681-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "שכתבו הראשונים ז\"ל|Kad HaKemach, Circumcision 1:2": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5675-11"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "שכתבו המפורשים|Keli Chemdah on Torah, Korach 4:13": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "שכתבו הראשונים ז\"ל|Tiferet Yehonatan on Torah, Genesis 21:8:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5675-11"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "שכתבו הראשונים ז\"ל|Rabbeinu Bahya, Bereshit 21:8:2-4": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5675-11"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "איתא בספרים|Petach Einayim on Shabbat 21b:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "ודחקו המפורשים|Mikdash Melekh on Zohar 1:179b:7": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5677-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "איתא בספרים|Shenei Luchot HaBerit, Aseret HaDibrot, Tamid, Ner Mitzva 9": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5676-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "שכתבו הראשונים ז\"ל|Da'at Zekenim on Genesis 21:8:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5675-11"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "תמהו המפרשים|Dicta:מגלה עמוקות חלק א#544": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5681-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "והקשו בספרים|Ben Yehoyada on Shabbat 21b:4": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "שכתבו המפרשים|HaKtav VeHaKabalah, Genesis 44:2:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5672-09"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "חכמי האמת|Ta'alumot Chokhmah on Ecclesiastes 8:9:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "חכמי האמת|Benayahu on Berakhot 33a:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "איתא בספרים|Tiferet Shlomo, on Festivals, Zot Chanukah 9": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5676-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "שכתבו הראשונים ז\"ל|Tzror HaMor on Torah, Genesis 21:8:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5675-11"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "במקובלים|Dicta:מגלה עמוקות חלק ב#387": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5673-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "וידוע במקובלים|Peri Tzadik, Vayeshev 8:2": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayeshev-5681-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "חכמי האמת|Be'er Mayim Chaim, Exodus 15:5:2": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "תמהו המפרשים|Maskil LeDavid, Genesis 43:34:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5681-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "חכמי האמת|Nachal Eshkol on Ecclesiastes 8:9:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "ובמקובלים|Chanah Ariel, Chanukah 3:2": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5681-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "שידוע במקובלים|Peri Tzadik, Noach 2:1": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayeshev-5673-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "במקובלים|Sha'ar HaKavanot Sermons on the Festival of Hanukkah 2": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5673-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "בקושיית המפרשים|Chokhmat Shlomo on Shulchan Arukh, Orach Chayim 670:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "תמהו המפרשים|Bat Ayin, Miketz 46": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5681-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "כתבו המפורשים|Yismach Moshe, Miketz 3:3": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5672-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "ואיתא בספרים|Abarbanel on Isaiah 5:17:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "איתא בספרים|Chidushei Chatam Sofer on Shabbat 21b:27": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "שכתבו המפורשים|Levush HaOrah, Genesis 37:2:2": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "והקשו בספרים|Bnei Yissaschar, Kislev and Tevet 4:88:8": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "ואיתא בספרים|Bnei Yissaschar, Kislev and Tevet 3:9:1": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5673-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "איתא בספרים|Yesod VeShoresh HaAvodah, The Twelfth Gate 1:3": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "ואיתא בספרים|Romemot El on Psalms 49:2:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "חכמי האמת|Poked Akarim 5:2": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "תמהו המפרשים|Siftei Chakhamim, Genesis 43:34:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5681-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "איתא בספה\"ק|Likutei Halakhot, Yoreh Deah, Laws of Meat and Milk 4:9:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5678-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        }
+      },
+      "learned_cue_work_priors": {
+        "ופירשו המפורשים": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot",
+          "payload": {
+            "work_prefix": "Kli Yakar on Genesis 22:4:1"
+          }
+        },
+        "והקשו בספרים": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot",
+          "payload": {
+            "work_prefix": "Bnei Yissaschar"
+          }
+        },
+        "במקובלים": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5673-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot",
+          "payload": {
+            "work_prefix": "Sha'ar HaKavanot Sermons on the Festival of Hanukkah 2"
+          }
+        },
+        "בקושיית המפרשים": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot",
+          "payload": {
+            "work_prefix": "Chokhmat Shlomo on Shulchan Arukh"
+          }
+        },
+        "וכידוע במקובלים": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5677-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot",
+          "payload": {
+            "work_prefix": "Pri Etz Chaim"
+          }
+        },
+        "ודחקו המפורשים": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5677-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot",
+          "payload": {
+            "work_prefix": "Mikdash Melekh on Zohar 1:179b:7"
+          }
+        },
+        "שהסכימו הראשונים ז\"ל": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5679-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot",
+          "payload": {
+            "work_prefix": "Chiddushei HaRa'ah on Berakhot 30b:7"
+          }
+        },
+        "קושית כל המפרשים": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot",
+          "payload": {
+            "work_prefix": "Shenei Luchot HaBerit"
+          }
+        },
+        "כתבו המפורשים": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5672-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot",
+          "payload": {
+            "work_prefix": "Yismach Moshe"
+          }
+        },
+        "שכתבו המפרשים": {
+          "status": "promoted",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5672-09"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot",
+          "payload": {
+            "work_prefix": "HaKtav VeHaKabalah"
+          }
+        },
+        "ואיתא בספרים": {
+          "status": "promoted",
+          "accepts": 4,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5673-06",
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot",
+          "payload": {
+            "work_prefix": "Romemot El on Psalms 49:2:1"
+          }
+        },
+        "ותמהו כל המפרשים": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5675-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot",
+          "payload": {
+            "work_prefix": "Beit HaLevi on Torah"
+          }
+        },
+        "דאיתא בספה\"ק": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5677-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot",
+          "payload": {
+            "work_prefix": "Sefat Emet"
+          }
+        },
+        "וכל המפרשים נתקשו": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5678-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot",
+          "payload": {
+            "work_prefix": "Beit HaLevi on Torah"
+          }
+        },
+        "כדאיתא בספה\"ק": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5678-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot",
+          "payload": {
+            "work_prefix": "Sefat Emet"
+          }
+        },
+        "תמהו המפרשים": {
+          "status": "promoted",
+          "accepts": 5,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5681-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot",
+          "payload": {
+            "work_prefix": "Siftei Chakhamim"
+          }
+        },
+        "חכמי האמת": {
+          "status": "promoted",
+          "accepts": 5,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot",
+          "payload": {
+            "work_prefix": "Nachal Eshkol on Ecclesiastes 8:9:1"
+          }
+        },
+        "שידוע במקובלים": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot",
+          "payload": {
+            "work_prefix": "Likutei Halakhot"
+          }
+        },
+        "שכתבו המפורשים": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot",
+          "payload": {
+            "work_prefix": "Levush HaOrah"
+          }
+        },
+        "המפורשים": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot",
+          "payload": {
+            "work_prefix": "Abarbanel on Torah"
+          }
+        },
+        "שכתבו הראשונים ז\"ל": {
+          "status": "promoted",
+          "accepts": 6,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5675-11"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot",
+          "payload": {
+            "work_prefix": "Tzror HaMor on Torah"
+          }
+        },
+        "קושית הראשונים": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5675-08"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot",
+          "payload": {
+            "work_prefix": "Chidushei Agadot on Yevamot 100b:1"
+          }
+        },
+        "שאיתא במפרשים": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5677-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot",
+          "payload": {
+            "work_prefix": "Gevurot Hashem"
+          }
+        },
+        "כמבואר במקובלים": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5679-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot",
+          "payload": {
+            "work_prefix": "Likkutei Torah"
+          }
+        },
+        "וידוע במקובלים": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5681-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot",
+          "payload": {
+            "work_prefix": "Be'er Mayim Chaim"
+          }
+        },
+        "איתא בספרים": {
+          "status": "promoted",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot",
+          "payload": {
+            "work_prefix": "Yesod VeShoresh HaAvodah"
+          }
+        },
+        "איתא בספה\"ק": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5678-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot",
+          "payload": {
+            "work_prefix": "Likutei Halakhot"
+          }
+        }
+      },
+      "rejected_motif_targets": {
+        "exodus 3:3|אסרה_אראה_ינו_יתר_מלת_מראה|Kli Yakar on Genesis 22:4:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "shabbat 21b|אחרת_הנס_ולא_מתנו_עד_קבעו|Yismach Moshe, Vayeshev 9:5": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "tikkunei zohar 57:2|הד_חנכה|Pri Etz Chaim, Gate of The New Month, Chanukah, and Purim 4:9": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5673-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "yoma 6b|גנא_הנס_ולא_חי_טמאה_לא|Penei Yehoshua on Shabbat 21b:6": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "megalleh amukkot on torah, yitro 2|הבל_קן_רמז_שזה|Megalleh Amukkot on Torah, Yitro 2": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5674-07"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "deuteronomy 20:2-3|חנו_חנכה_כה_שם|Pri Etz Chaim, Gate of The New Month, Chanukah, and Purim 4:16": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5676-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "exodus 27:20|גמטרא_יחדם_נר|Pri Etz Chaim, Gate of The New Month, Chanukah, and Purim 4:16": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5677-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "zohar, vayeshev 1:11|פרשהו|Ohr HaChammah on Zohar 1:179b:8": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5677-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "berakhot 17a|אן_אף_גף_הבא_זו_טלת|Chiddushei HaRa'ah on Berakhot 30b:7": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5679-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "siddur sefard, musaf for rosh chodesh|אז_אר_הד_חנכה_ינו_כת|Dicta:מגלה עמוקות חלק ב#387": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5681-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "אבו|דע|הא|ודעו|חי|יסף|Shenei Luchot HaBerit, Torah Shebikhtav, Vayeshev, Miketz, Vayigash, Torah Ohr 48": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "genesis 41:8|אשר_אתם_פרעה_פתר_פתרו|Agra DeKala, Miketz 12": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5672-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "genesis 44:2|אהבתם_אתם_בדק_בנמן_רצו|Tzror HaMor on Torah, Genesis 43:33:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5672-09"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "beit yosef, orach chayim 673:1|מנם_נפשת_נשמת_פתלת_רמז|Me'or Einayim, Miketz 2": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5673-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "beit yosef, orach chayim 673:1|אן_אנשם_גשמם_חנכה_יתר_להם|Tiferet Shlomo, on Festivals, Chanukah 17": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5673-06"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "bereshit rabbah 89:2|אדרבה_יסף_מזה_נראה_פנה_רהבם|Beit HaLevi on Torah, Miketz 1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5675-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "את|אתת|הכן|הרי|חנכה|טבח|Sefat Emet, Genesis, Miketz 12:3": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5677-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "bereshit rabbah 89:2|בזה_וכי_ותר_חטא_חרת_יצא|Beit HaLevi on Torah, Miketz 1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5678-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "rosh hashanah 25a||Sefat Emet, Genesis, For Chanuka 12:12": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5678-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "rashi on genesis 43:34|הא_ידעו_יסף_שתו|Gur Aryeh on Bereishit 43:34:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5681-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "ecclesiastes 8:9|אדם_בזה_וצא_חת_לעל_לרע|Sha'ar HaPesukim, Book of Ecclesiastes 8-9": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "eikhah rabbah, petichta 1|גרם_הזה_נשמת_עלם_צדקם_שכל|Rabbeinu Bahya, Bereshit 47:8:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "megalleh amukkot on torah, tazria 22|בל_דר_הה_חטא_מבל|Likutei Halakhot, Yoreh Deah, Laws of Honouring One's Father and Mother 2:5:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "gur aryeh on bereishit 37:2|אכלו_יצאה_נפשה_קדם_שחטה|Agra DeKala, Beshalach 7": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "nedarim 32a|בזה_חטא_חטאו_כלל_עד_שי|Abarbanel on Torah, Genesis 15:1:16": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "genesis 21:8|אברהם_גמטרא_גמל_הג_ים_ינו|Tosafot on Shabbat 130a:13:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5675-11"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "yoma 28b|אברהם_ילה_לא_נתנה_עד_צת|Chidushei Agadot on Yevamot 100b:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5675-08"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "bava batra 12a|חכם_ידע_נלד_נעלם_ראה|Gevurot Hashem, Introduction to Gevurot Hashem 5": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5677-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "bereshit rabbah 84:14|חשדהו_לך_עלהם_תגאה_תנשא|Yismach Moshe, Vayeshev 12:1": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayeshev-5678-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "exodus 26:28|דתו_ידע_כתר_מדת_פנמת_תפארת|Likkutei Torah, Chukat 6:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5679-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "bereshit rabbah 84:8|ואו_זערא_יסף_נקרא|Be'er Mayim Chaim, Genesis 45:3:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5681-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "genesis 21:8|אברהם_גמטרא_גמל_הג_ים_ינו|Kad HaKemach, Circumcision 1:2": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5675-11"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "gur aryeh on bereishit 37:2|אכלו_יצאה_נפשה_קדם_שחטה|Keli Chemdah on Torah, Korach 4:13": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "genesis 21:8|אברהם_גמטרא_גמל_הג_ים_ינו|Tiferet Yehonatan on Torah, Genesis 21:8:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5675-11"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "genesis 21:8|אברהם_גמטרא_גמל_הג_ים_ינו|Rabbeinu Bahya, Bereshit 21:8:2-4": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5675-11"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "deuteronomy 20:2-3|חנו_חנכה_כה_שם|Petach Einayim on Shabbat 21b:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "zohar, vayeshev 1:11|פרשהו|Mikdash Melekh on Zohar 1:179b:7": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5677-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "deuteronomy 20:2-3|חנו_חנכה_כה_שם|Shenei Luchot HaBerit, Aseret HaDibrot, Tamid, Ner Mitzva 9": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5676-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "genesis 21:8|אברהם_גמטרא_גמל_הג_ים_ינו|Da'at Zekenim on Genesis 21:8:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5675-11"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "rashi on genesis 43:34|הא_ידעו_יסף_שתו|Dicta:מגלה עמוקות חלק א#544": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5681-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "shabbat 21b|אחרת_הנס_ולא_מתנו_עד_קבעו|Ben Yehoyada on Shabbat 21b:4": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "genesis 44:2|אהבתם_אתם_בדק_בנמן_רצו|HaKtav VeHaKabalah, Genesis 44:2:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5672-09"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "ecclesiastes 8:9|אדם_בזה_וצא_חת_לעל_לרע|Ta'alumot Chokhmah on Ecclesiastes 8:9:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "ecclesiastes 8:9|אדם_בזה_וצא_חת_לעל_לרע|Benayahu on Berakhot 33a:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "deuteronomy 20:2-3|חנו_חנכה_כה_שם|Tiferet Shlomo, on Festivals, Zot Chanukah 9": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5676-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "genesis 21:8|אברהם_גמטרא_גמל_הג_ים_ינו|Tzror HaMor on Torah, Genesis 21:8:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5675-11"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "tikkunei zohar 57:2|הד_חנכה|Dicta:מגלה עמוקות חלק ב#387": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5673-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "bereshit rabbah 84:8|ואו_זערא_יסף_נקרא|Peri Tzadik, Vayeshev 8:2": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayeshev-5681-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "ecclesiastes 8:9|אדם_בזה_וצא_חת_לעל_לרע|Be'er Mayim Chaim, Exodus 15:5:2": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "rashi on genesis 43:34|הא_ידעו_יסף_שתו|Maskil LeDavid, Genesis 43:34:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5681-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "ecclesiastes 8:9|אדם_בזה_וצא_חת_לעל_לרע|Nachal Eshkol on Ecclesiastes 8:9:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "siddur sefard, musaf for rosh chodesh|אז_אר_הד_חנכה_ינו_כת|Chanah Ariel, Chanukah 3:2": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5681-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "megalleh amukkot on torah, tazria 22|בל_דר_הה_חטא_מבל|Peri Tzadik, Noach 2:1": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayeshev-5673-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "tikkunei zohar 57:2|הד_חנכה|Sha'ar HaKavanot Sermons on the Festival of Hanukkah 2": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5673-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "yoma 6b|גנא_הנס_ולא_חי_טמאה_לא|Chokhmat Shlomo on Shulchan Arukh, Orach Chayim 670:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "rashi on genesis 43:34|הא_ידעו_יסף_שתו|Bat Ayin, Miketz 46": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5681-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "genesis 41:8|אשר_אתם_פרעה_פתר_פתרו|Yismach Moshe, Miketz 3:3": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5672-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "eikhah rabbah, petichta 1|גרם_הזה_נשמת_עלם_צדקם_שכל|Abarbanel on Isaiah 5:17:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "deuteronomy 20:2-3|חנו_חנכה_כה_שם|Chidushei Chatam Sofer on Shabbat 21b:27": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "gur aryeh on bereishit 37:2|אכלו_יצאה_נפשה_קדם_שחטה|Levush HaOrah, Genesis 37:2:2": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "shabbat 21b|אחרת_הנס_ולא_מתנו_עד_קבעו|Bnei Yissaschar, Kislev and Tevet 4:88:8": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "beit yosef, orach chayim 673:1|מנם_נפשת_נשמת_פתלת_רמז|Bnei Yissaschar, Kislev and Tevet 3:9:1": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "miketz-5673-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "deuteronomy 20:2-3|חנו_חנכה_כה_שם|Yesod VeShoresh HaAvodah, The Twelfth Gate 1:3": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5676-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "eikhah rabbah, petichta 1|גרם_הזה_נשמת_עלם_צדקם_שכל|Romemot El on Psalms 49:2:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "ecclesiastes 8:9|אדם_בזה_וצא_חת_לעל_לרע|Poked Akarim 5:2": {
+          "status": "promoted",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "rashi on genesis 43:34|הא_ידעו_יסף_שתו|Siftei Chakhamim, Genesis 43:34:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5681-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "bereshit rabbah 84:14|חשדהו_לך_עלהם_תגאה_תנשא|Likutei Halakhot, Yoreh Deah, Laws of Meat and Milk 4:9:1": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5678-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        }
+      },
+      "learned_collective_cues": {
+        "ופירשו המפורשים": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "והקשו בספרים": {
+          "status": "observing",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "במקובלים": {
+          "status": "observing",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5673-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "בקושיית המפרשים": {
+          "status": "observing",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "וחכמי האמת אמרו": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5674-07"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "איתא בספרים": {
+          "status": "observing",
+          "accepts": 3,
+          "rejects": 3,
+          "distinct_sources": [
+            "chanukah-5676-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "וכידוע במקובלים": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5677-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "ודחקו המפורשים": {
+          "status": "observing",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5677-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "שהסכימו הראשונים ז\"ל": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5679-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "ובמקובלים": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 2,
+          "distinct_sources": [
+            "chanukah-5681-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "קושית כל המפרשים": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "כתבו המפורשים": {
+          "status": "observing",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5672-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "שכתבו המפרשים": {
+          "status": "observing",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5672-09"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "ואיתא בספרים": {
+          "status": "observing",
+          "accepts": 4,
+          "rejects": 2,
+          "distinct_sources": [
+            "miketz-5673-01",
+            "miketz-5673-06",
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "ותמהו כל המפרשים": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5675-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "דאיתא בספה\"ק": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5677-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "וכל המפרשים נתקשו": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5678-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "כדאיתא בספה\"ק": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5678-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "תמהו המפרשים": {
+          "status": "observing",
+          "accepts": 5,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5681-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "חכמי האמת": {
+          "status": "observing",
+          "accepts": 5,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "שידוע במקובלים": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayeshev-5673-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "שכתבו המפורשים": {
+          "status": "observing",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "המפורשים": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "שכתבו הראשונים ז\"ל": {
+          "status": "observing",
+          "accepts": 6,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5675-11"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "קושית הראשונים": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5675-08"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "שאיתא במפרשים": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5677-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "איתא בספה\"ק": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayeshev-5678-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "כמבואר במקובלים": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5679-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "וידוע במקובלים": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayeshev-5681-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        }
+      },
+      "suppressed_collective_cues": {
+        "ופירשו המפורשים": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "והקשו בספרים": {
+          "status": "observing",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5672-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "במקובלים": {
+          "status": "observing",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5673-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "בקושיית המפרשים": {
+          "status": "observing",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5674-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "וחכמי האמת אמרו": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 1,
+          "distinct_sources": [
+            "chanukah-5674-07"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "איתא בספרים": {
+          "status": "observing",
+          "accepts": 3,
+          "rejects": 3,
+          "distinct_sources": [
+            "chanukah-5676-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "וכידוע במקובלים": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5677-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "ודחקו המפורשים": {
+          "status": "observing",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5677-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "שהסכימו הראשונים ז\"ל": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "chanukah-5679-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "ובמקובלים": {
+          "status": "observing",
+          "accepts": 0,
+          "rejects": 2,
+          "distinct_sources": [
+            "chanukah-5681-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "קושית כל המפרשים": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "כתבו המפורשים": {
+          "status": "observing",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5672-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "שכתבו המפרשים": {
+          "status": "observing",
+          "accepts": 2,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5672-09"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "ואיתא בספרים": {
+          "status": "observing",
+          "accepts": 4,
+          "rejects": 2,
+          "distinct_sources": [
+            "miketz-5673-01",
+            "miketz-5673-06",
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "ותמהו כל המפרשים": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5675-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "דאיתא בספה\"ק": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5677-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "וכל המפרשים נתקשו": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5678-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "כדאיתא בספה\"ק": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5678-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "תמהו המפרשים": {
+          "status": "observing",
+          "accepts": 5,
+          "rejects": 0,
+          "distinct_sources": [
+            "miketz-5681-02"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "חכמי האמת": {
+          "status": "observing",
+          "accepts": 5,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayeshev-5672-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "שידוע במקובלים": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayeshev-5673-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "שכתבו המפורשים": {
+          "status": "observing",
+          "accepts": 3,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "המפורשים": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5673-04"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "שכתבו הראשונים ז\"ל": {
+          "status": "observing",
+          "accepts": 6,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5675-11"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "קושית הראשונים": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5675-08"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "שאיתא במפרשים": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5677-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "איתא בספה\"ק": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayeshev-5678-03"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "כמבואר במקובלים": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 0,
+          "distinct_sources": [
+            "vayeshev-5679-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        },
+        "וידוע במקובלים": {
+          "status": "observing",
+          "accepts": 1,
+          "rejects": 1,
+          "distinct_sources": [
+            "vayeshev-5681-01"
+          ],
+          "examples": [],
+          "last_run": "collective_motifs_pilot"
+        }
+      }
     },
     "authority_cue": {
       "non_citational_cues": {},
@@ -19103,7 +22030,13 @@
       }
     },
     "parallel": {},
-    "vague": {},
+    "vague": {
+      "sefaria_match": {
+        "accepted": 55,
+        "nikud_only": 0,
+        "rejected": 12
+      }
+    },
     "authority_cue": {},
     "selfref": {
       "same_maamar": {

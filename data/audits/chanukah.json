@@ -38251,8 +38251,8 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 3:2",
-        "candidate_sefaria_ref": "Kli Yakar on Exodus 3:3:1",
-        "input_payload_sha256": "e6e2c65840881b37963d9f04ac7a3c0c0e3bf2554091f8f7900b71ac39637ae5"
+        "candidate_sefaria_ref": "Kli Yakar on Genesis 22:4:1",
+        "input_payload_sha256": "eb7ecfa987b688cbbd651e989c5ab707057cc0da33616a397c2a06c8f30ee6d9"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -38261,8 +38261,8 @@
       },
       "blind_agent_evaluation": {
         "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "השם משמואל מביא בשם המפרשים שתיבת אסורה בפסוק אסורה נא ואראה את המראה משמעה לעמוד מרחוק ולהתרחק עוד יותר כדי לראות.",
-        "independent_target_claim_he": "בכלי יקר על שמות ג, ג מפורש שאסרה נא עניינו להתרחק מן המקום ההוא כדי שתשלוט שם העין כדרך אור השמש וכמאמר מרחוק ה' נראה לי, ורק בהתרחקות יוכל לראות את המראה.",
+        "independent_source_claim_he": "המאמר מביא ממפרשים במלת אסורה במשה שהכוונה לעמוד מרחוק כדי לזכות לראיית השכינה ביראה",
+        "independent_target_claim_he": "המקור מפרש שאמירת משה אסורה נא ואראה היינו להתרחק ממקום הקדושה כדי שיוכל לראות מרחוק",
         "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"
@@ -38289,8 +38289,64 @@
       },
       "blind_agent_evaluation": {
         "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "השם משמואל מצטט מהגמרא \"לשנה אחרת קבעום ועשאום ימים טובים בהלל והודאה\", ומביא את קושיית הספרים למה המתינו עד שנה אחרת ולא קבעו תיכף כשראו את הנס.",
-        "independent_target_claim_he": "בישמח משה (וישב ט:ה) מצטט את הגמרא בשבת (כא:) \"לשנה אחרת קבעום ועשאום ימים טובים בהלל והודאה\", ומקשה מדוע המתינו לשנה אחרת ולא תיקנו תיכף אחר הנס שיהיה יום טוב בכל שנה.",
+        "independent_source_claim_he": "המאמר מביא קושיה מן הספרים מדוע המתינו בקביעת חנוכה לשנה אחרת ולא קבעוה תיכף",
+        "independent_target_claim_he": "המקור מקשה על לשון הגמרא מדוע המתינו לשנה אחרת לתקן חנוכה ולא תיקנוהו מיד",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5672-04-02-006-w1",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5672-04-02-006-w1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 5:2",
+        "candidate_sefaria_ref": "Bnei Yissaschar, Kislev and Tevet 4:88:8",
+        "input_payload_sha256": "efda851daa825c162f6178af5041643a9597203dcceb9bf8c468848c9d1d89e5"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.583
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא קושיית הספרים על הגמרא מדוע המתינו לקבוע ימי חנוכה עד לשנה אחרת ולא תיכף",
+        "independent_target_claim_he": "המקור מקשה על דברי חזל לשנה אחרת קבעום מדוע המתינו ולא קבעו החג בשנה הראשונה",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5672-04-02-006-w2",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5672-04-02-006-w2",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 5:2",
+        "candidate_sefaria_ref": "Ben Yehoyada on Shabbat 21b:4",
+        "input_payload_sha256": "20f7d41caecfd802c4ed321f4c13f5d941ca413319f4d24af59909ac22ac1e11"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.333
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא קושיה מהספרים מדוע המתינו לקבוע חנוכה לשנה אחרת ולא קבעוה תיכף בנס",
+        "independent_target_claim_he": "המקור מסביר שלשנה אחרת ראו חכמים שאותה הארה שמימית חזרה והתגלתה ולכן קבעוהו יום טוב",
         "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"
@@ -38317,8 +38373,64 @@
       },
       "blind_agent_evaluation": {
         "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "השם משמואל מציין שבתיקוני הזוהר ובמקובלים מבואר שימי החנוכה שייכים לספירת הוד, ושואל מדוע זכו לכך אף שהיו מודעים לצרה ולישועה.",
-        "independent_target_claim_he": "בפרי עץ חיים משמו של האריז\"ל מבואר שבחול הזעיר אנפין בנצח והנוקבא בהוד, ואילו בחנוכה ובפורים שניהם בהוד והנוקבא יונקת מההוד בעצמה.",
+        "independent_source_claim_he": "המאמר מביא מתקוני זוהר ומהמקובלים שמדרגת חנוכה היא בספירת ההוד ומבקש להבין טעם הדבר",
+        "independent_target_claim_he": "המקור מבאר שבחול הארתם בנצח והוד ואילו בחנוכה ופורים שניהם בספירת ההוד ומוסיפים קדושה",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5673-04-03-012-w1",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5673-04-03-012-w1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 12:3",
+        "candidate_sefaria_ref": "Sha'ar HaKavanot Sermons on the Festival of Hanukkah 2",
+        "input_payload_sha256": "f12c1f906134e8e5275aa0d2bd5a5be1a1e53c2bf65b09c6ea52ddd9122333ca"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.8
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מתיקוני זוהר והמקובלים שחנוכה הוא בספירת הוד ושואל מדוע אינו בדרגה גלויה יותר",
+        "independent_target_claim_he": "המקור מביא בשם תיקוני זוהר שחנוכה ופורים הם בספירת הוד ומבאר מעלת יניקת המלכות בהם",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5673-04-03-012-w2",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5673-04-03-012-w2",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 12:3",
+        "candidate_sefaria_ref": "Dicta:מגלה עמוקות חלק ב#387",
+        "input_payload_sha256": "39cfc173cb80d2657c60e2418956b08c978de20e74020c019c81b25bd6c8ce43"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.8
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מתיקוני הזוהר והמקובלים שחנוכה שייך לספירת הוד ומבקש לבאר טעם הדבר",
+        "independent_target_claim_he": "המקור מבאר שבשמונת ימי חנוכה המלכות מקבלת הארה ישירות מספירת הוד בלי אמצעי כלל",
         "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"
@@ -38334,19 +38446,75 @@
         "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 12:4",
-        "candidate_sefaria_ref": "Bnei Yissaschar, Kislev and Tevet 4:88:8",
-        "input_payload_sha256": "629516b26fd150db103f34dd9c9688a09783257ac170ee55e2ec69a72ee32994"
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 5:2",
+        "candidate_sefaria_ref": "Yismach Moshe, Vayeshev 9:5",
+        "input_payload_sha256": "2cdf0577362f6d17aa274eea4da0de77c3046693a14072c4acde797cf2d7c082"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.7
+        "ngram_jaccard_overlap": 0.5
       },
       "blind_agent_evaluation": {
         "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "השם משמואל מציין שתמהו המפרשים על דברי הגמרא לשנה אחרת קבעום ועשאום ימים טובים בהלל והודאה, מדוע המתינו עד שנה אחרת ולא קבעום מיד.",
-        "independent_target_claim_he": "בבני יששכר מובאת במפורש הקושיה על מאמר חז\"ל לשנה אחרת קבעום — למה המתינו עד שנה האחרת, ומבארה מצד הספק אם לקבוע לפי תקופת השמש או לפי כ\"ה כסלו.",
+        "independent_source_claim_he": "המאמר מביא קושיה מן הספרים מדוע המתינו בקביעת חנוכה לשנה אחרת ולא קבעוה תיכף",
+        "independent_target_claim_he": "המקור מקשה על לשון הגמרא מדוע המתינו לשנה אחרת לתקן חנוכה ולא תיקנוהו מיד",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5673-04-04-014-w1",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5673-04-04-014-w1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 5:2",
+        "candidate_sefaria_ref": "Bnei Yissaschar, Kislev and Tevet 4:88:8",
+        "input_payload_sha256": "efda851daa825c162f6178af5041643a9597203dcceb9bf8c468848c9d1d89e5"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.583
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא קושיית הספרים על הגמרא מדוע המתינו לקבוע ימי חנוכה עד לשנה אחרת ולא תיכף",
+        "independent_target_claim_he": "המקור מקשה על דברי חזל לשנה אחרת קבעום מדוע המתינו ולא קבעו החג בשנה הראשונה",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5673-04-04-014-w2",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5673-04-04-014-w2",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 5:2",
+        "candidate_sefaria_ref": "Ben Yehoyada on Shabbat 21b:4",
+        "input_payload_sha256": "20f7d41caecfd802c4ed321f4c13f5d941ca413319f4d24af59909ac22ac1e11"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.333
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא קושיה מהספרים מדוע המתינו לקבוע חנוכה לשנה אחרת ולא קבעוה תיכף בנס",
+        "independent_target_claim_he": "המקור מסביר שלשנה אחרת ראו חכמים שאותה הארה שמימית חזרה והתגלתה ולכן קבעוהו יום טוב",
         "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"
@@ -38406,6 +38574,62 @@
         "notes": "הייחוס הוא לכתבי האריז\"ל, והטקסט שהובא הוא מספר פרי צדיק (חיבור חסידי מקביל) המצטט זאת מהאריז\"ל בנוסח \"עיינין מלכא\" ובהקשר לחדשי המלך ותיקון הברית."
       },
       "verdict": "accepted_with_girsa_note"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5674-02-02-016",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5674-02-02-016",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 19:2",
+        "candidate_sefaria_ref": "Penei Yehoshua on Shabbat 21b:6",
+        "input_payload_sha256": "518200a466a36adfd41b3090204a155266ad1ef267af28095437775b58120edb"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.267
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא קושיית המפרשים מדוע הוצרך נס פך השמן הלא טומאה הותרה בציבור",
+        "independent_target_claim_he": "המקור דן בקושיה מדוע הוצרך נס פך השמן אף שטומאה הותרה בציבור במנורה",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5674-02-02-016-w1",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5674-02-02-016-w1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 19:2",
+        "candidate_sefaria_ref": "Chokhmat Shlomo on Shulchan Arukh, Orach Chayim 670:1",
+        "input_payload_sha256": "5b05cf4051c4562d24fd9380e65234d6ccee70020eacb0c9decb83b7abfdc89b"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.467
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא קושיית המפרשים מדוע הוצרך נס פך השמן והלא טומאה דחויה היא בציבור",
+        "independent_target_claim_he": "המקור מביא קושיית המפרשים מדוע הוצרך נס טהרת שמן חנוכה והרי טומאה הותרה בציבור",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-vag-chanukah-5674-02-02-018",
@@ -38480,6 +38704,34 @@
       "verdict": "accepted_with_girsa_note"
     },
     {
+      "audit_id": "aud-cit-vag-chanukah-5674-07-02-018",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5674-07-02-018",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 24:2",
+        "candidate_sefaria_ref": "Megalleh Amukkot on Torah, Yitro 2",
+        "input_payload_sha256": "b52bb61d390e8b42e14b8417e9a28b8095078703c17bbc7d729a243025471cfa"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.375
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מחכמי האמת שמשנה של כלב וגדי שקפצו מראש הגג רומזת לקין והבל",
+        "independent_target_claim_he": "המקור דן בגלגול קין והבל במשה ויתרו ובטענות קין בעת מתן תורה בענין רציחה",
+        "notes": "Rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
       "audit_id": "aud-cit-vag-chanukah-5675-01-02-024",
       "connection_class": "citation",
       "target_object_id": "cit-vag-chanukah-5675-01-02-024",
@@ -38551,8 +38803,204 @@
       },
       "blind_agent_evaluation": {
         "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "השם משמואל מביא בשם הספרים ששם חנוכה הוא על שם חנו כ\"ה.",
-        "independent_target_claim_he": "בפרי עץ חיים מובאים שלשה ייחודים של נר חנוכה, ומצוין במפורש במלת חנוכה שארז\"ל חנו כה, תוך קישור כ\"ה לכ\"ה אותיות שבמילת נר.",
+        "independent_source_claim_he": "המאמר מביא מהספרים ששם חנוכה נקרא על שם חנו בכף הה ליום כסליו",
+        "independent_target_claim_he": "המקור מבאר כונות יחודים בהדלקת נר חנוכה וסוד עשרים וחמש אותיות השמות שבמלת נר",
+        "notes": "Rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5676-03-02-026-w1",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5676-03-02-026-w1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 30:2",
+        "candidate_sefaria_ref": "Shenei Luchot HaBerit, Aseret HaDibrot, Tamid, Ner Mitzva 9",
+        "input_payload_sha256": "d43189c5461075f874914251aa0f83070da8fa24eaad7b9934bbd87e40837456"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.667
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מהספרים ששם חנוכה נקרא על שם חנו בכף הה ליום כסליו",
+        "independent_target_claim_he": "המקור דן בנוסח ברכת הנר אם לומר שלחנוכה במלה אחת ודוחה פירוש שגוי בדברי מהרשל",
+        "notes": "Rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5676-03-02-026-w2",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5676-03-02-026-w2",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 30:2",
+        "candidate_sefaria_ref": "Petach Einayim on Shabbat 21b:1",
+        "input_payload_sha256": "31d56a6e3371c4c91edb2977783659d372ca53a00623cf280b71d4beea32f2aa"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.5
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מהספרים ששם חנוכה נקרא על שם חנו בכף הה ליום כסליו",
+        "independent_target_claim_he": "המקור מבאר שהרן פירש חנוכה מלשון חנו ביום עשרים וחמשה לחדש ושקטו ממלחמת אויביהם",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5676-03-02-026-w3",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5676-03-02-026-w3",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 30:2",
+        "candidate_sefaria_ref": "Chidushei Chatam Sofer on Shabbat 21b:27",
+        "input_payload_sha256": "2d30ce50bcf8061f57e748fcc1cdd2149f4f2dc5aa219f6a1c135502acdbe6ed"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.667
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מהספרים ששם חנוכה הוא על שם שחנו בכף הית ומבאר זאת בעניין המלחמה",
+        "independent_target_claim_he": "המקור מביא בשם הרן והמהרשא ששם חנוכה הוא נוטריקון חנו בכף הית ודן במשמעותו",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5676-03-02-026-w4",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5676-03-02-026-w4",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 30:2",
+        "candidate_sefaria_ref": "Yesod VeShoresh HaAvodah, The Twelfth Gate 1:3",
+        "input_payload_sha256": "7e6303bc8a03f4fd754cf3b94e039f886403b0e92e95f5df20dbf8fb1387d847"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.5
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מהספרים ששם חנוכה הוא על שם שחנו בכף הית ומבאר עניין המלחמה",
+        "independent_target_claim_he": "המקור מביא בשם הטור שקראו שמו חנוכה על שם שחנו בכף הית לחודש כסליו",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5676-03-02-026-w5",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5676-03-02-026-w5",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 30:2",
+        "candidate_sefaria_ref": "Tiferet Shlomo, on Festivals, Zot Chanukah 9",
+        "input_payload_sha256": "018bfc751f33bffc6a8a13f351705f63f41f2f6e8b7a12724a2903d36c246912"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 1.0
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מן הספרים ששם חנוכה הוא על שם חנו כה ומבאר במלכות שמים",
+        "independent_target_claim_he": "המקור דורש אותיות חנו כה מן הפסוקים כה תאמרו ושני מחנות כרמז לחן ושכינה",
+        "notes": "Rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5677-01-02-021",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5677-01-02-021",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 19:2",
+        "candidate_sefaria_ref": "Penei Yehoshua on Shabbat 21b:6",
+        "input_payload_sha256": "518200a466a36adfd41b3090204a155266ad1ef267af28095437775b58120edb"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.267
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא קושיית המפרשים מדוע הוצרך נס פך השמן הלא טומאה הותרה בציבור",
+        "independent_target_claim_he": "המקור דן בקושיה מדוע הוצרך נס פך השמן אף שטומאה הותרה בציבור במנורה",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5677-01-02-021-w1",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5677-01-02-021-w1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 19:2",
+        "candidate_sefaria_ref": "Chokhmat Shlomo on Shulchan Arukh, Orach Chayim 670:1",
+        "input_payload_sha256": "5b05cf4051c4562d24fd9380e65234d6ccee70020eacb0c9decb83b7abfdc89b"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.467
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא קושיית המפרשים מדוע הוצרך נס פך השמן והלא טומאה דחויה היא בציבור",
+        "independent_target_claim_he": "המקור מביא קושיית המפרשים מדוע הוצרך נס טהרת שמן חנוכה והרי טומאה הותרה בציבור",
         "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"
@@ -38591,8 +39039,8 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 35:2",
-        "candidate_sefaria_ref": "Pri Etz Chaim, Gate of The New Month, Chanukah, and Purim 4:3",
-        "input_payload_sha256": "a5a2396bd916158ac8528a89e922de3ee60475b15e8730056f74e3c56018f8fd"
+        "candidate_sefaria_ref": "Pri Etz Chaim, Gate of The New Month, Chanukah, and Purim 4:16",
+        "input_payload_sha256": "b1e9f37199cc2f338319d3d941c26fa26c091b617085884025ab72021516bbfb"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -38601,8 +39049,8 @@
       },
       "blind_agent_evaluation": {
         "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "השם משמואל מביא שכידוע במקובלים יש עניין שלושה ייחודים בגימטריא נר, ובנרות חנוכה מעוררים השפעת האורות הללו מרישא דכל דרגין.",
-        "independent_target_claim_he": "פרי עץ חיים בשער חנוכה מפרט שלושה ייחודים (הוי\"ה אדנ\"י, הוי\"ה אלהי\"ם, הוי\"ה אהי\"ה) העולים בגימטריא נר, ומבאר שעיקר כוונת הדלקת נר חנוכה היא להמשיך למטה אור משלושה ייחודים עליונים אלו מן הראש.",
+        "independent_source_claim_he": "המאמר מביא מן המקובלים שעניין שלושת היחודים עולה בגימטריה נר ומתעורר בנרות חנוכה",
+        "independent_target_claim_he": "המקור מבאר שבנרות חנוכה מכוונים שלושת היחודים וכן סוד האותיות של השמות שבמלת נר",
         "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"
@@ -38628,6 +39076,62 @@
         "ngram_jaccard_overlap": 0.0
       },
       "verdict": "marked_unconfirmed"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5677-04-04-023",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5677-04-04-023",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 38:4",
+        "candidate_sefaria_ref": "Ohr HaChammah on Zohar 1:179b:8",
+        "input_payload_sha256": "82d92c97fb6a6f42391febff3ae531efc6c1c17090ae99ef80ff77c7e48ad3db"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.0
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מאמר הזוהר המדייק רבות רעות צדיק ולא לצדיק ומציין שהמפרשים דחקו לפרשו",
+        "independent_target_claim_he": "המקור מבאר מדוע דייק הזוהר צדיק ולא לצדיק שהצדיק סובל רעות ורצוי לפני השם",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5677-04-04-023-w1",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5677-04-04-023-w1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 38:4",
+        "candidate_sefaria_ref": "Mikdash Melekh on Zohar 1:179b:7",
+        "input_payload_sha256": "45f05ceb0ff7889aa6ddb4112fa96d1b9d60c8af4674a0e9b292ee78c751a9bc"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.0
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מאמר הזוהר המדייק רבות רעות צדיק ולא לצדיק ומציין שהמפרשים דחקו לפרשו",
+        "independent_target_claim_he": "המקור מבאר דיוק הזוהר מדלא כתיב לצדיק אלא צדיק שהצדיק עצמו מזמן וקורא לנסיונות",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-vag-chanukah-5677-07-02-032",
@@ -38658,6 +39162,34 @@
       "verdict": "accepted_with_girsa_note"
     },
     {
+      "audit_id": "aud-cit-vag-chanukah-5679-03-04-024",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5679-03-04-024",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 50:4",
+        "candidate_sefaria_ref": "Chiddushei HaRa'ah on Berakhot 30b:7",
+        "input_payload_sha256": "db7146ff1b1a3488a4c844a682a61ddcbe28e0085df137aa326c861e1ebb4d49"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.35
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא שהראשונים הסכימו שהעולם הבא הוא בגוף ונפש אף שאין בו אלא הנאת זיו השכינה",
+        "independent_target_claim_he": "המקור מבאר לדעת הראשונים ורמבן שבעולם הבא יש גופות ונפש אך אינם נוהגים בדרכי הגופות",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-vag-chanukah-5680-02-04-037",
       "connection_class": "citation",
       "target_object_id": "cit-vag-chanukah-5680-02-04-037",
@@ -38668,14 +39200,48 @@
         "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 57:4",
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 19:2",
         "candidate_sefaria_ref": "Penei Yehoshua on Shabbat 21b:6",
-        "input_payload_sha256": "e2d87d451abd9eb333080548d8baeefcfa43a7156c2274947220b496176e94e4"
+        "input_payload_sha256": "518200a466a36adfd41b3090204a155266ad1ef267af28095437775b58120edb"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 1.0
+        "ngram_jaccard_overlap": 0.267
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא קושיית המפרשים מדוע הוצרך נס פך השמן הלא טומאה הותרה בציבור",
+        "independent_target_claim_he": "המקור דן בקושיה מדוע הוצרך נס פך השמן אף שטומאה הותרה בציבור במנורה",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-chanukah-5680-02-04-037-w1",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-chanukah-5680-02-04-037-w1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 19:2",
+        "candidate_sefaria_ref": "Chokhmat Shlomo on Shulchan Arukh, Orach Chayim 670:1",
+        "input_payload_sha256": "5b05cf4051c4562d24fd9380e65234d6ccee70020eacb0c9decb83b7abfdc89b"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.467
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא קושיית המפרשים מדוע הוצרך נס פך השמן והלא טומאה דחויה היא בציבור",
+        "independent_target_claim_he": "המקור מביא קושיית המפרשים מדוע הוצרך נס טהרת שמן חנוכה והרי טומאה הותרה בציבור",
+        "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"
     },

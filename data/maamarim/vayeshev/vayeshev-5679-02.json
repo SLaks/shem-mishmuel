@@ -678,54 +678,64 @@
         "char_end": 383,
         "exact_text": "דאיתא במפרשים שיוסף סבר שאכלו אמה\"ח משום שאכלו מבשר בהמה שחוטה קודם שתצא נפשה וישראל בטהורה לכ\"ע כמתה חשיבא"
       },
-      "category": "rishonim",
+      "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "פרשת דרכים, דרוש א׳:מ״ח",
-      "sefaria_ref": "Parashat Derakhim 1:48",
-      "sefaria_url": "https://www.sefaria.org/Parashat_Derakhim_1.48",
-      "canonical_excerpt_he": "...כדין. והוא, שהשבטים היו חותכים בשר מבית השחיטה בעודה מפרכסת ומניחין אותה עד שתמות ואחר כך היו אוכלין אותו כדי שיבריאו. ויוסף היה סבור, שכיון שחותכין אותו בעודה מפרכסת יש בו משום איבר מן החי. ואין הדבר כן, משום דאפלו לרב אחא בר יעקב דאמר (חולין לג ע\"א) דאית בה משום איבר מן החי, הני מלי בגוי, משום דגוים לית להו שחיטה, אלא אפלו בנחירה בעלמא סגי, וכיון דבמיתה תליא מלתא אינה יוצאה מידי איבר מן החי שהם מזהרים בו עד שתמות, אבל בעודה מפרכסת — לא. אבל בישראל, דבשחיטה תליא מלתא, כיון דשחט בה שחיטה מעליא כבר יצאת מידי אסור איבר מן החי. עוד כתב הרא\"ם, דאיכא מאן דאמר בגמרא (שם) דאפלו לגוי שרי אפלו בעודה מפרכסת. ואף על גב דלגוים במיתה תליא מלתא וכל זמן...",
-      "attribution_note_he": "בספר פרשת דרכים (דרוש א', מ\"ח) מבואר שיוסף חשד באחיו משום שחתכו מבשר בהמה שחוטה בעודה מפרכסת קודם שתצא נפשה וסבר שיש בזה איבר מן החי, ובהמשך הדיון (וכן באגרא דכלה, בשלח ז') מבואר שיוסף סבר שלקולא לא יצאו מכלל בני נח.",
+      "display_ref_he": "אגרא דכלה, בשלח ז׳",
+      "sefaria_ref": "Agra DeKala, Beshalach 7",
+      "sefaria_url": "https://www.sefaria.org/Agra_DeKala,_Beshalach_7",
+      "canonical_excerpt_he": "...פי הקדמותיו, והוא להיות יוסף הוציא דיבה על אחיו שאוכלין אבר מן החי (ירושלמי פאה פ\"א ה\"א), והאיך יתכן זה. וכתבו המפרשים שראה אותם שחותכים בשר ממפרכסת מבית השחיטה קודם שתצא נפשה, ודבר זה אסור לבני נח ולישראל מותר אחר שכבר ניתר בשחיטה, והיה מחולק יוסף עם אחיו בדין זה, שהשבטים היו סוברים כיון שכבר קיבלו עליהם כל התורה עד שלא ניתנה מאברהם ואילך, כבר יצאו מכלל בני נח בין להקל בין להחמיר, ויוסף היה סובר דלהקל אין כח בידם רק להחמיר, על כן היה אומר שזה אבר מן החי. והנה אברהם אבינו אמר להש\"י ראיתי באצטגנינן אברם אינו מוליד, והשיב לו הש\"י צא מאיצטגנינן שלך אין מזל לישראל (שבת קנ\"ו ע\"א). והנה הרב הנ\"ל גם כן תמה על דבר אברהם, וכי לא ידע שהש\"י בורא כל...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "attribution_note_he": "הדברים מובאים בשם המפרשים באגרא דכלה שהשבטים אכלו ממפרכסת מבית השחיטה בהיותם סבורים שיצאו מכלל בני נח ויוסף חלק עליהם",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "העיקרון ההלכתי של סברת יוסף מדין אבר מן החי במפרכסת והחילוק בין גוי לישראל על פי חולין לג. תואם, אך בפרשת דרכים מתואר שחתכו בעודה מפרכסת והמתינו למיתתה קודם שאכלו ולא שאכלו קודם שתצא נפשה, וכן אינו מנוסח בביטוי שלקולא לא יצאו מכלל ב\"נ."
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
-        "confidence": 0.88,
-        "audit_id": "aud-cit-vag-vayeshev-5679-01-15-083",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.5637,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.3847,
-            "relevance": 0.6535,
-            "topic_alignment": 0.6326,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.4,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 0.92
-          },
-          "action_flags": [
-            "LITURGY_VARIANT_CONFLICT"
-          ],
-          "recommended_action": "prefer_liturgical_witness"
-        }
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vag-vayeshev-5679-01-15-083"
       },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/terms",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Parashat_Derakhim_1.48",
+      "source_url": "https://www.sefaria.org/Agra_DeKala,_Beshalach_7",
+      "motif_id": "motif-gur-aryeh-on-berei-aklv-shchth-fdc189",
+      "collective_witnesses": [
+        {
+          "sefaria_ref": "Levush HaOrah, Genesis 37:2:2",
+          "display_ref_he": "לבוש האורה ל״ז:ב׳:ב׳",
+          "relation_to_primary": "independent",
+          "source_provider": "sefaria",
+          "era_year": 1800,
+          "stream": "kabbalah_rishonim",
+          "source_url": "https://www.sefaria.org/Levush_HaOrah%2C_Genesis_37.2.2",
+          "sefaria_url": "https://www.sefaria.org/Levush_HaOrah%2C_Genesis_37.2.2",
+          "note_he": "מפרש שחתכו ממפרכסת מבית השחיטה ובזה טעה יוסף וחשב שיש בו אבר מן החי"
+        },
+        {
+          "sefaria_ref": "Keli Chemdah on Torah, Korach 4:13",
+          "display_ref_he": "כלי חמדה על התורה ד׳:י״ג",
+          "relation_to_primary": "echoes_earlier",
+          "source_provider": "sefaria",
+          "era_year": 1926,
+          "stream": "kabbalah_rishonim",
+          "source_url": "https://www.sefaria.org/Keli_Chemdah_on_Torah%2C_Korach_4.13",
+          "sefaria_url": "https://www.sefaria.org/Keli_Chemdah_on_Torah%2C_Korach_4.13",
+          "note_he": "מביא שיוסף סבר שיש להם דין בני נח להחמיר ומפרכסת אסורה להם"
+        }
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Agra DeKala, Brooklyn, N.Y., 1993",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001250814/NLI",
       "quote_spans": [
         [
-          181,
-          218
+          59,
+          69
+        ],
+        [
+          157,
+          178
         ]
       ]
     },

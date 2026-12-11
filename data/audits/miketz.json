@@ -13513,6 +13513,34 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-vag-miketz-5672-01-04-038",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-miketz-5672-01-04-038",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 2:4",
+        "candidate_sefaria_ref": "Shenei Luchot HaBerit, Torah Shebikhtav, Vayeshev, Miketz, Vayigash, Torah Ohr 48",
+        "input_payload_sha256": "ff9c5d50244553ddbbbbcaefd2257aa9d1c170779de5da1ce0a08920fa412d0d"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.6
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא את קושיית המפרשים מדוע לא שלח יוסף להודיע לאביו שהוא חי שלא יצטער",
+        "independent_target_claim_he": "המקור מקשה איך לא הודיע יוסף לאביו שהוא חי כדי שלא יצטער כל השנים",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-vag-miketz-5672-02-01-006",
       "connection_class": "citation",
       "target_object_id": "cit-vag-miketz-5672-02-01-006",
@@ -13541,6 +13569,62 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-vag-miketz-5672-02-01-040",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-miketz-5672-02-01-040",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 2:7",
+        "candidate_sefaria_ref": "Agra DeKala, Miketz 12",
+        "input_payload_sha256": "1fa5e64b2a577136e8cb8c937ee95bf00984ee1723a3e0b08ba0983174f7d2f5"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.5
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המפרשים פירשו שאין פותר לפרעה כי פתרו חלומותיו בדבר הנוגע אליו לבד ולא למלכות",
+        "independent_target_claim_he": "המקור מבאר שאין פותר לפרעה כי החרטומים פתרו חלומות הנוגעים לפרעה לבדו ולא לכלל",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-miketz-5672-02-01-040-w1",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-miketz-5672-02-01-040-w1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 2:7",
+        "candidate_sefaria_ref": "Yismach Moshe, Miketz 3:3",
+        "input_payload_sha256": "303cd856efca2ed866b92f6b733c24f45ad20b6dba35db10dbaaa0fed5005508"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.5
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מהמפרשים שאין פותר אותם לפרעה כי פתרו רק לענין עצמו ולא לכללות המלכות",
+        "independent_target_claim_he": "המקור מבאר שאין פותר אותם לפרעה כי החרטומים פתרו רק לעצמו ולא לענין כל העולם",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-vag-miketz-5672-06-01-008",
       "connection_class": "citation",
       "target_object_id": "cit-vag-miketz-5672-06-01-008",
@@ -13561,6 +13645,62 @@
         "ngram_jaccard_overlap": 0.0
       },
       "verdict": "marked_unconfirmed"
+    },
+    {
+      "audit_id": "aud-cit-vag-miketz-5672-09-01-042",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-miketz-5672-09-01-042",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 3:5-6",
+        "candidate_sefaria_ref": "Tzror HaMor on Torah, Genesis 43:33:1",
+        "input_payload_sha256": "d4b57de4142ae1654d057648295b587eb3bd04bba0ed112af8e4bd342739e882"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.286
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מדברי המפרשים שיוסף הטמין גביע באמתחת בנימין כדי לבדוק אהבת האחים לבנימין",
+        "independent_target_claim_he": "המקור מבאר שיוסף צוה להטמין הגביע לבחון האחים אם יאהבו את בנימין וימסרו נפשם עליו",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-miketz-5672-09-01-042-w1",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-miketz-5672-09-01-042-w1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 3:5-6",
+        "candidate_sefaria_ref": "HaKtav VeHaKabalah, Genesis 44:2:1",
+        "input_payload_sha256": "c76de2f044d2952cc2fd68a086c5a535be4a4ef108abd7c0b6b9c352ed434203"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.143
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא פירוש המפרשים שיוסף בדק אהבתם לבנימין ותמה מדוע ציער צדיקים ואף את בנימין",
+        "independent_target_claim_he": "המקור מבאר שיוסף הודיע לבנימין מראש כדי לנסות את האחים ולא לצער את בנימין",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-vag-miketz-5673-01-07-012",
@@ -13630,18 +13770,18 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 4:26",
-        "candidate_sefaria_ref": "Sefat Emet, Genesis, For Chanuka 6:6",
-        "input_payload_sha256": "b41165565886d6294677aea1cd35f7a6b0ed577425c530a949b722b84fd40656"
+        "candidate_sefaria_ref": "Tiferet Shlomo, on Festivals, Chanukah 17",
+        "input_payload_sha256": "92e95f8e9f05f383e7b054ba91af390334eac6cbbfb19ff80a6b59a6cc301485"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.462
+        "ngram_jaccard_overlap": 0.385
       },
       "blind_agent_evaluation": {
         "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "בספרים מובא שפתילות ושמנים שאין מדליקין בהם בשבת רומזים לאנשים מגושמים שאין להם עלייה בשבת אלא בחנוכה.",
-        "independent_target_claim_he": "בשפת אמת מבואר שהנפשות אשר אין להן עלייה בשבת מחמת שאור מסכסך בהן יש להן עלייה בחנוכה.",
+        "independent_source_claim_he": "המאמר מביא מספרים שפתילות ושמנים הפסולים בשבת וכשרים בחנוכה רומזים לאנשים מגושמים שעולים בחנוכה",
+        "independent_target_claim_he": "המקור מפרש שפתילות ושמנים האסורים בשבת ומותרים בחנוכה רומזים לאנשים בשפל המדרגה שחנוכה מאיר להם",
         "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"
@@ -13670,6 +13810,34 @@
         "verifier_model_tier": "blind-mashgiach",
         "independent_source_claim_he": "המפרשים תמהים על המדרש שיוסף לא פנה אל רהבים שהרי ביקש עזרה משר המשקים.",
         "independent_target_claim_he": "בישמח משה מקשה על המדרש שהרי לכאורה יוסף פנה אל רהבים בבקשתו משר המשקים.",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-miketz-5675-01-02-050",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-miketz-5675-01-02-050",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 6:2",
+        "candidate_sefaria_ref": "Beit HaLevi on Torah, Miketz 1",
+        "input_payload_sha256": "45df535a19c8e9a7a4ce49798bdb2e4cc6dd0869c06c0d88b3e6085f3d001415"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.333
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא תמיהת המפרשים על המדרש שיוסף נקרא לא פנה אל רהבים אף שהשתדל",
+        "independent_target_claim_he": "המקור מביא את המדרש ומבאר חקירת רבים מדוע נחשב יוסף בוטח בהשם אף שהשתדל",
         "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"
@@ -13742,18 +13910,46 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 8:9",
-        "candidate_sefaria_ref": "Eliyah Rabbah on Shulchan Arukh, Orach Chayim 670:10",
-        "input_payload_sha256": "684765a3293972c49e17e7506a951e7ddf6ac2c2816d7416990b43976cbfbe14"
+        "candidate_sefaria_ref": "Sefat Emet, Genesis, Miketz 12:3",
+        "input_payload_sha256": "be636863e651223e6aa67663a87cfac8a736188bb57c45b1195e52843565acc7"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.333
+        "ngram_jaccard_overlap": 0.4
       },
       "blind_agent_evaluation": {
         "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "בספרים הקדושים מובא שבתיבות טבוח טבח והכן נרמז חנוכה מצירוף אות חית של טבח עם והכן.",
-        "independent_target_claim_he": "באליה רבה מובא שצירוף האות חית מתיבת טבח עם תיבת והכן יוצר אותיות חנוכה לסעודות.",
+        "independent_source_claim_he": "המאמר מביא מספרים קדושים רמז לחנוכה מן הפסוק טבוח טבח והכן בצירוף אותיות",
+        "independent_target_claim_he": "המקור מביא מן המפרשים רמז על חנוכה בפסוק טבח והכן ומבארו בהכנת ימות החול",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-miketz-5678-01-02-055",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-miketz-5678-01-02-055",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 9:2",
+        "candidate_sefaria_ref": "Beit HaLevi on Torah, Miketz 1",
+        "input_payload_sha256": "86fc5ed16aba5ff12c8e88ade108d0351a6708878d4daa640cdcb01dc24e87ec"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.188
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא קושיית המפרשים מה חטא היה ליוסף בבקשתו משר המשקים הלא מותר להשתדל",
+        "independent_target_claim_he": "המקור דן בהשתדלות הקטנה של יוסף אצל שר המשקים ומסבירו בגדר מגיד עתידות",
         "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"
@@ -13872,19 +14068,25 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 9:23-25:1",
-        "candidate_sefaria_ref": "External:בני יששכר, מאמרי כסלו טבת",
-        "input_payload_sha256": "44634f2b8a2e24e66a5a8a12f71fb6bc136033d1fd00dad35e6148c5ab750c0e"
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 9:23-25",
+        "candidate_sefaria_ref": "Sefat Emet, Genesis, For Chanuka 12:12",
+        "input_payload_sha256": "bf3482d2c0ebcce15699c5897e2521738302c07bccd5ebeb1297eb7a83386362"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.0
+        "ngram_jaccard_overlap": 0.5
       },
-      "verdict": "marked_unconfirmed"
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מספרים קדושים שהיוונים גזרו על חודש מילה ושבת ומקשרם לדוד יוסף ומשה",
+        "independent_target_claim_he": "המקור מביא שהיוונים רצו לבטל חודש שבת ומילה ומפרש ששלשתם קשורים לבחינת הפתח והשערים",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-vag-miketz-5680-01-05-034",
@@ -13894,12 +14096,12 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 11:1-13:5",
-        "candidate_sefaria_ref": "External:תניא, ליקוטי אמרים פרק ג׳",
-        "input_payload_sha256": "912a7828135b2b30641a682db69fa54b0f8ee86a741bee195f734b019fc59f5b"
+        "candidate_sefaria_ref": "External:תניא, ליקוטי אמרים פרק ג",
+        "input_payload_sha256": "44e899b4ec1c23af5d2ba0586ef6a9609ae227f0cb08ac95e6511c50943dbc98"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": false,
@@ -14042,8 +14244,120 @@
       },
       "blind_agent_evaluation": {
         "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המפרשים תמהים מדוע שתו השבטים יין באותו יום עם יוסף הרי עדיין לא ידעו שהוא יוסף.",
-        "independent_target_claim_he": "בגור אריה מקשה למה שתו האחים יין עכשיו כשלא ידעו שהוא יוסף ומיישב שחששו מחשדו.",
+        "independent_source_claim_he": "המאמר מעורר תמיהת המפרשים מדוע שתו השבטים יין עם יוסף והרי עדיין לא הכירו אותו",
+        "independent_target_claim_he": "המקור מקשה מדוע שתו האחים יין עתה ולא ידעו שיוסף הוא ומבאר שחששו מחשד מרגלים",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-miketz-5681-02-01-040-w1",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-miketz-5681-02-01-040-w1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 12:13-17",
+        "candidate_sefaria_ref": "Dicta:מגלה עמוקות חלק א#544",
+        "input_payload_sha256": "6614174f768615881789d3a34729fb4f1f4ed14e21d126bd401d78b80cc630ab"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.667
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מעורר תמיהת המפרשים מדוע שתו השבטים יין עם יוסף והרי עדיין לא הכירו אותו",
+        "independent_target_claim_he": "המקור מביא הקושיה מדוע שתו אחי יוסף יין כשלא ידעו שהוא יוסף ומתרץ כפשט",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-miketz-5681-02-01-040-w2",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-miketz-5681-02-01-040-w2",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 12:13-17",
+        "candidate_sefaria_ref": "Siftei Chakhamim, Genesis 43:34:1",
+        "input_payload_sha256": "eacdee55dc458dcdd9dbc2335a363adbba24a65d4ccbae9ba36994fa8e3b18c7"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.444
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא תמיהת המפרשים מדוע שתו השבטים יין באותו היום והלא עדיין לא הכירו שיוסף הוא",
+        "independent_target_claim_he": "המקור מקשה מדוע שתו האחים יין אז כיון שלא ידעו שיוסף הוא ומתרץ שרצו להסיר חשד מרגלים",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-miketz-5681-02-01-040-w3",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-miketz-5681-02-01-040-w3",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 12:13-17",
+        "candidate_sefaria_ref": "Bat Ayin, Miketz 46",
+        "input_payload_sha256": "a59092a989fe2e97940ea16613ec6742e9d29cdd29d77835b40fe292f1bf0f1f"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.667
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא קושיית המפרשים על רשי מדוע שתו השבטים יין והלא לא ידעו שהוא יוסף",
+        "independent_target_claim_he": "המקור תמה על פירוש רשי מדוע שתו האחים יין עכשיו והלא עדיין לא ידעו שזהו יוסף",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-miketz-5681-02-01-040-w4",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-miketz-5681-02-01-040-w4",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 12:13-17",
+        "candidate_sefaria_ref": "Maskil LeDavid, Genesis 43:34:1",
+        "input_payload_sha256": "a0a92623042c4f3040f11bf540f0e02d50eb62e35c4d83c789e485074e985eb8"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.556
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא תמיהת המפרשים מדוע שתו השבטים יין באותו יום הרי לא ידעו שזה יוסף",
+        "independent_target_claim_he": "המקור מתמיה מדוע שתו האחים יין הרי עדיין לא ידעו שהוא יוסף ומיישב במורא",
         "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"

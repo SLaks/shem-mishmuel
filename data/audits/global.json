@@ -226,6 +226,314 @@
       "verdict": "rejected"
     },
     {
+      "audit_id": "aud-canary-vag-collective-motifs-pilot-01",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-vag-collective-motifs-pilot-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 9:11",
+        "candidate_sefaria_ref": "Abarbanel on Isaiah, Introduction 41",
+        "input_payload_sha256": "07f2cce1cdcef4d76a3980c462dbe8761203c365b1a470be0852c7fdeea53291"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.055
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "החכם יודע את הנעלם ורואה את הנולד אף בדבר שלא בא לעולם בשונה מנביא",
+        "independent_target_claim_he": "המקור מסכם את תוכן הנבואה התשע עשרה על חורבן צר וחזרתה ליישובה לאחר שבעים שנה",
+        "notes": "Negative Canary Decoy correctly rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-canary-vag-collective-motifs-pilot-02",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-vag-collective-motifs-pilot-02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 30:2",
+        "candidate_sefaria_ref": "Abarbanel on II Samuel 5:12:1",
+        "input_payload_sha256": "6ff857ccbe3e04fc6b65c3cfd86dc87b55d8e73890d4600eb97f052e9164b4d3"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.071
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מהספרים ששם חנוכה הוא על שם שחנו בכף הית ומפרש ענינו במלחמה",
+        "independent_target_claim_he": "המקור מספר שדוד המלך הבין שמלכותו בירושלים היא מהשם ונועדה לתועלת עם ישראל",
+        "notes": "Negative Canary Decoy correctly rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-canary-vag-collective-motifs-pilot-03",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-vag-collective-motifs-pilot-03",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:8",
+        "candidate_sefaria_ref": "Abarbanel on Amos 9:12:1",
+        "input_payload_sha256": "0362691410aa19d8b8908c90314b9123412836d78cc853607890c5a43029cbeb"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.056
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא דברי המפרשים שהשבטים אכלו מן השחיטה קודם שיצאה נפשה וחשבו שהותר להם",
+        "independent_target_claim_he": "המקור מבאר נבואת עמוס על ירושת שארית אדום והגויים בידי ישראל ואין לו שייכות",
+        "notes": "Negative Canary Decoy correctly rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-canary-vag-collective-motifs-pilot-04",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-vag-collective-motifs-pilot-04",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 19:2",
+        "candidate_sefaria_ref": "Abarbanel on Isaiah 35:10:12",
+        "input_payload_sha256": "ee306ef2aec30e22f5d7172b88ca27f82ac53b56fa87f23e7f6f01b33db6f984"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.035
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר דן בקושיית המפרשים מדוע הוצרך נס פך השמן הא טומאה דחויה היא בציבור",
+        "independent_target_claim_he": "המקור ממשיל בין ברכות יצחק ליעקב ועשו לבין זכיית ישראל והנוצרים בברכות רוחניות וגשמיות",
+        "notes": "Negative Canary Decoy correctly rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-canary-vag-collective-motifs-pilot-05",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-vag-collective-motifs-pilot-05",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 30:2",
+        "candidate_sefaria_ref": "Abarbanel on Ezekiel 18:29:1",
+        "input_payload_sha256": "01d1abbf5a4884677cbc9fdd944200be0ceb3ff96fb80104b69919972d12475a"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.107
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מהספרים ששם חנוכה הוא על שם שחנו בכף הית ומבאר זאת במלחמה",
+        "independent_target_claim_he": "המקור דן בשאלת בית ישראל על דרך השם בעניין הרשע והצדיק השבים מדרכם ביחזקאל",
+        "notes": "Negative Canary Decoy correctly rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-canary-vag-collective-motifs-pilot-06",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-vag-collective-motifs-pilot-06",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 3:5-6",
+        "candidate_sefaria_ref": "Abarbanel on Habakkuk 3:5:1",
+        "input_payload_sha256": "292895f4a46ac79bc0ed96c6ad902608698787c80ec2e0c9fa9753e4c13c22c0"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.05
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא פירוש המפרשים שיוסף בדק אהבתם לבנימין ותמה מדוע ציער צדיקים ואף את בנימין",
+        "independent_target_claim_he": "המקור מפרש נבואת חבקוק בעניין הדבר במדבר ומלחמת הארץ ללא קשר לגביע יוסף",
+        "notes": "Negative Canary Decoy correctly rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-canary-vag-collective-motifs-pilot-07",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-vag-collective-motifs-pilot-07",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 5:2",
+        "candidate_sefaria_ref": "Abarbanel on I Samuel 16:9:1",
+        "input_payload_sha256": "4a645dcf326283180881b262a4e348c2d9b6bb61da99144399d56cba8b17d969"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.018
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא קושיה מן הספרים מדוע המתינו בקביעת חנוכה לשנה אחרת ולא קבעוה תיכף",
+        "independent_target_claim_he": "המקור מפרש פסוק בשמואל על בן ישי הנקרא שמה ואינו שייך כלל לימי חנוכה",
+        "notes": "Negative Canary Decoy correctly rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-canary-vag-collective-motifs-pilot-08",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-vag-collective-motifs-pilot-08",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 2:4",
+        "candidate_sefaria_ref": "Abarbanel on Amos 3:5:1",
+        "input_payload_sha256": "a6c8dd83c1b8e1db680c8d226b88d2c7b9af97daada730a8152d5db2397a0804"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.088
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מעורר קושית המפרשים מדוע לא שלח יוסף מכתב לאביו להודיעו שהוא חי ולא יצטער",
+        "independent_target_claim_he": "המקור מפרש נבואת עמוס על מפלת מלכויות ישראל ויהודה בידי אויביהם במשל צפור ופח",
+        "notes": "Negative Canary Decoy correctly rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-canary-vag-collective-motifs-pilot-09",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-vag-collective-motifs-pilot-09",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 8:9",
+        "candidate_sefaria_ref": "Abarbanel on I Samuel 20:32:1",
+        "input_payload_sha256": "32a8ee93eea35c83ba5c3d0bbdf25e5999f11fd6c2233f554c0c9a860b9c9044"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.08
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מספרים קדושים רמז לחנוכה מן הפסוק טבוח טבח והכן בצירוף אותיות",
+        "independent_target_claim_he": "המקור מפרש את דברי יהונתן לשאול בעניין דוד וכעסו של שאול להכות את יהונתן",
+        "notes": "Negative Canary Decoy correctly rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-canary-vag-collective-motifs-pilot-10",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-vag-collective-motifs-pilot-10",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 12:13-17",
+        "candidate_sefaria_ref": "Abarbanel on I Samuel 31:1:1",
+        "input_payload_sha256": "5c22bc590eb9485b20b0a59788f57a92bfab07996e9dfc71f7d3bc005eddadfc"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.051
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא תמיהת המפרשים מדוע שתו השבטים יין עם יוסף והרי עדיין לא ידעו שהוא יוסף",
+        "independent_target_claim_he": "המקור מציג את פרשת מיתת שאול ובניו וקינת דוד ומנה שאלות בפרשה בשמואל אלף",
+        "notes": "Negative Canary Decoy correctly rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-canary-vag-collective-motifs-pilot-11",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "canary-vag-collective-motifs-pilot-11",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 50:4",
+        "candidate_sefaria_ref": "Abarbanel on Ezekiel 23:26:1",
+        "input_payload_sha256": "9995635aa71abbd34afe9a85fc964e460aaa9cfc4a6ee0da258af1500ca5761c"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.042
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא שהסכימו הראשונים שבעולם הבא יש מציאות של גוף ונפש אף שהמצות בטילות",
+        "independent_target_claim_he": "המקור מפרש נבואת יחזקאל על חורבן ירושלים וביטול עבודה זרה והבטחה ממצרים בגלות",
+        "notes": "Negative Canary Decoy correctly rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
       "audit_id": "aud-canary-vag-miketz-2026-12-01",
       "connection_class": "parallel_footnote",
       "target_object_id": "canary-vag-miketz-2026-12-01",

@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-11T06:10:24.734744+00:00",
+  "generated_at": "2026-12-11T11:59:16.716722+00:00",
   "description": "Catalog of citations whose primary source text is not currently available in Sefaria or connected open Hebrew corpora. Add verified source texts to local_db/external_source_overrides.json and run scripts/apply_external_source_fixes.py.",
   "summary": {
-    "total_unresolved_citations": 155,
-    "unique_sources": 81,
+    "total_unresolved_citations": 154,
+    "unique_sources": 80,
     "by_category": {
-      "acharonim_chassidus": 82,
+      "acharonim_chassidus": 81,
       "bavli": 2,
       "maharal": 9,
       "midrash_aggadah": 11,
@@ -15,14 +15,14 @@
     },
     "by_reason": {
       "general_unspecified_reference": 34,
-      "locus_not_matched_in_available_text": 72,
+      "locus_not_matched_in_available_text": 71,
       "oral_or_family_tradition": 49
     },
     "by_resolution_status": {
       "confirmed_oral_tradition": 43,
       "needs_blind_verification": 57,
       "needs_manual_text": 19,
-      "open": 36
+      "open": 35
     }
   },
   "entries": [
@@ -10701,97 +10701,6 @@
       "resolution_status": "open"
     },
     {
-      "unresolved_id": "unres-cit-vag-miketz-5678-03-01-031",
-      "citation_id": "cit-vag-miketz-5678-03-01-031",
-      "maamar_id": "miketz-5678-03",
-      "section_id": "miketz",
-      "section_title_he": "פרשת מקץ",
-      "year_he": "תרע\"ח",
-      "maamar_header_he": "שורש גזירות יון ושלוש מצוות חנוכה כנגדן",
-      "shard_path": "data/maamarim/miketz/miketz-5678-03.json",
-      "seg_index": 1,
-      "sefaria_segment_ref": "Shem MiShmuel, Miketz 9:23",
-      "source_anchor": {
-        "char_start": 38,
-        "char_end": 51,
-        "exact_text": "כדאיתא בספה\"ק"
-      },
-      "surrounding_context_he": "הנה היוונים גזרו על חודש, מילה, ושבת, כדאיתא בספה\"ק, ונראה שחודש הוא מדתו של דהמע\"ה וכאמרם ז\"ל דשלח לי' סימנא דוד מלך ישראל חי וקיים, מילה היא מדתו של יוסף צדיק יסוד עולם שומר הברית, שבת הוא מדתו של מרע\"ה שהוא הבריר השבת להיות נפושים בו במצרים כבמדרש, ושע\"ז אנו אומרים בתפילת שחרית ישמח משה במתנת חלקו, וזה שהי' להיוונים כח גדול כ\"כ לגזור גזירות כאלו נרמז בשמם...",
-      "display_ref_he": "בני יששכר, מאמרי כסלו טבת",
-      "display_ref_en": "Bnei Yissaschar",
-      "source_key": "בני יששכר, מאמרי כסלו טבת",
-      "requested_refs": [
-        "Bnei Yissaschar",
-        "External:בני יששכר, מאמרי כסלו טבת"
-      ],
-      "work_title_he": "בני יששכר",
-      "locator_he": "מאמרי כסלו טבת",
-      "category": "acharonim_chassidus",
-      "citation_mode": "paraphrase",
-      "usage_role": "opening_catalyst",
-      "step_summary_he": "שיוך שלוש הגזירות לדוד יוסף ומשה ושורש כוח יון בפירוד",
-      "attribution_note_he": "מבואר בבני יששכר מאמרי כסלו טבת ובבית יוסף אורח חיים סימן תר״ע שגזרו היוונים על שבת חודש ומילה.",
-      "unavailability_reason": "locus_not_matched_in_available_text",
-      "unavailability_detail_he": "החיבור או חלקו נמצאו במאגרים שנבדקו, אך הלשון המצוטטת במאמר טרם הותאמה בוודאות מספקת לפסקה ספציפית.",
-      "unavailability_detail_en": "The work (or related passages) exists in checked repositories, but the exact phrasing quoted in this discourse could not yet be deterministically aligned to a single paragraph.",
-      "checked_providers": [
-        {
-          "provider": "wikisource_he",
-          "query": "בני יששכר",
-          "status": "no_confident_match",
-          "detail": "Wikisource pages checked: בני יששכר"
-        },
-        {
-          "provider": "jewishbooks",
-          "query": "בני יששכר",
-          "status": "not_found",
-          "detail": "No matching page on wiki.jewishbooks.org.il."
-        },
-        {
-          "provider": "dicta_library",
-          "query": "בני יששכר",
-          "status": "no_confident_match",
-          "detail": "Checked Dicta catalog (1205 books)."
-        },
-        {
-          "provider": "otzaria",
-          "query": "בני יששכר",
-          "status": "no_confident_match",
-          "detail": "Checked Otzaria catalog (11144 texts)."
-        }
-      ],
-      "candidate_leads": [],
-      "search_links": [
-        {
-          "provider": "sefaria_search",
-          "label_he": "חפש בספריא ↗",
-          "label_en": "Search on Sefaria ↗",
-          "url": "https://www.sefaria.org/search?q=%D7%91%D7%A0%D7%99+%D7%99%D7%A9%D7%A9%D7%9B%D7%A8+%D7%9B%D7%93%D7%90%D7%99%D7%AA%D7%90+%D7%91%D7%A1%D7%A4%D7%94%D7%A7&tab=text&tvar=1&tsort=relevance&svar=1&ssort=relevance"
-        },
-        {
-          "provider": "wikisource_he_search",
-          "label_he": "חפש בוויקיטקסט ↗",
-          "label_en": "Search Hebrew Wikisource ↗",
-          "url": "https://he.wikisource.org/w/index.php?search=%D7%91%D7%A0%D7%99+%D7%99%D7%A9%D7%A9%D7%9B%D7%A8&ns0=1"
-        },
-        {
-          "provider": "jewishbooks_search",
-          "label_he": "חפש באוצר הספרים היהודי ↗",
-          "label_en": "Search JewishBooks Wiki ↗",
-          "url": "https://wiki.jewishbooks.org.il/mediawiki/index.php?search=%D7%91%D7%A0%D7%99+%D7%99%D7%A9%D7%A9%D7%9B%D7%A8"
-        },
-        {
-          "provider": "hebrewbooks_search",
-          "label_he": "חפש בהיברובוקס (גוגל) ↗",
-          "label_en": "Search HebrewBooks ↗",
-          "url": "https://www.google.com/search?q=site%3Ahebrewbooks.org+%D7%91%D7%A0%D7%99+%D7%99%D7%A9%D7%A9%D7%9B%D7%A8+%D7%9B%D7%93%D7%90%D7%99%D7%AA%D7%90+%D7%91%D7%A1%D7%A4%D7%94%D7%A7"
-        }
-      ],
-      "pipeline_origin": "vague_pipeline",
-      "audit_id": "aud-cit-vag-miketz-5678-03-01-031",
-      "resolution_status": "open"
-    },
-    {
       "unresolved_id": "unres-cit-vag-miketz-5680-01-05-034",
       "citation_id": "cit-vag-miketz-5680-01-05-034",
       "maamar_id": "miketz-5680-01",
@@ -10808,18 +10717,19 @@
         "exact_text": "איתא בספה\"ק שהוא התכללות השכל שבמוח במדות שבלב שיהי' מאוחדים כאחד"
       },
       "surrounding_context_he": "...בינה וגבורה, ולמה לא הזכיר דעת, שבכל מקום שהוזכר בקרא חכמה ובינה עפ\"י הרוב נזכר דעת עמהם, ונראה מכאן שדעת אין באומה\"ע כלל, והטעם יש לומר דענין דעת איתא בספה\"ק שהוא התכללות השכל שבמוח במדות שבלב שיהי' מאוחדים כאחד, דבשביל השכלת השכל יהיו המדות שבלב מתרגשים ומתפעלים ונמשכים אחר השכל, ומדה זו אין באומה\"ע, דאף דיש חכמה באומות מ\"מ אין מדות שבלבבם מתאחדים עם השכל,...",
-      "display_ref_he": "תניא, ליקוטי אמרים פרק ג׳",
+      "display_ref_he": "תניא, ליקוטי אמרים פרק ג",
       "source_key": "תניא, ליקוטי אמרים פרק ג'",
       "requested_refs": [
-        "External:תניא, ליקוטי אמרים פרק ג׳"
+        "תניא, ליקוטי אמרים פרק ג",
+        "External:תניא, ליקוטי אמרים פרק ג"
       ],
       "work_title_he": "תניא",
-      "locator_he": "ליקוטי אמרים פרק ג׳",
+      "locator_he": "ליקוטי אמרים פרק ג",
       "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "step_summary_he": "הבחנת חסרון הדעת באומות כהיעדר התכללות המוח והלב",
-      "attribution_note_he": "מבואר בתניא ליקוטי אמרים פרק ג׳ שענין הדעת הוא חיבור והתקשרות השכל שבמוח עם המדות שבלב.",
+      "attribution_note_he": "ענין הדעת כהתכללות השכל שבמוח במדות שבלב מבואר בספר התניא ליקוטי אמרים פרק שלישי ואינו בין המקורות שהוצגו",
       "unavailability_reason": "locus_not_matched_in_available_text",
       "unavailability_detail_he": "החיבור או חלקו נמצאו במאגרים שנבדקו, אך הלשון המצוטטת במאמר טרם הותאמה בוודאות מספקת לפסקה ספציפית.",
       "unavailability_detail_en": "The work (or related passages) exists in checked repositories, but the exact phrasing quoted in this discourse could not yet be deterministically aligned to a single paragraph.",

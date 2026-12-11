@@ -2668,17 +2668,241 @@
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:3",
         "candidate_sefaria_ref": "Sha'ar HaPesukim, Book of Ecclesiastes 8-9",
-        "input_payload_sha256": "b9e60d25facdd4f4f29d4fb336e1bb84c4c8612140aaf0232344684024e32609"
+        "input_payload_sha256": "397c648968a42bc45cbb1ce90b9f35e8781b3d12c6e0daea645d66b68e5e2c5a"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.353
+        "ngram_jaccard_overlap": 0.375
       },
       "blind_agent_evaluation": {
         "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "השם משמואל מביא פירוש בדברי חכמי האמת על הפסוק 'אשר שלט האדם באדם לרע לו', ששלט אדם בליעל על אדם דקדושה לרע לו לאדם בליעל, שבזה מוציא ממנו כל החיות.",
-        "independent_target_claim_he": "בשער הפסוקים מבואר על הפסוק 'אשר שלט האדם באדם לרע לו' שכאשר האדם הבליעל החיצון של הקליפות שולט באדם הקדוש ועושק נשמותיו, הדבר הוא לרע לאדם בליעל כי לבסוף הנשמות מתגברות ויוצאות ומניחות את הקליפות ריקות מכל טוב.",
+        "independent_source_claim_he": "המאמר מביא מחכמי האמת ששליטת אדם בליעל באדם דקדושה היא לרע לו להוציא ממנו כל החיות",
+        "independent_target_claim_he": "המקור מפרש שכאשר האדם הבליעל שולט באדם הקדוש זה לרע לו כי הטוב יוצא ומרוקן הקליפה",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5672-01-03-052-w1",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5672-01-03-052-w1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:3",
+        "candidate_sefaria_ref": "Be'er Mayim Chaim, Exodus 15:5:2",
+        "input_payload_sha256": "b52f5d3ded4c21cea03d574ad58f6a88c498a582c52877351e55ac7288a25345"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.562
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מחכמי האמת שפירוש שלט האדם באדם לרע לו הוא הוצאת החיות במצרים",
+        "independent_target_claim_he": "המקור מפרש שאשר שלט האדם באדם לרע לו הוא באדם בליעל המאבד חיותו במצרים",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5672-01-03-052-w2",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5672-01-03-052-w2",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:3",
+        "candidate_sefaria_ref": "Ta'alumot Chokhmah on Ecclesiastes 8:9:1",
+        "input_payload_sha256": "a79a8e9a3bf0ec5ba086030a28162f8126497312c2cbc0468d26652ec0405e56"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.5
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מחכמי האמת שפירוש שלט האדם באדם לרע לו הוא הוצאת החיות מבליעל",
+        "independent_target_claim_he": "המקור מבאר בשם כתבי הארי שאדם בליעל השולט באדם הקדושה מפסיד בכך את הניצוצות",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5672-01-03-052-w3",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5672-01-03-052-w3",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:3",
+        "candidate_sefaria_ref": "Nachal Eshkol on Ecclesiastes 8:9:1",
+        "input_payload_sha256": "d057ab622c8da1284b70855519ea4e819d300896601dfd71f524fa893b6ff9a3"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.5
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא פירוש המקובלים שאדם בליעל שולט באדם דקדושה לרע לבליעל שמוציא ממנו כל החיות",
+        "independent_target_claim_he": "המקור מפרש בשם הארי ששלטון האדם בליעל באדם דקדושה הוא לרע לו ומניחם ריקנים מטוב",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5672-01-03-052-w4",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5672-01-03-052-w4",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:3",
+        "candidate_sefaria_ref": "Benayahu on Berakhot 33a:1",
+        "input_payload_sha256": "336d7fcd70107bf5a68f5662e6cc98a727a9451668a036aafc9f80ea582b362a"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.5
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מחכמי האמת שפירוש שלט האדם באדם לרע לו הוא הוצאת החיות מבליעל",
+        "independent_target_claim_he": "המקור מביא מן הארי פירוש הפסוק אשר שלט האדם באדם לרע לו לאדם בליעל",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5672-01-03-052-w5",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5672-01-03-052-w5",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:3",
+        "candidate_sefaria_ref": "Poked Akarim 5:2",
+        "input_payload_sha256": "6301092e75acfe0f68f00bfb93d8fbe54cafce7834ed04bc1cc31eb6bcb78e05"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.5
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מחכמי האמת ששליטת אדם בליעל באדם דקדושה בגלות היא לרע לו להוצאת החיות",
+        "independent_target_claim_he": "המקור עוסק בהריגת יצר הרע בסעודת לויתן ומזכיר דרך אגב את שליטת הבליעל בקדושה כנודע",
+        "notes": "Rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5672-01-05-064",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5672-01-05-064",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:5",
+        "candidate_sefaria_ref": "Rabbeinu Bahya, Bereshit 47:8:1",
+        "input_payload_sha256": "69f46fc03ab770c6e0769560529d2592ceadf2d34847970ca4aa9ae98bfaa99c"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.25
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מהספרים שכל נשמות הצדיקים נחשבות גרים בעולם הזה ומהות האבות בגלות",
+        "independent_target_claim_he": "המקור מפרש שיעקב אמר שני מגורי כי כך דרך הצדיקים המחשיבים עצמם גרים בעולם הזה",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5672-01-05-064-w1",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5672-01-05-064-w1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:5",
+        "candidate_sefaria_ref": "Abarbanel on Isaiah 5:17:1",
+        "input_payload_sha256": "bf4cb988adfd5ac1224785dc91b01af20200023c7440d9c875728a12969d3b75"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.25
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מספרים שכל נשמות הצדיקים נחשבים כגרים בעולם הזה ומהותם נקראת על שם הגלות",
+        "independent_target_claim_he": "המקור מביא מפרשים שפירשו גרים על הצדיקים המחזיקים עצמם בעולם הזה כגרים בארץ נכריה",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5672-01-05-064-w2",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5672-01-05-064-w2",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:5",
+        "candidate_sefaria_ref": "Romemot El on Psalms 49:2:1",
+        "input_payload_sha256": "9f8edaaa3796b2e53d159ad1395d0369ff70b1302b4b513f5e0647f636111d45"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.375
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא בשם הספרים שכל נשמות הצדיקים נחשבות כגרים בעולם הזה כעניין גלות הנפש",
+        "independent_target_claim_he": "המקור מלמד שהצדיקים הם כגרים בעולם הזה ואינם עושים ממנו עיקר וישיבה קבועה",
         "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"
@@ -2740,6 +2964,62 @@
       "verdict": "accepted_with_girsa_note"
     },
     {
+      "audit_id": "aud-cit-vag-vayeshev-5673-01-03-069",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5673-01-03-069",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:3",
+        "candidate_sefaria_ref": "Likutei Halakhot, Yoreh Deah, Laws of Honouring One's Father and Mother 2:5:1",
+        "input_payload_sha256": "be003b379a9031d77ba637e1bef14a0a19ce032a9629d06e1f08636ca760f8af"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.571
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מציין הידוע במקובלים שגלות מצרים באה בשל חטא דור המבול ומאה ושלשים שנות אדם",
+        "independent_target_claim_he": "המקור קובע שגלות מצרים באה לתקן את פגם חטא אדם הראשון ופגם דור המבול בהולדה",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5673-01-03-069-w1",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5673-01-03-069-w1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:3",
+        "candidate_sefaria_ref": "Peri Tzadik, Noach 2:1",
+        "input_payload_sha256": "97a91c70353f705b916ee74aafae6de3fbf9db2ac5685e7eaa1787491fad2966"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.429
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא ממקובלים ששעבוד מצרים בעבודת פרך היה לתקן חטא דור המבול ומאה ושלשים שנה",
+        "independent_target_claim_he": "המקור מבאר שאברהם שאל במה אדע כי אירשנה מחשש שנשמות דור המבול יוקאו מארץ ישראל",
+        "notes": "Rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
       "audit_id": "aud-cit-vag-vayeshev-5673-01-08-060",
       "connection_class": "citation",
       "target_object_id": "cit-vag-vayeshev-5673-01-08-060",
@@ -2766,6 +3046,118 @@
         "notes": "בשם משמואל מיוחס הדבר ל\"המפרשים\" ונאמר שאכלו קודם שיצאה נפשה, ואילו בפרשת דרכים מבואר שחתכו בעודה מפרכסת והמתינו עד שתמות קודם האכילה, ומציין גם לדברי הרא\"ם בזה."
       },
       "verdict": "accepted_with_girsa_note"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5673-01-08-070",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5673-01-08-070",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:8",
+        "candidate_sefaria_ref": "Agra DeKala, Beshalach 7",
+        "input_payload_sha256": "0ee027d9dcaa2164bd7355e45df6d7bb66a79a33f0c9a8832739a025a1981279"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.625
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מפרשים שהשבטים אכלו משחיטה קודם יציאת הנפש ויוסף סבר שטרם יצאו מכלל בני נח",
+        "independent_target_claim_he": "המקור מביא מפרשים שהאחים אכלו בשר מפרכסת ויוסף חלק עליהם שנותרו בדין בני נח להחמיר",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5673-01-08-070-w1",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5673-01-08-070-w1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:8",
+        "candidate_sefaria_ref": "Levush HaOrah, Genesis 37:2:2",
+        "input_payload_sha256": "973fcf9daa14062db08911435c8583fdc98a11cf8fe41a022fe402834a8482b0"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.25
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מהמפרשים שהשבטים אכלו מן השחיטה קודם שיצאה נפשה ונחלקו עם יוסף בדינו",
+        "independent_target_claim_he": "המקור מפרש שדבת אבר מן החי היתה שחתכו בשר משחיטה בעודה מפרכסת ויוסף חשב שאסור",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5673-01-08-070-w2",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5673-01-08-070-w2",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:8",
+        "candidate_sefaria_ref": "Keli Chemdah on Torah, Korach 4:13",
+        "input_payload_sha256": "1795932eb8b65a4b0e06ab6430e19fbf930910b5d47e921a78de1c70e472fc1d"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.5
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מפרשים שהשבטים אכלו משחיטה קודם שיצאה נשמה ויוסף חשש שדינם כבני נח לחומרא",
+        "independent_target_claim_he": "המקור מביא שיוסף האשים אחיו באבר מן החי כי אכלו מפרכסת ולדעתו דינם כבני נח להחמיר",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5673-04-03-071",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5673-04-03-071",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:18",
+        "candidate_sefaria_ref": "Abarbanel on Torah, Genesis 15:1:16",
+        "input_payload_sha256": "fa534c7597bb319d1946d1ecee9f862d2de522311ce57757eadcef81bc5dcc0e"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.364
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר דן בחטא אברהם באמרו במה אדע ומציין שדעת מפרשים אחדים שלא היה חטא כלל",
+        "independent_target_claim_he": "המקור מביא דעת הרן ורבי חסדאי שגלות מצרים לא היתה עונש על שום חטא כלל",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-vag-vayeshev-5674-01-04-063",
@@ -2800,19 +3192,19 @@
         "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 5:14",
-        "candidate_sefaria_ref": "Kli Yakar on Exodus 3:3:1",
-        "input_payload_sha256": "5339a1aa52dbef552b4bc921db73f46a2604c1445dbe8ce1f7d8514ac1a543da"
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 3:2",
+        "candidate_sefaria_ref": "Kli Yakar on Genesis 22:4:1",
+        "input_payload_sha256": "eb7ecfa987b688cbbd651e989c5ab707057cc0da33616a397c2a06c8f30ee6d9"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.5
+        "ngram_jaccard_overlap": 0.429
       },
       "blind_agent_evaluation": {
         "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "השם משמואל מביא בשם המפרשים על הפסוק 'אסורה נא ואראה' שפירושו שבשביל שאתרחק אראה, בדומה לעניין 'מרחוק ה' נראה לי'.",
-        "independent_target_claim_he": "הכלי יקר מפרש על 'אסורה נא ואראה' שעניין הסרה זו הוא להתרחק מן המקום ההוא כדי שיוכל לראות ולהביט באור הסנה, כדוגמת ההסתכלות באור השמש מרחוק וכפסוק 'מרחוק ה' נראה לי'.",
+        "independent_source_claim_he": "המאמר מביא ממפרשים במלת אסורה במשה שהכוונה לעמוד מרחוק כדי לזכות לראיית השכינה ביראה",
+        "independent_target_claim_he": "המקור מפרש שאמירת משה אסורה נא ואראה היינו להתרחק ממקום הקדושה כדי שיוכל לראות מרחוק",
         "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"
@@ -2829,8 +3221,36 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 7:11",
-        "candidate_sefaria_ref": "Rabbeinu Bahya, Bereshit 21:8:4",
-        "input_payload_sha256": "cdd7eaaebdf0a0735449787e8aca15beb4e20a3b382a685fed3be5110a769df1"
+        "candidate_sefaria_ref": "Tosafot on Shabbat 130a:13:1",
+        "input_payload_sha256": "33b9a1f92c16dd54bfaeb20398d95887734cdd85f763833cd98a211f651578af"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.5
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מהראשונים שפסוק ביום הגמל את יצחק רומז למילה ביום השמיני בגימטריית הא וגימל",
+        "independent_target_claim_he": "המקור מביא בשם רבינו תם שפסוק ביום הגמל רומז למילה ביום השמיני כמנין הא וגימל",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5675-03-11-070-w1",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5675-03-11-070-w1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 7:11",
+        "candidate_sefaria_ref": "Rabbeinu Bahya, Bereshit 21:8:2-4",
+        "input_payload_sha256": "08eaf95c9b057e319f5965ebf65196c187a3399be00f782c8afc2d71e993c91c"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -2839,8 +3259,148 @@
       },
       "blind_agent_evaluation": {
         "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "השם משמואל מביא בשם הראשונים על הפסוק \"ויעש אברהם משתה ביום הגמל את יצחק\", שתיבת \"הגמל\" רומזת ליום השמיני למילה (\"ה\"ג מל\" בגימטריא שמונה), ומכאן רמז לסעודת יום המילה.",
-        "independent_target_claim_he": "רבינו בחיי (בראשית כא:ח) מביא מדרש על הפסוק \"ביום הגמל את יצחק\" — \"ביום ה\"ג מל את יצחק\", כלומר משתה ביום השמיני למילת יצחק, כסמך למנהג סעודת המילה.",
+        "independent_source_claim_he": "המאמר מביא מדברי הראשונים שסעודת מילת יצחק רמוזה בפסוק ביום הגמל בגימטריא חמש ושלש מל",
+        "independent_target_claim_he": "המקור דורש ביום הגמל את יצחק שביום שמנה מל ועשה סעודה גדולה למילת בנו",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5675-03-11-070-w2",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5675-03-11-070-w2",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 7:11",
+        "candidate_sefaria_ref": "Da'at Zekenim on Genesis 21:8:1",
+        "input_payload_sha256": "57e5ea2f7eaba094e32d1a2e51a04877cd22443cfff465d52d8c2df7e26c0ae3"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.438
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מדברי הראשונים שסעודת מילת יצחק רמוזה בפסוק ביום הגמל בגימטריא חמש ושלש מל",
+        "independent_target_claim_he": "המקור מפרש בקצרה את המלים ביום הגמל את יצחק שביום השמיני מל את יצחק",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5675-03-11-070-w3",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5675-03-11-070-w3",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 7:11",
+        "candidate_sefaria_ref": "Tzror HaMor on Torah, Genesis 21:8:1",
+        "input_payload_sha256": "f04900fb92bbb9af6e9047aaa49c09c552e6ea6fdd5f6410588badad516b2bfd"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.5
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "הראשונים דרשו בפסוק ביום הגמל את יצחק שגימטריה הג היא שמונה כרמז למילה",
+        "independent_target_claim_he": "המקור מביא מן המדרש שביום הגמל את יצחק הוא רמז לשמיני למילה הג מל",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5675-03-11-070-w4",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5675-03-11-070-w4",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 7:11",
+        "candidate_sefaria_ref": "Kad HaKemach, Circumcision 1:2",
+        "input_payload_sha256": "b4f7c67b6606207cc613c9080309ea9c2e7efe99647368d49db5f569819a33b5"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.5
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מדברי הראשונים שסעודת מילת יצחק רמוזה בפסוק ביום הגמל בגימטריא חמש ושלש מל",
+        "independent_target_claim_he": "המקור דורש שביום הגמל את יצחק רומז שביום שמנה מל ועשה אברהם סעודה גדולה במילה",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5675-03-11-070-w5",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5675-03-11-070-w5",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 7:11",
+        "candidate_sefaria_ref": "Tiferet Yehonatan on Torah, Genesis 21:8:1",
+        "input_payload_sha256": "ceac092f6150c96551ce6fd0a64b96a93090636ba61006935bf4b2c7c01265e5"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.562
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מדברי הראשונים שסעודת מילת יצחק רמוזה בפסוק ביום הגמל בגימטריא חמש ושלש מל",
+        "independent_target_claim_he": "המקור מביא שעשה אברהם משתה ביום המילה כדרשת ביום הגמל שמנין אותיותיו שמונה למילה",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5675-08-06-076",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5675-08-06-076",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 7:6",
+        "candidate_sefaria_ref": "Chidushei Agadot on Yevamot 100b:1",
+        "input_payload_sha256": "1e0232908404049875815ed4111812f00b219d8152787b2b328b99e76a1c97be"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.571
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מזכיר קושית הראשונים אם אברהם קיים כל התורה כולה מדוע לא קיים מצות מילה קודם",
+        "independent_target_claim_he": "המקור מצטט תמיהה שאם אברהם קיים כל התורה כולה מדוע לא קיים מילה קודם שנצטוה",
         "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"
@@ -2869,6 +3429,34 @@
         "verifier_model_tier": "blind-mashgiach",
         "independent_source_claim_he": "השם משמואל מביא בשם המפרשים בטעם מאמר חז\"ל 'שאול באחת ועלתה לו דוד בשתים ולא עלתה לו', שחטאו של שאול היה בעניין המלוכה ועל כן פגם במלוכה ונסתלקה ממנו, ואילו חטאו של דוד לא היה בעניין המלוכה.",
         "independent_target_claim_he": "בספר העיקרים מובא בשם 'יש מי שכתב' טעם ההבדל בין שאול לדוד: ששאול חטא באומנות המלכיי (שחמל על אגג) וראוי שיאבד אומנותו, ואילו חטאו של דוד לא היה תלוי באומנות המלכיי ולכן לא איבד מלכותו.",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5677-01-11-081",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5677-01-11-081",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 9:11",
+        "candidate_sefaria_ref": "Gevurot Hashem, Introduction to Gevurot Hashem 5",
+        "input_payload_sha256": "97ced90f3cb0453b817e709789a314fb58823806ca6fe8f876d1aa1673e4c57e"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.125
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מן המפרשים שחכם עדיף מנביא כי החכם משיג אף דבר שלא בא לעולם",
+        "independent_target_claim_he": "המקור מבאר החילוק בין חכם לנביא שהנביא מקבל מוחשיו מבחוץ ומתדבק בדבר המתנבא עליו",
         "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"
@@ -2913,8 +3501,8 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 10:26",
-        "candidate_sefaria_ref": "Or HaChaim on Genesis 37:8:2",
-        "input_payload_sha256": "94fee8218a30cee4b40e9a967010b833a87548fec6a90bdf397198cae05f13cc"
+        "candidate_sefaria_ref": "Yismach Moshe, Vayeshev 12:1",
+        "input_payload_sha256": "f73423093ff4e72a4b330407c558790d7445bbc7e5af0a99147493309f7e192c"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -2923,8 +3511,36 @@
       },
       "blind_agent_evaluation": {
         "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "השם משמואל מביא בשם ספרים הקדושים שאחי יוסף חשדוהו שהוא מתגאה ומתנשא למלוך עליהם, ועל כן חלם חלום של מלכות כעניין שנאמר 'רעיונך על משכבך סליקו'.",
-        "independent_target_claim_he": "האור החיים מפרש על כפל לשון האחים ('המלוך תמלוך... אם משול תמשול') שכוונתם לומר שלפי שיוסף חושב למלוך עליהם לכך בא לו החלום שימלוך, על דרך 'רעיונך על משכבך סליקו'.",
+        "independent_source_claim_he": "המאמר מביא מספרים קדושים שהאחים חשדו ביוסף שמתגאה למלוך עליהם ולכן חלם חלומות מהרהורי לבו",
+        "independent_target_claim_he": "המקור מבאר על פי זוהר חדש שיוסף היה השביעי וראוי למלוך לולי שכלל בני השפחות",
+        "notes": "Rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5678-01-26-077-w1",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5678-01-26-077-w1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 10:26",
+        "candidate_sefaria_ref": "Likutei Halakhot, Yoreh Deah, Laws of Meat and Milk 4:9:1",
+        "input_payload_sha256": "b7600243b967abd5e1de905c9bb08063cc4f6220fdf9850969beb68cca6ccd1b"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.286
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מהספרים הקדושים שהשבטים חשדו ביוסף שהוא מתגאה ומתנשא למלוך עליהם ועל כן חלם חלומו",
+        "independent_target_claim_he": "המקור מסביר שעיקר מחלוקת השבטים עם יוסף הייתה שנדמה להם שרוצה למלוך עליהם בעזות שלא כדין",
         "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"
@@ -2978,6 +3594,34 @@
         "ngram_jaccard_overlap": 0.0
       },
       "verdict": "marked_unconfirmed"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5679-01-08-085",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5679-01-08-085",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 11:8",
+        "candidate_sefaria_ref": "Likkutei Torah, Chukat 6:1",
+        "input_payload_sha256": "e8116ced400db639a65c432cbce325aa0e88cd6453a04a15abda946e45650eb8"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.3
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא ממקובלים שמדת יעקב היא תפארת שהיא פנימיות הכתר ונקראת בריח התיכון מקצה לקצה",
+        "independent_target_claim_he": "המקור מבאר שתפארת שהיא מדת יעקב עולה עד הכתר בסוד בריח התיכון מקצה לקצה",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-vag-vayeshev-5679-01-11-081",
@@ -3046,22 +3690,78 @@
         "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 11:15",
-        "candidate_sefaria_ref": "Parashat Derakhim 1:48",
-        "input_payload_sha256": "761541e233ad2b64a0a47b95bda1314ff088ee1b1840c014093eee15d7cae89d"
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:8",
+        "candidate_sefaria_ref": "Agra DeKala, Beshalach 7",
+        "input_payload_sha256": "0ee027d9dcaa2164bd7355e45df6d7bb66a79a33f0c9a8832739a025a1981279"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.167
+        "ngram_jaccard_overlap": 0.625
       },
       "blind_agent_evaluation": {
         "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "השם משמואל מביא בשם המפרשים שיוסף סבר שהאחים אכלו אבר מן החי משום שאכלו מבשר בהמה שחוטה קודם שתצא נפשה, כי לדעתו ישראל לקולא לא יצאו מכלל בני נח שאסורה בהם בפרכוס עד שתמות.",
-        "independent_target_claim_he": "בפרשת דרכים מבואר שהשבטים היו חותכים בשר מבית השחיטה בעודה מפרכסת וממתינים עד שתמות ואז אוכלים, ויוסף חשב שיש בזה איסור אבר מן החי כמו בגוי שלית ליה שחיטה ותליא במיתה, בשונה מישראל שבשחיטה מעולה כבר יצאה מאיסור אבר מן החי.",
-        "notes": "העיקרון ההלכתי של סברת יוסף מדין אבר מן החי במפרכסת והחילוק בין גוי לישראל על פי חולין לג. תואם, אך בפרשת דרכים מתואר שחתכו בעודה מפרכסת והמתינו למיתתה קודם שאכלו ולא שאכלו קודם שתצא נפשה, וכן אינו מנוסח בביטוי שלקולא לא יצאו מכלל ב\"נ."
+        "independent_source_claim_he": "המאמר מביא מפרשים שהשבטים אכלו משחיטה קודם יציאת הנפש ויוסף סבר שטרם יצאו מכלל בני נח",
+        "independent_target_claim_he": "המקור מביא מפרשים שהאחים אכלו בשר מפרכסת ויוסף חלק עליהם שנותרו בדין בני נח להחמיר",
+        "notes": "Accepted by stateless context-free verifier."
       },
-      "verdict": "accepted_with_girsa_note"
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5679-01-15-083-w1",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5679-01-15-083-w1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:8",
+        "candidate_sefaria_ref": "Levush HaOrah, Genesis 37:2:2",
+        "input_payload_sha256": "973fcf9daa14062db08911435c8583fdc98a11cf8fe41a022fe402834a8482b0"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.25
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מהמפרשים שהשבטים אכלו מן השחיטה קודם שיצאה נפשה ונחלקו עם יוסף בדינו",
+        "independent_target_claim_he": "המקור מפרש שדבת אבר מן החי היתה שחתכו בשר משחיטה בעודה מפרכסת ויוסף חשב שאסור",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5679-01-15-083-w2",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5679-01-15-083-w2",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:8",
+        "candidate_sefaria_ref": "Keli Chemdah on Torah, Korach 4:13",
+        "input_payload_sha256": "1795932eb8b65a4b0e06ab6430e19fbf930910b5d47e921a78de1c70e472fc1d"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.5
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מפרשים שהשבטים אכלו משחיטה קודם שיצאה נשמה ויוסף חשש שדינם כבני נח לחומרא",
+        "independent_target_claim_he": "המקור מביא שיוסף האשים אחיו באבר מן החי כי אכלו מפרכסת ולדעתו דינם כבני נח להחמיר",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-vag-vayeshev-5681-01-08-086",
@@ -3112,6 +3812,62 @@
         "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5681-01-11-090",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5681-01-11-090",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 13:11",
+        "candidate_sefaria_ref": "Be'er Mayim Chaim, Genesis 45:3:1",
+        "input_payload_sha256": "f0a145e5242462329110d63e1bf4f2289bd0128c8db5af9b4ad6d1c10ee20e86"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.333
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מציין הידוע במקובלים שיוסף נקרא ואו זעירא ושצורת איקונין שלו דומה לאביו יעקב",
+        "independent_target_claim_he": "המקור מביא מהאריזל שזיו איקונין של יוסף דומה ליעקב ושניהם בסוד אות ואו זעירא",
+        "notes": "Accepted by stateless context-free verifier."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vag-vayeshev-5681-01-11-090-w1",
+      "connection_class": "citation",
+      "target_object_id": "cit-vag-vayeshev-5681-01-11-090-w1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 13:11",
+        "candidate_sefaria_ref": "Peri Tzadik, Vayeshev 8:2",
+        "input_payload_sha256": "62247fbf5250e5766d2106eaf61da1a3b954abb56a35a0bae7046abe1e45c1b9"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.333
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "blind-mashgiach",
+        "independent_source_claim_he": "המאמר מביא מן המקובלים שיוסף נקרא ואו זעירא והיה דומה ליעקב בזיו איקונין",
+        "independent_target_claim_he": "המקור מכנה את מידת יוסף יוד זעירא ודורש ויבך אותו אביו על חסרון ההשפעה",
+        "notes": "Rejected by stateless context-free verifier."
+      },
+      "verdict": "rejected"
     },
     {
       "audit_id": "aud-cit-vag-vayeshev-5683-01-09-088",

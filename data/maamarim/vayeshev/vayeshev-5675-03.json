@@ -1015,7 +1015,13 @@
         {
           "char_start": 259,
           "char_end": 274,
-          "exact_text": "לקרע הים בפניהם"
+          "exact_text": "לקרע הים בפניהם",
+          "quote_spans": [
+            [
+              519,
+              548
+            ]
+          ]
         }
       ]
     },
@@ -1698,11 +1704,13 @@
       "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "כלי יקר על שמות ג׳:ג׳:א׳",
-      "sefaria_ref": "Kli Yakar on Exodus 3:3:1",
-      "sefaria_url": "https://www.sefaria.org/Kli_Yakar_on_Exodus_3.3.1",
-      "canonical_excerpt_he": "אסרה נא ואראה. ענין הסרה זו היא להתרחק מן המקום ההוא, כי כל עוד שיתרחק מן המקום ההוא ביותר שלטה בה עינא. צא ולמד מאור השמש, שכל עוד שיתקרב האדם אל האור ההוא אינו יכול להסתכל בו, וכשהשמש במזרח או במערב הכל מסתכלים בה לגדל המרחק. כך אור זה שהיה בסנה לגדל אורו לא היה יכול משה להסתכל בו ולהתבונן במהותו, וכן אמר ירמיה (ירמיה לא ג) ״מרחוק ה׳ נראה לי״, משמע אבל לא מקרוב. וכן פרשנו למעלה פרשת וירא בפסוק ״וירא את המקום מרחק״ (בראשית כב ד). ולפיכך אמר ״אסרה נא״ מכאן להתרחק מן המקום ההוא, כי אז ״אראה״ בו ״מדוע לא יבער הסנה״.",
-      "attribution_note_he": "פירוש זה מופיע בספר כלי יקר על שמות ג׳:ג׳, המבאר כי \"אסורה נא ואראה\" עניינו התרחקות מן המראה כדי שיוכל לראותו, כדוגמת ההסתכלות באור השמש מרחוק.",
+      "display_ref_he": "כלי יקר על בראשית כ״ב:ד׳:א׳",
+      "sefaria_ref": "Kli Yakar on Genesis 22:4:1",
+      "sefaria_url": "https://www.sefaria.org/Kli_Yakar_on_Genesis_22.4.1",
+      "canonical_excerpt_he": "וירא את המקום מרחוק. אבל לא מקרוב, כי ראה זיו שכינת הקדוש ברוך הוא שנקרא מקומו של עולם, מרחוק דוקא, ראיה חושית כהסתכלות בשמש, שמרחוק יכול האדם להסתכל בה אבל לא מקרוב, כי אין כח בחוש הראות להסתכל בשמש בהיותה קרובה לאדם. קל וחמר בן בנו של קל וחמר, זהר זיו שכינתו יתברך. וכן אמר משה (שמות ג ג) ״אסורה נא ואראה״ וגו׳, ״אסורה נא״ – היינו להתרחק מן המקום הקדוש ולא להיות קרוב לו, והכל כדי שיוכל לראות. וכן אמר ירמיה (ירמיה לא ג) ״מרחוק ה׳ נראה לי״, משמע אבל לא מקרוב.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "attribution_note_he": "הכלי יקר מפרש במלת אסורה נא שהכוונה להתרחק מן המקום הקדוש כדי שיוכל לראות",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
@@ -1711,44 +1719,18 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vag-vayeshev-5675-01-14-067",
-        "accuracy_scores": {
-          "scorer_version": "1.2.0",
-          "composite_score": 0.6986,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.5425,
-            "relevance": 0.7516,
-            "topic_alignment": 0.6632,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 0.92
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
+        "audit_id": "aud-cit-vag-vayeshev-5675-01-14-067"
       },
-      "source_provider": "sefaria",
+      "source_url": "https://www.sefaria.org/Kli_Yakar_on_Genesis_22.4.1",
+      "motif_id": "motif-exodus-3-3-mlt-asrh-03c918",
       "source_license": "CC0",
       "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_version_title": "Sefaria Vocalized Edition",
       "source_version_url": "https://www.sefaria.org/",
-      "chain_children": [
-        {
-          "citation_id": "cit-vayeshev-5675-01-s14-03",
-          "sefaria_ref": "Exodus 3:3",
-          "display_he": "שמות ג׳:ג׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
       "quote_spans": [
         [
-          0,
-          13
+          291,
+          307
         ]
       ]
     },

@@ -1137,7 +1137,13 @@
         {
           "char_start": 545,
           "char_end": 575,
-          "exact_text": "ששב הוא בר\"ה ומוחלין לכל העולם"
+          "exact_text": "ששב הוא בר\"ה ומוחלין לכל העולם",
+          "quote_spans": [
+            [
+              104,
+              128
+            ]
+          ]
         }
       ]
     },
@@ -1403,6 +1409,54 @@
           397
         ]
       ]
+    },
+    {
+      "citation_id": "cit-vag-chanukah-5677-04-04-023",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 191,
+        "char_end": 212,
+        "exact_text": "ודחקו המפורשים לפרשהו"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "diyuk_wording",
+      "display_ref_he": "אור החמה על הזוהר א׳:קע״ט ע״ב:ח׳",
+      "sefaria_ref": "Ohr HaChammah on Zohar 1:179b:8",
+      "sefaria_url": "https://www.sefaria.org/Ohr_HaChammah_on_Zohar_1.179b.8",
+      "canonical_excerpt_he": "רבות רעות לצדיק לא כתיב. ירצה אם הי' אומר לצדיק נר' ח\"ו כמתנבא שרעות רבות מזומנות לצדיק וזה שקר אך הודיענו כי רעות רבות סובל הצדיק וז\"א רבות רעות צדיק כלו' מי שהוא צדיק סובל רעות וכל זה למה בגין דקב\"ה יתרעי ביה ויחפוץ בו ובג\"כ ומכולם יצילנו ה' כי אתרעי ביה ושזיב ליה מכולא עכ\"ל:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "attribution_note_he": "מפרשי הזוהר עומדים על דיוק הזוהר מדוע נאמר רבות רעות צדיק ולא לצדיק ומבארים זאת",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vag-chanukah-5677-04-04-023"
+      },
+      "source_url": "https://www.sefaria.org/Ohr_HaChammah_on_Zohar_1.179b.8",
+      "motif_id": "motif-zohar-vayeshev-1-1-prshhv-f6bc6f",
+      "collective_witnesses": [
+        {
+          "sefaria_ref": "Mikdash Melekh on Zohar 1:179b:7",
+          "display_ref_he": "מקדש מלך א׳:קע״ט ע״ב:ז׳",
+          "relation_to_primary": "independent",
+          "source_provider": "sefaria",
+          "era_year": 1600,
+          "stream": "lomdus_halacha",
+          "source_url": "https://www.sefaria.org/Mikdash_Melekh_on_Zohar_1.179b.7",
+          "sefaria_url": "https://www.sefaria.org/Mikdash_Melekh_on_Zohar_1.179b.7",
+          "note_he": "מפרש אף הוא את דיוק הזוהר מדוע נאמר צדיק ולא לצדיק"
+        }
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Ohr Hachama, Peremyshl, 1896-1898",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001148825/NLI"
     }
   ],
   "parallels": [
