@@ -120,6 +120,41 @@ class TestCollectiveMotifsAndAdaptiveCues(unittest.TestCase):
         self.assertTrue(new_items[0]["registry_hit"])
         self.assertEqual(new_items[0]["motif_id"], items[0]["motif_id"])
 
+    def test_cross_locus_motif_clustering(self) -> None:
+        items = [
+            {
+                "vague_id": "vag-chanukah-5674-02-02-001",
+                "cue": "נתקשו המפרשים",
+                "cue_family": "mefarshim",
+                "base_locus_ref": "Shabbat 21b",
+                "source_anchor": {
+                    "exact_text": "וכבר נתקשו המפרשים הלא טומאה דחויה בציבור ואמאי איצטריך נס בפך השמן"
+                },
+            },
+            {
+                "vague_id": "vag-chanukah-5677-01-02-002",
+                "cue": "קושית המפרשים",
+                "cue_family": "mefarshim",
+                "base_locus_ref": "Yoma 6b",
+                "source_anchor": {
+                    "exact_text": "כקושית המפרשים הא טומאה דחויה היא בציבור ומדוע הוצרכו לפך השמן הטהור"
+                },
+            },
+            {
+                "vague_id": "vag-miketz-5680-01-09-003",
+                "cue": "תמהו הספרים",
+                "cue_family": "seforim_general",
+                "base_locus_ref": "Micah 7:20",
+                "source_anchor": {
+                    "exact_text": "ותמהו הספרים הא טומאה דחויה בציבור היא ולמה לא הדליקו בטומאה"
+                },
+            },
+        ]
+        groups = cluster_vague_items_into_motifs(items)
+        self.assertEqual(len(groups), 1)
+        self.assertEqual(items[0]["motif_id"], items[1]["motif_id"])
+        self.assertEqual(items[1]["motif_id"], items[2]["motif_id"])
+
     def test_cross_provider_dedup_intra_work_folding_and_lineage_hints(self) -> None:
         shared_txt = (
             "לשנה אחרת קבעום בהלל והודאה ולכאורה תמוה הלא זריזים מקדימין למצוה ומדוע המתינו לשנה האחרת"

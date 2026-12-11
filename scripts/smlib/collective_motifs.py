@@ -592,7 +592,10 @@ def _stems_match(stems_a: set[str], stems_b: set[str], same_locus: bool) -> bool
     jacc = len(shared) / max(1, len(union))
     if same_locus:
         return len(shared) >= 2 and (jacc >= 0.30 or len(shared) >= 3)
-    return len(shared) >= 3 and jacc >= 0.45
+    containment = len(shared) / max(1, min(len(stems_a), len(stems_b)))
+    return (len(shared) >= 4 and containment >= 0.50) or (
+        len(shared) >= 3 and (jacc >= 0.38 or containment >= 0.60)
+    )
 
 
 def match_item_to_registry(
@@ -618,8 +621,6 @@ def match_item_to_registry(
             continue
         ent_base = normalize_base_locus(str(ent.get("base_locus_ref") or ""))
         same_locus = bool(base and ent_base and base == ent_base)
-        if base and ent_base and base != ent_base:
-            continue
         ent_stems = set(ent.get("motif_stems") or [])
         if not _stems_match(stems, ent_stems, same_locus):
             continue
@@ -672,8 +673,6 @@ def cluster_vague_items_into_motifs(
         matched_mid = ""
         for cmid, cbase, cstems in cluster_meta:
             same_locus = bool(base and cbase and base == cbase)
-            if base and cbase and base != cbase:
-                continue
             if _stems_match(stems_set, cstems, same_locus):
                 matched_mid = cmid
                 break

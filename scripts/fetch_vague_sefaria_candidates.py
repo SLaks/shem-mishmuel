@@ -1410,6 +1410,19 @@ def main() -> int:
         has_ext_cocit = "external_cocitations" in tbl_names and "external_segments" in tbl_names
 
         harvested_motifs: set[str] = set()
+        unique_loci = sorted(
+            {str(it.get("base_locus_ref") or "").strip() for it in items if str(it.get("base_locus_ref") or "").strip()}
+        )
+        refs_by_base_locus: dict[str, list[str]] = {bl: [] for bl in unique_loci}
+        if unique_loci:
+            loci_pairs = [(bl, bl.lower()) for bl in unique_loci]
+            non_sm_refs = sorted((r for r in existing_refs if "Shem MiShmuel" not in r), key=lambda r: (0 if " on " in r else 1, r))
+            for r in non_sm_refs:
+                rl = r.lower()
+                for bl, bl_low in loci_pairs:
+                    if len(refs_by_base_locus[bl]) < 250 and bl_low in rl:
+                        refs_by_base_locus[bl].append(r)
+
         for it in items:
             vid = it["vague_id"]
             motif_key = str(it.get("motif_id") or vid)
@@ -1464,27 +1477,29 @@ def main() -> int:
                             log.debug("external_segments_fts query %r skipped: %s", q_str, exc)
 
                 if base_locus:
-                    like_pat = f"%{base_locus}%"
-                    for row in cur.execute(
-                        f"SELECT s.sefaria_ref, s.category, s.he_text, "
-                        f"COALESCE(NULLIF(s.he_ref, ''), h.he_ref, ''), s.book_he, {era_sel}, {stream_sel}, s.sefaria_url "
-                        "FROM segments s LEFT JOIN seg_he_refs h ON s.sefaria_ref = h.sefaria_ref "
-                        "WHERE s.sefaria_ref LIKE ? AND s.word_count <= 2500 "
-                        "AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%' LIMIT 250",
-                        (like_pat,),
-                    ).fetchall():
-                        locus_hits_by_vid[vid].add(row[0])
-                        _add_cand_row(
-                            row[0],
-                            row[1],
-                            row[2],
-                            row[3] or "",
-                            work_he=row[4] or "",
-                            era_year=row[5],
-                            stream=row[6] or "",
-                            source_provider="sefaria",
-                            source_url=row[7] or "",
-                        )
+                    matched_locus_refs = refs_by_base_locus.get(base_locus, [])
+                    for off in range(0, len(matched_locus_refs), 200):
+                        chunk = matched_locus_refs[off : off + 200]
+                        placeholders = ",".join("?" for _ in chunk)
+                        for row in cur.execute(
+                            f"SELECT s.sefaria_ref, s.category, s.he_text, "
+                            f"COALESCE(NULLIF(s.he_ref, ''), h.he_ref, ''), s.book_he, {era_sel}, {stream_sel}, s.sefaria_url "
+                            "FROM segments s LEFT JOIN seg_he_refs h ON s.sefaria_ref = h.sefaria_ref "
+                            f"WHERE s.sefaria_ref IN ({placeholders}) AND s.word_count <= 2500",
+                            chunk,
+                        ).fetchall():
+                            locus_hits_by_vid[vid].add(row[0])
+                            _add_cand_row(
+                                row[0],
+                                row[1],
+                                row[2],
+                                row[3] or "",
+                                work_he=row[4] or "",
+                                era_year=row[5],
+                                stream=row[6] or "",
+                                source_provider="sefaria",
+                                source_url=row[7] or "",
+                            )
                     if has_cocit:
                         for c_row in cur.execute(
                             f"SELECT s.sefaria_ref, s.category, s.he_text, "
@@ -1547,40 +1562,43 @@ def main() -> int:
                         source_url=row[7] or "",
                     )
 
-        for tdoc in fetched_texts:
-            for sref, href, cat_raw, he_txt in flatten_text_with_refs(tdoc):
-                if not sref or "Shem MiShmuel" in sref or hrr.is_non_classical_ref(sref):
-                    continue
-                final_href = href or fallback_he_ref(sref)
-                resolved_href = hrr.resolve_hebrew_ref(sref, final_href, allow_book_fallback=True)
-                if resolved_href and sref not in existing_he_refs:
-                    existing_he_refs[sref] = resolved_href
-                    new_he_refs.append((sref, resolved_href))
-                cons = re.sub(r"\s+", " ", NON_HEB_RE.sub(" ", norm_search_consonants(he_txt))).strip()
-                toks = norm_search_tokens(he_txt)
-                if not cons or not toks:
-                    continue
-                book_he, author_he, cat, stream, stream_lbl = classify_simple(sref, cat_raw)
-                cand_pool[sref] = (resolved_href or final_href, cat, he_txt, toks, Counter(toks))
-                cand_meta[sref] = {
-                    "work_he": book_he,
-                    "era_year": None,
-                    "stream": stream,
-                    "source_provider": "sefaria",
-                    "source_url": f"https://www.sefaria.org/{sref.strip().replace(' ', '_').replace(':', '.')}",
-                }
-                if sref not in existing_refs:
-                    existing_refs.add(sref)
-                    url = f"https://www.sefaria.org/{sref.strip().replace(' ', '_').replace(':', '.')}"
-                    ws = cons.split()
-                    new_segments.append(
-                        (sref, url, book_he, author_he, cat, stream, stream_lbl, he_txt, cons, len(ws), resolved_href)
-                    )
-                if sref not in existing_fts_refs:
-                    existing_fts_refs.add(sref)
-                    ws = cons.split()
-                    shingles = " ".join("_".join(ws[i : i + 4]) for i in range(max(0, len(ws) - 3)))
-                    new_fts.append((sref, cons, shingles))
+        if not args.offline_only:
+            for tdoc in fetched_texts:
+                for sref, href, cat_raw, he_txt in flatten_text_with_refs(tdoc):
+                    if not sref or "Shem MiShmuel" in sref or hrr.is_non_classical_ref(sref):
+                        continue
+                    if sref in existing_refs and sref in existing_fts_refs:
+                        continue
+                    final_href = href or fallback_he_ref(sref)
+                    resolved_href = hrr.resolve_hebrew_ref(sref, final_href, allow_book_fallback=True)
+                    if resolved_href and sref not in existing_he_refs:
+                        existing_he_refs[sref] = resolved_href
+                        new_he_refs.append((sref, resolved_href))
+                    cons = re.sub(r"\s+", " ", NON_HEB_RE.sub(" ", norm_search_consonants(he_txt))).strip()
+                    toks = norm_search_tokens(he_txt)
+                    if not cons or not toks:
+                        continue
+                    book_he, author_he, cat, stream, stream_lbl = classify_simple(sref, cat_raw)
+                    cand_pool[sref] = (resolved_href or final_href, cat, he_txt, toks, Counter(toks))
+                    cand_meta[sref] = {
+                        "work_he": book_he,
+                        "era_year": None,
+                        "stream": stream,
+                        "source_provider": "sefaria",
+                        "source_url": f"https://www.sefaria.org/{sref.strip().replace(' ', '_').replace(':', '.')}",
+                    }
+                    if sref not in existing_refs:
+                        existing_refs.add(sref)
+                        url = f"https://www.sefaria.org/{sref.strip().replace(' ', '_').replace(':', '.')}"
+                        ws = cons.split()
+                        new_segments.append(
+                            (sref, url, book_he, author_he, cat, stream, stream_lbl, he_txt, cons, len(ws), resolved_href)
+                        )
+                    if sref not in existing_fts_refs:
+                        existing_fts_refs.add(sref)
+                        ws = cons.split()
+                        shingles = " ".join("_".join(ws[i : i + 4]) for i in range(max(0, len(ws) - 3)))
+                        new_fts.append((sref, cons, shingles))
 
         # Synthesize combined span entry for Sha'ar HaPesukim, Book of Ecclesiastes 8-9
         k8 = "Sha'ar HaPesukim, Book of Ecclesiastes 8"
