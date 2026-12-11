@@ -37,6 +37,20 @@ import {
   exportStudyData,
   importStudyData,
 } from "./study-store.js";
+import {
+  MISTAKE_CATEGORIES,
+  getMistakeCategoryLabel,
+  getMistakes,
+  getMistakeCount,
+  getSegmentMistakeCount,
+  addMistake,
+  updateMistake,
+  removeMistake,
+  clearMistakes,
+  formatMistakesForPrompt,
+  exportMistakesJson,
+  importMistakesJson,
+} from "./mistake-store.js";
 
 const BASE_PATH = import.meta.env.BASE_URL.replace(/\/+$/, "");
 const router = createRouter({ basePath: BASE_PATH });
@@ -158,8 +172,13 @@ const state = {
   iyunStreamFilter: "all",
   iyunCourtFilter: "all",
   isProvenanceModalOpen: false,
-  activeModalType: null, // null | "provenance" | "search" | "print" | "study" | "shortcuts"
+  activeModalType: null, // null | "provenance" | "search" | "print" | "study" | "shortcuts" | "mistakes"
   studyHubTab: "bookmarks",
+  mistakeModalTab: "report",
+  mistakeFilterCategory: "all",
+  mistakeDraft: null,
+  mistakeConfirmClear: false,
+  activePopoverMeta: null,
 
   topicSubtab: "concepts",
   topicQuery: "",
@@ -492,6 +511,42 @@ const UI_STRINGS = {
     prefsInlineRt: "פתיחת ר״ת בגוף הטקסט",
     prefsInlineTypos: "הצגת תיקוני דפוס [צ״ל] בגוף הטקסט",
     prefsQuietMarkup: "מצב דף חלק (הדגשה במעבר עכבר)",
+    mistakesBtnShort: "שגיאות",
+    mistakesBtnTitle: "דיווח על שגיאות ורשימת תיקונים (R)",
+    mistakesModalTitle: "דיווח שגיאות ואיסוף תיקונים",
+    mistakesTabReport: "דיווח חדש",
+    mistakesTabEdit: "עריכת דיווח",
+    mistakesTabQueue: "רשימת שגיאות",
+    reportMistakeSegBtn: "🚩 דווח שגיאה בקטע",
+    reportMistakeSelBtn: "🚩 דווח שגיאה",
+    reportMistakeItemBtn: "🚩 דווח על שגיאה",
+    mistakeLocationLabel: "מיקום והקשר",
+    mistakeCategoryLabel: "קטגוריית השגיאה",
+    mistakeSelectedTextLabel: "טקסט מסומן / ציטוט (אופציונלי)",
+    mistakeSelectedTextPlaceholder: "הדבק או הקלד את המילה או הביטוי השגוי...",
+    mistakeContextLabel: "הסבר / הקשר נוסף (אופציונלי)",
+    mistakeContextPlaceholder: "תאר בקצרה מה שגוי ומה אמור להיות במקום (אופציונלי)...",
+    mistakeSubmitBtn: "שמור לרשימה",
+    mistakeUpdateBtn: "עדכן דיווח",
+    mistakeCopyPromptBtn: (n) => `📋 העתק לפרומפט (${n})`,
+    mistakeCopyJsonBtn: "{ } העתק JSON",
+    mistakeExportJsonBtn: "⬇ הורד JSON",
+    mistakeImportJsonBtn: "⬆ ייבוא JSON",
+    mistakeClearAllBtn: "🗑 נקה הכל",
+    mistakeClearConfirmPrompt: (n) => `למחוק את כל ${n} הדיווחים השמורים?`,
+    mistakeClearConfirmBtn: "אשר מחיקה",
+    mistakeFilterAll: "הכל",
+    mistakeEditBtn: "ערוך",
+    mistakeEmptyState:
+      "אין עדיין שגיאות שמורות. ניתן לדווח מתוך כל קטע (🚩), בסימון טקסט, בחלונית מקור/עיון, בבועת ר״ת/ביאור מוצמדת או בקיצור R.",
+    mistakeSavedToast: (n) => `הדיווח נשמר (סה״כ ${n})`,
+    mistakeUpdatedToast: "הדיווח עודכן",
+    mistakeDeletedToast: "הדיווח הוסר",
+    mistakeClearedToast: "רשימת השגיאות נוקתה",
+    mistakeCopiedPromptToast: (n) => `הועתקו ${n} דיווחים בפורמט פרומפט ללוח`,
+    mistakeCopiedJsonToast: "הועתק JSON של הדיווחים ללוח",
+    mistakeImportedToast: (n) => `יובאו ${n} דיווחים`,
+    mistakeCopyErrorToast: "לא ניתן להעתיק ללוח",
   },
 
   en: {
@@ -803,6 +858,42 @@ const UI_STRINGS = {
     prefsInlineRt: "Expand Abbreviations Inline",
     prefsInlineTypos: "Show Typo Notes [צ״ל] Inline",
     prefsQuietMarkup: "Quiet Markup (Reveal on Hover)",
+    mistakesBtnShort: "Mistakes",
+    mistakesBtnTitle: "Report Mistakes & Review Queue (R)",
+    mistakesModalTitle: "Mistake Reporter & Collection",
+    mistakesTabReport: "Report Mistake",
+    mistakesTabEdit: "Edit Report",
+    mistakesTabQueue: "Collected Mistakes",
+    reportMistakeSegBtn: "🚩 Report mistake in segment",
+    reportMistakeSelBtn: "🚩 Report mistake",
+    reportMistakeItemBtn: "🚩 Report mistake",
+    mistakeLocationLabel: "Location & Target",
+    mistakeCategoryLabel: "Mistake Category",
+    mistakeSelectedTextLabel: "Quoted / Selected Text (optional)",
+    mistakeSelectedTextPlaceholder: "Paste or type the affected word or phrase...",
+    mistakeContextLabel: "Optional Context",
+    mistakeContextPlaceholder: "Briefly describe what is wrong or what the fix should be (optional)...",
+    mistakeSubmitBtn: "Save to Collection",
+    mistakeUpdateBtn: "Update Report",
+    mistakeCopyPromptBtn: (n) => `📋 Copy for AI (${n})`,
+    mistakeCopyJsonBtn: "{ } Copy JSON",
+    mistakeExportJsonBtn: "⬇ Export JSON",
+    mistakeImportJsonBtn: "⬆ Import JSON",
+    mistakeClearAllBtn: "🗑 Clear All",
+    mistakeClearConfirmPrompt: (n) => `Delete all ${n} saved reports?`,
+    mistakeClearConfirmBtn: "Confirm Clear",
+    mistakeFilterAll: "All",
+    mistakeEditBtn: "Edit",
+    mistakeEmptyState:
+      "No mistakes collected yet. Report from any segment (🚩), text selection, source/parallel drawer, pinned tooltip, or press R.",
+    mistakeSavedToast: (n) => `Mistake saved (${n} total)`,
+    mistakeUpdatedToast: "Mistake updated",
+    mistakeDeletedToast: "Mistake removed",
+    mistakeClearedToast: "Mistake collection cleared",
+    mistakeCopiedPromptToast: (n) => `Copied ${n} reports for AI to clipboard`,
+    mistakeCopiedJsonToast: "Copied mistakes JSON to clipboard",
+    mistakeImportedToast: (n) => `Imported ${n} reports`,
+    mistakeCopyErrorToast: "Unable to copy to clipboard",
   },
 };
 
@@ -1947,11 +2038,12 @@ function hideRtPopover() {
   activeRtId = null;
   activeGlossId = null;
   activeTypoId = null;
+  state.activePopoverMeta = null;
 
   const pop = document.getElementById("rt-popover");
   if (pop) {
     pop.classList.add("hidden");
-    pop.classList.remove("is-gloss", "is-typo", "is-combined");
+    pop.classList.remove("is-gloss", "is-typo", "is-combined", "is-pinned");
   }
 }
 
@@ -2002,11 +2094,30 @@ function showInlinePopover(el, { pin = false, point = null } = {}) {
   pop.classList.toggle("is-typo", hasTypo);
   pop.classList.toggle("is-gloss", hasGloss);
   pop.classList.toggle("is-combined", rowCount > 1);
+  pop.classList.toggle("is-pinned", Boolean(pin));
 
-  if (rowCount === 1 && hasRt) {
+  const segEl = el.closest?.(".segment-block[data-seg]");
+  const segIndex = segEl ? Number(segEl.dataset.seg) || null : null;
+  state.activePopoverMeta = pin
+    ? {
+        segIndex,
+        anchorText: (target.anchorEl.textContent || "").trim(),
+        rtId: target.rtId,
+        rtText: target.rtText,
+        glossId: target.glossId,
+        glossPhrase: target.glossPhrase,
+        glossText: target.glossText,
+        typoId: target.typoId,
+        typoOrig: target.typoOrig,
+        typoSugg: target.typoSugg,
+        typoNote: target.typoNote,
+      }
+    : null;
+
+  const dict = t();
+  if (rowCount === 1 && hasRt && !pin) {
     pop.textContent = target.rtText;
   } else {
-    const dict = t();
     const parts = [];
     if (hasTypo) {
       parts.push(`
@@ -2032,6 +2143,13 @@ function showInlinePopover(el, { pin = false, point = null } = {}) {
         <div class="rt-popover-row rt-popover-gloss-row" dir="rtl">
           ${target.glossPhrase ? `<span class="rt-popover-gloss-phrase">${esc(target.glossPhrase)}</span>` : ""}
           <span class="rt-popover-gloss-text">${esc(target.glossText)}</span>
+        </div>
+      `);
+    }
+    if (pin) {
+      parts.push(`
+        <div class="rt-popover-actions" ${uiDirAttr()}>
+          <button type="button" class="rt-popover-report-btn" id="btn-popover-report">${esc(dict.reportMistakeItemBtn)}</button>
         </div>
       `);
     }
@@ -2357,6 +2475,8 @@ function setUiLanguage(lang) {
       renderProvenanceModal();
     } else if (state.activeModalType === "study") {
       openStudyHubModal();
+    } else if (state.activeModalType === "mistakes") {
+      renderMistakeModalBody();
     } else if (state.activeModalType === "shortcuts") {
       openShortcutsModal();
     } else if (state.activeModalType === "print") {
@@ -3109,6 +3229,7 @@ async function init() {
 
   applyStaticUiLanguage();
   applyDisplayPrefs();
+  syncMistakeCountBadge();
   syncTopBarHeight();
   syncMobileTocA11y();
   bindGlobalEvents();
@@ -4188,6 +4309,7 @@ function renderSeferSheet() {
       }
 
       const isBookmarked = !isYearHdr && isSegmentBookmarked(m.maamar_id, sIdx, null);
+      const segMistakeCount = !isYearHdr ? getSegmentMistakeCount(m.maamar_id, sIdx) : 0;
       const segNote = !isYearHdr ? getSegmentNote(m.maamar_id, sIdx) : null;
       const isNoteOpen = !isYearHdr && state.openNoteSegs.has(`${m.maamar_id}:${sIdx}`);
       const segHighlights = !isYearHdr ? getSegmentHighlights(m.maamar_id, sIdx) : [];
@@ -4253,6 +4375,7 @@ function renderSeferSheet() {
                 <button type="button" class="seg-tool-btn${isBookmarked ? " active" : ""}" data-bookmark-seg="${sIdx}" aria-pressed="${isBookmarked}" title="${esc(dict.bookmarkBtn)}" aria-label="${esc(dict.bookmarkBtn)}">🔖</button>
                 <button type="button" class="seg-tool-btn${segNote || isNoteOpen ? " active" : ""}" data-toggle-note-seg="${sIdx}" title="${esc(dict.personalNoteBtn)}" aria-label="${esc(dict.personalNoteBtn)}">📝</button>
                 <button type="button" class="seg-tool-btn" data-copy-seg="${sIdx}" title="${esc(dict.copyWithCitBtn)}" aria-label="${esc(dict.copyWithCitBtn)}">📋</button>
+                <button type="button" class="seg-tool-btn${segMistakeCount ? " active" : ""}" data-report-seg="${sIdx}" title="${esc(dict.reportMistakeSegBtn)}" aria-label="${esc(dict.reportMistakeSegBtn)}">🚩</button>
               </div>
               <a class="ext-link no-print" ${dirAttr} style="font-size:0.7rem;" href="https://www.sefaria.org/${esc(seg.sefaria_segment_ref.replace(/ /g, "_").replace(/:/g, "."))}" target="_blank" rel="noopener" title="${esc(dict.sefariaSegTitle)}">${esc(dict.sefariaSegLink)}</a>
             </div>
@@ -4479,6 +4602,9 @@ function renderSeferSheet() {
                   <a class="subtle-btn" ${dirAttr} style="font-size:0.72rem;padding:0.18rem 0.5rem;" href="${esc(auditHref)}" data-par-audit="${esc(auditId)}">
                     ${esc(dict.blindReportBtn(p.verification.blind_scores.total))}
                   </a>
+                  <button type="button" class="subtle-btn" ${dirAttr} style="font-size:0.72rem;padding:0.18rem 0.5rem;" data-report-parallel="${esc(p.parallel_id)}">
+                    ${esc(dict.reportMistakeItemBtn)}
+                  </button>
                 </div>
               </div>
             `;
@@ -5037,6 +5163,10 @@ function renderUnavailableCitationDrawer(cit, unres) {
     `
         : ""
     }
+
+    <div class="drawer-report-row no-print" ${dirAttr}>
+      <button type="button" class="subtle-btn" data-report-drawer="citation">${esc(dict.reportMistakeItemBtn)}</button>
+    </div>
   `;
 
   openDrawerDom(true);
@@ -5171,6 +5301,10 @@ function renderCitationDrawer(cit, anchorIdx = 0) {
     })()}
 
     ${renderSourceLicenseBar(cit)}
+
+    <div class="drawer-report-row no-print" ${dirAttr}>
+      <button type="button" class="subtle-btn" data-report-drawer="citation">${esc(dict.reportMistakeItemBtn)}</button>
+    </div>
 
     ${
       otherAppearances.length
@@ -5328,6 +5462,7 @@ function renderParallelDrawer(par) {
           ? `<a class="subtle-btn" ${dirAttr} style="font-size:0.74rem;padding:0.2rem 0.55rem;" href="${esc(auditHref)}" data-par-audit="${esc(auditId)}">${esc(dict.blindReportBtn(par.verification.blind_scores.total))}</a>`
           : ""
       }
+      <button type="button" class="subtle-btn" ${dirAttr} style="font-size:0.74rem;padding:0.2rem 0.55rem;" data-report-drawer="parallel">${esc(dict.reportMistakeItemBtn)}</button>
     </div>
   `;
 
@@ -5489,6 +5624,7 @@ function renderSelfRefDrawer(sr) {
           ? `<a class="subtle-btn ext-link" ${dirAttr} href="${esc(extUrl)}" target="_blank" rel="noopener">${esc(dict.selfRefOpenSefaria)}</a>`
           : ""
       }
+      <button type="button" class="subtle-btn" ${dirAttr} data-report-drawer="selfref">${esc(dict.reportMistakeItemBtn)}</button>
     </div>
   `;
 
@@ -6395,6 +6531,7 @@ function openShortcutsModal() {
         ["V", "Reveal Next Segment (Kinyan Mode)"],
         ["N / P", "Toggle Nikud / Punctuation"],
         ["T / L", "Cycle Theme / Switch UI Language"],
+        ["R", "Report a Mistake / Review Queue"],
         ["?", "Show Keyboard Shortcuts"],
       ]
     : [
@@ -6407,6 +6544,7 @@ function openShortcutsModal() {
         ["V", "חשיפת הקטע הבא (מצב קנין)"],
         ["N / P", "הצג/הסתר ניקוד / פיסוק"],
         ["T / L", "החלף ערכת צבעים / שפת ממשק"],
+        ["R", "דיווח על שגיאה / רשימת תיקונים"],
         ["?", "הצג קיצורי מקלדת"],
       ];
   document.getElementById("modal-body").innerHTML = `
@@ -6569,6 +6707,531 @@ function renderStudyHubBody() {
 function openStudyHubModal() {
   openModalShell("study", t().studyHubTitle);
   renderStudyHubBody();
+}
+
+function syncMistakeCountBadge() {
+  const badge = document.getElementById("mistakes-count-badge");
+  if (!badge) return;
+  const count = getMistakeCount();
+  badge.textContent = String(count);
+  badge.classList.toggle("hidden", count === 0);
+}
+
+function inferOpenDrawerMistakeDefaults() {
+  if (state.activeDrawerCit) {
+    const cit = state.activeDrawerCit;
+    const activeAnchor =
+      state.activeDrawerAnchorIdx > 0 && cit.extra_anchors?.[state.activeDrawerAnchorIdx - 1]
+        ? cit.extra_anchors[state.activeDrawerAnchorIdx - 1]
+        : cit.source_anchor;
+    return {
+      category: "citation",
+      selectedText: (activeAnchor?.exact_text || "").trim(),
+      location: {
+        targetType: "citation",
+        targetId: cit.citation_id || null,
+        targetRef: formatRefUi(cit.sefaria_ref, cit.display_ref_he) || null,
+        segIndex: Number(cit.seg_index) || state.currentSegIndex || null,
+      },
+    };
+  }
+  if (state.activeDrawerParallel) {
+    const par = state.activeDrawerParallel;
+    return {
+      category: "parallel",
+      selectedText: (par.target_excerpt_he || "").slice(0, 140).trim(),
+      location: {
+        targetType: "parallel",
+        targetId: par.parallel_id || null,
+        targetRef: formatRefUi(par.sefaria_ref, par.display_ref_he) || null,
+        segIndex: Number(par.seg_index) || state.currentSegIndex || null,
+      },
+    };
+  }
+  if (state.activeDrawerSelfRef) {
+    const sr = state.activeDrawerSelfRef;
+    return {
+      category: "parallel",
+      selectedText: (sr.source_anchor?.exact_text || "").trim(),
+      location: {
+        targetType: "selfref",
+        targetId: sr.self_ref_id || null,
+        targetRef: sr.display_ref_he || sr.target_unit_ref || null,
+        segIndex: Number(sr.seg_index) || state.currentSegIndex || null,
+      },
+    };
+  }
+  return null;
+}
+
+function buildCurrentMistakeLocation(overrides = {}) {
+  const isReader = state.activeView === "reader" && Boolean(state.currentMaamar);
+  const segIndex = overrides.segIndex !== undefined
+    ? overrides.segIndex
+    : isReader
+      ? state.currentSegIndex || null
+      : null;
+  const subIndex = overrides.subIndex !== undefined
+    ? overrides.subIndex
+    : isReader
+      ? state.currentSubSegIndex || null
+      : null;
+  const base = {
+    view: state.activeView || "reader",
+    urlPath: window.location.pathname + window.location.search,
+    maamarId: isReader ? state.currentMaamar?.maamar_id || null : null,
+    maamarHeaderHe: isReader ? state.currentMaamar?.title?.header_he || null : null,
+    segIndex,
+    subIndex,
+    targetType: isReader && segIndex ? "segment" : "page",
+    targetId: null,
+    targetRef: null,
+    targetSnippet: null,
+  };
+  return { ...base, ...overrides };
+}
+
+function formatMistakeLocationSummary(loc = {}) {
+  if (loc.maamarId) {
+    const segLabel = loc.segIndex
+      ? isEn()
+        ? `Seg. ${loc.segIndex}${loc.subIndex ? `.${loc.subIndex}` : ""}`
+        : `אות ${intToGematria(loc.segIndex)}${loc.subIndex ? ` · ${loc.subIndex}` : ""}`
+      : "";
+    return [loc.maamarHeaderHe || loc.maamarId, segLabel].filter(Boolean).join(" · ");
+  }
+  const viewNames = isEn()
+    ? { reader: "Sefer Reader", topics: "Topics & Questions", sources: "Source Index", themes: "Thematic Pathways" }
+    : { reader: "עיון בספר", topics: "מפתח נושאים וקושיות", sources: "מפתח מראי מקומות", themes: "חבורות ונושאים משותפים" };
+  return viewNames[loc.view] || loc.view || (isEn() ? "Current Page" : "עמוד נוכחי");
+}
+
+function renderMistakeModalBody() {
+  const dict = t();
+  const dirAttr = uiDirAttr();
+  const heading = document.getElementById("modal-heading");
+  if (heading) {
+    heading.textContent = dict.mistakesModalTitle;
+    heading.setAttribute("dir", uiDir());
+  }
+  const body = document.getElementById("modal-body");
+  if (!body) return;
+
+  const allMistakes = getMistakes();
+  if (!state.mistakeDraft) {
+    state.mistakeDraft = {
+      editingId: null,
+      category: "nikud",
+      selectedText: "",
+      context: "",
+      location: buildCurrentMistakeLocation(),
+    };
+  }
+
+  const isEditing = Boolean(state.mistakeDraft.editingId);
+  const reportTabLabel = isEditing ? dict.mistakesTabEdit : dict.mistakesTabReport;
+  const tabs = [
+    ["report", reportTabLabel],
+    ["queue", `${dict.mistakesTabQueue} (${allMistakes.length})`],
+  ];
+
+  let contentHtml = "";
+  if (state.mistakeModalTab === "report") {
+    const draft = state.mistakeDraft;
+    const loc = draft.location || buildCurrentMistakeLocation();
+    const locSummary = formatMistakeLocationSummary(loc);
+    const targetBits = [loc.targetType, loc.targetRef, loc.targetId].filter(Boolean);
+    contentHtml = `
+      <form id="mistake-report-form" class="mistake-form" ${dirAttr}>
+        <div class="mistake-location-card" ${dirAttr}>
+          <div class="mistake-location-title">${esc(dict.mistakeLocationLabel)}</div>
+          <div class="mistake-location-summary" dir="rtl">${esc(locSummary)}</div>
+          ${
+            targetBits.length || loc.targetSnippet
+              ? `<div class="mistake-location-meta" ${dirAttr}>
+                   ${targetBits.map((b) => `<span class="chain-chip" dir="auto">${esc(b)}</span>`).join("")}
+                   ${loc.targetSnippet ? `<span class="chain-chip" dir="rtl">${esc(loc.targetSnippet)}</span>` : ""}
+                 </div>`
+              : ""
+          }
+        </div>
+
+        <fieldset class="mistake-category-fieldset" ${dirAttr}>
+          <legend class="mistake-field-label">${esc(dict.mistakeCategoryLabel)}</legend>
+          <div class="mistake-category-grid">
+            ${MISTAKE_CATEGORIES.map((cat) => {
+              const checked = draft.category === cat.id;
+              const lbl = isEn() ? cat.labelEn : cat.labelHe;
+              return `
+                <label class="mistake-cat-pill${checked ? " active" : ""}">
+                  <input type="radio" class="sr-only" name="mistake-category" value="${esc(cat.id)}"${checked ? " checked" : ""} />
+                  <span>${esc(lbl)}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        </fieldset>
+
+        <div class="mistake-field-group" ${dirAttr}>
+          <label class="mistake-field-label" for="mistake-selected-input">${esc(dict.mistakeSelectedTextLabel)}</label>
+          <textarea id="mistake-selected-input" class="mistake-textarea" rows="2" dir="auto" placeholder="${esc(dict.mistakeSelectedTextPlaceholder)}">${esc(draft.selectedText || "")}</textarea>
+        </div>
+
+        <div class="mistake-field-group" ${dirAttr}>
+          <label class="mistake-field-label" for="mistake-context-input">${esc(dict.mistakeContextLabel)}</label>
+          <textarea id="mistake-context-input" class="mistake-textarea" rows="3" dir="auto" placeholder="${esc(dict.mistakeContextPlaceholder)}">${esc(draft.context || "")}</textarea>
+        </div>
+
+        <div class="mistake-form-actions" ${dirAttr}>
+          <button type="submit" class="kinyan-reveal-btn">${esc(isEditing ? dict.mistakeUpdateBtn : dict.mistakeSubmitBtn)}</button>
+          ${
+            isEditing
+              ? `<button type="button" id="btn-cancel-mistake-edit" class="subtle-btn">${esc(dict.cancelBtn)}</button>`
+              : ""
+          }
+        </div>
+      </form>
+    `;
+  } else {
+    const presentCats = new Set(allMistakes.map((m) => m.category));
+    if (state.mistakeFilterCategory !== "all" && !presentCats.has(state.mistakeFilterCategory)) {
+      state.mistakeFilterCategory = "all";
+    }
+    const visibleMistakes =
+      state.mistakeFilterCategory === "all"
+        ? allMistakes
+        : allMistakes.filter((m) => m.category === state.mistakeFilterCategory);
+
+    if (!allMistakes.length) {
+      contentHtml = `
+        <div class="mistake-empty-box" ${dirAttr}>
+          <p>${esc(dict.mistakeEmptyState)}</p>
+          <div class="mistake-export-bar" ${dirAttr}>
+            <button type="button" id="btn-mistake-start-report" class="kinyan-reveal-btn">${esc(dict.mistakesTabReport)}</button>
+            <label class="subtle-btn" style="cursor:pointer;">
+              ${esc(dict.mistakeImportJsonBtn)}
+              <input type="file" id="input-import-mistakes" accept="application/json" style="display:none;" />
+            </label>
+          </div>
+        </div>
+      `;
+    } else {
+      const catCounts = {};
+      for (const m of allMistakes) {
+        catCounts[m.category] = (catCounts[m.category] || 0) + 1;
+      }
+      contentHtml = `
+        <div class="mistake-export-bar" ${dirAttr}>
+          <button type="button" id="btn-copy-mistakes-prompt" class="kinyan-reveal-btn">${esc(dict.mistakeCopyPromptBtn(visibleMistakes.length))}</button>
+          <button type="button" id="btn-copy-mistakes-json" class="subtle-btn">${esc(dict.mistakeCopyJsonBtn)}</button>
+          <button type="button" id="btn-export-mistakes-json" class="subtle-btn">${esc(dict.mistakeExportJsonBtn)}</button>
+          <label class="subtle-btn" style="cursor:pointer;">
+            ${esc(dict.mistakeImportJsonBtn)}
+            <input type="file" id="input-import-mistakes" accept="application/json" style="display:none;" />
+          </label>
+          <button type="button" id="btn-clear-mistakes" class="subtle-btn mistake-danger-btn">${esc(dict.mistakeClearAllBtn)}</button>
+        </div>
+
+        ${
+          state.mistakeConfirmClear
+            ? `<div class="mistake-confirm-bar" ${dirAttr}>
+                 <span>${esc(dict.mistakeClearConfirmPrompt(allMistakes.length))}</span>
+                 <div class="mistake-confirm-actions">
+                   <button type="button" id="btn-confirm-clear-mistakes" class="subtle-btn mistake-danger-btn">${esc(dict.mistakeClearConfirmBtn)}</button>
+                   <button type="button" id="btn-cancel-clear-mistakes" class="subtle-btn">${esc(dict.cancelBtn)}</button>
+                 </div>
+               </div>`
+            : ""
+        }
+
+        ${
+          Object.keys(catCounts).length >= 2
+            ? `<div class="mistake-filter-row" ${dirAttr}>
+                 <button type="button" class="prefs-opt-btn${state.mistakeFilterCategory === "all" ? " active" : ""}" data-mistake-filter="all">${esc(dict.mistakeFilterAll)} (${allMistakes.length})</button>
+                 ${MISTAKE_CATEGORIES.filter((c) => catCounts[c.id])
+                   .map(
+                     (c) =>
+                       `<button type="button" class="prefs-opt-btn${state.mistakeFilterCategory === c.id ? " active" : ""}" data-mistake-filter="${esc(c.id)}">${esc(isEn() ? c.labelEn : c.labelHe)} (${catCounts[c.id]})</button>`
+                   )
+                   .join("")}
+               </div>`
+            : ""
+        }
+
+        <div class="mistake-items-list">
+          ${visibleMistakes
+            .map((item) => {
+              const catLabel = getMistakeCategoryLabel(item.category, state.uiLang);
+              const locSummary = formatMistakeLocationSummary(item.location);
+              const ts = (item.createdAt || "").slice(0, 16).replace("T", " ");
+              const targetMeta = [item.location?.targetRef, item.location?.targetId].filter(Boolean).join(" · ");
+              return `
+                <article class="mistake-item-card" ${dirAttr}>
+                  <div class="mistake-item-header">
+                    <div class="mistake-item-badges">
+                      <span class="mistake-cat-badge">${esc(catLabel)}</span>
+                      ${ts ? `<span class="mistake-item-time" dir="ltr">${esc(ts)}</span>` : ""}
+                    </div>
+                    <div class="mistake-item-actions">
+                      <button type="button" class="seg-tool-btn" data-edit-mistake="${esc(item.id)}" aria-label="${esc(dict.mistakeEditBtn)}">${esc(dict.mistakeEditBtn)}</button>
+                      <button type="button" class="seg-tool-btn mistake-danger-btn" data-delete-mistake="${esc(item.id)}" aria-label="${esc(dict.deleteBtn)}">${esc(dict.deleteBtn)}</button>
+                    </div>
+                  </div>
+                  ${
+                    item.location?.urlPath
+                      ? `<a class="mistake-item-loc" href="${esc(item.location.urlPath)}" data-mistake-jump="1" dir="rtl">${esc(locSummary)}</a>`
+                      : `<div class="mistake-item-loc" dir="rtl">${esc(locSummary)}</div>`
+                  }
+                  ${targetMeta ? `<div class="mistake-item-target" dir="auto">${esc(targetMeta)}</div>` : ""}
+                  ${item.selectedText ? `<div class="mistake-item-quote" dir="rtl">“${esc(item.selectedText)}”</div>` : ""}
+                  ${item.context ? `<div class="mistake-item-context" dir="auto">${esc(item.context)}</div>` : ""}
+                </article>
+              `;
+            })
+            .join("")}
+        </div>
+      `;
+    }
+  }
+
+  body.innerHTML = `
+    <div class="study-hub-tabs" role="tablist" ${dirAttr}>
+      ${tabs
+        .map(
+          ([key, lbl]) =>
+            `<button type="button" class="prefs-opt-btn${state.mistakeModalTab === key ? " active" : ""}" role="tab" aria-selected="${state.mistakeModalTab === key}" data-mistake-tab="${key}">${esc(lbl)}</button>`
+        )
+        .join("")}
+    </div>
+    ${contentHtml}
+  `;
+
+  body.querySelectorAll("[data-mistake-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.mistakeModalTab = btn.dataset.mistakeTab;
+      state.mistakeConfirmClear = false;
+      renderMistakeModalBody();
+    });
+  });
+
+  if (state.mistakeModalTab === "report") {
+    body.querySelectorAll('input[name="mistake-category"]').forEach((radio) => {
+      radio.addEventListener("change", () => {
+        if (!state.mistakeDraft) return;
+        state.mistakeDraft.category = radio.value;
+        body.querySelectorAll(".mistake-cat-pill").forEach((pill) => {
+          const inp = pill.querySelector('input[name="mistake-category"]');
+          pill.classList.toggle("active", Boolean(inp?.checked));
+        });
+      });
+    });
+
+    const selInput = document.getElementById("mistake-selected-input");
+    selInput?.addEventListener("input", () => {
+      if (state.mistakeDraft) state.mistakeDraft.selectedText = selInput.value;
+    });
+
+    const ctxInput = document.getElementById("mistake-context-input");
+    ctxInput?.addEventListener("input", () => {
+      if (state.mistakeDraft) state.mistakeDraft.context = ctxInput.value;
+    });
+    ctxInput?.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("mistake-report-form")?.requestSubmit();
+      }
+    });
+
+    document.getElementById("mistake-report-form")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const draft = state.mistakeDraft || {};
+      const cat =
+        body.querySelector('input[name="mistake-category"]:checked')?.value ||
+        draft.category ||
+        "other";
+      const selectedText = selInput?.value ?? draft.selectedText ?? "";
+      const context = ctxInput?.value ?? draft.context ?? "";
+      if (draft.editingId) {
+        updateMistake(draft.editingId, { category: cat, selectedText, context });
+        showToast(t().mistakeUpdatedToast);
+      } else {
+        addMistake({
+          category: cat,
+          selectedText,
+          context,
+          location: draft.location || buildCurrentMistakeLocation(),
+        });
+        showToast(t().mistakeSavedToast(getMistakeCount()));
+      }
+      state.mistakeDraft = {
+        editingId: null,
+        category: "nikud",
+        selectedText: "",
+        context: "",
+        location: buildCurrentMistakeLocation(),
+      };
+      state.mistakeModalTab = "queue";
+      syncMistakeCountBadge();
+      if (state.currentMaamar) renderSeferSheet();
+      renderMistakeModalBody();
+    });
+
+    document.getElementById("btn-cancel-mistake-edit")?.addEventListener("click", () => {
+      state.mistakeDraft = {
+        editingId: null,
+        category: "nikud",
+        selectedText: "",
+        context: "",
+        location: buildCurrentMistakeLocation(),
+      };
+      state.mistakeModalTab = "queue";
+      renderMistakeModalBody();
+    });
+  } else {
+    document.getElementById("btn-mistake-start-report")?.addEventListener("click", () => {
+      state.mistakeModalTab = "report";
+      renderMistakeModalBody();
+    });
+
+    body.querySelectorAll("[data-mistake-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.mistakeFilterCategory = btn.dataset.mistakeFilter;
+        renderMistakeModalBody();
+      });
+    });
+
+    document.getElementById("btn-copy-mistakes-prompt")?.addEventListener("click", () => {
+      const items =
+        state.mistakeFilterCategory === "all"
+          ? getMistakes()
+          : getMistakes().filter((m) => m.category === state.mistakeFilterCategory);
+      const text = formatMistakesForPrompt(items);
+      if (!navigator.clipboard?.writeText) {
+        showToast(t().mistakeCopyErrorToast);
+        return;
+      }
+      navigator.clipboard
+        .writeText(text)
+        .then(() => showToast(t().mistakeCopiedPromptToast(items.length)))
+        .catch(() => showToast(t().mistakeCopyErrorToast));
+    });
+
+    document.getElementById("btn-copy-mistakes-json")?.addEventListener("click", () => {
+      const items =
+        state.mistakeFilterCategory === "all"
+          ? getMistakes()
+          : getMistakes().filter((m) => m.category === state.mistakeFilterCategory);
+      const text = exportMistakesJson(items);
+      if (!navigator.clipboard?.writeText) {
+        showToast(t().mistakeCopyErrorToast);
+        return;
+      }
+      navigator.clipboard
+        .writeText(text)
+        .then(() => showToast(t().mistakeCopiedJsonToast))
+        .catch(() => showToast(t().mistakeCopyErrorToast));
+    });
+
+    document.getElementById("btn-export-mistakes-json")?.addEventListener("click", () => {
+      const items = getMistakes();
+      const blob = new Blob([exportMistakesJson(items)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `shem-mishmuel-mistakes-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    document.getElementById("input-import-mistakes")?.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const res = importMistakesJson(await file.text(), { merge: true });
+        syncMistakeCountBadge();
+        if (state.currentMaamar) renderSeferSheet();
+        renderMistakeModalBody();
+        showToast(t().mistakeImportedToast(res.imported));
+      } catch {
+        showToast("Invalid JSON");
+      }
+    });
+
+    document.getElementById("btn-clear-mistakes")?.addEventListener("click", () => {
+      state.mistakeConfirmClear = true;
+      renderMistakeModalBody();
+    });
+
+    document.getElementById("btn-cancel-clear-mistakes")?.addEventListener("click", () => {
+      state.mistakeConfirmClear = false;
+      renderMistakeModalBody();
+    });
+
+    document.getElementById("btn-confirm-clear-mistakes")?.addEventListener("click", () => {
+      clearMistakes();
+      state.mistakeConfirmClear = false;
+      syncMistakeCountBadge();
+      if (state.currentMaamar) renderSeferSheet();
+      renderMistakeModalBody();
+      showToast(t().mistakeClearedToast);
+    });
+
+    body.querySelectorAll("[data-edit-mistake]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = getMistakes().find((m) => m.id === btn.dataset.editMistake);
+        if (!item) return;
+        state.mistakeDraft = {
+          editingId: item.id,
+          category: item.category,
+          selectedText: item.selectedText || "",
+          context: item.context || "",
+          location: item.location || buildCurrentMistakeLocation(),
+        };
+        state.mistakeModalTab = "report";
+        renderMistakeModalBody();
+      });
+    });
+
+    body.querySelectorAll("[data-delete-mistake]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        removeMistake(btn.dataset.deleteMistake);
+        syncMistakeCountBadge();
+        if (state.currentMaamar) renderSeferSheet();
+        renderMistakeModalBody();
+        showToast(t().mistakeDeletedToast);
+      });
+    });
+  }
+}
+
+function openMistakeModal({ tab, category, selectedText, context, location, editingId } = {}) {
+  document.getElementById("selection-toolbar")?.classList.add("hidden");
+  document.getElementById("preview-popover")?.classList.add("hidden");
+  hideRtPopover();
+
+  const drawerDefaults = !location ? inferOpenDrawerMistakeDefaults() : null;
+  const hasExplicitContext = Boolean(editingId || category || selectedText || context || location || drawerDefaults);
+  state.mistakeModalTab = tab || (hasExplicitContext ? "report" : getMistakeCount() > 0 ? "queue" : "report");
+  state.mistakeConfirmClear = false;
+
+  const existing = editingId ? getMistakes().find((m) => m.id === editingId) : null;
+  state.mistakeDraft = existing
+    ? {
+        editingId: existing.id,
+        category: existing.category,
+        selectedText: existing.selectedText || "",
+        context: existing.context || "",
+        location: existing.location || buildCurrentMistakeLocation(),
+      }
+    : {
+        editingId: null,
+        category: category || drawerDefaults?.category || "nikud",
+        selectedText: selectedText !== undefined ? selectedText : drawerDefaults?.selectedText || "",
+        context: context || "",
+        location: buildCurrentMistakeLocation(location || drawerDefaults?.location || {}),
+      };
+
+  openModalShell("mistakes", t().mistakesModalTitle);
+  renderMistakeModalBody();
 }
 
 function renderDisplayPrefsPopover() {
@@ -6855,6 +7518,10 @@ function bindGlobalEvents() {
   document.getElementById("btn-print-maamar").addEventListener("click", openPrintModal);
   document.getElementById("btn-open-search")?.addEventListener("click", openSearchModal);
   document.getElementById("btn-open-study")?.addEventListener("click", openStudyHubModal);
+  document.getElementById("btn-open-mistakes")?.addEventListener("click", () => {
+    closeMobileControls();
+    openMistakeModal();
+  });
   document.getElementById("btn-open-shortcuts")?.addEventListener("click", openShortcutsModal);
   document.getElementById("btn-focus-mode")?.addEventListener("click", toggleFocusMode);
 
@@ -6920,9 +7587,52 @@ function bindGlobalEvents() {
     if (e.target.id === "modal-backdrop") closeModalByNav();
   });
   document.getElementById("modal-body")?.addEventListener("click", (e) => {
-    if (e.target.closest?.("[data-search-jump], [data-study-jump]")) {
+    if (e.target.closest?.("[data-search-jump], [data-study-jump], [data-mistake-jump]")) {
       closeProvenanceModalDom();
     }
+  });
+
+  document.getElementById("drawer-body")?.addEventListener("click", (e) => {
+    const reportBtn = e.target.closest?.("[data-report-drawer]");
+    if (!reportBtn) return;
+    const defaults = inferOpenDrawerMistakeDefaults();
+    if (defaults) {
+      openMistakeModal({
+        tab: "report",
+        category: defaults.category,
+        selectedText: defaults.selectedText,
+        location: defaults.location,
+      });
+    } else {
+      openMistakeModal({ tab: "report" });
+    }
+  });
+
+  document.getElementById("rt-popover")?.addEventListener("click", (e) => {
+    const reportBtn = e.target.closest?.("#btn-popover-report");
+    if (!reportBtn) return;
+    e.stopPropagation();
+    const meta = state.activePopoverMeta;
+    if (!meta) return;
+    const category = meta.typoSugg ? "typo" : meta.rtText ? "rashei_tevos" : "gloss";
+    const selectedText = meta.glossPhrase || meta.anchorText || "";
+    const targetSnippet = meta.typoSugg || meta.rtText || meta.glossText || null;
+    const targetType = meta.typoSugg ? "typo" : meta.rtText ? "rashei_tevos" : "gloss";
+    const targetId = meta.typoId || meta.rtId || meta.glossId || null;
+    openMistakeModal({
+      tab: "report",
+      category,
+      selectedText,
+      location: {
+        segIndex: meta.segIndex || state.currentSegIndex || null,
+        targetType,
+        targetId,
+        targetSnippet,
+        urlPath: state.currentMaamar
+          ? buildMaamarUrl(state.currentMaamar.maamar_id, { seg: meta.segIndex || state.currentSegIndex || null })
+          : window.location.pathname + window.location.search,
+      },
+    });
   });
 
   // Mobile Bottom Sheet Swipe-to-Dismiss via TinyGesture
@@ -6965,7 +7675,7 @@ function bindGlobalEvents() {
       openSearchModal();
       return;
     }
-    if (e.target.matches("input, textarea")) {
+    if (e.target.matches("input, textarea, select")) {
       if (e.key === "Escape") {
         hideRtPopover();
         document.getElementById("display-prefs-popover")?.classList.add("hidden");
@@ -6998,6 +7708,9 @@ function bindGlobalEvents() {
       toggleTheme();
     } else if (e.key.toLowerCase() === "l" && !e.ctrlKey && !e.metaKey && !e.altKey) {
       setUiLanguage(state.uiLang === "he" ? "en" : "he");
+    } else if (e.key.toLowerCase() === "r" && !e.ctrlKey && !e.metaKey && !e.altKey && !state.activeModalType) {
+      e.preventDefault();
+      openMistakeModal({ tab: "report" });
     } else if (e.key === "[" && !e.ctrlKey && !e.metaKey && !e.altKey) {
       stepCitationInDrawer(-1);
     } else if (e.key === "]" && !e.ctrlKey && !e.metaKey && !e.altKey) {
@@ -7245,6 +7958,47 @@ function bindGlobalEvents() {
         return;
       }
 
+      const reportSegBtn = e.target.closest?.("[data-report-seg]");
+      if (reportSegBtn && state.currentMaamar) {
+        const sIdx = Number(reportSegBtn.dataset.reportSeg);
+        openMistakeModal({
+          tab: "report",
+          location: {
+            view: "reader",
+            maamarId: state.currentMaamar.maamar_id,
+            maamarHeaderHe: state.currentMaamar.title?.header_he || "",
+            segIndex: sIdx,
+            urlPath: buildMaamarUrl(state.currentMaamar.maamar_id, { seg: sIdx }),
+            targetType: "segment",
+          },
+        });
+        return;
+      }
+
+      const reportParBtn = e.target.closest?.("[data-report-parallel]");
+      if (reportParBtn && state.currentMaamar) {
+        const pid = reportParBtn.dataset.reportParallel;
+        const par = (state.currentMaamar.parallels || []).find((p) => p.parallel_id === pid);
+        if (par) {
+          openMistakeModal({
+            tab: "report",
+            category: "parallel",
+            selectedText: (par.target_excerpt_he || "").slice(0, 140).trim(),
+            location: {
+              view: "reader",
+              maamarId: state.currentMaamar.maamar_id,
+              maamarHeaderHe: state.currentMaamar.title?.header_he || "",
+              segIndex: Number(par.seg_index) || state.currentSegIndex || null,
+              urlPath: buildMaamarUrl(state.currentMaamar.maamar_id, { parallel: par.parallel_id }),
+              targetType: "parallel",
+              targetId: par.parallel_id,
+              targetRef: formatRefUi(par.sefaria_ref, par.display_ref_he) || null,
+            },
+          });
+        }
+        return;
+      }
+
       const delHlBtn = e.target.closest?.("[data-del-highlight-seg]");
       if (delHlBtn && state.currentMaamar) {
         const sIdx = Number(delHlBtn.dataset.delHighlightSeg);
@@ -7343,7 +8097,7 @@ function bindGlobalEvents() {
       const text = sel?.toString().trim() || "";
       const anchorNode = sel?.anchorNode;
       const segBlock = (anchorNode?.nodeType === 3 ? anchorNode.parentElement : anchorNode)?.closest?.(".segment-block[data-seg]");
-      if (!text || text.length < 4 || !segBlock) {
+      if (!text || text.length < 2 || !segBlock) {
         selToolbar.classList.add("hidden");
         return;
       }
@@ -7353,10 +8107,12 @@ function bindGlobalEvents() {
       selToolbar.innerHTML = `
         <button type="button" class="selection-toolbar-btn" id="sel-copy-cit">${esc(dict.copyWithCitBtn)}</button>
         <button type="button" class="selection-toolbar-btn" id="sel-add-hl">${esc(dict.highlightBtn)}</button>
+        <button type="button" class="selection-toolbar-btn" id="sel-report-mistake">${esc(dict.reportMistakeSelBtn)}</button>
       `;
-      selToolbar.style.left = `${Math.max(12, Math.min(window.innerWidth - 230, rect.left + rect.width / 2 - 105))}px`;
-      selToolbar.style.top = `${Math.max(66, rect.top - 42)}px`;
       selToolbar.classList.remove("hidden");
+      const tbWidth = selToolbar.offsetWidth || 260;
+      selToolbar.style.left = `${Math.max(12, Math.min(window.innerWidth - tbWidth - 12, rect.left + rect.width / 2 - tbWidth / 2))}px`;
+      selToolbar.style.top = `${Math.max(66, rect.top - 42)}px`;
 
       document.getElementById("sel-copy-cit")?.addEventListener("click", () => {
         copyTextWithAttribution(text, sIdx);
@@ -7368,6 +8124,22 @@ function bindGlobalEvents() {
         renderSeferSheet();
         showToast(dict.highlightAddedToast);
       });
+      document.getElementById("sel-report-mistake")?.addEventListener("click", () => {
+        selToolbar.classList.add("hidden");
+        openMistakeModal({
+          tab: "report",
+          category: "nikud",
+          selectedText: text,
+          location: {
+            view: "reader",
+            maamarId: state.currentMaamar.maamar_id,
+            maamarHeaderHe: state.currentMaamar.title?.header_he || "",
+            segIndex: sIdx,
+            urlPath: buildMaamarUrl(state.currentMaamar.maamar_id, { seg: sIdx }),
+            targetType: "selection",
+          },
+        });
+      });
     }, 10);
   });
 
@@ -7376,7 +8148,7 @@ function bindGlobalEvents() {
       document.getElementById("display-prefs-popover")?.classList.add("hidden");
       document.getElementById("btn-display-prefs")?.setAttribute("aria-expanded", "false");
     }
-    if (!e.target.closest?.(".rt-abbr, .term-gloss, .seg-gloss-chip")) {
+    if (!e.target.closest?.(".rt-abbr, .term-gloss, .text-typo, .seg-gloss-chip, #rt-popover")) {
       hideRtPopover();
     }
     const panel = document.getElementById("toolbar-actions");

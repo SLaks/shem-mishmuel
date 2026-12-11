@@ -1,0 +1,317 @@
+/**
+ * Client-side Mistake Reporting & Collection Store
+ * Persisted in localStorage with AI-ready Markdown prompt and JSON export/import.
+ * Zero-DOM ES module so it can be unit-tested directly under Node.js.
+ */
+
+const STORAGE_KEY = "sm_mistakes_v1";
+
+export const MISTAKE_CATEGORIES = [
+  { id: "nikud", labelHe: "ניקוד", labelEn: "Nikud (Vocalization)" },
+  { id: "rashei_tevos", labelHe: "ראשי תיבות", labelEn: "Abbreviation (Rashei Tevos)" },
+  { id: "citation", labelHe: "מראה מקום / ציטוט", labelEn: "Citation / Source" },
+  { id: "typo", labelHe: "טעות דפוס / צ״ל", labelEn: "Typo / Source Text" },
+  { id: "gloss", labelHe: "ביאור / כותרת צד", labelEn: "Gloss / Margin Note" },
+  { id: "parallel", labelHe: "עיון / הקבלה / מק״א", labelEn: "Parallel / Self-Reference" },
+  { id: "punctuation", labelHe: "פיסוק / חלוקה", labelEn: "Punctuation / Split" },
+  { id: "other", labelHe: "ממשק / אחר", labelEn: "UI / Other" },
+];
+
+export const VALID_MISTAKE_CATEGORY_IDS = new Set(MISTAKE_CATEGORIES.map((c) => c.id));
+
+export function getMistakeCategoryLabel(id, lang = "he") {
+  const found = MISTAKE_CATEGORIES.find((c) => c.id === id) || MISTAKE_CATEGORIES[MISTAKE_CATEGORIES.length - 1];
+  return lang === "en" ? found.labelEn : found.labelHe;
+}
+
+function resolveStorage(storage) {
+  if (storage) return storage;
+  try {
+    return globalThis.localStorage ?? null;
+  } catch {
+    return null;
+  }
+}
+
+function readMistakesRaw(storage) {
+  const store = resolveStorage(storage);
+  if (!store) return [];
+  try {
+    const raw = store.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeMistakesRaw(list, storage) {
+  const store = resolveStorage(storage);
+  if (!store) return;
+  try {
+    store.setItem(STORAGE_KEY, JSON.stringify(list));
+  } catch {
+    // ignore quota / private-mode errors
+  }
+}
+
+function generateMistakeId() {
+  try {
+    if (globalThis.crypto && typeof globalThis.crypto.randomUUID === "function") {
+      return `err-${globalThis.crypto.randomUUID()}`;
+    }
+  } catch {
+    // fall back below
+  }
+  return `err-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function optTrimmedStr(val) {
+  if (val === null || val === undefined) return "";
+  return String(val).trim();
+}
+
+function optNullableStr(val) {
+  const s = optTrimmedStr(val);
+  return s || null;
+}
+
+function optPositiveInt(val) {
+  if (val === null || val === undefined || val === "") return null;
+  const n = Number(val);
+  return Number.isInteger(n) && n >= 1 ? n : null;
+}
+
+function normalizeLocation(loc) {
+  const src = loc && typeof loc === "object" && !Array.isArray(loc) ? loc : {};
+  return {
+    view: optNullableStr(src.view) || "reader",
+    urlPath: optNullableStr(src.urlPath),
+    maamarId: optNullableStr(src.maamarId),
+    maamarHeaderHe: optNullableStr(src.maamarHeaderHe),
+    segIndex: optPositiveInt(src.segIndex),
+    subIndex: optPositiveInt(src.subIndex),
+    targetType: optNullableStr(src.targetType),
+    targetId: optNullableStr(src.targetId),
+    targetRef: optNullableStr(src.targetRef),
+    targetSnippet: optNullableStr(src.targetSnippet),
+  };
+}
+
+function normalizeMistakeRecord(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const rawCat = optTrimmedStr(raw.category);
+  const category = VALID_MISTAKE_CATEGORY_IDS.has(rawCat) ? rawCat : "other";
+  const now = new Date().toISOString();
+  const createdAt = optNullableStr(raw.createdAt) || now;
+  const updatedAt = optNullableStr(raw.updatedAt) || createdAt;
+  return {
+    id: optNullableStr(raw.id) || generateMistakeId(),
+    category,
+    selectedText: optTrimmedStr(raw.selectedText),
+    context: optTrimmedStr(raw.context),
+    location: normalizeLocation(raw.location),
+    createdAt,
+    updatedAt,
+  };
+}
+
+export function getMistakes(storage) {
+  const rawList = readMistakesRaw(storage);
+  const normalized = [];
+  for (const item of rawList) {
+    const rec = normalizeMistakeRecord(item);
+    if (rec) normalized.push(rec);
+  }
+  return normalized;
+}
+
+export function getMistakeCount(storage) {
+  return getMistakes(storage).length;
+}
+
+export function getSegmentMistakeCount(maamarId, segIndex, storage) {
+  const mid = optNullableStr(maamarId);
+  const seg = optPositiveInt(segIndex);
+  if (!mid || seg === null) return 0;
+  let count = 0;
+  for (const m of getMistakes(storage)) {
+    if (m.location.maamarId === mid && m.location.segIndex === seg) {
+      count++;
+    }
+  }
+  return count;
+}
+
+export function addMistake({ category, context = "", selectedText = "", location = {} } = {}, storage) {
+  const cat = VALID_MISTAKE_CATEGORY_IDS.has(category) ? category : "other";
+  const now = new Date().toISOString();
+  const record = {
+    id: generateMistakeId(),
+    category: cat,
+    selectedText: optTrimmedStr(selectedText),
+    context: optTrimmedStr(context),
+    location: normalizeLocation(location),
+    createdAt: now,
+    updatedAt: now,
+  };
+  const list = getMistakes(storage);
+  list.unshift(record);
+  writeMistakesRaw(list, storage);
+  return record;
+}
+
+export function updateMistake(id, { category, context, selectedText } = {}, storage) {
+  const targetId = optNullableStr(id);
+  if (!targetId) return null;
+  const list = getMistakes(storage);
+  const idx = list.findIndex((m) => m.id === targetId);
+  if (idx < 0) return null;
+  const existing = list[idx];
+  const updated = {
+    ...existing,
+    category: category !== undefined ? (VALID_MISTAKE_CATEGORY_IDS.has(category) ? category : "other") : existing.category,
+    selectedText: selectedText !== undefined ? optTrimmedStr(selectedText) : existing.selectedText,
+    context: context !== undefined ? optTrimmedStr(context) : existing.context,
+    updatedAt: new Date().toISOString(),
+  };
+  list[idx] = updated;
+  writeMistakesRaw(list, storage);
+  return updated;
+}
+
+export function removeMistake(id, storage) {
+  const targetId = optNullableStr(id);
+  const list = getMistakes(storage).filter((m) => m.id !== targetId);
+  writeMistakesRaw(list, storage);
+  return list;
+}
+
+export function clearMistakes(storage) {
+  writeMistakesRaw([], storage);
+}
+
+function escapeInlineCode(text) {
+  const s = String(text || "");
+  if (!s.includes("`")) return `\`${s}\``;
+  let longest = 1;
+  for (const match of s.matchAll(/`+/g)) {
+    if (match[0].length > longest) longest = match[0].length;
+  }
+  const fence = "`".repeat(longest + 1);
+  const padded = s.startsWith("`") || s.endsWith("`") ? ` ${s} ` : s;
+  return `${fence}${padded}${fence}`;
+}
+
+export function formatMistakesForPrompt(mistakes) {
+  const items = Array.isArray(mistakes) ? mistakes : [];
+  if (!items.length) return "";
+
+  const header = `Please fix the following reported mistakes in Shem MiShmuel (${items.length} ${items.length === 1 ? "item" : "items"}):`;
+  const lines = [header, ""];
+
+  items.forEach((rawItem, idx) => {
+    const m = normalizeMistakeRecord(rawItem) || rawItem;
+    const loc = m.location || {};
+    let locSummary = "";
+    if (loc.maamarId) {
+      locSummary = `\`${loc.maamarId}\``;
+      if (loc.segIndex !== null && loc.segIndex !== undefined) {
+        locSummary += ` · Segment ${loc.segIndex}`;
+        if (loc.subIndex !== null && loc.subIndex !== undefined) {
+          locSummary += `.${loc.subIndex}`;
+        }
+      }
+      if (loc.maamarHeaderHe) {
+        locSummary += ` (${loc.maamarHeaderHe})`;
+      }
+    } else {
+      locSummary = `View: \`${loc.view || "reader"}\``;
+    }
+
+    lines.push(`${idx + 1}. **[${m.category}]** ${locSummary}`);
+
+    if (loc.urlPath) {
+      lines.push(`   - URL: \`${loc.urlPath}\``);
+    }
+    if (loc.targetType || loc.targetId || loc.targetRef || loc.targetSnippet) {
+      const targetParts = [];
+      targetParts.push(`\`${loc.targetType || "item"}\``);
+      if (loc.targetId) targetParts.push(`id=\`${loc.targetId}\``);
+      if (loc.targetRef) targetParts.push(`ref=\`${loc.targetRef}\``);
+      if (loc.targetSnippet) targetParts.push(`current=${JSON.stringify(loc.targetSnippet)}`);
+      lines.push(`   - Target: ${targetParts.join(" · ")}`);
+    }
+    if (m.selectedText) {
+      lines.push(`   - Selected text: ${escapeInlineCode(m.selectedText)}`);
+    }
+    if (m.context) {
+      lines.push(`   - Context: ${m.context.replace(/\r?\n+/g, " ")}`);
+    }
+  });
+
+  return lines.join("\n");
+}
+
+export function exportMistakesJson(mistakes) {
+  const list = (Array.isArray(mistakes) ? mistakes : []).map((m) => normalizeMistakeRecord(m)).filter(Boolean);
+  return JSON.stringify(
+    {
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      count: list.length,
+      mistakes: list,
+    },
+    null,
+    2
+  );
+}
+
+export function importMistakesJson(rawJson, { merge = true } = {}, storage) {
+  let parsed;
+  try {
+    parsed = JSON.parse(rawJson);
+  } catch {
+    throw new Error("Invalid mistakes JSON");
+  }
+
+  let rawItems = null;
+  if (Array.isArray(parsed)) {
+    rawItems = parsed;
+  } else if (parsed && typeof parsed === "object" && Array.isArray(parsed.mistakes)) {
+    rawItems = parsed.mistakes;
+  } else {
+    throw new Error("Invalid mistakes JSON");
+  }
+
+  const incoming = [];
+  for (const raw of rawItems) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+      throw new Error("Invalid mistakes JSON");
+    }
+    const rec = normalizeMistakeRecord(raw);
+    if (rec) incoming.push(rec);
+  }
+
+  let nextList;
+  if (merge) {
+    const byId = new Map();
+    for (const existing of getMistakes(storage)) {
+      byId.set(existing.id, existing);
+    }
+    for (const item of incoming) {
+      byId.set(item.id, item);
+    }
+    nextList = Array.from(byId.values()).sort((a, b) =>
+      String(b.createdAt || "").localeCompare(String(a.createdAt || ""))
+    );
+  } else {
+    nextList = incoming.sort((a, b) =>
+      String(b.createdAt || "").localeCompare(String(a.createdAt || ""))
+    );
+  }
+
+  writeMistakesRaw(nextList, storage);
+  return { imported: incoming.length, total: nextList.length };
+}
