@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-11T11:59:16.716722+00:00",
+  "generated_at": "2026-12-11T20:21:10.491919+00:00",
   "description": "Catalog of citations whose primary source text is not currently available in Sefaria or connected open Hebrew corpora. Add verified source texts to local_db/external_source_overrides.json and run scripts/apply_external_source_fixes.py.",
   "summary": {
-    "total_unresolved_citations": 154,
-    "unique_sources": 80,
+    "total_unresolved_citations": 159,
+    "unique_sources": 81,
     "by_category": {
-      "acharonim_chassidus": 81,
+      "acharonim_chassidus": 86,
       "bavli": 2,
       "maharal": 9,
       "midrash_aggadah": 11,
@@ -15,14 +15,14 @@
     },
     "by_reason": {
       "general_unspecified_reference": 34,
-      "locus_not_matched_in_available_text": 71,
+      "locus_not_matched_in_available_text": 76,
       "oral_or_family_tradition": 49
     },
     "by_resolution_status": {
       "confirmed_oral_tradition": 43,
-      "needs_blind_verification": 57,
+      "needs_blind_verification": 58,
       "needs_manual_text": 19,
-      "open": 35
+      "open": 39
     }
   },
   "entries": [
@@ -15808,6 +15808,468 @@
       "pipeline_origin": "legacy_migration",
       "audit_id": "aud-cit-cue-vayeshev-5683-01-s05-156",
       "resolution_status": "needs_blind_verification"
+    },
+    {
+      "unresolved_id": "unres-cit-vayigash-5673-01-47",
+      "citation_id": "cit-vayigash-5673-01-47",
+      "maamar_id": "vayigash-5673-01",
+      "section_id": "vayigash",
+      "section_title_he": "פרשת ויגש",
+      "year_he": "תרע\"ג",
+      "maamar_header_he": "התאחדות יהודה ויוסף כשלימות המוח והלב בישראל",
+      "shard_path": "data/maamarim/vayigash/vayigash-5673-01.json",
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayigash 3:2",
+      "source_anchor": {
+        "char_start": 1139,
+        "char_end": 1146,
+        "exact_text": "אגלי טל"
+      },
+      "surrounding_context_he": "...ריפוי וריכוך קשיות הלב הוא צורך לקבלת הארה אלקית והוא לב נשבר ונכנע וזהו מדתו של יהודה ושל דהמע\"ה ודפח\"ח, ובדרך זו יש לפרש גם ענין קוצר עפ\"י מה שביאר כ\"ק אבי אדומו\"ר זצללה\"ה בספרו אגלי טל דענין מלאכת קוצר הוא במה שמפרידו מחומר הארץ דכל המחובר לקרקע הרי הוא כקרקע, ולעומתו יש לומר בנפש דשכל האדם המוטבע ומחובר לחומר האדם נחשב חומר לעומת שכל הנבדל ומופשט מחומר, וא\"כ...",
+      "display_ref_he": "אגלי טל (רבי אברהם בורנשטיין מסוכטשוב)",
+      "display_ref_en": "Eglei Tal",
+      "source_key": "אגלי טל (רבי אברהם בורנשטיין מסוכטשוב)",
+      "requested_refs": [
+        "External:אגלי טל (רבי אברהם בורנשטיין מסוכטשוב)"
+      ],
+      "work_title_he": "אגלי טל",
+      "locator_he": "רבי אברהם בורנשטיין מסוכטשוב",
+      "author_or_tradition_he": "רבי אברהם בורנשטיין מסוכטשוב (בעל ה\"אבני נזר\")",
+      "category": "acharonim_chassidus",
+      "citation_mode": "explicit_locus",
+      "usage_role": "kushya_target",
+      "step_summary_he": "ביאור מידת יוסף כקוצר המפריד את שכלו מן החומר לשכל נבדל",
+      "unavailability_reason": "locus_not_matched_in_available_text",
+      "unavailability_detail_he": "החיבור או חלקו נמצאו במאגרים שנבדקו, אך הלשון המצוטטת במאמר טרם הותאמה בוודאות מספקת לפסקה ספציפית.",
+      "unavailability_detail_en": "The work (or related passages) exists in checked repositories, but the exact phrasing quoted in this discourse could not yet be deterministically aligned to a single paragraph.",
+      "checked_providers": [
+        {
+          "provider": "wikisource_he",
+          "query": "אגלי טל",
+          "status": "no_confident_match",
+          "detail": "Wikisource pages checked: אגלי טל"
+        },
+        {
+          "provider": "jewishbooks",
+          "query": "אגלי טל",
+          "status": "not_found",
+          "detail": "No matching page on wiki.jewishbooks.org.il."
+        },
+        {
+          "provider": "dicta_library",
+          "query": "אגלי טל",
+          "status": "no_confident_match",
+          "detail": "Checked Dicta catalog (1205 books)."
+        },
+        {
+          "provider": "otzaria",
+          "query": "אגלי טל",
+          "status": "no_confident_match",
+          "detail": "Checked Otzaria catalog (11144 texts)."
+        }
+      ],
+      "candidate_leads": [],
+      "search_links": [
+        {
+          "provider": "sefaria_search",
+          "label_he": "חפש בספריא ↗",
+          "label_en": "Search on Sefaria ↗",
+          "url": "https://www.sefaria.org/search?q=%D7%90%D7%92%D7%9C%D7%99+%D7%98%D7%9C+%D7%90%D7%92%D7%9C%D7%99+%D7%98%D7%9C&tab=text&tvar=1&tsort=relevance&svar=1&ssort=relevance"
+        },
+        {
+          "provider": "wikisource_he_search",
+          "label_he": "חפש בוויקיטקסט ↗",
+          "label_en": "Search Hebrew Wikisource ↗",
+          "url": "https://he.wikisource.org/w/index.php?search=%D7%90%D7%92%D7%9C%D7%99+%D7%98%D7%9C&ns0=1"
+        },
+        {
+          "provider": "jewishbooks_search",
+          "label_he": "חפש באוצר הספרים היהודי ↗",
+          "label_en": "Search JewishBooks Wiki ↗",
+          "url": "https://wiki.jewishbooks.org.il/mediawiki/index.php?search=%D7%90%D7%92%D7%9C%D7%99+%D7%98%D7%9C"
+        },
+        {
+          "provider": "hebrewbooks_search",
+          "label_he": "חפש בהיברובוקס (גוגל) ↗",
+          "label_en": "Search HebrewBooks ↗",
+          "url": "https://www.google.com/search?q=site%3Ahebrewbooks.org+%D7%90%D7%92%D7%9C%D7%99+%D7%98%D7%9C+%D7%90%D7%92%D7%9C%D7%99+%D7%98%D7%9C"
+        }
+      ],
+      "pipeline_origin": "legacy_migration",
+      "audit_id": "aud-cit-vayigash-5673-01-47",
+      "resolution_status": "open"
+    },
+    {
+      "unresolved_id": "unres-cit-vag-vayigash-5673-04-02-009",
+      "citation_id": "cit-vag-vayigash-5673-04-02-009",
+      "maamar_id": "vayigash-5673-04",
+      "section_id": "vayigash",
+      "section_title_he": "פרשת ויגש",
+      "year_he": "תרע\"ג",
+      "maamar_header_he": "סימן עגלה ערופה וכוח השמחה להחלשת תוקף הגלות",
+      "shard_path": "data/maamarim/vayigash/vayigash-5673-04.json",
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayigash 3:18",
+      "source_anchor": {
+        "char_start": 289,
+        "char_end": 350,
+        "exact_text": "להאר\"י פ' שופטים שעגלה הערופה שהוא באה על דם שלא נודע מי הכהו"
+      },
+      "surrounding_context_he": "...אכילה אשתדר והוה מה דהוה וכד אמר יעקב טרוף טורף יוסף אמר כי ארד אל בני אבל שאולה, דאנא גרימנא לי' ותו דהוינא ידע דאחוי סניין לי' ושדרנא לי', ובטעמי המצות להאר\"י פ' שופטים שעגלה הערופה שהוא באה על דם שלא נודע מי הכהו, הם הטיפות שנשפכו לארץ עי\"ש, וידע יוסף שיעקב יבין מהזכרה זאת את העשרה טיפין של ויפוזו זרועי ידיו, ויאשים את עצמו כי הוא גרם לי' ויגרום לו רוח עצב, ע\"כ...",
+      "display_ref_he": "טעמי המצות להאר״י פרשת שופטים",
+      "source_key": "טעמי המצות להאר\"י פרשת שופטים",
+      "requested_refs": [
+        "External:טעמי המצות להאר״י פרשת שופטים"
+      ],
+      "work_title_he": "טעמי המצות להאר״י פרשת שופטים",
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "step_summary_he": "ביאור הזוהר והארי בסיבת מניעת הזכרת עגלה ערופה מפני העצב",
+      "attribution_note_he": "הציון מפנה לספר טעמי המצות להאר״י פרשת שופטים בעניין עגלה ערופה שאינו נמצא בהצעות.",
+      "unavailability_reason": "locus_not_matched_in_available_text",
+      "unavailability_detail_he": "החיבור או חלקו נמצאו במאגרים שנבדקו, אך הלשון המצוטטת במאמר טרם הותאמה בוודאות מספקת לפסקה ספציפית.",
+      "unavailability_detail_en": "The work (or related passages) exists in checked repositories, but the exact phrasing quoted in this discourse could not yet be deterministically aligned to a single paragraph.",
+      "checked_providers": [
+        {
+          "provider": "sefaria",
+          "query": "שופטים שעגלה הערופה שהוא באה דם",
+          "status": "not_found",
+          "detail": "Checked Sefaria direct aliases & search-wrapper (0 search hits)."
+        },
+        {
+          "provider": "wikisource_he",
+          "query": "טעמי המצות להאר״י פרשת שופטים",
+          "status": "no_confident_match",
+          "detail": "Wikisource pages checked: שם הגדולים (קרענגיל)/חלק ב/ט, שם הגדולים (קרענגיל)/חלק ב/ג"
+        },
+        {
+          "provider": "jewishbooks",
+          "query": "טעמי המצות להאר״י פרשת שופטים",
+          "status": "not_found",
+          "detail": "No matching page on wiki.jewishbooks.org.il."
+        },
+        {
+          "provider": "dicta_library",
+          "query": "טעמי המצות להאר״י פרשת שופטים",
+          "status": "no_confident_match",
+          "detail": "Checked Dicta catalog (1205 books)."
+        },
+        {
+          "provider": "otzaria",
+          "query": "טעמי המצות להאר״י פרשת שופטים",
+          "status": "no_confident_match",
+          "detail": "Checked Otzaria catalog (11144 texts)."
+        }
+      ],
+      "candidate_leads": [
+        {
+          "provider": "wikisource_he",
+          "ref": "Wikisource:פרי עץ חיים שער חג המצות (א ח)#52",
+          "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A8%D7%99_%D7%A2%D7%A5_%D7%97%D7%99%D7%99%D7%9D_%D7%A9%D7%A2%D7%A8_%D7%97%D7%92_%D7%94%D7%9E%D7%A6%D7%95%D7%AA_(%D7%90_-_%D7%97)",
+          "overlap": 0.4,
+          "excerpt_preview_he": "...לזו\"נ, כי הם הבנים שלהם, כן פנימיות זו\"נ עולים למ\"נ לאימא עילאה, כי הם בניה, וזהו בני מ\"נ, בכור\"י הוא בר\"וך, סוד יסוד אימא, שהוא מ\"נ ליסוד דילה, לכן כדי שיצא הבן לחוץ ויגדל, הוצרך להרוג הבכורות דס\""
+        }
+      ],
+      "search_links": [
+        {
+          "provider": "sefaria_search",
+          "label_he": "חפש בספריא ↗",
+          "label_en": "Search on Sefaria ↗",
+          "url": "https://www.sefaria.org/search?q=%D7%98%D7%A2%D7%9E%D7%99+%D7%94%D7%9E%D7%A6%D7%95%D7%AA+%D7%9C%D7%94%D7%90%D7%A8%D7%B4%D7%99+%D7%A4%D7%A8%D7%A9%D7%AA+%D7%A9%D7%95%D7%A4%D7%98%D7%99%D7%9D+%D7%9C%D7%94%D7%90%D7%A8%D7%99+%D7%A9%D7%95%D7%A4%D7%98%D7%99%D7%9D+%D7%A9%D7%A2%D7%92%D7%9C%D7%94&tab=text&tvar=1&tsort=relevance&svar=1&ssort=relevance"
+        },
+        {
+          "provider": "wikisource_he_search",
+          "label_he": "חפש בוויקיטקסט ↗",
+          "label_en": "Search Hebrew Wikisource ↗",
+          "url": "https://he.wikisource.org/w/index.php?search=%D7%98%D7%A2%D7%9E%D7%99+%D7%94%D7%9E%D7%A6%D7%95%D7%AA+%D7%9C%D7%94%D7%90%D7%A8%D7%B4%D7%99+%D7%A4%D7%A8%D7%A9%D7%AA+%D7%A9%D7%95%D7%A4%D7%98%D7%99%D7%9D&ns0=1"
+        },
+        {
+          "provider": "jewishbooks_search",
+          "label_he": "חפש באוצר הספרים היהודי ↗",
+          "label_en": "Search JewishBooks Wiki ↗",
+          "url": "https://wiki.jewishbooks.org.il/mediawiki/index.php?search=%D7%98%D7%A2%D7%9E%D7%99+%D7%94%D7%9E%D7%A6%D7%95%D7%AA+%D7%9C%D7%94%D7%90%D7%A8%D7%B4%D7%99+%D7%A4%D7%A8%D7%A9%D7%AA+%D7%A9%D7%95%D7%A4%D7%98%D7%99%D7%9D"
+        },
+        {
+          "provider": "hebrewbooks_search",
+          "label_he": "חפש בהיברובוקס (גוגל) ↗",
+          "label_en": "Search HebrewBooks ↗",
+          "url": "https://www.google.com/search?q=site%3Ahebrewbooks.org+%D7%98%D7%A2%D7%9E%D7%99+%D7%94%D7%9E%D7%A6%D7%95%D7%AA+%D7%9C%D7%94%D7%90%D7%A8%D7%B4%D7%99+%D7%A4%D7%A8%D7%A9%D7%AA+%D7%A9%D7%95%D7%A4%D7%98%D7%99%D7%9D+%D7%9C%D7%94%D7%90%D7%A8%D7%99+%D7%A9%D7%95%D7%A4%D7%98%D7%99%D7%9D+%D7%A9%D7%A2%D7%92%D7%9C%D7%94"
+        }
+      ],
+      "pipeline_origin": "vague_pipeline",
+      "audit_id": "aud-cit-vag-vayigash-5673-04-02-009",
+      "resolution_status": "needs_blind_verification"
+    },
+    {
+      "unresolved_id": "unres-cit-vayigash-5676-01-30",
+      "citation_id": "cit-vayigash-5676-01-30",
+      "maamar_id": "vayigash-5676-01",
+      "section_id": "vayigash",
+      "section_title_he": "פרשת ויגש",
+      "year_he": "תרע\"ו",
+      "maamar_header_he": "תיקון חטא המכירה על ידי כיבוד אב של יהודה",
+      "shard_path": "data/maamarim/vayigash/vayigash-5676-01.json",
+      "seg_index": 7,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayigash 6:7",
+      "source_anchor": {
+        "char_start": 102,
+        "char_end": 109,
+        "exact_text": "אגלי טל"
+      },
+      "surrounding_context_he": "והנה בהא דחטא הידוע איתא בקצת מקומות בזוה\"ק דלא מהני תשובה והטעם איתא בספר זרע אנשים הובא בהקדמה לספר אגלי טל משום דתשובה הוא מלב כדכתיב ולבבו יבין ושב וגו' ופגם שבזרע הוא במוח והרי הקלקול למעלה ממקום התיקון, עכ\"ל, ולפי\"ז יש לומר נמי בחטא האכזריות שהוא בלב הי' מועיל תשובתם, אבל בחטא עיוות הדין שהוא חטא בשכל ובמוח לא הועיל תשובתם [ועוד יש לומר היות שהם היו גרמא...",
+      "display_ref_he": "אגלי טל (רבי אברהם בורנשטיין מסוכטשוב)",
+      "display_ref_en": "Eglei Tal",
+      "source_key": "אגלי טל (רבי אברהם בורנשטיין מסוכטשוב)",
+      "requested_refs": [
+        "External:אגלי טל (רבי אברהם בורנשטיין מסוכטשוב)"
+      ],
+      "work_title_he": "אגלי טל",
+      "locator_he": "רבי אברהם בורנשטיין מסוכטשוב",
+      "author_or_tradition_he": "רבי אברהם בורנשטיין מסוכטשוב (בעל ה\"אבני נזר\")",
+      "category": "acharonim_chassidus",
+      "citation_mode": "explicit_locus",
+      "usage_role": "proof_text",
+      "step_summary_he": "ביאור מדוע תשובת הלב אינה מועילה לתקן פגם שבמוח",
+      "unavailability_reason": "locus_not_matched_in_available_text",
+      "unavailability_detail_he": "החיבור או חלקו נמצאו במאגרים שנבדקו, אך הלשון המצוטטת במאמר טרם הותאמה בוודאות מספקת לפסקה ספציפית.",
+      "unavailability_detail_en": "The work (or related passages) exists in checked repositories, but the exact phrasing quoted in this discourse could not yet be deterministically aligned to a single paragraph.",
+      "checked_providers": [
+        {
+          "provider": "wikisource_he",
+          "query": "אגלי טל",
+          "status": "no_confident_match",
+          "detail": "Wikisource pages checked: אגלי טל"
+        },
+        {
+          "provider": "jewishbooks",
+          "query": "אגלי טל",
+          "status": "not_found",
+          "detail": "No matching page on wiki.jewishbooks.org.il."
+        },
+        {
+          "provider": "dicta_library",
+          "query": "אגלי טל",
+          "status": "no_confident_match",
+          "detail": "Checked Dicta catalog (1205 books)."
+        },
+        {
+          "provider": "otzaria",
+          "query": "אגלי טל",
+          "status": "no_confident_match",
+          "detail": "Checked Otzaria catalog (11144 texts)."
+        }
+      ],
+      "candidate_leads": [],
+      "search_links": [
+        {
+          "provider": "sefaria_search",
+          "label_he": "חפש בספריא ↗",
+          "label_en": "Search on Sefaria ↗",
+          "url": "https://www.sefaria.org/search?q=%D7%90%D7%92%D7%9C%D7%99+%D7%98%D7%9C+%D7%90%D7%92%D7%9C%D7%99+%D7%98%D7%9C&tab=text&tvar=1&tsort=relevance&svar=1&ssort=relevance"
+        },
+        {
+          "provider": "wikisource_he_search",
+          "label_he": "חפש בוויקיטקסט ↗",
+          "label_en": "Search Hebrew Wikisource ↗",
+          "url": "https://he.wikisource.org/w/index.php?search=%D7%90%D7%92%D7%9C%D7%99+%D7%98%D7%9C&ns0=1"
+        },
+        {
+          "provider": "jewishbooks_search",
+          "label_he": "חפש באוצר הספרים היהודי ↗",
+          "label_en": "Search JewishBooks Wiki ↗",
+          "url": "https://wiki.jewishbooks.org.il/mediawiki/index.php?search=%D7%90%D7%92%D7%9C%D7%99+%D7%98%D7%9C"
+        },
+        {
+          "provider": "hebrewbooks_search",
+          "label_he": "חפש בהיברובוקס (גוגל) ↗",
+          "label_en": "Search HebrewBooks ↗",
+          "url": "https://www.google.com/search?q=site%3Ahebrewbooks.org+%D7%90%D7%92%D7%9C%D7%99+%D7%98%D7%9C+%D7%90%D7%92%D7%9C%D7%99+%D7%98%D7%9C"
+        }
+      ],
+      "pipeline_origin": "legacy_migration",
+      "audit_id": "aud-cit-vayigash-5676-01-30",
+      "resolution_status": "open"
+    },
+    {
+      "unresolved_id": "unres-cit-vayigash-5680-01-13",
+      "citation_id": "cit-vayigash-5680-01-13",
+      "maamar_id": "vayigash-5680-01",
+      "section_id": "vayigash",
+      "section_title_he": "פרשת ויגש",
+      "year_he": "תר\"פ",
+      "maamar_header_he": "עומק הנסיון של האחים והתיקון של תשובה סגי בכיבוד אב",
+      "shard_path": "data/maamarim/vayigash/vayigash-5680-01.json",
+      "seg_index": 3,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayigash 10:3",
+      "source_anchor": {
+        "char_start": 154,
+        "char_end": 161,
+        "exact_text": "אגלי טל"
+      },
+      "surrounding_context_he": "ועוד י\"ל דהנה בזוה\"ק (ע\"ב.) דכל העוונות של האדם תלויין בתשובה חוץ מחטא הידוע הנקרא רע כמ\"ש ויהי ער בכור יהודה רע וכתיב לא יגורך רע בר בתשובה סגי, ובהקדמת אגלי טל בשם זרע קודש משום דתשובה הוא מלב כמ\"ש ולבבו יבין ע\"כ אי אפשר שיועיל לחטא שפגם במוח עכ\"ד, ויש להבין א\"כ למה יועיל בתשובה סגי, ויש לומר דפירוש תשובה סגי היינו שיכלול כל הרמ\"ח איברים שבאדם והשכל והמוח בכלל,...",
+      "display_ref_he": "אגלי טל (רבי אברהם בורנשטיין מסוכטשוב)",
+      "display_ref_en": "Eglei Tal",
+      "source_key": "אגלי טל (רבי אברהם בורנשטיין מסוכטשוב)",
+      "requested_refs": [
+        "External:אגלי טל (רבי אברהם בורנשטיין מסוכטשוב)"
+      ],
+      "work_title_he": "אגלי טל",
+      "locator_he": "רבי אברהם בורנשטיין מסוכטשוב",
+      "author_or_tradition_he": "רבי אברהם בורנשטיין מסוכטשוב (בעל ה\"אבני נזר\")",
+      "category": "acharonim_chassidus",
+      "citation_mode": "explicit_locus",
+      "usage_role": "proof_text",
+      "step_summary_he": "שאלת הקושי כיצד תשובה שבלב מועילה לפגם שבמוח",
+      "unavailability_reason": "locus_not_matched_in_available_text",
+      "unavailability_detail_he": "החיבור או חלקו נמצאו במאגרים שנבדקו, אך הלשון המצוטטת במאמר טרם הותאמה בוודאות מספקת לפסקה ספציפית.",
+      "unavailability_detail_en": "The work (or related passages) exists in checked repositories, but the exact phrasing quoted in this discourse could not yet be deterministically aligned to a single paragraph.",
+      "checked_providers": [
+        {
+          "provider": "wikisource_he",
+          "query": "אגלי טל",
+          "status": "no_confident_match",
+          "detail": "Wikisource pages checked: אגלי טל"
+        },
+        {
+          "provider": "jewishbooks",
+          "query": "אגלי טל",
+          "status": "not_found",
+          "detail": "No matching page on wiki.jewishbooks.org.il."
+        },
+        {
+          "provider": "dicta_library",
+          "query": "אגלי טל",
+          "status": "no_confident_match",
+          "detail": "Checked Dicta catalog (1205 books)."
+        },
+        {
+          "provider": "otzaria",
+          "query": "אגלי טל",
+          "status": "no_confident_match",
+          "detail": "Checked Otzaria catalog (11144 texts)."
+        }
+      ],
+      "candidate_leads": [],
+      "search_links": [
+        {
+          "provider": "sefaria_search",
+          "label_he": "חפש בספריא ↗",
+          "label_en": "Search on Sefaria ↗",
+          "url": "https://www.sefaria.org/search?q=%D7%90%D7%92%D7%9C%D7%99+%D7%98%D7%9C+%D7%90%D7%92%D7%9C%D7%99+%D7%98%D7%9C&tab=text&tvar=1&tsort=relevance&svar=1&ssort=relevance"
+        },
+        {
+          "provider": "wikisource_he_search",
+          "label_he": "חפש בוויקיטקסט ↗",
+          "label_en": "Search Hebrew Wikisource ↗",
+          "url": "https://he.wikisource.org/w/index.php?search=%D7%90%D7%92%D7%9C%D7%99+%D7%98%D7%9C&ns0=1"
+        },
+        {
+          "provider": "jewishbooks_search",
+          "label_he": "חפש באוצר הספרים היהודי ↗",
+          "label_en": "Search JewishBooks Wiki ↗",
+          "url": "https://wiki.jewishbooks.org.il/mediawiki/index.php?search=%D7%90%D7%92%D7%9C%D7%99+%D7%98%D7%9C"
+        },
+        {
+          "provider": "hebrewbooks_search",
+          "label_he": "חפש בהיברובוקס (גוגל) ↗",
+          "label_en": "Search HebrewBooks ↗",
+          "url": "https://www.google.com/search?q=site%3Ahebrewbooks.org+%D7%90%D7%92%D7%9C%D7%99+%D7%98%D7%9C+%D7%90%D7%92%D7%9C%D7%99+%D7%98%D7%9C"
+        }
+      ],
+      "pipeline_origin": "legacy_migration",
+      "audit_id": "aud-cit-vayigash-5680-01-13",
+      "resolution_status": "open"
+    },
+    {
+      "unresolved_id": "unres-cit-vayigash-5681-02-14",
+      "citation_id": "cit-vayigash-5681-02-14",
+      "maamar_id": "vayigash-5681-02",
+      "section_id": "vayigash",
+      "section_title_he": "פרשת ויגש",
+      "year_he": "תרפ\"א",
+      "maamar_header_he": "חורש וקוצר, גילוי והעלם בעבודת יהודה ויוסף",
+      "shard_path": "data/maamarim/vayigash/vayigash-5681-02.json",
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayigash 11:11",
+      "source_anchor": {
+        "char_start": 596,
+        "char_end": 603,
+        "exact_text": "אגלי טל"
+      },
+      "surrounding_context_he": "...לרכך את לב האבן והכניס מדה זו בכל ישראל להיות להם לב נשבר, והוא הבטחה לעתיד כמ\"ש והסירותי את לב האבן מבשרכם ונתתי לכם לב בשר עכ\"ד, והוספנו לפרש הא דקוצר זה יוסף עפ\"מ שהגיד בספרו אגלי טל דמלאכת קוצר ענינו להפרידו מן המחובר לקרקע שהוא כקרקע, וי\"ל שכך הוא ברוחניות ששכל האדם הוא גשמי ונצרך להפרידו מגשמית ולעשותו שכל נבדל, שענינו מבואר הרבה בספרי מהר\"ל זה נקרא קוצר,...",
+      "display_ref_he": "אגלי טל (רבי אברהם בורנשטיין מסוכטשוב)",
+      "display_ref_en": "Eglei Tal",
+      "source_key": "אגלי טל (רבי אברהם בורנשטיין מסוכטשוב)",
+      "requested_refs": [
+        "External:אגלי טל (רבי אברהם בורנשטיין מסוכטשוב)"
+      ],
+      "work_title_he": "אגלי טל",
+      "locator_he": "רבי אברהם בורנשטיין מסוכטשוב",
+      "author_or_tradition_he": "רבי אברהם בורנשטיין מסוכטשוב (בעל ה\"אבני נזר\")",
+      "category": "acharonim_chassidus",
+      "citation_mode": "explicit_locus",
+      "usage_role": "proof_text",
+      "step_summary_he": "תוספת המחבר שיוסף הקוצר הפריד והרים את השכל מגשמיות החומר",
+      "unavailability_reason": "locus_not_matched_in_available_text",
+      "unavailability_detail_he": "החיבור או חלקו נמצאו במאגרים שנבדקו, אך הלשון המצוטטת במאמר טרם הותאמה בוודאות מספקת לפסקה ספציפית.",
+      "unavailability_detail_en": "The work (or related passages) exists in checked repositories, but the exact phrasing quoted in this discourse could not yet be deterministically aligned to a single paragraph.",
+      "checked_providers": [
+        {
+          "provider": "wikisource_he",
+          "query": "אגלי טל",
+          "status": "no_confident_match",
+          "detail": "Wikisource pages checked: אגלי טל"
+        },
+        {
+          "provider": "jewishbooks",
+          "query": "אגלי טל",
+          "status": "not_found",
+          "detail": "No matching page on wiki.jewishbooks.org.il."
+        },
+        {
+          "provider": "dicta_library",
+          "query": "אגלי טל",
+          "status": "no_confident_match",
+          "detail": "Checked Dicta catalog (1205 books)."
+        },
+        {
+          "provider": "otzaria",
+          "query": "אגלי טל",
+          "status": "no_confident_match",
+          "detail": "Checked Otzaria catalog (11144 texts)."
+        }
+      ],
+      "candidate_leads": [],
+      "search_links": [
+        {
+          "provider": "sefaria_search",
+          "label_he": "חפש בספריא ↗",
+          "label_en": "Search on Sefaria ↗",
+          "url": "https://www.sefaria.org/search?q=%D7%90%D7%92%D7%9C%D7%99+%D7%98%D7%9C+%D7%90%D7%92%D7%9C%D7%99+%D7%98%D7%9C&tab=text&tvar=1&tsort=relevance&svar=1&ssort=relevance"
+        },
+        {
+          "provider": "wikisource_he_search",
+          "label_he": "חפש בוויקיטקסט ↗",
+          "label_en": "Search Hebrew Wikisource ↗",
+          "url": "https://he.wikisource.org/w/index.php?search=%D7%90%D7%92%D7%9C%D7%99+%D7%98%D7%9C&ns0=1"
+        },
+        {
+          "provider": "jewishbooks_search",
+          "label_he": "חפש באוצר הספרים היהודי ↗",
+          "label_en": "Search JewishBooks Wiki ↗",
+          "url": "https://wiki.jewishbooks.org.il/mediawiki/index.php?search=%D7%90%D7%92%D7%9C%D7%99+%D7%98%D7%9C"
+        },
+        {
+          "provider": "hebrewbooks_search",
+          "label_he": "חפש בהיברובוקס (גוגל) ↗",
+          "label_en": "Search HebrewBooks ↗",
+          "url": "https://www.google.com/search?q=site%3Ahebrewbooks.org+%D7%90%D7%92%D7%9C%D7%99+%D7%98%D7%9C+%D7%90%D7%92%D7%9C%D7%99+%D7%98%D7%9C"
+        }
+      ],
+      "pipeline_origin": "legacy_migration",
+      "audit_id": "aud-cit-vayigash-5681-02-14",
+      "resolution_status": "open"
     }
   ]
 }

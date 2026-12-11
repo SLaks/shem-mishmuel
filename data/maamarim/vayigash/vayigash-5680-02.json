@@ -1,0 +1,514 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "vayigash-5680-02",
+  "volume_id": "bereishis",
+  "section_id": "vayigash",
+  "sequence_in_year": 2,
+  "year": {
+    "hebrew": "תר\"פ",
+    "numeric": 5680,
+    "historical_era": "post_wwi_poland_otwock",
+    "era_label_he": "לאחר המלחמה – פולין ואוטבוצק (תרע\"ט–תרפ\"ו)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_vayigash",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תר\"פ"
+  },
+  "title": {
+    "header_he": "שליחות יהודה אל יוסף להכין כלי מקבל להשפעת הברכות לכלל",
+    "subtitle_he": "מבנין הכלים בתפילת משה ושמואל ועד תיקון ירידת יהודה",
+    "dibur_hamatchil_he": "ואת יהודה שלח לפניו אל יוסף וגו' נראה לפרש עפ\"מ"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Vayigash 10:5-6",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.10.5-6",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Vayigash 10",
+    "maamar_index_in_chapter": 2,
+    "chapter_maamar_count": 3
+  },
+  "mavo": {
+    "summary_he": "המאמר מבאר מדוע שלח יעקב את יהודה לפניו אל יוסף ככלי המקבל להמשכת השפע לכלל ישראל טרם פטירתו.",
+    "opening_anchor": {
+      "display_ref_he": "בראשית מ״ו:כ״ח",
+      "sefaria_ref": "Genesis 46:28",
+      "sefaria_url": "https://www.sefaria.org/Genesis_46.28",
+      "focus_quote_he": "ואת יהודה שלח לפניו אל יוסף וגו'"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "מדוע הקדים יעקב לשלוח את יהודה לפניו אל יוסף קודם שירד בעצמו למצרים?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          2
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "שפע עליון אינו יכול להימשך לעולם אלא כשמוכן כלי מקבל ראוי, ובהתקרבות יהודה המקבל אל יוסף המשפיע מתוקן הפגם ומתאחד הכלל.",
+      "intellectual_roots": [
+        "תורת סוכטשוב",
+        "פירוש ספורנו",
+        "תורת הזוהר"
+      ]
+    },
+    "avodah_takeaway_he": "להכין את הלב והמעשים להיות כלי נקי ומוכן לקבלת השפע, כדי שלא תלך ההשפעה לאיבוד."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayigash 10:5",
+      "discourse_role": "opening_quote",
+      "resolves_kushya_ids": [],
+      "source_raw": "ואת יהודה שלח לפניו אל יוסף וגו' נראה לפרש עפ\"מ שאמר ה' לירמי' (ירמיהו ט״ו:א׳) אם יעמוד משה ושמואל לפני אין נפשי אל העם הזה וגו' פירש\"י ששניהם נזקקו לבקש רחמים על ישראל ומתחילה החזירום למוטב וכו' אתה אינך יכול להשיבם אלי לכך אל תתפלל עליהם עכ\"ל, ובודאי הפירוש שידוע שהשפעה ממעלה אי אפשר בלתי כשיש מקבל מוכן, כי בלא\"ה ההשפעה הולכת לאיבוד ונאחזו בו החיצונים ח\"ו, ע\"כ אפי' משה ושמואל שנזקקו לבקש רחמים על ישראל הוצרכו להחזירום מקודם למוטב עד שיהיו כלים מוכנים לקבל את השפעת הרחמים:",
+      "source_nikud": "וְאֶת יְהוּדָה שָׁלַח לְפָנָיו אֶל יוֹסֵף וגו' נִרְאֶה לְפָרֵשׁ עפ\"מ שֶׁאָמַר ה' לְיִרְמְיָ' (יִרְמְיָהוּ ט״ו:א׳) אִם יַעֲמוֹד מֹשֶׁה וּשְׁמוּאֵל לְפָנַי אֵין נַפְשִׁי אֶל הָעָם הַזֶּה וגו' פירש\"י שֶׁשְּׁנֵיהֶם נִזְקְקוּ לְבַקֵּשׁ רַחֲמִים עַל יִשְׂרָאֵל וּמִתְּחִילָּה הֶחֱזִירוּם לַמּוּטָב וכו' אַתָּה אֵינְךָ יָכוֹל לַהֲשִׁיבָם אֵלַי לְכָךְ אַל תִּתְפַּלֵּל עֲלֵיהֶם עכ\"ל, וּבְוַדַּאי הַפֵּירוּשׁ שֶׁיָּדוּעַ שֶׁהַשְׁפָּעָה מִמַּעֲלָה אִי אֶפְשָׁר בִּלְתִּי כְּשֶׁיֵּשׁ מְקַבֵּל מוּכָן, כִּי בלא\"ה הַהַשְׁפָּעָה הוֹלֶכֶת לְאִיבּוּד וְנֶאֶחְזוּ בּוֹ הַחִיצוֹנִים ח\"ו, ע\"כ אֲפִי' מֹשֶׁה וּשְׁמוּאֵל שֶׁנִּזְקְקוּ לְבַקֵּשׁ רַחֲמִים עַל יִשְׂרָאֵל הוּצְרְכוּ לְהֶחְזִירוּם מִקּוֹדֶם לַמּוּטָב עַד שֶׁיִּהְיוּ כֵּלִים מוּכָנִים לְקַבֵּל אֶת הִשְׁפַּעְתָּ הָרַחֲמִים:",
+      "rashei_tevos": [
+        {
+          "char_start": 28,
+          "char_end": 32,
+          "abbr": "וגו'",
+          "expanded_he": "וגומר"
+        },
+        {
+          "char_start": 43,
+          "char_end": 47,
+          "abbr": "עפ\"מ",
+          "expanded_he": "על פי מה"
+        },
+        {
+          "char_start": 71,
+          "char_end": 74,
+          "abbr": "ט״ו",
+          "expanded_he": "חמשה עשר"
+        },
+        {
+          "char_start": 124,
+          "char_end": 128,
+          "abbr": "וגו'",
+          "expanded_he": "וגומר"
+        },
+        {
+          "char_start": 129,
+          "char_end": 135,
+          "abbr": "פירש\"י",
+          "expanded_he": "פירוש רש\"י (רבי שלמה יצחקי)"
+        },
+        {
+          "char_start": 191,
+          "char_end": 195,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        },
+        {
+          "char_start": 240,
+          "char_end": 244,
+          "abbr": "עכ\"ל",
+          "expanded_he": "עד כאן לשונו"
+        },
+        {
+          "char_start": 311,
+          "char_end": 316,
+          "abbr": "בלא\"ה",
+          "expanded_he": "בלאו הכי"
+        },
+        {
+          "char_start": 356,
+          "char_end": 359,
+          "abbr": "ח\"ו",
+          "expanded_he": "חס ושלום"
+        },
+        {
+          "char_start": 361,
+          "char_end": 364,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 365,
+          "char_end": 369,
+          "abbr": "אפי'",
+          "expanded_he": "אפילו"
+        }
+      ],
+      "step_he": "הצגת שליחת יהודה ויסוד הצורך בכלי מוכן לקבלת שפע הרחמים",
+      "glosses_he": [
+        {
+          "char_start": 347,
+          "char_end": 355,
+          "phrase_he": "החיצונים",
+          "gloss_he": "כוחות הטומאה והקליפות הנאחזים בשפע כשאין כלי קדושה מוכן"
+        }
+      ],
+      "typos": [
+        {
+          "char_start": 415,
+          "char_end": 423,
+          "original_he": "להחזירום",
+          "suggested_he": "להחזירם",
+          "kind": "missing_or_extra_letter",
+          "note_he": "אות וי״ו יתרה בתיבת להחזירם",
+          "detection_source": "hybrid_verified",
+          "suggested_nikud": "לְהַחֲזִירָם"
+        }
+      ]
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayigash 10:6",
+      "discourse_role": "tirutz",
+      "resolves_kushya_ids": [],
+      "source_raw": "והנה כתיב רב עוד יוסף בני חי אלכה ואראנו בטרם אמות, והפירוש עוד יוסף בני חי שהוא במדריגת צדיק חי עלמין, אשר על ידו נמשך השפעה לכל ישראל, ע\"כ אלכה ואראנו בטרם אמות כענין שכתוב במרע\"ה ויראהו ה' את כל הארץ, ובספורנו דמש\"ה ביקש אראה את הארץ הטובה היינו שיתן עיניו בה לטובה עכ\"ד, ונענה בתפילתו זה לראותה באופן זה שבראיית עיניו בה המשיך לה ברכות שמים מעל, וזה הי' קודם מותו שהי' בדרגין הגבוהין מאד, וכך אמר יעקב \"אראנו\" היינו שאמשיך השפעת ברכות עבור כל הכלל, \"בטרם אמות\" היינו בעת שאהי' בדרגין היותר גבוהין, ולפי דרכינו הנ\"ל לא יתכן להמשיך השפעה למטה אלא אם מוכן כלי המקבל השפעה, וזהו ששלח יהודה אל יוסף, היפוך מע\"י מכירת יוסף דכתיב וירד יהודה מאת אחיו, כי יוסף הוא המשפיע במדריגת צדיק חי עלמין, ויהודה המקבל עבור כל הכלל כולו, וכאשר נמכר יוסף נפסק ירידת השפע וירד יהודה מאת אחיו שהורידוהו מגדולתו, עתה נעשה להיפוך שיעקב מושך השפעה לכל הכלל, ע\"י יוסף שיוסף הוא האמצעי בין יעקב להשבטים, ויהודה יהי' כלי המקבל עומד על יד יוסף מוכן לקבל, וזהו להורות לפניו גושנה, שהוא מלשון הגשה, והוא הגשת וקירוב יעקב וכל הכלל כולו, וזהו שנרמז בלשון להתקין לו בית תלמוד שמשם תצא הוראה:",
+      "source_nikud": "וְהִנֵּה כְּתִיב רַב עוֹד יוֹסֵף בְּנִי חָי אֵלְכָה וְאֶרְאֶנּוּ בְּטֶרֶם אָמוּת, וְהַפֵּירוּשׁ עוֹד יוֹסֵף בְּנִי חָי שֶׁהוּא בְּמַדְרִיגַת צַדִּיק חַי עָלְמִין, אֲשֶׁר עַל יָדוֹ נִמְשָׁךְ הַשְׁפָּעָה לְכׇל יִשְׂרָאֵל, ע\"כ אֵלְכָה וְאֶרְאֶנּוּ בְּטֶרֶם אָמוּת כָּעִנְיָן שֶׁכָּתוּב במרע\"ה וַיַּרְאֵהוּ ה' אֶת כׇּל הָאָרֶץ, וּבִסְפוֹרְנוֹ דמש\"ה בִּיקֵּשׁ אֶרְאֶה אֶת הָאָרֶץ הַטּוֹבָה הַיְינוּ שֶׁיִּתֵּן עֵינָיו בָּהּ לְטוֹבָה עכ\"ד, וְנַעֲנָה בִּתְפִילָּתוֹ זֶה לִרְאוֹתָהּ בְּאוֹפֶן זֶה שֶׁבִּרְאִיַּית עֵינָיו בָּהּ הִמְשִׁיךְ לָהּ בִּרְכוֹת שָׁמַיִם מֵעַל, וְזֶה הָיָ' קוֹדֶם מוֹתוֹ שֶׁהָיָ' בַּדַּרְגִין הַגְּבוֹהִין מְאֹד, וְכָךְ אָמַר יַעֲקֹב \"אַרְאֶנּוּ\" הַיְינוּ שֶׁאַמְשִׁיךְ הִשְׁפַּעְתָּ בְּרָכוֹת עֲבוּר כׇּל הַכְּלָל, \"בְּטֶרֶם אָמוּת\" הַיְינוּ בְּעֵת שאהי' בְּדַרְגִין הַיּוֹתֵר גְּבוֹהִין, וּלְפִי דַּרְכֵּינוּ הנ\"ל לֹא יִתָּכֵן לְהַמְשִׁיךְ הַשְׁפָּעָה לְמַטָּה אֶלָּא אִם מוּכָן כְּלִי הַמְקַבֵּל הַשְׁפָּעָה, וְזֶהוּ שֶׁשָּׁלַח יְהוּדָה אֶל יוֹסֵף, הִיפּוּךְ מע\"י מְכִירַת יוֹסֵף דִּכְתִיב וַיֵּרֶד יְהוּדָה מֵאֵת אֶחָיו, כִּי יוֹסֵף הוּא הַמַּשְׁפִּיעַ בְּמַדְרִיגַת צַדִּיק חַי עָלְמִין, וִיהוּדָה הַמְקַבֵּל עֲבוּר כׇּל הַכְּלָל כּוּלּוֹ, וְכַאֲשֶׁר נִמְכַּר יוֹסֵף נִפְסַק יְרִידַת הַשֶּׁפַע וַיֵּרֶד יְהוּדָה מֵאֵת אֶחָיו שֶׁהוֹרִידוּהוּ מִגְּדוּלָּתוֹ, עַתָּה נַעֲשָׂה לְהִיפּוּךְ שֶׁיַּעֲקֹב מוֹשֵׁךְ הַשְׁפָּעָה לְכׇל הַכְּלָל, ע\"י יוֹסֵף שֶׁיּוֹסֵף הוּא הָאֶמְצָעִי בֵּין יַעֲקֹב לְהַשְּׁבָטִים, וִיהוּדָה יִהְיֶ' כְּלִי הַמְקַבֵּל עוֹמֵד עַל יַד יוֹסֵף מוּכָן לְקַבֵּל, וְזֶהוּ לְהוֹרוֹת לְפָנָיו גּוֹשְׁנָה, שֶׁהוּא מִלְּשׁוֹן הַגָּשָׁה, וְהוּא הַגָּשַׁת וְקֵירוּב יַעֲקֹב וְכׇל הַכְּלָל כּוּלּוֹ, וְזֶהוּ שֶׁנִּרְמַז בִּלְשׁוֹן לְהַתְקִין לוֹ בֵּית תַּלְמוּד שֶׁמִּשָּׁם תֵּצֵא הוֹרָאָה:",
+      "rashei_tevos": [
+        {
+          "char_start": 137,
+          "char_end": 140,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 175,
+          "char_end": 181,
+          "abbr": "במרע\"ה",
+          "expanded_he": "במשה רבינו עליו השלום"
+        },
+        {
+          "char_start": 213,
+          "char_end": 218,
+          "abbr": "דמש\"ה",
+          "expanded_he": "דמשום הכי"
+        },
+        {
+          "char_start": 269,
+          "char_end": 273,
+          "abbr": "עכ\"ד",
+          "expanded_he": "עד כאן דבריו"
+        },
+        {
+          "char_start": 514,
+          "char_end": 518,
+          "abbr": "הנ\"ל",
+          "expanded_he": "הנזכר לעיל"
+        },
+        {
+          "char_start": 605,
+          "char_end": 609,
+          "abbr": "מע\"י",
+          "expanded_he": "מעל ידי"
+        },
+        {
+          "char_start": 836,
+          "char_end": 839,
+          "abbr": "ע\"י",
+          "expanded_he": "על ידי"
+        }
+      ],
+      "step_he": "ביאור ראיית יעקב להמשכת הברכה ושליחת יהודה ככלי מקבל ליוסף",
+      "glosses_he": [
+        {
+          "char_start": 89,
+          "char_end": 102,
+          "phrase_he": "צדיק חי עלמין",
+          "gloss_he": "כינוי קבלי לצדיק המקשר וממשיך חיות ושפע לעולמות העליונים והתחתונים"
+        }
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-vayigash-5680-02-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 32,
+        "exact_text": "ואת יהודה שלח לפניו אל יוסף וגו'"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית מ״ו:כ״ח",
+      "sefaria_ref": "Genesis 46:28",
+      "sefaria_url": "https://www.sefaria.org/Genesis_46.28",
+      "canonical_excerpt_he": "וְאֶת־יְהוּדָ֞ה שָׁלַ֤ח לְפָנָיו֙ אֶל־יוֹסֵ֔ף לְהוֹרֹ֥ת לְפָנָ֖יו גֹּ֑שְׁנָה וַיָּבֹ֖אוּ אַ֥רְצָה גֹּֽשֶׁן׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vayigash-5680-02-01"
+      },
+      "quote_spans": [
+        [
+          0,
+          45
+        ]
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayigash-5680-02-04",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 71,
+        "char_end": 103,
+        "exact_text": "ט״ו:א׳) אם יעמוד משה ושמואל לפני"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ספורנו על שיר השירים ה׳:ו׳:ו׳",
+      "sefaria_ref": "Sforno on Song of Songs 5:6:6",
+      "sefaria_url": "https://www.sefaria.org/Sforno_on_Song_of_Songs_5.6.6",
+      "canonical_excerpt_he": "ולא ענני כאמרו אינני שומע אל רנתם וכאמרו אם יעמוד משה ושמואל לפני אין נפשי אל העם הזה:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayigash-5680-02-04"
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Sforno_on_Song_of_Songs_5.6.6",
+      "quote_spans": [
+        [
+          41,
+          65
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-vayigash-5680-02-02",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 82,
+        "char_end": 128,
+        "exact_text": "יעמוד משה ושמואל לפני אין נפשי אל העם הזה וגו'"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ירמיהו ט״ו:א׳",
+      "sefaria_ref": "Jeremiah 15:1",
+      "sefaria_url": "https://www.sefaria.org/Jeremiah_15.1",
+      "canonical_excerpt_he": "וַיֹּ֤אמֶר יְהֹוָה֙ אֵלַ֔י אִם־יַעֲמֹ֨ד מֹשֶׁ֤ה וּשְׁמוּאֵל֙ לְפָנַ֔י אֵ֥ין נַפְשִׁ֖י אֶל־הָעָ֣ם הַזֶּ֑ה שַׁלַּ֥ח מֵעַל־פָּנַ֖י וְיֵצֵֽאוּ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vayigash-5680-02-02"
+      },
+      "quote_spans": [
+        [
+          31,
+          104
+        ]
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayigash-5680-02-06",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 143,
+        "char_end": 176,
+        "exact_text": "נזקקו לבקש רחמים על ישראל ומתחילה"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י על ירמיהו ט״ו:א׳:א׳",
+      "sefaria_ref": "Rashi on Jeremiah 15:1:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Jeremiah_15.1.1",
+      "canonical_excerpt_he": "מֹשֶׁה וּשְׁמוּאֵל. שְׁנֵיהֶם נִזְקְקוּ לְבַקֵּשׁ רַחֲמִים עַל יִשְׂרָאֵל, וּמִתְּחִלָּה הֶחֱזִירוּם לְמוּטָב, וְאַחַר כָּךְ הִתְפַּלְלוּ עֲלֵיהֶם; וְלֹא עָלָה בְלִבָּם לְהָשִׁיב אַפִּי עַד שֶׁהֶחֱזִירוּם לְמוּטָב. מֹשֶׁה אָמַר: ״שִׂימוּ אִישׁ חַרְבּוֹ וְגוֹ׳״ (שמות לב:כז), ״וַיִּזֶר עַל פְּנֵי הַמַּיִם וְגוֹ׳״ (שמות ל",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-vayigash-5680-02-06"
+      },
+      "quote_spans": [
+        [
+          30,
+          88
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Jeremiah_15.1.1"
+    },
+    {
+      "citation_id": "cit-vayigash-5680-02-03",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 10,
+        "char_end": 50,
+        "exact_text": "רב עוד יוסף בני חי אלכה ואראנו בטרם אמות"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית מ״ה:כ״ח",
+      "sefaria_ref": "Genesis 45:28",
+      "sefaria_url": "https://www.sefaria.org/Genesis_45.28",
+      "canonical_excerpt_he": "וַיֹּ֙אמֶר֙ יִשְׂרָאֵ֔ל רַ֛ב עוֹד־יוֹסֵ֥ף בְּנִ֖י חָ֑י אֵֽלְכָ֥ה וְאֶרְאֶ֖נּוּ בְּטֶ֥רֶם אָמֽוּת׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vayigash-5680-02-03"
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayigash-5680-02-07",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 621,
+        "char_end": 655,
+        "exact_text": "דכתיב וירד יהודה מאת אחיו, כי יוסף"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ז:א׳–מ׳:כ״ג",
+      "sefaria_ref": "Genesis 37:1-40:23",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.1-40.23",
+      "canonical_excerpt_he": "וַיֵּ֣שֶׁב יַעֲקֹ֔ב בְּאֶ֖רֶץ מְגוּרֵ֣י אָבִ֑יו בְּאֶ֖רֶץ כְּנָֽעַן׃ אֵ֣לֶּה&thinsp;׀ תֹּלְד֣וֹת יַעֲקֹ֗ב יוֹסֵ֞ף בֶּן־שְׁבַֽע־עֶשְׂרֵ֤ה שָׁנָה֙ הָיָ֨ה רֹעֶ֤ה אֶת־אֶחָיו֙ בַּצֹּ֔אן וְה֣וּא נַ֗עַר אֶת־בְּנֵ֥י בִלְהָ֛ה וְאֶת־בְּנֵ֥י זִלְפָּ֖ה נְשֵׁ֣י אָבִ֑יו וַיָּבֵ֥א יוֹסֵ֛ף אֶת־דִּבָּתָ֥ם רָעָ֖ה אֶל־אֲבִיהֶֽם׃ וְיִשְׂר",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vayigash-5680-02-07"
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-vayigash-5680-02-01",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "ואת יהודה שלח לפניו אל יוסף וגו' נראה לפ",
+      "target_work": {
+        "sefer_he": "פרשת ויגש",
+        "author_he": "רבי שמואל בורנשטיין מסוכטשוב",
+        "intellectual_stream": "intra_shem_mishmuel",
+        "stream_label_he": "שם משמואל במקומות אחרים"
+      },
+      "display_ref_he": "שם משמואל, ויגש י׳:ה׳–ו׳",
+      "sefaria_ref": "Shem MiShmuel, Vayigash 10:5-6",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayigash_10.5-6",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "...עכ\"ל, ובודאי הפירוש שידוע שהשפעה ממעלה אי אפשר בלתי כשיש מקבל מוכן, כי בלא\"ה ההשפעה הולכת לאיבוד ונאחזו בו החיצונים ח\"ו, ע\"כ אפי' משה ושמואל שנזקקו לבקש רחמים על ישראל הוצרכו להחזירום מקודם למוטב עד שיהיו כלים מוכנים לקבל את השפעת הרחמים: והנה כתיב רב עוד יוסף בני חי אלכה ואראנו בטרם אמות, והפירוש עוד יוסף בני חי שהוא במדריגת צדיק חי עלמין, אשר על ידו נמשך השפעה לכל ישראל, ע\"כ אלכה ואראנו בטרם אמות כענין שכתוב במרע\"ה ויראהו ה' את כל הארץ, ובספורנו דמש\"ה ביקש אראה את הארץ הטובה היינו שיתן עיניו בה לטובה עכ\"ד, ונענה בתפילתו זה לראותה באופן זה שבראיית עיניו בה המשיך לה ברכות שמים מעל, וזה הי' קודם מותו שהי' בדרגין הגבוהין מאד, וכך אמר יעקב \"אראנו\" היינו שאמשיך השפעת ברכות עבור כל הכלל, \"בטרם אמות\" היינו בעת שאהי' בדרגין היותר גבוהין, ולפי דרכינו הנ\"ל לא יתכן להמשיך השפעה למטה אלא אם מוכן כלי המקבל השפעה, וזהו...",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "שפע מלמעלה אינו נמשך אלא כשיש כלי מקבל מוכן ומתוקן כפי שהכינו משה ושמואל.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5680-02-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "שפע מלמעלה אינו נמשך אלא כשיש כלי מקבל מוכן ומתוקן כפי שהכינו משה ושמואל."
+      },
+      "guiding_question_he": "השווה בין המקבילה בפרשתנו לבין מאמרנו בעניין הצורך בהכשרת המקבל קודם המשכת השפע מלמעלה",
+      "target_maamar_id": "vayigash-5680-02",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL01"
+    },
+    {
+      "parallel_id": "par-vayigash-5680-02-03",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "ואת יהודה שלח לפניו אל יוסף וגו' נראה לפ",
+      "target_work": {
+        "sefer_he": "עבודת ישראל",
+        "author_he": "המגיד מקוזניץ",
+        "intellectual_stream": "izhbitz_radzin_lublin",
+        "stream_label_he": "איזביצה, ראדזין ולובלין"
+      },
+      "display_ref_he": "עבודת ישראל, ספר בראשית, ויגש ד׳",
+      "sefaria_ref": "Avodat Yisrael, Sefer Bereshit, Vayigash 4",
+      "sefaria_url": "https://www.sefaria.org/Avodat_Yisrael%2C_Sefer_Bereshit%2C_Vayigash_4",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "ואת יהודה שלח לפניו אל יוסף להורות לפניו גושנה רומז דהנה כנ\"י כשהיא צריכה לדבק באלהים חיים ולהשיג דרכיו הוא שולחת את הצדיק הנקרא בשם יהודה ע\"ש שמלא פיו ברכות והודאות כמ\"ש הפעם אודה את ה' ותקרא את שמו יהודה. אל יוסף הוא צדיקו של עולם נקרא בשם יוסף להתחנן לפניו ולבקש שיורה ה' דרכי הישרה לעמו ישראל וזה להורות לפניו גושנה מלשון גישה איך לגשת לכבודו יתברך:",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "ביאור משלים על שליחות יהודה ככלי אל צדיק יסוד עולם",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5680-02-03",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "כנסת ישראל שולחת את יהודה אל יוסף צדיק עולם להורות דרך גישה אל השם."
+      },
+      "guiding_question_he": "כיצד מפרש בעל עבודת ישראל את השליחות של יהודה אל יוסף כקשר שבין הכנת הכלים והתודה לבין צדיק יסוד עולם?",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Avodat Yisrael; Konigsberg, c. 1860.",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001945066"
+    }
+  ],
+  "theme_memberships": []
+}

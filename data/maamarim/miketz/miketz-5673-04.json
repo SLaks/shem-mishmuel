@@ -756,7 +756,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "איוב י״ב:י״ד",
       "sefaria_ref": "Job 12:14",
       "sefaria_url": "https://www.sefaria.org/Job_12.14",
@@ -764,8 +764,13 @@
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "יַ֭הֲרוֹס וְלֹ֣א יִבָּנֶ֑ה",
+        "diyuk_span": [
+          5,
+          31
+        ]
       },
       "verification": {
         "status": "verified_exact",
@@ -806,7 +811,7 @@
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
+      "usage_role": "diyuk_wording",
       "display_ref_he": "בראשית רבה צ״א:א׳",
       "sefaria_ref": "Bereshit Rabbah 91:1",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_91.1",

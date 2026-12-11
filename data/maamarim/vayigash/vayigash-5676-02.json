@@ -1,0 +1,1421 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "vayigash-5676-02",
+  "volume_id": "bereishis",
+  "section_id": "vayigash",
+  "sequence_in_year": 2,
+  "year": {
+    "hebrew": "תרע\"ו",
+    "numeric": 5676,
+    "historical_era": "wwi_refugee_lodz",
+    "era_label_he": "שנות המלחמה והגלות ללודז׳ (תרע\"ה–תרע\"ח)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_vayigash",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תרע\"ו"
+  },
+  "title": {
+    "header_he": "סיבת הסתרת יוסף מאביו ודו משמעות שאלת העוד אבי חי",
+    "subtitle_he": "מן השתיקה שמאחורי רוח הקודש אל ההתוודעות המוכרחת",
+    "dibur_hamatchil_he": "ויאמר יוסף אל אחיו אני יוסף, העוד אבי חי ולא"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Vayigash 6:13-14",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.6.13-14",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Vayigash 6",
+    "maamar_index_in_chapter": 2,
+    "chapter_maamar_count": 3
+  },
+  "mavo": {
+    "summary_he": "המאמר מברר מדוע שאל יוסף בשנית העוד אבי חי, מדוע לא השיבו אחיו, ומדוע חילק את התוודעותו לשתי חלוקות.",
+    "opening_anchor": {
+      "display_ref_he": "בראשית מ״ה:ג׳",
+      "sefaria_ref": "Genesis 45:3",
+      "sefaria_url": "https://www.sefaria.org/Genesis_45.3",
+      "focus_quote_he": "יוסף אל אחיו אני יוסף, העוד אבי חי ולא יכלו אחיו"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "מדוע לא ענו האחים על שאלת יוסף העוד אבי חי גם אחר שנרגעה בהלתם ודיברו אתו?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          2
+        ]
+      },
+      {
+        "kushya_id": "k2",
+        "label_he": "קושיא ב׳",
+        "question_he": "מדוע חילק יוסף את התוודעותו לשתי חלוקות ולא אמר בראשונה אני יוסף אחיכם אשר מכרתם אותי מצרימה?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          2
+        ]
+      },
+      {
+        "kushya_id": "k3",
+        "label_he": "קושיא ג׳",
+        "question_he": "מדוע כפל יוסף לשאול העוד אבי חי אחר שכבר שאל על אביו בביאתם הקודמת והשיבו לו שעודנו חי?",
+        "raised_in_seg": 2,
+        "resolved_in_segs": [
+          2
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "הימנעות יוסף מלהודיע לאביו נבעה מן החשש לפעול נגד רצון השם המסתיר דבר מרוח הקודש, ושתיקת האחים הוכיחה שאין רוח הקודש שורה על יעקב.",
+      "intellectual_roots": [
+        "תורת סוכטשוב",
+        "רמב״ן על התורה"
+      ]
+    },
+    "avodah_takeaway_he": "לשקול בדקדוק קודם כל גילוי ומעשה אם הדבר תואם את הנהגת השם, ולהישאר בשב ואל תעשה כל עוד הדבר מוטל בספק."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayigash 6:13",
+      "discourse_role": "kushya",
+      "resolves_kushya_ids": [],
+      "source_raw": "ויאמר יוסף אל אחיו אני יוסף, העוד אבי חי ולא יכלו אחיו לענות אותו כי נבהלו מפניו, ויש לדקדק אחר ששב רוחם עליהם ודברו אתו למה לא ענהו על שאלתו העוד אבי חי, עוד יש לדקדק למה חלק את ההודעה לשתי חלוקות, בראשונה אני יוסף לבד ורק אח\"כ כשאמר גשו נא אלי ויגשו אמר אני יוסף אחיכם אשר מכרתם אותי מצרימה, ולמה לא אמר במאמרו הראשון אני יוסף אחיכם אשר מכרתם אותי מצרימה, והמפרשים אמרו שלא ישמעו שומעי הבכי ממכירתו, וזה דוחק גדול שהרי יצאו כל איש מלפניו, ומי הוא אשר ירהב עוז בנפשו להטות אזנו אחרי הדלת לשמוע את דברי המושל כי יחייב את ראשו למלך, מה גם אחר הקריאה הוציאו כל איש מעלי, שהוא כאומר שהנני נצרך לדבר בסוד, ועוד יגיד עליו ריעו תיבת אחיכם שלא הי' צריך להסתיר משומעי הבכי למה לא אמר בראשונה אני יוסף אחיכם:",
+      "source_nikud": "וַיֹּאמֶר יוֹסֵף אֶל אֶחָיו אֲנִי יוֹסֵף, הַעוֹד אָבִי חָי וְלֹא יָכְלוּ אֶחָיו לַעֲנוֹת אוֹתוֹ כִּי נִבְהֲלוּ מִפָּנָיו, וְיֵשׁ לְדַקְדֵּק אַחַר שֶׁשָּׁב רוּחָם עֲלֵיהֶם וְדִבְּרוּ אִתּוֹ לָמָּה לֹא עָנָהוּ עַל שְׁאֵלָתוֹ הַעוֹד אָבִי חַי, עוֹד יֵשׁ לְדַקְדֵּק לָמָּה חִלֵּק אֶת הַהוֹדָעָה לִשְׁתֵּי חֲלוּקוֹת, בָּרִאשׁוֹנָה אֲנִי יוֹסֵף לְבַד וְרַק אח\"כ כְּשֶׁאָמַר גְּשׁוּ נָא אֵלַי וַיִּגָּשׁוּ אָמַר אֲנִי יוֹסֵף אֲחִיכֶם אֲשֶׁר מְכַרְתֶּם אוֹתִי מִצְרָיְמָה, וְלָמָּה לֹא אָמַר בְּמַאֲמָרוֹ הָרִאשׁוֹן אֲנִי יוֹסֵף אֲחִיכֶם אֲשֶׁר מְכַרְתֶּם אוֹתִי מִצְרָיְמָה, וְהַמְפָרְשִׁים אָמְרוּ שֶׁלֹּא יִשְׁמְעוּ שׁוֹמְעֵי הַבְּכִי מִמְּכִירָתוֹ, וְזֶה דּוֹחַק גָּדוֹל שֶׁהֲרֵי יָצְאוּ כׇּל אִישׁ מִלְּפָנָיו, וּמִי הוּא אֲשֶׁר יִרְהַב עוֹז בְּנַפְשׁוֹ לְהַטּוֹת אׇזְנוֹ אַחֲרֵי הַדֶּלֶת לִשְׁמוֹעַ אֶת דִּבְרֵי הַמּוֹשֵׁל כִּי יְחַיֵּיב אֶת רֹאשׁוֹ לַמֶּלֶךְ, מַה גַּם אַחַר הַקְּרִיאָה הוֹצִיאוּ כׇּל אִישׁ מֵעָלַי, שֶׁהוּא כְּאוֹמֵר שֶׁהִנְנִי נִצְרָךְ לְדַבֵּר בְּסוֹד, וְעוֹד יַגִּיד עָלָיו רֵיעוֹ תֵּיבַת אֲחִיכֶם שֶׁלֹּא הָיָ' צָרִיךְ לְהַסְתִּיר מִשּׁוֹמְעֵי הַבְּכִי לָמָּה לֹא אָמַר בָּרִאשׁוֹנָה אֲנִי יוֹסֵף אֲחֵיכֶם:",
+      "rashei_tevos": [
+        {
+          "char_start": 224,
+          "char_end": 228,
+          "abbr": "אח\"כ",
+          "expanded_he": "אחר כך"
+        }
+      ],
+      "step_he": "הצגת הקושיות על שתיקת האחים וחלוקת ההתוודעות ודחיית תירוץ המפרשים"
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayigash 6:14",
+      "discourse_role": "tirutz",
+      "resolves_kushya_ids": [],
+      "source_raw": "ונראה דהנה יש להבין למה שאל העוד אבי חי הלא כבר שאל להם בבואם אביכם הזקן אשר אמרתם העודנו חי והם השיבו שלום לעבדך לאבינו עודנו חי, ומה זה שכפל לשאול, ואם לו אירע לו ח\"ו דבר ביני ביני מאין ידעו הם כי לא היו בנתים בביתם, אך נראה עפימ\"ש כבר בטעם שלא הודיע יוסף את אביו כל אורך זמן הזה כל כ\"ב שנה שלא יתכן לומר שלא הי' סיפוק בידו, ואמרנו הטעם כי חשב הלא יש ליעקב רוה\"ק אם חפץ ה' שידע מן הסתם הודיעו, ואם לא הודיעו, הקב\"ה אינו מגלה לו ואני אגלה לו, שמטעם זה עצמו יצחק לא גילה לו, אך עדיין הי' ליוסף לחשוב אולי הקב\"ה לא גילה לו משום דאין השכינה שורה מתוך עצבות ואבילות, אבל ע\"ז השיב אמריו אל לבו הלא יצחק חי והוא איננו אבל ובדאי רוה\"ק שורה עליו ויודע, ולמה לא גילה הוא ליעקב, אלא ודאי שיצחק ראה ביעקב זמנים שמסיר מעליו האבילות לשעתו כגון שבת, ומ\"מ גם אז הקב\"ה אינו מגלה ש\"מ דכך ניחא לי' לקב\"ה, וע\"כ יצחק אינו מגלה לו, ובכן אף אני אסור לי לעשות נגד רצון הקב\"ה אף במקום כיבוד אב, אך כאשר השיבו אז אל שאלתו ששאל אביכם הזקן אשר אמרתם העודנו חי ופירשו ז\"ל שהכוונה על יצחק והם השיבו שלום לעבדך אבינו עודנו חי זה יעקב ומכלל שיצחק מת, שבאמת בו בפרק מת יצחק, א\"כ שוב הי' מוטל בספק אם מותר לגלות לו או לא, דאם רוה\"ק שורה על יעקב אז אסור לגלות לו מטעם דאם הקב\"ה אינו מגלה לו ש\"מ דכך ניחא לי' לקב\"ה, אך אם אין רוה\"ק שורה עליו מפאת האבילות ואין ראי' ממה שהקב\"ה אינו מגלה לו שוב הוא מחויב לגלות לו מחמת כיבוד אב, וע\"כ הי' נידון בנפשו אם לגלות להם או לא וקיים בעצמו שב ואל תעשה עדיף, וע\"כ כתיב ולא יכול יוסף להתאפק מכלל דאם הי' יכול הי' עוד מתאפק, אף דכל רגע שהי' מעכב מלהתודע הי' גורם צער ליעקב שיושב על יד דרך מצפה וחרד על בנימין ורגע לשנה יחשב, מ\"מ הי' מתאפק מחמת ספק איסור לגלות ושב ואל תעשה עדיף, אך כאשר לא הי' עוד יכול להתאפק מפני צערן של אחיו והי' מוכרח לגלות להם היו דבריו מקוטעין ולא אמר רק אני יוסף ולא הזכיר לא אחיכם ולא אשר מכרתם אותי מצרימה אלא שאל העוד אבי חי, היינו אם רוה\"ק שורה עליו, שמחיים סתם כבר הודיעוהו, והשאלה הי' רק על רוה\"ק שזה נקרא חיות בהחלט וכמ\"ש אח\"כ ותחי רוח יעקב אביהם היינו ששרתה עליו רלה\"ק כפירש\"י, וזהו ששאל להם העוד אבי חי היינו אם רוה\"ק שורה עליו, והי' חושב בדעתו אם יאמרו שעודנו חי היינו שרוה\"ק שורה עליו אז ידע שאסור לו לגלות עצמו כנ\"ל, ואז לא יוסיף להתוודע להם אדרבה יאמר התנצלות שגם שמו יוסף ולא שהוא אחיהם, אך כאשר לא ענו אותו הי' השתיקה כהודאה שאין רוה\"ק שורה עליו, וידע שמחויב לגלות ע\"כ אז אמר להם אני יוסף אחיכם אשר מכרתם אותי מצרימה, שזהו הודעה גמורה כמ\"ש הרמב\"ן ששום איש בעולם לא ידע מהמכירה זולתם:",
+      "source_nikud": "וְנִרְאֶה דְּהִנֵּה יֵשׁ לְהָבִין לָמָּה שָׁאַל הַעוֹד אָבִי חַי הֲלֹא כְּבָר שָׁאַל לָהֶם בְּבוֹאָם אֲבִיכֶם הַזָּקֵן אֲשֶׁר אֲמַרְתֶּם הַעוֹדֶנּוּ חָי וְהֵם הֵשִׁיבוּ שָׁלוֹם לְעַבְדְּךָ לְאָבִינוּ עוֹדֶנּוּ חָי, וּמַה זֶה שֶׁכָּפַל לִשְׁאוֹל, וְאִם לוֹ אֵירַע לוֹ ח\"ו דָּבָר בֵּינֵי בֵּינֵי מֵאַיִן יָדְעוּ הֵם כִּי לֹא הָיוּ בֵּנְתַיִם בְּבֵיתָם, אַךְ נִרְאֶה עפימ\"ש כְּבָר בְּטַעַם שֶׁלֹּא הוֹדִיעַ יוֹסֵף אֶת אָבִיו כׇּל אוֹרֶךְ זְמַן הַזֶּה כׇּל כ\"ב שָׁנָה שֶׁלֹּא יִתָּכֵן לוֹמַר שֶׁלֹּא הָיָ' סִיפּוּק בְּיָדוֹ, וְאָמַרְנוּ הַטַּעַם כִּי חָשַׁב הֲלֹא יֵשׁ לְיַעֲקֹב רוה\"ק אִם חָפֵץ ה' שֶׁיָּדַע מִן הַסְּתָם הוֹדִיעוֹ, וְאִם לֹא הוֹדִיעוֹ, הקב\"ה אֵינוֹ מְגַלֶּה לוֹ וַאֲנִי אֲגַלֶּה לוֹ, שֶׁמִּטַּעַם זֶה עַצְמוֹ יִצְחָק לֹא גִּילָּה לוֹ, אַךְ עֲדַיִין הָיָ' לְיוֹסֵף לַחְשׁוֹב אוּלַי הקב\"ה לֹא גִּילָּה לוֹ מִשּׁוּם דְּאֵין הַשְּׁכִינָה שׁוֹרָה מִתּוֹךְ עֲצֵבוֹת וַאֲבֵילוּת, אֲבָל ע\"ז הֵשִׁיב אֲמָרָיו אֶל לִבּוֹ הֲלֹא יִצְחָק חַי וְהוּא אֵינֶנּוּ אָבֵל וּבִדְאִי רוה\"ק שׁוֹרָה עָלָיו וְיוֹדֵעַ, וְלָמָּה לֹא גִּילָּה הוּא לְיַעֲקֹב, אֶלָּא וַדַּאי שֶׁיִּצְחָק רָאָה בְּיַעֲקֹב זְמַנִּים שֶׁמֵּסִיר מֵעָלָיו הָאֲבֵילוּת לִשְׁעָתוֹ כְּגוֹן שַׁבָּת, ומ\"מ גַּם אָז הקב\"ה אֵינוֹ מְגַלֶּה ש\"מ דְּכָךְ נִיחָא לֵי' לקב\"ה, וע\"כ יִצְחָק אֵינוֹ מְגַלֶּה לוֹ, וּבְכֵן אַף אֲנִי אָסוּר לִי לַעֲשׂוֹת נֶגֶד רְצוֹן הקב\"ה אַף בִּמְקוֹם כִּיבּוּד אָב, אַךְ כַּאֲשֶׁר הֵשִׁיבוּ אָז אֶל שְׁאֵלָתוֹ שֶׁשָּׁאַל אֲבִיכֶם הַזָּקֵן אֲשֶׁר אֲמַרְתֶּם הַעוֹדֶנּוּ חָי וּפֵירְשׁוּ ז\"ל שֶׁהַכַּוָּונָה עַל יִצְחָק וְהֵם הֵשִׁיבוּ שָׁלוֹם לְעׇבְדְךָ אָבִינוּ עוֹדֶנּוּ חַי זֶה יַעֲקֹב וּמִכְּלַל שֶׁיִּצְחָק מֵת, שֶׁבֶּאֱמֶת בּוֹ בְּפֶרֶק מֵת יִצְחָק, א\"כ שׁוּב הָיָ' מוּטָּל בְּסָפֵק אִם מוּתָּר לְגַלּוֹת לוֹ אוֹ לֹא, דְּאִם רוה\"ק שׁוֹרָה עַל יַעֲקֹב אָז אָסוּר לְגַלּוֹת לוֹ מִטַּעַם דְּאִם הקב\"ה אֵינוֹ מְגַלֶּה לוֹ ש\"מ דְּכָךְ נִיחָא לֵי' לקב\"ה, אַךְ אִם אֵין רוה\"ק שׁוֹרָה עָלָיו מִפְּאַת הָאֲבֵילוּת וְאֵין רְאָיָ' מִמַּה שהקב\"ה אֵינוֹ מְגַלֶּה לוֹ שׁוּב הוּא מְחוּיָּב לְגַלּוֹת לוֹ מֵחֲמַת כִּיבּוּד אָב, וע\"כ הָיָ' נִידּוֹן בְּנַפְשׁוֹ אִם לְגַלּוֹת לָהֶם אוֹ לֹא וְקִיֵּים בְּעַצְמוֹ שֵׁב וְאַל תַּעֲשֶׂה עָדִיף, וע\"כ כְּתִיב וְלֹא יָכוֹל יוֹסֵף לְהִתְאַפֵּק מִכְּלָל דְּאִם הָיָ' יָכוֹל הָיָ' עוֹד מִתְאַפֵּק, אַף דְּכׇל רֶגַע שֶׁהָיָ' מְעַכֵּב מִלְּהִתְוַדֵּעַ הָיָ' גּוֹרֵם צַעַר לְיַעֲקֹב שֶׁיּוֹשֵׁב עַל יַד דֶּרֶךְ מְצַפֶּה וְחָרֵד עַל בִּנְיָמִין וְרֶגַע לְשָׁנָה יֵחָשֵׁב, מ\"מ הָיָ' מִתְאַפֵּק מֵחֲמַת סְפֵק אִיסּוּר לְגַלּוֹת וְשֵׁב וְאַל תַּעֲשֶׂה עָדִיף, אַךְ כַּאֲשֶׁר לֹא הָיָ' עוֹד יָכוֹל לְהִתְאַפֵּק מִפְּנֵי צַעֲרָן שֶׁל אֶחָיו וְהָיָ' מוּכְרָח לְגַלּוֹת לָהֶם הָיוּ דְּבָרָיו מְקוּטָּעִין וְלֹא אָמַר רַק אֲנִי יוֹסֵף וְלֹא הִזְכִּיר לֹא אֲחִיכֶם וְלֹא אֲשֶׁר מְכַרְתֶּם אוֹתִי מִצְרָיְמָה אֶלָּא שָׁאַל הַעוֹד אָבִי חַי, הַיְינוּ אִם רוה\"ק שׁוֹרָה עָלָיו, שֶׁמֵּחַיִּים סְתָם כְּבָר הוֹדִיעוּהוּ, וְהַשְּׁאֵלָה הָיָ' רַק עַל רוה\"ק שֶׁזֶּה נִקְרָא חִיּוּת בְּהֶחְלֵט וכמ\"ש אח\"כ וַתְּחִי רוּחַ יַעֲקֹב אֲבִיהֶם הַיְינוּ שֶׁשָּׁרְתָה עָלָיו רלה\"ק כפירש\"י, וְזֶהוּ שֶׁשָּׁאַל לָהֶם הַעוֹד אָבִי חַי הַיְינוּ אִם רוה\"ק שׁוֹרָה עָלָיו, וְהָיָ' חוֹשֵׁב בְּדַעְתּוֹ אִם יֹאמְרוּ שֶׁעוֹדֶנּוּ חַי הַיְינוּ שרוה\"ק שׁוֹרָה עָלָיו אָז יָדַע שֶׁאָסוּר לוֹ לְגַלּוֹת עַצְמוֹ כנ\"ל, וְאָז לֹא יוֹסִיף לְהִתְוַודֵּעַ לָהֶם אַדְּרַבָּה יֹאמַר הִתְנַצְּלוּת שֶׁגַּם שְׁמוֹ יוֹסֵף וְלֹא שֶׁהוּא אֲחֵיהֶם, אַךְ כַּאֲשֶׁר לֹא עָנוּ אוֹתוֹ הָיָ' הַשְּׁתִיקָה כְּהוֹדָאָה שֶׁאֵין רוה\"ק שׁוֹרָה עָלָיו, וְיָדַע שֶׁמְּחוּיָּב לְגַלּוֹת ע\"כ אָז אָמַר לָהֶם אֲנִי יוֹסֵף אֲחִיכֶם אֲשֶׁר מְכַרְתֶּם אוֹתִי מִצְרָיְמָה, שֶׁזֶּהוּ הוֹדָעָה גְּמוּרָה כמ\"ש הרמב\"ן שֶׁשּׁוּם אִישׁ בָּעוֹלָם לֹא יָדַע מֵהַמְּכִירָה זוּלָתָם:",
+      "rashei_tevos": [
+        {
+          "char_start": 165,
+          "char_end": 168,
+          "abbr": "ח\"ו",
+          "expanded_he": "חס ושלום"
+        },
+        {
+          "char_start": 227,
+          "char_end": 233,
+          "abbr": "עפימ\"ש",
+          "expanded_he": "על פי מה שכתוב"
+        },
+        {
+          "char_start": 285,
+          "char_end": 288,
+          "abbr": "כ\"ב",
+          "expanded_he": "עשרים ושנים"
+        },
+        {
+          "char_start": 359,
+          "char_end": 364,
+          "abbr": "רוה\"ק",
+          "expanded_he": "רוח הקודש"
+        },
+        {
+          "char_start": 411,
+          "char_end": 416,
+          "abbr": "הקב\"ה",
+          "expanded_he": "הקדוש ברוך הוא"
+        },
+        {
+          "char_start": 505,
+          "char_end": 510,
+          "abbr": "הקב\"ה",
+          "expanded_he": "הקדוש ברוך הוא"
+        },
+        {
+          "char_start": 568,
+          "char_end": 571,
+          "abbr": "ע\"ז",
+          "expanded_he": "על זה"
+        },
+        {
+          "char_start": 623,
+          "char_end": 628,
+          "abbr": "רוה\"ק",
+          "expanded_he": "רוח הקודש"
+        },
+        {
+          "char_start": 737,
+          "char_end": 741,
+          "abbr": "ומ\"מ",
+          "expanded_he": "ומכל מקום"
+        },
+        {
+          "char_start": 748,
+          "char_end": 753,
+          "abbr": "הקב\"ה",
+          "expanded_he": "הקדוש ברוך הוא"
+        },
+        {
+          "char_start": 764,
+          "char_end": 767,
+          "abbr": "ש\"מ",
+          "expanded_he": "שמע מינה"
+        },
+        {
+          "char_start": 781,
+          "char_end": 786,
+          "abbr": "לקב\"ה",
+          "expanded_he": "להקדוש ברוך הוא"
+        },
+        {
+          "char_start": 788,
+          "char_end": 792,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 847,
+          "char_end": 852,
+          "abbr": "הקב\"ה",
+          "expanded_he": "הקדוש ברוך הוא"
+        },
+        {
+          "char_start": 941,
+          "char_end": 944,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 1044,
+          "char_end": 1047,
+          "abbr": "א\"כ",
+          "expanded_he": "אם כן"
+        },
+        {
+          "char_start": 1094,
+          "char_end": 1099,
+          "abbr": "רוה\"ק",
+          "expanded_he": "רוח הקודש"
+        },
+        {
+          "char_start": 1139,
+          "char_end": 1144,
+          "abbr": "הקב\"ה",
+          "expanded_he": "הקדוש ברוך הוא"
+        },
+        {
+          "char_start": 1158,
+          "char_end": 1161,
+          "abbr": "ש\"מ",
+          "expanded_he": "שמע מינה"
+        },
+        {
+          "char_start": 1175,
+          "char_end": 1180,
+          "abbr": "לקב\"ה",
+          "expanded_he": "להקדוש ברוך הוא"
+        },
+        {
+          "char_start": 1192,
+          "char_end": 1197,
+          "abbr": "רוה\"ק",
+          "expanded_he": "רוח הקודש"
+        },
+        {
+          "char_start": 1235,
+          "char_end": 1241,
+          "abbr": "שהקב\"ה",
+          "expanded_he": "שהקדוש ברוך הוא"
+        },
+        {
+          "char_start": 1293,
+          "char_end": 1297,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 1363,
+          "char_end": 1367,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 1527,
+          "char_end": 1530,
+          "abbr": "מ\"מ",
+          "expanded_he": "מכל מקום"
+        },
+        {
+          "char_start": 1764,
+          "char_end": 1769,
+          "abbr": "רוה\"ק",
+          "expanded_he": "רוח הקודש"
+        },
+        {
+          "char_start": 1823,
+          "char_end": 1828,
+          "abbr": "רוה\"ק",
+          "expanded_he": "רוח הקודש"
+        },
+        {
+          "char_start": 1849,
+          "char_end": 1854,
+          "abbr": "וכמ\"ש",
+          "expanded_he": "וכמו שכתוב"
+        },
+        {
+          "char_start": 1855,
+          "char_end": 1859,
+          "abbr": "אח\"כ",
+          "expanded_he": "אחר כך"
+        },
+        {
+          "char_start": 1897,
+          "char_end": 1902,
+          "abbr": "רלה\"ק",
+          "expanded_he": "רוח הקודש (דפוס: רלה\"ק)"
+        },
+        {
+          "char_start": 1903,
+          "char_end": 1910,
+          "abbr": "כפירש\"י",
+          "expanded_he": "כפירוש רש\"י (רבי שלמה יצחקי)"
+        },
+        {
+          "char_start": 1947,
+          "char_end": 1952,
+          "abbr": "רוה\"ק",
+          "expanded_he": "רוח הקודש"
+        },
+        {
+          "char_start": 2005,
+          "char_end": 2011,
+          "abbr": "שרוה\"ק",
+          "expanded_he": "שרוח הקודש"
+        },
+        {
+          "char_start": 2049,
+          "char_end": 2053,
+          "abbr": "כנ\"ל",
+          "expanded_he": "כמו שנתבאר לעיל"
+        },
+        {
+          "char_start": 2171,
+          "char_end": 2176,
+          "abbr": "רוה\"ק",
+          "expanded_he": "רוח הקודש"
+        },
+        {
+          "char_start": 2206,
+          "char_end": 2209,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 2276,
+          "char_end": 2280,
+          "abbr": "כמ\"ש",
+          "expanded_he": "כמו שכתב"
+        },
+        {
+          "char_start": 2281,
+          "char_end": 2287,
+          "abbr": "הרמב\"ן",
+          "expanded_he": "הרמב\"ן (רבי משה בן נחמן)"
+        }
+      ],
+      "step_he": "יישוב הכפילות והחלוקה מחמת הספק בהשראת רוח הקודש על יעקב",
+      "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 219,
+            "step_he": "תמיהה על כפילת שאלת יוסף אם עדיין אביו חי"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 219,
+            "raw_end": 475,
+            "step_he": "טעם הסתרת יוסף מאביו מפני שלא גילה לו השם ברוח הקודש"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 475,
+            "raw_end": 872,
+            "step_he": "הוכחת יוסף משתיקת יצחק שגם בזמני הפסקת האבילות רצון השם להסתיר"
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 872,
+            "raw_end": 1182,
+            "step_he": "התחדשות הספק לאחר מיתת יצחק אם אי הגילוי הוא מרצון השם או מהאבילות"
+          },
+          {
+            "sub_index": 5,
+            "raw_start": 1182,
+            "raw_end": 1581,
+            "step_he": "הנהגת יוסף בשב ואל תעשה עדיף למרות צער אביו המצפה לבנימין"
+          },
+          {
+            "sub_index": 6,
+            "raw_start": 1581,
+            "raw_end": 2128,
+            "step_he": "כוונת השאלה העוד אבי חי לבחון אם רוח הקודש שורה על יעקב"
+          },
+          {
+            "sub_index": 7,
+            "raw_start": 2128,
+            "raw_end": 2324,
+            "step_he": "התוודעות יוסף הגמורה מיד כשנשארה שתיקת האחים כהודאה שאין רוח הקודש שורה"
+          }
+        ]
+      },
+      "typos": [
+        {
+          "char_start": 617,
+          "char_end": 622,
+          "original_he": "ובדאי",
+          "suggested_he": "ובודאי",
+          "kind": "missing_or_extra_letter",
+          "note_he": "חסרון אות וי״ו בתיבת ובודאי",
+          "detection_source": "sefaria_berel",
+          "suggested_nikud": "וּבְוַדַּאי"
+        }
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-vayigash-5676-02-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 6,
+        "char_end": 54,
+        "exact_text": "יוסף אל אחיו אני יוסף, העוד אבי חי ולא יכלו אחיו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "diyuk_wording",
+      "display_ref_he": "בראשית מ״ה:ג׳",
+      "sefaria_ref": "Genesis 45:3",
+      "sefaria_url": "https://www.sefaria.org/Genesis_45.3",
+      "canonical_excerpt_he": "וַיֹּ֨אמֶר יוֹסֵ֤ף אֶל־אֶחָיו֙ אֲנִ֣י יוֹסֵ֔ף הַע֥וֹד אָבִ֖י חָ֑י וְלֹֽא־יָכְל֤וּ אֶחָיו֙ לַעֲנ֣וֹת אֹת֔וֹ כִּ֥י נִבְהֲל֖וּ מִפָּנָֽיו׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "אֲנִ֣י יוֹסֵ֔ף הַע֥וֹד אָבִ֖י",
+        "diyuk_span": [
+          31,
+          60
+        ]
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vayigash-5676-02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7056,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 1.0,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.3,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
+      },
+      "quote_spans": [
+        [
+          11,
+          89
+        ]
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayigash-5676-02-02",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 38,
+        "char_end": 65,
+        "exact_text": "חי ולא יכלו אחיו לענות אותו"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "diyuk_wording",
+      "display_ref_he": "רבנו בחיי, בראשית מ״ה:ג׳:א׳–ב׳",
+      "sefaria_ref": "Rabbeinu Bahya, Bereshit 45:3:1-2",
+      "sefaria_url": "https://www.sefaria.org/Rabbeinu_Bahya,_Bereshit_45.3.1-2",
+      "canonical_excerpt_he": "הַעוֹד אָבִי חָי. תְּחִלַּת דִּבּוּרוֹ שָׁאַל לָהֶם עַל אָבִיו ״הַעוֹד אָבִי חָי״. וְלֹא יָכְלוּ אֶחָיו לַעֲנוֹת אֹתוֹ כִּי נִבְהֲלוּ מִפָּנָיו. לְבָשָׁם חֲרָדָה וְאִשְׁתְּקַל מִלּוּלָם, מִפְּנֵי שֶׁמְּכָרוּ אוֹתוֹ לְעֶבֶד וְהָיוּ רוֹאִים אוֹתוֹ כְּמוֹ מֶלֶךְ. וְעוֹד נִבְהֲלוּ, כִּי יָרְאוּ לְנַפְשָׁם שֶׁמָּא יִגְמְלֵם",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "חָי״. וְלֹא יָכְלוּ אֶחָיו",
+        "diyuk_span": [
+          77,
+          103
+        ]
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vayigash-5676-02-02",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.838,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.9091,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.65,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
+      },
+      "quote_spans": [
+        [
+          77,
+          118
+        ]
+      ],
+      "source_license": "CC0",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/"
+    },
+    {
+      "citation_id": "cit-vayigash-5676-02-03",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 45,
+        "char_end": 74,
+        "exact_text": "יכלו אחיו לענות אותו כי נבהלו"
+      },
+      "category": "mishnah_tosefta",
+      "citation_mode": "direct_quote",
+      "usage_role": "diyuk_wording",
+      "display_ref_he": "מגן אבות ג׳:א׳:ה׳",
+      "sefaria_ref": "Magen Avot on Avot 3:1:5",
+      "sefaria_url": "https://www.sefaria.org/Magen_Avot_on_Avot_3.1.5",
+      "canonical_excerpt_he": "ולפני מי אתה עתיד ליתן את החשבון. כשיסתכל האדם שעתיד ליתן את הדין מכל מעשיו יזהר קודם עשייה שלא יכשל בעבירה ואפילו מי שהוא עומד לפני מלך בשר ודם הוא מתיירא מהדין כל שכן מי שעתיד לעמוד לפני האל ית' וכמו שאמרו בראשון מחגיגה ר' אליעזר כי מטא להאי קרא בכי ולא יכלו אחיו לענות אותו כי נבהלו מפניו ומה תוכחה של בשר ודם כך תוכח",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "יכלו אחיו לענות אותו",
+        "diyuk_span": [
+          256,
+          276
+        ]
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayigash-5676-02-03",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5428,
+          "weakest_dimension": "chronological_plausibility",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.3,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.3,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.12
+          },
+          "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
+            "TRUNCATED_QUOTE_EDGE",
+            "UNATTRIBUTED_LATE_CONCURRENCY"
+          ],
+          "recommended_action": "re_retrieve_classical_or_prune"
+        }
+      },
+      "quote_spans": [
+        [
+          256,
+          285
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Magen_Avot_on_Avot_3.1.5"
+    },
+    {
+      "citation_id": "cit-vayigash-5676-02-04",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 55,
+        "char_end": 85,
+        "exact_text": "לענות אותו כי נבהלו מפניו, ויש"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "diyuk_wording",
+      "display_ref_he": "בית הלוי על התורה ו׳",
+      "sefaria_ref": "Beit HaLevi on Torah, Vayigash 6",
+      "sefaria_url": "https://www.sefaria.org/Beit_HaLevi_on_Torah,_Vayigash_6",
+      "canonical_excerpt_he": "במדרש רבה איתא על פסוק זה אמר אבא כהן ברדלא אוי לנו מיום הדין אוי לנו מיום התוכחה יוסף קטנן של שבטים לא יכלו אחיו לענות אותו כי נבהלו מפניו לכשיבא הקב\"ה ויוכיח לכל אחד לפי מה שהוא שנאמר אוכיחך ואערכה לעיניך על אחת כמה וכמה. וכבר דברו רבים לבאר זה המדרש וכוונתו, גם יש להבין מה תוכחה שהיה כאן להשבטים. רק נבהלו מההודעה הפ",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "לענות אותו כי נבהלו",
+        "diyuk_span": [
+          114,
+          133
+        ]
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vayigash-5676-02-04",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5341,
+          "weakest_dimension": "chronological_plausibility",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.815,
+            "relevance": 1.0,
+            "topic_alignment": 0.8757,
+            "surrounding_context": 0.3,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.65,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.12
+          },
+          "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
+            "TRUNCATED_QUOTE_EDGE",
+            "UNATTRIBUTED_LATE_CONCURRENCY"
+          ],
+          "recommended_action": "re_retrieve_classical_or_prune"
+        }
+      },
+      "quote_spans": [
+        [
+          114,
+          139
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Beit_HaLevi_on_Torah,_Vayigash_6"
+    },
+    {
+      "citation_id": "cit-vayigash-5676-02-05",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 235,
+        "char_end": 280,
+        "exact_text": "גשו נא אלי ויגשו אמר אני יוסף אחיכם אשר מכרתם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית מ״ה:ד׳–ה׳",
+      "sefaria_ref": "Genesis 45:4-5",
+      "sefaria_url": "https://www.sefaria.org/Genesis_45.4-5",
+      "canonical_excerpt_he": "וַיֹּ֨אמֶר יוֹסֵ֧ף אֶל־אֶחָ֛יו גְּשׁוּ־נָ֥א אֵלַ֖י וַיִּגָּ֑שׁוּ וַיֹּ֗אמֶר אֲנִי֙ יוֹסֵ֣ף אֲחִיכֶ֔ם אֲשֶׁר־מְכַרְתֶּ֥ם אֹתִ֖י מִצְרָֽיְמָה׃ וְעַתָּ֣ה&thinsp;׀ אַל־תֵּעָ֣צְב֗וּ וְאַל־יִ֙חַר֙ בְּעֵ֣ינֵיכֶ֔ם כִּֽי־מְכַרְתֶּ֥ם אֹתִ֖י הֵ֑נָּה כִּ֣י לְמִֽחְיָ֔ה שְׁלָחַ֥נִי אֱלֹהִ֖ים לִפְנֵיכֶֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayigash-5676-02-05",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6875,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.95,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.3,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
+      },
+      "quote_spans": [
+        [
+          31,
+          119
+        ]
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayigash-5676-02-06",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 260,
+        "char_end": 292,
+        "exact_text": "יוסף אחיכם אשר מכרתם אותי מצרימה"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "עקידת יצחק ל׳:א׳:י״ב",
+      "sefaria_ref": "Akeidat Yitzchak 30:1:12",
+      "sefaria_url": "https://www.sefaria.org/Akeidat_Yitzchak_30.1.12",
+      "canonical_excerpt_he": "ואחר שזכר נופת טענותיו אשר מב' הצדדים וחשב אם אולי לא יכנסו באזניו. בא אל עוצם הטענה השלישית אשר מצד המשפט אשר היא חזקה מאד ואמר כי אחר שנגזר עליו עונש העבדות שהוא שווי ממון ואינו מהמשפטים הגופיים אשר לא יסבלו הפשרה וחלוף הסובלים הוא ראוי ומחוייב שיקובל בו כפר ופדיון כ\"ש כשיהיה הכפר והתמורה לתועלת האדון והנאתו ולזה אמר",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayigash-5676-02-06",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7981,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 1.0,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.53,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Akeidat Yitzchak, Pressburg 1849",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH002034858"
+    },
+    {
+      "citation_id": "cit-vayigash-5676-02-07",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 302,
+        "char_end": 334,
+        "exact_text": "אמר במאמרו הראשון אני יוסף אחיכם"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "עץ יוסף על בראשית רבה צ״ג:ח׳:י״ד",
+      "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:8:14",
+      "sefaria_url": "https://www.sefaria.org/Etz_Yosef_on_Bereishit_Rabbah_93.8.14",
+      "canonical_excerpt_he": "אני יוסף אחיכם ל\"ג אחיכם כי במאמרו הראשון לא אמר אלא אני יוסף (יפ\"ת):",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vayigash-5676-02-07",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6338,
+          "weakest_dimension": "chronological_plausibility",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.12
+          },
+          "action_flags": [
+            "UNATTRIBUTED_LATE_CONCURRENCY"
+          ],
+          "recommended_action": "re_retrieve_classical_or_prune"
+        }
+      },
+      "quote_spans": [
+        [
+          0,
+          14
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Midrash Rabbah with Etz Yosef, Warsaw, 1867",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001987082&context=L&vid=NLI&search_scope=Local&tab=default_tab&lang=iw_IL"
+    },
+    {
+      "citation_id": "cit-vayigash-5676-02-08",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 313,
+        "char_end": 344,
+        "exact_text": "הראשון אני יוסף אחיכם אשר מכרתם"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "מלבי\"ם על בראשית מ״ה:ד׳:א׳",
+      "sefaria_ref": "Malbim on Genesis 45:4:1",
+      "sefaria_url": "https://www.sefaria.org/Malbim_on_Genesis_45.4.1",
+      "canonical_excerpt_he": "ויאמר אני יוסף אחיכם. יוסף חשב שלא ענו אותו מפני א' מג' טעמים, והוא, או שאין מאמינים לו שהוא יוסף, או שעדיין הם שונאים אותו ומתחרטים על שמכרו אותו באופן שיעלה לגדולה, או שמתחרטים ומתעצבים על מעשה רע שעשו למכור את אחיהם, על כן לעומת הצד הראשון אמר להם סימן אני יוסף אחיכם אשר מכרתם אותי מצרימה:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vayigash-5676-02-08",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.603,
+          "weakest_dimension": "chronological_plausibility",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.9125,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.65,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.12
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE",
+            "UNATTRIBUTED_LATE_CONCURRENCY"
+          ],
+          "recommended_action": "re_retrieve_classical_or_prune"
+        }
+      },
+      "quote_spans": [
+        [
+          256,
+          280
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Malbim_on_Genesis_45.4.1"
+    },
+    {
+      "citation_id": "cit-vag-vayigash-5676-02-01-019",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 358,
+        "char_end": 400,
+        "exact_text": "והמפרשים אמרו שלא ישמעו שומעי הבכי ממכירתו"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "ספורנו על בראשית מ״ה:ד׳:א׳",
+      "sefaria_ref": "Sforno on Genesis 45:4:1",
+      "sefaria_url": "https://www.sefaria.org/Sforno_on_Genesis_45.4.1",
+      "canonical_excerpt_he": "גשו נא אלי. שלא ישמעו שומעי הבכי את מכירתו:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "attribution_note_he": "דברי הספורנו על אתר מפרשים במדויק שיוסף קרב אותם שלא ישמעו שומעי הבכי את מכירתו.",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vag-vayigash-5676-02-01-019",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8936,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.8565,
+            "relevance": 0.9,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_url": "https://www.sefaria.org/Sforno_on_Genesis_45.4.1",
+      "motif_id": "motif-malbim-on-genesis-shla-yshmav-859ef5",
+      "source_license": "CC0",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/"
+    },
+    {
+      "citation_id": "cit-vayigash-5676-02-09",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 512,
+        "char_end": 537,
+        "exact_text": "יחייב את ראשו למלך, מה גם"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "חבצלת השרון על דניאל ב׳:י״ד:ב׳",
+      "sefaria_ref": "Chavatzelet HaSharon on Daniel 2:14:2",
+      "sefaria_url": "https://www.sefaria.org/Chavatzelet_HaSharon_on_Daniel_2.14.2",
+      "canonical_excerpt_he": "אכן הנה נא הקדמנו כי לא מהמלך היתה שומה להמית את דניאל וחבריו אך יד העם ושוטרי המלך אשר החלו להמית בחכמיהם היתה במעל ההוא וגם דניאל יודע כן אך חכמתו עמדה לו ויתנכל להשמט מתחת יד שוטרי המלך אשר תחת ממשלת אריוך שליטא די מלכא כי על פיו יצאו ועל פיו יבואו ויעמוד לפניו לדבר אליו כי הוא ישמע אל דבריו מה שלא יעשו גם המה והוא ",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vayigash-5676-02-09",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7762,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.53,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.72
+          },
+          "action_flags": [
+            "DANGLING_PREFIX_TAIL"
+          ],
+          "recommended_action": "blind_review_span_boundary_integrity"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Chavatzelet_HaSharon_on_Daniel_2.14.2"
+    },
+    {
+      "citation_id": "cit-vayigash-5676-02-10",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 62,
+        "char_end": 92,
+        "exact_text": "אביכם הזקן אשר אמרתם העודנו חי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "בראשית מ״א:א׳–מ״ד:י״ז",
+      "sefaria_ref": "Genesis 41:1-44:17",
+      "sefaria_url": "https://www.sefaria.org/Genesis_41.1-44.17",
+      "canonical_excerpt_he": "וַיְהִ֕י מִקֵּ֖ץ שְׁנָתַ֣יִם יָמִ֑ים וּפַרְעֹ֣ה חֹלֵ֔ם וְהִנֵּ֖ה עֹמֵ֥ד עַל־הַיְאֹֽר׃ וְהִנֵּ֣ה מִן־הַיְאֹ֗ר עֹלֹת֙ שֶׁ֣בַע פָּר֔וֹת יְפ֥וֹת מַרְאֶ֖ה וּבְרִיאֹ֣ת בָּשָׂ֑ר וַתִּרְעֶ֖ינָה בָּאָֽחוּ׃ וְהִנֵּ֞ה שֶׁ֧בַע פָּר֣וֹת אֲחֵר֗וֹת עֹל֤וֹת אַחֲרֵיהֶן֙ מִן־הַיְאֹ֔ר רָע֥וֹת מַרְאֶ֖ה וְדַקּ֣וֹת בָּשָׂ֑ר וַֽתַּעֲמֹ֛דְנָה",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayigash-5676-02-10",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9388,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 1.0,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayigash-5676-02-11",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 73,
+        "char_end": 102,
+        "exact_text": "אשר אמרתם העודנו חי והם השיבו"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בית הלוי על התורה ה׳",
+      "sefaria_ref": "Beit HaLevi on Torah, Vayigash 5",
+      "sefaria_url": "https://www.sefaria.org/Beit_HaLevi_on_Torah,_Vayigash_5",
+      "canonical_excerpt_he": "אני יוסף העוד אבי חי ולא יכלו אחיו לענות אותו כי נבהלו מפניו. הנה בפסוק זה יש להתבונן בו הרבה. אחד דהרי כל דברי יהודה אליו בויכוחו עם יוסף עתה היה רק שחושש לצערו של אביו וכמו שאמר לו כי איך אעלה אל אבי גו' והנער יעל אל אביו ותוך כדי דיבור שואל ממנו העוד אבי חי. וגם דהרי תיכף בעת ביאתם פעם שני למצרים שאל להם השלום אביכם",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayigash-5676-02-11",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5374,
+          "weakest_dimension": "chronological_plausibility",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.89,
+            "surrounding_context": 0.3,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.18,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.12
+          },
+          "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
+            "TRUNCATED_QUOTE_EDGE",
+            "UNATTRIBUTED_LATE_CONCURRENCY"
+          ],
+          "recommended_action": "re_retrieve_classical_or_prune"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Beit_HaLevi_on_Torah,_Vayigash_5"
+    },
+    {
+      "citation_id": "cit-vayigash-5676-02-12",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 93,
+        "char_end": 126,
+        "exact_text": "והם השיבו שלום לעבדך לאבינו עודנו"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "הדר זקנים על התורה מ״ג:כ״ז:א׳",
+      "sefaria_ref": "Hadar Zekenim on Torah, Genesis 43:27:1",
+      "sefaria_url": "https://www.sefaria.org/Hadar_Zekenim_on_Torah,_Genesis_43.27.1",
+      "canonical_excerpt_he": "אביכם הזקן. אביכם זה יעקב הזקן זה יצחק והם השיבו שלום לעבדך לאבינו עודנו חי. אבל יצחק מת ולא רצה להשיבו בפירוש שמת דאין משיבין על הקלקלה כדאמרי' בפסחים גבי אייבו קיים אימא קיימת:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayigash-5676-02-12",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6947,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.3,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
+      },
+      "quote_spans": [
+        [
+          39,
+          72
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Hadar_Zekenim_on_Torah,_Genesis_43.27.1"
+    },
+    {
+      "citation_id": "cit-vayigash-5676-02-13",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 519,
+        "char_end": 548,
+        "exact_text": "לו משום דאין השכינה שורה מתוך"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ישמח משה, דברים ד׳:ב׳",
+      "sefaria_ref": "Yismach Moshe, Devarim 4:2",
+      "sefaria_url": "https://www.sefaria.org/Yismach_Moshe,_Devarim_4.2",
+      "canonical_excerpt_he": "והנ\"ל בזה דהא דקיימא לן אין עונשין מן הדין, יש על זה ג' טעמים. (א), דהמדה כן מסורה הלכה למשה מסיני. (ב), מפני שהוא חמור, לא ניחא ליה דתהוי ליה כפרה בעונש הקל. (ג), דקל וחומר הוא היקש שכלי, ואולי המצא תמצא בו איזה טעות או פירכא, (עיין בספר גינת וורדים כלל ג'). ונפקא מינה דלטעם הא' בבן נח עונשין מן הדין, דהלכה למשה מסיני",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vayigash-5676-02-13",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5547,
+          "weakest_dimension": "chronological_plausibility",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.3,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.53,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.12
+          },
+          "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
+            "TRUNCATED_QUOTE_EDGE",
+            "UNATTRIBUTED_LATE_CONCURRENCY"
+          ],
+          "recommended_action": "re_retrieve_classical_or_prune"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Yismach_Moshe,_Devarim_4.2"
+    },
+    {
+      "citation_id": "cit-vayigash-5676-02-14",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 2221,
+        "char_end": 2250,
+        "exact_text": "אני יוסף אחיכם אשר מכרתם אותי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית מ״ה:ד׳–ה׳",
+      "sefaria_ref": "Genesis 45:4-5",
+      "sefaria_url": "https://www.sefaria.org/Genesis_45.4-5",
+      "canonical_excerpt_he": "וַיֹּ֨אמֶר יוֹסֵ֧ף אֶל־אֶחָ֛יו גְּשׁוּ־נָ֥א אֵלַ֖י וַיִּגָּ֑שׁוּ וַיֹּ֗אמֶר אֲנִי֙ יוֹסֵ֣ף אֲחִיכֶ֔ם אֲשֶׁר־מְכַרְתֶּ֥ם אֹתִ֖י מִצְרָֽיְמָה׃ וְעַתָּ֣ה&thinsp;׀ אַל־תֵּעָ֣צְב֗וּ וְאַל־יִ֙חַר֙ בְּעֵ֣ינֵיכֶ֔ם כִּֽי־מְכַרְתֶּ֥ם אֹתִ֖י הֵ֑נָּה כִּ֣י לְמִֽחְיָ֔ה שְׁלָחַ֥נִי אֱלֹהִ֖ים לִפְנֵיכֶֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-vayigash-5676-02-14",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8354,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.65,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
+      },
+      "quote_spans": [
+        [
+          76,
+          126
+        ]
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-vayigash-5676-02-06",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "העוד אבי חי",
+      "target_work": {
+        "sefer_he": "ריב\"א על התורה",
+        "author_he": "ראשונים / קבלה",
+        "intellectual_stream": "kabbalah_rishonim",
+        "stream_label_he": "קבלה, ראשונים ומחשבה",
+        "reliability": "primary"
+      },
+      "display_ref_he": "ריב\"א על התורה מ״ה:ג׳:א׳",
+      "sefaria_ref": "Riva on Torah, Genesis 45:3:1",
+      "sefaria_url": "https://www.sefaria.org/Riva_on_Torah%2C_Genesis_45.3.1",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "ויאמר אל אחיו אני יוסף העוד אבי חי. וא\"ת והלא שאל להם על זה כדכתי' בפר' מקץ וישאל להם לשלום ויאמר השלום אביכם הזקן והם השיבו שלום לעבדך לאבינו ר\"ל לעבדך אבינו יעקב אבל לא השיבו שכבר מת שלא רצו להשיב לי בפשיטות שאין משיבין על הקלקלה כדאמרי' אייבו קיים אמה קיימת ועכשיו שאל להם על יעקב. ודוחק קצת שהיה לו לשאול בשלום אביו קודם שלום זקנו. ור\"ת מאורלי' תירץ שמתחלה שאל על יעקב אם היה קיים ועכשיו שאל להם אם הוא בריא וחבירו ומחית בשר חי בשאת. ובלשון תלמוד מצינו מימי לא שאלני אדם על מכת פרדה לבנה וחיה:",
+      "relationship_type": "dialectical_contrast",
+      "footnote_he": "הריב״א מביא בשם רבינו תם שיוסף שאל אם אביו בריא וחזק, בניגוד לשם משמואל המפרש את השאלה כבירור השראת רוח הקודש.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5676-02-06",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "הריבא מתרץ שהשאלה הראשונה הייתה על חייו או על זקנו והשנייה הייתה אם הוא בריא."
+      },
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Riva_on_Torah%2C_Genesis_45.3.1",
+      "shared_anchors": [
+        "Genesis 41:1-44:17",
+        "Genesis 45:3"
+      ],
+      "guiding_question_he": "האם שאלת יוסף השנייה נסובה על בריאות הגוף של יעקב או על השראת רוח הקודש?"
+    },
+    {
+      "parallel_id": "par-vayigash-5676-02-07",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "ולא יכלו אחיו לענות",
+      "target_work": {
+        "sefer_he": "ישמח משה",
+        "author_he": "ראשונים / קבלה",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית וחב\"ד",
+        "court_id": "galicia_hungary",
+        "reliability": "primary"
+      },
+      "display_ref_he": "ישמח משה, ויגש ט׳:א׳",
+      "sefaria_ref": "Yismach Moshe, Vayigash 9:1",
+      "sefaria_url": "https://www.sefaria.org/Yismach_Moshe%2C_Vayigash_9.1",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "ויאמר יוסף אל אחיו אני יוסף העוד אבי חי (בראשית מה ג). והנה תמהו כל המפרשים הלא כבר ידע ושמע שאביו חי. ועוד אמאי לא שאל אותם על זה אחר כך אחר שנגשו אליו, ולא מצינו שהשיבו תשובה על זה, ואי כונת יוסף היה אם לא מת עתה מחמת רוב הצער שבניו כולן בדרך סכנה ובנימין גם כן, כמו שנאמר באמת (בראשית מג יד) ואני כאשר שכולתי שכלתי, זה קשה יותר מן הראשונה דמאי להם לידע דבר זה יותר ממנו. וגם מה דאמר (בראשית מה ט) מהרו ועלו אל אבי, מה זה שמיהר כל כך. והנ\"ל בזה על פי שכתב האלשיך בפסוק (בראשית מה כו) ויגידו לו לאמור כי עוד יוסף חי, על פי שיוכל להיות שתפרח הרוח ברבות השמחה פתאומית, כעובדא דמייתי בגמרא (כתובות דף ס\"ב ע\"ב) עיין עליו. ואם כן יתכן דכבר ידע יוסף שאחיו מתחרטין מאד במכירתו ומבקשין לפדותו בכל ממון שיפסקו כמבואר במדרשי רז\"ל, ואם כן יתכן שגם להם יהיה שמחה גדולה מאד, כי ידעו גם כן שלבו שלם עמהם באהבה גמורה מהבכי, וממה שקרא...",
+      "relationship_type": "dialectical_contrast",
+      "footnote_he": "הישמח משה מקשה אותו קושי על כפל השאלה ושתיקת האחים ומסביר מצד הסכנה שבשמחה פתאומית, לעומת ההסבר של גדר רוח הקודש.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5676-02-07",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 3,
+          "total": 9
+        },
+        "blind_target_thesis_he": "ישמח משה מקשה שתי קושיות זהות ודוחה שמא מת בינתיים ומבאר שחשש מפריחת נשמת אביו."
+      },
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Yismach_Moshe%2C_Vayigash_9.1",
+      "shared_anchors": [
+        "Genesis 45:3"
+      ],
+      "guiding_question_he": "מה מנע מן האחים להשיב ליוסף על שאלתו, החשש לשלום יעקב או גילוי חסרון רוח הקודש?"
+    },
+    {
+      "parallel_id": "par-vayigash-5676-02-08",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "כי נבהלו מפניו",
+      "target_work": {
+        "sefer_he": "שפת אמת",
+        "author_he": "רבי יהודה אריה ליב אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק, פשיסחא וגור",
+        "court_id": "gur",
+        "reliability": "primary"
+      },
+      "display_ref_he": "שפת אמת, בראשית, ויגש ט׳:ז׳",
+      "sefaria_ref": "Sefat Emet, Genesis, Vayigash 9:7",
+      "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_9.7",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "בפסוק והגדתם לאבי כו' כל אשר ראיתם כו'. דכתיב כי נבהלו מפניו. ואז ראו אורו של יוסף הצדיק ומדתו הנק' כל. והוא בחי' התקשרות והתכללות. והבינו כי הוא באמת הצדיק. ומקודם כתיב ולא יכלו דברו כי לא יכלו להתמשך אחר הנהגה שלו. ועתה כ' עיניכם כו' כי פי המדבר אליכם. כי ראו פתח זה שפתח יוסף הצדיק. והוא מוכרח להיות הכנה לגאולת מצרים. ומקודם לא ידעו שמתחיל זה הגלות. ועתה הבינו והודו להנהגתו של יוסף הצדיק וז\"ש ואחר כך דברו אחיו אתו ר\"ל שנמשכו אחר הנהגה שלו כנ\"ל:",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "השפת אמת מבאר שהאחים שתקו עד שהכירו במידת יוסף הצדיק ובהכרח הגלות, ומשם נפתח להם הדיבור עמו.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5676-02-08",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "מבאר שבהלתם מנעה מהם לדבר עד שהבינו שאור הנהגת יוסף הכרחית כהכנה לגאולת מצרים ואז דיברו."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213",
+      "shared_anchors": [
+        "Genesis 45:3"
+      ],
+      "one_line_note_he": "השפת אמת מבאר שהאחים שתקו עד שהכירו במידת יוסף הצדיק ובהכרח הגלות, ומשם נפתח להם הדיבור עמו"
+    },
+    {
+      "parallel_id": "par-vayigash-5676-02-09",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "גשו נא אלי",
+      "target_work": {
+        "sefer_he": "גור אריה",
+        "author_he": "מהר\"ל מפראג",
+        "intellectual_stream": "maharal",
+        "stream_label_he": "תורת המהר\"ל מפראג",
+        "reliability": "primary"
+      },
+      "display_ref_he": "גור אריה על בראשית מ״ה:ד׳:א׳",
+      "sefaria_ref": "Gur Aryeh on Bereishit 45:4:1",
+      "sefaria_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_45.4.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "...שהיו נסוגים לאחור מלשון \"גשו נא אלי\" – דאם לא היו נסוגים לאחור למה הוצרך לקראם לומר \"גשו נא אלי\" – אם כן מה שמסיים 'הראה להם שהוא מהול' מנא ליה זה, אם מלשון \"גשו נא אלי\" שלכך אמר \"גשו נא אלי\" להראות להם המילה – הרי פירש כי לשון \"גשו נא\" שהיו נסוגים לאחור ואמר \"גשו נא\" שיהו חוזרים למקומם, אבל אם לא היו נסוגים אחור אלא על מקומם היו עומדים הוי שפיר, דכיון דכתיב \"גשו נא\" אם כן על כרחך לקרב אותם יותר אליו, ואין זה אלא להראות להם המילה, ויראה לי שלא קשה מידי, שעל כרחך היו נסוגים לאחור דאם לא כן למה הוצרך לקרות אותם בלשון רכה, דהוי ליה לומר \"גשו\", ומדאמר \"גשו נא\" בלשון רכה שמע מינה שהיו נסוגים לאחור, והוצרך לקרותם בלשון רכה שלא יהיו יראים לחזור אליו כיון שהיו נסוגים לאחור מתחלה, ומכל מקום אין הכתוב רצה לומר שכבר נסוגו לאחור, דמסתמא יוסף לא היה מניח אותם להיות נסוגים אחור, אלא שהתחילו להיות נסוגים, וזהו שלא כתב 'ראה...",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "המהר״ל בגור אריה מפרש שמתחילה נרתעו האחים לאחור ולכן פיצל יוסף את ההודעה וקראם ברכות להראות להם המילה.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5676-02-09",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "מבאר שיוסף קרא להם בלשון רכה גשו נא אלי כי נסוגו לאחור מבהלה והוצרך לקרבם ולהרגיעם."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Gur Aryeh, Machon Yerushalyim, 1989-1995",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001106286/NLI",
+      "shared_anchors": [
+        "Genesis 45:4"
+      ],
+      "guiding_question_he": "מדוע נזקק יוסף לחלק את התוודעותו לשני שלבים ולזמן את אחיו בלשון רכה?"
+    }
+  ],
+  "theme_memberships": []
+}

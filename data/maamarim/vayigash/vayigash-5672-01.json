@@ -1,0 +1,1489 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "vayigash-5672-01",
+  "volume_id": "bereishis",
+  "section_id": "vayigash",
+  "sequence_in_year": 1,
+  "year": {
+    "hebrew": "תרע\"ב",
+    "numeric": 5672,
+    "historical_era": "pre_wwi_sochatchov",
+    "era_label_he": "לפני מלה\"ע א׳ – סוכטשוב (תר\"ע–תרע\"ד)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_vayigash",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תרע\"ב"
+  },
+  "title": {
+    "header_he": "מידת יוסף בהסתר ומידת יהודה בהתגלות והשתלבותם בגאולה",
+    "subtitle_he": "המשכת האור מלמעלה למטה והעלאת העולם ממטה למעלה",
+    "dibur_hamatchil_he": "במד\"ר כתיב מים עמוקים עצה בלב איש וגו', לבאר עמוקה"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Vayigash 2:1-6",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.2.1-6",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Vayigash 2",
+    "maamar_index_in_chapter": 1,
+    "chapter_maamar_count": 6
+  },
+  "mavo": {
+    "summary_he": "המאמר מבאר את ההבדל היסודי בין מידת יוסף הפועלת בהסתר להמשיך שפע מלמעלה לבין מידת יהודה הפועלת בהתגלות להעלות את העולם מלמטה, ואת איחודם בגאולה ובשבת.",
+    "opening_anchor": {
+      "display_ref_he": "סוטה ל״ו ע״ב",
+      "sefaria_ref": "Sotah 36b:10",
+      "sefaria_url": "https://www.sefaria.org/Sotah_36b.10",
+      "focus_quote_he": "אות אחת משמו של"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "מדוע אמרה הגמרא שיהודה נקרא על שם השם בזכות קידוש השם בפרהסיא, והרי כך נקרא מלידתו?",
+        "raised_in_seg": 2,
+        "resolved_in_segs": [
+          2
+        ]
+      },
+      {
+        "kushya_id": "k2",
+        "label_he": "קושיא ב׳",
+        "question_he": "מה עניין המשל במדרש לבאר עמוקה ולקשירת חבל בחבל בדברי יהודה אל יוסף?",
+        "raised_in_seg": 2,
+        "resolved_in_segs": [
+          6
+        ]
+      },
+      {
+        "kushya_id": "k3",
+        "label_he": "קושיא ג׳",
+        "question_he": "כיצד מתיישב מאמר הזוהר שגאולת ישראל תלויה בהתעוררות מלמעלה בלבד עם הפסוק ציון במשפט תיפדה?",
+        "raised_in_seg": 4,
+        "resolved_in_segs": [
+          4
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "מידת ההסתר של יוסף מחוננת בכוח להמשיך אור עליון מלמעלה למטה, ומידת ההתגלות של יהודה מעוררת ומרוממת את המציאות התחתונה ממטה למעלה.",
+      "intellectual_roots": [
+        "תורת סוכטשוב",
+        "תורת מהר\"ל",
+        "זוהר הקדוש"
+      ]
+    },
+    "avodah_takeaway_he": "לעבוד בשתי הבחינות גם יחד: לקבל תחילה השפעה והתעוררות מלמעלה ואחר כך להתאמץ בעבודת שירה ותפילה מלמטה."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayigash 2:1",
+      "discourse_role": "year_header",
+      "resolves_kushya_ids": [],
+      "source_raw": "שנת תרע\"ב.",
+      "source_nikud": "שְׁנַת תרע\"ב.",
+      "rashei_tevos": []
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayigash 2:2",
+      "discourse_role": "opening_quote",
+      "resolves_kushya_ids": [],
+      "source_raw": "במד\"ר כתיב מים עמוקים עצה בלב איש וגו', לבאר עמוקה מלאה צונן והי' מימי' צוננין ויפין ולא היתה ברי' יכולה לשתות הימנה בא אחד וקשר חבל בחבל ונימה בנימה משיחה במשיחה ודלה הימנה ושתה התחילו הכל דולין הימנה ושותין כך לא זז יהודה משיב ליוסף דבר על דבר עד שעמד על לבו, ע\"כ, נראה דהנה בש\"ס סוטה יוסף קידש ש\"ש בסתר לפיכך הוסיפו לו אות אחת משמו של הקב\"ה יהודה שקידש ש\"ש בפרהסיא לפיכך נקרא כולו ע\"ש של הקב\"ה, ויש להבין בשלמא יוסף נתוסף לו אחר שקידש ש\"ש שמעיקרא הי' נקרא יוסף ואח\"כ יהוסף, אבל יהודה נקרא כך מעולם, ומזה נראה שהש\"ס מדבר ממהותם שזה מהותו הי' לקדש ש\"ש בסתר וזה בפרהסיא, ובזה ניחא מה דבש\"ס סוטה (דף יוד:) איתא דהא דקידש ש\"ש בפרהסיא היינו דהודה ואמר צדקה ממני, ושם (ל\"ו:) היינו דקפץ תחלה לתוך הים, וכבר תמהו ע\"ז המפרשים, ולפי דברנו דהש\"ס מדבר ממהותם לא קשיא כלל דהא והא איתא, ושניהם עדים על מהותו, והיינו דיוסף מדתו להיות הכל בהסתר והצנע ולא הראה את גודל צדקתו לחוץ כמ\"ש ויהי יוסף יפה תואר ויפה מראה ופירש\"י מסלסל בשערו, ובזוה\"ק ותתפשהו בבגדו משמע שהקפיד על מלבושיו שיהי' נאים ולא הי' נראה לחוץ מה שבלבו צדיק יסוד עולם, וע\"כ הזמין לידו קידוש ש\"ש נמי בסתר ויהודה הכל הי' רואין את צדקתו והי' בחיצוניות ג\"כ צדיק תמים וכמ\"ש יהודה אתה יודוך אחיך ע\"ד פירש\"י ע\"כ נזדמן לו קידוש ש\"ש נמי בפרהסיא:",
+      "source_nikud": "במד\"ר כְּתִיב מַיִם עֲמוּקִּים עֵצָה בְלֶב אִישׁ וגו', לְבָאֵר עֲמוּקָּה מְלֵאָה צוֹנֵן וְהָיָ' מֵימֶי' צוֹנְנִין וְיָפִין וְלֹא הָיְתָה בְּרִיָּ' יְכוֹלָה לִשְׁתּוֹת הֵימֶנָּה בָּא אֶחָד וְקָשַׁר חֶבֶל בְּחֶבֶל וְנִימָה בְּנִימָה מְשִׁיחָה בִּמְשִׁיחָה וְדָלָה הֵימֶנָּה וְשָׁתָה הִתְחִילוּ הַכֹּל דּוֹלִין הֵימֶנָּה וְשׁוֹתִין כָּךְ לֹא זָז יְהוּדָה מֵשִׁיב לְיוֹסֵף דָּבָר עַל דָּבָר עַד שֶׁעָמַד עַל לִבּוֹ, ע\"כ, נִרְאֶה דְּהִנֵּה בש\"ס סוֹטָה יוֹסֵף קִידֵּשׁ ש\"ש בַּסֵּתֶר לְפִיכָךְ הוֹסִיפוּ לוֹ אוֹת אַחַת מִשְּׁמוֹ שֶׁל הקב\"ה יְהוּדָה שֶׁקִּידֵּשׁ ש\"ש בְּפַרְהֶסְיָא לְפִיכָךְ נִקְרָא כּוּלּוֹ ע\"ש שֶׁל הקב\"ה, וְיֵשׁ לְהָבִין בִּשְׁלָמָא יוֹסֵף נִתּוֹסַף לוֹ אַחַר שֶׁקִּידֵּשׁ ש\"ש שֶׁמֵּעִיקָּרָא הָיָ' נִקְרָא יוֹסֵף ואח\"כ יְהוֹסֵף, אֲבָל יְהוּדָה נִקְרָא כָּךְ מֵעוֹלָם, וּמִזֶּה נִרְאֶה שהש\"ס מְדַבֵּר מִמַּהוּתָם שֶׁזֶּה מַהוּתוֹ הָיָ' לְקַדֵּשׁ ש\"ש בַּסֵּתֶר וְזֶה בְּפַרְהֶסְיָא, וּבָזֶה נִיחָא מַה דבש\"ס סוֹטָה (דַּף יוֹד:) אִיתָא דְּהָא דְּקִידֵּשׁ ש\"ש בְּפַרְהֶסְיָא הַיְינוּ דְּהוֹדָה וְאָמַר צְדָקָה מִמֶּנִּי, וְשָׁם (ל\"ו:) הַיְינוּ דְּקָפַץ תְּחִלָּה לְתוֹךְ הַיָּם, וּכְבָר תָּמְהוּ ע\"ז הַמְפָרְשִׁים, וּלְפִי דִּבַּרְנוּ דהש\"ס מְדַבֵּר מִמַּהוּתָם לָא קַשְׁיָא כְּלָל דְּהָא וְהָא אִיתָא, וּשְׁנֵיהֶם עֵדִים עַל מַהוּתוֹ, וְהַיְינוּ דְּיוֹסֵף מִדָּתוֹ לִהְיוֹת הַכֹּל בְּהֶסְתֵּר וְהַצְנֵעַ וְלֹא הֶרְאָה אֶת גּוֹדֶל צִדְקָתוֹ לַחוּץ כמ\"ש וַיְהִי יוֹסֵף יְפֵה תוֹאַר וִיפֵה מַרְאֶה ופירש\"י מְסַלְסֵל בִּשְׂעָרוֹ, ובזוה\"ק וַתִּתְפְּשֵׂהוּ בְּבִגְדוֹ מַשְׁמַע שֶׁהִקְפִּיד עַל מַלְבּוּשָׁיו שֶׁיִּהְיֶ' נָאִים וְלֹא הָיָ' נִרְאֶה לַחוּץ מַה שֶׁבְּלִבּוֹ צַדִּיק יְסוֹד עוֹלָם, וע\"כ הִזְמִין לְיָדוֹ קִידּוּשׁ ש\"ש נָמֵי בַּסֵּתֶר וִיהוּדָה הַכֹּל הָיָ' רוֹאִין אֶת צִדְקָתוֹ וְהָיָ' בְּחִיצוֹנִיּוּת ג\"כ צַדִּיק תָּמִים וכמ\"ש יְהוּדָה אַתָּה יוֹדוּךָ אַחֶיךָ ע\"ד פירש\"י ע\"כ נִזְדַּמֵּן לוֹ קִידּוּשׁ ש\"ש נָמֵי בְּפַרְהֶסְיָא:",
+      "rashei_tevos": [
+        {
+          "char_start": 0,
+          "char_end": 5,
+          "abbr": "במד\"ר",
+          "expanded_he": "במדרש רבה"
+        },
+        {
+          "char_start": 34,
+          "char_end": 38,
+          "abbr": "וגו'",
+          "expanded_he": "וגומר"
+        },
+        {
+          "char_start": 262,
+          "char_end": 265,
+          "abbr": "ע\"כ",
+          "expanded_he": "עד כאן"
+        },
+        {
+          "char_start": 277,
+          "char_end": 281,
+          "abbr": "בש\"ס",
+          "expanded_he": "בששה סדרים (בתלמוד)"
+        },
+        {
+          "char_start": 297,
+          "char_end": 300,
+          "abbr": "ש\"ש",
+          "expanded_he": "שם שמים"
+        },
+        {
+          "char_start": 338,
+          "char_end": 343,
+          "abbr": "הקב\"ה",
+          "expanded_he": "הקדוש ברוך הוא"
+        },
+        {
+          "char_start": 356,
+          "char_end": 359,
+          "abbr": "ש\"ש",
+          "expanded_he": "שם שמים"
+        },
+        {
+          "char_start": 384,
+          "char_end": 387,
+          "abbr": "ע\"ש",
+          "expanded_he": "על שם"
+        },
+        {
+          "char_start": 391,
+          "char_end": 396,
+          "abbr": "הקב\"ה",
+          "expanded_he": "הקדוש ברוך הוא"
+        },
+        {
+          "char_start": 438,
+          "char_end": 441,
+          "abbr": "ש\"ש",
+          "expanded_he": "שם שמים"
+        },
+        {
+          "char_start": 464,
+          "char_end": 469,
+          "abbr": "ואח\"כ",
+          "expanded_he": "ואחר כך"
+        },
+        {
+          "char_start": 512,
+          "char_end": 517,
+          "abbr": "שהש\"ס",
+          "expanded_he": "שהששה סדרים (תלמוד)"
+        },
+        {
+          "char_start": 549,
+          "char_end": 552,
+          "abbr": "ש\"ש",
+          "expanded_he": "שם שמים"
+        },
+        {
+          "char_start": 584,
+          "char_end": 589,
+          "abbr": "דבש\"ס",
+          "expanded_he": "דבששה סדרים (תלמוד)"
+        },
+        {
+          "char_start": 620,
+          "char_end": 623,
+          "abbr": "ש\"ש",
+          "expanded_he": "שם שמים"
+        },
+        {
+          "char_start": 707,
+          "char_end": 710,
+          "abbr": "ע\"ז",
+          "expanded_he": "על זה"
+        },
+        {
+          "char_start": 731,
+          "char_end": 736,
+          "abbr": "דהש\"ס",
+          "expanded_he": "דהששה סדרים (תלמוד)"
+        },
+        {
+          "char_start": 865,
+          "char_end": 869,
+          "abbr": "כמ\"ש",
+          "expanded_he": "כמו שכתוב"
+        },
+        {
+          "char_start": 899,
+          "char_end": 906,
+          "abbr": "ופירש\"י",
+          "expanded_he": "ופירוש רש\"י (רבי שלמה יצחקי)"
+        },
+        {
+          "char_start": 920,
+          "char_end": 927,
+          "abbr": "ובזוה\"ק",
+          "expanded_he": "ובזוהר הקדוש"
+        },
+        {
+          "char_start": 1019,
+          "char_end": 1023,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 1041,
+          "char_end": 1044,
+          "abbr": "ש\"ש",
+          "expanded_he": "שם שמים"
+        },
+        {
+          "char_start": 1099,
+          "char_end": 1102,
+          "abbr": "ג\"כ",
+          "expanded_he": "גם כן"
+        },
+        {
+          "char_start": 1113,
+          "char_end": 1118,
+          "abbr": "וכמ\"ש",
+          "expanded_he": "וכמו שכתוב"
+        },
+        {
+          "char_start": 1140,
+          "char_end": 1143,
+          "abbr": "ע\"ד",
+          "expanded_he": "על דרך"
+        },
+        {
+          "char_start": 1144,
+          "char_end": 1150,
+          "abbr": "פירש\"י",
+          "expanded_he": "פירוש רש\"י (רבי שלמה יצחקי)"
+        },
+        {
+          "char_start": 1151,
+          "char_end": 1154,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 1170,
+          "char_end": 1173,
+          "abbr": "ש\"ש",
+          "expanded_he": "שם שמים"
+        }
+      ],
+      "step_he": "השוואת מהות יוסף בסתר ומהות יהודה בהתגלות מתוך קידוש השם"
+    },
+    {
+      "seg_index": 3,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayigash 2:3",
+      "discourse_role": "yesod",
+      "resolves_kushya_ids": [],
+      "source_raw": "ונראה דמדות שני צדיקים אלו יש לכל אחד מעלה מיוחדת דמדת יוסף שהי' הכל בהצנע והסתר וכל שהוא בהצנע יש לו כח גדול בעולם עליון הנסתר, ועיין בהקדמה לספר אור חדש למהר\"ל, וע\"כ איתא במד\"ר פ' צ\"ט שיוסף הוא כנגד עשו שהרע שלו הוא במצפון, וחזיר סימן טומאה שלו בהצנע ופושט טלפיו ומראה שהוא טהור, ע\"כ כחו גדול כ\"כ, ובפרדר\"א דרכן של הרשעים לחשוב את הסוד בלבם ואין אומרים בפיהם ויאמר עשו בלבו ויאמר המן בלבו, כי כל דבר שהוא במצפון הן לטוב הן לרע כחו גדול ביותר, ומדת יהודה יש לה מעלה מיוחדת שבאשר הקדושה שבו נראה בחיצוניות יש בו כח להגביה לשמים גם בחי' נגלית היינו להגביה גם עוה\"ז הנגלה לעשותו קדוש ודבוק בעולם עליון, הכלל להמשיך מלמעלה למטה יש למדתו של יוסף תוספות מעלה, ולהגביה את העולם משפל מצבו יש למדתו של יהודה תוספות מעלה, והנה ידוע מדתו של יוסף שהוא צדיק יסוד עולם והוא המושך כל שפע קודש ממעלה למטה ע\"כ אחז צדיק דרכו ההסתר וההצנע כי למדתו זה יש להמצפון תוספות מעלה, ומדתו של יהודה הוא המלוכה מרכבה למלכות שמים והוא השתוקקות ממטה למעלה בשירות ותשבחות כידוע מענינו של דוד המע\"ה ע\"כ אחז צדיק זה דרכו בהתגלות כי למדה זאת יש להתגלות מעלה יתירה כנ\"ל:",
+      "source_nikud": "וְנִרְאֶה דְּמִדּוֹת שְׁנֵי צַדִּיקִים אֵלּוּ יֵשׁ לְכׇל אֶחָד מַעֲלָה מְיוּחֶדֶת דְּמִדַּת יוֹסֵף שֶׁהָיָ' הַכֹּל בְּהֶצְנֵעַ וְהַסֵּתֶר וְכֹל שֶׁהוּא בְּהֶצְנֵעַ יֵשׁ לוֹ כֹּחַ גָּדוֹל בָּעוֹלָם עֶלְיוֹן הַנִּסְתָּר, וְעַיֵּין בְּהַקְדָּמָה לְסֵפֶר אוֹר חָדָשׁ למהר\"ל, וע\"כ אִיתָא במד\"ר פ' צ\"ט שֶׁיּוֹסֵף הוּא כְּנֶגֶד עֵשָׂו שֶׁהֵרַע שֶׁלּוֹ הוּא בַּמַּצְפּוּן, וַחֲזִיר סִימַן טוּמְאָה שֶׁלּוֹ בְּהֶצְנֵעַ וּפוֹשֵׁט טְלָפָיו וּמַרְאֶה שֶׁהוּא טָהוֹר, ע\"כ כֹּחוֹ גָּדוֹל כ\"כ, ובפרדר\"א דַּרְכָּן שֶׁל הָרְשָׁעִים לַחְשׁוֹב אֶת הַסּוֹד בְּלִבָּם וְאֵין אוֹמְרִים בְּפִיהֶם וַיֹּאמֶר עֵשָׂו בְּלִבּוֹ וַיֹּאמֶר הָמָן בְּלִבּוֹ, כִּי כׇּל דָּבָר שֶׁהוּא בְּמַצְפּוּן הֵן לְטוֹב הֵן לְרַע כֹּחוֹ גָּדוֹל בְּיוֹתֵר, וּמִדַּת יְהוּדָה יֵשׁ לָהּ מַעֲלָה מְיוּחֶדֶת שֶׁבַּאֲשֶׁר הַקְּדוּשָּׁה שֶׁבּוֹ נִרְאֶה בְּחִיצוֹנִיּוּת יֵשׁ בּוֹ כֹּחַ לְהַגְבִּיהַּ לַשָּׁמַיִם גַּם בְּחִי' נִגְלֵית הַיְינוּ לְהַגְבִּיהַּ גַּם עוה\"ז הַנִּגְלֶה לַעֲשׂוֹתוֹ קָדוֹשׁ וְדָבוּק בָּעוֹלָם עֶלְיוֹן, הַכְּלָל לְהַמְשִׁיךְ מִלְמַעְלָה לְמַטָּה יֵשׁ לְמִדָּתוֹ שֶׁל יוֹסֵף תּוֹסְפוֹת מַעֲלֶה, וּלְהַגְבִּיהַּ אֶת הָעוֹלָם מִשְּׁפַל מַצָּבוֹ יֵשׁ לְמִדָּתוֹ שֶׁל יְהוּדָה תּוֹסְפוֹת מַעֲלֶה, וְהִנֵּה יָדוּעַ מִדָּתוֹ שֶׁל יוֹסֵף שֶׁהוּא צַדִּיק יְסוֹד עוֹלָם וְהוּא הַמּוֹשֵׁךְ כׇּל שֶׁפַע קוֹדֶשׁ מִמַּעֲלָה לְמַטָּה ע\"כ אָחַז צַדִּיק דַּרְכּוֹ הַהֶסְתֵּר וְהַהֶצְנֵעַ כִּי לְמִדָּתוֹ זֶה יֵשׁ לְהַמַּצְפּוּן תּוֹסְפוֹת מַעֲלֶה, וּמִדָּתוֹ שֶׁל יְהוּדָה הוּא הַמְּלוּכָה מֶרְכָּבָה לְמַלְכוּת שָׁמַיִם וְהוּא הִשְׁתּוֹקְקוּת מִמַּטָּה לְמַעְלָה בְּשִׁירוֹת וְתִשְׁבָּחוֹת כַּיָּדוּעַ מֵעִנְיָנוֹ שֶׁל דָּוִד המע\"ה ע\"כ אָחָז צַדִּיק זֶה דַּרְכּוֹ בְּהִתְגַּלּוּת כִּי לְמִדָּה זֹאת יֵשׁ לְהִתְגַּלּוֹת מַעֲלָה יְתֵירָה כנ\"ל:",
+      "rashei_tevos": [
+        {
+          "char_start": 155,
+          "char_end": 161,
+          "abbr": "למהר\"ל",
+          "expanded_he": "לדברי המהר\"ל מפראג (מורנו הרב ליווא)"
+        },
+        {
+          "char_start": 163,
+          "char_end": 167,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 173,
+          "char_end": 178,
+          "abbr": "במד\"ר",
+          "expanded_he": "במדרש רבה"
+        },
+        {
+          "char_start": 179,
+          "char_end": 181,
+          "abbr": "פ'",
+          "expanded_he": "פרשה"
+        },
+        {
+          "char_start": 282,
+          "char_end": 285,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 295,
+          "char_end": 298,
+          "abbr": "כ\"כ",
+          "expanded_he": "כל כך"
+        },
+        {
+          "char_start": 300,
+          "char_end": 308,
+          "abbr": "ובפרדר\"א",
+          "expanded_he": "ובפרקי דרבי אליעזר"
+        },
+        {
+          "char_start": 531,
+          "char_end": 535,
+          "abbr": "בחי'",
+          "expanded_he": "בחינת"
+        },
+        {
+          "char_start": 558,
+          "char_end": 563,
+          "abbr": "עוה\"ז",
+          "expanded_he": "עולם הזה"
+        },
+        {
+          "char_start": 790,
+          "char_end": 793,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 961,
+          "char_end": 966,
+          "abbr": "המע\"ה",
+          "expanded_he": "המלך עליו השלום"
+        },
+        {
+          "char_start": 967,
+          "char_end": 970,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 1030,
+          "char_end": 1034,
+          "abbr": "כנ\"ל",
+          "expanded_he": "כמו שנתבאר לעיל"
+        }
+      ],
+      "step_he": "הכוח הרוחני של ההסתר בהמשכה מלמעלה מול ההתגלות בהעלאה מלמטה",
+      "glosses_he": [
+        {
+          "char_start": 883,
+          "char_end": 900,
+          "phrase_he": "מרכבה למלכות שמים",
+          "gloss_he": "כלי וצינור המגלה ומנכיח את מלכות השם בעולם הזה"
+        }
+      ],
+      "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 713,
+            "step_he": "מעלת ההסתר בהמשכת השפע מול מעלת ההתגלות בהעלאת העולם התחתון"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 713,
+            "raw_end": 1035,
+            "step_he": "זיקת מידת יוסף ליסוד והמשכה מלמעלה ומידת יהודה למלכות והתעוררות מלמטה"
+          }
+        ]
+      }
+    },
+    {
+      "seg_index": 4,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayigash 2:4",
+      "discourse_role": "development",
+      "resolves_kushya_ids": [],
+      "source_raw": "ובזה יש לפרש ענין שני משיחים משיח בן יוסף ומשיח בן דוד דצריכין שניהם, דהנה בזוה\"ק ח\"ג (דף וא\"ו.) בפסוק נפלה ולא תוסיף קום בתולת ישראל תא חזי בכולהו גלוותא דגלו ישראל לכלהו שוי זמנא וקצא ובכלהו הוו ישראל חייבין לקב\"ה ובתולת ישראל הות תבת לאתרהא בההוא זמנא דגזר עלה, והשתא בגלותא דא בתראה לאו הכי כזמנין אחרנין והאי קרא אוכח דכתיב נפלה ולא תוסיף קום בתולת ישראל נפלה ולא אוסיף להקימה לא כתיב מתל למלכא וכו' עד אנא איזיל עם כל בני היכלי ואתבע עלה, ע\"כ, ולכאורה משמע דבגאולה העתידה לא יעוררו ישראל כלל, והרי הכתוב אומר ציון במשפט תפדה ושבי' בצדקה, אך יש לומר דכל זמן דכנסת ישראל שכיבת לעפרא אין בה כח לעורר כלל מלמטה למעלה וכמ\"ש הזוה\"ק, אך בראשונה יבוא משיח בן יוסף וימשיך אור גדול רם ונשא וגבה מאד מלמעלה למטה וכמ\"ש הזוה\"ק אנא איזיל עם כל בני היכלי ואתבע עלה, ולזה צריך דווקא משיח בן יוסף כי לזה יש ליוסף תוספות מעלה כנ\"ל, ואח\"כ כשתקום מעפרא ותשוב רוחה עלי' אז יהי' ההתעוררות ממטה למעלה וציון במשפט תפדה ושבי' וגו' ולזה צריך דווקא משיח בן דוד שלזה יש ליהודה תוספות מעלה כנ\"ל:",
+      "source_nikud": "וּבָזֶה יֵשׁ לְפָרֵשׁ עִנְיַן שְׁנֵי מְשִׁיחִים מָשִׁיחַ בֶּן יוֹסֵף וּמָשִׁיחַ בֶּן דָּוִד דִּצְרִיכִין שְׁנֵיהֶם, דְּהִנֵּה בזוה\"ק ח\"ג (דַּף וא\"ו.) בַּפָּסוּק נָפְלָה וְלֹא תוֹסִיף קוּם בְּתוּלַת יִשְׂרָאֵל תָּא חֲזֵי בְּכוּלְּהוּ גָּלְוָותָא דִּגְלוֹ יִשְׂרָאֵל לְכִלְהוּ שָׁוֵי זִמְנָא וּקְצָא וּבְכֻלְּהוּ הָווּ יִשְׂרָאֵל חַיָּיבִין לקב\"ה וּבְתוּלַת יִשְׂרָאֵל הֲוָת תֵּבַת לְאִתְרַהָא בְּהַהוּא זִמְנָא דְּגָזַר עֲלָהּ, וְהָשְׁתָּא בְּגָלוּתָא דָּא בָּתְרָאָה לָאו הָכִי כְּזִמְנִין אַחַרְנִין וְהַאי קְרָא אוֹכַח דִּכְתִיב נָפְלָה וְלֹא תוֹסִיף קוּם בְּתוּלַת יִשְׂרָאֵל נָפְלָה וְלֹא אוֹסִיף לַהֲקִימָהּ לָא כְּתִיב מְתַל לְמַלְכָּא וכו' עַד אֲנָא אֵיזִיל עִם כׇּל בְּנֵי הֵיכָלִי וְאֶתְבַּע עֲלָהּ, ע\"כ, וְלִכְאוֹרָה מַשְׁמַע דְּבַגְּאוּלָּה הָעֲתִידָה לֹא יְעוֹרְרוּ יִשְׂרָאֵל כְּלָל, וַהֲרֵי הַכָּתוּב אוֹמֵר צִיּוֹן בְּמִשְׁפָּט תִּפָּדֶה וְשָׁבֶי' בִּצְדָקָה, אַךְ יֵשׁ לוֹמַר דְּכׇל זְמַן דִּכְנֶסֶת יִשְׂרָאֵל שְׁכִיבַת לְעַפְרָא אֵין בָּהּ כֹּחַ לְעוֹרֵר כְּלָל מִלְּמַטָּה לְמַעְלָה וכמ\"ש הזוה\"ק, אַךְ בָּרִאשׁוֹנָה יָבוֹא מָשִׁיחַ בֶּן יוֹסֵף וְיִמָּשֵׁיךְ אוֹר גָּדוֹל רָם וְנִשָּׂא וְגָבָה מְאֹד מִלְמַעְלָה לְמַטָּה וכמ\"ש הזוה\"ק אֲנָא אֵיזִיל עִם כָּל בְּנִי הֵיכָלִי ואַתְבַּע עָלָהּ, וְלָזֶה צָרִיךְ דַּוְוקָא מָשִׁיחַ בֶּן יוֹסֵף כִּי לָזֶה יֵשׁ לְיוֹסֵף תּוֹסְפוֹת מַעֲלָה כנ\"ל, ואח\"כ כְּשֶׁתָּקוּם מֵעַפְרָא וְתָשׁוּב רוּחָהּ עָלֶי' אָז יִהְיֶ' הַהִתְעוֹרְרוּת מִמַּטָּה לְמַעְלָה וְצִיּוֹן בְּמִשְׁפָּט תִּפָּדֶה וְשָׁבֶי' וגו' וְלָזֶה צָרִיךְ דַּוְוקָא מָשִׁיחַ בֶּן דָּוִד שֶׁלָּזֶה יֵשׁ לִיהוּדָה תּוֹסְפוֹת מַעֲלָה כנ\"ל:",
+      "rashei_tevos": [
+        {
+          "char_start": 75,
+          "char_end": 81,
+          "abbr": "בזוה\"ק",
+          "expanded_he": "בזוהר הקדוש"
+        },
+        {
+          "char_start": 82,
+          "char_end": 85,
+          "abbr": "ח\"ג",
+          "expanded_he": "חלק ג׳"
+        },
+        {
+          "char_start": 90,
+          "char_end": 94,
+          "abbr": "וא\"ו",
+          "expanded_he": "ואלא ודאי"
+        },
+        {
+          "char_start": 210,
+          "char_end": 215,
+          "abbr": "לקב\"ה",
+          "expanded_he": "להקדוש ברוך הוא"
+        },
+        {
+          "char_start": 400,
+          "char_end": 404,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        },
+        {
+          "char_start": 445,
+          "char_end": 448,
+          "abbr": "ע\"כ",
+          "expanded_he": "עד כאן"
+        },
+        {
+          "char_start": 619,
+          "char_end": 624,
+          "abbr": "וכמ\"ש",
+          "expanded_he": "וכמו שכתוב"
+        },
+        {
+          "char_start": 625,
+          "char_end": 631,
+          "abbr": "הזוה\"ק",
+          "expanded_he": "הזוהר הקדוש"
+        },
+        {
+          "char_start": 707,
+          "char_end": 712,
+          "abbr": "וכמ\"ש",
+          "expanded_he": "וכמו שכתוב"
+        },
+        {
+          "char_start": 713,
+          "char_end": 719,
+          "abbr": "הזוה\"ק",
+          "expanded_he": "הזוהר הקדוש"
+        },
+        {
+          "char_start": 814,
+          "char_end": 818,
+          "abbr": "כנ\"ל",
+          "expanded_he": "כמו שנתבאר לעיל"
+        },
+        {
+          "char_start": 820,
+          "char_end": 825,
+          "abbr": "ואח\"כ",
+          "expanded_he": "ואחר כך"
+        },
+        {
+          "char_start": 907,
+          "char_end": 911,
+          "abbr": "וגו'",
+          "expanded_he": "וגומר"
+        },
+        {
+          "char_start": 967,
+          "char_end": 971,
+          "abbr": "כנ\"ל",
+          "expanded_he": "כמו שנתבאר לעיל"
+        }
+      ],
+      "step_he": "תפקיד משיח בן יוסף ומשיח בן דוד בשני שלבי הגאולה",
+      "glosses_he": [
+        {
+          "char_start": 166,
+          "char_end": 185,
+          "phrase_he": "לכלהו שוי זמנא וקצא",
+          "gloss_he": "לכל הגלויות הקודמות קבע הקדוש ברוך הוא זמן קצוב לסיומן"
+        },
+        {
+          "char_start": 408,
+          "char_end": 443,
+          "phrase_he": "אנא איזיל עם כל בני היכלי ואתבע עלה",
+          "gloss_he": "אני אלך עם כל פמליא של מעלה ואתבע את גאולתה"
+        }
+      ]
+    },
+    {
+      "seg_index": 5,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayigash 2:5",
+      "discourse_role": "mashal",
+      "resolves_kushya_ids": [],
+      "source_raw": "ודוגמא זו מצינו בכל ש\"ק דידוע דיוסף הוא שבת כבזוה\"ק שחושב והולך שבעה מוספין לשבעה צדיקים ומוסף שבת ליוסף, וכמו מדתו של יוסף שהמשיך מלמעלה למטה, כן בהכנסת ש\"ק כולהון מתעטרין בנשמתין חדתין שהוא מלמעלה למטה ואח\"כ בכח זה ישראל מעוררין ממטה למעלה בתפילה וקידוש וסעודה, וזה שאנו אומרים בזמירות ועל חדא תרתי נהורא לה ימטי:",
+      "source_nikud": "וְדוּגְמָא זוֹ מָצִינוּ בְּכׇל ש\"ק דְּיָדוּעַ דְּיוֹסֵף הוּא שַׁבָּת כבזוה\"ק שֶׁחוֹשֵׁב וְהוֹלֵךְ שִׁבְעָה מוּסָפִין לְשִׁבְעָה צַדִּיקִים וּמוּסָף שַׁבָּת לְיוֹסֵף, וּכְמוֹ מִדָּתוֹ שֶׁל יוֹסֵף שֶׁהִמְשִׁיךְ מִלְמַעְלָה לְמַטָּה, כֵּן בְּהַכְנָסַת ש\"ק כּוּלְּהוֹן מִתְעַטְּרִין בְּנִשְׁמְתִין חַדְתִּין שֶׁהוּא מִלְמַעְלָה לְמַטָּה ואח\"כ בְּכֹחַ זֶה יִשְׂרָאֵל מְעוֹרְרִין מִמַּטָּה לְמַעְלָה בִּתְפִילָּה וְקִידּוּשׁ וּסְעוּדָה, וְזֶה שֶׁאָנוּ אוֹמְרִים בִּזְמִירוֹת וְעַל חֲדָא תַּרְתֵּי נְהוֹרָא לָהּ יָמָטִי:",
+      "rashei_tevos": [
+        {
+          "char_start": 20,
+          "char_end": 23,
+          "abbr": "ש\"ק",
+          "expanded_he": "שבת קודש"
+        },
+        {
+          "char_start": 44,
+          "char_end": 51,
+          "abbr": "כבזוה\"ק",
+          "expanded_he": "כבזוהר הקדוש"
+        },
+        {
+          "char_start": 154,
+          "char_end": 157,
+          "abbr": "ש\"ק",
+          "expanded_he": "שבת קודש"
+        },
+        {
+          "char_start": 204,
+          "char_end": 209,
+          "abbr": "ואח\"כ",
+          "expanded_he": "ואחר כך"
+        }
+      ],
+      "step_he": "השתקפות שני שלבי ההמשכה וההתעוררות בסדר קדושת יום השבת",
+      "glosses_he": [
+        {
+          "char_start": 165,
+          "char_end": 186,
+          "phrase_he": "מתעטרין בנשמתין חדתין",
+          "gloss_he": "מתקשטים ומקבלים נשמה יתירה חדשה בכניסת השבת"
+        },
+        {
+          "char_start": 288,
+          "char_end": 314,
+          "phrase_he": "ועל חדא תרתי נהורא לה ימטי",
+          "gloss_he": "במידה כפולה יגיע האור העליון לנשמת ישראל"
+        }
+      ]
+    },
+    {
+      "seg_index": 6,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayigash 2:6",
+      "discourse_role": "chasima",
+      "resolves_kushya_ids": [],
+      "source_raw": "ולפי הדברים האלה יובנו דברי המדרש הנצב פתת דברינו דהנה ידוע שכל אלו ענינים שבין השבטים הי' הכל פועל דמיוני על גאולה העתידה כבמדרשים, ובשביל זה אנו מפטירין ביחזקאל וקרב אותם אחד אל אחד והיו לאחדים בידיך וגו', וזה מדתו של יוסף נקרא באר עמוקה מלאה צוננין ויפין דהיינו עומק רום עמוק עמוק מי ימצאנה, ויהודה קשר חבל בחבל נימא בנימא משיחה במשיחה עד שנתגלה מדתו ונמשך ממעלה למטה, וזה ענין משיח בן יוסף כנ\"ל, ויוקים לה מעפרא, ואח\"כ יבוא משיח ב\"ד בב\"א:",
+      "source_nikud": "וּלְפִי הַדְּבָרִים הָאֵלֶּה יוּבְנוּ דִּבְרֵי הַמִּדְרָשׁ הַנִּצָּב פָּתַת דְּבָרֵינוּ דְּהִנֵּה יָדוּעַ שֶׁכׇּל אֵלּוּ עִנְיָנִים שֶׁבֵּין הַשְּׁבָטִים הָיָ' הַכֹּל פּוֹעַל דִּמְיוֹנִי עַל גְּאוּלָּה הָעֲתִידָה כְּבַמִּדְרָשִׁים, וּבִשְׁבִיל זֶה אָנוּ מַפְטִירִין בִּיחֶזְקֵאל וְקָרַב אוֹתָם אֶחָד אֶל אֶחָד וְהָיוּ לַאֲחָדִים בְּיָדֶיךָ וגו', וְזֶה מִדָּתוֹ שֶׁל יוֹסֵף נִקְרָא בְּאֵר עֲמוּקָּה מְלֵאָה צוֹנְנִין וְיָפִין דְּהַיְינוּ עוֹמֶק רוּם עָמוֹק עָמוֹק מִי יִמְצָאֶנָּה, וִיהוּדָה קָשַׁר חֶבֶל בְּחֶבֶל נִימָא בְּנִימָא מְשִׁיחָה בִּמְשִׁיחָה עַד שֶׁנִּתְגַּלָּה מִדָּתוֹ וְנִמְשָׁךְ מִמַּעֲלָה לְמַטָּה, וְזֶה עִנְיַן מָשִׁיחַ בֶּן יוֹסֵף כנ\"ל, וְיוֹקִים לָהּ מֵעַפְרָא, ואח\"כ יָבוֹא מְשִׁיחַ ב\"ד בב\"א:",
+      "rashei_tevos": [
+        {
+          "char_start": 202,
+          "char_end": 206,
+          "abbr": "וגו'",
+          "expanded_he": "וגומר"
+        },
+        {
+          "char_start": 394,
+          "char_end": 398,
+          "abbr": "כנ\"ל",
+          "expanded_he": "כמו שנתבאר לעיל"
+        },
+        {
+          "char_start": 417,
+          "char_end": 422,
+          "abbr": "ואח\"כ",
+          "expanded_he": "ואחר כך"
+        },
+        {
+          "char_start": 433,
+          "char_end": 436,
+          "abbr": "ב\"ד",
+          "expanded_he": "בית דין"
+        },
+        {
+          "char_start": 437,
+          "char_end": 441,
+          "abbr": "בב\"א",
+          "expanded_he": "במהרה בימינו אמן"
+        }
+      ],
+      "step_he": "חתימת פשר המשל במדרש ואיחוד שתי המידות בגאולה העתידה",
+      "glosses_he": [
+        {
+          "char_start": 95,
+          "char_end": 106,
+          "phrase_he": "פועל דמיוני",
+          "gloss_he": "מעשה סמלי במציאות המצייר וממשיך עניין רוחני עתידי"
+        },
+        {
+          "char_start": 400,
+          "char_end": 415,
+          "phrase_he": "ויוקים לה מעפרא",
+          "gloss_he": "ויקים את כנסת ישראל מעפר הגלות"
+        }
+      ],
+      "typos": [
+        {
+          "char_start": 39,
+          "char_end": 42,
+          "original_he": "פתת",
+          "suggested_he": "פתח",
+          "kind": "ocr_letter_swap",
+          "note_he": "טעות דפוס בהחלפת חי״ת בתי״ו בתיבת פתח",
+          "detection_source": "hybrid_verified",
+          "suggested_nikud": "פֶּתַח"
+        }
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-vayigash-5672-01-04",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 297,
+        "char_end": 337,
+        "exact_text": "ש\"ש בסתר לפיכך הוסיפו לו אות אחת משמו של"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "עין יעקב, סוטה ל״ו ב ז׳:כ״א",
+      "sefaria_ref": "Ein Yaakov, Sotah 7:21",
+      "sefaria_url": "https://www.sefaria.org/Ein_Yaakov,_Sotah_7.21",
+      "canonical_excerpt_he": "צא אָמַר רַב חַנָּא בַּר בִּיזְנָא, אָמַר רַבִּי שִׁמְעוֹן חֲסִידָא: יוֹסֵף שֶׁקִּדֵּשׁ שֵׁם שָׁמַיִם בַּסֵּתֶר, (זכה ו) הוֹסִיפוּ לוֹ אוֹת אַחַת מִשְּׁמוֹ שֶׁל הַקָּדוֹשׁ בָּרוּךְ הוּא. יְהוּדָה שֶׁקִּדֵּשׁ שֵׁם שָׁמַיִם בְּפַרְהֶסְיָא, (זכה ו) נִקְרָא כֻּלּוֹ עַל שְׁמוֹ שֶׁל הַקָּדוֹשׁ בָּרוּךְ הוּא. יוֹסֵף מַאי הִיא",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayigash-5672-01-04",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8323,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.65,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.92
+          },
+          "action_flags": [
+            "DANGLING_PREFIX_TAIL"
+          ],
+          "recommended_action": "blind_review_span_boundary_integrity"
+        }
+      },
+      "quote_spans": [
+        [
+          88,
+          155
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ein_Yaakov,_Sotah_7.21"
+    },
+    {
+      "citation_id": "cit-vayigash-5672-01-06",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 319,
+        "char_end": 343,
+        "exact_text": "לו אות אחת משמו של הקב\"ה"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "סוטה ל״ו ע״ב",
+      "sefaria_ref": "Sotah 36b 10",
+      "sefaria_url": "https://www.sefaria.org/Sotah_36b_10",
+      "canonical_excerpt_he": "אָמַר רַב חָנָא בַּר בִּיזְנָא אָמַר רַבִּי שִׁמְעוֹן חֲסִידָא: יוֹסֵף שֶׁקִּידֵּשׁ שֵׁם שָׁמַיִם בַּסֵּתֶר — הוֹסִיפוּ עָלָיו אוֹת אַחַת מִשְּׁמוֹ שֶׁל הַקָּדוֹשׁ בָּרוּךְ הוּא, יְהוּדָה שֶׁקִּידֵּשׁ שֵׁם שָׁמַיִם בְּפַרְהֶסְיָא — נִקְרָא כּוּלּוֹ עַל שְׁמוֹ שֶׁל הַקָּדוֹשׁ בָּרוּךְ הוּא.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayigash-5672-01-06",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6947,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.3,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
+      },
+      "quote_spans": [
+        [
+          127,
+          177
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+    },
+    {
+      "citation_id": "cit-vayigash-5672-01-07",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 361,
+        "char_end": 390,
+        "exact_text": "ויאמר עשו בלבו ויאמר המן בלבו"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה ל״ד:י׳",
+      "sefaria_ref": "Bereshit Rabbah 34:10",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_34.10",
+      "canonical_excerpt_he": "וַיֹּאמֶר ה' אֶל לִבּוֹ (בראשית ח, כא), הָרְשָׁעִים הֵן בִּרְשׁוּת לִבָּן (תהלים יד, א): אָמַר נָבָל בְּלִבּוֹ, (בראשית כז, מא): וַיֹּאמֶר עֵשָׂו בְּלִבּוֹ, (מלכים א יב, כו): וַיֹּאמֶר יָרָבְעָם בְּלִבּוֹ, (אסתר ו, ו): וַיֹּאמֶר הָמָן בְּלִבּוֹ. אֲבָל הַצַּדִּיקִים לִבָּן בִּרְשׁוּתָן (שמואל א א, יג): וְחַנָּה הִיא מְד",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vayigash-5672-01-07",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          129,
+          244
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+    },
+    {
+      "citation_id": "cit-vayigash-5672-01-08",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 367,
+        "char_end": 397,
+        "exact_text": "עשו בלבו ויאמר המן בלבו, כי כל"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "אסתר רבה י׳:ג׳",
+      "sefaria_ref": "Esther Rabbah 10:3",
+      "sefaria_url": "https://www.sefaria.org/Esther_Rabbah_10.3",
+      "canonical_excerpt_he": "וַיָּבוֹא הָמָן וַיֹּאמֶר לוֹ הַמֶּלֶךְ וגו' וַיֹּאמֶר הָמָן בְּלִבּוֹ (אסתר ו, ו), הָרְשָׁעִים בִּרְשׁוּת לִבָּם, (בראשית כז, מא): וַיֹּאמֶר עֵשָׂו בְּלִבּוֹ. (תהלים יד, א): אָמַר נָבָל בְּלִבּוֹ. (מלכים א יב, כו): וַיֹּאמֶר יָרָבְעָם בְּלִבּוֹ. וַיֹּאמֶר הָמָן בְּלִבּוֹ. אֲבָל הַצַּדִּיקִים לִבָּם בִּרְשׁוּתָם, הֲדָא",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vayigash-5672-01-08",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8354,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.65,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
+      },
+      "quote_spans": [
+        [
+          236,
+          272
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01642.html"
+    },
+    {
+      "citation_id": "cit-vayigash-5672-01-09",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 731,
+        "char_end": 760,
+        "exact_text": "יוסף שהוא צדיק יסוד עולם והוא"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "עבודת ישראל, ספר בראשית, וישב ב׳",
+      "sefaria_ref": "Avodat Yisrael, Sefer Bereshit, Vayeshev 2",
+      "sefaria_url": "https://www.sefaria.org/Avodat_Yisrael,_Sefer_Bereshit,_Vayeshev_2",
+      "canonical_excerpt_he": "ויראו אותו מרחוק וגו' ויתנכלו אותו להמיתו עיין פרש\"י ונמצא בס' ישן נושן העתק מ\"ש באמתחת מקובל גדול המכונה ר' נחמן בן שמואל ביאור על רש\"י הלז אכן ביאורו צריך ביאור כי דבריו סתומי' וקצת מהם אבאר כיד ה' הטובה עלי. מ\"ש כי כל הענין נכלל בפסוק והנ' נער בוכה וכתב כל הענין תבין כאשר תבין חנוך בן ירד ע\"ש. ונקדים לזה דהנה י\"ב שב",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vayigash-5672-01-09",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5721,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.7625,
+            "relevance": 0.58,
+            "topic_alignment": 0.8347,
+            "surrounding_context": 0.3,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.72
+          },
+          "action_flags": [
+            "MISSING_RARE_IDF",
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Avodat Yisrael; Konigsberg, c. 1860.",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001945066"
+    },
+    {
+      "citation_id": "cit-vayigash-5672-01-10",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 18,
+        "char_end": 47,
+        "exact_text": "שני משיחים משיח בן יוסף ומשיח"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "נחל קדומים על תורה י״ד:ל״ד:א׳",
+      "sefaria_ref": "Nachal Kedumim on Torah, Leviticus 14:34:1",
+      "sefaria_url": "https://www.sefaria.org/Nachal_Kedumim_on_Torah,_Leviticus_14.34.1",
+      "canonical_excerpt_he": "ונתתי נגע צרעת בבית ארץ אחוזתכם וגו'. כתב רבינו אפרים ז\"ל בפרישתו כ\"י כל פרשה זו נדרשת על בית ראשון ובית שני. ובא אשר לו הבית זה הקדוש ברוך הוא והגיד לכהן זה ירמיה הנביא כנגע נראה לי בבית זו ע\"ז וצוה הכהן ופנו את הבית וצוה ירמיה לפנות הבית מע\"ז בטרם יבא הכהן זה הקדוש ברוך הוא. כהן גימטריא דיין כלומר בטרם שישב עליה בדין",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayigash-5672-01-10",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8609,
+          "weakest_dimension": "chronological_plausibility",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.72
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Nachal_Kedumim_on_Torah,_Leviticus_14.34.1"
+    },
+    {
+      "citation_id": "cit-vayigash-5672-01-11",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 29,
+        "char_end": 54,
+        "exact_text": "משיח בן יוסף ומשיח בן דוד"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "פרי צדיק, וישלח ב׳:א׳",
+      "sefaria_ref": "Peri Tzadik, Vayishlach 2:1",
+      "sefaria_url": "https://www.sefaria.org/Peri_Tzadik,_Vayishlach_2.1",
+      "canonical_excerpt_he": "וישלח יעקב מלאכים לפניו וגו' במ\"ר מלאכים ממש. להבין זאת היאך היה בכח עשו לראות מלאכים ממש. כי הגם שהגר שפחת שרה ראתה כמה מלאכים. הגר היתה ראוי' יותר לזה כמ\"ש במד'. משא\"כ עשו שנפרד מכל וכל מהקדושה גם יש להבין שהלשון כה תאמרון לאדוני לעשו למה הזכיר לשון אדוני כשאמר לשלוחים שלח בפניו. ועכ\"פ ל' לעשו מיותר דהול\"ל לאדוני עשו",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayigash-5672-01-11",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5547,
+          "weakest_dimension": "chronological_plausibility",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.3,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.53,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.12
+          },
+          "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
+            "TRUNCATED_QUOTE_EDGE",
+            "UNATTRIBUTED_LATE_CONCURRENCY"
+          ],
+          "recommended_action": "re_retrieve_classical_or_prune"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pri Tzaddik, Lublin, 1901",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001986677"
+    },
+    {
+      "citation_id": "cit-vayigash-5672-01-12",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 720,
+        "char_end": 761,
+        "exact_text": "אנא איזיל עם כל בני היכלי ואתבע עלה, ולזה"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש, ויקרא י׳:ה׳",
+      "sefaria_ref": "Zohar, Vayikra 10:5",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Vayikra_10.5",
+      "canonical_excerpt_he": "מְתַל לְמַלְכָּא דְּרָגַז עַל מַטְרוֹנִיתָא, וְאַשְׁדֵּי לָהּ מֵהֵיכָלֵיהּ, לְזִמְנָא יְדִיעָא. כַּד הֲוָה מָטֵי הַהוּא זִמְנָא, מִיַּד מַטְרוֹנִיתָא הֲוָת עָאלַת וְתָבַת קָמֵי מַלְכָּא. וְכֵן זִמְנָא חַד, וּתְרֵין, וּתְלַת זִמְנִין. לְזִמְנָא בַּתְרַיְיתָא, אִתְרַחֲקַת מֵהֵיכָלָא דְּמַלְכָּא, וְאַשְׁדֵּי לָהּ מַלְכָּא",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayigash-5672-01-12",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8388,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7652,
+            "relevance": 0.9033,
+            "topic_alignment": 0.8369,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990035741170205171/NLI"
+    },
+    {
+      "citation_id": "cit-vayigash-5672-01-13",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 288,
+        "char_end": 314,
+        "exact_text": "ועל חדא תרתי נהורא לה ימטי"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שער הכוונות, דרושי קידוש ליל שבת א׳:ב׳:ט׳",
+      "sefaria_ref": "Sha'ar HaKavanot, Sermons on Sabbath Night Kiddush 1:2:9",
+      "sefaria_url": "https://www.sefaria.org/Sha'ar_HaKavanot,_Sermons_on_Sabbath_Night_Kiddush_1.2.9",
+      "canonical_excerpt_he": "חדו סגי ייתי ועל חדא תרתי נהורא לה ימטי וברכאן דנפישין:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayigash-5672-01-13",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9247,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.92
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Shaar HaKavanot",
+      "source_version_url": "http://www.hebrew.grimoar.cz/vital/saar_ha-kavanot.htm"
+    },
+    {
+      "citation_id": "cit-vayigash-5672-01-14",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 168,
+        "char_end": 195,
+        "exact_text": "אותם אחד אל אחד והיו לאחדים"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "באר מים חיים, בראשית ל״ח:א׳:א׳",
+      "sefaria_ref": "Be'er Mayim Chaim, Genesis 38:1:1",
+      "sefaria_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_38.1.1",
+      "canonical_excerpt_he": "ויהי בעת ההיא וגו'. עיין בדברי חז\"ל (בראשית רבה פ\"ה, ב' וברש\"י) שדרשו סמיכות הפרשה לכאן כי לכאורה לא היה לו להפסיק בפרשת יוסף. ומה שנראה לי בזה הוא כי הנה נודע ומבואר בשל\"ה הקדוש אשר הגם שעיקר המלוכה היא ליהודה מלכות בית דוד שנאמר בו (תהלים פ\"ט, ל\"ז) זרעו לעולם יהיה וכסאו כשמש נגדי. מכל מקום התחלת תיקון המלוכה מוכרח לה",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vayigash-5672-01-14",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5318,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 0.58,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.3,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.18,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.72
+          },
+          "action_flags": [
+            "MISSING_RARE_IDF",
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_38.1.1"
+    },
+    {
+      "citation_id": "cit-vayigash-5672-01-15",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 177,
+        "char_end": 206,
+        "exact_text": "אל אחד והיו לאחדים בידיך וגו'"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "מדרש שכל טוב, בראשית כ״ט:כ׳:ב׳",
+      "sefaria_ref": "Midrash Sekhel Tov, Bereshit 29:20:2",
+      "sefaria_url": "https://www.sefaria.org/Midrash_Sekhel_Tov,_Bereshit_29.20.2",
+      "canonical_excerpt_he": "שבע שנים ויהיו בעיניו כימים אחדים. כלומר כשני ימים, ודומה לדבר וקרב אותם אחד אל אחד לך לעץ אחד והיו לאחדים בידיך (יחזקאל לז יז), אלא שנכתב גזירה שוה, כדדרשינן, שהן ז' שנים, אך דרך הפשט מודיע מה שאמרה לו אמו וישבת עמו ימים (בראשית כז מד), הן שנה אחת, וכן כאן כתיב ויהיו בעיניו ז' שנים הללו כשנה אחת, שאמרה לו אמו, כל כך ב",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vayigash-5672-01-15",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7796,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.7825,
+            "relevance": 0.8124,
+            "topic_alignment": 0.8503,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.65,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
+      },
+      "quote_spans": [
+        [
+          91,
+          112
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Midrash_Sekhel_Tov,_Bereshit_29.20.2"
+    },
+    {
+      "citation_id": "cit-vayigash-5672-01-16",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 310,
+        "char_end": 341,
+        "exact_text": "בחבל נימא בנימא משיחה במשיחה עד"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בית אהרן ג׳",
+      "sefaria_ref": "Beit Aharon, Teachings on Torah and Holidays, R' Asher (the First) of Stolin, Genesis, Vayigash 3",
+      "sefaria_url": "https://www.sefaria.org/Beit_Aharon,_Teachings_on_Torah_and_Holidays,_R'_Asher_(the_First)_of_Stolin,_Genesis,_Vayigash_3",
+      "canonical_excerpt_he": "איתא במדרש. ויגש אליו יהודה. כתיב מים עמוקים עצה בלב איש. לבאר עמוקה מלאה צונן והיו מימיה צוננים ויפים ולא היתה שום בריה יכולה לשתות מהם בא אחד וקשר חבל בחבל נימא בנימא משיחה במשיחה ודלה מימיה ושתה. התחילו הכל שותין ממנה. כך לא זז יהודה משיב ליוסף עד שעמד על לבו. וזהו ויגש אליו יהודה. עכ\"ל המדרש:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vayigash-5672-01-16",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6474,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.3,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.65,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.72
+          },
+          "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE",
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
+      },
+      "quote_spans": [
+        [
+          153,
+          181
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Beit_Aharon,_Teachings_on_Torah_and_Holidays,_R'_Asher_(the_First)_of_Stolin,_Genesis,_Vayigash_3"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-vayigash-5672-01-01",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "במד\"ר כתיב מים עמוקים עצה בלב איש וגו', ",
+      "target_work": {
+        "sefer_he": "שפת אמת",
+        "author_he": "רבי יהודה אריה ליב אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק, פשיסחא וגור"
+      },
+      "display_ref_he": "שפת אמת, בראשית, ויגש י׳:ג׳",
+      "sefaria_ref": "Sefat Emet, Genesis, Vayigash 10:3",
+      "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_10.3",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "במדרש מים עמוקים עצה בלב איש כו'. הרמז על תורה שנק' מים. ותורה שבע\"פ נק' מים עמוקים. שנמצא שורש התורה בכל איש ישראל כמ\"ש חיי עולם נטע בתוכנו. רק שצריכין לייגע למצוא הנקודה טמונה בלב כמ\"ש אם תבקשנה כו' וכמטמונים תחפשנה. וזה עצמו היה בחי' יהודה והשבטים. כי יוסף יש לו חלק באבות בחי' תורה שבכתב. ויהודה בחי' תורה שבע\"פ. וכשמתברר כראוי נעשה שניהם אחד. וזהו ויגש אליו יהודה. אחד באחד יגשו. כי כל התורה שבע\"פ כלולה בשבכתב כענין האסמכתות וכל הדרשות ורמזים שדרשו חכמים. רק שצריכין כח יגיעת האדם לברר הדברים בחכמתם להוציאם לאור. והוא העבודה ע\"י מצות ומעש\"ט שהם העצות לזה. וז\"ש חבל בחבל נימא בנימא כו' וכ\"כ במ\"א:",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "ביאור השפת אמת למדרש מים עמוקים במידת יהודה",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5672-01-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 3,
+          "total": 8
+        },
+        "blind_target_thesis_he": "משל מים עמוקים מבאר את איחוד תורה שבכתב ותורה שבעל פה ביוסף ויהודה."
+      },
+      "guiding_question_he": "כיצד מפרש השפת אמת את המשל מים עמוקים עצה בלב איש כמציאת שורש התורה שבעל פה במידת יהודה?",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213"
+    },
+    {
+      "parallel_id": "par-vayigash-5672-01-02",
+      "tier": "ayen_od",
+      "seg_index": 6,
+      "dibur_hamatchil_he": "במד\"ר כתיב מים עמוקים עצה בלב איש וגו', ",
+      "target_work": {
+        "sefer_he": "אמת ואמונה",
+        "author_he": "רבי מנחם מנדל מקוצק (ליקוטי אמרות)",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק, פשיסחא וגור"
+      },
+      "display_ref_he": "אמת ואמונה (קטע ק״ג)",
+      "sefaria_ref": "Otzaria:אמת ואמונה#103",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Otzaria Open Library (Source Licenses / CC BY-NC-SA 4.0)",
+      "target_excerpt_he": "מדרש תנחומא: רחל תפסה בשתיקה, עמדה זרעה בשתיקה, היינו שכל מעשיה היו בהסתר גמור שלא ירגיש שום אדם, וממילא זרעה גם כן הלכה בדרכיה בהסתר. שכח מדוע לא אמרה תורה נסה את יוסף כמו באברהם אבינו ע\"ה? כי העבודה של יוסף הייתה בהצנע, ולעיני בני אדם מטלטל בשערו. ואברהם אבינו ע\"ה כל מעשיו היו לפרסם אלוקותו, לכן נאמר בו עניין נסיון, שהוא דבר מפורסם, כמו על ההרים אשא נסי. שכט 'חרב ביום וקרח בלילה', ההתלהבות ביום היא משום קרח בלילה. של 'ויפגעו בו מלאכי אלוקים' - לשון תפילה. שמי שהולך בדרך התורה אפילו מלאכי אלוקים, מלאכי דין, מבקשים עליו רחמים. שלא 'וישלח יעקב מלאכים לפניו', שילכו מאתו, כי אין צריך לעזרתם, כי השם ב\"ה יוכל לעזור בלי מלאכים בלי סיבה. שלב",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "עבודת רחל וזרעה יוסף היתה בהסתר והצנע גמור בשונה מפרסום האמונה של אברהם.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5672-01-02",
+        "blind_scores": {
+          "shared_anchor": 1,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "עבודת רחל וזרעה יוסף היתה בהסתר והצנע גמור בשונה מפרסום האמונה של אברהם."
+      },
+      "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A1%D7%A4%D7%A8%D7%99%20%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA%20%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D/%D7%90%D7%9E%D7%AA%20%D7%95%D7%90%D7%9E%D7%95%D7%A0%D7%94.txt",
+      "one_line_note_he": "עבודת רחל וזרעה יוסף היתה בהסתר והצנע גמור בשונה מפרסום האמונה של אברהם",
+      "source_license_url": "https://github.com/Otzaria/otzaria-library",
+      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A1%D7%A4%D7%A8%D7%99%20%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA%20%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D/%D7%90%D7%9E%D7%AA%20%D7%95%D7%90%D7%9E%D7%95%D7%A0%D7%94.txt"
+    },
+    {
+      "parallel_id": "par-vayigash-5672-01-03",
+      "tier": "ayen_od",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "במד\"ר כתיב מים עמוקים עצה בלב איש וגו', ",
+      "target_work": {
+        "sefer_he": "עין יעקב",
+        "author_he": "חז\"ל",
+        "intellectual_stream": "parshanut_aggadah",
+        "stream_label_he": "פרשנות המקרא ואגדתא"
+      },
+      "display_ref_he": "עין יעקב, סוטה ל״ו ב ז׳:כ״א",
+      "sefaria_ref": "Ein Yaakov, Sotah 7:21",
+      "sefaria_url": "https://www.sefaria.org/Ein_Yaakov,_Sotah_7.21",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "צא אָמַר רַב חַנָּא בַּר בִּיזְנָא, אָמַר רַבִּי שִׁמְעוֹן חֲסִידָא: יוֹסֵף שֶׁקִּדֵּשׁ שֵׁם שָׁמַיִם בַּסֵּתֶר, (זכה ו) הוֹסִיפוּ לוֹ אוֹת אַחַת מִשְּׁמוֹ שֶׁל הַקָּדוֹשׁ בָּרוּךְ הוּא. יְהוּדָה שֶׁקִּדֵּשׁ שֵׁם שָׁמַיִם בְּפַרְהֶסְיָא, (זכה ו) נִקְרָא כֻּלּוֹ עַל שְׁמוֹ שֶׁל הַקָּדוֹשׁ בָּרוּךְ הוּא. יוֹסֵף מַאי הִיא? דִּכְתִיב: (בראשית לט) \"וַיְהִי כְּהַיּוֹם הַזֶּה וַיָּבֹא הַבַּיְתָה לַעֲשׂוֹת מְלַאכְתּוֹ\". אָמַר רַבִּי יוֹחָנָן: [מְלַמֵּד], שֶׁשְּׁנֵיהֶם לִדְבַר עֲבֵרָה נִתְכַּוְּנוּ. \"וַיָּבֹא הַבַּיְתָה לַעֲשׂוֹת מְלַאכְתּוֹ\", רַב וּשְׁמוּאֵל, חַד אָמַר: לַעֲשׂוֹת מְלַאכְתּוֹ מַמָּשׁ נִכְנַס. וְחַד אָמַר: לַעֲשׂוֹת צְרָכָיו נִכְנַס. (שם) \"וְאֵין אִישׁ מֵאַנְשֵׁי הַבַּיִת שָׁם\", אֶפְשָׁר בַּיִת גָּדוֹל כְּבֵיתוֹ שֶׁל אוֹתוֹ רָשָׁע, וְלֹא הָיָה בּוֹ אִישׁ?! תָּנָא דְּבֵי רַבִּי יִשְׁמָעֵאל: אוֹתוֹ...",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "נוסח הגמרא המרכזית בסוגיית קידוש השם של יוסף ויהודה",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5672-01-03",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 3,
+          "total": 8
+        },
+        "blind_target_thesis_he": "יוסף קידש שם שמים בסתר וזכה לאות משם השם ויהודה קידש בפרהסיא."
+      },
+      "one_line_note_he": "מאמר הגמרא בסוטה על קידוש השם בסתר ובפרהסיא של יוסף ויהודה.",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ein_Yaakov,_Sotah_7.21"
+    },
+    {
+      "parallel_id": "par-vayigash-5672-01-06",
+      "tier": "ayen_od",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "עצה בלב איש",
+      "target_work": {
+        "sefer_he": "פניך אבקש",
+        "author_he": "חז\"ל / מפרשים",
+        "intellectual_stream": "kabbalah_rishonim",
+        "stream_label_he": "קבלה, ראשונים ומחשבה",
+        "reliability": "primary"
+      },
+      "display_ref_he": "פניך אבקש ח׳:ג׳",
+      "sefaria_ref": "Panekha Avakesh 8:3",
+      "sefaria_url": "https://www.sefaria.org/Panekha_Avakesh_8.3",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "וַיִּגַּשׁ אֵלָיו יְהוּדָה וגו', כתיב: מַיִם עֲמֻקִּים עֵצָה בְלֶב אִישׁ וְאִישׁ תְּבוּנָה יִדְלֶנָּה. לבְאר עמוקה מלאה צונן והיו מימיה צוננין ויפים, ולא היתה בריה יכולה לשתות הימנה, בא אחד וקשר חבל בחבל, ונימה בנימה, משיחה במשיחה, ודלה הימנה ושתה, התחילו הכל דולין הימנה ושותין. כך לא זז יהודה משיב ליוסף דבר על דבר עד שעמד על ליבו (בראשית רבה, צג ד). המדרש מפרש שמַיִם עֲמֻקִּים - עֵצָה בְלֶב אִישׁ (משלי כ ה) היו בלבו של יוסף, ויהודה, בדבריו, דלה את העצה מלבו של יוסף. לכאורה, המצב היה הפוך: יוסף הוא שדלה מן האחים, שהרי הוא זה שתכנן את התוכנית להביא את בנימין ועל ידי זה לגלות אם האחים התחרטו על המעשה שלהם או לא. כך באמת דורש הזוהר הקדוש את הפסוק: מַיִם עֲמֻקִּים עֵצָה בְלֶב אִישׁ - דא יהודה... וְאִישׁ תְּבוּנָה יִדְלֶנָּה - דא יוסף (זוהר מקץ, רא ע\"ב).",
+      "relationship_type": "dialectical_contrast",
+      "footnote_he": "הספר פניך אבקש מעמיד זה לעומת זה את המדרש הרואה ביהודה את הדולה מלב יוסף מול הזוהר שיוסף הוא הדולה מלב יהודה.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5672-01-06",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "פניך אבקש דן במדרש שיהודה דלה עצה מלב יוסף ומשווה זאת לשיטת הזוהר ההפוכה."
+      },
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Panekha_Avakesh_8.3",
+      "one_line_note_he": "הספר פניך אבקש מעמיד זה לעומת זה את המדרש הרואה ביהודה את הדולה מלב יוסף מול הזוהר שיוסף הוא הדולה מלב יהודה"
+    },
+    {
+      "parallel_id": "par-vayigash-5672-01-07",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "יגיעת החול והשבת",
+      "target_work": {
+        "sefer_he": "שפת אמת",
+        "author_he": "רבי יהודה אריה ליב אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק, פשיסחא וגור",
+        "court_id": "gur",
+        "reliability": "primary"
+      },
+      "display_ref_he": "שפת אמת, בראשית, ויגש ז׳:ד׳",
+      "sefaria_ref": "Sefat Emet, Genesis, Vayigash 7:4",
+      "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_7.4",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "ובמדרש מים עמוקים עצה בלב איש כו' ידלנה כו'. כבר פרשנו שהוא בכל איש ישראל שע\"י היגיעה מוצא האדם בלבו נטמן עצות וכמה דרכים לעבודת הבורא ית'. וע\"ז נאמר יגעתי ומצאתי. ואמת הדבר שכפי היגיעה למצוא נקודה טמונה בלב. כמו כן משפיעין לו התחדשות מן השמים. ובודאי זהו ענין ויגש אליו יהודה כי יהודה ויוסף הם אלה הב' ענינים שהם עבודת ימי המעשה ע\"י היגיעה כמ\"ש שתה מים מבורך כנ\"ל למצוא ההארה הטמונה בלב. וע\"ז נאמר איש תבונה ידלנה. חבל בחבל נימא בנימא כי הם דברים שצריכין התקרבות אל הקדושה. ועי\"ז זוכין אח\"כ לבחי' ש\"ק. יוסף נזיר אחיו. השבתה מעובדין דחול. ומתקיים ונוזלים מתוך בארך שהיא השפעה המתחדשת תמיד כמ\"ש במ\"א:",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "בשפת אמת נקשר משל דליית המים להשגת ההתחדשות הפנימית בימי המעשה המכשירה את האדם לזכות אחר כך לבחינת שבת קודש.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5672-01-07",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "שפת אמת מפרש את משל החבלים כעבודת היגיעה של יהודה המובילה לבחינת השבת של יוסף."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213",
+      "guiding_question_he": "איך מובילה היגיעה שבמידת יהודה ויוסף אל מנוחת השבת?"
+    },
+    {
+      "parallel_id": "par-vayigash-5672-01-08",
+      "tier": "ayen_od",
+      "seg_index": 3,
+      "dibur_hamatchil_he": "צדיקים לבן ברשותן",
+      "target_work": {
+        "sefer_he": "בראשית רבה",
+        "author_he": "בראשית רבה",
+        "intellectual_stream": "parshanut_aggadah",
+        "stream_label_he": "פרשנות המקרא ואגדתא",
+        "reliability": "primary"
+      },
+      "display_ref_he": "בראשית רבה ס״ז:ח׳",
+      "sefaria_ref": "Bereshit Rabbah 67:8",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_67.8",
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "target_excerpt_he": "...בְּלִבּוֹ, הָרְשָׁעִים בִּרְשׁוּת לִבָּן (תהלים יד, א): אָמַר נָבָל בְּלִבּוֹ, וַיֹּאמֶר עֵשָׂו בְּלִבּוֹ, (מלכים א יב, כו): וַיֹּאמֶר יָרָבְעָם בְּלִבּוֹ, (אסתר ו, ו): וַיֹּאמֶר הָמָן בְּלִבּוֹ. אֲבָל הַצַּדִּיקִים לִבָּן בִּרְשׁוּתָן (שמואל א א, יג): וְחַנָּה הִיא מְדַבֶּרֶת עַל לִבָּהּ, (שמואל א כז, א): וַיֹּאמֶר דָּוִד אֶל לִבּוֹ, (דניאל א, ח): וַיָּשֶׂם דָּנִיֵּאל עַל לִבּוֹ, דּוֹמִין לְבוֹרְאָן (בראשית ח, כא): וַיֹּאמֶר ה' אֶל לִבּוֹ. (בראשית כז, מא): יִקְרְבוּ יְמֵי אֵבֶל אָבִי, רַבִּי יְהוּדָה וְרַבִּי נְחֶמְיָה, רַבִּי יְהוּדָה אוֹמֵר בָּא לוֹ עֵשָׂו בִּמְתִינָה, אָמַר מָה אֲנִי מַכְרִיעַ אֶת אַבָּא, אֶלָּא יִקְרְבוּ יְמֵי אֵבֶל אָבִי וְאַהַרְגֵּהוּ. רַבִּי נְחֶמְיָה אוֹמֵר בַּת קוֹל אוֹמֶרֶת הַרְבֵּה סְיָחִים מֵתוּ וְנַעֲשׂוּ עוֹרוֹתֵיהֶם עַל גַּבֵּי אִמּוֹתֵיהֶן. רַבָּנָן אָמְרֵי אִם הוֹרְגוֹ...",
+      "relationship_type": "lineage_root",
+      "footnote_he": "בבראשית רבה נדרש ההבדל בין רשעים העומדים ברשות לבם לבין צדיקים שלבם מסור בידם ובדמיון ליוצרם.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5672-01-08",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "הרשעים הם ברשות לבם ואומרים מחשבותיהם בלבם כעשו והמן, ואילו הצדיקים שולטים על לבם כבוראם."
+      },
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "shared_anchors": [
+        "Bereshit Rabbah 34:10",
+        "Esther Rabbah 10:3"
+      ],
+      "one_line_note_he": "המקור המדרשי להבדל שבין שליטת הצדיקים בלבם לבין הנהגת עשו"
+    }
+  ],
+  "theme_memberships": []
+}

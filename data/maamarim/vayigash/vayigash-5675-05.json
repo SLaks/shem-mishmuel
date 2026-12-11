@@ -1,0 +1,811 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "vayigash-5675-05",
+  "volume_id": "bereishis",
+  "section_id": "vayigash",
+  "sequence_in_year": 5,
+  "year": {
+    "hebrew": "תרע\"ה",
+    "numeric": 5675,
+    "historical_era": "wwi_refugee_lodz",
+    "era_label_he": "שנות המלחמה והגלות ללודז׳ (תרע\"ה–תרע\"ח)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_vayigash",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תרע\"ה"
+  },
+  "title": {
+    "header_he": "קריאת שמע של יעקב בהתחלת גלות מצרים והכנעת ארבע מלכויות",
+    "subtitle_he": "כח קבלת עול מלכות שמים כנגד שעבוד האומות ופתיחת הדרך לדורות",
+    "dibur_hamatchil_he": "ברש\"י שיעקב לא נפל על צוארי יוסף מפני שקרא אז"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Vayigash 5:20-22",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.5.20-22",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Vayigash 5",
+    "maamar_index_in_chapter": 5,
+    "chapter_maamar_count": 6
+  },
+  "mavo": {
+    "summary_he": "המאמר מבאר את טעם קריאת שמע של יעקב אבינו בפגישתו עם יוסף בכניסתו לגלות מצרים, ומסביר מדוע סגולת מצוה זו להחליש את תוקף כל הגלויות.",
+    "opening_anchor": {
+      "display_ref_he": "ראש השנה ל״ב ע״ב",
+      "sefaria_ref": "Rosh Hashanah 32b:16",
+      "sefaria_url": "https://www.sefaria.org/Rosh_Hashanah_32b.16",
+      "focus_quote_he": "ר\"ה שמע ישראל וגו'"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "מדוע ייחדה התורה את מצות קריאת שמע כזכות להושעה מן האויבים, ומפני מה קרא אותה יעקב בשעת חיבוק יוסף דווקא?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "שורש אויבי ישראל הוא בארבע מלכויות המתנגדות למלכות שמים, ועל כן קבלת עול מלכות שמים בהתחלת הגלות מכניעה את כוחן לדורות.",
+      "intellectual_roots": [
+        "תורת מהר\"ל",
+        "תורת גור"
+      ]
+    },
+    "avodah_takeaway_he": "לצמצם את המחשבה ולקבל עול מלכות שמים במסירות נפש אף בתוך טרדות הגלות והסתרת הפנים."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayigash 5:20",
+      "discourse_role": "kushya",
+      "resolves_kushya_ids": [],
+      "source_raw": "ברש\"י שיעקב לא נפל על צוארי יוסף מפני שקרא אז ק\"ש, ונראה לפרש דהנה במשוח מלחמה שדיבר אל העם שמע ישראל אתם קריבים היום למלחמה וגו' פרש\"י אפי' אין להם זכות אלא קריאת שמע כדאי שיושיע אתכם, ע\"כ, והנה מה דפרט מצות ק\"ש יותר מכל מצות שבתורה, יש לומר דידוע דכל העומדים נגד ישראל כאלו עומדים נגד הקב\"ה, ובמהר\"ל בספר נר מצוה דארבע מלכיות בעצם הם מתנגדים למלכות שמים, עיי\"ש, וידוע דכל האומות שורשם מארבע מלכיות, והנה בש\"ס ר\"ה שמע ישראל וגו' ה' אחד זה מלכות, וע\"כ בזכות ק\"ש שהוא מלכות, ובש\"ס נקרא קבלת עול מלכות שמים, מתגברין על האומות שהם להיפוך:",
+      "source_nikud": "ברש\"י שֶׁיַּעֲקֹב לֹא נָפַל עַל צַוְּארֵי יוֹסֵף מִפְּנֵי שֶׁקָּרָא אָז ק\"ש, וְנִרְאֶה לְפָרֵשׁ דְּהִנֵּה בְּמָשׁוּחַ מִלְחָמָה שֶׁדִּיבֵּר אֶל הָעָם שְׁמַע יִשְׂרָאֵל אַתֶּם קְרֵיבִים הַיּוֹם לַמִּלְחָמָה וגו' פרש\"י אֲפִי' אֵין לָהֶם זְכוּת אֶלָּא קְרִיאַת שְׁמַע כְּדַאי שֶׁיּוֹשִׁיעַ אֶתְכֶם, ע\"כ, וְהִנֵּה מַה דְּפֵרֵט מִצְוַת ק\"ש יוֹתֵר מִכׇּל מִצְוֹת שֶׁבַּתּוֹרָה, יֵשׁ לוֹמַר דְּיָדוּעַ דְּכׇל הָעוֹמְדִים נֶגֶד יִשְׂרָאֵל כְּאִלּוּ עוֹמְדִים נֶגֶד הקב\"ה, ובמהר\"ל בְּסֵפֶר נֵר מִצְוָה דְּאַרְבַּע מַלְכֻיוֹת בְּעֶצֶם הֵם מִתְנַגְּדִים לְמַלְכוּת שָׁמַיִם, עיי\"ש, וְיָדוּעַ דְּכׇל הָאוּמּוֹת שׁוֹרְשָׁם מֵאַרְבַּע מַלְכֻיוֹת, וְהִנֵּה בש\"ס ר\"ה שְׁמַע יִשְׂרָאֵל וגו' ה' אֶחָד זֶה מַלְכוּת, וע\"כ בִּזְכוּת ק\"ש שֶׁהוּא מַלְכוּת, ובש\"ס נִקְרָא קַבָּלַת עוֹל מַלְכוּת שָׁמַיִם, מִתְגַּבְּרִין עַל הָאוּמּוֹת שֶׁהֵם לְהִיפּוּךְ:",
+      "rashei_tevos": [
+        {
+          "char_start": 0,
+          "char_end": 5,
+          "abbr": "ברש\"י",
+          "expanded_he": "בפירוש רש\"י (רבי שלמה יצחקי)"
+        },
+        {
+          "char_start": 46,
+          "char_end": 49,
+          "abbr": "ק\"ש",
+          "expanded_he": "קריאת שמע"
+        },
+        {
+          "char_start": 125,
+          "char_end": 129,
+          "abbr": "וגו'",
+          "expanded_he": "וגומר"
+        },
+        {
+          "char_start": 130,
+          "char_end": 135,
+          "abbr": "פרש\"י",
+          "expanded_he": "פירוש רש\"י (רבי שלמה יצחקי)"
+        },
+        {
+          "char_start": 136,
+          "char_end": 140,
+          "abbr": "אפי'",
+          "expanded_he": "אפילו"
+        },
+        {
+          "char_start": 186,
+          "char_end": 189,
+          "abbr": "ע\"כ",
+          "expanded_he": "עד כאן"
+        },
+        {
+          "char_start": 209,
+          "char_end": 212,
+          "abbr": "ק\"ש",
+          "expanded_he": "קריאת שמע"
+        },
+        {
+          "char_start": 287,
+          "char_end": 292,
+          "abbr": "הקב\"ה",
+          "expanded_he": "הקדוש ברוך הוא"
+        },
+        {
+          "char_start": 294,
+          "char_end": 301,
+          "abbr": "ובמהר\"ל",
+          "expanded_he": "ובדברי המהר\"ל מפראג (מורנו הרב ליווא)"
+        },
+        {
+          "char_start": 357,
+          "char_end": 362,
+          "abbr": "עיי\"ש",
+          "expanded_he": "עיין שם"
+        },
+        {
+          "char_start": 406,
+          "char_end": 410,
+          "abbr": "בש\"ס",
+          "expanded_he": "בששה סדרים (בתלמוד)"
+        },
+        {
+          "char_start": 411,
+          "char_end": 414,
+          "abbr": "ר\"ה",
+          "expanded_he": "ראש השנה"
+        },
+        {
+          "char_start": 425,
+          "char_end": 429,
+          "abbr": "וגו'",
+          "expanded_he": "וגומר"
+        },
+        {
+          "char_start": 447,
+          "char_end": 451,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 458,
+          "char_end": 461,
+          "abbr": "ק\"ש",
+          "expanded_he": "קריאת שמע"
+        },
+        {
+          "char_start": 474,
+          "char_end": 479,
+          "abbr": "ובש\"ס",
+          "expanded_he": "ובששה סדרים (ובתלמוד)"
+        }
+      ],
+      "step_he": "הצגת דברי רש״י בקריאת שמע וייחודה בהכנעת שורש ארבע המלכויות",
+      "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 191,
+            "step_he": "דברי רש״י בקריאת שמע של יעקב ובזכותה להושעת משוח מלחמה"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 191,
+            "raw_end": 401,
+            "step_he": "שאלת ייחודה של מצות קריאת שמע והתנגדות ארבע המלכויות למלכות שמים"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 401,
+            "raw_end": 535,
+            "step_he": "ביסוס קבלת עול מלכות שמים ככח המכריע כנגד אומות העולם"
+          }
+        ]
+      }
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayigash 5:21",
+      "discourse_role": "tirutz",
+      "resolves_kushya_ids": [],
+      "source_raw": "והנה במדרש שכל הגליות נקראים ע\"ש מצרים וכבר אמרנו במק\"א שמצרים הוא כולל כל הארבע מלכיות, ע\"כ הי' עצת יעקב שתחילת ביאתו לגלות מצרים קרא ק\"ש ובזה התגבר על כח הגלות להחלישו, כי אחר הראשית נגרר הכל, אבל יוסף שכבר הי' במצרים ואין עתה אצלו התחלת הגלות לא הי' ענין לו אז לק\"ש:",
+      "source_nikud": "וְהִנֵּה בַּמִּדְרָשׁ שֶׁכׇּל הַגְלָיוֹת נִקְרָאִים ע\"ש מִצְרַיִם וּכְבָר אָמַרְנוּ במק\"א שֶׁמִּצְרַיִם הוּא כּוֹלֵל כׇּל הָאַרְבַּע מַלְכֻיוֹת, ע\"כ הָיָ' עֲצַת יַעֲקֹב שֶׁתְּחִילַּת בִּיאָתוֹ לְגָלוּת מִצְרַיִם קָרָא ק\"ש וּבָזֶה הִתְגַּבֵּר עַל כֹּחַ הַגָּלוּת לְהֶחְלִישׁוּ, כִּי אַחַר הָרָאשִׁית נִגְרָר הַכֹּל, אֲבָל יוֹסֵף שֶׁכְּבָר הָיָ' בְּמִצְרַיִם וְאֵין עַתָּה אֶצְלוֹ הַתְחָלַת הַגָּלוּת לֹא הָיָ' עִנְיָן לוֹ אָז לק\"ש:",
+      "rashei_tevos": [
+        {
+          "char_start": 29,
+          "char_end": 32,
+          "abbr": "ע\"ש",
+          "expanded_he": "על שם"
+        },
+        {
+          "char_start": 50,
+          "char_end": 55,
+          "abbr": "במק\"א",
+          "expanded_he": "במקום אחר"
+        },
+        {
+          "char_start": 89,
+          "char_end": 92,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 135,
+          "char_end": 138,
+          "abbr": "ק\"ש",
+          "expanded_he": "קריאת שמע"
+        },
+        {
+          "char_start": 264,
+          "char_end": 268,
+          "abbr": "לק\"ש",
+          "expanded_he": "לקריאת שמע"
+        }
+      ],
+      "step_he": "הכללת כל הגלויות במצרים והטעם שיעקב קרא שמע ולא יוסף"
+    },
+    {
+      "seg_index": 3,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayigash 5:22",
+      "discourse_role": "chasima",
+      "resolves_kushya_ids": [],
+      "source_raw": "ויש לומר עוד שבאשר כח הגלות הוא הסתרת אור אלקי ונסתם עיניהם ולבם של ישראל מצרת השעבוד, בזה שקרא יעקב אז ק\"ש פתח פתח לכל ישראל שיהי' ביכולת לקרא ק\"ש בגלות, ואלמלא הוא הי' כח הגלות בתוקף יותר עד שלא הי' באפשר לצמצם מחשבתו לק\"ש, וכמו ששמעתי בשם אדומו\"ר הרי\"ם זצללה\"ה מגור שמלחמת גוג ומגוג הוא שמאד מאד יהי' קשה לאיש לצמצם מחשבתו לאמור שמע ישראל:",
+      "source_nikud": "וְיֵשׁ לוֹמַר עוֹד שֶׁבַּאֲשֶׁר כֹּחַ הַגָּלוּת הוּא הַסְתָּרַת אוֹר אֱלֹקִי וְנִסְתַּם עֵינֵיהֶם וְלִבָּם שֶׁל יִשְׂרָאֵל מִצָּרַת הַשִּׁעְבּוּד, בָּזֶה שֶׁקָּרָא יַעֲקֹב אָז ק\"ש פָּתַח פֶּתַח לְכׇל יִשְׂרָאֵל שֶׁיִּהְיֶ' בִּיכוֹלֶת לִקְרֹא ק\"ש בַּגָּלוּת, וְאִלְמָלֵא הוּא הָיָ' כֹּחַ הַגָּלוּת בְּתוֹקֶף יוֹתֵר עַד שֶׁלֹּא הָיָ' בְּאֶפְשָׁר לְצַמְצֵם מַחְשַׁבְתּוֹ לק\"ש, וּכְמוֹ שֶׁשָּׁמַעְתִּי בְּשֵׁם אדומו\"ר הרי\"ם זצללה\"ה מִגּוּר שֶׁמִּלְחֶמֶת גּוֹג וּמָגוֹג הוּא שֶׁמְּאֹד מְאֹד יִהְיֶ' קָשֶׁה לְאִישׁ לְצַמְצֵם מַחְשַׁבְתּוֹ לֵאמוֹר שְׁמַע יִשְׂרָאֵל:",
+      "rashei_tevos": [
+        {
+          "char_start": 104,
+          "char_end": 107,
+          "abbr": "ק\"ש",
+          "expanded_he": "קריאת שמע"
+        },
+        {
+          "char_start": 144,
+          "char_end": 147,
+          "abbr": "ק\"ש",
+          "expanded_he": "קריאת שמע"
+        },
+        {
+          "char_start": 220,
+          "char_end": 224,
+          "abbr": "לק\"ש",
+          "expanded_he": "לקריאת שמע"
+        },
+        {
+          "char_start": 242,
+          "char_end": 249,
+          "abbr": "אדומו\"ר",
+          "expanded_he": "אדוני מורי ורבי"
+        },
+        {
+          "char_start": 250,
+          "char_end": 255,
+          "abbr": "הרי\"ם",
+          "expanded_he": "הרי\"ם (בעל חידושי הרי\"ם)"
+        },
+        {
+          "char_start": 256,
+          "char_end": 263,
+          "abbr": "זצללה\"ה",
+          "expanded_he": "זכר צדיק וקדוש לברכה לחיי העולם הבא"
+        }
+      ],
+      "step_he": "פתיחת הפתח לדורות לקרוא שמע בגלות וצמצום המחשבה בדברי החידושי הרי״ם"
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-vayigash-5675-05-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 411,
+        "char_end": 429,
+        "exact_text": "ר\"ה שמע ישראל וגו'"
+      },
+      "category": "bavli",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "ראש השנה ל״ב ע״ב",
+      "sefaria_ref": "Rosh Hashanah 32b:16",
+      "sefaria_url": "https://www.sefaria.org/Rosh_Hashanah_32b.16",
+      "canonical_excerpt_he": "אָמַר רַב הוּנָא, תָּא שְׁמַע: ״שְׁמַע יִשְׂרָאֵל ה׳ אֱלֹהֵינוּ ה׳ אֶחָד״ — מַלְכוּת, דִּבְרֵי רַבִּי יוֹסֵי. רַבִּי יְהוּדָה אוֹמֵר: אֵינָהּ מַלְכוּת.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vayigash-5675-05-01"
+      },
+      "quote_spans": [
+        [
+          31,
+          49
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org"
+    },
+    {
+      "citation_id": "cit-vayigash-5675-05-02",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 12,
+        "char_end": 37,
+        "exact_text": "לא נפל על צוארי יוסף מפני"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "רש\"י על בראשית מ״ו:כ״ט:ג׳",
+      "sefaria_ref": "Rashi on Genesis 46:29:3",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_46.29.3",
+      "canonical_excerpt_he": "ויבך על צואריו עוד. לְשׁוֹן הַרְבּוֹת בְּכִיָּה, וְכֵן כִּי לֹא עַל אִישׁ יָשִׂים עוֹד (איוב ל\"ד), לְשׁוֹן רִבּוּי הוּא – אֵינוֹ שָׂם עָלָיו עֲלִילוֹת נוֹסָפוֹת עַל חֲטָאָיו; אַף כָּאן הִרְבָּה וְהוֹסִיף בִּבְכִי יוֹתֵר עַל הָרָגִיל; אֲבָל יַעֲקֹב לֹא נָפַל עַל צַוְּארֵי יוֹסֵף וְלֹא נְשָׁקוֹ, וְאָמְרוּ רַבּוֹתֵינוּ, ש",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vayigash-5675-05-02"
+      },
+      "quote_spans": [
+        [
+          248,
+          278
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+    },
+    {
+      "citation_id": "cit-vayigash-5675-05-03",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 85,
+        "char_end": 112,
+        "exact_text": "אל העם שמע ישראל אתם קריבים"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "רש\"י על זבחים ק״ב ע״א:ד׳:ג׳",
+      "sefaria_ref": "Rashi on Zevachim 102a:4:3",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Zevachim_102a.4.3",
+      "canonical_excerpt_he": "בן בנה - פנחס משוח מלחמה כדאשכחן במדין אותם ואת פנחס בן אלעזר הכהן לצבא והוא המדבר אל העם שמע ישראל אתם קרבים היום למלחמה על אויביכם:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-vayigash-5675-05-03"
+      },
+      "quote_spans": [
+        [
+          83,
+          109
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Zevachim_102a.4.3"
+    },
+    {
+      "citation_id": "cit-vayigash-5675-05-04",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 92,
+        "char_end": 129,
+        "exact_text": "שמע ישראל אתם קריבים היום למלחמה וגו'"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "תולדות יעקב יוסף, שופטים ר״מ",
+      "sefaria_ref": "Toldot Yaakov Yosef, Shoftim 240",
+      "sefaria_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shoftim_240",
+      "canonical_excerpt_he": "והי' כקרבכם אל המלחמה ונגש הכהן ודבר אל העם ואמר אליהם שמע ישראל אתם קריבים היום למלחמה על אויביכם אל ירך לבבכם אל ת[י]ראו ואל תחפזו ואל תערצו מפניהם וגו' כי ה' אלהיכם ההולך עמכם להלחם לכם וגו' ודברו השוטרים מי האיש אשר בנה בית חדש ולא חנכו וגו' ומי האיש אשר נטע כרם ולא חללו וגו' ומי האיש אשר ארש אשה וגו' ויספו השוטרים",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayigash-5675-05-04"
+      },
+      "quote_spans": [
+        [
+          55,
+          87
+        ]
+      ],
+      "chain_children": [
+        {
+          "citation_id": "cit-vayigash-5675-05-05",
+          "sefaria_ref": "Bnei Yissaschar, Tamuz and Av 1:9:3",
+          "display_he": "בני יששכר, תמוז-אב א׳:ט׳:ג׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Eichen edition. Jerusalem, 2011",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH003027478/NLI"
+    },
+    {
+      "citation_id": "cit-vayigash-5675-05-05",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 102,
+        "char_end": 129,
+        "exact_text": "אתם קריבים היום למלחמה וגו'"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "בני יששכר, תמוז-אב א׳:ט׳:ג׳",
+      "sefaria_ref": "Bnei Yissaschar, Tamuz and Av 1:9:3",
+      "sefaria_url": "https://www.sefaria.org/Bnei_Yissaschar,_Tamuz_and_Av_1.9.3",
+      "canonical_excerpt_he": "ומעתה תשכיל ותתבונן דבריהם ז\"ל במשנה בענין הכהן משיח מלחמה שהי' מדבר אל העם אתם קריבים היום למלחמה על אויביכם וכו'. לא יהודה על שמעון וכו' לפי דברנו הנ\"ל תבין דיהודה עם שמעון אפי' בשעת הזעם הם מצורפין ומרחמין זה ע\"ז. ותבין ג\"כ מה שעפ\"י קביעות שלנו ביום שחל יום א' דחג הפסח בו ביום היא הקביעות של ט' באב ומנהג ישראל לעשות",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayigash-5675-05-05"
+      },
+      "quote_spans": [
+        [
+          76,
+          98
+        ]
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-vayigash-5675-05-04",
+          "sefaria_ref": "Toldot Yaakov Yosef, Shoftim 240",
+          "display_he": "תולדות יעקב יוסף, שופטים ר״מ",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Bnei Yisaschar, Piotrkow 1883",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001763733"
+    },
+    {
+      "citation_id": "cit-vayigash-5675-05-06",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 149,
+        "char_end": 179,
+        "exact_text": "זכות אלא קריאת שמע כדאי שיושיע"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "רש\"י על דברים כ׳:ג׳:א׳",
+      "sefaria_ref": "Rashi on Deuteronomy 20:3:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Deuteronomy_20.3.1",
+      "canonical_excerpt_he": "שמע ישראל. אֲפִלּוּ אֵין בָּכֶם זְכוּת אֶלָּא קְרִיאַת שְׁמַע בִּלְבַד, כְּדַאי אַתֶּם שֶׁיּוֹשִׁיעַ אֶתְכֶם:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vayigash-5675-05-06"
+      },
+      "quote_spans": [
+        [
+          32,
+          100
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001969084"
+    },
+    {
+      "citation_id": "cit-vayigash-5675-05-07",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 283,
+        "char_end": 292,
+        "exact_text": "נגד הקב\"ה"
+      },
+      "category": "maharal",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "גור אריה על במדבר ל״א:ג׳:ג׳",
+      "sefaria_ref": "Gur Aryeh on Bamidbar 31:3:3",
+      "sefaria_url": "https://www.sefaria.org/Gur_Aryeh_on_Bamidbar_31.3.3",
+      "canonical_excerpt_he": "שהעומד כנגד ישראל כאילו עומד נגד הקדוש ברוך הוא. והיינו מפני שכתיב (יהושע ז, ט) \"והכריתו את שמינו מן הארץ ומה תעשה לשמך הגדול\", כי שם ה' נקרא על ישראל, ולפיכך העומד עליהם כאילו עומד על הקדוש ברוך הוא:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayigash-5675-05-07"
+      },
+      "quote_spans": [
+        [
+          29,
+          47
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Gur Aryeh, Machon Yerushalyim, 1989-1995",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001106286/NLI"
+    },
+    {
+      "citation_id": "cit-vayigash-5675-05-08",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 47,
+        "char_end": 78,
+        "exact_text": "ונסתם עיניהם ולבם של ישראל מצרת"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תפארת יהונתן על תורה מ״ז:כ״ח:א׳",
+      "sefaria_ref": "Tiferet Yehonatan on Torah, Genesis 47:28:1",
+      "sefaria_url": "https://www.sefaria.org/Tiferet_Yehonatan_on_Torah,_Genesis_47.28.1",
+      "canonical_excerpt_he": "ויחי יעקב בארץ מצרים שבע עשרה שנה ויהי ימי יעקב שני חייו שבע שנים וארבעים ומאת שנה. איתא במדרש והביאו רש\"י למה פרשה זו סתומה לפי שכיון שנפטר יעקב אבינו נסתמו עיניהם ולבם של ישראל מצרות השעבוד דבר אחר שביקש לגלות את הקץ לבניו ונסתם ממנו. ויש להתבונן בזה דהא השעבוד לא התחיל רק אחר מיתת כל השבטים כדכתיב וימת יוסף ואחיו וכ",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vayigash-5675-05-08"
+      },
+      "quote_spans": [
+        [
+          152,
+          184
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Tiferet_Yehonatan_on_Torah,_Genesis_47.28.1"
+    },
+    {
+      "citation_id": "cit-vayigash-5675-05-09",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 60,
+        "char_end": 90,
+        "exact_text": "ולבם של ישראל מצרת השעבוד, בזה"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "פרי צדיק, ויחי ה׳:א׳",
+      "sefaria_ref": "Peri Tzadik, Vayechi 5:1",
+      "sefaria_url": "https://www.sefaria.org/Peri_Tzadik,_Vayechi_5.1",
+      "canonical_excerpt_he": "ויחי יעקב וגו' במ\"ר למה פרשה זו סתומה כו' אלא כיון שנפטר אבינו יעקב התחילה שעבוד מצרים ד\"א מפני שביקש יעקב אבינו לגלות את הקץ ונסתם ממנו ד\"א מפני שסתם ממנו כל צרות שבעולם. כל הטעמים יש להבין אבל עיקר המכוון עפמ\"ש בזוה\"ק (ריו ב) מה כ' לעילא וישב ישראל וגו' וכ' ויחי יעקב דלא אתחזי לאפרשא בין דא לדא וכו' ואמרנו דעיקר הפסק",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vayigash-5675-05-09"
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pri Tzaddik, Lublin, 1901",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001986677"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-vayigash-5675-05-04",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "ברש\"י שיעקב לא נפל על צוארי יוסף מפני שק",
+      "target_work": {
+        "sefer_he": "פרשת וארא",
+        "author_he": "רבי שמואל בורנשטיין מסוכטשוב",
+        "intellectual_stream": "intra_shem_mishmuel",
+        "stream_label_he": "שם משמואל במקומות אחרים"
+      },
+      "display_ref_he": "שם משמואל, וארא ה׳:א׳–ז׳",
+      "sefaria_ref": "Shem MiShmuel, Vaera 5:1-7",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vaera_5.1-7",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "שנת תרע\"ג. וארא אל אברהם וגו'. וכל המפרשים טרחו לפרש ההמשך לפרשה של מעלה ולכלול בזה תשובה למשה על שאלתו למה הרעות לעם הזה למה זה שלחתני, וכבר דברנו מזה, ונאמר עוד בעזה\"י, דהנה במדרש דד' לשונות של גאולה הם כנגד ד' גזירות, ובבעל הטורים שהם כנגד ד' גליות, ובאמת הכל אחד, שבאשר גלות מצרים כולל כל הארבע גליות, ע\"כ הגיע כחם לגזור הארבע גזירות כמספר הארבע גליות, וע\"כ הארבע לשונות של גאולה שהם נגד ד' גזירות הם נמי נגד ארבע גליות, והנה כבר אמרנו שארבע מלכיות הם כחות מתנגדים להקדושה ומושכים להרע, ושלש מלכיות הראשונות מושכים לע\"ז ג\"ע ושפ\"ד, בבל הי' ענינם ע\"ז, ובמדרש שכוונת נבוכדנצר בהצלם להכשיל את ישראל בחטא ע\"ז, פרס ומדי הי' ענינה ג\"ע וסעודתו של אחשורוש לעד, יון הי' שפ\"ד, ויובן עם מה שביארנו במק\"א שכל מיתה אף שלא יצא ממנו דם מכונה בשם שפ\"ד, והטעם לפי מ\"ש הארז\"ל שרביעית דם שבאדם הוא ממוצע בין הנפש שהיא רוחני לבין הגוף...",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "המחבר עצמו בפרשת וארא מקביל בין ארבע לשונות הגאולה לבין ארבע הגזירות בגלות מצרים.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5675-05-04",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 3,
+          "total": 9
+        },
+        "blind_target_thesis_he": "המאמר מבאר שגלות מצרים כוללת את ארבע הגלויות וכנגדן נאמרו ארבע לשונות גאולה מול הגזירות."
+      },
+      "one_line_note_he": "מאמר נוסף של המחבר המקביל בין דרגות הגאולה ממצרים לשעבוד הגלויות.",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL01"
+    },
+    {
+      "parallel_id": "par-vayigash-5675-05-05",
+      "tier": "iyun",
+      "seg_index": 3,
+      "dibur_hamatchil_he": "פתח פתח לכל ישראל לקרוא ק״ש בגלות",
+      "target_work": {
+        "sefer_he": "ליקוטי הלכות",
+        "author_he": "רבי נתן מברסלב",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית וחב\"ד",
+        "court_id": "breslov",
+        "reliability": "primary"
+      },
+      "display_ref_he": "ספר ליקוטי הלכות אורח חיים א (קטע תתתתתתפ״ו)",
+      "sefaria_ref": "Otzaria:ספר ליקוטי הלכות אורח חיים א#2486",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Otzaria Open Library (Source Licenses / CC BY-NC-SA 4.0)",
+      "target_excerpt_he": "הַצַּדִּיק וְעַל-כֵּן הוּא דַּיְקָא בָּכָה לְגָרֵשׁ בְּחִינַת הַשִּׁפְחָה בִּישָׁא אִמָּא דְּעֵרֶב רַב שֶׁהוּא טְחוֹל מָרָה שְׁחוֹרָה לְגָרְשָׁהּ עַל-יְדֵי הַדְּמָעוֹת וְיַעֲקֹב קִבֵּל אָז עֹל מַלְכוּת שָׁמַיִם בִּקְרִיאַת שְׁמַע שֶׁבַּכֹּחַ הַזֶּה מְגָרֵשׁ יוֹסֵף הַצַּדִּיק הַשִּׁפְחָה בִּישָׁא עַל-יְדֵי הַדְּמָעוֹת כִּי עִקַּר בְּחִינַת קְרִיאַת שְׁמַע נִמְשָׁךְ מִבְּחִינַת יַעֲקֹב יִשְׂרָאֵל בִּבְחִינַת שְׁמַע יִשְׂרָאֵל יִשְׂרָאֵל סָבָא שֶׁהוּא נִכְלָל בְּאַחְדוּתוֹ יִתְבָּרַךְ בִּבְחִינַת ה' אֱלֹקֵינוּ ה' אֶחָד וּבְכֹחוֹ יֵשׁ לָנוּ בְּנֵי יִשְׂרָאֵל כֹּחַ לְקַבֵּל עָלֵינוּ עֹל מַלְכוּת שָׁמַיִם וּלְיַחֵד שְׁמוֹ יִתְבָּרַךְ בִּקְרִיאַת שְׁמַע בְּכָל יוֹם כִּי יַעֲקֹב וְיוֹסֵף כַּחֲדָא חֲשִׁיבֵי וְעִקַּר תִּקּוּן נַפְשׁוֹת יִשְׂרָאֵל לִזְכּוֹת לַעֲמֹד בַּנִּסָּיוֹן בְּגָלוּת מִצְרַיִם שֶׁהוּא בְּחִינַת...",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "בליקוטי הלכות מבואר כי יעקב המשיך את בחינת קבלת עול מלכות שמים ליוסף ולבני ישראל, וכוח זה מאפשר לעמוד בניסיון השעבוד ובחשכת מצרים.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5675-05-05",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 3,
+          "total": 9
+        },
+        "blind_target_thesis_he": "יעקב קיבל עול מלכות שמים בקריאת שמע ובכוחו יש לישראל כוח לייחד השם בגלות"
+      },
+      "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%91%D7%A8%D7%A1%D7%9C%D7%91/%D7%9C%D6%B4%D7%A7%D6%BC%D7%95%D6%BC%D7%98%D6%B5%D7%99%20%D7%94%D6%B2%D7%9C%D6%B8%D7%9B%D7%95%D6%B9%D7%AA/%D7%A1%D7%A4%D7%A8%20%D7%9C%D7%99%D7%A7%D7%95%D7%98%D7%99%20%D7%94%D7%9C%D7%9B%D7%95%D7%AA%20%D7%90%D7%95%D7%A8%D7%97%20%D7%97%D7%99%D7%99%D7%9D%20%D7%90.txt",
+      "source_license_url": "https://github.com/Otzaria/otzaria-library",
+      "source_version_title": "Otzaria Open Jewish Library",
+      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%91%D7%A8%D7%A1%D7%9C%D7%91/%D7%9C%D6%B4%D7%A7%D6%BC%D7%95%D6%BC%D7%98%D6%B5%D7%99%20%D7%94%D6%B2%D7%9C%D6%B8%D7%9B%D7%95%D6%B9%D7%AA/%D7%A1%D7%A4%D7%A8%20%D7%9C%D7%99%D7%A7%D7%95%D7%98%D7%99%20%D7%94%D7%9C%D7%9B%D7%95%D7%AA%20%D7%90%D7%95%D7%A8%D7%97%20%D7%97%D7%99%D7%99%D7%9D%20%D7%90.txt",
+      "guiding_question_he": "כיצד הכשיר יעקב בקריאת שמע שלו את הדורות הבאים לעמוד בניסיון גלות מצרים?"
+    },
+    {
+      "parallel_id": "par-vayigash-5675-05-06",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "לא נפל על צוארי יוסף מפני שקרא ק״ש",
+      "target_work": {
+        "sefer_he": "שפת אמת",
+        "author_he": "רבי יהודה אריה ליב אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק, פשיסחא וגור",
+        "court_id": "gur",
+        "reliability": "primary"
+      },
+      "display_ref_he": "שפת אמת, בראשית, ויגש ו׳:ד׳",
+      "sefaria_ref": "Sefat Emet, Genesis, Vayigash 6:4",
+      "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_6.4",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "נודע דברי מהר\"ל ז\"ל בס' גור ארי' על מ\"ש חז\"ל יעקב לא נשקו שקרא את שמע. וביאר כי בעת בוא אל הצדיק איזה אהבה ושמחה מכניסו לשמים לאהבת הבורא. לכן קרא אז בכוונה קריאת שמע. ועפ\"י הפשוט טעם הדבר כי ירא לנפשו שעי\"ז האהבה ישכח ממנו אהבת הבורא לכן הוא מתדבק מקודם בו ית' ועי\"ז נשכח ממנו אהבה הגשמיות. וזה ענין מ\"ש בכל לבבך בב' יצריך והיתכן לאהוב ה' ביצה\"ר. רק שע\"י היצה\"ר מתקשר האדם באהבת הבורא בעבור יראת היצה\"ר. אם אמנם כי הפי' עמוק מזה. אבל ע\"י זה הדרך יוכל אחר כך להפוך גם את כל היצה\"ר לעבודת הבורא כי עי\"ז הדרך נמצא נולד טוב מהיצר. ועי\"ז מתהפך לטוב. וכענין זה אמרו חז\"ל כתיב לה' הארץ וכתיב והארץ נתן לבני אדם כאן קודם ברכה כו' וכי אחר הברכה אינו לה' ח\"ו. אמנם אחר הברכה ניתן לבני אדם שיוכל להיות לה' אף כי הוא לבני אדם. שע\"י הברכה מתקשר המעשה בקדושה. וזה הוא הברכה שאחר האכילה שהוא העיקר [שמפורש בתורה] כמ\"ש חז\"ל כשהוא שבע...",
+      "relationship_type": "dialectical_contrast",
+      "footnote_he": "בעוד כאן מבוארת הקריאה כנשק נגד ארבע המלכויות, השפת אמת מפרש על פי המהר״ל שיעקב חשש שהשמחה והאהבה ליוסף ישכיחו אהבת הבורא והפכן לקדושה.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5675-05-06",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "מסביר שיעקב קרא שמע בפגישתו כדי להעלות את האהבה והשמחה הגשמית ולהפכה לאהבת הבורא."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213",
+      "shared_anchors": [
+        "Rashi on Genesis 46:29:3"
+      ],
+      "guiding_question_he": "האם קריאת שמע של יעקב כוונה להכנעת האומות שבחוץ או לניתוב האהבה שבלב?"
+    },
+    {
+      "parallel_id": "par-vayigash-5675-05-07",
+      "tier": "ayen_od",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "יעקב קרא שמע ולא יוסף",
+      "target_work": {
+        "sefer_he": "שפתי חכמים",
+        "author_he": "ראשונים / קבלה",
+        "intellectual_stream": "kabbalah_rishonim",
+        "stream_label_he": "קבלה, ראשונים ומחשבה",
+        "reliability": "primary"
+      },
+      "display_ref_he": "שפתי חכמים, בראשית מ״ו:כ״ט:ד׳",
+      "sefaria_ref": "Siftei Chakhamim, Genesis 46:29:4",
+      "sefaria_url": "https://www.sefaria.org/Siftei_Chakhamim%2C_Genesis_46.29.4",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "ואמרו רבותינו שהיה קורא את שמע. מקשים העולם דילמא היה עומד ומתפלל. ונראה לי דהא אמרו רבותינו ז\"ל (ברכות כז.) אסור לעבור לפני המתפלל כדי שלא יבטל כוונתו וכ\"ש יוסף איך נפל על צואריו שמא יבטל כוונת יעקב וכו' אבל ק\"ש עיקר הכוונה היא בפסוק ראשון דהוא עיקר קבלת עול מלכות שמים והוא נפל עליו לאחר שקרא פסוק ראשון. ואם תאמר ולמה יוסף לא קרא ג\"כ את שמע וי\"ל דיוסף היה עוסק במצות כיבוד אביו ועוסק במצוה פטור מן המצוה. ועי\"ל ויוסף היה פוטר עצמו בפסוק ראשון מפני שהיה טרוד כדאמרי' (ברכות יג:) שמע ישראל וגו' זה היה ק\"ש של רבי יהודה הנשיא מפני שהיה טרוד בגירסא עם התלמידים:",
+      "relationship_type": "halachic_bridge",
+      "footnote_he": "בשונה מן הנימוק ההיסטורי שיוסף כבר היה בתוך מצרים, בשפתי חכמים מובא שיוסף היה פטור משום כיבוד אב או שקרא פסוק ראשון בלבד.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5675-05-07",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "יעקב קרא פסוק ראשון של שמע ולכן נפל יוסף על צואריו, ויוסף היה עוסק במצוות כיבוד אב."
+      },
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Siftei_Chakhamim%2C_Genesis_46.29.4",
+      "shared_anchors": [
+        "Rashi on Genesis 46:29:3"
+      ],
+      "one_line_note_he": "הסבר הלכתי בשפתי חכמים מדוע נמנע יוסף מקריאת שמע מחמת עוסק במצווה"
+    }
+  ],
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-vayigash-5675-05-s02-048",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 40,
+        "char_end": 55,
+        "exact_text": "כבר אמרנו במק\"א"
+      },
+      "cue_kind": "generic_self",
+      "target_unit_ref": "Shem MiShmuel, Vaera 5:1-7",
+      "display_ref_he": "שם משמואל, וארא ה׳:א׳–ז׳",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vaera_5.1-7",
+      "target_excerpt_he": "שנת תרע\"ג. וארא אל אברהם וגו'. וכל המפרשים טרחו לפרש ההמשך לפרשה של מעלה ולכלול בזה תשובה למשה על שאלתו למה הרעות לעם הזה למה זה שלחתני, וכבר דברנו מזה, ונאמר עוד בעזה\"י, דהנה במדרש דד' לשונות של גאולה הם כנגד ד' גזירות, ובבעל הטורים שהם כנגד ד' גליות, ובאמת הכל אחד, שבאשר גלות מצרים כולל כל הארבע גליות, ע\"כ הגיע כחם לגזור הארבע גזירות כמספר הארבע גליות, וע\"כ הארבע לשונות של גאולה שהם נגד ד' גזירות הם נמי נגד ארבע גליות, והנה כבר אמרנו שארבע מלכיות הם כחות מתנגדים להקדושה ומושכים להרע, ושלש מלכיות הראשונות מושכים לע\"ז ג\"ע ושפ\"ד, בבל הי' ענינם ע\"ז, ובמדרש שכוונת נבוכדנצר בהצלם להכשיל את ישראל בחטא ע\"ז, פרס ומדי הי' ענינה ג\"ע וסעודתו של אחשורוש",
+      "resolution_method": "blind_verified",
+      "confidence": 0.85
+    }
+  ]
+}

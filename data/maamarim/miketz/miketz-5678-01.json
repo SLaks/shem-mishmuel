@@ -1941,7 +1941,7 @@
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "kushya_target",
       "display_ref_he": "אסתר רבה, פתיחתא ז׳",
       "sefaria_ref": "Esther Rabbah, Proem 7",
       "sefaria_url": "https://www.sefaria.org/Esther_Rabbah,_Proem_7",
@@ -3419,7 +3419,7 @@
       },
       "category": "bavli",
       "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
+      "usage_role": "proof_text",
       "display_ref_he": "בבא בתרא כ״ה ע״ב",
       "sefaria_ref": "Bava Batra 25b:8",
       "sefaria_url": "https://www.sefaria.org/Bava_Batra_25b.8",
@@ -3786,7 +3786,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "diyuk_wording",
       "display_ref_he": "איוב י״ב:י״ד",
       "sefaria_ref": "Job 12:14",
       "sefaria_url": "https://www.sefaria.org/Job_12.14",
@@ -3794,8 +3794,13 @@
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "יַ֭הֲרוֹס וְלֹ֣א יִבָּנֶ֑ה",
+        "diyuk_span": [
+          5,
+          31
+        ]
       },
       "verification": {
         "status": "verified_exact",
@@ -3836,7 +3841,7 @@
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
+      "usage_role": "diyuk_wording",
       "display_ref_he": "בראשית רבה צ״א:א׳",
       "sefaria_ref": "Bereshit Rabbah 91:1",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_91.1",
@@ -3844,8 +3849,13 @@
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "עֲצָתָן שֶׁל שְׁבָטִים",
+        "diyuk_span": [
+          92,
+          114
+        ]
       },
       "verification": {
         "status": "verified_exact",
@@ -3894,7 +3904,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "kushya_target",
       "display_ref_he": "תהלים ק״ו:י״ח",
       "sefaria_ref": "Psalms 106:18",
       "sefaria_url": "https://www.sefaria.org/Psalms_106.18",
@@ -4119,7 +4129,7 @@
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
+      "usage_role": "proof_text",
       "display_ref_he": "בראשית רבה צ״א:א׳",
       "sefaria_ref": "Bereshit Rabbah 91:1",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_91.1",
@@ -5266,7 +5276,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
+      "usage_role": "proof_text",
       "display_ref_he": "בראשית מ׳:כ״ג",
       "sefaria_ref": "Genesis 40:23",
       "sefaria_url": "https://www.sefaria.org/Genesis_40.23",

@@ -1,0 +1,815 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "vayigash-5672-03",
+  "volume_id": "bereishis",
+  "section_id": "vayigash",
+  "sequence_in_year": 3,
+  "year": {
+    "hebrew": "תרע\"ב",
+    "numeric": 5672,
+    "historical_era": "pre_wwi_sochatchov",
+    "era_label_he": "לפני מלה\"ע א׳ – סוכטשוב (תר\"ע–תרע\"ד)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_vayigash",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תרע\"ב"
+  },
+  "title": {
+    "header_he": "בהלת השבטים מבקיעת אור יוסף והדמיון ליום הדין",
+    "subtitle_he": "מהסתרת הפנים הגלותית אל תוכחת הגילוי שלעתיד לבוא",
+    "dibur_hamatchil_he": "ולא יכלו אחיו לענות אותו כי נבהלו מפניו, ולא נאמר"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Vayigash 2:8-9",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.2.8-9",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Vayigash 2",
+    "maamar_index_in_chapter": 3,
+    "chapter_maamar_count": 6
+  },
+  "mavo": {
+    "summary_he": "המאמר מפרש מדוע נבהלו אחי יוסף מפניו דווקא בעת ההתוודעות, ומקביל זאת לבושת יום הדין שבו יתגלה כבוד ה׳ לעין כל.",
+    "opening_anchor": {
+      "display_ref_he": "בראשית מ״ה:ג׳",
+      "sefaria_ref": "Genesis 45:3",
+      "sefaria_url": "https://www.sefaria.org/Genesis_45.3",
+      "focus_quote_he": "ולא יכלו אחיו לענות"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "מדוע נאמר כי נבהלו אחיו מפניו ולא נאמר נבהלו ממנו?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          1
+        ]
+      },
+      {
+        "kushya_id": "k2",
+        "label_he": "קושיא ב׳",
+        "question_he": "כיצד יוכיח הקב״ה כל אדם ביום הדין במראה של אוכיחך ואערכה לעיניך בלא דברים?",
+        "raised_in_seg": 2,
+        "resolved_in_segs": [
+          2
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "אור קדושה שהיה עצור ונסתר בוקע בעוצמה יתרה בעת התגלותו, ועצם ראיית האמת מביאה את האדם להכרת טעותו ולבושה בלא צורך בדיבור.",
+      "intellectual_roots": [
+        "בראשית רבה",
+        "גמרא שבת",
+        "ספר הזוהר"
+      ]
+    },
+    "avodah_takeaway_he": "לזכור בכל עת שהקב״ה מביט ומאזין לכל מחשבה ותנועה שבלב עוד קודם בוא יום הדין."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayigash 2:8",
+      "discourse_role": "diyuk",
+      "resolves_kushya_ids": [],
+      "source_raw": "ולא יכלו אחיו לענות אותו כי נבהלו מפניו, ולא נאמר ממנו, נראה דמפניו דייקא היינו דעד כה שהסתיר עצמו מהם, הסתיר עצמו גם במראית פניו, אף שחכמת אדם תואר פניו, ובלי ספק שהי' פניו מאירים מאד כעין מעשה דנתן צוציתא, ועוד שהיו זיו איקונין של יעקב דומה לו ושופרי' דיעקב מעין שופרי' דאדה\"ר, מ\"מ לא הכירו בו מאומה והי' נדמה להם רק כאיש חכם מחכמי האומות ולא יותר, ובודאי לא נקל הוא להסתיר עצמו כ\"כ, ובפני אנשים חכמים וצדיקים כמו השבטים שבודאי הי' מבינים בצורת הפרצוף, וע\"כ כשהתודע עצמו להם הי' כל האורות שבפניו בוקעים עוד יותר, כטבע כל דבר העצור כשהתפרץ לצאת בוקע ויוצא בכח גדול מאד והי' פניו בודאי נורא מאד, ובזה נבהלו מפניו דייקא ולשון נבהל הוא כמו עומד משומם ומתפעל לאמר מה זאת, לפני רגע הי' נראה כאיש פשוט, וכמו רגע נהפך למראה מלאך ה' נורא מאד, ומזה הבינו עד כמה טעו בו בעת שמכרוהו שחשבוהו למחויב מיתה והנה הוא איש רם ונשא וגבה מאד, והי' העולם חשך בפניהם שלאיש כזה עשו מה שעשו, עד שלא יכלו לדבר ולא הי' להם מצח להרים ראש, ובזה יש לפרש פני שבת נקבלה והבן:",
+      "source_nikud": "וְלֹא יָכְלוּ אֶחָיו לַעֲנוֹת אוֹתוֹ כִּי נִבְהֲלוּ מִפָּנָיו, וְלֹא נֶאֱמַר מִמֶּנּוּ, נִרְאֶה דְּמִפָּנָיו דַּיְיקָא הַיְינוּ דְּעַד כֹּה שֶׁהִסְתִּיר עַצְמוֹ מֵהֶם, הִסְתִּיר עַצְמוֹ גַּם בְּמַרְאִית פָּנָיו, אַף שֶׁחָכְמַת אָדָם תּוֹאַר פָּנָיו, וּבְלִי סָפֵק שֶׁהָיָ' פָּנָיו מְאִירִים מְאֹד כְּעֵין מַעֲשֶׂה דְּנָתַן צוּצִיתָא, וְעוֹד שֶׁהָיוּ זִיו אִיקוֹנִין שֶׁל יַעֲקֹב דּוֹמֶה לוֹ וְשׁוּפְרֵי' דְּיַעֲקֹב מֵעֵין שׁוּפְרֵי' דאדה\"ר, מ\"מ לֹא הִכִּירוּ בּוֹ מְאוּמָה וְהָיָ' נִדְמֶה לָהֶם רַק כְּאִישׁ חָכָם מֵחַכְמֵי הָאוּמּוֹת וְלֹא יוֹתֵר, וּבְוַדַּאי לֹא נָקֵל הוּא לְהַסְתִּיר עַצְמוֹ כ\"כ, וּבִפְנֵי אֲנָשִׁים חֲכָמִים וְצַדִּיקִים כְּמוֹ הַשְּׁבָטִים שֶׁבְּוַדַּאי הָיָ' מְבִינִים בְּצוּרַת הַפַּרְצוּף, וע\"כ כְּשֶׁהִתְוַדַּע עַצְמוֹ לָהֶם הָיָ' כׇּל הָאוֹרוֹת שֶׁבְּפָנָיו בּוֹקְעִים עוֹד יוֹתֵר, כְּטֶבַע כׇּל דָּבָר הֶעָצוּר כְּשֶׁהִתְפָּרֵץ לָצֵאת בּוֹקֵעַ וְיוֹצֵא בְּכֹחַ גָּדוֹל מְאֹד וְהָיָ' פָּנָיו בְּוַדַּאי נוֹרָא מְאֹד, וּבָזֶה נִבְהֲלוּ מִפָּנָיו דַּיְיקָא וּלְשׁוֹן נִבְהָל הוּא כְּמוֹ עוֹמֵד מְשׁוֹמֵם וּמִתְפַּעֵל לֵאמֹר מַה זֹּאת, לִפְנֵי רֶגַע הָיָ' נִרְאֶה כְּאִישׁ פָּשׁוּט, וּכְמוֹ רֶגַע נֶהְפַּךְ לְמַרְאֵה מַלְאַךְ ה' נוֹרָא מְאֹד, וּמִזֶּה הֵבִינוּ עַד כַּמָּה טָעוּ בּוֹ בְּעֵת שֶׁמְּכָרוּהוּ שֶׁחֲשָׁבוּהוּ לַמְחוּיָּב מִיתָה וְהִנֵּה הוּא אִישׁ רָם וְנִשָּׂא וְגָבַהּ מְאֹד, וְהָיָ' הָעוֹלָם חֹשֶׁךְ בִּפְנֵיהֶם שֶׁלְּאִישׁ כָּזֶה עָשׂוּ מַה שֶׁעָשׂוּ, עַד שֶׁלֹּא יָכְלוּ לְדַבֵּר וְלֹא הָיָ' לָהֶם מֵצַח לְהָרִים רֹאשׁ, וּבָזֶה יֵשׁ לְפָרֵשׁ פְּנֵי שַׁבָּת נְקַבְּלָהּ וְהָבֵן:",
+      "rashei_tevos": [
+        {
+          "char_start": 272,
+          "char_end": 278,
+          "abbr": "דאדה\"ר",
+          "expanded_he": "דאדם הראשון"
+        },
+        {
+          "char_start": 280,
+          "char_end": 283,
+          "abbr": "מ\"מ",
+          "expanded_he": "מכל מקום"
+        },
+        {
+          "char_start": 381,
+          "char_end": 384,
+          "abbr": "כ\"כ",
+          "expanded_he": "כל כך"
+        },
+        {
+          "char_start": 455,
+          "char_end": 459,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        }
+      ],
+      "step_he": "התפרצות אור פני יוסף שהיה עצור והתדהמת השבטים מטעותם",
+      "glosses_he": [
+        {
+          "char_start": 190,
+          "char_end": 206,
+          "phrase_he": "מעשה דנתן צוציתא",
+          "gloss_he": "מעשה בגמרא באדם שקדושתו ותשובתו גרמו לפניו להאיר באור מופלא"
+        },
+        {
+          "char_start": 218,
+          "char_end": 229,
+          "phrase_he": "זיו איקונין",
+          "gloss_he": "הדרת אור הפנים ודמות הקדושה המיוחדת"
+        }
+      ]
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayigash 2:9",
+      "discourse_role": "chasima",
+      "resolves_kushya_ids": [],
+      "source_raw": "וזה שאיתא במדרש אוי לנו מיום הדין אוי לנו מיום התוכחה יוסף קוטנן של שבטים וכו' לכשיבוא הקב\"ה ויוכיח כל אחד ואחד לפי מה שהוא שנאמר אוכיחך ואערכך לעיניך עאכו\"כ, והיינו שלעתיד שיתגלה כבוד ה' ויראה כל אחד בעיניו שמלא כל הארץ כבודו, והוא רואה ומביט מאזין ומקשיב לכל תנועה קלה ומחשבה שבלב האדם, יזכור כל אדם למי עוללתי כה, ובפני מי עשיתי מה שעשיתי, וזה שכתוב אוכיחך ואערכה לעיניך, היינו שאין אומר ואין דברים רק שיהי' נערך לפני כל איש ואיש ומעצמו יראה ויבין מה עשה, בודאי הבושה ידכא לארץ חיתו ולא ישאר עוד לא פה לדבר ולא מצח להרים ראש:",
+      "source_nikud": "וְזֶה שְׁאֵיתָא בַּמִּדְרָשׁ אוֹי לָנוּ מִיּוֹם הַדִּין אוֹי לָנוּ מִיּוֹם הַתּוֹכָחָה יוֹסֵף קוּטְנַן שֶׁל שְׁבָטִים וכו' לִכְשֶׁיָּבוֹא הקב\"ה וְיוֹכִיחַ כָּל אֶחָד וְאֶחָד לְפִי מַה שֶּׁהוּא שֶׁנֶּאֱמַר אוֹכִיחֲךָ וְאַעֶרְכְּךָ לְעֵינֶיךָ עאכו\"כ, וְהַיְינוּ שֶׁלֶּעָתִיד שֶׁיִּתְגַּלֶּה כְּבוֹד ה' וְיִרְאֶה כׇּל אֶחָד בְּעֵינָיו שֶׁמְּלֹא כׇּל הָאָרֶץ כְּבוֹדוֹ, וְהוּא רוֹאֶה וּמַבִּיט מַאֲזִין וּמַקְשִׁיב לְכׇל תְּנוּעָה קַלָּה וּמַחְשָׁבָה שֶׁבַּלֵּב הָאָדָם, יִזְכּוֹר כׇּל אָדָם לְמִי עוֹלַלְתִּי כֹּה, וּבִפְנֵי מִי עָשִׂיתִי מַה שֶׁעָשִׂיתִי, וְזֶה שֶׁכָּתוּב אוֹכִיחֲךָ וְאֶעֶרְכָה לְעֵינֶיךָ, הַיְינוּ שֶׁאֵין אוֹמֵר וְאֵין דְּבָרִים רַק שֶׁיִּהְיֶ' נֶעֱרָךְ לִפְנֵי כׇּל אִישׁ וְאִישׁ וּמֵעַצְמוֹ יִרְאֶה וְיָבִין מֶה עָשָׂה, בְּוַדַּאי הַבּוּשָׁה יְדַכֵּא לְאֶרֶץ חַיְתוֹ וְלֹא יִשָּׁאֵר עוֹד לֹא פֶּה לְדָבָר וְלֹא מֵצַח לְהָרִים רֹאשׁ:",
+      "rashei_tevos": [
+        {
+          "char_start": 74,
+          "char_end": 78,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        },
+        {
+          "char_start": 87,
+          "char_end": 92,
+          "abbr": "הקב\"ה",
+          "expanded_he": "הקדוש ברוך הוא"
+        },
+        {
+          "char_start": 151,
+          "char_end": 157,
+          "abbr": "עאכו\"כ",
+          "expanded_he": "על אחת כמה וכמה"
+        }
+      ],
+      "step_he": "הקבלת בהלת השבטים לתוכחת יום הדין הנערכת לעיני האדם"
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-vayigash-5672-03-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 19,
+        "exact_text": "ולא יכלו אחיו לענות"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית מ״ה:ג׳",
+      "sefaria_ref": "Genesis 45:3",
+      "sefaria_url": "https://www.sefaria.org/Genesis_45.3",
+      "canonical_excerpt_he": "וַיֹּ֨אמֶר יוֹסֵ֤ף אֶל־אֶחָיו֙ אֲנִ֣י יוֹסֵ֔ף הַע֥וֹד אָבִ֖י חָ֑י וְלֹֽא־יָכְל֤וּ אֶחָיו֙ לַעֲנ֣וֹת אֹת֔וֹ כִּ֥י נִבְהֲל֖וּ מִפָּנָֽיו׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "אֶחָיו֙ לַעֲנ֣וֹת",
+        "diyuk_span": [
+          82,
+          99
+        ]
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vayigash-5672-03-01"
+      },
+      "quote_spans": [
+        [
+          66,
+          99
+        ]
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-vayigash-5672-03-03",
+          "sefaria_ref": "Magen Avot on Avot 3:1:5",
+          "display_he": "מגן אבות ג׳:א׳:ה׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayigash-5672-03-03",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 39,
+        "exact_text": "ולא יכלו אחיו לענות אותו כי נבהלו מפניו"
+      },
+      "category": "mishnah_tosefta",
+      "citation_mode": "direct_quote",
+      "usage_role": "diyuk_wording",
+      "display_ref_he": "מגן אבות ג׳:א׳:ה׳",
+      "sefaria_ref": "Magen Avot on Avot 3:1:5",
+      "sefaria_url": "https://www.sefaria.org/Magen_Avot_on_Avot_3.1.5",
+      "canonical_excerpt_he": "ולפני מי אתה עתיד ליתן את החשבון. כשיסתכל האדם שעתיד ליתן את הדין מכל מעשיו יזהר קודם עשייה שלא יכשל בעבירה ואפילו מי שהוא עומד לפני מלך בשר ודם הוא מתיירא מהדין כל שכן מי שעתיד לעמוד לפני האל ית' וכמו שאמרו בראשון מחגיגה ר' אליעזר כי מטא להאי קרא בכי ולא יכלו אחיו לענות אותו כי נבהלו מפניו ומה תוכחה של בשר ודם כך תוכח",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "ולא יכלו אחיו לענות",
+        "diyuk_span": [
+          252,
+          271
+        ]
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayigash-5672-03-03"
+      },
+      "quote_spans": [
+        [
+          252,
+          291
+        ]
+      ],
+      "chain_children": [
+        {
+          "citation_id": "cit-vayigash-5672-03-01",
+          "sefaria_ref": "Genesis 45:3",
+          "display_he": "בראשית מ״ה:ג׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Magen_Avot_on_Avot_3.1.5"
+    },
+    {
+      "citation_id": "cit-vayigash-5672-03-04",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 20,
+        "char_end": 49,
+        "exact_text": "אותו כי נבהלו מפניו, ולא נאמר"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "diyuk_wording",
+      "display_ref_he": "בית הלוי על התורה ה׳",
+      "sefaria_ref": "Beit HaLevi on Torah, Vayigash 5",
+      "sefaria_url": "https://www.sefaria.org/Beit_HaLevi_on_Torah,_Vayigash_5",
+      "canonical_excerpt_he": "אני יוסף העוד אבי חי ולא יכלו אחיו לענות אותו כי נבהלו מפניו. הנה בפסוק זה יש להתבונן בו הרבה. אחד דהרי כל דברי יהודה אליו בויכוחו עם יוסף עתה היה רק שחושש לצערו של אביו וכמו שאמר לו כי איך אעלה אל אבי גו' והנער יעל אל אביו ותוך כדי דיבור שואל ממנו העוד אבי חי. וגם דהרי תיכף בעת ביאתם פעם שני למצרים שאל להם השלום אביכם",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "אותו כי נבהלו מפניו.",
+        "diyuk_span": [
+          41,
+          60
+        ]
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vayigash-5672-03-04"
+      },
+      "quote_spans": [
+        [
+          41,
+          60
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Beit_HaLevi_on_Torah,_Vayigash_5"
+    },
+    {
+      "citation_id": "cit-vayigash-5672-03-05",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 869,
+        "char_end": 893,
+        "exact_text": "עד שלא יכלו לדבר ולא הי'"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "רלב\"ג על התורה ל״ז:א׳:ד׳",
+      "sefaria_ref": "Ralbag on Torah, Genesis 37:1:4",
+      "sefaria_url": "https://www.sefaria.org/Ralbag_on_Torah,_Genesis_37.1.4",
+      "canonical_excerpt_he": "אמר שכבר ישב יעקב בארץ מגורי אביו שהיה בארץ כנען והנה המקום ההוא הוא חברון כמו שזכר בפרשה הקודמת שכבר בא יעקב אל יצחק אביו ממרא קרית הארבע היא חברון ובעוד שהיה יצחק חי היה זה המקרה שספר מיוסף כי כבר היו ליוסף כ\"ט שנה קודם שמת יצחק ואולם קדם לספר מיתתו לפי שכבר ספר שקברו אותו יעקב ועשו ולפי שרה להשלים ספור תולדות עשו וה",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vayigash-5672-03-05"
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ralbag_on_Torah,_Genesis_37.1.4"
+    },
+    {
+      "citation_id": "cit-vayigash-5672-03-06",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 16,
+        "char_end": 46,
+        "exact_text": "אוי לנו מיום הדין אוי לנו מיום"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "מדרש תנחומא (בובר), שופטים ז׳:ב׳",
+      "sefaria_ref": "Midrash Tanchuma Buber, Shoftim 7:2",
+      "sefaria_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Shoftim_7.2",
+      "canonical_excerpt_he": "היה רבן יוחנן בן זכאי אומר וקרבתי אליכם למשפט [והייתי עד ממהר במכשפים ובמנאפים ובנשבעים לשקר ובעושקי שכר שכיר אלמנה ויתום ומטי גר] (מלאכי ג ה), אוי לנו מיום הדין, אוי לנו מום התוכחה, הקיש הכתוב מטי דין, לכל עבירות החמורות, לפיכך הזהיר הקב\"ה לט תאה. אמר ר' חמא בר אושעיא אדם חש בעינו, נותן ממון הרבה לרופא ספק מתרפא ספק א",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vayigash-5672-03-06"
+      },
+      "quote_spans": [
+        [
+          144,
+          174
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Midrash Tanchuma -- Torat Emet",
+      "source_version_url": "http://www.toratemetfreeware.com/online/a_root.html"
+    },
+    {
+      "citation_id": "cit-vayigash-5672-03-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 93,
+        "char_end": 129,
+        "exact_text": "ויוכיח כל אחד ואחד לפי מה שהוא שנאמר"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה צ״ג:י׳",
+      "sefaria_ref": "Bereshit Rabbah 93:10",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.10",
+      "canonical_excerpt_he": "וַיִּתֵּן אֶת קֹלוֹ בִּבְכִי, וְלֹא יָכְלוּ אֶחָיו לַעֲנוֹת אֹתוֹ (בראשית מה, ב ג), אַבָּא כֹּהֵן בַּרְדְּלָא אָמַר, אוֹי לָנוּ מִיּוֹם הַדִּין אוֹי לָנוּ מִיּוֹם הַתּוֹכֵחָה, בִּלְעָם חָכָם שֶׁל הָעוֹבְדֵי כּוֹכָבִים לֹא יָכוֹל לַעֲמֹד בְּתוֹכַחְתָּהּ שֶׁל אֲתוֹנוֹ, הֲדָא הוּא דִכְתִיב (במדבר כב, ל): הַהַסְכֵּן הִסְכַּנְתִּי לַעֲשׂוֹת לְךָ כֹּה וַיֹּאמֶר לֹ",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vayigash-5672-03-02"
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-vayigash-5672-03-01",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "ולא יכלו אחיו לענות אותו כי נבהלו מפניו,",
+      "target_work": {
+        "sefer_he": "שפת אמת",
+        "author_he": "רבי יהודה אריה ליב אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק, פשיסחא וגור"
+      },
+      "display_ref_he": "שפת אמת, בראשית, ויגש ה׳:ד׳",
+      "sefaria_ref": "Sefat Emet, Genesis, Vayigash 5:4",
+      "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_5.4",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "בפסוק ולא יכלו אחיו כו' כי נבהלו כו' אני יוסף אחיכם אשר מכרתם אותי כו'. וקשה כי בזה הוסיף עוד לבייש אותם בהזכיר את מכירתם אותו. אך בודאי השבטים הרגישו אז קדושת יוסף הצדיק. וז\"ש נבהלו מפניו דייקא. והשיב להם יוסף כי בא למדריגה זו על ידי מכירתם אותו למצרים ושהם גורמים בצדקתו. ובזה סר מהם הצער אשר חשבו כי אם היה אצל אביו היה גדול בצדקו יותר אבל לא כן הי' כנ\"ל. ונאמר ואח\"כ דברו אחיו אתו כלפי מה שנאמר ולא יכלו דברו לשלום. עתה דברו עמו וסרה מהם קנאת יוסף. והאמת כי קנאה לא שייך על אדם השלם בתיקון מדריגתו ומקומו כי כ\"א נברא במדריגה המיוחדת לו ומה קנאה שייך בזה. רק עד שלא נתקן הצדיק בכל שלימותו שייך עליו קנאה. לכן נאמר לעתיד שיהיו מתוקנים כל המעשים וכל אחד על מקומו יבוא בשלום וסרה קנאת אפרים כו':",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "השפת אמת מדייק מלשון נבהלו מפניו שהשבטים חשו ברגע ההתוודעות את אור קדושת יוסף הצדיק.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5672-03-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "השבטים חשו בקדושת יוסף ונבהלו מפניו עד שהסביר להם שמכירתם הביאה לצדקתו."
+      },
+      "guiding_question_he": "כיצד הרגישו השבטים את קדושת יוסף הצדיק דווקא בבהלת מפניו?",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213"
+    },
+    {
+      "parallel_id": "par-vayigash-5672-03-02",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "ולא יכלו אחיו לענות אותו כי נבהלו מפניו,",
+      "target_work": {
+        "sefer_he": "פרשת ויגש",
+        "author_he": "רבי שמואל בורנשטיין מסוכטשוב",
+        "intellectual_stream": "intra_shem_mishmuel",
+        "stream_label_he": "שם משמואל במקומות אחרים"
+      },
+      "display_ref_he": "שם משמואל, ויגש א׳:ה׳",
+      "sefaria_ref": "Shem MiShmuel, Vayigash 1:5",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayigash_1.5",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "במ\"ר אוי לנו מיום הדין אוי לנו מיום התוכחה, להבין כפל הלשון, גם הקו' המפורסמת הלא עוד לא הזכיר להם יוסף המכירה ומהו הלשון שלא היו יכולין אחיו לעמוד בתוכחתו, ונראה דהנה לשון הפסוק אני יוסף אחיכם ולא יכלו אחיו לענות אותו כי נבהלו מפניו, והיינו כי בראותם מאור פניו אז נבהלו בעצמם מפני הבושה בראותם עתה העיוות אשר עשו, ובכן אף שלא אמר להם מאומה, אעפי\"כ כאשר הראה אותם מה שעשו, התביישו בעצמם, כן הוא לעוה\"ב, מראין לאדם מה הוא ועד כמה גדלה נשמתו ומה שקלקל אותה בעוה\"ז, ואז הלא יבוש ופניו יחורו וזהו לשון תוכחה שמראין אותו גדלותו שהי' וקלקל, ובזה מובן היטב לשון המ\"ר לכשיבוא הקב\"ה ויוכיח כל אחד ואחד לפי מה שהוא והבן היטב, ובאמת אם הי' אדם יודע ומכיר ערכו היינו לא שהוא בשר ודם רק גדלה מעלתו ונשמתו, שוב לא הי' חוטא בנפשו:",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "במאמר נוסף על פרשה זו דן המחבר בשאלה מדוע לא יכלו אחיו לעמוד בתוכחתו טרם דיבורו.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5672-03-02",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 5,
+          "pedagogical_value": 3,
+          "total": 10
+        },
+        "blind_target_thesis_he": "בראות האחים מאור פני יוסף התביישו מעצמם וכן לעתיד יראו לאדם גדלות נשמתו."
+      },
+      "guiding_question_he": "מדוע אמרו חז״ל שלא יכלו אחיו לעמוד בתוכחתו קודם שדיבר עמהם דברי תוכחה?",
+      "target_maamar_id": "vayigash-5671-03",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL01"
+    },
+    {
+      "parallel_id": "par-vayigash-5672-03-03",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "ולא יכלו אחיו לענות אותו כי נבהלו מפניו,",
+      "target_work": {
+        "sefer_he": "גור אריה",
+        "author_he": "מהר\"ל מפראג",
+        "intellectual_stream": "maharal",
+        "stream_label_he": "תורת המהר\"ל מפראג"
+      },
+      "display_ref_he": "גור אריה על בראשית מ״ה:ג׳:א׳",
+      "sefaria_ref": "Gur Aryeh on Bereishit 45:3:1",
+      "sefaria_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_45.3.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "מפני הבושה. אבל לא יתכן לפרש \"כי נבהלו\" שמא יעשה להם רע, שאם כן לא שייך לומר \"נבהלו מפניו\", וזה יתפרש על מי שנבהל מפני הבושה:",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "המפרש מבאר שהאחים נבהלו מיוסף מחמת הבושה ולא מחשש שיעשה להם רע.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5672-03-03",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "המפרש מבאר שהאחים נבהלו מיוסף מחמת הבושה ולא מחשש שיעשה להם רע."
+      },
+      "one_line_note_he": "המפרש מבאר שהאחים נבהלו מיוסף מחמת הבושה ולא מחשש שיעשה להם רע",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Gur Aryeh, Machon Yerushalyim, 1989-1995",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001106286/NLI"
+    },
+    {
+      "parallel_id": "par-vayigash-5672-03-04",
+      "tier": "ayen_od",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "ולא יכלו אחיו לענות אותו כי נבהלו מפניו,",
+      "target_work": {
+        "sefer_he": "מדרש רבה חומש בראשית",
+        "author_he": "מדרש רבה חומש בראשית",
+        "intellectual_stream": "kabbalah_rishonim",
+        "stream_label_he": "קבלה, ראשונים ומחשבה"
+      },
+      "display_ref_he": "מדרש רבה חומש בראשית (קטע תתתתתקט״ו)",
+      "sefaria_ref": "Otzaria:מדרש רבה חומש בראשית#2115",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Otzaria Open Library (Source Licenses / CC BY-NC-SA 4.0)",
+      "target_excerpt_he": "וַיִּתֵּן אֶת קֹלוֹ בִּבְכִי, וְלֹא יָכְלוּ אֶחָיו לַעֲנוֹת אֹתוֹ (בראשית מה, ב ג), אַבָּא כֹּהֵן בַּרְדְּלָא אָמַר, אוֹי לָנוּ מִיּוֹם הַדִּין אוֹי לָנוּ מִיּוֹם הַתּוֹכֵחָה, בִּלְעָם חָכָם שֶׁל הָעוֹבְדֵי כּוֹכָבִים לֹא יָכוֹל לַעֲמֹד בְּתוֹכַחְתָּהּ שֶׁל אֲתוֹנוֹ, הֲדָא הוּא דִכְתִיב (במדבר כב, ל): הַהַסְכֵּן הִסְכַּנְתִּי לַעֲשׂוֹת לְךָ כֹּה וַיֹּאמֶר לֹא. יוֹסֵף קְטַנָּן שֶׁל שְׁבָטִים הָיָה וְלֹא הָיוּ יְכוֹלִים לַעֲמֹד בְּתוֹכַחְתּוֹ, הֲדָא הוּא דִכְתִיב: וְלֹא יָכְלוּ אֶחָיו לַעֲנוֹת אֹתוֹ כִּי נִבְהֲלוּ מִפָּנָיו, לִכְשֶׁיָּבוֹא הַקָּדוֹשׁ בָּרוּךְ הוּא וְיוֹכִיחַ כָּל אֶחָד וְאֶחָד לְפִי מַה שֶּׁהוּא, שֶׁנֶּאֱמַר (תהלים נ, כא): אוֹכִיחֲךָ וְאֶעֶרְכָה לְעֵינֶיךָ, עַל אַחַת כַּמָּה וְכַמָּה. (בראשית מה, ד): גְּשׁוּ נָא אֵלַי וַיִּגָּשׁוּ, הֶרְאָה לָהֶם אֶת הַמִּילָה. (בראשית מה, ד): אֲנִי יוֹסֵף...",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "מקור המדרש שבו למד אבא כהן ברדלא מבהלת אחי יוסף על אימת תוכחת יום הדין.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5672-03-04",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 3,
+          "total": 9
+        },
+        "blind_target_thesis_he": "המדרש מביא דברי אבא כהן ברדלא על יום הדין ותוכחת יוסף והפסוק אוכיחך."
+      },
+      "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OraytaToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%9E%D7%93%D7%A8%D7%A9/%D7%9E%D7%93%D7%A8%D7%A9%20%D7%A8%D7%91%D7%94/%D7%9E%D7%93%D7%A8%D7%A9%20%D7%A8%D7%91%D7%94%20-%20%D7%97%D7%95%D7%9E%D7%A9%20%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA.txt",
+      "one_line_note_he": "מקור דברי אבא כהן ברדלא על יום הדין ויום התוכחה.",
+      "source_license_url": "https://github.com/Otzaria/otzaria-library",
+      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OraytaToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%9E%D7%93%D7%A8%D7%A9/%D7%9E%D7%93%D7%A8%D7%A9%20%D7%A8%D7%91%D7%94/%D7%9E%D7%93%D7%A8%D7%A9%20%D7%A8%D7%91%D7%94%20-%20%D7%97%D7%95%D7%9E%D7%A9%20%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA.txt"
+    },
+    {
+      "parallel_id": "par-vayigash-5672-03-05",
+      "tier": "ayen_od",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "ולא יכלו אחיו לענות אותו כי נבהלו מפניו,",
+      "target_work": {
+        "sefer_he": "מראה יחזקאל על התורה",
+        "author_he": "ראשונים / קבלה",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית וחב\"ד"
+      },
+      "display_ref_he": "מראה יחזקאל על התורה, ויגש א׳",
+      "sefaria_ref": "Mareh Yechezkel on Torah, Vayigash 1",
+      "sefaria_url": "https://www.sefaria.org/Mareh_Yechezkel_on_Torah%2C_Vayigash_1",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "ולא יכלו אחיו לענות אותו כי נבהלו מפניו, מדרש אוי לנו מיום התוכחה כו' אחי יוסף לא עמדו כו' וכן בלעם כו' כשיבא הקב\"ה כו', ביאור הדברים נ\"ל דכל אדם בשעה שמתבטל מתורה ומעש\"ט יש לו איזה אמתלא ותירוץ שהיצה\"ר מחשיך עיניו, ואח\"כ לאחר אותו הזמן הוא מתחרט ואומר למה לא למדתי תורה בנעורי שהיה לי כל טוב ואעפ\"י שהיה לו בעת ההיא איזה תירוץ מ\"מ עכשיו שאין לו יצה\"ר ההוא רואה שלא היה לו תירוץ כלל, וכששואלין לו מפני מה אינך לומד עתה אומר עכשיו תירוץ אחר ולאחר זמן יודע לו שגם זה היה הבל וכן מבלה כל ימיו, ואח\"כ כשמגיע היום הדין לפני ממ\"ה הקב\"ה ויעמוד להתוכח יהיה נאלם מכל התירוצים שיתוודע לו אז האמת שלא היה לו תירוץ כלל.",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "מבאר שכל זמן שהיצר מחשיך יש לאדם תירוצים, אך בהתגלות האמת נופלות כל האמתלאות מתוך בושה.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5672-03-05",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 3,
+          "total": 9
+        },
+        "blind_target_thesis_he": "המדרש מבואר שהאדם מתרץ תירוצים בימי חייו אך ביום הדין רואה שלא היה תירוץ."
+      },
+      "one_line_note_he": "ביאור היעדר האמתלאות בשעה שיתגלה האור לאחר החשכת היצר.",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Mareh_Yechezkel_on_Torah%2C_Vayigash_1"
+    },
+    {
+      "parallel_id": "par-vayigash-5672-03-07",
+      "tier": "ayen_od",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "ולא יכלו אחיו לענות אותו כי נבהלו מפניו,",
+      "target_work": {
+        "sefer_he": "ראשית חכמה",
+        "author_he": "רבי אליהו די וידאש",
+        "intellectual_stream": "mussar_machshavah",
+        "stream_label_he": "מוסר ומחשבה"
+      },
+      "display_ref_he": "ראשית חכמה י״ג:קי״ב",
+      "sefaria_ref": "Reshit Chokhmah, Gate of Fear 13:112",
+      "sefaria_url": "https://www.sefaria.org/Reshit_Chokhmah%2C_Gate_of_Fear_13.112",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "עוד אמרו במדרש בראשית רבה (צג, י) אמר רבי שמעון בן אלעזר אוי לנו מיום הדין אוי לנו מיום התוכחה, בלעם חכם של גוים לא היה יכול לעמוד בתוכחת אתונו שנאמר (במדבר כב, ל) ההסכן הסכנתי לעשות לך כה ויאמר לא. יוסף קטנן של שבטים היה, ולא יכלו אחיו לענות אותו כי נבהלו מפניו, לכשיבא הקדוש ברוך הוא ויוכיח עם כל אחד ואחד לפי מעשיו על אחת כמה וכמה, שנאמר (תהלים נ, כא) אוכיחך ואערכה לעיניך.",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "מביא את מדרש בראשית רבה על תוכחת יוסף הצדיק כעיקרון יסודי בלימוד יראת יום הדין.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5672-03-07",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "המדרש מובא בשער היראה להמחיש את האימה מיום הדין ותוכחת הקדוש ברוך הוא."
+      },
+      "one_line_note_he": "שילוב המדרש על תוכחת יוסף בהדרכת יראת יום הדין.",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Reshit_Chokhmah%2C_Gate_of_Fear_13.112"
+    },
+    {
+      "parallel_id": "par-vayigash-5672-03-08",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "נבהלו מפניו",
+      "target_work": {
+        "sefer_he": "שפת אמת",
+        "author_he": "רבי יהודה אריה ליב אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק, פשיסחא וגור",
+        "court_id": "gur",
+        "reliability": "primary"
+      },
+      "display_ref_he": "שפת אמת, בראשית, ויגש כ״א:ג׳",
+      "sefaria_ref": "Sefat Emet, Genesis, Vayigash 21:3",
+      "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_21.3",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "בפסוק ולא יכלו אחיו לענות אותו כי נבהלו מפניו אחז\"ל אוי לנו מיום הדין כו' מיום התוכחה ע\"ש במדרש. ונראה הרמז אפילו לאנשים גדולים שמתקנים מעשיהם לטוב מיום הדין הוא רשעים. ומיום התוכחה הוא אפילו לצדיקים כמ\"ש אין צדיק בארץ אשר כו' ולא יחטא. כי הקב\"ה שם באדם נשמה קדושה וטהורה וכמה כחות וניצוצות הנשמה שמתפזרים בגשמיות והבלי עולם. ולכן אפילו מי שזוכה לתקן מעשיו והקב\"ה עושה חסדים ורחמים לסיוע הצדיק לבלתי ידח ממנו נדח וע\"י תשובה ומעשים טובים וכל זכותים שיש לאדם מתקנין מעשיו ומתיחדים לשורשם ובבואו לעולם העליון ורואה איך נפרדו ממנו כמה נצוצות שהי' בהם קדושה עליונה ונתהפכו לגשמיות וע\"י התקונים מאיר בהם החיות. ואז נבהל מהם. והוא ממש כזה המשל באמירת יוסף אשר מכרתם אותי מצרימה ונבהלו מפניו. הגם כי ראו שהי' הכל משמים ונעשה מזה תקונים והכנה לטוב אך בזה שמכרו אותו מצרימה והוא צדיק וקדוש נבהלו מפניו וככל החזיון הזה יש לאדם בזה...",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "השפת אמת מבאר כי בעלייה לעולם העליון רואה אף הצדיק את הניצוצות שנפרדו ממנו ונבהל מכך כבהלת האחים מיוסף.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5672-03-08",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 3,
+          "total": 9
+        },
+        "blind_target_thesis_he": "מפרש שיום התוכחה שייך אף לצדיקים הרואים בעולם העליון את פירוד הניצוצות שקלקלו ונבהלים מכך."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213",
+      "shared_anchors": [
+        "Genesis 45:3"
+      ],
+      "guiding_question_he": "מדוע מוגדר יום התוכחה כאימה אף לצדיקים שתיקנו את מעשיהם?"
+    },
+    {
+      "parallel_id": "par-vayigash-5672-03-09",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "ויוכיח כל אחד",
+      "target_work": {
+        "sefer_he": "ישמח משה",
+        "author_he": "ראשונים / קבלה",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית וחב\"ד",
+        "court_id": "galicia_hungary",
+        "reliability": "primary"
+      },
+      "display_ref_he": "ישמח משה, ויגש י׳:א׳",
+      "sefaria_ref": "Yismach Moshe, Vayigash 10:1",
+      "sefaria_url": "https://www.sefaria.org/Yismach_Moshe%2C_Vayigash_10.1",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "ולא יכלו אחיו לענות אותו כי נבהלו מפניו (בראשית מה ג). במדרש (ב\"ר צ\"ג י'-י\"א) אבא כהן ברדלא אומר אוי לנו מיום הדין אוי לנו מיום התוכחה, ומה יוסף שהיה קטנן של שבטים לא יכלו אחיו לעמוד בתוכחתו, על אחת כמה וכמה כשיבא הקב\"ה ויוכיח את כל אחד ואחד לפי מה שהוא, שנאמר (תהלים נ כא) אוכיחך, ואערכה לעיניך, איך יכול לעמוד. (ב\"ר צ\"ג י\"א) רבי אלעזר בן עזריה אומר אוי לנו מיום הדין וכו', ומה יוסף שהיה בשר ודם וכו', כשיבא הקב\"ה שהוא הדיין ובעל דין ויושב על כסא דין, על אחת כמה וכמה שאין כל בשר ודם יכולים לעמוד לפניו. ונ\"ל דאבא כהן לא דבר רק במהות החוטא, אבל לא לנגד מי שחטא החוטא, לכך אמר ויוכיח את כל אחד לפי מה שהוא, דהיינו רק מהות החוטא. ורבי אלעזר בן עזריה דבר משניהם מהות המוכיח, ומי שחטא נגדו, על אחת כמה וכמה שאין בשר ודם יכולים לעמוד בפניו, ודו\"ק. ועל דרך המליצה אמרתי לפרש אבא כהן ברדלא אומר וכו', כי אין אפשר להשיג השגה...",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "הישמח משה מחלק בין דברי אבא כהן ברדלא על מהות החוטא לדברי רבי אלעזר בן עזריה המוסיף גם את גדלות מי שחטא נגדו.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5672-03-09",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "מבחין בין מדרשי התוכחה שראשון עוסק במהות החוטא לפי מה שהוא והשני במהות הדיין המוכיח."
+      },
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Yismach_Moshe%2C_Vayigash_10.1",
+      "shared_anchors": [
+        "Genesis 45:3"
+      ],
+      "guiding_question_he": "מה ההבדל במדרש בין תוכחת האדם לפי מהותו לבין עמידתו מול מהות המוכיח?"
+    },
+    {
+      "parallel_id": "par-vayigash-5672-03-10",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "ולא יכלו אחיו לענות",
+      "target_work": {
+        "sefer_he": "אור המאיר",
+        "author_he": "רבי זאב וולף מז'יטומיר",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית וחב\"ד",
+        "court_id": "besht_maggid",
+        "reliability": "primary"
+      },
+      "display_ref_he": "אור המאיר, ויגש ג׳",
+      "sefaria_ref": "Ohr HaMeir, Vayigash 3",
+      "sefaria_url": "https://www.sefaria.org/Ohr_HaMeir%2C_Vayigash_3",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "ויאמר יוסף אל אחיו אני יוסף העוד אבי חי ולא יכלו אחיו לענות אותו כי נבהלו מפניו ונראה לפרש בהקדם פסוק מפרשת ויצא ויאמר יעקב לאחיו לקטו אבנים ופרש\"י לאחיו הם בניו שהיו לו אחים נגשים אליו לצרה ונראה הענין כי כבר נודע שיעקב הוא בחי' קול והקול אומר לאחיו הם בניו דהיינו חמשה מוצאות הפה לקטו אבנים הם אותיות הנקראים אבנים וברצונו של בחי' הקול שהגוזזים יחתכו את הקול פשוט לעשות פרטי אותיות ולהצטרף תיבות בשירות ותשבחות להבורא יתברך ולזה יש לכוון בדברי רש\"י שהיו לו אחים נגשים אליו בצרה כלומר בצר ה' מוצאות לחתוך את הקול וללקוט ממנו אותיות והנה אנו רואין לפעמים נתרבה השכל באדם ולא יכול לדבר דיבורים בשלימות להיות נבהל מריבוי השכל הנשפע אל בחי' הדבור כנראה מתינוק חכם ורך בשנים כששואלין אותו איזה דבר הלכה עינינו הרואות אפילו יודע ומבין הדבר חכמה ששואלין אותו עכ\"ז אומר שלא כסדר מחמת שהחכמה שופעת בשכלו פתאום אומר את המאוחר...",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "האור המאיר מסביר שהבהלה ושיתוק הדיבור באים כששכל עליון שופע בבת אחת אל הדיבור ומונע מהאדם לדבר כסדר.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5672-03-10",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "ריבוי השכל הנשפע לדיבור מבהיל את האדם ומונע ממנו לדבר בשלימות"
+      },
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ohr_HaMeir%2C_Vayigash_3",
+      "shared_anchors": [
+        "Genesis 45:3"
+      ],
+      "one_line_note_he": "האור המאיר מסביר שהבהלה ושיתוק הדיבור באים כששכל עליון שופע בבת אחת אל הדיבור ומונע מהאדם לדבר כסדר"
+    },
+    {
+      "parallel_id": "par-vayigash-5672-03-11",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "כי נבהלו מפניו",
+      "target_work": {
+        "sefer_he": "רבנו בחיי",
+        "author_he": "חז\"ל / מפרשים",
+        "intellectual_stream": "parshanut_aggadah",
+        "stream_label_he": "פרשנות המקרא ואגדתא",
+        "reliability": "primary"
+      },
+      "display_ref_he": "רבנו בחיי, בראשית מ״ה:ג׳:א׳–ב׳",
+      "sefaria_ref": "Rabbeinu Bahya, Bereshit 45:3:1-2",
+      "sefaria_url": "https://www.sefaria.org/Rabbeinu_Bahya,_Bereshit_45.3.1-2",
+      "source_provider": "sefaria",
+      "source_license": "CC0",
+      "target_excerpt_he": "...כִּי יָרְאוּ לְנַפְשָׁם שֶׁמָּא יִגְמְלֵם רָעָה, וּכְעִנְיַן שֶׁכָּתוּב (שעיה יג): ״וְנִבְהֲלוּ צִירִים וַחֲבָלִים יֹאחֵזוּן״. וּבַמִּדְרָשׁ: אָמַר לָהֶם יוֹסֵף: לֹא כָּךְ אֲמַרְתֶּם – אָחִיו שֶׁל זֶה מֵת? אֲנִי קוֹרֵא אוֹתוֹ וְהוּא בָּא אֶצְלִי. וְהָיָה קוֹרֵא: ״יוֹסֵף בֶּן יַעֲקֹב, בּוֹא אֶצְלִי! וְהָיוּ מִסְתַּכְּלִין בְּאַרְבַּע פִּנּוֹת הַבַּיִת. אָמַר לָהֶם: מָה אַתֶּם מִסְתַּכְלִים, ״אֲנִי יוֹסֵף אֲחִיכֶם״, מִיָּד פָּרְחָה נִשְׁמָתָם ״וְלֹא יָכְלוּ אֶחָיו לַעֲנוֹת אֹתוֹ כִּי נִבְהֲלוּ מִפָּנָיו״. אָמַר רַבִּי יוֹחָנָן: וַוי לָנוּ מִיּוֹם הַדִּין, וַוי לָנוּ מִיּוֹם תּוֹכֵחָה; וּמַה יוֹסֵף כְּשֶׁאָמַר לְאֶחָיו ״אֲנִי יוֹסֵף״ לֹא יָכְלוּ אֶחָיו לַעֲנוֹת אוֹתוֹ, כְּשֶׁהַקָּדוֹשׁ בָּרוּךְ הוּא עוֹמֵד לַדִּין עַל בְּרוּאָיו – עַל אַחַת כַּמָּה וְכַמָּה, שֶׁנֶּאֱמַר (ישעיהו י׳:ג׳): ״וּמַה תַּעֲשׂוּ לְיוֹם...",
+      "relationship_type": "lineage_root",
+      "footnote_he": "רבנו בחיי מביא תחילה את הפחד הפשוט מגמול רע ולאחר מכן את מדרש פריחת נשמתם ודברי רבי יוחנן על יום התוכחה.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5672-03-11",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "האחים נאלמו מפחד נקמת המכירה ורבי יוחנן לומד מכאן אימה מיום הדין והתוכחה"
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/",
+      "shared_anchors": [
+        "Genesis 45:3"
+      ],
+      "one_line_note_he": "צירוף הפשט שיראו שמא יגמלם רעה עם מדרש רבי יוחנן על אימת יום הדין"
+    },
+    {
+      "parallel_id": "par-vayigash-5672-03-12",
+      "tier": "ayen_od",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "לפי מה שהוא",
+      "target_work": {
+        "sefer_he": "אדרת אליהו (ר' יוסף חיים)",
+        "author_he": "ראשונים / קבלה",
+        "intellectual_stream": "kabbalah_rishonim",
+        "stream_label_he": "קבלה, ראשונים ומחשבה",
+        "reliability": "primary"
+      },
+      "display_ref_he": "אדרת אליהו (ר' יוסף חיים) ו׳",
+      "sefaria_ref": "Aderet Eliyahu (Rabbi Yosef Chaim), Vayigash 6",
+      "sefaria_url": "https://www.sefaria.org/Aderet_Eliyahu_%28Rabbi_Yosef_Chaim%29%2C_Vayigash_6",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "ובמדרש רבה איתא משם אבא כהן ברדלא וז\"ל אוי לנו מיום הדין אוי לנו מיום התוכחה בלעם חכם של הגוים לא היה יכול לעמוד בתוכחתה של אתונו הה\"ד ההסכן הסכנתי לעשות לך כה ויאמר לא. יוסף קטן של שבטים היה ולא היו יכולים לעמוד בתוכחתו הה\"ד ולא יכלו אחיו לענות אותו כי נבהלו מפניו לכשיבא הק\"בה ויוכיח לכל א' וא' לפי מה שהוא שנאמר אוכיחך ואערכה לעיניך על אחת כמה וכמה עכ\"ל ע\"ש. והנה צריך להבין דברי המדרש שאמר לכשיבא הק\"בה ויוכיח לכל א' וא' לפי מה שהוא מה בא להורות כזה והוה סגי באומרו ויוכיח לכל א' וא' שנא' אוכיחך ואערכה לעיניך. ויובן בס\"ד להורות דלא מבעיא מה שצריך להוכיחו על עבירות חמורות שחטא להק\"בה אלא אפי' על חטא כל דהו ר\"ל על קלקול כל דהו שקלקל במעשיו וז\"ש לפי מה שהוא ע\"ד חמץ דינו כמה שהוא כלומר דבר מועט על אחת כמה וכמה דאפי' על דבר קטון מי יכול לעמוד בתוכחתו:",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "בעל האדרת אליהו מדייק בלשון המדרש כי הקדוש ברוך הוא מוכיח גם על חטא כל דהו ולא רק על עבירות חמורות.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5672-03-12",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "מפרש שבמדרש על תוכחת יוסף הוסיף לפי מה שהוא ללמד שהקב\"ה מוכיח אף על קלקול קל."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Aderet Eliyahu, Halberstadt, 1860",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001191318",
+      "shared_anchors": [
+        "Bereshit Rabbah 93:10",
+        "Genesis 45:3"
+      ],
+      "one_line_note_he": "הרחבה שהתוכחה חלה אפילו על קלקול קל כחמץ שאסור במשהו"
+    }
+  ],
+  "theme_memberships": []
+}

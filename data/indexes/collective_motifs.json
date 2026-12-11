@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-11T11:59:17+00:00",
+  "generated_at": "2026-12-11T20:21:11+00:00",
   "summary": {
-    "total_motifs": 28,
-    "multi_occurrence_motifs": 4,
-    "total_occurrences": 33,
-    "total_witnesses": 55
+    "total_motifs": 33,
+    "multi_occurrence_motifs": 5,
+    "total_occurrences": 39,
+    "total_witnesses": 67
   },
   "motifs": [
     {
@@ -271,6 +271,88 @@
       "base_locus_he": "שבת כ״א ע״ב"
     },
     {
+      "motif_id": "motif-genesis-44-tchlh-chshb-c13308",
+      "title_he": "וכתבו המפרשים הטעם שמתחילה חשב שזה בא להם מחמת חטא מכירת יוסף ואף שבנימין לא הי' עמם במכירתו מ\"מ העולם נידון א",
+      "cue_family": "mefarshim",
+      "witnesses": [
+        {
+          "sefaria_ref": "Yismach Moshe, Vayigash 1:4",
+          "display_ref_he": "ישמח משה, ויגש א׳:ד׳",
+          "work_he": "ישמח משה",
+          "relation_to_primary": "originator",
+          "is_primary": true,
+          "note_he": "בישמח משה מבואר שמתחילה חשבו שנענשו בעוון מכירת יוסף עד שראו שרק בנימין נלכד.",
+          "source_provider": "sefaria",
+          "canonical_excerpt_he": "...וגו' (בראשית מד יז), נגש לדבר קשות. והנה כמעט כולם מתנבאים פה אחד, כי מתחילה חשבו שהוא בעון מכירת יוסף, לזאת שמו יד לפה, אבל אחר שראו שרק בנימין נלכד, והוא לא היה בחטא ההוא, חשבו שהוא רק ענין בחיריי מהמושכל, על כן ויגש (בראשית מד יח) לדבר קשות, ודפח\"ח. וגם אני אענה חלקי, כי באמת גם הם חשבו שבנימין גנב הגביע, כדאיתא במדרש (תנחומא מקץ סי' י') שהכו אותו ואמרו אי גנבא בר גנבא. רק שחשבו כי הוא יענש בחטאו שגנב, והם יתענשו על העון הצרור בכנפיהם מענין מכירת יוסף, דאף דכתוב בנימוסיהם דעשרה שנמצא גניבה אצל אחד מהם כולם נתפסים, כמ\"ש רש\"י בפרשת מקץ (ד\"ה גם) על הפסוק (בראשית מד י) גם עתה כדבריכם כן הוא, מכל מקום האמינו דאין מקרה בעולם, דנימא דמקרה הוא...",
+          "era_year": 1866,
+          "stream": "classic_chassidus",
+          "source_url": "https://www.sefaria.org/Yismach_Moshe%2C_Vayigash_1.4",
+          "sefaria_url": "https://www.sefaria.org/Yismach_Moshe%2C_Vayigash_1.4",
+          "source_license": "See Sefaria Source Edition",
+          "source_license_url": "https://www.sefaria.org/terms",
+          "source_version_title": "Sefaria Digital Library",
+          "quote_spans": [
+            [
+              95,
+              105
+            ],
+            [
+              601,
+              609
+            ]
+          ]
+        },
+        {
+          "sefaria_ref": "Nachalat Ya'akov, Genesis 44:18:1",
+          "display_ref_he": "נחלת יעקב מ״ד:י״ח:א׳",
+          "work_he": "נחלת יעקב",
+          "relation_to_primary": "independent",
+          "is_primary": false,
+          "note_he": "מבאר שעד שנאמר ואתם עלו לשלום חשבו שנתפסו כולם יחד על עניין המכירה.",
+          "source_provider": "sefaria",
+          "canonical_excerpt_he": "...עון עבדיך וראו השבטים עון של עצמם והוא מכירת יוסף ולכך פסקו עליהם דין מיתה כי הגונב נפש ומכרו מות יומת ואם מכירת יוסף עון הוא. ממילא אותו שהתחיל בעון וחטא הלא המה שמעון ולוי חייבים מיתה שזממו להמיתו כמ\"ש לכו ונהרגהו וחשבו שמסתמא יסבב בעל הסיבות שימצא הגביע ביד מי שנתחייב מיתה ולכך פסקו עליו מיתה ועל כולם פסקו עבדות כי בהסכמות כולם נמכר לעבד ואח\"כ כשראו שנמצא הגביע באמתחת בנימין שהוא אינו חייב במכירת יוסף מאומה חזרו ודנו דין אתר וחשבו שהתחיל השעבוד מצרים...",
+          "era_year": 1800,
+          "stream": "kabbalah_rishonim",
+          "source_url": "https://www.sefaria.org/Nachalat_Ya%27akov%2C_Genesis_44.18.1",
+          "sefaria_url": "https://www.sefaria.org/Nachalat_Ya%27akov%2C_Genesis_44.18.1",
+          "quote_spans": [
+            [
+              51,
+              61
+            ]
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayigash-5673-01",
+          "section_id": "vayigash",
+          "section_title_he": "פרשת ויגש",
+          "year_he": "תרע\"ג",
+          "year_numeric": 5673,
+          "maamar_header_he": "התאחדות יהודה ויוסף כשלימות המוח והלב בישראל",
+          "seg_index": 5,
+          "citation_id": "cit-vag-vayigash-5673-01-05-006",
+          "cue_he": "וכתבו המפרשים",
+          "anchor_exact_he": "וכתבו המפרשים הטעם שמתחילה חשב שזה בא להם מחמת חטא מכירת יוסף ואף שבנימין לא הי' עמם במכירתו מ\"מ העולם נידון אחרי רובו והוא נתפס בחובם"
+        },
+        {
+          "maamar_id": "vayigash-5681-01",
+          "section_id": "vayigash",
+          "section_title_he": "פרשת ויגש",
+          "year_he": "תרפ\"א",
+          "year_numeric": 5681,
+          "maamar_header_he": "ערבות יהודה כמלך לפדות את בנימין משטר הגלות",
+          "seg_index": 3,
+          "citation_id": "cit-vag-vayigash-5681-01-03-032",
+          "cue_he": "המפרשים",
+          "anchor_exact_he": "המפרשים דמתחילה חשב שהוא עונש על חטא מכירת יוסף ואף שבנימין לא חטא בזה מ\"מ העולם נידון אחר רובו"
+        }
+      ],
+      "base_locus_ref": "Genesis 44",
+      "base_locus_he": "בראשית מ״ד"
+    },
+    {
       "motif_id": "motif-exodus-3-3-mlt-asrh-03c918",
       "title_he": "ופירשו המפורשים במלת אסורה לעמוד מרחוק היינו להתרחק עוד יותר עי\"כ ואראה את המראה",
       "cue_family": "mefarshim",
@@ -461,6 +543,106 @@
       ],
       "base_locus_ref": "Genesis 21:8",
       "base_locus_he": "בראשית כ״א:ח׳"
+    },
+    {
+      "motif_id": "motif-bereshit-rabbah-93-bt-mkdsh-7e1f20",
+      "title_he": "ואיתא במפרשים שבהמ\"ק נקרא צואר כמ\"ש כמגדל דוד צוארך",
+      "cue_family": "mefarshim",
+      "witnesses": [
+        {
+          "sefaria_ref": "JewishBooks:מהרש\"א חידושי אגדות/מגילה/טז/ב#4",
+          "display_ref_he": "מהרש\"א חידושי אגדות/מגילה/טז/ב (קטע ד׳)",
+          "work_he": "מהרש\"א חידושי אגדות/מגילה/טז/ב",
+          "relation_to_primary": "originator",
+          "is_primary": true,
+          "note_he": "המהרש״א מפרש שבית המקדש נקרא צוואר על פי הכתוב כמגדל דוד צוארך.",
+          "source_provider": "jewishbooks",
+          "canonical_excerpt_he": "לכתוב צואריו דמשמע נמי לשון יחיד דרשו מיניה דרמז לגבי בנימין על ב' מקדשים ולגבי יוסף על א' דב\"ה נקרא צואר כמו כמגדל דויד צוארך וצוארך כמגדל השן כמו שהצואר בגובה של אדם והודו כן המקדש בגובה א\"י והודו של ישראל:",
+          "era_year": 1650,
+          "stream": "rishonim",
+          "source_url": "https://wiki.jewishbooks.org.il/mediawiki/wiki/%D7%9E%D7%94%D7%A8%D7%A9%22%D7%90_-_%D7%97%D7%99%D7%93%D7%95%D7%A9%D7%99_%D7%90%D7%92%D7%93%D7%95%D7%AA/%D7%9E%D7%92%D7%99%D7%9C%D7%94/%D7%98%D7%96/%D7%91",
+          "source_license": "JewishBooks Personal / Non-Commercial Study",
+          "source_license_url": "https://wiki.jewishbooks.org.il/mediawiki/wiki/%D7%90%D7%95%D7%A6%D7%A8:%D7%90%D7%95%D7%93%D7%95%D7%AA",
+          "source_version_title": "אוצר הספרים היהודי השיתופי (wiki.jewishbooks.org.il)",
+          "quote_spans": [
+            [
+              96,
+              126
+            ]
+          ]
+        },
+        {
+          "sefaria_ref": "Bartenura on Torah, Genesis 45:14:1",
+          "display_ref_he": "ברטנורא על התורה מ״ה:י״ד:א׳",
+          "work_he": "רע\"ב (ברטנורא)",
+          "relation_to_primary": "independent",
+          "is_primary": false,
+          "note_he": "מבאר שבית המקדש נקרא צוואר מן הפסוק צוארך כמגדל השן.",
+          "source_provider": "sefaria",
+          "canonical_excerpt_he": "על צוארי בנימין אחיו ויבך על שני מקדשות וכו' ובנימין בכה על משכן שילה וכו'. קשה מנא לו דבר זה. י\"ל דאשכחן דמקדש נקרא צואר כדכתי' צוארך כמגדל השן בנוי לתלפיות ודרשו בגמ' תל שכל פיות פונין אליו וזהו בית המקדש לכך פי' על צוארי בנימין על שני מקדשים וכו' ובנימין בכה על צואריו על משכן שילה וכו' לפי שצואריו נכתב חסר וי\"ו והוא לשון צואר אחד לכך פי' כן:",
+          "era_year": 1650,
+          "stream": "parshanut_aggadah",
+          "source_url": "https://www.sefaria.org/Bartenura_on_Torah%2C_Genesis_45.14.1",
+          "sefaria_url": "https://www.sefaria.org/Bartenura_on_Torah%2C_Genesis_45.14.1"
+        },
+        {
+          "sefaria_ref": "Otzaria:מדרש רבה שיר השירים רבה#553",
+          "display_ref_he": "מדרש רבה שיר השירים רבה (קטע תקנ״ג)",
+          "work_he": "מדרש רבה שיר השירים רבה",
+          "relation_to_primary": "originator",
+          "is_primary": false,
+          "note_he": "המדרש הקדום הדורש כמגדל דוד צוארך על בית המקדש.",
+          "source_provider": "otzaria",
+          "canonical_excerpt_he": "וחד אמר הריקן שבסנהדרין רצוף תורה כרמון הזה, ואין צריך לומר מבעד לצמתך, על היושבין תחת הזית ותחת הגפן והתאנה ועוסקין בדברי תורה. כמגדל דוד צוארך, זה בית המקדש, ולמה מדמהו בצואר, שכל ימים שהיה בית המקדש בנוי וקים, היה צוארן של ישראל פשוט בין אמות העולם, וכיון שחרב בית המקדש, כביכול נכפף צוארן של ישראל, הדא הוא דכתיב (ויקרא כו, יט): ושברתי את גאון עזכם, זה בית המקדש.",
+          "era_year": 1650,
+          "stream": "rishonim",
+          "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OraytaToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%9E%D7%93%D7%A8%D7%A9/%D7%9E%D7%93%D7%A8%D7%A9%20%D7%A8%D7%91%D7%94/%D7%9E%D7%93%D7%A8%D7%A9%20%D7%A8%D7%91%D7%94%20-%20%D7%A9%D7%99%D7%A8%20%D7%94%D7%A9%D7%99%D7%A8%D7%99%D7%9D%20%D7%A8%D7%91%D7%94.txt"
+        },
+        {
+          "sefaria_ref": "Chomat Anakh on Isaiah 8:8:1",
+          "display_ref_he": "חומת אנך על ישעיהו ח׳:ח׳:א׳",
+          "work_he": "חומת אנך על ישעיהו",
+          "relation_to_primary": "echoes_earlier",
+          "is_primary": false,
+          "note_he": "מציין שבית המקדש נקרא צוואר כדברי חז״ל ורש״י על מגדל דוד צוארך.",
+          "source_provider": "sefaria",
+          "canonical_excerpt_he": "עד צואר יגיע. תרגם יונתן עד ירושלם ימטי שבה בית המקדש הנקרא צואר כמשז\"ל על פ' על צוארי בנימין או מצודת ציון כמו שפירש\"י על פ' כמגדל דוד צוארך:",
+          "era_year": 1806,
+          "stream": "kabbalah_rishonim",
+          "source_url": "https://www.sefaria.org/Chomat_Anakh_on_Isaiah_8.8.1",
+          "sefaria_url": "https://www.sefaria.org/Chomat_Anakh_on_Isaiah_8.8.1"
+        },
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:12:1",
+          "display_ref_he": "עץ יוסף על בראשית רבה צ״ג:י״ב:א׳",
+          "work_he": "עץ יוסף",
+          "relation_to_primary": "echoes_earlier",
+          "is_primary": false,
+          "note_he": "מפנה לטעמי המדרש שבית המקדש נקרא צוואר מן הפסוק כמגדל דוד צוארך.",
+          "source_provider": "sefaria",
+          "canonical_excerpt_he": "ששני מקדשות דבהמ\"ק איקרי צואר מכל הני טעמי דאי' בחזית פסוק כמגדל דוד צוארך ע\"ש:",
+          "era_year": 1867,
+          "stream": "kabbalah_rishonim",
+          "source_url": "https://www.sefaria.org/Etz_Yosef_on_Bereishit_Rabbah_93.12.1",
+          "sefaria_url": "https://www.sefaria.org/Etz_Yosef_on_Bereishit_Rabbah_93.12.1"
+        }
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayigash-5673-03",
+          "section_id": "vayigash",
+          "section_title_he": "פרשת ויגש",
+          "year_he": "תרע\"ג",
+          "year_numeric": 5673,
+          "maamar_header_he": "בחינת הצואר בבית המקדש ובשבת כממוצע בין מוח ללב",
+          "seg_index": 1,
+          "citation_id": "cit-vag-vayigash-5673-03-01-007",
+          "cue_he": "ואיתא במפרשים",
+          "anchor_exact_he": "ואיתא במפרשים שבהמ\"ק נקרא צואר כמ\"ש כמגדל דוד צוארך"
+        }
+      ],
+      "base_locus_ref": "Bereshit Rabbah 93:12",
+      "base_locus_he": "בראשית רבה צ״ג:י״ב"
     },
     {
       "motif_id": "motif-ecclesiastes-8-9-shlt-adm-542dce",
@@ -756,6 +938,96 @@
       ],
       "base_locus_ref": "Deuteronomy 20:2-3",
       "base_locus_he": "דברים כ׳:ב׳–ג׳"
+    },
+    {
+      "motif_id": "motif-deuteronomy-31-18-alhy-gmr-4ce2f7",
+      "title_he": "והקשו המפרשים הלא כשאמר כי אין אלקי וגו' הרי הוא וידוי ולמה לא ירחם עליהם מעתה ועוד יוסיף להסתיר פניו",
+      "cue_family": "mefarshim",
+      "witnesses": [
+        {
+          "sefaria_ref": "Or HaChaim on Deuteronomy 31:18:1",
+          "display_ref_he": "אור החיים על דברים ל״א:י״ח:א׳",
+          "work_he": "אור החיים",
+          "relation_to_primary": "originator",
+          "is_primary": true,
+          "note_he": "אור החיים מקשה מדוע יסתיר ה׳ פניו לאחר שהתודו ואמרו כי אין אלקי בקרבי.",
+          "source_provider": "sefaria",
+          "canonical_excerpt_he": "ואנכי הסתר אסתיר. קשה למה יסתיר פניו אחרי שהתודו את חטאתם ואמרו ״הלא על כי אין אלהי בקרבי״, ואם נותן הכתוב טעם למה שעבר עד עתה שהסתיר פניו מהם, זה אינו צריך לאמרו, כי רואה אני שהטעם שהסתיר הוא לפי שזנו אחרי אלהי נכר כמו שאמר למעלה. עוד יש להעיר בפסוק למה כפל ״הסתר אסתיר״. עוד צריך לדעת למה האריך לשון לומר ״על כל הרעה״ וחזר לפרש ״כי פנה״.",
+          "era_year": 1743,
+          "stream": "parshanut_aggadah",
+          "source_url": "https://www.sefaria.org/Or_HaChaim_on_Deuteronomy_31.18.1",
+          "sefaria_url": "https://www.sefaria.org/Or_HaChaim_on_Deuteronomy_31.18.1",
+          "source_license": "See Sefaria Source Edition",
+          "source_license_url": "https://www.sefaria.org/terms",
+          "source_version_title": "Sefaria Digital Library",
+          "quote_spans": [
+            [
+              64,
+              83
+            ],
+            [
+              127,
+              138
+            ]
+          ]
+        },
+        {
+          "sefaria_ref": "Mareh Yechezkel on Torah, Vayishlach 11",
+          "display_ref_he": "מראה יחזקאל על התורה, וישלח י״א",
+          "work_he": "מראה יחזקאל על התורה",
+          "relation_to_primary": "echoes_earlier",
+          "is_primary": false,
+          "note_he": "מביא שכבר הרגישו המפרשים קושיה זו על הווידוי והסתרת הפנים.",
+          "source_provider": "sefaria",
+          "canonical_excerpt_he": "וכמו כן אני מבין מ\"ש (דברים לא יח) ואמר ביום ההוא הלא על כי אין אלקי כו' ואנכי הסתר אסתיר כו' כי פנה אל אלהים אחרים, דכבר הרגישו המפרשים כיון שהוא מתודה ואומר הלא על כי אין אלקי בקרבי נמצא הוא מודה ועוזב א\"כ איפוא מה חרי אף הגדול אח\"כ, וגם מלת הסתר אסתיר הוא כפל, וגם כי פנה אל אלהים אחרים הוא למותר, אבל הנ\"ל דהנה מקרא מלא דבר הכתוב (תהלים קז יז) אוילים מדרך פשעם ומעונותיהם יתענו, שהקב\"ה מעניש האדם ע\"י פשעיו, דהיינו כל זמן שהאדם דבוק באור פני מלך חיים לא...",
+          "era_year": 1850,
+          "stream": "classic_chassidus",
+          "source_url": "https://www.sefaria.org/Mareh_Yechezkel_on_Torah%2C_Vayishlach_11",
+          "sefaria_url": "https://www.sefaria.org/Mareh_Yechezkel_on_Torah%2C_Vayishlach_11",
+          "quote_spans": [
+            [
+              14,
+              35
+            ]
+          ]
+        },
+        {
+          "sefaria_ref": "Yismach Moshe, Vayeilech 4:1",
+          "display_ref_he": "ישמח משה, וילך ד׳:א׳",
+          "work_he": "ישמח משה",
+          "relation_to_primary": "echoes_earlier",
+          "is_primary": false,
+          "note_he": "מזכיר שנתקשו בזה חקרי לב מדוע נאמר ואנכי הסתר אסתיר לאחר הווידוי.",
+          "source_provider": "sefaria",
+          "canonical_excerpt_he": "וחרה אפי כו' ואמר ביום ההוא הלא על כי אין אלקי בקרבי מצאוני הרעות האלה (דברים לא יז), ואנכי הסתר אסתיר פני ביום ההוא על כל הרעה אשר עשה (דברים לא יח). וכבר נתקשו בזה חקרי לב, שמאחר שאומר שבסיבת שסילק ה' שכינתו והשגחתו מצאוהו הרעות, מדוע אמר ואנכי הסתר הסתיר פני כו', עיין בפרשת דרכים סוף דרך הערבה. והנה מה שפירש הגאון הנ\"ל בזה, רחוק מהפשט. ולענ\"ד נראה לפרש על דרך שפירשתי כמה פעמים וביארתי כי סילוק השכינה כביכול, הוא עצם הרע יותר מכל הרעות שבעולם, ולכך החטא...",
+          "era_year": 1866,
+          "stream": "classic_chassidus",
+          "source_url": "https://www.sefaria.org/Yismach_Moshe%2C_Vayeilech_4.1",
+          "sefaria_url": "https://www.sefaria.org/Yismach_Moshe%2C_Vayeilech_4.1",
+          "quote_spans": [
+            [
+              14,
+              35
+            ]
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayigash-5672-05",
+          "section_id": "vayigash",
+          "section_title_he": "פרשת ויגש",
+          "year_he": "תרע\"ב",
+          "year_numeric": 5672,
+          "maamar_header_he": "הוכחת יעקב בצדקת יוסף והאמונה שגם ההסתר הוא אלקות",
+          "seg_index": 2,
+          "citation_id": "cit-vag-vayigash-5672-05-02-005",
+          "cue_he": "והקשו המפרשים",
+          "anchor_exact_he": "והקשו המפרשים הלא כשאמר כי אין אלקי וגו' הרי הוא וידוי ולמה לא ירחם עליהם מעתה ועוד יוסיף להסתיר פניו"
+        }
+      ],
+      "base_locus_ref": "Deuteronomy 31:18",
+      "base_locus_he": "דברים ל״א:י״ח"
     },
     {
       "motif_id": "motif-eikhah-rabbah-peti-shkl-nshmt-d22b07",
@@ -1105,11 +1377,11 @@
           "seg_index": 11,
           "citation_id": "cit-vag-vayeshev-5677-01-11-081",
           "cue_he": "שאיתא במפרשים",
-          "anchor_exact_he": "שאיתא במפרשים שחכם יודע את הנעלם ורואה את הנולד"
+          "anchor_exact_he": "שאיתא במפרשים שחכם יודע את הנעלם"
         }
       ],
-      "base_locus_ref": "Tamid 32a",
-      "base_locus_he": "תמיד ל״ב ע״א"
+      "base_locus_ref": "Bava Batra 12a",
+      "base_locus_he": "בבא בתרא י״ב ע״א"
     },
     {
       "motif_id": "motif-beit-yosef-orach-c-rmz-anshm-7a962b",
@@ -1493,6 +1765,96 @@
       "base_locus_he": "שמות כ״ז:כ׳"
     },
     {
+      "motif_id": "motif-genesis-44-18-rashnh-nnv-499bda",
+      "title_he": "והקשו המפורשים למה בראשונה אמר הננו עבדים לאדני גם אנחנו גם אשר נמצא הגביע בידו",
+      "cue_family": "mefarshim",
+      "witnesses": [
+        {
+          "sefaria_ref": "Alshekh on Torah, Genesis 44:18:1",
+          "display_ref_he": "אלשיך על התורה, בראשית מ״ד:י״ח:א׳",
+          "work_he": "תורת משה - אלשיך",
+          "relation_to_primary": "originator",
+          "is_primary": true,
+          "note_he": "האלשיך על אתר שואל מדוע יהודה הסכים בתחילה לעבדות וכשהקל יוסף כעס וניגש.",
+          "source_provider": "sefaria",
+          "canonical_excerpt_he": "...כמוהו. (ה) בכללות הענין מה זאת ליהודה כי מתחלה אמר הננו עבדים כו' ברצון נפשו וכשהקל מעליהם ואמר אשר נמצא הגביע בידו יהיה לי עבד אז כעס ויגש אליו וכו' ומה גם למשז\"ל שם הגשה למלחמה והנה לזה נדקדק אומרו הננו עבדים וכו' שהיל\"ל בנימין וגם אנחנו כי הוא החייב בעצם וגם מה ענין ב' הגם מה בא לרבות. (ו) למה כל טענותיו אלה אדוני שאל וכו' לא אמרם מאז אמר מה נאמר לאדוני טרם יודה להיות כלם עבדים:",
+          "era_year": 1593,
+          "stream": "kabbalah_rishonim",
+          "source_url": "https://www.sefaria.org/Alshekh_on_Torah%2C_Genesis_44.18.1",
+          "sefaria_url": "https://www.sefaria.org/Alshekh_on_Torah%2C_Genesis_44.18.1",
+          "source_license": "See Sefaria Source Edition",
+          "source_license_url": "https://www.sefaria.org/terms",
+          "source_version_title": "Sefaria Digital Library",
+          "quote_spans": [
+            [
+              50,
+              64
+            ],
+            [
+              99,
+              118
+            ]
+          ]
+        }
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayigash-5674-01",
+          "section_id": "vayigash",
+          "section_title_he": "פרשת ויגש",
+          "year_he": "תרע\"ד",
+          "year_numeric": 5674,
+          "maamar_header_he": "מירוק החטא והשלמת התשובה בהתוודעות יוסף ויהודה",
+          "seg_index": 2,
+          "citation_id": "cit-vag-vayigash-5674-01-02-010",
+          "cue_he": "והקשו המפורשים",
+          "anchor_exact_he": "והקשו המפורשים למה בראשונה אמר הננו עבדים לאדני גם אנחנו גם אשר נמצא הגביע בידו"
+        }
+      ],
+      "base_locus_ref": "Siftei Kohen on Torah, Genesis 44:16",
+      "base_locus_he": "שפתי כהן על התורה, בראשית מ״ד:ט״ז:א׳"
+    },
+    {
+      "motif_id": "motif-malbim-on-genesis-shla-yshmav-859ef5",
+      "title_he": "והמפרשים אמרו שלא ישמעו שומעי הבכי ממכירתו",
+      "cue_family": "mefarshim",
+      "witnesses": [
+        {
+          "sefaria_ref": "Sforno on Genesis 45:4:1",
+          "display_ref_he": "ספורנו על בראשית מ״ה:ד׳:א׳",
+          "work_he": "ספורנו",
+          "relation_to_primary": "originator",
+          "is_primary": true,
+          "note_he": "דברי הספורנו על אתר מפרשים במדויק שיוסף קרב אותם שלא ישמעו שומעי הבכי את מכירתו.",
+          "source_provider": "sefaria",
+          "canonical_excerpt_he": "גשו נא אלי. שלא ישמעו שומעי הבכי את מכירתו:",
+          "era_year": 1550,
+          "stream": "parshanut_aggadah",
+          "source_url": "https://www.sefaria.org/Sforno_on_Genesis_45.4.1",
+          "sefaria_url": "https://www.sefaria.org/Sforno_on_Genesis_45.4.1",
+          "source_license": "CC0",
+          "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_version_title": "Sefaria Vocalized Edition"
+        }
+      ],
+      "occurrences": [
+        {
+          "maamar_id": "vayigash-5676-02",
+          "section_id": "vayigash",
+          "section_title_he": "פרשת ויגש",
+          "year_he": "תרע\"ו",
+          "year_numeric": 5676,
+          "maamar_header_he": "סיבת הסתרת יוסף מאביו ודו משמעות שאלת העוד אבי חי",
+          "seg_index": 1,
+          "citation_id": "cit-vag-vayigash-5676-02-01-019",
+          "cue_he": "והמפרשים אמרו",
+          "anchor_exact_he": "והמפרשים אמרו שלא ישמעו שומעי הבכי ממכירתו"
+        }
+      ],
+      "base_locus_ref": "Malbim on Genesis 45:4",
+      "base_locus_he": "מלבי\"ם על בראשית מ״ה:ד׳:א׳"
+    },
+    {
       "motif_id": "motif-megalleh-amukkot-o-hh-bl-a289aa",
       "title_he": "שידוע במקובלים שהי' בשביל חטא דור המבול",
       "cue_family": "kabbalah_chachmei_haemet",
@@ -1535,8 +1897,8 @@
           "anchor_exact_he": "שידוע במקובלים שהי' בשביל חטא דור המבול"
         }
       ],
-      "base_locus_ref": "Megalleh Amukkot on Torah, Tazria 22",
-      "base_locus_he": "מגלה עמוקות על התורה, תזריע כ״ב"
+      "base_locus_ref": "Exodus 2:14",
+      "base_locus_he": "שמות ב׳:י״ד"
     },
     {
       "motif_id": "motif-nedarim-32a-chtav-bzh-a6d1fa",

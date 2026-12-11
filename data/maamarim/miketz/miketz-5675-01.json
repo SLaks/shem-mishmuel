@@ -658,7 +658,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "kushya_target",
       "display_ref_he": "תהלים מ׳:ה׳",
       "sefaria_ref": "Psalms 40:5",
       "sefaria_url": "https://www.sefaria.org/Psalms_40.5",
@@ -911,6 +911,15 @@
           46,
           68
         ]
+      ],
+      "chain_children": [
+        {
+          "citation_id": "cit-vag-miketz-5675-01-02-017",
+          "sefaria_ref": "Yismach Moshe, Miketz 2:1",
+          "display_he": "ישמח משה, מקץ ב׳:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
       ]
     },
     {
@@ -970,6 +979,15 @@
           139,
           163
         ]
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-vag-miketz-5675-01-02-050",
+          "sefaria_ref": "Beit HaLevi on Torah, Miketz 1",
+          "display_he": "בית הלוי על התורה א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
       ]
     },
     {
@@ -982,7 +1000,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
+      "usage_role": "kushya_target",
       "display_ref_he": "בראשית מ׳:כ״ג",
       "sefaria_ref": "Genesis 40:23",
       "sefaria_url": "https://www.sefaria.org/Genesis_40.23",
@@ -1034,7 +1052,7 @@
       },
       "category": "zohar_kabbalah",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "kushya_target",
       "display_ref_he": "זוהר הקדוש, מקץ א׳:ח׳",
       "sefaria_ref": "Zohar, Miketz 1:8",
       "sefaria_url": "https://www.sefaria.org/Zohar,_Miketz_1.8",

@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-11T11:59:19+00:00",
+  "updated_at": "2026-12-11T20:21:14+00:00",
   "motifs": {
     "motif-bava-batra-12a-chkm-yda-fa71e6": {
       "motif_id": "motif-bava-batra-12a-chkm-yda-fa71e6",
       "motif_signature": "tamid 32a|אתא_חכם_ידע_נלד_נעלם_ראה",
-      "base_locus_ref": "Tamid 32a",
-      "base_locus_he": "תמיד ל״ב ע״א",
+      "base_locus_ref": "Bava Batra 12a",
+      "base_locus_he": "בבא בתרא י״ב ע״א",
       "motif_stems": [
         "אתא",
         "חכם",
@@ -180,6 +180,75 @@
         "miketz-5678-01"
       ]
     },
+    "motif-bereshit-rabbah-93-bt-mkdsh-7e1f20": {
+      "motif_id": "motif-bereshit-rabbah-93-bt-mkdsh-7e1f20",
+      "motif_signature": "bereshit rabbah 93:12|אתא_בת_גדל_דד_כמ_מקדש",
+      "base_locus_ref": "Bereshit Rabbah 93:12",
+      "base_locus_he": "בראשית רבה צ״ג:י״ב",
+      "motif_stems": [
+        "אתא",
+        "בת",
+        "גדל",
+        "דד",
+        "כמ",
+        "מקדש",
+        "נקרא",
+        "צאר",
+        "צארך"
+      ],
+      "title_he": "ואיתא במפרשים שבהמ\"ק נקרא צואר כמ\"ש כמגדל דוד צוארך",
+      "primary_sefaria_ref": "JewishBooks:מהרש\"א חידושי אגדות/מגילה/טז/ב#4",
+      "primary_display_ref_he": "מהרש\"א חידושי אגדות/מגילה/טז/ב (קטע ד׳)",
+      "attribution_note_he": "המהרש״א מפרש שבית המקדש נקרא צוואר על פי הכתוב כמגדל דוד צוארך.",
+      "witnesses": [
+        {
+          "sefaria_ref": "Bartenura on Torah, Genesis 45:14:1",
+          "display_ref_he": "ברטנורא על התורה מ״ה:י״ד:א׳",
+          "relation_to_primary": "independent",
+          "era_year": 1650,
+          "stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "source_url": "https://www.sefaria.org/Bartenura_on_Torah%2C_Genesis_45.14.1",
+          "sefaria_url": "https://www.sefaria.org/Bartenura_on_Torah%2C_Genesis_45.14.1",
+          "note_he": "מבאר שבית המקדש נקרא צוואר מן הפסוק צוארך כמגדל השן."
+        },
+        {
+          "sefaria_ref": "Chomat Anakh on Isaiah 8:8:1",
+          "display_ref_he": "חומת אנך על ישעיהו ח׳:ח׳:א׳",
+          "relation_to_primary": "echoes_earlier",
+          "era_year": 1806,
+          "stream": "kabbalah_rishonim",
+          "source_provider": "sefaria",
+          "source_url": "https://www.sefaria.org/Chomat_Anakh_on_Isaiah_8.8.1",
+          "sefaria_url": "https://www.sefaria.org/Chomat_Anakh_on_Isaiah_8.8.1",
+          "note_he": "מציין שבית המקדש נקרא צוואר כדברי חז״ל ורש״י על מגדל דוד צוארך."
+        },
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:12:1",
+          "display_ref_he": "עץ יוסף על בראשית רבה צ״ג:י״ב:א׳",
+          "relation_to_primary": "echoes_earlier",
+          "era_year": 1867,
+          "stream": "kabbalah_rishonim",
+          "source_provider": "sefaria",
+          "source_url": "https://www.sefaria.org/Etz_Yosef_on_Bereishit_Rabbah_93.12.1",
+          "sefaria_url": "https://www.sefaria.org/Etz_Yosef_on_Bereishit_Rabbah_93.12.1",
+          "note_he": "מפנה לטעמי המדרש שבית המקדש נקרא צוואר מן הפסוק כמגדל דוד צוארך."
+        },
+        {
+          "sefaria_ref": "Otzaria:מדרש רבה שיר השירים רבה#553",
+          "display_ref_he": "מדרש רבה שיר השירים רבה (קטע תקנ״ג)",
+          "relation_to_primary": "originator",
+          "era_year": 1650,
+          "stream": "rishonim",
+          "source_provider": "otzaria",
+          "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OraytaToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%9E%D7%93%D7%A8%D7%A9/%D7%9E%D7%93%D7%A8%D7%A9%20%D7%A8%D7%91%D7%94/%D7%9E%D7%93%D7%A8%D7%A9%20%D7%A8%D7%91%D7%94%20-%20%D7%A9%D7%99%D7%A8%20%D7%94%D7%A9%D7%99%D7%A8%D7%99%D7%9D%20%D7%A8%D7%91%D7%94.txt",
+          "note_he": "המדרש הקדום הדורש כמגדל דוד צוארך על בית המקדש."
+        }
+      ],
+      "maamar_ids": [
+        "vayigash-5673-03"
+      ]
+    },
     "motif-da-shlch-ysp-abv-31a72f": {
       "motif_id": "motif-da-shlch-ysp-abv-31a72f",
       "motif_signature": "אבו|דע|הא|ודעו|חי|יסף",
@@ -247,6 +316,56 @@
       ],
       "maamar_ids": [
         "chanukah-5676-03"
+      ]
+    },
+    "motif-deuteronomy-31-18-alhy-gmr-4ce2f7": {
+      "motif_id": "motif-deuteronomy-31-18-alhy-gmr-4ce2f7",
+      "motif_signature": "deuteronomy 31:18|אלהי_גמר_ידי_יסף_ירחם_סתר",
+      "base_locus_ref": "Deuteronomy 31:18",
+      "base_locus_he": "דברים ל״א:י״ח",
+      "motif_stems": [
+        "אלהי",
+        "גמר",
+        "ידי",
+        "יסף",
+        "ירחם",
+        "סתר",
+        "עד",
+        "עלהם",
+        "עתה",
+        "פנו",
+        "קשו"
+      ],
+      "title_he": "והקשו המפרשים הלא כשאמר כי אין אלקי וגו' הרי הוא וידוי ולמה לא ירחם עליהם מעתה ועוד יוסיף להסתיר פניו",
+      "primary_sefaria_ref": "Or HaChaim on Deuteronomy 31:18:1",
+      "primary_display_ref_he": "אור החיים על דברים ל״א:י״ח:א׳",
+      "attribution_note_he": "אור החיים מקשה מדוע יסתיר ה׳ פניו לאחר שהתודו ואמרו כי אין אלקי בקרבי.",
+      "witnesses": [
+        {
+          "sefaria_ref": "Mareh Yechezkel on Torah, Vayishlach 11",
+          "display_ref_he": "מראה יחזקאל על התורה, וישלח י״א",
+          "relation_to_primary": "echoes_earlier",
+          "era_year": 1850,
+          "stream": "classic_chassidus",
+          "source_provider": "sefaria",
+          "source_url": "https://www.sefaria.org/Mareh_Yechezkel_on_Torah%2C_Vayishlach_11",
+          "sefaria_url": "https://www.sefaria.org/Mareh_Yechezkel_on_Torah%2C_Vayishlach_11",
+          "note_he": "מביא שכבר הרגישו המפרשים קושיה זו על הווידוי והסתרת הפנים."
+        },
+        {
+          "sefaria_ref": "Yismach Moshe, Vayeilech 4:1",
+          "display_ref_he": "ישמח משה, וילך ד׳:א׳",
+          "relation_to_primary": "echoes_earlier",
+          "era_year": 1866,
+          "stream": "classic_chassidus",
+          "source_provider": "sefaria",
+          "source_url": "https://www.sefaria.org/Yismach_Moshe%2C_Vayeilech_4.1",
+          "sefaria_url": "https://www.sefaria.org/Yismach_Moshe%2C_Vayeilech_4.1",
+          "note_he": "מזכיר שנתקשו בזה חקרי לב מדוע נאמר ואנכי הסתר אסתיר לאחר הווידוי."
+        }
+      ],
+      "maamar_ids": [
+        "vayigash-5672-05"
       ]
     },
     "motif-ecclesiastes-8-9-shlt-adm-542dce": {
@@ -560,6 +679,31 @@
         "miketz-5672-02"
       ]
     },
+    "motif-genesis-44-18-rashnh-nnv-499bda": {
+      "motif_id": "motif-genesis-44-18-rashnh-nnv-499bda",
+      "motif_signature": "siftei kohen on torah, genesis 44:16|אדני_אנחנו_גבע_ידו_נמצא_ננו",
+      "base_locus_ref": "Siftei Kohen on Torah, Genesis 44:16",
+      "base_locus_he": "שפתי כהן על התורה, בראשית מ״ד:ט״ז:א׳",
+      "motif_stems": [
+        "אדני",
+        "אנחנו",
+        "גבע",
+        "ידו",
+        "נמצא",
+        "ננו",
+        "עבדם",
+        "קשו",
+        "ראשנה"
+      ],
+      "title_he": "והקשו המפורשים למה בראשונה אמר הננו עבדים לאדני גם אנחנו גם אשר נמצא הגביע בידו",
+      "primary_sefaria_ref": "Alshekh on Torah, Genesis 44:18:1",
+      "primary_display_ref_he": "אלשיך על התורה, בראשית מ״ד:י״ח:א׳",
+      "attribution_note_he": "האלשיך על אתר שואל מדוע יהודה הסכים בתחילה לעבדות וכשהקל יוסף כעס וניגש.",
+      "witnesses": [],
+      "maamar_ids": [
+        "vayigash-5674-01"
+      ]
+    },
     "motif-genesis-44-2-rtzv-bdk-e5efdf": {
       "motif_id": "motif-genesis-44-2-rtzv-bdk-e5efdf",
       "motif_signature": "genesis 44:2|אהבתם_אתם_בדק_בנמן_רצו_תבו",
@@ -592,6 +736,59 @@
       ],
       "maamar_ids": [
         "miketz-5672-09"
+      ]
+    },
+    "motif-genesis-44-tchlh-chshb-c13308": {
+      "motif_id": "motif-genesis-44-tchlh-chshb-c13308",
+      "motif_signature": "genesis 44|בא_הא_ואף_חבם_חטא_חמת",
+      "base_locus_ref": "Ba'alei Brit Avram, Vayigash 1",
+      "base_locus_he": "בעלי ברית אברם א׳",
+      "motif_stems": [
+        "בא",
+        "בזה",
+        "הא",
+        "ואף",
+        "חבם",
+        "חטא",
+        "חמת",
+        "חשב",
+        "יסף",
+        "כרת",
+        "להם",
+        "מכל",
+        "מכרתו",
+        "נדן",
+        "נמן",
+        "נתפס",
+        "עלם",
+        "עמם",
+        "ענש",
+        "קם",
+        "רבו",
+        "שזה",
+        "תבו",
+        "תחלה"
+      ],
+      "title_he": "וכתבו המפרשים הטעם שמתחילה חשב שזה בא להם מחמת חטא מכירת יוסף ואף שבנימין לא הי' עמם במכירתו מ\"מ העולם נידון א",
+      "primary_sefaria_ref": "Yismach Moshe, Vayigash 1:4",
+      "primary_display_ref_he": "ישמח משה, ויגש א׳:ד׳",
+      "attribution_note_he": "בישמח משה מבואר שמתחילה חשבו שנענשו בעוון מכירת יוסף עד שראו שרק בנימין נלכד.",
+      "witnesses": [
+        {
+          "sefaria_ref": "Nachalat Ya'akov, Genesis 44:18:1",
+          "display_ref_he": "נחלת יעקב מ״ד:י״ח:א׳",
+          "relation_to_primary": "independent",
+          "era_year": 1800,
+          "stream": "kabbalah_rishonim",
+          "source_provider": "sefaria",
+          "source_url": "https://www.sefaria.org/Nachalat_Ya%27akov%2C_Genesis_44.18.1",
+          "sefaria_url": "https://www.sefaria.org/Nachalat_Ya%27akov%2C_Genesis_44.18.1",
+          "note_he": "מבאר שעד שנאמר ואתם עלו לשלום חשבו שנתפסו כולם יחד על עניין המכירה."
+        }
+      ],
+      "maamar_ids": [
+        "vayigash-5673-01",
+        "vayigash-5681-01"
       ]
     },
     "motif-gur-aryeh-on-berei-aklv-shchth-fdc189": {
@@ -653,11 +850,32 @@
         "vayeshev-5679-02"
       ]
     },
+    "motif-malbim-on-genesis-shla-yshmav-859ef5": {
+      "motif_id": "motif-malbim-on-genesis-shla-yshmav-859ef5",
+      "motif_signature": "malbim on genesis 45:4|בכי_ומעי_ישמעו_מכרתו_שלא",
+      "base_locus_ref": "Malbim on Genesis 45:4",
+      "base_locus_he": "מלבי\"ם על בראשית מ״ה:ד׳:א׳",
+      "motif_stems": [
+        "בכי",
+        "ומעי",
+        "ישמעו",
+        "מכרתו",
+        "שלא"
+      ],
+      "title_he": "והמפרשים אמרו שלא ישמעו שומעי הבכי ממכירתו",
+      "primary_sefaria_ref": "Sforno on Genesis 45:4:1",
+      "primary_display_ref_he": "ספורנו על בראשית מ״ה:ד׳:א׳",
+      "attribution_note_he": "דברי הספורנו על אתר מפרשים במדויק שיוסף קרב אותם שלא ישמעו שומעי הבכי את מכירתו.",
+      "witnesses": [],
+      "maamar_ids": [
+        "vayigash-5676-02"
+      ]
+    },
     "motif-megalleh-amukkot-o-hh-bl-a289aa": {
       "motif_id": "motif-megalleh-amukkot-o-hh-bl-a289aa",
       "motif_signature": "megalleh amukkot on torah, tazria 22|בל_דר_הה_חטא_ידע_מבל",
-      "base_locus_ref": "Megalleh Amukkot on Torah, Tazria 22",
-      "base_locus_he": "מגלה עמוקות על התורה, תזריע כ״ב",
+      "base_locus_ref": "Exodus 2:14",
+      "base_locus_he": "שמות ב׳:י״ד",
       "motif_stems": [
         "בל",
         "דר",

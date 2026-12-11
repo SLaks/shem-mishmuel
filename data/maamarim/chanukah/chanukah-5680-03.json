@@ -464,7 +464,7 @@
       },
       "category": "mishnah_tosefta",
       "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "פני יהושע כ״א ע״ב:ו׳",
       "sefaria_ref": "Penei Yehoshua on Shabbat 21b:6",
       "sefaria_url": "https://www.sefaria.org/Penei_Yehoshua_on_Shabbat_21b.6",
@@ -635,7 +635,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "diyuk_wording",
       "display_ref_he": "ויקרא כ״ה:י״ז",
       "sefaria_ref": "Leviticus 25:17",
       "sefaria_url": "https://www.sefaria.org/Leviticus_25.17",
@@ -703,8 +703,13 @@
       "sefaria_url": "https://www.sefaria.org/Ramban_on_Leviticus_25.14.1",
       "canonical_excerpt_he": "...אַזְהָרָה בַּיּוֹבֵל שֶׁיִּזָּהֲרוּ בּוֹ לְעוֹלָם. וְחָזַר וְאָמַר \"וְלֹא תוֹנוּ אִישׁ אֶת עֲמִיתוֹ\" (ויקרא כ\"ה:י\"ז) בִּדְבָרִים. וַאֲנִי חוֹשֵׁב עוֹד סְבָרָא, שֶׁוַּדַּאי הַמְאַנֶּה אֶת חֲבֵרוֹ לְדַעַת עוֹבֵר בְּלָאו בֵּין בְּמִטַּלְטְלִים בֵּין בְּקַרְקָעוֹת, שֶׁבָּהֶן דִּבֵּר הַכָּתוּב \"אַל תּוֹנוּ אִישׁ אֶת אָחִיו בְּמִסְפַּר שָׁנִים אַחַר הַיּוֹבֵל\", שֶׁהוּא מַזְהִיר שֶׁיִּקְנוּ וְיִמְכְּרוּ לְפִי הַשָּׁנִים וְלֹא יוֹנוּ אִישׁ אֶת אָחִיו, אֲבָל רַבּוֹתֵינוּ חִדְּשׁוּ בָּאוֹנָאָה תַּשְׁלוּמִים בִּשְׁתוּת הַמִּקָּח וּבִטּוּל מִקָּח בְּיוֹתֵר...",
       "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "וְלֹא יוֹנוּ אִישׁ אֶת",
+        "diyuk_span": [
+          420,
+          442
+        ]
       },
       "verification": {
         "status": "verified_exact",

@@ -1,0 +1,913 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "vayigash-5677-03",
+  "volume_id": "bereishis",
+  "section_id": "vayigash",
+  "sequence_in_year": 3,
+  "year": {
+    "hebrew": "תרע\"ז",
+    "numeric": 5677,
+    "historical_era": "wwi_refugee_lodz",
+    "era_label_he": "שנות המלחמה והגלות ללודז׳ (תרע\"ה–תרע\"ח)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_vayigash",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תרע\"ז"
+  },
+  "title": {
+    "header_he": "האמונה במדרגת יוסף חי וסוד העגלות כירידה צורך עלייה",
+    "subtitle_he": "מן הספק בשמירת הצדקות אל ראיית ההתעלות שבתוך הירידה",
+    "dibur_hamatchil_he": "ויגידו לו לאמר עוד יוסף חי וכי הוא מושל בכל"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Vayigash 7:20-22",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.7.20-22",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Vayigash 7",
+    "maamar_index_in_chapter": 3,
+    "chapter_maamar_count": 4
+  },
+  "mavo": {
+    "summary_he": "המאמר מפרש כי פקפוקו של יעקב אבינו נסב על הישארות יוסף במדרגת צדיק חי עלמין, ומבאר את רמז העגלות המלמד שבכל ירידה גנוזה תחילת עלייה.",
+    "opening_anchor": {
+      "display_ref_he": "בראשית מ״ה:כ״ו",
+      "sefaria_ref": "Genesis 45:26",
+      "sefaria_url": "https://www.sefaria.org/Genesis_45.26",
+      "focus_quote_he": "בכל ארץ מצרים ויפג לבו כי לא האמין להם"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "מדוע לא האמין יעקב אבינו לבניו שבישרו לו כי יוסף עודנו חי?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          1
+        ]
+      },
+      {
+        "kushya_id": "k2",
+        "label_he": "קושיא ב׳",
+        "question_he": "כיצד חיזקו העגלות ששלח יוסף את אמונת יעקב בצדקתו והחיו את רוחו?",
+        "raised_in_seg": 2,
+        "resolved_in_segs": [
+          2
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "במעגל ההשגחה אין ירידה מוחלטת לצדיק, כי עצם הירידה היא ראשית העלייה וההתעלות למדרגת חי.",
+      "intellectual_roots": [
+        "תורת הזוהר",
+        "תורת סוכטשוב"
+      ]
+    },
+    "avodah_takeaway_he": "לראות בכל ירידה או משבר בחיים תחילה של עלייה, ולא לשכוח בשעת הצלחה שהגלגל עשוי להתהפך."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayigash 7:20",
+      "discourse_role": "yesod",
+      "resolves_kushya_ids": [],
+      "source_raw": "ויגידו לו לאמר עוד יוסף חי וכי הוא מושל בכל ארץ מצרים ויפג לבו כי לא האמין להם, ויש להבין מדוע לא האמין להם, ומה הי' לו לחשוב שיאמרו לו דברים בדוים, וכי כסף בשורה הי' רוצים ממנו, ומה להם לשקר, ונראה עפ\"י מה שכתב הזוה\"ק בפסוק אמותה הפעם כי עודך חי, דאתקיימתא ברזא דברית קדישא דאיקרי חי העולמים עכ\"ל, וכן יש לפרש הא דהגידו לו עוד יוסף חי, היינו דאתקיים ברזא דברית והוא במדריגת צדיק חי עלמין, וזה הי' בעיני יעקב חידוש ורבותא עד מאד, ואת זה לא האמין להם ונפל ספק בלבו שאינם מבינים כ\"כ בצורת הפרצוף ואדם יראה לעינים וה' יראה ללבב, כי לרגלי ירידתו הגדולה מבית אביו שהי' סוד ה' עלי אהלו, ונעתק משם ובא למצרים ערות הארץ, מאיגרא רמא לבירא עמיקתא, ועוד שנעשה מלך והי' סיפק בידו כל אשר שאלו עיניו, חשב יעקב שבודאי לא אפשר שיהי' כ\"כ ברום המעלה במדריגת חי, וא\"כ לא על היותו בחיים בזה העולם לא האמין להם, אלא על שעודנו בצדקתו במדריגת חי, לא האמין:",
+      "source_nikud": "וַיַּגִּידוּ לוֹ לֵאמֹר עוֹד יוֹסֵף חַי וְכִי הוּא מוֹשֵׁל בְּכׇל אֶרֶץ מִצְרָיִם וַיָּפׇג לִבּוֹ כִּי לֹא הֶאֱמִין לָהֶם, וְיֵשׁ לְהָבִין מַדּוּעַ לֹא הֶאֱמִין לָהֶם, וּמֶה הָיָ' לוֹ לַחְשׁוֹב שֶׁיֹּאמְרוּ לוֹ דְּבָרִים בֶּדְוִים, וְכִי כֶּסֶף בְּשׂוֹרָה הָיָ' רוֹצִים מִמֶּנּוּ, וּמַה לָהֶם לְשַׁקֵּר, וְנִרְאֶה עפ\"י מַה שֶׁכָּתַב הזוה\"ק בַּפָּסוּק אָמוּתָה הַפַּעַם כִּי עוֹדְךָ חַי, דְּאִתְקַיְּימְתָא בַּרְזָא דִּבְרִית קַדִּישָׁא דְּאִיקְרֵי חֵי הָעוֹלָמִים עכ\"ל, וְכֵן יֵשׁ לְפָרֵשׁ הָא דְּהִגִּידוּ לוֹ עוֹד יוֹסֵף חַי, הַיְינוּ דְּאֶתְקַיֵּים בַּרְזָא דִּבְרִית וְהוּא בְּמַדְרִיגַת צַדִּיק חַי עָלְמִין, וְזֶה הָיָ' בְּעֵינֵי יַעֲקֹב חִידּוּשׁ וּרְבוּתָא עַד מְאֹד, וְאֶת זֶה לֹא הֶאֱמִין לָהֶם וְנָפַל סָפֵק בְּלִבּוֹ שֶׁאֵינָם מְבִינִים כ\"כ בְּצוּרַת הַפַּרְצוּף וְאָדָם יִרְאֶה לַעֵינַיִם וה' יִרְאֶה לַלֵּבָב, כִּי לְרַגְלֵי יְרִידָתוֹ הַגְּדוֹלָה מִבֵּית אָבִיו שֶׁהָיָ' סוֹד ה' עֲלֵי אׇהֳלוֹ, וְנֶעְתַּק מִשָּׁם וּבָא לְמִצְרַיִם עֶרְוַת הָאָרֶץ, מֵאִיגָּרָא רָמָא לְבֵירָא עַמִּיקְתָּא, וְעוֹד שֶׁנַּעֲשָׂה מֶלֶךְ וְהָיָ' סִיפֵּק בְּיָדוֹ כׇּל אֲשֶׁר שָׁאֲלוּ עֵינָיו, חָשַׁב יַעֲקֹב שֶׁבְּוַדַּאי לֹא אֶפְשָׁר שֶׁיִּהְיֶ' כ\"כ בְּרוּם הַמַּעֲלָה בְּמַדְרִיגַת חַי, וא\"כ לֹא עַל הֱיוֹתוֹ בַּחַיִּים בְּזֶה הָעוֹלָם לֹא הֶאֱמִין לָהֶם, אֶלָּא עַל שֶׁעוֹדֶנּוּ בְּצִדְקָתוֹ בְּמַדְרִיגַת חַי, לֹא הֶאֱמִין:",
+      "rashei_tevos": [
+        {
+          "char_start": 199,
+          "char_end": 203,
+          "abbr": "עפ\"י",
+          "expanded_he": "על פי"
+        },
+        {
+          "char_start": 212,
+          "char_end": 218,
+          "abbr": "הזוה\"ק",
+          "expanded_he": "הזוהר הקדוש"
+        },
+        {
+          "char_start": 293,
+          "char_end": 297,
+          "abbr": "עכ\"ל",
+          "expanded_he": "עד כאן לשונו"
+        },
+        {
+          "char_start": 477,
+          "char_end": 480,
+          "abbr": "כ\"כ",
+          "expanded_he": "כל כך"
+        },
+        {
+          "char_start": 717,
+          "char_end": 720,
+          "abbr": "כ\"כ",
+          "expanded_he": "כל כך"
+        },
+        {
+          "char_start": 744,
+          "char_end": 748,
+          "abbr": "וא\"כ",
+          "expanded_he": "ואם כן"
+        }
+      ],
+      "step_he": "תמיהת חוסר האמונה של יעקב וביאור מדרגת יוסף הצדיק",
+      "glosses_he": [
+        {
+          "char_start": 248,
+          "char_end": 274,
+          "phrase_he": "דאתקיימתא ברזא דברית קדישא",
+          "gloss_he": "שנתקיימת ועמדת בסוד שמירת הברית הקדושה שהיא בחינת יסוד"
+        }
+      ]
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayigash 7:21",
+      "discourse_role": "mashal",
+      "resolves_kushya_ids": [],
+      "source_raw": "אך לפי\"ז יש להבין סיפא דקרא וירא את העגלות אשר שלח יוסף לשאת אותו ותחי רוח יעקב אביהם, שלפי דרכנו אינו מובן מה הוסיף לו העגלות האמונה שעדיין הוא במדרינת חי, ונראה לפרש ענין העגלות שהוא מלשון עיגול ונקרא ע\"ש האופנים כי האופני העגלה עגולים, וכל דבר עגול המתגלגל ממעלה למטה, נקודת גבנינית העיגול כשהוא יורד ומשפיל, לא יתכן לקרותו ירידה בהחלט, כי ירידתו זה הוא התחלת עלייתו שנית וחוזר חלילה, והוא רמז ומשל נפלא על מאורעות האדם וילדי יומו, כי אין ירידתו והשפלתו נקרא ירידה בהחלט, וחכם הרואה את הנולד רואה בכל ירידה התחלת עלי', וכן להיפוך כששעתו מוצלחת לא ירום לבבו וישקיף ויראה בכל עלי' ירידה, ובאמת שזה הוא עצה נכונה לפני האיש שלא יהי' רובץ תחת משאו, אלא יבטח בשם ה' וישען באלקיו, כי ירידתו זה עלויתו, וקלקלתו תקנתו, וכן להיפוך כשאופן עולה מעותד לירידה, וזהו הרמז ששלח יוסף לאביו עגלות להורות לפניו כי אף שהוא הולך בראש גולים, וירידה הוא לו לצאת מארץ הקדושה לארץ הטמאה לסבול הגלות ולפרוע השט\"ח של גר יהי' זרעך בארץ לא להם ועבדום וענו אותם ארבע מאות שנה הוא וזרעו, איננה ירידה בהחלט, ואדרבה ירידה זו עלי' הוא, וז\"ש עגלות וגו' לשאת אותו, ולא כתיב להוריד אותו, אלא כמו שאמר לו ה' במראות הלילה אנכי ארד וגו' ואנכי אעלך גם עלה, היינו שהירידה הוא עלי', וזה שאמר לשאת אוחו שזה הדבר נשיאות הוא לו, ולא ירידה, ובאמת שזהו מהות יוסף, ושמו מורה ע\"ש העתיד, וכאשר ראה יעקב אע\"ה זה, הבין שזה הענין בעצמו החזיק ביד יוסף ולא נפל בנופלים, והוא במדריגת חי, ע\"כ ותחי רוח יעקב אביהם, שהזכרת חיות יוסף שהוא במדריגת חי, עורר בו החיות להיות במדריגת חי, ולא יחוש על ירידתו למצרים, כי ירידתו הוא חיותו, ויתוסף מעלה כמו שרמז לו יוסף:",
+      "source_nikud": "אַךְ לפי\"ז יֵשׁ לְהָבִין סֵיפָא דִּקְרָא וַיַּרְא אֶת הָעֲגָלוֹת אֲשֶׁר שָׁלַח יוֹסֵף לָשֵׂאת אוֹתוֹ וַתְּחִי רוּחַ יַעֲקֹב אֲבִיהֶם, שֶׁלְּפִי דַּרְכֵּנוּ אֵינוֹ מוּבָן מָה הוֹסִיף לוֹ הָעֲגָלוֹת הָאֱמוּנָה שֶׁעֲדַיִין הוּא בְּמַדְרִינַת חַי, וְנִרְאֶה לְפָרֵשׁ עִנְיַן הָעֲגָלוֹת שֶׁהוּא מִלְּשׁוֹן עִיגּוּל וְנִקְרָא ע\"ש הָאוֹפַנִּים כִּי הָאוֹפֵנִי הָעֲגָלָה עֲגוּלִּים, וְכׇל דָּבָר עָגוֹל הַמִּתְגַּלְגֵּל מִמַּעֲלָה לְמַטָּה, נְקוּדַּת גַּבְנִינִית הָעִיגּוּל כְּשֶׁהוּא יוֹרֵד וּמַשְׁפִּיל, לֹא יִתָּכֵן לִקְרוֹתוֹ יְרִידָה בְּהֶחְלֵט, כִּי יְרִידָתוֹ זֶה הוּא הַתְחָלַת עֲלִיָּיתוֹ שֵׁנִית וְחוֹזֵר חָלִילָה, וְהוּא רֶמֶז וּמָשָׁל נִפְלָא עַל מְאוֹרָעוֹת הָאָדָם וְיַלְדֵי יוֹמוֹ, כִּי אֵין יְרִידָתוֹ וְהַשְׁפָּלָתוֹ נִקְרָא יְרִידָה בְּהֶחְלֵט, וְחָכָם הָרוֹאֶה אֶת הַנּוֹלָד רוֹאֶה בְּכׇל יְרִידָה הַתְחָלַת עֲלִיָּ', וְכֵן לְהִיפּוּךְ כְּשֶׁשְּׁעָתוֹ מוּצְלַחַת לֹא יָרוּם לְבָבוֹ וְיַשְׁקִיף וְיֵרָאֶה בְּכׇל עֲלִיָּ' יְרִידָה, וּבֶאֱמֶת שֶׁזֶּה הוּא עֵצָה נְכוֹנָה לִפְנֵי הָאִישׁ שֶׁלֹּא יִהְיֶ' רוֹבֵץ תַּחַת מַשָּׂאוֹ, אֶלָּא יִבְטַח בְּשֵׁם ה' וְיִשָּׁעֵן בֵּאלֹקָיו, כִּי יְרִידָתוֹ זֶה עֲלוּיָתוֹ, וְקַלְקָלָתוֹ תַּקָּנָתוֹ, וְכֵן לְהִיפּוּךְ כְּשֶׁאוֹפֶן עוֹלֶה מְעוּתָּד לִירִידָה, וְזֶהוּ הָרֶמֶז שֶׁשָּׁלַח יוֹסֵף לְאָבִיו עֲגָלוֹת לְהוֹרוֹת לְפָנָיו כִּי אַף שֶׁהוּא הוֹלֵךְ בְּרֹאשׁ גּוֹלִים, וִירִידָה הוּא לוֹ לָצֵאת מֵאֶרֶץ הַקְּדוֹשָׁה לָאָרֶץ הַטְּמֵאָה לִסְבּוֹל הַגָּלוּת וְלִפְרוֹעַ השט\"ח שֶׁל גֵר יִהְיֶ' זַרְעֲךָ בְּאֶרֶץ לֹא לָהֶם וַעֲבָדוּם וְעִנּוּ אוֹתָם אַרְבַּע מֵאוֹת שָׁנָה הוּא וְזַרְעוֹ, אֵינֶנָּה יְרִידָה בְּהֶחְלֵט, וְאַדְּרַבָּה יְרִידָה זוֹ עֲלִיָּ' הוּא, וז\"ש עֲגָלוֹת וגו' לָשֵׂאת אוֹתוֹ, וְלָא כְּתִיב לְהוֹרִיד אוֹתוֹ, אֶלָּא כְּמוֹ שֶׁאָמַר לוֹ ה' בְּמַרְאוֹת הַלַּיְלָה אָנֹכִי אֵרֵד וגו' וְאָנֹכִי אַעַלְךָ גַם עָלֹה, הַיְינוּ שֶׁהַיְּרִידָה הוּא עָלֶי', וְזֶה שֶׁאָמַר לָשֵׂאת אוֹחוֹ שֶׁזֶּה הַדָּבָר נְשִׂיאוּת הוּא לוֹ, וְלֹא יְרִידָה, וּבֶאֱמֶת שֶׁזֶּהוּ מַהוּת יוֹסֵף, וּשְׁמוֹ מוֹרֶה ע\"ש הֶעָתִיד, וְכַאֲשֶׁר רָאָה יַעֲקֹב אע\"ה זֶה, הֵבִין שֶׁזֶּה הָעִנְיָן בְּעַצְמוֹ הֶחֱזִיק בְּיַד יוֹסֵף וְלֹא נָפַל בַּנּוֹפְלִים, וְהוּא בְּמַדְרִיגַת חַי, ע\"כ וַתְּחִי רוּחַ יַעֲקֹב אֲבִיהֶם, שֶׁהַזְכָּרַת חִיּוּת יוֹסֵף שֶׁהוּא בְּמַדְרִיגַת חַי, עוֹרֵר בּוֹ הַחִיּוּת לִהְיוֹת בְּמַדְרִיגַת חַי, וְלֹא יָחוּשׁ עַל יְרִידָתוֹ לְמִצְרַיִם, כִּי יְרִידָתוֹ הוּא חִיּוּתוֹ, וְיִתְוַסֵּף מַעֲלֶה כְּמוֹ שֶׁרָמַז לוֹ יוֹסֵף:",
+      "rashei_tevos": [
+        {
+          "char_start": 3,
+          "char_end": 8,
+          "abbr": "לפי\"ז",
+          "expanded_he": "לפי זה"
+        },
+        {
+          "char_start": 203,
+          "char_end": 206,
+          "abbr": "ע\"ש",
+          "expanded_he": "על שם"
+        },
+        {
+          "char_start": 884,
+          "char_end": 889,
+          "abbr": "השט\"ח",
+          "expanded_he": "השטר חוב"
+        },
+        {
+          "char_start": 1005,
+          "char_end": 1009,
+          "abbr": "וז\"ש",
+          "expanded_he": "וזה שכתוב"
+        },
+        {
+          "char_start": 1016,
+          "char_end": 1020,
+          "abbr": "וגו'",
+          "expanded_he": "וגומר"
+        },
+        {
+          "char_start": 1095,
+          "char_end": 1099,
+          "abbr": "וגו'",
+          "expanded_he": "וגומר"
+        },
+        {
+          "char_start": 1229,
+          "char_end": 1232,
+          "abbr": "ע\"ש",
+          "expanded_he": "על שם"
+        },
+        {
+          "char_start": 1255,
+          "char_end": 1259,
+          "abbr": "אע\"ה",
+          "expanded_he": "אבינו עליו השלום"
+        },
+        {
+          "char_start": 1334,
+          "char_end": 1337,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        }
+      ],
+      "step_he": "ביאור סוד העגלות כמשל לגלגל הירידה והעלייה והחייאת רוח יעקב",
+      "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 157,
+            "step_he": "הקושיא כיצד חיזקו העגלות את אמונת יעקב במדרגת יוסף"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 157,
+            "raw_end": 589,
+            "step_he": "משל האופן המתגלגל המלמד שבכל ירידה גנוזה תחילת עלייה"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 589,
+            "raw_end": 1502,
+            "step_he": "יישום הרמז לירידת מצרים כנשיאות והחייאת רוח יעקב אביהם"
+          }
+        ]
+      },
+      "typos": [
+        {
+          "char_start": 145,
+          "char_end": 152,
+          "original_he": "במדרינת",
+          "suggested_he": "במדריגת",
+          "kind": "ocr_letter_swap",
+          "note_he": "טעות דפוס בהחלפת גימ״ל בנו״ן בתיבת במדריגת",
+          "detection_source": "hybrid_verified",
+          "suggested_nikud": "בְּמַדְרִיגַת"
+        },
+        {
+          "char_start": 278,
+          "char_end": 285,
+          "original_he": "גבנינית",
+          "suggested_he": "גבנונית",
+          "kind": "ocr_letter_swap",
+          "note_he": "טעות דפוס בהחלפת וי״ו ביו״ד בתיבת גבנונית",
+          "detection_source": "sefaria_berel",
+          "suggested_nikud": "גַּבְנוּנִית"
+        },
+        {
+          "char_start": 690,
+          "char_end": 696,
+          "original_he": "עלויתו",
+          "suggested_he": "עלייתו",
+          "kind": "ocr_letter_swap",
+          "note_he": "שיבוש דפוס בהחלפת יוד בויו בתיבת עלייתו",
+          "detection_source": "corpus_hapax",
+          "suggested_nikud": "עֲלִיָּיתוֹ"
+        },
+        {
+          "char_start": 1157,
+          "char_end": 1161,
+          "original_he": "אוחו",
+          "suggested_he": "אותו",
+          "kind": "ocr_letter_swap",
+          "note_he": "שיבוש דפוס בהחלפת תיו בחית בתיבת אותו",
+          "detection_source": "hybrid_verified",
+          "suggested_nikud": "אוֹתוֹ"
+        }
+      ]
+    },
+    {
+      "seg_index": 3,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayigash 7:22",
+      "discourse_role": "chasima",
+      "resolves_kushya_ids": [],
+      "source_raw": "וזהו שאמר רב עוד יוסף בני חי, היינו כמו שהם בשרוהו לו שני דברים יוסף חי, היינו במדריגת חי, הא חדא, וכי הוא מושל בכל ארץ מצרים, הא תנינא, וע\"ז השיב להם שרב לו בשורה ראשונה, ובשורה תנינא איננה תופסת מקום כלל וכלל אצלי, ואלכה ואראנו בטרם אמות, שבראייתי בצורת פניו אראה את מדריגתו זה, ואשבעה בהקיץ את תמונתו אם הוא כאשר אמרתם:",
+      "source_nikud": "וְזֶהוּ שֶׁאָמַר רַב עוֹד יוֹסֵף בְּנִי חָי, הַיְינוּ כְּמוֹ שֶׁהֵם בִּשְּׂרוּהוּ לוֹ שְׁנֵי דְּבָרִים יוֹסֵף חַי, הַיְינוּ בְּמַדְרִיגַת חַי, הָא חֲדָא, וְכִי הוּא מוֹשֵׁל בְּכׇל אֶרֶץ מִצְרָיִם, הָא תְּנֵינָא, וע\"ז הֵשִׁיב לָהֶם שֶׁרַב לוֹ בְּשׁוּרָה רִאשׁוֹנָה, וּבְשׂוֹרָה תִּנְיָנָא אֵינֶנָּה תּוֹפֶסֶת מָקוֹם כְּלָל וּכְלָל אֶצְלִי, וְאֵלְכָה וְאַרְאֶנּוּ בְּטֶרֶם אָמוּת, שֶׁבִּרְאִיָּיתִי בְּצוּרַת פָּנָיו אֶרְאֶה אֶת מַדְרֵיגָתוֹ זֶה, וְאֶשְׂבְּעָה בְּהָקִיץ אֶת תְּמוּנָתוֹ אִם הוּא כַּאֲשֶׁר אֲמַרְתֶּם:",
+      "rashei_tevos": [
+        {
+          "char_start": 137,
+          "char_end": 141,
+          "abbr": "וע\"ז",
+          "expanded_he": "ועל זה"
+        }
+      ],
+      "step_he": "חתימת הפסוק רב עוד יוסף בני חי והעדפת מדרגתו על מלכותו"
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-vayigash-5677-03-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 40,
+        "char_end": 78,
+        "exact_text": "בכל ארץ מצרים ויפג לבו כי לא האמין להם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "בראשית מ״ה:כ״ו",
+      "sefaria_ref": "Genesis 45:26",
+      "sefaria_url": "https://www.sefaria.org/Genesis_45.26",
+      "canonical_excerpt_he": "וַיַּגִּ֨דוּ ל֜וֹ לֵאמֹ֗ר ע֚וֹד יוֹסֵ֣ף חַ֔י וְכִֽי־ה֥וּא מֹשֵׁ֖ל בְּכׇל־אֶ֣רֶץ מִצְרָ֑יִם וַיָּ֣פׇג לִבּ֔וֹ כִּ֥י לֹא־הֶאֱמִ֖ין לָהֶֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vayigash-5677-03-01"
+      },
+      "quote_spans": [
+        [
+          66,
+          135
+        ]
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayigash-5677-03-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1338,
+        "char_end": 1357,
+        "exact_text": "ותחי רוח יעקב אביהם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית מ״ה:כ״ז",
+      "sefaria_ref": "Genesis 45:27",
+      "sefaria_url": "https://www.sefaria.org/Genesis_45.27",
+      "canonical_excerpt_he": "וַיְדַבְּר֣וּ אֵלָ֗יו אֵ֣ת כׇּל־דִּבְרֵ֤י יוֹסֵף֙ אֲשֶׁ֣ר דִּבֶּ֣ר אֲלֵהֶ֔ם וַיַּרְא֙ אֶת־הָ֣עֲגָל֔וֹת אֲשֶׁר־שָׁלַ֥ח יוֹסֵ֖ף לָשֵׂ֣את אֹת֑וֹ וַתְּחִ֕י ר֖וּחַ יַעֲקֹ֥ב אֲבִיהֶֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vayigash-5677-03-02"
+      },
+      "quote_spans": [
+        [
+          142,
+          177
+        ]
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayigash-5677-03-03",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 10,
+        "char_end": 28,
+        "exact_text": "רב עוד יוסף בני חי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית מ״ה:כ״ח",
+      "sefaria_ref": "Genesis 45:28",
+      "sefaria_url": "https://www.sefaria.org/Genesis_45.28",
+      "canonical_excerpt_he": "וַיֹּ֙אמֶר֙ יִשְׂרָאֵ֔ל רַ֛ב עוֹד־יוֹסֵ֥ף בְּנִ֖י חָ֑י אֵֽלְכָ֥ה וְאֶרְאֶ֖נּוּ בְּטֶ֥רֶם אָמֽוּת׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vayigash-5677-03-03"
+      },
+      "cited_via": [
+        {
+          "citation_id": "cit-vayigash-5677-03-13",
+          "sefaria_ref": "Ta'amei HaMinhagim 508:2",
+          "display_he": "טעמי המנהגים תק״ח:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayigash-5677-03-04",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 26,
+        "exact_text": "ויגידו לו לאמר עוד יוסף חי"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "אגרא דכלה, ויגש ל״ג",
+      "sefaria_ref": "Agra DeKala, Vayigash 33",
+      "sefaria_url": "https://www.sefaria.org/Agra_DeKala,_Vayigash_33",
+      "canonical_excerpt_he": "ויגידו לו לאמר עוד וכו' (בראשית מה כו). להבין \"לאמר. דהנה כבר כתבנו תיבת עוד, מרמז למדת יסוד דרגא דיוסף. והנה רצו לספר לו איך הוא קיים במדתו שלא פגם בריתו, ועמד בנסיון נגד כח ערות הארץ, על כן הוצרכו לספר לו בהמשך כל הענין מאשת פוטיפר, שממנו יובן שהוא עומד בצדקתו. וזהו ויגידו בהמשך כידוע מלשון הגדה, \"לאמר \"עוד \"יוסף \"חי",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vayigash-5677-03-04"
+      },
+      "quote_spans": [
+        [
+          300,
+          320
+        ]
+      ],
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Agra DeKala, Brooklyn, N.Y., 1993",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001250814/NLI"
+    },
+    {
+      "citation_id": "cit-vayigash-5677-03-05",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 19,
+        "char_end": 43,
+        "exact_text": "יוסף חי וכי הוא מושל בכל"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "מדרש שכל טוב, בראשית מ״ה:כ״ו:ג׳",
+      "sefaria_ref": "Midrash Sekhel Tov, Bereshit 45:26:3",
+      "sefaria_url": "https://www.sefaria.org/Midrash_Sekhel_Tov,_Bereshit_45.26.3",
+      "canonical_excerpt_he": "עוד יוסף חי וכי הוא. מה ת\"ל וכי הוא, היה לו לומר הוא מושל בכל ארץ, אלא וכי הוא מושל בכל ארץ מצרים, לכך הוריד את בנימין אצלו, ונתעכבו אחיו על ידו:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vayigash-5677-03-05"
+      },
+      "quote_spans": [
+        [
+          4,
+          19
+        ],
+        [
+          53,
+          61
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Midrash_Sekhel_Tov,_Bereshit_45.26.3"
+    },
+    {
+      "citation_id": "cit-vayigash-5677-03-06",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 27,
+        "char_end": 53,
+        "exact_text": "וכי הוא מושל בכל ארץ מצרים"
+      },
+      "category": "mishnah_tosefta",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "דעת זקנים על בראשית מ״ב:א׳:א׳",
+      "sefaria_ref": "Da'at Zekenim on Genesis 42:1:1",
+      "sefaria_url": "https://www.sefaria.org/Da'at_Zekenim_on_Genesis_42.1.1",
+      "canonical_excerpt_he": "וירא יעקב כי יש שבר במצרים. זש\"ה עין רואה ואזן שומעת ה' עשה גם שניהם. מה ראה לומר כן וכי כל הגוף לא עשאו הקדוש ברוך הוא אלא כל האברים עתידין ליתן דין וחשבון חוץ מעין ואזן ולמה העין רואה שלא בטובתה וכן האזן מה שאין כן בשאר האברים וא\"ר וירא יעקב בא וראה יעקב אדם זקן ויושב בביתו ורואה מה יש במצרים ועשרת בניו יוצאין ונכנסי",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayigash-5677-03-06"
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Da'at_Zekenim_on_Genesis_42.1.1"
+    },
+    {
+      "citation_id": "cit-vayigash-5677-03-07",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 35,
+        "char_end": 62,
+        "exact_text": "מושל בכל ארץ מצרים ויפג לבו"
+      },
+      "category": "mishnah_tosefta",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "אהל יעקב, ויגש ו׳:א׳",
+      "sefaria_ref": "Ohel Ya'akov on Torah, Vayigash 6:1",
+      "sefaria_url": "https://www.sefaria.org/Ohel_Ya'akov_on_Torah,_Vayigash_6.1",
+      "canonical_excerpt_he": "ויגידו לו לאמר עוד יוסף חי וכי הוא מושל בכל ארץ מצרים, ויפג לבו כי לא האמין להם, וידברו אליו את כל דברי יוסף אשר דבר אליהם וירא את העגלות אשר שלח יוסף לשאת אותו ותחי רוח יעקב אביהם (מ\"ה, כ\"ו). מדרש: אמר להם אם יאמין לכם הרי מוטב ואם לאו אתם אומרים לו בשעה שפרשתי ממך לא בפרשת עגלה ערופה הייתי עוסק, הדא הוא דכתיב וירא את",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayigash-5677-03-07"
+      },
+      "quote_spans": [
+        [
+          35,
+          63
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Jerusalem, 2009",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990026960150205171/NLI"
+    },
+    {
+      "citation_id": "cit-vayigash-5677-03-08",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 199,
+        "char_end": 211,
+        "exact_text": "עפ\"י מה שכתב"
+      },
+      "category": "mishnah_tosefta",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בן יהוידע על פסחים מ״ט ע״ב:ה׳",
+      "sefaria_ref": "Ben Yehoyada on Pesachim 49b:5",
+      "sefaria_url": "https://www.sefaria.org/Ben_Yehoyada_on_Pesachim_49b.5",
+      "canonical_excerpt_he": "אָמַר רַבִּי עֲקִיבָא: כְּשֶׁהָיִיתִי עַם־הָאָרֶץ, אָמַרְתִּי: \"מִי יִתֵּן לִי תַּלְמִיד חָכָם וַאֲנַשְּׁכֶנּוּ כַּחֲמוֹר\". נראה לי בס\"ד טעם לדברים אלו על פי מה שכתב רבינו האר\"י ז\"ל בביאור מדרש הנעלם ברות, דרבי עקיבא היה שרשו מיששכר יעוין שם. והנה ביששכר כתיב (בראשית מט, יד) 'יִשָּׂשכָר חֲמֹר גָּרֶם' ודרשו רבותינו ז\"ל ",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayigash-5677-03-08"
+      },
+      "quote_spans": [
+        [
+          152,
+          165
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ben_Yehoyada_on_Pesachim_49b.5"
+    },
+    {
+      "citation_id": "cit-vayigash-5677-03-09",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 36,
+        "char_end": 65,
+        "exact_text": "העגלות אשר שלח יוסף לשאת אותו"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "מנחת עני על התורה ז׳",
+      "sefaria_ref": "Minchat Ani on Torah, Vayigash 7",
+      "sefaria_url": "https://www.sefaria.org/Minchat_Ani_on_Torah,_Vayigash_7",
+      "canonical_excerpt_he": "אכן ידע יוסף שגם אם יאמין אביו כי הוא מושל במצרים דהוי מלתא דעבידא לאגלויי אולי לא יאמין שעומד בצדקו שיאמר איך תבחנו דברים המסורים ללבו של אדם ביוסף שלא ראיתם אותו רק איזה ימים לזה צו יוסף לאחיו אם לא יאמין זה תאמרו אליו הלא כשפירשתי ממך בפרשת עגלה ערופה הייתי עוסק ולמדתני שהגורם הרעה לחבירו הוא חוטא וזה יהי לך לראי' ש",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vayigash-5677-03-09"
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Minchat_Ani_on_Torah,_Vayigash_7"
+    },
+    {
+      "citation_id": "cit-vayigash-5677-03-10",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 47,
+        "char_end": 85,
+        "exact_text": "שלח יוסף לשאת אותו ותחי רוח יעקב אביהם"
+      },
+      "category": "mishnah_tosefta",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "אהל יעקב, ויגש ו׳:א׳",
+      "sefaria_ref": "Ohel Ya'akov on Torah, Vayigash 6:1",
+      "sefaria_url": "https://www.sefaria.org/Ohel_Ya'akov_on_Torah,_Vayigash_6.1",
+      "canonical_excerpt_he": "ויגידו לו לאמר עוד יוסף חי וכי הוא מושל בכל ארץ מצרים, ויפג לבו כי לא האמין להם, וידברו אליו את כל דברי יוסף אשר דבר אליהם וירא את העגלות אשר שלח יוסף לשאת אותו ותחי רוח יעקב אביהם (מ\"ה, כ\"ו). מדרש: אמר להם אם יאמין לכם הרי מוטב ואם לאו אתם אומרים לו בשעה שפרשתי ממך לא בפרשת עגלה ערופה הייתי עוסק, הדא הוא דכתיב וירא את",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayigash-5677-03-10"
+      },
+      "quote_spans": [
+        [
+          142,
+          180
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Jerusalem, 2009",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH990026960150205171/NLI"
+    },
+    {
+      "citation_id": "cit-vayigash-5677-03-11",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 893,
+        "char_end": 929,
+        "exact_text": "גר יהי' זרעך בארץ לא להם ועבדום וענו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ט״ו",
+      "sefaria_ref": "Genesis 15",
+      "sefaria_url": "https://www.sefaria.org/Genesis_15",
+      "canonical_excerpt_he": "אַחַ֣ר&thinsp;׀ הַדְּבָרִ֣ים הָאֵ֗לֶּה הָיָ֤ה דְבַר־יְהֹוָה֙ אֶל־אַבְרָ֔ם בַּֽמַּחֲזֶ֖ה לֵאמֹ֑ר אַל־תִּירָ֣א אַבְרָ֗ם אָנֹכִי֙ מָגֵ֣ן לָ֔ךְ שְׂכָרְךָ֖ הַרְבֵּ֥ה מְאֹֽד׃ וַיֹּ֣אמֶר אַבְרָ֗ם אֲדֹנָ֤י יֱהֹוִה֙ מַה־תִּתֶּן־לִ֔י וְאָנֹכִ֖י הוֹלֵ֣ךְ עֲרִירִ֑י וּבֶן־מֶ֣שֶׁק בֵּיתִ֔י ה֖וּא דַּמֶּ֥שֶׂק אֱלִיעֶֽזֶר׃ וַיֹּ֣אמֶר א",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayigash-5677-03-11"
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayigash-5677-03-12",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 911,
+        "char_end": 948,
+        "exact_text": "לא להם ועבדום וענו אותם ארבע מאות שנה"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "אבות דרבי נתן י״ג:ג׳",
+      "sefaria_ref": "Avot DeRabbi Natan 13:3",
+      "sefaria_url": "https://www.sefaria.org/Avot_DeRabbi_Natan_13.3",
+      "canonical_excerpt_he": "אמור מעט ועשה הרבה כיצד מלמד שהצדיקים אומרים מעט ועושים הרבה אבל רשעים אומרים הרבה ואפילו מעט אינם עושים. ומניין שהצדיקים אומרים מעט ועושין הרבה שכן מצינו באברהם אבינו שאמר למלאכים פת אתם סועדים עמי היום שנא׳ (בראשית י״ח:ה׳) ואקחה פת לחם וסעדו לבכם אבל באחרונה ראה מה עשה אברהם למלאכי השרת שהלך ועשה להם שלשה שוורים ותשע",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayigash-5677-03-12"
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Talmud Bavli, Vilna 1883 ed.",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001300957"
+    },
+    {
+      "citation_id": "cit-vayigash-5677-03-13",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 10,
+        "char_end": 35,
+        "exact_text": "רב עוד יוסף בני חי, היינו"
+      },
+      "category": "mishnah_tosefta",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "טעמי המנהגים תק״ח:ב׳",
+      "sefaria_ref": "Ta'amei HaMinhagim 508:2",
+      "sefaria_url": "https://www.sefaria.org/Ta'amei_HaMinhagim_508.2",
+      "canonical_excerpt_he": "קונטרס אחרון הוא נגד והוצאתי. בסדה\"י כתב וז\"ל הגזירה עלה ברצונו לשעבד אותם ת' שנים כדי לצרפם אלא הקב\"ה ברחמיו מיהר את הקץ בחמלתו עלינו בזכות אבותינו שלא נטמע ביניהם. ושמעתי על פקוד יפקוד שהוא סימן שמסר להם יוסף שמי שיאמר אלו הב' מלות הוא ודאי גואל. ר\"ל שמנין פקו\"ד שהוא ק\"צ יפקוד היינו יחסר ממנין ת' וישאר רד\"ו לבד ע\"י ה",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vayigash-5677-03-13"
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-vayigash-5677-03-03",
+          "sefaria_ref": "Genesis 45:28",
+          "display_he": "בראשית מ״ה:כ״ח",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ta'amei_HaMinhagim_508.2"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-vayigash-5677-03-01",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "ויגידו לו לאמר עוד יוסף חי וכי הוא מושל ",
+      "target_work": {
+        "sefer_he": "ישמח משה",
+        "author_he": "אדמו\"רי החסידות",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית וחב\"ד"
+      },
+      "display_ref_he": "ישמח משה, ויגש ט״ז:א׳",
+      "sefaria_ref": "Yismach Moshe, Vayigash 16:1",
+      "sefaria_url": "https://www.sefaria.org/Yismach_Moshe,_Vayigash_16.1",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "וירא את העגלות אשר שלח יוסף לשאת אותו, (עיין רש\"י [ד\"ה את] שנתן להם סימן שהיה עוסק בפרשת עגלה ערופה כשפירש ממנו), ותחי רוח יעקב אביהם (בראשית מה כז). להבין זה מה טעם שלח זה דוקא לסימן, ומה טעם על ידי זה ותחי רוח יעקב, ועיין בלקוטי תורה מהאר\"י זצוק\"ל בפרשת שופטים מ\"ש בזה על פי סוד. וגם אני השפל אענה חלקי, בהקדים לבאר המדרש (ב\"ר צ\"ד ג') ויאמר ישראל רב עוד יוסף בני חי (בראשית מה כח), רב כחו של יוסף בני שעומד בצדקו, עד כאן. דקשה מנא ידע שעומד בצדקו. ועוד קשה למה אמר כן אחר שראה את העגלות דוקא. ועוד איך נמשך לזה אלכה ואראנו. וגם לבאר הפסוק (בפרשת ויחי, בראשית מח יא) ראה פניך לא פיללתי וגו'. וגם יתיישב הדקדוק של אמירת אחי יוסף עוד יוסף חי וכי הוא מושל בכל ארץ מצרים (בראשית מה כו), דהיה די באמרם יוסף מושל בכל ארץ מצרים, וממילא ידע דהוא חי. ועוד קשה ויפג לבו וגו', וכי נחשדו שבטי ישורון לשקר ולדבר כזב, והא שארית...",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "התמודדות מקבילה עם קושיית המאמר מדוע החיו העגלות את רוח יעקב",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5677-03-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "ישמח משה מקשה איך הוכיחו העגלות שיוסף עדיין עומד בצדקו ועל ידי זה חיה רוח יעקב."
+      },
+      "one_line_note_he": "התמודדות מקבילה עם קושיית המאמר מדוע החיו העגלות את רוח יעקב",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Yismach_Moshe,_Vayigash_16.1"
+    },
+    {
+      "parallel_id": "par-vayigash-5677-03-08",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "וירא את העגלות",
+      "target_work": {
+        "sefer_he": "שפת אמת",
+        "author_he": "רבי יהודה אריה ליב אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק, פשיסחא וגור",
+        "court_id": "gur",
+        "reliability": "primary"
+      },
+      "display_ref_he": "שפת אמת, בראשית, ויגש א׳:ז׳",
+      "sefaria_ref": "Sefat Emet, Genesis, Vayigash 1:7",
+      "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_1.7",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "ויפג לבו כו' וירא העגלות כו' שלח יוסף כו'. כי הי' קשה לו לירד למצרים. ובאמת זה היה טעם ירידת יוסף מקודם שיוסף הוא בחי' המקשר עניני עוה\"ז בכח הפנימיות שיש שם מהשי\"ת ושיתבטלו כל החצוניות והקלי' להפנימיות כנ\"ל. וזה פי' העגלות שיהי' נסבב הכל להשורש שהוא אחד. וקצת כעין זה כתב בס' קדושת לוי ע\"ש העגלות ע\"ש. וז\"ש כי לא האמין להם שדביקות יעקב בהשבטים רק ע\"י יוסף הצדיק ובאמת כתיב וישאו בני ישראל כו' יעקב אביהם שהיו מרכבה אליו. רק באמצעיות יוסף נמשך אחריהם. ומקודם כתיב לא האמין שהוא התקשרות והמשכה. רק אח\"כ שראה העגלות כו' ותחי כו' אביהם שנתקשר להם כנ\"ל וישאו בני ישראל כו':",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "השפת אמת מפרש שהעגלות מורות על סיבוב הכל חזרה אל השורש האחד, שיוסף מקשר את ענייני העולם הזה אל הפנימיות.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5677-03-08",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "השפת אמת מפרש שעגלות יוסף עניינן סביבה והחזרת כל המציאות אל השורש האחד הקדוש."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213",
+      "shared_anchors": [
+        "Genesis 45:26"
+      ],
+      "guiding_question_he": "כיצד מבאר השפת אמת את עניין העגלות כהתקשרות של החיצוניות אל השורש הפנימי?"
+    },
+    {
+      "parallel_id": "par-vayigash-5677-03-09",
+      "tier": "ayen_od",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "את העגלות אשר שלח",
+      "target_work": {
+        "sefer_he": "בראשית רבה",
+        "author_he": "בראשית רבה",
+        "intellectual_stream": "parshanut_aggadah",
+        "stream_label_he": "פרשנות המקרא ואגדתא",
+        "reliability": "primary"
+      },
+      "display_ref_he": "בראשית רבה צ״ד:ג׳",
+      "sefaria_ref": "Bereshit Rabbah 94:3",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_94.3",
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "target_excerpt_he": "וַיַּעֲלוּ מִמִּצְרָיִם, וַיַּגִּדוּ לוֹ לֵאמֹר עוֹד יוֹסֵף חַי וַיָּפָג לִבּוֹ (בראשית מה, כה כו), תָּנֵי רַבִּי חִיָּא מַה טִּיבוֹ שֶׁל בַּדָּאי הַזֶּה, אֲפִלּוּ אוֹמֵר דְּבָרִים שֶׁל אֱמֶת אֵין מַאֲמִינִים אוֹתוֹ. (בראשית מה, כז): וַיַּרְא אֶת הָעֲגָלוֹת, אוֹתָן עֲגָלוֹת שֶׁשָּׁלַח פַּרְעֹה לָשֵׂאת אוֹתוֹ, הָיְתָה עֲבוֹדַת כּוֹכָבִים חֲקוּקָה עֲלֵיהֶם עָמַד יְהוּדָה וּשְׂרָפָן, לָמוּד הוּא הַשֵּׁבֶט לִהְיוֹת שׂוֹרֵף עֲבוֹדַת כּוֹכָבִים. רַבִּי לֵוִי בְּשֵׁם רַבִּי יוֹחָנָן בַּר שָׁאוּל אָמַר לָהֶם אִם יַאֲמִין לָכֶם הֲרֵי מוּטָב, וְאִם לָאו אַתֶּם אוֹמְרִים לוֹ בְּשָׁעָה שֶׁפָּרַשְׁתִּי מִמְּךָ לֹא בְּפָרָשַׁת עֶגְלָה עֲרוּפָה הָיִיתִי עוֹסֵק, הֲדָא הוּא דִכְתִיב: וַיַּרְא אֶת הָעֲגָלוֹת וַתְּחִי רוּחַ. (בראשית מה, כח): וַיֹּאמֶר יִשְׂרָאֵל רַב, רַב כֹּחוֹ שֶׁל יוֹסֵף בְּנִי, שֶׁכַּמָּה צָרוֹת...",
+      "relationship_type": "lineage_root",
+      "footnote_he": "בבראשית רבה מבואר שיוסף שלח סימן מפרשת עגלה ערופה להוכיח אמינותו, ועל כך אמר ישראל רב כוחו של יוסף בני.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5677-03-09",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "בראשית רבה דן בחשד הבדיה ובעגלות שנשלחו כסימן עגלה ערופה או שנשרפו בידי יהודה."
+      },
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "shared_anchors": [
+        "Genesis 45:26",
+        "Genesis 45:27",
+        "Genesis 45:28"
+      ],
+      "one_line_note_he": "מדרש בראשית רבה על סימן עגלה ערופה ועל גודל כוחו של יוסף"
+    },
+    {
+      "parallel_id": "par-vayigash-5677-03-10",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "ויפג לבו",
+      "target_work": {
+        "sefer_he": "גור אריה",
+        "author_he": "מהר\"ל מפראג",
+        "intellectual_stream": "maharal",
+        "stream_label_he": "תורת המהר\"ל מפראג",
+        "reliability": "primary"
+      },
+      "display_ref_he": "גור אריה על בראשית מ״ה:כ״ו:ב׳",
+      "sefaria_ref": "Gur Aryeh on Bereishit 45:26:2",
+      "sefaria_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_45.26.2",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "נחלף לבו והלך מלהאמין. הרמב\"ן דחה פירושו ופירש הוא \"ויפג לבו\" לשון שביתה ובטול, כמו \"עיני נגרה ולא תדמה מאין הפוגות\" (איכה ג, מט), וכן \"ויפג\" שנפסק ונתבטל חיות לבו עד שהיה כמת. ולי נראה כי לשון 'פוגת' על כל דבר שינוי, וזה נקרא 'פוגת', וכן מוכח התרגום שתרגם (כאן) 'והוי מילין פייגין על ליביה', שלא היו מיושבים על לבו, ואין דעתו נחה בזה, כי לא האמין להם. וכן נראה לי \"מאין הפוגות\" פירושו מאין שינוי. ולפירוש הרמב\"ן לא יתכן תרגום אונקלוס שתרגם 'על ליביה':",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "בגור אריה דוחה המהר״ל את פירוש השביתה ומבאר שלשון פוגת מורה על שינוי ומילים שאינן מתיישבות על הלב.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5677-03-10",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "גור אריה דן בפירוש ויפג לבו בין רש\"י והרמב\"ן ומפרש שהדברים לא היו מיושבים על לבו."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Gur Aryeh, Machon Yerushalyim, 1989-1995",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001106286/NLI",
+      "shared_anchors": [
+        "Genesis 45:26"
+      ],
+      "one_line_note_he": "פירוש המהר״ל בגור אריה שמשמעות ויפג היא שינוי ואי־יישוב הלב"
+    }
+  ],
+  "theme_memberships": []
+}

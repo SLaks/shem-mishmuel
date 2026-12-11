@@ -2086,6 +2086,616 @@
       "note_he": "חסרה אות ו״ו בדפוס בתיבת הובא",
       "detection_source": "sefaria_berel",
       "suggested_nikud": "הוּבָא"
+    },
+    "vayigash-5672-01:6:39:42:פתת": {
+      "char_start": 39,
+      "char_end": 42,
+      "original_he": "פתת",
+      "suggested_he": "פתח",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת חי״ת בתי״ו בתיבת פתח",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "פֶּתַח"
+    },
+    "vayigash-5672-02:1:1195:1200:התודה": {
+      "char_start": 1195,
+      "char_end": 1200,
+      "original_he": "התודה",
+      "suggested_he": "התודע",
+      "kind": "wrong_word_print",
+      "note_he": "שובשה האות עין להא בביטוי התודע יוסף אל אחיו",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "הִתְוַדַּע"
+    },
+    "vayigash-5672-02:1:635:641:בעשוו'": {
+      "char_start": 635,
+      "char_end": 641,
+      "original_he": "בעשוו'",
+      "suggested_he": "בעשיה",
+      "kind": "ocr_letter_swap",
+      "note_he": "שיבוש דפוס בתיבת בעשייה שהאותיות התחלפו לווי״ו",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "בַּעֲשִׂיָּה"
+    },
+    "vayigash-5672-04:1:364:368:שמנו": {
+      "char_start": 364,
+      "char_end": 368,
+      "original_he": "שמנו",
+      "suggested_he": "שמני",
+      "kind": "ocr_letter_swap",
+      "note_he": "שיבוש דפוס בהחלפת יוד בויו בציטוט הפסוק שמני אלקים",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "שָׂמַנִי"
+    },
+    "vayigash-5672-06:1:1044:1049:מתוחת": {
+      "char_start": 1044,
+      "char_end": 1049,
+      "original_he": "מתוחת",
+      "suggested_he": "מתיחת",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתיבת מתיחת",
+      "detection_source": "corpus_hapax",
+      "suggested_nikud": "מְתִיחַת"
+    },
+    "vayigash-5672-06:1:345:352:ויאהבתו": {
+      "char_start": 345,
+      "char_end": 352,
+      "original_he": "ויאהבתו",
+      "suggested_he": "ואהבתו",
+      "kind": "missing_or_extra_letter",
+      "note_he": "אות יו״ד מיותרת נוספה בטעות בתיבת ואהבתו",
+      "detection_source": "corpus_hapax",
+      "suggested_nikud": "וְאַהֲבָתוֹ"
+    },
+    "vayigash-5673-01:11:315:320:והשכל": {
+      "char_start": 315,
+      "char_end": 320,
+      "original_he": "והשכל",
+      "suggested_he": "השכל",
+      "kind": "missing_or_extra_letter",
+      "note_he": "וי״ו חיבור מיותרת נוספה בטעות בראש הנסמך השכל",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "הַשֵּׂכֶל"
+    },
+    "vayigash-5673-01:4:1505:1510:המצית": {
+      "char_start": 1505,
+      "char_end": 1510,
+      "original_he": "המצית",
+      "suggested_he": "המצות",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת וי״ו ביו״ד בתיבת המצות",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "הַמִּצְוֹת"
+    },
+    "vayigash-5673-01:4:434:438:מינה": {
+      "char_start": 434,
+      "char_end": 438,
+      "original_he": "מינה",
+      "suggested_he": "מונה",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת וי״ו ביו״ד בתיבת מונה",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "מוֹנֶה"
+    },
+    "vayigash-5673-03:3:246:251:ישקוף": {
+      "char_start": 246,
+      "char_end": 251,
+      "original_he": "ישקוף",
+      "suggested_he": "ישקיף",
+      "kind": "ocr_letter_swap",
+      "note_he": "שיבוש דפוס בפסוק עד ישקיף וירא השם",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "יַשְׁקִיף"
+    },
+    "vayigash-5673-03:4:221:227:המיציא": {
+      "char_start": 221,
+      "char_end": 227,
+      "original_he": "המיציא",
+      "suggested_he": "המוציא",
+      "kind": "ocr_letter_swap",
+      "note_he": "שיבוש דפוס בהחלפת ויו ביוד בתיבת המוציא",
+      "detection_source": "corpus_hapax",
+      "suggested_nikud": "הַמּוֹצִיא"
+    },
+    "vayigash-5673-04:1:820:824:שאון": {
+      "char_start": 820,
+      "char_end": 824,
+      "original_he": "שאון",
+      "suggested_he": "שאין",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתיבת שאין",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "שֶׁאֵין"
+    },
+    "vayigash-5674-01:2:1570:1574:בלתם": {
+      "char_start": 1570,
+      "char_end": 1574,
+      "original_he": "בלתם",
+      "suggested_he": "בלבם",
+      "kind": "ocr_letter_swap",
+      "note_he": "שיבוש דפוס בהחלפת בית בתיו בלשון המדרש נתת בלבם",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "בְּלִבָּם"
+    },
+    "vayigash-5674-01:2:267:274:שיתפיים": {
+      "char_start": 267,
+      "char_end": 274,
+      "original_he": "שיתפיים",
+      "suggested_he": "שיתפייס",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת סמ״ך במ״ם סופית בתיבת שיתפייס",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "שֶׁיִּתְפַּיֵּיס"
+    },
+    "vayigash-5674-01:3:242:248:החחרטו": {
+      "char_start": 242,
+      "char_end": 248,
+      "original_he": "החחרטו",
+      "suggested_he": "התחרטו",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת תי״ו בחי״ת בתיבת התחרטו",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "הִתְחָרְטוּ"
+    },
+    "vayigash-5674-01:3:525:530:שאורע": {
+      "char_start": 525,
+      "char_end": 530,
+      "original_he": "שאורע",
+      "suggested_he": "שאירע",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתיבת שאירע",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "שֶׁאֵירַע"
+    },
+    "vayigash-5674-01:3:559:564:נפרוע": {
+      "char_start": 559,
+      "char_end": 564,
+      "original_he": "נפרוע",
+      "suggested_he": "לפרוע",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת למ״ד בנו״ן בתיבת לפרוע",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "לִפְרוֹעַ"
+    },
+    "vayigash-5674-01:7:1526:1530:ימכח": {
+      "char_start": 1526,
+      "char_end": 1530,
+      "original_he": "ימכח",
+      "suggested_he": "ומכח",
+      "kind": "ocr_letter_swap",
+      "note_he": "שיבוש דפוס בהחלפת ויו ביוד בתיבת ומכח",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "וּמִכֹּחַ"
+    },
+    "vayigash-5674-03:1:1079:1085:והעתוד": {
+      "char_start": 1079,
+      "char_end": 1085,
+      "original_he": "והעתוד",
+      "suggested_he": "והעתיד",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתיבת והעתיד",
+      "detection_source": "corpus_hapax",
+      "suggested_nikud": "וְהֶעָתִיד"
+    },
+    "vayigash-5674-03:2:467:471:תלות": {
+      "char_start": 467,
+      "char_end": 471,
+      "original_he": "תלות",
+      "suggested_he": "חלות",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת חי״ת בתי״ו בתיבת חלות",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "חַלּוֹת"
+    },
+    "vayigash-5674-03:3:331:336:זכוור": {
+      "char_start": 331,
+      "char_end": 336,
+      "original_he": "זכוור",
+      "suggested_he": "זכור",
+      "kind": "missing_or_extra_letter",
+      "note_he": "אות ויו כפולה ומיותרת בתיבת זכור",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "זָכוֹר"
+    },
+    "vayigash-5675-01:11:372:377:יהידה": {
+      "char_start": 372,
+      "char_end": 377,
+      "original_he": "יהידה",
+      "suggested_he": "יהודה",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת וי״ו ביו״ד בשם יהודה",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "יְהוּדָה"
+    },
+    "vayigash-5675-01:11:815:822:שהלאכים": {
+      "char_start": 815,
+      "char_end": 822,
+      "original_he": "שהלאכים",
+      "suggested_he": "שהמלאכים",
+      "kind": "missing_or_extra_letter",
+      "note_he": "נשמטה האות מם מתיבת שהמלאכים",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "שֶׁהַמַּלְאָכִים"
+    },
+    "vayigash-5675-01:4:320:326:הרחמום": {
+      "char_start": 320,
+      "char_end": 326,
+      "original_he": "הרחמום",
+      "suggested_he": "הרחמים",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתיבת הרחמים",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "הָרַחֲמִים"
+    },
+    "vayigash-5675-03:1:363:368:וכחשר": {
+      "char_start": 363,
+      "char_end": 368,
+      "original_he": "וכחשר",
+      "suggested_he": "וכאשר",
+      "kind": "ocr_letter_swap",
+      "note_he": "שיבוש דפוס בהחלפת אלף בחית בתיבת וכאשר",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "וּכְאֲשֶׁר"
+    },
+    "vayigash-5675-03:1:575:580:נתיסף": {
+      "char_start": 575,
+      "char_end": 580,
+      "original_he": "נתיסף",
+      "suggested_he": "נתוסף",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת וי״ו ביו״ד בתיבת נתוסף",
+      "detection_source": "corpus_hapax",
+      "suggested_nikud": "נִתּוֹסַף"
+    },
+    "vayigash-5676-01:10:328:334:מותאים": {
+      "char_start": 328,
+      "char_end": 334,
+      "original_he": "מותאים",
+      "suggested_he": "מתאים",
+      "kind": "missing_or_extra_letter",
+      "note_he": "אות וי״ו יתרה בתיבת מתאים",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "מַתְאִים"
+    },
+    "vayigash-5676-01:2:258:260:וש": {
+      "char_start": 258,
+      "char_end": 260,
+      "original_he": "וש",
+      "suggested_he": "ויש",
+      "kind": "missing_or_extra_letter",
+      "note_he": "חסרה אות יו״ד בתיבת ויש",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "וְיֵשׁ"
+    },
+    "vayigash-5676-01:4:91:96:חשובה": {
+      "char_start": 91,
+      "char_end": 96,
+      "original_he": "חשובה",
+      "suggested_he": "תשובה",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת תי״ו בחי״ת בתיבת תשובה",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "תְּשׁוּבָה"
+    },
+    "vayigash-5676-01:9:320:325:להוות": {
+      "char_start": 320,
+      "char_end": 325,
+      "original_he": "להוות",
+      "suggested_he": "להיות",
+      "kind": "ocr_letter_swap",
+      "note_he": "שיבוש דפוס בהחלפת יוד בויו בתיבת להיות",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "לִהְיוֹת"
+    },
+    "vayigash-5676-01:9:45:49:אבוו": {
+      "char_start": 45,
+      "char_end": 49,
+      "original_he": "אבוו",
+      "suggested_he": "אביו",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתיבת אביו",
+      "detection_source": "corpus_hapax",
+      "suggested_nikud": "אָבִיו"
+    },
+    "vayigash-5676-02:2:617:622:ובדאי": {
+      "char_start": 617,
+      "char_end": 622,
+      "original_he": "ובדאי",
+      "suggested_he": "ובודאי",
+      "kind": "missing_or_extra_letter",
+      "note_he": "חסרון אות וי״ו בתיבת ובודאי",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "וּבְוַדַּאי"
+    },
+    "vayigash-5676-03:1:1121:1125:עציר": {
+      "char_start": 1121,
+      "char_end": 1125,
+      "original_he": "עציר",
+      "suggested_he": "עצור",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת וי״ו ביו״ד בתיבת עצור",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "עָצוּר"
+    },
+    "vayigash-5677-01:13:301:307:תסיבנה": {
+      "char_start": 301,
+      "char_end": 307,
+      "original_he": "תסיבנה",
+      "suggested_he": "תסובנה",
+      "kind": "ocr_letter_swap",
+      "note_he": "שיבוש דפוס בהחלפת ויו ביוד בציטוט הפסוק תסובנה",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "תְּסוּבֶּנָה"
+    },
+    "vayigash-5677-01:4:701:707:חינוני": {
+      "char_start": 701,
+      "char_end": 707,
+      "original_he": "חינוני",
+      "suggested_he": "חיצוני",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת צד״י בנו״ן בתיבת חיצוני",
+      "detection_source": "corpus_hapax",
+      "suggested_nikud": "חִיצוֹנִי"
+    },
+    "vayigash-5677-01:6:618:625:הגדולום": {
+      "char_start": 618,
+      "char_end": 625,
+      "original_he": "הגדולום",
+      "suggested_he": "הגדולים",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתיבת הגדולים",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "הַגְּדוֹלִים"
+    },
+    "vayigash-5677-01:8:466:468:חך": {
+      "char_start": 466,
+      "char_end": 468,
+      "original_he": "חך",
+      "suggested_he": "אך",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת אל״ף בחי״ת בתיבת אך",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "אַךְ"
+    },
+    "vayigash-5677-02:1:2495:2499:משית": {
+      "char_start": 2495,
+      "char_end": 2499,
+      "original_he": "משית",
+      "suggested_he": "משיח",
+      "kind": "ocr_letter_swap",
+      "note_he": "שיבוש דפוס בהחלפת חית בתיו בתיבת משיח",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "מְשִׁיחַ"
+    },
+    "vayigash-5677-03:2:1157:1161:אוחו": {
+      "char_start": 1157,
+      "char_end": 1161,
+      "original_he": "אוחו",
+      "suggested_he": "אותו",
+      "kind": "ocr_letter_swap",
+      "note_he": "שיבוש דפוס בהחלפת תיו בחית בתיבת אותו",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "אוֹתוֹ"
+    },
+    "vayigash-5677-03:2:145:152:במדרינת": {
+      "char_start": 145,
+      "char_end": 152,
+      "original_he": "במדרינת",
+      "suggested_he": "במדריגת",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת גימ״ל בנו״ן בתיבת במדריגת",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "בְּמַדְרִיגַת"
+    },
+    "vayigash-5677-03:2:278:285:גבנינית": {
+      "char_start": 278,
+      "char_end": 285,
+      "original_he": "גבנינית",
+      "suggested_he": "גבנונית",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת וי״ו ביו״ד בתיבת גבנונית",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "גַּבְנוּנִית"
+    },
+    "vayigash-5677-03:2:690:696:עלויתו": {
+      "char_start": 690,
+      "char_end": 696,
+      "original_he": "עלויתו",
+      "suggested_he": "עלייתו",
+      "kind": "ocr_letter_swap",
+      "note_he": "שיבוש דפוס בהחלפת יוד בויו בתיבת עלייתו",
+      "detection_source": "corpus_hapax",
+      "suggested_nikud": "עֲלִיָּיתוֹ"
+    },
+    "vayigash-5677-04:1:601:606:שריתה": {
+      "char_start": 601,
+      "char_end": 606,
+      "original_he": "שריתה",
+      "suggested_he": "שרית",
+      "kind": "missing_or_extra_letter",
+      "note_he": "אות ה״א יתרה בסוף תיבת הפסוק שרית",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "שָׂרִיתָ"
+    },
+    "vayigash-5678-01:10:194:200:באלקית": {
+      "char_start": 194,
+      "char_end": 200,
+      "original_he": "באלקית",
+      "suggested_he": "באלקות",
+      "kind": "ocr_letter_swap",
+      "note_he": "שיבוש דפוס בהחלפת ויו ביוד בתיבת באלקות",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "בֶּאֱלֹקוּת"
+    },
+    "vayigash-5678-01:13:1833:1836:לעו": {
+      "char_start": 1833,
+      "char_end": 1836,
+      "original_he": "לעו",
+      "suggested_he": "לעולם",
+      "kind": "joined_or_split_word",
+      "note_he": "פיצול שגוי של תיבת לעולם לשני חלקים",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "לְעוֹלָם"
+    },
+    "vayigash-5678-01:13:1837:1839:לם": {
+      "char_start": 1837,
+      "char_end": 1839,
+      "original_he": "לם",
+      "suggested_he": "לעולם",
+      "kind": "joined_or_split_word",
+      "note_he": "תיבת לעולם התפצלה לשתיים עם רווח מיותר באמצעה",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "לְעוֹלָם"
+    },
+    "vayigash-5678-01:14:105:112:הזזריעה": {
+      "char_start": 105,
+      "char_end": 112,
+      "original_he": "הזזריעה",
+      "suggested_he": "הזריעה",
+      "kind": "missing_or_extra_letter",
+      "note_he": "אות זי״ן כפולה ומיותרת בתיבת הזריעה",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "הַזְּרִיעָה"
+    },
+    "vayigash-5678-01:14:42:47:של של": {
+      "char_start": 42,
+      "char_end": 47,
+      "original_he": "של של",
+      "suggested_he": "של",
+      "kind": "dittography",
+      "note_he": "כפילות דפוס של תיבת של",
+      "detection_source": "dittography",
+      "suggested_nikud": "שֶׁל"
+    },
+    "vayigash-5678-01:4:1029:1032:מלו": {
+      "char_start": 1029,
+      "char_end": 1032,
+      "original_he": "מלו",
+      "suggested_he": "משלו",
+      "kind": "missing_or_extra_letter",
+      "note_he": "חסרון אות שי״ן בתיבת משלו",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "מִשֶּׁלּוֹ"
+    },
+    "vayigash-5678-01:7:347:352:כתיבי": {
+      "char_start": 347,
+      "char_end": 352,
+      "original_he": "כתיבי",
+      "suggested_he": "כתובי",
+      "kind": "ocr_letter_swap",
+      "note_he": "שיבוש דפוס בהחלפת ויו ליוד בלשון רשי בכולהו כתובי",
+      "detection_source": "citation_compare",
+      "suggested_nikud": "כְּתוּבֵי"
+    },
+    "vayigash-5678-01:9:22:29:המשיתים": {
+      "char_start": 22,
+      "char_end": 29,
+      "original_he": "המשיתים",
+      "suggested_he": "המשיחים",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת חי״ת בתי״ו בתיבת המשיחים",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "הַמְּשִׁיחִים"
+    },
+    "vayigash-5678-02:3:1213:1219:לאלקית": {
+      "char_start": 1213,
+      "char_end": 1219,
+      "original_he": "לאלקית",
+      "suggested_he": "לאלקות",
+      "kind": "ocr_letter_swap",
+      "note_he": "שיבוש דפוס בהחלפת ויו ביוד בתיבת לאלקות",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "לֶאֱלֹקוּת"
+    },
+    "vayigash-5679-01:6:186:191:מאלוו": {
+      "char_start": 186,
+      "char_end": 191,
+      "original_he": "מאלוו",
+      "suggested_he": "מאליו",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתיבת מאליו",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "מֵאֵלָיו"
+    },
+    "vayigash-5679-04:1:591:593:הא": {
+      "char_start": 591,
+      "char_end": 593,
+      "original_he": "הא",
+      "suggested_he": "את",
+      "kind": "wrong_word_print",
+      "note_he": "שיבוש דפוס של תיבת את שהוחלפה בתיבת הא",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "אֶת"
+    },
+    "vayigash-5680-02:1:415:423:להחזירום": {
+      "char_start": 415,
+      "char_end": 423,
+      "original_he": "להחזירום",
+      "suggested_he": "להחזירם",
+      "kind": "missing_or_extra_letter",
+      "note_he": "אות וי״ו יתרה בתיבת להחזירם",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "לְהַחֲזִירָם"
+    },
+    "vayigash-5681-01:10:65:74:במדה במדה": {
+      "char_start": 65,
+      "char_end": 74,
+      "original_he": "במדה במדה",
+      "suggested_he": "מדה במדה",
+      "kind": "missing_or_extra_letter",
+      "note_he": "אות בית מיותרת בראש הביטוי מדה במדה",
+      "detection_source": "dittography",
+      "suggested_nikud": "מִדָּה בְּמִדָּה"
+    },
+    "vayigash-5681-01:5:365:370:שיחיש": {
+      "char_start": 365,
+      "char_end": 370,
+      "original_he": "שיחיש",
+      "suggested_he": "שיחוש",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת וי״ו ביו״ד בתיבת שיחוש",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "שֶׁיָּחוּשׁ"
+    },
+    "vayigash-5681-01:6:192:198:שיתפום": {
+      "char_start": 192,
+      "char_end": 198,
+      "original_he": "שיתפום",
+      "suggested_he": "שיתפסום",
+      "kind": "missing_or_extra_letter",
+      "note_he": "נשמטה האות סמך מתיבת שיתפסום",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "שֶׁיִּתְפְּסוּם"
+    },
+    "vayigash-5681-01:6:329:334:לאסין": {
+      "char_start": 329,
+      "char_end": 334,
+      "original_he": "לאסין",
+      "suggested_he": "לאסון",
+      "kind": "ocr_letter_swap",
+      "note_he": "טעות דפוס בהחלפת וי״ו ביו״ד בתיבת לאסון",
+      "detection_source": "hybrid_verified",
+      "suggested_nikud": "לְאָסוֹן"
+    },
+    "vayigash-5681-03:2:691:694:עלי": {
+      "char_start": 691,
+      "char_end": 694,
+      "original_he": "עלי",
+      "suggested_he": "עליה",
+      "kind": "missing_or_extra_letter",
+      "note_he": "חסרה אות ה״א או גרש קיצור בסוף תיבת עלייה",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "עֲלִיָּה"
+    },
+    "vayigash-5681-04:5:177:183:בשלימת": {
+      "char_start": 177,
+      "char_end": 183,
+      "original_he": "בשלימת",
+      "suggested_he": "בשלימות",
+      "kind": "missing_or_extra_letter",
+      "note_he": "נשמטה האות ויו מסיומת תיבת בשלימות",
+      "detection_source": "sefaria_berel",
+      "suggested_nikud": "בִּשְׁלֵימוּת"
     }
   }
 }

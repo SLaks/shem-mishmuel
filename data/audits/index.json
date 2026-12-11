@@ -1,16 +1,18 @@
 {
   "schema_version": "1.0.0",
-  "total_audits": 5044,
+  "total_audits": 6222,
   "shards": {
     "chanukah": 1888,
-    "global": 939,
+    "global": 1082,
     "miketz": 784,
-    "vayeshev": 1433
+    "vayeshev": 1433,
+    "vayigash": 1035
   },
   "files": [
     "data/audits/chanukah.json",
     "data/audits/global.json",
     "data/audits/miketz.json",
-    "data/audits/vayeshev.json"
+    "data/audits/vayeshev.json",
+    "data/audits/vayigash.json"
   ]
 }

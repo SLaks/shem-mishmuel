@@ -1,0 +1,579 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "vayigash-5672-04",
+  "volume_id": "bereishis",
+  "section_id": "vayigash",
+  "sequence_in_year": 4,
+  "year": {
+    "hebrew": "תרע\"ב",
+    "numeric": 5672,
+    "historical_era": "pre_wwi_sochatchov",
+    "era_label_he": "לפני מלה\"ע א׳ – סוכטשוב (תר\"ע–תרע\"ד)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_vayigash",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תרע\"ב"
+  },
+  "title": {
+    "header_he": "יוסף במקום שר הארץ והשפעת השבת בלא אמצעי",
+    "subtitle_he": "מהתלות בשר האומה במצרים אל טהרת המקבל מן הקודש",
+    "dibur_hamatchil_he": "שמני אלקים לאדון לכל מצרים וגו' שמעתי בשם הרה\"ק מרוזין"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Vayigash 2:10-12",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.2.10-12",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Vayigash 2",
+    "maamar_index_in_chapter": 4,
+    "chapter_maamar_count": 6
+  },
+  "mavo": {
+    "summary_he": "המאמר מבאר את מעמדו של יוסף כמשפיע במקום שר מצרים, מפרש על פי זה את ציווי המילה למצרים ואת מעלת שבת קודש.",
+    "opening_anchor": {
+      "display_ref_he": "בראשית מ״ה:ט׳",
+      "sefaria_ref": "Genesis 45:9",
+      "sefaria_url": "https://www.sefaria.org/Genesis_45.9",
+      "focus_quote_he": "שמני אלקים לאדון לכל מצרים וגו'"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "מדוע אין לפרש בדקדוק את תיבת שמני במשמעות שמתי את אלקים לאדון?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          2
+        ]
+      },
+      {
+        "kushya_id": "k2",
+        "label_he": "קושיא ב׳",
+        "question_he": "כיצד ציווה יוסף את המצרים להמול בטענה שאלוקיו אינו זן ערלים והרי ה׳ זן את העולם?",
+        "raised_in_seg": 2,
+        "resolved_in_segs": [
+          2
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "פרנסת אומות העולם עוברת דרך שר הארץ, אך במצרים ובשבת יורדת ההשפעה במישרין מאת ה׳ ועל כן נדרשת התאמה וקדושה במקבלים.",
+      "intellectual_roots": [
+        "תורת רוזין",
+        "שערי אורה"
+      ]
+    },
+    "avodah_takeaway_he": "להכשיר את הנפש ולהידמות לקדושת השבת כדי להיות ראוי להשפעה הרוחנית הבאה ממנה בלא אמצעות."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayigash 2:10",
+      "discourse_role": "kushya",
+      "resolves_kushya_ids": [],
+      "source_raw": "שמני אלקים לאדון לכל מצרים וגו' שמעתי בשם הרה\"ק מרוזין זצללה\"ה שמני כמו שמתי היינו שעשיתי את אלקים לאדון לכל מצרים, והנה לכאורה זה רחוק מהפשט כי שמני הוא במשקל אכלני חורב ולא יתכן לפרשו כמו שמתי, ונראה לפרש בפשיטות דהנה יעקב הי' מיצר לצאת לחו\"ל להיות תחת שר הארץ, וידוע דכל השפעות הולכים דרך שר הארץ, וע\"ז נאמר ככה יאכלו בני ישראל את לחמם טמא בגוים, וזה שאמר יוסף שמנו אלקים כפשוטו ששם אותי לאדון לכל מצרים, והיינו כי הנני במקום שר הארץ ואנכי המשפיע, ומעמים אין אתי, ע\"כ אין לך להיות מיצר לרדת אלי:",
+      "source_nikud": "שָׂמַנִי אֱלֹקִים לְאָדוֹן לְכׇל מִצְרָיִם וגו' שָׁמַעְתִּי בְּשֵׁם הרה\"ק מֵרוּזִין זצללה\"ה שְׁמֵנִי כְּמוֹ שַׂמְתִּי הַיְינוּ שֶׁעָשִׂיתִי אֶת אֱלֹקִים לְאָדוֹן לְכׇל מִצְרָיִם, וְהִנֵּה לִכְאוֹרָה זֶה רָחוֹק מֵהַפְּשָׁט כִּי שְׁמֵנִי הוּא בְּמִשְׁקַל אֲכָלַנִי חוֹרֵב וְלֹא יִתָּכֵן לְפָרְשׁוֹ כְּמוֹ שַׂמְתִּי, וְנִרְאֶה לְפָרֵשׁ בִּפְשִׁיטוּת דְּהִנֵּה יַעֲקֹב הָיָ' מֵיצֵר לָצֵאת לחו\"ל לִהְיוֹת תַּחַת שַׂר הָאָרֶץ, וְיָדוּעַ דְּכׇל הַשְׁפָּעוֹת הוֹלְכִים דֶּרֶךְ שַׂר הָאָרֶץ, וע\"ז נֶאֱמַר כָּכָה יֹאכְלוּ בְנֵי יִשְׂרָאֵל אֶת לַחְמָם טָמֵא בַּגּוֹיִם, וְזֶה שֶׁאָמַר יוֹסֵף שֶׁמָּנוּ אֱלֹקִים כִּפְשׁוּטוֹ שֶׁשָּׂם אוֹתִי לְאָדוֹן לְכׇל מִצְרַיִם, וְהַיְינוּ כִּי הִנְנִי בִּמְקוֹם שַׂר הָאָרֶץ וְאָנֹכִי הַמַּשְׁפִּיעַ, וּמֵעַמִּים אֵין אִתִּי, ע\"כ אֵין לְךָ לִהְיוֹת מֵיצֵר לָרֶדֶת אֵלַי:",
+      "rashei_tevos": [
+        {
+          "char_start": 27,
+          "char_end": 31,
+          "abbr": "וגו'",
+          "expanded_he": "וגומר"
+        },
+        {
+          "char_start": 42,
+          "char_end": 47,
+          "abbr": "הרה\"ק",
+          "expanded_he": "הרב הקדוש"
+        },
+        {
+          "char_start": 55,
+          "char_end": 62,
+          "abbr": "זצללה\"ה",
+          "expanded_he": "זכר צדיק וקדוש לברכה לחיי העולם הבא"
+        },
+        {
+          "char_start": 239,
+          "char_end": 244,
+          "abbr": "לחו\"ל",
+          "expanded_he": "לחוץ לארץ"
+        },
+        {
+          "char_start": 301,
+          "char_end": 305,
+          "abbr": "וע\"ז",
+          "expanded_he": "ועל זה"
+        },
+        {
+          "char_start": 467,
+          "char_end": 470,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        }
+      ],
+      "step_he": "דיון בדברי הרבי מרוזין והצבת יוסף במקום שר מצרים",
+      "glosses_he": [
+        {
+          "char_start": 255,
+          "char_end": 262,
+          "phrase_he": "שר הארץ",
+          "gloss_he": "המלאך והכוח העליון הממונה על אומה להזרים לה שפע"
+        }
+      ],
+      "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 116,
+            "step_he": "דברי הרבי מרוזין בתיבת שמני במשמעות עשיתי לאדון"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 116,
+            "raw_end": 196,
+            "step_he": "קושיית הדקדוק על השוואת שמני ללשון שמתי"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 196,
+            "raw_end": 498,
+            "step_he": "הרגעת צער יעקב כי יוסף משפיע במקום שר הארץ"
+          }
+        ]
+      },
+      "typos": [
+        {
+          "char_start": 364,
+          "char_end": 368,
+          "original_he": "שמנו",
+          "suggested_he": "שמני",
+          "kind": "ocr_letter_swap",
+          "note_he": "שיבוש דפוס בהחלפת יוד בויו בציטוט הפסוק שמני אלקים",
+          "detection_source": "hybrid_verified",
+          "suggested_nikud": "שָׂמַנִי"
+        }
+      ]
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayigash 2:11",
+      "discourse_role": "tirutz",
+      "resolves_kushya_ids": [],
+      "source_raw": "ובזה יובן מה שצוה יוסף למצרים להמול באמרו אלקי אינו זן את הערלים, ולכאורה אינו מובן שזה נראה גרעון ח\"ו בכבוד ה' שלכל העולם שהם ערלים יש זן ומפרנס זולתו, והוא אינו זן אלא מולים, אבל הפירוש הוא כנ\"ל שהשפעת כל העולם אף שהוא מהש\"י מ\"מ הולך דרך שר הארץ שהוא מקבל שפע עבור אומתו ועיין שערי אורה, והשפעה שהי' במצרים לא הי' כלל דרך השר רק השי\"ת באמצעות יוסף צדיק יסוד עולם שומר הברית ע\"כ צריכין להיות מולים, ובודאי כן הי' כוונת הרה\"ק הנ\"ל והשומע טעה:",
+      "source_nikud": "וּבָזֶה יוּבָן מַה שֶׁצִּוָּה יוֹסֵף לְמִצְרַיִם לְהִמּוֹל בְּאׇמְרוֹ אֱלֹקַי אֵינוֹ זָן אֶת הָעֲרֵלִים, וְלִכְאוֹרָה אֵינוֹ מוּבָן שֶׁזֶּה נִרְאֶה גֵּרָעוֹן ח\"ו בִּכְבוֹד ה' שֶׁלְּכׇל הָעוֹלָם שֶׁהֵם עֲרֵלִים יֵשׁ זָן וּמְפַרְנֵס זוּלָתוֹ, וְהוּא אֵינוֹ זָן אֶלָּא מוּלִים, אֲבָל הַפֵּירוּשׁ הוּא כנ\"ל שֶׁהִשְׁפַּעְתָּ כׇּל הָעוֹלָם אַף שֶׁהוּא מהש\"י מ\"מ הוֹלֵךְ דֶּרֶךְ שַׂר הָאָרֶץ שֶׁהוּא מְקַבֵּל שֶׁפַע עֲבוּר אוּמָּתוֹ וְעַיֵּין שַׁעֲרֵי אוֹרָה, וְהַשְׁפָּעָה שֶׁהָיָ' בְּמִצְרַיִם לֹא הָיָ' כְּלָל דֶּרֶךְ הַשַּׂר רַק השי\"ת בְּאֶמְצָעוּת יוֹסֵף צַדִּיק יְסוֹד עוֹלָם שׁוֹמֵר הַבְּרִית ע\"כ צְרִיכִין לִהְיוֹת מוּלִים, וּבְוַדַּאי כֵּן הָיָ' כַּוָּונַת הרה\"ק הנ\"ל וְהַשּׁוֹמֵעַ טָעָה:",
+      "rashei_tevos": [
+        {
+          "char_start": 99,
+          "char_end": 102,
+          "abbr": "ח\"ו",
+          "expanded_he": "חס ושלום"
+        },
+        {
+          "char_start": 192,
+          "char_end": 196,
+          "abbr": "כנ\"ל",
+          "expanded_he": "כמו שנתבאר לעיל"
+        },
+        {
+          "char_start": 221,
+          "char_end": 226,
+          "abbr": "מהש\"י",
+          "expanded_he": "מהשם יתברך"
+        },
+        {
+          "char_start": 227,
+          "char_end": 230,
+          "abbr": "מ\"מ",
+          "expanded_he": "מכל מקום"
+        },
+        {
+          "char_start": 331,
+          "char_end": 336,
+          "abbr": "השי\"ת",
+          "expanded_he": "השם יתברך"
+        },
+        {
+          "char_start": 376,
+          "char_end": 379,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 420,
+          "char_end": 425,
+          "abbr": "הרה\"ק",
+          "expanded_he": "הרב הקדוש"
+        },
+        {
+          "char_start": 426,
+          "char_end": 430,
+          "abbr": "הנ\"ל",
+          "expanded_he": "הנזכר לעיל"
+        }
+      ],
+      "step_he": "ביאור ציווי המילה למצרים ויישוב כוונת הרבי מרוזין",
+      "glosses_he": [
+        {
+          "char_start": 350,
+          "char_end": 364,
+          "phrase_he": "צדיק יסוד עולם",
+          "gloss_he": "כינוי בקבלה למידת היסוד שיוסף הצדיק אוחז בה בקדושת הברית"
+        }
+      ]
+    },
+    {
+      "seg_index": 3,
+      "sefaria_segment_ref": "Shem MiShmuel, Vayigash 2:12",
+      "discourse_role": "avodah_application",
+      "resolves_kushya_ids": [],
+      "source_raw": "וממוצא הדבר דהנה איתא בספרים שבשבת ההשפעה איננה באה באמצעית השר, וע\"כ אין מאכלו של שבת מגשם, ומ\"מ כמו שאמר יוסף שלקבל השפעה על ידו צריכין להיות מולים מובן שלקבל השפעה באמצעית שבת צריכין להיות ראוי מתדמה בצד מה לשבת, והבן:",
+      "source_nikud": "וּמִמּוֹצָא הַדָּבָר דְּהִנֵּה אִיתָא בַּסְּפָרִים שֶׁבְּשַׁבָּת הַהַשְׁפָּעָה אֵינֶנָּה בָּאָה בָּאֶמְצָעִית הַשַּׂר, וע\"כ אֵין מַאֲכָלוֹ שֶׁל שַׁבָּת מִגֶּשֶׁם, ומ\"מ כְּמוֹ שֶׁאָמַר יוֹסֵף שֶׁלְּקַבֵּל הַשְׁפָּעָה עַל יָדוֹ צְרִיכִין לִהְיוֹת מוּלִים מוּבָן שֶׁלְּקַבֵּל הַשְׁפָּעָה בָּאֶמְצָעִית שַׁבָּת צְרִיכִין לִהְיוֹת רָאוּי מִתְדַּמֶּה בְּצַד מַה לְשַׁבָּת, וְהָבֵן:",
+      "rashei_tevos": [
+        {
+          "char_start": 65,
+          "char_end": 69,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 93,
+          "char_end": 97,
+          "abbr": "ומ\"מ",
+          "expanded_he": "ומכל מקום"
+        }
+      ],
+      "step_he": "היקש מהשפעת יוסף לצורך להידמות לשבת כדי לקבל שפעה"
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-vayigash-5672-04-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 31,
+        "exact_text": "שמני אלקים לאדון לכל מצרים וגו'"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית מ״ה:ט׳",
+      "sefaria_ref": "Genesis 45:9",
+      "sefaria_url": "https://www.sefaria.org/Genesis_45.9",
+      "canonical_excerpt_he": "מַהֲרוּ֮ וַעֲל֣וּ אֶל־אָבִי֒ וַאֲמַרְתֶּ֣ם אֵלָ֗יו כֹּ֤ה אָמַר֙ בִּנְךָ֣ יוֹסֵ֔ף שָׂמַ֧נִי אֱלֹהִ֛ים לְאָד֖וֹן לְכׇל־מִצְרָ֑יִם רְדָ֥ה אֵלַ֖י אַֽל־תַּעֲמֹֽד׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-vayigash-5672-04-01",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.8694,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.8217,
+            "relevance": 0.8392,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          81,
+          127
+        ]
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayigash-5672-04-02",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 311,
+        "char_end": 348,
+        "exact_text": "ככה יאכלו בני ישראל את לחמם טמא בגוים"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "יחזקאל ד׳:י״ג",
+      "sefaria_ref": "Ezekiel 4:13",
+      "sefaria_url": "https://www.sefaria.org/Ezekiel_4.13",
+      "canonical_excerpt_he": "וַיֹּ֣אמֶר יְהֹוָ֔ה כָּ֣כָה יֹאכְל֧וּ בְנֵי־יִשְׂרָאֵ֛ל אֶת־לַחְמָ֖ם טָמֵ֑א בַּגּוֹיִ֕ם אֲשֶׁ֥ר אַדִּיחֵ֖ם שָֽׁם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayigash-5672-04-02",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          20,
+          87
+        ]
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-vayigash-5672-04-03",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 350,
+        "char_end": 379,
+        "exact_text": "צדיק יסוד עולם שומר הברית ע\"כ"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "באר מים חיים, בראשית ו׳:י״ח:ב׳",
+      "sefaria_ref": "Be'er Mayim Chaim, Genesis 6:18:2",
+      "sefaria_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_6.18.2",
+      "canonical_excerpt_he": "ולזה אמר לו והקימותי את בריתי אתך רצה לומר. שאקים לך את בריתי שתזכה להכנס בכלל צדיק יסוד עולם שומר הברית וזה דוקא רק אתך לבד כי אותך ראיתי צדיק לפני ולא אחר ועל ידי זה ובאת אל התיבה אתה, שאתה עיקר בזה ואתה מוכרח לבוא אל התיבה להכנס אל ארון הברית, ובניך ואשתך ונשי בניך אתך גם הם יהיו בתיבה בשבילך כי המה באים בצילך אף שא",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vayigash-5672-04-03",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6656,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.3,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.72
+          },
+          "action_flags": [
+            "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
+        }
+      },
+      "quote_spans": [
+        [
+          79,
+          104
+        ]
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_6.18.2"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-vayigash-5672-04-01",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "שמני אלקים לאדון לכל מצרים וגו' שמעתי בש",
+      "target_work": {
+        "sefer_he": "שפת אמת",
+        "author_he": "רבי יהודה אריה ליב אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק, פשיסחא וגור"
+      },
+      "display_ref_he": "שפת אמת, בראשית, ויגש כ״ו:ד׳",
+      "sefaria_ref": "Sefat Emet, Genesis, Vayigash 26:4",
+      "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_26.4",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "בפסוק ויאסור יוסף מרכבתו. ואמרו חז\"ל תבוא אסירה זו ותעמוד על אסירה של פרעה דכתיב ויאסור את רכבו. דכ' לאסור שריו בנפשו. כי הנה שר של מצרים למעלה מכל שרי מלכות שאר האומות. ולכן גלות ראשון הי' במצרים. אבל יוסף בכחו נתעלה על כל השרים וז\"ש שמני אלקים לאדון לכל מצרים שבזה ניחם לאביו כי הכין להם עזר לשיעבוד מצרים. ונראה כי אם לא היו חוטאים אח\"כ בבריתו של יוסף. לא הי' קשוי שיעבוד כלל במצרים כמ\"ש מלך חדש אשר לא ידע את יוסף שהפרו ברית מילה כמ\"ש במד'. וגם לפי הפשוט נראה כמ\"ש לאסור שריו כו' וזקניו יחכם כי יוסף לימד להם חכמה ונכנעו כולם תחתיו ונעשו חסידי אוה\"ע. רק אח\"כ קם מלך חדש לכן כתיב כי הזידו עליהם. שהבינו כח בנ\"י רק שמרדו בהם בזדון. ולכן נאבדו אח\"כ ולולא שחטאו אחר כך הי' השיעבוד בנקל בכח הכנת יוסף:",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "השפת אמת מבאר כי יוסף הצדיק התעלה בכוחו מעל שר מצרים העומד בראש שרי האומות.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5672-04-01",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "יוסף התעלה מעל שר מצרים ושמר על בריתו עד שבני ישראל הפרו ברית מילה."
+      },
+      "guiding_question_he": "כיצד התעלה יוסף הצדיק בכוחו על שר מצרים שהוא עליון מכל שרי האומות?",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_version_url": "https://www.nli.org.il/he/books/NNL_ALEPH001186213"
+    },
+    {
+      "parallel_id": "par-vayigash-5672-04-05",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "שמני אלקים לאדון",
+      "target_work": {
+        "sefer_he": "אמת ואמונה",
+        "author_he": "רבי מנחם מנדל מקוצק (ליקוטי אמרות)",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק, פשיסחא וגור",
+        "court_id": "kotzk",
+        "reliability": "oral_tradition"
+      },
+      "display_ref_he": "אמת ואמונה (קטע קי״ז)",
+      "sefaria_ref": "Otzaria:אמת ואמונה#117",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Otzaria Open Library (Source Licenses / CC BY-NC-SA 4.0)",
+      "target_excerpt_he": "ואיך אעשה הרעה הגדולה וחטאתי לאלוקים, וצ\"ל וחטאנו כי גם בני נח מצווים על העריות, אמנם לא רצה לכללה עמו שלא יתייחד עמה אפילו בדבור. שסב ע\"י שאמר לשר המשקים זכרתני והזכרתיני נתווסף לו שתי שנים, אשרי הגבר אשר שם ה' מבטחו זה יוסף, והוא להפך, אכן העניין כי אם מענישין לאדם תכף על איזה פעולה לא טובה שעשה הוא מדרגה גדולה דבזה מראין לו החיסרון שיתקנו, ורק יוסף עלה למדרגה זו, וזה אשר שם ה' מבטחו כי שם אותו לבעל בטחון שנענש תיכף ושיבין עד כמה שיבטח בו. שסג ויגש אליו יהודה. הפירוש שניגש אל עצמו. שסד שמני אלוקים לאדון לכל מצרים, פירוש יוסף אמר אני עשיתי השי\"ת לאדון לכל מצרים. שסה",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "בספר אמת ואמונה מובא פירוש זהה לדברי הרבי מרוזין שיוסף העיד על עצמו שעשה את השם יתברך לאדון לכל מצרים.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5672-04-05",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "ספר אמת ואמונה מפרש בשם קוצק שיוסף עשה את הקדוש ברוך הוא לאדון על כל מצרים."
+      },
+      "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A1%D7%A4%D7%A8%D7%99%20%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA%20%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D/%D7%90%D7%9E%D7%AA%20%D7%95%D7%90%D7%9E%D7%95%D7%A0%D7%94.txt",
+      "source_license_url": "https://github.com/Otzaria/otzaria-library",
+      "source_version_title": "Otzaria Open Jewish Library",
+      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A1%D7%A4%D7%A8%D7%99%20%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA%20%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D/%D7%90%D7%9E%D7%AA%20%D7%95%D7%90%D7%9E%D7%95%D7%A0%D7%94.txt",
+      "guiding_question_he": "איזו משמעות פנימית עולה מקריאת ״שמני״ במשמעות של עשייה והמלכת ה׳ על מצרים?"
+    },
+    {
+      "parallel_id": "par-vayigash-5672-04-06",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "לחמם טמא בגוים",
+      "target_work": {
+        "sefer_he": "ליקוטי הלכות",
+        "author_he": "ראשונים / קבלה",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית וחב\"ד",
+        "court_id": "breslov",
+        "reliability": "primary"
+      },
+      "display_ref_he": "ליקוטי הלכות ד׳:ט׳:א׳",
+      "sefaria_ref": "Likutei Halakhot, Choshen Mishpat, Laws of Buying and Selling 4:9:1",
+      "sefaria_url": "https://www.sefaria.org/Likutei_Halakhot%2C_Choshen_Mishpat%2C_Laws_of_Buying_and_Selling_4.9.1",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "...בְּסֻכּוֹת שִׁבְעִים פָּרִים כְּנֶגֶד שִׁבְעִים אֻמּוֹת, כִּי הָעַכּוּ\"ם נִקְרָאִים בְּהֵמוֹת וְיִשְֹרָאֵל נִקְרָאִין אָדָם. כְּמוֹ שֶׁאָמְרוּ רַבּוֹתֵינוּ זִכְרוֹנָם לִבְרָכָה, אַתֶּם קְרוּיִים אָדָם וְכוּ'. וְעִקַּר הַשֶּׁפַע יוֹרֶדֶת רַק בִּשְׁבִיל יִשְֹרָאֵל שֶׁנִּקְרָאִין אָדָם, כִּי הַכֹּל נִבְרָא וְנִשְׁפָּע וּמִתְקַיֵּם בִּשְׁבִיל הָאָדָם שֶׁהוּא יִשְֹרָאֵל. וּכְשֶׁהָאָדָם שֶׁהוּא אִישׁ הַיִּשְֹרְאֵלִי נוֹפֵל מִבְּחִינַת שֶׁפַע שֶׁל אָדָם לְשֶׁפַע שֶׁל בְּהֵמָה וְיוֹנֵק הַשֶּׁפַע שֶׁל הַבְּהֵמָה וּמְחַסֵּר מֵהֶם הַשְׁפָּעָתָם כַּנַּ\"ל, אֲזַי הוּא יוֹנֵק מִשֶּׁפַע שֶׁל עַכּוּ\"ם שֶׁהֵם קְרוּיִים בְּהֵמָה, וְזֶה בְּחִינַת וְכָכָה יֹאכְלוּ בְנֵי יִשְֹרָאֵל אֶת לַחְמָם טָמֵא בַּגּוֹיִם (יְחֶזְקֵאל ד) כִּי כְּשֶׁהֵם בַּגָּלוּת בֵּין הָעַכּוּ\"ם אֲזַי הֵם אוֹכְלִים אֶת לַחְמָם טָמֵא, הַיְנוּ הַשְׁפָּעָתָם...",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "ליקוטי הלכות מבאר שעיקר השפע יורד בשביל ישראל ורק בנפילתם בגלות הם יונקים מבחינת לחמם טמא שבאומה האחרת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5672-04-06",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "ליקוטי הלכות מבאר שבעת ירידה למדרגת הגויים יונקים מהשפעתם וזהו סוד אכילת לחמם טמא בגויים."
+      },
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Likutei_Halakhot%2C_Choshen_Mishpat%2C_Laws_of_Buying_and_Selling_4.9.1",
+      "shared_anchors": [
+        "Ezekiel 4:13"
+      ],
+      "guiding_question_he": "מה בין השפעת הקדושה המיוחדת לישראל לבין יניקה מהשפעת אומות העולם בגלות?"
+    },
+    {
+      "parallel_id": "par-vayigash-5672-04-07",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "לאדון לכל מצרים",
+      "target_work": {
+        "sefer_he": "באר מים חיים",
+        "author_he": "רבי חיים מצ'רנוביץ",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית וחב\"ד",
+        "court_id": "besht_maggid",
+        "reliability": "primary"
+      },
+      "display_ref_he": "באר מים חיים, בראשית מ״ה:ט׳:א׳",
+      "sefaria_ref": "Be'er Mayim Chaim, Genesis 45:9:1",
+      "sefaria_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Genesis_45.9.1",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "מהרו ועלו אל אבי ואמרתם אליו כה אמר בנך יוסף שמני אלהים לאדון לכל מצרים וגו'. הנה נודע לחכמי לב אשר המשכילים לא יתענגו בתענוגי מחמדי הארץ ומלואה ובפרט בדבר שהוא חוץ לגוף כמו הגדולה והכבוד ומלכות וממשלה שדבר זה ימאס לעין אלו החפצים בעבודתו יתברך וחושקים ומתאוים תמיד לאהבתו וליראתו, אשר כל מחמדי עולם הזה ותענוגיה לא ישוו למי שזכה לטעום בנפשו חשוקת עריבות נעימות ידידות קרבת שמו יתברך ברוך הוא וברוך שמו כמאמר החכם שלמה המלך ע\"ה (משלי ג', ט\"ו) וכל חפציך לא ישוו בה. ונמצא יש להבין מה זה צוה יוסף מהרו ועלו אל אבי וגו' שילכו בעגלא ובזמן קריב לבשר לאביו כי בנו מושל בארץ מצרים הכי יעקב ישמח בממשלת בנו על גויי הארץ.",
+      "relationship_type": "dialectical_contrast",
+      "footnote_he": "הבאר מים חיים תמה מדוע הצדיק ישמח בבשורת המלכות במצרים ומסביר בכך שאין כאן תאוות כבוד אלא תכלית שלמה.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-vayigash-5672-04-07",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "הבאר מים חיים תמה מדוע סבר יוסף שיעקב הצדיק ישמח בבשורת שלטונו וגדולתו על גויי מצרים."
+      },
+      "source_license_url": "https://www.sefaria.org/terms",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Genesis_45.9.1",
+      "shared_anchors": [
+        "Genesis 45:9"
+      ],
+      "one_line_note_he": "הבאר מים חיים תמה מדוע הצדיק ישמח בבשורת המלכות במצרים ומסביר בכך שאין כאן תאוות כבוד אלא תכלית שלמה"
+    }
+  ],
+  "theme_memberships": []
+}
