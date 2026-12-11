@@ -518,6 +518,61 @@ class TestCollectiveMotifsAndAdaptiveCues(unittest.TestCase):
             )
         )
 
+    def test_score_scoped_vague_shards_attaches_accuracy_scores(self) -> None:
+        doc: dict[str, object] = {
+            "maamar_id": "chanukah-5672-04",
+            "section_id": "chanukah",
+            "year": {"hebrew": 'תרע"ב', "numeric": 5672},
+            "segments": [
+                {
+                    "seg_index": 2,
+                    "source_raw": "והקשו בספרים למה המתינו עד שנה אחרת ולא קבעו תיכף",
+                    "step_he": "קושית הספרים",
+                }
+            ],
+            "citations": [
+                {
+                    "citation_id": "cit-vag-chanukah-5672-04-02-006",
+                    "seg_index": 2,
+                    "source_anchor": {
+                        "char_start": 0,
+                        "char_end": 50,
+                        "exact_text": "והקשו בספרים למה המתינו עד שנה אחרת ולא קבעו תיכף",
+                    },
+                    "category": "chassidus_acharonim",
+                    "citation_mode": "paraphrase",
+                    "usage_role": "primary_source",
+                    "display_ref_he": "ישמח משה, פרשת וישב ט׳:ה׳",
+                    "sefaria_ref": "Yismach Moshe, Vayeshev 9:5",
+                    "canonical_excerpt_he": "לשנה אחרת קבעום דלמה המתינו על שנה אחרת הוה להו לתקן תיכף אחר הנס",
+                    "source_text_available": True,
+                    "verification": {
+                        "status": "verified_paraphrase",
+                        "method": "context_free_verifier_agent",
+                        "confidence": 0.92,
+                        "audit_id": "aud-cit-vag-chanukah-5672-04-02-006",
+                    },
+                }
+            ],
+        }
+        shard_docs = {"chanukah-5672-04": doc}
+        scored = mvc.score_scoped_vague_shards(shard_docs, {"chanukah-5672-04"}, sqlite_path=Path("nonexistent_db.sqlite"))
+        self.assertEqual(scored, 1)
+        cits = doc["citations"]
+        if not isinstance(cits, list) or not isinstance(cits[0], dict):
+            self.fail("Expected citations list")
+        ver = cits[0].get("verification")
+        if not isinstance(ver, dict):
+            self.fail("Expected verification dict")
+        scores = ver.get("accuracy_scores")
+        if not isinstance(scores, dict):
+            self.fail("Expected accuracy_scores dict")
+        self.assertIn("composite_score", scores)
+        dims = scores.get("dimensions")
+        if not isinstance(dims, dict):
+            self.fail("Expected dimensions dict")
+        self.assertIn("topic_alignment", dims)
+
 
 if __name__ == "__main__":
     unittest.main()

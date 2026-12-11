@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 from collections.abc import Mapping
-from contextlib import ExitStack
+from contextlib import ExitStack, nullcontext
 import hashlib
 import json
 import re
@@ -34,6 +34,7 @@ from smlib.catalog import (  # noqa: E402
     compute_sort_key,
 )
 from smlib.chronology import classify_witness_chronology  # noqa: E402
+from smlib.citation_scorer import CitationCorpusContext, score_maamar_citations  # noqa: E402
 from smlib.collective_motifs import (  # noqa: E402
     canonicalize_source_url,
     classify_cue_multiplicity,
@@ -329,6 +330,40 @@ def restore_existing_vague_citation(
         restored_aids.add(orig_aid)
         new_audits.append(existing_audits_by_id[orig_aid])
     return True
+
+
+def score_scoped_vague_shards(
+    shard_docs: Mapping[str, dict[str, Any]],
+    scoped_mids: set[str] | None,
+    *,
+    sqlite_path: Path = SQLITE_PATH,
+) -> int:
+    """Attach 8-dimension `verification.accuracy_scores` onto all scoped shards after Step 6B merging."""
+    target_docs = [
+        doc
+        for mid, doc in sorted(shard_docs.items())
+        if scoped_mids is None or mid in scoped_mids
+    ]
+    if not target_docs:
+        return 0
+    needed_refs = {
+        str(c.get("sefaria_ref") or "").strip()
+        for doc in target_docs
+        for c in (doc.get("citations") or [])
+        if c.get("sefaria_ref")
+    }
+    scorer_ctx = (
+        CitationCorpusContext.from_sqlite(sqlite_path, needed_refs=needed_refs)
+        if sqlite_path.exists()
+        else CitationCorpusContext()
+    )
+    scored_docs = 0
+    with open_sqlite(sqlite_path, readonly=True) if sqlite_path.exists() else nullcontext(None) as score_con:
+        for doc in target_docs:
+            if doc.get("citations"):
+                score_maamar_citations(doc, scorer_ctx, sqlite_conn=score_con, write_into_doc=True)
+                scored_docs += 1
+    return scored_docs
 
 
 def record_vague_run_feedback(
@@ -1002,6 +1037,8 @@ def main() -> int:
             _validate_no_duplicate_citations(mid, doc["citations"])
         if scoped_mids is None or mid in scoped_mids or lic_changed or hl_changed:
             changed_shard_writes.append((shard_paths[mid], doc))
+
+    score_scoped_vague_shards(shard_docs, scoped_mids, sqlite_path=SQLITE_PATH)
 
     by_aid = {a["audit_id"]: a for a in base_audits + new_audits}
     audits_doc["audits"] = sorted(by_aid.values(), key=lambda x: x["audit_id"])
