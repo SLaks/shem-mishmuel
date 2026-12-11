@@ -4481,3 +4481,72 @@ a.mistake-item-loc:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Collective Motif Multi-Witness Cards & Cross-Year Clustering */
+.collective-witness-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.collective-witness-card {
+  background: var(--bg-raised);
+  border: 1px solid var(--border-subtle);
+  border-inline-start: 3px solid var(--brand-navy);
+  border-radius: 6px;
+  padding: 0.7rem 0.85rem;
+}
+
+.collective-witness-card.is-primary {
+  border-inline-start-color: var(--brand-gold);
+}
+
+.collective-witness-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.3rem;
+}
+
+.collective-witness-ref {
+  font-family: var(--font-makor);
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--ink-primary);
+}
+
+.collective-witness-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.collective-witness-note {
+  font-family: var(--font-biur);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  margin: 0.15rem 0 0.35rem;
+}
+
+.collective-witness-details {
+  margin-top: 0.3rem;
+}
+
+.collective-witness-details > summary {
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--brand-navy);
+  cursor: pointer;
+  user-select: none;
+}
+
+.collective-witness-excerpt {
+  margin-top: 0.45rem;
+  font-size: 0.98rem;
+  line-height: 1.75;
+}

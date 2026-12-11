@@ -658,7 +658,20 @@ def validate_vague_author(in_items: list[Any], out_items: list[Any]) -> tuple[in
     errors: list[str] = []
     warnings: list[str] = []
     exp_by_id = {str(it["vague_id"]): it for it in in_items if isinstance(it, dict) and it.get("vague_id")}
-    out_by_id = _check_id_parity(list(exp_by_id.keys()), out_items, lambda x: x.get("vague_id"), "vague_author", errors)
+
+    expanded_out: list[dict[str, Any]] = []
+    for row in out_items:
+        if not isinstance(row, dict):
+            continue
+        expanded_out.append(row)
+        expanded_out.extend(
+            {**row, "vague_id": str(mvid)}
+            for mvid in (row.get("member_vague_ids") or [])
+            if mvid and str(mvid) != str(row.get("vague_id"))
+        )
+
+    out_by_id = _check_id_parity(list(exp_by_id.keys()), expanded_out, lambda x: x.get("vague_id"), "vague_author", errors)
+    valid_rels = {"originator", "independent", "echoes_earlier", "same_lineage"}
 
     for vid, src in exp_by_id.items():
         dec = out_by_id.get(vid)
@@ -678,6 +691,28 @@ def validate_vague_author(in_items: list[Any], out_items: list[Any]) -> tuple[in
             note = str(dec.get("attribution_note_he") or "").strip()
             if len(note) < 8 or ASCII_ALPHA_RE.search(note):
                 errors.append(f"[{vid}] Blank, short, or ASCII attribution_note_he")
+            add_w = dec.get("additional_witnesses")
+            if add_w is not None:
+                if not isinstance(add_w, list) or len(add_w) > 7:
+                    errors.append(f"[{vid}] additional_witnesses must be a list of <= 7 objects")
+                else:
+                    seen_w: set[str] = {sel} if sel else set()
+                    for wi, aw in enumerate(add_w, 1):
+                        if not isinstance(aw, dict):
+                            errors.append(f"[{vid}] additional_witnesses[{wi}] must be an object")
+                            continue
+                        wref = str(aw.get("sefaria_ref") or "").strip()
+                        rel = str(aw.get("relation_to_primary") or "").strip()
+                        wnote = str(aw.get("note_he") or "").strip()
+                        if not wref or wref not in allowed_refs:
+                            errors.append(f"[{vid}] additional_witnesses[{wi}] ref {wref!r} not in candidates")
+                        elif wref in seen_w:
+                            errors.append(f"[{vid}] duplicate additional_witnesses[{wi}] ref {wref!r}")
+                        seen_w.add(wref)
+                        if rel not in valid_rels:
+                            errors.append(f"[{vid}] additional_witnesses[{wi}] invalid relation_to_primary {rel!r}")
+                        if len(wnote) < 6 or ASCII_ALPHA_RE.search(wnote):
+                            errors.append(f"[{vid}] additional_witnesses[{wi}] blank/short/ASCII note_he")
         elif res == "external_print":
             ext_t = str(dec.get("external_title_he") or "").strip()
             note = str(dec.get("attribution_note_he") or "").strip()

@@ -10,6 +10,7 @@ Modules:
 - `smlib.topic_matcher`     Order-independent topic clustering, synonym expansion, hybrid relatedness & mashal/topic graph.
 - `smlib.citation_matcher`  Unified overlap scoring, FTS query extraction, zone anchor alignment & calibrated dense thresholds.
 - `smlib.chronology`        Chronological witness tiering (`TIER_TANAKH`..`TIER_MODERN`) and SQLite migration.
+- `smlib.collective_motifs` Collective motif clustering, adaptive cue compilation, and Option C dual-layer builders.
 - `smlib.io`                Atomic text/JSON writes with Windows `PermissionError` retry and `open_sqlite`.
 - `smlib.logging_utils`     Module loggers, `pipeline_issues.jsonl` recording, skip counters.
 - `smlib.net`               Resilient HTTP client (pooled `httpx` / `urllib`, backoff, jitter, Retry-After, per-host limiter).
@@ -34,6 +35,7 @@ __all__ = [
     "catalog",
     "chronology",
     "citation_matcher",
+    "collective_motifs",
     "corpus_commit",
     "corpus_quote_memory",
     "hebrew_norm",

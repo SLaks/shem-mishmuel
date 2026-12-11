@@ -388,6 +388,17 @@
           "type": "string",
           "description": "Scholarly identification note when resolving a vague reference such as בספרים, חכמי האמת, or המפרשים."
         },
+        "motif_id": {
+          "type": "string",
+          "pattern": "^motif-[a-z0-9-]+$",
+          "description": "Canonical collective motif cluster identifier shared across years and maamarim."
+        },
+        "collective_witnesses": {
+          "type": "array",
+          "maxItems": 8,
+          "description": "Additional verified classical witnesses sharing this collective attribution or kushya.",
+          "items": { "$ref": "#/$defs/CollectiveWitnessSummary" }
+        },
         "extra_anchors": {
           "type": "array",
           "description": "Additional anchor spans within the same segment sharing this exact citation target.",
@@ -456,6 +467,47 @@
             "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
             "audit_id": { "type": "string" }
           }
+        }
+      }
+    },
+    "CollectiveWitnessSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sefaria_ref", "display_ref_he", "relation_to_primary"],
+      "properties": {
+        "sefaria_ref": { "type": "string", "minLength": 1 },
+        "display_ref_he": { "type": "string", "minLength": 1 },
+        "era_year": { "type": "integer" },
+        "stream": { "type": "string" },
+        "source_provider": {
+          "type": "string",
+          "enum": [
+            "sefaria",
+            "wikisource_he",
+            "jewishbooks",
+            "dicta_library",
+            "otzaria",
+            "alhatorah",
+            "hebrewbooks",
+            "chabadlibrary",
+            "daat",
+            "benyehuda",
+            "opensiddur",
+            "tashma",
+            "curated_print",
+            "unavailable"
+          ]
+        },
+        "source_url": { "type": "string", "pattern": "^https?://" },
+        "sefaria_url": { "type": "string", "pattern": "^(|https://www\\.sefaria\\.org/.*)$" },
+        "relation_to_primary": {
+          "type": "string",
+          "enum": ["originator", "independent", "echoes_earlier", "same_lineage"]
+        },
+        "note_he": { "type": "string" },
+        "also_in_refs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
         }
       }
     },

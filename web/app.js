@@ -123,6 +123,9 @@ const state = {
   themes: null,
   graph: null,
   graphReady: Promise.resolve(),
+  collectiveMotifs: null,
+  collectiveMotifsById: {},
+  collectiveMotifsReady: Promise.resolve(),
   auditsById: {},
   auditShardIndex: null,
   auditShardPromises: new Map(),
@@ -385,6 +388,20 @@ const UI_STRINGS = {
     subtabBridges: "גשר הלכה–חסידות (בית אבא)",
     subtabMeshalim: "מפתח המשלים",
     subtabLineage: "שלשלת המסירה",
+    subtabMotifs: "קושיות ומקורות שבספרים",
+    collectiveMotifsHeading: "מקורות קבוצתיים שבספרים ובמפרשים לאורך השנים",
+    additionalWitnessesLabel: (n) => `מקורות נוספים בספרים (${n})`,
+    motifCrossYearsLabel: (n) => `מופיע גם בשם משמואל (${n})`,
+    collectiveBadgeLabel: (n) => `בספרים · ${n} מקורות`,
+    witnessCountChip: (n) => `${n} מקורות`,
+    showExcerptLabel: "הצג לשון המקור",
+    noMotifsFound: "לא נמצאו מקורות קבוצתיים תואמים.",
+    motifRelations: {
+      originator: "מקור ראשון",
+      independent: "עד נוסף",
+      echoes_earlier: "מביא קודמו",
+      same_lineage: "בית מדרש סמוך",
+    },
     topicSearchPlaceholder: "סנן מושגים, הגדרות או קושיות...",
     noTopicsFound: "לא נמצאו מושגים מתאימים.",
     loadingQuestions: "אוסף את כל הקושיות ושאלות העיון מכל המאמרים...",
@@ -732,6 +749,20 @@ const UI_STRINGS = {
     subtabBridges: "Halacha–Chassidus Bridges",
     subtabMeshalim: "Parables (Meshalim)",
     subtabLineage: "Lineage Triads",
+    subtabMotifs: "Collective Sources (Sefarim)",
+    collectiveMotifsHeading: "Collective Classical Sources & Recurring Kushyos Across Years",
+    additionalWitnessesLabel: (n) => `Additional Classical Sources (${n})`,
+    motifCrossYearsLabel: (n) => `Also Discussed in Shem MiShmuel (${n})`,
+    collectiveBadgeLabel: (n) => `Collective · ${n} sources`,
+    witnessCountChip: (n) => `${n} sources`,
+    showExcerptLabel: "Show source excerpt",
+    noMotifsFound: "No matching collective source motifs found.",
+    motifRelations: {
+      originator: "Earliest Source",
+      independent: "Independent Witness",
+      echoes_earlier: "Cites Earlier",
+      same_lineage: "Related Lineage",
+    },
     topicSearchPlaceholder: "Filter concepts, definitions, or questions...",
     noTopicsFound: "No matching concepts found.",
     loadingQuestions: "Collecting questions and inquiries across all discourses...",
@@ -3095,6 +3126,7 @@ function applyRoute(route, navCtx = {}) {
         await Promise.all([
           ensureAuditsForSection(state.currentMaamar?.section_id),
           state.unresolvedReady,
+          state.collectiveMotifsReady,
         ]);
         if (navCtx.signal?.aborted) return;
         const numberedCits = getNumberedCitations(state.currentMaamar);
@@ -3262,6 +3294,23 @@ async function init() {
           })
           .catch(() => {
             state.graph = null;
+          })
+      : Promise.resolve();
+
+    const collectiveMotifsPath = manifest.entrypoints?.collective_motifs;
+    state.collectiveMotifsReady = collectiveMotifsPath
+      ? loadData(collectiveMotifsPath)
+          .then((cmDoc) => {
+            state.collectiveMotifs = cmDoc;
+            const byId = {};
+            for (const m of cmDoc?.motifs || []) {
+              if (m?.motif_id) byId[m.motif_id] = m;
+            }
+            state.collectiveMotifsById = byId;
+          })
+          .catch(() => {
+            state.collectiveMotifs = null;
+            state.collectiveMotifsById = {};
           })
       : Promise.resolve();
 
@@ -5235,10 +5284,39 @@ function renderCitationDrawer(cit, anchorIdx = 0) {
   const methodBadge =
     cit.verification.method === "deterministic_ngram" ? dict.methodDeterministic : dict.methodBlindAgent;
 
+  const motifEntry = cit.motif_id ? state.collectiveMotifsById[cit.motif_id] : null;
+  if (cit.motif_id && !motifEntry) {
+    state.collectiveMotifsReady.then(() => {
+      if (state.activeDrawerCit === cit && state.collectiveMotifsById[cit.motif_id]) {
+        renderCitationDrawer(cit, anchorIdx);
+      }
+    });
+  }
+  const inlineWitnesses = Array.isArray(cit.collective_witnesses) ? cit.collective_witnesses : [];
+  const indexWitnessByRef = new Map((motifEntry?.witnesses || []).map((w) => [w.sefaria_ref, w]));
+  const mergedAdditionalWitnesses = inlineWitnesses.map((cw) => {
+    const idxW = indexWitnessByRef.get(cw.sefaria_ref);
+    return {
+      ...idxW,
+      ...cw,
+      canonical_excerpt_he: idxW?.canonical_excerpt_he || cw.canonical_excerpt_he || "",
+      quote_spans: idxW?.quote_spans || cw.quote_spans,
+    };
+  });
+  const totalWitnessCount = 1 + mergedAdditionalWitnesses.length;
+  const motifCrossOccs = (motifEntry?.occurrences || []).filter(
+    (occ) => !(occ.maamar_id === state.currentMaamarId && occ.citation_id === cit.citation_id)
+  );
+
   document.getElementById("drawer-body").innerHTML = `
     <div ${dirAttr} style="margin-bottom:1rem;display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;">
       <span class="occ-chip" dir="rtl">${esc(refUi)}</span>
       <span class="seg-role-tag" ${dirAttr}>${esc(methodBadge)}</span>
+      ${
+        cit.motif_id || mergedAdditionalWitnesses.length
+          ? `<span class="occ-chip era" ${dirAttr}>${esc(dict.collectiveBadgeLabel(totalWitnessCount))}</span>`
+          : ""
+      }
     </div>
 
     <div class="iyun-quote" dir="rtl" style="font-size:1.12rem;line-height:1.85;">
@@ -5305,6 +5383,82 @@ function renderCitationDrawer(cit, anchorIdx = 0) {
     <div class="drawer-report-row no-print" ${dirAttr}>
       <button type="button" class="subtle-btn" data-report-drawer="citation">${esc(dict.reportMistakeItemBtn)}</button>
     </div>
+
+    ${
+      mergedAdditionalWitnesses.length
+        ? `
+      <div style="margin-top:1.25rem;border-top:1px solid var(--border-subtle);padding-top:1rem;">
+        <div ${dirAttr} style="font-weight:700;margin-bottom:0.6rem;">${esc(dict.additionalWitnessesLabel(mergedAdditionalWitnesses.length))}</div>
+        <div class="collective-witness-list">
+          ${mergedAdditionalWitnesses
+            .map((w) => {
+              const wRefUi = formatRefUi(w.sefaria_ref, w.display_ref_he);
+              const relLbl = dict.motifRelations?.[w.relation_to_primary] || w.relation_to_primary;
+              const wProv = w.source_provider || "sefaria";
+              const wUrl = safeHttpUrl(w.source_url || w.sefaria_url);
+              const wExcerptHtml = w.canonical_excerpt_he
+                ? highlightCitationExcerpt(w.canonical_excerpt_he, { quoteSpans: w.quote_spans }, esc)
+                : "";
+              return `
+                <div class="collective-witness-card">
+                  <div class="collective-witness-head">
+                    <span class="collective-witness-ref" dir="rtl">${esc(wRefUi)}</span>
+                    <div class="collective-witness-meta" ${dirAttr}>
+                      ${w.era_year ? `<span class="occ-chip era" dir="ltr">${esc(String(w.era_year))}</span>` : ""}
+                      ${relLbl ? `<span class="seg-role-tag" ${dirAttr}>${esc(relLbl)}</span>` : ""}
+                      ${wProv !== "sefaria" ? `<span class="heara-provider-tag" ${dirAttr}>${esc(providerLabelUi(wProv))}</span>` : ""}
+                    </div>
+                  </div>
+                  ${w.note_he ? `<div class="collective-witness-note" dir="rtl">${esc(w.note_he)}</div>` : ""}
+                  ${
+                    wExcerptHtml
+                      ? `<details class="collective-witness-details">
+                           <summary ${dirAttr}>${esc(dict.showExcerptLabel)}</summary>
+                           <div class="iyun-quote collective-witness-excerpt" dir="rtl">${wExcerptHtml}</div>
+                         </details>`
+                      : ""
+                  }
+                  ${
+                    wUrl
+                      ? `<div style="margin-top:0.35rem;" ${dirAttr}>
+                           <a class="ext-link" href="${esc(wUrl)}" target="_blank" rel="noopener">${esc(
+                             wProv === "sefaria" ? dict.openInSefaria : dict.openSourceOnProvider(providerLabelUi(wProv))
+                           )}</a>
+                         </div>`
+                      : ""
+                  }
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      </div>`
+        : ""
+    }
+
+    ${
+      motifCrossOccs.length
+        ? `
+      <div style="margin-top:1.25rem;border-top:1px solid var(--border-subtle);padding-top:1rem;">
+        <div ${dirAttr} style="font-weight:700;margin-bottom:0.55rem;">${esc(dict.motifCrossYearsLabel(motifCrossOccs.length))}</div>
+        <div class="locus-chips">
+          ${motifCrossOccs
+            .map((occ) => {
+              const te = state.tocById[occ.maamar_id];
+              const secLbl = te ? sectionTitleUi(te.section_id, occ.section_title_he) : occ.section_title_he;
+              const yrLbl = yearDisplayUi(occ.year_he, occ.year_numeric || te?.year_numeric);
+              return `
+                <a class="locus-chip" href="${esc(buildMaamarUrl(occ.maamar_id, { seg: occ.seg_index, footnote: occ.citation_id }))}">
+                  <div class="chip-meta-en" ${dirAttr}>${esc(secLbl)} · ${esc(yrLbl)}</div>
+                  <div dir="rtl"><strong>${esc(occ.maamar_header_he)}</strong> — ${esc(occ.cue_he)}</div>
+                </a>
+              `;
+            })
+            .join("")}
+        </div>
+      </div>`
+        : ""
+    }
 
     ${
       otherAppearances.length
@@ -6054,6 +6208,100 @@ async function renderTopicsView(signal = null) {
     area.innerHTML =
       (cards ? `<h3 class="graph-section-heading" ${dirAttr}>${esc(dict.mashalIndexHeading)}</h3>${cards}` : "") ||
       `<p ${dirAttr} style="text-align:center;color:var(--ink-muted);">${esc(dict.noTopicsFound)}</p>`;
+  } else if (targetSubtab === "motifs") {
+    area.innerHTML = `<div class="loading-state" ${dirAttr}>${esc(dict.noGraphDataHint)}</div>`;
+    await state.collectiveMotifsReady;
+    if (signal?.aborted || state.topicSubtab !== targetSubtab || state.topicQuery !== targetQuery) return;
+    const cards = (state.collectiveMotifs?.motifs || [])
+      .filter(
+        (m) =>
+          !q ||
+          matchesQuery(
+            [
+              m.title_he,
+              m.base_locus_he || "",
+              m.base_locus_ref || "",
+              ...(m.witnesses || []).flatMap((w) => [w.display_ref_he, w.work_he, w.note_he || "", w.canonical_excerpt_he || ""]),
+              ...(m.occurrences || []).flatMap((o) => [o.cue_he, o.anchor_exact_he, o.maamar_header_he]),
+            ],
+            q,
+            { domain: "all" }
+          )
+      )
+      .map((m) => {
+        const witnessesHtml = (m.witnesses || [])
+          .map((w) => {
+            const wRefUi = formatRefUi(w.sefaria_ref, w.display_ref_he);
+            const relLbl = dict.motifRelations?.[w.relation_to_primary] || w.relation_to_primary;
+            const wProv = w.source_provider || "sefaria";
+            const wUrl = safeHttpUrl(w.source_url || w.sefaria_url);
+            const exHtml = w.canonical_excerpt_he
+              ? highlightCitationExcerpt(w.canonical_excerpt_he, { quoteSpans: w.quote_spans }, esc)
+              : "";
+            return `
+              <div class="collective-witness-card${w.is_primary ? " is-primary" : ""}">
+                <div class="collective-witness-head">
+                  <span class="collective-witness-ref" dir="rtl">${esc(wRefUi)}</span>
+                  <div class="collective-witness-meta" ${dirAttr}>
+                    ${w.era_year ? `<span class="occ-chip era" dir="ltr">${esc(String(w.era_year))}</span>` : ""}
+                    ${relLbl ? `<span class="seg-role-tag" ${dirAttr}>${esc(relLbl)}</span>` : ""}
+                    ${wProv !== "sefaria" ? `<span class="heara-provider-tag" ${dirAttr}>${esc(providerLabelUi(wProv))}</span>` : ""}
+                  </div>
+                </div>
+                ${w.note_he ? `<div class="collective-witness-note" dir="rtl">${esc(w.note_he)}</div>` : ""}
+                ${
+                  exHtml
+                    ? `<details class="collective-witness-details">
+                         <summary ${dirAttr}>${esc(dict.showExcerptLabel)}</summary>
+                         <div class="iyun-quote collective-witness-excerpt" dir="rtl">${exHtml}</div>
+                       </details>`
+                    : ""
+                }
+                ${
+                  wUrl
+                    ? `<div style="margin-top:0.35rem;" ${dirAttr}>
+                         <a class="ext-link" href="${esc(wUrl)}" target="_blank" rel="noopener">${esc(
+                           wProv === "sefaria" ? dict.openInSefaria : dict.openSourceOnProvider(providerLabelUi(wProv))
+                         )}</a>
+                       </div>`
+                    : ""
+                }
+              </div>
+            `;
+          })
+          .join("");
+        const occsHtml = (m.occurrences || [])
+          .map((occ) => {
+            const te = state.tocById[occ.maamar_id];
+            const secLbl = te ? sectionTitleUi(te.section_id, occ.section_title_he) : occ.section_title_he;
+            const yrLbl = yearDisplayUi(occ.year_he, occ.year_numeric || te?.year_numeric);
+            return `
+              <a class="locus-chip" href="${esc(buildMaamarUrl(occ.maamar_id, { seg: occ.seg_index, footnote: occ.citation_id }))}">
+                <div class="chip-meta-en" ${dirAttr}>${esc(secLbl)} · ${esc(yrLbl)}</div>
+                <div dir="rtl"><strong>${esc(occ.maamar_header_he)}</strong> — ${esc(occ.cue_he)}</div>
+              </a>
+            `;
+          })
+          .join("");
+        return `
+          <div class="index-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.55rem;">
+              <h3 dir="rtl">${esc(m.title_he)}</h3>
+              <div style="display:flex;gap:0.35rem;flex-wrap:wrap;" ${dirAttr}>
+                ${m.base_locus_he ? `<span class="chain-chip" dir="rtl">${esc(m.base_locus_he)}</span>` : ""}
+                <span class="occ-chip" ${dirAttr}>${esc(dict.witnessCountChip((m.witnesses || []).length))}</span>
+                <span class="occ-chip era" dir="ltr">${(m.occurrences || []).length}×</span>
+              </div>
+            </div>
+            <div class="collective-witness-list" style="margin-bottom:0.75rem;">${witnessesHtml}</div>
+            <div class="locus-chips">${occsHtml}</div>
+          </div>
+        `;
+      })
+      .join("");
+    area.innerHTML =
+      (cards ? `<h3 class="graph-section-heading" ${dirAttr}>${esc(dict.collectiveMotifsHeading)}</h3>${cards}` : "") ||
+      `<p ${dirAttr} style="text-align:center;color:var(--ink-muted);">${esc(dict.noMotifsFound)}</p>`;
   } else {
     // targetSubtab === "lineage"
     area.innerHTML = `<div class="loading-state" ${dirAttr}>${esc(dict.noGraphDataHint)}</div>`;

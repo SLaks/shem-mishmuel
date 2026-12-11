@@ -329,6 +329,9 @@ def main(argv: list[str] | None = None) -> int:
     graph_schema_path = SCHEMA_DIR / "graph.schema.json"
     if graph_schema_path.exists():
         schemas["graph"] = load_json(graph_schema_path)
+    collective_schema_path = SCHEMA_DIR / "collective-motifs.schema.json"
+    if collective_schema_path.exists():
+        schemas["collective_motifs"] = load_json(collective_schema_path)
 
     works_reg = get_works_registry()
     manifest = load_json(DATA_DIR / "manifest.json")
@@ -393,6 +396,25 @@ def main(argv: list[str] | None = None) -> int:
         graph_doc = load_json(DATA_DIR / "indexes" / "graph.json")
     if graph_doc is not None and "graph" in schemas:
         validate_against_schema(graph_doc, schemas["graph"], schemas["graph"], "graph", errs)
+
+    collective_motifs_doc: dict[str, Any] | None = None
+    cm_rel = manifest.get("entrypoints", {}).get("collective_motifs")
+    if cm_rel:
+        cm_path = ROOT / cm_rel
+        if not cm_path.exists():
+            errs.add("manifest.entrypoints", f"Missing collective_motifs file: {cm_path}")
+        else:
+            collective_motifs_doc = load_json(cm_path)
+    elif (DATA_DIR / "indexes" / "collective_motifs.json").exists():
+        collective_motifs_doc = load_json(DATA_DIR / "indexes" / "collective_motifs.json")
+    if collective_motifs_doc is not None and "collective_motifs" in schemas:
+        validate_against_schema(
+            collective_motifs_doc,
+            schemas["collective_motifs"],
+            schemas["collective_motifs"],
+            "collective_motifs",
+            errs,
+        )
 
     audits_by_id: dict[str, dict[str, Any]] = {}
     for a in all_audits_list:
@@ -1298,6 +1320,60 @@ def main(argv: list[str] | None = None) -> int:
 
     if graph_doc is not None:
         validate_graph_integrity(graph_doc, maamarim_by_id, all_citations_by_id, all_parallels_by_id, errs)
+
+    # Collective motif Option C parity & cross-year consistency validation
+    shard_motif_cits: dict[str, list[tuple[str, dict[str, Any]]]] = {}
+    for cid, (mid, cit) in all_citations_by_id.items():
+        m_id = str(cit.get("motif_id") or "").strip()
+        if m_id:
+            shard_motif_cits.setdefault(m_id, []).append((mid, cit))
+        for cw_i, cw in enumerate(cit.get("collective_witnesses") or [], 1):
+            if cw.get("sefaria_ref") == cit.get("sefaria_ref"):
+                errs.add(
+                    f"maamar({mid}).cit({cid})",
+                    f"collective_witnesses[{cw_i}] duplicates primary sefaria_ref {cw.get('sefaria_ref')!r}",
+                )
+
+    for m_id, entries in sorted(shard_motif_cits.items()):
+        sig_set = {
+            (
+                str(c.get("sefaria_ref") or ""),
+                tuple(sorted(str(w.get("sefaria_ref") or "") for w in (c.get("collective_witnesses") or []))),
+            )
+            for _, c in entries
+        }
+        if len(sig_set) > 1:
+            errs.add(
+                f"collective_motif({m_id})",
+                f"Cross-year inconsistency across {len(entries)} citations sharing motif_id: {sorted(sig_set)[:3]}",
+            )
+
+    if collective_motifs_doc is not None:
+        cm_by_id = {m["motif_id"]: m for m in collective_motifs_doc.get("motifs", []) if isinstance(m, dict)}
+        missing_cm = sorted(set(shard_motif_cits) - set(cm_by_id))
+        extra_cm = sorted(set(cm_by_id) - set(shard_motif_cits))
+        if missing_cm:
+            errs.add("collective_motifs.json", f"Motif(s) in shards missing from index: {missing_cm[:5]}")
+        if extra_cm:
+            errs.add("collective_motifs.json", f"Orphan motif(s) in index not in any shard: {extra_cm[:5]}")
+        for m_id, m_ent in cm_by_id.items():
+            for wi, w in enumerate(m_ent.get("witnesses") or [], 1):
+                ex_he = str(w.get("canonical_excerpt_he") or "")
+                for sp_i, sp in enumerate(w.get("quote_spans") or [], 1):
+                    if len(sp) != 2 or not (0 <= sp[0] < sp[1] <= len(ex_he)):
+                        errs.add(
+                            f"collective_motifs({m_id}).witness[{wi}]",
+                            f"Out-of-bounds quote_spans[{sp_i}]={sp} for len={len(ex_he)}",
+                        )
+            occ_keys = {(o["maamar_id"], o["citation_id"]) for o in m_ent.get("occurrences", [])}
+            exp_occ_keys = {(mid, c["citation_id"]) for mid, c in shard_motif_cits.get(m_id, [])}
+            if occ_keys != exp_occ_keys:
+                errs.add(
+                    f"collective_motifs({m_id})",
+                    f"occurrences parity mismatch: index={len(occ_keys)} vs shards={len(exp_occ_keys)}",
+                )
+    elif shard_motif_cits:
+        errs.add("collective_motifs.json", "Shards contain motif_id citations but data/indexes/collective_motifs.json is missing")
 
     for mid, srid, t_mid in total_delayed_target_mids:
         if t_mid not in maamarim_by_id:

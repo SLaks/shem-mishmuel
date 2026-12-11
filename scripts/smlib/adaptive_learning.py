@@ -78,7 +78,10 @@ PIPELINE_POLICIES: dict[str, dict[str, RulePolicy]] = {
     "vague": {
         "rejected_vague_refs": RulePolicy("reject", min_count=3, min_distinct_sources=2, min_rate=0.90),
         "rejected_cue_targets": RulePolicy("reject", min_count=2, min_distinct_sources=1, min_rate=0.90),
+        "rejected_motif_targets": RulePolicy("reject", min_count=1, min_distinct_sources=1, min_rate=1.0),
         "learned_cue_work_priors": RulePolicy("accept", min_count=2, min_distinct_sources=1, min_rate=0.80),
+        "learned_collective_cues": RulePolicy("accept", min_count=2, min_distinct_sources=2, min_rate=0.80),
+        "suppressed_collective_cues": RulePolicy("reject", min_count=3, min_distinct_sources=2, min_rate=0.90),
     },
     "authority_cue": {
         "non_citational_cues": RulePolicy("reject", min_count=3, min_distinct_sources=2, min_rate=0.90),

@@ -29,6 +29,11 @@ if str(SCRIPTS_DIR) not in sys.path:
 from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore  # noqa: E402
 from smlib.batching import derive_run_seed, pack_batches  # noqa: E402
 from smlib.blind import gate  # noqa: E402
+from smlib.collective_motifs import (  # noqa: E402
+    classify_cue_multiplicity,
+    load_motif_registry,
+    target_candidate_count,
+)
 from smlib.hebrew_text import (
     DIACRITICS_RE,
     HTML_TAG_RE,
@@ -174,15 +179,24 @@ def safe_slug_name(s: str) -> str:
 
 
 def load_vague_authored(authored_dir: Path) -> dict[str, dict[str, Any]]:
-    """Load vauthored decisions, applying retry files last so retries override cleanly."""
+    """Load vauthored decisions, expanding `member_vague_ids` and applying retries last."""
     authored: dict[str, dict[str, Any]] = {}
     if not authored_dir.exists():
         return authored
+
+    def _ingest_row(row: dict[str, Any]) -> None:
+        vid = row.get("vague_id")
+        if not vid:
+            return
+        authored[str(vid)] = row
+        for mvid in row.get("member_vague_ids") or []:
+            if mvid:
+                authored[str(mvid)] = {**row, "vague_id": str(mvid)}
+
     cons_p = authored_dir / "vauthored_consolidated.json"
     if cons_p.exists():
         for row in json.loads(cons_p.read_text(encoding="utf-8")):
-            if row.get("vague_id"):
-                authored[row["vague_id"]] = row
+            _ingest_row(row)
     non_retry = [
         af
         for af in sorted(authored_dir.glob("vauthored_*.json"))
@@ -191,8 +205,7 @@ def load_vague_authored(authored_dir: Path) -> dict[str, dict[str, Any]]:
     retry_files = sorted(authored_dir.glob("vauthored_retry_*.json"))
     for af in non_retry + retry_files:
         for row in json.loads(af.read_text(encoding="utf-8")):
-            if row.get("vague_id"):
-                authored[row["vague_id"]] = row
+            _ingest_row(row)
     return authored
 
 
@@ -200,12 +213,14 @@ def filter_vague_candidates_with_learning(
     candidates: list[dict[str, Any]],
     cue_raw: str,
     *,
+    motif_signature: str = "",
     rejected_refs: set[str] | frozenset[str] = frozenset(),
     rejected_cue_targets: set[str] | frozenset[str] = frozenset(),
+    rejected_motif_targets: set[str] | frozenset[str] = frozenset(),
     cue_priors: dict[str, dict[str, Any]] | None = None,
     pinned_ref: str | None = None,
 ) -> list[dict[str, Any]]:
-    """Filter consistently rejected vague candidates and boost learned work priors."""
+    """Filter consistently rejected vague candidates (incl. motif-scoped rejects) and boost learned work priors."""
     cue_norm = strip_nikud(cue_raw or "").strip()
     prior_pref = str((cue_priors or {}).get(cue_norm, {}).get("work_prefix") or "").strip()
     prior_hits: list[dict[str, Any]] = []
@@ -215,6 +230,8 @@ def filter_vague_candidates_with_learning(
         if not sref or (pinned_ref and sref == pinned_ref):
             continue
         if sref in rejected_refs or f"{cue_norm}|{sref}" in rejected_cue_targets:
+            continue
+        if motif_signature and f"{motif_signature}|{sref}" in rejected_motif_targets:
             continue
         if prior_pref and sref.startswith(prior_pref):
             prior_hits.append(c)
@@ -228,10 +245,12 @@ def cmd_prepare_author_batches(
     *,
     learning_path: Path | None = None,
     use_learning: bool = True,
+    force_reauthor: bool = False,
 ) -> int:
     base_dir = run_dir if run_dir else (ROOT / "local_db")
     shortlist_path = base_dir / "vague_candidates_shortlist.json"
     author_batch_dir = base_dir / "vague_author_batches"
+    authored_dir = base_dir / "vague_authored"
 
     shortlist_doc = json.loads(shortlist_path.read_text(encoding="utf-8"))
     items = shortlist_doc.get("items", [])
@@ -240,9 +259,13 @@ def cmd_prepare_author_batches(
         _vstore = AdaptiveLearningStore.load(learning_path if learning_path is not None else DEFAULT_LEARNING_PATH)
         rej_vrefs = _vstore.get_active_set("vague", "rejected_vague_refs")
         rej_cues = _vstore.get_active_set("vague", "rejected_cue_targets")
+        rej_motifs = _vstore.get_active_set("vague", "rejected_motif_targets")
         cue_priors = _vstore.get_active_payloads("vague", "learned_cue_work_priors")
     else:
-        rej_vrefs, rej_cues, cue_priors = set(), set(), {}
+        rej_vrefs, rej_cues, rej_motifs, cue_priors = set(), set(), set(), {}
+
+    registry_doc = load_motif_registry()
+    reg_motifs = registry_doc.get("motifs") or {}
 
     author_batch_dir.mkdir(parents=True, exist_ok=True)
     for old_f in author_batch_dir.glob("*.json"):
@@ -263,9 +286,53 @@ def cmd_prepare_author_batches(
             if row:
                 pin_cache[pref] = (row[0], row[1] or "שער הפסוקים, ספר קהלת ח׳–ט׳")
 
-    compact_items: list[dict[str, Any]] = []
+    # Separate registry_hit items (0 LLM tokens!) and group remaining items by motif_id
+    registry_auto_rows: list[dict[str, Any]] = []
+    items_by_group: dict[str, list[dict[str, Any]]] = {}
     for it in items:
         vid = it["vague_id"]
+        mid_key = str(it.get("motif_id") or "")
+        if not force_reauthor and it.get("registry_hit") and mid_key in reg_motifs:
+            reg_ent = reg_motifs[mid_key]
+            p_ref = str(reg_ent.get("primary_sefaria_ref") or "").strip()
+            note = str(reg_ent.get("attribution_note_he") or "").strip()
+            if p_ref and note:
+                row_auto: dict[str, Any] = {
+                    "vague_id": vid,
+                    "resolution": "sefaria_match",
+                    "selected_sefaria_ref": p_ref,
+                    "citation_mode": "paraphrase",
+                    "attribution_note_he": note,
+                    "motif_id": mid_key,
+                    "from_registry": True,
+                }
+                add_w = [
+                    {
+                        "sefaria_ref": w["sefaria_ref"],
+                        "relation_to_primary": w.get("relation_to_primary") or "independent",
+                        "note_he": w.get("note_he") or note,
+                    }
+                    for w in (reg_ent.get("witnesses") or [])
+                    if w.get("sefaria_ref")
+                ]
+                if add_w:
+                    row_auto["additional_witnesses"] = add_w
+                registry_auto_rows.append(row_auto)
+                continue
+        grp_key = mid_key or vid
+        items_by_group.setdefault(grp_key, []).append(it)
+
+    if registry_auto_rows:
+        authored_dir.mkdir(parents=True, exist_ok=True)
+        atomic_write_json(authored_dir / "vauthored_registry_hits.json", registry_auto_rows, indent=2)
+        print(f"  Auto-authored {len(registry_auto_rows)} item(s) from collective_motif_registry.json (0 tokens).")
+
+    compact_items: list[dict[str, Any]] = []
+    for grp_items in items_by_group.values():
+        it = grp_items[0]
+        vid = it["vague_id"]
+        mult = str(it.get("cue_multiplicity") or classify_cue_multiplicity(it["cue"], it["cue_family"]))
+        cand_cap = target_candidate_count(mult)
         cands_out: list[dict[str, Any]] = []
 
         pinned_ref = PINNED_REFS.get(vid)
@@ -283,21 +350,28 @@ def cmd_prepare_author_batches(
         filtered_cands = filter_vague_candidates_with_learning(
             it["candidates"],
             it["cue"],
+            motif_signature=str(it.get("motif_signature") or ""),
             rejected_refs=rej_vrefs,
             rejected_cue_targets=rej_cues,
+            rejected_motif_targets=rej_motifs,
             cue_priors=cue_priors,
             pinned_ref=pinned_ref,
         )
         for c in filtered_cands:
             sref = c["sefaria_ref"]
-            cands_out.append(
-                {
-                    "sefaria_ref": sref,
-                    "he_ref": strip_nikud(c.get("he_ref") or ""),
-                    "centered_excerpt_he": strip_nikud(c["centered_excerpt_he"])[:340],
-                }
-            )
-            if len(cands_out) >= 5:
+            c_compact: dict[str, Any] = {
+                "sefaria_ref": sref,
+                "he_ref": strip_nikud(c.get("he_ref") or ""),
+                "centered_excerpt_he": strip_nikud(c["centered_excerpt_he"])[:320],
+            }
+            if c.get("era_year") is not None:
+                c_compact["era_year"] = int(c["era_year"])
+            if c.get("also_in_refs"):
+                c_compact["also_in_refs"] = c["also_in_refs"][:4]
+            if c.get("lineage_hints"):
+                c_compact["lineage_hints"] = c["lineage_hints"][:4]
+            cands_out.append(c_compact)
+            if len(cands_out) >= cand_cap:
                 break
 
         ctx = strip_nikud(it["context_he"])
@@ -311,18 +385,26 @@ def cmd_prepare_author_batches(
             else:
                 ctx = ctx[:220]
 
-        compact_items.append(
-            {
-                "vague_id": vid,
-                "maamar_id": it["maamar_id"],
-                "seg_index": it["seg_index"],
-                "cue": strip_nikud(it["cue"]),
-                "cue_family": it["cue_family"],
-                "source_anchor_he": strip_nikud(it["source_anchor"]["exact_text"]),
-                "context_he": ctx,
-                "candidates": cands_out,
-            }
-        )
+        card: dict[str, Any] = {
+            "vague_id": vid,
+            "maamar_id": it["maamar_id"],
+            "seg_index": it["seg_index"],
+            "cue": strip_nikud(it["cue"]),
+            "cue_family": it["cue_family"],
+            "cue_multiplicity": mult,
+            "source_anchor_he": strip_nikud(it["source_anchor"]["exact_text"]),
+            "context_he": ctx,
+            "candidates": cands_out,
+        }
+        if it.get("motif_id"):
+            card["motif_id"] = it["motif_id"]
+        if it.get("base_locus_ref"):
+            card["base_locus_ref"] = it["base_locus_ref"]
+        if len(grp_items) > 1:
+            card["member_vague_ids"] = [g["vague_id"] for g in grp_items]
+        if it.get("existing_sefaria_ref"):
+            card["existing_sefaria_ref"] = it["existing_sefaria_ref"]
+        compact_items.append(card)
 
     batches = pack_batches(
         compact_items,
@@ -343,7 +425,7 @@ def cmd_prepare_author_batches(
         atomic_write_json(out_p, batch, indent=None)
         print(f"  Wrote {out_p.name}: {len(batch)} items, {b_len:,} bytes")
 
-    print(f"Prepared {len(batches)} author batch(es) covering {len(compact_items)} items -> {author_batch_dir}.")
+    print(f"Prepared {len(batches)} author batch(es) covering {len(compact_items)} motif group(s) -> {author_batch_dir}.")
     return 0
 
 
@@ -403,15 +485,32 @@ def cmd_build_blind_batches(run_dir: Path | None = None) -> int:
     with open_sqlite(DB_PATH, readonly=True) as conn:
         cur = conn.cursor()
 
+        has_ext_tbl = (
+            cur.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments'").fetchone()
+            is not None
+        )
+
         def fetch_sqlite_text(sref: str) -> str | None:
             row = cur.execute("SELECT he_text FROM segments WHERE sefaria_ref=?", (sref,)).fetchone()
-            return row[0] if row else None
+            if row:
+                return row[0]
+            if has_ext_tbl:
+                erow = cur.execute("SELECT he_text FROM external_segments WHERE ext_ref=?", (sref,)).fetchone()
+                return erow[0] if erow else None
+            return None
 
         shard_cache: dict[str, dict[str, Any]] = {}
         real_entries: list[tuple[dict[str, Any], dict[str, Any]]] = []
         ext_cnt = 0
         unres_cnt = 0
 
+        # Group by motif_id so identical (motif, witness_ref) pairs are verified ONCE across years
+        motif_members: dict[str, list[str]] = {}
+        for vid, inv_it in sorted(shortlist_by_id.items()):
+            mkey = str(inv_it.get("motif_id") or vid)
+            motif_members.setdefault(mkey, []).append(vid)
+
+        seen_motif_ref_pairs: set[tuple[str, str]] = set()
         for vid, inv_it in sorted(shortlist_by_id.items()):
             dec = authored[vid]
             res = dec["resolution"]
@@ -436,36 +535,68 @@ def cmd_build_blind_batches(run_dir: Path | None = None) -> int:
                 print(f"ERROR: {vid} sefaria_match missing attribution_note_he")
                 return 2
 
-            db_he = fetch_sqlite_text(sel_ref)
-            if not db_he:
-                print(f"ERROR: {sel_ref!r} not found in local sefaria.sqlite!")
-                return 2
+            mkey = str(inv_it.get("motif_id") or vid)
+            members = motif_members.get(mkey, [vid])
+
+            witness_specs: list[tuple[str, str, int, str, str]] = [(sel_ref, "primary", 0, "originator", dec["attribution_note_he"])]
+            for w_idx, aw in enumerate(dec.get("additional_witnesses") or [], 1):
+                w_ref = str(aw.get("sefaria_ref") or "").strip()
+                if not w_ref or w_ref == sel_ref:
+                    continue
+                witness_specs.append(
+                    (
+                        w_ref,
+                        "additional",
+                        w_idx,
+                        str(aw.get("relation_to_primary") or "independent"),
+                        str(aw.get("note_he") or "").strip(),
+                    )
+                )
 
             sm_ref, raw_seg = shard_ref_lookup(inv_it["maamar_id"], inv_it["seg_index"], shard_cache)
             anc = inv_it["source_anchor"]
             passage_he = center_source_passage(raw_seg, anc["char_start"], anc["char_end"], 340)
             qtoks = set(norm_tokens(anc["exact_text"]))
-            verbatim_he = center_excerpt(db_he, qtoks, 650)
-            phash = hashlib.sha256(f"{passage_he}||{sel_ref}||{verbatim_he}".encode()).hexdigest()
 
-            blind_payload = {
-                "blind_id": "",  # populated after shuffling with canaries
-                "connection_class": "citation",
-                "shem_mishmuel_passage_he": passage_he,
-                "target_sefaria_ref": sel_ref,
-                "target_verbatim_he": verbatim_he,
-            }
-            meta = {
-                "vague_id": vid,
-                "is_canary": False,
-                "maamar_id": inv_it["maamar_id"],
-                "seg_index": inv_it["seg_index"],
-                "shem_mishmuel_ref": sm_ref,
-                "candidate_sefaria_ref": sel_ref,
-                "ngram_overlap": compute_overlap(anc["exact_text"], verbatim_he),
-                "payload_hash": phash,
-            }
-            real_entries.append((blind_payload, meta))
+            for w_ref, w_role, w_idx, w_rel, w_note in witness_specs:
+                pair_k = (mkey, w_ref)
+                if pair_k in seen_motif_ref_pairs:
+                    continue
+                seen_motif_ref_pairs.add(pair_k)
+
+                db_he = fetch_sqlite_text(w_ref)
+                if not db_he:
+                    print(f"ERROR: {w_ref!r} not found in local sefaria.sqlite!")
+                    return 2
+
+                verbatim_he = center_excerpt(db_he, qtoks, 650)
+                phash = hashlib.sha256(f"{passage_he}||{w_ref}||{verbatim_he}".encode()).hexdigest()
+
+                blind_payload = {
+                    "blind_id": "",  # populated after shuffling with canaries
+                    "connection_class": "citation",
+                    "shem_mishmuel_passage_he": passage_he,
+                    "target_sefaria_ref": w_ref,
+                    "target_verbatim_he": verbatim_he,
+                }
+                meta = {
+                    "vague_id": vid,
+                    "member_vague_ids": members,
+                    "motif_id": str(inv_it.get("motif_id") or ""),
+                    "motif_signature": str(inv_it.get("motif_signature") or ""),
+                    "witness_role": w_role,
+                    "witness_index": w_idx,
+                    "relation_to_primary": w_rel,
+                    "witness_note_he": w_note,
+                    "is_canary": False,
+                    "maamar_id": inv_it["maamar_id"],
+                    "seg_index": inv_it["seg_index"],
+                    "shem_mishmuel_ref": sm_ref,
+                    "candidate_sefaria_ref": w_ref,
+                    "ngram_overlap": compute_overlap(anc["exact_text"], verbatim_he),
+                    "payload_hash": phash,
+                }
+                real_entries.append((blind_payload, meta))
 
         # Build >= 12% of total items as topical negative Canary Decoys sampled across all classical DB categories
         n_canaries = max(4, math.ceil(0.15 * len(real_entries))) if real_entries else 0
@@ -585,10 +716,11 @@ def main() -> int:
     ap.add_argument("--run-dir", required=True, help="Run directory containing vague_candidates_shortlist.json")
     ap.add_argument("--prepare-author-batches", action="store_true")
     ap.add_argument("--build-blind-batches", action="store_true")
+    ap.add_argument("--force-reauthor", action="store_true", help="Re-author even when motif matches collective_motif_registry.json")
     args = ap.parse_args()
     run_dir = Path(args.run_dir)
     if args.prepare_author_batches:
-        return cmd_prepare_author_batches(run_dir)
+        return cmd_prepare_author_batches(run_dir, force_reauthor=args.force_reauthor)
     if args.build_blind_batches:
         return cmd_build_blind_batches(run_dir)
     ap.error("Specify --prepare-author-batches or --build-blind-batches")

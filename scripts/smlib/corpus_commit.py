@@ -513,6 +513,27 @@ def rebuild_and_commit_corpus_indexes(
         eps["audits_global"] = "data/audits/global.json"
     if graph_path.exists():
         eps["beit_midrash_graph"] = "data/indexes/graph.json"
+
+    workspace_local_db = d_dir.parent / "local_db"
+    collective_motifs_path = d_dir / "indexes" / "collective_motifs.json"
+    has_motif_cits = any(
+        bool(c.get("motif_id"))
+        for doc in shard_docs.values()
+        for c in (doc.get("citations") or [])
+    )
+    if has_motif_cits or collective_motifs_path.exists():
+        from .collective_motifs import build_collective_motifs_index
+
+        sqlite_p = workspace_local_db / "sefaria.sqlite"
+        collective_motifs_doc = build_collective_motifs_index(
+            shard_docs,
+            sqlite_path=sqlite_p if sqlite_p.exists() else None,
+            registry_path=workspace_local_db / "collective_motif_registry.json",
+            out_path=collective_motifs_path,
+            write=False,
+        )
+        index_writes.append((collective_motifs_path, collective_motifs_doc))
+        eps["collective_motifs"] = "data/indexes/collective_motifs.json"
     manifest_doc.setdefault("provenance", {})["source_licenses"] = licenses_fn(shard_docs)
     vs = manifest_doc.setdefault("verification_summary", {})
     vs.pop("total_citations", None)
@@ -550,8 +571,7 @@ def rebuild_and_commit_corpus_indexes(
     if audits_doc is not None:
         legacy_monolith = d_dir / "audits" / LEGACY_MONOLITHIC_FILENAME
         legacy_monolith.unlink(missing_ok=True)
-    # Refresh auto-mined Corpus Quote Memory whenever committing against a full workspace with sefaria.sqlite
-    workspace_local_db = d_dir.parent / "local_db"
+    # Refresh auto-mined Corpus Quote Memory & Collective Motif Registry whenever committing
     if (workspace_local_db / "sefaria.sqlite").exists():
         from .corpus_quote_memory import build_corpus_quote_memory
 
@@ -560,6 +580,15 @@ def rebuild_and_commit_corpus_indexes(
             sqlite_path=workspace_local_db / "sefaria.sqlite",
             learning_path=workspace_local_db / "pipeline_learning.json",
             out_path=workspace_local_db / "corpus_quote_memory.json",
+            write=True,
+        )
+    if has_motif_cits:
+        from .collective_motifs import build_collective_motif_registry
+
+        build_collective_motif_registry(
+            shard_docs=dict(shard_docs),
+            existing_registry_path=workspace_local_db / "collective_motif_registry.json",
+            out_path=workspace_local_db / "collective_motif_registry.json",
             write=True,
         )
     result.update(

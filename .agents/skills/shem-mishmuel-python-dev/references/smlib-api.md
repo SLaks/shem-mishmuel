@@ -155,6 +155,17 @@ Non-`assert` verification gates (enforced even under `python -O`):
 
 ---
 
+## `smlib/collective_motifs.py` (Collective Motif Clustering & Option C Builders)
+
+- `DEFAULT_REGISTRY_PATH` (`local_db/collective_motif_registry.json`), `DEFAULT_MOTIFS_INDEX_PATH` (`data/indexes/collective_motifs.json`), `PROVIDER_PRECEDENCE`, `VALID_RELATIONS`.
+- `compile_vague_cue_pattern(store=None, *, learning_path=None, use_learning=True)` and `discover_candidate_collective_cues(shard_docs, *, min_count=2)`: dynamic prefix-free collective cue compilation with automatic proclitic handling and `AdaptiveLearningStore` integration.
+- `classify_cue_family(cue)`, `classify_cue_multiplicity(cue, cue_family=None)`, `target_candidate_count(multiplicity)`.
+- `extract_base_locus_ref(...)`, `motif_content_stems(...)`, `compute_motif_signature(...)`, `cluster_vague_items_into_motifs(...)`, `match_item_to_registry(...)`.
+- `deduplicate_and_fold_candidates(candidates, *, max_candidates=10)`, `detect_lineage_hints(candidates)`, `is_interrogative_cue(...)`, `question_window_boost(...)`.
+- `build_collective_motifs_index(...)` and `build_collective_motif_registry(...)`: Option C dual-layer index and persistent registry builders.
+
+---
+
 ## `smlib.watchdog`
 Hang-detection heartbeats, slow-item warnings, and hard stage/item deadlines:
 - `WatchdogTimeoutError(RuntimeError)` with `.stage`, `.item_id`, `.elapsed_s`.

@@ -1,0 +1,371 @@
+#!/usr/bin/env python3
+"""Unit and integration tests for Collective Motif Clustering, Multi-Witness Grounding,
+Adaptive Cue Compilation, Motif-Scoped Distractor Learning, and Option C Dual-Layer Validation."""
+
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPTS_DIR = ROOT / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import merge_vague_citations as mvc  # noqa: E402
+import select_and_prepare_vague_blind as spvb  # noqa: E402
+import validate_batch as vb  # noqa: E402
+import validate_data as vd  # noqa: E402
+from smlib.adaptive_learning import AdaptiveLearningStore  # noqa: E402
+from smlib.collective_motifs import (  # noqa: E402
+    build_collective_motif_registry,
+    build_collective_motifs_index,
+    classify_cue_multiplicity,
+    cluster_vague_items_into_motifs,
+    compile_vague_cue_pattern,
+    deduplicate_and_fold_candidates,
+    detect_lineage_hints,
+    is_interrogative_cue,
+    question_window_boost,
+)
+
+
+class TestCollectiveMotifsAndAdaptiveCues(unittest.TestCase):
+    def test_adaptive_cue_compilation_proclitics_and_learning(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            lp = Path(td) / "learning.json"
+            store = AdaptiveLearningStore.load(lp)
+            store.pin("vague", "learned_collective_cues", "חכמי הדור")
+            store.pin("vague", "suppressed_collective_cues", "מקובלים")
+
+            rx = compile_vague_cue_pattern(store=store, use_learning=True)
+            # Dynamic proclitic + verb+noun expansions (never hardcoded surface strings)
+            for phrase in (
+                "והקשו בספרים",
+                "והקשו האחרונים",
+                "וכל המפרשים נתקשו",
+                "מבואר בפוסקים",
+                "קושית כל המפרשים",
+                "וחכמי הדור",
+            ):
+                self.assertIsNotNone(rx.search(phrase), f"Expected regex to match {phrase!r}")
+
+            self.assertEqual(classify_cue_multiplicity("והקשו בספרים"), "collective_plural")
+            self.assertEqual(classify_cue_multiplicity("בכתבי האריז\"ל"), "singular")
+
+    def test_cross_year_motif_clustering_and_registry_hit(self) -> None:
+        items = [
+            {
+                "vague_id": "vag-chanukah-5672-04-02-001",
+                "cue": "והקשו בספרים",
+                "cue_family": "seforim_general",
+                "base_locus_ref": "Shabbat 21b",
+                "source_anchor": {
+                    "exact_text": "והקשו בספרים למה המתינו עד שנה אחרת ולא קבעו תיכף כשראו הנס"
+                },
+            },
+            {
+                "vague_id": "vag-chanukah-5673-04-04-002",
+                "cue": "ותמהו המפרשים",
+                "cue_family": "mefarshim",
+                "base_locus_ref": "Shabbat 21b",
+                "source_anchor": {
+                    "exact_text": "ותמהו המפרשים למה המתינו עד שנה האחרת ולא קבעו תיכף"
+                },
+            },
+            {
+                "vague_id": "vag-vayeshev-5675-08-06-003",
+                "cue": "קושית הראשונים",
+                "cue_family": "rishonim_acharonim",
+                "base_locus_ref": "Yoma 28b",
+                "source_anchor": {
+                    "exact_text": "קושית הראשונים הלוא אברהם קיים כל התורה עד שלא נתנה ולמה לא קיים מצות מילה"
+                },
+            },
+        ]
+        groups = cluster_vague_items_into_motifs(items)
+        self.assertEqual(len(groups), 2)
+        self.assertEqual(items[0]["motif_id"], items[1]["motif_id"])
+        self.assertNotEqual(items[0]["motif_id"], items[2]["motif_id"])
+        self.assertFalse(items[0]["registry_hit"])
+
+        # Registry hit reuses existing motif_id on future volume
+        reg_doc = {
+            "motifs": {
+                items[0]["motif_id"]: {
+                    "motif_signature": items[0]["motif_signature"],
+                    "base_locus_ref": "Shabbat 21b",
+                    "motif_stems": items[0]["motif_stems"],
+                    "primary_sefaria_ref": "Avodat Yisrael, Sefer Bereshit, Teachings on Chanukah 1",
+                    "attribution_note_he": "קושיה זו מובאת בעבודת ישראל ובספרים רבים.",
+                    "witnesses": [],
+                }
+            }
+        }
+        new_items = [
+            {
+                "vague_id": "vag-chanukah-5682-01-01-009",
+                "cue": "מקשים המפרשים",
+                "cue_family": "mefarshim",
+                "base_locus_ref": "Shabbat 21b",
+                "source_anchor": {
+                    "exact_text": "מקשים המפרשים מדוע המתינו לשנה אחרת ולא קבעו תיכף"
+                },
+            }
+        ]
+        cluster_vague_items_into_motifs(new_items, registry_doc=reg_doc)
+        self.assertTrue(new_items[0]["registry_hit"])
+        self.assertEqual(new_items[0]["motif_id"], items[0]["motif_id"])
+
+    def test_cross_provider_dedup_intra_work_folding_and_lineage_hints(self) -> None:
+        shared_txt = (
+            "לשנה אחרת קבעום בהלל והודאה ולכאורה תמוה הלא זריזים מקדימין למצוה ומדוע המתינו לשנה האחרת"
+        )
+        cands = [
+            {
+                "sefaria_ref": "Otzaria:ספר עבודת ישראל מהמגיד מקאזניץ#181",
+                "he_ref": "עבודת ישראל, חנוכה",
+                "work_he": "עבודת ישראל",
+                "source_provider": "otzaria",
+                "score": 190.0,
+                "era_year": 1814,
+                "full_he": shared_txt,
+                "centered_excerpt_he": shared_txt,
+            },
+            {
+                "sefaria_ref": "Avodat Yisrael, Sefer Bereshit, Teachings on Chanukah 1",
+                "he_ref": "עבודת ישראל, ספר בראשית, דרושים לחנוכה א׳",
+                "work_he": "עבודת ישראל",
+                "source_provider": "sefaria",
+                "score": 188.0,
+                "era_year": 1814,
+                "full_he": shared_txt,
+                "centered_excerpt_he": shared_txt,
+            },
+            {
+                "sefaria_ref": "Bnei Yissaschar, Kislev and Tevet 4:88:8",
+                "he_ref": "בני יששכר, מאמרי כסלו וטבת ד׳:פ״ח:ח׳",
+                "work_he": "בני יששכר",
+                "source_provider": "sefaria",
+                "score": 210.0,
+                "era_year": 1841,
+                "full_he": "לשנה אחרת קבעום למה המתינו עד שנה האחרת עמששל ולא קבעו בשנה הראשונה",
+                "centered_excerpt_he": "לשנה אחרת קבעום למה המתינו עד שנה האחרת",
+            },
+            {
+                "sefaria_ref": "Bnei Yissaschar, Kislev and Tevet 4:96:1",
+                "he_ref": "בני יששכר, מאמרי כסלו וטבת ד׳:צ״ו:א׳",
+                "work_he": "בני יששכר",
+                "source_provider": "sefaria",
+                "score": 150.0,
+                "era_year": 1841,
+                "full_he": "לשנה האחרת קבעום וכו כיון שראו ברוח הקודש לשנה האחרת",
+                "centered_excerpt_he": "לשנה האחרת קבעום",
+            },
+            {
+                "sefaria_ref": "Peri Tzadik, Chanukah 8:1",
+                "he_ref": "פרי צדיק, חנוכה ח׳:א׳",
+                "work_he": "פרי צדיק",
+                "source_provider": "sefaria",
+                "score": 175.0,
+                "era_year": 1900,
+                "full_he": "לשנה אחרת קבעום והקשה בס עבודת ישראל הלא זריזים מקדימין למצות ומדוע המתינו לשנה אחרת",
+                "centered_excerpt_he": "והקשה בס עבודת ישראל הלא זריזים מקדימין למצות",
+            },
+        ]
+        folded = deduplicate_and_fold_candidates(cands, max_candidates=10)
+        folded = detect_lineage_hints(folded)
+        refs = [c["sefaria_ref"] for c in folded]
+        # Canonical Sefaria replaces duplicate Otzaria entry
+        self.assertIn("Avodat Yisrael, Sefer Bereshit, Teachings on Chanukah 1", refs)
+        self.assertNotIn("Otzaria:ספר עבודת ישראל מהמגיד מקאזניץ#181", refs)
+        # Bnei Yissaschar folded to 1 primary slot with sibling in also_in_refs
+        bnei = next(c for c in folded if c["sefaria_ref"].startswith("Bnei Yissaschar"))
+        self.assertIn("Bnei Yissaschar, Kislev and Tevet 4:96:1", bnei.get("also_in_refs", []))
+        # Peri Tzadik detects explicit citation of earlier Avodat Yisrael
+        peri = next(c for c in folded if c["sefaria_ref"].startswith("Peri Tzadik"))
+        self.assertIn(
+            "Avodat Yisrael, Sefer Bereshit, Teachings on Chanukah 1",
+            peri.get("cites_earlier_refs", []),
+        )
+
+    def test_soft_question_window_boost_never_drops_dual_question_passage(self) -> None:
+        from smlib.collective_motifs import motif_content_stems
+
+        anchor = "והקשו בספרים למה המתינו עד שנה אחרת ולא קבעו תיכף"
+        stems = set(motif_content_stems(anchor, "והקשו בספרים"))
+        self.assertTrue(is_interrogative_cue("והקשו בספרים", anchor))
+        # Dual-question passage (e.g. Yismach Moshe raising both 7-vs-8 AND why-wait)
+        dual_q = (
+            "הקשה הבית יוסף למה תקנו ח ימים הלא הנס רק ז ימים וגם לשנה אחרת קבעום "
+            "דלמה המתינו על שנה אחרת הוה להו לתקן תיכף אחר הנס"
+        )
+        wrong_q = (
+            "בטור הביא לשנה אחרת קבעום ח ימים טובים הקשה הבית יוסף למה קבעו ח ימים "
+            "הלא בשמן שבפך היה בו להדליק ליל אחד"
+        )
+        b_dual = question_window_boost(dual_q, stems, is_kushya=True)
+        b_wrong = question_window_boost(wrong_q, stems, is_kushya=True)
+        self.assertGreater(b_dual, b_wrong)
+        self.assertGreaterEqual(b_wrong, 0.0)
+
+    def test_motif_scoped_distractor_learning_does_not_ban_other_motifs(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            lp = Path(td) / "learning.json"
+            store = AdaptiveLearningStore.load(lp)
+
+            inv_by_id = {
+                "v1": {
+                    "vague_id": "v1",
+                    "maamar_id": "chanukah-5672-04",
+                    "cue": "והקשו בספרים",
+                    "motif_signature": "shabbat 21b|אחרת_המתנ_שנ",
+                }
+            }
+            authored = {"v1": {"vague_id": "v1", "resolution": "sefaria_match"}}
+            bmeta = {
+                "b-can": {"vague_id": "canary-1", "is_canary": True, "candidate_sefaria_ref": "Turei Zahav OC 670:1"},
+                "b-taz": {
+                    "vague_id": "v1",
+                    "is_canary": False,
+                    "motif_signature": "shabbat 21b|אחרת_המתנ_שנ",
+                    "candidate_sefaria_ref": "Turei Zahav on Shulchan Arukh, Orach Chayim 670:1",
+                },
+            }
+            verdicts = {
+                "b-can": {"verdict": "rejected"},
+                "b-taz": {"verdict": "rejected"},
+            }
+            mvc.record_vague_run_feedback(store, "run_motif_1", inv_by_id, authored, bmeta, {"v1": "b-taz"}, verdicts)
+            rej_motifs = store.get_active_set("vague", "rejected_motif_targets")
+            self.assertIn(
+                "shabbat 21b|אחרת_המתנ_שנ|Turei Zahav on Shulchan Arukh, Orach Chayim 670:1",
+                rej_motifs,
+            )
+
+            # Filtered ONLY on the matching motif_signature, still eligible on 7-vs-8-days motif!
+            cands = [{"sefaria_ref": "Turei Zahav on Shulchan Arukh, Orach Chayim 670:1", "score": 100.0}]
+            f_same = spvb.filter_vague_candidates_with_learning(
+                cands,
+                "והקשו בספרים",
+                motif_signature="shabbat 21b|אחרת_המתנ_שנ",
+                rejected_motif_targets=rej_motifs,
+            )
+            f_other = spvb.filter_vague_candidates_with_learning(
+                cands,
+                "והקשו בספרים",
+                motif_signature="shabbat 21b|שבעה_שמונה_ימים",
+                rejected_motif_targets=rej_motifs,
+            )
+            self.assertEqual(f_same, [])
+            self.assertEqual(len(f_other), 1)
+
+    def test_validate_batch_vague_author_multi_witness_and_option_c_builders(self) -> None:
+        in_items = [
+            {
+                "vague_id": "vag-1",
+                "member_vague_ids": ["vag-1", "vag-2"],
+                "candidates": [
+                    {"sefaria_ref": "Avodat Yisrael, Sefer Bereshit, Teachings on Chanukah 1"},
+                    {"sefaria_ref": "Yismach Moshe, Vayeshev 9:5"},
+                ],
+            },
+            {
+                "vague_id": "vag-2",
+                "candidates": [
+                    {"sefaria_ref": "Avodat Yisrael, Sefer Bereshit, Teachings on Chanukah 1"},
+                    {"sefaria_ref": "Yismach Moshe, Vayeshev 9:5"},
+                ],
+            },
+        ]
+        good_out = [
+            {
+                "vague_id": "vag-1",
+                "member_vague_ids": ["vag-1", "vag-2"],
+                "resolution": "sefaria_match",
+                "selected_sefaria_ref": "Avodat Yisrael, Sefer Bereshit, Teachings on Chanukah 1",
+                "attribution_note_he": "קושיה זו מובאת בעבודת ישראל ובישמח משה.",
+                "additional_witnesses": [
+                    {
+                        "sefaria_ref": "Yismach Moshe, Vayeshev 9:5",
+                        "relation_to_primary": "independent",
+                        "note_he": "מקשה מדוע המתינו עד שנה אחרת.",
+                    }
+                ],
+            }
+        ]
+        cnt, errs, _ = vb.validate_vague_author(in_items, good_out)
+        self.assertEqual(cnt, 2)
+        self.assertEqual(errs, [])
+
+        # Duplicate ref in additional_witnesses fails validation
+        bad_out = [
+            {
+                **good_out[0],
+                "additional_witnesses": [
+                    {
+                        "sefaria_ref": "Avodat Yisrael, Sefer Bereshit, Teachings on Chanukah 1",
+                        "relation_to_primary": "independent",
+                        "note_he": "כפילות אסורה.",
+                    }
+                ],
+            }
+        ]
+        _, bad_errs, _ = vb.validate_vague_author(in_items, bad_out)
+        self.assertTrue(any("duplicate" in e for e in bad_errs))
+
+        # Option C schema & index builder check
+        sample_shards = {
+            "chanukah-5672-04": {
+                "maamar_id": "chanukah-5672-04",
+                "section_id": "chanukah",
+                "year": {"hebrew": 'תרע"ב', "numeric": 5672},
+                "title": {"header_he": 'חנוכה תרע"ב'},
+                "segments": [
+                    {"seg_index": 2, "source_raw": "והקשו בספרים למה המתינו עד שנה אחרת", "step_he": "קושית הספרים"}
+                ],
+                "citations": [
+                    {
+                        "citation_id": "cit-vag-1",
+                        "seg_index": 2,
+                        "source_anchor": {"char_start": 0, "char_end": 35, "exact_text": "והקשו בספרים למה המתינו עד שנה אחרת"},
+                        "display_ref_he": "עבודת ישראל, חנוכה א׳",
+                        "sefaria_ref": "Avodat Yisrael, Sefer Bereshit, Teachings on Chanukah 1",
+                        "sefaria_url": "https://www.sefaria.org/Avodat_Yisrael",
+                        "canonical_excerpt_he": "לשנה אחרת קבעום בהלל והודאה ולכאורה תמוה מדוע המתינו",
+                        "attribution_note_he": "קושיה זו מובאת בעבודת ישראל.",
+                        "motif_id": "motif-shabbat-21b-test",
+                        "collective_witnesses": [
+                            {
+                                "sefaria_ref": "Yismach Moshe, Vayeshev 9:5",
+                                "display_ref_he": "ישמח משה, וישב ט׳:ה׳",
+                                "era_year": 1866,
+                                "relation_to_primary": "independent",
+                                "note_he": "מקשה מדוע המתינו.",
+                            }
+                        ],
+                        "verification": {"status": "verified_paraphrase", "method": "context_free_verifier_agent", "confidence": 0.92, "audit_id": "aud-1"},
+                    }
+                ],
+            }
+        }
+        schema_doc = json.loads((ROOT / "schema" / "collective-motifs.schema.json").read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as td:
+            reg_p = Path(td) / "reg.json"
+            idx_p = Path(td) / "collective_motifs.json"
+            build_collective_motif_registry(sample_shards, existing_registry_path=reg_p, out_path=reg_p, write=True)
+            cm_doc = build_collective_motifs_index(
+                sample_shards, sqlite_path=None, registry_path=reg_p, out_path=idx_p, write=True
+            )
+            verr = vd.ValidationErrorList()
+            vd.validate_against_schema(cm_doc, schema_doc, schema_doc, "collective_motifs", verr)
+            self.assertEqual(verr.errors, [])
+            self.assertEqual(cm_doc["summary"]["total_motifs"], 1)
+            self.assertEqual(cm_doc["summary"]["total_witnesses"], 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

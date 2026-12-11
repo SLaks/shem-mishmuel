@@ -34,6 +34,17 @@ if str(ROOT / "scripts") not in sys.path:
 import hebrew_ref_resolver as hrr  # noqa: E402
 import rashei_tevos_resolver as rtr  # noqa: E402
 from smlib import net as smnet  # noqa: E402
+from smlib.collective_motifs import (  # noqa: E402
+    canonicalize_source_url,
+    classify_cue_multiplicity,
+    deduplicate_and_fold_candidates,
+    detect_lineage_hints,
+    extract_provider_from_ref,
+    is_interrogative_cue,
+    motif_content_stems,
+    question_window_boost,
+    target_candidate_count,
+)
 from smlib.hebrew_text import (  # noqa: E402
     DIACRITICS_RE,
     HTML_TAG_RE,
@@ -1322,14 +1333,219 @@ def main() -> int:
 
         # Local in-memory store for ranking: ref -> (he_ref, cat, he_text, norm_tok_seq, norm_tok_counter)
         cand_pool: dict[str, tuple[str, str, str, list[str], Counter[str]]] = {}
+        cand_meta: dict[str, dict[str, Any]] = {}
+        locus_hits_by_vid: dict[str, set[str]] = defaultdict(set)
 
-        for sref, cat, he_txt in cur.execute("SELECT sefaria_ref, category, he_text FROM segments"):
-            if "Shem MiShmuel" in sref or len(he_txt) < 12 or hrr.is_non_classical_ref(sref):
-                continue
-            href = existing_he_refs.get(sref) or fallback_he_ref(sref)
+        def _add_cand_row(
+            sref: str,
+            cat: str,
+            he_txt: str,
+            href_raw: str = "",
+            *,
+            work_he: str = "",
+            era_year: int | None = None,
+            stream: str = "",
+            source_provider: str = "",
+            source_url: str = "",
+        ) -> None:
+            if not sref or "Shem MiShmuel" in sref or "שם משמואל" in (work_he or "") or len(he_txt or "") < 12:
+                return
+            if hrr.is_non_classical_ref(sref):
+                return
+            if sref in cand_pool:
+                return
+            href = href_raw or existing_he_refs.get(sref) or fallback_he_ref(sref)
             toks = norm_search_tokens(he_txt)
-            if toks:
-                cand_pool[sref] = (href, cat, he_txt, toks, Counter(toks))
+            if not toks:
+                return
+            cand_pool[sref] = (href, cat, he_txt, toks, Counter(toks))
+            cand_meta[sref] = {
+                "work_he": work_he or href.split(",")[0].strip() or sref,
+                "era_year": era_year,
+                "stream": stream,
+                "source_provider": source_provider or extract_provider_from_ref(sref),
+                "source_url": source_url,
+            }
+
+        def _fts_queries_for_item(it: dict[str, Any]) -> list[str]:
+            anc_raw = (it.get("source_anchor") or {}).get("exact_text") or ""
+            cue_raw = it.get("cue") or ""
+            cleaned = clean_he(anc_raw.replace(cue_raw, " "))
+            cleaned = rtr.expand_unambiguous_acronyms_for_search(cleaned)
+            cleaned = strip_nikud(cleaned).replace("־", " ")
+            cleaned = NON_HEB_RE.sub(" ", cleaned)
+            words = [
+                w
+                for w in cleaned.split()
+                if len(w) >= 2 and w not in GENERIC_CUE_TOKENS and re.sub(r"(?<=.)[וי](?=.)", "", w) not in GENERIC_CUE_TOKENS
+            ]
+            # Deduplicate preserving order
+            uniq: list[str] = []
+            for w in words:
+                if w not in uniq:
+                    uniq.append(w)
+            out_q: list[str] = []
+            if len(uniq) >= 3:
+                out_q.append(" ".join(uniq[:4]))
+            if len(uniq) >= 2:
+                by_len = sorted(uniq, key=lambda x: (-len(x), x))
+                q_rare = " ".join(by_len[:4])
+                if q_rare not in out_q:
+                    out_q.append(q_rare)
+                if len(by_len) >= 3:
+                    q_pair = " ".join(by_len[:3])
+                    if q_pair not in out_q:
+                        out_q.append(q_pair)
+            elif len(uniq) == 1:
+                out_q.append(uniq[0])
+            return out_q
+
+        # Local-first harvest across segments_fts, external_segments_fts, base_locus commentaries, and cocitations
+        # Deduplicate work per motif_id when clustered!
+        tbl_names = {r[0] for r in cur.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+        era_sel = "s.era_year" if "era_year" in seg_cols else "NULL"
+        stream_sel = "s.intellectual_stream" if "intellectual_stream" in seg_cols else "''"
+        has_ext_fts = "external_segments_fts" in tbl_names and "external_segments" in tbl_names
+        has_cocit = "cocitations" in tbl_names
+        has_ext_cocit = "external_cocitations" in tbl_names and "external_segments" in tbl_names
+
+        harvested_motifs: set[str] = set()
+        for it in items:
+            vid = it["vague_id"]
+            motif_key = str(it.get("motif_id") or vid)
+            base_locus = str(it.get("base_locus_ref") or "").strip()
+
+            if motif_key not in harvested_motifs:
+                harvested_motifs.add(motif_key)
+                fts_qs = _fts_queries_for_item(it)
+                for q_str in fts_qs:
+                    try:
+                        for row in cur.execute(
+                            f"SELECT s.sefaria_ref, s.category, s.he_text, "
+                            f"COALESCE(NULLIF(s.he_ref, ''), h.he_ref, ''), s.book_he, {era_sel}, {stream_sel}, s.sefaria_url "
+                            "FROM segments_fts f JOIN segments s ON s.sefaria_ref = f.sefaria_ref "
+                            "LEFT JOIN seg_he_refs h ON s.sefaria_ref = h.sefaria_ref "
+                            "WHERE segments_fts MATCH ? AND s.word_count <= 2500 "
+                            "AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%' LIMIT 160",
+                            (q_str,),
+                        ).fetchall():
+                            _add_cand_row(
+                                row[0],
+                                row[1],
+                                row[2],
+                                row[3] or "",
+                                work_he=row[4] or "",
+                                era_year=row[5],
+                                stream=row[6] or "",
+                                source_provider="sefaria",
+                                source_url=row[7] or "",
+                            )
+                    except Exception as exc:
+                        log.debug("segments_fts query %r skipped: %s", q_str, exc)
+
+                    if has_ext_fts:
+                        try:
+                            for erow in cur.execute(
+                                "SELECT e.ext_ref, e.category, e.he_text, e.he_ref, e.work_he, e.provider, e.source_url "
+                                "FROM external_segments_fts f JOIN external_segments e ON e.ext_ref = f.ext_ref "
+                                "WHERE external_segments_fts MATCH ? AND e.word_count <= 2500 LIMIT 140",
+                                (q_str,),
+                            ).fetchall():
+                                _add_cand_row(
+                                    erow[0],
+                                    erow[1] or "acharonim_chassidus",
+                                    erow[2],
+                                    erow[3] or erow[4] or "",
+                                    work_he=erow[4] or "",
+                                    source_provider=erow[5] or extract_provider_from_ref(erow[0]),
+                                    source_url=erow[6] or "",
+                                )
+                        except Exception as exc:
+                            log.debug("external_segments_fts query %r skipped: %s", q_str, exc)
+
+                if base_locus:
+                    like_pat = f"%{base_locus}%"
+                    for row in cur.execute(
+                        f"SELECT s.sefaria_ref, s.category, s.he_text, "
+                        f"COALESCE(NULLIF(s.he_ref, ''), h.he_ref, ''), s.book_he, {era_sel}, {stream_sel}, s.sefaria_url "
+                        "FROM segments s LEFT JOIN seg_he_refs h ON s.sefaria_ref = h.sefaria_ref "
+                        "WHERE s.sefaria_ref LIKE ? AND s.word_count <= 2500 "
+                        "AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%' LIMIT 250",
+                        (like_pat,),
+                    ).fetchall():
+                        locus_hits_by_vid[vid].add(row[0])
+                        _add_cand_row(
+                            row[0],
+                            row[1],
+                            row[2],
+                            row[3] or "",
+                            work_he=row[4] or "",
+                            era_year=row[5],
+                            stream=row[6] or "",
+                            source_provider="sefaria",
+                            source_url=row[7] or "",
+                        )
+                    if has_cocit:
+                        for c_row in cur.execute(
+                            f"SELECT s.sefaria_ref, s.category, s.he_text, "
+                            f"COALESCE(NULLIF(s.he_ref, ''), h.he_ref, ''), s.book_he, {era_sel}, {stream_sel}, s.sefaria_url "
+                            "FROM cocitations c JOIN segments s ON s.sefaria_ref = c.target_ref "
+                            "LEFT JOIN seg_he_refs h ON s.sefaria_ref = h.sefaria_ref "
+                            "WHERE c.anchor_ref LIKE ? AND s.word_count <= 2500 "
+                            "AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%' LIMIT 150",
+                            (f"{base_locus}%",),
+                        ).fetchall():
+                            locus_hits_by_vid[vid].add(c_row[0])
+                            _add_cand_row(
+                                c_row[0],
+                                c_row[1],
+                                c_row[2],
+                                c_row[3] or "",
+                                work_he=c_row[4] or "",
+                                era_year=c_row[5],
+                                stream=c_row[6] or "",
+                                source_provider="sefaria",
+                                source_url=c_row[7] or "",
+                            )
+                    if has_ext_cocit:
+                        for ec_row in cur.execute(
+                            "SELECT e.ext_ref, e.category, e.he_text, e.he_ref, e.work_he, e.provider, e.source_url "
+                            "FROM external_cocitations c JOIN external_segments e ON e.ext_ref = c.ext_ref "
+                            "WHERE c.anchor_ref LIKE ? AND e.word_count <= 2500 LIMIT 120",
+                            (f"{base_locus}%",),
+                        ).fetchall():
+                            locus_hits_by_vid[vid].add(ec_row[0])
+                            _add_cand_row(
+                                ec_row[0],
+                                ec_row[1] or "acharonim_chassidus",
+                                ec_row[2],
+                                ec_row[3] or ec_row[4] or "",
+                                work_he=ec_row[4] or "",
+                                source_provider=ec_row[5] or extract_provider_from_ref(ec_row[0]),
+                                source_url=ec_row[6] or "",
+                            )
+
+            for dref in direct_hits_by_vid.get(vid, set()):
+                if dref in cand_pool:
+                    continue
+                for row in cur.execute(
+                    f"SELECT s.sefaria_ref, s.category, s.he_text, "
+                    f"COALESCE(NULLIF(s.he_ref, ''), h.he_ref, ''), s.book_he, {era_sel}, {stream_sel}, s.sefaria_url "
+                    "FROM segments s LEFT JOIN seg_he_refs h ON s.sefaria_ref = h.sefaria_ref "
+                    "WHERE s.sefaria_ref = ? AND s.word_count <= 2500",
+                    (dref,),
+                ).fetchall():
+                    _add_cand_row(
+                        row[0],
+                        row[1],
+                        row[2],
+                        row[3] or "",
+                        work_he=row[4] or "",
+                        era_year=row[5],
+                        stream=row[6] or "",
+                        source_provider="sefaria",
+                        source_url=row[7] or "",
+                    )
 
         for tdoc in fetched_texts:
             for sref, href, cat_raw, he_txt in flatten_text_with_refs(tdoc):
@@ -1346,6 +1562,13 @@ def main() -> int:
                     continue
                 book_he, author_he, cat, stream, stream_lbl = classify_simple(sref, cat_raw)
                 cand_pool[sref] = (resolved_href or final_href, cat, he_txt, toks, Counter(toks))
+                cand_meta[sref] = {
+                    "work_he": book_he,
+                    "era_year": None,
+                    "stream": stream,
+                    "source_provider": "sefaria",
+                    "source_url": f"https://www.sefaria.org/{sref.strip().replace(' ', '_').replace(':', '.')}",
+                }
                 if sref not in existing_refs:
                     existing_refs.add(sref)
                     url = f"https://www.sefaria.org/{sref.strip().replace(' ', '_').replace(':', '.')}"
@@ -1570,12 +1793,46 @@ def main() -> int:
         return False
 
     shortlist_items: list[dict[str, Any]] = []
+    motif_cached_cands: dict[str, list[dict[str, Any]]] = {}
     for it in items:
         vid = it["vague_id"]
         anc_text = it["source_anchor"]["exact_text"]
         cue = it["cue"]
+        fam = it["cue_family"]
+        mult = str(it.get("cue_multiplicity") or classify_cue_multiplicity(cue, fam))
+        motif_id = str(it.get("motif_id") or "")
         anc_toks = extract_anchor_content_tokens(anc_text, cue)
         ctx_toks = [w for w in norm_search_tokens(it["context_he"]) if len(w) >= 2 and w not in GENERIC_CUE_TOKENS]
+        q_all_set = set(anc_toks) | set(ctx_toks)
+
+        if motif_id and motif_id in motif_cached_cands:
+            top_cands = [
+                {
+                    **c,
+                    "centered_excerpt_he": center_excerpt(c.get("full_he") or c["centered_excerpt_he"], q_all_set, 360),
+                }
+                for c in motif_cached_cands[motif_id]
+            ]
+            item_out: dict[str, Any] = {
+                "vague_id": vid,
+                "maamar_id": it["maamar_id"],
+                "seg_index": it["seg_index"],
+                "cue": cue,
+                "cue_family": fam,
+                "cue_multiplicity": mult,
+                "base_locus_ref": it.get("base_locus_ref", ""),
+                "motif_id": motif_id,
+                "motif_signature": it.get("motif_signature", ""),
+                "registry_hit": bool(it.get("registry_hit", False)),
+                "source_anchor": it["source_anchor"],
+                "context_he": it["context_he"],
+                "candidates": top_cands,
+            }
+            if it.get("existing_citation_id"):
+                item_out["existing_citation_id"] = it["existing_citation_id"]
+                item_out["existing_sefaria_ref"] = it.get("existing_sefaria_ref", "")
+            shortlist_items.append(item_out)
+            continue
 
         # Weight anchor content tokens 4.0 and surrounding context tokens 0.75
         q_weights: dict[str, float] = defaultdict(float)
@@ -1586,6 +1843,8 @@ def main() -> int:
                 q_weights[w] += 0.75
 
         anc_set = set(anc_toks)
+        anc_stems = set(motif_content_stems(anc_text, cue))
+        is_kushya = is_interrogative_cue(cue, anc_text)
         anc_idf_sum = max(1.0, sum(idf.get(w, 0.5) for w in anc_set))
         anc_bigrams = {(anc_toks[i], anc_toks[i + 1]) for i in range(len(anc_toks) - 1)}
         anc_trigrams = {(anc_toks[i], anc_toks[i + 1], anc_toks[i + 2]) for i in range(len(anc_toks) - 2)}
@@ -1608,12 +1867,12 @@ def main() -> int:
                         bm25_scores[sref] += qw * st_idf * bm25_tf(1, dl)
 
         # Ensure high-prior family hits & direct search wrapper hits don't get crowded out
-        fam = it["cue_family"]
         bm25_top = sorted(bm25_scores.items(), key=lambda kv: -kv[1])
         pool_refs: list[str] = [sref for sref, _ in bm25_top[:180]]
         seen_pool = set(pool_refs)
         vid_direct_hits = direct_hits_by_vid.get(vid, set())
-        for dref in vid_direct_hits:
+        vid_locus_hits = locus_hits_by_vid.get(vid, set())
+        for dref in vid_direct_hits | vid_locus_hits:
             if dref in cand_pool and dref not in seen_pool:
                 pool_refs.append(dref)
                 seen_pool.add(dref)
@@ -1713,6 +1972,10 @@ def main() -> int:
                 else:
                     prior -= 12.0
 
+            if sref in vid_locus_hits:
+                prior += 12.0
+            q_boost = question_window_boost(he_txt, anc_stems, is_kushya=is_kushya)
+
             if len(he_txt) < 28 or any(
                 bad in sref for bad in ("Glick", "Sermons Unto", "Contemporary", "Learning to Read")
             ):
@@ -1722,50 +1985,65 @@ def main() -> int:
             if sref == "Sha'ar HaPesukim, Book of Ecclesiastes 8" and k89 in cand_pool:
                 prior -= 30.0
 
-            ranked.append((base_bm25 + cov_bonus + seq_bonus + prior, sref))
+            ranked.append((base_bm25 + cov_bonus + seq_bonus + prior + q_boost, sref))
 
         ranked.sort(reverse=True)
-        q_all_set = set(anc_toks) | set(ctx_toks)
-        top_cands = []
-        seen_prefixes = set()
-        for sc, sref in ranked:
-            sec_prefix = sref.rsplit(":", 1)[0]
-            if sec_prefix in seen_prefixes and len(top_cands) >= 1:
-                continue
-            seen_prefixes.add(sec_prefix)
+        raw_top_cands: list[dict[str, Any]] = []
+        for sc, sref in ranked[:60]:
             href, cat, he_txt, _, _ = cand_pool[sref]
+            meta = cand_meta.get(sref) or {}
+            prov = str(meta.get("source_provider") or extract_provider_from_ref(sref))
             if sref == k89:
                 surl = "https://www.sefaria.org/Sha'ar_HaPesukim,_Book_of_Ecclesiastes.8"
             else:
-                surl = f"https://www.sefaria.org/{sref.strip().replace(' ', '_').replace(':', '.')}"
-            top_cands.append(
-                {
-                    "sefaria_ref": sref,
-                    "he_ref": hrr.resolve_hebrew_ref(sref, href or fallback_he_ref(sref), allow_book_fallback=True)
-                    or href
-                    or fallback_he_ref(sref),
-                    "category": cat,
-                    "sefaria_url": surl,
-                    "score": round(sc, 2),
-                    "centered_excerpt_he": center_excerpt(he_txt, q_all_set, 340),
-                    "full_he": he_txt[:1200],
-                }
+                surl = canonicalize_source_url(sref, prov, str(meta.get("source_url") or ""))
+            resolved_href = (
+                hrr.resolve_hebrew_ref(sref, href or fallback_he_ref(sref), allow_book_fallback=True)
+                or href
+                or fallback_he_ref(sref)
             )
-            if len(top_cands) >= 5:
-                break
-
-        shortlist_items.append(
-            {
-                "vague_id": vid,
-                "maamar_id": it["maamar_id"],
-                "seg_index": it["seg_index"],
-                "cue": cue,
-                "cue_family": fam,
-                "source_anchor": it["source_anchor"],
-                "context_he": it["context_he"],
-                "candidates": top_cands,
+            c_obj: dict[str, Any] = {
+                "sefaria_ref": sref,
+                "he_ref": resolved_href,
+                "work_he": str(meta.get("work_he") or resolved_href.split(",")[0].strip()),
+                "category": cat,
+                "source_provider": prov,
+                "sefaria_url": surl if prov == "sefaria" else "",
+                "source_url": surl,
+                "score": round(sc, 2),
+                "centered_excerpt_he": center_excerpt(he_txt, q_all_set, 360),
+                "full_he": he_txt[:1200],
             }
-        )
+            if meta.get("era_year") is not None:
+                c_obj["era_year"] = int(meta["era_year"])
+            if meta.get("stream"):
+                c_obj["stream"] = str(meta["stream"])
+            raw_top_cands.append(c_obj)
+
+        max_cands = target_candidate_count(mult)
+        top_cands = detect_lineage_hints(deduplicate_and_fold_candidates(raw_top_cands, max_candidates=max_cands))
+        if motif_id:
+            motif_cached_cands[motif_id] = top_cands
+
+        item_out = {
+            "vague_id": vid,
+            "maamar_id": it["maamar_id"],
+            "seg_index": it["seg_index"],
+            "cue": cue,
+            "cue_family": fam,
+            "cue_multiplicity": mult,
+            "base_locus_ref": it.get("base_locus_ref", ""),
+            "motif_id": motif_id,
+            "motif_signature": it.get("motif_signature", ""),
+            "registry_hit": bool(it.get("registry_hit", False)),
+            "source_anchor": it["source_anchor"],
+            "context_he": it["context_he"],
+            "candidates": top_cands,
+        }
+        if it.get("existing_citation_id"):
+            item_out["existing_citation_id"] = it["existing_citation_id"]
+            item_out["existing_sefaria_ref"] = it.get("existing_sefaria_ref", "")
+        shortlist_items.append(item_out)
 
     atomic_write_json(shortlist_path, {"total_items": len(shortlist_items), "items": shortlist_items})
     print(f"SUCCESS! Wrote {shortlist_path} with BM25+n-gram ranked candidates for {len(shortlist_items)} items.")

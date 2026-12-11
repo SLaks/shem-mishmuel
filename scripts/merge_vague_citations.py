@@ -33,6 +33,12 @@ from smlib.catalog import (  # noqa: E402
     classify_citation_usage,
     compute_sort_key,
 )
+from smlib.chronology import classify_witness_chronology  # noqa: E402
+from smlib.collective_motifs import (  # noqa: E402
+    canonicalize_source_url,
+    classify_cue_multiplicity,
+    extract_provider_from_ref,
+)
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes  # noqa: E402
 from smlib.io import open_sqlite  # noqa: E402
 
@@ -300,22 +306,24 @@ def record_vague_run_feedback(
     if store.has_applied_run("vague", run_id):
         return {"skipped_already_applied": True, "run_id": run_id}
     processed = 0
-    for vid, inv_it in sorted(inv_by_id.items()):
-        dec = authored_by_id.get(vid)
-        if not dec or dec.get("resolution") != "sefaria_match":
-            continue
-        bid = real_bid_by_vid.get(vid)
-        if not bid or bid not in blind_meta or blind_meta[bid].get("is_canary"):
-            continue
+    seen_bids: set[str] = set()
+
+    def _record_one(vid: str, bid: str, inv_it: dict[str, Any]) -> None:
+        nonlocal processed
+        if not bid or bid in seen_bids or bid not in blind_meta or blind_meta[bid].get("is_canary"):
+            return
         v = verdicts.get(bid)
         if not v:
-            continue
+            return
+        seen_bids.add(bid)
+        meta = blind_meta[bid]
         verd = v.get("verdict") or v.get("v")
         accepted = verd in ("accepted", "accepted_with_girsa_note")
         obs = "accept" if accepted else "reject"
-        sref = str(blind_meta[bid].get("candidate_sefaria_ref") or "").strip()
+        sref = str(meta.get("candidate_sefaria_ref") or "").strip()
         cue = spvb.strip_nikud(str(inv_it.get("cue") or "")).strip()
         mid = str(inv_it.get("maamar_id") or "")
+        motif_sig = str(meta.get("motif_signature") or inv_it.get("motif_signature") or "").strip()
         store.record_channel_metric("vague", "sefaria_match", outcome=("accepted" if accepted else "rejected"))
         if sref:
             store.record_observation("vague", "rejected_vague_refs", sref, outcome=obs, source_id=mid, run_id=run_id)
@@ -334,7 +342,36 @@ def record_vague_run_feedback(
                     run_id=run_id,
                     payload={"work_prefix": work_pref},
                 )
+        if motif_sig and sref:
+            store.record_observation(
+                "vague",
+                "rejected_motif_targets",
+                f"{motif_sig}|{sref}",
+                outcome=obs,
+                source_id=mid,
+                run_id=run_id,
+            )
+        if cue:
+            store.record_observation("vague", "learned_collective_cues", cue, outcome=obs, source_id=mid, run_id=run_id)
+            store.record_observation("vague", "suppressed_collective_cues", cue, outcome=obs, source_id=mid, run_id=run_id)
         processed += 1
+
+    for vid, inv_it in sorted(inv_by_id.items()):
+        dec = authored_by_id.get(vid)
+        if not dec or dec.get("resolution") != "sefaria_match":
+            continue
+        bid = real_bid_by_vid.get(vid)
+        if bid:
+            _record_one(vid, bid, inv_it)
+
+    for bid, meta in sorted(blind_meta.items()):
+        if meta.get("is_canary") or bid in seen_bids:
+            continue
+        vid = str(meta.get("vague_id") or "")
+        inv_it = inv_by_id.get(vid)
+        if inv_it:
+            _record_one(vid, bid, inv_it)
+
     store.mark_run_applied("vague", run_id)
     return {"skipped_already_applied": False, "run_id": run_id, "processed": processed}
 
@@ -374,7 +411,19 @@ def main() -> int:
         "verdict_key_mismatch",
         "Mismatch between blind key and verdicts",
     )
-    real_bid_by_vid = {m["vague_id"]: bid for bid, m in blind_meta.items() if not m["is_canary"]}
+    real_bids_by_vid: dict[str, list[str]] = defaultdict(list)
+    real_bid_by_vid: dict[str, str] = {}
+    for bid, m in sorted(blind_meta.items()):
+        if m.get("is_canary"):
+            continue
+        members = m.get("member_vague_ids") or [m["vague_id"]]
+        for mvid in members:
+            real_bids_by_vid[str(mvid)].append(bid)
+            if m.get("witness_role", "primary") == "primary" and str(mvid) not in real_bid_by_vid:
+                real_bid_by_vid[str(mvid)] = bid
+    for mvid, bids in real_bids_by_vid.items():
+        if mvid not in real_bid_by_vid and bids:
+            real_bid_by_vid[mvid] = bids[0]
     canary_bids = [bid for bid, m in sorted(blind_meta.items()) if m["is_canary"]]
 
     canary_false_accepts = sum(1 for bid in canary_bids if verdicts[bid]["verdict"] != "rejected")
@@ -386,8 +435,14 @@ def main() -> int:
         stage="merge_vague_citations",
     )
 
-    run_cids = {f"cit-{vid}" for vid in inv_by_id}
-    run_aids = {f"aud-cit-{vid}" for vid in inv_by_id} | {f"aud-{blind_meta[bid]['vague_id']}" for bid in canary_bids}
+    run_cids = {str(x.get("existing_citation_id") or f"cit-{vid}") for vid, x in inv_by_id.items()} | {
+        f"cit-{vid}" for vid in inv_by_id
+    }
+    run_aids = (
+        {f"aud-{cid}" for cid in run_cids}
+        | {f"aud-cit-{vid}" for vid in inv_by_id}
+        | {f"aud-{blind_meta[bid]['vague_id']}" for bid in canary_bids}
+    )
     scoped_mids = {x["maamar_id"] for x in inv_by_id.values()} if run_dir else None
 
     shard_paths: dict[str, Path] = {}
@@ -405,7 +460,7 @@ def main() -> int:
     def _is_in_run_audit_scope(aid: str) -> bool:
         if scoped_mids is None:
             return aid.startswith(("aud-cit-vag-", "aud-canary-vag-"))
-        return aid in run_aids
+        return aid in run_aids or any(aid.startswith(f"{base}-w") for base in run_aids)
 
     audits_doc = load_audits_doc(AUDITS_DIR, root=ROOT)
     base_audits = [a for a in audits_doc["audits"] if not _is_in_run_audit_scope(a["audit_id"])]
@@ -425,15 +480,57 @@ def main() -> int:
         conn = stack.enter_context(open_sqlite(SQLITE_PATH, readonly=True))
         cur = conn.cursor()
 
-        def fetch_seg(sref: str) -> tuple[str, str, str | None, str]:
+        seg_cols = {r[1] for r in cur.execute("PRAGMA table_info(segments)").fetchall()}
+        has_ext_tbl = (
+            cur.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments'").fetchone()
+            is not None
+        )
+        era_expr = "era_year" if "era_year" in seg_cols else "NULL"
+        stream_expr = "intellectual_stream" if "intellectual_stream" in seg_cols else "''"
+
+        def fetch_seg(sref: str) -> tuple[str, str, str | None, str, str, str, int | None, str]:
             row = cur.execute(
-                "SELECT sefaria_url, he_text, category, COALESCE(NULLIF(he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=segments.sefaria_ref)) FROM segments WHERE sefaria_ref=?",
+                f"SELECT sefaria_url, he_text, category, COALESCE(NULLIF(he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=segments.sefaria_ref)), {era_expr}, {stream_expr} "
+                "FROM segments WHERE sefaria_ref=?",
                 (sref,),
             ).fetchone()
-            gate(row is not None, "merge_vague_citations", "missing_sqlite_segment", f"Missing SQLite segment: {sref}")
-            if row is None:
+            if row is not None:
+                yr = int(row[4]) if row[4] is not None else classify_witness_chronology(sref, row[2] or "")[1]
+                return (
+                    row[0] or canonicalize_source_url(sref, "sefaria"),
+                    row[1],
+                    row[2],
+                    clean_display_ref_he(row[3], sref),
+                    "sefaria",
+                    row[0] or canonicalize_source_url(sref, "sefaria"),
+                    yr,
+                    row[5] or "",
+                )
+            erow = (
+                cur.execute(
+                    "SELECT source_url, he_text, category, COALESCE(NULLIF(he_ref, ''), work_he), provider, work_he "
+                    "FROM external_segments WHERE ext_ref=?",
+                    (sref,),
+                ).fetchone()
+                if has_ext_tbl
+                else None
+            )
+            gate(erow is not None, "merge_vague_citations", "missing_sqlite_segment", f"Missing SQLite segment: {sref}")
+            if erow is None:
                 raise RuntimeError(f"Unreachable: missing SQLite segment {sref}")
-            return row[0], row[1], row[2], clean_display_ref_he(row[3], sref)
+            prov = str(erow[4] or extract_provider_from_ref(sref))
+            disp_raw = erow[3] or erow[5] or sref
+            _, yr = classify_witness_chronology(sref, erow[2] or "")
+            return (
+                "",
+                erow[1],
+                erow[2],
+                clean_display_ref_he(disp_raw, sref),
+                prov,
+                str(erow[0] or ""),
+                yr,
+                str(erow[2] or ""),
+            )
 
         ext_matcher = esr.LocalMultiProviderMatcher()
         stack.callback(ext_matcher.close)
@@ -457,8 +554,8 @@ def main() -> int:
             if res == "unresolved":
                 continue
 
-            cid = f"cit-{vid}"
-            aid = f"aud-cit-{vid}"
+            cid = str(inv_it.get("existing_citation_id") or f"cit-{vid}")
+            aid = f"aud-{cid}"
 
             if res == "external_print":
                 ext_he = dec["external_title_he"].strip()
@@ -600,54 +697,82 @@ def main() -> int:
                 "unexpected_resolution",
                 f"Unexpected resolution {res} on {vid}",
             )
-            bid = real_bid_by_vid[vid]
-            meta = blind_meta[bid]
-            v = verdicts[bid]
-            verd = v["verdict"]
-            g_note = (v.get("girsa_note_he") or "").strip()
-
-            new_audits.append(
-                {
-                    "audit_id": aid,
-                    "connection_class": "citation",
-                    "target_object_id": cid,
-                    "context_isolation_guarantee": {
-                        "fresh_stateless_session": True,
-                        "generator_cot_excluded": True,
-                        "generator_rationale_excluded_in_stage1": True,
-                        "target_text_fetched_from_local_db": True,
-                    },
-                    "blind_inputs": {
-                        "shem_mishmuel_ref": meta["shem_mishmuel_ref"],
-                        "candidate_sefaria_ref": meta["candidate_sefaria_ref"],
-                        "input_payload_sha256": meta["payload_hash"],
-                    },
-                    "deterministic_checks": {
-                        "ref_exists_in_local_sefaria_db": True,
-                        "anchor_substring_exact": True,
-                        "ngram_jaccard_overlap": float(meta["ngram_overlap"]),
-                    },
-                    "blind_agent_evaluation": {
-                        "verifier_model_tier": "blind-mashgiach",
-                        "independent_source_claim_he": v["independent_source_claim_he"].strip(),
-                        "independent_target_claim_he": v["independent_target_claim_he"].strip(),
-                        "notes": g_note
-                        or (
-                            "Accepted by stateless context-free verifier."
-                            if verd == "accepted"
-                            else "Rejected by stateless context-free verifier."
-                        ),
-                    },
-                    "verdict": verd,
-                }
+            bids_for_vid = sorted(
+                real_bids_by_vid.get(vid, []),
+                key=lambda b: (
+                    0 if blind_meta[b].get("witness_role", "primary") == "primary" else 1,
+                    int(blind_meta[b].get("witness_index") or 0),
+                ),
+            )
+            gate(
+                bool(bids_for_vid),
+                "merge_vague_citations",
+                "missing_blind_bid",
+                f"No blind verdict mapping for {vid}",
             )
 
-            if verd == "rejected":
+            accepted_witnesses: list[tuple[str, dict[str, Any], dict[str, Any]]] = []
+            for w_bid in bids_for_vid:
+                w_meta = blind_meta[w_bid]
+                w_v = verdicts[w_bid]
+                w_verd = w_v["verdict"]
+                w_note = (w_v.get("girsa_note_he") or "").strip()
+                w_role = str(w_meta.get("witness_role") or "primary")
+                w_idx = int(w_meta.get("witness_index") or 0)
+                w_aid = aid if w_role == "primary" else f"{aid}-w{w_idx}"
+                w_cid = cid if w_role == "primary" else f"{cid}-w{w_idx}"
+                new_audits.append(
+                    {
+                        "audit_id": w_aid,
+                        "connection_class": "citation",
+                        "target_object_id": w_cid,
+                        "context_isolation_guarantee": {
+                            "fresh_stateless_session": True,
+                            "generator_cot_excluded": True,
+                            "generator_rationale_excluded_in_stage1": True,
+                            "target_text_fetched_from_local_db": True,
+                        },
+                        "blind_inputs": {
+                            "shem_mishmuel_ref": w_meta["shem_mishmuel_ref"],
+                            "candidate_sefaria_ref": w_meta["candidate_sefaria_ref"],
+                            "input_payload_sha256": w_meta["payload_hash"],
+                        },
+                        "deterministic_checks": {
+                            "ref_exists_in_local_sefaria_db": True,
+                            "anchor_substring_exact": True,
+                            "ngram_jaccard_overlap": float(w_meta["ngram_overlap"]),
+                        },
+                        "blind_agent_evaluation": {
+                            "verifier_model_tier": "blind-mashgiach",
+                            "independent_source_claim_he": w_v["independent_source_claim_he"].strip(),
+                            "independent_target_claim_he": w_v["independent_target_claim_he"].strip(),
+                            "notes": w_note
+                            or (
+                                "Accepted by stateless context-free verifier."
+                                if w_verd == "accepted"
+                                else "Rejected by stateless context-free verifier."
+                            ),
+                        },
+                        "verdict": w_verd,
+                    }
+                )
+                if w_verd != "rejected":
+                    accepted_witnesses.append((w_bid, w_meta, w_v))
+
+            if not accepted_witnesses:
                 counts["rejected_blind"] += 1
                 continue
 
+            # Primary witness is first accepted (usually authored primary; promotes first accepted additional witness if primary was rejected)
+            p_bid, meta, v = accepted_witnesses[0]
+            verd = v["verdict"]
+            g_note = (v.get("girsa_note_he") or "").strip()
+            p_role = str(meta.get("witness_role") or "primary")
+            p_idx = int(meta.get("witness_index") or 0)
+            p_aid = aid if p_role == "primary" else f"{aid}-w{p_idx}"
+
             sel_ref = meta["candidate_sefaria_ref"]
-            s_url, he_text, sqlite_cat, disp_he = fetch_seg(sel_ref)
+            s_url, he_text, sqlite_cat, disp_he, prov, src_url, _p_yr, _p_stream = fetch_seg(sel_ref)
             qtoks = set(spvb.norm_tokens(anc["exact_text"]))
             excerpt = spvb.center_excerpt(he_text, qtoks, 650)
             cmode = dec.get("citation_mode") or "paraphrase"
@@ -669,7 +794,42 @@ def main() -> int:
                 conf = 0.92
                 counts["accepted_sefaria"] += 1
 
-            new_vag_entry = {
+            # Build collective_witnesses[] from remaining accepted witnesses
+            also_in_by_ref = {
+                str(aw.get("sefaria_ref") or "").strip(): list(aw.get("also_in_refs") or [])
+                for aw in (dec.get("additional_witnesses") or [])
+            }
+            collective_witnesses: list[dict[str, Any]] = []
+            for _wb, w_meta, _wv in accepted_witnesses[1:]:
+                w_ref = str(w_meta["candidate_sefaria_ref"]).strip()
+                if not w_ref or w_ref == sel_ref:
+                    continue
+                ws_url, _whe, _wcat, w_disp, w_prov, w_src_url, w_yr, w_stream = fetch_seg(w_ref)
+                cw_obj: dict[str, Any] = {
+                    "sefaria_ref": w_ref,
+                    "display_ref_he": w_disp,
+                    "relation_to_primary": str(w_meta.get("relation_to_primary") or "independent"),
+                    "source_provider": w_prov,
+                }
+                if w_yr is not None:
+                    cw_obj["era_year"] = int(w_yr)
+                if w_stream:
+                    cw_obj["stream"] = w_stream
+                if w_src_url and w_src_url.startswith(("http://", "https://")):
+                    cw_obj["source_url"] = w_src_url
+                if ws_url and ws_url.startswith("https://www.sefaria.org/"):
+                    cw_obj["sefaria_url"] = ws_url
+                wn_he = str(w_meta.get("witness_note_he") or "").strip()
+                if wn_he:
+                    cw_obj["note_he"] = wn_he
+                if also_in_by_ref.get(w_ref):
+                    cw_obj["also_in_refs"] = also_in_by_ref[w_ref]
+                collective_witnesses.append(cw_obj)
+
+            motif_id = str(inv_it.get("motif_id") or meta.get("motif_id") or "").strip()
+            mult = str(inv_it.get("cue_multiplicity") or classify_cue_multiplicity(inv_it.get("cue", "")))
+
+            new_vag_entry: dict[str, Any] = {
                 "citation_id": cid,
                 "seg_index": seg_idx,
                 "source_anchor": anc,
@@ -680,15 +840,25 @@ def main() -> int:
                 "sefaria_ref": sel_ref,
                 "sefaria_url": s_url,
                 "canonical_excerpt_he": excerpt,
+                "source_text_available": True,
+                "source_provider": prov,
                 "attribution_note_he": dec["attribution_note_he"],
                 "diyuk_check": diyuk_obj,
                 "verification": {
                     "status": ver_status,
                     "method": "context_free_verifier_agent",
                     "confidence": conf,
-                    "audit_id": aid,
+                    "audit_id": p_aid,
                 },
             }
+            if src_url and src_url.startswith(("http://", "https://")):
+                new_vag_entry["source_url"] = src_url
+            if motif_id and (collective_witnesses or mult == "collective_plural" or inv_raw.get("motif_groups", {}).get(motif_id, [])):
+                if collective_witnesses or mult == "collective_plural":
+                    new_vag_entry["motif_id"] = motif_id
+            if collective_witnesses:
+                new_vag_entry["collective_witnesses"] = collective_witnesses
+
             existing_match = next(
                 (
                     ex
@@ -700,6 +870,10 @@ def main() -> int:
             if existing_match is not None:
                 if not (existing_match.get("attribution_note_he") or "").strip():
                     existing_match["attribution_note_he"] = dec["attribution_note_he"]
+                if new_vag_entry.get("motif_id") and not existing_match.get("motif_id"):
+                    existing_match["motif_id"] = new_vag_entry["motif_id"]
+                if collective_witnesses and not existing_match.get("collective_witnesses"):
+                    existing_match["collective_witnesses"] = collective_witnesses
                 continue
             doc["citations"].append(new_vag_entry)
 

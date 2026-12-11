@@ -61,15 +61,9 @@ MAX_BLIND_RETRY_BYTES = 42_000
 NIKUD_ALL_RE = DIACRITICS_RE
 HEB_WORD_RE = re.compile(r"[\u05D0-\u05EA]{2,}")
 EXPLICIT_CUE_RE = re.compile(r"\b(כתיב|שנאמר|דכתיב|במדרש|במ\"ר|בש\"ס|בגמרא|ברש\"י|ברמב\"ן|בזוה\"ק|בזוהר|במהר\"ל)\b")
-VAGUE_CUE_RE = re.compile(
-    r"(?:"
-    r"חכמי\s+האמת|בעלי\s+האמת|חכמי\s+הקבלה|במקובלים|המקובלים|מקובלים"
-    r"|בכתבי\s+האר[\"״]י|והאר[\"״]י\s+ז[\"״]ל|האריז[\"״]ל"
-    r"|איתא\s+בספרים|ידוע\s+בספרים|והקשו\s+בספרים|מבואר\s+בספרים|בספרים|בספה[\"״]ק"
-    r"|קושית\s+הראשונים|כתבו\s+הראשונים|הסכימו\s+הראשונים|קושית\s+האחרונים"
-    r"|במפרשים|המפרשים|המפורשים"
-    r")"
-)
+from smlib.collective_motifs import compile_vague_cue_pattern  # noqa: E402
+
+VAGUE_CUE_RE = compile_vague_cue_pattern(use_learning=False)
 
 
 def safe_slug(s: str) -> str:
@@ -720,12 +714,19 @@ def check_vague_author_stage(run_dir: Path, log_issues: bool = True) -> int:
 
     authored_dir = run_dir / "vague_authored"
     authored: dict[str, dict[str, Any]] = {}
+
+    def _ingest_vauth_row(r: dict[str, Any]) -> None:
+        if r.get("vague_id"):
+            authored[r["vague_id"]] = r
+            for mvid in r.get("member_vague_ids") or []:
+                if mvid:
+                    authored[str(mvid)] = {**r, "vague_id": str(mvid)}
+
     if authored_dir.exists():
         cons_p = authored_dir / "vauthored_consolidated.json"
         if cons_p.exists():
             for r in json.loads(cons_p.read_text(encoding="utf-8")):
-                if r.get("vague_id"):
-                    authored[r["vague_id"]] = r
+                _ingest_vauth_row(r)
         non_retry = [
             f
             for f in sorted(authored_dir.glob("vauthored_*.json"))
@@ -735,8 +736,7 @@ def check_vague_author_stage(run_dir: Path, log_issues: bool = True) -> int:
         for af in non_retry + retry_files:
             try:
                 for r in json.loads(af.read_text(encoding="utf-8")):
-                    if r.get("vague_id"):
-                        authored[r["vague_id"]] = r
+                    _ingest_vauth_row(r)
             except Exception as e:
                 print(f"Malformed JSON in {af}: {e}")
 
@@ -745,6 +745,20 @@ def check_vague_author_stage(run_dir: Path, log_issues: bool = True) -> int:
         print(f"VAGUE-AUTHOR CHECK FAILED: Missing {db_path}")
         return 2
 
+    def _ref_in_sqlite(conn_obj: Any, sref_val: str) -> bool:
+        if conn_obj.execute("SELECT 1 FROM segments WHERE sefaria_ref = ? LIMIT 1", (sref_val,)).fetchone() is not None:
+            return True
+        if (
+            conn_obj.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments'").fetchone()
+            is not None
+        ):
+            return (
+                conn_obj.execute("SELECT 1 FROM external_segments WHERE ext_ref = ? LIMIT 1", (sref_val,)).fetchone()
+                is not None
+            )
+        return False
+
+    valid_rels = {"originator", "independent", "echoes_earlier", "same_lineage"}
     failed_items: list[dict[str, Any]] = []
     issues: list[dict[str, Any]] = []
     with open_sqlite(db_path, readonly=True) as conn:
@@ -763,12 +777,20 @@ def check_vague_author_stage(run_dir: Path, log_issues: bool = True) -> int:
                     note = (dec.get("attribution_note_he") or "").strip()
                     if not sel:
                         reasons.append("missing_selected_sefaria_ref")
-                    elif (
-                        conn.execute("SELECT 1 FROM segments WHERE sefaria_ref = ? LIMIT 1", (sel,)).fetchone() is None
-                    ):
+                    elif not _ref_in_sqlite(conn, sel):
                         reasons.append(f"selected_ref_not_in_sqlite:{sel}")
                     if len(note) < 8:
                         reasons.append("blank_or_short_attribution_note")
+                    for wi, aw in enumerate(dec.get("additional_witnesses") or [], 1):
+                        wref = str((aw or {}).get("sefaria_ref") or "").strip()
+                        rel = str((aw or {}).get("relation_to_primary") or "").strip()
+                        wnote = str((aw or {}).get("note_he") or "").strip()
+                        if not wref or not _ref_in_sqlite(conn, wref):
+                            reasons.append(f"witness_{wi}_not_in_sqlite:{wref}")
+                        if rel not in valid_rels:
+                            reasons.append(f"witness_{wi}_invalid_relation:{rel}")
+                        if len(wnote) < 6:
+                            reasons.append(f"witness_{wi}_blank_note")
                 elif res == "external_print":
                     ext_t = (dec.get("external_title_he") or "").strip()
                     note = (dec.get("attribution_note_he") or "").strip()
@@ -1210,6 +1232,7 @@ def scan_post_merge(
                     }
                 )
 
+    motif_sigs: dict[str, set[tuple[str, tuple[str, ...]]]] = {}
     for sp in sorted((DATA_DIR / "maamarim").rglob("*.json")):
         doc = json.loads(sp.read_text(encoding="utf-8"))
         mid = doc["maamar_id"]
@@ -1231,6 +1254,14 @@ def scan_post_merge(
 
         for c in doc["citations"]:
             cid = c["citation_id"]
+            cmid = str(c.get("motif_id") or "").strip()
+            if cmid:
+                motif_sigs.setdefault(cmid, set()).add(
+                    (
+                        str(c.get("sefaria_ref") or ""),
+                        tuple(sorted(str(w.get("sefaria_ref") or "") for w in (c.get("collective_witnesses") or []))),
+                    )
+                )
             if uss.is_placeholder_excerpt(c.get("canonical_excerpt_he")):
                 placeholder_errors.append(f"{mid}:{cid} has forbidden placeholder canonical_excerpt_he")
             if uss.is_forbidden_url(c.get("sefaria_url")):
@@ -1437,6 +1468,11 @@ def scan_post_merge(
     else:
         print(f"POST-MERGE SCAN COMPLETE (--no-log): {len(issues)} issue(s) inspected.")
 
+    for cmid, sigs in sorted(motif_sigs.items()):
+        if len(sigs) > 1:
+            placeholder_errors.append(
+                f"Cross-year motif inconsistency for {cmid}: {sorted(sigs)[:3]}"
+            )
     if placeholder_errors:
         print(f"POST-MERGE GATE FAILED: {len(placeholder_errors)} citation(s) contain forbidden placeholder text/URLs:")
         for pe in placeholder_errors[:15]:
