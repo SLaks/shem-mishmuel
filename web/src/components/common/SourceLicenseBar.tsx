@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 import { getUiDir, getUiStrings, providerLabelUi } from "../../i18n/strings.ts";
 import type { UiLang } from "../../types/corpus.ts";
 import { safeHttpUrl } from "../../utils/format.ts";
@@ -17,7 +17,7 @@ export interface SourceLicenseBarProps {
   readonly compact?: boolean;
 }
 
-export function SourceLicenseBar({
+export const SourceLicenseBar = memo(function SourceLicenseBar({
   item,
   uiLang,
   compact = false,
@@ -98,4 +98,4 @@ export function SourceLicenseBar({
       )}
     </div>
   );
-}
+});

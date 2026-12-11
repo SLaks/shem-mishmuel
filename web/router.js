@@ -12,6 +12,7 @@ export const STATIC_ASSET_EXT_RE =
   /\.(?:js|mjs|css|json|svg|ico|png|jpe?g|webp|webmanifest|html?|txt|xml|map|woff2?)$/i;
 
 const POSITIVE_INT_RE = /^[1-9]\d*$/;
+const SIMPLE_QUERY_VAL_RE = /^[A-Za-z0-9_.:-]+$/;
 
 function safeDecode(segment) {
   if (typeof segment !== "string") return "";
@@ -332,6 +333,14 @@ export function createRouter({ basePath = "" } = {}) {
     };
   }
 
+  function hasNonEmptyRevealed(revealed) {
+    if (!revealed) return false;
+    if (typeof revealed === "string") return revealed.trim() !== "";
+    if (Array.isArray(revealed)) return revealed.length > 0;
+    if (revealed instanceof Set) return revealed.size > 0;
+    return true;
+  }
+
   function buildUrl(route = {}) {
     const view =
       route.view === "topics" || route.view === "sources" || route.view === "themes"
@@ -339,69 +348,144 @@ export function createRouter({ basePath = "" } = {}) {
         : "reader";
 
     let pathname = "/";
-    const params = new URLSearchParams();
+    const hasQ = typeof route.q === "string" && route.q.trim() !== "";
+    const hasModal = route.modal === "provenance";
 
     if (view === "topics") {
       const subtab = VALID_TOPIC_SUBTABS.has(route.subtab) ? route.subtab : "concepts";
       pathname = subtab === "concepts" ? "/topics" : `/topics/${encodeURIComponent(subtab)}`;
-      if (typeof route.q === "string" && route.q.trim() !== "") {
-        params.set("q", route.q);
+      if (!hasQ && !hasModal) {
+        return `${normBase}${pathname}` || "/";
       }
-    } else if (view === "sources") {
+      const params = new URLSearchParams();
+      if (hasQ) params.set("q", route.q);
+      if (hasModal) params.set("modal", "provenance");
+      const search = params.toString();
+      const fullPath = `${normBase}${pathname}` || "/";
+      return search ? `${fullPath}?${search}` : fullPath;
+    }
+
+    if (view === "sources") {
       const corpus = route.corpus && route.corpus !== "all" ? String(route.corpus) : "all";
       pathname = corpus === "all" ? "/sources" : `/sources/${encodeURIComponent(corpus)}`;
-      if (typeof route.q === "string" && route.q.trim() !== "") {
-        params.set("q", route.q);
+      if (!hasQ && !hasModal) {
+        return `${normBase}${pathname}` || "/";
       }
-    } else if (view === "themes") {
-      pathname = route.themeId ? `/themes/${encodeURIComponent(route.themeId)}` : "/themes";
-    } else {
-      const maamarId = route.maamarId ? String(route.maamarId) : null;
-      const seg = parsePositiveInt(route.seg);
-      const sub = seg !== null ? parsePositiveInt(route.sub) : null;
+      const params = new URLSearchParams();
+      if (hasQ) params.set("q", route.q);
+      if (hasModal) params.set("modal", "provenance");
+      const search = params.toString();
+      const fullPath = `${normBase}${pathname}` || "/";
+      return search ? `${fullPath}?${search}` : fullPath;
+    }
 
-      if (maamarId) {
-        pathname = `/maamar/${encodeURIComponent(maamarId)}`;
-        if (seg !== null) {
-          pathname += `/${seg}`;
-          if (sub !== null) {
-            pathname += `/${sub}`;
-          }
+    if (view === "themes") {
+      pathname = route.themeId ? `/themes/${encodeURIComponent(route.themeId)}` : "/themes";
+      const fullPath = `${normBase}${pathname}` || "/";
+      return hasModal ? `${fullPath}?modal=provenance` : fullPath;
+    }
+
+    const maamarId = route.maamarId ? String(route.maamarId) : null;
+    const seg = parsePositiveInt(route.seg);
+    const sub = seg !== null ? parsePositiveInt(route.sub) : null;
+
+    if (maamarId) {
+      pathname = `/maamar/${encodeURIComponent(maamarId)}`;
+      if (seg !== null) {
+        pathname += `/${seg}`;
+        if (sub !== null) {
+          pathname += `/${sub}`;
         }
       }
+    }
 
+    const hasMode = Boolean(route.mode && route.mode !== "elucidated" && VALID_STUDY_MODES.has(route.mode));
+    const hasAxis = Boolean(route.axis && route.axis !== "parsha" && VALID_TOC_AXES.has(route.axis));
+    const mayHaveRevealed = hasNonEmptyRevealed(route.revealed);
+
+    if (
+      !route.footnote &&
+      !route.audit &&
+      !route.parallel &&
+      !route.selfref &&
+      !route.kushya &&
+      !hasMode &&
+      !mayHaveRevealed &&
+      !hasAxis &&
+      !hasQ &&
+      !hasModal
+    ) {
+      return `${normBase}${pathname}` || "/";
+    }
+
+    if (
+      !route.kushya &&
+      !hasMode &&
+      !mayHaveRevealed &&
+      !hasAxis &&
+      !hasQ &&
+      !hasModal
+    ) {
+      const baseFull = `${normBase}${pathname}` || "/";
       if (route.footnote) {
-        params.set("footnote", String(route.footnote));
-        const anchorIdx = parsePositiveInt(route.anchor);
-        if (anchorIdx !== null) {
-          params.set("anchor", String(anchorIdx));
+        const fn = String(route.footnote);
+        if (SIMPLE_QUERY_VAL_RE.test(fn)) {
+          const anchorIdx = parsePositiveInt(route.anchor);
+          return anchorIdx !== null
+            ? `${baseFull}?footnote=${fn}&anchor=${anchorIdx}`
+            : `${baseFull}?footnote=${fn}`;
         }
       } else if (route.audit) {
-        params.set("audit", String(route.audit));
+        const audit = String(route.audit);
+        if (SIMPLE_QUERY_VAL_RE.test(audit)) {
+          return `${baseFull}?audit=${audit}`;
+        }
       } else if (route.parallel) {
-        params.set("parallel", String(route.parallel));
+        const parallel = String(route.parallel);
+        if (SIMPLE_QUERY_VAL_RE.test(parallel)) {
+          return `${baseFull}?parallel=${parallel}`;
+        }
       } else if (route.selfref) {
-        params.set("selfref", String(route.selfref));
+        const selfref = String(route.selfref);
+        if (SIMPLE_QUERY_VAL_RE.test(selfref)) {
+          return `${baseFull}?selfref=${selfref}`;
+        }
       }
-      if (route.kushya) {
-        params.set("kushya", String(route.kushya));
+    }
+
+    const params = new URLSearchParams();
+    if (route.footnote) {
+      params.set("footnote", String(route.footnote));
+      const anchorIdx = parsePositiveInt(route.anchor);
+      if (anchorIdx !== null) {
+        params.set("anchor", String(anchorIdx));
       }
-      if (route.mode && route.mode !== "elucidated" && VALID_STUDY_MODES.has(route.mode)) {
-        params.set("mode", route.mode);
-      }
+    } else if (route.audit) {
+      params.set("audit", String(route.audit));
+    } else if (route.parallel) {
+      params.set("parallel", String(route.parallel));
+    } else if (route.selfref) {
+      params.set("selfref", String(route.selfref));
+    }
+    if (route.kushya) {
+      params.set("kushya", String(route.kushya));
+    }
+    if (hasMode) {
+      params.set("mode", route.mode);
+    }
+    if (mayHaveRevealed) {
       const revStr = serializeRevealedSet(route.revealed);
       if (revStr) {
         params.set("revealed", revStr);
       }
-      if (route.axis && route.axis !== "parsha" && VALID_TOC_AXES.has(route.axis)) {
-        params.set("axis", route.axis);
-      }
-      if (typeof route.q === "string" && route.q.trim() !== "") {
-        params.set("q", route.q);
-      }
     }
-
-    if (route.modal === "provenance") {
+    if (hasAxis) {
+      params.set("axis", route.axis);
+    }
+    if (hasQ) {
+      params.set("q", route.q);
+    }
+    if (hasModal) {
       params.set("modal", "provenance");
     }
 

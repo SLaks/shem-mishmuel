@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { memo, useMemo, type ReactNode } from "react";
 import {
   formatRefUi,
   getUiDir,
@@ -8,7 +8,7 @@ import {
   yearDisplayUi,
 } from "../../i18n/strings.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
-import type { Citation, CollectiveMotifWitness, SourceAppearance } from "../../types/corpus.ts";
+import type { Citation, CollectiveMotifWitness } from "../../types/corpus.ts";
 import { intToGematria, safeHttpUrl } from "../../utils/format.ts";
 import { ChainChips } from "../common/ChainChips.tsx";
 import { HighlightedExcerpt } from "../common/HighlightedExcerpt.tsx";
@@ -20,12 +20,12 @@ export interface CitationDrawerContentProps {
   readonly anchorIdx: number;
 }
 
-export function CitationDrawerContent({
+export const CitationDrawerContent = memo(function CitationDrawerContent({
   cit,
   anchorIdx,
 }: CitationDrawerContentProps): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
-  const sources = useAppSelector((s) => s.sources);
+  const sourcesByRef = useAppSelector((s) => s.sourcesByRef);
   const auditsById = useAppSelector((s) => s.auditsById);
   const collectiveMotifsById = useAppSelector((s) => s.collectiveMotifsById);
   const currentMaamarId = useAppSelector((s) => s.currentMaamarId);
@@ -47,16 +47,13 @@ export function CitationDrawerContent({
     ? cit.diyuk_check?.diyuk_span
     : null;
 
-  let otherAppearances: readonly SourceAppearance[] = [];
-  for (const corp of sources?.corpora ?? []) {
-    for (const bk of corp.books) {
-      for (const loc of bk.loci) {
-        if (loc.sefaria_ref === cit.sefaria_ref) {
-          otherAppearances = loc.appearances.filter((a) => a.maamar_id !== currentMaamarId);
-        }
-      }
-    }
-  }
+  const otherAppearances = useMemo(
+    () =>
+      cit.sefaria_ref !== undefined && cit.sefaria_ref !== ""
+        ? (sourcesByRef[cit.sefaria_ref] ?? []).filter((a) => a.maamar_id !== currentMaamarId)
+        : [],
+    [sourcesByRef, cit.sefaria_ref, currentMaamarId],
+  );
 
   const auditId = cit.verification?.audit_id;
   const audit = auditId ? auditsById[auditId] : undefined;
@@ -377,4 +374,4 @@ export function CitationDrawerContent({
       )}
     </>
   );
-}
+});

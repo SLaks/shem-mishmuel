@@ -1,5 +1,7 @@
 import {
+  memo,
   useCallback,
+  useDeferredValue,
   useMemo,
   useRef,
   type FocusEvent,
@@ -8,12 +10,14 @@ import {
   type PointerEvent,
   type ReactNode,
 } from "react";
-import { getSegmentMistakeCount } from "../../../mistake-store.js";
+import { getMistakes } from "../../../mistake-store.js";
 import { serializeRevealedSet } from "../../../router.js";
 import {
-  getSegmentHighlights,
-  getSegmentNote,
-  isSegmentBookmarked,
+  getAllHighlights,
+  getAllNotes,
+  getBookmarks,
+  type Highlight,
+  type SegmentNote,
 } from "../../../study-store.js";
 import { getNumberedCitations } from "../../../ui-helpers.js";
 import {
@@ -40,13 +44,21 @@ import {
   showInlinePopover,
   showPreviewPopover,
 } from "../../reader/popoverStore.ts";
-import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
+import {
+  getAppBridgeActions,
+  getAppBridgeSnapshot,
+  useAppSelector,
+  type AppBridgeActions,
+} from "../../state/appBridge.ts";
 import type {
   Citation,
+  LineageTriadItem,
   Maamar,
   Parallel,
   SelfRef,
   ThemeItem,
+  TocEntry,
+  UiLang,
 } from "../../types/corpus.ts";
 import {
   cssEscapeId,
@@ -63,11 +75,7 @@ import { SegmentCard } from "./SegmentCard.tsx";
 import { SelectionToolbar } from "./SelectionToolbar.tsx";
 import { StudyControlsBar } from "./StudyControlsBar.tsx";
 
-export interface SeferReaderProps {
-  readonly loadingMaamarHeaderHe: string | null;
-  readonly corpusError: string | null;
-  readonly readingProgressPct: number;
-}
+const EMPTY_HIGHLIGHTS: readonly Highlight[] = [];
 
 function findSubSegForCitation(
   maamar: Maamar,
@@ -89,11 +97,842 @@ function findSubSegForCitation(
   return match?.sub_index ?? subs[0]?.sub_index ?? null;
 }
 
-export function SeferReader({
-  loadingMaamarHeaderHe,
-  corpusError,
-  readingProgressPct,
-}: SeferReaderProps): ReactNode {
+interface MavoSectionProps {
+  readonly maamar: Maamar;
+  readonly uiLang: UiLang;
+  readonly isKinyan: boolean;
+  readonly mavoVeiled: boolean;
+  readonly highlightedKushyaId: string | null;
+  readonly currentSegIndex: number | null;
+  readonly currentSubSegIndex: number | null;
+  readonly revealedKey: string;
+  readonly actions: Partial<AppBridgeActions>;
+}
+
+const MavoSection = memo(function MavoSection({
+  maamar,
+  uiLang,
+  isKinyan,
+  mavoVeiled,
+  highlightedKushyaId,
+  currentSegIndex,
+  currentSubSegIndex,
+  revealedKey,
+  actions,
+}: MavoSectionProps): ReactNode {
+  const mavo = maamar.mavo;
+  if (mavo === undefined) return null;
+
+  const dict = getUiStrings(uiLang);
+  const dir = getUiDir(uiLang);
+  const kushyos = mavo.kushyos ?? [];
+  const openingAnchor = mavo.opening_anchor;
+  const openingRefUi =
+    openingAnchor !== undefined
+      ? formatRefUi(openingAnchor.sefaria_ref, openingAnchor.display_ref_he)
+      : "";
+  const openingUrl = safeHttpUrl(openingAnchor?.sefaria_url);
+  const bridge = mavo.core_yesod?.halacha_to_chassidus_bridge ?? null;
+
+  return (
+    <section className="mavo-box" aria-label={dict.mavoTitle}>
+      <div className="mavo-box-header" dir={dir}>
+        <span className="mavo-box-title" dir={dir}>
+          {dict.mavoTitle}
+        </span>
+        {openingUrl !== "" && (
+          <a
+            className="mavo-anchor-btn ext-link"
+            dir={dir}
+            href={openingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {dict.mavoOpeningAnchor(openingRefUi)}
+          </a>
+        )}
+      </div>
+
+      {isKinyan && mavoVeiled ? (
+        <div className="kinyan-veil-box" dir={dir}>
+          <div
+            dir={dir}
+            style={{ marginBottom: "0.5rem", fontFamily: "var(--font-biur)" }}
+          >
+            <strong>{dict.kinyanVeilLead}</strong> {dict.kinyanVeilBody}
+          </div>
+          <button
+            type="button"
+            className="kinyan-reveal-btn"
+            dir={dir}
+            data-reveal="mavo"
+            onClick={() => actions.revealKinyanKey?.("mavo")}
+          >
+            {dict.kinyanRevealMavo}
+          </button>
+        </div>
+      ) : (
+        <>
+          <p className="mavo-summary-text" dir="rtl">
+            {mavo.summary_he}
+          </p>
+          <div className="mahalach-grid">
+            {kushyos.length > 0 && (
+              <div className="kushya-rail">
+                {kushyos.map((k, kIdx) => {
+                  const badgeLbl =
+                    uiLang === "en"
+                      ? `Question ${String(kIdx + 1)}`
+                      : k.label_he;
+                  const jumpLbl = dict.kushyaJumpHint(
+                    intToGematria(k.raised_in_seg),
+                    k.resolved_in_segs.map(intToGematria).join(", "),
+                    k.raised_in_seg,
+                    k.resolved_in_segs.join(", "),
+                  );
+                  const isActiveKushya = k.kushya_id === highlightedKushyaId;
+                  const targetSeg = k.resolved_in_segs[0] ?? k.raised_in_seg;
+                  const kushyaHref =
+                    actions.buildReaderRouteUrl?.({
+                      maamarId: maamar.maamar_id,
+                      seg: isActiveKushya ? currentSegIndex : targetSeg,
+                      sub: isActiveKushya ? currentSubSegIndex : null,
+                      kushya: isActiveKushya ? null : k.kushya_id,
+                      revealed: revealedKey,
+                    }) ?? "#";
+                  return (
+                    <a
+                      key={k.kushya_id}
+                      className={`kushya-card${isActiveKushya ? " active" : ""}`}
+                      href={kushyaHref}
+                      data-kid={k.kushya_id}
+                      aria-current={isActiveKushya ? "true" : undefined}
+                      title={dict.kushyaCardTitle}
+                    >
+                      <span className="kushya-badge" dir={dir}>
+                        {badgeLbl}
+                      </span>
+                      <span className="kushya-text" dir="rtl">
+                        {k.question_he}
+                      </span>
+                      <span className="kushya-jump-hint" dir={dir}>
+                        {jumpLbl}
+                      </span>
+                    </a>
+                  );
+                })}
+              </div>
+            )}
+
+            {mavo.core_yesod !== undefined && (
+              <LabeledHebrewCard
+                cardClass="yesod-card"
+                labelText={dict.coreYesodLabel}
+                uiLang={uiLang}
+              >
+                {mavo.core_yesod.statement_he}
+              </LabeledHebrewCard>
+            )}
+
+            {bridge !== null && (
+              <LabeledHebrewCard
+                cardClass="bridge-card"
+                labelText={dict.halachaBridgeLabel}
+                uiLang={uiLang}
+              >
+                <strong>
+                  {bridge.halachic_topic_he ?? ""} (
+                  {bridge.source_ref_he ?? ""}):
+                </strong>{" "}
+                {bridge.conceptual_translation_he ?? ""}
+              </LabeledHebrewCard>
+            )}
+
+            {mavo.avodah_takeaway_he !== undefined &&
+              mavo.avodah_takeaway_he !== "" && (
+                <LabeledHebrewCard
+                  cardClass="avodah-card"
+                  labelText={dict.avodahTakeawayLabel}
+                  uiLang={uiLang}
+                >
+                  {mavo.avodah_takeaway_he}
+                </LabeledHebrewCard>
+              )}
+          </div>
+        </>
+      )}
+    </section>
+  );
+});
+
+interface HearotSectionProps {
+  readonly numberedCits: readonly NumberedCitation[];
+  readonly uiLang: UiLang;
+  readonly buildCitHref: (c: NumberedCitation, anchorIdx?: number) => string;
+}
+
+const HearotSection = memo(function HearotSection({
+  numberedCits,
+  uiLang,
+  buildCitHref,
+}: HearotSectionProps): ReactNode {
+  if (numberedCits.length === 0) return null;
+  const dict = getUiStrings(uiLang);
+  const dir = getUiDir(uiLang);
+
+  return (
+    <section className="hearot-section" aria-label={dict.hearotHeading}>
+      <div className="sefer-divider-heading" dir={dir}>
+        {dict.hearotHeading}
+      </div>
+      <div className="hearot-two-col">
+        {numberedCits.map((c) => {
+          const isUnconf = isSourceTextUnavailable(c);
+          const refUi = formatRefUi(c.sefaria_ref, c.display_ref_he);
+          const prov = c.source_provider ?? "sefaria";
+          const snipText = (
+            isUnconf ? c.source_anchor?.exact_text : c.canonical_excerpt_he
+          )?.trim() ?? "";
+
+          return (
+            <a
+              key={c.citation_id}
+              className="heara-item"
+              href={buildCitHref(c, 0)}
+              data-cit-id={c.citation_id}
+            >
+              <div
+                dir={dir}
+                style={{
+                  display: "flex",
+                  alignItems: "baseline",
+                  gap: "0.35rem",
+                  flexWrap: "wrap",
+                }}
+              >
+                <span className="heara-num" dir="ltr">
+                  {c._num}.
+                </span>
+                <span className="heara-ref" dir="rtl">
+                  {refUi}
+                </span>
+                {isUnconf ? (
+                  <span
+                    className="badge-unconfirmed"
+                    dir={dir}
+                    title={dict.badgeUnconfirmedTitle}
+                  >
+                    {dict.badgeUnconfirmed}
+                  </span>
+                ) : (
+                  <>
+                    <span
+                      className="badge-verified"
+                      dir="ltr"
+                      title={dict.badgeVerifiedTitle}
+                    >
+                      ✓
+                    </span>
+                    {prov !== "sefaria" && (
+                      <span className="heara-provider-tag" dir={dir}>
+                        {providerLabelUi(uiLang, prov)}
+                      </span>
+                    )}
+                  </>
+                )}
+              </div>
+
+              {isUnconf ? (
+                <>
+                  <div className="heara-unavail-hint" dir={dir}>
+                    {dict.hearaUnavailableHint}
+                  </div>
+                  {snipText !== "" && (
+                    <div
+                      dir="rtl"
+                      style={{
+                        fontFamily: "var(--font-makor)",
+                        color: "var(--ink-muted)",
+                        fontSize: "0.84rem",
+                        marginTop: "0.15rem",
+                      }}
+                    >
+                      ”{snipText.slice(0, 115)}
+                      {snipText.length > 115 ? "..." : ""}“
+                    </div>
+                  )}
+                </>
+              ) : (
+                <div
+                  dir="rtl"
+                  style={{
+                    fontFamily: "var(--font-makor)",
+                    color: "var(--ink-muted)",
+                    fontSize: "0.86rem",
+                    marginTop: "0.15rem",
+                  }}
+                >
+                  ”{snipText.slice(0, 115)}
+                  {snipText.length > 115 ? "..." : ""}“
+                </div>
+              )}
+
+              {c.attribution_note_he !== undefined &&
+                c.attribution_note_he !== "" && (
+                  <div
+                    style={{
+                      color: "var(--brand-navy)",
+                      fontSize: "0.8rem",
+                      marginTop: "0.25rem",
+                    }}
+                  >
+                    <span dir={dir} style={{ fontWeight: 700 }}>
+                      {dict.identifiedSourcePrefix}
+                    </span>{" "}
+                    <bdi dir="rtl">{c.attribution_note_he}</bdi>
+                  </div>
+                )}
+
+              {c.diyuk_check?.has_verbal_diyuk === true && (
+                <div
+                  dir={dir}
+                  style={{
+                    marginTop: "0.25rem",
+                    display: "flex",
+                    gap: "0.35rem",
+                    flexWrap: "wrap",
+                    alignItems: "center",
+                  }}
+                >
+                  <span
+                    className={`diyuk-badge${c.diyuk_check.diyuk_phrase_in_sefaria === true ? " is-verified" : ""}`}
+                    dir="rtl"
+                  >
+                    {c.diyuk_check.diyuk_phrase_in_sefaria === true
+                      ? "✓ "
+                      : "⚠ "}
+                    {dict.verbalDiyukBadge(
+                      c.diyuk_check.diyuk_phrase_he ?? "",
+                    )}
+                  </span>
+                </div>
+              )}
+
+              {((c.cited_via?.length ?? 0) > 0 ||
+                (c.chain_children?.length ?? 0) > 0) && (
+                <ChainChips
+                  citation={c}
+                  uiLang={uiLang}
+                  interactive={false}
+                />
+              )}
+
+              {c.diyuk_check?.girsa_variant_note_he !== undefined &&
+                c.diyuk_check.girsa_variant_note_he !== "" && (
+                  <div
+                    style={{
+                      color: "var(--brand-gold)",
+                      fontSize: "0.8rem",
+                      marginTop: "0.25rem",
+                    }}
+                  >
+                    <span dir={dir} style={{ fontWeight: 700 }}>
+                      {dict.girsaNotePrefix}
+                    </span>{" "}
+                    <bdi dir="rtl">
+                      {c.diyuk_check.girsa_variant_note_he}
+                    </bdi>
+                  </div>
+                )}
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  );
+});
+
+interface IyunimSectionProps {
+  readonly tier1Pars: readonly Parallel[];
+  readonly triad: LineageTriadItem | undefined;
+  readonly tocById: Readonly<Record<string, TocEntry>>;
+  readonly uiLang: UiLang;
+  readonly actions: Partial<AppBridgeActions>;
+}
+
+const IyunimSection = memo(function IyunimSection({
+  tier1Pars,
+  triad,
+  tocById,
+  uiLang,
+  actions,
+}: IyunimSectionProps): ReactNode {
+  const iyunStreamFilter = useAppSelector((s) => s.iyunStreamFilter);
+  const iyunCourtFilter = useAppSelector((s) => s.iyunCourtFilter);
+
+  if (tier1Pars.length === 0) return null;
+
+  const dict = getUiStrings(uiLang);
+  const dir = getUiDir(uiLang);
+  const relMap = REL_LABELS[uiLang];
+  const triadArrow = uiLang === "en" ? "→" : "←";
+
+  const tier1Streams: [string, string][] = [];
+  const seenStreams = new Set<string>();
+  const tier1Courts: [string, string][] = [];
+  const seenCourts = new Set<string>();
+  for (const p of tier1Pars) {
+    const sk = p.target_work.intellectual_stream;
+    if (sk !== undefined && sk !== "" && !seenStreams.has(sk)) {
+      seenStreams.add(sk);
+      tier1Streams.push([sk, streamLabelUi(uiLang, p.target_work)]);
+    }
+    const ck = p.target_work.court_id;
+    if (ck !== undefined && ck !== "" && !seenCourts.has(ck)) {
+      seenCourts.add(ck);
+      tier1Courts.push([ck, courtLabelUi(uiLang, ck)]);
+    }
+  }
+  const activeStreamFilter =
+    iyunStreamFilter === "all" || seenStreams.has(iyunStreamFilter)
+      ? iyunStreamFilter
+      : "all";
+  const activeCourtFilter =
+    iyunCourtFilter === "all" || seenCourts.has(iyunCourtFilter)
+      ? iyunCourtFilter
+      : "all";
+
+  return (
+    <section className="iyunim-box" aria-label={dict.iyunimHeading}>
+      <div className="iyunim-box-header" dir={dir}>
+        <span>{dict.iyunimHeading}</span>
+
+        {tier1Streams.length >= 2 && (
+          <div className="iyun-stream-filters no-print" dir={dir}>
+            <button
+              type="button"
+              className={`iyun-filter-btn${activeStreamFilter === "all" ? " active" : ""}`}
+              data-iyun-stream="all"
+              aria-pressed={activeStreamFilter === "all"}
+              dir={dir}
+              onClick={() => actions.setIyunStreamFilter?.("all")}
+            >
+              {dict.iyunFilterAll} ({tier1Pars.length})
+            </button>
+            {tier1Streams.map(([sk, slbl]) => (
+              <button
+                key={sk}
+                type="button"
+                className={`iyun-filter-btn stream-${sk}${activeStreamFilter === sk ? " active" : ""}`}
+                data-iyun-stream={sk}
+                aria-pressed={activeStreamFilter === sk}
+                dir={dir}
+                onClick={() => actions.setIyunStreamFilter?.(sk)}
+              >
+                {slbl}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {tier1Courts.length >= 2 && (
+          <div className="iyun-court-filters no-print" dir={dir}>
+            <button
+              type="button"
+              className={`iyun-filter-btn iyun-court-btn${activeCourtFilter === "all" ? " active" : ""}`}
+              data-iyun-court="all"
+              aria-pressed={activeCourtFilter === "all"}
+              dir={dir}
+              onClick={() => actions.setIyunCourtFilter?.("all")}
+            >
+              {dict.iyunCourtAll}
+            </button>
+            {tier1Courts.map(([ck, clbl]) => (
+              <button
+                key={ck}
+                type="button"
+                className={`iyun-filter-btn iyun-court-btn${activeCourtFilter === ck ? " active" : ""}`}
+                data-iyun-court={ck}
+                aria-pressed={activeCourtFilter === ck}
+                dir={dir}
+                onClick={() => actions.setIyunCourtFilter?.(ck)}
+              >
+                {clbl}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {triad !== undefined && (
+        <div className="triad-diagram" dir={dir}>
+          <div className="triad-diagram-title" dir={dir}>
+            {dict.lineageTriadHeading}
+          </div>
+          <div className="triad-flow" dir={dir}>
+            <div className="triad-tier-box" dir={dir}>
+              <div style={{ fontSize: "0.72rem", color: "var(--ink-muted)" }}>
+                {dict.triadRootLabel}
+              </div>
+              <strong dir="rtl">
+                {(triad.root_nodes ?? [])
+                  .slice(0, 2)
+                  .map((n) => seferTitleUi(n.target_sefer_he ?? ""))
+                  .join(" · ")}
+              </strong>
+            </div>
+            <span className="triad-arrow">{triadArrow}</span>
+            <div
+              className={`triad-tier-box${
+                (triad.avnei_nezer_nodes?.length ?? 0) > 0 &&
+                (triad.avnei_nezer_nodes ?? []).every(
+                  (n) => n.source_text_available === false,
+                )
+                  ? " is-unavailable"
+                  : ""
+              }`}
+              dir={dir}
+            >
+              <div style={{ fontSize: "0.72rem", color: "var(--ink-muted)" }}>
+                {dict.triadAvneiNezerLabel}
+              </div>
+              <strong dir="rtl">
+                {(triad.avnei_nezer_nodes ?? [])
+                  .slice(0, 2)
+                  .map(
+                    (n) =>
+                      `${n.source_text_available === false ? "○ " : ""}${formatRefUi(n.sefaria_ref, n.display_ref_he)}`,
+                  )
+                  .join(" · ")}
+              </strong>
+            </div>
+            <span className="triad-arrow">{triadArrow}</span>
+            <div className="triad-tier-box is-target" dir={dir}>
+              <div style={{ fontSize: "0.72rem", color: "var(--ink-muted)" }}>
+                {dict.triadTargetLabel}
+              </div>
+              <strong dir="rtl">{triad.title_he}</strong>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {tier1Pars.map((p) => {
+        const streamKey =
+          p.target_work.intellectual_stream ?? "kabbalah_rishonim";
+        const streamLbl = streamLabelUi(uiLang, p.target_work);
+        const courtId = p.target_work.court_id ?? "";
+        const isOral = p.target_work.reliability === "oral_tradition";
+        const pRefUi = formatRefUi(p.sefaria_ref, p.display_ref_he);
+        const authorUi = authorNameUi(
+          uiLang,
+          p.target_work.author_he ?? "",
+        );
+        const seferUi = seferTitleUi(p.target_work.sefer_he);
+        const extHref = safeHttpUrl(p.sefaria_url ?? p.source_url);
+        const openLbl =
+          p.source_provider !== undefined &&
+          p.source_provider !== "" &&
+          p.source_provider !== "sefaria"
+            ? dict.openExternalSource
+            : dict.openSeferInSefaria(seferUi);
+        const targetMid =
+          p.target_maamar_id !== undefined &&
+          p.target_maamar_id !== "" &&
+          tocById[p.target_maamar_id] !== undefined
+            ? p.target_maamar_id
+            : null;
+        const internalHref =
+          targetMid !== null
+            ? actions.buildMaamarUrl?.(targetMid) ?? `/maamar/${targetMid}`
+            : "";
+        const auditId = p.verification?.audit_id ?? "";
+        const auditHref = actions.buildAuditUrl?.(auditId) ?? "#";
+        const hiddenByFilter =
+          (activeStreamFilter !== "all" && streamKey !== activeStreamFilter) ||
+          (activeCourtFilter !== "all" && courtId !== activeCourtFilter);
+        const relType = p.relationship_type ?? "";
+        const relLabel = relMap[relType] ?? relType;
+        const blindTotal = p.verification?.blind_scores?.total ?? 0;
+
+        return (
+          <div
+            key={p.parallel_id}
+            className={`iyun-card${hiddenByFilter ? " hidden" : ""}`}
+            data-stream={streamKey}
+            data-court={courtId !== "" ? courtId : undefined}
+          >
+            <div className="iyun-meta-row" dir={dir}>
+              <div dir={dir}>
+                <strong
+                  dir="rtl"
+                  style={{ fontFamily: "var(--font-makor)", fontSize: "1.08rem" }}
+                >
+                  {pRefUi}
+                </strong>
+                <span
+                  dir={dir}
+                  style={{
+                    color: "var(--ink-muted)",
+                    fontSize: "0.82rem",
+                    marginInlineStart: "0.4rem",
+                  }}
+                >
+                  ({authorUi})
+                </span>
+              </div>
+
+              <div
+                dir={dir}
+                style={{
+                  display: "flex",
+                  gap: "0.4rem",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                }}
+              >
+                <span className={`stream-pill stream-${streamKey}`} dir={dir}>
+                  {streamLbl}
+                </span>
+                {courtId !== "" && (
+                  <span className="court-pill" dir={dir}>
+                    {courtLabelUi(uiLang, courtId)}
+                  </span>
+                )}
+                {isOral && (
+                  <span className="oral-tradition-badge" dir={dir}>
+                    {dict.oralTraditionBadge}
+                  </span>
+                )}
+                <span className="seg-role-tag" dir={dir}>
+                  {relLabel}
+                </span>
+                {p.explicit_author_self_ref === true && (
+                  <span className="self-ref-badge" dir={dir}>
+                    {dict.explicitSelfRefBadge}
+                    {p.self_ref_cue_he !== undefined &&
+                    p.self_ref_cue_he !== ""
+                      ? ` · “${p.self_ref_cue_he}”`
+                      : ""}
+                  </span>
+                )}
+              </div>
+            </div>
+
+            {(p.shared_anchors?.length ?? 0) > 0 && (
+              <div className="citation-chain-bar" dir={dir}>
+                <span className="chain-role-lbl">
+                  {dict.sharedAnchorsPrefix}
+                </span>
+                {(p.shared_anchors ?? []).map((sa) => (
+                  <span key={sa} className="chain-chip" dir="ltr">
+                    {sa}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {p.guiding_question_he !== undefined &&
+              p.guiding_question_he !== "" &&
+              (uiLang === "en" ? (
+                <div className="iyun-question">
+                  <div className="card-label-head" dir="ltr">
+                    {dict.guidingQuestionPrefix}
+                  </div>
+                  <div dir="rtl">{p.guiding_question_he}</div>
+                </div>
+              ) : (
+                <div className="iyun-question" dir="rtl">
+                  {dict.guidingQuestionPrefix} {p.guiding_question_he}
+                </div>
+              ))}
+
+            <blockquote className="iyun-quote" dir="rtl">
+              ”{p.target_excerpt_he ?? ""}“
+            </blockquote>
+
+            <SourceLicenseBar item={p} uiLang={uiLang} compact />
+
+            <p className="iyun-body" dir="rtl">
+              <strong className="biur-dh-bold">
+                {p.dibur_hamatchil_he ?? ""} —{" "}
+              </strong>
+              {p.footnote_he ?? ""}
+            </p>
+
+            <div className="iyun-actions no-print" dir={dir}>
+              {internalHref !== "" && targetMid !== null && (
+                <a
+                  className="kinyan-reveal-btn"
+                  style={{
+                    padding: "0.2rem 0.6rem",
+                    fontSize: "0.74rem",
+                    textDecoration: "none",
+                  }}
+                  dir={dir}
+                  href={internalHref}
+                  data-nav-mid={targetMid}
+                >
+                  {dict.openInternalMaamar}
+                </a>
+              )}
+              {extHref !== "" && (
+                <>
+                  <a
+                    className="ext-link"
+                    dir={dir}
+                    href={extHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {openLbl}
+                  </a>
+                  <span>·</span>
+                </>
+              )}
+              <a
+                className="subtle-btn"
+                dir={dir}
+                style={{ fontSize: "0.72rem", padding: "0.18rem 0.5rem" }}
+                href={auditHref}
+                data-par-audit={auditId}
+              >
+                {dict.blindReportBtn(blindTotal)}
+              </a>
+              <button
+                type="button"
+                className="subtle-btn"
+                dir={dir}
+                style={{ fontSize: "0.72rem", padding: "0.18rem 0.5rem" }}
+                data-report-parallel={p.parallel_id}
+                onClick={() =>
+                  actions.reportMistakeFromParallel?.(p.parallel_id)
+                }
+              >
+                {dict.reportMistakeItemBtn}
+              </button>
+            </div>
+          </div>
+        );
+      })}
+    </section>
+  );
+});
+
+interface RelatedThemesSectionProps {
+  readonly memberThemes: readonly {
+    readonly fullT: ThemeItem;
+    readonly distinctive_contribution_he: string;
+  }[];
+  readonly uiLang: UiLang;
+  readonly actions: Partial<AppBridgeActions>;
+}
+
+const RelatedThemesSection = memo(function RelatedThemesSection({
+  memberThemes,
+  uiLang,
+  actions,
+}: RelatedThemesSectionProps): ReactNode {
+  if (memberThemes.length === 0) return null;
+  const dict = getUiStrings(uiLang);
+  const dir = getUiDir(uiLang);
+
+  return (
+    <div style={{ marginTop: "1.75rem" }}>
+      <div className="sefer-divider-heading" dir={dir}>
+        {dict.relatedThemesHeading}
+      </div>
+      <div className="locus-chips">
+        {memberThemes.map(({ fullT, distinctive_contribution_he }) => (
+          <a
+            key={fullT.theme_id}
+            className="locus-chip"
+            dir="rtl"
+            href={
+              actions.buildThemesUrl?.(fullT.theme_id) ??
+              `/themes/${fullT.theme_id}`
+            }
+            data-open-theme={fullT.theme_id}
+          >
+            <strong>✨ {fullT.title_he}</strong>
+            <div
+              style={{
+                color: "var(--ink-muted)",
+                fontSize: "0.76rem",
+                marginTop: "0.15rem",
+              }}
+            >
+              {distinctive_contribution_he}
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+});
+
+interface MaamarFooterNavProps {
+  readonly prevM: TocEntry | undefined;
+  readonly nextM: TocEntry | undefined;
+  readonly uiLang: UiLang;
+  readonly actions: Partial<AppBridgeActions>;
+}
+
+const MaamarFooterNav = memo(function MaamarFooterNav({
+  prevM,
+  nextM,
+  uiLang,
+  actions,
+}: MaamarFooterNavProps): ReactNode {
+  const dict = getUiStrings(uiLang);
+  const dir = getUiDir(uiLang);
+
+  return (
+    <footer className="maamar-footer-nav no-print" dir={dir}>
+      <div>
+        {prevM !== undefined && (
+          <a
+            className="subtle-btn"
+            dir={dir}
+            href={
+              actions.buildMaamarUrl?.(prevM.maamar_id) ??
+              `/maamar/${prevM.maamar_id}`
+            }
+            rel="prev"
+            data-nav-mid={prevM.maamar_id}
+            onPointerEnter={() => actions.prefetchMaamar?.(prevM.maamar_id)}
+            onFocus={() => actions.prefetchMaamar?.(prevM.maamar_id)}
+          >
+            <span dir={dir}>{dict.prevMaamarPrefix}</span>{" "}
+            <bdi dir="rtl">{prevM.header_he.slice(0, 38)}</bdi>
+          </a>
+        )}
+      </div>
+      <div>
+        {nextM !== undefined && (
+          <a
+            className="subtle-btn"
+            dir={dir}
+            href={
+              actions.buildMaamarUrl?.(nextM.maamar_id) ??
+              `/maamar/${nextM.maamar_id}`
+            }
+            rel="next"
+            data-nav-mid={nextM.maamar_id}
+            onPointerEnter={() => actions.prefetchMaamar?.(nextM.maamar_id)}
+            onFocus={() => actions.prefetchMaamar?.(nextM.maamar_id)}
+          >
+            <span dir={dir}>{dict.nextMaamarPrefix}</span>{" "}
+            <bdi dir="rtl">{nextM.header_he.slice(0, 38)}</bdi>
+            {uiLang === "en" ? " →" : " ←"}
+          </a>
+        )}
+      </div>
+    </footer>
+  );
+});
+
+export const SeferReader = memo(function SeferReader(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
   const studyMode = useAppSelector((s) => s.studyMode);
   const showNikud = useAppSelector((s) => s.showNikud);
@@ -101,10 +940,12 @@ export function SeferReader({
   const tocAxis = useAppSelector((s) => s.tocAxis);
   const tocQuery = useAppSelector((s) => s.tocQuery);
   const tocById = useAppSelector((s) => s.tocById);
+  const tocIndexById = useAppSelector((s) => s.tocIndexById);
   const flatTocList = useAppSelector((s) => s.flatTocList);
-  const themes = useAppSelector((s) => s.themes);
-  const graph = useAppSelector((s) => s.graph);
-  const maamarCache = useAppSelector((s) => s.maamarCache);
+  const themesById = useAppSelector((s) => s.themesById);
+  const triadsByMaamarId = useAppSelector((s) => s.triadsByMaamarId);
+  const loadingMaamarHeaderHe = useAppSelector((s) => s.loadingMaamarHeaderHe);
+  const corpusError = useAppSelector((s) => s.corpusError);
 
   const currentMaamar = useAppSelector((s) => s.currentMaamar);
   const currentSegIndex = useAppSelector((s) => s.currentSegIndex);
@@ -113,11 +954,10 @@ export function SeferReader({
   const kinyanRevealed = useAppSelector((s) => s.kinyanRevealed);
   const openNoteSegs = useAppSelector((s) => s.openNoteSegs);
   const returnTrail = useAppSelector((s) => s.returnTrail);
-  const iyunStreamFilter = useAppSelector((s) => s.iyunStreamFilter);
-  const iyunCourtFilter = useAppSelector((s) => s.iyunCourtFilter);
   const studyRevision = useAppSelector((s) => s.studyRevision);
   const mistakeRevision = useAppSelector((s) => s.mistakeRevision);
 
+  const deferredTocQuery = useDeferredValue(tocQuery);
   const actions = getAppBridgeActions();
   const dict = getUiStrings(uiLang);
   const dir = getUiDir(uiLang);
@@ -190,6 +1030,55 @@ export function SeferReader({
   const emptySelfRefs = useMemo<readonly SelfRef[]>(() => [], []);
   const emptyTier2 = useMemo<readonly Parallel[]>(() => [], []);
 
+  const currentMaamarId = currentMaamar?.maamar_id ?? null;
+
+  // Compute per-maamar study & mistake lookups once per revision instead of scanning localStorage per segment
+  const { bookmarkedSegs, notesBySeg, highlightsBySeg } = useMemo(() => {
+    const bmSet = new Set<number>();
+    const notesMap: Record<number, SegmentNote> = {};
+    const hlMap: Record<number, readonly Highlight[]> = {};
+    if (currentMaamarId !== null && studyRevision >= 0) {
+      for (const b of getBookmarks()) {
+        if (b.maamarId === currentMaamarId && (b.subIndex ?? null) === null) {
+          bmSet.add(b.segIndex);
+        }
+      }
+      const prefix = `${currentMaamarId}:`;
+      for (const [k, noteObj] of Object.entries(getAllNotes())) {
+        if (k.startsWith(prefix)) {
+          const segNum = Number(k.slice(prefix.length));
+          if (Number.isFinite(segNum)) notesMap[segNum] = noteObj;
+        }
+      }
+      for (const [k, hlList] of Object.entries(getAllHighlights())) {
+        if (k.startsWith(prefix) && hlList.length > 0) {
+          const segNum = Number(k.slice(prefix.length));
+          if (Number.isFinite(segNum)) hlMap[segNum] = hlList;
+        }
+      }
+    }
+    return {
+      bookmarkedSegs: bmSet,
+      notesBySeg: notesMap,
+      highlightsBySeg: hlMap,
+    };
+  }, [currentMaamarId, studyRevision]);
+
+  const mistakeCountsBySeg = useMemo(() => {
+    const counts = new Map<number, number>();
+    if (currentMaamarId !== null && mistakeRevision >= 0) {
+      for (const mk of getMistakes()) {
+        if (mk.location.maamarId === currentMaamarId && mk.location.segIndex !== null) {
+          counts.set(
+            mk.location.segIndex,
+            (counts.get(mk.location.segIndex) ?? 0) + 1,
+          );
+        }
+      }
+    }
+    return counts;
+  }, [currentMaamarId, mistakeRevision]);
+
   const buildCitHref = useCallback(
     (c: NumberedCitation, anchorIdx = 0): string => {
       if (currentMaamar === null) return "#";
@@ -204,7 +1093,7 @@ export function SeferReader({
         }) ?? "#"
       );
     },
-    // `tocAxis`, `tocQuery`, `studyMode`, `revealedKey` read indirectly inside `buildMaamarUrl`
+    // `tocAxis`, `deferredTocQuery`, `studyMode` are read via `buildMaamarUrl`
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [
       actions,
@@ -212,7 +1101,7 @@ export function SeferReader({
       showPunct,
       studyMode,
       tocAxis,
-      tocQuery,
+      deferredTocQuery,
       highlightedKushyaId,
       revealedKey,
     ],
@@ -241,7 +1130,8 @@ export function SeferReader({
       }
     }
     return map;
-  }, [actions, currentMaamar, highlightedKushyaId, revealedKey]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [actions, currentMaamar, studyMode, tocAxis, deferredTocQuery, highlightedKushyaId, revealedKey]);
 
   const getSubCitHref = useCallback(
     (subIndex: number) => subCitHrefMap.get(subIndex) ?? buildCitHref,
@@ -261,7 +1151,7 @@ export function SeferReader({
       );
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [actions, currentMaamar, studyMode, tocAxis, tocQuery, highlightedKushyaId, revealedKey],
+    [actions, currentMaamar, studyMode, tocAxis, deferredTocQuery, highlightedKushyaId, revealedKey],
   );
 
   const buildParallelHref = useCallback(
@@ -276,7 +1166,8 @@ export function SeferReader({
         }) ?? "#"
       );
     },
-    [actions, currentMaamar, highlightedKushyaId, revealedKey],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [actions, currentMaamar, studyMode, tocAxis, deferredTocQuery, highlightedKushyaId, revealedKey],
   );
 
   const clearPreviewTimer = useCallback((): void => {
@@ -391,7 +1282,7 @@ export function SeferReader({
               : null;
           const targetToc = targetMid !== null ? tocById[targetMid] : undefined;
           const cachedTarget =
-            targetMid !== null ? maamarCache[targetMid] : undefined;
+            targetMid !== null ? getAppBridgeSnapshot().maamarCache[targetMid] : undefined;
           const popTitle =
             targetToc?.header_he ?? sr.display_ref_he ?? sr.target_unit_ref ?? "";
           const rawEx =
@@ -433,7 +1324,6 @@ export function SeferReader({
       clearPreviewTimer,
       currentMaamar,
       hidePreview,
-      maamarCache,
       setCitationHover,
       tocById,
       uiLang,
@@ -677,7 +1567,6 @@ export function SeferReader({
     }
 
     const m = currentMaamar;
-    const relMap = REL_LABELS[uiLang];
     const tocEntry = tocById[m.maamar_id];
 
     const kushyos = m.mavo?.kushyos ?? [];
@@ -690,59 +1579,20 @@ export function SeferReader({
     const isKinyan = studyMode === "kinyan";
     const mavoVeiled = isKinyan && !kinyanRevealed.has("mavo");
 
-    const openingAnchor = m.mavo?.opening_anchor;
-    const openingRefUi =
-      openingAnchor !== undefined
-        ? formatRefUi(openingAnchor.sefaria_ref, openingAnchor.display_ref_he)
-        : "";
-    const openingUrl = safeHttpUrl(openingAnchor?.sefaria_url);
-    const bridge = m.mavo?.core_yesod?.halacha_to_chassidus_bridge ?? null;
-
-    // Collect distinct Iyunim streams & courts
-    const tier1Streams: [string, string][] = [];
-    const seenStreams = new Set<string>();
-    const tier1Courts: [string, string][] = [];
-    const seenCourts = new Set<string>();
-    for (const p of tier1Pars) {
-      const sk = p.target_work.intellectual_stream;
-      if (sk !== undefined && sk !== "" && !seenStreams.has(sk)) {
-        seenStreams.add(sk);
-        tier1Streams.push([sk, streamLabelUi(uiLang, p.target_work)]);
-      }
-      const ck = p.target_work.court_id;
-      if (ck !== undefined && ck !== "" && !seenCourts.has(ck)) {
-        seenCourts.add(ck);
-        tier1Courts.push([ck, courtLabelUi(uiLang, ck)]);
-      }
-    }
-    const activeStreamFilter =
-      iyunStreamFilter === "all" || seenStreams.has(iyunStreamFilter)
-        ? iyunStreamFilter
-        : "all";
-    const activeCourtFilter =
-      iyunCourtFilter === "all" || seenCourts.has(iyunCourtFilter)
-        ? iyunCourtFilter
-        : "all";
-
-    const triad = (graph?.lineage_triads ?? []).find(
-      (tr) => tr.maamar_id === m.maamar_id,
-    );
-    const triadArrow = uiLang === "en" ? "→" : "←";
-
-    const curIdx = flatTocList.findIndex((x) => x.maamar_id === m.maamar_id);
-    const prevM = curIdx > 0 ? flatTocList[curIdx - 1] : undefined;
+    const triad = triadsByMaamarId[m.maamar_id];
+    const curIdx = tocIndexById[m.maamar_id];
+    const prevM = curIdx !== undefined && curIdx > 0 ? flatTocList[curIdx - 1] : undefined;
     const nextM =
-      curIdx >= 0 && curIdx < flatTocList.length - 1
+      curIdx !== undefined && curIdx + 1 < flatTocList.length
         ? flatTocList[curIdx + 1]
         : undefined;
 
-    const allThemes = themes?.themes ?? [];
     const memberThemes: {
       readonly fullT: ThemeItem;
       readonly distinctive_contribution_he: string;
     }[] = [];
     for (const tm of m.theme_memberships ?? []) {
-      const fullT = allThemes.find((th) => th.theme_id === tm.theme_id);
+      const fullT = themesById[tm.theme_id];
       if (fullT !== undefined) {
         memberThemes.push({
           fullT,
@@ -842,137 +1692,17 @@ export function SeferReader({
           )}
         </header>
 
-        {m.mavo !== undefined && (
-          <section className="mavo-box" aria-label={dict.mavoTitle}>
-            <div className="mavo-box-header" dir={dir}>
-              <span className="mavo-box-title" dir={dir}>
-                {dict.mavoTitle}
-              </span>
-              {openingUrl !== "" && (
-                <a
-                  className="mavo-anchor-btn ext-link"
-                  dir={dir}
-                  href={openingUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {dict.mavoOpeningAnchor(openingRefUi)}
-                </a>
-              )}
-            </div>
-
-            {mavoVeiled ? (
-              <div className="kinyan-veil-box" dir={dir}>
-                <div
-                  dir={dir}
-                  style={{ marginBottom: "0.5rem", fontFamily: "var(--font-biur)" }}
-                >
-                  <strong>{dict.kinyanVeilLead}</strong> {dict.kinyanVeilBody}
-                </div>
-                <button
-                  type="button"
-                  className="kinyan-reveal-btn"
-                  dir={dir}
-                  data-reveal="mavo"
-                  onClick={() => actions.revealKinyanKey?.("mavo")}
-                >
-                  {dict.kinyanRevealMavo}
-                </button>
-              </div>
-            ) : (
-              <>
-                <p className="mavo-summary-text" dir="rtl">
-                  {m.mavo.summary_he}
-                </p>
-                <div className="mahalach-grid">
-                  {kushyos.length > 0 && (
-                    <div className="kushya-rail">
-                      {kushyos.map((k, kIdx) => {
-                        const badgeLbl =
-                          uiLang === "en"
-                            ? `Question ${String(kIdx + 1)}`
-                            : k.label_he;
-                        const jumpLbl = dict.kushyaJumpHint(
-                          intToGematria(k.raised_in_seg),
-                          k.resolved_in_segs.map(intToGematria).join(", "),
-                          k.raised_in_seg,
-                          k.resolved_in_segs.join(", "),
-                        );
-                        const isActiveKushya =
-                          k.kushya_id === highlightedKushyaId;
-                        const targetSeg =
-                          k.resolved_in_segs[0] ?? k.raised_in_seg;
-                        const kushyaHref =
-                          actions.buildReaderRouteUrl?.({
-                            maamarId: m.maamar_id,
-                            seg: isActiveKushya ? currentSegIndex : targetSeg,
-                            sub: isActiveKushya ? currentSubSegIndex : null,
-                            kushya: isActiveKushya ? null : k.kushya_id,
-                            revealed: serializeRevealedSet(kinyanRevealed),
-                          }) ?? "#";
-                        return (
-                          <a
-                            key={k.kushya_id}
-                            className={`kushya-card${isActiveKushya ? " active" : ""}`}
-                            href={kushyaHref}
-                            data-kid={k.kushya_id}
-                            aria-current={isActiveKushya ? "true" : undefined}
-                            title={dict.kushyaCardTitle}
-                          >
-                            <span className="kushya-badge" dir={dir}>
-                              {badgeLbl}
-                            </span>
-                            <span className="kushya-text" dir="rtl">
-                              {k.question_he}
-                            </span>
-                            <span className="kushya-jump-hint" dir={dir}>
-                              {jumpLbl}
-                            </span>
-                          </a>
-                        );
-                      })}
-                    </div>
-                  )}
-
-                  {m.mavo.core_yesod !== undefined && (
-                    <LabeledHebrewCard
-                      cardClass="yesod-card"
-                      labelText={dict.coreYesodLabel}
-                      uiLang={uiLang}
-                    >
-                      {m.mavo.core_yesod.statement_he}
-                    </LabeledHebrewCard>
-                  )}
-
-                  {bridge !== null && (
-                    <LabeledHebrewCard
-                      cardClass="bridge-card"
-                      labelText={dict.halachaBridgeLabel}
-                      uiLang={uiLang}
-                    >
-                      <strong>
-                        {bridge.halachic_topic_he ?? ""} (
-                        {bridge.source_ref_he ?? ""}):
-                      </strong>{" "}
-                      {bridge.conceptual_translation_he ?? ""}
-                    </LabeledHebrewCard>
-                  )}
-
-                  {m.mavo.avodah_takeaway_he !== undefined &&
-                    m.mavo.avodah_takeaway_he !== "" && (
-                      <LabeledHebrewCard
-                        cardClass="avodah-card"
-                        labelText={dict.avodahTakeawayLabel}
-                        uiLang={uiLang}
-                      >
-                        {m.mavo.avodah_takeaway_he}
-                      </LabeledHebrewCard>
-                    )}
-                </div>
-              </>
-            )}
-          </section>
-        )}
+        <MavoSection
+          maamar={m}
+          uiLang={uiLang}
+          isKinyan={isKinyan}
+          mavoVeiled={mavoVeiled}
+          highlightedKushyaId={highlightedKushyaId}
+          currentSegIndex={currentSegIndex}
+          currentSubSegIndex={currentSubSegIndex}
+          revealedKey={revealedKey}
+          actions={actions}
+        />
 
         {isKinyan && (
           <div className="kinyan-toolbar-strip no-print" dir={dir}>
@@ -1022,25 +1752,15 @@ export function SeferReader({
             const opened =
               studyMode === "elucidated" ||
               kinyanRevealed.has(`seg-${String(sIdx)}`);
-            const isBookmarked =
-              !isYearHdr &&
-              studyRevision >= 0 &&
-              isSegmentBookmarked(m.maamar_id, sIdx, null);
-            const segMistakeCount =
-              !isYearHdr && mistakeRevision >= 0
-                ? getSegmentMistakeCount(m.maamar_id, sIdx)
-                : 0;
-            const segNote =
-              !isYearHdr && studyRevision >= 0
-                ? getSegmentNote(m.maamar_id, sIdx)
-                : null;
+            const isBookmarked = !isYearHdr && bookmarkedSegs.has(sIdx);
+            const segMistakeCount = !isYearHdr ? (mistakeCountsBySeg.get(sIdx) ?? 0) : 0;
+            const segNote = !isYearHdr ? (notesBySeg[sIdx] ?? null) : null;
             const isNoteOpen =
               !isYearHdr &&
               openNoteSegs.has(`${m.maamar_id}:${String(sIdx)}`);
-            const segHighlights =
-              !isYearHdr && studyRevision >= 0
-                ? getSegmentHighlights(m.maamar_id, sIdx)
-                : [];
+            const segHighlights = !isYearHdr
+              ? (highlightsBySeg[sIdx] ?? EMPTY_HIGHLIGHTS)
+              : EMPTY_HIGHLIGHTS;
             const segHref =
               actions.buildMaamarUrl?.(m.maamar_id, {
                 seg: sIdx,
@@ -1091,566 +1811,32 @@ export function SeferReader({
           })}
         </div>
 
-        {numberedCits.length > 0 && (
-          <section className="hearot-section" aria-label={dict.hearotHeading}>
-            <div className="sefer-divider-heading" dir={dir}>
-              {dict.hearotHeading}
-            </div>
-            <div className="hearot-two-col">
-              {numberedCits.map((c) => {
-                const isUnconf = isSourceTextUnavailable(c);
-                const refUi = formatRefUi(c.sefaria_ref, c.display_ref_he);
-                const prov = c.source_provider ?? "sefaria";
-                const snipText = (
-                  isUnconf
-                    ? c.source_anchor?.exact_text
-                    : c.canonical_excerpt_he
-                )?.trim() ?? "";
+        <HearotSection
+          numberedCits={numberedCits}
+          uiLang={uiLang}
+          buildCitHref={buildCitHref}
+        />
 
-                return (
-                  <a
-                    key={c.citation_id}
-                    className="heara-item"
-                    href={buildCitHref(c, 0)}
-                    data-cit-id={c.citation_id}
-                  >
-                    <div
-                      dir={dir}
-                      style={{
-                        display: "flex",
-                        alignItems: "baseline",
-                        gap: "0.35rem",
-                        flexWrap: "wrap",
-                      }}
-                    >
-                      <span className="heara-num" dir="ltr">
-                        {c._num}.
-                      </span>
-                      <span className="heara-ref" dir="rtl">
-                        {refUi}
-                      </span>
-                      {isUnconf ? (
-                        <span
-                          className="badge-unconfirmed"
-                          dir={dir}
-                          title={dict.badgeUnconfirmedTitle}
-                        >
-                          {dict.badgeUnconfirmed}
-                        </span>
-                      ) : (
-                        <>
-                          <span
-                            className="badge-verified"
-                            dir="ltr"
-                            title={dict.badgeVerifiedTitle}
-                          >
-                            ✓
-                          </span>
-                          {prov !== "sefaria" && (
-                            <span className="heara-provider-tag" dir={dir}>
-                              {providerLabelUi(uiLang, prov)}
-                            </span>
-                          )}
-                        </>
-                      )}
-                    </div>
+        <IyunimSection
+          tier1Pars={tier1Pars}
+          triad={triad}
+          tocById={tocById}
+          uiLang={uiLang}
+          actions={actions}
+        />
 
-                    {isUnconf ? (
-                      <>
-                        <div className="heara-unavail-hint" dir={dir}>
-                          {dict.hearaUnavailableHint}
-                        </div>
-                        {snipText !== "" && (
-                          <div
-                            dir="rtl"
-                            style={{
-                              fontFamily: "var(--font-makor)",
-                              color: "var(--ink-muted)",
-                              fontSize: "0.84rem",
-                              marginTop: "0.15rem",
-                            }}
-                          >
-                            ”{snipText.slice(0, 115)}
-                            {snipText.length > 115 ? "..." : ""}“
-                          </div>
-                        )}
-                      </>
-                    ) : (
-                      <div
-                        dir="rtl"
-                        style={{
-                          fontFamily: "var(--font-makor)",
-                          color: "var(--ink-muted)",
-                          fontSize: "0.86rem",
-                          marginTop: "0.15rem",
-                        }}
-                      >
-                        ”{snipText.slice(0, 115)}
-                        {snipText.length > 115 ? "..." : ""}“
-                      </div>
-                    )}
+        <RelatedThemesSection
+          memberThemes={memberThemes}
+          uiLang={uiLang}
+          actions={actions}
+        />
 
-                    {c.attribution_note_he !== undefined &&
-                      c.attribution_note_he !== "" && (
-                        <div
-                          style={{
-                            color: "var(--brand-navy)",
-                            fontSize: "0.8rem",
-                            marginTop: "0.25rem",
-                          }}
-                        >
-                          <span dir={dir} style={{ fontWeight: 700 }}>
-                            {dict.identifiedSourcePrefix}
-                          </span>{" "}
-                          <bdi dir="rtl">{c.attribution_note_he}</bdi>
-                        </div>
-                      )}
-
-                    {c.diyuk_check?.has_verbal_diyuk === true && (
-                      <div
-                        dir={dir}
-                        style={{
-                          marginTop: "0.25rem",
-                          display: "flex",
-                          gap: "0.35rem",
-                          flexWrap: "wrap",
-                          alignItems: "center",
-                        }}
-                      >
-                        <span
-                          className={`diyuk-badge${c.diyuk_check.diyuk_phrase_in_sefaria === true ? " is-verified" : ""}`}
-                          dir="rtl"
-                        >
-                          {c.diyuk_check.diyuk_phrase_in_sefaria === true
-                            ? "✓ "
-                            : "⚠ "}
-                          {dict.verbalDiyukBadge(
-                            c.diyuk_check.diyuk_phrase_he ?? "",
-                          )}
-                        </span>
-                      </div>
-                    )}
-
-                    {((c.cited_via?.length ?? 0) > 0 ||
-                      (c.chain_children?.length ?? 0) > 0) && (
-                      <ChainChips
-                        citation={c}
-                        uiLang={uiLang}
-                        interactive={false}
-                      />
-                    )}
-
-                    {c.diyuk_check?.girsa_variant_note_he !== undefined &&
-                      c.diyuk_check.girsa_variant_note_he !== "" && (
-                        <div
-                          style={{
-                            color: "var(--brand-gold)",
-                            fontSize: "0.8rem",
-                            marginTop: "0.25rem",
-                          }}
-                        >
-                          <span dir={dir} style={{ fontWeight: 700 }}>
-                            {dict.girsaNotePrefix}
-                          </span>{" "}
-                          <bdi dir="rtl">
-                            {c.diyuk_check.girsa_variant_note_he}
-                          </bdi>
-                        </div>
-                      )}
-                  </a>
-                );
-              })}
-            </div>
-          </section>
-        )}
-
-        {tier1Pars.length > 0 && (
-          <section className="iyunim-box" aria-label={dict.iyunimHeading}>
-            <div className="iyunim-box-header" dir={dir}>
-              <span>{dict.iyunimHeading}</span>
-
-              {tier1Streams.length >= 2 && (
-                <div className="iyun-stream-filters no-print" dir={dir}>
-                  <button
-                    type="button"
-                    className={`iyun-filter-btn${activeStreamFilter === "all" ? " active" : ""}`}
-                    data-iyun-stream="all"
-                    aria-pressed={activeStreamFilter === "all"}
-                    dir={dir}
-                    onClick={() => actions.setIyunStreamFilter?.("all")}
-                  >
-                    {dict.iyunFilterAll} ({tier1Pars.length})
-                  </button>
-                  {tier1Streams.map(([sk, slbl]) => (
-                    <button
-                      key={sk}
-                      type="button"
-                      className={`iyun-filter-btn stream-${sk}${activeStreamFilter === sk ? " active" : ""}`}
-                      data-iyun-stream={sk}
-                      aria-pressed={activeStreamFilter === sk}
-                      dir={dir}
-                      onClick={() => actions.setIyunStreamFilter?.(sk)}
-                    >
-                      {slbl}
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              {tier1Courts.length >= 2 && (
-                <div className="iyun-court-filters no-print" dir={dir}>
-                  <button
-                    type="button"
-                    className={`iyun-filter-btn iyun-court-btn${activeCourtFilter === "all" ? " active" : ""}`}
-                    data-iyun-court="all"
-                    aria-pressed={activeCourtFilter === "all"}
-                    dir={dir}
-                    onClick={() => actions.setIyunCourtFilter?.("all")}
-                  >
-                    {dict.iyunCourtAll}
-                  </button>
-                  {tier1Courts.map(([ck, clbl]) => (
-                    <button
-                      key={ck}
-                      type="button"
-                      className={`iyun-filter-btn iyun-court-btn${activeCourtFilter === ck ? " active" : ""}`}
-                      data-iyun-court={ck}
-                      aria-pressed={activeCourtFilter === ck}
-                      dir={dir}
-                      onClick={() => actions.setIyunCourtFilter?.(ck)}
-                    >
-                      {clbl}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {triad !== undefined && (
-              <div className="triad-diagram" dir={dir}>
-                <div className="triad-diagram-title" dir={dir}>
-                  {dict.lineageTriadHeading}
-                </div>
-                <div className="triad-flow" dir={dir}>
-                  <div className="triad-tier-box" dir={dir}>
-                    <div style={{ fontSize: "0.72rem", color: "var(--ink-muted)" }}>
-                      {dict.triadRootLabel}
-                    </div>
-                    <strong dir="rtl">
-                      {(triad.root_nodes ?? [])
-                        .slice(0, 2)
-                        .map((n) => seferTitleUi(n.target_sefer_he ?? ""))
-                        .join(" · ")}
-                    </strong>
-                  </div>
-                  <span className="triad-arrow">{triadArrow}</span>
-                  <div
-                    className={`triad-tier-box${
-                      (triad.avnei_nezer_nodes?.length ?? 0) > 0 &&
-                      (triad.avnei_nezer_nodes ?? []).every(
-                        (n) => n.source_text_available === false,
-                      )
-                        ? " is-unavailable"
-                        : ""
-                    }`}
-                    dir={dir}
-                  >
-                    <div style={{ fontSize: "0.72rem", color: "var(--ink-muted)" }}>
-                      {dict.triadAvneiNezerLabel}
-                    </div>
-                    <strong dir="rtl">
-                      {(triad.avnei_nezer_nodes ?? [])
-                        .slice(0, 2)
-                        .map(
-                          (n) =>
-                            `${n.source_text_available === false ? "○ " : ""}${formatRefUi(n.sefaria_ref, n.display_ref_he)}`,
-                        )
-                        .join(" · ")}
-                    </strong>
-                  </div>
-                  <span className="triad-arrow">{triadArrow}</span>
-                  <div className="triad-tier-box is-target" dir={dir}>
-                    <div style={{ fontSize: "0.72rem", color: "var(--ink-muted)" }}>
-                      {dict.triadTargetLabel}
-                    </div>
-                    <strong dir="rtl">{triad.title_he}</strong>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {tier1Pars.map((p) => {
-              const streamKey =
-                p.target_work.intellectual_stream ?? "kabbalah_rishonim";
-              const streamLbl = streamLabelUi(uiLang, p.target_work);
-              const courtId = p.target_work.court_id ?? "";
-              const isOral = p.target_work.reliability === "oral_tradition";
-              const pRefUi = formatRefUi(p.sefaria_ref, p.display_ref_he);
-              const authorUi = authorNameUi(
-                uiLang,
-                p.target_work.author_he ?? "",
-              );
-              const seferUi = seferTitleUi(p.target_work.sefer_he);
-              const extHref = safeHttpUrl(p.sefaria_url ?? p.source_url);
-              const openLbl =
-                p.source_provider !== undefined &&
-                p.source_provider !== "" &&
-                p.source_provider !== "sefaria"
-                  ? dict.openExternalSource
-                  : dict.openSeferInSefaria(seferUi);
-              const targetMid =
-                p.target_maamar_id !== undefined &&
-                p.target_maamar_id !== "" &&
-                tocById[p.target_maamar_id] !== undefined
-                  ? p.target_maamar_id
-                  : null;
-              const internalHref =
-                targetMid !== null
-                  ? actions.buildMaamarUrl?.(targetMid) ?? `/maamar/${targetMid}`
-                  : "";
-              const auditId = p.verification?.audit_id ?? "";
-              const auditHref = actions.buildAuditUrl?.(auditId) ?? "#";
-              const hiddenByFilter =
-                (activeStreamFilter !== "all" &&
-                  streamKey !== activeStreamFilter) ||
-                (activeCourtFilter !== "all" && courtId !== activeCourtFilter);
-              const relType = p.relationship_type ?? "";
-              const relLabel = relMap[relType] ?? relType;
-              const blindTotal = p.verification?.blind_scores?.total ?? 0;
-
-              return (
-                <div
-                  key={p.parallel_id}
-                  className={`iyun-card${hiddenByFilter ? " hidden" : ""}`}
-                  data-stream={streamKey}
-                  data-court={courtId !== "" ? courtId : undefined}
-                >
-                  <div className="iyun-meta-row" dir={dir}>
-                    <div dir={dir}>
-                      <strong
-                        dir="rtl"
-                        style={{ fontFamily: "var(--font-makor)", fontSize: "1.08rem" }}
-                      >
-                        {pRefUi}
-                      </strong>
-                      <span
-                        dir={dir}
-                        style={{
-                          color: "var(--ink-muted)",
-                          fontSize: "0.82rem",
-                          marginInlineStart: "0.4rem",
-                        }}
-                      >
-                        ({authorUi})
-                      </span>
-                    </div>
-
-                    <div
-                      dir={dir}
-                      style={{
-                        display: "flex",
-                        gap: "0.4rem",
-                        alignItems: "center",
-                        flexWrap: "wrap",
-                      }}
-                    >
-                      <span className={`stream-pill stream-${streamKey}`} dir={dir}>
-                        {streamLbl}
-                      </span>
-                      {courtId !== "" && (
-                        <span className="court-pill" dir={dir}>
-                          {courtLabelUi(uiLang, courtId)}
-                        </span>
-                      )}
-                      {isOral && (
-                        <span className="oral-tradition-badge" dir={dir}>
-                          {dict.oralTraditionBadge}
-                        </span>
-                      )}
-                      <span className="seg-role-tag" dir={dir}>
-                        {relLabel}
-                      </span>
-                      {p.explicit_author_self_ref === true && (
-                        <span className="self-ref-badge" dir={dir}>
-                          {dict.explicitSelfRefBadge}
-                          {p.self_ref_cue_he !== undefined &&
-                          p.self_ref_cue_he !== ""
-                            ? ` · “${p.self_ref_cue_he}”`
-                            : ""}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  {(p.shared_anchors?.length ?? 0) > 0 && (
-                    <div className="citation-chain-bar" dir={dir}>
-                      <span className="chain-role-lbl">
-                        {dict.sharedAnchorsPrefix}
-                      </span>
-                      {(p.shared_anchors ?? []).map((sa) => (
-                        <span key={sa} className="chain-chip" dir="ltr">
-                          {sa}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-
-                  {p.guiding_question_he !== undefined &&
-                    p.guiding_question_he !== "" &&
-                    (uiLang === "en" ? (
-                      <div className="iyun-question">
-                        <div className="card-label-head" dir="ltr">
-                          {dict.guidingQuestionPrefix}
-                        </div>
-                        <div dir="rtl">{p.guiding_question_he}</div>
-                      </div>
-                    ) : (
-                      <div className="iyun-question" dir="rtl">
-                        {dict.guidingQuestionPrefix} {p.guiding_question_he}
-                      </div>
-                    ))}
-
-                  <blockquote className="iyun-quote" dir="rtl">
-                    ”{p.target_excerpt_he ?? ""}“
-                  </blockquote>
-
-                  <SourceLicenseBar item={p} uiLang={uiLang} compact />
-
-                  <p className="iyun-body" dir="rtl">
-                    <strong className="biur-dh-bold">
-                      {p.dibur_hamatchil_he ?? ""} —{" "}
-                    </strong>
-                    {p.footnote_he ?? ""}
-                  </p>
-
-                  <div className="iyun-actions no-print" dir={dir}>
-                    {internalHref !== "" && targetMid !== null && (
-                      <a
-                        className="kinyan-reveal-btn"
-                        style={{
-                          padding: "0.2rem 0.6rem",
-                          fontSize: "0.74rem",
-                          textDecoration: "none",
-                        }}
-                        dir={dir}
-                        href={internalHref}
-                        data-nav-mid={targetMid}
-                      >
-                        {dict.openInternalMaamar}
-                      </a>
-                    )}
-                    {extHref !== "" && (
-                      <>
-                        <a
-                          className="ext-link"
-                          dir={dir}
-                          href={extHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {openLbl}
-                        </a>
-                        <span>·</span>
-                      </>
-                    )}
-                    <a
-                      className="subtle-btn"
-                      dir={dir}
-                      style={{ fontSize: "0.72rem", padding: "0.18rem 0.5rem" }}
-                      href={auditHref}
-                      data-par-audit={auditId}
-                    >
-                      {dict.blindReportBtn(blindTotal)}
-                    </a>
-                    <button
-                      type="button"
-                      className="subtle-btn"
-                      dir={dir}
-                      style={{ fontSize: "0.72rem", padding: "0.18rem 0.5rem" }}
-                      data-report-parallel={p.parallel_id}
-                      onClick={() =>
-                        actions.reportMistakeFromParallel?.(p.parallel_id)
-                      }
-                    >
-                      {dict.reportMistakeItemBtn}
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </section>
-        )}
-
-        {memberThemes.length > 0 && (
-          <div style={{ marginTop: "1.75rem" }}>
-            <div className="sefer-divider-heading" dir={dir}>
-              {dict.relatedThemesHeading}
-            </div>
-            <div className="locus-chips">
-              {memberThemes.map(({ fullT, distinctive_contribution_he }) => (
-                <a
-                  key={fullT.theme_id}
-                  className="locus-chip"
-                  dir="rtl"
-                  href={
-                    actions.buildThemesUrl?.(fullT.theme_id) ??
-                    `/themes/${fullT.theme_id}`
-                  }
-                  data-open-theme={fullT.theme_id}
-                >
-                  <strong>✨ {fullT.title_he}</strong>
-                  <div
-                    style={{
-                      color: "var(--ink-muted)",
-                      fontSize: "0.76rem",
-                      marginTop: "0.15rem",
-                    }}
-                  >
-                    {distinctive_contribution_he}
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
-        )}
-
-        <footer className="maamar-footer-nav no-print" dir={dir}>
-          <div>
-            {prevM !== undefined && (
-              <a
-                className="subtle-btn"
-                dir={dir}
-                href={
-                  actions.buildMaamarUrl?.(prevM.maamar_id) ??
-                  `/maamar/${prevM.maamar_id}`
-                }
-                rel="prev"
-                data-nav-mid={prevM.maamar_id}
-              >
-                <span dir={dir}>{dict.prevMaamarPrefix}</span>{" "}
-                <bdi dir="rtl">{prevM.header_he.slice(0, 38)}</bdi>
-              </a>
-            )}
-          </div>
-          <div>
-            {nextM !== undefined && (
-              <a
-                className="subtle-btn"
-                dir={dir}
-                href={
-                  actions.buildMaamarUrl?.(nextM.maamar_id) ??
-                  `/maamar/${nextM.maamar_id}`
-                }
-                rel="next"
-                data-nav-mid={nextM.maamar_id}
-              >
-                <span dir={dir}>{dict.nextMaamarPrefix}</span>{" "}
-                <bdi dir="rtl">{nextM.header_he.slice(0, 38)}</bdi>
-                {uiLang === "en" ? " →" : " ←"}
-              </a>
-            )}
-          </div>
-        </footer>
+        <MaamarFooterNav
+          prevM={prevM}
+          nextM={nextM}
+          uiLang={uiLang}
+          actions={actions}
+        />
       </>
     );
   };
@@ -1665,7 +1851,7 @@ export function SeferReader({
         <div
           id="reading-progress-fill"
           className="reading-progress-fill"
-          style={{ width: `${String(readingProgressPct)}%` }}
+          style={{ width: "0%" }}
         />
       </div>
 
@@ -1690,4 +1876,4 @@ export function SeferReader({
       <SelectionToolbar />
     </main>
   );
-}
+});

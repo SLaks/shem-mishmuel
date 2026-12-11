@@ -1,10 +1,10 @@
-import type { ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import type { Density, FontFamily, Theme } from "../../types/corpus.ts";
 import styles from "./DisplayPrefsPopover.module.css";
 
-export function DisplayPrefsPopover(): ReactNode {
+export const DisplayPrefsPopover = memo(function DisplayPrefsPopover(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
   const isDisplayPrefsOpen = useAppSelector((s) => s.isDisplayPrefsOpen);
   const curTheme = useAppSelector((s) => s.theme);
@@ -148,4 +148,4 @@ export function DisplayPrefsPopover(): ReactNode {
       </label>
     </div>
   );
-}
+});

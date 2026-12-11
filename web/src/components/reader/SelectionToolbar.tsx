@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import {
   hideSelectionToolbar,
@@ -7,7 +7,7 @@ import {
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import styles from "./SelectionToolbar.module.css";
 
-export function SelectionToolbar(): ReactNode {
+export const SelectionToolbar = memo(function SelectionToolbar(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
   const tb = usePopoverSelector((s) => s.selectionToolbar);
   const actions = getAppBridgeActions();
@@ -79,4 +79,4 @@ export function SelectionToolbar(): ReactNode {
       )}
     </div>
   );
-}
+});

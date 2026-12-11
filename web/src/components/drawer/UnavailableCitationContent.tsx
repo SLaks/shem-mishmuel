@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 import {
   CATEGORY_LABELS,
   CITATION_MODE_LABELS,
@@ -68,7 +68,7 @@ export interface UnavailableCitationContentProps {
   readonly unres: UnresolvedEntry | null;
 }
 
-export function UnavailableCitationContent({
+export const UnavailableCitationContent = memo(function UnavailableCitationContent({
   cit,
   unres,
 }: UnavailableCitationContentProps): ReactNode {
@@ -350,4 +350,4 @@ export function UnavailableCitationContent({
       </div>
     </>
   );
-}
+});

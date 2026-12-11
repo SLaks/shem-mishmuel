@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 import { formatRefUi, getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { getAppBridgeActions } from "../../state/appBridge.ts";
 import type { Citation, CitationChainNode, UiLang } from "../../types/corpus.ts";
@@ -9,7 +9,7 @@ export interface ChainChipsProps {
   readonly interactive?: boolean;
 }
 
-export function ChainChips({
+export const ChainChips = memo(function ChainChips({
   citation,
   uiLang,
   interactive = true,
@@ -61,4 +61,4 @@ export function ChainChips({
       {renderNodeList(dict.chainChildrenLabel, children, "child")}
     </>
   );
-}
+});

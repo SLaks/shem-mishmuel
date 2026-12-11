@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 import {
   PATHWAY_ROLE_LABELS_EN,
   getUiDir,
@@ -10,7 +10,7 @@ import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import { intToGematria } from "../../utils/format.ts";
 import { LabeledHebrewCard } from "../common/LabeledHebrewCard.tsx";
 
-export function ThemesView(): ReactNode {
+export const ThemesView = memo(function ThemesView(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
   const themes = useAppSelector((s) => s.themes);
   const tocById = useAppSelector((s) => s.tocById);
@@ -27,7 +27,12 @@ export function ThemesView(): ReactNode {
         <p dir={dir}>{dict.themesHeroSub}</p>
       </header>
       <div id="themes-content" className="themes-grid">
-        {(themes?.themes ?? []).map((thm) => {
+        {themes === null ? (
+          <div className="loading-state" dir={dir}>
+            {dict.loadingCorpus}
+          </div>
+        ) : (
+          themes.themes.map((thm) => {
           const isFocused = focusedThemeId === thm.theme_id;
           const coherenceScore = thm.verification?.coherence_score;
           const chronoNote = thm.chronological_evolution_note_he ?? "";
@@ -163,8 +168,9 @@ export function ThemesView(): ReactNode {
               )}
             </section>
           );
-        })}
+        })
+        )}
       </div>
     </>
   );
-}
+});

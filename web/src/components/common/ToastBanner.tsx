@@ -1,8 +1,8 @@
-import type { ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 import { useAppSelector } from "../../state/appBridge.ts";
 import styles from "./ToastBanner.module.css";
 
-export function ToastBanner(): ReactNode {
+export const ToastBanner = memo(function ToastBanner(): ReactNode {
   const toast = useAppSelector((s) => s.toast);
 
   return (
@@ -16,4 +16,4 @@ export function ToastBanner(): ReactNode {
       {toast.message}
     </div>
   );
-}
+});

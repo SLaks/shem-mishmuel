@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 import type { UiLang } from "../../types/corpus.ts";
 
 export interface LabeledHebrewCardProps {
@@ -8,7 +8,7 @@ export interface LabeledHebrewCardProps {
   readonly children: ReactNode;
 }
 
-export function LabeledHebrewCard({
+export const LabeledHebrewCard = memo(function LabeledHebrewCard({
   cardClass,
   labelText,
   uiLang,
@@ -32,4 +32,4 @@ export function LabeledHebrewCard({
       <span>{children}</span>
     </div>
   );
-}
+});

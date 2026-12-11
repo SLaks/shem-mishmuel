@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { memo, useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { findFullTextMatch, stripDiacriticsOnly } from "../../../search-matcher.js";
 import { prefetchAllMaamarim } from "../../data/queries.ts";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
+import type { Maamar } from "../../types/corpus.ts";
 import { intToGematria } from "../../utils/format.ts";
 
 interface SearchMatchItem {
@@ -18,12 +19,13 @@ interface SearchMatchItem {
   readonly hasTrailingEllipsis: boolean;
 }
 
-export function SearchModal(): ReactNode {
+export const SearchModal = memo(function SearchModal(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
   const flatTocList = useAppSelector((s) => s.flatTocList);
   const maamarCache = useAppSelector((s) => s.maamarCache);
 
   const [query, setQuery] = useState("");
+  const deferredQuery = useDeferredValue(query);
   const [loadedAll, setLoadedAll] = useState(() =>
     flatTocList.every((e) => Boolean(maamarCache[e.maamar_id])),
   );
@@ -56,11 +58,27 @@ export function SearchModal(): ReactNode {
     const loadAll = async (): Promise<void> => {
       const total = missing.length;
       setProgress({ done: 0, total });
+      let pendingBatch: [string, Maamar][] = [];
+      const flushBatch = (): void => {
+        if (pendingBatch.length === 0) return;
+        const batch = pendingBatch;
+        pendingBatch = [];
+        if (actions.cacheMaamarBatch) {
+          actions.cacheMaamarBatch(batch);
+        } else {
+          for (const [id, loaded] of batch) {
+            actions.cacheMaamar?.(id, loaded);
+          }
+        }
+      };
       await prefetchAllMaamarim(missing, {
         concurrency: 12,
         isAborted,
         onLoaded: (id, loaded) => {
-          actions.cacheMaamar?.(id, loaded);
+          pendingBatch.push([id, loaded]);
+          if (pendingBatch.length >= 24) {
+            flushBatch();
+          }
         },
         onProgress: (done, count) => {
           if (done % 12 === 0 || done === count) {
@@ -68,6 +86,7 @@ export function SearchModal(): ReactNode {
           }
         },
       });
+      flushBatch();
       if (!isAborted()) {
         setLoadedAll(true);
         setProgress(null);
@@ -84,7 +103,7 @@ export function SearchModal(): ReactNode {
 
   const topMatches = useMemo<readonly SearchMatchItem[]>(() => {
     if (!corpusReady) return [];
-    const rawQ = query.trim();
+    const rawQ = deferredQuery.trim();
     if (rawQ.length < 2) return [];
 
     const matches: SearchMatchItem[] = [];
@@ -114,7 +133,7 @@ export function SearchModal(): ReactNode {
     }
     matches.sort((a, b) => b.score - a.score);
     return matches.slice(0, 80);
-  }, [corpusReady, query, flatTocList, maamarCache]);
+  }, [corpusReady, deferredQuery, flatTocList, maamarCache]);
 
   const actions = getAppBridgeActions();
   const trimmedQ = query.trim();
@@ -167,4 +186,4 @@ export function SearchModal(): ReactNode {
       </div>
     </>
   );
-}
+});

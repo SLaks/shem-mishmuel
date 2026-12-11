@@ -725,6 +725,8 @@ input[dir="ltr"] {
   text-decoration: none;
   cursor: pointer;
   display: block;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 76px;
   transition: background 0.12s ease;
 }
 
@@ -1758,6 +1760,8 @@ input[dir="ltr"] {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
   min-width: 0;
   overflow-wrap: break-word;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 160px;
 }
 
 a.index-card-link {
@@ -1831,6 +1835,8 @@ a.index-card-link:hover {
   scroll-margin-top: calc(var(--topbar-h, 60px) + 16px);
   min-width: 0;
   overflow-wrap: break-word;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 160px;
 }
 
 .theme-constellation-card.is-focused-theme {

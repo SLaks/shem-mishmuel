@@ -200,12 +200,30 @@ export function skeletonVavYod(text) {
     .join(" ");
 }
 
+const TOKEN_EQUIV_CACHE_MAX = 4096;
+const TOKEN_EQUIV_CACHE = new Map();
+
 function tokenEquivForms(rawTok) {
+  const cached = TOKEN_EQUIV_CACHE.get(rawTok);
+  if (cached !== undefined) return cached;
+
   const out = new Set();
   const n = foldFinals(normSearchHebrew(rawTok, { expandAbbr: false, foldFinalsOpt: true }));
-  if (!n) return out;
+  if (!n) {
+    if (TOKEN_EQUIV_CACHE.size >= TOKEN_EQUIV_CACHE_MAX) {
+      TOKEN_EQUIV_CACHE.delete(TOKEN_EQUIV_CACHE.keys().next().value);
+    }
+    TOKEN_EQUIV_CACHE.set(rawTok, out);
+    return out;
+  }
   out.add(n);
-  if (/^[a-z0-9]+$/.test(n)) return out;
+  if (/^[a-z0-9]+$/.test(n)) {
+    if (TOKEN_EQUIV_CACHE.size >= TOKEN_EQUIV_CACHE_MAX) {
+      TOKEN_EQUIV_CACHE.delete(TOKEN_EQUIV_CACHE.keys().next().value);
+    }
+    TOKEN_EQUIV_CACHE.set(rawTok, out);
+    return out;
+  }
 
   const addHebVariants = (w) => {
     if (!w) return;
@@ -237,6 +255,10 @@ function tokenEquivForms(rawTok) {
       break;
     }
   }
+  if (TOKEN_EQUIV_CACHE.size >= TOKEN_EQUIV_CACHE_MAX) {
+    TOKEN_EQUIV_CACHE.delete(TOKEN_EQUIV_CACHE.keys().next().value);
+  }
+  TOKEN_EQUIV_CACHE.set(rawTok, out);
   return out;
 }
 
@@ -246,12 +268,19 @@ function tokenBoundaryHit(needle, haystack) {
   return ` ${haystack} `.includes(` ${needle} `);
 }
 
+const EXPAND_QUERY_CACHE_MAX = 64;
+const EXPAND_QUERY_CACHE = new Map();
+
 /**
  * Expand a search query using lexicon abbreviations, Sefer aliases, topic synonyms,
  * Aramaic equivalents, and plene/defective skeletons.
  */
 export function expandQueryTerms(rawQuery, { domain = "all" } = {}) {
   const raw = String(rawQuery || "").trim();
+  const cacheKey = `${domain}\0${raw}`;
+  const cached = EXPAND_QUERY_CACHE.get(cacheKey);
+  if (cached !== undefined) return cached;
+
   const rawQuotesNorm = normQuotes(normBasicChars(raw)).toLowerCase().trim();
   const normPhrase = normSearchHebrew(raw, { expandAbbr: true, foldFinalsOpt: true });
   const rawNoAbbr = normSearchHebrew(raw, { expandAbbr: false, foldFinalsOpt: true });
@@ -301,13 +330,18 @@ export function expandQueryTerms(rawQuery, { domain = "all" } = {}) {
   const effTokens = contentQTokens.length ? contentQTokens : qTokens;
   const tokenGroups = effTokens.map((tok) => tokenEquivForms(tok));
 
-  return {
+  const result = {
     rawLower: raw.toLowerCase(),
     rawQuotesNorm,
     normPhrase,
     altPhrases: Array.from(altPhrases).filter(Boolean),
     tokenGroups,
   };
+  if (EXPAND_QUERY_CACHE.size >= EXPAND_QUERY_CACHE_MAX) {
+    EXPAND_QUERY_CACHE.delete(EXPAND_QUERY_CACHE.keys().next().value);
+  }
+  EXPAND_QUERY_CACHE.set(cacheKey, result);
+  return result;
 }
 
 /**

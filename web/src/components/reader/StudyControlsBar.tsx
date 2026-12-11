@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import type { StudyMode } from "../../types/corpus.ts";
@@ -9,10 +9,16 @@ interface ModeSpec {
   readonly title: string;
 }
 
-export function StudyControlsBar(): ReactNode {
+export const StudyControlsBar = memo(function StudyControlsBar(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
   const studyMode = useAppSelector((s) => s.studyMode);
   const focusMode = useAppSelector((s) => s.focusMode);
+  const actionsReady = useAppSelector((s) => s.actionsReady);
+  // Ensure mode-switch hrefs recompute whenever reader route state changes.
+  useAppSelector(
+    (s) =>
+      `${s.currentMaamarId ?? ""}|${String(s.currentSegIndex ?? "")}|${String(s.currentSubSegIndex ?? "")}|${s.highlightedKushyaId ?? ""}|${s.tocAxis}|${s.tocQuery}|${String(s.activeDrawerFootnoteNum ?? "")}|${s.activeDrawerAuditId ?? ""}|${s.activeDrawerParallelId ?? ""}|${s.activeModalType ?? ""}`,
+  );
 
   const actions = getAppBridgeActions();
   const dict = getUiStrings(uiLang);
@@ -51,7 +57,10 @@ export function StudyControlsBar(): ReactNode {
               key={m.mode}
               className={`study-mode-btn${active ? " active" : ""}`}
               data-mode={m.mode}
-              href={actions.buildStudyModeUrl?.(m.mode) ?? `/?mode=${m.mode}`}
+              href={
+                (actionsReady ? actions.buildStudyModeUrl?.(m.mode) : undefined) ??
+                `/?mode=${m.mode}`
+              }
               aria-current={active ? "true" : undefined}
               title={m.title}
               dir={dir}
@@ -97,4 +106,4 @@ export function StudyControlsBar(): ReactNode {
       </div>
     </div>
   );
-}
+});

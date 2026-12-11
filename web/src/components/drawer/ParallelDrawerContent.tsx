@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 import {
   REL_LABELS,
   authorNameUi,
@@ -15,7 +15,7 @@ import { safeHttpUrl } from "../../utils/format.ts";
 import { LabeledHebrewCard } from "../common/LabeledHebrewCard.tsx";
 import { SourceLicenseBar } from "../common/SourceLicenseBar.tsx";
 
-export function ParallelDrawerContent({ par }: { readonly par: Parallel }): ReactNode {
+export const ParallelDrawerContent = memo(function ParallelDrawerContent({ par }: { readonly par: Parallel }): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
   const tocById = useAppSelector((s) => s.tocById);
 
@@ -171,4 +171,4 @@ export function ParallelDrawerContent({ par }: { readonly par: Parallel }): Reac
       </div>
     </>
   );
-}
+});

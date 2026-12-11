@@ -1,11 +1,11 @@
-import type { ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { usePopoverSelector } from "../../reader/popoverStore.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import { HighlightedExcerpt } from "../common/HighlightedExcerpt.tsx";
 import styles from "./InlinePopover.module.css";
 
-export function InlinePopover(): ReactNode {
+export const InlinePopover = memo(function InlinePopover(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
   const rt = usePopoverSelector((s) => s.rt);
   const preview = usePopoverSelector((s) => s.preview);
@@ -140,4 +140,4 @@ export function InlinePopover(): ReactNode {
       </div>
     </>
   );
-}
+});

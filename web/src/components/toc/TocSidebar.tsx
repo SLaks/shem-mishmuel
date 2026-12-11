@@ -1,6 +1,15 @@
-import { useCallback, useLayoutEffect, useRef, type ReactNode } from "react";
+import {
+  memo,
+  useCallback,
+  useDeferredValue,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  type ReactNode,
+} from "react";
 import { matchesQuery } from "../../../search-matcher.js";
-import { getBookmarks, isMaamarLearned } from "../../../study-store.js";
+import { getBookmarks, getLearnedSet } from "../../../study-store.js";
 import {
   OCCASION_BUCKET_LABELS_EN,
   SECTION_LABELS_EN,
@@ -66,9 +75,10 @@ interface MaamarLinkProps {
   readonly bookmarked: boolean;
   readonly learned: boolean;
   readonly onLinkClick: () => void;
+  readonly onPrefetch: (maamarId: string) => void;
 }
 
-function TocMaamarLink({
+const TocMaamarLink = memo(function TocMaamarLink({
   entry,
   uiLang,
   isActive,
@@ -76,6 +86,7 @@ function TocMaamarLink({
   bookmarked,
   learned,
   onLinkClick,
+  onPrefetch,
 }: MaamarLinkProps): ReactNode {
   const dict = getUiStrings(uiLang);
   const dir = getUiDir(uiLang);
@@ -86,6 +97,8 @@ function TocMaamarLink({
       href={href}
       aria-current={isActive ? "page" : undefined}
       onClick={onLinkClick}
+      onPointerEnter={() => { onPrefetch(entry.maamar_id); }}
+      onFocus={() => { onPrefetch(entry.maamar_id); }}
     >
       <div className="toc-maamar-top">
         <span className="toc-occ-pill" dir={dir}>
@@ -126,11 +139,12 @@ function TocMaamarLink({
       </div>
     </a>
   );
-}
+});
 
-export function TocSidebar(): ReactNode {
+export const TocSidebar = memo(function TocSidebar(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
   const activeView = useAppSelector((s) => s.activeView);
+  const studyMode = useAppSelector((s) => s.studyMode);
   const toc = useAppSelector((s) => s.toc);
   const flatTocList = useAppSelector((s) => s.flatTocList);
   const tocById = useAppSelector((s) => s.tocById);
@@ -140,22 +154,33 @@ export function TocSidebar(): ReactNode {
   const continueReading = useAppSelector((s) => s.continueReading);
   const collapsedTocGroups = useAppSelector((s) => s.collapsedTocGroups);
   const studyRevision = useAppSelector((s) => s.studyRevision);
+  const actionsReady = useAppSelector((s) => s.actionsReady);
 
   const actions = getAppBridgeActions();
   const dict = getUiStrings(uiLang);
   const dir = getUiDir(uiLang);
   const treeRef = useRef<HTMLDivElement | null>(null);
+  const lastHeaderHRef = useRef<number>(-1);
 
-  const q = tocQuery.trim().toLowerCase();
+  const deferredQuery = useDeferredValue(tocQuery);
+  const q = deferredQuery.trim().toLowerCase();
   const isSearchActive = q !== "";
 
-  // Derive bookmarked maamarim + continue reading on every study revision
-  const bookmarkedMaamarIds = new Set<string>();
-  if (studyRevision >= 0) {
-    for (const bm of getBookmarks()) {
-      bookmarkedMaamarIds.add(bm.maamarId);
+  // Derive learned + bookmarked sets once per studyRevision (instead of per-item localStorage reads)
+  const learnedMaamarIds = useMemo(
+    () => (studyRevision >= 0 ? getLearnedSet() : new Set<string>()),
+    [studyRevision],
+  );
+  const bookmarkedMaamarIds = useMemo(() => {
+    const ids = new Set<string>();
+    if (studyRevision >= 0) {
+      for (const bm of getBookmarks()) {
+        ids.add(bm.maamarId);
+      }
     }
-  }
+    return ids;
+  }, [studyRevision]);
+
   const lastRead = continueReading;
   const lastReadEntry =
     lastRead !== null &&
@@ -170,12 +195,19 @@ export function TocSidebar(): ReactNode {
     const firstHeader = container.querySelector<HTMLElement>(
       ".toc-section-block:not(.collapsed) > .toc-section-header",
     );
-    const h = firstHeader ? Math.round(firstHeader.getBoundingClientRect().height) : 42;
-    container.style.setProperty("--toc-section-header-h", `${String(h > 0 ? h : 42)}px`);
+    const rawH = firstHeader ? Math.round(firstHeader.getBoundingClientRect().height) : 42;
+    const nextH = rawH > 0 ? rawH : 42;
+    if (nextH !== lastHeaderHRef.current) {
+      lastHeaderHRef.current = nextH;
+      container.style.setProperty("--toc-section-header-h", `${String(nextH)}px`);
+    }
   }, []);
 
   useLayoutEffect(() => {
     syncStickyOffsets();
+  }, [syncStickyOffsets, toc, tocAxis, q, collapsedTocGroups, uiLang]);
+
+  useEffect(() => {
     const container = treeRef.current;
     if (container === null || typeof ResizeObserver === "undefined") return;
     const obs = new ResizeObserver(() => {
@@ -185,7 +217,7 @@ export function TocSidebar(): ReactNode {
     return () => {
       obs.disconnect();
     };
-  }, [syncStickyOffsets, toc, tocAxis, q, collapsedTocGroups, uiLang]);
+  }, [syncStickyOffsets]);
 
   const handleMaamarLinkClick = useCallback((): void => {
     if (window.innerWidth <= MOBILE_BREAKPOINT) {
@@ -193,8 +225,27 @@ export function TocSidebar(): ReactNode {
     }
   }, [actions]);
 
-  const buildItemHref = (maamarId: string): string =>
-    actions.buildMaamarUrl?.(maamarId) ?? `/maamar/${maamarId}`;
+  const handlePrefetch = useCallback(
+    (maamarId: string): void => {
+      actions.prefetchMaamar?.(maamarId);
+    },
+    [actions],
+  );
+
+  // Compute the maamar URL prefix/suffix once per mode/axis/query instead of 210 URLSearchParams builds
+  const { hrefPrefix, hrefSuffix } = useMemo(() => {
+    const marker = "__SM_ID__";
+    const tmpl =
+      (actionsReady ? actions.buildMaamarUrl?.(marker) : undefined) ??
+      `/maamar/${marker}`;
+    const idx = tmpl.indexOf(marker);
+    if (idx < 0) return { hrefPrefix: "/maamar/", hrefSuffix: "" };
+    return {
+      hrefPrefix: tmpl.slice(0, idx),
+      hrefSuffix: tmpl.slice(idx + marker.length),
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [actions, actionsReady, studyMode, tocAxis, tocQuery]);
 
   const renderEntryItem = (entry: TocEntry): ReactNode => (
     <TocMaamarLink
@@ -202,12 +253,117 @@ export function TocSidebar(): ReactNode {
       entry={entry}
       uiLang={uiLang}
       isActive={entry.maamar_id === currentMaamarId}
-      href={buildItemHref(entry.maamar_id)}
+      href={`${hrefPrefix}${encodeURIComponent(entry.maamar_id)}${hrefSuffix}`}
       bookmarked={bookmarkedMaamarIds.has(entry.maamar_id)}
-      learned={isMaamarLearned(entry.maamar_id)}
+      learned={learnedMaamarIds.has(entry.maamar_id)}
       onLinkClick={handleMaamarLinkClick}
+      onPrefetch={handlePrefetch}
     />
   );
+
+  // Memoize filtered ToC axis groupings separately from active maamar & collapse state
+  const parshaGroups = useMemo(() => {
+    if (toc === null || tocAxis !== "parsha") return [];
+    const out: {
+      readonly secKey: string;
+      readonly sectionId: string;
+      readonly titleHe: string;
+      readonly totalCount: number;
+      readonly years: readonly {
+        readonly yrKey: string;
+        readonly yearHe: string;
+        readonly historicalEra: string;
+        readonly eraLabelHe: string;
+        readonly matching: readonly TocEntry[];
+      }[];
+    }[] = [];
+    for (const vol of toc.volumes) {
+      for (const sec of vol.sections) {
+        const yearGroups = sec.years
+          .map((yr) => {
+            const matching = yr.maamarim
+              .map((m) => tocById[m.maamar_id] ?? m)
+              .filter((m) => matchesTocQuery(m, q));
+            return {
+              yrKey: `yr:${sec.section_id}:${String(yr.year_numeric)}`,
+              yearHe: yr.year_he,
+              historicalEra: yr.historical_era ?? "",
+              eraLabelHe: yr.era_label_he ?? "",
+              matching,
+            };
+          })
+          .filter((g) => g.matching.length > 0);
+        if (yearGroups.length === 0) continue;
+        const totalCount = yearGroups.reduce((sum, g) => sum + g.matching.length, 0);
+        out.push({
+          secKey: `sec:${sec.section_id}`,
+          sectionId: sec.section_id,
+          titleHe: sec.title_he,
+          totalCount,
+          years: yearGroups,
+        });
+      }
+    }
+    return out;
+  }, [toc, tocAxis, tocById, q]);
+
+  const chronYearGroups = useMemo(() => {
+    if (toc === null || tocAxis !== "year") return [];
+    const out: {
+      readonly secKey: string;
+      readonly yearHe: string;
+      readonly historicalEra: string;
+      readonly eraLabelHe: string;
+      readonly historicalNoteHe: string;
+      readonly matching: readonly TocEntry[];
+    }[] = [];
+    for (const yr of toc.chronological_years ?? []) {
+      const matching = yr.maamar_ids
+        .map((id) => tocById[id])
+        .filter((m): m is TocEntry => m !== undefined && matchesTocQuery(m, q));
+      if (matching.length === 0) continue;
+      out.push({
+        secKey: `chron:${String(yr.year_numeric)}`,
+        yearHe: yr.year_he,
+        historicalEra: yr.historical_era ?? "",
+        eraLabelHe: yr.era_label_he ?? "",
+        historicalNoteHe: yr.historical_note_he ?? "",
+        matching,
+      });
+    }
+    return out;
+  }, [toc, tocAxis, tocById, q]);
+
+  const occasionGroups = useMemo(() => {
+    if (toc === null || tocAxis !== "occasions") return [];
+    const occSources = toc.special_occasions_index ?? toc.occasion_buckets ?? [];
+    const out: {
+      readonly secKey: string;
+      readonly bucketId: string;
+      readonly labelHe: string;
+      readonly descriptionHe: string;
+      readonly matching: readonly TocEntry[];
+    }[] = [];
+    for (const bucket of occSources) {
+      const matching = bucket.maamar_ids
+        .map((id) => tocById[id])
+        .filter((m): m is TocEntry => m !== undefined && matchesTocQuery(m, q));
+      if (matching.length === 0 && isSearchActive) continue;
+      out.push({
+        secKey: `occ:${bucket.bucket_id}`,
+        bucketId: bucket.bucket_id,
+        labelHe: bucket.label_he,
+        descriptionHe: bucket.description_he ?? "",
+        matching,
+      });
+    }
+    return out;
+  }, [toc, tocAxis, tocById, q, isSearchActive]);
+
+  const matchingHeaders = useMemo(() => {
+    if (toc === null || tocAxis !== "headers") return [];
+    return flatTocList.filter((m) => matchesTocQuery(m, q));
+  }, [toc, tocAxis, flatTocList, q]);
 
   const axisTabs: readonly { readonly id: TocAxis; readonly label: string }[] = [
     { id: "parsha", label: dict.axisParsha },
@@ -220,108 +376,7 @@ export function TocSidebar(): ReactNode {
     if (toc === null) return null;
 
     if (tocAxis === "parsha") {
-      const sectionNodes: ReactNode[] = [];
-      for (const vol of toc.volumes) {
-        for (const sec of vol.sections) {
-          const yearGroups = sec.years
-            .map((yr) => {
-              const matching = yr.maamarim
-                .map((m) => tocById[m.maamar_id] ?? m)
-                .filter((m) => matchesTocQuery(m, q));
-              return { yr, matching };
-            })
-            .filter((g) => g.matching.length > 0);
-
-          if (yearGroups.length === 0) continue;
-
-          const totalCount = yearGroups.reduce(
-            (sum, g) => sum + g.matching.length,
-            0,
-          );
-          const secKey = `sec:${sec.section_id}`;
-          const secCollapsed = !isSearchActive && collapsedTocGroups.has(secKey);
-
-          sectionNodes.push(
-            <section
-              key={secKey}
-              className={`toc-section-block${secCollapsed ? " collapsed" : ""}`}
-            >
-              <button
-                type="button"
-                className="toc-section-header"
-                data-toc-collapse={secKey}
-                aria-expanded={!secCollapsed}
-                dir={dir}
-                onClick={() => actions.toggleTocGroupCollapse?.(secKey)}
-              >
-                <span className="toc-header-main">
-                  <CollapseChevron />
-                  <span className="toc-header-title">
-                    {sectionTitleUi(uiLang, sec.section_id, sec.title_he)}
-                  </span>
-                </span>
-                <span className="toc-count-badge" dir={dir}>
-                  {dict.tocCountMaamarim(totalCount)}
-                </span>
-              </button>
-              <div className="toc-section-body" hidden={secCollapsed}>
-                {yearGroups.map(({ yr, matching }) => {
-                  const yrKey = `yr:${sec.section_id}:${String(yr.year_numeric)}`;
-                  const yrCollapsed =
-                    !isSearchActive && collapsedTocGroups.has(yrKey);
-                  return (
-                    <div
-                      key={yrKey}
-                      className={`toc-year-group${yrCollapsed ? " collapsed" : ""}`}
-                    >
-                      <button
-                        type="button"
-                        className="toc-year-title toc-year-toggle"
-                        data-toc-collapse={yrKey}
-                        aria-expanded={!yrCollapsed}
-                        dir={dir}
-                        onClick={() => actions.toggleTocGroupCollapse?.(yrKey)}
-                      >
-                        <span className="toc-header-main">
-                          <CollapseChevron />
-                          <span className="toc-header-title">
-                            {dict.tocYearPrefix(yr.year_he)}
-                          </span>
-                        </span>
-                        <span className="era-tag">
-                          {eraLabelUi(
-                            uiLang,
-                            yr.historical_era ?? "",
-                            yr.era_label_he ?? "",
-                          )}
-                        </span>
-                      </button>
-                      <div className="toc-year-body" hidden={yrCollapsed}>
-                        {matching.length > 0 ? (
-                matching.map(renderEntryItem)
-              ) : (
-                <div
-                  dir={dir}
-                  style={{
-                    padding: "0.65rem 0.85rem",
-                    fontSize: "0.78rem",
-                    color: "var(--ink-muted)",
-                  }}
-                >
-                  {dict.tocFutureParshiyos}
-                </div>
-              )}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>,
-          );
-        }
-      }
-
-      if (sectionNodes.length === 0) {
+      if (parshaGroups.length === 0) {
         return (
           <p
             dir={dir}
@@ -342,7 +397,81 @@ export function TocSidebar(): ReactNode {
 
       return (
         <>
-          {sectionNodes}
+          {parshaGroups.map((sec) => {
+            const secCollapsed = !isSearchActive && collapsedTocGroups.has(sec.secKey);
+            return (
+              <section
+                key={sec.secKey}
+                className={`toc-section-block${secCollapsed ? " collapsed" : ""}`}
+              >
+                <button
+                  type="button"
+                  className="toc-section-header"
+                  data-toc-collapse={sec.secKey}
+                  aria-expanded={!secCollapsed}
+                  dir={dir}
+                  onClick={() => actions.toggleTocGroupCollapse?.(sec.secKey)}
+                >
+                  <span className="toc-header-main">
+                    <CollapseChevron />
+                    <span className="toc-header-title">
+                      {sectionTitleUi(uiLang, sec.sectionId, sec.titleHe)}
+                    </span>
+                  </span>
+                  <span className="toc-count-badge" dir={dir}>
+                    {dict.tocCountMaamarim(sec.totalCount)}
+                  </span>
+                </button>
+                <div className="toc-section-body" hidden={secCollapsed}>
+                  {sec.years.map((yr) => {
+                    const yrCollapsed =
+                      !isSearchActive && collapsedTocGroups.has(yr.yrKey);
+                    return (
+                      <div
+                        key={yr.yrKey}
+                        className={`toc-year-group${yrCollapsed ? " collapsed" : ""}`}
+                      >
+                        <button
+                          type="button"
+                          className="toc-year-title toc-year-toggle"
+                          data-toc-collapse={yr.yrKey}
+                          aria-expanded={!yrCollapsed}
+                          dir={dir}
+                          onClick={() => actions.toggleTocGroupCollapse?.(yr.yrKey)}
+                        >
+                          <span className="toc-header-main">
+                            <CollapseChevron />
+                            <span className="toc-header-title">
+                              {dict.tocYearPrefix(yr.yearHe)}
+                            </span>
+                          </span>
+                          <span className="era-tag">
+                            {eraLabelUi(uiLang, yr.historicalEra, yr.eraLabelHe)}
+                          </span>
+                        </button>
+                        <div className="toc-year-body" hidden={yrCollapsed}>
+                          {yr.matching.length > 0 ? (
+                            yr.matching.map(renderEntryItem)
+                          ) : (
+                            <div
+                              dir={dir}
+                              style={{
+                                padding: "0.65rem 0.85rem",
+                                fontSize: "0.78rem",
+                                color: "var(--ink-muted)",
+                              }}
+                            >
+                              {dict.tocFutureParshiyos}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })}
           {!isSearchActive && futureTitles !== "" && (
             <div
               dir={dir}
@@ -361,78 +490,7 @@ export function TocSidebar(): ReactNode {
     }
 
     if (tocAxis === "year") {
-      const yearNodes: ReactNode[] = [];
-      for (const yr of toc.chronological_years ?? []) {
-        const matching = yr.maamar_ids
-          .map((id) => tocById[id])
-          .filter((m): m is TocEntry => m !== undefined && matchesTocQuery(m, q));
-        if (matching.length === 0) continue;
-
-        const secKey = `chron:${String(yr.year_numeric)}`;
-        const secCollapsed = !isSearchActive && collapsedTocGroups.has(secKey);
-
-        yearNodes.push(
-          <section
-            key={secKey}
-            className={`toc-section-block${secCollapsed ? " collapsed" : ""}`}
-          >
-            <button
-              type="button"
-              className="toc-section-header"
-              data-toc-collapse={secKey}
-              aria-expanded={!secCollapsed}
-              dir={dir}
-              onClick={() => actions.toggleTocGroupCollapse?.(secKey)}
-            >
-              <span className="toc-header-main">
-                <CollapseChevron />
-                <span className="toc-header-title">
-                  {dict.tocYearPrefix(yr.year_he)}
-                </span>
-              </span>
-              <span className="toc-count-badge" dir={dir}>
-                {dict.tocCountMaamarim(matching.length)}
-              </span>
-            </button>
-            <div className="toc-section-body" hidden={secCollapsed}>
-              <div className="toc-year-title">
-                <span className="era-tag">
-                  {eraLabelUi(
-                    uiLang,
-                    yr.historical_era ?? "",
-                    yr.era_label_he ?? "",
-                  )}
-                </span>
-                {yr.historical_note_he !== undefined &&
-                  yr.historical_note_he !== "" && (
-                    <span
-                      className="era-tag"
-                      dir="rtl"
-                      style={{ fontWeight: 400 }}
-                    >
-                      {yr.historical_note_he}
-                    </span>
-                  )}
-              </div>
-              {matching.length > 0 ? (
-                matching.map(renderEntryItem)
-              ) : (
-                <div
-                  dir={dir}
-                  style={{
-                    padding: "0.65rem 0.85rem",
-                    fontSize: "0.78rem",
-                    color: "var(--ink-muted)",
-                  }}
-                >
-                  {dict.tocFutureParshiyos}
-                </div>
-              )}
-            </div>
-          </section>,
-        );
-      }
-      if (yearNodes.length === 0) {
+      if (chronYearGroups.length === 0) {
         return (
           <p
             dir={dir}
@@ -446,48 +504,110 @@ export function TocSidebar(): ReactNode {
           </p>
         );
       }
-      return yearNodes;
-    }
-
-    if (tocAxis === "occasions") {
-      const occSources =
-        toc.special_occasions_index ?? toc.occasion_buckets ?? [];
-      const occNodes: ReactNode[] = [];
-      for (const bucket of occSources) {
-        const matching = bucket.maamar_ids
-          .map((id) => tocById[id])
-          .filter((m): m is TocEntry => m !== undefined && matchesTocQuery(m, q));
-        if (matching.length === 0 && isSearchActive) continue;
-
-        const secKey = `occ:${bucket.bucket_id}`;
-        const secCollapsed = !isSearchActive && collapsedTocGroups.has(secKey);
-        const enMeta = OCCASION_BUCKET_LABELS_EN[bucket.bucket_id];
-        const title =
-          uiLang === "en" && enMeta !== undefined ? enMeta.label : bucket.label_he;
-        const desc =
-          uiLang === "en" && enMeta !== undefined
-            ? enMeta.desc
-            : bucket.description_he ?? "";
-
-        occNodes.push(
+      return chronYearGroups.map((yr) => {
+        const secCollapsed = !isSearchActive && collapsedTocGroups.has(yr.secKey);
+        return (
           <section
-            key={secKey}
+            key={yr.secKey}
             className={`toc-section-block${secCollapsed ? " collapsed" : ""}`}
           >
             <button
               type="button"
               className="toc-section-header"
-              data-toc-collapse={secKey}
+              data-toc-collapse={yr.secKey}
               aria-expanded={!secCollapsed}
               dir={dir}
-              onClick={() => actions.toggleTocGroupCollapse?.(secKey)}
+              onClick={() => actions.toggleTocGroupCollapse?.(yr.secKey)}
+            >
+              <span className="toc-header-main">
+                <CollapseChevron />
+                <span className="toc-header-title">
+                  {dict.tocYearPrefix(yr.yearHe)}
+                </span>
+              </span>
+              <span className="toc-count-badge" dir={dir}>
+                {dict.tocCountMaamarim(yr.matching.length)}
+              </span>
+            </button>
+            <div className="toc-section-body" hidden={secCollapsed}>
+              <div className="toc-year-title">
+                <span className="era-tag">
+                  {eraLabelUi(uiLang, yr.historicalEra, yr.eraLabelHe)}
+                </span>
+                {yr.historicalNoteHe !== "" && (
+                  <span
+                    className="era-tag"
+                    dir="rtl"
+                    style={{ fontWeight: 400 }}
+                  >
+                    {yr.historicalNoteHe}
+                  </span>
+                )}
+              </div>
+              {yr.matching.length > 0 ? (
+                yr.matching.map(renderEntryItem)
+              ) : (
+                <div
+                  dir={dir}
+                  style={{
+                    padding: "0.65rem 0.85rem",
+                    fontSize: "0.78rem",
+                    color: "var(--ink-muted)",
+                  }}
+                >
+                  {dict.tocFutureParshiyos}
+                </div>
+              )}
+            </div>
+          </section>
+        );
+      });
+    }
+
+    if (tocAxis === "occasions") {
+      if (occasionGroups.length === 0) {
+        return (
+          <p
+            dir={dir}
+            style={{
+              textAlign: "center",
+              padding: "1.5rem",
+              color: "var(--ink-muted)",
+            }}
+          >
+            {dict.tocNoMatches}
+          </p>
+        );
+      }
+      return occasionGroups.map((bucket) => {
+        const secCollapsed = !isSearchActive && collapsedTocGroups.has(bucket.secKey);
+        const enMeta = OCCASION_BUCKET_LABELS_EN[bucket.bucketId];
+        const title =
+          uiLang === "en" && enMeta !== undefined ? enMeta.label : bucket.labelHe;
+        const desc =
+          uiLang === "en" && enMeta !== undefined
+            ? enMeta.desc
+            : bucket.descriptionHe;
+
+        return (
+          <section
+            key={bucket.secKey}
+            className={`toc-section-block${secCollapsed ? " collapsed" : ""}`}
+          >
+            <button
+              type="button"
+              className="toc-section-header"
+              data-toc-collapse={bucket.secKey}
+              aria-expanded={!secCollapsed}
+              dir={dir}
+              onClick={() => actions.toggleTocGroupCollapse?.(bucket.secKey)}
             >
               <span className="toc-header-main">
                 <CollapseChevron />
                 <span className="toc-header-title">{title}</span>
               </span>
               <span className="toc-count-badge" dir={dir}>
-                {dict.tocCountMaamarim(matching.length)}
+                {dict.tocCountMaamarim(bucket.matching.length)}
               </span>
             </button>
             <div className="toc-section-body" hidden={secCollapsed}>
@@ -498,8 +618,8 @@ export function TocSidebar(): ReactNode {
                   </span>
                 </div>
               )}
-              {matching.length > 0 ? (
-                matching.map(renderEntryItem)
+              {bucket.matching.length > 0 ? (
+                bucket.matching.map(renderEntryItem)
               ) : (
                 <div
                   dir={dir}
@@ -513,29 +633,13 @@ export function TocSidebar(): ReactNode {
                 </div>
               )}
             </div>
-          </section>,
+          </section>
         );
-      }
-      if (occNodes.length === 0) {
-        return (
-          <p
-            dir={dir}
-            style={{
-              textAlign: "center",
-              padding: "1.5rem",
-              color: "var(--ink-muted)",
-            }}
-          >
-            {dict.tocNoMatches}
-          </p>
-        );
-      }
-      return occNodes;
+      });
     }
 
     // `headers` axis
-    const matchingAll = flatTocList.filter((m) => matchesTocQuery(m, q));
-    if (matchingAll.length === 0) {
+    if (matchingHeaders.length === 0) {
       return (
         <p
           dir={dir}
@@ -570,11 +674,11 @@ export function TocSidebar(): ReactNode {
             <span className="toc-header-title">{dict.tocAllHeaders}</span>
           </span>
           <span className="toc-count-badge" dir={dir}>
-            {dict.tocCountMaamarim(matchingAll.length)}
+            {dict.tocCountMaamarim(matchingHeaders.length)}
           </span>
         </button>
         <div className="toc-section-body" hidden={allCollapsed}>
-          {matchingAll.map(renderEntryItem)}
+          {matchingHeaders.map(renderEntryItem)}
         </div>
       </section>
     );
@@ -666,4 +770,4 @@ export function TocSidebar(): ReactNode {
       </div>
     </>
   );
-}
+});

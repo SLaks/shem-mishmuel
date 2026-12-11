@@ -1,8 +1,8 @@
-import type { ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { useAppSelector } from "../../state/appBridge.ts";
 
-export function AuditDrawerContent({ auditId }: { readonly auditId: string }): ReactNode {
+export const AuditDrawerContent = memo(function AuditDrawerContent({ auditId }: { readonly auditId: string }): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
   const auditsById = useAppSelector((s) => s.auditsById);
 
@@ -58,4 +58,4 @@ export function AuditDrawerContent({ auditId }: { readonly auditId: string }): R
       )}
     </>
   );
-}
+});

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 import { useAppSelector } from "../../state/appBridge.ts";
 import { isSourceTextUnavailable } from "../../utils/format.ts";
 import { AuditDrawerContent } from "./AuditDrawerContent.tsx";
@@ -7,7 +7,7 @@ import { ParallelDrawerContent } from "./ParallelDrawerContent.tsx";
 import { SelfRefDrawerContent } from "./SelfRefDrawerContent.tsx";
 import { UnavailableCitationContent } from "./UnavailableCitationContent.tsx";
 
-export function SourceDrawerRoot(): ReactNode {
+export const SourceDrawerRoot = memo(function SourceDrawerRoot(): ReactNode {
   const cit = useAppSelector((s) => s.activeDrawerCit);
   const anchorIdx = useAppSelector((s) => s.activeDrawerAnchorIdx);
   const par = useAppSelector((s) => s.activeDrawerParallel);
@@ -42,4 +42,4 @@ export function SourceDrawerRoot(): ReactNode {
   }
 
   return null;
-}
+});

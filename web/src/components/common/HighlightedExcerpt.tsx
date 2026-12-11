@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 import {
   buildCenteredExcerptPreviewRuns,
   buildExcerptHighlightRuns,
@@ -11,7 +11,7 @@ export interface HighlightedExcerptProps {
   readonly maxLen?: number;
 }
 
-export function HighlightedExcerpt({
+export const HighlightedExcerpt = memo(function HighlightedExcerpt({
   text,
   quoteSpans,
   diyukSpan,
@@ -55,4 +55,4 @@ export function HighlightedExcerpt({
       })}
     </>
   );
-}
+});

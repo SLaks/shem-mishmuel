@@ -52,6 +52,7 @@ import {
   getAllDataModuleLoaders,
   loadData,
   prefetchAllMaamarim,
+  prefetchMaamar as prefetchMaamarQuery,
   type AuditShardIndexDoc,
 } from "./data/queries.ts";
 import { useAppRouter } from "./hooks/useAppRouter.ts";
@@ -75,6 +76,7 @@ import {
   bumpMistakeRevision,
   bumpStudyRevision,
   getAppBridgeActions,
+  getAppBridgeSnapshot,
   patchAppBridgeSnapshot,
   registerAppBridgeActions,
   useAppSelector,
@@ -91,6 +93,7 @@ import type {
   Density,
   FontFamily,
   GraphDocument,
+  LineageTriadItem,
   Maamar,
   Manifest,
   MistakeModalTab,
@@ -98,10 +101,12 @@ import type {
   Parallel,
   ReturnTrailEntry,
   SelfRef,
+  SourceAppearance,
   SourcesDocument,
   StudyHubTab,
   StudyMode,
   Theme,
+  ThemeItem,
   ThemesDocument,
   TocAxis,
   TocDocument,
@@ -172,6 +177,7 @@ interface ControllerState {
   uiLang: UiLang;
   theme: Theme;
   activeView: ActiveView;
+  visitedViews: Record<ActiveView, boolean>;
   tocAxis: TocAxis;
   tocQuery: string;
   studyMode: StudyMode;
@@ -192,24 +198,38 @@ interface ControllerState {
   sources: SourcesDocument | null;
   themes: ThemesDocument | null;
   graph: GraphDocument | null;
-  graphReady: Promise<void>;
+  graphLoaded: boolean;
+  graphPromise: Promise<void> | null;
+  themesLoaded: boolean;
+  themesPromise: Promise<void> | null;
+  topicsLoaded: boolean;
+  topicsPromise: Promise<void> | null;
+  sourcesLoaded: boolean;
+  sourcesPromise: Promise<void> | null;
   collectiveMotifs: CollectiveMotifsDocument | null;
   collectiveMotifsById: Record<string, CollectiveMotif>;
-  collectiveMotifsReady: Promise<void>;
+  collectiveMotifsLoaded: boolean;
+  collectiveMotifsPromise: Promise<void> | null;
 
   auditsById: Record<string, AuditEntry>;
   auditShardIndex: AuditShardIndexDoc | null;
   auditShardPromises: Map<string, Promise<void>>;
   auditShardsLoaded: Set<string>;
-  auditsReady: Promise<void>;
+  auditsIndexLoaded: boolean;
+  auditsIndexPromise: Promise<void> | null;
 
   unresolvedById: Record<string, UnresolvedEntry>;
   unresolvedByCitId: Record<string, UnresolvedEntry>;
   unresolvedBySourceKey: Record<string, UnresolvedEntry[]>;
-  unresolvedReady: Promise<void>;
+  unresolvedLoaded: boolean;
+  unresolvedPromise: Promise<void> | null;
 
   flatTocList: TocEntry[];
   tocById: Record<string, TocEntry>;
+  tocIndexById: Record<string, number>;
+  themesById: Record<string, ThemeItem>;
+  triadsByMaamarId: Record<string, LineageTriadItem>;
+  sourcesByRef: Record<string, readonly SourceAppearance[]>;
   maamarCache: Record<string, Maamar>;
   collapsedTocGroups: Set<string>;
   openNoteSegs: Set<string>;
@@ -293,13 +313,25 @@ function findSegmentTargetEl(
   return null;
 }
 
+type MutableSnapshotPatch = {
+  -readonly [K in keyof AppBridgeSnapshot]?: AppBridgeSnapshot[K];
+};
+
+function setsHaveSameMembers(a: ReadonlySet<string>, b: ReadonlySet<string>): boolean {
+  if (a.size !== b.size) return false;
+  for (const item of a) {
+    if (!b.has(item)) return false;
+  }
+  return true;
+}
+
 function detectVisibleReaderPosition(): {
   readonly seg: number | null;
   readonly sub: number | null;
 } {
   if (window.scrollY < 90) return { seg: null, sub: null };
-  const segBlocks = Array.from(
-    document.querySelectorAll<HTMLElement>("#sefer-sheet .segment-block[data-seg]"),
+  const segBlocks = document.querySelectorAll<HTMLElement>(
+    "#sefer-sheet .segment-block[data-seg]",
   );
   if (segBlocks.length === 0) return { seg: null, sub: null };
 
@@ -307,12 +339,17 @@ function detectVisibleReaderPosition(): {
     document.querySelector(".top-bar")?.getBoundingClientRect().height ?? 60;
   const readingLine = Math.round(topBarH + 48);
 
+  let lo = 0;
+  let hi = segBlocks.length - 1;
   let activeBlock: HTMLElement | null = null;
-  for (const block of segBlocks) {
-    if (block.getBoundingClientRect().top <= readingLine) {
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    const block = segBlocks[mid];
+    if (block !== undefined && block.getBoundingClientRect().top <= readingLine) {
       activeBlock = block;
+      lo = mid + 1;
     } else {
-      break;
+      hi = mid - 1;
     }
   }
   if (activeBlock === null) return { seg: null, sub: null };
@@ -321,17 +358,22 @@ function detectVisibleReaderPosition(): {
   const segNum = Number.isFinite(segParsed) && segParsed > 0 ? segParsed : null;
   if (segNum === null) return { seg: null, sub: null };
 
-  const subBlocks = Array.from(
-    activeBlock.querySelectorAll<HTMLElement>(".sub-segment-block[data-sub]"),
+  const subBlocks = activeBlock.querySelectorAll<HTMLElement>(
+    ".sub-segment-block[data-sub]",
   );
   let subNum: number | null = null;
   if (subBlocks.length > 0) {
+    let sLo = 0;
+    let sHi = subBlocks.length - 1;
     let activeSub = subBlocks[0];
-    for (const sb of subBlocks) {
-      if (sb.getBoundingClientRect().top <= readingLine) {
+    while (sLo <= sHi) {
+      const sMid = (sLo + sHi) >> 1;
+      const sb = subBlocks[sMid];
+      if (sb !== undefined && sb.getBoundingClientRect().top <= readingLine) {
         activeSub = sb;
+        sLo = sMid + 1;
       } else {
-        break;
+        sHi = sMid - 1;
       }
     }
     if (activeSub !== undefined) {
@@ -346,6 +388,7 @@ function detectVisibleReaderPosition(): {
 export function App(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
   const activeView = useAppSelector((s) => s.activeView);
+  const visitedViews = useAppSelector((s) => s.visitedViews);
   const focusMode = useAppSelector((s) => s.focusMode);
   const isDrawerDockedPref = useAppSelector((s) => s.isDrawerDocked);
   const activeModalType = useAppSelector((s) => s.activeModalType);
@@ -356,13 +399,16 @@ export function App(): ReactNode {
   const auditId = useAppSelector((s) => s.activeDrawerAuditId);
   const sr = useAppSelector((s) => s.activeDrawerSelfRef);
 
-  const [loadingMaamarHeaderHe, setLoadingMaamarHeaderHe] = useState<
-    string | null
-  >(null);
-  const [corpusError, setCorpusError] = useState<string | null>(null);
-  const [viewportWidth, setViewportWidth] = useState<number>(() =>
-    typeof window !== "undefined" ? window.innerWidth : 1280,
-  );
+  const [viewportFlags, setViewportFlags] = useState<{
+    readonly isMobileViewport: boolean;
+    readonly isDesktopDockViewport: boolean;
+  }>(() => {
+    const w = typeof window !== "undefined" ? window.innerWidth : 1280;
+    return {
+      isMobileViewport: w <= MOBILE_BREAKPOINT,
+      isDesktopDockViewport: w >= DESKTOP_DOCK_BREAKPOINT,
+    };
+  });
 
   const topBarRef = useRef<HTMLElement | null>(null);
   const tocSidebarRef = useRef<HTMLElement | null>(null);
@@ -388,6 +434,7 @@ export function App(): ReactNode {
       uiLang: readSavedLang(),
       theme: initialTheme,
       activeView: "reader",
+      visitedViews: { reader: false, topics: false, sources: false, themes: false },
       tocAxis: "parsha",
       tocQuery: "",
       studyMode: "elucidated",
@@ -412,24 +459,38 @@ export function App(): ReactNode {
       sources: null,
       themes: null,
       graph: null,
-      graphReady: Promise.resolve(),
+      graphLoaded: false,
+      graphPromise: null,
+      themesLoaded: false,
+      themesPromise: null,
+      topicsLoaded: false,
+      topicsPromise: null,
+      sourcesLoaded: false,
+      sourcesPromise: null,
       collectiveMotifs: null,
       collectiveMotifsById: {},
-      collectiveMotifsReady: Promise.resolve(),
+      collectiveMotifsLoaded: false,
+      collectiveMotifsPromise: null,
 
       auditsById: {},
       auditShardIndex: null,
       auditShardPromises: new Map(),
       auditShardsLoaded: new Set(),
-      auditsReady: Promise.resolve(),
+      auditsIndexLoaded: false,
+      auditsIndexPromise: null,
 
       unresolvedById: {},
       unresolvedByCitId: {},
       unresolvedBySourceKey: {},
-      unresolvedReady: Promise.resolve(),
+      unresolvedLoaded: false,
+      unresolvedPromise: null,
 
       flatTocList: [],
       tocById: {},
+      tocIndexById: {},
+      themesById: {},
+      triadsByMaamarId: {},
+      sourcesByRef: {},
       maamarCache: {},
       collapsedTocGroups: new Set(),
       openNoteSegs: new Set(),
@@ -480,6 +541,10 @@ export function App(): ReactNode {
 
     let toastTimer: ReturnType<typeof setTimeout> | undefined;
     let scrollSpyTimer: ReturnType<typeof setTimeout> | undefined;
+    let adjPrefetchTimer: ReturnType<typeof setTimeout> | undefined;
+    let progressRafId: number | null = null;
+    let lastProgressPct = -1;
+    let lastTopBarH = -1;
     let suppressScrollSpyUntil = 0;
     let routeTransitionDepth = 0;
     let mounted = true;
@@ -665,7 +730,7 @@ export function App(): ReactNode {
       } else if (st.activeView === "themes") {
         const thm =
           st.focusedThemeId !== null
-            ? st.themes?.themes.find((x) => x.theme_id === st.focusedThemeId)
+            ? st.themesById[st.focusedThemeId]
             : undefined;
         document.title =
           thm !== undefined
@@ -685,10 +750,13 @@ export function App(): ReactNode {
       const h = Math.round(
         topBarRef.current?.getBoundingClientRect().height ?? 60,
       );
-      document.documentElement.style.setProperty("--topbar-h", `${String(h)}px`);
+      if (h !== lastTopBarH) {
+        lastTopBarH = h;
+        document.documentElement.style.setProperty("--topbar-h", `${String(h)}px`);
+      }
     };
 
-    const syncStaticLinkHrefs = (): void => {
+    const computeStaticLinkPatch = (): Partial<AppBridgeSnapshot> => {
       const readerHref =
         st.lastReaderRoute !== null
           ? router.buildUrl(st.lastReaderRoute)
@@ -708,18 +776,34 @@ export function App(): ReactNode {
       const provenanceHref = router.buildUrl(
         getCurrentStateRoute({ modal: "provenance" }),
       );
-      patchAppBridgeSnapshot({
-        mainTabHrefs: {
+      const cur = getAppBridgeSnapshot();
+      const prev = cur.mainTabHrefs;
+      const out: MutableSnapshotPatch = {};
+      if (
+        prev.reader !== readerHref ||
+        prev.topics !== topicsHref ||
+        prev.sources !== sourcesHref ||
+        prev.themes !== themesHref
+      ) {
+        out.mainTabHrefs = {
           reader: readerHref,
           topics: topicsHref,
           sources: sourcesHref,
           themes: themesHref,
-        },
-        provenanceHref,
-      });
+        };
+      }
+      if (cur.provenanceHref !== provenanceHref) {
+        out.provenanceHref = provenanceHref;
+      }
+      return out;
+    };
+
+    const syncStaticLinkHrefs = (): void => {
+      patchAppBridgeSnapshot(computeStaticLinkPatch());
     };
 
     const setUiLanguage = (lang: UiLang): void => {
+      if (st.uiLang === lang) return;
       st.uiLang = lang;
       try {
         localStorage.setItem("sm_ui_lang", lang);
@@ -735,10 +819,10 @@ export function App(): ReactNode {
     const closeMobileToc = (
       opts: { readonly restoreFocus?: boolean } = {},
     ): void => {
-      const wasOpen = st.isMobileTocOpen;
+      if (!st.isMobileTocOpen) return;
       st.isMobileTocOpen = false;
       patchAppBridgeSnapshot({ isMobileTocOpen: false });
-      if (opts.restoreFocus === true && wasOpen) {
+      if (opts.restoreFocus === true) {
         const btn = document.getElementById("btn-mobile-toc");
         if (btn !== null && btn.offsetParent !== null) btn.focus();
       }
@@ -747,10 +831,10 @@ export function App(): ReactNode {
     const closeMobileControls = (
       opts: { readonly restoreFocus?: boolean } = {},
     ): void => {
-      const wasOpen = st.isMobileControlsOpen;
+      if (!st.isMobileControlsOpen) return;
       st.isMobileControlsOpen = false;
       patchAppBridgeSnapshot({ isMobileControlsOpen: false });
-      if (opts.restoreFocus === true && wasOpen) {
+      if (opts.restoreFocus === true) {
         const btn = document.getElementById("btn-mobile-controls");
         if (btn !== null && btn.offsetParent !== null) btn.focus();
       }
@@ -760,8 +844,10 @@ export function App(): ReactNode {
       opts: { readonly focusTarget?: "close" | "search" } = {},
     ): void => {
       closeMobileControls();
-      st.isMobileTocOpen = true;
-      patchAppBridgeSnapshot({ isMobileTocOpen: true });
+      if (!st.isMobileTocOpen) {
+        st.isMobileTocOpen = true;
+        patchAppBridgeSnapshot({ isMobileTocOpen: true });
+      }
       requestAnimationFrame(() => {
         tocSidebarRef.current
           ?.querySelector(".toc-maamar-btn.active")
@@ -776,11 +862,14 @@ export function App(): ReactNode {
 
     const openMobileControls = (): void => {
       closeMobileToc();
-      st.isMobileControlsOpen = true;
-      patchAppBridgeSnapshot({ isMobileControlsOpen: true });
+      if (!st.isMobileControlsOpen) {
+        st.isMobileControlsOpen = true;
+        patchAppBridgeSnapshot({ isMobileControlsOpen: true });
+      }
     };
 
     const closeDisplayPrefs = (): void => {
+      if (!st.isDisplayPrefsOpen) return;
       st.isDisplayPrefsOpen = false;
       patchAppBridgeSnapshot({ isDisplayPrefsOpen: false });
     };
@@ -798,10 +887,224 @@ export function App(): ReactNode {
       router.flushSearchUrlSync(() => getCurrentStateRoute());
     };
 
+    const ensureThemesLoaded = (): Promise<void> => {
+      if (st.themesLoaded) return Promise.resolve();
+      if (st.themesPromise !== null) return st.themesPromise;
+      st.themesPromise = fetchThemes()
+        .then((themesDoc) => {
+          if (!mounted) return;
+          st.themes = themesDoc;
+          const byId: Record<string, ThemeItem> = {};
+          for (const t of themesDoc.themes) {
+            byId[t.theme_id] = t;
+          }
+          st.themesById = byId;
+          st.themesLoaded = true;
+          patchAppBridgeSnapshot({ themes: themesDoc, themesById: byId });
+        })
+        .catch(() => {
+          st.themesLoaded = true;
+        });
+      return st.themesPromise;
+    };
+
+    const ensureGraphLoaded = (): Promise<void> => {
+      if (st.graphLoaded) return Promise.resolve();
+      if (st.graphPromise !== null) return st.graphPromise;
+      const graphPath = st.manifest?.entrypoints.beit_midrash_graph;
+      if (graphPath === undefined || graphPath === "") {
+        st.graphLoaded = true;
+        return Promise.resolve();
+      }
+      st.graphPromise = fetchGraph(graphPath)
+        .then((gDoc) => {
+          if (!mounted) return;
+          st.graph = gDoc;
+          const byMid: Record<string, LineageTriadItem> = {};
+          for (const tr of gDoc.lineage_triads ?? []) {
+            if (tr.maamar_id !== "" && byMid[tr.maamar_id] === undefined) {
+              byMid[tr.maamar_id] = tr;
+            }
+          }
+          st.triadsByMaamarId = byMid;
+          st.graphLoaded = true;
+          patchAppBridgeSnapshot({ graph: gDoc, triadsByMaamarId: byMid });
+        })
+        .catch(() => {
+          st.graph = null;
+          st.triadsByMaamarId = {};
+          st.graphLoaded = true;
+        });
+      return st.graphPromise;
+    };
+
+    const ensureTopicsLoaded = (): Promise<void> => {
+      if (st.topicsLoaded) return Promise.resolve();
+      if (st.topicsPromise !== null) return st.topicsPromise;
+      st.topicsPromise = fetchTopics()
+        .then((topicsDoc) => {
+          if (!mounted) return;
+          st.topics = topicsDoc;
+          st.topicsLoaded = true;
+          patchAppBridgeSnapshot({ topics: topicsDoc });
+        })
+        .catch(() => {
+          st.topicsLoaded = true;
+        });
+      return st.topicsPromise;
+    };
+
+    const ensureSourcesLoaded = (): Promise<void> => {
+      if (st.sourcesLoaded) return Promise.resolve();
+      if (st.sourcesPromise !== null) return st.sourcesPromise;
+      st.sourcesPromise = fetchSources()
+        .then((sourcesDoc) => {
+          if (!mounted) return;
+          st.sources = sourcesDoc;
+          const byRef: Record<string, SourceAppearance[]> = {};
+          for (const corp of sourcesDoc.corpora) {
+            for (const bk of corp.books) {
+              for (const loc of bk.loci) {
+                if (loc.sefaria_ref !== "") {
+                  const existing = byRef[loc.sefaria_ref];
+                  if (existing !== undefined) {
+                    existing.push(...loc.appearances);
+                  } else {
+                    byRef[loc.sefaria_ref] = [...loc.appearances];
+                  }
+                }
+              }
+            }
+          }
+          st.sourcesByRef = byRef;
+          st.sourcesLoaded = true;
+          patchAppBridgeSnapshot({ sources: sourcesDoc, sourcesByRef: byRef });
+        })
+        .catch(() => {
+          st.sourcesLoaded = true;
+        });
+      return st.sourcesPromise;
+    };
+
+    const ensureCollectiveMotifsLoaded = (): Promise<void> => {
+      if (st.collectiveMotifsLoaded) return Promise.resolve();
+      if (st.collectiveMotifsPromise !== null) return st.collectiveMotifsPromise;
+      const cmPath = st.manifest?.entrypoints.collective_motifs;
+      if (cmPath === undefined || cmPath === "") {
+        st.collectiveMotifsLoaded = true;
+        return Promise.resolve();
+      }
+      st.collectiveMotifsPromise = fetchCollectiveMotifs(cmPath)
+        .then((cmDoc) => {
+          if (!mounted) return;
+          st.collectiveMotifs = cmDoc;
+          const byId: Record<string, CollectiveMotif> = {};
+          for (const m of cmDoc.motifs) {
+            if (m.motif_id !== "") byId[m.motif_id] = m;
+          }
+          st.collectiveMotifsById = byId;
+          st.collectiveMotifsLoaded = true;
+          patchAppBridgeSnapshot({
+            collectiveMotifs: cmDoc,
+            collectiveMotifsById: byId,
+          });
+        })
+        .catch(() => {
+          st.collectiveMotifs = null;
+          st.collectiveMotifsById = {};
+          st.collectiveMotifsLoaded = true;
+        });
+      return st.collectiveMotifsPromise;
+    };
+
+    const ensureUnresolvedLoaded = (): Promise<void> => {
+      if (st.unresolvedLoaded) return Promise.resolve();
+      if (st.unresolvedPromise !== null) return st.unresolvedPromise;
+      const unresPath = st.manifest?.entrypoints.unresolved_sources;
+      if (unresPath === undefined || unresPath === "") {
+        st.unresolvedLoaded = true;
+        return Promise.resolve();
+      }
+      st.unresolvedPromise = fetchUnresolved(unresPath)
+        .then((unresDoc) => {
+          if (!mounted) return;
+          st.unresolvedById = {};
+          st.unresolvedByCitId = {};
+          st.unresolvedBySourceKey = {};
+          for (const entry of unresDoc.entries ?? []) {
+            if (entry.unresolved_id !== "") {
+              st.unresolvedById[entry.unresolved_id] = entry;
+            }
+            if (entry.citation_id !== "") {
+              st.unresolvedByCitId[entry.citation_id] = entry;
+            }
+            if (entry.source_key !== undefined && entry.source_key !== "") {
+              const list = st.unresolvedBySourceKey[entry.source_key] ?? [];
+              list.push(entry);
+              st.unresolvedBySourceKey[entry.source_key] = list;
+            }
+          }
+          st.unresolvedLoaded = true;
+          patchAppBridgeSnapshot({
+            unresolvedById: { ...st.unresolvedById },
+            unresolvedByCitId: { ...st.unresolvedByCitId },
+            unresolvedBySourceKey: { ...st.unresolvedBySourceKey },
+          });
+        })
+        .catch(() => {
+          st.unresolvedLoaded = true;
+        });
+      return st.unresolvedPromise;
+    };
+
+    const ensureAuditIndexLoaded = (): Promise<void> => {
+      if (st.auditsIndexLoaded) return Promise.resolve();
+      if (st.auditsIndexPromise !== null) return st.auditsIndexPromise;
+      const audPath = st.manifest?.entrypoints.audits;
+      if (audPath === undefined || audPath === "") {
+        st.auditsIndexLoaded = true;
+        return Promise.resolve();
+      }
+      st.auditsIndexPromise = fetchAuditShard(audPath)
+        .then(async (audDoc) => {
+          if (!mounted) return;
+          if (audDoc.audits !== undefined) {
+            for (const a of audDoc.audits) {
+              st.auditsById[a.audit_id] = a;
+            }
+            st.auditsIndexLoaded = true;
+            patchAppBridgeSnapshot({ auditsById: { ...st.auditsById } });
+            return;
+          }
+          if (audDoc.files !== undefined) {
+            st.auditShardIndex = audDoc;
+            const globalPath =
+              st.manifest?.entrypoints.audits_global ?? "data/audits/global.json";
+            try {
+              const gDoc = await fetchAuditShard(globalPath);
+              for (const a of gDoc.audits ?? []) {
+                st.auditsById[a.audit_id] = a;
+              }
+            } catch {
+              // ignore missing global shard
+            }
+            st.auditShardsLoaded.add("global");
+            st.auditsIndexLoaded = true;
+            patchAppBridgeSnapshot({ auditsById: { ...st.auditsById } });
+            return;
+          }
+          st.auditsIndexLoaded = true;
+        })
+        .catch(() => {
+          st.auditsIndexLoaded = true;
+        });
+      return st.auditsIndexPromise;
+    };
+
     const ensureAuditsForSection = async (
       sectionId: string | undefined | null,
     ): Promise<void> => {
-      await st.auditsReady;
+      await ensureAuditIndexLoaded();
       if (sectionId === undefined || sectionId === null || st.auditShardIndex === null) {
         return;
       }
@@ -821,11 +1124,14 @@ export function App(): ReactNode {
       const relPath = pattern.replace("{section_id}", secKey);
       const p = fetchAuditShard(relPath)
         .then((audDoc) => {
-          for (const a of audDoc.audits ?? []) {
+          const items = audDoc.audits ?? [];
+          for (const a of items) {
             st.auditsById[a.audit_id] = a;
           }
           st.auditShardsLoaded.add(secKey);
-          patchAppBridgeSnapshot({ auditsById: { ...st.auditsById } });
+          if (items.length > 0) {
+            patchAppBridgeSnapshot({ auditsById: { ...st.auditsById } });
+          }
         })
         .catch(() => {
           st.auditShardsLoaded.add(secKey);
@@ -838,7 +1144,7 @@ export function App(): ReactNode {
       auditId: string | null,
       sectionHint: string | null = null,
     ): Promise<AuditEntry | null> => {
-      await st.auditsReady;
+      await ensureAuditIndexLoaded();
       if (auditId === null || auditId === "") return null;
       const direct = st.auditsById[auditId];
       if (direct !== undefined) return direct;
@@ -861,6 +1167,7 @@ export function App(): ReactNode {
     };
 
     const ensureAllMaamarimLoadedForQuestions = async (): Promise<void> => {
+      const beforeCount = Object.keys(st.maamarCache).length;
       await prefetchAllMaamarim(st.flatTocList, {
         concurrency: 12,
         existingCache: st.maamarCache,
@@ -868,23 +1175,24 @@ export function App(): ReactNode {
           st.maamarCache[id] = m;
         },
       });
-      patchAppBridgeSnapshot({ maamarCache: { ...st.maamarCache } });
+      if (Object.keys(st.maamarCache).length > beforeCount) {
+        patchAppBridgeSnapshot({ maamarCache: { ...st.maamarCache } });
+      }
     };
 
-    const syncDrawerBridgeState = (): void => {
-      patchAppBridgeSnapshot({
-        activeDrawerCit: st.activeDrawerCit,
-        activeDrawerAnchorIdx: st.activeDrawerAnchorIdx,
-        activeDrawerFootnoteNum: st.activeDrawerFootnoteNum,
-        activeDrawerAuditId: st.activeDrawerAuditId,
-        activeDrawerParallelId: st.activeDrawerParallelId,
-        activeDrawerParallel: st.activeDrawerParallel,
-        activeDrawerSelfRefId: st.activeDrawerSelfRefId,
-        activeDrawerSelfRef: st.activeDrawerSelfRef,
-      });
-    };
-
-    const closeDrawerState = (): void => {
+    const applyDrawerCloseToPatch = (patch: MutableSnapshotPatch): void => {
+      if (
+        st.activeDrawerCit === null &&
+        st.activeDrawerAnchorIdx === null &&
+        st.activeDrawerFootnoteNum === null &&
+        st.activeDrawerAuditId === null &&
+        st.activeDrawerParallelId === null &&
+        st.activeDrawerParallel === null &&
+        st.activeDrawerSelfRefId === null &&
+        st.activeDrawerSelfRef === null
+      ) {
+        return;
+      }
       st.activeDrawerCit = null;
       st.activeDrawerAnchorIdx = null;
       st.activeDrawerFootnoteNum = null;
@@ -893,7 +1201,21 @@ export function App(): ReactNode {
       st.activeDrawerParallel = null;
       st.activeDrawerSelfRefId = null;
       st.activeDrawerSelfRef = null;
-      syncDrawerBridgeState();
+      patch.activeDrawerCit = null;
+      patch.activeDrawerAnchorIdx = null;
+      patch.activeDrawerFootnoteNum = null;
+      patch.activeDrawerAuditId = null;
+      patch.activeDrawerParallelId = null;
+      patch.activeDrawerParallel = null;
+      patch.activeDrawerSelfRefId = null;
+      patch.activeDrawerSelfRef = null;
+    };
+
+    const applyModalCloseToPatch = (patch: MutableSnapshotPatch): void => {
+      if (!st.isProvenanceModalOpen && st.activeModalType === null) return;
+      st.isProvenanceModalOpen = false;
+      st.activeModalType = null;
+      patch.activeModalType = null;
     };
 
     const closeDrawerByNav = (): void => {
@@ -937,6 +1259,7 @@ export function App(): ReactNode {
     };
 
     const closeProvenanceModalState = (): void => {
+      if (!st.isProvenanceModalOpen && st.activeModalType === null) return;
       st.isProvenanceModalOpen = false;
       st.activeModalType = null;
       patchAppBridgeSnapshot({ activeModalType: null });
@@ -958,7 +1281,6 @@ export function App(): ReactNode {
     };
 
     const openSearchModal = (): void => {
-      patchAppBridgeSnapshot({ maamarCache: { ...st.maamarCache } });
       openModalShell("search");
     };
 
@@ -1150,13 +1472,14 @@ export function App(): ReactNode {
               ),
             };
 
-      bumpMistakeRevision();
+      st.activeModalType = "mistakes";
       patchAppBridgeSnapshot({
+        mistakeRevision: getAppBridgeSnapshot().mistakeRevision + 1,
         mistakeModalTab: st.mistakeModalTab,
         mistakeConfirmClear: st.mistakeConfirmClear,
         mistakeDraft: st.mistakeDraft,
+        activeModalType: "mistakes",
       });
-      openModalShell("mistakes");
     };
 
     const toggleFocusMode = (): void => {
@@ -1273,8 +1596,8 @@ export function App(): ReactNode {
         patchAppBridgeSnapshot({
           currentSegIndex: route.seg,
           currentSubSegIndex: route.sub,
+          ...computeStaticLinkPatch(),
         });
-        syncStaticLinkHrefs();
         return;
       }
 
@@ -1314,6 +1637,7 @@ export function App(): ReactNode {
         const prevMode = st.studyMode;
         const prevAxis = st.tocAxis;
         const prevQuery = st.tocQuery;
+        const prevRevealed = st.kinyanRevealed;
 
         const targetView: ActiveView =
           route.view === "topics" ||
@@ -1349,7 +1673,11 @@ export function App(): ReactNode {
         if (!keepMobileTocOpen) closeMobileToc();
 
         st.activeView = targetView;
-        patchAppBridgeSnapshot({ activeView: targetView });
+        const patch: MutableSnapshotPatch = { activeView: targetView };
+        if (!st.visitedViews[targetView]) {
+          st.visitedViews = { ...st.visitedViews, [targetView]: true };
+          patch.visitedViews = st.visitedViews;
+        }
 
         if (targetView === "reader") {
           const maamarId = resolvedMaamarId;
@@ -1371,6 +1699,7 @@ export function App(): ReactNode {
 
           const nextRevealed = parseRevealedParam(route.revealed);
           const maamarChanged = maamarId !== prevMaamarId;
+          let returnTrailMutated = false;
           if (maamarChanged) {
             st.iyunStreamFilter = "all";
             st.iyunCourtFilter = "all";
@@ -1389,6 +1718,7 @@ export function App(): ReactNode {
                   titleHe: prevTitle,
                 },
               ].slice(-6);
+              returnTrailMutated = true;
             }
           }
           const segChanged = route.seg !== prevSeg || route.sub !== prevSub;
@@ -1402,23 +1732,28 @@ export function App(): ReactNode {
           st.highlightedKushyaId = route.kushya;
           st.kinyanRevealed = nextRevealed;
 
+          let maamarCacheMutated = false;
           if (
             maamarId !== null &&
             tocEntry !== undefined &&
             st.maamarCache[maamarId] === undefined
           ) {
-            if (mounted) setLoadingMaamarHeaderHe(tocEntry.header_he);
+            if (mounted && st.currentMaamar === null) {
+              patchAppBridgeSnapshot({
+                activeView: targetView,
+                visitedViews: st.visitedViews,
+                loadingMaamarHeaderHe: tocEntry.header_he,
+              });
+            }
             const loaded = await fetchMaamar(maamarId, tocEntry.shard_path);
             if (!mounted || navCtx.signal?.aborted === true) return;
             st.maamarCache[maamarId] = loaded;
-            setLoadingMaamarHeaderHe(null);
+            maamarCacheMutated = true;
+            patch.loadingMaamarHeaderHe = null;
           }
 
           if (maamarId !== null && st.maamarCache[maamarId] !== undefined) {
             st.currentMaamar = st.maamarCache[maamarId];
-            void ensureAuditsForSection(
-              st.currentMaamar.section_id || tocEntry?.section_id,
-            );
             if (maamarChanged) {
               const prior = getLastRead();
               if (
@@ -1439,23 +1774,46 @@ export function App(): ReactNode {
             });
           }
 
+          if (adjPrefetchTimer !== undefined) clearTimeout(adjPrefetchTimer);
+          const curIdx = maamarId !== null ? st.tocIndexById[maamarId] : undefined;
+          if (curIdx !== undefined) {
+            adjPrefetchTimer = setTimeout(() => {
+              if (!mounted) return;
+              const prevEntry = curIdx > 0 ? st.flatTocList[curIdx - 1] : undefined;
+              const nextEntry =
+                curIdx + 1 < st.flatTocList.length
+                  ? st.flatTocList[curIdx + 1]
+                  : undefined;
+              if (prevEntry !== undefined && st.maamarCache[prevEntry.maamar_id] === undefined) {
+                prefetchMaamarQuery(prevEntry.maamar_id, prevEntry.shard_path);
+              }
+              if (nextEntry !== undefined && st.maamarCache[nextEntry.maamar_id] === undefined) {
+                prefetchMaamarQuery(nextEntry.maamar_id, nextEntry.shard_path);
+              }
+            }, 80);
+          }
+
           suppressScrollSpyUntil = performance.now() + 350;
-          patchAppBridgeSnapshot({
-            maamarCache: { ...st.maamarCache },
-            tocAxis: st.tocAxis,
-            tocQuery: st.tocQuery,
-            studyMode: st.studyMode,
-            iyunStreamFilter: st.iyunStreamFilter,
-            iyunCourtFilter: st.iyunCourtFilter,
-            returnTrail: [...st.returnTrail],
-            currentMaamarId: st.currentMaamarId,
-            currentMaamar: st.currentMaamar,
-            currentSegIndex: st.currentSegIndex,
-            currentSubSegIndex: st.currentSubSegIndex,
-            highlightedKushyaId: st.highlightedKushyaId,
-            kinyanRevealed: new Set(st.kinyanRevealed),
-            continueReading: st.continueReading,
-          });
+          if (maamarCacheMutated) {
+            patch.maamarCache = { ...st.maamarCache };
+          }
+          patch.tocAxis = st.tocAxis;
+          patch.tocQuery = st.tocQuery;
+          patch.studyMode = st.studyMode;
+          patch.iyunStreamFilter = st.iyunStreamFilter;
+          patch.iyunCourtFilter = st.iyunCourtFilter;
+          if (returnTrailMutated) {
+            patch.returnTrail = [...st.returnTrail];
+          }
+          patch.currentMaamarId = st.currentMaamarId;
+          patch.currentMaamar = st.currentMaamar;
+          patch.currentSegIndex = st.currentSegIndex;
+          patch.currentSubSegIndex = st.currentSubSegIndex;
+          patch.highlightedKushyaId = st.highlightedKushyaId;
+          if (!setsHaveSameMembers(prevRevealed, nextRevealed)) {
+            patch.kinyanRevealed = new Set(st.kinyanRevealed);
+          }
+          patch.continueReading = st.continueReading;
 
           st.lastReaderRoute = {
             ...route,
@@ -1535,38 +1893,50 @@ export function App(): ReactNode {
                 suppressScrollSpyUntil = performance.now() + 900;
                 window.scrollTo({
                   top: 0,
-                  behavior:
-                    navCtx.navigationType === "traverse" ? "auto" : "smooth",
+                  behavior: "auto",
                 });
               }
             }
           });
 
           if (route.footnote !== null) {
-            await Promise.all([
-              ensureAuditsForSection(st.currentMaamar?.section_id),
-              st.unresolvedReady,
-              st.collectiveMotifsReady,
-            ]);
-            if (!mounted || navCtx.signal?.aborted === true) return;
             const numberedCits = getNumberedCitations(st.currentMaamar);
             const foundCit = resolveCitationParam(numberedCits, route.footnote);
             if (foundCit !== null) {
+              if (isSourceTextUnavailable(foundCit) && !st.unresolvedLoaded) {
+                await ensureUnresolvedLoaded();
+                if (!mounted || navCtx.signal?.aborted === true) return;
+              }
+              void ensureAuditsForSection(st.currentMaamar?.section_id);
+              void ensureSourcesLoaded();
+              if (foundCit.motif_id !== undefined && foundCit.motif_id !== "") {
+                void ensureCollectiveMotifsLoaded();
+              }
+              const nextAnchorIdx = route.anchor ?? 0;
               st.activeDrawerCit = foundCit;
-              st.activeDrawerAnchorIdx = route.anchor ?? 0;
+              st.activeDrawerAnchorIdx = nextAnchorIdx;
               st.activeDrawerFootnoteNum = foundCit._num;
               st.activeDrawerAuditId = null;
               st.activeDrawerParallelId = null;
               st.activeDrawerParallel = null;
               st.activeDrawerSelfRefId = null;
               st.activeDrawerSelfRef = null;
-              syncDrawerBridgeState();
+              patch.activeDrawerCit = foundCit;
+              patch.activeDrawerAnchorIdx = nextAnchorIdx;
+              patch.activeDrawerFootnoteNum = foundCit._num;
+              patch.activeDrawerAuditId = null;
+              patch.activeDrawerParallelId = null;
+              patch.activeDrawerParallel = null;
+              patch.activeDrawerSelfRefId = null;
+              patch.activeDrawerSelfRef = null;
             } else {
-              closeDrawerState();
+              applyDrawerCloseToPatch(patch);
             }
           } else if (route.audit !== null) {
-            await ensureAuditLoaded(route.audit, st.currentMaamar?.section_id);
-            if (!mounted || navCtx.signal?.aborted === true) return;
+            if (st.auditsById[route.audit] === undefined) {
+              await ensureAuditLoaded(route.audit, st.currentMaamar?.section_id);
+              if (!mounted || navCtx.signal?.aborted === true) return;
+            }
             st.activeDrawerCit = null;
             st.activeDrawerAnchorIdx = null;
             st.activeDrawerFootnoteNum = null;
@@ -1575,14 +1945,20 @@ export function App(): ReactNode {
             st.activeDrawerParallel = null;
             st.activeDrawerSelfRefId = null;
             st.activeDrawerSelfRef = null;
-            syncDrawerBridgeState();
+            patch.activeDrawerCit = null;
+            patch.activeDrawerAnchorIdx = null;
+            patch.activeDrawerFootnoteNum = null;
+            patch.activeDrawerAuditId = route.audit;
+            patch.activeDrawerParallelId = null;
+            patch.activeDrawerParallel = null;
+            patch.activeDrawerSelfRefId = null;
+            patch.activeDrawerSelfRef = null;
           } else if (route.parallel !== null) {
-            await ensureAuditsForSection(st.currentMaamar?.section_id);
-            if (!mounted || navCtx.signal?.aborted === true) return;
             const parObj = (st.currentMaamar?.parallels ?? []).find(
               (p) => p.parallel_id === route.parallel,
             );
             if (parObj !== undefined) {
+              void ensureAuditsForSection(st.currentMaamar?.section_id);
               st.activeDrawerCit = null;
               st.activeDrawerAnchorIdx = null;
               st.activeDrawerFootnoteNum = null;
@@ -1591,9 +1967,16 @@ export function App(): ReactNode {
               st.activeDrawerParallel = parObj;
               st.activeDrawerSelfRefId = null;
               st.activeDrawerSelfRef = null;
-              syncDrawerBridgeState();
+              patch.activeDrawerCit = null;
+              patch.activeDrawerAnchorIdx = null;
+              patch.activeDrawerFootnoteNum = null;
+              patch.activeDrawerAuditId = null;
+              patch.activeDrawerParallelId = parObj.parallel_id;
+              patch.activeDrawerParallel = parObj;
+              patch.activeDrawerSelfRefId = null;
+              patch.activeDrawerSelfRef = null;
             } else {
-              closeDrawerState();
+              applyDrawerCloseToPatch(patch);
             }
           } else if (route.selfref !== null) {
             const srObj = (st.currentMaamar?.self_refs ?? []).find(
@@ -1608,27 +1991,51 @@ export function App(): ReactNode {
               st.activeDrawerParallel = null;
               st.activeDrawerSelfRefId = srObj.self_ref_id;
               st.activeDrawerSelfRef = srObj;
-              syncDrawerBridgeState();
+              patch.activeDrawerCit = null;
+              patch.activeDrawerAnchorIdx = null;
+              patch.activeDrawerFootnoteNum = null;
+              patch.activeDrawerAuditId = null;
+              patch.activeDrawerParallelId = null;
+              patch.activeDrawerParallel = null;
+              patch.activeDrawerSelfRefId = srObj.self_ref_id;
+              patch.activeDrawerSelfRef = srObj;
             } else {
-              closeDrawerState();
+              applyDrawerCloseToPatch(patch);
             }
           } else {
-            closeDrawerState();
+            applyDrawerCloseToPatch(patch);
           }
         } else if (targetView === "topics") {
-          closeDrawerState();
+          applyDrawerCloseToPatch(patch);
           st.topicSubtab = route.subtab;
           st.topicQuery = route.q;
           st.lastTopicsRoute = { ...route, view: "topics", modal: null };
-          patchAppBridgeSnapshot({
-            topicSubtab: st.topicSubtab,
-            topicQuery: st.topicQuery,
-          });
+          if (!st.topicsLoaded) {
+            patchAppBridgeSnapshot({
+              activeView: "topics",
+              visitedViews: st.visitedViews,
+              topicSubtab: st.topicSubtab,
+              topicQuery: st.topicQuery,
+            });
+            await ensureTopicsLoaded();
+            if (!mounted || navCtx.signal?.aborted === true) return;
+          }
+          patch.topicSubtab = st.topicSubtab;
+          patch.topicQuery = st.topicQuery;
           if (prevView !== "topics" && info?.isInitial !== true) {
             window.scrollTo({ top: 0, behavior: "auto" });
           }
         } else if (targetView === "sources") {
-          closeDrawerState();
+          applyDrawerCloseToPatch(patch);
+          if (!st.sourcesLoaded) {
+            patchAppBridgeSnapshot({
+              activeView: "sources",
+              visitedViews: st.visitedViews,
+              sourceQuery: route.q,
+            });
+            await ensureSourcesLoaded();
+            if (!mounted || navCtx.signal?.aborted === true) return;
+          }
           const validCorpus =
             route.corpus === "all" ||
             (st.sources?.corpora ?? []).some((c) => c.corpus_id === route.corpus)
@@ -1642,18 +2049,25 @@ export function App(): ReactNode {
             corpus: validCorpus,
             modal: null,
           };
-          patchAppBridgeSnapshot({
-            sourceCorpusFilter: st.sourceCorpusFilter,
-            sourceQuery: st.sourceQuery,
-          });
+          patch.sourceCorpusFilter = st.sourceCorpusFilter;
+          patch.sourceQuery = st.sourceQuery;
           if (prevView !== "sources" && info?.isInitial !== true) {
             window.scrollTo({ top: 0, behavior: "auto" });
           }
         } else {
-          closeDrawerState();
+          applyDrawerCloseToPatch(patch);
+          if (!st.themesLoaded) {
+            patchAppBridgeSnapshot({
+              activeView: "themes",
+              visitedViews: st.visitedViews,
+              focusedThemeId: route.themeId,
+            });
+            await ensureThemesLoaded();
+            if (!mounted || navCtx.signal?.aborted === true) return;
+          }
           st.focusedThemeId = route.themeId;
           st.lastThemesRoute = { ...route, view: "themes", modal: null };
-          patchAppBridgeSnapshot({ focusedThemeId: st.focusedThemeId });
+          patch.focusedThemeId = st.focusedThemeId;
           if (route.themeId !== null) {
             const themeId = route.themeId;
             requestAnimationFrame(() => {
@@ -1675,13 +2089,15 @@ export function App(): ReactNode {
           hideRtPopover();
           if (st.manifest !== null) {
             st.isProvenanceModalOpen = true;
-            openModalShell("provenance");
+            st.activeModalType = "provenance";
+            patch.activeModalType = "provenance";
           }
         } else {
-          closeProvenanceModalState();
+          applyModalCloseToPatch(patch);
         }
 
-        syncStaticLinkHrefs();
+        Object.assign(patch, computeStaticLinkPatch());
+        patchAppBridgeSnapshot(patch);
         updateDocumentTitle();
       } finally {
         routeTransitionDepth = Math.max(0, routeTransitionDepth - 1);
@@ -1887,15 +2303,11 @@ export function App(): ReactNode {
       ensureGraphAndAllMaamarimForTopics: async () => {
         await Promise.all([
           ensureAllMaamarimLoadedForQuestions(),
-          st.graphReady,
+          ensureGraphLoaded(),
         ]);
       },
-      ensureGraphForTopics: async () => {
-        await st.graphReady;
-      },
-      ensureCollectiveMotifsForTopics: async () => {
-        await st.collectiveMotifsReady;
-      },
+      ensureGraphForTopics: ensureGraphLoaded,
+      ensureCollectiveMotifsForTopics: ensureCollectiveMotifsLoaded,
       setFontFamily: (family) => {
         st.fontFamily = family;
         try {
@@ -1933,9 +2345,30 @@ export function App(): ReactNode {
       },
       loadDataModule: loadData,
       getAllDataModuleLoaders,
+      prefetchMaamar: (id) => {
+        if (st.maamarCache[id] !== undefined) return;
+        const entry = st.tocById[id];
+        if (entry !== undefined) {
+          prefetchMaamarQuery(id, entry.shard_path);
+        }
+      },
       cacheMaamar: (id, mDoc) => {
+        if (st.maamarCache[id] === mDoc) return;
         st.maamarCache[id] = mDoc;
         patchAppBridgeSnapshot({ maamarCache: { ...st.maamarCache } });
+      },
+      cacheMaamarBatch: (entries) => {
+        if (entries.length === 0) return;
+        let added = false;
+        for (const [id, mDoc] of entries) {
+          if (st.maamarCache[id] !== mDoc) {
+            st.maamarCache[id] = mDoc;
+            added = true;
+          }
+        }
+        if (added) {
+          patchAppBridgeSnapshot({ maamarCache: { ...st.maamarCache } });
+        }
       },
       applyPrintOptions: (opts: PrintOptions) => {
         const b = document.body;
@@ -2332,6 +2765,7 @@ export function App(): ReactNode {
     const onDocClick = (e: globalThis.MouseEvent): void => {
       const target = e.target as Element | null;
       if (
+        st.isDisplayPrefsOpen &&
         target?.closest("#display-prefs-popover, #btn-display-prefs") === null
       ) {
         closeDisplayPrefs();
@@ -2470,10 +2904,8 @@ export function App(): ReactNode {
         st.activeView === "reader" &&
         st.currentMaamarId !== null
       ) {
-        const idx = st.flatTocList.findIndex(
-          (x) => x.maamar_id === st.currentMaamarId,
-        );
-        if (idx >= 0) {
+        const idx = st.tocIndexById[st.currentMaamarId];
+        if (idx !== undefined) {
           const delta = e.key === "ArrowLeft" ? 1 : -1;
           const target = st.flatTocList[idx + delta];
           if (target !== undefined) {
@@ -2533,14 +2965,22 @@ export function App(): ReactNode {
       hidePreviewPopover();
 
       // Reading progress fill update without triggering React re-renders on scroll
-      const fill = document.getElementById("reading-progress-fill");
-      const sheet = document.getElementById("sefer-sheet");
-      if (fill !== null && sheet !== null && st.activeView === "reader") {
-        const rect = sheet.getBoundingClientRect();
-        const total = Math.max(1, sheet.offsetHeight - window.innerHeight * 0.55);
-        const scrolled = Math.max(0, -rect.top + 80);
-        const pct = Math.min(100, Math.max(0, Math.round((scrolled / total) * 100)));
-        fill.style.width = `${String(pct)}%`;
+      if (st.activeView === "reader" && progressRafId === null) {
+        progressRafId = requestAnimationFrame(() => {
+          progressRafId = null;
+          const fill = document.getElementById("reading-progress-fill");
+          const sheet = document.getElementById("sefer-sheet");
+          if (fill !== null && sheet !== null && st.activeView === "reader") {
+            const rect = sheet.getBoundingClientRect();
+            const total = Math.max(1, sheet.offsetHeight - window.innerHeight * 0.55);
+            const scrolled = Math.max(0, -rect.top + 80);
+            const pct = Math.min(100, Math.max(0, Math.round((scrolled / total) * 100)));
+            if (pct !== lastProgressPct) {
+              lastProgressPct = pct;
+              fill.style.width = `${String(pct)}%`;
+            }
+          }
+        });
       }
 
       if (
@@ -2572,13 +3012,35 @@ export function App(): ReactNode {
     const onResize = (): void => {
       hideRtPopover();
       syncTopBarHeight();
-      setViewportWidth(window.innerWidth);
-      if (window.innerWidth > MOBILE_BREAKPOINT) {
+      const w = window.innerWidth;
+      const nextMobile = w <= MOBILE_BREAKPOINT;
+      const nextDock = w >= DESKTOP_DOCK_BREAKPOINT;
+      setViewportFlags((prev) =>
+        prev.isMobileViewport === nextMobile &&
+        prev.isDesktopDockViewport === nextDock
+          ? prev
+          : { isMobileViewport: nextMobile, isDesktopDockViewport: nextDock },
+      );
+      if (!nextMobile) {
         closeMobileToc();
         closeMobileControls();
       }
     };
     window.addEventListener("resize", onResize, { passive: true });
+
+    const onStorage = (e: StorageEvent): void => {
+      if (
+        e.key === "sm_learned_v1" ||
+        e.key === "sm_bookmarks_v1" ||
+        e.key === "sm_notes_v1" ||
+        e.key === "sm_highlights_v1"
+      ) {
+        bumpStudyRevision();
+      } else if (e.key === "sm_mistakes_v1") {
+        bumpMistakeRevision();
+      }
+    };
+    window.addEventListener("storage", onStorage);
 
     if ("serviceWorker" in navigator && import.meta.env.PROD) {
       void navigator.serviceWorker.register("/sw.js").catch(() => undefined);
@@ -2586,22 +3048,17 @@ export function App(): ReactNode {
 
     const isMounted = (): boolean => mounted;
 
-    // Bootstrap corpus data & router
+    // Bootstrap core manifest + ToC first, then start router immediately;
+    // heavy secondary indexes load lazily on demand (themes + graph warm in background).
     void (async () => {
       try {
-        const [manifest, toc, topics, sources, themes] = await Promise.all([
+        const [manifest, toc] = await Promise.all([
           fetchManifest(),
           fetchToc(),
-          fetchTopics(),
-          fetchSources(),
-          fetchThemes(),
         ]);
         if (!isMounted()) return;
         st.manifest = manifest;
         st.toc = toc;
-        st.topics = topics;
-        st.sources = sources;
-        st.themes = themes;
 
         for (const vol of toc.volumes) {
           for (const sec of vol.sections) {
@@ -2621,8 +3078,10 @@ export function App(): ReactNode {
                     ? { era_label_he: yr.era_label_he }
                     : {}),
                 };
+                const idx = st.flatTocList.length;
                 st.flatTocList.push(enriched);
                 st.tocById[m.maamar_id] = enriched;
+                st.tocIndexById[m.maamar_id] = idx;
               }
             }
           }
@@ -2631,108 +3090,23 @@ export function App(): ReactNode {
         patchAppBridgeSnapshot({
           manifest,
           toc,
-          topics,
-          sources,
-          themes,
           flatTocList: st.flatTocList,
           tocById: st.tocById,
+          tocIndexById: st.tocIndexById,
         });
 
-        const graphPath = manifest.entrypoints.beit_midrash_graph;
-        st.graphReady =
-          graphPath !== undefined && graphPath !== ""
-            ? fetchGraph(graphPath)
-                .then((gDoc) => {
-                  st.graph = gDoc;
-                  patchAppBridgeSnapshot({ graph: gDoc });
-                })
-                .catch(() => {
-                  st.graph = null;
-                })
-            : Promise.resolve();
-
-        const collectiveMotifsPath = manifest.entrypoints.collective_motifs;
-        st.collectiveMotifsReady =
-          collectiveMotifsPath !== undefined && collectiveMotifsPath !== ""
-            ? fetchCollectiveMotifs(collectiveMotifsPath)
-                .then((cmDoc) => {
-                  st.collectiveMotifs = cmDoc;
-                  const byId: Record<string, CollectiveMotif> = {};
-                  for (const m of cmDoc.motifs) {
-                    if (m.motif_id !== "") byId[m.motif_id] = m;
-                  }
-                  st.collectiveMotifsById = byId;
-                  patchAppBridgeSnapshot({
-                    collectiveMotifs: cmDoc,
-                    collectiveMotifsById: byId,
-                  });
-                })
-                .catch(() => {
-                  st.collectiveMotifs = null;
-                  st.collectiveMotifsById = {};
-                })
-            : Promise.resolve();
-
-        st.auditsReady = fetchAuditShard(manifest.entrypoints.audits)
-          .then(async (audDoc) => {
-            if (audDoc.audits !== undefined) {
-              for (const a of audDoc.audits) {
-                st.auditsById[a.audit_id] = a;
-              }
-              patchAppBridgeSnapshot({ auditsById: { ...st.auditsById } });
-              return;
-            }
-            if (audDoc.files !== undefined) {
-              st.auditShardIndex = audDoc;
-              const globalPath =
-                manifest.entrypoints.audits_global ?? "data/audits/global.json";
-              try {
-                const gDoc = await fetchAuditShard(globalPath);
-                for (const a of gDoc.audits ?? []) {
-                  st.auditsById[a.audit_id] = a;
-                }
-              } catch {
-                // ignore missing global shard
-              }
-              st.auditShardsLoaded.add("global");
-              patchAppBridgeSnapshot({ auditsById: { ...st.auditsById } });
-            }
-          })
-          .catch(() => undefined);
-
-        const unresPath = manifest.entrypoints.unresolved_sources;
-        st.unresolvedReady = fetchUnresolved(unresPath)
-          .then((unresDoc) => {
-            st.unresolvedById = {};
-            st.unresolvedByCitId = {};
-            st.unresolvedBySourceKey = {};
-            for (const entry of unresDoc.entries ?? []) {
-              if (entry.unresolved_id !== "") {
-                st.unresolvedById[entry.unresolved_id] = entry;
-              }
-              if (entry.citation_id !== "") {
-                st.unresolvedByCitId[entry.citation_id] = entry;
-              }
-              if (entry.source_key !== undefined && entry.source_key !== "") {
-                const list = st.unresolvedBySourceKey[entry.source_key] ?? [];
-                list.push(entry);
-                st.unresolvedBySourceKey[entry.source_key] = list;
-              }
-            }
-            patchAppBridgeSnapshot({
-              unresolvedById: { ...st.unresolvedById },
-              unresolvedByCitId: { ...st.unresolvedByCitId },
-              unresolvedBySourceKey: { ...st.unresolvedBySourceKey },
-            });
-          })
-          .catch(() => undefined);
+        // Warm lightweight reader metadata (Related Themes + Lineage Triad) non-blockingly.
+        void ensureThemesLoaded();
+        void ensureGraphLoaded();
 
         // Canonicalize legacy hash URLs
         router.canonicalizeLegacyHash((id) => st.tocById[id] !== undefined);
         await router.start((route, ctx) => applyRoute(route, ctx));
       } catch (err) {
         if (isMounted()) {
-          setCorpusError(err instanceof Error ? err.message : String(err));
+          patchAppBridgeSnapshot({
+            corpusError: err instanceof Error ? err.message : String(err),
+          });
         }
       }
     })();
@@ -2742,6 +3116,8 @@ export function App(): ReactNode {
       clearPendingSelection();
       if (toastTimer !== undefined) clearTimeout(toastTimer);
       if (scrollSpyTimer !== undefined) clearTimeout(scrollSpyTimer);
+      if (adjPrefetchTimer !== undefined) clearTimeout(adjPrefetchTimer);
+      if (progressRafId !== null) cancelAnimationFrame(progressRafId);
       router.router.stop();
       ro?.disconnect();
       mq.removeEventListener("change", onMqChange);
@@ -2753,12 +3129,12 @@ export function App(): ReactNode {
       document.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("storage", onStorage);
     };
   }, [router]);
 
   // Derive shell overlay/dock/a11y flags cleanly
-  const isMobileViewport = viewportWidth <= MOBILE_BREAKPOINT;
-  const isDesktopDockViewport = viewportWidth >= DESKTOP_DOCK_BREAKPOINT;
+  const { isMobileViewport, isDesktopDockViewport } = viewportFlags;
 
   const drawerOpen =
     cit !== null || par !== null || auditId !== null || sr !== null;
@@ -2882,38 +3258,40 @@ export function App(): ReactNode {
           id="view-reader"
           className={`view-panel${activeView === "reader" ? " active" : ""}`}
         >
-          <SeferReader
-            loadingMaamarHeaderHe={loadingMaamarHeaderHe}
-            corpusError={corpusError}
-            readingProgressPct={0}
-          />
+          {(activeView === "reader" || visitedViews.reader) && <SeferReader />}
         </div>
 
         <div
           id="view-topics"
           className={`view-panel${activeView === "topics" ? " active" : ""}`}
         >
-          <div className="index-page-container">
-            <TopicsView />
-          </div>
+          {(activeView === "topics" || visitedViews.topics) && (
+            <div className="index-page-container">
+              <TopicsView />
+            </div>
+          )}
         </div>
 
         <div
           id="view-sources"
           className={`view-panel${activeView === "sources" ? " active" : ""}`}
         >
-          <div className="index-page-container">
-            <SourcesView />
-          </div>
+          {(activeView === "sources" || visitedViews.sources) && (
+            <div className="index-page-container">
+              <SourcesView />
+            </div>
+          )}
         </div>
 
         <div
           id="view-themes"
           className={`view-panel${activeView === "themes" ? " active" : ""}`}
         >
-          <div className="index-page-container">
-            <ThemesView />
-          </div>
+          {(activeView === "themes" || visitedViews.themes) && (
+            <div className="index-page-container">
+              <ThemesView />
+            </div>
+          )}
         </div>
       </div>
 

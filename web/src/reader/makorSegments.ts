@@ -19,7 +19,24 @@ import type {
   TypoCorrectionSpan,
 } from "../types/corpus.ts";
 
-const HEBREW_MARK_RE = /[\u0591-\u05BD\u05BF-\u05C7]/;
+function isHebrewMarkCode(code: number): boolean {
+  return code >= 0x0591 && code <= 0x05c7 && code !== 0x05be;
+}
+
+const RAW_TO_POINTED_CACHE = new WeakMap<
+  Segment,
+  { readonly pointed: string; readonly map: readonly number[] }
+>();
+
+function getCachedRawToPointedMap(segment: Segment, raw: string, pointed: string): readonly number[] {
+  const cached = RAW_TO_POINTED_CACHE.get(segment);
+  if (cached?.pointed === pointed) {
+    return cached.map;
+  }
+  const map = buildRawToPointedMap(raw, pointed);
+  RAW_TO_POINTED_CACHE.set(segment, { pointed, map });
+  return map;
+}
 
 export interface NumberedCitation extends Citation {
   readonly _num: number;
@@ -161,27 +178,30 @@ interface IndexedTypoSpan extends TypoCorrectionSpan {
  * in `pointed` (`source_nikud`), preserving maqaf (`U+05BE`) as structural text.
  */
 export function buildRawToPointedMap(raw: string, pointed: string): readonly number[] {
-  const map = new Array<number>(raw.length + 1);
+  const rawLen = raw.length;
+  const pointedLen = pointed.length;
+  const map = new Array<number>(rawLen + 1);
+  if (raw === pointed) {
+    for (let i = 0; i <= rawLen; i++) {
+      map[i] = i;
+    }
+    return map;
+  }
   let pIdx = 0;
-  for (let rIdx = 0; rIdx < raw.length; rIdx++) {
+  for (let rIdx = 0; rIdx < rawLen; rIdx++) {
     map[rIdx] = pIdx;
-    if (raw === pointed) {
-      pIdx++;
+    if (isHebrewMarkCode(raw.charCodeAt(rIdx))) {
       continue;
     }
-    const ch = raw[rIdx] ?? "";
-    if (HEBREW_MARK_RE.test(ch)) {
-      continue;
-    }
-    while (pIdx < pointed.length && HEBREW_MARK_RE.test(pointed[pIdx] ?? "")) {
+    while (pIdx < pointedLen && isHebrewMarkCode(pointed.charCodeAt(pIdx))) {
       pIdx++;
     }
-    if (pIdx < pointed.length) pIdx++;
-    while (pIdx < pointed.length && HEBREW_MARK_RE.test(pointed[pIdx] ?? "")) {
+    if (pIdx < pointedLen) pIdx++;
+    while (pIdx < pointedLen && isHebrewMarkCode(pointed.charCodeAt(pIdx))) {
       pIdx++;
     }
   }
-  map[raw.length] = pointed.length;
+  map[rawLen] = pointedLen;
   return map;
 }
 
@@ -215,7 +235,7 @@ export function buildAnnotatedMakorNodes(options: BuildMakorOptions): readonly M
   const rStart = Math.max(0, Math.min(raw.length, options.rangeStart ?? 0));
   const rEnd = Math.max(rStart, Math.min(raw.length, options.rangeEnd ?? raw.length));
 
-  const rawToPointedStart = buildRawToPointedMap(raw, pointed);
+  const rawToPointedStart = getCachedRawToPointedMap(segment, raw, pointed);
 
   const citEndMap = new Map<number, { cit: NumberedCitation; anchorIdx: number }[]>();
   const normCits: NormalizedCitAnchor[] = [];
@@ -236,6 +256,7 @@ export function buildAnnotatedMakorNodes(options: BuildMakorOptions): readonly M
       list.push({ cit: c, anchorIdx: aIdx });
     }
   }
+  normCits.sort((a, b) => a.cs - b.cs);
 
   const normSelfRefs: NormalizedSelfRef[] = [];
   for (const sr of selfRefs) {
@@ -246,6 +267,7 @@ export function buildAnnotatedMakorNodes(options: BuildMakorOptions): readonly M
     if (ce <= cs) continue;
     normSelfRefs.push({ cs, ce, sr });
   }
+  normSelfRefs.sort((a, b) => a.cs - b.cs);
 
   const segNum = String(segment.seg_index);
   const rawRtSpans: IndexedRtSpan[] = (segment.rashei_tevos ?? [])
@@ -406,6 +428,12 @@ export function buildAnnotatedMakorNodes(options: BuildMakorOptions): readonly M
   const seenRtTab = new Set<string>();
   const seenGlossTab = new Set<string>();
 
+  let citCursor = 0;
+  let srCursor = 0;
+  let tpIdx = 0;
+  let rtIdx = 0;
+  let glossIdx = 0;
+
   for (let k = 0; k < bounds.length - 1; k++) {
     const bStart = bounds[k];
     const bEnd = bounds[k + 1];
@@ -428,11 +456,41 @@ export function buildAnnotatedMakorNodes(options: BuildMakorOptions): readonly M
       text: sliceText,
     };
 
-    const activeCits = normCits.filter((nc) => nc.cs <= bStart && bEnd <= nc.ce);
-    const activeSr = normSelfRefs.find((nsr) => nsr.cs <= bStart && bEnd <= nsr.ce);
+    while (citCursor < normCits.length) {
+      const c = normCits[citCursor];
+      if (c === undefined || c.ce > bStart) break;
+      citCursor++;
+    }
+    const activeCits: NormalizedCitAnchor[] = [];
+    for (let j = citCursor; j < normCits.length; j++) {
+      const nc = normCits[j];
+      if (nc === undefined || nc.cs > bStart) break;
+      if (bEnd <= nc.ce) activeCits.push(nc);
+    }
+
+    while (srCursor < normSelfRefs.length) {
+      const s = normSelfRefs[srCursor];
+      if (s === undefined || s.ce > bStart) break;
+      srCursor++;
+    }
+    let activeSr: NormalizedSelfRef | undefined;
+    for (let j = srCursor; j < normSelfRefs.length; j++) {
+      const nsr = normSelfRefs[j];
+      if (nsr === undefined || nsr.cs > bStart) break;
+      if (bEnd <= nsr.ce) {
+        activeSr = nsr;
+        break;
+      }
+    }
     const inSelfRef = activeCits.length === 0 && Boolean(activeSr);
 
-    const tp = typoSpans.find((tItem) => tItem.ts <= bStart && bEnd <= tItem.te);
+    while (tpIdx < typoSpans.length) {
+      const tItem = typoSpans[tpIdx];
+      if (tItem === undefined || tItem.te > bStart) break;
+      tpIdx++;
+    }
+    const candTp = typoSpans[tpIdx];
+    const tp = candTp !== undefined && candTp.ts <= bStart && bEnd <= candTp.te ? candTp : undefined;
     let addTypoTab = false;
     if (tp) {
       addTypoTab = !inSelfRef && !seenTypoTab.has(tp._typoId);
@@ -451,7 +509,13 @@ export function buildAnnotatedMakorNodes(options: BuildMakorOptions): readonly M
       };
     }
 
-    const rt = rtSpans.find((r) => r.char_start <= bStart && bEnd <= r.char_end);
+    while (rtIdx < rtSpans.length) {
+      const rItem = rtSpans[rtIdx];
+      if (rItem === undefined || rItem.char_end > bStart) break;
+      rtIdx++;
+    }
+    const candRt = rtSpans[rtIdx];
+    const rt = candRt !== undefined && candRt.char_start <= bStart && bEnd <= candRt.char_end ? candRt : undefined;
     let addRtTab = false;
     if (rt) {
       addRtTab =
@@ -471,7 +535,13 @@ export function buildAnnotatedMakorNodes(options: BuildMakorOptions): readonly M
       };
     }
 
-    const gloss = glossSpans.find((g) => g.gs <= bStart && bEnd <= g.ge);
+    while (glossIdx < glossSpans.length) {
+      const gItem = glossSpans[glossIdx];
+      if (gItem === undefined || gItem.ge > bStart) break;
+      glossIdx++;
+    }
+    const candGloss = glossSpans[glossIdx];
+    const gloss = candGloss !== undefined && candGloss.gs <= bStart && bEnd <= candGloss.ge ? candGloss : undefined;
     if (gloss) {
       const addGlossTab =
         !inSelfRef &&

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 import type { Highlight, SegmentNote } from "../../../study-store.js";
 import { formatRefUi } from "../../../ui-helpers.js";
 import {
@@ -59,7 +59,7 @@ export interface SegmentCardProps {
   readonly onReportSeg: (segIndex: number) => void;
 }
 
-export function SegmentCard({
+export const SegmentCard = memo(function SegmentCard({
   segment,
   citations,
   selfRefs,
@@ -397,4 +397,4 @@ export function SegmentCard({
       )}
     </div>
   );
-}
+});

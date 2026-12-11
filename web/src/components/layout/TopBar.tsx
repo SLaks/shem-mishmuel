@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import type { ActiveView } from "../../types/corpus.ts";
@@ -11,7 +11,7 @@ interface MainTabSpec {
   readonly shortLabel: string;
 }
 
-export function TopBar(): ReactNode {
+export const TopBar = memo(function TopBar(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
   const theme = useAppSelector((s) => s.theme);
   const activeView = useAppSelector((s) => s.activeView);
@@ -392,4 +392,4 @@ export function TopBar(): ReactNode {
       </div>
     </div>
   );
-}
+});

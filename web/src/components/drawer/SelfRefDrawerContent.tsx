@@ -1,12 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, type ReactNode } from "react";
+import { memo, useEffect, type ReactNode } from "react";
 import { fetchMaamar, queryKeys } from "../../data/queries.ts";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import type { SelfRef } from "../../types/corpus.ts";
 import { intToGematria, safeHttpUrl } from "../../utils/format.ts";
 
-export function SelfRefDrawerContent({ sr }: { readonly sr: SelfRef }): ReactNode {
+export const SelfRefDrawerContent = memo(function SelfRefDrawerContent({ sr }: { readonly sr: SelfRef }): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
   const tocById = useAppSelector((s) => s.tocById);
   const maamarCache = useAppSelector((s) => s.maamarCache);
@@ -163,4 +163,4 @@ export function SelfRefDrawerContent({ sr }: { readonly sr: SelfRef }): ReactNod
       </div>
     </>
   );
-}
+});

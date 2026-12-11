@@ -150,6 +150,10 @@ export function fetchMaamar(maamarId: string, shardPath: string): Promise<Maamar
   });
 }
 
+export function prefetchMaamar(maamarId: string, shardPath: string): void {
+  void fetchMaamar(maamarId, shardPath).catch(() => undefined);
+}
+
 export interface PrefetchMaamarimOptions {
   readonly concurrency?: number;
   readonly existingCache?: Readonly<Record<string, Maamar>>;

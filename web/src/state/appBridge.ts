@@ -16,6 +16,7 @@ import type {
   Density,
   FontFamily,
   GraphDocument,
+  LineageTriadItem,
   Maamar,
   Manifest,
   MistakeModalTab,
@@ -23,9 +24,11 @@ import type {
   Parallel,
   ReturnTrailEntry,
   SelfRef,
+  SourceAppearance,
   StudyHubTab,
   StudyMode,
   Theme,
+  ThemeItem,
   ThemesDocument,
   TocAxis,
   TocDocument,
@@ -64,6 +67,7 @@ export interface AppBridgeSnapshot {
   readonly uiLang: UiLang;
   readonly theme: Theme;
   readonly activeView: ActiveView;
+  readonly visitedViews: Readonly<Record<ActiveView, boolean>>;
   readonly tocAxis: TocAxis;
   readonly tocQuery: string;
   readonly studyMode: StudyMode;
@@ -87,12 +91,19 @@ export interface AppBridgeSnapshot {
   readonly collectiveMotifs: CollectiveMotifsDocument | null;
   readonly flatTocList: readonly TocEntry[];
   readonly tocById: Readonly<Record<string, TocEntry>>;
+  readonly tocIndexById: Readonly<Record<string, number>>;
+  readonly themesById: Readonly<Record<string, ThemeItem>>;
+  readonly triadsByMaamarId: Readonly<Record<string, LineageTriadItem>>;
+  readonly sourcesByRef: Readonly<Record<string, readonly SourceAppearance[]>>;
   readonly maamarCache: Readonly<Record<string, Maamar>>;
   readonly auditsById: Readonly<Record<string, AuditEntry>>;
   readonly unresolvedById: Readonly<Record<string, UnresolvedEntry>>;
   readonly unresolvedByCitId: Readonly<Record<string, UnresolvedEntry>>;
   readonly unresolvedBySourceKey: Readonly<Record<string, readonly UnresolvedEntry[]>>;
   readonly collectiveMotifsById: Readonly<Record<string, CollectiveMotif>>;
+
+  readonly loadingMaamarHeaderHe: string | null;
+  readonly corpusError: string | null;
 
   readonly currentMaamarId: string | null;
   readonly currentMaamar: Maamar | null;
@@ -142,6 +153,7 @@ export interface AppBridgeSnapshot {
   readonly toast: ToastState;
   readonly studyRevision: number;
   readonly mistakeRevision: number;
+  readonly actionsReady: boolean;
 }
 
 export interface AppBridgeActions {
@@ -245,7 +257,9 @@ export interface AppBridgeActions {
   readonly closeDrawerByNav: () => void;
   readonly loadDataModule: (relPath: string) => Promise<unknown>;
   readonly getAllDataModuleLoaders: () => readonly (() => Promise<unknown>)[];
+  readonly prefetchMaamar: (maamarId: string) => void;
   readonly cacheMaamar: (maamarId: string, maamar: Maamar) => void;
+  readonly cacheMaamarBatch: (entries: readonly (readonly [string, Maamar])[]) => void;
   readonly applyPrintOptions: (opts: PrintOptions) => void;
 }
 
@@ -253,6 +267,7 @@ const DEFAULT_SNAPSHOT: AppBridgeSnapshot = {
   uiLang: "he",
   theme: "light",
   activeView: "reader",
+  visitedViews: { reader: false, topics: false, sources: false, themes: false },
   tocAxis: "parsha",
   tocQuery: "",
   studyMode: "elucidated",
@@ -276,12 +291,19 @@ const DEFAULT_SNAPSHOT: AppBridgeSnapshot = {
   collectiveMotifs: null,
   flatTocList: [],
   tocById: {},
+  tocIndexById: {},
+  themesById: {},
+  triadsByMaamarId: {},
+  sourcesByRef: {},
   maamarCache: {},
   auditsById: {},
   unresolvedById: {},
   unresolvedByCitId: {},
   unresolvedBySourceKey: {},
   collectiveMotifsById: {},
+
+  loadingMaamarHeaderHe: null,
+  corpusError: null,
 
   currentMaamarId: null,
   currentMaamar: null,
@@ -331,10 +353,11 @@ const DEFAULT_SNAPSHOT: AppBridgeSnapshot = {
   toast: { message: "", visible: false, dir: "rtl" },
   studyRevision: 0,
   mistakeRevision: 0,
+  actionsReady: false,
 };
 
 let snapshot: AppBridgeSnapshot = DEFAULT_SNAPSHOT;
-let actions: Partial<AppBridgeActions> = {};
+const actions: Partial<AppBridgeActions> = {};
 const listeners = new Set<() => void>();
 
 function emitChange(): void {
@@ -355,6 +378,16 @@ export function getAppBridgeSnapshot(): AppBridgeSnapshot {
 }
 
 export function patchAppBridgeSnapshot(patch: Partial<AppBridgeSnapshot>): void {
+  const cur = snapshot as unknown as Record<string, unknown>;
+  const nxt = patch as unknown as Record<string, unknown>;
+  let changed = false;
+  for (const key of Object.keys(nxt)) {
+    if (!Object.is(cur[key], nxt[key])) {
+      changed = true;
+      break;
+    }
+  }
+  if (!changed) return;
   snapshot = { ...snapshot, ...patch };
   emitChange();
 }
@@ -370,7 +403,8 @@ export function bumpMistakeRevision(): void {
 }
 
 export function registerAppBridgeActions(nextActions: Partial<AppBridgeActions>): void {
-  actions = { ...actions, ...nextActions };
+  Object.assign(actions, nextActions);
+  patchAppBridgeSnapshot({ actionsReady: true });
 }
 
 export function getAppBridgeActions(): Partial<AppBridgeActions> {

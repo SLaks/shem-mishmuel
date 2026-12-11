@@ -1,10 +1,10 @@
-import type { ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 import { isMaamarLearned } from "../../../study-store.js";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import { intToGematria } from "../../utils/format.ts";
 
-export function MiniOutline(): ReactNode {
+export const MiniOutline = memo(function MiniOutline(): ReactNode {
   const uiLang = useAppSelector((s) => s.uiLang);
   const activeView = useAppSelector((s) => s.activeView);
   const currentMaamar = useAppSelector((s) => s.currentMaamar);
@@ -124,4 +124,4 @@ export function MiniOutline(): ReactNode {
       </div>
     </div>
   );
-}
+});

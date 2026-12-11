@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { memo, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Highlight, SegmentNote } from "../../../study-store.js";
 import { getUiDir, getUiStrings } from "../../i18n/strings.ts";
 import type { UiLang } from "../../types/corpus.ts";
@@ -92,7 +92,7 @@ function SegmentNoteEditor({
   );
 }
 
-export function SegmentNotes({
+export const SegmentNotes = memo(function SegmentNotes({
   segIndex,
   uiLang,
   highlights,
@@ -177,4 +177,4 @@ export function SegmentNotes({
       )}
     </>
   );
-}
+});
