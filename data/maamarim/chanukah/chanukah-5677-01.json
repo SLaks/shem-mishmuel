@@ -1415,7 +1415,25 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vag-chanukah-5677-01-02-029"
+        "audit_id": "aud-cit-vag-chanukah-5677-01-02-029",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5994,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.4783,
+            "relevance": 0.7857,
+            "topic_alignment": 0.3542,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.92
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_topic_alignment"
+        }
       },
       "source_url": "https://www.sefaria.org/Pri_Etz_Chaim,_Gate_of_The_New_Month,_Chanukah,_and_Purim_4.16",
       "motif_id": "motif-exodus-27-20-ychdm-gmtra-8c0e85",

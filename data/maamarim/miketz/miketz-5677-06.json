@@ -400,8 +400,8 @@
         "audit_id": "aud-cit-mem-miketz-5677-06-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.9278,
-          "weakest_dimension": "span_boundary_integrity",
+          "composite_score": 0.9341,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
@@ -409,7 +409,7 @@
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },

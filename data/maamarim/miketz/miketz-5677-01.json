@@ -3143,7 +3143,27 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vag-miketz-5677-01-09-022"
+        "audit_id": "aud-cit-vag-miketz-5677-01-09-022",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6309,
+          "weakest_dimension": "chronological_plausibility",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.5279,
+            "relevance": 0.8933,
+            "topic_alignment": 0.7439,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.35
+          },
+          "action_flags": [
+            "UNATTRIBUTED_LATE_CONCURRENCY"
+          ],
+          "recommended_action": "re_retrieve_classical_or_prune"
+        }
       },
       "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz_12.3",
       "motif_id": "motif-shsh-kan-rmz-chnkh-a111d7",

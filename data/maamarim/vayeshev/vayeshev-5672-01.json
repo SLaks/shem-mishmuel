@@ -2179,7 +2179,25 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vag-vayeshev-5672-01-03-052"
+        "audit_id": "aud-cit-vag-vayeshev-5672-01-03-052",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6889,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.4967,
+            "relevance": 0.8892,
+            "topic_alignment": 0.6274,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.92
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
       },
       "source_url": "https://www.sefaria.org/Sha'ar_HaPesukim,_Book_of_Ecclesiastes.8",
       "motif_id": "motif-ecclesiastes-8-9-shlt-adm-542dce",
@@ -2752,7 +2770,27 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vag-vayeshev-5672-01-05-064"
+        "audit_id": "aud-cit-vag-vayeshev-5672-01-05-064",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5329,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.5625,
+            "relevance": 0.7236,
+            "topic_alignment": 0.6787,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.22,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "EXPLICIT_WORK_MISMATCH"
+          ],
+          "recommended_action": "re_retrieve_with_context_constraint"
+        }
       },
       "source_url": "https://www.sefaria.org/Rabbeinu_Bahya%2C_Bereshit_47.8.1",
       "motif_id": "motif-eikhah-rabbah-peti-shkl-nshmt-d22b07",

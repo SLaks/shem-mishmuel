@@ -1822,7 +1822,25 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vag-vayeshev-5673-04-03-071"
+        "audit_id": "aud-cit-vag-vayeshev-5673-04-03-071",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.767,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.5979,
+            "relevance": 0.9,
+            "topic_alignment": 0.8893,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
       },
       "source_url": "https://www.sefaria.org/Abarbanel_on_Torah%2C_Genesis_15.1.16",
       "motif_id": "motif-nedarim-32a-chtav-bzh-a6d1fa",

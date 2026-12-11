@@ -1,29 +1,29 @@
 {
   "scorer_version": "1.2.0",
-  "total_citations": 3345,
+  "total_citations": 3358,
   "tier_counts": {
-    "review": 1015,
-    "high": 1626,
-    "escalate": 704
+    "review": 1021,
+    "high": 1625,
+    "escalate": 712
   },
   "weakest_dimension_counts": {
-    "lexical_fidelity": 818,
-    "span_boundary_integrity": 262,
-    "topic_alignment": 214,
-    "relevance": 186,
-    "work_authority_match": 132,
-    "chronological_plausibility": 92,
+    "lexical_fidelity": 822,
+    "span_boundary_integrity": 259,
+    "topic_alignment": 215,
+    "relevance": 190,
+    "work_authority_match": 134,
+    "chronological_plausibility": 98,
     "surrounding_context": 12,
     "chain_coherence": 3
   },
   "action_flag_counts": {
     "TRUNCATED_QUOTE_EDGE": 300,
     "MISSING_RARE_IDF": 196,
-    "UNVERIFIED_EXTERNAL_TEXT": 155,
+    "UNVERIFIED_EXTERNAL_TEXT": 154,
+    "UNATTRIBUTED_LATE_CONCURRENCY": 108,
     "LEXICAL_COLLAPSE": 100,
-    "UNATTRIBUTED_LATE_CONCURRENCY": 100,
-    "LITURGY_VARIANT_CONFLICT": 90,
-    "EXPLICIT_WORK_MISMATCH": 82,
+    "LITURGY_VARIANT_CONFLICT": 89,
+    "EXPLICIT_WORK_MISMATCH": 84,
     "DISCOURSE_ROLE_UNATTRIBUTED_QUOTE": 71,
     "DANGLING_PREFIX_TAIL": 28,
     "CLAUSE_CROSSING_SPAN": 24,
@@ -780,6 +780,21 @@
       "recommended_ref": "Zohar, Miketz 4:32",
       "donor_maamar_id": "miketz-5672-02",
       "donor_score": 0.8077
+    },
+    {
+      "stem_signature": [
+        "המפרשם",
+        "השחטה",
+        "נפשה",
+        "שאכלו"
+      ],
+      "target_maamar_id": "vayeshev-5673-01",
+      "target_citation_id": "cit-vag-vayeshev-5673-01-08-060",
+      "current_ref": "Parashat Derakhim 1:48",
+      "current_score": 0.5329,
+      "recommended_ref": "Agra DeKala, Beshalach 7",
+      "donor_maamar_id": "vayeshev-5673-01",
+      "donor_score": 0.6633
     },
     {
       "stem_signature": [
@@ -2082,6 +2097,32 @@
         "lexical_fidelity": 0.18,
         "relevance": 0.0,
         "topic_alignment": 0.6701,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 1.0,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 0.92
+      },
+      "action_flags": [
+        "MISSING_RARE_IDF"
+      ],
+      "recommended_action": "blind_review_relevance"
+    },
+    {
+      "maamar_id": "chanukah-5677-04",
+      "citation_id": "cit-vag-chanukah-5677-04-04-023",
+      "seg_index": 4,
+      "sefaria_ref": "Ohr HaChammah on Zohar 1:179b:8",
+      "method": "context_free_verifier_agent",
+      "exact_text": "ודחקו המפורשים לפרשהו",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.3697,
+      "weakest_dimension": "relevance",
+      "triage_tier": "escalate",
+      "dimensions": {
+        "lexical_fidelity": 0.18,
+        "relevance": 0.0,
+        "topic_alignment": 0.6707,
         "surrounding_context": 0.9,
         "work_authority_match": 0.95,
         "span_boundary_integrity": 1.0,
@@ -6422,32 +6463,6 @@
       "recommended_action": "blind_review_topic_alignment"
     },
     {
-      "maamar_id": "vayeshev-5678-03",
-      "citation_id": "cit-vag-vayeshev-5678-01-26-077",
-      "seg_index": 2,
-      "sefaria_ref": "Or HaChaim on Genesis 37:8:2",
-      "method": "context_free_verifier_agent",
-      "exact_text": "איתא בספה\"ק שחשדוהו למתגאה ומתנשא למלוך עליהם",
-      "scorer_version": "1.2.0",
-      "composite_score": 0.501,
-      "weakest_dimension": "lexical_fidelity",
-      "triage_tier": "escalate",
-      "dimensions": {
-        "lexical_fidelity": 0.2636,
-        "relevance": 0.3775,
-        "topic_alignment": 0.483,
-        "surrounding_context": 0.9,
-        "work_authority_match": 0.95,
-        "span_boundary_integrity": 1.0,
-        "chain_coherence": 1.0,
-        "chronological_plausibility": 0.92
-      },
-      "action_flags": [
-        "MISSING_RARE_IDF"
-      ],
-      "recommended_action": "blind_review_lexical_fidelity"
-    },
-    {
       "maamar_id": "chanukah-5678-02",
       "citation_id": "cit-chanukah-5678-02-s05-05",
       "seg_index": 5,
@@ -7681,6 +7696,33 @@
       "recommended_action": "re_retrieve_classical_or_prune"
     },
     {
+      "maamar_id": "miketz-5675-01",
+      "citation_id": "cit-vag-miketz-5675-01-02-050",
+      "seg_index": 2,
+      "sefaria_ref": "Beit HaLevi on Torah, Miketz 1",
+      "method": "context_free_verifier_agent",
+      "exact_text": "ותמהו כל המפרשים שאדרבה שנראה שיוסף פנה אל רהבים ח\"ו וכבר דברנו מזה",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.5207,
+      "weakest_dimension": "work_authority_match",
+      "triage_tier": "escalate",
+      "dimensions": {
+        "lexical_fidelity": 0.4636,
+        "relevance": 0.7434,
+        "topic_alignment": 0.9532,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.22,
+        "span_boundary_integrity": 1.0,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 0.35
+      },
+      "action_flags": [
+        "EXPLICIT_WORK_MISMATCH",
+        "UNATTRIBUTED_LATE_CONCURRENCY"
+      ],
+      "recommended_action": "re_retrieve_classical_or_prune"
+    },
+    {
       "maamar_id": "vayeshev-5683-03",
       "citation_id": "cit-vayeshev-5683-01-s13-01",
       "seg_index": 2,
@@ -7781,32 +7823,6 @@
         "UNATTRIBUTED_LATE_CONCURRENCY"
       ],
       "recommended_action": "re_retrieve_classical_or_prune"
-    },
-    {
-      "maamar_id": "miketz-5674-04",
-      "citation_id": "cit-mem-miketz-5674-04-s01-01",
-      "seg_index": 1,
-      "sefaria_ref": "Joel 3:5",
-      "method": "deterministic_ngram",
-      "exact_text": "מהשרידים אשר ה' קורא",
-      "scorer_version": "1.2.0",
-      "composite_score": 0.5222,
-      "weakest_dimension": "relevance",
-      "triage_tier": "escalate",
-      "dimensions": {
-        "lexical_fidelity": 0.6083,
-        "relevance": 0.1936,
-        "topic_alignment": 0.7145,
-        "surrounding_context": 0.9,
-        "work_authority_match": 0.95,
-        "span_boundary_integrity": 0.88,
-        "chain_coherence": 1.0,
-        "chronological_plausibility": 1.0
-      },
-      "action_flags": [
-        "MISSING_RARE_IDF"
-      ],
-      "recommended_action": "blind_review_relevance"
     },
     {
       "maamar_id": "vayeshev-5679-01",
@@ -8114,6 +8130,32 @@
         "EXPLICIT_WORK_MISMATCH"
       ],
       "recommended_action": "re_retrieve_with_context_constraint"
+    },
+    {
+      "maamar_id": "miketz-5674-04",
+      "citation_id": "cit-mem-miketz-5674-04-s01-01",
+      "seg_index": 1,
+      "sefaria_ref": "Joel 3:5",
+      "method": "deterministic_ngram",
+      "exact_text": "מהשרידים אשר ה' קורא",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.5284,
+      "weakest_dimension": "relevance",
+      "triage_tier": "escalate",
+      "dimensions": {
+        "lexical_fidelity": 0.6083,
+        "relevance": 0.1936,
+        "topic_alignment": 0.7145,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 1.0,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 1.0
+      },
+      "action_flags": [
+        "MISSING_RARE_IDF"
+      ],
+      "recommended_action": "blind_review_relevance"
     },
     {
       "maamar_id": "vayeshev-5678-01",
@@ -8424,6 +8466,32 @@
       },
       "action_flags": [],
       "recommended_action": "blind_review_lexical_fidelity"
+    },
+    {
+      "maamar_id": "vayeshev-5672-01",
+      "citation_id": "cit-vag-vayeshev-5672-01-05-064",
+      "seg_index": 5,
+      "sefaria_ref": "Rabbeinu Bahya, Bereshit 47:8:1",
+      "method": "context_free_verifier_agent",
+      "exact_text": "ואיתא בספרים שכל נשמת הצדיקים הם גרים בעוה\"ז",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.5329,
+      "weakest_dimension": "work_authority_match",
+      "triage_tier": "escalate",
+      "dimensions": {
+        "lexical_fidelity": 0.5625,
+        "relevance": 0.7236,
+        "topic_alignment": 0.6787,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.22,
+        "span_boundary_integrity": 1.0,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 1.0
+      },
+      "action_flags": [
+        "EXPLICIT_WORK_MISMATCH"
+      ],
+      "recommended_action": "re_retrieve_with_context_constraint"
     },
     {
       "maamar_id": "vayeshev-5673-01",
@@ -9550,32 +9618,6 @@
       "recommended_action": "blind_review_topic_alignment"
     },
     {
-      "maamar_id": "chanukah-5683-02",
-      "citation_id": "cit-mem-chanukah-5683-02-s02-01",
-      "seg_index": 2,
-      "sefaria_ref": "Bereshit Rabbah 2:4",
-      "method": "deterministic_ngram",
-      "exact_text": "והחשיכו עיניהם של ישראל",
-      "scorer_version": "1.2.0",
-      "composite_score": 0.5452,
-      "weakest_dimension": "relevance",
-      "triage_tier": "escalate",
-      "dimensions": {
-        "lexical_fidelity": 0.6083,
-        "relevance": 0.2414,
-        "topic_alignment": 0.7219,
-        "surrounding_context": 0.9,
-        "work_authority_match": 0.95,
-        "span_boundary_integrity": 0.88,
-        "chain_coherence": 1.0,
-        "chronological_plausibility": 1.0
-      },
-      "action_flags": [
-        "MISSING_RARE_IDF"
-      ],
-      "recommended_action": "blind_review_relevance"
-    },
-    {
       "maamar_id": "vayeshev-5677-01",
       "citation_id": "cit-vayeshev-5677-01-s11-05",
       "seg_index": 11,
@@ -10172,6 +10214,32 @@
       "recommended_action": "re_retrieve_classical_or_prune"
     },
     {
+      "maamar_id": "chanukah-5683-02",
+      "citation_id": "cit-mem-chanukah-5683-02-s02-01",
+      "seg_index": 2,
+      "sefaria_ref": "Bereshit Rabbah 2:4",
+      "method": "deterministic_ngram",
+      "exact_text": "והחשיכו עיניהם של ישראל",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.5514,
+      "weakest_dimension": "relevance",
+      "triage_tier": "escalate",
+      "dimensions": {
+        "lexical_fidelity": 0.6083,
+        "relevance": 0.2414,
+        "topic_alignment": 0.7219,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 1.0,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 1.0
+      },
+      "action_flags": [
+        "MISSING_RARE_IDF"
+      ],
+      "recommended_action": "blind_review_relevance"
+    },
+    {
       "maamar_id": "vayeshev-5675-10",
       "citation_id": "cit-vayeshev-5675-03-s10-09",
       "seg_index": 1,
@@ -10270,6 +10338,32 @@
       },
       "action_flags": [],
       "recommended_action": "blind_review_topic_alignment"
+    },
+    {
+      "maamar_id": "vayeshev-5678-03",
+      "citation_id": "cit-vag-vayeshev-5678-01-26-077",
+      "seg_index": 2,
+      "sefaria_ref": "Likutei Halakhot, Yoreh Deah, Laws of Meat and Milk 4:9:1",
+      "method": "context_free_verifier_agent",
+      "exact_text": "איתא בספה\"ק שחשדוהו למתגאה ומתנשא למלוך עליהם",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.553,
+      "weakest_dimension": "chronological_plausibility",
+      "triage_tier": "escalate",
+      "dimensions": {
+        "lexical_fidelity": 0.4456,
+        "relevance": 0.5466,
+        "topic_alignment": 0.4638,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 1.0,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 0.35
+      },
+      "action_flags": [
+        "UNATTRIBUTED_LATE_CONCURRENCY"
+      ],
+      "recommended_action": "re_retrieve_classical_or_prune"
     },
     {
       "maamar_id": "chanukah-5674-02",
@@ -10822,6 +10916,30 @@
       "recommended_action": "re_retrieve_with_context_constraint"
     },
     {
+      "maamar_id": "vayeshev-5679-01",
+      "citation_id": "cit-vag-vayeshev-5679-01-08-085",
+      "seg_index": 8,
+      "sefaria_ref": "Likkutei Torah, Chukat 6:1",
+      "method": "context_free_verifier_agent",
+      "exact_text": "וידוע שמדתו מדת התפארת ותפארת היא פנימית הכתר כמבואר במקובלים",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.5601,
+      "weakest_dimension": "topic_alignment",
+      "triage_tier": "escalate",
+      "dimensions": {
+        "lexical_fidelity": 0.3994,
+        "relevance": 0.6246,
+        "topic_alignment": 0.351,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 1.0,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 0.72
+      },
+      "action_flags": [],
+      "recommended_action": "blind_review_topic_alignment"
+    },
+    {
       "maamar_id": "vayeshev-5678-02",
       "citation_id": "cit-vayeshev-5678-01-s22-06",
       "seg_index": 3,
@@ -11210,32 +11328,6 @@
       "recommended_action": "blind_review_lexical_fidelity"
     },
     {
-      "maamar_id": "vayeshev-5679-02",
-      "citation_id": "cit-vag-vayeshev-5679-01-15-083",
-      "seg_index": 2,
-      "sefaria_ref": "Parashat Derakhim 1:48",
-      "method": "context_free_verifier_agent",
-      "exact_text": "דאיתא במפרשים שיוסף סבר שאכלו אמה\"ח משום שאכלו מבשר בהמה שחוטה קודם שתצא נפשה וישראל בטהורה לכ\"ע כמתה חשיבא",
-      "scorer_version": "1.2.0",
-      "composite_score": 0.5637,
-      "weakest_dimension": "lexical_fidelity",
-      "triage_tier": "escalate",
-      "dimensions": {
-        "lexical_fidelity": 0.3847,
-        "relevance": 0.6535,
-        "topic_alignment": 0.6326,
-        "surrounding_context": 0.9,
-        "work_authority_match": 0.4,
-        "span_boundary_integrity": 1.0,
-        "chain_coherence": 1.0,
-        "chronological_plausibility": 0.92
-      },
-      "action_flags": [
-        "LITURGY_VARIANT_CONFLICT"
-      ],
-      "recommended_action": "prefer_liturgical_witness"
-    },
-    {
       "maamar_id": "vayeshev-5683-02",
       "citation_id": "cit-vayeshev-5683-01-s09-03",
       "seg_index": 2,
@@ -11485,6 +11577,32 @@
       "recommended_action": "blind_review_lexical_fidelity"
     },
     {
+      "maamar_id": "miketz-5678-01",
+      "citation_id": "cit-vag-miketz-5678-01-02-055",
+      "seg_index": 2,
+      "sefaria_ref": "Beit HaLevi on Torah, Miketz 1",
+      "method": "context_free_verifier_agent",
+      "exact_text": "וכל המפרשים נתקשו מה חטא הי' בזה, וכי אין מותר לשבוי לעשות השתדלות ובקשות שיצא לחירות",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.5661,
+      "weakest_dimension": "lexical_fidelity",
+      "triage_tier": "escalate",
+      "dimensions": {
+        "lexical_fidelity": 0.333,
+        "relevance": 0.5505,
+        "topic_alignment": 0.8452,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 1.0,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 0.35
+      },
+      "action_flags": [
+        "UNATTRIBUTED_LATE_CONCURRENCY"
+      ],
+      "recommended_action": "re_retrieve_classical_or_prune"
+    },
+    {
       "maamar_id": "vayeshev-5672-01",
       "citation_id": "cit-vayeshev-5672-01-s08-03",
       "seg_index": 8,
@@ -11535,6 +11653,32 @@
         "EXPLICIT_WORK_MISMATCH"
       ],
       "recommended_action": "re_retrieve_with_context_constraint"
+    },
+    {
+      "maamar_id": "miketz-5678-03",
+      "citation_id": "cit-vag-miketz-5678-03-01-031",
+      "seg_index": 1,
+      "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 12:12",
+      "method": "context_free_verifier_agent",
+      "exact_text": "כדאיתא בספה\"ק",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.5672,
+      "weakest_dimension": "chronological_plausibility",
+      "triage_tier": "escalate",
+      "dimensions": {
+        "lexical_fidelity": 0.375,
+        "relevance": 0.5964,
+        "topic_alignment": 0.6669,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 1.0,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 0.35
+      },
+      "action_flags": [
+        "UNATTRIBUTED_LATE_CONCURRENCY"
+      ],
+      "recommended_action": "re_retrieve_classical_or_prune"
     },
     {
       "maamar_id": "chanukah-5683-02",
@@ -13393,6 +13537,32 @@
       "recommended_action": "re_retrieve_classical_or_prune"
     },
     {
+      "maamar_id": "miketz-5673-06",
+      "citation_id": "cit-vag-miketz-5673-06-01-016",
+      "seg_index": 1,
+      "sefaria_ref": "Tiferet Shlomo, on Festivals, Chanukah 17",
+      "method": "context_free_verifier_agent",
+      "exact_text": "ואיתא בספרים שרומז על אנשים שמגושמים ביותר ע\"ד שאין להם עלי' בשבת מ\"מ יש להם עלי' בחנוכה",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.5847,
+      "weakest_dimension": "chronological_plausibility",
+      "triage_tier": "escalate",
+      "dimensions": {
+        "lexical_fidelity": 0.3713,
+        "relevance": 0.6542,
+        "topic_alignment": 0.7904,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 1.0,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 0.35
+      },
+      "action_flags": [
+        "UNATTRIBUTED_LATE_CONCURRENCY"
+      ],
+      "recommended_action": "re_retrieve_classical_or_prune"
+    },
+    {
       "maamar_id": "vayeshev-5674-04",
       "citation_id": "cit-vayeshev-5674-01-s14-11",
       "seg_index": 1,
@@ -13494,6 +13664,30 @@
       "action_flags": [
         "LEXICAL_COLLAPSE"
       ],
+      "recommended_action": "blind_review_lexical_fidelity"
+    },
+    {
+      "maamar_id": "vayeshev-5677-01",
+      "citation_id": "cit-vag-vayeshev-5677-01-11-081",
+      "seg_index": 11,
+      "sefaria_ref": "Gevurot Hashem, Introduction to Gevurot Hashem 5",
+      "method": "context_free_verifier_agent",
+      "exact_text": "שאיתא במפרשים שחכם יודע את הנעלם ורואה את הנולד",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.5876,
+      "weakest_dimension": "lexical_fidelity",
+      "triage_tier": "escalate",
+      "dimensions": {
+        "lexical_fidelity": 0.375,
+        "relevance": 0.5971,
+        "topic_alignment": 0.5489,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 1.0,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 0.92
+      },
+      "action_flags": [],
       "recommended_action": "blind_review_lexical_fidelity"
     },
     {
@@ -13982,30 +14176,6 @@
       "recommended_action": "blind_review_topic_alignment"
     },
     {
-      "maamar_id": "vayeshev-5672-01",
-      "citation_id": "cit-vag-vayeshev-5672-01-03-052",
-      "seg_index": 3,
-      "sefaria_ref": "Sha'ar HaPesukim, Book of Ecclesiastes 8-9",
-      "method": "context_free_verifier_agent",
-      "exact_text": "בדברי חכמי האמת ששלט אדם בליעל על אדם דקדושה לרע לו לאדם בליעל שבזה הוא מוציא ממנו כל החיות",
-      "scorer_version": "1.2.0",
-      "composite_score": 0.5915,
-      "weakest_dimension": "topic_alignment",
-      "triage_tier": "escalate",
-      "dimensions": {
-        "lexical_fidelity": 0.4725,
-        "relevance": 0.8531,
-        "topic_alignment": 0.3203,
-        "surrounding_context": 0.9,
-        "work_authority_match": 0.95,
-        "span_boundary_integrity": 1.0,
-        "chain_coherence": 1.0,
-        "chronological_plausibility": 0.92
-      },
-      "action_flags": [],
-      "recommended_action": "blind_review_topic_alignment"
-    },
-    {
       "maamar_id": "chanukah-5676-06",
       "citation_id": "cit-chanukah-5676-06-s02-03",
       "seg_index": 2,
@@ -14306,30 +14476,6 @@
       "recommended_action": "re_retrieve_classical_or_prune"
     },
     {
-      "maamar_id": "miketz-5677-01",
-      "citation_id": "cit-vag-miketz-5677-01-09-022",
-      "seg_index": 9,
-      "sefaria_ref": "Eliyah Rabbah on Shulchan Arukh, Orach Chayim 670:10",
-      "method": "context_free_verifier_agent",
-      "exact_text": "דאיתא בספה\"ק שיש בכאן רמז על חנוכה שהרי כשתצרף אות ח' של טבח עם אותיות והכן",
-      "scorer_version": "1.2.0",
-      "composite_score": 0.596,
-      "weakest_dimension": "lexical_fidelity",
-      "triage_tier": "escalate",
-      "dimensions": {
-        "lexical_fidelity": 0.3927,
-        "relevance": 0.6836,
-        "topic_alignment": 0.3999,
-        "surrounding_context": 0.9,
-        "work_authority_match": 0.95,
-        "span_boundary_integrity": 1.0,
-        "chain_coherence": 1.0,
-        "chronological_plausibility": 1.0
-      },
-      "action_flags": [],
-      "recommended_action": "blind_review_lexical_fidelity"
-    },
-    {
       "maamar_id": "chanukah-5683-04",
       "citation_id": "cit-chanukah-5683-04-s02-19",
       "seg_index": 2,
@@ -14452,6 +14598,30 @@
       },
       "action_flags": [],
       "recommended_action": "blind_review_lexical_fidelity"
+    },
+    {
+      "maamar_id": "chanukah-5677-01",
+      "citation_id": "cit-vag-chanukah-5677-01-02-029",
+      "seg_index": 2,
+      "sefaria_ref": "Pri Etz Chaim, Gate of The New Month, Chanukah, and Purim 4:16",
+      "method": "context_free_verifier_agent",
+      "exact_text": "וכידוע במקובלים ענין ג' יחודים בגמטריא נר",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.5994,
+      "weakest_dimension": "topic_alignment",
+      "triage_tier": "escalate",
+      "dimensions": {
+        "lexical_fidelity": 0.4783,
+        "relevance": 0.7857,
+        "topic_alignment": 0.3542,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 1.0,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 0.92
+      },
+      "action_flags": [],
+      "recommended_action": "blind_review_topic_alignment"
     },
     {
       "maamar_id": "vayeshev-5674-01",
@@ -14702,30 +14872,6 @@
         "EXPLICIT_WORK_MISMATCH"
       ],
       "recommended_action": "re_retrieve_with_context_constraint"
-    },
-    {
-      "maamar_id": "chanukah-5672-02",
-      "citation_id": "cit-vag-chanukah-5672-02-02-005",
-      "seg_index": 2,
-      "sefaria_ref": "Kli Yakar on Exodus 3:3:1",
-      "method": "context_free_verifier_agent",
-      "exact_text": "ופירשו המפורשים במלת אסורה לעמוד מרחוק היינו להתרחק עוד יותר עי\"כ ואראה את המראה",
-      "scorer_version": "1.2.0",
-      "composite_score": 0.6041,
-      "weakest_dimension": "lexical_fidelity",
-      "triage_tier": "escalate",
-      "dimensions": {
-        "lexical_fidelity": 0.3927,
-        "relevance": 0.7121,
-        "topic_alignment": 0.4872,
-        "surrounding_context": 0.9,
-        "work_authority_match": 0.95,
-        "span_boundary_integrity": 1.0,
-        "chain_coherence": 1.0,
-        "chronological_plausibility": 0.92
-      },
-      "action_flags": [],
-      "recommended_action": "blind_review_lexical_fidelity"
     },
     {
       "maamar_id": "chanukah-5681-11",
@@ -15247,30 +15393,6 @@
         "span_boundary_integrity": 1.0,
         "chain_coherence": 1.0,
         "chronological_plausibility": 1.0
-      },
-      "action_flags": [],
-      "recommended_action": "blind_review_lexical_fidelity"
-    },
-    {
-      "maamar_id": "chanukah-5677-01",
-      "citation_id": "cit-vag-chanukah-5677-01-02-029",
-      "seg_index": 2,
-      "sefaria_ref": "Pri Etz Chaim, Gate of The New Month, Chanukah, and Purim 4:3",
-      "method": "context_free_verifier_agent",
-      "exact_text": "וכידוע במקובלים ענין ג' יחודים בגמטריא נר",
-      "scorer_version": "1.2.0",
-      "composite_score": 0.6093,
-      "weakest_dimension": "lexical_fidelity",
-      "triage_tier": "escalate",
-      "dimensions": {
-        "lexical_fidelity": 0.414,
-        "relevance": 0.618,
-        "topic_alignment": 0.5495,
-        "surrounding_context": 0.9,
-        "work_authority_match": 0.95,
-        "span_boundary_integrity": 1.0,
-        "chain_coherence": 1.0,
-        "chronological_plausibility": 0.92
       },
       "action_flags": [],
       "recommended_action": "blind_review_lexical_fidelity"
@@ -16468,6 +16590,30 @@
       "recommended_action": "re_retrieve_with_topic_and_position_constraint"
     },
     {
+      "maamar_id": "miketz-5672-09",
+      "citation_id": "cit-vag-miketz-5672-09-01-042",
+      "seg_index": 1,
+      "sefaria_ref": "Tzror HaMor on Torah, Genesis 43:33:1",
+      "method": "context_free_verifier_agent",
+      "exact_text": "שכתבו המפרשים שרצו לבדוק אותם באהבתם לבנימין",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.6248,
+      "weakest_dimension": "lexical_fidelity",
+      "triage_tier": "escalate",
+      "dimensions": {
+        "lexical_fidelity": 0.3931,
+        "relevance": 0.6299,
+        "topic_alignment": 0.7831,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 1.0,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 1.0
+      },
+      "action_flags": [],
+      "recommended_action": "blind_review_lexical_fidelity"
+    },
+    {
       "maamar_id": "chanukah-5673-04",
       "citation_id": "cit-chanukah-5673-04-s03-04",
       "seg_index": 3,
@@ -16646,6 +16792,32 @@
         "EXPLICIT_WORK_MISMATCH"
       ],
       "recommended_action": "re_retrieve_with_context_constraint"
+    },
+    {
+      "maamar_id": "miketz-5677-01",
+      "citation_id": "cit-vag-miketz-5677-01-09-022",
+      "seg_index": 9,
+      "sefaria_ref": "Sefat Emet, Genesis, Miketz 12:3",
+      "method": "context_free_verifier_agent",
+      "exact_text": "דאיתא בספה\"ק שיש בכאן רמז על חנוכה שהרי כשתצרף אות ח' של טבח עם אותיות והכן",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.6309,
+      "weakest_dimension": "chronological_plausibility",
+      "triage_tier": "escalate",
+      "dimensions": {
+        "lexical_fidelity": 0.5279,
+        "relevance": 0.8933,
+        "topic_alignment": 0.7439,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 1.0,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 0.35
+      },
+      "action_flags": [
+        "UNATTRIBUTED_LATE_CONCURRENCY"
+      ],
+      "recommended_action": "re_retrieve_classical_or_prune"
     },
     {
       "maamar_id": "chanukah-5677-02",
@@ -16983,6 +17155,32 @@
       "recommended_action": "snap_or_trim_anchor_span"
     },
     {
+      "maamar_id": "vayeshev-5679-02",
+      "citation_id": "cit-vag-vayeshev-5679-01-15-083",
+      "seg_index": 2,
+      "sefaria_ref": "Agra DeKala, Beshalach 7",
+      "method": "context_free_verifier_agent",
+      "exact_text": "דאיתא במפרשים שיוסף סבר שאכלו אמה\"ח משום שאכלו מבשר בהמה שחוטה קודם שתצא נפשה וישראל בטהורה לכ\"ע כמתה חשיבא",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.641,
+      "weakest_dimension": "chronological_plausibility",
+      "triage_tier": "escalate",
+      "dimensions": {
+        "lexical_fidelity": 0.5573,
+        "relevance": 0.9,
+        "topic_alignment": 0.8001,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 1.0,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 0.35
+      },
+      "action_flags": [
+        "UNATTRIBUTED_LATE_CONCURRENCY"
+      ],
+      "recommended_action": "re_retrieve_classical_or_prune"
+    },
+    {
       "maamar_id": "miketz-5673-04",
       "citation_id": "cit-miketz-5673-04-15",
       "seg_index": 3,
@@ -17059,32 +17257,6 @@
         "EXPLICIT_WORK_MISMATCH"
       ],
       "recommended_action": "re_retrieve_with_context_constraint"
-    },
-    {
-      "maamar_id": "miketz-5673-06",
-      "citation_id": "cit-vag-miketz-5673-06-01-016",
-      "seg_index": 1,
-      "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 6:6",
-      "method": "context_free_verifier_agent",
-      "exact_text": "ואיתא בספרים שרומז על אנשים שמגושמים ביותר ע\"ד שאין להם עלי' בשבת מ\"מ יש להם עלי' בחנוכה",
-      "scorer_version": "1.2.0",
-      "composite_score": 0.6432,
-      "weakest_dimension": "chronological_plausibility",
-      "triage_tier": "escalate",
-      "dimensions": {
-        "lexical_fidelity": 0.5919,
-        "relevance": 0.8028,
-        "topic_alignment": 0.8954,
-        "surrounding_context": 0.9,
-        "work_authority_match": 0.95,
-        "span_boundary_integrity": 1.0,
-        "chain_coherence": 1.0,
-        "chronological_plausibility": 0.35
-      },
-      "action_flags": [
-        "UNATTRIBUTED_LATE_CONCURRENCY"
-      ],
-      "recommended_action": "re_retrieve_classical_or_prune"
     },
     {
       "maamar_id": "chanukah-5681-05",
@@ -17348,32 +17520,6 @@
       "recommended_action": "snap_or_trim_anchor_span"
     },
     {
-      "maamar_id": "miketz-5674-02",
-      "citation_id": "cit-mem-miketz-5674-02-s01-01",
-      "seg_index": 1,
-      "sefaria_ref": "Zohar, Miketz 4:3",
-      "method": "deterministic_ngram",
-      "exact_text": "הוה עציב בעציבו דרוחא",
-      "scorer_version": "1.2.0",
-      "composite_score": 0.6464,
-      "weakest_dimension": "span_boundary_integrity",
-      "triage_tier": "escalate",
-      "dimensions": {
-        "lexical_fidelity": 1.0,
-        "relevance": 1.0,
-        "topic_alignment": 0.88,
-        "surrounding_context": 0.9,
-        "work_authority_match": 0.95,
-        "span_boundary_integrity": 0.18,
-        "chain_coherence": 1.0,
-        "chronological_plausibility": 1.0
-      },
-      "action_flags": [
-        "TRUNCATED_QUOTE_EDGE"
-      ],
-      "recommended_action": "snap_or_trim_anchor_span"
-    },
-    {
       "maamar_id": "miketz-5678-01",
       "citation_id": "cit-miketz-5678-01-52",
       "seg_index": 14,
@@ -17451,32 +17597,6 @@
         "TRUNCATED_QUOTE_EDGE"
       ],
       "recommended_action": "snap_or_trim_anchor_span"
-    },
-    {
-      "maamar_id": "chanukah-5673-04",
-      "citation_id": "cit-vag-chanukah-5673-04-04-014",
-      "seg_index": 4,
-      "sefaria_ref": "Bnei Yissaschar, Kislev and Tevet 4:88:8",
-      "method": "context_free_verifier_agent",
-      "exact_text": "ותמהו המפרשים למה המתינו עד שנה האחרת ולא קבעו תיכף",
-      "scorer_version": "1.2.0",
-      "composite_score": 0.6472,
-      "weakest_dimension": "chronological_plausibility",
-      "triage_tier": "escalate",
-      "dimensions": {
-        "lexical_fidelity": 0.6296,
-        "relevance": 0.9,
-        "topic_alignment": 0.7548,
-        "surrounding_context": 0.9,
-        "work_authority_match": 0.95,
-        "span_boundary_integrity": 1.0,
-        "chain_coherence": 1.0,
-        "chronological_plausibility": 0.35
-      },
-      "action_flags": [
-        "UNATTRIBUTED_LATE_CONCURRENCY"
-      ],
-      "recommended_action": "re_retrieve_classical_or_prune"
     },
     {
       "maamar_id": "miketz-5678-01",
@@ -17637,6 +17757,58 @@
       "recommended_action": "re_retrieve_with_context_constraint"
     },
     {
+      "maamar_id": "vayeshev-5673-01",
+      "citation_id": "cit-vag-vayeshev-5673-01-03-069",
+      "seg_index": 3,
+      "sefaria_ref": "Likutei Halakhot, Yoreh Deah, Laws of Honouring One's Father and Mother 2:5:1",
+      "method": "context_free_verifier_agent",
+      "exact_text": "שידוע במקובלים שהי' בשביל חטא דור המבול",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.6625,
+      "weakest_dimension": "chronological_plausibility",
+      "triage_tier": "escalate",
+      "dimensions": {
+        "lexical_fidelity": 0.7112,
+        "relevance": 0.9,
+        "topic_alignment": 0.7947,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 1.0,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 0.35
+      },
+      "action_flags": [
+        "UNATTRIBUTED_LATE_CONCURRENCY"
+      ],
+      "recommended_action": "re_retrieve_classical_or_prune"
+    },
+    {
+      "maamar_id": "vayeshev-5673-01",
+      "citation_id": "cit-vag-vayeshev-5673-01-08-070",
+      "seg_index": 8,
+      "sefaria_ref": "Agra DeKala, Beshalach 7",
+      "method": "context_free_verifier_agent",
+      "exact_text": "שכתבו המפורשים שאכלו מן השחיטה קודם שיצאה נפשה",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.6633,
+      "weakest_dimension": "chronological_plausibility",
+      "triage_tier": "escalate",
+      "dimensions": {
+        "lexical_fidelity": 0.6587,
+        "relevance": 0.9,
+        "topic_alignment": 0.886,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 1.0,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 0.35
+      },
+      "action_flags": [
+        "UNATTRIBUTED_LATE_CONCURRENCY"
+      ],
+      "recommended_action": "re_retrieve_classical_or_prune"
+    },
+    {
       "maamar_id": "miketz-5674-05",
       "citation_id": "cit-miketz-5674-05-09",
       "seg_index": 1,
@@ -17727,6 +17899,32 @@
       "triage_tier": "escalate",
       "dimensions": {
         "lexical_fidelity": 0.6498,
+        "relevance": 0.9,
+        "topic_alignment": 1.0,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 1.0,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 0.35
+      },
+      "action_flags": [
+        "UNATTRIBUTED_LATE_CONCURRENCY"
+      ],
+      "recommended_action": "re_retrieve_classical_or_prune"
+    },
+    {
+      "maamar_id": "chanukah-5673-04",
+      "citation_id": "cit-vag-chanukah-5673-04-04-014",
+      "seg_index": 4,
+      "sefaria_ref": "Yismach Moshe, Vayeshev 9:5",
+      "method": "context_free_verifier_agent",
+      "exact_text": "ותמהו המפרשים למה המתינו עד שנה האחרת ולא קבעו תיכף",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.674,
+      "weakest_dimension": "chronological_plausibility",
+      "triage_tier": "escalate",
+      "dimensions": {
+        "lexical_fidelity": 0.6614,
         "relevance": 0.9,
         "topic_alignment": 1.0,
         "surrounding_context": 0.9,
@@ -18139,6 +18337,32 @@
       "sefaria_ref": "Bereshit Rabbah 89:6",
       "method": "deterministic_ngram",
       "exact_text": "לץ חכמה ואין אלו חכמי פרעה",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.6947,
+      "weakest_dimension": "span_boundary_integrity",
+      "triage_tier": "escalate",
+      "dimensions": {
+        "lexical_fidelity": 1.0,
+        "relevance": 1.0,
+        "topic_alignment": 0.88,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 0.3,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 1.0
+      },
+      "action_flags": [
+        "TRUNCATED_QUOTE_EDGE"
+      ],
+      "recommended_action": "snap_or_trim_anchor_span"
+    },
+    {
+      "maamar_id": "miketz-5674-02",
+      "citation_id": "cit-mem-miketz-5674-02-s01-01",
+      "seg_index": 1,
+      "sefaria_ref": "Zohar, Miketz 4:3",
+      "method": "deterministic_ngram",
+      "exact_text": "הוה עציב בעציבו דרוחא",
       "scorer_version": "1.2.0",
       "composite_score": 0.6947,
       "weakest_dimension": "span_boundary_integrity",
@@ -19059,7 +19283,7 @@
       "citation_id": "cit-vag-chanukah-5680-02-04-037",
       "seg_index": 1,
       "sefaria_ref": "Penei Yehoshua on Shabbat 21b:6",
-      "method": "deterministic_ngram",
+      "method": "context_free_verifier_agent",
       "exact_text": "דמקשו המפרשים זצללה\"ה דטומאה דחוי' בציבור ומה צורך הי' בהנס",
       "scorer_version": "1.2.0",
       "composite_score": 0.6222,
@@ -19203,6 +19427,30 @@
         "LITURGY_VARIANT_CONFLICT"
       ],
       "recommended_action": "prefer_liturgical_witness"
+    },
+    {
+      "maamar_id": "vayeshev-5681-01",
+      "citation_id": "cit-vag-vayeshev-5681-01-11-090",
+      "seg_index": 11,
+      "sefaria_ref": "Be'er Mayim Chaim, Genesis 45:3:1",
+      "method": "context_free_verifier_agent",
+      "exact_text": "וידוע במקובלים שיוסף נקרא ואו זעירא",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.6272,
+      "weakest_dimension": "lexical_fidelity",
+      "triage_tier": "review",
+      "dimensions": {
+        "lexical_fidelity": 0.4286,
+        "relevance": 0.6679,
+        "topic_alignment": 0.6885,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 1.0,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 0.72
+      },
+      "action_flags": [],
+      "recommended_action": "blind_review_lexical_fidelity"
     },
     {
       "maamar_id": "vayeshev-5678-04",
@@ -20352,32 +20600,6 @@
       "recommended_action": "prefer_liturgical_witness"
     },
     {
-      "maamar_id": "chanukah-5672-03",
-      "citation_id": "cit-chanukah-5672-03-s03-04",
-      "seg_index": 3,
-      "sefaria_ref": "Halakhot Gedolot 9:2",
-      "method": "context_free_verifier_agent",
-      "exact_text": "וכשגברו מלכות בית חשמונאי ונצחום",
-      "scorer_version": "1.2.0",
-      "composite_score": 0.6507,
-      "weakest_dimension": "work_authority_match",
-      "triage_tier": "review",
-      "dimensions": {
-        "lexical_fidelity": 0.695,
-        "relevance": 0.8826,
-        "topic_alignment": 0.7821,
-        "surrounding_context": 0.9,
-        "work_authority_match": 0.4,
-        "span_boundary_integrity": 0.88,
-        "chain_coherence": 1.0,
-        "chronological_plausibility": 1.0
-      },
-      "action_flags": [
-        "LITURGY_VARIANT_CONFLICT"
-      ],
-      "recommended_action": "prefer_liturgical_witness"
-    },
-    {
       "maamar_id": "chanukah-5671-01",
       "citation_id": "cit-vag-chanukah-5671-01-04-001",
       "seg_index": 4,
@@ -20596,30 +20818,6 @@
       "recommended_action": "blind_review_lexical_fidelity"
     },
     {
-      "maamar_id": "vayeshev-5675-11",
-      "citation_id": "cit-vag-vayeshev-5675-03-11-070",
-      "seg_index": 1,
-      "sefaria_ref": "Rabbeinu Bahya, Bereshit 21:8:4",
-      "method": "context_free_verifier_agent",
-      "exact_text": "שכתבו הראשונים ז\"ל בפסוק ויעש אברהם משתה ביום הגמל את יצחק הג-מל היינו שנימול לשמונה גמטריא ה\"ג",
-      "scorer_version": "1.2.0",
-      "composite_score": 0.6553,
-      "weakest_dimension": "lexical_fidelity",
-      "triage_tier": "review",
-      "dimensions": {
-        "lexical_fidelity": 0.4815,
-        "relevance": 0.6483,
-        "topic_alignment": 0.6156,
-        "surrounding_context": 0.9,
-        "work_authority_match": 0.95,
-        "span_boundary_integrity": 1.0,
-        "chain_coherence": 1.0,
-        "chronological_plausibility": 1.0
-      },
-      "action_flags": [],
-      "recommended_action": "blind_review_lexical_fidelity"
-    },
-    {
       "maamar_id": "chanukah-5685-01",
       "citation_id": "cit-chanukah-5685-01-s02-10",
       "seg_index": 2,
@@ -20666,6 +20864,32 @@
       },
       "action_flags": [],
       "recommended_action": "blind_review_lexical_fidelity"
+    },
+    {
+      "maamar_id": "chanukah-5672-03",
+      "citation_id": "cit-chanukah-5672-03-s03-04",
+      "seg_index": 3,
+      "sefaria_ref": "Halakhot Gedolot 9:2",
+      "method": "context_free_verifier_agent",
+      "exact_text": "וכשגברו מלכות בית חשמונאי ונצחום",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.6569,
+      "weakest_dimension": "work_authority_match",
+      "triage_tier": "review",
+      "dimensions": {
+        "lexical_fidelity": 0.695,
+        "relevance": 0.8826,
+        "topic_alignment": 0.7821,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.4,
+        "span_boundary_integrity": 1.0,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 1.0
+      },
+      "action_flags": [
+        "LITURGY_VARIANT_CONFLICT"
+      ],
+      "recommended_action": "prefer_liturgical_witness"
     },
     {
       "maamar_id": "chanukah-5677-05",
@@ -21643,6 +21867,30 @@
         "span_boundary_integrity": 1.0,
         "chain_coherence": 1.0,
         "chronological_plausibility": 1.0
+      },
+      "action_flags": [],
+      "recommended_action": "blind_review_lexical_fidelity"
+    },
+    {
+      "maamar_id": "chanukah-5672-02",
+      "citation_id": "cit-vag-chanukah-5672-02-02-005",
+      "seg_index": 2,
+      "sefaria_ref": "Kli Yakar on Genesis 22:4:1",
+      "method": "context_free_verifier_agent",
+      "exact_text": "ופירשו המפורשים במלת אסורה לעמוד מרחוק היינו להתרחק עוד יותר עי\"כ ואראה את המראה",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.6708,
+      "weakest_dimension": "lexical_fidelity",
+      "triage_tier": "review",
+      "dimensions": {
+        "lexical_fidelity": 0.4774,
+        "relevance": 0.7623,
+        "topic_alignment": 0.696,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 1.0,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 0.92
       },
       "action_flags": [],
       "recommended_action": "blind_review_lexical_fidelity"
@@ -23024,6 +23272,30 @@
       "recommended_action": "blind_review_relevance"
     },
     {
+      "maamar_id": "vayeshev-5672-01",
+      "citation_id": "cit-vag-vayeshev-5672-01-03-052",
+      "seg_index": 3,
+      "sefaria_ref": "Sha'ar HaPesukim, Book of Ecclesiastes 8-9",
+      "method": "context_free_verifier_agent",
+      "exact_text": "חכמי האמת ששלט אדם בליעל על אדם דקדושה לרע לו לאדם בליעל שבזה הוא מוציא ממנו כל החיות",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.6889,
+      "weakest_dimension": "lexical_fidelity",
+      "triage_tier": "review",
+      "dimensions": {
+        "lexical_fidelity": 0.4967,
+        "relevance": 0.8892,
+        "topic_alignment": 0.6274,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 1.0,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 0.92
+      },
+      "action_flags": [],
+      "recommended_action": "blind_review_lexical_fidelity"
+    },
+    {
       "maamar_id": "chanukah-5674-06",
       "citation_id": "cit-chanukah-5674-06-s02-05",
       "seg_index": 2,
@@ -23534,6 +23806,30 @@
       "recommended_action": "blind_review_relevance"
     },
     {
+      "maamar_id": "vayeshev-5675-03",
+      "citation_id": "cit-vag-vayeshev-5675-01-14-067",
+      "seg_index": 4,
+      "sefaria_ref": "Kli Yakar on Genesis 22:4:1",
+      "method": "context_free_verifier_agent",
+      "exact_text": "שכתבו המפרשים בפסוק אסורה נא ואראה היינו בשביל שאתרחק אראה",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.6965,
+      "weakest_dimension": "lexical_fidelity",
+      "triage_tier": "review",
+      "dimensions": {
+        "lexical_fidelity": 0.5425,
+        "relevance": 0.7337,
+        "topic_alignment": 0.6632,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 1.0,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 0.92
+      },
+      "action_flags": [],
+      "recommended_action": "blind_review_lexical_fidelity"
+    },
+    {
       "maamar_id": "chanukah-5675-02",
       "citation_id": "cit-chanukah-5675-02-s02-01",
       "seg_index": 2,
@@ -23756,30 +24052,6 @@
       "recommended_action": "blind_review_lexical_fidelity"
     },
     {
-      "maamar_id": "vayeshev-5675-03",
-      "citation_id": "cit-vag-vayeshev-5675-01-14-067",
-      "seg_index": 4,
-      "sefaria_ref": "Kli Yakar on Exodus 3:3:1",
-      "method": "context_free_verifier_agent",
-      "exact_text": "שכתבו המפרשים בפסוק אסורה נא ואראה היינו בשביל שאתרחק אראה",
-      "scorer_version": "1.2.0",
-      "composite_score": 0.6986,
-      "weakest_dimension": "lexical_fidelity",
-      "triage_tier": "review",
-      "dimensions": {
-        "lexical_fidelity": 0.5425,
-        "relevance": 0.7516,
-        "topic_alignment": 0.6632,
-        "surrounding_context": 0.9,
-        "work_authority_match": 0.95,
-        "span_boundary_integrity": 1.0,
-        "chain_coherence": 1.0,
-        "chronological_plausibility": 0.92
-      },
-      "action_flags": [],
-      "recommended_action": "blind_review_lexical_fidelity"
-    },
-    {
       "maamar_id": "chanukah-5679-04",
       "citation_id": "cit-chanukah-5679-04-s06-01",
       "seg_index": 6,
@@ -23802,84 +24074,6 @@
       },
       "action_flags": [],
       "recommended_action": "blind_review_lexical_fidelity"
-    },
-    {
-      "maamar_id": "chanukah-5681-06",
-      "citation_id": "cit-mem-chanukah-5681-06-s03-01",
-      "seg_index": 3,
-      "sefaria_ref": "Shabbat 21b:10",
-      "method": "deterministic_ngram",
-      "exact_text": "וכשגברו מלכות בית חשמונאי",
-      "scorer_version": "1.2.0",
-      "composite_score": 0.699,
-      "weakest_dimension": "span_boundary_integrity",
-      "triage_tier": "review",
-      "dimensions": {
-        "lexical_fidelity": 0.7208,
-        "relevance": 0.6487,
-        "topic_alignment": 0.8022,
-        "surrounding_context": 0.9,
-        "work_authority_match": 0.95,
-        "span_boundary_integrity": 0.53,
-        "chain_coherence": 1.0,
-        "chronological_plausibility": 1.0
-      },
-      "action_flags": [
-        "TRUNCATED_QUOTE_EDGE"
-      ],
-      "recommended_action": "snap_or_trim_anchor_span"
-    },
-    {
-      "maamar_id": "chanukah-5681-09",
-      "citation_id": "cit-mem-chanukah-5681-09-s01-01",
-      "seg_index": 1,
-      "sefaria_ref": "Shabbat 21b:10",
-      "method": "deterministic_ngram",
-      "exact_text": "וכשגברו מלכות בית חשמונאי",
-      "scorer_version": "1.2.0",
-      "composite_score": 0.699,
-      "weakest_dimension": "span_boundary_integrity",
-      "triage_tier": "review",
-      "dimensions": {
-        "lexical_fidelity": 0.7208,
-        "relevance": 0.6487,
-        "topic_alignment": 0.8022,
-        "surrounding_context": 0.9,
-        "work_authority_match": 0.95,
-        "span_boundary_integrity": 0.53,
-        "chain_coherence": 1.0,
-        "chronological_plausibility": 1.0
-      },
-      "action_flags": [
-        "TRUNCATED_QUOTE_EDGE"
-      ],
-      "recommended_action": "snap_or_trim_anchor_span"
-    },
-    {
-      "maamar_id": "miketz-5674-06",
-      "citation_id": "cit-mem-miketz-5674-06-s01-01",
-      "seg_index": 1,
-      "sefaria_ref": "Shabbat 21b:10",
-      "method": "deterministic_ngram",
-      "exact_text": "וכשגברו מלכות בית חשמונאי",
-      "scorer_version": "1.2.0",
-      "composite_score": 0.699,
-      "weakest_dimension": "span_boundary_integrity",
-      "triage_tier": "review",
-      "dimensions": {
-        "lexical_fidelity": 0.7208,
-        "relevance": 0.6487,
-        "topic_alignment": 0.8022,
-        "surrounding_context": 0.9,
-        "work_authority_match": 0.95,
-        "span_boundary_integrity": 0.53,
-        "chain_coherence": 1.0,
-        "chronological_plausibility": 1.0
-      },
-      "action_flags": [
-        "TRUNCATED_QUOTE_EDGE"
-      ],
-      "recommended_action": "snap_or_trim_anchor_span"
     },
     {
       "maamar_id": "chanukah-5679-05",
@@ -24690,6 +24884,30 @@
       },
       "action_flags": [],
       "recommended_action": "blind_review_relevance"
+    },
+    {
+      "maamar_id": "chanukah-5679-03",
+      "citation_id": "cit-vag-chanukah-5679-03-04-024",
+      "seg_index": 4,
+      "sefaria_ref": "Chiddushei HaRa'ah on Berakhot 30b:7",
+      "method": "context_free_verifier_agent",
+      "exact_text": "דמצות בטילות בו ואין בו אלא שהצדיקים יושבין ועטרותיהם בראשיהן ונהנים מזיו השכינה אף דעוה\"ב הוא בגוף ונפש כמו שהסכימו הראשונים ז\"ל",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.7079,
+      "weakest_dimension": "lexical_fidelity",
+      "triage_tier": "review",
+      "dimensions": {
+        "lexical_fidelity": 0.5119,
+        "relevance": 0.9,
+        "topic_alignment": 0.7405,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 1.0,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 0.92
+      },
+      "action_flags": [],
+      "recommended_action": "blind_review_lexical_fidelity"
     },
     {
       "maamar_id": "vayeshev-5676-01",
@@ -26794,6 +27012,30 @@
       "recommended_action": "blind_review_lexical_fidelity"
     },
     {
+      "maamar_id": "vayeshev-5675-11",
+      "citation_id": "cit-vag-vayeshev-5675-03-11-070",
+      "seg_index": 1,
+      "sefaria_ref": "Tosafot on Shabbat 130a:13:1",
+      "method": "context_free_verifier_agent",
+      "exact_text": "שכתבו הראשונים ז\"ל בפסוק ויעש אברהם משתה ביום הגמל את יצחק הג-מל היינו שנימול לשמונה גמטריא ה\"ג",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.7247,
+      "weakest_dimension": "lexical_fidelity",
+      "triage_tier": "review",
+      "dimensions": {
+        "lexical_fidelity": 0.582,
+        "relevance": 0.7576,
+        "topic_alignment": 0.694,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 1.0,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 1.0
+      },
+      "action_flags": [],
+      "recommended_action": "blind_review_lexical_fidelity"
+    },
+    {
       "maamar_id": "chanukah-5674-06",
       "citation_id": "cit-chanukah-5674-06-s03-03",
       "seg_index": 3,
@@ -26813,6 +27055,30 @@
         "span_boundary_integrity": 1.0,
         "chain_coherence": 1.0,
         "chronological_plausibility": 1.0
+      },
+      "action_flags": [],
+      "recommended_action": "blind_review_lexical_fidelity"
+    },
+    {
+      "maamar_id": "chanukah-5676-03",
+      "citation_id": "cit-vag-chanukah-5676-03-02-026",
+      "seg_index": 2,
+      "sefaria_ref": "Petach Einayim on Shabbat 21b:1",
+      "method": "context_free_verifier_agent",
+      "exact_text": "איתא בספרים שם חנוכה ע\"ש חנו כה",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.7249,
+      "weakest_dimension": "lexical_fidelity",
+      "triage_tier": "review",
+      "dimensions": {
+        "lexical_fidelity": 0.5529,
+        "relevance": 0.9,
+        "topic_alignment": 0.705,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 1.0,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 0.92
       },
       "action_flags": [],
       "recommended_action": "blind_review_lexical_fidelity"
@@ -26840,32 +27106,6 @@
       },
       "action_flags": [],
       "recommended_action": "blind_review_lexical_fidelity"
-    },
-    {
-      "maamar_id": "chanukah-5681-10",
-      "citation_id": "cit-mem-chanukah-5681-10-s02-02",
-      "seg_index": 2,
-      "sefaria_ref": "Netzach Yisrael 4:6",
-      "method": "deterministic_ngram",
-      "exact_text": "כולל כל חלקי האדם",
-      "scorer_version": "1.2.0",
-      "composite_score": 0.725,
-      "weakest_dimension": "relevance",
-      "triage_tier": "review",
-      "dimensions": {
-        "lexical_fidelity": 0.7275,
-        "relevance": 0.58,
-        "topic_alignment": 0.8075,
-        "surrounding_context": 0.9,
-        "work_authority_match": 0.95,
-        "span_boundary_integrity": 0.88,
-        "chain_coherence": 1.0,
-        "chronological_plausibility": 0.92
-      },
-      "action_flags": [
-        "MISSING_RARE_IDF"
-      ],
-      "recommended_action": "blind_review_relevance"
     },
     {
       "maamar_id": "chanukah-5683-06",
@@ -27637,6 +27877,32 @@
       },
       "action_flags": [],
       "recommended_action": "blind_review_lexical_fidelity"
+    },
+    {
+      "maamar_id": "chanukah-5681-10",
+      "citation_id": "cit-mem-chanukah-5681-10-s02-02",
+      "seg_index": 2,
+      "sefaria_ref": "Netzach Yisrael 4:6",
+      "method": "deterministic_ngram",
+      "exact_text": "כולל כל חלקי האדם",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.7313,
+      "weakest_dimension": "relevance",
+      "triage_tier": "review",
+      "dimensions": {
+        "lexical_fidelity": 0.7275,
+        "relevance": 0.58,
+        "topic_alignment": 0.8075,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 1.0,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 0.92
+      },
+      "action_flags": [
+        "MISSING_RARE_IDF"
+      ],
+      "recommended_action": "blind_review_relevance"
     },
     {
       "maamar_id": "miketz-5672-06",
@@ -30322,6 +30588,58 @@
       "recommended_action": "blind_review_lexical_fidelity"
     },
     {
+      "maamar_id": "chanukah-5681-06",
+      "citation_id": "cit-mem-chanukah-5681-06-s03-01",
+      "seg_index": 3,
+      "sefaria_ref": "Shabbat 21b:10",
+      "method": "deterministic_ngram",
+      "exact_text": "וכשגברו מלכות בית חשמונאי",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.7468,
+      "weakest_dimension": "relevance",
+      "triage_tier": "review",
+      "dimensions": {
+        "lexical_fidelity": 0.7208,
+        "relevance": 0.6487,
+        "topic_alignment": 0.8022,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 0.65,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 1.0
+      },
+      "action_flags": [
+        "TRUNCATED_QUOTE_EDGE"
+      ],
+      "recommended_action": "snap_or_trim_anchor_span"
+    },
+    {
+      "maamar_id": "chanukah-5681-09",
+      "citation_id": "cit-mem-chanukah-5681-09-s01-01",
+      "seg_index": 1,
+      "sefaria_ref": "Shabbat 21b:10",
+      "method": "deterministic_ngram",
+      "exact_text": "וכשגברו מלכות בית חשמונאי",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.7468,
+      "weakest_dimension": "relevance",
+      "triage_tier": "review",
+      "dimensions": {
+        "lexical_fidelity": 0.7208,
+        "relevance": 0.6487,
+        "topic_alignment": 0.8022,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 0.65,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 1.0
+      },
+      "action_flags": [
+        "TRUNCATED_QUOTE_EDGE"
+      ],
+      "recommended_action": "snap_or_trim_anchor_span"
+    },
+    {
       "maamar_id": "miketz-5673-01",
       "citation_id": "cit-miketz-5673-01-24",
       "seg_index": 6,
@@ -30346,6 +30664,32 @@
         "MISSING_RARE_IDF"
       ],
       "recommended_action": "blind_review_relevance"
+    },
+    {
+      "maamar_id": "miketz-5674-06",
+      "citation_id": "cit-mem-miketz-5674-06-s01-01",
+      "seg_index": 1,
+      "sefaria_ref": "Shabbat 21b:10",
+      "method": "deterministic_ngram",
+      "exact_text": "וכשגברו מלכות בית חשמונאי",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.7468,
+      "weakest_dimension": "relevance",
+      "triage_tier": "review",
+      "dimensions": {
+        "lexical_fidelity": 0.7208,
+        "relevance": 0.6487,
+        "topic_alignment": 0.8022,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 0.65,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 1.0
+      },
+      "action_flags": [
+        "TRUNCATED_QUOTE_EDGE"
+      ],
+      "recommended_action": "snap_or_trim_anchor_span"
     },
     {
       "maamar_id": "miketz-5677-01",
@@ -32036,6 +32380,30 @@
       "recommended_action": "blind_review_lexical_fidelity"
     },
     {
+      "maamar_id": "vayeshev-5675-08",
+      "citation_id": "cit-vag-vayeshev-5675-08-06-076",
+      "seg_index": 6,
+      "sefaria_ref": "Chidushei Agadot on Yevamot 100b:1",
+      "method": "context_free_verifier_agent",
+      "exact_text": "קושית הראשונים הלוא אברהם קיים כל התורה עד שלא נתנה ולמה לא קיים מצות מילה",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.7639,
+      "weakest_dimension": "lexical_fidelity",
+      "triage_tier": "review",
+      "dimensions": {
+        "lexical_fidelity": 0.6275,
+        "relevance": 0.9,
+        "topic_alignment": 0.7294,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 1.0,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 0.92
+      },
+      "action_flags": [],
+      "recommended_action": "blind_review_lexical_fidelity"
+    },
+    {
       "maamar_id": "chanukah-5680-08",
       "citation_id": "cit-chanukah-5680-06-s08-11",
       "seg_index": 8,
@@ -32319,6 +32687,30 @@
         "surrounding_context": 0.9,
         "work_authority_match": 0.95,
         "span_boundary_integrity": 0.88,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 1.0
+      },
+      "action_flags": [],
+      "recommended_action": "blind_review_lexical_fidelity"
+    },
+    {
+      "maamar_id": "vayeshev-5673-04",
+      "citation_id": "cit-vag-vayeshev-5673-04-03-071",
+      "seg_index": 3,
+      "sefaria_ref": "Abarbanel on Torah, Genesis 15:1:16",
+      "method": "context_free_verifier_agent",
+      "exact_text": "המפורשים לפרש מה חטאו בזה, עד שי\"א שלא הי' חטא כלל",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.767,
+      "weakest_dimension": "lexical_fidelity",
+      "triage_tier": "review",
+      "dimensions": {
+        "lexical_fidelity": 0.5979,
+        "relevance": 0.9,
+        "topic_alignment": 0.8893,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 1.0,
         "chain_coherence": 1.0,
         "chronological_plausibility": 1.0
       },
@@ -34104,30 +34496,6 @@
       "recommended_action": "blind_review_lexical_fidelity"
     },
     {
-      "maamar_id": "miketz-5675-02",
-      "citation_id": "cit-mem-miketz-5675-02-s01-01",
-      "seg_index": 1,
-      "sefaria_ref": "Zechariah 9:13",
-      "method": "deterministic_ngram",
-      "exact_text": "דרכתי יהודה לי קשת",
-      "scorer_version": "1.2.0",
-      "composite_score": 0.7852,
-      "weakest_dimension": "lexical_fidelity",
-      "triage_tier": "review",
-      "dimensions": {
-        "lexical_fidelity": 0.65,
-        "relevance": 1.0,
-        "topic_alignment": 0.747,
-        "surrounding_context": 0.9,
-        "work_authority_match": 0.95,
-        "span_boundary_integrity": 0.88,
-        "chain_coherence": 1.0,
-        "chronological_plausibility": 1.0
-      },
-      "action_flags": [],
-      "recommended_action": "blind_review_lexical_fidelity"
-    },
-    {
       "maamar_id": "miketz-5678-01",
       "citation_id": "cit-mem-miketz-5678-01-s13-01",
       "seg_index": 13,
@@ -34356,58 +34724,6 @@
       "sefaria_ref": "I Kings 3:16",
       "method": "deterministic_ngram",
       "exact_text": "תבואנה שתים נשים זונות אל המלך",
-      "scorer_version": "1.2.0",
-      "composite_score": 0.7871,
-      "weakest_dimension": "span_boundary_integrity",
-      "triage_tier": "review",
-      "dimensions": {
-        "lexical_fidelity": 1.0,
-        "relevance": 1.0,
-        "topic_alignment": 0.88,
-        "surrounding_context": 0.9,
-        "work_authority_match": 0.95,
-        "span_boundary_integrity": 0.53,
-        "chain_coherence": 1.0,
-        "chronological_plausibility": 1.0
-      },
-      "action_flags": [
-        "TRUNCATED_QUOTE_EDGE"
-      ],
-      "recommended_action": "snap_or_trim_anchor_span"
-    },
-    {
-      "maamar_id": "chanukah-5679-07",
-      "citation_id": "cit-mem-chanukah-5679-07-s02-01",
-      "seg_index": 2,
-      "sefaria_ref": "Shabbat 21b:10",
-      "method": "deterministic_ngram",
-      "exact_text": "מלכות בית חשמונאי ונצחום",
-      "scorer_version": "1.2.0",
-      "composite_score": 0.7871,
-      "weakest_dimension": "span_boundary_integrity",
-      "triage_tier": "review",
-      "dimensions": {
-        "lexical_fidelity": 1.0,
-        "relevance": 1.0,
-        "topic_alignment": 0.88,
-        "surrounding_context": 0.9,
-        "work_authority_match": 0.95,
-        "span_boundary_integrity": 0.53,
-        "chain_coherence": 1.0,
-        "chronological_plausibility": 1.0
-      },
-      "action_flags": [
-        "TRUNCATED_QUOTE_EDGE"
-      ],
-      "recommended_action": "snap_or_trim_anchor_span"
-    },
-    {
-      "maamar_id": "chanukah-5681-02",
-      "citation_id": "cit-mem-chanukah-5681-02-s03-01",
-      "seg_index": 3,
-      "sefaria_ref": "Shabbat 21b:10",
-      "method": "deterministic_ngram",
-      "exact_text": "והדליקו ממנו שמונה ימים",
       "scorer_version": "1.2.0",
       "composite_score": 0.7871,
       "weakest_dimension": "span_boundary_integrity",
@@ -37844,36 +38160,10 @@
       "recommended_action": "resolve_external_source_text"
     },
     {
-      "maamar_id": "miketz-5678-03",
-      "citation_id": "cit-vag-miketz-5678-03-01-031",
-      "seg_index": 1,
-      "sefaria_ref": "External:בני יששכר, מאמרי כסלו טבת",
-      "method": "deterministic_ngram",
-      "exact_text": "כדאיתא בספה\"ק",
-      "scorer_version": "1.2.0",
-      "composite_score": 0.7906,
-      "weakest_dimension": "lexical_fidelity",
-      "triage_tier": "review",
-      "dimensions": {
-        "lexical_fidelity": 0.72,
-        "relevance": 0.72,
-        "topic_alignment": 0.74,
-        "surrounding_context": 0.9,
-        "work_authority_match": 0.95,
-        "span_boundary_integrity": 1.0,
-        "chain_coherence": 1.0,
-        "chronological_plausibility": 0.95
-      },
-      "action_flags": [
-        "UNVERIFIED_EXTERNAL_TEXT"
-      ],
-      "recommended_action": "resolve_external_source_text"
-    },
-    {
       "maamar_id": "miketz-5680-01",
       "citation_id": "cit-vag-miketz-5680-01-05-034",
       "seg_index": 5,
-      "sefaria_ref": "External:תניא, ליקוטי אמרים פרק ג׳",
+      "sefaria_ref": "External:תניא, ליקוטי אמרים פרק ג",
       "method": "deterministic_ngram",
       "exact_text": "איתא בספה\"ק שהוא התכללות השכל שבמוח במדות שבלב שיהי' מאוחדים כאחד",
       "scorer_version": "1.2.0",
@@ -39548,6 +39838,30 @@
       "sefaria_ref": "Zephaniah 1:12",
       "method": "deterministic_ngram",
       "exact_text": "אחפש את ירושלים בנרות",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.7914,
+      "weakest_dimension": "lexical_fidelity",
+      "triage_tier": "review",
+      "dimensions": {
+        "lexical_fidelity": 0.65,
+        "relevance": 1.0,
+        "topic_alignment": 0.747,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 1.0,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 1.0
+      },
+      "action_flags": [],
+      "recommended_action": "blind_review_lexical_fidelity"
+    },
+    {
+      "maamar_id": "miketz-5675-02",
+      "citation_id": "cit-mem-miketz-5675-02-s01-01",
+      "seg_index": 1,
+      "sefaria_ref": "Zechariah 9:13",
+      "method": "deterministic_ngram",
+      "exact_text": "דרכתי יהודה לי קשת",
       "scorer_version": "1.2.0",
       "composite_score": 0.7914,
       "weakest_dimension": "lexical_fidelity",
@@ -42278,6 +42592,32 @@
       "recommended_action": "snap_or_trim_anchor_span"
     },
     {
+      "maamar_id": "chanukah-5679-07",
+      "citation_id": "cit-mem-chanukah-5679-07-s02-01",
+      "seg_index": 2,
+      "sefaria_ref": "Shabbat 21b:10",
+      "method": "deterministic_ngram",
+      "exact_text": "מלכות בית חשמונאי ונצחום",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.8354,
+      "weakest_dimension": "span_boundary_integrity",
+      "triage_tier": "review",
+      "dimensions": {
+        "lexical_fidelity": 1.0,
+        "relevance": 1.0,
+        "topic_alignment": 0.88,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 0.65,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 1.0
+      },
+      "action_flags": [
+        "TRUNCATED_QUOTE_EDGE"
+      ],
+      "recommended_action": "snap_or_trim_anchor_span"
+    },
+    {
       "maamar_id": "chanukah-5680-02",
       "citation_id": "cit-chanukah-5680-02-s02-13",
       "seg_index": 2,
@@ -42310,6 +42650,32 @@
       "sefaria_ref": "Ezekiel 1:10",
       "method": "deterministic_ngram",
       "exact_text": "ופני שור מהשמאל",
+      "scorer_version": "1.2.0",
+      "composite_score": 0.8354,
+      "weakest_dimension": "span_boundary_integrity",
+      "triage_tier": "review",
+      "dimensions": {
+        "lexical_fidelity": 1.0,
+        "relevance": 1.0,
+        "topic_alignment": 0.88,
+        "surrounding_context": 0.9,
+        "work_authority_match": 0.95,
+        "span_boundary_integrity": 0.65,
+        "chain_coherence": 1.0,
+        "chronological_plausibility": 1.0
+      },
+      "action_flags": [
+        "TRUNCATED_QUOTE_EDGE"
+      ],
+      "recommended_action": "snap_or_trim_anchor_span"
+    },
+    {
+      "maamar_id": "chanukah-5681-02",
+      "citation_id": "cit-mem-chanukah-5681-02-s03-01",
+      "seg_index": 3,
+      "sefaria_ref": "Shabbat 21b:10",
+      "method": "deterministic_ngram",
+      "exact_text": "והדליקו ממנו שמונה ימים",
       "scorer_version": "1.2.0",
       "composite_score": 0.8354,
       "weakest_dimension": "span_boundary_integrity",

@@ -480,7 +480,25 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vag-chanukah-5680-02-04-037"
+        "audit_id": "aud-cit-vag-chanukah-5680-02-04-037",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.6222,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.401,
+            "relevance": 0.7585,
+            "topic_alignment": 0.5813,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.92
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
       },
       "source_url": "https://www.sefaria.org/Penei_Yehoshua_on_Shabbat_21b.6",
       "motif_id": "motif-yoma-6b-la-tmah-09ddaf",

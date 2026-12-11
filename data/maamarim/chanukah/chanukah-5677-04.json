@@ -1436,7 +1436,27 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vag-chanukah-5677-04-04-023"
+        "audit_id": "aud-cit-vag-chanukah-5677-04-04-023",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.3697,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.18,
+            "relevance": 0.0,
+            "topic_alignment": 0.6707,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.92
+          },
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
       },
       "source_url": "https://www.sefaria.org/Ohr_HaChammah_on_Zohar_1.179b.8",
       "motif_id": "motif-zohar-vayeshev-1-1-prshhv-f6bc6f",

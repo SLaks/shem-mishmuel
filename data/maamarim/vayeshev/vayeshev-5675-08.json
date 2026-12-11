@@ -1974,7 +1974,25 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vag-vayeshev-5675-08-06-076"
+        "audit_id": "aud-cit-vag-vayeshev-5675-08-06-076",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.7639,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.6275,
+            "relevance": 0.9,
+            "topic_alignment": 0.7294,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.92
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
       },
       "source_url": "https://www.sefaria.org/Chidushei_Agadot_on_Yevamot_100b.1",
       "motif_id": "motif-yoma-28b-la-abrhm-e208ee",

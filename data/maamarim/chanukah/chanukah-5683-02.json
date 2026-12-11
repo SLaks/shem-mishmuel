@@ -719,7 +719,7 @@
         "audit_id": "aud-cit-mem-chanukah-5683-02-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.2.0",
-          "composite_score": 0.5452,
+          "composite_score": 0.5514,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -728,7 +728,7 @@
             "topic_alignment": 0.7219,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },

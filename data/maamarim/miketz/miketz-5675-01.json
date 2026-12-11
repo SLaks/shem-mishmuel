@@ -877,7 +877,28 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vag-miketz-5675-01-02-050"
+        "audit_id": "aud-cit-vag-miketz-5675-01-02-050",
+        "accuracy_scores": {
+          "scorer_version": "1.2.0",
+          "composite_score": 0.5207,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.4636,
+            "relevance": 0.7434,
+            "topic_alignment": 0.9532,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.22,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.35
+          },
+          "action_flags": [
+            "EXPLICIT_WORK_MISMATCH",
+            "UNATTRIBUTED_LATE_CONCURRENCY"
+          ],
+          "recommended_action": "re_retrieve_classical_or_prune"
+        }
       },
       "source_url": "https://www.sefaria.org/Beit_HaLevi_on_Torah%2C_Miketz_1",
       "motif_id": "motif-bereshit-rabbah-89-adrbh-nrah-8846a4",
