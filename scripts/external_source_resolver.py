@@ -2565,9 +2565,9 @@ def find_intra_sm_citation_memory(
 class LocalMultiProviderMatcher:
     """Zero-network matcher across overrides, Sefaria SQLite `segments`, and `external_segments`."""
 
-    def __init__(self) -> None:
+    def __init__(self, db_path: Path = DB_PATH) -> None:
         self._exit_stack = ExitStack()
-        self.conn = self._exit_stack.enter_context(open_sqlite(DB_PATH))
+        self.conn = self._exit_stack.enter_context(open_sqlite(db_path))
         try:
             self._init_indexes()
         except BaseException:

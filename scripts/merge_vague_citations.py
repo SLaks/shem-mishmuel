@@ -631,7 +631,7 @@ def main() -> int:
                 str(erow[2] or ""),
             )
 
-        ext_matcher = esr.LocalMultiProviderMatcher()
+        ext_matcher = esr.LocalMultiProviderMatcher(db_path=SQLITE_PATH)
         stack.callback(ext_matcher.close)
 
         for vid, inv_it in sorted(inv_by_id.items()):

@@ -46,13 +46,16 @@ def resolve_local_link(source_md: Path, raw_target: str) -> Path | None:
         return None
     if target_no_frag.lower().startswith("file:///"):
         parsed_url = urllib.parse.urlparse(target_no_frag)
+        literal_path = Path(urllib.request.url2pathname(parsed_url.path))
+        if literal_path.exists():
+            return literal_path
         url_path = urllib.parse.unquote(parsed_url.path)
         marker = f"/{ROOT.name}/"
         if marker in url_path:
-            rel_part = url_path.split(marker, 1)[1].lstrip("/")
+            rel_part = url_path.rsplit(marker, 1)[1].lstrip("/")
             if rel_part:
                 return (ROOT / rel_part).resolve()
-        return Path(urllib.request.url2pathname(parsed_url.path))
+        return literal_path
     return (source_md.parent / urllib.parse.unquote(target_no_frag)).resolve()
 
 
