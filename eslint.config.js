@@ -1,5 +1,7 @@
 // @ts-check
 import eslint from "@eslint/js";
+import reactHooks from "eslint-plugin-react-hooks";
+import reactRefresh from "eslint-plugin-react-refresh";
 import { defineConfig, globalIgnores } from "eslint/config";
 import tseslint from "typescript-eslint";
 
@@ -11,20 +13,21 @@ export default defineConfig(
     ".venv/**",
     "data/**",
     "local_db/**",
-    // Browser bundle sources and Playwright UI specs are not yet migrated to TypeScript.
+    // Browser bundle legacy JS, design demos, and Playwright UI specs are excluded from TS/ESLint.
     "public/**",
-    "web/**/*.js",
+    "web/*.js",
+    "web/demos/**",
     "tests/ui/**",
     "*.config.js",
     "!eslint.config.js",
   ]),
   {
     name: "shem-mishmuel/typescript",
-    files: ["**/*.ts", "eslint.config.js"],
+    files: ["**/*.ts", "**/*.tsx", "eslint.config.js"],
     extends: [eslint.configs.recommended, tseslint.configs.strictTypeChecked, tseslint.configs.stylisticTypeChecked],
     languageOptions: {
       parserOptions: {
-        projectService: true,
+        project: ["./tsconfig.json", "./tsconfig.web.json"],
         tsconfigRootDir: import.meta.dirname,
       },
     },
@@ -57,6 +60,31 @@ export default defineConfig(
       "no-console": "error",
       "prefer-const": "error",
       "object-shorthand": "error",
+    },
+  },
+  {
+    name: "shem-mishmuel/react-web",
+    files: ["web/src/**/*.ts", "web/src/**/*.tsx"],
+    extends: [reactHooks.configs.flat["recommended-latest"], reactRefresh.configs.vite],
+    rules: {
+      "no-restricted-properties": [
+        "error",
+        {
+          property: "innerHTML",
+          message: "Direct innerHTML writes are banned in web/src; render declarative JSX instead.",
+        },
+        {
+          property: "outerHTML",
+          message: "Direct outerHTML writes are banned in web/src; render declarative JSX instead.",
+        },
+      ],
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']",
+          message: "dangerouslySetInnerHTML is banned in web/src; build typed React nodes instead.",
+        },
+      ],
     },
   },
 );

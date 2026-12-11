@@ -1,4 +1,6 @@
 import fs from "node:fs";
+import path from "node:path";
+import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
 export default defineConfig({
@@ -17,9 +19,18 @@ export default defineConfig({
     },
   },
   optimizeDeps: {
-    entries: ["index.html"],
+    entries: ["index.html", "demos.html"],
+  },
+  build: {
+    rollupOptions: {
+      input: {
+        main: path.resolve(import.meta.dirname, "index.html"),
+        demos: path.resolve(import.meta.dirname, "demos.html"),
+      },
+    },
   },
   plugins: [
+    react(),
     {
       name: "copy-404",
       apply: "build",

@@ -1,0 +1,294 @@
+/**
+ * Reactive `useSyncExternalStore` bridge allowing React strangler-fig islands
+ * to subscribe to application state and invoke coordinator actions during
+ * incremental migration off `web/app.js`.
+ */
+
+import { useSyncExternalStore } from "react";
+import type { MistakeCategoryId, MistakeLocation } from "../../mistake-store.js";
+import type {
+  ActiveView,
+  AuditEntry,
+  Citation,
+  CollectiveMotif,
+  Density,
+  FontFamily,
+  Maamar,
+  Manifest,
+  MistakeModalTab,
+  ModalType,
+  Parallel,
+  ReturnTrailEntry,
+  SelfRef,
+  StudyHubTab,
+  StudyMode,
+  Theme,
+  ThemesDocument,
+  TocAxis,
+  TocDocument,
+  TocEntry,
+  TopicSubtab,
+  TopicsDocument,
+  SourcesDocument,
+  UiLang,
+  UnresolvedEntry,
+} from "../types/corpus.ts";
+
+export interface MistakeDraft {
+  readonly editingId: string | null;
+  readonly category: MistakeCategoryId;
+  readonly selectedText: string;
+  readonly context: string;
+  readonly location: Partial<MistakeLocation>;
+}
+
+export interface ToastState {
+  readonly message: string;
+  readonly visible: boolean;
+  readonly dir: "ltr" | "rtl";
+}
+
+export interface PrintOptions {
+  readonly includeMavo: boolean;
+  readonly includeGlosses: boolean;
+  readonly includeHearot: boolean;
+  readonly includeIyunim: boolean;
+  readonly includeNotes: boolean;
+  readonly twoColumn: boolean;
+}
+
+export interface AppBridgeSnapshot {
+  readonly uiLang: UiLang;
+  readonly theme: Theme;
+  readonly activeView: ActiveView;
+  readonly tocAxis: TocAxis;
+  readonly tocQuery: string;
+  readonly studyMode: StudyMode;
+  readonly showNikud: boolean;
+  readonly showPunct: boolean;
+  readonly fontScale: number;
+  readonly fontFamily: FontFamily;
+  readonly density: Density;
+  readonly inlineRt: boolean;
+  readonly inlineTypos: boolean;
+  readonly quietMarkup: boolean;
+  readonly focusMode: boolean;
+  readonly isDrawerDocked: boolean;
+
+  readonly manifest: Manifest | null;
+  readonly toc: TocDocument | null;
+  readonly topics: TopicsDocument | null;
+  readonly sources: SourcesDocument | null;
+  readonly themes: ThemesDocument | null;
+  readonly flatTocList: readonly TocEntry[];
+  readonly tocById: Readonly<Record<string, TocEntry>>;
+  readonly maamarCache: Readonly<Record<string, Maamar>>;
+  readonly auditsById: Readonly<Record<string, AuditEntry>>;
+  readonly unresolvedById: Readonly<Record<string, UnresolvedEntry>>;
+  readonly unresolvedByCitId: Readonly<Record<string, UnresolvedEntry>>;
+  readonly unresolvedBySourceKey: Readonly<Record<string, UnresolvedEntry>>;
+  readonly collectiveMotifsById: Readonly<Record<string, CollectiveMotif>>;
+
+  readonly currentMaamarId: string | null;
+  readonly currentMaamar: Maamar | null;
+  readonly currentSegIndex: number | null;
+  readonly currentSubSegIndex: number | null;
+  readonly highlightedKushyaId: string | null;
+  readonly kinyanRevealed: ReadonlySet<string>;
+  readonly returnTrail: readonly ReturnTrailEntry[];
+
+  readonly activeDrawerCit: Citation | null;
+  readonly activeDrawerAnchorIdx: number | null;
+  readonly activeDrawerFootnoteNum: number | null;
+  readonly activeDrawerAuditId: string | null;
+  readonly activeDrawerParallelId: string | null;
+  readonly activeDrawerParallel: Parallel | null;
+  readonly activeDrawerSelfRefId: string | null;
+  readonly activeDrawerSelfRef: SelfRef | null;
+  readonly iyunStreamFilter: string;
+  readonly iyunCourtFilter: string;
+
+  readonly activeModalType: ModalType;
+  readonly studyHubTab: StudyHubTab;
+  readonly mistakeModalTab: MistakeModalTab;
+  readonly mistakeFilterCategory: string;
+  readonly mistakeDraft: MistakeDraft | null;
+  readonly mistakeConfirmClear: boolean;
+  readonly isDisplayPrefsOpen: boolean;
+
+  readonly topicSubtab: TopicSubtab;
+  readonly topicQuery: string;
+  readonly sourceCorpusFilter: string;
+  readonly sourceQuery: string;
+  readonly focusedThemeId: string | null;
+
+  readonly toast: ToastState;
+  readonly studyRevision: number;
+  readonly mistakeRevision: number;
+}
+
+export interface AppBridgeActions {
+  readonly closeActiveModal: () => void;
+  readonly setStudyHubTab: (tab: StudyHubTab) => void;
+  readonly setMistakeModalTab: (tab: MistakeModalTab) => void;
+  readonly setMistakeFilterCategory: (category: string) => void;
+  readonly setMistakeDraft: (draft: MistakeDraft | null) => void;
+  readonly setMistakeConfirmClear: (confirm: boolean) => void;
+  readonly navigate: (url: string, options?: { readonly replace?: boolean; readonly info?: unknown }) => void;
+  readonly buildMaamarUrl: (
+    maamarId: string,
+    opts?: {
+      readonly seg?: number | null;
+      readonly sub?: number | null;
+      readonly citation?: number | string | null;
+      readonly parallel?: string | null;
+      readonly selfRef?: string | null;
+      readonly audit?: string | null;
+    },
+  ) => string;
+  readonly openMistakeModal: (opts?: {
+    readonly tab?: MistakeModalTab;
+    readonly category?: MistakeCategoryId;
+    readonly selectedText?: string;
+    readonly context?: string;
+    readonly location?: Partial<MistakeLocation>;
+    readonly editingId?: string | null;
+  }) => void;
+  readonly buildCurrentMistakeLocation: (overrides?: Partial<MistakeLocation>) => Partial<MistakeLocation>;
+  readonly formatMistakeLocationSummary: (loc?: Partial<MistakeLocation>) => string;
+  readonly syncMistakeCountBadge: () => void;
+  readonly rerenderActiveViews: () => void;
+  readonly showToast: (msg: string) => void;
+  readonly applyTheme: (theme: Theme, persist?: boolean) => void;
+  readonly applyDisplayPrefs: () => void;
+  readonly setFontFamily: (family: FontFamily) => void;
+  readonly setDensity: (density: Density) => void;
+  readonly setInlinePref: (pref: "inlineRt" | "inlineTypos" | "quietMarkup", enabled: boolean) => void;
+  readonly closeDisplayPrefs: () => void;
+  readonly loadDataModule: (relPath: string) => Promise<unknown>;
+  readonly getAllDataModuleLoaders: () => readonly (() => Promise<unknown>)[];
+  readonly cacheMaamar: (maamarId: string, maamar: Maamar) => void;
+  readonly applyPrintOptions: (opts: PrintOptions) => void;
+}
+
+const DEFAULT_SNAPSHOT: AppBridgeSnapshot = {
+  uiLang: "he",
+  theme: "light",
+  activeView: "reader",
+  tocAxis: "parsha",
+  tocQuery: "",
+  studyMode: "elucidated",
+  showNikud: true,
+  showPunct: true,
+  fontScale: 1.0,
+  fontFamily: "sbl",
+  density: "standard",
+  inlineRt: false,
+  inlineTypos: false,
+  quietMarkup: false,
+  focusMode: false,
+  isDrawerDocked: false,
+
+  manifest: null,
+  toc: null,
+  topics: null,
+  sources: null,
+  themes: null,
+  flatTocList: [],
+  tocById: {},
+  maamarCache: {},
+  auditsById: {},
+  unresolvedById: {},
+  unresolvedByCitId: {},
+  unresolvedBySourceKey: {},
+  collectiveMotifsById: {},
+
+  currentMaamarId: null,
+  currentMaamar: null,
+  currentSegIndex: null,
+  currentSubSegIndex: null,
+  highlightedKushyaId: null,
+  kinyanRevealed: new Set(),
+  returnTrail: [],
+
+  activeDrawerCit: null,
+  activeDrawerAnchorIdx: null,
+  activeDrawerFootnoteNum: null,
+  activeDrawerAuditId: null,
+  activeDrawerParallelId: null,
+  activeDrawerParallel: null,
+  activeDrawerSelfRefId: null,
+  activeDrawerSelfRef: null,
+  iyunStreamFilter: "all",
+  iyunCourtFilter: "all",
+
+  activeModalType: null,
+  studyHubTab: "bookmarks",
+  mistakeModalTab: "report",
+  mistakeFilterCategory: "all",
+  mistakeDraft: null,
+  mistakeConfirmClear: false,
+  isDisplayPrefsOpen: false,
+
+  topicSubtab: "concepts",
+  topicQuery: "",
+  sourceCorpusFilter: "all",
+  sourceQuery: "",
+  focusedThemeId: null,
+
+  toast: { message: "", visible: false, dir: "rtl" },
+  studyRevision: 0,
+  mistakeRevision: 0,
+};
+
+let snapshot: AppBridgeSnapshot = DEFAULT_SNAPSHOT;
+let actions: Partial<AppBridgeActions> = {};
+const listeners = new Set<() => void>();
+
+function emitChange(): void {
+  for (const listener of listeners) {
+    listener();
+  }
+}
+
+export function subscribeAppBridge(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+export function getAppBridgeSnapshot(): AppBridgeSnapshot {
+  return snapshot;
+}
+
+export function patchAppBridgeSnapshot(patch: Partial<AppBridgeSnapshot>): void {
+  snapshot = { ...snapshot, ...patch };
+  emitChange();
+}
+
+export function bumpStudyRevision(): void {
+  snapshot = { ...snapshot, studyRevision: snapshot.studyRevision + 1 };
+  emitChange();
+}
+
+export function bumpMistakeRevision(): void {
+  snapshot = { ...snapshot, mistakeRevision: snapshot.mistakeRevision + 1 };
+  emitChange();
+}
+
+export function registerAppBridgeActions(nextActions: Partial<AppBridgeActions>): void {
+  actions = { ...actions, ...nextActions };
+}
+
+export function getAppBridgeActions(): Partial<AppBridgeActions> {
+  return actions;
+}
+
+export function useAppSelector<T>(selector: (state: AppBridgeSnapshot) => T): T {
+  return useSyncExternalStore(
+    subscribeAppBridge,
+    () => selector(snapshot),
+    () => selector(snapshot),
+  );
+}

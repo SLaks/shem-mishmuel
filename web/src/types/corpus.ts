@@ -1,0 +1,672 @@
+/**
+ * Core TypeScript interfaces for the Shem MiShmuel corpus JSON shards and
+ * interactive reader application state.
+ */
+
+export type UiLang = "he" | "en";
+export type Theme = "light" | "sepia" | "dark";
+export type FontFamily = "sbl" | "david" | "frank";
+export type Density = "compact" | "standard" | "spacious";
+export type StudyMode = "elucidated" | "pure" | "kinyan";
+export type TocAxis = "parsha" | "year" | "occasions" | "headers";
+export type ActiveView = "reader" | "topics" | "sources" | "themes";
+export type TopicSubtab =
+  | "concepts"
+  | "questions"
+  | "bridges"
+  | "meshalim"
+  | "lineage"
+  | "motifs";
+export type ModalType =
+  | null
+  | "provenance"
+  | "search"
+  | "print"
+  | "study"
+  | "shortcuts"
+  | "mistakes";
+export type StudyHubTab = "bookmarks" | "notes" | "learned" | "backup";
+export type MistakeModalTab = "report" | "queue";
+
+export interface SourceLicenseEntry {
+  readonly provider_id: string;
+  readonly name_he: string;
+  readonly name_en: string;
+  readonly license_summary_he: string;
+  readonly license_summary_en: string;
+  readonly license_url?: string;
+  readonly attribution_url?: string;
+  readonly item_count: number;
+  readonly license_breakdown?: Readonly<Record<string, number>>;
+}
+
+export interface ManifestWork {
+  readonly title_he: string;
+  readonly author_he: string;
+  readonly dynasty_he?: string;
+  readonly years_active_he?: string;
+  readonly description_he?: string;
+}
+
+export interface ManifestProvenance {
+  readonly primary_source?: string;
+  readonly sefaria_index_title?: string;
+  readonly nikud_pipeline?: string;
+  readonly license_note?: string;
+  readonly ai_disclosure_he?: string;
+  readonly source_licenses?: readonly SourceLicenseEntry[];
+}
+
+export interface VerificationSummary {
+  readonly total_sections: number;
+  readonly total_maamarim: number;
+  readonly total_segments: number;
+  readonly local_db_indexed_segments: number;
+  readonly citations_verified_deterministic: number;
+  readonly citations_verified_blind_agent: number;
+  readonly citations_unconfirmed_marked: number;
+  readonly parallels_verified_blind_agent: number;
+  readonly parallels_tier1_iyun?: number;
+  readonly parallels_tier2_ayen_od?: number;
+  readonly parallels_rejected_by_verifier: number;
+  readonly themes_verified_blind_agent: number;
+}
+
+export interface ManifestEntrypoints {
+  readonly toc: string;
+  readonly topic_index: string;
+  readonly source_index: string;
+  readonly themes: string;
+  readonly maamar_shard_pattern: string;
+  readonly audits: string;
+  readonly audits_shard_pattern?: string;
+  readonly audits_global?: string;
+  readonly unresolved_sources: string;
+  readonly beit_midrash_graph?: string;
+  readonly collective_motifs?: string;
+}
+
+export interface Manifest {
+  readonly schema_version: string;
+  readonly dataset_stage?: string;
+  readonly generated_at?: string;
+  readonly work: ManifestWork;
+  readonly provenance?: ManifestProvenance;
+  readonly verification_summary: VerificationSummary;
+  readonly entrypoints: ManifestEntrypoints;
+}
+
+export interface TocMaamarStats {
+  readonly segment_count: number;
+  readonly word_count: number;
+  readonly estimated_minutes: number;
+  readonly citation_count: number;
+  readonly parallel_count: number;
+  readonly iyun_count?: number;
+  readonly ayen_od_count?: number;
+}
+
+export interface TocEntry {
+  readonly maamar_id: string;
+  readonly sequence_in_year: number;
+  readonly occasion_tags?: readonly string[];
+  readonly occasion_label_he: string;
+  readonly header_he: string;
+  readonly dibur_hamatchil_he: string;
+  readonly one_line_summary_he?: string;
+  readonly sefaria_ref: string;
+  readonly shard_path: string;
+  readonly stats: TocMaamarStats;
+  readonly theme_ids?: readonly string[];
+  // Enriched fields attached when flattening `toc.json`
+  readonly volume_id?: string;
+  readonly volume_title_he?: string;
+  readonly section_id?: string;
+  readonly section_title_he?: string;
+  readonly year_he?: string;
+  readonly year_numeric?: number;
+  readonly historical_era?: string;
+  readonly era_label_he?: string;
+}
+
+export interface TocYearGroup {
+  readonly year_he: string;
+  readonly year_numeric: number;
+  readonly historical_era?: string;
+  readonly era_label_he?: string;
+  readonly maamarim: readonly TocEntry[];
+}
+
+export interface TocSection {
+  readonly section_id: string;
+  readonly section_type?: string;
+  readonly title_he: string;
+  readonly sefaria_book_ref?: string;
+  readonly order: number;
+  readonly years: readonly TocYearGroup[];
+}
+
+export interface TocVolume {
+  readonly volume_id: string;
+  readonly category?: string;
+  readonly title_he: string;
+  readonly order: number;
+  readonly sections: readonly TocSection[];
+}
+
+export interface TocOccasionBucket {
+  readonly bucket_id: string;
+  readonly label_he: string;
+  readonly description_he?: string;
+  readonly maamar_ids: readonly string[];
+}
+
+export interface TocDocument {
+  readonly schema_version: string;
+  readonly volumes: readonly TocVolume[];
+  readonly occasion_buckets?: readonly TocOccasionBucket[];
+  readonly future_sections?: readonly {
+    readonly section_id: string;
+    readonly title_he: string;
+  }[];
+}
+
+export interface SourceAnchor {
+  readonly char_start: number;
+  readonly char_end: number;
+  readonly exact_text: string;
+}
+
+export interface RasheiTevosSpan {
+  readonly char_start: number;
+  readonly char_end: number;
+  readonly abbr: string;
+  readonly expanded_he: string;
+}
+
+export interface TypoCorrectionSpan {
+  readonly char_start: number;
+  readonly char_end: number;
+  readonly printed_text: string;
+  readonly suggested_he: string;
+  readonly note_he?: string;
+  readonly confidence?: number;
+}
+
+export interface PunctEdit {
+  readonly raw_pos: number;
+  readonly replace_len: number;
+  readonly text: string;
+}
+
+export interface SubSegment {
+  readonly sub_index: number;
+  readonly raw_start: number;
+  readonly raw_end: number;
+  readonly step_he?: string;
+}
+
+export interface SegmentEditorial {
+  readonly punct_edits?: readonly PunctEdit[];
+  readonly sub_segments?: readonly SubSegment[];
+}
+
+export interface TermGloss {
+  readonly term_he: string;
+  readonly gloss_he: string;
+  readonly char_start?: number;
+  readonly char_end?: number;
+}
+
+export interface Segment {
+  readonly seg_index: number;
+  readonly sefaria_segment_ref?: string;
+  readonly discourse_role?: string;
+  readonly source_raw: string;
+  readonly source_nikud?: string;
+  readonly rashei_tevos?: readonly RasheiTevosSpan[];
+  readonly typo_corrections?: readonly TypoCorrectionSpan[];
+  readonly editorial?: SegmentEditorial;
+  readonly resolves_kushya_ids?: readonly string[];
+  readonly step_he?: string;
+  readonly kinyan_prompt_he?: string;
+  readonly glosses?: readonly TermGloss[];
+}
+
+export interface Kushya {
+  readonly kushya_id: string;
+  readonly label_he: string;
+  readonly question_he: string;
+  readonly raised_in_seg: number;
+  readonly resolved_in_segs: readonly number[];
+}
+
+export interface OpeningAnchor {
+  readonly display_ref_he?: string;
+  readonly sefaria_ref?: string;
+  readonly sefaria_url?: string;
+  readonly focus_quote_he?: string;
+}
+
+export interface CoreYesod {
+  readonly statement_he: string;
+  readonly intellectual_roots?: readonly string[];
+}
+
+export interface HalachaBridge {
+  readonly summary_he?: string;
+  readonly halachic_principle_he?: string;
+  readonly chassidic_principle_he?: string;
+  readonly primary_ref?: string;
+}
+
+export interface Mavo {
+  readonly summary_he: string;
+  readonly opening_anchor?: OpeningAnchor;
+  readonly kushyos?: readonly Kushya[];
+  readonly core_yesod?: CoreYesod;
+  readonly halacha_bridge?: HalachaBridge | string | null;
+  readonly avodah_takeaway_he?: string;
+}
+
+export interface CitationDiyukCheck {
+  readonly has_verbal_diyuk?: boolean;
+  readonly diyuk_phrase_in_sefaria?: boolean;
+  readonly diyuk_phrase_he?: string;
+  readonly diyuk_span?: readonly [number, number];
+}
+
+export interface CitationVerification {
+  readonly status?: string | null;
+  readonly method?: string | null;
+  readonly confidence?: number | null;
+  readonly audit_id?: string | null;
+}
+
+export interface Citation {
+  readonly citation_id: string;
+  readonly seg_index: number;
+  readonly source_anchor?: SourceAnchor;
+  readonly category?: string;
+  readonly citation_mode?: string;
+  readonly usage_role?: string;
+  readonly display_ref_he?: string;
+  readonly sefaria_ref?: string;
+  readonly sefaria_url?: string;
+  readonly source_url?: string;
+  readonly canonical_excerpt_he?: string | null;
+  readonly girsa_note_he?: string;
+  readonly biur_note_he?: string;
+  readonly diyuk_check?: CitationDiyukCheck;
+  readonly verification?: CitationVerification | null;
+  readonly source_text_available?: boolean | null;
+  readonly source_provider?: string | null;
+  readonly source_license?: string;
+  readonly source_license_url?: string;
+  readonly source_version_title?: string;
+  readonly source_version_url?: string;
+  readonly quote_spans?: readonly (readonly [number, number])[];
+  readonly parent_citation_id?: string;
+  readonly motif_id?: string;
+  readonly _num?: number;
+}
+
+export interface ParallelTargetWork {
+  readonly sefer_he: string;
+  readonly author_he?: string;
+  readonly intellectual_stream?: string;
+  readonly stream_label_he?: string;
+  readonly court_id?: string;
+  readonly reliability?: string;
+}
+
+export interface BlindScores {
+  readonly shared_anchor: number;
+  readonly conceptual_depth: number;
+  readonly pedagogical_value: number;
+  readonly total: number;
+}
+
+export interface ParallelVerification {
+  readonly status?: string;
+  readonly audit_id?: string;
+  readonly blind_scores?: BlindScores;
+  readonly blind_target_thesis_he?: string;
+}
+
+export interface Parallel {
+  readonly parallel_id: string;
+  readonly tier?: "iyun" | "ayen_od" | (string & {});
+  readonly seg_index: number;
+  readonly dibur_hamatchil_he?: string;
+  readonly target_work: ParallelTargetWork;
+  readonly display_ref_he?: string;
+  readonly sefaria_ref?: string;
+  readonly sefaria_url?: string;
+  readonly source_url?: string;
+  readonly source_provider?: string;
+  readonly source_license?: string;
+  readonly source_license_url?: string;
+  readonly source_version_title?: string;
+  readonly source_version_url?: string;
+  readonly target_excerpt_he?: string;
+  readonly relationship_type?: string;
+  readonly footnote_he?: string;
+  readonly one_line_note_he?: string;
+  readonly guiding_question_he?: string;
+  readonly target_maamar_id?: string;
+  readonly verification?: ParallelVerification;
+}
+
+export interface SelfRef {
+  readonly self_ref_id: string;
+  readonly seg_index: number;
+  readonly source_anchor?: SourceAnchor;
+  readonly cue_kind?: string;
+  readonly target_unit_ref?: string;
+  readonly target_maamar_id?: string;
+  readonly target_seg_index?: number;
+  readonly target_same_maamar?: boolean;
+  readonly display_ref_he?: string;
+  readonly sefaria_url?: string;
+  readonly target_excerpt_he?: string;
+  readonly target_summary_he?: string;
+  readonly target_step_he?: string;
+  readonly resolution_method?: string;
+  readonly confidence?: number;
+  readonly shared_source_refs?: readonly string[];
+  readonly audit_id?: string;
+}
+
+export interface ThemeMembership {
+  readonly theme_id: string;
+  readonly centrality?: string;
+  readonly distinctive_contribution_he?: string;
+}
+
+export interface Maamar {
+  readonly schema_version?: string;
+  readonly maamar_id: string;
+  readonly volume_id: string;
+  readonly section_id: string;
+  readonly sequence_in_year: number;
+  readonly year: {
+    readonly hebrew: string;
+    readonly numeric: number;
+    readonly historical_era?: string;
+    readonly era_label_he?: string;
+  };
+  readonly occasion: {
+    readonly tags?: readonly string[];
+    readonly label_he: string;
+  };
+  readonly title: {
+    readonly header_he: string;
+    readonly dibur_hamatchil_he: string;
+    readonly subtitle_he?: string;
+  };
+  readonly provenance?: {
+    readonly sefaria_ref?: string;
+    readonly sefaria_url?: string;
+    readonly source_version_title?: string;
+    readonly source_chapter_ref?: string;
+    readonly maamar_index_in_chapter?: number;
+    readonly chapter_maamar_count?: number;
+  };
+  readonly mavo?: Mavo;
+  readonly segments: readonly Segment[];
+  readonly citations?: readonly Citation[];
+  readonly parallels?: readonly Parallel[];
+  readonly self_refs?: readonly SelfRef[];
+  readonly theme_memberships?: readonly ThemeMembership[];
+}
+
+export interface AuditEntry {
+  readonly audit_id: string;
+  readonly connection_class?: string;
+  readonly target_object_id?: string;
+  readonly context_isolation_guarantee?: {
+    readonly fresh_stateless_session?: boolean;
+    readonly generator_cot_excluded?: boolean;
+    readonly generator_rationale_excluded_in_stage1?: boolean;
+    readonly target_text_fetched_from_local_db?: boolean;
+  };
+  readonly blind_inputs?: {
+    readonly shem_mishmuel_ref?: string;
+    readonly candidate_sefaria_ref?: string;
+    readonly input_payload_sha256?: string;
+  };
+  readonly deterministic_checks?: {
+    readonly ref_exists_in_local_sefaria_db?: boolean;
+    readonly anchor_substring_exact?: boolean;
+    readonly ngram_jaccard_overlap?: number;
+  };
+  readonly blind_agent_evaluation?: {
+    readonly verifier_model_tier?: string;
+    readonly independent_source_claim_he?: string;
+    readonly independent_target_claim_he?: string;
+    readonly blind_scores?: BlindScores;
+    readonly notes?: string;
+  };
+  readonly verdict?: string;
+}
+
+export interface UnresolvedProviderCheck {
+  readonly provider: string;
+  readonly query?: string;
+  readonly status: string;
+  readonly detail?: string;
+}
+
+export interface UnresolvedSearchLink {
+  readonly provider: string;
+  readonly label_he: string;
+  readonly label_en: string;
+  readonly url: string;
+}
+
+export interface UnresolvedCandidateLead {
+  readonly provider?: string;
+  readonly ref_he?: string;
+  readonly ref?: string;
+  readonly url?: string;
+  readonly excerpt_he?: string;
+  readonly score?: number;
+}
+
+export interface UnresolvedEntry {
+  readonly unresolved_id: string;
+  readonly citation_id: string;
+  readonly maamar_id: string;
+  readonly section_id: string;
+  readonly section_title_he: string;
+  readonly year_he: string;
+  readonly maamar_header_he: string;
+  readonly shard_path?: string;
+  readonly seg_index: number;
+  readonly sefaria_segment_ref?: string;
+  readonly source_anchor?: SourceAnchor;
+  readonly surrounding_context_he?: string;
+  readonly display_ref_he?: string;
+  readonly display_ref_en?: string;
+  readonly source_key?: string;
+  readonly requested_refs?: readonly string[];
+  readonly work_title_he?: string;
+  readonly author_or_tradition_he?: string;
+  readonly category?: string;
+  readonly citation_mode?: string;
+  readonly usage_role?: string;
+  readonly step_summary_he?: string;
+  readonly unavailability_reason?: string;
+  readonly unavailability_detail_he?: string;
+  readonly unavailability_detail_en?: string;
+  readonly checked_providers?: readonly UnresolvedProviderCheck[];
+  readonly candidate_leads?: readonly UnresolvedCandidateLead[];
+  readonly search_links?: readonly UnresolvedSearchLink[];
+  readonly resolution_status?: string;
+}
+
+export interface ThemePathwayStep {
+  readonly step: number;
+  readonly maamar_id: string;
+  readonly section_title_he: string;
+  readonly year_he: string;
+  readonly pathway_role: string;
+  readonly pathway_role_label_he: string;
+  readonly distinctive_angle_he: string;
+}
+
+export interface ThemeItem {
+  readonly theme_id: string;
+  readonly title_he: string;
+  readonly core_question_he: string;
+  readonly executive_synthesis_he: string;
+  readonly chronological_evolution_note_he?: string;
+  readonly related_topic_ids?: readonly string[];
+  readonly shared_canonical_anchors?: readonly {
+    readonly sefaria_ref: string;
+    readonly display_ref_he: string;
+  }[];
+  readonly study_pathway: readonly ThemePathwayStep[];
+  readonly verification?: {
+    readonly status?: string;
+    readonly coherence_score?: number;
+    readonly audit_id?: string;
+  };
+}
+
+export interface ThemesDocument {
+  readonly schema_version: string;
+  readonly themes: readonly ThemeItem[];
+}
+
+export interface TopicFacet {
+  readonly facet_id: string;
+  readonly label_he: string;
+  readonly description_he?: string;
+}
+
+export interface TopicOccurrence {
+  readonly maamar_id: string;
+  readonly seg_indices: readonly number[];
+  readonly centrality?: string;
+  readonly angle_summary_he?: string;
+  readonly audit_id?: string;
+}
+
+export interface TopicItem {
+  readonly topic_id: string;
+  readonly facet_id: string;
+  readonly term_he: string;
+  readonly glossary_definition_he: string;
+  readonly related_topic_ids?: readonly string[];
+  readonly occurrences: readonly TopicOccurrence[];
+}
+
+export interface TopicsDocument {
+  readonly schema_version: string;
+  readonly facets: readonly TopicFacet[];
+  readonly topics: readonly TopicItem[];
+}
+
+export interface SourceAppearance {
+  readonly maamar_id: string;
+  readonly seg_index: number;
+  readonly reference_kind: string;
+  readonly ref_id: string;
+  readonly role_in_maamar?: string;
+  readonly role_label_he?: string;
+  readonly year_he?: string;
+  readonly section_title_he?: string;
+  readonly maamar_header_he?: string;
+}
+
+export interface SourceLocus {
+  readonly sefaria_ref: string;
+  readonly sefaria_url?: string;
+  readonly display_ref_he?: string;
+  readonly sort_key?: string;
+  readonly canonical_snippet_he?: string;
+  readonly appearances: readonly SourceAppearance[];
+  readonly source_provider?: string;
+  readonly source_license?: string;
+  readonly source_license_url?: string;
+  readonly source_version_title?: string;
+}
+
+export interface SourceBook {
+  readonly book_slug: string;
+  readonly title_he: string;
+  readonly canonical_order: number;
+  readonly loci: readonly SourceLocus[];
+}
+
+export interface SourceCorpus {
+  readonly corpus_id: string;
+  readonly title_he: string;
+  readonly order: number;
+  readonly books: readonly SourceBook[];
+}
+
+export interface SourcesDocument {
+  readonly schema_version: string;
+  readonly corpora: readonly SourceCorpus[];
+}
+
+export interface CollectiveMotifWitness {
+  readonly sefaria_ref?: string;
+  readonly display_ref_he?: string;
+  readonly work_he: string;
+  readonly relation_to_primary?: string;
+  readonly is_primary?: boolean;
+  readonly note_he?: string;
+  readonly source_provider?: string;
+  readonly canonical_excerpt_he?: string;
+  readonly era_year?: number;
+  readonly stream?: string;
+  readonly source_url?: string;
+  readonly sefaria_url?: string;
+  readonly source_license?: string;
+  readonly source_license_url?: string;
+  readonly source_version_title?: string;
+}
+
+export interface CollectiveMotifOccurrence {
+  readonly maamar_id: string;
+  readonly section_id: string;
+  readonly section_title_he: string;
+  readonly year_he: string;
+  readonly year_numeric?: number;
+  readonly maamar_header_he: string;
+  readonly seg_index: number;
+  readonly citation_id?: string;
+  readonly cue_he?: string;
+  readonly anchor_exact_he?: string;
+}
+
+export interface CollectiveMotif {
+  readonly motif_id: string;
+  readonly title_he: string;
+  readonly cue_family?: string;
+  readonly witnesses: readonly CollectiveMotifWitness[];
+  readonly occurrences: readonly CollectiveMotifOccurrence[];
+}
+
+export interface CollectiveMotifsDocument {
+  readonly schema_version: string;
+  readonly generated_at?: string;
+  readonly summary?: {
+    readonly total_motifs: number;
+    readonly multi_occurrence_motifs: number;
+    readonly total_occurrences: number;
+    readonly total_witnesses: number;
+  };
+  readonly motifs: readonly CollectiveMotif[];
+}
+
+export interface ReturnTrailEntry {
+  readonly maamarId: string;
+  readonly segIndex: number | null;
+  readonly subIndex: number | null;
+  readonly titleHe: string;
+}
