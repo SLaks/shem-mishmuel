@@ -236,6 +236,39 @@ class TestRasheiTevosResolver(unittest.TestCase):
         self.assertEqual(status_aa, "polysemous")
         self.assertIn("ואי אפשר", opts_aa or [])
 
+    def test_vayigash_acronyms_proclitics_and_folio_exemptions(self) -> None:
+        raw = (
+            'כנודע מהאר"י שיוסף תיקן ר"ב נצוצין ובזוה"ק (רט"ז) ובסוטה (יו"ד:) '
+            'מבואר לקב"ה והרש"י ופרש"י ובשכמל"ו ודבשכמל"ו מדהשי"ת דכנ"י ואו"א דא"ח ממה"ש ורשבנ"א והבהמ"ק'
+        )
+        spans = rtr.extract_rashei_tevos(raw, contextual_overrides={})
+        by_abbr = {s["abbr"]: s["expanded_he"] for s in spans}
+        self.assertEqual(by_abbr['מהאר"י'], 'מהאר"י הקדוש (רבי יצחק לוריא)')
+        self.assertEqual(by_abbr['ר"ב'], "מאתיים ושניים")
+        self.assertEqual(by_abbr['לקב"ה'], "להקדוש ברוך הוא")
+        self.assertEqual(by_abbr['והרש"י'], 'ורש"י (רבי שלמה יצחקי)')
+        self.assertEqual(by_abbr['ופרש"י'], 'ופירוש רש"י (רבי שלמה יצחקי)')
+        self.assertEqual(by_abbr['ובשכמל"ו'], "וברוך שם כבוד מלכותו לעולם ועד")
+        self.assertEqual(by_abbr['ודבשכמל"ו'], "ודברוך שם כבוד מלכותו לעולם ועד")
+        self.assertEqual(by_abbr['מדהשי"ת'], "מדהשם יתברך")
+        self.assertEqual(by_abbr['דכנ"י'], "דכנסת ישראל")
+        self.assertEqual(by_abbr['ואו"א'], "ואלו ואלו")
+        self.assertEqual(by_abbr['ממה"ש'], "ממלאכי השרת")
+        self.assertEqual(by_abbr['ורשבנ"א'], "ורבי שמואל בר נחמן אמר")
+        self.assertEqual(by_abbr['והבהמ"ק'], "ובית המקדש")
+        self.assertNotIn('רט"ז', by_abbr)
+        self.assertNotIn('יו"ד', by_abbr)
+        bare_spans = {
+            s["abbr"]: s["expanded_he"]
+            for s in rtr.extract_rashei_tevos('הרש"י פרש"י בשכמל"ו דבשכמל"ו הבהמ"ק ר"ב בראשית', contextual_overrides={})
+        }
+        self.assertEqual(bare_spans['הרש"י'], 'רש"י (רבי שלמה יצחקי)')
+        self.assertEqual(bare_spans['פרש"י'], 'פירוש רש"י (רבי שלמה יצחקי)')
+        self.assertEqual(bare_spans['בשכמל"ו'], "ברוך שם כבוד מלכותו לעולם ועד")
+        self.assertEqual(bare_spans['דבשכמל"ו'], "דברוך שם כבוד מלכותו לעולם ועד")
+        self.assertEqual(bare_spans['הבהמ"ק'], "בית המקדש")
+        self.assertEqual(bare_spans['ר"ב'], "רבי שמחה בונם מפרשיסחא")
+
 
 if __name__ == "__main__":
     unittest.main()
